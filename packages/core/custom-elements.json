@@ -6666,6 +6666,27 @@
               }
             },
             {
+              "name": "point-symbols",
+              "fieldName": "pointSymbols",
+              "type": {
+                "text": "Record<number, MdChartSymbol | string>"
+              }
+            },
+            {
+              "name": "point-colors",
+              "fieldName": "pointColors",
+              "type": {
+                "text": "Record<number, MdChartColorRole | string>"
+              }
+            },
+            {
+              "name": "point-widths",
+              "fieldName": "pointWidths",
+              "type": {
+                "text": "Record<number, number>"
+              }
+            },
+            {
               "name": "overlay",
               "fieldName": "overlay",
               "type": {
