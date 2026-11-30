@@ -10,12 +10,12 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdBarChartCustomEvent, MdChartClickDetail, MdChartHoverDetail, MdChartSeries } from "@awc-ui/core";
+import type { MdBarChartCustomEvent, MdChartClickDetail, MdChartHoverDetail, MdChartSeriesData } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
 import { MdBarChart as MdBarChartElement, defineCustomElement as defineMdBarChart } from "@awc-ui/core/dist/components/md-bar-chart.js";
 
 export type MdBarChartEvents = {
-    onMdBarClick: EventName<MdBarChartCustomEvent<MdChartClickDetail<MdChartSeries>>>,
+    onMdBarClick: EventName<MdBarChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
     onMdLegendClick: EventName<MdBarChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>,
     onMdHover: EventName<MdBarChartCustomEvent<MdChartHoverDetail>>,
     onMdReady: EventName<MdBarChartCustomEvent<void>>,

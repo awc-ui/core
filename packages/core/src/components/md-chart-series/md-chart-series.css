@@ -1,0 +1,4 @@
+/* Descriptors never occupy layout or expose their contents as chart UI. */
+:host {
+  display: none !important;
+}

@@ -1,0 +1,228 @@
+{
+  "tag": "md-chart-series",
+  "title": "Chart Series",
+  "slug": "chart-series",
+  "category": "Charts",
+  "subComponentOf": "md-line-chart",
+  "storyId": null,
+  "props": [
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "data",
+      "attribute": "",
+      "type": "MdChartDatum[]",
+      "default": "[]",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "stroke",
+      "attribute": "stroke",
+      "type": "boolean",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "fill",
+      "attribute": "fill",
+      "type": "boolean",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "range",
+      "attribute": "",
+      "type": "MdChartRangeDatum[]",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "color",
+      "attribute": "color",
+      "type": "MdChartColorRole | string",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "stack",
+      "attribute": "stack",
+      "type": "string",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "curve",
+      "attribute": "curve",
+      "type": "MdChartCurve",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "dash",
+      "attribute": "dash",
+      "type": "MdChartLineStyle",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "seriesHidden",
+      "attribute": "series-hidden",
+      "type": "boolean",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "connectNulls",
+      "attribute": "connect-nulls",
+      "type": "boolean",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "showMarks",
+      "attribute": "show-marks",
+      "type": "boolean",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "symbol",
+      "attribute": "symbol",
+      "type": "MdChartSymbol | (string & {})",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "pointSymbols",
+      "attribute": "",
+      "type": "Record<number, MdChartSymbol | string>",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "pointColors",
+      "attribute": "",
+      "type": "Record<number, MdChartColorRole | string>",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "pointWidths",
+      "attribute": "",
+      "type": "Record<number, number>",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "overlay",
+      "attribute": "overlay",
+      "type": "boolean",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "widthRatio",
+      "attribute": "width-ratio",
+      "type": "number",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "seriesId",
+      "attribute": "series-id",
+      "type": "string",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "yAxisIndex",
+      "attribute": "y-axis-index",
+      "type": "number",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "dashAfter",
+      "attribute": "dash-after",
+      "type": "number",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "hollow",
+      "attribute": "hollow",
+      "type": "boolean",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "lineWidth",
+      "attribute": "line-width",
+      "type": "number",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "markSize",
+      "attribute": "mark-size",
+      "type": "number",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    }
+  ],
+  "events": [],
+  "methods": [],
+  "slots": [],
+  "cssParts": [],
+  "cssCustomProps": [],
+  "dependencies": [],
+  "dataTypes": [
+    {
+      "name": "MdChartDatum",
+      "kind": "type",
+      "body": "MdChartDataPoint | MdChartXYPoint | MdChartXYTuple"
+    },
+    {
+      "name": "MdChartRangeDatum",
+      "kind": "type",
+      "body": "readonly [number | null, number | null] | { low: number | null"
+    },
+    {
+      "name": "MdChartSymbol",
+      "kind": "type",
+      "body": "'circle' | 'square' | 'diamond' | 'triangle' | 'triangle-down' | 'none'"
+    }
+  ],
+  "callableProps": [],
+  "eventTypes": [],
+  "eventPayloads": []
+}

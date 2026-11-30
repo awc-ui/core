@@ -6380,6 +6380,375 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/components/md-chart-series.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MdChartSeries",
+          "description": "md-chart-series declares one series inside md-line-chart, md-area-chart, or md-bar-chart. Repeat it for multiple series. Each direct child without a named slot supplies one series, in DOM order. While any such children exist, they take precedence over the parent's existing series array; removing them all restores that array unchanged.",
+          "summary": "md-chart-series declares one series inside md-line-chart, md-area-chart, or md-bar-chart. Repeat it for multiple series. Each direct child without a named slot supplies one series, in DOM order. While any such children exist, they take precedence over the parent's existing series array; removing them all restores that array unchanged.",
+          "customElement": true,
+          "tagName": "md-chart-series",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "data",
+              "privacy": "public",
+              "type": {
+                "text": "MdChartDatum[]"
+              },
+              "default": "[]"
+            },
+            {
+              "kind": "field",
+              "name": "stroke",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "fill",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "range",
+              "privacy": "public",
+              "type": {
+                "text": "MdChartRangeDatum[]"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "privacy": "public",
+              "type": {
+                "text": "MdChartColorRole | string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "stack",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "curve",
+              "privacy": "public",
+              "type": {
+                "text": "MdChartCurve"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dash",
+              "privacy": "public",
+              "type": {
+                "text": "MdChartLineStyle"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "seriesHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "connectNulls",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "showMarks",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "symbol",
+              "privacy": "public",
+              "type": {
+                "text": "MdChartSymbol | (string & {})"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pointSymbols",
+              "privacy": "public",
+              "type": {
+                "text": "Record<number, MdChartSymbol | string>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pointColors",
+              "privacy": "public",
+              "type": {
+                "text": "Record<number, MdChartColorRole | string>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "pointWidths",
+              "privacy": "public",
+              "type": {
+                "text": "Record<number, number>"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "overlay",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "widthRatio",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "seriesId",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "yAxisIndex",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "dashAfter",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "hollow",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "lineWidth",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "markSize",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "stroke",
+              "fieldName": "stroke",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "fill",
+              "fieldName": "fill",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "color",
+              "fieldName": "color",
+              "type": {
+                "text": "MdChartColorRole | string"
+              }
+            },
+            {
+              "name": "stack",
+              "fieldName": "stack",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "curve",
+              "fieldName": "curve",
+              "type": {
+                "text": "MdChartCurve"
+              }
+            },
+            {
+              "name": "dash",
+              "fieldName": "dash",
+              "type": {
+                "text": "MdChartLineStyle"
+              }
+            },
+            {
+              "name": "series-hidden",
+              "fieldName": "seriesHidden",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "connect-nulls",
+              "fieldName": "connectNulls",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "show-marks",
+              "fieldName": "showMarks",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "symbol",
+              "fieldName": "symbol",
+              "type": {
+                "text": "MdChartSymbol | (string & {})"
+              }
+            },
+            {
+              "name": "overlay",
+              "fieldName": "overlay",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "width-ratio",
+              "fieldName": "widthRatio",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "series-id",
+              "fieldName": "seriesId",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "y-axis-index",
+              "fieldName": "yAxisIndex",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "dash-after",
+              "fieldName": "dashAfter",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "hollow",
+              "fieldName": "hollow",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "line-width",
+              "fieldName": "lineWidth",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "mark-size",
+              "fieldName": "markSize",
+              "type": {
+                "text": "number"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "cssParts": [],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MdChartSeries",
+          "declaration": {
+            "name": "MdChartSeries",
+            "module": "dist/components/md-chart-series.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "md-chart-series",
+          "declaration": {
+            "name": "MdChartSeries",
+            "module": "dist/components/md-chart-series.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/components/md-checkbox.js",
       "declarations": [
         {

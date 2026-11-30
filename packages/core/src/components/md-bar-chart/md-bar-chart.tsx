@@ -11,6 +11,7 @@ import {
   Method,
   Watch,
 } from '@stencil/core';
+import { observeChartSeries } from '../../utils/charts/series-elements';
 import {
   buildChartSummary,
   buildDataTableHtml,
@@ -29,7 +30,7 @@ import {
   type MdChartClickDetail,
   type MdChartHoverDetail,
   type MdChartLegendPosition,
-  type MdChartSeries,
+  type MdChartSeries as MdChartSeriesData,
   type MdChartStackMode,
   type MdChartTitleAlign,
   type MdChartTooltipRenderer,
@@ -57,6 +58,13 @@ import {
 export class MdBarChart {
   @Element() el!: HTMLElement;
 
+  @State() private childSeries: MdChartSeriesData[] | undefined;
+  private disposeSeriesWatch?: () => void;
+
+  private get effectiveSeries(): MdChartSeriesData[] {
+    return this.childSeries ?? this.series;
+  }
+
   @Prop() label: string = '';
   /**
    * A quieter line under the title — a source, a unit, the caveat a title
@@ -65,7 +73,8 @@ export class MdBarChart {
   @Prop() subtitle: string | undefined;
   /** Title alignment over the plot: `start` (left), `center`, or `end` (right). */
   @Prop({ attribute: 'title-align' }) titleAlign: MdChartTitleAlign = 'start';
-  @Prop() series: MdChartSeries[] = [];
+  /** Data fallback when no direct, unslotted `md-chart-series` children are present. */
+  @Prop() series: MdChartSeriesData[] = [];
 
   /** Category axis configuration. */
   @Prop() xAxis: MdChartAxis | undefined;
@@ -187,7 +196,7 @@ export class MdBarChart {
    */
   @Prop({ attribute: 'clickable' }) clickable: boolean = false;
 
-  @Event() mdBarClick!: EventEmitter<MdChartClickDetail<MdChartSeries>>;
+  @Event() mdBarClick!: EventEmitter<MdChartClickDetail<MdChartSeriesData>>;
   @Event() mdLegendClick!: EventEmitter<{ seriesIndex: number; seriesId?: string; selected: boolean }>;
   @Event() mdHover!: EventEmitter<MdChartHoverDetail>;
   @Event() mdReady!: EventEmitter<void>;
@@ -277,7 +286,7 @@ export class MdBarChart {
    *  collision so two series sharing a label do not share a toggle. */
   private seriesKeys(): string[] {
     const seen = new Map<string, number>();
-    return this.series.map((s, i) => {
+    return this.effectiveSeries.map((s, i) => {
       const base = s.id != null ? `id:${s.id}` : s.label != null ? `label:${s.label}` : `pos:${i}`;
       const n = seen.get(base) ?? 0;
       seen.set(base, n + 1);
@@ -311,6 +320,8 @@ export class MdBarChart {
   }
   disconnectedCallback() {
     disconnectInteractionMotion(this);
+    this.disposeSeriesWatch?.();
+    this.disposeSeriesWatch = undefined;
     this.ro?.disconnect();
     this.ro = null;
     this.engine?.dispose();
@@ -477,7 +488,7 @@ export class MdBarChart {
 
   /** Number of categories — the longest series, or the category axis if longer. */
   private dataLength(): number {
-    const s = (this.series ?? []).reduce((acc, d) => Math.max(acc, d?.data?.length ?? 0), 0);
+    const s = (this.effectiveSeries ?? []).reduce((acc, d) => Math.max(acc, d?.data?.length ?? 0), 0);
     return Math.max(s, this.xAxis?.data?.length ?? 0);
   }
 
@@ -743,7 +754,7 @@ export class MdBarChart {
     const percentage = this.stack === 'percentage';
     const vFmt = (v: number) => (this.valueFormatter ? this.valueFormatter(v) : v.toLocaleString(this.locale || undefined));
     const keys = this.seriesKeys();
-    // Zoom is a view: slice what the engine draws, leave `this.series` alone.
+    // Zoom is a view: slice what the engine draws, leave `this.effectiveSeries` alone.
     // Per-category options (`data`, `range`) are sliced; index-keyed maps
     // (`pointWidths`, `pointColors`) are rebased into window coordinates and
     // anything outside the window is dropped.
@@ -760,7 +771,7 @@ export class MdBarChart {
       return out;
     };
     return {
-      series: this.series.map((s, i) => {
+      series: this.effectiveSeries.map((s, i) => {
         let pointColors: Record<number, string> | undefined;
         if (s.pointColors) {
           const resolved: Record<number, string> = {};
@@ -860,12 +871,12 @@ export class MdBarChart {
         this.rememberLegendToggle(item.seriesIndex, !!item.hidden);
         this.mdLegendClick.emit({
           seriesIndex: item.seriesIndex,
-          seriesId: this.series[item.seriesIndex]?.id,
+          seriesId: this.effectiveSeries[item.seriesIndex]?.id,
           selected: !item.hidden,
         });
       },
       onPointClick: (si, di, e) => {
-        const s = this.series[si];
+        const s = this.effectiveSeries[si];
         if (!s) return;
         const abs = di + this.winStart(); // windowed → absolute (see onHover)
         this.mdBarClick.emit({
@@ -887,7 +898,7 @@ export class MdBarChart {
   private visibleSeriesIndices(): number[] {
     const hp = this.engine?.getScene()?.hoverPoints;
     if (hp) return hp.map((h) => h.seriesIndex);
-    return this.series.map((_, i) => i).filter((i) => !this.series[i].hidden);
+    return this.effectiveSeries.map((_, i) => i).filter((i) => !this.effectiveSeries[i].hidden);
   }
 
   private rebuildA11yTable() {
@@ -898,7 +909,7 @@ export class MdBarChart {
       xAxisData: this.xAxis?.data,
       xValueFormatter: this.xAxis?.valueFormatter ?? ((v: MdChartAxisValue) => defaultValueFormatter(v, this.locale)),
       locale: this.locale,
-      series: this.series,
+      series: this.effectiveSeries,
       valueFormatter: this.valueFormatter,
     });
   }
@@ -953,7 +964,7 @@ export class MdBarChart {
    *  series present at that category. */
   private emitBarClickForCategory(dataIndex: number, nativeEvent: KeyboardEvent): void {
     const si = this.visibleSeriesIndices()[0] ?? 0;
-    const s = this.series[si];
+    const s = this.effectiveSeries[si];
     if (!s) return;
     // `dataIndex` is the keyboard cursor, which walks the windowed scene —
     // rebase to absolute before reporting / indexing the full series.
@@ -998,13 +1009,13 @@ export class MdBarChart {
   render() {
     const xValues = this.xAxis?.data ?? [];
     const summary = buildChartSummary({
-      title: this.label, chartType: 'bar', seriesCount: this.series.length,
+      title: this.label, chartType: 'bar', seriesCount: this.effectiveSeries.length,
       xMin: xValues[0] as MdChartAxisValue | undefined,
       xMax: xValues[xValues.length - 1] as MdChartAxisValue | undefined,
     });
     // While loading, the loader owns the box — an empty-state message under it
     // answers "no data" to a question nobody asked yet.
-    const empty = this.series.length === 0 && !this.loading;
+    const empty = this.effectiveSeries.length === 0 && !this.loading;
     return (
       <Host
         class={{
@@ -1095,6 +1106,11 @@ export class MdBarChart {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    this.disposeSeriesWatch?.();
+    this.disposeSeriesWatch = observeChartSeries(this.el, series => {
+      this.childSeries = series as MdChartSeriesData[] | undefined;
+      this.onAnyPropChange();
+    });
   }
 
   componentShouldUpdate() {

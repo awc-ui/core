@@ -21,6 +21,7 @@ export * from './components/MdBreadcrumbs.js';
 export * from './components/MdButton.js';
 export * from './components/MdButtonGroup.js';
 export * from './components/MdCard.js';
+export * from './components/MdChartSeries.js';
 export * from './components/MdCheckbox.js';
 export * from './components/MdChip.js';
 export * from './components/MdColorPicker.js';

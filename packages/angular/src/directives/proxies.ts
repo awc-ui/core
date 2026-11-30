@@ -20,6 +20,7 @@ import { defineCustomElement as defineMdBreadcrumbs } from '@awc-ui/core/dist/co
 import { defineCustomElement as defineMdButton } from '@awc-ui/core/dist/components/md-button.js';
 import { defineCustomElement as defineMdButtonGroup } from '@awc-ui/core/dist/components/md-button-group.js';
 import { defineCustomElement as defineMdCard } from '@awc-ui/core/dist/components/md-card.js';
+import { defineCustomElement as defineMdChartSeries } from '@awc-ui/core/dist/components/md-chart-series.js';
 import { defineCustomElement as defineMdCheckbox } from '@awc-ui/core/dist/components/md-checkbox.js';
 import { defineCustomElement as defineMdChip } from '@awc-ui/core/dist/components/md-chip.js';
 import { defineCustomElement as defineMdColorPicker } from '@awc-ui/core/dist/components/md-color-picker.js';
@@ -251,23 +252,23 @@ export class MdAreaChart {
 
 
 import type { MdChartClickDetail as IMdAreaChartMdChartClickDetail } from '@awc-ui/core/dist/components';
-import type { MdChartSeries as IMdAreaChartMdChartSeries } from '@awc-ui/core/dist/components';
+import type { MdChartSeriesData as IMdAreaChartMdChartSeriesData } from '@awc-ui/core/dist/components';
 import type { MdChartAxisClickDetail as IMdAreaChartMdChartAxisClickDetail } from '@awc-ui/core/dist/components';
 import type { MdChartHoverDetail as IMdAreaChartMdChartHoverDetail } from '@awc-ui/core/dist/components';
 
 export declare interface MdAreaChart extends Components.MdAreaChart {
 
-  mdMarkerClick: EventEmitter<CustomEvent<IMdAreaChartMdChartClickDetail<IMdAreaChartMdChartSeries>>>;
+  mdMarkerClick: EventEmitter<CustomEvent<IMdAreaChartMdChartClickDetail<IMdAreaChartMdChartSeriesData>>>;
   /**
    * Fires when a series' drawn line is clicked *between* its data points (a
 click on a point emits `mdMarkerClick` instead).
    */
-  mdLineClick: EventEmitter<CustomEvent<IMdAreaChartMdChartClickDetail<IMdAreaChartMdChartSeries>>>;
+  mdLineClick: EventEmitter<CustomEvent<IMdAreaChartMdChartClickDetail<IMdAreaChartMdChartSeriesData>>>;
   /**
    * Fires when a series' filled area is clicked — the band between its line
 and its base (its own band when stacked), excluding its line and points.
    */
-  mdAreaClick: EventEmitter<CustomEvent<IMdAreaChartMdChartClickDetail<IMdAreaChartMdChartSeries>>>;
+  mdAreaClick: EventEmitter<CustomEvent<IMdAreaChartMdChartClickDetail<IMdAreaChartMdChartSeriesData>>>;
   /**
    * Fires when the plot background is clicked (inside the plot, but not on a
 mark, line or area): the nearest x plus every visible series' value there.
@@ -433,12 +434,12 @@ export class MdBarChart {
 
 
 import type { MdChartClickDetail as IMdBarChartMdChartClickDetail } from '@awc-ui/core/dist/components';
-import type { MdChartSeries as IMdBarChartMdChartSeries } from '@awc-ui/core/dist/components';
+import type { MdChartSeriesData as IMdBarChartMdChartSeriesData } from '@awc-ui/core/dist/components';
 import type { MdChartHoverDetail as IMdBarChartMdChartHoverDetail } from '@awc-ui/core/dist/components';
 
 export declare interface MdBarChart extends Components.MdBarChart {
 
-  mdBarClick: EventEmitter<CustomEvent<IMdBarChartMdChartClickDetail<IMdBarChartMdChartSeries>>>;
+  mdBarClick: EventEmitter<CustomEvent<IMdBarChartMdChartClickDetail<IMdBarChartMdChartSeriesData>>>;
 
   mdLegendClick: EventEmitter<CustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>;
 
@@ -739,6 +740,31 @@ export declare interface MdCard extends Components.MdCard {
    */
   mdDragEnd: EventEmitter<CustomEvent<IMdCardMdCardDragDetail>>;
 }
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineMdChartSeries,
+  inputs: ['color', 'connectNulls', 'curve', 'dash', 'dashAfter', 'data', 'fill', 'hollow', 'label', 'lineWidth', 'markSize', 'overlay', 'pointColors', 'pointSymbols', 'pointWidths', 'range', 'seriesHidden', 'seriesId', 'showMarks', 'stack', 'stroke', 'symbol', 'widthRatio', 'yAxisIndex']
+})
+@Component({
+  selector: 'md-chart-series',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['color', 'connectNulls', 'curve', 'dash', 'dashAfter', 'data', 'fill', 'hollow', 'label', 'lineWidth', 'markSize', 'overlay', 'pointColors', 'pointSymbols', 'pointWidths', 'range', 'seriesHidden', 'seriesId', 'showMarks', 'stack', 'stroke', 'symbol', 'widthRatio', 'yAxisIndex'],
+  standalone: true
+})
+export class MdChartSeries {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    initializeSsrInputs(this);
+  }
+}
+
+
+export declare interface MdChartSeries extends Components.MdChartSeries {}
 
 
 @ProxyCmp({

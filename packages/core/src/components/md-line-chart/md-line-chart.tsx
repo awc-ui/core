@@ -11,6 +11,7 @@ import {
   Method,
   Watch,
 } from '@stencil/core';
+import { observeChartSeries } from '../../utils/charts/series-elements';
 import {
   buildChartSummary,
   buildDataTableHtml,
@@ -74,6 +75,13 @@ import {
 export class MdLineChart {
   @Element() el!: HTMLElement;
 
+  @State() private childSeries: MdChartXYSeries[] | undefined;
+  private disposeSeriesWatch?: () => void;
+
+  private get effectiveSeries(): MdChartXYSeries[] {
+    return this.childSeries ?? this.series;
+  }
+
   /** Optional chart title rendered above the plot. */
   @Prop() label: string = '';
 
@@ -95,7 +103,8 @@ export class MdLineChart {
    * irregular data needs: uneven sampling, or several series measured on
    * completely different dates. Set `xAxis.scale = 'time'` (or `'value'`) so
    * the gaps render proportionally; series carrying their own x need no
-   * `xAxis.data` at all.
+   * `xAxis.data` at all. Direct, unslotted `md-chart-series` children take
+   * precedence; this array remains the fallback when no such children exist.
    */
   @Prop() series: MdChartXYSeries[] = [];
 
@@ -381,6 +390,8 @@ export class MdLineChart {
 
   disconnectedCallback() {
     disconnectInteractionMotion(this);
+    this.disposeSeriesWatch?.();
+    this.disposeSeriesWatch = undefined;
     this.ro?.disconnect();
     this.ro = null;
     this.engine?.dispose();
@@ -532,7 +543,7 @@ export class MdLineChart {
    */
   private seriesKeys(): string[] {
     const seen = new Map<string, number>();
-    return this.series.map((s, i) => {
+    return this.effectiveSeries.map((s, i) => {
       const base = s.id != null ? `id:${s.id}` : s.label != null ? `label:${s.label}` : `pos:${i}`;
       const n = seen.get(base) ?? 0;
       seen.set(base, n + 1);
@@ -572,9 +583,9 @@ export class MdLineChart {
     const scale = this.xAxis?.scale ?? 'category';
     const axis = this.xAxis?.data;
     const c = this.mergeCache;
-    if (c && c.series === this.series && c.axis === axis && c.scale === scale) return c.out;
-    const out = normalizeSeriesX(this.series ?? [], axis, scale);
-    this.mergeCache = { series: this.series, axis, scale, out };
+    if (c && c.series === this.effectiveSeries && c.axis === axis && c.scale === scale) return c.out;
+    const out = normalizeSeriesX(this.effectiveSeries ?? [], axis, scale);
+    this.mergeCache = { series: this.effectiveSeries, axis, scale, out };
     return out;
   }
 
@@ -873,7 +884,7 @@ export class MdLineChart {
     // series that blips out of the feed for a frame must keep its toggle when it
     // returns. Growth is bounded in rememberLegendToggle instead.
     const keys = this.seriesKeys();
-    // Zoom is a view: slice what the engine draws, leave `this.series` alone.
+    // Zoom is a view: slice what the engine draws, leave `this.effectiveSeries` alone.
     // Anything index-addressed (dashAfter, pointSymbols, markIndices, markLines
     // on a category axis) is rebased into window coordinates, and anything that
     // falls outside the window is dropped.
@@ -893,7 +904,7 @@ export class MdLineChart {
     // addressed options (pointSymbols, dashAfter) are rebased onto it before
     // the zoom window rebases them again.
     const m = this.merged;
-    const series = this.series.map((s, i) => {
+    const series = this.effectiveSeries.map((s, i) => {
       const key = keys[i];
       const remembered = this.legendHidden.get(key);
       const toMerged = m.toMerged[i];
@@ -1020,7 +1031,7 @@ export class MdLineChart {
         this.rememberLegendToggle(item.seriesIndex, !!item.hidden);
         this.mdLegendClick.emit({
           seriesIndex: item.seriesIndex,
-          seriesId: this.series[item.seriesIndex]?.id,
+          seriesId: this.effectiveSeries[item.seriesIndex]?.id,
           selected: !item.hidden,
         });
       },
@@ -1056,7 +1067,7 @@ export class MdLineChart {
    * index, not the merged one).
    */
   private clickDetail(si: number, di: number, e: PointerEvent): MdChartClickDetail<MdChartXYSeries> | null {
-    const s = this.series[si];
+    const s = this.effectiveSeries[si];
     if (!s) return null;
     const abs = di + (this.zoomWin ? this.win().start : 0);
     const own = this.ownIndex(si, abs);
@@ -1100,7 +1111,7 @@ export class MdLineChart {
       const own = this.ownIndex(v.seriesIndex, abs);
       return {
         seriesIndex: v.seriesIndex,
-        seriesId: this.series[v.seriesIndex]?.id,
+        seriesId: this.effectiveSeries[v.seriesIndex]?.id,
         label: v.label,
         dataIndex: v.value == null ? -1 : own,
         value: v.value,
@@ -1115,9 +1126,9 @@ export class MdLineChart {
     const hp = this.engine?.getScene()?.hoverPoints;
     if (hp) return hp.map((h) => h.seriesIndex);
     const keys = this.seriesKeys();
-    return this.series
+    return this.effectiveSeries
       .map((_, i) => i)
-      .filter((i) => !(this.series[i].hidden ?? this.legendHidden.get(keys[i]) ?? false));
+      .filter((i) => !(this.effectiveSeries[i].hidden ?? this.legendHidden.get(keys[i]) ?? false));
   }
 
   private rebuildA11yTable() {
@@ -1132,7 +1143,7 @@ export class MdLineChart {
       xValueFormatter: this.xAxis?.valueFormatter ?? ((v: MdChartAxisValue) => defaultValueFormatter(v, this.locale)),
       locale: this.locale,
       labels: this.tableLabels,
-      series: this.series.map((s, i) => ({ label: s.label, data: m.data[i] ?? [] })),
+      series: this.effectiveSeries.map((s, i) => ({ label: s.label, data: m.data[i] ?? [] })),
       valueFormatter: this.valueFormatter,
     });
   }
@@ -1199,7 +1210,7 @@ export class MdLineChart {
       buildChartSummary({
         title: this.label,
         chartType: this.area ? 'area' : 'line',
-        seriesCount: this.series.length,
+        seriesCount: this.effectiveSeries.length,
         xMin: xValues[0] as MdChartAxisValue | undefined,
         xMax: xValues[xValues.length - 1] as MdChartAxisValue | undefined,
         locale: this.locale,
@@ -1207,7 +1218,7 @@ export class MdLineChart {
 
     // While loading, the loader owns the box — an empty-state message under it
     // would just be the wrong answer to "where is my data?".
-    const empty = this.series.length === 0 && !this.loading;
+    const empty = this.effectiveSeries.length === 0 && !this.loading;
 
     return (
       <Host
@@ -1318,6 +1329,11 @@ export class MdLineChart {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    this.disposeSeriesWatch?.();
+    this.disposeSeriesWatch = observeChartSeries(this.el, series => {
+      this.childSeries = series;
+      this.onAnyPropChange();
+    });
   }
 
   componentShouldUpdate() {

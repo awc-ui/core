@@ -16,6 +16,7 @@ export const DIRECTIVES = [
   d.MdButton,
   d.MdButtonGroup,
   d.MdCard,
+  d.MdChartSeries,
   d.MdCheckbox,
   d.MdChip,
   d.MdColorPicker,

@@ -37,6 +37,7 @@ export type {
   MdChartMissingFormatter,
   MdChartRangeDatum,
   MdChartScaleType,
+  MdChartSeries,
   MdChartSummaryLabels,
   MdChartSymbol,
   MdChartTheme,

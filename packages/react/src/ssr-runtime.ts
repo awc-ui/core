@@ -23,6 +23,13 @@ const jsonArrayAttributes: Record<string, string | undefined> = {
   "md-transfer-list": "items",
 };
 
+// Nonvisual chart descriptors must retain their data while a parent wrapper
+// resolves and re-renders its children. The Core resolver reads these JSON forms.
+const chartSeriesJsonAttributes: Record<string, string | undefined> = {
+  data: 'data', range: 'range', pointSymbols: 'point-symbols',
+  pointColors: 'point-colors', pointWidths: 'point-widths',
+};
+
 function getSsrArrayAttribute(tag: string, attribute: string, value: unknown[]) {
   if (jsonArrayAttributes[tag] === attribute) return attribute;
   if (attribute === "value" && (tag === "md-autocomplete" || tag === "md-multi-select") &&
@@ -336,6 +343,12 @@ const E = {
     const componentProperty = Object.prototype.hasOwnProperty.call(e.properties, a);
     if (componentProperty) i[a] = o;
     if (o == null) continue;
+    const seriesAttribute = e.tagName === 'md-chart-series' && chartSeriesJsonAttributes[a];
+    if (seriesAttribute && typeof o === 'object') {
+      i[a] = o;
+      r += ` ${seriesAttribute}="${escapeAttribute(JSON.stringify(o))}"`;
+      continue;
+    }
     const c = e.properties[a] || E[a] || a;
     if (!/^[^\s"'<>/=]+$/.test(c)) continue;
     const arrayAttribute = Array.isArray(o) ? getSsrArrayAttribute(e.tagName, c, o) : undefined;
@@ -476,6 +489,10 @@ const S = async (e, t) => {
       return e;
     typeof e != "object" && (n = await e(t));
   }
+  // Keep the descriptor's serialized props when a parent resolves its children.
+  // Rebuilding this tag from the original React props drops arrays/maps and
+  // dashed aliases before the parent's hydrate pass reads the series.
+  if (l.isValidElement(n) && n.type === 'md-chart-series') return n;
   return !h(n) && !u(n) && l.isValidElement(n) && (n = await S(n.type, t)), n;
 };
 let y = null;

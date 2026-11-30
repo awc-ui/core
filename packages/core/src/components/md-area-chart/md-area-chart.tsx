@@ -11,6 +11,7 @@ import {
   Method,
   Watch,
 } from '@stencil/core';
+import { observeChartSeries } from '../../utils/charts/series-elements';
 import {
   buildChartSummary,
   buildDataTableHtml,
@@ -30,7 +31,7 @@ import {
   type MdChartClickDetail,
   type MdChartHoverDetail,
   type MdChartLegendPosition,
-  type MdChartSeries,
+  type MdChartSeries as MdChartSeriesData,
   type MdChartStackMode,
   type MdChartTitleAlign,
   type MdChartTooltipRenderer,
@@ -57,13 +58,21 @@ import {
 export class MdAreaChart {
   @Element() el!: HTMLElement;
 
+  @State() private childSeries: MdChartSeriesData[] | undefined;
+  private disposeSeriesWatch?: () => void;
+
+  private get effectiveSeries(): MdChartSeriesData[] {
+    return this.childSeries ?? this.series;
+  }
+
   @Prop() label: string = '';
 
   /** Sub-title, drawn under the title in the muted text colour. */
   @Prop() subtitle: string | undefined;
   /** Title alignment over the plot: `start` (left), `center`, or `end` (right). */
   @Prop({ attribute: 'title-align' }) titleAlign: MdChartTitleAlign = 'start';
-  @Prop() series: MdChartSeries[] = [];
+  /** Data fallback when no direct, unslotted `md-chart-series` children are present. */
+  @Prop() series: MdChartSeriesData[] = [];
   @Prop() xAxis: MdChartAxis | undefined;
   @Prop() yAxis: MdChartAxis | undefined;
   @Prop() curve: 'linear' | 'smooth' | 'monotone' | 'step' | 'step-before' | 'step-middle' = 'smooth';
@@ -164,15 +173,15 @@ export class MdAreaChart {
   /** Print each point's value as a data label beside its marker. */
   @Prop({ attribute: 'show-labels' }) showLabels: boolean = false;
 
-  @Event() mdMarkerClick!: EventEmitter<MdChartClickDetail<MdChartSeries>>;
+  @Event() mdMarkerClick!: EventEmitter<MdChartClickDetail<MdChartSeriesData>>;
 
   /** Fires when a series' drawn line is clicked *between* its data points (a
    *  click on a point emits `mdMarkerClick` instead). */
-  @Event() mdLineClick!: EventEmitter<MdChartClickDetail<MdChartSeries>>;
+  @Event() mdLineClick!: EventEmitter<MdChartClickDetail<MdChartSeriesData>>;
 
   /** Fires when a series' filled area is clicked — the band between its line
    *  and its base (its own band when stacked), excluding its line and points. */
-  @Event() mdAreaClick!: EventEmitter<MdChartClickDetail<MdChartSeries>>;
+  @Event() mdAreaClick!: EventEmitter<MdChartClickDetail<MdChartSeriesData>>;
 
   /** Fires when the plot background is clicked (inside the plot, but not on a
    *  mark, line or area): the nearest x plus every visible series' value there. */
@@ -247,7 +256,7 @@ export class MdAreaChart {
    *  collision so two series sharing a label do not share a toggle. */
   private seriesKeys(): string[] {
     const seen = new Map<string, number>();
-    return this.series.map((s, i) => {
+    return this.effectiveSeries.map((s, i) => {
       const base = s.id != null ? `id:${s.id}` : s.label != null ? `label:${s.label}` : `pos:${i}`;
       const n = seen.get(base) ?? 0;
       seen.set(base, n + 1);
@@ -282,6 +291,8 @@ export class MdAreaChart {
 
   disconnectedCallback() {
     disconnectInteractionMotion(this);
+    this.disposeSeriesWatch?.();
+    this.disposeSeriesWatch = undefined;
     this.ro?.disconnect();
     this.ro = null;
     this.engine?.dispose();
@@ -395,7 +406,7 @@ export class MdAreaChart {
 
   /** Number of datapoints along x — the longest series, or the axis if longer. */
   private dataLength(): number {
-    const longest = this.series.reduce(
+    const longest = this.effectiveSeries.reduce(
       (acc, s) => Math.max(acc, s.range?.length ?? s.data?.length ?? 0),
       0,
     );
@@ -662,7 +673,7 @@ export class MdAreaChart {
   private buildSpec(t: ReturnType<typeof readMdChartTheme>): LineChartSpec {
     const percentage = this.stack === 'percentage';
     const yFmt = (v: number) => (this.valueFormatter ? this.valueFormatter(v) : v.toLocaleString(this.locale || undefined));
-    // Zoom is a view: slice what the engine draws, leave `this.series` alone.
+    // Zoom is a view: slice what the engine draws, leave `this.effectiveSeries` alone.
     // Index-addressed options (pointSymbols) are rebased into window
     // coordinates, and anything outside the window is dropped.
     const zw = this.zoomWin ? this.win() : null;
@@ -679,7 +690,7 @@ export class MdAreaChart {
     };
     const keys = this.seriesKeys();
     return {
-      series: this.series.map((s, i) => ({
+      series: this.effectiveSeries.map((s, i) => ({
         label: s.label ?? `Series ${i + 1}`,
         color: resolveSeriesColor(this.el, s.color, pickPaletteColor(t.palette, i)),
         // A range series draws from its band; `data` only keeps the row count
@@ -762,7 +773,7 @@ export class MdAreaChart {
         this.rememberLegendToggle(item.seriesIndex, !!item.hidden);
         this.mdLegendClick.emit({
           seriesIndex: item.seriesIndex,
-          seriesId: this.series[item.seriesIndex]?.id,
+          seriesId: this.effectiveSeries[item.seriesIndex]?.id,
           selected: !item.hidden,
         });
       },
@@ -785,7 +796,7 @@ export class MdAreaChart {
           axisValue: this.xAxis?.data?.[abs],
           seriesValues: values.map((v) => ({
             seriesIndex: v.seriesIndex,
-            seriesId: this.series[v.seriesIndex]?.id,
+            seriesId: this.effectiveSeries[v.seriesIndex]?.id,
             label: v.label,
             dataIndex: v.value == null ? -1 : abs,
             value: v.value,
@@ -805,8 +816,8 @@ export class MdAreaChart {
 
   /** The payload shared by the three per-series click events (marker / line /
    *  area) — same shape, different gesture. */
-  private clickDetail(si: number, di: number, e: PointerEvent): MdChartClickDetail<MdChartSeries> | null {
-    const s = this.series[si];
+  private clickDetail(si: number, di: number, e: PointerEvent): MdChartClickDetail<MdChartSeriesData> | null {
+    const s = this.effectiveSeries[si];
     if (!s) return null;
     const abs = di + (this.zoomWin ? this.win().start : 0);
     return {
@@ -823,7 +834,7 @@ export class MdAreaChart {
   private visibleSeriesIndices(): number[] {
     const hp = this.engine?.getScene()?.hoverPoints;
     if (hp) return hp.map((h) => h.seriesIndex);
-    return this.series.map((_, i) => i).filter((i) => !this.series[i].hidden);
+    return this.effectiveSeries.map((_, i) => i).filter((i) => !this.effectiveSeries[i].hidden);
   }
 
   private rebuildA11yTable() {
@@ -834,7 +845,7 @@ export class MdAreaChart {
       xAxisData: this.xAxis?.data,
       xValueFormatter: this.xAxis?.valueFormatter ?? ((v: MdChartAxisValue) => defaultValueFormatter(v, this.locale)),
       locale: this.locale,
-      series: this.series,
+      series: this.effectiveSeries,
       valueFormatter: this.valueFormatter,
       labels: this.tableLabels,
     });
@@ -911,14 +922,14 @@ export class MdAreaChart {
       buildChartSummary({
         title: this.label,
         chartType: 'area',
-        seriesCount: this.series.length,
+        seriesCount: this.effectiveSeries.length,
         locale: this.locale,
         xMin: xValues[0] as MdChartAxisValue | undefined,
         xMax: xValues[xValues.length - 1] as MdChartAxisValue | undefined,
       });
     // While loading, the loader owns the box — an empty-state message under it
     // would just be the wrong answer to "where is my data?".
-    const empty = this.series.length === 0 && !this.loading;
+    const empty = this.effectiveSeries.length === 0 && !this.loading;
 
     return (
       <Host
@@ -1007,6 +1018,11 @@ export class MdAreaChart {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    this.disposeSeriesWatch?.();
+    this.disposeSeriesWatch = observeChartSeries(this.el, series => {
+      this.childSeries = series as MdChartSeriesData[] | undefined;
+      this.onAnyPropChange();
+    });
   }
 
   componentShouldUpdate() {

@@ -6,7 +6,7 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { MdAccordionDragDetail } from "./components/md-accordion/md-accordion";
-import { BarChartEngine, LineChartEngine, MdChartAnimation, MdChartAxis, MdChartAxisClickDetail, MdChartBarLayout, MdChartClickDetail, MdChartColorRole, MdChartCurve, MdChartDataPoint, MdChartHoverDetail, MdChartLegendPosition, MdChartMarkLine, MdChartSeries, MdChartStackMode, MdChartTitleAlign, MdChartTooltipRenderer, MdChartTooltipTrigger, MdChartXYSeries, PieChartEngine } from "./utils/charts";
+import { BarChartEngine, LineChartEngine, MdChartAnimation, MdChartAxis, MdChartAxisClickDetail, MdChartBarLayout, MdChartClickDetail, MdChartColorRole, MdChartCurve, MdChartDataPoint, MdChartDatum, MdChartHoverDetail, MdChartLegendPosition, MdChartLineStyle, MdChartMarkLine, MdChartRangeDatum, MdChartSeries as MdChartSeriesData, MdChartStackMode, MdChartSymbol, MdChartTitleAlign, MdChartTooltipRenderer, MdChartTooltipTrigger, MdChartXYSeries, PieChartEngine } from "./utils/charts";
 import { MdAutocompleteOption } from "./components/md-autocomplete/md-autocomplete";
 import { OptionRowSource, SelectOptionData, SelectOptionInit } from "./utils/select-options";
 import { FilterMode } from "./utils/wasm-option-store";
@@ -36,7 +36,7 @@ import { MdTimePickerChangeDetail, MdTimePickerFormat, MdTimePickerMode, MdTimeP
 import { Placement } from "./components/md-tooltip/md-tooltip";
 import { MdTransferListItem } from "./components/md-transfer-list/md-transfer-list";
 export { MdAccordionDragDetail } from "./components/md-accordion/md-accordion";
-export { BarChartEngine, LineChartEngine, MdChartAnimation, MdChartAxis, MdChartAxisClickDetail, MdChartBarLayout, MdChartClickDetail, MdChartColorRole, MdChartCurve, MdChartDataPoint, MdChartHoverDetail, MdChartLegendPosition, MdChartMarkLine, MdChartSeries, MdChartStackMode, MdChartTitleAlign, MdChartTooltipRenderer, MdChartTooltipTrigger, MdChartXYSeries, PieChartEngine } from "./utils/charts";
+export { BarChartEngine, LineChartEngine, MdChartAnimation, MdChartAxis, MdChartAxisClickDetail, MdChartBarLayout, MdChartClickDetail, MdChartColorRole, MdChartCurve, MdChartDataPoint, MdChartDatum, MdChartHoverDetail, MdChartLegendPosition, MdChartLineStyle, MdChartMarkLine, MdChartRangeDatum, MdChartSeries as MdChartSeriesData, MdChartStackMode, MdChartSymbol, MdChartTitleAlign, MdChartTooltipRenderer, MdChartTooltipTrigger, MdChartXYSeries, PieChartEngine } from "./utils/charts";
 export { MdAutocompleteOption } from "./components/md-autocomplete/md-autocomplete";
 export { OptionRowSource, SelectOptionData, SelectOptionInit } from "./utils/select-options";
 export { FilterMode } from "./utils/wasm-option-store";
@@ -407,9 +407,10 @@ export namespace Components {
         "resetZoom": () => Promise<void>;
         "resize": () => Promise<void>;
         /**
+          * Data fallback when no direct, unslotted `md-chart-series` children are present.
           * @default []
          */
-        "series": MdChartSeries[];
+        "series": MdChartSeriesData[];
         /**
           * Label each series at its last point, so the name follows the end of the band — for racing / progression charts.
           * @default false
@@ -978,9 +979,10 @@ export namespace Components {
         "resetZoom": () => Promise<void>;
         "resize": () => Promise<void>;
         /**
+          * Data fallback when no direct, unslotted `md-chart-series` children are present.
           * @default []
          */
-        "series": MdChartSeries[];
+        "series": MdChartSeriesData[];
         /**
           * Zoom to an absolute category range.
          */
@@ -1410,6 +1412,110 @@ export namespace Components {
           * @default 'elevated'
          */
         "variant": 'elevated' | 'filled' | 'outlined';
+    }
+    /**
+     * Declarative series data for md-line-chart, md-area-chart and md-bar-chart.
+     * Direct, unslotted children replace the parent's series array in DOM order.
+     * This is a nonvisual descriptor; assign arrays and maps as JavaScript properties.
+     */
+    interface MdChartSeries {
+        /**
+          * MD color role or CSS color for this series.
+         */
+        "color"?: MdChartColorRole | string;
+        /**
+          * Connect across null samples.
+         */
+        "connectNulls"?: boolean;
+        /**
+          * Per-series curve interpolation.
+         */
+        "curve"?: MdChartCurve;
+        /**
+          * Per-series stroke dash style.
+         */
+        "dash"?: MdChartLineStyle;
+        /**
+          * Data index after which the line is dashed.
+         */
+        "dashAfter"?: number;
+        /**
+          * Y values (number/null); md-line-chart also accepts {x,y} points and [x,y] tuples. Reassign to update.
+          * @default []
+         */
+        "data": MdChartDatum[];
+        /**
+          * Fill the series area; unset inherits the parent chart default.
+         */
+        "fill"?: boolean;
+        /**
+          * Hollow point markers.
+         */
+        "hollow"?: boolean;
+        /**
+          * Series name in legends/tooltips, separate from the parent chart's title.
+         */
+        "label"?: string;
+        /**
+          * Stroke width in CSS pixels.
+         */
+        "lineWidth"?: number;
+        /**
+          * Marker radius in CSS pixels.
+         */
+        "markSize"?: number;
+        /**
+          * Overlay bars instead of reserving a group position.
+         */
+        "overlay"?: boolean;
+        /**
+          * Colors indexed by data position. Assign as a property.
+         */
+        "pointColors"?: Record<number, MdChartColorRole | string>;
+        /**
+          * Marker symbols indexed by data position. Assign as a property.
+         */
+        "pointSymbols"?: Record<number, MdChartSymbol | string>;
+        /**
+          * Bar width ratios indexed by data position. Assign as a property.
+         */
+        "pointWidths"?: Record<number, number>;
+        /**
+          * Low/high range samples. Assign as a property and reassign to update.
+         */
+        "range"?: MdChartRangeDatum[];
+        /**
+          * Series visibility override. Standard DOM hidden does not hide a series.
+         */
+        "seriesHidden"?: boolean;
+        /**
+          * Stable series identity in events and legend state. Standard DOM id is unrelated.
+         */
+        "seriesId"?: string;
+        /**
+          * Show data-point markers.
+         */
+        "showMarks"?: boolean;
+        /**
+          * Stack group key, separate from the parent chart's stacking strategy.
+         */
+        "stack"?: string;
+        /**
+          * Draw the series outline; unset inherits the parent chart default.
+         */
+        "stroke"?: boolean;
+        /**
+          * Marker symbol or custom path.
+         */
+        "symbol"?: MdChartSymbol | (string & {});
+        /**
+          * Relative bar width for this series.
+         */
+        "widthRatio"?: number;
+        /**
+          * Index of the y-axis used by this series.
+         */
+        "yAxisIndex"?: number;
     }
     /**
      * `md-checkbox` — Material Design 3 checkbox (with tri-state / indeterminate).
@@ -2387,7 +2493,7 @@ export namespace Components {
         "resetZoom": () => Promise<void>;
         "resize": () => Promise<void>;
         /**
-          * Series array. Each entry is one line. Empty → empty state.  `data` is either a bare list of y values, positioned by index against `xAxis.data`, or a list of points carrying their own x — `{ x: '2021-11-13', y: 0.12 }` / `['2021-11-13', 0.12]`. Points are what irregular data needs: uneven sampling, or several series measured on completely different dates. Set `xAxis.scale = 'time'` (or `'value'`) so the gaps render proportionally; series carrying their own x need no `xAxis.data` at all.
+          * Series array. Each entry is one line. Empty → empty state.  `data` is either a bare list of y values, positioned by index against `xAxis.data`, or a list of points carrying their own x — `{ x: '2021-11-13', y: 0.12 }` / `['2021-11-13', 0.12]`. Points are what irregular data needs: uneven sampling, or several series measured on completely different dates. Set `xAxis.scale = 'time'` (or `'value'`) so the gaps render proportionally; series carrying their own x need no `xAxis.data` at all. Direct, unslotted `md-chart-series` children take precedence; this array remains the fallback when no such children exist.
           * @default []
          */
         "series": MdChartXYSeries[];
@@ -7697,9 +7803,9 @@ declare global {
         new (): HTMLMdAppBarElement;
     };
     interface HTMLMdAreaChartElementEventMap {
-        "mdMarkerClick": MdChartClickDetail<MdChartSeries>;
-        "mdLineClick": MdChartClickDetail<MdChartSeries>;
-        "mdAreaClick": MdChartClickDetail<MdChartSeries>;
+        "mdMarkerClick": MdChartClickDetail<MdChartSeriesData>;
+        "mdLineClick": MdChartClickDetail<MdChartSeriesData>;
+        "mdAreaClick": MdChartClickDetail<MdChartSeriesData>;
         "mdAxisClick": MdChartAxisClickDetail;
         "mdLegendClick": { seriesIndex: number; seriesId?: string; selected: boolean };
         "mdHover": MdChartHoverDetail;
@@ -7820,7 +7926,7 @@ declare global {
         new (): HTMLMdBadgeElement;
     };
     interface HTMLMdBarChartElementEventMap {
-        "mdBarClick": MdChartClickDetail<MdChartSeries>;
+        "mdBarClick": MdChartClickDetail<MdChartSeriesData>;
         "mdLegendClick": { seriesIndex: number; seriesId?: string; selected: boolean };
         "mdHover": MdChartHoverDetail;
         "mdReady": void;
@@ -7975,6 +8081,17 @@ declare global {
     var HTMLMdCardElement: {
         prototype: HTMLMdCardElement;
         new (): HTMLMdCardElement;
+    };
+    /**
+     * Declarative series data for md-line-chart, md-area-chart and md-bar-chart.
+     * Direct, unslotted children replace the parent's series array in DOM order.
+     * This is a nonvisual descriptor; assign arrays and maps as JavaScript properties.
+     */
+    interface HTMLMdChartSeriesElement extends Components.MdChartSeries, HTMLStencilElement {
+    }
+    var HTMLMdChartSeriesElement: {
+        prototype: HTMLMdChartSeriesElement;
+        new (): HTMLMdChartSeriesElement;
     };
     interface HTMLMdCheckboxElementEventMap {
         "mdChange": { checked: boolean; indeterminate: boolean };
@@ -9596,6 +9713,7 @@ declare global {
         "md-button": HTMLMdButtonElement;
         "md-button-group": HTMLMdButtonGroupElement;
         "md-card": HTMLMdCardElement;
+        "md-chart-series": HTMLMdChartSeriesElement;
         "md-checkbox": HTMLMdCheckboxElement;
         "md-chip": HTMLMdChipElement;
         "md-color-picker": HTMLMdColorPickerElement;
@@ -10045,7 +10163,7 @@ declare namespace LocalJSX {
         /**
           * Fires when a series' filled area is clicked — the band between its line and its base (its own band when stacked), excluding its line and points.
          */
-        "onMdAreaClick"?: (event: MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeries>>) => void;
+        "onMdAreaClick"?: (event: MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>) => void;
         /**
           * Fires when the plot background is clicked (inside the plot, but not on a mark, line or area): the nearest x plus every visible series' value there.
          */
@@ -10055,17 +10173,18 @@ declare namespace LocalJSX {
         /**
           * Fires when a series' drawn line is clicked *between* its data points (a click on a point emits `mdMarkerClick` instead).
          */
-        "onMdLineClick"?: (event: MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeries>>) => void;
-        "onMdMarkerClick"?: (event: MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeries>>) => void;
+        "onMdLineClick"?: (event: MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>) => void;
+        "onMdMarkerClick"?: (event: MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>) => void;
         "onMdReady"?: (event: MdAreaChartCustomEvent<void>) => void;
         /**
           * Fires when the zoom window changes (drag, slider or `setZoom`/`resetZoom`).
          */
         "onMdZoom"?: (event: MdAreaChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>) => void;
         /**
+          * Data fallback when no direct, unslotted `md-chart-series` children are present.
           * @default []
          */
-        "series"?: MdChartSeries[];
+        "series"?: MdChartSeriesData[];
         /**
           * Label each series at its last point, so the name follows the end of the band — for racing / progression charts.
           * @default false
@@ -10607,7 +10726,7 @@ declare namespace LocalJSX {
           * @default false
          */
         "noAnimation"?: boolean;
-        "onMdBarClick"?: (event: MdBarChartCustomEvent<MdChartClickDetail<MdChartSeries>>) => void;
+        "onMdBarClick"?: (event: MdBarChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>) => void;
         "onMdHover"?: (event: MdBarChartCustomEvent<MdChartHoverDetail>) => void;
         "onMdLegendClick"?: (event: MdBarChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>) => void;
         "onMdReady"?: (event: MdBarChartCustomEvent<void>) => void;
@@ -10629,9 +10748,10 @@ declare namespace LocalJSX {
          */
         "polarSweep"?: number;
         /**
+          * Data fallback when no direct, unslotted `md-chart-series` children are present.
           * @default []
          */
-        "series"?: MdChartSeries[];
+        "series"?: MdChartSeriesData[];
         /**
           * Show numeric data labels on each bar.
           * @default false
@@ -11103,6 +11223,110 @@ declare namespace LocalJSX {
           * @default 'elevated'
          */
         "variant"?: 'elevated' | 'filled' | 'outlined';
+    }
+    /**
+     * Declarative series data for md-line-chart, md-area-chart and md-bar-chart.
+     * Direct, unslotted children replace the parent's series array in DOM order.
+     * This is a nonvisual descriptor; assign arrays and maps as JavaScript properties.
+     */
+    interface MdChartSeries {
+        /**
+          * MD color role or CSS color for this series.
+         */
+        "color"?: MdChartColorRole | string;
+        /**
+          * Connect across null samples.
+         */
+        "connectNulls"?: boolean;
+        /**
+          * Per-series curve interpolation.
+         */
+        "curve"?: MdChartCurve;
+        /**
+          * Per-series stroke dash style.
+         */
+        "dash"?: MdChartLineStyle;
+        /**
+          * Data index after which the line is dashed.
+         */
+        "dashAfter"?: number;
+        /**
+          * Y values (number/null); md-line-chart also accepts {x,y} points and [x,y] tuples. Reassign to update.
+          * @default []
+         */
+        "data"?: MdChartDatum[];
+        /**
+          * Fill the series area; unset inherits the parent chart default.
+         */
+        "fill"?: boolean;
+        /**
+          * Hollow point markers.
+         */
+        "hollow"?: boolean;
+        /**
+          * Series name in legends/tooltips, separate from the parent chart's title.
+         */
+        "label"?: string;
+        /**
+          * Stroke width in CSS pixels.
+         */
+        "lineWidth"?: number;
+        /**
+          * Marker radius in CSS pixels.
+         */
+        "markSize"?: number;
+        /**
+          * Overlay bars instead of reserving a group position.
+         */
+        "overlay"?: boolean;
+        /**
+          * Colors indexed by data position. Assign as a property.
+         */
+        "pointColors"?: Record<number, MdChartColorRole | string>;
+        /**
+          * Marker symbols indexed by data position. Assign as a property.
+         */
+        "pointSymbols"?: Record<number, MdChartSymbol | string>;
+        /**
+          * Bar width ratios indexed by data position. Assign as a property.
+         */
+        "pointWidths"?: Record<number, number>;
+        /**
+          * Low/high range samples. Assign as a property and reassign to update.
+         */
+        "range"?: MdChartRangeDatum[];
+        /**
+          * Series visibility override. Standard DOM hidden does not hide a series.
+         */
+        "seriesHidden"?: boolean;
+        /**
+          * Stable series identity in events and legend state. Standard DOM id is unrelated.
+         */
+        "seriesId"?: string;
+        /**
+          * Show data-point markers.
+         */
+        "showMarks"?: boolean;
+        /**
+          * Stack group key, separate from the parent chart's stacking strategy.
+         */
+        "stack"?: string;
+        /**
+          * Draw the series outline; unset inherits the parent chart default.
+         */
+        "stroke"?: boolean;
+        /**
+          * Marker symbol or custom path.
+         */
+        "symbol"?: MdChartSymbol | (string & {});
+        /**
+          * Relative bar width for this series.
+         */
+        "widthRatio"?: number;
+        /**
+          * Index of the y-axis used by this series.
+         */
+        "yAxisIndex"?: number;
     }
     /**
      * `md-checkbox` — Material Design 3 checkbox (with tri-state / indeterminate).
@@ -12141,7 +12365,7 @@ declare namespace LocalJSX {
          */
         "onMdZoom"?: (event: MdLineChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>) => void;
         /**
-          * Series array. Each entry is one line. Empty → empty state.  `data` is either a bare list of y values, positioned by index against `xAxis.data`, or a list of points carrying their own x — `{ x: '2021-11-13', y: 0.12 }` / `['2021-11-13', 0.12]`. Points are what irregular data needs: uneven sampling, or several series measured on completely different dates. Set `xAxis.scale = 'time'` (or `'value'`) so the gaps render proportionally; series carrying their own x need no `xAxis.data` at all.
+          * Series array. Each entry is one line. Empty → empty state.  `data` is either a bare list of y values, positioned by index against `xAxis.data`, or a list of points carrying their own x — `{ x: '2021-11-13', y: 0.12 }` / `['2021-11-13', 0.12]`. Points are what irregular data needs: uneven sampling, or several series measured on completely different dates. Set `xAxis.scale = 'time'` (or `'value'`) so the gaps render proportionally; series carrying their own x need no `xAxis.data` at all. Direct, unslotted `md-chart-series` children take precedence; this array remains the fallback when no such children exist.
           * @default []
          */
         "series"?: MdChartXYSeries[];
@@ -17417,6 +17641,32 @@ declare namespace LocalJSX {
         "fullHeight": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
+    interface MdChartSeriesAttributes {
+        "label": string;
+        "data": string;
+        "stroke": boolean;
+        "fill": boolean;
+        "range": string;
+        "color": MdChartColorRole | string;
+        "stack": string;
+        "curve": MdChartCurve;
+        "dash": MdChartLineStyle;
+        "seriesHidden": boolean;
+        "connectNulls": boolean;
+        "showMarks": boolean;
+        "symbol": MdChartSymbol | (string & {});
+        "pointSymbols": string;
+        "pointColors": string;
+        "pointWidths": string;
+        "overlay": boolean;
+        "widthRatio": number;
+        "seriesId": string;
+        "yAxisIndex": number;
+        "dashAfter": number;
+        "hollow": boolean;
+        "lineWidth": number;
+        "markSize": number;
+    }
     interface MdCheckboxAttributes {
         "valueMissingLabel": string;
         "error": boolean;
@@ -18521,6 +18771,7 @@ declare namespace LocalJSX {
         "md-button": Omit<MdButton, keyof MdButtonAttributes> & { [K in keyof MdButton & keyof MdButtonAttributes]?: MdButton[K] } & { [K in keyof MdButton & keyof MdButtonAttributes as `attr:${K}`]?: MdButtonAttributes[K] } & { [K in keyof MdButton & keyof MdButtonAttributes as `prop:${K}`]?: MdButton[K] };
         "md-button-group": Omit<MdButtonGroup, keyof MdButtonGroupAttributes> & { [K in keyof MdButtonGroup & keyof MdButtonGroupAttributes]?: MdButtonGroup[K] } & { [K in keyof MdButtonGroup & keyof MdButtonGroupAttributes as `attr:${K}`]?: MdButtonGroupAttributes[K] } & { [K in keyof MdButtonGroup & keyof MdButtonGroupAttributes as `prop:${K}`]?: MdButtonGroup[K] };
         "md-card": Omit<MdCard, keyof MdCardAttributes> & { [K in keyof MdCard & keyof MdCardAttributes]?: MdCard[K] } & { [K in keyof MdCard & keyof MdCardAttributes as `attr:${K}`]?: MdCardAttributes[K] } & { [K in keyof MdCard & keyof MdCardAttributes as `prop:${K}`]?: MdCard[K] };
+        "md-chart-series": Omit<MdChartSeries, keyof MdChartSeriesAttributes> & { [K in keyof MdChartSeries & keyof MdChartSeriesAttributes]?: MdChartSeries[K] } & { [K in keyof MdChartSeries & keyof MdChartSeriesAttributes as `attr:${K}`]?: MdChartSeriesAttributes[K] } & { [K in keyof MdChartSeries & keyof MdChartSeriesAttributes as `prop:${K}`]?: MdChartSeries[K] };
         "md-checkbox": Omit<MdCheckbox, keyof MdCheckboxAttributes> & { [K in keyof MdCheckbox & keyof MdCheckboxAttributes]?: MdCheckbox[K] } & { [K in keyof MdCheckbox & keyof MdCheckboxAttributes as `attr:${K}`]?: MdCheckboxAttributes[K] } & { [K in keyof MdCheckbox & keyof MdCheckboxAttributes as `prop:${K}`]?: MdCheckbox[K] };
         "md-chip": Omit<MdChip, keyof MdChipAttributes> & { [K in keyof MdChip & keyof MdChipAttributes]?: MdChip[K] } & { [K in keyof MdChip & keyof MdChipAttributes as `attr:${K}`]?: MdChipAttributes[K] } & { [K in keyof MdChip & keyof MdChipAttributes as `prop:${K}`]?: MdChip[K] };
         "md-color-picker": Omit<MdColorPicker, keyof MdColorPickerAttributes> & { [K in keyof MdColorPicker & keyof MdColorPickerAttributes]?: MdColorPicker[K] } & { [K in keyof MdColorPicker & keyof MdColorPickerAttributes as `attr:${K}`]?: MdColorPickerAttributes[K] } & { [K in keyof MdColorPicker & keyof MdColorPickerAttributes as `prop:${K}`]?: MdColorPicker[K] };
@@ -18695,6 +18946,12 @@ declare module "@stencil/core" {
             "md-button": LocalJSX.IntrinsicElements["md-button"] & JSXBase.HTMLAttributes<HTMLMdButtonElement>;
             "md-button-group": LocalJSX.IntrinsicElements["md-button-group"] & JSXBase.HTMLAttributes<HTMLMdButtonGroupElement>;
             "md-card": LocalJSX.IntrinsicElements["md-card"] & JSXBase.HTMLAttributes<HTMLMdCardElement>;
+            /**
+             * Declarative series data for md-line-chart, md-area-chart and md-bar-chart.
+             * Direct, unslotted children replace the parent's series array in DOM order.
+             * This is a nonvisual descriptor; assign arrays and maps as JavaScript properties.
+             */
+            "md-chart-series": LocalJSX.IntrinsicElements["md-chart-series"] & JSXBase.HTMLAttributes<HTMLMdChartSeriesElement>;
             /**
              * `md-checkbox` — Material Design 3 checkbox (with tri-state / indeterminate).
              * Form-associated: inside a `<form>` it submits its `value` under `name` when

@@ -10,14 +10,14 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdAreaChartCustomEvent, MdChartAxisClickDetail, MdChartClickDetail, MdChartHoverDetail, MdChartSeries } from "@awc-ui/core";
+import type { MdAreaChartCustomEvent, MdChartAxisClickDetail, MdChartClickDetail, MdChartHoverDetail, MdChartSeriesData } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
 import { MdAreaChart as MdAreaChartElement, defineCustomElement as defineMdAreaChart } from "@awc-ui/core/dist/components/md-area-chart.js";
 
 export type MdAreaChartEvents = {
-    onMdMarkerClick: EventName<MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeries>>>,
-    onMdLineClick: EventName<MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeries>>>,
-    onMdAreaClick: EventName<MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeries>>>,
+    onMdMarkerClick: EventName<MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
+    onMdLineClick: EventName<MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
+    onMdAreaClick: EventName<MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
     onMdAxisClick: EventName<MdAreaChartCustomEvent<MdChartAxisClickDetail>>,
     onMdLegendClick: EventName<MdAreaChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>,
     onMdHover: EventName<MdAreaChartCustomEvent<MdChartHoverDetail>>,

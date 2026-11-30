@@ -19,6 +19,7 @@ import { defineCustomElement as defineMdBreadcrumbs } from '@awc-ui/core/dist/co
 import { defineCustomElement as defineMdButton } from '@awc-ui/core/dist/components/md-button.js';
 import { defineCustomElement as defineMdButtonGroup } from '@awc-ui/core/dist/components/md-button-group.js';
 import { defineCustomElement as defineMdCard } from '@awc-ui/core/dist/components/md-card.js';
+import { defineCustomElement as defineMdChartSeries } from '@awc-ui/core/dist/components/md-chart-series.js';
 import { defineCustomElement as defineMdCheckbox } from '@awc-ui/core/dist/components/md-checkbox.js';
 import { defineCustomElement as defineMdChip } from '@awc-ui/core/dist/components/md-chip.js';
 import { defineCustomElement as defineMdColorPicker } from '@awc-ui/core/dist/components/md-color-picker.js';
@@ -426,6 +427,34 @@ export const MdCard = /*@__PURE__*/ defineContainer<JSX.MdCard>('md-card', {"var
   'mdDragStart',
   'mdDragMove',
   'mdDragEnd'
+]);
+
+
+export const MdChartSeries = /*@__PURE__*/ defineContainer<JSX.MdChartSeries>('md-chart-series', {"label":"label","data":"data","stroke":"stroke","fill":"fill","range":"range","color":"color","stack":"stack","curve":"curve","dash":"dash","seriesHidden":"series-hidden","connectNulls":"connect-nulls","showMarks":"show-marks","symbol":"symbol","pointSymbols":"point-symbols","pointColors":"point-colors","pointWidths":"point-widths","overlay":"overlay","widthRatio":"width-ratio","seriesId":"series-id","yAxisIndex":"y-axis-index","dashAfter":"dash-after","hollow":"hollow","lineWidth":"line-width","markSize":"mark-size"}, defineMdChartSeries, [
+  'label',
+  'data',
+  'stroke',
+  'fill',
+  'range',
+  'color',
+  'stack',
+  'curve',
+  'dash',
+  'seriesHidden',
+  'connectNulls',
+  'showMarks',
+  'symbol',
+  'pointSymbols',
+  'pointColors',
+  'pointWidths',
+  'overlay',
+  'widthRatio',
+  'seriesId',
+  'yAxisIndex',
+  'dashAfter',
+  'hollow',
+  'lineWidth',
+  'markSize'
 ]);
 
 

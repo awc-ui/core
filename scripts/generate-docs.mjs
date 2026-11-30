@@ -68,6 +68,7 @@ const DATA_ROOT = join(ROOT, 'apps/docs/src/data');
 const SUB_COMPONENT_PARENT = {
   'md-accordion-item': 'md-accordion',
   'md-breadcrumb-item': 'md-breadcrumbs',
+  'md-chart-series': 'md-line-chart',
   'md-fab-menu-item': 'md-fab-menu',
   'md-list-item': 'md-list',
   'md-menu-item': 'md-menu',
@@ -159,7 +160,8 @@ function jsonImportedByAPage(slug) {
 
 function hasPage(tag) {
   const slug = tagToSlug(tag);
-  return existsSync(join(PAGES_DIR, `${slug}.mdx`)) || jsonImportedByAPage(slug);
+  return existsSync(join(PAGES_DIR, `${slug}.mdx`)) || jsonImportedByAPage(slug)
+    || (SUB_COMPONENT_PARENT[tag] ? hasPage(SUB_COMPONENT_PARENT[tag]) : false);
 }
 
 /* ------------------------------------------------------------------ */
@@ -391,6 +393,11 @@ function collectTypeModels(component) {
 
 function parseTsx(source) {
   const component = { props: [], events: [], methods: [], slots: [], cssParts: [], dependencies: [] };
+  const importAliases = new Map();
+  for (const block of source.matchAll(/import\s+(?:type\s+)?\{([\s\S]*?)\}\s+from\s+['"][^'"]+['"]/g)) {
+    for (const alias of block[1].matchAll(/(?:\btype\s+)?(\w+)\s+as\s+(\w+)/g)) importAliases.set(alias[2], alias[1]);
+  }
+  const publicType = value => value.replace(/\b[A-Za-z_$][\w$]*\b/g, name => importAliases.get(name) ?? name);
   let normalized = collapseMultilineProps(source);
 
   // Brace-balanced scan, NOT /@Component\(\{([^}]+)\}\)/. That pattern stops at
@@ -443,7 +450,7 @@ function parseTsx(source) {
     if (propMatch) {
       const [, decArgs, name, rawType, rawDefault] = propMatch;
       const explicitAttr = decArgs.match(/attribute:\s*'([^']+)'/)?.[1];
-      const type = rawType.trim();
+      const type = publicType(rawType.trim());
       component.props.push({
         name,
         // An explicit `attribute:` always wins; otherwise only derive one when
@@ -567,7 +574,7 @@ function parseTsx(source) {
   for (const m of source.matchAll(EVENT_RE)) {
     component.events.push({
       name: m[2],
-      detail: m[3].replace(/\s+/g, ' ').trim(),
+      detail: publicType(m[3].replace(/\s+/g, ' ').trim()),
     });
   }
 

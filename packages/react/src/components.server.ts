@@ -10,7 +10,7 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent, type HydrateModule, type SerializeShadowRootOptions } from './ssr-runtime.js';
 
-import { type MdAccordionCustomEvent, type MdAccordionDragDetail, type MdAccordionItemCustomEvent, type MdAppBarCustomEvent, type MdAreaChartCustomEvent, type MdAutocompleteCustomEvent, type MdAvatarCustomEvent, type MdBarChartCustomEvent, type MdBottomSheetCustomEvent, type MdBreadcrumbItemCustomEvent, type MdBreadcrumbSelectDetail, type MdBreadcrumbsCustomEvent, type MdBreadcrumbsExpandDetail, type MdButtonChangeDetail, type MdButtonClickDetail, type MdButtonCustomEvent, type MdButtonGroupChangeDetail, type MdButtonGroupCustomEvent, type MdCardCustomEvent, type MdCardDragDetail, type MdChartAxisClickDetail, type MdChartClickDetail, type MdChartHoverDetail, type MdChartSeries, type MdChartXYSeries, type MdCheckboxCustomEvent, type MdChipCustomEvent, type MdColorPickerCustomEvent, type MdDatePickerChangeDetail, type MdDatePickerCustomEvent, type MdDatePickerMenuOpenDetail, type MdDatePickerMenuSelectDetail, type MdDatePickerModeChangeDetail, type MdDatePickerSelectedDetail, type MdDatePickerViewChangeDetail, type MdDialogCustomEvent, type MdFabCustomEvent, type MdFabMenuCustomEvent, type MdFabMenuItemCustomEvent, type MdIconButtonCustomEvent, type MdLineChartCustomEvent, type MdListCustomEvent, type MdListItemCustomEvent, type MdListItemExpandDetail, type MdListSelectDetail, type MdMenuCustomEvent, type MdMenuItemCustomEvent, type MdMultiSelectCustomEvent, type MdNavigationBarCustomEvent, type MdNavigationRailCustomEvent, type MdNavigationRailTabCustomEvent, type MdNavigationTabCustomEvent, type MdNumberFieldChangeDetail, type MdNumberFieldCustomEvent, type MdOrganizationChartCustomEvent, type MdOtpFieldCompleteDetail, type MdOtpFieldCustomEvent, type MdOtpFieldInvalidDetail, type MdOtpFieldValidityDetail, type MdPieChartCustomEvent, type MdPieDatum, type MdProgressIndicatorCustomEvent, type MdRadioCustomEvent, type MdRatingCustomEvent, type MdSearchCustomEvent, type MdSearchLeadingIconClickDetail, type MdSearchTrailingIconClickDetail, type MdSegmentedButtonCustomEvent, type MdSegmentedButtonSetCustomEvent, type MdSelectCustomEvent, type MdSelectOptionCustomEvent, type MdSideSheetCustomEvent, type MdSliderCustomEvent, type MdSliderDragDetail, type MdSliderThumbDetail, type MdSliderValueDetail, type MdSnackbarCustomEvent, type MdSparklineCustomEvent, type MdSplitButtonCustomEvent, type MdStepCustomEvent, type MdStepperCustomEvent, type MdSubMenuItemCustomEvent, type MdSwitchCustomEvent, type MdTabCustomEvent, type MdTableCustomEvent, type MdTablePaginationCustomEvent, type MdTableRowCustomEvent, type MdTableSelectionState, type MdTableSortLabelCustomEvent, type MdTableSortState, type MdTabsCustomEvent, type MdTextFieldCustomEvent, type MdTimePickerChangeDetail, type MdTimePickerCustomEvent, type MdTimePickerModeChangeDetail, type MdTooltipCustomEvent, type MdTransferListCustomEvent, type OrgChartSelectionChangeDetail, type OrgChartToggleDetail } from "@awc-ui/core";
+import { type MdAccordionCustomEvent, type MdAccordionDragDetail, type MdAccordionItemCustomEvent, type MdAppBarCustomEvent, type MdAreaChartCustomEvent, type MdAutocompleteCustomEvent, type MdAvatarCustomEvent, type MdBarChartCustomEvent, type MdBottomSheetCustomEvent, type MdBreadcrumbItemCustomEvent, type MdBreadcrumbSelectDetail, type MdBreadcrumbsCustomEvent, type MdBreadcrumbsExpandDetail, type MdButtonChangeDetail, type MdButtonClickDetail, type MdButtonCustomEvent, type MdButtonGroupChangeDetail, type MdButtonGroupCustomEvent, type MdCardCustomEvent, type MdCardDragDetail, type MdChartAxisClickDetail, type MdChartClickDetail, type MdChartHoverDetail, type MdChartSeriesData, type MdChartXYSeries, type MdCheckboxCustomEvent, type MdChipCustomEvent, type MdColorPickerCustomEvent, type MdDatePickerChangeDetail, type MdDatePickerCustomEvent, type MdDatePickerMenuOpenDetail, type MdDatePickerMenuSelectDetail, type MdDatePickerModeChangeDetail, type MdDatePickerSelectedDetail, type MdDatePickerViewChangeDetail, type MdDialogCustomEvent, type MdFabCustomEvent, type MdFabMenuCustomEvent, type MdFabMenuItemCustomEvent, type MdIconButtonCustomEvent, type MdLineChartCustomEvent, type MdListCustomEvent, type MdListItemCustomEvent, type MdListItemExpandDetail, type MdListSelectDetail, type MdMenuCustomEvent, type MdMenuItemCustomEvent, type MdMultiSelectCustomEvent, type MdNavigationBarCustomEvent, type MdNavigationRailCustomEvent, type MdNavigationRailTabCustomEvent, type MdNavigationTabCustomEvent, type MdNumberFieldChangeDetail, type MdNumberFieldCustomEvent, type MdOrganizationChartCustomEvent, type MdOtpFieldCompleteDetail, type MdOtpFieldCustomEvent, type MdOtpFieldInvalidDetail, type MdOtpFieldValidityDetail, type MdPieChartCustomEvent, type MdPieDatum, type MdProgressIndicatorCustomEvent, type MdRadioCustomEvent, type MdRatingCustomEvent, type MdSearchCustomEvent, type MdSearchLeadingIconClickDetail, type MdSearchTrailingIconClickDetail, type MdSegmentedButtonCustomEvent, type MdSegmentedButtonSetCustomEvent, type MdSelectCustomEvent, type MdSelectOptionCustomEvent, type MdSideSheetCustomEvent, type MdSliderCustomEvent, type MdSliderDragDetail, type MdSliderThumbDetail, type MdSliderValueDetail, type MdSnackbarCustomEvent, type MdSparklineCustomEvent, type MdSplitButtonCustomEvent, type MdStepCustomEvent, type MdStepperCustomEvent, type MdSubMenuItemCustomEvent, type MdSwitchCustomEvent, type MdTabCustomEvent, type MdTableCustomEvent, type MdTablePaginationCustomEvent, type MdTableRowCustomEvent, type MdTableSelectionState, type MdTableSortLabelCustomEvent, type MdTableSortState, type MdTabsCustomEvent, type MdTextFieldCustomEvent, type MdTimePickerChangeDetail, type MdTimePickerCustomEvent, type MdTimePickerModeChangeDetail, type MdTooltipCustomEvent, type MdTransferListCustomEvent, type OrgChartSelectionChangeDetail, type OrgChartToggleDetail } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
 import { MdAccordionItem as MdAccordionItemElement } from "@awc-ui/core/dist/components/md-accordion-item.js";
 import { MdAccordion as MdAccordionElement } from "@awc-ui/core/dist/components/md-accordion.js";
@@ -26,6 +26,7 @@ import { MdBreadcrumbs as MdBreadcrumbsElement } from "@awc-ui/core/dist/compone
 import { MdButtonGroup as MdButtonGroupElement } from "@awc-ui/core/dist/components/md-button-group.js";
 import { MdButton as MdButtonElement } from "@awc-ui/core/dist/components/md-button.js";
 import { MdCard as MdCardElement } from "@awc-ui/core/dist/components/md-card.js";
+import { MdChartSeries as MdChartSeriesElement } from "@awc-ui/core/dist/components/md-chart-series.js";
 import { MdCheckbox as MdCheckboxElement } from "@awc-ui/core/dist/components/md-checkbox.js";
 import { MdChip as MdChipElement } from "@awc-ui/core/dist/components/md-chip.js";
 import { MdColorPicker as MdColorPickerElement } from "@awc-ui/core/dist/components/md-color-picker.js";
@@ -183,9 +184,9 @@ export const MdAppBar: StencilReactComponent<MdAppBarElement, MdAppBarEvents, Co
 });
 
 export type MdAreaChartEvents = {
-    onMdMarkerClick: EventName<MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeries>>>,
-    onMdLineClick: EventName<MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeries>>>,
-    onMdAreaClick: EventName<MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeries>>>,
+    onMdMarkerClick: EventName<MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
+    onMdLineClick: EventName<MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
+    onMdAreaClick: EventName<MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
     onMdAxisClick: EventName<MdAreaChartCustomEvent<MdChartAxisClickDetail>>,
     onMdLegendClick: EventName<MdAreaChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>,
     onMdHover: EventName<MdAreaChartCustomEvent<MdChartHoverDetail>>,
@@ -334,7 +335,7 @@ export const MdBadge: StencilReactComponent<MdBadgeElement, MdBadgeEvents, Compo
 });
 
 export type MdBarChartEvents = {
-    onMdBarClick: EventName<MdBarChartCustomEvent<MdChartClickDetail<MdChartSeries>>>,
+    onMdBarClick: EventName<MdBarChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
     onMdLegendClick: EventName<MdBarChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>,
     onMdHover: EventName<MdBarChartCustomEvent<MdChartHoverDetail>>,
     onMdReady: EventName<MdBarChartCustomEvent<void>>,
@@ -527,6 +528,41 @@ export const MdCard: StencilReactComponent<MdCardElement, MdCardEvents, Componen
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.MdCard as StencilReactComponent<MdCardElement, MdCardEvents, Components.MdCard>,
+    serializeShadowRoot
+});
+
+export type MdChartSeriesEvents = NonNullable<unknown>;
+
+export const MdChartSeries: StencilReactComponent<MdChartSeriesElement, MdChartSeriesEvents, Components.MdChartSeries> = /*@__PURE__*/ createComponent<MdChartSeriesElement, MdChartSeriesEvents, Components.MdChartSeries>({
+    tagName: 'md-chart-series',
+    properties: {
+        label: 'label',
+        data: 'data',
+        stroke: 'stroke',
+        fill: 'fill',
+        range: 'range',
+        color: 'color',
+        stack: 'stack',
+        curve: 'curve',
+        dash: 'dash',
+        seriesHidden: 'series-hidden',
+        connectNulls: 'connect-nulls',
+        showMarks: 'show-marks',
+        symbol: 'symbol',
+        pointSymbols: 'point-symbols',
+        pointColors: 'point-colors',
+        pointWidths: 'point-widths',
+        overlay: 'overlay',
+        widthRatio: 'width-ratio',
+        seriesId: 'series-id',
+        yAxisIndex: 'y-axis-index',
+        dashAfter: 'dash-after',
+        hollow: 'hollow',
+        lineWidth: 'line-width',
+        markSize: 'mark-size'
+    },
+    hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
+    clientModule: clientComponents.MdChartSeries as StencilReactComponent<MdChartSeriesElement, MdChartSeriesEvents, Components.MdChartSeries>,
     serializeShadowRoot
 });
 
