@@ -194,6 +194,10 @@ export const catalogFixture = `
     <md-line-chart style="width:300px;height:180px" label="Line chart"></md-line-chart>
     <md-pie-chart style="width:300px;height:180px" label="Pie chart"></md-pie-chart>
     <md-sparkline style="width:180px" height="80px"></md-sparkline>
+    <!-- Data-only elements mount independently without changing the existing chart fixtures. -->
+    <md-chart-series label="Weekly totals" data="[2,4,3]"></md-chart-series>
+    <md-pie-slice label="Completed" value="3"></md-pie-slice>
+    <md-sparkline-point label="Missing value" value="null"></md-sparkline-point>
     <md-organization-chart nodes='[{"id":"lead","name":"Ada Lovelace","children":[{"id":"eng","name":"Grace Hopper"}]}]'></md-organization-chart>
   </section>
 `;

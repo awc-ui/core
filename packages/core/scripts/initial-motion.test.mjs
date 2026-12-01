@@ -383,6 +383,15 @@ for (const entry of Object.keys(entries)) {
     const page = await fixturePage(t, catalogFixture, { preUpgrade: entry === 'lazy loader' });
     await boot(page, entry, catalogTags);
     await waitForHosts(page, catalogTags);
+    const descriptors = await page.evaluate(() =>
+      [...document.querySelectorAll('md-chart-series, md-pie-slice, md-sparkline-point')].map((element) => ({
+        tag: element.localName, display: getComputedStyle(element).display,
+      })));
+    assert.deepEqual(descriptors, [
+      { tag: 'md-chart-series', display: 'none' },
+      { tag: 'md-pie-slice', display: 'none' },
+      { tag: 'md-sparkline-point', display: 'none' },
+    ], 'data-only chart descriptors must remain nonvisual');
     await observeInitialFrames(page);
     await assertAuthoredState(page);
     await assertStableFrames(page);
