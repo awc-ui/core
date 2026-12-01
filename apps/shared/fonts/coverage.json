@@ -8,7 +8,7 @@
   "subsetGlyphs": 285,
   "sourceLigatures": 4167,
   "selectedLigatures": 165,
-  "sourceFilesScanned": 244,
+  "sourceFilesScanned": 252,
   "axes": [
     [
       "FILL",
@@ -172,7 +172,7 @@
         "packages/core/src/components/md-autocomplete/md-autocomplete.tsx",
         "packages/core/src/components/md-breadcrumb-item/md-breadcrumb-item.tsx"
       ],
-      "sourceFileCount": 30
+      "sourceFileCount": 33
     },
     "build": {
       "glyph": "build",
@@ -679,7 +679,7 @@
         "apps/test-angular/src/app/reactive-form.component.ts",
         "apps/test-angular/src/tokens.css"
       ],
-      "sourceFileCount": 50
+      "sourceFileCount": 55
     },
     "last_page": {
       "glyph": "last_page",
@@ -734,9 +734,10 @@
     "map": {
       "glyph": "map",
       "sourceExamples": [
-        "apps/test-react/src/App.tsx"
+        "apps/test-react/src/App.tsx",
+        "packages/core/src/utils/charts/series-elements.ts"
       ],
-      "sourceFileCount": 1
+      "sourceFileCount": 2
     },
     "margin": {
       "glyph": "margin",
@@ -1096,7 +1097,7 @@
         "apps/test-angular/src/tokens.css",
         "packages/core/src/components/md-accordion-item/md-accordion-item.tsx"
       ],
-      "sourceFileCount": 83
+      "sourceFileCount": 86
     },
     "share": {
       "glyph": "share",
@@ -1160,7 +1161,7 @@
         "packages/core/src/components/md-area-chart/md-area-chart.tsx",
         "packages/core/src/components/md-bar-chart/md-bar-chart.tsx"
       ],
-      "sourceFileCount": 6
+      "sourceFileCount": 8
     },
     "star": {
       "glyph": "star",
@@ -1251,7 +1252,7 @@
         "packages/core/src/components/md-accordion-item/md-accordion-item.tsx",
         "packages/core/src/components/md-accordion/md-accordion.tsx"
       ],
-      "sourceFileCount": 82
+      "sourceFileCount": 85
     },
     "target": {
       "glyph": "target",
