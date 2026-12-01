@@ -67,18 +67,33 @@ it('reparented skeleton and progress retain reduced-motion subscriptions and pro
 it('progress updates retained wave speed and density dimensions, including density reset', async () => {
   const page = await newE2EPage();
   try {
-    await page.setContent('<md-progress-indicator id="wave" wave indeterminate wave-length="40" wave-speed="40" wave-amplitude="4" style="width:400px"></md-progress-indicator><md-progress-indicator id="ring" variant="circular"></md-progress-indicator>');
+    await page.setContent('<md-progress-indicator id="wave" wave indeterminate wave-length="40" wave-speed="40" wave-amplitude="4" style="width:400px"></md-progress-indicator><md-progress-indicator id="ring" variant="circular"></md-progress-indicator><md-progress-indicator id="initial-ring" variant="circular" density="-4"></md-progress-indicator>');
     await page.waitForChanges();
     const dimensions = () => page.evaluate(() => {
       const wave = document.getElementById('wave')!; const ring = document.getElementById('ring')!;
-      return { duration: wave.style.getPropertyValue('--_wave-duration'), height: getComputedStyle(wave).height, ring: getComputedStyle(ring).width };
+      return { duration: wave.style.getPropertyValue('--_wave-duration'), height: getComputedStyle(wave).height, ring: getComputedStyle(ring).width, viewBox: ring.shadowRoot!.querySelector('svg')!.getAttribute('viewBox'), strokeWidth: ring.shadowRoot!.querySelector('[part="active-indicator"]')!.getAttribute('stroke-width') };
     });
-    expect(await dimensions()).toEqual({ duration: '1000ms', height: '12px', ring: '40px' });
+    expect(await page.evaluate(() => {
+      const ring = document.getElementById('initial-ring')!;
+      return { width: getComputedStyle(ring).width, viewBox: ring.shadowRoot!.querySelector('svg')!.getAttribute('viewBox'), strokeWidth: ring.shadowRoot!.querySelector('[part="active-indicator"]')!.getAttribute('stroke-width') };
+    })).toEqual({ width: '28px', viewBox: '0 0 28 28', strokeWidth: '2' });
+    expect(await dimensions()).toEqual({ duration: '1000ms', height: '12px', ring: '40px', viewBox: '0 0 40 40', strokeWidth: '4' });
     await page.evaluate(() => { (document.getElementById('wave') as any).waveSpeed = 80; for (const element of document.querySelectorAll('md-progress-indicator')) (element as any).density = -4; });
     await page.waitForChanges();
-    expect(await dimensions()).toEqual({ duration: '500ms', height: '10px', ring: '28px' });
+    expect(await dimensions()).toEqual({ duration: '500ms', height: '10px', ring: '28px', viewBox: '0 0 28 28', strokeWidth: '2' });
     await page.evaluate(() => { for (const element of document.querySelectorAll('md-progress-indicator')) (element as any).density = 0; });
     await page.waitForChanges();
-    expect(await dimensions()).toEqual({ duration: '500ms', height: '12px', ring: '40px' });
+    expect(await dimensions()).toEqual({ duration: '500ms', height: '12px', ring: '40px', viewBox: '0 0 40 40', strokeWidth: '4' });
+    await page.evaluate(() => {
+      document.body.style.setProperty('--md-sys-density-scale', '-2');
+      (document.getElementById('ring') as any).density = -4;
+    });
+    await page.waitForChanges();
+    await page.evaluate(() => { (document.getElementById('ring') as any).density = undefined; });
+    await page.waitForChanges();
+    expect(await page.evaluate(() => {
+      const ring = document.getElementById('ring')!;
+      return { density: ring.getAttribute('density'), width: getComputedStyle(ring).width, viewBox: ring.shadowRoot!.querySelector('svg')!.getAttribute('viewBox'), strokeWidth: ring.shadowRoot!.querySelector('[part="active-indicator"]')!.getAttribute('stroke-width') };
+    })).toEqual({ density: null, width: '34px', viewBox: '0 0 34 34', strokeWidth: '3' });
   } finally { await page.close(); }
 });

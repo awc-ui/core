@@ -429,6 +429,15 @@ export class MdProgressIndicator {
     this.reducedMotion = e.matches;
   };
 
+  @Watch('density')
+  onDensityChange(value: number | undefined) {
+    // Geometry is rendered from the effective CSS rung. Reflect this public
+    // attribute before render reads it, rather than one frame after the SVG.
+    if (value == null) this.el.removeAttribute('density');
+    else this.el.setAttribute('density', String(value));
+    this.syncHostStyles();
+  }
+
   @Watch('thickness')
   @Watch('size')
   @Watch('wave')

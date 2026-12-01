@@ -502,3 +502,78 @@ describe('md-tooltip (e2e)', () => {
     });
   });
 });
+
+
+for (const ownership of ['hover', 'focus', 'pending-hide'] as const) {
+  it(`replacing the ${ownership}-owned trigger clears stale ownership and pending work`, async () => {
+    const page = await newE2EPage();
+    try {
+      await page.setContent('<md-tooltip text="Tip" show-delay="0" hide-delay="30"><button id="old">Old trigger</button></md-tooltip><button id="outside">Outside</button>');
+      await page.waitForChanges();
+      await page.mouse.move(900, 700);
+      await page.evaluate((mode: string) => {
+        const trigger = document.getElementById('old')!;
+        if (mode === 'focus') trigger.focus(); else trigger.dispatchEvent(new MouseEvent('mouseenter'));
+      }, ownership);
+      await page.waitForFunction(() => (document.querySelector('md-tooltip') as any).open);
+      await page.evaluate((mode: string) => {
+        const old = document.getElementById('old')!;
+        if (mode === 'pending-hide') old.dispatchEvent(new MouseEvent('mouseleave'));
+        const next = document.createElement('button'); next.id = 'replacement'; next.textContent = 'New trigger';
+        (window as any).removedTrigger = old;
+        old.replaceWith(next);
+      }, ownership);
+      await page.waitForFunction(() => !(document.querySelector('md-tooltip') as any).open, { timeout: 2000 });
+      expect(await page.evaluate(() => (window as any).removedTrigger.hasAttribute('aria-description'))).toBe(false);
+      expect(await page.evaluate(() => document.getElementById('replacement')!.getAttribute('aria-description'))).toBe('Tip');
+      await page.evaluate(() => document.getElementById('replacement')!.dispatchEvent(new MouseEvent('mouseenter')));
+      await page.waitForFunction(() => (document.querySelector('md-tooltip') as any).open);
+      await page.evaluate(() => document.getElementById('replacement')!.dispatchEvent(new MouseEvent('mouseleave')));
+      await page.waitForFunction(() => !(document.querySelector('md-tooltip') as any).open);
+    } finally { await page.close(); }
+  });
+}
+
+for (const owner of ['popup-hover', 'popup-focus'] as const) {
+  it(`retains real ${owner} ownership while the trigger is replaced`, async () => {
+    const page = await newE2EPage();
+    try {
+      await page.setContent('<md-tooltip variant="rich" text="Tip" show-delay="0" hide-delay="10"><button id="old">Old trigger</button><button id="action" slot="actions">Action</button></md-tooltip><button id="outside">Outside</button>');
+      await page.waitForChanges(); await page.mouse.move(900, 700);
+      await page.evaluate(() => document.getElementById('old')!.dispatchEvent(new MouseEvent('mouseenter')));
+      await page.waitForFunction(() => (document.querySelector('md-tooltip') as any).open);
+      await page.waitForChanges();
+      await page.evaluate((mode: string) => {
+        const tooltip = document.querySelector('md-tooltip')!;
+        if (mode === 'popup-focus') {
+          document.getElementById('action')!.focus();
+          if (document.activeElement?.id !== 'action') throw new Error('Rich popup action did not receive focus');
+        }
+        else tooltip.shadowRoot!.querySelector('[part="popup"]')!.dispatchEvent(new MouseEvent('mouseenter'));
+        const next = document.createElement('button'); next.textContent = 'New trigger';
+        document.getElementById('old')!.replaceWith(next);
+      }, owner);
+      await page.waitForChanges(); await new Promise(resolve => setTimeout(resolve, 40));
+      expect(await page.evaluate(() => (document.querySelector('md-tooltip') as any).open)).toBe(true);
+      await page.evaluate((mode: string) => {
+        if (mode === 'popup-focus') document.getElementById('outside')!.focus();
+        else document.querySelector('md-tooltip')!.shadowRoot!.querySelector('[part="popup"]')!.dispatchEvent(new MouseEvent('mouseleave'));
+      }, owner);
+      await page.waitForFunction(() => !(document.querySelector('md-tooltip') as any).open);
+    } finally { await page.close(); }
+  });
+}
+
+it('rebinding the same trigger preserves a delayed focus opening', async () => {
+  const page = await newE2EPage();
+  try {
+    await page.setContent('<md-tooltip text="Tip" show-delay="60"><button id="trigger">Trigger</button></md-tooltip>');
+    await page.waitForChanges();
+    await page.evaluate(() => {
+      document.getElementById('trigger')!.focus();
+      // A slotchange may also report the existing first trigger unchanged.
+      document.querySelector('md-tooltip')!.shadowRoot!.querySelector('slot:not([name])')!.dispatchEvent(new Event('slotchange'));
+    });
+    await page.waitForFunction(() => (document.querySelector('md-tooltip') as any).open);
+  } finally { await page.close(); }
+});

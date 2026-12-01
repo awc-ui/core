@@ -268,6 +268,20 @@ export class MdTooltip {
   // ─── Trigger Binding ─────────────────────────────────────
 
   private bindTrigger(el: HTMLElement) {
+    if (this.triggerEl === el) {
+      this.updateTriggerAria(el);
+      return;
+    }
+    const replacing = !!this.triggerEl;
+    const hadTriggerOwnership = this.triggerHovered || this.focusWithin || this.showTimer != null || this.hideTimer != null;
+    if (replacing) {
+      // Removal does not reliably send leave/blur. Old ownership and delayed
+      // work must not survive on a different trigger; the popup itself stays.
+      this.clearTimers();
+      this.suppressed = false;
+      this.triggerHovered = (this.useHostHover(el) ? this.el : el).matches(':hover');
+      this.focusWithin = this.hasOwnedFocus();
+    }
     this.unbindTrigger();
     this.triggerEl = el;
 
@@ -284,6 +298,22 @@ export class MdTooltip {
     el.addEventListener('focus', this.handleTriggerFocus);
     el.addEventListener('blur', this.handleTriggerBlur);
     this.updateTriggerAria(el);
+    if (replacing) {
+      if (this.isVisible) this.schedulePositionUpdate();
+      if (this.triggerHovered || this.focusWithin) this.scheduleShow();
+      else if (hadTriggerOwnership) this.scheduleHide();
+    }
+  }
+
+  /** Include focused descendants of custom triggers and rich-popup controls. */
+  private hasOwnedFocus(): boolean {
+    let active = this.getDeepActiveElement();
+    while (active) {
+      if (active === this.el) return true;
+      const root = active.getRootNode();
+      active = active.parentElement || (root instanceof ShadowRoot ? root.host : null);
+    }
+    return false;
   }
 
   private unbindTrigger() {
