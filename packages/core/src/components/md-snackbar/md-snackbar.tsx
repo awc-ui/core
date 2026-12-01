@@ -81,11 +81,14 @@ export class MdSnackbar {
 
   @State() private hasSlottedAction = false;
   @State() private hasSlottedClose = false;
-  @State() private hasSlottedDefault = false;
+  private slotObserver?: MutationObserver;
+  private hasLoaded = false;
 
   private autoHideTimer?: ReturnType<typeof setTimeout>;
   private rippleDismissTimer?: ReturnType<typeof setTimeout>;
-  private timerPaused = false;
+  private timerRequested = false;
+  private hovered = false;
+  private focused = false;
 
   /** Coerce autoHide — HTML attribute `auto-hide="false"` arrives as string "false" */
   private get isAutoHide(): boolean {
@@ -96,24 +99,8 @@ export class MdSnackbar {
 
   componentDidLoad() {
     try {
-      const shadow = this.el.shadowRoot;
-      if (!shadow) return;
-
-      const defaultSlot = shadow.querySelector('slot:not([name])') as HTMLSlotElement | null;
-      const actionSlot = shadow.querySelector('slot[name="action"]') as HTMLSlotElement | null;
-      const closeSlot = shadow.querySelector('slot[name="close"]') as HTMLSlotElement | null;
-
-      defaultSlot?.addEventListener('slotchange', () => {
-        this.hasSlottedDefault = defaultSlot.assignedNodes().some(n =>
-          n.nodeType === Node.ELEMENT_NODE || (n.nodeType === Node.TEXT_NODE && n.textContent?.trim() !== ''),
-        );
-      });
-      actionSlot?.addEventListener('slotchange', () => {
-        this.hasSlottedAction = actionSlot.assignedElements().length > 0;
-      });
-      closeSlot?.addEventListener('slotchange', () => {
-        this.hasSlottedClose = closeSlot.assignedElements().length > 0;
-      });
+      this.hasLoaded = true;
+      this.observeSlots();
 
       if (this.open) {
         this.onOpenChange(true, false);
@@ -126,6 +113,10 @@ export class MdSnackbar {
   disconnectedCallback() {
     disconnectInteractionMotion(this);
     this.clearAutoHide();
+    this.hovered = false;
+    this.focused = false;
+    this.slotObserver?.disconnect();
+    this.slotObserver = undefined;
     if (this.rippleDismissTimer != null) {
       clearTimeout(this.rippleDismissTimer);
       this.rippleDismissTimer = undefined;
@@ -160,13 +151,12 @@ export class MdSnackbar {
     if (newVal) {
       this.raiseAboveOpenPeers();
       this.mdOpen.emit();
-      if (this.isAutoHide) {
-        this.startAutoHide();
-      }
+      this.timerRequested = this.isAutoHide;
+      this.scheduleAutoHide();
       window.addEventListener('keydown', this.handleEscape);
     } else {
       this.clearAutoHide();
-      this.timerPaused = false;
+      this.timerRequested = false;
       window.removeEventListener('keydown', this.handleEscape);
     }
   }
@@ -189,9 +179,26 @@ export class MdSnackbar {
 
   // ─── Private ───────────────────────────────────────────────
 
+  @Watch('autoHide')
+  onAutoHideChange() {
+    this.timerRequested = this.open && this.isAutoHide;
+    this.scheduleAutoHide();
+  }
+
+  @Watch('autoHideDuration')
+  onAutoHideDurationChange() { this.scheduleAutoHide(); }
+
   private startAutoHide() {
+    // An action explicitly requests a fresh timer even when autoHide is false.
+    this.timerRequested = true;
+    this.scheduleAutoHide();
+  }
+
+  private scheduleAutoHide() {
     this.clearAutoHide();
+    if (!this.open || !this.timerRequested || this.hovered || this.focused || !this.el.isConnected) return;
     this.autoHideTimer = setTimeout(() => {
+      this.autoHideTimer = undefined;
       if (this.open) {
         this.open = false;
         this.mdClose.emit({ reason: 'auto' });
@@ -232,28 +239,30 @@ export class MdSnackbar {
     }
   };
 
-  /** WCAG 2.2.1 — pause auto-hide while the user is interacting */
-  private pauseAutoHide = () => {
-    if (this.autoHideTimer != null && this.open) {
-      this.timerPaused = true;
-      this.clearAutoHide();
-    }
-  };
-
-  private resumeAutoHide = () => {
-    if (this.timerPaused && this.open) {
-      this.timerPaused = false;
-      this.startAutoHide();
-    }
-  };
-
+  /** Each interaction keeps the timer paused until BOTH hover and focus leave. */
+  private handleSurfaceEnter = () => { this.hovered = true; this.clearAutoHide(); };
+  private handleSurfaceLeave = () => { this.hovered = false; this.scheduleAutoHide(); };
+  private handleSurfaceFocusIn = () => { this.focused = true; this.clearAutoHide(); };
   private handleSurfaceFocusOut = (e: FocusEvent) => {
     const surface = e.currentTarget as HTMLElement;
-    if (e.relatedTarget && surface.contains(e.relatedTarget as Node)) {
-      return;
-    }
-    this.resumeAutoHide();
+    if (e.relatedTarget && (surface.contains(e.relatedTarget as Node) || this.el.contains(e.relatedTarget as Node))) return;
+    this.focused = false;
+    this.scheduleAutoHide();
   };
+
+  private readSlots = () => {
+    const children = Array.from(this.el.children);
+    this.hasSlottedAction = children.some(child => child.getAttribute('slot') === 'action');
+    this.hasSlottedClose = children.some(child => child.getAttribute('slot') === 'close');
+  };
+
+  private observeSlots() {
+    this.readSlots();
+    if (typeof MutationObserver !== 'undefined' && !this.slotObserver) {
+      this.slotObserver = new MutationObserver(this.readSlots);
+      this.slotObserver.observe(this.el, { childList: true, subtree: true, attributes: true, attributeFilter: ['slot'] });
+    }
+  }
 
   // ─── Render ────────────────────────────────────────────────
 
@@ -278,9 +287,9 @@ export class MdSnackbar {
         <div
           class="md-snackbar__surface"
           part="surface"
-          onMouseEnter={this.pauseAutoHide}
-          onMouseLeave={this.resumeAutoHide}
-          onFocusin={this.pauseAutoHide}
+          onMouseEnter={this.handleSurfaceEnter}
+          onMouseLeave={this.handleSurfaceLeave}
+          onFocusin={this.handleSurfaceFocusIn}
           onFocusout={this.handleSurfaceFocusOut}
         >
           <span class="md-snackbar__message" part="message">
@@ -326,6 +335,7 @@ export class MdSnackbar {
 
   componentWillLoad() {
     beginInitialInteractionMotion(this);
+    this.readSlots();
   }
 
   componentDidRender() {
@@ -334,6 +344,13 @@ export class MdSnackbar {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    if (this.hasLoaded) {
+      this.observeSlots();
+      if (this.open) {
+        this.scheduleAutoHide();
+        window.addEventListener('keydown', this.handleEscape);
+      }
+    }
   }
 
   componentShouldUpdate() {

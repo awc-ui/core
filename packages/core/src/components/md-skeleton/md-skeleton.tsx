@@ -1,6 +1,11 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
 import { Component, Host, h, Prop, State, Element } from '@stencil/core';
 
+/**
+ * @part line - Each text placeholder row.
+ * @part line-last - The tapered final row when multiple text lines are shown.
+ * @part shape - The rectangular, rounded or circular placeholder block.
+ */
 @Component({
   tag: 'md-skeleton',
   styleUrls: ['../../utils/initial-motion.css', 'md-skeleton.css'],
@@ -179,6 +184,10 @@ export class MdSkeleton {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    if (this.motionQuery && this.motionListener) {
+      this.prefersReducedMotion = this.motionQuery.matches;
+      this.motionQuery.addEventListener('change', this.motionListener);
+    }
   }
 
   componentShouldUpdate() {

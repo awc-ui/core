@@ -240,8 +240,9 @@ export class MdProgressIndicator {
 
   // ── derived geometry ──────────────────────────────────────────────────────
   private get fraction(): number {
-    if (!this.max) return 0;
-    return Math.min(1, Math.max(0, this.value / this.max));
+    if (!this.ariaValueMax) return 0;
+    const value = Number.isFinite(this.value) ? this.value : this.value === Infinity ? this.ariaValueMax : 0;
+    return Math.min(1, Math.max(0, value / this.ariaValueMax));
   }
 
   private get densityScale(): number {
@@ -310,6 +311,9 @@ export class MdProgressIndicator {
     return this.fraction > 0 ? 1 : 0;
   }
 
+  private hasLoaded = false;
+  private renderedDensity?: number;
+
   // ── lifecycle ─────────────────────────────────────────────────────────────
   componentWillLoad() {
     beginInitialInteractionMotion(this);
@@ -326,6 +330,7 @@ export class MdProgressIndicator {
   }
 
   componentDidLoad() {
+    this.hasLoaded = true;
     try {
       if (typeof IntersectionObserver !== 'undefined') {
         this.io = new IntersectionObserver((entries) => {
@@ -352,6 +357,13 @@ export class MdProgressIndicator {
 
   componentDidRender() {
     initialInteractionMotionRendered(this);
+    // Reflected density attributes are applied during render, after prop watchers.
+    // Refresh cached pixel geometry only when the effective rung actually changes.
+    const density = this.densityScale;
+    if (density !== this.renderedDensity) {
+      this.renderedDensity = density;
+      this.syncHostStyles();
+    }
     this.ensureLoop();
     // Refresh the cached layout direction (inherited from ancestors via dir=rtl).
     this.rtl = this.computeRtl();
@@ -422,6 +434,7 @@ export class MdProgressIndicator {
   @Watch('wave')
   @Watch('waveAmplitude')
   @Watch('waveLength')
+  @Watch('waveSpeed')
   @Watch('variant')
   onDimensionChange() {
     this.syncHostStyles();
@@ -1773,6 +1786,16 @@ export class MdProgressIndicator {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    if (this.hasLoaded) {
+      if (this.mql) {
+        this.reducedMotion = this.mql.matches;
+        this.mql.addEventListener?.('change', this.onReducedMotionChange);
+      }
+      this.io?.observe(this.el);
+      this.ro?.observe(this.el);
+      this.measureLinearWidth();
+      this.ensureLoop();
+    }
   }
 
   componentShouldUpdate() {

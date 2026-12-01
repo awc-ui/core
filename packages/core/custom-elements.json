@@ -22581,6 +22581,14 @@
               "name": "loading-progress"
             },
             {
+              "name": "option",
+              "description": "Each option row (`md-menu-item`)."
+            },
+            {
+              "name": "option-selected",
+              "description": "The currently selected option row."
+            },
+            {
               "name": "field-container"
             }
           ],
@@ -23216,6 +23224,14 @@
             {
               "name": "shape",
               "description": "The rectangular / rounded / circular block."
+            },
+            {
+              "name": "line",
+              "description": "Every text line."
+            },
+            {
+              "name": "line-last",
+              "description": "The final tapered line in a multi-line block."
             }
           ],
           "cssProperties": [

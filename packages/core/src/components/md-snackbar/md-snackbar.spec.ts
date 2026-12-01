@@ -597,3 +597,61 @@ describe('md-snackbar', () => {
     });
   });
 });
+
+
+describe('md-snackbar retained communication controls', () => {
+  afterEach(() => { jest.useRealTimers(); });
+
+  it('renders action-only and close-only slotted controls without placeholder props', async () => {
+    const page = await newSpecPage({ components: [MdSnackbar], html: '<md-snackbar><button slot="action">Retry</button><button slot="close">Dismiss</button></md-snackbar>' });
+    expect(page.root).toHaveClass('md-snackbar--with-action');
+    expect(page.root).toHaveClass('md-snackbar--with-close');
+    expect(page.root!.shadowRoot!.querySelector('slot[name="action"]')).not.toBeNull();
+    expect(page.root!.shadowRoot!.querySelector('slot[name="close"]')).not.toBeNull();
+  });
+
+  it('cancels, enables and reschedules an open timer when its public configuration changes', async () => {
+    const page = await newSpecPage({ components: [MdSnackbar], html: '<md-snackbar open auto-hide="false"></md-snackbar>' });
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
+    const root = page.root! as HTMLMdSnackbarElement;
+    const closed = jest.fn(); root.addEventListener('mdClose', closed);
+    root.autoHideDuration = 100; root.autoHide = true; await page.waitForChanges();
+    jest.advanceTimersByTime(60);
+    root.autoHideDuration = 200; await page.waitForChanges();
+    jest.advanceTimersByTime(150); expect(root.open).toBe(true);
+    root.autoHide = false; await page.waitForChanges();
+    jest.advanceTimersByTime(1000); expect(root.open).toBe(true);
+    root.autoHide = true; await page.waitForChanges();
+    jest.advanceTimersByTime(200); await page.waitForChanges();
+    expect(root.open).toBe(false); expect(closed).toHaveBeenCalledTimes(1);
+    expect(closed.mock.calls[0][0].detail).toEqual({ reason: 'auto' });
+  });
+
+  it('keeps focus and hover pauses independent, including action timers and duration edits', async () => {
+    const page = await newSpecPage({ components: [MdSnackbar], html: '<md-snackbar open auto-hide="false" action="Retry"></md-snackbar>' });
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
+    const root = page.root! as HTMLMdSnackbarElement;
+    root.autoHideDuration = 100; await page.waitForChanges();
+    const surface = root.shadowRoot!.querySelector('[part="surface"]')!;
+    surface.dispatchEvent(new Event('mouseenter'));
+    surface.dispatchEvent(new Event('focusin'));
+    (root.shadowRoot!.querySelector('md-button') as HTMLElement).click();
+    root.autoHideDuration = 200; await page.waitForChanges();
+    surface.dispatchEvent(new Event('mouseleave'));
+    jest.advanceTimersByTime(1000); expect(root.open).toBe(true);
+    surface.dispatchEvent(new FocusEvent('focusout', { relatedTarget: null }));
+    jest.advanceTimersByTime(199); expect(root.open).toBe(true);
+    jest.advanceTimersByTime(1); await page.waitForChanges(); expect(root.open).toBe(false);
+  });
+
+  it('enables auto-hide while hovered without dismissing before interaction ends', async () => {
+    const page = await newSpecPage({ components: [MdSnackbar], html: '<md-snackbar open auto-hide="false"></md-snackbar>' });
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'] }); const root = page.root! as HTMLMdSnackbarElement;
+    const surface = root.shadowRoot!.querySelector('[part="surface"]')!;
+    surface.dispatchEvent(new Event('mouseenter'));
+    root.autoHideDuration = 100; root.autoHide = true; await page.waitForChanges();
+    jest.advanceTimersByTime(500); expect(root.open).toBe(true);
+    surface.dispatchEvent(new Event('mouseleave'));
+    jest.advanceTimersByTime(100); await page.waitForChanges(); expect(root.open).toBe(false);
+  });
+});

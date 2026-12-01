@@ -97,7 +97,7 @@
     "check:environment": "node scripts/check-environment.mjs",
     "generate:component": "node scripts/create-component.mjs",
     "verify:contributor": "node scripts/verify-contributor.mjs",
-    "test:cli": "node --test packages/core/bin/*.test.mjs",
+    "test:cli": "node --test packages/core/bin/*.test.mjs scripts/component-parts.test.mjs",
     "verify:consumer-types": "node scripts/verify-consumer-types.mjs",
     "verify:package-size": "node scripts/verify-package-size.mjs",
     "test:adapters": "node packages/angular/tests/forms.mjs && node packages/angular/tests/generation.mjs && node packages/vue/tests/forms.mjs && node packages/vue/tests/generation.mjs && node packages/svelte/tests/types.mjs",

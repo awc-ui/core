@@ -407,6 +407,14 @@
       "description": ""
     },
     {
+      "name": "option",
+      "description": "Each option row (`md-menu-item`)."
+    },
+    {
+      "name": "option-selected",
+      "description": "The currently selected option row."
+    },
+    {
       "name": "field-container",
       "description": ""
     }

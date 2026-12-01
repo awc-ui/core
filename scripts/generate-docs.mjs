@@ -25,6 +25,7 @@
  */
 
 import { readdir, readFile, writeFile, mkdir } from 'node:fs/promises';
+import { dynamicComponentParts } from './component-parts.mjs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -523,6 +524,10 @@ function parseTsx(source) {
     if (!component.cssParts.find((p) => p.name === name)) {
       component.cssParts.push({ name, description: '' });
     }
+  }
+
+  for (const part of dynamicComponentParts(source)) {
+    if (!component.cssParts.some(existing => existing.name === part.name)) component.cssParts.push(part);
   }
 
   /*

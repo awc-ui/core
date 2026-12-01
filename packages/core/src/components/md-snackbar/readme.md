@@ -106,6 +106,10 @@ re-exports its glyph as `close-icon`.
   `closeable` leaves a snackbar the user cannot dismiss.
 - **The auto-hide timer pauses while the surface is hovered or holds focus**
   (WCAG 2.2.1) and resumes on mouse-leave / focus-out.
+- Changing `autoHide` while open cancels or starts the timer immediately.
+  Changing `autoHideDuration` restarts a requested timer with the new duration.
+  Hover and focus remain independent pause reasons; the full current duration
+  begins only after both leave, including timers requested by an action.
 - **Escape dismisses only when `closeable` is set.** The key listener is on
   `window` and is active only while the snackbar is open. A slotted `close`
   element does *not* enable Escape — set `closeable` for that.

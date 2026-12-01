@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T13:53:50.083Z",
+  "generatedAt": "2026-12-01T15:03:03.673Z",
   "componentCount": 55,
   "documentedCount": 56,
   "subComponentCount": 1,
@@ -12365,6 +12365,14 @@
           "description": ""
         },
         {
+          "name": "option",
+          "description": "Each option row (`md-menu-item`)."
+        },
+        {
+          "name": "option-selected",
+          "description": "The currently selected option row."
+        },
+        {
           "name": "field-container",
           "description": ""
         }
@@ -12796,6 +12804,14 @@
         {
           "name": "shape",
           "description": "The rectangular / rounded / circular block."
+        },
+        {
+          "name": "line",
+          "description": "Every text line."
+        },
+        {
+          "name": "line-last",
+          "description": "The final tapered line in a multi-line block."
         }
       ],
       "cssCustomProps": [

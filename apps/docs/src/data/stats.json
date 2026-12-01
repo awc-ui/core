@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-01T13:53:50.098Z",
+  "generatedAt": "2026-12-01T15:03:03.691Z",
   "componentCount": 56,
   "propsCount": 1241,
   "eventsCount": 199,
   "methodsCount": 189,
   "slotsCount": 180,
-  "cssPartsCount": 524,
+  "cssPartsCount": 528,
   "cssCustomPropsCount": 964,
   "componentsWithTsx": 84,
   "componentsWithUnitTests": 83,
@@ -13,7 +13,7 @@
   "componentsWithoutUnitTests": [
     "md-tab-panel"
   ],
-  "unitTestCaseCount": 4012,
+  "unitTestCaseCount": 4018,
   "unitTestCoveragePercent": 93,
   "testCoveragePercent": 99,
   "medianComponentBundleKb": null,

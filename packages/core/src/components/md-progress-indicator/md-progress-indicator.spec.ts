@@ -1039,3 +1039,24 @@ describe('md-progress-indicator', () => {
     });
   });
 });
+
+
+describe('md-progress-indicator invalid range geometry', () => {
+  it.each([[NaN, 100, 0], [Infinity, 100, 1], [-Infinity, 100, 0], [50, Infinity, 0], [50, -100, 0], [50, NaN, 0]])('keeps fraction finite and consistent with ARIA for value=%s max=%s', async (value, max, fraction) => {
+    const instance = new MdProgressIndicator();
+    instance.value = value; instance.max = max;
+    expect((instance as any).fraction).toBe(fraction);
+    expect(Number.isFinite((instance as any).fraction)).toBe(true);
+    expect((instance as any).ariaValueNow).toBe(fraction * (instance as any).ariaValueMax);
+  });
+});
+
+
+it('updates the live linear wave duration when waveSpeed changes', async () => {
+  const page = await newSpecPage({ components: [MdProgressIndicator], html: '<md-progress-indicator wave indeterminate wave-length="40" wave-speed="40"></md-progress-indicator>' });
+  const root = page.root! as HTMLMdProgressIndicatorElement;
+  expect(root.style.getPropertyValue('--_wave-duration')).toBe('1000ms');
+  root.waveSpeed = 80; await page.waitForChanges();
+  expect(root.style.getPropertyValue('--_wave-duration')).toBe('500ms');
+  page.rootInstance.disconnectedCallback();
+});

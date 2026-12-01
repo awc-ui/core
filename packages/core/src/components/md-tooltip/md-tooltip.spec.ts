@@ -621,3 +621,23 @@ describe('md-tooltip', () => {
     });
   });
 });
+
+
+describe('md-tooltip retained positioning', () => {
+  it('repositions an already-open popup when placement and offsets change without a geometry change', async () => {
+    const page = await newSpecPage({ components: [MdTooltip], html: '<md-tooltip text="Tip" open auto-position="false"><button>X</button></md-tooltip>' });
+    const root = page.root! as HTMLMdTooltipElement;
+    const trigger = root.querySelector('button')!;
+    const popup = root.shadowRoot!.querySelector('[part="popup"]') as HTMLElement;
+    jest.spyOn(trigger, 'getBoundingClientRect').mockReturnValue({ top: 100, left: 200, width: 48, height: 32, right: 248, bottom: 132, x: 200, y: 100, toJSON: () => ({}) } as DOMRect);
+    Object.defineProperty(popup, 'offsetWidth', { configurable: true, value: 80 });
+    Object.defineProperty(popup, 'offsetHeight', { configurable: true, value: 24 });
+    root.position = 'bottom'; root.offset = 15; root.crossOffset = 7;
+    await page.waitForChanges(); await new Promise(resolve => requestAnimationFrame(resolve)); await page.waitForChanges();
+    expect(popup.style.top).toBe('147px'); expect(popup.style.left).toBe('191px');
+    root.position = 'right'; root.offset = 10; root.crossOffset = -3;
+    await page.waitForChanges(); await new Promise(resolve => requestAnimationFrame(resolve)); await page.waitForChanges();
+    expect(popup.style.top).toBe('101px'); expect(popup.style.left).toBe('258px');
+    page.rootInstance.disconnectedCallback();
+  });
+});

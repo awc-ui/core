@@ -99,6 +99,9 @@ export class MdTooltip {
   private hasLoaded = false;
   /** Set on Escape dismissal; blocks re-show until the pointer/focus leaves the trigger. */
   private suppressed = false;
+  private triggerHovered = false;
+  private popupHovered = false;
+  private focusWithin = false;
 
   // ─── Lifecycle ───────────────────────────────────────────
 
@@ -153,6 +156,7 @@ export class MdTooltip {
     // addEventListener dedupes identical (fn, capture) pairs, so a re-setup is safe.
     this.triggerSlot?.addEventListener('slotchange', this.onTriggerSlotChange);
     this.el.addEventListener('focusout', this.handleHostFocusOut);
+    this.el.addEventListener('focusin', this.handleHostFocusIn);
 
     // Rich content is authored in light DOM regardless of variant, so detect it there —
     // the shadow content/subhead/actions slots only exist while variant="rich" renders,
@@ -165,7 +169,7 @@ export class MdTooltip {
         this.syncSlotFlags();
         if (this.triggerEl) this.updateTriggerAria(this.triggerEl);
       });
-      this.slotObserver.observe(this.el, { childList: true, subtree: true, characterData: true });
+      this.slotObserver.observe(this.el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['slot'] });
     }
 
     const first = this.triggerSlot?.assignedElements()[0] as HTMLElement | undefined;
@@ -175,6 +179,12 @@ export class MdTooltip {
   private onTriggerSlotChange = () => {
     const els = this.triggerSlot?.assignedElements();
     if (els && els.length > 0) this.bindTrigger(els[0] as HTMLElement);
+    else {
+      this.unbindTrigger();
+      this.clearTimers();
+      this.triggerHovered = this.popupHovered = this.focusWithin = false;
+      this.open = false;
+    }
   };
 
   private syncSlotFlags() {
@@ -192,6 +202,8 @@ export class MdTooltip {
     this.removeScrollListener();
     this.removeEscapeListener();
     this.el.removeEventListener('focusout', this.handleHostFocusOut);
+    this.el.removeEventListener('focusin', this.handleHostFocusIn);
+    this.triggerHovered = this.popupHovered = this.focusWithin = false;
     this.triggerSlot?.removeEventListener('slotchange', this.onTriggerSlotChange);
     this.triggerSlot = undefined;
     this.slotObserver?.disconnect();
@@ -226,6 +238,14 @@ export class MdTooltip {
   @Watch('subhead')
   onDescriptionChange() {
     if (this.triggerEl) this.updateTriggerAria(this.triggerEl);
+  }
+
+  @Watch('position')
+  @Watch('autoPosition')
+  @Watch('offset')
+  @Watch('crossOffset')
+  onPositionOptionsChange() {
+    if (this.isVisible) this.schedulePositionUpdate();
   }
 
   // ─── Public Methods ──────────────────────────────────────
@@ -343,25 +363,30 @@ export class MdTooltip {
   /** Arm the hide grace timer (both variants) so the pointer can travel from the
    *  trigger onto the popup without it vanishing — WCAG 1.4.13 "hoverable". */
   private scheduleHide() {
+    // Keep a pending focus-triggered show when only the pointer leaves.
+    if (this.triggerHovered || this.popupHovered || this.focusWithin) return;
     this.clearTimers();
     this.hideTimer = setTimeout(() => {
       this.open = false;
     }, this.hideDelay);
   }
 
-  private handleTriggerEnter = () => this.scheduleShow();
+  private handleTriggerEnter = () => { this.triggerHovered = true; this.scheduleShow(); };
 
   private handleTriggerLeave = () => {
+    this.triggerHovered = false;
     // A fresh hover may re-show after an Escape dismissal.
     this.suppressed = false;
     this.scheduleHide();
   };
 
-  private handleTriggerFocus = () => this.scheduleShow();
+  private handleTriggerFocus = () => { this.focusWithin = true; this.scheduleShow(); };
+  private handleHostFocusIn = () => { this.focusWithin = true; if (this.isVisible) this.clearTimers(); };
 
   private handleTriggerBlur = (e: FocusEvent) => {
     // Focus moving into the popup (rich action buttons) keeps the tooltip open.
     if (e.relatedTarget && this.el.contains(e.relatedTarget as Node)) return;
+    this.focusWithin = false;
     this.suppressed = false;
     this.scheduleHide();
   };
@@ -371,17 +396,19 @@ export class MdTooltip {
    * both the trigger AND slotted rich-tooltip action buttons.
    */
   private handleHostFocusOut = (e: FocusEvent) => {
-    if (this.variant !== 'rich' || !this.isVisible) return;
     if (e.relatedTarget && this.el.contains(e.relatedTarget as Node)) return;
+    this.focusWithin = false;
     this.scheduleHide();
   };
 
   /** Pointer over the popup keeps it open (hoverable) — both variants. */
   private handlePopupEnter = () => {
+    this.popupHovered = true;
     this.clearTimers();
   };
 
   private handlePopupLeave = () => {
+    this.popupHovered = false;
     this.scheduleHide();
   };
 
