@@ -6,7 +6,7 @@ import '@awc-ui/core/define';
 
 /** Shadow-piercing helpers for play(): testing-library queries can't cross shadow
  *  roots, so interactions address the popup inside the tooltip's shadow directly. */
-type TooltipEl = HTMLElement & { text: string; open: boolean; disabled: boolean };
+type TooltipEl = HTMLElement & { text: string; open: boolean; disabled: boolean; hideDelay: number };
 const getTooltip = async (canvasElement: HTMLElement): Promise<TooltipEl> => {
   const tip = canvasElement.querySelector('md-tooltip') as TooltipEl;
   await waitFor(() => expect(tip.classList.contains('hydrated')).toBe(true));
@@ -114,6 +114,13 @@ export const Playground: Story = {
       expect(popup.classList.contains('md-tooltip__popup--visible')).toBe(true);
     });
 
+    await step('pointer leave preserves a tooltip while its trigger remains focused', async () => {
+      trigger.dispatchEvent(new MouseEvent('mouseleave'));
+      await new Promise((r) => setTimeout(r, tip.hideDelay + 100));
+      expect(tip.open).toBe(true);
+      expect(popup.classList.contains('md-tooltip__popup--visible')).toBe(true);
+    });
+
     await step('Escape dismisses it — guard: mdClose fires and it hides', async () => {
       let closed = false;
       tip.addEventListener('mdClose', () => { closed = true; }, { once: true });
@@ -169,6 +176,9 @@ export const Playground: Story = {
     });
 
     await step('pointer hover opens (scheduleShow) then leaving arms the hide (scheduleHide)', async () => {
+      // Finish the earlier synthetic focus before this pointer-only interaction.
+      // Escape dismisses the tooltip without removing the trigger's focus.
+      trigger.dispatchEvent(new FocusEvent('blur'));
       // A pointer leave clears any lingering Escape suppression so a fresh hover re-shows.
       trigger.dispatchEvent(new MouseEvent('mouseleave'));
       trigger.dispatchEvent(new MouseEvent('mouseenter'));
