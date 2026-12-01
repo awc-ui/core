@@ -48,6 +48,7 @@ import { defineCustomElement as defineMdNumberField } from '@awc-ui/core/dist/co
 import { defineCustomElement as defineMdOrganizationChart } from '@awc-ui/core/dist/components/md-organization-chart.js';
 import { defineCustomElement as defineMdOtpField } from '@awc-ui/core/dist/components/md-otp-field.js';
 import { defineCustomElement as defineMdPieChart } from '@awc-ui/core/dist/components/md-pie-chart.js';
+import { defineCustomElement as defineMdPieSlice } from '@awc-ui/core/dist/components/md-pie-slice.js';
 import { defineCustomElement as defineMdProgressIndicator } from '@awc-ui/core/dist/components/md-progress-indicator.js';
 import { defineCustomElement as defineMdRadio } from '@awc-ui/core/dist/components/md-radio.js';
 import { defineCustomElement as defineMdRating } from '@awc-ui/core/dist/components/md-rating.js';
@@ -62,6 +63,7 @@ import { defineCustomElement as defineMdSkeleton } from '@awc-ui/core/dist/compo
 import { defineCustomElement as defineMdSlider } from '@awc-ui/core/dist/components/md-slider.js';
 import { defineCustomElement as defineMdSnackbar } from '@awc-ui/core/dist/components/md-snackbar.js';
 import { defineCustomElement as defineMdSparkline } from '@awc-ui/core/dist/components/md-sparkline.js';
+import { defineCustomElement as defineMdSparklinePoint } from '@awc-ui/core/dist/components/md-sparkline-point.js';
 import { defineCustomElement as defineMdSplitButton } from '@awc-ui/core/dist/components/md-split-button.js';
 import { defineCustomElement as defineMdStatusDot } from '@awc-ui/core/dist/components/md-status-dot.js';
 import { defineCustomElement as defineMdStep } from '@awc-ui/core/dist/components/md-step.js';
@@ -1914,6 +1916,31 @@ export declare interface MdPieChart extends Components.MdPieChart {
 
 
 @ProxyCmp({
+  defineCustomElementFn: defineMdPieSlice,
+  inputs: ['childSlices', 'color', 'label', 'radius', 'selected', 'sliceHidden', 'sliceId', 'value']
+})
+@Component({
+  selector: 'md-pie-slice',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['childSlices', 'color', 'label', 'radius', 'selected', 'sliceHidden', 'sliceId', 'value'],
+  standalone: true
+})
+export class MdPieSlice {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    initializeSsrInputs(this);
+  }
+}
+
+
+export declare interface MdPieSlice extends Components.MdPieSlice {}
+
+
+@ProxyCmp({
   defineCustomElementFn: defineMdProgressIndicator,
   inputs: ['complete', 'density', 'fourColor', 'indeterminate', 'label', 'max', 'size', 'thickness', 'value', 'variant', 'wave', 'waveAmplitude', 'waveLength', 'waveSpeed']
 })
@@ -2492,6 +2519,31 @@ export declare interface MdSparkline extends Components.MdSparkline {
 
   mdReady: EventEmitter<CustomEvent<void>>;
 }
+
+
+@ProxyCmp({
+  defineCustomElementFn: defineMdSparklinePoint,
+  inputs: ['label', 'value']
+})
+@Component({
+  selector: 'md-sparkline-point',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: '<ng-content></ng-content>',
+  // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
+  inputs: ['label', 'value'],
+  standalone: true
+})
+export class MdSparklinePoint {
+  protected el: HTMLElement;
+  constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
+    c.detach();
+    this.el = r.nativeElement;
+    initializeSsrInputs(this);
+  }
+}
+
+
+export declare interface MdSparklinePoint extends Components.MdSparklinePoint {}
 
 
 @ProxyCmp({

@@ -25,10 +25,25 @@ const jsonArrayAttributes: Record<string, string | undefined> = {
 
 // Nonvisual chart descriptors must retain their data while a parent wrapper
 // resolves and re-renders its children. The Core resolver reads these JSON forms.
-const chartSeriesJsonAttributes: Record<string, string | undefined> = {
-  data: 'data', range: 'range', pointSymbols: 'point-symbols',
-  pointColors: 'point-colors', pointWidths: 'point-widths',
+const chartDescriptorJsonAttributes: Record<string, Record<string, string | undefined> | undefined> = {
+  'md-chart-series': {
+    data: 'data', range: 'range', pointSymbols: 'point-symbols',
+    pointColors: 'point-colors', pointWidths: 'point-widths',
+  },
+  'md-pie-slice': { childSlices: 'child-slices' },
 };
+const chartDescriptorTags = new Set(['md-chart-series', 'md-pie-slice', 'md-sparkline-point']);
+
+// Every authored label uses the envelope, including strings that happen to
+// resemble it. Plain HTML labels remain ordinary text in Core's deserializer.
+function sparklineLabelAttribute(value: unknown) {
+  if (value === null) return { $awcPointLabel: 'null', value: null };
+  if (value instanceof Date && Number.isFinite(value.getTime())) {
+    return { $awcPointLabel: 'date', value: value.toISOString() };
+  }
+  if (typeof value === 'number' && Number.isFinite(value)) return { $awcPointLabel: 'number', value };
+  return { $awcPointLabel: 'string', value: String(value) };
+}
 
 function getSsrArrayAttribute(tag: string, attribute: string, value: unknown[]) {
   if (jsonArrayAttributes[tag] === attribute) return attribute;
@@ -342,13 +357,21 @@ const E = {
     if (a === "ref" || a === "key" || /^on/i.test(a)) continue;
     const componentProperty = Object.prototype.hasOwnProperty.call(e.properties, a);
     if (componentProperty) i[a] = o;
-    if (o == null) continue;
-    const seriesAttribute = e.tagName === 'md-chart-series' && chartSeriesJsonAttributes[a];
-    if (seriesAttribute && typeof o === 'object') {
-      i[a] = o;
-      r += ` ${seriesAttribute}="${escapeAttribute(JSON.stringify(o))}"`;
+    if (e.tagName === 'md-sparkline-point' && a === 'label' && o !== undefined) {
+      r += ` label="${escapeAttribute(JSON.stringify(sparklineLabelAttribute(o)))}"`;
       continue;
     }
+    if (e.tagName === 'md-sparkline-point' && a === 'value' && o === null) {
+      r += ' value="null"';
+      continue;
+    }
+    const descriptorAttribute = chartDescriptorJsonAttributes[e.tagName]?.[a];
+    if (descriptorAttribute && (typeof o === 'object' && o !== null || e.tagName === 'md-pie-slice' && o === null)) {
+      i[a] = o;
+      r += ` ${descriptorAttribute}="${escapeAttribute(JSON.stringify(o))}"`;
+      continue;
+    }
+    if (o == null) continue;
     const c = e.properties[a] || E[a] || a;
     if (!/^[^\s"'<>/=]+$/.test(c)) continue;
     const arrayAttribute = Array.isArray(o) ? getSsrArrayAttribute(e.tagName, c, o) : undefined;
@@ -368,9 +391,13 @@ const E = {
     }
   }
   let s = "";
+  let descriptorChildren = t;
   const p = e.transformTag ? e.transformTag(e.tagName) : e.tagName, x = `<${p}${r} suppressHydrationWarning="true">`;
   try {
     const a = await k(t), { renderToString: o } = await import("react-dom/server");
+    // A recursive pie descriptor must not reintroduce unresolved async
+    // children when its parent serializes the already-resolved descriptor.
+    if (chartDescriptorTags.has(e.tagName)) descriptorChildren = a;
     s = o(a).replace(/\n\s+/g, "");
   } catch (a) {
     if (process.env.STENCIL_SSR_DEBUG) {
@@ -439,7 +466,7 @@ const E = {
             suppressHydrationWarning: !0,
             dangerouslySetInnerHTML: { __html: $ + T }
           }
-        ), t);
+        ), descriptorChildren);
       }
     }
   });
@@ -492,7 +519,7 @@ const S = async (e, t) => {
   // Keep the descriptor's serialized props when a parent resolves its children.
   // Rebuilding this tag from the original React props drops arrays/maps and
   // dashed aliases before the parent's hydrate pass reads the series.
-  if (l.isValidElement(n) && n.type === 'md-chart-series') return n;
+  if (l.isValidElement(n) && typeof n.type === 'string' && chartDescriptorTags.has(n.type)) return n;
   return !h(n) && !u(n) && l.isValidElement(n) && (n = await S(n.type, t)), n;
 };
 let y = null;

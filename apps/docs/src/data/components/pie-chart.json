@@ -313,6 +313,10 @@
   ],
   "slots": [
     {
+      "name": "(default)",
+      "description": ""
+    },
+    {
       "name": "header",
       "description": "Content for the header row, replacing the default title block"
     },

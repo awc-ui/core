@@ -30,6 +30,7 @@ import {
   type MdChartTooltipTrigger,
   watchMdChartTheme,
 } from '../../utils/charts';
+import { observePieSlices } from '../../utils/charts/data-elements';
 import { mirrorLegend } from '../../utils/charts/engine/rtl';
 import type { MdPieDatum } from './md-pie-chart.types';
 
@@ -65,9 +66,14 @@ function findSiblings(items: MdPieDatum[], d: MdPieDatum): MdPieDatum[] | null {
 export class MdPieChart {
   @Element() el!: HTMLElement;
 
+  @State() private childSlices: MdPieDatum[] | undefined;
+  private disposeSliceWatch?: () => void;
+  private get effectiveData(): MdPieDatum[] { return this.childSlices ?? this.data; }
+
   @Prop() label: string = '';
   /** Title alignment over the chart: `start` (left), `center`, or `end` (right). */
   @Prop({ attribute: 'title-align' }) titleAlign: MdChartTitleAlign = 'start';
+  /** Fallback when no direct default-slot md-pie-slice children are present. */
   @Prop() data: MdPieDatum[] = [];
 
   /** Inner radius (`"0%"` = pie, `"60%"` = donut, or px number). */
@@ -250,6 +256,8 @@ export class MdPieChart {
   }
   disconnectedCallback() {
     disconnectInteractionMotion(this);
+    this.disposeSliceWatch?.();
+    this.disposeSliceWatch = undefined;
     this.ro?.disconnect();
     this.ro = null;
     this.engine?.dispose();
@@ -422,7 +430,7 @@ export class MdPieChart {
         if (d.children?.length) walk(d.children, level + 1, at, color);
       });
     };
-    walk(this.data ?? [], 0, undefined);
+    walk(this.effectiveData ?? [], 0, undefined);
     return out;
   }
 
@@ -443,7 +451,7 @@ export class MdPieChart {
         if (d.children?.length) walk(d.children);
       }
     };
-    walk(this.data ?? []);
+    walk(this.effectiveData ?? []);
     return out;
   }
 
@@ -452,7 +460,7 @@ export class MdPieChart {
     // `t.palette` is the role cycle: primary, tertiary, secondary, error, then
     // the containers. Take the three non-semantic accents off the front as the
     // ramp's anchors.
-    const palette = harmonicPalette(t.palette.slice(0, 3), this.data.length, {
+    const palette = harmonicPalette(t.palette.slice(0, 3), this.effectiveData.length, {
       light: t.surface,
       dark: t.textColor,
     });
@@ -528,20 +536,20 @@ export class MdPieChart {
    *  behaviour can't drift from theirs the way the hand-rolled one did. */
   private rebuildA11yTable() {
     if (!this.a11yTableHost) return;
-    const total = this.data.reduce((acc, d) => acc + d.value, 0);
+    const total = this.effectiveData.reduce((acc, d) => acc + d.value, 0);
     const lb = this.tableLabels ?? {};
     this.a11yTableHost.innerHTML = buildDataTableHtml({
       title: this.label,
       xAxisLabel: lb.category ?? 'Category',
-      xAxisData: this.data.map(d => d.label),
+      xAxisData: this.effectiveData.map(d => d.label),
       locale: this.locale,
       // A pie's rows are its slices, so each "series" here is one column of the
       // table: the value, and the share it represents.
       series: [
-        { label: lb.value ?? 'Value', data: this.data.map(d => d.value) },
+        { label: lb.value ?? 'Value', data: this.effectiveData.map(d => d.value) },
         {
           label: lb.share ?? 'Share',
-          data: this.data.map(d => (total > 0 ? (d.value / total) * 100 : 0)),
+          data: this.effectiveData.map(d => (total > 0 ? (d.value / total) * 100 : 0)),
         },
       ],
       valueFormatter: v => (v == null ? '—' : this.formatValue(v)),
@@ -633,8 +641,8 @@ export class MdPieChart {
     // Against its OWN level, not the whole tree: a version is a share of its
     // browser, and reading it as a share of every slice on the chart — parents
     // and children together — would be a percentage of nothing.
-    const siblings = this.data?.some((x) => x.children?.length)
-      ? (findSiblings(this.data ?? [], d) ?? flat)
+    const siblings = this.effectiveData?.some((x) => x.children?.length)
+      ? (findSiblings(this.effectiveData ?? [], d) ?? flat)
       : flat;
     const total = siblings.reduce((acc, x) => acc + x.value, 0);
     const pct = total > 0 ? (d.value / total) * 100 : 0;
@@ -647,13 +655,13 @@ export class MdPieChart {
   render() {
     // While loading, the loader owns the box — an empty-state message under it
     // would just be the wrong answer to "where is my data?".
-    const empty = this.data.length === 0 && !this.loading;
+    const empty = this.effectiveData.length === 0 && !this.loading;
     const summary =
       this.summary ||
       buildChartSummary({
         title: this.label,
         chartType: 'pie',
-        seriesCount: this.data.length,
+        seriesCount: this.effectiveData.length,
         locale: this.locale,
       });
     return (
@@ -669,6 +677,7 @@ export class MdPieChart {
         aria-busy={this.loading ? 'true' : null}
         style={this.heightProp ? { blockSize: this.heightProp } : undefined}
       >
+        <div hidden aria-hidden="true"><slot></slot></div>
         <header class="md-pie-chart__header" part="header"><slot name="header"></slot></header>
         <div
           class="md-pie-chart__canvas"
@@ -731,6 +740,11 @@ export class MdPieChart {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    this.disposeSliceWatch?.();
+    this.disposeSliceWatch = observePieSlices(this.el, slices => {
+      this.childSlices = slices;
+      this.onAnyPropChange();
+    });
   }
 
   componentShouldUpdate() {

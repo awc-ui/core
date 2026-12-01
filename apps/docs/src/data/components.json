@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-11T17:02:37.682Z",
+  "generatedAt": "2026-12-01T13:53:50.083Z",
   "componentCount": 55,
   "documentedCount": 56,
   "subComponentCount": 1,
@@ -10205,6 +10205,10 @@
       ],
       "slots": [
         {
+          "name": "(default)",
+          "description": ""
+        },
+        {
           "name": "header",
           "description": "Content for the header row, replacing the default title block"
         },
@@ -13668,7 +13672,12 @@
           "params": ""
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "(default)",
+          "description": ""
+        }
+      ],
       "cssParts": [
         {
           "name": "canvas",

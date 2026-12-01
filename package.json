@@ -101,7 +101,7 @@
     "verify:consumer-types": "node scripts/verify-consumer-types.mjs",
     "verify:package-size": "node scripts/verify-package-size.mjs",
     "test:adapters": "node packages/angular/tests/forms.mjs && node packages/angular/tests/generation.mjs && node packages/vue/tests/forms.mjs && node packages/vue/tests/generation.mjs && node packages/svelte/tests/types.mjs",
-    "test:ssr-contracts": "node --test packages/core/scripts/ssr-smoke.test.mjs packages/core/scripts/ssr-state.test.mjs packages/core/scripts/ssr-classes.test.mjs scripts/verify-svelte-ssr.mjs packages/react/scripts/ssr-chart-series.test.mjs",
+    "test:ssr-contracts": "node --test packages/core/scripts/ssr-smoke.test.mjs packages/core/scripts/ssr-state.test.mjs packages/core/scripts/ssr-classes.test.mjs scripts/verify-svelte-ssr.mjs packages/react/scripts/ssr-chart-series.test.mjs packages/react/scripts/ssr-chart-data.test.mjs",
     "verify:starters": "node scripts/verify-starters.mjs",
     "verify:dx": "pnpm check:environment && pnpm test:cli && pnpm test:adapters && pnpm test:ssr-contracts && pnpm verify:consumer-types && pnpm verify:package-size",
     "build:mcp": "pnpm --filter @awc-ui/mcp build",

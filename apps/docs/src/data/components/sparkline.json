@@ -167,7 +167,12 @@
       "params": ""
     }
   ],
-  "slots": [],
+  "slots": [
+    {
+      "name": "(default)",
+      "description": ""
+    }
+  ],
   "cssParts": [
     {
       "name": "canvas",

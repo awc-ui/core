@@ -69,6 +69,8 @@ const SUB_COMPONENT_PARENT = {
   'md-accordion-item': 'md-accordion',
   'md-breadcrumb-item': 'md-breadcrumbs',
   'md-chart-series': 'md-line-chart',
+  'md-pie-slice': 'md-pie-chart',
+  'md-sparkline-point': 'md-sparkline',
   'md-fab-menu-item': 'md-fab-menu',
   'md-list-item': 'md-list',
   'md-menu-item': 'md-menu',

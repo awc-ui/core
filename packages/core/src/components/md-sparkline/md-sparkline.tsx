@@ -28,6 +28,8 @@ import {
   watchMdChartTheme,
 } from '../../utils/charts';
 
+import { observeSparklinePoints, resolveSparklineLabels, type SparklinePoints } from '../../utils/charts/data-elements';
+
 export interface MdSparklineReferenceArea {
   /** Range start (index into the data array). */
   from: number;
@@ -56,7 +58,12 @@ export interface MdSparklineReferenceArea {
 export class MdSparkline {
   @Element() el!: HTMLElement;
 
-  /** Numeric data series. Pass `null` for gaps. */
+  @State() private childPoints: SparklinePoints | undefined;
+  private disposePointWatch?: () => void;
+  private get effectiveData(): MdChartDataPoint[] { return this.childPoints?.data ?? this.data; }
+  private get effectiveLabels(): MdChartAxisValue[] | undefined { return resolveSparklineLabels(this.childPoints, this.labels); }
+
+  /** Numeric fallback when no direct default-slot md-sparkline-point children exist. Pass `null` for gaps. */
   @Prop() data: MdChartDataPoint[] = [];
 
   /** Optional category labels for tooltips / a11y. */
@@ -134,6 +141,8 @@ export class MdSparkline {
   }
   disconnectedCallback() {
     disconnectInteractionMotion(this);
+    this.disposePointWatch?.();
+    this.disposePointWatch = undefined;
     this.ro?.disconnect();
     this.ro = null;
     this.engine?.dispose();
@@ -204,7 +213,7 @@ export class MdSparkline {
 
   private markIndices(): number[] {
     const nums: { d: number; i: number }[] = [];
-    this.data.forEach((d, i) => { if (typeof d === 'number') nums.push({ d, i }); });
+    this.effectiveData.forEach((d, i) => { if (typeof d === 'number') nums.push({ d, i }); });
     if (!nums.length || this.showMarks === 'none') return [];
     // `all` marks EVERY point (on a monotonic line the extremes ARE the edges, so
     // `extremes`+`edges` collapsed to just the two ends — which read as "nothing").
@@ -247,7 +256,7 @@ export class MdSparkline {
       series: [{
         label: '',
         color,
-        data: this.data,
+        data: this.effectiveData,
         curve: this.curve,
         connectNulls: true,
         showMarks: false,
@@ -256,7 +265,7 @@ export class MdSparkline {
         lineWidth: this.lineWidth,
         markSize: this.markSize,
       }],
-      xValues: this.labels ?? this.data.map((_, i) => i),
+      xValues: this.effectiveLabels ?? this.effectiveData.map((_, i) => i),
       xScale: 'category',
       xFormatter: (v) => String(v),
       xHidden: true,
@@ -280,8 +289,8 @@ export class MdSparkline {
   private buildBarSpec(color: string): BarChartSpec {
     const fmt = (v: number) => (this.valueFormatter ? this.valueFormatter(v) : v.toLocaleString());
     return {
-      series: [{ label: '', color, data: this.data, hidden: false }],
-      categories: (this.labels ?? this.data.map((_, i) => i)) as MdChartAxisValue[],
+      series: [{ label: '', color, data: this.effectiveData, hidden: false }],
+      categories: (this.effectiveLabels ?? this.effectiveData.map((_, i) => i)) as MdChartAxisValue[],
       categoryFormatter: (v) => String(v),
       categoryHidden: true,
       valueScale: 'value',
@@ -310,7 +319,7 @@ export class MdSparkline {
     const color = resolveSeriesColor(this.el, this.color, pickPaletteColor(t.palette, 0));
     const theme = this.buildEngineTheme(t);
     const onPointClick = (_si: number, di: number) => {
-      const v = this.data[di];
+      const v = this.effectiveData[di];
       this.mdSparkClick.emit({ dataIndex: di, value: typeof v === 'number' ? v : null });
     };
     if (this.engine instanceof BarChartEngine) {
@@ -322,7 +331,7 @@ export class MdSparkline {
   }
 
   render() {
-    const finiteValues = this.data.filter((d): d is number => typeof d === 'number');
+    const finiteValues = this.effectiveData.filter((d): d is number => typeof d === 'number');
     const last = finiteValues.length ? finiteValues[finiteValues.length - 1] : null;
     const max = finiteValues.length ? Math.max(...finiteValues) : null;
     const min = finiteValues.length ? Math.min(...finiteValues) : null;
@@ -346,6 +355,7 @@ export class MdSparkline {
         aria-label={summary}
         style={this.heightProp ? { blockSize: this.heightProp } : undefined}
       >
+        <div hidden aria-hidden="true"><slot></slot></div>
         <div class="md-sparkline__canvas" part="canvas" ref={el => this.bindChartHost(el as HTMLDivElement)}></div>
       </Host>
     );
@@ -361,6 +371,11 @@ export class MdSparkline {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    this.disposePointWatch?.();
+    this.disposePointWatch = observeSparklinePoints(this.el, points => {
+      this.childPoints = points;
+      this.onAnyPropChange();
+    });
   }
 
   componentShouldUpdate() {

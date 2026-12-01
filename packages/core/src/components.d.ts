@@ -30,6 +30,7 @@ import { MdPieDatum } from "./components/md-pie-chart/md-pie-chart.types";
 import { MdSearchLeadingIconClickDetail, MdSearchTrailingIconClickDetail } from "./components/md-search/md-search";
 import { MdSliderDragDetail, MdSliderThumbDetail, MdSliderValueDetail } from "./components/md-slider/md-slider";
 import { MdSparklineReferenceArea } from "./components/md-sparkline/md-sparkline";
+import { MdChartAxisValue } from "./utils/charts/types";
 import { MdStatusDotSize, MdStatusDotState } from "./components/md-status-dot/md-status-dot";
 import { MdTableSelectionState, MdTableSortOrder, MdTableSortState } from "./components/md-table/md-table";
 import { MdTimePickerChangeDetail, MdTimePickerFormat, MdTimePickerMode, MdTimePickerModeChangeDetail, MdTimePickerOrientation, MdTimePickerPeriodLayout } from "./components/md-time-picker/md-time-picker";
@@ -60,6 +61,7 @@ export { MdPieDatum } from "./components/md-pie-chart/md-pie-chart.types";
 export { MdSearchLeadingIconClickDetail, MdSearchTrailingIconClickDetail } from "./components/md-search/md-search";
 export { MdSliderDragDetail, MdSliderThumbDetail, MdSliderValueDetail } from "./components/md-slider/md-slider";
 export { MdSparklineReferenceArea } from "./components/md-sparkline/md-sparkline";
+export { MdChartAxisValue } from "./utils/charts/types";
 export { MdStatusDotSize, MdStatusDotState } from "./components/md-status-dot/md-status-dot";
 export { MdTableSelectionState, MdTableSortOrder, MdTableSortState } from "./components/md-table/md-table";
 export { MdTimePickerChangeDetail, MdTimePickerFormat, MdTimePickerMode, MdTimePickerModeChangeDetail, MdTimePickerOrientation, MdTimePickerPeriodLayout } from "./components/md-time-picker/md-time-picker";
@@ -4089,6 +4091,7 @@ export namespace Components {
          */
         "cornerRadius": number;
         /**
+          * Fallback when no direct default-slot md-pie-slice children are present.
           * @default []
          */
         "data": MdPieDatum[];
@@ -4235,6 +4238,45 @@ export namespace Components {
          */
         "tooltipRenderer"?: MdChartTooltipRenderer;
         "valueFormatter"?: (value: number) => string;
+    }
+    /**
+     * Nonvisual pie datum. Direct default-slot slices override the parent's data array.
+     */
+    interface MdPieSlice {
+        /**
+          * Child-data fallback when there are no direct default-slot md-pie-slice children. Reassign to update.
+         */
+        "childSlices"?: MdPieDatum[];
+        /**
+          * Material color role or CSS color.
+         */
+        "color"?: string;
+        /**
+          * Slice name in the legend, tooltip and accessible table.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Relative outer radius, interpreted by the pie chart.
+         */
+        "radius"?: number;
+        /**
+          * Explode this slice outward.
+         */
+        "selected"?: boolean;
+        /**
+          * Datum visibility; the standard DOM hidden attribute remains independent.
+         */
+        "sliceHidden"?: boolean;
+        /**
+          * Stable datum identity; the standard DOM id remains independent.
+         */
+        "sliceId"?: string;
+        /**
+          * Value proportional to the slice's angle.
+          * @default 0
+         */
+        "value": number;
     }
     interface MdProgressIndicator {
         /**
@@ -5402,7 +5444,7 @@ export namespace Components {
          */
         "curve": MdChartCurve;
         /**
-          * Numeric data series. Pass `null` for gaps.
+          * Numeric fallback when no direct default-slot md-sparkline-point children exist. Pass `null` for gaps.
           * @default []
          */
         "data": MdChartDataPoint[];
@@ -5464,6 +5506,20 @@ export namespace Components {
           * @default 'line'
          */
         "variant": 'line' | 'bar' | 'area';
+    }
+    /**
+     * Nonvisual indexed sparkline point. Missing values retain their position as gaps.
+     */
+    interface MdSparklinePoint {
+        /**
+          * Optional tooltip/category label; missing labels inherit the parent's label at this index.
+         */
+        "label"?: MdChartAxisValue;
+        /**
+          * Numeric value, or null for a gap. Omission, removal and value="null" are gaps.
+          * @default null
+         */
+        "value": number | null;
     }
     interface MdSplitButton {
         /**
@@ -8750,6 +8806,15 @@ declare global {
         prototype: HTMLMdPieChartElement;
         new (): HTMLMdPieChartElement;
     };
+    /**
+     * Nonvisual pie datum. Direct default-slot slices override the parent's data array.
+     */
+    interface HTMLMdPieSliceElement extends Components.MdPieSlice, HTMLStencilElement {
+    }
+    var HTMLMdPieSliceElement: {
+        prototype: HTMLMdPieSliceElement;
+        new (): HTMLMdPieSliceElement;
+    };
     interface HTMLMdProgressIndicatorElementEventMap {
         "mdComplete": void;
     }
@@ -9073,6 +9138,15 @@ declare global {
     var HTMLMdSparklineElement: {
         prototype: HTMLMdSparklineElement;
         new (): HTMLMdSparklineElement;
+    };
+    /**
+     * Nonvisual indexed sparkline point. Missing values retain their position as gaps.
+     */
+    interface HTMLMdSparklinePointElement extends Components.MdSparklinePoint, HTMLStencilElement {
+    }
+    var HTMLMdSparklinePointElement: {
+        prototype: HTMLMdSparklinePointElement;
+        new (): HTMLMdSparklinePointElement;
     };
     interface HTMLMdSplitButtonElementEventMap {
         "mdLeadingClick": void;
@@ -9741,6 +9815,7 @@ declare global {
         "md-organization-chart": HTMLMdOrganizationChartElement;
         "md-otp-field": HTMLMdOtpFieldElement;
         "md-pie-chart": HTMLMdPieChartElement;
+        "md-pie-slice": HTMLMdPieSliceElement;
         "md-progress-indicator": HTMLMdProgressIndicatorElement;
         "md-radio": HTMLMdRadioElement;
         "md-rating": HTMLMdRatingElement;
@@ -9755,6 +9830,7 @@ declare global {
         "md-slider": HTMLMdSliderElement;
         "md-snackbar": HTMLMdSnackbarElement;
         "md-sparkline": HTMLMdSparklineElement;
+        "md-sparkline-point": HTMLMdSparklinePointElement;
         "md-split-button": HTMLMdSplitButtonElement;
         "md-status-dot": HTMLMdStatusDotElement;
         "md-step": HTMLMdStepElement;
@@ -13937,6 +14013,7 @@ declare namespace LocalJSX {
          */
         "cornerRadius"?: number;
         /**
+          * Fallback when no direct default-slot md-pie-slice children are present.
           * @default []
          */
         "data"?: MdPieDatum[];
@@ -14071,6 +14148,45 @@ declare namespace LocalJSX {
          */
         "tooltipRenderer"?: MdChartTooltipRenderer;
         "valueFormatter"?: (value: number) => string;
+    }
+    /**
+     * Nonvisual pie datum. Direct default-slot slices override the parent's data array.
+     */
+    interface MdPieSlice {
+        /**
+          * Child-data fallback when there are no direct default-slot md-pie-slice children. Reassign to update.
+         */
+        "childSlices"?: MdPieDatum[];
+        /**
+          * Material color role or CSS color.
+         */
+        "color"?: string;
+        /**
+          * Slice name in the legend, tooltip and accessible table.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Relative outer radius, interpreted by the pie chart.
+         */
+        "radius"?: number;
+        /**
+          * Explode this slice outward.
+         */
+        "selected"?: boolean;
+        /**
+          * Datum visibility; the standard DOM hidden attribute remains independent.
+         */
+        "sliceHidden"?: boolean;
+        /**
+          * Stable datum identity; the standard DOM id remains independent.
+         */
+        "sliceId"?: string;
+        /**
+          * Value proportional to the slice's angle.
+          * @default 0
+         */
+        "value"?: number;
     }
     interface MdProgressIndicator {
         /**
@@ -15285,7 +15401,7 @@ declare namespace LocalJSX {
          */
         "curve"?: MdChartCurve;
         /**
-          * Numeric data series. Pass `null` for gaps.
+          * Numeric fallback when no direct default-slot md-sparkline-point children exist. Pass `null` for gaps.
           * @default []
          */
         "data"?: MdChartDataPoint[];
@@ -15343,6 +15459,20 @@ declare namespace LocalJSX {
           * @default 'line'
          */
         "variant"?: 'line' | 'bar' | 'area';
+    }
+    /**
+     * Nonvisual indexed sparkline point. Missing values retain their position as gaps.
+     */
+    interface MdSparklinePoint {
+        /**
+          * Optional tooltip/category label; missing labels inherit the parent's label at this index.
+         */
+        "label"?: MdChartAxisValue;
+        /**
+          * Numeric value, or null for a gap. Omission, removal and value="null" are gaps.
+          * @default null
+         */
+        "value"?: number | null;
     }
     interface MdSplitButton {
         /**
@@ -18165,6 +18295,16 @@ declare namespace LocalJSX {
         "animationDuration": number;
         "density": 0 | -1 | -2 | -3 | -4;
     }
+    interface MdPieSliceAttributes {
+        "label": string;
+        "value": number;
+        "color": string;
+        "selected": boolean;
+        "radius": number;
+        "sliceId": string;
+        "sliceHidden": boolean;
+        "childSlices": string;
+    }
     interface MdProgressIndicatorAttributes {
         "variant": 'circular' | 'linear';
         "value": number;
@@ -18392,6 +18532,10 @@ declare namespace LocalJSX {
         "lineWidth": number;
         "markSize": number;
         "barWidth": number;
+    }
+    interface MdSparklinePointAttributes {
+        "value": number | null;
+        "label": string;
     }
     interface MdSplitButtonAttributes {
         "variant": 'elevated' | 'filled' | 'tonal' | 'outlined';
@@ -18799,6 +18943,7 @@ declare namespace LocalJSX {
         "md-organization-chart": Omit<MdOrganizationChart, keyof MdOrganizationChartAttributes> & { [K in keyof MdOrganizationChart & keyof MdOrganizationChartAttributes]?: MdOrganizationChart[K] } & { [K in keyof MdOrganizationChart & keyof MdOrganizationChartAttributes as `attr:${K}`]?: MdOrganizationChartAttributes[K] } & { [K in keyof MdOrganizationChart & keyof MdOrganizationChartAttributes as `prop:${K}`]?: MdOrganizationChart[K] };
         "md-otp-field": Omit<MdOtpField, keyof MdOtpFieldAttributes> & { [K in keyof MdOtpField & keyof MdOtpFieldAttributes]?: MdOtpField[K] } & { [K in keyof MdOtpField & keyof MdOtpFieldAttributes as `attr:${K}`]?: MdOtpFieldAttributes[K] } & { [K in keyof MdOtpField & keyof MdOtpFieldAttributes as `prop:${K}`]?: MdOtpField[K] };
         "md-pie-chart": Omit<MdPieChart, keyof MdPieChartAttributes> & { [K in keyof MdPieChart & keyof MdPieChartAttributes]?: MdPieChart[K] } & { [K in keyof MdPieChart & keyof MdPieChartAttributes as `attr:${K}`]?: MdPieChartAttributes[K] } & { [K in keyof MdPieChart & keyof MdPieChartAttributes as `prop:${K}`]?: MdPieChart[K] };
+        "md-pie-slice": Omit<MdPieSlice, keyof MdPieSliceAttributes> & { [K in keyof MdPieSlice & keyof MdPieSliceAttributes]?: MdPieSlice[K] } & { [K in keyof MdPieSlice & keyof MdPieSliceAttributes as `attr:${K}`]?: MdPieSliceAttributes[K] } & { [K in keyof MdPieSlice & keyof MdPieSliceAttributes as `prop:${K}`]?: MdPieSlice[K] };
         "md-progress-indicator": Omit<MdProgressIndicator, keyof MdProgressIndicatorAttributes> & { [K in keyof MdProgressIndicator & keyof MdProgressIndicatorAttributes]?: MdProgressIndicator[K] } & { [K in keyof MdProgressIndicator & keyof MdProgressIndicatorAttributes as `attr:${K}`]?: MdProgressIndicatorAttributes[K] } & { [K in keyof MdProgressIndicator & keyof MdProgressIndicatorAttributes as `prop:${K}`]?: MdProgressIndicator[K] };
         "md-radio": Omit<MdRadio, keyof MdRadioAttributes> & { [K in keyof MdRadio & keyof MdRadioAttributes]?: MdRadio[K] } & { [K in keyof MdRadio & keyof MdRadioAttributes as `attr:${K}`]?: MdRadioAttributes[K] } & { [K in keyof MdRadio & keyof MdRadioAttributes as `prop:${K}`]?: MdRadio[K] };
         "md-rating": Omit<MdRating, keyof MdRatingAttributes> & { [K in keyof MdRating & keyof MdRatingAttributes]?: MdRating[K] } & { [K in keyof MdRating & keyof MdRatingAttributes as `attr:${K}`]?: MdRatingAttributes[K] } & { [K in keyof MdRating & keyof MdRatingAttributes as `prop:${K}`]?: MdRating[K] };
@@ -18813,6 +18958,7 @@ declare namespace LocalJSX {
         "md-slider": Omit<MdSlider, keyof MdSliderAttributes> & { [K in keyof MdSlider & keyof MdSliderAttributes]?: MdSlider[K] } & { [K in keyof MdSlider & keyof MdSliderAttributes as `attr:${K}`]?: MdSliderAttributes[K] } & { [K in keyof MdSlider & keyof MdSliderAttributes as `prop:${K}`]?: MdSlider[K] };
         "md-snackbar": Omit<MdSnackbar, keyof MdSnackbarAttributes> & { [K in keyof MdSnackbar & keyof MdSnackbarAttributes]?: MdSnackbar[K] } & { [K in keyof MdSnackbar & keyof MdSnackbarAttributes as `attr:${K}`]?: MdSnackbarAttributes[K] } & { [K in keyof MdSnackbar & keyof MdSnackbarAttributes as `prop:${K}`]?: MdSnackbar[K] };
         "md-sparkline": Omit<MdSparkline, keyof MdSparklineAttributes> & { [K in keyof MdSparkline & keyof MdSparklineAttributes]?: MdSparkline[K] } & { [K in keyof MdSparkline & keyof MdSparklineAttributes as `attr:${K}`]?: MdSparklineAttributes[K] } & { [K in keyof MdSparkline & keyof MdSparklineAttributes as `prop:${K}`]?: MdSparkline[K] };
+        "md-sparkline-point": Omit<MdSparklinePoint, keyof MdSparklinePointAttributes> & { [K in keyof MdSparklinePoint & keyof MdSparklinePointAttributes]?: MdSparklinePoint[K] } & { [K in keyof MdSparklinePoint & keyof MdSparklinePointAttributes as `attr:${K}`]?: MdSparklinePointAttributes[K] } & { [K in keyof MdSparklinePoint & keyof MdSparklinePointAttributes as `prop:${K}`]?: MdSparklinePoint[K] };
         "md-split-button": Omit<MdSplitButton, keyof MdSplitButtonAttributes> & { [K in keyof MdSplitButton & keyof MdSplitButtonAttributes]?: MdSplitButton[K] } & { [K in keyof MdSplitButton & keyof MdSplitButtonAttributes as `attr:${K}`]?: MdSplitButtonAttributes[K] } & { [K in keyof MdSplitButton & keyof MdSplitButtonAttributes as `prop:${K}`]?: MdSplitButton[K] };
         "md-status-dot": Omit<MdStatusDot, keyof MdStatusDotAttributes> & { [K in keyof MdStatusDot & keyof MdStatusDotAttributes]?: MdStatusDot[K] } & { [K in keyof MdStatusDot & keyof MdStatusDotAttributes as `attr:${K}`]?: MdStatusDotAttributes[K] } & { [K in keyof MdStatusDot & keyof MdStatusDotAttributes as `prop:${K}`]?: MdStatusDot[K] };
         "md-step": Omit<MdStep, keyof MdStepAttributes> & { [K in keyof MdStep & keyof MdStepAttributes]?: MdStep[K] } & { [K in keyof MdStep & keyof MdStepAttributes as `attr:${K}`]?: MdStepAttributes[K] } & { [K in keyof MdStep & keyof MdStepAttributes as `prop:${K}`]?: MdStep[K] };
@@ -19147,6 +19293,10 @@ declare module "@stencil/core" {
              */
             "md-otp-field": LocalJSX.IntrinsicElements["md-otp-field"] & JSXBase.HTMLAttributes<HTMLMdOtpFieldElement>;
             "md-pie-chart": LocalJSX.IntrinsicElements["md-pie-chart"] & JSXBase.HTMLAttributes<HTMLMdPieChartElement>;
+            /**
+             * Nonvisual pie datum. Direct default-slot slices override the parent's data array.
+             */
+            "md-pie-slice": LocalJSX.IntrinsicElements["md-pie-slice"] & JSXBase.HTMLAttributes<HTMLMdPieSliceElement>;
             "md-progress-indicator": LocalJSX.IntrinsicElements["md-progress-indicator"] & JSXBase.HTMLAttributes<HTMLMdProgressIndicatorElement>;
             "md-radio": LocalJSX.IntrinsicElements["md-radio"] & JSXBase.HTMLAttributes<HTMLMdRadioElement>;
             /**
@@ -19234,6 +19384,10 @@ declare module "@stencil/core" {
              * BarChartEngine. `show-marks` maps to selective extremes/edges dots.
              */
             "md-sparkline": LocalJSX.IntrinsicElements["md-sparkline"] & JSXBase.HTMLAttributes<HTMLMdSparklineElement>;
+            /**
+             * Nonvisual indexed sparkline point. Missing values retain their position as gaps.
+             */
+            "md-sparkline-point": LocalJSX.IntrinsicElements["md-sparkline-point"] & JSXBase.HTMLAttributes<HTMLMdSparklinePointElement>;
             "md-split-button": LocalJSX.IntrinsicElements["md-split-button"] & JSXBase.HTMLAttributes<HTMLMdSplitButtonElement>;
             /**
              * `md-status-dot` — a small absolutely-positioned indicator that pairs

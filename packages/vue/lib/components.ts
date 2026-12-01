@@ -47,6 +47,7 @@ import { defineCustomElement as defineMdNumberField } from '@awc-ui/core/dist/co
 import { defineCustomElement as defineMdOrganizationChart } from '@awc-ui/core/dist/components/md-organization-chart.js';
 import { defineCustomElement as defineMdOtpField } from '@awc-ui/core/dist/components/md-otp-field.js';
 import { defineCustomElement as defineMdPieChart } from '@awc-ui/core/dist/components/md-pie-chart.js';
+import { defineCustomElement as defineMdPieSlice } from '@awc-ui/core/dist/components/md-pie-slice.js';
 import { defineCustomElement as defineMdProgressIndicator } from '@awc-ui/core/dist/components/md-progress-indicator.js';
 import { defineCustomElement as defineMdRadio } from '@awc-ui/core/dist/components/md-radio.js';
 import { defineCustomElement as defineMdRating } from '@awc-ui/core/dist/components/md-rating.js';
@@ -61,6 +62,7 @@ import { defineCustomElement as defineMdSkeleton } from '@awc-ui/core/dist/compo
 import { defineCustomElement as defineMdSlider } from '@awc-ui/core/dist/components/md-slider.js';
 import { defineCustomElement as defineMdSnackbar } from '@awc-ui/core/dist/components/md-snackbar.js';
 import { defineCustomElement as defineMdSparkline } from '@awc-ui/core/dist/components/md-sparkline.js';
+import { defineCustomElement as defineMdSparklinePoint } from '@awc-ui/core/dist/components/md-sparkline-point.js';
 import { defineCustomElement as defineMdSplitButton } from '@awc-ui/core/dist/components/md-split-button.js';
 import { defineCustomElement as defineMdStatusDot } from '@awc-ui/core/dist/components/md-status-dot.js';
 import { defineCustomElement as defineMdStep } from '@awc-ui/core/dist/components/md-step.js';
@@ -1092,6 +1094,18 @@ export const MdPieChart = /*@__PURE__*/ defineContainer<JSX.MdPieChart>('md-pie-
 ]);
 
 
+export const MdPieSlice = /*@__PURE__*/ defineContainer<JSX.MdPieSlice>('md-pie-slice', {"label":"label","value":"value","color":"color","selected":"selected","radius":"radius","sliceId":"slice-id","sliceHidden":"slice-hidden","childSlices":"child-slices"}, defineMdPieSlice, [
+  'label',
+  'value',
+  'color',
+  'selected',
+  'radius',
+  'sliceId',
+  'sliceHidden',
+  'childSlices'
+]);
+
+
 export const MdProgressIndicator = /*@__PURE__*/ defineContainer<JSX.MdProgressIndicator>('md-progress-indicator', {"variant":"variant","value":"value","max":"max","indeterminate":"indeterminate","thickness":"thickness","wave":"wave","waveAmplitude":"wave-amplitude","waveLength":"wave-length","waveSpeed":"wave-speed","size":"size","fourColor":"four-color","label":"label","complete":"complete","density":"density"}, defineMdProgressIndicator, [
   'variant',
   'value',
@@ -1392,6 +1406,12 @@ export const MdSparkline = /*@__PURE__*/ defineContainer<JSX.MdSparkline>('md-sp
   'barWidth',
   'mdSparkClick',
   'mdReady'
+]);
+
+
+export const MdSparklinePoint = /*@__PURE__*/ defineContainer<JSX.MdSparklinePoint>('md-sparkline-point', {"value":"value","label":"label"}, defineMdSparklinePoint, [
+  'value',
+  'label'
 ]);
 
 

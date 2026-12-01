@@ -54,6 +54,7 @@ import { MdNumberField as MdNumberFieldElement } from "@awc-ui/core/dist/compone
 import { MdOrganizationChart as MdOrganizationChartElement } from "@awc-ui/core/dist/components/md-organization-chart.js";
 import { MdOtpField as MdOtpFieldElement } from "@awc-ui/core/dist/components/md-otp-field.js";
 import { MdPieChart as MdPieChartElement } from "@awc-ui/core/dist/components/md-pie-chart.js";
+import { MdPieSlice as MdPieSliceElement } from "@awc-ui/core/dist/components/md-pie-slice.js";
 import { MdProgressIndicator as MdProgressIndicatorElement } from "@awc-ui/core/dist/components/md-progress-indicator.js";
 import { MdRadio as MdRadioElement } from "@awc-ui/core/dist/components/md-radio.js";
 import { MdRating as MdRatingElement } from "@awc-ui/core/dist/components/md-rating.js";
@@ -67,6 +68,7 @@ import { MdSideSheet as MdSideSheetElement } from "@awc-ui/core/dist/components/
 import { MdSkeleton as MdSkeletonElement } from "@awc-ui/core/dist/components/md-skeleton.js";
 import { MdSlider as MdSliderElement } from "@awc-ui/core/dist/components/md-slider.js";
 import { MdSnackbar as MdSnackbarElement } from "@awc-ui/core/dist/components/md-snackbar.js";
+import { MdSparklinePoint as MdSparklinePointElement } from "@awc-ui/core/dist/components/md-sparkline-point.js";
 import { MdSparkline as MdSparklineElement } from "@awc-ui/core/dist/components/md-sparkline.js";
 import { MdSplitButton as MdSplitButtonElement } from "@awc-ui/core/dist/components/md-split-button.js";
 import { MdStatusDot as MdStatusDotElement } from "@awc-ui/core/dist/components/md-status-dot.js";
@@ -1377,6 +1379,25 @@ export const MdPieChart: StencilReactComponent<MdPieChartElement, MdPieChartEven
     serializeShadowRoot
 });
 
+export type MdPieSliceEvents = NonNullable<unknown>;
+
+export const MdPieSlice: StencilReactComponent<MdPieSliceElement, MdPieSliceEvents, Components.MdPieSlice> = /*@__PURE__*/ createComponent<MdPieSliceElement, MdPieSliceEvents, Components.MdPieSlice>({
+    tagName: 'md-pie-slice',
+    properties: {
+        label: 'label',
+        value: 'value',
+        color: 'color',
+        selected: 'selected',
+        radius: 'radius',
+        sliceId: 'slice-id',
+        sliceHidden: 'slice-hidden',
+        childSlices: 'child-slices'
+    },
+    hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
+    clientModule: clientComponents.MdPieSlice as StencilReactComponent<MdPieSliceElement, MdPieSliceEvents, Components.MdPieSlice>,
+    serializeShadowRoot
+});
+
 export type MdProgressIndicatorEvents = { onMdComplete: EventName<MdProgressIndicatorCustomEvent<void>> };
 
 export const MdProgressIndicator: StencilReactComponent<MdProgressIndicatorElement, MdProgressIndicatorEvents, Components.MdProgressIndicator> = /*@__PURE__*/ createComponent<MdProgressIndicatorElement, MdProgressIndicatorEvents, Components.MdProgressIndicator>({
@@ -1767,6 +1788,19 @@ export const MdSparkline: StencilReactComponent<MdSparklineElement, MdSparklineE
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.MdSparkline as StencilReactComponent<MdSparklineElement, MdSparklineEvents, Components.MdSparkline>,
+    serializeShadowRoot
+});
+
+export type MdSparklinePointEvents = NonNullable<unknown>;
+
+export const MdSparklinePoint: StencilReactComponent<MdSparklinePointElement, MdSparklinePointEvents, Components.MdSparklinePoint> = /*@__PURE__*/ createComponent<MdSparklinePointElement, MdSparklinePointEvents, Components.MdSparklinePoint>({
+    tagName: 'md-sparkline-point',
+    properties: {
+        value: 'value',
+        label: 'label'
+    },
+    hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
+    clientModule: clientComponents.MdSparklinePoint as StencilReactComponent<MdSparklinePointElement, MdSparklinePointEvents, Components.MdSparklinePoint>,
     serializeShadowRoot
 });
 

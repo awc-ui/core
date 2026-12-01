@@ -18832,6 +18832,9 @@
           ],
           "slots": [
             {
+              "name": ""
+            },
+            {
               "name": "header",
               "description": "Content for the header row, replacing the default title block"
             },
@@ -18948,6 +18951,177 @@
           "declaration": {
             "name": "MdPieChart",
             "module": "dist/components/md-pie-chart.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/components/md-pie-slice.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MdPieSlice",
+          "description": "A nonvisual slice descriptor for md-pie-chart. Each slice has separate typed properties: label, value, color, selected, radius, sliceId, sliceHidden, and childSlices.",
+          "summary": "A nonvisual slice descriptor for md-pie-chart. Each slice has separate typed properties: label, value, color, selected, radius, sliceId, sliceHidden, and childSlices.",
+          "customElement": true,
+          "tagName": "md-pie-slice",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "color",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "selected",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "radius",
+              "privacy": "public",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sliceId",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "sliceHidden",
+              "privacy": "public",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "childSlices",
+              "privacy": "public",
+              "type": {
+                "text": "MdPieDatum[]"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "number"
+              },
+              "default": "0"
+            },
+            {
+              "name": "color",
+              "fieldName": "color",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "selected",
+              "fieldName": "selected",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "radius",
+              "fieldName": "radius",
+              "type": {
+                "text": "number"
+              }
+            },
+            {
+              "name": "slice-id",
+              "fieldName": "sliceId",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "slice-hidden",
+              "fieldName": "sliceHidden",
+              "type": {
+                "text": "boolean"
+              }
+            },
+            {
+              "name": "child-slices",
+              "fieldName": "childSlices",
+              "type": {
+                "text": "MdPieDatum[]"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
+          "cssParts": [],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MdPieSlice",
+          "declaration": {
+            "name": "MdPieSlice",
+            "module": "dist/components/md-pie-slice.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "md-pie-slice",
+          "declaration": {
+            "name": "MdPieSlice",
+            "module": "dist/components/md-pie-slice.js"
           }
         }
       ]
@@ -24130,6 +24304,81 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/components/md-sparkline-point.js",
+      "declarations": [
+        {
+          "kind": "class",
+          "name": "MdSparklinePoint",
+          "description": "A nonvisual indexed point for md-sparkline, with separate value and optional label properties.",
+          "summary": "A nonvisual indexed point for md-sparkline, with separate value and optional label properties.",
+          "customElement": true,
+          "tagName": "md-sparkline-point",
+          "superclass": {
+            "name": "HTMLElement"
+          },
+          "members": [
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "number | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
+              "name": "label",
+              "privacy": "public",
+              "type": {
+                "text": "MdChartAxisValue"
+              }
+            }
+          ],
+          "attributes": [
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "number | null"
+              },
+              "default": "null"
+            },
+            {
+              "name": "label",
+              "fieldName": "label",
+              "type": {
+                "text": "MdChartAxisValue"
+              }
+            }
+          ],
+          "events": [],
+          "slots": [],
+          "cssParts": [],
+          "cssProperties": []
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "MdSparklinePoint",
+          "declaration": {
+            "name": "MdSparklinePoint",
+            "module": "dist/components/md-sparkline-point.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "md-sparkline-point",
+          "declaration": {
+            "name": "MdSparklinePoint",
+            "module": "dist/components/md-sparkline-point.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/components/md-sparkline.js",
       "declarations": [
         {
@@ -24420,7 +24669,11 @@
               }
             }
           ],
-          "slots": [],
+          "slots": [
+            {
+              "name": ""
+            }
+          ],
           "cssParts": [
             {
               "name": "canvas",

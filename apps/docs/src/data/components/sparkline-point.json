@@ -1,0 +1,36 @@
+{
+  "tag": "md-sparkline-point",
+  "title": "Sparkline Point",
+  "slug": "sparkline-point",
+  "category": "Charts",
+  "subComponentOf": "md-sparkline",
+  "storyId": null,
+  "props": [
+    {
+      "name": "value",
+      "attribute": "value",
+      "type": "number | null",
+      "default": "null",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "MdChartAxisValue",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    }
+  ],
+  "events": [],
+  "methods": [],
+  "slots": [],
+  "cssParts": [],
+  "cssCustomProps": [],
+  "dependencies": [],
+  "dataTypes": [],
+  "callableProps": [],
+  "eventTypes": [],
+  "eventPayloads": []
+}

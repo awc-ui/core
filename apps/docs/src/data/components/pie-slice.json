@@ -1,0 +1,96 @@
+{
+  "tag": "md-pie-slice",
+  "title": "Pie Slice",
+  "slug": "pie-slice",
+  "category": "Charts",
+  "subComponentOf": "md-pie-chart",
+  "storyId": null,
+  "props": [
+    {
+      "name": "label",
+      "attribute": "label",
+      "type": "string",
+      "default": "''",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "value",
+      "attribute": "value",
+      "type": "number",
+      "default": "0",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "color",
+      "attribute": "color",
+      "type": "string",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "selected",
+      "attribute": "selected",
+      "type": "boolean",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "radius",
+      "attribute": "radius",
+      "type": "number",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "sliceId",
+      "attribute": "slice-id",
+      "type": "string",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "sliceHidden",
+      "attribute": "slice-hidden",
+      "type": "boolean",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
+      "name": "childSlices",
+      "attribute": "child-slices",
+      "type": "MdPieDatum[]",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    }
+  ],
+  "events": [],
+  "methods": [],
+  "slots": [
+    {
+      "name": "(default)",
+      "description": ""
+    }
+  ],
+  "cssParts": [],
+  "cssCustomProps": [],
+  "dependencies": [],
+  "dataTypes": [
+    {
+      "name": "MdPieDatum",
+      "kind": "interface",
+      "extends": "",
+      "body": "  /** Slice label (used in legend, tooltip, a11y). */\n  label: string;\n  /** Slice value — proportional to the slice's angle. */\n  value: number;\n  /** Slice colour (MD3 role or raw CSS colour). */\n  color?: string;\n  /** Stable identifier (returned in click events). */\n  id?: string;\n  /** Whether this slice is \"selected\" (exploded outward). */\n  selected?: boolean;\n  /**\n   * Hide this slice — it keeps its legend chip (struck through, so it can be\n   * brought back) but contributes nothing to the ring.\n   *\n   * Setting it makes visibility YOURS: the chart otherwise remembers the\n   * reader's own legend toggles across data updates, and an explicit value here\n   * overrides that.\n   */\n  hidden?: boolean;\n  /**\n   * How far this slice reaches, 0..1 of the chart's outer radius — a SECOND\n   * dimension on top of the angle. Population density against land area, say:\n   * the angle is how big a country is, the radius how densely it is populated.\n   *\n   * Omitted means full radius, so a chart where only some slices set it still\n   * makes sense. Values are clamped, and a floor keeps a tiny one visible: a\n   * slice drawn at zero radius is indistinguishable from missing data.\n   */\n  radius?: number;\n  /**\n   * Slices drawn in a ring outside this one, dividing its own arc between them.\n   * Their values are taken in proportion to each other, so they do not have to\n   * add up to the parent's value — a parent whose children fall short is not\n   * silently redrawn smaller than the number it reports.\n   */\n  children?: MdPieDatum[];"
+    }
+  ],
+  "callableProps": [],
+  "eventTypes": [],
+  "eventPayloads": []
+}
