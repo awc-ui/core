@@ -2,13 +2,13 @@
   "source": "material-symbols@0.40.2/material-symbols-outlined.woff2",
   "sourceSha256": "9ce39572570b5af3719ea4d0673329a4052a62595caf274dd47148d75927b2a4",
   "sourceBytes": 3829152,
-  "subsetBytes": 137148,
-  "subsetSha256": "edb7eb8e3038cbbe58b8d28ebd1e49620f1680df48d0effb0885483f66062d28",
+  "subsetBytes": 136368,
+  "subsetSha256": "086d7e0e224d6e5ff9a7ab5a1f14120fac7c6c48583c4b357ce4255689594923",
   "sourceGlyphs": 6421,
   "subsetGlyphs": 285,
   "sourceLigatures": 4167,
   "selectedLigatures": 165,
-  "sourceFilesScanned": 244,
+  "sourceFilesScanned": 258,
   "axes": [
     [
       "FILL",
@@ -80,7 +80,7 @@
         "apps/test-html/index.html",
         "apps/test-html/src/main.ts"
       ],
-      "sourceFileCount": 11
+      "sourceFileCount": 14
     },
     "animation": {
       "glyph": "animation",
@@ -172,7 +172,7 @@
         "packages/core/src/components/md-autocomplete/md-autocomplete.tsx",
         "packages/core/src/components/md-breadcrumb-item/md-breadcrumb-item.tsx"
       ],
-      "sourceFileCount": 30
+      "sourceFileCount": 37
     },
     "build": {
       "glyph": "build",
@@ -201,10 +201,10 @@
       "glyph": "capture",
       "sourceExamples": [
         "packages/core/src/components/md-date-picker/md-date-picker.tsx",
-        "packages/core/src/components/md-table-container/md-table-container.tsx",
-        "packages/core/src/components/md-tooltip/md-tooltip.tsx"
+        "packages/core/src/components/md-number-field/md-number-field.tsx",
+        "packages/core/src/components/md-sub-menu-item/md-sub-menu-item.tsx"
       ],
-      "sourceFileCount": 3
+      "sourceFileCount": 5
     },
     "cards": {
       "glyph": "cards",
@@ -417,7 +417,7 @@
         "apps/test-angular/src/tokens.css",
         "apps/test-html/index.html"
       ],
-      "sourceFileCount": 11
+      "sourceFileCount": 16
     },
     "event": {
       "glyph": "event",
@@ -489,7 +489,7 @@
         "apps/test-svelte/src/App.svelte",
         "apps/test-vue/src/App.vue"
       ],
-      "sourceFileCount": 44
+      "sourceFileCount": 46
     },
     "glyphs": {
       "glyph": "glyphs",
@@ -531,7 +531,7 @@
         "apps/test-angular/src/tokens.css",
         "apps/test-html/index.html"
       ],
-      "sourceFileCount": 22
+      "sourceFileCount": 24
     },
     "hide": {
       "glyph": "hide",
@@ -564,9 +564,9 @@
       "sourceExamples": [
         "apps/test-angular/src/app/app.component.ts",
         "packages/core/src/components/md-autocomplete/md-autocomplete.tsx",
-        "packages/core/src/components/md-checkbox/md-checkbox.tsx"
+        "packages/core/src/components/md-button/md-button.tsx"
       ],
-      "sourceFileCount": 12
+      "sourceFileCount": 16
     },
     "html": {
       "glyph": "html",
@@ -618,7 +618,7 @@
         "apps/test-html/index.html",
         "apps/test-react/src/App.tsx"
       ],
-      "sourceFileCount": 15
+      "sourceFileCount": 17
     },
     "iso": {
       "glyph": "exposure",
@@ -679,7 +679,7 @@
         "apps/test-angular/src/app/reactive-form.component.ts",
         "apps/test-angular/src/tokens.css"
       ],
-      "sourceFileCount": 50
+      "sourceFileCount": 56
     },
     "last_page": {
       "glyph": "last_page",
@@ -711,7 +711,7 @@
         "apps/test-react/index.html",
         "apps/test-svelte/index.html"
       ],
-      "sourceFileCount": 12
+      "sourceFileCount": 13
     },
     "list": {
       "glyph": "list",
@@ -734,9 +734,10 @@
     "map": {
       "glyph": "map",
       "sourceExamples": [
-        "apps/test-react/src/App.tsx"
+        "apps/test-react/src/App.tsx",
+        "packages/core/src/utils/charts/series-elements.ts"
       ],
-      "sourceFileCount": 1
+      "sourceFileCount": 2
     },
     "margin": {
       "glyph": "margin",
@@ -754,7 +755,7 @@
         "apps/test-angular/src/main.ts",
         "apps/test-html/index.html"
       ],
-      "sourceFileCount": 19
+      "sourceFileCount": 20
     },
     "menu_open": {
       "glyph": "menu_open",
@@ -828,7 +829,7 @@
         "packages/core/src/components/md-color-picker/md-color-picker.tsx",
         "packages/core/src/components/md-meter/md-meter.tsx"
       ],
-      "sourceFileCount": 8
+      "sourceFileCount": 9
     },
     "padding": {
       "glyph": "padding",
@@ -938,9 +939,10 @@
     "priority": {
       "glyph": "priority",
       "sourceExamples": [
-        "packages/core/src/components/md-navigation-rail-tab/md-navigation-rail-tab.tsx"
+        "packages/core/src/components/md-navigation-rail-tab/md-navigation-rail-tab.tsx",
+        "packages/core/src/utils/overlay-lifecycle.ts"
       ],
-      "sourceFileCount": 1
+      "sourceFileCount": 2
     },
     "priority_high": {
       "glyph": "priority_high",
@@ -1009,9 +1011,11 @@
     "restore": {
       "glyph": "history",
       "sourceExamples": [
-        "packages/core/src/utils/charts/engine/test-utils/canvas-harness.ts"
+        "packages/core/src/components/md-checkbox/md-checkbox.tsx",
+        "packages/core/src/components/md-select/md-select.tsx",
+        "packages/core/src/components/md-switch/md-switch.tsx"
       ],
-      "sourceFileCount": 1
+      "sourceFileCount": 6
     },
     "scale": {
       "glyph": "scale",
@@ -1096,7 +1100,7 @@
         "apps/test-angular/src/tokens.css",
         "packages/core/src/components/md-accordion-item/md-accordion-item.tsx"
       ],
-      "sourceFileCount": 83
+      "sourceFileCount": 86
     },
     "share": {
       "glyph": "share",
@@ -1133,9 +1137,9 @@
       "sourceExamples": [
         "packages/core/src/components/md-date-picker/md-date-picker.tsx",
         "packages/core/src/components/md-transfer-list/md-transfer-list.tsx",
-        "packages/core/src/utils/navigation-rail-motion.ts"
+        "packages/core/src/utils/form-lifecycle.ts"
       ],
-      "sourceFileCount": 3
+      "sourceFileCount": 4
     },
     "spellcheck": {
       "glyph": "spellcheck",
@@ -1160,7 +1164,7 @@
         "packages/core/src/components/md-area-chart/md-area-chart.tsx",
         "packages/core/src/components/md-bar-chart/md-bar-chart.tsx"
       ],
-      "sourceFileCount": 6
+      "sourceFileCount": 8
     },
     "star": {
       "glyph": "star",
@@ -1176,16 +1180,23 @@
         "apps/test-html/index.html",
         "apps/test-react/src/App.tsx"
       ],
-      "sourceFileCount": 41
+      "sourceFileCount": 43
     },
     "step": {
       "glyph": "step",
       "sourceExamples": [
         "packages/core/src/components/md-area-chart/md-area-chart.tsx",
         "packages/core/src/components/md-line-chart/md-line-chart.tsx",
-        "packages/core/src/components/md-step/md-step.tsx"
+        "packages/core/src/components/md-slider/md-slider.tsx"
       ],
-      "sourceFileCount": 8
+      "sourceFileCount": 9
+    },
+    "stop": {
+      "glyph": "stop",
+      "sourceExamples": [
+        "packages/core/src/utils/charts/engine/renderer-svg.ts"
+      ],
+      "sourceFileCount": 1
     },
     "straight": {
       "glyph": "straight",
@@ -1201,7 +1212,7 @@
         "apps/test-html/index.html",
         "apps/test-react/src/App.tsx"
       ],
-      "sourceFileCount": 10
+      "sourceFileCount": 12
     },
     "switch": {
       "glyph": "switch",
@@ -1226,7 +1237,7 @@
         "apps/test-angular/src/main.ts",
         "apps/test-html/index.html"
       ],
-      "sourceFileCount": 11
+      "sourceFileCount": 12
     },
     "table": {
       "glyph": "table",
@@ -1251,7 +1262,7 @@
         "packages/core/src/components/md-accordion-item/md-accordion-item.tsx",
         "packages/core/src/components/md-accordion/md-accordion.tsx"
       ],
-      "sourceFileCount": 82
+      "sourceFileCount": 85
     },
     "target": {
       "glyph": "target",
@@ -1260,14 +1271,7 @@
         "apps/test-html/index.html",
         "apps/test-react/src/App.tsx"
       ],
-      "sourceFileCount": 12
-    },
-    "timer": {
-      "glyph": "timer",
-      "sourceExamples": [
-        "packages/core/src/utils/initial-motion.ts"
-      ],
-      "sourceFileCount": 1
+      "sourceFileCount": 14
     },
     "title": {
       "glyph": "title",
@@ -1276,7 +1280,7 @@
         "apps/test-angular/src/index.html",
         "apps/test-angular/src/tokens.css"
       ],
-      "sourceFileCount": 21
+      "sourceFileCount": 24
     },
     "token": {
       "glyph": "token",
@@ -1311,7 +1315,7 @@
         "apps/test-svelte/src/App.svelte",
         "apps/test-vue/src/App.vue"
       ],
-      "sourceFileCount": 13
+      "sourceFileCount": 14
     },
     "update": {
       "glyph": "update",
@@ -1384,7 +1388,7 @@
         "apps/test-angular/src/app/app.component.ts",
         "apps/test-angular/src/index.html"
       ],
-      "sourceFileCount": 23
+      "sourceFileCount": 26
     },
     "window": {
       "glyph": "window",
