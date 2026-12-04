@@ -15,8 +15,10 @@ jobs:
   blazor:
     name: Blazor (script, .NET, package content, browsers)
     runs-on: ubuntu-latest
-    # This job publishes clean candidates and runs the real-latency browser matrix.
-    timeout-minutes: 90
+    # Hosted baseline: ~37m preparation + ~70m regular browser matrix, then
+    # serial identity/SSR checks. Official candidates also build/test Core.
+    # Keep room for diagnostics after the separately bounded browser step.
+    timeout-minutes: 180
     defaults:
       run:
         # bash with -eo pipefail, so `cmd | tee` keeps the command's exit code.
@@ -238,6 +240,7 @@ jobs:
           echo "AWC_BLAZOR_PUBLISHED_DIR=$RUNNER_TEMP/packed-blazor-lab/publish" >> "$GITHUB_ENV"
 
       - name: Browser tests (Chromium, Firefox, WebKit)
+        timeout-minutes: 110
         run: pnpm --filter @awc-ui/blazor test:browser 2>&1 | tee "$BLAZOR_LOGS/test-browser.log"
 
       - name: Generate Blazor catalog coverage
@@ -291,6 +294,7 @@ jobs:
           retention-days: 30
 
       - name: Upload failure logs
+        timeout-minutes: 10
         uses: actions/upload-artifact@v4
         if: failure() || cancelled()
         with:
