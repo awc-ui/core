@@ -74,3 +74,29 @@ node --test packages/blazor/scripts/tests/official-release.test.mjs
 ```
 
 The fixtures contain synthetic archive payloads and REST responses. They exercise stable/prerelease acceptance, exact-byte staging and read-only dry run; reject wrong workflow/event/branch/SHA/repository/conclusion, stale/expired/duplicate artifacts, version/hash/manifest changes, extra files, invalid symbols and non-exact SSR dependency. The outer-ZIP regression rejects a coherently substituted package/checksum/manifest set that passed the earlier validator, plus digest mismatch before extraction and ZIP traversal/duplicate/symlink entries. No actual package is published or changed. The Node wrapper also checks the workflow's manual/main/OIDC ordering and separation from npm/build commands. These tests are automatically included by the existing script-test glob.
+
+## Core installation-size baseline
+
+The integrated runtime adds chart prerendering, form/overlay lifecycle helpers,
+ARIA references and motion controls to the existing Core distributions. The
+installation-size audit for PR #32 compared the actual registry 1.3.1 tarball
+with the integrated package, without running package lifecycle scripts:
+
+| Archive | Packed bytes | Unpacked bytes | Files |
+| --- | ---: | ---: | ---: |
+| Published Core 1.3.1 | 9,656,869 | 44,992,083 | 2,184 |
+| Integrated local build | 9,963,229 | 46,447,391 | 2,228 |
+| Installation limit | 10,000,000 | 47,000,000 | — |
+
+The measured increase is 3.17% compressed and 3.23% unpacked. The inventory
+contains no test, temporary, cache or extra raw-source trees; all 707 maps
+reference the 321 included source files. Growth is distributed across the
+existing CJS, ESM, custom-element, lazy-loader and hydrate outputs, plus their
+maps/types. Browser bundle limits remain separate and passed.
+
+The older CI artifact omitted generated `main-llm.md` and `skills/` files
+(74,882 bytes), which already shipped in 1.3.1. The Core artifact now includes
+them so downstream installation-size checks cover the full package. The limits
+above cover that fuller measurement; the size assertion remains enforced by
+`node scripts/verify-package-size.mjs`. The 30-minute retained-heap limit remains
+5%; an archive-size baseline is not a memory-performance waiver.

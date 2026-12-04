@@ -149,7 +149,8 @@ jobs:
         # hydrate/ must ride along: the react/vue server wrappers import
         # @awc-ui/core/hydrate, which lives beside dist/, not inside it.
         # With multiple paths the artifact roots at packages/core, so
-        # downstream jobs download into packages/core/.
+        # downstream jobs download into packages/core/. Include generated
+        # package docs too so the downstream npm-size audit measures them.
         uses: actions/upload-artifact@v4
         with:
           name: core-dist
@@ -158,6 +159,8 @@ jobs:
             packages/core/hydrate/
             packages/core/loader/
             packages/core/bin/templates/
+            packages/core/main-llm.md
+            packages/core/skills/
           retention-days: 1
 
   e2e:
