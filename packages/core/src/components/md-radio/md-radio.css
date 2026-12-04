@@ -102,7 +102,7 @@
 }
 
 :host(.md-radio--disabled) .md-radio__ripple-layer,
-:host([soft-disabled]:not([soft-disabled=false])) .md-radio__ripple-layer {
+:host([soft-disabled]:not([soft-disabled="false"])) .md-radio__ripple-layer {
   display: none;
 }
 
@@ -261,24 +261,24 @@
 /* Stencil treats the explicit string "false" as false. SSR may retain that
    attribute until adoption; it must already paint the enabled presentation.
    Soft-disabled: disabled visuals but remains focusable. */
-:host([soft-disabled]:not([soft-disabled=false])) {
+:host([soft-disabled]:not([soft-disabled="false"])) {
   cursor: default;
   pointer-events: auto;
 }
 
-:host([soft-disabled]:not([soft-disabled=false]).md-radio--unchecked) .md-radio__outer {
+:host([soft-disabled]:not([soft-disabled="false"]).md-radio--unchecked) .md-radio__outer {
   border-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-content-opacity, 0.38) * 100%), transparent);
 }
 
-:host([soft-disabled]:not([soft-disabled=false]).md-radio--checked) .md-radio__outer {
+:host([soft-disabled]:not([soft-disabled="false"]).md-radio--checked) .md-radio__outer {
   border-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-content-opacity, 0.38) * 100%), transparent);
 }
 
-:host([soft-disabled]:not([soft-disabled=false]).md-radio--checked) .md-radio__inner {
+:host([soft-disabled]:not([soft-disabled="false"]).md-radio--checked) .md-radio__inner {
   background-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-content-opacity, 0.38) * 100%), transparent);
 }
 
-:host([soft-disabled]:not([soft-disabled=false])) .md-radio__state-layer {
+:host([soft-disabled]:not([soft-disabled="false"])) .md-radio__state-layer {
   display: none;
 }
 

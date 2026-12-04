@@ -10,7 +10,7 @@ Local stable testing archives built from a dirty source snapshot may deliberatel
 
 The first official candidate is `1.3.2`, reserved for the integrated Core and Blazor sources. Do not reuse the already published Core `1.3.1` identity for changed browser assets: constructor compatibility checks compare the declared Core version. A later npm publication of `1.3.2` must use this same implementation.
 
-Run **Build Blazor NuGet candidate** (`blazor-package-candidate.yml`) on `main`, supplying the exact version, for example `1.3.2`. Prereleases such as `1.3.2-rc.1` remain supported. Versions must be SemVer without build metadata or numeric leading zeros. Version stamping happens in the candidate checkout only; this does not change npm publication.
+Run **Build Blazor NuGet candidate** (`blazor-package-candidate.yml`) on `main`, supplying the exact version, for example `1.3.2`. Prereleases such as `1.3.2-rc.1` remain supported. Versions must be SemVer without build metadata or numeric leading zeros. Version stamping happens in the candidate checkout only; this does not change npm publication. Main retains the currently published npm version until a separate npm release; the candidate stamps all eight npm manifests and the .NET version together before building. This prevents documentation and starter templates from advertising an npm version that has not been published.
 
 The candidate calls the existing `blazor-qualification.yml`. Its existing build, script/.NET/package-content, browser and packed-consumer gates remain in place; this change adds no new runtime matrix or memory quota. Only after those steps succeed does it stage and upload:
 
