@@ -1,5 +1,7 @@
+import { Build } from '@stencil/core';
 import { newSpecPage } from '@stencil/core/testing';
 import { MdOrganizationChart } from './md-organization-chart';
+import { MdAvatar } from '../md-avatar/md-avatar';
 
 const TREE = [
   {
@@ -65,6 +67,22 @@ describe('md-organization-chart', () => {
       expect(shadow(page)?.querySelector('[role="tree"]')).toBeTruthy();
       expect(items(page)).toHaveLength(4);
     });
+  });
+
+  it('retains the roving node across reorder and falls back when an authored collapse hides it', async () => {
+    const page = await withNodes(TREE);
+    const bob = shadow(page)?.querySelector('[data-id="b"]');
+    bob?.dispatchEvent(new Event('focus'));
+    const root = TREE[0];
+    const renamed = { ...root, name: 'Amy renamed', children: [root.children[1], root.children[0]] };
+    (page.root as unknown as { nodes: unknown }).nodes = [renamed];
+    await page.waitForChanges();
+    expect(shadow(page)?.querySelector('[data-id="b"]')).toBe(bob);
+    expect(bob?.getAttribute('tabindex')).toBe('0');
+    (page.root as unknown as { nodes: unknown }).nodes = [{ ...renamed, expanded: false }];
+    await page.waitForChanges();
+    expect(shadow(page)?.querySelector('[data-id="b"]')).toBeNull();
+    expect(shadow(page)?.querySelector('[data-id="a"]')?.getAttribute('tabindex')).toBe('0');
   });
 
   describe('ARIA / tree semantics', () => {
@@ -320,5 +338,137 @@ describe('trail geometry hooks', () => {
     const group = page.root?.shadowRoot?.querySelector('.md-org-chart__group');
     // Stale inline geometry would leave a coloured stub behind on a cleared tree.
     expect(group?.hasAttribute('data-trail')).toBe(false);
+  });
+});
+
+
+describe('organization chart initial entrance continuity', () => {
+  beforeEach(() => { jest.replaceProperty(Build, 'isBrowser', true); });
+  afterEach(() => { jest.restoreAllMocks(); });
+
+  const entering = (page: { root?: HTMLElement | null }) => shadow(page)?.querySelectorAll('.md-org-chart__group--entering');
+  const toggle = (page: { root?: HTMLElement | null }) => shadow(page)?.querySelector('[data-id="a"] .md-org-chart__toggle')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+
+  it.each(['vertical', 'horizontal'])('settles the initial %s tree but animates later expansion', async orientation => {
+    const page = await withNodes(TREE, `orientation="${orientation}"`);
+    expect(entering(page)).toHaveLength(0);
+    page.root!.setAttribute('data-awc-motion-ready', '');
+    page.root!.label = 'Changed chart label';
+    await page.waitForChanges();
+    expect(entering(page)).toHaveLength(0);
+    toggle(page);
+    await page.waitForChanges();
+    expect(items(page)).toHaveLength(1);
+    toggle(page);
+    await page.waitForChanges();
+    expect(items(page)).toHaveLength(4);
+    expect(entering(page)).toHaveLength(2);
+    for (const group of Array.from(entering(page) ?? [])) group.dispatchEvent(Object.assign(new Event('animationend', { bubbles: true }), {
+      animationName: orientation === 'horizontal' ? 'md-org-chart-grow-h' : 'md-org-chart-grow',
+    }));
+    await page.waitForChanges();
+    expect(entering(page)).toHaveLength(0);
+  });
+
+  it('adopts the SSR tree without entrance and still animates its later expansion', async () => {
+    jest.replaceProperty(Build, 'isBrowser', false);
+    jest.replaceProperty(Build, 'isServer', true);
+    const ssr = await newSpecPage({ components: [MdOrganizationChart], hydrateServerSide: true,
+      html: `<md-organization-chart nodes='${JSON.stringify(TREE)}'></md-organization-chart>` });
+    const html = ssr.body.innerHTML;
+    expect(html).toContain('md-org-chart__group');
+    expect(html).toContain('Amy');
+    expect(html).not.toMatch(/class="[^"]*md-org-chart__group--entering/);
+    jest.replaceProperty(Build, 'isServer', false);
+    jest.replaceProperty(Build, 'isBrowser', true);
+    const page = await newSpecPage({ components: [MdOrganizationChart], hydrateClientSide: true, html });
+    expect(items(page)).toHaveLength(4);
+    expect(entering(page)).toHaveLength(0);
+    page.root!.setAttribute('data-awc-motion-ready', '');
+    page.root!.nodes = JSON.parse(JSON.stringify(TREE));
+    await page.waitForChanges();
+    expect(entering(page)).toHaveLength(0);
+    toggle(page);
+    await page.waitForChanges();
+    toggle(page);
+    await page.waitForChanges();
+    expect(entering(page)).toHaveLength(2);
+  });
+
+  it('animates authored later expansion while keeping equivalent node snapshots still', async () => {
+    const page = await withNodes([{ ...TREE[0], expanded: false }]);
+    page.root!.setAttribute('data-awc-motion-ready', '');
+    page.root!.nodes = TREE;
+    await page.waitForChanges();
+    expect(entering(page)).toHaveLength(2);
+    for (const group of Array.from(entering(page) ?? [])) group.dispatchEvent(Object.assign(new Event('animationcancel', { bubbles: true }), { animationName: 'md-org-chart-grow' }));
+    await page.waitForChanges();
+    page.root!.nodes = JSON.parse(JSON.stringify(TREE));
+    await page.waitForChanges();
+    expect(entering(page)).toHaveLength(0);
+  });
+
+  it('suppresses expansion during initialization and reduced motion and clears interrupted feedback', async () => {
+    const page = await withNodes([{ ...TREE[0], expanded: false }]);
+    toggle(page);
+    await page.waitForChanges();
+    expect(entering(page)).toHaveLength(0);
+    page.root!.setAttribute('data-awc-motion-ready', '');
+    toggle(page);
+    await page.waitForChanges();
+    const media = Object.getOwnPropertyDescriptor(page.win, 'matchMedia');
+    Object.defineProperty(page.win, 'matchMedia', { configurable: true, value: () => ({ matches: true }) });
+    try {
+      toggle(page);
+      await page.waitForChanges();
+      expect(items(page)).toHaveLength(4);
+      expect(entering(page)).toHaveLength(0);
+    } finally {
+      if (media) Object.defineProperty(page.win, 'matchMedia', media);
+      else Reflect.deleteProperty(page.win, 'matchMedia');
+    }
+    toggle(page);
+    await page.waitForChanges();
+    toggle(page);
+    await page.waitForChanges();
+    expect(entering(page)).toHaveLength(2);
+    page.rootInstance.disconnectedCallback();
+    await page.waitForChanges();
+    expect(entering(page)).toHaveLength(0);
+  });
+});
+
+
+describe.each(['CSR', 'SSR adoption'])('organization chart avatar accessibility: %s', mode => {
+  afterEach(() => jest.restoreAllMocks());
+
+  it('keeps upgraded avatars decorative beside the treeitem name, including later updates', async () => {
+    const nodes = [{ id: 'director', name: 'Delivery director', children: [{ id: 'analyst', name: 'Delivery analyst' }] }];
+    let html = `<md-organization-chart nodes='${JSON.stringify(nodes)}'></md-organization-chart>`;
+    const components = [MdOrganizationChart, MdAvatar];
+    if (mode === 'SSR adoption') {
+      jest.replaceProperty(Build, 'isBrowser', false);
+      jest.replaceProperty(Build, 'isServer', true);
+      const ssr = await newSpecPage({ components, hydrateServerSide: true, html });
+      const avatars = ssr.root!.querySelectorAll('md-avatar');
+      expect(avatars).toHaveLength(2);
+      for (const avatar of Array.from(avatars)) expect(avatar.getAttribute('aria-hidden')).toBe('true');
+      html = ssr.body.innerHTML;
+    }
+    jest.replaceProperty(Build, 'isServer', false);
+    jest.replaceProperty(Build, 'isBrowser', true);
+    const page = await newSpecPage({ components, hydrateClientSide: mode === 'SSR adoption', html });
+    const assertDecorative = (name: string) => {
+      const analyst = shadow(page)!.querySelector('[data-id="analyst"]')!;
+      expect(analyst.querySelector('[part="name"]')!.textContent).toBe(name);
+      const avatar = analyst.querySelector('md-avatar')!;
+      expect(avatar.shadowRoot).toBeTruthy();
+      expect(avatar.getAttribute('aria-label')).toBe(name);
+      expect(avatar.getAttribute('aria-hidden')).toBe('true');
+    };
+    assertDecorative('Delivery analyst');
+    page.root!.nodes = [{ ...nodes[0], children: [{ id: 'analyst', name: 'Updated analyst' }] }];
+    await page.waitForChanges();
+    assertDecorative('Updated analyst');
   });
 });

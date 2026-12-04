@@ -1,0 +1,74 @@
+@using Microsoft.AspNetCore.Components.Forms
+
+<PageTitle>One-time code lab</PageTitle>
+
+<main class="lab autocomplete-lab">
+    <header class="lab-header">
+        <h1>One-time code</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="otp-example">
+        <h2 class="card-heading" id="otp-example">Verify a six-digit test code</h2>
+        <EditForm Model="@_model" OnValidSubmit="@Verify" novalidate>
+            <div class="autocomplete-preview">
+                @{
+#pragma warning disable AWC1127
+                }
+                <p>Enter the example code 246810.</p>
+                <MdOtpField @ref="_field" @bind-Value="_model.Code"
+                            Label="Verification code" Required="true"
+                            Mask="@_mask" AutoSubmit="@_autoSubmit"
+                            OnMdComplete="@(_ => _completions++)" />
+                @{
+#pragma warning restore AWC1127
+                }
+                <ValidationMessage For="@(() => _model.Code)" />
+            </div>
+            <div class="toolbar">
+                <button type="submit">Verify code</button>
+                <button type="button" @onclick="FocusAsync">Focus code</button>
+                <button type="button" @onclick="ClearAsync">Clear code</button>
+                <button type="button" aria-pressed="@Flag(_mask)" @onclick="() => _mask = !_mask">Mask characters</button>
+                <button type="button" aria-pressed="@Flag(_autoSubmit)" @onclick="() => _autoSubmit = !_autoSubmit">Submit when complete</button>
+            </div>
+        </EditForm>
+        <dl class="autocomplete-readouts">
+            <dt>Entered characters</dt>
+            <dd><output data-testid="code-length">@_model.Code.Length</output></dd>
+            <dt>Completions</dt>
+            <dd><output data-testid="completions">@_completions</output></dd>
+            <dt>Completions at submission</dt>
+            <dd><output data-testid="completion-at-submit">@_completedAtSubmit</output></dd>
+            <dt>Verification</dt>
+            <dd><output data-testid="verified-code">@_result</output></dd>
+        </dl>
+    </section>
+</main>
+
+@code {
+    private readonly CodeModel _model = new();
+    private bool _mask;
+    private bool _autoSubmit;
+    private int _completions;
+    private int? _completedAtSubmit;
+    private string? _result;
+
+#pragma warning disable AWC1127
+    private MdOtpField? _field;
+    private Task FocusAsync() => _field!.FocusAsync();
+    private Task ClearAsync() => _field!.ResetAsync("");
+#pragma warning restore AWC1127
+
+    private void Verify()
+    {
+        _completedAtSubmit = _completions;
+        _result = _model.Code == "246810" ? "Verified" : "Try again";
+    }
+    private static string Flag(bool value) => value ? "true" : "false";
+
+    private sealed class CodeModel
+    {
+        public string Code { get; set; } = "";
+    }
+}

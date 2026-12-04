@@ -1,3 +1,4 @@
+import { ChartPrerender, type PrerenderSize } from './prerender';
 /*
  * Chart engine — LineChartEngine
  * ===========================================================
@@ -71,6 +72,8 @@ export class LineChartEngine {
   private introRaf = 0;
   private lastW = 0;
   private lastH = 0;
+  /** A zero-size render must retry even when the previous painted size returns. */
+  private pendingRender = false;
   private lastDpr = 1;
   // Hover emphasis: the series kept vivid (persists through the fade-out so the
   // others un-dim gradually) + the animated dim factor (0 none → 1 full).
@@ -97,7 +100,12 @@ export class LineChartEngine {
     if (isRtl(this.container) !== this.rtl) this.render();
   });
 
-  constructor(private container: HTMLElement) {
+  private prerender: ChartPrerender;
+
+  constructor(private container: HTMLElement, restoring = false, prerenderSize?: PrerenderSize) {
+    this.prerender = new ChartPrerender(container, prerenderSize);
+    // A replacement for a disconnected engine should paint its settled scene.
+    this.hasRendered = restoring || this.prerender.server || this.prerender.adopted;
     // Host provides a positioned box; layer the canvas + overlay in it.
     if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
 
@@ -129,7 +137,7 @@ export class LineChartEngine {
 
     container.append(this.canvas, this.overlay, this.legendLayer, this.glyphLayer, this.endLabelLayer, this.hoverLayer);
 
-    this.ctx = this.canvas.getContext('2d');
+    this.ctx = this.prerender.server ? null : this.canvas.getContext('2d');
 
     this.canvas.addEventListener('pointerdown', this.handlePointerDown);
     this.canvas.addEventListener('pointermove', this.handlePointerMove);
@@ -161,7 +169,7 @@ export class LineChartEngine {
 
 
   setSpec(spec: LineChartSpec, theme: EngineTheme, cb: EngineCallbacks = {}): void {
-    this.spec = spec;
+    this.spec = this.prerender.layoutSpec(spec);
     this.theme = theme;
     this.cb = cb;
     // The series set may have changed — drop any stale hover focus.
@@ -179,7 +187,7 @@ export class LineChartEngine {
     // static final geometry and cancel the just-scheduled intro animation (RO
     // delivery runs before rAF in the frame), so skip when size is unchanged.
     const rect = this.container.getBoundingClientRect();
-    if (Math.round(rect.width) === this.lastW && Math.round(rect.height) === this.lastH) return;
+    if (!this.pendingRender && Math.round(rect.width) === this.lastW && Math.round(rect.height) === this.lastH) return;
     this.render();
   }
 
@@ -218,10 +226,14 @@ export class LineChartEngine {
   private render(): void {
     if (!this.spec || !this.theme) return;
     this.dprWatch.update();
-    const rect = this.container.getBoundingClientRect();
+    const rect = this.prerender.measure();
     const w = Math.round(rect.width);
     const h = Math.round(rect.height);
-    if (w < 2 || h < 2) return; // not laid out yet — ResizeObserver retries
+    if (w < 2 || h < 2) {
+      this.pendingRender = true;
+      return;
+    }
+    this.pendingRender = false;
     this.lastW = w;
     this.lastH = h;
 
@@ -251,10 +263,11 @@ export class LineChartEngine {
     // Two-pass legend: a wrapped legend's real extent isn't known until it's in
     // the DOM. Re-reserve the gutter to its measured height/width and re-lay-out
     // so a many-series legend never spills onto the plot.
-    const legendEl = this.overlay.querySelector('[part="legend"]') as HTMLElement | null;
+    const legendEl = this.legendLayer.querySelector('[part="legend"]') as HTMLElement | null;
     if (legendEl && this.spec.legend && this.spec.legend !== 'none') {
       const side = this.spec.legend === 'left' || this.spec.legend === 'right';
-      const extent = side ? legendEl.offsetWidth : legendEl.offsetHeight;
+      const legendRect = legendEl.getBoundingClientRect();
+      const extent = side ? legendRect.width : legendRect.height;
       if (extent > 0 && Math.abs((this.spec.legendExtent ?? -1) - extent) > 2) {
         this.spec.legendExtent = extent;
         this.scene = layout();
@@ -313,6 +326,7 @@ export class LineChartEngine {
     this.drawGeometry(scene, dpr);
     renderGlyphs(this.glyphLayer, scene.glyphs ?? [], this.theme?.fontFamily);
     renderEndLabels(this.endLabelLayer, scene.endLabels ?? [], this.theme?.fontFamily);
+    this.prerender.complete(scene, [this.overlay, this.legendLayer, this.glyphLayer, this.endLabelLayer, this.hoverLayer], this.canvas, !!this.ctx);
   }
 
   /** Redraw the plot geometry at the current emphasis (hover-focus dimming).

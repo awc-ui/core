@@ -1,0 +1,51 @@
+{
+  "$comment": "Story 4.12: id and data-* stay on the Core host. Text supplies the native name. Consumer aria-labelledby, aria-describedby, and aria-errormessage resolve through Core element references on the active host or shadow anchor. Core owns disabled and pressed state.",
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "immutable": [],
+  "properties": {
+    "density": { "class": "consumer", "type": "int", "reason": "Core uses integer density levels -4 through 0." },
+    "disabled": { "class": "consumer" },
+    "fullWidth": { "class": "consumer" },
+    "href": { "class": "consumer" },
+    "icon": { "class": "consumer" },
+    "loading": { "class": "consumer" },
+    "mirrorIcon": { "class": "consumer" },
+    "ripple": { "class": "consumer" },
+    "roleOverride": { "class": "consumer" },
+    "selected": { "class": "consumer" },
+    "shape": { "class": "consumer" },
+    "shapeMorph": { "class": "consumer" },
+    "size": { "class": "consumer" },
+    "softDisabled": { "class": "consumer" },
+    "suppressExpandIconFlip": { "class": "consumer" },
+    "target": { "class": "consumer" },
+    "toggle": { "class": "consumer" },
+    "trailingIcon": { "class": "consumer" },
+    "type": { "class": "consumer" },
+    "variant": { "class": "consumer" }
+  },
+  "events": {
+    "mdClick": {
+      "class": "command",
+      "cancel": "snapshot",
+      "detail": "{ value: string; toggle: boolean; selected: boolean; href: string; target: string }",
+      "reason": "The native MouseEvent or KeyboardEvent stays in the originating browser and is used for synchronous routing."
+    },
+    "mdChange": {
+      "class": "notification",
+      "frequency": "every",
+      "cancel": "none",
+      "detail": "{ selected: boolean; value: string }",
+      "reason": "The event describes an already committed toggle, so there is no cancellation decision."
+    }
+  },
+  "slots": {
+    "": { "parameter": "Text" },
+    "leading-icon": { "deferred": "Use Icon for the Core Material Symbol. Arbitrary slotted markup is outside the plain-text slot contract." },
+    "trailing-icon": { "deferred": "Use TrailingIcon for the Core Material Symbol. Arbitrary slotted markup is outside the plain-text slot contract." },
+    "loader": { "deferred": "Core owns the loader; a custom loader requires structured slotted content." },
+    "awc-browser-placeholder": { "deferred": "Internal Browser-only readout owned by Core and the prerender adapter." }
+  },
+  "methods": {}
+}

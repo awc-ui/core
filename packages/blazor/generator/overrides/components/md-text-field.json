@@ -1,0 +1,54 @@
+{
+  "$comment": "MdTextField (Story 1.7). Shell-hosted per the Story 1.3 spike. Properties without an entry are non-mutable and mappable, so they are consumer. Every Core property is watched or re-rendered by Core, so no parameter is immutable (FR-13). hostDeclarations (Story 1.16) lists the inline declarations Core writes on its host (md-text-field.tsx, <Host style>), which the Library script never writes. Story 4.12: id and data-* stay on the Core host. Core Label supplies the native name. Consumer aria-labelledby also reaches the native input or textarea, and aria-describedby and aria-errormessage resolve through Core element references. Core owns required and invalid state.",
+  "mode": "shell",
+  "base": "MdInputBase",
+  "immutable": [],
+  "hostDeclarations": ["--md-text-field-focus-border-width", "--md-text-field-focus-inset"],
+  "properties": {
+    "clearable": { "class": "consumer" },
+    "debounce": { "class": "consumer", "type": "int", "reason": "Core uses it as a whole number of milliseconds." },
+    "error": { "class": "semantic", "owner": "forms" },
+    "errorText": { "class": "semantic", "owner": "forms" },
+    "formatter": { "deferred": "Function-valued property (FR-8, OQ-12)." },
+    "max": { "class": "consumer", "type": "string?", "reason": "Core accepts string | number, so dates and numbers pass as invariant strings." },
+    "maxLength": { "class": "consumer", "type": "int?", "reason": "A character count; Core leaves it unset by default." },
+    "min": { "class": "consumer", "type": "string?", "reason": "Core accepts string | number, so dates and numbers pass as invariant strings." },
+    "minLength": { "class": "consumer", "type": "int?", "reason": "A character count; Core leaves it unset by default." },
+    "name": { "class": "semantic", "owner": "forms", "parameter": false },
+    "parser": { "deferred": "Function-valued property (FR-8, OQ-12)." },
+    "passwordToggle": { "class": "consumer" },
+    "rows": { "class": "consumer", "type": "int?", "reason": "A row count; Core picks a default per multiline mode when unset." },
+    "speechToText": { "class": "consumer" },
+    "step": { "class": "consumer", "type": "string?", "reason": "Core accepts string | number, so dates and numbers pass as invariant strings." },
+    "throttle": { "class": "consumer", "type": "int", "reason": "Core uses it as a whole number of milliseconds." },
+    "value": { "class": "bound" }
+  },
+  "events": {
+    "mdChange": { "class": "command", "cancel": "none" },
+    "mdClear": { "class": "command", "cancel": "none" },
+    "mdInput": { "class": "value", "cancel": "none" },
+    "mdPasswordToggle": { "class": "command", "cancel": "none" },
+    "mdSearch": { "class": "notification", "frequency": "every", "cancel": "none" },
+    "mdSpeechResult": { "class": "notification", "frequency": "latest", "cancel": "none" },
+    "mdValidityChange": { "class": "notification", "frequency": "every", "cancel": "none" }
+  },
+  "slots": {
+    "awc-browser-placeholder": { "deferred": "Internal Browser-only placeholder owned by Core and the prerender adapter." },
+    "chips": { "deferred": "Takes element content; FR-11 (amended 2026-11-26) defers RenderFragment slots." },
+    "clear-icon": { "parameter": "ClearIcon" },
+    "error-icon": { "parameter": "ErrorIcon" },
+    "leading-icon": { "parameter": "LeadingIcon" },
+    "password-toggle-icon": { "parameter": "PasswordToggleIcon" },
+    "speech-icon": { "parameter": "SpeechIcon" },
+    "trailing-icon": { "parameter": "TrailingIcon" }
+  },
+  "methods": {
+    "checkValidity": { "name": "CheckValidityAsync" },
+    "getInputElement": { "deferred": "Returns an element reference (FR-10)." },
+    "getValidity": { "deferred": "Method generation is Story 4.2." },
+    "reportValidity": { "name": "ReportValidityAsync" },
+    "select": { "name": "SelectAsync" },
+    "setCustomValidity": { "name": "SetCustomValidityAsync" },
+    "setFocus": { "name": "FocusAsync" }
+  }
+}

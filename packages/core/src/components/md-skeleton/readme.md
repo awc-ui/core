@@ -111,6 +111,9 @@ text row) and `line-last` (also carried by the final tapered row when
   override them.
 - `full-height` needs a parent with a definite height; without one it falls
   back to the variant's default height rather than collapsing to zero.
+- A circular skeleton uses the container width as its diameter with
+  `full-width` alone. With `full-height` it uses the container height,
+  including when both flags are set.
 - Default heights differ per variant: `1em` for `text` (density-scaled), 120px
   for `rectangular` / `rounded`, 40px for `circular`.
 - Every skeleton plays a short spring "bloom" (scale-in + fade) on mount — one

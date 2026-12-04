@@ -1,0 +1,90 @@
+@page "/md-text-field-contract"
+@using Awc.Blazor.Binding
+@using Awc.Blazor.Components
+@using Microsoft.AspNetCore.Components.Forms
+@implements IDisposable
+@rendermode @(new InteractiveServerRenderMode(prerender: true))
+
+<main data-testid="contract-lab" data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+    <h1>Text field acceptance and reset</h1>
+    <label><input type="checkbox" data-testid="hold-acceptance" @bind="_holdAcceptance" /> Hold a decision</label>
+    <button type="button" data-testid="release-acceptance" @onclick="ReleaseAcceptance">Release held edit</button>
+    <button type="button" data-testid="same-reset" @onclick="() => _contract.Reset(_contract.Value)">Reset to current value</button>
+    <button type="button" data-testid="new-reset" @onclick="() => _contract.Reset(ResetValue)">Reset from app</button>
+    <EditForm Model="_field" FormName="text-field-acceptance" id="text-field-acceptance">
+        <MdTextField id="acceptance-field" Label="Display name" ValueContract="_contract" ValueExpression="() => _field.Value" />
+        <ValidationMessage For="() => _field.Value" />
+    </EditForm>
+    <output data-testid="model-value">@_contract.Value</output>
+    <output data-testid="model-revision">@_contract.Revision</output>
+    <output data-testid="held-edits">@_held.Count</output>
+    <output data-testid="last-outcome">@_lastOutcome</output>
+    <output data-testid="accepted-count">@_accepted</output>
+</main>
+
+@code {
+    private const string InitialValue = "Initial name";
+    private const string ResetValue = "Name from the app";
+    private readonly FieldModel _field = new();
+    private readonly Queue<TaskCompletionSource<MdEditResult<string?>>> _held = new();
+    private MdValueContract<string?> _contract = default!;
+    private bool _holdAcceptance;
+    private int _accepted;
+    private MdEditOutcomeKind? _lastOutcome;
+
+    [SupplyParameterFromQuery] public string? ResetAtActivation { get; set; }
+
+    protected override void OnInitialized()
+    {
+        _contract = new(InitialValue, AcceptAsync);
+        if (RendererInfo.IsInteractive && ResetAtActivation is "same" or "different")
+        {
+            _contract.Reset(ResetAtActivation == "same" ? InitialValue : ResetValue);
+        }
+
+        _contract.Outcome += HandleOutcome;
+    }
+
+    private Task<MdEditResult<string?>> AcceptAsync(string? draft, CancellationToken cancellation)
+    {
+        if (_holdAcceptance)
+        {
+            var hold = new TaskCompletionSource<MdEditResult<string?>>(TaskCreationOptions.RunContinuationsAsynchronously);
+            _held.Enqueue(hold);
+            StateHasChanged();
+            // This test intentionally lets the old acceptance finish after reset.
+            return hold.Task;
+        }
+
+        var value = draft?.Trim();
+        return Task.FromResult(string.IsNullOrEmpty(value) || value == "invalid"
+            ? MdEditResult<string?>.Reject("Enter a display name.")
+            : MdEditResult<string?>.Accept(value));
+    }
+
+    private void ReleaseAcceptance()
+    {
+        if (_held.TryDequeue(out var hold)) hold.TrySetResult(MdEditResult<string?>.Accept());
+    }
+
+    private void HandleOutcome(MdEditOutcome<string?> outcome)
+    {
+        _ = InvokeAsync(() =>
+        {
+            _lastOutcome = outcome.Result.Kind;
+            if (_lastOutcome == MdEditOutcomeKind.Accepted) _accepted++;
+            StateHasChanged();
+        });
+    }
+
+    public void Dispose()
+    {
+        if (_contract is not null) _contract.Outcome -= HandleOutcome;
+        while (_held.TryDequeue(out var hold)) hold.TrySetCanceled();
+    }
+
+    private sealed class FieldModel
+    {
+        public string? Value { get; set; }
+    }
+}

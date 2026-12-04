@@ -547,7 +547,7 @@ describe('md-line-chart', () => {
       const page = await create('<md-line-chart loading></md-line-chart>');
       const inst = page.rootInstance as unknown as { engine: unknown; onLoadingChange: (n: boolean, b: boolean) => void };
       let replays = 0;
-      inst.engine = { replay: () => (replays += 1) };
+      inst.engine = { replay: () => (replays += 1), dispose: () => undefined };
       inst.onLoadingChange(false, true); // loading → loaded
       expect(replays).toBe(1);
       inst.onLoadingChange(true, false); // loaded → loading
@@ -586,6 +586,7 @@ describe('md-line-chart', () => {
         setHoverEnabled: () => undefined,
         setTooltip: () => undefined,
         getScene: () => null,
+        dispose: () => undefined,
       };
       inst.applyEngine();
       const seen = (type: string) => {

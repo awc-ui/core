@@ -1,0 +1,45 @@
+html:has([data-playground-root]), body:has([data-playground-root]) {
+  margin: 0;
+  background: transparent;
+}
+.playground-preview {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  min-block-size: max(360px, 100dvh);
+  padding: 32px 24px;
+  color: var(--md-sys-color-on-surface, #1d1b20);
+  background: var(--md-sys-color-surface, #fffbfe);
+  font: 14px/1.5 system-ui, sans-serif;
+  color-scheme: light;
+}
+.playground-preview[data-mode="dark"] {
+  color-scheme: dark;
+}
+.playground-preview .example-content {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 20px;
+  inline-size: min(100%, 480px);
+  min-inline-size: 0;
+}
+.playground-preview awc-shell { max-inline-size: 100%; }
+.playground-preview output {
+  display: block;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+  font: 12px/1.5 ui-monospace, monospace;
+  opacity: .8;
+}
+.playground-preview p { margin: 0; }
+.playground-preview h1 { font-size: 18px; }
+.playground-preview[data-family="Overlays"] { min-block-size: max(480px, 100dvh); }
+.playground-preview[data-family="Inputs"] .example-content > awc-shell,
+.playground-preview[data-family="Table"] .example-content > awc-shell,
+.playground-preview[data-family="Data"] .example-content > awc-shell { inline-size: 100%; }
+.playground-preview .example-fab-menu { padding-block-start: 160px; }
+.playground-preview .example-badge { position: relative; }
+.playground-preview .example-badge > awc-shell:last-child { position: absolute; inset-block-start: -8px; inset-inline-end: -8px; }
+.playground-preview .preview-unavailable { max-inline-size: 440px; text-align: center; }
+@media (max-width: 360px) { .playground-preview { padding: 24px 12px; } }

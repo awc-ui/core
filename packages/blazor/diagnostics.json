@@ -1,0 +1,1552 @@
+{
+  "$comment": "Single source of truth for Awc.Blazor diagnostics (AD-17). IDs: AWC1xxx library, AWC2xxx script, AWC3xxx ssr, AWC4xxx generator. Never renumber or reuse an ID. After editing, run `pnpm --filter @awc-ui/blazor generate:diagnostics`.",
+  "diagnostics": [
+    {
+      "id": "AWC1008",
+      "name": "ControlIdentityUnstable",
+      "unit": "library",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "{component} identity key ({declaringType}, {keySource}, {memberPath}) is unstable: {reason}; ordinals {firstOrdinal} through {lastOrdinal}, persisted {persisted}, claimed {claimed}. Set an explicit id or name.",
+      "args": [
+        {
+          "name": "component",
+          "kind": "component"
+        },
+        {
+          "name": "declaringType",
+          "kind": "type"
+        },
+        {
+          "name": "keySource",
+          "kind": "member"
+        },
+        {
+          "name": "memberPath",
+          "kind": "memberPath"
+        },
+        {
+          "name": "firstOrdinal",
+          "kind": "count"
+        },
+        {
+          "name": "lastOrdinal",
+          "kind": "count"
+        },
+        {
+          "name": "persisted",
+          "kind": "count"
+        },
+        {
+          "name": "claimed",
+          "kind": "count"
+        },
+        {
+          "name": "reason",
+          "kind": "member"
+        }
+      ],
+      "description": "{component} identity key ({declaringType}, {keySource}, {memberPath}) is unstable: {reason}; ordinals {firstOrdinal} through {lastOrdinal}, persisted {persisted}, claimed {claimed}. Set an explicit id or name."
+    },
+    {
+      "id": "AWC1009",
+      "name": "DuplicateControlId",
+      "unit": "library",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "{component} ({declaringType}) has an id shared by live interactive controls. Set a distinct id.",
+      "args": [
+        {
+          "name": "component",
+          "kind": "component"
+        },
+        {
+          "name": "declaringType",
+          "kind": "type"
+        }
+      ],
+      "description": "{component} ({declaringType}) has an id shared by live interactive controls. Set a distinct id."
+    },
+    {
+      "id": "AWC1010",
+      "name": "ControlIdentityWindowClosed",
+      "unit": "library",
+      "area": "Components",
+      "level": "debug",
+      "developmentThrows": false,
+      "message": "Control identity window closed: persisted {persisted}, claimed {claimed}, flagged {flagged}.",
+      "args": [
+        {
+          "name": "persisted",
+          "kind": "count"
+        },
+        {
+          "name": "claimed",
+          "kind": "count"
+        },
+        {
+          "name": "flagged",
+          "kind": "count"
+        }
+      ],
+      "description": "Control identity window closed: persisted {persisted}, claimed {claimed}, flagged {flagged}."
+    },
+    {
+      "id": "AWC1001",
+      "name": "ImmutableParameterChanged",
+      "unit": "library",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": true,
+      "message": "{component}.{parameter} cannot change after the first render. Development throws; Production ignores the new value. Set it on the first render, or give the component a new @key to re-create it.",
+      "args": [
+        { "name": "component", "kind": "component" },
+        { "name": "parameter", "kind": "parameter" }
+      ],
+      "description": "An immutable parameter changed after the first render (FR-13)."
+    },
+    {
+      "id": "AWC1002",
+      "name": "ProtocolMessageRejected",
+      "unit": "library",
+      "area": "Interop",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "A control-channel message was dropped at {member}: it is outside the protocol catalog, or it is an Edit addressed to another control. Check that the page loads the Library script from the same Awc.Blazor release as the server. Later drops on the same control are counted, not reported one by one.",
+      "args": [
+        { "name": "member", "kind": "member" }
+      ],
+      "description": "A script-to-.NET control-channel message, or the reply to one, failed the catalog's wire rules or named another control, and was dropped (AD-6, AD-22). Reported once per control; the argument names the kind and member, never a value."
+    },
+    {
+      "id": "AWC1003",
+      "name": "ProtocolMessagesSuppressed",
+      "unit": "library",
+      "area": "Interop",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "{count} more control-channel messages were dropped on one control after the first one was reported.",
+      "args": [
+        { "name": "count", "kind": "count" }
+      ],
+      "description": "The number of control-channel messages a control dropped after reporting ProtocolMessageRejected, reported once when the control's channel is disposed (AD-6)."
+    },
+    {
+      "id": "AWC1004",
+      "name": "ScriptMessageDropped",
+      "unit": "library",
+      "area": "Interop",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "A script message was dropped at {member}: it is a script diagnostic that is unknown, has the wrong arguments, or exceeds the replay limit, or it is an Edit whose value the control cannot read or that has no bound value. Check that the page loads the Library script from the same Awc.Blazor release as the server. Later drops on the same control are not reported.",
+      "args": [
+        { "name": "member", "kind": "member" }
+      ],
+      "description": "A catalog-valid script-to-.NET message was dropped by its control's handler: a script diagnostic with an unknown ID, the wrong number of arguments, an argument that breaks its kind rule, or beyond the 32 replayed per control, or an Edit whose value cannot be read or that reaches a control with no bound value (AD-6, AD-17). Reported once per control; the argument names the member, never a value."
+    },
+    {
+      "id": "AWC1005",
+      "name": "CompatibilitySetMismatch",
+      "unit": "library",
+      "area": "Compatibility",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "The version file embedded in Awc.Blazor records Compatibility-set member {member} as {actualVersion}, but the assembly was built as {expectedVersion}, so the assembly and its embedded version file come from different builds. Delete the bin and obj folders and rebuild, or reinstall the Awc.Blazor package.",
+      "args": [
+        { "name": "member", "kind": "member" },
+        { "name": "actualVersion", "kind": "version" },
+        { "name": "expectedVersion", "kind": "version" }
+      ],
+      "description": "At host start, a member of the embedded Compatibility-set version file (library, core, or protocol) does not match the version metadata compiled into the running assembly: library and core against its AwcVersion metadata (they release in lockstep), protocol against its AwcProtocol metadata (AD-10, FR-50). Both come from one build, so this detects a version file or assembly replaced or left stale after the build; a stale Library script or Core build is caught by the build, not here. Reported once per mismatched member; the arguments are the member name and two versions, never file content."
+    },
+    {
+      "id": "AWC1006",
+      "name": "VersionFileInvalid",
+      "unit": "library",
+      "area": "Compatibility",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "The Compatibility-set version file embedded in Awc.Blazor is missing or invalid, so the Library cannot check that its script, Core build, and protocol match. Delete the bin and obj folders and rebuild, or reinstall the Awc.Blazor package.",
+      "args": [],
+      "description": "At host start, the embedded awc-version.json is missing, empty, not JSON, or not exactly one object with a SemVer string library, a SemVer string core, and a positive integer protocol (AD-10, FR-50). Reported once; no file content is logged."
+    },
+    {
+      "id": "AWC1007",
+      "name": "FaultNotDispatched",
+      "unit": "library",
+      "area": "Interop",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "An exception from a control's {member} callback was lost: the fault handler threw, faulted, or returned no task. Check the component's error handling. Later losses on the same control are not reported.",
+      "args": [
+        { "name": "member", "kind": "member" }
+      ],
+      "description": "A control's handler could not dispatch a fault from a ValueChanged, command, or notification callback because its fault handler failed (Story 1.15). Reported once per control; the argument names the message kind, never a value."
+    },
+    {
+      "id": "AWC1011",
+      "name": "SelectBothOptionSources",
+      "unit": "library",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "MdSelect received Options and declarative option children. Options takes precedence.",
+      "args": [],
+      "description": "Each select draws its options from one source."
+    },
+    {
+      "id": "AWC1012",
+      "name": "SelectDuplicateOptionKeys",
+      "unit": "library",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "MdSelect skipped {count} options with duplicate keys. Assign an explicit unique option Key.",
+      "args": [
+        {
+          "name": "count",
+          "kind": "count"
+        }
+      ],
+      "description": "The first option for a duplicated key is retained."
+    },
+    {
+      "id": "AWC1013",
+      "name": "SelectIncompleteOptionPass",
+      "unit": "library",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "MdSelect appended {count} options because their declarative registration order was incomplete. Use the ordered Options parameter when order is required.",
+      "args": [
+        {
+          "name": "count",
+          "kind": "count"
+        }
+      ],
+      "description": "Incomplete Razor component registrations retain the previously known positions."
+    },
+    {
+      "id": "AWC1014",
+      "name": "ValueContractCallbackFailed",
+      "unit": "library",
+      "area": "Components",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "A {component} value contract callback failed. Review the acceptance delegate and outcome observers.",
+      "args": [
+        { "name": "component", "kind": "component" }
+      ],
+      "description": "A value contract callback raised an exception. Reports the component name without logging the exception text or the submitted value."
+    },
+    {
+      "id": "AWC1015",
+      "name": "AutocompleteDuplicateOptionKeys",
+      "unit": "library",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "MdAutocomplete skipped {count} options with duplicate keys. Assign an explicit unique option Key.",
+      "args": [
+        {
+          "name": "count",
+          "kind": "count"
+        }
+      ],
+      "description": "The first option for a duplicated key is retained."
+    },
+    {
+      "id": "AWC1016",
+      "name": "ListBothItemSources",
+      "unit": "library",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "MdList received Items and declarative children. Items takes precedence.",
+      "args": [],
+      "description": "MdList received Items and declarative children. Items takes precedence."
+    },
+    {
+      "id": "AWC1017",
+      "name": "ListDuplicateItemKeys",
+      "unit": "library",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "MdList skipped {count} rows with duplicate keys. Assign explicit unique keys.",
+      "args": [
+        {
+          "name": "count",
+          "kind": "count"
+        }
+      ],
+      "description": "MdList skipped {count} rows with duplicate keys. Assign explicit unique keys."
+    },
+    {
+      "id": "AWC1018",
+      "name": "ListIncompleteItemPass",
+      "unit": "library",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "MdList appended {count} rows after an incomplete registration pass. Use Items when ordering must be explicit.",
+      "args": [
+        {
+          "name": "count",
+          "kind": "count"
+        }
+      ],
+      "description": "MdList appended {count} rows after an incomplete registration pass. Use Items when ordering must be explicit."
+    },
+    {
+      "id": "AWC1019",
+      "name": "BreadcrumbsBothItemSources",
+      "unit": "library",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "MdBreadcrumbs received Items and declarative children. Items takes precedence.",
+      "args": [],
+      "description": "MdBreadcrumbs received Items and declarative children. Items takes precedence."
+    },
+    {
+      "id": "AWC1020",
+      "name": "BreadcrumbsDuplicateItemKeys",
+      "unit": "library",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "MdBreadcrumbs skipped {count} crumbs with duplicate keys. Assign explicit unique keys.",
+      "args": [
+        {
+          "name": "count",
+          "kind": "count"
+        }
+      ],
+      "description": "MdBreadcrumbs skipped {count} crumbs with duplicate keys. Assign explicit unique keys."
+    },
+    {
+      "id": "AWC1021",
+      "name": "BreadcrumbsIncompleteItemPass",
+      "unit": "library",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "MdBreadcrumbs appended {count} crumbs after an incomplete registration pass. Use Items when ordering must be explicit.",
+      "args": [
+        {
+          "name": "count",
+          "kind": "count"
+        }
+      ],
+      "description": "MdBreadcrumbs appended {count} crumbs after an incomplete registration pass. Use Items when ordering must be explicit."
+    },
+    {
+      "id": "AWC1022",
+      "name": "TableBothSources",
+      "unit": "library",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "Both table Data and direct section declarations were supplied. Data takes precedence. Remove the unused source.",
+      "args": [],
+      "description": "Reported when a table or table container supplies both structural sources."
+    },
+    {
+      "id": "AWC1110",
+      "name": "ExperimentalFab",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdFab is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdFab API without opting in."
+    },
+    {
+      "id": "AWC1111",
+      "name": "ExperimentalIconButton",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdIconButton is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdIconButton API without opting in."
+    },
+    {
+      "id": "AWC1112",
+      "name": "ExperimentalSplitButton",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdSplitButton is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdSplitButton API without opting in."
+    },
+    {
+      "id": "AWC1113",
+      "name": "ExperimentalButtonGroup",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdButtonGroup is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdButtonGroup API without opting in."
+    },
+    {
+      "id": "AWC1114",
+      "name": "ExperimentalSegmentedButtonSet",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdSegmentedButtonSet is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdSegmentedButtonSet API without opting in."
+    },
+    {
+      "id": "AWC1115",
+      "name": "ExperimentalSegmentedButton",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdSegmentedButton is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdSegmentedButton API without opting in."
+    },
+    {
+      "id": "AWC1116",
+      "name": "ExperimentalChip",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdChip is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdChip API without opting in."
+    },
+    {
+      "id": "AWC1117",
+      "name": "ExperimentalBadge",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdBadge is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdBadge API without opting in."
+    },
+    {
+      "id": "AWC1118",
+      "name": "ExperimentalAvatar",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdAvatar is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdAvatar API without opting in."
+    },
+    {
+      "id": "AWC1119",
+      "name": "ExperimentalDivider",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdDivider is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdDivider API without opting in."
+    },
+    {
+      "id": "AWC1120",
+      "name": "ExperimentalLoadingIndicator",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdLoadingIndicator is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdLoadingIndicator API without opting in."
+    },
+    {
+      "id": "AWC1121",
+      "name": "ExperimentalProgressIndicator",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdProgressIndicator is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdProgressIndicator API without opting in."
+    },
+    {
+      "id": "AWC1122",
+      "name": "ExperimentalMeter",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdMeter is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdMeter API without opting in."
+    },
+    {
+      "id": "AWC1123",
+      "name": "ExperimentalSkeleton",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdSkeleton is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdSkeleton API without opting in."
+    },
+    {
+      "id": "AWC1124",
+      "name": "ExperimentalStatusDot",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdStatusDot is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdStatusDot API without opting in."
+    },
+    {
+      "id": "AWC1125",
+      "name": "ExperimentalAutocomplete",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdAutocomplete is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdAutocomplete API without opting in."
+    },
+    {
+      "id": "AWC1126",
+      "name": "ExperimentalSearch",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdSearch is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdSearch API without opting in."
+    },
+    {
+      "id": "AWC1127",
+      "name": "ExperimentalOtpField",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdOtpField is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdOtpField API without opting in."
+    },
+    {
+      "id": "AWC1128",
+      "name": "ExperimentalRating",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdRating is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdRating API without opting in."
+    },
+    {
+      "id": "AWC1129",
+      "name": "ExperimentalNumberField",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdNumberField is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdNumberField API without opting in."
+    },
+    {
+      "id": "AWC1130",
+      "name": "ExperimentalSlider",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdSlider is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdSlider API without opting in."
+    },
+    {
+      "id": "AWC1131",
+      "name": "ExperimentalSwitch",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdSwitch is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdSwitch API without opting in."
+    },
+    {
+      "id": "AWC1132",
+      "name": "ExperimentalRadio",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdRadio is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdRadio API without opting in."
+    },
+    {
+      "id": "AWC1133",
+      "name": "ExperimentalRadioGroup",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdRadioGroup is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdRadioGroup API without opting in."
+    },
+    {
+      "id": "AWC1134",
+      "name": "ExperimentalMultiSelect",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdMultiSelect is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MultiSelect API without opting in."
+    },
+    {
+      "id": "AWC1135",
+      "name": "ExperimentalDatePicker",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdDatePicker is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdDatePicker API without opting in."
+    },
+    {
+      "id": "AWC1136",
+      "name": "ExperimentalTimePicker",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTimePicker is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTimePicker API without opting in."
+    },
+    {
+      "id": "AWC1137",
+      "name": "ExperimentalColorPicker",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdColorPicker is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdColorPicker API without opting in."
+    },
+    {
+      "id": "AWC1138",
+      "name": "ExperimentalTransferList",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTransferList is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTransferList API without opting in."
+    },
+    {
+      "id": "AWC1140",
+      "name": "ExperimentalCard",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdCard is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdCard API without opting in."
+    },
+    {
+      "id": "AWC1141",
+      "name": "ExperimentalToolbar",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdToolbar is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdToolbar API without opting in."
+    },
+    {
+      "id": "AWC1142",
+      "name": "ExperimentalAppBar",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdAppBar is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdAppBar API without opting in."
+    },
+    {
+      "id": "AWC1143",
+      "name": "ExperimentalAccordion",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdAccordion is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdAccordion API without opting in."
+    },
+    {
+      "id": "AWC1144",
+      "name": "ExperimentalAccordionItem",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdAccordionItem is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdAccordionItem API without opting in."
+    },
+    {
+      "id": "AWC1145",
+      "name": "ExperimentalList",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdList is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdList API without opting in."
+    },
+    {
+      "id": "AWC1146",
+      "name": "ExperimentalListItem",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdListItem is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdListItem API without opting in."
+    },
+    {
+      "id": "AWC1147",
+      "name": "ExperimentalTabs",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTabs is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTabs API without opting in."
+    },
+    {
+      "id": "AWC1148",
+      "name": "ExperimentalTab",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTab is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTab API without opting in."
+    },
+    {
+      "id": "AWC1151",
+      "name": "ExperimentalNavigationBar",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdNavigationBar is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdNavigationBar API without opting in."
+    },
+    {
+      "id": "AWC1152",
+      "name": "ExperimentalNavigationTab",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdNavigationTab is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdNavigationTab API without opting in."
+    },
+    {
+      "id": "AWC1153",
+      "name": "ExperimentalNavigationRail",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdNavigationRail is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdNavigationRail API without opting in."
+    },
+    {
+      "id": "AWC1154",
+      "name": "ExperimentalNavigationRailTab",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdNavigationRailTab is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdNavigationRailTab API without opting in."
+    },
+    {
+      "id": "AWC1155",
+      "name": "ExperimentalBreadcrumbs",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdBreadcrumbs is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdBreadcrumbs API without opting in."
+    },
+    {
+      "id": "AWC1156",
+      "name": "ExperimentalBreadcrumbItem",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdBreadcrumbItem is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdBreadcrumbItem API without opting in."
+    },
+    {
+      "id": "AWC1157",
+      "name": "ExperimentalStepper",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdStepper is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdStepper API without opting in."
+    },
+    {
+      "id": "AWC1158",
+      "name": "ExperimentalStep",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdStep is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdStep API without opting in."
+    },
+    {
+      "id": "AWC1161",
+      "name": "ExperimentalDialog",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdDialog is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdDialog API without opting in."
+    },
+    {
+      "id": "AWC1162",
+      "name": "ExperimentalBottomSheet",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdBottomSheet is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdBottomSheet API without opting in."
+    },
+    {
+      "id": "AWC1163",
+      "name": "ExperimentalSideSheet",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdSideSheet is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdSideSheet API without opting in."
+    },
+    {
+      "id": "AWC1165",
+      "name": "ExperimentalMenu",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdMenu is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdMenu API without opting in."
+    },
+    {
+      "id": "AWC1166",
+      "name": "ExperimentalMenuItem",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdMenuItem is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdMenuItem API without opting in."
+    },
+    {
+      "id": "AWC1167",
+      "name": "ExperimentalMenuItemGroup",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdMenuItemGroup is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdMenuItemGroup API without opting in."
+    },
+    {
+      "id": "AWC1168",
+      "name": "ExperimentalSubMenuItem",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdSubMenuItem is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdSubMenuItem API without opting in."
+    },
+    {
+      "id": "AWC1169",
+      "name": "ExperimentalFabMenu",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdFabMenu is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdFabMenu API without opting in."
+    },
+    {
+      "id": "AWC1170",
+      "name": "ExperimentalFabMenuItem",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdFabMenuItem is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdFabMenuItem API without opting in."
+    },
+    {
+      "id": "AWC1171",
+      "name": "ExperimentalSnackbar",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdSnackbar is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdSnackbar API without opting in."
+    },
+    {
+      "id": "AWC1172",
+      "name": "ExperimentalTooltip",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTooltip is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTooltip API without opting in."
+    },
+    {
+      "id": "AWC1176",
+      "name": "ExperimentalTable",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTable is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTable API without opting in."
+    },
+    {
+      "id": "AWC1177",
+      "name": "ExperimentalTableHead",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTableHead is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTableHead API without opting in."
+    },
+    {
+      "id": "AWC1178",
+      "name": "ExperimentalTableBody",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTableBody is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTableBody API without opting in."
+    },
+    {
+      "id": "AWC1179",
+      "name": "ExperimentalTableFoot",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTableFoot is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTableFoot API without opting in."
+    },
+    {
+      "id": "AWC1180",
+      "name": "ExperimentalTableRow",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTableRow is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTableRow API without opting in."
+    },
+    {
+      "id": "AWC1181",
+      "name": "ExperimentalTableCell",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTableCell is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTableCell API without opting in."
+    },
+    {
+      "id": "AWC1182",
+      "name": "ExperimentalTableContainer",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTableContainer is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTableContainer API without opting in."
+    },
+    {
+      "id": "AWC1183",
+      "name": "ExperimentalTableSortLabel",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTableSortLabel is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTableSortLabel API without opting in."
+    },
+    {
+      "id": "AWC1184",
+      "name": "ExperimentalTableExpandToggle",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTableExpandToggle is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTableExpandToggle API without opting in."
+    },
+    {
+      "id": "AWC1185",
+      "name": "ExperimentalTablePagination",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTablePagination is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTablePagination API without opting in."
+    },
+    {
+      "id": "AWC1186",
+      "name": "ExperimentalTableToolbar",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTableToolbar is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTableToolbar API without opting in."
+    },
+    {
+      "id": "AWC1187",
+      "name": "ExperimentalTabPanel",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTabPanel is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTabPanel API without opting in."
+    },
+    {
+      "id": "AWC1188",
+      "name": "ExperimentalTabPanels",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdTabPanels is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdTabPanels API without opting in."
+    },
+    {
+      "id": "AWC1190",
+      "name": "ExperimentalSparkline",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdSparkline is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdSparkline API without opting in."
+    },
+    {
+      "id": "AWC1191",
+      "name": "ExperimentalAreaChart",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdAreaChart is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdAreaChart API without opting in."
+    },
+    {
+      "id": "AWC1192",
+      "name": "ExperimentalBarChart",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdBarChart is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdBarChart API without opting in."
+    },
+    {
+      "id": "AWC1193",
+      "name": "ExperimentalLineChart",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdLineChart is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdLineChart API without opting in."
+    },
+    {
+      "id": "AWC1194",
+      "name": "ExperimentalPieChart",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdPieChart is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdPieChart API without opting in."
+    },
+    {
+      "id": "AWC1195",
+      "name": "ExperimentalOrganizationChart",
+      "unit": "library",
+      "area": "Compiler",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "MdOrganizationChart is experimental.",
+      "args": [],
+      "description": "Reported by the C# compiler when an application uses the experimental MdOrganizationChart API without opting in."
+    },
+    {
+      "id": "AWC2001",
+      "name": "CoreRegistrationVersionMismatch",
+      "unit": "script",
+      "area": "Compatibility",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "The registered Core version {registeredVersion} does not match the expected version {expectedVersion}. Align the @awc-ui/core package with the expected Compatibility-set version.",
+      "args": [
+        { "name": "registeredVersion", "kind": "version" },
+        { "name": "expectedVersion", "kind": "version" }
+      ],
+      "description": "The Core registration found in the page does not match the version this Library was built against (AD-10)."
+    },
+    {
+      "id": "AWC2002",
+      "name": "MessageTooLarge",
+      "unit": "script",
+      "area": "Interop",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "A control-channel {messageType} message of {tag} was not sent: its {size} bytes exceed the {limit}-byte limit of the Blazor Server transport. Reduce the size of the value or event payload.",
+      "args": [
+        { "name": "messageType", "kind": "member" },
+        { "name": "tag", "kind": "tag" },
+        { "name": "size", "kind": "count" },
+        { "name": "limit", "kind": "count" }
+      ],
+      "description": "On the Server runtime, a control-channel message exceeded its inline or streamed transport limit. An oversized text draft stays in the editor with a visible notice. Reported once per control until one of its messages fits."
+    },
+    {
+      "id": "AWC2003",
+      "name": "ControlStopped",
+      "unit": "script",
+      "area": "Interop",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "A {tag} control stopped exchanging messages with .NET because sending a {messageType} message failed. Its latest Edit is kept and its queued commands and notifications are dropped; it works again when .NET reconnects it.",
+      "args": [
+        { "name": "tag", "kind": "tag" },
+        { "name": "messageType", "kind": "member" }
+      ],
+      "description": "The interop call that carried a control-channel message was rejected, so the control's delivery queue stopped; other controls are unaffected (AD-6). Reported once each time a control stops."
+    },
+    {
+      "id": "AWC2004",
+      "name": "ReplyNotApplied",
+      "unit": "script",
+      "area": "Interop",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "The .NET reply to a {messageType} message of {tag} could not be applied: it is outside the protocol catalog, or applying it threw. The control keeps working. Check that the page loads the Library script from the same Awc.Blazor release as the server.",
+      "args": [
+        { "name": "messageType", "kind": "member" },
+        { "name": "tag", "kind": "tag" }
+      ],
+      "description": "A control-channel send reached .NET, but its reply failed the catalog or its handler threw; the message counts as delivered and the control is not stopped (AD-6)."
+    },
+    {
+      "id": "AWC2005",
+      "name": "EventNotForwarded",
+      "unit": "script",
+      "area": "Interop",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "The {member} event of {tag} was not forwarded to .NET: the control's value is not a control value, or the event cannot cross as a control-channel message. Check the Core and Library versions of the page.",
+      "args": [
+        { "name": "member", "kind": "member" },
+        { "name": "tag", "kind": "tag" }
+      ],
+      "description": "A Core event a control listens to could not be turned into an Edit, command, or notification, so it was dropped instead of throwing in the event listener (FR-21). The argument names the event, never its value."
+    },
+    {
+      "id": "AWC2006",
+      "name": "ConsumerMetadataIgnored",
+      "unit": "script",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "{component} did not write part of its consumer {member} ({reason}). A reserved name belongs to Core; an invalid one is not a valid attribute name or declaration; a held value is one the Core element already holds that the Library did not write, so it is neither overwritten nor removed. Use a name Core does not reserve, or leave that value to Core; see the Library's DOM ownership documentation.",
+      "args": [
+        { "name": "component", "kind": "component" },
+        { "name": "member", "kind": "member" },
+        { "name": "reason", "kind": "member" }
+      ],
+      "description": "The reconciler skipped a consumer class token, inline declaration, or attribute of a snapshot's presentation, because Core reserves the name (the generated reserved table), the name or declaration is invalid, or another writer holds the value (AD-5, FR-28). Reported once per control per member and name, so a returning problem is not reported again; the member is class, style, or attribute and the reason is reserved, invalid, or held, never consumer text."
+    },
+    {
+      "id": "AWC4001",
+      "name": "UnmappedMember",
+      "unit": "generator",
+      "area": "Generator",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "{member} has no generated mapping: its type, default, or event detail is outside the generator's rules, or it is a slot or method without an override. Add or complete its entry in its generator/overrides/components file with one of the options the bracketed detail names for this kind of member.",
+      "args": [
+        { "name": "member", "kind": "member" }
+      ],
+      "description": "A Core member of an emitted kind cannot be generated as it stands and has no override (AD-3, FR-51)."
+    },
+    {
+      "id": "AWC4002",
+      "name": "MissingOwnershipClass",
+      "unit": "generator",
+      "area": "Generator",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "{member} is mutable in Core but has no ownership class. Give it a class (bound, consumer, core-owned, parent-owned, collection, or semantic) or a deferred reason in its generator/overrides/components file.",
+      "args": [
+        { "name": "member", "kind": "member" }
+      ],
+      "description": "A property that Core marks mutable has neither an ownership class nor a deferral (AD-3, AD-24)."
+    },
+    {
+      "id": "AWC4003",
+      "name": "IncompleteEventClass",
+      "unit": "generator",
+      "area": "Generator",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "{member} is not fully classified. Every event needs a class (value, command, or notification), a notification needs a frequency (every or latest), and a cancelable event needs a cancel policy; complete its entry in its generator/overrides/components file.",
+      "args": [
+        { "name": "member", "kind": "member" }
+      ],
+      "description": "An event of an emitted kind lacks its class, its notification frequency, or its cancel policy (AD-3, AD-6)."
+    },
+    {
+      "id": "AWC4004",
+      "name": "UnknownOverrideMember",
+      "unit": "generator",
+      "area": "Generator",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "The overrides name {member}, which the metadata does not have. Remove or rename the override, or regenerate the metadata with the production Core build if Core added it.",
+      "args": [
+        { "name": "member", "kind": "member" }
+      ],
+      "description": "An override or binding entry names a tag or member that the Core metadata lacks, so it is stale (AD-3)."
+    },
+    {
+      "id": "AWC4005",
+      "name": "InvalidOwnershipMode",
+      "unit": "generator",
+      "area": "Generator",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "{tag} declares an invalid ownership mode. Use mode shell with no parent or discovery; a kind with discovery direct must be registration-only with the parent its metadata names as subComponentOf; razor is not assigned to any kind until the re-qualification spike passes.",
+      "args": [
+        { "name": "tag", "kind": "tag" }
+      ],
+      "description": "A kind's mode, parent, and discovery overrides form a combination AD-4 does not allow."
+    },
+    {
+      "id": "AWC4006",
+      "name": "NameCollision",
+      "unit": "generator",
+      "area": "Generator",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "{component}.{parameter} collides with a Core property name, another generated member or type, a hand-written type, or a member inherited from its base. Use a distinct name in the component override for a property or slot. Other collisions need an explicit defer decision or correction by the Core component's owner.",
+      "args": [
+        { "name": "component", "kind": "component" },
+        { "name": "parameter", "kind": "parameter" }
+      ],
+      "description": "A generated parameter or type name is already taken by a Core property, another generated member or type, a hand-written type, or the base class (AD-3, AD-4)."
+    },
+    {
+      "id": "AWC4007",
+      "name": "BindingMismatch",
+      "unit": "generator",
+      "area": "Generator",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "{tag} has an inconsistent binding. An MdInputBase kind needs exactly one bound property, equal to its generator/overrides/binding.json property, and its binding event must have class value; only MdInputBase kinds may declare a bound property. Align binding.json and the component override.",
+      "args": [
+        { "name": "tag", "kind": "tag" }
+      ],
+      "description": "A kind's bound property, base, or binding event disagrees with the single binding table (AD-3, AD-24)."
+    },
+    {
+      "id": "AWC2007",
+      "name": "OwnershipConflict",
+      "unit": "script",
+      "area": "Components",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "Ownership installation could not verify the Shell and store. Remove competing Shell definitions and align the page Compatibility set.",
+      "args": [],
+      "description": "Ownership installation could not verify the Shell and store. Remove competing Shell definitions and align the page Compatibility set."
+    },
+    {
+      "id": "AWC2008",
+      "name": "DuplicateControlIdentity",
+      "unit": "script",
+      "area": "Components",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "Two connected Shells claim one identity for {tag}. Assign each control a distinct identity.",
+      "args": [
+        {
+          "name": "tag",
+          "kind": "tag"
+        }
+      ],
+      "description": "Two connected Shells claim one identity for {tag}. Assign each control a distinct identity."
+    },
+    {
+      "id": "AWC2009",
+      "name": "HeadMetaInvalid",
+      "unit": "script",
+      "area": "Compatibility",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "The {member} head meta is missing or invalid. Render MdHead with the matching Library release.",
+      "args": [
+        {
+          "name": "member",
+          "kind": "member"
+        }
+      ],
+      "description": "The {member} head meta is missing or invalid. Render MdHead with the matching Library release."
+    },
+    {
+      "id": "AWC2010",
+      "name": "LibraryScriptUnavailable",
+      "unit": "script",
+      "area": "Compatibility",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "The Library script for {version} could not load. Check the published static assets and network policy.",
+      "args": [
+        {
+          "name": "version",
+          "kind": "version"
+        }
+      ],
+      "description": "The Library script for {version} could not load. Check the published static assets and network policy."
+    },
+    {
+      "id": "AWC2011",
+      "name": "CoreModuleUnavailable",
+      "unit": "script",
+      "area": "Compatibility",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "The Core module for {tag} at {version} could not load. Check the published static assets and network policy.",
+      "args": [
+        {
+          "name": "tag",
+          "kind": "tag"
+        },
+        {
+          "name": "version",
+          "kind": "version"
+        }
+      ],
+      "description": "The Core module for {tag} at {version} could not load. Check the published static assets and network policy."
+    },
+    {
+      "id": "AWC2012",
+      "name": "PrerenderedOptionsReplaced",
+      "unit": "script",
+      "area": "Components",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "Prerendered options for {tag} differed from the first interactive snapshot and were replaced.",
+      "args": [
+        {
+          "name": "tag",
+          "kind": "tag"
+        }
+      ],
+      "description": "The browser replaced stale or ambiguous direct option carriers during the initial attach."
+    },
+    {
+      "id": "AWC2013",
+      "name": "CoreRegistrationVersionUnverified",
+      "unit": "script",
+      "area": "Compatibility",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "The pre-registered Core element {tag} does not declare its package version. This Library expects Core {expectedVersion}.",
+      "args": [
+        { "name": "tag", "kind": "tag" },
+        { "name": "expectedVersion", "kind": "version" }
+      ],
+      "description": "Blazor preserved a pre-registered Core definition whose constructor has no supported version marker."
+    },
+    {
+      "id": "AWC3001",
+      "name": "SsrProviderInactive",
+      "unit": "ssr",
+      "area": "Compatibility",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "The configured SSR provider is not the active prerenderer.",
+      "args": [],
+      "description": "SSR was configured, but the effective prerender port is another provider."
+    },
+    {
+      "id": "AWC3002",
+      "name": "SsrStartupValidationFailed",
+      "unit": "ssr",
+      "area": "Compatibility",
+      "level": "error",
+      "developmentThrows": false,
+      "message": "SSR is disabled because {member} could not be validated.",
+      "args": [
+        {
+          "name": "member",
+          "kind": "member"
+        }
+      ],
+      "description": "The supervisor disabled SSR because its assets, worker handshake, or startup configuration could not be validated."
+    },
+    {
+      "id": "AWC3003",
+      "name": "SsrWorkerRestartScheduled",
+      "unit": "ssr",
+      "area": "Rendering",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "The Node SSR worker is unavailable. Restarting in {delayMs} ms.",
+      "args": [
+        {
+          "name": "delayMs",
+          "kind": "count"
+        }
+      ],
+      "description": "The supervisor will retry startup after the reported backoff."
+    },
+    {
+      "id": "AWC3004",
+      "name": "SsrWorkerStderrDiscarded",
+      "unit": "ssr",
+      "area": "Rendering",
+      "level": "warning",
+      "developmentThrows": false,
+      "message": "The Node SSR worker emitted diagnostic output.",
+      "args": [],
+      "description": "The supervisor drained worker stderr without logging its contents."
+    },
+    {
+      "id": "AWC3005",
+      "name": "SsrRenderUnsuccessful",
+      "unit": "ssr",
+      "area": "Rendering",
+      "level": "debug",
+      "developmentThrows": false,
+      "message": "The Node SSR render ended with {outcome}.",
+      "args": [
+        {
+          "name": "outcome",
+          "kind": "member"
+        }
+      ],
+      "description": "The Node render did not produce a host. The outcome log is best effort and contains no request data."
+    }
+  ]
+}

@@ -28,6 +28,7 @@
 }
 
 .md-sparkline__canvas {
+  position: relative;
   inline-size: 100%;
   block-size: 100%;
 }

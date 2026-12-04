@@ -1,3 +1,5 @@
+import { getChartPrerenderSize } from '../../utils/charts/engine/prerender';
+import { ChartConnection, sameChartInput } from '../../utils/charts/connection';
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
 import {
   Component,
@@ -13,6 +15,7 @@ import {
 } from '@stencil/core';
 import { observeChartSeries } from '../../utils/charts/series-elements';
 import {
+  axisSeriesValues,
   buildChartSummary,
   buildDataTableHtml,
   datumY,
@@ -42,7 +45,6 @@ import {
   type MdChartTooltipTrigger,
   type MdChartXYSeries,
   type NormalizedSeriesX,
-  watchMdChartTheme,
 } from '../../utils/charts';
 
 /**
@@ -354,8 +356,12 @@ export class MdLineChart {
   private ro: ResizeObserver | null = null;
   private chartHost?: HTMLDivElement;
   private a11yTableHost?: HTMLDivElement;
-  /** Tears down the theme watch (media query + ancestor attribute observer). */
-  private disposeThemeWatch?: () => void;
+  private readonly chartConnection = new ChartConnection(
+    () => this.el,
+    restoring => this.initChart(restoring),
+    () => this.disposeChart(),
+    () => this.applyEngine(),
+  );
   /**
    * Legend-toggle memory, keyed by series identity (id → label → position).
    * A legend click self-toggles the engine, but a live-updating consumer that
@@ -378,12 +384,8 @@ export class MdLineChart {
 
   componentDidLoad() {
     try {
-      this.initChart();
-      // Repaint whenever the resolved tokens change — an OS dark-mode flip, a
-      // data-theme toggle, or a seed/accent palette written as --md-sys-color-*
-      // overrides at runtime. A canvas is pixels: nothing retints it for us.
-      this.disposeThemeWatch = watchMdChartTheme(this.el, () => this.applyEngine());
-} finally {
+      this.chartConnection.loaded();
+    } finally {
       completeInitialInteractionMotion(this);
     }
   }
@@ -392,12 +394,14 @@ export class MdLineChart {
     disconnectInteractionMotion(this);
     this.disposeSeriesWatch?.();
     this.disposeSeriesWatch = undefined;
+    this.chartConnection.disconnected();
+  }
+
+  private disposeChart() {
     this.ro?.disconnect();
     this.ro = null;
     this.engine?.dispose();
     this.engine = null;
-    this.disposeThemeWatch?.();
-    this.disposeThemeWatch = undefined;
   }
 
   @Watch('series')
@@ -430,6 +434,7 @@ export class MdLineChart {
   onAnyPropChange() {
     this.applyEngine();
     this.rebuildA11yTable();
+    this.refreshKeyboardCursor();
   }
 
   /**
@@ -492,22 +497,24 @@ export class MdLineChart {
     this.a11yTableHost = el;
   };
 
-  private initChart() {
-    this.makeEngine();
+  private initChart(restoring: boolean) {
+    this.makeEngine(restoring);
     this.applyEngine();
     this.rebuildA11yTable();
-    this.mounted = true;
-    this.mdReady.emit();
+    if (!this.mounted) {
+      this.mounted = true;
+      this.mdReady.emit();
+    }
   }
 
   /** (Re)create the engine on the selected backend + wire its ResizeObserver. */
-  private makeEngine() {
+  private makeEngine(restoring: boolean) {
     if (!this.chartHost) return;
     this.ro?.disconnect();
     this.ro = null;
     this.engine?.dispose();
     try {
-      this.engine = new LineChartEngine(this.chartHost);
+      this.engine = new LineChartEngine(this.chartHost, restoring, getChartPrerenderSize(this.el));
     } catch {
       // No usable DOM (mock-doc / SSR / no canvas). Stay mounted;
       // ResizeObserver / a prop change will retry in a real browser.
@@ -760,7 +767,7 @@ export class MdLineChart {
    * plot is mirrored and an arrow that moved "back" visually would be wrong.
    */
   private onPlotKeyDown = (e: KeyboardEvent) => {
-    const last = Math.max(0, this.dataLength() - 1);
+    const last = this.keyboardDataLength() - 1;
     if (last < 0) return;
     const rtl = typeof getComputedStyle === 'function' && getComputedStyle(this.el).direction === 'rtl';
     const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
@@ -785,7 +792,7 @@ export class MdLineChart {
         break;
       case 'Enter':
       case ' ':
-        if (this.kbIndex < 0) return;
+        if (this.kbIndex < 0 || this.kbIndex > last) return;
         // Keyboard parity with clicking the plot background: the focus is on an
         // x position, not one series, which is exactly what mdAxisClick reports.
         this.mdAxisClick.emit(this.axisDetail(this.kbIndex, this.seriesValuesAt(this.kbIndex), e));
@@ -798,23 +805,36 @@ export class MdLineChart {
     this.moveKeyboardCursor(next);
   };
 
+  private keyboardDataLength(): number {
+    const length = this.dataLength();
+    if (!this.zoomWin || length === 0) return length;
+    const { start, end } = this.win();
+    return end - start + 1;
+  }
+
+  private refreshKeyboardCursor() {
+    if (this.kbIndex < 0) return;
+    const count = this.keyboardDataLength();
+    this.moveKeyboardCursor(this.kbIndex < count ? this.kbIndex : -1, false);
+  }
+
   private onPlotBlur = () => {
     if (this.kbIndex >= 0) this.moveKeyboardCursor(-1);
   };
 
   /** Move the keyboard cursor, mirroring it into the hover UI and the live region. */
-  private moveKeyboardCursor(next: number) {
+  private moveKeyboardCursor(next: number, announceHover = true) {
     this.kbIndex = next;
     this.engine?.focusIndex(next);
     if (next < 0) {
       this.announcement = '';
       return;
     }
-    const m = this.merged;
-    const xRaw = m.xValues[next];
+    const dataIndex = this.absoluteIndex(next);
+    const xRaw = this.merged.xValues[dataIndex];
     const xText = this.xAxis?.valueFormatter
       ? this.xAxis.valueFormatter(xRaw)
-      : defaultValueFormatter(xRaw ?? next + 1, this.locale);
+      : defaultValueFormatter(xRaw ?? dataIndex + 1, this.locale);
     const yFmt = (v: number) =>
       this.valueFormatter ? this.valueFormatter(v) : v.toLocaleString(this.locale || undefined);
     const values = this.seriesValuesAt(next)
@@ -822,7 +842,7 @@ export class MdLineChart {
       .map((sv: AxisSeriesValue) => `${sv.label} ${yFmt(sv.value as number)}`)
       .join(', ');
     this.announcement = this.labelPoint.replace('%x%', xText).replace('%values%', values);
-    this.mdHover.emit({ dataIndex: next, axisValue: xRaw, seriesIndices: this.visibleSeriesIndices() });
+    if (announceHover) this.mdHover.emit({ dataIndex, axisValue: xRaw, seriesIndices: this.visibleSeriesIndices() });
   }
 
   private onPlotDblClick = (e: MouseEvent) => {
@@ -1018,7 +1038,7 @@ export class MdLineChart {
       onHover: (idx) => {
         if (idx < 0) return;
         // The engine indexes the sliced view; consumers get absolute indices.
-        const abs = idx + (this.zoomWin ? this.win().start : 0);
+        const abs = this.absoluteIndex(idx);
         this.mdHover.emit({
           dataIndex: abs,
           axisValue: this.merged.xValues[abs],
@@ -1069,7 +1089,7 @@ export class MdLineChart {
   private clickDetail(si: number, di: number, e: PointerEvent): MdChartClickDetail<MdChartXYSeries> | null {
     const s = this.effectiveSeries[si];
     if (!s) return null;
-    const abs = di + (this.zoomWin ? this.win().start : 0);
+    const abs = this.absoluteIndex(di);
     const own = this.ownIndex(si, abs);
     return {
       seriesIndex: si,
@@ -1089,24 +1109,22 @@ export class MdLineChart {
     return toOwn ? toOwn[abs] ?? -1 : abs;
   }
 
-  /** `mdAxisClick`'s payload: the x the click is nearest, plus the reading of
-   *  every visible series there (the rows the tooltip would show). */
   /**
    * Every visible series' reading at a data index, in the shape the axis-click
    * detail and the keyboard announcement both want. Read from the live scene,
    * so a legend-toggled series is excluded exactly as it is on screen.
    */
   private seriesValuesAt(di: number): AxisSeriesValue[] {
-    const hp = this.engine?.getScene()?.hoverPoints ?? [];
-    return hp.map((h) => ({
-      seriesIndex: h.seriesIndex,
-      label: h.label,
-      value: h.byIndex[di]?.value ?? null,
-    }));
+    const scene = this.engine?.getScene();
+    return scene ? axisSeriesValues(scene, di) : [];
+  }
+
+  private absoluteIndex(displayIndex: number) {
+    return displayIndex + (this.zoomWin ? this.win().start : 0);
   }
 
   private axisDetail(di: number, values: AxisSeriesValue[], e: PointerEvent | KeyboardEvent): MdChartAxisClickDetail {
-    const abs = di + (this.zoomWin ? this.win().start : 0);
+    const abs = this.absoluteIndex(di);
     const seriesValues: MdChartAxisSeriesValue[] = values.map((v) => {
       const own = this.ownIndex(v.seriesIndex, abs);
       return {
@@ -1329,11 +1347,19 @@ export class MdLineChart {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    const engine = this.engine;
+    const children = this.childSeries;
     this.disposeSeriesWatch?.();
+    // Read children before restoring; defer their initial refeed until the engine is attached.
+    let connecting = true;
     this.disposeSeriesWatch = observeChartSeries(this.el, series => {
       this.childSeries = series;
-      this.onAnyPropChange();
+      if (!connecting) this.onAnyPropChange();
     });
+    connecting = false;
+    this.chartConnection.connected();
+    // A replacement engine already consumed these children during initialization.
+    if (this.engine && this.engine === engine && (!sameChartInput(children, this.childSeries))) this.onAnyPropChange();
   }
 
   componentShouldUpdate() {

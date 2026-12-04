@@ -1,0 +1,73 @@
+@using Awc.Blazor.Binding
+@using Awc.Blazor.Components
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+@implements IDisposable
+
+<main data-testid="virtual-replacement" data-renderer="@RendererInfo.Name">
+    <h1>Replace a record during validation</h1>
+    <button type="button" @onclick="ReplaceTopRecord">Replace first record</button>
+    <button type="button" @onclick="() => _release.TrySetResult()">Finish old validation</button>
+    <section data-testid="virtual-window" style="height: 240px; overflow-y: auto;">
+        @if (UseVirtualize)
+        {
+            <Virtualize Items="_rows" Context="row" ItemSize="80" OverscanCount="1">
+                <div @key="row.Index" style="height: 80px;">@Editor(row)</div>
+            </Virtualize>
+        }
+        else
+        {
+            @foreach (var row in _rows)
+            {
+                <div style="height: 80px;">@Editor(row)</div>
+            }
+        }
+    </section>
+    <output data-testid="virtual-old-state">@_oldState</output>
+    <output data-testid="virtual-old-record">@_original.Contract.Value</output>
+    <output data-testid="virtual-first-record">@_rows[0].Contract.Value</output>
+</main>
+
+@code {
+    [Parameter] public bool UseVirtualize { get; set; } = true;
+
+    private RenderFragment Editor(Row row) => @<MdTextField Label="@($"Record {row.Index}")" ValueContract="row.Contract"
+                                                            ValueExpression="() => row.Name" />;
+
+    private sealed class Row(int index, MdValueContract<string?> contract)
+    {
+        public int Index { get; } = index;
+        public MdValueContract<string?> Contract { get; } = contract;
+        public string? Name { get; } = contract.Value;
+    }
+
+    private readonly TaskCompletionSource _release = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private string _oldState = "waiting";
+    private List<Row> _rows = [];
+    private Row _original = default!;
+
+    protected override void OnInitialized()
+    {
+        _original = new Row(0, new MdValueContract<string?>("Record A", HoldOldEditAsync));
+        var otherRowCount = UseVirtualize ? 49 : 2;
+        _rows = [_original, .. Enumerable.Range(1, otherRowCount).Select(index => CreateRow(index, $"Row {index}"))];
+    }
+
+    private Row CreateRow(int index, string value)
+    {
+        var contract = new MdValueContract<string?>(value, (_, _) => Task.FromResult(MdEditResult<string?>.Accept()));
+        contract.Outcome += outcome => _ = InvokeAsync(StateHasChanged);
+        return new Row(index, contract);
+    }
+
+    private void ReplaceTopRecord() => _rows = [CreateRow(0, "Record B"), .. _rows.Skip(1)];
+
+    private async Task<MdEditResult<string?>> HoldOldEditAsync(string? draft, CancellationToken _)
+    {
+        await InvokeAsync(() => { _oldState = "pending"; StateHasChanged(); });
+        await _release.Task;
+        await InvokeAsync(() => { _oldState = "released"; StateHasChanged(); });
+        return MdEditResult<string?>.Accept(draft?.ToUpperInvariant());
+    }
+
+    public void Dispose() => _release.TrySetCanceled();
+}

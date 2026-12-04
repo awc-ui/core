@@ -4,7 +4,7 @@ export { BarChartEngine } from './bar-chart';
 export { computeBarLayout, type BarChartSpec, type BarSeriesSpec } from './bar-layout';
 export { PieChartEngine } from './pie-chart';
 export { computePieLayout, type PieChartSpec, type PieDatum } from './pie-layout';
-export { hitTestScene, LINE_HIT_TOLERANCE, MARK_HIT_RADIUS, type AxisSeriesValue, type SceneHit } from './hit-test';
+export { axisSeriesValues, hitTestScene, LINE_HIT_TOLERANCE, MARK_HIT_RADIUS, type AxisSeriesValue, type SceneHit } from './hit-test';
 export { computeLayout } from './layout';
 export type { LineChartSpec, LineSeriesSpec, EngineTheme, RefBand } from './layout';
 export type { LegendItem, RenderScene, SceneBar, SceneSlice } from './scene';

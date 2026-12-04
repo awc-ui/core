@@ -1,0 +1,131 @@
+<main style="padding: 12px">
+    <h1>Ordered table data lab</h1>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+
+    @if (Bench)
+    {
+        <label for="bench-size">Dataset size</label>
+        <select id="bench-size" @bind="_size">
+            @foreach (var size in Sizes)
+            {
+                <option value="@size">@size</option>
+            }
+        </select>
+        <button id="mount-full" @onclick="MountFull">Mount full</button>
+        <button id="mount-window" @onclick="MountWindow">Mount window</button>
+        <button id="update-row" @onclick="UpdateOne">Update one row</button>
+        <button id="move-window" @onclick="MoveWindow">Move window</button>
+        <button id="unmount-table" @onclick="Unmount">Unmount</button>
+    }
+    else
+    {
+        <button @onclick="Small">Small full dataset</button>
+        <button @onclick="Large">Large full dataset</button>
+        <button @onclick="Reverse">Reverse full dataset</button>
+        <button @onclick="FirstWindow">Show subset</button>
+        <button @onclick="MoveWindow">Advance subset</button>
+        <button @onclick="ShiftOffset">Insert before subset</button>
+        <button @onclick="ChangeSections">Add heading and footer</button>
+        <button @onclick="ClearWindow">Show subset as full</button>
+        <button @onclick="Unmount">Remove table</button>
+    }
+
+    @{
+#pragma warning disable AWC1176, AWC1182
+    }
+    @if (_data is { } data)
+    {
+        @if (Bench)
+        {
+            <MdTable Label="Benchmark table" id="bench-table" Columns="3" Striped="true" Data="@data" />
+        }
+        else
+        {
+            <MdTableContainer Table="Settings" MaxHeight="28rem" Data="@data" />
+        }
+    }
+    @{
+#pragma warning restore AWC1176, AWC1182
+    }
+    <div id="native-bench-mount"></div>
+</main>
+
+@code {
+    private static readonly int[] Sizes = [25, 100, 250, 500, 1000, 2000, 5000];
+    private const int BenchWindow = 40;
+    private static readonly MdTableSettings Settings = new() { Label = "Ordered inventory", Columns = 3, Striped = true };
+    [SupplyParameterFromQuery] public bool Bench { get; set; }
+    private int _size = 25;
+    private MdTableData? _data;
+    private int _change;
+
+    protected override void OnInitialized()
+    {
+        if (!Bench) Small();
+    }
+
+    private void Small() => _data = Full(25);
+    private void Large() => _data = Full(500);
+    private void Reverse()
+    {
+        if (_data is { BodyWindow: null } data) _data = data with { Body = [.. data.Body.Reverse()] };
+    }
+
+    private void FirstWindow() => _data = Window(offset: 100, take: 12, total: 5000);
+    private void MountFull() => _data = Full(_size);
+    private void MountWindow() => _data = Window(offset: 0, take: Math.Min(_size, BenchWindow), total: _size);
+
+    private void MoveWindow()
+    {
+        if (_data is not { BodyWindow: { } range } data || range.Offset + data.Body.Count >= range.TotalRows) return;
+        var count = Math.Min(data.Body.Count, range.TotalRows - range.Offset - 1);
+        _data = Window(range.Offset + 1, count, range.TotalRows);
+    }
+
+    private void ShiftOffset()
+    {
+        if (_data is { BodyWindow: { } range } data)
+        {
+            _data = data with { BodyWindow = new(range.Offset + 1, range.TotalRows + 1) };
+        }
+    }
+
+    private void ChangeSections()
+    {
+        if (_data is { } data)
+        {
+            _data = data with { Head = [.. data.Head ?? [], Row("head-extra", "Alternate heading")],
+                Foot = [.. data.Foot ?? [], Row("foot-extra", "Alternate footer")] };
+        }
+    }
+
+    private void ClearWindow()
+    {
+        if (_data is { } data) _data = data with { BodyWindow = null };
+    }
+
+    private void UpdateOne()
+    {
+        if (_data?.Body is not { Count: > 0 } rows) return;
+        var next = rows.ToArray();
+        var index = next.Length / 2;
+        var row = next[index];
+        next[index] = row with { Cells = [row.Cells[0], row.Cells[1] with { Text = $"Changed {++_change}" }, row.Cells[2]] };
+        _data = _data with { Body = next };
+    }
+
+    private void Unmount() => _data = null;
+    private static MdTableData Full(int rows) => Create(offset: 0, take: rows) with { BodyWindow = null };
+    private static MdTableData Window(int offset, int take, int total) =>
+        Create(offset, take) with { BodyWindow = new(offset, total) };
+
+    private static MdTableData Create(int offset, int take) => new()
+    {
+        Head = [new("head", [new("label", "Item"), new("status", "Status"), new("count", "Units")])],
+        Body = Enumerable.Range(offset, take).Select(index => Row($"r-{index}", $"Record {index}")).ToArray(),
+        Foot = [Row("foot", "Inventory totals")],
+    };
+
+    private static MdTableRowData Row(string key, string label) =>
+        new(key, [new("label", label), new("status", "Available"), new("count", "42") { Numeric = true }]);
+}

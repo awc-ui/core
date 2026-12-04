@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Core Select and Button static presentations</title>
+<link rel="stylesheet" href="/dist/md3/md3.css">
+<link rel="stylesheet" href="/dist/md3/pre-upgrade.css">
+<link rel="stylesheet" href="/fixture.css">
+<script type="module" src="/fixture.mjs"></script>
+<main>
+  <md-select data-awc-browser-pending variant="outlined" density="-3" data-value="eu">
+    <span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-select" data-awc-placeholder-variant="outlined"
+      data-awc-placeholder-density="-3" aria-busy="true">
+      <span data-awc-placeholder-label>Region</span>
+      <span data-awc-placeholder-value>Europe &amp; Central Asia</span>
+    </span>
+    <md-select-option value="eu" label="Europe &amp; Central Asia"></md-select-option>
+  </md-select>
+  <md-select data-awc-browser-pending full-width variant="filled" data-value="q3">
+    <span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-select" aria-busy="true">
+      <span data-awc-placeholder-label>Quarter</span>
+      <span data-awc-placeholder-value>July to September</span>
+      <span data-awc-placeholder-support><span>Use the reporting period.</span></span>
+    </span>
+    <md-select-option value="q3" label="July to September"></md-select-option>
+  </md-select>
+  <md-select data-awc-browser-pending variant="outlined">
+    <span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-select" data-awc-placeholder-variant="outlined" aria-busy="true">
+      <span data-awc-placeholder-label>Country</span>
+      <span data-awc-placeholder-value></span>
+    </span>
+  </md-select>
+  <div class="buttons">
+    <md-button size="xs" variant="text" density="-1" data-awc-browser-pending>
+      Edit summary<span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-button" aria-busy="true">Edit summary</span>
+    </md-button>
+    <md-button data-awc-browser-pending>
+      Save project<span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-button" aria-busy="true">Save project</span>
+    </md-button>
+    <md-button size="md" variant="outlined" density="-3" href="#details" data-awc-browser-pending>
+      <span slot="leading-icon" class="test-icon"></span>
+      <span>View details</span><span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-button" aria-busy="true">
+        <span data-awc-placeholder-icon aria-hidden="true"></span><span>View details</span>
+      </span>
+    </md-button>
+    <md-button size="lg" variant="tonal" data-awc-browser-pending>
+      <span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-button" aria-busy="true">Download report</span>
+    </md-button>
+    <md-button size="xl" full-width variant="elevated" data-awc-browser-pending>
+      <span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-button" aria-busy="true">Continue</span>
+    </md-button>
+  </div>
+  <p id="details">After the controls</p>
+</main>

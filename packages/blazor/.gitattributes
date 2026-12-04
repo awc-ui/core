@@ -1,0 +1,8 @@
+# Generated diagnostics must stay byte-identical for the --check build.
+src/Awc.Blazor/Diagnostics/Generated/*.g.cs text eol=lf
+client/src/generated/* text eol=lf
+# The generated component surface (generator/generate.mjs) is LF for the --check build.
+src/Awc.Blazor/Components/Generated/*.g.cs text eol=lf linguist-generated=true
+# Core build metadata and its test fixtures are canonical LF bytes.
+metadata/*.json text eol=lf linguist-generated=true
+tests/metadata/fixtures/*.json text eol=lf

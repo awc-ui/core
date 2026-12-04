@@ -1,6 +1,7 @@
 import { newSpecPage } from '@stencil/core/testing';
 import { MdTable } from './md-table';
 import { MdTableHead } from '../md-table-head/md-table-head';
+import { MdTableFoot } from '../md-table-foot/md-table-foot';
 import { MdTableBody } from '../md-table-body/md-table-body';
 import { MdTableRow } from '../md-table-row/md-table-row';
 import { MdTableCell } from '../md-table-cell/md-table-cell';
@@ -12,6 +13,56 @@ const create = (html: string) =>
   });
 
 describe('md-table', () => {
+  it('sets row context before the first SSR render of header, body and footer rows', async () => {
+    const first = new Map<string, string>();
+    const render = MdTableRow.prototype.render;
+    const spy = jest.spyOn(MdTableRow.prototype, 'render').mockImplementation(function (this: MdTableRow) {
+      if (!first.has(this.el.id)) first.set(this.el.id, this.rowgroup);
+      return render.call(this);
+    });
+    try {
+      const page = await newSpecPage({
+        components: [MdTable, MdTableHead, MdTableBody, MdTableFoot, MdTableRow, MdTableCell],
+        hydrateServerSide: true,
+        html: `<md-table columns="1">
+          <md-table-head><md-table-row id="head"><md-table-cell head>Item</md-table-cell></md-table-row></md-table-head>
+          <md-table-body><md-table-row id="body"><md-table-cell>A</md-table-cell></md-table-row></md-table-body>
+          <md-table-foot><md-table-row id="foot"><md-table-cell>Total</md-table-cell></md-table-row></md-table-foot>
+        </md-table>`,
+      });
+      expect(Object.fromEntries(first)).toEqual({ head: 'head', body: 'body', foot: 'foot' });
+      for (const group of ['head', 'body', 'foot']) {
+        expect(page.root!.querySelector(`#${group}`)).toHaveClass(`md-table-row--${group}`);
+      }
+    } finally { spy.mockRestore(); }
+  });
+
+  it('updates absolute row indices when only the window coordinates change', async () => {
+    const page = await create(`
+      <md-table row-count="100" row-offset="10">
+        <md-table-head><md-table-row><md-table-cell head>Item</md-table-cell></md-table-row></md-table-head>
+        <md-table-body><md-table-row><md-table-cell>A</md-table-cell></md-table-row></md-table-body>
+        <md-table-foot><md-table-row><md-table-cell>Total</md-table-cell></md-table-row></md-table-foot>
+      </md-table>
+    `);
+    const host = page.root as HTMLMdTableElement;
+    const body = host.querySelector('md-table-body md-table-row');
+    const foot = host.querySelector('md-table-foot md-table-row');
+    const role = () => host.shadowRoot?.querySelector('[role="table"]');
+    expect(body?.getAttribute('aria-rowindex')).toBe('12');
+    expect(foot?.getAttribute('aria-rowindex')).toBe('102');
+    host.rowOffset = 20;
+    host.rowCount = 101;
+    await page.waitForChanges();
+    expect(body?.getAttribute('aria-rowindex')).toBe('22');
+    expect(foot?.getAttribute('aria-rowindex')).toBe('103');
+    expect(role()?.getAttribute('aria-rowcount')).toBe('103');
+    host.rowCount = 0;
+    await page.waitForChanges();
+    expect(body?.hasAttribute('aria-rowindex')).toBe(false);
+    expect(role()?.hasAttribute('aria-rowcount')).toBe(false);
+  });
+
   describe('rendering', () => {
     it('renders with defaults', async () => {
       const page = await create('<md-table></md-table>');

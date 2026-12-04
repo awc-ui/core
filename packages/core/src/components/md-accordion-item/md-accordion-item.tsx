@@ -23,6 +23,9 @@ const nextUid = () => `md-acc-item-${++_uid}`;
 export class MdAccordionItem {
   @Element() el!: HTMLElement;
 
+  /** Stable item key when the parent accordion controls expansion by value. */
+  @Prop() value: string = '';
+
   /** Header text (or use the `headline` slot). */
   @Prop() headline: string = '';
 

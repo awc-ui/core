@@ -1,0 +1,413 @@
+{
+  "components": [
+    {
+      "tag": "md-plain",
+      "encapsulation": "none",
+      "subComponentOf": null,
+      "docs": "Plain element.",
+      "deprecation": "Use md-widget.",
+      "props": [],
+      "events": [],
+      "methods": [],
+      "slots": []
+    },
+    {
+      "tag": "md-widget",
+      "encapsulation": "shadow",
+      "subComponentOf": null,
+      "docs": "A widget for the metadata tests.\nIts contrast meets WCAG 2.2 SC 1.4.11.",
+      "deprecation": null,
+      "props": [
+        {
+          "name": "checked",
+          "attribute": "checked",
+          "type": "boolean",
+          "original": "boolean",
+          "values": [
+            {
+              "type": "boolean",
+              "value": null
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "nullable": false,
+          "default": "false",
+          "mutable": true,
+          "reflect": true,
+          "getter": false,
+          "setter": false,
+          "docs": "Whether the widget\nis checked (a lone CR).",
+          "deprecation": null,
+          "references": []
+        },
+        {
+          "name": "label",
+          "attribute": "label",
+          "type": "string | undefined",
+          "original": "string",
+          "values": [
+            {
+              "type": "string",
+              "value": null
+            },
+            {
+              "type": "undefined",
+              "value": null
+            }
+          ],
+          "optional": true,
+          "required": false,
+          "nullable": true,
+          "default": null,
+          "mutable": false,
+          "reflect": false,
+          "getter": false,
+          "setter": false,
+          "docs": "Visible label.\nAlso the accessible name.",
+          "deprecation": null,
+          "references": []
+        },
+        {
+          "name": "options",
+          "attribute": null,
+          "type": "{ label: string; value: string; }[]",
+          "original": "WidgetOption[]",
+          "values": [
+            {
+              "type": "{ label: string; value: string; }[]",
+              "value": null
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "nullable": false,
+          "default": "[]",
+          "mutable": false,
+          "reflect": false,
+          "getter": false,
+          "setter": false,
+          "docs": "Options, set as a property.",
+          "deprecation": null,
+          "references": [
+            {
+              "name": "WidgetOption",
+              "location": "import",
+              "id": "src/utils/widget-types.ts::WidgetOption"
+            }
+          ]
+        },
+        {
+          "name": "placement",
+          "attribute": "placement",
+          "type": "\"bottom\" | \"top\"",
+          "original": "Placement",
+          "values": [
+            {
+              "type": "string",
+              "value": "bottom"
+            },
+            {
+              "type": "string",
+              "value": "top"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "nullable": false,
+          "default": "'bottom'",
+          "mutable": false,
+          "reflect": false,
+          "getter": false,
+          "setter": false,
+          "docs": "Popup placement.",
+          "deprecation": "",
+          "references": [
+            {
+              "name": "Placement",
+              "location": "import",
+              "id": "node_modules::Placement"
+            }
+          ]
+        },
+        {
+          "name": "value",
+          "attribute": "value",
+          "type": "null | string",
+          "original": "string | null",
+          "values": [
+            {
+              "type": "null",
+              "value": null
+            },
+            {
+              "type": "string",
+              "value": null
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "nullable": true,
+          "default": "null",
+          "mutable": true,
+          "reflect": false,
+          "getter": false,
+          "setter": false,
+          "docs": "Current value.",
+          "deprecation": null,
+          "references": []
+        },
+        {
+          "name": "variant",
+          "attribute": "variant",
+          "type": "\"filled\" | \"outlined\"",
+          "original": "WidgetVariant",
+          "values": [
+            {
+              "type": "string",
+              "value": "filled"
+            },
+            {
+              "type": "string",
+              "value": "outlined"
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "nullable": false,
+          "default": "'filled'",
+          "mutable": false,
+          "reflect": true,
+          "getter": false,
+          "setter": false,
+          "docs": "Visual variant.",
+          "deprecation": null,
+          "references": [
+            {
+              "name": "WidgetVariant",
+              "location": "import",
+              "id": "src/utils/widget-types.ts::WidgetVariant"
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "name": "mdChange",
+          "detail": "{ previous: string | null; value: string | null; }",
+          "original": "WidgetChangeDetail",
+          "bubbles": true,
+          "composed": false,
+          "cancelable": true,
+          "docs": "Fires on commit.",
+          "deprecation": null,
+          "references": [
+            {
+              "name": "WidgetChangeDetail",
+              "location": "local",
+              "id": "src/components/md-widget/md-widget.tsx::WidgetChangeDetail"
+            }
+          ]
+        },
+        {
+          "name": "mdInput",
+          "detail": "{ value: string; }",
+          "original": "WidgetInputDetail",
+          "bubbles": true,
+          "composed": true,
+          "cancelable": false,
+          "docs": "Fires on every keystroke.",
+          "deprecation": null,
+          "references": [
+            {
+              "name": "WidgetInputDetail",
+              "location": "local",
+              "id": "src/components/md-widget/md-widget.tsx::WidgetInputDetail"
+            }
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "name": "clear",
+          "signature": "clear() => Promise<void>",
+          "parameters": [],
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "docs": "Clears the value.",
+          "deprecation": "Use select instead.",
+          "references": [
+            {
+              "name": "Promise",
+              "location": "global",
+              "id": "global::Promise"
+            }
+          ]
+        },
+        {
+          "name": "select",
+          "signature": "select(value: string, emit?: boolean) => Promise<boolean>",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "string",
+              "optional": false,
+              "docs": "The option value."
+            },
+            {
+              "name": "emit",
+              "type": "boolean | undefined",
+              "optional": true,
+              "docs": "Whether to fire mdChange."
+            }
+          ],
+          "returns": {
+            "type": "Promise<boolean>",
+            "docs": "Whether the value changed."
+          },
+          "docs": "Selects an option.",
+          "deprecation": null,
+          "references": [
+            {
+              "name": "Promise",
+              "location": "global",
+              "id": "global::Promise"
+            }
+          ]
+        },
+        {
+          "name": "stepUp",
+          "signature": "stepUp(times?: number) => Promise<void>",
+          "parameters": [
+            {
+              "name": "times",
+              "type": "number",
+              "optional": true,
+              "docs": ""
+            }
+          ],
+          "returns": {
+            "type": "Promise<void>",
+            "docs": ""
+          },
+          "docs": "Step up by `step` (× `times`), snapping/clamping like an arrow press.",
+          "deprecation": null,
+          "references": [
+            {
+              "name": "Promise",
+              "location": "global",
+              "id": "global::Promise"
+            }
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "name": "",
+          "docs": "The default slot"
+        },
+        {
+          "name": "leading-icon",
+          "docs": "Leading icon"
+        }
+      ]
+    },
+    {
+      "tag": "md-widget-item",
+      "encapsulation": "scoped",
+      "subComponentOf": "md-widget",
+      "docs": "",
+      "deprecation": null,
+      "props": [
+        {
+          "name": "key",
+          "attribute": "key",
+          "type": "string",
+          "original": "string",
+          "values": [
+            {
+              "type": "string",
+              "value": null
+            }
+          ],
+          "optional": false,
+          "required": true,
+          "nullable": false,
+          "default": null,
+          "mutable": false,
+          "reflect": false,
+          "getter": false,
+          "setter": false,
+          "docs": "Required identity.",
+          "deprecation": null,
+          "references": []
+        },
+        {
+          "name": "selected",
+          "attribute": "selected",
+          "type": "boolean",
+          "original": "boolean",
+          "values": [
+            {
+              "type": "boolean",
+              "value": null
+            }
+          ],
+          "optional": false,
+          "required": false,
+          "nullable": false,
+          "default": "false",
+          "mutable": true,
+          "reflect": true,
+          "getter": true,
+          "setter": true,
+          "docs": "Set by the parent.",
+          "deprecation": null,
+          "references": []
+        }
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [
+        {
+          "name": "",
+          "docs": "The default slot"
+        }
+      ]
+    }
+  ],
+  "types": {
+    "src/components/md-widget/md-widget.tsx::WidgetChangeDetail": {
+      "declaration": "export interface WidgetChangeDetail {\n  previous: string | null;\n  value: string | null;\n  source: WidgetChangeSource;\n  at: Date;\n}",
+      "docstring": "Commit payload.",
+      "path": "src/components/md-widget/md-widget.tsx"
+    },
+    "src/components/md-widget/md-widget.tsx::WidgetChangeSource": {
+      "declaration": "export type WidgetChangeSource =\n  | 'pointer'\n  | WidgetSourceKind",
+      "docstring": "How the value changed.",
+      "path": "src/components/md-widget/md-widget.tsx"
+    },
+    "src/components/md-widget/md-widget.tsx::WidgetInputDetail": {
+      "declaration": "export interface WidgetInputDetail {\n  value: string;\n  item?: MdWidgetItem;\n}",
+      "docstring": "",
+      "path": "src/components/md-widget/md-widget.tsx"
+    },
+    "src/utils/widget-types.ts::WidgetOption": {
+      "declaration": "export interface WidgetOption {\n  label: string;\n  value: string;\n}",
+      "docstring": "One option.",
+      "path": "src/utils/widget-types.ts"
+    },
+    "src/utils/widget-types.ts::WidgetSourceKind": {
+      "declaration": "export enum WidgetSourceKind {\n  Keyboard = 'keyboard',\n  Script = 'script',\n}",
+      "docstring": "Non-pointer change sources.",
+      "path": "src/utils/widget-types.ts"
+    },
+    "src/utils/widget-types.ts::WidgetVariant": {
+      "declaration": "\"filled\" | \"outlined\"",
+      "docstring": "Visual variants.",
+      "path": "src/utils/widget-types.ts"
+    }
+  }
+}

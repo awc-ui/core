@@ -1,6 +1,6 @@
 {
   "name": "@awc-ui/core",
-  "version": "1.3.1",
+  "version": "1.3.2",
   "description": "Accessible Material Design 3 Web Components for React, Angular, Vue, and Svelte, with SSR, theming, RTL, forms, and custom elements",
   "keywords": [
     "material-design",
@@ -138,6 +138,18 @@
       "types": "./ssr/sveltekit.d.mts",
       "import": "./ssr/sveltekit.mjs"
     },
+    "./aria-references": {
+      "types": "./aria-references.d.mts",
+      "import": "./aria-references.mjs"
+    },
+    "./interaction-motion": {
+      "types": "./interaction-motion.d.mts",
+      "import": "./interaction-motion.mjs"
+    },
+    "./ssr/attributes": {
+      "types": "./ssr/attributes.d.mts",
+      "import": "./ssr/attributes.mjs"
+    },
     "./ssr/classes": {
       "types": "./ssr/classes.d.mts",
       "import": "./ssr/classes.mjs"
@@ -156,12 +168,16 @@
     "custom-elements.json",
     "src/components/*/readme.md",
     "define.d.mts",
+    "aria-references.mjs",
+    "aria-references.d.mts",
+    "interaction-motion.mjs",
+    "interaction-motion.d.mts",
     "ssr/",
     "!bin/**/*.test.mjs",
     "skills/"
   ],
   "scripts": {
-    "build": "node ../../scripts/build-starter-templates.mjs && node ../../scripts/build-package-docs.mjs && rm -rf dist && stencil build && stencil build --config stencil.config.csr.ts && node ../../scripts/fix-module-types.mjs && node ../../scripts/fix-declarations.mjs && node ../../scripts/split-react-components.mjs && node ../../scripts/emit-tokens-css.mjs && node ../../scripts/emit-pre-upgrade-css.mjs && node ../../scripts/compact-sourcemaps.mjs",
+    "build": "node ../../scripts/build-starter-templates.mjs && node ../../scripts/build-package-docs.mjs && rm -rf dist && stencil build && stencil build --config stencil.config.csr.ts && node ../../scripts/fix-module-types.mjs && node ../../scripts/fix-declarations.mjs && node ../../scripts/split-react-components.mjs && node ../../scripts/emit-tokens-css.mjs && node ../../scripts/emit-pre-upgrade-css.mjs && node scripts/append-browser-placeholder-css.mjs && node ../../scripts/compact-sourcemaps.mjs",
     "build:watch": "stencil build --watch",
     "build:dev": "stencil build --config stencil.config.dev.ts",
     "build:watch:dev": "stencil build --config stencil.config.dev.ts --watch",
@@ -175,15 +191,20 @@
     "test:spec:coverage": "jest --config jest.coverage.config.cjs",
     "test:spec:coverage:html": "node scripts/coverage-html.mjs",
     "test:ssr:coverage": "node scripts/ssr-coverage.mjs",
-    "test:ssr": "node scripts/ssr-smoke.mjs",
-    "test:motion": "node --test scripts/initial-motion.test.mjs",
+    "test:ssr": "node scripts/ssr-smoke.mjs && node --test scripts/ssr-attributes.test.mjs",
+    "test:aria-references": "node --test scripts/aria-references.test.mjs",
+    "test:definition-version": "node --test scripts/definition-marker.test.mjs",
+    "test:charts:prerender": "node --test src/utils/charts/engine/prerender.browser.test.mjs src/utils/charts/engine/prerender-core.browser.test.mjs",
+    "test:motion": "node --test scripts/initial-motion.test.mjs scripts/shadow-style-optimizer.test.mjs",
+    "test:browser-placeholder": "node --test scripts/browser-placeholder.test.mjs",
     "test:font-layout": "node --test scripts/font-geometry.test.mjs",
     "test:csr": "node --test scripts/overlay-csr.test.mjs scripts/tables-csr.test.mjs",
     "lint": "tsc --noEmit",
     "dev": "stencil build --dev --watch --serve",
     "size": "size-limit",
     "size:why": "size-limit --why",
-    "prepack": "node ../../scripts/generate-custom-elements-manifest.mjs && node ../../scripts/build-package-docs.mjs && node ../../scripts/build-starter-templates.mjs"
+    "prepack": "node ../../scripts/generate-custom-elements-manifest.mjs && node ../../scripts/build-package-docs.mjs && node ../../scripts/build-starter-templates.mjs",
+    "test:prerender:states": "node --test scripts/soft-disabled-prerender.browser.test.mjs"
   },
   "devDependencies": {
     "@awc-ui/tokens": "workspace:*",
@@ -202,6 +223,8 @@
     "jest-axe": "^10.0.0",
     "jest-cli": "^29.5.0",
     "jsdom": "^22.1.0",
+    "lightningcss": "1.33.0",
+    "magic-string": "0.30.21",
     "monocart-coverage-reports": "^2.12.9",
     "puppeteer": "^25.11.0",
     "size-limit": "^11.1.6",

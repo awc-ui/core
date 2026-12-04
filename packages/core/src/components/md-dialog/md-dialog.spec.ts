@@ -4,11 +4,21 @@ import { MdButton } from '../md-button/md-button';
 import { MdRipple } from '../md-ripple/md-ripple';
 
 describe('md-dialog', () => {
+  let disconnect: (() => void) | undefined;
+
+  afterEach(() => {
+    disconnect?.();
+    disconnect = undefined;
+  });
+
   async function create(html: string) {
-    return newSpecPage({
+    const page = await newSpecPage({
       components: [MdDialog, MdButton, MdRipple],
       html,
     });
+    // The mock document does not disconnect the previous root between spec pages.
+    disconnect = () => page.rootInstance.disconnectedCallback();
+    return page;
   }
 
   describe('rendering', () => {
@@ -229,6 +239,29 @@ describe('md-dialog', () => {
   });
 
   describe('keyboard', () => {
+    it('honors synchronous cancellation for Escape, scrim and the built-in close button', async () => {
+      const page = await create('<md-dialog open>Content</md-dialog>');
+      const dialog = page.root as HTMLMdDialogElement;
+      const prevent = jest.fn((event: Event) => event.preventDefault());
+      const closed = jest.fn();
+      dialog.addEventListener('mdCancel', prevent);
+      dialog.addEventListener('mdClose', closed);
+
+      dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      (dialog.shadowRoot?.querySelector('[part="scrim"]') as HTMLElement).click();
+      dialog.fullscreen = true;
+      await page.waitForChanges();
+      (dialog.shadowRoot?.querySelector('[part="close-button"]') as HTMLElement).click();
+      await page.waitForChanges();
+
+      expect(prevent).toHaveBeenCalledTimes(3);
+      expect(closed).not.toHaveBeenCalled();
+      expect(dialog.open).toBe(true);
+      await dialog.close();
+      expect(dialog.open).toBe(false);
+      expect(closed).toHaveBeenCalledTimes(1);
+    });
+
     it('does nothing on Escape when closed', async () => {
       const page = await create('<md-dialog>Content</md-dialog>');
       const spy = jest.fn();

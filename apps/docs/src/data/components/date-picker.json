@@ -355,7 +355,7 @@
       "attribute": "name",
       "type": "string",
       "default": "''",
-      "reflect": false,
+      "reflect": true,
       "mutable": false
     },
     {
@@ -433,6 +433,14 @@
     {
       "name": "clear",
       "params": ""
+    },
+    {
+      "name": "commitDraft",
+      "params": ""
+    },
+    {
+      "name": "setCommittedValue",
+      "params": "value: string, preserveDraft = false"
     },
     {
       "name": "focusInput",

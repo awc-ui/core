@@ -91,6 +91,11 @@
   animation-delay: calc(var(--md-step-idx, 0) * 40ms);
 }
 
+/* The SSR host is already visible; later glyph/panel feedback remains enabled. */
+:host(.md-step--prerendered) {
+  animation: none;
+}
+
 /* Staggered entrance — opacity only, so measured geometry is stable from the
    first frame. --md-step-idx is stamped by the parent stepper. */
 @keyframes md-step-enter {

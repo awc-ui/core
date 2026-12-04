@@ -83,6 +83,17 @@ describe('md-sparkline', () => {
   });
 
   describe('public API', () => {
+    it('does not initialize an engine from detached refresh or data changes', async () => {
+      const page = await create('<md-sparkline></md-sparkline>');
+      const instance = page.rootInstance as MdSparkline;
+      page.root!.remove();
+      instance.disconnectedCallback();
+      instance.data = [1, null, 2];
+      await instance.refreshTheme();
+      expect(await instance.getInstance()).toBeNull();
+      expect(page.root?.shadowRoot?.querySelector('canvas')).toBeFalsy();
+    });
+
     it('exposes resize() and getInstance()', async () => {
       const page = await create('<md-sparkline></md-sparkline>');
       const host = page.root as unknown as {

@@ -1,0 +1,139 @@
+@using Microsoft.AspNetCore.Components.Forms
+<PageTitle>Radio lab</PageTitle>
+<main class="lab autocomplete-lab radio-lab">
+    <header class="lab-header">
+        <h1>Radio</h1>
+        <output class="runtime-pill">@RendererInfo.Name</output>
+    </header>
+    <section class="control-card" aria-labelledby="radio-shipping">
+        <h2 class="card-heading" id="radio-shipping">Shipping method</h2>
+        <form id="radio-form">
+            <div class="autocomplete-preview radio-choices">
+                @{
+#pragma warning disable AWC1132, AWC1133
+                }
+                @* The group owns its direct Core hosts; labels stay in Blazor's sibling layout. *@
+                <div class="radio-option-grid" style="--radio-count: @Order.Count()">
+                    <MdRadioGroup @ref="_group" Name="@ChoiceName" @bind-Value="_selection" aria-label="Shipping method">
+                        @foreach (var key in Order)
+                        {
+                            <MdRadio @key="key" @ref="_radios[key]" Key="@key" SubmissionValue="@Submission(key)"
+                                     id="@($"shipping-radio-{key}")" aria-label="@key"
+                                     Required="@(key == "a")" Disabled="@(key == "hard")" SoftDisabled="@(key == "soft")"
+                                     OnMdChange="@(() => _changes++)" />
+                        }
+                    </MdRadioGroup>
+                    @foreach (var key in Order)
+                    {
+                        <label @key="key" for="@($"shipping-radio-{key}")"
+                               class="@(key is "hard" or "soft" ? "radio-label-disabled" : null)">@key</label>
+                    }
+                </div>
+                <label class="radio-standalone" for="radio-receipt">
+                    <MdRadio @bind-Value="_standalone" id="radio-receipt" Name="receipt" SubmissionValue="" aria-label="Receipt" />
+                    <span>Receipt</span>
+                </label>
+                @{
+#pragma warning restore AWC1132, AWC1133
+                }
+            </div>
+            <div class="toolbar">
+                <button type="reset">Reset form</button>
+                <button type="button" @onclick="Reverse">Reverse radios</button>
+                <button type="button" @onclick="ToggleFirst">Toggle A</button>
+                <button type="button" @onclick="ClearAsync">Clear selection</button>
+                <button type="button" @onclick="PickLastAsync">Select C through Core</button>
+            </div>
+        </form>
+        <dl class="autocomplete-readouts">
+            <dt>Selection</dt>
+            <dd><output data-testid="selection">@(_selection ?? "(none)")</output></dd>
+            <dt>Changes</dt>
+            <dd><output data-testid="changes">@_changes</output></dd>
+            <dt>Receipt</dt>
+            <dd><output data-testid="standalone">@_standalone</output></dd>
+        </dl>
+    </section>
+
+    <section class="control-card" aria-labelledby="radio-delivery">
+        <h2 class="card-heading" id="radio-delivery">Submit delivery</h2>
+        <EditForm Model="_draft" OnSubmit="Save" id="radio-edit-form">
+            <div class="autocomplete-preview radio-choices">
+                @{
+#pragma warning disable AWC1132, AWC1133
+                }
+                <div class="radio-option-grid" style="--radio-count: 2">
+                    <MdRadioGroup Name="delivery" @bind-Value="_draft.Choice" aria-label="Delivery choice">
+                        <MdRadio Key="standard" SubmissionValue="standard" id="delivery-radio-standard" aria-label="Standard delivery" />
+                        <MdRadio @key="_expressIncarnation" Key="express" SubmissionValue="express"
+                                 id="delivery-radio-express" aria-label="@ExpressLabel"
+                                 OnMdChange="@(() => _deliveryChanges++)" />
+                    </MdRadioGroup>
+                    <label for="delivery-radio-standard">Standard delivery</label>
+                    <label for="delivery-radio-express">@ExpressLabel</label>
+                </div>
+                @{
+#pragma warning restore AWC1132, AWC1133
+                }
+            </div>
+            <div class="toolbar">
+                <button type="submit">Save delivery</button>
+                <button type="button" @onclick="@(() => _expressIncarnation++)">Replace express</button>
+            </div>
+        </EditForm>
+        <dl class="autocomplete-readouts">
+            <dt>Submitted</dt>
+            <dd><output data-testid="saved-choice">@_saved</output></dd>
+            <dt>Submissions</dt>
+            <dd><output data-testid="saves">@_saves</output></dd>
+            <dt>Changes</dt>
+            <dd><output data-testid="delivery-changes">@_deliveryChanges</output></dd>
+        </dl>
+    </section>
+</main>
+
+@code {
+#pragma warning disable AWC1132, AWC1133
+    private readonly Dictionary<string, MdRadio> _radios = [];
+    private MdRadioGroup? _group;
+#pragma warning restore AWC1132, AWC1133
+    private const string ChoiceName = "choice[\"]";
+    private static readonly string[] Keys = ["a", "hard", "soft", "b", "c"];
+    private string? _selection = "a";
+    private int _changes;
+    private bool _standalone;
+    private bool _reversed;
+    private bool _showFirst = true;
+    private IEnumerable<string> Order => (_reversed ? Keys.Reverse() : Keys).Where(key => _showFirst || key != "a");
+
+    private readonly DeliveryDraft _draft = new();
+    private string? _saved;
+    private int _saves;
+    private int _deliveryChanges;
+    private int _expressIncarnation;
+    private string ExpressLabel => _expressIncarnation == 0 ? "Express delivery" : "Replacement express delivery";
+
+    private void Save()
+    {
+        _saved = _draft.Choice;
+        _saves++;
+    }
+
+    private sealed class DeliveryDraft
+    {
+        public string? Choice { get; set; } = "standard";
+    }
+
+    private static string Submission(string key) => key switch { "a" => "", "b" or "c" => "same", _ => key };
+    private void Reverse() => _reversed = !_reversed;
+    private void ToggleFirst() => _showFirst = !_showFirst;
+
+#pragma warning disable AWC1132, AWC1133
+    private async Task ClearAsync()
+    {
+        if (_group is not null) await _group.ResetAsync(null);
+    }
+
+    private Task PickLastAsync() => _radios.TryGetValue("c", out var radio) ? radio.SelectAsync() : Task.CompletedTask;
+#pragma warning restore AWC1132, AWC1133
+}

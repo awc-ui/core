@@ -1,0 +1,32 @@
+{
+  "$comment": "BMAD 9.2. Shell parent, direct registration-only items, one keyed expansion binding.",
+  "mode": "shell",
+  "base": "MdInputBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostAttributes": ["role"],
+  "properties": {
+    "value": { "class": "bound", "docs": "Expanded registration keys. In exclusive mode the first matching item in declaration order is shown." },
+    "defaultExpanded": { "deferred": "Use the parent Value key array for initial expansion." },
+    "density": { "class": "consumer", "type": "int", "reason": "Core uses whole-number density levels." },
+    "elevation": { "class": "consumer", "type": "int", "reason": "Core uses whole-number elevation levels." },
+    "headingLevel": { "class": "consumer", "type": "int", "reason": "Core uses integral heading levels 1–6." },
+    "regionThreshold": { "class": "consumer", "type": "int", "reason": "Core uses a whole-number item count." },
+    "reorderable": { "deferred": "Use keyed Razor declarations to reorder. Core drag reordering requires a separate ownership contract." },
+    "floating": { "deferred": "Floating drag behavior requires separate qualification." },
+    "initialX": { "deferred": "Floating mode is outside this preview." },
+    "initialY": { "deferred": "Floating mode is outside this preview." },
+    "bringToFront": { "deferred": "Floating mode is outside this preview." },
+    "keepOneExpanded": { "deferred": "The controlled preview permits an empty expanded key array." }
+  },
+  "events": {
+    "mdToggle": { "class": "value", "cancel": "none", "parameter": false },
+    "mdReorder": { "deferred": "The Razor declaration owns item order." },
+    "mdDragStart": { "deferred": "Floating and drag interaction are outside this preview." },
+    "mdDragMove": { "deferred": "Floating and drag interaction are outside this preview." },
+    "mdDragEnd": { "deferred": "Floating and drag interaction are outside this preview." }
+  },
+  "slots": {
+    "": { "deferred": "Use direct MdAccordionItem registrations. Arbitrary Razor RenderFragment content requires a re-qualified ownership mode." }
+  }
+}

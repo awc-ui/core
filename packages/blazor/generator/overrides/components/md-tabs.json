@@ -1,0 +1,20 @@
+{
+  "$comment": "Story 10.1 Shell preview. The ordered Tabs parameter or direct MdTab declarations supply keyed tabs and plain-text panels. Arbitrary Razor panels and full subtree SSR remain deferred after Story 5.5.",
+  "docs": "Displays a Core tab strip with keyed plain-text panels managed by the Blazor Shell.",
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "hostAttributes": ["role", "aria-orientation"],
+  "hostDeclarations": ["--_tab-width", "inline-size"],
+  "properties": {
+    "activeTabIndex": { "class": "bound", "type": "int", "reason": "A zero-based Core index, or -1 if there is no enabled tab." },
+    "ariaLabelProp": { "class": "consumer", "name": "AriaLabel" },
+    "divider": { "class": "consumer" },
+    "tabWidth": { "class": "consumer" },
+    "variant": { "class": "consumer" },
+    "width": { "class": "consumer" }
+  },
+  "events": { "mdTabChange": { "class": "value", "cancel": "none", "parameter": false } },
+  "slots": { "": { "deferred": "Use keyed Tabs data or direct MdTab declarations. Arbitrary Razor tabpanel content awaits the Story 5.5 Razor ownership gate." } },
+  "methods": { "selectTab": { "deferred": "Set ActiveTabIndex or use ResetAsync for an authoritative selection without a user Edit." } }
+}

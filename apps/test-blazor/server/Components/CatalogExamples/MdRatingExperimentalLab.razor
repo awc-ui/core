@@ -1,0 +1,105 @@
+@using Microsoft.AspNetCore.Components.Forms
+@using System.Globalization
+
+<PageTitle>Rating lab</PageTitle>
+
+<main class="lab autocomplete-lab">
+    <header class="lab-header">
+        <h1>Rating</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="rating-example">
+        <h2 class="card-heading" id="rating-example">Rate two books</h2>
+        <EditForm Model="@_model" OnValidSubmit="@Save">
+            <div class="autocomplete-preview">
+                <p>Accepts half stars</p>
+                @{
+#pragma warning disable AWC1128
+                }
+                <MdRating TValue="double?" @ref="_rating" @bind-Value:get="_model.Score" @bind-Value:set="SetScoreAsync" Precision="0.5"
+                          RatingLabel="Science fiction rating" aria-label="@(_named ? "New accessible rating" : null)" ShowValueLabel SoftDisabled="@_softDisabled" />
+                <p>Requires a whole number</p>
+                <MdRating TValue="int?" @bind-Value="_model.WholeScore" Precision="0.5"
+                          RatingLabel="Poetry rating" ShowValueLabel />
+                @{
+#pragma warning restore AWC1128
+                }
+                <ValidationMessage For="@(() => _model.WholeScore)" />
+            </div>
+            <div class="toolbar">
+                <button type="submit">Save ratings</button>
+                <button type="button" @onclick="FocusAsync">Focus first rating</button>
+                <button type="button" @onclick="ResetAsync">Reset first rating</button>
+                <button type="button" aria-pressed="@Flag(_named)" @onclick="() => _named = !_named">Rename first rating</button>
+                <button type="button" aria-pressed="@Flag(_delay)" @onclick="() => _delay = !_delay">Hold next rating</button>
+                <button type="button" @onclick="Release">Release rating</button>
+                <button type="button" aria-pressed="@Flag(_softDisabled)" @onclick="() => _softDisabled = !_softDisabled">Soft disable first rating</button>
+            </div>
+        </EditForm>
+        <dl class="autocomplete-readouts">
+            <dt>First model value</dt>
+            <dd><output data-testid="rating-score">@Format(_model.Score)</output></dd>
+            <dt>Second model value</dt>
+            <dd><output data-testid="rating-whole">@(_model.WholeScore?.ToString(CultureInfo.InvariantCulture) ?? "none")</output></dd>
+            <dt>Pending model assignment</dt>
+            <dd><output data-testid="rating-pending">@Flag(_pending is not null)</output></dd>
+            <dt>Saved rating</dt>
+            <dd><output data-testid="rating-saved">@_saved</output></dd>
+        </dl>
+    </section>
+</main>
+
+@code {
+    private readonly Ratings _model = new();
+    private bool _softDisabled;
+    private bool _named;
+    private bool _delay;
+    private TaskCompletionSource? _pending;
+    private string? _saved;
+
+#pragma warning disable AWC1128
+    private MdRating<double?>? _rating;
+    private async Task FocusAsync()
+    {
+        try
+        {
+            await _rating!.FocusAsync();
+        }
+        catch (TimeoutException)
+        {
+            // The component's failure notice and Retry own startup recovery.
+        }
+        catch (ObjectDisposedException)
+        {
+            // Navigation can dispose the control before its focus reply arrives.
+        }
+    }
+    private Task ResetAsync() => _rating!.ResetAsync(null);
+#pragma warning restore AWC1128
+
+    private async Task SetScoreAsync(double? value)
+    {
+        if (_delay)
+        {
+            _delay = false;
+            _pending = new(TaskCreationOptions.RunContinuationsAsynchronously);
+            StateHasChanged();
+            await _pending.Task;
+            _pending = null;
+        }
+        _model.Score = value;
+    }
+
+    private void Release() => _pending?.TrySetResult();
+
+    private static string Format(double? value) => value?.ToString(CultureInfo.InvariantCulture) ?? "none";
+    private static string Flag(bool value) => value ? "true" : "false";
+    private void Save() => _saved = Format(_model.Score);
+
+    private sealed class Ratings
+    {
+        public double? Score { get; set; }
+        public int? WholeScore { get; set; }
+    }
+}

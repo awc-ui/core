@@ -1,5 +1,10 @@
+import { Build, h } from '@stencil/core';
+import { MdTextField } from '../md-text-field/md-text-field';
 import { newSpecPage } from '@stencil/core/testing';
 import { MdAutocomplete } from './md-autocomplete';
+
+// Ordinary spec pages model the browser; explicit SSR cases opt in below.
+beforeEach(() => { Build.isServer = false; });
 
 async function create(html: string) {
   return newSpecPage({ components: [MdAutocomplete], html });
@@ -417,6 +422,30 @@ describe('md-autocomplete', () => {
       expect(page.root?.shadowRoot?.querySelectorAll('md-menu-item').length).toBe(3);
     });
 
+    it('reopens with all options before the menu finishes closing', async () => {
+      const page = await create('<md-autocomplete></md-autocomplete>');
+      const root = page.root as unknown as {
+        options: unknown[];
+        closeMenu(): Promise<void>;
+        showMenu(): Promise<void>;
+      };
+      root.options = [
+        { value: 'fr', label: 'France' },
+        { value: 'de', label: 'Germany' },
+      ];
+      await page.waitForChanges();
+      const shadow = page.root?.shadowRoot;
+      shadow?.querySelector('md-text-field')?.dispatchEvent(
+        new CustomEvent('mdInput', { detail: 'Germ' }),
+      );
+      await page.waitForChanges();
+      expect(shadow?.querySelectorAll('md-menu-item')).toHaveLength(1);
+      await root.closeMenu();
+      await root.showMenu();
+      await page.waitForChanges();
+      expect(shadow?.querySelectorAll('md-menu-item')).toHaveLength(2);
+    });
+
     it('snaps the input back to the committed label and resets the typing gate', async () => {
       const page = await create('<md-autocomplete></md-autocomplete>');
       const root = page.root as unknown as { options: unknown[]; value: string; inputValue: string };
@@ -598,4 +627,56 @@ describe('md-autocomplete', () => {
     });
   });
 
+});
+
+
+describe('md-autocomplete nested SSR initialization', () => {
+  it('serializes initial child content before independent child upgrade', async () => {
+    const server = Build.isServer;
+    try {
+      Build.isServer = true;
+      const page = await newSpecPage({
+        components: [MdAutocomplete, MdTextField], hydrateServerSide: true,
+        template: () => h('md-autocomplete', { label: 'Destination', inputValue: 'Boston', value: 'bos', options: [{ value: 'bos', label: 'Boston' }] }),
+      });
+      const field = (page.root!.shadowRoot ?? page.root!).querySelector('md-text-field')!;
+      expect(field.getAttribute('label')).toBe('Destination');
+      expect(field.getAttribute('value')).toBe('Boston');
+    } finally { Build.isServer = server; }
+  });
+
+  it('does not reflect later client values onto the nested host', async () => {
+    const server = Build.isServer;
+    try {
+      Build.isServer = false;
+      const page = await newSpecPage({ components: [MdAutocomplete, MdTextField],
+        template: () => h('md-autocomplete', { label: 'Destination', inputValue: 'Boston', value: 'bos', options: [{ value: 'bos', label: 'Boston' }] }),
+      });
+      const field = (page.root!.shadowRoot ?? page.root!).querySelector('md-text-field')!;
+      expect(field.hasAttribute('value')).toBe(false);
+      (page.root as HTMLMdAutocompleteElement).inputValue = 'Cambridge';
+      await page.waitForChanges();
+      expect(field.hasAttribute('value')).toBe(false);
+    } finally { Build.isServer = server; }
+  });
+});
+
+
+describe('md-autocomplete restored query keyboard navigation', () => {
+  for (const key of ['ArrowDown', 'ArrowUp']) it(`uses an existing uncommitted input for ${key} without replaying input or selection`, async () => {
+    const page = await newSpecPage({ components: [MdAutocomplete],
+      template: () => h('md-autocomplete', { value: 'bos', options: [
+        { value: 'bos', label: 'Boston' }, { value: 'sea', label: 'Seattle' },
+      ] }), });
+    const root = page.root as HTMLMdAutocompleteElement;
+    const input = jest.fn(), change = jest.fn();
+    root.addEventListener('mdInput', input);root.addEventListener('mdChange', change);
+    root.inputValue = 'sea';await page.waitForChanges();
+    expect(root.open).toBe(false);
+    const field = root.shadowRoot!.querySelector('md-text-field')!;
+    field.dispatchEvent(new KeyboardEvent('keydown', { key }));await page.waitForChanges();
+    const instance = page.rootInstance as unknown as { filteredOptions: Array<{ value: string }> };
+    expect(instance.filteredOptions.map(option => option.value)).toEqual(['sea']);
+    expect(root.value).toBe('bos');expect(input).not.toHaveBeenCalled();expect(change).not.toHaveBeenCalled();
+  });
 });

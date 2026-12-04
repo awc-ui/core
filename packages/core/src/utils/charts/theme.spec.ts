@@ -1,4 +1,5 @@
-import { harmonicPalette, resolveSeriesColor } from './theme';
+import { Build } from '@stencil/core';
+import { harmonicPalette, resolveSeriesColor, readMdChartTheme } from './theme';
 
 
 describe('harmonicPalette', () => {
@@ -37,6 +38,9 @@ describe('harmonicPalette', () => {
 
 
 describe('resolveSeriesColor', () => {
+  let flags: { isServer: boolean; isBrowser: boolean };
+  beforeEach(() => { flags = { isServer: Build.isServer, isBrowser: Build.isBrowser }; Build.isServer = false; });
+  afterEach(() => { Object.assign(Build, flags); });
   /*
    * The failure this suite pins down: canvas rejects `fillStyle =
    * 'var(--token)'` SILENTLY, and `CSS.supports('color', 'var(--x)')` is true
@@ -100,6 +104,31 @@ describe('resolveSeriesColor', () => {
   it('resolves a role name through the token map, not the raw-colour path', () => {
     const computed = { getPropertyValue: () => '#ABCDEF' } as unknown as CSSStyleDeclaration;
     expect(resolveSeriesColor(host, 'primary', '#999', computed)).toBe('#ABCDEF');
+  });
+
+  it('removes its temporary font probe even when computed style throws', () => {
+    const previous = globalThis.getComputedStyle, count = host.childNodes.length;
+    globalThis.getComputedStyle = el => {
+      if ((el as HTMLElement).style?.fontSize?.startsWith('max(')) throw new Error('font measurement failed');
+      return previous(el);
+    };
+    try {
+      expect(() => readMdChartTheme(host)).toThrow('font measurement failed');
+      expect(host.childNodes.length).toBe(count);
+    } finally { globalThis.getComputedStyle = previous; }
+  });
+
+  it('silently rejects submitted server colors and unsafe caller fallbacks', () => {
+    const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    Build.isServer = true;
+    try {
+      const color = 'red;position:fixed;inset:0;z-index:123456';
+      expect(resolveSeriesColor(host, color, '#999')).toBe('#999');
+      expect(resolveSeriesColor(host, color, color)).toBe('transparent');
+      expect(resolveSeriesColor(host, undefined, color)).toBe('transparent');
+      expect(resolveSeriesColor(host, 'constructor', '#999')).toBe('#999');
+      expect(warn).not.toHaveBeenCalled();
+    } finally { warn.mockRestore(); }
   });
 
   it('still falls back, with a warning, on a value that is neither', () => {

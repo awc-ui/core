@@ -42,6 +42,14 @@
   --md-text-field-cursor: pointer;
 }
 
+:host(:not([data-awc-browser-pending])) slot[name='awc-browser-placeholder'] {
+  display: none;
+}
+
+:host([data-awc-browser-pending]) :is(.md-select__field, [part='menu']) {
+  display: none;
+}
+
 /* Override the browser's default text cursor on the readonly input —
    the whole field behaves as a button, not an editable field. */
 .md-select__field::part(input) {

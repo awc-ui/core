@@ -1,0 +1,58 @@
+{
+  "$comment": "Names the generator never emits (part of the generator, not an input). inheritedMembers lists every member a generated partial would hide for each base: object, ComponentBase, InputBase<TValue>, and the hand-written Md bases; its AwcPrerenderRequest key lists every member a generated prerender request record would hide. handWrittenTypes lists the hand-written public types in Awc.Blazor.Components. Awc.Blazor.Tests' ReservedNamesTests checks both by reflection, so a new base member or hand-written type fails until it is added here.",
+  "handWrittenTypes": ["MdOrganizationChartNode", "MdComponentBase", "MdInputBase", "AwcBlazorOptions", "AwcUiStrings", "AwcSubmitState", "MdHead", "MdTextFieldUpdateOn", "AwcMethodNotReadyException", "MdSelectOptionData", "MdButtonGroupItem", "MdMeterFormatOptions", "MdMeterGrouping", "MdRadioGroup", "MdTransferListItem", "MdAccordionToggleEventArgs", "MdListItemData", "MdTabData", "MdStepperChangeEventArgs", "MdBreadcrumbItemData", "MdTableData", "MdTableBodyWindow", "MdTableRowData", "MdTableCellData", "MdTableSettings", "MdSnackbarCloseReason", "MdTableSortDirection", "MdTableSortState", "MdTableSelectionMode", "MdTableSelection", "MdTableExpansion", "MdTablePageState", "MdTableSortLabelData", "MdTableExpandToggleData", "MdDialogCloseReason", "MdSheetCloseReason", "MdChartSeries", "MdChartPoint", "MdLineChartSeries", "MdPieDatum"],
+  "partialMembers": {
+    "MdOrganizationChart": {"Nodes": "the bounded hierarchical data snapshot"},
+    "MdTablePagination": {"Value": "the paired page state", "ValueChanged": "the paired page proposal"},
+    "MdTableSortLabel": {"Label": "the typed sort label"},
+    "MdTable": {"ChildContent": "direct table section registrations", "Data": "the ordered table structure", "Sort": "the committed sort", "SortChanged": "the sort proposal", "Selection": "the local selection mode", "OnExpandRequest": "the keyed disclosure proposal", "OnSelectionChange": "the selection command"},
+    "MdTableContainer": {"ChildContent": "direct table section registrations", "Data": "the ordered table structure", "Table": "the inner table settings", "Toolbar": "the typed toolbar slot", "Pagination": "the typed pagination slot", "Sort": "the committed sort", "SortChanged": "the sort proposal", "Selection": "the local selection mode", "OnExpandRequest": "the keyed disclosure proposal", "OnSelectionChange": "the selection command"},
+    "MdTableHead": {"ChildContent": "direct header rows"},
+    "MdTableBody": {"ChildContent": "direct body rows"},
+    "MdTableFoot": {"ChildContent": "direct footer rows"},
+    "MdTableRow": {"ChildContent": "direct cell registrations", "Key": "the stable row key", "Details": "the plain text disclosure", "Expanded": "the committed disclosure state"},
+    "MdTableCell": {"Key": "the stable cell key", "RowHeader": "a scoped row heading", "ChildContent": "a typed cell control", "SelectionLabel": "the name of the selection checkbox"},
+    "MdBreadcrumbs": {"ChildContent": "direct crumb registrations", "Items": "the keyed ordered trail", "OnItemSelect": "the delegated keyed link command"},
+    "MdBreadcrumbItem": {"DisableEnhancedNavigation": "the browser navigation opt-out"},
+    "MdTabPanel": {"Key": "the owning tab key", "Text": "the panel text"},
+    "MdTabPanels": {"ChildContent": "direct panel registrations"},
+    "MdTabs": {"Panels": "the optional typed native panel region", "ActiveTabIndex": "the bound tab index", "ActiveTabIndexChanged": "the bound tab index callback", "OnStructureChanged": "structural selection notification", "Tabs": "the ordered data source", "ChildContent": "direct registration-only tabs", "ResetAsync": "authoritative selection reset"},
+    "MdTab": {"PanelText": "the text-only panel"},
+    "MdList": { "ChildContent": "direct row registrations", "OnItemClick": "the keyed row command", "FocusItemAsync": "the keyed focus method", "SelectItemAsync": "the keyed selection method" },
+    "MdSelect": { "Options": "the ordered option collection" },
+    "MdAutocomplete": { "Options": "the ordered option collection", "ResetAsync": "the managed authoritative reset" },
+    "MdSearch": { "ResetAsync": "the managed authoritative reset" },
+    "MdOtpField": { "ResetAsync": "the managed authoritative reset" },
+    "MdRating": { "ResetAsync": "the managed authoritative reset" },
+    "MdNumberField": { "ResetAsync": "the managed authoritative reset" },
+    "MdColorPicker": { "Presets": "the typed preset projection", "ResetAsync": "the managed authoritative reset" },
+    "MdSlider": { "ResetAsync": "the managed authoritative reset" }
+  },
+  "inheritedMembers": {
+    "MdComponentBase": [
+      "Equals", "Finalize", "GetHashCode", "GetType", "MemberwiseClone", "ReferenceEquals", "ToString",
+      "Assets", "AssignedRenderMode", "InteractiveOnlyTag", "BuildRenderTree", "DispatchExceptionAsync", "InvokeAsync", "OnAfterRender",
+      "OnAfterRenderAsync", "OnInitialized", "OnInitializedAsync", "OnParametersSet", "OnParametersSetAsync", "RendererInfo",
+      "SetParametersAsync", "ShouldRender", "StateHasChanged",
+      "Diagnostics", "ImmutableParameters", "ImmutableParameterValue",
+      "Prerenderer", "CreatePrerenderRequest", "CreateCatalogPrerenderRequest", "CatalogChanged", "IdentityAllocator", "ControlIdentity", "Dispose", "RenderShell", "ReplaceRejectedIdentity", "PreparePrerenderAsync"
+    ],
+    "MdInputBase": [
+      "Equals", "Finalize", "GetHashCode", "GetType", "MemberwiseClone", "ReferenceEquals", "ToString",
+      "Assets", "AssignedRenderMode", "BuildRenderTree", "DispatchExceptionAsync", "InvokeAsync", "OnAfterRender",
+      "OnAfterRenderAsync", "OnInitialized", "OnInitializedAsync", "OnParametersSet", "OnParametersSetAsync", "RendererInfo",
+      "SetParametersAsync", "ShouldRender", "StateHasChanged",
+      "AdditionalAttributes", "CssClass", "CurrentValue", "CurrentValueAsString", "DisplayName", "Dispose", "EditContext",
+      "FieldIdentifier", "FormatValueAsString", "IdAttributeValue", "NameAttributeValue", "TryParseValueFromString", "Value", "ValueChanged",
+      "ValueExpression", "DefaultValueExpression", "InteractiveOnlyTag", "InteractiveAttachId", "SupportsDraftRecovery", "DraftClaim", "DraftIdentity", "ComponentRegistrations",
+      "UpdateOn", "EmptyCommitsNull", "Sensitive", "DraftRecoveryScope", "ValueContract",
+      "Diagnostics", "ImmutableParameters", "ImmutableParameterValue",
+      "Prerenderer", "CreatePrerenderRequest", "CreateCatalogPrerenderRequest", "CatalogChanged", "IdentityAllocator", "ControlIdentity", "PreparePrerenderAsync"
+    ],
+    "AwcPrerenderRequest": [
+      "Equals", "Finalize", "GetHashCode", "GetType", "MemberwiseClone", "ReferenceEquals", "ToString",
+      "EqualityContract", "PrintMembers",
+      "Tag", "Children"
+    ]
+  }
+}

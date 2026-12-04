@@ -1,0 +1,33 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "hostAttributes": ["aria-label", "aria-labelledby", "aria-disabled", "role", "tabindex"],
+  "hostDeclarations": ["--_fab-label-w"],
+  "properties": {
+    "density": { "class": "consumer" },
+    "disabled": { "class": "consumer" },
+    "extended": { "class": "consumer" },
+    "icon": { "class": "consumer" },
+    "label": { "class": "consumer" },
+    "lowered": { "class": "consumer" },
+    "ripple": { "class": "consumer" },
+    "size": { "class": "consumer" },
+    "softDisabled": { "class": "consumer" },
+    "variant": { "class": "consumer" }
+  },
+  "events": {
+    "mdClick": {
+      "class": "command",
+      "cancel": "snapshot",
+      "detail": "{}",
+      "reason": "The browser handles the native MouseEvent and projects an empty command detail."
+    }
+  },
+  "slots": {
+    "icon": { "deferred": "Use Icon for a Core Material Symbol. Custom icon markup needs a structured slot contract." }
+  },
+  "methods": {
+    "setMenuIcon": { "deferred": "The Core md-fab-menu owns its temporary morph icon; the consumer controls the authored Icon." }
+  }
+}

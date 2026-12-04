@@ -1,0 +1,38 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "hostAttributes": [
+    "role",
+    "aria-label"
+  ],
+  "properties": {
+    "density": {
+      "class": "consumer"
+    },
+    "icon": {
+      "class": "consumer"
+    },
+    "max": {
+      "class": "consumer",
+      "docs": "Finite numeric threshold. When a numeric value exceeds it, the badge shows `{max}+` (for example, `999+`). Non-numeric values ignore this threshold. Use `double.MaxValue` for effectively no count cap."
+    },
+    "shape": {
+      "class": "consumer",
+      "docs": "Anchor shape. Rect pins to the physical top-right corner in both writing directions. Circle pins to the upper-right rim."
+    },
+    "value": {
+      "class": "consumer"
+    },
+    "variant": {
+      "class": "consumer"
+    }
+  },
+  "events": {},
+  "slots": {
+    "icon": {
+      "deferred": "Use Icon for a Core Material Symbol. Custom markup requires a structured slot contract."
+    }
+  },
+  "methods": {}
+}

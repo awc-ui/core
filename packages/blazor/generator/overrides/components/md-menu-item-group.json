@@ -1,0 +1,25 @@
+{
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "parent": "md-menu",
+  "discovery": "direct",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "label": {
+      "class": "consumer"
+    },
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core uses integer density levels -4 through 0."
+    }
+  },
+  "events": {},
+  "slots": {
+    "": {
+      "deferred": "Use typed declarations or the corresponding string/icon parameter in the Interactive Server preview."
+    }
+  },
+  "methods": {}
+}

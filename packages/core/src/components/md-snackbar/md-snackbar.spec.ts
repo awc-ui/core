@@ -194,17 +194,32 @@ describe('md-snackbar', () => {
   describe('accessibility', () => {
     it('has role="status"', async () => {
       const page = await create('<md-snackbar message="Hello"></md-snackbar>');
-      expect(page.root?.getAttribute('role')).toBe('status');
+      expect(page.root?.shadowRoot?.querySelector('.md-snackbar__announcement')?.getAttribute('role')).toBe('status');
     });
 
     it('has aria-live="polite"', async () => {
       const page = await create('<md-snackbar message="Hello"></md-snackbar>');
-      expect(page.root?.getAttribute('aria-live')).toBe('polite');
+      expect(page.root?.shadowRoot?.querySelector('.md-snackbar__announcement')?.getAttribute('aria-live')).toBe('polite');
     });
 
     it('has aria-atomic="true"', async () => {
       const page = await create('<md-snackbar message="Hello"></md-snackbar>');
-      expect(page.root?.getAttribute('aria-atomic')).toBe('true');
+      expect(page.root?.shadowRoot?.querySelector('.md-snackbar__announcement')?.getAttribute('aria-atomic')).toBe('true');
+    });
+
+    it('updates the persistent live region only for the open cycle', async () => {
+      const page = await create('<md-snackbar message="Saved"></md-snackbar>');
+      const region = page.root?.shadowRoot?.querySelector('[role="status"]');
+      expect(region?.textContent).toBe('');
+      await page.rootInstance.show();
+      await page.waitForChanges();
+      expect(region?.textContent).toBe('Saved');
+      const exit = page.rootInstance.whenClosed();
+      await page.rootInstance.hide();
+      await page.waitForChanges();
+      await exit;
+      expect(region?.textContent).toBe('');
+      expect(page.root?.shadowRoot?.querySelector('[role="status"]')).toBe(region);
     });
 
     it('close button has aria-label="Dismiss"', async () => {
@@ -653,5 +668,190 @@ describe('md-snackbar retained communication controls', () => {
     jest.advanceTimersByTime(500); expect(root.open).toBe(true);
     surface.dispatchEvent(new Event('mouseleave'));
     jest.advanceTimersByTime(100); await page.waitForChanges(); expect(root.open).toBe(false);
+  });
+});
+
+
+describe('md-snackbar merged lifecycle', () => {
+  afterEach(() => { jest.useRealTimers(); });
+
+  it('updates the live announcement when the fallback message changes', async () => {
+    const page = await newSpecPage({ components: [MdSnackbar], html: '<md-snackbar open auto-hide="false" message="Before"></md-snackbar>' });
+    const root = page.root! as HTMLMdSnackbarElement;
+    const announcement = root.shadowRoot!.querySelector('[role="status"]')!;
+    expect(announcement.textContent).toBe('Before');
+    root.message = 'After';
+    await page.waitForChanges();
+    expect(announcement.textContent).toBe('After');
+    await root.hide();
+    await page.waitForChanges();
+    expect(announcement.textContent).toBe('');
+    root.remove();
+  });
+
+  it('keeps a pending close authoritative over timer configuration and hover changes', async () => {
+    const page = await newSpecPage({ components: [MdSnackbar], html: '<md-snackbar open auto-hide="false" closeable></md-snackbar>' });
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
+    const root = page.root! as HTMLMdSnackbarElement;
+    const closed = jest.fn();
+    root.addEventListener('mdClose', closed);
+    const completion = root.whenClosed();
+    (root.shadowRoot!.querySelector('md-icon-button') as HTMLElement).click();
+    root.autoHideDuration = 10;
+    root.autoHide = true;
+    const surface = root.shadowRoot!.querySelector('[part="surface"]')!;
+    surface.dispatchEvent(new Event('mouseenter'));
+    surface.dispatchEvent(new Event('mouseleave'));
+    await page.waitForChanges();
+    jest.advanceTimersByTime(149);
+    expect(root.open).toBe(true);
+    expect(closed).not.toHaveBeenCalled();
+    jest.advanceTimersByTime(1);
+    await page.waitForChanges();
+    await completion;
+    expect(root.open).toBe(false);
+    expect(closed).toHaveBeenCalledTimes(1);
+    expect(closed.mock.calls[0][0].detail).toEqual({ reason: 'close' });
+    root.remove();
+  });
+});
+
+describe('md-snackbar countdown intent across reconnect', () => {
+  afterEach(() => { jest.useRealTimers(); });
+
+  async function create(autoHide = false) {
+    const page = await newSpecPage({ components: [MdSnackbar], html: `<md-snackbar open auto-hide="${autoHide}" action="Undo"></md-snackbar>` });
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
+    const root = page.root! as HTMLMdSnackbarElement;
+    root.autoHideDuration = 100;
+    await page.waitForChanges();
+    const destination = page.doc.createElement('div');
+    page.doc.body.appendChild(destination);
+    const closed = jest.fn();
+    root.addEventListener('mdClose', closed);
+    const action = () => (root.shadowRoot!.querySelector('.md-snackbar__action-btn') as HTMLElement).click();
+    return { page, root, destination, closed, action };
+  }
+
+  it('resumes an action-requested timer after a same-task move and preserves whenClosed cycles', async () => {
+    const { page, root, destination, closed, action } = await create();
+    const acted = jest.fn();
+    root.addEventListener('mdAction', acted);
+    let disconnected = false;
+    const disconnectedCycle = root.whenClosed().then(() => { disconnected = true; });
+    // Let Stencil's async method proxy subscribe to the original open cycle.
+    await page.waitForChanges();
+    action();
+    root.remove();
+    destination.appendChild(root);
+    await page.waitForChanges();
+    expect(disconnected).toBe(true);
+    await disconnectedCycle;
+    let completed = false;
+    const reconnectedCycle = root.whenClosed().then(() => { completed = true; });
+    await page.waitForChanges();
+    jest.advanceTimersByTime(99);
+    expect(root.open).toBe(true);
+    expect(completed).toBe(false);
+    jest.advanceTimersByTime(1);
+    await page.waitForChanges();
+    expect(root.open).toBe(false);
+    await reconnectedCycle;
+    expect(acted).toHaveBeenCalledTimes(1);
+    expect(closed).toHaveBeenCalledTimes(1);
+    expect(closed.mock.calls[0][0].detail).toEqual({ reason: 'auto' });
+    jest.advanceTimersByTime(500);
+    expect(closed).toHaveBeenCalledTimes(1);
+    root.remove();
+  });
+
+  it.each([false, true])('preserves autoHide=%s without an action during a retained move', async autoHide => {
+    const { page, root, destination, closed } = await create(autoHide);
+    root.remove();
+    destination.appendChild(root);
+    await page.waitForChanges();
+    jest.advanceTimersByTime(100);
+    await page.waitForChanges();
+    expect(root.open).toBe(!autoHide);
+    expect(closed).toHaveBeenCalledTimes(autoHide ? 1 : 0);
+    root.remove();
+  });
+
+  it('uses the duration edited while detached without consuming the pending timer', async () => {
+    const { page, root, destination, closed, action } = await create();
+    action();
+    root.remove();
+    root.autoHideDuration = 200;
+    await page.waitForChanges();
+    jest.advanceTimersByTime(1000);
+    expect(root.open).toBe(true);
+    expect(closed).not.toHaveBeenCalled();
+    destination.appendChild(root);
+    await page.waitForChanges();
+    jest.advanceTimersByTime(199);
+    expect(root.open).toBe(true);
+    jest.advanceTimersByTime(1);
+    await page.waitForChanges();
+    expect(root.open).toBe(false);
+    expect(closed).toHaveBeenCalledTimes(1);
+    root.remove();
+  });
+
+  it.each([false, true])('honors autoHide changed to %s while detached', async autoHide => {
+    const { page, root, destination, closed } = await create(!autoHide);
+    root.remove();
+    root.autoHide = autoHide;
+    await page.waitForChanges();
+    jest.advanceTimersByTime(1000);
+    expect(root.open).toBe(true);
+    expect(closed).not.toHaveBeenCalled();
+    destination.appendChild(root);
+    await page.waitForChanges();
+    jest.advanceTimersByTime(100);
+    await page.waitForChanges();
+    expect(root.open).toBe(!autoHide);
+    expect(closed).toHaveBeenCalledTimes(autoHide ? 1 : 0);
+    root.remove();
+  });
+
+  it('keeps focus and hover pauses independent after reconnect', async () => {
+    const { page, root, destination, closed, action } = await create();
+    const surface = root.shadowRoot!.querySelector('[part="surface"]')!;
+    surface.dispatchEvent(new Event('mouseenter'));
+    surface.dispatchEvent(new Event('focusin'));
+    action();
+    root.remove();
+    destination.appendChild(root);
+    await page.waitForChanges();
+    surface.dispatchEvent(new Event('mouseenter'));
+    surface.dispatchEvent(new Event('focusin'));
+    surface.dispatchEvent(new Event('mouseleave'));
+    jest.advanceTimersByTime(500);
+    expect(root.open).toBe(true);
+    surface.dispatchEvent(new FocusEvent('focusout', { relatedTarget: null }));
+    jest.advanceTimersByTime(99);
+    expect(root.open).toBe(true);
+    jest.advanceTimersByTime(1);
+    await page.waitForChanges();
+    expect(root.open).toBe(false);
+    expect(closed).toHaveBeenCalledTimes(1);
+    root.remove();
+  });
+
+  it('does not carry an action countdown into a closed and reopened cycle', async () => {
+    const { page, root, destination, closed, action } = await create();
+    action();
+    root.remove();
+    await root.hide();
+    await page.waitForChanges();
+    destination.appendChild(root);
+    await page.waitForChanges();
+    await root.show();
+    await page.waitForChanges();
+    jest.advanceTimersByTime(500);
+    expect(root.open).toBe(true);
+    expect(closed).toHaveBeenCalledTimes(1);
+    expect(closed.mock.calls[0][0].detail).toEqual({ reason: 'close' });
+    root.remove();
   });
 });

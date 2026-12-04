@@ -1,5 +1,5 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
-import { Component, Host, h, Prop, State, Element } from '@stencil/core';
+import { Build, Component, Host, h, Prop, State, Element } from '@stencil/core';
 
 /**
  * @part line - Each text placeholder row.
@@ -13,6 +13,7 @@ import { Component, Host, h, Prop, State, Element } from '@stencil/core';
 })
 export class MdSkeleton {
   @Element() el!: HTMLElement;
+  private prerendered = false;
 
   /**
    * Shape of the skeleton placeholder.
@@ -95,33 +96,24 @@ export class MdSkeleton {
   @State() private prefersReducedMotion: boolean = false;
 
   private motionQuery?: MediaQueryList;
-  private motionListener?: () => void;
+  private readonly motionListener = (event: MediaQueryListEvent) => {
+    this.prefersReducedMotion = event.matches;
+  };
 
   componentWillLoad() {
+    // Keep an already-visible server snapshot through initial style adoption.
+    this.prerendered = Build.isServer || this.el.classList.contains('md-skeleton--prerendered');
     beginInitialInteractionMotion(this);
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-      this.prefersReducedMotion = this.motionQuery.matches;
-    }
   }
 
   componentDidLoad() {
-    try {
-      if (!this.motionQuery) return;
-      this.motionListener = () => {
-        this.prefersReducedMotion = this.motionQuery!.matches;
-      };
-      this.motionQuery.addEventListener('change', this.motionListener);
-} finally {
-      completeInitialInteractionMotion(this);
-    }
+    completeInitialInteractionMotion(this);
   }
 
   disconnectedCallback() {
     disconnectInteractionMotion(this);
-    if (this.motionQuery && this.motionListener) {
-      this.motionQuery.removeEventListener('change', this.motionListener);
-    }
+    this.motionQuery?.removeEventListener('change', this.motionListener);
+    this.motionQuery = undefined;
   }
 
   private renderTextLines() {
@@ -153,6 +145,7 @@ export class MdSkeleton {
       <Host
         class={{
           'md-skeleton': true,
+          'md-skeleton--prerendered': this.prerendered,
           [`md-skeleton--${this.variant}`]: true,
           [`md-skeleton--anim-${effectiveAnimation}`]: true,
         }}
@@ -184,7 +177,8 @@ export class MdSkeleton {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
-    if (this.motionQuery && this.motionListener) {
+    if (typeof window !== 'undefined' && window.matchMedia && !this.motionQuery) {
+      this.motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
       this.prefersReducedMotion = this.motionQuery.matches;
       this.motionQuery.addEventListener('change', this.motionListener);
     }

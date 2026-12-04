@@ -1,0 +1,89 @@
+<PageTitle>Experimental stepper</PageTitle>
+
+<main class="lab">
+    <h1>Experimental stepper</h1>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+    @{
+#pragma warning disable AWC1157, AWC1158
+    }
+    <MdStepper Label="Checkout progress" @bind-Value="_active" NextDisabled="_blockNext"
+               Orientation="@(_vertical ? MdStepperOrientation.Vertical : MdStepperOrientation.Horizontal)"
+               StepOrder="_order" OnStepChange="Navigated" OnMdComplete="Complete">
+        @foreach (var step in _steps)
+        {
+            <MdStep @key="step.Key" Key="@step.Key" Label="@step.Label"
+                    ContentText="@(step.Key == Shipping.Key ? _shippingText : step.Content)"
+                    Disabled="@step.Disabled" Optional="@step.Optional" />
+        }
+    </MdStepper>
+    @{
+#pragma warning restore AWC1157, AWC1158
+    }
+    <div class="toolbar">
+        <button type="button" @onclick="Unlock">Enable Continue</button>
+        <button type="button" @onclick="EditShippingText">Update shipping text</button>
+        <button type="button" @onclick="Reverse">Reverse steps</button>
+        <button type="button" @onclick="ToggleShipping">@(_steps.Contains(Shipping) ? "Remove shipping" : "Add shipping")</button>
+        <button type="button" @onclick="ActivateReview">Activate review</button>
+        <button type="button" @onclick="ActivateAccount">Activate account</button>
+        <button type="button" @onclick="() => _vertical = !_vertical">Toggle orientation</button>
+    </div>
+    <dl>
+        <dt>Requested key</dt><dd><output data-testid="active-step">@_active</output></dd>
+        <dt>Last navigation</dt><dd><output data-testid="step-change">@_lastNavigation</output></dd>
+        <dt>Navigation count</dt><dd><output data-testid="step-changes">@_changes</output></dd>
+        <dt>Completions</dt><dd><output data-testid="step-completions">@_completions</output></dd>
+    </dl>
+</main>
+
+@code {
+    private bool _vertical;
+    private void ActivateAccount() => _active = "account";
+
+    private static readonly Stage Shipping = new("shipping", "Shipping", "Initial shipping instructions.");
+    private readonly List<Stage> _steps = [
+        new("account", "Account", "Enter your account information."),
+        Shipping,
+        new("skip", "Unavailable", null, Disabled: true, Optional: true),
+        new("review", "Review", "Review the order."),
+    ];
+    private string? _active = "account";
+    private string? _lastNavigation;
+    private List<string>? _order;
+    private string? _shippingText = Shipping.Content;
+    private bool _blockNext = true;
+    private int _changes;
+    private int _completions;
+
+    private void Unlock() => _blockNext = false;
+    private void EditShippingText() => _shippingText = "Keep <strong>this</strong> as text.";
+    private void ActivateReview() => _active = "review";
+    private void Reverse()
+    {
+        _order ??= _steps.Select(step => step.Key).ToList();
+        _order.Reverse();
+    }
+
+    private void ToggleShipping()
+    {
+        if (_steps.Remove(Shipping))
+        {
+            _order?.Remove(Shipping.Key);
+        }
+        else
+        {
+            _steps.Add(Shipping);
+            _order?.Add(Shipping.Key);
+        }
+    }
+
+    private void Navigated(MdStepperChangeEventArgs args)
+    {
+        _changes++;
+        _lastNavigation = $"{args.PreviousKey}:{args.Key}";
+    }
+
+    private void Complete() => _completions++;
+
+    private sealed record Stage(string Key, string Label, string? Content, bool Disabled = false, bool Optional = false);
+}

@@ -113,9 +113,11 @@ export class InlineValidationPresenter {
 export function setFormValue(
   internals: ElementInternals,
   value: string | FormData | null,
+  state?: string,
 ): void {
   if (internals && 'setFormValue' in internals) {
-    internals.setFormValue(value);
+    if (state === undefined) internals.setFormValue(value);
+    else internals.setFormValue(value, state);
   }
 }
 

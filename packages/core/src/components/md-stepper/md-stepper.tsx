@@ -13,6 +13,10 @@ import {
   Method,
   forceUpdate,
 } from '@stencil/core';
+import type { MdStep } from '../md-step/md-step';
+
+type StepElement = HTMLMdStepElement & Pick<MdStep, 'value'>;
+
 
 /**
  * `md-stepper` — Material Design 3 stepper. Orchestrates a set of slotted
@@ -78,6 +82,12 @@ export class MdStepper {
 
   /** Index of the active step. Two-way bindable. Out-of-range values clamp. */
   @Prop({ mutable: true, reflect: true }) active: number = 0;
+
+  /**
+   * Requested active step key. Null keeps the native index-based API, while
+   * an empty or unavailable key displays the first enabled step.
+   */
+  @Prop({ mutable: true }) activeKey: string | null = null;
 
   /**
    * When advancing (via `next()` or a step's built-in Continue button), mark the
@@ -186,12 +196,15 @@ export class MdStepper {
   /** Visually-hidden assertive announcement when a step enters error (a11y). */
   @State() private errorMessage = '';
 
-  private steps: HTMLMdStepElement[] = [];
+  private steps: StepElement[] = [];
 
   /** Last known-valid active index — the true `previous` for mdStepChange even
    *  when the watch re-enters through clamping (where Stencil's `oldVal` is the
    *  bogus out-of-range value). */
   private lastActive = 0;
+  private lastEffectiveStep?: StepElement;
+  private projectingKey = false;
+  private publishingKey = false;
 
   componentWillLoad() {
     beginInitialInteractionMotion(this);
@@ -199,9 +212,13 @@ export class MdStepper {
     // "every bubble is 1" flash), stepCount is set outside didLoad (no Stencil
     // re-render warning), and an out-of-range initial `active` clamps.
     this.collectSteps();
-    this.active = this.clampToValidStep(this.active);
-    this.lastActive = this.active;
-    this.syncSteps();
+    if (this.activeKey !== null) {
+      this.reconcileActiveKey();
+    } else {
+      this.active = this.clampToValidStep(this.active);
+      this.lastActive = this.active;
+      this.syncSteps();
+    }
   }
 
   componentDidLoad() {
@@ -219,8 +236,31 @@ export class MdStepper {
     this.stepObserver = undefined;
   }
 
+  @Watch('activeKey')
+  onActiveKeyChange() {
+    if (!this.publishingKey && this.activeKey !== null) this.reconcileActiveKey();
+  }
+
+  private reconcileActiveKey() {
+    this.collectSteps();
+    const requested = this.steps.findIndex(step => step.value && step.value === this.activeKey && !step.disabled);
+    const enabled = this.steps.findIndex(step => !step.disabled);
+    this.projectingKey = true;
+    try {
+      this.active = requested >= 0 ? requested : Math.max(enabled, 0);
+      this.lastActive = this.active;
+      this.syncSteps();
+      const previous = this.lastEffectiveStep;
+      this.lastEffectiveStep = this.steps[this.active];
+      if (previous && previous !== this.lastEffectiveStep) this.announceStep(this.active);
+    } finally {
+      this.projectingKey = false;
+    }
+  }
+
   @Watch('active')
   onActiveChange(newVal: number) {
+    if (this.projectingKey) return;
     this.collectSteps();
     const clamped = this.clampToValidStep(newVal);
     if (clamped !== newVal) {
@@ -260,6 +300,15 @@ export class MdStepper {
       });
     }
     this.syncSteps();
+    if (this.activeKey !== null) {
+      this.lastEffectiveStep = this.steps[clamped];
+      this.publishingKey = true;
+      try {
+        this.activeKey = this.steps[clamped]?.value ?? '';
+      } finally {
+        this.publishingKey = false;
+      }
+    }
     this.mdStepChange.emit({ index: clamped, previous });
     this.announceStep(clamped);
   }
@@ -410,15 +459,21 @@ export class MdStepper {
   private observeStepState() {
     if (typeof MutationObserver === 'undefined') return;
     this.stepObserver = new MutationObserver((records) => {
-      let entered: HTMLMdStepElement | null = null;
-      for (const r of records) {
-        if (r.attributeName === 'error') {
-          const el = r.target as HTMLMdStepElement;
-          if (el.error && el.tagName.toLowerCase() === 'md-step') entered = el;
+      const changes = records.filter(record =>
+        record.target.parentNode === this.el && (record.target as Element).localName === 'md-step');
+      if (!changes.length) return;
+      let entered: StepElement | null = null;
+      for (const change of changes) {
+        if (change.attributeName === 'error' && (change.target as StepElement).error) {
+          entered = change.target as StepElement;
         }
       }
-      // Re-gate the affordance against the new state (idempotent — settles).
-      this.syncSteps();
+      // Re-gate reachability and detect when a retained step gains or loses its panel.
+      if (this.activeKey !== null && changes.some(change => change.attributeName === 'disabled')) {
+        this.reconcileActiveKey();
+      } else {
+        this.syncSteps();
+      }
       if (entered) this.announceError(entered);
     });
     this.attachObserver();
@@ -430,6 +485,7 @@ export class MdStepper {
     // stepper's own completion writes run inside `mutatingSelf` (observer off).
     this.stepObserver?.observe(this.el, {
       subtree: true,
+      childList: true,
       attributes: true,
       attributeFilter: ['completed', 'error', 'optional', 'disabled'],
     });
@@ -459,7 +515,7 @@ export class MdStepper {
     this.liveMessage = msg;
   }
 
-  private announceError(step: HTMLMdStepElement) {
+  private announceError(step: StepElement) {
     const index = this.steps.indexOf(step);
     let msg = `${this.stepWord} ${index + 1} ${this.ofWord} ${this.stepCount}`;
     if (step.label) msg += `: ${step.label}`;
@@ -487,7 +543,7 @@ export class MdStepper {
   private collectSteps() {
     this.steps = (Array.from(this.el.children) as HTMLElement[]).filter(
       (c) => c.tagName.toLowerCase() === 'md-step',
-    ) as HTMLMdStepElement[];
+    ) as StepElement[];
   }
 
   private focusActiveStep() {
@@ -568,6 +624,10 @@ export class MdStepper {
   }
 
   private handleSlotChange = () => {
+    if (this.activeKey !== null) {
+      this.reconcileActiveKey();
+      return;
+    }
     this.collectSteps();
     const clamped = this.clampToValidStep(this.active);
     if (clamped !== this.active) {

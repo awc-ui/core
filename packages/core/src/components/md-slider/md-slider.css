@@ -252,15 +252,17 @@
   overflow: visible;
 }
 
-/* Range & vertical: native input can't track correctly; rail handles pointer instead. */
+/* The rail owns pointer interaction for range, vertical and managed sliders. */
 :host(.md-slider--range) .md-slider__rail,
-:host(.md-slider--vertical) .md-slider__rail {
+:host(.md-slider--vertical) .md-slider__rail,
+:host(.md-slider--managed) .md-slider__rail {
   touch-action: none;
   cursor: pointer;
 }
 
 :host(.md-slider--range) .md-slider__input,
-:host(.md-slider--vertical) .md-slider__input {
+:host(.md-slider--vertical) .md-slider__input,
+:host(.md-slider--managed) .md-slider__input {
   pointer-events: none;
 }
 

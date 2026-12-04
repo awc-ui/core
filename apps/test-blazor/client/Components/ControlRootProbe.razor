@@ -1,0 +1,39 @@
+@using Awc.Blazor.Components
+
+<section data-testid="@Scope" data-renderer="@RendererInfo.Name">
+    <MdTextField id="@($"{Scope}-primary")" Label="@($"{Scope} name")" @bind-Value="_name" @bind-Value:after="CountEdit" />
+    <button type="button" @onclick="() => _extra = !_extra">Toggle extra</button>
+    @if (_extra)
+    {
+        <MdTextField id="@($"{Scope}-extra")" Label="@($"{Scope} extra")" @bind-Value="_extraValue" />
+    }
+    <output data-testid="model">@_name</output>
+    <output data-testid="edits">@_edits</output>
+</section>
+
+@code {
+    [Parameter] public string Scope { get; set; } = "";
+    [Parameter] public string Record { get; set; } = "";
+
+    private string? _current;
+    private string? _name;
+    private string? _extraValue;
+    private bool _extra;
+    private int _edits;
+
+    protected override void OnParametersSet()
+    {
+        if (_current == Record)
+        {
+            return;
+        }
+
+        _current = Record;
+        _name = $"{Record} {Scope}";
+        _extraValue = $"{Record} extra";
+        _edits = 0;
+        _extra = false;
+    }
+
+    private void CountEdit() => _edits++;
+}

@@ -1,0 +1,28 @@
+{
+  "$comment": "BMAD 9.1b. Interactive Server Shell only. Ordered action data projects direct Core children into the default, leading and trailing slots.",
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostAttributes": ["role", "aria-orientation"],
+  "properties": {
+    "alignment": { "class": "consumer" },
+    "ariaLabelProp": { "class": "consumer", "name": "AriaLabel" },
+    "ariaLabelledby": { "class": "consumer", "name": "AriaLabelledBy" },
+    "color": { "class": "consumer" },
+    "containerSemantics": { "class": "consumer" },
+    "density": { "class": "consumer" },
+    "layout": { "class": "consumer" },
+    "variant": { "class": "consumer" }
+  },
+  "events": {},
+  "slots": {
+    "": { "deferred": "Use the typed Items collection for direct action buttons." },
+    "leading": { "deferred": "Use the typed LeadingItems collection for direct leading actions." },
+    "trailing": { "deferred": "Use the typed TrailingItems collection for direct trailing actions." },
+    "fab": { "deferred": "A paired FAB has its own Tab stop and needs a separately qualified child contract." }
+  },
+  "methods": {
+    "setFocus": { "deferred": "The preview supports Core's native Tab and arrow navigation. Managed focus requires a qualified method transport." }
+  }
+}

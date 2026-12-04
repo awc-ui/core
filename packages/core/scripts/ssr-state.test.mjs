@@ -30,6 +30,15 @@ async function render(html, beforeHydrate) {
   return new JSDOM(result.html).window.document;
 }
 
+test('a live status dot leaves motion preference to CSS until browser connection', async () => {
+  const doc = await render('<md-status-dot inline live state="online"></md-status-dot>');
+  const dot = doc.querySelector('md-status-dot');
+  assert(dot.classList.contains('md-status-dot--live'));
+  assert(!dot.classList.contains('md-status-dot--motion-managed'));
+  assert(!dot.classList.contains('md-status-dot--pulse-active'));
+  assert(!dot.hasAttribute('data-awc-motion-ready'));
+});
+
 test('a server formatter leaves the display formatted and the host value raw', async () => {
   const doc = await render('<md-text-field value="12"></md-text-field>', (document) => {
     document.querySelector('md-text-field').formatter = value => `[${value}]`;

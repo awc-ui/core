@@ -1,0 +1,65 @@
+@using Awc.Blazor.Components
+
+<main class="lab navigation-preview">
+    <h1>Tabs product preview</h1>
+    <p data-testid="tabs-runtime">@RendererInfo.Name</p>
+    @{
+#pragma warning disable AWC1147, AWC1148
+    }
+    <MdTabs id="product-tabs" AriaLabel="Project views" @ref="_tabs" Tabs="_items"
+            @bind-ActiveTabIndex:get="_active" @bind-ActiveTabIndex:set="IndexChanged" OnStructureChanged="StructureChanged" />
+    <MdTabs id="declared-product-tabs" AriaLabel="Direct declarations">
+        <MdTab Key="overview" Label="Overview" Icon="dashboard" PanelText="Direct declaration text" />
+        @if (_declaredExtra)
+        {
+            <MdTab Key="inserted" Label="Inserted" PanelText="Inserted declaration text" />
+        }
+        <MdTab Key="archive" Label="Archive" PanelText="Archive text" />
+    </MdTabs>
+    @{
+#pragma warning restore AWC1147, AWC1148
+    }
+    <div class="toolbar">
+        <button type="button" @onclick="Reorder">Reorder tabs</button>
+        <button type="button" @onclick="RemoveFirst">Remove first tab</button>
+        <button type="button" @onclick="() => _declaredExtra = !_declaredExtra">Toggle declaration</button>
+        <button type="button" @onclick="ResetAsync">Reset to first tab</button>
+    </div>
+    <dl>
+        <dt>Active index</dt><dd><output data-testid="tabs-index">@_active</output></dd>
+        <dt>Index changes</dt><dd><output data-testid="tabs-edits">@_changes</output></dd>
+        <dt>Structural selection changes</dt><dd><output data-testid="tabs-structure">@_structure</output></dd>
+    </dl>
+</main>
+
+@code {
+#pragma warning disable AWC1147
+    private MdTabs? _tabs;
+    private Task ResetAsync() => _tabs!.ResetAsync(0);
+#pragma warning restore AWC1147
+
+    private IReadOnlyList<MdTabData> _items = [
+        new("first", "Summary", "<b>Summary as text</b>", "home"),
+        new("blocked", "Blocked", "Unavailable", Disabled: true),
+        new("third", "Activity", "Recent project activity", "history", InlineIcon: true),
+    ];
+    private bool _declaredExtra;
+    private int _active;
+    private int _changes;
+    private int _structure;
+
+    private void IndexChanged(int index)
+    {
+        _active = index;
+        _changes++;
+    }
+
+    private void StructureChanged(int _) => _structure++;
+
+    private void Reorder()
+    {
+        if (_items.Count == 3) _items = [_items[2], _items[0], _items[1]];
+    }
+
+    private void RemoveFirst() => _items = _items.Skip(1).ToArray();
+}

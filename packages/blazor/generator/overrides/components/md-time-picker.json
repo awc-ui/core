@@ -1,0 +1,90 @@
+{
+  "$comment": "BMAD 8.5 time-picker slice. Interactive Server without prerender. The wire is empty or canonical 24-hour HH:mm. Core exposes no function-valued property in this inventory. Browser callbacks are deferred under FR-8/OQ-12.",
+  "mode": "shell",
+  "base": "MdInputBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "awcManagedValue": {
+      "deferred": "Property-only Core handoff owned by the time picker adapter."
+    },
+    "error": {
+      "class": "semantic",
+      "owner": "forms",
+      "parameter": false
+    },
+    "errorText": {
+      "class": "semantic",
+      "owner": "forms",
+      "parameter": false
+    },
+    "hideTrigger": {
+      "deferred": "The preview requires the built-in accessible trigger."
+    },
+    "minuteStep": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core moves by whole minutes."
+    },
+    "name": {
+      "class": "semantic",
+      "owner": "forms",
+      "parameter": false
+    },
+    "open": {
+      "deferred": "Core owns the dialog state. Use ShowAsync and HideAsync."
+    },
+    "value": {
+      "class": "bound",
+      "docs": "An empty string or a canonical 24-hour HH:mm at minute precision."
+    },
+    "format": {
+      "class": "consumer",
+      "type": "string",
+      "reason": "Core uses the literals 12h and 24h, which cannot be generated as C# enum identifiers."
+    }
+  },
+  "events": {
+    "mdChange": {
+      "class": "value",
+      "cancel": "none",
+      "parameter": false
+    },
+    "mdCancel": {
+      "deferred": "Cancellation discards the local draft and retains Value."
+    },
+    "mdClose": {
+      "deferred": "Focus and modal lifecycle stay in Core."
+    },
+    "mdInput": {
+      "deferred": "Core keeps drafts and browser-local Date values in the browser."
+    },
+    "mdModeChange": {
+      "deferred": "Dial and keyboard mode switches stay in Core."
+    },
+    "mdOpen": {
+      "deferred": "Focus and modal lifecycle stay in Core."
+    },
+    "mdValidityChange": {
+      "deferred": "Native constraints stay in Core. Use EditContext for managed validation."
+    }
+  },
+  "slots": {},
+  "methods": {
+    "show": {
+      "name": "ShowAsync"
+    },
+    "hide": {
+      "name": "HideAsync"
+    },
+    "checkValidity": {
+      "deferred": "Native constraints stay in Core. Use EditContext for managed validation."
+    },
+    "reportValidity": {
+      "deferred": "Native submission invokes the Core validation presenter."
+    },
+    "getValidity": {
+      "deferred": "The structured browser validity result has no preview method transport."
+    }
+  }
+}

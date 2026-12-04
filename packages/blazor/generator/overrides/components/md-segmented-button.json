@@ -1,0 +1,29 @@
+{
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "parent": "md-segmented-button-set",
+  "discovery": "direct",
+  "properties": {
+    "density": { "class": "consumer" },
+    "disabled": { "class": "consumer" },
+    "icon": { "class": "consumer" },
+    "label": { "class": "consumer" },
+    "noCheckmark": { "class": "consumer" },
+    "ripple": { "class": "consumer" },
+    "segmentDensity": { "class": "parent-owned" },
+    "segmentIndex": { "class": "parent-owned" },
+    "segmentMultiselect": { "class": "parent-owned" },
+    "segmentTotal": { "class": "parent-owned" },
+    "selected": { "class": "parent-owned" },
+    "softDisabled": { "class": "consumer" },
+    "value": { "class": "consumer" }
+  },
+  "events": {
+    "mdSegmentClick": { "deferred": "Internal Core negotiation between a segment and its owning set." }
+  },
+  "slots": {
+    "": { "deferred": "Use Label or AriaLabel to name the segment." },
+    "icon": { "deferred": "Use Icon to supply the segment glyph." }
+  }
+}

@@ -278,6 +278,11 @@ export class MdNavigationRail {
     this.syncTabs();
   }
 
+  @Listen('awc-navigation-rail-destination-change')
+  handleDestinationChange(event: Event) {
+    if (this.getTabs().includes(event.target as HTMLElement)) this.syncTabs();
+  }
+
   @Listen('mdTabClick')
   handleTabClick(e: CustomEvent<{ value: string }>) {
     const target = e.target as HTMLElement | null;

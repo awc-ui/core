@@ -1,0 +1,59 @@
+@page "/md-text-field-methods"
+@using Awc.Blazor.Components
+@rendermode @(new InteractiveServerRenderMode(prerender: true))
+
+<main data-testid="method-lab" data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+    <h1>Text field methods</h1>
+    <MdTextField Label="Display name" Required="true" @bind-Value="_name" @ref="_field" />
+    <button type="button" data-testid="focus-method" @onclick="Focus">Focus field</button>
+    <button type="button" data-testid="select-method" @onclick="Select">Select text</button>
+    <button type="button" data-testid="check-method" @onclick="Check">Check validity</button>
+    <button type="button" data-testid="mark-invalid" @onclick="MarkInvalid">Set validation message</button>
+    <button type="button" data-testid="clear-invalid" @onclick="ClearInvalid">Clear validation message</button>
+    <output data-testid="method-result">@_result</output>
+</main>
+
+@code {
+    private MdTextField _field = default!;
+    private string? _name = "Initial name";
+    private string _result = "";
+
+    private Task Focus() => Run(async () =>
+    {
+        await _field.FocusAsync();
+        return "Focused";
+    });
+
+    private Task Select() => Run(async () =>
+    {
+        await _field.SelectAsync();
+        return "Selected";
+    });
+
+    private Task Check() => Run(async () => await _field.CheckValidityAsync() ? "Valid" : "Invalid");
+
+    private Task MarkInvalid() => Run(async () =>
+    {
+        await _field.SetCustomValidityAsync("Rejected by the lab.");
+        return await _field.CheckValidityAsync() ? "Valid" : "Invalid";
+    });
+
+    private Task ClearInvalid() => Run(async () =>
+    {
+        await _field.SetCustomValidityAsync("");
+        return await _field.ReportValidityAsync() ? "Valid" : "Invalid";
+    });
+
+    private async Task Run(Func<Task<string>> invoke)
+    {
+        _result = "Requested";
+        try
+        {
+            _result = await invoke();
+        }
+        catch (AwcMethodNotReadyException exception)
+        {
+            _result = $"{exception.MethodName} was not ready";
+        }
+    }
+}

@@ -2,6 +2,7 @@ import { beginInitialInteractionMotion, completeInitialInteractionMotion, initia
 import { createId } from '../../utils/id';
 import { Component, Host, h, Prop, Event, EventEmitter, Method, Watch, State, Element } from '@stencil/core';
 import { OverlayLifecycle } from '../../utils/overlay-lifecycle';
+import { acquireOverlayModal, requestOverlayClose } from '../../utils/overlay-modal';
 
 /**
  * MD3 Side sheet — anchored panel for secondary content and actions.
@@ -81,7 +82,7 @@ export class MdSideSheet {
   @Event() mdClose: EventEmitter<void>;
 
   /** Emits when dismissed via scrim click or Escape */
-  @Event() mdCancel: EventEmitter<void>;
+  @Event({ cancelable: true }) mdCancel: EventEmitter<void>;
 
   /** Emits when the back button is pressed (modal only) */
   @Event() mdBack: EventEmitter<void>;
@@ -92,7 +93,7 @@ export class MdSideSheet {
 
   private slotObserver?: MutationObserver;
   private containerEl!: HTMLElement;
-  private previousFocus: HTMLElement | null = null;
+  private releaseModal?: () => void;
   private openFocusFrame?: number;
   private headlineId = createId('md-side-sheet-headline');
 
@@ -101,6 +102,7 @@ export class MdSideSheet {
   connectedCallback() {
     reconnectInteractionMotion(this);
     this.overlayLifecycle.connected();
+    if (this.open) this.syncModal();
     this.syncActions();
     // React can append children after the host connects. The actions slot is
     // conditional, so its own slotchange cannot discover the first insertion.
@@ -135,7 +137,7 @@ export class MdSideSheet {
       if (this.open) {
         this.onOpenChange(true);
       }
-} finally {
+    } finally {
       completeInitialInteractionMotion(this);
     }
   }
@@ -144,10 +146,8 @@ export class MdSideSheet {
     disconnectInteractionMotion(this);
     this.slotObserver?.disconnect();
     this.slotObserver = undefined;
-    this.cancelOpenFocus();
     this.overlayLifecycle.disconnect();
-    this.removeGlobalListeners();
-    document.body.style.overflow = '';
+    this.leaveModal();
   }
 
   private syncActions = () => {
@@ -158,48 +158,46 @@ export class MdSideSheet {
   // ── Watchers ────────────────────────────────────────────
 
   @Watch('open')
-  onOpenChange(newVal: boolean) {
-    this.cancelOpenFocus();
-    if (newVal) this.overlayLifecycle.opened();
-    else this.overlayLifecycle.closed();
-    if (newVal) {
-      this.addGlobalListeners();
-      if (this.variant === 'modal') {
-        this.previousFocus = document.activeElement as HTMLElement;
-        document.body.style.overflow = 'hidden';
-        this.openFocusFrame = requestAnimationFrame(() => {
-          this.openFocusFrame = undefined;
-          if (!this.open || !this.el.isConnected) return;
-          // The re-render that clears `inert` is scheduled *after* this watcher
-          // (Stencil runs @Watch before scheduleUpdate), so it may not have
-          // committed yet. Unlike aria-hidden, `inert` blocks .focus(); drop it
-          // imperatively — matching the declarative open state — so focus can
-          // enter the panel this frame instead of bouncing off an inert subtree.
-          this.containerEl?.removeAttribute('inert');
-          this.focusFirst();
-        });
-      }
+  onOpenChange(open: boolean) {
+    if (open) {
+      this.overlayLifecycle.opened();
+      this.syncModal();
       this.mdOpen.emit();
     } else {
-      this.removeGlobalListeners();
-      if (this.variant === 'modal') {
-        document.body.style.overflow = '';
-        // `preventScroll` because a bare focus() scrolls its target into view: an
-        // overlay opened programmatically (or whose opener has since scrolled out
-        // of sight) would yank the page on close.
-        this.previousFocus?.focus?.({ preventScroll: true });
-        this.previousFocus = null;
-      }
+      this.overlayLifecycle.closed();
+      if (this.containerEl) this.containerEl.inert = true;
+      this.leaveModal();
       this.mdClose.emit();
     }
   }
 
-  // ── Public methods ──────────────────────────────────────
+  @Watch('variant')
+  private syncModal() {
+    if (!(this.open && this.variant === 'modal')) {
+      this.leaveModal();
+      return;
+    }
+    if (!this.containerEl || this.releaseModal) return;
+    this.containerEl.inert = false;
+    this.releaseModal = acquireOverlayModal(this.el, this.containerEl, {
+      focus: () => this.focusFirst(),
+      trapOutsideFocus: true,
+      onEscape: this.handleEscape,
+    });
+    this.openFocusFrame = requestAnimationFrame(() => {
+      this.openFocusFrame = undefined;
+      if (this.open && this.el.isConnected && !this.el.hasAttribute('data-awc-overlay-covered')) this.focusFirst();
+    });
+  }
 
-  private cancelOpenFocus() {
-    if (this.openFocusFrame === undefined) return;
-    cancelAnimationFrame(this.openFocusFrame);
-    this.openFocusFrame = undefined;
+  private leaveModal() {
+    if (this.openFocusFrame !== undefined) {
+      cancelAnimationFrame(this.openFocusFrame);
+      this.openFocusFrame = undefined;
+    }
+    const release = this.releaseModal;
+    this.releaseModal = undefined;
+    release?.();
   }
 
   @Method()
@@ -219,53 +217,11 @@ export class MdSideSheet {
     this.open = false;
   }
 
-  // ── Global listeners ──────────────────────────────────────
-
-  private addGlobalListeners() {
-    // ONLY a modal sheet listens on the document. A `standard` sheet is a
-    // non-modal inline region — it has no scrim and does not trap focus, so it
-    // must not answer a document-level Escape either. It used to: every open
-    // sheet on the page registered this listener, so one Escape (aimed at a
-    // modal, or at nothing) collapsed every inline sheet on the page at once.
-    if (this.variant !== 'modal') return;
-    // Nested menus get the first chance to consume Escape.
-    document.addEventListener('keydown', this.handleDocKeyDown);
-    document.addEventListener('focusin', this.handleDocFocusIn);
-  }
-
-  private removeGlobalListeners() {
-    document.removeEventListener('keydown', this.handleDocKeyDown);
-    document.removeEventListener('focusin', this.handleDocFocusIn);
-  }
-
-  // ── Keyboard ────────────────────────────────────────────
-
-  private handleDocKeyDown = (e: KeyboardEvent) => {
-    if (!this.open || this.variant !== 'modal' || e.defaultPrevented) return;
-
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      e.stopPropagation();
-      if (!this.scrimDismissible) return;
-      this.mdCancel.emit();
-      this.open = false;
-    }
-  };
-
-  // ── Focus trap via focusin ──────────────────────────────
-
-  private handleDocFocusIn = () => {
-    if (!this.open || this.variant !== 'modal') return;
-
-    const active = document.activeElement;
-    if (!active) return;
-
-    if (active === this.el || this.el.contains(active)) return;
-
-    const isShadowEl = this.containerEl?.contains(active);
-    if (isShadowEl) return;
-
-    this.focusFirst();
+  private handleEscape = (event: KeyboardEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!this.scrimDismissible) return;
+    this.requestClose('escape');
   };
 
   // ── Focus guard handlers (sentinel elements) ────────────
@@ -290,16 +246,17 @@ export class MdSideSheet {
 
   // ── Private handlers ────────────────────────────────────
 
+  private requestClose(reason: 'escape' | 'scrim' | 'close-button') {
+    if (!this.open || this.el.hasAttribute('data-awc-overlay-covered')) return;
+    if (this.mdCancel.emit().defaultPrevented) return;
+    if (requestOverlayClose(this.el, reason)) this.open = false;
+  }
+
   private handleScrimClick = () => {
-    if (!this.scrimDismissible) return;
-    this.mdCancel.emit();
-    this.open = false;
+    if (this.scrimDismissible) this.requestClose('scrim');
   };
 
-  private handleCloseClick = () => {
-    this.mdCancel.emit();
-    this.open = false;
-  };
+  private handleCloseClick = () => this.requestClose('close-button');
 
   private handleBackClick = () => {
     this.mdBack.emit();
@@ -383,7 +340,7 @@ export class MdSideSheet {
           // aria-hidden, before the modal focusFirst() runs. When open, the
           // standard variant stays non-inert so its content joins the page
           // tab order normally.
-          inert={!this.open}
+          inert={!this.open || this.el.hasAttribute('data-awc-overlay-covered')}
           tabindex={-1}
           ref={(el) => (this.containerEl = el!)}
         >

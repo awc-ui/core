@@ -161,6 +161,11 @@ jobs:
             (cd "packages/$p" && npm pkg set version='${{ steps.rv.outputs.version }}')
           done
 
+      - name: Stamp Blazor MSBuild version
+        env:
+          RELEASE_VERSION: ${{ steps.rv.outputs.version }}
+        run: node packages/blazor/scripts/sync-version.mjs --release
+
       - name: Build
         run: |
           pnpm generate:docs
@@ -362,7 +367,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add packages/*/package.json
+          git add packages/*/package.json packages/blazor/Directory.Build.props
           # Preserve the generated API/manuals that were actually packaged.
           git add packages/core/custom-elements.json packages/core/src/components.d.ts
           git add -u -- 'packages/core/src/components/*/readme.md'

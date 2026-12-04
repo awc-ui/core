@@ -1,0 +1,126 @@
+@page "/submit-flush-lab"
+@using Awc.Blazor.Binding
+@using Awc.Blazor.Components
+@using Microsoft.AspNetCore.Components.Forms
+@rendermode InteractiveServer
+
+<h1 data-testid="interactive" data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">Submit flush probe</h1>
+
+<EditForm EditContext="_form" OnValidSubmit="SaveAsync" FormName="submit-flush-lab" id="submit-flush-lab">
+    @if (Ordinary)
+    {
+        <MdTextField id="submit-text" Label="Name" @bind-Value="_field.Value" UpdateOn="@Timing" />
+    }
+    else
+    {
+        <MdTextField id="submit-text" Label="Name" ValueContract="_contract" ValueExpression="() => _field.Value"
+                     UpdateOn="@Timing" />
+    }
+    @if (Multiple)
+    {
+        <MdTextField id="second-text" Label="Second name" @bind-Value="_field.Second" UpdateOn="@Timing" />
+    }
+    @if (CheckNativeValidation)
+    {
+        <input id="native-required" required />
+    }
+    <button type="submit" id="native-submit" name="intent" value="save">Save</button>
+    <button type="submit" id="skip-validation" formnovalidate name="intent" value="skip">Save anyway</button>
+    <MdButton id="md-submit" Type="MdButtonType.Submit" Text="Save with MdButton" />
+</EditForm>
+<EditForm Model="_nativeField" OnValidSubmit="SaveNative" FormName="submit-flush-native" id="submit-flush-native">
+    <input name="nativeName" />
+    <button type="submit">Submit native form</button>
+</EditForm>
+
+<button type="button" data-testid="release-acceptance" @onclick="ReleaseAcceptance">Accept draft</button>
+<button type="button" data-testid="release-save" @onclick="ReleaseSave">Finish save</button>
+<button type="button" data-testid="read-pending" @onclick="ReadPending">Read pending state</button>
+<output data-testid="managed-pending">@_pending.ToString().ToLowerInvariant()</output>
+<output data-testid="native-count">@_nativeSubmits</output>
+<output data-testid="second-saved-value">@_secondSubmitted</output>
+<output data-testid="acceptance-count">@_accepting</output>
+<output data-testid="accepted-value">@CurrentValue</output>
+<output data-testid="submit-count">@_submits</output>
+<output data-testid="saved-value">@_submitted</output>
+<output data-testid="business-pending">@_businessPending.ToString().ToLowerInvariant()</output>
+
+@code {
+    private readonly TaskCompletionSource<bool> _acceptance = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly TaskCompletionSource<bool> _businessSave = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly Model _field = new();
+    private readonly Model _nativeField = new();
+    private EditContext _form = default!;
+    private bool _pending;
+    private int _nativeSubmits;
+    private string? _secondSubmitted;
+    private string? CurrentValue => Ordinary ? _field.Value : _contract.Value;
+    private MdTextFieldUpdateOn Timing => Change ? MdTextFieldUpdateOn.Change : MdTextFieldUpdateOn.Input;
+    private MdValueContract<string?> _contract = default!;
+    private int _accepting;
+    private int _submits;
+    private string? _submitted;
+    private bool _businessPending;
+
+    [SupplyParameterFromQuery(Name = "hold")] public bool HoldAcceptance { get; set; }
+    [SupplyParameterFromQuery(Name = "save")] public bool HoldBusinessSave { get; set; }
+
+    [SupplyParameterFromQuery] public bool Ordinary { get; set; }
+    [SupplyParameterFromQuery] public bool Change { get; set; }
+    [SupplyParameterFromQuery] public bool Multiple { get; set; }
+    [SupplyParameterFromQuery] public bool CheckNativeValidation { get; set; }
+    [SupplyParameterFromQuery] public bool Reject { get; set; }
+
+    protected override void OnInitialized()
+    {
+        _form = new(_field);
+        _contract = new("Initial", AcceptAsync);
+        _contract.Outcome += outcome => _ = InvokeAsync(StateHasChanged);
+    }
+
+    private async Task<MdEditResult<string?>> AcceptAsync(string? draft, CancellationToken cancellation)
+    {
+        if (HoldAcceptance)
+        {
+            _accepting++;
+            await InvokeAsync(StateHasChanged);
+            try
+            {
+                await _acceptance.Task.WaitAsync(cancellation);
+            }
+            finally
+            {
+                _accepting--;
+            }
+        }
+        return Reject && draft == "Invalid"
+            ? MdEditResult<string?>.Reject("Enter a valid name.")
+            : MdEditResult<string?>.Accept(draft);
+    }
+
+    private async Task SaveAsync(EditContext form)
+    {
+        _submits++;
+        _submitted = CurrentValue;
+        _secondSubmitted = _field.Second;
+        ReadPending();
+        if (HoldBusinessSave)
+        {
+            _businessPending = true;
+            await _businessSave.Task;
+            _businessPending = false;
+        }
+    }
+
+    private void ReadPending() => _pending = AwcSubmitState.IsPending(_form);
+    private void SaveNative() => _nativeSubmits++;
+
+    private void ReleaseAcceptance() => _acceptance.TrySetResult(true);
+    private void ReleaseSave() => _businessSave.TrySetResult(true);
+
+    private sealed class Model
+    {
+        public string? Value { get; set; } = "Initial";
+        public string? Second { get; set; }
+    }
+}

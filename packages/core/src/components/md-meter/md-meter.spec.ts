@@ -87,6 +87,15 @@ describe('md-meter', () => {
       expect(page.root?.getAttribute('aria-valuetext')).toBe(pct(0.5));
     });
 
+    it('normalizes the midpoint and endpoint of a finite range wider than Number.MAX_VALUE', async () => {
+      const bound = Number.MAX_VALUE;
+      const page = await create(`<md-meter min="-${bound}" max="${bound}" value="0"></md-meter>`);
+      expect(page.root?.getAttribute('aria-valuetext')).toBe(pct(0.5));
+      (page.root as HTMLElement & { value: number }).value = bound;
+      await page.waitForChanges();
+      expect(page.root?.getAttribute('aria-valuetext')).toBe(pct(1));
+    });
+
     it('collapses an empty range (max === min) to 0%', async () => {
       const page = await create('<md-meter min="10" max="10" value="10"></md-meter>');
       expect(page.root?.getAttribute('aria-valuenow')).toBe('10');
@@ -290,6 +299,16 @@ describe('md-meter', () => {
       const arc = normal.root?.shadowRoot?.querySelector('.md-meter__ring-indicator');
       expect(arc?.getAttribute('r')).toBe('32'); // (72 - 8) / 2
       expect(arc?.getAttribute('stroke-width')).toBe('8');
+    });
+
+    it('keeps the center open with an oversized circular stroke', async () => {
+      const page = await create('<md-meter variant="circular" size="24" thickness="48" value="50"></md-meter>');
+      const track = page.root?.shadowRoot?.querySelector('[part="track"]');
+      const fill = page.root?.shadowRoot?.querySelector('[part="indicator"]');
+      expect(track?.getAttribute('r')).toBe('8');
+      expect(track?.getAttribute('stroke-width')).toBe('8');
+      expect(fill?.getAttribute('stroke-width')).toBe('8');
+      expect(fill?.getAttribute('stroke-dashoffset')).toBe('0.5');
     });
 
     it('puts the value in the middle and the label underneath, not in a header row', async () => {

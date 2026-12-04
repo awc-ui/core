@@ -107,6 +107,33 @@ describe('md-tooltip', () => {
   // ─── Accessibility ──────────────────────────────────────
 
   describe('accessibility', () => {
+    it('anchors without moving the trigger and restores the authored description on rebind', async () => {
+      const page = await create(
+        '<button id="save" aria-description="Existing hint">Save</button>' +
+        '<button id="cancel">Cancel</button><md-tooltip anchor="save" text="Save changes"></md-tooltip>',
+      );
+      const save = page.doc.getElementById('save')!;
+      const cancel = page.doc.getElementById('cancel')!;
+      expect(save.parentElement).toBe(page.body);
+      expect(save.getAttribute('aria-description')).toBe('Existing hint Save changes');
+
+      page.rootInstance.anchor = 'cancel';
+      await page.waitForChanges();
+      expect(save.getAttribute('aria-description')).toBe('Existing hint');
+      expect(cancel.getAttribute('aria-description')).toBe('Save changes');
+
+      cancel.setAttribute('aria-description', 'Updated by author');
+      page.rootInstance.disabled = true;
+      await page.waitForChanges();
+      expect(cancel.getAttribute('aria-description')).toBe('Updated by author');
+    });
+
+    it('does not open against a missing explicit anchor', async () => {
+      const page = await create('<md-tooltip anchor="missing" text="Not yet available" open></md-tooltip>');
+      const popup = page.root?.shadowRoot?.querySelector('[role="tooltip"]');
+      expect(popup?.getAttribute('aria-hidden')).toBe('true');
+    });
+
     it('has role="tooltip" on popup', async () => {
       const page = await create('<md-tooltip text="Tip"><button>X</button></md-tooltip>');
       const popup = page.root?.shadowRoot?.querySelector('.md-tooltip__popup');
@@ -639,5 +666,73 @@ describe('md-tooltip retained positioning', () => {
     await page.waitForChanges(); await new Promise(resolve => requestAnimationFrame(resolve)); await page.waitForChanges();
     expect(popup.style.top).toBe('101px'); expect(popup.style.left).toBe('258px');
     page.rootInstance.disconnectedCallback();
+  });
+});
+
+
+describe('md-tooltip merged trigger ownership', () => {
+  afterEach(() => { jest.useRealTimers(); jest.restoreAllMocks(); });
+
+  it('keeps a pending focus opening when slotchange reports the same trigger', async () => {
+    const page = await newSpecPage({ components: [MdTooltip], html: '<md-tooltip text="Tip" show-delay="50"><button>Trigger</button></md-tooltip>' });
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
+    const root = page.root! as HTMLMdTooltipElement;
+    root.querySelector('button')!.dispatchEvent(new FocusEvent('focus'));
+    root.shadowRoot!.querySelector('slot')!.dispatchEvent(new Event('slotchange'));
+    jest.advanceTimersByTime(50);
+    await page.waitForChanges();
+    expect(root.open).toBe(true);
+    root.remove();
+  });
+
+  it('keeps popup hover during slotted trigger replacement and restores authored descriptions', async () => {
+    const page = await newSpecPage({ components: [MdTooltip], html: '<md-tooltip text="Tip" open hide-delay="20"><button aria-description="Original">Old</button></md-tooltip>' });
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
+    const root = page.root! as HTMLMdTooltipElement;
+    const popup = root.shadowRoot!.querySelector('[part="popup"]')!;
+    popup.dispatchEvent(new Event('mouseenter'));
+    const previous = root.querySelector('button')!;
+    const next = page.doc.createElement('button');
+    next.textContent = 'New';
+    // mock-doc has no pointer state and cannot evaluate :hover.
+    jest.spyOn(next, 'matches').mockReturnValue(false);
+    root.replaceChild(next, previous);
+    const slot = root.shadowRoot!.querySelector('slot')!;
+    // mock-doc retains its initial assignment; supply the browser's new slot list.
+    jest.spyOn(slot, 'assignedElements').mockReturnValue([next]);
+    slot.dispatchEvent(new Event('slotchange'));
+    await page.waitForChanges();
+    jest.advanceTimersByTime(50);
+    expect(root.open).toBe(true);
+    expect(previous.getAttribute('aria-description')).toBe('Original');
+    expect(next.getAttribute('aria-description')).toBe('Tip');
+    popup.dispatchEvent(new Event('mouseleave'));
+    jest.advanceTimersByTime(20);
+    await page.waitForChanges();
+    expect(root.open).toBe(false);
+    root.remove();
+  });
+
+  it('clears stale hover and delayed shows when an explicit anchor changes', async () => {
+    const page = await newSpecPage({ components: [MdTooltip], html: '<button id="first" aria-description="Original">First</button><button id="second">Second</button><md-tooltip anchor="first" text="Tip" show-delay="20" hide-delay="20"></md-tooltip>' });
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
+    const root = page.root! as HTMLMdTooltipElement;
+    const first = page.doc.getElementById('first')!;
+    const second = page.doc.getElementById('second')!;
+    first.dispatchEvent(new Event('mouseenter'));
+    root.anchor = 'second';
+    await page.waitForChanges();
+    jest.advanceTimersByTime(50);
+    expect(root.open).toBe(false);
+    expect(first.getAttribute('aria-description')).toBe('Original');
+    second.dispatchEvent(new FocusEvent('focus'));
+    jest.advanceTimersByTime(20);
+    await page.waitForChanges();
+    expect(root.open).toBe(true);
+    second.dispatchEvent(new FocusEvent('blur'));
+    jest.advanceTimersByTime(20);
+    await page.waitForChanges();
+    expect(root.open).toBe(false);
+    root.remove();
   });
 });

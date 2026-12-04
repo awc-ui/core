@@ -7,6 +7,14 @@
   "storyId": null,
   "props": [
     {
+      "name": "value",
+      "attribute": "value",
+      "type": "string",
+      "default": "''",
+      "reflect": false,
+      "mutable": false
+    },
+    {
       "name": "headline",
       "attribute": "headline",
       "type": "string",

@@ -3,6 +3,7 @@ import {
   Component,
   Host,
   h,
+  forceUpdate,
   Prop,
   State,
   Event,
@@ -13,6 +14,7 @@ import {
 } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { setFormValue } from '../../utils/form';
+import { notifyFormLifecycle } from '../../utils/form-lifecycle';
 
 export interface MdSliderValueDetail {
   value: number;
@@ -30,6 +32,11 @@ export interface MdSliderDragDetail {
   valueStart?: number;
   valueEnd?: number;
 }
+
+const SLIDER_KEYS = new Set([
+  'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
+  'Home', 'End', 'PageUp', 'PageDown',
+]);
 
 /**
  * MD3 Expressive slider: standard (from edge), centered (from midpoint), or range (dual thumb).
@@ -57,6 +64,15 @@ export class MdSlider {
   @Prop() max: number = 100;
   @Prop({ mutable: true }) value: number = 50;
   @Prop() step: number = 1;
+
+  /**
+   * Property-only handoff for a managed single thumb. A new object applies an
+   * authoritative value, including a same-value reset or a nullable midpoint.
+   */
+  @Prop({ attribute: null }) awcManagedValue?: {
+    readonly value: number | null;
+    readonly preservePointer?: boolean;
+  };
   @Prop({ reflect: true }) disabled: boolean = false;
 
   /**
@@ -188,6 +204,18 @@ export class MdSlider {
   private rangeDragThumb: 'start' | 'end' | null = null;
   private verticalDragging = false;
 
+  private managedPointer?: { rail: HTMLElement; id: number };
+  private managedCommit: number | null = null;
+  private managedProjection?: HTMLInputElement;
+
+  private get managedSingle(): boolean {
+    return this.awcManagedValue !== undefined && !this.range;
+  }
+
+  private get interactionDisabled(): boolean {
+    return this.disabled || (this.managedSingle && this.el.matches(':disabled'));
+  }
+
   // ── Display getters (live state during drag, prop otherwise) ──
 
   private get displayValue(): number { return this._liveValue ?? this.value; }
@@ -249,8 +277,12 @@ export class MdSlider {
 
   componentWillLoad() {
     beginInitialInteractionMotion(this);
-    this.clampValues();
-    this.syncCssVars();
+    if (this.managedSingle) {
+      this.onManagedValueChange();
+    } else {
+      this.clampValues();
+      this.syncCssVars();
+    }
   }
 
   componentDidLoad() {
@@ -279,7 +311,10 @@ export class MdSlider {
     }
 
     if (!this.range) {
-      setFormValue(this.internals, String(this.value));
+      const value = this.managedSingle && this.managedCommit !== null
+        ? this.projectManagedValue(this.managedCommit)
+        : this.managedSingle ? null : this.value;
+      setFormValue(this.internals, value === null ? null : String(value));
       return;
     }
 
@@ -291,6 +326,12 @@ export class MdSlider {
 
   /** Restore the authored values when the owning form is reset. */
   formResetCallback() {
+    if (this.managedSingle) {
+      this.restoreManagedCommit();
+      notifyFormLifecycle(this.el, 'formReset', this.managedCommit);
+      return;
+    }
+
     this.value = this.initialValue;
     this.valueStart = this.initialStart;
     this.valueEnd = this.initialEnd;
@@ -302,6 +343,14 @@ export class MdSlider {
    * restore). Range state arrives as the FormData entries we submitted.
    */
   formStateRestoreCallback(state: string | FormData | null) {
+    if (this.managedSingle) {
+      const value = typeof state === 'string' && state.trim() ? Number(state) : NaN;
+      if (state !== null && !Number.isFinite(value)) return;
+      this.restoreManagedCommit();
+      notifyFormLifecycle(this.el, 'stateRestore', state === null ? null : value);
+      return;
+    }
+
     if (state == null) return;
     if (typeof state === 'string') {
       const n = Number(state);
@@ -313,6 +362,88 @@ export class MdSlider {
       this.valueStart = values[0];
       this.valueEnd = values[1];
     }
+  }
+
+  private projectManagedValue(value: number | null): number {
+    // Use the range input's sanitization so the thumb, exposed ARIA value and
+    // form reading agree even when the bounds contain a partial final step.
+    const input = this.managedProjection ??= this.el.ownerDocument.createElement('input');
+    input.type = 'range';
+    input.min = String(this.min);
+    input.max = String(this.max);
+    input.step = String(this.step);
+    input.value = value === null ? '' : String(value);
+    if (Number.isFinite(input.valueAsNumber)) return input.valueAsNumber;
+
+    // Stencil's server DOM has no native range sanitization. Follow the HTML
+    // range rules here so Core's first server render uses the same value:
+    // midpoint when absent, clamp to bounds, then nearest valid step (ties up).
+    const min = Number.isFinite(this.min) ? this.min : 0;
+    const max = Number.isFinite(this.max) ? this.max : 100;
+    if (max <= min) return min;
+    const step = Number.isFinite(this.step) && this.step > 0 ? this.step : 1;
+    const candidate = Math.min(max, Math.max(min,
+      value !== null && Number.isFinite(value) ? value : min / 2 + max / 2));
+    const position = (candidate - min) / step;
+    const last = (max - min) / step;
+    // A sub-resolution step has no representable snap distance.
+    if (!Number.isFinite(position) || !Number.isFinite(last)) return candidate;
+    const tolerance = (n: number) => Math.min(1e-7, Number.EPSILON * Math.max(1, Math.abs(n)) * 2);
+    const index = Math.min(Math.round(position + tolerance(position)),
+      Math.floor(last + tolerance(last)));
+    // Remove binary multiplication noise without discarding declared precision.
+    const decimals = (n: number) => {
+      const [coefficient, exponent = '0'] = String(n).split('e');
+      return Math.max(0, (coefficient.split('.')[1]?.length ?? 0) - Number(exponent));
+    };
+    const precision = Math.max(decimals(min), decimals(step));
+    const raw = min + index * step;
+    const projected = precision <= 100 ? Number(raw.toFixed(precision)) : raw;
+    return Math.min(max, Math.max(min, projected));
+  }
+
+  private restoreManagedCommit() {
+    this.releaseManagedPointer();
+    this.pressingThumb = null;
+    this._liveValue = null;
+    this.value = this.projectManagedValue(this.managedCommit);
+    const input = this.el.shadowRoot?.querySelector<HTMLInputElement>('.md-slider__input');
+    if (input) {
+      input.min = String(this.min);
+      input.max = String(this.max);
+      input.step = String(this.step);
+      input.value = String(this.value);
+    }
+    this.syncCssVars();
+    this.syncFormValue();
+  }
+
+  @Watch('awcManagedValue')
+  onManagedValueChange() {
+    if (!this.managedSingle) return;
+    const managed = this.awcManagedValue!;
+    this.managedCommit = managed.value;
+    if (managed.preservePointer && this.managedPointer) {
+      this.syncFormValue();
+    } else {
+      this.restoreManagedCommit();
+    }
+  }
+
+  @Watch('disabled')
+  onManagedDisabled() {
+    if (this.managedSingle && this.disabled && this.managedPointer) this.restoreManagedCommit();
+  }
+
+  formDisabledCallback(disabled: boolean) {
+    if (!this.managedSingle) return;
+    const pointer = this.managedPointer;
+    // The browser can call this while Stencil is reflecting the disabled prop.
+    queueMicrotask(() => {
+      if (!this.el.isConnected || !this.managedSingle) return;
+      if (disabled && pointer && this.managedPointer === pointer) this.restoreManagedCommit();
+      forceUpdate(this.el);
+    });
   }
 
   private clampValues() {
@@ -331,30 +462,29 @@ export class MdSlider {
   }
 
   private syncCssVars() {
-    const el = this.el;
     const val = this.displayValue;
     const vs = this.displayStart;
     const ve = this.displayEnd;
     const p = (v: number) => `${this.pct(v)}%`;
 
-    el.style.setProperty('--_value-pct', p(val));
+    this.el.style.setProperty('--_value-pct', p(val));
 
     const mid = (this.min + this.max) / 2;
     const c = this.pct(mid);
     const vp = this.pct(val);
     const lo = Math.min(c, vp);
     const hi = Math.max(c, vp);
-    el.style.setProperty('--_center-pct', `${c}%`);
-    el.style.setProperty('--_active-start-pct', `${lo}%`);
-    el.style.setProperty('--_active-width-pct', `${hi - lo}%`);
+    this.el.style.setProperty('--_center-pct', `${c}%`);
+    this.el.style.setProperty('--_active-start-pct', `${lo}%`);
+    this.el.style.setProperty('--_active-width-pct', `${hi - lo}%`);
 
     const thumbBelow = vp <= c;
-    el.style.setProperty('--_centered-start-gap', thumbBelow ? 'var(--_track-thumb-gap)' : 'var(--_center-gap)');
-    el.style.setProperty('--_centered-end-gap', thumbBelow ? 'var(--_center-gap)' : 'var(--_track-thumb-gap)');
+    this.el.style.setProperty('--_centered-start-gap', thumbBelow ? 'var(--_track-thumb-gap)' : 'var(--_center-gap)');
+    this.el.style.setProperty('--_centered-end-gap', thumbBelow ? 'var(--_center-gap)' : 'var(--_track-thumb-gap)');
 
     if (this.range) {
-      el.style.setProperty('--_start-pct', p(vs));
-      el.style.setProperty('--_end-pct', p(ve));
+      this.el.style.setProperty('--_start-pct', p(vs));
+      this.el.style.setProperty('--_end-pct', p(ve));
     }
   }
 
@@ -364,7 +494,7 @@ export class MdSlider {
   onValuePropChange() {
     this._liveValue = null;
     this.syncCssVars();
-    this.syncFormValue();
+    if (!this.managedSingle) this.syncFormValue();
   }
 
   @Watch('valueStart')
@@ -398,8 +528,18 @@ export class MdSlider {
   @Watch('min')
   @Watch('max')
   onBoundsChange() {
+    if (this.managedSingle) {
+      this.restoreManagedCommit();
+      return;
+    }
+
     this.clampValues();
     this.syncCssVars();
+  }
+
+  @Watch('step')
+  onManagedStepChange() {
+    if (this.managedSingle) this.restoreManagedCommit();
   }
 
   // ── Derived getters ─────────────────────────────────────
@@ -454,6 +594,7 @@ export class MdSlider {
   // ── Native input handlers ───────────────────────────────
 
   private handleInput = (e: Event, isStart?: boolean) => {
+    if (this.managedPointer || (this.managedSingle && this.interactionDisabled)) return;
     const input = e.target as HTMLInputElement;
     const val = Number(input.value);
     if (this.range) {
@@ -482,6 +623,7 @@ export class MdSlider {
   };
 
   private handleChange = (e: Event, isStart?: boolean) => {
+    if (this.managedPointer || (this.managedSingle && this.interactionDisabled)) return;
     const input = e.target as HTMLInputElement;
     const val = Number(input.value);
     if (this.range) {
@@ -505,10 +647,18 @@ export class MdSlider {
     } else {
       this.setSingle(val);
       this.syncCssVars();
-      this.mdChange.emit(this.singleDetail());
+      this.emitSingleChange();
     }
     this.commit();
   };
+
+  private emitSingleChange() {
+    if (this.managedSingle) {
+      this.managedCommit = this.displayValue;
+      this.syncFormValue();
+    }
+    this.mdChange.emit(this.singleDetail());
+  }
 
   // ── Pointer helpers ─────────────────────────────────────
 
@@ -538,8 +688,56 @@ export class MdSlider {
     }
     ratio = Math.min(1, Math.max(0, ratio));
     const raw = this.min + ratio * (this.max - this.min);
-    return this.snapToStep(raw);
+    return this.managedSingle ? this.projectManagedValue(raw) : this.snapToStep(raw);
   }
+
+  // A managed thumb uses capture for both orientations. The native input
+  // remains the focus and keyboard surface, with no native pointer drag to
+  // continue mutating it after an authoritative reset.
+  private releaseManagedPointer() {
+    const pointer = this.managedPointer;
+    this.managedPointer = undefined;
+    if (pointer?.rail.hasPointerCapture(pointer.id)) pointer.rail.releasePointerCapture(pointer.id);
+  }
+
+  private onManagedPointerDown = (event: PointerEvent) => {
+    if (this.interactionDisabled || this.managedPointer || !event.isPrimary || event.button !== 0) return;
+    const rail = event.currentTarget as HTMLElement;
+    try {
+      rail.setPointerCapture(event.pointerId);
+    } catch {
+      return;
+    }
+    this.managedPointer = { rail, id: event.pointerId };
+    this.el.shadowRoot?.querySelector<HTMLInputElement>('.md-slider__input')?.focus({ preventScroll: true });
+    this.pressingThumb = 'single';
+    this.mdDragStart.emit({ thumb: 'single', ...this.singleDetail() });
+    this.onManagedPointerMove(event);
+  };
+
+  private onManagedPointerMove = (event: PointerEvent) => {
+    if (this.managedPointer?.id !== event.pointerId || this.interactionDisabled) return;
+    this.value = this.pointerToValue(event.clientX, event.clientY);
+    this.syncCssVars();
+    this.mdInput.emit(this.singleDetail());
+    event.preventDefault();
+  };
+
+  private onManagedPointerUp = (event: PointerEvent) => {
+    if (this.managedPointer?.id !== event.pointerId) return;
+    if (this.interactionDisabled) {
+      this.restoreManagedCommit();
+      return;
+    }
+    this.releaseManagedPointer();
+    this.pressingThumb = null;
+    this.emitSingleChange();
+    this.mdDragEnd.emit({ thumb: 'single', ...this.singleDetail() });
+  };
+
+  private onManagedPointerCancel = (event: PointerEvent) => {
+    if (this.managedPointer?.id === event.pointerId) this.restoreManagedCommit();
+  };
 
   // ── Range pointer interaction ───────────────────────────
 
@@ -741,13 +939,12 @@ export class MdSlider {
     this.mdBlur.emit({ thumb: which });
   };
 
-  private static SLIDER_KEYS = new Set([
-    'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown',
-    'Home', 'End', 'PageUp', 'PageDown',
-  ]);
-
   private onInputKeyDown = (which: 'single' | 'start' | 'end') => (e: KeyboardEvent) => {
-    if (!MdSlider.SLIDER_KEYS.has(e.key)) return;
+    if (!SLIDER_KEYS.has(e.key)) return;
+    if (this.managedPointer || (this.managedSingle && this.interactionDisabled)) {
+      e.preventDefault();
+      return;
+    }
     if (!this.pressingThumb) {
       this.pressingThumb = which;
       const detail: MdSliderDragDetail = this.range
@@ -758,7 +955,7 @@ export class MdSlider {
   };
 
   private onInputKeyUp = (which: 'single' | 'start' | 'end') => (e: KeyboardEvent) => {
-    if (!MdSlider.SLIDER_KEYS.has(e.key)) return;
+    if (this.managedPointer || (this.managedSingle && this.interactionDisabled) || !SLIDER_KEYS.has(e.key)) return;
     this.pressingThumb = null;
     const detail: MdSliderDragDetail = this.range
       ? { thumb: which, value: which === 'start' ? this.displayStart : this.displayEnd, valueStart: this.displayStart, valueEnd: this.displayEnd }
@@ -798,6 +995,7 @@ export class MdSlider {
 
   render() {
     const vertical = this.orientation === 'vertical';
+    const disabled = this.interactionDisabled;
     const bubble = this.showBubble;
     const insetArea = this.insetArea;
     const orientVertical = vertical ? { orient: 'vertical' as const } : {};
@@ -815,20 +1013,21 @@ export class MdSlider {
           'md-slider--horizontal': !vertical,
           'md-slider--centered': this.isCentered,
           'md-slider--range': this.range,
+          'md-slider--managed': this.managedSingle,
           'md-slider--stops': this.showStops,
           'md-slider--inset': insetArea,
-          'md-slider--disabled': this.disabled,
+          'md-slider--disabled': disabled,
         }}
         aria-orientation={vertical ? 'vertical' : 'horizontal'}
       >
         <div class="md-slider__surface" part="surface">
           <div
             class="md-slider__rail"
-            onPointerDown={this.range ? this.onRangeRailPointerDown : vertical ? this.onVerticalRailPointerDown : undefined}
-            onPointerMove={this.range ? this.onRangeRailPointerMove : vertical ? this.onVerticalRailPointerMove : undefined}
-            onPointerUp={this.range ? this.onRangeRailPointerUp : vertical ? this.onVerticalRailPointerUp : undefined}
-            onPointerCancel={this.range ? this.onRangeRailPointerUp : vertical ? this.onVerticalRailPointerUp : undefined}
-            onLostPointerCapture={this.range ? this.onRangeRailLostPointerCapture : vertical ? this.onVerticalRailLostPointerCapture : undefined}
+            onPointerDown={this.managedSingle ? this.onManagedPointerDown : this.range ? this.onRangeRailPointerDown : vertical ? this.onVerticalRailPointerDown : undefined}
+            onPointerMove={this.managedSingle ? this.onManagedPointerMove : this.range ? this.onRangeRailPointerMove : vertical ? this.onVerticalRailPointerMove : undefined}
+            onPointerUp={this.managedSingle ? this.onManagedPointerUp : this.range ? this.onRangeRailPointerUp : vertical ? this.onVerticalRailPointerUp : undefined}
+            onPointerCancel={this.managedSingle ? this.onManagedPointerCancel : this.range ? this.onRangeRailPointerUp : vertical ? this.onVerticalRailPointerUp : undefined}
+            onLostPointerCapture={this.managedSingle ? this.onManagedPointerCancel : this.range ? this.onRangeRailLostPointerCapture : vertical ? this.onVerticalRailLostPointerCapture : undefined}
           >
             <div class="md-slider__track" part="track">
               <div class="md-slider__track-inactive" part="track-inactive"></div>
@@ -972,7 +1171,7 @@ export class MdSlider {
                     max={this.max}
                     step={this.step}
                     value={val}
-                    disabled={this.disabled}
+                    disabled={disabled}
                     aria-label={this.inputAriaLabel(true)}
                     aria-valuemin={this.min}
                     aria-valuemax={this.max}
@@ -1002,6 +1201,7 @@ export class MdSlider {
   }
 
   disconnectedCallback() {
+    if (this.managedPointer) this.restoreManagedCommit();
     disconnectInteractionMotion(this);
   }
 

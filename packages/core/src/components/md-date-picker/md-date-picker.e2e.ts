@@ -28,6 +28,46 @@ async function clickPickerPart(page: E2EPage, selector: string) {
 }
 
 describe('md-date-picker (e2e)', () => {
+  it('flushes localized trigger text and replaces an invalid draft on an equal controlled write', async () => {
+    const page = await newE2EPage();
+    await page.setContent('<form><md-date-picker name="date" required locale="de-DE" value="2024-02-28"></md-date-picker></form>');
+    const result = await page.evaluate(async () => {
+      const picker = document.querySelector<HTMLElement & {
+        value: string;
+        commitDraft(): Promise<void>;
+        setCommittedValue(value: string): Promise<void>;
+      }>('md-date-picker')!;
+      const field = picker.shadowRoot!.querySelector('md-text-field[part="field"]')!;
+      const input = field.shadowRoot!.querySelector('input')!;
+      const edit = (value: string) => {
+        input.value = value;
+        input.dispatchEvent(new InputEvent('input', { bubbles: true, composed: true }));
+      };
+      const entry = () => new FormData(picker.closest('form')!).get('date');
+      input.focus();
+      edit('31.02.2024');
+      await picker.commitDraft();
+      const invalid = [picker.value, input.value, picker.getAttribute('data-awc-date-draft'), entry()];
+      await picker.setCommittedValue('2024-02-28');
+      const reset = [input.value, picker.hasAttribute('data-awc-date-draft')];
+      await picker.setCommittedValue('');
+      edit('29.02.2024');
+      const form = picker.closest('form')!;
+      let nativeDate: FormDataEntryValue | null = null;
+      form.addEventListener('submit', event => {
+        event.preventDefault();
+        nativeDate = entry();
+      }, { once: true });
+      form.requestSubmit();
+      return { invalid, reset, committed: [picker.value, input.value, nativeDate] };
+    });
+    expect(result).toEqual({
+      invalid: ['2024-02-28', '31.02.2024', 'invalid', '2024-02-28'],
+      reset: ['28.02.2024', false],
+      committed: ['2024-02-29', '29.02.2024', '2024-02-29'],
+    });
+  });
+
   it.each([
     ['modal', 'md-date-picker-scale', 'md-date-picker-fade-in'],
     ['docked', 'md-date-picker-selection-bloom-in', null],

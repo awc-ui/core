@@ -1,5 +1,6 @@
+import { notifyFormLifecycle } from '../../utils/form-lifecycle';
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
-import { AttachInternals, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, forceUpdate, h } from '@stencil/core';
+import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, forceUpdate, h } from '@stencil/core';
 import { LazyLoadingIndicator } from '../../utils/lazy-loading-indicator';
 import {
   collectOptions,
@@ -570,10 +571,12 @@ export class MdMultiSelect {
   formResetCallback() {
     this.inlineValidation.reset();
     this.value = [...this.defaultValue];
+    notifyFormLifecycle(this.el, 'formReset', null);
   }
 
   /** Submit each selected value under `name` as a repeated form field. */
   @Watch('value')
+  @Watch('name')
   syncFormValue() {
     this.updateSelectedLabels();
     this.updateValidity();
@@ -1065,7 +1068,25 @@ export class MdMultiSelect {
 
     return (
       <md-text-field
-        ref={(el) => (this.fieldEl = el as HTMLElement)}
+        ref={(el) => {
+          this.fieldEl = el as HTMLElement;
+          // Preserve initial content if the nested field upgrades first. Client
+          // selection changes remain property writes, never value reflection.
+          if (Build.isServer && el) {
+            el.setAttribute('value', displayValue);
+            el.setAttribute('label', this.label);
+            el.setAttribute('variant', this.variant);
+            el.setAttribute('readonly', '');
+            el.setAttribute('placeholder', hasValue ? '' : this.placeholder);
+            if (this.error || this.validationMessage) el.setAttribute('error', '');
+            else el.removeAttribute('error');
+            el.setAttribute('error-text', this.errorText || this.validationMessage);
+            el.setAttribute('supporting-text', this.supportingText);
+            if (this.reserveSupportingSpace) el.setAttribute('reserve-supporting-space', '');
+            else el.removeAttribute('reserve-supporting-space');
+            if (this.required) el.setAttribute('required', '');
+          }
+        }}
         id={this.triggerId}
         class="md-multi-select__field"
         part="field"
@@ -1228,6 +1249,7 @@ export class MdMultiSelect {
       // toggle a misleading "active"/selected state; only ✕ removes it.
       selectable={false}
       label={opt.label}
+      ref={(el) => { if (Build.isServer && el) el.setAttribute('label', opt.label); }}
       disabled={this.isDisabled}
       removable={!this.isDisabled}
       onMdRemove={this.removeValue(opt.value)}
@@ -1376,6 +1398,7 @@ export class MdMultiSelect {
             // toggle a misleading "active"/selected state; only ✕ removes it.
             selectable={false}
             label={opt.label}
+            ref={(el) => { if (Build.isServer && el) el.setAttribute('label', opt.label); }}
             disabled={this.isDisabled}
             removable={!this.isDisabled}
             onMdRemove={this.removeValue(opt.value)}

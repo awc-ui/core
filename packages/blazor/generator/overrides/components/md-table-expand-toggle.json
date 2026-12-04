@@ -1,0 +1,19 @@
+{
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "parent": "md-table",
+  "discovery": "direct",
+  "properties": {
+    "buttonLabel": {
+      "class": "consumer"
+    },
+    "icon": {
+      "class": "consumer"
+    }
+  },
+  "events": {},
+  "slots": {},
+  "methods": {}
+}

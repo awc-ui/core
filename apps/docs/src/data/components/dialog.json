@@ -242,8 +242,7 @@
     }
   ],
   "dependencies": [
-    "md-button",
-    "md-text-field"
+    "md-button"
   ],
   "dataTypes": [],
   "callableProps": [],

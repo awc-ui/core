@@ -1,0 +1,57 @@
+<main>
+    <h1>Experimental MdSplitButton lab</h1>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+
+    <section data-testid="split-button-control">
+        @{
+#pragma warning disable AWC1112
+        }
+        <MdSplitButton Label="Save"
+                       MenuLabel="@_menuLabel"
+                       Controls="save-menu" aria-describedby="save-help"
+                       Disabled="@_disabled"
+                       SoftDisabled="@_softDisabled"
+                       CancelClick="@_cancelClick"
+                       TrailingChecked="@_trailingChecked"
+                       data-cancel="@(_cancelClick ? "true" : "false")"
+                       OnMdLeadingClick="HandleLeadingClick"
+                       OnMdTrailingClick="HandleTrailingClick" />
+        @{
+#pragma warning restore AWC1112
+        }
+    </section>
+
+    <button type="button" @onclick="() => _disabled = !_disabled">Toggle disabled</button>
+    <button type="button" @onclick="() => _softDisabled = !_softDisabled">Toggle soft disabled</button>
+    <button type="button" @onclick="() => _cancelClick = !_cancelClick">Toggle cancellation</button>
+    <button type="button" @onclick='() => _menuLabel = "Save options"'>Rename menu trigger</button>
+    <button type="button" @onclick="() => _trailingChecked = true">Apply checked snapshot</button>
+
+    <p id="save-help">Save the current document.</p>
+    @if (_showMenu)
+    {
+        <div id="save-menu" role="menu">Save menu</div>
+    }
+
+    <button type="button" @onclick="() => _showMenu = !_showMenu">Toggle popup fixture</button>
+
+    <p>Leading commands <output data-testid="leading-commands">@_leadingCommands</output></p>
+    <p>Trailing commands <output data-testid="trailing-commands">@_trailingResults.Count</output></p>
+    <p>Trailing results <output data-testid="trailing-results">@string.Join(", ", _trailingResults)</output></p>
+</main>
+
+@code {
+    private bool _showMenu;
+    private bool _disabled;
+    private bool _softDisabled;
+    private bool _cancelClick;
+    private bool _trailingChecked;
+    private string _menuLabel = "More save options";
+    private int _leadingCommands;
+    private readonly List<string> _trailingResults = [];
+
+    private void HandleLeadingClick(MdSplitButtonLeadingClickEventArgs _) => _leadingCommands++;
+
+    private void HandleTrailingClick(MdSplitButtonTrailingClickEventArgs args) =>
+        _trailingResults.Add(args.Checked ? "true" : "false");
+}

@@ -1,3 +1,4 @@
+import { Build, h } from '@stencil/core';
 import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { MdDatePicker } from './md-date-picker';
 import { MdTextField } from '../md-text-field/md-text-field';
@@ -8,6 +9,9 @@ import { MdMenuItem } from '../md-menu-item/md-menu-item';
 import { MdButton } from '../md-button/md-button';
 import { MdTooltip } from '../md-tooltip/md-tooltip';
 import * as ripple from '../../utils/ripple';
+
+// Ordinary spec pages model the browser; explicit SSR tests opt in below.
+beforeEach(() => { Build.isServer = false; });
 
 describe('md-date-picker', () => {
   let originalAnimateDescriptor: PropertyDescriptor | undefined;
@@ -2822,6 +2826,45 @@ describe('md-date-picker', () => {
       expect(openBtn?.classList.contains('md-icon-button--tonal')).toBe(true);
     });
 
+    it('retains a pending trigger draft while unfocused and when focus is restored', async () => {
+      const page = await create('<md-date-picker variant="modal-input" locale="de-DE" value="2024-02-28"></md-date-picker>');
+      const tf = textField(page) as HTMLElement;
+      const change = jest.fn();
+      page.root?.addEventListener('mdChange', change);
+      // A restored raw editor is still an uncommitted draft, even before focus returns.
+      tf.dispatchEvent(new CustomEvent('mdInput', { detail: '29.02.2024', bubbles: true }));
+      await page.waitForChanges();
+      expect(textFieldInput(page)?.value).toBe('29.02.2024');
+      tf.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+      await page.waitForChanges();
+      expect(textFieldInput(page)?.value).toBe('29.02.2024');
+      tf.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+      await page.waitForChanges();
+      expect(textFieldInput(page)?.value).toBe('29.02.2024');
+      expect(page.rootInstance.value).toBe('2024-02-28');
+      expect(change).not.toHaveBeenCalled();
+      tf.dispatchEvent(new CustomEvent('mdChange', { detail: '29.02.2024', bubbles: true }));
+      await page.waitForChanges();
+      expect(page.rootInstance.value).toBe('2024-02-29');
+      expect(change).toHaveBeenCalledTimes(1);
+      expect(page.root?.hasAttribute('data-awc-date-draft')).toBe(false);
+    });
+
+    it('restoring focus does not discard an invalid pending trigger draft or bypass validation', async () => {
+      const page = await create('<md-date-picker variant="modal-input" locale="de-DE" value="2024-02-28"></md-date-picker>');
+      const tf = textField(page) as HTMLElement;
+      tf.dispatchEvent(new CustomEvent('mdInput', { detail: 'not a date', bubbles: true }));
+      tf.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+      await page.waitForChanges();
+      expect(textFieldInput(page)?.value).toBe('not a date');
+      tf.dispatchEvent(new CustomEvent('mdChange', { detail: 'not a date', bubbles: true }));
+      await page.waitForChanges();
+      expect(page.rootInstance.error).toBe(true);
+      expect(page.rootInstance.value).toBe('2024-02-28');
+      expect(page.root?.getAttribute('data-awc-date-draft')).toBe('invalid');
+      expect(textFieldInput(page)?.value).toBe('not a date');
+    });
+
     it('modal-input keeps raw typed value until blur', async () => {
       const page = await create('<md-date-picker variant="modal-input"></md-date-picker>');
       await page.waitForChanges();
@@ -3686,5 +3729,34 @@ describe('md-date-picker', () => {
       expect(popup?.style.left).toBe(`${expectedLeft}px`);
       expect(popup?.style.insetInlineStart).toBe('');
     });
+  });
+});
+
+
+describe('md-date-picker nested SSR initialization', () => {
+  it('serializes initial child content before independent child upgrade', async () => {
+    const server = Build.isServer;
+    try {
+      Build.isServer = true;
+      const page = await newSpecPage({ components: [MdDatePicker, MdTextField], hydrateServerSide: true,
+        template: () => h('md-date-picker', { label: 'Date', value: '2024-02-28', locale: 'de-DE' }), });
+      const field = (page.root!.shadowRoot ?? page.root!).querySelector('md-text-field')!;
+      expect(field.getAttribute('label')).toBe('Date');
+      expect(field.getAttribute('value')).toBe('28.02.2024');
+    } finally { Build.isServer = server; }
+  });
+
+  it('does not reflect later client values onto the nested host', async () => {
+    const server = Build.isServer;
+    try {
+      Build.isServer = false;
+      const page = await newSpecPage({ components: [MdDatePicker, MdTextField],
+        template: () => h('md-date-picker', { label: 'Date', value: '2024-02-28', locale: 'de-DE' }), });
+      const field = (page.root!.shadowRoot ?? page.root!).querySelector('md-text-field')!;
+      expect(field.hasAttribute('value')).toBe(false);
+      (page.root as HTMLMdDatePickerElement).value = '2024-02-29';
+      await page.waitForChanges();
+      expect(field.hasAttribute('value')).toBe(false);
+    } finally { Build.isServer = server; }
   });
 });

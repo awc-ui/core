@@ -149,12 +149,16 @@ export class MdTransferList {
   @State() private sourceQuery: string = '';
   @State() private targetQuery: string = '';
 
+  @Watch('items')
   @Watch('value')
   syncCheckedSets() {
-    // Drop any checked items that no longer exist on the side they came from.
-    const known = new Set(this.itemList.map((i) => i.value));
-    this.sourceChecked = new Set(Array.from(this.sourceChecked).filter((v) => known.has(v)));
-    this.targetChecked = new Set(Array.from(this.targetChecked).filter((v) => known.has(v)));
+    // A check belongs to an eligible key on its current side, even after a reorder.
+    const enabled = new Set(this.itemList.filter(item => !item.disabled).map(item => item.value));
+    const target = new Set(this.value);
+    const sourceChecked = new Set([...this.sourceChecked].filter(key => enabled.has(key) && !target.has(key)));
+    const targetChecked = new Set([...this.targetChecked].filter(key => enabled.has(key) && target.has(key)));
+    if (sourceChecked.size !== this.sourceChecked.size) this.sourceChecked = sourceChecked;
+    if (targetChecked.size !== this.targetChecked.size) this.targetChecked = targetChecked;
   }
 
   /** Move selected items to the target side. */
@@ -246,7 +250,7 @@ export class MdTransferList {
   private toggleItem = (side: 'source' | 'target', val: string) => {
     if (this.disabled) return;
     const item = this.itemList.find((i) => i.value === val);
-    if (item?.disabled) return;
+    if (!item || item.disabled || this.value.includes(val) !== (side === 'target')) return;
     const set = new Set(side === 'source' ? this.sourceChecked : this.targetChecked);
     if (set.has(val)) set.delete(val);
     else set.add(val);
@@ -382,7 +386,7 @@ export class MdTransferList {
               onKeyDown={(e: KeyboardEvent) => {
                 if (e.key === ' ' || e.key === 'Enter') {
                   e.preventDefault();
-                  this.toggleItem(side, item.value);
+                  if (!e.repeat) this.toggleItem(side, item.value);
                 }
               }}
               tabindex={item.disabled || this.disabled ? '-1' : '0'}

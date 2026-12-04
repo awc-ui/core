@@ -1,0 +1,80 @@
+<PageTitle>Experimental MdBadge lab</PageTitle>
+
+<main class="lab badge-lab">
+    <header class="lab-header">
+        <h1>Badges</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="badge-examples">
+        <h2 class="card-heading" id="badge-examples">Badge examples</h2>
+        <div class="badge-examples">
+            <div class="badge-anchor" data-testid="badge-rectangle">
+                <button type="button" class="badge-inbox" aria-label="@InboxName" @onclick="OpenInbox">Inbox</button>
+                @{
+#pragma warning disable AWC1117
+                }
+                <MdBadge Variant="@(_small ? MdBadgeVariant.Small : MdBadgeVariant.Large)" Value="@_value"
+                         Max="@_max" Icon="@_icon" Density="@_density" hidden="@_hidden" />
+                @{
+#pragma warning restore AWC1117
+                }
+            </div>
+
+            <div class="badge-avatar">
+                <div class="badge-anchor badge-circle" data-testid="badge-circle">
+                    <span aria-hidden="true">AL</span>
+                    @{
+#pragma warning disable AWC1117
+                    }
+                    <MdBadge Variant="MdBadgeVariant.Small" Shape="@(_corner ? MdBadgeShape.Rect : MdBadgeShape.Circle)"
+                             aria-labelledby="badge-profile-name" />
+                    @{
+#pragma warning restore AWC1117
+                    }
+                </div>
+                <span id="badge-profile-name">Ada has an unread notification</span>
+            </div>
+        </div>
+
+        <div class="toolbar" aria-label="Badge controls">
+            <button type="button" @onclick="Increment">Add unread</button>
+            <button type="button" @onclick="CapCount">Cap at 9</button>
+            <button type="button" @onclick="SetText">Use text</button>
+            <button type="button" @onclick="ClearValue">Clear value</button>
+            <button type="button" @onclick="ToggleIcon">Toggle icon</button>
+            <button type="button" @onclick="ToggleVariant">Toggle dot</button>
+            <button type="button" @onclick="ToggleDensity">Toggle density</button>
+            <button type="button" @onclick="ToggleAnchor">Toggle circle anchor</button>
+            <button type="button" @onclick="ToggleHidden">Toggle visibility</button>
+        </div>
+    </section>
+
+    <div class="control-card model-row">
+        <span>Inbox activations</span>
+        <output data-testid="inbox-activations">@_inboxActivations</output>
+    </div>
+</main>
+
+@code {
+    private string _value = "98";
+    private int _max = 99;
+    private int _density;
+    private string _icon = "";
+    private int _inboxActivations;
+    private bool _small;
+    private bool _corner;
+    private bool _hidden;
+
+    private string InboxName => int.TryParse(_value, out _) ? $"Inbox, {_value} unread" : "Inbox";
+    private void OpenInbox() => _inboxActivations++;
+    private void Increment() => _value = int.TryParse(_value, out var value) ? (value + 1).ToString() : "1";
+    private void CapCount() => _max = 9;
+    private void SetText() => _value = "READY";
+    private void ClearValue() => _value = "";
+    private void ToggleIcon() => _icon = _icon.Length == 0 ? "warning" : "";
+    private void ToggleVariant() => _small = !_small;
+    private void ToggleDensity() => _density = _density == 0 ? -3 : 0;
+    private void ToggleAnchor() => _corner = !_corner;
+    private void ToggleHidden() => _hidden = !_hidden;
+}

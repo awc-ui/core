@@ -60,11 +60,11 @@
 .md-navigation-bar__container {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: stretch;
   justify-content: space-around;
   inline-size: 100%;
   min-block-size: max(48px, calc(var(--_container-height) + var(--md-sys-density-scale, 0) * 4px));
-  block-size: max(48px, calc(var(--_container-height) + var(--md-sys-density-scale, 0) * 4px));
   box-sizing: border-box;
 }
 
@@ -76,7 +76,8 @@
    ========================================================== */
 ::slotted(md-navigation-tab) {
   flex: 1 1 0;
-  min-inline-size: 64px;
+  min-inline-size: min(64px, 100%);
+  min-block-size: max(48px, calc(var(--_container-height) + var(--md-sys-density-scale, 0) * 4px));
 }
 
 /* ==========================================================

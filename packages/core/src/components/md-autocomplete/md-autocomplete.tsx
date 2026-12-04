@@ -1,8 +1,9 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
 import { readSsrInitialValues } from '../../utils/json-prop';
-import { AttachInternals, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, forceUpdate, h } from '@stencil/core';
+import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, forceUpdate, h } from '@stencil/core';
 import { LazyLoadingIndicator } from '../../utils/lazy-loading-indicator';
 import { setFormValue, checkValidityOf, reportValidityOf, getValidityOf, InlineValidationPresenter } from '../../utils/form';
+import { notifyFormLifecycle } from '../../utils/form-lifecycle';
 import {
   collectOptions,
   SelectOptionData,
@@ -305,6 +306,7 @@ export class MdAutocomplete {
   /** True once the user typed since the menu opened — before that the full
    *  list shows (reopening a committed single value must not filter to it). */
   private typedSinceOpen = false;
+  private closingQuery?: string;
 
   /** Monotonic guard: only the NEWEST load may commit its results (a dataset
    *  replaced mid-pack must not interleave or resurrect stale state). */
@@ -486,7 +488,7 @@ export class MdAutocomplete {
 
   /** The active filter query: only what the user typed since open counts. */
   private get query(): string {
-    return this.typedSinceOpen ? this.inputValue.trim() : '';
+    return this.closingQuery ?? (this.typedSinceOpen ? this.inputValue.trim() : '');
   }
 
   private get filteredOptions(): SelectOptionData[] {
@@ -581,6 +583,9 @@ export class MdAutocomplete {
     this.typedSinceOpen = false;
     clearTimeout(this.searchDebounce);
     if (this.vc.active) this.vc.setQuery('');
+    if (!this.multiple && typeof this.value === 'string') {
+      notifyFormLifecycle(this.el, 'formReset', this.value);
+    }
   }
 
   @Watch('value')
@@ -720,9 +725,25 @@ export class MdAutocomplete {
   private _syncGuard = false;
   private _lastEmit: 'open' | 'close' | null = null;
 
+  @Watch('disabled')
+  @Watch('softDisabled')
+  closeDisabledMenu() {
+    if (this.disabled || this.softDisabled) this.open = false;
+  }
+
   @Watch('open')
   syncMenu(open: boolean) {
-    if (!open) this.cancelListFocus();
+    if (open) {
+      this.closingQuery = undefined;
+    } else {
+      this.cancelListFocus();
+      if (!this._syncGuard) {
+        // Keep the old rows during the fade. A reopen can interrupt the fade
+        // and skip mdClose, so clear the active filter here.
+        this.closingQuery = this.query;
+      }
+      this.typedSinceOpen = false;
+    }
     if (this._syncGuard || !this.menuEl) return;
     if (open) {
       // Focus stays in the input — typing keeps filtering.
@@ -776,6 +797,7 @@ export class MdAutocomplete {
     }
     // Reset the typing gate on close, so REOPENING shows the full list (a
     // committed single value must not filter the list down to itself).
+    this.closingQuery = undefined;
     this.typedSinceOpen = false;
     this.vc.detachViewport();
     this.vpWired = false;
@@ -852,7 +874,7 @@ export class MdAutocomplete {
   private pick(value: string, label: string, disabled: boolean | undefined, e?: CustomEvent) {
     // Composed mdClick would otherwise leak to host listeners.
     e?.stopPropagation();
-    if (disabled) return;
+    if (disabled || this.disabled || this.softDisabled) return;
     if (this.multiple) {
       const current = this.selectedArray;
       const exists = current.includes(value);
@@ -949,6 +971,7 @@ export class MdAutocomplete {
   }
 
   private handleFieldInput = (e: CustomEvent<string>) => {
+    if (this.disabled || this.softDisabled) return;
     this.cancelListFocus();
     this.applyTyped(e.detail ?? '');
   };
@@ -957,7 +980,7 @@ export class MdAutocomplete {
    *  an editable combobox keeps TYPING in the input — refocus it and extend
    *  the query instead of letting md-menu's typeahead swallow the key. */
   private handleListboxKeyDown = (e: KeyboardEvent) => {
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (this.disabled || this.softDisabled || e.isComposing || e.ctrlKey || e.metaKey || e.altKey) return;
     const isPrintable = e.key.length === 1;
     if (!isPrintable && e.key !== 'Backspace') return;
     e.preventDefault();
@@ -999,7 +1022,15 @@ export class MdAutocomplete {
   }
 
   private handleFieldKeyDown = (e: KeyboardEvent) => {
-    if (this.disabled || this.softDisabled) return;
+    if (e.isComposing || this.disabled || this.softDisabled) return;
+    if (!this.multiple && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
+      const committed = typeof this.value === 'string' && this.value
+        ? this.labelMap.get(this.value) ?? this.value : '';
+      // A controlled/restored query can predate our input listeners. Resume
+      // its filter on this real navigation request without replaying input,
+      // opening during adoption, or treating the committed label as a query.
+      if (this.inputValue !== committed) this.typedSinceOpen = true;
+    }
     switch (e.key) {
       case 'ArrowDown':
         e.preventDefault();
@@ -1144,7 +1175,25 @@ export class MdAutocomplete {
   private renderTrigger() {
     return (
       <md-text-field
-        ref={(el) => (this.fieldEl = el as HTMLElement)}
+        ref={(el) => {
+          this.fieldEl = el as HTMLElement;
+          // Nested children can upgrade before their parent. Serialize only the
+          // server's initial content; later typed values remain properties.
+          if (Build.isServer && el) {
+            el.setAttribute('value', this.inputValue);
+            el.setAttribute('label', this.label);
+            el.setAttribute('variant', this.variant);
+            if (this.softDisabled) el.setAttribute('readonly', '');
+            if (this.error || this.validationMessage) el.setAttribute('error', '');
+            else el.removeAttribute('error');
+            el.setAttribute('error-text', this.errorText || this.validationMessage);
+            el.setAttribute('supporting-text', this.supportingText);
+            if (this.reserveSupportingSpace) el.setAttribute('reserve-supporting-space', '');
+            else el.removeAttribute('reserve-supporting-space');
+            el.setAttribute('placeholder', this.placeholder);
+            if (this.required) el.setAttribute('required', '');
+          }
+        }}
         id={this.triggerId}
         class="md-autocomplete__field"
         part="field"
@@ -1153,6 +1202,7 @@ export class MdAutocomplete {
         placeholder={this.placeholder}
         value={this.inputValue}
         disabled={this.disabled}
+        readOnly={this.softDisabled}
         error={this.error || !!this.validationMessage}
         errorText={this.errorText || this.validationMessage}
         reserveSupportingSpace={this.reserveSupportingSpace}

@@ -1,0 +1,63 @@
+
+<h1>Tabs ownership acceptance</h1>
+<p id="tabs-runtime">@RendererInfo.Name</p>
+
+<MdTabs id="declarative-tabs" @bind-ActiveTabIndex="_active" OnStructureChanged="RecordStructure" OnMdTabChange="RecordCommand">
+    @if (_prepend)
+    {
+        <MdTab Key="zero" Label="Zero" />
+    }
+    @if (_first)
+    {
+        <MdTab Key="one" Label="One" />
+    }
+    @if (_inserted)
+    {
+        <MdTab Key="two" Label="Two" />
+    }
+    <MdTab Key="three" Label="@(_renamed ? "Three updated" : "Three")" />
+    <MdTab Key="four" Label="Four" />
+    @if (_append)
+    {
+        <MdTab Key="five" Label="Five" />
+    }
+</MdTabs>
+<button id="tabs-prepend" @onclick="() => _prepend = true">Prepend Zero</button>
+<button id="tabs-append" @onclick="() => _append = true">Append Five</button>
+<button id="tabs-reset-ends" @onclick="ResetEnds">Remove Zero and Five</button>
+<button id="tabs-insert" @onclick="() => _inserted = true">Insert Two</button>
+<button id="tabs-rename" @onclick="() => _renamed = true">Rename Three</button>
+<button id="tabs-remove-first" @onclick="() => _first = false">Remove One</button>
+<button id="tabs-remove-inserted" @onclick="() => _inserted = false">Remove Two</button>
+<output id="tabs-active">@_active</output>
+<output id="tabs-commands">@_commands</output>
+<output id="tabs-structure">@string.Join(",", _structure)</output>
+
+<MdTabs id="ordered-tabs" Tabs="_ordered" />
+<button id="tabs-reorder" @onclick="Reorder">Reorder data tabs</button>
+
+@code {
+    private bool _prepend;
+    private bool _append;
+    private bool _first = true;
+    private bool _inserted;
+    private bool _renamed;
+    private int _active;
+    private int _commands;
+    private readonly List<int> _structure = [];
+    private IReadOnlyList<MdTabData> _ordered = [
+        new("alpha", "Alpha"), new("beta", "Beta"), new("gamma", "Gamma"),
+    ];
+
+    private void RecordStructure(int index) => _structure.Add(index);
+
+    private void RecordCommand(MdTabsTabChangeEventArgs _) => _commands++;
+
+    private void ResetEnds()
+    {
+        _prepend = false;
+        _append = false;
+    }
+
+    private void Reorder() => _ordered = [_ordered[2], _ordered[0], _ordered[1]];
+}

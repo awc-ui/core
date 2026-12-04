@@ -1,0 +1,75 @@
+<PageTitle>Meter lab</PageTitle>
+
+<main class="lab meter-lab">
+    <header class="lab-header">
+        <h1>Meter</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="meter-example">
+        <h2 class="card-heading" id="meter-example">Storage usage</h2>
+        <div class="meter-preview">
+            @{
+#pragma warning disable AWC1122
+            }
+            <MdMeter Variant="@(_circular ? MdMeterVariant.Circular : MdMeterVariant.Linear)"
+                     Label="@(_blankLabel ? " " : "Storage used")" ShowLabel="true" ShowValue="true"
+                     Value="@_value" Min="20" Max="@(_inverted ? 10 : InitialMaximum ?? 120)"
+                     Size="72" Thickness="@(_thick ? 8 : 4)" Density="@(_compact ? -4 : 0)"
+                     Locale="@(_german ? "de-DE" : "en-US")" ValueText="@(_customText ? "Storage nearly full" : "")"
+                     Color="@(_brand ? "brand" : "primary")" FormatOptions="@(_showUnits ? StorageFormat : null)"
+                     style="--md-sys-color-brand: #336655; --md-sys-color-brand-container: #d3eee3" />
+            @{
+#pragma warning restore AWC1122
+            }
+            <div>Model value <output data-testid="meter-value">@_value</output></div>
+        </div>
+
+        <div class="toolbar">
+            <button type="button" @onclick="() => _value = 95">Set to 95</button>
+            <button type="button" @onclick="() => _value = 150">Exceed maximum</button>
+            <button type="button" aria-pressed="@Flag(_inverted)" @onclick="() => _inverted = !_inverted">Invert range</button>
+            <button type="button" aria-pressed="@Flag(_circular)" @onclick="() => _circular = !_circular">Circular</button>
+            <button type="button" aria-pressed="@Flag(_compact)" @onclick="() => _compact = !_compact">Compact</button>
+            <button type="button" aria-pressed="@Flag(_thick)" @onclick="() => _thick = !_thick">Thick track</button>
+            <button type="button" aria-pressed="@Flag(_brand)" @onclick="() => _brand = !_brand">Brand color</button>
+            <button type="button" aria-pressed="@Flag(_german)" @onclick="() => _german = !_german">German format</button>
+            <button type="button" aria-pressed="@Flag(_showUnits)" @onclick="() => _showUnits = !_showUnits">Gigabytes</button>
+            <button type="button" aria-pressed="@Flag(_customText)" @onclick="() => _customText = !_customText">Custom reading</button>
+            <button type="button" aria-pressed="@Flag(_blankLabel)" @onclick="() => _blankLabel = !_blankLabel">Clear label</button>
+        </div>
+    </section>
+</main>
+
+@code {
+    private static readonly MdMeterFormatOptions StorageFormat = new()
+    {
+        Style = "unit",
+        Unit = "gigabyte",
+        MinimumFractionDigits = 1,
+        MaximumFractionDigits = 1,
+    };
+
+    [SupplyParameterFromQuery(Name = "reading")] private int? InitialReading { get; set; }
+    [SupplyParameterFromQuery(Name = "max")] private double? InitialMaximum { get; set; }
+    [SupplyParameterFromQuery(Name = "units")] private bool? InitialUnits { get; set; }
+
+    private int _value;
+    private bool _inverted;
+    private bool _circular;
+    private bool _compact;
+    private bool _thick;
+    private bool _brand;
+    private bool _german;
+    private bool _customText;
+    private bool _showUnits;
+    private bool _blankLabel;
+
+    protected override void OnInitialized()
+    {
+        _value = InitialReading ?? 45;
+        _showUnits = InitialUnits is true;
+    }
+
+    private static string Flag(bool value) => value ? "true" : "false";
+}

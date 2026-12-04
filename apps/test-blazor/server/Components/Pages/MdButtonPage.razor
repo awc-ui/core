@@ -1,0 +1,18 @@
+@page "/md-button/{Mode}/{Prerender}"
+@using Awc.Blazor.Prototype.Client.Components
+
+<PageTitle>MdButton commands</PageTitle>
+
+<MdButtonLab @rendermode="RenderMode" />
+
+@code {
+    [Parameter] public string Mode { get; set; } = "";
+    [Parameter] public string Prerender { get; set; } = "";
+
+    private IComponentRenderMode RenderMode => Mode switch
+    {
+        "wasm" => new InteractiveWebAssemblyRenderMode(Prerender == "prerender-on"),
+        "auto" => new InteractiveAutoRenderMode(Prerender == "prerender-on"),
+        _ => new InteractiveServerRenderMode(Prerender == "prerender-on"),
+    };
+}

@@ -1,0 +1,21 @@
+{
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "parent": "md-stepper",
+  "discovery": "direct",
+  "properties": {
+    "active": { "class": "parent-owned" },
+    "value": { "class": "parent-owned" },
+    "density": { "class": "consumer", "type": "int", "reason": "Core uses whole-number density levels." }
+  },
+  "events": {
+    "mdStepClick": { "deferred": "Core coordinates step navigation through the parent." },
+    "mdStepNext": { "deferred": "Core handles this internal navigation request." },
+    "mdStepBack": { "deferred": "Core handles this internal navigation request." }
+  },
+  "slots": {
+    "": { "deferred": "Use ContentText for the per-step panel. Arbitrary Razor RenderFragment content is explicitly deferred." }
+  }
+}

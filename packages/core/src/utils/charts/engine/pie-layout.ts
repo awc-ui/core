@@ -820,11 +820,11 @@ export function computePieLayout(spec: PieChartSpec, theme: EngineTheme, width: 
     // Title spans the full chart width (the ring is centred below it), so align
     // within a 12px-inset band rather than the ring's plot box.
     const tt = titlePlacement(spec.titleAlign, 12, width - 24);
-    texts.push({ x: tt.x, y: 6, text: spec.title, color: theme.textColor, fontSize: theme.titleSize, fontWeight: 600, align: tt.align, baseline: 'top', key: 'title' });
+    texts.push({ x: tt.x, y: 6 + padT - 8 - titleH, text: spec.title, color: theme.textColor, fontSize: theme.titleSize, fontWeight: 600, align: tt.align, baseline: 'top', key: 'title' });
     if (spec.subtitle) {
       texts.push({
         x: tt.x,
-        y: 6 + theme.titleSize + 4,
+        y: 6 + padT - 8 - titleH + theme.titleSize + 4,
         text: spec.subtitle,
         color: theme.textColorMuted,
         fontSize: theme.labelSize,
@@ -843,6 +843,7 @@ export function computePieLayout(spec: PieChartSpec, theme: EngineTheme, width: 
     width,
     height,
     plot,
+    radialBounds: { x: cx + box.x0 * baseR, y: cy + box.y0 * baseR, width: (box.x1 - box.x0) * baseR, height: (box.y1 - box.y0) * baseR },
     background: theme.background === 'transparent' ? undefined : theme.background,
     // Leader lines ride the gridlines channel (both backends draw it as segments).
     gridlines: leaders,

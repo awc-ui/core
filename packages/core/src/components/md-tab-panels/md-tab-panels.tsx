@@ -33,6 +33,7 @@ export class MdTabPanels {
   @Prop({ reflect: true }) sizing: 'stable' | 'active' = 'stable';
 
   private tabsEl: (HTMLElement & { activeTabIndex?: number }) | null = null;
+  private tabObserver?: MutationObserver;
   private hasLoaded = false;
   private connectionGeneration = 0;
   private uid = createId('md-tab-panels');
@@ -88,13 +89,29 @@ export class MdTabPanels {
 
   private wire() {
     const tabs = this.findTabs();
-    if (this.tabsEl && this.tabsEl !== tabs) this.unwire();
-    this.tabsEl = tabs;
-    tabs?.addEventListener('mdTabChange', this.onTabChange);
+    if (this.tabsEl !== tabs) {
+      this.unwire();
+      this.tabsEl = tabs;
+      tabs?.addEventListener('mdTabChange', this.onTabChange);
+      const Observer = tabs?.ownerDocument.defaultView?.MutationObserver;
+      if (tabs && Observer) {
+        this.tabObserver = new Observer(() => this.sync());
+        // A programmatic activeTabIndex assignment updates native tab state
+        // without emitting a user mdTabChange event.
+        this.tabObserver.observe(tabs, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['active', 'aria-selected'],
+        });
+      }
+    }
     this.sync();
   }
 
   private unwire() {
+    this.tabObserver?.disconnect();
+    this.tabObserver = undefined;
     this.tabsEl?.removeEventListener('mdTabChange', this.onTabChange);
     this.tabsEl = null;
   }

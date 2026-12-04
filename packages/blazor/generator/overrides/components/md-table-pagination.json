@@ -1,0 +1,80 @@
+{
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "parent": "md-table",
+  "discovery": "direct",
+  "properties": {
+    "compact": {
+      "class": "consumer"
+    },
+    "count": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "The controlled preview counts a whole number of records."
+    },
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core accepts the integer density rungs -4 through 0."
+    },
+    "disabled": {
+      "class": "consumer"
+    },
+    "labelAll": {
+      "deferred": "The paired page state accepts explicit positive page sizes."
+    },
+    "labelDisplayedRows": {
+      "class": "consumer"
+    },
+    "labelFirstPage": {
+      "class": "consumer"
+    },
+    "labelLastPage": {
+      "class": "consumer"
+    },
+    "labelNextPage": {
+      "class": "consumer"
+    },
+    "labelPreviousPage": {
+      "class": "consumer"
+    },
+    "labelRowsPerPage": {
+      "class": "consumer"
+    },
+    "page": {
+      "deferred": "The typed table control contract supplies this state through its owning table snapshot."
+    },
+    "rowsPerPage": {
+      "deferred": "The typed table control contract supplies this state through its owning table snapshot."
+    },
+    "rowsPerPageOptions": {
+      "class": "consumer"
+    },
+    "showFirstLast": {
+      "class": "consumer"
+    }
+  },
+  "events": {
+    "mdPageChange": {
+      "deferred": "The owning table channel delivers typed commands or a single paired pagination proposal."
+    },
+    "mdRowsPerPageChange": {
+      "deferred": "The owning table channel delivers typed commands or a single paired pagination proposal."
+    }
+  },
+  "slots": {
+    "actions": {
+      "deferred": "Use typed text or the owning table control registration."
+    }
+  },
+  "methods": {
+    "goToPage": {
+      "deferred": "Update the managed state owner instead of mutating the Core control."
+    },
+    "setRowsPerPage": {
+      "deferred": "Update the managed state owner instead of mutating the Core control."
+    }
+  }
+}

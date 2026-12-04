@@ -11,8 +11,10 @@ import {
   Watch,
   Method,
   AttachInternals,
+  forceUpdate,
 } from '@stencil/core';
 import { setFormValue } from '../../utils/form';
+import { notifyFormLifecycle } from '../../utils/form-lifecycle';
 
 /**
  * `md-rating` — Material Design 3 Expressive Rating control.
@@ -130,6 +132,8 @@ export class MdRating {
   @State() private hoveredValue: number | null = null;
   @State() private focused: boolean = false;
 
+  private renderedAccessibleLabel?: string;
+
   /** Initial rating at load, restored on form reset. */
   private initialValue = 0;
 
@@ -160,6 +164,15 @@ export class MdRating {
   /** Restore the initial rating when the owning form is reset. */
   formResetCallback() {
     this.value = this.initialValue;
+    notifyFormLifecycle(this.el, 'formReset', this.value);
+  }
+
+  formStateRestoreCallback(state: string | File | FormData | null) {
+    if (typeof state !== 'string') return;
+    const value = Number(state);
+    if (!Number.isFinite(value)) return;
+    this.value = Math.min(this.max, Math.max(0, value));
+    notifyFormLifecycle(this.el, 'stateRestore', this.value);
   }
 
   /** Keep the submitted form value in sync with the rating. */
@@ -190,6 +203,15 @@ export class MdRating {
     if (value === 0) return 'Empty';
     if (value === 1) return '1 Star';
     return `${value} Stars`;
+  }
+
+  @Watch('aria-label')
+  @Watch('aria-labelledby')
+  updateAccessibleLabel() {
+    if (this.renderedAccessibleLabel !== undefined &&
+        this.resolveAccessibleLabel() !== this.renderedAccessibleLabel) {
+      forceUpdate(this);
+    }
   }
 
   /**
@@ -462,6 +484,7 @@ export class MdRating {
     // the slider ARIA is applied only in the interactive branch.
     const interactive = !this.readonly;
     const baseLabel = this.resolveAccessibleLabel();
+    this.renderedAccessibleLabel = baseLabel;
     const name = interactive
       ? baseLabel
       : `${baseLabel}: ${this.resolveLabel(value)}`;

@@ -10,6 +10,7 @@
 #                     publish-readiness checks (accepted warnings documented inline).
 #   lint            — ESLint + Stylelint + `tsc --noEmit` (no build required).
 #   changeset-check — PRs touching source must carry a changeset (scripts/check-changeset.mjs).
+#   blazor          — Awc.Blazor script, .NET, package-content and browser checks (builds and packs only).
 #
 # Notes
 # - The former standalone "build"/"test-unit" jobs were folded into "core": the old
@@ -71,6 +72,9 @@ jobs:
       - name: Check Stencil and Puppeteer browser startup compatibility
         run: node --test scripts/stencil-puppeteer-compat.test.mjs
 
+      - name: Verify documentation metadata parsing
+        run: node --test scripts/tests/generate-docs.test.mjs
+
       - name: Generate documentation and package discovery metadata
         run: pnpm generate:docs
 
@@ -92,6 +96,29 @@ jobs:
 
       - name: Initial interaction motion gate (all components, CSR and SSR)
         run: pnpm --filter @awc-ui/core test:motion
+
+      - name: Chart prerender geometry and responsive adoption
+        env:
+          CHART_PRERENDER_ARTIFACTS: ${{ runner.temp }}/core-chart-prerender
+        run: pnpm --filter @awc-ui/core test:charts:prerender
+
+      - name: Verify initial soft-disabled CSS states
+        run: pnpm --filter @awc-ui/core test:prerender:states
+
+      - name: Segment child-first prerender and Skeleton reduced motion
+        run: >-
+          pnpm --filter @awc-ui/core exec node --test
+          src/components/md-segmented-button-set/staggered-upgrade.test.mjs
+          src/components/md-skeleton/md-skeleton.styles.spec.mjs
+
+      - name: Upload chart prerender evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-chart-prerender
+          path: ${{ runner.temp }}/core-chart-prerender
+          if-no-files-found: warn
+          retention-days: 30
 
       - name: Field layout with delayed icon fonts and custom SVG slots
         run: pnpm --filter @awc-ui/core test:font-layout
@@ -472,3 +499,7 @@ jobs:
           reporter: jest-junit
           fail-on-error: true
         continue-on-error: true
+
+  blazor:
+    needs: core
+    uses: ./.github/workflows/blazor-qualification.yml

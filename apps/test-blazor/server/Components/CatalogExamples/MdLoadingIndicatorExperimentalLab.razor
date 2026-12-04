@@ -1,0 +1,51 @@
+<PageTitle>Loading indicator lab</PageTitle>
+
+<main class="lab loading-indicator-lab">
+    <header class="lab-header">
+        <h1>Loading indicator</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="loading-example">
+        <h2 class="card-heading" id="loading-example">Loading preview</h2>
+        <div class="loading-indicator-example">
+            @{
+#pragma warning disable AWC1120
+            }
+            @if (_busy)
+            {
+                <MdLoadingIndicator Variant="@(_contained ? MdLoadingIndicatorVariant.Contained : MdLoadingIndicatorVariant.Uncontained)"
+                                    Label="@(_blankLabel ? " " : _alternateLabel ? "Refreshing results" : "Loading results")" Density="@_density"
+                                    class="example-indicator" style="@(_large ? "--md-loading-indicator-size: 64px" : null)" />
+            }
+            else
+            {
+                <p>Results ready</p>
+            }
+            @{
+#pragma warning restore AWC1120
+            }
+        </div>
+
+        <div class="toolbar">
+            <button type="button" aria-pressed="@Flag(_busy)" @onclick="() => _busy = !_busy">Loading</button>
+            <button type="button" aria-pressed="@Flag(_contained)" @onclick="() => _contained = !_contained">Contained</button>
+            <button type="button" aria-pressed="@Flag(_alternateLabel)" @onclick="() => _alternateLabel = !_alternateLabel">Change label</button>
+            <button type="button" aria-pressed="@Flag(_blankLabel)" @onclick="() => _blankLabel = !_blankLabel">Clear label</button>
+            <button type="button" aria-pressed="@Flag(_density != 0)" @onclick="ToggleDensity">Compact</button>
+            <button type="button" aria-pressed="@Flag(_large)" @onclick="() => _large = !_large">Custom size</button>
+        </div>
+    </section>
+</main>
+
+@code {
+    private bool _busy = true;
+    private bool _contained;
+    private bool _alternateLabel;
+    private bool _blankLabel;
+    private bool _large;
+    private int _density;
+
+    private void ToggleDensity() => _density = _density == 0 ? -2 : 0;
+    private static string Flag(bool value) => value ? "true" : "false";
+}

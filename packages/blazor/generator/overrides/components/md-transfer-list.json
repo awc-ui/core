@@ -1,0 +1,108 @@
+{
+  "$comment": "BMAD 8.6. Shell-only Server preview; item rows are Core-owned and the target sequence commits atomically.",
+  "mode": "shell",
+  "base": "MdInputBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostAttributes": [
+    "role",
+    "aria-disabled",
+    "value",
+    "name",
+    "form"
+  ],
+  "properties": {
+    "countTemplate": {
+      "class": "consumer"
+    },
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core uses whole density levels from -4 through 0."
+    },
+    "disabled": {
+      "class": "consumer"
+    },
+    "emptyIcon": {
+      "class": "consumer"
+    },
+    "emptyText": {
+      "class": "consumer"
+    },
+    "items": {
+      "class": "semantic",
+      "owner": "forms",
+      "parameter": false
+    },
+    "moveAllLeftIcon": {
+      "class": "consumer"
+    },
+    "moveAllLeftLabel": {
+      "class": "consumer"
+    },
+    "moveAllRightIcon": {
+      "class": "consumer"
+    },
+    "moveAllRightLabel": {
+      "class": "consumer"
+    },
+    "moveLeftIcon": {
+      "class": "consumer"
+    },
+    "moveLeftLabel": {
+      "class": "consumer"
+    },
+    "moveRightIcon": {
+      "class": "consumer"
+    },
+    "moveRightLabel": {
+      "class": "consumer"
+    },
+    "searchIcon": {
+      "class": "consumer"
+    },
+    "searchable": {
+      "class": "consumer"
+    },
+    "showSelectAll": {
+      "class": "consumer"
+    },
+    "singleStepOnly": {
+      "class": "consumer"
+    },
+    "sourceSearchPlaceholder": {
+      "class": "consumer"
+    },
+    "sourceTitle": {
+      "class": "consumer"
+    },
+    "targetSearchPlaceholder": {
+      "class": "consumer"
+    },
+    "targetTitle": {
+      "class": "consumer"
+    },
+    "value": {
+      "class": "bound"
+    }
+  },
+  "events": {
+    "mdChange": {
+      "class": "value",
+      "cancel": "none",
+      "parameter": false
+    },
+    "mdMove": {
+      "deferred": "The preview binds the atomic target sequence via mdChange. Move notifications and cancellation are deferred."
+    }
+  },
+  "slots": {},
+  "methods": {
+    "moveSelectedLeft": {
+      "deferred": "Imperative moves require binding-aware qualification. Use Core keyboard actions or write Value from the model."
+    },
+    "moveSelectedRight": {
+      "deferred": "Imperative moves require binding-aware qualification. Use Core keyboard actions or write Value from the model."
+    }
+  }
+}

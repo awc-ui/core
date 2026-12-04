@@ -1,0 +1,66 @@
+{
+  "$comment": "Golden fixtures for submitAbandoned, which cancels only the matching attempt on the receiving control.",
+  "type": "submitAbandoned",
+  "direction": "toDotNet",
+  "valid": [
+    {
+      "name": "exact attempt key",
+      "message": {
+        "type": "submitAbandoned",
+        "formKey": "checkout"
+      }
+    },
+    {
+      "name": "type last",
+      "message": {
+        "formKey": "checkout",
+        "type": "submitAbandoned"
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "missing formKey",
+      "direction": "toDotNet",
+      "member": "submitAbandoned.formKey",
+      "json": "{\"type\":\"submitAbandoned\"}"
+    },
+    {
+      "name": "empty formKey",
+      "direction": "toDotNet",
+      "member": "submitAbandoned.formKey",
+      "json": "{\"type\":\"submitAbandoned\",\"formKey\":\"\"}"
+    },
+    {
+      "name": "null formKey",
+      "direction": "toDotNet",
+      "member": "submitAbandoned.formKey",
+      "json": "{\"type\":\"submitAbandoned\",\"formKey\":null}"
+    },
+    {
+      "name": "numeric formKey",
+      "direction": "toDotNet",
+      "member": "submitAbandoned.formKey",
+      "json": "{\"type\":\"submitAbandoned\",\"formKey\":1}"
+    },
+    {
+      "name": "lone surrogate formKey",
+      "direction": "toDotNet",
+      "member": "submitAbandoned.formKey",
+      "json": "{\"type\":\"submitAbandoned\",\"formKey\":\"a\\ud800\"}"
+    },
+    {
+      "name": "cut is not allowed",
+      "direction": "toDotNet",
+      "member": "submitAbandoned.*",
+      "json": "{\"type\":\"submitAbandoned\",\"formKey\":\"checkout\",\"after\":null}"
+    },
+    {
+      "name": "duplicate formKey (.NET only)",
+      "direction": "toDotNet",
+      "member": "submitAbandoned.formKey",
+      "dotnetOnly": true,
+      "json": "{\"type\":\"submitAbandoned\",\"formKey\":\"checkout\",\"formKey\":\"later\"}"
+    }
+  ]
+}

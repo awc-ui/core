@@ -1,0 +1,85 @@
+@switch (Tag)
+{
+    case "md-segmented-button-set":
+    case "md-segmented-button":
+        <section class="example-content">
+            <MdSegmentedButtonSet aria-label="Project view" @bind-Value="_views">
+                <MdSegmentedButton Value="list" Label="List" Icon="list" />
+                <MdSegmentedButton Value="grid" Label="Grid" Icon="grid_view" />
+            </MdSegmentedButtonSet>
+            <output data-testid="managed-value" aria-live="polite">C# model: @(string.Join(", ", _views))</output>
+        </section>
+        break;
+    case "md-tabs":
+    case "md-tab":
+    case "md-tab-panels":
+    case "md-tab-panel":
+        <section class="example-content">
+            <MdTabs AriaLabel="Project sections" @bind-ActiveTabIndex="_tab">
+                <ChildContent>
+                    <MdTab Key="overview" Label="Overview" />
+                    <MdTab Key="activity" Label="Activity" />
+                </ChildContent>
+                <Panels>
+                    <MdTabPanels>
+                        <MdTabPanel Key="overview" Text="Project overview" />
+                        <MdTabPanel Key="activity" Text="Recent project activity" />
+                    </MdTabPanels>
+                </Panels>
+            </MdTabs>
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_tab)</output>
+        </section>
+        break;
+    case "md-navigation-bar":
+    case "md-navigation-tab":
+        <section class="example-content">
+            <MdNavigationBar aria-label="Destinations" ActiveIndex="_destination">
+                <MdNavigationTab Key="home" Label="Home" Icon="home" OnMdTabClick="() => _destination = 0" />
+                <MdNavigationTab Key="projects" Label="Projects" Icon="folder" OnMdTabClick="() => _destination = 1" />
+            </MdNavigationBar>
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_destination)</output>
+        </section>
+        break;
+    case "md-navigation-rail":
+    case "md-navigation-rail-tab":
+        <section class="example-content">
+            <MdNavigationRail Label="Workspace" OnMdTabChange="args => _rail = args.Value">
+                <MdNavigationRailTab Value="home" Label="Home" Icon="home" />
+                <MdNavigationRailTab Value="projects" Label="Projects" Icon="folder" />
+            </MdNavigationRail>
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_rail)</output>
+        </section>
+        break;
+    case "md-breadcrumbs":
+    case "md-breadcrumb-item":
+        <section class="example-content">
+            <MdBreadcrumbs OnItemSelect="Record">
+                <MdBreadcrumbItem Key="home" Label="Home" />
+                <MdBreadcrumbItem Key="projects" Label="Projects" />
+                <MdBreadcrumbItem Key="aurora" Label="Aurora" />
+            </MdBreadcrumbs>
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-stepper":
+    case "md-step":
+        <section class="example-content">
+            <MdStepper Label="Project setup" @bind-Value="_step">
+                <MdStep Key="details" Label="Details" ContentText="Describe your project." />
+                <MdStep Key="review" Label="Review" ContentText="Review your project." />
+            </MdStepper>
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_step)</output>
+        </section>
+        break;
+}
+
+@code {
+    [Parameter, EditorRequired] public string Tag { get; set; } = "";
+    private string[] _views = ["list"];
+    private int _tab;
+    private int _destination;
+    private string _rail = "home";
+    private int _actions;
+    private void Record() => _actions++;
+    private string _step = "details";
+}

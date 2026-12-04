@@ -113,6 +113,12 @@ export class MdTableRow {
   @Method()
   async toggle(): Promise<void> {
     if (!this.expandable) return;
+    if (this.el.hasAttribute('data-awc-table-managed')) {
+      this.el.dispatchEvent(new CustomEvent('awc-table-expand-request', {
+        detail: { expanded: !this.expanded }, bubbles: true,
+      }));
+      return;
+    }
     this.expanded = !this.expanded;
   }
 

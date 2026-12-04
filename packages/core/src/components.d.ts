@@ -140,6 +140,11 @@ export namespace Components {
          */
         "transition": 'expressive' | 'standard' | 'fade' | 'collapse' | 'none';
         /**
+          * Expanded item keys. Null keeps the native, index-based expansion behavior.
+          * @default null
+         */
+        "value": string[] | null;
+        /**
           * Visual variant. Both share the same expand/collapse mechanics. - `filled` (default) — each item is a tonal surface tile. - `outlined` — items share a single rounded chassis with an outline.
           * @default 'filled'
          */
@@ -206,6 +211,11 @@ export namespace Components {
           * Programmatically toggle the item.
          */
         "toggle": () => Promise<void>;
+        /**
+          * Stable item key when the parent accordion controls expansion by value.
+          * @default ''
+         */
+        "value": string;
     }
     /**
      * `md-app-bar` — Material Design 3 App Bar.
@@ -793,7 +803,7 @@ export namespace Components {
          */
         "shape": MdAvatarShape;
         /**
-          * Avatar size. Accepts either a named preset or any CSS length.  Presets: - `small`   — 24×24 (typography: label-medium) - `medium`  — 40×40 (typography: title-medium)  [default] - `large`   — 56×56 (typography: title-large)  Custom values: - Unitless number → pixels (`size="72"` → 72px) - Any CSS length  → passes through (`size="4rem"`, `size="10vw"`,   `size="clamp(28px, 4vw, 72px)"`)  Custom values are wired through the existing `--md-avatar-size` CSS custom property, so per-instance overrides via `style` / class still win when set.
+          * Avatar size. Accepts either a named preset or any CSS length.  Presets: - `small`   — 24×24 (typography: label-medium) - `medium`  — 40×40 (typography: title-medium)  [default] - `large`   — 56×56 (typography: title-large)  Custom values: - Unitless number → pixels (`size="72"` → 72px) - Any CSS length  → passes through (`size="4rem"`, `size="10vw"`,   `size="clamp(28px, 4vw, 72px)"`)  The public `--md-avatar-size` CSS custom property overrides both preset and custom Size values when set.
           * @default 'medium'
          */
         "size": MdAvatarSize;
@@ -1126,6 +1136,10 @@ export namespace Components {
           * @default 'standard'
          */
         "variant": 'standard' | 'detached';
+        /**
+          * Resolves after the current open cycle and shell exit motion finish; safe to unmount afterward.
+         */
+        "whenClosed": () => Promise<void>;
     }
     interface MdBreadcrumbItem {
         /**
@@ -1694,6 +1708,10 @@ export namespace Components {
          */
         "ariaLabelProp": string;
         /**
+          * Property-only authoritative handoff for a managed inline picker. A fresh object reapplies the selection even when the value equals the last commit.
+         */
+        "awcManagedValue"?: { readonly value: string };
+        /**
           * Programmatically close the popover.
          */
         "close": () => Promise<void>;
@@ -1824,6 +1842,10 @@ export namespace Components {
           * @default 'Close calendar'
          */
         "closeCalendarLabel": string;
+        /**
+          * Commit the trigger editor without confirming an open calendar dialog.
+         */
+        "commitDraft": () => Promise<void>;
         /**
           * Commit a day the moment it is clicked, instead of staging it behind the Cancel / OK row.  By default every variant STAGES a day click (`mdSelected`) and commits only on OK (`mdChange`). With this set the two collapse into one interaction: the click stages and commits together, the panel dismisses, and the built-in action row is not rendered at all — there is nothing left for it to confirm.  Suits a low-stakes, reversible field. Keep the default when the choice is expensive to get wrong and the user deserves an explicit confirm step.
           * @default false
@@ -1983,6 +2005,10 @@ export namespace Components {
           * @default 'Select date'
          */
         "selectDateLabel": string;
+        /**
+          * Apply a controlled date without emitting a user edit, including on an equal value.
+         */
+        "setCommittedValue": (value: string, preserveDraft?: boolean) => Promise<void>;
         "setCustomValidity": (message: string) => Promise<void>;
         /**
           * Open the picker.
@@ -3387,7 +3413,7 @@ export namespace Components {
      */
     interface MdNavigationBar {
         /**
-          * Index of the currently selected destination. Two-way: external writes drive selection, internal selection writes back.
+          * Index of the currently selected destination. Two-way: external writes drive selection, internal selection writes back. In a bar with href destinations, -1 indicates no current destination.
           * @default 0
          */
         "activeIndex": number;
@@ -3406,7 +3432,7 @@ export namespace Components {
          */
         "labelBehavior": MdNavigationBarLabelBehavior;
         /**
-          * Keyboard activation policy. When `false` (default), arrow keys move focus AND immediately activate the focused tab (automatic activation; matches the MD3 reference and most nav bar implementations).  When `true`, arrow keys only move focus — the user must press `Enter` / `Space` to activate. Use this when activation triggers destructive or expensive work.
+          * Keyboard activation policy for href-less tabs. Linked bars always move focus without navigating on arrow keys.  When `false` (default), arrow keys move focus AND immediately activate the focused tab (automatic activation; matches the MD3 reference and most nav bar implementations).  When `true`, arrow keys only move focus — the user must press `Enter` / `Space` to activate. Use this when activation triggers destructive or expensive work.
           * @default false
          */
         "manualActivation": boolean;
@@ -3645,7 +3671,7 @@ export namespace Components {
          */
         "focusEl": () => Promise<void>;
         /**
-          * When set, activating the tab also navigates to the URL — useful when each destination is a full route. For SPA routing, intercept the native `click` (call `preventDefault()`) or listen to the bar's `mdChange`; navigation only occurs when `href` is truthy and the click isn't prevented.
+          * When set, activating the tab also navigates to the URL — useful when each destination is a full route. The tab renders a native link. For SPA routing, intercept an ordinary native `click` and call `preventDefault()` before handing off to the router.
           * @default ''
          */
         "href": string;
@@ -3714,6 +3740,10 @@ export namespace Components {
           * Constraint-validation API, matching md-text-field and the native contract.
          */
         "checkValidity": () => Promise<boolean>;
+        /**
+          * Commit pending text without moving focus. A clean formatted display is unchanged.
+         */
+        "commitDraft": () => Promise<void>;
         /**
           * Accessible name of the decrement stepper (localizable).
           * @default 'Decrement'
@@ -3805,6 +3835,10 @@ export namespace Components {
           * Select the input's full contents.
          */
         "select": () => Promise<void>;
+        /**
+          * Apply a controlled value. By default, discard pending text even on an equal value.
+         */
+        "setCommittedValue": (value: number | null, preserveDraft?: boolean) => Promise<void>;
         /**
           * App/server-side validation: a non-empty message marks the field invalid for its form until cleared with an empty string.
          */
@@ -4285,7 +4319,7 @@ export namespace Components {
          */
         "complete": boolean;
         /**
-          * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
+          * Local density rung. A negative value overrides the density inherited from the theme. 0 follows the theme and -4 is ultra-compact.
           * @default 0
          */
         "density": 0 | -1 | -2 | -3 | -4;
@@ -4404,8 +4438,7 @@ export namespace Components {
          */
         "softDisabled": boolean;
         /**
-          * Group-coordination hook. Sibling radios call this so the whole group agrees on validity; exposed as a
-          * @Method because a sibling can only reach this component through its public element interface.
+          * Internal group-coordination hook, also used after a managed DOM batch.
          */
         "syncValidityFromGroup": () => Promise<void>;
         /**
@@ -4736,6 +4769,10 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
+          * @default null
+         */
+        "groupTabindex": number | null;
+        /**
           * Material Symbols icon name (optional)
           * @default ''
          */
@@ -4802,6 +4839,11 @@ export namespace Components {
           * @default false
          */
         "multiselect": boolean;
+        /**
+          * Property-only selection model for direct segments with unique, nonempty values. In null mode the children own the initial selection. Setting the model back to null keeps the currently rendered selection.
+          * @default null
+         */
+        "value": string[] | null;
     }
     /**
      * `md-select` — Material Design 3 single-select dropdown.
@@ -5227,6 +5269,13 @@ export namespace Components {
          */
         "ariaLabelStart": string;
         /**
+          * Property-only handoff for a managed single thumb. A new object applies an authoritative value, including a same-value reset or a nullable midpoint.
+         */
+        "awcManagedValue"?: {
+    readonly value: number | null;
+    readonly preservePointer?: boolean;
+  };
+        /**
           * When `true`, the slider never mutates `value` / `valueStart` / `valueEnd` on user interaction. Listen to `mdInput` (continuous) and `mdChange` (committed) events and write the props back yourself. During a drag gesture the slider uses internal live state for smooth visuals.
           * @default false
          */
@@ -5414,6 +5463,10 @@ export namespace Components {
           * @default false
          */
         "stacked": boolean;
+        /**
+          * Resolves when the current open cycle and its exit motion finish.
+         */
+        "whenClosed": () => Promise<void>;
     }
     /**
      * md-sparkline — compact inline chart, rendered by the in-house
@@ -5748,6 +5801,11 @@ export namespace Components {
           * @default false
          */
         "optional": boolean;
+        /**
+          * Stable step key when the parent controls its active step by key.
+          * @default ''
+         */
+        "value": string;
     }
     /**
      * `md-stepper` — Material Design 3 stepper. Orchestrates a set of slotted
@@ -5772,6 +5830,11 @@ export namespace Components {
           * @default 0
          */
         "active": number;
+        /**
+          * Requested active step key. Null keeps the native index-based API, while an empty or unavailable key displays the first enabled step.
+          * @default null
+         */
+        "activeKey": string | null;
         /**
           * When advancing (via `next()` or a step's built-in Continue button), mark the step being left as `completed`. Default `true`. Turn off to fully control completion yourself.
           * @default true
@@ -7054,6 +7117,10 @@ export namespace Components {
          */
         "amLabel": string;
         /**
+          * Property-only authoritative handoff for a managed form binding.
+         */
+        "awcManagedValue"?: { readonly value: string };
+        /**
           * Localized label for the Cancel action.
           * @default 'Cancel'
          */
@@ -7314,6 +7381,11 @@ export namespace Components {
         "variant": 'docked' | 'floating';
     }
     interface MdTooltip {
+        /**
+          * ID of an existing trigger in the same document or shadow root. Takes precedence over the default slot.
+          * @default ''
+         */
+        "anchor": string;
         /**
           * Automatically reposition if overflowing the viewport
           * @default true
@@ -9960,6 +10032,11 @@ declare namespace LocalJSX {
          */
         "transition"?: 'expressive' | 'standard' | 'fade' | 'collapse' | 'none';
         /**
+          * Expanded item keys. Null keeps the native, index-based expansion behavior.
+          * @default null
+         */
+        "value"?: string[] | null;
+        /**
           * Visual variant. Both share the same expand/collapse mechanics. - `filled` (default) — each item is a tonal surface tile. - `outlined` — items share a single rounded chassis with an outline.
           * @default 'filled'
          */
@@ -10036,6 +10113,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "supportingText"?: string;
+        /**
+          * Stable item key when the parent accordion controls expansion by value.
+          * @default ''
+         */
+        "value"?: string;
     }
     /**
      * `md-app-bar` — Material Design 3 App Bar.
@@ -10646,7 +10728,7 @@ declare namespace LocalJSX {
          */
         "shape"?: MdAvatarShape;
         /**
-          * Avatar size. Accepts either a named preset or any CSS length.  Presets: - `small`   — 24×24 (typography: label-medium) - `medium`  — 40×40 (typography: title-medium)  [default] - `large`   — 56×56 (typography: title-large)  Custom values: - Unitless number → pixels (`size="72"` → 72px) - Any CSS length  → passes through (`size="4rem"`, `size="10vw"`,   `size="clamp(28px, 4vw, 72px)"`)  Custom values are wired through the existing `--md-avatar-size` CSS custom property, so per-instance overrides via `style` / class still win when set.
+          * Avatar size. Accepts either a named preset or any CSS length.  Presets: - `small`   — 24×24 (typography: label-medium) - `medium`  — 40×40 (typography: title-medium)  [default] - `large`   — 56×56 (typography: title-large)  Custom values: - Unitless number → pixels (`size="72"` → 72px) - Any CSS length  → passes through (`size="4rem"`, `size="10vw"`,   `size="clamp(28px, 4vw, 72px)"`)  The public `--md-avatar-size` CSS custom property overrides both preset and custom Size values when set.
           * @default 'medium'
          */
         "size"?: MdAvatarSize;
@@ -11207,7 +11289,7 @@ declare namespace LocalJSX {
          */
         "fullWidth"?: boolean;
         /**
-          * Fires every time a user activation toggles the selection state of a child button. The detail object describes both the new selection snapshot (`values`) and the diff from the previous selection (`added`, `removed`), plus the underlying `originalEvent`.  Distinct from each child button's own `mdChange` (which fires per individual button toggle); the group's `mdSelectionChange` fires once per user activation and reports the *group-level* state.  Bubbles and is composed so listeners outside the shadow tree receive it.
+          * Fires for each admitted child activation, including when a required selection is kept. The detail object describes both the new selection snapshot (`values`) and the diff from the previous selection (`added`, `removed`), plus the underlying `originalEvent`.  Distinct from each child button's own `mdChange` (which fires per individual button toggle); the group's `mdSelectionChange` fires once per user activation and reports the *group-level* state.  Bubbles and is composed so listeners outside the shadow tree receive it.
           * @example ```ts group.addEventListener('mdSelectionChange', (e: CustomEvent<MdButtonGroupChangeDetail>) => {   console.log('now selected:', e.detail.values);   console.log('just added:', e.detail.added);   console.log('just removed:', e.detail.removed); }); ```
          */
         "onMdSelectionChange"?: (event: MdButtonGroupCustomEvent<MdButtonGroupChangeDetail>) => void;
@@ -11590,6 +11672,10 @@ declare namespace LocalJSX {
           * @default 'Color picker'
          */
         "ariaLabelProp"?: string;
+        /**
+          * Property-only authoritative handoff for a managed inline picker. A fresh object reapplies the selection even when the value equals the last commit.
+         */
+        "awcManagedValue"?: { readonly value: string };
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -12003,7 +12089,7 @@ declare namespace LocalJSX {
          */
         "okLabel"?: string;
         /**
-          * Emits when dismissed via scrim or Escape
+          * Cancelable request to dismiss via Escape, the scrim, or a built-in Cancel or Close button.
          */
         "onMdCancel"?: (event: MdDialogCustomEvent<void>) => void;
         /**
@@ -13314,7 +13400,7 @@ declare namespace LocalJSX {
      */
     interface MdNavigationBar {
         /**
-          * Index of the currently selected destination. Two-way: external writes drive selection, internal selection writes back.
+          * Index of the currently selected destination. Two-way: external writes drive selection, internal selection writes back. In a bar with href destinations, -1 indicates no current destination.
           * @default 0
          */
         "activeIndex"?: number;
@@ -13329,7 +13415,7 @@ declare namespace LocalJSX {
          */
         "labelBehavior"?: MdNavigationBarLabelBehavior;
         /**
-          * Keyboard activation policy. When `false` (default), arrow keys move focus AND immediately activate the focused tab (automatic activation; matches the MD3 reference and most nav bar implementations).  When `true`, arrow keys only move focus — the user must press `Enter` / `Space` to activate. Use this when activation triggers destructive or expensive work.
+          * Keyboard activation policy for href-less tabs. Linked bars always move focus without navigating on arrow keys.  When `false` (default), arrow keys move focus AND immediately activate the focused tab (automatic activation; matches the MD3 reference and most nav bar implementations).  When `true`, arrow keys only move focus — the user must press `Enter` / `Space` to activate. Use this when activation triggers destructive or expensive work.
           * @default false
          */
         "manualActivation"?: boolean;
@@ -13564,7 +13650,7 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
-          * When set, activating the tab also navigates to the URL — useful when each destination is a full route. For SPA routing, intercept the native `click` (call `preventDefault()`) or listen to the bar's `mdChange`; navigation only occurs when `href` is truthy and the click isn't prevented.
+          * When set, activating the tab also navigates to the URL — useful when each destination is a full route. The tab renders a native link. For SPA routing, intercept an ordinary native `click` and call `preventDefault()` before handing off to the router.
           * @default ''
          */
         "href"?: string;
@@ -13584,7 +13670,7 @@ declare namespace LocalJSX {
          */
         "labelBehavior"?: MdNavigationTabLabelBehavior;
         /**
-          * Fired when the tab is activated (click, Enter, or Space) and the tab is not disabled. The parent `md-navigation-bar` listens for this to drive selection; external code may also listen to detect per-tab activation (including a re-click of the already-active tab, which does not emit `mdChange` on the bar).
+          * Fired when the tab is activated by an ordinary click, Enter or Space while enabled. Modified link clicks keep native browser behavior. The parent `md-navigation-bar` listens for this to drive selection; external code may also listen to detect per-tab activation (including a re-click of the already-active tab, which does not emit `mdChange` on the bar).
          */
         "onMdTabClick"?: (event: MdNavigationTabCustomEvent<{ index: number }>) => void;
         /**
@@ -14195,7 +14281,7 @@ declare namespace LocalJSX {
          */
         "complete"?: boolean;
         /**
-          * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
+          * Local density rung. A negative value overrides the density inherited from the theme. 0 follows the theme and -4 is ultra-compact.
           * @default 0
          */
         "density"?: 0 | -1 | -2 | -3 | -4;
@@ -14659,6 +14745,10 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
+          * @default null
+         */
+        "groupTabindex"?: number | null;
+        /**
           * Material Symbols icon name (optional)
           * @default ''
          */
@@ -14730,9 +14820,14 @@ declare namespace LocalJSX {
          */
         "multiselect"?: boolean;
         /**
-          * Fires when the set of selected segment values changes
+          * Reports the selection after each segment activation.
          */
         "onMdChange"?: (event: MdSegmentedButtonSetCustomEvent<string[]>) => void;
+        /**
+          * Property-only selection model for direct segments with unique, nonempty values. In null mode the children own the initial selection. Setting the model back to null keeps the currently rendered selection.
+          * @default null
+         */
+        "value"?: string[] | null;
     }
     /**
      * `md-select` — Material Design 3 single-select dropdown.
@@ -15151,6 +15246,13 @@ declare namespace LocalJSX {
           * @default ''
          */
         "ariaLabelStart"?: string;
+        /**
+          * Property-only handoff for a managed single thumb. A new object applies an authoritative value, including a same-value reset or a nullable midpoint.
+         */
+        "awcManagedValue"?: {
+    readonly value: number | null;
+    readonly preservePointer?: boolean;
+  };
         /**
           * When `true`, the slider never mutates `value` / `valueStart` / `valueEnd` on user interaction. Listen to `mdInput` (continuous) and `mdChange` (committed) events and write the props back yourself. During a drag gesture the slider uses internal live state for smooth visuals.
           * @default false
@@ -15721,6 +15823,11 @@ declare namespace LocalJSX {
           * @default false
          */
         "optional"?: boolean;
+        /**
+          * Stable step key when the parent controls its active step by key.
+          * @default ''
+         */
+        "value"?: string;
     }
     /**
      * `md-stepper` — Material Design 3 stepper. Orchestrates a set of slotted
@@ -15745,6 +15852,11 @@ declare namespace LocalJSX {
           * @default 0
          */
         "active"?: number;
+        /**
+          * Requested active step key. Null keeps the native index-based API, while an empty or unavailable key displays the first enabled step.
+          * @default null
+         */
+        "activeKey"?: string | null;
         /**
           * When advancing (via `next()` or a step's built-in Continue button), mark the step being left as `completed`. Default `true`. Turn off to fully control completion yourself.
           * @default true
@@ -17023,6 +17135,10 @@ declare namespace LocalJSX {
          */
         "amLabel"?: string;
         /**
+          * Property-only authoritative handoff for a managed form binding.
+         */
+        "awcManagedValue"?: { readonly value: string };
+        /**
           * Localized label for the Cancel action.
           * @default 'Cancel'
          */
@@ -17299,6 +17415,11 @@ declare namespace LocalJSX {
     }
     interface MdTooltip {
         /**
+          * ID of an existing trigger in the same document or shadow root. Takes precedence over the default slot.
+          * @default ''
+         */
+        "anchor"?: string;
+        /**
           * Automatically reposition if overflowing the viewport
           * @default true
          */
@@ -17528,6 +17649,7 @@ declare namespace LocalJSX {
         "defaultExpanded": string;
     }
     interface MdAccordionItemAttributes {
+        "value": string;
         "headline": string;
         "supportingText": string;
         "icon": string;
@@ -18396,11 +18518,13 @@ declare namespace LocalJSX {
         "segmentTotal": number;
         "segmentDensity": number;
         "segmentMultiselect": boolean;
+        "groupTabindex": number | null;
         "density": 0 | -1 | -2 | -3 | -4;
     }
     interface MdSegmentedButtonSetAttributes {
         "multiselect": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
+        "value": string;
     }
     interface MdSelectAttributes {
         "valueMissingLabel": string;
@@ -18563,6 +18687,7 @@ declare namespace LocalJSX {
         "density": 0 | -1 | -2 | -3 | -4;
     }
     interface MdStepAttributes {
+        "value": string;
         "label": string;
         "description": string;
         "completed": boolean;
@@ -18585,6 +18710,7 @@ declare namespace LocalJSX {
         "variant": 'default' | 'mobile';
         "mode": 'linear' | 'non-linear';
         "active": number;
+        "activeKey": string | null;
         "autoComplete": boolean;
         "nav": boolean;
         "readonly": boolean;
@@ -18862,6 +18988,7 @@ declare namespace LocalJSX {
         "density": 0 | -1 | -2 | -3 | -4;
     }
     interface MdTooltipAttributes {
+        "anchor": string;
         "text": string;
         "subhead": string;
         "variant": 'plain' | 'rich';

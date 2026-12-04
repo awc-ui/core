@@ -216,16 +216,20 @@
       "description": ""
     },
     {
+      "name": "awc-browser-placeholder",
+      "description": "Reserved static readout"
+    },
+    {
+      "name": "loader",
+      "description": ""
+    },
+    {
       "name": "leading-icon",
       "description": "Custom leading icon (replaces icon prop)"
     },
     {
       "name": "trailing-icon",
       "description": "Custom trailing icon (replaces trailingIcon prop)"
-    },
-    {
-      "name": "loader",
-      "description": ""
     }
   ],
   "cssParts": [
@@ -238,16 +242,8 @@
       "description": "State-layer overlay"
     },
     {
-      "name": "icon",
-      "description": "Leading icon (fallback)"
-    },
-    {
       "name": "label",
       "description": "Label text wrapper"
-    },
-    {
-      "name": "trailing-icon",
-      "description": "Trailing icon (fallback)"
     },
     {
       "name": "loading",

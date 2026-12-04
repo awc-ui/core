@@ -22,6 +22,17 @@ export const interactionFixture = `
   </section>
 `;
 
+export const publicMotionFixture = `
+  <section>
+    <button id="snapshot-trigger" type="button">Apply snapshot</button>
+    <md-text-field id="snapshot-field" class="consumer-field" label="Name"></md-text-field>
+    <md-button-group id="snapshot-owner" variant="connected" aria-label="Sort options">
+      <md-button id="snapshot-child" variant="filled">Name</md-button>
+      <md-button variant="filled">Date</md-button>
+    </md-button-group>
+  </section>
+`;
+
 export const ambientFixture = `
   <section>
     <md-loading-indicator id="loading" label="Loading items"></md-loading-indicator>

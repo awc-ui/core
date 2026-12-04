@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awc-ui.dev/schemas/blazor/qualification-matrix.schema.json",
+  "title": "Awc.Blazor qualification matrix",
+  "description": "The single source of the Minimum Support scope (AD-19). Enumerations use the PRD glossary terms. A row is supported and tested only by its linked passing tests, so that status is computed and never declarable; overrides may declare only dependent/internal or explicitly deferred. Frozen interface (AD-20).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rows"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "rows": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/row" }
+    }
+  },
+  "$defs": {
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "component", "targetFramework", "runtime", "renderMode", "prerendering", "interactivity", "serverRendering", "hosting", "navigation", "engine"],
+      "properties": {
+        "key": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$", "description": "Unique across rows; uniqueness is enforced by the matrix test." },
+        "component": { "type": "string", "pattern": "^Md[A-Z][A-Za-z0-9]*$" },
+        "targetFramework": { "enum": ["net10.0", "net11.0"] },
+        "runtime": { "enum": [".NET 10", ".NET 11"] },
+        "renderMode": { "enum": ["Static SSR", "Interactive Server", "Interactive WebAssembly", "Interactive Auto"] },
+        "autoVisit": { "enum": ["cold", "warm"], "description": "Required exactly when renderMode is Interactive Auto." },
+        "prerendering": { "enum": ["on", "off"] },
+        "interactivity": { "enum": ["per-page", "global"] },
+        "serverRendering": { "enum": ["Browser-only mode", "SSR provider mode"] },
+        "hosting": { "enum": ["root", "/portal/"] },
+        "navigation": { "enum": ["full navigation", "Enhanced navigation"] },
+        "navigationTopology": { "const": "persistent-root", "description": "An explicit keyed interactive renderer root outside the routes." },
+        "engine": { "enum": ["Chromium", "Firefox", "WebKit"] },
+        "csp": { "const": "declared CSP" },
+        "culture": { "type": "string", "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$" },
+        "tests": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "override": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "reason"],
+          "properties": {
+            "status": { "enum": ["dependent/internal", "explicitly deferred"] },
+            "reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "required": ["renderMode"], "properties": { "renderMode": { "const": "Interactive Auto" } } },
+          "then": { "required": ["autoVisit"], "properties": { "autoVisit": {} } },
+          "else": { "properties": { "autoVisit": false } }
+        },
+        {
+          "if": { "required": ["targetFramework"], "properties": { "targetFramework": { "const": "net11.0" } } },
+          "then": { "properties": { "runtime": { "const": ".NET 11" } } }
+        },
+        {
+          "if": { "required": ["navigationTopology"], "properties": { "navigationTopology": {} } },
+          "then": { "properties": {
+            "targetFramework": { "const": "net10.0" },
+            "renderMode": { "enum": ["Interactive WebAssembly", "Interactive Auto"] },
+            "serverRendering": { "const": "SSR provider mode" },
+            "navigation": { "const": "Enhanced navigation" }
+          } }
+        }
+      ],
+      "oneOf": [
+        { "required": ["tests"], "properties": { "tests": {}, "override": false } },
+        { "required": ["override"], "properties": { "override": {}, "tests": false } }
+      ]
+    }
+  }
+}

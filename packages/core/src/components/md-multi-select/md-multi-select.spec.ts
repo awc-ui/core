@@ -1,6 +1,12 @@
+import { Build, h } from '@stencil/core';
+import { MdTextField } from '../md-text-field/md-text-field';
+import { MdChip } from '../md-chip/md-chip';
 import { newSpecPage } from '@stencil/core/testing';
 import { MdMultiSelect } from './md-multi-select';
 import { MdSelectOption } from '../md-select-option/md-select-option';
+
+// Ordinary spec pages model the browser; explicit SSR cases opt in below.
+beforeEach(() => { Build.isServer = false; });
 
 async function create(html: string) {
   return newSpecPage({ components: [MdMultiSelect], html });
@@ -322,5 +328,61 @@ describe('md-multi-select', () => {
       expect(page.root?.getAttribute('name')).toBe('topics');
       expect(page.root?.shadowRoot?.querySelectorAll('input[type="hidden"]').length).toBe(0);
     });
+  });
+});
+
+
+describe('md-multi-select nested SSR initialization', () => {
+  it('serializes initial child content before independent child upgrade', async () => {
+    const server = Build.isServer;
+    try {
+      Build.isServer = true;
+      const page = await newSpecPage({
+        components: [MdMultiSelect, MdTextField, MdChip], hydrateServerSide: true,
+        template: () => h('md-multi-select', { label: 'Tags', value: ['one'], options: [{ value: 'one', label: 'One' }] }),
+      });
+      const field = (page.root!.shadowRoot ?? page.root!).querySelector('md-text-field')!;
+      expect(field.getAttribute('label')).toBe('Tags');
+      expect(field.getAttribute('value')).toBe('1 selected');
+      expect((page.root!.shadowRoot ?? page.root!).querySelector('md-chip')!.getAttribute('label')).toBe('One');
+    } finally { Build.isServer = server; }
+  });
+
+  it('does not reflect later client values onto the nested host', async () => {
+    const server = Build.isServer;
+    try {
+      Build.isServer = false;
+      const page = await newSpecPage({ components: [MdMultiSelect, MdTextField, MdChip],
+        template: () => h('md-multi-select', { label: 'Tags', value: ['one'], options: [{ value: 'one', label: 'One' }] }),
+      });
+      const field = (page.root!.shadowRoot ?? page.root!).querySelector('md-text-field')!;
+      expect(field.hasAttribute('value')).toBe(false);
+      (page.root as HTMLMdMultiSelectElement).value = [];
+      await page.waitForChanges();
+      expect(field.hasAttribute('value')).toBe(false);
+    } finally { Build.isServer = server; }
+  });
+});
+
+
+describe('md-multi-select initial nested validation appearance', () => {
+  it.each([true, false])('seeds the field support row before independent upgrade (error=%s)', async (error) => {
+    const server = Build.isServer;
+    try {
+      Build.isServer = true;
+      const page = await newSpecPage({
+        components: [MdMultiSelect, MdTextField], hydrateServerSide: true,
+        template: () => h('md-multi-select', {
+          label: 'Tags', placeholder: 'Choose tags', value: [], error,
+          errorText: 'Unavailable tag', supportingText: 'Pick a tag', reserveSupportingSpace: true,
+        }),
+      });
+      const field = (page.root!.shadowRoot ?? page.root!).querySelector('md-text-field')!;
+      expect(field.hasAttribute('error')).toBe(error);
+      expect(field.getAttribute('error-text')).toBe('Unavailable tag');
+      expect(field.getAttribute('supporting-text')).toBe('Pick a tag');
+      expect(field.getAttribute('placeholder')).toBe('Choose tags');
+      expect(field.hasAttribute('reserve-supporting-space')).toBe(true);
+    } finally { Build.isServer = server; }
   });
 });

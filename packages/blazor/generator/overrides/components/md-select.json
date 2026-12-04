@@ -1,0 +1,108 @@
+{
+  "$comment": "Story 4.12: id and data-* stay on the Core host. Core Label supplies the native name. Consumer aria-labelledby also reaches the nested native input, and aria-describedby and aria-errormessage resolve through Core element references. Core owns required and invalid state.",
+  "mode": "shell",
+  "base": "MdInputBase",
+  "typeParameter": "TValue",
+  "properties": {
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core uses integer density levels -4 through 0."
+    },
+    "error": {
+      "class": "semantic",
+      "owner": "forms"
+    },
+    "errorText": {
+      "class": "semantic",
+      "owner": "forms"
+    },
+    "name": {
+      "class": "semantic",
+      "owner": "forms",
+      "parameter": false
+    },
+    "maxHeight": {
+      "class": "consumer",
+      "type": "string?",
+      "reason": "CSS length passed using Core's string form."
+    },
+    "open": {
+      "class": "consumer"
+    },
+    "options": {
+      "class": "collection"
+    },
+    "value": {
+      "class": "bound"
+    }
+  },
+  "events": {
+    "mdChange": {
+      "class": "value",
+      "cancel": "none"
+    },
+    "mdOpen": {
+      "class": "command",
+      "cancel": "none"
+    },
+    "mdClose": {
+      "class": "command",
+      "cancel": "none"
+    },
+    "mdValidityChange": {
+      "class": "notification",
+      "frequency": "every",
+      "cancel": "none"
+    }
+  },
+  "slots": {
+    "": {
+      "deferred": "MdSelectOption declarations populate the collection instead of passing DOM content."
+    },
+    "awc-browser-placeholder": {
+      "deferred": "Internal Browser-only placeholder owned by Core and the prerender adapter."
+    },
+    "dropdown-icon": {
+      "deferred": "Use the Core DropdownIcon parameter for the supported glyph path."
+    },
+    "loader": {
+      "deferred": "Custom loader content requires independently qualified slot ownership."
+    }
+  },
+  "methods": {
+    "checkValidity": {
+      "name": "CheckValidityAsync"
+    },
+    "close": {
+      "name": "CloseAsync"
+    },
+    "focusTrigger": {
+      "name": "FocusAsync"
+    },
+    "getLabels": {
+      "deferred": "Structured label lookup requires a typed dictionary result and dataset qualification."
+    },
+    "getValidity": {
+      "deferred": "Structured validity requires a typed method result."
+    },
+    "loadOptions": {
+      "deferred": "Array and factory datasets require isolated virtualization and interop qualification."
+    },
+    "reportValidity": {
+      "name": "ReportValidityAsync"
+    },
+    "reset": {
+      "deferred": "Managed authoritative reset must advance the model revision; do not expose a raw Core edit."
+    },
+    "setCustomValidity": {
+      "name": "SetCustomValidityAsync"
+    },
+    "setQuery": {
+      "deferred": "Filter-query arguments await overlay qualification."
+    },
+    "show": {
+      "name": "ShowAsync"
+    }
+  }
+}

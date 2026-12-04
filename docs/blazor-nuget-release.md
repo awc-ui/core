@@ -1,0 +1,76 @@
+# Official Awc.Blazor NuGet release
+
+The release is a manual promotion of four already-qualified archives: `Awc.Blazor` and `Awc.Blazor.Ssr`, each with its `.snupkg`. The publish workflow downloads those exact bytes from a successful same-repository `main` candidate run. It does not rebuild, restore, repack, or publish npm packages.
+
+This is executable release preparation, not evidence that hosted qualification, NuGet account ownership, trusted publishing, or publication has already succeeded. Existing local rc.2 archives are retained historical evidence; they are not silently relabeled as stable or uploaded by this workflow. Prepare a distinct stable candidate after the intended source changes reach `main`.
+
+Local stable testing archives built from a dirty source snapshot may deliberately have a blank `RepositoryCommit`. They are not eligible for this official promotion gate. Do not patch their metadata to manufacture CI provenance; the hosted candidate must build and qualify its own archives from the declared commit.
+
+## Candidate first
+
+The first official candidate is `1.3.2`, reserved for the integrated Core and Blazor sources. Do not reuse the already published Core `1.3.1` identity for changed browser assets: constructor compatibility checks compare the declared Core version. A later npm publication of `1.3.2` must use this same implementation.
+
+Run **Build Blazor NuGet candidate** (`blazor-package-candidate.yml`) on `main`, supplying the exact version, for example `1.3.2`. Prereleases such as `1.3.2-rc.1` remain supported. Versions must be SemVer without build metadata or numeric leading zeros. Version stamping happens in the candidate checkout only; this does not change npm publication.
+
+The candidate calls the existing `blazor-qualification.yml`. Its existing build, script/.NET/package-content, browser and packed-consumer gates remain in place; this change adds no new runtime matrix or memory quota. Only after those steps succeed does it stage and upload:
+
+```text
+blazor-official-release-<run-id>-<run-attempt>
+  Awc.Blazor.<version>.nupkg
+  Awc.Blazor.Ssr.<version>.nupkg
+  Awc.Blazor.<version>.snupkg
+  Awc.Blazor.Ssr.<version>.snupkg
+  SHA256SUMS
+  official-release.json
+```
+
+Staging copies the existing archives, preserving their hashes. The manifest binds version, repository name/ID, run ID/attempt, commit SHA and all four hashes. Nuspec repository commits must identify that SHA; the candidate's existing version-stamping convention is the only intended checkout transformation. The ordinary qualification evidence artifact is also retained. Artifacts expire after 30 days: an expired or missing artifact cannot be promoted. Rerunning the candidate changes the attempt and requires its new bundle.
+
+## NuGet account and trust setup
+
+An owner must configure this externally; credentials and ownership are not known to be configured here. On nuget.org, choose the intended user or organization owner and create a GitHub trusted-publishing policy for this repository, workflow filename **`blazor-publish.yml`**, and environment **`nuget`**. Use the NuGet profile username, not an email address. Configure narrowly scoped package permissions for `Awc.Blazor` and `Awc.Blazor.Ssr`.
+
+For the first release of a new ID, the policy must permit **publishing new packages**, not only new versions. For subsequent releases it must also permit new versions of the owned IDs. Confirm ID availability/ownership and, for an organization policy, active membership. NuGet documents these scopes and any pending policy activation in its [trusted-publishing setup](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing).
+
+Create the GitHub environment `nuget`, restrict its deployment branches to `main`, and configure the intended release reviewers. Set environment secret `NUGET_USER` (preferred) or environment variable `NUGET_USER`; the secret takes precedence. Do not configure or print a long-lived API key. The workflow uses [`NuGet/login@v1`](https://github.com/NuGet/login) with `id-token: write` only on the promotion job, and exchanges the token after all archive checks pass. The short-lived key is passed through a masked step environment, never written to an artifact or NuGet configuration file.
+
+Bootstrap uses the same validated promotion path. It does not require the package IDs to already exist and does not fall back to an unqualified local push. Missing permissions/trust are external setup failures to resolve before retrying.
+
+## Validate, then publish deliberately
+
+Open **Publish official Blazor NuGet packages** (`blazor-publish.yml`) on `main`. Supply the candidate run ID, its full 40-character commit SHA, and exact version. Leave `publish` **false** for the first run. This mode performs the downloads and validations but never calls NuGet login or push. Environment protection can still apply to this job.
+
+The workflow obtains run/workflow/artifact metadata from GitHub's API using its read-only repository token. It checks workflow ID, exact workflow name/path, `workflow_dispatch`, `main`, expected SHA, successful completed conclusion, repository/head-repository name and ID, current run attempt, and unexpired unique artifact identity. It downloads that artifact's raw ZIP by ID and requires its SHA256 to equal the GitHub API digest **before extraction**. A mismatch fails the job. The extracted files must also match the authenticated ZIP byte-for-byte, so substituted archives cannot authenticate themselves by replacing their own checksum list and manifest. The candidate artifact cannot choose code to execute: validation runs from the trusted main dispatch commit.
+
+The direct ZIP check is intentional: [`actions/download-artifact@v4`](https://github.com/actions/download-artifact/blob/v4/src/download-artifact.ts) warns on a digest mismatch rather than failing the job. That behavior alone is insufficient for this promotion gate.
+
+Local bundle checks require the exact six-file inventory, no directories or symlinks, four matching SHA256 entries, the expected package IDs and version in all four nuspecs, matching repository commit, and SSR's exact dependency `[<version>]` on `Awc.Blazor`. Symbol identity/PDB presence are checked too. The full assembly, embedded-source and asset audit belongs to the successful candidate qualification; this small promotion validator does not rebuild that audit helper or the library.
+
+Review the non-secret `blazor-promotion-check-<run-id>-<attempt>` artifact and workflow summary. When publication is separately authorized, dispatch the same inputs with `publish=true` and complete the configured environment review. The workflow first pushes the base and SSR `.nupkg` files with automatic symbols disabled, then explicitly pushes only their two `.snupkg` files. NuGet's [symbol publication documentation](https://learn.microsoft.com/en-us/nuget/create-packages/symbol-packages-snupkg) describes subsequent symbol validation/indexing. A completed push is not a claim that indexing has finished.
+
+No `--skip-duplicate` is used: a conflict must not hide a different existing package. Publishing four files is not atomic. If it partially succeeds, retain this exact candidate and its promotion evidence, inspect which IDs/versions/symbols nuget.org accepted, and authorize a targeted recovery of only the missing original files. Do not repack the same version, substitute bytes, or treat a failed run as all-published. If bytes must change, prepare and qualify a new version. The ordinary workflow intentionally stops on a conflict rather than guessing recovery.
+
+## Offline validation and tests
+
+Python 3.9+ suffices for the validator; no SDK, npm install, network, token or account is required. With saved GitHub REST responses, the original downloaded artifact ZIP, and its six-file bundle:
+
+```sh
+python3 packages/blazor/scripts/official-release.py validate \
+  --artifact-zip /absolute/path/to/original-artifact.zip \
+  --bundle /absolute/path/to/downloaded-bundle --version 1.3.2 \
+  --repository awc-ui/core --repository-id 123456 \
+  --run-id 987654 --sha 0123456789abcdef0123456789abcdef01234567 \
+  --run-json /absolute/path/to/provenance/run.json \
+  --workflow-json /absolute/path/to/provenance/workflow.json \
+  --artifacts-json /absolute/path/to/provenance/artifacts.json
+```
+
+Replace the example IDs/SHA with the expected candidate identity. `artifacts.json` is the array of API pages produced by `gh api --paginate --slurp`. The original ZIP comes from `gh api "repos/OWNER/REPO/actions/artifacts/ARTIFACT_ID/zip" > original-artifact.zip`; do not recreate it from extracted files. This validation command is read-only and has no publish mode. To extract into a new directory first, use `unpack` with the same arguments; it checks the external digest and exact six-file inventory before writing any file, and refuses an existing output directory. Offline responses are caller-provided evidence, not fresh GitHub authentication; the hosted workflow fetches its own authoritative responses. The whole artifact's GitHub digest is enforced independently of the four archive hashes.
+
+Run the narrow regression suite without invoking a build:
+
+```sh
+node --test packages/blazor/scripts/tests/official-release.test.mjs
+```
+
+The fixtures contain synthetic archive payloads and REST responses. They exercise stable/prerelease acceptance, exact-byte staging and read-only dry run; reject wrong workflow/event/branch/SHA/repository/conclusion, stale/expired/duplicate artifacts, version/hash/manifest changes, extra files, invalid symbols and non-exact SSR dependency. The outer-ZIP regression rejects a coherently substituted package/checksum/manifest set that passed the earlier validator, plus digest mismatch before extraction and ZIP traversal/duplicate/symlink entries. No actual package is published or changed. The Node wrapper also checks the workflow's manual/main/OIDC ordering and separation from npm/build commands. These tests are automatically included by the existing script-test glob.

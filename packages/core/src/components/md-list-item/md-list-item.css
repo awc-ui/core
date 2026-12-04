@@ -960,15 +960,15 @@
 /* Soft-disabled: same disabled visuals but remains focusable.
    Overrides the hard-disabled pointer-events:none so keyboard users
    can still discover the row and hear aria-disabled="true". */
-:host([soft-disabled]) {
+:host([soft-disabled]:not([soft-disabled="false"])) {
   pointer-events: auto;
 }
 
-:host([soft-disabled]) .md-list-item__row {
+:host([soft-disabled]:not([soft-disabled="false"])) .md-list-item__row {
   cursor: default;
 }
 
-:host([soft-disabled]) .md-list-item__state-layer {
+:host([soft-disabled]:not([soft-disabled="false"])) .md-list-item__state-layer {
   display: none;
 }
 

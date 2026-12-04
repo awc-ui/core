@@ -1,0 +1,17 @@
+{
+  "$comment": "BMAD 12.1. Interactive Server Shell and direct typed table parts. Core owns the table accessibility tree.",
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "parent": "md-table",
+  "discovery": "direct",
+  "properties": {},
+  "events": {},
+  "slots": {
+    "": {
+      "deferred": "Use direct typed structural registrations or ordered Data. Arbitrary Razor slots remain deferred after Story 5.5."
+    }
+  },
+  "methods": {}
+}

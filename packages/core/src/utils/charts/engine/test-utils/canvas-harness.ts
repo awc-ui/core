@@ -1,3 +1,4 @@
+import { Build } from '@stencil/core';
 /**
  * Shared harness for spec-testing the chart ENGINES (pie/bar/line), as opposed
  * to the pure layout maths that already has its own specs.
@@ -116,6 +117,9 @@ export function installCanvas(width = 400, height = 300): {
   ctx: RecordingCtx;
   restore: () => void;
 } {
+  // This harness models a browser canvas, not Stencil's default server environment.
+  const flags = { isServer: Build.isServer, isBrowser: Build.isBrowser };
+  Build.isServer = false;
   const ctx = recordingCtx(width, height);
   const proto = HTMLCanvasElement.prototype as unknown as Record<string, unknown>;
   const prevGetContext = Object.getOwnPropertyDescriptor(proto, 'getContext');
@@ -125,6 +129,7 @@ export function installCanvas(width = 400, height = 300): {
   return {
     ctx,
     restore: () => {
+      Object.assign(Build, flags);
       if (prevGetContext) Object.defineProperty(proto, 'getContext', prevGetContext);
       else delete proto.getContext;
       if (prevToDataURL) Object.defineProperty(proto, 'toDataURL', prevToDataURL);

@@ -521,7 +521,7 @@ export class MdMenu {
     if (e.key === 'Escape') {
       e.preventDefault();
       e.stopPropagation();
-      this.close();
+      this.requestDismiss('escape');
       this.restoreFocusToAnchor();
       return;
     }
@@ -533,6 +533,8 @@ export class MdMenu {
 
     const items = this.getMenuItems();
     if (!items.length) return;
+    const retained = items.findIndex(item => item.getAttribute('tabindex') === '0');
+    if (retained !== -1) this.focusedIndex = retained;
 
     switch (e.key) {
       case 'ArrowDown':
@@ -1144,8 +1146,17 @@ export class MdMenu {
     this.applyPosition(clampedTop, clampedLeft);
   }
 
+  /** Managed shells own the close decision and exit/focus boundary. */
+  private requestDismiss(reason: string) {
+    if (this.el.hasAttribute('data-awc-menu-managed')) {
+      this.el.dispatchEvent(new CustomEvent('awc-menu-dismiss-request', { cancelable: true, detail: { reason } }));
+    } else {
+      void this.close();
+    }
+  }
+
   private restoreFocusToAnchor() {
-    if (!this.anchor) return;
+    if (!this.anchor || this.el.hasAttribute('data-awc-menu-managed')) return;
     const anchorEl = this.getAnchorEl();
     anchorEl?.focus();
   }
@@ -1163,6 +1174,10 @@ export class MdMenu {
       }
     }
 
+    if (rootMenu.hasAttribute('data-awc-menu-managed')) {
+      rootMenu.dispatchEvent(new CustomEvent('awc-menu-dismiss-request', { cancelable: true, detail: { reason: 'tab' } }));
+      return;
+    }
     const allItems = rootMenu.querySelectorAll('md-menu-item, md-sub-menu-item');
     allItems.forEach(item => item.setAttribute('tabindex', '-1'));
 
@@ -1183,8 +1198,9 @@ export class MdMenu {
   private handleOutsideClick = (e: MouseEvent) => {
     if (this.persistent) return;
     const path = e.composedPath();
-    if (!path.includes(this.el)) {
-      this.close();
+    const anchor = this.getAnchorEl();
+    if (!path.includes(this.el) && !(anchor && this.el.hasAttribute('data-awc-menu-managed') && path.includes(anchor))) {
+      this.requestDismiss('outside');
     }
   };
 
@@ -1206,13 +1222,17 @@ export class MdMenu {
       if (peer.persistent) continue;
       if (peer.contains(this.el)) continue;
       if (this.el.contains(peer)) continue;
-      peer.close();
+      if (peer.hasAttribute('data-awc-menu-managed')) {
+        peer.dispatchEvent(new CustomEvent('awc-menu-dismiss-request', { cancelable: true, detail: { reason: 'peer' } }));
+      } else {
+        peer.close();
+      }
     }
   }
 
   private handleDocumentKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'Escape' && this.open) {
-      this.close();
+      this.requestDismiss('escape');
       this.restoreFocusToAnchor();
     }
   };
@@ -1229,7 +1249,23 @@ export class MdMenu {
     this.wireItemObserver();
     this.updateEmpty();
     this.hasSubmenu = !!this.el.querySelector('md-sub-menu-item');
+    this.reconcileDomRoving();
   };
+
+  private reconcileDomRoving() {
+    if (!this.open || this.provider) return;
+    const items = this.getMenuItems();
+    const focused = this.el.ownerDocument.activeElement;
+    const retained = items.findIndex(item => item === focused);
+    const previous = items.findIndex(item => item.getAttribute('tabindex') === '0');
+    this.focusedIndex = retained >= 0 ? retained : previous >= 0 ? previous : items.length ? 0 : -1;
+    this.el.querySelectorAll('md-menu-item, md-sub-menu-item').forEach(item => {
+      if (item.closest('md-menu') !== this.el) return;
+      const active = item === items[this.focusedIndex];
+      item.setAttribute('tabindex', active ? '0' : '-1');
+      if (!active && item.hasAttribute('data-md-focused')) item.removeAttribute('data-md-focused');
+    });
+  }
 
   /**
    * Returns true when the element is *explicitly* hidden — either the HTML
@@ -1288,11 +1324,15 @@ export class MdMenu {
     if (!slot) return;
     const children = slot.assignedElements() as HTMLElement[];
     if (children.length === 0) return;
-    this.itemObserver = new MutationObserver(() => this.updateEmpty());
+    this.itemObserver = new MutationObserver(() => {
+      this.updateEmpty();
+      this.reconcileDomRoving();
+    });
     for (const child of children) {
       this.itemObserver.observe(child, {
         attributes: true,
-        attributeFilter: ['style', 'hidden'],
+        attributeFilter: ['style', 'hidden', 'disabled'],
+        childList: true,
         subtree: true,
       });
     }

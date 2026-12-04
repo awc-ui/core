@@ -100,6 +100,16 @@
   box-sizing: border-box;
 }
 
+/* A Browser-only readout stays in its named slot until the owner has
+ * applied the first snapshot and is ready to capture input. */
+:host(:not([data-awc-browser-pending])) slot[name='awc-browser-placeholder'] {
+  display: none;
+}
+
+:host([data-awc-browser-pending]) :is(.md-text-field__container, .md-text-field__support-row) {
+  display: none;
+}
+
 /* ── Filled container ── */
 :host(.md-text-field--filled) .md-text-field__container {
   background-color: var(--_container-color);

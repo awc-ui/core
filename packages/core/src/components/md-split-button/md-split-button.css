@@ -515,14 +515,14 @@
 }
 
 /* Soft-disabled: looks disabled but stays focusable */
-:host([soft-disabled]) .md-split-button__leading,
-:host([soft-disabled]) .md-split-button__trailing {
+:host([soft-disabled]:not([soft-disabled="false"])) .md-split-button__leading,
+:host([soft-disabled]:not([soft-disabled="false"])) .md-split-button__trailing {
   cursor: default;
   pointer-events: auto;
 }
 
-:host([soft-disabled]) .md-split-button__leading-state-layer,
-:host([soft-disabled]) .md-split-button__trailing-state-layer {
+:host([soft-disabled]:not([soft-disabled="false"])) .md-split-button__leading-state-layer,
+:host([soft-disabled]:not([soft-disabled="false"])) .md-split-button__trailing-state-layer {
   display: none;
 }
 

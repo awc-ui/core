@@ -1,5 +1,6 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
 import {
+  Build,
   Component,
   Host,
   h,
@@ -10,6 +11,7 @@ import {
   Event,
   EventEmitter,
   Method,
+  forceUpdate,
 } from '@stencil/core';
 
 /**
@@ -23,6 +25,9 @@ export interface MdBreadcrumbsExpandDetail {
   /** Total number of crumbs in the trail. */
   itemCount: number;
 }
+
+// Internal placement keeps the flattened DOM and keyboard order aligned.
+const trailingSlot = "awc-breadcrumbs-trailing";
 
 @Component({
   tag: 'md-breadcrumbs',
@@ -91,7 +96,19 @@ export class MdBreadcrumbs {
   @State() private expanded: boolean = false;
   @State() private itemCount = 0;
 
+  private prerendered = false;
+  private automaticCurrent?: HTMLMdBreadcrumbItemElement;
+  private trailingItems = new Set<HTMLMdBreadcrumbItemElement>();
+
+  private shouldCollapse(count: number) {
+    return this.maxItems > 0 && count > this.maxItems &&
+      Math.max(0, this.itemsBeforeCollapse) + Math.max(1, this.itemsAfterCollapse) < count;
+  }
+
   componentWillLoad() {
+    // A server-rendered trail is already visible. Keep its entrance complete
+    // through hydration and later slot redistributions rather than replaying it.
+    this.prerendered = Build.isServer || this.el.classList.contains('md-breadcrumbs--prerendered');
     beginInitialInteractionMotion(this);
     // Seed itemCount + collapsed/index/total props on items BEFORE the
     // first render so we don't trigger Stencil's "state changed during
@@ -101,14 +118,7 @@ export class MdBreadcrumbs {
   }
 
   componentDidLoad() {
-    try {
-      const main = this.el.shadowRoot?.querySelector(
-        'slot:not([name])',
-      ) as HTMLSlotElement | null;
-      main?.addEventListener('slotchange', () => this.refreshItems());
-} finally {
-      completeInitialInteractionMotion(this);
-    }
+    completeInitialInteractionMotion(this);
   }
 
   @Watch('maxItems')
@@ -118,25 +128,28 @@ export class MdBreadcrumbs {
     this.refreshItems();
   }
 
-  private refreshItems() {
+  @Watch('separator')
+  onSeparatorChange() {
+    this.collectItems().forEach(item => forceUpdate(item));
+  }
+
+  private refreshItems = () => {
     const items = this.collectItems();
     this.itemCount = items.length;
     items.forEach((item, i) => {
       item.itemIndex = i;
       item.itemTotal = items.length;
     });
-    // Auto-promote the last item to current unless a non-last item
-    // has been explicitly marked current by the consumer.
-    const manualOverride = items.some(
-      (it, i) => it.current && i !== items.length - 1,
-    );
-    if (!manualOverride && items.length > 0) {
-      items.forEach((it, i) => {
-        it.current = i === items.length - 1;
-      });
-    }
+    // A row that previously became current automatically is not an authored
+    // override when that same element is retained through insertion or reorder.
+    const previous = this.automaticCurrent;
+    const explicitlyCurrent = items.some(item => item !== previous && item.current);
+    const next = explicitlyCurrent ? undefined : items[items.length - 1];
+    if (previous && previous !== next) previous.current = false;
+    this.automaticCurrent = next;
+    if (next) next.current = true;
     this.applyVisibility(items);
-  }
+  };
 
   private collectItems(): HTMLMdBreadcrumbItemElement[] {
     // Iterate direct children manually instead of using
@@ -155,39 +168,55 @@ export class MdBreadcrumbs {
   }
 
   private applyVisibility(items: HTMLMdBreadcrumbItemElement[]) {
-    if (
-      this.expanded ||
-      this.maxItems <= 0 ||
-      items.length <= this.maxItems
-    ) {
-      // No collapsing — clear any previously-set CSS order so the
-      // items lay out in their natural DOM sequence.
-      items.forEach((it) => {
-        it.collapsed = false;
-        it.style.removeProperty('order');
-      });
-      return;
-    }
+    const collapsed = !this.expanded && this.shouldCollapse(items.length);
     const before = Math.max(0, this.itemsBeforeCollapse);
-    const after = Math.max(1, this.itemsAfterCollapse);
-    items.forEach((it, i) => {
-      const fromStart = i < before;
-      const fromEnd = i >= items.length - after;
-      it.collapsed = !(fromStart || fromEnd);
-      // Position before-items at order:0 (default), after-items at
-      // order:2 so the overflow toggle (order:1, set in CSS) lands
-      // visually between them. Collapsed items use `display:none`
-      // so their order doesn't matter.
-      if (fromEnd) {
-        it.style.order = '2';
-      } else {
-        it.style.removeProperty('order');
+    const trailingStart = items.length - Math.max(1, this.itemsAfterCollapse);
+    const trailing = new Set<HTMLMdBreadcrumbItemElement>();
+    items.forEach((item, index) => {
+      const afterOverflow = collapsed && index >= trailingStart;
+      item.collapsed = collapsed && index >= before && !afterOverflow;
+      const slot = item.getAttribute('slot');
+      if (afterOverflow && (!slot || slot === trailingSlot)) {
+        if (slot !== trailingSlot) item.setAttribute('slot', trailingSlot);
+        trailing.add(item);
+      } else if (slot === trailingSlot) {
+        item.removeAttribute('slot');
       }
     });
+    for (const previous of this.trailingItems) {
+      // A detached crumb shouldn't retain the slot assigned by this trail.
+      // Another breadcrumb parent takes over distribution if it was moved.
+      if (previous.parentElement?.tagName !== 'MD-BREADCRUMBS' && previous.getAttribute('slot') === trailingSlot) {
+        previous.removeAttribute('slot');
+      }
+    }
+    this.trailingItems = trailing;
   }
 
-  private toggleExpanded = () => {
-    this.setExpanded(!this.expanded);
+  private toggleExpanded = (event: MouseEvent) => {
+    const focused = this.el.shadowRoot?.activeElement === event.currentTarget;
+    const revealed = focused ? this.collectItems().filter(item => item.collapsed) : [];
+    this.setExpanded(true);
+    if (!revealed.length) return;
+
+    const root = this.el.getRootNode() as Document | ShadowRoot;
+    const view = this.el.ownerDocument.defaultView;
+    let frames = 0;
+    const transferFocus = () => {
+      const current = root.activeElement;
+      if (!this.el.isConnected || (current && current !== this.el && current !== this.el.ownerDocument.body)) {
+        return;
+      }
+
+      const link = revealed.find(item => item.parentElement === this.el && !item.disabled && !item.current &&
+        item.href && !item.collapsed && item.shadowRoot?.querySelector('a[href]'));
+      if (link) {
+        link.shadowRoot?.querySelector<HTMLElement>('a[href]')?.focus();
+      } else if (++frames < 5) {
+        view?.requestAnimationFrame(transferFocus);
+      }
+    };
+    view?.requestAnimationFrame(transferFocus);
   };
 
   private setExpanded(next: boolean) {
@@ -237,17 +266,12 @@ export class MdBreadcrumbs {
   }
 
   render() {
-    const showCollapseToggle =
-      this.maxItems > 0 &&
-      this.itemCount > this.maxItems &&
-      !this.expanded;
+    const showCollapseToggle = !this.expanded && this.shouldCollapse(this.itemCount);
 
     return (
-      <Host class="md-breadcrumbs" role="navigation" aria-label={this.label}>
+      <Host class={{ 'md-breadcrumbs': true, 'md-breadcrumbs--prerendered': this.prerendered }} role="navigation" aria-label={this.label}>
         <ol class="md-breadcrumbs__list" part="list">
-          {/* Slot stays in flow; we visually insert separators around it
-              via `::slotted` and the data-attrs the parent maintains. */}
-          <slot></slot>
+          <slot onSlotchange={this.refreshItems}></slot>
           {showCollapseToggle && (
             <li class="md-breadcrumbs__overflow" part="overflow">
               {/* Render the leading separator only when there's an
@@ -279,6 +303,7 @@ export class MdBreadcrumbs {
               </button>
             </li>
           )}
+          <slot name={trailingSlot} onSlotchange={this.refreshItems}></slot>
         </ol>
       </Host>
     );

@@ -1,0 +1,85 @@
+{
+  "$comment": "BMAD 11.2 MdSideSheet preview. Interactive Server Shell with plain text and an optional typed body action.",
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "prerender": false,
+  "support": "server-prerender",
+  "properties": {
+    "bottomDivider": {
+      "class": "consumer"
+    },
+    "closeable": {
+      "class": "consumer"
+    },
+    "density": {
+      "class": "consumer"
+    },
+    "detached": {
+      "class": "consumer"
+    },
+    "headline": {
+      "class": "consumer"
+    },
+    "open": {
+      "class": "core-owned"
+    },
+    "scrimDismissible": {
+      "class": "consumer"
+    },
+    "sheetAriaLabel": {
+      "class": "consumer"
+    },
+    "showBack": {
+      "deferred": "Back navigation and its command are outside the preview."
+    },
+    "side": {
+      "class": "consumer"
+    },
+    "topDivider": {
+      "class": "consumer"
+    },
+    "variant": {
+      "class": "consumer"
+    }
+  },
+  "events": {
+    "mdBack": {
+      "deferred": "Back navigation requires separate qualification."
+    },
+    "mdCancel": {
+      "deferred": "Use managed Open binding and typed close callbacks."
+    },
+    "mdClose": {
+      "deferred": "Use managed Open binding and typed close callbacks."
+    },
+    "mdOpen": {
+      "deferred": "Use managed Open binding and typed close callbacks."
+    }
+  },
+  "slots": {
+    "": {
+      "deferred": "Use Text and BodyActionLabel."
+    },
+    "actions": {
+      "deferred": "Arbitrary slot content is outside the preview."
+    },
+    "back": {
+      "deferred": "Arbitrary slot content is outside the preview."
+    },
+    "close": {
+      "deferred": "Arbitrary slot content is outside the preview."
+    },
+    "headline": {
+      "deferred": "Arbitrary slot content is outside the preview."
+    }
+  },
+  "methods": {
+    "show": {
+      "deferred": "Set Open or use ResetAsync."
+    },
+    "close": {
+      "deferred": "Set Open or use ResetAsync."
+    },
+    "whenClosed": { "deferred": "Use the readiness-aware WhenClosedAsync wrapper or OnClosed." }
+  }
+}

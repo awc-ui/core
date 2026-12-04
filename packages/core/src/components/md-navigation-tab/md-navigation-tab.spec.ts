@@ -248,6 +248,36 @@ describe('md-navigation-tab', () => {
     });
   });
 
+  describe('native links', () => {
+    it('updates the native href, target and current state from property writes', async () => {
+      const page = await create('<md-navigation-tab label="Orders"></md-navigation-tab>');
+      const host = page.root! as HTMLElement & { href: string; target: string; active: boolean; softDisabled: boolean };
+      host.href = '/orders?view=recent#latest';
+      host.target = '_blank';
+      host.active = true;
+      await page.waitForChanges();
+      const anchor = $(page, '[part="anchor"]')!;
+      expect(anchor.tagName).toBe('A');
+      expect(anchor.getAttribute('href')).toBe('/orders?view=recent#latest');
+      expect(anchor.getAttribute('target')).toBe('_blank');
+      expect(anchor.getAttribute('rel')).toBe('noopener noreferrer');
+      expect(anchor.getAttribute('aria-current')).toBe('page');
+      expect(host.hasAttribute('tabindex')).toBe(false);
+
+      host.softDisabled = true;
+      await page.waitForChanges();
+      expect(anchor.hasAttribute('href')).toBe(false);
+      expect(anchor.getAttribute('aria-disabled')).toBe('true');
+      expect(anchor.getAttribute('tabindex')).toBe('0');
+    });
+
+    it('does not expose an unsafe href as an anchor', async () => {
+      const page = await create('<md-navigation-tab label="Unsafe" href="javascript:alert(1)"></md-navigation-tab>');
+      expect($(page, '[part="anchor"]')).toBeNull();
+      expect(page.root?.getAttribute('role')).toBe('tab');
+    });
+  });
+
   // ─── Initial tabindex/aria attributes ────────────────────
   describe('initial roving tabindex', () => {
     it('defaults tabindex=-1 when inactive', async () => {

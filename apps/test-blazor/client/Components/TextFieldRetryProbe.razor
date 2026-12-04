@@ -1,0 +1,63 @@
+@using Awc.Blazor.Binding
+@using Awc.Blazor.Components
+
+<main id="retry-probe" data-renderer="@RendererInfo.Name">
+    <h1>Text edit retry</h1>
+    <MdTextField id="retry-name" Label="Name" ValueContract="_contract" DraftRecoveryScope="retry-lab-record-one" />
+    @if (Behavior == "pending")
+    {
+        <button type="button" @onclick="AllowValidation">Allow validation</button>
+    }
+    <output data-testid="value">@_contract.Value</output>
+    <output data-testid="acceptance-attempts">@_attempts</output>
+</main>
+
+@code {
+    [Parameter] public string Behavior { get; set; } = "";
+
+    private MdValueContract<string?> _contract = default!;
+    private int _attempts;
+    private bool _allowPending;
+    private readonly TaskCompletionSource _validationAllowed = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+    protected override void OnInitialized()
+    {
+        _contract = new("Initial", Accept);
+        _contract.Outcome += outcome => _ = InvokeAsync(StateHasChanged);
+    }
+
+    private void AllowValidation()
+    {
+        _allowPending = true;
+        _validationAllowed.TrySetResult();
+    }
+
+    private async Task<MdEditResult<string?>> WaitForValidation(string? draft, CancellationToken token)
+    {
+        await _validationAllowed.Task.WaitAsync(token);
+        return MdEditResult<string?>.Accept(draft?.ToUpperInvariant());
+    }
+
+    private Task<MdEditResult<string?>> Accept(string? draft, CancellationToken token)
+    {
+        _attempts++;
+        if (Behavior == "pending" && !_allowPending)
+        {
+            _ = InvokeAsync(StateHasChanged);
+            return WaitForValidation(draft, token);
+        }
+
+        if (_attempts != 1)
+        {
+            return Task.FromResult(MdEditResult<string?>.Accept(draft?.ToUpperInvariant()));
+        }
+
+        return Behavior switch
+        {
+            "throw" => throw new InvalidOperationException("Transient lab validation error."),
+            "cancel" => Task.FromCanceled<MdEditResult<string?>>(new CancellationToken(true)),
+            "retryable" => Task.FromResult(MdEditResult<string?>.Retryable()),
+            _ => Task.FromResult(MdEditResult<string?>.Accept(draft?.ToUpperInvariant())),
+        };
+    }
+}

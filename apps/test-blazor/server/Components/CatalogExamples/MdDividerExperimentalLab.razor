@@ -1,0 +1,51 @@
+<PageTitle>MdDivider lab</PageTitle>
+
+<main class="lab divider-lab">
+    <header class="lab-header">
+        <h1>Divider</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="divider-example">
+        <h2 class="card-heading" id="divider-example">Separator preview</h2>
+        <div class="divider-example @(_vertical ? "divider-example-vertical" : null)" dir="@(_rtl ? "rtl" : "ltr")">
+            <span>First section</span>
+            @{
+#pragma warning disable AWC1119
+            }
+            <MdDivider Vertical="_vertical" Inset="_inset" InsetStart="_start" InsetEnd="_end"
+                       class="@(_alternate ? "alternate-divider" : "example-divider")"
+                       title="@(_alternate ? null : "Section divider")" hidden="@_hidden"
+                       aria-hidden="@Pressed(_decorative)"
+                       style="--md-divider-thickness: 2px; --md-divider-inset-start: 12px; --md-divider-inset-end: 20px" />
+            @{
+#pragma warning restore AWC1119
+            }
+            <span>Second section</span>
+        </div>
+
+        <div class="toolbar">
+            <button type="button" aria-pressed="@Pressed(_vertical)" @onclick="() => _vertical = !_vertical">Vertical</button>
+            <button type="button" aria-pressed="@Pressed(_inset)" @onclick="() => _inset = !_inset">Both insets</button>
+            <button type="button" aria-pressed="@Pressed(_start)" @onclick="() => _start = !_start">Start inset</button>
+            <button type="button" aria-pressed="@Pressed(_end)" @onclick="() => _end = !_end">End inset</button>
+            <button type="button" aria-pressed="@Pressed(_rtl)" @onclick="() => _rtl = !_rtl">RTL</button>
+            <button type="button" aria-pressed="@Pressed(_alternate)" @onclick="() => _alternate = !_alternate">Change metadata</button>
+            <button type="button" aria-pressed="@Pressed(_decorative)" @onclick="() => _decorative = !_decorative">Decorative</button>
+            <button type="button" aria-pressed="@Pressed(_hidden)" @onclick="() => _hidden = !_hidden">Hide separator</button>
+        </div>
+    </section>
+</main>
+
+@code {
+    private bool _vertical;
+    private bool _inset;
+    private bool _start;
+    private bool _end;
+    private bool _rtl;
+    private bool _hidden;
+    private bool _alternate;
+    private bool _decorative;
+
+    private static string Pressed(bool value) => value ? "true" : "false";
+}

@@ -1,0 +1,69 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "hostAttributes": [
+    "role",
+    "aria-label",
+    "aria-labelledby",
+    "aria-valuemin",
+    "aria-valuemax",
+    "aria-valuenow"
+  ],
+  "properties": {
+    "complete": {
+      "class": "consumer",
+      "docs": "Requests terminal completion on a mounted determinate indicator. Use a new component instance for the next operation."
+    },
+    "density": {
+      "class": "consumer"
+    },
+    "fourColor": {
+      "class": "consumer"
+    },
+    "indeterminate": {
+      "class": "consumer"
+    },
+    "label": {
+      "class": "consumer",
+      "docs": "Accessible label for screen readers. A null, empty, or whitespace-only label uses Progress."
+    },
+    "max": {
+      "class": "consumer"
+    },
+    "size": {
+      "class": "consumer"
+    },
+    "thickness": {
+      "class": "consumer"
+    },
+    "value": {
+      "class": "consumer"
+    },
+    "variant": {
+      "class": "consumer"
+    },
+    "wave": {
+      "class": "consumer"
+    },
+    "waveAmplitude": {
+      "class": "consumer"
+    },
+    "waveLength": {
+      "class": "consumer"
+    },
+    "waveSpeed": {
+      "class": "consumer"
+    }
+  },
+  "events": {
+    "mdComplete": {
+      "class": "command",
+      "cancel": "none",
+      "callback": "OnComplete",
+      "parameterless": true
+    }
+  },
+  "slots": {},
+  "methods": {}
+}

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+  <!--
+    Build-time guard for AD-2: a WebAssembly app that references the Library.
+    Any server-only reference in Awc.Blazor (for example the Microsoft.AspNetCore.App
+    framework) has no browser-wasm runtime pack, so build:dotnet fails.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Awc.Blazor/Awc.Blazor.csproj" />
+  </ItemGroup>
+</Project>

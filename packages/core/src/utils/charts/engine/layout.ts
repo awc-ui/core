@@ -1,3 +1,4 @@
+import { withAlpha } from './color';
 /*
  * Chart engine — layout (spec → RenderScene)
  * ===========================================================
@@ -425,6 +426,7 @@ function buildAxisBands(
 }
 
 function hexToRgba(color: string, alpha: number): string {
+  if (/var\(/i.test(color)) return withAlpha(color, alpha);
   if (color.startsWith('#')) {
     let hex = color.slice(1);
     if (hex.length === 3) hex = hex.split('').map((c) => c + c).join('');

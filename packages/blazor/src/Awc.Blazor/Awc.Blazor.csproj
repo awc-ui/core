@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <!--
+    The Library: a browser-safe Razor class library (AD-2). It references no
+    server-only ASP.NET API, so WebAssembly and Auto clients can install it.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <ApiCompatEnableRuleCannotChangeParameterName>true</ApiCompatEnableRuleCannotChangeParameterName>
+    <IsTrimmable>true</IsTrimmable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Typed Razor components for AWC UI Material Design 3 Web Components.</Description>
+    <Authors>AWC UI</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://awc-ui.dev</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/awc-ui/core</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <PackageTags>blazor;razor;material-design;web-components</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../CHANGELOG.md" Pack="true" PackagePath="/" />
+    <None Include="../../icon.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.15" />
+  </ItemGroup>
+
+  <!-- EmbedAllSources covers C#; Razor source needs an explicit PDB input. -->
+  <ItemGroup Condition="'$(EmbedAllSources)' == 'true'">
+    <EmbeddedFiles Include="Components/**/*.razor" />
+  </ItemGroup>
+
+  <!-- The only permitted friend assemblies (AD-2, FR-5). Asserted by Awc.Blazor.Tests. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Awc.Blazor.Tests" />
+    <InternalsVisibleTo Include="Awc.Blazor.Testing" />
+  </ItemGroup>
+
+  <!-- Versioned assets, the version file, and Compatibility-set validation (AD-10). -->
+  <Import Project="Awc.Blazor.Assets.targets" />
+</Project>

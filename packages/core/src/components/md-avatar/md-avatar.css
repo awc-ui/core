@@ -38,9 +38,8 @@
    1. HOST — base + custom properties
    ========================================================== */
 :host {
-  /* Sizing — overridden per-variant below; authors can pin to any
-     length via `--md-avatar-size` for non-preset values. */
-  --_size: var(--md-avatar-size, max(28px, calc(40px + var(--md-sys-density-scale, 0) * 3px)));
+  /* The public override takes precedence over the custom Size fallback. */
+  --_size: var(--md-avatar-size, var(--_avatar-size-from-prop, max(28px, calc(40px + var(--md-sys-density-scale, 0) * 3px))));
 
   /* Neutral default — used when color-from-name is false or no seed. */
   --_container-color: var(
@@ -91,10 +90,8 @@
    size, icon size) derives from it via calc() above.
 
    Custom sizes (`size="72"`, `size="4rem"`, …) are forwarded by
-   the TSX layer as an inline `--md-avatar-size: <length>` on the
-   host. The `:host` block at the top already reads from that
-   custom property, so non-preset values flow through the same
-   pipeline without a dedicated rule. The
+   the TSX layer as the fallback for the public
+   `--md-avatar-size` CSS override. The
    `md-avatar--custom-size` modifier class is provided as a hook
    for callers who need to target custom-sized instances from
    their own stylesheet (e.g. `md-avatar.md-avatar--custom-size

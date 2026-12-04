@@ -1,0 +1,121 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostAttributes": [
+    "role",
+    "aria-label",
+    "aria-labelledby",
+    "aria-describedby"
+  ],
+  "hostDeclarations": [
+    "--_pie-center-x",
+    "--_pie-center-y",
+    "--_pie-hole",
+    "--_pie-hole-h",
+    "block-size"
+  ],
+  "properties": {
+    "animationDuration": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "heightProp": {
+      "class": "consumer",
+      "name": "Height"
+    },
+    "innerRadius": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "labelEmpty": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "labelPlot": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "labelPoint": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "monochrome": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "outerRadius": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "paddingAngle": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "ringWidths": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "tableLabels": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "tooltipRenderer": {
+      "deferred": "The synchronous tooltip renderer can return DOM nodes or markup. Blazor defers this callback under AD-27."
+    },
+    "valueFormatter": {
+      "deferred": "Core calls this formatter synchronously. Blazor defers this callback under AD-27."
+    },
+    "labelMode": {
+      "deferred": "Optional label mode needs an explicit reset contract."
+    }
+  },
+  "events": {
+    "mdLegendClick": {
+      "deferred": "This native event awaits an explicit DTO and delivery policy."
+    },
+    "mdReady": {
+      "deferred": "This native event awaits an explicit DTO and delivery policy."
+    },
+    "mdSliceClick": {
+      "class": "command",
+      "cancel": "none",
+      "detail": "{ dataIndex: number; seriesIndex: number; value: number | null; }",
+      "reason": "Copy only the reviewed scalar fields. Native event objects, source series and remaining fields are deferred."
+    }
+  },
+  "methods": {
+    "drill": {
+      "deferred": "This operation awaits its own typed arguments and browser qualification."
+    },
+    "getInstance": {
+      "deferred": "The returned engine is a mutable browser object owned by Core."
+    },
+    "refreshTheme": {
+      "name": "RefreshThemeAsync"
+    },
+    "replay": {
+      "deferred": "This operation awaits its own typed arguments and browser qualification."
+    },
+    "resize": {
+      "name": "ResizeAsync"
+    },
+    "toDataURL": {
+      "deferred": "Export requires an explicit encoded size limit and a typed return channel."
+    }
+  },
+  "slots": {
+    "center": {
+      "deferred": "Arbitrary chart slot markup awaits Shell content qualification."
+    },
+    "empty": {
+      "deferred": "Arbitrary chart slot markup awaits Shell content qualification."
+    },
+    "footer": {
+      "deferred": "Arbitrary chart slot markup awaits Shell content qualification."
+    },
+    "header": {
+      "deferred": "Arbitrary chart slot markup awaits Shell content qualification."
+    },
+    "loader": {
+      "deferred": "Arbitrary chart slot markup awaits Shell content qualification."
+    },
+    "loading": {
+      "deferred": "Arbitrary chart slot markup awaits Shell content qualification."
+    },
+    "": {
+      "deferred": "Use typed Data; declarative MdPieSlice children from newer Core are not yet qualified in Blazor."
+    }
+  }
+}

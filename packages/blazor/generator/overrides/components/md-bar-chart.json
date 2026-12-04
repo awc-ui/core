@@ -1,0 +1,142 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostAttributes": [
+    "role",
+    "aria-label",
+    "aria-labelledby",
+    "aria-describedby"
+  ],
+  "hostDeclarations": [
+    "block-size"
+  ],
+  "properties": {
+    "animationDuration": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "axisTicks": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "barGap": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "barWidth": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "categoryGap": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "chevron": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "heightProp": {
+      "class": "consumer",
+      "name": "Height"
+    },
+    "labelPlot": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "labelPoint": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "labelZoomEnd": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "labelZoomStart": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "polar": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "polarHole": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "polarSweep": {
+      "deferred": "This Core option needs its own typed property and qualification."
+    },
+    "tooltipRenderer": {
+      "deferred": "The synchronous tooltip renderer can return DOM nodes or markup. Blazor defers this callback under AD-27."
+    },
+    "valueFormatter": {
+      "deferred": "Core calls this formatter synchronously. Blazor defers this callback under AD-27."
+    },
+    "xAxis": {
+      "deferred": "Axis configuration includes function members and mixed dates, categories, or numbers. This preview uses Core automatic axes."
+    },
+    "yAxis": {
+      "deferred": "Axis configuration includes function members and mixed dates, categories, or numbers. This preview uses Core automatic axes."
+    },
+    "yAxis2": {
+      "deferred": "Axis configuration includes function members and mixed dates, categories, or numbers. This preview uses Core automatic axes."
+    },
+    "zoom": {
+      "deferred": "Native gesture zoom, wheel and slider frequency require a separate delivery policy. Typed SetZoomAsync and ResetZoomAsync remain available."
+    }
+  },
+  "events": {
+    "mdBarClick": {
+      "class": "command",
+      "cancel": "none",
+      "detail": "{ dataIndex: number; seriesIndex: number; value: number | null; }",
+      "reason": "Copy only the reviewed scalar fields. Native event objects, source series and remaining fields are deferred."
+    },
+    "mdHover": {
+      "deferred": "This native event awaits an explicit DTO and delivery policy."
+    },
+    "mdLegendClick": {
+      "deferred": "This native event awaits an explicit DTO and delivery policy."
+    },
+    "mdReady": {
+      "deferred": "This native event awaits an explicit DTO and delivery policy."
+    },
+    "mdZoom": {
+      "class": "command",
+      "cancel": "none"
+    }
+  },
+  "methods": {
+    "drill": {
+      "deferred": "This operation awaits its own typed arguments and browser qualification."
+    },
+    "getInstance": {
+      "deferred": "The returned engine is a mutable browser object owned by Core."
+    },
+    "refreshTheme": {
+      "name": "RefreshThemeAsync"
+    },
+    "replay": {
+      "deferred": "This operation awaits its own typed arguments and browser qualification."
+    },
+    "resetZoom": {
+      "name": "ResetZoomAsync"
+    },
+    "resize": {
+      "name": "ResizeAsync"
+    },
+    "setZoom": {
+      "name": "SetZoomAsync"
+    },
+    "toDataURL": {
+      "deferred": "Export requires an explicit encoded size limit and a typed return channel."
+    }
+  },
+  "slots": {
+    "empty": {
+      "deferred": "Arbitrary chart slot markup awaits Shell content qualification."
+    },
+    "footer": {
+      "deferred": "Arbitrary chart slot markup awaits Shell content qualification."
+    },
+    "header": {
+      "deferred": "Arbitrary chart slot markup awaits Shell content qualification."
+    },
+    "loader": {
+      "deferred": "Arbitrary chart slot markup awaits Shell content qualification."
+    },
+    "loading": {
+      "deferred": "Arbitrary chart slot markup awaits Shell content qualification."
+    }
+  }
+}

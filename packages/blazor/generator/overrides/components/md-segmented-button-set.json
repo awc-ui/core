@@ -1,0 +1,17 @@
+{
+  "mode": "shell",
+  "base": "MdInputBase",
+  "support": "server-prerender",
+  "hostAttributes": ["role"],
+  "properties": {
+    "density": { "class": "consumer" },
+    "multiselect": { "class": "consumer" },
+    "value": { "class": "bound" }
+  },
+  "events": {
+    "mdChange": { "class": "value", "cancel": "none", "parameter": false }
+  },
+  "slots": {
+    "": { "deferred": "Use direct MdSegmentedButton declarations to populate the set." }
+  }
+}

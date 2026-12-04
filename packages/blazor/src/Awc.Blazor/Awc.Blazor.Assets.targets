@@ -1,0 +1,289 @@
+<Project>
+  <!--
+    Versioned assets and the Compatibility set (AD-10, FR-50). Imported by Awc.Blazor.csproj.
+
+    - AwcValidateCompatibilitySet checks Version and AwcProtocolVersion (the same limits as
+      the startup parser), Core's package folder, build, and package.json version, and the
+      Library script build and its stamp (Core version, protocol, SHA-256). It writes nothing.
+      It runs before PrepareForBuild, so a failure leaves this project's obj/ and bin/ as they
+      were; NuGet restore, which `dotnet build` runs first as a separate step, is outside it.
+      Validation lives only here: `dotnet build` never invokes Node. Design-time builds skip it.
+    - AwcWriteVersionFile writes obj/awc-version.json, LF-terminated on every platform and
+      only when its bytes change. It is embedded as Awc.Blazor.awc-version.json and is never
+      a static asset.
+    - AwcMapStaticWebAssets maps the version-free script build (wwwroot/dist, minus the stamp)
+      and Core's hydration-capable dist/components build to _content/Awc.Blazor/v/$(Version)/.
+      The script folder is never served version-free: it is removed from Content, and
+      AwcRemoveDiscoveryPattern drops the SDK's Development-only wwwroot/** pattern.
+
+    Core's built output carries no version marker, so Core's version is read from its
+    package.json only; a dist/components left from another Core build is not detected.
+
+    Overridable: AwcCorePackageDir (Core's package folder, default the declared workspace
+    dependency packages/blazor/node_modules/@awc-ui/core/) and AwcLibraryScriptDir (the
+    script build, default wwwroot/dist/). Relative values resolve against this project.
+
+    Story 1.11 (MdHead): AwcMapStaticWebAssets also maps Core's dist/md3/md3.css and
+    pre-upgrade.css to v/$(Version)/core/md3/, and the icon font with its Apache-2.0 LICENSE to
+    v/$(Version)/fonts/, from AwcMaterialSymbolsDir (default the declared devDependency
+    packages/blazor/node_modules/material-symbols/); the license is served from an unchanged copy,
+    $(IntermediateOutputPath)awc-fonts/LICENSE-material-symbols.txt, so that it packs under its own
+    name. awc-early.js and awc-fonts.css come with the script build. AwcValidateCompatibilitySet
+    fails when any of them is missing, or when the stamp records one whose SHA-256 differs.
+  -->
+  <PropertyGroup>
+    <AwcCorePackageDir Condition="'$(AwcCorePackageDir)' == ''">$(MSBuildThisFileDirectory)../../node_modules/@awc-ui/core/</AwcCorePackageDir>
+    <AwcLibraryScriptDir Condition="'$(AwcLibraryScriptDir)' == ''">wwwroot/dist/</AwcLibraryScriptDir>
+    <AwcMaterialSymbolsDir Condition="'$(AwcMaterialSymbolsDir)' == ''">$(MSBuildThisFileDirectory)../../node_modules/material-symbols/</AwcMaterialSymbolsDir>
+
+    <_AwcCorePackageDir>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(AwcCorePackageDir)))</_AwcCorePackageDir>
+    <_AwcCoreComponentsDir>$(_AwcCorePackageDir)dist/components/</_AwcCoreComponentsDir>
+    <_AwcCorePackageJson>$(_AwcCorePackageDir)package.json</_AwcCorePackageJson>
+    <_AwcLibraryScriptDir>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(AwcLibraryScriptDir)))</_AwcLibraryScriptDir>
+    <_AwcLibraryScript>$(_AwcLibraryScriptDir)awc-bridge.js</_AwcLibraryScript>
+    <!-- Story 1.16: the Shell stylesheet client/build.mjs copies beside the bundle. -->
+    <_AwcLibraryStylesheet>$(_AwcLibraryScriptDir)awc-blazor.css</_AwcLibraryStylesheet>
+    <!-- Written by client/build.mjs next to the bundle; checked here, never shipped. -->
+    <_AwcLibraryStamp>$(_AwcLibraryScriptDir)awc-bridge.stamp.json</_AwcLibraryStamp>
+    <!-- Story 1.11: the head component's assets. -->
+    <_AwcLibraryEarlyModule>$(_AwcLibraryScriptDir)awc-early.js</_AwcLibraryEarlyModule>
+    <_AwcAppearanceModule>$(_AwcLibraryScriptDir)awc-appearance-assets.js</_AwcAppearanceModule>
+    <_AwcLibraryFontSheet>$(_AwcLibraryScriptDir)awc-fonts.css</_AwcLibraryFontSheet>
+    <_AwcCoreMd3Dir>$(_AwcCorePackageDir)dist/md3/</_AwcCoreMd3Dir>
+    <_AwcCoreTokens>$(_AwcCoreMd3Dir)md3.css</_AwcCoreTokens>
+    <_AwcCorePreUpgrade>$(_AwcCoreMd3Dir)pre-upgrade.css</_AwcCorePreUpgrade>
+    <_AwcMaterialSymbolsDir>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(AwcMaterialSymbolsDir)))</_AwcMaterialSymbolsDir>
+    <_AwcIconFont>$(_AwcMaterialSymbolsDir)material-symbols-outlined.woff2</_AwcIconFont>
+    <_AwcIconFontLicense>$(_AwcMaterialSymbolsDir)LICENSE</_AwcIconFontLicense>
+    <_AwcVersionFile>$([MSBuild]::NormalizePath($(MSBuildProjectDirectory), $(BaseIntermediateOutputPath), 'awc-version.json'))</_AwcVersionFile>
+    <_AwcAssetDir>v/$(Version)/</_AwcAssetDir>
+
+    <!-- SemVer 2.0 without build metadata, so versioned paths stay plain; at most 128 characters, as the startup parser requires. -->
+    <_AwcSemVerPattern>^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?\z</_AwcSemVerPattern>
+    <!-- A positive integer; the target also caps it at Int32.MaxValue, as the startup parser does. -->
+    <_AwcProtocolPattern>^[1-9][0-9]{0,9}\z</_AwcProtocolPattern>
+    <!--
+      Core's top-level "version": the regex accepts it only when every key before it holds a
+      plain string (npm writes name and version first), so a nested "version" never matches.
+    -->
+    <_AwcCoreVersionPattern>(?s)\A\s*\{\s*(?:"(?:[^"\\]|\\.)*"\s*:\s*"(?:[^"\\]|\\.)*"\s*,\s*)*"version"\s*:\s*"([^"\\]*)".*\z</_AwcCoreVersionPattern>
+    <!-- The stamp's exact form, as client/build.mjs writes it; Story 1.16 appends the optional stylesheet hash. -->
+    <_AwcStampPattern>\A\{"core":"([^"\\]*)","protocol":([1-9][0-9]{0,9}|null),"sha256":"([0-9a-f]{64})"(?:,"stylesheetSha256":"([0-9a-f]{64})")?(?:,"earlySha256":"([0-9a-f]{64})")?(?:,"fontSheetSha256":"([0-9a-f]{64})")?(?:,"appearanceAssetsSha256":"([0-9a-f]{64})")?\}\n?\z</_AwcStampPattern>
+    <_AwcFirstGroup>$1</_AwcFirstGroup>
+    <_AwcSecondGroup>$2</_AwcSecondGroup>
+    <_AwcThirdGroup>$3</_AwcThirdGroup>
+    <_AwcFourthGroup>$4</_AwcFourthGroup>
+    <_AwcFifthGroup>$5</_AwcFifthGroup>
+    <_AwcSixthGroup>$6</_AwcSixthGroup>
+    <_AwcSeventhGroup>$7</_AwcSeventhGroup>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The script build is reached only through the versioned mapping below. -->
+    <Content Remove="$(_AwcLibraryScriptDir)**" />
+    <EmbeddedResource Include="$(_AwcVersionFile)" LogicalName="Awc.Blazor.awc-version.json" WithCulture="false" Type="Non-Resx" />
+    <AssemblyMetadata Include="AwcVersion" Value="$(Version)" />
+    <AssemblyMetadata Include="AwcProtocol" Value="$(AwcProtocolVersion)" />
+  </ItemGroup>
+
+  <Target Name="AwcValidateCompatibilitySet" Condition="'$(DesignTimeBuild)' != 'true'">
+    <PropertyGroup>
+      <_AwcVersionText>Awc.Blazor property Version is '$(Version)', which is not a SemVer 2.0 version without build metadata of at most 128 characters (for example 1.1.0 or 1.2.0-rc.1). Set &lt;Version&gt; in packages/blazor/Directory.Build.props, or remove the -p:Version override, then run: pnpm --filter @awc-ui/blazor build:dotnet</_AwcVersionText>
+      <_AwcProtocolText>Awc.Blazor property AwcProtocolVersion is '$(AwcProtocolVersion)', which is not a positive integer of at most 2147483647. Set &lt;AwcProtocolVersion&gt; in packages/blazor/Directory.Build.props, or remove the -p:AwcProtocolVersion override, then run: pnpm --filter @awc-ui/blazor build:dotnet</_AwcProtocolText>
+      <_AwcStampFix>Rebuild the Library script with: pnpm --filter @awc-ui/blazor build</_AwcStampFix>
+    </PropertyGroup>
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(Version)', $(_AwcSemVerPattern)))" Text="$(_AwcVersionText)" />
+    <Error Condition="$(Version.Length) &gt; 128" Text="$(_AwcVersionText)" />
+    <Error Condition="!$([System.Text.RegularExpressions.Regex]::IsMatch('$(AwcProtocolVersion)', $(_AwcProtocolPattern)))" Text="$(_AwcProtocolText)" />
+    <!-- Numeric only after the pattern held. -->
+    <Error Condition="$(AwcProtocolVersion) &gt; 2147483647" Text="$(_AwcProtocolText)" />
+    <Error Condition="!Exists('$(_AwcLibraryScript)')"
+           Text="The Library script build is missing: $(_AwcLibraryScript) does not exist (AwcLibraryScriptDir is '$(AwcLibraryScriptDir)'). Build it with: pnpm --filter @awc-ui/blazor build" />
+    <Error Condition="!Exists('$(_AwcLibraryScriptDir)Awc.Blazor.lib.module.js')"
+           Text="The Library initializer is missing: $(_AwcLibraryScriptDir)Awc.Blazor.lib.module.js. Build it with: pnpm --filter @awc-ui/blazor build" />
+
+    <Error Condition="!Exists('$(_AwcCorePackageDir)')"
+           Text="Core's package folder is missing: $(_AwcCorePackageDir) does not exist (AwcCorePackageDir is '$(AwcCorePackageDir)'), so the node_modules/@awc-ui/core workspace link is not installed. Install the workspace with: pnpm install" />
+    <Error Condition="!Exists('$(_AwcCorePackageJson)')"
+           Text="Core's package.json is missing: $(_AwcCorePackageJson) does not exist (AwcCorePackageDir is '$(AwcCorePackageDir)'). Install the workspace with: pnpm install" />
+    <ItemGroup>
+      <_AwcCoreModule Include="$(_AwcCoreComponentsDir)md-*.js" />
+    </ItemGroup>
+    <Error Condition="'@(_AwcCoreModule)' == ''"
+           Text="Core's hydration-capable build is missing: no md-*.js in $(_AwcCoreComponentsDir) (AwcCorePackageDir is '$(AwcCorePackageDir)'). Build it with: pnpm --filter @awc-ui/core build" />
+
+    <PropertyGroup>
+      <_AwcCorePackageText>$([System.IO.File]::ReadAllText('$(_AwcCorePackageJson)'))</_AwcCorePackageText>
+      <_AwcCoreVersion></_AwcCoreVersion>
+      <_AwcCoreVersion Condition="$([System.Text.RegularExpressions.Regex]::IsMatch($(_AwcCorePackageText), $(_AwcCoreVersionPattern)))">$([System.Text.RegularExpressions.Regex]::Replace($(_AwcCorePackageText), $(_AwcCoreVersionPattern), $(_AwcFirstGroup)))</_AwcCoreVersion>
+      <_AwcCorePackageText></_AwcCorePackageText>
+    </PropertyGroup>
+    <Error Condition="'$(_AwcCoreVersion)' == ''"
+           Text="Core's version cannot be read: $(_AwcCorePackageJson) has no top-level &quot;version&quot; string before its first nested value. Restore Core's package.json from the repository, then run: pnpm install" />
+    <!-- Ordinal: MSBuild's != ignores case, and SemVer pre-release labels do not. -->
+    <Error Condition="!$([System.String]::Equals('$(_AwcCoreVersion)', '$(Version)'))"
+           Text="Compatibility-set mismatch: Awc.Blazor Version is '$(Version)', but Core's version is '$(_AwcCoreVersion)' in $(_AwcCorePackageJson). Library and Core release in lockstep: set &lt;Version&gt; in packages/blazor/Directory.Build.props to $(_AwcCoreVersion), or remove the -p:Version override, or build the matching Core with: pnpm --filter @awc-ui/core build" />
+
+    <!-- The stamp ties the script build to the Core version and protocol it was built against. -->
+    <Error Condition="!Exists('$(_AwcLibraryStamp)')"
+           Text="The Library script build is not stamped: $(_AwcLibraryStamp) does not exist, so the Core version it was built against is unknown. $(_AwcStampFix)" />
+    <PropertyGroup>
+      <_AwcStampText>$([System.IO.File]::ReadAllText('$(_AwcLibraryStamp)'))</_AwcStampText>
+      <_AwcStampValid>$([System.Text.RegularExpressions.Regex]::IsMatch($(_AwcStampText), $(_AwcStampPattern)))</_AwcStampValid>
+    </PropertyGroup>
+    <Error Condition="'$(_AwcStampValid)' != 'true'"
+           Text="The Library script stamp $(_AwcLibraryStamp) is not in the form client/build.mjs writes. $(_AwcStampFix)" />
+    <PropertyGroup>
+      <_AwcStampCore>$([System.Text.RegularExpressions.Regex]::Replace($(_AwcStampText), $(_AwcStampPattern), $(_AwcFirstGroup)))</_AwcStampCore>
+      <_AwcStampProtocol>$([System.Text.RegularExpressions.Regex]::Replace($(_AwcStampText), $(_AwcStampPattern), $(_AwcSecondGroup)))</_AwcStampProtocol>
+      <_AwcStampSha256>$([System.Text.RegularExpressions.Regex]::Replace($(_AwcStampText), $(_AwcStampPattern), $(_AwcThirdGroup)))</_AwcStampSha256>
+      <_AwcStampStylesheetSha256>$([System.Text.RegularExpressions.Regex]::Replace($(_AwcStampText), $(_AwcStampPattern), $(_AwcFourthGroup)))</_AwcStampStylesheetSha256>
+      <!-- Story 1.11: the optional hashes of the early module and the font sheet. -->
+      <_AwcStampEarlySha256>$([System.Text.RegularExpressions.Regex]::Replace($(_AwcStampText), $(_AwcStampPattern), $(_AwcFifthGroup)))</_AwcStampEarlySha256>
+      <_AwcStampFontSheetSha256>$([System.Text.RegularExpressions.Regex]::Replace($(_AwcStampText), $(_AwcStampPattern), $(_AwcSixthGroup)))</_AwcStampFontSheetSha256>
+      <_AwcStampAppearanceSha256>$([System.Text.RegularExpressions.Regex]::Replace($(_AwcStampText), $(_AwcStampPattern), $(_AwcSeventhGroup)))</_AwcStampAppearanceSha256>
+      <_AwcStampText></_AwcStampText>
+    </PropertyGroup>
+    <Error Condition="!$([System.String]::Equals('$(_AwcStampCore)', '$(Version)'))"
+           Text="Compatibility-set mismatch: the Library script in $(_AwcLibraryScriptDir) was built against Core '$(_AwcStampCore)' ($(_AwcLibraryStamp)), but Awc.Blazor Version is '$(Version)'. $(_AwcStampFix)" />
+    <Error Condition="'$(_AwcStampProtocol)' != 'null' And '$(_AwcStampProtocol)' != '$(AwcProtocolVersion)'"
+           Text="Compatibility-set mismatch: the Library script in $(_AwcLibraryScriptDir) was built for protocol $(_AwcStampProtocol) ($(_AwcLibraryStamp)), but AwcProtocolVersion is '$(AwcProtocolVersion)'. $(_AwcStampFix)" />
+    <GetFileHash Files="$(_AwcLibraryScript)" Algorithm="SHA256" HashEncoding="hex">
+      <Output TaskParameter="Hash" PropertyName="_AwcLibraryScriptSha256" />
+    </GetFileHash>
+    <!-- Hex digits only, so MSBuild's case-insensitive comparison is the right one. -->
+    <Error Condition="'$(_AwcLibraryScriptSha256)' != '$(_AwcStampSha256)'"
+           Text="The Library script $(_AwcLibraryScript) does not match its stamp $(_AwcLibraryStamp): its SHA-256 differs, so it changed after it was built. $(_AwcStampFix)" />
+    <!-- Story 1.16: a stamp that records the stylesheet ties it to the build too. -->
+    <Error Condition="'$(_AwcStampStylesheetSha256)' != '' And !Exists('$(_AwcLibraryStylesheet)')"
+           Text="The Library stylesheet $(_AwcLibraryStylesheet) is missing, but its stamp $(_AwcLibraryStamp) records it. $(_AwcStampFix)" />
+    <GetFileHash Condition="'$(_AwcStampStylesheetSha256)' != ''" Files="$(_AwcLibraryStylesheet)" Algorithm="SHA256" HashEncoding="hex">
+      <Output TaskParameter="Hash" PropertyName="_AwcLibraryStylesheetSha256" />
+    </GetFileHash>
+    <Error Condition="'$(_AwcStampStylesheetSha256)' != '' And '$(_AwcLibraryStylesheetSha256)' != '$(_AwcStampStylesheetSha256)'"
+           Text="The Library stylesheet $(_AwcLibraryStylesheet) does not match its stamp $(_AwcLibraryStamp): its SHA-256 differs, so it changed after it was built. $(_AwcStampFix)" />
+
+    <!-- Story 1.11: every file MdHead links, and the font its font sheet loads. -->
+    <Error Condition="!Exists('$(_AwcCoreTokens)')"
+           Text="Core's token stylesheet is missing: $(_AwcCoreTokens) does not exist (AwcCorePackageDir is '$(AwcCorePackageDir)'). Build it with: pnpm --filter @awc-ui/core build" />
+    <Error Condition="!Exists('$(_AwcCorePreUpgrade)')"
+           Text="Core's pre-upgrade stylesheet is missing: $(_AwcCorePreUpgrade) does not exist (AwcCorePackageDir is '$(AwcCorePackageDir)'). Build it with: pnpm --filter @awc-ui/core build" />
+    <Error Condition="!Exists('$(_AwcIconFont)')"
+           Text="The icon font is missing: $(_AwcIconFont) does not exist (AwcMaterialSymbolsDir is '$(AwcMaterialSymbolsDir)'), so the material-symbols devDependency is not installed. Install the workspace with: pnpm install" />
+    <Error Condition="!Exists('$(_AwcIconFontLicense)')"
+           Text="The icon font's license is missing: $(_AwcIconFontLicense) does not exist (AwcMaterialSymbolsDir is '$(AwcMaterialSymbolsDir)'), so the material-symbols devDependency is not installed. Install the workspace with: pnpm install" />
+    <Error Condition="!Exists('$(_AwcLibraryEarlyModule)')"
+           Text="The Library early module is missing: $(_AwcLibraryEarlyModule) does not exist (AwcLibraryScriptDir is '$(AwcLibraryScriptDir)'). $(_AwcStampFix)" />
+    <Error Condition="!Exists('$(_AwcLibraryFontSheet)')"
+           Text="The Library font sheet is missing: $(_AwcLibraryFontSheet) does not exist (AwcLibraryScriptDir is '$(AwcLibraryScriptDir)'). $(_AwcStampFix)" />
+    <Error Condition="!Exists('$(_AwcLibraryStylesheet)')"
+           Text="The Library stylesheet is missing: $(_AwcLibraryStylesheet) does not exist (AwcLibraryScriptDir is '$(AwcLibraryScriptDir)'). $(_AwcStampFix)" />
+    <Error Condition="!Exists('$(_AwcAppearanceModule)')"
+           Text="The Library appearance module is missing: $(_AwcAppearanceModule) does not exist (AwcLibraryScriptDir is '$(AwcLibraryScriptDir)'). $(_AwcStampFix)" />
+    <GetFileHash Condition="'$(_AwcStampAppearanceSha256)' != ''" Files="$(_AwcAppearanceModule)" Algorithm="SHA256" HashEncoding="hex">
+      <Output TaskParameter="Hash" PropertyName="_AwcAppearanceModuleSha256" />
+    </GetFileHash>
+    <Error Condition="'$(_AwcStampAppearanceSha256)' != '' And '$(_AwcAppearanceModuleSha256)' != '$(_AwcStampAppearanceSha256)'"
+           Text="The Library appearance module $(_AwcAppearanceModule) does not match its stamp $(_AwcLibraryStamp): its SHA-256 differs, so it changed after it was built. $(_AwcStampFix)" />
+    <!-- A stamp that records the early module or the font sheet ties it to the build; older stamps do not. -->
+    <GetFileHash Condition="'$(_AwcStampEarlySha256)' != ''" Files="$(_AwcLibraryEarlyModule)" Algorithm="SHA256" HashEncoding="hex">
+      <Output TaskParameter="Hash" PropertyName="_AwcLibraryEarlyModuleSha256" />
+    </GetFileHash>
+    <Error Condition="'$(_AwcStampEarlySha256)' != '' And '$(_AwcLibraryEarlyModuleSha256)' != '$(_AwcStampEarlySha256)'"
+           Text="The Library early module $(_AwcLibraryEarlyModule) does not match its stamp $(_AwcLibraryStamp): its SHA-256 differs, so it changed after it was built. $(_AwcStampFix)" />
+    <GetFileHash Condition="'$(_AwcStampFontSheetSha256)' != ''" Files="$(_AwcLibraryFontSheet)" Algorithm="SHA256" HashEncoding="hex">
+      <Output TaskParameter="Hash" PropertyName="_AwcLibraryFontSheetSha256" />
+    </GetFileHash>
+    <Error Condition="'$(_AwcStampFontSheetSha256)' != '' And '$(_AwcLibraryFontSheetSha256)' != '$(_AwcStampFontSheetSha256)'"
+           Text="The Library font sheet $(_AwcLibraryFontSheet) does not match its stamp $(_AwcLibraryStamp): its SHA-256 differs, so it changed after it was built. $(_AwcStampFix)" />
+  </Target>
+
+  <!--
+    Writes exactly the given line plus LF, as UTF-8 without a BOM, on every platform
+    (WriteLinesToFile would use the platform newline), and leaves an equal file untouched.
+  -->
+  <UsingTask TaskName="AwcWriteLineIfChanged" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <TargetFile ParameterType="System.String" Required="true" />
+      <Line ParameterType="System.String" Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var bytes = new UTF8Encoding(false).GetBytes(Line + "\n");
+        if (!File.Exists(TargetFile) || !File.ReadAllBytes(TargetFile).SequenceEqual(bytes))
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(TargetFile));
+            File.WriteAllBytes(TargetFile, bytes);
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+
+  <!-- One line, keys in this order, LF-terminated; rewritten only when its bytes differ. -->
+  <Target Name="AwcWriteVersionFile"
+          BeforeTargets="PrepareForBuild"
+          DependsOnTargets="AwcValidateCompatibilitySet"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <AwcWriteLineIfChanged TargetFile="$(_AwcVersionFile)"
+                           Line="{&quot;library&quot;:&quot;$(Version)&quot;,&quot;core&quot;:&quot;$(_AwcCoreVersion)&quot;,&quot;protocol&quot;:$(AwcProtocolVersion)}" />
+  </Target>
+
+  <!--
+    Runs before static web asset discovery. Globs here, not at evaluation, so files built
+    after evaluation are seen. The SDK takes each candidate's relative path from Link, and
+    its ContentRoot from the metadata: each source folder is its own content root, so the
+    Development file provider finds the files where they are (Core is outside the project).
+  -->
+  <Target Name="AwcMapStaticWebAssets"
+          BeforeTargets="ResolveProjectStaticWebAssets"
+          DependsOnTargets="AwcValidateCompatibilitySet">
+    <ItemGroup>
+      <_AwcLibraryAsset Include="$(_AwcLibraryScriptDir)**/*" Exclude="$(_AwcLibraryScriptDir)**/*.map;$(_AwcLibraryScriptDir)**/*.d.ts;$(_AwcLibraryStamp);$(_AwcLibraryScriptDir)Awc.Blazor.lib.module.js" />
+      <!-- Keep the SDK fingerprint endpoint optional so NuGet retains the initializer filename. -->
+      <StaticWebAssetFingerprintPattern Update="Initializer" Expression="#[.{fingerprint}]?" />
+      <Content Include="$(_AwcLibraryScriptDir)Awc.Blazor.lib.module.js"
+               Link="wwwroot/Awc.Blazor.lib.module.js" ContentRoot="$(_AwcLibraryScriptDir)" />
+      <_AwcCoreAsset Include="$(_AwcCoreComponentsDir)*.js" />
+      <Content Include="@(_AwcLibraryAsset)"
+               Link="wwwroot/$(_AwcAssetDir)%(_AwcLibraryAsset.RecursiveDir)%(_AwcLibraryAsset.Filename)%(_AwcLibraryAsset.Extension)"
+               ContentRoot="$(_AwcLibraryScriptDir)" />
+      <Content Include="@(_AwcCoreAsset)"
+               Link="wwwroot/$(_AwcAssetDir)core/components/%(_AwcCoreAsset.Filename)%(_AwcCoreAsset.Extension)"
+               ContentRoot="$(_AwcCoreComponentsDir)" />
+    </ItemGroup>
+
+    <!--
+      Story 1.11: Core's token and pre-upgrade stylesheets, and the icon font with its license.
+      NuGet packs a file whose package path has another extension as a folder (LICENSE would land
+      in fonts/LICENSE-material-symbols.txt/LICENSE), so the license is first copied, unchanged,
+      to $(IntermediateOutputPath)awc-fonts/ under its served name, and that folder is its content
+      root. It is a FileWrites item there, so clean removes it.
+    -->
+    <PropertyGroup>
+      <_AwcStagedFontDir>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(IntermediateOutputPath), 'awc-fonts'))</_AwcStagedFontDir>
+      <_AwcStagedIconFontLicense>$(_AwcStagedFontDir)LICENSE-material-symbols.txt</_AwcStagedIconFontLicense>
+    </PropertyGroup>
+    <Copy Condition="Exists('$(_AwcIconFontLicense)')" SourceFiles="$(_AwcIconFontLicense)" DestinationFiles="$(_AwcStagedIconFontLicense)" SkipUnchangedFiles="true" />
+    <ItemGroup>
+      <FileWrites Include="$(_AwcStagedIconFontLicense)" />
+      <_AwcHeadAsset Include="$(_AwcCoreTokens)" AwcPath="core/md3/md3.css" ContentRoot="$(_AwcCoreMd3Dir)" />
+      <_AwcHeadAsset Include="$(_AwcCorePreUpgrade)" AwcPath="core/md3/pre-upgrade.css" ContentRoot="$(_AwcCoreMd3Dir)" />
+      <_AwcHeadAsset Include="$(_AwcIconFont)" AwcPath="fonts/material-symbols-outlined.woff2" ContentRoot="$(_AwcMaterialSymbolsDir)" />
+      <_AwcHeadAsset Include="$(_AwcStagedIconFontLicense)" AwcPath="fonts/LICENSE-material-symbols.txt" ContentRoot="$(_AwcStagedFontDir)" />
+      <!-- Validation has required each file; a design-time build, which skips it, maps only those present. -->
+      <Content Include="@(_AwcHeadAsset)" Condition="Exists('%(_AwcHeadAsset.FullPath)')"
+               Link="wwwroot/$(_AwcAssetDir)%(_AwcHeadAsset.AwcPath)" />
+    </ItemGroup>
+  </Target>
+
+  <!--
+    The SDK adds a Development-only discovery pattern that serves any file under wwwroot,
+    which would expose wwwroot/dist version-free. Every asset of this project is a build
+    asset, so the pattern is dropped.
+  -->
+  <Target Name="AwcRemoveDiscoveryPattern" AfterTargets="ResolveProjectStaticWebAssets">
+    <ItemGroup>
+      <StaticWebAssetDiscoveryPattern Remove="@(StaticWebAssetDiscoveryPattern)" Condition="'%(StaticWebAssetDiscoveryPattern.Source)' == '$(PackageId)'" />
+    </ItemGroup>
+  </Target>
+</Project>

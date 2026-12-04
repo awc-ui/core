@@ -1,0 +1,98 @@
+@using Awc.Blazor.Binding
+@using Awc.Blazor.Components
+@using Microsoft.AspNetCore.Components.Forms
+@implements IDisposable
+
+<main data-testid="replacement" data-renderer="@RendererInfo.Name">
+    <h1>Replace a record during validation</h1>
+    <button type="button" @onclick="SwitchRecord">Replace record</button>
+    <button type="button" @onclick="ReleaseOldEdit">Finish old validation</button>
+    <button type="button" @onclick="ReverseRows">Reverse rows</button>
+    @if (Form)
+    {
+        <EditForm EditContext="_editContext">
+            <MdTextField id="record-name" Label="Record name" ValueContract="_active.Contract"
+                         ValueExpression="@ActiveExpression" />
+            <ValidationMessage For="@ActiveExpression" />
+        </EditForm>
+    }
+    else
+    {
+        <MdTextField id="record-name" Label="Record name" ValueContract="_active.Contract"
+                     ValueExpression="@ActiveExpression" />
+    }
+    <output data-testid="current-record">@_active.Contract.Value</output>
+    <output data-testid="old-record">@_original.Contract.Value</output>
+    <output data-testid="old-state">@_oldState</output>
+    @foreach (var row in _rows)
+    {
+        <MdTextField @key="row.Id" id="@row.Id" Label="@row.Id" @bind-Value="row.Value" />
+    }
+</main>
+
+@code {
+    [Parameter] public bool Form { get; set; }
+
+    private sealed class Record(MdValueContract<string?> contract)
+    {
+        public MdValueContract<string?> Contract { get; } = contract;
+        public string? Name { get; set; } = contract.Value;
+    }
+
+    private sealed class Row(string id, string value)
+    {
+        public string Id { get; } = id;
+        public string? Value { get; set; } = value;
+    }
+
+    private readonly TaskCompletionSource _release = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly Row[] _rows = [new("north", "North"), new("south", "South")];
+    private Record _active = default!;
+    private EditContext _editContext = default!;
+    private Record _original = default!;
+    private string _oldState = "waiting";
+
+    private System.Linq.Expressions.Expression<Func<string?>> ActiveExpression
+    {
+        get
+        {
+            var record = _active;
+            return () => record.Name;
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        _original = new(new MdValueContract<string?>("Record A", HoldOldEditAsync));
+        _active = _original;
+        _editContext = new EditContext(_active);
+    }
+
+    private async Task<MdEditResult<string?>> HoldOldEditAsync(string? draft, CancellationToken _)
+    {
+        await InvokeAsync(() =>
+        {
+            _oldState = "pending";
+            StateHasChanged();
+        });
+        await _release.Task;
+        await InvokeAsync(() =>
+        {
+            _oldState = "released";
+            StateHasChanged();
+        });
+        return MdEditResult<string?>.Accept(draft?.ToUpperInvariant());
+    }
+
+    private void SwitchRecord()
+    {
+        var contract = new MdValueContract<string?>("Record B", (_, _) => Task.FromResult(MdEditResult<string?>.Accept()));
+        contract.Outcome += outcome => _ = InvokeAsync(StateHasChanged);
+        _active = new(contract);
+        _editContext = new EditContext(_active);
+    }
+
+    private void ReleaseOldEdit() => _release.TrySetResult();
+    private void ReverseRows() => Array.Reverse(_rows);
+    public void Dispose() => _release.TrySetCanceled();
+}

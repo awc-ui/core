@@ -104,9 +104,8 @@ export class MdAvatar {
    * - Any CSS length  → passes through (`size="4rem"`, `size="10vw"`,
    *   `size="clamp(28px, 4vw, 72px)"`)
    *
-   * Custom values are wired through the existing `--md-avatar-size` CSS
-   * custom property, so per-instance overrides via `style` / class still
-   * win when set.
+   * The public `--md-avatar-size` CSS custom property overrides both
+   * preset and custom Size values when set.
    */
   @Prop({ reflect: true }) size: MdAvatarSize = 'medium';
 
@@ -156,8 +155,13 @@ export class MdAvatar {
   /** Internal: whether the image src failed (triggers fallback). */
   @State() private imageFailed = false;
 
+  private imageRequestRevision = 0;
+  private hasAuthoredAriaHidden = false;
+
   @Watch('src')
-  onSrcChange() {
+  @Watch('crossorigin')
+  onImageRequestChange() {
+    this.imageRequestRevision += 1;
     this.imageFailed = false;
   }
 
@@ -245,15 +249,14 @@ export class MdAvatar {
     return (this.hashSeed(seed) % 7) + 1;
   }
 
-  private handleImageError = () => {
-    this.imageFailed = true;
-    this.mdError.emit({ src: this.src });
-  };
+  private handleImageResult(event: Event, requestRevision: number, src: string, loaded: boolean) {
+    // A changed property can precede the render that replaces the old image.
+    const image = event.currentTarget as HTMLImageElement;
+    if (requestRevision !== this.imageRequestRevision || !this.el.shadowRoot?.contains(image)) return;
 
-  private handleImageLoad = () => {
-    this.imageFailed = false;
-    this.mdLoad.emit({ src: this.src });
-  };
+    this.imageFailed = !loaded;
+    (loaded ? this.mdLoad : this.mdError).emit({ src });
+  }
 
   private get accessibleLabel(): string | undefined {
     const v = (this.label || this.alt || this.name || '').trim();
@@ -261,7 +264,8 @@ export class MdAvatar {
   }
 
   render() {
-    const hasImage = !!this.src && !this.imageFailed;
+    const { src, crossorigin, imageRequestRevision } = this;
+    const hasImage = !!src && !this.imageFailed;
     const computedInitials = this.computeInitials();
     const hasInitials = !hasImage && !!computedInitials;
     const fallbackMode: 'image' | 'initials' | 'slot' = hasImage
@@ -271,18 +275,19 @@ export class MdAvatar {
         : 'slot';
 
     const a11yLabel = this.accessibleLabel;
+    const ariaHidden = this.el.getAttribute('aria-hidden');
+    // The marker records our last automatic fallback, including across SSR.
+    // A different value is consumer-authored; retain it through label changes.
+    if (ariaHidden !== (this.el.hasAttribute('data-md-avatar-auto-hidden') ? 'true' : null)) {
+      this.hasAuthoredAriaHidden = true;
+    }
     const palette = this.paletteIndex;
 
-    // Resolve `size`: presets emit a `md-avatar--{preset}` modifier class
-    // and rely on the CSS-defined token defaults; everything else is treated
-    // as a CSS length and pushed into `--md-avatar-size` so the existing
-    // sizing pipeline (which already cascades through that custom property)
-    // picks it up automatically. We deliberately set the inline style at
-    // the lowest possible level (`Host`) so an author's `style="--md-avatar-size: …"`
-    // or class-based override still wins via CSS specificity.
+    // A custom Size supplies a fallback for the public CSS override. Keep
+    // it on a separate variable so authored CSS can take precedence.
     const isPresetSize = PRESET_SIZES.has(String(this.size));
     const customSize = isPresetSize ? undefined : coerceCssLength(this.size);
-    const hostStyle = customSize ? { '--md-avatar-size': customSize } : undefined;
+    const hostStyle = customSize ? { '--_avatar-size-from-prop': customSize } : undefined;
 
     return (
       <Host
@@ -298,20 +303,22 @@ export class MdAvatar {
         style={hostStyle}
         role={a11yLabel ? 'img' : 'presentation'}
         aria-label={a11yLabel}
-        aria-hidden={a11yLabel ? null : 'true'}
+        aria-hidden={this.hasAuthoredAriaHidden ? ariaHidden : a11yLabel ? null : 'true'}
+        data-md-avatar-auto-hidden={!this.hasAuthoredAriaHidden && !a11yLabel ? '' : null}
       >
         {fallbackMode === 'image' && (
           <img
+            key={imageRequestRevision}
             class="md-avatar__image"
             part="image"
-            src={this.src}
-            alt={this.alt || ''}
+            crossorigin={crossorigin || undefined}
             loading={this.loading}
-            crossorigin={this.crossorigin || undefined}
+            src={src}
+            alt={this.alt || ''}
             aria-hidden="true"
             draggable={false}
-            onLoad={this.handleImageLoad}
-            onError={this.handleImageError}
+            onLoad={event => this.handleImageResult(event, imageRequestRevision, src, true)}
+            onError={event => this.handleImageResult(event, imageRequestRevision, src, false)}
           />
         )}
 

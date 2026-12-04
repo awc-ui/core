@@ -1,0 +1,9 @@
+html { font: 16px system-ui, sans-serif; }
+body { margin: 16px; }
+h1 { font-size: 1.25rem; margin: 0 0 12px; }
+main { max-width: 560px; }
+output { display: block; min-height: 24px; }
+.bench-row { display: grid; align-items: center; min-height: 62px; max-width: 360px; }
+.bench-row label { font-size: 0.875rem; }
+.bench-row input, .bench-row select { min-height: 30px; font: inherit; }
+.bench-row > md-text-field, .bench-row > md-select { display: block; }

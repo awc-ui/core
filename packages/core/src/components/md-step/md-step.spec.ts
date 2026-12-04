@@ -332,3 +332,35 @@ describe('md-step', () => {
     });
   });
 });
+
+
+describe('step initial entrance continuity', () => {
+  afterEach(() => { jest.restoreAllMocks(); });
+
+  it('retains the SSR host entrance state while allowing later lazy-panel feedback', async () => {
+    jest.replaceProperty(Build, 'isServer', true);
+    const ssr = await newSpecPage({ components: [MdStep], hydrateServerSide: true,
+      html: `<md-step ${data({ 'data-orientation': 'vertical', 'data-lazy': 'true' })} active label="Account"><p>Account content</p></md-step>` });
+    expect(ssr.root).toHaveClass('md-step--prerendered');
+    const html = ssr.body.innerHTML;
+    jest.replaceProperty(Build, 'isServer', false);
+    jest.replaceProperty(Build, 'isBrowser', true);
+    const page = await newSpecPage({ components: [MdStep], hydrateClientSide: true, html });
+    const panel = () => page.root!.shadowRoot!.querySelector('[part="content"]');
+    expect(page.root).toHaveClass('md-step--prerendered');
+    expect(panel()).not.toHaveClass('md-step__content--entering');
+    page.root!.setAttribute('data-awc-motion-ready', '');
+    page.root!.active = false;
+    await page.waitForChanges();
+    page.root!.active = true;
+    await page.waitForChanges();
+    expect(panel()).toHaveClass('md-step__content--entering');
+    expect(page.root).toHaveClass('md-step--prerendered');
+  });
+
+  it('keeps fresh client-created steps on their existing host entrance policy', async () => {
+    jest.replaceProperty(Build, 'isServer', false);
+    const page = await create(`<md-step ${data()} label="Account"></md-step>`);
+    expect(page.root).not.toHaveClass('md-step--prerendered');
+  });
+});

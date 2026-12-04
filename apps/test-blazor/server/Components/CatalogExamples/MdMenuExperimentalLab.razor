@@ -1,0 +1,65 @@
+<PageTitle>Menu preview</PageTitle>
+<main>
+    <h1>Menu preview</h1>
+    <MdButton id="menu-trigger" Text="Project actions" />
+    @{
+#pragma warning disable AWC1165, AWC1166, AWC1167, AWC1168
+    }
+    <MdMenu Anchor="menu-trigger" CancelDismiss="_blockDismiss" OnMdOpen="@(() => _opens++)" OnMdClose="@(() => _closes++)">
+        @foreach (var key in Order)
+        {
+            @if (key == "toggle")
+            {
+                <MdMenuItem @key="key" Key="toggle" Headline="Toggle accents" Type="MdMenuItemType.Checkbox"
+                            KeepOpen="true" OnMdClick="@(args => Record(args.Key, args.Selected))" />
+            }
+            else if (key == "group")
+            {
+                <MdMenuItemGroup @key="key" Key="group" Label="Commands">
+                    <MdMenuItem Key="copy" Headline="Copy selection" KeepOpen="true"
+                                OnMdClick="@(args => Record(args.Key, args.Selected))" />
+                    <MdMenuItem Key="blocked" Headline="Cancelled action" Type="MdMenuItemType.Checkbox"
+                                CancelClick="true" OnMdClick="@(args => Record(args.Key, args.Selected))" />
+                </MdMenuItemGroup>
+            }
+            else
+            {
+                <MdSubMenuItem @key="key" Key="more" Headline="More actions" OnMdClick="@(args => _commands.Add(args.Key))">
+                    @if (!_exported)
+                    {
+                        <MdMenuItem Key="export" Headline="Export CSV" OnMdClick="Export" />
+                    }
+                </MdSubMenuItem>
+            }
+        }
+    </MdMenu>
+    @{
+#pragma warning restore AWC1165, AWC1166, AWC1167, AWC1168
+    }
+    <button type="button" @onclick="ToggleDismiss">Toggle dismissal guard</button>
+    <button type="button" @onclick="Reverse">Reverse items</button>
+    <output data-testid="menu-commands">@string.Join(",", _commands)</output>
+    <output data-testid="menu-opens">@_opens</output>
+    <output data-testid="menu-closes">@_closes</output>
+</main>
+
+@code {
+    private static readonly string[] Keys = ["toggle", "group", "more"];
+    private readonly List<string> _commands = [];
+    private bool _blockDismiss;
+    private bool _reversed;
+    private bool _exported;
+    private int _opens;
+    private int _closes;
+
+    private IEnumerable<string> Order => _reversed ? Keys.Reverse() : Keys;
+    private void ToggleDismiss() => _blockDismiss = !_blockDismiss;
+    private void Reverse() => _reversed = !_reversed;
+    private void Export(MdMenuItemClickEventArgs args)
+    {
+        Record(args.Key, args.Selected);
+        _exported = true;
+    }
+
+    private void Record(string key, bool selected) => _commands.Add($"{key}:{selected}");
+}

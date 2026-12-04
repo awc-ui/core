@@ -2271,6 +2271,19 @@ importers:
         specifier: ~5.9.3
         version: 5.9.3
 
+  apps/test-blazor:
+    dependencies:
+      '@awc-ui/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      material-symbols:
+        specifier: ^0.40.2
+        version: 0.40.2
+    devDependencies:
+      '@awc-ui/blazor':
+        specifier: workspace:*
+        version: link:../../packages/blazor
+
   apps/test-html:
     dependencies:
       '@awc-ui/core':
@@ -2472,6 +2485,36 @@ importers:
         version: 0.15.1
     publishDirectory: dist
 
+  packages/blazor:
+    devDependencies:
+      '@awc-ui/core':
+        specifier: workspace:*
+        version: link:../core
+      '@playwright/test':
+        specifier: 1.62.1
+        version: 1.62.1
+      ajv:
+        specifier: ^8.20.0
+        version: 8.20.0
+      esbuild:
+        specifier: ^0.25.12
+        version: 0.25.12
+      fflate:
+        specifier: ^0.8.3
+        version: 0.8.3
+      jsdom:
+        specifier: ^22.1.0
+        version: 22.1.0
+      material-symbols:
+        specifier: 0.40.2
+        version: 0.40.2
+      parse5:
+        specifier: ^8.0.1
+        version: 8.0.1
+      typescript:
+        specifier: ^5.4.0
+        version: 5.4.5
+
   packages/core:
     devDependencies:
       '@awc-ui/tokens':
@@ -2522,6 +2565,12 @@ importers:
       jsdom:
         specifier: ^22.1.0
         version: 22.1.0
+      lightningcss:
+        specifier: 1.33.0
+        version: 1.33.0
+      magic-string:
+        specifier: 0.30.21
+        version: 0.30.21
       monocart-coverage-reports:
         specifier: ^2.12.9
         version: 2.12.9

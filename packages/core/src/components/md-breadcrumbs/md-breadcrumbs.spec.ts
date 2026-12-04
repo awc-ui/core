@@ -1,3 +1,4 @@
+import { Build } from '@stencil/core';
 import { newSpecPage } from '@stencil/core/testing';
 import { MdBreadcrumbs } from './md-breadcrumbs';
 import { MdBreadcrumbItem } from '../md-breadcrumb-item/md-breadcrumb-item';
@@ -24,6 +25,60 @@ describe('md-breadcrumbs', () => {
     }
     return out;
   }
+
+  describe('prerendered entrance continuity', () => {
+    let server: boolean;
+    beforeEach(() => { server = Build.isServer; });
+    afterEach(() => { Build.isServer = server; });
+
+    async function adopt() {
+      Build.isServer = true;
+      const ssr = await newSpecPage({
+        components: [MdBreadcrumbs, MdBreadcrumbItem], hydrateServerSide: true,
+        html: `<md-breadcrumbs max-items="2" items-before-collapse="1" items-after-collapse="1">
+          <md-breadcrumb-item href="/">Home</md-breadcrumb-item>
+          <md-breadcrumb-item href="/section">Section</md-breadcrumb-item>
+          <md-breadcrumb-item>Current page</md-breadcrumb-item>
+        </md-breadcrumbs>`,
+      });
+      expect(ssr.root).toHaveClass('md-breadcrumbs--prerendered');
+      const html = ssr.body.innerHTML;
+      Build.isServer = false;
+      return newSpecPage({ components: [MdBreadcrumbs, MdBreadcrumbItem], hydrateClientSide: true, html });
+    }
+
+    it('retains the visible SSR entrance policy through adoption and later renders', async () => {
+      const page = await adopt();
+      expect(page.root).toHaveClass('md-breadcrumbs--prerendered');
+      const items = directChildItems(page.root);
+      expect(items.map(item => item.collapsed)).toEqual([false, true, false]);
+      expect(items[2].current).toBe(true);
+      page.root!.label = 'Changed navigation label';
+      await page.waitForChanges();
+      expect(page.root).toHaveClass('md-breadcrumbs--prerendered');
+      expect(directChildItems(page.root)).toEqual(items);
+      expect(items.map(item => item.textContent?.trim())).toEqual(['Home', 'Section', 'Current page']);
+    });
+
+    it('keeps expansion and collapse functional on the retained SSR items', async () => {
+      const page = await adopt();
+      const items = directChildItems(page.root);
+      await page.rootInstance.expand();
+      await page.waitForChanges();
+      expect(items.map(item => item.collapsed)).toEqual([false, false, false]);
+      await page.rootInstance.collapse();
+      await page.waitForChanges();
+      expect(items.map(item => item.collapsed)).toEqual([false, true, false]);
+      expect(page.root).toHaveClass('md-breadcrumbs--prerendered');
+      expect(directChildItems(page.root)).toEqual(items);
+    });
+
+    it('keeps ordinary client-created trails on their existing entrance policy', async () => {
+      Build.isServer = false;
+      const page = await create('<md-breadcrumbs><md-breadcrumb-item>Page</md-breadcrumb-item></md-breadcrumbs>');
+      expect(page.root).not.toHaveClass('md-breadcrumbs--prerendered');
+    });
+  });
 
   // ── Rendering ───────────────────────────────────────────
 
@@ -131,7 +186,7 @@ describe('md-breadcrumbs', () => {
       expect(overflowBtn?.getAttribute('aria-expanded')).toBe('false');
     });
 
-    it('positions the overflow visually between before and after items via flex order', async () => {
+    it('places the trailing slot after the overflow button', async () => {
       const page = await create(`
         <md-breadcrumbs max-items="4" items-before-collapse="1" items-after-collapse="2">
           <md-breadcrumb-item href="/">A</md-breadcrumb-item>
@@ -144,15 +199,12 @@ describe('md-breadcrumbs', () => {
       `);
       await page.waitForChanges();
       const items = directChildItems(page.root);
-      // Before: index 0 → no order set (defaults to 0).
-      expect(items[0].style.order).toBe('');
-      // Collapsed middle: indices 1-3 → no order set.
-      expect(items[1].style.order).toBe('');
-      expect(items[2].style.order).toBe('');
-      expect(items[3].style.order).toBe('');
-      // After: indices 4-5 → order:2 so they sit after the overflow (order:1).
-      expect(items[4].style.order).toBe('2');
-      expect(items[5].style.order).toBe('2');
+      const list = page.root?.shadowRoot?.querySelector('[part="list"]');
+      expect(Array.from(list?.children ?? []).map(child => child.localName)).toEqual(['slot', 'li', 'slot']);
+      const trailing = list?.lastElementChild?.getAttribute('name');
+      expect(trailing).toBeTruthy();
+      expect(items.slice(0, 4).map(item => item.getAttribute('slot'))).toEqual([null, null, null, null]);
+      expect(items.slice(4).map(item => item.getAttribute('slot'))).toEqual([trailing, trailing]);
     });
 
     it('renders only the leading separator inside the overflow li (not a trailing one)', async () => {
@@ -191,7 +243,7 @@ describe('md-breadcrumbs', () => {
       expect(seps.length).toBe(0);
     });
 
-    it('clears inline order when expand() reveals the full trail', async () => {
+    it('restores all crumbs to the main slot when expand() reveals the full trail', async () => {
       const page = await create(`
         <md-breadcrumbs max-items="4" items-before-collapse="1" items-after-collapse="2">
           <md-breadcrumb-item href="/">A</md-breadcrumb-item>
@@ -207,7 +259,7 @@ describe('md-breadcrumbs', () => {
       await trail.expand();
       await page.waitForChanges();
       const items = directChildItems(trail);
-      items.forEach((it) => expect(it.style.order).toBe(''));
+      items.forEach((it) => expect(it.getAttribute('slot')).toBeNull());
     });
 
     it('flags middle items as collapsed', async () => {
@@ -484,6 +536,38 @@ describe('md-breadcrumbs', () => {
   // ── Main slot reactivity ────────────────────────────────
 
   describe('slot reactivity', () => {
+    it('moves automatic current state to the appended item and restores the former link', async () => {
+      const page = await create(`
+        <md-breadcrumbs>
+          <md-breadcrumb-item href="/">Home</md-breadcrumb-item>
+          <md-breadcrumb-item href="/docs">Docs</md-breadcrumb-item>
+        </md-breadcrumbs>
+      `);
+      const docs = directChildItems(page.root)[1];
+      expect(docs.shadowRoot?.querySelector('[aria-current="page"]')).toBeTruthy();
+
+      const next = page.doc.createElement('md-breadcrumb-item');
+      next.textContent = 'New';
+      page.root?.append(next);
+      page.root?.shadowRoot?.querySelector('slot')?.dispatchEvent(new Event('slotchange'));
+      await page.waitForChanges();
+      expect(docs.current).toBe(false);
+      expect(docs.shadowRoot?.querySelector('a')?.getAttribute('href')).toBe('/docs');
+      expect(next.current).toBe(true);
+    });
+
+    it('does not render a toggle when the collapse windows cover every crumb', async () => {
+      const page = await create(`
+        <md-breadcrumbs max-items="1" items-before-collapse="2" items-after-collapse="1">
+          <md-breadcrumb-item href="/">Home</md-breadcrumb-item>
+          <md-breadcrumb-item href="/docs">Docs</md-breadcrumb-item>
+          <md-breadcrumb-item>Page</md-breadcrumb-item>
+        </md-breadcrumbs>
+      `);
+      expect(page.root?.shadowRoot?.querySelector('[part="overflow-button"]')).toBeNull();
+      expect(directChildItems(page.root).every(item => !item.collapsed)).toBe(true);
+    });
+
     it('refreshes items when the main slot dispatches slotchange', async () => {
       const page = await create(`
         <md-breadcrumbs>

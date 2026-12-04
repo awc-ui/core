@@ -1,0 +1,104 @@
+@using System.Text.Json
+
+<PageTitle>Table controls</PageTitle>
+
+<main>
+    <h1>Project table controls</h1>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+    <button type="button" @onclick="() => _accept = !_accept" aria-pressed="@(_accept ? "true" : "false")">Accept proposals</button>
+    <button type="button" @onclick="() => _reverse = !_reverse">Reverse current rows</button>
+    <button type="button" @onclick="() => _omitBeta = !_omitBeta">Toggle Beta</button>
+    @{
+#pragma warning disable AWC1176, AWC1177, AWC1178, AWC1180, AWC1181, AWC1182, AWC1183, AWC1184, AWC1185, AWC1186
+    }
+    <MdTableContainer Table="_table" Sort="_sort" SortChanged="Sort" Selection="MdTableSelectionMode.Multiple"
+                      OnExpandRequest="Expand" OnSelectionChange="Select">
+        <Toolbar>
+            <MdTableToolbar Headline="Projects" SupportingText="Team inventory" />
+        </Toolbar>
+        <Pagination>
+            <MdTablePagination Count="Source.Length" Value="_page" ValueChanged="Page" ShowFirstLast="true"
+                               RowsPerPageOptions="2,3,6" />
+        </Pagination>
+        <ChildContent>
+            <MdTableHead>
+                <MdTableRow Key="heading">
+                    <MdTableCell SelectionLabel="Select all visible projects" />
+                    <MdTableCell>
+                        <MdTableSortLabel Column="name" Label="Project" />
+                    </MdTableCell>
+                    <MdTableCell>
+                        <MdTableSortLabel Column="status" Label="Status" Disabled="true" />
+                    </MdTableCell>
+                </MdTableRow>
+            </MdTableHead>
+            <MdTableBody>
+                @foreach (var name in Rows)
+                {
+                    <MdTableRow @key="name" Key="@name" Details="@($"{name} project details")" Expanded="_expanded.Contains(name)">
+                        <MdTableCell SelectionLabel="@($"Select {name}")" />
+                        <MdTableCell Text="@name" RowHeader="true" />
+                        <MdTableCell>
+                            <MdTableExpandToggle ButtonLabel="@($"Details for {name}")" />
+                        </MdTableCell>
+                    </MdTableRow>
+                }
+            </MdTableBody>
+        </ChildContent>
+    </MdTableContainer>
+    @{
+#pragma warning restore AWC1176, AWC1177, AWC1178, AWC1180, AWC1181, AWC1182, AWC1183, AWC1184, AWC1185, AWC1186
+    }
+    <button type="button">After table</button>
+    <output data-testid="events">@JsonSerializer.Serialize(_events)</output>
+</main>
+
+@code {
+    private static readonly string[] Source = ["Beta", "Alpha", "Gamma", "Delta", "Epsilon", "Zeta"];
+    private readonly MdTableSettings _table = new() { Label = "Project inventory", ColumnTemplate = "80px 1fr 1fr" };
+    private readonly List<string> _events = [];
+    private readonly HashSet<string> _expanded = new(StringComparer.Ordinal);
+    private MdTableSortState _sort = new("", MdTableSortDirection.None);
+    private MdTablePageState _page = new(0, 2);
+    private bool _accept = true;
+    private bool _reverse;
+    private bool _omitBeta;
+
+    private IEnumerable<string> Rows
+    {
+        get
+        {
+            var ordered = _sort.Direction switch
+            {
+                MdTableSortDirection.Ascending => Source.Order(StringComparer.Ordinal).ToArray(),
+                MdTableSortDirection.Descending => Source.OrderDescending(StringComparer.Ordinal).ToArray(),
+                _ => Source,
+            };
+            var page = ordered.Skip(_page.Page * _page.RowsPerPage).Take(_page.RowsPerPage)
+                .Where(name => !_omitBeta || name != "Beta");
+            return _reverse ? page.Reverse() : page;
+        }
+    }
+
+    private void Sort(MdTableSortState state)
+    {
+        _events.Add($"sort:{state.Column}:{state.Direction}");
+        if (_accept) _sort = state;
+    }
+
+    private void Expand(MdTableExpansion change)
+    {
+        _events.Add($"expand:{change.Key}:{change.Expanded}");
+        if (!_accept) return;
+        if (change.Expanded) _expanded.Add(change.Key);
+        else _expanded.Remove(change.Key);
+    }
+
+    private void Select(MdTableSelection selection) => _events.Add($"select:{string.Join(",", selection.Keys)}");
+
+    private void Page(MdTablePageState state)
+    {
+        _events.Add($"page:{state.Page}:{state.RowsPerPage}");
+        if (_accept) _page = state;
+    }
+}

@@ -11,6 +11,30 @@ export type Placement =
 /** Minimum gap kept between a popup and the viewport edge when cross-axis clamping. */
 const TOOLTIP_VIEWPORT_MARGIN = 8;
 
+type AnchorRoot = Document | ShadowRoot;
+const observedAnchors = new WeakMap<AnchorRoot, { observer: MutationObserver; callbacks: Set<() => void> }>();
+
+function observeAnchors(root: AnchorRoot, callback: () => void): () => void {
+  if (typeof MutationObserver === 'undefined') return () => {};
+  let entry = observedAnchors.get(root);
+  if (!entry) {
+    const callbacks = new Set<() => void>();
+    const observer = new MutationObserver(() => callbacks.forEach(sync => sync()));
+    observer.observe(root, { subtree: true, childList: true, attributes: true, attributeFilter: ['id'] });
+    entry = { observer, callbacks };
+    observedAnchors.set(root, entry);
+  }
+  const { observer, callbacks } = entry;
+  callbacks.add(callback);
+  return () => {
+    callbacks.delete(callback);
+    if (callbacks.size) return;
+    observer.disconnect();
+    observedAnchors.delete(root);
+  };
+}
+
+
 /**
  * @slot - Trigger element the tooltip is anchored to
  * @slot content - Rich tooltip supporting text (overrides `text` prop)
@@ -31,6 +55,9 @@ const TOOLTIP_VIEWPORT_MARGIN = 8;
 export class MdTooltip {
   @Element() el!: HTMLElement;
 
+  /** ID of an existing trigger in the same document or shadow root. Takes precedence over the default slot. */
+  @Prop({ reflect: true }) anchor: string = '';
+
   /** Plain tooltip text, or rich tooltip supporting text */
   @Prop() text: string = '';
 
@@ -41,7 +68,7 @@ export class MdTooltip {
   @Prop({ reflect: true }) variant: 'plain' | 'rich' = 'plain';
 
   /** Preferred placement relative to the trigger */
-  @Prop() position: Placement = 'top';
+  @Prop({ attribute: 'position' }) position: Placement = 'top';
 
   /** Automatically reposition if overflowing the viewport */
   @Prop() autoPosition: boolean = true;
@@ -90,6 +117,9 @@ export class MdTooltip {
   private triggerEl?: HTMLElement;
   private triggerSlot?: HTMLSlotElement;
   private slotObserver?: MutationObserver;
+  private unobserveAnchors?: () => void;
+  private descriptionObserver?: MutationObserver;
+  private description?: { element: HTMLElement; before: string | null; written: string };
   private showTimer?: ReturnType<typeof setTimeout>;
   private hideTimer?: ReturnType<typeof setTimeout>;
   private tooltipId = createId('md-tooltip');
@@ -113,7 +143,7 @@ export class MdTooltip {
     // Honor `disabled`: a disabled tooltip must never render visible, and seeding
     // isVisible while disabled would also leak an unbalanced mdClose on the next hide.
     this.syncSlotFlags();
-    if (this.open && !this.disabled) this.isVisible = true;
+    if (this.open && !this.disabled && !this.anchor) this.isVisible = true;
   }
 
   componentDidLoad() {
@@ -172,19 +202,48 @@ export class MdTooltip {
       this.slotObserver.observe(this.el, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['slot'] });
     }
 
-    const first = this.triggerSlot?.assignedElements()[0] as HTMLElement | undefined;
-    if (first) this.bindTrigger(first);
+    this.observeAnchor();
   }
 
-  private onTriggerSlotChange = () => {
-    const els = this.triggerSlot?.assignedElements();
-    if (els && els.length > 0) this.bindTrigger(els[0] as HTMLElement);
-    else {
-      this.unbindTrigger();
-      this.clearTimers();
-      this.triggerHovered = this.popupHovered = this.focusWithin = false;
-      this.open = false;
+  @Watch('anchor')
+  protected observeAnchor() {
+    this.unobserveAnchors?.();
+    this.unobserveAnchors = undefined;
+    if (!this.hasLoaded || !this.el.isConnected) return;
+    if (this.anchor) {
+      this.unobserveAnchors = observeAnchors(this.el.getRootNode() as AnchorRoot, this.syncTrigger);
     }
+    this.syncTrigger();
+  }
+
+  private onTriggerSlotChange = () => this.syncTrigger();
+
+  private syncTrigger = () => {
+    const root = this.el.getRootNode() as AnchorRoot;
+    const candidate = this.anchor ? root.getElementById?.(this.anchor) : this.triggerSlot?.assignedElements()[0];
+    const trigger = candidate && candidate !== this.el &&
+      (!this.anchor || candidate.namespaceURI === 'http://www.w3.org/1999/xhtml')
+      ? candidate as HTMLElement : undefined;
+    if (trigger && trigger === this.triggerEl) {
+      this.updateTriggerAria(trigger);
+      return;
+    }
+
+    // A replacement slotted trigger keeps popup interaction and programmatic
+    // visibility, while bindTrigger refreshes ownership and delayed work.
+    if (trigger && !this.anchor) {
+      this.bindTrigger(trigger);
+      return;
+    }
+
+    // Explicit anchors must close before rebinding; missing triggers also lose
+    // all hover/focus ownership so no delayed show survives their removal.
+    this.clearTimers();
+    this.suppressed = false;
+    this.triggerHovered = this.popupHovered = this.focusWithin = false;
+    if (this.triggerEl || !trigger) this.open = false;
+    this.unbindTrigger();
+    if (trigger) this.bindTrigger(trigger);
   };
 
   private syncSlotFlags() {
@@ -208,6 +267,8 @@ export class MdTooltip {
     this.triggerSlot = undefined;
     this.slotObserver?.disconnect();
     this.slotObserver = undefined;
+    this.unobserveAnchors?.();
+    this.unobserveAnchors = undefined;
   }
 
   // ─── Watchers ────────────────────────────────────────────
@@ -226,7 +287,7 @@ export class MdTooltip {
     if (disabled) {
       this.clearTimers();
       if (this.open) this.open = false;
-      this.triggerEl?.removeAttribute('aria-description');
+      this.releaseDescription();
     } else if (this.triggerEl) {
       this.updateTriggerAria(this.triggerEl);
     }
@@ -255,7 +316,7 @@ export class MdTooltip {
   async show() {
     // Don't flip `open` (a reflected attribute) true while disabled — showTooltip
     // would early-return, leaving open=true with nothing visible (a state desync).
-    if (this.disabled) return;
+    if (this.disabled || (this.anchor && !this.triggerEl)) return;
     this.open = true;
   }
 
@@ -279,14 +340,14 @@ export class MdTooltip {
       // work must not survive on a different trigger; the popup itself stays.
       this.clearTimers();
       this.suppressed = false;
-      this.triggerHovered = (this.useHostHover(el) ? this.el : el).matches(':hover');
+      this.triggerHovered = (!this.anchor && this.useHostHover(el) ? this.el : el).matches(':hover');
       this.focusWithin = this.hasOwnedFocus();
     }
     this.unbindTrigger();
     this.triggerEl = el;
 
     // Presentational triggers (e.g. weekday spans) are not focusable; hover the host instead.
-    if (this.useHostHover(el)) {
+    if (!this.anchor && this.useHostHover(el)) {
       this.el.addEventListener('mouseenter', this.handleTriggerEnter);
       this.el.addEventListener('mouseleave', this.handleTriggerLeave);
       this.hostHoverBound = true;
@@ -297,6 +358,7 @@ export class MdTooltip {
 
     el.addEventListener('focus', this.handleTriggerFocus);
     el.addEventListener('blur', this.handleTriggerBlur);
+    this.observeButtonSurface(el);
     this.updateTriggerAria(el);
     if (replacing) {
       if (this.isVisible) this.schedulePositionUpdate();
@@ -330,7 +392,9 @@ export class MdTooltip {
 
     this.triggerEl.removeEventListener('focus', this.handleTriggerFocus);
     this.triggerEl.removeEventListener('blur', this.handleTriggerBlur);
-    this.triggerEl.removeAttribute('aria-description');
+    this.descriptionObserver?.disconnect();
+    this.descriptionObserver = undefined;
+    this.releaseDescription();
     this.triggerEl = undefined;
   }
 
@@ -345,18 +409,52 @@ export class MdTooltip {
     return true;
   }
 
-  /** aria-description works across shadow DOM (unlike aria-describedby IDREFs) */
-  private updateTriggerAria(el: HTMLElement) {
-    if (this.disabled) {
-      el.removeAttribute('aria-description');
+  private descriptionTarget(trigger: HTMLElement): HTMLElement {
+    // MdButton owns the button role on its host. In link mode the shadow anchor
+    // owns the semantics and needs the description on that element.
+    return trigger.localName === 'md-button'
+      ? trigger.shadowRoot?.querySelector<HTMLElement>('a[part="anchor"]') ?? trigger
+      : trigger;
+  }
+
+  private observeButtonSurface(trigger: HTMLElement) {
+    if (trigger.localName !== 'md-button' || typeof MutationObserver === 'undefined') return;
+    const observeShadow = () => {
+      if (trigger.shadowRoot) observer.observe(trigger.shadowRoot, { childList: true, subtree: true });
+    };
+    const observer = new MutationObserver(() => {
+      observeShadow();
+      this.updateTriggerAria(trigger);
+    });
+    this.descriptionObserver = observer;
+    // The trigger can be an unupgraded element when the tooltip attaches.
+    observer.observe(trigger, { attributes: true, attributeFilter: ['data-awc-motion-ready'] });
+    observeShadow();
+  }
+
+  /** aria-description attaches directly to the semantic trigger, including in its shadow root. */
+  private updateTriggerAria(trigger: HTMLElement) {
+    const el = this.descriptionTarget(trigger);
+    if (this.description?.element !== el) this.releaseDescription();
+    const text = this.disabled ? '' : this.computeDescription();
+    if (!text) {
+      this.releaseDescription();
       return;
     }
-    const desc = this.computeDescription();
-    if (desc) {
-      el.setAttribute('aria-description', desc);
-    } else {
-      el.removeAttribute('aria-description');
-    }
+
+    const current = el.getAttribute('aria-description');
+    const before = this.description && current === this.description.written ? this.description.before : current;
+    const written = before ? before + ' ' + text : text;
+    if (current !== written) el.setAttribute('aria-description', written);
+    this.description = { element: el, before, written };
+  }
+
+  private releaseDescription() {
+    const description = this.description;
+    this.description = undefined;
+    if (!description || description.element.getAttribute('aria-description') !== description.written) return;
+    if (description.before === null) description.element.removeAttribute('aria-description');
+    else description.element.setAttribute('aria-description', description.before);
   }
 
   /**
@@ -456,9 +554,11 @@ export class MdTooltip {
     // when focus is currently inside the tooltip (popup/actions) or on the trigger —
     // never yank it from an unrelated element the user is interacting with.
     const active = this.getDeepActiveElement();
-    const focusInside = !!active && (this.el.contains(active) || active === this.triggerEl);
+    const trigger = this.triggerEl;
+    const target = trigger && this.descriptionTarget(trigger);
+    const focusInside = !!active && (this.el.contains(active) || active === trigger || active === target);
     this.open = false;
-    if (focusInside && this.triggerEl) this.triggerEl.focus();
+    if (focusInside && target && active !== target) target.focus();
   };
 
   /** Deepest focused element, piercing shadow roots. */
@@ -484,7 +584,7 @@ export class MdTooltip {
   }
 
   private showTooltip() {
-    if (this.disabled) return;
+    if (this.disabled || (this.anchor && !this.triggerEl)) return;
     // A DETACHED element must not bind global listeners or start the rAF loop —
     // disconnectedCallback can never fire again to clean them up (a stale ref
     // toggling `open` after removal would otherwise leak a 60fps loop plus a

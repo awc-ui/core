@@ -1,6 +1,45 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
 import { Component, Host, h, Prop, State, Element, Method, Watch, Build } from '@stencil/core';
 
+/** Self-managing composites: own Tab stop, handle their own arrow keys — never descended
+ *  into, never roved (would fight their internal focus management). */
+const COMPOSITE_SELECTOR =
+  'md-button-group,md-menu,[role="group"],[role="radiogroup"],[role="listbox"],[role="menu"],[role="tablist"],[role="toolbar"]';
+/** Controls that use arrow keys for themselves (text entry, value, options) or are
+ *  toggles: own Tab stop, arrows pass through, never roved. */
+const INDEPENDENT_SELECTOR = [
+  // NB: type="checkbox" is deliberately NOT excluded — native checkboxes are independent
+  // (see the toggle comment below).
+  'input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="file"]):not([type="color"]):not([type="hidden"])',
+  'textarea', 'select', '[contenteditable]:not([contenteditable="false"])',
+  'md-text-field', 'md-select', 'md-radio',
+  // md-chip/md-switch/md-checkbox render their OWN host tabindex reactively (no
+  // groupTabindex hook), so roving them via setAttribute is fragile (a prop-driven
+  // re-render clobbers it) and a removable md-chip exposes an inner remove <button>
+  // the host tabindex can't reach. Keep them as their own Tab stops instead — safe,
+  // and they don't use arrows themselves. Native checkboxes and role="checkbox" follow
+  // the same rule so ALL toggles (checkbox / switch / radio, native or md-*) have the
+  // same Tab semantics when mixed in one toolbar.
+  'md-chip', 'md-switch', 'md-checkbox',
+  // md-fab is the paired action; even if mis-slotted into the default slot it must not
+  // join the roving group (it re-renders its own host tabindex on prop changes, which
+  // would resurrect a stray second Tab stop). Keep it an independent stop.
+  'md-fab',
+  '[role="textbox"]', '[role="searchbox"]', '[role="spinbutton"]', '[role="combobox"]',
+  '[role="slider"]', '[role="radio"]', '[role="checkbox"]',
+].join(',');
+/** Simple activators that JOIN the roving group (single Tab stop, arrow-navigable).
+ *  Limited to controls that rove reliably: native focusables (tabindex attribute) and
+ *  md-button/md-icon-button (cooperative `groupTabindex`). */
+const ROVING_SELECTOR = [
+  'button', 'a[href]', 'md-button', 'md-icon-button',
+  'input[type="button"]', 'input[type="submit"]', 'input[type="reset"]',
+  'input[type="image"]', 'input[type="file"]', 'input[type="color"]',
+  '[role="button"]', '[role="menuitem"]', '[role="link"]',
+].join(',');
+const ANY_CONTROL_SELECTOR =
+  COMPOSITE_SELECTOR + ',' + INDEPENDENT_SELECTOR + ',' + ROVING_SELECTOR;
+
 /**
  * The toolbar host has no built-in actions — all behavior comes from slotted controls.
  * On the web, the default is `role="toolbar"` implementing the WAI-ARIA toolbar pattern
@@ -229,59 +268,20 @@ export class MdToolbar {
 
   // ───────────────────────────── ITEM CLASSIFICATION ─────────────────────────────
 
-  /** Self-managing composites: own Tab stop, handle their own arrow keys — never descended
-   *  into, never roved (would fight their internal focus management). */
-  private static readonly COMPOSITE_SELECTOR =
-    'md-button-group,md-menu,[role="group"],[role="radiogroup"],[role="listbox"],[role="menu"],[role="tablist"],[role="toolbar"]';
-  /** Controls that use arrow keys for themselves (text entry, value, options) or are
-   *  toggles: own Tab stop, arrows pass through, never roved. */
-  private static readonly INDEPENDENT_SELECTOR = [
-    // NB: type="checkbox" is deliberately NOT excluded — native checkboxes are independent
-    // (see the toggle comment below).
-    'input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="file"]):not([type="color"]):not([type="hidden"])',
-    'textarea', 'select', '[contenteditable]:not([contenteditable="false"])',
-    'md-text-field', 'md-select', 'md-radio',
-    // md-chip/md-switch/md-checkbox render their OWN host tabindex reactively (no
-    // groupTabindex hook), so roving them via setAttribute is fragile (a prop-driven
-    // re-render clobbers it) and a removable md-chip exposes an inner remove <button>
-    // the host tabindex can't reach. Keep them as their own Tab stops instead — safe,
-    // and they don't use arrows themselves. Native checkboxes and role="checkbox" follow
-    // the same rule so ALL toggles (checkbox / switch / radio, native or md-*) have the
-    // same Tab semantics when mixed in one toolbar.
-    'md-chip', 'md-switch', 'md-checkbox',
-    // md-fab is the paired action; even if mis-slotted into the default slot it must not
-    // join the roving group (it re-renders its own host tabindex on prop changes, which
-    // would resurrect a stray second Tab stop). Keep it an independent stop.
-    'md-fab',
-    '[role="textbox"]', '[role="searchbox"]', '[role="spinbutton"]', '[role="combobox"]',
-    '[role="slider"]', '[role="radio"]', '[role="checkbox"]',
-  ].join(',');
-  /** Simple activators that JOIN the roving group (single Tab stop, arrow-navigable).
-   *  Limited to controls that rove reliably: native focusables (tabindex attribute) and
-   *  md-button/md-icon-button (cooperative `groupTabindex`). */
-  private static readonly ROVING_SELECTOR = [
-    'button', 'a[href]', 'md-button', 'md-icon-button',
-    'input[type="button"]', 'input[type="submit"]', 'input[type="reset"]',
-    'input[type="image"]', 'input[type="file"]', 'input[type="color"]',
-    '[role="button"]', '[role="menuitem"]', '[role="link"]',
-  ].join(',');
-  private static readonly ANY_CONTROL_SELECTOR =
-    MdToolbar.COMPOSITE_SELECTOR + ',' + MdToolbar.INDEPENDENT_SELECTOR + ',' + MdToolbar.ROVING_SELECTOR;
-
   private classify(el: HTMLElement): 'composite' | 'independent' | 'roving' | 'wrapper' {
     // Any editable region (contenteditable="", "true", "plaintext-only", or inherited)
     // uses arrows for its caret — treat as an independent Tab stop, never roved.
     if ('isContentEditable' in el && el.isContentEditable) return 'independent';
-    if (el.matches(MdToolbar.COMPOSITE_SELECTOR)) return 'composite';
-    if (el.matches(MdToolbar.INDEPENDENT_SELECTOR)) return 'independent';
-    if (el.matches(MdToolbar.ROVING_SELECTOR)) return 'roving';
+    if (el.matches(COMPOSITE_SELECTOR)) return 'composite';
+    if (el.matches(INDEPENDENT_SELECTOR)) return 'independent';
+    if (el.matches(ROVING_SELECTOR)) return 'roving';
     // Only a NON-negative tabindex makes a bare element a roving leaf; an explicit
     // tabindex="-1" is the author opting a control out of the toolbar (honored in
     // isNavigable), and a negative-tabindex non-control descends as a wrapper.
     if (el.matches('[tabindex]:not([tabindex^="-"])')) {
       // A bare tabbable element is a leaf control UNLESS it wraps real controls
       // (e.g. a tabbable scroll region) — then descend so the inner controls rove.
-      return el.querySelector(MdToolbar.ANY_CONTROL_SELECTOR) ? 'wrapper' : 'roving';
+      return el.querySelector(ANY_CONTROL_SELECTOR) ? 'wrapper' : 'roving';
     }
     return 'wrapper';
   }

@@ -1,0 +1,15 @@
+{
+  "docs": "Declares plain text for one keyed tab in an MdTabPanels group.",
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "prerender": false,
+  "support": "server-prerender",
+  "parent": "md-tab-panels",
+  "discovery": "direct",
+  "properties": {
+    "active": { "class": "parent-owned" }
+  },
+  "slots": {
+    "": { "deferred": "Use Text. Arbitrary Razor panel content awaits ownership qualification." }
+  }
+}

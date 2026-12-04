@@ -1,0 +1,27 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "hostAttributes": [
+    "role",
+    "aria-label",
+    "aria-labelledby",
+    "aria-hidden",
+    "aria-live"
+  ],
+  "properties": {
+    "density": { "class": "consumer" },
+    "inline": { "class": "consumer" },
+    "label": {
+      "class": "consumer",
+      "docs": "Accessible name. A null, empty, or whitespace-only label leaves the dot decorative. A nonblank label exposes the dot as an image, or as a polite status region when Live is enabled."
+    },
+    "live": { "class": "consumer" },
+    "shape": { "class": "consumer" },
+    "size": { "class": "consumer" },
+    "state": { "class": "consumer" }
+  },
+  "events": {},
+  "slots": {},
+  "methods": {}
+}

@@ -202,6 +202,21 @@
       ],
       "outputs": []
     },
+    "@awc-ui/blazor#test": {
+      "dependsOn": [
+        "^build",
+        "build"
+      ],
+      "outputs": []
+    },
+    "@awc-ui/blazor#build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "src/Awc.Blazor/wwwroot/dist/**"
+      ]
+    },
     "lint": {
       "outputs": []
     },
@@ -229,7 +244,9 @@
         "$TURBO_DEFAULT$",
         "../../main-llm.md",
         "../../skills/**",
-        "../../scripts/build-package-docs.mjs"
+        "../../scripts/build-package-docs.mjs",
+        "../blazor/stencil-output-target.ts",
+        "../../apps/docs/src/data/components/*.json"
       ],
       "outputs": [
         "dist/**",
@@ -239,7 +256,8 @@
         "bin/templates/**",
         "main-llm.md",
         "custom-elements.json",
-        "skills/**"
+        "skills/**",
+        "$TURBO_ROOT$/packages/blazor/metadata/awc-components.json"
       ]
     },
     "@awc-ui/mcp#build": {

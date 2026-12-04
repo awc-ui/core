@@ -2,6 +2,9 @@ import { beginInitialInteractionMotion, completeInitialInteractionMotion, initia
 import { Component, Host, h, Prop, Event, EventEmitter, Element } from '@stencil/core';
 import { triggerRipple } from '../../utils/ripple';
 
+type SplitButtonPart = 'leading' | 'trailing';
+type ControlsTrigger = HTMLButtonElement & { ariaControlsElements?: Element[] | null };
+
 @Component({
   tag: 'md-split-button',
   styleUrls: ['../../utils/initial-motion.css', 'md-split-button.css'],
@@ -77,6 +80,43 @@ export class MdSplitButton {
   /** Fired when the trailing button is toggled */
   @Event() mdTrailingClick: EventEmitter<{ checked: boolean }>;
 
+  private controlsRoot?: Document | ShadowRoot;
+  private controlsObserver?: MutationObserver;
+
+  private clearControlsObserver() {
+    this.controlsObserver?.disconnect();
+    this.controlsObserver = undefined;
+    this.controlsRoot = undefined;
+  }
+
+  private syncPopupReference = () => {
+    const target = this.el.shadowRoot?.querySelector<ControlsTrigger>('[part="trailing"]');
+    const root = this.el.getRootNode();
+    if (!target || !this.el.isConnected || !('ariaControlsElements' in target) || !('getElementById' in root)) {
+      this.clearControlsObserver();
+      return;
+    }
+    const lookup = root as Document | ShadowRoot;
+    const popup = this.controls ? lookup.getElementById(this.controls) : null;
+    if (popup) {
+      if (target.ariaControlsElements?.[0] !== popup) target.ariaControlsElements = [popup];
+    } else if (target.getAttribute('aria-controls') === '') {
+      if (this.controls) target.setAttribute('aria-controls', this.controls);
+      else target.removeAttribute('aria-controls');
+    }
+
+    if (!this.controls) {
+      this.clearControlsObserver();
+    } else if (this.controlsRoot !== lookup && typeof MutationObserver === 'function') {
+      this.clearControlsObserver();
+      this.controlsRoot = lookup;
+      this.controlsObserver = new MutationObserver(this.syncPopupReference);
+      this.controlsObserver.observe(lookup, {
+        attributes: true, attributeFilter: ['id'], childList: true, subtree: true,
+      });
+    }
+  };
+
   private get isDisabled() {
     return this.disabled || this.softDisabled;
   }
@@ -100,45 +140,55 @@ export class MdSplitButton {
     }
   }
 
-  private handleLeadingClick = (e: MouseEvent) => {
-    e.stopPropagation();
-    if (this.isDisabled) {
-      e.preventDefault();
-      return;
-    }
-    this.mdLeadingClick.emit();
-  };
+  private activate(part: SplitButtonPart, showRipple: boolean): boolean {
+    if (this.isDisabled) return false;
 
-  private handleLeadingKeyDown = (e: KeyboardEvent) => {
+    let callback: ((checked?: boolean) => void) | undefined;
+    let register: ((handler: (checked?: boolean) => void) => void) | undefined = handler => { callback = handler; };
+    const activation = new CustomEvent('awc-split-button-activate', {
+      detail: { part, onActivated(handler: (checked?: boolean) => void) { register?.(handler); } },
+      bubbles: false,
+      cancelable: true,
+    });
+    let admitted: boolean;
+    try {
+      admitted = this.el.dispatchEvent(activation);
+    } finally {
+      register = undefined;
+    }
+    const notify = callback;
+    callback = undefined;
+    if (!admitted) return false;
+
+    if (showRipple) {
+      triggerRipple(this.el, `.md-split-button__${part} md-ripple`);
+    }
+
+    if (part === 'leading') {
+      notify?.();
+      this.mdLeadingClick.emit();
+    } else {
+      const checked = !this.trailingChecked;
+      this.trailingChecked = checked;
+      notify?.(checked);
+      this.mdTrailingClick.emit({ checked });
+    }
+    return true;
+  }
+
+  private handleClick(e: MouseEvent, part: SplitButtonPart) {
+    e.stopPropagation();
+    if (!this.activate(part, false)) {
+      e.preventDefault();
+    }
+  }
+
+  private handleKeyDown(e: KeyboardEvent, part: SplitButtonPart) {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      if (!this.isDisabled) {
-        triggerRipple(this.el, '.md-split-button__leading md-ripple');
-        this.mdLeadingClick.emit();
-      }
+      this.activate(part, true);
     }
-  };
-
-  private handleTrailingClick = (e: MouseEvent) => {
-    e.stopPropagation();
-    if (this.isDisabled) {
-      e.preventDefault();
-      return;
-    }
-    this.trailingChecked = !this.trailingChecked;
-    this.mdTrailingClick.emit({ checked: this.trailingChecked });
-  };
-
-  private handleTrailingKeyDown = (e: KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      if (!this.isDisabled) {
-        triggerRipple(this.el, '.md-split-button__trailing md-ripple');
-        this.trailingChecked = !this.trailingChecked;
-        this.mdTrailingClick.emit({ checked: this.trailingChecked });
-      }
-    }
-  };
+  }
 
   render() {
     const hasIcon = !!this.icon;
@@ -162,8 +212,8 @@ export class MdSplitButton {
           aria-disabled={this.isDisabled ? 'true' : undefined}
           aria-label={!this.label ? this.el.getAttribute('aria-label') ?? undefined : undefined}
           tabindex={this.disabled ? -1 : 0}
-          onClick={this.handleLeadingClick}
-          onKeyDown={this.handleLeadingKeyDown}
+          onClick={e => this.handleClick(e, 'leading')}
+          onKeyDown={e => this.handleKeyDown(e, 'leading')}
         >
           {this.ripple && <md-ripple disabled={this.isDisabled}></md-ripple>}
           <span class="md-split-button__leading-state-layer" part="leading-state-layer" aria-hidden="true"></span>
@@ -189,8 +239,8 @@ export class MdSplitButton {
           aria-controls={this.controls || undefined}
           aria-label={this.menuLabel}
           tabindex={this.disabled ? -1 : 0}
-          onClick={this.handleTrailingClick}
-          onKeyDown={this.handleTrailingKeyDown}
+          onClick={e => this.handleClick(e, 'trailing')}
+          onKeyDown={e => this.handleKeyDown(e, 'trailing')}
         >
           {this.ripple && <md-ripple disabled={this.isDisabled}></md-ripple>}
           <span class="md-split-button__trailing-state-layer" part="trailing-state-layer" aria-hidden="true"></span>
@@ -208,14 +258,17 @@ export class MdSplitButton {
 
   componentDidRender() {
     initialInteractionMotionRendered(this);
+    this.syncPopupReference();
   }
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    this.syncPopupReference();
   }
 
   disconnectedCallback() {
     disconnectInteractionMotion(this);
+    this.clearControlsObserver();
   }
 
   componentShouldUpdate() {

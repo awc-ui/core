@@ -1,0 +1,80 @@
+@using Microsoft.AspNetCore.Components.Forms
+
+<PageTitle>Transfer list lab</PageTitle>
+
+<main class="lab autocomplete-lab">
+    <header class="lab-header">
+        <h1>Transfer list</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="team-roster">
+        <h2 class="card-heading" id="team-roster">Team roster</h2>
+        <EditForm Model="@_model" OnValidSubmit="@Save">
+            @{
+#pragma warning disable AWC1138
+            }
+            <MdTransferList Items="@_items" @bind-Value="_model.Target"
+                            SourceTitle="Available" TargetTitle="Assigned" Searchable="false"
+                            aria-labelledby="team-roster" />
+            @{
+#pragma warning restore AWC1138
+            }
+            <div class="toolbar">
+                <button type="submit">Save roster</button>
+                <button type="button" @onclick="ReverseItems">Reverse choices</button>
+                <button type="button" @onclick="ToggleBeta">@(_betaVisible ? "Hide Beta" : "Show Beta")</button>
+                <button type="button" @onclick="() => _model.Target = []">Clear from model</button>
+            </div>
+        </EditForm>
+
+        <dl class="autocomplete-readouts">
+            <dt>Assigned model keys</dt>
+            <dd><output data-testid="transfer-model">@Format(_model.Target)</output></dd>
+            <dt>Saved keys</dt>
+            <dd><output data-testid="transfer-saved">@_saved</output></dd>
+        </dl>
+    </section>
+</main>
+
+@code {
+    private static readonly MdTransferListItem[] InitialItems =
+    [
+        new("alpha", "Alpha"),
+        new("beta", "Beta"),
+        new("gamma", "Gamma", Disabled: true),
+        new("delta", "Delta"),
+    ];
+
+    private readonly Roster _model = new();
+    private MdTransferListItem[] _items = InitialItems;
+    private bool _betaVisible = true;
+    private bool _reversed;
+    private string? _saved;
+
+    private static string Format(string[] values) => values.Length == 0 ? "none" : string.Join(", ", values);
+    private void Save() => _saved = Format(_model.Target);
+
+    private void ReverseItems()
+    {
+        _reversed = !_reversed;
+        RefreshItems();
+    }
+
+    private void ToggleBeta()
+    {
+        _betaVisible = !_betaVisible;
+        RefreshItems();
+    }
+
+    private void RefreshItems()
+    {
+        var items = _reversed ? InitialItems.Reverse() : InitialItems;
+        _items = items.Where(item => _betaVisible || item.Value != "beta").ToArray();
+    }
+
+    private sealed class Roster
+    {
+        public string[] Target { get; set; } = ["beta"];
+    }
+}

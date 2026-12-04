@@ -1,0 +1,42 @@
+{
+  "$comment": "Golden fixtures for `methodCall`. Each valid message parses and re-serializes to JSON structurally equal to `canonical` when present, else to itself. Each invalid text is rejected by both suites, which both report `member` as where it failed; a `dotnetOnly` entry (a duplicate member name, which JSON.parse cannot see) is checked by the .NET suite only.",
+  "type": "methodCall",
+  "direction": "toScript",
+  "valid": [
+    {"name":"no arguments","message":{"type":"methodCall","stateVersion":6,"correlationId":1,"name":"focus","args":[]}},
+    {"name":"JSON arguments","message":{"type":"methodCall","stateVersion":6,"correlationId":1,"name":"setSelectionRange","args":[0,"a",null,true,{"preventScroll":true},[1]]}},
+    {"name":"correlationId at 2^53-1","message":{"type":"methodCall","stateVersion":6,"correlationId":9007199254740991,"name":"focus","args":[]}}
+  ],
+  "invalid": [
+    {"name":"missing stateVersion","direction":"toScript","member":"methodCall.stateVersion","json":"{\"type\":\"methodCall\",\"correlationId\":1,\"name\":\"focus\",\"args\":[]}"},
+    {"name":"stateVersion null","direction":"toScript","member":"methodCall.stateVersion","json":"{\"type\":\"methodCall\",\"stateVersion\":null,\"correlationId\":1,\"name\":\"focus\",\"args\":[]}"},
+    {"name":"stateVersion below its minimum","direction":"toScript","member":"methodCall.stateVersion","json":"{\"type\":\"methodCall\",\"stateVersion\":0,\"correlationId\":1,\"name\":\"focus\",\"args\":[]}"},
+    {"name":"stateVersion above 2^53-1","direction":"toScript","member":"methodCall.stateVersion","json":"{\"type\":\"methodCall\",\"stateVersion\":9007199254740992,\"correlationId\":1,\"name\":\"focus\",\"args\":[]}"},
+    {"name":"stateVersion not an integer","direction":"toScript","member":"methodCall.stateVersion","json":"{\"type\":\"methodCall\",\"stateVersion\":1.5,\"correlationId\":1,\"name\":\"focus\",\"args\":[]}"},
+    {"name":"stateVersion as a string","direction":"toScript","member":"methodCall.stateVersion","json":"{\"type\":\"methodCall\",\"stateVersion\":\"1\",\"correlationId\":1,\"name\":\"focus\",\"args\":[]}"},
+    {"name":"stateVersion as a boolean","direction":"toScript","member":"methodCall.stateVersion","json":"{\"type\":\"methodCall\",\"stateVersion\":true,\"correlationId\":1,\"name\":\"focus\",\"args\":[]}"},
+    {"name":"stateVersion not a finite double","direction":"toScript","member":"methodCall.stateVersion","json":"{\"type\":\"methodCall\",\"stateVersion\":1e999,\"correlationId\":1,\"name\":\"focus\",\"args\":[]}"},
+    {"name":"missing correlationId","direction":"toScript","member":"methodCall.correlationId","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"name\":\"focus\",\"args\":[]}"},
+    {"name":"correlationId null","direction":"toScript","member":"methodCall.correlationId","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":null,\"name\":\"focus\",\"args\":[]}"},
+    {"name":"correlationId below its minimum","direction":"toScript","member":"methodCall.correlationId","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":0,\"name\":\"focus\",\"args\":[]}"},
+    {"name":"correlationId above 2^53-1","direction":"toScript","member":"methodCall.correlationId","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":9007199254740992,\"name\":\"focus\",\"args\":[]}"},
+    {"name":"correlationId not an integer","direction":"toScript","member":"methodCall.correlationId","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1.5,\"name\":\"focus\",\"args\":[]}"},
+    {"name":"correlationId as a string","direction":"toScript","member":"methodCall.correlationId","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":\"1\",\"name\":\"focus\",\"args\":[]}"},
+    {"name":"correlationId as a boolean","direction":"toScript","member":"methodCall.correlationId","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":true,\"name\":\"focus\",\"args\":[]}"},
+    {"name":"correlationId not a finite double","direction":"toScript","member":"methodCall.correlationId","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1e999,\"name\":\"focus\",\"args\":[]}"},
+    {"name":"missing name","direction":"toScript","member":"methodCall.name","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1,\"args\":[]}"},
+    {"name":"name null","direction":"toScript","member":"methodCall.name","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1,\"name\":null,\"args\":[]}"},
+    {"name":"name empty","direction":"toScript","member":"methodCall.name","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1,\"name\":\"\",\"args\":[]}"},
+    {"name":"name as a number","direction":"toScript","member":"methodCall.name","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1,\"name\":1,\"args\":[]}"},
+    {"name":"name as an array","direction":"toScript","member":"methodCall.name","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1,\"name\":[\"a\"],\"args\":[]}"},
+    {"name":"name with a lone surrogate","direction":"toScript","member":"methodCall.name","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1,\"name\":\"a\\ud800\",\"args\":[]}"},
+    {"name":"missing args","direction":"toScript","member":"methodCall.args","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1,\"name\":\"focus\"}"},
+    {"name":"args null","direction":"toScript","member":"methodCall.args","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1,\"name\":\"focus\",\"args\":null}"},
+    {"name":"args an object","direction":"toScript","member":"methodCall.args","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1,\"name\":\"focus\",\"args\":{}}"},
+    {"name":"args a string","direction":"toScript","member":"methodCall.args","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1,\"name\":\"focus\",\"args\":\"a\"}"},
+    {"name":"args with a number that is not a finite double","direction":"toScript","member":"methodCall.args","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1,\"name\":\"focus\",\"args\":[1e999]}"},
+    {"name":"args with a lone surrogate","direction":"toScript","member":"methodCall.args","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1,\"name\":\"focus\",\"args\":[\"\\ud800\"]}"},
+    {"name":"unknown member","direction":"toScript","member":"methodCall.*","json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1,\"name\":\"focus\",\"args\":[],\"extra\":1}"},
+    {"name":"duplicate name (.NET only)","direction":"toScript","member":"methodCall.name","dotnetOnly":true,"json":"{\"type\":\"methodCall\",\"stateVersion\":6,\"correlationId\":1,\"name\":\"focus\",\"name\":\"focus\",\"args\":[]}"}
+  ]
+}

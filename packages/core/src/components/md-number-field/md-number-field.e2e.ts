@@ -74,6 +74,35 @@ describe('md-number-field (e2e)', () => {
       ).toBe(true);
     });
 
+    it('commits and clamps before a focused requestSubmit reads FormData', async () => {
+      const page = await newE2EPage();
+      await page.setContent(
+        '<form id="f"><md-number-field name="qty" locale="de-DE" max="10" steppers="none"></md-number-field></form>',
+      );
+      const control = await page.find('md-number-field');
+      const change = await control.spyOnEvent('mdChange');
+      await focusInput(page);
+      await page.keyboard.type('12,50');
+      expect(await inputText(page)).toBe('12,50');
+
+      const submitted = await page.evaluate(() => {
+        const form = document.querySelector('form')!;
+        let entry: FormDataEntryValue | null = null;
+        form.addEventListener('submit', event => {
+          event.preventDefault();
+          entry = new FormData(form).get('qty');
+        }, { once: true });
+        form.requestSubmit();
+        return { entry, focused: document.activeElement?.localName };
+      });
+      await page.waitForChanges();
+
+      expect(submitted).toEqual({ entry: '10', focused: 'md-number-field' });
+      expect(await value(page)).toBe(10);
+      expect(change).toHaveReceivedEventTimes(1);
+      expect(change.lastEvent.detail).toEqual({ value: 10, formattedValue: '10', reason: 'form-submit' });
+    });
+
     it('a form reset restores the initial value', async () => {
       const page = await newE2EPage();
       await page.setContent(
@@ -91,6 +120,46 @@ describe('md-number-field (e2e)', () => {
       expect(
         await page.evaluate(() => new FormData(document.getElementById('f') as HTMLFormElement).get('qty')),
       ).toBe('4');
+    });
+
+    it('keeps an incomplete draft visible and blocks submit until the user clears it', async () => {
+      const page = await newE2EPage();
+      await page.setContent(
+        '<form novalidate><md-number-field name="qty" value="1.5" locale="en-US"></md-number-field></form>',
+      );
+      const control = await page.find('md-number-field');
+      const change = await control.spyOnEvent('mdChange');
+      await focusInput(page);
+      await page.keyboard.press('Home');
+      await page.keyboard.down('Shift');
+      await page.keyboard.press('End');
+      await page.keyboard.up('Shift');
+      await page.keyboard.type('-');
+      await page.keyboard.press('Enter');
+      await page.waitForChanges();
+      expect(await inputText(page)).toBe('-');
+      expect(await value(page)).toBe(1.5);
+      expect(change).toHaveReceivedEventTimes(0);
+      const formResult = () => page.evaluate(() => {
+        const form = document.querySelector('form')!;
+        let blocked: boolean | undefined;
+        form.addEventListener('submit', event => {
+          blocked = event.defaultPrevented;
+          event.preventDefault();
+        }, { once: true });
+        form.requestSubmit();
+        return { blocked, entry: new FormData(form).get('qty') };
+      });
+      expect(await formResult()).toEqual({ blocked: true, entry: '1.5' });
+      await page.waitForChanges();
+      const input = await page.find('md-number-field >>> md-text-field >>> input');
+      expect(input.getAttribute('aria-invalid')).toBe('true');
+
+      await page.keyboard.press('Backspace');
+      expect(await formResult()).toEqual({ blocked: false, entry: null });
+      await page.waitForChanges();
+      expect(change).toHaveReceivedEventTimes(1);
+      expect(change.lastEvent.detail.value).toBeNull();
     });
   });
 
@@ -122,6 +191,38 @@ describe('md-number-field (e2e)', () => {
       await page.waitForChanges();
       expect(await inputText(page)).toBe('123');
       expect(await value(page)).toBe(123);
+    });
+
+    it('a same-value authoritative write replaces provisional IME text and ignores its late end', async () => {
+      const page = await newE2EPage();
+      await page.setContent('<md-number-field value="1.25" locale="en-US"></md-number-field>');
+      const control = await page.find('md-number-field');
+      const change = await control.spyOnEvent('mdChange');
+      await focusInput(page);
+      const result = await page.evaluate(async () => {
+        const host = document.querySelector<HTMLElement & {
+          setCommittedValue(value: number): Promise<void>;
+          commitDraft(): Promise<void>;
+        }>('md-number-field')!;
+        const editor = host.shadowRoot!.querySelector('md-text-field')!.shadowRoot!.querySelector('input')!;
+        const composition = { bubbles: true, composed: true, data: '9' };
+        editor.dispatchEvent(new CompositionEvent('compositionstart', composition));
+        editor.value = '9';
+        editor.dispatchEvent(new InputEvent('input', { ...composition, isComposing: true, inputType: 'insertCompositionText' }));
+        await host.setCommittedValue(1.25);
+        const afterReset = editor.value;
+        editor.value = '9';
+        editor.dispatchEvent(new CompositionEvent('compositionend', composition));
+        await host.commitDraft();
+        return { afterReset, afterEnd: editor.value, draft: host.hasAttribute('data-awc-number-draft') };
+      });
+      expect(result).toEqual({ afterReset: '1.25', afterEnd: '1.25', draft: false });
+      expect(change).toHaveReceivedEventTimes(0);
+      await page.keyboard.press('End');
+      await page.keyboard.type('5');
+      await page.keyboard.press('Enter');
+      await page.waitForChanges();
+      expect(change.lastEvent.detail.value).toBe(1.255);
     });
   });
 
@@ -167,6 +268,10 @@ describe('md-number-field (e2e)', () => {
       await page.mouse.click(x, y);
       await page.waitForChanges();
       expect(await value(page)).toBe(1);
+      await page.evaluate(() => document.querySelector('md-number-field')!.shadowRoot!
+        .querySelector<HTMLElement>('md-icon-button[part="increment"]')!.click());
+      await page.waitForChanges();
+      expect(await value(page)).toBe(2);
       // Hold: first tick + 400ms delay + ~60ms repeats.
       await page.mouse.move(x, y);
       await page.mouse.down();
@@ -174,7 +279,7 @@ describe('md-number-field (e2e)', () => {
       await page.mouse.up();
       await page.waitForChanges();
       const held = (await value(page)) as number;
-      expect(held).toBeGreaterThan(3); // 1 (click) + 1 (down) + several repeats
+      expect(held).toBeGreaterThan(4); // two activations, the initial press and several repeats
       // Releasing stopped the ticking.
       await wait(200);
       expect(await value(page)).toBe(held);

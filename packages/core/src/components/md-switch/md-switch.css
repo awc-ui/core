@@ -297,12 +297,12 @@
   pointer-events: none;
 }
 
-:host([soft-disabled]) {
+:host([soft-disabled]:not([soft-disabled="false"])) {
   cursor: default;
   pointer-events: auto;
 }
 
-:host([soft-disabled]) .md-switch__state-layer {
+:host([soft-disabled]:not([soft-disabled="false"])) .md-switch__state-layer {
   display: none;
 }
 

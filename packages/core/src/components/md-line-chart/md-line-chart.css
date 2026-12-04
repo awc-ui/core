@@ -288,6 +288,13 @@
   border: 0;
 }
 
+/* Keep Chromium's paged-media table-group default out of the screen layout. */
+@media screen {
+  .md-line-chart__a11y-table :is(thead, tfoot) {
+    break-inside: auto;
+  }
+}
+
 /* Forced-colors (Windows high-contrast): we let ECharts use
    the system's CanvasText / Highlight colours by NOT pinning
    our own colour vars, so the chart inherits readable contrast

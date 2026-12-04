@@ -1,0 +1,97 @@
+@using Microsoft.AspNetCore.Components.Forms
+
+<PageTitle>Search lab</PageTitle>
+
+<main class="lab autocomplete-lab search-lab">
+    <header class="lab-header">
+        <h1>Search</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="search-example">
+        <h2 class="card-heading" id="search-example">Search a library</h2>
+        <EditForm Model="@_model" OnValidSubmit="@Save">
+            <div class="toolbar">
+                <button type="submit">Save query</button>
+                <button type="button" @onclick="FocusAsync">Focus query</button>
+                <button type="button" @onclick="ResetAsync">Reset query</button>
+                <button type="button" aria-pressed="@Flag(_renamed)" @onclick="() => _renamed = !_renamed">Rename search</button>
+                <button type="button" aria-pressed="@Flag(_disabled)" @onclick="() => _disabled = !_disabled">Disable search</button>
+                <button type="button" aria-pressed="@Flag(_loading)" @onclick="() => _loading = !_loading">Show loading</button>
+            </div>
+            <div class="autocomplete-preview">
+                @{
+#pragma warning disable AWC1126
+                }
+                <MdSearch @ref="_search"
+                          @bind-Value="_model.Query"
+                          InputAriaLabel="@(_renamed ? "Library query" : "Find a book")"
+                          Placeholder="Search by title"
+                          Debounce="180"
+                          Disabled="@_disabled"
+                          Loading="@_loading"
+                          OnMdSearch="HandleSearch"
+                          OnMdSubmit="@(args => { _enteredEvents++; _submitted = args.Value; })" />
+                @{
+#pragma warning restore AWC1126
+                }
+            </div>
+        </EditForm>
+        <dl class="autocomplete-readouts">
+            <dt>Model value</dt>
+            <dd><output data-testid="bound-query">@_model.Query</output></dd>
+            <dt>Search event</dt>
+            <dd><output data-testid="searched-query">@_found</output></dd>
+            <dt>Search events</dt>
+            <dd><output data-testid="search-events">@_searchEvents</output></dd>
+            <dt>Enter event</dt>
+            <dd><output data-testid="entered-query">@_submitted</output></dd>
+            <dt>Enter events</dt>
+            <dd><output data-testid="entered-events">@_enteredEvents</output></dd>
+            <dt>Saved query</dt>
+            <dd><output data-testid="saved-query">@_saved</output></dd>
+        </dl>
+    </section>
+</main>
+
+@code {
+    private readonly QueryModel _model = new();
+    private string? _found;
+    private string? _submitted;
+    private string? _saved;
+    private bool _renamed;
+    private bool _disabled;
+    private bool _loading;
+    private int _searchEvents;
+    private int _enteredEvents;
+
+#pragma warning disable AWC1126
+    private MdSearch? _search;
+    private async Task FocusAsync()
+    {
+        try
+        {
+            await _search!.FocusAsync();
+        }
+        catch (TimeoutException)
+        {
+            // The component's failure notice and Retry own startup recovery.
+        }
+    }
+    private Task ResetAsync() => _search!.ResetAsync("forest");
+#pragma warning restore AWC1126
+
+    private void HandleSearch(MdSearchSearchEventArgs args)
+    {
+        _searchEvents++;
+        _found = args.Value;
+    }
+
+    private void Save() => _saved = _model.Query;
+    private static string Flag(bool value) => value ? "true" : "false";
+
+    private sealed class QueryModel
+    {
+        public string Query { get; set; } = "forest";
+    }
+}

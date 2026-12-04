@@ -1,0 +1,42 @@
+{
+  "name": "@awc-ui/blazor",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Workspace package for Awc.Blazor, the .NET Blazor library for accessible Material Design 3 Web Components. Shipped as NuGet packages, never to npm.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AWC UI",
+  "homepage": "https://awc-ui.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/awc-ui/core.git",
+    "directory": "packages/blazor"
+  },
+  "bugs": {
+    "url": "https://github.com/awc-ui/core/issues"
+  },
+  "scripts": {
+    "build": "node generator/diagnostics/generate.mjs --check && node generator/generate.mjs --check && tsc -p client/tsconfig.json && node client/build.mjs",
+    "build:script": "tsc -p client/tsconfig.json && node client/build.mjs",
+    "test": "pnpm run build && node --test tests/client/*.test.mjs tests/ssr/*.test.mjs tests/quarantine.test.mjs tests/metadata/*.test.mjs tests/generator/*.test.mjs scripts/tests/*.test.mjs tests/assets/*.test.mjs",
+    "build:dotnet": "pnpm run build:script && dotnet build Awc.Blazor.slnx --configuration Release",
+    "test:dotnet": "pnpm run build:script && dotnet test --solution Awc.Blazor.slnx --configuration Release",
+    "pack:dotnet": "pnpm run build:script && node -e \"require('node:fs').rmSync('artifacts/packages', { recursive: true, force: true })\" && dotnet pack Awc.Blazor.slnx --configuration Release --output artifacts/packages && node scripts/check-package-content.mjs artifacts/packages",
+    "test:browser": "node scripts/test-browser.mjs && node scripts/check-browser-results.mjs && node scripts/test-ssr-ownership.mjs && node scripts/check-browser-results.mjs test-results/select-ssr-report.json && node scripts/qualification-report.mjs browser test-results/report.json test-results/qualification-results.json test-results/select-ssr-report.json",
+    "check:owners": "node scripts/check-ownership.mjs",
+    "generate": "node generator/generate.mjs",
+    "generate:diagnostics": "node generator/diagnostics/generate.mjs",
+    "test:ssr-accessibility": "node --test tests/ssr/*.browser.mjs"
+  },
+  "devDependencies": {
+    "@awc-ui/core": "workspace:*",
+    "@playwright/test": "1.62.1",
+    "ajv": "^8.20.0",
+    "esbuild": "^0.25.12",
+    "fflate": "^0.8.3",
+    "jsdom": "^22.1.0",
+    "material-symbols": "0.40.2",
+    "parse5": "^8.0.1",
+    "typescript": "^5.4.0"
+  }
+}

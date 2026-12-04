@@ -400,3 +400,8 @@
 :host([hidden]) {
   display: none !important;
 }
+
+:host([data-awc-overlay-covered]) :is(.md-side-sheet__scrim, .md-side-sheet__container) {
+  visibility: hidden;
+  pointer-events: none;
+}

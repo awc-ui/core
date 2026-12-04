@@ -1,0 +1,35 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostDeclarations": ["--_stack-order"],
+  "properties": {
+    "open": { "deferred": "Core owns the open state. Use ShowAsync, HideAsync, and OnClosed." },
+    "action": { "class": "consumer" },
+    "autoHide": { "class": "consumer" },
+    "autoHideDuration": { "class": "consumer", "type": "int", "reason": "The timer takes integer milliseconds." },
+    "closeable": { "class": "consumer" },
+    "density": { "class": "consumer", "type": "int", "reason": "Core uses whole-number density levels." },
+    "dismissLabel": { "class": "consumer" },
+    "message": { "class": "consumer" },
+    "politeness": { "class": "consumer" },
+    "position": { "class": "consumer" },
+    "stacked": { "class": "consumer" }
+  },
+  "events": {
+    "mdOpen": { "class": "command", "cancel": "none", "parameterless": true },
+    "mdAction": { "class": "command", "cancel": "none", "parameterless": true },
+    "mdClose": { "class": "command", "cancel": "none", "detail": "{ reason: string }", "reason": "The adapter validates the three Core reason literals." }
+  },
+  "slots": {
+    "": { "deferred": "Use Message for typed supporting text." },
+    "action": { "deferred": "Use Action and OnMdAction for the Core button." },
+    "close": { "deferred": "Use Closeable and DismissLabel for the Core close control." }
+  },
+  "methods": {
+    "show": { "deferred": "Use the readiness-aware ShowAsync wrapper." },
+    "hide": { "deferred": "Use the readiness-aware HideAsync wrapper with a typed reason." },
+    "whenClosed": { "deferred": "Use OnClosed for the Core exit completion signal." }
+  }
+}

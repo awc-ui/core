@@ -1,0 +1,162 @@
+{
+  "$comment": "BMAD 9.3 AD-4. Direct rows are typed registrations. Arbitrary Razor slots remain deferred after Story 5.5.",
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "parent": "md-list",
+  "discovery": "direct",
+  "properties": {
+    "containerRole": {
+      "class": "parent-owned"
+    },
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core uses whole density levels from -4 through 0."
+    },
+    "disabled": {
+      "class": "consumer"
+    },
+    "expandable": {
+      "deferred": "Expanded subtrees require independently qualified typed content and nested registration."
+    },
+    "expanded": {
+      "deferred": "Expanded subtrees require independently qualified typed content and nested registration."
+    },
+    "headline": {
+      "class": "consumer"
+    },
+    "href": {
+      "class": "consumer"
+    },
+    "interactionMode": {
+      "class": "parent-owned"
+    },
+    "leadingAvatar": {
+      "deferred": "The preview supports text and glyphs; media variants are not qualified."
+    },
+    "leadingAvatarAlt": {
+      "deferred": "The preview supports text and glyphs; media variants are not qualified."
+    },
+    "leadingAvatarLabel": {
+      "deferred": "The preview supports text and glyphs; media variants are not qualified."
+    },
+    "leadingAvatarName": {
+      "deferred": "The preview supports text and glyphs; media variants are not qualified."
+    },
+    "leadingIcon": {
+      "class": "consumer"
+    },
+    "leadingImage": {
+      "deferred": "The preview supports text and glyphs; media variants are not qualified."
+    },
+    "leadingImageAlt": {
+      "deferred": "The preview supports text and glyphs; media variants are not qualified."
+    },
+    "lines": {
+      "class": "consumer"
+    },
+    "overline": {
+      "class": "consumer"
+    },
+    "reorderable": {
+      "class": "parent-owned"
+    },
+    "rovingFocusVisible": {
+      "class": "parent-owned"
+    },
+    "selected": {
+      "class": "parent-owned"
+    },
+    "selectionMode": {
+      "class": "parent-owned"
+    },
+    "softDisabled": {
+      "class": "consumer"
+    },
+    "supportingText": {
+      "class": "consumer"
+    },
+    "tabbable": {
+      "class": "parent-owned"
+    },
+    "target": {
+      "class": "consumer"
+    },
+    "trailingIcon": {
+      "class": "consumer"
+    },
+    "trailingSupportingText": {
+      "class": "consumer"
+    },
+    "type": {
+      "class": "consumer"
+    }
+  },
+  "events": {
+    "mdClick": {
+      "class": "command",
+      "cancel": "none",
+      "detail": "{ key: string }",
+      "reason": "The bounded command carries a registered key instead of a DOM reference."
+    },
+    "mdExpand": {
+      "deferred": "Core-owned coordination; only the primary mdClick is forwarded."
+    },
+    "mdItemClick": {
+      "deferred": "Core-owned coordination; only the primary mdClick is forwarded."
+    },
+    "mdItemRequestReorder": {
+      "deferred": "Core-owned coordination; only the primary mdClick is forwarded."
+    },
+    "mdItemSelect": {
+      "deferred": "Core-owned coordination; only the primary mdClick is forwarded."
+    },
+    "mdRequestActivation": {
+      "deferred": "Core-owned coordination; only the primary mdClick is forwarded."
+    }
+  },
+  "slots": {
+    "": {
+      "deferred": "Use row text and icon parameters; arbitrary slot content is unqualified."
+    },
+    "expanded-content": {
+      "deferred": "Use row text and icon parameters; arbitrary slot content is unqualified."
+    },
+    "headline": {
+      "deferred": "Use row text and icon parameters; arbitrary slot content is unqualified."
+    },
+    "leading": {
+      "deferred": "Use row text and icon parameters; arbitrary slot content is unqualified."
+    },
+    "overline": {
+      "deferred": "Use row text and icon parameters; arbitrary slot content is unqualified."
+    },
+    "supporting-text": {
+      "deferred": "Use row text and icon parameters; arbitrary slot content is unqualified."
+    },
+    "trailing": {
+      "deferred": "Use row text and icon parameters; arbitrary slot content is unqualified."
+    },
+    "trailing-supporting-text": {
+      "deferred": "Use row text and icon parameters; arbitrary slot content is unqualified."
+    }
+  },
+  "methods": {
+    "collapse": {
+      "deferred": "Use the owning MdList keyed API for qualified focus and selection."
+    },
+    "expand": {
+      "deferred": "Use the owning MdList keyed API for qualified focus and selection."
+    },
+    "focusItem": {
+      "deferred": "Use the owning MdList keyed API for qualified focus and selection."
+    },
+    "setFocus": {
+      "deferred": "Use the owning MdList keyed API for qualified focus and selection."
+    },
+    "toggle": {
+      "deferred": "Use the owning MdList keyed API for qualified focus and selection."
+    }
+  }
+}

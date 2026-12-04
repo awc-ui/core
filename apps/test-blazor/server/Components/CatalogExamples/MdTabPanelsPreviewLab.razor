@@ -1,0 +1,64 @@
+<PageTitle>Tab panel preview</PageTitle>
+
+<main>
+    <h1>Tab panel preview</h1>
+    <button type="button" @onclick="Reverse">Reverse tabs</button>
+    <button type="button" @onclick="() => _selected = 0">Select first in app</button>
+    <button type="button" @onclick="RemoveSelected">Remove selected tab</button>
+    <button type="button" @onclick="() => _stable = !_stable">Toggle stable sizing</button>
+    <button type="button" @onclick="() => _showArchiveText = true">Load archive text</button>
+    <button type="button" @onclick="() => _selected = 2">Select archive in app</button>
+    <button type="button" @onclick="() => _native = !_native">Toggle native panels</button>
+    <output data-testid="selected">@_selected</output>
+
+    @{
+#pragma warning disable AWC1147, AWC1187, AWC1188
+    }
+    <MdTabs AriaLabel="Project" Tabs="_tabs" @bind-ActiveTabIndex="_selected"
+            Panels="@(_native ? NativePanels : null)" />
+    <MdTabs AriaLabel="Legacy" Tabs="_legacy" />
+    @{
+#pragma warning restore AWC1147, AWC1187, AWC1188
+    }
+</main>
+
+@code {
+    [SupplyParameterFromQuery(Name = "legacy")] private bool StartLegacy { get; set; }
+    private bool _native;
+
+    protected override void OnInitialized() => _native = !StartLegacy;
+
+    private RenderFragment NativePanels => @<text>
+        @{
+#pragma warning disable AWC1187, AWC1188
+        }
+        <MdTabPanels Sizing="@(_stable ? MdTabPanelsSizing.Stable : MdTabPanelsSizing.Active)">
+            @if (_showArchiveText)
+            {
+                <MdTabPanel @key="@("archive")" Key="archive" Text="Archive loaded" />
+            }
+            <MdTabPanel @key="@("summary")" Key="summary" Text="@("<b>Summary text</b>")" />
+            <MdTabPanel @key="@("disabled")" Key="disabled" Text="Unavailable text" />
+        </MdTabPanels>
+        @{
+#pragma warning restore AWC1187, AWC1188
+        }
+    </text>;
+
+    private MdTabData[] _tabs = [
+        new("summary", "Summary", "Summary fallback"),
+        new("disabled", "Disabled", Disabled: true),
+        new("archive", "Archive", "Archive fallback")
+    ];
+    private readonly MdTabData[] _legacy = [new("legacy", "Legacy panel", "Legacy text")];
+    private int _selected;
+    private bool _stable = true;
+    private bool _showArchiveText;
+
+    private void Reverse() => _tabs = _tabs.Reverse().ToArray();
+
+    private void RemoveSelected()
+    {
+        if (_selected >= 0) _tabs = [.. _tabs.Where((_, index) => index != _selected)];
+    }
+}

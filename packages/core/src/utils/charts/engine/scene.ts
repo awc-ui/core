@@ -172,6 +172,8 @@ export interface SceneBar {
    * tall, so the `w > h` aspect-ratio heuristic would misclassify it.
    */
   horizontal?: boolean;
+  /** Authored CSS-pixel thickness and the unclamped responsive category slot. */
+  widthLimit?: { pixels: number; slot: number; inset?: number };
   /**
    * Draw the bar as a CHEVRON pointing along the value axis: `1` toward the
    * high end, `-1` toward the low end, `0`/absent for an ordinary rectangle.
@@ -404,6 +406,10 @@ export interface RenderScene {
   width: number;
   height: number;
   plot: Rect;
+  /** Tight sector fit from the pie layout, before radius/label insets. */
+  radialBounds?: Rect;
+  /** Fixed gutter outside polar rings, already computed by the shared layout. */
+  radialInset?: number;
   background?: string;
   /** Shaded axis ranges behind everything else (empty for most charts). */
   bands?: SceneBand[];

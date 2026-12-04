@@ -138,6 +138,10 @@
   ],
   "cssParts": [
     {
+      "name": "trailing",
+      "description": "Trailing button"
+    },
+    {
       "name": "leading",
       "description": "Leading button"
     },
@@ -152,10 +156,6 @@
     {
       "name": "label",
       "description": "Label text"
-    },
-    {
-      "name": "trailing",
-      "description": "Trailing button"
     },
     {
       "name": "trailing-state-layer",

@@ -1,0 +1,46 @@
+{
+  "$comment": "BMAD 10.2b. Standard or expanded Interactive Server Shell with route-aware, ordered tab declarations.",
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostAttributes": ["role", "aria-label"],
+  "properties": {
+    "activeIndex": { "class": "core-owned" },
+    "alignment": { "class": "consumer" },
+    "density": { "class": "consumer" },
+    "disableFocusManagement": { "deferred": "The preview uses Core focus management." },
+    "expandable": { "deferred": "Use Variant to choose a standard or expanded rail. A built-in interactive toggle needs separate qualification." },
+    "fullHeight": { "class": "consumer" },
+    "label": { "class": "consumer" },
+    "labelVisibility": { "class": "consumer" },
+    "maxVisible": { "deferred": "Overflow menus need separate keyboard and route qualification." },
+    "modal": { "deferred": "Modal focus, dismissal and focus return need separate qualification." },
+    "orientation": { "deferred": "The preview covers the vertical rail." },
+    "overflowIcon": { "deferred": "Overflow presentation awaits overflow navigation qualification." },
+    "overflowLabel": { "deferred": "Overflow presentation awaits overflow navigation qualification." },
+    "toggleLabel": { "deferred": "An interactive toggle is outside the preview." },
+    "variant": { "class": "consumer" }
+  },
+  "events": {
+    "mdCollapse": { "deferred": "Collapsed state is supplied through Variant." },
+    "mdExpand": { "deferred": "Expanded state is supplied through Variant." },
+    "mdTabChange": { "class": "command", "cancel": "none" }
+  },
+  "slots": {
+    "": { "deferred": "Use direct MdNavigationRailTab registration declarations." },
+    "fab": { "deferred": "Arbitrary slot ownership is outside the preview." },
+    "footer": { "deferred": "Arbitrary slot ownership is outside the preview." },
+    "footer-content": { "deferred": "Arbitrary slot ownership is outside the preview." },
+    "footer-leading": { "deferred": "Arbitrary slot ownership is outside the preview." },
+    "header": { "deferred": "Arbitrary slot ownership is outside the preview." },
+    "logo": { "deferred": "Arbitrary slot ownership is outside the preview." },
+    "logo-expanded": { "deferred": "Arbitrary slot ownership is outside the preview." }
+  },
+  "methods": {
+    "collapse": { "deferred": "Set Variant to Standard." },
+    "expand": { "deferred": "Set Variant to Expanded." },
+    "focusTab": { "deferred": "The preview covers Core keyboard focus. Managed requests need a method transport." },
+    "toggle": { "deferred": "Update Variant from the application." }
+  }
+}

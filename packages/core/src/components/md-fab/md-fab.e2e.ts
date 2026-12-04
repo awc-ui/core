@@ -60,6 +60,39 @@ describe('md-fab e2e', () => {
     expect(label.textContent).toBe('Create');
   });
 
+  for (const authoredName of ['Author actions', 'Quick actions']) {
+    it(`captures post-upgrade authored aria-label "${authoredName}" across label updates and removal`, async () => {
+      const page = await newE2EPage();
+      await page.setContent('<md-fab icon="add" label="Quick actions" extended="false"></md-fab>');
+      await page.waitForFunction(() => document.querySelector('md-fab')!.hasAttribute('data-awc-motion-ready'));
+      expect(await page.evaluate(() => document.querySelector('md-fab')!.getAttribute('aria-label'))).toBe('Quick actions');
+
+      await page.evaluate((name: string) => {
+        const fab = document.querySelector('md-fab')!;
+        // Both writes happen after upgrade. Even a same-text attribute write is
+        // authored; it must not be reclassified as Core's label-derived name.
+        fab.setAttribute('aria-label', name);
+        fab.label = 'Updated label';
+      }, authoredName);
+      await page.waitForChanges();
+      expect(await page.evaluate(() => {
+        const fab = document.querySelector('md-fab')!;
+        return { name: fab.getAttribute('aria-label'), label: fab.shadowRoot!.querySelector('.md-fab__label')!.textContent };
+      })).toEqual({ name: authoredName, label: 'Updated label' });
+
+      await page.evaluate(() => { document.querySelector('md-fab')!.label = 'Latest label'; });
+      await page.waitForChanges();
+      expect(await page.evaluate(() => document.querySelector('md-fab')!.getAttribute('aria-label'))).toBe(authoredName);
+
+      await page.evaluate(() => document.querySelector('md-fab')!.removeAttribute('aria-label'));
+      await page.waitForChanges();
+      expect(await page.evaluate(() => document.querySelector('md-fab')!.getAttribute('aria-label'))).toBe('Latest label');
+      await page.evaluate(() => { document.querySelector('md-fab')!.label = 'Derived again'; });
+      await page.waitForChanges();
+      expect(await page.evaluate(() => document.querySelector('md-fab')!.getAttribute('aria-label'))).toBe('Derived again');
+    });
+  }
+
   it('applies lowered attribute', async () => {
     const page = await newE2EPage();
     await page.setContent('<md-fab icon="add" lowered></md-fab>');

@@ -1,0 +1,78 @@
+@using Microsoft.AspNetCore.Components.Forms
+@using Awc.Blazor.Components
+
+<h1>MdSelect form</h1>
+<EditForm EditContext="_context" FormName="select">
+    <section data-testid="ordered-select">
+        <MdSelect @ref="_regionSelect" TValue="Choice" Label="Region" @bind-Value="_model.Ordered" Options="_options"
+                  OnMdChange="Changed" Placeholder="Choose a region" />
+        <ValidationMessage For="() => _model.Ordered" />
+    </section>
+
+    <section data-testid="razor-select">
+        <MdSelect TValue="Choice" Label="Priority" @bind-Value="_model.Declared">
+            <MdSelectOption Value="Normal" Label="Normal priority" />
+            @if (_added)
+            {
+                <MdSelectOption Value="Low" Label="Low priority" />
+            }
+            <MdSelectOption Value="High" Label="High priority" />
+            <MdSelectOption Value="invalid" Label="Invalid priority" />
+        </MdSelect>
+        <ValidationMessage For="() => _model.Declared" />
+    </section>
+</EditForm>
+<button type="button" @onclick="ToggleNormal">Toggle current option</button>
+<button type="button" @onclick="FocusRegion">Focus region</button>
+<button type="button" @onclick="ResetRegion">Reset region</button>
+<button type="button" @onclick="AddOption">Add declarative option</button>
+<output data-testid="runtime">@RendererInfo.Name</output>
+<output data-testid="ordered-model">@_model.Ordered</output>
+<output data-testid="declared-model">@_model.Declared</output>
+<output data-testid="ordered-events">@_events</output>
+
+@code {
+    private MdSelect<Choice>? _regionSelect;
+    private readonly Model _model = new();
+    private EditContext _context = default!;
+    private IReadOnlyList<MdSelectOptionData<Choice>> _options = [];
+    private bool _available;
+    private bool _added;
+    private int _events;
+
+    protected override void OnInitialized()
+    {
+        _context = new(_model);
+        ToggleNormal();
+    }
+
+    private void ToggleNormal()
+    {
+        _available = !_available;
+        var high = new MdSelectOptionData<Choice>(Choice.High) { Label = "Eastern region" };
+        _options = _available
+            ? [new(Choice.Normal) { Label = "Western region" }, high]
+            : [high];
+    }
+
+    private Task FocusRegion() => _regionSelect!.FocusAsync();
+
+    private Task ResetRegion() => _regionSelect!.ResetAsync(Choice.Normal);
+
+    private void AddOption() => _added = true;
+
+    private void Changed(MdSelectChangeEventArgs args) => _events++;
+
+    private sealed class Model
+    {
+        public Choice Ordered { get; set; } = Choice.Normal;
+        public Choice Declared { get; set; } = Choice.Normal;
+    }
+
+    private enum Choice
+    {
+        Normal = 1,
+        Low,
+        High,
+    }
+}

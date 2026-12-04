@@ -1,0 +1,103 @@
+@using Microsoft.AspNetCore.Components.Forms
+@using System.Text.Json
+
+<PageTitle>Experimental MdMultiSelect lab</PageTitle>
+
+<main class="lab autocomplete-lab">
+    <header class="lab-header">
+        <h1>Multi-select</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="multi-select-example">
+        <h2 class="card-heading" id="multi-select-example">Assign tags</h2>
+        <EditForm EditContext="_context" OnSubmit="Submit">
+            <div class="autocomplete-preview">
+                @{
+#pragma warning disable AWC1134
+                }
+                <MdMultiSelect @ref="_select" @bind-Value="_model.Values" @bind-Value:after="RecordChange"
+                               Label="Tags" Name="tags" Role="group" Clearable="true" Required="true"
+                               Loading="@(!_showLate)" aria-label="Tag selection">
+                    @foreach (var key in Keys)
+                    {
+                        <MdSelectOption @key="key" Key="@key" Value="@key" Label="@LabelFor(key)" Disabled="@(key == "locked")"
+                                        Icon="@(key == "two" ? "label" : "")" IconColor="@(key == "two" ? "red" : "")"
+                                        SupportingText="@(key == "two" ? "Secondary tag" : "")" />
+                    }
+                </MdMultiSelect>
+                @{
+#pragma warning restore AWC1134
+                }
+                <div data-testid="validation">
+                    <ValidationMessage For="@(() => _model.Values)" />
+                </div>
+            </div>
+            <div class="toolbar">
+                <button type="submit">Submit selection</button>
+                <button type="reset">Native reset</button>
+                <button type="button" @onclick="ToggleLate">Toggle late option</button>
+                <button type="button" @onclick="() => _reversed = !_reversed">Reorder options</button>
+                <button type="button" @onclick="() => _renderCount++">Rerender parent</button>
+                <button type="button" @onclick="ResetAsync">Reset model</button>
+            </div>
+        </EditForm>
+
+        <dl class="autocomplete-readouts">
+            <dt>Selection</dt>
+            <dd><output data-testid="selection">@JsonSerializer.Serialize(_model.Values)</output></dd>
+            <dt>Submitted</dt>
+            <dd><output data-testid="submitted">@JsonSerializer.Serialize(_submitted)</output></dd>
+            <dt>Changes</dt>
+            <dd><output data-testid="changes">@JsonSerializer.Serialize(_changes)</output></dd>
+            <dt>Modified</dt>
+            <dd><output data-testid="modified">@_context.IsModified(_field).ToString()</output></dd>
+            <dt>Parent renders</dt>
+            <dd><output data-testid="render-count">@_renderCount</output></dd>
+        </dl>
+    </section>
+</main>
+
+@code {
+    private readonly SelectionModel _model = new();
+    private readonly List<string[]> _changes = [];
+    private readonly List<string[]> _submitted = [];
+    private EditContext _context = default!;
+    private FieldIdentifier _field;
+    private bool _showLate;
+    private bool _reversed;
+    private int _renderCount;
+
+#pragma warning disable AWC1134
+    private MdMultiSelect? _select;
+
+    private Task ResetAsync() => _select!.ResetAsync(["one"]);
+#pragma warning restore AWC1134
+
+    private string[] Keys => (_showLate, _reversed) switch
+    {
+        (true, true) => ["locked", "two", "one", "late"],
+        (true, false) => ["late", "one", "two", "locked"],
+        (false, true) => ["locked", "two", "one"],
+        _ => ["one", "two", "locked"],
+    };
+
+    protected override void OnInitialized()
+    {
+        _context = new(_model);
+        _field = FieldIdentifier.Create(() => _model.Values);
+    }
+
+    private static string LabelFor(string key) => char.ToUpperInvariant(key[0]) + key[1..];
+
+    private void ToggleLate() => _showLate = !_showLate;
+
+    private void RecordChange() => _changes.Add([.. _model.Values]);
+
+    private void Submit() => _submitted.Add([.. _model.Values]);
+
+    private sealed class SelectionModel
+    {
+        public string[] Values { get; set; } = ["late", "one"];
+    }
+}

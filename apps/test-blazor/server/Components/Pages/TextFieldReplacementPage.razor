@@ -1,0 +1,25 @@
+@page "/md-text-field-replacement/{Mode}"
+@using Awc.Blazor.Prototype.Client.Components
+
+@if (Virtual || Unkeyed)
+{
+    <VirtualizedReplacementProbe UseVirtualize="@Virtual" @rendermode="RenderMode" />
+}
+else
+{
+    <TextFieldReplacementProbe Form="@Form" @rendermode="RenderMode" />
+}
+
+@code {
+    [Parameter] public string Mode { get; set; } = "server";
+    [SupplyParameterFromQuery] public bool Form { get; set; }
+    [SupplyParameterFromQuery] public bool Virtual { get; set; }
+    [SupplyParameterFromQuery] public bool Unkeyed { get; set; }
+
+    private IComponentRenderMode RenderMode => Mode switch
+    {
+        "wasm" => new InteractiveWebAssemblyRenderMode(),
+        "auto" => new InteractiveAutoRenderMode(),
+        _ => new InteractiveServerRenderMode(),
+    };
+}

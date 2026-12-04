@@ -1,0 +1,73 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "hostAttributes": [
+    "role",
+    "tabindex",
+    "aria-disabled",
+    "aria-pressed"
+  ],
+  "properties": {
+    "buttonWidth": {
+      "class": "consumer"
+    },
+    "density": {
+      "class": "consumer"
+    },
+    "disabled": {
+      "class": "consumer"
+    },
+    "href": {
+      "class": "consumer"
+    },
+    "icon": {
+      "class": "consumer"
+    },
+    "ripple": {
+      "class": "consumer"
+    },
+    "selected": {
+      "class": "consumer"
+    },
+    "selectedIcon": {
+      "class": "consumer"
+    },
+    "shape": {
+      "class": "consumer"
+    },
+    "shapeMorph": {
+      "class": "consumer"
+    },
+    "size": {
+      "class": "consumer"
+    },
+    "softDisabled": {
+      "class": "consumer"
+    },
+    "target": {
+      "class": "consumer"
+    },
+    "toggle": {
+      "class": "consumer"
+    },
+    "variant": {
+      "class": "consumer"
+    }
+  },
+  "events": {
+    "mdClick": {
+      "class": "command",
+      "cancel": "snapshot"
+    }
+  },
+  "slots": {
+    "": {
+      "deferred": "Use Icon for a Core Material Symbol. Arbitrary icon markup requires a structured slot contract."
+    },
+    "selected": {
+      "deferred": "Use SelectedIcon for a Core Material Symbol. Arbitrary selected-icon markup requires a structured slot contract."
+    }
+  },
+  "methods": {}
+}

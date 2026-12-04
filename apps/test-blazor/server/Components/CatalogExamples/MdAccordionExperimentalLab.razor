@@ -1,0 +1,116 @@
+<PageTitle>Experimental accordion</PageTitle>
+
+<main class="lab">
+    <header class="lab-header">
+        <h1>Accordion</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+    @{
+#pragma warning disable AWC1143, AWC1144
+    }
+    <MdAccordion @ref="_accordion" @bind-Value="_expanded" Exclusive="_exclusive" HeadingLevel="2" ItemOrder="_order" OnToggle="HandleToggle">
+        @foreach (var section in _sections)
+        {
+            <MdAccordionItem @key="section.Key" Key="@section.Key" HeadlineText="@section.Headline"
+                             ContentText="@section.Text" Disabled="@section.Disabled" />
+        }
+    </MdAccordion>
+    @{
+#pragma warning restore AWC1143, AWC1144
+    }
+    <div class="toolbar">
+        <button type="button" @onclick="Reverse">Reverse items</button>
+        <button type="button" @onclick="ToggleDetails">@(_sections.Contains(Details) ? "Remove details" : "Add details")</button>
+        <button type="button" @onclick="ToggleExclusive">@(_exclusive ? "Allow multiple" : "Limit to one")</button>
+        <button type="button" @onclick="ExpandOverview">Expand overview</button>
+    </div>
+    <dl>
+        <dt>Expanded keys</dt>
+        <dd><output data-testid="expanded">@string.Join(",", _expanded)</output></dd>
+        <dt>Last toggle</dt>
+        <dd><output data-testid="toggle">@_lastToggle</output></dd>
+        <dt>Toggle count</dt>
+        <dd><output data-testid="toggle-count">@_count</output></dd>
+        @if (Large)
+        {
+            <dt>Expanded keys at last toggle</dt>
+            <dd><output data-testid="toggle-value">@string.Join(",", _lastToggleValue)</output></dd>
+        }
+    </dl>
+</main>
+
+@code {
+    private static readonly Section Details = new("details", "Details", "Keep <strong>this</strong> as text.");
+    private readonly List<Section> _sections = [
+        new("overview", "Overview", "Overview panel text."),
+        new("unavailable", "Unavailable", "Unavailable panel text.", true),
+        Details,
+        new("notes", "Notes", "Notes panel text."),
+    ];
+#pragma warning disable AWC1143
+    private MdAccordion? _accordion;
+#pragma warning restore AWC1143
+
+    [SupplyParameterFromQuery(Name = "large")] public bool Large { get; set; }
+    private string[] _expanded = [];
+    private IReadOnlyList<string> _lastToggleValue = [];
+    private List<string>? _order;
+    private bool _exclusive = true;
+    private string? _lastToggle;
+    private int _count;
+
+    protected override void OnInitialized()
+    {
+        if (Large)
+        {
+            _exclusive = false;
+            var sections = Enumerable.Range(0, 64)
+                .Select(index => new Section($"{index:00}-{new string('x', 605)}", $"Section {index}", "Panel text."))
+                .ToArray();
+            _sections.InsertRange(0, sections);
+            _expanded = sections.Select(section => section.Key).ToArray();
+        }
+    }
+
+    private void Reverse()
+    {
+        _order ??= _sections.Select(section => section.Key).ToList();
+        _order.Reverse();
+    }
+    private void ToggleExclusive() => _exclusive = !_exclusive;
+    private Task ExpandOverview()
+    {
+#pragma warning disable AWC1143
+        if (Large && _accordion is not null)
+        {
+            return _accordion.ResetAsync(["overview"]);
+        }
+#pragma warning restore AWC1143
+
+        _expanded = ["overview"];
+        return Task.CompletedTask;
+    }
+
+    private void ToggleDetails()
+    {
+        if (!_sections.Remove(Details))
+        {
+            _sections.Add(Details);
+            _order?.Add(Details.Key);
+        }
+        else
+        {
+            _order?.Remove(Details.Key);
+            _expanded = _expanded.Where(key => key != Details.Key).ToArray();
+        }
+    }
+
+    private void HandleToggle(MdAccordionToggleEventArgs args)
+    {
+        _count++;
+        _lastToggleValue = args.ExpandedKeys;
+        _lastToggle = $"{args.Key}:{(args.Expanded ? "open" : "closed")}";
+    }
+
+    private sealed record Section(string Key, string Headline, string Text, bool Disabled = false);
+}

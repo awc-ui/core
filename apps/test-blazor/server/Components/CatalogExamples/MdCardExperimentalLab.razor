@@ -1,0 +1,43 @@
+<PageTitle>Card lab</PageTitle>
+
+<main class="lab autocomplete-lab">
+    <header class="lab-header">
+        <h1>Card</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+    <section class="control-card" aria-labelledby="sample-heading" data-sample-content="@_content">
+        <h2 class="card-heading" id="sample-heading">Book collection</h2>
+        <div class="autocomplete-preview">
+            @{
+#pragma warning disable AWC1140
+            }
+            <MdCard Variant="@(_veto ? MdCardVariant.Filled : MdCardVariant.Outlined)" Content="@_content" Interactive
+                    aria-label="@(_content is null ? "Book collection" : null)"
+                    CancelClick="@_veto" SoftDisabled="@_disabled" OnMdClick="RecordActivation" />
+            @{
+#pragma warning restore AWC1140
+            }
+        </div>
+        <div class="toolbar">
+            <button type="button" @onclick="ShowLiteral">Change card text</button>
+            <button type="button" @onclick="() => _content = null">Clear card text</button>
+            <button type="button" aria-pressed="@Flag(_veto)" @onclick="() => _veto = !_veto">Cancel activation</button>
+            <button type="button" aria-pressed="@Flag(_disabled)" @onclick="() => _disabled = !_disabled">Soft disable card</button>
+        </div>
+        <dl class="autocomplete-readouts">
+            <dt>Activations</dt>
+            <dd><output data-testid="card-activations">@_activations</output></dd>
+        </dl>
+    </section>
+</main>
+
+@code {
+    private string? _content = "Open collection";
+    private bool _veto;
+    private bool _disabled;
+    private int _activations;
+
+    private void RecordActivation() => _activations++;
+    private void ShowLiteral() => _content = "<em>Staff picks</em>";
+    private static string Flag(bool value) => value ? "true" : "false";
+}

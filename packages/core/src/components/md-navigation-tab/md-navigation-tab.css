@@ -126,6 +126,27 @@
     color var(--_motion-duration) var(--_motion-easing);
 }
 
+:host([data-md-link]) {
+  padding-block: 0;
+}
+
+.md-navigation-tab__link {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  inline-size: 100%;
+  box-sizing: border-box;
+  padding-block: var(--_pad-top) var(--_pad-bottom);
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+.md-navigation-tab__link:focus-visible {
+  outline: 2px solid var(--md-sys-color-secondary, #625b71);
+  outline-offset: -2px;
+}
+
 :host(.md-navigation-tab--active) {
   color: var(--_active-icon-color);
 }

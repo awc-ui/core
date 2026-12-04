@@ -1,3 +1,6 @@
+import { getChartPrerenderSize } from '../../utils/charts/engine/prerender';
+import { withAlpha } from '../../utils/charts/engine/color';
+import { ChartConnection, sameChartInput } from '../../utils/charts/connection';
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
 import {
   Component,
@@ -25,7 +28,6 @@ import {
   type MdChartColorRole,
   type MdChartCurve,
   type MdChartDataPoint,
-  watchMdChartTheme,
 } from '../../utils/charts';
 
 import { observeSparklinePoints, resolveSparklineLabels, type SparklinePoints } from '../../utils/charts/data-elements';
@@ -123,19 +125,20 @@ export class MdSparkline {
 
   private engine: LineChartEngine | BarChartEngine | null = null;
   private engineKind: 'line' | 'bar' | null = null;
+  private pendingUpdate = false;
   private ro: ResizeObserver | null = null;
   private chartHost?: HTMLDivElement;
-  /** Tears down the theme watch (media query + ancestor attribute observer). */
-  private disposeThemeWatch?: () => void;
+  private readonly chartConnection = new ChartConnection(
+    () => this.el,
+    restoring => this.initChart(restoring),
+    () => this.disposeChart(),
+    () => this.applyEngine(),
+  );
 
   componentDidLoad() {
     try {
-      this.initChart();
-      // Repaint whenever the resolved tokens change — an OS dark-mode flip, a
-      // data-theme toggle, or a seed/accent palette written as --md-sys-color-*
-      // overrides at runtime. A canvas is pixels: nothing retints it for us.
-      this.disposeThemeWatch = watchMdChartTheme(this.el, () => this.applyEngine());
-} finally {
+      this.chartConnection.loaded();
+    } finally {
       completeInitialInteractionMotion(this);
     }
   }
@@ -143,18 +146,20 @@ export class MdSparkline {
     disconnectInteractionMotion(this);
     this.disposePointWatch?.();
     this.disposePointWatch = undefined;
+    this.chartConnection.disconnected();
+  }
+
+  private disposeChart() {
     this.ro?.disconnect();
     this.ro = null;
     this.engine?.dispose();
     this.engine = null;
-    this.disposeThemeWatch?.();
-    this.disposeThemeWatch = undefined;
   }
 
   @Watch('data') @Watch('labels') @Watch('variant') @Watch('color')
   @Watch('curve') @Watch('showTooltip') @Watch('showMarks')
   @Watch('referenceAreas') @Watch('cornerRadius') @Watch('min') @Watch('max')
-  @Watch('lineWidth') @Watch('markSize') @Watch('barWidth')
+  @Watch('lineWidth') @Watch('markSize') @Watch('barWidth') @Watch('noAnimation')
   onAnyPropChange() { this.applyEngine(); }
 
   /**
@@ -183,25 +188,27 @@ export class MdSparkline {
 
   private bindChartHost = (el?: HTMLDivElement) => { this.chartHost = el; };
 
-  private initChart() {
+  private initChart(restoring: boolean) {
     if (!this.chartHost) return;
-    this.applyEngine();
+    this.applyEngine(restoring);
     if (this.engine && !this.ro && typeof ResizeObserver !== 'undefined') {
       this.ro = new ResizeObserver(() => this.engine?.resize());
       this.ro.observe(this.chartHost);
     }
-    this.mounted = true;
-    this.mdReady.emit();
+    if (!this.mounted) {
+      this.mounted = true;
+      this.mdReady.emit();
+    }
   }
 
   /** Create/replace the engine so it matches the current variant. */
-  private ensureEngine(): boolean {
+  private ensureEngine(restoring: boolean): boolean {
     if (!this.chartHost) return false;
     const kind: 'line' | 'bar' = this.variant === 'bar' ? 'bar' : 'line';
     if (this.engine && this.engineKind === kind) return true;
     try {
       this.engine?.dispose();
-      this.engine = kind === 'bar' ? new BarChartEngine(this.chartHost) : new LineChartEngine(this.chartHost);
+      this.engine = kind === 'bar' ? new BarChartEngine(this.chartHost, restoring, getChartPrerenderSize(this.el, { width: 120, height: 32 })) : new LineChartEngine(this.chartHost, restoring, getChartPrerenderSize(this.el, { width: 120, height: 32 }));
       this.engineKind = kind;
     } catch {
       this.engine = null;
@@ -313,8 +320,10 @@ export class MdSparkline {
     };
   }
 
-  private applyEngine() {
-    if (!this.ensureEngine() || !this.engine) return;
+  private applyEngine(restoring = false) {
+    if (!this.el.isConnected) { this.pendingUpdate = true; return; }
+    if (!this.ensureEngine(restoring) || !this.engine) return;
+    this.pendingUpdate = false;
     const t = readMdChartTheme(this.el);
     const color = resolveSeriesColor(this.el, this.color, pickPaletteColor(t.palette, 0));
     const theme = this.buildEngineTheme(t);
@@ -371,11 +380,19 @@ export class MdSparkline {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    const engine = this.engine;
+    const children = this.childPoints;
     this.disposePointWatch?.();
+    // Read children before restoring; defer their initial refeed until the engine is attached.
+    let connecting = true;
     this.disposePointWatch = observeSparklinePoints(this.el, points => {
       this.childPoints = points;
-      this.onAnyPropChange();
+      if (!connecting) this.onAnyPropChange();
     });
+    connecting = false;
+    this.chartConnection.connected();
+    // A replacement engine already consumed these children during initialization.
+    if (this.engine && this.engine === engine && (this.pendingUpdate || !sameChartInput(children, this.childPoints))) this.onAnyPropChange();
   }
 
   componentShouldUpdate() {
@@ -385,6 +402,7 @@ export class MdSparkline {
 }
 
 function toRgba(color: string, alpha: number): string {
+  if (/var\(/i.test(color)) return withAlpha(color, alpha);
   if (color.startsWith('#')) {
     let hex = color.slice(1);
     if (hex.length === 3) hex = hex.split('').map(c => c + c).join('');

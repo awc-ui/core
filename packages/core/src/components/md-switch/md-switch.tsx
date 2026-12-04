@@ -1,5 +1,6 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
 import { createId } from '../../utils/id';
+import { notifyFormLifecycle } from '../../utils/form-lifecycle';
 import { AttachInternals, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, h } from '@stencil/core';
 import {
   InlineValidationPresenter,
@@ -164,13 +165,18 @@ export class MdSwitch {
   // ─── Internal State ────────────────────────────────────────
 
   @State() private pressed = false;
+  @State() private formDisabled = false;
   /** Script-initiated focus doesn't trigger :focus-visible — force the ring. */
   @State() private programmaticFocus = false;
 
   private initialSelected = false;
 
   private get isDisabled() {
-    return this.disabled || this.softDisabled;
+    return this.isHardDisabled || this.softDisabled;
+  }
+
+  private get isHardDisabled() {
+    return this.disabled || this.formDisabled;
   }
 
   // ─── Lifecycle ─────────────────────────────────────────────
@@ -191,14 +197,28 @@ export class MdSwitch {
     this.syncFormValue();
   }
 
-  /** Restore the initial state when the owning form is reset. */
   formDisabledCallback(disabled: boolean) {
-    if (disabled) queueMicrotask(() => this.validationPresenter.reset());
+    this.formDisabled = disabled;
+    if (disabled) {
+      this.pressed = false;
+      queueMicrotask(() => this.validationPresenter.reset());
+    }
   }
 
+  /** Restore the initial state when the owning form is reset. */
   formResetCallback() {
     this.validationPresenter.reset();
     this.selected = this.initialSelected;
+    notifyFormLifecycle(this.el, 'formReset', this.selected);
+  }
+
+  formStateRestoreCallback(state: string | File | FormData | null, mode?: 'restore' | 'autocomplete') {
+    if (state !== 'awc-switch:0' && state !== 'awc-switch:1') return;
+    const selected = state === 'awc-switch:1';
+    const changed = selected !== this.selected;
+    this.selected = selected;
+    if (mode !== 'autocomplete') notifyFormLifecycle(this.el, 'stateRestore', selected);
+    else if (changed) this.mdChange.emit({ selected });
   }
 
   // ─── Public methods ────────────────────────────────────────
@@ -206,14 +226,17 @@ export class MdSwitch {
   /** Programmatically focus the switch (shows the focus ring). */
   @Method()
   async setFocus() {
-    this.programmaticFocus = true;
-    this.el.focus();
+    if (!this.isHardDisabled) {
+      this.programmaticFocus = true;
+      this.el.focus();
+    }
   }
 
   // ─── Private ───────────────────────────────────────────────
 
   private syncFormValue() {
-    setFormValue(this.internals, this.selected ? this.value : null);
+    const state = this.selected ? 'awc-switch:1' : 'awc-switch:0';
+    setFormValue(this.internals, this.selected ? this.value : null, state);
     this.syncValidity();
   }
 
@@ -354,11 +377,11 @@ export class MdSwitch {
         aria-checked={String(this.selected)}
         aria-disabled={this.isDisabled ? 'true' : null}
         aria-required={this.required ? 'true' : null}
-        tabindex={this.disabled ? '-1' : '0'}
+        tabindex={this.isHardDisabled ? '-1' : '0'}
         class={{
           'md-switch': true,
           'md-switch--selected': this.selected,
-          'md-switch--disabled': this.disabled || this.softDisabled,
+          'md-switch--disabled': this.isDisabled,
           'md-switch--pressed': this.pressed,
           'md-switch--with-icon': showIcon,
           'md-switch--focus-ring': this.programmaticFocus,

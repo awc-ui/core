@@ -1,0 +1,40 @@
+{
+  "mode": "shell",
+  "base": "MdInputBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "immutable": ["length", "validationType", "transform"],
+  "properties": {
+    "length": { "class": "consumer", "type": "int", "reason": "Core counts a whole number of UTF-16 code units." },
+    "value": { "class": "bound" },
+    "groupSize": { "deferred": "Grouped cell layout is outside this preview." },
+    "inputMode": { "deferred": "Core selects the keyboard mode from ValidationType." },
+    "name": { "class": "semantic", "owner": "forms", "parameter": false },
+    "error": { "class": "semantic", "owner": "forms", "parameter": false },
+    "errorText": { "class": "semantic", "owner": "forms", "parameter": false },
+    "supportingText": { "deferred": "Supporting text customization is outside this preview." },
+    "cellLabelTemplate": { "deferred": "Custom cell labels are outside this preview." },
+    "valueMissingLabel": { "class": "consumer" },
+    "incompleteLabel": { "class": "semantic", "owner": "forms", "parameter": false },
+    "density": { "deferred": "Density customization is outside this preview." },
+    "reserveSupportingSpace": { "deferred": "Supporting text customization is outside this preview." }
+  },
+  "events": {
+    "mdInput": { "class": "value", "cancel": "none", "parameter": false },
+    "mdChange": { "class": "notification", "frequency": "every", "cancel": "none" },
+    "mdComplete": { "class": "notification", "frequency": "every", "cancel": "none", "detail": "{ value: string }", "reason": "Expand Core’s named detail interface into its single string member." },
+    "mdInvalidInput": { "deferred": "Core's attempted input stays in the browser." },
+    "mdValidityChange": { "deferred": "The binding maintains required and incomplete validation in EditContext." }
+  },
+  "slots": {
+    "separator": { "deferred": "Use Core for grouped layouts with a custom separator." }
+  },
+  "methods": {
+    "setFocus": { "name": "FocusAsync" },
+    "clear": { "deferred": "Use ResetAsync with an empty string for a binding-aware clear." },
+    "getValidity": { "deferred": "Use the EditContext validation state." },
+    "setCustomValidity": { "deferred": "Use the EditContext validation state." },
+    "checkValidity": { "deferred": "Use the EditContext validation state." },
+    "reportValidity": { "deferred": "Use the EditContext validation state." }
+  }
+}

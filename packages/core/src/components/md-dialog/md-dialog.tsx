@@ -2,7 +2,16 @@ import { beginInitialInteractionMotion, completeInitialInteractionMotion, initia
 import { createId } from '../../utils/id';
 import { Component, Host, h, Prop, Event, EventEmitter, Method, Watch, State, Element, Listen } from '@stencil/core';
 import { OverlayLifecycle } from '../../utils/overlay-lifecycle';
+import { acquireOverlayModal, overlayActiveElement, requestOverlayClose } from '../../utils/overlay-modal';
 import { resolveDialogLabel } from './dialog-utils';
+
+// Exclude hidden inputs and controls managed by a roving tabindex.
+const FOCUSABLE_SELECTOR =
+    'a[href], button:not([disabled]), ' +
+    'input:not([disabled]):not([type="hidden"]), ' +
+    'select:not([disabled]), textarea:not([disabled]), ' +
+    'audio[controls], video[controls], summary, ' +
+    '[tabindex]:not([tabindex="-1"])';
 
 @Component({
   tag: 'md-dialog',
@@ -69,8 +78,8 @@ export class MdDialog {
   /** Emits when the dialog closes */
   @Event() mdClose: EventEmitter<void>;
 
-  /** Emits when dismissed via scrim or Escape */
-  @Event() mdCancel: EventEmitter<void>;
+  /** Cancelable request to dismiss via Escape, the scrim, or a built-in Cancel or Close button. */
+  @Event({ cancelable: true }) mdCancel: EventEmitter<void>;
 
   @State() private animating: boolean = false;
   @State() private hasSlottedIcon = false;
@@ -80,8 +89,8 @@ export class MdDialog {
   private headlineId = createId('md-dialog-headline');
   private contentId = createId('md-dialog-content');
   private containerEl!: HTMLElement;
-  private previousFocus: HTMLElement | null = null;
   private openFocusFrame?: number;
+  private releaseModal?: () => void;
 
   @Watch('open')
   openChanged(newVal: boolean) {
@@ -92,31 +101,39 @@ export class MdDialog {
     setTimeout(() => { this.animating = false; }, 300);
 
     if (newVal) {
-      this.previousFocus = document.activeElement as HTMLElement;
-      document.body.style.overflow = 'hidden';
+      this.enterModal();
       this.mdOpen.emit();
-      this.openFocusFrame = requestAnimationFrame(() => {
-        this.openFocusFrame = undefined;
-        if (!this.open || !this.el.isConnected) return;
-        this.focusFirst();
-      });
     } else {
-      document.body.style.overflow = '';
+      if (this.containerEl) this.containerEl.inert = true;
+      this.leaveModal();
       this.mdClose.emit();
-      // `preventScroll` because a bare focus() scrolls its target into view: an
-      // overlay opened programmatically (or whose opener has since scrolled out
-      // of sight) would yank the page on close.
-      this.previousFocus?.focus?.({ preventScroll: true });
-      this.previousFocus = null;
     }
+  }
+
+  private enterModal() {
+    if (!this.containerEl || this.releaseModal) return;
+    this.containerEl.inert = false;
+    this.releaseModal = acquireOverlayModal(this.el, this.containerEl, {
+      focus: () => this.focusFirst(),
+      trapOutsideFocus: true,
+      onOutsideEscape: this.handleEscape,
+    });
+    this.openFocusFrame = requestAnimationFrame(() => {
+      this.openFocusFrame = undefined;
+      if (this.open && !this.el.hasAttribute('data-awc-overlay-covered') && this.el.isConnected) this.focusFirst();
+    });
+  }
+
+  private leaveModal() {
+    const release = this.releaseModal;
+    this.releaseModal = undefined;
+    release?.();
   }
 
   connectedCallback() {
     reconnectInteractionMotion(this);
     this.overlayLifecycle.connected();
-    if (this.open) {
-      document.body.style.overflow = 'hidden';
-    }
+    if (this.open) this.enterModal();
   }
 
   componentWillLoad() {
@@ -151,6 +168,7 @@ export class MdDialog {
   componentDidLoad() {
     try {
       this.overlayLifecycle.loaded();
+      if (this.open) this.enterModal();
       // Once the slot wrappers exist (because the seed above made them
       // render), register `slotchange` listeners so dynamic add/remove
       // of slotted children at runtime keeps the host state in sync.
@@ -161,7 +179,7 @@ export class MdDialog {
       this.bindSlotListener('actions', (v) => {
         this.hasSlottedActions = v;
       });
-} finally {
+    } finally {
       completeInitialInteractionMotion(this);
     }
   }
@@ -183,7 +201,7 @@ export class MdDialog {
     disconnectInteractionMotion(this);
     this.cancelOpenFocus();
     this.overlayLifecycle.disconnect();
-    document.body.style.overflow = '';
+    this.leaveModal();
   }
 
   /** Open the dialog */
@@ -207,13 +225,10 @@ export class MdDialog {
 
   @Listen('keydown')
   handleKeyDown(e: KeyboardEvent) {
-    if (!this.open) return;
+    if (!this.open || this.el.hasAttribute('data-awc-overlay-covered') || e.defaultPrevented) return;
 
     if (e.key === 'Escape') {
-      e.preventDefault();
-      e.stopPropagation();
-      this.mdCancel.emit();
-      this.open = false;
+      this.handleEscape(e);
       return;
     }
 
@@ -222,20 +237,25 @@ export class MdDialog {
     }
   }
 
+  private handleEscape = (event: KeyboardEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
+    this.requestClose('escape');
+  };
+
+  private requestClose(reason: 'escape' | 'scrim' | 'cancel' | 'close-button' | 'confirm') {
+    if (!this.open || this.el.hasAttribute('data-awc-overlay-covered')) return;
+    if (reason !== 'confirm' && this.mdCancel.emit().defaultPrevented) return;
+    if (requestOverlayClose(this.el, reason)) this.open = false;
+  }
+
   private handleScrimClick = () => {
-    if (!this.scrimDismissible) return;
-    this.mdCancel.emit();
-    this.open = false;
+    if (this.scrimDismissible) this.requestClose('scrim');
   };
 
-  private handleCloseClick = () => {
-    this.mdCancel.emit();
-    this.open = false;
-  };
-
-  private handleDefaultOkClick = () => {
-    this.open = false;
-  };
+  private handleCancelClick = () => this.requestClose('cancel');
+  private handleCloseClick = () => this.requestClose('close-button');
+  private handleDefaultOkClick = () => this.requestClose('confirm');
 
   private resolvedLabel(
     explicit: string,
@@ -271,10 +291,10 @@ export class MdDialog {
     // moment a slotted custom element (md-text-field, md-radio, …) owns
     // focus: focus retargets to the host at every shadow boundary, so
     // `document.activeElement` reports the host while `focusable[]`
-    // contains the inner <input>. `getDeepActiveElement()` walks down
+    // contains the inner <input>. `overlayActiveElement()` walks down
     // every open `shadowRoot.activeElement` link until it bottoms out
     // on the actual focused leaf, which is what `focusable[]` stores.
-    const deep = getDeepActiveElement();
+    const deep = overlayActiveElement(this.el.ownerDocument);
 
     if (e.shiftKey) {
       if (deep === first) {
@@ -289,16 +309,6 @@ export class MdDialog {
     }
   }
 
-  // Tabbable selector intentionally excludes hidden inputs / radios
-  // managed by a roving tabindex (-1) — those should never count as
-  // a stop in the dialog's tab order.
-  private static FOCUSABLE_SELECTOR =
-    'a[href], button:not([disabled]), ' +
-    'input:not([disabled]):not([type="hidden"]), ' +
-    'select:not([disabled]), textarea:not([disabled]), ' +
-    'audio[controls], video[controls], summary, ' +
-    '[tabindex]:not([tabindex="-1"])';
-
   private renderActions() {
     if (this.hasSlottedActions) {
       return (
@@ -312,7 +322,7 @@ export class MdDialog {
       <div class="md-dialog__actions" part="actions">
         <md-button
           variant="text"
-          onMdClick={this.handleCloseClick}
+          onMdClick={this.handleCancelClick}
           part="cancel-button"
         >
           {this.resolvedLabel(this.cancelLabel, 'cancel')}
@@ -332,7 +342,7 @@ export class MdDialog {
     if (!this.containerEl) return [];
 
     const collected: HTMLElement[] = [];
-    collectTabbablesDeep(this.containerEl, MdDialog.FOCUSABLE_SELECTOR, collected);
+    collectTabbablesDeep(this.containerEl, FOCUSABLE_SELECTOR, collected);
     return collected.filter(isVisible);
   }
 
@@ -369,6 +379,7 @@ export class MdDialog {
         <div
           class="md-dialog__container"
           part="container"
+          inert={!this.open || this.el.hasAttribute('data-awc-overlay-covered')}
           role={this.fullscreen ? 'dialog' : 'alertdialog'}
           aria-modal="true"
           aria-labelledby={hasHeadline ? this.headlineId : undefined}
@@ -498,24 +509,6 @@ function collectTabbablesDeep(
     Array.from((shadow ?? element).children).forEach(visit);
   };
   Array.from(root.children).forEach(visit);
-}
-
-/** Find the actually-focused element, regardless of how many open
- *  shadow boundaries it sits behind. `document.activeElement` reports
- *  the host of the topmost open shadow root, so for an `<input>`
- *  inside `<md-text-field>` it returns `<md-text-field>` rather than
- *  the input. We chase `shadowRoot.activeElement` until it bottoms
- *  out — the leaf is what `collectTabbablesDeep()` stored in the
- *  focusable list, so a `===` comparison against it works. */
-function getDeepActiveElement(): Element | null {
-  let active: Element | null = document.activeElement;
-  while (active) {
-    const sr = (active as Element & { shadowRoot?: ShadowRoot | null })
-      .shadowRoot;
-    if (!sr || !sr.activeElement) break;
-    active = sr.activeElement;
-  }
-  return active;
 }
 
 /** Tab-order visibility check that survives shadow boundaries.

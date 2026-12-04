@@ -1,3 +1,5 @@
+import { Build } from '@stencil/core';
+import { isChartColor, safeChartColor } from './color-value';
 /*
  * MD3 → chart theme bridge
  * ===========================================================
@@ -126,8 +128,9 @@ export function resolveMdColor(
   computed?: CSSStyleDeclaration,
 ): string {
   const cs = computed ?? getComputedStyle(host);
-  const val = cs.getPropertyValue(TOKEN_PROP[role]).trim();
-  return val || FALLBACKS[role];
+  const raw = cs.getPropertyValue(TOKEN_PROP[role]).trim();
+  const val = raw ? safeChartColor(raw, FALLBACKS[role]) : '';
+  return Build.isServer ? `var(${TOKEN_PROP[role]}, ${val || FALLBACKS[role]})` : val || FALLBACKS[role];
 }
 
 /**
@@ -185,8 +188,8 @@ export function resolveSeriesColor(
   fallback: string,
   computed?: CSSStyleDeclaration,
 ): string {
-  if (!color) return fallback;
-  if (color in TOKEN_PROP) {
+  if (!color) return safeChartColor(fallback);
+  if (Object.prototype.hasOwnProperty.call(TOKEN_PROP, color)) {
     return resolveMdColor(host, color as MdChartColorRole, computed);
   }
   // Anything else is treated as a raw CSS colour — but it has to actually BE
@@ -195,12 +198,13 @@ export function resolveSeriesColor(
   // name or a typo renders as a black (or arbitrarily-coloured) series with
   // nothing in the console. Validate here so it degrades to the palette
   // fallback instead, and say why.
-  if (!isCssColor(color)) {
-    console.warn(
+  if (!isChartColor(color)) {
+    // SSR diagnostics must never disclose submitted field values.
+    if (!Build.isServer) console.warn(
       `[md-chart] "${color}" is not a colour role or a valid CSS colour — falling back. ` +
         `Roles: ${Object.keys(TOKEN_PROP).join(', ')}.`,
     );
-    return fallback;
+    return safeChartColor(fallback);
   }
   /*
    * `var()` and `color-mix()` pass the guard above — `CSS.supports('color',
@@ -214,14 +218,6 @@ export function resolveSeriesColor(
    * called on the axis-band path. Hex / rgb / named colours return unchanged.
    */
   return resolveComputedColor(host, color);
-}
-
-/** `CSS.supports` is the cheapest parser available and is safe in every
- *  browser we target; SSR/jsdom lacks it, where the value is passed through
- *  unchanged because nothing paints there anyway. */
-function isCssColor(value: string): boolean {
-  if (typeof CSS === 'undefined' || typeof CSS.supports !== 'function') return true;
-  return CSS.supports('color', value);
 }
 
 /**
@@ -239,6 +235,8 @@ function isCssColor(value: string): boolean {
  * disturb slot assignment.
  */
 function resolveComputedColor(host: HTMLElement, value: string): string {
+  if (!isChartColor(value)) return 'transparent';
+  if (Build.isServer) return value;
   if (!/var\(|color-mix\(/i.test(value)) return value;
   const doc = host.ownerDocument;
   const parent: Node | null = host.shadowRoot ?? host;
@@ -249,7 +247,7 @@ function resolveComputedColor(host: HTMLElement, value: string): string {
   parent.appendChild(probe);
   const out = getComputedStyle(probe).color;
   probe.remove();
-  return out || value;
+  return safeChartColor(out || value);
 }
 
 /**
@@ -293,7 +291,13 @@ export function fontFamilyOf(font: string): string {
 }
 
 function readVar(cs: CSSStyleDeclaration, name: string, fallback: string): string {
-  const v = cs.getPropertyValue(name).trim();
+  const raw = cs.getPropertyValue(name).trim();
+  const color = name.includes('color') || name === '--md-chart-axis-color';
+  const v = color && raw ? safeChartColor(raw, fallback) : raw;
+  // SVG inherits tokens at first display, even when SSR cannot compute CSS.
+  if (Build.isServer && color) {
+    return `var(${name}${v || fallback ? `, ${v || fallback}` : ''})`;
+  }
   return v || fallback;
 }
 
@@ -362,6 +366,7 @@ export function readMdChartTheme(host: HTMLElement): MdChartTheme {
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(forced-colors: active)').matches;
 
+  const sizes = resolveTextSizes(host, cs);
   return {
     background: 'transparent',
     textColor: readVar(cs, '--md-sys-color-on-surface', '#1C1B1F'),
@@ -372,6 +377,7 @@ export function readMdChartTheme(host: HTMLElement): MdChartTheme {
     // so they read as faint guides beneath a slightly more present axis line —
     // no heavy chart frame. A consumer override is used verbatim (not dimmed).
     gridColor: (() => {
+      if (Build.isServer) return `var(--md-chart-grid-color, ${withAlpha(readVar(cs, '--md-sys-color-outline-variant', '#CAC4D0'), 0.5)})`;
       const override = readVar(cs, '--md-chart-grid-color', '');
       return override || withAlpha(readVar(cs, '--md-sys-color-outline-variant', '#CAC4D0'), 0.5);
     })(),
@@ -383,14 +389,44 @@ export function readMdChartTheme(host: HTMLElement): MdChartTheme {
     tooltipShadow: readVar(cs, '--md-sys-elevation-2', '0px 1px 2px rgba(0,0,0,0.3), 0px 2px 6px 2px rgba(0,0,0,0.15)'),
     tooltipRadius: readNumberVar(cs, '--md-sys-shape-corner-small', 8),
     palette,
-    fontFamily: fontFamilyOf(readVar(cs, '--md-sys-typescale-label-medium-font', '"Roboto", system-ui, sans-serif')),
-    labelSize: Math.max(9, readNumberVar(cs, '--md-sys-typescale-label-small-size', 11) + readNumberVar(cs, '--md-sys-density-scale', 0) * 0.5),
-    titleSize: Math.max(11, readNumberVar(cs, '--md-sys-typescale-title-small-size', 14) + readNumberVar(cs, '--md-sys-density-scale', 0) * 0.5),
+    // External typography is as unknown to SSR as external colors. Preserve
+    // the family token so the static DOM uses the page's actual font at paint.
+    fontFamily: Build.isServer
+      ? `var(--md-sys-typescale-label-medium-font-family, ${fontFamilyOf(readVar(cs, '--md-sys-typescale-label-medium-font', '"Roboto", system-ui, sans-serif'))})`
+      : fontFamilyOf(readVar(cs, '--md-sys-typescale-label-medium-font', '"Roboto", system-ui, sans-serif')),
+    ...sizes,
     motionDuration: reducedMotion ? 0 : motionDuration,
     motionEasing: pickEasing(easingRaw),
     reducedMotion,
     forcedColors,
   };
+}
+
+/** Static DOM resolves typography when the page's CSS arrives. Numeric scene
+ * sizes remain available to the existing layout and live Canvas engine. */
+function textSizeExpression(title: boolean): string {
+  return `max(${title ? 11 : 9}px, calc(var(--md-sys-typescale-${title ? 'title' : 'label'}-small-size, ${title ? 14 : 11}px) + var(--md-sys-density-scale, 0) * 0.5px))`;
+}
+export function chartTextSize(size: number, title = false, offset = 0): string {
+  if (!Build.isServer) return `${size}px`;
+  const expression = textSizeExpression(title);
+  return offset ? `calc(${expression} + ${offset}px)` : expression;
+}
+function resolveTextSizes(host: HTMLElement, cs: CSSStyleDeclaration): { labelSize: number; titleSize: number } {
+  const density = readNumberVar(cs, '--md-sys-density-scale', 0) * 0.5;
+  const sizes = { labelSize: Math.max(9, readNumberVar(cs, '--md-sys-typescale-label-small-size', 11) + density), titleSize: Math.max(11, readNumberVar(cs, '--md-sys-typescale-title-small-size', 14) + density) };
+  if (Build.isServer) return sizes;
+  const probe = host.ownerDocument.createElement('span');
+  probe.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;width:0;height:0;overflow:hidden';
+  (host.shadowRoot ?? host).appendChild(probe);
+  try {
+    for (const [key, title] of [['labelSize', false], ['titleSize', true]] as const) {
+      probe.style.fontSize = textSizeExpression(title);
+      const pixels = parseFloat(getComputedStyle(probe).fontSize);
+      if (Number.isFinite(pixels)) sizes[key] = pixels;
+    }
+  } finally { probe.remove(); }
+  return sizes;
 }
 
 /**

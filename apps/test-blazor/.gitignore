@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+server/wwwroot/awc/esm/
+server/wwwroot/awc/tokens.css
+server/wwwroot/awc/material-symbols-outlined.woff2
+server/wwwroot/awc/asset-manifest.json
+server/wwwroot/awc/bridge.mjs
+test-results/
+server/wwwroot/awc/tabs/

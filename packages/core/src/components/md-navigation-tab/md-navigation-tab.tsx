@@ -12,7 +12,7 @@ import {
   h,
 } from '@stencil/core';
 import { triggerRipple } from '../../utils/ripple';
-import { sanitizeHref, SAFE_WINDOW_FEATURES } from '../../utils/url';
+import { sanitizeHref } from '../../utils/url';
 
 export type MdNavigationTabLabelBehavior = 'always' | 'selected' | 'none';
 
@@ -34,6 +34,7 @@ export type MdNavigationTabLabelBehavior = 'always' | 'selected' | 'none';
  * @slot              - Default slot for a custom label
  *                       (replaces the `label` attribute).
  *
+ * @part anchor         - Native link when this destination has an href.
  * @part container      - The full tab hit-area / touch target.
  * @part indicator      - The 56×32 pill that highlights the active icon.
  * @part state-layer    - The hover/focus/pressed tint overlay.
@@ -102,11 +103,11 @@ export class MdNavigationTab {
 
   /**
    * When set, activating the tab also navigates to the URL — useful when
-   * each destination is a full route. For SPA routing, intercept the native
-   * `click` (call `preventDefault()`) or listen to the bar's `mdChange`;
-   * navigation only occurs when `href` is truthy and the click isn't prevented.
+   * each destination is a full route. The tab renders a native link.
+   * For SPA routing, intercept an ordinary native `click` and call
+   * `preventDefault()` before handing off to the router.
    */
-  @Prop() href: string = '';
+  @Prop({ reflect: true }) href: string = '';
 
   /** Link target (forwarded only when `href` is set). */
   @Prop() target: string = '';
@@ -130,8 +131,8 @@ export class MdNavigationTab {
   @Prop({ reflect: true }) density: 0 | -1 | -2 | -3 | -4 = 0;
 
   /**
-   * Fired when the tab is activated (click, Enter, or Space) and the tab is
-   * not disabled. The parent `md-navigation-bar` listens for this to drive
+   * Fired when the tab is activated by an ordinary click, Enter or Space
+   * while enabled. Modified link clicks keep native browser behavior. The parent `md-navigation-bar` listens for this to drive
    * selection; external code may also listen to detect per-tab activation
    * (including a re-click of the already-active tab, which does not emit
    * `mdChange` on the bar).
@@ -147,7 +148,20 @@ export class MdNavigationTab {
   onActiveChange(active: boolean) {
     // Mirror the active state into aria-selected so the parent isn't
     // the sole writer (works in detached usage / docs without a bar).
-    this.el.setAttribute('aria-selected', String(active));
+    if (!sanitizeHref(this.href)) {
+      this.el.setAttribute(this.el.getAttribute('role') === 'button' ? 'aria-pressed' : 'aria-selected', String(active));
+    }
+  }
+
+  @Watch('href')
+  onHrefChange(href: string) {
+    if (sanitizeHref(href)) {
+      this.el.removeAttribute('tabindex');
+      this.el.removeAttribute('aria-selected');
+      this.el.removeAttribute('aria-pressed');
+    } else if (!this.el.hasAttribute('tabindex')) {
+      this.el.setAttribute('tabindex', this.active ? '0' : '-1');
+    }
   }
 
   @Watch('disabled')
@@ -174,10 +188,12 @@ export class MdNavigationTab {
   connectedCallback() {
     reconnectInteractionMotion(this);
     // Defaults — the bar may override these on mount.
-    if (!this.el.hasAttribute('role')) this.el.setAttribute('role', 'tab');
-    this.el.setAttribute('aria-selected', String(this.active));
+    if (!sanitizeHref(this.href)) {
+      if (!this.el.hasAttribute('role')) this.el.setAttribute('role', 'tab');
+      this.el.setAttribute('aria-selected', String(this.active));
+    }
     if (this.interactionDisabled) this.el.setAttribute('aria-disabled', 'true');
-    if (!this.el.hasAttribute('tabindex')) {
+    if (!sanitizeHref(this.href) && !this.el.hasAttribute('tabindex')) {
       this.el.setAttribute('tabindex', this.active ? '0' : '-1');
     }
   }
@@ -188,7 +204,7 @@ export class MdNavigationTab {
   @Method()
   async focusEl(): Promise<void> {
     if (this.disabled) return;
-    this.el.focus();
+    (this.anchor ?? this.el).focus();
   }
 
   // ─── Internal helpers ────────────────────────────────────────────
@@ -213,46 +229,40 @@ export class MdNavigationTab {
     this.mdTabClick.emit({ index });
   }
 
-  private handleClick = (e: MouseEvent) => {
-    if (this.interactionDisabled) {
-      // Block activation and stop the click from reaching the bar.
-      e.preventDefault();
-      e.stopPropagation();
-      return;
-    }
-    if (e.defaultPrevented) return; // SPA routers call preventDefault()
-    this.emitActivation();
-    this.maybeFollowHref();
-  };
-
-  private handleKeyDown = (e: KeyboardEvent) => {
-    if (this.interactionDisabled) return;
-    if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
-      e.preventDefault();
-      triggerRipple(this.el);
-      // Synthesize a native click so keyboard and pointer activation share one
-      // path (bubbles to the bar + follows href).
-      this.el.click();
-    }
-  };
-
-  private maybeFollowHref() {
-    const href = sanitizeHref(this.href);
-    if (!href) return;
-    if (typeof window === 'undefined') return;
-    if (this.target === '_blank') {
-      window.open(href, '_blank', SAFE_WINDOW_FEATURES);
-    } else if (this.target) {
-      /* A named target opens a new browsing context just like `_blank` does,
-         so it needs the same opener severing. */
-      window.open(href, this.target, SAFE_WINDOW_FEATURES);
-    } else {
-      window.location.assign(href);
-    }
+  private get anchor() {
+    return this.el.shadowRoot?.querySelector<HTMLAnchorElement>('[part="anchor"]');
   }
 
+  private handleClick = (event: MouseEvent) => {
+    if (this.interactionDisabled) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    if (event.defaultPrevented) return;
+    if (sanitizeHref(this.href)) {
+      // The anchor owns navigation and all modified/auxiliary activations.
+      if ((event.button ?? 0) !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (this.anchor && !event.composedPath().includes(this.anchor)) {
+        this.anchor.click();
+        return;
+      }
+    }
+    this.emitActivation();
+  };
+
+  private handleKeyDown = (event: KeyboardEvent) => {
+    if (this.interactionDisabled || event.defaultPrevented) return;
+    if (event.key === 'Enter' && this.anchor && event.composedPath().includes(this.anchor)) return;
+    if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+      event.preventDefault();
+      triggerRipple(this.el);
+      (this.anchor ?? this.el).click();
+    }
+  };
+
   private handleFocus = () => {
-    this.focusVisible = this.el.matches(':focus-visible');
+    this.focusVisible = Boolean(this.anchor?.matches(':focus-visible') || this.el.matches(':focus-visible'));
   };
 
   private handleBlur = () => {
@@ -348,9 +358,25 @@ export class MdNavigationTab {
     // Accessible name resolution: the host carries the label so the
     // `tab` role gets a stable accessible name. Icon-only mode still
     // exposes the textual `label` via aria-label.
-    const accessibleLabel = this.label || undefined;
+    const href = sanitizeHref(this.href);
     const visibility = this.resolveLabelVisibility();
-    const ariaLabel = visibility === 'none' ? accessibleLabel : undefined;
+    const currentRole = this.el.getAttribute('role');
+    const role = href ? 'presentation' : currentRole === 'button' ? 'button' : 'tab';
+    const ariaLabel = visibility === 'none' ? this.label || undefined : undefined;
+    const content = (
+      <span class="md-navigation-tab__container" part="container">
+        <span
+          class={{
+            'md-navigation-tab__indicator': true,
+            'md-navigation-tab__indicator--active': this.active,
+          }}
+          part="indicator"
+          aria-hidden="true"
+        ></span>
+        {this.renderIcon()}
+        {this.renderLabel()}
+      </span>
+    );
 
     return (
       <Host
@@ -361,7 +387,11 @@ export class MdNavigationTab {
           'md-navigation-tab--soft-disabled': this.softDisabled && !this.disabled,
           'md-navigation-tab--label-hidden': visibility === 'none',
         }}
-        aria-label={ariaLabel}
+        role={role}
+        aria-selected={role === 'tab' ? String(this.active) : undefined}
+        aria-pressed={role === 'button' ? String(this.active) : undefined}
+        aria-label={href ? undefined : ariaLabel}
+        data-md-link={href ? '' : undefined}
         onClick={this.handleClick}
         onKeyDown={this.handleKeyDown}
         onFocus={this.handleFocus}
@@ -374,21 +404,20 @@ export class MdNavigationTab {
           aria-hidden="true"
           data-focus-visible={this.focusVisible ? 'true' : null}
         ></span>
-        <span
-          class="md-navigation-tab__container"
-          part="container"
-        >
-          <span
-            class={{
-              'md-navigation-tab__indicator': true,
-              'md-navigation-tab__indicator--active': this.active,
-            }}
-            part="indicator"
-            aria-hidden="true"
-          ></span>
-          {this.renderIcon()}
-          {this.renderLabel()}
-        </span>
+        {href ? (
+          <a
+            class="md-navigation-tab__link"
+            part="anchor"
+            href={this.interactionDisabled ? undefined : href}
+            target={this.target || undefined}
+            rel={this.target && this.target.toLowerCase() !== '_self' ? 'noopener noreferrer' : undefined}
+            role={this.interactionDisabled ? 'link' : undefined}
+            aria-disabled={this.interactionDisabled ? 'true' : undefined}
+            aria-current={this.active ? 'page' : undefined}
+            aria-label={ariaLabel}
+            tabindex={this.disabled ? -1 : this.softDisabled ? 0 : undefined}
+          >{content}</a>
+        ) : content}
       </Host>
     );
   }

@@ -66,6 +66,20 @@ describe('md-menu', () => {
     expect(show).not.toHaveBeenCalled();
   });
 
+  it('allows the managed owner to synchronously deny Escape dismissal', async () => {
+    const page = await createMenu('<md-menu data-awc-menu-managed quick open></md-menu>');
+    const request = jest.fn((event: Event) => event.preventDefault());
+    const menu = page.root!;
+    menu.addEventListener('awc-menu-dismiss-request', request);
+    const key = mockKeyEvent('Escape', menu);
+
+    (page.rootInstance as MdMenu).handleKeyDown(key);
+    await page.waitForChanges();
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(page.rootInstance.open).toBe(true);
+    expect(key.stopPropagation).toHaveBeenCalled();
+  });
+
   it('consumes Escape even when an open menu has no matching items', async () => {
     const page = await createMenu('<md-menu quick open></md-menu>');
     const event = mockKeyEvent('Escape', page.root!);

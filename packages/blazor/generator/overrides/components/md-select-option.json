@@ -1,0 +1,17 @@
+{
+  "$comment": "The parent entry follows Core metadata for Select prerender. The Interactive Server MultiSelect uses this same declaration through its separately typed runtime collector.",
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "parent": "md-select",
+  "discovery": "direct",
+  "properties": {
+    "selected": { "deferred": "Selection comes from the parent model so an option cannot replace an explicit bound value." }
+  },
+  "events": {
+    "mdSelectOptionChange": { "deferred": "Core uses this event to refresh the parent picker when a DOM carrier changes." }
+  },
+  "slots": {
+    "": { "deferred": "The registration-only Razor declaration carries plain option text through Label." }
+  },
+  "methods": {}
+}

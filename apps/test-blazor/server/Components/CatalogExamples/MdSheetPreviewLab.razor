@@ -1,0 +1,61 @@
+@using System.Text.Json
+
+<PageTitle>Sheet preview</PageTitle>
+
+<main>
+    <h1>Sheet preview</h1>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+
+    <button type="button" @onclick="() => _sideOpen = true">Open side sheet</button>
+    <button type="button" @onclick="() => _bottomOpen = true">Open bottom sheet</button>
+    <label><input type="checkbox" @bind="_modalSide" /> Modal side sheet</label>
+    <label><input type="checkbox" @bind="_detachedBottom" /> Detached bottom sheet</label>
+    <label><input type="checkbox" @bind="_blockBottom" /> Block bottom sheet dismissal</label>
+
+    @{
+#pragma warning disable AWC1161, AWC1162, AWC1163
+    }
+    <section data-testid="side-sheet">
+        <MdSideSheet @bind-Open="_sideOpen" Variant="@(_modalSide ? MdSideSheetVariant.Modal : MdSideSheetVariant.Standard)"
+                     Headline="Side sheet" Text="The side sheet can open a bottom sheet."
+                     BodyActionLabel="Open bottom above side" OnBodyAction="() => _bottomOpen = true"
+                     OnCloseRequested="SideRequested"
+                     OnClosed="SideClosed" />
+    </section>
+    <section data-testid="bottom-sheet">
+        <MdBottomSheet @bind-Open="_bottomOpen" Variant="@(_detachedBottom ? MdBottomSheetVariant.Detached : MdBottomSheetVariant.Standard)"
+                       Headline="Bottom sheet" Closeable="true" BlockUserClose="@_blockBottom"
+                       Text="Drag the handle down or use one of the close controls."
+                       BodyActionLabel="Open dialog above bottom" OnBodyAction="() => _dialogOpen = true"
+                       OnCloseRequested="BottomRequested"
+                       OnClosed="BottomClosed" />
+    </section>
+    <section data-testid="top-dialog">
+        <MdDialog @bind-Open="_dialogOpen" Headline="Top dialog" Text="Escape returns focus to the bottom sheet."
+                  OnCloseRequested="DialogRequested"
+                  OnClosed="DialogClosed" />
+    </section>
+    @{
+#pragma warning restore AWC1161, AWC1162, AWC1163
+    }
+
+    <p>Side sheet <output data-testid="side-state">@(_sideOpen ? "open" : "closed")</output></p>
+    <p>Bottom sheet <output data-testid="bottom-state">@(_bottomOpen ? "open" : "closed")</output></p>
+    <p>Top dialog <output data-testid="top-state">@(_dialogOpen ? "open" : "closed")</output></p>
+    <p>User close reasons <output data-testid="sheet-commands">@JsonSerializer.Serialize(_commands)</output></p>
+    <p>Completed exits <output data-testid="sheet-completed">@JsonSerializer.Serialize(_completed)</output></p>
+</main>
+
+@code {
+    private bool _sideOpen, _bottomOpen, _dialogOpen, _detachedBottom, _blockBottom;
+    private bool _modalSide = true;
+    private readonly List<string> _commands = [];
+    private readonly List<string> _completed = [];
+
+    private void SideRequested(MdSheetCloseReason reason) => _commands.Add($"side:{reason}");
+    private void BottomRequested(MdSheetCloseReason reason) => _commands.Add($"bottom:{reason}");
+    private void DialogRequested(MdDialogCloseReason reason) => _commands.Add($"dialog:{reason}");
+    private void SideClosed() => _completed.Add("side");
+    private void BottomClosed() => _completed.Add("bottom");
+    private void DialogClosed() => _completed.Add("dialog");
+}

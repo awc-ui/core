@@ -221,11 +221,11 @@ export class MdCard {
       if (Math.abs(dx) + Math.abs(dy) < MdCard.DRAG_THRESHOLD) return;
       this.dragStarted = true;
       this.dragging = true;
-      this.el.style.zIndex = '1000';
+      this.el.style.setProperty('z-index', '1000');
       this.mdDragStart.emit(this.buildDetail(e));
     }
 
-    this.el.style.transform = `translate(${dx}px, ${dy}px)`;
+    this.el.style.setProperty('transform', `translate(${dx}px, ${dy}px)`);
     this.mdDragMove.emit(this.buildDetail(e));
   };
 
@@ -248,8 +248,8 @@ export class MdCard {
   private resetDragVisuals() {
     this.dragging = false;
     this.dragStarted = false;
-    this.el.style.transform = '';
-    this.el.style.zIndex = '';
+    this.el.style.removeProperty('transform');
+    this.el.style.removeProperty('z-index');
   }
 
   private cleanupListeners() {

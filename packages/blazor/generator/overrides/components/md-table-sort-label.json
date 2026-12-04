@@ -1,0 +1,56 @@
+{
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "parent": "md-table",
+  "discovery": "direct",
+  "properties": {
+    "active": {
+      "class": "parent-owned"
+    },
+    "column": {
+      "class": "consumer"
+    },
+    "defaultOrder": {
+      "class": "consumer"
+    },
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core accepts the integer density rungs -4 through 0."
+    },
+    "disabled": {
+      "class": "consumer"
+    },
+    "icon": {
+      "class": "consumer"
+    },
+    "iconPosition": {
+      "class": "consumer"
+    },
+    "inactiveIcon": {
+      "class": "consumer"
+    },
+    "order": {
+      "class": "parent-owned"
+    },
+    "sortedAscendingLabel": {
+      "class": "consumer"
+    },
+    "sortedDescendingLabel": {
+      "class": "consumer"
+    }
+  },
+  "events": {
+    "mdSortRequest": {
+      "deferred": "The owning table channel delivers typed commands or a single paired pagination proposal."
+    }
+  },
+  "slots": {
+    "": {
+      "deferred": "Use typed text or the owning table control registration."
+    }
+  },
+  "methods": {}
+}

@@ -1,0 +1,17 @@
+@namespace Awc.Blazor.Components
+@using Awc.Blazor.Internal.Components
+@*
+    FR-3, AD-8: exactly these elements, in this order. Every URL goes through Assets, relative to
+    the app's base URI; no inline script or style, and no event-handler attribute.
+*@
+<meta name="awc-compat" content="@_model.CompatJson" />
+<meta name="awc-config" content="@_config" />
+<meta name="awc-strings" content="@_strings" />
+@foreach (var asset in _model.Stylesheets)
+{
+    <link rel="stylesheet" href="@Assets[asset.Key]" nonce="@NonceAttribute"
+          data-awc-head-asset="@asset.Kind"
+          data-awc-font-src="@(asset.Kind == MdHeadModel.IconFontKind ? Assets[_model.IconFontKey] : null)" />
+}
+<script type="module" src="@Assets[_model.EarlyModuleKey]" nonce="@NonceAttribute"></script>
+<script type="module" async src="@Assets[_model.AppearanceModuleKey]" nonce="@NonceAttribute"></script>

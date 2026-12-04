@@ -166,7 +166,11 @@ export class MdMeter {
     const lo = this.saneMin;
     const hi = this.saneMax;
     if (hi === lo) return 0;
-    return ((this.clampedValue - lo) / (hi - lo)) * 100;
+    const span = hi - lo;
+    const value = this.clampedValue;
+    // Halve before subtracting when two finite endpoints span an overflow.
+    if (!Number.isFinite(span)) return ((value / 2 - lo / 2) / (hi / 2 - lo / 2)) * 100;
+    return ((value - lo) / span) * 100;
   }
 
   /**
@@ -238,15 +242,15 @@ export class MdMeter {
     return Math.min(CIRCULAR_SIZE_MAX, Math.max(CIRCULAR_SIZE_MIN, s));
   }
 
-  /** Stroke width in the SVG's user units. Same dp number as the bar's height. */
+  /** SVG stroke width, capped so a small ring keeps a visible center. */
   private get ringThickness(): number {
     const t = Number(this.thickness);
-    return Number.isFinite(t) && t > 0 ? t : 4;
+    return Math.min(Number.isFinite(t) && t > 0 ? t : 4, this.resolvedSize / 3);
   }
 
   /** Centre-line radius: the stroke straddles it, so inset by half the width. */
   private get ringRadius(): number {
-    return Math.max(0.5, (this.resolvedSize - this.ringThickness) / 2);
+    return (this.resolvedSize - this.ringThickness) / 2;
   }
 
   /**

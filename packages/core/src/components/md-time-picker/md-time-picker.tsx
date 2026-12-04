@@ -10,6 +10,7 @@ import {
 import { finishShellMotion, OverlayLifecycle } from '../../utils/overlay-lifecycle';
 import { createId } from '../../utils/id';
 import { checkValidityOf, getValidityOf, InlineValidationPresenter, reportValidityOf } from '../../utils/form';
+import { notifyFormLifecycle } from '../../utils/form-lifecycle';
 import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, h } from '@stencil/core';
 
 export type MdTimePickerFormat = '12h' | '24h';
@@ -175,6 +176,9 @@ export class MdTimePicker {
 
   /** Selected time as a 24-hour `HH:MM` string (e.g. `"14:30"`). */
   @Prop({ mutable: true, reflect: true }) value: string = '';
+
+  /** Property-only authoritative handoff for a managed form binding. */
+  @Prop({ attribute: null }) awcManagedValue?: { readonly value: string };
 
   /** Form field name — the picker is form-associated and submits its `value` under this name in `FormData`, like a native `<input type="time">`. */
   @Prop({ reflect: true }) name: string = '';
@@ -479,6 +483,7 @@ export class MdTimePicker {
 
   componentWillLoad() {
     beginInitialInteractionMotion(this);
+    if (this.awcManagedValue) this.value = this.awcManagedValue.value;
     if (!this.parseValueInto(this.value)) {
       if (Build.isDev) {
         console.warn(
@@ -557,6 +562,12 @@ export class MdTimePicker {
   // ─────────────────────── FORM-ASSOCIATED CALLBACKS ───────────────────────
 
   formResetCallback() {
+    if (this.awcManagedValue) {
+      this.discardManagedDraft();
+      notifyFormLifecycle(this.el, 'formReset', this.committedValue);
+      return;
+    }
+
     this.inlineValidation.reset();
     // Native `<input type="time">` reset restores the initial attribute
     // value, not empty. The @Watch('value') pass handles re-parsing/
@@ -572,11 +583,43 @@ export class MdTimePicker {
     if (disabled && this.isOpen) this.cancel();
   }
 
-  formStateRestoreCallback(state: string | File | FormData | null) {
+  formStateRestoreCallback(state: string | File | FormData | null, mode?: 'restore' | 'autocomplete') {
+    if (this.awcManagedValue) {
+      if (typeof state !== 'string') return;
+      if (mode === 'autocomplete') {
+        if (this.isDisabled || this.parseHHMM(state) === null) return;
+        const previous = this.committedValue;
+        this.discardManagedDraft();
+        this.value = state;
+        if (this.committedValue !== previous) {
+          this.mdChange.emit(this.buildChangeDetail(this.committedHours, this.committedMinutes));
+        }
+      } else {
+        if (state !== '' && this.parseHHMM(state) === null) return;
+        this.discardManagedDraft();
+        notifyFormLifecycle(this.el, 'stateRestore', state);
+      }
+      return;
+    }
+
     if (typeof state === 'string') this.value = state;
   }
 
+  private discardManagedDraft() {
+    this.overlayLifecycle.cancelOpen();
+    this.cancel();
+    this.inlineValidation.reset();
+    this.updateFormValue();
+  }
+
   // ───────────────────────────── WATCHERS ─────────────────────────────
+
+  @Watch('awcManagedValue')
+  handleManagedValueChange(managed?: { readonly value: string }) {
+    if (!managed) return;
+    this.discardManagedDraft();
+    this.value = managed.value;
+  }
 
   @Watch('variant')
   handleVariantChange(v: MdTimePickerMode) {
@@ -1249,7 +1292,7 @@ export class MdTimePicker {
   private confirm = () => {
     // A disabled picker must never commit (defensive — the dialog is
     // closed on disable, but confirm() is also reachable programmatically).
-    if (this.isDisabled) return;
+    if (this.isDisabled || !this.isOpen) return;
     // The typeable HH:MM tile row exists in BOTH variants, so OK must
     // validate the visible buffers in dial mode too — previously a
     // stale invalid buffer (e.g. "99") let OK silently commit the older
@@ -1893,6 +1936,20 @@ export class MdTimePicker {
         appearFocused={this.isOpen}
         ref={(el?: HTMLMdTextFieldElement) => {
           this.triggerFieldEl = el;
+          // Seed an independently upgrading nested field from the SSR display.
+          if (Build.isServer && el) {
+            el.setAttribute('value', display);
+            el.setAttribute('label', this.label);
+            el.setAttribute('variant', 'outlined');
+            el.setAttribute('readonly', '');
+            if (this.error || this.validationMessage) el.setAttribute('error', '');
+            else el.removeAttribute('error');
+            el.setAttribute('error-text', this.errorText || this.validationMessage);
+            el.setAttribute('supporting-text', (this.error || !!this.validationMessage) && (this.errorText || this.validationMessage) ? '' : this.supportingText);
+            if (this.reserveSupportingSpace) el.setAttribute('reserve-supporting-space', '');
+            else el.removeAttribute('reserve-supporting-space');
+            if (this.required) el.setAttribute('required', '');
+          }
         }}
         onClick={this.onTriggerClick}
         onKeyDown={this.onTriggerKeyDown}

@@ -18,6 +18,15 @@
           "members": [
             {
               "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
               "name": "headline",
               "privacy": "public",
               "type": {
@@ -120,6 +129,14 @@
             }
           ],
           "attributes": [
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
             {
               "name": "headline",
               "fieldName": "headline",
@@ -546,6 +563,15 @@
                 "text": "'expressive' | 'standard' | 'fade' | 'collapse' | 'none'"
               },
               "default": "'expressive'"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string[] | null"
+              },
+              "default": "null"
             },
             {
               "kind": "field",
@@ -4546,6 +4572,12 @@
             },
             {
               "kind": "method",
+              "name": "whenClosed",
+              "privacy": "public",
+              "parameters": []
+            },
+            {
+              "kind": "method",
               "name": "close",
               "privacy": "public",
               "parameters": []
@@ -5976,15 +6008,15 @@
               "name": ""
             },
             {
+              "name": "loader"
+            },
+            {
               "name": "leading-icon",
               "description": "Custom leading icon (replaces icon prop)"
             },
             {
               "name": "trailing-icon",
               "description": "Custom trailing icon (replaces trailingIcon prop)"
-            },
-            {
-              "name": "loader"
             }
           ],
           "cssParts": [
@@ -5996,16 +6028,8 @@
               "description": "State-layer overlay"
             },
             {
-              "name": "icon",
-              "description": "Leading icon (fallback)"
-            },
-            {
               "name": "label",
               "description": "Label text wrapper"
-            },
-            {
-              "name": "trailing-icon",
-              "description": "Trailing icon (fallback)"
             },
             {
               "name": "loading",
@@ -6596,6 +6620,14 @@
               }
             },
             {
+              "name": "data",
+              "fieldName": "data",
+              "type": {
+                "text": "MdChartDatum[]"
+              },
+              "default": "[]"
+            },
+            {
               "name": "stroke",
               "fieldName": "stroke",
               "type": {
@@ -6607,6 +6639,13 @@
               "fieldName": "fill",
               "type": {
                 "text": "boolean"
+              }
+            },
+            {
+              "name": "range",
+              "fieldName": "range",
+              "type": {
+                "text": "MdChartRangeDatum[]"
               }
             },
             {
@@ -7563,6 +7602,14 @@
             },
             {
               "kind": "field",
+              "name": "awcManagedValue",
+              "privacy": "public",
+              "type": {
+                "text": "{ readonly value: string }"
+              }
+            },
+            {
+              "kind": "field",
               "name": "format",
               "privacy": "public",
               "type": {
@@ -8368,6 +8415,28 @@
               "name": "clear",
               "privacy": "public",
               "parameters": []
+            },
+            {
+              "kind": "method",
+              "name": "commitDraft",
+              "privacy": "public",
+              "parameters": []
+            },
+            {
+              "kind": "method",
+              "name": "setCommittedValue",
+              "privacy": "public",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "string"
+                  }
+                },
+                {
+                  "name": "preserveDraft = false"
+                }
+              ]
             },
             {
               "kind": "method",
@@ -15570,6 +15639,9 @@
           ],
           "cssParts": [
             {
+              "name": "anchor"
+            },
+            {
               "name": "container",
               "description": "The inner `tablist` flex row."
             }
@@ -16759,6 +16831,9 @@
           ],
           "cssParts": [
             {
+              "name": "anchor"
+            },
+            {
               "name": "icon-container"
             },
             {
@@ -16771,13 +16846,13 @@
               "name": "label"
             },
             {
-              "name": "state-layer"
-            },
-            {
               "name": "container"
             },
             {
               "name": "indicator"
+            },
+            {
+              "name": "state-layer"
             }
           ],
           "cssProperties": [
@@ -17114,6 +17189,28 @@
               "name": "select",
               "privacy": "public",
               "parameters": []
+            },
+            {
+              "kind": "method",
+              "name": "commitDraft",
+              "privacy": "public",
+              "parameters": []
+            },
+            {
+              "kind": "method",
+              "name": "setCommittedValue",
+              "privacy": "public",
+              "parameters": [
+                {
+                  "name": "value",
+                  "type": {
+                    "text": "number | null"
+                  }
+                },
+                {
+                  "name": "preserveDraft = false"
+                }
+              ]
             },
             {
               "kind": "method",
@@ -21274,6 +21371,15 @@
                 "text": "0 | -1 | -2 | -3 | -4"
               },
               "default": "0"
+            },
+            {
+              "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string[] | null"
+              },
+              "default": "null"
             }
           ],
           "attributes": [
@@ -21455,6 +21561,15 @@
             },
             {
               "kind": "field",
+              "name": "groupTabindex",
+              "privacy": "public",
+              "type": {
+                "text": "number | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
               "name": "density",
               "privacy": "public",
               "type": {
@@ -21559,6 +21674,14 @@
                 "text": "boolean"
               },
               "default": "false"
+            },
+            {
+              "name": "group-tabindex",
+              "fieldName": "groupTabindex",
+              "type": {
+                "text": "number | null"
+              },
+              "default": "null"
             },
             {
               "name": "density",
@@ -23354,6 +23477,14 @@
             },
             {
               "kind": "field",
+              "name": "awcManagedValue",
+              "privacy": "public",
+              "type": {
+                "text": "{ readonly value: number | null"
+              }
+            },
+            {
+              "kind": "field",
               "name": "disabled",
               "privacy": "public",
               "type": {
@@ -24104,6 +24235,12 @@
             {
               "kind": "method",
               "name": "show",
+              "privacy": "public",
+              "parameters": []
+            },
+            {
+              "kind": "method",
+              "name": "whenClosed",
               "privacy": "public",
               "parameters": []
             },
@@ -25008,6 +25145,10 @@
           ],
           "cssParts": [
             {
+              "name": "trailing",
+              "description": "Trailing button"
+            },
+            {
               "name": "leading",
               "description": "Leading button"
             },
@@ -25022,10 +25163,6 @@
             {
               "name": "label",
               "description": "Label text"
-            },
-            {
-              "name": "trailing",
-              "description": "Trailing button"
             },
             {
               "name": "trailing-state-layer",
@@ -25295,6 +25432,15 @@
           "members": [
             {
               "kind": "field",
+              "name": "value",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
               "name": "label",
               "privacy": "public",
               "type": {
@@ -25429,6 +25575,14 @@
             }
           ],
           "attributes": [
+            {
+              "name": "value",
+              "fieldName": "value",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
             {
               "name": "label",
               "fieldName": "label",
@@ -25790,6 +25944,15 @@
             },
             {
               "kind": "field",
+              "name": "activeKey",
+              "privacy": "public",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null"
+            },
+            {
+              "kind": "field",
               "name": "autoComplete",
               "privacy": "public",
               "type": {
@@ -26013,6 +26176,14 @@
                 "text": "number"
               },
               "default": "0"
+            },
+            {
+              "name": "active-key",
+              "fieldName": "activeKey",
+              "type": {
+                "text": "string | null"
+              },
+              "default": "null"
             },
             {
               "name": "auto-complete",
@@ -27766,6 +27937,9 @@
             }
           ],
           "cssParts": [
+            {
+              "name": "grid"
+            },
             {
               "name": "top",
               "description": "Wrapper around `slot[name=\"top\"]` (toolbar etc.)"
@@ -31137,6 +31311,14 @@
             },
             {
               "kind": "field",
+              "name": "awcManagedValue",
+              "privacy": "public",
+              "type": {
+                "text": "{ readonly value: string }"
+              }
+            },
+            {
+              "kind": "field",
               "name": "name",
               "privacy": "public",
               "type": {
@@ -32503,6 +32685,15 @@
           "members": [
             {
               "kind": "field",
+              "name": "anchor",
+              "privacy": "public",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
+            {
+              "kind": "field",
               "name": "text",
               "privacy": "public",
               "type": {
@@ -32623,6 +32814,14 @@
             }
           ],
           "attributes": [
+            {
+              "name": "anchor",
+              "fieldName": "anchor",
+              "type": {
+                "text": "string"
+              },
+              "default": "''"
+            },
             {
               "name": "text",
               "fieldName": "text",
@@ -32752,6 +32951,9 @@
             }
           ],
           "cssParts": [
+            {
+              "name": "anchor"
+            },
             {
               "name": "popup",
               "description": "Tooltip popup container"

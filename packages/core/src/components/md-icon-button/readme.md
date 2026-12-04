@@ -109,26 +109,35 @@ straddle the corner.
 
 ### Behavioral contract worth knowing
 
-- **`preventDefault()` on `mdClick` is ignored.** The event object *is*
-  cancelable, but the toggle has already flipped by the time it fires and the
-  component never reads `defaultPrevented` — unlike `md-button`, there is no
-  veto hook. To control selection externally, set `selected` back in your
-  handler.
+- **`preventDefault()` on `mdClick` does not undo activation.** The toggle has
+  already flipped by the time it fires. To control selection externally, set
+  `selected` back in your handler.
 - The selected glyph renders only when `toggle` is on **and** a `selected-icon`
   or `selected` slot is provided. Otherwise the same icon shows in both states,
   differentiated by the container color.
 - `aria-pressed` is emitted **only** in toggle mode.
 - `disabled` removes it from tab order; `soft-disabled` keeps it focusable.
 - There is **no `loading` prop** (unlike `md-button`).
-- `href` does **not** short-circuit the rest of the handler: the button opens
-  the link *and* flips the toggle *and* emits `mdClick`. Unsafe schemes
-  (`javascript:` …) are refused; nothing else changes.
+- On standalone activation, the button opens a safe `href` first, updates
+  selection in toggle mode, then emits `mdClick`. An empty or unsafe `href`
+  skips navigation.
 - Navigation uses `window.open(href, target)`, so `target="_self"` replaces the
   current document. This is not an `<a>` — no middle-click, no context menu,
   no `rel`.
 - `xs` and `sm` icon buttons keep their glyph size across density rungs only
   down to a floor (16px on `xs`); the container itself floors at 32px, so a
   deep rung cannot collapse it entirely.
+
+### Internal activation hook
+
+Framework adapters can listen directly on the host for the non-bubbling,
+cancelable `awc-icon-button-activate` DOM event. Its detail carries
+`originalEvent` (the triggering `MouseEvent`), a sanitized `href` (empty
+when absent or unsafe), `target`, and `onActivated(callback, handlesNavigation)`.
+Call `preventDefault()` on the internal event to veto navigation, selection,
+and `mdClick`. Register the callback during dispatch. Core calls it with
+the committed selection just before the public event. Pass
+`handlesNavigation: true` to replace the native navigation.
 
 ---
 

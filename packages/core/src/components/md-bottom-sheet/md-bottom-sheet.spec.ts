@@ -2,11 +2,20 @@ import { newSpecPage } from '@stencil/core/testing';
 import { MdBottomSheet } from './md-bottom-sheet';
 
 describe('md-bottom-sheet', () => {
+  let disconnect: (() => void) | undefined;
+
+  afterEach(() => {
+    disconnect?.();
+    disconnect = undefined;
+    jest.restoreAllMocks();
+  });
+
   async function create(html: string) {
-    return newSpecPage({
-      components: [MdBottomSheet],
-      html,
-    });
+    disconnect?.();
+    const page = await newSpecPage({ components: [MdBottomSheet], html });
+    // The test runner reuses the mock document without disconnecting the prior root.
+    disconnect = () => page.rootInstance.disconnectedCallback();
+    return page;
   }
 
   // ── Rendering ────────────────────────────────────────────
@@ -325,10 +334,7 @@ describe('md-bottom-sheet', () => {
 
   describe('RTL', () => {
     it('renders in RTL context', async () => {
-      const page = await newSpecPage({
-        components: [MdBottomSheet],
-        html: '<div dir="rtl"><md-bottom-sheet open headline="عنوان"><p>محتوى</p></md-bottom-sheet></div>',
-      });
+      const page = await create('<div dir="rtl"><md-bottom-sheet open headline="عنوان"><p>محتوى</p></md-bottom-sheet></div>');
       expect(page.root).toBeTruthy();
     });
   });
@@ -438,24 +444,18 @@ describe('md-bottom-sheet', () => {
     });
 
     it('restores focus to the previously focused element on close', async () => {
-      const page = await newSpecPage({
-        components: [MdBottomSheet],
-        html: '<button id="trigger">Open</button><md-bottom-sheet headline="Test"><p>body</p></md-bottom-sheet>',
-      });
+      const page = await create('<button id="trigger">Open</button><md-bottom-sheet headline="Test"><p>body</p></md-bottom-sheet>');
       const trigger = page.doc.getElementById('trigger') as HTMLButtonElement;
+      Object.defineProperty(page.doc, 'activeElement', {
+        configurable: true, get: jest.fn().mockReturnValue(page.doc.body).mockReturnValueOnce(trigger),
+      });
       const focusSpy = jest.spyOn(trigger, 'focus');
       const sheet = page.doc.querySelector('md-bottom-sheet') as HTMLElement;
       sheet.setAttribute('open', '');
       await page.waitForChanges();
-      // After opening, inject the trigger as the captured previousFocus —
-      // mirrors what onOpenChange captured from document.activeElement
-      // before the open path overwrote it. The Stencil mock document
-      // doesn't track activeElement reliably, so we set this directly.
-      (
-        page.rootInstance as unknown as { previousFocus: HTMLElement | null }
-      ).previousFocus = trigger;
       sheet.removeAttribute('open');
       await page.waitForChanges();
+      Reflect.deleteProperty(page.doc, 'activeElement');
       expect(focusSpy).toHaveBeenCalled();
     });
 
@@ -502,13 +502,13 @@ describe('md-bottom-sheet', () => {
       const page = await create(
         '<md-bottom-sheet headline="x"><p>body</p></md-bottom-sheet>',
       );
-      expect(document.body.style.overflow).not.toBe('hidden');
+      expect(document.body.style.getPropertyValue('overflow-y')).not.toBe('hidden');
       page.root!.setAttribute('open', '');
       await page.waitForChanges();
-      expect(document.body.style.overflow).toBe('hidden');
+      expect(document.body.style.getPropertyValue('overflow-y')).toBe('hidden');
       page.root!.removeAttribute('open');
       await page.waitForChanges();
-      expect(document.body.style.overflow).toBe('');
+      expect(document.body.style.getPropertyValue('overflow-y')).toBe('');
     });
 
     it('releases body scroll lock when disconnected from the DOM', async () => {
@@ -516,10 +516,10 @@ describe('md-bottom-sheet', () => {
         '<md-bottom-sheet open headline="x"><p>body</p></md-bottom-sheet>',
       );
       await page.waitForChanges();
-      expect(document.body.style.overflow).toBe('hidden');
+      expect(document.body.style.getPropertyValue('overflow-y')).toBe('hidden');
       page.root!.remove();
       await page.waitForChanges();
-      expect(document.body.style.overflow).toBe('');
+      expect(document.body.style.getPropertyValue('overflow-y')).toBe('');
     });
   });
 
@@ -615,29 +615,19 @@ describe('md-bottom-sheet', () => {
         page.rootInstance as unknown as { focusFirst: () => void },
         'focusFirst',
       );
-      page.doc.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+      page.root!.dispatchEvent(new FocusEvent('focusin', { bubbles: true, composed: true }));
       await page.waitForChanges();
       expect(focusFirstSpy).not.toHaveBeenCalled();
     });
 
     it('redirects focus back into the dialog when focus leaks outside', async () => {
-      const page = await newSpecPage({
-        components: [MdBottomSheet],
-        html: '<button id="outside">Outside</button><md-bottom-sheet open headline="x"><button id="inner">Click</button></md-bottom-sheet>',
-      });
+      const page = await create('<button id="outside">Outside</button><md-bottom-sheet open headline="x"><button id="inner">Click</button></md-bottom-sheet>');
       const outside = page.doc.querySelector('#outside') as HTMLButtonElement;
-      // The mock document.activeElement is not reliably driven by
-      // .focus() in jsdom-mock; stub it directly so the focus-trap
-      // handler sees an out-of-bounds active element.
-      Object.defineProperty(page.doc, 'activeElement', {
-        configurable: true,
-        get: () => outside,
-      });
       const focusFirstSpy = jest.spyOn(
         page.rootInstance as unknown as { focusFirst: () => void },
         'focusFirst',
       );
-      page.doc.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+      outside.dispatchEvent(new FocusEvent('focusin', { bubbles: true, composed: true }));
       await page.waitForChanges();
       expect(focusFirstSpy).toHaveBeenCalled();
     });
@@ -775,13 +765,14 @@ describe('md-bottom-sheet', () => {
         '[part="container"]',
       ) as HTMLElement;
       handle.dispatchEvent(makePointerEvent('pointerdown', 100));
-      handle.dispatchEvent(makePointerEvent('pointermove', 140));
-      handle.dispatchEvent(makePointerEvent('pointercancel', 140));
+      handle.dispatchEvent(makePointerEvent('pointermove', 250));
+      handle.dispatchEvent(makePointerEvent('pointercancel', 250));
       await page.waitForChanges();
       expect(handle.className).not.toContain(
         'md-bottom-sheet__drag-handle--dragging',
       );
       expect(container.style.transform).toBe('');
+      expect(page.rootInstance.open).toBe(true);
     });
 
     it('ignores pointermove without a preceding pointerdown', async () => {
@@ -1018,15 +1009,12 @@ describe('md-bottom-sheet', () => {
 
   describe('initial open state', () => {
     it('runs the open path during componentDidLoad when open=true at mount', async () => {
-      const page = await newSpecPage({
-        components: [MdBottomSheet],
-        html: '<md-bottom-sheet open headline="x"><p>body</p></md-bottom-sheet>',
-      });
+      const page = await create('<md-bottom-sheet open headline="x"><p>body</p></md-bottom-sheet>');
       await page.waitForChanges();
       // open-on-mount path triggers onOpenChange(true) inside
       // componentDidLoad — observable via the body scroll lock side
       // effect set by that handler.
-      expect(document.body.style.overflow).toBe('hidden');
+      expect(document.body.style.getPropertyValue('overflow-y')).toBe('hidden');
     });
   });
 });

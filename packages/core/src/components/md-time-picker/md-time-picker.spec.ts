@@ -1,8 +1,12 @@
+import { Build, h } from '@stencil/core';
 import { newSpecPage } from '@stencil/core/testing';
 import { MdTimePicker } from './md-time-picker';
 import { MdTextField } from '../md-text-field/md-text-field';
 import { MdButton } from '../md-button/md-button';
 import { MdIconButton } from '../md-icon-button/md-icon-button';
+
+// Ordinary spec pages model the browser; explicit SSR cases opt in below.
+beforeEach(() => { Build.isServer = false; });
 
 describe('md-time-picker', () => {
   // The dialog is composed from several other components — trigger
@@ -1963,5 +1967,37 @@ describe('md-time-picker', () => {
       await page.waitForChanges();
       expect(status.textContent).toBe('Minute (fr)');
     });
+  });
+});
+
+
+describe('md-time-picker nested SSR initialization', () => {
+  it('serializes initial child content before independent child upgrade', async () => {
+    const server = Build.isServer;
+    try {
+      Build.isServer = true;
+      const page = await newSpecPage({
+        components: [MdTimePicker, MdTextField], hydrateServerSide: true,
+        template: () => h('md-time-picker', { label: 'Appointment time', value: '09:05', format: '24h' }),
+      });
+      const field = (page.root!.shadowRoot ?? page.root!).querySelector('md-text-field')!;
+      expect(field.getAttribute('label')).toBe('Appointment time');
+      expect(field.getAttribute('value')).toBe('09:05');
+    } finally { Build.isServer = server; }
+  });
+
+  it('does not reflect later client values onto the nested host', async () => {
+    const server = Build.isServer;
+    try {
+      Build.isServer = false;
+      const page = await newSpecPage({ components: [MdTimePicker, MdTextField],
+        template: () => h('md-time-picker', { label: 'Appointment time', value: '09:05', format: '24h' }),
+      });
+      const field = (page.root!.shadowRoot ?? page.root!).querySelector('md-text-field')!;
+      expect(field.hasAttribute('value')).toBe(false);
+      (page.root as HTMLMdTimePickerElement).value = '10:15';
+      await page.waitForChanges();
+      expect(field.hasAttribute('value')).toBe(false);
+    } finally { Build.isServer = server; }
   });
 });

@@ -92,6 +92,48 @@ describe('md-transfer-list', () => {
       return root;
     }
 
+    it('keeps checked row identity on reorder and clears obsolete checks', async () => {
+      const page = await create('<md-transfer-list></md-transfer-list>');
+      const root = seed(page);
+      await page.waitForChanges();
+      const shadow = page.root!.shadowRoot!;
+      const option = (name: string) => Array.from(shadow.querySelectorAll<HTMLElement>('[role="option"]'))
+        .find(row => row.textContent?.trim() === name);
+      const alpha = option('Alpha')!;
+      alpha.click();
+      await page.waitForChanges();
+      expect(alpha.getAttribute('aria-selected')).toBe('true');
+
+      root.items = [...root.items].reverse();
+      await page.waitForChanges();
+      expect(option('Alpha')).toBe(alpha);
+      expect(alpha.getAttribute('aria-selected')).toBe('true');
+
+      root.value = ['a', 'b'];
+      await page.waitForChanges();
+      expect(option('Alpha')?.getAttribute('aria-selected')).toBe('false');
+      root.value = ['b'];
+      await page.waitForChanges();
+      expect(option('Alpha')?.getAttribute('aria-selected')).toBe('false');
+
+      option('Alpha')!.click();
+      await page.waitForChanges();
+      const items = root.items;
+      root.items = items.filter(item => item.value !== 'a');
+      await page.waitForChanges();
+      root.items = items;
+      await page.waitForChanges();
+      expect(option('Alpha')?.getAttribute('aria-selected')).toBe('false');
+
+      option('Alpha')!.click();
+      await page.waitForChanges();
+      root.items = items.map(item => item.value === 'a' ? { ...item, disabled: true } : item);
+      await page.waitForChanges();
+      root.items = items;
+      await page.waitForChanges();
+      expect(option('Alpha')?.getAttribute('aria-selected')).toBe('false');
+    });
+
     it('splits items between source and target by value', async () => {
       const page = await create('<md-transfer-list></md-transfer-list>');
       seed(page);

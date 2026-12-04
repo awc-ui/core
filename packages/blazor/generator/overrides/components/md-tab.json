@@ -1,0 +1,24 @@
+{
+  "docs": "Registers a keyed tab and plain-text panel with its parent MdTabs.",
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "parent": "md-tabs",
+  "discovery": "direct",
+  "properties": {
+    "active": { "class": "parent-owned" },
+    "badge": { "deferred": "Use a named tab and an optional Material Symbol in the text-panel preview." },
+    "controls": { "class": "parent-owned" },
+    "density": { "class": "consumer" },
+    "disabled": { "class": "consumer" },
+    "icon": { "class": "consumer" },
+    "inlineIcon": { "class": "consumer" },
+    "label": { "class": "consumer" },
+    "variant": { "class": "parent-owned" }
+  },
+  "events": { "mdTabClick": { "deferred": "Only MdTabs.ActiveTabIndex is bound." } },
+  "slots": {
+    "badge": { "deferred": "Arbitrary Razor slot content awaits ownership qualification." },
+    "icon": { "deferred": "Use Icon to supply the Material Symbol." }
+  }
+}

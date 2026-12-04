@@ -42,6 +42,10 @@
    2. POPUP — shared base
    ========================================================== */
 
+:host([anchor]:not([anchor=""])) {
+  display: contents;
+}
+
 .md-tooltip__popup {
   /* Fixed + viewport coords (set in JS) so popups escape overflow:hidden ancestors. */
   position: fixed;

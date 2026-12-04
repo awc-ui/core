@@ -1,0 +1,42 @@
+@page "/md-text-field-readiness"
+@using Awc.Blazor.Components
+@rendermode @(new InteractiveServerRenderMode(prerender: true))
+
+<main id="md-text-field-readiness" data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+    <h1>Text field readiness</h1>
+    <div data-testid="first-field">
+        <MdTextField id="readiness-first" DraftRecoveryScope="readiness-test-session-record-reset" Label="First field" UpdateOn="@FirstUpdateOn" @bind-Value="_first" />
+        <output data-testid="first-model">@_first</output>
+    </div>
+    <div data-testid="second-field">
+        <MdTextField id="readiness-second" DraftRecoveryScope="readiness-test-session-record-reset" Sensitive="true" Label="@SecondLabel" UpdateOn="@SecondUpdateOn" @bind-Value="_second" />
+        <output data-testid="second-model">@_second</output>
+    </div>
+</main>
+
+@code {
+    private string? _first = "First value";
+    private string? _second = "Second value";
+
+    [SupplyParameterFromQuery]
+    public bool ChangeAtAttach { get; set; }
+
+    [SupplyParameterFromQuery]
+    public bool ChangeOnBlur { get; set; }
+
+    [SupplyParameterFromQuery]
+    public bool DraftChangeOnBlur { get; set; }
+
+    private MdTextFieldUpdateOn FirstUpdateOn => DraftChangeOnBlur ? MdTextFieldUpdateOn.Change : MdTextFieldUpdateOn.Input;
+
+    private MdTextFieldUpdateOn SecondUpdateOn => ChangeOnBlur ? MdTextFieldUpdateOn.Change : MdTextFieldUpdateOn.Input;
+
+    private bool InteractiveSnapshot => ChangeAtAttach && RendererInfo.IsInteractive;
+
+    private string SecondLabel => InteractiveSnapshot ? "Interactive label" : "Second field";
+
+    protected override void OnInitialized()
+    {
+        if (InteractiveSnapshot) _second = "Interactive value";
+    }
+}

@@ -1,0 +1,9 @@
+<Project>
+  <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../awc-ssr/**/*"
+          Link="awc-ssr/%(RecursiveDir)%(Filename)%(Extension)"
+          TargetPath="awc-ssr/%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="Always" CopyToPublishDirectory="Always"
+          Pack="false" Visible="false" />
+  </ItemGroup>
+</Project>

@@ -1,5 +1,5 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
-import { Component, Host, h, Prop, Event, EventEmitter, Element, State } from '@stencil/core';
+import { Component, Host, h, Prop, Event, EventEmitter, Element, State, Watch } from '@stencil/core';
 import { triggerRipple } from '../../utils/ripple';
 
 @Component({
@@ -8,7 +8,7 @@ import { triggerRipple } from '../../utils/ripple';
   shadow: true,
 })
 export class MdSegmentedButton {
-  @Element() el!: HTMLElement;
+  @Element() el!: HTMLMdSegmentedButtonElement;
 
   /** Unique value identifying this segment */
   @Prop() value: string = '';
@@ -35,16 +35,19 @@ export class MdSegmentedButton {
   @Prop() ripple: boolean = true;
 
   /** Position index within the set (managed by md-segmented-button-set) */
-  @Prop() segmentIndex: number = 0;
+  @Prop({ reflect: true }) segmentIndex: number = 0;
 
   /** Total number of segments in the set (managed by md-segmented-button-set) */
-  @Prop() segmentTotal: number = 1;
+  @Prop({ reflect: true }) segmentTotal: number = 1;
 
   /** Density value from parent set (managed by md-segmented-button-set) */
-  @Prop() segmentDensity: number = 0;
+  @Prop({ reflect: true }) segmentDensity: number = 0;
 
   /** Whether the parent set is in multiselect mode (managed by md-segmented-button-set) */
-  @Prop() segmentMultiselect: boolean = false;
+  @Prop({ reflect: true }) segmentMultiselect: boolean = false;
+
+  /** @internal Roving tabindex override owned by the parent set. */
+  @Prop({ mutable: true, reflect: true }) groupTabindex: number | null = null;
 
   /**
    * Local density rung. Drives the same `--md-sys-density-scale` signal that a
@@ -56,12 +59,24 @@ export class MdSegmentedButton {
   /** Internal event — caught by the set */
   @Event() mdSegmentClick: EventEmitter<{ value: string; selected: boolean }>;
 
+  private wasGrouped = false;
+
   private get isDisabled() {
     return this.disabled || this.softDisabled;
   }
 
+  @Watch('value')
+  @Watch('disabled')
+  @Watch('softDisabled')
+  onMemberStateChange() {
+    if (this.el.parentElement?.localName === 'md-segmented-button-set') {
+      this.el.dispatchEvent(new CustomEvent('awc-segmented-member-state', { bubbles: true }));
+    }
+  }
+
   componentDidLoad() {
     try {
+      queueMicrotask(() => this.onMemberStateChange());
       if (
         typeof window !== 'undefined' &&
         window.__STENCIL_DEV_MODE__ !== false
@@ -79,12 +94,17 @@ export class MdSegmentedButton {
           );
         }
       }
-} finally {
+    } finally {
       completeInitialInteractionMotion(this);
     }
   }
 
+  private isOwnInteraction(event: globalThis.Event): boolean {
+    return event.composedPath().find(target => (target as Element).localName === this.el.localName) === this.el;
+  }
+
   private handleClick = (e: MouseEvent) => {
+    if (!this.isOwnInteraction(e)) return;
     if (this.isDisabled) {
       e.preventDefault();
       return;
@@ -95,37 +115,14 @@ export class MdSegmentedButton {
   };
 
   private handleKeyDown = (e: KeyboardEvent) => {
-    if (e.key === 'Enter' || e.key === ' ') {
+    if ((e.key === 'Enter' || e.key === ' ') && this.isOwnInteraction(e)) {
       e.preventDefault();
       if (!this.isDisabled) {
         triggerRipple(this.el);
         const newSelected = this.segmentMultiselect ? !this.selected : true;
         this.mdSegmentClick.emit({ value: this.value, selected: newSelected });
       }
-      return;
     }
-
-    const isArrow = e.key === 'ArrowRight' || e.key === 'ArrowLeft' ||
-                    e.key === 'ArrowDown'  || e.key === 'ArrowUp';
-    if (!isArrow) return;
-    e.preventDefault();
-
-    const set = this.el.closest('md-segmented-button-set');
-    if (!set) return;
-    const siblings = Array.from(
-      set.querySelectorAll<HTMLElement>('md-segmented-button'),
-    ).filter(s => !s.hasAttribute('disabled'));
-    if (siblings.length === 0) return;
-
-    const idx = siblings.indexOf(this.el);
-    if (idx === -1) return;
-
-    const isForward = e.key === 'ArrowRight' || e.key === 'ArrowDown';
-    const next = siblings[(idx + (isForward ? 1 : -1) + siblings.length) % siblings.length];
-    next.focus();
-
-    // Single-select: arrow also selects (WAI-ARIA radiogroup pattern).
-    if (!this.segmentMultiselect) next.click();
   };
 
   /** Whether the consumer put anything in the default slot, captured before the
@@ -162,7 +159,7 @@ export class MdSegmentedButton {
         role={this.segmentMultiselect ? 'checkbox' : 'radio'}
         aria-checked={String(this.selected)}
         aria-disabled={this.isDisabled ? 'true' : 'false'}
-        tabindex={this.disabled ? '-1' : '0'}
+        tabindex={this.disabled ? '-1' : String(this.groupTabindex ?? 0)}
         onClick={this.handleClick}
         onKeyDown={this.handleKeyDown}
       >
@@ -223,6 +220,16 @@ export class MdSegmentedButton {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    const grouped = this.el.parentElement?.localName === 'md-segmented-button-set';
+    if (this.wasGrouped && !grouped) {
+      this.groupTabindex = null;
+      this.el.segmentIndex = 0;
+      this.el.segmentTotal = 1;
+      this.el.segmentDensity = 0;
+      this.el.segmentMultiselect = false;
+    }
+    this.wasGrouped = grouped;
+
   }
 
   disconnectedCallback() {

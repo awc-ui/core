@@ -113,6 +113,12 @@
   }
 }
 
+/* SSR is a visible snapshot, including before any script runs. Retain this
+   policy after upgrade so stylesheet adoption cannot restart the entrance. */
+:host(.md-breadcrumbs--prerendered) ::slotted(md-breadcrumb-item) {
+  animation: none;
+}
+
 /* ==========================================================
    2. OVERFLOW BUTTON
    Standard MD3 icon-button. Spring scale on press.
@@ -122,13 +128,6 @@
   display: inline-flex;
   align-items: center;
   gap: var(--md-sys-spacing-gap-xs, 4px);
-  /* Sit between the "before" group (order:0, default) and the
-     "after" group (order:2, set inline by the parent's
-     `applyVisibility`). The flex container's `gap` handles spacing
-     on either side, and the leading separator inside this <li>
-     plus the next "after" item's own leading separator complete
-     the visual "Home / … / 3-Person" pattern. */
-  order: 1;
 }
 
 .md-breadcrumbs__overflow-btn {

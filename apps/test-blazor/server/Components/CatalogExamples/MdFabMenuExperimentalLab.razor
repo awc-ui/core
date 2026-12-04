@@ -1,0 +1,98 @@
+@using System.Text.Json
+
+<PageTitle>Experimental MdFabMenu lab</PageTitle>
+
+<main>
+    <h1>FAB menu</h1>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+    <input aria-label="Before menu" />
+    <div style="padding-block-start: 16rem">
+        @{
+#pragma warning disable AWC1110, AWC1169, AWC1170
+        }
+        @if (_showTrigger)
+        {
+            <MdFab id="quick-actions" Label="Quick actions" Icon="add" Extended="false" Disabled="_triggerDisabled" />
+        }
+        @if (_showMenu)
+        {
+            <MdFabMenu @ref="_menu" Anchor="quick-actions" MenuLabel="File actions" CancelDismiss="_cancelDismiss"
+                       OnMdOpen="RecordOpen" OnMdClose="RecordClose">
+                @foreach (var key in Keys)
+                {
+                    <MdFabMenuItem @key="key" Key="@key" Label="@Labels[key]" Icon="edit"
+                                   Disabled="@(key == "hard")" SoftDisabled="@(key == "soft")"
+                                   OnMdClick="() => Record(key)" />
+                }
+            </MdFabMenu>
+        }
+        @{
+#pragma warning restore AWC1110, AWC1169, AWC1170
+        }
+    </div>
+    <input aria-label="After menu" />
+    <button type="button" @onclick="() => _reversed = !_reversed" @onkeydown="e => OnLabKey(e, () => _reversed = !_reversed)">Reverse actions</button>
+    <button type="button" aria-pressed="@(_removeLast ? "true" : "false")" @onclick="() => _removeLast = !_removeLast" @onkeydown="e => OnLabKey(e, () => _removeLast = !_removeLast)">Toggle last action</button>
+    <button type="button" @onclick="() => _cancelDismiss = !_cancelDismiss" @onkeydown="e => OnLabKey(e, () => _cancelDismiss = !_cancelDismiss)">Toggle dismissal veto</button>
+    <button type="button" @onclick="() => _triggerDisabled = !_triggerDisabled">Toggle trigger disabled</button>
+    <button type="button" @onclick="() => _removeAtExit = !_removeAtExit">Toggle removal after exit</button>
+    <button type="button" @onclick="() => _showMenu = !_showMenu">Toggle menu</button>
+    <button type="button" @onclick="() => _showTrigger = !_showTrigger">Toggle trigger</button>
+    <button type="button" @onclick="ShowAsync">Show from app</button>
+    <button type="button" @onclick="CloseAsync">Close from app</button>
+    <output data-testid="events">@JsonSerializer.Serialize(_events)</output>
+</main>
+
+@code {
+#pragma warning disable AWC1169
+    private MdFabMenu? _menu;
+#pragma warning restore AWC1169
+    private bool _showMenu = true;
+    private bool _showTrigger = true;
+    private bool _reversed;
+    private bool _removeLast;
+    private bool _cancelDismiss;
+    private bool _triggerDisabled;
+    private bool _removeAtExit;
+    private readonly List<string> _events = [];
+    private static readonly IReadOnlyDictionary<string, string> Labels = new Dictionary<string, string>
+    {
+        ["hard"] = "Unavailable", ["edit"] = "Edit", ["soft"] = "Restricted", ["share"] = "Share",
+    };
+
+    private IEnumerable<string> Keys
+    {
+        get
+        {
+            string[] keys = _reversed ? ["share", "soft", "edit", "hard"] : ["hard", "edit", "soft", "share"];
+            return _removeLast ? keys.Where(key => key != "share") : keys;
+        }
+    }
+
+    private static void OnLabKey(KeyboardEventArgs args, Action update)
+    {
+        if (args.Key == "F2") update();
+    }
+
+    private void Record(string name) => _events.Add(name);
+
+    private void RecordOpen() => Record("open");
+
+    private void RecordClose()
+    {
+        Record("closed");
+        if (_removeAtExit) _showMenu = false;
+    }
+
+#pragma warning disable AWC1169
+    private async Task ShowAsync()
+    {
+        if (_showMenu && _menu is not null) await _menu.ShowAsync();
+    }
+
+    private async Task CloseAsync()
+    {
+        if (_showMenu && _menu is not null) await _menu.CloseAsync();
+    }
+#pragma warning restore AWC1169
+}

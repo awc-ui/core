@@ -1,3 +1,4 @@
+import { Build } from '@stencil/core';
 import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { MdList } from '../md-list/md-list';
 import { MdListItem } from '../md-list-item/md-list-item';
@@ -684,6 +685,19 @@ describe('md-search', () => {
       expect(spy.mock.calls[0][0].detail).toEqual({ value: 'cats' });
     });
 
+    it('leaves Enter to the input method while composing', async () => {
+      const page = await create('<md-search open value="cats"></md-search>');
+      const submit = jest.fn();
+      const search = jest.fn();
+      page.root?.addEventListener('mdSubmit', submit);
+      page.root?.addEventListener('mdSearch', search);
+      const input = page.root?.shadowRoot?.querySelector('input') as HTMLInputElement;
+      input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', isComposing: true }));
+      await page.waitForChanges();
+      expect(submit).not.toHaveBeenCalled();
+      expect(search).not.toHaveBeenCalled();
+    });
+
     it('does NOT open when the input merely gains focus (Tab)', async () => {
       const page = await create('<md-search></md-search>');
       const input = page.root?.shadowRoot?.querySelector('input') as HTMLInputElement;
@@ -791,6 +805,28 @@ describe('md-search', () => {
         expect.objectContaining({ detail: { value: '' } }),
       );
       expect(clearSpy).toHaveBeenCalledTimes(1);
+    });
+
+    it.each(['disabled', 'loading'] as const)('natively disables Clear while %s', async (state) => {
+      const page = await create('<md-search value="cats"></md-search>');
+      const clear = page.root?.shadowRoot?.querySelector<HTMLButtonElement>('[part="clear-button"]')!;
+      const onClear = jest.fn();
+      page.root?.addEventListener('mdClear', onClear);
+
+      expect(clear.hasAttribute('disabled')).toBe(false);
+      page.rootInstance[state] = true;
+      await page.waitForChanges();
+      expect(clear.hasAttribute('disabled')).toBe(true);
+      clear.click();
+      expect(page.rootInstance.value).toBe('cats');
+      expect(onClear).not.toHaveBeenCalled();
+
+      page.rootInstance[state] = false;
+      await page.waitForChanges();
+      expect(clear.hasAttribute('disabled')).toBe(false);
+      clear.click();
+      expect(page.rootInstance.value).toBe('');
+      expect(onClear).toHaveBeenCalledTimes(1);
     });
   });
 
@@ -2407,6 +2443,50 @@ describe('md-search', () => {
         expect(spy).not.toHaveBeenCalled();
       });
 
+      it('seeds the initial owner snapshot for Enter and the first Clear', async () => {
+        const page = await newSpecPage({
+          components: [MdSearch],
+          html: '<md-search layout="docked" open></md-search>',
+          flushQueue: false,
+        });
+        const originalBrowser = Build.isBrowser;
+        Build.isBrowser = true;
+        try {
+          await page.waitForChanges();
+          const host = page.root as HTMLMdSearchElement;
+          const input = host.shadowRoot!.querySelector('input')!;
+          const onSearch = jest.fn();
+          const onSubmit = jest.fn();
+          host.addEventListener('mdSearch', onSearch);
+          host.addEventListener('mdSubmit', onSubmit);
+
+          const key = Symbol.for('@awc-ui/core/interaction-motion/v1');
+          const snapshot = Object.getOwnPropertyDescriptor(host, key)!.value;
+          expect(snapshot.run(host, () => { host.value = '  forest  '; })).toBe(true);
+          await page.waitForChanges();
+          expect(input.value).toBe('  forest  ');
+
+          input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+          expect(onSearch).not.toHaveBeenCalled();
+          expect(onSubmit).toHaveBeenCalledTimes(1);
+          expect(onSubmit.mock.calls[0][0].detail).toEqual({ value: '  forest  ' });
+
+          host.shadowRoot!.querySelector<HTMLButtonElement>('[part="clear-button"]')!.click();
+          expect(onSearch).toHaveBeenCalledTimes(1);
+          expect(onSearch.mock.calls[0][0].detail).toEqual({ value: '' });
+
+          host.value = 'river';
+          await page.waitForChanges();
+          expect(onSearch).toHaveBeenCalledTimes(1);
+          input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter' }));
+          expect(onSearch).toHaveBeenCalledTimes(2);
+          expect(onSearch.mock.calls[1][0].detail).toEqual({ value: 'river' });
+        } finally {
+          page.root?.remove();
+          Build.isBrowser = originalBrowser;
+        }
+      });
+
       it('emits an empty query when the clear button is pressed', async () => {
         const page = await create('<md-search value="cats" open></md-search>');
         const spy = jest.fn();
@@ -2441,6 +2521,17 @@ describe('md-search', () => {
         jest.advanceTimersByTime(1);
         expect(spy).toHaveBeenCalledTimes(1);
         expect(spy.mock.calls[0][0].detail).toEqual({ value: 'cat' });
+      });
+
+      it('does not fetch a queued query superseded by a programmatic value', async () => {
+        const page = await create('<md-search debounce="300"></md-search>');
+        const spy = jest.fn();
+        page.root?.addEventListener('mdSearch', spy);
+        jest.useFakeTimers();
+        typeValue(page, 'obsolete');
+        page.rootInstance.value = 'reset';
+        jest.advanceTimersByTime(300);
+        expect(spy).not.toHaveBeenCalled();
       });
 
       it('forces an emit via throttle maxWait during sustained typing', async () => {

@@ -1,0 +1,72 @@
+@using Awc.Blazor.Components
+@namespace Awc.Blazor.Prototype.Client.Identity
+<main data-identity-lab data-case="@Case" data-renderer="@RendererInfo.Name" data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+    <h1>Control identity · @Mode · @Case</h1>
+    <IdentityLog />
+    @if (Case == "many")
+    {
+        @Unique
+        @Loop(200)
+    }
+    else
+    {
+        @if (Case == "interactive-only" && RendererInfo.IsInteractive)
+        {
+            @foreach (var item in _extra)
+            {
+                <span data-truth="extra" data-key-source="memberPath" data-member-path="item.Text"><MdTextField @bind-Value="item.Text" /></span>
+            }
+        }
+        @if (RendererInfo.IsInteractive)
+        {
+            <div data-wrapper="interactive">@Wrapper</div>
+        }
+        else
+        {
+            <section data-wrapper="prerender">@Wrapper</section>
+        }
+        @Unique
+        @Loop(20)
+        <span data-truth="tail" data-key-source="type" data-member-path="-"><MdTextField @bind-Value="Model().Tail" /></span>
+    }
+</main>
+@code {
+    [Parameter] public string Mode { get; set; } = "Server";
+    [Parameter] public string Case { get; set; } = "stable";
+    private sealed class Item { public string Text { get; set; } = ""; public string Tail { get; set; } = ""; }
+    private sealed class Person { public string Given { get; set; } = ""; public string Middle { get; set; } = ""; public string Family { get; set; } = ""; }
+    private readonly Person _person = new();
+    private readonly Item _wrapperField = new();
+    private readonly Item _wrapperId = new();
+    private readonly Item _wrapperName = new();
+    private readonly Item _tail = new();
+    private readonly Item[] _extra = [new()];
+    private readonly Item[] _items = Enumerable.Range(0, 200).Select(_ => new Item()).ToArray();
+    private Item Model() => _tail;
+    private bool _ready;
+    protected override async Task OnInitializedAsync()
+    {
+        if (Case == "deferred" && !RendererInfo.IsInteractive) await Task.Delay(25);
+        _ready = true;
+    }
+    private RenderFragment Unique => @<text>
+        <span data-truth="given" data-key-source="memberPath" data-member-path="_person.Given"><MdTextField @bind-Value="_person.Given" /></span>
+        <span data-truth="middle" data-key-source="memberPath" data-member-path="_person.Middle"><MdTextField @bind-Value="_person.Middle" /></span>
+        <span data-truth="family" data-key-source="memberPath" data-member-path="_person.Family"><MdTextField @bind-Value="_person.Family" /></span>
+    </text>;
+    private RenderFragment Wrapper => @<text>
+        @if (_ready)
+        {
+            <span data-truth="wrapper-field" data-key-source="memberPath" data-member-path="_wrapperField.Text"><MdTextField @bind-Value="_wrapperField.Text" /></span>
+            <span data-truth="wrapper-id" data-key-source="id" data-member-path="_wrapperId.Text"><MdTextField id="identity-id" @bind-Value="_wrapperId.Text" /></span>
+            <span data-truth="wrapper-name" data-key-source="name" data-member-path="_wrapperName.Text"><MdTextField name="identity-name" @bind-Value="_wrapperName.Text" /></span>
+            <span data-truth="wrapper-type" data-key-source="type" data-member-path="-"><MdTextField @bind-Value="Model().Tail" /></span>
+        }
+    </text>;
+    private RenderFragment Loop(int count) => @<text>
+        @foreach (var item in _items.Take(count))
+        {
+            <span data-truth="@($"loop-{Array.IndexOf(_items, item):000}")" data-key-source="memberPath" data-member-path="item.Text"><MdTextField @bind-Value="item.Text" /></span>
+        }
+    </text>;
+}

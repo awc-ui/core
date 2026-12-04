@@ -1,0 +1,30 @@
+{
+  "$comment": "Story 8.5c. Inline, Shell-hosted Interactive Server preview. The wire value is canonical uppercase hex; only mdChange updates the model.",
+  "docs": "An inline color picker for Interactive Server. It binds a canonical uppercase hex color (#RRGGBB or #RRGGBBAA) when the user commits. Omit Value to start with Core’s default color. Popover and trigger content are deferred.",
+  "mode": "shell",
+  "base": "MdInputBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "ariaLabelProp": { "class": "consumer", "name": "AriaLabel" },
+    "dismissOnOutsideClick": { "deferred": "Popover dismissal requires Razor slot and overlay qualification." },
+    "format": { "deferred": "The inline preview fixes the format to hex for an invariant model and preset contract." },
+    "open": { "deferred": "Popover state requires Razor slot and overlay qualification." },
+    "presets": { "class": "semantic", "owner": "typed preset projection", "parameter": false },
+    "showInputs": { "class": "consumer", "docs": "Show the RGB channel inputs and, when Alpha is true, the opacity input." },
+    "value": { "class": "bound" },
+    "variant": { "deferred": "The preview is inline. Popover mode requires Razor slot and overlay qualification." }
+  },
+  "events": {
+    "mdChange": { "class": "value", "cancel": "none", "parameter": false },
+    "mdInput": { "deferred": "Drag and editor drafts stay in the browser until a Core commit." },
+    "mdOpenChange": { "deferred": "Popover events require Razor slot and overlay qualification." }
+  },
+  "slots": {
+    "trigger": { "deferred": "Popover trigger content requires Razor slot and overlay qualification." }
+  },
+  "methods": {
+    "close": { "deferred": "Popover methods require Razor slot and overlay qualification." },
+    "show": { "deferred": "Popover methods require Razor slot and overlay qualification." }
+  }
+}

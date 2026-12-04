@@ -1,0 +1,63 @@
+{
+  "mode": "shell",
+  "base": "MdInputBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "announceResults": { "deferred": "Result announcements require a managed results surface." },
+    "debounce": { "class": "consumer", "type": "int", "reason": "The preview expresses the Core debounce interval in whole milliseconds." },
+    "density": { "deferred": "The preview uses the default bar density." },
+    "dismissOnOutsideClick": { "deferred": "The preview retains Core's default outside-click behavior." },
+    "elevation": { "deferred": "The preview uses the default bar elevation." },
+    "escapeCloses": { "deferred": "The preview retains Core's default Escape behavior." },
+    "fullWidth": { "deferred": "Wide bar styling requires separate layout qualification." },
+    "initialFocus": { "deferred": "The preview retains the default focus policy. Use FocusAsync to focus the input." },
+    "layout": { "deferred": "The preview fixes the layout to docked. Full-screen focus and scroll management require separate qualification." },
+    "leadingIcon": { "deferred": "The preview uses Core's built-in search glyph." },
+    "loading": { "class": "consumer", "docs": "Shows the Core loading indicator while the application is searching." },
+    "loadingLabel": { "deferred": "The preview uses Core's default loading label." },
+    "maxBlockSize": { "deferred": "Panel sizing requires a managed results surface." },
+    "noResultsLabel": { "deferred": "Result announcements require a managed results surface." },
+    "open": { "deferred": "Core owns panel state. Use ShowAsync, CloseAsync or ToggleAsync for imperative changes." },
+    "openLeadingIcon": { "deferred": "The preview uses Core's built-in open affordance." },
+    "resultsLabel": { "deferred": "Result announcements require a managed results surface." },
+    "scrollShadow": { "deferred": "Result scrolling requires a managed results surface." },
+    "showClearButton": { "deferred": "The preview keeps Core's built-in clear affordance. Clearing updates Value through mdInput." },
+    "throttle": { "deferred": "The preview exposes the Core trailing Debounce interval." },
+    "trigger": { "deferred": "The preview fixes the trigger to the built-in bar." },
+    "triggerElement": { "deferred": "External element references require separate ownership and focus qualification." },
+    "triggerFor": { "deferred": "External triggers require separate ownership and focus qualification." },
+    "triggerIcon": { "deferred": "Icon triggers require separate qualification." },
+    "value": { "class": "bound", "type": "string", "reason": "The preview binds the immediate, untrimmed Core input value." },
+    "variant": { "deferred": "The preview uses Core's default contained bar." },
+    "voiceSearch": { "deferred": "Microphone permission and streaming transcripts require separate qualification." }
+  },
+  "events": {
+    "mdChange": { "class": "command", "cancel": "none" },
+    "mdClear": { "deferred": "Core's clear action is reflected by the immediate Value binding and the search notification." },
+    "mdClose": { "deferred": "Use WhenClosedAsync for Core's close-cycle completion." },
+    "mdInput": { "class": "value", "cancel": "none", "parameter": false },
+    "mdLeadingIconClick": { "deferred": "Custom leading affordances and their events require slot qualification." },
+    "mdOpen": { "deferred": "Panel lifecycle notifications require separate qualification." },
+    "mdSearch": { "class": "notification", "frequency": "every", "cancel": "none", "docs": "Reports Core’s debounced, trimmed and deduplicated query. Enter and clearing flush pending search immediately." },
+    "mdSubmit": { "class": "command", "cancel": "none" },
+    "mdTrailingIconClick": { "deferred": "Custom trailing affordances require slot qualification." },
+    "mdVoice": { "deferred": "Voice search and streaming transcripts require separate qualification." }
+  },
+  "slots": {
+    "leading": { "deferred": "The preview uses Core's built-in leading affordance." },
+    "loader": { "deferred": "The preview uses Core's built-in loading indicator." },
+    "results": { "deferred": "Slotted results require a managed ownership and keyboard-focus contract." },
+    "trailing": { "deferred": "The preview uses Core's built-in clear affordance." },
+    "trigger": { "deferred": "The preview uses the built-in docked bar trigger." }
+  },
+  "methods": {
+    "close": { "name": "CloseAsync" },
+    "focusInput": { "name": "FocusAsync" },
+    "show": { "name": "ShowAsync" },
+    "startVoice": { "deferred": "Voice search requires separate qualification." },
+    "stopVoice": { "deferred": "Voice search requires separate qualification." },
+    "toggle": { "name": "ToggleAsync" },
+    "whenClosed": { "name": "WhenClosedAsync" }
+  }
+}

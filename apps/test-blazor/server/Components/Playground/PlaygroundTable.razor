@@ -1,0 +1,53 @@
+@switch (Tag)
+{
+    case "md-table":
+    case "md-table-container":
+    case "md-table-head":
+    case "md-table-body":
+    case "md-table-foot":
+    case "md-table-row":
+    case "md-table-cell":
+    case "md-table-toolbar":
+    case "md-table-sort-label":
+    case "md-table-expand-toggle":
+    case "md-table-pagination":
+        <section class="example-content">
+            <MdTableContainer Table="_table" @bind-Sort="_sort" OnExpandRequest="change => _expanded = change.Expanded">
+                <Toolbar><MdTableToolbar Headline="Projects" SupportingText="Team workspace" /></Toolbar>
+                <Pagination><MdTablePagination Count="4" @bind-Value="_page" RowsPerPageOptions="2,4" /></Pagination>
+                <ChildContent>
+                    <MdTableHead><MdTableRow Key="heading">
+                        <MdTableCell><MdTableSortLabel Column="name" Label="Project" /></MdTableCell>
+                        <MdTableCell Text="Details" />
+                    </MdTableRow></MdTableHead>
+                    <MdTableBody>
+                        @foreach (var name in VisibleRows)
+                        {
+                            <MdTableRow @key="name" Key="@name" Details="Project workspace" Expanded="_expanded">
+                                <MdTableCell Text="@name" RowHeader="true" />
+                                <MdTableCell><MdTableExpandToggle ButtonLabel="Project details" /></MdTableCell>
+                            </MdTableRow>
+                        }
+                    </MdTableBody>
+                    <MdTableFoot><MdTableRow Key="footer"><MdTableCell Text="4 projects" /><MdTableCell Text="" /></MdTableRow></MdTableFoot>
+                </ChildContent>
+            </MdTableContainer>
+            <output data-testid="managed-value" aria-live="polite">C# model: @("page " + (_page.Page + 1) + "; sort " + _sort.Direction + "; expanded " + _expanded)</output>
+        </section>
+        break;
+}
+
+@code {
+    [Parameter, EditorRequired] public string Tag { get; set; } = "";
+    private readonly MdTableSettings _table = new() { Label = "Projects", ColumnTemplate = "1fr 100px" };
+    private MdTableSortState _sort = new("", MdTableSortDirection.None);
+    private MdTablePageState _page = new(0, 2);
+    private bool _expanded;
+    private static readonly string[] Projects = ["Aurora", "Orbit", "Atlas", "Nova"];
+    private IEnumerable<string> VisibleRows => (_sort.Direction switch
+    {
+        MdTableSortDirection.Ascending => Projects.Order(StringComparer.Ordinal),
+        MdTableSortDirection.Descending => Projects.OrderDescending(StringComparer.Ordinal),
+        _ => Projects.AsEnumerable()
+    }).Skip(_page.Page * _page.RowsPerPage).Take(_page.RowsPerPage);
+}

@@ -1,6 +1,9 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
-import { Component, Host, h, Prop, State, Watch, Event, EventEmitter, Element, Method } from '@stencil/core';
+import { Build, Component, Host, h, Prop, State, Watch, Event, EventEmitter, Element, Method, forceUpdate } from '@stencil/core';
 import { triggerRipple } from '../../utils/ripple';
+
+// Private SSR provenance, consumed by the browser instance.
+const DERIVED_LABEL = 'data-md-fab-label';
 
 @Component({ tag: 'md-fab', styleUrls: ['../../utils/initial-motion.css', 'md-fab.css'], shadow: true })
 export class MdFab {
@@ -65,23 +68,25 @@ export class MdFab {
     return this.disabled || this.softDisabled;
   }
 
-  /**
-   * Whether the CONSUMER supplied an accessible name, captured before the
-   * component ever writes one itself.
-   *
-   * render() used to read `this.el.hasAttribute('aria-label')` directly, but it
-   * also SETS that attribute — so the value was self-referential: the first
-   * render wrote aria-label from `label`, and every render after that saw the
-   * attribute present, concluded the consumer had supplied it, and removed it
-   * again. Any second render silently stripped the accessible name and the WCAG
-   * guard then warned about a name the component had just deleted.
-   */
-  private authoredAccessibleName = false;
+  private authoredAriaLabel: string | null = null;
+  private nameObserver?: MutationObserver;
+
+  /** A mutation is authorship, even when its text equals the derived label. */
+  private captureAuthoredName(records: MutationRecord[]) {
+    if (records.some(record => record.attributeName === 'aria-label')) {
+      this.authoredAriaLabel = this.el.getAttribute('aria-label');
+    }
+  }
 
   componentWillLoad() {
     beginInitialInteractionMotion(this);
-    this.authoredAccessibleName =
-      this.el.hasAttribute('aria-label') || this.el.hasAttribute('aria-labelledby');
+    const derived = this.el.getAttribute(DERIVED_LABEL);
+    const current = this.el.getAttribute('aria-label');
+    // Only explicit SSR provenance grants ownership. Comparing its recorded
+    // value protects an author replacement made before upgrade; equality with
+    // the label prop alone never establishes ownership.
+    this.authoredAriaLabel = derived !== null && current === derived ? null : current;
+    if (!Build.isServer) this.el.removeAttribute(DERIVED_LABEL);
 
     // Seed from the authored light DOM. `slotchange` only fires on later
     // mutations, so a FAB written with its icon in the markup never flipped
@@ -129,6 +134,15 @@ export class MdFab {
   }
 
   componentDidRender() {
+    if (!Build.isServer && typeof MutationObserver !== 'undefined') {
+      this.nameObserver ??= new MutationObserver(records => {
+        this.captureAuthoredName(records);
+        forceUpdate(this);
+      });
+      // Observe only this host, including while detached so reconnect cannot
+      // lose authored updates. Core's own VDOM writes are excluded in render().
+      this.nameObserver.observe(this.el, { attributes: true, attributeFilter: ['aria-label', 'aria-labelledby'] });
+    }
     initialInteractionMotionRendered(this);
     this.measureLabel();
   }
@@ -168,9 +182,7 @@ export class MdFab {
   }
 
   private warnMissingAccessibleName() {
-    // Uses the AUTHORED flag, not the live attribute: by the time this runs the
-    // component may have written aria-label itself from `label`.
-    if (!this.authoredAccessibleName && !this.label) {
+    if (this.authoredAriaLabel === null && !this.el.hasAttribute('aria-labelledby') && !this.label) {
       console.warn(
         `[md-fab] WCAG 1.1.1: Icon-only FAB is missing an accessible name. ` +
         `Add aria-label or aria-labelledby to <${this.el.tagName.toLowerCase()}>.`,
@@ -195,6 +207,12 @@ export class MdFab {
   };
 
   render() {
+    // Drain author writes before a synchronous prop update, then stop observing
+    // until the host VDOM has committed so our derived writes stay ours.
+    this.captureAuthoredName(this.nameObserver?.takeRecords() ?? []);
+    this.nameObserver?.disconnect();
+    const derivedLabel = this.authoredAriaLabel === null && !this.el.hasAttribute('aria-labelledby') && this.label
+      ? this.label : undefined;
     const isEffectivelyDisabled = this.isDisabled;
     const hasLabel = !!this.label;
     // Extended unless explicitly collapsed. Default (prop unset) = extended
@@ -202,7 +220,6 @@ export class MdFab {
     const isExtended = this.extended === undefined ? hasLabel : this.extended;
     const hasIcon = !!(this.menuIcon || this.icon);
     const overridesSlottedIcon = this.menuIcon !== null && this.hasSlottedIcon;
-    const hasExplicitAriaLabel = this.authoredAccessibleName;
 
     return (
       <Host
@@ -219,7 +236,8 @@ export class MdFab {
           'md-fab--disabled': this.disabled || this.softDisabled,
         }}
         role="button"
-        aria-label={hasLabel && !hasExplicitAriaLabel ? this.label : undefined}
+        aria-label={this.authoredAriaLabel ?? derivedLabel}
+        data-md-fab-label={Build.isServer ? derivedLabel : undefined}
         aria-disabled={isEffectivelyDisabled ? 'true' : 'false'}
         tabindex={this.disabled ? '-1' : '0'}
         onClick={this.handleClick}

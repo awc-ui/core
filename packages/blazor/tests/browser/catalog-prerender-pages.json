@@ -1,0 +1,1036 @@
+[
+  {
+    "path": "/catalog-prerender/md-accordion-experimental",
+    "component": "MdAccordionExperimentalLab",
+    "tags": [
+      "md-accordion"
+    ],
+    "samples": [
+      {
+        "host": "md-accordion",
+        "visible": true,
+        "text": "Overview"
+      }
+    ],
+    "children": {
+      "md-accordion-item": 4
+    }
+  },
+  {
+    "path": "/catalog-prerender/md-app-bar-experimental",
+    "component": "MdAppBarExperimentalLab",
+    "tags": [
+      "md-app-bar"
+    ],
+    "samples": [
+      {
+        "host": "[data-testid=\"small-bar\"] md-app-bar",
+        "visible": true,
+        "text": "Project overview"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-autocomplete-experimental",
+    "component": "MdAutocompleteExperimentalLab",
+    "tags": [
+      "md-autocomplete"
+    ],
+    "samples": [
+      {
+        "host": "md-autocomplete",
+        "visible": true,
+        "selector": "input",
+        "value": "Boston"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-avatar-experimental",
+    "component": "MdAvatarExperimentalLab",
+    "tags": [
+      "md-avatar"
+    ],
+    "samples": [
+      {
+        "host": "[data-testid=\"initials-avatar\"] md-avatar",
+        "visible": true,
+        "text": "\u00c9VA",
+        "selector": "[part=\"initials\"]"
+      },
+      {
+        "host": "[data-testid=\"decorative-avatar\"] md-avatar",
+        "visible": true,
+        "text": "person",
+        "selector": "[part=\"icon\"]"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-badge-experimental",
+    "component": "MdBadgeExperimentalLab",
+    "tags": [
+      "md-badge"
+    ],
+    "samples": [
+      {
+        "host": "[data-testid=\"badge-rectangle\"] md-badge",
+        "visible": true,
+        "text": "98"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-breadcrumbs-experimental",
+    "component": "MdBreadcrumbsExperimentalLab",
+    "tags": [
+      "md-breadcrumbs"
+    ],
+    "samples": [
+      {
+        "host": "md-breadcrumbs",
+        "visible": true,
+        "text": "Routed section"
+      }
+    ],
+    "children": {
+      "md-breadcrumb-item": 1
+    }
+  },
+  {
+    "path": "/catalog-prerender/md-button-group-experimental",
+    "component": "MdButtonGroupExperimentalLab",
+    "tags": [
+      "md-button-group"
+    ],
+    "samples": [
+      {
+        "host": "md-button-group",
+        "visible": true,
+        "text": "List"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-card-experimental",
+    "component": "MdCardExperimentalLab",
+    "tags": [
+      "md-card"
+    ],
+    "samples": [
+      {
+        "host": "md-card",
+        "visible": true,
+        "text": "Open collection"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-chip-experimental",
+    "component": "MdChipExperimentalLab",
+    "tags": [
+      "md-chip"
+    ],
+    "samples": [
+      {
+        "host": "md-chip",
+        "visible": true,
+        "text": "Archived"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-color-picker-experimental",
+    "component": "MdColorPickerExperimentalLab",
+    "tags": [
+      "md-color-picker"
+    ],
+    "samples": [
+      {
+        "host": "md-color-picker",
+        "visible": true,
+        "selector": "[part=\"field-hex\"] input",
+        "value": "#126A7080"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-data-charts-experimental",
+    "component": "MdDataChartsExperimentalLab",
+    "tags": [
+      "md-area-chart",
+      "md-bar-chart",
+      "md-line-chart",
+      "md-pie-chart"
+    ],
+    "samples": [
+      {
+        "host": "md-area-chart",
+        "visible": true,
+        "attributes": {
+          "aria-label": "Area sample, Area chart."
+        },
+        "graphic": "[part=\"canvas\"]",
+        "graphicInk": "--md-sys-color-primary"
+      },
+      {
+        "host": "md-bar-chart",
+        "visible": true,
+        "attributes": {
+          "aria-label": "Bar sample, Bar chart."
+        },
+        "graphic": "[part=\"canvas\"]",
+        "graphicInk": "--md-sys-color-primary"
+      },
+      {
+        "host": "md-line-chart",
+        "visible": true,
+        "attributes": {
+          "aria-label": "Line sample, Line chart, from 10 to 40."
+        },
+        "graphic": "[part=\"canvas\"]",
+        "graphicInk": "--md-sys-color-primary"
+      },
+      {
+        "host": "md-pie-chart",
+        "visible": true,
+        "attributes": {
+          "aria-label": "Pie sample, Pie chart, with 2 slices."
+        },
+        "graphic": "[part=\"canvas\"]",
+        "graphicInk": "--md-sys-color-primary"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-date-picker-experimental",
+    "component": "MdDatePickerExperimentalLab",
+    "tags": [
+      "md-date-picker"
+    ],
+    "samples": [
+      {
+        "host": "md-date-picker",
+        "visible": true,
+        "selector": "input",
+        "value": "28.02.2024"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-dialog-preview",
+    "component": "MdDialogPreviewLab",
+    "tags": [
+      "md-dialog"
+    ],
+    "samples": [
+      {
+        "host": "[data-testid=\"first-dialog\"] md-dialog",
+        "visible": false,
+        "text": "First dialog",
+        "selector": "[part=\"container\"]"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-divider-experimental",
+    "component": "MdDividerExperimentalLab",
+    "tags": [
+      "md-divider"
+    ],
+    "samples": [
+      {
+        "host": "md-divider",
+        "visible": true,
+        "attributes": {
+          "title": "Section divider"
+        },
+        "surface": "[part=\"divider\"]"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-fab-menu-experimental",
+    "component": "MdFabMenuExperimentalLab",
+    "tags": [
+      "md-fab",
+      "md-fab-menu"
+    ],
+    "samples": [
+      {
+        "host": "md-fab",
+        "visible": true,
+        "text": "add",
+        "attributes": {
+          "aria-label": "Quick actions",
+          "extended": "false"
+        }
+      },
+      {
+        "host": "md-fab-menu",
+        "visible": false
+      }
+    ],
+    "children": {
+      "md-fab-menu-item": 1
+    }
+  },
+  {
+    "path": "/catalog-prerender/md-icon-button-experimental",
+    "component": "MdIconButtonExperimentalLab",
+    "tags": [
+      "md-icon-button"
+    ],
+    "samples": [
+      {
+        "host": "md-icon-button",
+        "visible": true,
+        "attributes": {
+          "aria-label": "Bookmark"
+        },
+        "text": "bookmark_border"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-list-experimental",
+    "component": "MdListExperimentalLab",
+    "tags": [
+      "md-list"
+    ],
+    "samples": [
+      {
+        "host": "md-list",
+        "visible": true,
+        "text": "Workspace summary"
+      }
+    ],
+    "children": {
+      "md-list-item": 1
+    }
+  },
+  {
+    "path": "/catalog-prerender/md-loading-indicator-experimental",
+    "component": "MdLoadingIndicatorExperimentalLab",
+    "tags": [
+      "md-loading-indicator"
+    ],
+    "samples": [
+      {
+        "host": "md-loading-indicator",
+        "visible": true,
+        "attributes": {
+          "aria-label": "Loading results"
+        },
+        "surface": "[part=\"shape\"]"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-menu-experimental",
+    "component": "MdMenuExperimentalLab",
+    "tags": [
+      "md-button",
+      "md-menu"
+    ],
+    "samples": [
+      {
+        "host": "awc-shell[data-awc-kind=\"md-button\"] > md-button",
+        "visible": true,
+        "text": "Project actions",
+        "baseline": "md-button"
+      },
+      {
+        "host": "md-menu",
+        "visible": false
+      }
+    ],
+    "children": {
+      "md-menu-item": 1,
+      "md-menu-item-group": 1,
+      "md-sub-menu-item": 1
+    },
+    "baseline": {
+      "md-button": "Project actions"
+    }
+  },
+  {
+    "path": "/catalog-prerender/md-meter-experimental",
+    "component": "MdMeterExperimentalLab",
+    "tags": [
+      "md-meter"
+    ],
+    "samples": [
+      {
+        "host": "md-meter",
+        "visible": true,
+        "text": "Storage used"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-multi-select-experimental",
+    "component": "MdMultiSelectExperimentalLab",
+    "tags": [
+      "md-multi-select"
+    ],
+    "samples": [
+      {
+        "host": "md-multi-select",
+        "visible": true,
+        "text": "One"
+      }
+    ],
+    "children": {
+      "md-select-option": 3
+    }
+  },
+  {
+    "path": "/catalog-prerender/md-navigation-bar-experimental",
+    "component": "MdNavigationBarExperimentalLab",
+    "tags": [
+      "md-navigation-bar"
+    ],
+    "samples": [
+      {
+        "host": "md-navigation-bar",
+        "visible": true,
+        "text": "Overview"
+      }
+    ],
+    "children": {
+      "md-navigation-tab": 7
+    }
+  },
+  {
+    "path": "/catalog-prerender/md-navigation-rail-experimental",
+    "component": "MdNavigationRailExperimentalLab",
+    "tags": [
+      "md-navigation-rail"
+    ],
+    "samples": [
+      {
+        "host": "md-navigation-rail",
+        "visible": true,
+        "text": "Overview"
+      }
+    ],
+    "children": {
+      "md-navigation-rail-tab": 6
+    }
+  },
+  {
+    "path": "/catalog-prerender/md-organization-chart-experimental",
+    "component": "MdOrganizationChartExperimentalLab",
+    "tags": [
+      "md-organization-chart"
+    ],
+    "samples": [
+      {
+        "host": "md-organization-chart",
+        "visible": true,
+        "text": "Director"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-otp-field-experimental",
+    "component": "MdOtpFieldExperimentalLab",
+    "tags": [
+      "md-otp-field"
+    ],
+    "samples": [
+      {
+        "host": "md-otp-field",
+        "visible": true,
+        "selector": "input[part~=\"cell\"]",
+        "value": ""
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-progress-indicator-experimental",
+    "component": "MdProgressIndicatorExperimentalLab",
+    "tags": [
+      "md-progress-indicator"
+    ],
+    "samples": [
+      {
+        "host": "md-progress-indicator",
+        "visible": true,
+        "attributes": {
+          "aria-valuenow": "50"
+        },
+        "surface": "[part=\"track\"]"
+      },
+      {
+        "host": "md-progress-indicator",
+        "selector": "[part=\"active-indicator\"]",
+        "visible": true,
+        "surface": "[part=\"active-indicator\"]"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-radio-experimental",
+    "component": "MdRadioExperimentalLab",
+    "tags": [
+      "md-radio"
+    ],
+    "samples": [
+      {
+        "host": "#radio-receipt",
+        "visible": true,
+        "attributes": {
+          "aria-label": "Receipt"
+        },
+        "surface": "[part=\"outer-circle\"]"
+      },
+      {
+        "host": "#shipping-radio-a",
+        "visible": true,
+        "surface": "[part=\"outer-circle\"]",
+        "attributes": {
+          "aria-checked": "true"
+        }
+      }
+    ],
+    "children": {
+      "md-radio": 8
+    },
+    "nativeRadioGroups": [
+      {
+        "name": "choice[\"]",
+        "label": "Shipping method",
+        "members": [
+          {
+            "key": "a",
+            "id": "shipping-radio-a",
+            "checked": "true"
+          },
+          {
+            "key": "hard",
+            "id": "shipping-radio-hard",
+            "checked": "false"
+          },
+          {
+            "key": "soft",
+            "id": "shipping-radio-soft",
+            "checked": "false"
+          },
+          {
+            "key": "b",
+            "id": "shipping-radio-b",
+            "checked": "false"
+          },
+          {
+            "key": "c",
+            "id": "shipping-radio-c",
+            "checked": "false"
+          }
+        ]
+      },
+      {
+        "name": "delivery",
+        "label": "Delivery choice",
+        "members": [
+          {
+            "key": "standard",
+            "id": "delivery-radio-standard",
+            "checked": "true"
+          },
+          {
+            "key": "express",
+            "id": "delivery-radio-express",
+            "checked": "false"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "/catalog-prerender/md-rating-experimental",
+    "component": "MdRatingExperimentalLab",
+    "tags": [
+      "md-rating"
+    ],
+    "samples": [
+      {
+        "host": "md-rating",
+        "visible": true,
+        "selector": "[part=\"items\"]",
+        "attributes": {
+          "aria-label": "Science fiction rating"
+        },
+        "text": "star"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-search-experimental",
+    "component": "MdSearchExperimentalLab",
+    "tags": [
+      "md-search"
+    ],
+    "samples": [
+      {
+        "host": "md-search",
+        "visible": true,
+        "attributes": {
+          "layout": "docked",
+          "trigger": "bar"
+        }
+      },
+      {
+        "host": "md-search",
+        "visible": true,
+        "selector": "input[part=\"input\"]",
+        "value": "forest"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-segmented-button-set-experimental",
+    "component": "MdSegmentedButtonSetExperimentalLab",
+    "tags": [
+      "md-segmented-button-set"
+    ],
+    "samples": [
+      {
+        "host": "md-segmented-button-set",
+        "visible": true,
+        "text": "One"
+      }
+    ],
+    "children": {
+      "md-segmented-button": 5
+    }
+  },
+  {
+    "path": "/catalog-prerender/md-sheet-preview",
+    "component": "MdSheetPreviewLab",
+    "tags": [
+      "md-side-sheet",
+      "md-bottom-sheet",
+      "md-dialog"
+    ],
+    "samples": [
+      {
+        "host": "md-side-sheet",
+        "visible": false,
+        "text": "Side sheet"
+      },
+      {
+        "host": "md-bottom-sheet",
+        "visible": false,
+        "text": "Drag the handle down"
+      },
+      {
+        "host": "md-dialog",
+        "visible": false,
+        "text": "Top dialog"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-skeleton-experimental",
+    "component": "MdSkeletonExperimentalLab",
+    "tags": [
+      "md-skeleton"
+    ],
+    "samples": [
+      {
+        "host": "md-skeleton",
+        "visible": true,
+        "surface": "[part~=\"line\"]",
+        "attributes": {
+          "aria-label": "Loading article"
+        }
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-snackbar-experimental",
+    "component": "MdSnackbarExperimentalLab",
+    "tags": [
+      "md-snackbar"
+    ],
+    "samples": [
+      {
+        "host": "[data-testid=\"archive\"] md-snackbar",
+        "visible": false,
+        "text": "File archived"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-sparkline-experimental",
+    "component": "MdSparklineExperimentalLab",
+    "tags": [
+      "md-sparkline"
+    ],
+    "samples": [
+      {
+        "host": "md-sparkline",
+        "visible": true,
+        "graphic": "[part=\"canvas\"]",
+        "attributes": {
+          "aria-label": "Sparkline, latest 9.5, range 3.25 to 9.5."
+        },
+        "graphicInk": "--md-sys-color-primary"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-split-button-experimental",
+    "component": "MdSplitButtonExperimentalLab",
+    "tags": [
+      "md-split-button"
+    ],
+    "samples": [
+      {
+        "host": "md-split-button",
+        "visible": true,
+        "text": "Save"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-status-dot-experimental",
+    "component": "MdStatusDotExperimentalLab",
+    "tags": [
+      "md-avatar",
+      "md-status-dot"
+    ],
+    "samples": [
+      {
+        "host": "[data-testid=\"inline-status\"] md-status-dot",
+        "visible": true,
+        "attributes": {
+          "aria-label": "Presence: Online"
+        },
+        "surface": ":host"
+      },
+      {
+        "host": "[data-testid=\"status-anchor\"] md-avatar",
+        "selector": "[part=\"initials\"]",
+        "visible": true,
+        "text": "AL"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-stepper-experimental",
+    "component": "MdStepperExperimentalLab",
+    "tags": [
+      "md-stepper"
+    ],
+    "samples": [
+      {
+        "host": "md-stepper",
+        "visible": true,
+        "text": "Enter your account information."
+      }
+    ],
+    "children": {
+      "md-step": 4
+    }
+  },
+  {
+    "path": "/catalog-prerender/md-switch-experimental",
+    "component": "MdSwitchExperimentalLab",
+    "tags": [
+      "md-switch"
+    ],
+    "samples": [
+      {
+        "host": "md-switch",
+        "visible": true,
+        "attributes": {
+          "aria-label": "Enable alerts"
+        },
+        "surface": "[part=\"track\"]"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-tab-panels-preview",
+    "component": "MdTabPanelsPreviewLab",
+    "tags": [
+      "md-tabs"
+    ],
+    "samples": [
+      {
+        "host": "md-tabs[aria-label=\"Project\"]",
+        "visible": true,
+        "text": "Summary"
+      },
+      {
+        "host": "md-tabs[aria-label=\"Project\"]",
+        "scope": "shell",
+        "selector": "[data-awc-tab-panels] [data-awc-child-key=\"summary\"]",
+        "visible": true,
+        "text": "<b>Summary text</b>"
+      },
+      {
+        "host": "md-tabs[aria-label=\"Legacy\"]",
+        "scope": "shell",
+        "selector": "[data-awc-tab-panels] [data-awc-child-key=\"legacy\"]",
+        "visible": true,
+        "text": "Legacy text"
+      }
+    ],
+    "children": {
+      "md-tab": 3,
+      "md-tab-panels": 1,
+      "md-tab-panel": 2
+    }
+  },
+  {
+    "path": "/catalog-prerender/md-table-controls-experimental",
+    "component": "MdTableControlsLab",
+    "tags": [
+      "md-table-container"
+    ],
+    "samples": [
+      {
+        "host": "md-table-container",
+        "visible": true,
+        "text": "Beta"
+      },
+      {
+        "host": "md-table-toolbar",
+        "visible": true,
+        "text": "Projects"
+      },
+      {
+        "host": "md-table-pagination",
+        "visible": true,
+        "text": "1\u20132"
+      }
+    ],
+    "children": {
+      "md-table-row": 3,
+      "md-table-sort-label": 1,
+      "md-table-expand-toggle": 1,
+      "md-table-toolbar": 1,
+      "md-table-pagination": 1
+    }
+  },
+  {
+    "path": "/catalog-prerender/md-table-data-experimental",
+    "component": "MdTableDataExperimentalLab",
+    "tags": [
+      "md-table-container"
+    ],
+    "samples": [
+      {
+        "host": "md-table-container",
+        "visible": true,
+        "text": "Available"
+      }
+    ],
+    "children": {
+      "md-table-head": 1,
+      "md-table-body": 1,
+      "md-table-row": 26,
+      "md-table-foot": 1
+    }
+  },
+  {
+    "path": "/catalog-prerender/md-table-experimental",
+    "component": "MdTableExperimentalLab",
+    "tags": [
+      "md-table",
+      "md-table-container"
+    ],
+    "samples": [
+      {
+        "host": "md-table",
+        "visible": true,
+        "text": "Atlas"
+      },
+      {
+        "host": "md-table-container",
+        "visible": true,
+        "text": "Stainless bolts"
+      }
+    ],
+    "children": {
+      "md-table-head": 1,
+      "md-table-body": 1,
+      "md-table-row": 3,
+      "md-table-cell": 6,
+      "md-table-foot": 1
+    }
+  },
+  {
+    "path": "/catalog-prerender/md-time-picker-experimental",
+    "component": "MdTimePickerExperimentalLab",
+    "tags": [
+      "md-time-picker"
+    ],
+    "samples": [
+      {
+        "host": "md-time-picker",
+        "visible": true,
+        "selector": "[part=\"trigger\"] input",
+        "value": "09:05"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-toolbar-experimental",
+    "component": "MdToolbarExperimentalLab",
+    "tags": [
+      "md-toolbar"
+    ],
+    "samples": [
+      {
+        "host": "md-toolbar",
+        "visible": true,
+        "text": "Write"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-tooltip-experimental",
+    "component": "MdTooltipExperimentalLab",
+    "tags": [
+      "md-button",
+      "md-tooltip"
+    ],
+    "samples": [
+      {
+        "host": "awc-shell[data-awc-kind=\"md-button\"] > md-button",
+        "visible": true,
+        "text": "Save",
+        "baseline": "md-button"
+      },
+      {
+        "host": "md-tooltip",
+        "visible": false,
+        "text": "Save your document"
+      }
+    ],
+    "children": {},
+    "baseline": {
+      "md-button": "Save"
+    }
+  },
+  {
+    "path": "/catalog-prerender/md-transfer-list-experimental",
+    "component": "MdTransferListExperimentalLab",
+    "tags": [
+      "md-transfer-list"
+    ],
+    "samples": [
+      {
+        "host": "md-transfer-list",
+        "visible": true,
+        "text": "Alpha"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/numeric-controls-experimental",
+    "component": "NumericControlsExperimentalLab",
+    "tags": [
+      "md-number-field",
+      "md-slider"
+    ],
+    "samples": [
+      {
+        "host": "md-number-field",
+        "visible": true,
+        "selector": "input",
+        "value": "1,5"
+      },
+      {
+        "host": "md-slider",
+        "visible": true,
+        "surface": "[part=\"track-inactive\"]"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-fab-experimental",
+    "component": "MdFabExperimentalLab",
+    "tags": [
+      "md-fab"
+    ],
+    "samples": [
+      {
+        "host": "md-fab",
+        "visible": true,
+        "attributes": {
+          "aria-label": "Create"
+        },
+        "text": "add"
+      }
+    ],
+    "children": {}
+  },
+  {
+    "path": "/catalog-prerender/md-tabs-experimental",
+    "component": "Awc.Blazor.Prototype.Client.TabsProduct.TabsProductLab",
+    "tags": [
+      "md-tabs"
+    ],
+    "samples": [
+      {
+        "host": "#product-tabs",
+        "visible": true,
+        "text": "Summary"
+      },
+      {
+        "host": "#product-tabs",
+        "scope": "shell",
+        "selector": "[data-awc-tab-panels] [data-awc-child-key=\"first\"]",
+        "visible": true,
+        "text": "<b>Summary as text</b>"
+      },
+      {
+        "host": "#declared-product-tabs",
+        "scope": "shell",
+        "selector": "[data-awc-tab-panels] [data-awc-child-key=\"overview\"]",
+        "visible": true,
+        "text": "Direct declaration text"
+      }
+    ],
+    "children": {
+      "md-tab": 5
+    }
+  }
+]

@@ -1,5 +1,6 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
 import { createId } from '../../utils/id';
+import { notifyFormLifecycle } from '../../utils/form-lifecycle';
 import { getValidityOf, submitFormOnEnter, InlineValidationPresenter, withValidationCheck, withValidationReport } from '../../utils/form';
 import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, h } from '@stencil/core';
 
@@ -448,6 +449,7 @@ export class MdTextField {
     this.syncDisplayValue();
     if (this.inputEl) this.inputEl.value = this.displayValue;
     this.updateFormValue();
+    notifyFormLifecycle(this.el, 'formReset', this.value);
   }
 
   formDisabledCallback(disabled: boolean) {
@@ -542,11 +544,18 @@ export class MdTextField {
     this.updateValidity();
   }
 
-  formStateRestoreCallback(state: string | File | FormData | null) {
-    // browser session restore / bfcache — native inputs restore their value
-    if (typeof state === 'string') {
+  formStateRestoreCallback(state: string | File | FormData | null, mode?: 'restore' | 'autocomplete') {
+    // The browser uses the same callback for history restore and autocomplete.
+    if (typeof state !== 'string') return;
+    if (mode === 'autocomplete') {
+      if (state === this.value) return;
       this.value = state;
+      this.mdInput.emit(this.value);
+      return;
     }
+
+    this.value = state;
+    notifyFormLifecycle(this.el, 'stateRestore', this.value);
   }
 
   /**
@@ -1274,6 +1283,7 @@ export class MdTextField {
           '--md-text-field-focus-inset': `${-(Number(this.focusBorderWidth) - 1)}px`,
         } : undefined}
       >
+        <slot name="awc-browser-placeholder"></slot>
         <div
           class="md-text-field__container"
           part="container"

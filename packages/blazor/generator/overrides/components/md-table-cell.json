@@ -1,0 +1,57 @@
+{
+  "$comment": "BMAD 12.1. Interactive Server Shell and direct typed table parts. Core owns the table accessibility tree.",
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "parent": "md-table",
+  "discovery": "direct",
+  "properties": {
+    "align": {
+      "class": "consumer"
+    },
+    "colSpan": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "density": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "ellipsis": {
+      "class": "consumer"
+    },
+    "head": {
+      "class": "parent-owned"
+    },
+    "noPinIndicator": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "numeric": {
+      "class": "consumer"
+    },
+    "padding": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "pinIcon": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "rowSpan": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "scope": {
+      "class": "parent-owned"
+    },
+    "sticky": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "variant": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    }
+  },
+  "events": {},
+  "slots": {
+    "": {
+      "parameter": "Text"
+    }
+  },
+  "methods": {}
+}

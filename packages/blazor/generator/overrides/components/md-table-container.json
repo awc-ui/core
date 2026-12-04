@@ -1,0 +1,45 @@
+{
+  "$comment": "BMAD 12.1. Interactive Server Shell and direct typed table parts. Core owns the table accessibility tree.",
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "elevation": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "maxHeight": {
+      "class": "consumer"
+    },
+    "minHeight": {
+      "class": "consumer"
+    },
+    "shape": {
+      "class": "consumer"
+    },
+    "variant": {
+      "class": "consumer"
+    },
+    "vibrant": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    }
+  },
+  "events": {},
+  "slots": {
+    "": {
+      "deferred": "Use direct typed structural registrations or ordered Data. Arbitrary Razor slots remain deferred after Story 5.5."
+    },
+    "bottom": {
+      "deferred": "Use direct typed structural registrations or ordered Data. Arbitrary Razor slots remain deferred after Story 5.5."
+    },
+    "top": {
+      "deferred": "Use direct typed structural registrations or ordered Data. Arbitrary Razor slots remain deferred after Story 5.5."
+    }
+  },
+  "methods": {},
+  "hostDeclarations": [
+    "--_max-h",
+    "--_min-h",
+    "--md-table-body-max-h"
+  ]
+}

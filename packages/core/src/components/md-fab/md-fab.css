@@ -271,12 +271,12 @@
   --_icon-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-content-opacity, 0.38) * 100%), transparent);
 }
 
-:host([soft-disabled]) {
+:host([soft-disabled]:not([soft-disabled="false"])) {
   cursor: default;
   pointer-events: auto;
 }
 
-:host([soft-disabled]) .md-fab__state-layer { display: none; }
+:host([soft-disabled]:not([soft-disabled="false"])) .md-fab__state-layer { display: none; }
 
 :host(.md-fab--disabled:hover) .md-fab__state-layer,
 :host(.md-fab--disabled:active) .md-fab__state-layer,

@@ -145,6 +145,74 @@ classes, preserving field labels, padding, and fills through adoption.
 Frameworks that rewrite host classes also need the integration described in
 the [SSR guide](https://awc-ui.dev/frameworks/ssr/).
 
+### Applying a framework snapshot
+
+Integrations can batch initial property writes in one synchronous callback.
+Core pauses interaction motion on the host and its composed descendants, then
+resumes it after the render and paint fence or on the next genuine input.
+Existing input stays in place except for writes made by the callback.
+
+```js
+import {
+  applyWithoutInteractionMotion,
+  restoreInteractionMarkers,
+} from "@awc-ui/core/interaction-motion";
+
+const applied = applyWithoutInteractionMotion(field, () => {
+  field.label = snapshot.label;
+  field.value = snapshot.value;
+});
+
+// After a DOM patch to the same live field:
+const restored = restoreInteractionMarkers(field);
+```
+
+Both calls return `false` when the host is disconnected, lacks compatible Core
+support, or is still loading. A `false` snapshot result leaves the callback
+unrun so the integration can keep its writes buffered and retry at Core
+readiness. Marker repair restores visibility and reflects Core's current motion
+state while preserving the host, its input, and its paint schedule.
+
+### Browser-only text field readout
+
+Load `@awc-ui/core/css/pre-upgrade.css` as a same-origin external
+stylesheet alongside the token stylesheet. Use this presentation when an
+integration renders a single-line text field before Core and its event capture
+are ready.
+
+```html
+<md-text-field data-awc-browser-pending>
+  <div slot="awc-browser-placeholder" data-awc-browser-placeholder="md-text-field" aria-busy="true">
+    <span data-awc-placeholder-label>Name</span>
+    <span data-awc-placeholder-value>Ada Lovelace</span>
+  </div>
+</md-text-field>
+```
+
+Render the label and value as encoded text or text nodes. Omit a secret value
+from both the text and the host markup. Keep the readout inside the live host.
+It has no form control, focus target, or draft input and reserves the width
+of its layout slot and the height of the single-line field. Core keeps the
+live editor hidden while `data-awc-browser-pending` is present.
+
+The readout defaults to the filled layout and inherits ambient density. Set
+`data-awc-placeholder-variant="outlined"` or
+`data-awc-placeholder-density="-1"` through `"-4"` to mirror the field's
+variant or explicit density. Use an empty value span for an empty field.
+Set `data-awc-placeholder-floating` when the empty field uses a floating
+label. If the field shows or reserves supporting space, include a
+`data-awc-placeholder-support` span with a text span and, optionally, a
+counter span as its children.
+
+Keep the readout present through Core hydration, the first accepted
+snapshot, and the integration's capture readiness. Apply the first snapshot
+with `applyWithoutInteractionMotion`. Once the snapshot has rendered and
+capture is eligible, remove the readout and the host's
+`data-awc-browser-pending` attribute in the same synchronous update.
+For a new interactive mount, put the readout in the marked host before
+inserting the host into the document.
+The same host becomes interactive after the handoff.
+
 ## Framework wrappers
 
 The elements work untouched anywhere, but typed wrappers give you props, events

@@ -1,0 +1,34 @@
+{
+  "$comment": "Story 8.2b. Shell-only Interactive Server preview. Core commits a finite number or null. Localized draft text stays in the browser.",
+  "mode": "shell",
+  "base": "MdInputBase",
+  "typeParameter": "TValue",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "density": { "class": "consumer", "type": "int", "reason": "Core uses whole-number density levels." },
+    "formatOptions": { "class": "consumer", "type": "string?", "reason": "Core accepts Intl.NumberFormat options as a JSON string." },
+    "name": { "class": "semantic", "owner": "forms", "parameter": false },
+    "error": { "class": "semantic", "owner": "forms", "parameter": false },
+    "errorText": { "class": "semantic", "owner": "forms", "parameter": false },
+    "value": { "class": "bound" }
+  },
+  "events": {
+    "mdChange": { "class": "value", "cancel": "none", "parameter": false },
+    "mdInput": { "deferred": "Localized draft text and intermediate values stay in the browser." },
+    "mdValidityChange": { "deferred": "Use the EditContext validation state." }
+  },
+  "slots": {},
+  "methods": {
+    "setFocus": { "name": "FocusAsync" },
+    "select": { "name": "SelectAsync" },
+    "commitDraft": { "deferred": "Used by the browser-side form submit coordinator." },
+    "setCommittedValue": { "deferred": "Use ResetAsync to discard drafts and supersede pending edits." },
+    "stepUp": { "deferred": "The preview exposes stepping through Core's native interactions." },
+    "stepDown": { "deferred": "The preview exposes stepping through Core's native interactions." },
+    "getValidity": { "deferred": "Use the EditContext validation state." },
+    "setCustomValidity": { "deferred": "Use the EditContext validation state." },
+    "checkValidity": { "deferred": "Use the EditContext validation state." },
+    "reportValidity": { "deferred": "Use the EditContext validation state." }
+  }
+}

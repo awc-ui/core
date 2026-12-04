@@ -115,6 +115,10 @@
       "params": ""
     },
     {
+      "name": "whenClosed",
+      "params": ""
+    },
+    {
       "name": "hide",
       "params": "reason: 'auto' | 'action' | 'close' = 'close'"
     }

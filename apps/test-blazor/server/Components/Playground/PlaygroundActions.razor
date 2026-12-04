@@ -1,0 +1,95 @@
+@switch (Tag)
+{
+    case "md-button":
+        <section class="example-content">
+            <MdButton Text="Save project" OnClick="Record" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-icon-button":
+        <section class="example-content">
+            <MdIconButton Icon="favorite" aria-label="Favorite project" OnMdClick="Record" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-fab":
+        <section class="example-content">
+            <MdFab Label="Create project" Icon="add" OnMdClick="Record" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-split-button":
+        <section class="example-content">
+            <MdSplitButton Label="Save project" OnMdLeadingClick="Record" OnMdTrailingClick="Record" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-chip":
+        <section class="example-content">
+            <MdChip Label="Design" Icon="palette" OnMdClick="Record" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-card":
+        <section class="example-content">
+            <MdCard Content="Open the Aurora collection" Interactive="true" OnMdClick="Record" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-app-bar":
+        <section class="example-content">
+            <MdAppBar Headline="Aurora" LeadingIcon="menu" LeadingIconLabel="Open navigation" OnMdLeadingClick="Record" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-button-group":
+        <section class="example-content">
+            <MdButtonGroup Items="_actionsList" OnMdSelectionChange="Record" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-toolbar":
+        <section class="example-content">
+            <MdToolbar Items="_tools" AriaLabel="Editing tools" OnAction="Record" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-menu":
+    case "md-menu-item":
+    case "md-menu-item-group":
+    case "md-sub-menu-item":
+        <section class="example-content">
+            <MdButton id="preview-menu-anchor" Text="Project actions" />
+            <MdMenu Anchor="preview-menu-anchor">
+                <MdMenuItemGroup Key="project" Label="Project">
+                    <MdMenuItem Key="open" Headline="Open project" OnMdClick="Record" />
+                    <MdSubMenuItem Key="share" Headline="Share">
+                        <MdMenuItem Key="link" Headline="Copy link" OnMdClick="Record" />
+                    </MdSubMenuItem>
+                </MdMenuItemGroup>
+            </MdMenu>
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-fab-menu":
+    case "md-fab-menu-item":
+        <section class="example-content">
+            <div class="example-fab-menu">
+                <MdFab id="preview-fab-anchor" Label="Quick actions" Icon="add" />
+                <MdFabMenu Anchor="preview-fab-anchor" MenuLabel="Quick actions">
+                    <MdFabMenuItem Key="edit" Label="Edit" Icon="edit" OnMdClick="Record" />
+                    <MdFabMenuItem Key="share" Label="Share" Icon="share" OnMdClick="Record" />
+                </MdFabMenu>
+            </div>
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+}
+
+@code {
+    [Parameter, EditorRequired] public string Tag { get; set; } = "";
+    private int _actions;
+    private void Record() => _actions++;
+    private readonly MdButtonGroupItem[] _actionsList = [new("day", "Day"), new("week", "Week"), new("month", "Month")];
+    private readonly MdButtonGroupItem[] _tools = [new("undo", "Undo") { Icon = "undo" }, new("redo", "Redo") { Icon = "redo" }];
+}

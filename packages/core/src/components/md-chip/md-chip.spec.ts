@@ -549,6 +549,20 @@ describe('md-chip', () => {
       expect(page.root?.getAttribute('tabindex')).toBe('0');
     });
 
+    it('keeps the remove button focusable without allowing soft-disabled removal', async () => {
+      const page = await create('<md-chip variant="input" selectable="false" soft-disabled>Tag</md-chip>');
+      const remove = page.root?.shadowRoot?.querySelector<HTMLButtonElement>('.md-chip__remove');
+      const spy = jest.fn();
+      page.root?.addEventListener('mdRemove', spy);
+
+      expect(remove?.getAttribute('tabindex')).toBe('0');
+      expect(remove?.hasAttribute('disabled')).toBe(false);
+      expect(remove?.getAttribute('aria-disabled')).toBe('true');
+      remove?.click();
+      remove?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      expect(spy).not.toHaveBeenCalled();
+    });
+
     it('sets aria-disabled when disabled', async () => {
       const page = await create('<md-chip disabled>Content</md-chip>');
       expect(page.root?.getAttribute('aria-disabled')).toBe('true');

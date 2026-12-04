@@ -72,6 +72,27 @@ describe('md-list — keyboard', () => {
       expect(tabbableIndex(page)).toBe(0);
     });
 
+    it('keeps the active row as the roving stop when direct children reorder', async () => {
+      const page = await create();
+      await press(page, 'End');
+      const active = rows(page)[2];
+      page.root!.insertBefore(active, rows(page)[0]);
+      // The mock document does not deliver native DOM mutation records.
+      (page.rootInstance as { syncChildChanges(): void }).syncChildChanges();
+      await page.waitForChanges();
+      expect(rows(page)[tabbableIndex(page)]).toBe(active);
+    });
+
+    it('keeps only the first selected row when switching to single selection', async () => {
+      const page = await create(['One', 'Two', 'Three'], 'selection-mode="multi-select"');
+      const items = rows(page) as HTMLMdListItemElement[];
+      items[0].selected = true;
+      items[2].selected = true;
+      (page.root as HTMLMdListElement).selectionMode = 'single-select';
+      await page.waitForChanges();
+      expect(items.map(item => item.selected)).toEqual([true, false, false]);
+    });
+
     it('prevents the default so the page does not scroll', async () => {
       const page = await create();
       expect((await press(page, 'ArrowDown')).defaultPrevented).toBe(true);

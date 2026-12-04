@@ -1,0 +1,14 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "hostAttributes": ["role", "aria-label", "aria-labelledby", "aria-live", "aria-valuenow"],
+  "properties": {
+    "density": { "class": "consumer" },
+    "label": { "class": "consumer", "docs": "Accessible label for screen readers. A null, empty, or whitespace-only label uses Loading." },
+    "variant": { "class": "consumer" }
+  },
+  "events": {},
+  "slots": {},
+  "methods": {}
+}

@@ -7,7 +7,7 @@ import { createRequire } from 'node:module';
 import { supportsNode } from '../check-environment.mjs';
 import { createComponent, componentFiles } from '../create-component.mjs';
 import { classifyChange } from '../dev-docs.mjs';
-import { verifyBuildGraph } from '../verify-contributor.mjs';
+import { verifyBuildGraph, verifyBuildIsolation } from '../verify-contributor.mjs';
 
 const require = createRequire(import.meta.url);
 const ts = require('typescript');
@@ -84,7 +84,11 @@ test('docs watcher includes editable inputs and excludes generated output to pre
 
 test('graph verification rejects lost SSR output and missing theme prerequisites', () => {
   const graph = { tasks: [
-    { taskId: '@awc-ui/core#build', outputs: ['dist/**', 'hydrate/**'] },
+    {
+      taskId: '@awc-ui/core#build',
+      outputs: ['../../packages/blazor/metadata/awc-components.json', 'dist/**', 'hydrate/**'],
+      resolvedTaskDefinition: { inputs: ['../../apps/docs/src/data/components/*.json', '../blazor/stencil-output-target.ts'] },
+    },
     { taskId: '@awc-ui/storybook#build', command: 'storybook build', outputs: ['storybook-static/**'], dependencies: ['@awc-ui/core#build', '@awc-ui/theme#build'] },
     { taskId: '@awc-ui/docs#build', dependencies: ['@awc-ui/core#build', '@awc-ui/theme#build', '@awc-ui/docs#generate-data'] },
   ] };
@@ -92,10 +96,48 @@ test('graph verification rejects lost SSR output and missing theme prerequisites
   const noHydrate = structuredClone(graph);
   noHydrate.tasks[0].outputs = ['dist/**'];
   assert.throws(() => verifyBuildGraph(noHydrate), /hydrate/);
+  for (const input of graph.tasks[0].resolvedTaskDefinition.inputs) {
+    const noInput = structuredClone(graph);
+    noInput.tasks[0].resolvedTaskDefinition.inputs = noInput.tasks[0].resolvedTaskDefinition.inputs.filter(item => item !== input);
+    assert.throws(() => verifyBuildGraph(noInput), new RegExp(`inputs must include ${input.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
+  }
+  const noMetadata = structuredClone(graph);
+  noMetadata.tasks[0].outputs = ['dist/**', 'hydrate/**'];
+  assert.throws(() => verifyBuildGraph(noMetadata), /Blazor metadata output/);
   const noTheme = structuredClone(graph);
   noTheme.tasks[2].dependencies = ['@awc-ui/core#build', '@awc-ui/docs#generate-data'];
   assert.throws(() => verifyBuildGraph(noTheme), /theme/);
   const duplicate = structuredClone(graph);
   duplicate.tasks[1].command = 'pnpm --filter @awc-ui/core build && storybook build';
   assert.throws(() => verifyBuildGraph(duplicate), /must not rebuild/);
+});
+
+test('isolation verification rejects dotnet in turbo tasks and a Blazor test without Core', () => {
+  const graph = { tasks: [
+    { taskId: '@awc-ui/core#build', command: 'stencil build', dependencies: ['@awc-ui/tokens#build'] },
+    { taskId: '@awc-ui/blazor#build', command: '<NONEXISTENT>', dependencies: ['@awc-ui/core#build'], outputs: ['src/Awc.Blazor/wwwroot/dist/**'] },
+    { taskId: '@awc-ui/blazor#test', command: 'node --test tests/ssr/*.test.mjs tests/quarantine.test.mjs', dependencies: ['@awc-ui/core#build'] },
+  ] };
+  assert.doesNotThrow(() => verifyBuildIsolation(graph));
+  const dotnetTest = structuredClone(graph);
+  dotnetTest.tasks[2].command = 'node --test tests/ssr/*.test.mjs && dotnet test --solution Awc.Blazor.slnx';
+  assert.throws(() => verifyBuildIsolation(dotnetTest), /must not invoke dotnet/);
+  const dotnetBuild = structuredClone(graph);
+  dotnetBuild.tasks[1].command = 'dotnet build Awc.Blazor.slnx';
+  assert.throws(() => verifyBuildIsolation(dotnetBuild), /must not invoke dotnet/);
+  const noCore = structuredClone(graph);
+  noCore.tasks[2].dependencies = [];
+  assert.throws(() => verifyBuildIsolation(noCore), /core#build/);
+  const noTest = structuredClone(graph);
+  noTest.tasks.pop();
+  assert.throws(() => verifyBuildIsolation(noTest), /Missing test task/);
+  const staleOutputs = structuredClone(graph);
+  staleOutputs.tasks[1].outputs = ['dist/**'];
+  assert.throws(() => verifyBuildIsolation(staleOutputs), /outputs must include src\/Awc\.Blazor\/wwwroot\/dist/);
+  const noOutputs = structuredClone(graph);
+  delete noOutputs.tasks[1].outputs;
+  assert.throws(() => verifyBuildIsolation(noOutputs), /outputs must include/);
+  const noBuild = structuredClone(graph);
+  noBuild.tasks.splice(1, 1);
+  assert.throws(() => verifyBuildIsolation(noBuild), /Missing build task @awc-ui\/blazor#build/);
 });

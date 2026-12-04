@@ -1,0 +1,64 @@
+{
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "parent": "md-menu",
+  "discovery": "direct",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "badge": {
+      "class": "consumer"
+    },
+    "disabled": {
+      "class": "consumer"
+    },
+    "divider": {
+      "class": "consumer"
+    },
+    "gap": {
+      "class": "consumer"
+    },
+    "headline": {
+      "class": "consumer"
+    },
+    "supportingText": {
+      "class": "consumer"
+    },
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core uses integer density levels -4 through 0."
+    },
+    "openDelay": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core uses milliseconds."
+    },
+    "closeDelay": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core uses milliseconds."
+    }
+  },
+  "events": {
+    "mdClick": {
+      "class": "command",
+      "cancel": "none",
+      "detail": "{ key: string; }",
+      "reason": "The managed command carries the stable key and committed state from the originating item."
+    }
+  },
+  "slots": {
+    "leading-icon": {
+      "deferred": "Use typed declarations or the corresponding string/icon parameter in the Interactive Server preview."
+    },
+    "submenu": {
+      "deferred": "Use typed declarations or the corresponding string/icon parameter in the Interactive Server preview."
+    }
+  },
+  "methods": {
+    "collapse": {
+      "deferred": "Core owns nested branch collapse. Imperative child commands await qualification."
+    }
+  }
+}

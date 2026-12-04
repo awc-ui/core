@@ -1,0 +1,115 @@
+@page "/packed-form"
+@rendermode __RENDER_MODE__
+@using Microsoft.AspNetCore.Components.Forms
+
+<h1 id="packed-form-runtime" data-renderer="@RendererInfo.Name"
+    data-dotnet-major="@Environment.Version.Major"
+    data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">Packed form</h1>
+
+<section id="packed-theme" class="packed-theme" data-theme="@_theme" data-custom-primary="@(_customPrimary ? "true" : "false")">
+<EditForm Model="_profile" OnValidSubmit="Save" FormName="packed-profile">
+    <MdTextField Disabled="_fieldsDisabled" Density="@_density" Label="@(_renamed ? "Profile name" : "Name")" Required="@(_required ?? false)"
+                 @bind-Value="_profile.Name" OnMdChange="ObserveText" aria-describedby="@DescriptionId" />
+    <MdCheckbox Disabled="_fieldsDisabled" Density="@_density" Label="@(_renamed ? "Confirm profile terms" : "Accept terms")"
+                Required="@(_required ?? true)"
+                @bind-Value="_profile.Accepted" OnMdChange="ObserveCheckbox" aria-describedby="@DescriptionId" />
+    <MdSelect TValue="ProfileRegion?" Disabled="_fieldsDisabled" Density="@_density" Label="@(_renamed ? "Shipping region" : "Region")"
+              Required="@(_required ?? false)" @bind-Value="_profile.Region" OnMdChange="ObserveSelect" aria-describedby="@DescriptionId">
+        <MdSelectOption Value="West" Label="Western region" />
+        <MdSelectOption Value="East" Label="Eastern region" />
+    </MdSelect>
+    <MdButton Density="@_density" Text="@(_renamed ? "Save updated profile" : "Save profile")" Disabled="_saveDisabled"
+              Type="MdButtonType.Submit" Value="save-profile" OnMdClick="ObserveButton" aria-describedby="@DescriptionId" />
+</EditForm>
+</section>
+<button type="button" @onclick="ToggleTheme">Toggle theme</button>
+<button type="button" @onclick="ToggleToken">Toggle primary token</button>
+<button type="button" @onclick="ToggleDensity">Toggle density</button>
+<button type="button" @onclick="ChangeDescription">Change description</button>
+<button type="button" @onclick="() => _renamed = !_renamed">Rename form controls</button>
+<button type="button" @onclick="() => _fieldsDisabled = !_fieldsDisabled">Toggle field availability</button>
+<button type="button" @onclick="() => _saveDisabled = !_saveDisabled">Toggle save availability</button>
+<button type="button" @onclick="UseEmptyProfile">Use empty profile</button>
+<button type="button" @onclick="() => _required = _required != true">Toggle required fields</button>
+<p id="profile-help">Help for this profile</p>
+@if (_description == 1)
+{
+    <p id="profile-help-replacement">Updated profile help</p>
+}
+
+<output id="profile-draft">@FormatProfile()</output>
+<output id="profile-saved">@_saved</output>
+<output id="profile-save-count">@_saveCount</output>
+<output id="profile-text-event">@_textEvent</output>
+<output id="profile-checkbox-event">@_checkboxEvent</output>
+<output id="profile-select-event">@_selectEvent</output>
+<output id="profile-button-event">@_buttonEvent</output>
+<output id="profile-button-event-count">@_buttonEventCount</output>
+<a href="packed-field">Return to packed field</a>
+
+@code {
+    private readonly Profile _profile = new();
+    private string _saved = "";
+    private string _theme = "light";
+    private bool _customPrimary;
+    private int _density;
+    private int _description;
+    private bool _renamed;
+    private bool _fieldsDisabled;
+    private bool _saveDisabled;
+    private bool? _required;
+    private int _saveCount;
+    private int _buttonEventCount;
+    private string? _textEvent;
+    private string? _checkboxEvent;
+    private string? _selectEvent;
+    private string? _buttonEvent;
+    private string? DescriptionId => _description switch
+    {
+        0 => "profile-help",
+        1 => "profile-help-replacement",
+        _ => null,
+    };
+
+    private void ToggleTheme() => _theme = _theme == "light" ? "dark" : "light";
+
+    private void ToggleToken() => _customPrimary = !_customPrimary;
+
+    private void ToggleDensity() => _density = _density == 0 ? -2 : 0;
+    private void ChangeDescription() => _description++;
+
+    private string FormatProfile() => $"{_profile.Name} | {_profile.Accepted} | {_profile.Region}";
+
+    private void ObserveText(MdTextFieldChangeEventArgs args) => _textEvent = args.Value;
+    private void ObserveCheckbox(MdCheckboxChangeEventArgs args) => _checkboxEvent = $"{args.Checked} | {args.Indeterminate}";
+    private void ObserveSelect(MdSelectChangeEventArgs args) => _selectEvent = args.Value;
+
+    private void ObserveButton(MdButtonClickEventArgs args)
+    {
+        _buttonEvent = args.Value;
+        _buttonEventCount++;
+    }
+
+    private void Save()
+    {
+        _saved = FormatProfile();
+        _saveCount++;
+    }
+
+    private void UseEmptyProfile()
+    {
+        _profile.Name = "";
+        _profile.Accepted = false;
+        _profile.Region = null;
+        _required = false;
+    }
+
+    private sealed class Profile
+    {
+        public string? Name { get; set; } = "Initial profile";
+        public bool Accepted { get; set; }
+        public ProfileRegion? Region { get; set; } = ProfileRegion.West;
+    }
+
+    private enum ProfileRegion { West, East }
+}

@@ -76,6 +76,56 @@ describe('md-split-button interaction', () => {
     expect(trail).toHaveReceivedEventDetail({ checked: true });
   }, 60000);
 
+  it('vetoes pointer and keyboard activation per segment before state and public events', async () => {
+    const page = await newE2EPage();
+    await page.setContent('<md-split-button id="sb" label="Save"></md-split-button>');
+    const lead = await page.spyOnEvent('mdLeadingClick');
+    const trail = await page.spyOnEvent('mdTrailingClick');
+
+    await page.evaluate(() => {
+      const host = document.querySelector<HTMLMdSplitButtonElement>('#sb')!;
+      host.dataset.activationLog = '[]';
+      host.dataset.veto = 'leading';
+      host.addEventListener('awc-split-button-activate', event => {
+        const { part } = (event as CustomEvent).detail;
+        const log = JSON.parse(host.dataset.activationLog!);
+        log.push([part, host.trailingChecked]);
+        host.dataset.activationLog = JSON.stringify(log);
+        if (host.dataset.veto === part) event.preventDefault();
+      });
+
+    });
+
+    await (await page.find(leadingSel)).click();
+    await (await page.find(trailingSel)).click();
+    await page.waitForChanges();
+    expect(lead).toHaveReceivedEventTimes(0);
+    expect(trail).toHaveReceivedEventTimes(1);
+    expect(trail).toHaveReceivedEventDetail({ checked: true });
+
+    await page.evaluate(() => {
+      const host = document.querySelector<HTMLMdSplitButtonElement>('#sb')!;
+      host.dataset.veto = 'trailing';
+      host.shadowRoot!.querySelector<HTMLButtonElement>('[part="trailing"]')!.focus();
+    });
+    await page.keyboard.press(' ');
+    await page.waitForChanges();
+    expect(trail).toHaveReceivedEventTimes(1);
+    expect(await page.find('#sb')).toHaveAttribute('trailing-checked');
+    expect((await page.find(trailingSel)).getAttribute('aria-expanded')).toBe('true');
+
+    await page.evaluate(() => {
+      document.querySelector('#sb')!.shadowRoot!.querySelector<HTMLButtonElement>('[part="leading"]')!.focus();
+    });
+    await page.keyboard.press('Enter');
+    await page.waitForChanges();
+    expect(lead).toHaveReceivedEventTimes(1);
+    expect(trail).toHaveReceivedEventTimes(1);
+    expect(await page.evaluate(() =>
+      JSON.parse(document.querySelector<HTMLElement>('#sb')!.dataset.activationLog!),
+    )).toEqual([['leading', false], ['trailing', false], ['trailing', true], ['leading', true]]);
+  }, 60000);
+
   it('disabled blocks both click and keyboard activation', async () => {
     const page = await newE2EPage();
     await page.setContent(`<md-split-button id="sb" label="Save" disabled></md-split-button>`);

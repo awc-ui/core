@@ -1,0 +1,28 @@
+{
+  "$comment": "Golden fixtures for `submitRequested`. Each valid message parses and re-serializes to JSON structurally equal to `canonical` when present, else to itself. Each invalid text is rejected by both suites, which both report `member` as where it failed; a `dotnetOnly` entry (a duplicate member name, which JSON.parse cannot see) is checked by the .NET suite only.",
+  "type": "submitRequested",
+  "direction": "toDotNet",
+  "valid": [
+    {"name":"without a submitter","message":{"type":"submitRequested","formKey":"checkout"}},
+    {"name":"with an Md submitter","message":{"type":"submitRequested","formKey":"checkout","submitter":"fedcba9876543210fedcba9876543210"}},
+    {"name":"with a submit cut","message":{"type":"submitRequested","formKey":"checkout","after":{"bindingGeneration":0,"baseRevision":4,"sequence":12}}},
+    {"name":"null cut reads as absent","message":{"type":"submitRequested","formKey":"checkout","after":null},"canonical":{"type":"submitRequested","formKey":"checkout"}},
+    {"name":"null submitter reads as absent","message":{"type":"submitRequested","formKey":"checkout","submitter":null},"canonical":{"type":"submitRequested","formKey":"checkout"}}
+  ],
+  "invalid": [
+    {"name":"missing formKey","direction":"toDotNet","member":"submitRequested.formKey","json":"{\"type\":\"submitRequested\"}"},
+    {"name":"formKey null","direction":"toDotNet","member":"submitRequested.formKey","json":"{\"type\":\"submitRequested\",\"formKey\":null}"},
+    {"name":"formKey empty","direction":"toDotNet","member":"submitRequested.formKey","json":"{\"type\":\"submitRequested\",\"formKey\":\"\"}"},
+    {"name":"formKey as a number","direction":"toDotNet","member":"submitRequested.formKey","json":"{\"type\":\"submitRequested\",\"formKey\":1}"},
+    {"name":"formKey as an array","direction":"toDotNet","member":"submitRequested.formKey","json":"{\"type\":\"submitRequested\",\"formKey\":[\"a\"]}"},
+    {"name":"formKey with a lone surrogate","direction":"toDotNet","member":"submitRequested.formKey","json":"{\"type\":\"submitRequested\",\"formKey\":\"a\\ud800\"}"},
+    {"name":"submitter empty","direction":"toDotNet","member":"submitRequested.submitter","json":"{\"type\":\"submitRequested\",\"formKey\":\"checkout\",\"submitter\":\"\"}"},
+    {"name":"submitter uppercase","direction":"toDotNet","member":"submitRequested.submitter","json":"{\"type\":\"submitRequested\",\"formKey\":\"checkout\",\"submitter\":\"FEDCBA9876543210FEDCBA9876543210\"}"},
+    {"name":"submitter in GUID D format","direction":"toDotNet","member":"submitRequested.submitter","json":"{\"type\":\"submitRequested\",\"formKey\":\"checkout\",\"submitter\":\"fedcba98-7654-3210-fedc-ba9876543210\"}"},
+    {"name":"submitter a number","direction":"toDotNet","member":"submitRequested.submitter","json":"{\"type\":\"submitRequested\",\"formKey\":\"checkout\",\"submitter\":1}"},
+    {"name":"cut must be an object","direction":"toDotNet","member":"submitRequested.after","json":"{\"type\":\"submitRequested\",\"formKey\":\"checkout\",\"after\":[]}"},
+    {"name":"cut needs an edit sequence","direction":"toDotNet","member":"submitRequested.after.sequence","json":"{\"type\":\"submitRequested\",\"formKey\":\"checkout\",\"after\":{\"bindingGeneration\":0,\"baseRevision\":4,\"sequence\":0}}"},
+    {"name":"unknown member","direction":"toDotNet","member":"submitRequested.*","json":"{\"type\":\"submitRequested\",\"formKey\":\"checkout\",\"extra\":1}"},
+    {"name":"duplicate formKey (.NET only)","direction":"toDotNet","member":"submitRequested.formKey","dotnetOnly":true,"json":"{\"type\":\"submitRequested\",\"formKey\":\"checkout\",\"formKey\":\"checkout\"}"}
+  ]
+}

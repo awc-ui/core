@@ -39,6 +39,14 @@
       "mutable": false
     },
     {
+      "name": "awcManagedValue",
+      "attribute": "",
+      "type": "{ readonly value: number | null",
+      "default": "",
+      "reflect": false,
+      "mutable": false
+    },
+    {
       "name": "disabled",
       "attribute": "disabled",
       "type": "boolean",

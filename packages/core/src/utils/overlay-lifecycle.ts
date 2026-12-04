@@ -1,5 +1,45 @@
 import { activateInteractionMotion } from './initial-motion';
 
+const scrollLocks = new WeakMap<Document, { count: number; restore(): void }>();
+const overflowAxes = ['overflow-x', 'overflow-y'] as const;
+
+/** A document-local lock shared by participating overlays. */
+export function acquireOverlayScrollLock(document: Document): () => void {
+  let lock = scrollLocks.get(document);
+  if (!lock) {
+    const { style } = document.body;
+    const priorityOf = (name: string) => typeof style.getPropertyPriority === 'function'
+      ? style.getPropertyPriority(name) : '';
+    const previous = overflowAxes.map(name => ({
+      name, value: style.getPropertyValue(name), priority: priorityOf(name),
+    }));
+    for (const { name } of previous) style.setProperty(name, 'hidden');
+    lock = {
+      count: 0,
+      restore() {
+        for (const { name, value, priority } of previous) {
+          if (style.getPropertyValue(name) === 'hidden' && !priorityOf(name)) {
+            style.setProperty(name, value, priority);
+          }
+        }
+      },
+    };
+    scrollLocks.set(document, lock);
+  }
+
+  const owned = lock;
+  owned.count++;
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    if (--owned.count === 0) {
+      scrollLocks.delete(document);
+      owned.restore();
+    }
+  };
+}
+
 function deferred() {
   let resolve!: () => void;
   const promise = new Promise<void>((done) => { resolve = done; });

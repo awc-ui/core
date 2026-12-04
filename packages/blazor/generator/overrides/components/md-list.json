@@ -1,0 +1,83 @@
+{
+  "$comment": "BMAD 9.3 AD-4. Direct rows are typed registrations. Arbitrary Razor slots remain deferred after Story 5.5.",
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostAttributes": [
+    "role",
+    "aria-label",
+    "aria-labelledby",
+    "aria-multiselectable"
+  ],
+  "properties": {
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core uses whole density levels from -4 through 0."
+    },
+    "interactionMode": {
+      "deferred": "Arbitrary trailing controls and multi-action focus are outside the qualified typed slots."
+    },
+    "label": {
+      "class": "consumer"
+    },
+    "labelledby": {
+      "class": "consumer",
+      "name": "LabelledBy"
+    },
+    "listStyle": {
+      "class": "consumer"
+    },
+    "reorderable": {
+      "deferred": "Order is owned by the typed Items collection in this preview."
+    },
+    "roleOverride": {
+      "deferred": "The preview qualifies Core list and listbox semantics."
+    },
+    "selectionMode": {
+      "class": "consumer"
+    }
+  },
+  "events": {
+    "mdSelect": {
+      "class": "command",
+      "cancel": "none",
+      "detail": "{ key: string; selected: boolean }",
+      "reason": "Project the registered key and committed selection flag; DOM references stay in Core."
+    },
+    "mdActivate": {
+      "class": "command",
+      "cancel": "none",
+      "detail": "{ key: string }",
+      "reason": "Project the registered roving-focus key instead of a DOM reference."
+    },
+    "mdReorder": {
+      "deferred": "Order is managed by the typed Items input."
+    }
+  },
+  "slots": {
+    "": {
+      "deferred": "Use direct MdListItem registrations or the typed Items collection."
+    }
+  },
+  "methods": {
+    "activateNext": {
+      "deferred": "Raw element-returning, ordinal, or array methods are deferred; use keyed FocusItemAsync and SelectItemAsync."
+    },
+    "activatePrevious": {
+      "deferred": "Raw element-returning, ordinal, or array methods are deferred; use keyed FocusItemAsync and SelectItemAsync."
+    },
+    "getSelectedIndices": {
+      "deferred": "Raw element-returning, ordinal, or array methods are deferred; use keyed FocusItemAsync and SelectItemAsync."
+    },
+    "selectItem": {
+      "deferred": "Raw element-returning, ordinal, or array methods are deferred; use keyed FocusItemAsync and SelectItemAsync."
+    }
+  },
+  "collection": {
+    "child": "md-list-item",
+    "dataParameter": "Items",
+    "key": "Key"
+  }
+}

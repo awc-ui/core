@@ -1,0 +1,34 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostAttributes": ["role", "aria-disabled", "aria-grabbed", "tabindex"],
+  "hostDeclarations": ["transform", "z-index"],
+  "properties": {
+    "density": { "class": "consumer" },
+    "disabled": { "class": "consumer" },
+    "dragEnabled": { "deferred": "Requires the drag lifecycle and pointer-capture qualification." },
+    "fullHeight": { "class": "consumer" },
+    "fullWidth": { "class": "consumer" },
+    "interactive": { "class": "consumer" },
+    "ripple": { "class": "consumer" },
+    "softDisabled": { "class": "consumer" },
+    "variant": { "class": "consumer" }
+  },
+  "events": {
+    "mdClick": {
+      "class": "command",
+      "cancel": "snapshot",
+      "detail": "{}",
+      "reason": "The browser forwards Core activation without retaining the native MouseEvent."
+    },
+    "mdDragEnd": { "deferred": "Requires the drag lifecycle and pointer-capture qualification." },
+    "mdDragMove": { "deferred": "Requires the drag lifecycle and pointer-capture qualification." },
+    "mdDragStart": { "deferred": "Requires the drag lifecycle and pointer-capture qualification." }
+  },
+  "slots": {
+    "": { "parameter": "Content" }
+  },
+  "methods": {}
+}

@@ -60,8 +60,9 @@
   inline-size: var(--_w);
 }
 
-/* The entrance is part of the animated loading treatment. */
-:host(:is(.md-skeleton--anim-pulse, .md-skeleton--anim-wave)) {
+/* Only a newly created client placeholder blooms. SSR is already visible;
+   the separate ambient pulse/wave animations below remain available. */
+:host(:is(.md-skeleton--anim-pulse, .md-skeleton--anim-wave):not(.md-skeleton--prerendered, .md-skeleton--anim-none)) {
   animation: md-skeleton-bloom var(--_bloom-duration) var(--_bloom-easing) both;
 }
 
@@ -120,6 +121,11 @@
 
 :host([full-width]) {
   inline-size: 100%;
+}
+
+/* With only full width, the circle derives its height from the filled width. */
+:host([full-width].md-skeleton--circular:not([full-height])) .md-skeleton__shape {
+  block-size: auto;
 }
 
 :host([full-height]) {
@@ -235,20 +241,25 @@
 
 /* ==========================================================
    4. REDUCED MOTION
-   We still convey "loading" — a single dim → bright cycle at
-   1/3 amplitude, paced 2× slower so it's a clear cue without
-   strobing.
+   CSS protects the unactivated markup. Once Core is ready, its media
+   listener selects the static class, including after a DOM reconnect.
    ========================================================== */
+/* Older hydrated markup can retain an animation class from the server. */
+:host(.md-skeleton--anim-none),
+:host(.md-skeleton--anim-none) :is(.md-skeleton__shape, .md-skeleton__line) {
+  animation: none;
+}
+:host(.md-skeleton--anim-none) :is(.md-skeleton__shape, .md-skeleton__line)::after {
+  animation: none;
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  :host {
+  :host(:not([data-awc-motion-ready])),
+  :host(:not([data-awc-motion-ready])) :is(.md-skeleton__shape, .md-skeleton__line) {
     animation: none !important;
   }
-  :host(.md-skeleton--anim-pulse) .md-skeleton__shape,
-  :host(.md-skeleton--anim-pulse) .md-skeleton__line {
-    animation-duration: calc(var(--_pulse-duration) * 2);
-  }
-  .md-skeleton__shape::after,
-  .md-skeleton__line::after {
+  :host(:not([data-awc-motion-ready])) :is(.md-skeleton__shape, .md-skeleton__line)::after {
     animation: none !important;
     display: none;
   }

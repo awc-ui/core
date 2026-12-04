@@ -31,7 +31,7 @@
      icon          The SVG icon (checkmark or dash)
 
    SLOTS:
-     (none — standalone control, label provided externally)
+     awc-browser-placeholder  Reserved static readout (label provided externally)
    ========================================================== */
 
 /* ==========================================================
@@ -109,7 +109,7 @@
 }
 
 :host(.md-checkbox--disabled) .md-checkbox__ripple-layer,
-:host([soft-disabled]) .md-checkbox__ripple-layer {
+:host([soft-disabled]:not([soft-disabled="false"])) .md-checkbox__ripple-layer {
   display: none;
 }
 
@@ -312,26 +312,26 @@
 }
 
 /* Soft-disabled: disabled visuals but remains focusable */
-:host([soft-disabled]) {
+:host([soft-disabled]:not([soft-disabled="false"])) {
   cursor: default;
   pointer-events: auto;
 }
 
-:host([soft-disabled].md-checkbox--unselected) .md-checkbox__container {
+:host([soft-disabled]:not([soft-disabled="false"]).md-checkbox--unselected) .md-checkbox__container {
   border-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-content-opacity, 0.38) * 100%), transparent);
   background-color: transparent;
 }
 
-:host([soft-disabled].md-checkbox--selected) .md-checkbox__container {
+:host([soft-disabled]:not([soft-disabled="false"]).md-checkbox--selected) .md-checkbox__container {
   background-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-content-opacity, 0.38) * 100%), transparent);
   border-color: transparent;
 }
 
-:host([soft-disabled].md-checkbox--selected) .md-checkbox__icon {
+:host([soft-disabled]:not([soft-disabled="false"]).md-checkbox--selected) .md-checkbox__icon {
   color: var(--md-sys-color-surface);
 }
 
-:host([soft-disabled]) .md-checkbox__state-layer {
+:host([soft-disabled]:not([soft-disabled="false"])) .md-checkbox__state-layer {
   display: none;
 }
 
@@ -468,6 +468,15 @@
 
 .md-checkbox__support--error {
   color: var(--md-checkbox-error-text-color, var(--md-sys-color-error, #B3261E));
+}
+
+/* Keep the reserved readout in flow and the live controls hidden until handoff. */
+:host(:not([data-awc-browser-pending])) slot[name='awc-browser-placeholder'] {
+  display: none;
+}
+
+:host([data-awc-browser-pending]) :is(.md-checkbox__target, .md-checkbox__support) {
+  display: none;
 }
 
 /* ==========================================================

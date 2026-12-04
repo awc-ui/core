@@ -6690,6 +6690,13 @@ exports[`chart engine — computeBarLayout characterization is stable: polar 1`]
     "y": 0,
   },
   "polar": true,
+  "radialBounds": {
+    "height": 242.48000000000002,
+    "width": 242.48000000000002,
+    "x": 131.14,
+    "y": 38.75999999999999,
+  },
+  "radialInset": 38.76,
   "slices": [
     {
       "capEnd": true,
@@ -7042,6 +7049,13 @@ exports[`chart engine — computeBarLayout characterization is stable: polar-sta
     "y": 0,
   },
   "polar": true,
+  "radialBounds": {
+    "height": 242.48000000000002,
+    "width": 242.48000000000002,
+    "x": 131.14,
+    "y": 38.75999999999999,
+  },
+  "radialInset": 38.76,
   "slices": [
     {
       "capEnd": false,
@@ -7384,6 +7398,13 @@ exports[`chart engine — computeBarLayout characterization is stable: polar-tun
     "y": 0,
   },
   "polar": true,
+  "radialBounds": {
+    "height": 242.48000000000002,
+    "width": 242.48000000000002,
+    "x": 131.14,
+    "y": 38.75999999999999,
+  },
+  "radialInset": 38.76,
   "slices": [
     {
       "capEnd": true,

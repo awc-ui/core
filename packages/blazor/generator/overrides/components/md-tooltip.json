@@ -1,0 +1,25 @@
+{
+  "docs": "Displays a Core tooltip for an existing named trigger. Set AnchorId to the ID of an interactive element in the same root.",
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "anchor": { "class": "consumer", "name": "AnchorId" },
+    "open": { "class": "parent-owned" }
+  },
+  "events": {
+    "mdOpen": { "class": "command", "cancel": "none", "parameterless": true },
+    "mdClose": { "class": "command", "cancel": "none", "parameterless": true }
+  },
+  "slots": {
+    "": { "deferred": "Use AnchorId to reference a Razor-owned trigger in place." },
+    "content": { "deferred": "The preview supports plain text through Text." },
+    "subhead": { "deferred": "The preview supports plain text through Subhead." },
+    "actions": { "deferred": "Interactive rich actions await Razor slot and focus qualification." }
+  },
+  "methods": {
+    "show": { "name": "ShowAsync" },
+    "hide": { "name": "HideAsync" }
+  }
+}

@@ -83,7 +83,7 @@ const SUB_COMPONENT_PARENT = {
   'md-select-option': 'md-select',
   'md-step': 'md-stepper',
   'md-tab': 'md-tabs',
-  'md-tab-panel': 'md-tabs',
+  'md-tab-panel': 'md-tab-panels',
   'md-tab-panels': 'md-tabs',
   'md-table-body': 'md-table',
   'md-table-cell': 'md-table',
@@ -401,6 +401,7 @@ function parseTsx(source) {
     for (const alias of block[1].matchAll(/(?:\btype\s+)?(\w+)\s+as\s+(\w+)/g)) importAliases.set(alias[2], alias[1]);
   }
   const publicType = value => value.replace(/\b[A-Za-z_$][\w$]*\b/g, name => importAliases.get(name) ?? name);
+  const deserializedProps = new Set([...source.matchAll(/@AttrDeserialize\(\s*['"]([^'"]+)['"]\s*\)/g)].map(match => match[1]));
   let normalized = collapseMultilineProps(source);
 
   // Brace-balanced scan, NOT /@Component\(\{([^}]+)\}\)/. That pattern stops at
@@ -453,12 +454,13 @@ function parseTsx(source) {
     if (propMatch) {
       const [, decArgs, name, rawType, rawDefault] = propMatch;
       const explicitAttr = decArgs.match(/attribute:\s*'([^']+)'/)?.[1];
+      const propertyOnly = /\battribute:\s*null\b/.test(decArgs);
       const type = publicType(rawType.trim());
       component.props.push({
         name,
         // An explicit `attribute:` always wins; otherwise only derive one when
         // the type can actually round-trip through an attribute.
-        attribute: explicitAttr ?? (attributeSerialisable(type, resolveTypeAlias) ? camelToKebab(name) : ''),
+        attribute: propertyOnly ? '' : explicitAttr ?? ((deserializedProps.has(name) || attributeSerialisable(type, resolveTypeAlias)) ? camelToKebab(name) : ''),
         type,
         default: rawDefault?.trim() ?? '',
         reflect: /reflect:\s*true/.test(decArgs),
@@ -513,6 +515,13 @@ function parseTsx(source) {
     }
   }
   if (hasDefaultSlot) component.slots.unshift({ name: '(default)', description: '' });
+  // Public @slot declarations cover names supplied through a render helper,
+  // which a scan of literal <slot name="..."> markup cannot discover.
+  for (const match of source.matchAll(/^\s*\*\s+@slot\s+([A-Za-z_][\w-]*)\s*(?:-\s*)?(.*)$/gm)) {
+    if (!component.slots.some(slot => slot.name === match[1])) {
+      component.slots.push({ name: match[1], description: match[2].trim() });
+    }
+  }
 
   for (const m of source.matchAll(/part="([^"]+)"/g)) {
     const name = m[1];
@@ -823,8 +832,12 @@ async function main() {
 
     // Category lookup — every component must be mapped or we fail
     const parentTag = SUB_COMPONENT_PARENT[component.tag] ?? null;
-    const category = STORY_CATEGORY.get(component.tag)
-      ?? (parentTag ? STORY_CATEGORY.get(parentTag) : undefined);
+    let category = STORY_CATEGORY.get(component.tag);
+    // Nested declarations (tab-panel -> tab-panels -> tabs) inherit the
+    // first ancestor with a Storybook category, keeping their actual parent.
+    for (let ancestor = parentTag; !category && ancestor; ancestor = SUB_COMPONENT_PARENT[ancestor]) {
+      category = STORY_CATEGORY.get(ancestor);
+    }
     if (!category) {
       errors.push(
         `Component ${component.tag} has no category: it has no Storybook story, is not in SUB_COMPONENT_PARENT, and is not listed in NO_STORY_COMPONENTS. Add a story (preferred) or map it in scripts/generate-docs.mjs.`,

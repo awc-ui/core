@@ -1,5 +1,6 @@
 import { createId } from '../../utils/id';
-import { AttachInternals, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, h } from '@stencil/core';
+import { notifyFormLifecycle } from '../../utils/form-lifecycle';
+import { AttachInternals, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, forceUpdate, h } from '@stencil/core';
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, canAnimateInteraction, prepareInteractionUpdate } from '../../utils/initial-motion';
 import { triggerRipple } from '../../utils/ripple';
 import {
@@ -175,6 +176,15 @@ export class MdCheckbox {
     return this.disabled || this.softDisabled;
   }
 
+  private get browserPending() {
+    return this.el.hasAttribute('data-awc-browser-pending');
+  }
+
+  @Watch('data-awc-browser-pending')
+  updateBrowserPresentation() {
+    forceUpdate(this);
+  }
+
   // md-checkbox is form-associated, so it is a *labelable* element: a wrapping
   // <label> forwards clicks and names it NATIVELY — no manual closest('label')
   // wiring (which would double-toggle, since the native label click already
@@ -221,11 +231,26 @@ export class MdCheckbox {
     this.validationPresenter.reset();
     this.checked = this.initialChecked;
     this.indeterminate = this.initialIndeterminate;
+    notifyFormLifecycle(this.el, 'formReset', this.checked);
+  }
+
+  formStateRestoreCallback(state: string | File | FormData | null, mode?: 'restore' | 'autocomplete') {
+    if (typeof state !== 'string') return;
+    const restored = /^awc-checkbox:([01])([01])$/.exec(state);
+    if (!restored) return;
+    const checked = restored[1] === '1';
+    const indeterminate = restored[2] === '1';
+    const changed = checked !== this.checked || indeterminate !== this.indeterminate;
+    this.checked = checked;
+    this.indeterminate = indeterminate;
+    if (mode !== 'autocomplete') notifyFormLifecycle(this.el, 'stateRestore', this.checked);
+    else if (changed) this.mdChange.emit({ checked, indeterminate });
   }
 
   private syncFormValue() {
     // Indeterminate is a visual state only; `checked` alone decides submission.
-    setFormValue(this.internals, this.checked ? this.value : null);
+    const state = `awc-checkbox:${Number(this.checked)}${Number(this.indeterminate)}`;
+    setFormValue(this.internals, this.checked ? this.value : null, state);
     this.syncValidity();
   }
 
@@ -325,7 +350,7 @@ export class MdCheckbox {
   }
 
   private handleClick = () => {
-    if (this.isDisabled) return;
+    if (this.browserPending || this.isDisabled) return;
 
     this.prevChecked = this.checked;
     this.prevIndeterminate = this.indeterminate;
@@ -341,7 +366,7 @@ export class MdCheckbox {
   };
 
   private handleKeyDown = (e: KeyboardEvent) => {
-    if (this.isDisabled) return;
+    if (this.browserPending || this.isDisabled) return;
     if (e.key === ' ') {
       e.preventDefault();
       this.pressed = true;
@@ -352,7 +377,7 @@ export class MdCheckbox {
   };
 
   private handlePointerDown = () => {
-    if (!this.isDisabled) this.pressed = true;
+    if (!this.browserPending && !this.isDisabled) this.pressed = true;
   };
 
   private handlePointerUp = () => {
@@ -365,6 +390,7 @@ export class MdCheckbox {
   }
 
   render() {
+    const pending = this.browserPending;
     const isEffectivelyDisabled = this.isDisabled;
     const hasError = this.error || !!this.validationMessage;
     const supportingMessage = this.errorText || this.validationMessage || this.supportingText;
@@ -393,12 +419,12 @@ export class MdCheckbox {
           'md-checkbox--prev-unselected': !this.prevChecked && !this.prevIndeterminate,
           'md-checkbox--has-support': !!supportingMessage,
         }}
-        role="checkbox"
-        aria-invalid={this.invalid || hasError ? 'true' : undefined}
-        aria-checked={this.ariaCheckedValue}
-        aria-disabled={isEffectivelyDisabled ? 'true' : undefined}
-        aria-required={this.required ? 'true' : undefined}
-        tabindex={decorative ? null : this.disabled ? '-1' : '0'}
+        role={pending ? undefined : 'checkbox'}
+        aria-invalid={!pending && (this.invalid || hasError) ? 'true' : undefined}
+        aria-checked={pending ? undefined : this.ariaCheckedValue}
+        aria-disabled={!pending && isEffectivelyDisabled ? 'true' : undefined}
+        aria-required={!pending && this.required ? 'true' : undefined}
+        tabindex={pending || decorative ? null : this.disabled ? '-1' : '0'}
         onPointerDown={this.handlePointerDown}
         onPointerUp={this.handlePointerUp}
         onPointerLeave={this.handlePointerUp}
@@ -406,6 +432,7 @@ export class MdCheckbox {
         onClick={this.handleClick}
         onKeyDown={this.handleKeyDown}
       >
+        <slot name="awc-browser-placeholder"></slot>
         <span class="md-checkbox__target" part="target">
           <span class="md-checkbox__ripple-layer" aria-hidden="true">
           <md-ripple disabled={isEffectivelyDisabled}></md-ripple>

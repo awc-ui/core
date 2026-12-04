@@ -119,6 +119,14 @@
       "mutable": false
     },
     {
+      "name": "value",
+      "attribute": "",
+      "type": "string[] | null",
+      "default": "null",
+      "reflect": false,
+      "mutable": true
+    },
+    {
       "name": "defaultExpanded",
       "attribute": "default-expanded",
       "type": "string",

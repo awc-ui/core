@@ -133,7 +133,7 @@ interface MdButtonGroupChangeDetail {
 - Children **self-toggle on click first**, then the group reconciles: in
   `single-select` it deselects the others; with `required` it re-selects the
   clicked button if the click would have emptied the selection.
-- `mdSelectionChange` fires on **every** activation of a child, including one
+- `mdSelectionChange` fires on every admitted activation of a child, including one
   that leaves the selection unchanged (re-clicking the selected button in a
   `required` single-select group), in which case `added` and `removed` are both
   empty. It never fires on mount.
@@ -144,15 +144,14 @@ interface MdButtonGroupChangeDetail {
 - One tab stop for the whole group (roving tabindex). The active stop is the
   last focused or clicked child, else the selected child in `single-select`,
   else the first enabled child.
-- Role is `radiogroup` in `single-select` (with `aria-orientation="horizontal"`)
-  and `group` in `multi-select`.
+- Both selection modes use `role="group"` with toggle buttons that expose
+  `aria-pressed`.
 - `variant="standard"` adds a press flourish: the pressed button widens by a few
   pixels (3–8px per side by `size`) and its neighbours absorb the same amount,
   so the group's total width never changes. `connected` groups do not do this.
-- Children are found with `querySelectorAll('md-button, md-icon-button')`, so a
-  button nested inside a wrapper element is still selected and roved — but the
-  `::slotted()` shape rules and the flex layout only reach **direct** children,
-  so a wrapper breaks the fused corners and the sizing.
+- Use direct `md-button` and `md-icon-button` children. Direct children
+  participate in selection, roving focus, connected corners, and flex layout.
+  When a member leaves, the group restores its authored layout and tab stop.
 
 ---
 
@@ -247,15 +246,15 @@ Sourced from [M3 · Button groups · Guidelines](https://m3.material.io/componen
 ## Accessibility, RTL, density, i18n
 
 **Accessibility**
-- `radiogroup` in `single-select` (plus `aria-orientation="horizontal"`),
-  `group` in `multi-select`. Children expose `aria-pressed` through their own
-  toggle mode.
+- Both modes use `group`. Direct children expose `aria-pressed` through
+  their own toggle mode.
 - One tab stop for the cluster; arrows move within it — the expected pattern for
   a composite widget.
 - Give the group itself an `aria-label` describing what it controls
   (e.g. "Text alignment"), and every icon-only child its own `aria-label`.
-- `required` prevents an empty selection, which keeps the radiogroup semantics
-  honest.
+- `required` keeps a selection when a user activates the last selected
+  member. After structural changes it silently selects the first enabled
+  member when the selection would otherwise be empty.
 
 **RTL** — arrow-key direction follows reading order automatically, and the
 connected corner radii use logical properties so the pill ends stay on the outer

@@ -1,0 +1,136 @@
+@using System.Text.Json
+
+<PageTitle>Dialog preview</PageTitle>
+
+<main>
+    <h1>Dialog preview</h1>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+
+    <button type="button" @onclick="OpenOuter">Open first dialog</button>
+    <button type="button" @onclick="OpenInert">Stage inert dialog</button>
+    <button type="button" @onclick="EnableDialog">Enable staged dialog</button>
+    <button type="button" @onclick="() => _block = !_block">Toggle close guard</button>
+    <button type="button" @onclick="() => _fullscreen = !_fullscreen">Toggle full screen</button>
+    <button type="button" @onclick="() => RunProgrammaticClose(ResetOuter)">Reset first dialog closed</button>
+    <button type="button" @onclick="() => RunProgrammaticClose(CloseAndRemove)">Close and remove after exit</button>
+    <button type="button" @onclick="AwaitOuterExit">Wait for first dialog exit</button>
+    <p>When the first dialog is closed, either programmatic close control opens it and runs the action after two seconds.</p>
+
+    <section data-testid="first-dialog">
+        @{
+#pragma warning disable AWC1161
+        }
+        @if (_outerMounted)
+        {
+            <MdDialog @ref="_dialog" @bind-Open="_outer" Headline="First dialog"
+                      Text="The first dialog is bound independently."
+                      BodyActionLabel="Open nested dialog" OnBodyAction="OpenInner"
+                      BlockUserClose="@_block" Fullscreen="@_fullscreen" @attributes="OuterAttributes"
+                      OnCloseRequested="RecordOuter" OnClosed="OuterClosed" />
+        }
+        @{
+#pragma warning restore AWC1161
+        }
+    </section>
+    <section data-testid="nested-dialog">
+        @{
+#pragma warning disable AWC1161
+        }
+        <MdDialog @bind-Open="_inner" Headline="Nested dialog"
+                  Text="Escape closes this dialog first." OnCloseRequested="RecordInner"
+                  OnClosed="InnerClosed" />
+        @{
+#pragma warning restore AWC1161
+        }
+    </section>
+
+    <p>First dialog <output data-testid="first-state">@(_outer ? "open" : "closed")</output></p>
+    <p>Nested dialog <output data-testid="nested-state">@(_inner ? "open" : "closed")</output></p>
+    <p>User close reasons <output data-testid="commands">@JsonSerializer.Serialize(_commands)</output></p>
+    <p>Method wait <output data-testid="exit-wait">@_exitWait</output></p>
+    <p>Completed exits <output data-testid="completed">@JsonSerializer.Serialize(_completed)</output></p>
+</main>
+
+@code {
+    private bool _outer, _inner, _block, _fullscreen, _removeAfterExit;
+    private bool _outerMounted = true;
+    private bool _outerInert;
+    private IReadOnlyDictionary<string, object> OuterAttributes => _outerInert ? InertAttributes : EmptyAttributes;
+    private static readonly IReadOnlyDictionary<string, object> InertAttributes = new Dictionary<string, object> { ["inert"] = "" };
+    private static readonly IReadOnlyDictionary<string, object> EmptyAttributes = new Dictionary<string, object>();
+    private int _opening;
+    private string _exitWait = "idle";
+    private readonly List<string> _commands = [];
+    private readonly List<string> _completed = [];
+
+#pragma warning disable AWC1161
+    private MdDialog? _dialog;
+    private Task ResetOuter() => _dialog?.ResetAsync(false) ?? Task.CompletedTask;
+
+    private async Task AwaitOuterExit()
+    {
+        if (_dialog is null) return;
+        _exitWait = "waiting";
+        await _dialog.WhenClosedAsync();
+        _exitWait = "completed";
+    }
+
+#pragma warning restore AWC1161
+
+    private void OpenOuter()
+    {
+        _opening++;
+        _removeAfterExit = false;
+        _outerMounted = true;
+        _outer = true;
+    }
+
+    private void OpenInert()
+    {
+        _outerInert = true;
+        OpenOuter();
+    }
+
+    private void EnableDialog() => _outerInert = false;
+
+    private void OpenInner() => _inner = true;
+
+    private async Task RunProgrammaticClose(Func<Task> close)
+    {
+        if (!_outer)
+        {
+            OpenOuter();
+            var opening = _opening;
+            await Task.Delay(TimeSpan.FromSeconds(2));
+            if (!_outer || opening != _opening)
+            {
+                return;
+            }
+        }
+
+        await close();
+    }
+
+    private Task CloseAndRemove()
+    {
+        _removeAfterExit = true;
+        _outer = false;
+        return Task.CompletedTask;
+    }
+
+    private void RecordOuter(MdDialogCloseReason reason) => _commands.Add($"first:{reason}");
+
+    private void RecordInner(MdDialogCloseReason reason) => _commands.Add($"nested:{reason}");
+
+    private void OuterClosed()
+    {
+        _completed.Add("first");
+        if (_removeAfterExit)
+        {
+            _outerMounted = false;
+            _removeAfterExit = false;
+        }
+    }
+
+    private void InnerClosed() => _completed.Add("nested");
+}

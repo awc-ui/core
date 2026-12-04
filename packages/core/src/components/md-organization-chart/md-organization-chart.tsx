@@ -1,4 +1,4 @@
-import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
+import { beginInitialInteractionMotion, canAnimateInteraction, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
 import {
   Component,
   Host,
@@ -140,6 +140,7 @@ export class MdOrganizationChart {
 
   /** Ids whose subtree is collapsed (default: everything expanded). */
   @State() private collapsed = new Set<string>();
+  @State() private enteringGroups = new Set<string>();
   /**
    * Ids on the selection's ancestry, recomputed each render. Held on the
    * instance rather than threaded through `renderNode`'s arguments because the
@@ -156,6 +157,8 @@ export class MdOrganizationChart {
   @State() private activeId = '';
 
   private nodeMap = new Map<string, OrgChartNode>();
+  private parents = new Map<string, string>();
+  private pendingFocus?: string;
 
   componentWillLoad() {
     beginInitialInteractionMotion(this);
@@ -173,26 +176,76 @@ export class MdOrganizationChart {
     this.selection = new Set(next ?? []);
   }
 
-  /** Parse the incoming nodes, (re)build the id map, seed collapse + active. */
+  /** Index the tree and preserve local collapse state for unchanged, retained branches. */
   private syncFromNodes(input: NodeInput) {
+    const visibleBefore = this.visibleGroupIds();
     const roots = this.parseNodes(input);
+    const previous = this.nodeMap;
+    const previousParents = this.parents;
     this.nodeMap = new Map();
+    this.parents = new Map();
     const collapsed = new Set<string>();
-    const walk = (list: OrgChartNode[]) => {
+    const walk = (list: OrgChartNode[], parent?: string) => {
       for (const n of list) {
-        if (!n || n.id == null) continue;
+        if (!n || n.id == null || this.nodeMap.has(n.id)) continue;
         this.nodeMap.set(n.id, n);
-        if (n.expanded === false && n.children?.length) collapsed.add(n.id);
-        if (n.children?.length) walk(n.children);
+        if (parent !== undefined) this.parents.set(n.id, parent);
+        if (n.children?.length) {
+          const retained = previous.get(n.id);
+          const isCollapsed = retained?.children?.length && retained.expanded === n.expanded
+            ? this.collapsed.has(n.id)
+            : n.expanded === false;
+          if (isCollapsed) collapsed.add(n.id);
+          walk(n.children, n.id);
+        }
       }
     };
     walk(roots);
     this.collapsed = collapsed;
-    // Keep the roving owner valid; default to the first root.
-    if (!this.activeId || !this.nodeMap.has(this.activeId)) {
-      this.activeId = roots[0]?.id ?? '';
-    }
     this.roots = roots;
+    this.updateGroupMotion(visibleBefore);
+    this.repairActiveItem(previousParents);
+  }
+
+  private visibleGroupIds(): Set<string> {
+    return new Set([...this.nodeMap.values()]
+      .filter(node => this.hasChildren(node) && this.isExpanded(node) && this.isVisibleId(node.id))
+      .map(node => node.id));
+  }
+
+  private updateGroupMotion(visibleBefore: Set<string>) {
+    // Initial snapshots are already visible. Only a later visible-group change
+    // may enter, under the same owner/reduced-motion fence as other controls.
+    this.enteringGroups = canAnimateInteraction(this.el)
+      ? new Set([...this.visibleGroupIds()].filter(id => this.enteringGroups.has(id) || !visibleBefore.has(id)))
+      : new Set();
+  }
+
+  private onGroupAnimationDone(id: string, event: AnimationEvent) {
+    if (event.target !== event.currentTarget || !['md-org-chart-grow', 'md-org-chart-grow-h'].includes(event.animationName)) return;
+    if (!this.enteringGroups.has(id)) return;
+    const next = new Set(this.enteringGroups);
+    next.delete(id);
+    this.enteringGroups = next;
+  }
+
+  private isVisibleId(id: string): boolean {
+    if (!this.nodeMap.has(id)) return false;
+    for (let parent = this.parents.get(id); parent; parent = this.parents.get(parent)) {
+      if (this.collapsed.has(parent)) return false;
+    }
+    return true;
+  }
+
+  private repairActiveItem(previousParents = this.parents) {
+    let candidate = this.activeId;
+    while (candidate && !this.isVisibleId(candidate)) {
+      candidate = this.parents.get(candidate) ?? previousParents.get(candidate) ?? '';
+    }
+    this.activeId = candidate || this.roots[0]?.id || '';
+    if (this.el.shadowRoot?.activeElement?.getAttribute('role') === 'treeitem') {
+      this.pendingFocus = this.activeId;
+    }
   }
 
   private roots: OrgChartNode[] = [];
@@ -224,11 +277,14 @@ export class MdOrganizationChart {
 
   private toggle(node: OrgChartNode) {
     if (!this.hasChildren(node)) return;
+    const visibleBefore = this.visibleGroupIds();
     const next = new Set(this.collapsed);
     const willExpand = next.has(node.id);
     if (willExpand) next.delete(node.id);
     else next.add(node.id);
     this.collapsed = next;
+    this.updateGroupMotion(visibleBefore);
+    if (!willExpand) this.repairActiveItem();
     this.mdNodeToggle.emit({ node, expanded: willExpand });
   }
 
@@ -348,6 +404,7 @@ export class MdOrganizationChart {
 
   private handleTogglerClick = (node: OrgChartNode) => (e: MouseEvent) => {
     e.stopPropagation();
+    this.focusItem(this.itemFor(node));
     this.toggle(node);
   };
 
@@ -361,6 +418,7 @@ export class MdOrganizationChart {
 
     return (
       <li
+        key={node.id}
         role="treeitem"
         data-id={node.id}
         aria-level={level}
@@ -432,7 +490,10 @@ export class MdOrganizationChart {
                 shape="round"
                 aria-hidden="true"
                 group-tabindex={-1}
-                onPointerDown={(e: PointerEvent) => e.stopPropagation()}
+                onPointerDown={(e: PointerEvent) => {
+                  e.stopPropagation();
+                  if (e.button === 0) e.preventDefault();
+                }}
                 onClick={this.handleTogglerClick(node)}
               ></md-icon-button>
             </md-tooltip>
@@ -440,7 +501,13 @@ export class MdOrganizationChart {
         </div>
 
         {has && expanded && (
-          <ul role="group" class="md-org-chart__group" part="group">
+          <ul
+            role="group"
+            class={{ 'md-org-chart__group': true, 'md-org-chart__group--entering': this.enteringGroups.has(node.id) }}
+            part="group"
+            onAnimationEnd={(event: AnimationEvent) => this.onGroupAnimationDone(node.id, event)}
+            on-animationcancel={(event: AnimationEvent) => this.onGroupAnimationDone(node.id, event)}
+          >
             {node.children!.map((child, i) =>
               this.renderNode(child, level + 1, i + 1, node.children!.length),
             )}
@@ -687,6 +754,14 @@ export class MdOrganizationChart {
 
   componentDidRender() {
     initialInteractionMotionRendered(this);
+    const focusId = this.pendingFocus;
+    this.pendingFocus = undefined;
+    const focused = this.el.ownerDocument.activeElement;
+    if (focusId && (focused === this.el || focused === this.el.ownerDocument.body)) {
+      const node = this.nodeMap.get(focusId);
+      const item = node && this.itemFor(node);
+      if (item && this.el.shadowRoot?.activeElement !== item) item.focus({ preventScroll: true });
+    }
     this.measureTrail();
   }
 
@@ -749,6 +824,7 @@ export class MdOrganizationChart {
 
   disconnectedCallback() {
     disconnectInteractionMotion(this);
+    this.enteringGroups = new Set();
     this.resizeObserver?.disconnect();
     this.resizeObserver = undefined;
     this.el.shadowRoot

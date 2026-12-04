@@ -21,6 +21,14 @@
       "default": "0",
       "reflect": true,
       "mutable": false
+    },
+    {
+      "name": "value",
+      "attribute": "",
+      "type": "string[] | null",
+      "default": "null",
+      "reflect": false,
+      "mutable": true
     }
   ],
   "events": [
@@ -38,9 +46,7 @@
   ],
   "cssParts": [],
   "cssCustomProps": [],
-  "dependencies": [
-    "md-segmented-button"
-  ],
+  "dependencies": [],
   "dataTypes": [],
   "callableProps": [],
   "eventTypes": [],

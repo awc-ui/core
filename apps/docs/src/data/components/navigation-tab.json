@@ -83,7 +83,7 @@
       "attribute": "href",
       "type": "string",
       "default": "''",
-      "reflect": false,
+      "reflect": true,
       "mutable": false
     },
     {
@@ -139,6 +139,10 @@
   ],
   "cssParts": [
     {
+      "name": "anchor",
+      "description": ""
+    },
+    {
       "name": "icon-container",
       "description": ""
     },
@@ -155,15 +159,15 @@
       "description": ""
     },
     {
-      "name": "state-layer",
-      "description": ""
-    },
-    {
       "name": "container",
       "description": ""
     },
     {
       "name": "indicator",
+      "description": ""
+    },
+    {
+      "name": "state-layer",
       "description": ""
     }
   ],

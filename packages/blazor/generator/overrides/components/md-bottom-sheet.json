@@ -1,0 +1,82 @@
+{
+  "$comment": "BMAD 11.2 MdBottomSheet preview. Interactive Server Shell with plain text and an optional typed body action.",
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "prerender": false,
+  "support": "server-prerender",
+  "properties": {
+    "bottomDivider": {
+      "class": "consumer"
+    },
+    "closeable": {
+      "class": "consumer"
+    },
+    "contentAlign": {
+      "class": "consumer"
+    },
+    "density": {
+      "class": "consumer"
+    },
+    "headline": {
+      "class": "consumer"
+    },
+    "headlineAlign": {
+      "class": "consumer"
+    },
+    "open": {
+      "class": "core-owned"
+    },
+    "scrimDismissible": {
+      "class": "consumer"
+    },
+    "scrollShadow": {
+      "deferred": "Core retains this property for compatibility without applying a scroll shadow."
+    },
+    "sheetAriaLabel": {
+      "class": "consumer"
+    },
+    "showDragHandle": {
+      "class": "consumer"
+    },
+    "topDivider": {
+      "class": "consumer"
+    },
+    "variant": {
+      "class": "consumer"
+    }
+  },
+  "events": {
+    "mdCancel": {
+      "deferred": "Use managed Open binding and typed close callbacks."
+    },
+    "mdClose": {
+      "deferred": "Use managed Open binding and typed close callbacks."
+    },
+    "mdOpen": {
+      "deferred": "Use managed Open binding and typed close callbacks."
+    }
+  },
+  "slots": {
+    "": {
+      "deferred": "Use Text and BodyActionLabel."
+    },
+    "actions": {
+      "deferred": "Arbitrary slot content is outside the preview."
+    },
+    "close": {
+      "deferred": "Arbitrary slot content is outside the preview."
+    },
+    "headline": {
+      "deferred": "Arbitrary slot content is outside the preview."
+    }
+  },
+  "methods": {
+    "show": {
+      "deferred": "Set Open or use ResetAsync."
+    },
+    "close": {
+      "deferred": "Set Open or use ResetAsync."
+    },
+    "whenClosed": { "deferred": "Use the readiness-aware WhenClosedAsync wrapper or OnClosed." }
+  }
+}

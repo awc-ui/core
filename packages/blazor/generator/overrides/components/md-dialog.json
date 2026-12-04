@@ -1,0 +1,38 @@
+{
+  "$comment": "BMAD 11.2 Dialog preview. Body content is plain text plus an optional typed action. The component-specific preview channel manages Open independently of presentation.",
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "prerender": false,
+  "support": "server-prerender",
+  "properties": {
+    "open": { "class": "core-owned" },
+    "headline": { "class": "consumer" },
+    "icon": { "class": "consumer" },
+    "fullscreen": { "class": "consumer" },
+    "scrimDismissible": { "class": "consumer" },
+    "locale": { "class": "consumer" },
+    "closeLabel": { "class": "consumer" },
+    "cancelLabel": { "class": "consumer" },
+    "okLabel": { "class": "consumer" },
+    "divider": { "class": "consumer" },
+    "headerDivider": { "class": "consumer" },
+    "density": { "class": "consumer" }
+  },
+  "events": {
+    "mdOpen": { "deferred": "Use the managed Open binding for requested state." },
+    "mdCancel": { "deferred": "Use the typed managed OnCloseRequested command for admitted close reasons." },
+    "mdClose": { "deferred": "Use OnClosed for the end of Core exit motion." }
+  },
+  "slots": {
+    "": { "deferred": "Use Text and BodyActionLabel. Razor forms and arbitrary body content are unqualified." },
+    "actions": { "deferred": "The preview uses Core's built-in actions." },
+    "header-action": { "deferred": "Arbitrary header actions are outside the preview." },
+    "headline": { "deferred": "Use Headline." },
+    "icon": { "deferred": "Use Icon." }
+  },
+  "methods": {
+    "show": { "deferred": "Set Open or use ResetAsync." },
+    "close": { "deferred": "Set Open or use ResetAsync." },
+    "whenClosed": { "deferred": "Use the readiness-aware WhenClosedAsync wrapper or OnClosed." }
+  }
+}

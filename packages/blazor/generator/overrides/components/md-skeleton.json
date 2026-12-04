@@ -1,0 +1,31 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "hostAttributes": ["role", "aria-label", "aria-labelledby", "aria-busy", "aria-live", "aria-hidden"],
+  "hostDeclarations": ["--_w", "--_h"],
+  "properties": {
+    "animation": { "class": "consumer" },
+    "announce": { "class": "consumer" },
+    "ariaLabelProp": {
+      "class": "consumer",
+      "name": "Label",
+      "docs": "Accessible label for screen readers. A null, empty, or whitespace-only label uses Loading."
+    },
+    "density": { "class": "consumer" },
+    "fullHeight": { "class": "consumer" },
+    "fullWidth": { "class": "consumer" },
+    "height": { "class": "consumer" },
+    "lines": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "The Blazor wrapper bounds Core's text row count.",
+      "docs": "Number of text rows, from 1 through 100 inclusive. Only the text variant uses this value. Values outside this range throw ArgumentOutOfRangeException."
+    },
+    "variant": { "class": "consumer" },
+    "width": { "class": "consumer" }
+  },
+  "events": {},
+  "slots": {},
+  "methods": {}
+}

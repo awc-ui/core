@@ -11,6 +11,9 @@ import {
   Event,
   EventEmitter,
 } from '@stencil/core';
+import type { MdAccordionItem } from '../md-accordion-item/md-accordion-item';
+
+type AccordionItemElement = HTMLMdAccordionItemElement & Pick<MdAccordionItem, 'value'>;
 
 export interface MdAccordionDragDetail {
   /** Pointer X in viewport coordinates */
@@ -163,6 +166,11 @@ export class MdAccordion {
    */
   @Prop({ reflect: true }) transition: 'expressive' | 'standard' | 'fade' | 'collapse' | 'none' = 'expressive';
 
+  /** Expanded item keys. Null keeps the native, index-based expansion behavior. */
+  @Prop({ mutable: true }) value: string[] | null = null;
+
+  private applyingValue = false;
+
   /**
    * Comma-separated list of item indexes that should be expanded on
    * first render. Items with `expanded` set in their own attribute
@@ -213,10 +221,10 @@ export class MdAccordion {
    */
   @State() private dropPlaceholder: { top: number; height: number } | null = null;
 
-  private items: HTMLMdAccordionItemElement[] = [];
-  private originalOrder: HTMLMdAccordionItemElement[] = [];
+  private items: AccordionItemElement[] = [];
+  private originalOrder: AccordionItemElement[] = [];
   private dragState: {
-    item: HTMLMdAccordionItemElement;
+    item: AccordionItemElement;
     pointerId: number;
     startY: number;
     startRects: DOMRect[];
@@ -265,7 +273,8 @@ export class MdAccordion {
       // collapse. If indexes are still -1 at that moment, the listener
       // collapses every item — including the one we just expanded.
       this.assignIndexes();
-      this.applyInitialState();
+      if (this.value === null) this.applyInitialState();
+      else this.applyExpandedKeys();
       this.syncChildren();
       // Seed floating-mode position from the initial-x / initial-y props.
       if (this.floating) {
@@ -296,6 +305,10 @@ export class MdAccordion {
 
   @Watch('exclusive')
   onExclusiveChange(value: boolean) {
+    if (this.value !== null) {
+      this.applyExpandedKeys();
+      return;
+    }
     if (!value) return;
     // Switching INTO exclusive mode while multiple items are open is
     // ambiguous; we keep the first expanded item open and collapse the
@@ -309,9 +322,58 @@ export class MdAccordion {
     });
   }
 
+  @Watch('value')
+  onValueChange() {
+    if (!this.applyingValue) this.syncAssignedItems();
+  }
+
+  private syncAssignedItems = () => {
+    this.collectItems();
+    this.assignIndexes();
+    if (this.value !== null) this.applyExpandedKeys();
+    this.syncChildren();
+  };
+
+  private applyExpandedKeys() {
+    const keys = new Set(this.value ?? []);
+    let found = false;
+    this.applyingValue = true;
+    try {
+      for (const item of this.items) {
+        const expanded: boolean = item.value !== '' && keys.has(item.value) && (!this.exclusive || !found);
+        if (item.expanded !== expanded) item.expanded = expanded;
+        found ||= expanded;
+      }
+    } finally {
+      this.applyingValue = false;
+    }
+    this.syncCollapsible();
+  }
+
   @Listen('mdItemToggle')
   onChildToggle(e: CustomEvent<{ expanded: boolean; index: number }>) {
-    const { expanded, index } = e.detail;
+    if (this.applyingValue) return;
+    const { expanded } = e.detail;
+    const child = e.target === this.el ? null : e.target as AccordionItemElement | null;
+    // Ignore a nested accordion's items.
+    if (child && child.parentElement !== this.el) return;
+    const index = child ? this.items.indexOf(child) : e.detail.index;
+    if (this.value !== null) {
+      if (index < 0 || !this.items[index]?.value) return;
+      const key = this.items[index].value;
+      if (this.exclusive) {
+        this.value = expanded ? [key] : [];
+      } else {
+        const keys = new Set(this.value);
+        if (expanded) keys.add(key);
+        else keys.delete(key);
+        this.value = [...keys];
+      }
+      this.mdToggle.emit({ index, expanded,
+        expandedIndices: this.items.flatMap((item, position) => item.expanded ? [position] : []),
+      });
+      return;
+    }
     if (this.exclusive && expanded) {
       this.items.forEach((it, i) => {
         if (i !== index) it.expanded = false;
@@ -330,6 +392,8 @@ export class MdAccordion {
   onChildRequestFocus(
     e: CustomEvent<{ direction: 'next' | 'prev' | 'first' | 'last'; from: number }>,
   ) {
+    const child = e.target === this.el ? null : e.target as AccordionItemElement | null;
+    if (child && child.parentElement !== this.el) return;
     const { direction, from } = e.detail;
     if (this.items.length === 0) return;
     let target: number;
@@ -339,7 +403,14 @@ export class MdAccordion {
     else
       target =
         (from - 1 + this.items.length) % this.items.length;
-    this.items[target]?.focusHeader();
+    const step = direction === 'prev' || direction === 'last' ? -1 : 1;
+    for (let checked = 0; checked < this.items.length; checked++) {
+      if (!this.items[target].disabled) {
+        void this.items[target].focusHeader();
+        return;
+      }
+      target = (target + step + this.items.length) % this.items.length;
+    }
   }
 
   private collectItems() {
@@ -348,12 +419,12 @@ export class MdAccordion {
     // but Stencil's mock-doc (Sizzle-based) and a handful of older test
     // engines don't implement it — picking children manually keeps the
     // semantics identical and lets the component remain unit-testable.
-    const out: HTMLMdAccordionItemElement[] = [];
+    const out: AccordionItemElement[] = [];
     const children = this.el.children;
     for (let i = 0; i < children.length; i += 1) {
       const node = children[i] as HTMLElement;
       if (node && node.tagName === 'MD-ACCORDION-ITEM') {
-        out.push(node as HTMLMdAccordionItemElement);
+        out.push(node as AccordionItemElement);
       }
     }
     this.items = out;
@@ -433,7 +504,7 @@ export class MdAccordion {
   ) {
     const item = path.find(
       (n) => (n as HTMLElement)?.tagName === 'MD-ACCORDION-ITEM',
-    ) as HTMLMdAccordionItemElement | undefined;
+    ) as AccordionItemElement | undefined;
     if (!item || item.hasAttribute('disabled')) return;
 
     this.collectItems();
@@ -856,7 +927,7 @@ export class MdAccordion {
             }}
           ></div>
         )}
-        <slot></slot>
+        <slot onSlotchange={this.syncAssignedItems}></slot>
       </Host>
     );
   }

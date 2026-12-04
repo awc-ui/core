@@ -1,0 +1,159 @@
+<PageTitle>Lists lab</PageTitle>
+
+<main class="lab autocomplete-lab">
+    <header class="lab-header">
+        <h1>Lists</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="workspace-list">
+        <h2 class="card-heading" id="workspace-list">Workspace</h2>
+        @{
+#pragma warning disable AWC1145, AWC1146
+        }
+        <MdList LabelledBy="workspace-list">
+            <MdListItem @key="@("about")" Key="about" Headline="Workspace summary" SupportingText="Team updates" />
+            @foreach (var action in _actions)
+            {
+                <MdListItem Key="@action.Key" Headline="@action.Headline" Type="@MdListItemType.Button" OnMdClick="@OpenAction" />
+            }
+            <MdListItem Key="details" Headline="Workspace details" Type="@MdListItemType.Link" Href="#list-details" />
+        </MdList>
+        @{
+#pragma warning restore AWC1145, AWC1146
+        }
+        <button type="button" @onclick="InsertReview">Insert review</button>
+        <output data-testid="list-clicked">@_clicked</output>
+        <output data-testid="list-clicks">@_clicks</output>
+    </section>
+
+    <section class="control-card" aria-labelledby="filters-list">
+        <h2 class="card-heading" id="filters-list">Team filters</h2>
+        @{
+#pragma warning disable AWC1145
+        }
+        <MdList @ref="_filters" LabelledBy="filters-list" Items="@_items"
+                ListStyle="MdListListStyle.Segmented" SelectionMode="MdListSelectionMode.MultiSelect"
+                OnMdSelect="@FilterSelected" OnMdActivate="@FilterFocused" />
+        @{
+#pragma warning restore AWC1145
+        }
+        <div class="toolbar">
+            <button type="button" @onclick="ArmReverse" aria-pressed="@(_reverseOnMove ? "true" : "false")">Reverse on next focus</button>
+            <button type="button" @onclick="FocusBetaAsync">Focus Beta</button>
+            <button type="button" @onclick="SelectAlphaAsync">Toggle Alpha from .NET</button>
+            <button type="button" @onclick="RemoveGamma">Remove Gamma</button>
+        </div>
+        <output data-testid="list-selected">@_selected</output>
+        <output data-testid="list-selection-count">@_selectionCount</output>
+        <output data-testid="list-method-result">@_methodResult</output>
+    </section>
+
+    <section class="control-card" aria-labelledby="priority-list">
+        <h2 class="card-heading" id="priority-list">Project priority</h2>
+        @{
+#pragma warning disable AWC1145, AWC1146
+        }
+        <MdList LabelledBy="priority-list" SelectionMode="MdListSelectionMode.SingleSelect" OnMdSelect="@PrioritySelected">
+            @foreach (var priority in Priorities)
+            {
+                <MdListItem @key="priority.Key" Key="@priority.Key" Headline="@priority.Headline" />
+            }
+        </MdList>
+        @{
+#pragma warning restore AWC1145, AWC1146
+        }
+        <output data-testid="list-priority">@_priority</output>
+    </section>
+
+    @if (Identity)
+    {
+        <section>
+            <h2 id="razor-keyed-list">Razor-keyed rows</h2>
+            @{
+#pragma warning disable AWC1145, AWC1146
+            }
+            <MdList LabelledBy="razor-keyed-list" SelectionMode="MdListSelectionMode.SingleSelect" OnMdSelect="KeyedSelected">
+                @foreach (var entry in _keyedRows)
+                {
+                    <MdListItem @key="entry" Headline="@entry" />
+                }
+            </MdList>
+            @{
+#pragma warning restore AWC1145, AWC1146
+            }
+            <button type="button" @onclick="PrependKeyed">Prepend keyed row</button>
+            <button type="button" @onclick="ReverseKeyed">Reverse keyed rows</button>
+            <button type="button" @onclick="RemoveKeyedSibling">Remove keyed sibling</button>
+            <output data-testid="razor-keyed-selection">@_keyedSelection</output>
+        </section>
+    }
+
+    <p id="list-details">Workspace details destination</p>
+</main>
+
+@code {
+    [SupplyParameterFromQuery] public bool Identity { get; set; }
+    private string[] _keyedRows = ["Alpha", "Beta", "Gamma"];
+    private string? _keyedSelection;
+
+    private void PrependKeyed() => _keyedRows = ["Prepended", .. _keyedRows];
+    private void ReverseKeyed() => _keyedRows = _keyedRows.Reverse().ToArray();
+    private void RemoveKeyedSibling() => _keyedRows = _keyedRows.Where(name => name != "Beta").ToArray();
+    private void KeyedSelected(MdListSelectEventArgs args) => _keyedSelection = args.Key;
+
+    private static readonly MdListItemData[] Priorities = [new("routine", "Routine"), new("urgent", "Urgent")];
+    private List<MdListItemData> _actions = [new("note", "New note"), new("share", "Share note")];
+    private MdListItemData[] _items =
+    [
+        new("alpha", "Alpha"), new("beta", "Beta"), new("gamma", "Gamma"),
+        new("locked", "Locked") { Disabled = true },
+    ];
+
+#pragma warning disable AWC1145
+    private MdList? _filters;
+#pragma warning restore AWC1145
+    private string? _clicked;
+    private int _clicks;
+    private string? _selected;
+    private string? _priority;
+    private int _selectionCount;
+    private string? _methodResult;
+    private bool _reverseOnMove;
+
+    private void OpenAction(MdListItemClickEventArgs args)
+    {
+        _clicked = args.Key;
+        _clicks++;
+    }
+
+    private void InsertReview()
+    {
+        if (_actions.Any(item => item.Key == "review")) return;
+        _actions = [new("review", "Review notes"), .._actions];
+    }
+
+    private void ArmReverse() => _reverseOnMove = true;
+
+    private void FilterFocused(MdListActivateEventArgs args)
+    {
+        if (!_reverseOnMove) return;
+        _reverseOnMove = false;
+        _items = _items.Reverse().ToArray();
+    }
+
+    private void FilterSelected(MdListSelectEventArgs args)
+    {
+        _selected = args.Key + (args.Selected ? " selected" : " cleared");
+        _selectionCount++;
+    }
+
+    private void PrioritySelected(MdListSelectEventArgs args) => _priority = args.Key;
+
+    private void RemoveGamma() => _items = _items.Where(item => item.Key != "gamma").ToArray();
+
+#pragma warning disable AWC1145
+    private async Task FocusBetaAsync() => _methodResult = await _filters!.FocusItemAsync("beta") ? "focused" : "unavailable";
+    private async Task SelectAlphaAsync() => _methodResult = await _filters!.SelectItemAsync("alpha") ? "selected" : "unavailable";
+#pragma warning restore AWC1145
+}

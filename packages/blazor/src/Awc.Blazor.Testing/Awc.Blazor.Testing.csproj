@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <!--
+    Fault-injection seam for the Library's own tests and the Laboratory app's
+    test configuration (AD-2). Never packed and never referenced by a consumer.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+    <InternalsVisibleTo Include="Awc.Blazor.Tests" />
+    <!-- The lab owns these sources. The existing Testing friend can reuse the internal Shell and channel. -->
+    <Compile Include="../../../../apps/test-blazor/tabs/*.cs;../../../../apps/test-blazor/tabs/Generated/*.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../Awc.Blazor/Awc.Blazor.csproj" Condition="'$(AwcQualificationVersion)' == ''" />
+    <PackageReference Include="Awc.Blazor" Version="[$(AwcQualificationVersion)]" Condition="'$(AwcQualificationVersion)' != ''" />
+  </ItemGroup>
+</Project>

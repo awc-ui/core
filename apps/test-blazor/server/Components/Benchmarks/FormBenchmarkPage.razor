@@ -1,0 +1,24 @@
+@page "/benchmarks/forms/{Variant}/{Kind}/{Count:int}/{Size:int}"
+@using Awc.Blazor.Prototype.Client.Benchmarks
+@using Microsoft.AspNetCore.Components
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+@rendermode InteractiveServer
+
+@if (Variant is ("plain" or "core" or "wrapped") &&
+    Kind is ("text" or "select") &&
+    Count is (1 or 10 or 50 or 100) &&
+    (Kind == "text" && Size == 0 || Kind == "select" && Size is >= 2 and <= 500))
+{
+    <FormBenchmark @key="(Variant, Kind, Count, Size)" Variant="@Variant" Kind="@Kind" Count="@Count" Size="@Size" />
+}
+else
+{
+    <p>Unsupported benchmark case.</p>
+}
+
+@code {
+    [Parameter] public string Variant { get; set; } = "";
+    [Parameter] public string Kind { get; set; } = "";
+    [Parameter] public int Count { get; set; }
+    [Parameter] public int Size { get; set; }
+}

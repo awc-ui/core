@@ -73,6 +73,10 @@
   ],
   "cssParts": [
     {
+      "name": "grid",
+      "description": ""
+    },
+    {
       "name": "top",
       "description": "Wrapper around `slot[name=\"top\"]` (toolbar etc.)"
     },

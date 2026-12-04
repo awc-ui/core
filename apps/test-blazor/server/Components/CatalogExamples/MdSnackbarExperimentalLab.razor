@@ -1,0 +1,86 @@
+<PageTitle>Snackbar lab</PageTitle>
+
+<main class="lab">
+    <h1>Snackbar lab</h1>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+
+    <div class="toolbar">
+        <button type="button" @onclick="ShowArchive">Show archive notice</button>
+        <button type="button" @onclick="ShowBoth">Show both notices</button>
+        <button type="button" @onclick="ShowTimed">Show timed notice</button>
+        <button type="button">Outside control</button>
+    </div>
+
+    @{
+#pragma warning disable AWC1171
+    }
+    <div data-testid="archive">
+        <MdSnackbar @ref="_archive" Message="File archived" Action="Undo archive"
+                    Closeable AutoHide="false" AutoHideDuration="2000"
+                    DismissLabel="Dismiss archive" Position="MdSnackbarPosition.BottomStart"
+                    OnMdOpen='() => Record("archive:open")'
+                    OnMdAction="UndoArchive"
+                    OnMdClose='args => Record($"archive:{args.Reason}-reason")'
+                    OnClosed='() => Record("archive:closed")' />
+    </div>
+    <div data-testid="sync">
+        <MdSnackbar @ref="_sync" Message="Sync failed" Closeable AutoHide="false"
+                    DismissLabel="Dismiss sync" Position="MdSnackbarPosition.TopEnd"
+                    Politeness="MdSnackbarPoliteness.Assertive"
+                    OnMdOpen='() => Record("sync:open")'
+                    OnMdClose='args => Record($"sync:{args.Reason}-reason")'
+                    OnClosed='() => Record("sync:closed")' />
+    </div>
+    <div data-testid="timed">
+        <MdSnackbar @ref="_timed" Message="Preferences saved" Action="Saved details"
+                    Position="MdSnackbarPosition.BottomEnd" AutoHideDuration="800"
+                    OnMdOpen='() => Record("timed:open")'
+                    OnMdClose='args => Record($"timed:{args.Reason}-reason")'
+                    OnClosed='() => Record("timed:closed")' />
+    </div>
+    @{
+#pragma warning restore AWC1171
+    }
+
+    <output data-testid="result">@_result</output>
+    <ol data-testid="events">
+        @foreach (var entry in _events)
+        {
+            <li>@entry</li>
+        }
+    </ol>
+</main>
+
+@code {
+#pragma warning disable AWC1171
+    private MdSnackbar? _archive;
+    private MdSnackbar? _sync;
+    private MdSnackbar? _timed;
+    private string? _result;
+    private readonly List<string> _events = [];
+
+    private void Record(string entry) => _events.Add(entry);
+
+    private Task ShowArchive() => Show(_archive!);
+    private Task ShowTimed() => Show(_timed!);
+    private Task ShowBoth() => Show(_archive!, _sync!);
+
+    private async Task Show(params MdSnackbar[] notices)
+    {
+        try
+        {
+            _result = string.Join(",", await Task.WhenAll(notices.Select(notice => notice.ShowAsync())));
+        }
+        catch (AwcMethodNotReadyException)
+        {
+            _result = "not ready";
+        }
+    }
+
+    private async Task UndoArchive()
+    {
+        Record("archive:action");
+        await _archive!.HideAsync(MdSnackbarCloseReason.Action);
+    }
+#pragma warning restore AWC1171
+}

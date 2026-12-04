@@ -78,6 +78,15 @@ describe('md-navigation-bar', () => {
     });
   });
 
+  it('permits no active destination in a linked bar and hides tablist semantics', async () => {
+    const page = await create(`<md-navigation-bar active-index="-1">
+      <md-navigation-tab label="Orders" href="/orders"></md-navigation-tab>
+      <md-navigation-tab label="Profile" href="/profile"></md-navigation-tab>
+    </md-navigation-bar>`);
+    expect(page.root?.shadowRoot?.querySelector('[role="tablist"]')).toBeNull();
+    expect(page.root?.querySelector('[active]')).toBeNull();
+  });
+
   // ─── Initial selection (roving tabindex + aria-selected) ─
   describe('initial selection', () => {
     it('marks index 0 active by default', async () => {

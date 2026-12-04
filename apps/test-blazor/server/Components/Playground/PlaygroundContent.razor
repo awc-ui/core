@@ -1,0 +1,76 @@
+@switch (Tag)
+{
+    case "md-accordion":
+    case "md-accordion-item":
+        <section class="example-content">
+            <MdAccordion @bind-Value="_expanded">
+                <MdAccordionItem Key="details" HeadlineText="Project details" ContentText="A collaborative workspace for your next idea." />
+                <MdAccordionItem Key="team" HeadlineText="Team" ContentText="Ada, Grace and Alan" />
+            </MdAccordion>
+            <output data-testid="managed-value" aria-live="polite">C# model: @(string.Join(", ", _expanded))</output>
+        </section>
+        break;
+    case "md-list":
+    case "md-list-item":
+        <section class="example-content">
+            <MdList aria-label="Projects">
+                <MdListItem Key="aurora" Headline="Aurora" SupportingText="Design system" Type="MdListItemType.Button" OnMdClick="Record" />
+                <MdListItem Key="orbit" Headline="Orbit" SupportingText="Mobile workspace" Type="MdListItemType.Button" OnMdClick="Record" />
+            </MdList>
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-avatar":
+        <section class="example-content">
+            <MdAvatar Name="Ada Lovelace" />
+        </section>
+        break;
+    case "md-badge":
+        <section class="example-content">
+            <div class="example-badge">
+                <MdButton Text="Inbox" OnClick="Record" />
+                <MdBadge Value="3" aria-label="3 unread messages" />
+            </div>
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-divider":
+        <section class="example-content">
+            <p>Project overview</p>
+            <MdDivider />
+            <p>Team activity</p>
+        </section>
+        break;
+    case "md-meter":
+        <section class="example-content">
+            <MdMeter Label="Project capacity" Value="65" Max="100" ShowValue="true" />
+        </section>
+        break;
+    case "md-status-dot":
+        <section class="example-content">
+            <MdStatusDot Inline="true" State="MdStatusDotState.Online" Label="Service online" />
+        </section>
+        break;
+    case "md-skeleton":
+        <section class="example-content">
+            <MdSkeleton Width="240px" Lines="3" Label="Loading project" />
+        </section>
+        break;
+    case "md-progress-indicator":
+        <section class="example-content">
+            <MdProgressIndicator Label="Upload progress" Value="65" Max="100" />
+        </section>
+        break;
+    case "md-loading-indicator":
+        <section class="example-content">
+            <MdLoadingIndicator Label="Loading projects" />
+        </section>
+        break;
+}
+
+@code {
+    [Parameter, EditorRequired] public string Tag { get; set; } = "";
+    private string[] _expanded = ["details"];
+    private int _actions;
+    private void Record() => _actions++;
+}

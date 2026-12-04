@@ -1,3 +1,4 @@
+import { h } from '@stencil/core';
 import { newSpecPage } from '@stencil/core/testing';
 import { MdSegmentedButton } from './md-segmented-button';
 
@@ -822,5 +823,66 @@ describe('md-segmented-button', () => {
     });
     expect(page.root).toBeTruthy();
     expect(page.root?.classList.contains('md-segmented-button--first')).toBe(true);
+  });
+});
+
+
+describe('segment position SSR serialization', () => {
+  it.each([0, 1, 2])('serializes parent-assigned index %i without requiring the parent definition', async index => {
+    const page = await newSpecPage({
+      components: [MdSegmentedButton], hydrateServerSide: true,
+      template: () => h('md-segmented-button', { label: 'Segment', segmentIndex: index, segmentTotal: 3 }),
+    });
+    expect(page.root!.getAttribute('segment-index')).toBe(String(index));
+    expect(page.root!.getAttribute('segment-total')).toBe('3');
+    expect(page.root!.classList.contains('md-segmented-button--first')).toBe(index === 0);
+    expect(page.root!.classList.contains('md-segmented-button--last')).toBe(index === 2);
+  });
+});
+
+
+describe('segment density SSR serialization', () => {
+  it.each([0, -2])('serializes parent-assigned density %i for independent child upgrade', async density => {
+    const page = await newSpecPage({
+      components: [MdSegmentedButton], hydrateServerSide: true,
+      template: () => h('md-segmented-button', { label: 'Segment', segmentDensity: density }),
+    });
+    expect(page.root!.getAttribute('segment-density')).toBe(String(density));
+    expect(page.root!.classList.contains('md-segmented-button--density-2')).toBe(density === -2);
+  });
+});
+
+
+describe('segment group semantics SSR serialization', () => {
+  it.each([false, true])('serializes parent-assigned multiselect %s for independent child upgrade', async multiselect => {
+    const page = await newSpecPage({
+      components: [MdSegmentedButton], hydrateServerSide: true,
+      template: () => h('md-segmented-button', { label: 'Segment', segmentMultiselect: multiselect }),
+    });
+    expect(page.root!.hasAttribute('segment-multiselect')).toBe(multiselect);
+    expect(page.root!.getAttribute('role')).toBe(multiselect ? 'checkbox' : 'radio');
+  });
+
+  it.each([null, 0, -1])('serializes parent-assigned tab stop %s for independent child upgrade', async tabindex => {
+    const page = await newSpecPage({
+      components: [MdSegmentedButton], hydrateServerSide: true,
+      template: () => h('md-segmented-button', { label: 'Segment', groupTabindex: tabindex }),
+    });
+    expect(page.root!.getAttribute('group-tabindex')).toBe(tabindex === null ? null : String(tabindex));
+    expect(page.root!.getAttribute('tabindex')).toBe(String(tabindex ?? 0));
+  });
+
+  it('adopts a serialized group tab stop before its parent definition', async () => {
+    const page = await newSpecPage({
+      components: [MdSegmentedButton],
+      html: '<md-segmented-button-set><md-segmented-button label="Segment" group-tabindex="-1"></md-segmented-button></md-segmented-button-set>',
+    });
+    const segment = page.body.querySelector('md-segmented-button')!;
+    expect((segment as HTMLMdSegmentedButtonElement).groupTabindex).toBe(-1);
+    expect(segment.getAttribute('tabindex')).toBe('-1');
+    (segment as HTMLMdSegmentedButtonElement).groupTabindex = null;
+    await page.waitForChanges();
+    expect(segment.hasAttribute('group-tabindex')).toBe(false);
+    expect(segment.getAttribute('tabindex')).toBe('0');
   });
 });

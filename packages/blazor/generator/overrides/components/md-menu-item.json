@@ -1,0 +1,74 @@
+{
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "parent": "md-menu",
+  "discovery": "direct",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "badge": {
+      "class": "consumer"
+    },
+    "checkPosition": {
+      "class": "consumer"
+    },
+    "disabled": {
+      "class": "consumer"
+    },
+    "divider": {
+      "class": "consumer"
+    },
+    "gap": {
+      "class": "consumer"
+    },
+    "headline": {
+      "class": "consumer"
+    },
+    "indeterminate": {
+      "class": "consumer"
+    },
+    "keepOpen": {
+      "class": "consumer"
+    },
+    "selected": {
+      "class": "consumer"
+    },
+    "supportingText": {
+      "class": "consumer"
+    },
+    "trailingText": {
+      "class": "consumer"
+    },
+    "type": {
+      "class": "consumer"
+    },
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core uses integer density levels -4 through 0."
+    },
+    "presentation": {
+      "deferred": "Managed leaf items use native menuitem roles."
+    },
+    "roleOverride": {
+      "deferred": "Native command and selection roles are fixed in the preview."
+    }
+  },
+  "events": {
+    "mdClick": {
+      "class": "command",
+      "cancel": "none",
+      "detail": "{ key: string; selected: boolean; }",
+      "reason": "The managed command carries the stable key and committed state from the originating item."
+    }
+  },
+  "slots": {
+    "leading-icon": {
+      "deferred": "Use typed declarations or the corresponding string/icon parameter in the Interactive Server preview."
+    },
+    "trailing-icon": {
+      "deferred": "Use typed declarations or the corresponding string/icon parameter in the Interactive Server preview."
+    }
+  },
+  "methods": {}
+}

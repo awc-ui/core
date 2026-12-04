@@ -108,6 +108,7 @@ describe('md-area-chart', () => {
         setHoverEnabled: () => undefined,
         setTooltip: () => undefined,
         getScene: () => null,
+        dispose: () => undefined,
       };
       inst.applyEngine();
       const seen = (type: string) => {

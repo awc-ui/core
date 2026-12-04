@@ -1,0 +1,80 @@
+<PageTitle>Skeleton lab</PageTitle>
+
+<main class="lab skeleton-lab">
+    <header class="lab-header">
+        <h1>Skeleton</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="skeleton-example">
+        <h2 class="card-heading" id="skeleton-example">Article preview</h2>
+        <div class="skeleton-preview">
+            <div class="skeleton-frame" data-grow="@Flag(_variant == MdSkeletonVariant.Circular && _fullWidth && !_fullHeight)">
+                @{
+#pragma warning disable AWC1123
+                }
+                @if (_loading)
+                {
+                    <MdSkeleton Variant="@_variant" Animation="@_animation"
+                                Label="@(_alternateLabel ? "Refreshing article" : "Loading article")" Announce="@_announce"
+                                Width="@Width" Height="@Height" Lines="@_lines" Density="@(_compact ? -4 : 0)"
+                                FullWidth="@_fullWidth" FullHeight="@_fullHeight" />
+                }
+                else
+                {
+                    <article><h3>Article ready</h3><p>The preview is ready to read.</p></article>
+                }
+                @{
+#pragma warning restore AWC1123
+                }
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <button type="button" aria-pressed="@Flag(_loading)" @onclick="() => _loading = !_loading">Loading</button>
+            <button type="button" aria-pressed="@Flag(_variant == MdSkeletonVariant.Text)" @onclick="() => _variant = MdSkeletonVariant.Text">Text</button>
+            <button type="button" aria-pressed="@Flag(_variant == MdSkeletonVariant.Rectangular)" @onclick="() => _variant = MdSkeletonVariant.Rectangular">Rectangular</button>
+            <button type="button" aria-pressed="@Flag(_variant == MdSkeletonVariant.Rounded)" @onclick="() => _variant = MdSkeletonVariant.Rounded">Rounded</button>
+            <button type="button" aria-pressed="@Flag(_variant == MdSkeletonVariant.Circular)" @onclick="() => _variant = MdSkeletonVariant.Circular">Circular</button>
+            <button type="button" aria-pressed="@Flag(_lines == 4)" @onclick="() => _lines = _lines == 3 ? 4 : 3">More lines</button>
+            <button type="button" aria-pressed="@Flag(_fullWidth)" @onclick="() => _fullWidth = !_fullWidth">Full width</button>
+            <button type="button" aria-pressed="@Flag(_fullHeight)" @onclick="() => _fullHeight = !_fullHeight">Full height</button>
+            <button type="button" aria-pressed="@Flag(_compact)" @onclick="() => _compact = !_compact">Compact</button>
+            <button type="button" aria-pressed="@Flag(_animation == MdSkeletonAnimation.Wave)" @onclick="() => ToggleAnimation(MdSkeletonAnimation.Wave)">Wave</button>
+            <button type="button" aria-pressed="@Flag(_animation == MdSkeletonAnimation.None)" @onclick="() => ToggleAnimation(MdSkeletonAnimation.None)">Static</button>
+            <button type="button" aria-pressed="@Flag(_announce)" @onclick="() => _announce = !_announce">Announce</button>
+            <button type="button" aria-pressed="@Flag(_alternateLabel)" @onclick="() => _alternateLabel = !_alternateLabel">Change label</button>
+        </div>
+    </section>
+</main>
+
+@code {
+    private bool _loading = true;
+    private bool _announce = true;
+    private bool _alternateLabel;
+    private bool _compact;
+    private bool _fullWidth;
+    private bool _fullHeight;
+    private int _lines = 3;
+    private MdSkeletonVariant _variant = MdSkeletonVariant.Text;
+    private MdSkeletonAnimation _animation = MdSkeletonAnimation.Pulse;
+
+    private string Width => _variant switch
+    {
+        MdSkeletonVariant.Text => "220px",
+        MdSkeletonVariant.Circular => "",
+        _ => "160px",
+    };
+
+    private string Height => _variant switch
+    {
+        MdSkeletonVariant.Text => "14px",
+        MdSkeletonVariant.Circular => "",
+        _ => "64px",
+    };
+
+    private void ToggleAnimation(MdSkeletonAnimation animation) =>
+        _animation = _animation == animation ? MdSkeletonAnimation.Pulse : animation;
+
+    private static string Flag(bool value) => value ? "true" : "false";
+}

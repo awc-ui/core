@@ -1,6 +1,32 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
 import { Component, Host, h, Prop, Element, Event, EventEmitter, Watch } from '@stencil/core';
-import { ToggleableElement } from '../../utils/types';
+
+type GroupButton = HTMLMdButtonElement | HTMLMdIconButtonElement;
+
+const BUTTON_SELECTOR = 'md-button, md-icon-button';
+
+const MANAGED_PROPS = ['toggle', 'shape', 'size', 'connectedLeft', 'connectedRight', 'groupTabindex'] as const;
+type ManagedProps = Pick<GroupButton, typeof MANAGED_PROPS[number]>;
+
+interface MemberOwnership {
+  owner: HTMLElement;
+  original: ManagedProps;
+  applied: Partial<ManagedProps>;
+}
+
+// Transfer ownership even when the destination's observer runs first.
+const memberOwnership = new WeakMap<GroupButton, MemberOwnership>();
+
+function restoreMemberProp<K extends keyof ManagedProps>(child: ManagedProps, key: K, state: MemberOwnership) {
+  if (key in state.applied && child[key] === state.applied[key]) {
+    child[key] = state.original[key];
+  }
+}
+
+function releaseMember(child: GroupButton, state: MemberOwnership) {
+  for (const key of MANAGED_PROPS) restoreMemberProp(child, key, state);
+  memberOwnership.delete(child);
+}
 
 /**
  * Pixel delta per side for the active button in standard mode.
@@ -68,8 +94,8 @@ export class MdButtonGroup {
   @Prop({ reflect: true }) density: 0 | -1 | -2 | -3 | -4 = 0;
 
   /**
-   * Fires every time a user activation toggles the selection state of
-   * a child button. The detail object describes both the new selection
+   * Fires for each admitted child activation, including when a required
+   * selection is kept. The detail object describes both the new selection
    * snapshot (`values`) and the diff from the previous selection
    * (`added`, `removed`), plus the underlying `originalEvent`.
    *
@@ -100,23 +126,22 @@ export class MdButtonGroup {
   @Watch('selectionMode')
   @Watch('required')
   onPropsChange() {
-    this.syncChildren();
-    this.updateRovingTabindex();
+    if (!this.loaded || !this.el.isConnected || this.refreshQueued) return;
+    this.refreshQueued = true;
+    queueMicrotask(() => {
+      if (this.refreshQueued) this.flushChildren();
+    });
+  }
+
+  componentWillLoad() {
+    beginInitialInteractionMotion(this);
   }
 
   componentDidLoad() {
     try {
-      this.observeSlot();
-      this.syncChildren();
-      this.updateRovingTabindex();
-      this.el.addEventListener('click', this.onGroupClick);
-      this.el.addEventListener('keydown', this.onArrowNav);
-      this.el.addEventListener('focusin', this.onFocusIn);
-      if (this.variant === 'standard') {
-        this.el.addEventListener('pointerdown', this.onGroupPointerDown);
-        this.el.addEventListener('keydown', this.onGroupKeyDown, true);
-      }
-} finally {
+      this.loaded = true;
+      if (this.el.isConnected) this.connectChildren();
+    } finally {
       completeInitialInteractionMotion(this);
     }
   }
@@ -124,6 +149,9 @@ export class MdButtonGroup {
   disconnectedCallback() {
     disconnectInteractionMotion(this);
     this.observer?.disconnect();
+    this.refreshQueued = false;
+    for (const child of this.members) this.releaseChild(child);
+    this.el.removeEventListener('click', this.captureGroupClick, true);
     this.el.removeEventListener('click', this.onGroupClick);
     this.el.removeEventListener('keydown', this.onArrowNav);
     this.el.removeEventListener('focusin', this.onFocusIn);
@@ -131,39 +159,65 @@ export class MdButtonGroup {
     this.el.removeEventListener('keydown', this.onGroupKeyDown, true);
   }
 
+  private loaded = false;
+  private refreshQueued = false;
   private observer?: MutationObserver;
 
-  private observeSlot() {
-    if (typeof MutationObserver === 'undefined') return;
-    this.observer = new MutationObserver(() => {
-      this.syncChildren();
-      this.updateRovingTabindex();
-    });
-    this.observer.observe(this.el, { childList: true });
+  private connectChildren() {
+    if (typeof MutationObserver !== 'undefined') {
+      this.observer ??= new MutationObserver(this.onChildrenMutated);
+      this.observer.observe(this.el, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['disabled'],
+      });
+    }
+    this.syncChildren();
+    this.el.addEventListener('click', this.captureGroupClick, true);
+    this.el.addEventListener('click', this.onGroupClick);
+    this.el.addEventListener('keydown', this.onArrowNav);
+    this.el.addEventListener('focusin', this.onFocusIn);
+    this.el.addEventListener('pointerdown', this.onGroupPointerDown);
+    this.el.addEventListener('keydown', this.onGroupKeyDown, true);
   }
+
+  private flushChildren() {
+    this.onChildrenMutated(this.observer?.takeRecords() ?? []);
+  }
+
+  private onChildrenMutated = (records: MutationRecord[]) => {
+    const refresh = this.refreshQueued || records.some(record =>
+      (record.type === 'childList' && record.target === this.el) ||
+      (record.type === 'attributes' && this.getOwnedButton(record.target) === record.target)
+    );
+    this.refreshQueued = false;
+    if (refresh) this.syncChildren();
+  };
 
   // ── Standard variant: press motion via Web Animations API ──
 
-  private shouldMotion(target: HTMLElement): boolean {
-    if (!(target as ToggleableElement).selected) return true;
+  private shouldMotion(target: GroupButton): boolean {
+    if (target.disabled || target.softDisabled || ('loading' in target && target.loading)) return false;
+    if (!target.selected) return true;
     if (this.required) return false;
     return true;
   }
 
   private onGroupPointerDown = (e: PointerEvent) => {
     if (this.variant !== 'standard') return;
-    const target = (e.target as HTMLElement).closest('md-button, md-icon-button') as HTMLElement | null;
+    const target = this.getOwnedButton(e.target);
     if (target && this.shouldMotion(target)) this.runMotion(target);
   };
 
   private onGroupKeyDown = (e: KeyboardEvent) => {
     if (this.variant !== 'standard') return;
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    const target = (e.target as HTMLElement).closest('md-button, md-icon-button') as HTMLElement | null;
+    const target = this.getOwnedButton(e.target);
     if (target && this.shouldMotion(target)) this.runMotion(target);
   };
 
-  private runMotion(target: HTMLElement) {
+  private runMotion(target: GroupButton) {
     const children = this.getChildren();
     const index = children.indexOf(target);
     if (index === -1) return;
@@ -236,55 +290,69 @@ export class MdButtonGroup {
 
   // ── Selection ──────────────────────────────────────────
 
-  /** Snapshot of the previous selection used to compute change diffs. */
-  private previousValues: string[] = [];
+  private clicks = new WeakMap<MouseEvent, { target: GroupButton; selected: boolean }>();
 
-  private collectSelectedValues(children: HTMLElement[]): string[] {
-    return children
-      .filter(c => (c as ToggleableElement).selected)
-      .map(c => (c as ToggleableElement).value || '');
-  }
-
-  componentWillLoad() {
-    beginInitialInteractionMotion(this);
-    // Seed the previous values so the first emitted diff is meaningful.
-    this.previousValues = this.collectSelectedValues(this.getChildren());
-  }
-
-  private onGroupClick = (e: MouseEvent) => {
-    const target = (e.target as HTMLElement).closest?.('md-button, md-icon-button') as HTMLElement | null;
+  private captureGroupClick = (e: MouseEvent) => {
+    const target = this.getOwnedButton(e.target);
     if (!target) return;
 
+    // A renderer can edit the collection and activate a member in the same task.
+    // Apply pending membership changes before the child's click handler runs.
+    this.flushChildren();
+    this.clicks.set(e, { target, selected: target.selected });
+  };
+
+  private onGroupClick = (e: MouseEvent) => {
+    const click = this.clicks.get(e);
+    this.clicks.delete(e);
+    const target = this.getOwnedButton(e.target);
+    // Disabled or vetoed children leave their selection unchanged. This also
+    // covers the icon-button veto, which leaves the original click uncancelled.
+    if (!click || click.target !== target || click.selected === target.selected) return;
+
     const children = this.getChildren();
-    if (!children.includes(target)) return;
+    // Use the live membership and the activated child's pre-click state so
+    // structural changes do not become part of this activation's delta.
+    const previousValues = children
+      .filter(child => child === target ? click.selected : child.selected)
+      .map(child => child.value || '');
 
     // The child already toggled its own selected state via its onClick.
     if (this.selectionMode === 'single-select') {
       for (const child of children) {
-        if (child !== target) (child as ToggleableElement).selected = false;
+        if (child !== target) child.selected = false;
       }
     }
 
     // Enforce required: if nothing is selected, re-select the clicked button.
     if (this.required) {
-      const anySelected = children.some(c => (c as ToggleableElement).selected);
+      const anySelected = children.some(child => child.selected);
       if (!anySelected) {
-        (target as ToggleableElement).selected = true;
+        target.selected = true;
       }
     }
 
-    const nextValues = this.collectSelectedValues(children);
-    const previousSet = new Set(this.previousValues);
+    const nextValues = children.filter(child => child.selected).map(child => child.value || '');
+    const previousSet = new Set(previousValues);
     const nextSet = new Set(nextValues);
     const added = nextValues.filter(v => !previousSet.has(v));
-    const removed = this.previousValues.filter(v => !nextSet.has(v));
-
-    this.previousValues = nextValues;
+    const removed = previousValues.filter(v => !nextSet.has(v));
 
     // Selection change in single-select mode promotes the clicked button to
     // the active roving-tabindex child so Tab returns here next time.
     this.activeChild = target;
     this.updateRovingTabindex();
+
+    // Adapters receive an independent snapshot before public listeners run.
+    if (nextValues.length !== previousValues.length || nextValues.some((value, i) => value !== previousValues[i])) {
+      this.el.dispatchEvent(new CustomEvent('awc-button-group-selection', {
+        detail: Object.freeze({
+          values: Object.freeze([...nextValues]),
+          added: Object.freeze([...added]),
+          removed: Object.freeze([...removed]),
+        }),
+      }));
+    }
 
     this.mdSelectionChange.emit({
       values: nextValues,
@@ -294,7 +362,7 @@ export class MdButtonGroup {
     });
   };
 
-  // ── Roving keyboard navigation (radiogroup / toolbar pattern) ──
+  // ── Roving keyboard navigation ──
 
   /**
    * ArrowLeft/Right move focus between buttons in the group; Home/End jump
@@ -305,10 +373,12 @@ export class MdButtonGroup {
     const key = e.key;
     if (key !== 'ArrowLeft' && key !== 'ArrowRight' && key !== 'Home' && key !== 'End') return;
 
-    const children = this.getChildren().filter(c => !(c as any).disabled);
-    if (children.length === 0) return;
+    const active = this.getOwnedButton(e.target);
+    if (e.defaultPrevented || (!active && e.target !== this.el)) return;
 
-    const active = (e.target as HTMLElement).closest('md-button, md-icon-button') as HTMLElement | null;
+    this.flushChildren();
+    const children = this.getChildren().filter(child => !child.disabled);
+    if (children.length === 0) return;
     const currentIndex = active ? children.indexOf(active) : -1;
     const isRtl = this.resolveDirection() === 'rtl';
 
@@ -331,7 +401,7 @@ export class MdButtonGroup {
     e.preventDefault();
     this.activeChild = next;
     this.updateRovingTabindex();
-    (next as HTMLElement).focus();
+    next.focus();
   };
 
   // ── Roving tabindex (one-stop Tab into the group) ──────
@@ -341,14 +411,13 @@ export class MdButtonGroup {
    * Updated by focusin (user interaction), arrow-key navigation,
    * and click-driven selection changes.
    */
-  private activeChild: HTMLElement | null = null;
+  private activeChild: GroupButton | null = null;
 
   private onFocusIn = (e: FocusEvent) => {
-    const target = (e.target as HTMLElement)?.closest?.('md-button, md-icon-button') as HTMLElement | null;
-    if (!target) return;
+    const target = this.getOwnedButton(e.target);
+    if (!target || target.disabled) return;
+    this.flushChildren();
     if (target === this.activeChild) return;
-    const children = this.getChildren();
-    if (!children.includes(target)) return;
     this.activeChild = target;
     this.updateRovingTabindex();
   };
@@ -362,27 +431,25 @@ export class MdButtonGroup {
    * Falls back to the first child if everything is disabled.
    */
   private updateRovingTabindex() {
-    const children = this.getChildren();
-    if (children.length === 0) return;
+    const children = this.getChildren().filter(child => this.members.has(child));
+    let active: GroupButton | null = null;
 
-    let active: HTMLElement | null = null;
-
-    if (this.activeChild && children.includes(this.activeChild) && !(this.activeChild as any).disabled) {
+    if (this.activeChild && children.includes(this.activeChild) && !this.activeChild.disabled) {
       active = this.activeChild;
     }
 
     if (!active && this.selectionMode === 'single-select') {
-      active = children.find(c => (c as ToggleableElement).selected && !(c as any).disabled) || null;
+      active = children.find(child => child.selected && !child.disabled) || null;
     }
 
     if (!active) {
-      active = children.find(c => !(c as any).disabled) || children[0];
+      active = children.find(child => !child.disabled) || children[0] || null;
     }
 
     this.activeChild = active;
 
     for (const child of children) {
-      (child as any).groupTabindex = child === active ? 0 : -1;
+      this.setChildProp(child, 'groupTabindex', child === active ? 0 : -1);
     }
   }
 
@@ -398,35 +465,84 @@ export class MdButtonGroup {
 
   // ── Child syncing ──────────────────────────────────────
 
-  private getChildren(): HTMLElement[] {
-    return Array.from(this.el.querySelectorAll('md-button, md-icon-button'));
+  private members = new Set<GroupButton>();
+
+  private getOwnedButton(target: EventTarget | null): GroupButton | null {
+    const button = (target as Element | null)?.closest?.<GroupButton>(BUTTON_SELECTOR);
+    return button?.parentElement === this.el ? button : null;
+  }
+
+  private getChildren(): GroupButton[] {
+    return Array.from(this.el.children).filter((child): child is GroupButton => child.matches(BUTTON_SELECTOR));
+  }
+
+  private releaseChild(child: GroupButton) {
+    const state = memberOwnership.get(child);
+    if (state?.owner === this.el) releaseMember(child, state);
+  }
+
+  private setChildProp<K extends keyof ManagedProps>(child: GroupButton, key: K, value: ManagedProps[K]) {
+    let state = memberOwnership.get(child);
+    if (state?.owner !== this.el) {
+      if (state) releaseMember(child, state);
+      state = {
+        owner: this.el,
+        original: {
+          toggle: child.toggle,
+          shape: child.shape,
+          size: child.size,
+          connectedLeft: child.connectedLeft,
+          connectedRight: child.connectedRight,
+          groupTabindex: child.groupTabindex,
+        },
+        applied: {},
+      };
+      memberOwnership.set(child, state);
+    }
+
+    const props: ManagedProps = child;
+    const current = props[key];
+    if (!(key in state.applied) || current !== state.applied[key]) {
+      state.original[key] = current;
+    }
+    state.applied[key] = value;
+    props[key] = value;
   }
 
   private syncChildren() {
     const children = this.getChildren();
-    const total = children.length;
-    if (total === 0) return;
+    const members = new Set(children);
+    for (const child of this.members) {
+      if (!members.has(child)) this.releaseChild(child);
+    }
 
-    for (let i = 0; i < total; i++) {
-      const child = children[i] as ToggleableElement;
-
-      child.toggle = true;
-      child.shape = this.shape;
-      child.size = this.size;
-
-      if (this.variant === 'connected') {
-        child.connectedLeft = i > 0;
-        child.connectedRight = i < total - 1;
-      } else {
-        child.connectedLeft = false;
-        child.connectedRight = false;
+    const selected = children.filter(child => child.selected);
+    if (this.selectionMode === 'single-select' && selected.length > 1) {
+      // An inserted initial selection must not displace a live, retained one.
+      const keep = this.activeChild && selected.includes(this.activeChild)
+        ? this.activeChild
+        : selected.find(child => this.members.has(child)) ?? selected[0];
+      for (const child of selected) {
+        if (child !== keep) child.selected = false;
       }
     }
+    if (this.required && selected.length === 0) {
+      const firstEnabled = children.find(child => !child.disabled);
+      if (firstEnabled) firstEnabled.selected = true;
+    }
+
+    this.members = members;
+    for (const [i, child] of children.entries()) {
+      this.setChildProp(child, 'toggle', true);
+      this.setChildProp(child, 'shape', this.shape);
+      this.setChildProp(child, 'size', this.size);
+      this.setChildProp(child, 'connectedLeft', this.variant === 'connected' && i > 0);
+      this.setChildProp(child, 'connectedRight', this.variant === 'connected' && i < children.length - 1);
+    }
+    this.updateRovingTabindex();
   }
 
   render() {
-    const useRadioGroup = this.selectionMode === 'single-select';
-
     return (
       <Host
         class={{
@@ -436,11 +552,7 @@ export class MdButtonGroup {
           [`md-button-group--${this.shape}`]: true,
           'md-button-group--full-width': this.fullWidth,
         }}
-        role={useRadioGroup ? 'radiogroup' : 'group'}
-        // `aria-orientation` is only permitted on roles that support it.
-        // `radiogroup` does; the generic `group` role does not (axe
-        // `aria-allowed-attr`), so omit it in multi-select mode.
-        aria-orientation={useRadioGroup ? 'horizontal' : undefined}
+        role="group"
       >
         <slot></slot>
       </Host>
@@ -453,6 +565,7 @@ export class MdButtonGroup {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    if (this.loaded) this.connectChildren();
   }
 
   componentShouldUpdate() {

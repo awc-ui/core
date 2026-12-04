@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Core checkbox static presentation</title>
+<link rel="stylesheet" href="/dist/md3/md3.css">
+<link rel="stylesheet" href="/dist/md3/pre-upgrade.css">
+<link rel="stylesheet" href="/fixture.css">
+<script src="/fixture.mjs" type="module"></script>
+<main>
+  <div data-case data-state="unchecked">
+    <md-checkbox id="unchecked" data-awc-browser-pending>
+      <span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-checkbox" aria-busy="true">
+        <span data-awc-placeholder-mark="unchecked" role="img" aria-label="Unchecked"></span>
+      </span>
+    </md-checkbox>
+    <label for="unchecked">Receive updates</label>
+  </div>
+  <div data-case data-state="checked" data-density="-2">
+    <md-checkbox id="checked" data-awc-browser-pending>
+      <span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-checkbox" aria-busy="true">
+        <span data-awc-placeholder-mark="checked" role="img" aria-label="Checked"></span>
+      </span>
+    </md-checkbox>
+    <label for="checked">Use this address</label>
+  </div>
+  <div data-case data-state="mixed" data-density="-1">
+    <md-checkbox id="mixed" density="-4" data-awc-browser-pending>
+      <span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-checkbox" aria-busy="true">
+        <span data-awc-placeholder-mark="mixed" role="img" aria-label="Mixed"></span>
+      </span>
+    </md-checkbox>
+    <label for="mixed">All permissions</label>
+  </div>
+  <div data-case data-state="checked">
+    <md-checkbox id="support" data-awc-browser-pending>
+      <span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-checkbox" aria-busy="true">
+        <span data-awc-placeholder-mark="checked" role="img" aria-label="Checked"></span>
+        <span data-awc-placeholder-support>Receive a copy of important account activity.</span>
+      </span>
+    </md-checkbox>
+    <label for="support">Account activity</label>
+  </div>
+  <p data-after>After the controls</p>
+</main>
+</html>

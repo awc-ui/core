@@ -1,0 +1,100 @@
+<PageTitle>Experimental MdAvatar lab</PageTitle>
+
+<main class="lab avatar-lab">
+    <header class="lab-header">
+        <h1>Avatars</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="avatar-examples">
+        <h2 class="card-heading" id="avatar-examples">Avatar examples</h2>
+        <div class="avatar-examples">
+            @{
+#pragma warning disable AWC1118
+            }
+            <div class="avatar-example" data-testid="profile-avatar">
+                <MdAvatar Name="Ada Lovelace" title="Profile avatar" Src="@_source" Alt="@_alt" Label="@_label"
+                          Size="@_size" Shape="@(_square ? MdAvatarShape.Square : MdAvatarShape.Circle)"
+                          ColorFromName="@_colorFromName" Density="@_density" Crossorigin="@CorsMode"
+                          Loading="@(_lazy ? MdAvatarLoading.Lazy : MdAvatarLoading.Eager)"
+                          style="@(_overrideSize ? "--md-avatar-size: 52px" : null)"
+                          OnMdLoad='@(args => RecordImage("load", args.Src))'
+                          OnMdError='@(args => RecordImage("error", args.Src))' />
+                <span>Profile</span>
+            </div>
+            <div class="avatar-example" data-testid="initials-avatar">
+                <MdAvatar Name="Éva Marin" Initials="ÉVA!" Size="large" Shape="MdAvatarShape.Rounded" />
+                <span>Initials</span>
+            </div>
+            <div class="avatar-example" data-testid="decorative-avatar">
+                <MdAvatar Size="large" />
+                <span>Decorative</span>
+            </div>
+            @{
+#pragma warning restore AWC1118
+            }
+        </div>
+
+        <div class="toolbar" aria-label="Avatar controls">
+            <button type="button" @onclick="UseMissingImage">Try missing image</button>
+            <button type="button" @onclick="UseAdaImage">Load first image</button>
+            <button type="button" @onclick="UseGraceImage">Load alternate image</button>
+            <button type="button" @onclick="ClearImage">Show initials</button>
+            <button type="button" @onclick="ToggleSize">Toggle custom size</button>
+            <button type="button" @onclick="ToggleSizeOverride">Toggle CSS size</button>
+            <button type="button" @onclick="ToggleShape">Toggle shape</button>
+            <button type="button" @onclick="TogglePalette">Toggle palette</button>
+            <button type="button" @onclick="ToggleDensity">Toggle density</button>
+            <button type="button" @onclick="ToggleAlt">Toggle alternative text</button>
+            <button type="button" @onclick="ToggleLabel">Toggle label</button>
+            <button type="button" @onclick="ToggleLoading">Toggle lazy loading</button>
+            <button type="button" @onclick="ToggleCrossorigin">Toggle anonymous image request</button>
+        </div>
+    </section>
+
+    <div class="control-card model-row">
+        <span>Image events</span>
+        <output data-testid="avatar-events">@string.Join(", ", _events)</output>
+    </div>
+</main>
+
+@code {
+    private const string AdaImage = "avatar-lab/ada.png";
+    private const string GraceImage = "avatar-lab/grace.png";
+    private const string MissingImage = "avatar-lab/missing.png";
+    private readonly List<string> _events = [];
+    private string _source = "";
+    private string _alt = "";
+    private string _label = "";
+    private string _size = "medium";
+    private bool _colorFromName = true;
+    private bool _square;
+    private bool _lazy;
+    private bool _anonymous;
+    private bool _overrideSize;
+    private int _density;
+
+#pragma warning disable AWC1118
+    private MdAvatarCrossorigin? CorsMode => _anonymous ? MdAvatarCrossorigin.Anonymous : null;
+#pragma warning restore AWC1118
+
+    [SupplyParameterFromQuery(Name = "imageUrl")]
+    private string? ImageUrl { get; set; }
+
+    protected override void OnInitialized() => _source = ImageUrl ?? Assets[AdaImage];
+
+    private void UseAdaImage() => _source = Assets[AdaImage];
+    private void UseGraceImage() => _source = GraceImage;
+    private void UseMissingImage() => _source = MissingImage;
+    private void ClearImage() => _source = "";
+    private void ToggleSize() => _size = _size == "medium" ? "4rem" : "medium";
+    private void ToggleSizeOverride() => _overrideSize = !_overrideSize;
+    private void ToggleShape() => _square = !_square;
+    private void TogglePalette() => _colorFromName = !_colorFromName;
+    private void ToggleDensity() => _density = _density == 0 ? -2 : 0;
+    private void ToggleAlt() => _alt = _alt.Length == 0 ? "Profile photo alternative" : "";
+    private void ToggleLabel() => _label = _label.Length == 0 ? "Ada's profile" : "";
+    private void ToggleLoading() => _lazy = !_lazy;
+    private void ToggleCrossorigin() => _anonymous = !_anonymous;
+    private void RecordImage(string outcome, string source) => _events.Add($"{outcome}: {source}");
+}

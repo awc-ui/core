@@ -1,5 +1,7 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
 import { createId } from '../../utils/id';
+import { OverlayLifecycle } from '../../utils/overlay-lifecycle';
+import { acquireOverlayModal, requestOverlayClose } from '../../utils/overlay-modal';
 import {
   Component,
   Host,
@@ -57,6 +59,8 @@ import {
 })
 export class MdBottomSheet {
   @Element() el!: HTMLElement;
+
+  private overlayLifecycle = new OverlayLifecycle(() => this.el, () => this.open);
 
   /** Whether the sheet is visible */
   @Prop({ mutable: true, reflect: true }) open: boolean = false;
@@ -135,7 +139,7 @@ export class MdBottomSheet {
   @Event() mdClose: EventEmitter<void>;
 
   /** Emits when dismissed via scrim click, Escape, drag, or close button */
-  @Event() mdCancel: EventEmitter<void>;
+  @Event({ cancelable: true }) mdCancel: EventEmitter<void>;
 
   // ── Internal state ──────────────────────────────────────
 
@@ -144,7 +148,8 @@ export class MdBottomSheet {
   @State() private dragging = false;
 
   private containerEl!: HTMLElement;
-  private previousFocus: HTMLElement | null = null;
+  private releaseModal?: () => void;
+  private openFocusFrame?: number;
   private headlineId = createId('md-bottom-sheet-headline');
 
   private dragStartY = 0;
@@ -155,6 +160,8 @@ export class MdBottomSheet {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    this.overlayLifecycle.connected();
+    if (this.open) this.syncModal();
     this.hasActions = !!this.el.querySelector('[slot="actions"]');
   }
 
@@ -171,6 +178,7 @@ export class MdBottomSheet {
 
   componentDidLoad() {
     try {
+      this.overlayLifecycle.loaded();
       const shadow = this.el.shadowRoot;
       if (!shadow) return;
 
@@ -191,102 +199,84 @@ export class MdBottomSheet {
       if (this.open) {
         this.onOpenChange(true);
       }
-} finally {
+    } finally {
       completeInitialInteractionMotion(this);
     }
   }
 
   disconnectedCallback() {
     disconnectInteractionMotion(this);
-    this.removeGlobalListeners();
-    document.body.style.overflow = '';
+    this.overlayLifecycle.disconnect();
+    this.leaveModal();
+    this.resetDrag();
   }
 
   // ── Watchers ────────────────────────────────────────────
 
   @Watch('open')
-  onOpenChange(newVal: boolean) {
-    if (newVal) {
-      this.previousFocus = document.activeElement as HTMLElement;
-      document.body.style.overflow = 'hidden';
-      this.addGlobalListeners();
-      requestAnimationFrame(() => {
-        // The re-render that clears `inert` is scheduled *after* this watcher
-        // (Stencil runs @Watch before scheduleUpdate), so it may not have
-        // committed yet. Unlike aria-hidden, `inert` blocks .focus(); drop it
-        // imperatively — matching the declarative open state — so focus can
-        // enter the panel this frame instead of bouncing off an inert subtree.
-        this.containerEl?.removeAttribute('inert');
-        this.focusFirst();
-      });
+  onOpenChange(open: boolean) {
+    if (open) {
+      this.overlayLifecycle.opened();
+      this.syncModal();
       this.mdOpen.emit();
     } else {
-      this.removeGlobalListeners();
-      document.body.style.overflow = '';
-      // `preventScroll` because a bare focus() scrolls its target into view: an
-      // overlay opened programmatically (or whose opener has since scrolled out
-      // of sight) would yank the page on close.
-      this.previousFocus?.focus?.({ preventScroll: true });
-      this.previousFocus = null;
-      if (this.containerEl) {
-        // Clear any inline transform left over from a drag-then-snap-back.
-        this.containerEl.style.transform = '';
-      }
+      this.overlayLifecycle.closed();
+      if (this.containerEl) this.containerEl.inert = true;
+      this.leaveModal();
+      this.resetDrag();
       this.mdClose.emit();
     }
   }
 
-  // ── Public methods ──────────────────────────────────────
+  private syncModal() {
+    if (!(this.open)) {
+      this.leaveModal();
+      return;
+    }
+    if (!this.containerEl || this.releaseModal) return;
+    this.containerEl.inert = false;
+    this.releaseModal = acquireOverlayModal(this.el, this.containerEl, {
+      focus: () => this.focusFirst(),
+      trapOutsideFocus: true,
+      onEscape: this.handleEscape,
+    });
+    this.openFocusFrame = requestAnimationFrame(() => {
+      this.openFocusFrame = undefined;
+      if (this.open && this.el.isConnected && !this.el.hasAttribute('data-awc-overlay-covered')) this.focusFirst();
+    });
+  }
+
+  private leaveModal() {
+    if (this.openFocusFrame !== undefined) {
+      cancelAnimationFrame(this.openFocusFrame);
+      this.openFocusFrame = undefined;
+    }
+    const release = this.releaseModal;
+    this.releaseModal = undefined;
+    release?.();
+  }
 
   @Method()
   async show() {
-    this.open = true;
+    await this.overlayLifecycle.show(() => { this.open = true; });
+  }
+
+  /** Resolves after the current open cycle and shell exit motion finish; safe to unmount afterward. */
+  @Method()
+  async whenClosed(): Promise<void> {
+    await this.overlayLifecycle.whenClosed();
   }
 
   @Method()
   async close() {
+    this.overlayLifecycle.cancelOpen();
     this.open = false;
   }
 
-  // ── Global listeners ────────────────────────────────────
-
-  private addGlobalListeners() {
-    document.addEventListener('keydown', this.handleDocKeyDown, true);
-    document.addEventListener('focusin', this.handleDocFocusIn);
-  }
-
-  private removeGlobalListeners() {
-    document.removeEventListener('keydown', this.handleDocKeyDown, true);
-    document.removeEventListener('focusin', this.handleDocFocusIn);
-  }
-
-  // ── Keyboard ────────────────────────────────────────────
-
-  private handleDocKeyDown = (e: KeyboardEvent) => {
-    if (!this.open) return;
-
-    if (e.key === 'Escape') {
-      e.preventDefault();
-      e.stopPropagation();
-      this.mdCancel.emit();
-      this.open = false;
-    }
-  };
-
-  // ── Focus trap via focusin ──────────────────────────────
-
-  private handleDocFocusIn = () => {
-    if (!this.open) return;
-
-    const active = document.activeElement;
-    if (!active) return;
-
-    if (active === this.el || this.el.contains(active)) return;
-
-    const isShadowEl = this.containerEl?.contains(active);
-    if (isShadowEl) return;
-
-    this.focusFirst();
+  private handleEscape = (event: KeyboardEvent) => {
+    event.preventDefault();
+    event.stopPropagation();
+    this.requestClose('escape');
   };
 
   // ── Focus guard handlers (sentinel elements) ────────────
@@ -311,16 +301,17 @@ export class MdBottomSheet {
 
   // ── Private handlers ────────────────────────────────────
 
+  private requestClose(reason: 'escape' | 'scrim' | 'close-button' | 'drag') {
+    if (!this.open || this.el.hasAttribute('data-awc-overlay-covered')) return;
+    if (this.mdCancel.emit().defaultPrevented) return;
+    if (requestOverlayClose(this.el, reason)) this.open = false;
+  }
+
   private handleScrimClick = () => {
-    if (!this.scrimDismissible) return;
-    this.mdCancel.emit();
-    this.open = false;
+    if (this.scrimDismissible) this.requestClose('scrim');
   };
 
-  private handleCloseClick = () => {
-    this.mdCancel.emit();
-    this.open = false;
-  };
+  private handleCloseClick = () => this.requestClose('close-button');
 
   // ── Drag handling ───────────────────────────────────────
 
@@ -349,23 +340,21 @@ export class MdBottomSheet {
     }
   };
 
-  private handleDragEnd = () => {
+  private handleDragEnd = (event: PointerEvent) => {
     if (!this.dragging) return;
-    this.dragging = false;
+    const dismiss = event.type === 'pointerup' && this.dragCurrentY > this.DISMISS_THRESHOLD;
+    this.resetDrag();
+    if (dismiss) this.requestClose('drag');
+  };
 
+  private resetDrag() {
+    this.dragging = false;
+    this.dragCurrentY = 0;
     if (this.containerEl) {
       this.containerEl.style.transition = '';
-    }
-
-    if (this.dragCurrentY > this.DISMISS_THRESHOLD) {
-      this.mdCancel.emit();
-      this.open = false;
-    } else if (this.containerEl) {
       this.containerEl.style.transform = '';
     }
-
-    this.dragCurrentY = 0;
-  };
+  }
 
   // ── Focus management ────────────────────────────────────
 
@@ -448,7 +437,7 @@ export class MdBottomSheet {
           // drops the whole panel from focus order and the a11y tree while
           // hidden; it flips off in the same render that clears aria-hidden,
           // before the post-open focusFirst() runs.
-          inert={!this.open}
+          inert={!this.open || this.el.hasAttribute('data-awc-overlay-covered')}
           tabindex={-1}
           ref={(el) => (this.containerEl = el!)}
         >

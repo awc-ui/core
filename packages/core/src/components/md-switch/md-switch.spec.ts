@@ -49,6 +49,37 @@ describe('md-switch', () => {
     });
   });
 
+  it('distinguishes browser lifecycle repairs from the native selected commit', async () => {
+    const page = await create('<md-switch selected value="weekly"></md-switch>');
+    const host = page.root!;
+    const lifecycle = jest.fn();
+    const change = jest.fn();
+    host.addEventListener('awc-form-lifecycle', lifecycle);
+    host.addEventListener('mdChange', change);
+
+    page.rootInstance.formStateRestoreCallback('weekly', 'restore');
+    expect(host.selected).toBe(true);
+    expect(lifecycle).not.toHaveBeenCalled();
+
+    page.rootInstance.formStateRestoreCallback('awc-switch:0', 'restore');
+    await page.waitForChanges();
+    expect(host.selected).toBe(false);
+    expect(host.getAttribute('aria-checked')).toBe('false');
+    expect(host.value).toBe('weekly');
+    expect(lifecycle.mock.calls[0][0].detail).toEqual({ source: 'stateRestore', value: false });
+
+    page.rootInstance.formResetCallback();
+    await page.waitForChanges();
+    expect(host.selected).toBe(true);
+    expect(lifecycle.mock.calls[1][0].detail).toEqual({ source: 'formReset', value: true });
+    expect(change).not.toHaveBeenCalled();
+
+    page.rootInstance.formStateRestoreCallback('awc-switch:0', 'autocomplete');
+    expect(host.selected).toBe(false);
+    expect(change.mock.calls[0][0].detail).toEqual({ selected: false });
+    expect(lifecycle).toHaveBeenCalledTimes(2);
+  });
+
   // ─── Props ────────────────────────────────────────────────
 
   describe('props', () => {

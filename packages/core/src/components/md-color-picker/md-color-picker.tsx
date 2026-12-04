@@ -35,6 +35,7 @@ import { colorPickerLabel } from './color-picker-labels';
 
 export type ColorFormat = 'hex' | 'rgb' | 'hsl';
 export type ColorPickerVariant = 'inline' | 'popover';
+type DragSurface = 'sat' | 'hue' | 'alpha';
 
 @Component({
   tag: 'md-color-picker',
@@ -60,6 +61,12 @@ export class MdColorPicker {
    * the formats emitted by this component. Two-way bindable.
    */
   @Prop({ mutable: true, reflect: true }) value: string = '#6750A4';
+
+  /** Property-only authoritative handoff for a managed inline picker. A fresh
+   * object reapplies the selection even when the value equals the last commit.
+   * @internal
+   */
+  @Prop({ attribute: null }) awcManagedValue?: { readonly value: string };
 
   /** Output format for `value` and `mdChange` events. */
   @Prop({ reflect: true }) format: ColorFormat = 'hex';
@@ -133,10 +140,10 @@ export class MdColorPicker {
   private overlayLifecycle = new OverlayLifecycle(() => this.el, () => this.open);
   private popoverMotionRequest = 0;
 
-  private satRect?: DOMRect;
-  private hueRect?: DOMRect;
-  private alphaRect?: DOMRect;
-  private pointerDragKind: 'sat' | 'hue' | 'alpha' | null = null;
+  private drag?: { kind: DragSurface; target: HTMLElement; id: number; rect: DOMRect };
+  private managedCommit?: string;
+  private hexDirty = false;
+  private writingValue = false;
   private outsideClickHandler?: (e: MouseEvent) => void;
 
   /** Instance-unique prefix so each channel <label> can be associated with
@@ -145,7 +152,8 @@ export class MdColorPicker {
 
   componentWillLoad() {
     beginInitialInteractionMotion(this);
-    this.applyValue(this.value, /* emit */ false);
+    this.applyValue(this.value);
+    this.onManagedValueChange();
     this.computeSlottedTrigger();
   }
 
@@ -207,11 +215,45 @@ export class MdColorPicker {
 
   @Watch('value')
   onValueChange(newVal: string) {
-    if (newVal === this.lastEmitted) return;
-    this.applyValue(newVal, false);
+    if (!this.writingValue) this.applyValue(newVal);
   }
 
-  private lastEmitted: string = '';
+  @Watch('awcManagedValue')
+  onManagedValueChange() {
+    const value = this.awcManagedValue?.value;
+    if (this.variant !== 'inline' || typeof value !== 'string' || !parseColor(value)) return;
+    this.managedCommit = value;
+    this.restoreManagedCommit();
+  }
+
+  private setValueWithoutParsing(value: string) {
+    this.writingValue = true;
+    try {
+      this.value = value;
+    } finally {
+      this.writingValue = false;
+    }
+  }
+
+  private restoreManagedCommit() {
+    const value = this.managedCommit;
+    if (value === undefined) return;
+    this.releaseDrag();
+    this.hexDirty = false;
+    this.setValueWithoutParsing(value);
+    this.applyValue(value);
+
+    // A native editor can hold a dirty DOM value even if its rendered value
+    // did not change. Reset the live inputs too, without blurring the editor.
+    const { r, g, b } = hsvaToRgba(this.hsva);
+    const hsl = hsvaToHsl(this.hsva);
+    const fields = { hex: this.hexInput, r, g, b,
+      h: Math.round(hsl.h), s: Math.round(hsl.s), l: Math.round(hsl.l), a: +this.hsva.a.toFixed(2) };
+    for (const [field, text] of Object.entries(fields)) {
+      const input = this.el.shadowRoot?.getElementById(`${this.uid}-${field}`) as HTMLInputElement | null;
+      if (input && input.value !== String(text)) input.value = String(text);
+    }
+  }
 
   /** Whether the host (or an ancestor) is in RTL layout. */
   private isRtl(): boolean {
@@ -235,71 +277,84 @@ export class MdColorPicker {
     return this.isRtl() ? 'left' : 'right';
   }
 
-  private applyValue(input: string, emit: boolean) {
+  private applyValue(input: string): boolean {
     const parsed = parseColor(input);
     if (parsed) {
       this.hsva = parsed;
       this.hexInput = hsvaToHex(parsed, this.alpha && parsed.a < 1);
       this.hexInvalid = false;
-      if (emit) this.emit();
-    } else {
-      // Keep current hsva but mark hex input as invalid.
-      this.hexInvalid = true;
+      return true;
     }
+    // Keep current hsva but mark hex input as invalid.
+    this.hexInvalid = true;
+    return false;
   }
 
   private emit(commit: boolean = false) {
-    const out = formatColor(this.hsva, this.format);
-    if (out !== this.value) {
-      // Set lastEmitted BEFORE this.value so the @Watch('value')
-      // sees a matching sentinel and skips applyValue (which would
-      // otherwise re-parse our own output and waste work).
-      this.lastEmitted = out;
-      this.value = out;
-      this.mdInput.emit({ value: out });
-      if (commit) this.mdChange.emit({ value: out });
-    } else if (commit) {
-      this.mdChange.emit({ value: out });
+    let out = formatColor(this.hsva, this.format);
+    if (this.managedCommit !== undefined && this.format === 'hex' && out.length === 9 && out.endsWith('FF')) {
+      out = out.slice(0, 7);
     }
+    if (out !== this.value) {
+      this.setValueWithoutParsing(out);
+      this.mdInput.emit({ value: out });
+    }
+    if (!commit) return;
+    if (this.managedCommit !== undefined) {
+      if (this.value !== out || out === this.managedCommit) return;
+      this.managedCommit = out;
+    }
+    this.mdChange.emit({ value: out });
   }
 
-  // ──────────────────────────────────────────────────────────────────
-  // Saturation / Value picker
-  // ──────────────────────────────────────────────────────────────────
+  private startDrag(event: PointerEvent, kind: DragSurface) {
+    if (this.disabled || this.drag || event.isPrimary === false || event.button > 0) return;
+    // Pointerdown precedes the hex editor's blur. Starting a drag must
+    // retire that draft before the blur can commit the new pointer pose.
+    if (this.managedCommit !== undefined && this.hexDirty) this.restoreManagedCommit();
+    const target = event.currentTarget as HTMLElement;
+    target.setPointerCapture(event.pointerId);
+    this.drag = { kind, target, id: event.pointerId, rect: target.getBoundingClientRect() };
+    this.onPointerMove(event);
+  }
 
-  private onSatPointerDown = (e: PointerEvent) => {
-    if (this.disabled) return;
-    const target = e.currentTarget as HTMLElement;
-    target.setPointerCapture(e.pointerId);
-    this.satRect = target.getBoundingClientRect();
-    this.pointerDragKind = 'sat';
-    this.updateSatFromPoint(e.clientX, e.clientY);
-  };
-
-  private onSatPointerMove = (e: PointerEvent) => {
-    if (this.pointerDragKind !== 'sat' || !this.satRect) return;
-    this.updateSatFromPoint(e.clientX, e.clientY);
-  };
-
-  private onSatPointerUp = (e: PointerEvent) => {
-    if (this.pointerDragKind !== 'sat') return;
-    const target = e.currentTarget as HTMLElement;
-    target.releasePointerCapture?.(e.pointerId);
-    this.pointerDragKind = null;
-    this.emit(true);
-  };
-
-  private updateSatFromPoint(clientX: number, clientY: number) {
-    if (!this.satRect) return;
-    const xRatio = this.horizontalRatio(clientX, this.satRect);
-    const y = clientY - this.satRect.top;
-    const s = Math.max(0, Math.min(100, xRatio * 100));
-    const v = Math.max(0, Math.min(100, 100 - (y / this.satRect.height) * 100));
-    this.hsva = { ...this.hsva, s, v };
-    this.hexInput = hsvaToHex(this.hsva, this.alpha && this.hsva.a < 1);
+  private onPointerMove = (event: PointerEvent) => {
+    const drag = this.drag;
+    if (this.disabled || !drag || event.pointerId !== drag.id || event.currentTarget !== drag.target) return;
+    const ratio = Math.max(0, Math.min(1, this.horizontalRatio(event.clientX, drag.rect)));
+    switch (drag.kind) {
+      case 'sat': {
+        const y = drag.rect.height > 0 ? (event.clientY - drag.rect.top) / drag.rect.height : 0;
+        this.hsva = { ...this.hsva, s: ratio * 100, v: Math.max(0, Math.min(100, 100 - y * 100)) };
+        break;
+      }
+      case 'hue':
+        this.hsva = { ...this.hsva, h: ratio * 360 };
+        break;
+      case 'alpha':
+        this.hsva = { ...this.hsva, a: ratio };
+        break;
+    }
+    this.hexInput = hsvaToHex(this.hsva, drag.kind === 'alpha' || (this.alpha && this.hsva.a < 1));
     this.hexInvalid = false;
-    this.emit(false);
+    this.emit();
+  };
+
+  private releaseDrag() {
+    const drag = this.drag;
+    this.drag = undefined;
+    if (drag && drag.target.hasPointerCapture?.(drag.id)) drag.target.releasePointerCapture(drag.id);
   }
+
+  private onPointerEnd = (event: PointerEvent) => {
+    if (!this.drag || event.pointerId !== this.drag.id || event.currentTarget !== this.drag.target) return;
+    this.releaseDrag();
+    if (this.managedCommit !== undefined && (this.disabled || event.type !== 'pointerup')) {
+      this.restoreManagedCommit();
+    } else if (event.type !== 'lostpointercapture' && !this.disabled) {
+      this.emit(true);
+    }
+  };
 
   private onSatKeyDown = (e: KeyboardEvent) => {
     if (this.disabled) return;
@@ -334,38 +389,6 @@ export class MdColorPicker {
   // Hue slider
   // ──────────────────────────────────────────────────────────────────
 
-  private onHuePointerDown = (e: PointerEvent) => {
-    if (this.disabled) return;
-    const target = e.currentTarget as HTMLElement;
-    target.setPointerCapture(e.pointerId);
-    this.hueRect = target.getBoundingClientRect();
-    this.pointerDragKind = 'hue';
-    this.updateHueFromPoint(e.clientX);
-  };
-
-  private onHuePointerMove = (e: PointerEvent) => {
-    if (this.pointerDragKind !== 'hue' || !this.hueRect) return;
-    this.updateHueFromPoint(e.clientX);
-  };
-
-  private onHuePointerUp = (e: PointerEvent) => {
-    if (this.pointerDragKind !== 'hue') return;
-    const target = e.currentTarget as HTMLElement;
-    target.releasePointerCapture?.(e.pointerId);
-    this.pointerDragKind = null;
-    this.emit(true);
-  };
-
-  private updateHueFromPoint(clientX: number) {
-    if (!this.hueRect) return;
-    const ratio = Math.max(0, Math.min(1, this.horizontalRatio(clientX, this.hueRect)));
-    const h = ratio * 360;
-    this.hsva = { ...this.hsva, h };
-    this.hexInput = hsvaToHex(this.hsva, this.alpha && this.hsva.a < 1);
-    this.hexInvalid = false;
-    this.emit(false);
-  }
-
   private onHueKeyDown = (e: KeyboardEvent) => {
     if (this.disabled) return;
     const step = e.shiftKey ? 15 : 1;
@@ -391,37 +414,6 @@ export class MdColorPicker {
   // ──────────────────────────────────────────────────────────────────
   // Alpha slider
   // ──────────────────────────────────────────────────────────────────
-
-  private onAlphaPointerDown = (e: PointerEvent) => {
-    if (this.disabled) return;
-    const target = e.currentTarget as HTMLElement;
-    target.setPointerCapture(e.pointerId);
-    this.alphaRect = target.getBoundingClientRect();
-    this.pointerDragKind = 'alpha';
-    this.updateAlphaFromPoint(e.clientX);
-  };
-
-  private onAlphaPointerMove = (e: PointerEvent) => {
-    if (this.pointerDragKind !== 'alpha' || !this.alphaRect) return;
-    this.updateAlphaFromPoint(e.clientX);
-  };
-
-  private onAlphaPointerUp = (e: PointerEvent) => {
-    if (this.pointerDragKind !== 'alpha') return;
-    const target = e.currentTarget as HTMLElement;
-    target.releasePointerCapture?.(e.pointerId);
-    this.pointerDragKind = null;
-    this.emit(true);
-  };
-
-  private updateAlphaFromPoint(clientX: number) {
-    if (!this.alphaRect) return;
-    const ratio = Math.max(0, Math.min(1, this.horizontalRatio(clientX, this.alphaRect)));
-    this.hsva = { ...this.hsva, a: ratio };
-    this.hexInput = hsvaToHex(this.hsva, true);
-    this.hexInvalid = false;
-    this.emit(false);
-  }
 
   private onAlphaKeyDown = (e: KeyboardEvent) => {
     if (this.disabled) return;
@@ -450,6 +442,8 @@ export class MdColorPicker {
   // ──────────────────────────────────────────────────────────────────
 
   private onHexInput = (e: Event) => {
+    if (this.disabled || (this.managedCommit !== undefined && this.drag)) return;
+    this.hexDirty = true;
     const v = (e.target as HTMLInputElement).value;
     this.hexInput = v;
     const parsed = parseColor(v.startsWith('#') ? v : `#${v}`);
@@ -463,6 +457,15 @@ export class MdColorPicker {
   };
 
   private onHexBlur = () => {
+    if (this.managedCommit !== undefined) {
+      if (!this.hexDirty || this.disabled || this.drag) return;
+      this.hexDirty = false;
+      if (this.hexInvalid) {
+        this.restoreManagedCommit();
+        return;
+      }
+      this.hexInput = hsvaToHex(this.hsva);
+    }
     // If invalid, snap back to the current colour's hex.
     if (this.hexInvalid) {
       this.hexInput = hsvaToHex(this.hsva, this.alpha && this.hsva.a < 1);
@@ -483,6 +486,7 @@ export class MdColorPicker {
   }
 
   private onRgbChange = (channel: 'r' | 'g' | 'b', e: Event) => {
+    if (this.disabled) return;
     const raw = (e.target as HTMLInputElement).value;
     const num = Math.max(0, Math.min(255, parseInt(raw, 10) || 0));
     const rgba = hsvaToRgba(this.hsva);
@@ -494,6 +498,7 @@ export class MdColorPicker {
   };
 
   private onHslChange = (channel: 'h' | 's' | 'l', e: Event) => {
+    if (this.disabled) return;
     const raw = (e.target as HTMLInputElement).value;
     const num = parseInt(raw, 10) || 0;
     const hsl = hsvaToHsl(this.hsva);
@@ -505,6 +510,7 @@ export class MdColorPicker {
   };
 
   private onAlphaInputChange = (e: Event) => {
+    if (this.disabled) return;
     const raw = (e.target as HTMLInputElement).value;
     const num = Math.max(0, Math.min(1, parseFloat(raw) || 0));
     this.hsva = { ...this.hsva, a: num };
@@ -525,8 +531,7 @@ export class MdColorPicker {
 
   private onPresetClick = (hex: string) => {
     if (this.disabled) return;
-    this.applyValue(hex, true);
-    this.emit(true);
+    if (this.applyValue(hex)) this.emit(true);
   };
 
   private onPresetKeyDown = (e: KeyboardEvent, hex: string) => {
@@ -594,10 +599,13 @@ export class MdColorPicker {
 
   @Watch('disabled')
   onDisabledChange() {
+    if (this.disabled) this.restoreManagedCommit();
     this.syncOutsideClickListener();
   }
 
   disconnectedCallback() {
+    this.releaseDrag();
+    this.restoreManagedCommit();
     disconnectInteractionMotion(this);
     this.overlayLifecycle.disconnect();
     this.popoverEntering = false;
@@ -680,10 +688,11 @@ export class MdColorPicker {
         tabindex={this.disabled ? -1 : 0}
         aria-label={colorPickerLabel(this.locale, 'saturation')}
         style={{ background: bg }}
-        onPointerDown={this.onSatPointerDown}
-        onPointerMove={this.onSatPointerMove}
-        onPointerUp={this.onSatPointerUp}
-        onPointerCancel={this.onSatPointerUp}
+        onPointerDown={(event: PointerEvent) => this.startDrag(event, 'sat')}
+        onPointerMove={this.onPointerMove}
+        onPointerUp={this.onPointerEnd}
+        onPointerCancel={this.onPointerEnd}
+        onLostPointerCapture={this.onPointerEnd}
         onKeyDown={this.onSatKeyDown}
       >
         <div class="md-color-picker__plate-saturation" aria-hidden="true"></div>
@@ -716,10 +725,11 @@ export class MdColorPicker {
         aria-orientation="horizontal"
         aria-disabled={this.disabled ? 'true' : undefined}
         tabindex={this.disabled ? -1 : 0}
-        onPointerDown={this.onHuePointerDown}
-        onPointerMove={this.onHuePointerMove}
-        onPointerUp={this.onHuePointerUp}
-        onPointerCancel={this.onHuePointerUp}
+        onPointerDown={(event: PointerEvent) => this.startDrag(event, 'hue')}
+        onPointerMove={this.onPointerMove}
+        onPointerUp={this.onPointerEnd}
+        onPointerCancel={this.onPointerEnd}
+        onLostPointerCapture={this.onPointerEnd}
         onKeyDown={this.onHueKeyDown}
       >
         <div
@@ -750,10 +760,11 @@ export class MdColorPicker {
         aria-orientation="horizontal"
         aria-disabled={this.disabled ? 'true' : undefined}
         tabindex={this.disabled ? -1 : 0}
-        onPointerDown={this.onAlphaPointerDown}
-        onPointerMove={this.onAlphaPointerMove}
-        onPointerUp={this.onAlphaPointerUp}
-        onPointerCancel={this.onAlphaPointerUp}
+        onPointerDown={(event: PointerEvent) => this.startDrag(event, 'alpha')}
+        onPointerMove={this.onPointerMove}
+        onPointerUp={this.onPointerEnd}
+        onPointerCancel={this.onPointerEnd}
+        onLostPointerCapture={this.onPointerEnd}
         onKeyDown={this.onAlphaKeyDown}
       >
         <div class="md-color-picker__alpha-track" style={{ backgroundImage: gradient }}></div>
@@ -914,6 +925,11 @@ export class MdColorPicker {
     return this.renderRgbInputs();
   }
 
+  private isSelectedPreset(value: string): boolean {
+    const color = parseColor(value);
+    return color !== null && hsvaToHex(this.hsva) === hsvaToHex(color);
+  }
+
   private renderPresets() {
     const presets = this.parsedPresets;
     if (presets.length === 0) return null;
@@ -927,7 +943,7 @@ export class MdColorPicker {
             part="preset"
             role="option"
             aria-label={hex}
-            aria-selected={hsvaToHex(this.hsva, false).toLowerCase() === hex.toLowerCase() ? 'true' : 'false'}
+            aria-selected={this.isSelectedPreset(hex) ? 'true' : 'false'}
             style={{ backgroundColor: hex }}
             disabled={this.disabled}
             onClick={() => this.onPresetClick(hex)}

@@ -3,6 +3,13 @@ import { Component, Host, h, Prop, State, Event, EventEmitter, Element } from '@
 import { triggerRipple } from '../../utils/ripple';
 import { sanitizeHref, SAFE_WINDOW_FEATURES } from '../../utils/url';
 
+type ActivationDetail = {
+  originalEvent: MouseEvent;
+  href: string;
+  target: string;
+  onActivated(callback: (selected: boolean) => void, handlesNavigation?: boolean): void;
+};
+
 @Component({
   tag: 'md-icon-button',
   styleUrls: ['../../utils/initial-motion.css', 'md-icon-button.css'],
@@ -145,10 +152,41 @@ export class MdIconButton {
 
   private handleClick = (e: MouseEvent) => {
     if (this.isDisabled) { e.preventDefault(); return; }
-    const href = sanitizeHref(this.href);
-    if (href) { window.open(href, this.target, SAFE_WINDOW_FEATURES); }
+
+    const href = sanitizeHref(this.href) ?? '';
+    const target = this.target;
+    let callback: ((selected: boolean) => void) | undefined;
+    let handlesNavigation = false;
+    let register: ActivationDetail['onActivated'] | undefined = (handler, handles = false) => {
+      callback = handler;
+      handlesNavigation = handles;
+    };
+    const activation = new CustomEvent<ActivationDetail>('awc-icon-button-activate', {
+      bubbles: false,
+      cancelable: true,
+      detail: {
+        originalEvent: e,
+        href,
+        target: target ?? '',
+        onActivated(handler, handles) { register?.(handler, handles); },
+      },
+    });
+
+    let admitted: boolean;
+    try {
+      admitted = this.el.dispatchEvent(activation);
+    } finally {
+      register = undefined;
+    }
+    const notify = callback;
+    callback = undefined;
+    if (!admitted) return;
+
+    if (href && !handlesNavigation) window.open(href, target, SAFE_WINDOW_FEATURES);
     if (this.toggle) this.selected = !this.selected;
-    this.mdClick.emit({ selected: this.selected });
+    const selected = this.selected;
+    notify?.(selected);
+    this.mdClick.emit({ selected });
   };
 
   private handleKeyDown = (e: KeyboardEvent) => {
