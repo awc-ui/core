@@ -75,7 +75,10 @@ before(async () => {
     } catch (e) { res.writeHead(500).end(String(e)); }
   });
   server.listen(0, '127.0.0.1'); await once(server, 'listening'); origin = `http://127.0.0.1:${server.address().port}`;
-  browser = await puppeteer.launch({ headless: 'shell', args: ['--no-sandbox'], executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || process.env.CHROME_PATH });
+  // Linux can rasterize the static DOM with LCD subpixels, then switch to
+  // grayscale text above the adopted Canvas layer. Compare both stages with
+  // grayscale antialiasing; keep all text, geometry and pixel gates unchanged.
+  browser = await puppeteer.launch({ headless: 'shell', args: ['--no-sandbox', '--disable-lcd-text'], executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || process.env.CHROME_PATH });
   if (out) await mkdir(out, { recursive: true });
 });
 after(async () => { await browser?.close(); server?.closeAllConnections(); server?.close(); assert.equal(await hash(), artifactHash, 'Core outputs changed during qualification'); });
