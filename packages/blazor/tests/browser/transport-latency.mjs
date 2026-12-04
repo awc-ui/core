@@ -47,7 +47,7 @@ function channelSource(original, oneWayMs) {
   return `
 import * as bridge from ${JSON.stringify(original.href)};
 export * from ${JSON.stringify(original.href)};
-const evidence = window.__awcLatency = { calls: [], holds: new Map(), acknowledgementHolds: new Map(), restoreNotices: [], editFailures: new Map() };
+const evidence = window.__awcLatency = { calls: [], holds: new Map(), acknowledgementHolds: new Map(), notificationAcknowledgementHolds: new Map(), restoreNotices: [], editFailures: new Map() };
 evidence.appliedTiming = new Map();
 const lostOutcomes = new Set();
 export function receive(id, connection, payload) {
@@ -96,8 +96,13 @@ export function connect(id, connection, endpoint, ...rest) {
       call.reply = result == null ? null : JSON.parse(result);
       // Keep framework WebSocket frames flowing in order. The real endpoint has
       // resolved; this opt-in gate holds only the returned acknowledgement.
+      // Notification gates are one-shot: later notifications must keep flowing
+      // while the first completion remains withheld across a real reconnect.
+      const notificationHold = message.type === "notification"
+        ? evidence.notificationAcknowledgementHolds.get(message.name) : undefined;
       const acknowledgementHold = message.type === "edit"
-        ? evidence.acknowledgementHolds.get(message.value) : undefined;
+        ? evidence.acknowledgementHolds.get(message.value)
+        : notificationHold?.holdCount === 0 ? notificationHold : undefined;
       if (acknowledgementHold) {
         if (++acknowledgementHold.holdCount !== 1) throw new Error("An acknowledgement was held more than once.");
         call.acknowledgementHeldAt = performance.now();

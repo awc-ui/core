@@ -225,7 +225,14 @@ scenario('optional icon font waits for glyph demand and retries without remounti
     await notice.getByRole('button').click();
     await expect.poll(() => requests).toBe(2);
     await expect(notice).toHaveCount(0);
-    await expect.poll(() => page.locator('#appearance-test-glyph').evaluate(glyph => glyph.getBoundingClientRect().width)).toBe(24);
+    await expect.poll(() => page.evaluate(() => [...document.fonts].some(face =>
+      face.family.replace(/^['"]|['"]$/g, '') === 'Material Symbols Outlined' && face.status === 'loaded',
+    ))).toBe(true);
+    // Linux WebKit reports 24 + 1/64 CSS px for this loaded glyph. Allow
+    // bounded subpixel rounding, not a fallback text width.
+    await expect.poll(() => page.locator('#appearance-test-glyph').evaluate(glyph =>
+      Math.abs(glyph.getBoundingClientRect().width - 24),
+    )).toBeLessThanOrEqual(1 / 32);
     assert.ok(await input.evaluate((current, previous) => current === previous, retained));
     await expect(input).toHaveValue('Bound with fallback icon');
   } finally {

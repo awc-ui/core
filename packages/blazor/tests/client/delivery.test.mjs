@@ -477,6 +477,82 @@ test("ordered edits preserve each action and act as barriers for other controls"
   sendsOf(text)[1].resolve(outcome(3, 2));
 });
 
+for (const late of ["resolve", "reject"]) {
+  test(`retained reconciliation preserves a queued edit when an interrupted notification later ${late}s`, async () => {
+    const { delivery, connect } = harness();
+    const { endpoint, connectionId } = connect(A);
+    delivery.edit(A, "Initialx");
+    sendsOf(endpoint)[0].resolve(null);
+    await flush();
+    const notification = delivery.notify(A, "mdSearch", { detail: "Initialx" });
+    const interrupted = sendsOf(endpoint)[1];
+    const retry = delivery.retryEdit(A, connectionId, true);
+    const reconciliation = sendsOf(endpoint)[2];
+    assert.deepEqual(body(reconciliation), { ...body(sendsOf(endpoint)[0]), intent: "retry" });
+
+    delivery.edit(A, "INITIALXy");
+    assert.equal(sendsOf(endpoint).length, 3, "the fresh edit waits for confirmed recovery");
+    reconciliation.resolve(null);
+    assert.equal(await retry, true);
+    await flush();
+    assert.equal(sendsOf(endpoint).length, 4, "the interrupted callback cannot block the fresh edit");
+    assert.equal(await notification, "unknown", "the callback may have run and must not be replayed");
+    const fresh = sendsOf(endpoint)[3];
+    assert.equal(body(fresh).sequence, 2);
+    assert.equal(body(fresh).value, "INITIALXy");
+    assert.equal(delivery.takeCurrentEdit(A, JSON.parse(outcome(2, 1))), undefined);
+    assert.equal(delivery.currentEdit(A, connectionId).value, "INITIALXy");
+
+    interrupted[late](late === "resolve" ? null : new Error("late lost callback"));
+    await flush();
+    assert.equal(sendsOf(endpoint).length, 4, "a late completion neither replays the callback nor resends the edit");
+    fresh.resolve(outcome(3, 2));
+    await flush();
+    delivery.edit(A, "next");
+    assert.equal(body(sendsOf(endpoint)[4]).sequence, 3, "a late failure cannot stop the recovered control");
+  });
+}
+
+test("failed retained reconciliation leaves the callback and newer draft queued", async () => {
+  const { delivery, connect } = harness();
+  const { endpoint, connectionId } = connect(A);
+  delivery.edit(A, "first");
+  sendsOf(endpoint)[0].resolve(null);
+  await flush();
+  const notification = delivery.notify(A, "mdSearch", null);
+  const retry = delivery.retryEdit(A, connectionId, true);
+  delivery.edit(A, "newer");
+  sendsOf(endpoint)[2].reject(new Error("still disconnected"));
+  await assert.rejects(retry);
+  await flush();
+  assert.equal(sendsOf(endpoint).length, 3);
+  assert.equal(delivery.currentEdit(A, connectionId).value, "newer");
+  sendsOf(endpoint)[1].resolve(null);
+  assert.equal(await notification, "delivered");
+  await flush();
+  assert.equal(body(sendsOf(endpoint)[3]).value, "newer");
+});
+
+test("retained edit reconciliation does not retire another control's callback", async () => {
+  const { delivery, connect } = harness();
+  const { endpoint, connectionId } = connect(A);
+  const sibling = connect(B).endpoint;
+  delivery.edit(A, "first");
+  sendsOf(endpoint)[0].resolve(null);
+  await flush();
+  const notification = delivery.notify(B, "other", null);
+  const retry = delivery.retryEdit(A, connectionId, true);
+  sendsOf(endpoint)[1].resolve(null);
+  assert.equal(await retry, true);
+  delivery.edit(A, "newer");
+  await flush();
+  assert.equal(sendsOf(endpoint).length, 2);
+  sendsOf(sibling)[0].resolve(null);
+  assert.equal(await notification, "delivered");
+  await flush();
+  assert.equal(body(sendsOf(endpoint)[2]).value, "newer");
+});
+
 test("retry never races the live initial send of a newer edit", async () => {
   const { delivery, connect } = harness();
   const { endpoint, connectionId } = connect(A);

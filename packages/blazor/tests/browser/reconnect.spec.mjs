@@ -191,3 +191,109 @@ scenario('FR-46 a retained circuit reconciles an admitted edit without restartin
     await proxy.close();
   }
 });
+
+scenario('FR-46 a retained circuit preserves fresh edits while a notification completion is lost', engines, async ({ browser, browserName }, testInfo) => {
+  const proxy = await interruptibleServer(new URL(testInfo.project.use.baseURL));
+  let context;
+  let page;
+  try {
+    context = await browser.newContext();
+    page = await context.newPage();
+    const channels = await observeControlChannel(page, 0);
+    if (browserName === 'chromium') await context.grantPermissions(['local-network-access'], { origin: proxy.origin });
+    await installReconnectIndicator(page);
+    await page.goto(proxy.origin + '/md-text-field-retry/server?behavior=pending');
+    const shell = page.locator('awc-shell[data-awc-ready~="attached"]');
+    const input = shell.locator('md-text-field input');
+    const attempts = page.getByTestId('acceptance-attempts');
+    const model = page.getByTestId('value');
+    await expect(shell).toHaveCount(1);
+    await page.evaluate(() => {
+      window.__awcLatency.notificationAcknowledgementHolds.set('mdSearch', { holdCount: 0, releaseCount: 0 });
+    });
+    const acknowledgementCounts = () => page.evaluate(() => {
+      const { holdCount, releaseCount } = window.__awcLatency.notificationAcknowledgementHolds.get('mdSearch');
+      return { holdCount, releaseCount };
+    });
+    const edits = async () => (await channels.calls()).filter(call => call.message.type === 'edit');
+    const initialNotifications = async () => (await channels.calls()).filter(call =>
+      call.message.type === 'notification' && call.message.name === 'mdSearch' && call.message.payload.detail === 'Initialx');
+
+    await input.focus();
+    await input.evaluate(element => element.setSelectionRange(element.value.length, element.value.length));
+    await input.press('x');
+    await expect(attempts).toHaveText('1');
+    await expect(model).toHaveText('Initial');
+    await expect.poll(acknowledgementCounts).toEqual({ holdCount: 1, releaseCount: 0 });
+    const [notification] = await initialNotifications();
+    expect(notification.reply).toBeNull();
+    expect(notification.acknowledgementHeldAt).toBeDefined();
+    expect(notification.acknowledgedAt).toBeUndefined();
+    expect(proxy.connections()).toBe(1);
+
+    proxy.interrupt();
+    await expect.poll(proxy.connections, { timeout: 30_000 }).toBeGreaterThan(1);
+    await expect(page.locator('#components-reconnect-modal')).toHaveAttribute('data-state', 'hide');
+    await expect.poll(async () => (await edits()).map(call => call.message.intent)).toEqual([undefined, 'retry']);
+    const [original, repeated] = await edits();
+    expect(repeated.message).toEqual({ ...original.message, intent: 'retry' });
+    await expect(attempts).toHaveText('1');
+    await page.getByRole('button', { name: 'Allow validation' }).click();
+    await expect(model).toHaveText('INITIALX');
+    await expect(input).toHaveValue('INITIALX');
+    await expect(attempts).toHaveText('1');
+
+    await input.focus();
+    await input.evaluate(element => element.setSelectionRange(element.value.length, element.value.length));
+    await input.press('y');
+    await expect(input).toBeFocused();
+    await expect(model).toHaveText('INITIALXY');
+    await expect(input).toHaveValue('INITIALXY');
+    await expect(attempts).toHaveText('2');
+    expect((await edits()).map(call => call.message)).toEqual([
+      original.message, repeated.message, { ...original.message, sequence: 2, value: 'INITIALXy' },
+    ]);
+    expect(await acknowledgementCounts()).toEqual({ holdCount: 1, releaseCount: 0 });
+    expect(await initialNotifications()).toHaveLength(1);
+    expect((await initialNotifications())[0].acknowledgedAt).toBeUndefined();
+
+    // A late completion must neither replay the old callback nor stop fresh input.
+    await page.evaluate(() => window.__awcLatency.notificationAcknowledgementHolds.get('mdSearch').release());
+    await expect.poll(async () => (await initialNotifications())[0].acknowledgedAt).toBeDefined();
+    expect(await acknowledgementCounts()).toEqual({ holdCount: 1, releaseCount: 1 });
+    await input.evaluate(element => element.setSelectionRange(element.value.length, element.value.length));
+    await input.press('z');
+    await expect(model).toHaveText('INITIALXYZ');
+    await expect(input).toHaveValue('INITIALXYZ');
+    await expect(attempts).toHaveText('3');
+    expect((await edits()).map(call => [call.message.sequence, call.message.value])).toEqual([
+      [1, 'Initialx'], [1, 'Initialx'], [2, 'INITIALXy'], [3, 'INITIALXYz'],
+    ]);
+    expect(await initialNotifications()).toHaveLength(1);
+    await channels.assertUsed();
+  } finally {
+    try {
+      if (page && !page.isClosed()) await testInfo.attach('retained-notification-acknowledgement.json', {
+        body: JSON.stringify(await page.evaluate(() => {
+          const host = document.querySelector('md-text-field');
+          const input = host?.shadowRoot?.querySelector('input');
+          const hold = window.__awcLatency?.notificationAcknowledgementHolds.get('mdSearch');
+          return {
+            calls: window.__awcLatency?.calls,
+            acknowledgement: hold && { holdCount: hold.holdCount, releaseCount: hold.releaseCount },
+            nativeValue: input?.value, coreValue: host?.value, focused: !!input && host.shadowRoot.activeElement === input,
+            model: document.querySelector('[data-testid="value"]')?.textContent,
+            attempts: document.querySelector('[data-testid="acceptance-attempts"]')?.textContent,
+          };
+        }), null, 2),
+        contentType: 'application/json',
+      });
+    } finally {
+      try {
+        await context?.close();
+      } finally {
+        await proxy.close();
+      }
+    }
+  }
+});

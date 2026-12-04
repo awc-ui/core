@@ -823,8 +823,17 @@ export function createDelivery(options: DeliveryOptions): Delivery {
       control.retryInFlight = edit;
       control.offered = edit;
       control.streamed = body === "inline" ? undefined : edit;
+      const interrupted = offeredOnly ? control.queue.event : undefined;
       try {
         await sendPreparedEdit(channel, control, request, body);
+        // A retained-circuit round trip confirms recovery even when the old
+        // callback's completion was lost. It may have run; never replay it.
+        // Only retire the invocation captured before this reconciliation.
+        if (interrupted?.control === control && control.queue.event === interrupted) {
+          control.queue.event = undefined;
+          interrupted.resolve("unknown");
+          pump(control.queue);
+        }
       } catch (error) {
         if (control.recovering === edit) control.recovering = undefined;
         throw error;

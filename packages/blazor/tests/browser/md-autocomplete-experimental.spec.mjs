@@ -44,7 +44,8 @@ scenario('Experimental MdAutocomplete filters a query without committing and sel
 });
 
 scenario('Experimental MdAutocomplete resets the same value and updates a selected label without an edit', engines, async ({ browser }) => {
-  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  // The narrow layout puts the toolbar beneath the open options menu.
+  const page = await browser.newPage({ viewport: { width: 402, height: 850 }, reducedMotion: 'reduce' });
   try {
     const input = await openLab(page);
     const original = await input.elementHandle();
@@ -69,9 +70,17 @@ scenario('Experimental MdAutocomplete resets the same value and updates a select
     await press(page, 'Show options');
     await expect(page.getByRole('option', { name: /Seattle/ })).toBeVisible();
     await expect(page.getByRole('option', { name: /Boston Logan/ })).toBeVisible();
-    await rename.click();
+    // F3 updates the selected label while the menu stays open and owns pointer hits.
+    await input.press('F3');
+    await expect(rename).toHaveAttribute('aria-pressed', 'false');
     await expect(input).toHaveValue('Boston');
+    await expect(input).toBeFocused();
+    await expect(input).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('option', { name: /Boston Logan/ })).toHaveCount(0);
+    await expect(page.getByRole('option', { name: /Boston/ })).toBeVisible();
     await expect(page.getByTestId('bound-city')).toHaveText('bos');
+    await expect(page.getByTestId('selection-changes')).toHaveText('0');
+    await expect(page.getByTestId('last-query')).toHaveText('san');
     expect(await input.evaluate((element, previous) => element === previous, original)).toBe(true);
     await original.dispose();
   } finally { await page.close(); }
