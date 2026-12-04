@@ -165,6 +165,9 @@ export class MdSwitch {
   // ─── Internal State ────────────────────────────────────────
 
   @State() private pressed = false;
+  private pressGeneration = 0;
+  /** Native input guards must react before the deferred presentation update. */
+  private nativeDisabled = false;
   @State() private formDisabled = false;
   /** Script-initiated focus doesn't trigger :focus-visible — force the ring. */
   @State() private programmaticFocus = false;
@@ -176,7 +179,7 @@ export class MdSwitch {
   }
 
   private get isHardDisabled() {
-    return this.disabled || this.formDisabled;
+    return this.disabled || this.nativeDisabled;
   }
 
   // ─── Lifecycle ─────────────────────────────────────────────
@@ -198,11 +201,19 @@ export class MdSwitch {
   }
 
   formDisabledCallback(disabled: boolean) {
-    this.formDisabled = disabled;
-    if (disabled) {
-      this.pressed = false;
-      queueMicrotask(() => this.validationPresenter.reset());
-    }
+    this.nativeDisabled = disabled;
+    const pressGeneration = this.pressGeneration;
+    // Normalizing disabled="false" can invoke this callback inside the first
+    // render's attribute patch. Defer reactive writes until that patch ends,
+    // while same-task clicks/focus already use the native aggregate above.
+    queueMicrotask(() => {
+      this.formDisabled = this.nativeDisabled;
+      if (disabled) {
+        // Clear the old press, but let a newer accepted interaction own feedback.
+        if (pressGeneration === this.pressGeneration) this.pressed = false;
+        this.validationPresenter.reset();
+      }
+    });
   }
 
   /** Restore the initial state when the owning form is reset. */
@@ -345,6 +356,7 @@ export class MdSwitch {
     if (e.key === ' ') {
       e.preventDefault();
       if (e.repeat) return; // ignore OS key-repeat storms
+      this.pressGeneration++;
       this.pressed = true;
       this.toggle();
       setTimeout(() => { this.pressed = false; }, 150);
@@ -352,7 +364,9 @@ export class MdSwitch {
   };
 
   private handlePointerDown = () => {
-    if (!this.isDisabled) this.pressed = true;
+    if (this.isDisabled) return;
+    this.pressGeneration++;
+    this.pressed = true;
   };
 
   private handlePointerUp = () => {
@@ -366,6 +380,8 @@ export class MdSwitch {
   // ─── Render ────────────────────────────────────────────────
 
   render() {
+    const hardDisabled = this.disabled || this.formDisabled;
+    const disabled = hardDisabled || this.softDisabled;
     const showSelectedIcon = this.icons || this.showOnlySelectedIcon;
     const showUnselectedIcon = this.icons;
     const showIcon = this.selected ? showSelectedIcon : showUnselectedIcon;
@@ -375,13 +391,13 @@ export class MdSwitch {
         role="switch"
         aria-invalid={this.validationMessage ? 'true' : undefined}
         aria-checked={String(this.selected)}
-        aria-disabled={this.isDisabled ? 'true' : null}
+        aria-disabled={disabled ? 'true' : null}
         aria-required={this.required ? 'true' : null}
-        tabindex={this.isHardDisabled ? '-1' : '0'}
+        tabindex={hardDisabled ? '-1' : '0'}
         class={{
           'md-switch': true,
           'md-switch--selected': this.selected,
-          'md-switch--disabled': this.isDisabled,
+          'md-switch--disabled': disabled,
           'md-switch--pressed': this.pressed,
           'md-switch--with-icon': showIcon,
           'md-switch--focus-ring': this.programmaticFocus,
