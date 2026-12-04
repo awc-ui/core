@@ -197,12 +197,28 @@ export const Playground: Story = {
       expect(avatar.shadowRoot!.querySelector('.md-avatar__icon')).not.toBeNull();
     });
 
-    await step('numeric size wires --md-avatar-size; blank size falls back to preset', async () => {
-      avatar.size = '72'; // coerceCssLength('72') → '72px'
-      await waitFor(() => expect(avatar.classList.contains('md-avatar--custom-size')).toBe(true));
-      expect(avatar.style.getPropertyValue('--md-avatar-size')).toBe('72px');
-      avatar.size = '   '; // trims to '' → guard returns undefined → no custom size
-      await waitFor(() => expect(avatar.classList.contains('md-avatar--custom-size')).toBe(false));
+    await step('numeric size changes geometry; CSS overrides it; blank size restores the preset', async () => {
+      avatar.size = 'medium';
+      await waitFor(() => expect(avatar.classList.contains('md-avatar--medium')).toBe(true));
+      const preset = avatar.getBoundingClientRect();
+      avatar.size = '72';
+      await waitFor(() => {
+        expect(avatar.getBoundingClientRect().width).toBe(72);
+        expect(avatar.getBoundingClientRect().height).toBe(72);
+      });
+      // The public CSS override takes precedence over the size prop.
+      avatar.style.setProperty('--md-avatar-size', '84px');
+      await waitFor(() => {
+        expect(avatar.getBoundingClientRect().width).toBe(84);
+        expect(avatar.getBoundingClientRect().height).toBe(84);
+      });
+      avatar.style.removeProperty('--md-avatar-size');
+      avatar.size = '   ';
+      await waitFor(() => {
+        expect(avatar.classList.contains('md-avatar--custom-size')).toBe(false);
+        expect(avatar.getBoundingClientRect().width).toBe(preset.width);
+        expect(avatar.getBoundingClientRect().height).toBe(preset.height);
+      });
     });
 
     await step('three-token name → first + last grapheme (middle dropped)', async () => {

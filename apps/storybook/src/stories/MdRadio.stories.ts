@@ -834,13 +834,22 @@ export const Required: Story = {
       expect(checkedValues(radios)).toEqual(['no']); // exactly one selected
       expect(detail?.value).toBe('no'); // emitted the group value
 
-      // The newly-selected radio now owns the roving tabindex (checked → 0).
-      // updateRovingTabIndex only re-runs for the radio whose own checked/disabled
-      // changes (@Watch), so the previously first-enabled sibling is NOT re-evaluated
-      // on this click and keeps its mount-time tabindex 0.
+      // Selection transfers the group's only tab stop to the checked member.
       await waitFor(() => {
-        expect(byValue('no').getAttribute('tabindex')).toBe('0'); // checked → focusable member
-        expect(byValue('yes').getAttribute('tabindex')).toBe('0'); // not re-evaluated on sibling click → stays 0
+        expect(byValue('no').tabIndex).toBe(0);
+        expect(byValue('yes').tabIndex).toBe(-1);
+        expect(radios.filter((radio) => radio.tabIndex === 0)).toEqual([byValue('no')]);
+      });
+    });
+
+    await step('ArrowUp transfers selection, focus and the only tab stop together', async () => {
+      byValue('no').focus();
+      key(byValue('no'), 'ArrowUp');
+      await waitFor(() => {
+        expect(checkedValues(radios)).toEqual(['yes']);
+        expect(document.activeElement).toBe(byValue('yes'));
+        expect(byValue('no').tabIndex).toBe(-1);
+        expect(radios.filter((radio) => radio.tabIndex === 0)).toEqual([byValue('yes')]);
       });
     });
   },

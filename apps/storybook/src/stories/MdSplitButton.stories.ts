@@ -833,11 +833,18 @@ export const TrailingAriaConfig: Story = {
     await waitFor(() => expect(noPopupSb.classList.contains('hydrated')).toBe(true));
 
     await step('haspopup="listbox" → the trailing button announces aria-haspopup="listbox" and links aria-controls', async () => {
-      const trail = trailingOf(listboxSb);
+      const trail = trailingOf(listboxSb) as HTMLButtonElement & { ariaControlsElements?: Element[] | null };
+      const popup = canvasElement.querySelector('#sb-listbox-menu');
+      expect(popup).not.toBeNull();
       expect(trail.getAttribute('aria-haspopup')).toBe('listbox');
-      expect(trail.getAttribute('aria-controls')).toBe('sb-listbox-menu');
+      await waitFor(() => {
+        // Element references link across the shadow boundary. Assigning them
+        // clears the raw IDREF attribute in browsers that support this API.
+        if ('ariaControlsElements' in trail) expect(trail.ariaControlsElements).toEqual([popup]);
+        else expect(trail.getAttribute('aria-controls')).toBe(popup!.id);
+      });
       // The accessible name still comes from menu-label, independent of the popup type.
-      expect(trail.getAttribute('aria-label')).toBe('Sort options');
+      expect(trail).toHaveAccessibleName('Sort options');
     });
 
     await step('haspopup="false" → aria-haspopup is dropped and no dangling aria-controls, yet it still toggles', async () => {

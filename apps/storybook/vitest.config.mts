@@ -34,6 +34,9 @@ export default defineConfig({
   ],
   test: {
     name: 'storybook',
+    // CI's test-reporter consumes this report even when a story fails.
+    reporters: process.env.CI ? ['default', 'junit'] : ['default'],
+    outputFile: { junit: path.join(dirname, 'test-results/junit.xml') },
     browser: {
       enabled: true,
       headless: true,
