@@ -741,6 +741,8 @@ export function sourceLinkFindings(packageId, entries, record, commit) {
       continue;
     }
 
+    // readSourceLinkMappings rejects multiple URL wildcards and requires one
+    // for a wildcard path, so this single replacement resolves the whole pattern.
     const resolved = mapping.exact ? mapping.url : mapping.url.replace('*', () =>
       name.slice(mapping.prefixLength).split(/[\\/]/).map(segment => encodeURIComponent(segment)).join('/'));
     const url = URL.canParse(resolved) ? new URL(resolved) : null;

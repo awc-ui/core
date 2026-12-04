@@ -38,9 +38,11 @@ function inline(line) {
   return line.split(/(`[^`]+`)/).map((part) => (/^`[^`]+`$/.test(part) ? `<c>${xml(part.slice(1, -1))}</c>` : xml(part))).join("");
 }
 
-// Doc text as blocks: HTML comments and rule lines dropped, C# line terminators
-// (U+0085, U+2028, U+2029) replaced, paragraphs split at blank lines, and "- item"
-// lines (with indented continuations) grouped into lists.
+// Doc text as blocks: complete <!-- ... --> comments and rule lines dropped,
+// C# line terminators (U+0085, U+2028, U+2029) replaced, paragraphs split at blank
+// lines, and "- item" lines (with indented continuations) grouped into lists.
+// Comment removal is doc formatting, not HTML sanitization: inline() XML-escapes
+// all remaining text, including malformed comments and fragments joined here.
 function docBlocks(docs, { firstParagraph = false } = {}) {
   const text = (typeof docs === "string" ? docs : "")
     .replace(/<!--[\s\S]*?-->/g, "")

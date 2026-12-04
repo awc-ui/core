@@ -870,6 +870,27 @@ test("summaries come from the docs as XML: escaped, code as <c>, lists as <list>
   });
 });
 
+test("doc comment removal is formatting: malformed and reassembled markup stays XML-escaped", () => {
+  const cases = [
+    ["Before <!-- first -->middle<!-- second --> after.", "Before middle after."],
+    ["<!<!-- removed -->--retained-->", "&lt;!--retained--&gt;"],
+    ["<!-- unfinished <b> & text", "&lt;!-- unfinished &lt;b&gt; &amp; text"],
+    ["<!-->text", "&lt;!--&gt;text"],
+    ["<!-- malformed --!><b>text</b>", "&lt;!-- malformed --!&gt;&lt;b&gt;text&lt;/b&gt;"],
+    ["<scr<!-- removed -->ipt>&</script>", "&lt;script&gt;&amp;&lt;/script&gt;"],
+    ["`<scr<!-- removed -->ipt>`", "<c>&lt;script&gt;</c>"],
+    ['</summary><see cref="Injected"/>', '&lt;/summary&gt;&lt;see cref="Injected"/&gt;'],
+  ];
+  for (const [docs, expected] of cases) {
+    const cs = output(run((input) => {
+      component(input).docs = docs;
+      component(input).props[0].docs = docs;
+    }), FIXTURE_CS);
+    assert.ok(cs.includes(`/// <summary>${expected}</summary>\npublic sealed partial class MdFixture`), docs);
+    assert.ok(cs.includes(`    /// <summary>${expected}</summary>\n    [global::Microsoft.AspNetCore.Components.Parameter] public string Label`), docs);
+  }
+});
+
 test("type mapping reads original to tell false from boolean", () => {
   const union = (original) => prop("mode", {
     type: "\"auto\" | boolean", original,
@@ -1247,7 +1268,7 @@ test("Build, stale: a hand edit, an extra *.g.cs, or changed inputs fail --check
   writeFileSync(join(root, GENERATED_DIRECTORY, "Extra.g.cs"), "// stray\n");
   const stale = cli(root, "--check");
   assert.equal(stale.status, 1);
-  assert.match(stale.stderr, new RegExp(`- ${TEXT_FIELD.replace(/\./g, "\\.")}`));
+  assert.ok(stale.stderr.split(/\r?\n/).includes(`  - ${TEXT_FIELD}`));
   assert.match(stale.stderr, /- src\/Awc\.Blazor\/Components\/Generated\/Extra\.g\.cs/);
   assert.ok(stale.stderr.includes(COMMAND));
   assert.ok(readFileSync(join(root, TEXT_FIELD), "utf8").endsWith("// hand edit\n"));

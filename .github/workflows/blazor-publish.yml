@@ -43,9 +43,6 @@ jobs:
       CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
       RELEASE_VERSION: ${{ inputs.version }}
       EXPECTED_SHA: ${{ inputs.candidate_sha }}
-      BUNDLE: ${{ runner.temp }}/blazor-official-bundle
-      ARTIFACT_ZIP: ${{ runner.temp }}/blazor-official-artifact.zip
-      PROVENANCE: ${{ runner.temp }}/blazor-official-provenance
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       DOTNET_NOLOGO: '1'
     steps:
@@ -57,6 +54,13 @@ jobs:
         with:
           ref: ${{ github.sha }}
           persist-credentials: false
+
+      - name: Set promotion workspace paths
+        run: |
+          printf '%s\n' \
+            "BUNDLE=$RUNNER_TEMP/blazor-official-bundle" \
+            "ARTIFACT_ZIP=$RUNNER_TEMP/blazor-official-artifact.zip" \
+            "PROVENANCE=$RUNNER_TEMP/blazor-official-provenance" >> "$GITHUB_ENV"
 
       - name: Validate inputs and fetch candidate provenance
         env:

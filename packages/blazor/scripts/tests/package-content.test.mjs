@@ -712,6 +712,32 @@ test('candidate SourceLink pins the actual portable PDB documents to the NuGet c
 });
 
 
+test('SourceLink requires exactly one URL wildcard for a wildcard path, and none for an exact path', () => {
+  const id = 'Awc.Blazor.Ssr';
+  const commit = '0'.repeat(40);
+  const raw = `https://raw.githubusercontent.com/awc-ui/core/${commit}/`;
+  const entries = {
+    [`${id}.nuspec`]: new TextEncoder().encode(`<package><metadata><repository type="git" commit="${commit}" /></metadata></package>`),
+  };
+  const documents = [{ name: '/_/src/Worker.cs', embedded: false }];
+  const findings = mappings => sourceLinkFindings(id, entries, { sourceLink: { documents: mappings }, documents }, commit);
+
+  assert.deepEqual(findings({ '/_/*': raw + '*' }), []);
+  assert.deepEqual(findings({ '/_/src/Worker.cs': raw + 'src/Worker.cs' }), []);
+  for (const mappings of [
+    { '/_/*': raw + '**' },
+    { '/_/*': raw + '*/*' },
+    { '/_/*': raw + 'src/Worker.cs' },
+    { '/_/src/Worker.cs': raw + '*' },
+    { '/_/*/*': raw + '*' },
+    { '/_/*': raw + '*', '/unused/*': raw + '*/*' },
+  ]) {
+    assert.deepEqual(findings(mappings), [
+      `${id}: portable symbols lack a valid SourceLink document map for ${commit}`,
+    ], JSON.stringify(mappings));
+  }
+});
+
 const catalogChildrenEntry = 'awc-ssr/catalog-children.mjs';
 const actualCatalogChildren = readFileSync(new URL('../../src/Awc.Blazor.Ssr/node/catalog-children.mjs', import.meta.url), 'utf8');
 

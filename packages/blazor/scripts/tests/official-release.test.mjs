@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 
@@ -76,4 +78,30 @@ test('candidate stages promotion bytes only after existing qualification, with s
     /name: blazor-official-release-\$\{\{ github.run_id \}\}-\$\{\{ github.run_attempt \}\}/,
   );
   assert.doesNotMatch(qualification, /NuGet\/login|dotnet nuget push/);
+});
+
+
+test('promotion paths are initialized by the runner before provenance validation', (t) => {
+  const workflow = readFileSync(new URL('../../../../.github/workflows/blazor-publish.yml', import.meta.url), 'utf8');
+  const jobEnv = workflow.match(/    env:\n([\s\S]*?)    steps:\n/)?.[1];
+  assert.ok(jobEnv, 'Promotion job environment exists');
+  assert.doesNotMatch(jobEnv, /\brunner\./, 'Runner context is unavailable in job-level env');
+  const setup = workflow.match(/      - name: Set promotion workspace paths\n        run: \|\n((?:          .*\n)+)/);
+  assert.ok(setup, 'Initialize paths in a runner step');
+  assert.ok(setup.index < workflow.indexOf('      - name: Validate inputs and fetch candidate provenance'));
+  const scratch = mkdtempSync(join(tmpdir(), 'awc-promotion-paths-'));
+  t.after(() => rmSync(scratch, { recursive: true, force: true }));
+  const envFile = join(scratch, 'github-env');
+  const runnerTemp = join(scratch, 'runner temp with spaces');
+  writeFileSync(envFile, '');
+  const script = setup[1].split('\n').map(line => line.slice(10)).join('\n');
+  const result = spawnSync('bash', ['-e', '-o', 'pipefail', '-c', script], {
+    encoding: 'utf8', env: { ...process.env, RUNNER_TEMP: runnerTemp, GITHUB_ENV: envFile },
+  });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  assert.deepEqual(readFileSync(envFile, 'utf8').trimEnd().split('\n'), [
+    `BUNDLE=${runnerTemp}/blazor-official-bundle`,
+    `ARTIFACT_ZIP=${runnerTemp}/blazor-official-artifact.zip`,
+    `PROVENANCE=${runnerTemp}/blazor-official-provenance`,
+  ]);
 });
