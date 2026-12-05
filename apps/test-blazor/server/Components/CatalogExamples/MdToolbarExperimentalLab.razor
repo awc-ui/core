@@ -1,0 +1,67 @@
+@using System.Text.Json
+
+<PageTitle>Experimental MdToolbar lab</PageTitle>
+
+<main class="lab autocomplete-lab toolbar-lab">
+    <header class="lab-header">
+        <h1>Toolbar</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="toolbar-example">
+        <h2 class="card-heading" id="toolbar-example">Editing controls</h2>
+        <div class="toolbar-example">
+            <label>
+                Before toolbar
+                <input type="text" />
+            </label>
+            @{
+#pragma warning disable AWC1141
+            }
+            <MdToolbar LeadingItems="_leading" Items="Actions" TrailingItems="_trailing"
+                       AriaLabel='@(_generic ? null : "Editing controls")' Variant="MdToolbarVariant.Floating"
+                       Layout="@(_vertical ? MdToolbarLayout.Vertical : MdToolbarLayout.Horizontal)"
+                       ContainerSemantics="@(_generic ? MdToolbarContainerSemantics.Generic : MdToolbarContainerSemantics.Toolbar)"
+                       OnAction="Record" />
+            @{
+#pragma warning restore AWC1141
+            }
+            <label>
+                After toolbar
+                <input type="text" />
+            </label>
+        </div>
+    </section>
+    <div class="toolbar">
+        <button type="button" @onclick="() => _reversed = !_reversed">Reverse actions</button>
+        <button type="button" @onclick="() => _toolsDisabled = !_toolsDisabled">Toggle tools disabled</button>
+        <button type="button" @onclick="() => _vertical = !_vertical">Toggle vertical</button>
+        <button type="button" @onclick="() => _generic = !_generic">Toggle generic</button>
+        <button type="button" @onclick="() => _writeIcon = !_writeIcon">Toggle write icon</button>
+        <button type="button" @onclick="() => _showWrite = !_showWrite">Toggle write action</button>
+    </div>
+    <dl>
+        <dt>Commands</dt>
+        <dd><output data-testid="commands">@JsonSerializer.Serialize(_commands)</output></dd>
+    </dl>
+</main>
+
+@code {
+    private readonly MdButtonGroupItem[] _leading = [new("start", "Start") { IconOnly = true, Icon = "undo" }];
+    private readonly MdButtonGroupItem[] _trailing = [new("finish", "Finish")];
+    private readonly MdButtonGroupItem _blocked = new("blocked", "Blocked") { Disabled = true };
+    private readonly List<string> _commands = [];
+    private bool _reversed;
+    private bool _toolsDisabled;
+    private bool _vertical;
+    private bool _generic;
+    private bool _writeIcon;
+    private bool _showWrite = true;
+
+    private MdButtonGroupItem Tools => new("tools", "Tools") { IconOnly = true, Icon = "build", Disabled = _toolsDisabled };
+    private MdButtonGroupItem Write => new("write", "Write") { IconOnly = _writeIcon, Icon = _writeIcon ? "edit" : null };
+    private MdButtonGroupItem[] Actions => !_showWrite ? [_blocked, Tools]
+        : _reversed ? [Tools, _blocked, Write] : [Write, _blocked, Tools];
+
+    private void Record(string key) => _commands.Add(key);
+}

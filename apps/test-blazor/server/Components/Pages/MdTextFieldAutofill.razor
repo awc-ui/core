@@ -1,0 +1,29 @@
+@page "/md-text-field-autofill"
+@using Awc.Blazor.Components
+@using Microsoft.AspNetCore.Components.Forms
+@rendermode @(new InteractiveServerRenderMode(prerender: true))
+
+<h1>Address autofill</h1>
+
+<EditForm Model="_address" FormName="autofill-address" id="autofill-address">
+    <MdTextField id="first-name" Label="Given name" Autocomplete="given-name" @bind-Value="_address.GivenName" />
+    <MdTextField id="last-name" Label="Family name" Autocomplete="family-name" @bind-Value="_address.FamilyName" />
+    <MdTextField id="address-line" Label="Street address" Autocomplete="address-line1" @bind-Value="_address.AddressLine" />
+    <MdTextField id="city" Label="City" Autocomplete="address-level2" @bind-Value="_address.City" />
+    <MdTextField id="postcode" Label="Postal code" Autocomplete="postal-code" @bind-Value="_address.Postcode" />
+</EditForm>
+<output data-testid="address-model">@_address.Display</output>
+
+@code {
+    private readonly Address _address = new();
+
+    private sealed class Address
+    {
+        public string? GivenName { get; set; }
+        public string? FamilyName { get; set; }
+        public string? AddressLine { get; set; }
+        public string? City { get; set; }
+        public string? Postcode { get; set; }
+        public string Display => string.Join(", ", GivenName, FamilyName, AddressLine, City, Postcode);
+    }
+}

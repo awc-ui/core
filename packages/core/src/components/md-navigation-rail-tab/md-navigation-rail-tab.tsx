@@ -185,6 +185,12 @@ export class MdNavigationRailTab {
 
   /** The rail prepares before its own padding changes. Direct prop changes
    * still capture here, so a destination also behaves correctly in isolation. */
+  @Watch('href')
+  @Watch('disabled')
+  notifyRailOfDestinationChange() {
+    this.el.dispatchEvent(new CustomEvent('awc-navigation-rail-destination-change', { bubbles: true }));
+  }
+
   @Watch('expanded')
   onExpandedChange() {
     if (!this.transitionPrepared) this.captureTransition();
@@ -509,22 +515,22 @@ export class MdNavigationRailTab {
   };
 
   private handleKeyDown = (e: KeyboardEvent) => {
-    if (this.disabled) return;
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      triggerRipple(this.el);
-      if (this.submenu) {
-        this.toggleSubmenu();
-        return;
-      }
+    if (this.disabled || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+
+    e.preventDefault();
+    triggerRipple(this.el);
+    if (this.submenu) {
+      this.toggleSubmenu();
+      return;
+    }
+    const anchor = this.el.shadowRoot?.querySelector<HTMLAnchorElement>('a.md-navigation-rail-tab__anchor');
+    if (anchor) {
+      // Use the same click path as pointer activation. It emits mdTabClick once
+      // and lets the anchor's default action or an app router handle navigation.
+      anchor.click();
+    } else {
       this.mdTabClick.emit({ value: this.value });
-      if (this.href) {
-        // Trigger the link navigation
-        const anchor = this.el.shadowRoot?.querySelector('a.md-navigation-rail-tab__anchor') as
-          | HTMLAnchorElement
-          | null;
-        anchor?.click();
-      }
     }
   };
 

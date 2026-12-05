@@ -55,7 +55,7 @@ selection and stamps each segment with its position.
 | `value` | `value` | `string` | `''` | Identity reported in the set's `mdChange` |
 | `label` | `label` | `string` | `''` | Segment text; wins over slotted text |
 | `icon` | `icon` | `string` | `''` | Optional Material Symbols glyph |
-| `selected` | `selected` | `boolean` | `false` | Selected state, and the way to express the initial selection |
+| `selected` | `selected` | `boolean` | `false` | Selected state. Use for initial selection when the set’s `value` is null |
 | `disabled` | `disabled` | `boolean` | `false` | Inert, `tabindex="-1"`, skipped by arrow keys |
 | `softDisabled` | `soft-disabled` | `boolean` | `false` | Looks disabled and ignores clicks, but stays focusable |
 | `noCheckmark` | `no-checkmark` | `boolean` | `false` | **Suppresses** the selected checkmark |
@@ -67,7 +67,7 @@ generated Properties table below reads the other way round; the behaviour above
 is what the component does.)
 
 **Parent-managed — never set these:** `segmentIndex`, `segmentTotal`,
-`segmentDensity`, `segmentMultiselect`.
+`segmentDensity`, `segmentMultiselect`, `groupTabindex`.
 
 **Slots** — `(default)` for label content (used only when `label` is empty),
 `icon` for a custom glyph in place of the `icon` prop.
@@ -91,15 +91,14 @@ shows the selected check.
 - In single-select the emitted `selected` is always `true`: clicking the already
   selected segment cannot clear it. Only `multiselect` on the set produces a
   toggle.
-- `selected` on a child is how you express the **initial** selection — the set
-  has no `value` prop.
-- **Every enabled segment is its own tab stop** (`tabindex="0"`); the set does
-  not implement a roving tabindex. `disabled` sets `tabindex="-1"`;
-  `soft-disabled` stays focusable and stays in the tab order.
-- Arrow keys move focus to the previous/next non-disabled sibling and wrap
-  around; `ArrowRight`/`ArrowDown` go forward, `ArrowLeft`/`ArrowUp` back. In
-  single-select the arrow also activates the segment it lands on (the WAI-ARIA
-  radiogroup pattern). `Home` / `End` are not handled.
+- Use `selected` for initial selection when the set’s `value` is null.
+  Assign an array to the set’s `value` property to control selection.
+- Single-select sets have one Tab stop. In multiselect, each focusable segment
+  has its own Tab stop.
+- Arrow keys move between direct segments and wrap. Home and End move to the
+  first and last focusable segment. In single-select, navigation also activates
+  the destination when it can be activated. Hard-disabled segments are skipped.
+  Soft-disabled segments remain focusable and ignore activation.
 - The accessible name comes from `label`, slotted text, or `aria-label`. With
   none of the three, a development-build console warning is logged.
 - Slotted label text is read **once**, before the first render — text injected
@@ -170,11 +169,11 @@ Sourced from [M3 · Segmented buttons · Guidelines](https://m3.material.io/comp
 | Setting `segment-index` / `segment-total` | Let the set stamp them | Parent-owned; wrong values break the container shape. |
 | Listening for `mdSegmentClick` | Listen to the set's `mdChange` | The set calls `stopPropagation()`, so the event never reaches your listener. |
 | Toggling `selected` yourself in a click handler | Read the set's `mdChange` | The set already wrote it; a second write fights the set. |
-| Segments wrapped in a `<div>` | Direct children only | The set's equal-width grid columns apply to direct children only, so a wrapper squeezes every segment inside it into a single column. (The shared seams still collapse — those come from this component's own CSS, driven by `segment-index` / `segment-total`, which the set stamps via a deep query.) |
+| Segments wrapped in a `<div>` | Direct children only | The set manages layout and selection for direct segments. |
 | No `value` | Always set one | It is the identity in the set's change payload. |
 | Icon-only segment with no `aria-label` | Add one | The glyph is `aria-hidden`, so it is not an accessible name. |
 | `no-checkmark` in a multiselect set | Keep the checkmark | Without it, selection is color-only. |
-| Expecting a `value` prop on the set to select this | Put `selected` here | The set has no `value` prop. |
+| Setting `value` as an attribute on the set | Assign the set’s `value` property in JavaScript | The array model matches each direct child by key. |
 | Expecting a click to deselect in single-select | Use `multiselect` on the set | Single-select always emits `selected: true`. |
 | A long label that wraps | Shorten it | Labels are `white-space: nowrap`; M3 forbids wrapping segments. |
 | `density="0"` to escape an inherited rung | `style="--md-sys-density-scale: 0"` | There is no `density="0"` rule; rung 0 is the inert default. |

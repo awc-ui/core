@@ -1,4 +1,4 @@
-import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate, activateInteractionMotion } from '../../utils/initial-motion';
+import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate, activateInteractionMotion, isApplyingInteractionSnapshot } from '../../utils/initial-motion';
 import {
   Component,
   Host,
@@ -819,6 +819,12 @@ export class MdSearch {
     }
   }
 
+  @Watch('value')
+  onValueChange(value: string) {
+    // An owner can supply the initial query after Core's first render.
+    if (isApplyingInteractionSnapshot(this)) this.lastEmittedSearch = value.trim();
+  }
+
   @Watch('loading')
   onLoadingChange(newVal: boolean) {
     // Re-announce so screen readers hear "Searching…" while the fetch is in
@@ -927,9 +933,20 @@ export class MdSearch {
     }
     this.attachOutsideClickHandler();
     if (typeof requestAnimationFrame !== 'undefined') {
+      const doc = this.el.ownerDocument;
+      const activeElement = () => {
+        let active = doc.activeElement;
+        while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+        return active;
+      };
+      const openingFocus = activeElement();
       this.openFocusRaf = requestAnimationFrame(() => {
         this.openFocusRaf = undefined;
-        if (this.open && this.el.isConnected) this.focusInitialTarget();
+        const active = activeElement();
+        // A later focus choice wins, including within a shared shadow host.
+        // Rendering can remove the opener (or an SSR node), leaving body focused.
+        const unchanged = active === openingFocus || (!openingFocus?.isConnected && active === doc.body);
+        if (this.open && this.el.isConnected && unchanged) this.focusInitialTarget();
       });
     } else {
       this.focusInitialTarget();
@@ -1125,7 +1142,7 @@ export class MdSearch {
 
   private handleClearClick = (e: MouseEvent) => {
     e.stopPropagation();
-    if (this.disabled) return;
+    if (this.disabled || this.loading) return;
     this.value = '';
     this.input?.focus();
     this.mdInput.emit({ value: '' });
@@ -1253,7 +1270,9 @@ export class MdSearch {
   };
 
   private handleInput = (e: Event) => {
+    if (this.disabled || (e as InputEvent).isComposing) return;
     const next = (e.target as HTMLInputElement).value;
+    if (next === this.value) return;
     this.value = next;
     // Typing activates the search view (it isn't opened by focus alone).
     if (!this.open && !this.disabled) this.open = true;
@@ -1300,6 +1319,8 @@ export class MdSearch {
     if (this.pendingSearchValue === null) return;
     const value = this.pendingSearchValue;
     this.pendingSearchValue = null;
+    // A programmatic value write can supersede a queued query before debounce.
+    if (value !== this.value) return;
     const normalized = value.trim();
     if (normalized === this.lastEmittedSearch) return; // distinctUntilChanged
     this.lastEmittedSearch = normalized;
@@ -1345,7 +1366,7 @@ export class MdSearch {
   };
 
   private handleInputKeyDown = (e: KeyboardEvent) => {
-    if (this.disabled) return;
+    if (this.disabled || e.isComposing) return;
     // When closed, Enter / Space activate the field for input (open the view)
     // rather than submitting / inserting a space.
     if (!this.open) {
@@ -1673,6 +1694,7 @@ export class MdSearch {
         class="md-search__icon-button md-search__clear"
         part="clear-button"
         aria-label="Clear search"
+        disabled={this.disabled || this.loading}
         onClick={this.handleClearClick}
       >
         <span class="md-search__icon material-symbols-outlined" aria-hidden="true">
@@ -1848,6 +1870,7 @@ export class MdSearch {
               autocomplete="off"
               spellcheck={false}
               onInput={this.handleInput}
+              onCompositionend={this.handleInput}
               onFocus={this.handleInputFocus}
               onBlur={this.handleInputBlur}
               onKeyDown={this.handleInputKeyDown}

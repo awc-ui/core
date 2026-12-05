@@ -1,5 +1,6 @@
 import { beginInitialInteractionMotion, canAnimateInteraction, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
 import {
+  Build,
   Component,
   Host,
   h,
@@ -58,6 +59,10 @@ type StepStatus = 'pending' | 'completed' | 'error';
 })
 export class MdStep {
   @Element() el!: HTMLElement;
+  private prerendered = false;
+
+  /** Stable step key when the parent controls its active step by key. */
+  @Prop() value: string = '';
 
   /** Step caption ("Account info", "Shipping", …). */
   @Prop() label: string = '';
@@ -434,12 +439,15 @@ export class MdStep {
         ></span>
       ),
     ];
-    const panelStep = !isVertical && hasPanel;
+    // In a horizontal panel grid, every header uses the same placement.
+    // A step without content contributes a header but no panel row.
+    const panelStep = !isVertical && panelMode === 'step';
 
     return (
       <Host
         class={{
           'md-step': true,
+          'md-step--prerendered': this.prerendered,
           [`md-step--${this.orientation}`]: true,
           [`md-step--indicator-${this.indicatorKind}`]: true,
           'md-step--active': this.active,
@@ -451,13 +459,13 @@ export class MdStep {
           'md-step--readonly': readonly,
           'md-step--first': isFirst,
           'md-step--last': isLast,
-          'md-step--panel-step': !isVertical && hasPanel,
+          'md-step--panel-step': panelStep,
         }}
-        role="listitem"
+        role={panelStep ? undefined : 'listitem'}
         aria-current={this.active ? 'step' : undefined}
         aria-disabled={disabled ? 'true' : undefined}
       >
-        {panelStep ? <div class="md-step__header">{headerNodes}</div> : headerNodes}
+        {panelStep ? <div class="md-step__header" role="listitem">{headerNodes}</div> : headerNodes}
 
         {/* Vertical content panel — always in the tree so both expand AND
             collapse animate (grid-rows 0fr↔1fr spring); closed panels are
@@ -505,6 +513,8 @@ export class MdStep {
   }
 
   componentWillLoad() {
+    // Keep an already-visible server snapshot through initial style adoption.
+    this.prerendered = Build.isServer || this.el.classList.contains('md-step--prerendered');
     beginInitialInteractionMotion(this);
   }
 

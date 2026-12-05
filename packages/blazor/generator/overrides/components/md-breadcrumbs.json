@@ -1,0 +1,64 @@
+{
+  "$comment": "BMAD 10.3. AD-4 Shell and direct typed registrations. The preview uses automatic final-row current state.",
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostAttributes": [
+    "role",
+    "aria-label"
+  ],
+  "properties": {
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core uses whole density levels from -4 through 0."
+    },
+    "expandLabel": {
+      "class": "consumer"
+    },
+    "itemsAfterCollapse": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Breadcrumb collapse uses whole item counts."
+    },
+    "itemsBeforeCollapse": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Breadcrumb collapse uses whole item counts."
+    },
+    "label": {
+      "class": "consumer"
+    },
+    "maxItems": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Breadcrumb collapse uses whole item counts."
+    },
+    "separator": {
+      "class": "consumer"
+    }
+  },
+  "events": {
+    "mdExpand": {
+      "class": "command",
+      "cancel": "none",
+      "detail": "{ expanded: boolean; itemCount: number }",
+      "reason": "Project the scalar fields of Core\u2019s named expand payload."
+    }
+  },
+  "slots": {
+    "awc-breadcrumbs-trailing": { "deferred": "Internal slot Core uses to lay out trailing crumbs when the trail is collapsed." },
+    "": {
+      "deferred": "Use direct MdBreadcrumbItem declarations or the typed Items collection."
+    }
+  },
+  "methods": {
+    "collapse": {
+      "deferred": "Use the native overflow button. Imperative expand and collapse require method-readiness and focus qualification."
+    },
+    "expand": {
+      "deferred": "Use the native overflow button. Imperative expand and collapse require method-readiness and focus qualification."
+    }
+  }
+}

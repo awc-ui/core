@@ -491,8 +491,12 @@ slot[name="trailing-icon"] {
   pointer-events: none;
 }
 
-.md-chip__remove:disabled {
+.md-chip__remove:disabled,
+.md-chip__remove[aria-disabled="true"] {
   cursor: default;
+}
+
+.md-chip__remove:disabled {
   pointer-events: none;
 }
 
@@ -527,7 +531,7 @@ slot[name="trailing-icon"] {
 }
 
 /* Soft-disabled: disabled visuals but remains focusable */
-:host([soft-disabled]) {
+:host([soft-disabled]:not([soft-disabled="false"])) {
   cursor: default;
   pointer-events: auto;
   color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-content-opacity, 0.38) * 100%), transparent);
@@ -535,7 +539,7 @@ slot[name="trailing-icon"] {
   --_elevation: var(--md-sys-elevation-0, none) !important;
 }
 
-:host([soft-disabled]) .md-chip__state-layer {
+:host([soft-disabled]:not([soft-disabled="false"])) .md-chip__state-layer {
   display: none;
 }
 

@@ -1,0 +1,11 @@
+<awc-shell data-awc-id="@Identity" data-awc-kind="md-text-field" data-awc-mode="shell">
+    @if (!RendererInfo.IsInteractive)
+    {
+        <md-text-field label="@Label"></md-text-field>
+    }
+</awc-shell>
+
+@code {
+    [Parameter, EditorRequired] public string Identity { get; set; } = string.Empty;
+    [Parameter] public string Label { get; set; } = string.Empty;
+}

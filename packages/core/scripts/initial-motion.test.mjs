@@ -7,12 +7,14 @@ import { extname } from 'node:path';
 import { after, test } from 'node:test';
 import {
   ambientFixture, catalogFixture, externalSearchFixture, fixtureTags, interactionFixture, openPickerFixtures,
+  publicMotionFixture,
 } from './initial-motion-fixtures.mjs';
 
 const core = new URL('../', import.meta.url);
 const catalogTags = fixtureTags(catalogFixture);
 const interactionTags = fixtureTags(interactionFixture);
 const readyAttribute = 'data-awc-motion-ready';
+const dispatcherPath = '/interaction-motion.mjs';
 const entries = {
   'custom elements': '/dist/components',
   'CSR-only custom elements': '/dist/components-csr',
@@ -51,7 +53,7 @@ async function startBrowser() {
       return;
     }
     const type = mime[extname(pathname)];
-    if (type && /^\/(?:dist|loader)\/(?:[\w-]+\/)*[\w.-]+$/.test(pathname)) {
+    if (type && (pathname === dispatcherPath || /^\/(?:dist|loader)\/(?:[\w-]+\/)*[\w.-]+$/.test(pathname))) {
       try {
         const asset = await readFile(new URL(`.${pathname}`, core));
         response.writeHead(200, { 'Content-Type': type }).end(asset);
@@ -409,6 +411,231 @@ for (const entry of Object.keys(entries)) {
   });
 }
 
+test('the package dispatcher resolves in Node without a DOM or runtime imports', async () => {
+  const subpath = '@awc-ui/core/interaction-motion';
+  assert.equal(import.meta.resolve(subpath), new URL('interaction-motion.mjs', core).href);
+  assert.doesNotMatch(await readFile(new URL('interaction-motion.mjs', core), 'utf8'), /\bimport\s*[(\w{'"]/);
+  const { applyWithoutInteractionMotion, restoreInteractionMarkers } = await import(subpath);
+  const key = Symbol.for('@awc-ui/core/interaction-motion/v1');
+  const unexpected = () => assert.fail('an unavailable capability cannot apply a snapshot');
+  const incompatibleCapability = { [key]: { run: true } };
+
+  const inheritedCapability = Object.create({ [key]: { run: unexpected } });
+
+  for (const host of [{}, incompatibleCapability, inheritedCapability]) {
+    const keys = Reflect.ownKeys(host);
+    assert.equal(applyWithoutInteractionMotion(host, unexpected), false);
+    assert.equal(restoreInteractionMarkers(host), false);
+    assert.deepEqual(Reflect.ownKeys(host), keys);
+  }
+});
+
+for (const entry of Object.keys(entries)) {
+  test('public snapshots and marker repair use the live lifecycle: ' + entry, async (t) => {
+    const csr = entry === 'CSR-only custom elements';
+    const html = csr ? publicMotionFixture : await ssrHtml(publicMotionFixture);
+    assert.doesNotMatch(html, /<[\w-]+\b[^>]*\sdata-awc-motion-ready(?=[\s=>])/, 'no prerendered host has browser motion readiness');
+    const tags = fixtureTags(publicMotionFixture);
+    const page = await fixturePage(t, html);
+    await page.evaluate(async ({ csr, dispatcherPath, tags, readyAttribute }) => {
+      const field = document.querySelector('#snapshot-field');
+      const owner = document.querySelector('#snapshot-owner');
+      const child = document.querySelector('#snapshot-child');
+      const serverShadow = field.shadowRoot;
+      const check = (condition, message) => { if (!condition) throw new Error(message); };
+      const importMutations = [];
+      const observer = new MutationObserver((records) => importMutations.push(...records));
+      observer.observe(document, { attributes: true, childList: true, subtree: true });
+      const api = await import(dispatcherPath);
+      check(tags.every((tag) => !customElements.get(tag)), 'the dispatcher did not register components');
+      check([field, owner, child].every((host) => !host.hasAttribute(readyAttribute)), 'unupgraded hosts are quiet');
+      check(csr ? !serverShadow : serverShadow?.querySelector('input[c-id]'),
+        'SSR variants start with real declarative shadow DOM');
+      check(api.applyWithoutInteractionMotion(field, () => check(false, 'ran an early callback')) === false,
+        'reject unupgraded snapshot');
+      check(api.restoreInteractionMarkers(field) === false, 'reject unupgraded marker repair');
+      const lookalike = document.createElement('div');
+      lookalike.className = field.className;
+      check(api.restoreInteractionMarkers(lookalike) === false, 'reject copied markup');
+      check(importMutations.length + observer.takeRecords().length === 0, 'dispatcher import and early calls did not write DOM');
+      observer.disconnect();
+
+      const isReady = (element) => element.hasAttribute(readyAttribute);
+      const repair = (expectedReady) => {
+        const shadow = field.shadowRoot;
+        const input = shadow.querySelector('input');
+        const value = field.value;
+        const inputValue = input.value;
+        const classes = [...field.classList];
+        field.classList.remove('hydrated');
+        field.removeAttribute(readyAttribute);
+        check(getComputedStyle(field).visibility === 'hidden', 'token CSS hides the stripped host');
+
+        observer.observe(field, { attributes: true });
+        check(api.restoreInteractionMarkers(field) === true, 'repaired a live host');
+        check(getComputedStyle(field).visibility === 'visible', 'restored visibility');
+        check(isReady(field) === expectedReady, 'restored lifecycle readiness');
+        const writes = observer.takeRecords().map((record) => record.attributeName);
+        const expectedWrites = expectedReady ? ['class', readyAttribute] : ['class'];
+        check(writes.join(',') === expectedWrites.join(','), 'repaired only Core markers');
+        check(api.restoreInteractionMarkers(field) === true, 'repeat repair accepted');
+        check(observer.takeRecords().length === 0, 'repeat repair made no writes');
+        observer.disconnect();
+
+        check(document.querySelector('#snapshot-field') === field && field.shadowRoot === shadow &&
+          shadow.querySelector('input') === input, 'kept host, shadow root and native input');
+        check(field.value === value && input.value === inputValue, 'kept both field and native input values');
+        check(classes.length === field.classList.length && classes.every((token) => field.classList.contains(token)) &&
+          field.classList.contains('consumer-field'), 'kept all existing classes');
+      };
+
+      window.publicMotion = {
+        field, owner, child, serverShadow, isReady, repair,
+        holdFence() {
+          // Hold only the motion scheduler so Stencil can still render while
+          // the snapshot remains quiet between the two trusted dispatches.
+          const requestFrame = window.requestAnimationFrame;
+          let resume;
+          let released = false;
+          window.requestAnimationFrame = (callback) => requestFrame.call(window, (time) => {
+            if (released) callback(time);
+            else resume = () => callback(time);
+          });
+          try {
+            check(api.applyWithoutInteractionMotion(child, () => {}) === true, 'held a pending child');
+          } finally {
+            window.requestAnimationFrame = requestFrame;
+          }
+          return () => {
+            released = true;
+            resume?.();
+          };
+        },
+        assertQuiet() {
+          check([field, owner, child].every((host) => !isReady(host)), 'snapshot fence is still quiet');
+        },
+        snapshot({ phase, selected, label, value, nestedClick = false, repairQuiet = false }) {
+          window.motionProbe.phase = phase;
+          let calls = 0;
+          check(api.applyWithoutInteractionMotion(field, () => {
+            calls++;
+            check(!isReady(field), 'field quiet before its callback');
+            field.label = label;
+            field.value = value;
+            check(!isReady(field), 'field stays quiet through the property writes');
+          }) === true, 'applied the live field snapshot');
+          if (repairQuiet) repair(false);
+          check(api.applyWithoutInteractionMotion(owner, () => {
+            calls++;
+            check(!isReady(owner) && !isReady(child), 'owner and slotted child quiet before callback');
+            if (nestedClick) child.click();
+            child.selected = selected;
+            check(!isReady(owner) && !isReady(child), 'owner and child stay quiet through the callback');
+          }) === true, 'applied the live owner snapshot');
+          check(calls === 2, 'each callback ran once before its API returned');
+        },
+      };
+    }, { csr, dispatcherPath, tags, readyAttribute });
+    await boot(page, entry, tags);
+    await waitForHosts(page, tags);
+    await page.waitForFunction(() => {
+      const { field, owner, child, isReady } = window.publicMotion;
+      return [field, owner, child].every(isReady);
+    }, { timeout: 5_000 });
+    const initial = await page.evaluate(() => {
+      const { child, owner, field, serverShadow } = window.publicMotion;
+      return {
+        slotted: child.assignedSlot?.getRootNode() === owner.shadowRoot,
+        adopted: !serverShadow || field.shadowRoot === serverShadow,
+        background: getComputedStyle(child).backgroundColor,
+        labelSize: parseFloat(getComputedStyle(field.shadowRoot.querySelector('[part="label"]')).fontSize),
+      };
+    });
+    assert.ok(initial.slotted, 'the owner composes its child through a shadow slot');
+    assert.ok(initial.adopted, 'the field kept its declarative shadow root');
+
+    await page.evaluate(() => {
+      window.motionProbe.phase = 'positive-control';
+      window.publicMotion.child.selected = true;
+    });
+    await page.waitForFunction(() => window.motionProbe.events.some(({ id, phase, name }) =>
+      id === 'snapshot-child' && phase === 'positive-control' && name === 'background-color'),
+    { timeout: 5_000 });
+    await page.evaluate(async () => {
+      await Promise.allSettled(window.publicMotion.child.getAnimations().map((animation) => animation.finished));
+    });
+    const selectedBackground = await page.evaluate(() => getComputedStyle(window.publicMotion.child).backgroundColor);
+    assert.notEqual(selectedBackground, initial.background);
+
+    const observeSnapshot = async (snapshot, background, floating, quiet = false) => {
+      await page.waitForFunction(({ label, value, selected, quiet }) => {
+        const { field, owner, child, isReady } = window.publicMotion;
+        return [field, owner, child].every((host) => isReady(host) === !quiet) && field.value === value &&
+          field.shadowRoot.querySelector('input').value === value &&
+          field.shadowRoot.querySelector('[part="label"]').textContent === label &&
+          child.selected === selected && child.classList.contains('md-button--selected') === selected;
+      }, { timeout: 5_000 }, { ...snapshot, quiet });
+      const styles = await page.evaluate(() => {
+        const { field, child } = window.publicMotion;
+        return {
+          background: getComputedStyle(child).backgroundColor,
+          labelSize: parseFloat(getComputedStyle(field.shadowRoot.querySelector('[part="label"]')).fontSize),
+        };
+      });
+      assert.equal(styles.background, background);
+      if (floating) assert.ok(styles.labelSize < initial.labelSize, 'the populated field label floats');
+      else assert.equal(styles.labelSize, initial.labelSize);
+      await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.deepEqual(await effects(page, snapshot.phase), []);
+    };
+
+    const outside = { phase: 'snapshot', selected: false, label: 'Contact', value: 'Ada', repairQuiet: true };
+    await page.evaluate((snapshot) => {
+      const { field, child } = window.publicMotion;
+      window.publicMotion.snapshot(snapshot);
+      for (const host of [child, field]) {
+        host.dispatchEvent(new KeyboardEvent('keydown', { key: 'x', bubbles: true, composed: true }));
+      }
+      window.publicMotion.assertQuiet();
+    }, outside);
+    await observeSnapshot(outside, initial.background, true);
+
+    await page.evaluate(() => {
+      window.motionProbe.phase = 'repair';
+      window.publicMotion.repair(true);
+    });
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    assert.deepEqual(await effects(page, 'repair'), []);
+
+    const inside = { phase: 'input-snapshot', selected: true, label: 'Name again', value: '', nestedClick: true };
+    await page.evaluate((snapshot) => {
+      window.releaseSnapshotFence = window.publicMotion.holdFence();
+      const trigger = document.querySelector('#snapshot-trigger');
+      trigger.addEventListener('click', (event) => {
+        if (!event.isTrusted) throw new Error('expected a trusted input handler');
+        window.publicMotion.snapshot(snapshot);
+      }, { once: true });
+      trigger.addEventListener('click', () => {
+        const { field, child } = window.publicMotion;
+        field.label = 'Name after handler';
+        child.shape = 'square';
+        window.publicMotion.assertQuiet();
+      }, { once: true });
+    }, inside);
+    await page.click('#snapshot-trigger');
+    await observeSnapshot({ ...inside, label: 'Name after handler' }, selectedBackground, false, true);
+
+    await page.evaluate(() => { window.motionProbe.phase = 'interaction'; });
+    await page.click('#snapshot-child');
+    await waitForEffect(page, { id: 'snapshot-child', name: 'background-color' });
+    assert.deepEqual(await page.evaluate(() => {
+      const { field, owner, child, isReady } = window.publicMotion;
+      window.releaseSnapshotFence();
+      return [child.selected, isReady(field), isReady(owner), isReady(child)];
+    }), [false, false, true, true], 'fresh trusted input arms only its branch before the fence runs');
+  });
+}
+
 test('reduced motion keeps the initial selected state and ambient content', async (t) => {
   const html = interactionFixture + ambientFixture;
   const page = await fixturePage(t, html, { reduced: true });
@@ -474,8 +701,9 @@ test('an early trusted click animates its target while a sibling stays quiet', a
       armed: selectors.map((selector) => document.querySelector(selector).hasAttribute(ready)),
       point: { x: left + width / 2, y: top + height / 2 },
     };
-  }, { selectors, ready: readyAttribute });
-  assert.deepEqual(before.armed, [false, false, false], 'all three initial baselines must still be pending');
+  }, { selectors: ['#early-check', '#early-sibling'], ready: readyAttribute });
+  // The Card entry may load enough earlier than Checkbox to finish its own baseline.
+  assert.deepEqual(before.armed, [false, false], 'both checkbox baselines must still be pending');
   await page.mouse.click(before.point.x, before.point.y);
   await assertEarlyCheckboxFeedback(page);
 });

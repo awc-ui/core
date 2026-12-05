@@ -1,0 +1,24 @@
+{
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "parent": "md-fab-menu",
+  "discovery": "direct",
+  "properties": {
+    "icon": { "class": "consumer" },
+    "label": { "class": "consumer" },
+    "disabled": { "class": "consumer" },
+    "softDisabled": { "class": "consumer" },
+    "density": { "class": "consumer", "type": "int", "reason": "Core uses integer density levels -4 through 0." },
+    "rovingFocusVisible": { "class": "parent-owned" }
+  },
+  "events": {
+    "mdClick": { "class": "command", "cancel": "none", "parameterless": true }
+  },
+  "slots": {
+    "": { "deferred": "Use Label for the visible and accessible text." },
+    "icon": { "deferred": "Use the typed Icon parameter." }
+  },
+  "methods": {}
+}

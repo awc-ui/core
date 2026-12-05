@@ -1,0 +1,22 @@
+{
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "parent": "md-tabs",
+  "discovery": "direct",
+  "properties": {
+    "active": { "class": "parent-owned" },
+    "badge": { "deferred": "Badge presentation is outside the ownership fixture." },
+    "controls": { "deferred": "Tab panels are outside the ownership fixture." },
+    "density": { "deferred": "The ownership fixture uses Core's default appearance." },
+    "icon": { "deferred": "Icon presentation is outside the ownership fixture." },
+    "inlineIcon": { "deferred": "Icon presentation is outside the ownership fixture." },
+    "variant": { "class": "parent-owned" }
+  },
+  "events": {
+    "mdTabClick": { "deferred": "Selection is delivered through the parent tab command." }
+  },
+  "slots": {
+    "badge": { "deferred": "Registration-only tabs have no authored DOM slots." },
+    "icon": { "deferred": "Registration-only tabs have no authored DOM slots." }
+  }
+}

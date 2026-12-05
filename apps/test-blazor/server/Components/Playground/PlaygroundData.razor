@@ -1,0 +1,49 @@
+@switch (Tag)
+{
+    case "md-sparkline":
+        <section class="example-content">
+            <MdSparkline Data="_spark" NoAnimation="true" OnMdSparkClick="Record" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-area-chart":
+        <section class="example-content">
+            <MdAreaChart Label="Weekly activity" Series="_series" NoAnimation="true" Height="220px" />
+        </section>
+        break;
+    case "md-bar-chart":
+        <section class="example-content">
+            <MdBarChart Label="Weekly activity" Series="_series" NoAnimation="true" Height="220px" Clickable="true" OnMdBarClick="Record" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-line-chart":
+        <section class="example-content">
+            <MdLineChart Label="Weekly activity" Series="_line" NoAnimation="true" Height="220px" />
+        </section>
+        break;
+    case "md-pie-chart":
+        <section class="example-content">
+            <MdPieChart Label="Project allocation" Data="_pie" NoAnimation="true" Height="220px" OnMdSliceClick="Record" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-organization-chart":
+        <section class="example-content">
+            <MdOrganizationChart Label="Project team" Nodes="_team" SelectionMode="MdOrganizationChartSelectionMode.Single" OnMdSelectionChange="args => _person = args.Id" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_person)</output>
+        </section>
+        break;
+}
+
+@code {
+    [Parameter, EditorRequired] public string Tag { get; set; } = "";
+    private int _actions;
+    private void Record() => _actions++;
+    private readonly double?[] _spark = [2, 5, 3, 8, 6, 10];
+    private readonly MdChartSeries[] _series = [new([2, 5, 3, 8]) { Label = "Projects" }];
+    private readonly MdLineChartSeries[] _line = [new([new(1, 2), new(2, 5), new(3, 3), new(4, 8)]) { Label = "Projects" }];
+    private readonly MdPieDatum[] _pie = [new("Design", 6), new("Code", 4)];
+    private string _person = "";
+    private readonly MdOrganizationChartNode[] _team = [new("ada", "Ada") { Children = [new("grace", "Grace"), new("alan", "Alan")] }];
+}

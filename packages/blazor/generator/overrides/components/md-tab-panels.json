@@ -1,0 +1,16 @@
+{
+  "docs": "Declares a native panel region for its owning MdTabs on Interactive Server without prerendering.",
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "prerender": false,
+  "support": "server-prerender",
+  "parent": "md-tabs",
+  "discovery": "direct",
+  "properties": {
+    "for": { "class": "parent-owned" },
+    "sizing": { "class": "consumer" }
+  },
+  "slots": {
+    "": { "deferred": "Use direct MdTabPanel registration declarations." }
+  }
+}

@@ -72,6 +72,7 @@ function normalizeColor(css: string): string | null {
 /** Re-express a colour as an `rgba()` string with its alpha scaled by `factor`
  *  (for hover emphasis dimming). Resolves named/hsl/hex/rgb inputs. */
 export function withAlpha(css: string, factor: number): string {
+  if (/var\(/i.test(css)) return `color-mix(in srgb, ${css} ${Math.max(0, Math.min(1, factor)) * 100}%, transparent)`;
   const [r, g, b, a] = parseColor(css);
   const alpha = Math.round(a * factor * 1000) / 1000; // avoid float dust in the string
   return `rgba(${Math.round(r * 255)}, ${Math.round(g * 255)}, ${Math.round(b * 255)}, ${alpha})`;
@@ -112,6 +113,9 @@ export function onColorFor(fill: string): '#000000' | '#ffffff' {
  * so a palette change carries into both without anyone restating them.
  */
 export function mixColor(css: string, target: string, amount: number): string {
+  if (/var\(/i.test(css + target)) {
+    return `color-mix(in srgb, ${css} ${(1 - Math.max(0, Math.min(1, amount))) * 100}%, ${target})`;
+  }
   const a = parseColor(css);
   const b = parseColor(target);
   const t = Math.max(0, Math.min(1, amount));

@@ -1,0 +1,7 @@
+@page "/identity/wasm"
+@rendermode InteractiveWebAssembly
+@using Awc.Blazor.Prototype.Client.Identity
+<IdentityLab Mode="Wasm" Case="@(Case ?? "stable")" />
+@code {
+    [SupplyParameterFromQuery(Name = "case")] public string? Case { get; set; }
+}

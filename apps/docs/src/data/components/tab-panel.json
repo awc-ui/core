@@ -3,7 +3,7 @@
   "title": "Tab Panel",
   "slug": "tab-panel",
   "category": "Navigation",
-  "subComponentOf": "md-tabs",
+  "subComponentOf": "md-tab-panels",
   "storyId": null,
   "props": [
     {

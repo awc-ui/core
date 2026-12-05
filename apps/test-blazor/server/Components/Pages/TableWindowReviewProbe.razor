@@ -1,0 +1,97 @@
+@page "/table-window-review-probe"
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@using System.Text.Json
+
+<main>
+    <input aria-label="Before table" />
+    @{
+#pragma warning disable AWC1182, AWC1185
+    }
+    <MdTableContainer Table="_settings" Data="Data" Sort="_sort" SortChanged="SortChanged"
+                      Selection="MdTableSelectionMode.Multiple" OnSelectionChange="Selected" OnExpandRequest="ExpandRequested">
+        <Pagination>
+            <MdTablePagination Count="_total" Value="_page" ValueChanged="PageChanged" ShowFirstLast="true" RowsPerPageOptions="1,2" />
+        </Pagination>
+    </MdTableContainer>
+    @{
+#pragma warning restore AWC1182, AWC1185
+    }
+    <input aria-label="After table" />
+    <button @onclick="Reset">Reset window and count</button>
+    <button @onclick="Restore">Restore original window</button>
+    <button @onclick="() => _applyLatePage = true">Apply page proposals</button>
+    <button @onclick="() => _window = false">Remove explicit window</button>
+    <button @onclick="() => _pair = true">Show two retained rows</button>
+    <button @onclick="() => _reverse = !_reverse">Reverse retained rows</button>
+    <button @onclick="() => _omitResetDisclosure = true">Omit disclosure from reset rows</button>
+    <output data-testid="state">@($"{_offset}:{_total}:{_page.Page}:{_page.RowsPerPage}:{_window}")</output>
+    <output data-testid="events">@JsonSerializer.Serialize(_events)</output>
+</main>
+
+@code {
+    private readonly MdTableSettings _settings = new() { Label = "Windowed table", ColumnTemplate = "1fr 1fr 1fr" };
+    private int _offset = 3;
+    private int _total = 8;
+    private bool _window = true;
+    private bool _omitResetDisclosure;
+    private bool _pair;
+    private bool _reverse;
+    private bool _applyLatePage;
+    private MdTableSortState _sort = new("", MdTableSortDirection.None);
+    private MdTablePageState _page = new(3, 1);
+    private readonly List<string> _events = [];
+    private readonly HashSet<string> _expanded = [];
+
+    private MdTableData Data => new()
+    {
+        Head = [new("header", [new("select", "") { SelectionLabel = "Select visible" },
+            new("name", "") { SortLabel = new("name", "Record") }, new("arrow", "Disclosure")])],
+        Body = [.. VisibleRows.Select(key => new MdTableRowData($"r{key}", [
+                new("select", "") { SelectionLabel = $"Select r{key}" },
+                new("name", $"Record {key}") { RowHeader = true },
+                new("arrow", "") { ExpandToggle = _omitResetDisclosure && key == 0 ? null : new($"Details for r{key}") }
+            ]) { Details = $"Read-only details for r{key}", Expanded = _expanded.Contains($"r{key}") })],
+        BodyWindow = _window ? new(_offset, _total) : null,
+    };
+
+    private IEnumerable<int> VisibleRows => _pair && _reverse ? [_offset + 1, _offset]
+        : _pair ? [_offset, _offset + 1] : [_offset];
+
+    private void Reset()
+    {
+        _offset = 0;
+        _total = 2;
+        _sort = new("", MdTableSortDirection.None);
+        _page = new(0, 1);
+        _expanded.Clear();
+    }
+
+    private void Restore()
+    {
+        _offset = 3;
+        _total = 8;
+        _page = new(3, 1);
+    }
+
+    private void PageChanged(MdTablePageState value)
+    {
+        _events.Add($"page:{value.Page}:{value.RowsPerPage};current:{_page.Page};count:{_total};offset:{_offset}");
+        if (_applyLatePage) _page = value;
+    }
+
+    private void SortChanged(MdTableSortState value)
+    {
+        _events.Add($"sort:{value.Column}:{value.Direction};offset:{_offset}");
+        _sort = value;
+    }
+
+    private void ExpandRequested(MdTableExpansion request)
+    {
+        _events.Add($"expand:{request.Key}:{request.Expanded};offset:{_offset}");
+        if (request.Expanded) _expanded.Add(request.Key);
+        else _expanded.Remove(request.Key);
+    }
+
+    private void Selected(MdTableSelection value) =>
+        _events.Add($"selection:{string.Join(",", value.Keys)};offset:{_offset}");
+}

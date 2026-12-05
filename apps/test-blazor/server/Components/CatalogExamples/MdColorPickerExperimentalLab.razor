@@ -1,0 +1,76 @@
+@using Microsoft.AspNetCore.Components.Forms
+
+<PageTitle>Inline color picker lab</PageTitle>
+
+<main class="lab autocomplete-lab">
+    <header class="lab-header">
+        <h1>Inline color picker</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="palette-heading">
+        <h2 class="card-heading" id="palette-heading">Choose an accent color</h2>
+        <EditForm Model="@_model" OnSubmit="@Save">
+            <div class="autocomplete-preview">
+                @{
+#pragma warning disable AWC1137
+                }
+                <MdColorPicker @ref="_picker" @bind-Value:get="_model.Accent" @bind-Value:set="Commit"
+                               Presets="@(_alternate ? AlternatePresets : InitialPresets)" Alpha="true"
+                               Locale="@_locale" Disabled="@_disabled" AriaLabel="Accent color" />
+                @{
+#pragma warning restore AWC1137
+                }
+            </div>
+            <div class="toolbar">
+                <button type="submit">Save color</button>
+                <button type="button" @onmousedown:preventDefault @onclick="ResetCurrentAsync">Reset to committed color</button>
+                <button type="button" @onclick="() => _alternate = !_alternate">Change presets</button>
+                <button type="button" @onclick="() => _disabled = !_disabled">Toggle disabled</button>
+                <label for="color-picker-locale">Display language</label>
+                <select id="color-picker-locale" @bind="_locale">
+                    <option value="en-US">English</option>
+                    <option value="ar-SA">Arabic</option>
+                    <option value="ro-RO">Romanian</option>
+                </select>
+            </div>
+        </EditForm>
+        <dl class="autocomplete-readouts">
+            <dt>Model color</dt>
+            <dd><output data-testid="color-model">@_model.Accent</output></dd>
+            <dt>Value changes</dt>
+            <dd><output data-testid="color-changes">@_changes</output></dd>
+            <dt>Saved color</dt>
+            <dd><output data-testid="color-saved">@_saved</output></dd>
+        </dl>
+    </section>
+</main>
+
+@code {
+    private static readonly string[] InitialPresets = ["#126A7080", "#FF3300", "#FFFFFF"];
+    private static readonly string[] AlternatePresets = ["#000000", "#6750A4"];
+    private readonly Palette _model = new();
+    private string _locale = "en-US";
+    private bool _alternate;
+    private bool _disabled;
+    private int _changes;
+    private string? _saved;
+
+#pragma warning disable AWC1137
+    private MdColorPicker? _picker;
+    private Task ResetCurrentAsync() => _picker!.ResetAsync(_model.Accent);
+#pragma warning restore AWC1137
+
+    private void Commit(string value)
+    {
+        _model.Accent = value;
+        _changes++;
+    }
+
+    private void Save() => _saved = _model.Accent;
+
+    private sealed class Palette
+    {
+        public string Accent { get; set; } = "#126A7080";
+    }
+}

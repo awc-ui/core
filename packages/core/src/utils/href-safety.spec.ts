@@ -41,7 +41,6 @@ async function renderWithOpenSpy(tag: string, component: unknown, attrs: string)
    contract is still the window.open one. */
 const NAVIGATING_COMPONENTS: Array<[string, unknown]> = [
   ['md-icon-button', MdIconButton],
-  ['md-navigation-tab', MdNavigationTab],
 ];
 
 describe('href safety contract', () => {
@@ -113,21 +112,28 @@ describe('href safety contract', () => {
       },
     );
 
-    it('md-navigation-tab severs the opener for a named target too', async () => {
-      const { page, openSpy } = await renderWithOpenSpy(
-        'md-navigation-tab',
-        MdNavigationTab,
-        `href="${SAFE}" target="preview"`,
-      );
-
-      page.root?.click();
-      await page.waitForChanges();
-
-      expect(openSpy).toHaveBeenCalledWith(SAFE, 'preview', 'noopener,noreferrer');
-    });
   });
 
   describe('components that render an anchor', () => {
+    it.each(['_blank', 'preview'])('md-navigation-tab severs the opener for %s', async target => {
+      const page = await newSpecPage({
+        components: [MdNavigationTab],
+        html: `<md-navigation-tab href="${SAFE}" target="${target}">Destination</md-navigation-tab>`,
+      });
+      const anchor = page.root?.shadowRoot?.querySelector('a');
+      expect(anchor?.getAttribute('href')).toBe(SAFE);
+      expect(anchor?.getAttribute('target')).toBe(target);
+      expect(anchor?.getAttribute('rel')).toBe('noopener noreferrer');
+    });
+
+    it('md-navigation-tab renders no anchor for an unsafe href', async () => {
+      const page = await newSpecPage({
+        components: [MdNavigationTab],
+        html: `<md-navigation-tab href="${HOSTILE}">Destination</md-navigation-tab>`,
+      });
+      expect(page.root?.shadowRoot?.querySelector('a')).toBeNull();
+    });
+
     it('md-list-item drops a hostile href and keeps the row inert', async () => {
       const page = await newSpecPage({
         components: [MdListItem],

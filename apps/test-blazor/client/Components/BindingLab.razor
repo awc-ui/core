@@ -1,0 +1,221 @@
+@using Awc.Blazor.Binding
+@using Awc.Blazor.Components
+@implements IDisposable
+
+<PageTitle>AWC · @Mode Blazor lab</PageTitle>
+
+<main class="lab" id="lab" data-mode="@Mode" data-renderer="@RendererInfo.Name"
+      data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+    <header class="lab-header">
+        <div>
+            <p class="eyebrow">AWC / BLAZOR</p>
+            <h1>One state. Three controls.</h1>
+            <p class="intro">Edit while .NET is busy. Your latest input should stay visible, even when the parent renders again.</p>
+        </div>
+        <div class="runtime-pill" data-testid="runtime">@Mode <span>· @RendererInfo.Name</span></div>
+    </header>
+
+    <nav class="mode-nav" aria-label="Blazor render modes" data-enhance-nav="false">
+        <a href="/server" aria-current="@(Mode == "Server" ? "page" : null)">Server</a>
+        <a href="/wasm" aria-current="@(Mode == "WebAssembly" ? "page" : null)">WebAssembly</a>
+        <a href="/auto" aria-current="@(Mode == "Auto" ? "page" : null)">Auto</a>
+    </nav>
+
+    <section class="toolbar" aria-label="Test controls">
+        <label class="delay-setting">Processing delay
+            <span><input data-testid="delay" type="number" min="0" max="2000" step="100" value="@Delay" @onchange="ChangeDelay" /> ms</span>
+        </label>
+        <button type="button" data-testid="rerender" @onclick="Rerender">Render parent <span>@ParentRenders</span></button>
+        <button type="button" data-testid="reset" @onclick="Reset">Reset values</button>
+        <button type="button" data-testid="external" @onclick="SetExternal">Set from .NET</button>
+        <button type="button" data-testid="class-toggle" aria-pressed="@Accent.ToString().ToLowerInvariant()" @onclick="() => Accent = !Accent">Toggle class</button>
+        <button type="button" data-testid="disabled-toggle" aria-pressed="@ControlsDisabled.ToString().ToLowerInvariant()" @onclick="() => ControlsDisabled = !ControlsDisabled">@(ControlsDisabled ? "Enable controls" : "Disable controls")</button>
+        <button type="button" data-testid="mount-toggle" @onclick="() => ShowControls = !ShowControls">@(ShowControls ? "Unmount controls" : "Mount controls")</button>
+    </section>
+
+    <label class="normalize-setting"><input data-testid="normalize" type="checkbox" @bind="NormalizeText" /> Normalize text to uppercase after processing</label>
+
+    <section class="control-grid" aria-label="Bound AWC controls">
+        <article class="control-card">
+            <div class="card-heading"><span class="control-number">01</span><h2>Text Field</h2><span class="state-label">@(TextPending > 0 ? "Processing" : "Ready")</span></div>
+            <div class="control-space">
+                @if (ShowControls)
+                {
+                    <MdTextField id="text-field" Label="Display name" ValueContract="Text" ValueExpression="() => Text.Value"
+                                 class="@ControlClass" Disabled="ControlsDisabled" />
+                }
+                else { <p class="unmounted">Control unmounted</p> }
+            </div>
+            <div class="model-row"><span>.NET value</span><output data-testid="text-model">@Text.Value</output></div>
+            <div class="counters"><span>Revision <b data-testid="text-revision">@Text.Revision</b></span><span>Pending <b data-testid="text-pending">@TextPending</b></span><span>Accepted <b data-testid="text-accepted">@TextAccepted</b></span></div>
+        </article>
+
+        <article class="control-card">
+            <div class="card-heading"><span class="control-number">02</span><h2>Checkbox</h2><span class="state-label">@(CheckboxPending > 0 ? "Processing" : "Ready")</span></div>
+            <div class="control-space">
+                @if (ShowControls)
+                {
+                    <MdCheckbox id="checkbox" Label="Send notifications" @bind-Value="Checked"
+                                @bind-Value:after="CheckboxChangedAsync" class="@ControlClass" Disabled="ControlsDisabled" />
+                }
+                else { <p class="unmounted">Control unmounted</p> }
+            </div>
+            <div class="model-row"><span>.NET value</span><output data-testid="checkbox-model">@Checked.ToString().ToLowerInvariant()</output></div>
+            <div class="counters"><span>Pending callbacks <b data-testid="checkbox-pending">@CheckboxPending</b></span><span>Accepted <b data-testid="checkbox-accepted">@CheckboxAccepted</b></span></div>
+        </article>
+
+        <article class="control-card">
+            <div class="card-heading"><span class="control-number">03</span><h2>Select</h2><span class="state-label">@(SelectPending > 0 ? "Processing" : "Ready")</span></div>
+            <div class="control-space">
+                @if (ShowControls)
+                {
+                    <MdSelect id="select" Label="Accent color" TValue="string" @bind-Value="Color" Options="ColorOptions"
+                              @bind-Value:after="ColorChangedAsync" class="@ControlClass" Disabled="ControlsDisabled" />
+                }
+                else { <p class="unmounted">Control unmounted</p> }
+            </div>
+            <div class="model-row"><span>.NET value</span><output data-testid="select-model">@Color</output></div>
+            <div class="counters"><span>Pending callbacks <b data-testid="select-pending">@SelectPending</b></span><span>Accepted <b data-testid="select-accepted">@SelectAccepted</b></span></div>
+        </article>
+    </section>
+
+    <section class="lab-notes">
+        <div><h2>Try the race</h2><p>Type quickly with a 500 ms delay, then render the parent or reset a value before processing finishes. Old replies must not replace the newer state.</p></div>
+        <div><h2>Prerendered from the start</h2><p>The server displays the initial values while the browser loads the interactive controls.</p></div>
+        <div><h2>Public binding</h2><p><code>MdValueContract&lt;T&gt;</code> accepts and normalizes text asynchronously. Checkbox and Select update their bound values before running delayed callbacks.</p></div>
+    </section>
+    <div class="diagnostic-footer" data-testid="parent-renders">Parent renders requested: @ParentRenders · superseded text edits: <span data-testid="text-superseded">@SupersededEdits</span></div>
+</main>
+
+@code {
+    [Parameter] public string Mode { get; set; } = "Server";
+    [PersistentState] public string? InitialText { get; set; }
+    [PersistentState] public bool? InitialChecked { get; set; }
+    [PersistentState] public string? InitialColor { get; set; }
+
+    private static readonly IReadOnlyList<MdSelectOptionData<string>> ColorOptions =
+        [new("blue") { Label = "Blue" }, new("green") { Label = "Green" }, new("red") { Label = "Red" }];
+
+    private MdValueContract<string?> Text = default!;
+    private bool Checked;
+    private string Color = "";
+    private int Delay = 500;
+    private int ParentRenders;
+    private int ExternalChanges;
+    private int TextPending;
+    private int CheckboxPending;
+    private int SelectPending;
+    private int TextAccepted;
+    private int CheckboxAccepted;
+    private int SelectAccepted;
+    private int SupersededEdits;
+    private bool Accent;
+    private bool ControlsDisabled;
+    private bool ShowControls = true;
+    private bool NormalizeText;
+    private bool _disposed;
+    private string ControlClass => Accent ? "lab-control consumer-accent" : "lab-control";
+
+    protected override void OnInitialized()
+    {
+        InitialText ??= "Hello from SSR";
+        InitialChecked ??= true;
+        InitialColor ??= "blue";
+        Text = new(InitialText, AcceptTextAsync);
+        Checked = InitialChecked.Value;
+        Color = InitialColor;
+        Text.Outcome += TextSettled;
+    }
+
+    private async Task<MdEditResult<string?>> AcceptTextAsync(string? draft, CancellationToken cancellationToken)
+    {
+        var delay = 0;
+        var normalize = false;
+        await InvokeAsync(() =>
+        {
+            delay = Delay;
+            normalize = NormalizeText;
+            TextPending++;
+            StateHasChanged();
+        });
+
+        try
+        {
+            await Task.Delay(delay, cancellationToken);
+            return normalize && draft is not null
+                ? MdEditResult<string?>.Accept(draft.ToUpperInvariant())
+                : MdEditResult<string?>.Accept();
+        }
+        finally
+        {
+            await InvokeAsync(() =>
+            {
+                TextPending--;
+                if (!_disposed) StateHasChanged();
+            });
+        }
+    }
+
+    private void TextSettled(MdEditOutcome<string?> outcome) => _ = InvokeAsync(() =>
+    {
+        if (_disposed) return;
+        if (outcome.Result.Kind == MdEditOutcomeKind.Accepted) TextAccepted++;
+        if (outcome.Result.Kind == MdEditOutcomeKind.Superseded) SupersededEdits++;
+        StateHasChanged();
+    });
+
+    private async Task CheckboxChangedAsync()
+    {
+        CheckboxAccepted++;
+        CheckboxPending++;
+        try
+        {
+            await Task.Delay(Delay);
+        }
+        finally
+        {
+            CheckboxPending--;
+        }
+    }
+
+    private async Task ColorChangedAsync()
+    {
+        SelectAccepted++;
+        SelectPending++;
+        try
+        {
+            await Task.Delay(Delay);
+        }
+        finally
+        {
+            SelectPending--;
+        }
+    }
+
+    private void Rerender() => ParentRenders++;
+
+    private void ChangeDelay(ChangeEventArgs args)
+    {
+        if (int.TryParse(args.Value?.ToString(), out var value)) Delay = Math.Clamp(value, 0, 2000);
+    }
+
+    private void Reset()
+    {
+        Text.Reset("Reset from .NET");
+        Checked = false;
+        Color = "green";
+    }
+
+    private void SetExternal()
+    {
+        Text.Reset($"External {++ExternalChanges}");
+        Checked = true;
+        Color = "red";
+    }
+
+    public void Dispose()
+    {
+        _disposed = true;
+        Text.Outcome -= TextSettled;
+    }
+}

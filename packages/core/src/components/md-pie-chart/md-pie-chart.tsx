@@ -1,3 +1,6 @@
+import { getChartPrerenderSize } from '../../utils/charts/engine/prerender';
+import { Build } from '@stencil/core';
+import { ChartConnection, sameChartInput } from '../../utils/charts/connection';
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
 import {
   Component,
@@ -28,7 +31,6 @@ import {
   type MdChartTitleAlign,
   type MdChartTooltipRenderer,
   type MdChartTooltipTrigger,
-  watchMdChartTheme,
 } from '../../utils/charts';
 import { observePieSlices } from '../../utils/charts/data-elements';
 import { mirrorLegend } from '../../utils/charts/engine/rtl';
@@ -218,8 +220,12 @@ export class MdPieChart {
   private ro: ResizeObserver | null = null;
   private chartHost?: HTMLDivElement;
   private a11yTableHost?: HTMLDivElement;
-  /** Tears down the theme watch (media query + ancestor attribute observer). */
-  private disposeThemeWatch?: () => void;
+  private readonly chartConnection = new ChartConnection(
+    () => this.el,
+    restoring => this.initChart(restoring),
+    () => this.disposeChart(),
+    () => this.applyEngine(),
+  );
 
   /**
    * Legend toggles the USER made, kept across data updates.
@@ -245,12 +251,8 @@ export class MdPieChart {
 
   componentDidLoad() {
     try {
-      this.initChart();
-      // Repaint whenever the resolved tokens change — an OS dark-mode flip, a
-      // data-theme toggle, or a seed/accent palette written as --md-sys-color-*
-      // overrides at runtime. A canvas is pixels: nothing retints it for us.
-      this.disposeThemeWatch = watchMdChartTheme(this.el, () => this.applyEngine());
-} finally {
+      this.chartConnection.loaded();
+    } finally {
       completeInitialInteractionMotion(this);
     }
   }
@@ -258,12 +260,14 @@ export class MdPieChart {
     disconnectInteractionMotion(this);
     this.disposeSliceWatch?.();
     this.disposeSliceWatch = undefined;
+    this.chartConnection.disconnected();
+  }
+
+  private disposeChart() {
     this.ro?.disconnect();
     this.ro = null;
     this.engine?.dispose();
     this.engine = null;
-    this.disposeThemeWatch?.();
-    this.disposeThemeWatch = undefined;
   }
 
   @Watch('data') @Watch('innerRadius') @Watch('outerRadius')
@@ -272,7 +276,11 @@ export class MdPieChart {
   @Watch('legend') @Watch('tooltip') @Watch('label') @Watch('titleAlign')
   @Watch('animation') @Watch('animationDuration')
   @Watch('ringWidths') @Watch('locale') @Watch('subtitle') @Watch('loading') @Watch('valueFormatter')
-  onAnyPropChange() { this.applyEngine(); this.rebuildA11yTable(); }
+  onAnyPropChange() {
+    this.applyEngine();
+    this.rebuildA11yTable();
+    this.refreshKeyboardCursor();
+  }
 
   /**
    * Re-read the MD3 tokens from the host's computed style and repaint.
@@ -340,22 +348,24 @@ export class MdPieChart {
   private bindChartHost = (el?: HTMLDivElement) => { this.chartHost = el; };
   private bindA11yTableHost = (el?: HTMLDivElement) => { this.a11yTableHost = el; };
 
-  private initChart() {
-    this.makeEngine();
+  private initChart(restoring: boolean) {
+    this.makeEngine(restoring);
     this.applyEngine();
     this.rebuildA11yTable();
-    this.mounted = true;
-    this.mdReady.emit();
+    if (!this.mounted) {
+      this.mounted = true;
+      this.mdReady.emit();
+    }
   }
 
   /** (Re)create the engine on the selected backend + wire its ResizeObserver. */
-  private makeEngine() {
+  private makeEngine(restoring: boolean) {
     if (!this.chartHost) return;
     this.ro?.disconnect();
     this.ro = null;
     this.engine?.dispose();
     try {
-      this.engine = new PieChartEngine(this.chartHost);
+      this.engine = new PieChartEngine(this.chartHost, restoring, getChartPrerenderSize(this.el));
     } catch {
       this.engine = null;
     }
@@ -518,6 +528,7 @@ export class MdPieChart {
   private updateCenterVars() {
     const c = this.engine?.getCenter();
     if (!c || !this.chartHost) return;
+    if (Build.isServer) return;
     const host = this.el.getBoundingClientRect();
     const canvas = this.chartHost.getBoundingClientRect();
     const dx = canvas.left - host.left;
@@ -622,6 +633,12 @@ export class MdPieChart {
       nativeEvent: nativeEvent as PointerEvent,
       series: datum,
     });
+  }
+
+  private refreshKeyboardCursor() {
+    if (this.kbIndex < 0) return;
+    const visible = this.engine?.getScene()?.slices.some(slice => slice.dataIndex === this.kbIndex);
+    this.moveKeyboardCursor(visible ? this.kbIndex : -1);
   }
 
   private onPlotBlur = () => {
@@ -740,11 +757,19 @@ export class MdPieChart {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    const engine = this.engine;
+    const children = this.childSlices;
     this.disposeSliceWatch?.();
+    // Read children before restoring; defer their initial refeed until the engine is attached.
+    let connecting = true;
     this.disposeSliceWatch = observePieSlices(this.el, slices => {
       this.childSlices = slices;
-      this.onAnyPropChange();
+      if (!connecting) this.onAnyPropChange();
     });
+    connecting = false;
+    this.chartConnection.connected();
+    // A replacement engine already consumed these children during initialization.
+    if (this.engine && this.engine === engine && (!sameChartInput(children, this.childSlices))) this.onAnyPropChange();
   }
 
   componentShouldUpdate() {

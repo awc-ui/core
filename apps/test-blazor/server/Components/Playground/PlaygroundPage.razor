@@ -1,0 +1,122 @@
+@page "/playground/{Tag}"
+@rendermode @(new InteractiveServerRenderMode(prerender: true))
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+@inject NavigationManager Navigation
+
+<PageTitle>@(_entry?.DisplayName ?? "Unavailable") · Blazor preview</PageTitle>
+<HeadContent><link rel="stylesheet" href="playground/preview.css" /></HeadContent>
+<main @ref="_root" class="playground-preview" data-playground-root
+      data-tag="@Tag" data-version="@PlaygroundCatalog.Version"
+      data-interactive="@(RendererInfo.IsInteractive ? "true" : "false")"
+      data-theme="@InitialMode" data-mode="@InitialMode" dir="@InitialDirection" data-family="@PlaygroundCatalog.Family(Tag)">
+    @if (_entry is null)
+    {
+        <section class="preview-unavailable" role="status" data-preview-error>
+            <h1>Blazor preview unavailable</h1>
+            <p>@_unavailable</p>
+            <code>@Tag</code>
+        </section>
+    }
+    else
+    {
+        <ErrorBoundary @key="Tag">
+            <ChildContent>
+                @switch (PlaygroundCatalog.Family(Tag))
+                {
+                    case "Inputs": <PlaygroundInputs @key="Tag" Tag="@Tag" /> break;
+                    case "Actions": <PlaygroundActions @key="Tag" Tag="@Tag" /> break;
+                    case "Content": <PlaygroundContent @key="Tag" Tag="@Tag" /> break;
+                    case "Navigation": <PlaygroundNavigation @key="Tag" Tag="@Tag" /> break;
+                    case "Overlays": <PlaygroundOverlays @key="Tag" Tag="@Tag" /> break;
+                    case "Data": <PlaygroundData @key="Tag" Tag="@Tag" /> break;
+                    case "Table": <PlaygroundTable @key="Tag" Tag="@Tag" /> break;
+                }
+            </ChildContent>
+            <ErrorContent>
+                <section role="alert" data-preview-error>
+                    <h1>This preview could not start</h1>
+                    <p>Reload the preview to reconnect to Blazor.</p>
+                </section>
+            </ErrorContent>
+        </ErrorBoundary>
+    }
+</main>
+
+@code {
+    [Parameter] public string Tag { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "mode")] public string? Mode { get; set; }
+    [SupplyParameterFromQuery(Name = "direction")] public string? Direction { get; set; }
+    [SupplyParameterFromQuery(Name = "parentOrigin")] public string? ParentOrigin { get; set; }
+    private string InitialMode => Mode == "dark" ? "dark" : "light";
+    private string InitialDirection => Direction == "rtl" ? "rtl" : "ltr";
+    private PlaygroundEntry? _entry;
+    private string _unavailable = "";
+    private ElementReference _root;
+    private IJSObjectReference? _module, _bridge;
+    private bool _disposed;
+
+    protected override void OnParametersSet()
+    {
+        _entry = PlaygroundCatalog.Find(Tag);
+        _unavailable = PlaygroundCatalog.Unsupported.FirstOrDefault(entry => entry.Tag == Tag)?.Reason
+            ?? "This tag has no typed example in the installed Blazor version.";
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        // Static SSR never reaches this callback. The real Blazor initializer owns startup.
+        if (!firstRender || !RendererInfo.IsInteractive || _disposed) return;
+        try
+        {
+            var module = await JS.InvokeAsync<IJSObjectReference>("import", Navigation.ToAbsoluteUri("playground/preview.mjs").ToString());
+            if (_disposed) { await ReleaseReferenceAsync(module); return; }
+            _module = module;
+            var bridge = await module.InvokeAsync<IJSObjectReference>("connect", _root, new
+            {
+                tag = Tag, version = PlaygroundCatalog.Version, parentOrigin = ParentOrigin,
+                mode = InitialMode, direction = InitialDirection
+            });
+            // Disposal may have run while either interop operation was in flight.
+            if (_disposed) { await ReleaseBridgeAsync(bridge); return; }
+            _bridge = bridge;
+        }
+        catch (JSDisconnectedException) when (_disposed) { }
+        catch (TaskCanceledException) when (_disposed) { }
+        catch (ObjectDisposedException) when (_disposed) { }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_disposed) return;
+        _disposed = true;
+        var bridge = _bridge;
+        var module = _module;
+        _bridge = _module = null;
+        try
+        {
+            if (bridge is not null) await ReleaseBridgeAsync(bridge);
+        }
+        finally
+        {
+            if (module is not null) await ReleaseReferenceAsync(module);
+        }
+    }
+
+    private static async ValueTask ReleaseBridgeAsync(IJSObjectReference bridge)
+    {
+        try { await bridge.InvokeVoidAsync("dispose"); }
+        catch (JSDisconnectedException) { }
+        catch (TaskCanceledException) { }
+        catch (ObjectDisposedException) { }
+        finally { await ReleaseReferenceAsync(bridge); }
+    }
+
+    private static async ValueTask ReleaseReferenceAsync(IJSObjectReference reference)
+    {
+        try { await reference.DisposeAsync(); }
+        catch (JSDisconnectedException) { }
+        catch (TaskCanceledException) { }
+        catch (ObjectDisposedException) { }
+    }
+}

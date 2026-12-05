@@ -55,65 +55,14 @@ export class MdRipple {
     const raw = getComputedStyle(this.hostEl)
       .getPropertyValue('--md-ripple-opacity')
       .trim();
-    if (!raw) return DEFAULT_PRESS_OPACITY;
     const parsed = parseFloat(raw);
     return Number.isFinite(parsed) ? parsed : DEFAULT_PRESS_OPACITY;
   }
 
-  /**
-   * Resolve the inline / block extents that surfaces growing during the
-   * ripple's lifetime (e.g. md-search springing out on focus) declare via
-   * `--md-ripple-extend-inline` / `--md-ripple-extend-block`. The values
-   * inflate the host's rect ONLY for the wave's farthest-corner radius
-   * calculation, so the wave is sized for the SETTLED rect even though
-   * the actual host is still at its resting size at pointerdown. Wave
-   * POSITION still uses the unmodified rect so the wave originates
-   * exactly where the user clicked.
-   *
-   * Consumers MUST pass concrete pixel values here (e.g.
-   * `style.setProperty('--md-ripple-extend-inline', '120px')`).
-   * `getComputedStyle().getPropertyValue()` on a custom property returns
-   * the LITERAL TOKEN — for `calc()` / `clamp()` / `%` expressions the
-   * string is unparsed (`"calc(clamp(0px, 8%, 64px) * 2)"`) and
-   * `parseFloat()` returns `NaN`. Resolving such expressions reliably
-   * requires knowing the consumer's intended containing-block reference,
-   * which md-ripple cannot infer; consumers therefore compute the value
-   * themselves (typically with a hidden probe element scoped to the
-   * correct containing block) and write it back as fixed pixels.
-   */
-  private resolveExtent(prop: string): number {
-    const raw = getComputedStyle(this.el).getPropertyValue(prop).trim();
-    if (!raw) return 0;
-    const parsed = parseFloat(raw);
-    return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
-  }
-
-  /**
-   * Wave grow duration (ms). Surfaces that animate their size during the
-   * ripple's lifetime (e.g. md-search springing from a narrower resting
-   * width to its full width) should sync the wave's growth with their
-   * own settle so the wave reaches scale = 1 at the same moment the
-   * surface stops moving — otherwise the wave is still ramping up while
-   * the surface is already at its final width and the user sees a
-   * visible gap on the side that grew. Default is the spec-canonical
-   * 450ms.
-   */
-  private resolveGrowDuration(): number {
-    const raw = getComputedStyle(this.el).getPropertyValue(GROW_DURATION_PROP).trim();
-    if (!raw) return PRESS_GROW_MS;
-    const parsed = parseFloat(raw);
-    return Number.isFinite(parsed) && parsed > 0 ? parsed : PRESS_GROW_MS;
-  }
-
-  /**
-   * Wave grow easing function. Companion to {@link resolveGrowDuration}
-   * — when a surface drives the timing it should usually pass its own
-   * easing (typically a back-out spring) so the wave's growth feels
-   * like part of the same motion.
-   */
-  private resolveGrowEasing(): string {
-    const raw = getComputedStyle(this.el).getPropertyValue(GROW_EASING_PROP).trim();
-    return raw || EASING_STANDARD;
+  /** Read the concrete pixel extents and millisecond durations supplied by the surface. */
+  private resolvePositiveNumber(prop: string, fallback: number): number {
+    const value = parseFloat(getComputedStyle(this.el).getPropertyValue(prop));
+    return Number.isFinite(value) && value > 0 ? value : fallback;
   }
 
   private beginSettle() {
@@ -212,55 +161,7 @@ export class MdRipple {
   }
 
   private onPointerDown = (e: PointerEvent) => {
-    if (this.disabled || this.rippleSuppressed()) return;
-
-    const container = this.el.shadowRoot?.querySelector('.md-ripple') as HTMLElement;
-    if (!container || !this.hostEl) return;
-
-    this.endWave();
-
-    const rect = this.hostEl.getBoundingClientRect();
-    // Treat the surface as if it spans an extended rect when the host has
-    // declared `--md-ripple-extend-inline` / `--md-ripple-extend-block`.
-    // Wave POSITION still uses the actual (current) rect so the wave
-    // visually originates at the click point — only the RADIUS uses the
-    // inflated bounds so the wave grows large enough to cover the surface
-    // once it settles.
-    const extendInline = this.resolveExtent('--md-ripple-extend-inline');
-    const extendBlock = this.resolveExtent('--md-ripple-extend-block');
-    const left = rect.left - extendInline;
-    const right = rect.right + extendInline;
-    const top = rect.top - extendBlock;
-    const bottom = rect.bottom + extendBlock;
-    const dx = Math.max(Math.abs(e.clientX - left), Math.abs(e.clientX - right));
-    const dy = Math.max(Math.abs(e.clientY - top), Math.abs(e.clientY - bottom));
-    const radius = Math.sqrt(dx * dx + dy * dy);
-    const size = radius * 2;
-    const x = e.clientX - rect.left - radius;
-    const y = e.clientY - rect.top - radius;
-
-    const wave = document.createElement('span');
-    wave.classList.add('md-ripple__wave');
-    wave.style.width = wave.style.height = `${size}px`;
-    wave.style.left = `${x}px`;
-    wave.style.top = `${y}px`;
-    container.appendChild(wave);
-    this.activeWave = wave;
-    this.activeOpacity = this.resolveOpacity();
-    this.beginSettle();
-
-    this.growAnimation = wave.animate(
-      [
-        { transform: 'scale(0)', opacity: this.activeOpacity },
-        { transform: 'scale(1)', opacity: this.activeOpacity },
-      ],
-      {
-        duration: this.resolveGrowDuration(),
-        easing: this.resolveGrowEasing(),
-        fill: 'forwards',
-      },
-    );
-
+    if (!this.startPress(e)) return;
     window.addEventListener('pointerup', this.onRelease, { once: true });
     window.addEventListener('pointercancel', this.onRelease, { once: true });
   };
@@ -286,11 +187,10 @@ export class MdRipple {
       { duration: RELEASE_FADE_MS, easing: EASING_STANDARD, fill: 'forwards' },
     );
     try {
-      if (typeof fade.finished?.then === 'function') {
-        await fade.finished;
-      } else {
-        await new Promise<void>((resolve) => setTimeout(resolve, RELEASE_FADE_MS));
-      }
+      const finished = typeof fade.finished?.then === 'function'
+        ? fade.finished
+        : new Promise<void>(resolve => setTimeout(resolve, RELEASE_FADE_MS));
+      await finished;
     } catch {
       /* animation cancelled */
     }
@@ -301,56 +201,63 @@ export class MdRipple {
   /** Programmatically trigger a centered ripple (for keyboard activations). */
   @Method()
   async trigger() {
+    this.startPress()?.addEventListener('finish', this.onRelease, { once: true });
+  }
+
+  private startPress(event?: PointerEvent): Animation | undefined {
     if (this.disabled || this.rippleSuppressed()) return;
 
-    if (!this.hostEl) this.hostEl = this.resolveHost();
-    const container = this.el.shadowRoot?.querySelector('.md-ripple') as HTMLElement;
+    if (!event && !this.hostEl) this.hostEl = this.resolveHost();
+    const container = this.el.shadowRoot?.querySelector('.md-ripple');
     if (!container || !this.hostEl) return;
 
     this.endWave();
 
     const rect = this.hostEl.getBoundingClientRect();
-    const extendInline = this.resolveExtent('--md-ripple-extend-inline');
-    const extendBlock = this.resolveExtent('--md-ripple-extend-block');
-    const cx = rect.width / 2;
-    const cy = rect.height / 2;
-    // Centered ripples use the rect's centre as both anchor and farthest
-    // reference, so the inflated half-extents become the radius
-    // contribution directly.
-    const halfX = cx + extendInline;
-    const halfY = cy + extendBlock;
-    const radius = Math.sqrt(halfX * halfX + halfY * halfY);
+    const extendInline = this.resolvePositiveNumber('--md-ripple-extend-inline', 0);
+    const extendBlock = this.resolvePositiveNumber('--md-ripple-extend-block', 0);
+    const x = event ? event.clientX - rect.left : rect.width / 2;
+    const y = event ? event.clientY - rect.top : rect.height / 2;
+    // Keep the origin on the current surface. Only the radius uses the
+    // extended rectangle, so the wave can cover a surface as it grows.
+    const dx = event
+      ? Math.max(Math.abs(event.clientX - (rect.left - extendInline)), Math.abs(event.clientX - (rect.right + extendInline)))
+      : x + extendInline;
+    const dy = event
+      ? Math.max(Math.abs(event.clientY - (rect.top - extendBlock)), Math.abs(event.clientY - (rect.bottom + extendBlock)))
+      : y + extendBlock;
+    const radius = Math.sqrt(dx * dx + dy * dy);
     const size = radius * 2;
 
     const wave = document.createElement('span');
     wave.classList.add('md-ripple__wave');
     wave.style.width = wave.style.height = `${size}px`;
-    wave.style.left = `${cx - radius}px`;
-    wave.style.top = `${cy - radius}px`;
+    wave.style.left = `${x - radius}px`;
+    wave.style.top = `${y - radius}px`;
     container.appendChild(wave);
     this.activeWave = wave;
-    this.activeOpacity = this.resolveOpacity();
+    const opacity = this.activeOpacity = this.resolveOpacity();
     this.beginSettle();
 
-    this.growAnimation = wave.animate(
+    const grow = wave.animate(
       [
-        { transform: 'scale(0)', opacity: this.activeOpacity },
-        { transform: 'scale(1)', opacity: this.activeOpacity },
+        { transform: 'scale(0)', opacity },
+        { transform: 'scale(1)', opacity },
       ],
       {
-        duration: this.resolveGrowDuration(),
-        easing: this.resolveGrowEasing(),
+        duration: this.resolvePositiveNumber(GROW_DURATION_PROP, PRESS_GROW_MS),
+        easing: getComputedStyle(this.el).getPropertyValue(GROW_EASING_PROP).trim() || EASING_STANDARD,
         fill: 'forwards',
       },
     );
-
-    this.growAnimation.addEventListener('finish', () => this.endWave(), { once: true });
+    this.growAnimation = grow;
+    return grow;
   }
 
   render() {
     return (
-      <Host aria-hidden="true">
-        <div class="md-ripple"></div>
+      <Host key="host" aria-hidden="true">
+        <div key="surface" class="md-ripple"></div>
       </Host>
     );
   }

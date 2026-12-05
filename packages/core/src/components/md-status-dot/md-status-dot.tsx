@@ -1,5 +1,5 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
-import { Component, Host, h, Prop, Element } from '@stencil/core';
+import { Build, Component, Host, h, Prop, Element, State, Watch } from '@stencil/core';
 
 /**
  * Presence states understood by `<md-status-dot>`.
@@ -157,6 +157,35 @@ export class MdStatusDot {
    */
   @Prop({ reflect: true }) density: 0 | -1 | -2 | -3 | -4 = 0;
 
+  @State() private motionAllowed?: boolean;
+
+  private motionQuery?: MediaQueryList;
+  private readonly onMotionChange = (event: MediaQueryListEvent) => {
+    this.motionAllowed = event.matches;
+  };
+
+  @Watch('live')
+  onLiveChange() {
+    if (!Build.isBrowser) return;
+    if (!this.live) {
+      this.stopMotion();
+      return;
+    }
+    if (this.motionQuery || !this.el.isConnected) return;
+    const query = this.el.ownerDocument.defaultView?.matchMedia?.('(prefers-reduced-motion: no-preference)');
+    if (!query) return;
+    this.motionQuery = query;
+    this.motionAllowed = query.matches;
+    query.addEventListener('change', this.onMotionChange);
+  }
+
+  private stopMotion() {
+    if (!this.motionQuery) return;
+    this.motionQuery.removeEventListener('change', this.onMotionChange);
+    this.motionQuery = undefined;
+    this.motionAllowed = false;
+  }
+
   render() {
     const labelled = !!this.label.trim();
     // Decorative → presentation; labelled+static → img; labelled+live → status
@@ -176,6 +205,8 @@ export class MdStatusDot {
           // second name for "nothing".
           'md-status-dot--circle': this.shape === 'circle',
           'md-status-dot--live': this.live,
+          'md-status-dot--motion-managed': this.motionAllowed !== undefined,
+          'md-status-dot--pulse-active': this.motionAllowed === true,
           'md-status-dot--labelled': labelled,
         }}
         role={role}
@@ -187,6 +218,7 @@ export class MdStatusDot {
 
   componentWillLoad() {
     beginInitialInteractionMotion(this);
+    this.onLiveChange();
   }
 
   componentDidLoad() {
@@ -199,9 +231,11 @@ export class MdStatusDot {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    this.onLiveChange();
   }
 
   disconnectedCallback() {
+    this.stopMotion();
     disconnectInteractionMotion(this);
   }
 

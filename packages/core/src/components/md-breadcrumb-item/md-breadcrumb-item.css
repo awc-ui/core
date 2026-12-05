@@ -47,6 +47,8 @@
   align-items: center;
   gap: var(--md-breadcrumbs-gap, var(--md-sys-spacing-gap-sm, 8px));
   box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   font-family: var(--md-sys-typescale-label-large-font-family, Roboto, sans-serif);
   /* label-large (14/20) — 0.5px/rung, the library rate for sub-22px type. */
   font-size: max(12px, calc(14px + var(--md-sys-density-scale, 0) * 0.5px));
@@ -83,6 +85,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--_gap);
+  min-inline-size: 0;
   padding: var(--_padding);
   border-radius: var(--md-sys-shape-corner-full, 9999px);
   text-decoration: none;

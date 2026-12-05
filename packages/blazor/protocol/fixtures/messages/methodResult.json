@@ -1,0 +1,40 @@
+{
+  "$comment": "Golden fixtures for `methodResult`. Each valid message parses and re-serializes to JSON structurally equal to `canonical` when present, else to itself. Each invalid text is rejected by both suites, which both report `member` as where it failed; a `dotnetOnly` entry (a duplicate member name, which JSON.parse cannot see) is checked by the .NET suite only.",
+  "type": "methodResult",
+  "direction": "toDotNet",
+  "valid": [
+    {"name":"ok from a void method","message":{"type":"methodResult","correlationId":1,"status":"ok","result":null}},
+    {"name":"ok with an object","message":{"type":"methodResult","correlationId":1,"status":"ok","result":{"start":0,"end":3}}},
+    {"name":"ok with a string","message":{"type":"methodResult","correlationId":1,"status":"ok","result":"a"}},
+    {"name":"ok with a number","message":{"type":"methodResult","correlationId":1,"status":"ok","result":2}},
+    {"name":"ok with false","message":{"type":"methodResult","correlationId":1,"status":"ok","result":false}},
+    {"name":"ok with an array","message":{"type":"methodResult","correlationId":1,"status":"ok","result":[]}},
+    {"name":"notReady","message":{"type":"methodResult","correlationId":2,"status":"notReady"}},
+    {"name":"error","message":{"type":"methodResult","correlationId":3,"status":"error"}},
+    {"name":"correlationId at 2^53-1","message":{"type":"methodResult","correlationId":9007199254740991,"status":"ok","result":null}}
+  ],
+  "invalid": [
+    {"name":"missing correlationId","direction":"toDotNet","member":"methodResult.correlationId","json":"{\"type\":\"methodResult\",\"status\":\"ok\",\"result\":null}"},
+    {"name":"correlationId null","direction":"toDotNet","member":"methodResult.correlationId","json":"{\"type\":\"methodResult\",\"correlationId\":null,\"status\":\"ok\",\"result\":null}"},
+    {"name":"correlationId below its minimum","direction":"toDotNet","member":"methodResult.correlationId","json":"{\"type\":\"methodResult\",\"correlationId\":0,\"status\":\"ok\",\"result\":null}"},
+    {"name":"correlationId above 2^53-1","direction":"toDotNet","member":"methodResult.correlationId","json":"{\"type\":\"methodResult\",\"correlationId\":9007199254740992,\"status\":\"ok\",\"result\":null}"},
+    {"name":"correlationId not an integer","direction":"toDotNet","member":"methodResult.correlationId","json":"{\"type\":\"methodResult\",\"correlationId\":1.5,\"status\":\"ok\",\"result\":null}"},
+    {"name":"correlationId as a string","direction":"toDotNet","member":"methodResult.correlationId","json":"{\"type\":\"methodResult\",\"correlationId\":\"1\",\"status\":\"ok\",\"result\":null}"},
+    {"name":"correlationId as a boolean","direction":"toDotNet","member":"methodResult.correlationId","json":"{\"type\":\"methodResult\",\"correlationId\":true,\"status\":\"ok\",\"result\":null}"},
+    {"name":"correlationId not a finite double","direction":"toDotNet","member":"methodResult.correlationId","json":"{\"type\":\"methodResult\",\"correlationId\":1e999,\"status\":\"ok\",\"result\":null}"},
+    {"name":"missing status","direction":"toDotNet","member":"methodResult.status","json":"{\"type\":\"methodResult\",\"correlationId\":1,\"result\":null}"},
+    {"name":"status null","direction":"toDotNet","member":"methodResult.status","json":"{\"type\":\"methodResult\",\"correlationId\":1,\"status\":null,\"result\":null}"},
+    {"name":"status unknown","direction":"toDotNet","member":"methodResult.status","json":"{\"type\":\"methodResult\",\"correlationId\":1,\"status\":\"unknown\",\"result\":null}"},
+    {"name":"status in the wrong case","direction":"toDotNet","member":"methodResult.status","json":"{\"type\":\"methodResult\",\"correlationId\":1,\"status\":\"Ok\",\"result\":null}"},
+    {"name":"status as a number","direction":"toDotNet","member":"methodResult.status","json":"{\"type\":\"methodResult\",\"correlationId\":1,\"status\":0,\"result\":null}"},
+    {"name":"ok without result","direction":"toDotNet","member":"methodResult.result","json":"{\"type\":\"methodResult\",\"correlationId\":1,\"status\":\"ok\"}"},
+    {"name":"ok result not a finite double","direction":"toDotNet","member":"methodResult.result","json":"{\"type\":\"methodResult\",\"correlationId\":1,\"status\":\"ok\",\"result\":1e999}"},
+    {"name":"ok result with a lone surrogate","direction":"toDotNet","member":"methodResult.result","json":"{\"type\":\"methodResult\",\"correlationId\":1,\"status\":\"ok\",\"result\":\"\\ud800\"}"},
+    {"name":"notReady with result","direction":"toDotNet","member":"methodResult.result","json":"{\"type\":\"methodResult\",\"correlationId\":1,\"status\":\"notReady\",\"result\":1}"},
+    {"name":"notReady with a null result","direction":"toDotNet","member":"methodResult.result","json":"{\"type\":\"methodResult\",\"correlationId\":1,\"status\":\"notReady\",\"result\":null}"},
+    {"name":"error with a null result","direction":"toDotNet","member":"methodResult.result","json":"{\"type\":\"methodResult\",\"correlationId\":1,\"status\":\"error\",\"result\":null}"},
+    {"name":"error with result","direction":"toDotNet","member":"methodResult.result","json":"{\"type\":\"methodResult\",\"correlationId\":1,\"status\":\"error\",\"result\":\"boom\"}"},
+    {"name":"unknown member","direction":"toDotNet","member":"methodResult.*","json":"{\"type\":\"methodResult\",\"correlationId\":1,\"status\":\"ok\",\"result\":null,\"extra\":1}"},
+    {"name":"duplicate status (.NET only)","direction":"toDotNet","member":"methodResult.status","dotnetOnly":true,"json":"{\"type\":\"methodResult\",\"correlationId\":1,\"status\":\"ok\",\"status\":\"ok\",\"result\":null}"}
+  ]
+}

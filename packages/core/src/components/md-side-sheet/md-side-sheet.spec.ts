@@ -2,11 +2,20 @@ import { newSpecPage } from '@stencil/core/testing';
 import { MdSideSheet } from './md-side-sheet';
 
 describe('md-side-sheet', () => {
+  let disconnect: (() => void) | undefined;
+
+  afterEach(() => {
+    disconnect?.();
+    disconnect = undefined;
+    jest.restoreAllMocks();
+  });
+
   async function create(html: string) {
-    return newSpecPage({
-      components: [MdSideSheet],
-      html,
-    });
+    disconnect?.();
+    const page = await newSpecPage({ components: [MdSideSheet], html });
+    // The test runner reuses the mock document without disconnecting the prior root.
+    disconnect = () => page.rootInstance.disconnectedCallback();
+    return page;
   }
 
   // ── Rendering ───────────────────────────────────────────

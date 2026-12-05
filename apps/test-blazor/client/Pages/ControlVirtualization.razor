@@ -1,0 +1,28 @@
+@page "/control-virtualization"
+@using Awc.Blazor.Components
+@using Microsoft.AspNetCore.Components.Web.Virtualization
+@rendermode InteractiveServer
+
+<h1>Virtualized controls</h1>
+<section data-testid="window" style="height: 240px; overflow-y: auto;">
+    <Virtualize Items="_rows" Context="row" ItemSize="80" OverscanCount="1">
+        <div @key="row.Id" style="height: 80px;" data-record="@row.Id">
+            <MdTextField id="@($"virtual-{row.Id}")" Label="@($"Record {row.Id}")"
+                         @bind-Value="row.Value" @bind-Value:after="CountEdit" />
+        </div>
+    </Virtualize>
+</section>
+<output data-testid="edits">@_edits</output>
+
+@code {
+    private readonly List<Row> _rows = Enumerable.Range(0, 50).Select(id => new Row(id)).ToList();
+    private int _edits;
+
+    private void CountEdit() => _edits++;
+
+    private sealed class Row(int id)
+    {
+        public int Id { get; } = id;
+        public string Value { get; set; } = $"Value {id}";
+    }
+}

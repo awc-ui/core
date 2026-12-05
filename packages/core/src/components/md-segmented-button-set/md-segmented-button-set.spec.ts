@@ -232,11 +232,20 @@ describe('md-segmented-button-set', () => {
 
     const segments = page.root?.querySelectorAll('md-segmented-button');
     expect((segments?.[0] as any).segmentMultiselect).toBe(false);
+    expect([...segments!].map(segment => segment.getAttribute('group-tabindex'))).toEqual(['0', '-1']);
 
     (page.root as any).multiselect = true;
     await page.waitForChanges();
 
     expect((segments?.[0] as any).segmentMultiselect).toBe(true);
+    expect([...segments!].map(segment => segment.hasAttribute('segment-multiselect'))).toEqual([true, true]);
+    expect([...segments!].map(segment => segment.getAttribute('group-tabindex'))).toEqual([null, null]);
+    expect([...segments!].map(segment => segment.getAttribute('tabindex'))).toEqual(['0', '0']);
+
+    (page.root as any).multiselect = false;
+    await page.waitForChanges();
+    expect([...segments!].map(segment => segment.hasAttribute('segment-multiselect'))).toEqual([false, false]);
+    expect([...segments!].map(segment => segment.getAttribute('group-tabindex'))).toEqual(['0', '-1']);
   });
 
   it('re-syncs segments when density changes', async () => {
@@ -251,10 +260,32 @@ describe('md-segmented-button-set', () => {
 
     const seg = page.root?.querySelector('md-segmented-button');
     expect((seg as any).segmentDensity).toBe(0);
+    expect(seg!.getAttribute('segment-density')).toBe('0');
 
     (page.root as any).density = -2;
     await page.waitForChanges();
 
     expect((seg as any).segmentDensity).toBe(-2);
+    expect(seg!.getAttribute('segment-density')).toBe('-2');
+  });
+});
+
+
+describe('segmented child position serialization', () => {
+  it('reflects each group-assigned position for independent child upgrade', async () => {
+    const page = await newSpecPage({
+      components: [MdSegmentedButtonSet, MdSegmentedButton],
+      html: `<md-segmented-button-set>
+        <md-segmented-button value="one" label="One" selected></md-segmented-button>
+        <md-segmented-button value="hard" label="Hard disabled" disabled></md-segmented-button>
+        <md-segmented-button value="three" label="Three"></md-segmented-button>
+      </md-segmented-button-set>`,
+    });
+    await page.waitForChanges();
+    const segments = [...page.root!.querySelectorAll('md-segmented-button')];
+    expect(segments.map(segment => [segment.getAttribute('segment-index'), segment.getAttribute('segment-total')]))
+      .toEqual([['0', '3'], ['1', '3'], ['2', '3']]);
+    expect(segments.map(segment => segment.classList.contains('md-segmented-button--first'))).toEqual([true, false, false]);
+    expect(segments.map(segment => segment.classList.contains('md-segmented-button--last'))).toEqual([false, false, true]);
   });
 });

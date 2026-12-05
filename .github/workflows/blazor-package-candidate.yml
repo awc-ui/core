@@ -1,0 +1,18 @@
+name: Build Blazor NuGet candidate
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Exact stable or prerelease version, such as 1.3.2 or 1.3.2-rc.1
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  candidate:
+    uses: ./.github/workflows/blazor-qualification.yml
+    with:
+      version: ${{ inputs.version }}

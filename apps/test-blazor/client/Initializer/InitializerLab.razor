@@ -1,0 +1,10 @@
+<h1>Initializer ownership</h1>
+<div id="initializer-lab" data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+    <OwnershipProbe Identity="11111111111111111111111111111111" Label="First probe" />
+    <OwnershipProbe Identity="22222222222222222222222222222222" Label="Second probe" />
+    <button id="initializer-count" @onclick="() => count++">Count: @count</button>
+</div>
+
+@code {
+    private int count;
+}

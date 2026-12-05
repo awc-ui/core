@@ -70,8 +70,17 @@ export class MdMenuItem {
     this.hasTrailingIcon = !!this.el.querySelector('[slot="trailing-icon"]');
   }
 
-  private handleClick = (e: MouseEvent) => {
-    if (this.disabled) { e.preventDefault(); e.stopPropagation(); return; }
+  private handleClick = (event: MouseEvent) => {
+    if (this.disabled) { event.preventDefault(); event.stopPropagation(); return; }
+    if (!event.defaultPrevented) this.activate();
+  };
+
+  private activate(close = true) {
+    const request = new CustomEvent('awc-menu-before-activate', {
+      bubbles: true, composed: true, cancelable: true,
+    });
+    this.el.dispatchEvent(request);
+    if (request.defaultPrevented) return;
 
     if (this.type === 'checkbox') {
       this.selected = !this.selected;
@@ -82,7 +91,7 @@ export class MdMenuItem {
 
     this.mdClick.emit();
 
-    if (!this.keepOpen) {
+    if (close && !this.keepOpen) {
       let menu = this.el.closest('md-menu') as HTMLElement | null;
       let root = menu;
       while (menu) {
@@ -91,13 +100,17 @@ export class MdMenuItem {
       }
       if (root) {
         const rootMenu = root as MenuElement;
+        if (root.hasAttribute('data-awc-menu-managed')) {
+          root.dispatchEvent(new CustomEvent('awc-menu-dismiss-request', { cancelable: true, detail: { reason: 'item' } }));
+          return;
+        }
         if (rootMenu.anchor) {
           document.getElementById(rootMenu.anchor)?.focus();
         }
         setTimeout(() => rootMenu.close?.(), 150);
       }
     }
-  };
+  }
 
   private handleKeyDown = (e: KeyboardEvent) => {
     if (e.key === 'Enter') {
@@ -110,16 +123,8 @@ export class MdMenuItem {
 
       triggerRipple(this.el);
 
-      if (this.type === 'checkbox') {
-        this.selected = !this.selected;
-        this.mdClick.emit();
-      } else if (this.type === 'radio') {
-        this.selected = true;
-        this.deselectSiblingRadios();
-        this.mdClick.emit();
-      } else {
-        this.el.click();
-      }
+      if (this.type === 'checkbox' || this.type === 'radio') this.activate(false);
+      else this.el.click();
     }
   };
 
@@ -129,7 +134,9 @@ export class MdMenuItem {
     if (!group) return;
     const siblings = Array.from(group.querySelectorAll('md-menu-item')) as unknown as SelectableElement[];
     for (const sibling of siblings) {
-      if (sibling !== this.el && sibling.type === 'radio' && sibling.selected) {
+      const node = sibling as unknown as HTMLElement;
+      const siblingScope = node.closest('md-menu-item-group') || node.closest('md-menu');
+      if (sibling !== this.el && siblingScope === group && sibling.type === 'radio' && sibling.selected) {
         sibling.selected = false;
       }
     }

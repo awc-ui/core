@@ -1,0 +1,7 @@
+{
+  "$comment": "Reviewed allowlist of exported Awc.Blazor components that have no React counterpart in packages/react/src/components (each entry is { name, reason }). ComponentNamingTests fails on any other exported component missing from React. Adding an entry is a reviewed API decision.",
+  "components": [
+    { "name": "MdHead", "reason": "FR-3 head component; no React counterpart" },
+    { "name": "MdRadioGroup", "reason": "Interactive Server/no-prerender Razor helper for Core md-radio declarations" }
+  ]
+}

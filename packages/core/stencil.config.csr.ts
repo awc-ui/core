@@ -28,11 +28,19 @@ import { Config } from '@stencil/core';
  * Runs as a second `stencil build` in the core "build" script, AFTER the main
  * build (which starts with `rm -rf dist`).
  */
+import { join } from 'node:path';
+import { markCoreConstructors } from './definition-marker';
+import { shadowStyleOptimizer } from './shadow-style-optimizer';
+
 export const config: Config = {
   namespace: 'md3',
   sourceMap: true,
   minifyJs: true,
   minifyCss: true,
+  plugins: [shadowStyleOptimizer],
+  rollupPlugins: {
+    before: [markCoreConstructors({ manifestPath: join(__dirname, 'package.json'), cacheSymbol: true })],
+  },
   outputTargets: [
     {
       type: 'dist-custom-elements',

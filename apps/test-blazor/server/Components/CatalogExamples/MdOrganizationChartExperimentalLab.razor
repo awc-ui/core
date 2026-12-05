@@ -1,0 +1,57 @@
+<main style="padding: 12px">
+    <h1>Organization chart lab</h1>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+    <output data-testid="selection">@_selected</output>
+    <output data-testid="toggle">@_toggled</output>
+    @{
+#pragma warning disable AWC1195
+    }
+    @if (_show)
+    {
+        <MdOrganizationChart Label="Reporting structure" Nodes="_nodes"
+                             SelectionMode="MdOrganizationChartSelectionMode.Single"
+                             OnMdNodeToggle="OnToggle" OnMdSelectionChange="OnSelection" />
+    }
+    @{
+#pragma warning restore AWC1195
+    }
+    <button type="button" @onclick="Rename">Rename director</button>
+    <button type="button" @onclick="Reverse">Reverse teams</button>
+    <button type="button" @onclick="Remove">Remove analyst</button>
+    <button type="button" @onclick="Collapse">Collapse director</button>
+    <button type="button" @onclick="ToggleMount">Toggle chart</button>
+</main>
+
+@code {
+    private bool _show = true;
+    private MdOrganizationChartNode[] _nodes =
+    [
+        new("director", "Director")
+        {
+            Children =
+            [
+                new("eng", "Engineering") { Selectable = false, Children = [new("analyst", "Analyst")] },
+                new("ops", "Operations"),
+            ],
+        },
+    ];
+
+    private string? _selected;
+    private string? _toggled;
+
+#pragma warning disable AWC1195
+    private void OnSelection(MdOrganizationChartSelectionChangeEventArgs args) =>
+        _selected = $"{args.Id}|{string.Join(",", args.SelectedIds)}";
+
+    private void OnToggle(MdOrganizationChartNodeToggleEventArgs args) => _toggled = $"{args.Id}|{args.Expanded}";
+#pragma warning restore AWC1195
+
+    private void Rename() => _nodes = [_nodes[0] with { Name = "Director & team" }];
+    private void Reverse() => _nodes = [_nodes[0] with { Children = [.. _nodes[0].Children.Reverse()] }];
+    private void Remove() => _nodes = [_nodes[0] with
+    {
+        Children = _nodes[0].Children.Select(node => node.Id == "eng" ? node with { Children = [] } : node).ToArray(),
+    }];
+    private void Collapse() => _nodes = [_nodes[0] with { Expanded = false }];
+    private void ToggleMount() => _show = !_show;
+}

@@ -493,7 +493,7 @@
   }
 }
 
-.md-org-chart__group {
+.md-org-chart__group--entering {
   animation: md-org-chart-grow var(--_duration) var(--_easing);
   transform-origin: top center;
 }
@@ -612,7 +612,7 @@
     transform: none;
   }
 }
-:host([orientation='horizontal']) .md-org-chart__group {
+:host([orientation='horizontal']) .md-org-chart__group--entering {
   animation-name: md-org-chart-grow-h;
   transform-origin: left center;
 }

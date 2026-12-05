@@ -1,0 +1,33 @@
+{
+  "$comment": "Story 4.12: id, data-*, and consumer aria-labelledby stay on the role-bearing Core host. The Shell label supplies the fallback name. Consumer aria-describedby and aria-errormessage resolve through Core element references, preserving built-in supporting text. Core owns checked, mixed, required, disabled, and invalid state.",
+  "mode": "shell",
+  "base": "MdInputBase",
+  "immutable": [],
+  "properties": {
+    "checked": { "class": "bound" },
+    "density": { "class": "consumer", "type": "int", "reason": "Core uses integer density levels -4 through 0." },
+    "disabled": { "class": "consumer" },
+    "error": { "class": "semantic", "owner": "forms" },
+    "errorText": { "class": "semantic", "owner": "forms" },
+    "indeterminate": { "class": "consumer" },
+    "name": { "class": "semantic", "owner": "forms", "parameter": false },
+    "required": { "class": "consumer" },
+    "softDisabled": { "class": "consumer" },
+    "supportingText": { "class": "consumer" },
+    "value": { "class": "consumer", "name": "SubmissionValue" },
+    "valueMissingLabel": { "class": "consumer" }
+  },
+  "events": {
+    "mdChange": { "class": "value", "frequency": "every", "cancel": "none" },
+    "mdValidityChange": { "class": "notification", "frequency": "every", "cancel": "none" }
+  },
+  "slots": {
+    "awc-browser-placeholder": { "deferred": "Internal Browser-only placeholder owned by Core and the prerender adapter." }
+  },
+  "methods": {
+    "checkValidity": { "deferred": "Checkbox method transport awaits imperative API qualification." },
+    "getValidity": { "deferred": "Returns a structured validity result requiring a typed transport." },
+    "reportValidity": { "deferred": "Checkbox method transport awaits imperative API qualification." },
+    "setCustomValidity": { "deferred": "Checkbox method transport awaits imperative API qualification." }
+  }
+}

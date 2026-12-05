@@ -48,6 +48,7 @@
   /* Pulse halo color — defaults to transparent so the keyframes are
      no-ops unless the state modifier sets a real color. */
   --_pulse-color: var(--md-status-dot-pulse-color, transparent);
+  --_pulse-animation: md-status-dot-pulse var(--md-status-dot-pulse-duration, 1.6s) ease-out infinite;
 
   /* Halo outline — separates the dot from the avatar tile. Surface-toned
      so it tracks the active theme. */
@@ -220,13 +221,15 @@
   }
 }
 
-/* Honour the OS reduced-motion preference: only animate when the
-   user has expressed no preference (or explicitly opted in). */
+:host(.md-status-dot--live.md-status-dot--pulse-active) {
+  animation: var(--_pulse-animation);
+}
+
+/* CSS supplies the preference before Core connects. Live connected dots
+   follow their current media query, including when a host is reinserted. */
 @media (prefers-reduced-motion: no-preference) {
-  :host(.md-status-dot--live) {
-    animation: md-status-dot-pulse
-      var(--md-status-dot-pulse-duration, 1.6s)
-      ease-out infinite;
+  :host(.md-status-dot--live:not(.md-status-dot--motion-managed)) {
+    animation: var(--_pulse-animation);
   }
 }
 

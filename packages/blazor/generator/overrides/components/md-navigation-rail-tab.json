@@ -1,0 +1,33 @@
+{
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "parent": "md-navigation-rail",
+  "discovery": "direct",
+  "properties": {
+    "active": { "class": "parent-owned" },
+    "badge": { "class": "consumer" },
+    "badgeValue": { "class": "consumer" },
+    "density": { "class": "consumer" },
+    "disabled": { "class": "consumer" },
+    "expanded": { "class": "parent-owned" },
+    "href": { "class": "consumer" },
+    "icon": { "class": "consumer" },
+    "label": { "class": "consumer" },
+    "labelVisibility": { "class": "parent-owned" },
+    "target": { "class": "consumer" },
+    "value": { "class": "consumer", "docs": "The unique stable key of the tab in its rail." }
+  },
+  "events": {
+    "mdSubmenuToggle": { "deferred": "Submenus are outside the preview." },
+    "mdTabClick": { "deferred": "Core consumes tab clicks to update the rail. Use the rail's OnMdTabChange for changed destinations." }
+  },
+  "slots": {
+    "icon": { "deferred": "Use the typed Icon parameter." },
+    "submenu": { "deferred": "Submenus and arbitrary slot ownership need separate qualification." }
+  },
+  "methods": {
+    "clearSubmenuSelection": { "deferred": "Submenus are outside the preview." }
+  }
+}

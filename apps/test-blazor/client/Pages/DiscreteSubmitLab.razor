@@ -1,0 +1,56 @@
+@page "/discrete-submit-lab"
+@using Awc.Blazor.Components
+@using Microsoft.AspNetCore.Components.Forms
+@rendermode InteractiveServer
+
+<EditForm EditContext="_context" OnValidSubmit="Save" FormName="discrete-submit-lab" id="discrete-submit-lab">
+    @if (Controls == "mixed")
+    {
+        <MdTextField Label="Name" @bind-Value="_model.Name" />
+    }
+    @if (Controls is "checkbox" or "mixed")
+    {
+        <MdCheckbox Label="Confirm" @bind-Value="_model.Checked" @bind-Indeterminate="_model.Mixed" />
+    }
+    @if (Controls is "select" or "mixed")
+    {
+        <MdSelect TValue="string" Label="Region" @bind-Value="_model.Region">
+            <MdSelectOption Value="west" Label="Western region" />
+            <MdSelectOption Value="east" Label="Eastern region" />
+        </MdSelect>
+    }
+    <button type="submit">Save</button>
+</EditForm>
+<button type="button" @onclick="ReadPending">Read managed pending</button>
+<output data-testid="managed-pending">@(_pending ? "pending" : "idle")</output>
+<output data-testid="save-count">@_saves</output>
+<output data-testid="saved">@_saved</output>
+
+@code {
+    private readonly Model _model = new();
+    private EditContext _context = default!;
+    private bool _pending;
+    private int _saves;
+    private string? _saved;
+
+    [SupplyParameterFromQuery] public string Controls { get; set; } = "mixed";
+
+    protected override void OnInitialized() => _context = new(_model);
+
+    private void ReadPending() => _pending = AwcSubmitState.IsPending(_context);
+
+    private void Save()
+    {
+        _saves++;
+        _saved = $"{_model.Name} | {_model.Checked} | {_model.Mixed} | {_model.Region}";
+        ReadPending();
+    }
+
+    private sealed class Model
+    {
+        public string Name { get; set; } = "Initial";
+        public bool Checked { get; set; }
+        public bool Mixed { get; set; } = true;
+        public string Region { get; set; } = "west";
+    }
+}

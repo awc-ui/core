@@ -1,0 +1,78 @@
+{
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "parent": "md-navigation-bar",
+  "discovery": "direct",
+  "properties": {
+    "active": {
+      "class": "parent-owned"
+    },
+    "activeIcon": {
+      "class": "consumer"
+    },
+    "badge": {
+      "class": "consumer"
+    },
+    "badgeValue": {
+      "class": "consumer"
+    },
+    "disabled": {
+      "class": "consumer"
+    },
+    "href": {
+      "class": "consumer"
+    },
+    "icon": {
+      "class": "consumer"
+    },
+    "label": {
+      "class": "consumer"
+    },
+    "softDisabled": {
+      "class": "consumer"
+    },
+    "target": {
+      "class": "consumer"
+    },
+    "badgeMax": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "The badge cap is a nonnegative integer."
+    },
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core uses integer density levels -4 through 0."
+    },
+    "labelBehavior": {
+      "class": "consumer",
+      "type": "string?",
+      "default": null,
+      "reason": "Null inherits the bar. Set always, selected, or none to override."
+    }
+  },
+  "events": {
+    "mdTabClick": {
+      "class": "command",
+      "cancel": "none"
+    }
+  },
+  "slots": {
+    "": {
+      "deferred": "Use the typed Label, Icon, or ActiveIcon parameter. Razor slot fragments await ownership qualification."
+    },
+    "icon": {
+      "deferred": "Use the typed Label, Icon, or ActiveIcon parameter. Razor slot fragments await ownership qualification."
+    },
+    "active-icon": {
+      "deferred": "Use the typed Label, Icon, or ActiveIcon parameter. Razor slot fragments await ownership qualification."
+    }
+  },
+  "methods": {
+    "focusEl": {
+      "deferred": "Imperative child focus awaits keyed method transport qualification."
+    }
+  }
+}

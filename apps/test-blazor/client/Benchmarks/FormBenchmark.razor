@@ -1,0 +1,125 @@
+@namespace Awc.Blazor.Prototype.Client.Benchmarks
+@using Awc.Blazor.Components
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Web
+@using Microsoft.JSInterop
+@implements IAsyncDisposable
+@inject IJSRuntime JS
+
+<main data-bench-run="@Variant" data-bench-kind="@Kind" data-bench-count="@Count">
+    <h1>Form benchmark</h1>
+    <output data-bench-ready="@(_ready ? "true" : "false")" data-bench-commit="@_commits" data-bench-value="@_last">@_last</output>
+    @for (var i = 0; i < Count; i++)
+    {
+        var index = i;
+        var label = $"Field {index + 1:D3}";
+        <div data-bench-row="@index" class="bench-row" @key="index">
+            @if (Kind == "text")
+            {
+                @if (Variant == "wrapped")
+                {
+                    <MdTextField Label="@label" Value="@_values[index]" ValueChanged="@(v => Commit(index, v ?? ""))" />
+                }
+                else if (Variant == "core")
+                {
+                    <md-text-field label="@label" value="@_values[index]" data-bench-native="@index"></md-text-field>
+                }
+                else
+                {
+                    <label for="@($"bench-{index}")">@label</label>
+                    <input id="@($"bench-{index}")" value="@_values[index]" @oninput="@(e => Commit(index, e.Value?.ToString() ?? ""))" />
+                }
+            }
+            else
+            {
+                @if (Variant == "wrapped")
+                {
+                    <MdSelect TValue="string" Label="@label" Value="@_values[index]" ValueChanged="@(v => Commit(index, v ?? ""))" Options="_options" />
+                }
+                else if (Variant == "core")
+                {
+                    <md-select label="@label" value="@_values[index]" data-bench-native="@index">
+                        @foreach (var option in _options)
+                        {
+                            <md-select-option value="@option.Value" label="@option.Label"></md-select-option>
+                        }
+                    </md-select>
+                }
+                else
+                {
+                    <label for="@($"bench-{index}")">@label</label>
+                    <select id="@($"bench-{index}")" value="@_values[index]" @onchange="@(e => Commit(index, e.Value?.ToString() ?? ""))">
+                        @foreach (var option in _options)
+                        {
+                            <option value="@option.Value" selected="@(option.Value == _values[index])">@option.Label</option>
+                        }
+                    </select>
+                }
+            }
+        </div>
+    }
+</main>
+
+@code {
+    [Parameter, EditorRequired] public string Variant { get; set; } = "";
+    [Parameter, EditorRequired] public string Kind { get; set; } = "";
+    [Parameter, EditorRequired] public int Count { get; set; }
+    [Parameter, EditorRequired] public int Size { get; set; }
+    private string[] _values = [];
+    private MdSelectOptionData<string>[] _options = [];
+    private bool _ready;
+    private int _commits;
+    private string _last = "";
+    private IJSObjectReference? _module;
+    private DotNetObjectReference<FormBenchmark>? _reference;
+
+    protected override void OnInitialized()
+    {
+        _values = Enumerable.Repeat(Kind == "text" ? "initial" : "0", Count).ToArray();
+        _options = Enumerable.Range(0, Size)
+            .Select(index => new MdSelectOptionData<string>(index.ToString(System.Globalization.CultureInfo.InvariantCulture))
+            {
+                Label = $"Option {index:D4}"
+            }).ToArray();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        if (Variant == "core")
+        {
+            _module = await JS.InvokeAsync<IJSObjectReference>("import", "./benchmarks/core-baseline.mjs");
+            _reference = DotNetObjectReference.Create(this);
+            await _module.InvokeVoidAsync("attach", Kind, _reference);
+        }
+        _ready = true;
+        StateHasChanged();
+    }
+
+    private void Commit(int index, string value)
+    {
+        _values[index] = value;
+        _last = value;
+        _commits++;
+    }
+
+    [JSInvokable]
+    public Task CommitNative(int index, string value) => InvokeAsync(() =>
+    {
+        if ((uint)index >= (uint)_values.Length) return;
+        Commit(index, value);
+        StateHasChanged();
+    });
+
+    public async ValueTask DisposeAsync()
+    {
+        _reference?.Dispose();
+        if (_module is null) return;
+        try
+        {
+            await _module.InvokeVoidAsync("release");
+            await _module.DisposeAsync();
+        }
+        catch (JSDisconnectedException) { }
+    }
+}

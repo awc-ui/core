@@ -1,0 +1,69 @@
+@using Microsoft.AspNetCore.Components.Forms
+@using System.ComponentModel.DataAnnotations
+
+<PageTitle>Time picker lab</PageTitle>
+
+<main class="lab autocomplete-lab">
+    <header class="lab-header">
+        <h1>Time picker</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="time-picker-example">
+        <h2 class="card-heading" id="time-picker-example">Schedule an appointment</h2>
+        <EditForm Model="@_model" OnValidSubmit="@Save">
+            <DataAnnotationsValidator />
+            <div class="autocomplete-preview">
+                @{
+#pragma warning disable AWC1136
+                }
+                <MdTimePicker @ref="_picker" @bind-Value="_model.Time" Label="Appointment time"
+                              Format="@_format" Min="06:00" Max="22:00" Required
+                              SupportingText="Choose a time between 06:00 and 22:00." />
+                @{
+#pragma warning restore AWC1136
+                }
+                <ValidationMessage For="@(() => _model.Time)" />
+            </div>
+            <div class="toolbar">
+                <button type="submit">Save appointment</button>
+                <button type="reset">Reset native form</button>
+                <button type="button" @onclick="ShowAsync">Open time picker</button>
+                <button type="button" @onclick="HideAsync">Close time picker</button>
+                <button type="button" @onclick="RestoreTimeAsync">Restore current time</button>
+                <button type="button" @onclick="ClearAsync">Clear appointment</button>
+                <button type="button" @onclick="ToggleFormat">Switch clock format</button>
+            </div>
+        </EditForm>
+        <dl class="autocomplete-readouts">
+            <dt>Model time</dt>
+            <dd><output data-testid="time-model">@Display(_model.Time)</output></dd>
+            <dt>Saved time</dt>
+            <dd><output data-testid="time-saved">@Display(_saved)</output></dd>
+        </dl>
+    </section>
+</main>
+
+@code {
+    private readonly Appointment _model = new();
+    private string _format = "24h";
+    private string _saved = "";
+
+#pragma warning disable AWC1136
+    private MdTimePicker? _picker;
+    private Task ShowAsync() => _picker!.ShowAsync();
+    private Task HideAsync() => _picker!.HideAsync();
+    private Task RestoreTimeAsync() => _picker!.ResetAsync(_model.Time);
+    private Task ClearAsync() => _picker!.ResetAsync("");
+#pragma warning restore AWC1136
+
+    private void ToggleFormat() => _format = _format == "24h" ? "12h" : "24h";
+    private void Save() => _saved = _model.Time;
+    private static string Display(string time) => time.Length == 0 ? "none" : time;
+
+    private sealed class Appointment
+    {
+        [Required]
+        public string Time { get; set; } = "09:05";
+    }
+}

@@ -82,15 +82,23 @@ export class MdTableContainer {
   // disagree (nested scrollbars).
   private frozenMirror?: MutationObserver;
   private childMirror?: MutationObserver;
+  private scrollResize?: ResizeObserver;
+  private scrollEl?: HTMLDivElement;
+  private measuredTable?: Element;
+  private measuredGrid?: Element;
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    this.observeScroll();
     if (typeof MutationObserver === 'undefined') return;
     // Two narrowly-scoped observers: subtree childList would forceUpdate on
     // EVERY row mutation (pagination re-slices, sorts). We only care about
     // (a) the frozen-header attribute anywhere below, (b) direct children
     // changing (the md-table itself being added/removed).
-    this.frozenMirror = new MutationObserver(() => forceUpdate(this));
+    this.frozenMirror = new MutationObserver(() => {
+      forceUpdate(this);
+      this.measureOverflow();
+    });
     this.frozenMirror.observe(this.el, {
       subtree: true,
       attributes: true,
@@ -115,7 +123,72 @@ export class MdTableContainer {
     this.frozenMirror = undefined;
     this.childMirror?.disconnect();
     this.childMirror = undefined;
+    this.scrollResize?.disconnect();
+    this.scrollResize = undefined;
+    this.measuredTable = undefined;
+    this.measuredGrid = undefined;
   }
+
+  private observeScroll = () => {
+    if (!this.scrollEl || !this.el.isConnected) return;
+    if (!this.scrollResize && typeof ResizeObserver !== 'undefined') {
+      this.scrollResize = new ResizeObserver(this.measureOverflow);
+      this.scrollResize.observe(this.scrollEl);
+      this.measuredTable = undefined;
+      this.measuredGrid = undefined;
+    }
+    this.measureOverflow();
+  };
+
+  private measureOverflow = () => {
+    const scroll = this.scrollEl;
+    if (!scroll || !this.el.isConnected) return;
+    const table = this.el.querySelector('md-table') ?? undefined;
+    const grid = table?.shadowRoot?.querySelector('[part="grid"]') ?? undefined;
+    // Observe the grid as well as the viewport. Changing min-width can resize
+    // the grid without changing the container or table host's border box.
+    if (this.measuredTable !== table) {
+      if (this.measuredTable) this.scrollResize?.unobserve(this.measuredTable);
+      if (table) this.scrollResize?.observe(table);
+      this.measuredTable = table;
+    }
+    if (this.measuredGrid !== grid) {
+      if (this.measuredGrid) this.scrollResize?.unobserve(this.measuredGrid);
+      if (grid) this.scrollResize?.observe(grid);
+      this.measuredGrid = grid;
+    }
+    const overflow = !table?.hasAttribute('frozen-header') &&
+      (scroll.scrollWidth > scroll.clientWidth ||
+        (!!this.maxHeight && scroll.scrollHeight > scroll.clientHeight));
+    if (overflow === scroll.hasAttribute('tabindex')) return;
+    if (overflow) {
+      scroll.tabIndex = 0;
+      scroll.setAttribute('role', 'region');
+      scroll.setAttribute('aria-label', 'Scrollable table');
+    } else {
+      scroll.removeAttribute('tabindex');
+      scroll.removeAttribute('role');
+      scroll.removeAttribute('aria-label');
+    }
+  };
+
+  private onScrollKeyDown = (event: KeyboardEvent) => {
+    const scroll = this.scrollEl;
+    if (!scroll || event.target !== scroll || !scroll.hasAttribute('tabindex') ||
+        event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+
+    // WebKit can focus this region but does not horizontally scroll it for arrow keys.
+    // Leave keys at either edge available to the browser and surrounding page.
+    const max = scroll.scrollWidth - scroll.clientWidth;
+    if (max <= 0) return;
+    const rtl = getComputedStyle(scroll).direction === 'rtl';
+    const delta = event.key === 'ArrowRight' ? 48 : -48;
+    const next = Math.max(rtl ? -max : 0, Math.min(rtl ? 0 : max, scroll.scrollLeft + delta));
+    if (next === scroll.scrollLeft) return;
+    scroll.scrollLeft = next;
+    event.preventDefault();
+  };
 
   @Listen('mdPageChange', { capture: true })
   @Listen('mdRowsPerPageChange', { capture: true })
@@ -159,8 +232,13 @@ export class MdTableContainer {
           <slot name="top"></slot>
         </div>
 
-        <div class="md-table-container__scroll" part="scroll">
-          <slot></slot>
+        <div
+          class="md-table-container__scroll"
+          part="scroll"
+          onKeyDown={this.onScrollKeyDown}
+          ref={(el) => { this.scrollEl = el; }}
+        >
+          <slot onSlotchange={this.observeScroll}></slot>
         </div>
 
         <div class="md-table-container__bottom" part="bottom">
@@ -176,6 +254,7 @@ export class MdTableContainer {
 
   componentDidLoad() {
     completeInitialInteractionMotion(this);
+    this.observeScroll();
   }
 
   componentDidRender() {

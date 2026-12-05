@@ -1,0 +1,20 @@
+{
+  "name": "@awc-ui/test-blazor",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Experimental .NET 10 Blazor integration laboratory for issue #27.",
+  "scripts": {
+    "stage": "pnpm --filter @awc-ui/blazor build && node scripts/stage-assets.mjs",
+    "dev": "pnpm --filter @awc-ui/blazor build && node scripts/start.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node scripts/verify-product-browser.mjs"
+  },
+  "dependencies": {
+    "@awc-ui/core": "workspace:*",
+    "material-symbols": "^0.40.2"
+  },
+  "devDependencies": {
+    "@awc-ui/blazor": "workspace:*"
+  }
+}

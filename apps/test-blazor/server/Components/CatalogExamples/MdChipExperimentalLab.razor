@@ -1,0 +1,121 @@
+<PageTitle>Experimental MdChip lab</PageTitle>
+
+<main class="lab chip-lab">
+    <header class="lab-header">
+        <h1>Chips</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="chip-filters">
+        <h2 class="card-heading" id="chip-filters">Filters</h2>
+        <div class="chip-row">
+            @{
+#pragma warning disable AWC1116
+            }
+            <MdChip Label="Archived" Variant="MdChipVariant.Filter" Selected="_selected"
+                    Color="brand" style="--md-sys-color-brand: rgb(134, 35, 91)"
+                    OnMdSelect="@(args => RecordSelection(args.Selected))" OnMdClick="RecordClick" />
+            <MdChip Label="Pinned" Variant="MdChipVariant.Filter" />
+            @{
+#pragma warning restore AWC1116
+            }
+        </div>
+        <div class="toolbar">
+            <button type="button" @onclick="ClearSelection">Clear filter selection</button>
+            <button type="button" @onclick="DeclineFilterProposals">Decline filter proposals</button>
+        </div>
+    </section>
+
+    <section class="control-card" aria-labelledby="chip-recipients">
+        <h2 class="card-heading" id="chip-recipients">Recipients</h2>
+        <div class="chip-row">
+            @{
+#pragma warning disable AWC1116
+            }
+            @foreach (var recipient in _recipients)
+            {
+                <MdChip @key="recipient" Variant="MdChipVariant.Input"
+                        Label="@(recipient == "Ada" && _renameAda ? "Ada Lovelace" : recipient)"
+                        Selectable="@(recipient == "Ada" ? _adaSelectable : false)"
+                        Removable="@(recipient == "Ada" ? _adaRemovable : null)"
+                        SoftDisabled="@(recipient == "Grace")"
+                        OnMdRemove="@(() => RequestRemoval(recipient))" />
+            }
+            @{
+#pragma warning restore AWC1116
+            }
+        </div>
+        <div class="toolbar">
+            <button type="button" @onclick="ApproveRemoval" disabled="@(_pendingRemoval is null)">Approve removal</button>
+            <button type="button" @onclick="DeclineRemoval" disabled="@(_pendingRemoval is null)">Decline removal</button>
+            <button type="button" @ref="_recipientFocusFallback" @onclick="ReverseRecipients">Reverse recipients</button>
+            <button type="button" @onclick="RenameAda">Rename Ada</button>
+            <button type="button" @onclick="DisableAdaRemoval">Disable Ada removal</button>
+            <button type="button" @onclick="RestoreAdaRemoval">Restore Ada remove default</button>
+            <button type="button" @onclick="RestoreAdaSelection">Restore Ada select default</button>
+        </div>
+    </section>
+
+    <div class="control-card">
+        <div class="model-row">
+            <span>Awaiting approval</span>
+            <output data-testid="pending-removal">@(_pendingRemoval ?? "None")</output>
+        </div>
+        <div class="model-row">
+            <span>Recipients</span>
+            <output data-testid="recipients">@string.Join(", ", _recipients)</output>
+        </div>
+        <div class="model-row">
+            <span>Commands</span>
+            <output data-testid="commands">@string.Join(", ", _commands)</output>
+        </div>
+    </div>
+</main>
+
+@code {
+    private readonly List<string> _recipients = ["Ada", "Grace"];
+    private readonly List<string> _commands = [];
+    private bool _selected;
+    private bool _acceptFilterProposals = true;
+    private bool _renameAda;
+    private bool? _adaRemovable;
+    private bool? _adaSelectable = false;
+    private string? _pendingRemoval;
+    private ElementReference _recipientFocusFallback;
+
+    private void RecordSelection(bool selected)
+    {
+        if (_acceptFilterProposals)
+        {
+            _selected = selected;
+        }
+        _commands.Add(selected ? "activate filter" : "deactivate filter");
+    }
+
+    private void RecordClick() => _commands.Add("click filter");
+
+    private void RequestRemoval(string recipient)
+    {
+        _pendingRemoval = recipient;
+        _commands.Add("request " + recipient);
+    }
+
+    private async Task ApproveRemoval()
+    {
+        if (_pendingRemoval is { } recipient)
+        {
+            _recipients.Remove(recipient);
+            _pendingRemoval = null;
+            await _recipientFocusFallback.FocusAsync();
+        }
+    }
+
+    private void DeclineRemoval() => _pendingRemoval = null;
+    private void ReverseRecipients() => _recipients.Reverse();
+    private void RenameAda() => _renameAda = true;
+    private void DisableAdaRemoval() => _adaRemovable = false;
+    private void RestoreAdaRemoval() => _adaRemovable = null;
+    private void RestoreAdaSelection() => _adaSelectable = null;
+    private void ClearSelection() => _selected = false;
+    private void DeclineFilterProposals() => _acceptFilterProposals = false;
+}

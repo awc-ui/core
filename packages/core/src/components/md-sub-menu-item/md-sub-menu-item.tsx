@@ -1,5 +1,5 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
-import { Component, Host, h, Prop, Event, EventEmitter, Element, State, Method } from '@stencil/core';
+import { Component, Host, h, Prop, Event, EventEmitter, Element, State, Method, Listen } from '@stencil/core';
 import { MenuElement } from '../../utils/types';
 import { triggerRipple } from '../../utils/ripple';
 import { fixedContainingBlockOrigin, stepUpFlatTree } from '../../utils/fixed-position';
@@ -705,14 +705,45 @@ export class MdSubMenuItem {
 
   private handleFlyoutLeave = () => { this.scheduleClose(); };
 
+  @Listen('keydown', { capture: true })
+  handleNestedDismiss(event: KeyboardEvent) {
+    if (!this.submenuOpen || (event.key !== 'Escape' && event.key !== 'ArrowLeft')) return;
+    const nested = (event.target as Element | null)?.closest?.('md-menu');
+    if (!nested || nested !== this.getNestedMenu()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.closeSubmenu();
+    this.el.focus();
+    this.el.setAttribute('data-md-focused', '');
+  }
+
+  private ownsActivation(event: Event): boolean {
+    const menu = (event.target as Element | null)?.closest?.('md-menu');
+    return !menu || menu === this.owningMenu();
+  }
+
+  private activate(autoFocus: boolean) {
+    const request = new CustomEvent('awc-menu-before-activate', {
+      bubbles: true, composed: true, cancelable: true,
+    });
+    this.el.dispatchEvent(request);
+    if (request.defaultPrevented) return;
+    this.openSubmenu(autoFocus);
+    this.mdClick.emit();
+  }
+
   private handleKeyDown = (e: KeyboardEvent) => {
-    if (this.disabled) return;
+    if (this.disabled || !this.ownsActivation(e)) return;
 
     if (e.key === 'ArrowRight' || e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       e.stopPropagation();
       triggerRipple(this.el);
-      this.openSubmenu(true);
+      if (e.key === 'ArrowRight' || !this.el.closest('md-menu[data-awc-menu-managed]')) {
+        this.openSubmenu(true);
+      } else {
+        this.activate(true);
+      }
     }
 
     if ((e.key === 'ArrowLeft' || e.key === 'Escape') && this.submenuOpen) {
@@ -731,8 +762,11 @@ export class MdSubMenuItem {
   };
 
   private handleClick = (e: MouseEvent) => {
+    if (!this.ownsActivation(e)) return;
     if (this.disabled) { e.preventDefault(); e.stopPropagation(); return; }
-    this.mdClick.emit();
+    if (e.defaultPrevented) return;
+    if (this.el.closest('md-menu[data-awc-menu-managed]')) this.activate(false);
+    else this.mdClick.emit();
   };
 
   disconnectedCallback() {

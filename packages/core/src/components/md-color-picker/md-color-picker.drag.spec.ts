@@ -208,3 +208,88 @@ describe('md-color-picker — drag surfaces', () => {
     });
   });
 });
+
+describe('md-color-picker — managed inline edits', () => {
+  const managed = (page: SpecPage) => page.root as Picker & { awcManagedValue: { value: string } };
+  const input = (page: SpecPage) => page.root!.shadowRoot!.querySelector<HTMLInputElement>('[part="field-hex"] input')!;
+  const type = (page: SpecPage, value: string) => {
+    const editor = input(page);
+    editor.value = value;
+    editor.dispatchEvent(new Event('input'));
+  };
+
+  it('hydrates a non-default authoritative selection without a user event', async () => {
+    const page = await create('alpha presets="#11223380,#ffffff"');
+    const inputEvents = jest.fn();
+    const commits = jest.fn();
+    el(page).addEventListener('mdInput', inputEvents);
+    el(page).addEventListener('mdChange', commits);
+    managed(page).awcManagedValue = { value: '#11223380' };
+    await page.waitForChanges();
+
+    expect(el(page).value).toBe('#11223380');
+    expect(input(page).value).toBe('#11223380');
+    expect(surface(page, 'preset')!.getAttribute('aria-selected')).toBe('true');
+    expect(inputEvents).not.toHaveBeenCalled();
+    expect(commits).not.toHaveBeenCalled();
+  });
+
+  it('keeps the first movement local and lets an equal reset retire the captured gesture', async () => {
+    const page = await create();
+    managed(page).awcManagedValue = { value: '#123456' };
+    await page.waitForChanges();
+    const plate = sized(page, 'plate')!;
+    const commits = jest.fn();
+    el(page).addEventListener('mdChange', commits);
+    pointer(plate, 'pointerdown', W, H);
+    expect(el(page).value).not.toBe('#123456');
+    expect(commits).not.toHaveBeenCalled();
+    managed(page).awcManagedValue = { value: '#123456' };
+    pointer(plate, 'pointermove', W, 0);
+    pointer(plate, 'pointerup', W, 0);
+    expect(el(page).value).toBe('#123456');
+    expect(commits).not.toHaveBeenCalled();
+
+    pointer(plate, 'pointerdown', 0, H);
+    pointer(plate, 'pointercancel', 0, H);
+    expect(el(page).value).toBe('#123456');
+    expect(commits).not.toHaveBeenCalled();
+
+    pointer(plate, 'pointerdown', 0, H);
+    pointer(plate, 'pointerup', 0, H);
+    expect(commits).toHaveBeenCalledTimes(1);
+    expect(commits.mock.calls[0][0].detail.value).toBe('#000000');
+  });
+
+  it('discards invalid and reset editor drafts and never commits a drag on editor blur', async () => {
+    const page = await create();
+    managed(page).awcManagedValue = { value: '#123456' };
+    await page.waitForChanges();
+    const commits = jest.fn();
+    el(page).addEventListener('mdChange', commits);
+    type(page, '#ABCDEF');
+    type(page, '#ABCDEFZ');
+    input(page).dispatchEvent(new Event('blur'));
+    expect(input(page).value).toBe('#123456');
+    expect(commits).not.toHaveBeenCalled();
+
+    type(page, '#ABCDEF');
+    managed(page).awcManagedValue = { value: '#123456' };
+    input(page).dispatchEvent(new Event('blur'));
+    expect(input(page).value).toBe('#123456');
+    expect(commits).not.toHaveBeenCalled();
+
+    type(page, '#ABCDEF');
+    const plate = sized(page, 'plate')!;
+    pointer(plate, 'pointerdown', 0, H);
+    input(page).dispatchEvent(new Event('blur'));
+    expect(commits).not.toHaveBeenCalled();
+    pointer(plate, 'pointerup', 0, H);
+    expect(commits).toHaveBeenCalledTimes(1);
+
+    type(page, '#ABCDEF');
+    input(page).dispatchEvent(new Event('blur'));
+    input(page).dispatchEvent(new Event('blur'));
+    expect(commits.mock.calls.map(([event]) => event.detail.value)).toEqual(['#000000', '#ABCDEF']);
+  });
+});

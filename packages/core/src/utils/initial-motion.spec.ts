@@ -11,6 +11,16 @@ import {
   suppressInteractionMotion,
 } from './initial-motion';
 
+// Exercise the lifecycle side of the boundary. The built-browser suite
+// checks that the separately published dispatcher reaches these operations.
+const capabilityKey = Symbol.for('@awc-ui/core/interaction-motion/v1');
+interface MotionOperations {
+  run(element: HTMLElement, apply: (() => void) | null): boolean;
+}
+const capability = (element: HTMLElement): MotionOperations | undefined =>
+  Object.getOwnPropertyDescriptor(element, capabilityKey)?.value;
+const ready = 'data-awc-motion-ready';
+
 describe('initial interaction motion', () => {
   let originalBrowser: boolean;
   let fixtureWindow: Window;
@@ -34,8 +44,9 @@ describe('initial interaction motion', () => {
     rendered(element);
     return element;
   };
-  const click = (element: HTMLElement) => {
+  const click = (element: HTMLElement, trusted = true) => {
     const event = new MouseEvent('click', { bubbles: true, composed: true });
+    Object.defineProperty(event, 'isTrusted', { value: trusted });
     const path: EventTarget[] = [element];
     for (let node = element.parentNode; node; node = node.parentNode) path.push(node);
     Object.defineProperty(event, 'composedPath', { value: () => path });
@@ -72,7 +83,8 @@ describe('initial interaction motion', () => {
     Build.isBrowser = false;
     const element = control();
     loaded(element);
-    expect(element.hasAttribute('data-awc-motion-ready')).toBe(false);
+    expect(element.hasAttribute(ready)).toBe(false);
+    expect(capability(element)).toBeUndefined();
     expect(callbacks.size).toBe(0);
   });
 
@@ -204,6 +216,196 @@ describe('initial interaction motion', () => {
     expect(canAnimate(element)).toBe(false);
     rendered(element); await frame(); await frame();
     expect(canAnimate(element)).toBe(true);
+  });
+
+  it('accepts connected loaded hosts and keeps the same capability across reconnects', async () => {
+    const element = control();
+    const operations = capability(element)!;
+    const apply = jest.fn();
+    element.classList.add('consumer', 'hydrated');
+    expect(Object.getOwnPropertyDescriptor(element, capabilityKey)?.enumerable).toBe(false);
+    expect(operations.run(element, apply)).toBe(false);
+    expect(operations.run(element, null)).toBe(false);
+    expect(apply).not.toHaveBeenCalled();
+    expect(callbacks.size).toBe(0);
+
+    loaded(element);
+    expect(operations.run(element, apply)).toBe(true);
+    expect(apply).toHaveBeenCalledTimes(1);
+    await frame(); await frame();
+
+    disconnect(element);
+    element.remove();
+    element.classList.remove('hydrated');
+    element.removeAttribute(ready);
+    expect(operations.run(element, apply)).toBe(false);
+    expect(operations.run(element, null)).toBe(false);
+    expect(apply).toHaveBeenCalledTimes(1);
+    expect(element.classList.contains('hydrated')).toBe(false);
+    expect(element.hasAttribute(ready)).toBe(false);
+
+    fixtureDocument.body.appendChild(element);
+    reconnect(element);
+    expect(capability(element)).toBe(operations);
+    expect(operations.run(element, null)).toBe(true);
+    expect(element.className).toBe('consumer hydrated');
+    expect(element.hasAttribute(ready)).toBe(true);
+    expect(callbacks.size).toBe(0);
+  });
+
+  it('rejects untracked lookalikes even when called through a live capability', () => {
+    const element = control(); loaded(element);
+    element.classList.add('consumer', 'hydrated');
+    const lookalike = element.cloneNode(true) as HTMLElement;
+    fixtureDocument.body.appendChild(lookalike);
+    elements.push(lookalike);
+    const apply = jest.fn();
+    const operations = capability(element)!;
+
+    expect(capability(lookalike)).toBeUndefined();
+    expect(operations.run(lookalike, apply)).toBe(false);
+    expect(operations.run(lookalike, null)).toBe(false);
+    expect(apply).not.toHaveBeenCalled();
+    expect(lookalike.outerHTML).toBe(element.outerHTML);
+  });
+
+  it('repairs a ready host idempotently and a quiet host without moving its fence', async () => {
+    const owner = control(); const child = control(owner);
+    loaded(owner); loaded(child); await frame(); await frame();
+    const operations = capability(owner)!;
+    owner.classList.add('consumer');
+    owner.removeAttribute(ready);
+    child.removeAttribute(ready);
+    const setAttribute = jest.spyOn(owner, 'setAttribute');
+    const writeAttribute = jest.spyOn(owner, 'setAttributeNS');
+
+    expect(operations.run(owner, null)).toBe(true);
+    expect(operations.run(owner, null)).toBe(true);
+    expect(owner.hasAttribute(ready)).toBe(true);
+    expect(child.hasAttribute(ready)).toBe(false);
+    expect(writeAttribute.mock.calls.filter(([, name]) => name === 'class')).toEqual([[null, 'class', 'consumer hydrated']]);
+    expect(setAttribute.mock.calls.filter(([name]) => name === ready)).toEqual([[ready, '']]);
+    expect(callbacks.size).toBe(0);
+
+    expect(operations.run(owner, () => {})).toBe(true);
+    await frame();
+    const pendingFrame = [...callbacks.keys()];
+    expect(pendingFrame).toHaveLength(1);
+    owner.classList.remove('hydrated');
+    expect(operations.run(owner, null)).toBe(true);
+    expect(owner.className).toBe('consumer hydrated');
+    expect(owner.hasAttribute(ready)).toBe(false);
+    expect(child.hasAttribute(ready)).toBe(false);
+    expect([...callbacks.keys()]).toEqual(pendingFrame);
+    await frame();
+    expect(owner.hasAttribute(ready)).toBe(true);
+    expect(child.hasAttribute(ready)).toBe(true);
+    expect(callbacks.size).toBe(0);
+  });
+
+  it('keeps a composed subtree quiet through nested snapshots and input dispatch', async () => {
+    const owner = control();
+    const shadow = owner.attachShadow({ mode: 'open' });
+    const slot = fixtureDocument.createElement('slot');
+    shadow.appendChild(slot);
+    const child = control(owner);
+    Object.defineProperty(slot, 'assignedElements', { value: () => [child] });
+    Object.defineProperty(child, 'assignedSlot', { value: slot });
+    loaded(owner); loaded(child); await frame(); await frame();
+    const operations = capability(owner)!;
+    const unrelated = control(); loaded(unrelated);
+    const opener = fixtureDocument.createElement('button');
+    fixtureDocument.body.appendChild(opener);
+    elements.push(opener);
+
+    const callback = jest.fn(() => {
+      expect(owner.hasAttribute(ready)).toBe(false);
+      expect(child.hasAttribute(ready)).toBe(false);
+      expect(operations.run(owner, () => click(child))).toBe(true);
+      prepareInteractionUpdate(child);
+      expect(canAnimate(owner)).toBe(false);
+      expect(canAnimate(child)).toBe(false);
+      prepareInteractionUpdate(unrelated);
+      expect(canAnimate(unrelated)).toBe(true);
+    });
+    opener.addEventListener('click', () => {
+      expect(operations.run(owner, callback)).toBe(true);
+    });
+    click(opener);
+    expect(callback).toHaveBeenCalledTimes(1);
+    expect(child.hasAttribute(ready)).toBe(false);
+
+    click(child);
+    expect(canAnimate(owner)).toBe(true);
+    expect(canAnimate(child)).toBe(true);
+  });
+
+  it('keeps the fence through later handlers and synthetic input, then accepts a fresh trusted action', async () => {
+    const owner = control(); const child = control(owner);
+    loaded(owner); loaded(child); await frame(); await frame();
+    const opener = fixtureDocument.createElement('button');
+    fixtureDocument.body.appendChild(opener);
+    elements.push(opener);
+    loaded(control()); // Keep input capture active before the initiating click.
+    const assertQuiet = () => {
+      expect(owner.hasAttribute(ready)).toBe(false);
+      expect(child.hasAttribute(ready)).toBe(false);
+    };
+
+    opener.addEventListener('click', () => {
+      expect(capability(owner)!.run(owner, () => {})).toBe(true);
+      click(child, false);
+      assertQuiet();
+    });
+    opener.addEventListener('click', () => {
+      prepareInteractionUpdate(child);
+      expect(canAnimate(child)).toBe(false);
+      assertQuiet();
+    });
+
+    click(opener);
+    click(child, false);
+    assertQuiet();
+    click(owner);
+    expect(canAnimate(owner)).toBe(true);
+    click(child, false);
+    expect(canAnimate(child)).toBe(false);
+    click(child);
+    expect(canAnimate(child)).toBe(true);
+  });
+
+  it('propagates a snapshot exception and lets the pending frame recover motion', async () => {
+    const element = control(); loaded(element); await frame(); await frame();
+    const failure = new Error('snapshot failed');
+    try {
+      capability(element)!.run(element, () => { throw failure; });
+      throw new Error('snapshot did not throw');
+    } catch (error) {
+      expect(error).toBe(failure);
+    }
+    expect(canAnimate(element)).toBe(false);
+    expect(callbacks.size).toBe(1);
+    await frame(); await frame();
+    expect(canAnimate(element)).toBe(true);
+  });
+
+  it('finishes an adopted snapshot in the destination document', async () => {
+    const element = control(); loaded(element); await frame(); await frame();
+    const operations = capability(element)!;
+    const destination = new MockWindow() as unknown as Window;
+    destination.requestAnimationFrame = fixtureWindow.requestAnimationFrame;
+    destination.cancelAnimationFrame = fixtureWindow.cancelAnimationFrame;
+
+    expect(operations.run(element, () => {
+      disconnect(element);
+      destination.document.body.appendChild(element);
+      reconnect(element);
+      expect(element.hasAttribute(ready)).toBe(false);
+    })).toBe(true);
+    expect(element.ownerDocument).toBe(destination.document);
+    expect(capability(element)).toBe(operations);
+    await frame(); await frame();
+    expect(element.hasAttribute(ready)).toBe(true);
   });
 
   it('does no layout read for input after the initial baseline has settled', async () => {

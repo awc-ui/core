@@ -1,5 +1,5 @@
 import { MockWindow } from '@stencil/core/mock-doc';
-import { OverlayLifecycle } from './overlay-lifecycle';
+import { acquireOverlayScrollLock, OverlayLifecycle } from './overlay-lifecycle';
 
 function fixture() {
   const host = document.createElement('div');
@@ -155,5 +155,24 @@ describe('OverlayLifecycle', () => {
     clock.paint();
     await opening;
     expect(f.open).toBe(true);
+  });
+});
+
+describe('acquireOverlayScrollLock', () => {
+  it('retains the lock until the last release and preserves outside writes', () => {
+    const { document } = paintClock();
+    const { style } = document.body;
+    style.setProperty('overflow-x', 'clip');
+    style.setProperty('overflow-y', 'scroll');
+    const first = acquireOverlayScrollLock(document);
+    const second = acquireOverlayScrollLock(document);
+    first();
+    first();
+    expect(style.getPropertyValue('overflow-x')).toBe('hidden');
+    expect(style.getPropertyValue('overflow-y')).toBe('hidden');
+    style.setProperty('overflow-y', 'auto');
+    second();
+    expect(style.getPropertyValue('overflow-x')).toBe('clip');
+    expect(style.getPropertyValue('overflow-y')).toBe('auto');
   });
 });

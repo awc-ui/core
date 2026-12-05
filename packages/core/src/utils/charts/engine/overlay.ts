@@ -1,3 +1,5 @@
+import { setChartColor } from '../color-value';
+import { chartTextSize } from '../theme';
 /*
  * Chart engine — DOM text overlay
  * ===========================================================
@@ -52,8 +54,8 @@ export function renderEndLabels(layer: HTMLElement, labels: EndLabel[] = [], fon
     el.style.transform = end ? 'translate(-100%,-50%)' : 'translate(0,-50%)';
     el.style.left = `${end ? e.x - 12 : e.x + 12}px`;
     el.style.top = `${e.y}px`;
-    el.style.fontSize = `${e.size}px`;
-    el.style.color = e.color;
+    el.style.fontSize = chartTextSize(e.size, false, 1);
+    setChartColor(el.style, 'color', e.color);
     el.style.fontFamily = fontFamily;
     el.style.opacity = e.visible ? '1' : '0';
   }
@@ -91,8 +93,7 @@ export function renderGlyphs(layer: HTMLElement, glyphs: GlyphMarker[] = [], fon
           `left:${g.x + lbl.dx}px`,
           `top:${g.y + lbl.dy}px`,
           `transform:translate(${lbl.anchorX},${lbl.anchorY})`,
-          `font:${lbl.weight} ${g.size}px ${fontFamily}`,
-          `color:${lbl.color}`,
+          `font:${lbl.weight} ${chartTextSize(g.size)} ${fontFamily}`,
           'line-height:1',
           'white-space:nowrap',
           'pointer-events:none',
@@ -108,6 +109,7 @@ export function renderGlyphs(layer: HTMLElement, glyphs: GlyphMarker[] = [], fon
           'pointer-events:none',
           'user-select:none',
         ].join(';');
+    if (lbl) setChartColor(el.style, 'color', lbl.color);
     layer.appendChild(el);
   }
 }
@@ -186,12 +188,12 @@ export function renderBarLabels(layer: HTMLElement, scene: RenderScene, fontFami
       `left:${x}px`,
       `top:${y}px`,
       `transform:translate(${ALIGN_X[align]},${ALIGN_Y[baseline]})`,
-      `color:${bl.color}`,
-      `font:${bl.fontWeight ?? 400} ${bl.size}px ${fontFamily}`,
+      `font:${bl.fontWeight ?? 400} ${chartTextSize(bl.size)} ${fontFamily}`,
       'white-space:nowrap',
       'pointer-events:none',
       'user-select:none',
     ].join(';');
+    setChartColor(el.style, 'color', bl.color);
     layer.appendChild(el);
   }
 }
@@ -238,25 +240,53 @@ export function syncOverlay(
     if (child !== keptNav) child.remove();
   }
 
-  for (const t of scene.texts) {
+  // Both the static frame and the live overlay keep text in CSS pixels. Thin
+  // vertical ticks when a wrapping legend leaves too little room for their
+  // line boxes; the geometry and all legend controls stay intact.
+  layer.style.setProperty('container-type', 'size');
+  layer.style.setProperty('container-name', 'md-chart-text');
+  const groups = new Map<number, Array<{ index: number; y: number; size: number }>>();
+  scene.texts.forEach((t, index) => {
+    if (!/^(?:yt|y\d+t|vt|ct)-/.test(t.key) || t.baseline !== 'middle') return;
+    const group = groups.get(t.x) ?? [];
+    group.push({ index, y: t.y, size: t.fontSize }); groups.set(t.x, group);
+  });
+  const rules: string[] = [];
+  for (const group of groups.values()) {
+    group.sort((a, b) => a.y - b.y);
+    for (let stride = 1; stride < group.length; stride *= 2) {
+      const kept = group.filter((_, i) => i % stride === 0);
+      if (kept.length < 2) break;
+      const gap = Math.min(...kept.slice(1).map((t, i) => t.y - kept[i].y));
+      if (gap <= 0) continue;
+      const needed = scene.height - scene.plot.height + scene.plot.height / gap * (Math.max(...kept.map(t => t.size)) * 1.25 + 3);
+      const selectors = group.filter((_, i) => i % (stride * 2) !== 0).map(t => `[data-chart-tick="${t.index}"]`);
+      rules.push(`@container md-chart-text (max-height:${needed}px){${selectors.join(',')}{display:none}}`);
+    }
+  }
+
+  for (const [index, t] of scene.texts.entries()) {
     const span = document.createElement('span');
     span.textContent = t.text;
     if (t.key) span.dataset.key = t.key;
+    span.dataset.chartTick = String(index);
     span.style.cssText = [
       'position:absolute',
       `left:${t.x}px`,
       `top:${t.y}px`,
       `transform:translate(${ALIGN_X[t.align]},${ALIGN_Y[t.baseline]})${t.rotate ? ` rotate(${t.rotate}deg)` : ''}`,
-      `color:${t.color}`,
-      `font:${t.fontWeight ?? 400} ${t.fontSize}px ${fontFamily}`,
+      `font:${t.fontWeight ?? 400} ${chartTextSize(t.fontSize, t.key === 'title')} ${fontFamily}`,
       'white-space:nowrap',
       'pointer-events:none',
     ].join(';');
+    setChartColor(span.style, 'color', t.color);
     // The legend now lives in its own layer, so there is nothing to insert
     // before — and passing a node that isn't a child of `layer` would throw.
     // It still paints above the labels, because its layer is stacked after.
     layer.insertBefore(span, keptNav?.parentNode === layer ? keptNav : null);
   }
+
+  const tickStyle = document.createElement('style'); tickStyle.textContent = rules.join(''); layer.appendChild(tickStyle);
 
   // Legend — a wrap-flow row anchored to one corner/edge inside the plot.
   const visibleLegend = scene.legend.filter((l) => scene.legend.length > 1);
@@ -364,7 +394,7 @@ export function syncOverlay(
         isSide ? 'flex:0 1 auto' : 'flex:none',
         'min-width:0',
         'max-width:100%',
-        `font:400 ${scene.texts[0]?.fontSize ?? 11}px ${fontFamily}`,
+        `font:400 ${chartTextSize(scene.texts[0]?.fontSize ?? 11, scene.texts[0]?.key === 'title')} ${fontFamily}`,
         `color:${l.hidden ? 'var(--md-sys-color-outline, #79747E)' : 'var(--md-sys-color-on-surface-variant, #49454F)'}`,
         l.hidden ? 'text-decoration:line-through' : '',
       ].join(';');
@@ -373,7 +403,8 @@ export function syncOverlay(
       // currently shown or hidden. Set every render, since that is what changes.
       chip.setAttribute('aria-pressed', String(!l.hidden));
       const [dot, txt] = Array.from(chip.children) as HTMLElement[];
-      dot.style.cssText = `width:10px;height:10px;border-radius:3px;background:${l.color};opacity:${l.hidden ? 0.4 : 1};flex:none`;
+      dot.style.cssText = `width:10px;height:10px;border-radius:3px;opacity:${l.hidden ? 0.4 : 1};flex:none`;
+      setChartColor(dot.style, 'background-color', l.color);
       txt.style.cssText = 'overflow:hidden;text-overflow:ellipsis;min-width:0';
       if (txt.textContent !== l.label) txt.textContent = l.label;
       // The clipped text is still the full name to a screen reader, but a

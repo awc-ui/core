@@ -1,0 +1,85 @@
+<main class="lab navigation-preview">
+    <h1>@Title</h1>
+    <p data-testid="runtime">@RendererInfo.Name</p>
+
+    @{
+#pragma warning disable AWC1155, AWC1156
+    }
+    <MdBreadcrumbs Label="Workspace" OnItemSelect="RecordSelection">
+        <MdBreadcrumbItem Key="routed" Label="Routed section" Href="md-breadcrumbs-experimental/routed"
+                          OnMdSelect="RecordItemSelection" />
+        <MdBreadcrumbItem Key="native" Label="Native section" Href="md-breadcrumbs-experimental/native"
+                          DisableEnhancedNavigation="true" />
+        <MdBreadcrumbItem Key="tab" Label="New tab" Href="md-breadcrumbs-experimental/tab" Target="_blank" />
+        <MdBreadcrumbItem Key="jump" Label="Jump to summary" Href="md-breadcrumbs-experimental#breadcrumb-summary"
+                          OnMdSelect="RecordItemSelection" />
+        <MdBreadcrumbItem Key="disabled" Label="Unavailable" Href="md-breadcrumbs-experimental/unavailable" Disabled="true" />
+        <MdBreadcrumbItem Key="current" Label="@Title" Href="md-breadcrumbs-experimental" />
+    </MdBreadcrumbs>
+
+    <div style="inline-size: min(100%, 20rem)">
+        <MdBreadcrumbs Label="Project trail" Items="_projects" MaxItems="3"
+                       ItemsBeforeCollapse="_before" ItemsAfterCollapse="2" Separator="@_separator"
+                       ExpandLabel="Reveal project trail" OnMdExpand="RecordExpand" />
+    </div>
+    @{
+#pragma warning restore AWC1155, AWC1156
+    }
+    <div class="toolbar">
+        <button @onclick="AppendProject">Append project</button>
+        <button @onclick="ReorderProjects">Reorder projects</button>
+        <button @onclick="ShowAll">Widen visible window</button>
+        <button @onclick="RemoveProject">Remove review</button>
+        <button @onclick="ChangeSeparator">Change separator</button>
+    </div>
+
+    <h2 id="breadcrumb-summary">Summary</h2>
+    <p data-testid="selection">@_selected</p>
+    <p data-testid="item-selection">@_itemSelected</p>
+    <p data-testid="expansion">@_expansion</p>
+</main>
+
+@code {
+    [Parameter] public string? Destination { get; set; }
+    private string Title => Destination switch
+    {
+        "routed" => "Routed destination",
+        "native" => "Native destination",
+        "tab" => "New tab destination",
+        _ => "Workspace overview",
+    };
+
+    private static MdBreadcrumbItemData Project(string key, string label) =>
+        new(key, label) { Href = "#breadcrumb-summary" };
+
+    private MdBreadcrumbItemData[] _projects =
+    [
+        Project("home", "Projects"),
+        Project("division", "Division"),
+        Project("team", "Team"),
+        Project("library", "Library"),
+        Project("review", "A long current project name with review notes"),
+    ];
+
+    private int _before = 1;
+    private string _separator = "/";
+    private string? _selected;
+    private string? _itemSelected;
+    private string? _expansion;
+
+    private void AppendProject()
+    {
+        if (!_projects.Any(item => item.Key == "draft"))
+        {
+            _projects = [.. _projects, Project("draft", "Draft")];
+        }
+    }
+
+    private void ReorderProjects() => _projects = [.. _projects.Skip(1), _projects[0]];
+    private void RemoveProject() => _projects = [.. _projects.Where(item => item.Key != "review")];
+    private void ShowAll() => _before = 10;
+    private void ChangeSeparator() => _separator = "›";
+    private void RecordSelection(MdBreadcrumbItemSelectEventArgs args) => _selected = $"{args.Key}|{args.Label}|{args.Href}";
+    private void RecordItemSelection(MdBreadcrumbItemSelectEventArgs args) => _itemSelected = args.Key;
+    private void RecordExpand(MdBreadcrumbsExpandEventArgs args) => _expansion = $"{args.Expanded}|{args.ItemCount}";
+}

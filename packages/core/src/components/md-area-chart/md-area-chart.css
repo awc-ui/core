@@ -145,6 +145,13 @@
   border: 0;
 }
 
+/* Keep Chromium's paged-media table-group default out of the screen layout. */
+@media screen {
+  .md-area-chart__a11y-table :is(thead, tfoot) {
+    break-inside: auto;
+  }
+}
+
 @media (forced-colors: active) { :host { forced-color-adjust: auto; } }
 
 .md-area-chart__live {

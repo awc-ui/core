@@ -1,0 +1,162 @@
+@using Awc.Blazor.Components
+@using Microsoft.AspNetCore.Components.Forms
+
+<PageTitle>MdTextField binding lab</PageTitle>
+
+<main id="md-text-field-binding-lab"
+      data-mode="@Mode"
+      data-prerender="@Prerender.ToString().ToLowerInvariant()"
+      data-renderer="@RendererInfo.Name"
+      data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+    <h1>MdTextField binding</h1>
+
+    <div>
+        <label>
+            ValueChanged delay
+            <select data-testid="callback-delay" @bind="_callbackDelay">
+                <option value="0">0 ms</option>
+                <option value="2000">2000 ms</option>
+            </select>
+        </label>
+        <label>
+            Commit timing
+            <select data-testid="update-on" @bind="_updateOn">
+                <option value="Input">Input</option>
+                <option value="Change">Blur or Enter</option>
+            </select>
+        </label>
+        <label>
+            <input type="checkbox" data-testid="empty-commits-null" @bind="_emptyCommitsNull" />
+            Commit empty as null
+        </label>
+        <button type="button" data-testid="app-write" @onclick="WriteFromApp">Set from .NET</button>
+        <button type="button" data-testid="app-null" @onclick="SetNull">Set null</button>
+        <button type="button" data-testid="class-toggle" aria-pressed="@_accent.ToString().ToLowerInvariant()"
+                @onclick="() => _accent = !_accent">Toggle consumer class</button>
+        <button type="button" data-testid="icon-toggle" @onclick="RotateIcon">Update icons</button>
+        <button type="button" data-testid="mount-toggle" @onclick="() => _mounted = !_mounted">
+            @(_mounted ? "Unmount field" : "Mount field")
+        </button>
+    </div>
+
+    <EditForm Model="_model" FormName="md-text-field-binding">
+        @* Browser tests read the live draft from the native input in this region. *@
+        <div data-testid="text-draft">
+            @if (_mounted)
+            {
+                <MdTextField Label="Display name"
+                             @attributes="ConsumerMetadata"
+                             Clearable="MdTextFieldClearable.Internal"
+                             UpdateOn="_updateOn"
+                             EmptyCommitsNull="_emptyCommitsNull"
+                             class="@ConsumerClass"
+                             LeadingIcon="@_leadingIcon"
+                             TrailingIcon="@_trailingIcon"
+                             @bind-Value="_model.Value"
+                             @bind-Value:after="AfterCommitAsync"
+                             OnMdInput="ObserveInput"
+                             OnMdChange="ObserveChange"
+                             OnMdClear="ObserveClear" />
+            }
+        </div>
+    </EditForm>
+
+    <dl>
+        <dt>.NET model</dt>
+        <dd><output data-testid="text-model" data-is-null="@((_model.Value is null).ToString().ToLowerInvariant())">@_model.Value</output></dd>
+        <dt>ValueChanged calls</dt>
+        <dd><output data-testid="commit-count">@_commitCount</output></dd>
+        <dt>Pending ValueChanged calls</dt>
+        <dd><output data-testid="pending-commits">@_pendingCommits</output></dd>
+        <dt>Last OnMdInput event value</dt>
+        <dd><output data-testid="input-event-value">@_inputEventValue</output></dd>
+        <dt>OnMdChange calls</dt>
+        <dd><output data-testid="change-count">@_changeCount</output></dd>
+        <dt>Last OnMdChange event value</dt>
+        <dd><output data-testid="change-event-value">@_changeEventValue</output></dd>
+        <dt>Model at the last OnMdChange</dt>
+        <dd><output data-testid="change-model-value" data-is-null="@((_changeModelValue is null).ToString().ToLowerInvariant())">@_changeModelValue</output></dd>
+        <dt>OnMdClear calls</dt>
+        <dd><output data-testid="clear-count">@_clearCount</output></dd>
+    </dl>
+</main>
+
+@code {
+    [Parameter] public string Mode { get; set; } = "";
+    [Parameter] public bool Prerender { get; set; }
+
+    [SupplyParameterFromQuery] private bool ReviverMetadata { get; set; }
+
+    private static readonly IReadOnlyDictionary<string, object> ReviverAttributes = new Dictionary<string, object>
+    {
+        ["hasOwnProperty"] = "ordinary attribute",
+        ["__jsObjectId"] = "ordinary reference text",
+    };
+    private IReadOnlyDictionary<string, object>? ConsumerMetadata => ReviverMetadata ? ReviverAttributes : null;
+
+    private readonly LabModel _model = new();
+    private int _callbackDelay;
+    private MdTextFieldUpdateOn _updateOn;
+    private bool _emptyCommitsNull;
+    private int _appWriteCount;
+    private int _commitCount;
+    private int _pendingCommits;
+    private int _changeCount;
+    private int _clearCount;
+    private string? _inputEventValue;
+    private string? _leadingIcon;
+    private string? _trailingIcon;
+    private string? _changeEventValue;
+    private string? _changeModelValue;
+    private bool _accent;
+    private bool _mounted = true;
+
+    private string ConsumerClass => _accent ? "lab-control consumer-accent" : "lab-control";
+
+    private async Task AfterCommitAsync()
+    {
+        _commitCount++;
+
+        if (_callbackDelay == 0)
+        {
+            return;
+        }
+
+        _pendingCommits++;
+        try
+        {
+            await Task.Delay(_callbackDelay);
+        }
+        finally
+        {
+            _pendingCommits--;
+        }
+    }
+
+    private void RotateIcon() => (_leadingIcon, _trailingIcon) = _leadingIcon switch
+    {
+        "search" => ("person", "check"),
+        "person" => (null, null),
+        _ => ("search", "info"),
+    };
+
+    private void ObserveInput(MdTextFieldInputEventArgs args) => _inputEventValue = args.Value;
+
+    private void ObserveChange(MdTextFieldChangeEventArgs args)
+    {
+        _changeCount++;
+        _changeEventValue = args.Value;
+        _changeModelValue = _model.Value;
+    }
+
+    private void ObserveClear(MdTextFieldClearEventArgs args) => _clearCount++;
+
+    private void WriteFromApp() => _model.Value = $"Written from .NET {++_appWriteCount}";
+
+    private void SetNull() => _model.Value = null;
+
+    private sealed class LabModel
+    {
+        public string? Value { get; set; } = "Initial display name";
+    }
+}

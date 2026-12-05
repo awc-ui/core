@@ -29,48 +29,30 @@ export const CHEVRON_MAX_TIP = 32;
  * nothing. Shared here rather than duplicated so the two cannot drift.
  */
 export function chevronTipDepth(thickness: number): number {
-  return Math.min(thickness * 0.3, CHEVRON_MAX_TIP);
+  return Math.min(thickness * CHEVRON_METRICS.tipRatio, CHEVRON_MAX_TIP);
 }
 
-function traceChevron(ctx: CanvasRenderingContext2D, b: SceneBar): void {
+/** One outline for Canvas and responsive CSS serialization. Coordinates are
+ * box fractions plus signed multiples of the shared thickness-derived tip. */
+export const CHEVRON_METRICS = { tipRatio: 0.3, gapRatio: 0.03, maxGap: 5, gapLengthRatio: 0.35 };
+export type ChevronVertex = [number, number, number, number];
+export function chevronVertices(b: SceneBar): ChevronVertex[] {
   const along = b.horizontal ?? b.w > b.h;
-  const t = chevronTipDepth(along ? b.h : b.w);
-  const cut = b.notch === false ? 0 : t;
-  if (along) {
-    const my = b.y + b.h / 2;
-    if (b.arrow === 1) {
-      ctx.moveTo(b.x, b.y);
-      ctx.lineTo(b.x + b.w, b.y);
-      ctx.lineTo(b.x + b.w + t, my);
-      ctx.lineTo(b.x + b.w, b.y + b.h);
-      ctx.lineTo(b.x, b.y + b.h);
-      if (cut) ctx.lineTo(b.x + cut, my);
-    } else {
-      ctx.moveTo(b.x + b.w, b.y);
-      ctx.lineTo(b.x, b.y);
-      ctx.lineTo(b.x - t, my);
-      ctx.lineTo(b.x, b.y + b.h);
-      ctx.lineTo(b.x + b.w, b.y + b.h);
-      if (cut) ctx.lineTo(b.x + b.w - cut, my);
-    }
-  } else {
-    const mx = b.x + b.w / 2;
-    if (b.arrow === 1) {
-      ctx.moveTo(b.x, b.y + b.h);
-      ctx.lineTo(b.x, b.y);
-      ctx.lineTo(mx, b.y - t);
-      ctx.lineTo(b.x + b.w, b.y);
-      ctx.lineTo(b.x + b.w, b.y + b.h);
-      if (cut) ctx.lineTo(mx, b.y + b.h - cut);
-    } else {
-      ctx.moveTo(b.x, b.y);
-      ctx.lineTo(b.x, b.y + b.h);
-      ctx.lineTo(mx, b.y + b.h + t);
-      ctx.lineTo(b.x + b.w, b.y + b.h);
-      ctx.lineTo(b.x + b.w, b.y);
-      if (cut) ctx.lineTo(mx, b.y + cut);
-    }
-  }
+  const points: ChevronVertex[] = along
+    ? b.arrow === 1 ? [[0,0,0,0],[1,0,0,0],[1,.5,1,0],[1,1,0,0],[0,1,0,0]] : [[1,0,0,0],[0,0,0,0],[0,.5,-1,0],[0,1,0,0],[1,1,0,0]]
+    : b.arrow === 1 ? [[0,1,0,0],[0,0,0,0],[.5,0,0,-1],[1,0,0,0],[1,1,0,0]] : [[0,0,0,0],[0,1,0,0],[.5,1,0,1],[1,1,0,0],[1,0,0,0]];
+  if (b.notch !== false) points.push(along ? b.arrow === 1 ? [0,.5,1,0] : [1,.5,-1,0] : b.arrow === 1 ? [.5,1,0,-1] : [.5,0,0,1]);
+  return points;
+}
+export function chevronInset(thickness: number, length: number): number {
+  return Math.min(thickness * CHEVRON_METRICS.gapRatio, CHEVRON_METRICS.maxGap, length * CHEVRON_METRICS.gapLengthRatio);
+}
+function traceChevron(ctx: CanvasRenderingContext2D, b: SceneBar): void {
+  const t = chevronTipDepth((b.horizontal ?? b.w > b.h) ? b.h : b.w);
+  chevronVertices(b).forEach(([x,y,tx,ty], i) => {
+    const px = b.x + x * b.w + tx * t, py = b.y + y * b.h + ty * t;
+    if (i === 0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+  });
   ctx.closePath();
 }
 

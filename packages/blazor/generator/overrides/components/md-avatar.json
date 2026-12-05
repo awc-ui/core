@@ -1,0 +1,28 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "hostAttributes": ["role", "aria-label", "aria-hidden"],
+  "hostDeclarations": ["--_avatar-size-from-prop"],
+  "properties": {
+    "alt": { "class": "consumer" },
+    "colorFromName": { "class": "consumer" },
+    "crossorigin": { "class": "consumer" },
+    "density": { "class": "consumer" },
+    "initials": { "class": "consumer" },
+    "label": { "class": "consumer" },
+    "loading": { "class": "consumer" },
+    "name": { "class": "consumer" },
+    "shape": { "class": "consumer" },
+    "size": { "class": "consumer", "type": "string", "reason": "Core accepts preset names and arbitrary CSS lengths." },
+    "src": { "class": "consumer" }
+  },
+  "events": {
+    "mdError": { "class": "notification", "frequency": "every", "cancel": "none" },
+    "mdLoad": { "class": "notification", "frequency": "every", "cancel": "none" }
+  },
+  "slots": {
+    "": { "deferred": "Use Initials or Name for text fallback. Core supplies a person glyph. Arbitrary markup requires a structured slot contract." }
+  },
+  "methods": {}
+}

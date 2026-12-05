@@ -9,6 +9,37 @@ describe('md-slider', () => {
     });
   }
 
+  describe('managed SSR value projection', () => {
+    it.each([
+      [null, 0, 100, 1, 50],
+      [3.7, 0, 100, 1, 4],
+      [200, 0, 100, 1, 100],
+      [-2, 0, 100, 1, 0],
+      [null, 0, 6, 4, 4],
+      [6, 0, 6, 4, 4],
+      [2, 0, 6, 4, 4],
+      [0.3, 0.1, 0.3, 0.1, 0.3],
+      [null, 10, 0, 1, 10],
+      [3.7, 0, 100, 0, 4],
+      [5e-120, 0, 1e-119, 1e-120, 5e-120],
+      [1e15, 0, 2e15, 1, 1e15],
+    ])('sanitizes %s with min=%s max=%s step=%s to %s without a native range API', async (value, min, max, step, expected) => {
+      const page = await create(`<md-slider min="${min}" max="${max}" step="${step}"></md-slider>`);
+      page.root!.awcManagedValue = { value };
+      await page.waitForChanges();
+      expect(page.rootInstance.value).toBe(expected);
+      const input = page.root!.shadowRoot!.querySelector<HTMLInputElement>('input[type="range"]')!;
+      expect(input.getAttribute('aria-valuenow')).toBe(String(expected));
+      expect(input.value).toBe(String(expected));
+    });
+
+    it('retains the native range result when that API is available', async () => {
+      const page = await create('<md-slider></md-slider>');
+      page.rootInstance.managedProjection = { valueAsNumber: 17 };
+      expect(page.rootInstance.projectManagedValue(3.7)).toBe(17);
+    });
+  });
+
   describe('rendering', () => {
     it('renders with defaults', async () => {
       const page = await create('<md-slider></md-slider>');

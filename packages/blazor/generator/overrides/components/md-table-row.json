@@ -1,0 +1,62 @@
+{
+  "$comment": "BMAD 12.1. Interactive Server Shell and direct typed table parts. Core owns the table accessibility tree.",
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "parent": "md-table",
+  "discovery": "direct",
+  "properties": {
+    "clickable": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "disabled": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "expandable": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "expanded": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "highlight": {
+      "class": "consumer"
+    },
+    "rowgroup": {
+      "class": "parent-owned"
+    },
+    "selectable": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "selected": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "value": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    }
+  },
+  "events": {
+    "mdRowClick": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "mdRowExpandedChange": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "mdRowSelectionChange": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    }
+  },
+  "slots": {
+    "": {
+      "deferred": "Use direct typed structural registrations or ordered Data. Arbitrary Razor slots remain deferred after Story 5.5."
+    },
+    "expanded": {
+      "deferred": "Use direct typed structural registrations or ordered Data. Arbitrary Razor slots remain deferred after Story 5.5."
+    }
+  },
+  "methods": {
+    "toggle": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    }
+  }
+}

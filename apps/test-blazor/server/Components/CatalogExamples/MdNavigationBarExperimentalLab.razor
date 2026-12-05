@@ -1,0 +1,63 @@
+@inject NavigationManager Navigation
+
+<PageTitle>Navigation bar preview</PageTitle>
+<main class="lab navigation-preview">
+    <h1>Navigation bar preview</h1>
+    <div data-testid="nav-frame" style="width: 100%; max-width: 720px">
+        @{
+#pragma warning disable AWC1151, AWC1152
+        }
+        <MdNavigationBar aria-label="Preview destinations" LabelBehavior="MdNavigationBarLabelBehavior.Always"
+                         OnMdChange="@(() => _changes++)">
+            @foreach (var item in Destinations)
+            {
+                <MdNavigationTab @key="item.Key" Key="@item.Key" Id="@item.Id" Label="@item.Label" Icon="home"
+                                 Disabled="@item.HardDisabled" SoftDisabled="@item.SoftDisabled"
+                                 Href="@item.Href" Target="@item.Target" DisableEnhancedNavigation="@item.Native"
+                                 OnMdTabClick="@(() => _activations++)" />
+            }
+        </MdNavigationBar>
+        @{
+#pragma warning restore AWC1151, AWC1152
+        }
+    </div>
+    <div class="toolbar">
+        <button type="button" @onclick="Reverse">Reverse destinations</button>
+        <button type="button" @onclick="ToggleOrders">Toggle Orders</button>
+        <button type="button" @onclick="OpenHistory">Open unmatched route</button>
+        <button type="button" @onclick="OpenRecent">Programmatically open recent orders</button>
+    </div>
+    <output data-testid="section">@(Section ?? "Overview")</output>
+    <output data-testid="activations">@_activations</output>
+    <output data-testid="changes">@_changes</output>
+</main>
+
+@code {
+    private const string BaseRoute = "/md-navigation-bar-experimental";
+    private static readonly Destination[] All =
+    [
+        new("overview", "nav-overview", "Overview", BaseRoute),
+        new("orders", "nav-orders", "Orders", BaseRoute + "/orders"),
+        new("disabled", "nav-disabled", "Disabled", BaseRoute + "/disabled", HardDisabled: true),
+        new("soft", "nav-soft", "Coming soon", BaseRoute + "/soon", SoftDisabled: true),
+        new("recent", "nav-recent", "Recent orders", BaseRoute + "/orders?view=recent"),
+        new("profile", "nav-profile", "Native profile", BaseRoute + "/profile", Native: true),
+        new("window", "nav-window", "Open report in a new tab", BaseRoute + "/report", Target: "_blank"),
+    ];
+    private bool _reversed;
+    private bool _orders = true;
+    private int _activations;
+    private int _changes;
+
+    [Parameter] public string? Section { get; set; }
+    private IEnumerable<Destination> Destinations => (_reversed ? All.Reverse() : All)
+        .Where(item => _orders || item.Key != "orders");
+
+    private void Reverse() => _reversed = !_reversed;
+    private void ToggleOrders() => _orders = !_orders;
+    private void OpenHistory() => Navigation.NavigateTo(BaseRoute + "/history");
+    private void OpenRecent() => Navigation.NavigateTo(BaseRoute + "/orders?view=recent");
+
+    private sealed record Destination(string Key, string Id, string Label, string Href,
+        bool HardDisabled = false, bool SoftDisabled = false, bool Native = false, string Target = "");
+}

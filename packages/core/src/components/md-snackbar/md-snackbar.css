@@ -140,6 +140,17 @@
   justify-content: center;
 }
 
+/* Keep the empty live region in the accessibility tree before the first show. */
+.md-snackbar__announcement {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  visibility: visible;
+}
+
 /* ==========================================================
    2. SURFACE — container
    ========================================================== */

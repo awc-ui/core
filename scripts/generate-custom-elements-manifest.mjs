@@ -126,7 +126,7 @@ function declaration(component, description) {
       name: event.name,
       type: { text: `CustomEvent<${event.detail || "unknown"}>` },
     })),
-    slots: component.slots.map((slot) => ({
+    slots: component.slots.filter(slot => slot.name !== "awc-browser-placeholder").map((slot) => ({
       name: slot.name === "(default)" ? "" : slot.name,
       ...(slot.description ? { description: slot.description } : {}),
     })),

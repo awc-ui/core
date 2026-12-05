@@ -1,5 +1,6 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
-import { AttachInternals, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, h } from '@stencil/core';
+import { notifyFormLifecycle } from '../../utils/form-lifecycle';
 import { setFormValue, checkValidityOf, reportValidityOf, getValidityOf, InlineValidationPresenter } from '../../utils/form';
 
 /** What caused a value change / commit — reported as `reason` on every event. */
@@ -7,6 +8,7 @@ export type MdNumberFieldChangeReason =
   | 'input-change'
   | 'input-clear'
   | 'input-blur'
+  | 'form-submit'
   | 'keyboard'
   | 'increment-press'
   | 'decrement-press'
@@ -35,6 +37,8 @@ const BIDI_CONTROL_RE = /[\u061c\u200b\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
 /** Whitespace flavours seen in formatted numbers (NBSP, thin, narrow NBSP…). */
 const SPACE_CHAR_RE = /[\s\u00a0\u2009\u202f]/;
 const SPACE_CHAR_RE_G = /[\s\u00a0\u2009\u202f]/g;
+const INVALID_DRAFT = Symbol('invalid number draft');
+const BAD_INPUT_MESSAGE = 'Please enter a valid number.';
 
 /** Everything the locale/format-aware parser needs, derived once per
  *  locale+options pair from `Intl.NumberFormat.formatToParts`. */
@@ -42,7 +46,7 @@ interface NumberFormatInfo {
   formatter: Intl.NumberFormat;
   /** Grouping separator (may be a NBSP flavour). Empty when the locale has none. */
   group: string;
-  /** Decimal separator — always resolved from the plain locale format, because
+  /** Decimal separator — falls back to the active numbering system, because
    *  the active format may have no fraction digits at all (percent default). */
   decimal: string;
   minus: string;
@@ -74,9 +78,11 @@ function buildFormatInfo(locale: string, options?: Intl.NumberFormatOptions): Nu
   let plus = '+';
   let percent = '';
   let symbolChars = '';
-  // Plain-locale pass FIRST: the active format may have no decimal part at all
+  // Decimal-format pass first: the active format may have no decimal part at all
   // (percent defaults to 0 fraction digits), yet users still paste decimals.
-  const plain = new Intl.NumberFormat(resolvedLocale);
+  const { locale: activeLocale, numberingSystem, style } = formatter.resolvedOptions();
+  const plainOptions = { numberingSystem, useGrouping: true };
+  const plain = new Intl.NumberFormat(activeLocale, plainOptions);
   for (const part of plain.formatToParts(-12345678.9)) {
     if (part.type === 'group') group = part.value;
     else if (part.type === 'decimal') decimal = part.value;
@@ -99,15 +105,13 @@ function buildFormatInfo(locale: string, options?: Intl.NumberFormatOptions): Nu
     }
   }
   const digitMap = new Map<string, string>();
-  const digits = new Intl.NumberFormat(resolvedLocale, { useGrouping: false });
+  const digitOptions = { numberingSystem, useGrouping: false };
+  const digits = new Intl.NumberFormat(activeLocale, digitOptions);
   for (let d = 0; d <= 9; d++) {
     const glyph = digits.format(d);
     if (glyph !== String(d)) digitMap.set(glyph, String(d));
   }
-  let isPercent = false;
-  try {
-    isPercent = formatter.resolvedOptions().style === 'percent';
-  } catch { /* resolvedOptions is universal, but stay defensive */ }
+  const isPercent = style === 'percent';
   const allowed = new Set<string>();
   for (let d = 0; d <= 9; d++) allowed.add(String(d));
   for (const glyph of digitMap.keys()) allowed.add(glyph);
@@ -183,6 +187,7 @@ export class MdNumberField {
    */
   @AttachInternals() internals!: ElementInternals;
   @State() private validationMessage = '';
+  @State() private invalidDraftRevealed = false;
   private validation = new InlineValidationPresenter({
     host: () => this.el,
     validity: () => getValidityOf(this.internals),
@@ -358,6 +363,12 @@ export class MdNumberField {
   private fieldEl?: FieldElement;
 
   private defaultValue: number | null = null;
+  /** undefined means the display is derived from the committed number. */
+  private draft: number | null | typeof INVALID_DRAFT | undefined;
+  private draftFormat?: NumberFormatInfo;
+  private composing = false;
+  private discardComposition = false;
+  private submitForm?: HTMLFormElement;
   /** Last value published through mdChange — blur without change stays silent. */
   private lastCommitted: number | null = null;
   /** True while a this.value mutation originates from user input handlers. */
@@ -480,6 +491,23 @@ export class MdNumberField {
     await this.fieldEl?.select?.();
   }
 
+  /** Commit pending text without moving focus. A clean formatted display is unchanged. */
+  @Method()
+  async commitDraft() {
+    this.commitTyped('form-submit');
+  }
+
+  /** Apply a controlled value. By default, discard pending text even on an equal value. */
+  @Method()
+  async setCommittedValue(value: number | null, preserveDraft = false) {
+    if (preserveDraft && this.draft !== undefined) {
+      this.lastCommitted = Number.isFinite(value) ? value : null;
+      if (this.draft === INVALID_DRAFT) this.syncFormValue();
+      return;
+    }
+    this.applyCommittedValue(value);
+  }
+
   /** Step up by `step` (× `times`), snapping/clamping like an arrow press. */
   @Method()
   async stepUp(times: number = 1) {
@@ -547,22 +575,24 @@ export class MdNumberField {
 
   disconnectedCallback() {
     disconnectInteractionMotion(this);
+    this.formAssociatedCallback(null);
     if (typeof window !== 'undefined') {
       this.el.removeEventListener('wheel', this.handleWheel);
     }
     this.endHold();
   }
 
+  formAssociatedCallback(form: HTMLFormElement | null) {
+    this.submitForm?.removeEventListener('submit', this.handleFormSubmit, true);
+    this.submitForm = form ?? undefined;
+    this.submitForm?.addEventListener('submit', this.handleFormSubmit, true);
+  }
+
   formResetCallback() {
     this.validation.reset();
-    this.internalWrite = false;
     this.customValidityMessage = '';
-    this.value = this.defaultValue;
-    // The watch only fires when the value actually moved — sync explicitly so
-    // display/form/commit baseline reset even when it did not.
-    this.inputValue = this.formatValue(this.value);
-    this.lastCommitted = this.value;
-    this.syncFormValue();
+    this.applyCommittedValue(this.defaultValue);
+    notifyFormLifecycle(this.el, 'formReset', this.value);
   }
 
   formDisabledCallback(disabled: boolean) {
@@ -578,7 +608,8 @@ export class MdNumberField {
     // browser session restore / bfcache — native inputs restore their value
     if (typeof state === 'string') {
       const n = state === '' ? NaN : Number(state);
-      this.value = Number.isFinite(n) ? n : null;
+      this.applyCommittedValue(Number.isFinite(n) ? n : null);
+      notifyFormLifecycle(this.el, 'stateRestore', this.value);
     }
   }
 
@@ -586,21 +617,19 @@ export class MdNumberField {
 
   @Watch('value')
   onValueChange() {
+    if (this.internalWrite) return;
     this.normalizeValueProp();
+    this.showCommittedValue();
     this.syncFormValue();
-    if (!this.internalWrite) {
-      // A programmatic write is a committed fact, not a pending edit.
-      this.lastCommitted = this.value;
-      const formatted = this.formatValue(this.value);
-      if (this.inputValue !== formatted) this.inputValue = formatted;
-    }
   }
 
   @Watch('locale')
   @Watch('formatOptions')
   onFormatChange() {
     this.formatInfoKey = undefined;
-    this.inputValue = this.formatValue(this.value);
+    if (this.draft !== undefined || (this.composing && !this.discardComposition)) return;
+    this.draftFormat = undefined;
+    this.refreshFormattedDisplay();
   }
 
   @Watch('required')
@@ -614,7 +643,13 @@ export class MdNumberField {
         this.customValidityMessage,
         (this.fieldEl as HTMLElement) ?? this.el,
       );
-    } else if (this.required && this.value === null) {
+    } else if (this.draft === INVALID_DRAFT) {
+      this.internals.setValidity(
+        { badInput: true },
+        this.errorText || BAD_INPUT_MESSAGE,
+        (this.fieldEl as HTMLElement) ?? this.el,
+      );
+    } else if (this.required && (this.draft === undefined ? this.value : this.draft) === null) {
       this.internals.setValidity(
         { valueMissing: true },
         this.errorText || this.valueMissingLabel,
@@ -628,6 +663,48 @@ export class MdNumberField {
   }
 
   // ── Value plumbing ───────────────────────────────────────
+
+  private showCommittedValue() {
+    this.draft = undefined;
+    this.draftFormat = undefined;
+    this.invalidDraftRevealed = false;
+    this.el.removeAttribute('data-awc-number-draft');
+    this.lastCommitted = this.value;
+    this.inputValue = this.formatValue(this.value);
+    if (this.composing) this.discardComposition = true;
+    this.revertFieldText();
+    if (this.discardComposition) this.restoreNativeText();
+  }
+
+  private applyCommittedValue(value: number | null) {
+    this.internalWrite = true;
+    this.value = value;
+    this.normalizeValueProp();
+    this.internalWrite = false;
+    this.showCommittedValue();
+    this.syncFormValue();
+  }
+
+  /** Apply a format-only change without turning a focused selection into a caret. */
+  private refreshFormattedDisplay() {
+    this.inputValue = this.formatValue(this.value);
+    const input = this.nativeInput;
+    const previous = input?.value;
+    const focused = input && this.fieldEl?.shadowRoot?.activeElement === input;
+    const start = focused ? input.selectionStart : null;
+    const end = focused ? input.selectionEnd : null;
+    const direction = focused ? input.selectionDirection : null;
+
+    // The nested TextField treats an external value write as a replacement.
+    // Keep the clean display in sync now, then restore the editor's range.
+    this.revertFieldText();
+    this.restoreNativeText();
+    if (input && previous !== undefined && previous !== input.value && start != null && end != null) {
+      const remap = (offset: number) =>
+        offset === previous.length ? input.value.length : Math.min(offset, input.value.length);
+      input.setSelectionRange?.(remap(start), remap(end), direction ?? undefined);
+    }
+  }
 
   /** Framework proxies can write strings/undefined through the number prop. */
   private normalizeValueProp() {
@@ -643,7 +720,8 @@ export class MdNumberField {
 
   private syncFormValue() {
     // null → no FormData entry (md-autocomplete convention), else the RAW value.
-    setFormValue(this.internals, this.value === null ? null : String(this.value));
+    const formValue = this.draft === INVALID_DRAFT ? this.lastCommitted : this.value;
+    setFormValue(this.internals, formValue === null ? null : String(formValue));
     this.updateValidity();
   }
 
@@ -676,7 +754,7 @@ export class MdNumberField {
   /** Locale/format-aware lenient parse. `null` = not a number. */
   private parseNumber(raw: string): number | null {
     if (!raw) return null;
-    const info = this.formatInfo;
+    const info = this.draftFormat ?? this.formatInfo;
     let s = raw.replace(BIDI_CONTROL_RE, '');
     if (info.digitMap.size > 0) {
       let mapped = '';
@@ -704,7 +782,7 @@ export class MdNumberField {
 
   /** Every character is a numeral/separator/sign/symbol of the active format. */
   private hasOnlyAllowedChars(raw: string): boolean {
-    const info = this.formatInfo;
+    const info = this.draftFormat ?? this.formatInfo;
     for (const ch of raw.replace(BIDI_CONTROL_RE, '')) {
       if (info.allowed.has(ch)) continue;
       if (SPACE_CHAR_RE.test(ch)) continue; // any whitespace flavour is tolerated
@@ -752,58 +830,42 @@ export class MdNumberField {
    */
   private doStep(dir: 1 | -1, amount: number, nearestSnap: boolean, reason: MdNumberFieldChangeReason) {
     if (!(Number.isFinite(amount) && amount > 0)) amount = this.stepAmount;
-    const parsed = this.parseNumber(this.inputValue);
-    const base = parsed ?? this.value ?? 0;
+    const base = (this.draft === INVALID_DRAFT ? this.lastCommitted : this.value) ?? 0;
     let next = base + dir * amount;
     if (this.snapOnStep) next = this.snap(next, amount, dir, nearestSnap);
-    next = cleanFloat(this.clamp(next));
-    const prev = this.value;
-    this.internalWrite = true;
-    this.value = next;
-    this.internalWrite = false;
-    this.inputValue = this.formatValue(next);
-    const detail = this.makeDetail(reason);
-    if (next !== prev) this.mdInput.emit(detail);
-    if (next !== this.lastCommitted) {
-      this.lastCommitted = next;
-      this.mdChange.emit(detail);
-    }
+    this.setAndCommit(next, reason);
   }
 
-  /** Non-stepping value set (Home/End): clamps and commits. */
+  /** Non-typed interaction: clamp and clean arithmetic noise before committing. */
   private setAndCommit(n: number, reason: MdNumberFieldChangeReason) {
     const next = cleanFloat(this.clamp(n));
-    const prev = this.value;
-    this.internalWrite = true;
-    this.value = next;
-    this.internalWrite = false;
-    this.inputValue = this.formatValue(next);
-    const detail = this.makeDetail(reason);
-    if (next !== prev) this.mdInput.emit(detail);
-    if (next !== this.lastCommitted) {
-      this.lastCommitted = next;
-      this.mdChange.emit(detail);
-    }
+    if (Number.isFinite(next)) this.publishCommit(next, reason);
   }
 
-  /** Blur/Enter commit: reformat, clamp TYPED text unless allow-out-of-range. */
+  /** Blur, Enter and form submission normalize only an actual edit. */
   private commitTyped(reason: MdNumberFieldChangeReason) {
-    const parsed = this.parseNumber(this.inputValue);
-    let next = parsed;
-    // Typed values stay verbatim (no float cleanup); only the range is enforced.
-    if (next !== null && !this.allowOutOfRange) next = this.clamp(next);
+    if (this.isDisabled || this.draft === undefined) return true;
+    if (this.draft === INVALID_DRAFT) {
+      this.invalidDraftRevealed = true;
+      return false;
+    }
+    const next = this.draft === null || this.allowOutOfRange ? this.draft : this.clamp(this.draft);
+    this.publishCommit(next, reason);
+    return true;
+  }
+
+  private publishCommit(next: number | null, reason: MdNumberFieldChangeReason) {
     const prev = this.value;
-    this.internalWrite = true;
-    this.value = next;
-    this.internalWrite = false;
-    this.inputValue = this.formatValue(next);
+    const changed = next !== this.lastCommitted;
+    this.applyCommittedValue(next);
     const detail = this.makeDetail(reason);
     if (next !== prev) this.mdInput.emit(detail);
-    if (next !== this.lastCommitted) {
-      this.lastCommitted = next;
-      this.mdChange.emit(detail);
-    }
+    if (changed) this.mdChange.emit(detail);
   }
+
+  private handleFormSubmit = (event: Event) => {
+    if (!this.commitTyped('form-submit')) event.preventDefault();
+  };
 
   private focusField() {
     const f = this.fieldEl;
@@ -818,6 +880,15 @@ export class MdNumberField {
     if (field && field.value !== this.inputValue) {
       field.value = this.inputValue;
     }
+  }
+
+  private get nativeInput() {
+    return this.fieldEl?.shadowRoot?.querySelector('input');
+  }
+
+  private restoreNativeText() {
+    const input = this.nativeInput;
+    if (input && input.value !== this.inputValue) input.value = this.inputValue;
   }
 
   private requestSubmit() {
@@ -894,37 +965,68 @@ export class MdNumberField {
 
   // ── Input handlers ───────────────────────────────────────
 
+  @Listen('compositionstart', { capture: true })
+  trackCompositionStart(event: CompositionEvent) {
+    if (event.composedPath()[0] !== this.nativeInput) return;
+    this.composing = true;
+    this.discardComposition = false;
+    this.draftFormat ??= this.formatInfo;
+  }
+
+  @Listen('compositionend', { capture: true })
+  trackCompositionEnd(event: CompositionEvent) {
+    if (event.composedPath()[0] !== this.nativeInput) return;
+    this.composing = false;
+    if (this.discardComposition) this.restoreNativeText();
+  }
+
+  @Listen('input', { capture: true })
+  trackNativeInput(event: InputEvent) {
+    if (!this.discardComposition || event.composedPath()[0] !== this.nativeInput) return;
+    if (event.isComposing || event.inputType === 'insertCompositionText' || event.inputType === 'insertFromComposition') {
+      this.restoreNativeText();
+      event.stopPropagation();
+    } else {
+      // Some engines end a programmatically replaced composition without compositionend.
+      this.composing = false;
+      this.discardComposition = false;
+    }
+  }
+
   private handleFieldInput = (e: CustomEvent<string>) => {
     // The inner field's mdInput (string detail) must not leak past the host —
     // this component re-emits its own typed detail.
     e.stopPropagation();
-    const raw = e.detail ?? '';
-    if (raw.trim() === '') {
-      this.inputValue = raw;
-      if (this.value !== null) {
-        this.internalWrite = true;
-        this.value = null;
-        this.internalWrite = false;
-        this.mdInput.emit({ value: null, formattedValue: raw, reason: 'input-clear' });
-      }
+    if (this.isDisabled || this.readOnly) return;
+    if (this.discardComposition) {
+      this.restoreNativeText();
       return;
     }
-    if (!this.hasOnlyAllowedChars(raw)) {
-      // Unparseable candidate (garbage paste): silently revert to the last
-      // accepted text and emit nothing — a rejected edit is not a value change.
+    const raw = e.detail ?? '';
+    if (raw.trim() !== '' && !this.hasOnlyAllowedChars(raw)) {
       this.revertFieldText();
       return;
     }
-    // Typed text is kept VERBATIM (no live reformatting); the value updates
-    // only when the text parses. Partial states ("-", "1,") just wait.
+    // Keep both the literal text and the parsing rules for this edit.
+    this.draftFormat ??= this.formatInfo;
+    const cleared = raw.trim() === '';
+    const parsed = cleared ? null : this.parseNumber(raw);
     this.inputValue = raw;
-    const parsed = this.parseNumber(raw);
-    if (parsed !== null && parsed !== this.value) {
-      this.internalWrite = true;
-      this.value = parsed;
-      this.internalWrite = false;
-      this.mdInput.emit({ value: parsed, formattedValue: raw, reason: 'input-change' });
+    if (!cleared && parsed === null) {
+      this.draft = INVALID_DRAFT;
+      this.el.setAttribute('data-awc-number-draft', 'invalid');
+      this.syncFormValue();
+      return;
     }
+    this.draft = parsed;
+    this.invalidDraftRevealed = false;
+    this.el.setAttribute('data-awc-number-draft', '');
+    const changed = parsed !== this.value;
+    this.internalWrite = true;
+    this.value = parsed;
+    this.internalWrite = false;
+    this.syncFormValue();
+    if (changed) this.mdInput.emit(this.makeDetail(cleared ? 'input-clear' : 'input-change'));
   };
 
   private handleFieldChange = (e: CustomEvent<string>) => {
@@ -936,7 +1038,7 @@ export class MdNumberField {
   private handleFieldKeyDown = (e: KeyboardEvent) => {
     if (this.isDisabled) return;
     // IME composition passes through untouched.
-    if (e.isComposing || e.keyCode === 229) return;
+    if (e.isComposing || e.keyCode === 229 || (this.composing && !this.discardComposition)) return;
     switch (e.key) {
       case 'ArrowUp':
       case 'ArrowDown': {
@@ -963,8 +1065,8 @@ export class MdNumberField {
       case 'Enter':
         // Enter commits like blur, then native implicit-submission parity
         // (the inner field's own Enter handler has no form in this shadow root).
-        this.commitTyped('input-blur');
-        this.requestSubmit();
+        if (this.commitTyped('input-blur')) this.requestSubmit();
+        else e.preventDefault();
         return;
       default:
         break;
@@ -974,7 +1076,7 @@ export class MdNumberField {
     if (e.key.length !== 1) return;
     if (this.readOnly) return; // the native readonly input blocks typing anyway
     // Character filter: only numerals/separators/signs/symbols of the format.
-    if (!this.formatInfo.allowed.has(e.key)) e.preventDefault();
+    if (!(this.draftFormat ?? this.formatInfo).allowed.has(e.key)) e.preventDefault();
   };
 
   private handleFieldFocus = () => {
@@ -983,6 +1085,11 @@ export class MdNumberField {
 
   private handleFieldBlur = () => {
     this.focused = false;
+    this.composing = false;
+    if (this.draft === undefined && this.draftFormat) {
+      this.draftFormat = undefined;
+      this.refreshFormattedDisplay();
+    }
     this.commitTyped('input-blur');
   };
 
@@ -1017,13 +1124,18 @@ export class MdNumberField {
         icon={kind === 'increment' ? 'add' : 'remove'}
         aria-label={kind === 'increment' ? this.incrementLabel : this.decrementLabel}
         disabled={disabled}
-        // The input is the keyboard surface — steppers are pointer-only
-        // (tabIndex=-1), so Tab never stops on buttons that only duplicate ↑/↓.
+        // The editor provides the tab stop and the arrow-key shortcuts.
         groupTabindex={-1}
         onMouseDown={(e: MouseEvent) => e.preventDefault()} // keep focus in the input
         onPointerDown={(e: PointerEvent) => this.beginHold(dir, e)}
         onPointerLeave={this.endHold}
-        onClick={(e: MouseEvent) => e.stopPropagation()}
+        onClick={(e: MouseEvent) => {
+          e.stopPropagation();
+          // Pointer clicks have already stepped on pointerdown.
+          if (e.detail !== 0 || e.defaultPrevented || this.isDisabled || this.readOnly || this.atBound(dir)) return;
+          const amount = e.shiftKey ? this.largeStep : e.altKey ? this.smallStep : this.stepAmount;
+          this.doStep(dir, amount, e.altKey, kind === 'increment' ? 'increment-press' : 'decrement-press');
+        }}
         onMdClick={(e: CustomEvent) => e.stopPropagation()}
       ></md-icon-button>
     );
@@ -1031,6 +1143,7 @@ export class MdNumberField {
 
   render() {
     const split = this.steppers === 'split';
+    const validationMessage = this.validationMessage || (this.invalidDraftRevealed ? BAD_INPUT_MESSAGE : '');
     return (
       <Host
         class={{
@@ -1043,7 +1156,23 @@ export class MdNumberField {
       >
         {split && this.renderStepper('decrement')}
         <md-text-field
-          ref={(el) => (this.fieldEl = el as unknown as FieldElement)}
+          ref={(el) => {
+            this.fieldEl = el as unknown as FieldElement;
+            if (Build.isServer && el) {
+              el.setAttribute('value', this.inputValue);
+              el.setAttribute('label', this.label);
+              el.setAttribute('variant', this.variant);
+              if (this.readOnly) el.setAttribute('readonly', '');
+              if (this.error || validationMessage) el.setAttribute('error', '');
+              else el.removeAttribute('error');
+              el.setAttribute('error-text', this.errorText || validationMessage);
+              el.setAttribute('supporting-text', this.supportingText);
+              if (this.reserveSupportingSpace) el.setAttribute('reserve-supporting-space', '');
+              else el.removeAttribute('reserve-supporting-space');
+              el.setAttribute('placeholder', this.placeholder);
+              if (this.required) el.setAttribute('required', '');
+            }
+          }}
           class="md-number-field__field"
           part="field"
           variant={this.variant}
@@ -1053,8 +1182,8 @@ export class MdNumberField {
           disabled={this.isDisabled}
           readOnly={this.readOnly}
           required={this.required}
-          error={this.error || !!this.validationMessage}
-          errorText={this.errorText || this.validationMessage}
+          error={this.error || !!validationMessage}
+          errorText={this.errorText || validationMessage}
           supportingText={this.supportingText}
           reserveSupportingSpace={this.reserveSupportingSpace}
           density={this.density}
@@ -1087,6 +1216,7 @@ export class MdNumberField {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    this.formAssociatedCallback(this.internals?.form ?? null);
   }
 
   componentShouldUpdate() {

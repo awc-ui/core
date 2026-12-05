@@ -1,0 +1,154 @@
+name: Publish official Blazor NuGet packages
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate_run_id:
+        description: Successful main run of Build Blazor NuGet candidate
+        type: string
+        required: true
+      version:
+        description: Exact qualified version, for example 1.3.2 or 1.3.2-rc.1
+        type: string
+        required: true
+      candidate_sha:
+        description: Full 40-character main commit SHA of that candidate run
+        type: string
+        required: true
+      publish:
+        description: Publish to nuget.org (false validates only, with no OIDC login)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blazor-nuget-official-promotion
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: nuget
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    defaults:
+      run:
+        shell: bash
+    env:
+      CANDIDATE_RUN_ID: ${{ inputs.candidate_run_id }}
+      RELEASE_VERSION: ${{ inputs.version }}
+      EXPECTED_SHA: ${{ inputs.candidate_sha }}
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+    steps:
+      - name: Require promotion workflow from main
+        run: test "$GITHUB_REF" = refs/heads/main
+
+      # Use the trusted dispatch commit, never execute code from the candidate artifact.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Set promotion workspace paths
+        run: |
+          printf '%s\n' \
+            "BUNDLE=$RUNNER_TEMP/blazor-official-bundle" \
+            "ARTIFACT_ZIP=$RUNNER_TEMP/blazor-official-artifact.zip" \
+            "PROVENANCE=$RUNNER_TEMP/blazor-official-provenance" >> "$GITHUB_ENV"
+
+      - name: Validate inputs and fetch candidate provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$CANDIDATE_RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          python3 packages/blazor/scripts/official-release.py version "$RELEASE_VERSION"
+          mkdir "$PROVENANCE"
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/blazor-package-candidate.yml" > "$PROVENANCE/workflow.json"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN_ID" > "$PROVENANCE/run.json"
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$CANDIDATE_RUN_ID/artifacts?per_page=100" > "$PROVENANCE/artifacts.json"
+
+      - name: Require successful same-repository main candidate
+        id: candidate
+        run: |
+          python3 packages/blazor/scripts/official-release.py check-run \
+            --repository "$GITHUB_REPOSITORY" --repository-id "$GITHUB_REPOSITORY_ID" \
+            --run-id "$CANDIDATE_RUN_ID" --sha "$EXPECTED_SHA" \
+            --run-json "$PROVENANCE/run.json" --workflow-json "$PROVENANCE/workflow.json" \
+            --artifacts-json "$PROVENANCE/artifacts.json" > "$PROVENANCE/selected.json"
+          echo "artifact_id=$(jq -r .artifact_id "$PROVENANCE/selected.json")" >> "$GITHUB_OUTPUT"
+
+      - name: Download selected ZIP and verify GitHub SHA256 before extraction
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ steps.candidate.outputs.artifact_id }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$ARTIFACT_ZIP"
+          python3 packages/blazor/scripts/official-release.py unpack \
+            --artifact-zip "$ARTIFACT_ZIP" --bundle "$BUNDLE" --version "$RELEASE_VERSION" \
+            --repository "$GITHUB_REPOSITORY" --repository-id "$GITHUB_REPOSITORY_ID" \
+            --run-id "$CANDIDATE_RUN_ID" --sha "$EXPECTED_SHA" \
+            --run-json "$PROVENANCE/run.json" --workflow-json "$PROVENANCE/workflow.json" \
+            --artifacts-json "$PROVENANCE/artifacts.json" > "$PROVENANCE/unpacked.json"
+
+      - name: Verify exact archives, symbols, metadata and run manifest
+        run: |
+          python3 packages/blazor/scripts/official-release.py validate \
+            --artifact-zip "$ARTIFACT_ZIP" --bundle "$BUNDLE" --version "$RELEASE_VERSION" \
+            --repository "$GITHUB_REPOSITORY" --repository-id "$GITHUB_REPOSITORY_ID" \
+            --run-id "$CANDIDATE_RUN_ID" --sha "$EXPECTED_SHA" \
+            --run-json "$PROVENANCE/run.json" --workflow-json "$PROVENANCE/workflow.json" \
+            --artifacts-json "$PROVENANCE/artifacts.json" | tee "$PROVENANCE/validated.json"
+          echo '### Verified exact Blazor candidate (no rebuild)' >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat "$PROVENANCE/validated.json" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Preserve non-secret promotion evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: blazor-promotion-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ env.PROVENANCE }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Set up push client (no build or restore)
+        if: inputs.publish
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: packages/blazor/global.json
+
+      - name: Require configured NuGet account
+        if: inputs.publish
+        env:
+          NUGET_USER: ${{ secrets.NUGET_USER || vars.NUGET_USER }}
+        run: test -n "$NUGET_USER"
+
+      - name: NuGet trusted publishing login
+        if: inputs.publish
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER || vars.NUGET_USER }}
+
+      - name: Push only the validated package and symbol pair
+        if: inputs.publish
+        env:
+          NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
+        run: |
+          # No tracing, key persistence, wildcards, skip-duplicate or rebuilding.
+          for id in Awc.Blazor Awc.Blazor.Ssr; do
+            dotnet nuget push "$BUNDLE/$id.$RELEASE_VERSION.nupkg" \
+              --no-symbols --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
+          done
+          for id in Awc.Blazor Awc.Blazor.Ssr; do
+            dotnet nuget push "$BUNDLE/$id.$RELEASE_VERSION.snupkg" \
+              --api-key "$NUGET_API_KEY" --symbol-api-key "$NUGET_API_KEY" \
+              --source https://api.nuget.org/v3/index.json
+          done

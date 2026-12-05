@@ -90,6 +90,28 @@ describe('md-radio — group', () => {
       expect(inst.managedTabIndex).toBe('0');
     });
 
+    it('restores the first tab stop when the last selection is cleared', async () => {
+      const page = await create(GROUP);
+      const [a, b, c] = radios(page);
+      c.checked = true;
+      await page.waitForChanges();
+      expect([a.tabIndex, b.tabIndex, c.tabIndex]).toEqual([-1, -1, 0]);
+
+      c.checked = false;
+      await page.waitForChanges();
+      expect([a.tabIndex, b.tabIndex, c.tabIndex]).toEqual([0, -1, -1]);
+    });
+
+    it('uses the literal group name during exclusive selection', async () => {
+      const page = await create('<md-radio name="choice[&quot;]"></md-radio><md-radio name="choice[&quot;]"></md-radio>');
+      const [first, second] = radios(page);
+      first.checked = true;
+      second.checked = true;
+      await page.waitForChanges();
+      expect(first.checked).toBe(false);
+      expect(second.checked).toBe(true);
+    });
+
     it('passes it on when the first member is disabled', async () => {
       const page = await create(`
         <md-radio id="a" name="pick" disabled></md-radio>

@@ -1,3 +1,4 @@
+import { Build } from '@stencil/core';
 import {
   renderBarLabels,
   renderEndLabels,
@@ -14,6 +15,11 @@ import type {
   SceneBar,
   TextItem,
 } from './scene';
+
+// These existing numeric style assertions describe the live browser overlay.
+let flags: { isServer: boolean; isBrowser: boolean };
+beforeEach(() => { flags = { isServer: Build.isServer, isBrowser: Build.isBrowser }; Build.isServer = false; Build.isBrowser = true; });
+afterEach(() => { Object.assign(Build, flags); });
 
 const layer = () => document.createElement('div');
 const kids = (el: HTMLElement) => Array.from(el.children) as HTMLElement[];
@@ -585,5 +591,18 @@ describe('chart overlay', () => {
         expect(css(kids(navFor('top'))[0])).toContain('flex:none');
       });
     });
+  });
+});
+
+
+describe('server overlay typography', () => {
+  it('keeps bar numbers and the line-end +1px offset symbolic', () => {
+    Build.isServer = true;
+    const bars = layer(), ends = layer();
+    renderBarLabels(bars, scene({ bars: [bar()], barLabels: [barLabel()] }));
+    renderEndLabels(ends, [endLabel()]);
+    expect(bars.innerHTML).toContain('var(--md-sys-typescale-label-small-size, 11px)');
+    expect(bars.innerHTML).toContain('var(--md-sys-density-scale, 0) * 0.5px');
+    expect(kids(ends)[0].style.fontSize).toBe('calc(max(9px, calc(var(--md-sys-typescale-label-small-size, 11px) + var(--md-sys-density-scale, 0) * 0.5px)) + 1px)');
   });
 });

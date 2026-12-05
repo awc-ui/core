@@ -40,6 +40,20 @@ describe('md-fab-menu', () => {
 
   /* ── Rendering ── */
 
+  it('wires a managed anchor without requiring MutationObserver on the server', async () => {
+    const page = await createMenu('<md-fab-menu data-awc-fab-menu-managed></md-fab-menu>');
+    const observer = Object.getOwnPropertyDescriptor(globalThis, 'MutationObserver');
+    try {
+      Object.defineProperty(globalThis, 'MutationObserver', { configurable: true, value: undefined });
+      page.root!.anchor = 'server-anchor';
+      expect(() => page.rootInstance.wireAnchor()).not.toThrow();
+      expect(page.rootInstance.anchorObserver).toBeUndefined();
+    } finally {
+      if (observer) Object.defineProperty(globalThis, 'MutationObserver', observer);
+      else delete (globalThis as any).MutationObserver;
+    }
+  });
+
   describe('rendering', () => {
     it('renders with defaults', async () => {
       const page = await createMenu(`

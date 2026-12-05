@@ -1,0 +1,40 @@
+{
+  "$comment": "BMAD 9.1c. Product Shell fallback after Story 5.5. Interactive Server with prerendering disabled.",
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostAttributes": ["role"],
+  "properties": {
+    "variant": {
+      "class": "consumer",
+      "docs": "The small, medium, or large Core app bar.",
+      "deferredLiterals": {
+        "search": "The search variant requires a separate binding, focus, and overlay qualification."
+      }
+    },
+    "searchAriaLabel": { "deferred": "Requires the search variant." },
+    "searchDisabled": { "deferred": "Requires the search variant." },
+    "searchPlaceholder": { "deferred": "Requires the search variant." },
+    "searchValue": { "deferred": "Requires a separately qualified search binding." }
+  },
+  "events": {
+    "mdLeadingClick": {
+      "class": "command",
+      "cancel": "none",
+      "detail": "{}",
+      "reason": "The command reports activation regardless of input modality. The DOM MouseEvent stays in Core."
+    },
+    "mdSearchActivate": { "deferred": "Requires the search variant." },
+    "mdSearchInput": { "deferred": "Requires the search variant." }
+  },
+  "slots": {
+    "headline": { "deferred": "Use the typed Headline text parameter. Arbitrary slot content requires a separately qualified contract." },
+    "subtitle": { "deferred": "Use the typed Subtitle text parameter. Arbitrary slot content requires a separately qualified contract." },
+    "leading": { "deferred": "Use LeadingIcon, LeadingIconLabel, and OnMdLeadingClick. Arbitrary actions require separately qualified ownership." },
+    "trailing": { "deferred": "Trailing action content requires separately qualified ownership." },
+    "search": { "deferred": "Requires the search variant and a separately qualified slot contract." },
+    "search-trailing": { "deferred": "Requires the search variant and a separately qualified slot contract." }
+  },
+  "methods": {}
+}

@@ -1,5 +1,6 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
 import { createId } from '../../utils/id';
+import { notifyFormLifecycle } from '../../utils/form-lifecycle';
 import { AttachInternals, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, VNode, Watch, h } from '@stencil/core';
 import {
   setFormValue,
@@ -197,6 +198,7 @@ export class MdOtpField {
   private customValidityMessage = '';
   /** Last committed value — mdChange only fires when the value moved past this. */
   private lastCommitted = '';
+  private userWrite = false;
   /** Last emitted validity, so a re-publish that changes nothing stays silent. */
   private lastValidityKey: string | null = null;
 
@@ -252,6 +254,7 @@ export class MdOtpField {
       this.value = clean;
       return;
     }
+    if (!this.userWrite) this.lastCommitted = this.value;
     this.syncFormState();
   }
 
@@ -279,6 +282,7 @@ export class MdOtpField {
     this.inlineValidation.reset();
     this.value = '';
     this.lastCommitted = '';
+    notifyFormLifecycle(this.el, 'formReset', '');
   }
 
   /** Ancestor form/fieldset disabling. State write deferred — Stencil forbids sync writes here. */
@@ -289,11 +293,9 @@ export class MdOtpField {
     });
   }
 
-  /** Browser session restore. */
-  formStateRestoreCallback(state: unknown) {
-    if (typeof state === 'string') {
-      this.value = this.sanitize(state).clean;
-    }
+  /** Keep restored history values out of the editor and edit events. */
+  formStateRestoreCallback(_state?: unknown) {
+    notifyFormLifecycle(this.el, 'stateRestore', '');
   }
 
   /** Focus the first empty cell (or the last cell when the code is complete). */
@@ -348,13 +350,17 @@ export class MdOtpField {
     if (this.validationType === 'numeric') kept = transformed.replace(/[^0-9]/g, '');
     else if (this.validationType === 'alpha') kept = transformed.replace(/[^a-zA-Z]/g, '');
     else if (this.validationType === 'alphanumeric') kept = transformed.replace(/[^0-9a-zA-Z]/g, '');
+    // Each cell holds one UTF-16 unit. Exclude both halves of a supplementary
+    // character so clamping cannot create a lone surrogate.
+    else kept = transformed.replace(/[\uD800-\uDFFF]/g, '');
     return { clean: kept.slice(0, this.cellCount), rejected: kept.length !== transformed.length };
   }
 
   private syncFormState() {
     // Empty submits NO entry (null) — an absent code should be absent from
     // FormData, unlike text fields where `x=` matches the native input.
-    setFormValue(this.internals, this.value || null);
+    // Submit the code while keeping the browser's restoration state empty.
+    setFormValue(this.internals, this.value || null, '');
     this.syncValidity();
   }
 
@@ -387,7 +393,12 @@ export class MdOtpField {
 
   private updateValue(next: string): boolean {
     if (next === this.value) return false;
-    this.value = next; // @Watch sanitizes (idempotent no-op here) + syncs the form
+    this.userWrite = true;
+    try {
+      this.value = next;
+    } finally {
+      this.userWrite = false;
+    }
     return true;
   }
 

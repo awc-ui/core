@@ -620,3 +620,55 @@ describe('md-fab', () => {
     expect(page.root?.getAttribute('tabindex')).toBe('0');
   });
 });
+
+
+describe('md-fab SSR accessible-name ownership', () => {
+  let server: boolean;
+  let warn: jest.SpyInstance;
+  beforeEach(() => { server = Build.isServer; warn = jest.spyOn(console, 'warn').mockImplementation(() => {}); });
+  afterEach(() => { Build.isServer = server; warn.mockRestore(); });
+
+  async function adopt(attributes: string) {
+    Build.isServer = true;
+    const ssr = await newSpecPage({ components: [MdFab], hydrateServerSide: true,
+      html: `<md-fab icon="add" label="Quick actions" extended="false" ${attributes}></md-fab>` });
+    const html = ssr.body.innerHTML;
+    expect(ssr.root!.getAttribute('role')).toBe('button');
+    Build.isServer = false;
+    const client = await newSpecPage({ components: [MdFab], hydrateClientSide: true, html });
+    return { html, client };
+  }
+
+  it('adopts the SSR-derived name and follows label changes, including empty reset', async () => {
+    const { html, client } = await adopt('');
+    expect(html).toContain('aria-label="Quick actions"');
+    expect(client.root!.getAttribute('aria-label')).toBe('Quick actions');
+    expect(client.root!.hasAttribute('data-md-fab-label')).toBe(false);
+    client.root!.label = 'More actions';
+    client.root!.lowered = true;
+    await client.waitForChanges();
+    expect(client.root!.getAttribute('aria-label')).toBe('More actions');
+    client.root!.label = '';
+    await client.waitForChanges();
+    expect(client.root!.hasAttribute('aria-label')).toBe(false);
+  });
+
+  it.each(['Quick actions', 'Author name'])('preserves authored aria-label %s across adoption and label changes', async name => {
+    const { html, client } = await adopt(`aria-label="${name}"`);
+    expect(html).not.toContain('data-md-fab-label=');
+    expect(client.root!.getAttribute('aria-label')).toBe(name);
+    client.root!.label = 'More actions';
+    await client.waitForChanges();
+    expect(client.root!.getAttribute('aria-label')).toBe(name);
+  });
+
+  it('preserves authored aria-labelledby without creating a competing derived name', async () => {
+    const { html, client } = await adopt('aria-labelledby="external-name"');
+    expect(html).not.toContain('data-md-fab-label=');
+    expect(client.root!.getAttribute('aria-labelledby')).toBe('external-name');
+    expect(client.root!.hasAttribute('aria-label')).toBe(false);
+    client.root!.label = 'More actions';
+    await client.waitForChanges();
+    expect(client.root!.hasAttribute('aria-label')).toBe(false);
+  });
+});

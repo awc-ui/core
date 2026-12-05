@@ -369,7 +369,8 @@ export class MdChip {
             type="button"
             tabindex={this.disabled ? '-1' : '0'}
             aria-label={chipLabel ? `Remove ${chipLabel}` : 'Remove'}
-            disabled={isEffectivelyDisabled}
+            aria-disabled={this.softDisabled && !this.disabled ? 'true' : undefined}
+            disabled={this.disabled}
             onClick={this.handleRemoveClick}
             onKeyDown={this.handleRemoveKeyDown}
           >

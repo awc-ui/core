@@ -1,0 +1,38 @@
+{
+  "$comment": "Golden fixtures for `diagnostic`. Each valid message parses and re-serializes to JSON structurally equal to `canonical` when present, else to itself. Each invalid text is rejected by both suites, which both report `member` as where it failed; a `dotnetOnly` entry (a duplicate member name, which JSON.parse cannot see) is checked by the .NET suite only.",
+  "type": "diagnostic",
+  "direction": "toDotNet",
+  "valid": [
+    {"name":"with arguments","message":{"type":"diagnostic","id":"AWC2001","args":["1.0.0","1.1.0"]}},
+    {"name":"without arguments","message":{"type":"diagnostic","id":"AWC2999","args":[]}},
+    {"name":"the first script id","message":{"type":"diagnostic","id":"AWC2000","args":["3"]}},
+    {"name":"page scope","message":{"type":"diagnostic","id":"AWC2001","args":["1.0.0","1.1.0"],"scope":"page"}},
+    {"name":"null scope reads as absent","message":{"type":"diagnostic","id":"AWC2001","args":["1.0.0","1.1.0"],"scope":null},"canonical":{"type":"diagnostic","id":"AWC2001","args":["1.0.0","1.1.0"]}}
+  ],
+  "invalid": [
+    {"name":"missing id","direction":"toDotNet","member":"diagnostic.id","json":"{\"type\":\"diagnostic\",\"args\":[\"1.0.0\",\"1.1.0\"]}"},
+    {"name":"id null","direction":"toDotNet","member":"diagnostic.id","json":"{\"type\":\"diagnostic\",\"id\":null,\"args\":[\"1.0.0\",\"1.1.0\"]}"},
+    {"name":"id empty","direction":"toDotNet","member":"diagnostic.id","json":"{\"type\":\"diagnostic\",\"id\":\"\",\"args\":[\"1.0.0\",\"1.1.0\"]}"},
+    {"name":"id as a number","direction":"toDotNet","member":"diagnostic.id","json":"{\"type\":\"diagnostic\",\"id\":1,\"args\":[\"1.0.0\",\"1.1.0\"]}"},
+    {"name":"id as an array","direction":"toDotNet","member":"diagnostic.id","json":"{\"type\":\"diagnostic\",\"id\":[\"a\"],\"args\":[\"1.0.0\",\"1.1.0\"]}"},
+    {"name":"id with a lone surrogate","direction":"toDotNet","member":"diagnostic.id","json":"{\"type\":\"diagnostic\",\"id\":\"a\\ud800\",\"args\":[\"1.0.0\",\"1.1.0\"]}"},
+    {"name":"id of a library diagnostic","direction":"toDotNet","member":"diagnostic.id","json":"{\"type\":\"diagnostic\",\"id\":\"AWC1001\",\"args\":[\"1.0.0\",\"1.1.0\"]}"},
+    {"name":"id of an ssr diagnostic","direction":"toDotNet","member":"diagnostic.id","json":"{\"type\":\"diagnostic\",\"id\":\"AWC3001\",\"args\":[\"1.0.0\",\"1.1.0\"]}"},
+    {"name":"id with five digits","direction":"toDotNet","member":"diagnostic.id","json":"{\"type\":\"diagnostic\",\"id\":\"AWC20001\",\"args\":[\"1.0.0\",\"1.1.0\"]}"},
+    {"name":"id with three digits","direction":"toDotNet","member":"diagnostic.id","json":"{\"type\":\"diagnostic\",\"id\":\"AWC201\",\"args\":[\"1.0.0\",\"1.1.0\"]}"},
+    {"name":"id in lowercase","direction":"toDotNet","member":"diagnostic.id","json":"{\"type\":\"diagnostic\",\"id\":\"awc2001\",\"args\":[\"1.0.0\",\"1.1.0\"]}"},
+    {"name":"id with a trailing newline","direction":"toDotNet","member":"diagnostic.id","json":"{\"type\":\"diagnostic\",\"id\":\"AWC2001\\n\",\"args\":[\"1.0.0\",\"1.1.0\"]}"},
+    {"name":"missing args","direction":"toDotNet","member":"diagnostic.args","json":"{\"type\":\"diagnostic\",\"id\":\"AWC2001\"}"},
+    {"name":"args null","direction":"toDotNet","member":"diagnostic.args","json":"{\"type\":\"diagnostic\",\"id\":\"AWC2001\",\"args\":null}"},
+    {"name":"args a string","direction":"toDotNet","member":"diagnostic.args","json":"{\"type\":\"diagnostic\",\"id\":\"AWC2001\",\"args\":\"1.0.0\"}"},
+    {"name":"args with a number","direction":"toDotNet","member":"diagnostic.args","json":"{\"type\":\"diagnostic\",\"id\":\"AWC2001\",\"args\":[1]}"},
+    {"name":"args with null","direction":"toDotNet","member":"diagnostic.args","json":"{\"type\":\"diagnostic\",\"id\":\"AWC2001\",\"args\":[null]}"},
+    {"name":"args with an empty string","direction":"toDotNet","member":"diagnostic.args","json":"{\"type\":\"diagnostic\",\"id\":\"AWC2001\",\"args\":[\"\"]}"},
+    {"name":"args with a lone surrogate","direction":"toDotNet","member":"diagnostic.args","json":"{\"type\":\"diagnostic\",\"id\":\"AWC2001\",\"args\":[\"\\ud800\"]}"},
+    {"name":"unknown member","direction":"toDotNet","member":"diagnostic.*","json":"{\"type\":\"diagnostic\",\"id\":\"AWC2001\",\"args\":[\"1.0.0\",\"1.1.0\"],\"extra\":1}"},
+    {"name":"scope outside its enum","direction":"toDotNet","member":"diagnostic.scope","json":"{\"type\":\"diagnostic\",\"id\":\"AWC2001\",\"args\":[\"1.0.0\",\"1.1.0\"],\"scope\":\"control\"}"},
+    {"name":"scope empty","direction":"toDotNet","member":"diagnostic.scope","json":"{\"type\":\"diagnostic\",\"id\":\"AWC2001\",\"args\":[\"1.0.0\",\"1.1.0\"],\"scope\":\"\"}"},
+    {"name":"scope as a boolean","direction":"toDotNet","member":"diagnostic.scope","json":"{\"type\":\"diagnostic\",\"id\":\"AWC2001\",\"args\":[\"1.0.0\",\"1.1.0\"],\"scope\":true}"},
+    {"name":"duplicate id (.NET only)","direction":"toDotNet","member":"diagnostic.id","dotnetOnly":true,"json":"{\"type\":\"diagnostic\",\"id\":\"AWC2001\",\"id\":\"AWC2001\",\"args\":[\"1.0.0\",\"1.1.0\"]}"}
+  ]
+}

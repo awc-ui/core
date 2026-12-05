@@ -1,0 +1,168 @@
+{
+  "$comment": "BMAD 12.1. Interactive Server Shell and direct typed table parts. Core owns the table accessibility tree.",
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostAttributes": [
+    "selection",
+    "row-count",
+    "row-offset",
+    "sort-by",
+    "sort-order",
+    "aria-label",
+    "aria-labelledby",
+    "role"
+  ],
+  "properties": {
+    "caption": {
+      "class": "consumer"
+    },
+    "columnTemplate": {
+      "class": "consumer"
+    },
+    "columns": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Table column counts are whole numbers."
+    },
+    "density": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "empty": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "frozenHeader": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "hoverable": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "keepHeight": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "label": {
+      "class": "consumer"
+    },
+    "loading": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "loadingMode": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "loadingRows": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "minWidth": {
+      "class": "consumer"
+    },
+    "motion": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "noDividers": {
+      "class": "consumer"
+    },
+    "pinIcon": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "pinMode": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "rowCount": {
+      "deferred": "Supplied together through MdTableData.BodyWindow for a contiguous read-only row subset."
+    },
+    "rowOffset": {
+      "deferred": "Supplied together through MdTableData.BodyWindow for a contiguous read-only row subset."
+    },
+    "scrollbar": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "selection": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "sortBy": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "sortOrder": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "stickyFooter": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "stickyHeader": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "striped": {
+      "class": "consumer"
+    },
+    "summary": {
+      "class": "consumer"
+    }
+  },
+  "events": {
+    "mdColumnVisibilityChange": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "mdPinChange": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "mdScroll": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "mdSelectionChange": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "mdSortChange": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    }
+  },
+  "slots": {
+    "": {
+      "deferred": "Use direct typed structural registrations or ordered Data. Arbitrary Razor slots remain deferred after Story 5.5."
+    },
+    "empty": {
+      "deferred": "Use direct typed structural registrations or ordered Data. Arbitrary Razor slots remain deferred after Story 5.5."
+    },
+    "head": {
+      "deferred": "Use direct typed structural registrations or ordered Data. Arbitrary Razor slots remain deferred after Story 5.5."
+    },
+    "loader": {
+      "deferred": "Use direct typed structural registrations or ordered Data. Arbitrary Razor slots remain deferred after Story 5.5."
+    },
+    "loading": {
+      "deferred": "Use direct typed structural registrations or ordered Data. Arbitrary Razor slots remain deferred after Story 5.5."
+    }
+  },
+  "methods": {
+    "animateNextChange": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "deselectAll": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "getSelection": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "pinColumn": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "selectAll": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "setColumnVisibility": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "setSort": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    },
+    "toggleSelectAll": {
+      "deferred": "Outside the initial structural table preview. See the table controls and virtualization stories."
+    }
+  },
+  "hostDeclarations": [
+    "--_columns-template",
+    "--_derived-template",
+    "--_min-width",
+    "min-block-size"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "hostAttributes": [
+    "role",
+    "tabindex",
+    "aria-label",
+    "aria-disabled",
+    "aria-expanded",
+    "aria-controls",
+    "aria-haspopup"
+  ],
+  "properties": {
+    "controls": {
+      "class": "consumer"
+    },
+    "density": {
+      "class": "consumer"
+    },
+    "disabled": {
+      "class": "consumer"
+    },
+    "fullWidth": {
+      "class": "consumer"
+    },
+    "haspopup": {
+      "class": "consumer",
+      "name": "HasPopup"
+    },
+    "icon": {
+      "class": "consumer"
+    },
+    "label": {
+      "class": "consumer"
+    },
+    "menuLabel": {
+      "class": "consumer"
+    },
+    "ripple": {
+      "class": "consumer"
+    },
+    "size": {
+      "class": "consumer"
+    },
+    "softDisabled": {
+      "class": "consumer"
+    },
+    "trailingChecked": {
+      "class": "consumer"
+    },
+    "trailingIcon": {
+      "class": "consumer"
+    },
+    "variant": {
+      "class": "consumer"
+    }
+  },
+  "events": {
+    "mdLeadingClick": {
+      "class": "command",
+      "cancel": "snapshot",
+      "detail": "{}",
+      "reason": "Core emits no leading detail. Use an empty typed command."
+    },
+    "mdTrailingClick": {
+      "class": "command",
+      "cancel": "snapshot"
+    }
+  },
+  "slots": {
+    "": {
+      "deferred": "Use Label for the leading text. Arbitrary markup requires the structured slot contract."
+    }
+  },
+  "methods": {}
+}

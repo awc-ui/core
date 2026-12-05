@@ -1,0 +1,32 @@
+{
+  "$comment": "Golden fixtures for `submitDecision`. Each valid message parses and re-serializes to JSON structurally equal to `canonical` when present, else to itself. Each invalid text is rejected by both suites, which both report `member` as where it failed; a `dotnetOnly` entry (a duplicate member name, which JSON.parse cannot see) is checked by the .NET suite only.",
+  "type": "submitDecision",
+  "direction": "toScript",
+  "valid": [
+    {"name":"decision release","message":{"type":"submitDecision","stateVersion":5,"formKey":"checkout","decision":"release"}},
+    {"name":"decision hold","message":{"type":"submitDecision","stateVersion":5,"formKey":"checkout","decision":"hold"}}
+  ],
+  "invalid": [
+    {"name":"missing stateVersion","direction":"toScript","member":"submitDecision.stateVersion","json":"{\"type\":\"submitDecision\",\"formKey\":\"checkout\",\"decision\":\"release\"}"},
+    {"name":"stateVersion null","direction":"toScript","member":"submitDecision.stateVersion","json":"{\"type\":\"submitDecision\",\"stateVersion\":null,\"formKey\":\"checkout\",\"decision\":\"release\"}"},
+    {"name":"stateVersion below its minimum","direction":"toScript","member":"submitDecision.stateVersion","json":"{\"type\":\"submitDecision\",\"stateVersion\":0,\"formKey\":\"checkout\",\"decision\":\"release\"}"},
+    {"name":"stateVersion above 2^53-1","direction":"toScript","member":"submitDecision.stateVersion","json":"{\"type\":\"submitDecision\",\"stateVersion\":9007199254740992,\"formKey\":\"checkout\",\"decision\":\"release\"}"},
+    {"name":"stateVersion not an integer","direction":"toScript","member":"submitDecision.stateVersion","json":"{\"type\":\"submitDecision\",\"stateVersion\":1.5,\"formKey\":\"checkout\",\"decision\":\"release\"}"},
+    {"name":"stateVersion as a string","direction":"toScript","member":"submitDecision.stateVersion","json":"{\"type\":\"submitDecision\",\"stateVersion\":\"1\",\"formKey\":\"checkout\",\"decision\":\"release\"}"},
+    {"name":"stateVersion as a boolean","direction":"toScript","member":"submitDecision.stateVersion","json":"{\"type\":\"submitDecision\",\"stateVersion\":true,\"formKey\":\"checkout\",\"decision\":\"release\"}"},
+    {"name":"stateVersion not a finite double","direction":"toScript","member":"submitDecision.stateVersion","json":"{\"type\":\"submitDecision\",\"stateVersion\":1e999,\"formKey\":\"checkout\",\"decision\":\"release\"}"},
+    {"name":"missing formKey","direction":"toScript","member":"submitDecision.formKey","json":"{\"type\":\"submitDecision\",\"stateVersion\":5,\"decision\":\"release\"}"},
+    {"name":"formKey null","direction":"toScript","member":"submitDecision.formKey","json":"{\"type\":\"submitDecision\",\"stateVersion\":5,\"formKey\":null,\"decision\":\"release\"}"},
+    {"name":"formKey empty","direction":"toScript","member":"submitDecision.formKey","json":"{\"type\":\"submitDecision\",\"stateVersion\":5,\"formKey\":\"\",\"decision\":\"release\"}"},
+    {"name":"formKey as a number","direction":"toScript","member":"submitDecision.formKey","json":"{\"type\":\"submitDecision\",\"stateVersion\":5,\"formKey\":1,\"decision\":\"release\"}"},
+    {"name":"formKey as an array","direction":"toScript","member":"submitDecision.formKey","json":"{\"type\":\"submitDecision\",\"stateVersion\":5,\"formKey\":[\"a\"],\"decision\":\"release\"}"},
+    {"name":"formKey with a lone surrogate","direction":"toScript","member":"submitDecision.formKey","json":"{\"type\":\"submitDecision\",\"stateVersion\":5,\"formKey\":\"a\\ud800\",\"decision\":\"release\"}"},
+    {"name":"missing decision","direction":"toScript","member":"submitDecision.decision","json":"{\"type\":\"submitDecision\",\"stateVersion\":5,\"formKey\":\"checkout\"}"},
+    {"name":"decision null","direction":"toScript","member":"submitDecision.decision","json":"{\"type\":\"submitDecision\",\"stateVersion\":5,\"formKey\":\"checkout\",\"decision\":null}"},
+    {"name":"decision unknown","direction":"toScript","member":"submitDecision.decision","json":"{\"type\":\"submitDecision\",\"stateVersion\":5,\"formKey\":\"checkout\",\"decision\":\"unknown\"}"},
+    {"name":"decision in the wrong case","direction":"toScript","member":"submitDecision.decision","json":"{\"type\":\"submitDecision\",\"stateVersion\":5,\"formKey\":\"checkout\",\"decision\":\"Release\"}"},
+    {"name":"decision as a number","direction":"toScript","member":"submitDecision.decision","json":"{\"type\":\"submitDecision\",\"stateVersion\":5,\"formKey\":\"checkout\",\"decision\":0}"},
+    {"name":"unknown member","direction":"toScript","member":"submitDecision.*","json":"{\"type\":\"submitDecision\",\"stateVersion\":5,\"formKey\":\"checkout\",\"decision\":\"release\",\"extra\":1}"},
+    {"name":"duplicate formKey (.NET only)","direction":"toScript","member":"submitDecision.formKey","dotnetOnly":true,"json":"{\"type\":\"submitDecision\",\"stateVersion\":5,\"formKey\":\"checkout\",\"formKey\":\"checkout\",\"decision\":\"release\"}"}
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "$comment": "Story 8.3b. Interactive Server preview. A direct declaration under MdRadioGroup registers with the owning Razor helper.",
+  "mode": "shell",
+  "base": "MdInputBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "checked": {
+      "class": "bound"
+    },
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core defines integer density levels -4 through 0."
+    },
+    "disabled": {
+      "class": "consumer"
+    },
+    "name": {
+      "class": "consumer"
+    },
+    "required": {
+      "class": "consumer"
+    },
+    "softDisabled": {
+      "class": "consumer"
+    },
+    "value": {
+      "class": "consumer",
+      "name": "SubmissionValue"
+    },
+    "valueMissingLabel": {
+      "class": "consumer"
+    }
+  },
+  "events": {
+    "mdChange": {
+      "class": "value",
+      "frequency": "every",
+      "cancel": "none"
+    },
+    "mdFocus": {
+      "class": "notification",
+      "frequency": "every",
+      "cancel": "none",
+      "parameterless": true
+    },
+    "mdBlur": {
+      "class": "notification",
+      "frequency": "every",
+      "cancel": "none",
+      "parameterless": true
+    },
+    "mdValidityChange": {
+      "class": "notification",
+      "frequency": "every",
+      "cancel": "none"
+    }
+  },
+  "slots": {},
+  "methods": {
+    "checkValidity": {
+      "name": "CheckValidityAsync"
+    },
+    "getValidity": {
+      "deferred": "The preview supports boolean validity methods and validity notifications. A typed imperative validity result awaits qualification."
+    },
+    "reportValidity": {
+      "name": "ReportValidityAsync"
+    },
+    "select": {
+      "name": "SelectAsync"
+    },
+    "setBlur": {
+      "name": "BlurAsync"
+    },
+    "setCustomValidity": {
+      "name": "SetCustomValidityAsync"
+    },
+    "setFocus": {
+      "name": "FocusAsync"
+    },
+    "syncValidityFromGroup": {
+      "deferred": "Internal Core group coordination."
+    }
+  }
+}

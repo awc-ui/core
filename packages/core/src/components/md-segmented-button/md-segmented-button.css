@@ -64,8 +64,8 @@
 
 /* ==========================================================
    1. OUTLINE — drawn as a pseudo-element of an inner span
-   Each segment has its own 1px border. Adjacent borders
-   collapse via negative margin on the set's slotted children.
+   Each segment paints its trailing edge. An enabled segment
+   can cover a disabled neighbor's faded divider with its own.
    ========================================================== */
 
 .md-segmented-button__outline {
@@ -93,20 +93,13 @@
 }
 
 :host(:not(.md-segmented-button--first)) .md-segmented-button__outline {
-  border-inline-start: none;
+  border-inline-start-style: none;
 }
 
-/* The last segment normally borrows the previous segment's right border as its
-   leading divider. A DISABLED previous segment fades that border to ~12%, leaving
-   the last segment open on its inline-start (see the "disabled Gamma → Delta"
-   case). Give the last segment its own leading border, pulled 1px to overlap the
-   shared edge so it stays a single 1px divider when the previous segment is
-   enabled (no doubling). */
-:host(.md-segmented-button--last:not(.md-segmented-button--first)) {
-  margin-inline-start: -1px;
-}
-:host(.md-segmented-button--last:not(.md-segmented-button--first)) .md-segmented-button__outline {
-  border-inline-start: 1px solid var(--_outline-color);
+/* The set overlaps the edges. Keep the enabled edge visible and inherit
+   the outline color, including system colors in forced-colors mode. */
+:host(:not(.md-segmented-button--first, .md-segmented-button--disabled)) .md-segmented-button__outline {
+  border-inline-start-style: solid;
 }
 
 /* ==========================================================
@@ -201,12 +194,12 @@
 }
 
 /* Soft-disabled: looks disabled but stays focusable for AT */
-:host([soft-disabled]) {
+:host([soft-disabled]:not([soft-disabled="false"])) {
   cursor: default;
   pointer-events: auto;
 }
 
-:host([soft-disabled]) .md-segmented-button__state-layer { display: none; }
+:host([soft-disabled]:not([soft-disabled="false"])) .md-segmented-button__state-layer { display: none; }
 
 /* ==========================================================
    7. CONTENT — icon + label layout
@@ -359,6 +352,10 @@ slot[name="icon"] {
 
   :host(.md-segmented-button--disabled) .md-segmented-button__outline {
     border-color: GrayText;
+  }
+
+  :host(.md-segmented-button--disabled:not(.md-segmented-button--first)) .md-segmented-button__outline {
+    border-inline-start-style: solid;
   }
 
   .md-segmented-button__state-layer {

@@ -1,3 +1,5 @@
+import { setChartColor } from '../color-value';
+import { ChartPrerender, type PrerenderSize } from './prerender';
 /*
  * Chart engine — PieChartEngine
  * ===========================================================
@@ -94,13 +96,20 @@ export class PieChartEngine {
   private selectRaf = 0;
   private lastW = 0;
   private lastH = 0;
+  /** A zero-size render must retry even when the previous painted size returns. */
+  private pendingRender = false;
   private dprWatch: DprWatcher = watchDevicePixelRatio(() => this.render());
   private tooltipRender?: MdChartTooltipRenderer;
   /** Current strength of the hover treatment, tweened toward 0 or 1. */
   private hoverT = 0;
   private hoverTweenRaf = 0;
 
-  constructor(private container: HTMLElement) {
+  private prerender: ChartPrerender;
+
+  constructor(private container: HTMLElement, restoring = false, prerenderSize?: PrerenderSize) {
+    this.prerender = new ChartPrerender(container, prerenderSize);
+    // A replacement for a disconnected engine should paint its settled scene.
+    this.hasRendered = restoring || this.prerender.server || this.prerender.adopted;
     if (getComputedStyle(container).position === 'static') container.style.position = 'relative';
 
     this.canvas = document.createElement('canvas');
@@ -117,7 +126,7 @@ export class PieChartEngine {
     this.hoverLayer.style.cssText = 'position:absolute;inset:0;pointer-events:none;overflow:hidden';
 
     container.append(this.canvas, this.overlay, this.legendLayer, this.hoverLayer);
-    this.ctx = this.canvas.getContext('2d');
+    this.ctx = this.prerender.server ? null : this.canvas.getContext('2d');
 
     this.canvas.addEventListener('pointermove', this.handlePointerMove);
     this.canvas.addEventListener('pointerleave', this.handlePointerLeave);
@@ -167,7 +176,7 @@ export class PieChartEngine {
       before.length !== spec.data.length ||
       before.some((d, i) => d.label !== spec.data[i]?.label || d.value !== spec.data[i]?.value);
 
-    this.spec = spec;
+    this.spec = this.prerender.layoutSpec(spec);
     this.theme = theme;
     this.cb = cb;
 
@@ -184,7 +193,7 @@ export class PieChartEngine {
     // Skip the ResizeObserver's initial same-size callback so it can't cancel
     // the intro animation (see LineChartEngine.resize for the full rationale).
     const rect = this.container.getBoundingClientRect();
-    if (Math.round(rect.width) === this.lastW && Math.round(rect.height) === this.lastH) return;
+    if (!this.pendingRender && Math.round(rect.width) === this.lastW && Math.round(rect.height) === this.lastH) return;
     this.render();
   }
 
@@ -220,10 +229,14 @@ export class PieChartEngine {
   private render(): void {
     if (!this.spec || !this.theme) return;
     this.dprWatch.update();
-    const rect = this.container.getBoundingClientRect();
+    const rect = this.prerender.measure();
     const w = Math.round(rect.width);
     const h = Math.round(rect.height);
-    if (w < 2 || h < 2) return;
+    if (w < 2 || h < 2) {
+      this.pendingRender = true;
+      return;
+    }
+    this.pendingRender = false;
     this.lastW = w;
     this.lastH = h;
 
@@ -237,10 +250,11 @@ export class PieChartEngine {
     // Settle the layout + overlay first (the legend-reflow pass measures the DOM
     // legend), THEN draw/animate the geometry once so there's no double-paint.
     this.layoutAndOverlay(w, h);
-    const legendEl = this.overlay.querySelector('[part="legend"]') as HTMLElement | null;
+    const legendEl = this.legendLayer.querySelector('[part="legend"]') as HTMLElement | null;
     if (legendEl && this.spec.legend && this.spec.legend !== 'none') {
       const side = this.spec.legend === 'left' || this.spec.legend === 'right';
-      const extent = side ? legendEl.offsetWidth : legendEl.offsetHeight;
+      const legendRect = legendEl.getBoundingClientRect();
+      const extent = side ? legendRect.width : legendRect.height;
       if (extent > 0 && Math.abs((this.spec.legendExtent ?? -1) - extent) > 2) {
         this.spec.legendExtent = extent;
         this.layoutAndOverlay(w, h);
@@ -347,6 +361,7 @@ export class PieChartEngine {
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       drawSceneCanvas(this.ctx, scene);
     }
+    this.prerender.complete(scene, [this.overlay, this.legendLayer, this.hoverLayer], this.canvas, !!this.ctx);
   }
 
   /**
@@ -790,7 +805,8 @@ export class PieChartEngine {
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;align-items:center;gap:8px;line-height:1.5';
     const sw = document.createElement('span');
-    sw.style.cssText = `width:10px;height:10px;border-radius:3px;background:${datum.color};flex:none`;
+    sw.style.cssText = `width:10px;height:10px;border-radius:3px;flex:none`;
+    setChartColor(sw.style, 'background-color', datum.color);
     const lbl = document.createElement('span');
     lbl.textContent = datum.label;
     lbl.style.cssText = 'flex:1';

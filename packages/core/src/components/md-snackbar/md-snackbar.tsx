@@ -1,4 +1,5 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
+import { OverlayLifecycle } from '../../utils/overlay-lifecycle';
 import { Component, Host, h, Prop, State, Event, EventEmitter, Element, Method, Watch } from '@stencil/core';
 
 /**
@@ -89,6 +90,9 @@ export class MdSnackbar {
   private timerRequested = false;
   private hovered = false;
   private focused = false;
+  @State() private slottedMessage: string | null = null;
+  private messageObserver?: MutationObserver;
+  private overlayLifecycle = new OverlayLifecycle(() => this.el, () => this.open);
 
   /** Coerce autoHide — HTML attribute `auto-hide="false"` arrives as string "false" */
   private get isAutoHide(): boolean {
@@ -101,28 +105,50 @@ export class MdSnackbar {
     try {
       this.hasLoaded = true;
       this.observeSlots();
+      this.el.shadowRoot?.querySelector('slot:not([name])')?.addEventListener('slotchange', this.syncMessage);
+      this.syncMessage();
 
       if (this.open) {
         this.onOpenChange(true, false);
       }
-} finally {
+    } finally {
+      this.overlayLifecycle.loaded();
       completeInitialInteractionMotion(this);
     }
   }
 
   disconnectedCallback() {
     disconnectInteractionMotion(this);
-    this.clearAutoHide();
-    this.hovered = false;
-    this.focused = false;
+    this.overlayLifecycle.disconnect();
+    this.messageObserver?.disconnect();
+    this.messageObserver = undefined;
+    this.clearInteraction();
+    this.el.ownerDocument.defaultView?.removeEventListener('keydown', this.handleEscape);
     this.slotObserver?.disconnect();
     this.slotObserver = undefined;
-    if (this.rippleDismissTimer != null) {
-      clearTimeout(this.rippleDismissTimer);
-      this.rippleDismissTimer = undefined;
-    }
-    window.removeEventListener('keydown', this.handleEscape);
   }
+
+  private syncMessage = () => {
+    const slot = this.el.shadowRoot?.querySelector<HTMLSlotElement>('slot:not([name])');
+    // Fallback slot text belongs to the shadow tree and must keep following
+    // the live message prop instead of being captured as authored content.
+    const nodes = (slot?.assignedNodes({ flatten: false }) ?? []).filter(node => node.parentNode === this.el);
+    const text = nodes.length ? nodes.map(node => node.textContent ?? '').join('') : null;
+    if (text !== this.slottedMessage) this.slottedMessage = text;
+
+    // A slotchange detects assignments. Watch the assigned content so an
+    // update inside a retained slotted node also reaches the live region.
+    if (!nodes.length) {
+      this.messageObserver?.disconnect();
+      this.messageObserver = undefined;
+      return;
+    }
+    const Observer = this.el.ownerDocument.defaultView?.MutationObserver;
+    if (Observer && !this.messageObserver && this.el.isConnected) {
+      this.messageObserver = new Observer(this.syncMessage);
+      this.messageObserver.observe(this.el, { subtree: true, childList: true, characterData: true });
+    }
+  };
 
   // ─── Watchers ──────────────────────────────────────────────
 
@@ -136,7 +162,7 @@ export class MdSnackbar {
    * at once, so it never climbs into the range of dialogs above it.
    */
   private raiseAboveOpenPeers() {
-    const peers = Array.from(document.querySelectorAll('md-snackbar')).filter(
+    const peers = Array.from(this.el.ownerDocument.querySelectorAll('md-snackbar')).filter(
       (s) => s !== this.el && (s as HTMLMdSnackbarElement).open,
     );
     const highest = peers.reduce(
@@ -148,16 +174,19 @@ export class MdSnackbar {
 
   @Watch('open')
   onOpenChange(newVal: boolean, _oldVal?: boolean) {
+    const view = this.el.ownerDocument.defaultView;
     if (newVal) {
+      this.overlayLifecycle.opened();
       this.raiseAboveOpenPeers();
+      view?.addEventListener('keydown', this.handleEscape);
       this.mdOpen.emit();
       this.timerRequested = this.isAutoHide;
       this.scheduleAutoHide();
-      window.addEventListener('keydown', this.handleEscape);
     } else {
-      this.clearAutoHide();
+      this.overlayLifecycle.closed();
       this.timerRequested = false;
-      window.removeEventListener('keydown', this.handleEscape);
+      this.clearInteraction();
+      view?.removeEventListener('keydown', this.handleEscape);
     }
   }
 
@@ -166,12 +195,19 @@ export class MdSnackbar {
   /** Show the snackbar */
   @Method()
   async show() {
-    this.open = true;
+    if (!this.open) await this.overlayLifecycle.show(() => { this.open = true; });
+  }
+
+  /** Resolves when the current open cycle and its exit motion finish. */
+  @Method()
+  async whenClosed(): Promise<void> {
+    await this.overlayLifecycle.whenClosed();
   }
 
   /** Hide the snackbar with an optional reason */
   @Method()
   async hide(reason: 'auto' | 'action' | 'close' = 'close') {
+    this.overlayLifecycle.cancelOpen();
     if (!this.open) return;
     this.open = false;
     this.mdClose.emit({ reason });
@@ -196,13 +232,10 @@ export class MdSnackbar {
 
   private scheduleAutoHide() {
     this.clearAutoHide();
-    if (!this.open || !this.timerRequested || this.hovered || this.focused || !this.el.isConnected) return;
+    if (!this.open || !this.timerRequested || this.hovered || this.focused || !this.el.isConnected || this.rippleDismissTimer != null) return;
     this.autoHideTimer = setTimeout(() => {
       this.autoHideTimer = undefined;
-      if (this.open) {
-        this.open = false;
-        this.mdClose.emit({ reason: 'auto' });
-      }
+      void this.hide('auto');
     }, this.autoHideDuration);
   }
 
@@ -213,30 +246,39 @@ export class MdSnackbar {
     }
   }
 
-  private dismissAfterRipple(reason: 'action' | 'close') {
-    this.rippleDismissTimer = setTimeout(() => {
-      this.rippleDismissTimer = undefined;
-      if (this.open) {
-        this.open = false;
-        this.mdClose.emit({ reason });
-      }
-    }, 150);
+  private clearInteraction() {
+    this.clearAutoHide();
+    clearTimeout(this.rippleDismissTimer);
+    this.rippleDismissTimer = undefined;
+    this.hovered = false;
+    this.focused = false;
   }
 
   private handleActionClick = () => {
+    if (!this.open || this.rippleDismissTimer != null) return;
     this.mdAction.emit();
-    this.startAutoHide();
+    // Core actions start a fresh countdown even when opening did not start one.
+    if (this.open) {
+      this.startAutoHide();
+    }
   };
 
   private handleCloseClick = () => {
-    this.dismissAfterRipple('close');
+    if (!this.open || this.rippleDismissTimer != null) return;
+    this.clearAutoHide();
+    this.rippleDismissTimer = setTimeout(() => { void this.hide(); }, 150);
   };
 
-  private handleEscape = (e: KeyboardEvent) => {
-    if (e.key === 'Escape' && this.open && this.closeable) {
-      e.preventDefault();
-      this.handleCloseClick();
-    }
+  private handleEscape = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape' || event.defaultPrevented || event.repeat || !this.open || !this.closeable) return;
+    const rank = Number(this.el.style.getPropertyValue('--_stack-order'));
+    const newerPeer = Array.from(this.el.ownerDocument.querySelectorAll('md-snackbar')).some(peer =>
+      peer !== this.el && peer.open && peer.closeable &&
+      Number(peer.style.getPropertyValue('--_stack-order')) > rank,
+    );
+    if (newerPeer) return;
+    event.preventDefault();
+    this.handleCloseClick();
   };
 
   /** Each interaction keeps the timer paused until BOTH hover and focus leave. */
@@ -258,8 +300,9 @@ export class MdSnackbar {
 
   private observeSlots() {
     this.readSlots();
-    if (typeof MutationObserver !== 'undefined' && !this.slotObserver) {
-      this.slotObserver = new MutationObserver(this.readSlots);
+    const Observer = this.el.ownerDocument.defaultView?.MutationObserver;
+    if (Observer && !this.slotObserver) {
+      this.slotObserver = new Observer(this.readSlots);
       this.slotObserver.observe(this.el, { childList: true, subtree: true, attributes: true, attributeFilter: ['slot'] });
     }
   }
@@ -280,19 +323,23 @@ export class MdSnackbar {
           'md-snackbar--with-action': hasAction,
           'md-snackbar--with-close': hasClose,
         }}
-        role={this.politeness === 'assertive' ? 'alert' : 'status'}
-        aria-live={this.politeness}
-        aria-atomic="true"
       >
+        <span
+          class="md-snackbar__announcement"
+          role={this.politeness === 'assertive' ? 'alert' : 'status'}
+          aria-live={this.politeness}
+          aria-atomic="true"
+        >{this.open ? this.slottedMessage ?? this.message : ''}</span>
         <div
           class="md-snackbar__surface"
           part="surface"
+          inert={!this.open}
           onMouseEnter={this.handleSurfaceEnter}
           onMouseLeave={this.handleSurfaceLeave}
           onFocusin={this.handleSurfaceFocusIn}
           onFocusout={this.handleSurfaceFocusOut}
         >
-          <span class="md-snackbar__message" part="message">
+          <span class="md-snackbar__message" part="message" aria-hidden={this.slottedMessage === null ? 'true' : null}>
             <slot>{this.message}</slot>
           </span>
 
@@ -344,11 +391,14 @@ export class MdSnackbar {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    this.overlayLifecycle.connected();
     if (this.hasLoaded) {
       this.observeSlots();
+      this.syncMessage();
       if (this.open) {
+        // A retained open cycle may have an action-requested countdown.
         this.scheduleAutoHide();
-        window.addEventListener('keydown', this.handleEscape);
+        this.el.ownerDocument.defaultView?.addEventListener('keydown', this.handleEscape);
       }
     }
   }

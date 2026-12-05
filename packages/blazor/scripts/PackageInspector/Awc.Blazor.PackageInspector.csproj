@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    Reads the managed assemblies of a packed Library and prints, as JSON, the
+    friend assemblies, assembly references, and type namespaces that
+    scripts/check-package-content.mjs judges (AD-2, FR-5). It is kept out of
+    Awc.Blazor.slnx, so build:dotnet and pack:dotnet never build or pack it.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Awc.Blazor.PackageInspector</RootNamespace>
+  </PropertyGroup>
+</Project>

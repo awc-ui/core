@@ -1,0 +1,38 @@
+{
+  "$comment": "BMAD 8.3a. Native selected is the Boolean binding. Core value is the independent native submission string.",
+  "mode": "shell",
+  "base": "MdInputBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "density": { "class": "consumer", "type": "int", "reason": "Core uses integer density levels -4 through 0." },
+    "disabled": { "class": "consumer" },
+    "icons": { "class": "consumer" },
+    "name": { "class": "semantic", "owner": "forms", "parameter": false },
+    "required": { "class": "consumer" },
+    "selected": { "class": "bound" },
+    "selectedIcon": { "class": "consumer" },
+    "showOnlySelectedIcon": { "class": "consumer" },
+    "softDisabled": { "class": "consumer" },
+    "unselectedIcon": { "class": "consumer" },
+    "value": { "class": "consumer", "name": "SubmissionValue" },
+    "valueMissingLabel": { "class": "consumer" }
+  },
+  "events": {
+    "mdInput": { "deferred": "Core requires synchronous cancellation before the toggle; Server callbacks cannot prevent it." },
+    "mdChange": { "class": "value", "cancel": "none", "parameter": false },
+    "mdValidityChange": { "deferred": "Core owns native constraint validation in this preview." }
+  },
+  "slots": {
+    "selected-icon": { "deferred": "Use the Core element for custom icon fragments in this preview." },
+    "unselected-icon": { "deferred": "Use the Core element for custom icon fragments in this preview." }
+  },
+  "methods": {
+    "checkValidity": { "deferred": "Use native form constraint validation in this preview." },
+    "getValidity": { "deferred": "Use native form constraint validation in this preview." },
+    "reportValidity": { "deferred": "Use native form constraint validation in this preview." },
+    "setCustomValidity": { "deferred": "Use native form constraint validation in this preview." },
+    "setFocus": { "deferred": "Focus the native switch through normal form navigation in this preview." }
+  },
+  "hostAttributes": ["role", "aria-checked", "aria-disabled", "aria-required", "aria-invalid", "tabindex", "checked"]
+}

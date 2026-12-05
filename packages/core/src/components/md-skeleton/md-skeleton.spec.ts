@@ -1,3 +1,4 @@
+import { Build } from '@stencil/core';
 import { newSpecPage } from '@stencil/core/testing';
 import { MdSkeleton } from './md-skeleton';
 
@@ -87,4 +88,74 @@ describe('md-skeleton', () => {
     });
     expect(page.root!).toHaveClass('md-skeleton--anim-wave');
   });
+});
+
+
+describe('skeleton initial entrance continuity', () => {
+  afterEach(() => { jest.restoreAllMocks(); });
+
+  it.each(['pulse', 'wave'])('retains the visible SSR snapshot while keeping ambient %s available', async animation => {
+    jest.replaceProperty(Build, 'isServer', true);
+    const ssr = await newSpecPage({ components: [MdSkeleton], hydrateServerSide: true,
+      html: `<md-skeleton animation="${animation}" lines="2"></md-skeleton>` });
+    expect(ssr.root).toHaveClass('md-skeleton--prerendered');
+    expect(ssr.root).toHaveClass(`md-skeleton--anim-${animation}`);
+    const html = ssr.body.innerHTML;
+    jest.replaceProperty(Build, 'isServer', false);
+    const page = await newSpecPage({ components: [MdSkeleton], hydrateClientSide: true, html });
+    expect(page.root).toHaveClass('md-skeleton--prerendered');
+    expect(page.root).toHaveClass(`md-skeleton--anim-${animation}`);
+    page.root!.animation = 'none';
+    await page.waitForChanges();
+    expect(page.root).toHaveClass('md-skeleton--anim-none');
+    page.root!.animation = animation;
+    await page.waitForChanges();
+    expect(page.root).toHaveClass(`md-skeleton--anim-${animation}`);
+    expect(page.root).toHaveClass('md-skeleton--prerendered');
+    expect(page.root!.shadowRoot!.querySelectorAll('[part~="line"]')).toHaveLength(2);
+  });
+
+  it('keeps the existing bloom policy for fresh client-created skeletons', async () => {
+    jest.replaceProperty(Build, 'isServer', false);
+    const page = await newSpecPage({ components: [MdSkeleton], html: '<md-skeleton></md-skeleton>' });
+    expect(page.root).not.toHaveClass('md-skeleton--prerendered');
+    expect(page.root).toHaveClass('md-skeleton--anim-pulse');
+  });
+});
+
+
+it('reconnects reduced-motion changes while preserving the visible SSR snapshot', async () => {
+  const page = await newSpecPage({ components: [MdSkeleton], html: '' });
+  const original = Object.getOwnPropertyDescriptor(page.win, 'matchMedia');
+  const listeners = new Set<(event: { matches: boolean }) => void>();
+  const media = {
+    matches: false,
+    addEventListener: (_type: string, listener: (event: { matches: boolean }) => void) => listeners.add(listener),
+    removeEventListener: (_type: string, listener: (event: { matches: boolean }) => void) => listeners.delete(listener),
+  };
+  Object.defineProperty(page.win, 'matchMedia', { configurable: true, value: () => media });
+  try {
+    await page.setContent('<md-skeleton class="md-skeleton--prerendered" animation="wave"></md-skeleton>');
+    const root = page.root!;
+    expect(listeners.size).toBe(1);
+    expect(root).toHaveClass('md-skeleton--anim-wave');
+    root.remove();
+    await page.waitForChanges();
+    expect(listeners.size).toBe(0);
+    media.matches = true;
+    page.body.appendChild(root);
+    await page.waitForChanges();
+    expect(listeners.size).toBe(1);
+    expect(root).toHaveClass('md-skeleton--anim-none');
+    expect(root).toHaveClass('md-skeleton--prerendered');
+    media.matches = false;
+    for (const listener of listeners) listener({ matches: false });
+    await page.waitForChanges();
+    expect(root).toHaveClass('md-skeleton--anim-wave');
+    root.remove();
+    expect(listeners.size).toBe(0);
+  } finally {
+    if (original) Object.defineProperty(page.win, 'matchMedia', original);
+    else delete (page.win as any).matchMedia;
+  }
 });

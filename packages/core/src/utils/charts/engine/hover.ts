@@ -1,3 +1,4 @@
+import { setChartColor } from '../color-value';
 /*
  * Chart engine — hover crosshair + tooltip
  * ===========================================================
@@ -71,7 +72,8 @@ function buildHoverMarker(symbol: string | undefined, color: string, x: number, 
   const size = symbol && symbol !== 'circle' ? 11 : 13;
   el.style.cssText = `${base};width:${size}px;height:${size}px;filter:drop-shadow(0 1px 2px rgba(0,0,0,0.3))`;
   if (!symbol || symbol === 'circle') {
-    el.style.cssText += `;box-sizing:border-box;border-radius:50%;background:${color};border:2px solid ${SURFACE}`;
+    el.style.cssText += `;box-sizing:border-box;border-radius:50%;border:2px solid ${SURFACE}`;
+    setChartColor(el.style, 'background-color', color);
     return el;
   }
   // Polygon shapes: a slightly larger surface shape behind the colour fill gives
@@ -80,7 +82,8 @@ function buildHoverMarker(symbol: string | undefined, color: string, x: number, 
   const outline = document.createElement('div');
   outline.style.cssText = `position:absolute;inset:-2px;background:${SURFACE};clip-path:${clip}`;
   const fill = document.createElement('div');
-  fill.style.cssText = `position:absolute;inset:0;background:${color};clip-path:${clip}`;
+  fill.style.cssText = `position:absolute;inset:0;clip-path:${clip}`;
+  setChartColor(fill.style, 'background-color', color);
   el.append(outline, fill);
   return el;
 }
@@ -338,8 +341,9 @@ export function renderHover(
     // Missing rows keep the swatch's BOX (so labels stay in one column) but
     // never its colour — a swatch would imply a data point that isn't there.
     sw.style.cssText = r.color
-      ? `width:10px;height:10px;border-radius:3px;background:${r.color};flex:none`
+      ? `width:10px;height:10px;border-radius:3px;flex:none`
       : 'width:10px;height:10px;flex:none';
+    if (r.color) setChartColor(sw.style, 'background-color', r.color);
     const lbl = document.createElement('span');
     lbl.textContent = r.label;
     lbl.style.cssText = 'flex:1';

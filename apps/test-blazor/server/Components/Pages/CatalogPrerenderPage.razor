@@ -1,0 +1,93 @@
+@page "/catalog-prerender"
+@page "/catalog-prerender/{Component}"
+@using Microsoft.AspNetCore.Components.Rendering
+
+@if (string.IsNullOrEmpty(Component))
+{
+    <main class="landing">
+        <h1>Prerendered component catalog</h1>
+        <p class="intro">These examples send their initial content from the server, then become interactive.</p>
+        <nav class="mode-nav" data-enhance-nav="false" aria-label="Prerendered examples">
+            @foreach (var entry in Examples)
+            {
+                <a href="@($"catalog-prerender/{entry.Key}")">@entry.Value.Name.Replace("Experimental", "").Replace("Preview", "").Replace("Lab", "").Replace("Page", "")</a>
+            }
+        </nav>
+    </main>
+}
+else if (_type is null)
+{
+    <main class="landing"><h1>Unknown catalog example</h1></main>
+}
+else
+{
+    @RenderExample
+}
+
+@code {
+    [Parameter] public string? Component { get; set; }
+    private Type? _type;
+    private static readonly IReadOnlyDictionary<string, Type> Examples = new Dictionary<string, Type>(StringComparer.Ordinal)
+    {
+        ["md-accordion-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdAccordionExperimentalLab),
+        ["md-app-bar-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdAppBarExperimentalLab),
+        ["md-autocomplete-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdAutocompleteExperimentalLab),
+        ["md-avatar-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdAvatarExperimentalLab),
+        ["md-badge-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdBadgeExperimentalLab),
+        ["md-breadcrumbs-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdBreadcrumbsExperimentalLab),
+        ["md-button-group-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdButtonGroupExperimentalLab),
+        ["md-card-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdCardExperimentalLab),
+        ["md-chip-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdChipExperimentalLab),
+        ["md-color-picker-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdColorPickerExperimentalLab),
+        ["md-data-charts-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdDataChartsExperimentalLab),
+        ["md-date-picker-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdDatePickerExperimentalLab),
+        ["md-dialog-preview"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdDialogPreviewLab),
+        ["md-divider-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdDividerExperimentalLab),
+        ["md-fab-menu-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdFabMenuExperimentalLab),
+        ["md-icon-button-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdIconButtonExperimentalPage),
+        ["md-list-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdListExperimentalLab),
+        ["md-loading-indicator-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdLoadingIndicatorExperimentalLab),
+        ["md-menu-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdMenuExperimentalLab),
+        ["md-meter-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdMeterExperimentalLab),
+        ["md-multi-select-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdMultiSelectExperimentalLab),
+        ["md-navigation-bar-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdNavigationBarExperimentalLab),
+        ["md-navigation-rail-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdNavigationRailExperimentalLab),
+        ["md-organization-chart-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdOrganizationChartExperimentalLab),
+        ["md-otp-field-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdOtpFieldExperimentalLab),
+        ["md-progress-indicator-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdProgressIndicatorExperimentalLab),
+        ["md-radio-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdRadioExperimentalLab),
+        ["md-rating-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdRatingExperimentalLab),
+        ["md-search-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdSearchExperimentalLab),
+        ["md-segmented-button-set-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdSegmentedButtonSetExperimentalLab),
+        ["md-sheet-preview"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdSheetPreviewLab),
+        ["md-skeleton-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdSkeletonExperimentalLab),
+        ["md-snackbar-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdSnackbarExperimentalLab),
+        ["md-sparkline-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdSparklineExperimentalLab),
+        ["md-split-button-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdSplitButtonExperimentalPage),
+        ["md-status-dot-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdStatusDotExperimentalLab),
+        ["md-stepper-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdStepperExperimentalLab),
+        ["md-switch-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdSwitchExperimentalLab),
+        ["md-tab-panels-preview"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdTabPanelsPreviewLab),
+        ["md-table-controls-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdTableControlsLab),
+        ["md-table-data-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdTableDataExperimentalLab),
+        ["md-table-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdTableExperimentalLab),
+        ["md-time-picker-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdTimePickerExperimentalLab),
+        ["md-toolbar-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdToolbarExperimentalLab),
+        ["md-tooltip-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdTooltipExperimentalLab),
+        ["md-transfer-list-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.MdTransferListExperimentalLab),
+        ["numeric-controls-experimental"] = typeof(Awc.Blazor.Prototype.Components.CatalogExamples.NumericControlsExperimentalLab),
+        ["md-fab-experimental"] = typeof(MdFabExperimentalLab),
+        ["md-tabs-experimental"] = typeof(Awc.Blazor.Prototype.Client.TabsProduct.TabsProductLab),
+    };
+
+    protected override void OnParametersSet() =>
+        _type = Component is not null && Examples.TryGetValue(Component, out var type) ? type : null;
+
+    private RenderFragment RenderExample => builder =>
+    {
+        builder.OpenComponent(0, _type!);
+        if (Component == "md-navigation-rail-experimental") builder.AddAttribute(1, "Section", "overview");
+        builder.AddComponentRenderMode(new InteractiveServerRenderMode(prerender: true));
+        builder.CloseComponent();
+    };
+}

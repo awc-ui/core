@@ -1,0 +1,87 @@
+@using Awc.Blazor.Components
+@using Awc.Blazor.Prototype.Client.Identity
+@implements IDisposable
+@inject IdentityLogProvider Logs
+
+<h1>MdSelect ownership acceptance</h1>
+<output data-testid="select-runtime">@RendererInfo.Name</output>
+<section data-testid="select-ownership-declared">
+    <MdSelect TValue="string" Label="Declared" @bind-Value="_declared">
+        @if (_first)
+        {
+            <MdSelectOption Key="leading" Value="a" Label="Aster" />
+        }
+        <MdSelectOption Key="stable" Value="b" Label="Birch" />
+        @if (_middle)
+        {
+            <MdSelectOption Key="inserted" Value="c" Label="Cedar" />
+        }
+        @if (_keepOak)
+        {
+            <MdSelectOption Key="renamable" Value="d" Label="@(_renameOak ? "Oak renamed" : "Oak")" />
+        }
+        @if (_last)
+        {
+            <MdSelectOption Key="trailing" Value="e" Label="Elm" />
+        }
+    </MdSelect>
+    <button type="button" @onclick="() => _first = true">Insert first Select option</button>
+    <button type="button" @onclick="() => _middle = true">Insert middle Select option</button>
+    <button type="button" @onclick="() => _last = true">Insert last Select option</button>
+    <button type="button" @onclick="() => _renameOak = true">Rename Oak option</button>
+    <button type="button" @onclick="() => _keepOak = false">Remove Oak option</button>
+    <output data-testid="select-declared-value">@_declared</output>
+</section>
+<section data-testid="select-ownership-ordered">
+    <MdSelect TValue="string" Label="Ordered" @bind-Value="_ordered" Options="_options">
+        @if (_both)
+        {
+            <MdSelectOption Key="north" Value="n" Label="Razor shadow of North" />
+            <MdSelectOption Key="razor-only" Value="r" Label="Razor-only choice" />
+        }
+    </MdSelect>
+    <button type="button" @onclick="Reorder">Reorder Select data</button>
+    <button type="button" @onclick="() => _both = true">Add competing Select declarations</button>
+    <output data-testid="select-ordered-value">@_ordered</output>
+    <output data-testid="select-precedence-diagnostic">@_precedenceDiagnostic</output>
+</section>
+
+@code {
+    private static readonly MdSelectOptionData<string> North = new("n") { Key = "north", Label = "North" };
+    private static readonly MdSelectOptionData<string> South = new("s") { Key = "south", Label = "South" };
+    private static readonly MdSelectOptionData<string> West = new("w") { Key = "west", Label = "West" };
+
+    private IReadOnlyList<MdSelectOptionData<string>> _options = [North, South, West];
+    private string _declared = "b";
+    private string _ordered = "n";
+    private bool _first;
+    private bool _middle;
+    private bool _last;
+    private bool _renameOak;
+    private bool _keepOak = true;
+    private bool _both;
+    private long _start;
+    private string? _precedenceDiagnostic;
+
+    protected override void OnInitialized()
+    {
+        _start = Logs.Position;
+        Logs.Changed += RefreshDiagnostics;
+    }
+
+    private void Reorder() => _options = [West, North, South];
+
+    private void RefreshDiagnostics()
+    {
+        _ = InvokeAsync(() =>
+        {
+            var diagnostic = Logs.Since(_start).LastOrDefault(entry =>
+                entry.Id == 1011 && entry.Event == "AWC1011");
+            if (diagnostic is null || !_both || _precedenceDiagnostic is not null) return;
+            _precedenceDiagnostic = $"{diagnostic.Level} {diagnostic.Event}";
+            StateHasChanged();
+        });
+    }
+
+    public void Dispose() => Logs.Changed -= RefreshDiagnostics;
+}

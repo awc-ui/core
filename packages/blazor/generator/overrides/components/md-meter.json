@@ -1,0 +1,66 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "hostAttributes": [
+    "role",
+    "aria-label",
+    "aria-labelledby",
+    "aria-valuemin",
+    "aria-valuemax",
+    "aria-valuenow",
+    "aria-valuetext"
+  ],
+  "hostDeclarations": ["--_c-main", "--_c-container", "--_thickness", "--_size"],
+  "properties": {
+    "color": {
+      "class": "consumer",
+      "type": "string",
+      "reason": "Core accepts arbitrary theme color roles in addition to the documented presets."
+    },
+    "density": {
+      "class": "consumer"
+    },
+    "formatOptions": {
+      "class": "consumer",
+      "docs": "Formatting options for the clamped value. Omit to format the fraction of the range as a percentage."
+    },
+    "label": {
+      "class": "consumer",
+      "docs": "Accessible name and optional visible label. Null, empty, and whitespace-only labels use Meter."
+    },
+    "locale": {
+      "class": "consumer"
+    },
+    "max": {
+      "class": "consumer"
+    },
+    "min": {
+      "class": "consumer"
+    },
+    "showLabel": {
+      "class": "consumer"
+    },
+    "showValue": {
+      "class": "consumer"
+    },
+    "size": {
+      "class": "consumer"
+    },
+    "thickness": {
+      "class": "consumer"
+    },
+    "value": {
+      "class": "consumer"
+    },
+    "valueText": {
+      "class": "consumer"
+    },
+    "variant": {
+      "class": "consumer"
+    }
+  },
+  "events": {},
+  "slots": {},
+  "methods": {}
+}

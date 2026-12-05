@@ -1,5 +1,10 @@
+import { MdTextField } from '../md-text-field/md-text-field';
+import { Build, h } from '@stencil/core';
 import { newSpecPage } from '@stencil/core/testing';
 import { MdNumberField } from './md-number-field';
+
+// Ordinary spec pages model the browser; explicit SSR tests opt in below.
+beforeEach(() => { Build.isServer = false; });
 
 async function create(html: string) {
   return newSpecPage({ components: [MdNumberField], html });
@@ -10,6 +15,8 @@ type Root = HTMLElement & {
   min?: number;
   max?: number;
   formatOptions?: Intl.NumberFormatOptions;
+  commitDraft: () => Promise<void>;
+  setCommittedValue: (value: number | null, preserveDraft?: boolean) => Promise<void>;
   stepUp: (times?: number) => Promise<void>;
   stepDown: (times?: number) => Promise<void>;
   setCustomValidity: (m: string) => Promise<void>;
@@ -138,6 +145,24 @@ describe('md-number-field', () => {
       typeIn(page, '12,50 €');
       await page.waitForChanges();
       expect((page.root as Root).value).toBe(12.5);
+    });
+
+    it('parses localized percent digits and the decimal separator from the active numbering system', async () => {
+      const page = await create('<md-number-field locale="en-US" value="0.05" max="0.1"></md-number-field>');
+      const root = page.root as Root;
+      const options = { style: 'percent', numberingSystem: 'arab' } as const;
+      root.formatOptions = options;
+      await page.waitForChanges();
+      const change = jest.fn();
+      root.addEventListener('mdChange', change);
+
+      typeIn(page, '١٢٫٥٪');
+      expect(display(page)).toBe('١٢٫٥٪');
+      expect(root.value).toBe(0.125);
+      await root.commitDraft();
+
+      expect(root.value).toBe(0.1);
+      expect(change).toHaveBeenCalledTimes(1);
     });
 
     it('a garbage paste is rejected silently — no state change, no events', async () => {
@@ -386,6 +411,28 @@ describe('md-number-field', () => {
       expect((page.root as Root).value).toBeNull();
     });
 
+    it('keeps a nonempty invalid draft pending through blur until it is explicitly cleared', async () => {
+      const page = await create('<md-number-field value="1.5" locale="en-US"></md-number-field>');
+      const root = page.root as Root;
+      const change = jest.fn();
+      root.addEventListener('mdChange', change);
+
+      typeIn(page, '-');
+      blurField(page);
+      await page.waitForChanges();
+      expect(display(page)).toBe('-');
+      expect(root.value).toBe(1.5);
+      expect(root.getAttribute('data-awc-number-draft')).toBe('invalid');
+      expect(change).not.toHaveBeenCalled();
+
+      typeIn(page, '');
+      expect(root.getAttribute('data-awc-number-draft')).toBe('');
+      await root.commitDraft();
+      expect(root.value).toBeNull();
+      expect(root.hasAttribute('data-awc-number-draft')).toBe(false);
+      expect(change).toHaveBeenCalledTimes(1);
+    });
+
     it('blur reformats, clamps, and commits with reason "input-blur"', async () => {
       const page = await create('<md-number-field locale="en-US" max="1000"></md-number-field>');
       const changeSpy = jest.fn();
@@ -405,6 +452,81 @@ describe('md-number-field', () => {
       blurField(page);
       await page.waitForChanges();
       expect((page.root as Root).value).toBe(15);
+    });
+
+    it('preserves untouched precision and out-of-range programmatic values through commit', async () => {
+      const page = await create('<md-number-field value="12.345" max="10" locale="en-US"></md-number-field>');
+      const root = page.root as Root;
+      root.formatOptions = { maximumFractionDigits: 1 };
+      await page.waitForChanges();
+      const change = jest.fn();
+      root.addEventListener('mdChange', change);
+
+      expect(display(page)).toBe('12.3');
+      keyOn(page, 'Enter');
+      blurField(page);
+      await root.commitDraft();
+
+      expect(root.value).toBe(12.345);
+      expect(display(page)).toBe('12.3');
+      expect(change).not.toHaveBeenCalled();
+    });
+
+    it('steps from the stored precision when the display was rounded', async () => {
+      const page = await create('<md-number-field value="1.25" locale="en-US"></md-number-field>');
+      const root = page.root as Root;
+      root.formatOptions = { maximumFractionDigits: 1 };
+      await page.waitForChanges();
+      expect(display(page)).toBe('1.3');
+
+      keyOn(page, 'ArrowUp');
+      expect(root.value).toBe(2.25);
+    });
+
+    it('preserves a localized draft across a format change and commits it once', async () => {
+      const page = await create('<md-number-field locale="de-DE"></md-number-field>');
+      const root = page.root as Root & { locale: string };
+      const change = jest.fn();
+      root.addEventListener('mdChange', change);
+
+      typeIn(page, '0012,50');
+      root.locale = 'en-US';
+      expect(display(page)).toBe('0012,50');
+      await root.commitDraft();
+      blurField(page);
+
+      expect(change).toHaveBeenCalledTimes(1);
+      expect(change.mock.calls[0][0].detail).toEqual({ value: 12.5, formattedValue: '12.5', reason: 'form-submit' });
+    });
+
+    it('discards an equal-valued draft on authoritative apply', async () => {
+      const page = await create('<md-number-field locale="de-DE" value="12.5"></md-number-field>');
+      const root = page.root as Root;
+      const change = jest.fn();
+      root.addEventListener('mdChange', change);
+      typeIn(page, '0012,50');
+      expect(root.value).toBe(12.5);
+      expect(display(page)).toBe('0012,50');
+
+      await root.setCommittedValue(12.5);
+      expect(display(page)).toBe('12,5');
+      expect(root.hasAttribute('data-awc-number-draft')).toBe(false);
+      await root.commitDraft();
+      expect(change).not.toHaveBeenCalled();
+    });
+
+    it('updates the committed baseline from a delayed acknowledgement while keeping a newer draft', async () => {
+      const page = await create('<md-number-field locale="de-DE" value="1"></md-number-field>');
+      const root = page.root as Root;
+      const change = jest.fn();
+      root.addEventListener('mdChange', change);
+      typeIn(page, '002,50');
+
+      await root.setCommittedValue(2.5, true);
+      expect(display(page)).toBe('002,50');
+      await root.commitDraft();
+      expect(display(page)).toBe('2,5');
+      expect(change).not.toHaveBeenCalled();
     });
 
     it('keyboard stepping emits mdInput AND mdChange together (reason "keyboard")', async () => {
@@ -561,5 +683,34 @@ describe('md-number-field', () => {
       );
       expect(page.root?.getAttribute('style')).toContain('--md-number-field-stepper-icon-size: 24px');
     });
+  });
+});
+
+
+describe('md-number-field nested SSR initialization', () => {
+  it('serializes initial child content before independent child upgrade', async () => {
+    const server = Build.isServer;
+    try {
+      Build.isServer = true;
+      const page = await newSpecPage({ components: [MdNumberField, MdTextField], hydrateServerSide: true,
+        template: () => h('md-number-field', { label: 'Target', value: 1.5, locale: 'de-DE' }), });
+      const field = (page.root!.shadowRoot ?? page.root!).querySelector('md-text-field')!;
+      expect(field.getAttribute('label')).toBe('Target');
+      expect(field.getAttribute('value')).toBe('1,5');
+    } finally { Build.isServer = server; }
+  });
+
+  it('does not reflect later client values onto the nested host', async () => {
+    const server = Build.isServer;
+    try {
+      Build.isServer = false;
+      const page = await newSpecPage({ components: [MdNumberField, MdTextField],
+        template: () => h('md-number-field', { label: 'Target', value: 1.5, locale: 'de-DE' }), });
+      const field = (page.root!.shadowRoot ?? page.root!).querySelector('md-text-field')!;
+      expect(field.hasAttribute('value')).toBe(false);
+      (page.root as HTMLMdNumberFieldElement).value = 2.5;
+      await page.waitForChanges();
+      expect(field.hasAttribute('value')).toBe(false);
+    } finally { Build.isServer = server; }
   });
 });

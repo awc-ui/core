@@ -1,0 +1,47 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "activeIndex": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Selection is a zero-based index or -1."
+    },
+    "labelBehavior": {
+      "class": "consumer"
+    },
+    "manualActivation": {
+      "class": "consumer"
+    },
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core uses integer density levels -4 through 0."
+    }
+  },
+  "events": {
+    "mdChange": {
+      "class": "command",
+      "cancel": "none"
+    }
+  },
+  "slots": {
+    "": {
+      "deferred": "Use direct keyed MdNavigationTab declarations."
+    }
+  },
+  "methods": {
+    "focusTab": {
+      "deferred": "Imperative focus by positional index awaits lifecycle qualification."
+    },
+    "select": {
+      "deferred": "Use ActiveIndex for href-less selection. The current route selects href destinations."
+    }
+  },
+  "hostAttributes": [
+    "role",
+    "data-tab-count"
+  ]
+}

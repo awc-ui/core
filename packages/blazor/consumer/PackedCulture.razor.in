@@ -1,0 +1,34 @@
+@page "/packed-culture"
+@rendermode __RENDER_MODE__
+@using System.Globalization
+
+<h1 id="packed-culture-runtime" data-renderer="@RendererInfo.Name"
+    data-dotnet-major="@Environment.Version.Major"
+    data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">Packed culture</h1>
+<section id="packed-culture" dir="@(CultureInfo.CurrentCulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
+    <MdTextField Label="Title" @bind-Value="_title" />
+    <MdSelect @ref="_amountField" TValue="decimal" Label="Amount" @bind-Value="_amount" Options="_options" />
+    <button type="button" @onclick="Reset">Reset localized fields</button>
+</section>
+<output id="current-culture">@CultureInfo.CurrentCulture.Name</output>
+<output id="current-title">@_title</output>
+<output id="current-amount">@_amount.ToString(CultureInfo.InvariantCulture)</output>
+<output id="localized-amount">@_amount.ToString(CultureInfo.CurrentCulture)</output>
+
+@code {
+    private static readonly IReadOnlyList<MdSelectOptionData<decimal>> _options =
+    [
+        new(1.5m) { Label = "Initial amount" },
+        new(2.75m) { Label = "Updated amount" },
+    ];
+
+    private MdSelect<decimal>? _amountField;
+    private string? _title = "Initial";
+    private decimal _amount = 1.5m;
+
+    private async Task Reset()
+    {
+        _title = "Initial";
+        await _amountField!.ResetAsync(1.5m);
+    }
+}

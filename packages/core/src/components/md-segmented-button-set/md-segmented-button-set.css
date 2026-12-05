@@ -4,11 +4,33 @@
    ========================================================== */
 
 :host {
-  display: inline-grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
+  display: inline-block;
+  max-inline-size: 100%;
   box-sizing: border-box;
   vertical-align: middle;
+}
+
+.md-segmented-button-set__segments {
+  display: grid;
+  grid-auto-flow: column;
+  /* Keep labels intact when an inline group is narrower than its members. */
+  grid-auto-columns: minmax(max-content, 1fr);
+  overflow-x: auto;
+  isolation: isolate;
+}
+
+/* Keep the overlap in the set and independent of the disabled state. */
+::slotted(md-segmented-button:not(.md-segmented-button--first)) {
+  margin-inline-start: -1px;
+}
+
+/* Opaque segment backgrounds must not paint over an enabled neighbor's divider. */
+::slotted(md-segmented-button:not(.md-segmented-button--disabled)) {
+  z-index: 1;
+}
+
+::slotted(md-segmented-button:focus-visible) {
+  z-index: 2;
 }
 
 @media (prefers-reduced-motion: reduce) {

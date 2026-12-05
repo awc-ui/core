@@ -1,0 +1,14 @@
+@page "/control-roots/{Record}"
+@using Awc.Blazor.Prototype.Client.Components
+
+<h1>Separate interactive roots for @Record</h1>
+<nav aria-label="Probe records">
+    <a href="/control-roots/alpha">Record alpha</a>
+    <a href="/control-roots/beta">Record beta</a>
+</nav>
+<ControlRootProbe Scope="server" Record="@Record" @rendermode="new InteractiveServerRenderMode()" />
+<ControlRootProbe Scope="wasm" Record="@Record" @rendermode="new InteractiveWebAssemblyRenderMode()" />
+
+@code {
+    [Parameter] public string Record { get; set; } = "";
+}

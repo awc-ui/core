@@ -16,7 +16,7 @@ import { stackSeries } from './geometry';
 import type { BarLabel, HoverPoint, HoverSeries, LegendItem, Rect, RenderScene, SceneBar, SceneSegment, TextItem } from './scene';
 import { axisLineWithBreaks, breakBandSegments, dashPattern, estimateLegendRows, titlePlacement, type EngineTheme } from './layout';
 import { onColorFor } from './color';
-import { chevronTipDepth } from './renderer-canvas';
+import { chevronTipDepth, chevronInset } from './renderer-canvas';
 
 export interface BarSeriesSpec {
   label: string;
@@ -642,7 +642,7 @@ export function computeBarLayout(
       // ribbon. The tip/notch depth comes from the (unchanged) thickness, so both
       // edges pull back together and the V-shaped gap between neighbours stays
       // uniform. Clamped so a short segment keeps most of its length.
-      const chevInset = spec.chevron ? Math.min(barW * 0.03, 5, Math.abs(p1 - p0) * 0.35) : 0;
+      const chevInset = spec.chevron ? chevronInset(barW, Math.abs(p1 - p0)) : 0;
       // A chevron's drawn point overflows its rect by the tip depth, and the
       // rect is itself pulled back by half the inset. The hover marker belongs
       // ON that point: left at the plain value edge it floats behind the arrow,
@@ -675,6 +675,7 @@ export function computeBarLayout(
         bar = { x: barStart, y, w: barW, h, color: s.pointColors?.[i] ?? s.color, radius, seriesIndex: si, dataIndex: i, horizontal: false, arrow: spec.chevron ? (positive ? 1 : -1) : undefined, notch: spec.chevron ? !atBaseline : undefined };
         byIndex[i] = { x: barStart + barW / 2, y: (positive ? Math.min(p0, p1) - chevLead : Math.max(p0, p1) + chevLead), value: rawNum, color: bar.color, ...(isRange ? { low: band[0], high: band[1] } : null) };
       }
+      if (spec.barWidth != null && !s.overlay) bar.widthLimit = { pixels: Math.max(1, spec.barWidth), slot: autoW, inset: chevInset };
       bars.push(...splitBar(bar));
 
       if (spec.showLabels && isRange) {
@@ -1148,6 +1149,8 @@ function radialScene(
     legend,
     legendPosition: spec.legend,
     polar: true,
+    radialBounds: { x: cx - R, y: cy - R, width: R * 2, height: R * 2 },
+    radialInset: 8 + valueGutter,
     // Radii, not positions along an axis: the engine resolves a polar hover by
     // how far the pointer is from the centre, which is exactly which ring it is
     // over.

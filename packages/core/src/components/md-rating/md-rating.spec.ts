@@ -116,6 +116,39 @@ describe('md-rating', () => {
       expect(slider?.getAttribute('tabindex')).toBe('0');
     });
 
+    it('updates the slider name only when the effective host label changes', async () => {
+      const page = await create(`
+        <span id="first">First book</span>
+        <span id="second">Second book</span>
+        <md-rating value="3" aria-label="Book rating" aria-labelledby="first"></md-rating>
+      `);
+      const host = page.root!;
+      const slider = host.shadowRoot!.querySelector('[role="slider"]')!;
+      const render = jest.spyOn(page.rootInstance, 'render');
+      expect(slider.getAttribute('aria-label')).toBe('First book');
+
+      host.setAttribute('aria-label', 'New fallback');
+      await page.waitForChanges();
+      expect(render).not.toHaveBeenCalled();
+
+      host.setAttribute('aria-labelledby', 'second');
+      await page.waitForChanges();
+      expect(slider.getAttribute('aria-label')).toBe('Second book');
+
+      host.removeAttribute('aria-labelledby');
+      await page.waitForChanges();
+      expect(slider.getAttribute('aria-label')).toBe('New fallback');
+
+      host.setAttribute('aria-label', 'Current book');
+      await page.waitForChanges();
+      expect(slider.getAttribute('aria-label')).toBe('Current book');
+
+      host.removeAttribute('aria-label');
+      await page.waitForChanges();
+      expect(slider.getAttribute('aria-label')).toBe('Rating');
+      expect(slider.getAttribute('aria-valuenow')).toBe('3');
+    });
+
     it('exposes parts', async () => {
       const page = await create('<md-rating value="3"></md-rating>');
       const shadow = page.root?.shadowRoot;

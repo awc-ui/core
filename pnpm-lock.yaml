@@ -48,7 +48,7 @@ patchedDependencies:
     hash: tg6fxsxmyxxvo7wjre7oitcbwi
     path: patches/@nuxt__devtools@3.4.1.patch
   '@stencil/core@4.44.0':
-    hash: fintessoyam74euksu44ycsdau
+    hash: 6pooudfza6rrorbtzefhciuxvm
     path: patches/@stencil__core@4.44.0.patch
   braces@3.0.3:
     hash: i2xhy6322d5qixisiobs73zcfe
@@ -126,7 +126,7 @@ importers:
         version: link:../../packages/react
       '@stencil/react-output-target':
         specifier: 1.6.1
-        version: 1.6.1(@stencil/core@4.44.0(patch_hash=fintessoyam74euksu44ycsdau))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 1.6.1(@stencil/core@4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react:
         specifier: ^18.2.0
         version: 18.3.1
@@ -518,7 +518,7 @@ importers:
         version: 5.3.0
       '@stencil/react-output-target':
         specifier: 1.6.1
-        version: 1.6.1(@stencil/core@4.44.0(patch_hash=fintessoyam74euksu44ycsdau))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+        version: 1.6.1(@stencil/core@4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       material-symbols:
         specifier: ^0.40.2
         version: 0.40.2
@@ -2271,6 +2271,19 @@ importers:
         specifier: ~5.9.3
         version: 5.9.3
 
+  apps/test-blazor:
+    dependencies:
+      '@awc-ui/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      material-symbols:
+        specifier: ^0.40.2
+        version: 0.40.2
+    devDependencies:
+      '@awc-ui/blazor':
+        specifier: workspace:*
+        version: link:../../packages/blazor
+
   apps/test-html:
     dependencies:
       '@awc-ui/core':
@@ -2472,6 +2485,36 @@ importers:
         version: 0.15.1
     publishDirectory: dist
 
+  packages/blazor:
+    devDependencies:
+      '@awc-ui/core':
+        specifier: workspace:*
+        version: link:../core
+      '@playwright/test':
+        specifier: 1.62.1
+        version: 1.62.1
+      ajv:
+        specifier: ^8.20.0
+        version: 8.20.0
+      esbuild:
+        specifier: ^0.25.12
+        version: 0.25.12
+      fflate:
+        specifier: ^0.8.3
+        version: 0.8.3
+      jsdom:
+        specifier: ^22.1.0
+        version: 22.1.0
+      material-symbols:
+        specifier: 0.40.2
+        version: 0.40.2
+      parse5:
+        specifier: ^8.0.1
+        version: 8.0.1
+      typescript:
+        specifier: ^5.4.0
+        version: 5.4.5
+
   packages/core:
     devDependencies:
       '@awc-ui/tokens':
@@ -2482,16 +2525,16 @@ importers:
         version: 11.2.0(size-limit@11.2.0)
       '@stencil/angular-output-target':
         specifier: ^0.9.0
-        version: 0.9.1(@stencil/core@4.44.0(patch_hash=fintessoyam74euksu44ycsdau))
+        version: 0.9.1(@stencil/core@4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm))
       '@stencil/core':
         specifier: ^4.20.0
-        version: 4.44.0(patch_hash=fintessoyam74euksu44ycsdau)
+        version: 4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm)
       '@stencil/react-output-target':
         specifier: ^1.6.1
-        version: 1.6.2(@stencil/core@4.44.0(patch_hash=fintessoyam74euksu44ycsdau))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 1.6.2(@stencil/core@4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       '@stencil/vue-output-target':
         specifier: ^0.8.8
-        version: 0.8.9(@stencil/core@4.44.0(patch_hash=fintessoyam74euksu44ycsdau))
+        version: 0.8.9(@stencil/core@4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm))
       '@types/jest':
         specifier: ^29.5.0
         version: 29.5.14
@@ -2522,6 +2565,12 @@ importers:
       jsdom:
         specifier: ^22.1.0
         version: 22.1.0
+      lightningcss:
+        specifier: 1.33.0
+        version: 1.33.0
+      magic-string:
+        specifier: 0.30.21
+        version: 0.30.21
       monocart-coverage-reports:
         specifier: ^2.12.9
         version: 2.12.9
@@ -2552,7 +2601,7 @@ importers:
     dependencies:
       '@stencil/react-output-target':
         specifier: ^1.6.1
-        version: 1.6.2(@stencil/core@4.44.0(patch_hash=fintessoyam74euksu44ycsdau))(@types/react@18.2.79)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+        version: 1.6.2(@stencil/core@4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm))(@types/react@18.2.79)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
       html-react-parser:
         specifier: ^5.2.17
         version: 5.2.17(@types/react@18.2.79)(react@19.3.0)
@@ -22380,11 +22429,11 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@stencil/angular-output-target@0.9.1(@stencil/core@4.44.0(patch_hash=fintessoyam74euksu44ycsdau))':
+  '@stencil/angular-output-target@0.9.1(@stencil/core@4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm))':
     dependencies:
-      '@stencil/core': 4.44.0(patch_hash=fintessoyam74euksu44ycsdau)
+      '@stencil/core': 4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm)
 
-  '@stencil/core@4.44.0(patch_hash=fintessoyam74euksu44ycsdau)':
+  '@stencil/core@4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm)':
     optionalDependencies:
       '@rollup/rollup-darwin-arm64': 4.44.0
       '@rollup/rollup-darwin-x64': 4.44.0
@@ -22395,10 +22444,10 @@ snapshots:
       '@rollup/rollup-win32-arm64-msvc': 4.44.0
       '@rollup/rollup-win32-x64-msvc': 4.44.0
 
-  '@stencil/react-output-target@1.6.1(@stencil/core@4.44.0(patch_hash=fintessoyam74euksu44ycsdau))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
+  '@stencil/react-output-target@1.6.1(@stencil/core@4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm))(@types/react@18.3.31)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)':
     dependencies:
       '@lit/react': 1.0.8(@types/react@18.3.31)
-      '@stencil/core': 4.44.0(patch_hash=fintessoyam74euksu44ycsdau)
+      '@stencil/core': 4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm)
       html-react-parser: 5.2.17(@types/react@18.3.31)(react@18.3.1)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -22407,10 +22456,10 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@stencil/react-output-target@1.6.2(@stencil/core@4.44.0(patch_hash=fintessoyam74euksu44ycsdau))(@types/react@18.2.79)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@stencil/react-output-target@1.6.2(@stencil/core@4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm))(@types/react@18.2.79)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@lit/react': 1.0.8(@types/react@18.2.79)
-      '@stencil/core': 4.44.0(patch_hash=fintessoyam74euksu44ycsdau)
+      '@stencil/core': 4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm)
       html-react-parser: 5.2.17(@types/react@18.2.79)(react@19.3.0)
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
@@ -22419,10 +22468,10 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@stencil/react-output-target@1.6.2(@stencil/core@4.44.0(patch_hash=fintessoyam74euksu44ycsdau))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
+  '@stencil/react-output-target@1.6.2(@stencil/core@4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
       '@lit/react': 1.0.8(@types/react@19.3.0)
-      '@stencil/core': 4.44.0(patch_hash=fintessoyam74euksu44ycsdau)
+      '@stencil/core': 4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm)
       html-react-parser: 5.2.17(@types/react@19.3.0)(react@19.3.0)
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
@@ -22431,9 +22480,9 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@stencil/vue-output-target@0.8.9(@stencil/core@4.44.0(patch_hash=fintessoyam74euksu44ycsdau))':
+  '@stencil/vue-output-target@0.8.9(@stencil/core@4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm))':
     dependencies:
-      '@stencil/core': 4.44.0(patch_hash=fintessoyam74euksu44ycsdau)
+      '@stencil/core': 4.44.0(patch_hash=6pooudfza6rrorbtzefhciuxvm)
 
   '@storybook/addon-a11y@10.5.9(storybook@10.5.9(@types/react@18.3.31)(prettier@3.9.6)(react@18.3.1))':
     dependencies:

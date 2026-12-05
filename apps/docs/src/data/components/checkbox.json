@@ -131,7 +131,12 @@
       "params": "message: string"
     }
   ],
-  "slots": [],
+  "slots": [
+    {
+      "name": "awc-browser-placeholder",
+      "description": "Reserved static readout (label provided externally)"
+    }
+  ],
   "cssParts": [
     {
       "name": "target",

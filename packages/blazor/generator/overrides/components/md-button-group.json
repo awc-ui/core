@@ -1,0 +1,28 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "hostAttributes": ["role", "tabindex", "aria-orientation"],
+  "properties": {
+    "density": { "class": "consumer" },
+    "fullWidth": { "class": "consumer" },
+    "required": { "class": "consumer" },
+    "selectionMode": { "class": "consumer" },
+    "shape": { "class": "consumer" },
+    "size": { "class": "consumer" },
+    "variant": { "class": "consumer" }
+  },
+  "events": {
+    "mdSelectionChange": {
+      "class": "command",
+      "cancel": "none",
+      "detail": "{ values: string[]; added: string[]; removed: string[] }",
+      "docs": "Reports a committed selection change with its ordered values, additions and removals. Structural changes and activations that keep the same selection do not raise a callback.",
+      "reason": "Project the ordered selection and delta arrays. The original DOM event stays in the browser."
+    }
+  },
+  "slots": {
+    "": { "deferred": "Use Items to supply typed text and icon buttons. Arbitrary Razor children are deferred." }
+  },
+  "methods": {}
+}

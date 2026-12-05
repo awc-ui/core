@@ -1,0 +1,99 @@
+using System.Net;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.Hosting.Server;
+using Microsoft.AspNetCore.Hosting.Server.Features;
+using Microsoft.Extensions.Options;
+
+const string scheme = "HostCookie";
+const string cookieName = "packed-consumer-host";
+const string application = "PackedConsumer.HostPolicy";
+const string environment = "ConsumerStaging";
+const string setting = "host-owned-value";
+const string payload = "host-policy-round-trip";
+
+var keyDirectory = new DirectoryInfo(Path.GetFullPath("host-keys"));
+keyDirectory.Create();
+var baseline = await ProbeAsync(registerLibrary: false, protectedByBaseline: null);
+Require(keyDirectory.EnumerateFiles("key-*.xml").Any(), "The host key store received no key.");
+var registered = await ProbeAsync(registerLibrary: true, baseline.Protected);
+Require(baseline.Settings == registered.Settings, "Effective host settings changed after registration.");
+Require(registered.Settings == (scheme, cookieName, application, environment, environment, setting),
+    "The host did not use its custom settings.");
+Console.WriteLine("PASS: effective authentication, Data Protection and environment/configuration are preserved.");
+
+async Task<((string?, string?, string?, string, string, string?) Settings, string Protected)> ProbeAsync(
+    bool registerLibrary, string? protectedByBaseline)
+{
+    var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = environment });
+    builder.WebHost.UseUrls("http://127.0.0.1:0");
+    builder.Configuration.AddInMemoryCollection(new Dictionary<string, string?> { ["Host:Setting"] = setting });
+    builder.Services.AddAuthentication(scheme).AddCookie(scheme, options =>
+    {
+        options.Cookie.Name = cookieName;
+        options.LoginPath = "/custom-sign-in";
+        options.Events.OnRedirectToLogin = context =>
+        {
+            context.Response.Redirect(context.RedirectUri);
+            return Task.CompletedTask;
+        };
+    });
+    builder.Services.AddAuthorization();
+    builder.Services.AddDataProtection().SetApplicationName(application).PersistKeysToFileSystem(keyDirectory);
+
+    if (registerLibrary)
+        builder.Services.AddAwcBlazor();
+
+    await using var app = builder.Build();
+    app.UseAuthentication();
+    app.UseAuthorization();
+    app.MapGet("/sign-in", async (HttpContext context) =>
+        await context.SignInAsync(new ClaimsPrincipal(
+            new ClaimsIdentity([new Claim(ClaimTypes.Name, "consumer")], scheme))));
+    app.MapGet("/whoami", (HttpContext context) => context.User.Identity?.Name).RequireAuthorization();
+
+    await app.StartAsync();
+    try
+    {
+        var services = app.Services;
+        var address = services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.Single();
+        using var handler = new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false, UseProxy = false };
+        using var client = new HttpClient(handler) { BaseAddress = new Uri(address) };
+        using var anonymous = await client.GetAsync("/whoami");
+        Require(anonymous.StatusCode == HttpStatusCode.Redirect
+            && anonymous.Headers.Location?.AbsolutePath == "/custom-sign-in",
+            "The default challenge did not use the host login path.");
+        using var signIn = await client.GetAsync("/sign-in");
+        Require(signIn.StatusCode == HttpStatusCode.OK, "Default sign-in did not use the host cookie handler.");
+        var cookie = signIn.Headers.GetValues("Set-Cookie").Single().Split(';')[0];
+        Require(cookie.StartsWith(cookieName + "=", StringComparison.Ordinal), "The host cookie name changed.");
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/whoami");
+        request.Headers.Add("Cookie", cookie);
+        using var authenticated = await client.SendAsync(request);
+        Require(await authenticated.Content.ReadAsStringAsync() == "consumer", "The host cookie did not authenticate.");
+
+        var protector = services.GetRequiredService<IDataProtectionProvider>().CreateProtector("HostPolicy");
+        var protectedValue = protector.Protect(payload);
+        Require(protector.Unprotect(protectedValue) == payload, "Data Protection round-trip failed.");
+        if (protectedByBaseline is not null)
+            Require(protector.Unprotect(protectedByBaseline) == payload, "The registered host could not read the baseline key.");
+
+        var defaultScheme = await services.GetRequiredService<IAuthenticationSchemeProvider>().GetDefaultAuthenticateSchemeAsync();
+        return ((defaultScheme?.Name, services.GetRequiredService<IOptionsMonitor<CookieAuthenticationOptions>>()
+            .Get(scheme).Cookie.Name, services.GetRequiredService<IOptions<DataProtectionOptions>>().Value.ApplicationDiscriminator,
+            app.Environment.EnvironmentName, services.GetRequiredService<IHostEnvironment>().EnvironmentName,
+            app.Configuration["Host:Setting"]), protectedValue);
+    }
+    finally
+    {
+        await app.StopAsync();
+    }
+}
+
+static void Require(bool condition, string message)
+{
+    if (!condition)
+        throw new InvalidOperationException(message);
+}

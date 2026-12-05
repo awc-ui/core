@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awc-ui.dev/schemas/blazor/qualification-result.schema.json",
+  "title": "Awc.Blazor qualification results",
+  "description": "Test results joined to qualification-matrix rows by key (AD-19). Frozen interface (AD-20).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["results"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "packageDigests": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["Awc.Blazor", "Awc.Blazor.Ssr"],
+      "properties": {
+        "Awc.Blazor": { "$ref": "#/$defs/digest" },
+        "Awc.Blazor.Ssr": { "$ref": "#/$defs/digest" }
+      }
+    },
+    "manualChecks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/manualCheck" }
+    },
+    "results": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/result" }
+    }
+  },
+  "$defs": {
+    "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "manualCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "outcome", "executedAt", "procedure"],
+      "properties": {
+        "profile": { "enum": ["nvda-firefox-windows", "voiceover-safari-macos", "voiceover-safari-ios", "physical-android"] },
+        "outcome": { "enum": ["passed", "failed"] },
+        "executedAt": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(\\.\\d+)?Z$" },
+        "procedure": { "type": "string", "minLength": 1 },
+        "zoom200Passed": { "type": "boolean" }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rowKey", "test", "outcome", "source", "executedAt"],
+      "properties": {
+        "rowKey": { "type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$" },
+        "test": { "type": "string", "minLength": 1 },
+        "outcome": { "enum": ["passed", "failed", "skipped"] },
+        "source": { "enum": ["CI", "manual record"] },
+        "executedAt": { "type": "string", "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(\\.\\d+)?Z$", "description": "ISO 8601, UTC. The pattern bounds each field; the result test also round-trips the date, which rejects days that do not exist in their month." },
+        "procedure": { "type": "string", "minLength": 1, "description": "Required for a manual record, and only there: how it was executed." },
+        "run": { "type": "string", "minLength": 1, "description": "Required for a CI result, and only there: the CI run that produced it." }
+      },
+      "if": { "required": ["source"], "properties": { "source": { "const": "CI" } } },
+      "then": { "required": ["run"], "properties": { "run": {}, "procedure": false } },
+      "else": { "required": ["procedure"], "properties": { "procedure": {}, "run": false } }
+    }
+  }
+}

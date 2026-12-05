@@ -1,0 +1,88 @@
+{
+  "$comment": "Story 8.2a. Shell-only Interactive Server preview. Value is a finite numeric commit. A nullable model's null displays as zero, which Core omits from FormData.",
+  "mode": "shell",
+  "base": "MdInputBase",
+  "typeParameter": "TValue",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "defaultValue": {
+      "class": "consumer"
+    },
+    "density": {
+      "class": "consumer"
+    },
+    "disabled": {
+      "class": "consumer"
+    },
+    "emptyIcon": {
+      "class": "consumer"
+    },
+    "getLabel": {
+      "deferred": "A browser-resident label callback cannot be transported as presentation data."
+    },
+    "hover": {
+      "class": "consumer"
+    },
+    "icon": {
+      "class": "consumer"
+    },
+    "max": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core renders one item per whole maximum."
+    },
+    "name": {
+      "class": "semantic",
+      "owner": "forms",
+      "parameter": false
+    },
+    "outlineEmpty": {
+      "class": "consumer"
+    },
+    "precision": {
+      "class": "consumer",
+      "type": "double",
+      "reason": "Core's supported step sizes are exactly 1 and 0.5."
+    },
+    "ratingLabel": {
+      "class": "consumer"
+    },
+    "readonly": {
+      "class": "consumer",
+      "name": "ReadOnly"
+    },
+    "showValueLabel": {
+      "class": "consumer"
+    },
+    "size": {
+      "class": "consumer"
+    },
+    "softDisabled": {
+      "class": "consumer"
+    },
+    "value": {
+      "class": "bound"
+    }
+  },
+  "events": {
+    "mdChange": {
+      "class": "value",
+      "cancel": "none",
+      "parameter": false
+    },
+    "mdHover": {
+      "class": "notification",
+      "frequency": "latest",
+      "cancel": "none",
+      "detail": "double?",
+      "reason": "Core sends a number while hovering and null on leave."
+    }
+  },
+  "slots": {},
+  "methods": {
+    "focusRating": {
+      "name": "FocusAsync"
+    }
+  }
+}

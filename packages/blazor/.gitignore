@@ -1,0 +1,12 @@
+# .NET build, test, and pack output
+bin/
+obj/
+TestResults/
+artifacts/
+
+# Script build output (client/build.mjs writes src/Awc.Blazor/wwwroot/dist/;
+# the old top-level dist/ is no longer written)
+dist/
+
+# Interrupted metadata writes (stencil-output-target.ts)
+metadata/*.tmp

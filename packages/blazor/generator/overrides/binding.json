@@ -1,0 +1,25 @@
+{
+  "$comment": "The one binding table (AD-3). Seeded from Angular's four valueAccessorConfigs groups in packages/core/stencil.config.ts plus its hand-written switch, radio, and multi-select accessors in packages/angular/src/directives/; Vue is not a source. Each entry names the bound Core property and the event that carries the value; the wire type comes from the metadata property. The generator validates every entry against metadata/awc-components.json.",
+  "bindings": {
+    "md-stepper": { "property": "activeKey", "event": "mdStepChange", "source": "BMAD 10.4: parent active step keyed by registration" },
+    "md-tabs": { "property": "activeTabIndex", "event": "mdTabChange", "source": "BMAD 10.1: Core-owned tab selection; structural shifts use nonEdit" },
+    "md-accordion": { "property": "value", "event": "mdToggle", "source": "BMAD 9.2: parent expansion keyed by direct items" },
+    "md-text-field": { "property": "value", "event": "mdInput", "source": "stencil.config.ts valueAccessorConfigs type text" },
+    "md-autocomplete": { "property": "value", "event": "mdChange", "source": "BMAD 8.1a: Core committed selection event" },
+    "md-search": { "property": "value", "event": "mdInput", "source": "BMAD 8.1b: Core immediate search query edits" },
+    "md-otp-field": { "property": "value", "event": "mdInput", "source": "stencil.config.ts valueAccessorConfigs type text" },
+    "md-select": { "property": "value", "event": "mdChange", "source": "stencil.config.ts valueAccessorConfigs type select" },
+    "md-segmented-button-set": { "property": "value", "event": "mdChange", "source": "Core controlled selection; the Blazor adapter reads the host's internal commit event" },
+    "md-date-picker": { "property": "value", "event": "mdChange", "source": "stencil.config.ts valueAccessorConfigs type select" },
+    "md-time-picker": { "property": "value", "event": "mdChange", "source": "stencil.config.ts valueAccessorConfigs type select" },
+    "md-checkbox": { "property": "checked", "event": "mdChange", "source": "stencil.config.ts valueAccessorConfigs type boolean" },
+    "md-rating": { "property": "value", "event": "mdChange", "source": "stencil.config.ts valueAccessorConfigs type number" },
+    "md-slider": { "property": "value", "event": "mdChange", "source": "stencil.config.ts valueAccessorConfigs type number" },
+    "md-color-picker": { "property": "value", "event": "mdChange", "source": "BMAD 8.5c Core commit event with a canonical hex value" },
+    "md-transfer-list": { "property": "value", "event": "mdChange", "source": "BMAD 8.6 Core target sequence" },
+    "md-number-field": { "property": "value", "event": "mdChange", "source": "stencil.config.ts valueAccessorConfigs type number" },
+    "md-switch": { "property": "selected", "event": "mdChange", "source": "angular switch-value-accessor.ts" },
+    "md-radio": { "property": "checked", "event": "mdChange", "source": "angular radio-value-accessor.ts" },
+    "md-multi-select": { "property": "value", "event": "mdChange", "source": "angular multi-select-value-accessor.ts" }
+  }
+}

@@ -247,6 +247,14 @@
       "params": ""
     },
     {
+      "name": "commitDraft",
+      "params": ""
+    },
+    {
+      "name": "setCommittedValue",
+      "params": "value: number | null, preserveDraft = false"
+    },
+    {
       "name": "stepUp",
       "params": "times: number = 1"
     },
@@ -316,7 +324,7 @@
     {
       "name": "MdNumberFieldChangeReason",
       "kind": "type",
-      "body": "| 'input-change' | 'input-clear' | 'input-blur' | 'keyboard' | 'increment-press' | 'decrement-press' | 'wheel' | 'none'"
+      "body": "| 'input-change' | 'input-clear' | 'input-blur' | 'form-submit' | 'keyboard' | 'increment-press' | 'decrement-press' | 'wheel' | 'none'"
     }
   ],
   "eventPayloads": [

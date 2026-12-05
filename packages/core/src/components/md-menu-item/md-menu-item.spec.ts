@@ -7,6 +7,27 @@ async function createItem(html: string): Promise<SpecPage> {
 
 describe('md-menu-item', () => {
   afterEach(() => { jest.useRealTimers(); });
+  it('cancels a checkbox activation before changing selection or emitting a command', async () => {
+    const page = await createItem('<md-menu-item type="checkbox" keep-open></md-menu-item>');
+    const item = page.root!;
+    const activation = jest.fn((event: Event) => event.preventDefault());
+    const command = jest.fn();
+    item.addEventListener('awc-menu-before-activate', activation);
+    item.addEventListener('mdClick', command);
+
+    item.click();
+    await page.waitForChanges();
+    expect(activation).toHaveBeenCalledTimes(1);
+    expect(page.rootInstance.selected).toBe(false);
+    expect(command).not.toHaveBeenCalled();
+
+    item.removeEventListener('awc-menu-before-activate', activation);
+    item.click();
+    await page.waitForChanges();
+    expect(page.rootInstance.selected).toBe(true);
+    expect(command).toHaveBeenCalledTimes(1);
+  });
+
   // ── Rendering ──
 
   it('renders with defaults', async () => {

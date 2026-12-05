@@ -29,6 +29,7 @@
    SLOTS:
      leading-icon  Custom leading icon (replaces icon prop)
      trailing-icon Custom trailing icon (replaces trailingIcon prop)
+     awc-browser-placeholder  Reserved static readout
 
    RTL:
      Layout uses CSS logical properties throughout, so leading/
@@ -38,9 +39,11 @@
    ========================================================== */
 
 :host {
-  --_container-color: var(--md-button-container-color, transparent);
-  --_label-color: var(--md-button-label-color, var(--md-sys-color-primary));
+  --_density: var(--md-sys-density-scale, 0);
+  --_container-color: var(--md-button-container-color, var(--_surface));
+  --_surface: transparent;
   --_state-layer-color: var(--md-sys-color-primary);
+  --_label-color: var(--md-button-label-color, var(--_state-layer-color));
   --_container-elevation: var(--md-sys-elevation-0, none);
   --_icon-size: var(--md-button-icon-size, 18px);
 
@@ -53,7 +56,7 @@
      buttons narrow, not just content-wide ones. Unchanged at density 0. */
   --_min-width: var(
     --md-button-min-width,
-    max(40px, calc(var(--_size-min-width, 48px) + var(--md-sys-density-scale, 0) * 4px))
+    max(40px, calc(var(--_size-min-width, 48px) + var(--_density) * 4px))
   );
   --_max-width: var(--md-button-max-width, none);
   --_height: var(--md-button-height, auto);
@@ -62,7 +65,7 @@
      usable. density-scale is 0 by default so the per-size height is unchanged. */
   --_min-height: var(
     --md-button-min-height,
-    max(24px, calc(var(--_size-min-height, 32px) + var(--md-sys-density-scale, 0) * 4px))
+    max(24px, calc(var(--_size-min-height, 32px) + var(--_density) * 4px))
   );
 
   display: inline-flex;
@@ -105,93 +108,96 @@
    1. SIZE
    XS (32px) · SM (40px, default) · MD (48px) · LG (56px) · XL (96px)
    ========================================================== */
-/* Icon<->label gap tapers with density like the rest of the button: the
-   container height and icon already shrink per rung, so a frozen gap made
-   compact buttons read as loosely spaced. Each tier halves across the range
-   (rate = base/8 per rung), floored at half its base. */
+/* The icon and gap taper by one eighth of their base per density rung.
+   Padding tapers by one sixteenth. Each is floored at half its base. */
+:host(:is(.md-button--xs, .md-button--sm, .md-button--md, .md-button--lg, .md-button--xl)) {
+  --_half-taper: max(0.5, calc(1 + var(--_density) / 8));
+  --_icon-size: var(--md-button-icon-size, calc(var(--_base-icon) * var(--_half-taper)));
+  padding: 0 calc(var(--_inset) * max(0.5, calc(1 + var(--_density) / 16)));
+  gap: calc(var(--_gap) * var(--_half-taper));
+}
 :host(.md-button--xs) {
-  --_icon-size: var(--md-button-icon-size, max(10px, calc(20px + var(--md-sys-density-scale, 0) * 2.5px)));
+  --_connected-corner: 4px;
+  --_shape-square: var(--md-sys-shape-corner-small, 8px);
+  --_shape-pressed: var(--md-sys-shape-corner-extra-small, 4px);
+  --_base-icon: 20px;
   --_shape-round: 16px;
   --_size-min-height: 32px;
   --_size-min-width: 48px;
-  /* 25% across the density range, floored at half. At 50% the inset shrank
-     faster than the button did — a -4 sm button was still 24px tall but had
-     only 8px of side padding, which read crammed. */
-  padding: 0 max(6px, calc(12px + var(--md-sys-density-scale, 0) * 0.75px));
-  gap: max(2px, calc(4px + var(--md-sys-density-scale, 0) * 0.5px));
+  --_inset: 12px;
+  --_gap: 4px;
   font-family: var(--md-sys-typescale-label-medium-font-family, Roboto, sans-serif);
-  font-size: max(10px, calc(12px + var(--md-sys-density-scale, 0) * 0.5px));
+  font-size: max(10px, calc(12px + var(--_density) * 0.5px));
   font-weight: var(--md-sys-typescale-label-medium-font-weight, 500);
   letter-spacing: var(--md-sys-typescale-label-medium-letter-spacing, 0.5px);
-  line-height: max(14px, calc(16px + var(--md-sys-density-scale, 0) * 0.5px));
+  line-height: max(14px, calc(16px + var(--_density) * 0.5px));
 }
 
 :host(.md-button--sm) {
-  --_icon-size: var(--md-button-icon-size, max(10px, calc(20px + var(--md-sys-density-scale, 0) * 2.5px)));
-  --_shape-round: 20px;
+  --_connected-corner: 8px;
+  --_shape-square: var(--md-sys-shape-corner-medium, 12px);
+  --_shape-pressed: var(--md-sys-shape-corner-small, 8px);
+  --_base-icon: 20px;
   --_size-min-height: 40px;
   --_size-min-width: 58px;
-  /* 25% across the density range, floored at half. At 50% the inset shrank
-     faster than the button did — a -4 sm button was still 24px tall but had
-     only 8px of side padding, which read crammed. */
-  padding: 0 max(8px, calc(16px + var(--md-sys-density-scale, 0) * 1px));
-  gap: max(4px, calc(8px + var(--md-sys-density-scale, 0) * 1px));
+  --_inset: 16px;
+  --_gap: 8px;
   font-family: var(--md-sys-typescale-label-large-font-family, Roboto, sans-serif);
-  font-size: max(12px, calc(14px + var(--md-sys-density-scale, 0) * 0.5px));
+  font-size: max(12px, calc(14px + var(--_density) * 0.5px));
   font-weight: var(--md-sys-typescale-label-large-font-weight, 500);
   letter-spacing: var(--md-sys-typescale-label-large-letter-spacing, 0.1px);
-  line-height: max(16px, calc(20px + var(--md-sys-density-scale, 0) * 1px));
+  line-height: max(16px, calc(20px + var(--_density) * 1px));
 }
 
 :host(.md-button--md) {
-  --_icon-size: var(--md-button-icon-size, max(12px, calc(24px + var(--md-sys-density-scale, 0) * 3px)));
+  --_connected-corner: 8px;
+  --_shape-square: var(--md-sys-shape-corner-medium, 12px);
+  --_shape-pressed: var(--md-sys-shape-corner-small, 8px);
+  --_base-icon: 24px;
   --_shape-round: 28px;
   --_size-min-height: 56px;
   --_size-min-width: 72px;
-  /* 25% across the density range, floored at half. At 50% the inset shrank
-     faster than the button did — a -4 sm button was still 24px tall but had
-     only 8px of side padding, which read crammed. */
-  padding: 0 max(12px, calc(24px + var(--md-sys-density-scale, 0) * 1.5px));
-  gap: max(4px, calc(8px + var(--md-sys-density-scale, 0) * 1px));
+  --_inset: 24px;
+  --_gap: 8px;
   font-family: var(--md-sys-typescale-title-small-font-family, Roboto, sans-serif);
-  font-size: max(12px, calc(14px + var(--md-sys-density-scale, 0) * 0.5px));
+  font-size: max(12px, calc(14px + var(--_density) * 0.5px));
   font-weight: var(--md-sys-typescale-title-small-font-weight, 500);
   letter-spacing: var(--md-sys-typescale-title-small-letter-spacing, 0.1px);
-  line-height: max(16px, calc(20px + var(--md-sys-density-scale, 0) * 1px));
+  line-height: max(16px, calc(20px + var(--_density) * 1px));
 }
 
 :host(.md-button--lg) {
-  --_icon-size: var(--md-button-icon-size, max(16px, calc(32px + var(--md-sys-density-scale, 0) * 4px)));
+  --_connected-corner: 16px;
+  --_shape-square: var(--md-sys-shape-corner-large, 16px);
+  --_shape-pressed: var(--md-sys-shape-corner-medium, 12px);
+  --_base-icon: 32px;
   --_shape-round: 48px;
   --_size-min-height: 96px;
   --_size-min-width: 88px;
-  /* 25% across the density range, floored at half. At 50% the inset shrank
-     faster than the button did — a -4 sm button was still 24px tall but had
-     only 8px of side padding, which read crammed. */
-  padding: 0 max(24px, calc(48px + var(--md-sys-density-scale, 0) * 3px));
-  gap: max(6px, calc(12px + var(--md-sys-density-scale, 0) * 1.5px));
+  --_inset: 48px;
+  --_gap: 12px;
   font-family: var(--md-sys-typescale-title-medium-font-family, Roboto, sans-serif);
-  font-size: max(13px, calc(16px + var(--md-sys-density-scale, 0) * 0.5px));
+  font-size: max(13px, calc(16px + var(--_density) * 0.5px));
   font-weight: var(--md-sys-typescale-title-medium-font-weight, 500);
   letter-spacing: var(--md-sys-typescale-title-medium-letter-spacing, 0.15px);
-  line-height: max(18px, calc(24px + var(--md-sys-density-scale, 0) * 1px));
+  line-height: max(18px, calc(24px + var(--_density) * 1px));
 }
 
 :host(.md-button--xl) {
-  --_icon-size: var(--md-button-icon-size, max(20px, calc(40px + var(--md-sys-density-scale, 0) * 5px)));
+  --_connected-corner: 20px;
+  --_shape-square: var(--md-sys-shape-corner-extra-large, 28px);
+  --_shape-pressed: var(--md-sys-shape-corner-large, 16px);
+  --_base-icon: 40px;
   --_shape-round: 68px;
   --_size-min-height: 136px;
   --_size-min-width: 120px;
-  /* 25% across the density range, floored at half. At 50% the inset shrank
-     faster than the button did — a -4 sm button was still 24px tall but had
-     only 8px of side padding, which read crammed. */
-  padding: 0 max(32px, calc(64px + var(--md-sys-density-scale, 0) * 4px));
-  gap: max(8px, calc(16px + var(--md-sys-density-scale, 0) * 2px));
+  --_inset: 64px;
+  --_gap: 16px;
   font-family: var(--md-sys-typescale-headline-small-font-family, Roboto, sans-serif);
-  font-size: max(18px, calc(24px + var(--md-sys-density-scale, 0) * 1px));
+  font-size: max(18px, calc(24px + var(--_density) * 1px));
   font-weight: var(--md-sys-typescale-headline-small-font-weight, 400);
   letter-spacing: var(--md-sys-typescale-headline-small-letter-spacing, 0px);
-  line-height: max(24px, calc(32px + var(--md-sys-density-scale, 0) * 2px));
+  line-height: max(24px, calc(32px + var(--_density) * 2px));
 }
 
 /* ==========================================================
@@ -227,14 +233,16 @@
    which Firefox does not implement. */
 :host(.md-button--round) {
   --_shape-rest: var(--md-button-container-shape, var(--_shape-round));
-  border-radius: calc(var(--_shape-rest) + var(--md-sys-shape-morph-enabled, 1) * (var(--_morph-to, var(--_shape-rest)) - var(--_shape-rest)));
 }
 
-:host(.md-button--square.md-button--xs) { --_shape-rest: var(--md-button-container-shape, var(--md-sys-shape-corner-small, 8px)); border-radius: calc(var(--_shape-rest) + var(--md-sys-shape-morph-enabled, 1) * (var(--_morph-to, var(--_shape-rest)) - var(--_shape-rest))); }
-:host(.md-button--square.md-button--sm) { --_shape-rest: var(--md-button-container-shape, var(--md-sys-shape-corner-medium, 12px)); border-radius: calc(var(--_shape-rest) + var(--md-sys-shape-morph-enabled, 1) * (var(--_morph-to, var(--_shape-rest)) - var(--_shape-rest))); }
-:host(.md-button--square.md-button--md) { --_shape-rest: var(--md-button-container-shape, var(--md-sys-shape-corner-medium, 12px)); border-radius: calc(var(--_shape-rest) + var(--md-sys-shape-morph-enabled, 1) * (var(--_morph-to, var(--_shape-rest)) - var(--_shape-rest))); }
-:host(.md-button--square.md-button--lg) { --_shape-rest: var(--md-button-container-shape, var(--md-sys-shape-corner-large, 16px)); border-radius: calc(var(--_shape-rest) + var(--md-sys-shape-morph-enabled, 1) * (var(--_morph-to, var(--_shape-rest)) - var(--_shape-rest))); }
-:host(.md-button--square.md-button--xl) { --_shape-rest: var(--md-button-container-shape, var(--md-sys-shape-corner-extra-large, 28px)); border-radius: calc(var(--_shape-rest) + var(--md-sys-shape-morph-enabled, 1) * (var(--_morph-to, var(--_shape-rest)) - var(--_shape-rest))); }
+:host(.md-button--square:is(.md-button--xs, .md-button--sm, .md-button--md, .md-button--lg, .md-button--xl)) {
+  --_shape-rest: var(--md-button-container-shape, var(--_shape-square));
+}
+
+:host(.md-button--round),
+:host(.md-button--square:is(.md-button--xs, .md-button--sm, .md-button--md, .md-button--lg, .md-button--xl)) {
+  border-radius: calc(var(--_shape-rest) + var(--md-sys-shape-morph-enabled, 1) * (var(--_morph-to, var(--_shape-rest)) - var(--_shape-rest)));
+}
 
 /* ==========================================================
    2b. SHAPE MORPHING — M3 Expressive
@@ -249,11 +257,9 @@
    ========================================================== */
 
 /* ── Selected shape — round resting → square tokens when selected ── */
-:host(.md-button--shape-morph.md-button--round.md-button--selected.md-button--xs) { --_morph-to: var(--md-sys-shape-corner-small, 8px); }
-:host(.md-button--shape-morph.md-button--round.md-button--selected.md-button--sm) { --_morph-to: var(--md-sys-shape-corner-medium, 12px); }
-:host(.md-button--shape-morph.md-button--round.md-button--selected.md-button--md) { --_morph-to: var(--md-sys-shape-corner-medium, 12px); }
-:host(.md-button--shape-morph.md-button--round.md-button--selected.md-button--lg) { --_morph-to: var(--md-sys-shape-corner-large, 16px); }
-:host(.md-button--shape-morph.md-button--round.md-button--selected.md-button--xl) { --_morph-to: var(--md-sys-shape-corner-extra-large, 28px); }
+:host(.md-button--shape-morph.md-button--round.md-button--selected:is(.md-button--xs, .md-button--sm, .md-button--md, .md-button--lg, .md-button--xl)) {
+  --_morph-to: var(--_shape-square);
+}
 
 /* ── Selected shape — square resting → round when selected ── */
 :host(.md-button--shape-morph.md-button--square.md-button--selected) {
@@ -261,28 +267,8 @@
 }
 
 /* ── Pressed shape — both round & square morph to more square, overrides selected ── */
-:host(.md-button--pressed.md-button--xs) {
-  --_morph-to: var(--md-sys-shape-corner-extra-small, 4px);
-  transition-duration: var(--md-sys-motion-duration-short4, 200ms);
-  transition-timing-function: var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
-}
-:host(.md-button--pressed.md-button--sm) {
-  --_morph-to: var(--md-sys-shape-corner-small, 8px);
-  transition-duration: var(--md-sys-motion-duration-short4, 200ms);
-  transition-timing-function: var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
-}
-:host(.md-button--pressed.md-button--md) {
-  --_morph-to: var(--md-sys-shape-corner-small, 8px);
-  transition-duration: var(--md-sys-motion-duration-short4, 200ms);
-  transition-timing-function: var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
-}
-:host(.md-button--pressed.md-button--lg) {
-  --_morph-to: var(--md-sys-shape-corner-medium, 12px);
-  transition-duration: var(--md-sys-motion-duration-short4, 200ms);
-  transition-timing-function: var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
-}
-:host(.md-button--pressed.md-button--xl) {
-  --_morph-to: var(--md-sys-shape-corner-large, 16px);
+:host(.md-button--pressed:is(.md-button--xs, .md-button--sm, .md-button--md, .md-button--lg, .md-button--xl)) {
+  --_morph-to: var(--_shape-pressed);
   transition-duration: var(--md-sys-motion-duration-short4, 200ms);
   transition-timing-function: var(--md-sys-motion-easing-standard, cubic-bezier(0.2, 0, 0, 1));
 }
@@ -294,16 +280,9 @@
    only need to beat the base shape rules (section 2, specificity 0-1-0).
    ========================================================== */
 
-:host(.md-button--connected-left.md-button--xs),
-:host(.md-button--connected-right.md-button--xs) { --_c-inner: 4px; }
-:host(.md-button--connected-left.md-button--sm),
-:host(.md-button--connected-right.md-button--sm) { --_c-inner: 8px; }
-:host(.md-button--connected-left.md-button--md),
-:host(.md-button--connected-right.md-button--md) { --_c-inner: 8px; }
-:host(.md-button--connected-left.md-button--lg),
-:host(.md-button--connected-right.md-button--lg) { --_c-inner: 16px; }
-:host(.md-button--connected-left.md-button--xl),
-:host(.md-button--connected-right.md-button--xl) { --_c-inner: 20px; }
+:host(:is(.md-button--connected-left, .md-button--connected-right):is(.md-button--xs, .md-button--sm, .md-button--md, .md-button--lg, .md-button--xl)) {
+  --_c-inner: var(--_connected-corner);
+}
 
 /* Middle button — all corners inner */
 :host(.md-button--connected-left.md-button--connected-right) {
@@ -355,19 +334,12 @@
 
 /* Filled */
 :host(.md-button--filled) {
-  --_container-color: var(--md-button-container-color, var(--md-sys-color-primary));
-  --_label-color: var(--md-button-label-color, var(--md-sys-color-on-primary));
+  --_surface: var(--md-sys-color-primary);
   --_state-layer-color: var(--md-sys-color-on-primary);
 }
-:host(.md-button--filled:hover)  { --_container-elevation: var(--md-sys-elevation-1); }
-:host(.md-button--filled:active) { --_container-elevation: var(--md-sys-elevation-0, none); }
-:host(.md-button--filled:focus-visible) { --_container-elevation: var(--md-sys-elevation-0, none); }
 
 /* Outlined */
 :host(.md-button--outlined) {
-  --_container-color: var(--md-button-container-color, transparent);
-  --_label-color: var(--md-button-label-color, var(--md-sys-color-primary));
-  --_state-layer-color: var(--md-sys-color-primary);
   border: var(--md-button-outline-width, 1px) solid var(--md-button-outline-color, var(--md-sys-color-outline));
 }
 /* Variant padding follows the SAME density rule as the base size rules above:
@@ -378,11 +350,11 @@
    variants: an outlined button, wider than filled at density 0, became
    narrower than it, and a row of mixed-variant buttons went visibly ragged.
    Density-0 values are unchanged; only the decay was corrected. */
-:host(.md-button--outlined.md-button--xs) { padding: 0 max(5.5px, calc(11px + var(--md-sys-density-scale, 0) * 0.6875px)); }
-:host(.md-button--outlined.md-button--sm) { padding: 0 max(11.5px, calc(23px + var(--md-sys-density-scale, 0) * 1.4375px)); }
-:host(.md-button--outlined.md-button--md) { padding: 0 max(13.5px, calc(27px + var(--md-sys-density-scale, 0) * 1.6875px)); }
-:host(.md-button--outlined.md-button--lg) { padding: 0 max(15.5px, calc(31px + var(--md-sys-density-scale, 0) * 1.9375px)); }
-:host(.md-button--outlined.md-button--xl) { padding: 0 max(23.5px, calc(47px + var(--md-sys-density-scale, 0) * 2.9375px)); }
+:host(.md-button--outlined.md-button--xs) { --_inset: 11px; }
+:host(.md-button--outlined.md-button--sm) { --_inset: 23px; }
+:host(.md-button--outlined.md-button--md) { --_inset: 27px; }
+:host(.md-button--outlined.md-button--lg) { --_inset: 31px; }
+:host(.md-button--outlined.md-button--xl) { --_inset: 47px; }
 :host(.md-button--outlined:hover:not(.md-button--disabled)) {
   border-color: var(--md-button-outline-color, var(--md-sys-color-primary));
 }
@@ -390,12 +362,6 @@
   border-color: var(--md-button-outline-color, var(--md-sys-color-primary));
 }
 
-/* Text */
-:host(.md-button--text) {
-  --_container-color: var(--md-button-container-color, transparent);
-  --_label-color: var(--md-button-label-color, var(--md-sys-color-primary));
-  --_state-layer-color: var(--md-sys-color-primary);
-}
 /* Text buttons intentionally carry the SAME horizontal padding as every other
    variant (the base size rules above); there is deliberately no override here.
    They used to sit far tighter — a text button's inset was a third of a
@@ -409,24 +375,25 @@
 
 /* Elevated */
 :host(.md-button--elevated) {
-  --_container-color: var(--md-button-container-color, var(--md-sys-color-surface-container-low));
-  --_label-color: var(--md-button-label-color, var(--md-sys-color-primary));
-  --_state-layer-color: var(--md-sys-color-primary);
+  --_surface: var(--md-sys-color-surface-container-low);
   --_container-elevation: var(--md-sys-elevation-1);
 }
 :host(.md-button--elevated:hover)  { --_container-elevation: var(--md-sys-elevation-2); }
-:host(.md-button--elevated:focus-visible) { --_container-elevation: var(--md-sys-elevation-1); }
-:host(.md-button--elevated:active) { --_container-elevation: var(--md-sys-elevation-1); }
+:host(.md-button--elevated:is(:focus-visible, :active)) { --_container-elevation: var(--md-sys-elevation-1); }
 
 /* Tonal */
 :host(.md-button--tonal) {
-  --_container-color: var(--md-button-container-color, var(--md-sys-color-secondary-container));
-  --_label-color: var(--md-button-label-color, var(--md-sys-color-on-secondary-container));
+  --_surface: var(--md-sys-color-secondary-container);
   --_state-layer-color: var(--md-sys-color-on-secondary-container);
 }
-:host(.md-button--tonal:hover)  { --_container-elevation: var(--md-sys-elevation-1); }
-:host(.md-button--tonal:focus-visible) { --_container-elevation: var(--md-sys-elevation-0, none); }
-:host(.md-button--tonal:active) { --_container-elevation: var(--md-sys-elevation-0, none); }
+
+:host(:is(.md-button--filled, .md-button--tonal):hover) {
+  --_container-elevation: var(--md-sys-elevation-1);
+}
+
+:host(:is(.md-button--filled, .md-button--tonal):is(:active, :focus-visible)) {
+  --_container-elevation: var(--md-sys-elevation-0, none);
+}
 
 /* ==========================================================
    4b. TOGGLE SELECTED / UNSELECTED — MD3 spec
@@ -439,40 +406,27 @@
    specificity (4 classes vs the disabled rules' 2–3) would override the
    muted disabled palette and the button would still look enabled. */
 
-/* ── Filled toggle ── */
+/* Unselected toggles share their surface or state-layer colors by variant. */
+:host(.md-button--toggle:is(.md-button--filled, .md-button--tonal, .md-button--elevated):not(.md-button--selected):not(.md-button--disabled)) {
+  --_surface: var(--md-sys-color-surface-container-highest, #E6E0E9);
+}
+
 :host(.md-button--filled.md-button--toggle:not(.md-button--selected):not(.md-button--disabled)) {
-  --_container-color: var(--md-button-container-color, var(--md-sys-color-surface-container-highest, #E6E0E9));
-  --_label-color: var(--md-button-label-color, var(--md-sys-color-primary));
   --_state-layer-color: var(--md-sys-color-primary);
 }
 
-/* ── Tonal toggle ── */
-:host(.md-button--tonal.md-button--toggle:not(.md-button--selected):not(.md-button--disabled)) {
-  --_container-color: var(--md-button-container-color, var(--md-sys-color-surface-container-highest, #E6E0E9));
-  --_label-color: var(--md-button-label-color, var(--md-sys-color-on-surface-variant, #49454F));
+:host(.md-button--toggle:is(.md-button--tonal, .md-button--elevated, .md-button--text):not(.md-button--selected):not(.md-button--disabled)) {
   --_state-layer-color: var(--md-sys-color-on-surface-variant, #49454F);
 }
 
-/* ── Outlined toggle ── */
 :host(.md-button--outlined.md-button--toggle.md-button--selected:not(.md-button--disabled)) {
-  --_container-color: var(--md-button-container-color, var(--md-sys-color-secondary-container, #E8DEF8));
-  --_label-color: var(--md-button-label-color, var(--md-sys-color-on-secondary-container, #1E192B));
+  --_surface: var(--md-sys-color-secondary-container, #E8DEF8);
   --_state-layer-color: var(--md-sys-color-on-secondary-container, #1E192B);
   border-color: transparent;
 }
 
-/* ── Elevated toggle ── */
 :host(.md-button--elevated.md-button--toggle:not(.md-button--selected):not(.md-button--disabled)) {
-  --_container-color: var(--md-button-container-color, var(--md-sys-color-surface-container-highest, #E6E0E9));
-  --_label-color: var(--md-button-label-color, var(--md-sys-color-on-surface-variant, #49454F));
-  --_state-layer-color: var(--md-sys-color-on-surface-variant, #49454F);
   --_container-elevation: var(--md-sys-elevation-0, none);
-}
-
-/* ── Text toggle ── */
-:host(.md-button--text.md-button--toggle:not(.md-button--selected):not(.md-button--disabled)) {
-  --_label-color: var(--md-button-label-color, var(--md-sys-color-on-surface-variant, #49454F));
-  --_state-layer-color: var(--md-sys-color-on-surface-variant, #49454F);
 }
 
 /* ==========================================================
@@ -526,19 +480,14 @@
   transition: none;
 }
 
-:host([soft-disabled]) {
+:host([soft-disabled]:not([soft-disabled="false"])) {
   cursor: default;
   pointer-events: auto;
 }
-:host([soft-disabled]) .md-button__state-layer { display: none; }
+:host([soft-disabled]:not([soft-disabled="false"])) .md-button__state-layer { display: none; }
 
-:host(.md-button--filled.md-button--disabled),
-:host(.md-button--tonal.md-button--disabled) {
+:host(:is(.md-button--filled, .md-button--tonal, .md-button--elevated).md-button--disabled) {
   --_container-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-container-opacity, 0.12) * 100%), transparent);
-}
-:host(.md-button--elevated.md-button--disabled) {
-  --_container-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-container-opacity, 0.12) * 100%), transparent);
-  --_container-elevation: var(--md-sys-elevation-0, none);
 }
 
 :host(.md-button--disabled) {
@@ -554,9 +503,7 @@
   --_container-color: transparent;
 }
 
-:host(.md-button--disabled:hover) .md-button__state-layer,
-:host(.md-button--disabled:active) .md-button__state-layer,
-:host(.md-button--disabled:focus-visible) .md-button__state-layer {
+:host(.md-button--disabled:is(:hover, :active, :focus-visible)) .md-button__state-layer {
   opacity: 0;
 }
 
@@ -566,7 +513,6 @@
 .md-button__icon,
 .md-button__trailing-icon {
   color: var(--md-button-icon-color, inherit);
-  font-size: var(--_icon-size, 18px);
   width: var(--_icon-size, 18px);
   height: var(--_icon-size, 18px);
   display: flex;
@@ -585,8 +531,7 @@ slot[name="trailing-icon"] {
   display: contents;
 }
 
-::slotted([slot="leading-icon"]),
-::slotted([slot="trailing-icon"]) {
+::slotted(:is([slot="leading-icon"], [slot="trailing-icon"])) {
   color: var(--md-button-icon-color, inherit);
   width: var(--_icon-size, 18px);
   height: var(--_icon-size, 18px);
@@ -638,6 +583,15 @@ slot[name="trailing-icon"] {
   display: flex;
   align-items: center;
   white-space: nowrap;
+}
+
+:host(:not([data-awc-browser-pending])) slot[name='awc-browser-placeholder'] {
+  display: none;
+}
+
+/* The readout is the only visible content until capture is ready, even with a styled link part. */
+:host([data-awc-browser-pending]) > :not(slot[name='awc-browser-placeholder']) {
+  display: none !important;
 }
 
 /* ==========================================================
@@ -711,17 +665,13 @@ slot[name="trailing-icon"] {
      (a) on the host itself        — `:host([dir="rtl"])`
      (b) on any ancestor element   — `:host-context([dir="rtl"])`
    ========================================================== */
-:host([mirror-icon][dir="rtl"]) .md-button__icon,
-:host([mirror-icon][dir="rtl"]) .md-button__trailing-icon,
-:host([mirror-icon][dir="rtl"]) ::slotted([slot="leading-icon"]),
-:host([mirror-icon][dir="rtl"]) ::slotted([slot="trailing-icon"]) {
+:host([mirror-icon][dir="rtl"]) :is(.md-button__icon, .md-button__trailing-icon),
+:host([mirror-icon][dir="rtl"]) ::slotted(:is([slot="leading-icon"], [slot="trailing-icon"])) {
   transform: scaleX(-1);
 }
 
-:host-context([dir="rtl"]):host([mirror-icon]) .md-button__icon,
-:host-context([dir="rtl"]):host([mirror-icon]) .md-button__trailing-icon,
-:host-context([dir="rtl"]):host([mirror-icon]) ::slotted([slot="leading-icon"]),
-:host-context([dir="rtl"]):host([mirror-icon]) ::slotted([slot="trailing-icon"]) {
+:host-context([dir="rtl"]):host([mirror-icon]) :is(.md-button__icon, .md-button__trailing-icon),
+:host-context([dir="rtl"]):host([mirror-icon]) ::slotted(:is([slot="leading-icon"], [slot="trailing-icon"])) {
   transform: scaleX(-1);
 }
 

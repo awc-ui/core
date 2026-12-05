@@ -22,6 +22,36 @@ function stepEvent(p: { root?: HTMLElement }, name: string, index: number) {
 }
 
 describe('md-stepper', () => {
+  it('moves the keyed active step silently and keeps Core completion on real navigation', async () => {
+    const page = await newSpecPage({
+      components: [MdStepper, MdStep],
+      html: '<md-stepper><md-step value="one" label="One"></md-step><md-step value="two" label="Two"></md-step></md-stepper>',
+    });
+    const host = page.root as HTMLMdStepperElement & Pick<MdStepper, 'activeKey'>;
+    const [one, two] = Array.from(host.children) as HTMLMdStepElement[];
+    const changed = jest.fn();
+    host.addEventListener('mdStepChange', changed);
+    host.activeKey = 'one';
+    await host.next();
+    expect(host.activeKey).toBe('two');
+    expect(one.completed).toBe(true);
+    expect(changed).toHaveBeenCalledTimes(1);
+
+    host.insertBefore(two, one);
+    host.shadowRoot?.querySelector('slot')?.dispatchEvent(new Event('slotchange'));
+    await page.waitForChanges();
+    expect(host.active).toBe(0);
+    expect(two.active).toBe(true);
+    expect(one.completed).toBe(true);
+    expect(changed).toHaveBeenCalledTimes(1);
+
+    host.activeKey = 'one';
+    await page.waitForChanges();
+    expect(one.active).toBe(true);
+    expect(two.completed).toBe(false);
+    expect(changed).toHaveBeenCalledTimes(1);
+  });
+
   describe('landmark + sync', () => {
     it('is a navigation landmark with a label', async () => {
       const p = await create(`<md-stepper label="Checkout">${STEPS}</md-stepper>`);

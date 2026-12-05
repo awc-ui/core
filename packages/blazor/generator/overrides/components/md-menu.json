@@ -1,0 +1,105 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostDeclarations": ["--md-menu-avail-block"],
+  "properties": {
+    "anchor": {
+      "class": "consumer"
+    },
+    "autoFocus": {
+      "class": "consumer"
+    },
+    "emptyText": {
+      "class": "consumer"
+    },
+    "layout": {
+      "class": "consumer"
+    },
+    "matchAnchorWidth": {
+      "class": "consumer"
+    },
+    "persistent": {
+      "class": "consumer"
+    },
+    "placement": {
+      "class": "consumer"
+    },
+    "quick": {
+      "class": "consumer"
+    },
+    "responsive": {
+      "class": "consumer"
+    },
+    "useGap": {
+      "class": "consumer"
+    },
+    "variant": {
+      "class": "consumer"
+    },
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core uses integer density levels -4 through 0."
+    },
+    "listLabel": {
+      "deferred": "The preview covers command menus. Listbox labelling is owned by virtualized pickers."
+    },
+    "listbox": {
+      "deferred": "The preview exposes command menus. Virtualized listboxes use a separate combobox contract."
+    },
+    "maxHeight": {
+      "class": "consumer",
+      "type": "string?",
+      "default": null,
+      "reason": "Core accepts a CSS length or numeric pixels. Supply a CSS length in Razor."
+    },
+    "open": {
+      "deferred": "The shared overlay owns the open/exit lifecycle. A .NET-controlled Open and method correlation await qualification."
+    }
+  },
+  "events": {
+    "mdOpen": {
+      "class": "command",
+      "cancel": "none",
+      "parameterless": true
+    },
+    "mdClose": {
+      "class": "command",
+      "cancel": "none",
+      "parameterless": true
+    }
+  },
+  "slots": {
+    "": {
+      "deferred": "Use typed declarations or the corresponding string/icon parameter in the Interactive Server preview."
+    },
+    "header": {
+      "deferred": "Use typed declarations or the corresponding string/icon parameter in the Interactive Server preview."
+    }
+  },
+  "methods": {
+    "close": {
+      "deferred": "The preview opens from the anchor. Imperative and virtualized method channels await qualification."
+    },
+    "getScrollViewport": {
+      "deferred": "The preview opens from the anchor. Imperative and virtualized method channels await qualification."
+    },
+    "reposition": {
+      "deferred": "The preview opens from the anchor. Imperative and virtualized method channels await qualification."
+    },
+    "setComboboxElement": {
+      "deferred": "The preview opens from the anchor. Imperative and virtualized method channels await qualification."
+    },
+    "setVirtualProvider": {
+      "deferred": "The preview opens from the anchor. Imperative and virtualized method channels await qualification."
+    },
+    "show": {
+      "deferred": "The preview opens from the anchor. Imperative and virtualized method channels await qualification."
+    },
+    "whenClosed": {
+      "deferred": "The preview opens from the anchor. Imperative and virtualized method channels await qualification."
+    }
+  }
+}

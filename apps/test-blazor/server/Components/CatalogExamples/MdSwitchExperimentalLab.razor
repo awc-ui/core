@@ -1,0 +1,55 @@
+@using Microsoft.AspNetCore.Components.Forms
+
+<PageTitle>Switch lab</PageTitle>
+
+<main class="lab autocomplete-lab">
+    <header class="lab-header">
+        <h1>Switch</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="switch-example">
+        <h2 class="card-heading" id="switch-example">Manage alerts</h2>
+        <EditForm Model="@_model" OnValidSubmit="@Save">
+            <fieldset class="autocomplete-preview switch-preview" data-testid="alerts-fieldset">
+                <label for="alerts-toggle">Enable alerts</label>
+                @{
+#pragma warning disable AWC1131
+                }
+                <MdSwitch id="alerts-toggle" name="alerts" aria-label="Enable alerts"
+                          @bind-Value="_model.Alerts" SubmissionValue="enabled"
+                          Required Icons SoftDisabled="@_softDisabled" Disabled="@_disabled" />
+                @{
+#pragma warning restore AWC1131
+                }
+            </fieldset>
+            <div class="toolbar">
+                <button type="submit">Save alerts</button>
+                <button type="button" @onclick="() => _model.Alerts = false">Turn off from model</button>
+                <button type="button" aria-pressed="@Flag(_softDisabled)" @onclick="() => _softDisabled = !_softDisabled">Soft disable</button>
+                <button type="button" aria-pressed="@Flag(_disabled)" @onclick="() => _disabled = !_disabled">Disable switch</button>
+            </div>
+        </EditForm>
+        <dl class="autocomplete-readouts">
+            <dt>Model value</dt>
+            <dd><output data-testid="alerts-model">@Flag(_model.Alerts)</output></dd>
+            <dt>Saved value</dt>
+            <dd><output data-testid="alerts-saved">@_saved</output></dd>
+        </dl>
+    </section>
+</main>
+
+@code {
+    private readonly Settings _model = new();
+    private bool _softDisabled;
+    private bool _disabled;
+    private string? _saved;
+
+    private static string Flag(bool value) => value ? "true" : "false";
+    private void Save() => _saved = Flag(_model.Alerts);
+
+    private sealed class Settings
+    {
+        public bool Alerts { get; set; }
+    }
+}

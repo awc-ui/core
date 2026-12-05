@@ -119,6 +119,27 @@ describe('md-line-chart — keyboard, zoom, legend', () => {
       expect(announcement(page)).toContain('Jan');
     });
 
+    it('uses the visible window and reports absolute indices without canvas geometry', async () => {
+      const { page, el } = await create();
+      const onHover = jest.fn();
+      const onClick = jest.fn();
+      el.addEventListener('mdHover', onHover);
+      el.addEventListener('mdAxisClick', onClick);
+
+      await el.setZoom(1, 3);
+      await page.waitForChanges();
+      await press(page, 'End');
+      expect(announcement(page)).toContain('Apr');
+      expect(onHover).toHaveBeenLastCalledWith(expect.objectContaining({
+        detail: expect.objectContaining({ dataIndex: 3, axisValue: 'Apr' }),
+      }));
+
+      await press(page, 'Enter');
+      expect(onClick).toHaveBeenCalledWith(expect.objectContaining({
+        detail: expect.objectContaining({ dataIndex: 3, axisValue: 'Apr' }),
+      }));
+    });
+
     it('reports which series are visible', async () => {
       const { page, el } = await create();
       const onHover = jest.fn();

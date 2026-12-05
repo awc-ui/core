@@ -1,4 +1,4 @@
-import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
+import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, isApplyingInteractionSnapshot, prepareInteractionUpdate } from '../../utils/initial-motion';
 import { Component, Host, h, Prop, Element, Watch, State, Event, EventEmitter } from '@stencil/core';
 
 /* ============================================================================
@@ -139,9 +139,8 @@ export class MdProgressIndicator {
   @Prop() complete: boolean = false;
 
   /**
-   * Local density rung. Drives the same `--md-sys-density-scale` signal that a
-   * global `data-density` ancestor sets, so a local value simply overrides the
-   * inherited one. 0 = default, -4 = ultra-compact.
+   * Local density rung. A negative value overrides the density inherited from
+   * the theme. 0 follows the theme and -4 is ultra-compact.
    */
   @Prop({ reflect: true }) density: 0 | -1 | -2 | -3 | -4 = 0;
 
@@ -157,6 +156,7 @@ export class MdProgressIndicator {
    *  (the variant that does NOT self-hide on completion). */
   @State() private _completedTrack = false;
   @State() private _fillComplete = false;
+  private completionKeepsTrack?: boolean;
 
   // ── animation state ──────────────────────────────────────────────────────
   private raf = 0;
@@ -246,14 +246,27 @@ export class MdProgressIndicator {
   }
 
   private get densityScale(): number {
-    if (!this.el) return 0;
-    const v = getComputedStyle(this.el).getPropertyValue('--md-sys-density-scale').trim();
-    return v ? Number(v) : 0;
+    if (this.density < 0 && this.density >= -4) return this.density;
+    const host = this.el;
+    if (!host) return 0;
+    const attributeDensity = Number(host.getAttribute('density'));
+    // During a reset, the previous reflected attribute can still override the
+    // theme on this element. Read the inherited signal before it is reflected.
+    const name = '--md-sys-density-scale';
+    const ownScale = host.style.getPropertyValue(name) || getComputedStyle(host).getPropertyValue(name);
+    if (!(attributeDensity < 0 && attributeDensity >= -4) || Number(ownScale) !== attributeDensity) {
+      return Number(ownScale) || 0;
+    }
+    const themeDensity = Number(host.getAttribute('data-density'));
+    if (themeDensity < 0 && themeDensity >= -4) return themeDensity;
+    const parent = host.assignedSlot ?? host.parentElement ?? (host.getRootNode() as ShadowRoot).host;
+    const scale = parent ? getComputedStyle(parent).getPropertyValue(name) : '';
+    return Number(scale) || 0;
   }
 
   private get resolvedSize(): number {
     const density = this.densityScale;
-    const s = this.size > 0 ? this.size : (this.wave ? CIRCULAR_SIZE_WAVE : CIRCULAR_SIZE_FLAT) + density * 3;
+    const s = this.size > 0 ? this.size : (this.wave && !this._completedTrack ? CIRCULAR_SIZE_WAVE : CIRCULAR_SIZE_FLAT) + density * 3;
     return Math.min(CIRCULAR_SIZE_MAX, Math.max(CIRCULAR_SIZE_MIN, s));
   }
 
@@ -426,8 +439,16 @@ export class MdProgressIndicator {
   }
 
   private onReducedMotionChange = (e: MediaQueryListEvent) => {
-    this.reducedMotion = e.matches;
+    this.applyReducedMotion(e.matches);
   };
+
+  private applyReducedMotion(matches: boolean) {
+    this.reducedMotion = matches;
+    if (matches && (this.ccPhase > 0 || this.flcPhase > 0 || this.wlcPhase > 0)) {
+      this.stopLoop();
+      this.handleComplete();
+    }
+  }
 
   @Watch('density')
   onDensityChange(value: number | undefined) {
@@ -456,19 +477,45 @@ export class MdProgressIndicator {
   @Watch('reducedMotion')
   onAmplitudeInputChange() {
     if (this.ccPhase > 0) return; // a completion sequence owns the geometry
-    this.retargetAmplitude();
+    if (isApplyingInteractionSnapshot(this)) {
+      // The owner sets the initial fraction after Core loads. Paint that
+      // baseline before the shell reveals it, without easing from zero.
+      this.stopLoop();
+      this.renderFraction = this.linearRenderFraction = this.fraction;
+      this.amp = this.ampFrom = this.ampTo = this.amplitudeTarget;
+      this.ampStartTs = -2;
+    } else {
+      this.retargetAmplitude();
+    }
     // A value change also needs to wake the loop so the wavy circular sweep
     // can ease toward its new target (renderFraction → fraction).
     this.ensureLoop();
   }
 
+  @Watch('variant')
+  @Watch('wave')
+  @Watch('indeterminate')
+  onCompletionPresentationChange() {
+    // The animation belongs to the presentation that started the request.
+    // Finish it if that presentation is replaced during an update.
+    if (this._completing || this.wlcPhase > 0 || this.flcPhase > 0 || this.ccPhase > 0) {
+      this.handleComplete();
+    }
+  }
+
   @Watch('complete')
   onCompleteChange(next: boolean) {
-    if (!next || this.indeterminate || this._completing || this._completed || this._completedTrack || this.ccPhase > 0) return;
+    if (!next || this.indeterminate || this._completing || this._completed || this._completedTrack ||
+        this.ccPhase > 0 || this.flcPhase > 0 || this.wlcPhase > 0) return;
+    this.completionKeepsTrack = this.variant === 'circular' && !this.wave;
 
     // Wave linear: multi-phase rAF sequence (fill → flatten → scaleY collapse).
     // Snap amp to 1 now so the flatten always starts from a fully visible wave.
     if (this.variant === 'linear' && this.wave) {
+      if (this.reducedMotion || typeof requestAnimationFrame === 'undefined') {
+        this.handleComplete();
+        return;
+      }
       this.amp = 1;
       this.ampFrom = 1;
       this.ampTo = 1;
@@ -530,14 +577,18 @@ export class MdProgressIndicator {
   }
 
   private handleComplete() {
+    if (this._completed || this._completedTrack) return;
+    this.stopLoop();
     this._completing = false;
     this._fillComplete = false;
     this.ccPhase = 0;
     this.flcPhase = 0;
+    this.wlcPhase = 0;
     // Flat circular rests on its empty track ring instead of self-hiding; every
     // other variant hides via the --complete host rule.
-    if (this.variant === 'circular' && !this.wave) {
+    if (this.completionKeepsTrack ?? (this.variant === 'circular' && !this.wave)) {
       this._completedTrack = true;
+      this.syncHostStyles();
     } else {
       this._completed = true;
     }
@@ -553,14 +604,14 @@ export class MdProgressIndicator {
     if (!s) return;
     const t = this.resolvedThickness;
     s.setProperty('--_thickness', `${t}px`);
-    s.setProperty('--_linear-height', `${this.wave ? this.linearWaveHeight : t}px`);
-    if (this.variant === 'circular' || this.size > 0) {
+    s.setProperty('--_linear-height', `${this.wave && !this._completedTrack ? this.linearWaveHeight : t}px`);
+    if (this._completedTrack || this.variant === 'circular' || this.size > 0) {
       s.setProperty('--_size', `${this.resolvedSize}px`);
     } else {
       s.removeProperty('--_size');
     }
 
-    if (this.wave && this.variant === 'linear') {
+    if (!this._completedTrack && this.wave && this.variant === 'linear') {
       const wl = this.resolvedWavelength;
       s.setProperty('--_wave-length-px', `${wl}px`);
       s.setProperty('--_wave-mask-size', `${wl}px ${this.linearWaveHeight}px`);
@@ -642,7 +693,7 @@ export class MdProgressIndicator {
   // ── the rAF loop ──────────────────────────────────────────────────────────
   private shouldAnimate(): boolean {
     if (typeof requestAnimationFrame === 'undefined') return false;
-    if (!this.visible || this.reducedMotion) return false;
+    if (!this.visible || this.reducedMotion || this._completed || this._completedTrack) return false;
     // Circular completion (flat + wavy) runs its own multi-phase rAF sequence.
     if (this.ccPhase > 0) return true;
     // Wave linear completion runs its own multi-phase rAF sequence.
@@ -1450,7 +1501,7 @@ export class MdProgressIndicator {
   private get ariaValueNow(): number | undefined {
     // M3 / Material Web report the raw value (not a 0–100 percentage); clamp
     // into [0, max] so the announced value stays a valid ARIA range value.
-    if (this.indeterminate) return undefined;
+    if (this.indeterminate && !this._completedTrack) return undefined;
     const n = Math.min(this.ariaValueMax, Math.max(0, this.value));
     return Number.isFinite(n) ? n : 0;
   }
@@ -1619,7 +1670,7 @@ export class MdProgressIndicator {
   }
 
   private renderCircular() {
-    return this.wave ? this.renderCircularWave() : this.renderCircularFlat();
+    return this.wave && !this._completedTrack ? this.renderCircularWave() : this.renderCircularFlat();
   }
 
   private renderCircularFlat() {
@@ -1653,7 +1704,7 @@ export class MdProgressIndicator {
               out near ≥86 % / 100 %). It stays mounted across the whole range so the
               rAF loop fades it smoothly — rather than the DOM yanking it to null,
               which cut the CSS transition mid-flight and popped (the bug this fixes). */}
-        {this.indeterminate ? (
+        {this.indeterminate && !this._completedTrack ? (
           <circle
             key="circ-track"
             class="md-progress-indicator__circular-track md-progress-indicator__circular-track--spinner"
@@ -1669,8 +1720,9 @@ export class MdProgressIndicator {
             ref={(el) => { this.circularFlatTrackRef = el as SVGCircleElement; }}
           />
         ) : (
+          // A fresh terminal track discards inline styles from the frame loop.
           <circle
-            key="circ-track"
+            key={this._completedTrack ? 'circ-completed-track' : 'circ-track'}
             class="md-progress-indicator__circular-track md-progress-indicator__circular-track--determinate"
             part="track"
             cx={center}
@@ -1771,13 +1823,14 @@ export class MdProgressIndicator {
   }
 
   render() {
+    const variant = this._completedTrack ? 'circular' : this.variant;
     return (
       <Host
         class={{
           'md-progress-indicator': true,
-          [`md-progress-indicator--${this.variant}`]: true,
-          'md-progress-indicator--indeterminate': this.indeterminate,
-          'md-progress-indicator--wave': this.wave,
+          [`md-progress-indicator--${variant}`]: true,
+          'md-progress-indicator--indeterminate': this.indeterminate && !this._completedTrack,
+          'md-progress-indicator--wave': this.wave && !this._completedTrack,
           'md-progress-indicator--four-color': this.fourColor,
           'md-progress-indicator--completing': this._completing,
           'md-progress-indicator--complete': this._completed,
@@ -1788,7 +1841,7 @@ export class MdProgressIndicator {
         aria-valuemax={this.ariaValueMax}
         aria-valuenow={this.ariaValueNow}
       >
-        {this.variant === 'circular' ? this.renderCircular() : this.renderLinear()}
+        {variant === 'circular' ? this.renderCircular() : this.renderLinear()}
       </Host>
     );
   }
@@ -1797,7 +1850,7 @@ export class MdProgressIndicator {
     reconnectInteractionMotion(this);
     if (this.hasLoaded) {
       if (this.mql) {
-        this.reducedMotion = this.mql.matches;
+        this.applyReducedMotion(this.mql.matches);
         this.mql.addEventListener?.('change', this.onReducedMotionChange);
       }
       this.io?.observe(this.el);

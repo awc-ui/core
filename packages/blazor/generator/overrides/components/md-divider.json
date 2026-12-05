@@ -1,0 +1,15 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "hostAttributes": ["role", "aria-orientation"],
+  "properties": {
+    "inset": { "class": "consumer" },
+    "insetEnd": { "class": "consumer" },
+    "insetStart": { "class": "consumer" },
+    "vertical": { "class": "consumer" }
+  },
+  "events": {},
+  "slots": {},
+  "methods": {}
+}

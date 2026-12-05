@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Awc.Blazor/Awc.Blazor.csproj" />
+    <Project Path="src/Awc.Blazor.Ssr/Awc.Blazor.Ssr.csproj" />
+    <Project Path="src/Awc.Blazor.Testing/Awc.Blazor.Testing.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Awc.Blazor.BrowserSafety/Awc.Blazor.BrowserSafety.csproj" />
+    <Project Path="tests/Awc.Blazor.Tests/Awc.Blazor.Tests.csproj" />
+    <Project Path="tests/ssr/Awc.Blazor.Ssr.Tests/Awc.Blazor.Ssr.Tests.csproj" />
+  </Folder>
+</Solution>

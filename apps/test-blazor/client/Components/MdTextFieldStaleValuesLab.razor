@@ -1,0 +1,177 @@
+@using Awc.Blazor.Components
+@implements IDisposable
+
+<PageTitle>MdTextField stale values</PageTitle>
+
+<main id="md-text-field-stale-values" data-renderer="@RendererInfo.Name"
+      data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">
+    <h1>MdTextField stale values</h1>
+    <div data-testid="editor" @oninput="ObserveInput">
+        @if (Strategy == "naive")
+        {
+            @* An ordinary Razor value render can write an older model value into the live editor. *@
+            <input aria-label="Naive text field" value="@_value" @oninput="AssignNaiveAsync" />
+        }
+        else if (Case is "plain" or "typing-crossing")
+        {
+            <MdTextField Label="Text field" @bind-Value="BoundValue" OnMdChange="ObserveChange" />
+        }
+        else
+        {
+            <MdTextField Label="Text field" @bind-Value="BoundValue" @bind-Value:after="AfterCommitAsync"
+                         OnMdChange="ObserveChange" />
+        }
+    </div>
+    <button data-testid="write-delivered" @onclick="WriteDelivered">Write first delivered value</button>
+    <button data-testid="write-fresh" @onclick="WriteFresh">Write fresh value</button>
+    <button data-testid="release-callbacks" @onclick="ReleaseCallbacks">Complete callbacks</button>
+    <button data-testid="release-naive-edit" @onclick="ReleaseNaiveEdit">Deliver the in-flight naive edit</button>
+    <button data-testid="flush-naive-typing" @onclick="FlushNaiveTypingAsync">Deliver the queued naive draft</button>
+    <button data-testid="start-late-write" @onclick="WriteAfterAwaitAsync">Start async app write</button>
+    <button data-testid="release-late-write" @onclick="ReleaseLateWrite">Resume async app write</button>
+
+    <output data-testid="model">@_value</output>
+    <output data-testid="pending">@_pending</output>
+    <output data-testid="input-renders">@_inputRenders</output>
+    <pre data-testid="timeline">@System.Text.Json.JsonSerializer.Serialize(_timeline)</pre>
+</main>
+
+@code {
+    [SupplyParameterFromQuery(Name = "case")] public string? Case { get; set; }
+    [SupplyParameterFromQuery(Name = "strategy")] public string? Strategy { get; set; }
+
+    private const string Fresh = "Fresh from the app";
+    private readonly Random _random = new(118);
+    private readonly List<Entry> _timeline = [];
+    private readonly TaskCompletionSource _callbacks = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly TaskCompletionSource _naiveEdit = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly TaskCompletionSource _lateWrite = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private readonly CancellationTokenSource _stop = new();
+    private readonly System.Diagnostics.Stopwatch _clock = System.Diagnostics.Stopwatch.StartNew();
+    private string? _value = "";
+    private string? _firstDelivered;
+    private string? _queuedNaiveDraft;
+    private int _pending;
+    private int _commits;
+    private int _inputRenders;
+
+    private string? BoundValue
+    {
+        get => _value;
+        set
+        {
+            _value = value;
+            _firstDelivered ??= value;
+            Record("assignment", value, ++_commits);
+        }
+    }
+
+    private void ObserveInput()
+    {
+        // Native input schedules a parent render independently of the interop acknowledgement.
+        Record("parent-input", null, ++_inputRenders);
+    }
+
+    private async Task AfterCommitAsync()
+    {
+        var commit = _commits;
+        var assigned = _value;
+        // Anchor the seeded sequence with a long first remainder so overlap is observable at 1000 ms RTT.
+        int? delay = Case is "seeded" or "seeded-crossing" ? commit == 1 ? 1900 : _random.Next(0, 2001) : null;
+        _pending++;
+        Record("callback-start", assigned, commit, delay);
+        try
+        {
+            if (delay is int milliseconds)
+                await Task.Delay(milliseconds, _stop.Token);
+            else
+                await _callbacks.Task.WaitAsync(_stop.Token);
+        }
+        catch (OperationCanceledException) when (_stop.IsCancellationRequested)
+        {
+        }
+        finally
+        {
+            _pending--;
+            Record("callback-complete", assigned, commit, delay);
+        }
+    }
+
+    private void ObserveChange(MdTextFieldChangeEventArgs args) => Record("change-command", args.Value);
+
+    private void WriteDelivered() => Write(_firstDelivered, "delivered-write");
+    private void WriteFresh() => Write(Fresh, "fresh-write");
+
+    private void Write(string? value, string operation)
+    {
+        _value = value;
+        Record(operation, value);
+    }
+
+    private async Task AssignNaiveAsync(ChangeEventArgs args)
+    {
+        var value = (string?)args.Value;
+        if ((Case is "typing-crossing" or "seeded-crossing") && value != "a")
+        {
+            _queuedNaiveDraft = value;
+            Record("naive-queued-draft", value);
+            return;
+        }
+
+        if (((Case is "typing-crossing" or "seeded-crossing") && value == "a") ||
+            (Case == "fresh" && value == "abc"))
+        {
+            Record("naive-edit-in-flight", value);
+            try
+            {
+                await _naiveEdit.Task.WaitAsync(_stop.Token);
+            }
+            catch (OperationCanceledException) when (_stop.IsCancellationRequested)
+            {
+                return;
+            }
+        }
+
+        BoundValue = value;
+        StateHasChanged();
+        if (Case != "typing-crossing")
+            await AfterCommitAsync();
+    }
+
+    private async Task FlushNaiveTypingAsync()
+    {
+        BoundValue = _queuedNaiveDraft;
+        if (Case == "seeded-crossing")
+            await AfterCommitAsync();
+    }
+
+    private async Task WriteAfterAwaitAsync()
+    {
+        var captured = _firstDelivered;
+        Record("late-write-start", captured);
+        try
+        {
+            await _lateWrite.Task.WaitAsync(_stop.Token);
+            Write(captured, "late-write-complete");
+        }
+        catch (OperationCanceledException) when (_stop.IsCancellationRequested)
+        {
+        }
+    }
+
+    private void ReleaseCallbacks() => _callbacks.TrySetResult();
+    private void ReleaseNaiveEdit() => _naiveEdit.TrySetResult();
+    private void ReleaseLateWrite() => _lateWrite.TrySetResult();
+
+    public void Dispose()
+    {
+        _stop.Cancel();
+        _stop.Dispose();
+    }
+
+    private void Record(string operation, string? value = null, int? number = null, int? delay = null) =>
+        _timeline.Add(new(operation, value, _value, number, _pending, delay, _clock.Elapsed.TotalMilliseconds));
+
+    private sealed record Entry(string Operation, string? Value, string? Model, int? Number,
+        int Pending, int? DelayMs, double AtMs);
+}

@@ -1,0 +1,132 @@
+@switch (Tag)
+{
+    case "md-text-field":
+        <section class="example-content">
+            <MdTextField Label="Project name" @bind-Value="_name" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_name)</output>
+        </section>
+        break;
+    case "md-checkbox":
+        <section class="example-content">
+            <MdCheckbox Label="Receive updates" @bind-Value="_checked" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_checked)</output>
+        </section>
+        break;
+    case "md-switch":
+        <section class="example-content">
+            <MdSwitch aria-label="Notifications" @bind-Value="_enabled" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_enabled)</output>
+        </section>
+        break;
+    case "md-select":
+    case "md-select-option":
+        <section class="example-content">
+            <MdSelect TValue="string" Label="Region" @bind-Value="_region">
+                <MdSelectOption Value="west" Label="West" />
+                <MdSelectOption Value="east" Label="East" />
+            </MdSelect>
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_region)</output>
+        </section>
+        break;
+    case "md-multi-select":
+        <section class="example-content">
+            <MdMultiSelect Label="Skills" @bind-Value="_skills">
+                <MdSelectOption Value="design" Label="Design" />
+                <MdSelectOption Value="code" Label="Code" />
+            </MdMultiSelect>
+            <output data-testid="managed-value" aria-live="polite">C# model: @(string.Join(", ", _skills))</output>
+        </section>
+        break;
+    case "md-autocomplete":
+        <section class="example-content">
+            <MdAutocomplete Label="City" Options="_cities" @bind-Value="_city" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_city)</output>
+        </section>
+        break;
+    case "md-search":
+        <section class="example-content">
+            <MdSearch InputAriaLabel="Search projects" Debounce="100" @bind-Value="_query" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_query)</output>
+        </section>
+        break;
+    case "md-number-field":
+        <section class="example-content">
+            <MdNumberField TValue="double?" Label="Weight" Locale="en-US" @bind-Value="_weight" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_weight)</output>
+        </section>
+        break;
+    case "md-slider":
+        <section class="example-content">
+            <MdSlider TValue="double" AriaLabel="Volume" @bind-Value="_volume" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_volume)</output>
+        </section>
+        break;
+    case "md-rating":
+        <section class="example-content">
+            <MdRating TValue="double" RatingLabel="Rate this example" @bind-Value="_rating" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_rating)</output>
+        </section>
+        break;
+    case "md-radio":
+        <section class="example-content">
+            <MdRadioGroup Name="delivery" @bind-Value="_delivery" aria-label="Delivery speed">
+                <MdRadio Key="standard" SubmissionValue="standard" aria-label="Standard delivery" />
+                <MdRadio Key="express" SubmissionValue="express" aria-label="Express delivery" />
+            </MdRadioGroup>
+            <p class="example-hint">Standard / Express</p>
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_delivery)</output>
+        </section>
+        break;
+    case "md-otp-field":
+        <section class="example-content">
+            <MdOtpField Label="Verification code" Length="4" @bind-Value="_otp" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_otp)</output>
+        </section>
+        break;
+    case "md-date-picker":
+        <section class="example-content">
+            <MdDatePicker Label="Delivery date" Locale="en-US" @bind-Value="_date" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_date)</output>
+        </section>
+        break;
+    case "md-time-picker":
+        <section class="example-content">
+            <MdTimePicker Label="Delivery time" @bind-Value="_time" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_time)</output>
+        </section>
+        break;
+    case "md-color-picker":
+        <section class="example-content">
+            <MdColorPicker AriaLabel="Accent color" @bind-Value="_color" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_color)</output>
+        </section>
+        break;
+    case "md-transfer-list":
+        <section class="example-content">
+            <MdTransferList Items="_people" SourceTitle="Available" TargetTitle="Assigned" Searchable="false" @bind-Value="_assigned" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(string.Join(", ", _assigned))</output>
+        </section>
+        break;
+}
+
+@code {
+    [Parameter, EditorRequired] public string Tag { get; set; } = "";
+    private string _name = "Aurora";
+    private bool _checked = true;
+    private bool _enabled = true;
+    private string _region = "west";
+    private string[] _skills = ["design"];
+    private string _city = "bos";
+    private readonly MdSelectOptionData<string>[] _cities = [new("bos") { Label = "Boston" }, new("sea") { Label = "Seattle" }];
+    private string _query = "";
+    private double? _weight = 1.5;
+    private double _volume = 35;
+    private double _rating = 3;
+    private string? _delivery = "standard";
+    private string _otp = "";
+    private string _date = "2026-12-04";
+    private string _time = "09:30";
+    private string _color = "#6750A4";
+    private string[] _assigned = ["ada"];
+    private readonly MdTransferListItem[] _people = [new("ada", "Ada"), new("grace", "Grace"), new("alan", "Alan")];
+}

@@ -23,6 +23,7 @@ export class MdLoadingIndicator {
   render() {
     return (
       <Host
+        key="host"
         class={{
           'md-loading-indicator': true,
           [`md-loading-indicator--${this.variant}`]: true,
@@ -31,8 +32,8 @@ export class MdLoadingIndicator {
         aria-label={this.label}
         aria-live="polite"
       >
-        <span class="md-loading-indicator__shape" part="shape" aria-hidden="true"></span>
-        <span class="md-loading-indicator__sr-only" role="status">{this.label}</span>
+        <span key="shape" class="md-loading-indicator__shape" part="shape" aria-hidden="true"></span>
+        <span key="status" class="md-loading-indicator__sr-only" role="status">{this.label}</span>
       </Host>
     );
   }

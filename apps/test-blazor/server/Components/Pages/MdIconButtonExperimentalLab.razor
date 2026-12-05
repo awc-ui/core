@@ -1,0 +1,24 @@
+<main>
+    <h1>Experimental MdIconButton lab</h1>
+    <p>Interactive Server with prerendering disabled.</p>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+
+    <section data-testid="icon-button-control">
+        @if (_showButton)
+        {
+            @RenderIconButton
+        }
+    </section>
+
+    <button type="button" @onclick="() => _disabled = !_disabled">Toggle disabled</button>
+    <button type="button" @onclick="() => _softDisabled = !_softDisabled">Toggle soft disabled</button>
+    <button type="button" @onclick="() => _cancelClick = !_cancelClick">Toggle cancellation</button>
+    <button type="button" @onclick="EnableSelectionMirror">Mirror selection</button>
+    <button type="button" @onclick="() => _withHref = !_withHref">Toggle link</button>
+    <button type="button" @onclick="() => _disableEnhancedNavigation = !_disableEnhancedNavigation">Toggle native navigation</button>
+    <button type="button" @onclick="() => _showButton = !_showButton">@(_showButton ? "Remove icon button" : "Restore icon button")</button>
+
+    <div>Activations <output data-testid="commands">@_commands</output></div>
+    <div>Selection reported by Core <output data-testid="event-selected">@SelectionText(_eventSelected)</output></div>
+    <div>Selection assigned to the parameter <output data-testid="assigned-selected">@(_mirrorSelection ? SelectionText(_selected) : "off")</output></div>
+</main>

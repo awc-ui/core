@@ -8,9 +8,12 @@ import {
   Listen,
   Method,
   Prop,
+  State,
   Watch,
   h,
 } from '@stencil/core';
+
+import { sanitizeHref } from '../../utils/url';
 
 export type MdNavigationBarLabelBehavior = 'always' | 'selected' | 'none';
 
@@ -43,6 +46,7 @@ export class MdNavigationBar {
   /**
    * Index of the currently selected destination. Two-way:
    * external writes drive selection, internal selection writes back.
+   * In a bar with href destinations, -1 indicates no current destination.
    */
   @Prop({ mutable: true, reflect: true, attribute: 'active-index' })
   activeIndex: number = 0;
@@ -60,7 +64,10 @@ export class MdNavigationBar {
   labelBehavior: MdNavigationBarLabelBehavior = 'always';
 
   /**
-   * Keyboard activation policy. When `false` (default), arrow keys move
+   * Keyboard activation policy for href-less tabs. Linked bars always move
+   * focus without navigating on arrow keys.
+   *
+   * When `false` (default), arrow keys move
    * focus AND immediately activate the focused tab (automatic activation;
    * matches the MD3 reference and most nav bar implementations).
    *
@@ -91,6 +98,7 @@ export class MdNavigationBar {
   private hasInitializedSelection = false;
   private normalizingSelection = false;
   private slotObserver?: MutationObserver;
+  @State() private linked = false;
 
   // ─── Lifecycle ───────────────────────────────────────────────────
 
@@ -102,6 +110,7 @@ export class MdNavigationBar {
     this.tabs = Array.from(this.el.children).filter(
       (element): element is HTMLElement => element.tagName === 'MD-NAVIGATION-TAB' && !element.getAttribute('slot'),
     );
+    this.linked = this.tabs.some(tab => this.isLink(tab));
     if (this.tabs.length > 0) {
       this.hasInitializedSelection = true;
       this.tabs.forEach(tab => this.propagateLabelBehavior(tab));
@@ -112,7 +121,8 @@ export class MdNavigationBar {
   componentDidLoad() {
     try {
       this.syncTabs();
-} finally {
+      this.observeTabs();
+    } finally {
       completeInitialInteractionMotion(this);
     }
   }
@@ -120,6 +130,7 @@ export class MdNavigationBar {
   disconnectedCallback() {
     disconnectInteractionMotion(this);
     this.slotObserver?.disconnect();
+    this.slotObserver = undefined;
   }
 
   // ─── Watchers ────────────────────────────────────────────────────
@@ -145,6 +156,7 @@ export class MdNavigationBar {
    */
   @Method()
   async select(index: number): Promise<void> {
+    this.syncTabs();
     if (!this.hasInitializedSelection) {
       this.activeIndex = index;
       return;
@@ -160,7 +172,24 @@ export class MdNavigationBar {
   async focusTab(index: number): Promise<void> {
     const t = this.tabs[index];
     if (!t || this.isHardDisabled(t)) return; // soft-disabled stays focusable
-    t.focus();
+    this.focusDestination(t);
+  }
+
+  private focusDestination(tab: HTMLElement) {
+    (tab.shadowRoot?.querySelector<HTMLElement>('[part="anchor"]') ?? tab).focus();
+  }
+
+  private isLink(tab: HTMLElement): boolean {
+    const href = (tab as HTMLElement & { href?: string }).href ?? tab.getAttribute('href');
+    return Boolean(sanitizeHref(href));
+  }
+
+  private observeTabs() {
+    if (this.slotObserver || typeof MutationObserver === 'undefined') return;
+    this.slotObserver = new MutationObserver(records => {
+      if (records.some(record => record.target.parentNode === this.el)) this.syncTabs();
+    });
+    this.slotObserver.observe(this.el, { subtree: true, attributes: true, attributeFilter: ['href', 'disabled', 'soft-disabled', 'label-behavior'] });
   }
 
   // ─── Slot / Tab Sync ─────────────────────────────────────────────
@@ -172,9 +201,12 @@ export class MdNavigationBar {
     const slot = shadow.querySelector('slot') as HTMLSlotElement | null;
     if (!slot) return;
 
+    const previous = this.tabs[this.previousIndex];
     this.tabs = (slot.assignedElements() as HTMLElement[]).filter(
       el => el.tagName === 'MD-NAVIGATION-TAB',
     );
+
+    this.linked = this.tabs.some(tab => this.isLink(tab));
 
     // Expose the count as a data attribute on the host without going
     // through @State (avoids the post-load re-render warning).
@@ -191,7 +223,8 @@ export class MdNavigationBar {
       return;
     }
     this.hasInitializedSelection = true;
-    this.updateSelection(this.activeIndex, /* announce */ false);
+    const retained = previous ? this.tabs.indexOf(previous) : -1;
+    this.updateSelection(retained >= 0 && this.activeIndex === this.previousIndex ? retained : this.activeIndex, /* announce */ false);
   }
 
   private propagateLabelBehavior(tab: HTMLElement) {
@@ -229,7 +262,7 @@ export class MdNavigationBar {
    *   3. If nothing is enabled, returns -1 (no selection).
    */
   private clampToEnabled(index: number): number {
-    if (this.tabs.length === 0) return -1;
+    if (this.tabs.length === 0 || (index === -1 && this.linked)) return -1;
     // Fractional / NaN values must never become an undefined tab lookup.
     const requested = Number.isNaN(index) ? 0 : Math.trunc(index);
     const inRange = Math.max(0, Math.min(requested, this.tabs.length - 1));
@@ -264,14 +297,19 @@ export class MdNavigationBar {
     this.tabs.forEach((tab, i) => {
       const active = i === activeIndex;
       if ('active' in tab) (tab as HTMLMdNavigationTabElement).active = active;
-      if (active) {
-        if (!tab.hasAttribute('active')) tab.setAttribute('active', '');
-        tab.setAttribute('tabindex', '0');
-        tab.setAttribute('aria-selected', 'true');
+      if (active && !tab.hasAttribute('active')) tab.setAttribute('active', '');
+      else if (!active && tab.hasAttribute('active')) tab.removeAttribute('active');
+      if (this.isLink(tab)) {
+        if (tab.hasAttribute('tabindex')) tab.removeAttribute('tabindex');
+        if (tab.hasAttribute('aria-selected')) tab.removeAttribute('aria-selected');
+        if (tab.hasAttribute('aria-pressed')) tab.removeAttribute('aria-pressed');
       } else {
-        if (tab.hasAttribute('active')) tab.removeAttribute('active');
-        tab.setAttribute('tabindex', '-1');
-        tab.setAttribute('aria-selected', 'false');
+        tab.setAttribute('role', this.linked ? 'button' : 'tab');
+        tab.setAttribute('tabindex', !this.isHardDisabled(tab) && (this.linked || active) ? '0' : '-1');
+        tab.setAttribute(this.linked ? 'aria-pressed' : 'aria-selected', String(active));
+        if (tab.hasAttribute(this.linked ? 'aria-selected' : 'aria-pressed')) {
+          tab.removeAttribute(this.linked ? 'aria-selected' : 'aria-pressed');
+        }
       }
     });
 
@@ -310,9 +348,8 @@ export class MdNavigationBar {
 
     // Identify the focused tab (the active element walks shadow boundaries
     // when retargeted — Stencil's focus model gives us the host on focusin).
-    const active = document.activeElement as HTMLElement | null;
-    const composedTarget = (e.composedPath()[0] as HTMLElement) ?? active;
-    const focusedIndex = this.tabs.findIndex(t => t === composedTarget || t.contains(composedTarget));
+    const path = e.composedPath();
+    const focusedIndex = this.tabs.findIndex(tab => path.includes(tab));
     if (focusedIndex === -1) return;
 
     let nextIndex: number | null = null;
@@ -341,9 +378,9 @@ export class MdNavigationBar {
 
     if (nextIndex === null || nextIndex === focusedIndex) return;
 
-    this.tabs[nextIndex].focus();
+    this.focusDestination(this.tabs[nextIndex]);
     // Soft-disabled tabs are reachable but never auto-activate.
-    if (!this.manualActivation && !this.isDisabled(this.tabs[nextIndex])) {
+    if (!this.manualActivation && !this.linked && !this.isDisabled(this.tabs[nextIndex])) {
       this.activeIndex = nextIndex;
     }
   }
@@ -375,17 +412,15 @@ export class MdNavigationBar {
   // ─── Render ──────────────────────────────────────────────────────
 
   render() {
-    // The host carries the `nav` landmark; the inner container carries
-    // the `tablist` role so keyboard semantics match the W3C tab pattern
-    // while screen-reader users still see a navigation landmark. Authors give
-    // the landmark a name by setting `aria-label` directly on the element.
+    // A route bar exposes native links in the navigation landmark.
+    // Href-less bars retain the tablist pattern.
     return (
       <Host role="navigation">
         <div
           class="md-navigation-bar__container"
           part="container"
-          role="tablist"
-          aria-orientation="horizontal"
+          role={this.linked ? undefined : 'tablist'}
+          aria-orientation={this.linked ? undefined : 'horizontal'}
         >
           <slot onSlotchange={() => this.syncTabs()} />
         </div>
@@ -399,6 +434,7 @@ export class MdNavigationBar {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    if (this.hasInitializedSelection) this.observeTabs();
   }
 
   componentShouldUpdate() {

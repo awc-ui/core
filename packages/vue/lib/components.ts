@@ -106,6 +106,7 @@ export const MdAccordion = /*@__PURE__*/ defineContainer<JSX.MdAccordion>('md-ac
   'region',
   'regionThreshold',
   'transition',
+  'value',
   'defaultExpanded',
   'mdToggle',
   'mdReorder',
@@ -115,7 +116,8 @@ export const MdAccordion = /*@__PURE__*/ defineContainer<JSX.MdAccordion>('md-ac
 ]);
 
 
-export const MdAccordionItem = /*@__PURE__*/ defineContainer<JSX.MdAccordionItem>('md-accordion-item', {"headline":"headline","supportingText":"supporting-text","icon":"icon","expanded":"expanded","disabled":"disabled","headingLevel":"heading-level","collapsible":"collapsible","regionRole":"region-role","contentMaxHeight":"content-max-height","density":"density"}, defineMdAccordionItem, [
+export const MdAccordionItem = /*@__PURE__*/ defineContainer<JSX.MdAccordionItem>('md-accordion-item', {"value":"value","headline":"headline","supportingText":"supporting-text","icon":"icon","expanded":"expanded","disabled":"disabled","headingLevel":"heading-level","collapsible":"collapsible","regionRole":"region-role","contentMaxHeight":"content-max-height","density":"density"}, defineMdAccordionItem, [
+  'value',
   'headline',
   'supportingText',
   'icon',
@@ -504,6 +506,7 @@ export const MdColorPicker = /*@__PURE__*/ defineContainer<JSX.MdColorPicker>('m
   'locale',
   'variant',
   'value',
+  'awcManagedValue',
   'format',
   'alpha',
   'showHex',
@@ -1215,7 +1218,7 @@ export const MdSearch = /*@__PURE__*/ defineContainer<JSX.MdSearch>('md-search',
 ]);
 
 
-export const MdSegmentedButton = /*@__PURE__*/ defineContainer<JSX.MdSegmentedButton>('md-segmented-button', {"value":"value","selected":"selected","disabled":"disabled","softDisabled":"soft-disabled","icon":"icon","label":"label","noCheckmark":"no-checkmark","ripple":"ripple","segmentIndex":"segment-index","segmentTotal":"segment-total","segmentDensity":"segment-density","segmentMultiselect":"segment-multiselect","density":"density"}, defineMdSegmentedButton, [
+export const MdSegmentedButton = /*@__PURE__*/ defineContainer<JSX.MdSegmentedButton>('md-segmented-button', {"value":"value","selected":"selected","disabled":"disabled","softDisabled":"soft-disabled","icon":"icon","label":"label","noCheckmark":"no-checkmark","ripple":"ripple","segmentIndex":"segment-index","segmentTotal":"segment-total","segmentDensity":"segment-density","segmentMultiselect":"segment-multiselect","groupTabindex":"group-tabindex","density":"density"}, defineMdSegmentedButton, [
   'value',
   'selected',
   'disabled',
@@ -1228,14 +1231,16 @@ export const MdSegmentedButton = /*@__PURE__*/ defineContainer<JSX.MdSegmentedBu
   'segmentTotal',
   'segmentDensity',
   'segmentMultiselect',
+  'groupTabindex',
   'density',
   'mdSegmentClick'
 ]);
 
 
-export const MdSegmentedButtonSet = /*@__PURE__*/ defineContainer<JSX.MdSegmentedButtonSet>('md-segmented-button-set', {"multiselect":"multiselect","density":"density"}, defineMdSegmentedButtonSet, [
+export const MdSegmentedButtonSet = /*@__PURE__*/ defineContainer<JSX.MdSegmentedButtonSet>('md-segmented-button-set', {"multiselect":"multiselect","density":"density","value":"value"}, defineMdSegmentedButtonSet, [
   'multiselect',
   'density',
+  'value',
   'mdChange'
 ]);
 
@@ -1334,6 +1339,7 @@ export const MdSlider = /*@__PURE__*/ defineContainer<JSX.MdSlider, JSX.MdSlider
   'max',
   'value',
   'step',
+  'awcManagedValue',
   'disabled',
   'name',
   'nameStart',
@@ -1446,7 +1452,8 @@ export const MdStatusDot = /*@__PURE__*/ defineContainer<JSX.MdStatusDot>('md-st
 ]);
 
 
-export const MdStep = /*@__PURE__*/ defineContainer<JSX.MdStep>('md-step', {"label":"label","description":"description","completed":"completed","active":"active","error":"error","errorText":"error-text","disabled":"disabled","optional":"optional","editable":"editable","icon":"icon","completedIcon":"completed-icon","errorIcon":"error-icon","accessibleName":"accessible-name","hideActions":"hide-actions","density":"density"}, defineMdStep, [
+export const MdStep = /*@__PURE__*/ defineContainer<JSX.MdStep>('md-step', {"value":"value","label":"label","description":"description","completed":"completed","active":"active","error":"error","errorText":"error-text","disabled":"disabled","optional":"optional","editable":"editable","icon":"icon","completedIcon":"completed-icon","errorIcon":"error-icon","accessibleName":"accessible-name","hideActions":"hide-actions","density":"density"}, defineMdStep, [
+  'value',
   'label',
   'description',
   'completed',
@@ -1468,12 +1475,13 @@ export const MdStep = /*@__PURE__*/ defineContainer<JSX.MdStep>('md-step', {"lab
 ]);
 
 
-export const MdStepper = /*@__PURE__*/ defineContainer<JSX.MdStepper>('md-stepper', {"orientation":"orientation","indicator":"indicator","variant":"variant","mode":"mode","active":"active","autoComplete":"auto-complete","nav":"nav","readonly":"readonly","nextDisabled":"next-disabled","loading":"loading","lazy":"lazy","label":"label","stepWord":"step-word","ofWord":"of-word","completedWord":"completed-word","currentWord":"current-word","errorWord":"error-word","optionalWord":"optional-word","nextLabel":"next-label","backLabel":"back-label","finishLabel":"finish-label","density":"density"}, defineMdStepper, [
+export const MdStepper = /*@__PURE__*/ defineContainer<JSX.MdStepper>('md-stepper', {"orientation":"orientation","indicator":"indicator","variant":"variant","mode":"mode","active":"active","activeKey":"active-key","autoComplete":"auto-complete","nav":"nav","readonly":"readonly","nextDisabled":"next-disabled","loading":"loading","lazy":"lazy","label":"label","stepWord":"step-word","ofWord":"of-word","completedWord":"completed-word","currentWord":"current-word","errorWord":"error-word","optionalWord":"optional-word","nextLabel":"next-label","backLabel":"back-label","finishLabel":"finish-label","density":"density"}, defineMdStepper, [
   'orientation',
   'indicator',
   'variant',
   'mode',
   'active',
+  'activeKey',
   'autoComplete',
   'nav',
   'readonly',
@@ -1776,6 +1784,7 @@ export const MdTimePicker = /*@__PURE__*/ defineContainer<JSX.MdTimePicker, JSX.
   'variant',
   'format',
   'value',
+  'awcManagedValue',
   'name',
   'min',
   'max',
@@ -1832,7 +1841,8 @@ export const MdToolbar = /*@__PURE__*/ defineContainer<JSX.MdToolbar>('md-toolba
 ]);
 
 
-export const MdTooltip = /*@__PURE__*/ defineContainer<JSX.MdTooltip>('md-tooltip', {"text":"text","subhead":"subhead","variant":"variant","position":"position","autoPosition":"auto-position","offset":"offset","crossOffset":"cross-offset","open":"open","showDelay":"show-delay","hideDelay":"hide-delay","disabled":"disabled","density":"density"}, defineMdTooltip, [
+export const MdTooltip = /*@__PURE__*/ defineContainer<JSX.MdTooltip>('md-tooltip', {"anchor":"anchor","text":"text","subhead":"subhead","variant":"variant","position":"position","autoPosition":"auto-position","offset":"offset","crossOffset":"cross-offset","open":"open","showDelay":"show-delay","hideDelay":"hide-delay","disabled":"disabled","density":"density"}, defineMdTooltip, [
+  'anchor',
   'text',
   'subhead',
   'variant',

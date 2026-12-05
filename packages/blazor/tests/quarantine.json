@@ -1,0 +1,65 @@
+{
+  "tests": [],
+  "retired": [
+    {
+      "name": "duplicate and obsolete requests do not emit binding changes",
+      "ownerStory": "1.13",
+      "replacedBy": "Awc.Blazor.Tests.Binding.ValueBindingTests.DuplicateObsoleteAndWrongGenerationEditsMakeNoDeliveryCalls"
+    },
+    {
+      "name": "a new epoch accepts a restarted sequence",
+      "ownerStory": "1.13",
+      "replacedBy": "Awc.Blazor.Tests.Binding.ValueBindingTests.NewGenerationAdmitsARestartedSequence"
+    },
+    {
+      "name": "late validation cannot overwrite an explicit reset",
+      "ownerStory": "3.1",
+      "replacedBy": "Awc.Blazor.Tests.Components.MdTextFieldContractBindingTests.SameValueResetWinsAndASecondEditCanSupersedeWhileTheFirstValidatorIsPending"
+    },
+    {
+      "name": "an older completion cannot replace a newer sequence",
+      "ownerStory": "3.1",
+      "replacedBy": "Awc.Blazor.Tests.Binding.MdValueContractTests.NewerEditSupersedesPendingAcceptanceAndKeepsTheNewestCommit"
+    },
+    {
+      "name": "external changes advance the epoch even for the same value",
+      "ownerStory": "3.1",
+      "replacedBy": "Awc.Blazor.Tests.Binding.MdValueContractTests.SameValueResetAdvancesRevisionAndSupersedesThePendingEdit"
+    },
+    {
+      "name": "cancellation completes processing without committing candidate",
+      "ownerStory": "3.1",
+      "replacedBy": "Awc.Blazor.Tests.Binding.MdValueContractTests.InterruptionOfAnUnsettledDelegateDoesNotAuthorizeReplay"
+    },
+    {
+      "name": "validation normalization is returned with its accepted sequence",
+      "ownerStory": "3.1",
+      "replacedBy": "Awc.Blazor.Tests.Components.MdTextFieldContractBindingTests.ProductEndpointReleasesAdmissionAndPushesNormalizedOutcomeWithoutCallingValueChanged"
+    },
+    {
+      "name": "same-sequence retry after throwing validator recovers",
+      "ownerStory": "3.3",
+      "replacedBy": "Awc.Blazor.Tests.Binding.MdValueContractTests.ThrowingOrCancelledValidatorCanRetryOnlyAfterReconciliation"
+    },
+    {
+      "name": "same-sequence retry after cancelled validator recovers",
+      "ownerStory": "3.3",
+      "replacedBy": "Awc.Blazor.Tests.Binding.MdValueContractTests.ThrowingOrCancelledValidatorCanRetryOnlyAfterReconciliation"
+    },
+    {
+      "name": "same-sequence retry does not overwrite a newer accepted edit",
+      "ownerStory": "3.3",
+      "replacedBy": "Awc.Blazor.Tests.Binding.MdValueContractTests.ExplicitRetryCannotOverwriteANewerCommit"
+    },
+    {
+      "name": "throwing observer during receipt does not strand IsProcessing",
+      "ownerStory": "3.11",
+      "replacedBy": "Awc.Blazor.Tests.Binding.MdValueContractTests.ThrowingObserverOfAnOlderEditDoesNotInterruptNewerAdmission"
+    },
+    {
+      "name": "throwing observer during commit does not strand IsProcessing",
+      "ownerStory": "3.11",
+      "replacedBy": "Awc.Blazor.Tests.Binding.MdValueContractTests.ThrowingOutcomeObserverDoesNotHideTheCommittedValueFromOtherObservers"
+    }
+  ]
+}

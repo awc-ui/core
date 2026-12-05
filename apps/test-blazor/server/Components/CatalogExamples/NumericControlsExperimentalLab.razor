@@ -1,0 +1,126 @@
+@using Microsoft.AspNetCore.Components.Forms
+@using System.ComponentModel.DataAnnotations
+@using System.Globalization
+
+<PageTitle>Numeric controls lab</PageTitle>
+
+<main class="lab autocomplete-lab">
+    <header class="lab-header">
+        <h1>Numeric controls</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="measurements">
+        <h2 class="card-heading" id="measurements">Set volume and target</h2>
+        <EditForm @ref="_form" Model="@_model" OnValidSubmit="@Save" novalidate>
+            <DataAnnotationsValidator />
+            <div class="autocomplete-preview">
+                @{
+#pragma warning disable AWC1129, AWC1130
+                }
+                <MdNumberField TValue="double?" @ref="_number" @bind-Value="_model.Target"
+                               Label="Target measurement" Locale="@_locale" Min="0" Max="10"
+                               Step="0.5" Required="true" />
+                <ValidationMessage For="@(() => _model.Target)" />
+                <fieldset class="numeric-volume" data-testid="volume-fieldset">
+                    <legend>Volume controls</legend>
+                    <MdSlider TValue="double?" @ref="_slider" @bind-Value="_model.Volume"
+                              AriaLabel="Volume" name="volume" Min="0" Max="10" Step="@(_coarse ? 3 : 0.5)" ValueIndicator="true"
+                              OnMdInput="@(args => _draftVolume = args.Value)" />
+                    <MdSlider TValue="int?" @bind-Value="_model.WholeVolume"
+                              AriaLabel="Whole volume" name="whole" Min="0" Max="10" Step="0.5" />
+                    <ValidationMessage For="@(() => _model.WholeVolume)" />
+                </fieldset>
+                @{
+#pragma warning restore AWC1129, AWC1130
+                }
+            </div>
+            <div class="toolbar">
+                <button type="submit">Save measurements</button>
+                <button type="button" @onclick="FocusAsync">Focus target</button>
+                <button type="button" @onclick="ResetTargetAsync">Reset target</button>
+                <button type="button" @onclick="ResetVolumeAsync">Reset volume</button>
+                <button type="button" aria-pressed="@(_coarse ? "true" : "false")" @onclick="UseCoarseStep">Use step of three</button>
+                <label for="numeric-locale">Display language</label>
+                <select id="numeric-locale" @bind="_locale">
+                    <option value="de-DE">German</option>
+                    <option value="cs-CZ">Czech</option>
+                    <option value="ar-SA">Arabic</option>
+                </select>
+            </div>
+        </EditForm>
+        <dl class="autocomplete-readouts">
+            <dt>Target model value</dt>
+            <dd><output data-testid="target-model">@Format(_model.Target)</output></dd>
+            <dt>Slider draft</dt>
+            <dd><output data-testid="volume-draft">@Format(_draftVolume)</output></dd>
+            <dt>Volume model value</dt>
+            <dd><output data-testid="volume-model">@Format(_model.Volume)</output></dd>
+            <dt>Saved target</dt>
+            <dd><output data-testid="target-saved">@_savedTarget</output></dd>
+            <dt>Saved volume</dt>
+            <dd><output data-testid="volume-saved">@_savedVolume</output></dd>
+        </dl>
+    </section>
+</main>
+
+@code {
+    private readonly Measurements _model = new();
+    private EditForm? _form;
+    private double? _draftVolume;
+    private bool _coarse;
+    private string? _savedTarget;
+    private string? _savedVolume;
+    private string _locale = "de-DE";
+
+#pragma warning disable AWC1129, AWC1130
+    private MdNumberField<double?>? _number;
+    private MdSlider<double?>? _slider;
+    private async Task FocusAsync()
+    {
+        try
+        {
+            await _number!.FocusAsync();
+        }
+        catch (TimeoutException)
+        {
+            // The component's failure notice and Retry own startup recovery.
+        }
+        catch (ObjectDisposedException)
+        {
+            // Navigation can dispose the control before its focus reply arrives.
+        }
+    }
+    private async Task ResetTargetAsync()
+    {
+        await _number!.ResetAsync(1.5);
+        _form?.EditContext?.Validate();
+    }
+    private Task ResetVolumeAsync() => _slider!.ResetAsync(null);
+#pragma warning restore AWC1129, AWC1130
+
+    private static string Format(double? value) => value?.ToString(CultureInfo.InvariantCulture) ?? "none";
+
+    private void UseCoarseStep()
+    {
+        _coarse = !_coarse;
+        if (_coarse && _model.Volume is not null)
+        {
+            _model.Volume = 6;
+        }
+    }
+
+    private void Save()
+    {
+        _savedTarget = Format(_model.Target);
+        _savedVolume = Format(_model.Volume);
+    }
+
+    private sealed class Measurements
+    {
+        [Required(ErrorMessage = "Enter a target measurement.")]
+        public double? Target { get; set; } = 1.5;
+        public double? Volume { get; set; }
+        public int? WholeVolume { get; set; } = 2;
+    }
+}

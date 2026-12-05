@@ -1,0 +1,21 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "properties": {
+    "activeTabIndex": { "class": "consumer", "type": "int", "reason": "A zero-based Core tab index." },
+    "ariaLabelProp": { "deferred": "The ownership fixture exercises labels on registered tabs." },
+    "divider": { "deferred": "The ownership fixture uses Core's default appearance." },
+    "tabWidth": { "deferred": "The ownership fixture uses Core's default appearance." },
+    "variant": { "deferred": "The ownership fixture uses Core's default appearance." },
+    "width": { "deferred": "The ownership fixture uses Core's default appearance." }
+  },
+  "events": {
+    "mdTabChange": { "class": "command", "cancel": "none" }
+  },
+  "slots": {
+    "": { "deferred": "Registration-only tabs populate the ordered child collection." }
+  },
+  "methods": {
+    "selectTab": { "deferred": "The fixture selects through the real tab UI." }
+  }
+}

@@ -576,6 +576,13 @@ export class MdTable {
    * appearing / disappearing / toggling `expandable`.
    */
   @State() private hasExpandableRow = false;
+  @State() private indexedSectionRows?: number;
+
+  @Watch('rowCount')
+  @Watch('rowOffset')
+  onRowWindowChange() {
+    this.syncRows();
+  }
 
   @Watch('frozenHeader')
   @Watch('stickyHeader')
@@ -1068,7 +1075,12 @@ export class MdTable {
       const second: MdTableSortOrder = first === 'asc' ? 'desc' : 'asc';
       order = this.sortOrder === first ? second : this.sortOrder === second ? 'none' : first;
     }
-    this.sortBy = order === 'none' ? '' : col;
+    const column = order === 'none' ? '' : col;
+    if (this.el.hasAttribute('data-awc-table-managed')) {
+      this.mdSortChange.emit({ column, order });
+      return;
+    }
+    this.sortBy = column;
     this.sortOrder = order === 'none' ? 'asc' : order;
     // Bracket the consumer's reorder: capture rows now, emit (handlers run
     // synchronously during emit), then play — the rAF-deferred FLIP glides
@@ -1292,6 +1304,10 @@ export class MdTable {
       if (r.closest('md-table-head') == null && r.closest('md-table-foot') == null) lastBodyIdx = i;
     });
     const nHead = rows.filter((r) => r.closest('md-table-head') != null).length;
+    if (this.rowCount > 0) {
+      const sectionRows = nHead + rows.filter(row => row.closest('md-table-foot') != null).length;
+      if (this.indexedSectionRows !== sectionRows) this.indexedSectionRows = sectionRows;
+    }
     let bodyIndex = 0;
     let headIndex = 0;
     let footIndex = 0;
@@ -1306,6 +1322,10 @@ export class MdTable {
           row.setAttribute(k, v);
         }
       };
+      // SSR registers child props before the parent's lifecycle; attribute
+      // writes alone do not update that cached property before child render.
+      const child = row as HTMLMdTableRowElement;
+      if (child.rowgroup !== group) child.rowgroup = group;
       set('rowgroup', group);
       set('data-stripe', group === 'body' && this.striped && bodyIndex % 2 === 1 ? 'true' : null);
       set('data-sticky', (inHead && this.stickyHeader) || (inFoot && this.stickyFooter) ? 'true' : null);
@@ -1454,8 +1474,8 @@ export class MdTable {
       'aria-rowcount':
         this.rowCount > 0
           ? String(
-              this.rowCount +
-                this.el.querySelectorAll('md-table-head md-table-row, md-table-foot md-table-row').length,
+              this.rowCount + (this.indexedSectionRows ??
+                this.el.querySelectorAll('md-table-head md-table-row, md-table-foot md-table-row').length),
             )
           : null,
     };
@@ -1618,6 +1638,9 @@ export class MdTable {
 
   componentWillLoad() {
     beginInitialInteractionMotion(this);
+    // Children must render their header/footer context on the server's first
+    // pass; componentDidLoad runs after their serialized classes are settled.
+    this.syncRows();
   }
 
   connectedCallback() {

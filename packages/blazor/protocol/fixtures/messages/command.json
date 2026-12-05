@@ -1,0 +1,38 @@
+{
+  "$comment": "Golden fixtures for `command`. Each valid message parses and re-serializes to JSON structurally equal to `canonical` when present, else to itself. Each invalid text is rejected by both suites, which both report `member` as where it failed; a `dotnetOnly` entry (a duplicate member name, which JSON.parse cannot see) is checked by the .NET suite only.",
+  "type": "command",
+  "direction": "toDotNet",
+  "valid": [
+    {"name":"an object payload","message":{"type":"command","name":"click","payload":{"detail":{"checked":true}}}},
+    {"name":"an empty object payload","message":{"type":"command","name":"click","payload":{}}},
+    {"name":"a null payload","message":{"type":"command","name":"click","payload":null}},
+    {"name":"a string payload","message":{"type":"command","name":"click","payload":"a"}},
+    {"name":"a payload with an astral character","message":{"type":"command","name":"click","payload":{"text":"x\ud83d\ude00","\ud83d\ude00":["\ud83d\ude00"]}}},
+    {"name":"a number payload","message":{"type":"command","name":"click","payload":3}},
+    {"name":"a false payload","message":{"type":"command","name":"click","payload":false}},
+    {"name":"an array payload","message":{"type":"command","name":"click","payload":[1,"a",null]}},
+    {"name":"a payload nesting to level 32","message":{"type":"command","name":"click","payload":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}},
+    {"name":"from a registration-only child","message":{"type":"command","name":"click","payload":{},"childKey":"tab-2"}},
+    {"name":"null childKey reads as absent","message":{"type":"command","name":"click","payload":{},"childKey":null},"canonical":{"type":"command","name":"click","payload":{}}}
+  ],
+  "invalid": [
+    {"name":"missing name","direction":"toDotNet","member":"command.name","json":"{\"type\":\"command\",\"payload\":{}}"},
+    {"name":"name null","direction":"toDotNet","member":"command.name","json":"{\"type\":\"command\",\"name\":null,\"payload\":{}}"},
+    {"name":"name empty","direction":"toDotNet","member":"command.name","json":"{\"type\":\"command\",\"name\":\"\",\"payload\":{}}"},
+    {"name":"name as a number","direction":"toDotNet","member":"command.name","json":"{\"type\":\"command\",\"name\":1,\"payload\":{}}"},
+    {"name":"name as an array","direction":"toDotNet","member":"command.name","json":"{\"type\":\"command\",\"name\":[\"a\"],\"payload\":{}}"},
+    {"name":"name with a lone surrogate","direction":"toDotNet","member":"command.name","json":"{\"type\":\"command\",\"name\":\"a\\ud800\",\"payload\":{}}"},
+    {"name":"missing payload","direction":"toDotNet","member":"command.payload","json":"{\"type\":\"command\",\"name\":\"click\"}"},
+    {"name":"payload with a number that is not a finite double","direction":"toDotNet","member":"command.payload","json":"{\"type\":\"command\",\"name\":\"click\",\"payload\":{\"n\":1e999}}"},
+    {"name":"payload with a lone surrogate","direction":"toDotNet","member":"command.payload","json":"{\"type\":\"command\",\"name\":\"click\",\"payload\":{\"text\":\"x\\ud800\"}}"},
+    {"name":"payload string with a lone surrogate","direction":"toDotNet","member":"command.payload","json":"{\"type\":\"command\",\"name\":\"click\",\"payload\":\"\\udc00\"}"},
+    {"name":"payload with a lone surrogate in a member name","direction":"toDotNet","member":"command.payload","json":"{\"type\":\"command\",\"name\":\"click\",\"payload\":{\"\\ud800\":1}}"},
+    {"name":"payload nesting to level 33","direction":"toDotNet","member":"depth","json":"{\"type\":\"command\",\"name\":\"click\",\"payload\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}"},
+    {"name":"childKey empty","direction":"toDotNet","member":"command.childKey","json":"{\"type\":\"command\",\"name\":\"click\",\"payload\":{},\"childKey\":\"\"}"},
+    {"name":"childKey a number","direction":"toDotNet","member":"command.childKey","json":"{\"type\":\"command\",\"name\":\"click\",\"payload\":{},\"childKey\":2}"},
+    {"name":"childKey with a lone surrogate","direction":"toDotNet","member":"command.childKey","json":"{\"type\":\"command\",\"name\":\"click\",\"payload\":{},\"childKey\":\"\\ud800\"}"},
+    {"name":"stateVersion on command","direction":"toDotNet","member":"command.*","json":"{\"type\":\"command\",\"name\":\"click\",\"payload\":{},\"stateVersion\":1}"},
+    {"name":"unknown member","direction":"toDotNet","member":"command.*","json":"{\"type\":\"command\",\"name\":\"click\",\"payload\":{},\"extra\":1}"},
+    {"name":"duplicate name (.NET only)","direction":"toDotNet","member":"command.name","dotnetOnly":true,"json":"{\"type\":\"command\",\"name\":\"click\",\"name\":\"click\",\"payload\":{}}"}
+  ]
+}

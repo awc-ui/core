@@ -1,0 +1,123 @@
+import { expect } from '@playwright/test';
+import { engines, scenario } from './scenario.mjs';
+
+const origin = process.env.AWC_BLAZOR_URL ?? 'http://127.0.0.1:5189';
+const shell = 'awc-shell[data-awc-kind="md-tabs"]';
+const attached = `${shell}[data-awc-ready~="attached"]`;
+const framework = /\/_framework\/blazor\.web(?:\.[^/]+)?\.js(?:\?.*)?$/;
+const expectedInitial = [['one', 'three', 'four'], ['alpha', 'beta', 'gamma']];
+
+for (const [mode, runtime, warm] of [
+  ['server', 'Server', false], ['wasm', 'WebAssembly', false],
+  ['auto', 'Server', false], ['auto', 'WebAssembly', true],
+]) {
+  scenario(`4.14 Tabs ${mode} ${warm ? 'warm' : 'cold'} adopts and reconciles real Core children`, engines, async ({ browser }) => {
+    const context = await browser.newContext({ baseURL: origin });
+    try {
+      const page = await context.newPage();
+      const failures = [];
+      page.on('pageerror', error => failures.push(error.message));
+      page.on('console', message => {
+        if (message.type() === 'error' || /AWC2012|AWC.*ownership|unexpected DOM/i.test(message.text())) {
+          failures.push(message.text());
+        }
+      });
+      page.on('response', response => {
+        if (response.status() >= 400) failures.push(`${response.status()} ${response.url()}`);
+      });
+
+      if (warm) {
+        await page.goto('/tabs-acceptance/wasm');
+        await expect(page.locator('#tabs-runtime')).toHaveText('WebAssembly');
+        await expect(page.locator(attached)).toHaveCount(2);
+      }
+
+      let release;
+      const gate = new Promise(resolve => { release = resolve; });
+      await page.route(framework, async route => {
+        await gate;
+        await route.continue();
+      });
+      try {
+        await page.goto(`/tabs-acceptance/${mode}`, { waitUntil: 'commit' });
+        await expect(page.locator(`${shell} > md-tabs > md-tab`)).toHaveCount(6);
+        await expect(page.locator('#tabs-runtime')).toHaveText('Static');
+        const initial = await page.evaluate(selector => {
+          const hosts = Array.from(document.querySelectorAll(`${selector} > md-tabs`));
+          window.tabsQualification = hosts.map(host => ({
+            host, children: Array.from(host.querySelectorAll(':scope > md-tab')),
+          }));
+          return window.tabsQualification.map(({ children }) => children.map(node => node.dataset.awcChildKey));
+        }, shell);
+        expect(initial).toEqual(expectedInitial);
+      } finally {
+        release();
+      }
+
+      // Check bootstrap before Tabs adoption; both retain their existing assertion budgets.
+      await expect(page.locator('#tabs-runtime')).toHaveText(runtime);
+      await expect(page.locator(attached)).toHaveCount(2);
+      const declared = page.locator('md-tabs#declarative-tabs');
+      const ordered = page.locator('md-tabs#ordered-tabs');
+
+      async function assertTabs(host, keys) {
+        await expect.poll(() => host.evaluate(element => {
+          const slot = element.shadowRoot?.querySelector('slot');
+          return {
+            keys: slot?.assignedElements().filter(tab => tab.localName === 'md-tab')
+              .map(tab => tab.dataset.awcChildKey),
+            internalCount: element.tabCount,
+          };
+        })).toEqual({ keys, internalCount: keys.length });
+        await expect(host.locator(':scope > md-tab')).toHaveCount(keys.length);
+      }
+
+      await assertTabs(declared, expectedInitial[0]);
+      await assertTabs(ordered, expectedInitial[1]);
+      expect(await page.evaluate(() => window.tabsQualification.every(({ host, children }) =>
+        host.isConnected && children.every((node, i) => host.children[i] === node)))).toBe(true);
+
+      await page.locator('#tabs-prepend').click();
+      await assertTabs(declared, ['zero', 'one', 'three', 'four']);
+      await expect(page.locator('#tabs-active')).toHaveText('1');
+      await page.locator('#tabs-append').click();
+      await assertTabs(declared, ['zero', 'one', 'three', 'four', 'five']);
+      await page.locator('#tabs-reset-ends').click();
+      await assertTabs(declared, ['one', 'three', 'four']);
+      await expect(page.locator('#tabs-active')).toHaveText('0');
+      await page.locator('#tabs-insert').click();
+      await assertTabs(declared, ['one', 'two', 'three', 'four']);
+      await page.locator('#tabs-rename').click();
+      await expect(declared.locator('[data-awc-child-key="three"]')).toHaveAttribute('label', 'Three updated');
+
+      const four = declared.locator('[data-awc-child-key="four"]');
+      await four.click();
+      await expect(page.locator('#tabs-active')).toHaveText('3');
+      await expect(four).toHaveAttribute('aria-selected', 'true');
+      await expect(page.locator('#tabs-structure')).toHaveText('1,0');
+
+      await page.locator('#tabs-remove-first').click();
+      await assertTabs(declared, ['two', 'three', 'four']);
+      await expect(four).toHaveAttribute('aria-selected', 'true');
+      await expect(page.locator('#tabs-active')).toHaveText('2');
+      await expect(page.locator('#tabs-structure')).toHaveText('1,0,2');
+      await page.locator('#tabs-remove-inserted').click();
+      await assertTabs(declared, ['three', 'four']);
+      await expect(four).toHaveAttribute('aria-selected', 'true');
+      await expect(page.locator('#tabs-active')).toHaveText('1');
+      await expect(page.locator('#tabs-structure')).toHaveText('1,0,2,1');
+
+      await page.locator('#tabs-reorder').click();
+      await assertTabs(ordered, ['gamma', 'alpha', 'beta']);
+      expect(await page.evaluate(() => {
+        const [{ host: a, children: first }, { host: b, children: second }] = window.tabsQualification;
+        return a.children[0] === first[1] && a.children[1] === first[2] &&
+          b.children[0] === second[2] && b.children[1] === second[0] && b.children[2] === second[1];
+      })).toBe(true);
+      await expect(page.locator('#tabs-commands')).toHaveText('1');
+      expect(failures).toEqual([]);
+    } finally {
+      await context.close();
+    }
+  });
+}

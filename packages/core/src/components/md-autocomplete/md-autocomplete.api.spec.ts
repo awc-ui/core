@@ -62,6 +62,19 @@ describe('md-autocomplete — public API', () => {
       expect(el.open).toBe(false);
     });
 
+    it('closes the menu and preserves keyboard focusability when soft-disabled', async () => {
+      const page = await create(`<md-autocomplete>${OPTIONS}</md-autocomplete>`);
+      const el = page.root as Auto & { softDisabled: boolean };
+      await el.showMenu();
+      await page.waitForChanges();
+      el.softDisabled = true;
+      await page.waitForChanges();
+      expect(el.open).toBe(false);
+      const input = el.shadowRoot?.querySelector('md-text-field')?.shadowRoot?.querySelector('input');
+      expect(input?.hasAttribute('readonly')).toBe(true);
+      expect(input?.hasAttribute('disabled')).toBe(false);
+    });
+
     it('closing an already-closed menu is a no-op', async () => {
       const page = await create(`<md-autocomplete>${OPTIONS}</md-autocomplete>`);
       await expect((page.root as Auto).closeMenu()).resolves.toBeUndefined();

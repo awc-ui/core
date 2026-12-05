@@ -1,7 +1,7 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
+import { notifyFormLifecycle } from '../../utils/form-lifecycle';
 import { createId } from '../../utils/id';
 import { AttachInternals, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, h } from '@stencil/core';
-import { RadioElement } from '../../utils/types';
 import { triggerRipple } from '../../utils/ripple';
 import {
   InlineValidationPresenter,
@@ -56,8 +56,13 @@ export class MdRadio {
   });
 
   @Watch('name')
-  resetValidationPresentation() {
+  onNameChange(_name: string, previous: string) {
     this.validationPresenter.reset();
+    if (this.checked) this.uncheckOthers(this.el);
+    this.syncGroupValidity();
+    if (previous) {
+      this.groupPeers(previous).forEach(radio => { void radio.syncValidityFromGroup?.(); });
+    }
   }
 
   @Listen('invalid')
@@ -148,12 +153,11 @@ export class MdRadio {
 
   componentDidLoad() {
     try {
-      this.updateRovingTabIndex();
       // Group validity depends on SIBLINGS, which may not have upgraded when this
       // radio first rendered. Re-sync once the whole group exists, or a group
       // whose pre-checked member upgraded last would report itself empty.
       this.syncGroupValidity();
-} finally {
+    } finally {
       completeInitialInteractionMotion(this);
     }
   }
@@ -171,7 +175,6 @@ export class MdRadio {
     if (newVal) {
       this.uncheckOthers(this.el);
     }
-    this.updateRovingTabIndex();
     this.syncFormValue();
     // Runs for BOTH directions. Checking this radio satisfies `required` for
     // every member of the group; unchecking the last one must put the group
@@ -181,49 +184,32 @@ export class MdRadio {
   }
 
   @Watch('required')
-  @Watch('name')
   @Watch('valueMissingLabel')
   onValidityInputChange() {
     this.syncGroupValidity();
   }
 
   /** Only the checked member of a name group submits — native radio semantics. */
-  private syncFormValue() {
+  @Watch('value')
+  syncFormValue() {
     setFormValue(this.internals, this.checked ? this.value || 'on' : null);
   }
 
-  /** True when any radio sharing this name is checked. */
-  private get groupHasSelection(): boolean {
-    if (!this.name) return this.checked;
-    const root = this.el.getRootNode() as Document | ShadowRoot;
-    return Array.from(root.querySelectorAll(`md-radio[name="${this.name}"]`)).some((r) => {
-      const el = r as Element & { checked?: boolean };
-      // The PROPERTY is authoritative once the element has upgraded. The
-      // reflected `checked` attribute lags by a render, so reading it (or
-      // OR-ing it in) reports a just-unchecked radio as still checked — the
-      // group then looks satisfied, `required` never republishes valueMissing,
-      // and the form submits empty. Fall back to the attribute only for an
-      // element that has not upgraded yet, where the property does not exist.
-      return typeof el.checked === 'boolean' ? el.checked : r.hasAttribute('checked');
-    });
+  private groupPeers(name = this.name) {
+    type Peer = HTMLElement & Partial<Pick<MdRadio, 'name' | 'checked' | 'disabled' | 'softDisabled' | 'required' | 'syncValidityFromGroup'>>;
+    if (!name) return [this.el as Peer];
+    const root = this.el.getRootNode() as Document | ShadowRoot | HTMLElement;
+    return Array.from(root.querySelectorAll<Peer>('md-radio')).filter(radio =>
+      (radio.name ?? radio.getAttribute('name')) === name,
+    );
   }
 
-  /**
-   * True when ANY radio in the group is marked required.
-   *
-   * Per the HTML spec `required` on a single radio makes the whole GROUP
-   * required, and every member then suffers valueMissing — not just the one
-   * carrying the attribute. Reading it per-element meant a screen-reader user
-   * landing on a sibling heard nothing wrong, and that sibling's own
-   * checkValidity() disagreed with the form's.
-   */
+  private get groupHasSelection(): boolean {
+    return this.checked || this.groupPeers().some(radio => radio.checked ?? radio.hasAttribute('checked'));
+  }
+
   private get groupIsRequired(): boolean {
-    if (this.required) return true;
-    if (!this.name) return false;
-    const root = this.el.getRootNode() as Document | ShadowRoot;
-    return Array.from(root.querySelectorAll(`md-radio[name="${this.name}"]`)).some((r) =>
-      r.hasAttribute('required'),
-    );
+    return this.required || this.groupPeers().some(radio => radio.required ?? radio.hasAttribute('required'));
   }
 
   private syncValidity() {
@@ -243,23 +229,19 @@ export class MdRadio {
     this.emitValidityChange();
   }
 
-  /** Re-publish validity for every radio in the group. */
+  /** Re-publish validity and the tab stop for every radio in the group. */
   private syncGroupValidity() {
+    this.updateRovingTabIndex();
     this.syncValidity();
-    if (!this.name) return;
-    const root = this.el.getRootNode() as Document | ShadowRoot;
-    root.querySelectorAll(`md-radio[name="${this.name}"]`).forEach((r) => {
-      if (r !== this.el) (r as unknown as { syncValidityFromGroup?: () => void }).syncValidityFromGroup?.();
+    this.groupPeers().forEach(radio => {
+      if (radio !== this.el) void radio.syncValidityFromGroup?.();
     });
   }
 
-  /**
-   * Group-coordination hook. Sibling radios call this so the whole group agrees
-   * on validity; exposed as a @Method because a sibling can only reach this
-   * component through its public element interface.
-   */
+  /** Internal group-coordination hook, also used after a managed DOM batch. */
   @Method()
   async syncValidityFromGroup() {
+    this.updateRovingTabIndex();
     this.syncValidity();
   }
 
@@ -271,6 +253,8 @@ export class MdRadio {
   formResetCallback() {
     this.validationPresenter.reset();
     this.checked = this.defaultChecked;
+    this.syncGroupValidity();
+    notifyFormLifecycle(this.el, 'formReset', this.checked);
   }
 
   /** Current validity: boolean, message and flags. Mirrors md-text-field. */
@@ -339,7 +323,7 @@ export class MdRadio {
 
   @Watch('disabled')
   onDisabledChange() {
-    this.updateRovingTabIndex();
+    this.syncGroupValidity();
   }
 
   // ─── Public Methods ────────────────────────────────────────
@@ -394,16 +378,14 @@ export class MdRadio {
       return;
     }
 
-    const root = this.el.getRootNode() as Document | ShadowRoot;
-    const siblings = Array.from(root.querySelectorAll(`md-radio[name="${this.name}"]`));
-
-    const anyChecked = siblings.some(s => s !== this.el && (s as unknown as RadioElement).checked);
+    const siblings = this.groupPeers();
+    const anyChecked = siblings.some(radio => radio !== this.el && (radio.checked ?? radio.hasAttribute('checked')));
     if (anyChecked) {
       this.managedTabIndex = '-1';
       return;
     }
 
-    const firstEnabled = siblings.find(s => !(s as unknown as RadioElement).disabled);
+    const firstEnabled = siblings.find(radio => !(radio.disabled ?? radio.hasAttribute('disabled')));
     this.managedTabIndex = firstEnabled === this.el ? '0' : '-1';
   }
 
@@ -468,12 +450,10 @@ export class MdRadio {
   /** Uncheck all radios in the group except the given element */
   private uncheckOthers(keepChecked: HTMLElement) {
     if (!this.name) return;
-    const root = this.el.getRootNode() as Document | ShadowRoot;
-    const siblings = root.querySelectorAll(`md-radio[name="${this.name}"]`);
-    siblings.forEach((sibling) => {
-      if (sibling !== keepChecked && sibling.hasAttribute('checked')) {
-        sibling.removeAttribute('checked');
-      }
+    this.groupPeers().forEach(radio => {
+      if (radio === keepChecked) return;
+      if (radio.checked) radio.checked = false;
+      else if (radio.checked === undefined) radio.removeAttribute('checked');
     });
   }
 
@@ -484,19 +464,20 @@ export class MdRadio {
    */
   private focusSibling(direction: 1 | -1) {
     if (!this.name) return;
-    const root = this.el.getRootNode() as Document | ShadowRoot;
-    const siblings = Array.from(root.querySelectorAll(`md-radio[name="${this.name}"]`)) as HTMLElement[];
-    const enabled = siblings.filter(s => !s.hasAttribute('disabled') && !s.hasAttribute('soft-disabled'));
+    const enabled = this.groupPeers().filter(radio =>
+      !(radio.disabled ?? radio.hasAttribute('disabled')) && !(radio.softDisabled ?? radio.hasAttribute('soft-disabled')),
+    );
     if (enabled.length === 0) return;
 
     const idx = enabled.indexOf(this.el);
     const next = (idx + direction + enabled.length) % enabled.length;
     const target = enabled[next];
     target.focus();
-    target.setAttribute('checked', '');
+    if (target.checked === undefined) target.setAttribute('checked', '');
+    else target.checked = true;
     triggerRipple(target);
     target.dispatchEvent(new CustomEvent('mdChange', {
-      detail: { checked: true, value: target.getAttribute('value') || '' },
+      detail: { checked: true, value: (target as HTMLElement & { value?: string }).value ?? target.getAttribute('value') ?? '' },
       bubbles: true,
       composed: true,
     }));

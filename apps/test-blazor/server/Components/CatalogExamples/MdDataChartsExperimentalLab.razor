@@ -1,0 +1,94 @@
+@using System.Globalization
+
+<PageTitle>Data chart preview</PageTitle>
+<main>
+    <h1>Data chart preview</h1>
+    <button type="button" @onclick="ReplaceData">Replace chart data</button>
+    <button type="button" @onclick="ToggleLine">Toggle line chart</button>
+    <button type="button" @onclick="Resize">Resize charts</button>
+    <button type="button" @onclick="Refresh">Refresh chart themes</button>
+    <button type="button" @onclick="Zoom">Zoom charts</button>
+    <button type="button" @onclick="ResetZoom">Reset chart zoom</button>
+    <button type="button" @onclick="ResizeLine">Resize line</button>
+    <div style="width: min(460px, 100%)">
+        @{
+#pragma warning disable AWC1191, AWC1192, AWC1193, AWC1194
+        }
+        <MdAreaChart @ref="_area" Label="Area sample" Series="_category" NoAnimation="true" Height="220px"
+                     OnMdAxisClick="@(args => Axis("area", args.DataIndex))"
+                     OnMdZoom="@(args => RecordZoom("area", args.StartIndex, args.EndIndex, args.Reset))" />
+        <MdBarChart @ref="_bar" Label="Bar sample" Series="_category" NoAnimation="true" Clickable="true" Height="220px"
+                    OnMdBarClick="@(args => Point("bar", args.DataIndex, args.SeriesIndex, args.Value))"
+                    OnMdZoom="@(args => RecordZoom("bar", args.StartIndex, args.EndIndex, args.Reset))" />
+        @if (_showLine)
+        {
+            <MdLineChart @ref="_line" Label="Line sample" Series="_xy" NoAnimation="true" Height="220px"
+                         OnMdAxisClick="@(args => Axis("line", args.DataIndex))"
+                         OnMdZoom="@(args => RecordZoom("line", args.StartIndex, args.EndIndex, args.Reset))" />
+        }
+        <MdPieChart @ref="_pie" Label="Pie sample" Data="_slices" NoAnimation="true" Height="220px"
+                    OnMdSliceClick="@(args => Point("pie", args.DataIndex, args.SeriesIndex, args.Value))" />
+        @{
+#pragma warning restore AWC1191, AWC1192, AWC1193, AWC1194
+        }
+    </div>
+    <output data-testid="chart-events">@string.Join("|", _events)</output>
+    <output data-testid="chart-method">@_method</output>
+</main>
+
+@code {
+#pragma warning disable AWC1191, AWC1192, AWC1193, AWC1194
+    private MdAreaChart? _area;
+    private MdBarChart? _bar;
+    private MdLineChart? _line;
+    private MdPieChart? _pie;
+#pragma warning restore AWC1191, AWC1192, AWC1193, AWC1194
+    private IReadOnlyList<MdChartSeries> _category = [new([2.5, 5, null, 10]) { Label = "Votes", Id = "votes" }];
+    private IReadOnlyList<MdLineChartSeries> _xy = [new([new(10, 4), new(20, 7), new(30, null), new(40, 12)]) { Label = "Rate" }];
+    private IReadOnlyList<MdPieDatum> _slices = [new("East", 3.75), new("West", 8)];
+    private readonly List<string> _events = [];
+    private bool _showLine = true;
+    private string? _method;
+
+    private void ReplaceData()
+    {
+        _category = [new([13.25, 16, null, 20]) { Label = "Votes", Id = "votes" }];
+        _xy = [new([new(10, 14), new(20, 17), new(30, null), new(40, 22)]) { Label = "Rate" }];
+        _slices = [new("East", 6.25), new("West", 12)];
+    }
+
+    private void ToggleLine() => _showLine = !_showLine;
+    private void Axis(string chart, double index) => _events.Add($"{chart}:{Format(index)}");
+    private void Point(string chart, double index, double series, double? value) =>
+        _events.Add($"{chart}:{Format(index)}:{Format(series)}:{(value is { } number ? Format(number) : "null")}");
+    private void RecordZoom(string chart, double start, double end, bool reset) =>
+        _events.Add($"{chart}:zoom:{Format(start)}:{Format(end)}:{reset}");
+    private static string Format(double value) => value.ToString(CultureInfo.InvariantCulture);
+
+    private Task Resize() => Invoke("resize", () => Task.WhenAll(_area!.ResizeAsync(), _bar!.ResizeAsync(),
+        _line!.ResizeAsync(), _pie!.ResizeAsync()));
+
+    private Task Refresh() => Invoke("theme", () => Task.WhenAll(_area!.RefreshThemeAsync(), _bar!.RefreshThemeAsync(),
+        _line!.RefreshThemeAsync(), _pie!.RefreshThemeAsync()));
+
+    private Task Zoom() => Invoke("zoom", () => Task.WhenAll(_area!.SetZoomAsync(1, 2),
+        _bar!.SetZoomAsync(1, 2), _line!.SetZoomAsync(1, 2)));
+
+    private Task ResetZoom() => Invoke("reset", () => Task.WhenAll(_area!.ResetZoomAsync(),
+        _bar!.ResetZoomAsync(), _line!.ResetZoomAsync()));
+
+    private Task ResizeLine() => Invoke("line", () => _line!.ResizeAsync());
+
+    private async Task Invoke(string name, Func<Task> command)
+    {
+        try
+        {
+            await command();
+            _method = name + ":ok";
+        }
+        catch (Exception exception)
+        {
+            _method = name + ":" + exception.GetType().Name;
+        }
+    }
+}

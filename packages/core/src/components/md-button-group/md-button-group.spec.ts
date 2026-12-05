@@ -1,7 +1,22 @@
-import { newSpecPage } from '@stencil/core/testing';
+import { newSpecPage, SpecPage } from '@stencil/core/testing';
 import { MdButtonGroup } from './md-button-group';
 import { MdButton } from '../md-button/md-button';
 import { MdIconButton } from '../md-icon-button/md-icon-button';
+
+// Stencil's mock DOM runs capture listeners in the bubble phase. Run the
+// group's capture listener before dispatch so the child sees the same click.
+function clickMember(page: SpecPage, button: HTMLElement) {
+  const group = page.root!;
+  const { captureGroupClick } = page.rootInstance as { captureGroupClick(event: MouseEvent): void };
+  const event = new MouseEvent('click', { bubbles: true, cancelable: true, composed: true });
+  group.removeEventListener('click', captureGroupClick, true);
+  try {
+    captureGroupClick(Object.assign(event, { target: button }));
+    button.dispatchEvent(event);
+  } finally {
+    group.addEventListener('click', captureGroupClick, true);
+  }
+}
 
 describe('md-button-group', () => {
   // ── Rendering ───────────────────────────────────────────
@@ -429,12 +444,12 @@ describe('md-button-group', () => {
       });
       const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<any>;
 
-      buttons[0]?.click();
+      clickMember(page, buttons[0]);
       await page.waitForChanges();
       expect(buttons[0]?.selected).toBe(true);
       expect(buttons[1]?.selected).toBe(false);
 
-      buttons[2]?.click();
+      clickMember(page, buttons[2]);
       await page.waitForChanges();
       expect(buttons[0]?.selected).toBe(false);
       expect(buttons[2]?.selected).toBe(true);
@@ -452,9 +467,9 @@ describe('md-button-group', () => {
       });
       const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<any>;
 
-      buttons[0]?.click();
+      clickMember(page, buttons[0]);
       await page.waitForChanges();
-      buttons[1]?.click();
+      clickMember(page, buttons[1]);
       await page.waitForChanges();
 
       expect(buttons[0]?.selected).toBe(true);
@@ -473,7 +488,7 @@ describe('md-button-group', () => {
       });
       const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<any>;
 
-      buttons[0]?.click();
+      clickMember(page, buttons[0]);
       await page.waitForChanges();
       expect(buttons[0]?.selected).toBe(true);
     });
@@ -493,7 +508,7 @@ describe('md-button-group', () => {
       page.root?.addEventListener('mdSelectionChange', (e: any) => spy(e.detail));
 
       const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<any>;
-      buttons[1]?.click();
+      clickMember(page, buttons[1]);
       await page.waitForChanges();
 
       expect(spy).toHaveBeenCalledTimes(1);
@@ -534,13 +549,13 @@ describe('md-button-group', () => {
     });
     const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<any>;
 
-    buttons[0]?.click();
+    clickMember(page, buttons[0]);
     await page.waitForChanges();
     expect(buttons[0]?.selected).toBe(true);
     expect(buttons[1]?.selected).toBe(false);
     expect(buttons[2]?.selected).toBe(false);
 
-    buttons[2]?.click();
+    clickMember(page, buttons[2]);
     await page.waitForChanges();
     expect(buttons[0]?.selected).toBe(false);
     expect(buttons[1]?.selected).toBe(false);
@@ -559,11 +574,11 @@ describe('md-button-group', () => {
     });
     const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<any>;
 
-    buttons[0]?.click();
+    clickMember(page, buttons[0]);
     await page.waitForChanges();
     expect(buttons[0]?.selected).toBe(true);
 
-    buttons[0]?.click();
+    clickMember(page, buttons[0]);
     await page.waitForChanges();
     expect(buttons[0]?.selected).toBe(false);
     expect(buttons[1]?.selected).toBe(false);
@@ -584,16 +599,16 @@ describe('md-button-group', () => {
     });
     const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<any>;
 
-    buttons[0]?.click();
+    clickMember(page, buttons[0]);
     await page.waitForChanges();
-    buttons[2]?.click();
+    clickMember(page, buttons[2]);
     await page.waitForChanges();
 
     expect(buttons[0]?.selected).toBe(true);
     expect(buttons[1]?.selected).toBe(false);
     expect(buttons[2]?.selected).toBe(true);
 
-    buttons[0]?.click();
+    clickMember(page, buttons[0]);
     await page.waitForChanges();
     expect(buttons[0]?.selected).toBe(false);
     expect(buttons[2]?.selected).toBe(true);
@@ -613,7 +628,7 @@ describe('md-button-group', () => {
     });
     const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<any>;
 
-    buttons[0]?.click();
+    clickMember(page, buttons[0]);
     await page.waitForChanges();
     expect(buttons[0]?.selected).toBe(true);
   });
@@ -630,7 +645,7 @@ describe('md-button-group', () => {
     });
     const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<any>;
 
-    buttons[1]?.click();
+    clickMember(page, buttons[1]);
     await page.waitForChanges();
     expect(buttons[0]?.selected).toBe(false);
     expect(buttons[1]?.selected).toBe(true);
@@ -648,7 +663,7 @@ describe('md-button-group', () => {
     });
     const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<any>;
 
-    buttons[0]?.click();
+    clickMember(page, buttons[0]);
     await page.waitForChanges();
     expect(buttons[0]?.selected).toBe(true);
   });
@@ -665,7 +680,7 @@ describe('md-button-group', () => {
     });
     const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<any>;
 
-    buttons[0]?.click();
+    clickMember(page, buttons[0]);
     await page.waitForChanges();
     expect(buttons[0]?.selected).toBe(false);
     expect(buttons[1]?.selected).toBe(true);
@@ -687,7 +702,7 @@ describe('md-button-group', () => {
     page.root?.addEventListener('mdSelectionChange', (e: any) => spy(e.detail));
 
     const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<any>;
-    buttons[0]?.click();
+    clickMember(page, buttons[0]);
     await page.waitForChanges();
 
     expect(spy).toHaveBeenCalledTimes(1);
@@ -712,9 +727,9 @@ describe('md-button-group', () => {
     page.root?.addEventListener('mdSelectionChange', (e: any) => spy(e.detail));
 
     const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<any>;
-    buttons[0]?.click();
+    clickMember(page, buttons[0]);
     await page.waitForChanges();
-    buttons[2]?.click();
+    clickMember(page, buttons[2]);
     await page.waitForChanges();
 
     expect(spy).toHaveBeenCalledTimes(2);
@@ -738,9 +753,9 @@ describe('md-button-group', () => {
     page.root?.addEventListener('mdSelectionChange', (e: any) => spy(e.detail));
 
     const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<any>;
-    buttons[0]?.click();
+    clickMember(page, buttons[0]);
     await page.waitForChanges();
-    buttons[0]?.click();
+    clickMember(page, buttons[0]);
     await page.waitForChanges();
 
     const last = spy.mock.calls[spy.mock.calls.length - 1][0];
@@ -763,7 +778,7 @@ describe('md-button-group', () => {
     page.root?.addEventListener('mdSelectionChange', (e: any) => spy(e.detail));
 
     const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<any>;
-    buttons[1]?.click();
+    clickMember(page, buttons[1]);
     await page.waitForChanges();
 
     const last = spy.mock.calls[spy.mock.calls.length - 1][0];
@@ -788,7 +803,7 @@ describe('md-button-group', () => {
     ancestor.addEventListener('mdSelectionChange', spy);
 
     const btn = page.root?.querySelector('md-button') as any;
-    btn?.click();
+    clickMember(page, btn);
     await page.waitForChanges();
 
     expect(spy).toHaveBeenCalled();
@@ -797,12 +812,12 @@ describe('md-button-group', () => {
   // ── Accessibility ─────────────────────────────────────
 
   describe('accessibility', () => {
-    it('has role=radiogroup for single-select', async () => {
+    it('has role=group for single-select', async () => {
       const page = await newSpecPage({
         components: [MdButtonGroup],
         html: `<md-button-group selection-mode="single-select"></md-button-group>`,
       });
-      expect(page.root?.getAttribute('role')).toBe('radiogroup');
+      expect(page.root?.getAttribute('role')).toBe('group');
     });
 
     it('has role=group for multi-select', async () => {
@@ -828,7 +843,7 @@ describe('md-button-group', () => {
       expect(buttons[0]?.getAttribute('aria-pressed')).toBe('false');
       expect(buttons[1]?.getAttribute('aria-pressed')).toBe('false');
 
-      buttons[0]?.click();
+      clickMember(page, buttons[0]);
       await page.waitForChanges();
 
       expect(buttons[0]?.getAttribute('aria-pressed')).toBe('true');
@@ -888,7 +903,7 @@ describe('md-button-group', () => {
 
       expect(buttons[0]?.getAttribute('aria-pressed')).toBe('false');
 
-      buttons[0]?.click();
+      clickMember(page, buttons[0]);
       await page.waitForChanges();
 
       expect(buttons[0]?.getAttribute('aria-pressed')).toBe('true');
@@ -909,18 +924,18 @@ describe('md-button-group', () => {
 
       expect(buttons[0]?.getAttribute('aria-pressed')).toBe('true');
 
-      buttons[0]?.click();
+      clickMember(page, buttons[0]);
       await page.waitForChanges();
 
       expect(buttons[0]?.getAttribute('aria-pressed')).toBe('true');
     });
 
-    it('exposes aria-orientation=horizontal', async () => {
+    it('omits aria-orientation on the group role', async () => {
       const page = await newSpecPage({
         components: [MdButtonGroup],
         html: `<md-button-group></md-button-group>`,
       });
-      expect(page.root?.getAttribute('aria-orientation')).toBe('horizontal');
+      expect(page.root?.hasAttribute('aria-orientation')).toBe(false);
     });
   });
 
@@ -1168,7 +1183,7 @@ describe('md-button-group', () => {
         </md-button-group>
       `);
       const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<HTMLElement>;
-      buttons[2].click();
+      clickMember(page, buttons[2]);
       await page.waitForChanges();
 
       expect(buttons[0]?.getAttribute('tabindex')).toBe('-1');
@@ -1632,7 +1647,7 @@ describe('md-button-group', () => {
         </md-button-group>
       `);
 
-      // observeSlot subscribed exactly one MutationCallback during
+      // The group subscribed exactly one MutationCallback during
       // componentDidLoad.
       expect(mutationCallbacks).toHaveLength(1);
 
@@ -1645,7 +1660,7 @@ describe('md-button-group', () => {
       fresh.setAttribute('value', 'c');
       page.root!.appendChild(fresh);
 
-      mutationCallbacks[0]([], {} as MutationObserver);
+      mutationCallbacks[0]([{ type: 'childList', target: page.root! } as unknown as MutationRecord], {} as MutationObserver);
       await page.waitForChanges();
 
       const buttons = page.root?.querySelectorAll('md-button') as NodeListOf<HTMLElement>;
@@ -1658,9 +1673,9 @@ describe('md-button-group', () => {
       expect(buttons[2]?.getAttribute('tabindex')).toBe('-1');
     });
 
-    it('observeSlot is a no-op when MutationObserver is undefined', async () => {
+    it('still renders when MutationObserver is undefined', async () => {
       // Drop MutationObserver from the global before building so the
-      // component hits the early-return guard in observeSlot().
+      // group attaches its listeners without an observer.
       const removed = globalThis.MutationObserver;
       // @ts-expect-error - intentionally clearing the global
       globalThis.MutationObserver = undefined;
@@ -1793,7 +1808,7 @@ describe('md-button-group', () => {
       // Click the second button. Multi-select keeps both selected, so the
       // emitted snapshot includes the value-less button via the `|| ''`
       // fallback in collectSelectedValues.
-      buttons[1].dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+      clickMember(page, buttons[1]);
       await page.waitForChanges();
 
       expect(spy).toHaveBeenCalledTimes(1);

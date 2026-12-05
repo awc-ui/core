@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "case": "model",
+      "chain": "_model.Name",
+      "declaringType": "Awc.Blazor.Tests.Identity.MemberPathTests"
+    },
+    {
+      "case": "item",
+      "chain": "item.Text",
+      "declaringType": "Awc.Blazor.Tests.Identity.MemberPathTests"
+    },
+    {
+      "case": "nested",
+      "chain": "group.Title",
+      "declaringType": "Awc.Blazor.Tests.Identity.MemberPathTests"
+    },
+    {
+      "case": "closure-this",
+      "chain": "_model.Name",
+      "declaringType": "Awc.Blazor.Tests.Identity.MemberPathTests"
+    },
+    {
+      "case": "indexer",
+      "chain": "Items[].Text",
+      "declaringType": "Awc.Blazor.Tests.Identity.MemberPathTests"
+    },
+    {
+      "case": "array",
+      "chain": "rows[].Text",
+      "declaringType": "Awc.Blazor.Tests.Identity.MemberPathTests"
+    },
+    {
+      "case": "array-get",
+      "chain": "matrix[].Text",
+      "declaringType": "Awc.Blazor.Tests.Identity.MemberPathTests"
+    },
+    {
+      "case": "static",
+      "chain": "Current.Theme",
+      "declaringType": "Awc.Blazor.Tests.Identity.MemberPathTests+Settings"
+    },
+    {
+      "case": "convert",
+      "chain": "m.Count",
+      "declaringType": "Awc.Blazor.Tests.Identity.MemberPathTests"
+    },
+    {
+      "case": "call",
+      "chain": null,
+      "declaringType": null
+    }
+  ],
+  "genericDeclaringType": "Awc.Blazor.Tests.Identity.MemberPathTests+Editor`1"
+}

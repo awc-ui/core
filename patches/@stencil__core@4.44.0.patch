@@ -1,5 +1,5 @@
 diff --git a/internal/client/index.js b/internal/client/index.js
-index 426c936a34ec6347332acbff81409a77215c455f..6c5e77be9e40b3d89b06690cc123d5ad035d243b 100644
+index 426c936a34ec6347332acbff81409a77215c455f..19fbb81c8f4c689385e4ed1b1473f43ee38a90a6 100644
 --- a/internal/client/index.js
 +++ b/internal/client/index.js
 @@ -1364,6 +1364,29 @@ var initializeClientHydrate = (hostElm, tagName, hostId, hostRef) => {
@@ -114,7 +114,25 @@ index 426c936a34ec6347332acbff81409a77215c455f..6c5e77be9e40b3d89b06690cc123d5ad
    if (BUILD20.slotRelocation) {
      plt.$flags$ |= 1 /* isTmpDisconnected */;
      if (checkSlotRelocate) {
-@@ -3785,6 +3830,13 @@ More information: https://stenciljs.com/docs/properties#prop-mutability`
+@@ -3633,14 +3678,17 @@ var proxyComponent = (Cstr, cmpMeta, flags) => {
+   }
+   if (BUILD23.formAssociated && cmpMeta.$flags$ & 64 /* formAssociated */ && flags & 1 /* isElementConstructor */) {
+     FORM_ASSOCIATED_CUSTOM_ELEMENT_CALLBACKS.forEach((cbName) => {
++      const pendingDisabled = BUILD23.lazyLoad && cbName === "formDisabledCallback" ? new WeakMap() : undefined;
+       const originalFormAssociatedCallback = prototype[cbName];
+       Object.defineProperty(prototype, cbName, {
+         value(...args) {
+           var _a2;
++          pendingDisabled?.set(this, args);
+           const hostRef = getHostRef(this);
+           const instance = BUILD23.lazyLoad ? hostRef == null ? void 0 : hostRef.$lazyInstance$ : this;
+           if (!instance) {
+             (_a2 = hostRef == null ? void 0 : hostRef.$onReadyPromise$) == null ? void 0 : _a2.then((asyncInstance) => {
++              if (pendingDisabled && pendingDisabled.get(this) !== args) return;
+               const cb = asyncInstance[cbName];
+               typeof cb === "function" && cb.call(asyncInstance, ...args);
+             });
+@@ -3785,6 +3833,13 @@ More information: https://stenciljs.com/docs/properties#prop-mutability`
            var _a2;
            const propName = attrNameToPropName.get(attrName);
            const hostRef = getHostRef(this);
@@ -128,7 +146,7 @@ index 426c936a34ec6347332acbff81409a77215c455f..6c5e77be9e40b3d89b06690cc123d5ad
            if (BUILD23.serializer && hostRef.$serializerValues$.has(propName) && hostRef.$serializerValues$.get(propName) === newValue) {
              return;
            }
-@@ -3994,6 +4046,7 @@ var connectedCallback = (elm) => {
+@@ -3994,6 +4049,7 @@ var connectedCallback = (elm) => {
      }
      if (!(hostRef.$flags$ & 1 /* hasConnected */)) {
        hostRef.$flags$ |= 1 /* hasConnected */;
@@ -136,7 +154,7 @@ index 426c936a34ec6347332acbff81409a77215c455f..6c5e77be9e40b3d89b06690cc123d5ad
        let hostId;
        if (BUILD25.hydrateClientSide) {
          hostId = elm.getAttribute(HYDRATE_ID);
-@@ -4151,7 +4204,20 @@ var proxyCustomElement = (Cstr, compactMeta) => {
+@@ -4151,7 +4207,20 @@ var proxyCustomElement = (Cstr, compactMeta) => {
      Object.assign(Cstr.prototype, {
        __hasHostListenerAttached: false,
        __registerHost() {
@@ -158,7 +176,7 @@ index 426c936a34ec6347332acbff81409a77215c455f..6c5e77be9e40b3d89b06690cc123d5ad
        },
        connectedCallback() {
          if (!this.__hasHostListenerAttached) {
-@@ -4193,7 +4259,18 @@ var proxyCustomElement = (Cstr, compactMeta) => {
+@@ -4193,7 +4262,18 @@ var proxyCustomElement = (Cstr, compactMeta) => {
        value: cmpMeta.$tagName$,
        configurable: true
      });
@@ -178,7 +196,7 @@ index 426c936a34ec6347332acbff81409a77215c455f..6c5e77be9e40b3d89b06690cc123d5ad
    } catch (e) {
      consoleError(e);
      return Cstr;
-@@ -4672,6 +4749,10 @@ var insertVNodeAnnotations = (doc, hostElm, vnode, docData, cmpData) => {
+@@ -4672,6 +4752,10 @@ var insertVNodeAnnotations = (doc, hostElm, vnode, docData, cmpData) => {
    if (vnode != null) {
      const hostId = ++docData.hostIds;
      hostElm.setAttribute(HYDRATE_ID, hostId);
@@ -189,7 +207,7 @@ index 426c936a34ec6347332acbff81409a77215c455f..6c5e77be9e40b3d89b06690cc123d5ad
      if (hostElm["s-cr"] != null) {
        hostElm["s-cr"].nodeValue = `${CONTENT_REF_ID}.${hostId}`;
      }
-@@ -4710,6 +4791,11 @@ var insertChildVNodeAnnotations = (doc, vnodeChild, cmpData, hostId, depth, inde
+@@ -4710,6 +4794,11 @@ var insertChildVNodeAnnotations = (doc, vnodeChild, cmpData, hostId, depth, inde
    childElm["s-node-id"] = nodeId;
    if (childElm.nodeType === 1 /* ElementNode */) {
      childElm.setAttribute(HYDRATE_CHILD_ID, childId);

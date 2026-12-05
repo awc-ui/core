@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T15:03:03.673Z",
+  "generatedAt": "2026-12-04T19:17:05.464Z",
   "componentCount": 55,
   "documentedCount": 56,
   "subComponentCount": 1,
@@ -133,6 +133,14 @@
           "default": "'expressive'",
           "reflect": true,
           "mutable": false
+        },
+        {
+          "name": "value",
+          "attribute": "",
+          "type": "string[] | null",
+          "default": "null",
+          "reflect": false,
+          "mutable": true
         },
         {
           "name": "defaultExpanded",
@@ -2912,6 +2920,10 @@
           "params": ""
         },
         {
+          "name": "whenClosed",
+          "params": ""
+        },
+        {
           "name": "close",
           "params": ""
         }
@@ -3422,16 +3434,20 @@
           "description": ""
         },
         {
+          "name": "awc-browser-placeholder",
+          "description": "Reserved static readout"
+        },
+        {
+          "name": "loader",
+          "description": ""
+        },
+        {
           "name": "leading-icon",
           "description": "Custom leading icon (replaces icon prop)"
         },
         {
           "name": "trailing-icon",
           "description": "Custom trailing icon (replaces trailingIcon prop)"
-        },
-        {
-          "name": "loader",
-          "description": ""
         }
       ],
       "cssParts": [
@@ -3444,16 +3460,8 @@
           "description": "State-layer overlay"
         },
         {
-          "name": "icon",
-          "description": "Leading icon (fallback)"
-        },
-        {
           "name": "label",
           "description": "Label text wrapper"
-        },
-        {
-          "name": "trailing-icon",
-          "description": "Trailing icon (fallback)"
         },
         {
           "name": "loading",
@@ -4018,7 +4026,12 @@
           "params": "message: string"
         }
       ],
-      "slots": [],
+      "slots": [
+        {
+          "name": "awc-browser-placeholder",
+          "description": "Reserved static readout (label provided externally)"
+        }
+      ],
       "cssParts": [
         {
           "name": "target",
@@ -4402,6 +4415,14 @@
           "default": "'#6750A4'",
           "reflect": true,
           "mutable": true
+        },
+        {
+          "name": "awcManagedValue",
+          "attribute": "",
+          "type": "{ readonly value: string }",
+          "default": "",
+          "reflect": false,
+          "mutable": false
         },
         {
           "name": "format",
@@ -5020,7 +5041,7 @@
           "attribute": "name",
           "type": "string",
           "default": "''",
-          "reflect": false,
+          "reflect": true,
           "mutable": false
         },
         {
@@ -5098,6 +5119,14 @@
         {
           "name": "clear",
           "params": ""
+        },
+        {
+          "name": "commitDraft",
+          "params": ""
+        },
+        {
+          "name": "setCommittedValue",
+          "params": "value: string, preserveDraft = false"
         },
         {
           "name": "focusInput",
@@ -5809,8 +5838,7 @@
         }
       ],
       "dependencies": [
-        "md-button",
-        "md-text-field"
+        "md-button"
       ],
       "dataTypes": [],
       "callableProps": [],
@@ -7928,7 +7956,7 @@
           "name": "value",
           "attribute": "",
           "type": "string[]",
-          "default": "[]",
+          "default": "this.unsetValue",
           "reflect": false,
           "mutable": true
         },
@@ -8648,6 +8676,10 @@
       ],
       "cssParts": [
         {
+          "name": "anchor",
+          "description": ""
+        },
+        {
           "name": "container",
           "description": "The inner `tablist` flex row."
         }
@@ -9298,6 +9330,14 @@
           "params": ""
         },
         {
+          "name": "commitDraft",
+          "params": ""
+        },
+        {
+          "name": "setCommittedValue",
+          "params": "value: number | null, preserveDraft = false"
+        },
+        {
           "name": "stepUp",
           "params": "times: number = 1"
         },
@@ -9367,7 +9407,7 @@
         {
           "name": "MdNumberFieldChangeReason",
           "kind": "type",
-          "body": "| 'input-change' | 'input-clear' | 'input-blur' | 'keyboard' | 'increment-press' | 'decrement-press' | 'wheel' | 'none'"
+          "body": "| 'input-change' | 'input-clear' | 'input-blur' | 'form-submit' | 'keyboard' | 'increment-press' | 'decrement-press' | 'wheel' | 'none'"
         }
       ],
       "eventPayloads": [
@@ -11850,7 +11890,7 @@
           "attribute": "segment-index",
           "type": "number",
           "default": "0",
-          "reflect": false,
+          "reflect": true,
           "mutable": false
         },
         {
@@ -11858,7 +11898,7 @@
           "attribute": "segment-total",
           "type": "number",
           "default": "1",
-          "reflect": false,
+          "reflect": true,
           "mutable": false
         },
         {
@@ -11866,7 +11906,7 @@
           "attribute": "segment-density",
           "type": "number",
           "default": "0",
-          "reflect": false,
+          "reflect": true,
           "mutable": false
         },
         {
@@ -11874,8 +11914,16 @@
           "attribute": "segment-multiselect",
           "type": "boolean",
           "default": "false",
-          "reflect": false,
+          "reflect": true,
           "mutable": false
+        },
+        {
+          "name": "groupTabindex",
+          "attribute": "group-tabindex",
+          "type": "number | null",
+          "default": "null",
+          "reflect": true,
+          "mutable": true
         },
         {
           "name": "density",
@@ -12312,6 +12360,10 @@
         },
         {
           "name": "dropdown-icon",
+          "description": ""
+        },
+        {
+          "name": "awc-browser-placeholder",
           "description": ""
         }
       ],
@@ -12907,6 +12959,14 @@
           "mutable": false
         },
         {
+          "name": "awcManagedValue",
+          "attribute": "",
+          "type": "{ readonly value: number | null",
+          "default": "",
+          "reflect": false,
+          "mutable": false
+        },
+        {
           "name": "disabled",
           "attribute": "disabled",
           "type": "boolean",
@@ -13427,6 +13487,10 @@
           "params": ""
         },
         {
+          "name": "whenClosed",
+          "params": ""
+        },
+        {
           "name": "hide",
           "params": "reason: 'auto' | 'action' | 'close' = 'close'"
         }
@@ -13887,6 +13951,10 @@
       ],
       "cssParts": [
         {
+          "name": "trailing",
+          "description": "Trailing button"
+        },
+        {
           "name": "leading",
           "description": "Leading button"
         },
@@ -13901,10 +13969,6 @@
         {
           "name": "label",
           "description": "Label text"
-        },
-        {
-          "name": "trailing",
-          "description": "Trailing button"
         },
         {
           "name": "trailing-state-layer",
@@ -14115,6 +14179,14 @@
           "type": "number",
           "default": "0",
           "reflect": true,
+          "mutable": true
+        },
+        {
+          "name": "activeKey",
+          "attribute": "active-key",
+          "type": "string | null",
+          "default": "null",
+          "reflect": false,
           "mutable": true
         },
         {
@@ -15608,6 +15680,10 @@
       ],
       "slots": [
         {
+          "name": "awc-browser-placeholder",
+          "description": ""
+        },
+        {
           "name": "leading-icon",
           "description": "Custom leading icon (overrides nothing — pure decoration)"
         },
@@ -15809,6 +15885,14 @@
           "default": "''",
           "reflect": true,
           "mutable": true
+        },
+        {
+          "name": "awcManagedValue",
+          "attribute": "",
+          "type": "{ readonly value: string }",
+          "default": "",
+          "reflect": false,
+          "mutable": false
         },
         {
           "name": "name",
@@ -16780,6 +16864,14 @@
       "storyId": "communication-tooltip--playground",
       "props": [
         {
+          "name": "anchor",
+          "attribute": "anchor",
+          "type": "string",
+          "default": "''",
+          "reflect": true,
+          "mutable": false
+        },
+        {
           "name": "text",
           "attribute": "text",
           "type": "string",
@@ -16915,6 +17007,10 @@
         }
       ],
       "cssParts": [
+        {
+          "name": "anchor",
+          "description": ""
+        },
         {
           "name": "popup",
           "description": "Tooltip popup container"

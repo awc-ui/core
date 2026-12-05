@@ -354,11 +354,11 @@
   cursor: default;
   pointer-events: none;
 }
-:host([soft-disabled]) {
+:host([soft-disabled]:not([soft-disabled="false"])) {
   cursor: default;
   pointer-events: auto;
 }
-:host([soft-disabled]) .md-icon-button__state-layer { display: none; }
+:host([soft-disabled]:not([soft-disabled="false"])) .md-icon-button__state-layer { display: none; }
 
 /* Disabled colors — standard & outlined */
 :host(.md-icon-button--standard.md-icon-button--disabled),

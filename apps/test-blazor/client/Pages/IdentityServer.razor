@@ -1,0 +1,7 @@
+@page "/identity/server"
+@rendermode InteractiveServer
+@using Awc.Blazor.Prototype.Client.Identity
+<IdentityLab Mode="Server" Case="@(Case ?? "stable")" />
+@code {
+    [SupplyParameterFromQuery(Name = "case")] public string? Case { get; set; }
+}

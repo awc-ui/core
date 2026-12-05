@@ -100,9 +100,14 @@ export class MdTablePagination {
   /** Fired when the user changes rows-per-page. */
   @Event() mdRowsPerPageChange: EventEmitter<{ rowsPerPage: number }>;
 
+  private get managed() {
+    return this.el.hasAttribute('data-awc-table-managed');
+  }
+
   @Watch('count')
   @Watch('rowsPerPage')
   clampPage() {
+    if (this.managed) return;
     const last = this.lastPage;
     if (this.page > last) {
       this.page = Math.max(0, last);
@@ -135,14 +140,18 @@ export class MdTablePagination {
   async goToPage(page: number): Promise<void> {
     const target = Math.max(0, Math.min(page, this.lastPage));
     if (target === this.page) return;
-    this.page = target;
-    this.mdPageChange.emit({ page: this.page });
+    if (!this.managed) this.page = target;
+    this.mdPageChange.emit({ page: target });
   }
 
   /** Programmatically set rows-per-page. */
   @Method()
   async setRowsPerPage(rpp: number): Promise<void> {
     if (rpp <= 0 || rpp === this.rowsPerPage) return;
+    if (this.managed) {
+      this.mdRowsPerPageChange.emit({ rowsPerPage: rpp });
+      return;
+    }
     this.rowsPerPage = rpp;
     this.page = 0;
     this.mdRowsPerPageChange.emit({ rowsPerPage: rpp });
@@ -193,6 +202,11 @@ export class MdTablePagination {
 
   private handleRppChange = (e: CustomEvent<string>) => {
     const n = Number(e.detail);
+    if (this.managed) {
+      // The internal select has already applied the gesture. Reproject the
+      // current committed page size until the next managed snapshot arrives.
+      (e.currentTarget as HTMLMdSelectElement).value = String(this.rowsPerPage);
+    }
     if (Number.isFinite(n) && n > 0) this.setRowsPerPage(n);
   };
 

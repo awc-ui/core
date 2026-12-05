@@ -1,0 +1,175 @@
+{
+  "gitHead": "5bd4f175f052e6b7c8dccb5a2f314c502422def4",
+  "publishedSha256": {
+    "browserOnly": {
+      "Awc.Blazor.dll": "60d9ddeae545f9abf981f99bd6e82a99d0eabddb22ad9ef316eb7f9901549c5b",
+      "Awc.Blazor.Ssr.dll": "10cdbf550298f5c68828665a7151e3b3457abf1f0546685c28c0b11923151c10",
+      "wwwroot/_content/Awc.Blazor/v/1.1.0/awc-bridge.js": "1ae6d01873606d4ad0633cc9f0d230d90b18a67bdb0afc1f6f0734d9ce68a985",
+      "wwwroot/_content/Awc.Blazor/v/1.1.0/core/components/md-text-field.js": "860e9bc69cb123d434131e08057ff3ead445f034034296c0867502a002b9e69c",
+      "wwwroot/_content/Awc.Blazor/v/1.1.0/core/components/md-select.js": "3a5a564cf8d450279d42ba8ad261bf5f7901ad5b2c1eed2109486a337a9e1f0e",
+      "awc-ssr/worker.mjs": "f012870e784a51c1541daa946a1e82cdb91d4f909dea7d9c25f6a2dd383babda",
+      "awc-ssr/hydrate/index.mjs": "350e15a2e44a2d3534ae9902f1210b9ccfc107a53e89e292ff3c1f9c5672c64e"
+    },
+    "nodeSsr": {
+      "Awc.Blazor.dll": "88f56accbd26856bba0fc8ac0a6acca42c290dc9e88f3263b007628f87ee2a84",
+      "Awc.Blazor.Ssr.dll": "793d9884e0e8996d53d17b61c6a3b01bc7e2d6882d17983cfcfa520b9144f829",
+      "wwwroot/_content/Awc.Blazor/v/1.1.0/awc-bridge.js": "1ae6d01873606d4ad0633cc9f0d230d90b18a67bdb0afc1f6f0734d9ce68a985",
+      "wwwroot/_content/Awc.Blazor/v/1.1.0/core/components/md-text-field.js": "860e9bc69cb123d434131e08057ff3ead445f034034296c0867502a002b9e69c",
+      "wwwroot/_content/Awc.Blazor/v/1.1.0/core/components/md-select.js": "3a5a564cf8d450279d42ba8ad261bf5f7901ad5b2c1eed2109486a337a9e1f0e",
+      "awc-ssr/worker.mjs": "f012870e784a51c1541daa946a1e82cdb91d4f909dea7d9c25f6a2dd383babda",
+      "awc-ssr/hydrate/index.mjs": "540d19511e15bf4f9092609349d0e62f21310a7b22a7101e246a228ced56d235"
+    }
+  },
+  "browserOnly": {
+    "browser": "151.0.7922.34",
+    "node": "v22.22.0",
+    "app": {
+      "ssr": false,
+      "runtime": "10.0.15"
+    },
+    "plan": "main",
+    "samples": 3,
+    "cases": [
+      [
+        "text",
+        1,
+        0
+      ],
+      [
+        "text",
+        10,
+        0
+      ],
+      [
+        "text",
+        50,
+        0
+      ],
+      [
+        "text",
+        100,
+        0
+      ],
+      [
+        "select",
+        1,
+        10
+      ],
+      [
+        "select",
+        1,
+        50
+      ],
+      [
+        "select",
+        1,
+        100
+      ],
+      [
+        "select",
+        10,
+        50
+      ]
+    ],
+    "variants": [
+      "plain",
+      "core",
+      "wrapped"
+    ],
+    "throttle": {
+      "cpuRate": 2,
+      "latency": 40,
+      "download": 500000,
+      "upload": 125000
+    },
+    "platform": "darwin",
+    "osRelease": "24.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M3 Max",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "timestamp": "2026-11-27T20:59:38.530Z"
+  },
+  "nodeSsr": {
+    "browser": "151.0.7922.34",
+    "node": "v22.22.0",
+    "app": {
+      "ssr": true,
+      "runtime": "10.0.15"
+    },
+    "plan": "ssr",
+    "samples": 3,
+    "cases": [
+      [
+        "text",
+        1,
+        0
+      ],
+      [
+        "text",
+        10,
+        0
+      ],
+      [
+        "text",
+        50,
+        0
+      ],
+      [
+        "text",
+        100,
+        0
+      ],
+      [
+        "select",
+        1,
+        10
+      ],
+      [
+        "select",
+        1,
+        50
+      ],
+      [
+        "select",
+        1,
+        100
+      ],
+      [
+        "select",
+        10,
+        50
+      ]
+    ],
+    "variants": [
+      "wrapped"
+    ],
+    "throttle": {
+      "cpuRate": 2,
+      "latency": 40,
+      "download": 500000,
+      "upload": 125000
+    },
+    "platform": "darwin",
+    "osRelease": "24.6.0",
+    "arch": "arm64",
+    "cpu": "Apple M3 Max",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "timestamp": "2026-11-27T21:01:18.343Z"
+  },
+  "completeOverAttempted": {
+    "browser": [
+      144,
+      144
+    ],
+    "node": [
+      48,
+      48
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+@page "/packed-catalog"
+@rendermode @(new InteractiveServerRenderMode(prerender: __CATALOG_PRERENDER__))
+@using System.Globalization
+@using PackedConsumer
+
+<PageTitle>Installed catalog smoke</PageTitle>
+<h1>Installed catalog smoke</h1>
+<output id="catalog-runtime" data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">@RendererInfo.Name</output>
+<output id="catalog-type-count">@_typeCount</output>
+
+<section id="baseline">
+    <h2>Baseline form</h2>
+    <EditForm Model="_profile" OnValidSubmit="Save" FormName="catalog-profile">
+        <MdTextField Label="Delivery name" @bind-Value="_profile.Name" />
+        <MdCheckbox Label="Delivery accepted" @bind-Value="_profile.Accepted" />
+        <MdSelect TValue="string" Label="Delivery region" @bind-Value="_profile.Region">
+            <MdSelectOption Value="west" Label="West" />
+            <MdSelectOption Value="east" Label="East" />
+        </MdSelect>
+        <MdButton Text="Save delivery" Type="MdButtonType.Submit" />
+    </EditForm>
+    <button type="button" @onclick="Reset">Reset delivery</button>
+    <output id="baseline-model">@ProfileText()</output>
+    <output id="baseline-saved">@_saved</output>
+</section>
+<section id="actions">
+    <h2>Actions</h2>
+    <MdFab Label="Create delivery" Icon="add" OnMdClick="Create" />
+    <output id="action-count">@_creates</output>
+</section>
+<section id="selection">
+    <h2>Selection</h2>
+    <MdSwitch aria-label="Delivery alerts" @bind-Value="_alerts" />
+    <MdSegmentedButtonSet aria-label="Delivery views" @bind-Value="_views">
+        <MdSegmentedButton Value="list" Label="List view" />
+        <MdSegmentedButton Value="grid" Label="Grid view" />
+    </MdSegmentedButtonSet>
+    <output id="switch-model">@_alerts</output>
+    <output id="selection-model">@string.Join(",", _views)</output>
+</section>
+<section id="text-input">
+    <h2>Text input</h2>
+    <MdSearch InputAriaLabel="Find delivery" Debounce="50" @bind-Value="_query" OnMdSubmit="Search" />
+    <output id="search-model">@_query</output>
+    <output id="search-count">@_searches</output>
+</section>
+<section id="numeric-input">
+    <h2>Numeric input</h2>
+    <MdNumberField TValue="double?" Label="Delivery weight" Locale="en-US" @bind-Value="_weight" />
+    <output id="number-model">@_weight?.ToString(CultureInfo.InvariantCulture)</output>
+</section>
+<section id="pickers">
+    <h2>Pickers</h2>
+    <MdDatePicker Label="Delivery date" Locale="de-DE" @bind-Value="_date" />
+    <output id="date-model">@_date</output>
+</section>
+<section id="collections">
+    <h2>Keyed collections</h2>
+    <MdAccordion @bind-Value="_expanded">
+        <MdAccordionItem Key="details" HeadlineText="Delivery details" ContentText="Packed catalog details" />
+    </MdAccordion>
+    <output id="collection-model">@string.Join(",", _expanded)</output>
+</section>
+<section id="navigation">
+    <h2>Navigation</h2>
+    <MdNavigationBar aria-label="Delivery destinations">
+        <MdNavigationTab Key="overview" Label="Delivery overview" Icon="home" OnMdTabClick="Navigate" />
+        <MdNavigationTab Key="history" Label="Delivery history" Icon="history" OnMdTabClick="Navigate" />
+    </MdNavigationBar>
+    <output id="navigation-count">@_navigations</output>
+</section>
+<section id="overlays">
+    <h2>Overlays</h2>
+    <button type="button" @onclick="() => _open = true">Open delivery dialog</button>
+    <MdDialog @bind-Open="_open" Headline="Delivery dialog" Text="Review the delivery" OnClosed="DialogClosed" />
+    <output id="dialog-model">@_open</output>
+    <output id="dialog-closed">@_closed</output>
+</section>
+<section id="menus">
+    <h2>Menus</h2>
+    <MdButton id="catalog-menu-trigger" Text="Delivery actions" />
+    <MdMenu Anchor="catalog-menu-trigger">
+        <MdMenuItem Key="archive" Headline="Archive delivery" OnMdClick="Archive" />
+    </MdMenu>
+    <output id="menu-model">@_menuCommand</output>
+</section>
+<section id="feedback">
+    <h2>Feedback</h2>
+    <button type="button" @onclick="ShowNotice">Show delivery notice</button>
+    <MdSnackbar @ref="_notice" Message="Delivery archived" Action="Undo delivery" AutoHide="false" OnMdAction="Undo" />
+    <output id="feedback-count">@_undos</output>
+</section>
+<section id="presentation">
+    <h2>Presentation</h2>
+    <MdAvatar Name="Ada Lovelace" />
+    <MdDivider />
+    <MdMeter Label="Delivery capacity" Value="_capacity" Max="100" ShowValue="true" />
+    <MdStatusDot Inline="true" State="MdStatusDotState.Online" Label="Delivery service online" />
+    <button type="button" @onclick="() => _capacity = 75">Update delivery capacity</button>
+</section>
+<section id="tables">
+    <h2>Tables</h2>
+    <MdTable Label="Deliveries" Columns="1" Sort="_sort" SortChanged="Sort">
+        <MdTableHead>
+            <MdTableRow Key="heading"><MdTableCell><MdTableSortLabel Column="name" Label="Delivery project" /></MdTableCell></MdTableRow>
+        </MdTableHead>
+        <MdTableBody>
+            @foreach (var name in Rows)
+            {
+                <MdTableRow @key="name" Key="@name"><MdTableCell Key="name" Text="@name" RowHeader="true" /></MdTableRow>
+            }
+        </MdTableBody>
+    </MdTable>
+    <output id="table-model">@_sort.Direction</output>
+</section>
+<section id="charts">
+    <h2>Charts</h2>
+    <p>Series values: 3.25, gap, 9.5.</p>
+    <div style="width: 240px">
+        <MdSparkline Data="_series" Variant="MdSparklineVariant.Bar" NoAnimation="true" OnMdSparkClick="Spark" />
+    </div>
+    <output id="chart-model">@_point</output>
+</section>
+<section id="hierarchy">
+    <h2>Hierarchy</h2>
+    <MdOrganizationChart Label="Delivery team" Nodes="_nodes" SelectionMode="MdOrganizationChartSelectionMode.Single"
+                         OnMdSelectionChange="SelectNode" />
+    <output id="hierarchy-model">@_node</output>
+</section>
+
+<span id="catalog-rendered" hidden></span>
+
+@code {
+    private int _typeCount;
+    private readonly Profile _profile = new();
+    private string _saved = "";
+    private int _creates, _searches, _navigations, _closed, _undos;
+    private bool _alerts, _open;
+    private string[] _views = ["list"];
+    private string[] _expanded = [];
+    private string _query = "";
+    private double? _weight = 1.5;
+    private string? _date = "2024-02-28";
+    private string _menuCommand = "";
+    private MdSnackbar? _notice;
+    private double _capacity = 25;
+    private MdTableSortState _sort = new("", MdTableSortDirection.None);
+    private static readonly string[] Projects = ["Beta", "Alpha"];
+    private IEnumerable<string> Rows => _sort.Direction == MdTableSortDirection.Ascending
+        ? Projects.Order(StringComparer.Ordinal) : Projects;
+    private readonly double?[] _series = [3.25, null, 9.5];
+    private string _point = "";
+    private string _node = "";
+    private readonly MdOrganizationChartNode[] _nodes =
+        [new("director", "Delivery director") { Children = [new("analyst", "Delivery analyst")] }];
+
+    protected override void OnInitialized() => _typeCount = CatalogCompile.Verify();
+    private string ProfileText() => $"{_profile.Name}|{_profile.Accepted}|{_profile.Region}";
+    private void Save() => _saved = ProfileText();
+    private void Reset()
+    {
+        _profile.Name = "Initial";
+        _profile.Accepted = false;
+        _profile.Region = "west";
+    }
+    private void Create(MdFabClickEventArgs args) => _creates++;
+    private void Search(MdSearchSubmitEventArgs args) => _searches++;
+    private void Navigate() => _navigations++;
+    private void DialogClosed() => _closed++;
+    private void Archive(MdMenuItemClickEventArgs args) => _menuCommand = args.Key;
+    private async Task ShowNotice() => await _notice!.ShowAsync();
+    private async Task Undo()
+    {
+        _undos++;
+        await _notice!.HideAsync(MdSnackbarCloseReason.Action);
+    }
+    private void Sort(MdTableSortState state) => _sort = state;
+    private void Spark(MdSparklineSparkClickEventArgs args) =>
+        _point = $"{args.DataIndex}:{args.Value?.ToString(CultureInfo.InvariantCulture)}";
+    private void SelectNode(MdOrganizationChartSelectionChangeEventArgs args) => _node = args.Id;
+    private sealed class Profile
+    {
+        public string Name { get; set; } = "Initial";
+        public bool Accepted { get; set; }
+        public string Region { get; set; } = "west";
+    }
+}

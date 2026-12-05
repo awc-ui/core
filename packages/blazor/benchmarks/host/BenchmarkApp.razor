@@ -1,0 +1,41 @@
+@using System.Reflection
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/" />
+    <link rel="stylesheet" href="@Assets["benchmarks/bench.css"]" />
+    @if (HttpContext.Request.Path.StartsWithSegments("/benchmarks/forms/wrapped"))
+    {
+        <MdHead />
+    }
+    else if (HttpContext.Request.Path.StartsWithSegments("/benchmarks/forms/core"))
+    {
+        <meta name="bench-core-root" content="@CoreRoot" />
+        <link rel="stylesheet" href="@Assets[CoreRoot + "md3/md3.css"]" />
+        <script type="module" src="@Assets["benchmarks/core-baseline.mjs"]"></script>
+    }
+    <ImportMap />
+</head>
+<body>
+<Router AppAssembly="typeof(BenchmarkApp).Assembly">
+    <Found Context="routeData"><RouteView RouteData="routeData" /></Found>
+</Router>
+<script src="@Assets["_framework/blazor.web.js"]" defer></script>
+</body>
+</html>
+
+@code {
+    [CascadingParameter] private HttpContext HttpContext { get; set; } = default!;
+    private static readonly string CoreRoot = GetCoreRoot();
+
+    private static string GetCoreRoot()
+    {
+        var version = typeof(MdHead).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+            .SingleOrDefault(attribute => attribute.Key == "AwcVersion")?.Value
+            ?? throw new InvalidOperationException("Library version unavailable.");
+        return $"_content/Awc.Blazor/v/{version}/core/";
+    }
+}

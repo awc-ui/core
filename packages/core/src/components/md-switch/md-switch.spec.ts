@@ -1,4 +1,5 @@
 import { newSpecPage } from '@stencil/core/testing';
+import type { VNode } from '@stencil/core';
 import { MdSwitch } from './md-switch';
 
 describe('md-switch', () => {
@@ -47,6 +48,37 @@ describe('md-switch', () => {
       const page = await create('<md-switch disabled></md-switch>');
       expect(page.root).toHaveClass('md-switch--disabled');
     });
+  });
+
+  it('distinguishes browser lifecycle repairs from the native selected commit', async () => {
+    const page = await create('<md-switch selected value="weekly"></md-switch>');
+    const host = page.root!;
+    const lifecycle = jest.fn();
+    const change = jest.fn();
+    host.addEventListener('awc-form-lifecycle', lifecycle);
+    host.addEventListener('mdChange', change);
+
+    page.rootInstance.formStateRestoreCallback('weekly', 'restore');
+    expect(host.selected).toBe(true);
+    expect(lifecycle).not.toHaveBeenCalled();
+
+    page.rootInstance.formStateRestoreCallback('awc-switch:0', 'restore');
+    await page.waitForChanges();
+    expect(host.selected).toBe(false);
+    expect(host.getAttribute('aria-checked')).toBe('false');
+    expect(host.value).toBe('weekly');
+    expect(lifecycle.mock.calls[0][0].detail).toEqual({ source: 'stateRestore', value: false });
+
+    page.rootInstance.formResetCallback();
+    await page.waitForChanges();
+    expect(host.selected).toBe(true);
+    expect(lifecycle.mock.calls[1][0].detail).toEqual({ source: 'formReset', value: true });
+    expect(change).not.toHaveBeenCalled();
+
+    page.rootInstance.formStateRestoreCallback('awc-switch:0', 'autocomplete');
+    expect(host.selected).toBe(false);
+    expect(change.mock.calls[0][0].detail).toEqual({ selected: false });
+    expect(lifecycle).toHaveBeenCalledTimes(2);
   });
 
   // ─── Props ────────────────────────────────────────────────
@@ -558,4 +590,219 @@ describe('md-switch', () => {
   // As a form-associated element md-switch is *labelable*: a wrapping <label>
   // names it and forwards clicks NATIVELY (verified in md-switch.e2e.ts — the
   // mock-doc has no native label→control forwarding, so it can't be spec-tested).
+});
+
+describe('md-switch native disabled callback during reflection', () => {
+  afterEach(() => { jest.restoreAllMocks(); });
+
+  it('does not render the temporary native disabled=true aggregate during initial false-attribute normalization', async () => {
+    const render = MdSwitch.prototype.render;
+    let first = true;
+    let initialAria: string | null | undefined;
+    jest.spyOn(MdSwitch.prototype, 'render').mockImplementation(function(this: MdSwitch) {
+      if (first) {
+        // A FACE upgrade sees the still-present disabled="false" as natively
+        // disabled before Stencil removes that attribute in its first patch.
+        this.formDisabledCallback(true);
+        first = false;
+        const vnode = render.call(this) as VNode;
+        initialAria = vnode.$attrs$?.['aria-disabled'];
+        this.formDisabledCallback(false);
+        return vnode;
+      }
+      return render.call(this);
+    });
+    const page = await newSpecPage({ components: [MdSwitch], html: '<md-switch disabled="false" required="false"></md-switch>' });
+    await Promise.resolve();
+    await page.waitForChanges();
+    expect(initialAria).toBeNull();
+    expect(page.root!.getAttribute('aria-disabled')).toBeNull();
+    expect(page.root!.getAttribute('aria-required')).toBeNull();
+    expect(page.root!.getAttribute('tabindex')).toBe('0');
+  });
+
+  it('applies native input guards synchronously across disable and re-enable in one task', async () => {
+    const page = await newSpecPage({ components: [MdSwitch], html: '<md-switch></md-switch>' });
+    const host = page.root! as HTMLMdSwitchElement;
+    const edits = jest.fn();
+    const focus = jest.spyOn(host, 'focus').mockImplementation(() => {});
+    host.addEventListener('mdInput', edits);
+    host.addEventListener('mdChange', edits);
+    page.rootInstance.formDisabledCallback(true);
+    host.click();
+    host.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+    expect(host.selected).toBe(false);
+    expect(edits).not.toHaveBeenCalled();
+    void page.rootInstance.setFocus();
+    expect(focus).not.toHaveBeenCalled();
+    page.rootInstance.formDisabledCallback(false);
+    host.click();
+    expect(host.selected).toBe(true);
+    expect(edits).toHaveBeenCalledTimes(2);
+    void page.rootInstance.setFocus();
+    expect(focus).toHaveBeenCalledTimes(1);
+    page.rootInstance.formDisabledCallback(true);
+    host.click();
+    expect(host.selected).toBe(true);
+    page.rootInstance.formDisabledCallback(false);
+    host.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+    expect(host.selected).toBe(false);
+    expect(edits).toHaveBeenCalledTimes(4);
+    await Promise.resolve();
+    await page.waitForChanges();
+    expect(host.getAttribute('aria-disabled')).toBeNull();
+    expect(host.getAttribute('tabindex')).toBe('0');
+  });
+
+  it('repaints enabled state when disabled reflection delivers the native callback during render', async () => {
+    const page = await newSpecPage({ components: [MdSwitch], html: '<md-switch disabled required selected></md-switch>' });
+    const host = page.root! as HTMLMdSwitchElement;
+    const component = page.rootInstance;
+    const edits = jest.fn();
+    host.addEventListener('mdInput', edits);
+    host.addEventListener('mdChange', edits);
+    component.formDisabledCallback(true);
+    await page.waitForChanges();
+
+    // mock-doc has no native FACE reactions. Removing the reflected boolean
+    // attribute synchronously delivers this reaction in the browser, after
+    // render() has already captured the prior aggregate disabled state.
+    const removeAttribute = host.removeAttribute.bind(host);
+    const callbacks: boolean[] = [];
+    jest.spyOn(host, 'removeAttribute').mockImplementation(name => {
+      removeAttribute(name);
+      if (name === 'disabled') {
+        callbacks.push(false);
+        component.formDisabledCallback(false);
+      }
+    });
+    host.disabled = false;
+    host.required = false;
+    await page.waitForChanges();
+    await Promise.resolve();
+    await page.waitForChanges();
+
+    expect(callbacks).toEqual([false]);
+    expect(host.disabled).toBe(false);
+    expect(host.hasAttribute('disabled')).toBe(false);
+    expect(host.getAttribute('aria-disabled')).toBeNull();
+    expect(host.getAttribute('aria-required')).toBeNull();
+    expect(host.getAttribute('tabindex')).toBe('0');
+    expect(host).not.toHaveClass('md-switch--disabled');
+    expect(edits).not.toHaveBeenCalled();
+    host.click();
+    await page.waitForChanges();
+    expect(host.selected).toBe(false);
+    expect(edits).toHaveBeenCalledTimes(2);
+  });
+
+  it('preserves aggregate fieldset disablement when the own disabled prop is cleared', async () => {
+    const page = await newSpecPage({ components: [MdSwitch], html: '<md-switch disabled></md-switch>' });
+    const host = page.root! as HTMLMdSwitchElement;
+    page.rootInstance.formDisabledCallback(true);
+    await page.waitForChanges();
+    host.disabled = false;
+    await page.waitForChanges();
+    expect(host.hasAttribute('disabled')).toBe(false);
+    expect(host.getAttribute('aria-disabled')).toBe('true');
+    expect(host.getAttribute('tabindex')).toBe('-1');
+    host.click();
+    expect(host.selected).toBe(false);
+    page.rootInstance.formDisabledCallback(false);
+    await Promise.resolve();
+    await page.waitForChanges();
+    expect(host.getAttribute('aria-disabled')).toBeNull();
+    expect(host.getAttribute('tabindex')).toBe('0');
+  });
+
+  it.each([[true, false, false], [false, true, true]] as const)('settles callback sequence %s → %s to the latest state', async (first, last, expected) => {
+    const page = await newSpecPage({ components: [MdSwitch], html: '<md-switch></md-switch>' });
+    const host = page.root! as HTMLMdSwitchElement;
+    page.rootInstance.formDisabledCallback(first);
+    page.rootInstance.formDisabledCallback(last);
+    await Promise.resolve();
+    await page.waitForChanges();
+    expect(host.getAttribute('aria-disabled')).toBe(expected ? 'true' : null);
+    expect(host.getAttribute('tabindex')).toBe(expected ? '-1' : '0');
+    host.click();
+    await page.waitForChanges();
+    expect(host.selected).toBe(!expected);
+  });
+
+  it('retains soft-disabled presentation and blocks input after native re-enabling', async () => {
+    const page = await newSpecPage({ components: [MdSwitch], html: '<md-switch soft-disabled></md-switch>' });
+    const host = page.root! as HTMLMdSwitchElement;
+    page.rootInstance.formDisabledCallback(true);
+    await Promise.resolve();
+    await page.waitForChanges();
+    expect(host.getAttribute('tabindex')).toBe('-1');
+    page.rootInstance.formDisabledCallback(false);
+    await Promise.resolve();
+    await page.waitForChanges();
+    expect(host.getAttribute('aria-disabled')).toBe('true');
+    expect(host.getAttribute('tabindex')).toBe('0');
+    host.click();
+    expect(host.selected).toBe(false);
+  });
+});
+
+describe('md-switch press ownership across native disablement', () => {
+  afterEach(() => { jest.clearAllTimers(); jest.useRealTimers(); });
+
+  it.each([
+    ['Space', false], ['Space', true], ['pointer', false], ['pointer', true],
+  ] as const)('preserves a newer %s press after rapid re-enable (old press=%s)', async (input, oldPress) => {
+    const page = await newSpecPage({ components: [MdSwitch], html: '<md-switch></md-switch>' });
+    const host = page.root! as HTMLMdSwitchElement;
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
+    const changed = jest.fn();
+    host.addEventListener('mdChange', changed);
+    if (oldPress) {
+      host.dispatchEvent(new Event('pointerdown'));
+      await page.waitForChanges();
+      expect(host).toHaveClass('md-switch--pressed');
+    }
+
+    page.rootInstance.formDisabledCallback(true);
+    page.rootInstance.formDisabledCallback(false);
+    host.dispatchEvent(input === 'Space' ? new KeyboardEvent('keydown', { key: ' ' }) : new Event('pointerdown'));
+    await Promise.resolve();
+    await page.waitForChanges();
+    expect(host).toHaveClass('md-switch--pressed');
+    expect(host.getAttribute('aria-disabled')).toBeNull();
+    expect(host.selected).toBe(input === 'Space');
+    expect(changed).toHaveBeenCalledTimes(input === 'Space' ? 1 : 0);
+
+    jest.advanceTimersByTime(149);
+    await page.waitForChanges();
+    expect(host).toHaveClass('md-switch--pressed');
+    jest.advanceTimersByTime(1);
+    await page.waitForChanges();
+    if (input === 'pointer') {
+      expect(host).toHaveClass('md-switch--pressed');
+      host.dispatchEvent(new Event('pointerup'));
+      await page.waitForChanges();
+    }
+    expect(host).not.toHaveClass('md-switch--pressed');
+  });
+
+  it.each([false, true])('clears the old press without a newer accepted interaction (re-enabled=%s)', async reenabled => {
+    const page = await newSpecPage({ components: [MdSwitch], html: '<md-switch></md-switch>' });
+    const host = page.root! as HTMLMdSwitchElement;
+    jest.useFakeTimers({ doNotFake: ['nextTick', 'queueMicrotask', 'requestAnimationFrame', 'cancelAnimationFrame', 'performance'] });
+    host.dispatchEvent(new Event('pointerdown'));
+    await page.waitForChanges();
+    expect(host).toHaveClass('md-switch--pressed');
+    page.rootInstance.formDisabledCallback(true);
+    // Rejected input must not take ownership away from the pending cleanup.
+    host.dispatchEvent(new Event('pointerdown'));
+    host.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }));
+    if (reenabled) page.rootInstance.formDisabledCallback(false);
+    await Promise.resolve();
+    await page.waitForChanges();
+    expect(host).not.toHaveClass('md-switch--pressed');
+    expect(host.selected).toBe(false);
+    expect(host.getAttribute('aria-disabled')).toBe(reenabled ? null : 'true');
+    expect(jest.getTimerCount()).toBe(0);
+  });
 });

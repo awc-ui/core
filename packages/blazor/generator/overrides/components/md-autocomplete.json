@@ -1,0 +1,47 @@
+{
+  "mode": "shell",
+  "base": "MdInputBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "chipPosition": { "deferred": "Chip layout requires multi-selection qualification." },
+    "density": { "class": "consumer", "type": "int", "reason": "Core uses integer density levels -4 through 0." },
+    "error": { "class": "semantic", "owner": "forms" },
+    "errorText": { "class": "semantic", "owner": "forms" },
+    "filterMode": { "deferred": "Alternate filtering algorithms require separate qualification." },
+    "filterer": { "deferred": "Function-valued filtering requires separate interop qualification." },
+    "inputValue": { "deferred": "Core owns the query. Use OnMdInput to observe query changes." },
+    "limitResults": { "class": "consumer", "type": "int", "reason": "Core uses a whole-number result limit." },
+    "maxSelected": { "deferred": "Selection limits require multi-selection qualification." },
+    "multiple": { "deferred": "This preview binds a single string value." },
+    "name": { "class": "semantic", "owner": "forms", "parameter": false },
+    "open": { "deferred": "Core owns popup state. Use ShowAsync and CloseAsync for imperative changes." },
+    "options": { "class": "collection" },
+    "rowHeight": { "deferred": "Row measurement requires virtualization qualification." },
+    "value": { "class": "bound", "type": "string", "reason": "The preview represents one selected value. An empty string represents no selection." },
+    "virtualize": { "deferred": "Virtualization controls require separate qualification." }
+  },
+  "events": {
+    "mdChange": { "class": "value", "cancel": "none", "detail": "string", "reason": "The preview commits one string selection." },
+    "mdClear": { "class": "command", "cancel": "none" },
+    "mdClose": { "class": "command", "cancel": "none" },
+    "mdInput": { "class": "notification", "frequency": "latest", "cancel": "none" },
+    "mdOpen": { "class": "command", "cancel": "none" },
+    "mdValidityChange": { "class": "notification", "frequency": "every", "cancel": "none" }
+  },
+  "slots": {
+    "dropdown-icon": { "deferred": "Use DropdownIcon for the supported glyph path." },
+    "loader": { "deferred": "Custom loader content requires separate slot qualification." }
+  },
+  "methods": {
+    "checkValidity": { "name": "CheckValidityAsync" },
+    "closeMenu": { "name": "CloseAsync" },
+    "focusInput": { "name": "FocusAsync" },
+    "getLabels": { "deferred": "Structured label lookup requires a typed dictionary result." },
+    "getValidity": { "deferred": "Structured validity queries require a typed method result." },
+    "loadOptions": { "deferred": "Array and factory datasets require separate interop qualification." },
+    "reportValidity": { "name": "ReportValidityAsync" },
+    "setCustomValidity": { "name": "SetCustomValidityAsync" },
+    "showMenu": { "name": "ShowAsync" }
+  }
+}

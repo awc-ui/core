@@ -1,0 +1,30 @@
+@page "/submit-flush-post"
+@using Microsoft.AspNetCore.Components.Forms
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+
+<EditForm Model="_form" OnValidSubmit="Save" FormName="enhanced-submit-flush" Enhance>
+    <SubmitFlushPostField @rendermode="InteractiveServer" />
+    <input aria-label="Required native field" required />
+    <button type="submit" name="intent" value="save" formnovalidate>Post draft</button>
+</EditForm>
+
+<output data-testid="posted-draft">@_savedDraft</output>
+<output data-testid="posted-intent">@_savedIntent</output>
+
+@code {
+    private readonly object _form = new();
+    private string? _savedDraft;
+    private string? _savedIntent;
+
+    [SupplyParameterFromForm(FormName = "enhanced-submit-flush", Name = "draft")]
+    private string? Draft { get; set; }
+
+    [SupplyParameterFromForm(FormName = "enhanced-submit-flush", Name = "intent")]
+    private string? Intent { get; set; }
+
+    private void Save()
+    {
+        _savedDraft = Draft;
+        _savedIntent = Intent;
+    }
+}

@@ -1,0 +1,26 @@
+@page "/packed-field"
+@rendermode __RENDER_MODE__
+
+<h1 id="packed-runtime" data-renderer="@RendererInfo.Name"
+    data-dotnet-major="@Environment.Version.Major"
+    data-interactive="@RendererInfo.IsInteractive.ToString().ToLowerInvariant()">Packed text field</h1>
+
+<MdTextField Label="Name" Variant="MdTextFieldVariant.Outlined"
+             @bind-Value="_value" @bind-Value:after="CountEdit" OnMdChange="ObserveChange" />
+<p id="bound-value">@_value</p>
+<p id="changed-value">@_changed</p>
+<p id="edit-count">@_editCount</p>
+<button type="button" @onclick="Reset">Reset from .NET</button>
+<a href="packed-form">Open packed form</a>
+
+@code {
+    private string? _value = "Initial";
+    private string? _changed;
+    private int _editCount;
+
+    private void CountEdit() => _editCount++;
+
+    private void ObserveChange(MdTextFieldChangeEventArgs args) => _changed = args.Value;
+
+    private void Reset() => _value = "Reset";
+}

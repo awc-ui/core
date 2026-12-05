@@ -1,0 +1,10 @@
+@namespace Awc.Blazor.Prototype.Client.Identity
+@implements IDisposable
+@inject IdentityLogProvider Logs
+<pre data-identity-log>@System.Text.Json.JsonSerializer.Serialize(Logs.Since(_start))</pre>
+@code {
+    private long _start;
+    protected override void OnInitialized() { _start = Logs.Position; Logs.Changed += Changed; }
+    private void Changed() { _ = InvokeAsync(StateHasChanged); }
+    public void Dispose() { Logs.Changed -= Changed; }
+}

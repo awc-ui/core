@@ -119,7 +119,7 @@
 }
 
 /* Soft-disabled: same visuals but remains focusable */
-:host([soft-disabled]) {
+:host([soft-disabled]:not([soft-disabled="false"])) {
   cursor: default;
   pointer-events: auto;
   --_container-color: color-mix(in srgb, var(--md-sys-color-on-surface) calc(var(--md-sys-state-disabled-container-opacity, 0.12) * 100%), transparent);
@@ -132,7 +132,7 @@
   opacity: 0;
 }
 
-:host([soft-disabled]) .md-fab-menu-item__state-layer {
+:host([soft-disabled]:not([soft-disabled="false"])) .md-fab-menu-item__state-layer {
   display: none;
 }
 

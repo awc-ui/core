@@ -1,0 +1,8 @@
+@page "/md-navigation-bar-experimental"
+@page "/md-navigation-bar-experimental/{Section}"
+
+<Awc.Blazor.Prototype.Components.CatalogExamples.MdNavigationBarExperimentalLab Section="@Section" @rendermode="@(new InteractiveServerRenderMode(prerender: false))" />
+
+@code {
+    [Parameter] public string? Section { get; set; }
+}

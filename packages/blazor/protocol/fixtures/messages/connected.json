@@ -1,0 +1,36 @@
+{
+  "$comment": "Golden fixtures for `connected`. Each valid message parses and re-serializes to JSON structurally equal to `canonical` when present, else to itself. Each invalid text is rejected by both suites, which both report `member` as where it failed; a `dotnetOnly` entry (a duplicate member name, which JSON.parse cannot see) is checked by the .NET suite only.",
+  "type": "connected",
+  "direction": "toScript",
+  "valid": [
+    {"name":"verbosity error","message":{"type":"connected","stateVersion":1,"environment":"Development","verbosity":"error"}},
+    {"name":"verbosity warning","message":{"type":"connected","stateVersion":1,"environment":"Development","verbosity":"warning"}},
+    {"name":"verbosity information","message":{"type":"connected","stateVersion":1,"environment":"Development","verbosity":"information"}},
+    {"name":"verbosity debug","message":{"type":"connected","stateVersion":1,"environment":"Development","verbosity":"debug"}},
+    {"name":"verbosity none","message":{"type":"connected","stateVersion":1,"environment":"Development","verbosity":"none"}},
+    {"name":"a Production host","message":{"type":"connected","stateVersion":1,"environment":"Production","verbosity":"error"}}
+  ],
+  "invalid": [
+    {"name":"missing stateVersion","direction":"toScript","member":"connected.stateVersion","json":"{\"type\":\"connected\",\"environment\":\"Development\",\"verbosity\":\"warning\"}"},
+    {"name":"stateVersion null","direction":"toScript","member":"connected.stateVersion","json":"{\"type\":\"connected\",\"stateVersion\":null,\"environment\":\"Development\",\"verbosity\":\"warning\"}"},
+    {"name":"stateVersion below its minimum","direction":"toScript","member":"connected.stateVersion","json":"{\"type\":\"connected\",\"stateVersion\":0,\"environment\":\"Development\",\"verbosity\":\"warning\"}"},
+    {"name":"stateVersion above 2^53-1","direction":"toScript","member":"connected.stateVersion","json":"{\"type\":\"connected\",\"stateVersion\":9007199254740992,\"environment\":\"Development\",\"verbosity\":\"warning\"}"},
+    {"name":"stateVersion not an integer","direction":"toScript","member":"connected.stateVersion","json":"{\"type\":\"connected\",\"stateVersion\":1.5,\"environment\":\"Development\",\"verbosity\":\"warning\"}"},
+    {"name":"stateVersion as a string","direction":"toScript","member":"connected.stateVersion","json":"{\"type\":\"connected\",\"stateVersion\":\"1\",\"environment\":\"Development\",\"verbosity\":\"warning\"}"},
+    {"name":"stateVersion as a boolean","direction":"toScript","member":"connected.stateVersion","json":"{\"type\":\"connected\",\"stateVersion\":true,\"environment\":\"Development\",\"verbosity\":\"warning\"}"},
+    {"name":"stateVersion not a finite double","direction":"toScript","member":"connected.stateVersion","json":"{\"type\":\"connected\",\"stateVersion\":1e999,\"environment\":\"Development\",\"verbosity\":\"warning\"}"},
+    {"name":"missing environment","direction":"toScript","member":"connected.environment","json":"{\"type\":\"connected\",\"stateVersion\":1,\"verbosity\":\"warning\"}"},
+    {"name":"environment null","direction":"toScript","member":"connected.environment","json":"{\"type\":\"connected\",\"stateVersion\":1,\"environment\":null,\"verbosity\":\"warning\"}"},
+    {"name":"environment empty","direction":"toScript","member":"connected.environment","json":"{\"type\":\"connected\",\"stateVersion\":1,\"environment\":\"\",\"verbosity\":\"warning\"}"},
+    {"name":"environment as a number","direction":"toScript","member":"connected.environment","json":"{\"type\":\"connected\",\"stateVersion\":1,\"environment\":1,\"verbosity\":\"warning\"}"},
+    {"name":"environment as an array","direction":"toScript","member":"connected.environment","json":"{\"type\":\"connected\",\"stateVersion\":1,\"environment\":[\"a\"],\"verbosity\":\"warning\"}"},
+    {"name":"environment with a lone surrogate","direction":"toScript","member":"connected.environment","json":"{\"type\":\"connected\",\"stateVersion\":1,\"environment\":\"a\\ud800\",\"verbosity\":\"warning\"}"},
+    {"name":"missing verbosity","direction":"toScript","member":"connected.verbosity","json":"{\"type\":\"connected\",\"stateVersion\":1,\"environment\":\"Development\"}"},
+    {"name":"verbosity null","direction":"toScript","member":"connected.verbosity","json":"{\"type\":\"connected\",\"stateVersion\":1,\"environment\":\"Development\",\"verbosity\":null}"},
+    {"name":"verbosity unknown","direction":"toScript","member":"connected.verbosity","json":"{\"type\":\"connected\",\"stateVersion\":1,\"environment\":\"Development\",\"verbosity\":\"unknown\"}"},
+    {"name":"verbosity in the wrong case","direction":"toScript","member":"connected.verbosity","json":"{\"type\":\"connected\",\"stateVersion\":1,\"environment\":\"Development\",\"verbosity\":\"Warning\"}"},
+    {"name":"verbosity as a number","direction":"toScript","member":"connected.verbosity","json":"{\"type\":\"connected\",\"stateVersion\":1,\"environment\":\"Development\",\"verbosity\":0}"},
+    {"name":"unknown member","direction":"toScript","member":"connected.*","json":"{\"type\":\"connected\",\"stateVersion\":1,\"environment\":\"Development\",\"verbosity\":\"warning\",\"extra\":1}"},
+    {"name":"duplicate verbosity (.NET only)","direction":"toScript","member":"connected.verbosity","dotnetOnly":true,"json":"{\"type\":\"connected\",\"stateVersion\":1,\"environment\":\"Development\",\"verbosity\":\"warning\",\"verbosity\":\"warning\"}"}
+  ]
+}

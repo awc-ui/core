@@ -47,6 +47,14 @@
       "mutable": true
     },
     {
+      "name": "activeKey",
+      "attribute": "active-key",
+      "type": "string | null",
+      "default": "null",
+      "reflect": false,
+      "mutable": true
+    },
+    {
       "name": "autoComplete",
       "attribute": "auto-complete",
       "type": "boolean",

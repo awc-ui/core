@@ -465,17 +465,23 @@ export const ReducedMotion: Story = {
     // listener — proving the component downgrades its animation to "none" with no
     // real OS setting. Delegate every other query to the real matchMedia.
     const realMatchMedia = window.matchMedia;
-    const listeners = new Set<(ev?: unknown) => void>();
+    const listeners = new Set<(event: MediaQueryListEvent) => void>();
     const stub = {
       matches: false,
       media: '(prefers-reduced-motion: reduce)',
       onchange: null,
-      addEventListener: (_t: string, cb: (ev?: unknown) => void) => listeners.add(cb),
-      removeEventListener: (_t: string, cb: (ev?: unknown) => void) => listeners.delete(cb),
-      addListener: (cb: (ev?: unknown) => void) => listeners.add(cb),
-      removeListener: (cb: (ev?: unknown) => void) => listeners.delete(cb),
+      addEventListener: (_t: string, cb: (event: MediaQueryListEvent) => void) => listeners.add(cb),
+      removeEventListener: (_t: string, cb: (event: MediaQueryListEvent) => void) => listeners.delete(cb),
+      addListener: (cb: (event: MediaQueryListEvent) => void) => listeners.add(cb),
+      removeListener: (cb: (event: MediaQueryListEvent) => void) => listeners.delete(cb),
       dispatchEvent: () => true,
     };
+    const setReducedMotion = (matches: boolean) => {
+      stub.matches = matches;
+      const event = new MediaQueryListEvent('change', { matches, media: stub.media });
+      listeners.forEach((cb) => cb(event));
+    };
+    const probe = document.createElement('md-skeleton');
 
     try {
       window.matchMedia = ((query: string) =>
@@ -484,7 +490,6 @@ export const ReducedMotion: Story = {
           : realMatchMedia(query)) as typeof window.matchMedia;
 
       // A freshly created element runs its lifecycle against the stubbed query.
-      const probe = document.createElement('md-skeleton');
       probe.setAttribute('variant', 'rounded');
       probe.setAttribute('animation', 'pulse');
       probe.setAttribute('height', '80px');
@@ -499,15 +504,22 @@ export const ReducedMotion: Story = {
       expect(listeners.size).toBeGreaterThan(0);
 
       // Flip the query to "reduce" and fire the change listener.
-      stub.matches = true;
-      listeners.forEach((cb) => cb());
+      setReducedMotion(true);
 
       // The component re-renders with its animation forced off.
       await waitFor(() => expect(el.classList.contains('md-skeleton--anim-none')).toBe(true));
       expect(el.classList.contains('md-skeleton--anim-pulse')).toBe(false);
+      const shape = el.shadowRoot!.querySelector('[part="shape"]') as HTMLElement;
+      expect(getComputedStyle(el).animationName).toBe('none');
+      expect(getComputedStyle(shape).animationName).toBe('none');
 
+      setReducedMotion(false);
+      await waitFor(() => expect(el.classList.contains('md-skeleton--anim-pulse')).toBe(true));
+      expect(el.classList.contains('md-skeleton--anim-none')).toBe(false);
       probe.remove();
+      expect(listeners.size).toBe(0);
     } finally {
+      probe.remove();
       window.matchMedia = realMatchMedia;
     }
   },

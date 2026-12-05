@@ -355,6 +355,10 @@
     {
       "name": "dropdown-icon",
       "description": ""
+    },
+    {
+      "name": "awc-browser-placeholder",
+      "description": ""
     }
   ],
   "cssParts": [

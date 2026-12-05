@@ -1,0 +1,60 @@
+{
+  "$comment": "BMAD 10.3. AD-4 Shell and direct typed registrations. The preview uses automatic final-row current state.",
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "parent": "md-breadcrumbs",
+  "discovery": "direct",
+  "properties": {
+    "collapsed": {
+      "class": "parent-owned"
+    },
+    "current": {
+      "class": "parent-owned"
+    },
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core uses whole density levels from -4 through 0."
+    },
+    "disabled": {
+      "class": "consumer"
+    },
+    "href": {
+      "class": "consumer"
+    },
+    "icon": {
+      "class": "consumer"
+    },
+    "itemIndex": {
+      "class": "parent-owned"
+    },
+    "itemTotal": {
+      "class": "parent-owned"
+    },
+    "rel": {
+      "class": "consumer"
+    },
+    "target": {
+      "class": "consumer"
+    }
+  },
+  "events": {
+    "mdSelect": {
+      "class": "command",
+      "cancel": "snapshot",
+      "detail": "{ key: string; href: string; label: string }",
+      "reason": "Resolve the registered key and author data in .NET. Routing eligibility and cancellation are browser-local."
+    }
+  },
+  "slots": {
+    "": {
+      "parameter": "Label"
+    },
+    "icon": {
+      "deferred": "Use the typed Icon glyph. Arbitrary SVG and Razor fragments require slot qualification."
+    }
+  },
+  "methods": {}
+}

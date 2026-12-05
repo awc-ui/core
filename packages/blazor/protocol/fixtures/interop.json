@@ -1,0 +1,21 @@
+{
+  "$comment": "The interop surface of the control channel. `module`: internal createDelivery module functions in client/src/delivery.ts, with argument kinds: controlId, then the connection id that .NET creates for each connect (32 lowercase hex digits), then the call's own arguments. `connect` ends with the runtime key, \"webAssembly\" when .NET runs in the browser and \"server\" otherwise, by which the script keeps one delivery queue per .NET runtime; `runtimes` lists the keys, server first. `endpoint`: the [JSInvokable] methods the script calls on the channel's DotNetObjectReference; Both endpoints return a .NET-to-script message as a JSON string, or null. Product receive normally takes a JSON object. JSON text bypasses the Blazor reviver when consumer metadata contains one of its reserved member names. ReceiveEditStream carries the original Edit JSON in a bounded UTF-8 jsStreamReference and a separate semantic-retry flag (AD-6).",
+  "module": {
+    "connect": ["string","string","dotNetObjectReference","string","string"],
+    "receive": ["string","string","string"],
+    "disconnect": ["string","string"]
+  },
+  "productModule": {
+    "connect": ["string","string","dotNetObjectReference","string","string","string"],
+    "connectResult": ["connected","duplicate"],
+    "receive": ["string","string","object"],
+    "disconnect": ["string","string"],
+    "releaseRestoreWindow": ["string"],
+    "createRadioGroup": ["element"]
+  },
+  "endpoint": {
+    "Receive": ["string"],
+    "ReceiveEditStream": ["jsStreamReference", "boolean"]
+  },
+  "runtimes": ["server","webAssembly"]
+}

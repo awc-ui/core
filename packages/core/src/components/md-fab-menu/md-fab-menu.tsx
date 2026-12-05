@@ -6,6 +6,11 @@ import { observeElementDefinition } from '../../utils/element-definition';
 type FabMenuFocusableElement = HTMLElement & { rovingFocusVisible?: boolean; label?: string };
 type FabMenuAnchor = HTMLElement & { setMenuIcon?: (icon: string | null) => Promise<void> };
 
+const MANAGED = 'data-awc-fab-menu-managed';
+const TOGGLE_REQUEST = 'awc-fab-menu-toggle-request';
+const DISMISS_REQUEST = 'awc-fab-menu-dismiss-request';
+const DISABLED_ANCHOR = '[disabled],[soft-disabled],[aria-disabled=true]';
+
 const CLOSE_ANIMATION_MS = 180;
 const _ITEM_STAGGER_MS = 50;
 const ICON_FADE_MS = 120;
@@ -86,8 +91,10 @@ export class MdFabMenu {
   private iconMorphTimer?: ReturnType<typeof setTimeout>;
   private cancelAnchorDefinition?: () => void;
   private anchorIconGeneration = 0;
+  private anchorObserver?: MutationObserver;
   private wiredAnchor: FabMenuAnchor | null = null;
   private focusedIndex = -1;
+  private pendingAnchorFocus?: { anchor: FabMenuAnchor; showRovingFocus: boolean };
   /** Set when the anchor is activated via Enter/Space (cleared on pointer down). */
   private openedViaKeyboard = false;
   /** True after pointer/mouse down on the anchor until the following click completes. */
@@ -122,6 +129,10 @@ export class MdFabMenu {
     }
   }
 
+  private get managed() {
+    return this.el.hasAttribute(MANAGED);
+  }
+
   private setupInitialState() {
     this.wireAnchor();
     if (this.open) {
@@ -143,6 +154,8 @@ export class MdFabMenu {
     disconnectInteractionMotion(this);
     this.cancelOpenTasks();
     this.overlayLifecycle.disconnect();
+    this.anchorObserver?.disconnect();
+    this.anchorObserver = undefined;
     this.resetAnchorFab(this.wiredAnchor ?? this.getAnchorEl());
     this.unwireAnchor();
     this.removeGlobalListeners();
@@ -193,8 +206,12 @@ export class MdFabMenu {
       this.removeGlobalListeners();
       this.mdClose.emit();
       this.focusedIndex = -1;
+      if (this.managed) {
+        this.openedViaKeyboard = false;
+        this.anchorFocusedAtActivation = false;
+      }
       this.resetRovingTabindex();
-      this.restoreFocusToAnchor();
+      if (!this.managed) this.restoreFocusToAnchor();
     }
   }
 
@@ -202,7 +219,7 @@ export class MdFabMenu {
   handleFocusIn(e: FocusEvent) {
     if (!this.open) return;
     const target = e.target as HTMLElement;
-    const items = this.getItems();
+    const items = this.getNavigationItems();
     const index = this.getItemIndex(target, items);
     if (index >= 0 && index !== this.focusedIndex) {
       if (this.focusedIndex >= 0 && this.focusedIndex < items.length) {
@@ -274,20 +291,30 @@ export class MdFabMenu {
     }
   }
 
+  private requestToggle() {
+    this.el.dispatchEvent(new CustomEvent(TOGGLE_REQUEST, { cancelable: true }));
+  }
+
+  private requestDismiss() {
+    if (this.managed) this.el.dispatchEvent(new CustomEvent(DISMISS_REQUEST, { cancelable: true }));
+    else this.close();
+  }
+
   private anchorKeyHandler = (e: KeyboardEvent) => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    this.openedViaKeyboard = true;
-
     const anchorEl = this.getAnchorEl();
-    if (!anchorEl) return;
+    if (!anchorEl || (this.managed && anchorEl.matches(DISABLED_ANCHOR))) return;
 
     // md-fab / md-button synthesize a click — toggle there to avoid double-toggle.
     const tag = anchorEl.tagName.toLowerCase();
+    if (!this.managed) this.openedViaKeyboard = true;
     if (tag === 'md-fab' || tag === 'md-button' || tag === 'button') return;
+    this.openedViaKeyboard = true;
 
     e.preventDefault();
     e.stopPropagation();
-    this.toggleMenu();
+    if (this.managed) this.requestToggle();
+    else this.toggleMenu();
   };
 
   /**
@@ -295,10 +322,21 @@ export class MdFabMenu {
    * no preceding pointer event. Capture-phase click runs before inline handlers.
    */
   private anchorClickHandler = (e: Event) => {
-    if (!this.pointerActivated && (e as MouseEvent).detail === 0) {
-      this.openedViaKeyboard = true;
-    }
+    const keyboard = !this.pointerActivated && (e as MouseEvent).detail === 0;
     this.pointerActivated = false;
+    if (this.managed) {
+      const anchor = this.wiredAnchor;
+      const focusItems = keyboard || this.anchorFocusedAtActivation;
+      this.anchorFocusedAtActivation = false;
+      queueMicrotask(() => {
+        if (!anchor || this.wiredAnchor !== anchor || !anchor.isConnected ||
+            e.defaultPrevented || anchor.matches(DISABLED_ANCHOR)) return;
+        this.openedViaKeyboard = !this.open && focusItems;
+        this.requestToggle();
+      });
+      return;
+    }
+    if (keyboard) this.openedViaKeyboard = true;
     e.stopPropagation();
     this.toggleMenu();
   };
@@ -319,10 +357,19 @@ export class MdFabMenu {
   private wireAnchor() {
     this.unwireAnchor();
     if (!this.anchor || typeof document === 'undefined') return;
+    if (this.managed && !this.anchorObserver && typeof MutationObserver !== 'undefined') {
+      this.anchorObserver = new MutationObserver(() => {
+        if (this.getAnchorEl() !== this.wiredAnchor) this.onAnchorChange();
+      });
+      this.anchorObserver.observe(this.el.ownerDocument, {
+        subtree: true, childList: true, attributes: true, attributeFilter: ['id'],
+      });
+    }
     const anchorEl = this.getAnchorEl();
     if (!anchorEl) return;
 
     this.wiredAnchor = anchorEl;
+    if (this.managed) this.updateAnchorAria(this.open);
     anchorEl.addEventListener('keydown', this.anchorKeyHandler, true);
     anchorEl.addEventListener('click', this.anchorClickHandler, true);
     anchorEl.addEventListener('mousedown', this.anchorPointerHandler);
@@ -338,19 +385,22 @@ export class MdFabMenu {
     anchorEl.removeEventListener('click', this.anchorClickHandler, true);
     anchorEl.removeEventListener('mousedown', this.anchorPointerHandler);
     anchorEl.removeEventListener('pointerdown', this.anchorPointerHandler);
+    if (this.managed && anchorEl.getAttribute('aria-controls') === this.menuId) {
+      anchorEl.removeAttribute('aria-controls');
+      anchorEl.removeAttribute('aria-expanded');
+      anchorEl.removeAttribute('aria-haspopup');
+    }
   }
 
   private updateAnchorAria(open: boolean) {
     const anchorEl = this.getAnchorEl();
     if (!anchorEl) return;
 
-    if (open) {
-      anchorEl.setAttribute('aria-expanded', 'true');
+    if (open || this.managed) {
       anchorEl.setAttribute('aria-haspopup', 'menu');
       anchorEl.setAttribute('aria-controls', this.menuId);
-    } else {
-      anchorEl.setAttribute('aria-expanded', 'false');
     }
+    anchorEl.setAttribute('aria-expanded', String(open));
   }
 
   /* ── FAB shape-morph (icon + shape + colors) ────────── */
@@ -498,8 +548,25 @@ export class MdFabMenu {
     return items.findIndex(item => item === target || item.contains(target));
   }
 
+  private getNavigationItems(): HTMLElement[] {
+    return this.managed ? this.getEnabledItems() : this.getItems();
+  }
+
   private getEnabledItems(): HTMLElement[] {
     return this.getItems().filter(item => !item.hasAttribute('disabled'));
+  }
+
+  @Listen('awc-fab-menu-items-changed')
+  refreshManagedItems() {
+    if (!this.managed || !this.open || this.closing) return;
+
+    this.updateItemDelays();
+    const items = this.getNavigationItems();
+    const active = this.el.ownerDocument.activeElement;
+    const focused = items.find(item => item === active || item.matches(':focus-within'));
+    const stop = focused ?? items.find(item => item.tabIndex === 0) ?? items[0];
+    this.focusedIndex = items.indexOf(stop);
+    for (const item of this.getItems()) item.tabIndex = item === stop ? 0 : -1;
   }
 
   private updateItemDelays() {
@@ -512,11 +579,9 @@ export class MdFabMenu {
   /* ── Focus management (roving tabindex) ──────────────── */
 
   private initRovingTabindex() {
-    const items = this.getItems();
-    items.forEach((item, i) => {
-      item.setAttribute('tabindex', i === 0 ? '0' : '-1');
-    });
-    this.focusedIndex = 0;
+    const first = this.getNavigationItems()[0];
+    for (const item of this.getItems()) item.tabIndex = item === first ? 0 : -1;
+    this.focusedIndex = first ? 0 : -1;
   }
 
   private resetRovingTabindex() {
@@ -529,6 +594,7 @@ export class MdFabMenu {
 
   private cancelOpenTasks() {
     ++this.openTaskGeneration;
+    this.pendingAnchorFocus = undefined;
     this.openTaskFrames.forEach((frame) => cancelAnimationFrame(frame));
     this.openTaskFrames.clear();
     this.openTaskTimers.forEach((timer) => clearTimeout(timer));
@@ -556,8 +622,13 @@ export class MdFabMenu {
   }
 
   private scheduleOpeningFocus() {
-    if (this.openedViaKeyboard || this.anchorFocusedAtActivation) this.scheduleFocus(() => this.focusFirstItem(3, true));
-    else this.scheduleFocus(() => this.initRovingTabindex());
+    const autofocus = this.openedViaKeyboard || this.anchorFocusedAtActivation;
+    this.scheduleFocus(() => {
+      // An anchor key may already have handed off focus before this task runs.
+      if (this.managed && (this.pendingAnchorFocus || this.focusedIndex >= 0)) return;
+      if (autofocus) this.focusFirstItem(3, true);
+      else this.initRovingTabindex();
+    });
     this.openedViaKeyboard = false;
     this.anchorFocusedAtActivation = false;
   }
@@ -575,7 +646,7 @@ export class MdFabMenu {
   }
 
   private focusFirstItem(retries = 3, showRovingFocus = false) {
-    const items = this.getItems();
+    const items = this.getNavigationItems();
     if (items.length) {
       this.focusItem(items, 0, showRovingFocus);
     } else if (retries > 0) {
@@ -595,7 +666,7 @@ export class MdFabMenu {
   }
 
   private focusItem(items: HTMLElement[] | null, index: number, showRovingFocus = true) {
-    const allItems = items ?? this.getItems();
+    const allItems = items ?? this.getNavigationItems();
     if (allItems.length === 0) return;
 
     if (index < 0) index = allItems.length - 1;
@@ -624,14 +695,14 @@ export class MdFabMenu {
     const target = e.target as HTMLElement;
     if (target && target.closest('md-fab-menu') !== this.el) return;
 
-    const items = this.getItems();
+    const items = this.getNavigationItems();
     if (!items.length) return;
 
     switch (e.key) {
       case 'Escape':
         e.preventDefault();
-        this.close();
-        this.restoreFocusToAnchor();
+        this.requestDismiss();
+        if (!this.managed) this.restoreFocusToAnchor();
         break;
 
       case 'ArrowUp':
@@ -684,7 +755,7 @@ export class MdFabMenu {
           }
         } else if (currentIndex >= items.length - 1) {
           e.stopPropagation();
-          this.close();
+          this.requestDismiss();
         } else {
           e.preventDefault();
           this.focusItem(items, currentIndex + 1, false);
@@ -728,6 +799,17 @@ export class MdFabMenu {
     }
   }
 
+  private focusFromAnchor(showRovingFocus = true) {
+    const anchor = this.wiredAnchor;
+    if (this.managed && anchor && !this.el.classList.contains('md-fab-menu--open')) {
+      // The open watcher advertises aria-expanded before Stencil removes
+      // display:none. A focus attempt during that gap loses the key gesture.
+      this.pendingAnchorFocus = { anchor, showRovingFocus };
+      return;
+    }
+    this.focusItem(null, 0, showRovingFocus);
+  }
+
   /**
    * Handles keyboard events when focus is on the anchor FAB (menu is open).
    */
@@ -737,27 +819,31 @@ export class MdFabMenu {
     switch (e.key) {
       case 'Escape':
         e.preventDefault();
-        this.close();
+        this.requestDismiss();
         break;
 
       case 'ArrowUp':
         if (this.effectivePlacement === 'up') {
           e.preventDefault();
-          this.focusItem(null, 0);
+          this.focusFromAnchor();
         }
         break;
 
       case 'ArrowDown':
         if (this.effectivePlacement === 'down') {
           e.preventDefault();
-          this.focusItem(null, 0);
+          this.focusFromAnchor();
         }
         break;
 
       case 'Tab':
         if (!e.shiftKey) {
+          if (this.managed && !this.getNavigationItems().length) {
+            this.requestDismiss();
+            return;
+          }
           e.preventDefault();
-          this.focusItem(null, 0, false);
+          this.focusFromAnchor(false);
         }
         break;
     }
@@ -769,7 +855,7 @@ export class MdFabMenu {
     const path = e.composedPath();
     const anchorEl = this.getAnchorEl();
     if (!path.includes(this.el) && (!anchorEl || !path.includes(anchorEl))) {
-      this.close();
+      this.requestDismiss();
     }
   };
 
@@ -828,7 +914,7 @@ export class MdFabMenu {
       document.addEventListener('click', this.handleOutsideClick);
     });
     this.startAnchorTracking();
-    this.el.addEventListener('mdClick', this.handleItemClick);
+    if (!this.managed) this.el.addEventListener('mdClick', this.handleItemClick);
   }
 
   private removeGlobalListeners() {
@@ -871,6 +957,16 @@ export class MdFabMenu {
 
   componentDidRender() {
     initialInteractionMotionRendered(this);
+    const pending = this.pendingAnchorFocus;
+    if (!pending || !this.open || this.closing || !this.el.classList.contains('md-fab-menu--open')) return;
+
+    this.pendingAnchorFocus = undefined;
+    const active = this.el.ownerDocument.activeElement;
+    if (pending.anchor === this.wiredAnchor && pending.anchor.contains(active)) {
+      this.focusItem(null, 0, pending.showRovingFocus);
+    } else {
+      this.initRovingTabindex();
+    }
   }
 
   componentShouldUpdate() {

@@ -142,6 +142,7 @@ export type MdAccordionItemEvents = {
 export const MdAccordionItem: StencilReactComponent<MdAccordionItemElement, MdAccordionItemEvents, Components.MdAccordionItem> = /*@__PURE__*/ createComponent<MdAccordionItemElement, MdAccordionItemEvents, Components.MdAccordionItem>({
     tagName: 'md-accordion-item',
     properties: {
+        value: 'value',
         headline: 'headline',
         supportingText: 'supporting-text',
         icon: 'icon',
@@ -1555,6 +1556,7 @@ export const MdSegmentedButton: StencilReactComponent<MdSegmentedButtonElement, 
         segmentTotal: 'segment-total',
         segmentDensity: 'segment-density',
         segmentMultiselect: 'segment-multiselect',
+        groupTabindex: 'group-tabindex',
         density: 'density'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
@@ -1568,7 +1570,8 @@ export const MdSegmentedButtonSet: StencilReactComponent<MdSegmentedButtonSetEle
     tagName: 'md-segmented-button-set',
     properties: {
         multiselect: 'multiselect',
-        density: 'density'
+        density: 'density',
+        value: 'value'
     },
     hydrateModule: typeof window === 'undefined' ? (import('@awc-ui/core/hydrate') as Promise<HydrateModule>) : undefined,
     clientModule: clientComponents.MdSegmentedButtonSet as StencilReactComponent<MdSegmentedButtonSetElement, MdSegmentedButtonSetEvents, Components.MdSegmentedButtonSet>,
@@ -1859,6 +1862,7 @@ export type MdStepEvents = {
 export const MdStep: StencilReactComponent<MdStepElement, MdStepEvents, Components.MdStep> = /*@__PURE__*/ createComponent<MdStepElement, MdStepEvents, Components.MdStep>({
     tagName: 'md-step',
     properties: {
+        value: 'value',
         label: 'label',
         description: 'description',
         completed: 'completed',
@@ -1894,6 +1898,7 @@ export const MdStepper: StencilReactComponent<MdStepperElement, MdStepperEvents,
         variant: 'variant',
         mode: 'mode',
         active: 'active',
+        activeKey: 'active-key',
         autoComplete: 'auto-complete',
         nav: 'nav',
         readonly: 'readonly',
@@ -2391,6 +2396,7 @@ export type MdTooltipEvents = {
 export const MdTooltip: StencilReactComponent<MdTooltipElement, MdTooltipEvents, Components.MdTooltip> = /*@__PURE__*/ createComponent<MdTooltipElement, MdTooltipEvents, Components.MdTooltip>({
     tagName: 'md-tooltip',
     properties: {
+        anchor: 'anchor',
         text: 'text',
         subhead: 'subhead',
         variant: 'variant',

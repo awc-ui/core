@@ -1,0 +1,99 @@
+{
+  "$comment": "Snapshot `presentation` fixtures (AD-5, AD-22; Story 1.16). A presentation is complete state, not a delta; a member that is absent or null means empty. Each entry is checked against `kind` (its generated property classes). `checked` is the expected result, with every member present and attribute names in ASCII lowercase. Each invalid entry names the member its rejection reports; the rejection's message carries none of the entry's values or names; an entry with `host` is rejected because the Core host's tag is not the kind's. The script suite (tests/client/reconcile.test.mjs) replays this file; the C# suite replays it once Story 1.17 builds presentation.",
+  "kind": "md-text-field",
+  "valid": [
+    {
+      "name": "the design notes example",
+      "presentation": {
+        "class": "field wide",
+        "style": "margin-top: 4px",
+        "attributes": { "id": "email", "data-testid": "email", "title": "Your email" },
+        "properties": { "label": "Email", "supportingText": "", "error": false },
+        "events": ["focus", "blur"]
+      },
+      "checked": {
+        "class": "field wide",
+        "style": "margin-top: 4px",
+        "attributes": { "id": "email", "data-testid": "email", "title": "Your email" },
+        "properties": { "label": "Email", "supportingText": "", "error": false },
+        "events": ["focus", "blur"]
+      }
+    },
+    {
+      "name": "an empty presentation",
+      "presentation": {},
+      "checked": { "class": "", "style": "", "attributes": {}, "properties": {}, "events": [] }
+    },
+    {
+      "name": "null members are empty",
+      "presentation": { "class": null, "style": null, "attributes": null, "properties": null, "events": null },
+      "checked": { "class": "", "style": "", "attributes": {}, "properties": {}, "events": [] }
+    },
+    {
+      "name": "attribute names are kept in ASCII lowercase",
+      "presentation": { "attributes": { "Data-TestId": "a", "ARIA-Describedby": "b" } },
+      "checked": { "class": "", "style": "", "attributes": { "data-testid": "a", "aria-describedby": "b" }, "properties": {}, "events": [] }
+    },
+    {
+      "name": "every control value shape, and a semantic property",
+      "presentation": { "properties": { "label": "L", "maxLength": null, "rows": 3, "readOnly": true, "name": "email", "errorText": "Required" } },
+      "checked": { "class": "", "style": "", "attributes": {}, "properties": { "label": "L", "maxLength": null, "rows": 3, "readOnly": true, "name": "email", "errorText": "Required" }, "events": [] }
+    },
+    {
+      "name": "markup stays data",
+      "presentation": {
+        "class": "<img src=x onerror=alert(1)>",
+        "style": "content: '<img src=x onerror=alert(1)>'",
+        "attributes": { "title": "<img src=x onerror=alert(1)>" },
+        "properties": { "label": "<script>alert(1)</script>" }
+      },
+      "checked": {
+        "class": "<img src=x onerror=alert(1)>",
+        "style": "content: '<img src=x onerror=alert(1)>'",
+        "attributes": { "title": "<img src=x onerror=alert(1)>" },
+        "properties": { "label": "<script>alert(1)</script>" },
+        "events": []
+      }
+    },
+    {
+      "name": "reserved and invalid names are valid input: the reconciler skips and reports them",
+      "presentation": {
+        "class": "md-text-field--error hydrated sc-md-x x",
+        "attributes": { "onclick": "x", "data-awc-id": "x", "s-id": "1", "label": "x", "a b": "x" }
+      },
+      "checked": {
+        "class": "md-text-field--error hydrated sc-md-x x",
+        "style": "",
+        "attributes": { "onclick": "x", "data-awc-id": "x", "s-id": "1", "label": "x", "a b": "x" },
+        "properties": {},
+        "events": []
+      }
+    }
+  ],
+  "invalid": [
+    { "name": "not an object: a string", "presentation": "field wide", "member": "presentation" },
+    { "name": "not an object: an array", "presentation": [], "member": "presentation" },
+    { "name": "not an object: null", "presentation": null, "member": "presentation" },
+    { "name": "an unknown member", "presentation": { "className": "field" }, "member": "presentation.*" },
+    { "name": "class is not a string", "presentation": { "class": ["field"] }, "member": "presentation.class" },
+    { "name": "style is not a string", "presentation": { "style": { "color": "red" } }, "member": "presentation.style" },
+    { "name": "attributes is not an object", "presentation": { "attributes": [["title", "email"]] }, "member": "presentation.attributes" },
+    { "name": "class inside attributes", "presentation": { "attributes": { "class": "field" } }, "member": "presentation.attributes" },
+    { "name": "style inside attributes, in any ASCII case", "presentation": { "attributes": { "STYLE": "color: red" } }, "member": "presentation.attributes" },
+    { "name": "a non-string attribute value", "presentation": { "attributes": { "tabindex": 0 } }, "member": "presentation.attributes" },
+    { "name": "one attribute twice, ignoring ASCII case", "presentation": { "attributes": { "title": "first", "Title": "second" } }, "member": "presentation.attributes" },
+    { "name": "properties is not an object", "presentation": { "properties": ["label"] }, "member": "presentation.properties" },
+    { "name": "a bound property", "presentation": { "properties": { "value": "typed" } }, "member": "presentation.properties" },
+    { "name": "a deferred property the table does not list", "presentation": { "properties": { "formatter": null } }, "member": "presentation.properties" },
+    { "name": "a property the kind does not have", "presentation": { "properties": { "checked": true } }, "member": "presentation.properties" },
+    { "name": "an Object prototype key as a property", "presentation": { "properties": { "constructor": "built-in" } }, "member": "presentation.properties" },
+    { "name": "a property value that is not a Value: an object", "presentation": { "properties": { "label": { "text": "Email" } } }, "member": "presentation.properties" },
+    { "name": "a property value that is not a Value: a mixed array", "presentation": { "properties": { "label": ["Email", 1] } }, "member": "presentation.properties" },
+    { "name": "events is not an array", "presentation": { "events": "focus" }, "member": "presentation.events" },
+    { "name": "an event name that is not lowercase ASCII letters", "presentation": { "events": ["mdInput"] }, "member": "presentation.events" },
+    { "name": "an event name with whitespace", "presentation": { "events": ["focus "] }, "member": "presentation.events" },
+    { "name": "an event name that starts with on, a handler attribute", "presentation": { "events": ["onfocus"] }, "member": "presentation.events" },
+    { "name": "a duplicate event name", "presentation": { "events": ["focus", "blur", "focus"] }, "member": "presentation.events" },
+    { "name": "a host tag that differs from the kind's", "host": "md-select", "presentation": {}, "member": "host" }
+  ]
+}

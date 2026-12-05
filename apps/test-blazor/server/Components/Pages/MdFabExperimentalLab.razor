@@ -1,0 +1,24 @@
+<main>
+    <h1>Experimental MdFab lab</h1>
+    <p>Interactive Server with prerendering disabled.</p>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+
+    <section data-testid="fab-control">
+        @if (_showFab)
+        {
+            @RenderFab
+        }
+    </section>
+
+    <button type="button" @onclick="() => _disabled = !_disabled">Toggle disabled</button>
+    <button type="button" @onclick="() => _softDisabled = !_softDisabled">Toggle soft disabled</button>
+    <button type="button" @onclick="() => _cancelClick = !_cancelClick">Toggle cancellation</button>
+    <button type="button" @onclick="() => _extended = true">Extend</button>
+    <button type="button" @onclick="() => _extended = false">Collapse</button>
+    <button type="button" @onclick="() => _extended = null">Use automatic extension</button>
+    <button type="button" @onclick="() => _releaseCommands.TrySetResult()">Release commands</button>
+    <button type="button" @onclick="() => _showFab = !_showFab">@(_showFab ? "Remove FAB" : "Restore FAB")</button>
+
+    <output data-testid="commands">@_commands</output>
+    <output data-testid="completed-commands">@_completedCommands</output>
+</main>

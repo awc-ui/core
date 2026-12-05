@@ -3,55 +3,16 @@
  * Copyright (c) 2019-present Drifty Co. See THIRD_PARTY_LICENSES.md.
  *
  * Kept local so the serializer fix also ships to published-package consumers.
- * The upstream child resolver and client wrapper are preserved. Local changes:
- * escape attributes, apply declared Core props before server rendering, and
- * preserve the initial values supported by Core's browser attribute readers.
+ * The upstream child resolver and client wrapper are preserved. Host attributes
+ * and initial Core property writes use the shared Core SSR encoder.
  * Regeneration must not overwrite this file.
  */
 import l, { Fragment as N } from "react";
 import { createComponent as C } from "@stencil/react-output-target/runtime";
+import { encodeSsrAttributes } from "@awc-ui/core/ssr/attributes";
 
-const escapeAttribute = (value: unknown) => String(value).replace(/[&"'<>]/g, char => ({
-  '&': '&amp;', '"': '&quot;', "'": '&#39;', '<': '&lt;', '>': '&gt;',
-}[char]));
-// These Core components accept an array or its JSON attribute form.
-const jsonArrayAttributes: Record<string, string | undefined> = {
-  "md-autocomplete": "options",
-  "md-multi-select": "options",
-  "md-organization-chart": "nodes",
-  "md-select": "options",
-  "md-transfer-list": "items",
-};
-
-// Nonvisual chart descriptors must retain their data while a parent wrapper
-// resolves and re-renders its children. The Core resolver reads these JSON forms.
-const chartDescriptorJsonAttributes: Record<string, Record<string, string | undefined> | undefined> = {
-  'md-chart-series': {
-    data: 'data', range: 'range', pointSymbols: 'point-symbols',
-    pointColors: 'point-colors', pointWidths: 'point-widths',
-  },
-  'md-pie-slice': { childSlices: 'child-slices' },
-};
+// Keep resolved descriptor children intact through recursive SSR serialization.
 const chartDescriptorTags = new Set(['md-chart-series', 'md-pie-slice', 'md-sparkline-point']);
-
-// Every authored label uses the envelope, including strings that happen to
-// resemble it. Plain HTML labels remain ordinary text in Core's deserializer.
-function sparklineLabelAttribute(value: unknown) {
-  if (value === null) return { $awcPointLabel: 'null', value: null };
-  if (value instanceof Date && Number.isFinite(value.getTime())) {
-    return { $awcPointLabel: 'date', value: value.toISOString() };
-  }
-  if (typeof value === 'number' && Number.isFinite(value)) return { $awcPointLabel: 'number', value };
-  return { $awcPointLabel: 'string', value: String(value) };
-}
-
-function getSsrArrayAttribute(tag: string, attribute: string, value: unknown[]) {
-  if (jsonArrayAttributes[tag] === attribute) return attribute;
-  if (attribute === "value" && (tag === "md-autocomplete" || tag === "md-multi-select") &&
-      value.every(item => typeof item === "string")) {
-    return "data-awc-initial-values";
-  }
-}
 
 var U = {
   animationIterationCount: 1,
@@ -349,50 +310,13 @@ const E = {
 }, V = "[react-output-target]", u = (e) => typeof e == "string" || typeof e == "number" || typeof e == "boolean", h = (e) => e == null, R = (e) => Array.isArray(e), B = (e) => !!e && /^\s*class\s+/.test(e.toString()), X = (e) => !!e && typeof e == "object" && "_payload" in e, Y = (e) => !!e && typeof e == "object" && "$$typeof" in e && ("render" in e || "type" in e && "compare" in e), K = (e) => async ({ children: t, ...n }: any = {}) => {
   if (!("process" in globalThis) || typeof window < "u")
     throw new Error("`createComponentForServerSideRendering` can only be run on the server");
-  let r = "";
-  const i = {};
-  for (const [a, o] of Object.entries(n)) {
-    // Component properties must reach Stencil unchanged, including explicit false,
-    // null, numbers, objects and functions. Attributes alone can lose their type.
-    if (a === "ref" || a === "key" || /^on/i.test(a)) continue;
-    const componentProperty = Object.prototype.hasOwnProperty.call(e.properties, a);
-    if (componentProperty) i[a] = o;
-    if (e.tagName === 'md-sparkline-point' && a === 'label' && o !== undefined) {
-      r += ` label="${escapeAttribute(JSON.stringify(sparklineLabelAttribute(o)))}"`;
-      continue;
-    }
-    if (e.tagName === 'md-sparkline-point' && a === 'value' && o === null) {
-      r += ' value="null"';
-      continue;
-    }
-    const descriptorAttribute = chartDescriptorJsonAttributes[e.tagName]?.[a];
-    if (descriptorAttribute && (typeof o === 'object' && o !== null || e.tagName === 'md-pie-slice' && o === null)) {
-      i[a] = o;
-      r += ` ${descriptorAttribute}="${escapeAttribute(JSON.stringify(o))}"`;
-      continue;
-    }
-    if (o == null) continue;
-    const c = e.properties[a] || E[a] || a;
-    if (!/^[^\s"'<>/=]+$/.test(c)) continue;
-    const arrayAttribute = Array.isArray(o) ? getSsrArrayAttribute(e.tagName, c, o) : undefined;
-    if (arrayAttribute) {
-      i[a] = o;
-      r += ` ${arrayAttribute}="${escapeAttribute(JSON.stringify(o))}"`;
-    } else if (a === "style" && typeof o === "object") {
-      r += ` ${c}="${escapeAttribute(G(o))}"`;
-    } else if (u(o)) {
-      // A native disabled attribute disables form-associated custom elements
-      // by presence. Keep the false property above for Stencil's initial render.
-      // Other Stencil boolean props, ARIA and data attributes can use "false".
-      if (o === false && (c === "disabled" || (!componentProperty && !/^(aria-|data-)/.test(c)))) continue;
-      r += ` ${c}="${escapeAttribute(o)}"`;
-    } else if (!componentProperty) {
-      i[a] = o;
-    }
-  }
+  const { attributes, properties } = encodeSsrAttributes(e.tagName, n, e.properties, {
+    fallbackAttributes: E,
+    serializeStyle: G,
+  });
   let s = "";
   let descriptorChildren = t;
-  const p = e.transformTag ? e.transformTag(e.tagName) : e.tagName, x = `<${p}${r} suppressHydrationWarning="true">`;
+  const p = e.transformTag ? e.transformTag(e.tagName) : e.tagName, x = `<${p}${attributes} suppressHydrationWarning="true">`;
   try {
     const a = await k(t), { renderToString: o } = await import("react-dom/server");
     // A recursive pie descriptor must not reintroduce unresolved async
@@ -421,11 +345,11 @@ const E = {
         host.removeAttribute('style');
       }
     },
-    ...Object.keys(i).length > 0 && {
+    ...Object.keys(properties).length > 0 && {
       beforeHydrate: (a) => {
         const o = a.querySelector(p);
         if (o)
-          for (const [c, m] of Object.entries(i))
+          for (const [c, m] of Object.entries(properties))
             o[c] = m;
       }
     }

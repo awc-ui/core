@@ -1,0 +1,51 @@
+{
+  "$comment": "BMAD 8.5a. Shell-only Interactive Server preview. Core owns the modal-input calendar and localized text. Committed values are invariant yyyy-MM-dd or empty.",
+  "mode": "shell",
+  "base": "MdInputBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "density": { "class": "consumer", "type": "int", "reason": "Core uses whole-number density levels." },
+    "firstDayOfWeek": { "class": "consumer", "type": "int", "reason": "Core uses whole-number weekday indexes." },
+    "min": { "class": "consumer", "docs": "Inclusive lower bound as yyyy-MM-dd." },
+    "max": { "class": "consumer", "docs": "Inclusive upper bound as yyyy-MM-dd." },
+    "value": { "class": "bound", "docs": "The committed calendar date as yyyy-MM-dd, or an empty string." },
+    "name": { "class": "semantic", "owner": "forms", "parameter": false },
+    "error": { "class": "semantic", "owner": "forms", "parameter": false },
+    "errorText": { "class": "semantic", "owner": "forms", "parameter": false },
+    "open": { "deferred": "Core owns panel state. Use ShowAsync and CloseAsync." },
+    "variant": { "deferred": "This preview qualifies the default modal-input picker. Docked and dialog-only modes require separate focus and submit coverage." },
+    "isDateDisabled": { "deferred": "OQ-12. The synchronous browser Date predicate is function-valued. Use Min and Max for contiguous bounds." }
+  },
+  "events": {
+    "mdChange": { "class": "value", "cancel": "none", "parameter": false },
+    "mdInput": { "deferred": "Uncommitted localized text stays in the browser." },
+    "mdSelected": { "deferred": "Staged calendar selection stays in the browser until confirm." },
+    "mdOpen": { "deferred": "Use ShowAsync. Core owns panel transitions." },
+    "mdClose": { "deferred": "Use CloseAsync. Core owns panel transitions." },
+    "mdCancel": { "deferred": "Cancel discards the staged date without changing Value." },
+    "mdViewChange": { "deferred": "Calendar navigation stays in the browser." },
+    "mdMenuOpen": { "deferred": "Calendar menus stay in the browser." },
+    "mdMenuSelect": { "deferred": "Calendar menus stay in the browser." },
+    "mdModeChange": { "deferred": "The calendar and text modes stay in the browser." },
+    "mdValidityChange": { "deferred": "Core owns localized draft and native validation." }
+  },
+  "slots": {
+    "actions": { "deferred": "Custom actions require a managed commit and focus contract." },
+    "calendar-icon": { "deferred": "Use the CalendarIcon property in this preview." },
+    "header": { "deferred": "Use the Headline property in this preview." },
+    "leading-icon": { "deferred": "Custom icon projection requires slot qualification." }
+  },
+  "methods": {
+    "show": { "name": "ShowAsync" },
+    "close": { "name": "CloseAsync" },
+    "focusInput": { "name": "FocusAsync" },
+    "clear": { "deferred": "Use ResetAsync with an empty string for a binding-aware clear." },
+    "commitDraft": { "deferred": "The browser submit coordinator flushes the trigger editor." },
+    "setCommittedValue": { "deferred": "Use ResetAsync to discard drafts and supersede pending edits." },
+    "checkValidity": { "deferred": "Use native form validity and EditContext validation." },
+    "getValidity": { "deferred": "Use native form validity and EditContext validation." },
+    "reportValidity": { "deferred": "The browser owns validation feedback." },
+    "setCustomValidity": { "deferred": "Use EditContext for application validation." }
+  }
+}

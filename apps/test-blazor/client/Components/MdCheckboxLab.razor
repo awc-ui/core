@@ -1,0 +1,71 @@
+@using Microsoft.AspNetCore.Components.Forms
+@using Awc.Blazor.Components
+
+<h1>MdCheckbox form</h1>
+<section data-testid="checkbox-form">
+    <EditForm @key="_context" EditContext="_context" OnSubmit="Submit" FormName="checkbox">
+        <MdCheckbox id="@_id" Label="@_label" Required
+                    @bind-Value="_model.Accepted" @bind-Indeterminate="_mixed"
+                    OnMdChange="Changed" />
+        <button type="submit">Submit</button>
+    </EditForm>
+</section>
+<button type="button" @onclick="Rename">Rename and change ID</button>
+<button type="button" @onclick="Replace">Replace model</button>
+<output data-testid="runtime">@RendererInfo.Name</output>
+<output data-testid="accepted">@_model.Accepted.ToString()</output>
+<output data-testid="mixed">@_mixed.ToString()</output>
+<output data-testid="modified">@_context.IsModified().ToString()</output>
+<output data-testid="commands">@_commands</output>
+<output data-testid="submitted">@_submitted</output>
+<output data-testid="submit-count">@_submitCount</output>
+
+@code {
+    [Parameter] public bool ChangeAtActivation { get; set; }
+
+    private Model _model = new();
+    private EditContext _context = default!;
+    private string _label = "Accept terms";
+    private string _id = "accept-terms";
+    private bool _mixed = true;
+    private int _commands;
+    private int _submitCount;
+    private string _submitted = "";
+
+    protected override void OnInitialized()
+    {
+        if (ChangeAtActivation)
+        {
+            _mixed = false;
+            _model.Accepted = RendererInfo.IsInteractive;
+        }
+
+        _context = new(_model);
+    }
+
+    private void Changed(MdCheckboxChangeEventArgs change) => _commands++;
+
+    private void Submit()
+    {
+        _submitted = _model.Accepted.ToString();
+        _submitCount++;
+    }
+
+    private void Rename()
+    {
+        _label = "Confirm terms";
+        _id = "confirm-terms";
+    }
+
+    private void Replace()
+    {
+        _model = new();
+        _context = new(_model);
+        _mixed = true;
+    }
+
+    private sealed class Model
+    {
+        public bool Accepted { get; set; }
+    }
+}

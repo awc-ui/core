@@ -1,0 +1,7 @@
+@page "/md-navigation-rail-experimental/{Section}"
+
+<Awc.Blazor.Prototype.Components.CatalogExamples.MdNavigationRailExperimentalLab Section="@Section" @rendermode="@(new InteractiveServerRenderMode(prerender: false))" />
+
+@code {
+    [Parameter] public string Section { get; set; } = "";
+}

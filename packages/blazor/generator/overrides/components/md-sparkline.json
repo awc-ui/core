@@ -1,0 +1,71 @@
+{
+  "docs": "Displays a Core canvas sparkline using finite values and null gaps.",
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostAttributes": [
+    "role",
+    "aria-label"
+  ],
+  "hostDeclarations": [
+    "block-size"
+  ],
+  "properties": {
+    "barWidth": {
+      "deferred": "Optional geometry is outside this initial chart slice."
+    },
+    "cornerRadius": {
+      "deferred": "Optional geometry is outside this initial chart slice."
+    },
+    "heightProp": {
+      "deferred": "Use the default height in this preview. Host sizing awaits qualification."
+    },
+    "labels": {
+      "deferred": "Mixed string, number, and Date labels need an explicit chart wire schema."
+    },
+    "lineWidth": {
+      "deferred": "Optional geometry is outside this initial chart slice."
+    },
+    "markSize": {
+      "deferred": "Optional geometry is outside this initial chart slice."
+    },
+    "max": {
+      "deferred": "Explicit domains await a typed validation and reset contract."
+    },
+    "min": {
+      "deferred": "Explicit domains await a typed validation and reset contract."
+    },
+    "referenceAreas": {
+      "deferred": "Reference bands await a dedicated typed object schema."
+    },
+    "valueFormatter": {
+      "deferred": "Core calls synchronously during drawing and accessible naming. An asynchronous delegate or script reference is not part of this preview."
+    }
+  },
+  "events": {
+    "mdReady": {
+      "deferred": "Core emits during initial upgrade, before the first Blazor snapshot is painted. A public readiness contract awaits qualification."
+    },
+    "mdSparkClick": {
+      "class": "command",
+      "cancel": "none"
+    }
+  },
+  "methods": {
+    "getInstance": {
+      "deferred": "Returns a mutable chart engine with a lifetime owned by the Core host. Use supported typed component methods."
+    },
+    "refreshTheme": {
+      "name": "RefreshThemeAsync"
+    },
+    "resize": {
+      "name": "ResizeAsync"
+    }
+  },
+  "slots": {
+    "": {
+      "deferred": "Use typed Data and Labels; declarative MdSparklinePoint children from newer Core are not yet qualified in Blazor."
+    }
+  }
+}

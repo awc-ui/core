@@ -244,6 +244,26 @@ try {
     await page.$eval('#face', face => { face.disabled = false; });
     await page.waitForFunction(() => !document.querySelector('#face').matches(':disabled'));
     assert.equal(await page.$eval('#face', face => new FormData(face.closest('form')).get('choice')),'on');
+    // Native FACE callbacks are synchronous here; mock-doc cannot deliver
+    // these fieldset reactions. Re-enabling must accept input in the same task.
+    assert.deepEqual(await page.evaluate(() => {
+      const face = document.querySelector('#face');
+      const fieldset = document.createElement('fieldset');
+      face.closest('form').append(fieldset); fieldset.append(face);
+      const selected = face.selected, edits = [];
+      for (const type of ['mdInput', 'mdChange']) face.addEventListener(type, () => edits.push(type));
+      fieldset.disabled = true;
+      face.click();
+      face.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+      const blocked = face.selected === selected;
+      fieldset.disabled = false;
+      face.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', bubbles: true }));
+      return { blocked, accepted: face.selected !== selected, edits, ownDisabled: face.disabled, nativeDisabled: face.matches(':disabled') };
+    }), { blocked: true, accepted: true, edits: ['mdInput', 'mdChange'], ownDisabled: false, nativeDisabled: false });
+    await page.waitForFunction(() => {
+      const face = document.querySelector('#face');
+      return face.getAttribute('aria-disabled') === null && face.tabIndex === 0 && !face.classList.contains('md-switch--disabled');
+    });
     assert.deepEqual(errors, []);
     console.log(`PASS ${runtime} SSR ${serverSelected} → client ${!serverSelected}: identity, properties, nested parent/child classes and updates, consumer overrides, fallback, first input`);
     await page.close();

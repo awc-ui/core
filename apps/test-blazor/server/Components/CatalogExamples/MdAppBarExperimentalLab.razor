@@ -1,0 +1,55 @@
+<PageTitle>App bar lab</PageTitle>
+
+<main class="lab autocomplete-lab">
+    <header class="lab-header">
+        <h1>App bars</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <div class="toolbar">
+        <button type="button" @onclick="Rename">Rename project</button>
+        <button type="button" @onclick="ToggleSize">Change project bar size</button>
+        <button type="button" @onclick="() => _calendarAction = !_calendarAction">Toggle calendar navigation</button>
+    </div>
+    <output data-testid="app-bar-activations" aria-live="polite">@_activations</output>
+
+    @{
+#pragma warning disable AWC1142
+    }
+    <section class="control-card" data-testid="small-bar" aria-label="Project example">
+        <MdAppBar Variant="@_projectVariant" Headline="@_projectTitle" Subtitle="Team workspace"
+                  LeadingIcon="menu" LeadingIconLabel="Open project navigation"
+                  OnMdLeadingClick="@CountActivation" aria-label="Project app bar" />
+    </section>
+    <section class="control-card" data-testid="medium-bar" aria-label="Calendar example">
+        <MdAppBar Variant="MdAppBarVariant.Medium" TitleAlignment="MdAppBarTitleAlignment.Center"
+                  Headline="Editorial calendar" Subtitle="Schedule" Density="-2"
+                  LeadingIcon='@(_calendarAction ? "menu" : "")' LeadingIconLabel="Open calendar navigation"
+                  OnMdLeadingClick="@CountActivation" aria-label="Calendar app bar" />
+    </section>
+    <section class="control-card" data-testid="large-bar" aria-label="Publication example">
+        <MdAppBar Variant="MdAppBarVariant.Large" Headline="Publication history"
+                  Subtitle="Team activity" LeadingIcon="arrow_back" LeadingIconLabel="Back to publications"
+                  Scrolled OnMdLeadingClick="@CountActivation" aria-label="Publication app bar" />
+    </section>
+    @{
+#pragma warning restore AWC1142
+    }
+</main>
+
+@code {
+    private string _projectTitle = "Project overview";
+    private int _activations;
+    private bool _calendarAction;
+
+#pragma warning disable AWC1142
+    private MdAppBarVariant _projectVariant = MdAppBarVariant.Small;
+
+    private void ToggleSize() => _projectVariant = _projectVariant == MdAppBarVariant.Small
+        ? MdAppBarVariant.Medium
+        : MdAppBarVariant.Small;
+#pragma warning restore AWC1142
+
+    private void Rename() => _projectTitle = "Project <Planning>";
+    private void CountActivation() => _activations++;
+}

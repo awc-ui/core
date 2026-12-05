@@ -146,6 +146,74 @@ describe('md-split-button', () => {
   });
 
   // ── Events ────────────────────────────────────────────────
+  describe.each(['leading', 'trailing'] as const)('%s activation veto', part => {
+    it.each(['click', 'Enter', ' '])('gates %j before state, public events, and the keyboard ripple', async input => {
+      const page = await newSpecPage({
+        components: [MdSplitButton],
+        html: '<div><md-split-button label="Save" trailing-checked></md-split-button></div>',
+      });
+      const host = page.root! as HTMLMdSplitButtonElement;
+      // Stencil's mock dispatcher always returns true. Preserve its listener
+      // execution while returning the cancellation result browsers expose.
+      const dispatch = host.dispatchEvent.bind(host);
+      jest.spyOn(host, 'dispatchEvent').mockImplementation(event => {
+        dispatch(event);
+        return !event.defaultPrevented;
+      });
+      const segment = host.shadowRoot!.querySelector(`[part="${part}"]`)!;
+      const order: string[] = [];
+      const ripple = jest.fn(() => order.push('ripple'));
+      Object.assign(segment.querySelector('md-ripple')!, { trigger: ripple });
+      const leading = jest.fn(() => order.push('leading'));
+      const trailing = jest.fn((_event: Event) => order.push('trailing'));
+      host.addEventListener('mdLeadingClick', leading);
+      host.addEventListener('mdTrailingClick', trailing);
+      const ancestor = jest.fn();
+      host.parentElement!.addEventListener('awc-split-button-activate', ancestor);
+      let veto = true;
+      const before = jest.fn((event: Event) => {
+        order.push('before');
+        if (veto) event.preventDefault();
+        return host.trailingChecked;
+      });
+      host.addEventListener('awc-split-button-activate', before);
+
+      const activate = () => segment.dispatchEvent(input === 'click'
+        ? new MouseEvent('click', { bubbles: true, cancelable: true, detail: 1 })
+        : new KeyboardEvent('keydown', { key: input, bubbles: true, cancelable: true }));
+
+      activate();
+      expect(order).toEqual(['before']);
+      expect(host.trailingChecked).toBe(true);
+      expect(leading).not.toHaveBeenCalled();
+      expect(trailing).not.toHaveBeenCalled();
+
+      veto = false;
+      activate();
+      expect(order).toEqual(input === 'click' ? ['before', 'before', part] : ['before', 'before', 'ripple', part]);
+      expect(before).toHaveBeenCalledTimes(2);
+      for (const [event] of before.mock.calls) {
+        expect(event.target).toBe(host);
+        expect(event.bubbles).toBe(false);
+        expect(event.cancelable).toBe(true);
+        expect((event as CustomEvent).detail).toMatchObject({ part, onActivated: expect.any(Function) });
+      }
+      expect(before).toHaveNthReturnedWith(1, true);
+      expect(before).toHaveNthReturnedWith(2, true);
+      expect(ancestor).not.toHaveBeenCalled();
+      if (part === 'leading') {
+        expect(leading).toHaveBeenCalledTimes(1);
+        expect(trailing).not.toHaveBeenCalled();
+        expect(host.trailingChecked).toBe(true);
+      } else {
+        expect(leading).not.toHaveBeenCalled();
+        expect(trailing).toHaveBeenCalledTimes(1);
+        expect((trailing.mock.calls[0][0] as CustomEvent).detail).toEqual({ checked: false });
+        expect(host.trailingChecked).toBe(false);
+      }
+    });
+  });
+
   it('emits mdLeadingClick on leading button click', async () => {
     const page = await newSpecPage({
       components: [MdSplitButton],

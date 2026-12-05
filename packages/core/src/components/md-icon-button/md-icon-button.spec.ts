@@ -247,28 +247,19 @@ describe('md-icon-button', () => {
     expect(spy).toHaveBeenCalled();
   });
 
-  it('does not emit mdClick when disabled', async () => {
+  it.each(['disabled', 'soft-disabled'])('does not dispatch activation events when %s', async (attribute) => {
     const page = await newSpecPage({
       components: [MdIconButton],
-      html: '<md-icon-button disabled icon="favorite"></md-icon-button>',
+      html: `<md-icon-button ${attribute} icon="favorite"></md-icon-button>`,
     });
-    const spy = jest.fn();
-    page.root?.addEventListener('mdClick', spy);
+    const activate = jest.fn();
+    const click = jest.fn();
+    page.root?.addEventListener('awc-icon-button-activate', activate);
+    page.root?.addEventListener('mdClick', click);
     page.root?.click();
     await page.waitForChanges();
-    expect(spy).not.toHaveBeenCalled();
-  });
-
-  it('does not emit mdClick when soft-disabled', async () => {
-    const page = await newSpecPage({
-      components: [MdIconButton],
-      html: '<md-icon-button soft-disabled icon="favorite"></md-icon-button>',
-    });
-    const spy = jest.fn();
-    page.root?.addEventListener('mdClick', spy);
-    page.root?.click();
-    await page.waitForChanges();
-    expect(spy).not.toHaveBeenCalled();
+    expect(activate).not.toHaveBeenCalled();
+    expect(click).not.toHaveBeenCalled();
   });
 
   it('emits mdClick with selected state', async () => {
@@ -280,7 +271,7 @@ describe('md-icon-button', () => {
     page.root?.addEventListener('mdClick', (e: any) => { detail = e.detail; });
     page.root?.click();
     await page.waitForChanges();
-    expect(detail.selected).toBe(true);
+    expect(detail).toEqual({ selected: true });
   });
 
   // ── Toggle ────────────────────────────────────────────────

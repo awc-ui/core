@@ -1,0 +1,69 @@
+@using System.Text.Json
+
+<PageTitle>Experimental Navigation Rail</PageTitle>
+
+<main class="lab navigation-preview">
+    <h1>Navigation rail</h1>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+    <output data-testid="section">@Section</output>
+    <input aria-label="Before rail" />
+    @{
+#pragma warning disable AWC1153, AWC1154
+    }
+    <MdNavigationRail Label="Workspace" Variant="@(_expanded ? MdNavigationRailVariant.Expanded : MdNavigationRailVariant.Standard)"
+                      OnMdTabChange="Record">
+        @foreach (var tab in Tabs)
+        {
+            <MdNavigationRailTab @key="tab.Value" Value="@tab.Value" Label="@tab.Label" Icon="@tab.Icon"
+                                 Href="@tab.Href" Disabled="@tab.Disabled" Target="@tab.Target"
+                                 DisableEnhancedNavigation="@tab.Native" />
+        }
+    </MdNavigationRail>
+    @{
+#pragma warning restore AWC1153, AWC1154
+    }
+    <input aria-label="After rail" />
+    <div class="toolbar">
+        <button type="button" @onclick="() => _reversed = !_reversed">Reverse tabs</button>
+        <button type="button" @onclick="() => _expanded = !_expanded">Toggle variant</button>
+    </div>
+    <output data-testid="changes">@JsonSerializer.Serialize(_changes)</output>
+</main>
+
+@code {
+    private const string Prefix = "/md-navigation-rail-experimental/";
+    private readonly List<string> _changes = [];
+    private bool _expanded;
+    private bool _reversed;
+
+    [Parameter] public string Section { get; set; } = "";
+
+    private static readonly Tab[] Links = [
+        new("overview", "Overview", "home", Prefix + "overview"),
+        new("disabled", "Disabled", "block", Prefix + "disabled", Disabled: true),
+        new("reports", "Reports", "article", Prefix + "reports?view=latest#details"),
+        new("native", "Native", "outbound", Prefix + "native", Native: true),
+        new("external", "External", "open_in_new", "https://example.test/"),
+        new("new-window", "New window", "launch", Prefix + "reports", Target: "_blank"),
+    ];
+
+    private static readonly Tab[] Local = [
+        new("alpha", "Alpha", "home"),
+        new("beta", "Beta", "article"),
+        new("gamma", "Gamma", "build"),
+    ];
+
+    private IEnumerable<Tab> Tabs
+    {
+        get
+        {
+            var tabs = Section == "buttons" ? Local : Links;
+            return _reversed ? tabs.Reverse() : tabs;
+        }
+    }
+
+    private void Record(MdNavigationRailTabChangeEventArgs selection) => _changes.Add(selection.Value);
+
+    private sealed record Tab(string Value, string Label, string Icon, string Href = "",
+        bool Disabled = false, string Target = "", bool Native = false);
+}

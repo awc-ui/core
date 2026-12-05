@@ -1,6 +1,7 @@
-import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
+import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate, suppressInteractionMotion } from '../../utils/initial-motion';
 import { AttachInternals, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, forceUpdate, h } from '@stencil/core';
 import { LazyLoadingIndicator } from '../../utils/lazy-loading-indicator';
+import { notifyFormLifecycle } from '../../utils/form-lifecycle';
 import {
   collectOptions,
   labelFor,
@@ -423,7 +424,7 @@ export class MdSelect {
   /** Keep the submitted form value in sync with the selection. */
   @Watch('value')
   syncFormValue() {
-    setFormValue(this.internals, this.value || null);
+    setFormValue(this.internals, this.value || null, this.value);
     this.updateSelectedLabel();
     this.syncValidity();
   }
@@ -522,6 +523,15 @@ export class MdSelect {
   formResetCallback() {
     this.inlineValidation.reset();
     this.value = this.defaultValue;
+    notifyFormLifecycle(this.el, 'formReset', this.value);
+  }
+
+  formStateRestoreCallback(state: string | File | FormData | null, mode?: 'restore' | 'autocomplete') {
+    if (typeof state !== 'string') return;
+    const changed = state !== this.value;
+    this.value = state;
+    if (mode !== 'autocomplete') notifyFormLifecycle(this.el, 'stateRestore', this.value);
+    else if (changed) this.mdChange.emit(this.value);
   }
 
   @Watch('options')
@@ -571,9 +581,20 @@ export class MdSelect {
   // Deduplicates mdOpen/mdClose: only emit when the state actually flips.
   private _lastEmit: 'open' | 'close' | null = null;
 
+  private get browserPending() {
+    return this.el.hasAttribute('data-awc-browser-pending');
+  }
+
+  @Watch('data-awc-browser-pending')
+  updateBrowserPresentation() {
+    if (!this.browserPending) suppressInteractionMotion(this.el);
+    forceUpdate(this);
+    if (this.open) this.syncMenu(true);
+  }
+
   @Watch('open')
   syncMenu(open: boolean) {
-    if (this._syncGuard || !this.menuEl) return;
+    if (this.browserPending || this._syncGuard || !this.menuEl) return;
     if (open) {
       // A filterable virtual menu focuses its search field, not the first row.
       this.menuEl.show?.({ autoFocus: !(this.filterable && this.vc.active) });
@@ -586,7 +607,7 @@ export class MdSelect {
 
   @Listen('keydown')
   handleKeyDown(e: KeyboardEvent) {
-    if (this.disabled) return;
+    if (this.browserPending || this.disabled) return;
     if (!this.open && (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ')) {
       e.preventDefault();
       this.open = true;
@@ -601,7 +622,7 @@ export class MdSelect {
   // ── Handlers ─────────────────────────────────────────────
 
   private toggleOpen = () => {
-    if (this.disabled) return;
+    if (this.browserPending || this.disabled) return;
     this.open = !this.open;
   };
 
@@ -1058,6 +1079,7 @@ export class MdSelect {
   }
 
   render() {
+    const pending = this.browserPending;
     return (
       <Host
         class={{
@@ -1067,13 +1089,14 @@ export class MdSelect {
           'md-select--disabled': this.disabled,
           'md-select--loading': this.loading,
         }}
-        aria-haspopup="listbox"
+        aria-haspopup={pending ? undefined : 'listbox'}
         // No aria-expanded on the host: it has no role, so a screen reader ignores
         // it there (axe flags it "aria attribute may be ignored"). The expanded
         // state lives where it works — the filterable search (role=combobox) — and
         // on open, focus moves into the menu (the search, or md-menu's active row).
-        aria-busy={this.loading ? 'true' : undefined}
+        aria-busy={!pending && this.loading ? 'true' : undefined}
       >
+        <slot name="awc-browser-placeholder"></slot>
         {this.renderTrigger()}
         {this.renderMenu()}
         {/* Keep the declarative options in the light DOM (hidden) so the

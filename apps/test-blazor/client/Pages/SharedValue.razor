@@ -1,0 +1,16 @@
+@page "/md-text-field-shared-value"
+@using Awc.Blazor.Components
+@rendermode InteractiveServer
+
+<h1>Two editors for one value</h1>
+<MdTextField id="shared-primary" Label="Primary" @bind-Value="_value" @bind-Value:after="CountEdit" />
+<MdTextField id="shared-secondary" Label="Secondary" @bind-Value="_value" @bind-Value:after="CountEdit" />
+<output data-testid="shared-value">@_value</output>
+<output data-testid="shared-edits">@_edits</output>
+
+@code {
+    private string? _value = "Shared";
+    private int _edits;
+
+    private void CountEdit() => _edits++;
+}

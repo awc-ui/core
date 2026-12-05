@@ -1,0 +1,31 @@
+{
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "parent": "md-accordion",
+  "discovery": "direct",
+  "properties": {
+    "value": { "class": "parent-owned" },
+    "expanded": { "class": "parent-owned" },
+    "headingLevel": { "class": "parent-owned" },
+    "regionRole": { "class": "parent-owned" },
+    "collapsible": { "class": "parent-owned" },
+    "density": { "class": "consumer", "type": "int", "reason": "Core uses whole-number density levels." }
+  },
+  "events": {
+    "mdItemToggle": { "deferred": "The accordion parent owns expansion and exposes OnToggle." },
+    "mdItemRequestFocus": { "deferred": "Core coordinates keyboard focus among siblings." },
+    "mdItemRequestReorder": { "deferred": "The Razor declaration owns order." }
+  },
+  "slots": {
+    "": { "deferred": "Use ContentText for the default slot. Razor RenderFragment content is explicitly deferred." },
+    "headline": { "deferred": "Use HeadlineText for the headline slot. Razor RenderFragment content is explicitly deferred." },
+    "leading-icon": { "deferred": "Use Icon for a decorative glyph. Razor RenderFragment content is explicitly deferred." },
+    "trailing-icon": { "deferred": "The Core disclosure icon is retained. Razor RenderFragment content is explicitly deferred." }
+  },
+  "methods": {
+    "toggle": { "deferred": "Change the accordion parent Value or call its ResetAsync." },
+    "focusHeader": { "deferred": "Core owns browser keyboard navigation. There is no independent item channel." }
+  }
+}

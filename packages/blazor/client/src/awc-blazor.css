@@ -1,0 +1,119 @@
+/* The Shell generates no box, so the Core element it hosts lays out as a child of the Shell's parent (FR-29). */
+awc-shell {
+  display: contents;
+}
+
+/* Reserve the Core app bar's row and expanded text before its module upgrades. */
+awc-shell[data-awc-app-bar-layout] {
+  --_awc-app-bar-density: var(--md-sys-density-scale, 0);
+  --_awc-app-bar-row: var(--md-app-bar-row-height, max(48px, calc(64px + var(--_awc-app-bar-density) * 4px)));
+  --_awc-app-bar-row-padding: var(--md-app-bar-row-padding-block-start, 0px);
+  --_awc-app-bar-min: 0px;
+  --_awc-app-bar-headline: 0px;
+  --_awc-app-bar-subtitle: 0px;
+  --_awc-app-bar-padding: 0px;
+}
+awc-shell[data-awc-app-bar-layout="medium"] {
+  --_awc-app-bar-min: var(--md-app-bar-medium-height, calc(112px + var(--_awc-app-bar-density) * 4px));
+  --_awc-app-bar-padding: var(--md-sys-spacing-inset-xl, 24px);
+}
+awc-shell[data-awc-app-bar-layout="large"] {
+  --_awc-app-bar-min: var(--md-app-bar-large-height, calc(120px + var(--_awc-app-bar-density) * 4px));
+  --_awc-app-bar-padding: 28px;
+  --_awc-app-bar-row-padding: var(--md-app-bar-row-padding-block-start, 20px);
+}
+awc-shell[data-awc-app-bar-layout]:not([data-awc-app-bar-layout="small"])[data-awc-app-bar-headline] {
+  --_awc-app-bar-headline: max(28px, calc(36px + var(--_awc-app-bar-density) * 2px));
+}
+awc-shell[data-awc-app-bar-layout="medium"][data-awc-app-bar-subtitle] {
+  --_awc-app-bar-min: var(--md-app-bar-medium-height-with-subtitle, calc(136px + var(--_awc-app-bar-density) * 4px));
+  --_awc-app-bar-subtitle: calc(2px + max(16px, calc(20px + var(--_awc-app-bar-density) * 1px)));
+}
+awc-shell[data-awc-app-bar-layout="large"][data-awc-app-bar-subtitle] {
+  --_awc-app-bar-min: var(--md-app-bar-large-height-with-subtitle, calc(152px + var(--_awc-app-bar-density) * 4px));
+  --_awc-app-bar-subtitle: calc(2px + max(18px, calc(24px + var(--_awc-app-bar-density) * 1px)));
+}
+awc-shell[data-awc-app-bar-layout]:empty::before {
+  content: "";
+}
+awc-shell[data-awc-app-bar-layout]:empty::before,
+awc-shell[data-awc-app-bar-layout]:not([data-awc-ready~="capture-ready"]) > md-app-bar {
+  display: block;
+  min-block-size: max(var(--_awc-app-bar-min), calc(var(--_awc-app-bar-row) + var(--_awc-app-bar-row-padding) + var(--_awc-app-bar-headline) + var(--_awc-app-bar-subtitle) + var(--_awc-app-bar-padding)));
+}
+
+md-app-bar[data-awc-app-bar-icon-pending]::part(leading-icon) {
+  visibility: hidden;
+}
+
+/* An authored chart height keeps following content steady until Core can draw. */
+awc-shell[data-awc-chart-height]:not([data-awc-ready~="attached"], [data-awc-ready~="failed"]) {
+  display: block;
+  min-block-size: var(--awc-blazor-chart-height, 0px);
+}
+
+/* Keep a rendered host visible across attachment and connection replacement. */
+awc-shell[data-awc-ready~="mounting"]:not([data-awc-ready~="capture-ready"], [data-awc-ready~="presentation-ready"]) > :is(md-area-chart, md-bar-chart, md-line-chart, md-pie-chart, md-dialog, md-bottom-sheet, md-side-sheet, md-sparkline, md-snackbar, md-app-bar, md-tooltip, md-tabs, md-stepper, md-navigation-bar, md-breadcrumbs, md-text-field, md-checkbox, md-radio, md-time-picker, md-color-picker, md-transfer-list, md-avatar, md-card, md-accordion, md-list, md-organization-chart, md-table, md-table-container, md-badge, md-chip, md-date-picker, md-divider, md-loading-indicator, md-meter, md-progress-indicator, md-skeleton, md-status-dot, md-select, md-autocomplete, md-search, md-otp-field, md-rating, md-number-field, md-slider, md-switch, md-button, md-fab, md-icon-button, md-split-button, md-button-group, md-segmented-button-set, md-multi-select):not([data-awc-browser-pending]) {
+  visibility: hidden;
+}
+
+/* Toolbar chooses its Tab stop from computed visibility. Its inert host
+   uses opacity until Core finishes assigning the direct children. */
+awc-shell[data-awc-ready~="mounting"]:not([data-awc-ready~="capture-ready"]) > :is(md-toolbar, md-navigation-rail) {
+  opacity: 0;
+}
+
+awc-shell[data-awc-ready~="failed"] > :is(md-area-chart, md-bar-chart, md-line-chart, md-pie-chart, md-dialog, md-bottom-sheet, md-side-sheet, md-sparkline, md-snackbar, md-fab-menu, md-menu, md-app-bar, md-tooltip, md-tabs, md-stepper, md-navigation-bar, md-breadcrumbs, md-toolbar, md-navigation-rail, md-text-field, md-checkbox, md-radio, md-time-picker, md-color-picker, md-transfer-list, md-avatar, md-card, md-accordion, md-list, md-organization-chart, md-table, md-table-container, md-badge, md-chip, md-date-picker, md-divider, md-loading-indicator, md-meter, md-progress-indicator, md-skeleton, md-status-dot, md-select, md-autocomplete, md-search, md-otp-field, md-rating, md-number-field, md-slider, md-switch, md-button, md-fab, md-icon-button, md-split-button, md-button-group, md-segmented-button-set, md-multi-select) {
+  opacity: .6;
+}
+
+/* Core's pulse and wave run on shadow content. Suppress the host entrance. */
+awc-shell[data-awc-kind="md-skeleton"] > md-skeleton {
+  animation-name: none;
+}
+
+[data-awc-startup-failure] {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .5rem;
+  color: var(--md-sys-color-on-surface, #1d1b20);
+}
+
+/* A missing stylesheet leaves this notice readable with browser defaults. */
+[data-awc-appearance] {
+  margin-block: .375rem;
+  font-size: .875em;
+}
+
+[data-awc-appearance] > button {
+  margin-inline-start: .5rem;
+}
+
+/* Announce slow loads when an existing host already occupies the layout. */
+.awc-startup-slow-assistive {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* SSR and client share this out-of-flow status. Adding/removing it never changes
+   the Core control's geometry; Shell intentionally remains display: contents. */
+awc-shell > [data-awc-catalog-status],
+/* RadioGroup prerenders each member inside its retained native group. */
+[data-awc-radio-group-id] > [data-awc-catalog-status] {
+  position: absolute;
+  z-index: 1;
+  transform: translateY(-100%);
+  max-inline-size: min(28rem, 90vw);
+  padding: .125rem .375rem;
+  border-radius: .25rem;
+  background: var(--md-sys-color-surface-container, #f3edf7);
+  color: var(--md-sys-color-on-surface, #1d1b20);
+  font: 400 .75rem/1.3 system-ui, sans-serif;
+  pointer-events: none;
+}

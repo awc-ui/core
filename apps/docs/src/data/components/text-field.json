@@ -445,6 +445,10 @@
   ],
   "slots": [
     {
+      "name": "awc-browser-placeholder",
+      "description": ""
+    },
+    {
       "name": "leading-icon",
       "description": "Custom leading icon (overrides nothing — pure decoration)"
     },

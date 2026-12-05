@@ -73,6 +73,7 @@ export function mirrorScene(scene: RenderScene): RenderScene {
   return {
     ...scene,
     plot: { ...scene.plot, x: mx(scene.plot.x + scene.plot.width) },
+    ...(scene.radialBounds ? { radialBounds: { ...scene.radialBounds, x: mx(scene.radialBounds.x + scene.radialBounds.width) } } : {}),
     bands: scene.bands?.map((b) => ({ ...b, x: mx(b.x + b.w) })),
     gridlines: scene.gridlines.map(mSeg),
     axisLines: scene.axisLines.map(mSeg),
@@ -140,12 +141,16 @@ export function mirrorScene(scene: RenderScene): RenderScene {
  * on the chart itself — the same test md-slider, md-tabs and md-tooltip use.
  */
 export function isRtl(el: Element | null | undefined): boolean {
-  if (!el || typeof getComputedStyle !== 'function') return false;
+  if (!el) return false;
   try {
-    return getComputedStyle(el).direction === 'rtl';
-  } catch {
-    return false; // no layout engine (mock-doc / SSR)
+    const direction = getComputedStyle(el).direction;
+    if (direction === 'ltr' || direction === 'rtl') return direction === 'rtl';
+  } catch { /* SSR has no computed style; authored direction still applies. */ }
+  for (let node: Element | null = el; node; node = node.parentElement ?? (node.getRootNode() as ShadowRoot).host ?? null) {
+    const direction = node.getAttribute('dir');
+    if (direction === 'ltr' || direction === 'rtl') return direction === 'rtl';
   }
+  return false;
 }
 
 export interface DirectionWatcher {

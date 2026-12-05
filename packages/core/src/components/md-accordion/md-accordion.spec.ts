@@ -10,6 +10,41 @@ describe('md-accordion', () => {
     });
   }
 
+  it('applies keyed values silently and emits one final toggle in exclusive mode', async () => {
+    const page = await create(`<md-accordion exclusive>
+      <md-accordion-item value="first" headline="First"></md-accordion-item>
+      <md-accordion-item value="second" headline="Second"></md-accordion-item>
+    </md-accordion>`);
+    const host = page.root as HTMLElement & { value: string[] };
+    const [first, second] = Array.from(host.children) as HTMLMdAccordionItemElement[];
+    const changed = jest.fn();
+    host.addEventListener('mdToggle', changed);
+
+    host.value = ['first'];
+    await page.waitForChanges();
+    expect(first.expanded).toBe(true);
+    expect(changed).not.toHaveBeenCalled();
+
+    second.expanded = true;
+    await page.waitForChanges();
+    expect(first.expanded).toBe(false);
+    expect(host.value).toEqual(['second']);
+    expect(changed).toHaveBeenCalledTimes(1);
+    expect(changed.mock.calls[0][0].detail.expandedIndices).toEqual([1]);
+
+    host.value = ['first', 'second'];
+    await page.waitForChanges();
+    expect(first.expanded).toBe(true);
+    expect(second.expanded).toBe(false);
+    expect(changed).toHaveBeenCalledTimes(1);
+
+    first.expanded = false;
+    await page.waitForChanges();
+    expect(host.value).toEqual([]);
+    expect(second.expanded).toBe(false);
+    expect(changed).toHaveBeenCalledTimes(2);
+  });
+
   // ─── Rendering ──────────────────────────────────────────
 
   describe('rendering', () => {

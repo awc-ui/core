@@ -1,0 +1,52 @@
+@switch (Tag)
+{
+    case "md-dialog":
+        <section class="example-content">
+            <MdButton Text="Open preview" OnClick="() => _open = true" />
+            <MdDialog @bind-Open="_open" Headline="Project details" Text="This preview is controlled by C#."
+                BodyActionLabel="Confirm" OnBodyAction="Confirm" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @((_open ? "open" : "closed") + "; confirmed: " + _confirmed)</output>
+        </section>
+        break;
+    case "md-bottom-sheet":
+        <section class="example-content">
+            <MdButton Text="Open preview" OnClick="() => _open = true" />
+            <MdBottomSheet @bind-Open="_open" Headline="Project details" Text="This preview is controlled by C#."
+                BodyActionLabel="Confirm" OnBodyAction="Confirm" Closeable="true" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @((_open ? "open" : "closed") + "; confirmed: " + _confirmed)</output>
+        </section>
+        break;
+    case "md-side-sheet":
+        <section class="example-content">
+            <MdButton Text="Open preview" OnClick="() => _open = true" />
+            <MdSideSheet @bind-Open="_open" Headline="Project details" Text="This preview is controlled by C#."
+                BodyActionLabel="Confirm" OnBodyAction="Confirm" Variant="MdSideSheetVariant.Modal" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @((_open ? "open" : "closed") + "; confirmed: " + _confirmed)</output>
+        </section>
+        break;
+    case "md-snackbar":
+        <section class="example-content">
+            <MdButton Text="Show notification" OnClick="ShowNotice" />
+            <MdSnackbar @ref="_notice" Message="Project saved" Action="Undo" AutoHide="false" OnMdAction="Undo" />
+            <output data-testid="managed-value" aria-live="polite">C# model: @(_actions)</output>
+        </section>
+        break;
+    case "md-tooltip":
+        <section class="example-content">
+            <MdButton id="preview-tooltip-anchor" Text="Hover or focus me" />
+            <MdTooltip AnchorId="preview-tooltip-anchor" Text="Save this project" />
+        </section>
+        break;
+}
+
+@code {
+    [Parameter, EditorRequired] public string Tag { get; set; } = "";
+    private bool _open;
+    private int _confirmed;
+    private void Confirm() { _confirmed++; _open = false; }
+    private int _actions;
+    private void Record() => _actions++;
+    private MdSnackbar? _notice;
+    private Task ShowNotice() => _notice!.ShowAsync();
+    private async Task Undo() { Record(); await _notice!.HideAsync(MdSnackbarCloseReason.Action); }
+}

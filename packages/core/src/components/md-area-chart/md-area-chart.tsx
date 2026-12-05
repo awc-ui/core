@@ -1,3 +1,5 @@
+import { getChartPrerenderSize } from '../../utils/charts/engine/prerender';
+import { ChartConnection, sameChartInput } from '../../utils/charts/connection';
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
 import {
   Component,
@@ -13,6 +15,7 @@ import {
 } from '@stencil/core';
 import { observeChartSeries } from '../../utils/charts/series-elements';
 import {
+  axisSeriesValues,
   buildChartSummary,
   buildDataTableHtml,
   defaultValueFormatter,
@@ -22,6 +25,7 @@ import {
   resolveAxisBands,
   resolveSeriesColor,
   LineChartEngine,
+  type AxisSeriesValue,
   type EngineTheme,
   type LineChartSpec,
   type MdChartAnimation,
@@ -36,7 +40,6 @@ import {
   type MdChartTitleAlign,
   type MdChartTooltipRenderer,
   type MdChartTooltipTrigger,
-  watchMdChartTheme,
 } from '../../utils/charts';
 
 /**
@@ -237,8 +240,12 @@ export class MdAreaChart {
   private ro: ResizeObserver | null = null;
   private chartHost?: HTMLDivElement;
   private a11yTableHost?: HTMLDivElement;
-  /** Tears down the theme watch (media query + ancestor attribute observer). */
-  private disposeThemeWatch?: () => void;
+  private readonly chartConnection = new ChartConnection(
+    () => this.el,
+    restoring => this.initChart(restoring),
+    () => this.disposeChart(),
+    () => this.applyEngine(),
+  );
 
   /**
    * Legend toggles the USER made, kept across data updates.
@@ -279,12 +286,8 @@ export class MdAreaChart {
 
   componentDidLoad() {
     try {
-      this.initChart();
-      // Repaint whenever the resolved tokens change — an OS dark-mode flip, a
-      // data-theme toggle, or a seed/accent palette written as --md-sys-color-*
-      // overrides at runtime. A canvas is pixels: nothing retints it for us.
-      this.disposeThemeWatch = watchMdChartTheme(this.el, () => this.applyEngine());
-} finally {
+      this.chartConnection.loaded();
+    } finally {
       completeInitialInteractionMotion(this);
     }
   }
@@ -293,12 +296,14 @@ export class MdAreaChart {
     disconnectInteractionMotion(this);
     this.disposeSeriesWatch?.();
     this.disposeSeriesWatch = undefined;
+    this.chartConnection.disconnected();
+  }
+
+  private disposeChart() {
     this.ro?.disconnect();
     this.ro = null;
     this.engine?.dispose();
     this.engine = null;
-    this.disposeThemeWatch?.();
-    this.disposeThemeWatch = undefined;
   }
 
   @Watch('series') @Watch('xAxis') @Watch('yAxis')
@@ -309,6 +314,7 @@ export class MdAreaChart {
   onAnyPropChange() {
     this.applyEngine();
     this.rebuildA11yTable();
+    this.refreshKeyboardCursor();
   }
 
   /**
@@ -354,22 +360,24 @@ export class MdAreaChart {
     this.a11yTableHost = el;
   };
 
-  private initChart() {
-    this.makeEngine();
+  private initChart(restoring: boolean) {
+    this.makeEngine(restoring);
     this.applyEngine();
     this.rebuildA11yTable();
-    this.mounted = true;
-    this.mdReady.emit();
+    if (!this.mounted) {
+      this.mounted = true;
+      this.mdReady.emit();
+    }
   }
 
   /** (Re)create the engine on the selected backend + wire its ResizeObserver. */
-  private makeEngine() {
+  private makeEngine(restoring: boolean) {
     if (!this.chartHost) return;
     this.ro?.disconnect();
     this.ro = null;
     this.engine?.dispose();
     try {
-      this.engine = new LineChartEngine(this.chartHost);
+      this.engine = new LineChartEngine(this.chartHost, restoring, getChartPrerenderSize(this.el));
     } catch {
       this.engine = null;
     }
@@ -789,21 +797,7 @@ export class MdAreaChart {
         const d = this.clickDetail(si, di, e);
         if (d) this.mdAreaClick.emit(d);
       },
-      onAxisClick: (di, values, e) => {
-        const abs = di + (this.zoomWin ? this.win().start : 0);
-        this.mdAxisClick.emit({
-          dataIndex: abs,
-          axisValue: this.xAxis?.data?.[abs],
-          seriesValues: values.map((v) => ({
-            seriesIndex: v.seriesIndex,
-            seriesId: this.effectiveSeries[v.seriesIndex]?.id,
-            label: v.label,
-            dataIndex: v.value == null ? -1 : abs,
-            value: v.value,
-          })),
-          nativeEvent: e,
-        });
-      },
+      onAxisClick: (di, values, e) => this.emitAxisClick(di, values, e),
     });
     this.engine.setHoverEnabled(this.tooltip !== 'none');
     this.engine.setTooltip({
@@ -852,6 +846,22 @@ export class MdAreaChart {
   }
 
 
+  private emitAxisClick(di: number, values: AxisSeriesValue[], nativeEvent: PointerEvent | KeyboardEvent) {
+    const dataIndex = di + (this.zoomWin ? this.win().start : 0);
+    this.mdAxisClick.emit({
+      dataIndex,
+      axisValue: this.xAxis?.data?.[dataIndex],
+      seriesValues: values.map((value) => ({
+        seriesIndex: value.seriesIndex,
+        seriesId: this.effectiveSeries[value.seriesIndex]?.id,
+        label: value.label,
+        dataIndex: value.value == null ? -1 : dataIndex,
+        value: value.value,
+      })),
+      nativeEvent,
+    });
+  }
+
   /**
    * Walk the data with the keyboard. Without this the readings are reachable
    * only by hovering, which no keyboard or screen-reader user can do.
@@ -859,7 +869,7 @@ export class MdAreaChart {
    */
   private onPlotKeyDown = (e: KeyboardEvent) => {
     const scene = this.engine?.getScene();
-    const last = Math.max(0, (scene?.xPositions.length ?? 0) - 1);
+    const last = (scene?.xPositions.length ?? 0) - 1;
     if (!scene || last < 0) return;
     const rtl = typeof getComputedStyle === 'function' && getComputedStyle(this.el).direction === 'rtl';
     const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
@@ -882,12 +892,24 @@ export class MdAreaChart {
         if (this.kbIndex < 0) return;
         next = -1;
         break;
+      case 'Enter':
+      case ' ':
+        if (this.kbIndex < 0 || this.kbIndex > last) return;
+        e.preventDefault();
+        this.emitAxisClick(this.kbIndex, axisSeriesValues(scene, this.kbIndex), e);
+        return;
       default:
         return;
     }
     e.preventDefault();
     this.moveKeyboardCursor(next);
   };
+
+  private refreshKeyboardCursor() {
+    if (this.kbIndex < 0) return;
+    const count = this.engine?.getScene()?.xPositions.length ?? 0;
+    this.moveKeyboardCursor(this.kbIndex < count ? this.kbIndex : -1);
+  }
 
   private onPlotBlur = () => {
     if (this.kbIndex >= 0) this.moveKeyboardCursor(-1);
@@ -1018,11 +1040,19 @@ export class MdAreaChart {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    const engine = this.engine;
+    const children = this.childSeries;
     this.disposeSeriesWatch?.();
+    // Read children before restoring; defer their initial refeed until the engine is attached.
+    let connecting = true;
     this.disposeSeriesWatch = observeChartSeries(this.el, series => {
       this.childSeries = series as MdChartSeriesData[] | undefined;
-      this.onAnyPropChange();
+      if (!connecting) this.onAnyPropChange();
     });
+    connecting = false;
+    this.chartConnection.connected();
+    // A replacement engine already consumed these children during initialization.
+    if (this.engine && this.engine === engine && (!sameChartInput(children, this.childSeries))) this.onAnyPropChange();
   }
 
   componentShouldUpdate() {

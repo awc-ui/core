@@ -1,0 +1,61 @@
+@using Awc.Blazor.Components
+@implements IDisposable
+
+<h1>MdButton commands</h1>
+<section data-testid="button-command">
+    <MdButton Text="Save" Disabled="_disabled" Loading="_loading" CancelClick="_cancel"
+              OnClick="Click" OnMdClick="OnCommand" AdditionalAttributes="_nativeAttributes" />
+</section>
+<section data-testid="button-links">
+    <MdButton Text="Open details" Href="md-button/next" Target="_self" />
+    <MdButton Text="Open new tab" Href="md-button/next" Target="_blank" />
+    <MdButton Text="Open with native navigation" Href="md-button/next" DisableEnhancedNavigation />
+</section>
+
+<button type="button" @onclick="() => _disabled = !_disabled">Toggle disabled</button>
+<button type="button" @onclick="() => _loading = !_loading">Toggle loading</button>
+<button type="button" @onclick="ToggleCancellation">Toggle cancellation</button>
+<button type="button" @onclick="Release">Release commands</button>
+<output data-testid="runtime">@RendererInfo.Name</output>
+<output data-testid="commands">@_commands</output>
+<output data-testid="clicks">@_clicks</output>
+<output data-testid="native-clicks">@_native</output>
+
+@code {
+    private TaskCompletionSource? _hold = new(TaskCreationOptions.RunContinuationsAsynchronously);
+    private Dictionary<string, object> _nativeAttributes = default!;
+    private bool _disabled;
+    private bool _loading;
+    private bool _cancel;
+    private int _commands;
+    private int _clicks;
+    private int _native;
+
+    protected override void OnInitialized() =>
+        _nativeAttributes = new() { ["onclick"] = EventCallback.Factory.Create<MouseEventArgs>(this, () => _native++) };
+
+    private void ToggleCancellation()
+    {
+        _cancel = !_cancel;
+        _nativeAttributes["data-cancel"] = _cancel ? "true" : "false";
+    }
+
+    private void Click() => _clicks++;
+
+    private async Task OnCommand(MdButtonClickEventArgs _)
+    {
+        _commands++;
+        if (_hold is { } pending)
+        {
+            await pending.Task;
+        }
+    }
+
+    private void Release()
+    {
+        _hold?.TrySetResult();
+        _hold = null;
+    }
+
+    public void Dispose() => Release();
+}

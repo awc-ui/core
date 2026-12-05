@@ -459,6 +459,89 @@ describe('md-progress-indicator', () => {
 
   // ── complete prop guards ──────────────────────────────────
   describe('complete prop guards', () => {
+    it('completes a wavy linear indicator once with reduced motion', async () => {
+      const page = await create('<md-progress-indicator wave value="50"></md-progress-indicator>');
+      const instance = inst(page);
+      const host = page.root as HTMLElement & { complete: boolean };
+      const finished = jest.fn();
+      host.addEventListener('mdComplete', finished);
+      instance.reducedMotion = true;
+      host.complete = true;
+      await page.waitForChanges();
+      expect(host).toHaveClass('md-progress-indicator--complete');
+      expect(instance.wlcPhase).toBe(0);
+      host.complete = false;
+      host.complete = true;
+      await page.waitForChanges();
+      expect(finished).toHaveBeenCalledTimes(1);
+    });
+
+    it('settles an in-flight wave completion when reduced motion is enabled', async () => {
+      const page = await create('<md-progress-indicator wave value="50"></md-progress-indicator>');
+      const instance = page.rootInstance as unknown as {
+        wlcPhase: number;
+        onReducedMotionChange: (event: { matches: boolean }) => void;
+        shouldAnimate: () => boolean;
+      };
+      const host = page.root as HTMLElement;
+      const finished = jest.fn();
+      host.addEventListener('mdComplete', finished);
+      instance.wlcPhase = 1;
+      instance.onReducedMotionChange({ matches: true });
+      await page.waitForChanges();
+      expect(instance.wlcPhase).toBe(0);
+      expect(host).toHaveClass('md-progress-indicator--complete');
+      instance.onReducedMotionChange({ matches: false });
+      expect(instance.shouldAnimate()).toBe(false);
+      expect(finished).toHaveBeenCalledTimes(1);
+    });
+
+    it('retains the empty terminal track when display props change', async () => {
+      const page = await create('<md-progress-indicator variant="circular" value="100"></md-progress-indicator>');
+      const host = page.root as HTMLElement & { complete: boolean; wave: boolean; indeterminate: boolean; variant: string };
+      const finished = jest.fn();
+      host.addEventListener('mdComplete', finished);
+      inst(page).reducedMotion = true;
+      const previousTrack = shadow(page, '[part="track"]') as SVGElement;
+      previousTrack.style.opacity = '0';
+      previousTrack.setAttribute('stroke-dasharray', '0 1');
+      host.complete = true;
+      await page.waitForChanges();
+
+      const terminalTrack = shadow(page, '[part="track"]') as SVGElement;
+      expect(terminalTrack).not.toBe(previousTrack);
+      expect(terminalTrack.style.opacity).not.toBe('0');
+      expect(terminalTrack.getAttribute('stroke-dasharray')).toBeNull();
+
+      host.wave = true;
+      host.indeterminate = true;
+      host.variant = 'linear';
+      await page.waitForChanges();
+      expect(host).toHaveClass('md-progress-indicator--circular');
+      expect(host).not.toHaveClass('md-progress-indicator--wave');
+      expect(host).not.toHaveClass('md-progress-indicator--indeterminate');
+      expect(shadow(page, '[part="track"]')).toBe(terminalTrack);
+      expect(shadow(page, '[part="active-indicator"]')?.getAttribute('style')).toContain('opacity: 0');
+      expect(finished).toHaveBeenCalledTimes(1);
+    });
+
+    it('settles a circular completion once when its presentation changes', async () => {
+      const page = await create('<md-progress-indicator variant="circular" value="60"></md-progress-indicator>');
+      const host = page.root as HTMLElement & { complete: boolean; wave: boolean; variant: string };
+      const finished = jest.fn();
+      host.addEventListener('mdComplete', finished);
+      host.complete = true;
+      expect(inst(page).ccPhase).toBeGreaterThan(0);
+
+      host.variant = 'linear';
+      host.wave = true;
+      await page.waitForChanges();
+      expect(inst(page).ccPhase).toBe(0);
+      expect(host).toHaveClass('md-progress-indicator--circular');
+      expect(host).not.toHaveClass('md-progress-indicator--wave');
+      expect(finished).toHaveBeenCalledTimes(1);
+    });
+
     it('no-op when indeterminate', async () => {
       const page = await create(
         '<md-progress-indicator variant="circular" indeterminate></md-progress-indicator>',
@@ -1059,4 +1142,118 @@ it('updates the live linear wave duration when waveSpeed changes', async () => {
   root.waveSpeed = 80; await page.waitForChanges();
   expect(root.style.getPropertyValue('--_wave-duration')).toBe('500ms');
   page.rootInstance.disconnectedCallback();
+});
+
+
+it('keeps live density geometry consistent through local overrides and theme resets', async () => {
+  const page = await newSpecPage({ components: [MdProgressIndicator], html: '<md-progress-indicator variant="circular"></md-progress-indicator>' });
+  const root = page.root! as HTMLMdProgressIndicatorElement;
+  // Model the effective CSS signal, including reflection before the next render.
+  const style = jest.spyOn(globalThis, 'getComputedStyle').mockImplementation((element: Element) => ({
+    getPropertyValue: () => element === root && Number(root.getAttribute('density')) < 0 ? root.getAttribute('density')! : '-2',
+    direction: 'ltr',
+  }) as unknown as CSSStyleDeclaration);
+  try {
+    root.density = -4;
+    await page.waitForChanges();
+    expect(root.style.getPropertyValue('--_size')).toBe('28px');
+    expect(root.shadowRoot!.querySelector('svg')!.getAttribute('viewBox')).toBe('0 0 28 28');
+    expect(root.shadowRoot!.querySelector('[part="active-indicator"]')!.getAttribute('stroke-width')).toBe('2');
+    root.density = 0;
+    await page.waitForChanges();
+    expect(root.style.getPropertyValue('--_size')).toBe('34px');
+    expect(root.shadowRoot!.querySelector('svg')!.getAttribute('viewBox')).toBe('0 0 34 34');
+    expect(root.shadowRoot!.querySelector('[part="active-indicator"]')!.getAttribute('stroke-width')).toBe('3');
+  } finally {
+    root.remove();
+    style.mockRestore();
+  }
+});
+
+describe('md-progress-indicator completion across reconnect', () => {
+  afterEach(() => { jest.restoreAllMocks(); });
+  it.each([
+    ['linear', false, 'flcPhase'],
+    ['linear', true, 'wlcPhase'],
+    ['circular', false, 'ccPhase'],
+    ['circular', true, 'ccPhase'],
+  ] as const)('settles %s wave=%s when reduced motion changes while detached', async (variant, wave, phase) => {
+    const page = await newSpecPage({ components: [MdProgressIndicator], html: '' });
+    const media = { matches: false, addEventListener: jest.fn(), removeEventListener: jest.fn() };
+    page.win.matchMedia = jest.fn(() => media as unknown as MediaQueryList);
+    await page.setContent(`<md-progress-indicator variant="${variant}" wave="${wave}" value="40" max="100"></md-progress-indicator>`);
+    const root = page.root! as HTMLMdProgressIndicatorElement;
+    const instance = page.rootInstance;
+    const finished = jest.fn();
+    root.addEventListener('mdComplete', finished);
+    root.complete = true;
+    await page.waitForChanges();
+    expect(instance[phase]).toBeGreaterThan(0);
+    expect(finished).not.toHaveBeenCalled();
+
+    root.remove();
+    expect(instance.raf).toBe(0);
+    expect(media.removeEventListener).toHaveBeenCalledWith('change', expect.any(Function));
+    media.matches = true; // No listener can deliver the preference while detached.
+    page.doc.body.appendChild(root);
+    await page.waitForChanges();
+
+    const keepsTrack = variant === 'circular' && !wave;
+    expect(finished).toHaveBeenCalledTimes(1);
+    expect(instance._completedTrack).toBe(keepsTrack);
+    expect(root.classList.contains('md-progress-indicator--complete')).toBe(!keepsTrack);
+    expect(root).not.toHaveClass('md-progress-indicator--completing');
+    expect([instance.ccPhase, instance.flcPhase, instance.wlcPhase, instance.raf]).toEqual([0, 0, 0, 0]);
+    if (keepsTrack) {
+      const track = root.shadowRoot!.querySelector('[part="track"]') as SVGElement;
+      expect(track.style.opacity).not.toBe('0');
+      expect(track.getAttribute('stroke-dasharray')).toBeNull();
+      expect(root.shadowRoot!.querySelector('[part="active-indicator"]')!.getAttribute('style')).toContain('opacity: 0');
+    }
+
+    root.remove();
+    media.matches = false;
+    page.doc.body.appendChild(root);
+    root.complete = false;
+    root.complete = true;
+    await page.waitForChanges();
+    expect(finished).toHaveBeenCalledTimes(1);
+    expect([instance.ccPhase, instance.flcPhase, instance.wlcPhase, instance.raf]).toEqual([0, 0, 0, 0]);
+    root.remove();
+  });
+
+  it('resumes and completes once when the motion preference is unchanged', async () => {
+    const page = await newSpecPage({ components: [MdProgressIndicator], html: '' });
+    page.win.matchMedia = jest.fn(() => ({ matches: false, addEventListener() {}, removeEventListener() {} } as unknown as MediaQueryList));
+    await page.setContent('<md-progress-indicator variant="circular" value="40" max="100"></md-progress-indicator>');
+    // mock-doc delivers rAF without elapsed time; advance native callback timestamps.
+    const frames = new Map<number, FrameRequestCallback>();
+    let nextFrame = 0;
+    jest.spyOn(globalThis, 'requestAnimationFrame').mockImplementation(callback => {
+      frames.set(++nextFrame, callback);
+      return nextFrame;
+    });
+    jest.spyOn(globalThis, 'cancelAnimationFrame').mockImplementation(id => { frames.delete(id); });
+    const root = page.root! as HTMLMdProgressIndicatorElement;
+    const finished = jest.fn();
+    root.addEventListener('mdComplete', finished);
+    root.complete = true;
+    await page.waitForChanges();
+    root.remove();
+    page.doc.body.appendChild(root);
+    await page.waitForChanges();
+    expect(finished).not.toHaveBeenCalled();
+    expect(page.rootInstance.raf).not.toBe(0);
+    for (let timestamp = 0; timestamp <= 4000 && finished.mock.calls.length === 0; timestamp += 16) {
+      const callbacks = [...frames.values()];
+      frames.clear();
+      callbacks.forEach(callback => callback(timestamp));
+      await page.waitForChanges();
+    }
+    await page.waitForChanges();
+    expect(finished).toHaveBeenCalledTimes(1);
+    expect(page.rootInstance._completedTrack).toBe(true);
+    expect(page.rootInstance.raf).toBe(0);
+    root.remove();
+  });
 });

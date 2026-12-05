@@ -1,0 +1,50 @@
+@using Microsoft.AspNetCore.Components.Forms
+
+<PageTitle>Experimental date picker</PageTitle>
+
+<main class="lab autocomplete-lab">
+    <h1>Experimental date picker</h1>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+    <EditForm Model="_appointment" OnValidSubmit="Save">
+        <div class="autocomplete-preview">
+            @{
+#pragma warning disable AWC1135
+            }
+            <MdDatePicker @ref="_picker" @bind-Value="_appointment.Date"
+                          name="appointment" Label="Appointment date" Locale="de-DE" Clearable Required
+                          Min="2024-01-01" Max="2025-12-31" />
+            @{
+#pragma warning restore AWC1135
+            }
+        </div>
+        <div class="toolbar">
+            <button type="submit">Save date</button>
+            <button type="button" @onclick="FocusAsync">Focus date</button>
+            <button type="button" @onclick="ResetAsync">Reset date</button>
+        </div>
+    </EditForm>
+    <dl class="autocomplete-readouts">
+        <dt>Model date</dt>
+        <dd><output data-testid="date-model">@_appointment.Date</output></dd>
+        <dt>Saved date</dt>
+        <dd><output data-testid="date-saved">@_saved</output></dd>
+    </dl>
+</main>
+
+@code {
+    private const string InitialDate = "2024-02-28";
+    private readonly Appointment _appointment = new();
+    private string? _saved;
+    #pragma warning disable AWC1135
+    private MdDatePicker? _picker;
+
+    private Task FocusAsync() => _picker!.FocusAsync();
+    private Task ResetAsync() => _picker!.ResetAsync(InitialDate);
+    #pragma warning restore AWC1135
+    private void Save() => _saved = _appointment.Date;
+
+    private sealed class Appointment
+    {
+        public string Date { get; set; } = InitialDate;
+    }
+}

@@ -150,6 +150,8 @@ export class MdList {
   @Event() mdReorder: EventEmitter<{ from: number; to: number; order: number[] }>;
 
   @State() private activeIndex = 0;
+  private activeItem?: HTMLMdListItemElement;
+  private listLoaded = false;
 
   /**
    * Geometry of the drop-target placeholder shown in the dragged row's
@@ -271,29 +273,43 @@ export class MdList {
       this.syncDividers();
       this.originalOrder = [...this.items];
       this.refreshRovingTabindex(this.findInitialActiveIndex(), false);
-      this.el.addEventListener('mdItemSelect', this.handleMdItemSelect);
-
-      if (typeof MutationObserver !== 'undefined') {
-        this.childObserver = new MutationObserver(records => {
-          const childListChanged = records.some(r => r.type === 'childList');
-          if (childListChanged) {
-            this.syncSelectionMode();
-            this.syncInteractionMode();
-            this.syncReorderable();
-            this.syncContainerRole();
-            this.syncDividers();
-            /* Adopt any newly-added rows into the as-authored baseline so their
-               `mdReorder.order` index isn't -1. Existing rows keep their slot. */
-            this.items.forEach(item => {
-              if (!this.originalOrder.includes(item)) this.originalOrder.push(item);
-            });
-            this.refreshRovingTabindex(this.activeIndex, false);
-          }
-        });
-        this.childObserver.observe(this.el, { childList: true });
-      }
-} finally {
+      this.listLoaded = true;
+      this.observeChildren();
+    } finally {
       completeInitialInteractionMotion(this);
+    }
+  }
+
+  private observeChildren() {
+    this.el.addEventListener('mdItemSelect', this.handleMdItemSelect);
+    if (typeof MutationObserver === 'undefined' || this.childObserver) return;
+
+    this.childObserver = new MutationObserver(records => {
+      const structureChanged = records.some(record => record.type === 'childList' && record.target === this.el);
+      const eligibilityChanged = records.some(record => record.type === 'attributes' &&
+        (record.target as HTMLElement).parentElement === this.el &&
+        (record.target as HTMLElement).tagName === 'MD-LIST-ITEM');
+      if (structureChanged || eligibilityChanged) this.syncChildChanges();
+    });
+    this.childObserver.observe(this.el, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['disabled', 'type'],
+    });
+  }
+
+  private syncChildChanges() {
+    this.syncSelectionMode();
+    this.syncInteractionMode();
+    this.syncReorderable();
+    this.syncContainerRole();
+    this.syncDividers();
+    const items = this.items;
+    // Keep an active keyed row through moves. For removal, prefer the row now
+    // occupying its old position, bounded by the new end of the list.
+    const active = this.activeItem ? items.indexOf(this.activeItem) : -1;
+    this.refreshRovingTabindex(active >= 0 ? active : Math.min(this.activeIndex, items.length - 1), false,
+      active >= 0 && this.activeItem?.rovingFocusVisible === true);
+    for (const item of items) {
+      if (!this.originalOrder.includes(item)) this.originalOrder.push(item);
     }
   }
 
@@ -400,7 +416,16 @@ export class MdList {
         });
       }
     };
-    this.items.forEach(applyMode);
+    const items = this.items;
+    items.forEach(applyMode);
+    if (mode === 'single-select') {
+      let hasSelection = false;
+      for (const item of items) {
+        if (!item.selected) continue;
+        if (hasSelection) item.selected = false;
+        hasSelection = true;
+      }
+    }
   }
 
   private findInitialActiveIndex(): number {
@@ -417,9 +442,8 @@ export class MdList {
   private refreshRovingTabindex(targetIndex: number, emit: boolean, showRovingFocus = false) {
     const items = this.items;
     const focusable = this.focusableItems;
-    if (items.length === 0) return;
-
     if (focusable.length === 0) {
+      this.activeItem = undefined;
       items.forEach(i => {
         i.tabbable = false;
         i.rovingFocusVisible = false;
@@ -432,6 +456,7 @@ export class MdList {
       actual = items.indexOf(focusable[0]);
     }
     this.activeIndex = actual;
+    this.activeItem = items[actual];
 
     items.forEach((item, i) => {
       item.tabbable = i === actual;
@@ -972,6 +997,10 @@ export class MdList {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    if (this.listLoaded) {
+      this.syncChildChanges();
+      this.observeChildren();
+    }
   }
 
   componentShouldUpdate() {

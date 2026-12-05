@@ -75,7 +75,7 @@
       "attribute": "segment-index",
       "type": "number",
       "default": "0",
-      "reflect": false,
+      "reflect": true,
       "mutable": false
     },
     {
@@ -83,7 +83,7 @@
       "attribute": "segment-total",
       "type": "number",
       "default": "1",
-      "reflect": false,
+      "reflect": true,
       "mutable": false
     },
     {
@@ -91,7 +91,7 @@
       "attribute": "segment-density",
       "type": "number",
       "default": "0",
-      "reflect": false,
+      "reflect": true,
       "mutable": false
     },
     {
@@ -99,8 +99,16 @@
       "attribute": "segment-multiselect",
       "type": "boolean",
       "default": "false",
-      "reflect": false,
+      "reflect": true,
       "mutable": false
+    },
+    {
+      "name": "groupTabindex",
+      "attribute": "group-tabindex",
+      "type": "number | null",
+      "default": "null",
+      "reflect": true,
+      "mutable": true
     },
     {
       "name": "density",

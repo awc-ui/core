@@ -419,3 +419,8 @@
 :host([hidden]) {
   display: none !important;
 }
+
+:host([data-awc-overlay-covered]) :is(.md-dialog__scrim, .md-dialog__container) {
+  visibility: hidden;
+  pointer-events: none;
+}

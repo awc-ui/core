@@ -1,0 +1,55 @@
+{
+  "mode": "registration-only",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "parent": "md-table",
+  "discovery": "direct",
+  "properties": {
+    "autoBind": {
+      "deferred": "The typed table control contract supplies this state through its owning table snapshot."
+    },
+    "compact": {
+      "class": "consumer"
+    },
+    "density": {
+      "class": "consumer",
+      "type": "int",
+      "reason": "Core accepts the integer density rungs -4 through 0."
+    },
+    "headline": {
+      "class": "consumer"
+    },
+    "labelSelected": {
+      "class": "consumer"
+    },
+    "numSelected": {
+      "deferred": "The typed table control contract supplies this state through its owning table snapshot."
+    },
+    "supportingText": {
+      "class": "consumer"
+    }
+  },
+  "events": {},
+  "slots": {
+    "actions": {
+      "deferred": "Use typed text or the owning table control registration."
+    },
+    "headline": {
+      "deferred": "Use typed text or the owning table control registration."
+    },
+    "leading": {
+      "deferred": "Use typed text or the owning table control registration."
+    },
+    "selection-actions": {
+      "deferred": "Use typed text or the owning table control registration."
+    },
+    "supporting-text": {
+      "deferred": "Use typed text or the owning table control registration."
+    },
+    "title-area": {
+      "deferred": "Use typed text or the owning table control registration."
+    }
+  },
+  "methods": {}
+}

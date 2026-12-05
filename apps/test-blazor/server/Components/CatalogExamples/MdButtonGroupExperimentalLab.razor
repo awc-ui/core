@@ -1,0 +1,106 @@
+@using System.Text.Json
+
+<PageTitle>Experimental MdButtonGroup lab</PageTitle>
+
+<main>
+    <h1>Experimental MdButtonGroup lab</h1>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+
+    <section data-testid="button-group-control" style="width: 36rem; max-width: 100%;">
+        @{
+#pragma warning disable AWC1113
+        }
+        <MdButtonGroup @key="_groupVersion" Items="@_items"
+                       Variant="MdButtonGroupVariant.Connected"
+                       Size="MdButtonGroupSize.Md"
+                       Shape="MdButtonGroupShape.Square"
+                       SelectionMode="@_selectionMode"
+                       Required="true"
+                       FullWidth="true"
+                       Density="-1"
+                       AdditionalAttributes="@GroupAttributes"
+                       OnMdSelectionChange="HandleSelectionChange" />
+        @{
+#pragma warning restore AWC1113
+        }
+    </section>
+
+    <button type="button" @onclick="Rerender">Rerender group parent</button>
+    <button type="button" @onclick="AddMap">Add map</button>
+    <button type="button" @onclick="ReverseItems">Reverse members</button>
+    <button type="button" @onclick="RemoveMap">Remove map</button>
+
+    <button type="button" @onclick="SeedBatch">Seed two selections</button>
+    <button type="button" @onclick="UseSingleSelection">Keep one selection</button>
+    <button type="button" @onclick='() => RemoveItem("focus")'>Remove focused item</button>
+    <button type="button" @onclick="DisableFirst">Disable first item</button>
+    <button type="button" @onclick='() => RemoveItem("kept")'>Remove selected item</button>
+
+    <p>Selection commands <output data-testid="selection-commands">@_changes.Count</output></p>
+    <p>Selection changes <output data-testid="selection-changes">@JsonSerializer.Serialize(_changes, JsonSerializerOptions.Web)</output></p>
+</main>
+
+@code {
+    private MdButtonGroupItem[] _items =
+    [
+        new("list", "List") { InitiallySelected = true },
+        new("blocked", "Unavailable") { Disabled = true },
+        new("grid", "Grid") { Icon = "grid_view", IconOnly = true },
+    ];
+
+    private MdButtonGroupSelectionMode _selectionMode = MdButtonGroupSelectionMode.MultiSelect;
+    private int _groupVersion;
+    private int _parentRenders;
+    private readonly List<MdButtonGroupSelectionChangeEventArgs> _changes = [];
+
+    private IReadOnlyDictionary<string, object> GroupAttributes => new Dictionary<string, object>
+    {
+        ["aria-label"] = "View options",
+        ["data-lab-render"] = _parentRenders.ToString(System.Globalization.CultureInfo.InvariantCulture),
+    };
+
+    private void Rerender()
+    {
+        _items = [.. _items];
+        _parentRenders++;
+    }
+
+    private void AddMap()
+    {
+        if (_items.All(item => item.Value != "map"))
+        {
+            _items = [.. _items, new("map", "Map") { Icon = "map", InitiallySelected = true }];
+        }
+    }
+
+    private void ReverseItems() => _items = [.. _items.Reverse()];
+
+    private void RemoveMap() => RemoveItem("map");
+
+    private void SeedBatch()
+    {
+        _groupVersion++;
+        _selectionMode = MdButtonGroupSelectionMode.MultiSelect;
+        _items =
+        [
+            new("first", "First"),
+            new("discard", "Discard") { InitiallySelected = true },
+            new("kept", "Kept") { InitiallySelected = true },
+            new("focus", "Focus"),
+            new("fallback", "Fallback"),
+        ];
+    }
+
+    private void UseSingleSelection()
+    {
+        _selectionMode = MdButtonGroupSelectionMode.SingleSelect;
+        RemoveItem("discard");
+    }
+
+    private void DisableFirst() =>
+        _items = [.. _items.Select(item => item.Value == "first" ? item with { Disabled = true } : item)];
+
+    private void RemoveItem(string key) => _items = [.. _items.Where(item => item.Value != key)];
+
+    private void HandleSelectionChange(MdButtonGroupSelectionChangeEventArgs args) => _changes.Add(args);
+}

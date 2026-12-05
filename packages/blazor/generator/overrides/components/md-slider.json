@@ -1,0 +1,68 @@
+{
+  "$comment": "BMAD 8.2c. Single-thumb Interactive Server preview. mdInput is draft progress and mdChange commits. Dual-thumb binding is deferred.",
+  "mode": "shell",
+  "base": "MdInputBase",
+  "typeParameter": "TValue",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "ariaLabelEnd": { "deferred": "Requires multi-thumb binding." },
+    "ariaLabelStart": { "deferred": "Requires multi-thumb binding." },
+    "awcManagedValue": { "deferred": "Property-only Core handoff owned by the slider adapter." },
+    "controlled": { "deferred": "Core maintains the local pose while the managed commit is pending." },
+    "density": { "class": "consumer" },
+    "disabled": { "class": "consumer" },
+    "fullHeight": { "class": "consumer" },
+    "icon": { "class": "consumer" },
+    "insetIcon": { "class": "consumer" },
+    "labeled": { "deferred": "Use ValueIndicator." },
+    "max": { "class": "consumer" },
+    "min": { "class": "consumer" },
+    "name": { "class": "semantic", "owner": "forms", "parameter": false },
+    "nameEnd": { "deferred": "Requires multi-thumb binding." },
+    "nameStart": { "deferred": "Requires multi-thumb binding." },
+    "orientation": { "class": "consumer" },
+    "range": { "deferred": "Two values and submit names require a separate binding contract." },
+    "size": { "class": "consumer" },
+    "sliderAriaLabel": { "class": "consumer", "name": "AriaLabel" },
+    "step": { "class": "consumer" },
+    "stops": { "class": "consumer" },
+    "value": { "class": "bound" },
+    "valueEnd": { "deferred": "Requires multi-thumb binding." },
+    "valueEndText": { "deferred": "Requires multi-thumb binding." },
+    "valueIndicator": { "class": "consumer" },
+    "valueStart": { "deferred": "Requires multi-thumb binding." },
+    "valueStartText": { "deferred": "Requires multi-thumb binding." },
+    "valueText": { "class": "consumer" },
+    "variant": { "class": "consumer" }
+  },
+  "hostDeclarations": [
+    "--_value-pct",
+    "--_center-pct",
+    "--_active-start-pct",
+    "--_active-width-pct",
+    "--_centered-start-gap",
+    "--_centered-end-gap",
+    "--_start-pct",
+    "--_end-pct"
+  ],
+  "hostAttributes": ["aria-orientation"],
+  "events": {
+    "mdBlur": { "deferred": "Outside the single-thumb value and draft contract." },
+    "mdChange": { "class": "value", "cancel": "none", "parameter": false },
+    "mdDragEnd": { "deferred": "Commit is driven by mdChange." },
+    "mdDragStart": { "deferred": "Outside the single-thumb value and draft contract." },
+    "mdFocus": { "deferred": "Outside the single-thumb value and draft contract." },
+    "mdInput": {
+      "class": "notification",
+      "frequency": "latest",
+      "cancel": "none",
+      "detail": "{ value: number }",
+      "reason": "The single-thumb draft always has a numeric value."
+    }
+  },
+  "slots": {
+    "inset-icon": { "deferred": "Use InsetIcon with Icon for the single-thumb preview." }
+  },
+  "methods": {}
+}

@@ -1,0 +1,81 @@
+<PageTitle>Status dot lab</PageTitle>
+
+<main class="lab status-dot-lab">
+    <header class="lab-header">
+        <h1>Status dot</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="presence-example">
+        <h2 class="card-heading" id="presence-example">Presence</h2>
+        <div class="status-dot-examples">
+            @{
+#pragma warning disable AWC1118, AWC1124
+            }
+            <div class="status-dot-profile">
+                <span class="status-dot-anchor" data-testid="status-anchor" dir="@Direction" style="@($"--status-anchor-size: {AvatarSize}")">
+                    <MdAvatar Name="Ada Lovelace" Size="@AvatarSize" Label="@($"Ada Lovelace, {_state}")"
+                              Shape="@(_rect ? MdAvatarShape.Square : MdAvatarShape.Circle)" />
+                    <MdStatusDot State="@_state" Size="@_size" Density="@Density" Live="@_live"
+                                 Shape="@(_rect ? MdStatusDotShape.Rect : MdStatusDotShape.Circle)"
+                                 style="@DotStyle" />
+                </span>
+                <span>Ada Lovelace</span>
+            </div>
+            <div class="status-dot-inline" data-testid="inline-status" dir="@Direction">
+                <MdStatusDot Inline="true" State="@_state" Size="@_size" Density="@Density" Live="@_live"
+                             Label="@(_labelled ? $"Presence: {_state}" : "")" style="@DotStyle" />
+                <span data-testid="current-status">@_state</span>
+            </div>
+            @{
+#pragma warning restore AWC1118, AWC1124
+            }
+        </div>
+
+        <div class="toolbar">
+            @foreach (var state in Enum.GetValues<MdStatusDotState>())
+            {
+                <button type="button" aria-pressed="@Flag(_state == state)" @onclick="() => _state = state">@state</button>
+            }
+            <button type="button" aria-pressed="@Flag(_live)" @onclick="() => _live = !_live">Live</button>
+            <button type="button" aria-pressed="@Flag(_labelled)" @onclick="() => _labelled = !_labelled">Name dot</button>
+            <button type="button" aria-pressed="@Flag(_size == MdStatusDotSize.Large)" @onclick="ToggleSize">Large</button>
+            <button type="button" aria-pressed="@Flag(_compact)" @onclick="() => _compact = !_compact">Compact</button>
+            <button type="button" aria-pressed="@Flag(_customSize)" @onclick="() => _customSize = !_customSize">Custom diameter</button>
+            <button type="button" aria-pressed="@Flag(_rect)" @onclick="() => _rect = !_rect">Square anchor</button>
+            <button type="button" aria-pressed="@Flag(_rtl)" @onclick="() => _rtl = !_rtl">RTL</button>
+            <button type="button" aria-pressed="@Flag(_largeAvatar)" @onclick="() => _largeAvatar = !_largeAvatar">Larger avatar</button>
+        </div>
+    </section>
+</main>
+
+@code {
+    [SupplyParameterFromQuery(Name = "recoverBusy")] private bool? RecoverBusy { get; set; }
+
+    private MdStatusDotState _state = MdStatusDotState.Online;
+    private MdStatusDotSize _size = MdStatusDotSize.Medium;
+    private bool _live;
+    private bool _labelled = true;
+    private bool _compact;
+    private bool _customSize;
+    private bool _rect;
+    private bool _rtl;
+    private bool _largeAvatar;
+
+    private string Direction => _rtl ? "rtl" : "ltr";
+    private string AvatarSize => _largeAvatar ? "72px" : "48px";
+    private int Density => _compact ? -4 : 0;
+    private string? DotStyle => _customSize ? "--md-status-dot-size: 20px" : null;
+
+    protected override void OnInitialized()
+    {
+        if (RecoverBusy is true)
+        {
+            _state = MdStatusDotState.Busy;
+            _live = true;
+        }
+    }
+
+    private void ToggleSize() => _size = _size == MdStatusDotSize.Medium ? MdStatusDotSize.Large : MdStatusDotSize.Medium;
+    private static string Flag(bool value) => value ? "true" : "false";
+}

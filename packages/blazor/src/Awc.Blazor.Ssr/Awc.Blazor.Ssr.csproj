@@ -1,0 +1,76 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsPackable>true</IsPackable>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <ApiCompatEnableRuleCannotChangeParameterName>true</ApiCompatEnableRuleCannotChangeParameterName>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Description>Optional server-only Node prerendering for Awc.Blazor.</Description>
+    <Authors>AWC UI</Authors>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://awc-ui.dev</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/awc-ui/core</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true'">true</ContinuousIntegrationBuild>
+    <PackageTags>blazor;razor;ssr;web-components</PackageTags>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <AwcCorePackageDir Condition="'$(AwcCorePackageDir)' == ''">$(MSBuildThisFileDirectory)../../node_modules/@awc-ui/core/</AwcCorePackageDir>
+    <_SsrCoreDir>$([MSBuild]::NormalizeDirectory($(MSBuildProjectDirectory), $(AwcCorePackageDir)))</_SsrCoreDir>
+    <_SsrHydrate>$(_SsrCoreDir)hydrate/index.mjs</_SsrHydrate>
+    <_SsrHashFile>$(BaseIntermediateOutputPath)awc-ssr/hydrate.sha256</_SsrHashFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../Awc.Blazor/Awc.Blazor.csproj" />
+
+    <!-- These files are private process assets, outside wwwroot. -->
+    <None Update="node/worker.mjs;node/framing.mjs;node/renderer-core.mjs;node/catalog-renderer.mjs;node/catalog-children.mjs;node/catalog-data.mjs;node/catalog-table.mjs;node/catalog-metadata.generated.json"
+          TargetPath="awc-ssr/%(Filename)%(Extension)" CopyToOutputDirectory="Always"
+          CopyToPublishDirectory="Always" Pack="true" PackagePath="awc-ssr/%(Filename)%(Extension)" />
+    <None Include="$(_SsrHydrate)" TargetPath="awc-ssr/hydrate/index.mjs"
+          CopyToOutputDirectory="Always" CopyToPublishDirectory="Always"
+          Pack="true" PackagePath="awc-ssr/hydrate/index.mjs" />
+    <None Include="$(_SsrCoreDir)ssr/attributes.mjs" TargetPath="awc-ssr/attributes.mjs"
+          CopyToOutputDirectory="Always" CopyToPublishDirectory="Always"
+          Pack="true" PackagePath="awc-ssr/attributes.mjs" />
+    <None Include="$(_SsrCoreDir)package.json" TargetPath="awc-ssr/core-package.json"
+          CopyToOutputDirectory="Always" CopyToPublishDirectory="Always"
+          Pack="true" PackagePath="awc-ssr/core-package.json" />
+    <None Include="$(_SsrHashFile)" TargetPath="awc-ssr/hydrate.sha256"
+          CopyToOutputDirectory="Always" CopyToPublishDirectory="Always"
+          Pack="true" PackagePath="awc-ssr/hydrate.sha256" />
+    <None Include="../../icon.png" Pack="true" PackagePath="/" />
+    <None Include="../../CHANGELOG.md" Pack="true" PackagePath="/" />
+    <None Update="README.md" Pack="true" PackagePath="/" />
+    <None Update="buildTransitive/Awc.Blazor.Ssr.targets" Pack="true" PackagePath="buildTransitive/Awc.Blazor.Ssr.targets" />
+  </ItemGroup>
+
+  <Target Name="AwcPinSsrLibraryDependency" BeforeTargets="GenerateNuspec"
+          DependsOnTargets="_GetProjectReferenceVersions">
+    <!-- NuGet normally emits a lower bound for a project reference. These packages
+         share one compatibility version and must be installed together. -->
+    <ItemGroup>
+      <_ProjectReferencesWithVersions Update="@(_ProjectReferencesWithVersions)"
+                                     Condition="'%(_ProjectReferencesWithVersions.Filename)' == 'Awc.Blazor'">
+        <ProjectVersion>[%(_ProjectReferencesWithVersions.ProjectVersion)]</ProjectVersion>
+      </_ProjectReferencesWithVersions>
+    </ItemGroup>
+  </Target>
+
+  <Target Name="AwcStampSsrHydrate" BeforeTargets="PrepareForBuild;_GetPackageFiles"
+          Condition="'$(DesignTimeBuild)' != 'true'">
+    <Error Condition="!Exists('$(_SsrHydrate)')"
+           Text="The Core hydrate bundle is missing. Run pnpm --filter @awc-ui/core build before building Awc.Blazor.Ssr." />
+    <GetFileHash Files="$(_SsrHydrate)" Algorithm="SHA256">
+      <Output TaskParameter="Hash" PropertyName="_SsrHydrateHash" />
+    </GetFileHash>
+    <MakeDir Directories="$(BaseIntermediateOutputPath)awc-ssr" />
+    <WriteLinesToFile File="$(_SsrHashFile)" Lines="$(_SsrHydrateHash)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+</Project>

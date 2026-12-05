@@ -1,0 +1,57 @@
+@using System.Globalization
+
+<PageTitle>Sparkline preview</PageTitle>
+<main>
+    <h1>Sparkline preview</h1>
+    <div style="width: 240px; margin-block: 4rem 1rem">
+        @{
+#pragma warning disable AWC1190
+        }
+        @if (_show)
+        {
+            <MdSparkline @ref="_chart" Data="_data" Variant="MdSparklineVariant.Bar" NoAnimation="true"
+                         OnMdSparkClick="Record" />
+        }
+        @{
+#pragma warning restore AWC1190
+        }
+    </div>
+    <button type="button" @onclick="Resize">Resize chart</button>
+    <button type="button" @onclick="RefreshTheme">Refresh chart theme</button>
+    <button type="button" @onclick="Update">Replace series</button>
+    <button type="button" @onclick="Toggle">Toggle chart</button>
+    <output data-testid="spark-events">@string.Join("|", _events)</output>
+    <output data-testid="spark-method">@_method</output>
+</main>
+
+@code {
+#pragma warning disable AWC1190
+    private MdSparkline? _chart;
+#pragma warning restore AWC1190
+    private double?[] _data = [3.25, null, 9.5];
+    private readonly List<string> _events = [];
+    private bool _show = true;
+    private string? _method;
+
+    private void Record(MdSparklineSparkClickEventArgs args) =>
+        _events.Add(args.DataIndex.ToString(CultureInfo.InvariantCulture) + ":" +
+            (args.Value?.ToString(CultureInfo.InvariantCulture) ?? "null"));
+
+    private void Update() => _data = [11.75, null, 19.125];
+    private void Toggle() => _show = !_show;
+    private Task Resize() => Invoke("resize", () => _chart!.ResizeAsync());
+    private Task RefreshTheme() => Invoke("theme", () => _chart!.RefreshThemeAsync());
+
+    private async Task Invoke(string name, Func<Task> command)
+    {
+        try
+        {
+            await command();
+            _method = name + ":ok";
+        }
+        catch (Exception exception)
+        {
+            _method = name + ":" + exception.GetType().Name;
+        }
+    }
+}

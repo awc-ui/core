@@ -358,11 +358,20 @@ describe('md-otp-field', () => {
       expect(cells(page)[0].value).toBe('');
     });
 
-    it('formStateRestoreCallback restores a sanitized value', async () => {
-      const page = await create('<md-otp-field></md-otp-field>');
+    it('does not restore a saved code from browser history', async () => {
+      const page = await create('<md-otp-field value="123456"></md-otp-field>');
+      const lifecycle = jest.fn();
+      page.root?.addEventListener('awc-form-lifecycle', lifecycle);
       (page.rootInstance as MdOtpField).formStateRestoreCallback('98 76a54');
       await page.waitForChanges();
-      expect((page.rootInstance as MdOtpField).value).toBe('987654');
+      expect((page.rootInstance as MdOtpField).value).toBe('123456');
+      expect(lifecycle.mock.calls[0][0].detail).toEqual({ source: 'stateRestore', value: '' });
+    });
+
+    it('keeps an astral character from becoming a lone surrogate at the length boundary', async () => {
+      const page = await create('<md-otp-field length="1" validation-type="none" value="😀X"></md-otp-field>');
+      expect((page.rootInstance as MdOtpField).value).toBe('X');
+      expect(cells(page)[0].value).toBe('X');
     });
 
     it('exposes the constraint-validation quintet (permissive under the spec mock)', async () => {

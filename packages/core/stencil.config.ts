@@ -4,12 +4,21 @@ import { reactOutputTarget } from '@stencil/react-output-target';
 import { vueOutputTarget } from '@stencil/vue-output-target';
 import { withVueRuntime } from '../vue/stencil-output-target';
 import { withAngularSsrAccessors } from '../angular/stencil-output-target';
+import { blazorMetadataOutputTarget } from '../blazor/stencil-output-target';
+
+import { join } from 'node:path';
+import { markCoreConstructors } from './definition-marker';
+import { shadowStyleOptimizer } from './shadow-style-optimizer';
 
 export const config: Config = {
   namespace: 'md3',
   sourceMap: true,
   minifyJs: true,
   minifyCss: true,
+  plugins: [shadowStyleOptimizer],
+  rollupPlugins: {
+    before: [markCoreConstructors({ manifestPath: join(__dirname, 'package.json') })],
+  },
   // NOTE: no `globalStyle`. With it set, Stencil embedded the full 14 kB token
   // stylesheet as a JS string inside the custom-elements runtime chunk — while
   // every consumer ALSO imports the same tokens as real CSS
@@ -163,6 +172,9 @@ export const config: Config = {
       // the dev server gets the token sheet via a plain copy instead.
       copy: [{ src: '../node_modules/@awc-ui/tokens/src/tokens.css', dest: 'build/md3.css' }],
     },
+    // Normalized, version-free component metadata for the Awc.Blazor generator.
+    // Production builds only (docs targets skip --dev and `stencil test`).
+    blazorMetadataOutputTarget(), // writes ../blazor/metadata/awc-components.json (AD-3)
   ],
   testing: {
     browserHeadless: 'new',

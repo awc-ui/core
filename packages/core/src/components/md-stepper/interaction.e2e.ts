@@ -31,6 +31,14 @@ describe('md-stepper interaction', () => {
     }, i);
   }
 
+  it('keeps an accessible list item when horizontal content promotes the header into the grid', async () => {
+    const page = await newE2EPage();
+    await page.setContent('<md-stepper><md-step label="Details">Panel text</md-step></md-stepper>');
+    const item = await page.find('md-step >>> .md-step__header');
+    expect(item.getAttribute('role')).toBe('listitem');
+    expect(await page.find('md-step >>> [role="button"]')).toBeTruthy();
+  });
+
   it('non-linear: clicking a step activates it + fires mdStepChange', async () => {
     const page = await newE2EPage();
     await page.setContent(H('mode="non-linear" active="0"'));

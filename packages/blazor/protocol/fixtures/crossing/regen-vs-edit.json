@@ -1,0 +1,19 @@
+{
+  "$comment": "A regeneration (snapshot sv3, generation 1) crosses an Edit of generation 0. The script applies both, and its next Edit carries generation 1 and keeps counting sequences. The outcome is recorded data; the binding core replays it from Story 1.15. Steps: `at` dotnet or script; `op` send, receive, dispose (dotnet), or disconnect (script); `via` connect, receive, or reply for a .NET send and a script receive (a reply step directly follows the .NET receive it answers); `connection` names the .NET connection, defaulting to `connectionId`; `expect` is applied or ignored. The C# replay sends each .NET message with stateVersion 0 and asserts the stamped JSON; the script replay resolves a reply at the script receive step for it.",
+  "name": "regen-vs-edit",
+  "controlId": "0123456789abcdef0123456789abcdef",
+  "connectionId": "11111111111111111111111111111111",
+  "steps": [
+    {"at":"dotnet","op":"send","via":"connect","message":{"type":"connected","stateVersion":1,"environment":"Development","verbosity":"warning"}},
+    {"at":"script","op":"receive","via":"connect","message":{"type":"connected","stateVersion":1,"environment":"Development","verbosity":"warning"},"expect":"applied"},
+    {"at":"dotnet","op":"send","via":"receive","message":{"type":"snapshot","stateVersion":2,"generation":0,"revision":0,"presentation":{"label":"Name"}}},
+    {"at":"script","op":"receive","via":"receive","message":{"type":"snapshot","stateVersion":2,"generation":0,"revision":0,"presentation":{"label":"Name"}},"expect":"applied"},
+    {"at":"script","op":"send","message":{"type":"edit","controlId":"0123456789abcdef0123456789abcdef","bindingGeneration":0,"baseRevision":0,"sequence":1,"value":"a"}},
+    {"at":"dotnet","op":"send","via":"receive","message":{"type":"snapshot","stateVersion":3,"generation":1,"revision":0,"presentation":{"label":"Name"}}},
+    {"at":"dotnet","op":"receive","message":{"type":"edit","controlId":"0123456789abcdef0123456789abcdef","bindingGeneration":0,"baseRevision":0,"sequence":1,"value":"a"}},
+    {"at":"dotnet","op":"send","via":"reply","message":{"type":"outcome","stateVersion":4,"sequence":1,"kind":"superseded"}},
+    {"at":"script","op":"receive","via":"receive","message":{"type":"snapshot","stateVersion":3,"generation":1,"revision":0,"presentation":{"label":"Name"}},"expect":"applied"},
+    {"at":"script","op":"receive","via":"reply","message":{"type":"outcome","stateVersion":4,"sequence":1,"kind":"superseded"},"expect":"applied"},
+    {"at":"script","op":"send","message":{"type":"edit","controlId":"0123456789abcdef0123456789abcdef","bindingGeneration":1,"baseRevision":0,"sequence":2,"value":"b"}}
+  ]
+}

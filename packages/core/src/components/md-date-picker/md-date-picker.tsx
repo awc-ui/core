@@ -10,7 +10,7 @@ import {
   suppressInteractionMotion,
 } from '../../utils/initial-motion';
 import { finishShellMotion, OverlayLifecycle } from '../../utils/overlay-lifecycle';
-import { AttachInternals, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Build, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, h } from '@stencil/core';
 import {
   toIsoDate,
   parseIsoDate,
@@ -29,6 +29,7 @@ import {
   type DayCell,
 } from './date-utils';
 import { waitForHostRipple } from '../../utils/ripple';
+import { notifyFormLifecycle } from '../../utils/form-lifecycle';
 import {
   setFormValue,
   setValidityState,
@@ -360,7 +361,7 @@ export class MdDatePicker {
   @Prop({ reflect: true, attribute: 'commit-on-select' }) commitOnSelect: boolean = false;
 
   /** Form-association name attribute. */
-  @Prop() name: string = '';
+  @Prop({ reflect: true }) name: string = '';
 
   /** Predicate that disables individual dates (return `true` to disable). */
   @Prop() isDateDisabled?: (date: Date) => boolean;
@@ -486,10 +487,13 @@ export class MdDatePicker {
     return this.open && !this.panelClosing;
   }
 
+  private submitForm?: HTMLFormElement;
+
   connectedCallback() {
     reconnectInteractionMotion(this);
     this.overlayLifecycle.connected();
     this.syncViewToValue();
+    if (this.internals && 'form' in this.internals) this.formAssociatedCallback(this.internals.form);
   }
 
   componentWillLoad() {
@@ -538,6 +542,7 @@ export class MdDatePicker {
   disconnectedCallback() {
     disconnectInteractionMotion(this);
     this.overlayLifecycle.disconnect();
+    this.formAssociatedCallback(null);
     this.panelEntering = false;
     this.unlockScroll();
     this.unbindDockedPositionListeners();
@@ -783,11 +788,42 @@ export class MdDatePicker {
   @Method()
   async clear(): Promise<void> {
     if (this.disabled) return;
-    this.value = '';
-    this.inputDraft = '';
+    this.applyCommittedDate('');
+    this.emitChange();
+  }
+
+  /** Commit the trigger editor without confirming an open calendar dialog. */
+  @Method()
+  async commitDraft(): Promise<void> {
+    if (!this.disabled && this.el.hasAttribute('data-awc-date-draft')) {
+      this.onFieldCommit();
+    }
+  }
+
+  /** Apply a controlled date without emitting a user edit, including on an equal value. */
+  @Method()
+  async setCommittedValue(value: string, preserveDraft = false): Promise<void> {
+    if (preserveDraft && this.el.hasAttribute('data-awc-date-draft')) {
+      this.value = value;
+      return;
+    }
+    this.applyCommittedDate(value);
+  }
+
+  private applyCommittedDate(value: string) {
+    this.value = value;
+    this.el.removeAttribute('data-awc-date-draft');
     this.error = false;
     this.errorText = '';
-    this.emitChange();
+    if (this.open) {
+      this.seedPending();
+      this.syncEntryTextFieldDisplay();
+    } else {
+      this.seedFieldDraftFromValue();
+      this.syncViewToValue();
+    }
+    this.syncTextFieldDisplay();
+    this.syncFormValue();
   }
 
   /** Move keyboard focus to the field's text input (if present). */
@@ -869,6 +905,7 @@ export class MdDatePicker {
   }
 
   private handleOpen() {
+    this.el.removeAttribute('data-awc-date-draft');
     this.restoreFocusEl =
       typeof document !== 'undefined'
         ? ((document.activeElement as HTMLElement) ?? null)
@@ -1042,6 +1079,8 @@ export class MdDatePicker {
       this.error = false;
       this.errorText = '';
     }
+    this.el.removeAttribute('data-awc-date-draft');
+    this.syncFormValue();
     this.emitChange();
     void this.dismissPanel();
   }
@@ -1113,12 +1152,15 @@ export class MdDatePicker {
   }
 
   private onFieldCommit = () => {
+    if (this.disabled) return;
     const raw = this.inputDraft.trim();
     if (!raw) {
+      this.el.removeAttribute('data-awc-date-draft');
       this.value = '';
       this.inputDraft = '';
       this.error = false;
       this.errorText = '';
+      this.syncFormValue();
       this.emitChange();
       this.syncTextFieldDisplay();
       return;
@@ -1129,15 +1171,18 @@ export class MdDatePicker {
       this.dateSeparator || undefined,
     );
     if (!parsed || this.isDisabledDate(parsed)) {
+      this.el.setAttribute('data-awc-date-draft', 'invalid');
       this.error = true;
       this.errorText = this.errorText || (this.invalidDateLabel ?? 'Invalid date');
       return;
     }
+    this.el.removeAttribute('data-awc-date-draft');
     this.value = toIsoDate(parsed);
     this.inputDraft = this.formatField(parsed);
     this.error = false;
     this.errorText = '';
     this.syncViewToValue();
+    this.syncFormValue();
     this.emitChange();
     this.syncTextFieldDisplay();
   };
@@ -2189,7 +2234,7 @@ export class MdDatePicker {
   }
 
   private routePickerKeyDown(e: KeyboardEvent, fromHostCapture = false): void {
-    if (e.defaultPrevented || this.panelClosing) return;
+    if (e.defaultPrevented || e.isComposing || e.keyCode === 229 || this.panelClosing) return;
 
     if (this.tryCommitDialogInputOnEnter(e)) return;
     if (this.tryCommitTriggerFieldOnEnter(e)) return;
@@ -2380,7 +2425,7 @@ export class MdDatePicker {
    * markup so both variants inherit design-system field anatomy and icon handling.
    */
   private textFieldKeyDown = (e: KeyboardEvent) => {
-    if (e.key !== 'Enter') return;
+    if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
     // Host capture (`tryCommitTriggerFieldOnEnter`) handles Enter from shadow inputs.
     if (e.defaultPrevented) return;
     e.preventDefault();
@@ -2390,7 +2435,7 @@ export class MdDatePicker {
   };
 
   private entryTextFieldKeyDown = (e: KeyboardEvent) => {
-    if (e.key !== 'Enter' || !this.inputMode) return;
+    if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || !this.inputMode) return;
     // Host capture (`tryCommitDialogInputOnEnter`) handles Enter from shadow inputs.
     if (e.defaultPrevented) return;
     e.preventDefault();
@@ -2412,13 +2457,28 @@ export class MdDatePicker {
   };
 
   private renderTextFieldTrigger() {
-        const selected = parseIsoDate(this.value);
-    const display = this.focused ? this.inputDraft : this.formatField(selected);
+    const selected = parseIsoDate(this.value);
+    const display = this.focused || this.el.hasAttribute('data-awc-date-draft')
+      ? this.inputDraft : this.formatField(selected);
     const supporting =
       (this.error || !!this.validationMessage) && (this.errorText || this.validationMessage)
         ? '' : this.supportingText || this.dateFormatHint();
     return (
       <md-text-field
+        ref={(el) => {
+          if (Build.isServer && el) {
+            el.setAttribute('value', display);
+            el.setAttribute('label', this.label);
+            el.setAttribute('variant', this.fieldVariant);
+            if (this.error || this.validationMessage) el.setAttribute('error', '');
+            else el.removeAttribute('error');
+            el.setAttribute('error-text', this.errorText || this.validationMessage);
+            el.setAttribute('supporting-text', supporting);
+            if (this.reserveSupportingSpace) el.setAttribute('reserve-supporting-space', '');
+            else el.removeAttribute('reserve-supporting-space');
+            if (this.required) el.setAttribute('required', '');
+          }
+        }}
         class="md-date-picker__textfield"
         part="field"
         variant={this.fieldVariant}
@@ -2433,14 +2493,16 @@ export class MdDatePicker {
         appearFocused={this.open}
         onFocusin={() => {
           this.focused = true;
-          if (!this.error) this.seedFieldDraftFromValue();
+          if (!this.error && !this.el.hasAttribute('data-awc-date-draft')) this.seedFieldDraftFromValue();
         }}
         onFocusout={() => {
           this.focused = false;
         }}
         onKeyDown={this.textFieldKeyDown}
         onMdInput={(e: CustomEvent<string>) => {
+          this.el.setAttribute('data-awc-date-draft', '');
           this.inputDraft = e.detail;
+          this.syncFormValue();
           this.mdInput.emit({ value: e.detail });
         }}
         onMdChange={(e: CustomEvent<string>) => {
@@ -3310,14 +3372,29 @@ export class MdDatePicker {
   @Watch('valueMissingLabel')
   syncFormValue() {
     setFormValue(this.internals, this.value || null);
+    // Native constraint validation runs before submit capture. A nonempty
+    // trigger draft reaches that capture so it can be parsed there.
+    const empty = this.el.hasAttribute('data-awc-date-draft') ? !this.inputDraft.trim() : !this.value;
     setValidityState(this.internals, {
-      missing: this.required && !this.value,
+      missing: this.required && empty,
       missingMessage: this.valueMissingLabel,
       customMessage: this.customValidityMessage,
     });
     this.inlineValidation.refresh();
     this.emitValidityChange();
   }
+
+  formAssociatedCallback(form: HTMLFormElement | null) {
+    this.submitForm?.removeEventListener('submit', this.handleFormSubmit, true);
+    this.submitForm = form ?? undefined;
+    this.submitForm?.addEventListener('submit', this.handleFormSubmit, true);
+  }
+
+  private handleFormSubmit = (event: Event) => {
+    if (this.disabled || this.el.matches(':disabled') || !this.el.hasAttribute('data-awc-date-draft')) return;
+    this.onFieldCommit();
+    if (this.el.getAttribute('data-awc-date-draft') === 'invalid') event.preventDefault();
+  };
 
   /** Restore the initial date when the owning form is reset. */
   formDisabledCallback(disabled: boolean) {
@@ -3326,7 +3403,15 @@ export class MdDatePicker {
 
   formResetCallback() {
     this.inlineValidation.reset();
-    this.value = this.defaultValue;
+    this.applyCommittedDate(this.defaultValue);
+    notifyFormLifecycle(this.el, 'formReset', this.value);
+  }
+
+  formStateRestoreCallback(state: string | File | FormData | null) {
+    if (typeof state !== 'string') return;
+    const date = parseIsoDate(state);
+    this.applyCommittedDate(date ? toIsoDate(date) : '');
+    notifyFormLifecycle(this.el, 'stateRestore', this.value);
   }
 
   /** Current validity: boolean, message and flags. Mirrors md-text-field. */

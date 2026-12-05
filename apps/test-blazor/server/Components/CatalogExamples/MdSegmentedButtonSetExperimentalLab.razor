@@ -1,0 +1,90 @@
+@using Microsoft.AspNetCore.Components.Forms
+@using System.Text.Json
+@implements IDisposable
+
+<PageTitle>Experimental MdSegmentedButtonSet lab</PageTitle>
+
+<main>
+    <h1>Segmented buttons</h1>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+
+    <EditForm EditContext="_context" OnSubmit="Submit">
+        <section data-testid="segmented-button-set-control">
+            @{
+#pragma warning disable AWC1114, AWC1115
+            }
+            <MdSegmentedButtonSet @ref="_set" @bind-Value="_model.Values" @bind-Value:after="RecordChange"
+                                  Multiselect="@_multiselect" aria-label="View filters">
+                <MdSegmentedButton Value="one" Label="One" />
+                <MdSegmentedButton Value="hard" Label="Hard disabled" Disabled="true" />
+                <MdSegmentedButton Value="two" Label="Two" Icon="grid_view" Ripple="false" NoCheckmark="true" Density="-1" />
+                <MdSegmentedButton Value="soft" Label="Soft disabled" SoftDisabled="true" />
+                <MdSegmentedButton Value="three" Label="Three" />
+                @if (_showExtra)
+                {
+                    <MdSegmentedButton Value="extra" Icon="map" AriaLabel="Extra" />
+                }
+            </MdSegmentedButtonSet>
+            @{
+#pragma warning restore AWC1114, AWC1115
+            }
+        </section>
+        <button type="submit">Submit selection</button>
+    </EditForm>
+
+    <button type="button" @onclick="UseMultipleSelection">Use multiple selection</button>
+    <button type="button" @onclick="AssignValues">Assign selection</button>
+    <button type="button" @onclick="ResetValuesAsync">Reset selection</button>
+    <button type="button" @onclick="AddExtra">Add extra segment</button>
+    <button type="button" @onclick="RemoveExtra">Remove extra segment</button>
+
+    <p>Bound selection <output data-testid="bound-selection">@JsonSerializer.Serialize(_model.Values)</output></p>
+    <p>Binding changes <output data-testid="binding-changes">@JsonSerializer.Serialize(_changes)</output></p>
+    <p>Selection field modified <output data-testid="modified">@_context.IsModified(_field).ToString()</output></p>
+    <p>Submitted selections <output data-testid="submitted-selections">@JsonSerializer.Serialize(_submitted)</output></p>
+</main>
+
+@code {
+    private readonly SelectionModel _model = new();
+    private readonly List<string[]> _changes = [];
+    private readonly List<string[]> _submitted = [];
+    private EditContext _context = default!;
+    private FieldIdentifier _field;
+    private bool _multiselect;
+    private bool _showExtra;
+
+#pragma warning disable AWC1114
+    private MdSegmentedButtonSet? _set;
+
+    private Task ResetValuesAsync() => _set!.ResetAsync(["one"]);
+#pragma warning restore AWC1114
+
+    protected override void OnInitialized()
+    {
+        _context = new(_model);
+        _field = FieldIdentifier.Create(() => _model.Values);
+        _context.OnFieldChanged += FieldChanged;
+    }
+
+    public void Dispose() => _context.OnFieldChanged -= FieldChanged;
+
+    private void FieldChanged(object? sender, FieldChangedEventArgs args) =>
+        _ = InvokeAsync(StateHasChanged);
+
+    private void UseMultipleSelection() => _multiselect = true;
+
+    private void AssignValues() => _model.Values = ["extra", "two", "one", "missing"];
+
+    private void AddExtra() => _showExtra = true;
+
+    private void RemoveExtra() => _showExtra = false;
+
+    private void RecordChange() => _changes.Add([.. _model.Values]);
+
+    private void Submit() => _submitted.Add([.. _model.Values]);
+
+    private sealed class SelectionModel
+    {
+        public string[] Values { get; set; } = ["one"];
+    }
+}

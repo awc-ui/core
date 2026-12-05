@@ -91,15 +91,16 @@ import { defineCustomElement as defineMdToolbar } from '@awc-ui/core/dist/compon
 import { defineCustomElement as defineMdTooltip } from '@awc-ui/core/dist/components/md-tooltip.js';
 import { defineCustomElement as defineMdTransferList } from '@awc-ui/core/dist/components/md-transfer-list.js';
 @ProxyCmp({
+  ssrAttributes: {"value":false},
   defineCustomElementFn: defineMdAccordion,
-  inputs: ['bringToFront', 'defaultExpanded', 'density', 'elevation', 'exclusive', 'floating', 'headingLevel', 'initialX', 'initialY', 'keepOneExpanded', 'region', 'regionThreshold', 'reorderable', 'transition', 'variant']
+  inputs: ['bringToFront', 'defaultExpanded', 'density', 'elevation', 'exclusive', 'floating', 'headingLevel', 'initialX', 'initialY', 'keepOneExpanded', 'region', 'regionThreshold', 'reorderable', 'transition', 'value', 'variant']
 })
 @Component({
   selector: 'md-accordion',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['bringToFront', 'defaultExpanded', 'density', 'elevation', 'exclusive', 'floating', 'headingLevel', 'initialX', 'initialY', 'keepOneExpanded', 'region', 'regionThreshold', 'reorderable', 'transition', 'variant'],
+  inputs: ['bringToFront', 'defaultExpanded', 'density', 'elevation', 'exclusive', 'floating', 'headingLevel', 'initialX', 'initialY', 'keepOneExpanded', 'region', 'regionThreshold', 'reorderable', 'transition', 'value', 'variant'],
   standalone: true
 })
 export class MdAccordion {
@@ -145,7 +146,7 @@ index 0 to index 2 yields `order: [1, 2, 0]`.
 
 @ProxyCmp({
   defineCustomElementFn: defineMdAccordionItem,
-  inputs: ['collapsible', 'contentMaxHeight', 'density', 'disabled', 'expanded', 'headingLevel', 'headline', 'icon', 'regionRole', 'supportingText'],
+  inputs: ['collapsible', 'contentMaxHeight', 'density', 'disabled', 'expanded', 'headingLevel', 'headline', 'icon', 'regionRole', 'supportingText', 'value'],
   methods: ['toggle', 'focusHeader']
 })
 @Component({
@@ -153,7 +154,7 @@ index 0 to index 2 yields `order: [1, 2, 0]`.
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['collapsible', 'contentMaxHeight', 'density', 'disabled', 'expanded', 'headingLevel', 'headline', 'icon', 'regionRole', 'supportingText'],
+  inputs: ['collapsible', 'contentMaxHeight', 'density', 'disabled', 'expanded', 'headingLevel', 'headline', 'icon', 'regionRole', 'supportingText', 'value'],
   standalone: true
 })
 export class MdAccordionItem {
@@ -459,7 +460,7 @@ export declare interface MdBarChart extends Components.MdBarChart {
   ssrAttributes: {"sheetAriaLabel":"aria-label"},
   defineCustomElementFn: defineMdBottomSheet,
   inputs: ['bottomDivider', 'closeable', 'contentAlign', 'density', 'headline', 'headlineAlign', 'open', 'scrimDismissible', 'scrollShadow', 'sheetAriaLabel', 'showDragHandle', 'topDivider', 'variant'],
-  methods: ['show', 'close']
+  methods: ['show', 'whenClosed', 'close']
 })
 @Component({
   selector: 'md-bottom-sheet',
@@ -677,8 +678,8 @@ import type { MdButtonGroupChangeDetail as IMdButtonGroupMdButtonGroupChangeDeta
 
 export declare interface MdButtonGroup extends Components.MdButtonGroup {
   /**
-   * Fires every time a user activation toggles the selection state of
-a child button. The detail object describes both the new selection
+   * Fires for each admitted child activation, including when a required
+selection is kept. The detail object describes both the new selection
 snapshot (`values`) and the diff from the previous selection
 (`added`, `removed`), plus the underlying `originalEvent`.
 
@@ -859,7 +860,7 @@ list and will re-render with the chip gone).
 
 
 @ProxyCmp({
-  ssrAttributes: {"ariaLabelProp":"aria-label"},
+  ssrAttributes: {"awcManagedValue":false,"ariaLabelProp":"aria-label"},
   defineCustomElementFn: defineMdColorPicker,
   inputs: ['alpha', 'ariaLabelProp', 'density', 'disabled', 'dismissOnOutsideClick', 'format', 'locale', 'open', 'presets', 'showHex', 'showInputs', 'value', 'variant'],
   methods: ['show', 'close']
@@ -904,7 +905,7 @@ Enter, or click a preset).
   ssrAttributes: {"isDateDisabled":false},
   defineCustomElementFn: defineMdDatePicker,
   inputs: ['calendarIcon', 'cancelLabel', 'chooseMonthAndYearLabel', 'chooseMonthLabel', 'chooseMonthYearLabel', 'chooseYearLabel', 'clearLabel', 'clearable', 'closeCalendarLabel', 'commitOnSelect', 'dateSeparator', 'density', 'disabled', 'enterDatesLabel', 'error', 'errorText', 'fieldVariant', 'firstDayOfWeek', 'headline', 'invalidDateLabel', 'isDateDisabled', 'label', 'locale', 'max', 'min', 'name', 'nextMonthLabel', 'nextYearLabel', 'okLabel', 'open', 'openCalendarLabel', 'outsideClickDismissible', 'placeholder', 'previousMonthLabel', 'previousYearLabel', 'required', 'reserveSupportingSpace', 'scrimDismissible', 'selectDateLabel', 'supportingText', 'toggleCalendarLabel', 'toggleTextLabel', 'value', 'valueMissingLabel', 'variant', 'yearGridLabel'],
-  methods: ['show', 'close', 'clear', 'focusInput', 'getValidity', 'checkValidity', 'reportValidity', 'setCustomValidity']
+  methods: ['show', 'close', 'clear', 'commitDraft', 'setCommittedValue', 'focusInput', 'getValidity', 'checkValidity', 'reportValidity', 'setCustomValidity']
 })
 @Component({
   selector: 'md-date-picker',
@@ -1022,7 +1023,7 @@ export declare interface MdDialog extends Components.MdDialog {
    */
   mdClose: EventEmitter<CustomEvent<void>>;
   /**
-   * Emits when dismissed via scrim or Escape
+   * Cancelable request to dismiss via Escape, the scrim, or a built-in Cancel or Close button.
    */
   mdCancel: EventEmitter<CustomEvent<void>>;
 }
@@ -1724,8 +1725,8 @@ export class MdNavigationTab {
 
 export declare interface MdNavigationTab extends Components.MdNavigationTab {
   /**
-   * Fired when the tab is activated (click, Enter, or Space) and the tab is
-not disabled. The parent `md-navigation-bar` listens for this to drive
+   * Fired when the tab is activated by an ordinary click, Enter or Space
+while enabled. Modified link clicks keep native browser behavior. The parent `md-navigation-bar` listens for this to drive
 selection; external code may also listen to detect per-tab activation
 (including a re-click of the already-active tab, which does not emit
 `mdChange` on the bar).
@@ -1738,7 +1739,7 @@ selection; external code may also listen to detect per-tab activation
   ssrAttributes: {"readOnly":"readonly"},
   defineCustomElementFn: defineMdNumberField,
   inputs: ['allowOutOfRange', 'allowWheelScrub', 'decrementLabel', 'density', 'disabled', 'error', 'errorText', 'formatOptions', 'incrementLabel', 'label', 'largeStep', 'locale', 'max', 'min', 'name', 'placeholder', 'readOnly', 'required', 'reserveSupportingSpace', 'smallStep', 'snapOnStep', 'step', 'steppers', 'supportingText', 'value', 'valueMissingLabel', 'variant'],
-  methods: ['setFocus', 'select', 'stepUp', 'stepDown', 'getValidity', 'checkValidity', 'reportValidity', 'setCustomValidity']
+  methods: ['setFocus', 'select', 'commitDraft', 'setCommittedValue', 'stepUp', 'stepDown', 'getValidity', 'checkValidity', 'reportValidity', 'setCustomValidity']
 })
 @Component({
   selector: 'md-number-field',
@@ -2207,14 +2208,14 @@ export declare interface MdSegmentedButton extends Components.MdSegmentedButton 
 
 @ProxyCmp({
   defineCustomElementFn: defineMdSegmentedButtonSet,
-  inputs: ['density', 'multiselect']
+  inputs: ['density', 'multiselect', 'value']
 })
 @Component({
   selector: 'md-segmented-button-set',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['density', 'multiselect'],
+  inputs: ['density', 'multiselect', 'value'],
   standalone: true
 })
 export class MdSegmentedButtonSet {
@@ -2230,7 +2231,7 @@ export class MdSegmentedButtonSet {
 
 export declare interface MdSegmentedButtonSet extends Components.MdSegmentedButtonSet {
   /**
-   * Fires when the set of selected segment values changes
+   * Reports the selection after each segment activation.
    */
   mdChange: EventEmitter<CustomEvent<string[]>>;
 }
@@ -2393,16 +2394,16 @@ export declare interface MdSkeleton extends Components.MdSkeleton {}
 
 
 @ProxyCmp({
-  ssrAttributes: {"sliderAriaLabel":"aria-label","ariaLabelStart":"label-start","ariaLabelEnd":"label-end"},
+  ssrAttributes: {"awcManagedValue":false,"sliderAriaLabel":"aria-label","ariaLabelStart":"label-start","ariaLabelEnd":"label-end"},
   defineCustomElementFn: defineMdSlider,
-  inputs: ['ariaLabelEnd', 'ariaLabelStart', 'controlled', 'density', 'disabled', 'fullHeight', 'icon', 'insetIcon', 'labeled', 'max', 'min', 'name', 'nameEnd', 'nameStart', 'orientation', 'range', 'size', 'sliderAriaLabel', 'step', 'stops', 'value', 'valueEnd', 'valueEndText', 'valueIndicator', 'valueStart', 'valueStartText', 'valueText', 'variant']
+  inputs: ['ariaLabelEnd', 'ariaLabelStart', 'awcManagedValue', 'controlled', 'density', 'disabled', 'fullHeight', 'icon', 'insetIcon', 'labeled', 'max', 'min', 'name', 'nameEnd', 'nameStart', 'orientation', 'range', 'size', 'sliderAriaLabel', 'step', 'stops', 'value', 'valueEnd', 'valueEndText', 'valueIndicator', 'valueStart', 'valueStartText', 'valueText', 'variant']
 })
 @Component({
   selector: 'md-slider',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['ariaLabelEnd', 'ariaLabelStart', 'controlled', 'density', 'disabled', 'fullHeight', 'icon', 'insetIcon', 'labeled', 'max', 'min', 'name', 'nameEnd', 'nameStart', 'orientation', 'range', 'size', 'sliderAriaLabel', 'step', 'stops', 'value', 'valueEnd', 'valueEndText', 'valueIndicator', 'valueStart', 'valueStartText', 'valueText', 'variant'],
+  inputs: ['ariaLabelEnd', 'ariaLabelStart', 'awcManagedValue', 'controlled', 'density', 'disabled', 'fullHeight', 'icon', 'insetIcon', 'labeled', 'max', 'min', 'name', 'nameEnd', 'nameStart', 'orientation', 'range', 'size', 'sliderAriaLabel', 'step', 'stops', 'value', 'valueEnd', 'valueEndText', 'valueIndicator', 'valueStart', 'valueStartText', 'valueText', 'variant'],
   standalone: true
 })
 export class MdSlider {
@@ -2451,7 +2452,7 @@ export declare interface MdSlider extends Components.MdSlider {
 @ProxyCmp({
   defineCustomElementFn: defineMdSnackbar,
   inputs: ['action', 'autoHide', 'autoHideDuration', 'closeable', 'density', 'dismissLabel', 'message', 'open', 'politeness', 'position', 'stacked'],
-  methods: ['show', 'hide']
+  methods: ['show', 'whenClosed', 'hide']
 })
 @Component({
   selector: 'md-snackbar',
@@ -2608,14 +2609,14 @@ export declare interface MdStatusDot extends Components.MdStatusDot {}
 
 @ProxyCmp({
   defineCustomElementFn: defineMdStep,
-  inputs: ['accessibleName', 'active', 'completed', 'completedIcon', 'density', 'description', 'disabled', 'editable', 'error', 'errorIcon', 'errorText', 'hideActions', 'icon', 'label', 'optional']
+  inputs: ['accessibleName', 'active', 'completed', 'completedIcon', 'density', 'description', 'disabled', 'editable', 'error', 'errorIcon', 'errorText', 'hideActions', 'icon', 'label', 'optional', 'value']
 })
 @Component({
   selector: 'md-step',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['accessibleName', 'active', 'completed', 'completedIcon', 'density', 'description', 'disabled', 'editable', 'error', 'errorIcon', 'errorText', 'hideActions', 'icon', 'label', 'optional'],
+  inputs: ['accessibleName', 'active', 'completed', 'completedIcon', 'density', 'description', 'disabled', 'editable', 'error', 'errorIcon', 'errorText', 'hideActions', 'icon', 'label', 'optional', 'value'],
   standalone: true
 })
 export class MdStep {
@@ -2648,7 +2649,7 @@ Internal coordination event — consumed (and stopped) by `md-stepper`.
 
 @ProxyCmp({
   defineCustomElementFn: defineMdStepper,
-  inputs: ['active', 'autoComplete', 'backLabel', 'completedWord', 'currentWord', 'density', 'errorWord', 'finishLabel', 'indicator', 'label', 'lazy', 'loading', 'mode', 'nav', 'nextDisabled', 'nextLabel', 'ofWord', 'optionalWord', 'orientation', 'readonly', 'stepWord', 'variant'],
+  inputs: ['active', 'activeKey', 'autoComplete', 'backLabel', 'completedWord', 'currentWord', 'density', 'errorWord', 'finishLabel', 'indicator', 'label', 'lazy', 'loading', 'mode', 'nav', 'nextDisabled', 'nextLabel', 'ofWord', 'optionalWord', 'orientation', 'readonly', 'stepWord', 'variant'],
   methods: ['next', 'prev', 'goTo', 'reset']
 })
 @Component({
@@ -2656,7 +2657,7 @@ Internal coordination event — consumed (and stopped) by `md-stepper`.
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['active', 'autoComplete', 'backLabel', 'completedWord', 'currentWord', 'density', 'errorWord', 'finishLabel', 'indicator', 'label', 'lazy', 'loading', 'mode', 'nav', 'nextDisabled', 'nextLabel', 'ofWord', 'optionalWord', 'orientation', 'readonly', 'stepWord', 'variant'],
+  inputs: ['active', 'activeKey', 'autoComplete', 'backLabel', 'completedWord', 'currentWord', 'density', 'errorWord', 'finishLabel', 'indicator', 'label', 'lazy', 'loading', 'mode', 'nav', 'nextDisabled', 'nextLabel', 'ofWord', 'optionalWord', 'orientation', 'readonly', 'stepWord', 'variant'],
   standalone: true
 })
 export class MdStepper {
@@ -3289,8 +3290,9 @@ it uncomposed means each component reports only for itself, while
 
 
 @ProxyCmp({
+  ssrAttributes: {"awcManagedValue":false},
   defineCustomElementFn: defineMdTimePicker,
-  inputs: ['amLabel', 'cancelLabel', 'density', 'disabled', 'error', 'errorText', 'format', 'headline', 'headlineDialLabel', 'headlineInputLabel', 'hideTrigger', 'hourLabel', 'label', 'max', 'min', 'minuteLabel', 'minuteStep', 'name', 'okLabel', 'open', 'orientation', 'periodLabel', 'periodLayout', 'pmLabel', 'rangeOutsideLabel', 'rangeOverflowLabel', 'rangeUnderflowLabel', 'required', 'reserveSupportingSpace', 'responsive', 'supportingText', 'toggleDialLabel', 'toggleInputLabel', 'value', 'valueMissingLabel', 'variant'],
+  inputs: ['amLabel', 'awcManagedValue', 'cancelLabel', 'density', 'disabled', 'error', 'errorText', 'format', 'headline', 'headlineDialLabel', 'headlineInputLabel', 'hideTrigger', 'hourLabel', 'label', 'max', 'min', 'minuteLabel', 'minuteStep', 'name', 'okLabel', 'open', 'orientation', 'periodLabel', 'periodLayout', 'pmLabel', 'rangeOutsideLabel', 'rangeOverflowLabel', 'rangeUnderflowLabel', 'required', 'reserveSupportingSpace', 'responsive', 'supportingText', 'toggleDialLabel', 'toggleInputLabel', 'value', 'valueMissingLabel', 'variant'],
   methods: ['show', 'hide', 'checkValidity', 'reportValidity', 'getValidity']
 })
 @Component({
@@ -3298,7 +3300,7 @@ it uncomposed means each component reports only for itself, while
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['amLabel', 'cancelLabel', 'density', 'disabled', 'error', 'errorText', 'format', 'headline', 'headlineDialLabel', 'headlineInputLabel', 'hideTrigger', 'hourLabel', 'label', 'max', 'min', 'minuteLabel', 'minuteStep', 'name', 'okLabel', 'open', 'orientation', 'periodLabel', 'periodLayout', 'pmLabel', 'rangeOutsideLabel', 'rangeOverflowLabel', 'rangeUnderflowLabel', 'required', 'reserveSupportingSpace', 'responsive', 'supportingText', 'toggleDialLabel', 'toggleInputLabel', 'value', 'valueMissingLabel', 'variant'],
+  inputs: ['amLabel', 'awcManagedValue', 'cancelLabel', 'density', 'disabled', 'error', 'errorText', 'format', 'headline', 'headlineDialLabel', 'headlineInputLabel', 'hideTrigger', 'hourLabel', 'label', 'max', 'min', 'minuteLabel', 'minuteStep', 'name', 'okLabel', 'open', 'orientation', 'periodLabel', 'periodLayout', 'pmLabel', 'rangeOutsideLabel', 'rangeOverflowLabel', 'rangeUnderflowLabel', 'required', 'reserveSupportingSpace', 'responsive', 'supportingText', 'toggleDialLabel', 'toggleInputLabel', 'value', 'valueMissingLabel', 'variant'],
   standalone: true
 })
 export class MdTimePicker {
@@ -3404,7 +3406,7 @@ export declare interface MdToolbar extends Components.MdToolbar {}
 
 @ProxyCmp({
   defineCustomElementFn: defineMdTooltip,
-  inputs: ['autoPosition', 'crossOffset', 'density', 'disabled', 'hideDelay', 'offset', 'open', 'position', 'showDelay', 'subhead', 'text', 'variant'],
+  inputs: ['anchor', 'autoPosition', 'crossOffset', 'density', 'disabled', 'hideDelay', 'offset', 'open', 'position', 'showDelay', 'subhead', 'text', 'variant'],
   methods: ['show', 'hide']
 })
 @Component({
@@ -3412,7 +3414,7 @@ export declare interface MdToolbar extends Components.MdToolbar {}
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
-  inputs: ['autoPosition', 'crossOffset', 'density', 'disabled', 'hideDelay', 'offset', 'open', 'position', 'showDelay', 'subhead', 'text', 'variant'],
+  inputs: ['anchor', 'autoPosition', 'crossOffset', 'density', 'disabled', 'hideDelay', 'offset', 'open', 'position', 'showDelay', 'subhead', 'text', 'variant'],
   standalone: true
 })
 export class MdTooltip {

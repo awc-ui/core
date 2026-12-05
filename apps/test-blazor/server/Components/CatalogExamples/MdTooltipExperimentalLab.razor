@@ -1,0 +1,66 @@
+<PageTitle>Tooltip lab</PageTitle>
+
+<main class="lab autocomplete-lab">
+    <header class="lab-header">
+        <h1>Tooltips</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+    <section class="control-card" aria-labelledby="toolbar-hints">
+        <h2 class="card-heading" id="toolbar-hints">Editing hints</h2>
+        <div class="toolbar">
+            <MdButton id="tooltip-save" Text="Save" Href="@SaveHref" OnMdClick="CountSave" />
+            @if (_showPrint)
+            {
+                <button type="button" id="tooltip-native" aria-description="Existing hint">Print</button>
+            }
+            @{
+#pragma warning disable AWC1172
+            }
+            <MdTooltip @ref="_tooltip" AnchorId="@(_useNative ? "tooltip-native" : "tooltip-save")"
+                       Text="@_hint" ShowDelay="50" HideDelay="50" Disabled="_disabled"
+                       OnMdOpen="CountOpen" OnMdClose="CountClose" />
+            @{
+#pragma warning restore AWC1172
+            }
+        </div>
+    </section>
+    <div class="toolbar">
+        <button type="button" @onclick="() => _useNative = !_useNative">Switch trigger</button>
+        <button type="button" @onclick="ChangeHint">Change hint</button>
+        <button type="button" @onclick="() => _saveAsLink = !_saveAsLink">Toggle Save destination</button>
+        <button type="button" @onclick="() => _showPrint = !_showPrint">Toggle Print button</button>
+        <button type="button" @onclick="() => _disabled = !_disabled">Toggle tooltip</button>
+        <button type="button" @onclick="ShowAsync">Show tooltip</button>
+        <button type="button" @onclick="HideAsync">Hide tooltip</button>
+    </div>
+    <dl class="autocomplete-readouts">
+        <dt>Save events</dt><dd><output data-testid="tooltip-save-clicks">@_saves</output></dd>
+        <dt>Open events</dt><dd><output data-testid="tooltip-open">@_opens</output></dd>
+        <dt>Close events</dt><dd><output data-testid="tooltip-close">@_closes</output></dd>
+    </dl>
+</main>
+
+@code {
+    [SupplyParameterFromQuery] public bool Linked { get; set; }
+    private bool _saveAsLink;
+    private bool _useNative;
+    private bool _showPrint = true;
+    private bool _disabled;
+    private string _hint = "Save your document";
+    private string SaveHref => _saveAsLink ? "#toolbar-hints" : "";
+    private int _saves;
+    private int _opens;
+    private int _closes;
+
+#pragma warning disable AWC1172
+    private MdTooltip? _tooltip;
+    private Task ShowAsync() => _tooltip?.ShowAsync() ?? Task.CompletedTask;
+    private Task HideAsync() => _tooltip?.HideAsync() ?? Task.CompletedTask;
+#pragma warning restore AWC1172
+
+    protected override void OnInitialized() => _saveAsLink = Linked;
+    private void CountSave() => _saves++;
+    private void ChangeHint() => _hint = "Updated hint";
+    private void CountOpen() => _opens++;
+    private void CountClose() => _closes++;
+}

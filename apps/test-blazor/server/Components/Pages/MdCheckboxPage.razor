@@ -1,0 +1,20 @@
+@page "/md-checkbox/{Mode}/{Prerender}"
+@using Awc.Blazor.Prototype.Client.Components
+
+<PageTitle>MdCheckbox form</PageTitle>
+
+<MdCheckboxLab @rendermode="RenderMode" ChangeAtActivation="ChangeAtActivation" />
+
+@code {
+    [Parameter] public string Mode { get; set; } = "";
+    [Parameter] public string Prerender { get; set; } = "";
+
+    [SupplyParameterFromQuery] public bool ChangeAtActivation { get; set; }
+
+    private IComponentRenderMode RenderMode => Mode switch
+    {
+        "wasm" => new InteractiveWebAssemblyRenderMode(Prerender == "prerender-on"),
+        "auto" => new InteractiveAutoRenderMode(Prerender == "prerender-on"),
+        _ => new InteractiveServerRenderMode(Prerender == "prerender-on"),
+    };
+}

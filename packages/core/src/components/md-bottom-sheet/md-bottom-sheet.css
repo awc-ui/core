@@ -537,3 +537,8 @@
 :host([hidden]) {
   display: none !important;
 }
+
+:host([data-awc-overlay-covered]) :is(.md-bottom-sheet__scrim, .md-bottom-sheet__container) {
+  visibility: hidden;
+  pointer-events: none;
+}

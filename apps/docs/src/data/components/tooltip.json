@@ -7,6 +7,14 @@
   "storyId": "communication-tooltip--playground",
   "props": [
     {
+      "name": "anchor",
+      "attribute": "anchor",
+      "type": "string",
+      "default": "''",
+      "reflect": true,
+      "mutable": false
+    },
+    {
       "name": "text",
       "attribute": "text",
       "type": "string",
@@ -142,6 +150,10 @@
     }
   ],
   "cssParts": [
+    {
+      "name": "anchor",
+      "description": ""
+    },
     {
       "name": "popup",
       "description": "Tooltip popup container"

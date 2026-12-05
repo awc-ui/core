@@ -1,0 +1,109 @@
+@using Microsoft.AspNetCore.Components.Forms
+@using System.ComponentModel.DataAnnotations
+
+<PageTitle>Autocomplete lab</PageTitle>
+
+<main class="lab autocomplete-lab">
+    <header class="lab-header">
+        <h1>Autocomplete</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="autocomplete-example">
+        <h2 class="card-heading" id="autocomplete-example">Travel destination</h2>
+        <EditForm EditContext="@_context" OnValidSubmit="@Save" novalidate>
+            <DataAnnotationsValidator />
+            <div class="autocomplete-preview" @onkeydown="HandlePreviewKey">
+                @{
+#pragma warning disable AWC1125
+                }
+                <MdAutocomplete @ref="_autocomplete" @bind-Value="_model.City"
+                                Label="@(_differentLabel ? "Arrival city" : "Destination")"
+                                Options="@(_renamed ? RenamedCities : Cities)" Required="true"
+                                SupportingText="Search by city name, then select a result."
+                                FreeSolo="@_freeSolo" SoftDisabled="@_softDisabled"
+                                OnMdInput="@(args => _lastInput = args.Value)"
+                                OnMdChange="@(_ => _commits++)" />
+                @{
+#pragma warning restore AWC1125
+                }
+                <ValidationMessage For="@(() => _model.City)" />
+            </div>
+            <div class="toolbar">
+                <button type="submit">Save destination</button>
+                <button type="button" @onclick="FocusAsync">Focus field</button>
+                <button type="button" aria-keyshortcuts="F2" @onclick="ResetAsync">Reset to Boston</button>
+                <button type="reset">Browser reset</button>
+                <button type="button" @onclick="ShowAsync">Show options</button>
+                <button type="button" aria-keyshortcuts="F3" aria-pressed="@Flag(_renamed)" @onclick="RenameBoston">Rename Boston</button>
+                <button type="button" aria-pressed="@Flag(_differentLabel)" @onclick="() => _differentLabel = !_differentLabel">Change label</button>
+                <button type="button" aria-pressed="@Flag(_freeSolo)" @onclick="() => _freeSolo = !_freeSolo">Allow free text</button>
+                <button type="button" aria-pressed="@Flag(_softDisabled)" @onclick="() => _softDisabled = !_softDisabled">Soft disable</button>
+            </div>
+        </EditForm>
+        <dl class="autocomplete-readouts">
+            <dt>Model value</dt>
+            <dd><output data-testid="bound-city">@_model.City</output></dd>
+            <dt>Last input event</dt>
+            <dd><output data-testid="last-query">@_lastInput</output></dd>
+            <dt>Submitted value</dt>
+            <dd><output data-testid="submitted-city">@_submitted</output></dd>
+            <dt>Selection changes</dt>
+            <dd><output data-testid="selection-changes">@_commits</output></dd>
+        </dl>
+    </section>
+</main>
+
+@code {
+    private static readonly MdSelectOptionData<string>[] Cities =
+    [
+        new("bos") { Label = "Boston", SupportingText = "Massachusetts" },
+        new("chi") { Label = "Chicago", Disabled = true },
+        new("sea") { Label = "Seattle", SupportingText = "Washington" },
+        new("sjc") { Label = "San Jose", SupportingText = "California" },
+        new("Lima"),
+    ];
+    private static readonly MdSelectOptionData<string>[] RenamedCities =
+        [Cities[0] with { Label = "Boston Logan" }, .. Cities.Skip(1)];
+
+    private readonly Trip _model = new();
+    private EditContext _context = default!;
+    private string? _lastInput;
+    private string? _submitted;
+    private bool _renamed;
+    private bool _differentLabel;
+    private bool _freeSolo;
+    private bool _softDisabled;
+    private int _commits;
+
+#pragma warning disable AWC1125
+    private MdAutocomplete? _autocomplete;
+    private async Task FocusAsync() => await _autocomplete!.FocusAsync();
+    private async Task ResetAsync() => await _autocomplete!.ResetAsync("bos");
+    private async Task ShowAsync() => await _autocomplete!.ShowAsync();
+#pragma warning restore AWC1125
+
+    private void RenameBoston() => _renamed = !_renamed;
+
+    private async Task HandlePreviewKey(KeyboardEventArgs args)
+    {
+        if (args.Key == "F2")
+        {
+            await ResetAsync();
+        }
+        else if (args.Key == "F3")
+        {
+            RenameBoston();
+        }
+    }
+
+    protected override void OnInitialized() => _context = new(_model);
+    private void Save() => _submitted = _model.City;
+    private static string Flag(bool value) => value ? "true" : "false";
+
+    private sealed class Trip
+    {
+        [Required(ErrorMessage = "Choose a destination.")]
+        public string City { get; set; } = "bos";
+    }
+}

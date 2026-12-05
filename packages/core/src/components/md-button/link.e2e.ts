@@ -123,6 +123,107 @@ describe('md-button · href renders a real link', () => {
     expect(info.hostTabindex).toBe('-1');
   }, 60000);
 
+  it('tracks slotted icons when the anchor is added or removed', async () => {
+    const page = await newE2EPage();
+    await page.setContent(`
+      <md-button id="b">Go</md-button>
+      <md-button id="initial" href="#target">
+        <span slot="leading-icon">Leading</span>
+        <span slot="trailing-icon">Trailing</span>
+      </md-button>
+    `);
+
+    async function expectIconClasses(id: string, present: boolean) {
+      await page.waitForChanges();
+      const classes = await page.evaluate(buttonId => {
+        const { classList } = document.getElementById(buttonId)!;
+        return ['leading', 'trailing'].map(side => classList.contains('md-button--with-' + side + '-icon'));
+      }, id);
+      expect(classes).toEqual([present, present]);
+    }
+
+    await page.evaluate(() => {
+      const button = document.getElementById('b')!;
+      button.setAttribute('href', '#target');
+    });
+    await page.waitForChanges();
+    await page.evaluate(() => {
+      const button = document.getElementById('b')!;
+      button.insertAdjacentHTML('beforeend', '<span slot="leading-icon">Leading</span><span slot="trailing-icon">Trailing</span>');
+    });
+    await expectIconClasses('b', true);
+
+    await page.evaluate(() => {
+      const button = document.getElementById('b')!;
+      button.removeAttribute('href');
+      button.querySelectorAll('[slot]').forEach(icon => icon.remove());
+    });
+    await expectIconClasses('b', false);
+    await expectIconClasses('initial', true);
+  }, 60000);
+
+  it('prepares the live link behind the readout and keeps it through reveal', async () => {
+    const page = await newE2EPage();
+    await page.setContent(`
+      <md-button id="b" data-awc-browser-pending>
+        <span slot="awc-browser-placeholder">Go</span>
+      </md-button>
+    `);
+    await page.waitForChanges();
+
+    const pending = await page.evaluate(() => {
+      const root = document.getElementById('b')!.shadowRoot!;
+      return {
+        children: Array.from(root.children, child => child.localName).filter(tag => tag !== 'style'),
+        slot: root.querySelector('slot')?.name,
+      };
+    });
+    expect(pending).toEqual({ children: ['slot'], slot: 'awc-browser-placeholder' });
+
+    await page.evaluate(() => {
+      const button = document.getElementById('b')!;
+      button.setAttribute('href', '#target');
+      button.append('Go');
+      button.setAttribute('data-awc-button-prepared', '');
+    });
+    await page.waitForChanges();
+
+    const { prepared, revealed } = await page.evaluate(async () => {
+      const button = document.getElementById('b')!;
+      const anchor = button.shadowRoot!.querySelector('a')!;
+      const ripple = anchor.querySelector('md-ripple');
+      const readout = button.querySelector('[slot="awc-browser-placeholder"]')!;
+      const prepared = {
+        label: !!anchor.querySelector('[part="label"]'),
+        ripple: !!ripple,
+        anchorDisplay: getComputedStyle(anchor).display,
+        readoutVisible: readout.getClientRects().length > 0,
+        width: button.getBoundingClientRect().width,
+        height: button.getBoundingClientRect().height,
+      };
+      button.removeAttribute('data-awc-browser-pending');
+      button.removeAttribute('data-awc-button-prepared');
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+      return {
+        prepared,
+        revealed: {
+          sameLink: button.shadowRoot!.querySelector('a') === anchor && anchor.querySelector('md-ripple') === ripple,
+          href: anchor.getAttribute('href'),
+          visible: anchor.getClientRects().length > 0,
+          width: button.getBoundingClientRect().width,
+          height: button.getBoundingClientRect().height,
+          animations: button.getAnimations({ subtree: true }).length,
+        },
+      };
+    });
+    expect(prepared).toMatchObject({ label: true, ripple: true, anchorDisplay: 'none', readoutVisible: true });
+    expect(revealed).toEqual({
+      sameLink: true, href: '#target', visible: true,
+      width: prepared.width, height: prepared.height, animations: 0,
+    });
+  }, 60000);
+
   it('leaves a plain button untouched', async () => {
     const page = await newE2EPage();
     await page.setContent(`<md-button id="b">Press</md-button>`);

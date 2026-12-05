@@ -1,0 +1,27 @@
+@page "/md-select/{Mode}/{Prerender}"
+@using Awc.Blazor.Prototype.Client.Components
+
+<PageTitle>MdSelect form</PageTitle>
+
+@if (Fixture == "fr57")
+{
+    <MdSelectOwnershipLab @rendermode="RenderMode" />
+}
+else
+{
+    <MdSelectLab @rendermode="RenderMode" />
+}
+
+@code {
+    [Parameter] public string Mode { get; set; } = "";
+    [Parameter] public string Prerender { get; set; } = "";
+
+    [SupplyParameterFromQuery] public string? Fixture { get; set; }
+
+    private IComponentRenderMode RenderMode => Mode switch
+    {
+        "wasm" => new InteractiveWebAssemblyRenderMode(Prerender == "prerender-on"),
+        "auto" => new InteractiveAutoRenderMode(Prerender == "prerender-on"),
+        _ => new InteractiveServerRenderMode(Prerender == "prerender-on"),
+    };
+}

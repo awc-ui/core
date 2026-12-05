@@ -368,6 +368,7 @@ pnpm lint:stylelint
 pnpm --filter @awc-ui/core lint
 pnpm --filter @awc-ui/core exec stencil test --spec md-my-component
 pnpm --filter @awc-ui/core exec stencil test --e2e md-my-component
+pnpm generate:docs                    # new or renamed component: before the Core build
 pnpm --filter @awc-ui/core build
 pnpm --filter @awc-ui/core test:ssr
 pnpm --filter @awc-ui/core size
@@ -377,8 +378,13 @@ Replace `md-my-component` with the affected component. Run browser tests after
 installing their browser prerequisites, and stop live core watchers before the
 build. `verify:contributor` is a quick tooling check, not the full release gate.
 For public API/package changes also run the consumer/package checks in CI;
-for a new component, add its bundle budget and regenerate docs with
-`pnpm generate:docs`.
+for a new or renamed component, add its bundle budget and run
+`pnpm generate:docs` **before** the Core build. The build reads the docs data
+in `apps/docs/src/data/components/` and fails while it is out of sync; delete
+the docs-data file of a renamed or removed component by hand, because
+`generate:docs` does not remove it. The Core build also rewrites
+`packages/blazor/metadata/awc-components.json`; commit it together with the
+Core API or docs edits that changed it.
 
 A green Jest run does **not** mean the build is green — a spec-only edit can
 break `stencil build`. Check the exit code.
@@ -423,6 +429,33 @@ Exempt from needing one: `apps/`, `docs/`, `.github/`, `scripts/`, root configs,
 
 The summary you write lands in the CHANGELOG verbatim, so write it for a user of
 the library, not for a reviewer.
+
+Awc.Blazor releases in lockstep with Core: the .NET build fails unless
+`Version` in `packages/blazor/Directory.Build.props` equals Core's
+`package.json` version. `pnpm version-packages` (the release workflow's
+Version Packages step) runs `node packages/blazor/scripts/sync-version.mjs`
+after `changeset version`, which copies Core's new version into that one
+element. If you bump Core's version another way, run that script yourself and
+commit the result.
+
+Both Blazor packages run SDK package validation during pack. To check for
+breaking changes against a previous candidate, use a local feed with its
+verified `.nupkg` pair and pass its version to restore and pack. From
+`packages/blazor`, after building the script and the matching Core:
+
+```bash
+candidate_baseline=1.1.0-beta.55
+dotnet restore Awc.Blazor.slnx --source "$baseline_feed" --source "$dependency_feed" \
+  -p:PackageValidationBaselineVersion="$candidate_baseline"
+for package in Awc.Blazor Awc.Blazor.Ssr; do
+  dotnet pack "src/$package/$package.csproj" -c Release --no-restore \
+    -p:PackageValidationBaselineVersion="$candidate_baseline"
+done
+```
+
+Set `baseline_feed` to the verified local feed and `dependency_feed` to the
+host's framework dependency source. Use a fresh NuGet cache when comparing
+unpublished archives that share version numbers.
 
 Commit messages follow the same shape:
 

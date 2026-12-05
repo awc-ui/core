@@ -1,0 +1,69 @@
+<PageTitle>Progress indicator lab</PageTitle>
+
+<main class="lab progress-indicator-lab">
+    <header class="lab-header">
+        <h1>Progress indicator</h1>
+        <output class="runtime-pill" data-testid="runtime">@RendererInfo.Name</output>
+    </header>
+
+    <section class="control-card" aria-labelledby="progress-example">
+        <h2 class="card-heading" id="progress-example">Transfer progress</h2>
+        <div class="progress-preview">
+            @{
+#pragma warning disable AWC1121
+            }
+            <MdProgressIndicator @key="_transfer" Variant="@(_circular ? MdProgressIndicatorVariant.Circular : MdProgressIndicatorVariant.Linear)"
+                                 Value="@_value" Max="200" Label="@(_indeterminate ? "Preparing transfer" : "File transfer")"
+                                 Indeterminate="@_indeterminate" Wave="@_wave" FourColor="@_circular"
+                                 data-density="-2" Density="@(_compact ? -4 : 0)" WaveSpeed="@(_fastWave ? 100 : 0)"
+                                 Complete="@_complete" OnComplete="@RecordCompletion" />
+            @{
+#pragma warning restore AWC1121
+            }
+            <output data-testid="progress-value">@_value / 200</output>
+            <output data-testid="progress-completions">Completions: @_completions</output>
+        </div>
+        <div class="toolbar">
+            <button type="button" @onclick="Advance" disabled="@_complete">Advance</button>
+            <button type="button" aria-pressed="@Flag(_circular)" @onclick="() => _circular = !_circular" disabled="@_complete">Circular</button>
+            <button type="button" aria-pressed="@Flag(_indeterminate)" @onclick="() => _indeterminate = !_indeterminate" disabled="@_complete">Indeterminate</button>
+            <button type="button" aria-pressed="@Flag(_wave)" @onclick="() => _wave = !_wave" disabled="@_complete">Wave</button>
+            <button type="button" aria-pressed="@Flag(_compact)" @onclick="() => _compact = !_compact" disabled="@_complete">Compact</button>
+            <button type="button" aria-pressed="@Flag(_fastWave)" @onclick="() => _fastWave = !_fastWave" disabled="@(!_wave || _complete)">Faster wave</button>
+            <button type="button" @onclick="CompleteTransfer" disabled="@_complete">Complete transfer</button>
+            <button type="button" @onclick="Reset">Reset</button>
+        </div>
+    </section>
+</main>
+
+@code {
+    private int _value = 50;
+    private int _completions;
+    private int _transfer;
+    private bool _circular;
+    private bool _indeterminate;
+    private bool _wave;
+    private bool _compact;
+    private bool _fastWave;
+    private bool _complete;
+
+    private void Advance() => _value = Math.Min(200, _value + 25);
+
+    private void CompleteTransfer()
+    {
+        _value = 200;
+        _indeterminate = false;
+        _complete = true;
+    }
+
+    private void RecordCompletion() => _completions++;
+
+    private void Reset()
+    {
+        _transfer++;
+        _complete = false;
+        _value = 50;
+    }
+
+    private static string Flag(bool value) => value ? "true" : "false";
+}

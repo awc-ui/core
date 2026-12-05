@@ -126,7 +126,8 @@ describe('partial data', () => {
 
 describe('default tooltip (no renderer, no missing formatter)', () => {
   // Frozen copy of the card as it shipped. Any drift here is a visual change to
-  // every chart's tooltip and must be deliberate.
+  // every chart's tooltip and must be deliberate. The swatch now uses a
+  // validated color longhand so its value cannot become declarations or URLs.
   const CARD =
     'position: absolute; pointer-events: none; ' +
     'background: var(--md-sys-color-surface-container-high, #ECE6F0); ' +
@@ -136,7 +137,7 @@ describe('default tooltip (no renderer, no missing formatter)', () => {
   const BODY =
     '<div style="font-weight: 600; margin-bottom: 4px;">Feb</div>' +
     '<div style="display: flex; align-items: center; gap: 8px; line-height: 1.5;">' +
-    '<span style="width: 10px; height: 10px; border-radius: 3px; background: #6750A4; flex: none;"></span>' +
+    '<span style="width: 10px; height: 10px; border-radius: 3px; flex: none; background-color: #6750A4;"></span>' +
     '<span style="flex: 1;">A</span><strong>20</strong></div>';
 
   it('is unchanged — same box, same header, same rows', () => {

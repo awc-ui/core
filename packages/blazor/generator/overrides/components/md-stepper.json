@@ -1,0 +1,30 @@
+{
+  "$comment": "BMAD 10.4. Interactive Server Shell with one parent-owned stable active key.",
+  "mode": "shell",
+  "base": "MdInputBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostDeclarations": ["--md-stepper-step-count"],
+  "hostAttributes": ["role", "aria-label", "data-panel-mode"],
+  "properties": {
+    "activeKey": { "class": "bound", "docs": "Requested active step key. Empty and unavailable keys display the first enabled step." },
+    "active": { "class": "parent-owned" },
+    "variant": { "deferred": "The preview uses the default layout. Mobile uses a separate shared content and focus contract." },
+    "density": { "class": "consumer", "type": "int", "reason": "Core uses whole-number density levels." }
+  },
+  "events": {
+    "mdStepChange": { "class": "value", "cancel": "none", "parameter": false },
+    "mdBeforeChange": { "deferred": "Synchronous cancellation stays in Core and browser code. Use NextDisabled for managed validation." },
+    "mdComplete": { "class": "command", "cancel": "none" }
+  },
+  "slots": {
+    "": { "deferred": "Use direct MdStep declarations. Arbitrary Razor RenderFragment content requires a re-qualified ownership mode." },
+    "content": { "deferred": "Use each MdStep's ContentText for supported panels. A shared RenderFragment panel is explicitly deferred." }
+  },
+  "methods": {
+    "goTo": { "deferred": "The preview binds stable parent keys. Use ResetAsync for an authoritative key." },
+    "next": { "deferred": "Use Core's native Continue button and navigation in this preview." },
+    "prev": { "deferred": "Use Core's native Back button and navigation in this preview." },
+    "reset": { "deferred": "Use ResetAsync to write the requested key. Clearing all Core progress through an imperative method is deferred." }
+  }
+}

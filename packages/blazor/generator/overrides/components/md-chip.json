@@ -1,0 +1,43 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "hostAttributes": ["role", "tabindex", "aria-disabled", "aria-label", "aria-pressed", "aria-roledescription"],
+  "properties": {
+    "appearance": { "class": "consumer" },
+    "color": { "class": "consumer", "type": "string?", "reason": "Core accepts arbitrary theme color role names." },
+    "contentAlign": { "class": "consumer" },
+    "density": { "class": "consumer" },
+    "disabled": { "class": "consumer" },
+    "elevated": { "class": "consumer" },
+    "icon": { "class": "consumer" },
+    "label": { "class": "consumer", "docs": "Visible chip text and accessible name. Provide a nonempty label." },
+    "removable": { "class": "consumer" },
+    "selectable": { "class": "consumer" },
+    "selected": {
+      "class": "consumer",
+      "type": "bool?",
+      "default": null,
+      "reason": "A null parameter leaves Core in charge of selection.",
+      "docs": "The committed selection. Leave null for local Core toggling. Set a boolean for controlled selection and update it from OnMdSelect to accept a proposal."
+    },
+    "softDisabled": { "class": "consumer" },
+    "trailingIcon": { "class": "consumer", "docs": "Material Symbols icon name shown when the chip has no remove affordance." },
+    "variant": { "class": "consumer" }
+  },
+  "events": {
+    "mdClick": { "class": "command", "cancel": "none" },
+    "mdRemove": {
+      "class": "command",
+      "cancel": "always",
+      "docs": "Requests removal. The wrapper always prevents Core from removing its own host. Remove the chip from the keyed Razor collection to accept the request."
+    },
+    "mdSelect": { "class": "command", "cancel": "none", "docs": "Reports the new local selection or proposes the next selection when Selected is controlled." }
+  },
+  "slots": {
+    "": { "deferred": "Use Label for text. Arbitrary content requires a structured slot contract." },
+    "leading-icon": { "deferred": "Use Icon for a Core Material Symbol. Custom markup requires a structured slot contract." },
+    "trailing-icon": { "deferred": "Use TrailingIcon for a Core Material Symbol. Custom markup requires a structured slot contract." }
+  },
+  "methods": {}
+}

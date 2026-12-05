@@ -1,5 +1,5 @@
-import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
-import { Component, Fragment, Host, h, Prop, State, Event, EventEmitter, Element, AttachInternals } from '@stencil/core';
+import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate, suppressInteractionMotion } from '../../utils/initial-motion';
+import { Component, Fragment, Host, h, Prop, State, Event, EventEmitter, Element, AttachInternals, Watch } from '@stencil/core';
 import { LazyLoadingIndicator } from '../../utils/lazy-loading-indicator';
 import { triggerRipple } from '../../utils/ripple';
 import { withValidationReport } from '../../utils/form';
@@ -44,6 +44,10 @@ export interface MdButtonChangeDetail {
   value: string;
 }
 
+/**
+ * @slot leading-icon - Custom leading icon, replacing the icon property.
+ * @slot trailing-icon - Custom trailing icon, replacing the trailingIcon property.
+ */
 @Component({
   tag: 'md-button',
   styleUrls: ['../../utils/initial-motion.css', 'md-button.css'],
@@ -189,35 +193,42 @@ export class MdButton {
   @Event({ bubbles: true, composed: true })
   mdChange!: EventEmitter<MdButtonChangeDetail>;
 
-  @State() private hasSlottedLeadingIcon = false;
-  @State() private hasSlottedTrailingIcon = false;
+  @State() private slottedIcons = 0;
   @State() private pressed = false;
+  @State() private browserPresentation: 'live' | 'readout' | 'prepared' = 'live';
 
   private get isDisabled() {
     return this.disabled || this.softDisabled || this.loading;
   }
 
-  componentDidLoad() {
-    try {
-      const shadow = this.el.shadowRoot;
-      if (!shadow) return;
+  private get browserPending() {
+    return this.el.hasAttribute('data-awc-browser-pending');
+  }
 
-      const leadingSlot = shadow.querySelector('slot[name="leading-icon"]') as HTMLSlotElement | null;
-      const trailingSlot = shadow.querySelector('slot[name="trailing-icon"]') as HTMLSlotElement | null;
+  @Watch('data-awc-browser-pending')
+  @Watch('data-awc-button-prepared')
+  updateBrowserPresentation() {
+    const next = !this.browserPending ? 'live'
+      : this.el.hasAttribute('data-awc-button-prepared') ? 'prepared' : 'readout';
+    if (next === 'live' && this.browserPresentation !== 'live') suppressInteractionMotion(this.el);
+    this.browserPresentation = next;
+  }
 
-      leadingSlot?.addEventListener('slotchange', () => {
-        this.hasSlottedLeadingIcon = leadingSlot.assignedElements().length > 0;
-      });
-      trailingSlot?.addEventListener('slotchange', () => {
-        this.hasSlottedTrailingIcon = trailingSlot.assignedElements().length > 0;
-      });
-} finally {
-      completeInitialInteractionMotion(this);
+  private syncIconSlots = () => {
+    let icons = 0;
+    for (const child of this.el.children) {
+      if (child.slot === 'leading-icon') icons |= 1;
+      if (child.slot === 'trailing-icon') icons |= 2;
     }
+    this.slottedIcons = icons;
+  };
+
+  componentDidLoad() {
+    completeInitialInteractionMotion(this);
   }
 
   private handleClick = (e: MouseEvent) => {
-    if (this.isDisabled) { e.preventDefault(); return; }
+    if (this.browserPending || this.isDisabled) { e.preventDefault(); return; }
 
     // Compute the post-click toggle state up front so the detail
     // payload describes what *would* happen — listeners can then
@@ -250,6 +261,9 @@ export class MdButton {
        branch is taken on the raw prop — an unsafe URL must not silently fall
        through to submitting the form. Only the navigation itself is refused. */
     if (this.href) {
+      // A host router can handle the original click without vetoing the toggle.
+      // Also honor that decision for keyboard and programmatic activation.
+      if (e.defaultPrevented) return;
       /* A safe href renders a REAL <a> in the shadow root, and the browser
          owns activation from there — so do nothing here. That is what makes
          middle-click, cmd/ctrl-click and "copy link address" work, and it is
@@ -294,6 +308,7 @@ export class MdButton {
   };
 
   private handleKeyDown = (e: KeyboardEvent) => {
+    if (this.browserPending) return;
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
       if (!this.isDisabled) {
@@ -306,7 +321,7 @@ export class MdButton {
   };
 
   private handlePointerDown = () => {
-    if (!this.isDisabled) this.pressed = true;
+    if (!this.browserPending && !this.isDisabled) this.pressed = true;
   };
 
   private handlePointerUp = () => {
@@ -314,6 +329,7 @@ export class MdButton {
   };
 
   render() {
+    const pending = this.browserPresentation !== 'live';
     const isEffectivelyDisabled = this.isDisabled;
     const hasLeadingIcon = !!this.icon;
     const hasTrailingIcon = !!this.trailingIcon;
@@ -328,16 +344,21 @@ export class MdButton {
        context. Blanket noreferrer would also strip the Referer on ordinary
        same-tab navigation, quietly breaking referrer-based analytics. */
     const opensNewContext = !!this.target && this.target !== '_self';
+    const groupTabindex = this.groupTabindex !== null ? String(this.groupTabindex) : '0';
+    const content = this.browserPresentation !== 'readout'
+      ? this.renderContent(isEffectivelyDisabled)
+      : null;
 
     return (
       <Host
+        key="host"
         class={{
           'md-button': true,
           [`md-button--${this.variant}`]: true,
           [`md-button--${this.size}`]: true,
           [`md-button--${this.shape}`]: true,
-          'md-button--with-leading-icon': hasLeadingIcon || this.hasSlottedLeadingIcon,
-          'md-button--with-trailing-icon': hasTrailingIcon || this.hasSlottedTrailingIcon,
+          'md-button--with-leading-icon': hasLeadingIcon || !!(this.slottedIcons & 1),
+          'md-button--with-trailing-icon': hasTrailingIcon || !!(this.slottedIcons & 2),
           'md-button--disabled': this.disabled || this.softDisabled,
           'md-button--loading': this.loading,
           'md-button--toggle': this.toggle,
@@ -348,19 +369,20 @@ export class MdButton {
           'md-button--connected-right': this.connectedRight,
           'md-button--full-width': this.fullWidth,
         }}
-        role={this.roleOverride || (linkHref ? null : 'button')}
-        aria-disabled={isEffectivelyDisabled ? 'true' : 'false'}
-        aria-pressed={this.toggle ? String(this.selected) : undefined}
+        role={pending ? undefined : this.roleOverride || (linkHref ? null : 'button')}
+        aria-busy={!pending && this.loading ? "true" : undefined}
+        aria-disabled={pending ? undefined : String(isEffectivelyDisabled)}
+        aria-pressed={!pending && this.toggle ? String(this.selected) : undefined}
         tabindex={
           /* When a real anchor is rendered IT is the focusable element, so the
              host must not be a tab stop as well — otherwise every link button
              costs two presses of Tab and screen readers meet a button wrapping
              a link. */
-          linkHref
+          pending || linkHref
             ? null
             : this.disabled
               ? '-1'
-              : (this.groupTabindex !== null ? String(this.groupTabindex) : '0')
+              : groupTabindex
         }
         onClick={this.handleClick}
         onKeyDown={this.handleKeyDown}
@@ -369,7 +391,8 @@ export class MdButton {
         onPointerLeave={this.handlePointerUp}
         onPointerCancel={this.handlePointerUp}
       >
-        {linkHref ? (
+        <slot key="placeholder" name="awc-browser-placeholder"></slot>
+        {content && (linkHref ? (
           <a
             class="md-button__anchor"
             part="anchor"
@@ -377,36 +400,27 @@ export class MdButton {
             href={linkHref}
             target={this.target || undefined}
             rel={opensNewContext ? SAFE_LINK_REL : undefined}
-            tabindex={this.groupTabindex !== null ? String(this.groupTabindex) : '0'}
-            aria-disabled={isEffectivelyDisabled ? 'true' : null}
+            tabindex={groupTabindex}
           >
-            {this.renderContent(isEffectivelyDisabled, hasLeadingIcon, hasTrailingIcon)}
+            {content}
           </a>
         ) : (
-          this.renderContent(isEffectivelyDisabled, hasLeadingIcon, hasTrailingIcon)
-        )}
+          content
+        ))}
       </Host>
     );
   }
 
   /** Button innards, rendered either directly in the host or inside the
    *  anchor when `href` makes this a link. */
-  private renderContent(
-    isEffectivelyDisabled: boolean,
-    hasLeadingIcon: boolean,
-    hasTrailingIcon: boolean,
-  ) {
+  private renderContent(isEffectivelyDisabled: boolean) {
     return (
       <Fragment>
         {this.ripple && <md-ripple disabled={isEffectivelyDisabled}></md-ripple>}
         <span class="md-button__state-layer" part="state-layer" aria-hidden="true"></span>
-        <slot name="leading-icon">
-          {hasLeadingIcon && <span class="md-button__icon material-symbols-outlined" part="icon">{this.icon}</span>}
-        </slot>
+        {this.renderIcon('leading-icon', 'icon', this.icon)}
         <span class="md-button__label" part="label"><slot /></span>
-        <slot name="trailing-icon">
-          {hasTrailingIcon && <span class="md-button__trailing-icon material-symbols-outlined" part="trailing-icon">{this.trailingIcon}</span>}
-        </slot>
+        {this.renderIcon('trailing-icon', 'trailing-icon', this.trailingIcon)}
         {this.loading && (
           /* md-loading-indicator, not a hand-rolled ring: never ship a custom
              loading affordance where a library component exists. It is
@@ -428,8 +442,21 @@ export class MdButton {
     );
   }
 
+  private renderIcon(slot: 'leading-icon' | 'trailing-icon', part: 'icon' | 'trailing-icon', icon: string) {
+    return (
+      <slot name={slot} onSlotchange={this.syncIconSlots}>
+        {!!icon && <span class={`md-button__${part} material-symbols-outlined`} part={part}>{icon}</span>}
+      </slot>
+    );
+  }
+
   componentWillLoad() {
     beginInitialInteractionMotion(this);
+    this.updateBrowserPresentation();
+  }
+
+  componentWillRender() {
+    this.syncIconSlots();
   }
 
   componentDidRender() {

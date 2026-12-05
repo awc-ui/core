@@ -1,0 +1,31 @@
+{
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "hostAttributes": ["role", "aria-hidden", "aria-orientation", "aria-label"],
+  "properties": {
+    "anchor": { "class": "consumer" },
+    "variant": { "class": "consumer" },
+    "placement": { "class": "consumer" },
+    "quick": { "class": "consumer" },
+    "menuLabel": { "class": "consumer" },
+    "density": { "class": "consumer", "type": "int", "reason": "Core uses integer density levels -4 through 0." },
+    "open": { "deferred": "Use ShowAsync or CloseAsync. Core alone owns the native open state." }
+  },
+  "events": {
+    "mdOpen": { "class": "command", "cancel": "none", "parameterless": true },
+    "mdClose": {
+      "class": "command", "cancel": "none", "parameterless": true,
+      "docs": "Raised after Core confirms the exit has completed."
+    }
+  },
+  "slots": {
+    "": { "deferred": "Use direct MdFabMenuItem declarations." }
+  },
+  "methods": {
+    "show": { "deferred": "Use the managed ShowAsync method to open through the Shell lifecycle." },
+    "close": { "deferred": "Use the managed CloseAsync method to request closure through the Shell lifecycle." },
+    "whenClosed": { "deferred": "Use OnMdClose to observe native exit completion before removing the menu." }
+  }
+}

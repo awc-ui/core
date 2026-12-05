@@ -46,7 +46,7 @@ describe('md-snackbar · ARIA contract', () => {
       components: COMPONENTS,
       html: `<md-snackbar open message="Saved"></md-snackbar>`,
     });
-    const host = page.root!;
+    const host = page.root!.shadowRoot!.querySelector('.md-snackbar__announcement')!;
     expect(host.getAttribute('role')).toBe('status');
     expect(host.getAttribute('aria-live')).toBe('polite');
     expect(host.getAttribute('aria-atomic')).toBe('true');
@@ -57,7 +57,7 @@ describe('md-snackbar · ARIA contract', () => {
       components: COMPONENTS,
       html: `<md-snackbar open message="Failed" politeness="assertive"></md-snackbar>`,
     });
-    const host = page.root!;
+    const host = page.root!.shadowRoot!.querySelector('.md-snackbar__announcement')!;
     expect(host.getAttribute('role')).toBe('alert');
     expect(host.getAttribute('aria-live')).toBe('assertive');
   });

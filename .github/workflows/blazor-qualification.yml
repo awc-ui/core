@@ -1,0 +1,320 @@
+name: Blazor qualification
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: Optional lockstep stable or prerelease version for the exact NuGet artifact
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  blazor:
+    name: Blazor (script, .NET, package content, browsers)
+    runs-on: ubuntu-latest
+    # Hosted baseline: ~37m preparation + ~70m regular browser matrix, then
+    # serial identity/SSR checks. Official candidates also build/test Core.
+    # Keep room for diagnostics after the separately bounded browser step.
+    timeout-minutes: 180
+    defaults:
+      run:
+        # bash with -eo pipefail, so `cmd | tee` keeps the command's exit code.
+        shell: bash
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+      DOTNET_NOLOGO: '1'
+      AWC_BLAZOR_QUALIFICATION_PACKAGES: ${{ github.workspace }}/packages/blazor/artifacts/packages
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: |
+          echo "BLAZOR_LOGS=$RUNNER_TEMP/blazor-logs" >> "$GITHUB_ENV"
+          mkdir -p "$RUNNER_TEMP/blazor-logs"
+          pnpm install --frozen-lockfile 2>&1 | tee "$RUNNER_TEMP/blazor-logs/install.log"
+
+      - name: Build lockstep Core for the candidate version
+        if: inputs.version != ''
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          python3 packages/blazor/scripts/official-release.py version "$RELEASE_VERSION"
+          for package in core tokens react vue angular svelte theme mcp; do
+            (cd "packages/$package" && npm pkg set "version=$RELEASE_VERSION")
+          done
+          node packages/blazor/scripts/sync-version.mjs --release
+          pnpm --filter @awc-ui/core build 2>&1 | tee "$BLAZOR_LOGS/core-build.log"
+          pnpm --filter @awc-ui/core size 2>&1 | tee "$BLAZOR_LOGS/core-size.log"
+          pnpm --filter @awc-ui/core test:ssr 2>&1 | tee "$BLAZOR_LOGS/core-ssr.log"
+          pnpm --filter @awc-ui/core exec puppeteer browsers install chrome-headless-shell
+          pnpm --filter @awc-ui/core test:motion 2>&1 | tee "$BLAZOR_LOGS/core-motion.log"
+
+      - name: Download core dist
+        if: inputs.version == ''
+        uses: actions/download-artifact@v4
+        with:
+          name: core-dist
+          path: packages/core/
+
+      - name: Set up .NET (SDK from global.json, plus the 11.0 runtime)
+        # global.json pins the SDK for the build. The 11.0.1xx install adds the
+        # .NET 11 SDK (which carries the .NET 11 runtime that test-on-runtime.mjs
+        # runs the tests on); the global.json pin keeps selecting SDK 10.0.404
+        # for every build.
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: packages/blazor/global.json
+          dotnet-version: 11.0.1xx
+
+      - name: .NET information
+        run: dotnet --info 2>&1 | tee "$BLAZOR_LOGS/dotnet-info.log"
+
+      - name: Script, laboratory and ownership tests
+        run: |
+          pnpm --filter @awc-ui/blazor test 2>&1 | tee "$BLAZOR_LOGS/blazor-test.log"
+          pnpm --filter @awc-ui/test-blazor test 2>&1 | tee "$BLAZOR_LOGS/test-blazor-test.log"
+          pnpm --filter @awc-ui/blazor check:owners 2>&1 | tee "$BLAZOR_LOGS/check-owners.log"
+
+      - name: Build and test .NET
+        run: |
+          pnpm --filter @awc-ui/blazor build:dotnet 2>&1 | tee "$BLAZOR_LOGS/build-dotnet.log"
+          pnpm --filter @awc-ui/blazor test:dotnet 2>&1 | tee "$BLAZOR_LOGS/test-dotnet.log"
+
+      - name: Run the .NET tests on the 11.0 runtime
+        run: node packages/blazor/scripts/test-on-runtime.mjs 11 2>&1 | tee "$BLAZOR_LOGS/test-on-runtime-11.log"
+
+      - name: Pack and check package content
+        env:
+          AWC_BLAZOR_PACKAGE_COMMIT: ${{ inputs.version != '' && github.sha || '' }}
+        run: |
+          pnpm --filter @awc-ui/blazor pack:dotnet 2>&1 | tee "$BLAZOR_LOGS/pack-dotnet.log"
+          (cd packages/blazor/artifacts/packages && sha256sum ./*.nupkg ./*.snupkg > SHA256SUMS)
+
+      - name: Install Blazor test browsers
+        run: pnpm --filter @awc-ui/blazor exec playwright install --with-deps chromium firefox webkit 2>&1 | tee "$BLAZOR_LOGS/playwright-install.log"
+
+      - name: Verify initial catalog accessibility before bootstrap
+        run: pnpm --filter @awc-ui/blazor test:ssr-accessibility 2>&1 | tee "$BLAZOR_LOGS/catalog-ssr-accessibility.log"
+
+      - name: Install browser for Core chart prerender checks
+        run: pnpm --filter @awc-ui/core exec puppeteer browsers install chrome-headless-shell 2>&1 | tee "$BLAZOR_LOGS/chart-browser-install.log"
+
+      - name: Verify Core chart prerender geometry and responsive adoption
+        env:
+          CHART_PRERENDER_ARTIFACTS: ${{ runner.temp }}/core-chart-prerender
+        run: pnpm --filter @awc-ui/core test:charts:prerender 2>&1 | tee "$BLAZOR_LOGS/chart-prerender.log"
+
+      - name: Verify initial soft-disabled CSS states
+        run: pnpm --filter @awc-ui/core test:prerender:states 2>&1 | tee "$BLAZOR_LOGS/soft-disabled-prerender.log"
+
+      - name: Upload Core chart prerender evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: blazor-core-chart-prerender
+          path: ${{ runner.temp }}/core-chart-prerender
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Verify Core constructor version metadata in production browser assets
+        run: pnpm --filter @awc-ui/core test:definition-version 2>&1 | tee "$BLAZOR_LOGS/core-definition-version.log"
+
+      - name: Publish and exercise a packed NuGet consumer
+        run: |
+          shopt -s nullglob
+          packages=(packages/blazor/artifacts/packages/Awc.Blazor.[0-9]*.nupkg)
+          test "${#packages[@]}" -eq 1
+          mkdir -p "$RUNNER_TEMP/blazor-consumer-profiles/full"
+          python3 packages/blazor/consumer/run.py --package "${packages[0]}" \
+            --scratch-parent "$RUNNER_TEMP/blazor-consumer-profiles/full" --qualify-browser \
+            --browser-engine chromium --browser-engine firefox --browser-engine webkit 2>&1 | tee "$BLAZOR_LOGS/packed-consumer.log"
+
+      - name: Link packed consumer deployment and culture results
+        run: |
+          shopt -s nullglob
+          packages=(packages/blazor/artifacts/packages/Awc.Blazor.[0-9]*.nupkg)
+          test "${#packages[@]}" -eq 1
+          profiles="$RUNNER_TEMP/blazor-consumer-profiles"
+          mkdir -p "$profiles"
+          common=(--package "${packages[0]}" --scratch-parent "$profiles" --qualify-browser --mode Server)
+          engines=(--browser-engine chromium --browser-engine firefox --browser-engine webkit)
+          python3 packages/blazor/consumer/run.py "${common[@]}" "${engines[@]}" \
+            --base-path /portal --interactivity-scope global 2>&1 | tee "$BLAZOR_LOGS/packed-global-portal.log"
+          python3 packages/blazor/consumer/run.py "${common[@]}" "${engines[@]}" \
+            --runtime-host "$(command -v dotnet)" 2>&1 | tee "$BLAZOR_LOGS/packed-net11.log"
+          for mode in Server WebAssembly; do
+            for culture in ar-SA cs-CZ de-DE; do
+              python3 packages/blazor/consumer/run.py --package "${packages[0]}" --scratch-parent "$profiles" \
+                --qualify-browser --mode "$mode" "${engines[@]}" --culture "$culture" \
+                2>&1 | tee "$BLAZOR_LOGS/packed-$mode-$culture.log"
+            done
+          done
+
+      - name: Verify enhanced SSR navigation with the .NET 11 browser runtime
+        run: |
+          shopt -s nullglob
+          packages=(packages/blazor/artifacts/packages/Awc.Blazor.[0-9]*.nupkg)
+          ssr=(packages/blazor/artifacts/packages/Awc.Blazor.Ssr.[0-9]*.nupkg)
+          test "${#packages[@]}" -eq 1
+          test "${#ssr[@]}" -eq 1
+          profiles="$RUNNER_TEMP/blazor-consumer-profiles"
+          for mode in Server WebAssembly Auto; do
+            python3 packages/blazor/consumer/run-ssr.py --package "${packages[0]}" --ssr-package "${ssr[0]}" \
+              --scratch-parent "$profiles" --base-path /portal --mode "$mode" \
+              --target-framework net11.0 --qualify-browser 2>&1 | tee "$BLAZOR_LOGS/packed-ssr-net11-$mode.log"
+          done
+
+      - name: Publish and exercise the private SSR consumer
+        run: |
+          shopt -s nullglob
+          packages=(packages/blazor/artifacts/packages/Awc.Blazor.[0-9]*.nupkg)
+          ssr=(packages/blazor/artifacts/packages/Awc.Blazor.Ssr.[0-9]*.nupkg)
+          test "${#packages[@]}" -eq 1
+          test "${#ssr[@]}" -eq 1
+          profiles="$RUNNER_TEMP/blazor-consumer-profiles"
+          python3 packages/blazor/consumer/run-ssr.py --package "${packages[0]}" --ssr-package "${ssr[0]}" \
+            --scratch-parent "$profiles" --base-path /portal --qualify-browser \
+            --qualify-health --qualify-csp 2>&1 | tee "$BLAZOR_LOGS/packed-ssr.log"
+          for mode in WebAssembly Auto; do
+            python3 packages/blazor/consumer/run-ssr.py --package "${packages[0]}" --ssr-package "${ssr[0]}" \
+              --scratch-parent "$profiles" --base-path /portal --mode "$mode" \
+              --qualify-browser --qualify-csp --full-navigation-only 2>&1 | tee "$BLAZOR_LOGS/packed-ssr-$mode-full.log"
+            python3 packages/blazor/consumer/run-ssr.py --package "${packages[0]}" --ssr-package "${ssr[0]}" \
+              --scratch-parent "$profiles" --base-path /portal --mode "$mode" \
+              --qualify-browser --persistent-renderer-root 2>&1 | tee "$BLAZOR_LOGS/packed-ssr-$mode-persistent-root.log"
+          done
+          for mode in Server WebAssembly Auto; do
+            python3 packages/blazor/consumer/run-ssr.py --package "${packages[0]}" --ssr-package "${ssr[0]}" \
+              --scratch-parent "$profiles" --base-path /portal --mode "$mode" --prerender-off \
+              --qualify-browser 2>&1 | tee "$BLAZOR_LOGS/packed-ssr-$mode-prerender-off.log"
+          done
+          python3 packages/blazor/consumer/run.py --package "${packages[0]}" \
+            --scratch-parent "$profiles" --qualify-csp \
+            --browser-engine chromium --browser-engine firefox --browser-engine webkit 2>&1 | tee "$BLAZOR_LOGS/packed-browser-csp.log"
+          python3 packages/blazor/consumer/run-ssr.py --package "${packages[0]}" --ssr-package "${ssr[0]}" \
+            --scratch-parent "$profiles" --qualify-browser 2>&1 | tee "$BLAZOR_LOGS/packed-ssr-root-server.log"
+          for mode in WebAssembly Auto; do
+            python3 packages/blazor/consumer/run-ssr.py --package "${packages[0]}" --ssr-package "${ssr[0]}" \
+              --scratch-parent "$profiles" --mode "$mode" --qualify-browser --full-navigation-only \
+              2>&1 | tee "$BLAZOR_LOGS/packed-ssr-root-$mode-full.log"
+            python3 packages/blazor/consumer/run-ssr.py --package "${packages[0]}" --ssr-package "${ssr[0]}" \
+              --scratch-parent "$profiles" --mode "$mode" --qualify-browser --persistent-renderer-root \
+              2>&1 | tee "$BLAZOR_LOGS/packed-ssr-root-$mode-persistent.log"
+          done
+          node packages/blazor/scripts/qualification-report.mjs consumer "$profiles" "$profiles/qualification-results.json"
+
+      - name: Publish and exercise the catalog with and without Core prerender
+        run: |
+          shopt -s nullglob
+          packages=(packages/blazor/artifacts/packages/Awc.Blazor.[0-9]*.nupkg)
+          ssr=(packages/blazor/artifacts/packages/Awc.Blazor.Ssr.[0-9]*.nupkg)
+          test "${#packages[@]}" -eq 1
+          test "${#ssr[@]}" -eq 1
+          profiles="$RUNNER_TEMP/blazor-consumer-profiles"
+          python3 packages/blazor/consumer/run-catalog.py --package "${packages[0]}" \
+            --scratch-parent "$profiles" \
+            --browser-engine chromium --browser-engine firefox --browser-engine webkit \
+            2>&1 | tee "$BLAZOR_LOGS/packed-catalog.log"
+          for mount in "" /portal; do
+            python3 packages/blazor/consumer/run-catalog.py --package "${packages[0]}" \
+              --ssr-package "${ssr[0]}" --prerender --scratch-parent "$profiles" --base-path "$mount" \
+              --browser-engine chromium --browser-engine firefox --browser-engine webkit \
+              2>&1 | tee "$BLAZOR_LOGS/packed-catalog-prerender${mount//\//-}.log"
+          done
+
+      - name: Publish the laboratory using the exact NuGet archives
+        run: |
+          python3 packages/blazor/consumer/publish-lab.py \
+            --packages "$AWC_BLAZOR_QUALIFICATION_PACKAGES" --output-root "$RUNNER_TEMP/packed-blazor-lab" \
+            2>&1 | tee "$BLAZOR_LOGS/lab-publish.log"
+          echo "AWC_BLAZOR_PUBLISHED_DIR=$RUNNER_TEMP/packed-blazor-lab/publish" >> "$GITHUB_ENV"
+
+      - name: Browser tests (Chromium, Firefox, WebKit)
+        timeout-minutes: 110
+        run: pnpm --filter @awc-ui/blazor test:browser 2>&1 | tee "$BLAZOR_LOGS/test-browser.log"
+
+      - name: Generate Blazor catalog coverage
+        run: |
+          browser=packages/blazor/test-results/qualification-results.json
+          consumer="$RUNNER_TEMP/blazor-consumer-profiles/qualification-results.json"
+          node packages/blazor/scripts/catalog-coverage.mjs --results "$browser" --results "$consumer" \
+            > "$RUNNER_TEMP/blazor-consumer-profiles/catalog-coverage.json"
+          node packages/blazor/scripts/catalog-coverage.mjs --results "$browser" --results "$consumer" --markdown \
+            > "$RUNNER_TEMP/blazor-consumer-profiles/catalog-summary.md"
+
+      - name: Upload Blazor qualification evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: blazor-qualification
+          path: |
+            packages/blazor/test-results/qualification-results.json
+            packages/blazor/test-results/select-ssr-report.json
+            packages/blazor/artifacts/packages/*.nupkg
+            packages/blazor/artifacts/packages/*.snupkg
+            packages/blazor/artifacts/packages/SHA256SUMS
+            ${{ runner.temp }}/packed-blazor-lab/publish/awc-qualification-package-digests.json
+            ${{ runner.temp }}/blazor-consumer-profiles/qualification-results.json
+            ${{ runner.temp }}/blazor-consumer-profiles/catalog-coverage.json
+            ${{ runner.temp }}/blazor-consumer-profiles/catalog-summary.md
+            ${{ runner.temp }}/blazor-consumer-profiles/**/browser-result.json
+            ${{ runner.temp }}/blazor-consumer-profiles/**/browser-csp-result.json
+            ${{ runner.temp }}/blazor-consumer-profiles/**/ssr-*.json
+            ${{ runner.temp }}/blazor-consumer-profiles/**/catalog-*.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Stage exact qualified archives for official promotion
+        if: inputs.version != ''
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
+        run: |
+          python3 packages/blazor/scripts/official-release.py stage \
+            --packages "$AWC_BLAZOR_QUALIFICATION_PACKAGES" \
+            --output "$RUNNER_TEMP/blazor-official-release" --version "$RELEASE_VERSION" \
+            --repository "$GITHUB_REPOSITORY" --repository-id "$GITHUB_REPOSITORY_ID" \
+            --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" --sha "$GITHUB_SHA"
+
+      - name: Upload exact official promotion bundle
+        if: inputs.version != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: blazor-official-release-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/blazor-official-release/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload failure logs
+        timeout-minutes: 10
+        uses: actions/upload-artifact@v4
+        if: failure() || cancelled()
+        with:
+          name: blazor-failure-logs
+          path: |
+            ${{ runner.temp }}/blazor-logs/
+            packages/blazor/TestResults/
+            packages/blazor/test-results/
+            packages/blazor/playwright-report/
+            ${{ runner.temp }}/blazor-consumer/**/browser-result.json
+            ${{ runner.temp }}/blazor-consumer/**/server.log
+            ${{ runner.temp }}/blazor-consumer/**/setup.patch
+            ${{ runner.temp }}/blazor-consumer-profiles/**/browser-result.json
+            ${{ runner.temp }}/blazor-consumer-profiles/**/browser-csp-result.json
+            ${{ runner.temp }}/blazor-consumer-profiles/**/ssr-*.json
+            ${{ runner.temp }}/blazor-consumer-profiles/**/catalog-*.json
+            ${{ runner.temp }}/blazor-consumer-profiles/awc-catalog-delivery-*/browser.log
+            ${{ runner.temp }}/blazor-consumer-profiles/awc-catalog-delivery-*/server.log
+            ${{ runner.temp }}/blazor-consumer-profiles/awc-catalog-delivery-*/*-failure.png
+            ${{ runner.temp }}/blazor-consumer-profiles/awc-catalog-delivery-*/*-failure.json
+            ${{ runner.temp }}/blazor-consumer-profiles/awc-catalog-delivery-*/*-catalog-initial.html
+          if-no-files-found: ignore
+          retention-days: 7

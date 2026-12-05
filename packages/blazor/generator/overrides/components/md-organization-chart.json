@@ -1,0 +1,36 @@
+{
+  "$comment": "BMAD 13.3. AD-4 Shell with a typed hierarchical data projection. The chart callback and native reference policy follows Story 13.1.",
+  "mode": "shell",
+  "base": "MdComponentBase",
+  "support": "server-prerender",
+  "prerender": false,
+  "properties": {
+    "collapseLabel": { "class": "consumer" },
+    "collapsible": { "class": "consumer" },
+    "density": { "class": "consumer", "type": "int", "reason": "Core consumes integral density levels from -4 through 0." },
+    "expandLabel": { "class": "consumer" },
+    "label": { "class": "consumer" },
+    "nodes": { "deferred": "Use the typed managed Nodes parameter and bounded hierarchical snapshot rather than the Core JSON-or-array union." },
+    "orientation": { "class": "consumer" },
+    "selectedIds": { "class": "core-owned" },
+    "selectionMode": { "class": "consumer" }
+  },
+  "events": {
+    "mdNodeToggle": {
+      "class": "command",
+      "cancel": "none",
+      "detail": "{ id: string; expanded: boolean }",
+      "reason": "Identify the registered node by stable ID without returning a native object."
+    },
+    "mdSelectionChange": {
+      "class": "command",
+      "cancel": "none",
+      "detail": "{ id: string; selectedIds: string[] }",
+      "reason": "Identify the registered node and selection by stable IDs."
+    }
+  },
+  "slots": {
+    "empty": { "deferred": "The preview uses Core's native empty state. Razor slot fragments remain deferred after Story 5.5." }
+  },
+  "methods": {}
+}

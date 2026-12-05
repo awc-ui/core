@@ -16,7 +16,7 @@
     },
     {
       "name": "data",
-      "attribute": "",
+      "attribute": "data",
       "type": "MdChartDatum[]",
       "default": "[]",
       "reflect": false,
@@ -40,7 +40,7 @@
     },
     {
       "name": "range",
-      "attribute": "",
+      "attribute": "range",
       "type": "MdChartRangeDatum[]",
       "default": "",
       "reflect": false,
@@ -112,7 +112,7 @@
     },
     {
       "name": "pointSymbols",
-      "attribute": "",
+      "attribute": "point-symbols",
       "type": "Record<number, MdChartSymbol | string>",
       "default": "",
       "reflect": false,
@@ -120,7 +120,7 @@
     },
     {
       "name": "pointColors",
-      "attribute": "",
+      "attribute": "point-colors",
       "type": "Record<number, MdChartColorRole | string>",
       "default": "",
       "reflect": false,
@@ -128,7 +128,7 @@
     },
     {
       "name": "pointWidths",
-      "attribute": "",
+      "attribute": "point-widths",
       "type": "Record<number, number>",
       "default": "",
       "reflect": false,

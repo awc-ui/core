@@ -1,0 +1,8 @@
+@page "/md-breadcrumbs-experimental"
+@page "/md-breadcrumbs-experimental/{Destination}"
+
+<Awc.Blazor.Prototype.Components.CatalogExamples.MdBreadcrumbsExperimentalLab Destination="@Destination" @rendermode="@(new InteractiveServerRenderMode(prerender: false))" />
+
+@code {
+    [Parameter] public string? Destination { get; set; }
+}

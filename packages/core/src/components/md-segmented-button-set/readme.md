@@ -47,7 +47,7 @@ its position so the fused container renders correct end caps.
 | Several at once, and clicking again clears a choice | `multiselect` → `role="group"` |
 | Compact rows | `density="-1"`…`"-4"` (0 = 40px, −4 = 24px) |
 | Hide the selected checkmark | `no-checkmark` on the children |
-| Pre-select an option | `selected` on that child |
+| Pre-select an option | `selected` on that child, or assign the set’s `value` property |
 
 ## API contract
 
@@ -62,6 +62,7 @@ its position so the fused container renders correct end caps.
 | Prop | Attribute | Type | Default | Purpose |
 |---|---|---|---|---|
 | `multiselect` | `multiselect` | `boolean` | `false` | Allow several selections, and allow clearing one |
+| `value` | — | `string[] \| null` | `null` | Selection model for direct children with unique, nonempty values |
 | `density` | `density` | `-1` … `-4` | `0` | 0 = 40px, −1 = 36px, −2 = 32px, −3 = 28px, −4 = 24px |
 
 Rung `0` is the uncompacted default and has no CSS rule, so `density="0"` does
@@ -82,33 +83,28 @@ ancestor. Use `style="--md-sys-density-scale: 0"` for that.
 
 ### Behavioral contract worth knowing
 
-- The set **owns selection.** A segment never toggles itself: it emits an
-  internal `mdSegmentClick`, and the set writes `selected` — on the clicked
-  segment in `multiselect`, or on the clicked one and off every sibling in
-  single-select — then emits `mdChange` with the full snapshot.
-- **Single-select cannot be emptied by clicking.** Clicking the already-selected
-  segment re-selects it and re-emits the same array. Only `multiselect` lets a
-  click clear a choice, so only there can `mdChange` carry `[]`.
-- `mdChange` fires on **every** activation, including one that leaves the
-  selection unchanged. It never fires on mount.
-- The set consumes the children's `mdSegmentClick` and calls
-  `stopPropagation()`, so that event never reaches your listeners.
-- It writes `segmentIndex`, `segmentTotal`, `segmentDensity`, and
-  `segmentMultiselect` onto each child so they can render the correct end caps
-  and checkbox/radio role. **Never set those yourself.**
-- Those stamps are applied on load and whenever `multiselect` or `density`
-  changes — there is no mutation observer. Segments appended later are clickable
-  but keep a stale `segmentIndex` / `segmentTotal`, so render the full set of
-  segments up front (M3 caps it at five anyway).
-- `role` is `radiogroup` in single-select, `group` in `multiselect`. Give the
-  set an `aria-label`; it has no naming prop, so the plain attribute is used.
-- There is **no roving tabindex**: every enabled segment is its own Tab stop.
-  Arrow keys move between segments (and select in single-select) — see
-  [`md-segmented-button`](../md-segmented-button).
-- Set the initial selection with `selected` on a child, not on the set — the set
-  has no `value` prop, and nothing is selected by default.
-- Layout is an inline grid of equal-width columns, so every segment is as wide
-  as the widest one and the set shrink-wraps its content rather than stretching.
+- Use direct `md-segmented-button` children. The set updates positions, density
+  and accessibility when its membership or mode changes.
+- In the default `value = null` mode, use `selected` on children for initial
+  selection. Assign an array to the set’s JavaScript `value` property for
+  programmatic control. Assign `[]` to clear the selection. Assigning `null`
+  keeps the current selection and returns control of initial state to the children.
+- In single-select, the first direct member in DOM order whose key appears in
+  the array is selected. In multiselect, each matching member is selected.
+  Missing keys stay in the model until a user changes the selection. A selection
+  change replaces the model with the selected keys in DOM order.
+- Use `mdChange` to read the selected values after a segment activates.
+  Activating an already-selected single-select segment still emits `mdChange`.
+  Model assignments and membership changes are silent.
+- Give the set an `aria-label`. Single-select uses a `radiogroup` with one Tab
+  stop and multiselect uses a `group` with a Tab stop on each focusable segment.
+  Arrow keys wrap, and Home and End move to the first and last focusable segments.
+  Navigation also selects in single-select when the destination can be activated.
+  Hard-disabled segments are skipped. Soft-disabled segments can receive focus
+  and cannot be activated.
+- The set shrink-wraps an inline row. Columns share available space and
+  preserve each segment's label width. If the labels need more room, the row
+  scrolls inside the set.
 
 ---
 
@@ -175,10 +171,9 @@ Sourced from [M3 · Segmented buttons · Guidelines](https://m3.material.io/comp
 | ❌ Wrong | ✅ Right | Why |
 |---|---|---|
 | Six or more segments | Cap at five, or use `md-chip` / `md-select` | M3's hard limit for this component. |
-| `<md-segmented-button-set value="week">` | Put `selected` on the child | The set has no `value` prop. |
+| `<md-segmented-button-set value="week">` | Assign `set.value = ['week']` in JavaScript | The model is a property. |
 | Setting `segment-index` / `segment-total` by hand | Let the set stamp them | Set-owned; wrong values break the end caps. |
-| Wrapping children in a `<div>` for layout | Keep them direct children | The set is an `inline-grid` with `grid-auto-columns: 1fr`, so only direct children become equal-width columns — a wrapper collapses everything inside it into one column. (Seam collapsing still works, since the set finds segments with a deep `querySelectorAll`.) |
-| Appending segments after first render | Render them all up front | The stamps are not re-applied automatically, so end caps go stale. |
+| Wrapping children in a `<div>` for layout | Keep them direct children | Only direct children become columns and participate in selection. |
 | Expecting single-select to become empty | Guard only in `multiselect` | A single-select click always ends with exactly one selection. |
 | Assuming `mdChange` means the selection differed | Compare against your own state | It fires on every activation, including a no-op re-click. |
 | Using it for tabs | `md-tabs` | Segmented buttons choose a state, not a panel. |
@@ -193,8 +188,6 @@ Sourced from [M3 · Segmented buttons · Guidelines](https://m3.material.io/comp
 - `radiogroup` (single) / `group` (multi). Give the **set** an `aria-label`
   naming what it controls — the children name themselves via their labels.
 - Icon-only segments need their own `aria-label`.
-- Every enabled segment is a Tab stop (there is no roving tabindex), and arrow
-  keys also move between segments, selecting as they go in single-select.
 - The selected segment shows a checkmark by default, so selection isn't
   conveyed by color alone. Think twice before `no-checkmark`, especially in
   multiselect.
@@ -209,8 +202,7 @@ overrides the rung the set stamps.
 
 **i18n** — translate child `label`s. Translated labels vary in length and M3
 requires similar-length, non-wrapping labels: re-check the set per locale.
-Because the columns are equal-width, the widest translation sets the width of
-every segment.
+On narrow layouts, users can scroll the row to reach longer labels.
 
 ## Related components
 
@@ -240,13 +232,14 @@ md-segmented-button-set.brand {
 | ------------- | ------------- | ------------------------------------------------------------- | --------------------------- | ------- |
 | `density`     | `density`     | Density: 0 = 40px, -1 = 36px, -2 = 32px, -3 = 28px, -4 = 24px | `-1 \| -2 \| -3 \| -4 \| 0` | `0`     |
 | `multiselect` | `multiselect` | Single-select or multi-select mode                            | `boolean`                   | `false` |
+| `value`       | —             | Selection model for direct segments                          | `string[] \| null`         | `null`  |
 
 
 ## Events
 
 | Event      | Description                                           | Type                    |
 | ---------- | ----------------------------------------------------- | ----------------------- |
-| `mdChange` | Fires when the set of selected segment values changes | `CustomEvent<string[]>` |
+| `mdChange` | Reports the selection after each segment activation. | `CustomEvent<string[]>` |
 
 
 ----------------------------------------------

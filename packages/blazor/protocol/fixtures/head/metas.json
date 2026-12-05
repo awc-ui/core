@@ -1,0 +1,6 @@
+{
+  "$comment": "The three metas MdHead renders (Story 1.11, AD-8, AD-10, AD-26), by meta name. Each member is the meta's content: one compact JSON object, written here byte for byte as MdHead writes it (Utf8JsonWriter, default escaping), so each member's raw text is the expected content. awc-compat is the Compatibility-set version file's line without its LF, keys in its order, here for the fixture version 0.0.0-fixture and protocol 3. awc-config and awc-strings are the defaults: each wait ceiling in whole milliseconds, and the UI strings the capture module shows. Awc.Blazor.Tests (Head/MdHeadTests.cs) checks MdHead against it; Story 1.12's script tests parse it.",
+  "awc-compat": {"library":"0.0.0-fixture","core":"0.0.0-fixture","protocol":3},
+  "awc-config": {"submitFlushMs":1000,"assetFailureMs":10000,"assetSlowMs":2000,"abandonmentMs":30000,"serverRenderMs":2000},
+  "awc-strings": {"slow":"Still loading","failed":"Could not load","retry":"Retry","unsavedInput":"Unsaved input","editTooLarge":"This edit is too large to save. Shorten the text and try again.","reloadWarning":"Retry reloads the page and may discard unsaved input.","pending":"Pending"}
+}

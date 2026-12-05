@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(AwcQualificationLabAssets)' != ''">
+    <Content Remove="wwwroot/awc/**" />
+    <Content Include="$(AwcQualificationLabAssets)/**/*" Link="wwwroot/awc/%(RecursiveDir)%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../client/Awc.Blazor.Prototype.Client.csproj" />
+    <ProjectReference Include="../../../packages/blazor/src/Awc.Blazor.Ssr/Awc.Blazor.Ssr.csproj" Condition="'$(AwcQualificationVersion)' == ''" />
+    <PackageReference Include="Awc.Blazor.Ssr" Version="[$(AwcQualificationVersion)]" Condition="'$(AwcQualificationVersion)' != ''" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.15" />
+  </ItemGroup>
+</Project>

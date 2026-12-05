@@ -1,0 +1,15 @@
+{
+  "$comment": "The closed AD-22 control-channel catalog (a frozen interface, AD-20). Both test suites assert that their protocol version, kind lists, and enum wire values equal this file, and that every kind has a valid fixture in messages/.",
+  "protocol": 3,
+  "toScript": ["connected","snapshot","value","outcome","submitDecision","methodCall"],
+  "toDotNet": ["edit","command","notification","nonEdit","submitRequested","submitAbandoned","methodResult","diagnostic"],
+  "enums": {
+    "verbosity": ["error","warning","information","debug","none"],
+    "valueDirective": ["apply","ackOnly"],
+    "outcomeKind": ["accepted","rejected","superseded","cancelled","disposed","retryable"],
+    "submitDecision": ["release","hold"],
+    "nonEditSource": ["formReset","stateRestore","coreMethod","structure"],
+    "methodResultStatus": ["ok","notReady","error"],
+    "diagnosticScope": ["page"]
+  }
+}

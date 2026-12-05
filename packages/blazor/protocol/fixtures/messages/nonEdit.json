@@ -1,0 +1,38 @@
+{
+  "$comment": "Golden fixtures for `nonEdit`. Each valid message parses and re-serializes to JSON structurally equal to `canonical` when present, else to itself. Each invalid text is rejected by both suites, which both report `member` as where it failed; a `dotnetOnly` entry (a duplicate member name, which JSON.parse cannot see) is checked by the .NET suite only.",
+  "type": "nonEdit",
+  "direction": "toDotNet",
+  "valid": [
+    {"name":"source formReset","message":{"type":"nonEdit","source":"formReset","value":""}},
+    {"name":"source stateRestore","message":{"type":"nonEdit","source":"stateRestore","value":["a"]}},
+    {"name":"source coreMethod","message":{"type":"nonEdit","source":"coreMethod","value":null}},
+    {"name":"source structure","message":{"type":"nonEdit","source":"structure","value":1,"revision":2}},
+    {"name":"structure at revision 0","message":{"type":"nonEdit","source":"structure","value":1,"revision":0}},
+    {"name":"null revision with formReset reads as absent","message":{"type":"nonEdit","source":"formReset","value":"","revision":null},"canonical":{"type":"nonEdit","source":"formReset","value":""}}
+  ],
+  "invalid": [
+    {"name":"missing source","direction":"toDotNet","member":"nonEdit.source","json":"{\"type\":\"nonEdit\",\"value\":\"\"}"},
+    {"name":"source null","direction":"toDotNet","member":"nonEdit.source","json":"{\"type\":\"nonEdit\",\"source\":null,\"value\":\"\"}"},
+    {"name":"source unknown","direction":"toDotNet","member":"nonEdit.source","json":"{\"type\":\"nonEdit\",\"source\":\"unknown\",\"value\":\"\"}"},
+    {"name":"source in the wrong case","direction":"toDotNet","member":"nonEdit.source","json":"{\"type\":\"nonEdit\",\"source\":\"FormReset\",\"value\":\"\"}"},
+    {"name":"source as a number","direction":"toDotNet","member":"nonEdit.source","json":"{\"type\":\"nonEdit\",\"source\":0,\"value\":\"\"}"},
+    {"name":"missing value","direction":"toDotNet","member":"nonEdit.value","json":"{\"type\":\"nonEdit\",\"source\":\"formReset\"}"},
+    {"name":"value an object","direction":"toDotNet","member":"nonEdit.value","json":"{\"type\":\"nonEdit\",\"source\":\"formReset\",\"value\":{}}"},
+    {"name":"value an array of numbers","direction":"toDotNet","member":"nonEdit.value","json":"{\"type\":\"nonEdit\",\"source\":\"formReset\",\"value\":[1]}"},
+    {"name":"value an array with null","direction":"toDotNet","member":"nonEdit.value","json":"{\"type\":\"nonEdit\",\"source\":\"formReset\",\"value\":[\"a\",null]}"},
+    {"name":"value a nested array","direction":"toDotNet","member":"nonEdit.value","json":"{\"type\":\"nonEdit\",\"source\":\"formReset\",\"value\":[[\"a\"]]}"},
+    {"name":"value not a finite double","direction":"toDotNet","member":"nonEdit.value","json":"{\"type\":\"nonEdit\",\"source\":\"formReset\",\"value\":1e999}"},
+    {"name":"value with a lone high surrogate","direction":"toDotNet","member":"nonEdit.value","json":"{\"type\":\"nonEdit\",\"source\":\"formReset\",\"value\":\"a\\ud800\"}"},
+    {"name":"value with a lone low surrogate","direction":"toDotNet","member":"nonEdit.value","json":"{\"type\":\"nonEdit\",\"source\":\"formReset\",\"value\":\"\\udc00a\"}"},
+    {"name":"value with a lone surrogate in an array","direction":"toDotNet","member":"nonEdit.value","json":"{\"type\":\"nonEdit\",\"source\":\"formReset\",\"value\":[\"a\",\"\\ud800\"]}"},
+    {"name":"structure without revision","direction":"toDotNet","member":"nonEdit.revision","json":"{\"type\":\"nonEdit\",\"source\":\"structure\",\"value\":1}"},
+    {"name":"structure with null revision","direction":"toDotNet","member":"nonEdit.revision","json":"{\"type\":\"nonEdit\",\"source\":\"structure\",\"value\":1,\"revision\":null}"},
+    {"name":"structure revision below 0","direction":"toDotNet","member":"nonEdit.revision","json":"{\"type\":\"nonEdit\",\"source\":\"structure\",\"value\":1,\"revision\":-1}"},
+    {"name":"structure revision above 2^53-1","direction":"toDotNet","member":"nonEdit.revision","json":"{\"type\":\"nonEdit\",\"source\":\"structure\",\"value\":1,\"revision\":9007199254740992}"},
+    {"name":"structure revision not an integer","direction":"toDotNet","member":"nonEdit.revision","json":"{\"type\":\"nonEdit\",\"source\":\"structure\",\"value\":1,\"revision\":1.5}"},
+    {"name":"formReset with revision","direction":"toDotNet","member":"nonEdit.revision","json":"{\"type\":\"nonEdit\",\"source\":\"formReset\",\"value\":\"\",\"revision\":1}"},
+    {"name":"coreMethod with revision 0","direction":"toDotNet","member":"nonEdit.revision","json":"{\"type\":\"nonEdit\",\"source\":\"coreMethod\",\"value\":\"\",\"revision\":0}"},
+    {"name":"unknown member","direction":"toDotNet","member":"nonEdit.*","json":"{\"type\":\"nonEdit\",\"source\":\"formReset\",\"value\":\"\",\"extra\":1}"},
+    {"name":"duplicate revision (.NET only)","direction":"toDotNet","member":"nonEdit.revision","dotnetOnly":true,"json":"{\"type\":\"nonEdit\",\"source\":\"structure\",\"value\":1,\"revision\":2,\"revision\":2}"}
+  ]
+}

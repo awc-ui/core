@@ -1,0 +1,91 @@
+<main style="padding: 12px">
+    <h1>Table structure lab</h1>
+    <output data-testid="runtime">@RendererInfo.Name</output>
+
+    @{
+#pragma warning disable AWC1176, AWC1177, AWC1178, AWC1179, AWC1180, AWC1181, AWC1182
+    }
+    @if (_showTable)
+    {
+        <MdTable Label="Project roster" Caption="Projects" Summary="Teams and their current status." Striped="true" Columns="2">
+            @if (_showHead)
+            {
+                <MdTableHead>
+                    <MdTableRow Key="headings">
+                        <MdTableCell Key="name" Text="Project" />
+                        <MdTableCell Key="status" Text="Status" />
+                    </MdTableRow>
+                </MdTableHead>
+            }
+            <MdTableBody>
+                @foreach (var entry in _projects)
+                {
+                    <MdTableRow @key="entry.Key" Key="@entry.Key" Highlight="@(entry.Key == "atlas")">
+                        <MdTableCell Key="name" Text="@entry.Name" RowHeader="true" />
+                        <MdTableCell Key="status" Text="@entry.Status" />
+                    </MdTableRow>
+                }
+            </MdTableBody>
+            <MdTableFoot>
+                <MdTableRow Key="footer">
+                    <MdTableCell Key="name" Text="Total" RowHeader="true" />
+                    <MdTableCell Key="count" Text="@_projects.Count.ToString()" Numeric="true" />
+                </MdTableRow>
+            </MdTableFoot>
+        </MdTable>
+    }
+
+    <div style="inline-size: min(100%, 55rem); margin-block: 1rem">
+        <MdTableContainer Table="InventorySettings" MaxHeight="20rem" Data="_inventory" Variant="MdTableContainerVariant.Outlined" />
+    </div>
+    @{
+#pragma warning restore AWC1176, AWC1177, AWC1178, AWC1179, AWC1180, AWC1181, AWC1182
+    }
+
+    <button type="button" @onclick="Insert">Insert project</button>
+    <button type="button" @onclick="Rename">Update Atlas</button>
+    <button type="button" @onclick="Remove">Remove Boreal</button>
+    <button type="button" @onclick="ToggleHead">Toggle headings</button>
+    <button type="button" @onclick="Reverse">Reverse inventory</button>
+    <button type="button" @onclick="ToggleTable">Toggle roster</button>
+</main>
+
+@code {
+    private sealed record Project(string Key, string Name, string Status);
+    private List<Project> _projects = [new("atlas", "Atlas", "Active"), new("boreal", "Boreal", "Review")];
+    private bool _showHead = true;
+    private bool _showTable = true;
+    private static readonly MdTableSettings InventorySettings = new()
+    {
+        Caption = "Warehouse inventory", MinWidth = "42rem",
+        ColumnTemplate = "14rem 14rem 14rem", Striped = true,
+    };
+    private MdTableData _inventory = new()
+    {
+        Head = [Row("columns", "Stock item", "Units in warehouse", "Status")],
+        Body = [Row("bolts", "Stainless bolts", "112", "Available"), Row("washers", "Copper washers", "39", "On order")],
+        Foot = [Row("total", "Inventory total", "151", "All locations")],
+    };
+
+    private static MdTableRowData Row(string key, string name, string units, string state) => new(key,
+        [new("name", name), new("units", units), new("state", state)]);
+
+    private void Insert()
+    {
+        if (!_projects.Any(project => project.Key == "cirrus"))
+        {
+            _projects.Insert(0, new("cirrus", "Cirrus", "Draft"));
+        }
+    }
+
+    private void Rename()
+    {
+        var index = _projects.FindIndex(project => project.Key == "atlas");
+        _projects[index] = _projects[index] with { Status = "<b>Ready</b>" };
+    }
+
+    private void Remove() => _projects.RemoveAll(project => project.Key == "boreal");
+    private void Reverse() => _inventory = _inventory with { Body = _inventory.Body.Reverse().ToArray() };
+    private void ToggleHead() => _showHead = !_showHead;
+    private void ToggleTable() => _showTable = !_showTable;
+}

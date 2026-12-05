@@ -1,6 +1,14 @@
 import { beginInitialInteractionMotion, completeInitialInteractionMotion, initialInteractionMotionRendered, reconnectInteractionMotion, disconnectInteractionMotion, prepareInteractionUpdate } from '../../utils/initial-motion';
-import { Component, Host, h, Prop, Element, Event, EventEmitter, Listen, Watch } from '@stencil/core';
-import { SegmentElement } from '../../utils/types';
+import { Component, Host, h, Prop, Element, Event, EventEmitter, Listen, Watch, AttrDeserialize } from '@stencil/core';
+import type { SegmentElement } from '../../utils/types';
+
+const SEGMENT_TAG = 'md-segmented-button';
+
+interface Segment extends SegmentElement {
+  disabled: boolean;
+  softDisabled: boolean;
+  groupTabindex: number | null;
+}
 
 @Component({
   tag: 'md-segmented-button-set',
@@ -16,86 +24,175 @@ export class MdSegmentedButtonSet {
   /** Density: 0 = 40px, -1 = 36px, -2 = 32px, -3 = 28px, -4 = 24px */
   @Prop({ reflect: true }) density: 0 | -1 | -2 | -3 | -4 = 0;
 
-  /** Fires when the set of selected segment values changes */
+  /**
+   * Property-only selection model for direct segments with unique, nonempty values.
+   * In null mode the children own the initial selection. Setting the model
+   * back to null keeps the currently rendered selection.
+   */
+  @Prop({ mutable: true, attribute: null }) value: string[] | null = null;
+
+  // Stencil 4.44 still observes same-named attributes for property-only props.
+  @AttrDeserialize('value')
+  ignoreValueAttribute(): string[] | null {
+    return this.value;
+  }
+
+  /** Reports the selection after each segment activation. */
   @Event() mdChange: EventEmitter<string[]>;
+
+  private observer?: MutationObserver;
+  private loaded = false;
 
   @Watch('multiselect')
   @Watch('density')
+  @Watch('value')
   onPropsChange() {
     this.syncSegments();
   }
 
   componentDidLoad() {
+    this.loaded = true;
     try {
       this.syncSegments();
-} finally {
+    } finally {
       completeInitialInteractionMotion(this);
     }
   }
 
   @Listen('mdSegmentClick')
   handleSegmentClick(event: CustomEvent<{ value: string; selected: boolean }>) {
-    event.stopPropagation();
-    const segments = this.getSegments();
-    // Match by element identity, not by `.value`. The child segment
-    // emits `mdSegmentClick` from its own host, and the event re-targets
-    // to that <md-segmented-button> as it crosses the shadow boundary
-    // into this set. Matching by value would break whenever segments
-    // share the default value of '' (which is the common case when
-    // consumers omit the `value` prop — every segment would toggle
-    // together because every `'' === ''` is true).
-    const clicked = event.target as SegmentElement | null;
+    const clicked = this.getEventSegment(event);
     if (!clicked) return;
+    event.stopPropagation();
+    if (clicked.disabled || clicked.softDisabled || typeof event.detail?.selected !== 'boolean') return;
 
-    const { selected } = event.detail;
-
-    if (this.multiselect) {
-      clicked.selected = selected;
-    } else {
-      for (const seg of segments) {
-        seg.selected = seg === clicked;
-      }
+    const segments = this.getSegments();
+    const controlled = this.value !== null;
+    if (controlled) {
+      this.syncSelection(segments);
+      if (!clicked.value || segments.find(segment => segment.value === clicked.value) !== clicked) return;
     }
 
-    this.mdChange.emit(
-      segments.filter(s => s.selected).map(s => s.value),
-    );
+    let changed = false;
+    if (this.multiselect) {
+      const selected = controlled || !clicked.segmentMultiselect ? !clicked.selected : event.detail.selected;
+      changed = this.updateSelection(clicked, selected);
+    } else {
+      for (const segment of segments) {
+        if (this.updateSelection(segment, segment === clicked)) changed = true;
+      }
+    }
+    this.syncTabStops(segments);
+
+    const selected = segments.filter(segment => segment.selected).map(segment => segment.value);
+    if (controlled && changed) {
+      this.value = selected;
+      this.el.dispatchEvent(new CustomEvent('awc-segmented-set-selection', {
+        detail: Object.freeze([...selected]),
+      }));
+    }
+    this.mdChange.emit([...selected]);
   }
 
-  private getSegments(): SegmentElement[] {
-    return Array.from(this.el.querySelectorAll('md-segmented-button')) as unknown as SegmentElement[];
+  @Listen('awc-segmented-member-state')
+  handleMemberState(event: CustomEvent) {
+    if (!this.getEventSegment(event)) return;
+    event.stopPropagation();
+    this.syncSegments();
   }
 
-  /**
-   * Re-assign positions whenever the slotted segments change.
-   *
-   * `componentDidLoad` alone is not enough, and the gap is visible rather than
-   * theoretical. A segment defaults to `segmentIndex: 0` of `segmentTotal: 1`,
-   * which makes it BOTH first and last — so an unsynced segment renders fully
-   * rounded on every edge. Replace a set's children after it has loaded and
-   * every segment in it becomes a lone pill: the joined bar visibly falls apart,
-   * and nothing about it looks like a stale index.
-   *
-   * Any consumer that renders segments dynamically hits this — a set whose
-   * options come from state, a framework re-render, or `replaceChildren()`. The
-   * showcase dock rebuilds its controls that way and shows the bug on the first
-   * re-render after navigation.
-   */
+  @Listen('focusin')
+  handleFocusIn(event: FocusEvent) {
+    const segment = this.getEventSegment(event);
+    if (segment) this.syncTabStops(this.getSegments(), segment);
+  }
+
+  @Listen('focusout')
+  handleFocusOut(event: FocusEvent) {
+    if (this.getEventSegment(event) && !this.isSegment(event.relatedTarget)) {
+      this.syncTabStops(this.getSegments(), null);
+    }
+  }
+
+  @Listen('keydown')
+  handleNavigation(event: KeyboardEvent) {
+    const current = this.getEventSegment(event);
+    if (event.defaultPrevented || !current || current.disabled) return;
+
+    const previous = event.key === 'ArrowLeft' || event.key === 'ArrowUp';
+    const next = event.key === 'ArrowRight' || event.key === 'ArrowDown';
+    const first = event.key === 'Home';
+    const last = event.key === 'End';
+    if (!previous && !next && !first && !last) return;
+
+    const segments = this.getSegments().filter(segment => !segment.disabled);
+    const index = segments.indexOf(current);
+    const targetIndex = first ? 0 : last ? segments.length - 1
+      : (index + (next ? 1 : -1) + segments.length) % segments.length;
+    const target = segments[targetIndex];
+    event.preventDefault();
+    target.focus();
+    if (!this.multiselect && !target.softDisabled) target.click();
+  }
+
+  private isSegment(target: EventTarget | null): target is Segment {
+    const segment = target as Segment | null;
+    return segment?.parentElement === this.el && segment.localName === SEGMENT_TAG;
+  }
+
+  private getEventSegment(event: globalThis.Event): Segment | undefined {
+    const target = event.composedPath()[0];
+    if (this.isSegment(target)) return target;
+    return undefined;
+  }
+
+  private getSegments(): Segment[] {
+    return Array.from(this.el.children).filter((child): child is Segment => this.isSegment(child));
+  }
+
   private handleSlotChange = () => {
     this.syncSegments();
   };
 
+  private updateSelection(segment: Segment, selected: boolean): boolean {
+    if (segment.selected === selected) return false;
+    segment.selected = selected;
+    return true;
+  }
+
+  private syncSelection(segments: Segment[]) {
+    if (this.value === null) return;
+
+    const keys = new Set(this.value);
+    let matched = false;
+    for (const segment of segments) {
+      const selected: boolean = !!segment.value && (this.multiselect || !matched) && keys.delete(segment.value);
+      this.updateSelection(segment, selected);
+      matched ||= selected;
+    }
+  }
+
+  private syncTabStops(segments: Segment[], focused = (this.el.getRootNode() as Document | ShadowRoot).activeElement) {
+    const focusable = (segment: Segment) => !segment.disabled;
+    const active = segments.find(segment => segment === focused && focusable(segment))
+      ?? segments.find(segment => segment.selected && focusable(segment))
+      ?? segments.find(focusable);
+
+    for (const segment of segments) {
+      segment.groupTabindex = this.multiselect ? null : segment === active ? 0 : -1;
+    }
+  }
+
   private syncSegments() {
     const segments = this.getSegments();
-    const total = segments.length;
-
-    for (let i = 0; i < total; i++) {
-      const seg = segments[i];
-      seg.segmentIndex = i;
-      seg.segmentTotal = total;
-      seg.segmentDensity = this.density;
-      seg.segmentMultiselect = this.multiselect;
-    }
+    segments.forEach((segment, index) => {
+      segment.segmentIndex = index;
+      segment.segmentTotal = segments.length;
+      segment.segmentDensity = this.density;
+      segment.segmentMultiselect = this.multiselect;
+    });
+    this.syncSelection(segments);
+    this.syncTabStops(segments);
   }
 
   render() {
@@ -107,7 +204,9 @@ export class MdSegmentedButtonSet {
         }}
         role={this.multiselect ? 'group' : 'radiogroup'}
       >
-        <slot onSlotchange={this.handleSlotChange}></slot>
+        <div class="md-segmented-button-set__segments" tabindex="-1">
+          <slot onSlotchange={this.handleSlotChange}></slot>
+        </div>
       </Host>
     );
   }
@@ -122,9 +221,19 @@ export class MdSegmentedButtonSet {
 
   connectedCallback() {
     reconnectInteractionMotion(this);
+    if (typeof MutationObserver !== 'undefined') {
+      this.observer = new MutationObserver(records => {
+        if (records.some(record => record.target === this.el || this.isSegment(record.target))) {
+          this.syncSegments();
+        }
+      });
+      this.observer.observe(this.el, { childList: true, subtree: true, attributeFilter: ['selected'] });
+    }
+    if (this.loaded) this.syncSegments();
   }
 
   disconnectedCallback() {
+    this.observer?.disconnect();
     disconnectInteractionMotion(this);
   }
 
