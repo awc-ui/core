@@ -1705,6 +1705,162 @@ describe('md-search', () => {
   describe('focus management', () => {
     afterEach(() => jest.useRealTimers());
 
+    describe('deferred opening focus', () => {
+      let frames: Map<number, FrameRequestCallback>;
+
+      beforeEach(() => {
+        frames = new Map();
+        let nextFrame = 0;
+        jest.spyOn(global, 'requestAnimationFrame').mockImplementation(callback => {
+          frames.set(++nextFrame, callback);
+          return nextFrame;
+        });
+        jest.spyOn(global, 'cancelAnimationFrame').mockImplementation(id => { frames.delete(id); });
+      });
+
+      afterEach(() => jest.restoreAllMocks());
+
+      function flushOpeningFrame() {
+        const callbacks = [...frames.values()];
+        frames.clear();
+        callbacks.forEach(callback => callback(0));
+      }
+
+      // Stencil's mock DOM dispatches focus events without maintaining activeElement.
+      function activeElement(root: Document | ShadowRoot, read: () => Element | null) {
+        Object.defineProperty(root, 'activeElement', { configurable: true, get: read });
+      }
+
+      it.each(['docked', 'full-screen'])('keeps newer outside focus before the %s opening frame', async layout => {
+        const page = await create(`<md-search layout="${layout}" trigger="bar"></md-search>`);
+        const input = page.root!.shadowRoot!.querySelector('input')!;
+        const outside = page.doc.createElement('input');
+        page.body.appendChild(outside);
+        let focused: Element = page.root!;
+        activeElement(page.doc, () => focused);
+        activeElement(page.root!.shadowRoot!, () => input);
+        const focus = jest.spyOn(input, 'focus');
+
+        await page.rootInstance.show();
+        await page.waitForChanges();
+        focused = outside;
+        outside.focus();
+        flushOpeningFrame();
+
+        expect(focus).not.toHaveBeenCalled();
+        expect(page.doc.activeElement).toBe(outside);
+        expect(page.rootInstance.open).toBe(true);
+      });
+
+      it('keeps newer focus inside nested shadow roots of the same host', async () => {
+        const page = await create('<md-search></md-search>');
+        const input = page.root!.shadowRoot!.querySelector('input')!;
+        const result = page.doc.createElement('x-result');
+        const resultRoot = result.attachShadow({ mode: 'open' });
+        const editor = page.doc.createElement('input');
+        resultRoot.appendChild(editor);
+        page.root!.shadowRoot!.appendChild(result);
+        let focused: Element = input;
+        activeElement(page.doc, () => page.root!);
+        activeElement(page.root!.shadowRoot!, () => focused);
+        activeElement(resultRoot, () => editor);
+        const focus = jest.spyOn(input, 'focus');
+
+        await page.rootInstance.show();
+        await page.waitForChanges();
+        focused = result;
+        editor.focus();
+        flushOpeningFrame();
+
+        expect(focus).not.toHaveBeenCalled();
+        expect(resultRoot.activeElement).toBe(editor);
+      });
+
+      it.each(['auto', 'leading'])('preserves %s focus when opened by an external trigger', async initialFocus => {
+        const page = await createBare(`<button id="open-search">Search</button>
+          <md-search trigger-for="#open-search" initial-focus="${initialFocus}">
+            <button slot="leading" id="menu">Menu</button>
+          </md-search>`);
+        const opener = page.doc.querySelector<HTMLButtonElement>('#open-search')!;
+        activeElement(page.doc, () => opener);
+
+        opener.click();
+        await page.waitForChanges();
+        const target = initialFocus === 'leading' ? page.root!.querySelector<HTMLElement>('#menu')!
+          : page.root!.shadowRoot!.querySelector('input')!;
+        const focus = jest.spyOn(target, 'focus');
+        flushOpeningFrame();
+
+        expect(focus).toHaveBeenCalledTimes(1);
+        expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+      });
+
+      it('still transfers focus when rendering removes the full-screen opener', async () => {
+        const page = await createBare('<md-search></md-search>');
+        const opener = page.root!.shadowRoot!.querySelector<HTMLElement>('[part="trigger-button"]')!;
+        activeElement(page.doc, () => opener.isConnected ? page.root! : page.body);
+        activeElement(page.root!.shadowRoot!, () => opener.isConnected ? opener : null);
+
+        await page.rootInstance.show();
+        await page.waitForChanges();
+        expect(opener.isConnected).toBe(false);
+        const input = page.root!.shadowRoot!.querySelector('input')!;
+        const focus = jest.spyOn(input, 'focus');
+        flushOpeningFrame();
+
+        expect(focus).toHaveBeenCalledTimes(1);
+      });
+
+      it('cancels the pending focus on close and permits a later opening', async () => {
+        const page = await create('<md-search></md-search>');
+        const input = page.root!.shadowRoot!.querySelector('input')!;
+        activeElement(page.doc, () => page.body);
+        const focus = jest.spyOn(input, 'focus');
+        await page.rootInstance.show();
+        await page.waitForChanges();
+        await page.rootInstance.close();
+        flushOpeningFrame();
+        expect(focus).not.toHaveBeenCalled();
+
+        await page.rootInstance.show();
+        await page.waitForChanges();
+        flushOpeningFrame();
+        expect(focus).toHaveBeenCalledTimes(1);
+      });
+
+      it('cancels the pending focus on disconnect and starts fresh on reconnect', async () => {
+        const page = await create('<md-search></md-search>');
+        const root = page.root!;
+        const input = root.shadowRoot!.querySelector('input')!;
+        activeElement(page.doc, () => page.body);
+        const focus = jest.spyOn(input, 'focus');
+        await page.rootInstance.show();
+        await page.waitForChanges();
+        root.remove();
+        flushOpeningFrame();
+        expect(focus).not.toHaveBeenCalled();
+
+        page.body.appendChild(root);
+        await page.waitForChanges();
+        flushOpeningFrame();
+        expect(focus).toHaveBeenCalledTimes(1);
+      });
+
+      it('still focuses the default input when opening focus has not moved', async () => {
+        const page = await create('<md-search></md-search>');
+        const input = page.root!.shadowRoot!.querySelector('input')!;
+        activeElement(page.doc, () => page.body);
+        const focus = jest.spyOn(input, 'focus');
+
+        await page.rootInstance.show();
+        await page.waitForChanges();
+        flushOpeningFrame();
+
+        expect(focus).toHaveBeenCalledTimes(1);
+        expect(focus).toHaveBeenCalledWith({ preventScroll: true });
+      });
+    });
+
     it('focuses the input by default when opened', async () => {
       const page = await create('<md-search></md-search>');
       const input = page.root?.shadowRoot?.querySelector('input') as HTMLInputElement;

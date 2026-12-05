@@ -311,5 +311,10 @@ jobs:
             ${{ runner.temp }}/blazor-consumer-profiles/**/browser-csp-result.json
             ${{ runner.temp }}/blazor-consumer-profiles/**/ssr-*.json
             ${{ runner.temp }}/blazor-consumer-profiles/**/catalog-*.json
+            ${{ runner.temp }}/blazor-consumer-profiles/awc-catalog-delivery-*/browser.log
+            ${{ runner.temp }}/blazor-consumer-profiles/awc-catalog-delivery-*/server.log
+            ${{ runner.temp }}/blazor-consumer-profiles/awc-catalog-delivery-*/*-failure.png
+            ${{ runner.temp }}/blazor-consumer-profiles/awc-catalog-delivery-*/*-failure.json
+            ${{ runner.temp }}/blazor-consumer-profiles/awc-catalog-delivery-*/*-catalog-initial.html
           if-no-files-found: ignore
           retention-days: 7

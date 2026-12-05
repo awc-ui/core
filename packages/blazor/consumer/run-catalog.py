@@ -179,7 +179,7 @@ def main(argv=None):
             baseline.require(digest(root / "feed" / provider.name) == report["ssrPackage"]["sha256"], "Staged SSR package digest changed")
             report["ssrPackage"]["version"] = version
         inputs = [Path(__file__), HERE / "run.py", HERE / "CatalogCompile.cs.in", HERE / "PackedCatalog.razor.in",
-                  HERE / "browser-catalog.mjs", HERE / "catalog-prerender.mjs", HERE / "PackedField.razor.in", HERE / "PackedForm.razor.in",
+                  HERE / "browser-catalog.mjs", HERE / "catalog-interaction-probe.mjs", HERE / "catalog-prerender.mjs", HERE / "PackedField.razor.in", HERE / "PackedForm.razor.in",
                   HERE.parent / "README.md", sdk_pin]
         if args.prerender:
             inputs.append(HERE.parent / "src/Awc.Blazor.Ssr/README.md")

@@ -933,9 +933,20 @@ export class MdSearch {
     }
     this.attachOutsideClickHandler();
     if (typeof requestAnimationFrame !== 'undefined') {
+      const doc = this.el.ownerDocument;
+      const activeElement = () => {
+        let active = doc.activeElement;
+        while (active?.shadowRoot?.activeElement) active = active.shadowRoot.activeElement;
+        return active;
+      };
+      const openingFocus = activeElement();
       this.openFocusRaf = requestAnimationFrame(() => {
         this.openFocusRaf = undefined;
-        if (this.open && this.el.isConnected) this.focusInitialTarget();
+        const active = activeElement();
+        // A later focus choice wins, including within a shared shadow host.
+        // Rendering can remove the opener (or an SSR node), leaving body focused.
+        const unchanged = active === openingFocus || (!openingFocus?.isConnected && active === doc.body);
+        if (this.open && this.el.isConnected && unchanged) this.focusInitialTarget();
       });
     } else {
       this.focusInitialTarget();

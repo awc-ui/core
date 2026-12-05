@@ -4,6 +4,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { hiddenInitially, inspectPrerenderHtml, shellCounts } from './catalog-prerender.mjs';
+import { observeCatalogInteractions, observeCatalogSockets, catalogInteractionDiagnostics, deferSearchFocusUntilNumberFocus } from './catalog-interaction-probe.mjs';
 
 const { values } = parseArgs({ options: {
   url: { type: 'string' }, artifacts: { type: 'string' },
@@ -55,6 +56,7 @@ const checks = [
   ['numeric-input', async page => {
     const editor = page.getByRole('textbox', { name: 'Delivery weight', exact: true });
     await editor.fill('7.5');
+    expect(await editor.inputValue(), 'Numeric fill must insert into the focused native editor').toBe('7.5');
     await editor.press('Tab');
     await expect(output(page, 'number-model')).toHaveText('7.5');
     await expect(editor).toHaveValue('7.5');
@@ -129,6 +131,34 @@ const checks = [
     await expect(output(page, 'hierarchy-model')).toHaveText('analyst');
     await expect(node).toHaveAttribute('aria-selected', 'true');
   }],
+  ['search-focus-handoff', async page => {
+    // A separate fresh circuit keeps the original family checks unchanged.
+    await ready(page);
+    const dispose = await deferSearchFocusUntilNumberFocus(page);
+    try {
+      const search = page.getByRole('combobox', { name: 'Find delivery', exact: true });
+      await search.fill('parcel');
+      await expect(output(page, 'search-model')).toHaveText('parcel');
+      await search.press('Enter');
+      await expect(output(page, 'search-count')).toHaveText('1');
+      expect((await catalogInteractionDiagnostics(page)).searchFocusGate.scheduled,
+        'The test must capture exactly the pending Search focus callback').toBe(1);
+      const editor = page.getByRole('textbox', { name: 'Delivery weight', exact: true });
+      await editor.fill('7.5');
+      expect(await editor.inputValue(), 'Pending Search focus must not redirect the native numeric insertion').toBe('7.5');
+      await editor.press('Tab');
+      await expect(output(page, 'number-model')).toHaveText('7.5');
+      await expect(editor).toHaveValue('7.5');
+      await expect(output(page, 'search-model')).toHaveText('parcel');
+      const evidence = await catalogInteractionDiagnostics(page);
+      const gate = evidence.searchFocusGate;
+      expect(gate.handoffs).toBeGreaterThan(0);
+      expect(gate.cancelled + gate.released, 'The captured callback must be cancelled or safely evaluated').toBe(1);
+      return evidence;
+    } finally {
+      await dispose();
+    }
+  }],
 ];
 
 async function attached(page) {
@@ -138,6 +168,7 @@ async function attached(page) {
   const shells = page.locator('awc-shell[data-awc-kind]');
   expect(await shells.count()).toBeGreaterThan(20);
   for (const shell of await shells.all()) await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/, { timeout: 30_000 });
+  await observeCatalogInteractions(page);
 }
 
 async function ready(page) {
@@ -287,23 +318,39 @@ for (const name of [...new Set(selectedEngines)]) {
   try {
     browser = await engines[name].launch({ headless: true });
     result.version = browser.version();
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', locale: 'en-US' });
-    page.setDefaultTimeout(15_000);
-    page.on('pageerror', error => result.errors.push(error.message));
-    page.on('console', message => { if (message.type() === 'error') result.consoleErrors.push(message.text()); });
-    page.on('response', response => { if (response.status() >= 400) result.failedResponses.push({ url: response.url(), status: response.status() }); });
+    async function monitoredPage() {
+      const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce', locale: 'en-US' });
+      page.setDefaultTimeout(15_000);
+      const socketFrames = observeCatalogSockets(page);
+      page.on('pageerror', error => result.errors.push(error.message));
+      page.on('console', message => { if (message.type() === 'error') result.consoleErrors.push(message.text()); });
+      page.on('response', response => { if (response.status() >= 400) result.failedResponses.push({ url: response.url(), status: response.status() }); });
+      return { page, socketFrames };
+    }
+    const original = await monitoredPage();
+    const { page } = original;
     if (values.prerender) await prerenderThenAttach(page, name, result);
     else await ready(page);
     result.publicMdTypes = Number(await output(page, 'catalog-type-count').textContent());
     for (const [family, check] of checks) {
       const started = Date.now();
+      const isolated = family === 'search-focus-handoff';
+      let probe = original;
       try {
-        await check(page);
-        result.checks.push({ family, status: 'passed', durationMs: Date.now() - started });
+        // Keep the existing circuit alive while its final notifications settle.
+        // Both contexts are owned by browser and closed by the outer finally.
+        if (isolated) probe = await monitoredPage();
+        const evidence = await check(probe.page);
+        result.checks.push({ family, status: 'passed', durationMs: Date.now() - started, ...(evidence ? { evidence } : {}) });
       } catch (error) {
-        result.checks.push({ family, status: 'failed', error: String(error), durationMs: Date.now() - started });
-        await page.screenshot({ path: path.join(values.artifacts, `${name}-${family}-failure.png`), fullPage: true }).catch(() => {});
-        await ready(page);
+        const diagnostics = await catalogInteractionDiagnostics(probe.page).catch(error => ({ captureError: String(error) }));
+        diagnostics.socketFrames = probe.socketFrames();
+        result.checks.push({ family, status: 'failed', error: String(error), durationMs: Date.now() - started, diagnostics });
+        // Persist the native/Core/protocol boundary before screenshot or reload can lose it.
+        await writeFile(path.join(values.artifacts, `${name}-${family}-failure.json`), JSON.stringify(diagnostics, null, 2) + '\n');
+        await writeFile(path.join(values.artifacts, 'catalog-browser-result.json'), JSON.stringify(report, null, 2) + '\n');
+        await probe.page.screenshot({ path: path.join(values.artifacts, `${name}-${family}-failure.png`), fullPage: true }).catch(() => {});
+        if (!isolated) await ready(page);
       }
       console.log(`${name}/${family}: ${result.checks.at(-1).status}`);
       await writeFile(path.join(values.artifacts, 'catalog-browser-result.json'), JSON.stringify(report, null, 2) + '\n');
