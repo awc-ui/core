@@ -7,7 +7,14 @@ import { observeControlChannel } from './transport-latency.mjs';
 async function interruptibleServer(target) {
   const sockets = new Set();
   const webSockets = [];
+  let blocked = false;
+  let blockedConnections = 0;
   const proxy = createServer(client => {
+    if (blocked) {
+      blockedConnections++;
+      client.destroy();
+      return;
+    }
     const server = connect(Number(target.port), target.hostname);
     sockets.add(client).add(server);
     client.on('error', () => server.destroy());
@@ -33,6 +40,13 @@ async function interruptibleServer(target) {
   return {
     origin: 'http://127.0.0.1:' + proxy.address().port,
     connections: () => webSockets.length,
+    blockedConnections: () => blockedConnections,
+    pause() {
+      // Reject reconnects before closing existing sockets, including HTTP keep-alive.
+      blocked = true;
+      for (const socket of sockets) socket.destroy();
+    },
+    resume() { blocked = false; },
     interrupt() {
       const socket = webSockets.at(-1);
       socket.client.destroy();
@@ -117,14 +131,18 @@ scenario('FR-46 an expired Server circuit requires confirmation before restoring
     await expect(model).toHaveText('Initial');
     expect(proxy.connections()).toBe(1);
 
-    await context.setOffline(true);
-    proxy.interrupt();
+    // Keep the browser online to observe the real TCP close; block reconnects
+    // at the proxy until the server has expired the circuit.
+    proxy.pause();
     const indicator = page.locator('#components-reconnect-modal');
     await expect(indicator).toHaveAttribute('data-state', /^(?:show|retrying)$/);
     // The Playwright host retains disconnected circuits for 5 seconds.
-    // Keep the browser offline long enough for the hub to reject the old circuit.
+    // Block reconnects long enough for the hub to reject the old circuit.
     await new Promise(resolve => setTimeout(resolve, 6_500));
-    await context.setOffline(false);
+    expect(await page.evaluate(() => navigator.onLine)).toBe(true);
+    expect(proxy.connections()).toBe(1);
+    expect(proxy.blockedConnections()).toBeGreaterThan(0);
+    proxy.resume();
     await expect(indicator).toHaveAttribute('data-state', 'rejected', { timeout: 35_000 });
 
     await page.reload();
