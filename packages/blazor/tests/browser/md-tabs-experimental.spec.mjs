@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
+import { delayTabsWasmStartup } from './tabs-startup-regression.mjs';
 
 const path = '/md-tabs-experimental';
 const shell = 'awc-shell[data-awc-kind="md-tabs"]';
@@ -7,8 +8,13 @@ const framework = /\/_framework\/blazor\.web(?:\.[^/]+)?\.js(?:\?.*)?$/;
 const attached = `${shell}[data-awc-ready~="attached"]`;
 const labels = list => list.getByRole('tab').evaluateAll(tabs => tabs.map(tab => tab.getAttribute('label')));
 
-async function ready(page, route = path) {
+// Match the MdSelect ownership harness's .NET startup ceiling, independently
+// of the ordinary 5s component-adoption and functional assertions.
+const runtimeTimeout = 30_000;
+
+async function ready(page, route = path, runtime = 'Server') {
   await page.goto(route);
+  await expect(page.getByTestId('tabs-runtime')).toHaveText(runtime, { timeout: runtimeTimeout });
   await expect(page.locator(attached)).toHaveCount(2);
   return page.getByRole('tablist', { name: 'Project views' });
 }
@@ -30,6 +36,7 @@ scenario('Product Tabs retains prerendered tabs and text panels, with direct MdT
       host.originalPanels = [...host.nextElementSibling.children];
     });
     release();
+    await expect(page.getByTestId('tabs-runtime')).toHaveText('Server', { timeout: runtimeTimeout });
     await expect(page.locator(attached)).toHaveCount(2);
     const list = page.getByRole('tablist', { name: 'Project views' });
     const first = list.getByRole('tab', { name: 'Summary' });
@@ -113,19 +120,30 @@ scenario('Product Tabs repairs persisted history state from the committed model 
   } finally { await page.close(); }
 });
 
-for (const [mode, runtime, warm] of [['wasm', 'WebAssembly', false], ['auto', 'Server', false], ['auto', 'WebAssembly', true]]) {
-  scenario(`Product Tabs attaches to the product bridge in ${mode}${warm ? ' warm' : ''}`, engines, async ({ browser }) => {
+for (const [mode, runtime, warm, slowStartup = false] of [
+  ['wasm', 'WebAssembly', false], ['auto', 'Server', false], ['auto', 'WebAssembly', true],
+  ['auto', 'WebAssembly', true, true],
+]) {
+  scenario(`Product Tabs attaches to the product bridge in ${mode}${warm ? ' warm' : ''}${slowStartup ? ' with delayed WASM warm-up' : ''}`, engines, async ({ browser }) => {
     const page = await browser.newPage({ reducedMotion: 'reduce' });
+    let delayed;
     try {
+      if (slowStartup) delayed = await delayTabsWasmStartup(page);
       if (warm) {
-        await ready(page, `${path}/wasm`);
-        await expect(page.getByTestId('tabs-runtime')).toHaveText('WebAssembly');
+        await ready(page, `${path}/wasm`, 'WebAssembly');
+        // Prove the cold warm-up delay before Auto uses the browser's real cache.
+        if (delayed) {
+          expect(delayed.deliveries).toHaveLength(1);
+          expect(delayed.deliveries.every(delivery => delivery.heldMs > 5_000)).toBe(true);
+          await delayed.dispose();
+        }
       }
-      const list = await ready(page, `${path}/${mode}`);
-      await expect(page.getByTestId('tabs-runtime')).toHaveText(runtime);
+      const list = await ready(page, `${path}/${mode}`, runtime);
       await list.getByRole('tab', { name: 'Activity' }).click();
       await expect(page.getByRole('tabpanel', { name: 'Activity' })).toBeVisible();
       await expect(page.getByTestId('tabs-index')).toHaveText('2');
-    } finally { await page.close(); }
+    } finally {
+      try { await delayed?.dispose(); } finally { await page.close(); }
+    }
   });
 }

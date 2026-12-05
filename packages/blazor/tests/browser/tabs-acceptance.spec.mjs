@@ -1,20 +1,27 @@
 import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
+import { delayTabsWasmStartup } from './tabs-startup-regression.mjs';
 
 const origin = process.env.AWC_BLAZOR_URL ?? 'http://127.0.0.1:5189';
 const shell = 'awc-shell[data-awc-kind="md-tabs"]';
 const attached = `${shell}[data-awc-ready~="attached"]`;
 const framework = /\/_framework\/blazor\.web(?:\.[^/]+)?\.js(?:\?.*)?$/;
+// Match the MdSelect ownership harness's .NET startup ceiling. Tabs adoption
+// and every functional assertion keep the ordinary 5s budget after this barrier.
+const runtimeTimeout = 30_000;
 const expectedInitial = [['one', 'three', 'four'], ['alpha', 'beta', 'gamma']];
 
-for (const [mode, runtime, warm] of [
+for (const [mode, runtime, warm, slowStartup = false] of [
   ['server', 'Server', false], ['wasm', 'WebAssembly', false],
   ['auto', 'Server', false], ['auto', 'WebAssembly', true],
+  ['wasm', 'WebAssembly', false, true], ['auto', 'WebAssembly', true, true],
 ]) {
-  scenario(`4.14 Tabs ${mode} ${warm ? 'warm' : 'cold'} adopts and reconciles real Core children`, engines, async ({ browser }) => {
+  scenario(`4.14 Tabs ${mode} ${warm ? 'warm' : 'cold'}${slowStartup ? ` with delayed WASM ${warm ? 'warm-up' : 'bootstrap'}` : ''} adopts and reconciles real Core children`, engines, async ({ browser }) => {
     const context = await browser.newContext({ baseURL: origin });
+    let delayed;
     try {
       const page = await context.newPage();
+      if (slowStartup) delayed = await delayTabsWasmStartup(page);
       const failures = [];
       page.on('pageerror', error => failures.push(error.message));
       page.on('console', message => {
@@ -28,8 +35,14 @@ for (const [mode, runtime, warm] of [
 
       if (warm) {
         await page.goto('/tabs-acceptance/wasm');
-        await expect(page.locator('#tabs-runtime')).toHaveText('WebAssembly');
+        await expect(page.locator('#tabs-runtime')).toHaveText('WebAssembly', { timeout: runtimeTimeout });
         await expect(page.locator(attached)).toHaveCount(2);
+        // Prove the cold warm-up delay before Auto uses the browser's real cache.
+        if (delayed) {
+          expect(delayed.deliveries).toHaveLength(1);
+          expect(delayed.deliveries.every(delivery => delivery.heldMs > 5_000)).toBe(true);
+          await delayed.dispose();
+        }
       }
 
       let release;
@@ -54,9 +67,13 @@ for (const [mode, runtime, warm] of [
         release();
       }
 
-      // Check bootstrap before Tabs adoption; both retain their existing assertion budgets.
-      await expect(page.locator('#tabs-runtime')).toHaveText(runtime);
+      // Bootstrap is independent of the following 5s component-adoption assertion.
+      await expect(page.locator('#tabs-runtime')).toHaveText(runtime, { timeout: runtimeTimeout });
       await expect(page.locator(attached)).toHaveCount(2);
+      if (delayed && !warm) {
+        expect(delayed.deliveries).toHaveLength(1);
+        expect(delayed.deliveries.every(delivery => delivery.heldMs > 5_000)).toBe(true);
+      }
       const declared = page.locator('md-tabs#declarative-tabs');
       const ordered = page.locator('md-tabs#ordered-tabs');
 
@@ -117,7 +134,7 @@ for (const [mode, runtime, warm] of [
       await expect(page.locator('#tabs-commands')).toHaveText('1');
       expect(failures).toEqual([]);
     } finally {
-      await context.close();
+      try { await delayed?.dispose(); } finally { await context.close(); }
     }
   });
 }
