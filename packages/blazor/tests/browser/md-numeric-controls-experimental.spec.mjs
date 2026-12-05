@@ -132,39 +132,83 @@ scenario('Experimental MdNumberField flushes a focused localized draft before Se
   }
 });
 
-scenario('Experimental MdSlider keeps draft motion local and resets a pending gesture', engines, async ({ browser }) => {
-  const page = await browser.newPage({ reducedMotion: 'reduce' });
-  try {
-    await open(page);
-    const control = slider(page);
-    const surface = await page.locator('md-slider [part="surface"]').first().boundingBox();
-    expect(surface).not.toBeNull();
-    const y = surface.y + surface.height / 2;
-    await page.mouse.move(surface.x + surface.width / 2, y);
-    await page.mouse.down();
-    await page.mouse.move(surface.x + surface.width * 0.8, y, { steps: 4 });
-    await expect(page.getByTestId('volume-draft')).not.toHaveText('none');
-    await expect(page.getByTestId('volume-model')).toHaveText('none');
-    await page.mouse.up();
-    await expect(page.getByTestId('volume-model')).not.toHaveText('none');
-    const committed = await control.getAttribute('aria-valuenow');
-    await expect(page.getByTestId('volume-model')).toHaveText(committed);
+for (const pendingRender of [false, true]) {
+  scenario(`Experimental MdSlider keeps draft motion local and resets a pending gesture${pendingRender ? ' with a pending render' : ''}`, engines, async ({ browser }) => {
+    const page = await browser.newPage({ reducedMotion: 'reduce' });
+    let releaseRender;
+    try {
+      await open(page);
+      const control = slider(page);
+      const surface = await page.locator('md-slider [part="surface"]').first().boundingBox();
+      expect(surface).not.toBeNull();
+      const y = surface.y + surface.height / 2;
+      await page.mouse.move(surface.x + surface.width / 2, y);
+      await page.mouse.down();
+      if (pendingRender) {
+        await page.mouse.move(surface.x + surface.width * 0.65, y);
+        await expect(control).toHaveAttribute('aria-valuenow', '6.5');
+        // Hold rendering, not native input or model delivery: CI can observe the
+        // committed model before Stencil paints the final pointer position.
+        releaseRender = await page.evaluateHandle(() => {
+          const request = window.requestAnimationFrame;
+          const cancel = window.cancelAnimationFrame;
+          const pending = new Map();
+          let next = -1;
+          let released = false;
+          window.requestAnimationFrame = callback => { pending.set(next, callback); return next--; };
+          window.cancelAnimationFrame = id => { if (!pending.delete(id)) cancel.call(window, id); };
+          return () => {
+            if (released) return;
+            released = true;
+            window.requestAnimationFrame = request;
+            window.cancelAnimationFrame = cancel;
+            const callbacks = [...pending.values()];
+            pending.clear();
+            for (const callback of callbacks) request.call(window, callback);
+          };
+        });
+      }
+      await page.mouse.move(surface.x + surface.width * 0.8, y, { steps: 4 });
+      await expect(page.getByTestId('volume-draft')).toHaveText('8');
+      await expect(page.getByTestId('volume-model')).toHaveText('none');
+      await page.mouse.up();
+      // This 0..10 fixture commits 8 at 80%; ARIA may still show an earlier frame.
+      await expect(page.getByTestId('volume-model')).toHaveText('8');
+      if (pendingRender) {
+        await expect(control).toHaveAttribute('aria-valuenow', '6.5');
+        await releaseRender.evaluate(release => release());
+      }
+      await expect(control).toHaveAttribute('aria-valuenow', '8');
 
-    await page.mouse.move(surface.x + surface.width * 0.25, y);
-    await page.mouse.down();
-    await page.mouse.move(surface.x + surface.width * 0.3, y, { steps: 2 });
-    await page.getByRole('button', { name: 'Reset volume' }).evaluate(button => button.click());
-    await expect(control).toHaveAttribute('aria-valuenow', '5');
-    await expect(page.getByTestId('volume-model')).toHaveText('none');
-    await page.mouse.up();
-    await expect(control).toHaveAttribute('aria-valuenow', '5');
-    await press(page, 'Save measurements');
-    await expect(page.getByTestId('volume-saved')).toHaveText('none');
-  } finally {
-    await page.mouse.up();
-    await page.close();
-  }
-});
+      await page.mouse.move(surface.x + surface.width * 0.25, y);
+      await page.mouse.down();
+      await page.mouse.move(surface.x + surface.width * 0.3, y, { steps: 2 });
+      await page.getByRole('button', { name: 'Reset volume' }).evaluate(button => button.click());
+      await expect(control).toHaveAttribute('aria-valuenow', '5');
+      await expect(page.getByTestId('volume-model')).toHaveText('none');
+      await page.mouse.up();
+      await expect(control).toHaveAttribute('aria-valuenow', '5');
+      await press(page, 'Save measurements');
+      await expect(page.getByTestId('volume-saved')).toHaveText('none');
+    } finally {
+      try {
+        if (releaseRender) {
+          try {
+            await releaseRender.evaluate(release => release());
+          } finally {
+            await releaseRender.dispose();
+          }
+        }
+      } finally {
+        try {
+          await page.mouse.up();
+        } finally {
+          await page.close();
+        }
+      }
+    }
+  });
+}
 
 scenario('Experimental numeric controls isolate a delayed NumberField and retain its newest locale', engines, async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 402, height: 850 } });

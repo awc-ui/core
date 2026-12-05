@@ -28,8 +28,8 @@ for (const [mode, runtime, warm] of [
 
       if (warm) {
         await page.goto('/tabs-acceptance/wasm');
-        await expect(page.locator(attached)).toHaveCount(2);
         await expect(page.locator('#tabs-runtime')).toHaveText('WebAssembly');
+        await expect(page.locator(attached)).toHaveCount(2);
       }
 
       let release;
@@ -54,8 +54,9 @@ for (const [mode, runtime, warm] of [
         release();
       }
 
-      await expect(page.locator(attached)).toHaveCount(2);
+      // Check bootstrap before Tabs adoption; both retain their existing assertion budgets.
       await expect(page.locator('#tabs-runtime')).toHaveText(runtime);
+      await expect(page.locator(attached)).toHaveCount(2);
       const declared = page.locator('md-tabs#declarative-tabs');
       const ordered = page.locator('md-tabs#ordered-tabs');
 
