@@ -3,6 +3,7 @@ import { installOwnership, readCompatibility, createOwnershipReporter, logUnexpe
 import { diagnostics } from './generated/diagnostics';
 import { loadCoreDefinition, versionedAssetUrl } from './core-loader';
 import { features } from './features';
+import { installCircuitReconnection } from './reconnection';
 
 export function createInitializer({ window: scope, importModule, reload }: {
   window: OwnershipWindow; importModule: (url: string) => Promise<unknown>; reload: () => void;
@@ -67,7 +68,11 @@ export function createInitializer({ window: scope, importModule, reload }: {
     });
   }
   return {
-    beforeWebStart: start, beforeServerStart: start, beforeWebAssemblyStart: start,
+    beforeWebStart: start, beforeWebAssemblyStart: start,
+    beforeServerStart(options?: unknown): void {
+      start(options);
+      safely(() => installCircuitReconnection(scope, options));
+    },
     afterWebStarted(blazor: { addEventListener(name: string, callback: () => void): void }): void {
       safely(() => {
         if (subscribed) return;

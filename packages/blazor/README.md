@@ -113,7 +113,7 @@ TextField offers Retry when its contract reports a retryable or cancelled edit, 
 
 Checkbox and Select also keep the browser's current choice and offer Retry after a failed or stalled edit. If the binding owner cannot confirm the earlier operation, the control displays “Unsaved input”. Make a new choice to send a fresh edit, or reset the binding to restore its authoritative value. This recovery is scoped to the current connection and does not persist a discrete choice across a reload.
 
-The standard Blazor reconnect modal lets TextField reconcile a previously sent edit when the retained circuit reconnects. The same Retry action is available if the host uses a reconnection UI that doesn't supply the modal event. [ASP.NET Core circuit reconnection guidance](https://learn.microsoft.com/en-us/aspnet/core/blazor/fundamentals/signalr?view=aspnetcore-10.0)
+The library observes retained circuit reconnection through `beforeServerStart`, delegating to the host's configured reconnection handler or Blazor's default. The host retains its retry options and reconnection UI. Advanced hosts: JavaScript initializers run concurrently; if a later initializer replaces `options.reconnectionHandler`, compose with the handler already present to retain automatic recovery observation. An intentional replacement remains authoritative, and explicit Retry remains available. [ASP.NET Core circuit reconnection guidance](https://learn.microsoft.com/en-us/aspnet/core/blazor/fundamentals/signalr?view=aspnetcore-10.0)
 
 ## Bind checkbox and select values
 

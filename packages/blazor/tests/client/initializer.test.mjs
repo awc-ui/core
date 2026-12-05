@@ -5,7 +5,7 @@ import { JSDOM } from 'jsdom';
 import ts from 'typescript';
 import { loadModules, readFixture } from './support/bundle.mjs';
 import { findTextHooks } from '../../scripts/test-hooks.mjs';
-const { createInitializer, installOwnership, diagnostics } = await loadModules(['./client/src/initializer.ts', './client/src/ownership.ts', './client/src/generated/diagnostics.ts']);
+const { createInitializer, installOwnership, diagnostics, CIRCUIT_CONNECTION_EVENT } = await loadModules(['./client/src/initializer.ts', './client/src/ownership.ts', './client/src/generated/diagnostics.ts', './client/src/reconnection.ts']);
 const A = 'a'.repeat(32);
 const { protocol } = readFixture('catalog.json');
 const valid = { library: '1.2.0', core: '1.2.0', protocol };
@@ -184,5 +184,51 @@ test('native radio group hosts are retained without trying to import a Core div 
   assert.deepEqual(f.calls, ['https://h/app/_content/Awc.Blazor/v/1.2.0/awc-bridge.js']);
   assert.equal(shell.firstElementChild, group);
   assert.equal(group.firstElementChild, radio);
+  assert.deepEqual(f.errors, []);
+});
+
+
+test('only beforeServerStart decorates reconnection, including after Web startup has already run', t => {
+  const f = fixture(t), webOptions = { circuit: {} }, wasmOptions = {}, events = [];
+  f.window.document.addEventListener(CIRCUIT_CONNECTION_EVENT, event => events.push(event.detail.state));
+  f.hooks.beforeWebStart(webOptions);
+  f.hooks.beforeWebAssemblyStart(wasmOptions);
+  assert.deepEqual(webOptions, { circuit: {} }); assert.deepEqual(wasmOptions, {});
+  const serverOptions = {};
+  f.hooks.beforeServerStart(serverOptions);
+  const handler = serverOptions.reconnectionHandler;
+  assert.equal(typeof handler.onConnectionDown, 'function');
+  assert.equal(f.window.Blazor, undefined);
+  f.window.Blazor = { defaultReconnectionHandler: { onConnectionDown() {}, onConnectionUp() {} } };
+  handler.onConnectionDown({}); handler.onConnectionUp();
+  assert.deepEqual(events, ['down', 'up']);
+  f.hooks.beforeServerStart(serverOptions);
+  assert.equal(serverOptions.reconnectionHandler, handler);
+  const replacement = { onConnectionDown() {}, onConnectionUp() {} };
+  serverOptions.reconnectionHandler = replacement;
+  f.hooks.beforeServerStart(serverOptions);
+  assert.equal(serverOptions.reconnectionHandler, replacement);
+  assert.equal(f.calls.length, 1);
+  assert.deepEqual(f.errors, []);
+});
+
+test('Server startup decorates the resolved copy while preserving frozen host startup options', t => {
+  const f = fixture(t), result = {}, calls = [];
+  const host = Object.freeze({
+    onConnectionDown(...args) { assert.equal(this, host); calls.push(args); return result; },
+    onConnectionUp() { assert.equal(this, host); },
+  });
+  const retryOptions = Object.freeze({ dialogId: 'host-ui', maxRetries: 4 });
+  const startup = Object.freeze({ circuit: Object.freeze({ reconnectionHandler: host, reconnectionOptions: retryOptions }) });
+  f.hooks.beforeWebStart(startup);
+  // Blazor resolves a writable circuit-options copy before invoking this hook.
+  const resolved = { ...startup.circuit };
+  f.hooks.beforeServerStart(resolved);
+  assert.equal(startup.circuit.reconnectionHandler, host);
+  assert.equal(resolved.reconnectionOptions, retryOptions);
+  const args = [retryOptions, Error('transport'), false, false];
+  assert.equal(resolved.reconnectionHandler.onConnectionDown(...args), result);
+  resolved.reconnectionHandler.onConnectionUp();
+  assert.deepEqual(calls, [args]);
   assert.deepEqual(f.errors, []);
 });

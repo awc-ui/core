@@ -37,73 +37,86 @@ scenario('the early restore window preserves the prerendered host across tasks a
         await import(new URL(`_content/Awc.Blazor/v/${compatibility.library}/core/components/md-text-field.js`, document.baseURI).href);
       });
       await expect(page.locator('#original md-text-field input')).toHaveValue('retained');
-      const outcome = await page.evaluate(async () => {
-        const ownerId = 'a'.repeat(32);
-        const unclaimedId = 'b'.repeat(32);
-        const ownerConnection = 'c'.repeat(32);
-        const duplicateConnection = 'd'.repeat(32);
-        const firstLocator = 'e'.repeat(32);
-        const duplicateLocator = 'f'.repeat(32);
-        const compatibility = JSON.parse(document.querySelector('meta[name="awc-compat"]').content);
-        const assets = new URL(`_content/Awc.Blazor/v/${compatibility.library}/`, document.baseURI);
-        const first = document.getElementById('original');
-        const unclaimed = document.getElementById('unclaimed');
-        const originalHost = first.querySelector('md-text-field');
-        const originalLabel = first.querySelector('label');
-        const unclaimedHost = unclaimed.querySelector('md-text-field');
-        const originalRoot = originalHost.shadowRoot;
-        const originalEditor = originalRoot.querySelector('input');
-        originalEditor.focus();
-        originalEditor.setSelectionRange(1, 3, 'backward');
-        first.remove();
-        unclaimed.remove();
-        // The disconnect cleanup already ran before the product is imported.
-        await new Promise(resolve => setTimeout(resolve, 0));
-        const product = await import(new URL('awc-bridge.js', assets).href);
-        const release = (runtime, controlIds) => product.releaseRestoreWindow(
-          JSON.stringify({ protocol: compatibility.protocol, runtime, controlIds }));
-        release('webAssembly', [ownerId, unclaimedId]);
-        release('server', [unclaimedId]);
+      // Keep async work separate from CDP result collection: Chromium can lose
+      // the evaluation promise even after the restore completed successfully.
+      await page.evaluate(() => {
+        const restore = async () => {
+          const ownerId = 'a'.repeat(32);
+          const unclaimedId = 'b'.repeat(32);
+          const ownerConnection = 'c'.repeat(32);
+          const duplicateConnection = 'd'.repeat(32);
+          const firstLocator = 'e'.repeat(32);
+          const duplicateLocator = 'f'.repeat(32);
+          const compatibility = JSON.parse(document.querySelector('meta[name="awc-compat"]').content);
+          const assets = new URL(`_content/Awc.Blazor/v/${compatibility.library}/`, document.baseURI);
+          const first = document.getElementById('original');
+          const unclaimed = document.getElementById('unclaimed');
+          const originalHost = first.querySelector('md-text-field');
+          const originalLabel = first.querySelector('label');
+          const unclaimedHost = unclaimed.querySelector('md-text-field');
+          const originalRoot = originalHost.shadowRoot;
+          const originalEditor = originalRoot.querySelector('input');
+          originalEditor.focus();
+          originalEditor.setSelectionRange(1, 3, 'backward');
+          first.remove();
+          unclaimed.remove();
+          // The disconnect cleanup already ran before the product is imported.
+          await new Promise(resolve => setTimeout(resolve, 0));
+          const product = await import(new URL('awc-bridge.js', assets).href);
+          const release = (runtime, controlIds) => product.releaseRestoreWindow(
+            JSON.stringify({ protocol: compatibility.protocol, runtime, controlIds }));
+          release('webAssembly', [ownerId, unclaimedId]);
+          release('server', [unclaimedId]);
 
-        function destination(id, locator) {
-          const shell = document.createElement('awc-shell');
-          shell.setAttribute('data-awc-id', id);
-          shell.setAttribute('data-awc-kind', 'md-text-field');
-          shell.setAttribute('data-awc-mode', 'shell');
-          shell.setAttribute('data-awc-attach', locator);
-          document.body.append(shell);
-          return shell;
-        }
-        const owner = destination(ownerId, firstLocator);
-        const duplicate = destination(ownerId, duplicateLocator);
-        const abandonedDestination = destination(unclaimedId, '1'.repeat(32));
-        const abandonedReleased = abandonedDestination.querySelector('md-text-field') !== unclaimedHost;
-        const messages = [];
-        const dotnet = { async invokeMethodAsync(method, json) { messages.push([method, JSON.parse(json)]); } };
-        const connected = JSON.stringify({
-          type: 'connected', stateVersion: 1, environment: 'Development', verbosity: 'none',
-        });
-        const primary = product.connect(ownerId, ownerConnection, dotnet, connected, 'server', firstLocator);
-        const rejected = product.connect(ownerId, duplicateConnection, {
-          invokeMethodAsync() { throw new Error('the duplicate received channel traffic'); },
-        }, connected, 'webAssembly', duplicateLocator);
-        product.disconnect(ownerId, duplicateConnection);
-        release('server', [ownerId]);
-        const traffic = product.receive(ownerId, ownerConnection, JSON.stringify({
-          type: 'snapshot', stateVersion: 2, generation: 1, revision: 0, presentation: {},
-        }));
-        product.receive(ownerId, ownerConnection, JSON.stringify({
-          type: 'value', stateVersion: 3, generation: 1, revision: 0, directive: 'apply', value: 'retained',
-        }));
+          function destination(id, locator) {
+            const shell = document.createElement('awc-shell');
+            shell.setAttribute('data-awc-id', id);
+            shell.setAttribute('data-awc-kind', 'md-text-field');
+            shell.setAttribute('data-awc-mode', 'shell');
+            shell.setAttribute('data-awc-attach', locator);
+            document.body.append(shell);
+            return shell;
+          }
+          const owner = destination(ownerId, firstLocator);
+          const duplicate = destination(ownerId, duplicateLocator);
+          const abandonedDestination = destination(unclaimedId, '1'.repeat(32));
+          const abandonedReleased = abandonedDestination.querySelector('md-text-field') !== unclaimedHost;
+          const messages = [];
+          const dotnet = { async invokeMethodAsync(method, json) { messages.push([method, JSON.parse(json)]); } };
+          const connected = JSON.stringify({
+            type: 'connected', stateVersion: 1, environment: 'Development', verbosity: 'none',
+          });
+          const primary = product.connect(ownerId, ownerConnection, dotnet, connected, 'server', firstLocator);
+          const rejected = product.connect(ownerId, duplicateConnection, {
+            invokeMethodAsync() { throw new Error('the duplicate received channel traffic'); },
+          }, connected, 'webAssembly', duplicateLocator);
+          product.disconnect(ownerId, duplicateConnection);
+          release('server', [ownerId]);
+          const traffic = product.receive(ownerId, ownerConnection, JSON.stringify({
+            type: 'snapshot', stateVersion: 2, generation: 1, revision: 0, presentation: {},
+          }));
+          product.receive(ownerId, ownerConnection, JSON.stringify({
+            type: 'value', stateVersion: 3, generation: 1, revision: 0, directive: 'apply', value: 'retained',
+          }));
 
-        return {
-          primary, rejected, traffic, abandonedReleased,
-          sameHost: owner.querySelector('md-text-field') === originalHost,
-          sameRoot: !!originalRoot && originalHost.shadowRoot === originalRoot,
-          sameLabel: owner.querySelector('label') === originalLabel,
-          duplicateStayedEmpty: duplicate.childNodes.length === 0,
+          return {
+            primary, rejected, traffic, abandonedReleased,
+            sameHost: owner.querySelector('md-text-field') === originalHost,
+            sameRoot: !!originalRoot && originalHost.shadowRoot === originalRoot,
+            sameLabel: owner.querySelector('label') === originalLabel,
+            duplicateStayedEmpty: duplicate.childNodes.length === 0,
+          };
         };
+        void restore().then(
+          outcome => { window.__restoreWindowResult = { outcome }; },
+          error => { window.__restoreWindowResult = { error: String(error?.stack ?? error) }; },
+        );
       });
+      const completed = await page.waitForFunction(() => window.__restoreWindowResult);
+      const { outcome, error } = await completed.jsonValue();
+      await completed.dispose();
+      await page.evaluate(() => { delete window.__restoreWindowResult; });
+      if (error !== undefined) throw new Error(error);
       expect(outcome).toEqual({
         primary: 'connected', rejected: 'duplicate', traffic: 'applied', abandonedReleased: true,
         sameHost: true, sameRoot: true, sameLabel: true, duplicateStayedEmpty: true,

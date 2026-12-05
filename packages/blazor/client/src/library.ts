@@ -7,6 +7,7 @@ import { readAbandonmentMs, readAssetFailureMs } from "./head-config";
 import { setHostReadiness } from "./readiness";
 import { clearStartupFailure, readStrings, showStartupFailure } from "./startup-failure";
 import { createDelivery, type DeliveryModule, type DeliveryOptions } from "./delivery";
+import { CIRCUIT_CONNECTION_EVENT } from "./reconnection";
 import { diagnostics } from "./generated/diagnostics";
 import { metadata } from "./generated/metadata";
 import { eventPayload } from "./listen";
@@ -78,6 +79,7 @@ interface Connection {
   unresolvedDraft?: string;
   retryTimer?: number;
   outcomeTimer?: number;
+  restoreCircuit?: () => Promise<boolean>;
 }
 
 function writeValue(host: TextFieldHost, text: string | null): void {
@@ -233,10 +235,22 @@ export function createLibrary({ scope, ownership, core, console: output = global
   }
 
   function reconcileRetainedCircuit(event: Event): void {
-    const target = event.target as HTMLElement | null;
-    if (target?.id !== "components-reconnect-modal" || (event as CustomEvent<{ state?: string }>).detail?.state !== "hide") return;
+    if (event.target !== event.currentTarget) return;
+    const state = (event as CustomEvent<{ state?: string }>).detail?.state;
     for (const [controlId, connection] of connections) {
-      void delivery.retryEdit(controlId, connection.id, true).catch(() => {
+      if (state === "down") {
+        connection.restoreCircuit = delivery.prepareReconnect(controlId, connection.id);
+        continue;
+      }
+      if (state === "cancelled") {
+        connection.restoreCircuit = undefined;
+        delivery.cancelReconnect(controlId, connection.id);
+      }
+      if (state !== "up") continue;
+      const restore = connection.restoreCircuit;
+      connection.restoreCircuit = undefined;
+      if (!restore) continue;
+      void restore().catch(() => {
         if (connections.get(controlId) === connection && delivery.currentEdit(controlId, connection.id)) {
           offerRetry(controlId, connection);
         }
@@ -510,7 +524,7 @@ export function createLibrary({ scope, ownership, core, console: output = global
     connections.delete(controlId);
     if (connections.size === 0) {
       scope.removeEventListener("pagehide", rememberUnacknowledged);
-      scope.document.removeEventListener("components-reconnect-state-changed", reconcileRetainedCircuit, true);
+      scope.document.removeEventListener(CIRCUIT_CONNECTION_EVENT, reconcileRetainedCircuit, true);
     }
     releaseView(connection);
     delivery.module.disconnect(controlId, connectionId);
@@ -549,7 +563,7 @@ export function createLibrary({ scope, ownership, core, console: output = global
       });
       if (connections.size === 0) {
         scope.addEventListener("pagehide", rememberUnacknowledged);
-        scope.document.addEventListener("components-reconnect-state-changed", reconcileRetainedCircuit, true);
+        scope.document.addEventListener(CIRCUIT_CONNECTION_EVENT, reconcileRetainedCircuit, true);
       }
       connections.set(controlId, { id: connectionId, owner, methods, first: { waiting: false, lifetime: new AbortController() } });
       clearStartupFailure(owner.host);

@@ -37,6 +37,7 @@ async function flush() {
   for (let index = 0; index < 20; index++) await null;
 }
 
+const restoreRetained = (delivery, id, connection) => delivery.prepareReconnect(id, connection)?.() ?? Promise.resolve(false);
 const body = (call) => JSON.parse(call.args[0]);
 const sendsOf = (endpoint) => endpoint.calls.filter((call) => body(call).type !== "diagnostic");
 const reportsOf = (endpoint) => endpoint.calls.map(body).filter((message) => message.type === "diagnostic");
@@ -486,7 +487,7 @@ for (const late of ["resolve", "reject"]) {
     await flush();
     const notification = delivery.notify(A, "mdSearch", { detail: "Initialx" });
     const interrupted = sendsOf(endpoint)[1];
-    const retry = delivery.retryEdit(A, connectionId, true);
+    const retry = restoreRetained(delivery, A, connectionId);
     const reconciliation = sendsOf(endpoint)[2];
     assert.deepEqual(body(reconciliation), { ...body(sendsOf(endpoint)[0]), intent: "retry" });
 
@@ -520,7 +521,7 @@ test("failed retained reconciliation leaves the callback and newer draft queued"
   sendsOf(endpoint)[0].resolve(null);
   await flush();
   const notification = delivery.notify(A, "mdSearch", null);
-  const retry = delivery.retryEdit(A, connectionId, true);
+  const retry = restoreRetained(delivery, A, connectionId);
   delivery.edit(A, "newer");
   sendsOf(endpoint)[2].reject(new Error("still disconnected"));
   await assert.rejects(retry);
@@ -541,7 +542,7 @@ test("retained edit reconciliation does not retire another control's callback", 
   sendsOf(endpoint)[0].resolve(null);
   await flush();
   const notification = delivery.notify(B, "other", null);
-  const retry = delivery.retryEdit(A, connectionId, true);
+  const retry = restoreRetained(delivery, A, connectionId);
   sendsOf(endpoint)[1].resolve(null);
   assert.equal(await retry, true);
   delivery.edit(A, "newer");
@@ -551,6 +552,144 @@ test("retained edit reconciliation does not retire another control's callback", 
   assert.equal(await notification, "delivered");
   await flush();
   assert.equal(body(sendsOf(endpoint)[2]).value, "newer");
+});
+
+for (const late of ["resolve", "reject"]) {
+  test(`confirmed retained restoration releases an accepted edit's notification before its late ${late}`, async () => {
+    const { delivery, connect } = harness();
+    const { endpoint, connectionId } = connect(A);
+    delivery.edit(A, "accepted");
+    sendsOf(endpoint)[0].resolve(outcome(2, 1));
+    await flush();
+    assert.equal(delivery.takeCurrentEdit(A, JSON.parse(outcome(2, 1))).value, "accepted");
+    assert.equal(delivery.currentEdit(A, connectionId), undefined);
+    const notification = delivery.notify(A, "mdInput", { detail: "accepted" });
+    const interrupted = sendsOf(endpoint)[1];
+    const queued = delivery.notify(A, "mdSearch", { detail: "accepted" });
+
+    assert.equal(await delivery.retryEdit(A, connectionId), false, "ordinary Retry is not restoration confirmation");
+    assert.equal(sendsOf(endpoint).length, 2);
+    const restore = delivery.prepareReconnect(A, connectionId);
+    assert.equal(await restore(), true);
+    assert.equal(await restore(), false, "duplicate confirmation cannot retire the next callback");
+    assert.equal(await notification, "unknown");
+    assert.deepEqual(sendsOf(endpoint).map(label), ["accepted", "mdInput", "mdSearch"], "neither the accepted edit nor its callback is replayed");
+    delivery.edit(A, "acceptedx");
+    interrupted[late](late === "resolve" ? null : new Error("late lost callback"));
+    await flush();
+    assert.equal(sendsOf(endpoint).length, 3, "the newly started callback still owns its queue slot");
+    sendsOf(endpoint)[2].resolve(null);
+    assert.equal(await queued, "delivered");
+    await flush();
+    const fresh = sendsOf(endpoint)[3];
+    assert.equal(body(fresh).sequence, 2);
+    assert.equal(body(fresh).value, "acceptedx");
+    fresh.resolve(outcome(3, 2));
+    await flush();
+    delivery.edit(A, "acceptedxy");
+    assert.equal(body(sendsOf(endpoint)[4]).sequence, 3);
+  });
+}
+
+for (const changed of ["generation", "revision"]) {
+  test(`retained restoration does not retire an accepted edit's notification after ${changed} replacement`, async () => {
+    const { delivery, connect } = harness();
+    const { endpoint, connectionId } = connect(A);
+    delivery.edit(A, "accepted");
+    sendsOf(endpoint)[0].resolve(outcome(2, 1));
+    await flush();
+    delivery.takeCurrentEdit(A, JSON.parse(outcome(2, 1)));
+    const notification = delivery.notify(A, "mdInput", null);
+    const restore = delivery.prepareReconnect(A, connectionId);
+    delivery.module.receive(A, connectionId, serialize({
+      type: "snapshot", stateVersion: 3, generation: 0, revision: 0, [changed]: 1, presentation: {},
+    }));
+    assert.equal(await restore(), false);
+    assert.equal(sendsOf(endpoint).length, 2);
+    sendsOf(endpoint)[1].resolve(null);
+    assert.equal(await notification, "delivered");
+    delivery.edit(A, "new binding");
+    assert.equal(body(sendsOf(endpoint)[2])[changed === "generation" ? "bindingGeneration" : "baseRevision"], 1);
+  });
+}
+
+test("accepted edit restoration is scoped to the current Server connection and its own notification", async () => {
+  const { delivery, connect } = harness();
+  const { endpoint, connectionId } = connect(A);
+  const sibling = connect(B).endpoint;
+  delivery.edit(A, "accepted");
+  sendsOf(endpoint)[0].resolve(outcome(2, 1));
+  await flush();
+  delivery.takeCurrentEdit(A, JSON.parse(outcome(2, 1)));
+  const siblingNotification = delivery.notify(B, "other", null);
+  assert.equal(await restoreRetained(delivery, A, connectionId), false);
+  sendsOf(sibling)[0].resolve(null);
+  assert.equal(await siblingNotification, "delivered");
+  const ownNotification = delivery.notify(A, "mdInput", null);
+  assert.equal(await restoreRetained(delivery, A, C), false);
+  sendsOf(endpoint)[1].resolve(null);
+  assert.equal(await ownNotification, "delivered");
+
+  const wasm = connect(C, "webAssembly");
+  delivery.edit(C, "accepted");
+  sendsOf(wasm.endpoint)[0].resolve(outcome(2, 1));
+  await flush();
+  delivery.takeCurrentEdit(C, JSON.parse(outcome(2, 1)));
+  const wasmNotification = delivery.notify(C, "mdInput", null);
+  assert.equal(await restoreRetained(delivery, C, wasm.connectionId), false);
+  sendsOf(wasm.endpoint)[1].resolve(null);
+  assert.equal(await wasmNotification, "delivered");
+});
+
+test("accepted edit restoration leaves commands with unknown business completion alone", async () => {
+  const { delivery, connect } = harness();
+  const { endpoint, connectionId } = connect(A);
+  delivery.edit(A, "accepted");
+  sendsOf(endpoint)[0].resolve(outcome(2, 1));
+  await flush();
+  delivery.takeCurrentEdit(A, JSON.parse(outcome(2, 1)));
+  const command = delivery.command(A, "save", null);
+  assert.equal(await restoreRetained(delivery, A, connectionId), false);
+  sendsOf(endpoint)[1].resolve(null);
+  assert.equal(await command, "delivered");
+});
+
+test("retained reconciliation cannot retire a replacement connection's notification", async () => {
+  const { delivery, connect } = harness();
+  const first = connect(A);
+  delivery.edit(A, "pending");
+  sendsOf(first.endpoint)[0].resolve(null);
+  await flush();
+  const interrupted = delivery.notify(A, "mdInput", null);
+  const retry = restoreRetained(delivery, A, first.connectionId);
+  const next = connect(A);
+  assert.equal(await interrupted, "unknown");
+  const replacement = delivery.notify(A, "replacement", null);
+  sendsOf(first.endpoint)[2].resolve(null);
+  assert.equal(await retry, false);
+  sendsOf(next.endpoint)[0].resolve(null);
+  assert.equal(await replacement, "delivered");
+});
+
+test("retained reconciliation cannot retire a newly started callback while its response is pending", async () => {
+  const { delivery, connect } = harness();
+  const { endpoint, connectionId } = connect(A);
+  delivery.edit(A, "pending");
+  sendsOf(endpoint)[0].resolve(null);
+  await flush();
+  const first = delivery.notify(A, "mdInput", null);
+  const retry = restoreRetained(delivery, A, connectionId);
+  sendsOf(endpoint)[1].resolve(null);
+  assert.equal(await first, "delivered");
+  const replacement = delivery.notify(A, "new callback", null);
+  sendsOf(endpoint)[2].resolve(null);
+  assert.equal(await retry, true);
+  delivery.edit(A, "newer");
+  assert.equal(sendsOf(endpoint).length, 4);
+  sendsOf(endpoint)[3].resolve(null);
+  assert.equal(await replacement, "delivered");
+  await flush();
+  assert.equal(body(sendsOf(endpoint)[4]).value, "newer");
 });
 
 test("retry never races the live initial send of a newer edit", async () => {
@@ -608,7 +747,7 @@ test("explicit retry stays available after an earlier retry returned without a t
   assert.equal(await overlapping, false);
   sendsOf(endpoint)[1].resolve(null);
   assert.equal(await retry, true);
-  assert.equal(await delivery.retryEdit(A, connectionId, true), false);
+  assert.equal(await restoreRetained(delivery, A, connectionId), false);
 
   const repeated = delivery.retryEdit(A, connectionId);
   const [, first, next] = sendsOf(endpoint);
@@ -1063,4 +1202,303 @@ test("shortening an oversized draft on a stopped connection offers recovery agai
   assert.equal(body(invocation).intent, undefined);
   invocation.resolve(outcome(2, 3));
   assert.equal(await retry, true);
+});
+
+
+test("cancelling an in-flight restoration revokes retirement without cancelling its server call", async () => {
+  const { delivery, connect, messages } = harness();
+  const { endpoint, connectionId } = connect(A);
+  delivery.edit(A, "pending sequence 1");
+  sendsOf(endpoint)[0].resolve(null);
+  await flush();
+  let disposition;
+  const notification = delivery.notify(A, "mdInput", null).then(result => { disposition = result; return result; });
+  const restore = delivery.prepareReconnect(A, connectionId);
+  delivery.edit(A, "queued sequence 2");
+  const recovery = restore();
+  const reconciliation = sendsOf(endpoint)[2];
+  assert.deepEqual(body(reconciliation), { ...body(sendsOf(endpoint)[0]), intent: "retry" });
+
+  delivery.cancelReconnect(A, connectionId);
+  delivery.cancelReconnect(A, connectionId);
+  assert.equal(await restore(), false, "the consumed restoration stays one-shot after cancellation");
+  assert.equal(await delivery.retryEdit(A, connectionId), false, "cancellation must not clear the active call guard");
+  assert.equal(disposition, undefined);
+  assert.equal(sendsOf(endpoint).length, 3);
+  reconciliation.resolve(outcome(2, 1));
+  assert.equal(await recovery, false);
+  await flush();
+  assert.equal(messages.at(-1).message.kind, "accepted", "the server outcome still belongs to the live channel");
+  assert.equal(messages.at(-1).message.sequence, 1);
+  assert.equal(disposition, undefined, "a cancelled recovery cannot claim the callback completed");
+  assert.equal(sendsOf(endpoint).length, 3, "its late round trip cannot pump held edits");
+  assert.equal(delivery.currentEdit(A, connectionId).value, "queued sequence 2");
+
+  sendsOf(endpoint)[1].resolve(null);
+  assert.equal(await notification, "delivered");
+  await flush();
+  assert.deepEqual(body(sendsOf(endpoint)[3]), { ...body(sendsOf(endpoint)[0]), sequence: 2, value: "queued sequence 2" });
+  assert.equal(sendsOf(endpoint).length, 4, "only the real callback completion releases the queued edit, without replay");
+  sendsOf(endpoint)[3].resolve(outcome(3, 2));
+  await flush();
+  delivery.edit(A, "sequence 3");
+  assert.equal(body(sendsOf(endpoint)[4]).sequence, 3);
+});
+
+for (const target of ["replaced connection", "sibling control"]) {
+  test(`cancelling a ${target} does not revoke the current restoration`, async () => {
+    const { delivery, connect } = harness();
+    const old = connect(A);
+    const { endpoint, connectionId } = connect(A);
+    const sibling = connect(B);
+    delivery.edit(A, "accepted");
+    sendsOf(endpoint)[0].resolve(outcome(2, 1));
+    await flush();
+    delivery.takeCurrentEdit(A, JSON.parse(outcome(2, 1)));
+    const notification = delivery.notify(A, "mdInput", null);
+    const restore = delivery.prepareReconnect(A, connectionId);
+    if (target === "replaced connection") delivery.cancelReconnect(A, old.connectionId);
+    else delivery.cancelReconnect(B, sibling.connectionId);
+    assert.equal(await restore(), true);
+    assert.equal(await notification, "unknown");
+    sendsOf(endpoint)[1].resolve(null);
+    await flush();
+    assert.equal(sendsOf(endpoint).length, 2, "cancellation and completion must not replay calls");
+  });
+}
+
+test("a new interruption invalidates the previous restoration's delayed confirmation", async () => {
+  const { delivery, connect } = harness();
+  const { endpoint, connectionId } = connect(A);
+  delivery.edit(A, "pending");
+  sendsOf(endpoint)[0].resolve(null);
+  await flush();
+  const notification = delivery.notify(A, "mdInput", null);
+  const first = delivery.prepareReconnect(A, connectionId)();
+  delivery.prepareReconnect(A, connectionId);
+  sendsOf(endpoint)[2].resolve(null);
+  assert.equal(await first, false);
+  delivery.edit(A, "newer");
+  assert.equal(sendsOf(endpoint).length, 3, "the old restoration cannot resume a newly interrupted queue");
+  sendsOf(endpoint)[1].resolve(null);
+  assert.equal(await notification, "delivered");
+  await flush();
+  assert.equal(body(sendsOf(endpoint)[3]).value, "newer");
+});
+
+for (const confirmation of ["resolve", "reject"]) {
+  test(`queued sequence 2 cannot bypass admitted sequence 1 when restoration ${confirmation}s`, async () => {
+    const { delivery, connect } = harness();
+    const { endpoint, connectionId } = connect(A);
+    delivery.edit(A, "pending sequence 1");
+    sendsOf(endpoint)[0].resolve(null);
+    await flush();
+    const original = body(sendsOf(endpoint)[0]);
+    let disposition;
+    const notification = delivery.notify(A, "mdInput", null).then(result => { disposition = result; return result; });
+    const restore = delivery.prepareReconnect(A, connectionId);
+    delivery.edit(A, "queued sequence 2");
+    const recovery = restore();
+    const reconciliation = sendsOf(endpoint)[2];
+    assert.deepEqual(body(reconciliation), { ...original, intent: "retry" }, "restore must reconcile the captured offered edit, not send sequence 2");
+    await flush();
+    assert.equal(disposition, undefined, "no callback retirement before the pending edit's round trip");
+    assert.equal(sendsOf(endpoint).length, 3);
+    assert.equal(delivery.currentEdit(A, connectionId).value, "queued sequence 2");
+
+    if (confirmation === "reject") {
+      reconciliation.reject(new Error("reconnect confirmation failed"));
+      await assert.rejects(recovery);
+      assert.equal(disposition, undefined);
+      assert.equal(sendsOf(endpoint).length, 3);
+      sendsOf(endpoint)[1].resolve(null);
+      assert.equal(await notification, "delivered");
+    } else {
+      reconciliation.resolve(null);
+      assert.equal(await recovery, true);
+      assert.equal(await notification, "unknown");
+      sendsOf(endpoint)[1].reject(new Error("late notification failure"));
+    }
+    await flush();
+    assert.deepEqual(body(sendsOf(endpoint)[3]), { ...original, sequence: 2, value: "queued sequence 2" });
+    assert.equal(sendsOf(endpoint).length, 4, "neither the notification nor either edit is replayed");
+    sendsOf(endpoint)[3].resolve(outcome(3, 2));
+    await flush();
+    delivery.edit(A, "sequence 3");
+    assert.equal(body(sendsOf(endpoint)[4]).sequence, 3);
+  });
+}
+
+for (const late of ["resolve", "reject", "deadline"]) for (const phase of ["during", "after"]) {
+  test(`rejoining reconciles a captured edit with original ${late} ${phase} recovery without releasing a fresh invocation`, async () => {
+    const timers = new Map();
+    let nextTimer = 0;
+    const received = [];
+    let delivery;
+    const fixture = harness({
+      onMessage(message, id) { received.push(message); if (message.type === "outcome") delivery.takeCurrentEdit(id, message); },
+      transportDeadline: {
+        milliseconds: 1000,
+        set(callback) { timers.set(++nextTimer, callback); return nextTimer; },
+        clear(token) { timers.delete(token); },
+      },
+    });
+    delivery = fixture.delivery;
+    const { endpoint, connectionId } = fixture.connect(A);
+    delivery.edit(A, "accepted sequence 1");
+    const original = sendsOf(endpoint)[0];
+    const notification = delivery.notify(A, "mdInput", null);
+    const restore = delivery.prepareReconnect(A, connectionId);
+    delivery.edit(A, "queued sequence 2");
+    assert.equal(sendsOf(endpoint).length, 1, "capture alone does not release the edit or replay it");
+    const recovery = restore();
+    assert.equal(sendsOf(endpoint).length, 2, "confirmed rejoin must reconcile the captured in-flight operation");
+    assert.deepEqual(body(sendsOf(endpoint)[1]), { ...body(original), intent: "retry" });
+    assert.equal(await restore(), false);
+    const settleOriginal = () => {
+      if (late === "deadline") timers.get(1)();
+      else original[late](late === "resolve" ? outcome(99, 1) : new Error("late original failure"));
+    };
+    if (phase === "during") {
+      settleOriginal();
+      await flush();
+      assert.equal(sendsOf(endpoint).length, 2, "an old completion must wait for the recovery decision");
+    }
+    sendsOf(endpoint)[1].resolve(outcome(2, 1));
+    assert.equal(await recovery, true);
+    await flush();
+    assert.equal(sendsOf(endpoint).length, 3);
+    assert.equal(body(sendsOf(endpoint)[2]).name, "mdInput");
+    sendsOf(endpoint)[2].resolve(null);
+    assert.equal(await notification, "delivered");
+    await flush();
+    assert.equal(body(sendsOf(endpoint)[3]).sequence, 2);
+    delivery.edit(A, "queued sequence 3");
+    if (phase === "after") settleOriginal();
+    await flush();
+    assert.equal(sendsOf(endpoint).length, 4, "the fresh in-flight edit keeps ownership of its queue slot");
+    assert.ok(!received.some(message => message.stateVersion === 99), "a retired reply cannot advance the channel's version gate");
+    assert.equal(delivery.pendingEdit(A), undefined, "late failure cannot stop the recovered control");
+    assert.equal(reportsOf(endpoint).length, 0);
+    sendsOf(endpoint)[3].resolve(outcome(3, 2));
+    await flush();
+    assert.equal(body(sendsOf(endpoint)[4]).sequence, 3);
+    assert.equal(body(sendsOf(endpoint)[4]).value, "queued sequence 3");
+    sendsOf(endpoint)[4].resolve(outcome(4, 3));
+    original.resolve(outcome(100, 1));
+    await flush();
+    assert.ok(!received.some(message => message.stateVersion >= 99));
+  });
+}
+
+for (const invalidation of ["failed round trip", "cancelled", "new interruption", "generation", "revision"]) {
+  test(`in-flight edit restoration keeps its queue ownership after ${invalidation}`, async () => {
+    let delivery;
+    const fixture = harness({ onMessage(message, id) {
+      if (message.type === "outcome") delivery.takeCurrentEdit(id, message);
+    } });
+    delivery = fixture.delivery;
+    const { endpoint, connectionId } = fixture.connect(A);
+    delivery.edit(A, "sequence 1");
+    const notification = delivery.notify(A, "mdInput", null);
+    const recovery = delivery.prepareReconnect(A, connectionId)();
+    assert.equal(sendsOf(endpoint).length, 2);
+    if (invalidation === "cancelled") delivery.cancelReconnect(A, connectionId);
+    else if (invalidation === "new interruption") delivery.prepareReconnect(A, connectionId);
+    else if (invalidation === "generation" || invalidation === "revision") delivery.module.receive(A, connectionId, serialize({
+      type: "snapshot", stateVersion: 2, generation: 0, revision: 0, [invalidation]: 1, presentation: {},
+    }));
+    if (invalidation === "failed round trip") {
+      sendsOf(endpoint)[1].reject(new Error("rejoin round trip failed"));
+      await assert.rejects(recovery);
+    } else {
+      sendsOf(endpoint)[1].resolve(outcome(3, 1));
+      assert.equal(await recovery, false);
+    }
+    await flush();
+    assert.equal(sendsOf(endpoint).length, 2, "even a terminal outcome cannot release unconfirmed recovery ownership");
+    delivery.edit(A, "sequence 2");
+    assert.equal(sendsOf(endpoint).length, 2);
+    sendsOf(endpoint)[0].resolve(outcome(4, 1));
+    await flush();
+    assert.equal(body(sendsOf(endpoint)[2]).name, "mdInput", "the original invocation may still complete normally");
+    sendsOf(endpoint)[2].resolve(null);
+    assert.equal(await notification, "delivered");
+    await flush();
+    assert.equal(body(sendsOf(endpoint)[3]).sequence, 2);
+  });
+}
+
+test("an interrupted edit that settled before up cannot transfer a fresh invocation's ownership", async () => {
+  const { delivery, connect } = harness();
+  const { endpoint, connectionId } = connect(A);
+  delivery.edit(A, "first");
+  const restore = delivery.prepareReconnect(A, connectionId);
+  sendsOf(endpoint)[0].resolve(outcome(2, 1));
+  await flush();
+  delivery.takeCurrentEdit(A, JSON.parse(outcome(2, 1)));
+  delivery.edit(A, "fresh");
+  assert.equal(await restore(), false);
+  delivery.edit(A, "queued");
+  assert.equal(sendsOf(endpoint).length, 2);
+  sendsOf(endpoint)[1].resolve(outcome(3, 2));
+  await flush();
+  assert.equal(body(sendsOf(endpoint)[2]).sequence, 3);
+});
+
+test("a reconciled edit's late completion cannot retire the next sibling callback", async () => {
+  const { delivery, connect } = harness();
+  const { endpoint, connectionId } = connect(A);
+  const sibling = connect(B).endpoint;
+  delivery.edit(A, "first");
+  const notification = delivery.notify(B, "other", null);
+  const recovery = delivery.prepareReconnect(A, connectionId)();
+  assert.equal(sendsOf(endpoint).length, 2);
+  sendsOf(endpoint)[1].resolve(outcome(2, 1));
+  assert.equal(await recovery, true);
+  await flush();
+  assert.equal(sendsOf(sibling).length, 1);
+  delivery.edit(A, "fresh");
+  sendsOf(endpoint)[0].resolve(outcome(99, 1));
+  await flush();
+  assert.equal(sendsOf(endpoint).length, 2);
+  sendsOf(sibling)[0].resolve(null);
+  assert.equal(await notification, "delivered");
+  await flush();
+  assert.equal(body(sendsOf(endpoint)[2]).sequence, 2);
+});
+
+test("a failed edit reconciliation lets the original successful call settle normally", async () => {
+  const { delivery, connect, messages } = harness();
+  const { endpoint, connectionId } = connect(A);
+  delivery.edit(A, "first");
+  delivery.edit(A, "newer");
+  const recovery = delivery.prepareReconnect(A, connectionId)();
+  sendsOf(endpoint)[0].resolve(outcome(2, 1));
+  await flush();
+  assert.equal(sendsOf(endpoint).length, 2);
+  sendsOf(endpoint)[1].reject(new Error("reconciliation transport failed"));
+  await assert.rejects(recovery);
+  await flush();
+  assert.equal(messages.at(-1).message.sequence, 1);
+  assert.equal(body(sendsOf(endpoint)[2]).sequence, 2);
+});
+
+test("an in-flight edit's reconciliation cannot release a replacement connection", async () => {
+  const { delivery, connect } = harness();
+  const old = connect(A);
+  delivery.edit(A, "old");
+  const recovery = delivery.prepareReconnect(A, old.connectionId)();
+  assert.equal(sendsOf(old.endpoint).length, 2);
+  const fresh = connect(A);
+  delivery.edit(A, "fresh");
+  delivery.edit(A, "queued");
+  sendsOf(old.endpoint)[1].resolve(outcome(99, 1));
+  assert.equal(await recovery, false);
+  sendsOf(old.endpoint)[0].resolve(outcome(100, 1));
+  await flush();
+  assert.equal(sendsOf(fresh.endpoint).length, 1);
+  sendsOf(fresh.endpoint)[0].resolve(outcome(2, 2));
+  await flush();
+  assert.equal(body(sendsOf(fresh.endpoint)[1]).sequence, 3);
 });

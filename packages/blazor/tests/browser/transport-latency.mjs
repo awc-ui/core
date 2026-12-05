@@ -100,8 +100,9 @@ export function connect(id, connection, endpoint, ...rest) {
       // while the first completion remains withheld across a real reconnect.
       const notificationHold = message.type === "notification"
         ? evidence.notificationAcknowledgementHolds.get(message.name) : undefined;
+      // Reconciliation of the same Edit must pass the original call's hold.
       const acknowledgementHold = message.type === "edit"
-        ? evidence.acknowledgementHolds.get(message.value)
+        ? message.intent === "retry" ? undefined : evidence.acknowledgementHolds.get(message.value)
         : notificationHold?.holdCount === 0 ? notificationHold : undefined;
       if (acknowledgementHold) {
         if (++acknowledgementHold.holdCount !== 1) throw new Error("An acknowledgement was held more than once.");

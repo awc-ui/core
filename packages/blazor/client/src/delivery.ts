@@ -154,6 +154,10 @@ export interface Delivery {
   pendingEdit(controlId: string): EditMessage | undefined;
   /** The live unacknowledged edit on this connection, if any. */
   currentEdit(controlId: string, connectionId: string): EditMessage | undefined;
+  /** Captures interrupted Server ownership; the one-shot callback runs only after confirmed restoration. */
+  prepareReconnect(controlId: string, connectionId: string): (() => Promise<boolean>) | undefined;
+  /** Revokes recovery permission without cancelling any in-flight call. */
+  cancelReconnect(controlId: string, connectionId: string): void;
   /** Offers an explicit retry of the existing operation, with no new Edit sequence. */
   retryEdit(controlId: string, connectionId: string, offeredOnly?: boolean): Promise<boolean>;
   hasCurrentEdit(controlId: string, outcome: OutcomeMessage): boolean;
@@ -166,10 +170,17 @@ export interface Delivery {
   sink(controlId: string, tag: string): EventSink;
 }
 
+interface EditInvocation {
+  readonly edit: EditMessage;
+  /** Keep an old completion behind the retained-circuit reconciliation round trip. */
+  reconciliation?: Promise<void>;
+}
+
 interface Control {
   readonly controlId: string;
   readonly connectionId: string;
   readonly queue: Queue;
+  readonly transport: DotNetEndpoint;
   snapshotStateVersion: number;
   readonly sendStream?: (body: StreamedEditBody) => Promise<string | null>;
   /** Undefined while `connect` applies `connected`; calls made then wait in `early`. */
@@ -177,6 +188,7 @@ interface Control {
   early: Early[] | undefined;
   /** The Edit in flight, by identity, so a late settle of a released one changes nothing. */
   inFlight: EditMessage | undefined;
+  inFlightCall?: EditInvocation;
   invalidatedInFlight?: EditMessage;
   /** Stopped by a rejected interop call; then `retained` is its latest Edit. */
   stopped: boolean;
@@ -186,6 +198,7 @@ interface Control {
   streamed?: EditMessage;
   recovering?: EditMessage;
   retryInFlight?: EditMessage;
+  reconnectAttempt?: object;
   /** MessageTooLarge was reported and no message of the control has fit since. */
   tooLarge: boolean;
   oversizedEdit: boolean;
@@ -201,6 +214,7 @@ interface EditItem {
 
 interface EventItem {
   kind: "event";
+  editWatermark?: SubmitWatermark;
   control: Control;
   snapshotStateVersion: number;
   message: CommandMessage | NotificationMessage | NonEditMessage;
@@ -387,9 +401,23 @@ export function createDelivery(options: DeliveryOptions): Delivery {
     return body;
   }
 
-  function sendPreparedEdit(channel: ControlChannel, control: Control, message: EditMessage, body: EditBody) {
+  function sendPreparedEdit(channel: ControlChannel, control: Control, message: EditMessage, body: EditBody, invocation?: EditInvocation) {
     const sendStream = control.sendStream;
-    return channel.send(message, undefined, body !== "inline" && sendStream ? () => sendStream(body) : undefined);
+    if (!invocation) return channel.send(message, undefined, body !== "inline" && sendStream ? () => sendStream(body) : undefined);
+    return channel.send(message, undefined, async () => {
+      let reply: string | null;
+      try {
+        reply = await (body !== "inline" && sendStream ? sendStream(body)
+          : control.transport.invokeMethodAsync<string | null>("Receive", serialize(message)));
+      } catch (error) {
+        while (invocation.reconciliation) await invocation.reconciliation;
+        if (control.inFlightCall !== invocation) return null;
+        throw error;
+      }
+      while (invocation.reconciliation) await invocation.reconciliation;
+      // A reconciled invocation cannot feed an old payload into the version gate.
+      return control.inFlightCall === invocation ? reply : null;
+    });
   }
 
   function pump(queue: Queue): void {
@@ -434,25 +462,27 @@ export function createDelivery(options: DeliveryOptions): Delivery {
     const channel = control.channel;
     if (!channel) return;
     const token = message;
+    const invocation: EditInvocation = { edit: message };
     let sent: Promise<ReceiveResult | null>;
     try {
       const body = prepareEdit(control, message, item.tag);
       if (body === undefined) return;
       // Interop can synchronously remove or replace this control.
       control.inFlight = token;
+      control.inFlightCall = invocation;
       control.invalidatedInFlight = undefined;
       queue.editing.add(control);
       if (item.ordered) queue.orderedEdit = control;
       control.offered = message;
       control.streamed = body === "inline" ? undefined : message;
-      sent = sendPreparedEdit(channel, control, message, body);
+      sent = sendPreparedEdit(channel, control, message, body, invocation);
     } catch {
       if (control.inFlight === token) release(queue, control);
       return;
     }
     sent.then(
       () => {
-        if (control.inFlight !== token) return;
+        if (control.inFlightCall !== invocation) return;
         const isCurrent = () => controls.get(control.controlId) === control && !control.stopped &&
           control.latest === message && channel.isCurrentEdit(message);
         try {
@@ -466,7 +496,7 @@ export function createDelivery(options: DeliveryOptions): Delivery {
         }
       },
       (error: unknown) => {
-        if (control.inFlight !== token) return;
+        if (control.inFlightCall !== invocation) return;
         if (control.invalidatedInFlight === token) {
           release(queue, control);
         } else if (error instanceof TransportFailure) {
@@ -481,6 +511,7 @@ export function createDelivery(options: DeliveryOptions): Delivery {
 
   function release(queue: Queue, control: Control): void {
     control.inFlight = undefined;
+    control.inFlightCall = undefined;
     control.invalidatedInFlight = undefined;
     queue.editing.delete(control);
     if (queue.orderedEdit === control) queue.orderedEdit = undefined;
@@ -497,6 +528,7 @@ export function createDelivery(options: DeliveryOptions): Delivery {
         return;
       }
       queue.event = item;
+      item.editWatermark = channel.submitWatermark;
       sent = channel.send(message, item.allowReply);
     } catch {
       if (queue.event === item) queue.event = undefined;
@@ -543,6 +575,7 @@ export function createDelivery(options: DeliveryOptions): Delivery {
       event.resolve(inFlight);
     }
     control.inFlight = undefined;
+    control.inFlightCall = undefined;
     queue.editing.delete(control);
     if (queue.orderedEdit === control) queue.orderedEdit = undefined;
     return latest;
@@ -570,6 +603,28 @@ export function createDelivery(options: DeliveryOptions): Delivery {
     detach(control, undefined, "unknown");
     control.retained = undefined;
     pump(control.queue);
+  }
+
+  async function retryEditMessage(control: Control, channel: ControlChannel, edit: EditMessage, reconcileInFlight = false): Promise<boolean> {
+    // An edit held behind a failed request has no journal entry to reconcile.
+    // Admit it only on the same still-current connection and binding.
+    const request: EditMessage = reconcileInFlight || control.offered === edit ? { ...edit, intent: "retry" } : edit;
+    const retransmit = control.stopped && control.streamed === edit;
+    const body = prepareEdit(control, request, UNKNOWN_TAG, retransmit);
+    if (body === undefined) return false;
+    control.recovering = edit;
+    control.retryInFlight = edit;
+    control.offered = edit;
+    control.streamed = body === "inline" ? undefined : edit;
+    try {
+      await sendPreparedEdit(channel, control, request, body);
+    } catch (error) {
+      if (control.recovering === edit) control.recovering = undefined;
+      throw error;
+    } finally {
+      if (control.retryInFlight === edit) control.retryInFlight = undefined;
+    }
+    return controls.get(control.controlId) === control;
   }
 
   function matchingEdit(control: Control | undefined, outcome: OutcomeMessage): EditMessage | undefined {
@@ -716,6 +771,7 @@ export function createDelivery(options: DeliveryOptions): Delivery {
         controlId,
         connectionId,
         queue: queueOf(runtime),
+        transport,
         snapshotStateVersion: 0,
         ...(sendStream && { sendStream }),
         channel: undefined,
@@ -806,6 +862,69 @@ export function createDelivery(options: DeliveryOptions): Delivery {
       const edit = control?.latest;
       if (control?.connectionId === connectionId && edit && control.channel?.isCurrentEdit(edit)) return edit;
     },
+    prepareReconnect(controlId, connectionId) {
+      const control = controls.get(controlId);
+      const channel = control?.channel;
+      if (!control || !channel || control.connectionId !== connectionId || control.queue.runtime !== "server") return;
+      const interrupted = control.queue.event;
+      const invocation = control.inFlightCall;
+      const offered = control.offered;
+      const watermark = channel.submitWatermark;
+      const attempt = control.reconnectAttempt = {};
+      let restored = false;
+      const sameBinding = (cut: SubmitWatermark | undefined) => {
+        const current = channel.submitWatermark;
+        return !!cut && !!current && cut.bindingGeneration === current.bindingGeneration && cut.baseRevision === current.baseRevision;
+      };
+      const isCurrent = () => controls.get(controlId) === control && control.channel === channel &&
+        control.reconnectAttempt === attempt && sameBinding(watermark);
+      const retire = () => {
+        if (!isCurrent() || interrupted?.control !== control || control.queue.event !== interrupted ||
+            !sameBinding(interrupted.editWatermark)) return false;
+        control.queue.event = undefined;
+        interrupted.resolve("unknown");
+        pump(control.queue);
+        return true;
+      };
+      return async () => {
+        if (restored) return false;
+        restored = true;
+        if (!isCurrent()) return false;
+        if (control.retryInFlight) return false;
+        if (control.inFlight) {
+          if (!invocation || control.inFlightCall !== invocation || !sameBinding(invocation.edit)) return false;
+          let finish!: () => void;
+          const reconciliation = new Promise<void>(resolve => { finish = resolve; });
+          invocation.reconciliation = reconciliation;
+          try {
+            const recovered = await retryEditMessage(control, channel, invocation.edit, true);
+            if (!recovered || !isCurrent() || control.inFlightCall !== invocation) return false;
+            release(control.queue, control);
+            return true;
+          } finally {
+            if (invocation.reconciliation === reconciliation) invocation.reconciliation = undefined;
+            finish();
+          }
+        }
+        // Only a terminal/absent offered edit can skip reconciliation. A newer
+        // queued draft does not settle the operation captured at interruption.
+        if (!offered || !control.offered) {
+          return interrupted?.message.type === "notification" && retire();
+        }
+        if (control.offered !== offered || control.recovering === offered || !sameBinding(offered)) return false;
+        const recovered = await retryEditMessage(control, channel, offered);
+        // Pending edits still require a successful reconciliation round trip.
+        // A callback started since interruption must retain its own queue slot.
+        if (recovered) retire();
+        return recovered && isCurrent();
+      };
+    },
+    cancelReconnect(controlId, connectionId) {
+      const control = controls.get(controlId);
+      if (control?.connectionId === connectionId && control.queue.runtime === "server") {
+        control.reconnectAttempt = undefined;
+      }
+    },
     async retryEdit(controlId, connectionId, offeredOnly = false) {
       const control = controls.get(controlId);
       const channel = control?.channel;
@@ -813,34 +932,7 @@ export function createDelivery(options: DeliveryOptions): Delivery {
       if (!control || !channel || control.connectionId !== connectionId || !edit || !channel.isCurrentEdit(edit) ||
           control.inFlight || control.retryInFlight) return false;
       if (offeredOnly && (control.queue.runtime !== "server" || control.offered !== edit || control.recovering === edit)) return false;
-      // An edit held behind a failed request has no journal entry to reconcile.
-      // Admit it only on the same still-current connection and binding.
-      const request: EditMessage = control.offered === edit ? { ...edit, intent: "retry" } : edit;
-      const retransmit = control.stopped && control.streamed === edit;
-      const body = prepareEdit(control, request, UNKNOWN_TAG, retransmit);
-      if (body === undefined) return false;
-      control.recovering = edit;
-      control.retryInFlight = edit;
-      control.offered = edit;
-      control.streamed = body === "inline" ? undefined : edit;
-      const interrupted = offeredOnly ? control.queue.event : undefined;
-      try {
-        await sendPreparedEdit(channel, control, request, body);
-        // A retained-circuit round trip confirms recovery even when the old
-        // callback's completion was lost. It may have run; never replay it.
-        // Only retire the invocation captured before this reconciliation.
-        if (interrupted?.control === control && control.queue.event === interrupted) {
-          control.queue.event = undefined;
-          interrupted.resolve("unknown");
-          pump(control.queue);
-        }
-      } catch (error) {
-        if (control.recovering === edit) control.recovering = undefined;
-        throw error;
-      } finally {
-        if (control.retryInFlight === edit) control.retryInFlight = undefined;
-      }
-      return controls.get(controlId) === control;
+      return retryEditMessage(control, channel, edit);
     },
     hasCurrentEdit(controlId, outcome) {
       return matchingEdit(controls.get(controlId), outcome) !== undefined;
@@ -862,7 +954,7 @@ export function createDelivery(options: DeliveryOptions): Delivery {
         control.retained = undefined;
         control.stopped = false;
       }
-      if (recovered && control.inFlight === edit) release(control.queue, control);
+      if (recovered && control.inFlight === edit && !control.inFlightCall?.reconciliation) release(control.queue, control);
       return edit;
     },
     retireSubmitWatermark(controlId, connectionId, cut) {

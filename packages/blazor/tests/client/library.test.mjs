@@ -4,7 +4,7 @@ import { setImmediate } from "node:timers/promises";
 import { JSDOM } from "jsdom";
 import { loadModules } from "./support/bundle.mjs";
 
-const { createLibrary } = await loadModules(["./client/src/library.ts"]);
+const { createLibrary, CIRCUIT_CONNECTION_EVENT, installCircuitReconnection } = await loadModules(["./client/src/library.ts", "./client/src/reconnection.ts"]);
 
 const tag = "md-text-field";
 const id = "a".repeat(32);
@@ -550,4 +550,248 @@ test("an active method produces no result on a replacement connection", async (t
   finish(true);
   await setImmediate();
   assert.ok(p.messages.every(message => message.type !== "methodResult"));
+});
+
+async function interruptedAcceptedNotification(t) {
+  const pending = [];
+  const p = page(t, {
+    invoke(message) {
+      if (message.type === "edit") return Promise.resolve(JSON.stringify({
+        type: "outcome", stateVersion: 10 + message.sequence, sequence: message.sequence, kind: "accepted",
+      }));
+      if (message.type === "notification") return new Promise(resolve => pending.push(resolve));
+    },
+  });
+  p.connect();
+  p.receive(snapshot(2, "initial"));
+  p.receive(value(3, "initial"));
+  await setImmediate();
+  const draft = text => {
+    p.host.draft(text);
+    p.editor.value = text;
+    p.fire("mdInput", text);
+  };
+  draft("accepted");
+  await setImmediate();
+  p.fire("mdSearch", "accepted");
+  await setImmediate();
+  assert.equal(pending.length, 1);
+  const document = p.host.ownerDocument;
+  const state = (state, target = document) => target.dispatchEvent(new document.defaultView.CustomEvent(CIRCUIT_CONNECTION_EVENT, {
+    bubbles: true, detail: { state },
+  }));
+  return { ...p, pending, draft, state };
+}
+
+test("retained restoration requires interruption and consumes that capture before resuming the queue", async t => {
+  const p = await interruptedAcceptedNotification(t);
+  p.state("up");
+  p.draft("acceptedx");
+  await setImmediate();
+  assert.equal(p.messages.length, 2, "an unrelated up cannot retire the notification");
+  p.state("down");
+  p.state("down");
+  p.state("up");
+  await setImmediate();
+  assert.equal(p.messages[2].sequence, 2);
+  assert.equal(p.messages[2].value, "acceptedx");
+  p.fire("mdSearch", "acceptedx");
+  p.draft("acceptedxy");
+  p.state("up");
+  p.pending[0](null);
+  await setImmediate();
+  assert.equal(p.messages.length, 4, "neither duplicate up nor late completion retires the new callback");
+  p.pending[1](null);
+  await setImmediate();
+  assert.equal(p.messages[4].sequence, 3);
+  assert.equal(p.messages[4].value, "acceptedxy");
+});
+
+test("retained restoration leaves a callback started between interruption and up alone", async t => {
+  const p = await interruptedAcceptedNotification(t);
+  p.state("down");
+  p.pending[0](null);
+  await setImmediate();
+  p.fire("mdSearch", "new callback");
+  p.draft("acceptedx");
+  p.state("up");
+  await setImmediate();
+  assert.equal(p.messages.length, 3, "without a new interruption the newer invocation keeps its queue slot");
+  p.pending[1](null);
+  await setImmediate();
+  assert.equal(p.messages[3].sequence, 2);
+});
+
+for (const reentrant of [false, true]) {
+  test(`a ${reentrant ? "reentrant" : "successive"} circuit interruption captures the callback it interrupts`, async t => {
+    const p = await interruptedAcceptedNotification(t);
+    const window = p.host.ownerDocument.defaultView;
+    const states = [];
+    window.document.addEventListener(CIRCUIT_CONNECTION_EVENT, event => states.push(event.detail.state));
+    let interruptDuringUp = reentrant;
+    const options = { reconnectionHandler: {
+      onConnectionDown() {},
+      onConnectionUp() {
+        if (interruptDuringUp) {
+          interruptDuringUp = false;
+          options.reconnectionHandler.onConnectionDown({});
+        }
+      },
+    } };
+    installCircuitReconnection(window, options);
+    const handler = options.reconnectionHandler;
+    handler.onConnectionDown({});
+    p.pending[0](null);
+    await setImmediate();
+    p.fire("mdSearch", "second callback");
+    await setImmediate();
+    assert.equal(p.pending.length, 2);
+    p.draft("acceptedx");
+    if (reentrant) handler.onConnectionUp();
+    else handler.onConnectionDown({});
+    await setImmediate();
+    assert.deepEqual(states, ["down", "down"], "the older up must not confirm the newer interruption");
+    assert.equal(p.messages.length, 3, "a down alone cannot retire the second callback");
+
+    handler.onConnectionUp();
+    await setImmediate();
+    assert.deepEqual(states, ["down", "down", "up"]);
+    assert.equal(p.messages.length, 4, "confirmed restoration releases the callback captured by the newest down");
+    assert.equal(p.messages[3].sequence, 2);
+    assert.equal(p.messages[3].value, "acceptedx");
+    assert.equal(p.messages.filter(message => message.type === "notification").length, 2, "interrupted notifications are not replayed");
+
+    p.fire("mdSearch", "fresh callback");
+    await setImmediate();
+    assert.equal(p.pending.length, 3);
+    p.draft("acceptedxy");
+    handler.onConnectionUp();
+    p.pending[1](null);
+    await setImmediate();
+    assert.deepEqual(states, ["down", "down", "up"]);
+    assert.equal(p.messages.length, 5, "late completion and duplicate up cannot retire a fresh callback");
+    p.pending[2](null);
+    await setImmediate();
+    assert.equal(p.messages[5].sequence, 3);
+    assert.equal(p.messages[5].value, "acceptedxy");
+  });
+}
+
+test("a cancelled circuit transition invalidates its interruption capture", async t => {
+  const p = await interruptedAcceptedNotification(t);
+  p.state("down");
+  p.state("cancelled");
+  p.state("up");
+  p.draft("acceptedx");
+  await setImmediate();
+  assert.equal(p.messages.length, 2);
+  p.pending[0](null);
+  await setImmediate();
+  assert.equal(p.messages[2].sequence, 2);
+});
+
+test("a cancelled circuit transition invalidates an already-running reconciliation", async t => {
+  const held = [];
+  const p = page(t, {
+    invoke(message) {
+      if (message.type === "notification" || message.intent === "retry") {
+        return new Promise(resolve => held.push({ message, resolve }));
+      }
+      if (message.type === "edit" && message.sequence > 1) return Promise.resolve(JSON.stringify({
+        type: "outcome", stateVersion: 10 + message.sequence, sequence: message.sequence, kind: "accepted",
+      }));
+    },
+  });
+  p.connect();
+  p.receive(snapshot(2, "initial"));
+  p.receive(value(3, "initial"));
+  await setImmediate();
+  const draft = text => {
+    p.host.draft(text);
+    p.editor.value = text;
+    p.fire("mdInput", text);
+  };
+  draft("pending");
+  await setImmediate();
+  p.fire("mdSearch", "pending");
+  await setImmediate();
+  const window = p.host.ownerDocument.defaultView;
+  const states = [];
+  window.document.addEventListener(CIRCUIT_CONNECTION_EVENT, event => states.push(event.detail.state));
+  const options = { reconnectionHandler: { onConnectionDown() {}, onConnectionUp() {} } };
+  installCircuitReconnection(window, options);
+  const handler = options.reconnectionHandler;
+  handler.onConnectionDown({});
+  handler.onConnectionUp();
+  assert.deepEqual(held[1].message, { ...p.messages[0], intent: "retry" });
+  draft("pendingx");
+  handler.onConnectionDown({}, undefined, true);
+  handler.onConnectionUp();
+  assert.deepEqual(states, ["down", "up", "cancelled"]);
+
+  held[1].resolve(JSON.stringify({ type: "outcome", stateVersion: 4, sequence: 1, kind: "accepted" }));
+  await setImmediate();
+  assert.equal(p.messages.length, 3, "a cancelled recovery cannot retire the callback or send the held edit");
+  assert.equal(p.host.value, "pendingx");
+  assert.equal(p.editor.value, "pendingx");
+  handler.onConnectionUp();
+  await setImmediate();
+  assert.equal(p.messages.length, 3, "an up without a new down cannot revive cancelled recovery");
+
+  held[0].resolve(null);
+  await setImmediate();
+  assert.equal(p.messages.length, 4, "the callback's actual completion can release the held edit exactly once");
+  assert.equal(p.messages[3].sequence, 2);
+  assert.equal(p.messages[3].value, "pendingx");
+  assert.equal(p.messages.filter(message => message.type === "notification").length, 1);
+  draft("pendingxy");
+  await setImmediate();
+  assert.equal(p.messages[4].sequence, 3);
+});
+
+test("component events cannot impersonate the document circuit transition", async t => {
+  const p = await interruptedAcceptedNotification(t);
+  p.state("down", p.host);
+  p.state("up");
+  p.draft("acceptedx");
+  await setImmediate();
+  assert.equal(p.messages.length, 2);
+  p.pending[0](null);
+  await setImmediate();
+  assert.equal(p.messages[2].sequence, 2);
+});
+
+test("retained rejoin reconciles a lost edit completion and preserves a newer native draft", async t => {
+  const pending = [];
+  const p = page(t, { invoke(message) {
+    if (message.type === "edit") return new Promise(resolve => pending.push({ message, resolve }));
+  } });
+  p.connect();
+  p.receive(snapshot(2, "initial"));
+  p.receive(value(3, "initial"));
+  await setImmediate();
+  const draft = text => { p.host.draft(text); p.editor.value = text; p.fire("mdInput", text); };
+  draft("accepted");
+  await setImmediate();
+  const options = { reconnectionHandler: { onConnectionDown() {}, onConnectionUp() {} } };
+  installCircuitReconnection(p.host.ownerDocument.defaultView, options);
+  options.reconnectionHandler.onConnectionDown({});
+  draft("acceptedx");
+  options.reconnectionHandler.onConnectionUp();
+  assert.deepEqual(pending[1].message, { ...pending[0].message, intent: "retry" });
+  assert.equal(pending.length, 2);
+  pending[1].resolve(JSON.stringify({ type: "outcome", stateVersion: 4, sequence: 1, kind: "accepted" }));
+  await setImmediate();
+  assert.equal(pending[2].message.sequence, 2);
+  assert.equal(pending[2].message.value, "acceptedx");
+  assert.equal(p.host.value, "acceptedx");
+  assert.equal(p.editor.value, "acceptedx");
+  pending[0].resolve(JSON.stringify({ type: "outcome", stateVersion: 99, sequence: 1, kind: "accepted", value: "ACCEPTED" }));
+  await setImmediate();
+  assert.equal(p.host.value, "acceptedx");
+  assert.equal(p.editor.value, "acceptedx");
+  pending[2].resolve(JSON.stringify({ type: "outcome", stateVersion: 5, sequence: 2, kind: "accepted" }));
+  await setImmediate();
+  p.receive(value(6, "server accepted", 1));
+  assert.equal(p.host.value, "server accepted", "the retired completion cannot advance the channel version gate");
 });

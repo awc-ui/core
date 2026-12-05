@@ -1,14 +1,22 @@
 # Awc.Blazor changelog
 
-## 1.1.0
+## 1.3.2 — official candidate (not published)
 
-Initial official NuGet release of the implemented typed component catalog.
+Prepared first official NuGet release of the implemented typed component catalog.
 The extended catalog supports Interactive Server with prerender enabled or
 disabled. TextField, Checkbox, Select and Button additionally support
 WebAssembly and Auto. Full Core SSR uses the matching optional Awc.Blazor.Ssr
 package. The supported API inventory and documented limitations are unchanged
 from rc.2; this release does not add the deferred advanced members or hosting
 combinations.
+
+- Integrate current Core with a reserved 1.3.2 asset identity; the candidate
+  workflow stamps Core and .NET together. Earlier local 1.1.0 archives were
+  never published and are not official promotion inputs.
+- Recover retained Server circuits when an edit or notification completion is
+  lost, preserving subsequent edits without replaying application callbacks.
+  Observe the host's default or configured reconnection handler through the
+  supported Blazor initializer while retaining its UI and retry policy.
 
 ## 1.1.0-rc.2 — local candidate (not published)
 
