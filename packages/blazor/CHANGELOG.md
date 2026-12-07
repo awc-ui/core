@@ -1,15 +1,20 @@
-# Awc.Blazor changelog
+# AWCUI.Blazor changelog
 
 ## 1.3.2 — official candidate (not published)
 
 Prepared first official NuGet release of the implemented typed component catalog.
 The extended catalog supports Interactive Server with prerender enabled or
 disabled. TextField, Checkbox, Select and Button additionally support
-WebAssembly and Auto. Full Core SSR uses the matching optional Awc.Blazor.Ssr
+WebAssembly and Auto. Full Core SSR uses the matching optional AWCUI.Blazor.Ssr
 package. The supported API inventory and documented limitations are unchanged
 from rc.2; this release does not add the deferred advanced members or hosting
 combinations.
 
+- Install as `AWCUI.Blazor` and `AWCUI.Blazor.Ssr`. Assemblies, namespaces,
+  project filenames and the `Md` API remain unchanged. Versioned static assets
+  remain under `_content/Awc.Blazor/v/...`; the Blazor initializer is now
+  `AWCUI.Blazor.lib.module.js`. Older `Awc.Blazor.*` candidate archives and
+  qualification reports remain historical evidence, not renamed release inputs.
 - Integrate current Core with a reserved 1.3.2 asset identity; the candidate
   workflow stamps Core and .NET together. Earlier local 1.1.0 archives were
   never published and are not official promotion inputs.

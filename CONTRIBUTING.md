@@ -430,7 +430,8 @@ Exempt from needing one: `apps/`, `docs/`, `.github/`, `scripts/`, root configs,
 The summary you write lands in the CHANGELOG verbatim, so write it for a user of
 the library, not for a reviewer.
 
-Awc.Blazor releases in lockstep with Core: the .NET build fails unless
+The `AWCUI.Blazor` and `AWCUI.Blazor.Ssr` NuGet packages release in lockstep
+with Core: the .NET build fails unless
 `Version` in `packages/blazor/Directory.Build.props` equals Core's
 `package.json` version. `pnpm version-packages` (the release workflow's
 Version Packages step) runs `node packages/blazor/scripts/sync-version.mjs`
@@ -440,11 +441,13 @@ commit the result.
 
 Both Blazor packages run SDK package validation during pack. To check for
 breaking changes against a previous candidate, use a local feed with its
-verified `.nupkg` pair and pass its version to restore and pack. From
+verified `AWCUI.Blazor` / `AWCUI.Blazor.Ssr` `.nupkg` pair and pass its version
+to restore and pack. The assembly and project names remain `Awc.Blazor*`. From
 `packages/blazor`, after building the script and the matching Core:
 
 ```bash
-candidate_baseline=1.1.0-beta.55
+# Set candidate_baseline to a previously qualified version under the AWCUI IDs.
+: "${candidate_baseline:?Set the verified baseline version}"
 dotnet restore Awc.Blazor.slnx --source "$baseline_feed" --source "$dependency_feed" \
   -p:PackageValidationBaselineVersion="$candidate_baseline"
 for package in Awc.Blazor Awc.Blazor.Ssr; do
@@ -456,6 +459,11 @@ done
 Set `baseline_feed` to the verified local feed and `dependency_feed` to the
 host's framework dependency source. Use a fresh NuGet cache when comparing
 unpublished archives that share version numbers.
+
+Older `Awc.Blazor*` archives are historical evidence, not an `AWCUI.Blazor*`
+baseline feed. Comparing them requires explicitly setting
+`PackageValidationBaselineName` to the old ID for each project's restore and
+pack. Do not rename their files or edit their nuspec metadata.
 
 Commit messages follow the same shape:
 

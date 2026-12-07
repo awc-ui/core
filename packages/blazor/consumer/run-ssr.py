@@ -21,7 +21,7 @@ import zipfile
 sys.dont_write_bytecode = True
 import run as consumer
 
-PROVIDER = "Awc.Blazor.Ssr"
+PROVIDER = "AWCUI.Blazor.Ssr"
 TARGET_FRAMEWORKS = {"net10.0": 10, "net11.0": 11}
 NET11_SDK = {"version": "11.0.100", "rollForward": "latestPatch", "allowPrerelease": False}
 PRIVATE_FILES = {
@@ -120,7 +120,7 @@ def stage_packages(base, provider, root, source):
         dependencies = metadata.findall(".//{*}dependency")
         consumer.require(any(item.get("id") == consumer.PACKAGE and item.get("version") == f"[{version}]"
                              for item in dependencies), "The SSR package must require the exact base package version")
-        consumer.require(f"lib/net10.0/{PROVIDER}.xml" in archive.namelist(),
+        consumer.require("lib/net10.0/Awc.Blazor.Ssr.xml" in archive.namelist(),
                          "The SSR package must contain its API XML documentation")
     shutil.copyfile(provider, root / "feed" / provider.name)
     config_path = root / "NuGet.Config"

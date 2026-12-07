@@ -143,11 +143,11 @@ jobs:
           NUGET_API_KEY: ${{ steps.login.outputs.NUGET_API_KEY }}
         run: |
           # No tracing, key persistence, wildcards, skip-duplicate or rebuilding.
-          for id in Awc.Blazor Awc.Blazor.Ssr; do
+          for id in AWCUI.Blazor AWCUI.Blazor.Ssr; do
             dotnet nuget push "$BUNDLE/$id.$RELEASE_VERSION.nupkg" \
               --no-symbols --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json
           done
-          for id in Awc.Blazor Awc.Blazor.Ssr; do
+          for id in AWCUI.Blazor AWCUI.Blazor.Ssr; do
             dotnet nuget push "$BUNDLE/$id.$RELEASE_VERSION.snupkg" \
               --api-key "$NUGET_API_KEY" --symbol-api-key "$NUGET_API_KEY" \
               --source https://api.nuget.org/v3/index.json

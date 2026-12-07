@@ -14,7 +14,9 @@ from pathlib import Path, PurePosixPath
 
 WORKFLOW_PATH = ".github/workflows/blazor-package-candidate.yml"
 WORKFLOW_NAME = "Build Blazor NuGet candidate"
-PACKAGE_IDS = ("Awc.Blazor", "Awc.Blazor.Ssr")
+# NuGet identity is independent of the public assembly/namespace contract.
+PACKAGE_ASSEMBLIES = {"AWCUI.Blazor": "Awc.Blazor", "AWCUI.Blazor.Ssr": "Awc.Blazor.Ssr"}
+PACKAGE_IDS = tuple(PACKAGE_ASSEMBLIES)
 MANIFEST = "official-release.json"
 SEMVER = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?")
 
@@ -108,6 +110,8 @@ def checksums(directory, expected):
 
 
 def metadata(path, package_id, release_version, repository, sha):
+    require(package_id in PACKAGE_ASSEMBLIES, "unexpected package ID")
+    assembly_name = PACKAGE_ASSEMBLIES[package_id]
     with zipfile.ZipFile(path) as archive:
         entries = archive.infolist()
         paths = [entry.filename for entry in entries]
@@ -132,16 +136,17 @@ def metadata(path, package_id, release_version, repository, sha):
         repos = meta.findall("{*}repository")
         require(len(repos) == 1 and repos[0].get("type") == "git" and repos[0].get("url") == f"https://github.com/{repository}" and repos[0].get("commit") == sha, "nuspec repository/commit mismatch")
         dependencies = meta.findall(".//{*}dependency")
-        if package_id == "Awc.Blazor.Ssr":
-            require(len(dependencies) == 1 and dependencies[0].get("id") == "Awc.Blazor" and dependencies[0].get("version") == f"[{release_version}]", "SSR must depend on exactly this Awc.Blazor version")
+        if package_id == "AWCUI.Blazor.Ssr":
+            require(len(dependencies) == 1 and dependencies[0].get("id") == "AWCUI.Blazor" and dependencies[0].get("version") == f"[{release_version}]", "SSR must depend on exactly this AWCUI.Blazor version")
         else:
-            require(not any(dep.get("id", "").lower().startswith("awc.blazor") for dep in dependencies), "base package must not depend on SSR/testing")
+            require(not any(dep.get("id", "").lower().startswith(("awc.blazor", "awcui.blazor")) for dep in dependencies), "base package must not depend on SSR/testing")
         if path.suffix == ".snupkg":
             types = meta.findall("{*}packageTypes/{*}packageType")
             require(len(types) == 1 and types[0].get("name") == "SymbolsPackage", "expected SymbolsPackage")
-            require(any(name.endswith(".pdb") for name in paths), "symbol archive has no PDB")
+            require(f"lib/net10.0/{assembly_name}.pdb" in paths, "symbol archive has no PDB for the expected net10.0 assembly")
+            require([name for name in paths if name.lower().endswith(".pdb")] == [f"lib/net10.0/{assembly_name}.pdb"], "unexpected symbol assembly")
         else:
-            require(f"lib/net10.0/{package_id}.dll" in paths, "expected net10.0 assembly")
+            require([name for name in paths if name.lower().endswith(".dll")] == [f"lib/net10.0/{assembly_name}.dll"], "expected only the contracted net10.0 assembly")
 
 
 def check_archives(directory, release_version, repository, sha, with_manifest):
@@ -154,7 +159,8 @@ def check_archives(directory, release_version, repository, sha, with_manifest):
     for name in expected:
         path = directory / name
         require(sha256(path) == hashes[name], f"SHA256 mismatch: {name}")
-        package_id = "Awc.Blazor.Ssr" if name.startswith("Awc.Blazor.Ssr.") else "Awc.Blazor"
+        package_id = next(package for package in PACKAGE_IDS if name in
+                          (f"{package}.{release_version}.nupkg", f"{package}.{release_version}.snupkg"))
         metadata(path, package_id, release_version, repository, sha)
     return hashes
 

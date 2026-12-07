@@ -36,6 +36,15 @@ NUGET_PACKAGES=/private/tmp/awc-nuget \
 pnpm --filter @awc-ui/test-blazor dev
 ```
 
+## Qualification from NuGet packages
+
+The package qualification runner installs the exact `AWCUI.Blazor` and
+`AWCUI.Blazor.Ssr` candidate pair. `AwcQualificationVersion` selects those
+package references in place of the library projects; the lab project filenames,
+assembly names and `Awc.Blazor.Components` imports stay unchanged. See the
+[packed consumer guide](../../packages/blazor/consumer/README.md) for isolated
+restore and publish verification.
+
 ## Library head setup
 
 The laboratory uses `Awc.Blazor.Components.MdHead` for the versioned Core CSS,

@@ -5,6 +5,6 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Awc.Blazor" Version="__PACKAGE_VERSION__" />
+    <PackageReference Include="AWCUI.Blazor" Version="__PACKAGE_VERSION__" />
   </ItemGroup>
 </Project>

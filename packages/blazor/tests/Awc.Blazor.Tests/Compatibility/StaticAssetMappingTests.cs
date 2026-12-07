@@ -73,7 +73,7 @@ public sealed partial class StaticAssetMappingTests
         var core = Directory.EnumerateFiles(CompatibilityPaths.CoreComponentsDir, "*.js")
             .Select(file => $"v/{Version}/core/components/" + Path.GetFileName(file));
         var head = HeadAssets().Select(asset => asset.RelativePath);
-        return library.Concat(core).Concat(head).Append("Awc.Blazor.lib.module.js").Append("Awc.Blazor.modules.json").Order(StringComparer.Ordinal).ToArray();
+        return library.Concat(core).Concat(head).Append("AWCUI.Blazor.lib.module.js").Append("AWCUI.Blazor.modules.json").Order(StringComparer.Ordinal).ToArray();
     }
 
     [Fact]
@@ -118,7 +118,7 @@ public sealed partial class StaticAssetMappingTests
             }
 
             // The SDK creates this current-project manifest when it discovers an initializer.
-            if (relative == "Awc.Blazor.modules.json")
+            if (relative == "AWCUI.Blazor.modules.json")
             {
                 Assert.EndsWith("jsmodules/jsmodules.build.manifest.json", asset.Identity.Replace('\\', '/'), StringComparison.Ordinal);
                 continue;
@@ -145,7 +145,7 @@ public sealed partial class StaticAssetMappingTests
             if (asset.Role != "Primary") Assert.Contains(asset.RelatedAsset, primaries);
             Assert.StartsWith(Path.GetFullPath(asset.ContentRoot), Path.GetFullPath(asset.Identity), StringComparison.Ordinal);
             var relative = Plain(asset.RelativePath);
-            if (!relative.StartsWith("Awc.Blazor.lib.module", StringComparison.Ordinal) && !relative.StartsWith("Awc.Blazor.modules", StringComparison.Ordinal))
+            if (!relative.StartsWith("AWCUI.Blazor.lib.module", StringComparison.Ordinal) && !relative.StartsWith("AWCUI.Blazor.modules", StringComparison.Ordinal))
                 Assert.StartsWith($"v/{Version}/", relative, StringComparison.Ordinal);
             Assert.DoesNotMatch(@"\.(?:map|d\.ts)(?:\.gz|\.br)?$", relative);
             Assert.DoesNotContain("awc-version.json", asset.Identity, StringComparison.Ordinal);
@@ -157,7 +157,7 @@ public sealed partial class StaticAssetMappingTests
 
         // No version-free copy of wwwroot/dist, and no root-absolute route.
         Assert.NotEmpty(routes);
-        Assert.All(routes.Where(route => !Regex.IsMatch(route, @"^Awc\.Blazor(?:\.[a-z0-9]+)?\.(?:lib\.module\.js|modules\.json)(?:\.gz|\.br)?$")), route => Assert.StartsWith($"v/{Version}/", route, StringComparison.Ordinal));
+        Assert.All(routes.Where(route => !Regex.IsMatch(route, @"^AWCUI\.Blazor(?:\.[a-z0-9]+)?\.(?:lib\.module\.js|modules\.json)(?:\.gz|\.br)?$")), route => Assert.StartsWith($"v/{Version}/", route, StringComparison.Ordinal));
     }
 
     [Fact]
@@ -165,9 +165,12 @@ public sealed partial class StaticAssetMappingTests
     {
         using var document = JsonDocument.Parse(File.ReadAllBytes(CompatibilityPaths.BuildManifest));
         var initializer = Assert.Single(document.RootElement.GetProperty("Assets").EnumerateArray(), asset =>
-            Plain(asset.GetProperty("RelativePath").GetString()!) == "Awc.Blazor.lib.module.js" && asset.GetProperty("AssetRole").GetString() == "Primary");
+            Plain(asset.GetProperty("RelativePath").GetString()!) == "AWCUI.Blazor.lib.module.js" && asset.GetProperty("AssetRole").GetString() == "Primary");
         Assert.Equal("JSModule", initializer.GetProperty("AssetTraitName").GetString());
         Assert.Equal("JSLibraryModule", initializer.GetProperty("AssetTraitValue").GetString());
+        // The NuGet identity changes discovery, while the assembly/API and runtime URLs stay stable.
+        Assert.Equal("AWCUI.Blazor", initializer.GetProperty("SourceId").GetString());
+        Assert.Equal("_content/Awc.Blazor", initializer.GetProperty("BasePath").GetString());
     }
 
 }

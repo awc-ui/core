@@ -13,7 +13,7 @@
   <ItemGroup>
     <ProjectReference Include="../client/Awc.Blazor.Prototype.Client.csproj" />
     <ProjectReference Include="../../../packages/blazor/src/Awc.Blazor.Ssr/Awc.Blazor.Ssr.csproj" Condition="'$(AwcQualificationVersion)' == ''" />
-    <PackageReference Include="Awc.Blazor.Ssr" Version="[$(AwcQualificationVersion)]" Condition="'$(AwcQualificationVersion)' != ''" />
+    <PackageReference Include="AWCUI.Blazor.Ssr" Version="[$(AwcQualificationVersion)]" Condition="'$(AwcQualificationVersion)' != ''" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="10.0.15" />
   </ItemGroup>
 </Project>

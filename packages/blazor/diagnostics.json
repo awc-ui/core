@@ -153,7 +153,7 @@
       "area": "Compatibility",
       "level": "error",
       "developmentThrows": false,
-      "message": "The version file embedded in Awc.Blazor records Compatibility-set member {member} as {actualVersion}, but the assembly was built as {expectedVersion}, so the assembly and its embedded version file come from different builds. Delete the bin and obj folders and rebuild, or reinstall the Awc.Blazor package.",
+      "message": "The version file embedded in Awc.Blazor records Compatibility-set member {member} as {actualVersion}, but the assembly was built as {expectedVersion}, so the assembly and its embedded version file come from different builds. Delete the bin and obj folders and rebuild, or reinstall the AWCUI.Blazor package.",
       "args": [
         { "name": "member", "kind": "member" },
         { "name": "actualVersion", "kind": "version" },
@@ -168,7 +168,7 @@
       "area": "Compatibility",
       "level": "error",
       "developmentThrows": false,
-      "message": "The Compatibility-set version file embedded in Awc.Blazor is missing or invalid, so the Library cannot check that its script, Core build, and protocol match. Delete the bin and obj folders and rebuild, or reinstall the Awc.Blazor package.",
+      "message": "The Compatibility-set version file embedded in Awc.Blazor is missing or invalid, so the Library cannot check that its script, Core build, and protocol match. Delete the bin and obj folders and rebuild, or reinstall the AWCUI.Blazor package.",
       "args": [],
       "description": "At host start, the embedded awc-version.json is missing, empty, not JSON, or not exactly one object with a SemVer string library, a SemVer string core, and a positive integer protocol (AD-10, FR-50). Reported once; no file content is logged."
     },

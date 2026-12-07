@@ -1,13 +1,18 @@
-# Validate the Awc.Blazor 1.1.0-rc.2 local candidate
+# Validate the AWCUI.Blazor 1.3.2 candidate
 
 This delivery prepares an installable local candidate; it does not publish it.
-Use the exact `Awc.Blazor` and `Awc.Blazor.Ssr` version `1.1.0-rc.2` and
+Use the exact `AWCUI.Blazor` and `AWCUI.Blazor.Ssr` version `1.3.2` and
 record both package SHA-256 digests. The baseline `MdTextField`, `MdCheckbox`,
 `MdSelect<TValue>`, `MdButton` and dependent declarations retain Server,
 WebAssembly and Auto support, with prerendering enabled or disabled. The
 remaining implemented typed catalog supports Interactive Server with optional
 prerendering; full initial Core markup requires the matching private SSR provider. No application `NoWarn` or `#pragma` suppression is
 part of normal supported use.
+
+Earlier `Awc.Blazor` / `Awc.Blazor.Ssr` rc.2 archives and results remain
+historical evidence. The new package IDs require a new build and qualification;
+none of those older archives or results are renamed. The C# namespace remains
+`Awc.Blazor.Components`, and static assets retain `_content/Awc.Blazor/v/...`.
 
 ## Minimum local delivery contract
 
@@ -52,16 +57,16 @@ substitute for a physical device or Safari run.
 
 ## Run the published application
 
-Use the .NET 10 SDK to build a clean Blazor Web App. Install the same exact `Awc.Blazor` version in each project that renders AWC components, including the client project in WebAssembly and Auto. Retain your usual package source for Microsoft dependencies.
+Use the .NET 10 SDK to build a clean Blazor Web App. Install the same exact `AWCUI.Blazor` version in each project that renders AWC components, including the client project in WebAssembly and Auto. Retain your usual package source for Microsoft dependencies.
 
 ```sh
 dotnet nuget add source /path/to/local-feed --name awc-prerelease
-dotnet add package Awc.Blazor --version 1.1.0-rc.2
+dotnet add package AWCUI.Blazor --version 1.3.2
 ```
 
 Import `Awc.Blazor.Components` from `_Imports.razor` and call `builder.Services.AddAwcBlazor()` before building the host. Add `<MdHead />` after the document's base and import map. Keep the template's `blazor.web.js` script and add its `defer` attribute. Publish and start the app from its publish directory. The [library setup](../packages/blazor/README.md) includes binding and form examples.
 
-For the baseline and implemented Server catalog Core prerender projections, install the matching `Awc.Blazor.Ssr` package in the server project, and use `AddAwcBlazorSsr` there. Use the Node runtime named in the candidate evidence. Keep `AddAwcBlazor` in the client project. Run each check once with the Browser-only provider and once with the SSR provider. To check a path base, use a URL such as `/portal/` and verify that the head, scripts, and styles resolve below that path.
+For the baseline and implemented Server catalog Core prerender projections, install the matching `AWCUI.Blazor.Ssr` package in the server project, and use `AddAwcBlazorSsr` there. Use the Node runtime named in the candidate evidence. Keep `AddAwcBlazor` in the client project. Run each check once with the Browser-only provider and once with the SSR provider. To check a path base, use a URL such as `/portal/` and verify that the head, scripts, and styles resolve below that path.
 
 On ASP.NET Core 10.0.15, test route-local WebAssembly or warm Auto with full navigation when you need to verify that each document retains its prerendered control hosts through activation. Test enhanced navigation separately. The packed WebAssembly consumer retained the hosts in Chromium, Firefox, and WebKit after a fresh publish targeting .NET 11.0. Apply `data-enhance-nav="false"` to individual links to repeat the .NET 10 full-navigation check. For same-document navigation on .NET 10, keep a consistently keyed root in the same render mode as the route-local pages. Verify that both the anchor and the incoming Core hosts survive activation. Record the topology alongside the render mode. [Framework state restoration fix](https://github.com/dotnet/aspnetcore/pull/68088)
 

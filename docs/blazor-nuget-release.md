@@ -1,6 +1,6 @@
-# Official Awc.Blazor NuGet release
+# Official AWCUI.Blazor NuGet release
 
-The release is a manual promotion of four already-qualified archives: `Awc.Blazor` and `Awc.Blazor.Ssr`, each with its `.snupkg`. The publish workflow downloads those exact bytes from a successful same-repository `main` candidate run. It does not rebuild, restore, repack, or publish npm packages.
+The release is a manual promotion of four already-qualified archives: `AWCUI.Blazor` and `AWCUI.Blazor.Ssr`, each with its `.snupkg`. The publish workflow downloads those exact bytes from a successful same-repository `main` candidate run. It does not rebuild, restore, repack, or publish npm packages.
 
 This is executable release preparation, not evidence that hosted qualification, NuGet account ownership, trusted publishing, or publication has already succeeded. Existing local rc.2 archives are retained historical evidence; they are not silently relabeled as stable or uploaded by this workflow. Prepare a distinct stable candidate after the intended source changes reach `main`.
 
@@ -16,19 +16,35 @@ The candidate calls the existing `blazor-qualification.yml`. Its existing build,
 
 ```text
 blazor-official-release-<run-id>-<run-attempt>
-  Awc.Blazor.<version>.nupkg
-  Awc.Blazor.Ssr.<version>.nupkg
-  Awc.Blazor.<version>.snupkg
-  Awc.Blazor.Ssr.<version>.snupkg
+  AWCUI.Blazor.<version>.nupkg
+  AWCUI.Blazor.Ssr.<version>.nupkg
+  AWCUI.Blazor.<version>.snupkg
+  AWCUI.Blazor.Ssr.<version>.snupkg
   SHA256SUMS
   official-release.json
 ```
 
 Staging copies the existing archives, preserving their hashes. The manifest binds version, repository name/ID, run ID/attempt, commit SHA and all four hashes. Nuspec repository commits must identify that SHA; the candidate's existing version-stamping convention is the only intended checkout transformation. The ordinary qualification evidence artifact is also retained. Artifacts expire after 30 days: an expired or missing artifact cannot be promoted. Rerunning the candidate changes the attempt and requires its new bundle.
 
+## Package identity migration
+
+The install IDs are `AWCUI.Blazor` and `AWCUI.Blazor.Ssr`. Assemblies, C#
+namespaces and project filenames remain `Awc.Blazor.*`, and public components
+retain their `Md` names. Static assets stay under `_content/Awc.Blazor/v/<version>/`;
+the initializer is `_content/Awc.Blazor/AWCUI.Blazor.lib.module.js`.
+
+Earlier `Awc.Blazor` / `Awc.Blazor.Ssr` archives and their qualification results
+remain historical evidence. Build and qualify a new candidate for the new IDs;
+do not rename archives or reuse the old manifest as evidence for this pair.
+
 ## NuGet account and trust setup
 
-An owner must configure this externally; credentials and ownership are not known to be configured here. On nuget.org, choose the intended user or organization owner and create a GitHub trusted-publishing policy for this repository, workflow filename **`blazor-publish.yml`**, and environment **`nuget`**. Use the NuGet profile username, not an email address. Configure narrowly scoped package permissions for `Awc.Blazor` and `Awc.Blazor.Ssr`.
+An owner must configure this externally; credentials and ownership are not known to be configured here. On nuget.org, choose the intended user or organization owner and create a GitHub trusted-publishing policy for this repository, workflow filename **`blazor-publish.yml`**, and environment **`nuget`**. Use the NuGet profile username, not an email address. Configure narrowly scoped package permissions for `AWCUI.Blazor` and `AWCUI.Blazor.Ssr`.
+
+The policy allowlist must contain these exact new IDs. This authorizes the
+workflow to act for its NuGet owner; it does not reserve a package name or bypass
+a registry reservation. A missing public package page is not proof that its ID
+is eligible for this account.
 
 For the first release of a new ID, the policy must permit **publishing new packages**, not only new versions. For subsequent releases it must also permit new versions of the owned IDs. Confirm ID availability/ownership and, for an organization policy, active membership. NuGet documents these scopes and any pending policy activation in its [trusted-publishing setup](https://learn.microsoft.com/en-us/nuget/nuget-org/trusted-publishing).
 
@@ -44,7 +60,7 @@ The workflow obtains run/workflow/artifact metadata from GitHub's API using its 
 
 The direct ZIP check is intentional: [`actions/download-artifact@v4`](https://github.com/actions/download-artifact/blob/v4/src/download-artifact.ts) warns on a digest mismatch rather than failing the job. That behavior alone is insufficient for this promotion gate.
 
-Local bundle checks require the exact six-file inventory, no directories or symlinks, four matching SHA256 entries, the expected package IDs and version in all four nuspecs, matching repository commit, and SSR's exact dependency `[<version>]` on `Awc.Blazor`. Symbol identity/PDB presence are checked too. The full assembly, embedded-source and asset audit belongs to the successful candidate qualification; this small promotion validator does not rebuild that audit helper or the library.
+Local bundle checks require the exact six-file inventory, no directories or symlinks, four matching SHA256 entries, the expected package IDs and version in all four nuspecs, matching repository commit, and SSR's exact dependency `[<version>]` on `AWCUI.Blazor`. Symbol identity/PDB presence are checked too. The full assembly, embedded-source and asset audit belongs to the successful candidate qualification; this small promotion validator does not rebuild that audit helper or the library.
 
 Review the non-secret `blazor-promotion-check-<run-id>-<attempt>` artifact and workflow summary. When publication is separately authorized, dispatch the same inputs with `publish=true` and complete the configured environment review. The workflow first pushes the base and SSR `.nupkg` files with automatic symbols disabled, then explicitly pushes only their two `.snupkg` files. NuGet's [symbol publication documentation](https://learn.microsoft.com/en-us/nuget/create-packages/symbol-packages-snupkg) describes subsequent symbol validation/indexing. A completed push is not a claim that indexing has finished.
 

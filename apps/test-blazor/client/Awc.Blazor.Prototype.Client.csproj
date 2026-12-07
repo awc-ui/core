@@ -13,7 +13,7 @@
   <ItemGroup>
     <!-- The app references the Library through its public API. Testing compiles the lab-only Tabs wrapper. -->
     <ProjectReference Include="../../../packages/blazor/src/Awc.Blazor/Awc.Blazor.csproj" Condition="'$(AwcQualificationVersion)' == ''" />
-    <PackageReference Include="Awc.Blazor" Version="[$(AwcQualificationVersion)]" Condition="'$(AwcQualificationVersion)' != ''" />
+    <PackageReference Include="AWCUI.Blazor" Version="[$(AwcQualificationVersion)]" Condition="'$(AwcQualificationVersion)' != ''" />
     <ProjectReference Include="../../../packages/blazor/src/Awc.Blazor.Testing/Awc.Blazor.Testing.csproj" />
   </ItemGroup>
 </Project>

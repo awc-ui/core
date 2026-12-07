@@ -24,10 +24,16 @@ function fixture() {
   };
   return '<output id="catalog-runtime" data-interactive="false">Static</output>'
     + '<output id="catalog-type-count">344</output><span id="catalog-rendered" hidden></span>'
-    + Object.entries(shellCounts).flatMap(([tag, count]) => Array.from({ length: count }, () =>
-      `<awc-shell data-awc-kind="${tag}" data-awc-restore="key"><${tag}>`
-      + `<template shadowrootmode="open"><style>:host {display:block}</style><div>${content[tag] ?? ''}</div></template>`
-      + `${declarations[tag] ?? ''}</${tag}></awc-shell>`)).join('');
+    + Object.entries(shellCounts).flatMap(([tag, count]) => Array.from({ length: count }, (_, index) => {
+      const shell = `<awc-shell data-awc-kind="${tag}" data-awc-restore="key">`;
+      if (tag === 'md-button' && index === 0) return shell
+        + '<md-button data-awc-browser-pending><span data-awc-browser-placeholder="md-button" aria-busy="true">Save delivery</span></md-button></awc-shell>';
+      if (tag === 'md-status-dot') return shell
+        + '<md-status-dot role="img" aria-label="Delivery service online"><template shadowrootmode="open"><style>:host {background-color:green}</style></template></md-status-dot></awc-shell>';
+      return shell + `<${tag}>`
+        + `<template shadowrootmode="open"><style>:host {display:block}</style><div>${content[tag] ?? ''}</div></template>`
+        + `${declarations[tag] ?? ''}</${tag}></awc-shell>`;
+    })).join('');
 }
 
 test('parser checks a complete synthetic catalog response', () => {
@@ -53,6 +59,11 @@ test('incomplete initial values, declarations, labels and interactive-only respo
     fixture().replace('data-interactive="false"', 'data-interactive="true"'),
     fixture().replace('id="catalog-rendered"', 'id="unfinished"'),
     fixture().replace('>344<', '>343<'),
+    fixture().replace('role="img"', ''),
+    fixture().replace('aria-label="Delivery service online"', ''),
+    fixture().replace('background-color:green', ''),
+    fixture().replace('data-awc-browser-placeholder="md-button"', ''),
+    fixture().replace('Save delivery', ''),
     '<html><body></body></html>',
   ]) assert.throws(() => inspectPrerenderHtml(html));
 });

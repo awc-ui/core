@@ -11,10 +11,10 @@
     "packageDigests": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["Awc.Blazor", "Awc.Blazor.Ssr"],
+      "required": ["AWCUI.Blazor", "AWCUI.Blazor.Ssr"],
       "properties": {
-        "Awc.Blazor": { "$ref": "#/$defs/digest" },
-        "Awc.Blazor.Ssr": { "$ref": "#/$defs/digest" }
+        "AWCUI.Blazor": { "$ref": "#/$defs/digest" },
+        "AWCUI.Blazor.Ssr": { "$ref": "#/$defs/digest" }
       }
     },
     "manualChecks": {

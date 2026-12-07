@@ -189,7 +189,7 @@ async function checkBinding(page, url, evidence, expect, expectedRuntime) {
   const prefix = `${packageBase}v/${version}/`;
   requireResponse(evidence, fingerprintedAsset(prefix, 'awc-early.js'), baseURI);
   requireResponse(evidence, frameworkScript, baseURI);
-  requireResponse(evidence, fingerprintedAsset(packageBase, 'Awc.Blazor.lib.module.js', '.lib.module.js'), baseURI);
+  requireResponse(evidence, fingerprintedAsset(packageBase, 'AWCUI.Blazor.lib.module.js', '.lib.module.js'), baseURI);
   requireResponse(evidence, fingerprintedAsset(prefix, 'awc-bridge.js'), baseURI);
   requireResponse(evidence, fingerprintedAsset(prefix, 'core/components/md-text-field.js'), baseURI);
 }

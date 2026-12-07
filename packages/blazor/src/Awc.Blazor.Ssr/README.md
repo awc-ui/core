@@ -1,18 +1,19 @@
-# Awc.Blazor.Ssr
+# AWCUI.Blazor.Ssr
 
 ## Candidate scope and installation
 
-Install `Awc.Blazor.Ssr` **1.1.0** in the server project alongside
-`Awc.Blazor` **1.1.0**. The SSR package has an exact dependency on the
+Install `AWCUI.Blazor.Ssr` **1.3.2** in the server project alongside
+`AWCUI.Blazor` **1.3.2**. The SSR package has an exact dependency on the
 same base-library version. Keep the two packages and published static assets
 in lockstep. It is an optional server-only package; do not reference it from
-a WebAssembly client.
+a WebAssembly client. The package ID differs from the assembly and C# namespace,
+which remain `Awc.Blazor.Ssr`.
 
 The provider supports the baseline TextField, Checkbox, Select and Button
 contracts below and the implemented catalog in Interactive Server. It renders
 Core shadow markup on the initial response; the browser adopts the same hosts
 and ordered children. Installing the provider does not extend the catalog to
-WebAssembly or Auto. See the [supported profiles](../../README.md#supported-profiles-for-110-rc2).
+WebAssembly or Auto. See the [supported profiles](../../README.md#supported-profiles-for-132).
 
 In the server project, call `builder.Services.AddAwcBlazorSsr()`. This includes the browser-safe `AddAwcBlazor()` registration. WebAssembly clients continue to use the base package and `AddAwcBlazor()`. Publish the application with its `awc-ssr/` directory intact.
 
@@ -126,8 +127,8 @@ From the repository root, point the external Server consumer at the two freshly 
 
 ```sh
 python3 packages/blazor/consumer/run-ssr.py \
-  --package packages/blazor/artifacts/packages/Awc.Blazor.1.1.0.nupkg \
-  --ssr-package packages/blazor/artifacts/packages/Awc.Blazor.Ssr.1.1.0.nupkg
+  --package packages/blazor/artifacts/packages/AWCUI.Blazor.1.3.2.nupkg \
+  --ssr-package packages/blazor/artifacts/packages/AWCUI.Blazor.Ssr.1.3.2.nupkg
 ```
 
 For a sub-path deployment proof, add `--base-path /customer/ui --qualify-browser`. The external app uses ASP.NET Core's path base and a matching document base URL. The browser run checks declarative shadow markup and applied styles with JavaScript disabled, exercises the blocked checkbox and select with Core upgraded before the circuit starts, then activates Server interactivity, edits the value, and resets it from .NET. It records browser assets and the circuit URL under the mounted path. The runner checks that HTTP cannot serve the worker assets or accept a render POST at either the root or the mounted path.

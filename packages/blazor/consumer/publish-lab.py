@@ -14,7 +14,7 @@ import zipfile
 sys.dont_write_bytecode = True
 import run as consumer
 
-PROVIDER = "Awc.Blazor.Ssr"
+PROVIDER = "AWCUI.Blazor.Ssr"
 SERVER = "Awc.Blazor.Prototype"
 CLIENT = "Awc.Blazor.Prototype.Client"
 TESTING = "Awc.Blazor.Testing"

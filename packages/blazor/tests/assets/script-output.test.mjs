@@ -109,7 +109,7 @@ test('the build stamps the bundle with its Core version, protocol, and SHA-256',
 
 
 test('the initializer has no root-absolute specifier or URL', () => {
-  const source = readFileSync(new URL('../../src/Awc.Blazor/wwwroot/dist/Awc.Blazor.lib.module.js', import.meta.url), 'utf8');
+  const source = readFileSync(new URL('../../src/Awc.Blazor/wwwroot/dist/AWCUI.Blazor.lib.module.js', import.meta.url), 'utf8');
   assert.deepEqual(findings.filter(([name, pattern]) => !name.includes('path segment') && !name.includes('version folder') && pattern.test(source)), []);
 });
 

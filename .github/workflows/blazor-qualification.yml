@@ -132,7 +132,7 @@ jobs:
       - name: Publish and exercise a packed NuGet consumer
         run: |
           shopt -s nullglob
-          packages=(packages/blazor/artifacts/packages/Awc.Blazor.[0-9]*.nupkg)
+          packages=(packages/blazor/artifacts/packages/AWCUI.Blazor.[0-9]*.nupkg)
           test "${#packages[@]}" -eq 1
           mkdir -p "$RUNNER_TEMP/blazor-consumer-profiles/full"
           python3 packages/blazor/consumer/run.py --package "${packages[0]}" \
@@ -142,7 +142,7 @@ jobs:
       - name: Link packed consumer deployment and culture results
         run: |
           shopt -s nullglob
-          packages=(packages/blazor/artifacts/packages/Awc.Blazor.[0-9]*.nupkg)
+          packages=(packages/blazor/artifacts/packages/AWCUI.Blazor.[0-9]*.nupkg)
           test "${#packages[@]}" -eq 1
           profiles="$RUNNER_TEMP/blazor-consumer-profiles"
           mkdir -p "$profiles"
@@ -163,8 +163,8 @@ jobs:
       - name: Verify enhanced SSR navigation with the .NET 11 browser runtime
         run: |
           shopt -s nullglob
-          packages=(packages/blazor/artifacts/packages/Awc.Blazor.[0-9]*.nupkg)
-          ssr=(packages/blazor/artifacts/packages/Awc.Blazor.Ssr.[0-9]*.nupkg)
+          packages=(packages/blazor/artifacts/packages/AWCUI.Blazor.[0-9]*.nupkg)
+          ssr=(packages/blazor/artifacts/packages/AWCUI.Blazor.Ssr.[0-9]*.nupkg)
           test "${#packages[@]}" -eq 1
           test "${#ssr[@]}" -eq 1
           profiles="$RUNNER_TEMP/blazor-consumer-profiles"
@@ -177,8 +177,8 @@ jobs:
       - name: Publish and exercise the private SSR consumer
         run: |
           shopt -s nullglob
-          packages=(packages/blazor/artifacts/packages/Awc.Blazor.[0-9]*.nupkg)
-          ssr=(packages/blazor/artifacts/packages/Awc.Blazor.Ssr.[0-9]*.nupkg)
+          packages=(packages/blazor/artifacts/packages/AWCUI.Blazor.[0-9]*.nupkg)
+          ssr=(packages/blazor/artifacts/packages/AWCUI.Blazor.Ssr.[0-9]*.nupkg)
           test "${#packages[@]}" -eq 1
           test "${#ssr[@]}" -eq 1
           profiles="$RUNNER_TEMP/blazor-consumer-profiles"
@@ -216,8 +216,8 @@ jobs:
       - name: Publish and exercise the catalog with and without Core prerender
         run: |
           shopt -s nullglob
-          packages=(packages/blazor/artifacts/packages/Awc.Blazor.[0-9]*.nupkg)
-          ssr=(packages/blazor/artifacts/packages/Awc.Blazor.Ssr.[0-9]*.nupkg)
+          packages=(packages/blazor/artifacts/packages/AWCUI.Blazor.[0-9]*.nupkg)
+          ssr=(packages/blazor/artifacts/packages/AWCUI.Blazor.Ssr.[0-9]*.nupkg)
           test "${#packages[@]}" -eq 1
           test "${#ssr[@]}" -eq 1
           profiles="$RUNNER_TEMP/blazor-consumer-profiles"
