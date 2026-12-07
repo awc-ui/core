@@ -1,69 +1,136 @@
 import assert from 'node:assert/strict';
 import { expect } from '@playwright/test';
+import { parse } from 'parse5';
 import { engines, scenario } from './scenario.mjs';
 
 const tokens = url => /\/core\/md3\/md3(?:\.[^/.]+)?\.css$/.test(url.pathname);
 const iconFont = url => /\/fonts\/material-symbols-outlined(?:\.[^/.]+)?\.woff2$/.test(url.pathname);
 const route = '/md-text-field-binding/server/prerender-on?provider=browser';
+const appStylesheet = url => /\/app(?:\.[^/.]+)?\.css$/.test(url.pathname);
 
-scenario('the WebAssembly lab keeps the TextField width from first display through attachment', engines,
-  async ({ browser }, testInfo) => {
-    const page = await browser.newPage({ baseURL: testInfo.project.use.baseURL, viewport: { width: 820, height: 900 } });
-    const directField = '.control-space > awc-shell > md-text-field';
-    const shell = page.locator('.control-space > awc-shell[data-awc-kind="md-text-field"]');
-    let enableBlazor;
-    let held = false;
-    try {
-      const gate = new Promise(resolve => { enableBlazor = resolve; });
-      await page.route(url => /\/_framework\/blazor[.]web(?:[.][^/.]+)?[.]js$/.test(url.pathname), async request => {
-        held = true;
-        await gate;
-        await request.continue();
-      });
-      await page.addInitScript(selector => {
-        window.awcFieldWidths = [];
-        let attachedFrames = 0;
-        function capture() {
-          const field = document.querySelector(selector);
-          const width = field?.getBoundingClientRect().width;
-          if (width && getComputedStyle(field).visibility === 'visible') {
-            const attached = field.parentElement.getAttribute('data-awc-ready')?.split(/\s+/).includes('attached') ?? false;
-            if (attached) attachedFrames++;
-            const previous = window.awcFieldWidths.at(-1);
-            if (previous?.width !== width || previous?.attached !== attached) {
-              window.awcFieldWidths.push({ width, attached });
-            }
-          }
-          if (attachedFrames >= 8) window.awcFieldWidthCaptureComplete = true;
-          else requestAnimationFrame(capture);
+function applicationLinks(node, base) {
+  const href = node.attrs?.find(attribute => attribute.name === 'href')?.value;
+  const current = node.nodeName === 'link' && href && appStylesheet(new URL(href, base)) ? [node] : [];
+  return current.concat((node.childNodes ?? []).flatMap(child => applicationLinks(child, base)));
+}
+
+for (const delayedStyles of [false, true]) {
+  scenario(`the WebAssembly lab keeps the TextField width from first display through attachment${delayedStyles ? ' with delayed application stylesheet' : ''}`, engines,
+    async ({ browser }, testInfo) => {
+      const page = await browser.newPage({ baseURL: testInfo.project.use.baseURL, viewport: { width: 820, height: 900 } });
+      const directField = '.control-space > awc-shell > md-text-field';
+      const shell = page.locator('.control-space > awc-shell[data-awc-kind="md-text-field"]');
+      let enableBlazor;
+      let enableStyles;
+      let held = false;
+      let stylesHeld = false;
+      try {
+        const gate = new Promise(resolve => { enableBlazor = resolve; });
+        const stylesGate = new Promise(resolve => { enableStyles = resolve; });
+        if (delayedStyles) {
+          await page.route(appStylesheet, async request => {
+            stylesHeld = true;
+            await stylesGate;
+            await request.continue();
+          });
         }
-        requestAnimationFrame(capture);
-      }, directField);
+        await page.route(url => /\/_framework\/blazor[.]web(?:[.][^/.]+)?[.]js$/.test(url.pathname), async request => {
+          held = true;
+          await gate;
+          await request.continue();
+        });
+        await page.addInitScript(selector => {
+          window.awcFieldWidths = [];
+          window.awcFieldStylesReady = false;
+          let attachedFrames = 0;
+          function capture() {
+            const field = document.querySelector(selector);
+            const width = field?.getBoundingClientRect().width;
+            if (width && getComputedStyle(field).visibility === 'visible') {
+              const attached = field.parentElement.getAttribute('data-awc-ready')?.split(/\s+/).includes('attached') ?? false;
+              if (attached) attachedFrames++;
+              const previous = window.awcFieldWidths.at(-1);
+              if (previous?.width !== width || previous?.attached !== attached) {
+                window.awcFieldWidths.push({ width, attached });
+              }
+            }
+            if (attachedFrames >= 8) window.awcFieldWidthCaptureComplete = true;
+            else requestAnimationFrame(capture);
+          }
+          // The parser-created app stylesheet in <head> blocks painting. Firefox
+          // can still run rAF and force an unstyled layout before it loads. Start
+          // at stylesheet application, before Blazor is released, so those
+          // unpainted measurements cannot masquerade as visible width changes.
+          document.addEventListener('load', event => {
+            const link = event.target;
+            if (window.awcFieldStylesReady || !(link instanceof HTMLLinkElement) ||
+                link.rel !== 'stylesheet' || !/\/app(?:\.[^/.]+)?\.css$/.test(new URL(link.href).pathname)) return;
+            window.awcFieldStylesSource = {
+              href: link.href,
+              inHead: link.parentElement === document.head,
+              active: !link.disabled && matchMedia(link.media || 'all').matches,
+            };
+            if (!window.awcFieldStylesSource.inHead || !window.awcFieldStylesSource.active) return;
+            window.awcFieldStylesReady = true;
+            requestAnimationFrame(capture);
+          }, true);
+        }, directField);
 
-      await page.goto('/wasm', { waitUntil: 'commit' });
-      await expect.poll(() => held).toBe(true);
-      await expect(page.getByTestId('text-model')).toHaveText('Hello from SSR');
-      await expect.poll(() => page.evaluate(() => window.awcFieldWidths.length)).toBeGreaterThan(0);
-      await expect(shell).not.toHaveAttribute('data-awc-ready', /\battached\b/);
-      enableBlazor();
-      await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/, { timeout: 20_000 });
-      await expect.poll(() => page.evaluate(() => window.awcFieldWidthCaptureComplete)).toBe(true);
+        const response = await page.goto('/wasm', { waitUntil: 'commit' });
+        // Check the authored response, not only the live DOM: a print-to-screen
+        // onload switch must not silently turn this into a nonblocking sheet.
+        const links = applicationLinks(parse(await response.text()), response.url());
+        expect(links).toHaveLength(1);
+        const attributes = Object.fromEntries(links[0].attrs.map(({ name, value }) => [name, value]));
+        expect(links[0].parentNode.nodeName).toBe('head');
+        expect(attributes.rel).toBe('stylesheet');
+        expect(Object.hasOwn(attributes, 'disabled')).toBe(false);
+        expect(await page.evaluate(media => matchMedia(media || 'all').matches, attributes.media)).toBe(true);
+        await expect.poll(() => held).toBe(true);
+        await expect(page.getByTestId('text-model')).toHaveText('Hello from SSR');
+        if (delayedStyles) {
+          await expect.poll(() => stylesHeld).toBe(true);
+          const unpainted = await page.evaluate(selector => ({
+            width: document.querySelector(selector).getBoundingClientRect().width,
+            stylesReady: window.awcFieldStylesReady,
+            samples: window.awcFieldWidths.length,
+          }), directField);
+          await testInfo.attach('textfield-before-blocking-stylesheet', {
+            body: JSON.stringify(unpainted), contentType: 'application/json',
+          });
+          expect(unpainted.stylesReady).toBe(false);
+          expect(unpainted.samples).toBe(0);
+          expect(Number.isFinite(unpainted.width) && unpainted.width > 0).toBe(true);
+          expect(Math.abs(unpainted.width - 450)).toBeGreaterThanOrEqual(1);
+          enableStyles();
+        }
+        await expect.poll(() => page.evaluate(() => window.awcFieldStylesReady)).toBe(true);
+        expect(await page.evaluate(() => window.awcFieldStylesSource)).toEqual({
+          href: new URL(attributes.href, response.url()).href, inHead: true, active: true,
+        });
+        await expect.poll(() => page.evaluate(() => window.awcFieldWidths.length)).toBeGreaterThan(0);
+        await expect(shell).not.toHaveAttribute('data-awc-ready', /\battached\b/);
+        enableBlazor();
+        await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/, { timeout: 20_000 });
+        await expect.poll(() => page.evaluate(() => window.awcFieldWidthCaptureComplete)).toBe(true);
 
-      const samples = await page.evaluate(() => window.awcFieldWidths);
-      await testInfo.attach('textfield-width-frames', { body: JSON.stringify(samples), contentType: 'application/json' });
-      expect(samples[0].attached).toBe(false);
-      expect(samples.at(-1).width).toBeCloseTo(450, 0);
-      expect(Math.max(...samples.map(frame => frame.width)) - Math.min(...samples.map(frame => frame.width))).toBeLessThan(1);
-      const input = shell.locator('md-text-field input');
-      await expect(input).toHaveValue('Hello from SSR');
-      await input.fill('Same width after activation');
-      await expect(page.getByTestId('text-model')).toHaveText('Same width after activation');
-    } finally {
-      enableBlazor?.();
-      await page.unrouteAll({ behavior: 'ignoreErrors' });
-      await page.close();
-    }
-  });
+        const samples = await page.evaluate(() => window.awcFieldWidths);
+        await testInfo.attach('textfield-width-frames', { body: JSON.stringify(samples), contentType: 'application/json' });
+        expect(samples[0].attached).toBe(false);
+        expect(samples.at(-1).width).toBeCloseTo(450, 0);
+        expect(Math.max(...samples.map(frame => frame.width)) - Math.min(...samples.map(frame => frame.width))).toBeLessThan(1);
+        const input = shell.locator('md-text-field input');
+        await expect(input).toHaveValue('Hello from SSR');
+        await input.fill('Same width after activation');
+        await expect(page.getByTestId('text-model')).toHaveText('Same width after activation');
+      } finally {
+        enableBlazor?.();
+        enableStyles?.();
+        await page.unrouteAll({ behavior: 'ignoreErrors' });
+        await page.close();
+      }
+    });
+}
 
 scenario('held stylesheet exposes measured initial recovery frames', engines, async ({ browser }, testInfo) => {
   const context = await browser.newContext({ baseURL: testInfo.project.use.baseURL });
