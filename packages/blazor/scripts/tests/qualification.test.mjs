@@ -168,7 +168,7 @@ test('qualification joins separately named Playwright tests in the same file', a
 test('hosted collection rejects stale reports even when the published lab matches the candidate', async () => {
   const { collectBrowserReports } = await import('../qualification-report.mjs');
   const scope = matrixOf(row({ tests: ['laboratory.spec.mjs#Server', 'ownership.spec.mjs#SSR ownership'] }));
-  const packageDigests = { 'Awc.Blazor': 'a'.repeat(64), 'Awc.Blazor.Ssr': 'b'.repeat(64) };
+  const packageDigests = { 'AWCUI.Blazor': 'a'.repeat(64), 'AWCUI.Blazor.Ssr': 'b'.repeat(64) };
   const run = 'https://github.com/awc-ui/core/actions/runs/27/attempts/2';
   const provenance = { run, packageDigests };
   const reportOf = (file, title) => ({ suites: [{ title: file, file, suites: [{
@@ -194,7 +194,7 @@ test('hosted collection rejects stale reports even when the published lab matche
     [oldBrowser, ownership],
     [browser, oldOwnership],
     [browser, mark(oldOwnership, 'select-ssr', { run: run.replace('/attempts/2', '/attempts/1') })],
-    [mark(oldBrowser, 'browser', { packageDigests: { ...packageDigests, 'Awc.Blazor.Ssr': 'c'.repeat(64) } }), ownership],
+    [mark(oldBrowser, 'browser', { packageDigests: { ...packageDigests, 'AWCUI.Blazor.Ssr': 'c'.repeat(64) } }), ownership],
     [browser, ownership, ownership],
     [browser, mark(oldOwnership, 'browser')],
     [browser],
@@ -258,9 +258,25 @@ test('a standalone SSR first paint cannot supply the declared CSP activation res
   assert.equal(probeWarm({ ...auto, mode: 'WebAssembly', warmActivation }).length, 1);
 });
 
+test('qualification digests require exactly the new NuGet IDs, with no legacy or extra keys', () => {
+  const pair = { 'AWCUI.Blazor': 'a'.repeat(64), 'AWCUI.Blazor.Ssr': 'b'.repeat(64) };
+  assert.equal(validateResult({ results: [], packageDigests: pair }), true, JSON.stringify(validateResult.errors));
+  for (const packageDigests of [
+    { 'Awc.Blazor': pair['AWCUI.Blazor'], 'Awc.Blazor.Ssr': pair['AWCUI.Blazor.Ssr'] },
+    { 'AWCUI.Blazor': pair['AWCUI.Blazor'], 'Awc.Blazor.Ssr': pair['AWCUI.Blazor.Ssr'] },
+    { 'Awc.Blazor': pair['AWCUI.Blazor'], 'AWCUI.Blazor.Ssr': pair['AWCUI.Blazor.Ssr'] },
+    { ...pair, 'Awc.Blazor': pair['AWCUI.Blazor'] },
+    { ...pair, Other: 'c'.repeat(64) },
+    { ...pair, 'AWCUI.Blazor': 'invalid digest' },
+  ]) {
+    assert.equal(validateResult({ results: [], packageDigests }), false, JSON.stringify(packageDigests));
+    assert.ok(validateResult.errors.every(error => error.instancePath.startsWith('/packageDigests')));
+  }
+});
+
 test('release evidence needs matching packages and dated physical accessibility checks', async () => {
   const { verifyReleaseEvidence } = await import('../qualification-report.mjs');
-  const packageDigests = { 'Awc.Blazor': 'a'.repeat(64), 'Awc.Blazor.Ssr': 'b'.repeat(64) };
+  const packageDigests = { 'AWCUI.Blazor': 'a'.repeat(64), 'AWCUI.Blazor.Ssr': 'b'.repeat(64) };
   const manualChecks = ['nvda-firefox-windows', 'voiceover-safari-macos', 'voiceover-safari-ios', 'physical-android']
     .map(profile => ({
       profile, executedAt: '2026-11-26T10:00:00Z', outcome: 'passed',
@@ -291,7 +307,7 @@ test('release evidence needs matching packages and dated physical accessibility 
     assert.match(verifyReleaseEvidence([batch, ...unsupported], packageDigests, now)[0] ?? '', /same CI run attempt/);
   }
   assert.match(verifyReleaseEvidence([browser, { ...batch, packageDigests: undefined }], packageDigests, now)[0], /package pair/);
-  assert.match(verifyReleaseEvidence([browser, batch], { ...packageDigests, 'Awc.Blazor.Ssr': 'c'.repeat(64) }, now)[0], /package pair/);
+  assert.match(verifyReleaseEvidence([browser, batch], { ...packageDigests, 'AWCUI.Blazor.Ssr': 'c'.repeat(64) }, now)[0], /package pair/);
   assert.equal(verifyReleaseEvidence([browser], packageDigests, now).length, 4);
   assert.match(verifyReleaseEvidence([browser, batch], packageDigests, new Date('2027-01-01T00:00:00Z'))[0], /expired/);
 });

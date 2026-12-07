@@ -19,7 +19,7 @@ import zipfile
 import run as baseline
 
 HERE = Path(__file__).resolve().parent
-PROVIDER = "Awc.Blazor.Ssr"
+PROVIDER = "AWCUI.Blazor.Ssr"
 ENGINES = ("chromium", "firefox", "webkit")
 
 
@@ -38,9 +38,9 @@ def require_clean_consumer(app):
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--package", required=True, type=Path, help="exact existing Awc.Blazor .nupkg")
+    parser.add_argument("--package", required=True, type=Path, help="exact existing AWCUI.Blazor .nupkg")
     parser.add_argument("--prerender", action="store_true", help="verify Interactive Server prerender with the private SSR provider")
-    parser.add_argument("--ssr-package", type=Path, help="exact matching Awc.Blazor.Ssr .nupkg; required with --prerender")
+    parser.add_argument("--ssr-package", type=Path, help="exact matching AWCUI.Blazor.Ssr .nupkg; required with --prerender")
     parser.add_argument("--node", help="SSR Node executable (default: node on PATH); requires --prerender")
     parser.add_argument("--base-path", default="", help="mount the generated consumer under a path such as /portal")
     parser.add_argument("--dotnet", default="dotnet", help=".NET 10 SDK executable")
@@ -107,7 +107,8 @@ def verify_catalog_restore(app, version, prerender):
     expected = {f"{baseline.PACKAGE}/{version}"}
     if prerender:
         expected.add(f"{PROVIDER}/{version}")
-    actual = {name for name in libraries if name.split("/", 1)[0].lower() in (baseline.PACKAGE.lower(), PROVIDER.lower())}
+    actual = {name for name in libraries if name.split("/", 1)[0].lower()
+              in (baseline.PACKAGE.lower(), PROVIDER.lower(), *baseline.LEGACY_PACKAGES)}
     baseline.require(actual == expected and all(libraries[name].get("type") == "package" for name in expected),
                      f"Restore did not resolve the exact catalog package set: {actual}")
 

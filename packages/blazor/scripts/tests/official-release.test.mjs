@@ -51,6 +51,8 @@ test('official publishing remains explicit, main-only, checked before login and 
     workflow,
     /Push only the validated package and symbol pair\s+if: inputs\.publish/,
   );
+  assert.equal((workflow.match(/for id in AWCUI\.Blazor AWCUI\.Blazor\.Ssr; do/g) ?? []).length, 2);
+  assert.doesNotMatch(workflow, /for id in Awc\.Blazor/);
   assert.doesNotMatch(
     workflow,
     /(?:npm|pnpm) (?:install|publish)|dotnet (?:build|pack|restore)|--skip-duplicate|set -x/,
@@ -78,6 +80,9 @@ test('candidate stages promotion bytes only after existing qualification, with s
     /name: blazor-official-release-\$\{\{ github.run_id \}\}-\$\{\{ github.run_attempt \}\}/,
   );
   assert.doesNotMatch(qualification, /NuGet\/login|dotnet nuget push/);
+  assert.match(qualification, /packages\/AWCUI\.Blazor\.\[0-9\]\*\.nupkg/);
+  assert.match(qualification, /packages\/AWCUI\.Blazor\.Ssr\.\[0-9\]\*\.nupkg/);
+  assert.doesNotMatch(qualification, /packages\/Awc\.Blazor/);
 });
 
 

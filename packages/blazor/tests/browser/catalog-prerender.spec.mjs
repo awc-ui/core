@@ -515,6 +515,7 @@ async function delayedStartup(page, fixture, testInfo, observe = true) {
     },
     async blazorFirst() {
       await page.evaluate(() => window.awcStartBlazor());
+      await managedRenderStarted(page);
       for (const shell of await shells.all()) {
         const kind = await shell.getAttribute('data-awc-kind');
         if (kind === 'md-radio') {
@@ -559,7 +560,19 @@ async function delayedStartup(page, fixture, testInfo, observe = true) {
   };
 }
 
+async function managedRenderStarted(page) {
+  // awcStartBlazor only appends the real bootstrap script. Its return does not
+  // mean that the runtime, initializer or Server connection has started. Match
+  // the existing 30s runtime allowance used by the packed laboratory tests,
+  // then keep the component's ordinary 5s attachment assertion below. This
+  // token is emitted by the first interactive managed render, before interop;
+  // prerendered HTML and Core upgrade alone cannot satisfy it.
+  await expect(page.locator('awc-shell[data-awc-kind]').first(), 'Blazor must produce an interactive render before measuring component attachment')
+    .toHaveAttribute('data-awc-attach', /^[0-9a-f]{32}$/, { timeout: 30_000 });
+}
+
 async function attached(page) {
+  await managedRenderStarted(page);
   for (const shell of await page.locator('awc-shell[data-awc-kind]').all()) {
     await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/);
   }
@@ -569,7 +582,8 @@ async function attached(page) {
   await expect(page.locator('[data-awc-startup-failure]')).toHaveCount(0);
 }
 
-for (const fixture of pages) for (const order of ['Core first', 'Blazor first']) {
+for (const fixture of pages) for (const order of ['Core first', 'Blazor first',
+  ...(fixture.path === '/catalog-prerender/md-data-charts-experimental' ? ['Core first, delayed Server bootstrap'] : [])]) {
   scenario(`Catalog prerender adoption ${fixture.path}, ${order}`, engines, async ({ browser }, testInfo) => {
     const context = await browser.newContext({ reducedMotion: 'no-preference', viewport: { width: 1280, height: 900 } });
     let gates;
@@ -578,9 +592,20 @@ for (const fixture of pages) for (const order of ['Core first', 'Blazor first'])
       const errors = [];
       page.on('pageerror', error => errors.push(error.message));
       page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+      let delayedNegotiations = 0;
+      if (order === 'Core first, delayed Server bootstrap') {
+        // Delay only the real Server bootstrap, after Library/Core assets can
+        // load normally. Exceed the ordinary 5s component assertion to prove
+        // that it does not accidentally include the runtime's connection time.
+        await page.route(url => url.pathname === '/_blazor/negotiate', async route => {
+          delayedNegotiations++;
+          await new Promise(resolve => setTimeout(resolve, 6000));
+          if (!page.isClosed()) await route.continue();
+        });
+      }
       gates = await delayedStartup(page, fixture, testInfo);
       await page.evaluate(() => window.catalogPrerenderProbe.phase('activation'));
-      if (order === 'Core first') {
+      if (order !== 'Blazor first') {
         await gates.coreFirst();
         assertSamples(await page.evaluate(() => window.catalogPrerenderProbe.read()), fixture, 'Core before Blazor');
         await page.evaluate(() => window.awcStartBlazor());
@@ -590,6 +615,7 @@ for (const fixture of pages) for (const order of ['Core first', 'Blazor first'])
         gates.release();
       }
       await attached(page);
+      if (order === 'Core first, delayed Server bootstrap') expect(delayedNegotiations).toBeGreaterThan(0);
       await checkNativeRadioGroups(page, fixture);
       // Rendering barriers, not elapsed-time sleeps: include the first attached paint.
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));

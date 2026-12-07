@@ -1,22 +1,27 @@
-# Packed Awc.Blazor consumer
+# Packed AWCUI.Blazor consumer
 
-Story 1.21 exercises a Browser-only `Awc.Blazor` package with the .NET 10 Blazor Web App template in Server, WebAssembly, and Auto modes. The generated apps use NuGet and the standard Blazor startup. The runner keeps the apps, package cache, builds, and evidence in a fresh directory outside the checkout.
+Story 1.21 exercises a Browser-only `AWCUI.Blazor` package with the .NET 10 Blazor Web App template in Server, WebAssembly, and Auto modes. The generated apps use NuGet and the standard Blazor startup. The runner keeps the apps, package cache, builds, and evidence in a fresh directory outside the checkout.
 
 ## Run
 
-Use Python 3.10 or newer, a .NET 10 SDK, and an existing `Awc.Blazor` package produced by `pack:dotnet`. From `packages/blazor`:
+Use Python 3.10 or newer, a .NET 10 SDK, and an existing `AWCUI.Blazor` package produced by `pack:dotnet`. From `packages/blazor`:
 
 ```sh
-python3 consumer/run.py --package artifacts/packages/Awc.Blazor.1.1.0.nupkg
+python3 consumer/run.py --package artifacts/packages/AWCUI.Blazor.1.3.2.nupkg
 ```
 
-Pass `--dotnet /path/to/dotnet` when the SDK is outside `PATH`. Repeat `--mode` to select a subset. The runner copies the package into a private local feed and maps `Awc.Blazor` exclusively to it. Framework dependencies come from NuGet.org by default. For offline verification, pass `--dependency-source /path/to/local/dependency-feed` with the template's framework and WebAssembly runtime packages. A NuGet global-packages directory with the dependency `.nupkg` files can serve as that read-only source.
+Pass `--dotnet /path/to/dotnet` when the SDK is outside `PATH`. Repeat `--mode` to select a subset. The runner copies the package into a private local feed and maps `AWCUI.Blazor` exclusively to it. Framework dependencies come from NuGet.org by default. For offline verification, pass `--dependency-source /path/to/local/dependency-feed` with the template's framework and WebAssembly runtime packages. A NuGet global-packages directory with the dependency `.nupkg` files can serve as that read-only source.
 
 The runner uses the existing artifact as input. If producing a fresh artifact in a shared checkout, acquire the workspace build lock before running `pack:dotnet`. The consumer runner itself builds and publishes only in scratch.
 
+The package ID is separate from the C# namespace and asset base path. The
+consumer imports `Awc.Blazor.Components` and verifies assets under
+`_content/Awc.Blazor/v/<version>/`, with the unversioned initializer at
+`_content/Awc.Blazor/AWCUI.Blazor.lib.module.js`.
+
 ## Apply the public setup by hand
 
-1. Create a Blazor Web App with `dotnet new blazor -n PackedConsumer -f net10.0 --interactivity <mode> --no-restore`. Add an `Awc.Blazor` package reference pinned to the packed version in the server project and in the client project for WebAssembly or Auto. Restore from the local package feed and the framework dependency source.
+1. Create a Blazor Web App with `dotnet new blazor -n PackedConsumer -f net10.0 --interactivity <mode> --no-restore`. Add an `AWCUI.Blazor` package reference pinned to the packed version in the server project and in the client project for WebAssembly or Auto. Restore from the local package feed and the framework dependency source.
 2. Add `@using Awc.Blazor.Components` to `Components/_Imports.razor` on the server and to the client project's `_Imports.razor` when present. This import also resolves `MdTextFieldVariant` and `MdTextFieldChangeEventArgs` in the sample.
 3. Call `builder.Services.AddAwcBlazor();` once after the builder is created in each applicable `Program.cs`.
 4. In the server's `Components/App.razor`, place `<MdHead />` after `<base>` and `<ImportMap />` and before application styles and `<HeadOutlet />`. Move the stock import map above the application styles when necessary so it precedes the module emitted by `MdHead`. Keep the template's `MapStaticAssets` and Blazor autostart. Add the HTML `defer` attribute to the `blazor.web.js` script tag to let the appearance watcher run while a stylesheet is still pending in WebKit.
@@ -31,7 +36,7 @@ The runner prints the evidence directory, SDK version, package version and SHA-2
 The command above records a pack snapshot and leaves browser qualification pending. To qualify an existing integrated pack, install the repository's Node dev dependencies and Playwright Chromium (`pnpm exec playwright install chromium` from the repository root), then run from `packages/blazor`:
 
 ```sh
-python3 consumer/run.py --package /absolute/path/to/integrated/Awc.Blazor.1.1.0.nupkg --qualify-browser
+python3 consumer/run.py --package /absolute/path/to/integrated/AWCUI.Blazor.1.3.2.nupkg --qualify-browser
 ```
 
 Use the pack with the integrated 1.17 binding and Core changes. The dev runner invokes the executable `consumer/browser-hook.mjs` once per selected mode. The hook uses the supplied published page URL for every visit and the page's `document.baseURI` for asset resolution. Playwright stays in the repo dev environment. The generated app uses the template's startup and a Razor-rendered runtime marker.
@@ -75,7 +80,7 @@ Use `--qualify-csp` with the local package to run the enforcing policy on the
 four-control form. Select all three automated engines explicitly.
 
 ```sh
-python3 packages/blazor/consumer/run.py --package /path/to/Awc.Blazor.nupkg \
+python3 packages/blazor/consumer/run.py --package /path/to/AWCUI.Blazor.nupkg \
   --qualify-csp --browser-engine chromium --browser-engine firefox --browser-engine webkit
 ```
 

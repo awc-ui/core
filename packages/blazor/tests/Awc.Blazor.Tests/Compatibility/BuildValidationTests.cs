@@ -125,7 +125,7 @@ public sealed partial class BuildValidationTests
         }
     }
 
-    private static readonly string[] HeadScriptFiles = ["awc-early.js", "awc-appearance-assets.js", "awc-fonts.css", "awc-blazor.css", "Awc.Blazor.lib.module.js"];
+    private static readonly string[] HeadScriptFiles = ["awc-early.js", "awc-appearance-assets.js", "awc-fonts.css", "awc-blazor.css", "AWCUI.Blazor.lib.module.js"];
 
     private static string Stamp(string core, string protocol, string sha256) =>
         $"{{\"core\":\"{core}\",\"protocol\":{protocol},\"sha256\":\"{sha256}\"}}\n";
@@ -394,7 +394,7 @@ public sealed partial class BuildValidationTests
         directory => [Path.Combine(directory, file), "pnpm --filter @awc-ui/blazor build"]);
 
     [Fact]
-    public void AMissingInitializerFails() => AMissingScriptBuildFileFails("Awc.Blazor.lib.module.js");
+    public void AMissingInitializerFails() => AMissingScriptBuildFileFails("AWCUI.Blazor.lib.module.js");
 
     [Fact]
     public void AMissingEarlyModuleFails() => AMissingScriptBuildFileFails("awc-early.js");

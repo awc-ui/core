@@ -8,7 +8,7 @@ const registry = JSON.parse(readFileSync(new URL('../../diagnostics.json', impor
 const diagnostic = name => registry.find(entry => entry.name === name).id;
 const bridgePattern = /\/v\/[^/]+\/awc-bridge(?:\.[^/]+)?\.js$/;
 const frameworkPattern = /\/_framework\/blazor\.web(?:\.[^/.]+)?\.js$/;
-const initializerPattern = /\/Awc\.Blazor(?:\.[^/.]+)?\.lib\.module\.js$/;
+const initializerPattern = /\/AWCUI\.Blazor(?:\.[^/.]+)?\.lib\.module\.js$/;
 
 async function setup(browser) {
   const context = await browser.newContext(); const page = await context.newPage(); const requests = [], messages = [], errors = [];
@@ -184,7 +184,7 @@ scenario('early module diagnoses duplicates before initializer and imports real 
     const id = 'a'.repeat(32); const shell = `<awc-shell data-awc-id="${id}" data-awc-kind="md-text-field" data-awc-mode="shell"><md-text-field label="Probe"></md-text-field></awc-shell>`;
     let duplicateBeforeRequest = false;
     f.page.on('request', request => { if (initializerPattern.test(request.url())) duplicateBeforeRequest = f.messages.some(m => m.includes(diagnostic('DuplicateControlIdentity'))); });
-    await f.page.route('**/initializer-fixture', route => route.fulfill({ contentType: 'text/html', body: `<!doctype html><html><head><base href="/">${metas}</head><body>${shell}${shell}<script type="module">await import(new URL(${JSON.stringify(early)}, document.baseURI).href); const initializer = await import('./_content/Awc.Blazor/Awc.Blazor.lib.module.js'); initializer.beforeWebStart({});</script></body></html>` }));
+    await f.page.route('**/initializer-fixture', route => route.fulfill({ contentType: 'text/html', body: `<!doctype html><html><head><base href="/">${metas}</head><body>${shell}${shell}<script type="module">await import(new URL(${JSON.stringify(early)}, document.baseURI).href); const initializer = await import('./_content/Awc.Blazor/AWCUI.Blazor.lib.module.js'); initializer.beforeWebStart({});</script></body></html>` }));
     await f.page.goto('/initializer-fixture'); await f.page.waitForSelector('md-text-field.hydrated');
     assert.equal(duplicateBeforeRequest, true);
     assert.equal(f.requests.filter(r => bridgePattern.test(r.url)).length, 1);

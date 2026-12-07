@@ -20,10 +20,11 @@ import { JSDOM } from 'jsdom';
 import ts from 'typescript';
 import { findTestHooks, findTextHooks } from './test-hooks.mjs';
 
-export const allowedPackages = ['Awc.Blazor', 'Awc.Blazor.Ssr'];
-export const requiredPackages = ['Awc.Blazor'];
+export const packageAssemblies = Object.freeze({ 'AWCUI.Blazor': 'Awc.Blazor', 'AWCUI.Blazor.Ssr': 'Awc.Blazor.Ssr' });
+export const allowedPackages = Object.keys(packageAssemblies);
+export const requiredPackages = ['AWCUI.Blazor'];
 // Friend assemblies allowed per package; a package not listed may have none.
-export const allowedFriends = { 'Awc.Blazor': ['Awc.Blazor.Tests', 'Awc.Blazor.Testing'], 'Awc.Blazor.Ssr': [] };
+export const allowedFriends = { 'AWCUI.Blazor': ['Awc.Blazor.Tests', 'Awc.Blazor.Testing'], 'AWCUI.Blazor.Ssr': [] };
 export const canaryName = 'Awc.Blazor.PackageInspector';
 export const canaryReference = 'System.Runtime';
 export const canaryFriend = 'Awc.Blazor.PackageInspector.Canary';
@@ -41,14 +42,14 @@ const bridgeEntry = /(?:^|\/)v\/[^/]+\/awc-bridge\.(?:js|mjs)$/i;
 const coreModule = /^staticwebassets\/v\/[^/]+\/core\//i;
 const decoder = new TextDecoder();
 
-const ssrPackage = 'Awc.Blazor.Ssr';
+const ssrPackage = 'AWCUI.Blazor.Ssr';
 const ssrWorker = 'awc-ssr/worker.mjs';
 const ssrHydrate = 'awc-ssr/hydrate/index.mjs';
 const ssrCoreEncoder = 'awc-ssr/attributes.mjs';
 const ssrCatalogChildren = 'awc-ssr/catalog-children.mjs';
 const ssrStamp = 'awc-ssr/hydrate.sha256';
 const ssrCoreManifest = 'awc-ssr/core-package.json';
-const ssrTargets = 'buildTransitive/Awc.Blazor.Ssr.targets';
+const ssrTargets = 'buildTransitive/AWCUI.Blazor.Ssr.targets';
 const ssrPrivateEntries = new Set([
   ssrWorker, 'awc-ssr/framing.mjs', 'awc-ssr/renderer-core.mjs', ssrHydrate, ssrCoreEncoder, ssrStamp, ssrCoreManifest,
   'awc-ssr/catalog-renderer.mjs', 'awc-ssr/catalog-children.mjs', 'awc-ssr/catalog-data.mjs', 'awc-ssr/catalog-table.mjs', 'awc-ssr/catalog-metadata.generated.json',
@@ -67,9 +68,9 @@ const workerNodeReads = new Map([
 // Story 1.10 (AD-10): Awc.Blazor serves everything from staticwebassets/v/<version>/ except
 // the JS initializer, which Story 1.12 places at the root. The version file is embedded in
 // the assembly, never packed.
-export const libraryPackage = 'Awc.Blazor';
-export const initializerEntry = 'staticwebassets/Awc.Blazor.lib.module.js';
-const libraryAssemblyEntry = 'lib/net10.0/Awc.Blazor.dll';
+export const libraryPackage = 'AWCUI.Blazor';
+export const initializerEntry = 'staticwebassets/AWCUI.Blazor.lib.module.js';
+const libraryAssembly = packageAssemblies[libraryPackage];
 // Historical IDs also define the exact promoted catalog; do not broaden this allowlist.
 const experimentalComponents = new Map([
   ['Awc.Blazor.Components.MdFab', 'AWC1110'],
@@ -174,7 +175,7 @@ export function staticAssetFindings(file, version, names) {
   const versioned = `staticwebassets/v/${version}/`;
   if (!names.includes(initializerEntry)) findings.push(`package ${file}: ${initializerEntry} is missing; ${libraryFix} and pack again`);
   for (const name of names) {
-    if (name !== initializerEntry && name.endsWith("/Awc.Blazor.lib.module.js")) findings.push(`package ${file}: initializer must occur only at ${initializerEntry}, found ${name}`);
+    if (name !== initializerEntry && /\/(?:AWCUI|Awc)\.Blazor\.lib\.module\.js$/.test(name)) findings.push(`package ${file}: initializer must occur only at ${initializerEntry}, found ${name}`);
   }
   const files = names.filter(name => !name.endsWith('/'));
   if (!files.includes(`${versioned}awc-bridge.js`)) {
@@ -216,9 +217,9 @@ function hasInitializerRegistration(entries) {
     dom = new JSDOM(decoder.decode(bytes), { contentType: 'application/xml' });
     return [...dom.window.document.getElementsByTagName('StaticWebAsset')].filter(asset => {
       const member = name => [...asset.children].find(child => child.localName === name)?.textContent.trim();
-      return /staticwebassets\/Awc\.Blazor\.lib\.module\.js(?:['")]|$)/.test((asset.getAttribute('Include') ?? '').replaceAll('\\', '/')) &&
+      return /staticwebassets\/AWCUI\.Blazor\.lib\.module\.js(?:['")]|$)/.test((asset.getAttribute('Include') ?? '').replaceAll('\\', '/')) &&
         member('SourceId') === libraryPackage && member('BasePath') === '_content/Awc.Blazor' &&
-        member('RelativePath') === 'Awc.Blazor.lib.module.js' &&
+        member('RelativePath') === 'AWCUI.Blazor.lib.module.js' &&
         member('AssetTraitName') === 'JSModule' && member('AssetTraitValue') === 'JSLibraryModule';
     }).length === 1;
   } catch { return false; }
@@ -228,7 +229,7 @@ function hasInitializerRegistration(entries) {
 function libraryMetadataFindings(file, entries) {
   const errors = [];
   const where = `package ${file}`;
-  const manifest = entries['Awc.Blazor.nuspec'];
+  const manifest = entries[`${libraryPackage}.nuspec`];
   const nuspec = manifest ? decoder.decode(manifest) : '';
   if (!/<license type="expression">MIT<\/license>/.test(nuspec)) errors.push(`${where}: missing MIT license expression`);
   if (!/<repository[^>]+type="git"[^>]+url="https:\/\/github\.com\/awc-ui\/core(?:\.git)?"[^>]*\/>/.test(nuspec)) {
@@ -396,7 +397,7 @@ export function assemblyFindings(packageName, entry, assembly, friends = allowed
   for (const namespace of assembly.namespaces ?? []) {
     if (seamNamespace.test(namespace)) findings.push(`${where}: type namespace ${namespace} belongs to the ${seamName} seam`);
   }
-  if (assembly.name === libraryPackage) {
+  if (assembly.name === libraryAssembly) {
     if (!Array.isArray(assembly.publicComponents)) {
       findings.push(`${where}: the inspector did not report public Razor components`);
       return findings;
@@ -575,8 +576,10 @@ export function checkPackages({ packages, inspect, inspectSelf, folder = 'the ou
   for (const { file, entries, id: nuspecId, version } of identities) {
     const id = nuspecId ?? file;
     report.packages.push(id);
-    if (id === libraryPackage && !Object.hasOwn(entries, libraryAssemblyEntry)) {
-      errors.push(`package ${file}: required assembly ${libraryAssemblyEntry} is missing`);
+    const assemblyName = Object.hasOwn(packageAssemblies, id) ? packageAssemblies[id] : undefined;
+    const assemblyEntry = assemblyName && `lib/net10.0/${assemblyName}.dll`;
+    if (assemblyEntry && !Object.hasOwn(entries, assemblyEntry)) {
+      errors.push(`package ${file}: required assembly ${assemblyEntry} is missing`);
     }
     if (id === libraryPackage && version) {
       errors.push(...staticAssetFindings(file, version, Object.keys(entries)));
@@ -604,7 +607,7 @@ export function checkPackages({ packages, inspect, inspectSelf, folder = 'the ou
         errors.push(`package ${file}, entry ${entry}: the manifest names the ${seamName} seam`);
       }
       if (/\.dll$/i.test(entry)) {
-        if (entry !== `lib/net10.0/${id}.dll`) errors.push(`package ${file}, entry ${entry}: a DLL other than the package's own lib/net10.0/${id}.dll`);
+        if (entry !== assemblyEntry) errors.push(`package ${file}, entry ${entry}: a DLL other than the package's own ${assemblyEntry ?? '(no assembly allowed)'}`);
         queue.push({ file, entry, bytes });
       } else if (scriptEntry.test(entry)) {
         const uncompressed = entry.replace(/\.(?:gz|br)$/i, '');
@@ -637,8 +640,9 @@ export function checkPackages({ packages, inspect, inspectSelf, folder = 'the ou
       const id = identity?.id ?? file;
       report.assemblies.push(`${id}:${entry}`);
       for (const friend of assembly.friends ?? []) report.friends.add(friend);
-      if (id === libraryPackage && entry === libraryAssemblyEntry && !assembly.error && assembly.name !== libraryPackage) {
-        errors.push(`package ${file}, assembly ${entry}: expected assembly name ${libraryPackage}, found ${assembly.name}`);
+      const expectedName = Object.hasOwn(packageAssemblies, id) ? packageAssemblies[id] : undefined;
+      if (expectedName && !assembly.error && assembly.name !== expectedName) {
+        errors.push(`package ${file}, assembly ${entry}: expected assembly name ${expectedName}, found ${assembly.name}`);
       }
       errors.push(...assemblyFindings(file, entry, assembly, allowedFriends[id] ?? [], identity?.version));
     });
@@ -772,7 +776,7 @@ function main(argv) {
     if (![libraryPackage, ssrPackage].includes(id) || !version) continue;
     const symbolFile = join(folder, `${id}.${version}.snupkg`);
     const symbols = existsSync(symbolFile) ? unzipSync(new Uint8Array(readFileSync(symbolFile))) : {};
-    const pdb = symbols[`lib/net10.0/${id}.pdb`];
+    const pdb = symbols[`lib/net10.0/${packageAssemblies[id]}.pdb`];
     if (!pdb || decoder.decode(pdb.subarray(0, 4)) !== 'BSJB') errors.push(`missing portable symbols at ${symbolFile}`);
     else if (commit) symbolChecks.push({ id, entries, bytes: pdb, symbol: true });
   }

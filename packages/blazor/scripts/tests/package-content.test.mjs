@@ -16,8 +16,8 @@ function pack(file, entries) {
 const dll = new Uint8Array([1, 2, 3]);
 const nuspec = (id, version = '1.1.0', extra = '') => `<package><metadata><id>${id}</id><version>${version}</version>${extra}</metadata></package>`;
 const registrationPath = 'build/Microsoft.AspNetCore.StaticWebAssets.props';
-const registration = `<Project><ItemGroup><StaticWebAsset Include="../staticwebassets/Awc.Blazor.lib.module.js">
-  <SourceId>Awc.Blazor</SourceId><BasePath>_content/Awc.Blazor</BasePath><RelativePath>Awc.Blazor.lib.module.js</RelativePath>
+const registration = `<Project><ItemGroup><StaticWebAsset Include="../staticwebassets/AWCUI.Blazor.lib.module.js">
+  <SourceId>AWCUI.Blazor</SourceId><BasePath>_content/Awc.Blazor</BasePath><RelativePath>AWCUI.Blazor.lib.module.js</RelativePath>
   <AssetTraitName>JSModule</AssetTraitName><AssetTraitValue>JSLibraryModule</AssetTraitValue>
 </StaticWebAsset></ItemGroup></Project>`;
 // The versioned static web assets every Awc.Blazor package must carry (Story 1.10).
@@ -42,8 +42,8 @@ const versionedAssets = (version = '1.1.0') => ({
   [`staticwebassets/v/${version}/fonts/LICENSE-material-symbols.txt`]: 'Apache License\n',
 });
 const libraryMetadata = '<license type="expression">MIT</license><repository type="git" url="https://github.com/awc-ui/core" /><readme>README.md</readme><icon>icon.png</icon>';
-const library = (extra = {}, version = '1.1.0') => pack(`Awc.Blazor.${version}.nupkg`, {
-  'Awc.Blazor.nuspec': nuspec('Awc.Blazor', version, libraryMetadata),
+const library = (extra = {}, version = '1.1.0') => pack(`AWCUI.Blazor.${version}.nupkg`, {
+  'AWCUI.Blazor.nuspec': nuspec('AWCUI.Blazor', version, libraryMetadata),
   'README.md': '# Awc.Blazor',
   'icon.png': new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]),
   'lib/net10.0/Awc.Blazor.dll': dll,
@@ -80,10 +80,10 @@ const ssrAssets = {
   'awc-ssr/catalog-data.mjs': 'export {};',
   'awc-ssr/catalog-table.mjs': 'export {};',
   'awc-ssr/catalog-metadata.generated.json': '{}',
-  'buildTransitive/Awc.Blazor.Ssr.targets': '<Project />',
+  'buildTransitive/AWCUI.Blazor.Ssr.targets': '<Project />',
 };
 const readCoreAsset = path => strToU8({ 'hydrate/index.mjs': hydrate, 'package.json': coreManifest, 'ssr/attributes.mjs': encoder }[path]);
-const ssr = (extra = {}, version = '1.1.0') => pack(`Awc.Blazor.Ssr.${version}.nupkg`, { 'Awc.Blazor.Ssr.nuspec': nuspec('Awc.Blazor.Ssr', version), 'lib/net10.0/Awc.Blazor.Ssr.dll': dll, ...ssrAssets, ...extra });
+const ssr = (extra = {}, version = '1.1.0') => pack(`AWCUI.Blazor.Ssr.${version}.nupkg`, { 'AWCUI.Blazor.Ssr.nuspec': nuspec('AWCUI.Blazor.Ssr', version), 'lib/net10.0/Awc.Blazor.Ssr.dll': dll, ...ssrAssets, ...extra });
 
 const canary = { name: 'Awc.Blazor.PackageInspector', friends: ['Awc.Blazor.PackageInspector.Canary'], references: ['System.Runtime'], namespaces: ['Awc.Blazor.Testing.Canary'] };
 const blind = { name: 'Awc.Blazor.PackageInspector', friends: [], references: [], namespaces: [] };
@@ -267,20 +267,60 @@ test('comments and mutable descriptors cannot supply a Core version', () => {
 });
 
 test('reads the package id and version from the .nuspec, not the file name', () => {
-  const identity = nuspecIdentity(pack('whatever.nupkg', { 'X.nuspec': nuspec('Awc.Blazor.Ssr', '1.1.0-rc.1') }).entries);
-  assert.deepEqual(identity, { id: 'Awc.Blazor.Ssr', version: '1.1.0-rc.1' });
-  const { errors } = run([pack('Awc.Blazor.1.1.0.nupkg', { 'lib/net10.0/Awc.Blazor.dll': dll })]);
+  const identity = nuspecIdentity(pack('whatever.nupkg', { 'X.nuspec': nuspec('AWCUI.Blazor.Ssr', '1.1.0-rc.1') }).entries);
+  assert.deepEqual(identity, { id: 'AWCUI.Blazor.Ssr', version: '1.1.0-rc.1' });
+  const { errors } = run([pack('AWCUI.Blazor.1.1.0.nupkg', { 'lib/net10.0/Awc.Blazor.dll': dll })]);
   assert.ok(errors.some(error => error.includes('.nuspec has no <id> or <version>')));
 });
 
 test('a clean pair of packages passes and reports packages, friends, scripts, and the canary', () => {
   const { errors, report } = run([library(), ssr()]);
   assert.deepEqual(errors, []);
-  assert.deepEqual(report.packages, ['Awc.Blazor', 'Awc.Blazor.Ssr']);
+  assert.deepEqual(report.packages, ['AWCUI.Blazor', 'AWCUI.Blazor.Ssr']);
   assert.deepEqual([...report.friends].sort(), ['Awc.Blazor.Testing', 'Awc.Blazor.Tests']);
   // Browser scripts, provider scripts (including four catalog projections), and the Core encoder. Hydrate is byte-verified separately.
   assert.equal(report.scripts, 12);
   assert.equal(report.canary, true);
+});
+
+test('AWCUI package IDs require the original Awc assembly identities, not renamed DLLs', () => {
+  const { errors, report } = run([library(), ssr()]);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(report.assemblies, [
+    'AWCUI.Blazor:lib/net10.0/Awc.Blazor.dll',
+    'AWCUI.Blazor.Ssr:lib/net10.0/Awc.Blazor.Ssr.dll',
+  ]);
+  for (const [factory, packageId, assembly] of [
+    [library, 'AWCUI.Blazor', 'Awc.Blazor'], [ssr, 'AWCUI.Blazor.Ssr', 'Awc.Blazor.Ssr'],
+  ]) {
+    const pkg = factory();
+    const path = `lib/net10.0/${assembly}.dll`;
+    const renamed = `lib/net10.0/${packageId}.dll`;
+    pkg.entries[renamed] = pkg.entries[path];
+    delete pkg.entries[path];
+    const failed = run(factory === library ? [pkg, ssr()] : [library(), pkg]).errors;
+    assert.ok(failed.some(error => error.includes(`required assembly ${path} is missing`)));
+    assert.ok(failed.some(error => error.includes(renamed) && error.includes('a DLL other than')));
+    for (const wrongName of [packageId, 'Other']) {
+      const original = factory();
+      const invalid = run(factory === library ? [original, ssr()] : [library(), original], {
+        overrides: { [`${original.file}:${path}`]: { name: wrongName } },
+      }).errors;
+      assert.ok(invalid.some(error => error.includes(`expected assembly name ${assembly}, found ${wrongName}`)));
+    }
+  }
+});
+
+test('legacy Awc package IDs are rejected even with the preserved assembly names', () => {
+  for (const [factory, id, legacy] of [
+    [library, 'AWCUI.Blazor', 'Awc.Blazor'], [ssr, 'AWCUI.Blazor.Ssr', 'Awc.Blazor.Ssr'],
+  ]) {
+    const pkg = factory();
+    delete pkg.entries[`${id}.nuspec`];
+    pkg.entries[`${legacy}.nuspec`] = strToU8(nuspec(legacy));
+    pkg.file = `${legacy}.1.1.0.nupkg`;
+    assert.ok(run([pkg]).errors.some(error => error.includes(`unexpected package ${legacy}`)));
+  }
 });
 
 function libraryWithSurface(surface, version) {
@@ -319,7 +359,7 @@ test('admits only the listed experimental components with their own diagnostic',
 });
 
 function currentAssemblyFindings(surface, version) {
-  return assemblyFindings('Awc.Blazor', 'lib/net10.0/Awc.Blazor.dll', { name: 'Awc.Blazor', ...librarySurface, ...surface }, [], version);
+  return assemblyFindings('AWCUI.Blazor', 'lib/net10.0/Awc.Blazor.dll', { name: 'Awc.Blazor', ...librarySurface, ...surface }, [], version);
 }
 
 test('RC and release catalogs require every exact Md type without Experimental attributes', () => {
@@ -368,7 +408,7 @@ test('accepts the exact stable surface of archived 1.1.0 betas through beta.56',
 });
 
 test('the library package declares and carries its README, icon, license and API documentation', () => {
-  const missing = library({ 'Awc.Blazor.nuspec': nuspec('Awc.Blazor') });
+  const missing = library({ 'AWCUI.Blazor.nuspec': nuspec('AWCUI.Blazor') });
   for (const file of ['README.md', 'icon.png', 'lib/net10.0/Awc.Blazor.xml']) delete missing.entries[file];
   const { errors } = run([missing]);
   for (const expected of ['repository metadata', 'MIT license', 'README.md', 'PNG icon', 'API XML']) {
@@ -418,7 +458,7 @@ test('SSR permissions do not follow filenames into another package or directory'
   for (const entry of [workerEntry, hydrateEntry, ...Object.keys(outsideWorker)]) {
     assert.ok(errors.some(error => error.includes(entry) && error.includes('test hook')), entry);
   }
-  const forged = pack('Awc.Blazor.Ssr.1.1.0.nupkg', { 'Other.nuspec': nuspec('Other'), [workerEntry]: worker, [hydrateEntry]: hydrate });
+  const forged = pack('AWCUI.Blazor.Ssr.1.1.0.nupkg', { 'Other.nuspec': nuspec('Other'), [workerEntry]: worker, [hydrateEntry]: hydrate });
   assert.ok(run([library(), forged]).errors.some(error => error.includes(hydrateEntry) && error.includes('test hook')));
 });
 
@@ -428,7 +468,7 @@ test('SSR hydrate bundle and Core manifest must match pack inputs, even with a r
   assert.ok(corrupt.some(error => error.includes('SHA-256 does not match')));
   assert.ok(corrupt.some(error => error.includes('differs from the workspace Core hydrate/index.mjs')));
   const restamped = run([library(), ssr({ [hydrateEntry]: tampered, [hashEntry]: hash(tampered) })]).errors;
-  assert.deepEqual(restamped, [`package Awc.Blazor.Ssr.1.1.0.nupkg, entry ${hydrateEntry}: differs from the workspace Core hydrate/index.mjs`]);
+  assert.deepEqual(restamped, [`package AWCUI.Blazor.Ssr.1.1.0.nupkg, entry ${hydrateEntry}: differs from the workspace Core hydrate/index.mjs`]);
   assert.ok(run([library(), ssr({ 'awc-ssr/core-package.json': '{}' })]).errors.some(error => error.includes('differs from the workspace Core package.json')));
   assert.ok(run([library(), ssr({ 'awc-ssr/attributes.mjs': 'export {};' })]).errors.some(error => error.includes('differs from the workspace Core ssr/attributes.mjs')));
   assert.ok(run([library(), ssr()], { readCore: () => { throw new Error('missing build input'); } }).errors.some(error =>
@@ -453,10 +493,10 @@ test('only audited worker member chains receive the Node allowance', () => {
 });
 
 test('an extra friend assembly names the package, assembly, and friend', () => {
-  const key = 'Awc.Blazor.1.1.0.nupkg:lib/net10.0/Awc.Blazor.dll';
+  const key = 'AWCUI.Blazor.1.1.0.nupkg:lib/net10.0/Awc.Blazor.dll';
   const { errors } = run([library(), ssr()], { overrides: { [key]: { name: 'Awc.Blazor', friends: ['Awc.Blazor.Tests', 'Evil.Friend'], references: [], namespaces: [] } } });
   assert.equal(errors.length, 1);
-  assert.match(errors[0], /Awc\.Blazor\.1\.1\.0\.nupkg/);
+  assert.match(errors[0], /AWCUI\.Blazor\.1\.1\.0\.nupkg/);
   assert.match(errors[0], /lib\/net10\.0\/Awc\.Blazor\.dll/);
   assert.match(errors[0], /Evil\.Friend/);
 });
@@ -469,13 +509,13 @@ test('the Testing seam leaks by package, assembly, entry, namespace, and referen
   assert.ok(seamEntry.errors.some(error => error.includes('entry lib/net10.0/Awc.Blazor.Testing.dll') && error.includes('seam')));
   assert.ok(seamEntry.errors.some(error => error.includes('a DLL other than the package')));
 
-  const key = 'Awc.Blazor.1.1.0.nupkg:lib/net10.0/Awc.Blazor.dll';
+  const key = 'AWCUI.Blazor.1.1.0.nupkg:lib/net10.0/Awc.Blazor.dll';
   const leaks = run([library(), ssr()], { overrides: { [key]: { name: 'Awc.Blazor.Testing', friends: [], references: ['Awc.Blazor.Testing'], namespaces: ['Awc.Blazor.Testing.Internal'] } } });
   assert.ok(leaks.errors.some(error => error.includes('seam assembly is packed')));
   assert.ok(leaks.errors.some(error => error.includes('references the Awc.Blazor.Testing seam assembly')));
   assert.ok(leaks.errors.some(error => error.includes('type namespace Awc.Blazor.Testing.Internal')));
 
-  const manifest = run([library({ 'Awc.Blazor.nuspec': nuspec('Awc.Blazor', '1.1.0', '<dependency id="Awc.Blazor.Testing"/>') }), ssr()]);
+  const manifest = run([library({ 'AWCUI.Blazor.nuspec': nuspec('AWCUI.Blazor', '1.1.0', '<dependency id="Awc.Blazor.Testing"/>') }), ssr()]);
   assert.ok(manifest.errors.some(error => error.includes('manifest names the Awc.Blazor.Testing seam')));
 });
 
@@ -512,7 +552,7 @@ test('no packages names the folder and pack:dotnet', () => {
 
 test('a missing required package is reported', () => {
   const { errors } = run([ssr()]);
-  assert.ok(errors.some(error => error.includes('required package Awc.Blazor is missing')));
+  assert.ok(errors.some(error => error.includes('required package AWCUI.Blazor is missing')));
 });
 
 test('an unknown package is reported', () => {
@@ -523,7 +563,7 @@ test('an unknown package is reported', () => {
 test('zip round trip: entries come back from a real archive', async () => {
   const { unzipSync } = await import('fflate');
   const archive = zipSync(library().entries);
-  const { errors } = run([{ file: 'Awc.Blazor.1.1.0.nupkg', entries: unzipSync(archive) }]);
+  const { errors } = run([{ file: 'AWCUI.Blazor.1.1.0.nupkg', entries: unzipSync(archive) }]);
 
   assert.deepEqual(errors, []);
 });
@@ -553,14 +593,14 @@ test('mismatched and duplicate package versions are reported', () => {
   const mismatch = run([library(), ssr({}, '1.2.0')]);
   assert.ok(mismatch.errors.some(error => error.includes('versions do not match')));
   const stale = run([library({}, '1.0.0'), library(), ssr()]);
-  assert.ok(stale.errors.some(error => error.includes('more than one package of Awc.Blazor') && error.includes('1.0.0, 1.1.0')));
+  assert.ok(stale.errors.some(error => error.includes('more than one package of AWCUI.Blazor') && error.includes('1.0.0, 1.1.0')));
 });
 
 test('friends are per package: the SSR package allows none', () => {
-  const key = 'Awc.Blazor.Ssr.1.1.0.nupkg:lib/net10.0/Awc.Blazor.Ssr.dll';
+  const key = 'AWCUI.Blazor.Ssr.1.1.0.nupkg:lib/net10.0/Awc.Blazor.Ssr.dll';
   const { errors } = run([library(), ssr()], { overrides: { [key]: { name: 'Awc.Blazor.Ssr', friends: ['Awc.Blazor.Tests'], references: [], namespaces: [] } } });
   assert.equal(errors.length, 1);
-  assert.match(errors[0], /Awc\.Blazor\.Ssr\.1\.1\.0\.nupkg.*friend Awc\.Blazor\.Tests is not allowed/);
+  assert.match(errors[0], /AWCUI\.Blazor\.Ssr\.1\.1\.0\.nupkg.*friend Awc\.Blazor\.Tests is not allowed/);
 });
 
 test('the canary must also report a known reference and its own name', () => {
@@ -572,7 +612,7 @@ test('the canary must also report a known reference and its own name', () => {
 
 // Story 1.10 (AD-10): Awc.Blazor's static web assets are exactly the versioned set.
 test('Awc.Blazor must carry the versioned Library script and at least one Core module', () => {
-  const bare = pack('Awc.Blazor.1.1.0.nupkg', { 'Awc.Blazor.nuspec': nuspec('Awc.Blazor'), 'lib/net10.0/Awc.Blazor.dll': dll });
+  const bare = pack('AWCUI.Blazor.1.1.0.nupkg', { 'AWCUI.Blazor.nuspec': nuspec('AWCUI.Blazor'), 'lib/net10.0/Awc.Blazor.dll': dll });
   const { errors } = run([bare, ssr()]);
   assert.ok(errors.some(error => error.includes('staticwebassets/v/1.1.0/awc-bridge.js is missing') && error.includes('pnpm --filter @awc-ui/blazor build')));
   assert.ok(errors.some(error => error.includes('no Core module under staticwebassets/v/1.1.0/core/components/') && error.includes('pnpm --filter @awc-ui/core build')));
@@ -583,7 +623,7 @@ test('Awc.Blazor must carry the versioned Library script and at least one Core m
   // Story 1.16: the Shell stylesheet is required beside the script; one of another version does not count.
   const unstyled = { ...versionedAssets() };
   delete unstyled['staticwebassets/v/1.1.0/awc-blazor.css'];
-  const noStylesheet = run([pack('Awc.Blazor.1.1.0.nupkg', { 'Awc.Blazor.nuspec': nuspec('Awc.Blazor'), 'lib/net10.0/Awc.Blazor.dll': dll, ...unstyled }), ssr()]);
+  const noStylesheet = run([pack('AWCUI.Blazor.1.1.0.nupkg', { 'AWCUI.Blazor.nuspec': nuspec('AWCUI.Blazor'), 'lib/net10.0/Awc.Blazor.dll': dll, ...unstyled }), ssr()]);
   assert.deepEqual(noStylesheet.errors.filter(error => error.includes('awc-blazor.css')).length, 1);
   assert.ok(noStylesheet.errors.some(error => error.includes('staticwebassets/v/1.1.0/awc-blazor.css is missing') && error.includes('pnpm --filter @awc-ui/blazor build')));
   assert.ok(staticAssetFindings('p', '1.1.0', ['staticwebassets/v/1.1.0/awc-bridge.js', 'staticwebassets/v/1.0.0/awc-blazor.css', 'staticwebassets/v/1.1.0/core/components/md-a.js']).some(error => error.includes('awc-blazor.css is missing')));
@@ -614,7 +654,7 @@ test('Awc.Blazor must carry each MdHead asset as a file under v/<version>/', () 
   const folder = { ...versionedAssets() };
   delete folder['staticwebassets/v/1.1.0/fonts/LICENSE-material-symbols.txt'];
   folder['staticwebassets/v/1.1.0/fonts/LICENSE-material-symbols.txt/LICENSE'] = 'Apache License\n';
-  const { errors } = run([pack('Awc.Blazor.1.1.0.nupkg', { 'Awc.Blazor.nuspec': nuspec('Awc.Blazor'), 'lib/net10.0/Awc.Blazor.dll': dll, ...folder }), ssr()]);
+  const { errors } = run([pack('AWCUI.Blazor.1.1.0.nupkg', { 'AWCUI.Blazor.nuspec': nuspec('AWCUI.Blazor'), 'lib/net10.0/Awc.Blazor.dll': dll, ...folder }), ssr()]);
   assert.ok(errors.some(error => error.includes('entry staticwebassets/v/1.1.0/fonts/LICENSE-material-symbols.txt/LICENSE') && error.includes('packed as a folder')), errors.join('; '));
   assert.ok(errors.some(error => error.includes('staticwebassets/v/1.1.0/fonts/LICENSE-material-symbols.txt is missing')));
   // A directory entry of that name is not the file either.
@@ -640,7 +680,7 @@ test('the version file is never packed', () => {
 
 test('the static-asset rule reads the version from the .nuspec and leaves the SSR package alone', () => {
   assert.deepEqual(run([library({}, '1.2.0-rc.1'), ssr({}, '1.2.0-rc.1')]).errors, []);
-  const misnamed = pack('Awc.Blazor.1.1.0.nupkg', { 'Awc.Blazor.nuspec': nuspec('Awc.Blazor', '1.2.0'), 'lib/net10.0/Awc.Blazor.dll': dll, ...versionedAssets('1.1.0') });
+  const misnamed = pack('AWCUI.Blazor.1.1.0.nupkg', { 'AWCUI.Blazor.nuspec': nuspec('AWCUI.Blazor', '1.2.0'), 'lib/net10.0/Awc.Blazor.dll': dll, ...versionedAssets('1.1.0') });
   assert.ok(run([misnamed, ssr({}, '1.2.0')]).errors.some(error => error.includes('staticwebassets/v/1.2.0/awc-bridge.js is missing')));
   assert.deepEqual(run([library(), ssr()]).errors, []);
 });
@@ -649,7 +689,7 @@ test('the static-asset rule reads the version from the .nuspec and leaves the SS
 test('the initializer is required only at the root', () => {
   const names = Object.keys(versionedAssets());
   assert.ok(staticAssetFindings('p', '1.1.0', names.filter(n => n !== initializerEntry)).some(e => e.includes(`${initializerEntry} is missing`)));
-  assert.ok(staticAssetFindings('p', '1.1.0', [...names, 'staticwebassets/v/1.1.0/Awc.Blazor.lib.module.js']).some(e => e.includes('initializer must occur only')));
+  assert.ok(staticAssetFindings('p', '1.1.0', [...names, 'staticwebassets/v/1.1.0/AWCUI.Blazor.lib.module.js']).some(e => e.includes('initializer must occur only')));
 });
 
 
@@ -659,10 +699,12 @@ test('a present initializer without SDK root module registration fails', () => {
   assert.equal(run([missing]).errors.length, 1);
   assert.ok(run([missing]).errors[0].includes(error));
   for (const xml of [
+    registration.replace('<SourceId>AWCUI.Blazor', '<SourceId>Awc.Blazor'),
+    registration.replace('<BasePath>_content/Awc.Blazor', '<BasePath>_content/AWCUI.Blazor'),
     registration.replace('<AssetTraitName>JSModule</AssetTraitName>', ''),
     registration.replace('JSLibraryModule', 'Other'),
-    registration.replace('<RelativePath>Awc.Blazor.lib.module.js', '<RelativePath>v/1.1.0/Awc.Blazor.lib.module.js'),
-    registration.replace('Include="../staticwebassets/Awc.Blazor.lib.module.js"', 'Include="../staticwebassets/other.js"'),
+    registration.replace('<RelativePath>AWCUI.Blazor.lib.module.js', '<RelativePath>v/1.1.0/AWCUI.Blazor.lib.module.js'),
+    registration.replace('Include="../staticwebassets/AWCUI.Blazor.lib.module.js"', 'Include="../staticwebassets/other.js"'),
     `<Project><!--${registration}--></Project>`,
   ]) assert.ok(run([library({ [registrationPath]: xml })]).errors.some(e => e.includes(error)), xml);
 });
@@ -677,7 +719,7 @@ test('the SDK root initializer registration must occur exactly once', () => {
 });
 
 test('candidate SourceLink pins the actual portable PDB documents to the NuGet commit', () => {
-  const id = 'Awc.Blazor.Ssr';
+  const id = 'AWCUI.Blazor.Ssr';
   const commit = '0'.repeat(40);
   const other = '1'.repeat(40);
   const manifest = sha => ({
@@ -713,7 +755,7 @@ test('candidate SourceLink pins the actual portable PDB documents to the NuGet c
 
 
 test('SourceLink requires exactly one URL wildcard for a wildcard path, and none for an exact path', () => {
-  const id = 'Awc.Blazor.Ssr';
+  const id = 'AWCUI.Blazor.Ssr';
   const commit = '0'.repeat(40);
   const raw = `https://raw.githubusercontent.com/awc-ui/core/${commit}/`;
   const entries = {

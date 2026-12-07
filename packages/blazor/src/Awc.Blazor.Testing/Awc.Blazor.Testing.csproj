@@ -17,6 +17,6 @@
 
   <ItemGroup>
     <ProjectReference Include="../Awc.Blazor/Awc.Blazor.csproj" Condition="'$(AwcQualificationVersion)' == ''" />
-    <PackageReference Include="Awc.Blazor" Version="[$(AwcQualificationVersion)]" Condition="'$(AwcQualificationVersion)' != ''" />
+    <PackageReference Include="AWCUI.Blazor" Version="[$(AwcQualificationVersion)]" Condition="'$(AwcQualificationVersion)' != ''" />
   </ItemGroup>
 </Project>

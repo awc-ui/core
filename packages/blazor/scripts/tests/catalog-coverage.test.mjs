@@ -162,18 +162,18 @@ test('the segmented set and dependent segment expose the supported ownership con
 });
 
 test('combining qualification evidence requires a common package pair', () => {
-  const packageDigests = { 'Awc.Blazor': 'a'.repeat(64), 'Awc.Blazor.Ssr': 'b'.repeat(64) };
+  const packageDigests = { 'AWCUI.Blazor': 'a'.repeat(64), 'AWCUI.Blazor.Ssr': 'b'.repeat(64) };
   const hosted = { source: 'CI', run: 'https://github.com/awc-ui/core/actions/runs/27/attempts/1' };
   const first = { results: [{ rowKey: 'first', ...hosted }], packageDigests };
   const second = { results: [{ rowKey: 'second', ...hosted }], packageDigests };
   assert.deepEqual(mergeCatalogResults([first, second]), { results: [...first.results, ...second.results], packageDigests });
-  assert.throws(() => mergeCatalogResults([first, { ...second, packageDigests: { ...packageDigests, 'Awc.Blazor.Ssr': 'c'.repeat(64) } }]),
+  assert.throws(() => mergeCatalogResults([first, { ...second, packageDigests: { ...packageDigests, 'AWCUI.Blazor.Ssr': 'c'.repeat(64) } }]),
     /same NuGet package pair/);
   assert.throws(() => buildCatalog({ results: { results: [] } }), /no passing result/);
 });
 
 test('catalog evidence requires a single hosted attempt for every automated result', () => {
-  const packageDigests = { 'Awc.Blazor': 'a'.repeat(64), 'Awc.Blazor.Ssr': 'b'.repeat(64) };
+  const packageDigests = { 'AWCUI.Blazor': 'a'.repeat(64), 'AWCUI.Blazor.Ssr': 'b'.repeat(64) };
   const run = 'https://github.com/awc-ui/core/actions/runs/27';
   const batch = url => ({ packageDigests, results: [{ rowKey: 'first', source: 'CI', run: url }] });
   const first = batch(run + '/attempts/1');

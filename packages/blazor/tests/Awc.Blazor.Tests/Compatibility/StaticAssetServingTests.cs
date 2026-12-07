@@ -53,7 +53,7 @@ public sealed partial class StaticAssetServingTests
 
         await Served(root + "awc-bridge.js", Path.Combine(CompatibilityPaths.LibraryScriptDir, "awc-bridge.js"));
 
-        await Served("/_content/Awc.Blazor/Awc.Blazor.lib.module.js", Path.Combine(CompatibilityPaths.LibraryScriptDir, "Awc.Blazor.lib.module.js"));
+        await Served("/_content/Awc.Blazor/AWCUI.Blazor.lib.module.js", Path.Combine(CompatibilityPaths.LibraryScriptDir, "AWCUI.Blazor.lib.module.js"));
 
         // Story 1.11: MdHead's assets, the icon font, and its license, each from its source.
         foreach (var (path, source) in new[]
@@ -89,8 +89,8 @@ public sealed partial class StaticAssetServingTests
             "/_content/Awc.Blazor/dist/awc-bridge.js",
             "/_content/Awc.Blazor/awc-bridge.js",
             root + "awc-bridge.stamp.json",
-            root + "Awc.Blazor.lib.module.js",
-            "/_content/Awc.Blazor/dist/Awc.Blazor.lib.module.js",
+            root + "AWCUI.Blazor.lib.module.js",
+            "/_content/Awc.Blazor/dist/AWCUI.Blazor.lib.module.js",
             root + "dist/awc-bridge.js",
             "/_content/Awc.Blazor/awc-version.json",
         })

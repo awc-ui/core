@@ -314,7 +314,7 @@ export function verifyQualification(matrix, execution, { now = new Date(), relea
   return errors;
 }
 
-const packageNames = ['Awc.Blazor', 'Awc.Blazor.Ssr'];
+const packageNames = ['AWCUI.Blazor', 'AWCUI.Blazor.Ssr'];
 const requiredManualChecks = ['nvda-firefox-windows', 'voiceover-safari-macos', 'voiceover-safari-ios', 'physical-android'];
 
 function calculatePackageDigests(directory) {

@@ -108,7 +108,7 @@ test('throwing import, reporter and console do not stop other imports or reject 
   g.window.console.error = () => { throw Error('console'); }; assert.equal(g.hooks.beforeWebStart(), undefined); await settle();
 });
 test('built entries have no text hooks or prohibited sinks; initializer has no static imports or top-level await', () => {
-  for (const name of ['awc-early.js', 'Awc.Blazor.lib.module.js']) {
+  for (const name of ['awc-early.js', 'AWCUI.Blazor.lib.module.js']) {
     const source = readFileSync(new URL(`../../src/Awc.Blazor/wwwroot/dist/${name}`, import.meta.url), 'utf8');
     assert.deepEqual(findTextHooks(source), []); assert.doesNotMatch(source, /innerHTML|outerHTML|insertAdjacentHTML|registerCustomEventType|Blazor\.start/);
     if (name === 'awc-early.js') assert.doesNotMatch(source, /import\s*\(/);

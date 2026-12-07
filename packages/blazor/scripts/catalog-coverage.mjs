@@ -150,7 +150,7 @@ export function buildCatalog({ root = packageRoot, results } = {}) {
 export function mergeCatalogResults(batches) {
   if (batches.length === 0) return undefined;
   if (!usesOneHostedRun(batches)) throw new Error('Catalog qualification results must identify the same CI run attempt.');
-  const packageNames = ['Awc.Blazor', 'Awc.Blazor.Ssr'];
+  const packageNames = ['AWCUI.Blazor', 'AWCUI.Blazor.Ssr'];
   const digests = batches[0].packageDigests;
   if (batches.some(batch => packageNames.some(name => !digests?.[name] || digests[name] !== batch.packageDigests?.[name]))) {
     throw new Error('All qualification results must identify the same NuGet package pair.');

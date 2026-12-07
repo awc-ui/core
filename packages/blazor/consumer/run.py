@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build external Blazor Web Apps from one packed Awc.Blazor artifact."""
+"""Build external Blazor Web Apps from one packed AWCUI.Blazor artifact."""
 
 import argparse
 from contextlib import contextmanager
@@ -26,7 +26,9 @@ import zipfile
 HERE = Path(__file__).resolve().parent
 APP = "PackedConsumer"
 MODES = ("Server", "WebAssembly", "Auto")
-PACKAGE = "Awc.Blazor"
+PACKAGE = "AWCUI.Blazor"
+LEGACY_PACKAGES = ("awc.blazor", "awc.blazor.ssr")
+ASSET_BASE_PATH = "_content/Awc.Blazor"
 NUGET = "https://api.nuget.org/v3/index.json"
 ROUTE = "/packed-field"
 
@@ -331,10 +333,10 @@ def verify_head(origin, version, base_path="", *, prerender=True):
     require(document()[1] != nonce, "The two responses reused a nonce")
     for url in assets:
         parsed = urlsplit(url)
-        require(not parsed.netloc and not parsed.scheme and parsed.path.startswith(f"_content/{PACKAGE}/v/{version}/"),
+        require(not parsed.netloc and not parsed.scheme and parsed.path.startswith(f"{ASSET_BASE_PATH}/v/{version}/"),
                 f"Expected a base-relative, versioned MdHead asset, got {url}")
         require(read(url), f"Empty published asset {url}")
-    require(read(f"_content/{PACKAGE}/{PACKAGE}.lib.module.js"), "Missing published Blazor initializer")
+    require(read(f"{ASSET_BASE_PATH}/{PACKAGE}.lib.module.js"), "Missing published Blazor initializer")
     profile = "published prerender" if prerender else "document without prerendered controls"
     print(f"PASS: {profile}, compatibility metadata, nonce forwarding and packaged head assets", flush=True)
 
@@ -359,13 +361,16 @@ def verify_resolved_packages(app_root, mode, version):
         libraries = json.loads(assets_path.read_text(encoding="utf-8"))["libraries"]
         require(libraries.get(f"{PACKAGE}/{version}", {}).get("type") == "package",
                 f"{assets_path} did not resolve {PACKAGE} {version} as a package")
-        require(not any(key.lower().startswith("awc.blazor.ssr/") for key in libraries),
+        package_ids = {key.split("/", 1)[0].lower() for key in libraries}
+        require(package_ids.isdisjoint(LEGACY_PACKAGES),
+                f"{assets_path} unexpectedly resolved legacy wrapper packages")
+        require(not any(key.lower().startswith("awcui.blazor.ssr/") for key in libraries),
                 f"{assets_path} unexpectedly resolved the optional SSR provider")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--package", required=True, type=Path, help="existing Awc.Blazor .nupkg")
+    parser.add_argument("--package", required=True, type=Path, help="existing AWCUI.Blazor .nupkg")
     parser.add_argument("--mode", action="append", choices=MODES, help="repeat to select modes (default: all)")
     parser.add_argument("--interactivity-scope", default="per-page", choices=("per-page", "global"),
                         help="use page-level or application-level interactivity")

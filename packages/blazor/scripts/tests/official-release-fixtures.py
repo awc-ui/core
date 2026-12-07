@@ -17,6 +17,8 @@ release = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(release)
 SHA = "a" * 40
 REPO = "awc-ui/core"
+# Fixed consumer contract: independent of the validator under test.
+ASSEMBLIES = {"AWCUI.Blazor": "Awc.Blazor", "AWCUI.Blazor.Ssr": "Awc.Blazor.Ssr"}
 
 
 class OfficialRelease(unittest.TestCase):
@@ -62,15 +64,15 @@ class OfficialRelease(unittest.TestCase):
                 archive.write(path, path.name)
 
     def make_packages(self):
-        for package in release.PACKAGE_IDS:
+        for package, assembly in ASSEMBLIES.items():
             for extension in ("nupkg", "snupkg"):
                 symbols = '<packageTypes><packageType name="SymbolsPackage"/></packageTypes>' if extension == "snupkg" else ""
-                dep = f'<dependencies><group targetFramework="net10.0"><dependency id="Awc.Blazor" version="[{self.version}]"/></group></dependencies>' if package.endswith("Ssr") else ""
+                dep = f'<dependencies><group targetFramework="net10.0"><dependency id="AWCUI.Blazor" version="[{self.version}]"/></group></dependencies>' if package.endswith("Ssr") else ""
                 xml = f'<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd"><metadata><id>{package}</id><version>{self.version}</version><repository type="git" url="https://github.com/{REPO}" commit="{SHA}"/>{dep}{symbols}</metadata></package>'
                 path = self.packages / f"{package}.{self.version}.{extension}"
                 with zipfile.ZipFile(path, "w") as archive:
                     archive.writestr(package + ".nuspec", xml)
-                    archive.writestr(f"lib/net10.0/{package}." + ("pdb" if extension == "snupkg" else "dll"), b"SYNTHETIC FIXTURE, NOT AN ASSEMBLY")
+                    archive.writestr(f"lib/net10.0/{assembly}." + ("pdb" if extension == "snupkg" else "dll"), b"SYNTHETIC FIXTURE, NOT AN ASSEMBLY")
         self.rehash(self.packages)
 
     def rehash(self, directory):
@@ -110,6 +112,64 @@ class OfficialRelease(unittest.TestCase):
             self.assertEqual((self.bundle / name).read_bytes(), contents)
         with self.assertRaises(FileExistsError):
             self.stage_bundle()
+
+    def test_new_package_ids_keep_the_original_assembly_and_symbol_names(self):
+        self.assertEqual(release.names("1.3.2"), [
+            "AWCUI.Blazor.1.3.2.nupkg", "AWCUI.Blazor.Ssr.1.3.2.nupkg",
+            "AWCUI.Blazor.1.3.2.snupkg", "AWCUI.Blazor.Ssr.1.3.2.snupkg",
+        ])
+        for package, assembly in ASSEMBLIES.items():
+            for extension, binary in [("nupkg", "dll"), ("snupkg", "pdb")]:
+                with zipfile.ZipFile(self.packages / f"{package}.{self.version}.{extension}") as archive:
+                    self.assertIn(f"{package}.nuspec", archive.namelist())
+                    self.assertIn(f"lib/net10.0/{assembly}.{binary}", archive.namelist())
+                    self.assertNotIn(f"lib/net10.0/{package}.{binary}", archive.namelist())
+        self.stage_bundle()
+        self.assertEqual(release.validate(self.args)["status"], "validated-only")
+
+    def test_rejects_renamed_foreign_or_extra_assembly_and_symbol_files(self):
+        for package, assembly in ASSEMBLIES.items():
+            for extension, binary in [("nupkg", "dll"), ("snupkg", "pdb")]:
+                for replacement in [package, "Other"]:
+                    for retain_original in [False, True]:
+                        with self.subTest(package=package, binary=binary, replacement=replacement, extra=retain_original):
+                            self.make_packages()
+                            def mutate(entries):
+                                original = f"lib/net10.0/{assembly}.{binary}"
+                                entries[f"lib/net10.0/{replacement}.{binary}"] = entries[original]
+                                if not retain_original:
+                                    del entries[original]
+                            self.rewrite_archive(f"{package}.{self.version}.{extension}", mutate)
+                            self.assert_rejected(lambda: self.stage_bundle(), "assembly")
+
+    def test_rejects_legacy_package_ids_in_manifests_and_archive_names(self):
+        for package, legacy in ASSEMBLIES.items():
+            for extension in ["nupkg", "snupkg"]:
+                with self.subTest(package=package, extension=extension):
+                    name = f"{package}.{self.version}.{extension}"
+                    self.make_packages()
+                    def old_id(entries):
+                        key = f"{package}.nuspec"
+                        entries[key] = entries[key].replace(f"<id>{package}</id>".encode(), f"<id>{legacy}</id>".encode())
+                    self.rewrite_archive(name, old_id)
+                    self.assert_rejected(lambda: self.stage_bundle(), "id mismatch")
+                    self.make_packages()
+                    self.rewrite_archive(name, lambda entries: entries.update({f"{legacy}.nuspec": entries.pop(f"{package}.nuspec")}))
+                    self.assert_rejected(lambda: self.stage_bundle(), "nuspec identity")
+                    self.make_packages()
+                    old_path = self.packages / f"{legacy}.{self.version}.{extension}"
+                    (self.packages / name).rename(old_path)
+                    self.assert_rejected(lambda: self.stage_bundle(), "four archives")
+                    old_path.unlink()
+
+    def test_rejects_base_package_dependencies_on_either_wrapper_identity(self):
+        for dependency in ["Awc.Blazor", "Awc.Blazor.Ssr", "Awc.Blazor.Testing", "AWCUI.Blazor", "AWCUI.Blazor.Ssr", "AWCUI.Blazor.Testing"]:
+            self.make_packages()
+            def mutate(entries):
+                key = "AWCUI.Blazor.nuspec"
+                entries[key] = entries[key].replace(b"</metadata>", f'<dependencies><dependency id="{dependency}" version="1.1.0"/></dependencies></metadata>'.encode())
+            self.rewrite_archive(f"AWCUI.Blazor.{self.version}.nupkg", mutate)
+            self.assert_rejected(lambda: self.stage_bundle(), "must not depend on SSR/testing")
 
     def test_prerelease_archives_remain_supported(self):
         for p in self.packages.iterdir():
@@ -235,7 +295,7 @@ class OfficialRelease(unittest.TestCase):
         self.stage_bundle()
         path = self.bundle / "SHA256SUMS"
         original = path.read_text()
-        for contents in [original + original.splitlines()[0] + "\n", "", original.replace("./Awc.Blazor.", "../Awc.Blazor."), original.replace(original[:64], "0" * 64)]:
+        for contents in [original + original.splitlines()[0] + "\n", "", original.replace("./AWCUI.Blazor.", "../AWCUI.Blazor."), original.replace(original[:64], "0" * 64)]:
             path.write_text(contents)
             self.assert_rejected(lambda: release.validate(self.args), "checksum|SHA256")
 
@@ -254,25 +314,26 @@ class OfficialRelease(unittest.TestCase):
         self.assert_rejected(lambda: release.validate(self.args), "regular files")
 
     def test_rejects_nuspec_id_version_commit_and_inexact_ssr_dependency(self):
-        name = f"Awc.Blazor.Ssr.{self.version}.nupkg"
-        for old, new, error in [("<id>Awc.Blazor.Ssr</id>", "<id>Awc.Blazor.Testing</id>", "id mismatch"),
+        name = f"AWCUI.Blazor.Ssr.{self.version}.nupkg"
+        for old, new, error in [("<id>AWCUI.Blazor.Ssr</id>", "<id>Awc.Blazor.Testing</id>", "id mismatch"),
                                 ("<version>1.1.0</version>", "<version>1.2.0</version>", "version mismatch"),
                                 (SHA, "c" * 40, "commit mismatch"), (SHA, "", "commit mismatch"), ("[1.1.0]", "1.1.0", "exactly"),
-                                ("[1.1.0]", "[1.1.0,2.0.0)", "exactly"), ("[1.1.0]", "[1.1.0-rc.2]", "exactly")]:
+                                ("[1.1.0]", "[1.1.0,2.0.0)", "exactly"), ("[1.1.0]", "[1.1.0-rc.2]", "exactly"),
+                                ('id="AWCUI.Blazor"', 'id="Awc.Blazor"', "exactly")]:
             self.make_packages()
             def mutate(entries):
-                key = "Awc.Blazor.Ssr.nuspec"
+                key = "AWCUI.Blazor.Ssr.nuspec"
                 entries[key] = entries[key].decode().replace(old, new).encode()
             self.rewrite_archive(name, mutate)
             self.assert_rejected(lambda: self.stage_bundle(), error)
 
     def test_rejects_symbols_identity_and_missing_pdb(self):
-        name = f"Awc.Blazor.{self.version}.snupkg"
+        name = f"AWCUI.Blazor.{self.version}.snupkg"
         self.rewrite_archive(name, lambda entries: entries.pop("lib/net10.0/Awc.Blazor.pdb"))
         self.assert_rejected(lambda: self.stage_bundle(), "no PDB")
         self.make_packages()
         def mutate(entries):
-            entries["Awc.Blazor.nuspec"] = entries["Awc.Blazor.nuspec"].replace(b"SymbolsPackage", b"Dependency")
+            entries["AWCUI.Blazor.nuspec"] = entries["AWCUI.Blazor.nuspec"].replace(b"SymbolsPackage", b"Dependency")
         self.rewrite_archive(name, mutate)
         self.assert_rejected(lambda: self.stage_bundle(), "SymbolsPackage")
 
@@ -282,7 +343,7 @@ class OfficialRelease(unittest.TestCase):
         self.assert_rejected(lambda: self.stage_bundle(), "unsafe ZIP")
         self.make_packages()
         def mutate(entries):
-            entries["Awc.Blazor.nuspec"] = b'<!DOCTYPE package [<!ENTITY x "bad">]>' + entries["Awc.Blazor.nuspec"]
+            entries["AWCUI.Blazor.nuspec"] = b'<!DOCTYPE package [<!ENTITY x "bad">]>' + entries["AWCUI.Blazor.nuspec"]
         self.rewrite_archive(name, mutate)
         self.assert_rejected(lambda: self.stage_bundle(), "entities")
 

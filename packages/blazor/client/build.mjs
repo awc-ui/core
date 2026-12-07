@@ -116,7 +116,7 @@ if (process.argv[1] && realpathSync(process.argv[1]) === realpathSync(fileURLToP
     ...shippedOptions,
     absWorkingDir: root,
     entryPoints: ['client/src/initializer.ts'],
-    outfile: `${outputDir}/Awc.Blazor.lib.module.js`,
+    outfile: `${outputDir}/AWCUI.Blazor.lib.module.js`,
   });
   // Story 1.16: the Library stylesheet (the Shell rule) ships beside the bundle, and the stamp records it.
   const stylesheet = join(root, dirname(outfile), 'awc-blazor.css');

@@ -99,8 +99,8 @@
     <Error Condition="$(AwcProtocolVersion) &gt; 2147483647" Text="$(_AwcProtocolText)" />
     <Error Condition="!Exists('$(_AwcLibraryScript)')"
            Text="The Library script build is missing: $(_AwcLibraryScript) does not exist (AwcLibraryScriptDir is '$(AwcLibraryScriptDir)'). Build it with: pnpm --filter @awc-ui/blazor build" />
-    <Error Condition="!Exists('$(_AwcLibraryScriptDir)Awc.Blazor.lib.module.js')"
-           Text="The Library initializer is missing: $(_AwcLibraryScriptDir)Awc.Blazor.lib.module.js. Build it with: pnpm --filter @awc-ui/blazor build" />
+    <Error Condition="!Exists('$(_AwcLibraryScriptDir)AWCUI.Blazor.lib.module.js')"
+           Text="The Library initializer is missing: $(_AwcLibraryScriptDir)AWCUI.Blazor.lib.module.js. Build it with: pnpm --filter @awc-ui/blazor build" />
 
     <Error Condition="!Exists('$(_AwcCorePackageDir)')"
            Text="Core's package folder is missing: $(_AwcCorePackageDir) does not exist (AwcCorePackageDir is '$(AwcCorePackageDir)'), so the node_modules/@awc-ui/core workspace link is not installed. Install the workspace with: pnpm install" />
@@ -238,11 +238,11 @@
           BeforeTargets="ResolveProjectStaticWebAssets"
           DependsOnTargets="AwcValidateCompatibilitySet">
     <ItemGroup>
-      <_AwcLibraryAsset Include="$(_AwcLibraryScriptDir)**/*" Exclude="$(_AwcLibraryScriptDir)**/*.map;$(_AwcLibraryScriptDir)**/*.d.ts;$(_AwcLibraryStamp);$(_AwcLibraryScriptDir)Awc.Blazor.lib.module.js" />
+      <_AwcLibraryAsset Include="$(_AwcLibraryScriptDir)**/*" Exclude="$(_AwcLibraryScriptDir)**/*.map;$(_AwcLibraryScriptDir)**/*.d.ts;$(_AwcLibraryStamp);$(_AwcLibraryScriptDir)AWCUI.Blazor.lib.module.js" />
       <!-- Keep the SDK fingerprint endpoint optional so NuGet retains the initializer filename. -->
       <StaticWebAssetFingerprintPattern Update="Initializer" Expression="#[.{fingerprint}]?" />
-      <Content Include="$(_AwcLibraryScriptDir)Awc.Blazor.lib.module.js"
-               Link="wwwroot/Awc.Blazor.lib.module.js" ContentRoot="$(_AwcLibraryScriptDir)" />
+      <Content Include="$(_AwcLibraryScriptDir)AWCUI.Blazor.lib.module.js"
+               Link="wwwroot/AWCUI.Blazor.lib.module.js" ContentRoot="$(_AwcLibraryScriptDir)" />
       <_AwcCoreAsset Include="$(_AwcCoreComponentsDir)*.js" />
       <Content Include="@(_AwcLibraryAsset)"
                Link="wwwroot/$(_AwcAssetDir)%(_AwcLibraryAsset.RecursiveDir)%(_AwcLibraryAsset.Filename)%(_AwcLibraryAsset.Extension)"

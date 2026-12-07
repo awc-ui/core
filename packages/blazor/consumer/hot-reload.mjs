@@ -22,7 +22,7 @@ assert.equal(basename(artifacts), 'Server', 'Expected the runner’s Server evid
 assert.equal(dirname(app), artifacts, 'The app and evidence must share a generated directory');
 assert.match(basename(dirname(artifacts)), /^awc-packed-consumer-/);
 const project = await readFile(join(app, 'PackedConsumer.csproj'), 'utf8');
-assert.match(project, /<PackageReference Include="Awc.Blazor"/);
+assert.match(project, /<PackageReference Include="AWCUI.Blazor"/);
 assert.doesNotMatch(project, /<ProjectReference\b/);
 const sourcePath = join(app, 'Components', 'Pages', 'PackedField.razor');
 assert.equal(await realpath(sourcePath), sourcePath, 'The generated source must not be a symbolic link');

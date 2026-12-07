@@ -447,7 +447,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     fetched(evidence.interactive, asset(versioned + 'core/components/md-checkbox', 'js'));
     fetched(evidence.interactive, asset(versioned + 'core/components/md-select', 'js'));
     fetched(evidence.interactive, asset(versioned + 'core/components/md-button', 'js'));
-    fetched(evidence.interactive, asset(library + 'Awc.Blazor', 'lib.module.js'));
+    fetched(evidence.interactive, asset(library + 'AWCUI.Blazor', 'lib.module.js'));
     fetched(evidence.interactive, asset(base.pathname + '_framework/blazor.web', 'js'));
     if (expectedRuntime === 'Server') {
       fetched(evidence.interactive, new RegExp(`^${escape(base.pathname)}_blazor(?:/|$)`));

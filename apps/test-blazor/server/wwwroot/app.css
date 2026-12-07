@@ -310,9 +310,13 @@ h2 {
 }
 .control-space {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   min-height: 130px;
   padding: 18px 22px 30px;
+}
+.control-space > awc-shell > [data-awc-appearance] {
+  flex-basis: 100%;
 }
 awc-blazor-host {
   display: contents;

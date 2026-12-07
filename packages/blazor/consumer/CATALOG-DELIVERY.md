@@ -10,7 +10,7 @@ From the repository root, using an already packed candidate:
 
 ```sh
 python3 packages/blazor/consumer/run-catalog.py \
-  --package /absolute/path/to/Awc.Blazor.1.1.0-rc.2.nupkg \
+  --package /absolute/path/to/AWCUI.Blazor.1.3.2.nupkg \
   --browser-engine chromium --browser-engine firefox --browser-engine webkit
 ```
 
@@ -25,7 +25,8 @@ Chromium is the default when no browser engine is specified.
 
 ## Catalog prerender profile
 
-Set `BASE_PACKAGE` and `SSR_PACKAGE` to the exact candidate pair’s absolute
+Set `BASE_PACKAGE` and `SSR_PACKAGE` to the exact `AWCUI.Blazor` and
+`AWCUI.Blazor.Ssr` candidate pair’s absolute
 `.nupkg` paths and run:
 
 ```sh
@@ -63,8 +64,10 @@ early-input, failure or full integration checks.
 
 `--compile-only` skips browser execution explicitly. It still publishes and
 starts the installed application, verifying the public type inventory. A failed
-publish exits nonzero and preserves its diagnostics. This allows a negative
-proof against an old Experimental package without suppressions or a browser run:
+publish exits nonzero and preserves its diagnostics. Historical negative
+proofs against an old Experimental package used the runner from that source
+snapshot, without suppressions or a browser run. The archived command below
+is not accepted by the current runner, which requires the `AWCUI.*` IDs:
 
 ```sh
 python3 packages/blazor/consumer/run-catalog.py \
@@ -80,7 +83,7 @@ sample code or a missing browser are not proof of API promotion.
 
 - A stock .NET Blazor Server template lives outside the checkout and installs the
   exact input package from a private feed. Restore source mapping restricts
-  `Awc.Blazor` to that feed; framework dependencies retain their own source.
+  `AWCUI.Blazor` to that feed; framework dependencies retain their own source.
 - `CatalogCompile.cs.in` directly references every public Md type in the base
   library: components, declarations, enums, typed events, binding and prerender
   contracts. Missing types or Experimental diagnostics fail compilation. At
