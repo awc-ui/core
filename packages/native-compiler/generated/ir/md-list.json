@@ -1,0 +1,446 @@
+{
+  "tag": "md-list",
+  "className": "MdList",
+  "properties": [
+    {
+      "name": "listStyle",
+      "type": "MdListStyle",
+      "default": "'standard'",
+      "defaultValue": "standard",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "list-style",
+      "optional": false,
+      "description": "Visual style of the list.\n\n- `standard` (default, M3 Expressive): rows share a single rounded\n  chassis with **no gap** between them. The first row rounds its\n  top corners, the last rounds its bottom corners, and middle rows\n  are square so the stack reads as one continuous shape — the M3\n  \"connected\" pattern. Best for settings panels, option groups,\n  and iOS-style sectioned tables. To add hairline separators\n  between rows, interleave `<md-divider>` elements.\n- `segmented` (M3 Expressive): rows are individually rounded \"tiles\"\n  separated by a small gap. Each tile rounds all four corners. Best\n  for action sets, quick-action menus, and card-like sections where\n  each row should read as its own affordance."
+    },
+    {
+      "name": "selectionMode",
+      "type": "MdListSelectionMode",
+      "default": "'none'",
+      "defaultValue": "none",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "selection-mode",
+      "optional": false,
+      "description": "Selection coordination across child rows.\n\n- `none` (default): each row stands alone and the container is always\n  `role=\"list\"` (rows are `listitem`s). Interactive rows (`type=\"button\"` /\n  `type=\"link\"`) expose their widget role on an inner primary element, so\n  the list validly owns only `listitem`s while still providing the same\n  roving-tabindex + arrow-key navigation. `type=\"text\"` rows stay\n  non-focusable.\n- `single-select`: the container behaves as `role=\"listbox\"`, items\n  become `role=\"option\"`, and exactly one item carries `aria-selected`.\n- `multi-select`: same as above plus `aria-multiselectable=\"true\"`.\n\nSwitching to a selection mode also auto-promotes plain `type=\"text\"`\nrows to focusable so users can pick from a list of label-only rows\nwithout authoring extra props."
+    },
+    {
+      "name": "interactionMode",
+      "type": "MdListInteractionMode",
+      "default": "'single-action'",
+      "defaultValue": "single-action",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "interaction-mode",
+      "optional": false,
+      "description": "Row interaction pattern for the whole list. A list uses exactly one\ninteraction mode at a time (per the M3 Lists spec).\n\n- `single-action` (default): each row is one tappable area — leading\n  icon + label activate together. Use `type=\"button\"` (or selection\n  mode) on items.\n- `multi-action`: rows expose a primary action (the row body) plus\n  optional secondary actions in `slot=\"trailing\"` (e.g. `md-icon-button`).\n  Clicks on trailing controls do not activate the primary row action;\n  each secondary control keeps its own focus stop and keyboard behavior."
+    },
+    {
+      "name": "reorderable",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "reorderable",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "label",
+      "optional": false,
+      "description": "Optional aria-label for the container."
+    },
+    {
+      "name": "labelledby",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "labelledby",
+      "optional": false,
+      "description": "Optional aria-labelledby for the container."
+    },
+    {
+      "name": "roleOverride",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "role-override",
+      "optional": false,
+      "description": "Override the auto-computed ARIA role. Useful when wiring the list\ninto a wider widget pattern (e.g. `role=\"menu\"` for a dropdown).\nLeave empty to use the role implied by `selectionMode`."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "activeIndex",
+      "type": "inferred",
+      "initializer": "0"
+    },
+    {
+      "name": "dropPlaceholder",
+      "type": "{ top: number; height: number } | null",
+      "initializer": "null"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdSelect",
+      "detail": "MdListSelectDetail",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdActivate",
+      "detail": "{ index: number; item: HTMLMdListItemElement }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdReorder",
+      "detail": "{ from: number; to: number; order: number[] }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [
+    {
+      "name": "activateNext",
+      "parameters": [],
+      "returnType": "Promise<HTMLMdListItemElement | null>"
+    },
+    {
+      "name": "activatePrevious",
+      "parameters": [],
+      "returnType": "Promise<HTMLMdListItemElement | null>"
+    },
+    {
+      "name": "selectItem",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "Promise<void>"
+    },
+    {
+      "name": "getSelectedIndices",
+      "parameters": [],
+      "returnType": "Promise<number[]>"
+    }
+  ],
+  "slots": [
+    {
+      "name": ""
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "drop-placeholder",
+      "description": "Ghost slot shown in the lifted row's vacated position"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-list-container-color",
+      "description": "Container background"
+    },
+    {
+      "name": "--md-list-container-shape",
+      "description": "Border-radius override"
+    },
+    {
+      "name": "--md-list-padding-block",
+      "description": "Vertical padding inside the list"
+    },
+    {
+      "name": "--md-list-padding-inline",
+      "description": "Horizontal padding inside the list"
+    },
+    {
+      "name": "--md-list-segmented-gap",
+      "description": "Gap between rows in segmented mode (default 2px)"
+    },
+    {
+      "name": "--md-list-drop-placeholder-color",
+      "description": "Drop-target ghost fill (default primary-container @ ~45%, on-theme)"
+    },
+    {
+      "name": "--md-list-drop-placeholder-shape",
+      "description": "Drop-target ghost corner radius (default corner-large / 16px)"
+    },
+    {
+      "name": "--md-list-drop-placeholder-opacity",
+      "description": "Drop-target ghost opacity (default 1)"
+    },
+    {
+      "name": "--md-list-drop-placeholder-outline-color"
+    },
+    {
+      "name": "--md-list-drop-placeholder-outline-width"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-list': true,\n          [`md-list--${this.listStyle}`]: true,\n          [`md-list--${this.selectionMode}`]: this.selectionMode !== 'none',\n          [`md-list--${this.interactionMode}`]: true,\n          'md-list--reorderable': this.reorderable,\n          'md-list--reordering': !!this.dropPlaceholder,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "role"
+      },
+      {
+        "name": "aria-label",
+        "value": "this.label || null"
+      },
+      {
+        "name": "aria-labelledby",
+        "value": "this.labelledby || null"
+      },
+      {
+        "name": "aria-multiselectable",
+        "value": "ariaMulti"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.dropPlaceholder && (\n          <div\n            class=\"md-list__drop-placeholder\"\n            part=\"drop-placeholder\"\n            aria-hidden=\"true\"\n            style={{\n              transform: `translateY(${this.dropPlaceholder.top}px)`,\n              blockSize: `${this.dropPlaceholder.height}px`,\n            }}\n          ></div>\n        )"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "slot",
+        "attributes": [],
+        "children": []
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_OBSERVER",
+      "severity": "warning",
+      "message": "DOM mutation observation has no direct native counterpart.",
+      "line": 167
+    },
+    {
+      "code": "DOM_GLOBAL",
+      "severity": "warning",
+      "message": "Window access requires a native adapter.",
+      "line": 322
+    },
+    {
+      "code": "DOM_LAYOUT",
+      "severity": "warning",
+      "message": "getBoundingClientRect depends on browser semantics and requires a native adapter.",
+      "line": 567
+    },
+    {
+      "code": "DOM_MUTATION",
+      "severity": "warning",
+      "message": "classList depends on browser semantics and requires a native adapter.",
+      "line": 595
+    },
+    {
+      "code": "ANIMATION_FRAME",
+      "severity": "warning",
+      "message": "Animation timing requires a native lifecycle adapter.",
+      "line": 706
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 51
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-list/md-list.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "8057ee277c7ae088f025f2897e012cd8b105e4d4cdf1d054a3f6435eae6da2f9"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "List",
+  "category": "Containment",
+  "parent": null,
+  "description": "A vertical set of related rows. It owns the container role and selection. Roving focus, arrow-key and typeahead navigation, and optional drag-to-reorder are all coordinated here on behalf of its md-list-item children.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-list.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-list/md-list.tsx",
+    "css": "packages/core/src/components/md-list/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "listStyle",
+        "selectionMode",
+        "interactionMode",
+        "reorderable",
+        "label",
+        "labelledby",
+        "roleOverride",
+        "density"
+      ],
+      "events": [
+        "mdSelect",
+        "mdActivate",
+        "mdReorder"
+      ],
+      "methods": [
+        "activateNext",
+        "activatePrevious",
+        "selectItem",
+        "getSelectedIndices"
+      ],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native list: all eight properties (list, listbox with single/multi selection, menu and other role overrides, density 0…−4), mdSelect, mdActivate and mdReorder with the source payloads (item references become stable native node IDs), the four methods through AWCListController, ten appearance hooks and the drop-placeholder part.",
+        "Roving focus with wrap, Home/End and 500 ms typeahead; pointer reorder from the drag handle (lift, sibling shift, dashed placeholder glide, drop) and Alt+Arrow keyboard reorder, measured against Chrome frame by frame.",
+        "A reorder keeps the authored composition and translates rows to their displayed slots; on Compose the accessibility order follows the authored order until the host applies mdReorder.",
+        "macOS SwiftUI/AppKit, iOS simulator (iPhone and iPad on iOS 26.3, iPhone on iOS 18.6; docs/native-parity/ios-harness.md) and Android emulator renderers are verified against the Chrome oracles; their accessibility trees are compared with Chrome's on all three platforms by tools/ax (docs/native-parity/accessibility.md). Spoken VoiceOver/TalkBack output is not automated."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "drop-placeholder"
+      ],
+      "appearance": {
+        "api": ".awcListAppearance(AWCListAppearance)",
+        "fields": [
+          "containerColor",
+          "containerShape",
+          "paddingBlock",
+          "paddingInline",
+          "segmentedGap",
+          "dropPlaceholderColor",
+          "dropPlaceholderOutlineColor",
+          "dropPlaceholderOutlineWidth",
+          "dropPlaceholderShape",
+          "dropPlaceholderOpacity"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "listStyle",
+        "selectionMode",
+        "interactionMode",
+        "reorderable",
+        "label",
+        "labelledby",
+        "roleOverride",
+        "density"
+      ],
+      "events": [
+        "mdSelect",
+        "mdActivate",
+        "mdReorder"
+      ],
+      "methods": [
+        "activateNext",
+        "activatePrevious",
+        "selectItem",
+        "getSelectedIndices"
+      ],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native list: all eight properties (list, listbox with single/multi selection, menu and other role overrides, density 0…−4), mdSelect, mdActivate and mdReorder with the source payloads (item references become stable native node IDs), the four methods through AWCListController, ten appearance hooks and the drop-placeholder part.",
+        "Roving focus with wrap, Home/End and 500 ms typeahead; pointer reorder from the drag handle (lift, sibling shift, dashed placeholder glide, drop) and Alt+Arrow keyboard reorder, measured against Chrome frame by frame.",
+        "A reorder keeps the authored composition and translates rows to their displayed slots; on Compose the accessibility order follows the authored order until the host applies mdReorder.",
+        "macOS SwiftUI/AppKit, iOS simulator (iPhone and iPad on iOS 26.3, iPhone on iOS 18.6; docs/native-parity/ios-harness.md) and Android emulator renderers are verified against the Chrome oracles; their accessibility trees are compared with Chrome's on all three platforms by tools/ax (docs/native-parity/accessibility.md). Spoken VoiceOver/TalkBack output is not automated."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "drop-placeholder"
+      ],
+      "appearance": {
+        "api": "AWCListAppearanceScope(AWCListAppearance)",
+        "fields": [
+          "containerColor",
+          "containerShape",
+          "paddingBlock",
+          "paddingInline",
+          "segmentedGap",
+          "dropPlaceholderColor",
+          "dropPlaceholderOutlineColor",
+          "dropPlaceholderOutlineWidth",
+          "dropPlaceholderShape",
+          "dropPlaceholderOpacity"
+        ]
+      }
+    }
+  }
+}

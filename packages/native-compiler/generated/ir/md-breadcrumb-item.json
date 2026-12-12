@@ -1,0 +1,419 @@
+{
+  "tag": "md-breadcrumb-item",
+  "className": "MdBreadcrumbItem",
+  "properties": [
+    {
+      "name": "href",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "href",
+      "optional": false,
+      "description": "Destination URL. When empty the item renders as a plain span."
+    },
+    {
+      "name": "target",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "target",
+      "optional": false,
+      "description": "Anchor `target` attribute (e.g. `_blank`)."
+    },
+    {
+      "name": "rel",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "rel",
+      "optional": false,
+      "description": "Anchor `rel` attribute."
+    },
+    {
+      "name": "current",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "current",
+      "optional": false,
+      "description": "When `true`, mark this item as the current page. Usually the parent\n`md-breadcrumbs` auto-sets this on the last child, but explicit\noverride is supported."
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "icon",
+      "optional": false,
+      "description": "Optional leading icon (Material Symbols shorthand)."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": "Disable the item — renders without an anchor and is not focusable."
+    },
+    {
+      "name": "collapsed",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "collapsed",
+      "optional": false,
+      "description": "Marks this item as part of the collapsed middle section. Usually\nset by the parent `md-breadcrumbs` when `max-items` is exceeded.\nDeclared as a public prop (instead of just a `data-*` attribute) so\nStencil re-renders the item when the parent toggles its visibility."
+    },
+    {
+      "name": "itemIndex",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "item-index",
+      "optional": false,
+      "description": "Position in the trail (0-indexed). Set automatically by the parent\n`md-breadcrumbs`. Exposed as a reactive prop so children re-render\nthe leading separator when their position changes."
+    },
+    {
+      "name": "itemTotal",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "item-total",
+      "optional": false,
+      "description": "Total number of items in the trail. Set automatically by the parent."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "hasSlottedIcon",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSlottedLabel",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdSelect",
+      "detail": "MdBreadcrumbSelectDetail",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": ""
+    },
+    {
+      "name": "icon"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "separator",
+      "description": "Glyph rendered before this item (when not first)."
+    },
+    {
+      "name": "icon",
+      "description": "Leading icon container."
+    },
+    {
+      "name": "label",
+      "description": "Label text wrapper."
+    },
+    {
+      "name": "static",
+      "description": "The span (when current or no href)."
+    },
+    {
+      "name": "link",
+      "description": "The anchor (when an href is set and not current)."
+    },
+    {
+      "name": "state-layer",
+      "description": "Hover/focus/press overlay."
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-breadcrumb-item-link-color",
+      "description": "Link text colour"
+    },
+    {
+      "name": "--md-breadcrumb-item-current-color",
+      "description": "Current-page text colour"
+    },
+    {
+      "name": "--md-breadcrumb-item-current-bg",
+      "description": "Current-page pill background"
+    },
+    {
+      "name": "--md-breadcrumb-item-disabled-color",
+      "description": "Disabled text colour"
+    },
+    {
+      "name": "--md-breadcrumb-item-hover-color",
+      "description": "Hover-state text colour"
+    },
+    {
+      "name": "--md-breadcrumb-item-state-layer-color",
+      "description": "Hover/focus/press overlay colour"
+    },
+    {
+      "name": "--md-breadcrumb-item-gap",
+      "description": "Gap between icon + label"
+    },
+    {
+      "name": "--md-breadcrumb-item-padding",
+      "description": "Interactive padding"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-breadcrumb-item': true,\n          'md-breadcrumb-item--current': this.isCurrent,\n          'md-breadcrumb-item--disabled': this.disabled,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "listitem"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.renderLeadingSeparator()"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.renderInner()"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 135
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 135
+    },
+    {
+      "code": "SLOT_INTROSPECTION",
+      "severity": "warning",
+      "message": "assignedElements depends on browser semantics and requires a native adapter.",
+      "line": 139
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 33
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-breadcrumb-item/md-breadcrumb-item.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "1995593a3f8d379b0433303be2f9926bf919b47b5733094c5637f666528f6d35"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Breadcrumb Item",
+  "category": "Navigation",
+  "parent": "md-breadcrumbs",
+  "description": "One crumb in the trail. A link to an ancestor, or the non-interactive current page, plus the separator that precedes it.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-breadcrumb-item.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-breadcrumb-item/md-breadcrumb-item.tsx",
+    "css": "packages/core/src/components/md-breadcrumb-item/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "href",
+        "target",
+        "rel",
+        "current",
+        "icon",
+        "disabled",
+        "collapsed",
+        "itemIndex",
+        "itemTotal",
+        "density"
+      ],
+      "events": [
+        "mdSelect"
+      ],
+      "methods": [],
+      "slots": [
+        "",
+        "icon"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "A link crumb (href, not current, not disabled) or a static span; mdSelect { href, label, current, itemIndex, itemTotal } is cancelable and, unless prevented, the link opens through the host URL router (target honoured; rel has no native browsing-context effect).",
+        "collapsed, itemIndex and itemTotal are managed by the trail (as the source sets them); a crumb outside a trail renders as the first crumb and is the current page only when authored.",
+        "Hover, press and keyboard focus (12 % layer, 3-point secondary ring) with the md-ripple wave; labels truncate at 32 ch with an ellipsis and keep the full accessible name.",
+        "Typed ::part() targets (AWCBreadcrumbItemPartAppearance): separator (colour, font size), icon and label (colour), link (colour, underline in the link colour), static (colour, background, border) and state-layer (colour, fixed opacity)."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "separator",
+        "icon",
+        "label",
+        "static",
+        "link",
+        "state-layer"
+      ],
+      "appearance": {
+        "api": ".awcBreadcrumbsAppearance(AWCBreadcrumbsAppearance)",
+        "fields": [
+          "linkColor",
+          "currentColor",
+          "currentBackground",
+          "disabledColor",
+          "hoverColor",
+          "stateLayerColor",
+          "itemGap",
+          "itemPadding"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "href",
+        "target",
+        "rel",
+        "current",
+        "icon",
+        "disabled",
+        "collapsed",
+        "itemIndex",
+        "itemTotal",
+        "density"
+      ],
+      "events": [
+        "mdSelect"
+      ],
+      "methods": [],
+      "slots": [
+        "",
+        "icon"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "A link crumb (href, not current, not disabled) or a static span; mdSelect { href, label, current, itemIndex, itemTotal } is cancelable and, unless prevented, the link opens through the host URL router (target honoured; rel has no native browsing-context effect).",
+        "collapsed, itemIndex and itemTotal are managed by the trail (as the source sets them); a crumb outside a trail renders as the first crumb and is the current page only when authored.",
+        "Hover, press and keyboard focus (12 % layer, 3-point secondary ring) with the md-ripple wave; labels truncate at 32 ch with an ellipsis and keep the full accessible name.",
+        "Typed ::part() targets (AWCBreadcrumbItemPartAppearance): separator (colour, font size), icon and label (colour), link (colour, underline in the link colour), static (colour, background, border) and state-layer (colour, fixed opacity)."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "separator",
+        "icon",
+        "label",
+        "static",
+        "link",
+        "state-layer"
+      ],
+      "appearance": {
+        "api": "AWCBreadcrumbsAppearanceScope(AWCBreadcrumbsAppearance)",
+        "fields": [
+          "linkColor",
+          "currentColor",
+          "currentBackground",
+          "disabledColor",
+          "hoverColor",
+          "stateLayerColor",
+          "itemGap",
+          "itemPadding"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "tag": "md-sparkline-point",
+  "className": "MdSparklinePoint",
+  "properties": [
+    {
+      "name": "value",
+      "type": "number | null",
+      "default": "null",
+      "defaultValue": null,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value",
+      "optional": false,
+      "description": "Numeric value, or null for a gap. Omission, removal and value=\"null\" are gaps."
+    },
+    {
+      "name": "label",
+      "type": "MdChartAxisValue",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "label",
+      "optional": true,
+      "description": "Optional tooltip/category label; missing labels inherit the parent's label at this index."
+    }
+  ],
+  "state": [],
+  "events": [],
+  "methods": [],
+  "slots": [],
+  "cssParts": [],
+  "cssProperties": [],
+  "render": {
+    "kind": "expression",
+    "source": "null"
+  },
+  "diagnostics": [],
+  "source": {
+    "file": "packages/core/src/components/md-sparkline-point/md-sparkline-point.tsx",
+    "styleUrl": "md-sparkline-point.css",
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "8a0bb2b9187c5695dbc762093a374db0dfff774b062da7282a4853e0f28fb61c"
+  },
+  "styles": [
+    {
+      "selector": ":host",
+      "context": null,
+      "declarations": [
+        {
+          "property": "display",
+          "value": "none",
+          "important": true
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Sparkline Point",
+  "category": "Charts",
+  "parent": "md-sparkline",
+  "description": "A nonvisual indexed point for md-sparkline, with separate value and optional label properties.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-sparkline-point.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-sparkline-point/md-sparkline-point.tsx",
+    "css": "packages/core/src/components/md-sparkline-point/md-sparkline-point.css",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "value",
+        "label"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Data-only Sparkline point. value maps to a number or null gap and defaults to null; gaps retain their array positions and event indices.",
+        "An authored label, including zero or an empty string, overrides the parent label at the same index. Missing labels use parent labels then the index when any point supplies a label; without any point labels the parent labels value is retained. The descriptor paints no standalone content."
+      ],
+      "verification": "not-device-verified"
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "value",
+        "label"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Nonvisual direct default-slot point descriptor. Missing/null values preserve gap indices. Direct points replace parent data; no points restore the unchanged legacy array. Child labels override by index with parent-label/index fallbacks; absent child labels retain the original parent labels."
+      ],
+      "verification": "not-device-verified"
+    }
+  }
+}

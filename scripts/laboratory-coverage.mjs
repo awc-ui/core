@@ -1,6 +1,5 @@
-// Run from the core checkout after measuring tests. Supply the Laboratory
-// generator's directory if it is maintained in a separate checkout:
-// node scripts/laboratory-coverage.mjs /path/to/apps/native-playground
+// Export measured runs after collecting tests, or validate the tracked summaries with --verify.
+// node scripts/laboratory-coverage.mjs [offline-helper-dir] [--verify]
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -34,8 +33,10 @@ function publicSummary(report) {
   return JSON.parse(clean);
 }
 
-export async function collectLaboratoryCoverage(root, source, tags, contracts) {
-  const { getComponentCoverage } = await import(pathToFileURL(join(source, 'coverage.mjs')));
+export async function collectLaboratoryCoverage(root, source, tags, contracts, reuse = false) {
+  const getComponentCoverage = reuse
+    ? async (root, tag) => JSON.parse(await readFile(join(root, 'apps/docs/public/laboratory/data/coverage', tag + '.json'), 'utf8'))
+    : (await import(pathToFileURL(join(source, 'coverage.mjs')))).getComponentCoverage;
   const reports = await Promise.all(contracts.map(async tag => publicSummary(await getComponentCoverage(root, tag))));
   // Validate the entire batch before replacing any existing summaries.
   for (const [i, report] of reports.entries()) {
@@ -47,7 +48,8 @@ export async function collectLaboratoryCoverage(root, source, tags, contracts) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const root = resolve(import.meta.dirname, '..');
-  const source = resolve(process.argv[2] || join(root, 'apps/native-playground'));
+  const source = resolve(process.argv.slice(2).find(arg => !arg.startsWith('--')) || join(root, 'scripts/laboratory'));
+  const verify = process.argv.includes('--verify');
   const lab = join(root, 'apps/docs/public/laboratory');
   const json = async name => JSON.parse(await readFile(join(lab, name), 'utf8'));
   const { groups } = await json('data/navigation.json');
@@ -56,9 +58,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
   const contracts = modules.flatMap(m => m.declarations || []).map(c => c.tagName).filter(Boolean);
   assert.equal(new Set(tags).size, 56);
   assert.ok(tags.every(tag => contracts.includes(tag)));
-  const reports = await collectLaboratoryCoverage(root, source, tags, contracts);
-  for (const report of reports) {
+  const reports = await collectLaboratoryCoverage(root, source, tags, contracts, verify);
+  if (!verify) for (const report of reports) {
     await writeFile(join(lab, 'data/coverage', report.tag + '.json'), JSON.stringify(report));
   }
-  console.log(`Exported ${reports.length} summaries with measurements for all ${tags.length} components.`);
+  console.log(`${verify ? "Validated" : "Exported"} ${reports.length} summaries with measurements for all ${tags.length} components.`);
 }

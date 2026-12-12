@@ -1,0 +1,660 @@
+{
+  "tag": "md-rating",
+  "className": "MdRating",
+  "properties": [
+    {
+      "name": "value",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "value",
+      "optional": false,
+      "description": "Current numeric rating (0 → max, half-steps when precision = 0.5)."
+    },
+    {
+      "name": "defaultValue",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "default-value",
+      "optional": false,
+      "description": "Default value used when the consumer clears the rating (re-clicking the\ncurrent value)."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "5",
+      "defaultValue": 5,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "max",
+      "optional": false,
+      "description": "Maximum rating (number of items rendered)."
+    },
+    {
+      "name": "precision",
+      "type": "1 | 0.5",
+      "default": "1",
+      "defaultValue": 1,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "precision",
+      "optional": false,
+      "description": "Step size — `1` (full only) or `0.5` (half)."
+    },
+    {
+      "name": "size",
+      "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+      "default": "'md'",
+      "defaultValue": "md",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "size",
+      "optional": false,
+      "description": "Size of each item."
+    },
+    {
+      "name": "readonly",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "readonly",
+      "optional": false,
+      "description": "Read-only — purely decorative; no interaction, no focus."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": "Disabled — non-interactive and visually dimmed; not focusable."
+    },
+    {
+      "name": "softDisabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "soft-disabled",
+      "optional": false,
+      "description": "Soft-disabled — disabled visuals but remains focusable for discoverability."
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "'star'",
+      "defaultValue": "star",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "icon",
+      "optional": false,
+      "description": "Material Symbols glyph used for *filled* items."
+    },
+    {
+      "name": "emptyIcon",
+      "type": "string",
+      "default": "'star'",
+      "defaultValue": "star",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "empty-icon",
+      "optional": false,
+      "description": "Material Symbols glyph used for *empty* items."
+    },
+    {
+      "name": "outlineEmpty",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "outline-empty",
+      "optional": false,
+      "description": "Use the *filled* glyph for empty items as well, drawn with the\noutline-only color treatment — a solid silhouette outline behind\nthe fill."
+    },
+    {
+      "name": "getLabel",
+      "type": "(value: number) => string",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "get-label",
+      "optional": true,
+      "description": "Optional label provider — `el.getLabel = (v) => \"${v} Stars\"`. Used\nby the hidden screen-reader text and the visible value label\nwhen `show-value-label` is set."
+    },
+    {
+      "name": "showValueLabel",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "show-value-label",
+      "optional": false,
+      "description": "When true, render the current numeric value beside the items."
+    },
+    {
+      "name": "ratingLabel",
+      "type": "string",
+      "default": "'Rating'",
+      "defaultValue": "Rating",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "rating-label",
+      "optional": false,
+      "description": "Accessible name for the rating control.\n\nThe attribute is `rating-label`, NOT `aria-label-rating`. Anything starting\nwith `aria-` is parsed as an ARIA attribute, and `aria-label-rating` is not\none — so the previous name made axe report a CRITICAL `aria-valid-attr`\nviolation on every consumer that used the documented API. The value still\nends up as the host's accessible name; only the attribute spelling changed."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "name",
+      "optional": false,
+      "description": "Form name for native form participation."
+    },
+    {
+      "name": "hover",
+      "type": "'preview' | 'off'",
+      "default": "'preview'",
+      "defaultValue": "preview",
+      "options": [
+        "preview",
+        "off"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "hover",
+      "optional": false,
+      "description": "Hover-preview behaviour:\n  - `'preview'` (default) — display the hovered value over the live one.\n  - `'off'` — no hover preview; `value` is the only signal."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "hoveredValue",
+      "type": "number | null",
+      "initializer": "null"
+    },
+    {
+      "name": "focused",
+      "type": "boolean",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdHover",
+      "detail": "number | null",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdChange",
+      "detail": "number",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [
+    {
+      "name": "focusRating",
+      "parameters": [],
+      "returnType": "inferred"
+    }
+  ],
+  "slots": [],
+  "cssParts": [
+    {
+      "name": "icon-empty",
+      "description": "The background (outline) icon"
+    },
+    {
+      "name": "icon-filled",
+      "description": "The clipped foreground (filled) icon"
+    },
+    {
+      "name": "state-layer",
+      "description": "Hover / press overlay — a filled glyph tracing the icon shape"
+    },
+    {
+      "name": "ripple",
+      "description": "Press ripple — a glyph-clipped expanding circle"
+    },
+    {
+      "name": "items",
+      "description": "The slider container"
+    },
+    {
+      "name": "value-label",
+      "description": "The inline numeric value label"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-rating-item-size",
+      "description": "Icon dimension (per `size`)"
+    },
+    {
+      "name": "--md-rating-item-gap",
+      "description": "Space between items"
+    },
+    {
+      "name": "--md-rating-active-color",
+      "description": "Filled icon color"
+    },
+    {
+      "name": "--md-rating-inactive-color",
+      "description": "Empty icon color"
+    },
+    {
+      "name": "--md-rating-focus-ring-color",
+      "description": "Focus ring color"
+    },
+    {
+      "name": "--md-rating-focus-ring-width",
+      "description": "Focus ring width"
+    },
+    {
+      "name": "--md-rating-focus-ring-offset",
+      "description": "Focus ring offset"
+    },
+    {
+      "name": "--md-rating-state-layer-color",
+      "description": "Hover / press overlay color"
+    },
+    {
+      "name": "--md-rating-value-label-color",
+      "description": "Color of the inline value label"
+    },
+    {
+      "name": "--md-rating-value-label-font",
+      "description": "Font of the value label"
+    },
+    {
+      "name": "--md-rating-pop-scale",
+      "description": "Scale on hover/active (MD3 Expressive)"
+    },
+    {
+      "name": "--md-rating-duration",
+      "description": "Animation duration"
+    },
+    {
+      "name": "--md-rating-icon-font-family"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-rating': true,\n          [`md-rating--${this.size}`]: true,\n          'md-rating--readonly': this.readonly,\n          'md-rating--disabled': this.disabled,\n          'md-rating--soft-disabled': this.softDisabled,\n          'md-rating--focused': this.focused,\n        }"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "div",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-rating__items"
+          },
+          {
+            "name": "role",
+            "value": "interactive ? 'slider' : 'img'"
+          },
+          {
+            "name": "aria-label",
+            "value": "name"
+          },
+          {
+            "name": "aria-valuemin",
+            "value": "interactive ? 0 : undefined"
+          },
+          {
+            "name": "aria-valuemax",
+            "value": "interactive ? this.max : undefined"
+          },
+          {
+            "name": "aria-valuenow",
+            "value": "interactive ? value : undefined"
+          },
+          {
+            "name": "aria-valuetext",
+            "value": "interactive ? this.resolveLabel(value) : undefined"
+          },
+          {
+            "name": "aria-orientation",
+            "value": "interactive ? 'horizontal' : undefined"
+          },
+          {
+            "name": "aria-readonly",
+            "value": "interactive ? 'false' : undefined"
+          },
+          {
+            "name": "aria-disabled",
+            "value": "interactive && (this.disabled || this.softDisabled) ? 'true' : undefined"
+          },
+          {
+            "name": "tabindex",
+            "value": "tabindex"
+          },
+          {
+            "name": "part",
+            "value": "items"
+          },
+          {
+            "name": "onKeyDown",
+            "value": "this.handleKeyDown"
+          },
+          {
+            "name": "onFocus",
+            "value": "this.handleFocus"
+          },
+          {
+            "name": "onBlur",
+            "value": "this.handleBlur"
+          },
+          {
+            "name": "onPointerLeave",
+            "value": "this.handlePointerLeave"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "Array.from({ length: this.max }, (_, i) => this.renderItem(i))"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.showValueLabel && (\n          <span class=\"md-rating__value-label\" part=\"value-label\" aria-hidden=\"true\">\n            {/* Hidden sizers reserve the widest label's width so the visible text\n                swapping on hover doesn't reflow the row (see valueLabelVariants). */}\n            {this.valueLabelVariants().map((t) => (\n              <span key={t} class=\"md-rating__value-label-sizer\" aria-hidden=\"true\">\n                {t}\n              </span>\n            ))}\n            <span class=\"md-rating__value-label-text\">\n              {this.resolveLabel(this.displayValue)}\n            </span>\n          </span>\n        )"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "CALLABLE_PROP",
+      "severity": "warning",
+      "message": "Callable props require target-specific callback signatures.",
+      "line": 92
+    },
+    {
+      "code": "HTML_FORM",
+      "severity": "warning",
+      "message": "HTML form association requires explicit native form state.",
+      "line": 47
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 186
+    },
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 187
+    },
+    {
+      "code": "DOM_GLOBAL",
+      "severity": "warning",
+      "message": "Document access requires a native adapter.",
+      "line": 230
+    },
+    {
+      "code": "DOM_LAYOUT",
+      "severity": "warning",
+      "message": "getBoundingClientRect depends on browser semantics and requires a native adapter.",
+      "line": 274
+    },
+    {
+      "code": "CSS_RUNTIME",
+      "severity": "warning",
+      "message": "Computed CSS must become native theme/layout values.",
+      "line": 275
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 32
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-rating/md-rating.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": true,
+    "sha256": "084aa69c40695b98fa2652b60af580b8e601340e0c7a08a5e9cf6fe4acb5696f"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Rating",
+  "category": "Selection",
+  "parent": null,
+  "description": "A subjective score on a small, discrete scale. Star (or custom-glyph) rating with configurable maximum, optional half-steps, hover preview, and form participation via ElementInternals.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-rating.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-rating/md-rating.tsx",
+    "css": "packages/core/src/components/md-rating/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "value",
+        "defaultValue",
+        "max",
+        "precision",
+        "size",
+        "readonly",
+        "disabled",
+        "softDisabled",
+        "icon",
+        "emptyIcon",
+        "outlineEmpty",
+        "getLabel",
+        "showValueLabel",
+        "ratingLabel",
+        "name",
+        "hover",
+        "density"
+      ],
+      "events": [
+        "mdHover",
+        "mdChange"
+      ],
+      "methods": [
+        "focusRating"
+      ],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native rating: precision 1 / 0.5, hover preview, keyboard, pop / state layer / ripple motion, readonly, disabled and soft-disabled, the value label; hooks through AWCRatingAppearance; focusRating() and getLabel (the value label and accessible value text) through AWCRatingController.",
+        "Host value changes are validated and clamped like @Watch('value'); a smaller max re-clamps the value.",
+        "Parts: typed part appearances (.awcRatingPartAppearance(_:part:) / AWCRatingPartAppearanceScope) — items gap, item size, icon-filled / icon-empty colour (the filled glyph only), state-layer colour, value-label colour / font / letter spacing (Mac Chrome ::part cases, paint-extra2).",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Chrome 153: paint, pointer / keyboard / touch replays with events, motion per frame (plain and reduced motion), lifecycle (runtime property changes through the Stencil watchers, form reset), RTL."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "items",
+        "item",
+        "icon-filled",
+        "icon-empty",
+        "state-layer",
+        "value-label"
+      ],
+      "appearance": {
+        "api": ".awcRatingAppearance(AWCRatingAppearance)",
+        "fields": [
+          "itemSize",
+          "itemGap",
+          "activeColor",
+          "inactiveColor",
+          "focusRingColor",
+          "focusRingWidth",
+          "focusRingOffset",
+          "stateLayerColor",
+          "valueLabelColor",
+          "valueLabelFont",
+          "popScale",
+          "duration",
+          "iconFontFamily"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "value",
+        "defaultValue",
+        "max",
+        "precision",
+        "size",
+        "readonly",
+        "disabled",
+        "softDisabled",
+        "icon",
+        "emptyIcon",
+        "outlineEmpty",
+        "getLabel",
+        "showValueLabel",
+        "ratingLabel",
+        "name",
+        "hover",
+        "density"
+      ],
+      "events": [
+        "mdHover",
+        "mdChange"
+      ],
+      "methods": [
+        "focusRating"
+      ],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native rating: precision 1 / 0.5, hover preview, keyboard, pop / state layer / ripple motion, readonly, disabled and soft-disabled, the value label; hooks through AWCRatingAppearance; focusRating() and getLabel (the value label and accessible value text) through AWCRatingController.",
+        "Host value changes are validated and clamped like @Watch('value'); a smaller max re-clamps the value.",
+        "Parts: typed part appearances (.awcRatingPartAppearance(_:part:) / AWCRatingPartAppearanceScope) — items gap, item size, icon-filled / icon-empty colour (the filled glyph only), state-layer colour, value-label colour / font / letter spacing (Mac Chrome ::part cases, paint-extra2).",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Chrome 153: paint, pointer / keyboard / touch replays with events, motion per frame (plain and reduced motion), lifecycle (runtime property changes through the Stencil watchers, form reset), RTL."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "items",
+        "item",
+        "icon-filled",
+        "icon-empty",
+        "state-layer",
+        "value-label"
+      ],
+      "appearance": {
+        "api": "AWCRatingAppearanceScope(AWCRatingAppearance)",
+        "fields": [
+          "itemSize",
+          "itemGap",
+          "activeColor",
+          "inactiveColor",
+          "focusRingColor",
+          "focusRingWidth",
+          "focusRingOffset",
+          "stateLayerColor",
+          "valueLabelColor",
+          "valueLabelFont",
+          "popScale",
+          "duration",
+          "iconFontFamily"
+        ]
+      }
+    }
+  }
+}

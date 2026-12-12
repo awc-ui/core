@@ -39,6 +39,8 @@ test('homepage samples cover the 56 published main components with all eight rea
     assert.equal(sample.parent, null, `${sample.tag} is not a subcomponent`);
     assert.match(sample.icon, /^[a-z][a-z0-9_]*$/, `${sample.tag} has a Material Symbol`);
     assert.ok(sample.name && sample.category && sample.html.includes(`<${sample.tag}`), `${sample.tag} has a live HTML example`);
+    assert.match(sample.code.android, /mavenCentral\(\)/);
+    assert.doesNotMatch(sample.code.android, /awc-ui\.dev\/maven/);
     assert.deepEqual(Object.keys(sample.code), platforms, `${sample.tag} platform order`);
     for (const technology of platforms) {
       const code = sample.code[technology];

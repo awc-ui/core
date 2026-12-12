@@ -1,16 +1,12 @@
-/**
- * Refresh the site snapshot from a local AWC Laboratory checkout.
- * node scripts/export-home-samples.mjs /path/to/awc-native
- * The static site can then build and run without a Laboratory server or sibling checkout.
- */
+// Refresh the homepage from the shipped Web Laboratory and generated platform contracts.
+// node scripts/export-home-samples.mjs [repository-root] [output-file]
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 
-if (!process.argv[2]) throw new Error('Supply the path to the awc-native checkout.');
-const root = resolve(process.argv[2]);
-const lab = file => import(pathToFileURL(join(root, 'apps/native-playground', file)).href);
+const root = resolve(process.argv[2] || join(import.meta.dirname, '..'));
+const lab = file => import(pathToFileURL(join(root, 'apps/docs/public/laboratory', file)).href);
 const { recipeFor } = await lab('recipes.js');
 const { COMPONENT_ICONS } = await lab('component-icons.js');
 const { recipePropertyValues, usageSnippet, snippetLanguages } = await lab('usage-snippets.js');
@@ -78,5 +74,5 @@ const samples = catalogMain.map(component => {
   assert.ok(icon, `Missing Laboratory icon for ${tag}`);
   return { tag, name, icon, category, parent, html, props, mode, code };
 });
-await writeFile(new URL('home-samples.json', docs), '[\n' + samples.map(row => JSON.stringify(row)).join(',\n') + '\n]\n');
-console.log(`Exported ${samples.length} examples for ${snippetLanguages.length + 1} platforms.`);
+await writeFile(process.argv[3] || new URL('home-samples.json', docs), '[\n' + samples.map(row => JSON.stringify(row)).join(',\n') + '\n]\n');
+console.log(`Exported ${samples.length} examples for ${Object.keys(samples[0].code).length} platforms.`);

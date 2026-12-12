@@ -1,0 +1,611 @@
+{
+  "tag": "md-snackbar",
+  "className": "MdSnackbar",
+  "properties": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "open",
+      "optional": false,
+      "description": "Whether the snackbar is visible"
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "message",
+      "optional": false,
+      "description": "Primary supporting text"
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "action",
+      "optional": false,
+      "description": "Action button label (leave empty for no action)"
+    },
+    {
+      "name": "closeable",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "closeable",
+      "optional": false,
+      "description": "Show a close (X) icon button"
+    },
+    {
+      "name": "autoHide",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "auto-hide",
+      "optional": false,
+      "description": "Auto-dismiss after `autoHideDuration` ms (dismissive behavior)"
+    },
+    {
+      "name": "autoHideDuration",
+      "type": "number",
+      "default": "4000",
+      "defaultValue": 4000,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "auto-hide-duration",
+      "optional": false,
+      "description": "Time in ms before auto-dismiss"
+    },
+    {
+      "name": "position",
+      "type": "| 'bottom' | 'bottom-start' | 'bottom-end'\n    | 'top' | 'top-start' | 'top-end'\n    | 'start' | 'end' | 'center'",
+      "default": "'bottom'",
+      "defaultValue": "bottom",
+      "options": [
+        "bottom",
+        "bottom-start",
+        "bottom-end",
+        "top",
+        "top-start",
+        "top-end",
+        "start",
+        "end",
+        "center"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "position",
+      "optional": false,
+      "description": "Screen position"
+    },
+    {
+      "name": "stacked",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "stacked",
+      "optional": false,
+      "description": "Stack action below text (for longer action labels)"
+    },
+    {
+      "name": "politeness",
+      "type": "'polite' | 'assertive'",
+      "default": "'polite'",
+      "defaultValue": "polite",
+      "options": [
+        "polite",
+        "assertive"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "politeness",
+      "optional": false,
+      "description": "Live-region politeness. `'polite'` (default) → `role=\"status\"` /\n`aria-live=\"polite\"` (announced when idle). `'assertive'` → `role=\"alert\"` /\n`aria-live=\"assertive\"` — interrupts the screen reader; use sparingly for\nimportant / error messages."
+    },
+    {
+      "name": "dismissLabel",
+      "type": "string",
+      "default": "'Dismiss'",
+      "defaultValue": "Dismiss",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "dismiss-label",
+      "optional": false,
+      "description": "Accessible label for the close button. Localize per the page locale."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "hasSlottedAction",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSlottedClose",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "slottedMessage",
+      "type": "string | null",
+      "initializer": "null"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdOpen",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdClose",
+      "detail": "{ reason: 'auto' | 'action' | 'close' }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdAction",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [
+    {
+      "name": "show",
+      "parameters": [],
+      "returnType": "inferred"
+    },
+    {
+      "name": "whenClosed",
+      "parameters": [],
+      "returnType": "Promise<void>"
+    },
+    {
+      "name": "hide",
+      "parameters": [
+        {
+          "name": "reason",
+          "type": "'auto' | 'action' | 'close'"
+        }
+      ],
+      "returnType": "inferred"
+    }
+  ],
+  "slots": [
+    {
+      "name": ""
+    },
+    {
+      "name": "action",
+      "description": "Custom action element"
+    },
+    {
+      "name": "close",
+      "description": "Custom close element"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "surface",
+      "description": "Outer container"
+    },
+    {
+      "name": "message",
+      "description": "Supporting text wrapper"
+    },
+    {
+      "name": "actions",
+      "description": "Action button wrapper"
+    },
+    {
+      "name": "close",
+      "description": "Close button wrapper"
+    },
+    {
+      "name": "close-icon"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-snackbar-container-color",
+      "description": "Surface background"
+    },
+    {
+      "name": "--md-snackbar-message-color",
+      "description": "Supporting text color"
+    },
+    {
+      "name": "--md-snackbar-action-color",
+      "description": "Action button text color"
+    },
+    {
+      "name": "--md-snackbar-close-color",
+      "description": "Close icon color"
+    },
+    {
+      "name": "--md-snackbar-container-shape",
+      "description": "Border radius"
+    },
+    {
+      "name": "--md-snackbar-min-width",
+      "description": "Minimum inline size"
+    },
+    {
+      "name": "--md-snackbar-max-width",
+      "description": "Maximum inline size"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-snackbar': true,\n          'md-snackbar--open': this.open,\n          'md-snackbar--stacked': this.stacked,\n          [`md-snackbar--${this.position}`]: true,\n          'md-snackbar--with-action': hasAction,\n          'md-snackbar--with-close': hasClose,\n        }"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "span",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-snackbar__announcement"
+          },
+          {
+            "name": "role",
+            "value": "this.politeness === 'assertive' ? 'alert' : 'status'"
+          },
+          {
+            "name": "aria-live",
+            "value": "this.politeness"
+          },
+          {
+            "name": "aria-atomic",
+            "value": "true"
+          }
+        ],
+        "children": [
+          {
+            "kind": "expression",
+            "source": "this.open ? this.slottedMessage ?? this.message : ''"
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "div",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-snackbar__surface"
+          },
+          {
+            "name": "part",
+            "value": "surface"
+          },
+          {
+            "name": "inert",
+            "value": "!this.open"
+          },
+          {
+            "name": "onMouseEnter",
+            "value": "this.handleSurfaceEnter"
+          },
+          {
+            "name": "onMouseLeave",
+            "value": "this.handleSurfaceLeave"
+          },
+          {
+            "name": "onFocusin",
+            "value": "this.handleSurfaceFocusIn"
+          },
+          {
+            "name": "onFocusout",
+            "value": "this.handleSurfaceFocusOut"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "span",
+            "attributes": [
+              {
+                "name": "class",
+                "value": "md-snackbar__message"
+              },
+              {
+                "name": "part",
+                "value": "message"
+              },
+              {
+                "name": "aria-hidden",
+                "value": "this.slottedMessage === null ? 'true' : null"
+              }
+            ],
+            "children": [
+              {
+                "kind": "text",
+                "value": ""
+              },
+              {
+                "kind": "element",
+                "tag": "slot",
+                "attributes": [],
+                "children": [
+                  {
+                    "kind": "expression",
+                    "source": "this.message"
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "value": ""
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "hasAction && (\n            <div class=\"md-snackbar__actions\" part=\"actions\">\n              <slot name=\"action\">\n                {this.action && (\n                  <md-button\n                    variant=\"text\"\n                    size=\"sm\"\n                    class=\"md-snackbar__action-btn\"\n                    onClick={this.handleActionClick}\n                  >\n                    {this.action}\n                  </md-button>\n                )}\n              </slot>\n            </div>\n          )"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "hasClose && (\n            <div class=\"md-snackbar__close\" part=\"close\">\n              <slot name=\"close\">\n                {this.closeable && (\n                  <md-icon-button\n                    variant=\"standard\"\n                    icon=\"close\"\n                    aria-label={this.dismissLabel}\n                    onClick={this.handleCloseClick}\n                    exportparts=\"icon:close-icon\"\n                  ></md-icon-button>\n                )}\n              </slot>\n            </div>\n          )"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_OBSERVER",
+      "severity": "warning",
+      "message": "DOM mutation observation has no direct native counterpart.",
+      "line": 85
+    },
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 108
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 108
+    },
+    {
+      "code": "SLOT_INTROSPECTION",
+      "severity": "warning",
+      "message": "assignedNodes depends on browser semantics and requires a native adapter.",
+      "line": 135
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 15
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-snackbar/md-snackbar.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "8ea6a74b14b21d3b5dda207379b8030ece8d32254823730e9251211934414f40"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Snackbar",
+  "category": "Communication",
+  "parent": null,
+  "description": "Brief, low-priority feedback about something that just happened. Appears over the content, auto-hides after 4 seconds, and can carry a single action — canonically \"Undo\".",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-snackbar.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-snackbar/md-snackbar.tsx",
+    "css": "packages/core/src/components/md-snackbar/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "open",
+        "message",
+        "action",
+        "closeable",
+        "autoHide",
+        "autoHideDuration",
+        "position",
+        "stacked",
+        "politeness",
+        "dismissLabel",
+        "density"
+      ],
+      "events": [
+        "mdOpen",
+        "mdClose",
+        "mdAction"
+      ],
+      "methods": [
+        "show",
+        "hide"
+      ],
+      "slots": [
+        "",
+        "action",
+        "close"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [
+        "whenClosed"
+      ],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native root overlay implements all eleven source properties, three events, show/hide controller methods, three authored SwiftUI outlets, seven sparse appearance hooks and five typed part identities. AWCSnackbarScope provides real viewport geometry, peer ordering and Escape ownership; authored controls retain their own callbacks.",
+        "Actual macOS SwiftUI/AppKit verification passes 2987 renderer assertions across 122 unmodified-default-palette Web configurations plus 48 supplemental typed-part configurations plus 41 controller checks and 58 live-host checks. Retained updates and viewport resizing preserve the mounted controller, timing policy and event history. Thirty-eight exact generated public examples typecheck. See audits/md-snackbar.md.",
+        "Typed parts preserve RGB/RGBA, border/background/shape, inherited text weight, logical start padding and signed margin. Close-icon text weight is inapplicable to the fixed Material glyph; arbitrary CSS syntax remains a Web API. Native builders accept authored semantic labels. iOS SDK/device execution and actual OS announcement delivery remain unverified."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "surface",
+        "message",
+        "actions",
+        "close",
+        "close-icon"
+      ],
+      "appearance": {
+        "api": "AWCSnackbarAppearance / View.awcSnackbarAppearance",
+        "fields": [
+          "containerColor",
+          "messageColor",
+          "actionColor",
+          "closeColor",
+          "containerShape",
+          "minWidth",
+          "maxWidth"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "action",
+        "autoHide",
+        "autoHideDuration",
+        "closeable",
+        "density",
+        "dismissLabel",
+        "message",
+        "open",
+        "politeness",
+        "position",
+        "stacked"
+      ],
+      "events": [
+        "mdAction",
+        "mdClose",
+        "mdOpen"
+      ],
+      "methods": [
+        "show",
+        "hide"
+      ],
+      "slots": [
+        "",
+        "action",
+        "close"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [
+        "whenClosed"
+      ],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native Snackbar supports all eleven source properties, three lifecycle events, two retained controller methods and three actual authored slots. AWCSnackbarScope supplies the viewport and peer order; native timers, hover/focus, Escape and retained Laboratory resize follow source behavior. Seven typed appearance hooks and five part targets are implemented. Original and supplemental geometry/paint, default-palette, motion and lifecycle gates pass; final Laboratory acceptance remains separate in the audit. CSS syntax, native accessibility and rasterization boundaries remain documented."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "surface",
+        "message",
+        "actions",
+        "close",
+        "close-icon"
+      ],
+      "appearance": {
+        "api": "AWCSnackbarAppearance / AWCSnackbarAppearanceScope / AWCSnackbarLength / AWCCornerShape",
+        "fields": [
+          "containerColor",
+          "messageColor",
+          "actionColor",
+          "closeColor",
+          "containerShape",
+          "minWidth",
+          "maxWidth"
+        ]
+      }
+    }
+  }
+}

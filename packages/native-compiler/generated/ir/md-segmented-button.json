@@ -1,0 +1,575 @@
+{
+  "tag": "md-segmented-button",
+  "className": "MdSegmentedButton",
+  "properties": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value",
+      "optional": false,
+      "description": "Unique value identifying this segment"
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "selected",
+      "optional": false,
+      "description": "Whether this segment is selected"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": "Disable this segment"
+    },
+    {
+      "name": "softDisabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "soft-disabled",
+      "optional": false,
+      "description": "Visually disabled but remains focusable for screen readers"
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "icon",
+      "optional": false,
+      "description": "Material Symbols icon name (optional)"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "label",
+      "optional": false,
+      "description": "Label text"
+    },
+    {
+      "name": "noCheckmark",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "no-checkmark",
+      "optional": false,
+      "description": "Show checkmark icon when selected"
+    },
+    {
+      "name": "ripple",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "ripple",
+      "optional": false,
+      "description": "Enable/disable ripple"
+    },
+    {
+      "name": "segmentIndex",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "segment-index",
+      "optional": false,
+      "description": "Position index within the set (managed by md-segmented-button-set)"
+    },
+    {
+      "name": "segmentTotal",
+      "type": "number",
+      "default": "1",
+      "defaultValue": 1,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "segment-total",
+      "optional": false,
+      "description": "Total number of segments in the set (managed by md-segmented-button-set)"
+    },
+    {
+      "name": "segmentDensity",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "segment-density",
+      "optional": false,
+      "description": "Density value from parent set (managed by md-segmented-button-set)"
+    },
+    {
+      "name": "segmentMultiselect",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "segment-multiselect",
+      "optional": false,
+      "description": "Whether the parent set is in multiselect mode (managed by md-segmented-button-set)"
+    },
+    {
+      "name": "groupTabindex",
+      "type": "number | null",
+      "default": "null",
+      "defaultValue": null,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "group-tabindex",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "hasSlottedLabel",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdSegmentClick",
+      "detail": "{ value: string; selected: boolean }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": ""
+    },
+    {
+      "name": "icon",
+      "description": "Custom icon (replaces icon prop)"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "state-layer",
+      "description": "Hover/press overlay"
+    },
+    {
+      "name": "label",
+      "description": "Label text"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-segmented-button-container-color",
+      "description": "Unselected bg"
+    },
+    {
+      "name": "--md-segmented-button-selected-container-color",
+      "description": "Selected bg"
+    },
+    {
+      "name": "--md-segmented-button-label-color",
+      "description": "Unselected text"
+    },
+    {
+      "name": "--md-segmented-button-selected-label-color",
+      "description": "Selected text"
+    },
+    {
+      "name": "--md-segmented-button-outline-color",
+      "description": "Outline color"
+    },
+    {
+      "name": "--md-segmented-button-container-shape",
+      "description": "Border-radius"
+    },
+    {
+      "name": "--md-segmented-button-icon-size",
+      "description": "Icon dimensions"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-segmented-button': true,\n          'md-segmented-button--selected': this.selected,\n          'md-segmented-button--disabled': this.isDisabled,\n          'md-segmented-button--with-icon': hasIcon || showCheckmark,\n          'md-segmented-button--first': isFirst,\n          'md-segmented-button--last': isLast,\n          [`md-segmented-button--density-${Math.abs(density)}`]: density !== 0,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "this.segmentMultiselect ? 'checkbox' : 'radio'"
+      },
+      {
+        "name": "aria-checked",
+        "value": "String(this.selected)"
+      },
+      {
+        "name": "aria-disabled",
+        "value": "this.isDisabled ? 'true' : 'false'"
+      },
+      {
+        "name": "tabindex",
+        "value": "this.disabled ? '-1' : String(this.groupTabindex ?? 0)"
+      },
+      {
+        "name": "onClick",
+        "value": "this.handleClick"
+      },
+      {
+        "name": "onKeyDown",
+        "value": "this.handleKeyDown"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.ripple && <md-ripple disabled={this.isDisabled}></md-ripple>"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "span",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-segmented-button__state-layer"
+          },
+          {
+            "name": "part",
+            "value": "state-layer"
+          },
+          {
+            "name": "aria-hidden",
+            "value": "true"
+          }
+        ],
+        "children": []
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "span",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-segmented-button__outline"
+          },
+          {
+            "name": "aria-hidden",
+            "value": "true"
+          }
+        ],
+        "children": []
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "span",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-segmented-button__content"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "hasIcon ? (\n            // Icon segments: single element swaps icon ↔ checkmark in-place\n            <span class=\"md-segmented-button__graphic material-symbols-outlined\"\n              part={showCheckmark ? 'checkmark' : 'icon'}\n              aria-hidden=\"true\"\n            >{showCheckmark ? 'check' : this.icon}</span>\n          ) : !this.noCheckmark ? (\n            // Text-only: always reserve leading graphic space so segments\n            // pre-account for the checkmark width and never cramp.\n            <span class={{\n                'md-segmented-button__graphic': true,\n                'material-symbols-outlined': true,\n                'md-segmented-button__graphic--hidden': !this.selected,\n              }}\n              part={this.selected ? 'checkmark' : undefined}\n              aria-hidden=\"true\"\n            >{this.selected ? 'check' : ''}</span>\n          ) : null"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "slot",
+            "attributes": [
+              {
+                "name": "name",
+                "value": "icon"
+              }
+            ],
+            "children": []
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "hasLabel ? (\n            <span class=\"md-segmented-button__label\" part=\"label\">\n              {this.label ? this.label : <slot />}\n            </span>\n          ) : (\n            <slot />\n          )"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "!hasIcon && !this.noCheckmark && (\n            <span class=\"md-segmented-button__spacer\" aria-hidden=\"true\"></span>\n          )"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_GLOBAL",
+      "severity": "warning",
+      "message": "Window access requires a native adapter.",
+      "line": 81
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 5
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-segmented-button/md-segmented-button.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "de44838423c56419606970eb2e3840e894446afc8b0d14480c576a33578ab308"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Segmented Button",
+  "category": "Actions",
+  "parent": "md-segmented-button-set",
+  "description": "One segment inside a md-segmented-button-set. Carries a value, an optional icon, a label, and the selected checkmark. The parent set owns selection and stamps each segment with its position.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-segmented-button.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-segmented-button/md-segmented-button.tsx",
+    "css": "packages/core/src/components/md-segmented-button/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "value",
+        "selected",
+        "disabled",
+        "softDisabled",
+        "icon",
+        "label",
+        "noCheckmark",
+        "ripple",
+        "segmentIndex",
+        "segmentTotal",
+        "segmentDensity",
+        "segmentMultiselect",
+        "density"
+      ],
+      "events": [
+        "mdSegmentClick"
+      ],
+      "methods": [],
+      "slots": [
+        "",
+        "icon"
+      ],
+      "unsupportedProperties": [
+        "groupTabindex"
+      ],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native segmented renderer matches source density, typography, checkmark reservations, additive named icon slot, joined corners/outline, ripple and disabled/focus states. All thirteen properties remain usable in standalone composition; a real parent set owns the four segment context properties.",
+        "Standalone activation proposes mdSegmentClick {value, selected} without mutating controlled selected. Enter/Space use the native responder, arrows follow authored order, hard-disabled is excluded and soft-disabled remains focusable. Native radio/checkbox accessibility exposes actual checked state.",
+        "Public AWCNode.symbol and AWCNode.slotText preserve typed icon and explicit blank element slots. ASCII whitespace collapses for visible nowrap labels while raw accessible names and NBSP are preserved. Seven typed style hooks support inherited defaults and nodeID-targeted local overrides.",
+        "Actual macOS SwiftUI/AppKit geometry, palette, slot, event, keyboard, nested-set, removal/reinsertion and density checks passed against 35 measured Web fixtures; see audits/md-segmented-button.md. Native font rounding is bounded and checked separately from equal-column/seam placement. No iOS SDK/device execution is available."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "state-layer",
+        "checkmark",
+        "icon",
+        "label"
+      ],
+      "appearance": {
+        "api": "AWCSegmentedButtonAppearance / View.awcSegmentedButtonAppearance",
+        "fields": [
+          "containerColor",
+          "selectedContainerColor",
+          "labelColor",
+          "selectedLabelColor",
+          "outlineColor",
+          "cornerRadius",
+          "iconSize"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "density",
+        "disabled",
+        "icon",
+        "label",
+        "noCheckmark",
+        "ripple",
+        "segmentDensity",
+        "segmentIndex",
+        "segmentMultiselect",
+        "segmentTotal",
+        "selected",
+        "softDisabled",
+        "value"
+      ],
+      "events": [
+        "mdSegmentClick"
+      ],
+      "methods": [],
+      "slots": [
+        "",
+        "icon"
+      ],
+      "unsupportedProperties": [
+        "groupTabindex"
+      ],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native segment preserves controlled standalone proposals, retained checkmark space, additive named icon content and all seven typed appearance hooks. The supporting set commits selection by child identity, synchronizes parent-owned properties and exposes actual ordered state. Native font shaping and physical-pixel rounding replace browser rendering; runtime acceptance is recorded separately."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "state-layer",
+        "checkmark",
+        "icon",
+        "label"
+      ],
+      "appearance": {
+        "api": "AWCSegmentedButtonAppearance / AWCSegmentedButtonAppearanceScope",
+        "fields": [
+          "containerColor",
+          "selectedContainerColor",
+          "labelColor",
+          "selectedLabelColor",
+          "outlineColor",
+          "cornerRadius",
+          "iconSize"
+        ]
+      },
+      "nativeEquivalents": {
+        "CANCELABLE_EVENT": {
+          "status": "implemented",
+          "api": "AWCActionScope / AWCActionTargetScope / onEvent",
+          "description": "Synchronous native event phases preserve selection proposals, propagation stops and parent commit ordering. Cancellation does not undo the set commit.",
+          "limitations": [
+            "DOM events are not fabricated. Set onEvent detail is the source values array; scoped rawDetail preserves the same array; segmentedSelectionValues exposes typed values."
+          ]
+        },
+        "DOM_GLOBAL": {
+          "status": "implemented",
+          "api": "AWCSlotText / AWCSearchableLabelScope / native content composition",
+          "description": "Native authored labels and explicit accessible names replace document text and development-time name validation.",
+          "limitations": [
+            "Compose content is not a DOM and cannot expose arbitrary textContent. Authored native content retains its own accessibility semantics."
+          ]
+        }
+      }
+    }
+  }
+}

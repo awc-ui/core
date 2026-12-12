@@ -1,0 +1,405 @@
+{
+  "tag": "md-navigation-bar",
+  "className": "MdNavigationBar",
+  "properties": [
+    {
+      "name": "activeIndex",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "active-index",
+      "optional": false,
+      "description": "Index of the currently selected destination. Two-way:\nexternal writes drive selection, internal selection writes back.\nIn a bar with href destinations, -1 indicates no current destination."
+    },
+    {
+      "name": "labelBehavior",
+      "type": "MdNavigationBarLabelBehavior",
+      "default": "'always'",
+      "defaultValue": "always",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "label-behavior",
+      "optional": false,
+      "description": "Label visibility for child tabs.\n\n- `always`   — Show all labels (default; M3 baseline).\n- `selected` — Show only the selected tab's label.\n- `none`     — Icon-only mode (no labels rendered).\n\nPer child can be overridden with `label-behavior` on the tab."
+    },
+    {
+      "name": "manualActivation",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "manual-activation",
+      "optional": false,
+      "description": "Keyboard activation policy for href-less tabs. Linked bars always move\nfocus without navigating on arrow keys.\n\nWhen `false` (default), arrow keys move\nfocus AND immediately activate the focused tab (automatic activation;\nmatches the MD3 reference and most nav bar implementations).\n\nWhen `true`, arrow keys only move focus — the user must press\n`Enter` / `Space` to activate. Use this when activation triggers\ndestructive or expensive work."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "linked",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdChange",
+      "detail": "{ index: number; previousIndex: number }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [
+    {
+      "name": "select",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "Promise<void>"
+    },
+    {
+      "name": "focusTab",
+      "parameters": [
+        {
+          "name": "index",
+          "type": "number"
+        }
+      ],
+      "returnType": "Promise<void>"
+    }
+  ],
+  "slots": [
+    {
+      "name": ""
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "anchor"
+    },
+    {
+      "name": "container",
+      "description": "The inner `tablist` flex row."
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-navigation-bar-container-color",
+      "description": "Background"
+    },
+    {
+      "name": "--md-navigation-bar-container-height",
+      "description": "Total height (default 64px)"
+    },
+    {
+      "name": "--md-navigation-bar-container-shape",
+      "description": "Outer corner radius"
+    },
+    {
+      "name": "--md-navigation-bar-divider-color",
+      "description": "Optional top border color"
+    },
+    {
+      "name": "--md-navigation-bar-divider-width",
+      "description": "Optional top border width"
+    },
+    {
+      "name": "--md-navigation-bar-z-index",
+      "description": "Stacking order"
+    },
+    {
+      "name": "--md-navigation-bar-container-elevation"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "role",
+        "value": "navigation"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "div",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-navigation-bar__container"
+          },
+          {
+            "name": "part",
+            "value": "container"
+          },
+          {
+            "name": "role",
+            "value": "this.linked ? undefined : 'tablist'"
+          },
+          {
+            "name": "aria-orientation",
+            "value": "this.linked ? undefined : 'horizontal'"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "slot",
+            "attributes": [
+              {
+                "name": "onSlotchange",
+                "value": "() => this.syncTabs()"
+              }
+            ],
+            "children": []
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_OBSERVER",
+      "severity": "warning",
+      "message": "DOM mutation observation has no direct native counterpart.",
+      "line": 100
+    },
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 179
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 179
+    },
+    {
+      "code": "SLOT_INTROSPECTION",
+      "severity": "warning",
+      "message": "assignedElements depends on browser semantics and requires a native adapter.",
+      "line": 205
+    },
+    {
+      "code": "CSS_RUNTIME",
+      "severity": "warning",
+      "message": "Computed CSS must become native theme/layout values.",
+      "line": 356
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 38
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-navigation-bar/md-navigation-bar.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "2ae6003dca8865cfb37792f03a2a9085154f5d4e6c17eb804a506d5a10ad6d21"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Navigation Bar",
+  "category": "Navigation",
+  "parent": null,
+  "description": "Top-level destinations on a compact screen. A bottom bar of 3–5 destinations. Owns the active index and keyboard movement across its md-navigation-tab children.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-navigation-bar.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-navigation-bar/md-navigation-bar.tsx",
+    "css": "packages/core/src/components/md-navigation-bar/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "activeIndex",
+        "labelBehavior",
+        "manualActivation",
+        "density"
+      ],
+      "events": [
+        "mdChange"
+      ],
+      "methods": [
+        "select",
+        "focusTab"
+      ],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native renderer (SwiftUI / Compose): the full-width row of equal destinations (flex 1 1 0, min 64), surface-container, the density-tapered 64-point height, the top divider, corners and elevation hooks, computed from the authored md-navigation-tab children as the source.",
+        "Selection as the source: activeIndex is truncated and clamped to an activatable destination (forward, then backward; −1 when none); clicks, Enter/Space, the arrows (automatic activation unless manualActivation; mirrored in RTL; soft-disabled destinations reachable but never activated), Home/End, activeIndex writes and select(index) emit mdChange { index, previousIndex } when the selection changes.",
+        "One tab stop (the active destination); focusTab(index) focuses without selecting. labelBehavior (always / selected / none) passes to destinations without their own value. Reduced motion removes the transitions (the ripple stays).",
+        "The bar's 7 hooks and the 22 destination hooks (the stylesheet's documented list; the CEM lists 12 of them) through .awcNavigationBarAppearance(…) / AWCNavigationBarAppearanceScope; select / focusTab through AWCNavigationBarController.",
+        "Verified against the Mac Chrome 153 oracles (paint, interaction states and motion).",
+        "Typed ::part(container) target (AWCNavigationBarPartAppearance): the bar background."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "container"
+      ],
+      "appearance": {
+        "api": ".awcNavigationBarAppearance(AWCNavigationBarAppearance)",
+        "fields": [
+          "containerColor",
+          "containerHeight",
+          "containerShape",
+          "containerElevation",
+          "dividerColor",
+          "dividerWidth",
+          "zIndex",
+          "activeIndicatorColor",
+          "activeIndicatorWidth",
+          "activeIndicatorHeight",
+          "activeIndicatorShape",
+          "activeIconColor",
+          "inactiveIconColor",
+          "activeLabelColor",
+          "inactiveLabelColor",
+          "labelFont",
+          "labelFontSize",
+          "labelFontWeight",
+          "iconSize",
+          "paddingBlockStart",
+          "paddingBlockEnd",
+          "hoverStateLayerColor",
+          "focusStateLayerColor",
+          "pressedStateLayerColor",
+          "focusStateLayerOpacity",
+          "badgeColor",
+          "badgeOnColor",
+          "disabledOpacity",
+          "slottedIconFont"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "activeIndex",
+        "labelBehavior",
+        "manualActivation",
+        "density"
+      ],
+      "events": [
+        "mdChange"
+      ],
+      "methods": [
+        "select",
+        "focusTab"
+      ],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native renderer (SwiftUI / Compose): the full-width row of equal destinations (flex 1 1 0, min 64), surface-container, the density-tapered 64-point height, the top divider, corners and elevation hooks, computed from the authored md-navigation-tab children as the source.",
+        "Selection as the source: activeIndex is truncated and clamped to an activatable destination (forward, then backward; −1 when none); clicks, Enter/Space, the arrows (automatic activation unless manualActivation; mirrored in RTL; soft-disabled destinations reachable but never activated), Home/End, activeIndex writes and select(index) emit mdChange { index, previousIndex } when the selection changes.",
+        "One tab stop (the active destination); focusTab(index) focuses without selecting. labelBehavior (always / selected / none) passes to destinations without their own value. Reduced motion removes the transitions (the ripple stays).",
+        "The bar's 7 hooks and the 22 destination hooks (the stylesheet's documented list; the CEM lists 12 of them) through .awcNavigationBarAppearance(…) / AWCNavigationBarAppearanceScope; select / focusTab through AWCNavigationBarController.",
+        "Verified against the Mac Chrome 153 oracles (paint, interaction states and motion).",
+        "Typed ::part(container) target (AWCNavigationBarPartAppearance): the bar background."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "container"
+      ],
+      "appearance": {
+        "api": "AWCNavigationBarAppearanceScope(AWCNavigationBarAppearance)",
+        "fields": [
+          "containerColor",
+          "containerHeight",
+          "containerShape",
+          "containerElevation",
+          "dividerColor",
+          "dividerWidth",
+          "zIndex",
+          "activeIndicatorColor",
+          "activeIndicatorWidth",
+          "activeIndicatorHeight",
+          "activeIndicatorShape",
+          "activeIconColor",
+          "inactiveIconColor",
+          "activeLabelColor",
+          "inactiveLabelColor",
+          "labelFont",
+          "labelFontSize",
+          "labelFontWeight",
+          "iconSize",
+          "paddingBlockStart",
+          "paddingBlockEnd",
+          "hoverStateLayerColor",
+          "focusStateLayerColor",
+          "pressedStateLayerColor",
+          "focusStateLayerOpacity",
+          "badgeColor",
+          "badgeOnColor",
+          "disabledOpacity",
+          "slottedIconFont"
+        ]
+      }
+    }
+  }
+}

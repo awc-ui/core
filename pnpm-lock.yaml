@@ -2597,6 +2597,15 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0
 
+  packages/native-compiler:
+    dependencies:
+      postcss:
+        specifier: ^8.5.28
+        version: 8.5.28
+      typescript:
+        specifier: ^5.4.0
+        version: 5.9.3
+
   packages/react:
     dependencies:
       '@stencil/react-output-target':

@@ -1,0 +1,712 @@
+{
+  "tag": "md-dialog",
+  "className": "MdDialog",
+  "properties": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "open",
+      "optional": false,
+      "description": "Whether the dialog is open"
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "headline",
+      "optional": false,
+      "description": "Headline text (or use the headline slot)"
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "icon",
+      "optional": false,
+      "description": "Icon name (Material Symbols shorthand, or use the icon slot)"
+    },
+    {
+      "name": "fullscreen",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "fullscreen",
+      "optional": false,
+      "description": "Full-screen variant"
+    },
+    {
+      "name": "scrimDismissible",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "scrim-dismissible",
+      "optional": false,
+      "description": "Whether clicking the scrim closes the dialog"
+    },
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "'en-US'",
+      "defaultValue": "en-US",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "locale",
+      "optional": false,
+      "description": "BCP-47 locale for built-in button labels (Close, Cancel, OK)."
+    },
+    {
+      "name": "closeLabel",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "close-label",
+      "optional": false,
+      "description": "Accessible label for the full-screen close button.\nLeave empty to derive from `locale`."
+    },
+    {
+      "name": "cancelLabel",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "cancel-label",
+      "optional": false,
+      "description": "Label for the default cancel action button (slot fallback).\nLeave empty to derive from `locale`."
+    },
+    {
+      "name": "okLabel",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "ok-label",
+      "optional": false,
+      "description": "Label for the default confirm action button (slot fallback).\nLeave empty to derive from `locale`."
+    },
+    {
+      "name": "divider",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "divider",
+      "optional": false,
+      "description": "Show divider between content and actions"
+    },
+    {
+      "name": "headerDivider",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "header-divider",
+      "optional": false,
+      "description": "Show divider between header and content (full-screen)"
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "animating",
+      "type": "boolean",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSlottedIcon",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSlottedHeadline",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSlottedActions",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdOpen",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdClose",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdCancel",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [
+    {
+      "name": "show",
+      "parameters": [],
+      "returnType": "inferred"
+    },
+    {
+      "name": "whenClosed",
+      "parameters": [],
+      "returnType": "Promise<void>"
+    },
+    {
+      "name": "close",
+      "parameters": [],
+      "returnType": "inferred"
+    }
+  ],
+  "slots": [
+    {
+      "name": ""
+    },
+    {
+      "name": "actions",
+      "description": "Action buttons"
+    },
+    {
+      "name": "header-action",
+      "description": "Full-screen header action (e.g. Save button)"
+    },
+    {
+      "name": "icon",
+      "description": "Custom icon (replaces icon prop)"
+    },
+    {
+      "name": "headline",
+      "description": "Custom headline content"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "actions",
+      "description": "Action buttons row"
+    },
+    {
+      "name": "cancel-button",
+      "description": "Default cancel button (slot fallback)"
+    },
+    {
+      "name": "ok-button",
+      "description": "Default confirm button (slot fallback)"
+    },
+    {
+      "name": "scrim",
+      "description": "Scrim overlay (basic only)"
+    },
+    {
+      "name": "container",
+      "description": "Dialog surface"
+    },
+    {
+      "name": "header",
+      "description": "Header area (both variants)"
+    },
+    {
+      "name": "close-button",
+      "description": "Close button (full-screen)"
+    },
+    {
+      "name": "headline",
+      "description": "Headline text"
+    },
+    {
+      "name": "divider",
+      "description": "Horizontal divider"
+    },
+    {
+      "name": "icon",
+      "description": "Icon element (basic)"
+    },
+    {
+      "name": "content",
+      "description": "Supporting text / body"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-dialog-container-color",
+      "description": "Container background"
+    },
+    {
+      "name": "--md-dialog-container-shape",
+      "description": "Container corner radius"
+    },
+    {
+      "name": "--md-dialog-headline-color",
+      "description": "Headline text color"
+    },
+    {
+      "name": "--md-dialog-content-color",
+      "description": "Supporting text color"
+    },
+    {
+      "name": "--md-dialog-icon-color",
+      "description": "Icon color"
+    },
+    {
+      "name": "--md-dialog-icon-size",
+      "description": "Icon dimensions"
+    },
+    {
+      "name": "--md-dialog-scrim-color",
+      "description": "Scrim overlay color"
+    },
+    {
+      "name": "--md-dialog-divider-color",
+      "description": "Divider color"
+    },
+    {
+      "name": "--md-dialog-z-index",
+      "description": "Surface z-index (default near int32 max)"
+    },
+    {
+      "name": "--md-dialog-scrim-z-index",
+      "description": "Scrim z-index (one below the surface)"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-dialog': true,\n          'md-dialog--open': this.open,\n          'md-dialog--fullscreen': this.fullscreen,\n          'md-dialog--animating': this.animating,\n          'md-dialog--has-icon': hasIcon,\n        }"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "!this.fullscreen && (\n          <div\n            class=\"md-dialog__scrim\"\n            part=\"scrim\"\n            aria-hidden=\"true\"\n            onClick={this.handleScrimClick}\n          ></div>\n        )"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "div",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-dialog__container"
+          },
+          {
+            "name": "part",
+            "value": "container"
+          },
+          {
+            "name": "inert",
+            "value": "!this.open || this.el.hasAttribute('data-awc-overlay-covered')"
+          },
+          {
+            "name": "role",
+            "value": "this.fullscreen ? 'dialog' : 'alertdialog'"
+          },
+          {
+            "name": "aria-modal",
+            "value": "true"
+          },
+          {
+            "name": "aria-labelledby",
+            "value": "hasHeadline ? this.headlineId : undefined"
+          },
+          {
+            "name": "aria-describedby",
+            "value": "this.contentId"
+          },
+          {
+            "name": "tabindex",
+            "value": "-1"
+          },
+          {
+            "name": "ref",
+            "value": "(el) => (this.containerEl = el!)"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "this.fullscreen && (\n            <div class=\"md-dialog__header\" part=\"header\">\n              <button\n                class=\"md-dialog__close-btn\"\n                part=\"close-button\"\n                aria-label={this.resolvedLabel(this.closeLabel, 'close')}\n                onClick={this.handleCloseClick}\n              >\n                <svg viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" fill=\"currentColor\" aria-hidden=\"true\">\n                  <path d=\"M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z\"/>\n                </svg>\n              </button>\n              {hasHeadline && (\n                <span id={this.headlineId} class=\"md-dialog__header-headline\" part=\"headline\">\n                  {this.headline}\n                </span>\n              )}\n              <slot name=\"header-action\"></slot>\n            </div>\n          )"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "this.fullscreen && this.headerDivider && (\n            <div class=\"md-dialog__divider\" part=\"divider\" aria-hidden=\"true\"></div>\n          )"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "!this.fullscreen && (\n            <div class=\"md-dialog__basic-header\" part=\"header\">\n              {/* Icon */}\n              <slot name=\"icon\">\n                {this.icon && (\n                  <span class=\"md-dialog__icon material-symbols-outlined\" part=\"icon\" aria-hidden=\"true\">\n                    {this.icon}\n                  </span>\n                )}\n              </slot>\n\n              {/* Headline */}\n              {hasHeadline && (\n                <div\n                  id={this.headlineId}\n                  class=\"md-dialog__headline\"\n                  part=\"headline\"\n                >\n                  <slot name=\"headline\">{this.headline}</slot>\n                </div>\n              )}\n            </div>\n          )"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "div",
+            "attributes": [
+              {
+                "name": "id",
+                "value": "this.contentId"
+              },
+              {
+                "name": "class",
+                "value": "md-dialog__content"
+              },
+              {
+                "name": "part",
+                "value": "content"
+              }
+            ],
+            "children": [
+              {
+                "kind": "text",
+                "value": ""
+              },
+              {
+                "kind": "element",
+                "tag": "slot",
+                "attributes": [],
+                "children": []
+              },
+              {
+                "kind": "text",
+                "value": ""
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "this.divider && (\n            <div class=\"md-dialog__divider\" part=\"divider\" aria-hidden=\"true\"></div>\n          )"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "this.renderActions()"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "ANIMATION_FRAME",
+      "severity": "warning",
+      "message": "Animation timing requires a native lifecycle adapter.",
+      "line": 121
+    },
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 191
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 191
+    },
+    {
+      "code": "SLOT_INTROSPECTION",
+      "severity": "warning",
+      "message": "assignedElements depends on browser semantics and requires a native adapter.",
+      "line": 196
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 16
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-dialog/md-dialog.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "ffe65e25944894238c710eadb509fa5d183220c2b59cbfd5c94a0261940022d6"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Dialog",
+  "category": "Containment",
+  "parent": null,
+  "description": "A modal that interrupts to get a decision. Basic or full-screen, with an optional icon and headline, a scrim, a focus trap that reaches into slotted shadow roots, body-scroll locking, and an actions row you normally slot yourself.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-dialog.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-dialog/md-dialog.tsx",
+    "css": "packages/core/src/components/md-dialog/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "open",
+        "headline",
+        "icon",
+        "fullscreen",
+        "scrimDismissible",
+        "locale",
+        "closeLabel",
+        "cancelLabel",
+        "okLabel",
+        "divider",
+        "headerDivider",
+        "density"
+      ],
+      "events": [
+        "mdOpen",
+        "mdClose",
+        "mdCancel"
+      ],
+      "methods": [
+        "show",
+        "whenClosed",
+        "close"
+      ],
+      "slots": [
+        "",
+        "actions",
+        "headline",
+        "header-action",
+        "icon"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native dialog hosted by AWCModalScope in the app's own viewport (not a platform window): basic (centred alert dialog over a scrim) and fullscreen; all thirteen properties, mdOpen/mdClose/mdCancel in the source order with null payloads, show/close/whenClosed through AWCDialogController, all five slots, ten appearance hooks and eleven typed part targets.",
+        "Shared modal layer: one owner stack for dialogs and sheets (only the top owner handles Escape/back, Tab and scrim dismissal; content under an open modal is inert; focus moves in on open and is restored on close, forwarded when a lower owner closes first) and the source z-index paint order, measured against Chrome in thirteen mixed-stack runs.",
+        "Outside an AWCModalScope the component keeps the previous platform presentation (a SwiftUI sheet / a Compose dialog window).",
+        "macOS SwiftUI/AppKit, iOS simulator (iPhone and iPad on iOS 26.3, iPhone on iOS 18.6; docs/native-parity/ios-harness.md) and Android emulator renderers are verified against the Chrome oracles; their accessibility trees are compared with Chrome's on all three platforms by tools/ax (docs/native-parity/accessibility.md). Spoken VoiceOver/TalkBack output is not automated."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "scrim",
+        "container",
+        "header",
+        "icon",
+        "headline",
+        "content",
+        "divider",
+        "actions",
+        "cancel-button",
+        "ok-button",
+        "close-button"
+      ],
+      "appearance": {
+        "api": ".awcDialogAppearance(AWCDialogAppearance)",
+        "fields": [
+          "containerColor",
+          "containerShape",
+          "headlineColor",
+          "contentColor",
+          "iconColor",
+          "iconSize",
+          "scrimColor",
+          "dividerColor",
+          "zIndex",
+          "scrimZIndex"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "open",
+        "headline",
+        "icon",
+        "fullscreen",
+        "scrimDismissible",
+        "locale",
+        "closeLabel",
+        "cancelLabel",
+        "okLabel",
+        "divider",
+        "headerDivider",
+        "density"
+      ],
+      "events": [
+        "mdOpen",
+        "mdClose",
+        "mdCancel"
+      ],
+      "methods": [
+        "show",
+        "whenClosed",
+        "close"
+      ],
+      "slots": [
+        "",
+        "actions",
+        "headline",
+        "header-action",
+        "icon"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native dialog hosted by AWCModalScope in the app's own viewport (not a platform window): basic (centred alert dialog over a scrim) and fullscreen; all thirteen properties, mdOpen/mdClose/mdCancel in the source order with null payloads, show/close/whenClosed through AWCDialogController, all five slots, ten appearance hooks and eleven typed part targets.",
+        "Shared modal layer: one owner stack for dialogs and sheets (only the top owner handles Escape/back, Tab and scrim dismissal; content under an open modal is inert; focus moves in on open and is restored on close, forwarded when a lower owner closes first) and the source z-index paint order, measured against Chrome in thirteen mixed-stack runs.",
+        "Outside an AWCModalScope the component keeps the previous platform presentation (a SwiftUI sheet / a Compose dialog window).",
+        "macOS SwiftUI/AppKit, iOS simulator (iPhone and iPad on iOS 26.3, iPhone on iOS 18.6; docs/native-parity/ios-harness.md) and Android emulator renderers are verified against the Chrome oracles; their accessibility trees are compared with Chrome's on all three platforms by tools/ax (docs/native-parity/accessibility.md). Spoken VoiceOver/TalkBack output is not automated."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "scrim",
+        "container",
+        "header",
+        "icon",
+        "headline",
+        "content",
+        "divider",
+        "actions",
+        "cancel-button",
+        "ok-button",
+        "close-button"
+      ],
+      "appearance": {
+        "api": "AWCDialogAppearanceScope(AWCDialogAppearance)",
+        "fields": [
+          "containerColor",
+          "containerShape",
+          "headlineColor",
+          "contentColor",
+          "iconColor",
+          "iconSize",
+          "scrimColor",
+          "dividerColor",
+          "zIndex",
+          "scrimZIndex"
+        ]
+      }
+    }
+  }
+}

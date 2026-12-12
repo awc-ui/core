@@ -1,0 +1,749 @@
+{
+  "tag": "md-checkbox",
+  "className": "MdCheckbox",
+  "properties": [
+    {
+      "name": "valueMissingLabel",
+      "type": "string",
+      "default": "'Please check this box if you want to proceed.'",
+      "defaultValue": "Please check this box if you want to proceed.",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value-missing-label",
+      "optional": false,
+      "description": "Localized constraint-validation message shown when `required` is unmet.\n\nA prop rather than a hardcoded string, matching md-time-picker's\n`value-missing-label`: components stay i18n-engine-agnostic and the\nconsumer localizes through its own dictionary. Native inputs get their\nmessage from the browser's locale for free; a form-associated custom\nelement supplies its own, so leaving this hardcoded would ship an\nEnglish-only form to every locale."
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "error",
+      "optional": false,
+      "description": "Show the supporting line in the error colour."
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": true,
+      "reflect": false,
+      "attribute": "error-text",
+      "optional": false,
+      "description": "Supporting / error message shown beneath the control.\n\nA checkbox previously had nowhere to put a message, so a failed `required`\ncould only surface as the browser's own validation balloon — visually\nunrelated to the field, and gone the moment you click away. This gives it\nthe same inline supporting line md-text-field has.\n\nThe host is a fixed-size touch target, so the line is positioned OUT of\nthat box rather than laid out inside it; see the CSS for why that cannot\nsimply be a flex child."
+    },
+    {
+      "name": "supportingText",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "supporting-text",
+      "optional": false,
+      "description": "Supporting text shown when there is no error."
+    },
+    {
+      "name": "checked",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "checked",
+      "optional": false,
+      "description": "Whether the checkbox is checked"
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "indeterminate",
+      "optional": false,
+      "description": "Whether the checkbox is in the indeterminate (mixed) state"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": "Disables the checkbox"
+    },
+    {
+      "name": "softDisabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "soft-disabled",
+      "optional": false,
+      "description": "Soft-disabled: disabled visuals but remains focusable for discoverability"
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "required",
+      "optional": false,
+      "description": "Whether the checkbox is required in a form"
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "name",
+      "optional": false,
+      "description": "Form name"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "'on'",
+      "defaultValue": "on",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value",
+      "optional": false,
+      "description": "Form value submitted when checked"
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "validationMessage",
+      "type": "inferred",
+      "initializer": "''"
+    },
+    {
+      "name": "invalid",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "prevChecked",
+      "type": "boolean",
+      "initializer": "false"
+    },
+    {
+      "name": "prevIndeterminate",
+      "type": "boolean",
+      "initializer": "false"
+    },
+    {
+      "name": "pressed",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "glyphEntering",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdChange",
+      "detail": "{ checked: boolean; indeterminate: boolean }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdValidityChange",
+      "detail": "{\n    valid: boolean;\n    validationMessage: string;\n    flags: Record<string, boolean>;\n  }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": false
+    }
+  ],
+  "methods": [
+    {
+      "name": "getValidity",
+      "parameters": [],
+      "returnType": "Promise<{\n    valid: boolean;\n    validationMessage: string;\n    flags: Record<string, boolean>;\n  }>"
+    },
+    {
+      "name": "checkValidity",
+      "parameters": [],
+      "returnType": "Promise<boolean>"
+    },
+    {
+      "name": "reportValidity",
+      "parameters": [],
+      "returnType": "Promise<boolean>"
+    },
+    {
+      "name": "setCustomValidity",
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "returnType": "inferred"
+    }
+  ],
+  "slots": [],
+  "cssParts": [
+    {
+      "name": "target"
+    },
+    {
+      "name": "state-layer",
+      "description": "Hover / focus / press overlay"
+    },
+    {
+      "name": "container",
+      "description": "The 18px checkbox box"
+    },
+    {
+      "name": "icon",
+      "description": "The SVG icon (checkmark or dash)"
+    },
+    {
+      "name": "supporting-text"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-checkbox-container-color",
+      "description": "Unchecked container (transparent)"
+    },
+    {
+      "name": "--md-checkbox-selected-container-color",
+      "description": "Checked / indeterminate fill"
+    },
+    {
+      "name": "--md-checkbox-outline-color",
+      "description": "Border color (unchecked)"
+    },
+    {
+      "name": "--md-checkbox-outline-width",
+      "description": "Border width"
+    },
+    {
+      "name": "--md-checkbox-icon-color",
+      "description": "Checkmark / dash color"
+    },
+    {
+      "name": "--md-checkbox-container-shape",
+      "description": "Container corner radius"
+    },
+    {
+      "name": "--md-checkbox-container-size",
+      "description": "Container size"
+    },
+    {
+      "name": "--md-checkbox-icon-size",
+      "description": "Icon size"
+    },
+    {
+      "name": "--md-checkbox-state-layer-size",
+      "description": "State-layer diameter"
+    },
+    {
+      "name": "--md-checkbox-state-layer-color",
+      "description": "State-layer color (unchecked)"
+    },
+    {
+      "name": "--md-checkbox-selected-state-layer-color",
+      "description": "State-layer color (checked/indeterminate)"
+    },
+    {
+      "name": "--md-checkbox-touch-target-size"
+    },
+    {
+      "name": "--md-checkbox-supporting-text-color"
+    },
+    {
+      "name": "--md-checkbox-error-text-color"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-checkbox': true,\n          'md-checkbox--checked': this.checked && !this.indeterminate,\n          'md-checkbox--indeterminate': this.indeterminate,\n          'md-checkbox--disabled': isEffectivelyDisabled,\n          'md-checkbox--selected': isSelected,\n          'md-checkbox--unselected': !isSelected,\n          'md-checkbox--pressed': this.pressed,\n          'md-checkbox--prev-unselected': !this.prevChecked && !this.prevIndeterminate,\n          'md-checkbox--has-support': !!supportingMessage,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "pending ? undefined : 'checkbox'"
+      },
+      {
+        "name": "aria-invalid",
+        "value": "!pending && (this.invalid || hasError) ? 'true' : undefined"
+      },
+      {
+        "name": "aria-checked",
+        "value": "pending ? undefined : this.ariaCheckedValue"
+      },
+      {
+        "name": "aria-disabled",
+        "value": "!pending && isEffectivelyDisabled ? 'true' : undefined"
+      },
+      {
+        "name": "aria-required",
+        "value": "!pending && this.required ? 'true' : undefined"
+      },
+      {
+        "name": "tabindex",
+        "value": "pending || decorative ? null : this.disabled ? '-1' : '0'"
+      },
+      {
+        "name": "onPointerDown",
+        "value": "this.handlePointerDown"
+      },
+      {
+        "name": "onPointerUp",
+        "value": "this.handlePointerUp"
+      },
+      {
+        "name": "onPointerLeave",
+        "value": "this.handlePointerUp"
+      },
+      {
+        "name": "onPointerCancel",
+        "value": "this.handlePointerUp"
+      },
+      {
+        "name": "onClick",
+        "value": "this.handleClick"
+      },
+      {
+        "name": "onKeyDown",
+        "value": "this.handleKeyDown"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "slot",
+        "attributes": [
+          {
+            "name": "name",
+            "value": "awc-browser-placeholder"
+          }
+        ],
+        "children": []
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "span",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-checkbox__target"
+          },
+          {
+            "name": "part",
+            "value": "target"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "span",
+            "attributes": [
+              {
+                "name": "class",
+                "value": "md-checkbox__ripple-layer"
+              },
+              {
+                "name": "aria-hidden",
+                "value": "true"
+              }
+            ],
+            "children": [
+              {
+                "kind": "text",
+                "value": ""
+              },
+              {
+                "kind": "element",
+                "tag": "md-ripple",
+                "attributes": [
+                  {
+                    "name": "disabled",
+                    "value": "isEffectivelyDisabled"
+                  }
+                ],
+                "children": []
+              },
+              {
+                "kind": "text",
+                "value": ""
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "span",
+            "attributes": [
+              {
+                "name": "class",
+                "value": "md-checkbox__state-layer"
+              },
+              {
+                "name": "part",
+                "value": "state-layer"
+              },
+              {
+                "name": "aria-hidden",
+                "value": "true"
+              }
+            ],
+            "children": []
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "span",
+            "attributes": [
+              {
+                "name": "class",
+                "value": "md-checkbox__container"
+              },
+              {
+                "name": "part",
+                "value": "container"
+              }
+            ],
+            "children": [
+              {
+                "kind": "text",
+                "value": ""
+              },
+              {
+                "kind": "text",
+                "value": ""
+              },
+              {
+                "kind": "element",
+                "tag": "span",
+                "attributes": [
+                  {
+                    "name": "class",
+                    "value": "md-checkbox__icon"
+                  },
+                  {
+                    "name": "part",
+                    "value": "icon"
+                  },
+                  {
+                    "name": "aria-hidden",
+                    "value": "true"
+                  }
+                ],
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": ""
+                  },
+                  {
+                    "kind": "element",
+                    "tag": "span",
+                    "attributes": [
+                      {
+                        "name": "key",
+                        "value": "this.ariaCheckedValue"
+                      },
+                      {
+                        "name": "class",
+                        "value": "{\n                'material-symbols-outlined': true,\n                'md-checkbox__glyph--entering': isSelected && this.glyphEntering,\n              }"
+                      }
+                    ],
+                    "children": [
+                      {
+                        "kind": "text",
+                        "value": ""
+                      },
+                      {
+                        "kind": "expression",
+                        "source": "this.indeterminate ? 'remove' : 'check'"
+                      },
+                      {
+                        "kind": "text",
+                        "value": ""
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "value": ""
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "supportingMessage && (\n          <span\n            id={`${this.uid}-support`}\n            ref={(el) => { this.supportEl = el; }}\n            part=\"supporting-text\"\n            role={hasError ? 'alert' : undefined}\n            class={{\n              'md-checkbox__support': true,\n              'md-checkbox__support--error': hasError,\n            }}\n          >\n            {supportingMessage}\n          </span>\n        )"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 86
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 86
+    },
+    {
+      "code": "HTML_FORM",
+      "severity": "warning",
+      "message": "HTML form association requires explicit native form state.",
+      "line": 131
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 28
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-checkbox/md-checkbox.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": true,
+    "sha256": "dff29ad2515f06ec793d5a7953d9a06d27da83924ec4a8b400fce7b32dd2cb47"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Checkbox",
+  "category": "Selection",
+  "parent": null,
+  "description": "Select none, one, or many from a related set. Tri-state (checked / unchecked / indeterminate), form-associated via ElementInternals, with the full constraint-validation API and its own supporting/error line.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-checkbox.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-checkbox/md-checkbox.tsx",
+    "css": "packages/core/src/components/md-checkbox/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "valueMissingLabel",
+        "error",
+        "errorText",
+        "supportingText",
+        "checked",
+        "indeterminate",
+        "disabled",
+        "softDisabled",
+        "required",
+        "name",
+        "value",
+        "density"
+      ],
+      "events": [
+        "mdChange",
+        "mdValidityChange"
+      ],
+      "methods": [
+        "getValidity",
+        "checkValidity",
+        "reportValidity",
+        "setCustomValidity"
+      ],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native checkbox: all twelve properties (indeterminate, error/errorText, supportingText, density 0…−4), mdChange and mdValidityChange, fourteen appearance hooks and five typed part targets.",
+        "Methods through AWCSelectionControlController: getValidity/checkValidity/reportValidity/setCustomValidity follow the source's constraint validation; reportValidity() shows the message in the supporting line and focuses the checkbox.",
+        "Click toggles (indeterminate → checked), Space once per press with the pressed pulse and a centred ripple, Enter inert; soft disabled stays focusable; the native form resets checked and indeterminate without events.",
+        "macOS SwiftUI/AppKit and Android emulator renderers are verified against the Chrome oracles; iOS runs through the simulator harness; VoiceOver/TalkBack execution remains unverified."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "target",
+        "state-layer",
+        "container",
+        "icon",
+        "supporting-text"
+      ],
+      "appearance": {
+        "api": ".awcCheckboxAppearance(AWCCheckboxAppearance)",
+        "fields": [
+          "containerColor",
+          "containerShape",
+          "containerSize",
+          "selectedContainerColor",
+          "outlineColor",
+          "outlineWidth",
+          "iconColor",
+          "iconSize",
+          "stateLayerColor",
+          "selectedStateLayerColor",
+          "stateLayerSize",
+          "touchTargetSize",
+          "supportingTextColor",
+          "errorTextColor"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "valueMissingLabel",
+        "error",
+        "errorText",
+        "supportingText",
+        "checked",
+        "indeterminate",
+        "disabled",
+        "softDisabled",
+        "required",
+        "name",
+        "value",
+        "density"
+      ],
+      "events": [
+        "mdChange",
+        "mdValidityChange"
+      ],
+      "methods": [
+        "getValidity",
+        "checkValidity",
+        "reportValidity",
+        "setCustomValidity"
+      ],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native checkbox: all twelve properties (indeterminate, error/errorText, supportingText, density 0…−4), mdChange and mdValidityChange, fourteen appearance hooks and five typed part targets.",
+        "Methods through AWCSelectionControlController: getValidity/checkValidity/reportValidity/setCustomValidity follow the source's constraint validation; reportValidity() shows the message in the supporting line and focuses the checkbox.",
+        "Click toggles (indeterminate → checked), Space once per press with the pressed pulse and a centred ripple, Enter inert; soft disabled stays focusable; the native form resets checked and indeterminate without events.",
+        "macOS SwiftUI/AppKit and Android emulator renderers are verified against the Chrome oracles; iOS runs through the simulator harness; VoiceOver/TalkBack execution remains unverified."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "target",
+        "state-layer",
+        "container",
+        "icon",
+        "supporting-text"
+      ],
+      "appearance": {
+        "api": "AWCCheckboxAppearanceScope(AWCCheckboxAppearance)",
+        "fields": [
+          "containerColor",
+          "containerShape",
+          "containerSize",
+          "selectedContainerColor",
+          "outlineColor",
+          "outlineWidth",
+          "iconColor",
+          "iconSize",
+          "stateLayerColor",
+          "selectedStateLayerColor",
+          "stateLayerSize",
+          "touchTargetSize",
+          "supportingTextColor",
+          "errorTextColor"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "tag": "md-table-expand-toggle",
+  "className": "MdTableExpandToggle",
+  "properties": [
+    {
+      "name": "buttonLabel",
+      "type": "string",
+      "default": "'Expand row'",
+      "defaultValue": "Expand row",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "button-label",
+      "optional": false,
+      "description": "Accessible label of the toggle button."
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "'chevron_right'",
+      "defaultValue": "chevron_right",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "icon",
+      "optional": false,
+      "description": "Caret icon (Material Symbols ligature). The expanded rotation still\napplies (--md-table-expand-toggle-rotation, default 90deg) — pick a\n\"collapsed-pointing\" glyph like the default chevron_right, or pair e.g.\n\"expand_circle_right\" with a custom rotation."
+    }
+  ],
+  "state": [
+    {
+      "name": "expanded",
+      "type": "boolean",
+      "initializer": "false"
+    }
+  ],
+  "events": [],
+  "methods": [],
+  "slots": [],
+  "cssParts": [],
+  "cssProperties": [
+    {
+      "name": "--md-table-expand-toggle-rotation",
+      "description": "Expanded rotation (default 90deg)"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-table-expand-toggle': true,\n          'md-table-expand-toggle--expanded': this.expanded,\n        }"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "md-icon-button",
+        "attributes": [
+          {
+            "name": "size",
+            "value": "xs"
+          },
+          {
+            "name": "icon",
+            "value": "this.icon"
+          },
+          {
+            "name": "aria-label",
+            "value": "this.buttonLabel"
+          },
+          {
+            "name": "aria-expanded",
+            "value": "this.expanded ? 'true' : 'false'"
+          },
+          {
+            "name": "onClick",
+            "value": "this.onClick"
+          }
+        ],
+        "children": []
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [],
+  "source": {
+    "file": "packages/core/src/components/md-table-expand-toggle/md-table-expand-toggle.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "bc3122d68d6d5cf23fb9706b54c689d8d1d9f07bdb4b6e49f9d1f57b0b26f9d9"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Table Expand Toggle",
+  "category": "Data Display",
+  "parent": "md-table",
+  "description": "The chevron that expands a table row. A stateless wrapper around an md-icon-button that finds its owning md-table-row, toggles it on click, and rotates with the row's expanded state.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-table-expand-toggle.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-table-expand-toggle/md-table-expand-toggle.tsx",
+    "css": "packages/core/src/components/md-table-expand-toggle/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "buttonLabel",
+        "icon"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native md-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). The row's expand toggle (mirrored caret in right-to-left layouts); outside a row it does nothing, as in the source.",
+        "Hooks through AWCTableExpandToggleAppearance.",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion)."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [],
+      "appearance": {
+        "api": ".awcTableExpandToggleAppearance(AWCTableExpandToggleAppearance)",
+        "fields": [
+          "rotation"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "buttonLabel",
+        "icon"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native md-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). The row's expand toggle (mirrored caret in right-to-left layouts); outside a row it does nothing, as in the source.",
+        "Hooks through AWCTableExpandToggleAppearance.",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion)."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [],
+      "appearance": {
+        "api": "AWCTableExpandToggleAppearanceScope(AWCTableExpandToggleAppearance)",
+        "fields": [
+          "rotation"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,267 @@
+{
+  "tag": "md-status-dot",
+  "className": "MdStatusDot",
+  "properties": [
+    {
+      "name": "state",
+      "type": "MdStatusDotState",
+      "default": "'neutral'",
+      "defaultValue": "neutral",
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "state",
+      "optional": false,
+      "description": "Presence state. Drives the dot's fill color and its corresponding\npulse-halo color (when `live` is `true`)."
+    },
+    {
+      "name": "size",
+      "type": "MdStatusDotSize",
+      "default": "'medium'",
+      "defaultValue": "medium",
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "size",
+      "optional": false,
+      "description": "Diameter preset:\n- `small`  — 8 px (pairs with `md-avatar size=\"small\"`)\n- `medium` — 12 px (pairs with `md-avatar size=\"medium\"` — default)\n- `large`  — 16 px (pairs with `md-avatar size=\"large\"`)\n\nCustom diameters are exposed via the `--md-status-dot-size` CSS\ncustom property on the host."
+    },
+    {
+      "name": "inline",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "inline",
+      "optional": false,
+      "description": "Lay the dot out in normal flow instead of as an absolutely-positioned\ncorner badge.\n\nThe default mode is the avatar badge: `position: absolute` pinned 2px\noutside its positioned parent's inline/block end, with a surface-toned\nhalo separating it from the tile beneath. That is wrong wherever the dot\nsits BESIDE something — a legend swatch, a \"Market open\" line, a status\nlabel in a table cell — where it needs to flow with the text. Without\nthis prop each such use had to wrap the dot in a `position: relative`\nspan of an explicit size AND null out both inset custom properties; miss\none and the dot hangs low and to the right, overlapping its own label.\n\n`inline` makes the host an `inline-block` in normal flow, vertically\ncentred on the text, with no halo (the halo exists to separate the dot\nfrom an avatar tile; over ordinary text it reads as a stray ring). Set\n`--md-status-dot-outline-width` to bring it back."
+    },
+    {
+      "name": "shape",
+      "type": "'rect' | 'circle'",
+      "default": "'rect'",
+      "defaultValue": "rect",
+      "options": [
+        "rect",
+        "circle"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "shape",
+      "optional": false,
+      "description": "The SHAPE of the thing the dot is anchored to.\n\nThe dot anchors to the bottom-inline-end corner of its containing block,\nwhich is right for a `rect` host — a tile, a table cell, a rounded avatar\nsquare. It is wrong for a `circle`, because a circle's bounding-box corner\nlies outside the visible shape: measured on a 40px round avatar, the\ndefault anchor left the dot's centre 5.5px clear of the rim, floating in\nthe gap with nothing behind it.\n\n`circle` puts the dot ON the rim, at the 45° point where a presence dot\nbelongs. The maths is percentage-based, so it holds at every avatar size\nwithout the dot having to be told what that size is: the rim at 45° sits\n`(1 − 1/√2) / 2 ≈ 14.6447%` of the diameter in from each edge, and half the\ndot's own size comes back off to centre it there.\n\n`rect` stays the default deliberately — it is what a dot on a tile, a card\nor a table cell wants, and changing the default would move every dot that\nalready exists."
+    },
+    {
+      "name": "live",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "live",
+      "optional": false,
+      "description": "Pulse the dot outward in its own colour. Useful for \"live now\",\n\"in a call\", \"recording\" affordances. Respects\n`prefers-reduced-motion: reduce` automatically."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "label",
+      "optional": false,
+      "description": "Optional accessible label.\n\n- When **empty** (default), the dot is exposed to AT as decorative\n  (`role=\"presentation\"` + `aria-hidden=\"true\"`) so the parent\n  element (typically an `md-avatar` or a list-item) can carry the\n  spoken status without doubling.\n- When **set** and `live` is **off**, the dot becomes `role=\"img\"` with\n  the value as its `aria-label` — a static, labelled status image.\n- When **set** and `live` is **on**, the dot becomes a `role=\"status\"`\n  live region so presence *changes* are announced as they occur. Use this\n  for standalone dots that aren't paired with another labelled element."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "motionAllowed",
+      "type": "boolean",
+      "initializer": ""
+    }
+  ],
+  "events": [],
+  "methods": [],
+  "slots": [],
+  "cssParts": [],
+  "cssProperties": [
+    {
+      "name": "--md-status-dot-size",
+      "description": "Dot diameter (overrides preset)"
+    },
+    {
+      "name": "--md-status-dot-color",
+      "description": "Dot fill color"
+    },
+    {
+      "name": "--md-status-dot-pulse-color",
+      "description": "Halo color used by the live pulse"
+    },
+    {
+      "name": "--md-status-dot-outline-color",
+      "description": "Halo outline (default surface)"
+    },
+    {
+      "name": "--md-status-dot-outline-width",
+      "description": "Halo outline width (default 2px)"
+    },
+    {
+      "name": "--md-status-dot-inset-end",
+      "description": "inline-end anchor offset (default -2px)"
+    },
+    {
+      "name": "--md-status-dot-inset-block-end",
+      "description": "block-end anchor offset (default -2px)"
+    },
+    {
+      "name": "--md-status-dot-pulse-duration",
+      "description": "Pulse animation period (default 1.6s)"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-status-dot': true,\n          [`md-status-dot--${this.state}`]: true,\n          [`md-status-dot--${this.size}`]: true,\n          // Only the circular case gets a class: `rect` is the default anchor\n          // the base rule already implements, so a `--rect` class would be a\n          // second name for \"nothing\".\n          'md-status-dot--circle': this.shape === 'circle',\n          'md-status-dot--live': this.live,\n          'md-status-dot--motion-managed': this.motionAllowed !== undefined,\n          'md-status-dot--pulse-active': this.motionAllowed === true,\n          'md-status-dot--labelled': labelled,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "role"
+      },
+      {
+        "name": "aria-label",
+        "value": "labelled ? this.label : null"
+      },
+      {
+        "name": "aria-hidden",
+        "value": "labelled ? null : 'true'"
+      }
+    ],
+    "children": []
+  },
+  "diagnostics": [],
+  "source": {
+    "file": "packages/core/src/components/md-status-dot/md-status-dot.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "03a9031ac83b237f1af85db8a1042b0ffc6a86fc2d91cb8846c99e077619bb7f"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Status Dot",
+  "category": "Communication",
+  "parent": null,
+  "description": "A presence or health indicator. A small coloured dot with six states and an optional pulse, absolutely positioned onto an avatar, a row, or any tile.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-status-dot.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-status-dot/md-status-dot.tsx",
+    "css": "packages/core/src/components/md-status-dot/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "state",
+        "size",
+        "inline",
+        "shape",
+        "live",
+        "label",
+        "density"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated SwiftUI status dot implements all seven source properties and eight typed appearance hooks. awcStatusDotOverlay uses the measured parent for logical RTL-aware rect/circle anchoring; inline uses ordinary flow. Insets combine points with fractions of parent dimensions, colors support RGB/RGBA, and pulse duration uses seconds. Live pulse respects reduced motion. Source and macOS runtime evidence are tracked separately; iOS runtime and final accessibility audit remain pending."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [],
+      "appearance": {
+        "api": "AWCStatusDotAppearance / awcStatusDotAppearance / AWCStatusDotInset / awcStatusDotOverlay",
+        "fields": [
+          "size",
+          "color",
+          "pulseColor",
+          "outlineColor",
+          "outlineWidth",
+          "insetEnd",
+          "insetBlockEnd",
+          "pulseDuration"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "density",
+        "inline",
+        "label",
+        "live",
+        "shape",
+        "size",
+        "state"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated Compose status dot implements all seven source properties and eight typed appearance hooks. AWCStatusDotHost uses the measured parent for logical RTL-aware rect/circle anchoring; inline uses ordinary flow. Insets combine dp with fractions of parent dimensions, colors support RGB/RGBA, and pulse duration uses seconds. Native layout rounds outlines to physical pixels. Source and Android runtime evidence are tracked separately; integrated Laboratory and final accessibility review remain pending."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [],
+      "appearance": {
+        "api": "AWCStatusDotAppearance / AWCStatusDotAppearanceScope / AWCStatusDotInset / AWCStatusDotHost",
+        "fields": [
+          "size",
+          "color",
+          "pulseColor",
+          "outlineColor",
+          "outlineWidth",
+          "insetEnd",
+          "insetBlockEnd",
+          "pulseDuration"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "tag": "md-chart-series",
+  "className": "MdChartSeries",
+  "properties": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "label",
+      "optional": true,
+      "description": "Series name in legends/tooltips, separate from the parent chart's title."
+    },
+    {
+      "name": "data",
+      "type": "MdChartDatum[]",
+      "default": "[]",
+      "defaultValue": [],
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "data",
+      "optional": false,
+      "description": "Y values (number/null); md-line-chart also accepts {x,y} points and [x,y] tuples. Reassign to update."
+    },
+    {
+      "name": "stroke",
+      "type": "boolean",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "stroke",
+      "optional": true,
+      "description": "Draw the series outline; unset inherits the parent chart default."
+    },
+    {
+      "name": "fill",
+      "type": "boolean",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "fill",
+      "optional": true,
+      "description": "Fill the series area; unset inherits the parent chart default."
+    },
+    {
+      "name": "range",
+      "type": "MdChartRangeDatum[]",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "range",
+      "optional": true,
+      "description": "Low/high range samples. Assign as a property and reassign to update."
+    },
+    {
+      "name": "color",
+      "type": "MdChartColorRole | string",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "color",
+      "optional": true,
+      "description": "MD color role or CSS color for this series."
+    },
+    {
+      "name": "stack",
+      "type": "string",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "stack",
+      "optional": true,
+      "description": "Stack group key, separate from the parent chart's stacking strategy."
+    },
+    {
+      "name": "curve",
+      "type": "MdChartCurve",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "curve",
+      "optional": true,
+      "description": "Per-series curve interpolation."
+    },
+    {
+      "name": "dash",
+      "type": "MdChartLineStyle",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "dash",
+      "optional": true,
+      "description": "Per-series stroke dash style."
+    },
+    {
+      "name": "seriesHidden",
+      "type": "boolean",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "series-hidden",
+      "optional": true,
+      "description": "Series visibility override. Standard DOM hidden does not hide a series."
+    },
+    {
+      "name": "connectNulls",
+      "type": "boolean",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "connect-nulls",
+      "optional": true,
+      "description": "Connect across null samples."
+    },
+    {
+      "name": "showMarks",
+      "type": "boolean",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "show-marks",
+      "optional": true,
+      "description": "Show data-point markers."
+    },
+    {
+      "name": "symbol",
+      "type": "MdChartSymbol | (string & {})",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "symbol",
+      "optional": true,
+      "description": "Marker symbol or custom path."
+    },
+    {
+      "name": "pointSymbols",
+      "type": "Record<number, MdChartSymbol | string>",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "point-symbols",
+      "optional": true,
+      "description": "Marker symbols indexed by data position. Assign as a property."
+    },
+    {
+      "name": "pointColors",
+      "type": "Record<number, MdChartColorRole | string>",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "point-colors",
+      "optional": true,
+      "description": "Colors indexed by data position. Assign as a property."
+    },
+    {
+      "name": "pointWidths",
+      "type": "Record<number, number>",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "point-widths",
+      "optional": true,
+      "description": "Bar width ratios indexed by data position. Assign as a property."
+    },
+    {
+      "name": "overlay",
+      "type": "boolean",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "overlay",
+      "optional": true,
+      "description": "Overlay bars instead of reserving a group position."
+    },
+    {
+      "name": "widthRatio",
+      "type": "number",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "width-ratio",
+      "optional": true,
+      "description": "Relative bar width for this series."
+    },
+    {
+      "name": "seriesId",
+      "type": "string",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "series-id",
+      "optional": true,
+      "description": "Stable series identity in events and legend state. Standard DOM id is unrelated."
+    },
+    {
+      "name": "yAxisIndex",
+      "type": "number",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "y-axis-index",
+      "optional": true,
+      "description": "Index of the y-axis used by this series."
+    },
+    {
+      "name": "dashAfter",
+      "type": "number",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "dash-after",
+      "optional": true,
+      "description": "Data index after which the line is dashed."
+    },
+    {
+      "name": "hollow",
+      "type": "boolean",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "hollow",
+      "optional": true,
+      "description": "Hollow point markers."
+    },
+    {
+      "name": "lineWidth",
+      "type": "number",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "line-width",
+      "optional": true,
+      "description": "Stroke width in CSS pixels."
+    },
+    {
+      "name": "markSize",
+      "type": "number",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "mark-size",
+      "optional": true,
+      "description": "Marker radius in CSS pixels."
+    }
+  ],
+  "state": [],
+  "events": [],
+  "methods": [],
+  "slots": [],
+  "cssParts": [],
+  "cssProperties": [],
+  "render": {
+    "kind": "expression",
+    "source": "null"
+  },
+  "diagnostics": [],
+  "source": {
+    "file": "packages/core/src/components/md-chart-series/md-chart-series.tsx",
+    "styleUrl": "md-chart-series.css",
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "4a9cbdd93c75d751564e573396129db629a714e86c1b07e90fe368392b99d08f"
+  },
+  "styles": [
+    {
+      "selector": ":host",
+      "context": null,
+      "declarations": [
+        {
+          "property": "display",
+          "value": "none",
+          "important": true
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Chart Series",
+  "category": "Charts",
+  "parent": "md-line-chart",
+  "description": "md-chart-series declares one series inside md-line-chart, md-area-chart, or md-bar-chart. Repeat it for multiple series. Each direct child without a named slot supplies one series, in DOM order. While any such children exist, they take precedence over the parent's existing series array; removing them all restores that array unchanged.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-chart-series.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-chart-series/md-chart-series.tsx",
+    "css": "packages/core/src/components/md-chart-series/md-chart-series.css",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "label",
+        "data",
+        "stroke",
+        "fill",
+        "range",
+        "color",
+        "stack",
+        "curve",
+        "dash",
+        "seriesHidden",
+        "connectNulls",
+        "showMarks",
+        "symbol",
+        "pointSymbols",
+        "pointColors",
+        "pointWidths",
+        "overlay",
+        "widthRatio",
+        "seriesId",
+        "yAxisIndex",
+        "dashAfter",
+        "hollow",
+        "lineWidth",
+        "markSize"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Data-only native child: use AWCNode(tag: \"md-chart-series\", properties: ...) directly inside md-line-chart, md-area-chart or md-bar-chart. It paints no view and has no standalone events.",
+        "Direct default-slot series children replace the parent series array in child order. Nested and named-slot children are ignored as series. Removing all direct series children restores the unchanged legacy array.",
+        "All 24 MdChartSeries fields are supported. seriesId maps to series.id and seriesHidden maps to series.hidden; the node id and hidden property remain element metadata. Omitted data defaults to []; explicitly supplied false, zero, empty collections/strings and null are preserved.",
+        "This declarative child is part of the local source API; published @awc-ui/core@1.1.0 still requires the legacy series array adapter."
+      ],
+      "verification": "not-device-verified"
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "label",
+        "data",
+        "stroke",
+        "fill",
+        "range",
+        "color",
+        "stack",
+        "curve",
+        "dash",
+        "connectNulls",
+        "showMarks",
+        "symbol",
+        "pointSymbols",
+        "pointColors",
+        "pointWidths",
+        "overlay",
+        "widthRatio",
+        "yAxisIndex",
+        "dashAfter",
+        "hollow",
+        "lineWidth",
+        "markSize",
+        "seriesId",
+        "seriesHidden"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Data-only direct default-slot child of md-line-chart, md-area-chart, and md-bar-chart. Authored child order replaces the parent series array while any such children exist; removing all children restores the legacy array. Missing data becomes an empty array; explicit false, zero, empty values, and null remain authored. seriesId maps to series.id and seriesHidden maps to series.hidden; node/host id and hidden are ignored as series metadata. No native layout, drawing, focus, or accessibility content is emitted."
+      ],
+      "verification": "not-device-verified"
+    }
+  }
+}

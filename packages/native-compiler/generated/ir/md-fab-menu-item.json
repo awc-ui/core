@@ -1,0 +1,432 @@
+{
+  "tag": "md-fab-menu-item",
+  "className": "MdFabMenuItem",
+  "properties": [
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "icon",
+      "optional": false,
+      "description": "Material Symbols icon name."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "label",
+      "optional": false,
+      "description": "Item label text."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": "Whether the item is disabled (removed from tab order)."
+    },
+    {
+      "name": "softDisabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "soft-disabled",
+      "optional": false,
+      "description": "Whether the item is soft-disabled (still focusable but not activatable)."
+    },
+    {
+      "name": "rovingFocusVisible",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": false,
+      "attribute": "roving-focus-visible",
+      "optional": false,
+      "description": "When `true`, paints the keyboard-focus ring even if the item does not hold DOM focus\n(e.g. arrow-key navigation drove `focusItem()`). Set by `md-fab-menu` during\nprogrammatic roving — not on initial open."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "hasSlottedIcon",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdClick",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": ""
+    },
+    {
+      "name": "icon",
+      "description": "Custom leading icon (replaces icon prop)"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "state-layer",
+      "description": "State-layer overlay"
+    },
+    {
+      "name": "icon",
+      "description": "Leading icon (fallback)"
+    },
+    {
+      "name": "label",
+      "description": "Label text wrapper"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-fab-menu-item-container-color",
+      "description": "Container background"
+    },
+    {
+      "name": "--md-fab-menu-item-label-color",
+      "description": "Label + icon color"
+    },
+    {
+      "name": "--md-fab-menu-item-icon-color",
+      "description": "Icon color override"
+    },
+    {
+      "name": "--md-fab-menu-item-icon-size",
+      "description": "Icon dimensions"
+    },
+    {
+      "name": "--md-fab-menu-item-container-shape",
+      "description": "Border-radius override"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-fab-menu-item': true,\n          'md-fab-menu-item--with-icon': hasIcon || this.hasSlottedIcon,\n          'md-fab-menu-item--disabled': effectivelyDisabled,\n          'md-fab-menu-item--roving-focus-visible': this.rovingFocusVisible,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "menuitem"
+      },
+      {
+        "name": "aria-disabled",
+        "value": "effectivelyDisabled ? 'true' : null"
+      },
+      {
+        "name": "onClick",
+        "value": "this.handleClick"
+      },
+      {
+        "name": "onKeyDown",
+        "value": "this.handleKeyDown"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "md-ripple",
+        "attributes": [
+          {
+            "name": "disabled",
+            "value": "effectivelyDisabled"
+          }
+        ],
+        "children": []
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "span",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-fab-menu-item__state-layer"
+          },
+          {
+            "name": "part",
+            "value": "state-layer"
+          },
+          {
+            "name": "aria-hidden",
+            "value": "true"
+          }
+        ],
+        "children": []
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "slot",
+        "attributes": [
+          {
+            "name": "name",
+            "value": "icon"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "hasIcon && (\n            <span class=\"md-fab-menu-item__icon material-symbols-outlined\" part=\"icon\" aria-hidden=\"true\">\n              {this.icon}\n            </span>\n          )"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "span",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-fab-menu-item__label"
+          },
+          {
+            "name": "part",
+            "value": "label"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "this.label ? this.label : <slot />"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 57
+    },
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 60
+    },
+    {
+      "code": "SLOT_INTROSPECTION",
+      "severity": "warning",
+      "message": "assignedElements depends on browser semantics and requires a native adapter.",
+      "line": 62
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 5
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-fab-menu-item/md-fab-menu-item.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "93b6ac7cd83e7a9b7e58ecd6c5a5cf1da97fe4499888bc40de63cf83511624e9"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "FAB Menu Item",
+  "category": "Actions",
+  "parent": "md-fab-menu",
+  "description": "One action row inside a md-fab-menu. An icon, a label, and a pill container. The parent menu owns opening, roving focus, and dismissal.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-fab-menu-item.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-fab-menu-item/md-fab-menu-item.tsx",
+    "css": "packages/core/src/components/md-fab-menu-item/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "icon",
+        "label",
+        "disabled",
+        "softDisabled",
+        "rovingFocusVisible",
+        "density"
+      ],
+      "events": [
+        "mdClick"
+      ],
+      "methods": [],
+      "slots": [
+        "",
+        "icon"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native menu-item renderer matches source min-height, density typography, asymmetric icon padding, gap, inherited palettes, custom glyph size, shape, ripple and focus state. Hard/soft disabled block activation while menu-driven native roving focus can still target an item as the custom Web host permits.",
+        "Public AWCNode.symbol and AWCNode.slotText support the icon slot; explicit empty/whitespace authored icon elements suppress fallback while retaining the resolved icon box. Empty label reveals authored default content. Material symbol names are decorative, and native aria-label supplies an explicit accessible name.",
+        "Native pointer, Enter/Space and accessibility emit cancelable scoped mdClick with null detail and truthful activation metadata. Canceling the custom event does not veto parent menu close; stopping propagation does. Five typed appearance fields support inherited defaults and optional nodeID-targeted local overrides without styling sibling items.",
+        "Three public parts expose actual native inspector geometry and resolved metrics. Actual macOS palette/geometry/slot/focus/input fixtures and host input/lifecycle checks are recorded in audits/md-fab-menu.md; iOS SDK/device execution is unavailable in this environment."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "state-layer",
+        "icon",
+        "label"
+      ],
+      "appearance": {
+        "api": "AWCFabMenuItemAppearance / View.awcFabMenuItemAppearance",
+        "fields": [
+          "containerColor",
+          "labelColor",
+          "iconColor",
+          "iconSize",
+          "cornerRadius"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "density",
+        "disabled",
+        "icon",
+        "label",
+        "rovingFocusVisible",
+        "softDisabled"
+      ],
+      "events": [
+        "mdClick"
+      ],
+      "methods": [],
+      "slots": [
+        "",
+        "icon"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native menu item supports all six properties, icon and fallback label slots, actual density geometry, native ripple and roving focus. Void mdClick callbacks use null; scoped event detail is an empty map with truthful activation metadata. Native text shaping remains platform-specific; runtime acceptance is recorded separately in the menu audit."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "state-layer",
+        "icon",
+        "label"
+      ],
+      "appearance": {
+        "api": "AWCFabMenuItemAppearance / AWCFabMenuItemAppearanceScope",
+        "fields": [
+          "containerColor",
+          "labelColor",
+          "iconColor",
+          "iconSize",
+          "cornerRadius"
+        ]
+      },
+      "nativeEquivalents": {
+        "SLOT_INTROSPECTION": {
+          "status": "implemented",
+          "api": "AWCSlotsScope / native subcomposition",
+          "description": "Actual authored icon content, including explicit empty Text, controls icon fallback and padding.",
+          "limitations": [
+            "Native composition replaces assignedElements."
+          ]
+        },
+        "CANCELABLE_EVENT": {
+          "status": "implemented",
+          "api": "AWCActionScope / AWCActionEvent",
+          "description": "Cancelable synchronous native delivery preserves pointer and keyboard metadata and allows propagation to the parent menu to be stopped.",
+          "limitations": [
+            "DOM MouseEvent and KeyboardEvent are not fabricated."
+          ]
+        }
+      }
+    }
+  }
+}
