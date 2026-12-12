@@ -1,0 +1,101 @@
+---
+import { getRelease, githubUrl, npmUrl } from '../../lib/release.mjs';
+import TopBar from './TopBar.astro';
+import ShowcaseRail from './ShowcaseRail.astro';
+import CTASection from '../CTASection.astro';
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+import Stack from './Stack.astro';
+import Playground from './Playground.astro';
+import Roadmap from './Roadmap.astro';
+import Features from './Features.astro';
+import BuildWithAI from './BuildWithAI.astro';
+import Waitlist from './Waitlist.astro';
+import StatsBar from '../StatsBar.astro';
+import './home.css';
+import './top-bar.css';
+
+const { version, tag } = await getRelease();
+const labUrl = import.meta.env.PUBLIC_LABORATORY_URL?.trim() || '/laboratory/';
+const laboratory = labUrl.replace(/\/?$/, '/');
+const install = laboratory + '?section=start&guide=getting-started-installation&technology=html';
+const showcases = laboratory + '?section=examples&guide=showcase-index';
+const theme = laboratory + '?section=theme&guide=theme-generator';
+const ai = laboratory + '?section=guides&guide=guides-building-with-ai';
+const resources = [
+  { title: 'Build', links: [['Installation', install], ['Components', '/components/'], ['Frameworks & SSR', '/frameworks/ssr/'], ['Design tokens', '/theming/tokens/']] },
+  { title: 'Explore', links: [['Laboratory', laboratory], ['Showcase', showcases], ['Theme generator', theme], ['Build with AI', ai]] },
+  { title: 'Resources', links: [['GitHub', githubUrl], ['npm v' + version, tag ? npmUrl+'/v/'+version : npmUrl], ['Storybook', import.meta.env.PUBLIC_STORYBOOK_URL || '/storybook/'], ['Documentation', '/getting-started/']] },
+];
+---
+
+<div class="awc-home" id="home">
+  <TopBar laboratory={laboratory} version={version} npm={tag ? npmUrl + "/v/" + version : npmUrl} />
+
+  <main data-pagefind-body>
+    <div class="intro">
+      <section class="wrap hero-row" aria-labelledby="_top">
+        <div class="intro-text">
+          <md-button variant="text" class="ai-invite" href="#ai">
+            <span slot="leading-icon"><Icon name="spark" size={17}/></span>Build any UI with AI<span slot="trailing-icon"><Icon name="chevron" size={14}/></span>
+          </md-button>
+          <h1 id="_top" data-page-title>One System.<br/><span>Every platform.</span></h1>
+          <p>Describe the interface you want. Your AI assistant can build it with AWC UI’s Material Design 3 components. Build for the web, SwiftUI, and Android, or preview Blazor.</p>
+          <div class="hero-actions">
+            <md-button variant="filled" size="md" class="action primary" href={laboratory}>
+              <span slot="leading-icon"><Icon name="lab" size={20}/></span>Open Laboratory<span slot="trailing-icon"><Icon name="arrow" size={18}/></span>
+            </md-button>
+            <md-button variant="outlined" type="button" class="install" aria-label="Copy npm install command" data-copy="npm i @awc-ui/core">
+              <span aria-hidden="true" slot="leading-icon">$</span>npm i @awc-ui/core<span slot="trailing-icon"><Icon name="copy" size={17}/><Icon name="check" size={17}/></span>
+            </md-button>
+          </div>
+          <div class="core-benefits">
+            <span><Icon name="verified" size={17}/>MIT licensed</span>
+            <span><Icon name="infinity" size={18}/>Core free forever</span>
+            <span><Icon name="accessible" size={17}/>Accessible</span>
+          </div>
+        </div>
+        <div class="art"><Stack /></div>
+      </section>
+    </div>
+
+    <StatsBar />
+    <BuildWithAI guide={ai} />
+    <Playground laboratory={laboratory} />
+    <Features theme={theme}/>
+    <section class="showcase section-space" id="showcase" aria-labelledby="showcase-title">
+      <div class="wrap section-head">
+        <div>
+          <div class="section-tag"><Icon name="app"/> Showcase</div>
+          <h2 id="showcase-title">Built with AWC UI</h2>
+        </div>
+        <md-button variant="text" class="text-link" href={showcases}>View all apps<span slot="trailing-icon"><Icon name="arrow"/></span></md-button>
+      </div>
+      <ShowcaseRail />
+      <div class="wrap resources">
+        <a href={theme}><md-card variant="outlined" full-width full-height><Icon name="layers" size={25}/><div><h3>Theme editor</h3><p>Choose a seed color and test it on live components.</p></div><Icon name="arrow"/></md-card></a>
+        <a href={ai}><md-card variant="outlined" full-width full-height><Icon name="spark" size={25}/><div><h3>Build with AI</h3><p>Connect your coding assistant to AWC UI with one command.</p></div><Icon name="arrow"/></md-card></a>
+      </div>
+    </section>
+    <Roadmap />
+    <Waitlist />
+    <CTASection install={install} />
+  </main>
+
+  <footer class="wrap home-footer">
+    <div class="footer-links">
+      <a class="wordmark" href="#home"><BrandMark size={32}/>AWC UI</a>
+      {resources.map(({title, links}) => (
+        <div><h3>{title}</h3>{links.map(([name,href]) => <a href={href}>{name}</a>)}</div>
+      ))}
+    </div>
+    <div class="legal"><span>© {new Date().getFullYear()} AWC UI</span><a href="/privacy/">Privacy</a><a href="/waitlist-terms/">Waitlist terms</a></div>
+  </footer>
+  <div class="copy-notice" role="status"></div>
+</div>
+
+<script>
+  import { initHome } from './home';
+  const page = document.querySelector<HTMLElement>('.awc-home');
+  if (page) initHome(page);
+</script>

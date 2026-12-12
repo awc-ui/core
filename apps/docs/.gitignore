@@ -11,3 +11,7 @@ node_modules/
 public/storybook/
 public/showcase/
 public/awc-runtime/
+
+# Published Laboratory test-source metadata is part of the static API.
+!public/laboratory/data/coverage/
+!public/laboratory/data/coverage/*.json

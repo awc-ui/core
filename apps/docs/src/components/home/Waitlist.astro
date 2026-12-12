@@ -1,0 +1,90 @@
+---
+import WaitlistForm from '../WaitlistForm.astro';
+import Icon from './Icon.astro';
+import './grid-highlights.css';
+import TradingGrid from './TradingGrid.astro';
+
+const highlights = [
+  { icon: 'grid', title: 'Million-row grids', text: 'Jump to any row and load data as you scroll.' },
+  { icon: 'formula', title: 'Excel-style formulas', text: 'Calculate with XLOOKUP, SUMIFS and NPV.' },
+  { icon: 'pivot', title: 'Pivot tables', text: 'Break down sales by region, product or quarter.' },
+  { icon: 'pulse', title: 'Real-time data', text: 'Watch prices and positions change as trades arrive.' },
+  { icon: 'fill', title: 'Smart fill and undo', text: 'Fill a series of dates or numbers. Undo in one step.' },
+  { icon: 'filter', title: 'Advanced filters', text: 'Combine AND and OR rules and save your view.' },
+  { icon: 'pin', title: 'Pinned rows and columns', text: 'Keep tickers and totals visible as you scroll.' },
+  { icon: 'download', title: 'CSV export', text: 'Download the data for analysis in a spreadsheet.' },
+] as const;
+---
+
+<section id="waitlist" class="waitlist-section" aria-labelledby="waitlist-heading">
+  <div class="wrap">
+    <md-card variant="outlined" class="waitlist-card">
+      <div class="waitlist-layout">
+        <div class="waitlist-intro" id="pro-tier">
+          <div class="section-tag"><Icon name="grid" size={17}/>First Pro product</div>
+          <h2 id="waitlist-heading">Grid-Pro waitlist</h2>
+          <p>A spreadsheet for your web app, powered by Rust and WebAssembly. Explore current and planned features.</p>
+          <div class="grid-highlights" role="list" aria-label="Grid-Pro features in development">
+            {highlights.map(({ icon, title, text }) => (
+              <md-card role="listitem" variant="outlined" full-width full-height class="grid-feature">
+                <div class="grid-feature-content">
+                  <span class="highlight-icon"><Icon name={icon} size={17}/></span>
+                  <div><h3>{title}</h3><p>{text}</p></div>
+                </div>
+              </md-card>
+            ))}
+          </div>
+        </div>
+
+        <div class="waitlist-signup" aria-label="Data Grid signup">
+          <WaitlistForm awcControls />
+          <md-button variant="text" class="text-link terms" href="/waitlist-terms/">Read the waitlist terms<span slot="trailing-icon"><Icon name="arrow" size={16}/></span></md-button>
+        </div>
+        <div class="trading-grid-shell"><TradingGrid /></div>
+      </div>
+    </md-card>
+  </div>
+</section>
+
+<style>
+  .waitlist-section { padding-block: clamp(52px, 6vw, 88px); }
+  .waitlist-signup .terms { margin-top: 16px; }
+  .waitlist-signup:has(:global(.awc-waitlist)) .terms { display: none; }
+  .waitlist-card {
+    --md-card-padding: 0px;
+    --md-card-container-shape: 24px;
+    display: block;
+    --md-card-container-color: var(--panel);
+    --md-card-outline-color: var(--edge);
+    --md-sys-color-on-surface: var(--ink);
+    --md-sys-color-on-surface-variant: var(--muted);
+    --md-sys-color-outline: var(--edge);
+    --md-sys-color-outline-variant: var(--line);
+    --md-sys-color-surface: var(--raised);
+    --md-sys-color-primary: var(--accent);
+    --md-sys-color-tertiary: var(--button);
+    --md-sys-color-on-tertiary: var(--button-ink);
+  }
+  .waitlist-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(300px, .82fr);
+    align-items: start;
+    gap: clamp(28px, 4vw, 56px);
+    padding: clamp(24px, 4.5vw, 58px);
+  }
+  .waitlist-intro { min-width: 0; }
+  .waitlist-intro .section-tag { padding-bottom: 12px; }
+  .waitlist-intro h2 { font-size: clamp(32px, 4vw, 49px); }
+  .waitlist-intro > p { max-width: 49ch; padding-top: 15px; color: var(--muted); line-height: 1.65; }
+  .waitlist-signup { min-width: 0; padding: clamp(18px, 2.7vw, 32px); border: 1px solid var(--line); border-radius: 18px; background: color-mix(in srgb, var(--raised) 56%, transparent); }
+  .waitlist-signup :global(.awc-waitlist) { padding: 0; border: 0; }
+  .waitlist-signup :global(.awc-waitlist h4) { font-size: 1.2rem; }
+  .trading-grid-shell { grid-column: 1 / -1; min-width: 0; }
+  @media (max-width: 900px) {
+    .waitlist-layout { grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 24px; }
+    .trading-grid-shell { grid-column: auto; }
+  }
+  @media (max-width: 390px) {
+    .waitlist-layout { padding: 18px; }
+  }
+</style>

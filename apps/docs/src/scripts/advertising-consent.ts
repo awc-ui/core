@@ -232,23 +232,39 @@ export function initializeAdvertisingConsent(): void {
 
   const root = document.createElement("div");
   root.className = "awc-advertising";
+  const homeFooter = document.querySelector<HTMLElement>(".awc-home .legal");
+  const homepage = Boolean(homeFooter);
+  if (homepage) root.classList.add("awc-advertising-home");
+  const acceptControl = homepage
+    ? '<md-button type="button" variant="outlined" aria-label="Accept advertising" data-advertising-accept>Accept</md-button>'
+    : '<button type="button" aria-label="Accept advertising" data-advertising-accept>Accept</button>';
+  const rejectControl = homepage
+    ? '<md-button type="button" variant="outlined" aria-label="Reject advertising" data-advertising-reject>Reject</md-button>'
+    : '<button type="button" aria-label="Reject advertising" data-advertising-reject>Reject</button>';
+  const closeControl = homepage
+    ? '<md-button class="awc-advertising-close" type="button" variant="text" data-advertising-close aria-label="Close advertising preferences"><svg slot="leading-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></md-button>'
+    : '<button class="awc-advertising-close" type="button" data-advertising-close aria-label="Close advertising preferences"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></button>';
+  const preferencesControl = homepage
+    ? '<md-button class="awc-advertising-preferences" type="button" variant="text" data-advertising-preferences>Advertising preferences</md-button>'
+    : '<button class="awc-advertising-preferences" type="button" data-advertising-preferences>Advertising preferences</button>';
   root.innerHTML = `<section class="awc-advertising-panel" aria-labelledby="awc-advertising-title" aria-describedby="awc-advertising-description" hidden>
     <div class="awc-advertising-copy">
       <h2 id="awc-advertising-title" tabindex="-1">Advertising preferences</h2>
       <p id="awc-advertising-description">Allow Google Ads, Meta, Reddit and LinkedIn to use advertising identifiers to measure ads and waitlist signups. Joining works either way.</p>
       <p class="awc-advertising-details">Your choice lasts up to 90 days. <a href="/privacy/#advertising-measurement" aria-label="Read about advertising and your data">Details</a></p>
     </div>
-    <div class="awc-advertising-actions"><button type="button" aria-label="Reject advertising" data-advertising-reject>Reject</button><button type="button" aria-label="Accept advertising" data-advertising-accept>Accept</button></div>
-    <button class="awc-advertising-close" type="button" data-advertising-close aria-label="Close advertising preferences">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg>
-    </button>
+    <div class="awc-advertising-actions">${rejectControl}${acceptControl}</div>
+    ${closeControl}
     <p data-advertising-status role="status" aria-live="polite"></p>
-  </section><button class="awc-advertising-preferences" type="button" data-advertising-preferences>Advertising preferences</button>`;
-  document.body.append(root);
+  </section>${preferencesControl}`;
+  (homeFooter ?? document.body).append(root);
   const panel = root.querySelector<HTMLElement>("section")!;
   const status = root.querySelector<HTMLElement>("[data-advertising-status]")!;
-  const close = root.querySelector<HTMLButtonElement>("[data-advertising-close]")!;
-  const preferences = root.querySelector<HTMLButtonElement>("[data-advertising-preferences]")!;
+  const close = root.querySelector<HTMLElement>("[data-advertising-close]")!;
+  const preferences = root.querySelector<HTMLElement>("[data-advertising-preferences]")!;
+  const onActivate = (selector: string, handler: () => void) => {
+    root.querySelector<HTMLElement>(selector)!.addEventListener(homepage ? "mdClick" : "click", handler);
+  };
   const show = (focus = false) => {
     panel.hidden = false;
     preferences.hidden = true;
@@ -306,7 +322,7 @@ export function initializeAdvertisingConsent(): void {
     if (choice.decision === "accepted") { captureMeta(); captureClicks(); loadGoogle(); }
     else stop();
   };
-  root.querySelector("[data-advertising-accept]")!.addEventListener("click", () => {
+  onActivate("[data-advertising-accept]", () => {
     if (valid(choice) && choice.decision === "accepted") { hide(); return; }
     if ([...memoryRevocations].some((token) => !queueRevocation(token))) {
       status.textContent = "Advertising stays off until your pending withdrawal can be saved or sent. You can still join the waitlist.";
@@ -330,9 +346,9 @@ export function initializeAdvertisingConsent(): void {
     apply();
     preferences.focus();
   });
-  root.querySelector("[data-advertising-reject]")!.addEventListener("click", reject);
-  preferences.addEventListener("click", () => show(true));
-  close.addEventListener("click", () => { hide(); preferences.focus(); });
+  onActivate("[data-advertising-reject]", reject);
+  onActivate("[data-advertising-preferences]", () => show(true));
+  onActivate("[data-advertising-close]", () => { hide(); preferences.focus(); });
   panel.addEventListener("keydown", (event) => {
     if (event.key === "Escape") { hide(); preferences.focus(); }
   });

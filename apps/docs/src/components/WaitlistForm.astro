@@ -1,6 +1,7 @@
 ---
-interface Props { operatorCheck?: boolean; }
+interface Props { operatorCheck?: boolean; awcControls?: boolean; }
 const requestedOperatorCheck = Astro.props.operatorCheck === true;
+const awcControls = Astro.props.awcControls === true;
 const operatorCheck = requestedOperatorCheck &&
   import.meta.env.PUBLIC_WAITLIST_SIGNUP_CHECK_ENABLED === "true" &&
   import.meta.env.CONTEXT === "production";
@@ -8,42 +9,70 @@ const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY?.trim() ?? "";
 const enabled = siteKey.length > 0 && (requestedOperatorCheck
   ? operatorCheck
   : import.meta.env.PUBLIC_WAITLIST_ENABLED === "true");
+// Only the Astro dev server provides an isolated in-memory waitlist.
+const preview = import.meta.env.DEV && awcControls && !enabled && !requestedOperatorCheck;
 ---
 
-{enabled ? (
+{enabled || preview ? (
   <section class="awc-waitlist" aria-labelledby="waitlist-title">
-    <h4 id="waitlist-title">Be first to hear about Data Grid</h4>
+    <h4 id="waitlist-title">Be first to hear about Grid-Pro</h4>
     <p class="awc-waitlist__offer" id="waitlist-offer">
       Join the waitlist for <strong>20% off your first annual Data Grid purchase</strong>.
       Redeem within the first 30 days after its commercial launch. Renewals are
       at the standard price. <a href="/waitlist-terms/">Offer details</a>.
     </p>
 
-    <p data-waitlist-fallback>
+    {preview ? (
+      <p class="awc-waitlist__preview">
+        Development signup only. Entries expire when the server restarts.
+      </p>
+    ) : <p data-waitlist-fallback>
       Signup needs JavaScript and a security check. If the form does not appear,
       enable JavaScript and reload this page.
-    </p>
+    </p>}
     <form
       class="awc-waitlist__form"
-      data-waitlist-form
-      data-sitekey={siteKey}
+      data-waitlist-form={enabled ? "" : undefined}
+      data-waitlist-preview={preview ? "" : undefined}
+      novalidate={awcControls}
+      data-sitekey={enabled ? siteKey : undefined}
       action="/api/waitlist"
       method="post"
       aria-describedby="waitlist-offer waitlist-privacy"
-      hidden
+      hidden={enabled}
     >
-      <label for="waitlist-email">Email address</label>
-      <input
-        id="waitlist-email"
-        name="email"
-        type="email"
-        autocomplete="email"
-        inputmode="email"
-        autocapitalize="none"
-        spellcheck="false"
-        maxlength="254"
-        required
-      />
+      {awcControls ? (
+        <md-text-field
+          id="waitlist-email"
+          name="email"
+          label="Email address"
+          type="email"
+          autocomplete={enabled ? "email" : "off"}
+          placeholder="you@company.com"
+          inputmode="email"
+          autocapitalize="none"
+          spellcheck="false"
+          variant="outlined"
+          density="-1"
+          required
+        ></md-text-field>
+      ) : (
+        <>
+          <label for="waitlist-email">Email address</label>
+          <input
+            id="waitlist-email"
+            name="email"
+            type="email"
+            autocomplete={enabled ? "email" : "off"}
+            placeholder="you@company.com"
+            inputmode="email"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="254"
+            required
+          />
+        </>
+      )}
       <div class="awc-waitlist__honeypot" aria-hidden="true">
         <label for="waitlist-website">Leave this field empty</label>
         <input id="waitlist-website" name="website" type="text" tabindex="-1" autocomplete="off" />
@@ -54,10 +83,23 @@ const enabled = siteKey.length > 0 && (requestedOperatorCheck
         and <a href="/waitlist-terms/">Waitlist terms</a>.
       </p>
       <div data-waitlist-challenge></div>
-      <button class="awc-waitlist__retry" type="button" data-waitlist-retry hidden>
-        Retry security check
-      </button>
-      <button class="awc-waitlist__submit" type="submit" disabled>Join the waitlist</button>
+      {awcControls ? (
+        <>
+          <md-button class="awc-waitlist__retry" type="button" variant="outlined" size="md" full-width data-waitlist-retry hidden>
+            Retry security check
+          </md-button>
+          <md-button class="awc-waitlist__submit" type="submit" variant="filled" size="md" full-width data-waitlist-submit disabled>
+            Join the waitlist
+          </md-button>
+        </>
+      ) : (
+        <>
+          <button class="awc-waitlist__retry" type="button" data-waitlist-retry hidden>
+            Retry security check
+          </button>
+          <button class="awc-waitlist__submit" type="submit" data-waitlist-submit disabled>Join the waitlist</button>
+        </>
+      )}
     </form>
     <p class="awc-waitlist__status" data-waitlist-status role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
   </section>
@@ -87,6 +129,11 @@ const enabled = siteKey.length > 0 && (requestedOperatorCheck
     margin: 0 0 0.75rem;
     font-size: 1.125rem;
     line-height: 1.4;
+  }
+
+  .awc-waitlist .awc-waitlist__preview {
+    margin-block-start: 0.75rem;
+    color: var(--md-sys-color-on-surface-variant, #49454f);
   }
 
   .awc-waitlist p,
@@ -136,6 +183,12 @@ const enabled = siteKey.length > 0 && (requestedOperatorCheck
     font-size: 1rem;
   }
 
+  .awc-waitlist md-text-field {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
   .awc-waitlist__honeypot {
     position: absolute;
     inline-size: 1px;
@@ -156,12 +209,12 @@ const enabled = siteKey.length > 0 && (requestedOperatorCheck
     cursor: pointer;
   }
 
-  .awc-waitlist__submit {
+  .awc-waitlist button.awc-waitlist__submit {
     background: var(--md-sys-color-tertiary, #7d5260);
     color: var(--md-sys-color-on-tertiary, #fff);
   }
 
-  .awc-waitlist__submit:hover:not(:disabled) {
+  .awc-waitlist button.awc-waitlist__submit:hover:not(:disabled) {
     box-shadow: var(--md-sys-elevation-2, 0 2px 6px #0003);
   }
 
@@ -169,6 +222,16 @@ const enabled = siteKey.length > 0 && (requestedOperatorCheck
     border-color: var(--md-sys-color-outline, #79747e);
     background: transparent;
     color: var(--md-sys-color-primary, #6750a4);
+  }
+
+  .awc-waitlist md-button.awc-waitlist__submit {
+    --md-button-container-color: var(--md-sys-color-tertiary, #7d5260);
+    --md-button-label-color: var(--md-sys-color-on-tertiary, #fff);
+  }
+
+  .awc-waitlist md-button.awc-waitlist__retry {
+    --md-button-outline-color: var(--md-sys-color-outline, #79747e);
+    --md-button-label-color: var(--md-sys-color-primary, #6750a4);
   }
 
   .awc-waitlist button:disabled {

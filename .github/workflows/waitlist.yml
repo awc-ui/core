@@ -73,6 +73,10 @@ jobs:
         with:
           node-version: 22
       - run: pnpm install --frozen-lockfile
+      - name: Build the AWC runtime and theme for the signup and legal page tests
+        run: |
+          pnpm --filter @awc-ui/theme build
+          pnpm --filter @awc-ui/core build:dev
       - name: Install the browser for isolated waitlist UI tests
         run: pnpm exec playwright install --with-deps chromium
       - name: Test HTTP, consent, database concurrency, delivery, and release guards

@@ -1,0 +1,16 @@
+---
+import FeatureShowcase from '../FeatureShowcase.astro';
+
+interface Props { theme: string; }
+const { theme } = Astro.props;
+---
+
+<section id="features" class="features-section" aria-labelledby="features-title">
+  <div class="wrap section-space">
+    <FeatureShowcase theme={theme}/>
+  </div>
+</section>
+
+<style>
+  .features-section { background: color-mix(in srgb,var(--panel) 46%,var(--bg)); border-block: 1px solid var(--line); }
+</style>

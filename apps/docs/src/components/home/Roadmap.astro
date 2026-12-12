@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+
+const active = [
+  { title: 'Grid-Pro', icon: 'grid' },
+  { title: 'Scheduler-Pro', icon: 'calendar' },
+] as const;
+const next = [
+  { title: 'Carousel', icon: 'carousel', paid: false },
+  { title: 'API prefix migration', icon: 'code', paid: false },
+  { title: 'Charts-Pro', icon: 'chart', paid: true },
+  { title: 'Chat-Pro', icon: 'chat', paid: true },
+  { title: 'Uploader-Pro', icon: 'upload', paid: true },
+  { title: 'Tree-Pro', icon: 'tree', paid: true },
+  { title: 'Viewer-Pro', icon: 'viewer', paid: true },
+] as const;
+---
+<section id="roadmap" class="roadmap" aria-labelledby="roadmap-title">
+  <div class="wrap section-space">
+    <div class="section-head">
+      <div>
+        <div class="section-tag"><Icon name="route"/>Roadmap</div>
+        <h2 id="roadmap-title">What’s next for AWC UI</h2>
+      </div>
+      <md-button variant="text" class="text-link" href="https://github.com/awc-ui/core/issues">Discuss on GitHub<span slot="trailing-icon"><Icon name="external"/></span></md-button>
+    </div>
+    <div class="milestones">
+      <div class="building">
+        <h3>In progress</h3>
+        <ul>
+          {active.map(({title, icon}) =>
+            <li><span class="tile-icon"><Icon name={icon} size={22}/></span>{title}
+              <md-badge class="tier" value="Paid"></md-badge><md-status-dot inline state="online" size="small" aria-hidden="true"></md-status-dot>
+            </li>
+          )}
+        </ul>
+        <md-button variant="text" class="text-link" href="#waitlist">Grid-Pro waitlist<span slot="trailing-icon"><Icon name="arrow"/></span></md-button>
+      </div>
+      <div class="upcoming">
+        <h3>Next</h3>
+        <ul>
+          {next.map(({title, icon, paid}) =>
+            <li><Icon name={icon}/><span>{title}{icon === 'code' && <small>md-* → awc-*</small>}</span>
+              <md-badge class:list={['tier', { free: !paid }]} value={paid ? 'Paid' : 'Free'}></md-badge>
+            </li>
+          )}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

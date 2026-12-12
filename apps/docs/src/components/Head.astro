@@ -36,21 +36,10 @@
  */
 import Default from '@astrojs/starlight/components/Head.astro';
 import GoogleTag from './GoogleTag.astro';
-import heroMarkup from './HeroSection.astro?raw';
-import { getHeroRuntimePreloads } from '../lib/runtime-preloads';
-
-// Server-only raw imports: resolve Stencil's current hashed chunks at build
-// time. sync-runtime copies this same production build to /awc-runtime/.
-// None of these source strings are included in the page's client JavaScript.
-const runtimeModules = import.meta.glob<string>(
-  '../../../../packages/core/dist/md3/*.js',
-  { eager: true, query: '?raw', import: 'default' },
-);
 
 const { entry, head, lang } = Astro.locals.starlightRoute;
 const pathname = Astro.url.pathname;
 const isHome = pathname === '/';
-const heroPreloads = isHome ? getHeroRuntimePreloads(runtimeModules, heroMarkup) : [];
 const isNotFound = pathname === '/404/';
 const componentMatch = pathname.match(/^\/components\/([^/]+)\/$/);
 const canonical = String(
@@ -111,9 +100,20 @@ const articleJsonLd = !isHome && !isNotFound
 <Default><slot /></Default>
 <GoogleTag />
 
-{/* Begin the above-the-fold component requests during HTML parsing instead
-    of waiting for the lazy bootstrap to discover each connected element. */}
-{heroPreloads.map((href) => <link rel="modulepreload" href={href} />)}
+<script is:inline>
+  try {
+    const saved = JSON.parse(localStorage.getItem('awc-component-studio-theme-v1') || 'null');
+    if (saved?.version === 1 && (saved.mode === 'light' || saved.mode === 'dark')) {
+      document.documentElement.dataset.theme = saved.mode;
+    } else if (location.pathname === '/' && localStorage.getItem('starlight-theme') === null) {
+      document.documentElement.dataset.theme = 'dark';
+    }
+  } catch {}
+</script>
+
+{/* Preload the loader and let it discover the
+    component chunks used further down the page in the live playground. */}
+{isHome && <link rel="modulepreload" href="/awc-runtime/md3/md3.esm.js" />}
 
 <meta
   name="robots"

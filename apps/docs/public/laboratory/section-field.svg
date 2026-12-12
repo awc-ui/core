@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1040" viewBox="0 0 1440 1040" fill="none">
+  <defs>
+    <!-- Extend the same two projection axes through the margins of the page. -->
+    <linearGradient id="gutter">
+      <stop stop-color="white" stop-opacity=".87"/>
+      <stop offset=".2" stop-color="white" stop-opacity=".38"/>
+      <stop offset=".39" stop-color="white" stop-opacity=".08"/>
+      <stop offset=".65" stop-color="white" stop-opacity=".08"/>
+      <stop offset=".85" stop-color="white" stop-opacity=".55"/>
+      <stop offset="1" stop-color="white" stop-opacity=".8"/>
+    </linearGradient>
+    <linearGradient id="plane" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="white" stop-opacity=".21"/>
+      <stop offset="1" stop-color="white" stop-opacity=".015"/>
+    </linearGradient>
+    <mask id="field"><path d="M0 0h1440v1040H0z" fill="url(#gutter)"/></mask>
+    <g id="point" stroke-width=".7">
+      <path d="M-8 0H8M0-8V8" stroke-opacity=".62"/>
+      <circle r="2" fill="white" stroke="none" fill-opacity=".72"/>
+    </g>
+    <g id="keys">
+      <rect width="66" height="66" rx="19"/>
+      <rect x="82" width="66" height="66" rx="19"/>
+      <rect x="164" width="66" height="66" rx="19"/>
+    </g>
+    <g id="connector" stroke-linecap="round">
+      <path d="M0 0V70" stroke-opacity=".36"/>
+      <circle r="2.4" fill="white" fill-opacity=".6" stroke="none"/>
+      <circle cy="70" r="3" stroke-opacity=".52"/>
+    </g>
+  </defs>
+  <g mask="url(#field)" stroke="white" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width=".8" stroke-opacity=".27">
+      <path d="M-72 38 460 183m-540 54L425-37M-64 592l587-319M-72 864l642 174M84 763l456 124"/>
+      <path d="M1010 154l520 141m-550 320 560-304m-648 68 609 165m-625 424 603-327M906 826l600 163"/>
+      <path stroke-dasharray="3 8" d="M-20 354 443 480m-381 227 476-258M980 535l508 138M920 734l528-287"/>
+    </g>
+    <use href="#point" x="138" y="95"/>
+    <use href="#point" x="189" y="455"/>
+    <use href="#point" x="1306" y="219"/>
+    <use href="#point" x="1324" y="428"/>
+    <use href="#point" x="1193" y="904"/>
+    <use href="#point" x="224" y="780"/>
+    <!-- A small exploded grid with independent keys and registration lines. -->
+    <g transform="matrix(.92 .25 -.7 .38 68 238)">
+      <rect width="326" height="250" rx="48" stroke-opacity=".29" fill="white" fill-opacity=".04"/>
+      <rect x="18" y="18" width="290" height="214" rx="37" stroke-opacity=".15"/>
+    </g>
+    <g transform="matrix(.92 .25 -.7 .38 68 202)">
+      <rect width="326" height="250" rx="48" stroke-opacity=".55" fill="url(#plane)"/>
+      <use href="#keys" x="48" y="51" fill="white" fill-opacity=".06" stroke-opacity=".37"/>
+      <use href="#keys" x="48" y="133" fill="white" fill-opacity=".11" stroke-opacity=".42"/>
+    </g>
+    <g transform="matrix(.92 .25 -.7 .38 68 183)">
+      <rect x="130" y="51" width="66" height="66" rx="19" fill="url(#plane)" stroke-opacity=".74"/>
+      <path d="M151 84h24m-12-12v24" stroke-opacity=".6"/>
+    </g>
+    <use href="#connector" x="51" y="369"/>
+    <use href="#connector" x="248" y="301"/>
+    <!-- Concentric controls and a second offset surface on the opposite edge. -->
+    <g transform="matrix(.92 .25 -.7 .38 1325 520)">
+      <rect width="288" height="254" rx="55" stroke-opacity=".37"/>
+      <circle cx="144" cy="127" r="86" stroke-opacity=".3"/>
+    </g>
+    <g transform="matrix(.92 .25 -.7 .38 1325 485)">
+      <rect width="288" height="254" rx="55" fill="url(#plane)" stroke-opacity=".66"/>
+      <rect x="18" y="18" width="252" height="218" rx="40" stroke-opacity=".18"/>
+      <circle cx="144" cy="127" r="82" stroke-opacity=".52"/>
+      <circle cx="144" cy="127" r="56" fill="white" fill-opacity=".095" stroke-opacity=".41"/>
+      <path d="M144 45a82 82 0 0 1 71 123" stroke-width="9" stroke-opacity=".15"/>
+      <path d="M144 127l54-55" stroke-opacity=".78"/>
+      <circle cx="144" cy="127" r="9" stroke-opacity=".46" fill="white" fill-opacity=".15"/>
+    </g>
+    <use href="#connector" x="1213" y="581"/>
+    <use href="#connector" x="1378" y="658"/>
+    <!-- Lower left horizontal module. -->
+    <g transform="matrix(.92 .25 -.7 .38 102 816)">
+      <rect width="332" height="146" rx="46" stroke-opacity=".36"/>
+    </g>
+    <g transform="matrix(.92 .25 -.7 .38 102 791)">
+      <rect width="332" height="146" rx="46" stroke-opacity=".68" fill="url(#plane)"/>
+      <circle cx="77" cy="73" r="38" stroke-opacity=".4" fill="white" fill-opacity=".12"/>
+      <path d="M142 60h132m-132 26h83" stroke-opacity=".56"/>
+      <path d="m60 73 12 12 24-24" stroke-opacity=".6"/>
+    </g>
+    <path d="M1424 847l-234 127m-74-90 248 68" stroke-opacity=".27"/>
+  </g>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" fill="none">
+  <defs>
+    <linearGradient id="fade" x1="190" y1="250" x2="820" y2="85" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".36" stop-color="white" stop-opacity=".45"/>
+      <stop offset=".72" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="plane" x1="60" y1="0" x2="380" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity=".28"/>
+      <stop offset="1" stop-color="white" stop-opacity=".035"/>
+    </linearGradient>
+    <mask id="drawing"><path fill="url(#fade)" d="M0 0h900v420H0z"/></mask>
+  </defs>
+  <g mask="url(#drawing)" stroke="white" stroke-width="1" stroke-linejoin="round">
+    <!-- Layered chip, pin banks, and routed signals on the upper surface. -->
+    <g transform="matrix(.92 .25 -.7 .38 484 58)">
+      <rect width="392" height="252" rx="48" fill="white" fill-opacity=".04" stroke-opacity=".38"/>
+      <rect x="20" y="20" width="352" height="212" rx="38" stroke-opacity=".16"/>
+    </g>
+    <g transform="matrix(.92 .25 -.7 .38 484 35)">
+      <rect width="392" height="252" rx="48" fill="white" fill-opacity=".07" stroke-opacity=".5"/>
+    </g>
+    <g transform="matrix(.92 .25 -.7 .38 484 12)" stroke-linecap="round">
+      <rect width="392" height="252" rx="48" fill="url(#plane)" stroke-opacity=".87"/>
+      <rect x="21" y="21" width="350" height="210" rx="36" stroke-opacity=".22"/>
+      <g stroke-opacity=".43">
+        <path d="M37 69h28l23 24h37M37 91h23l22 24h43m-88 17h88m-88 31h29l19-14h40m-88 39h43l22-21h23"/>
+        <path d="M267 92h29l23-23h36m-88 46h42l18-24h28m-88 41h88m-88 17h36l26 15h26m-88 3h26l28 22h34"/>
+        <path d="M149 63V49l-14-14m35 28V37m25 26V38m24 25V37m24 26V48l14-13m-108 151v14l-14 16m35-30v29m25-29v29m24-29v29m24-29v15l14 15"/>
+      </g>
+      <g fill="white" fill-opacity=".27" stroke-opacity=".5">
+        <circle cx="37" cy="69" r="3"/><circle cx="37" cy="91" r="3"/><circle cx="37" cy="132" r="3"/><circle cx="37" cy="163" r="3"/><circle cx="37" cy="188" r="3"/>
+        <circle cx="355" cy="69" r="3"/><circle cx="355" cy="91" r="3"/><circle cx="355" cy="132" r="3"/><circle cx="355" cy="164" r="3"/><circle cx="355" cy="189" r="3"/>
+        <circle cx="135" cy="35" r="3"/><circle cx="195" cy="38" r="3"/><circle cx="257" cy="35" r="3"/>
+        <circle cx="135" cy="216" r="3"/><circle cx="195" cy="215" r="3"/><circle cx="257" cy="216" r="3"/>
+      </g>
+      <g stroke-width="2.5" stroke-opacity=".49">
+        <path d="M117 93h15m-15 22h15m-15 17h15m-15 17h15m-15 18h15m128-74h15m-15 22h15m-15 17h15m-15 17h15m-15 18h15"/>
+        <path d="M149 56v15m21-15v15m25-15v15m24-15v15m24-15v15m-94 108v15m21-15v15m25-15v15m24-15v15m24-15v15"/>
+      </g>
+      <rect x="129" y="69" width="143" height="123" rx="22" fill="white" fill-opacity=".05" stroke-opacity=".4"/>
+      <rect x="125" y="63" width="142" height="123" rx="22" fill="white" fill-opacity=".2" stroke-opacity=".84"/>
+      <rect x="139" y="77" width="114" height="95" rx="17" fill="url(#plane)" stroke-opacity=".4"/>
+      <path d="M151 102v-9h9m72 0h9v9m0 44v9h-9m-72 0h-9v-9" stroke-opacity=".4"/>
+      <path d="M195 82q6 29 13 35 6 6 31 8-25 2-31 8-7 6-13 34-6-28-12-34-7-6-32-8 25-2 32-8 6-6 12-35z" fill="white" fill-opacity=".41" stroke-opacity=".82"/>
+      <path d="M226 94q2 9 10 11-8 1-10 10-2-9-10-10 8-2 10-11zm-53 40q1 7 8 8-7 2-8 8-2-6-8-8 6-1 8-8z" fill="white" fill-opacity=".34" stroke-opacity=".45"/>
+    </g>
+    <!-- Small projected terminal and assembly alignment marks. -->
+    <g transform="matrix(.92 .25 -.7 .38 302 158)" stroke-linecap="round">
+      <rect y="38" width="230" height="168" rx="40" stroke-opacity=".3"/>
+      <rect y="18" width="230" height="168" rx="40" fill="white" fill-opacity=".045" stroke-opacity=".4"/>
+      <rect width="230" height="168" rx="40" fill="url(#plane)" stroke-opacity=".7"/>
+      <rect x="40" y="34" width="151" height="85" rx="19" fill="white" fill-opacity=".14" stroke-opacity=".52"/>
+      <path d="M40 56h151m-136-11h4m9 0h4m9 0h4M61 72l13 11-13 11m24 2h24m-55 38h51m15 0h47" stroke-opacity=".39"/>
+      <path d="M157 66q2 11 13 13-11 2-13 13-2-11-13-13 11-2 13-13z" fill="white" fill-opacity=".24" stroke-opacity=".53"/>
+    </g>
+    <g stroke-width=".7" stroke-opacity=".22">
+      <path d="m348 116 461 125M239 275 668 42M498 321l224-121"/>
+      <path d="M738 178v80m-5-58h10M426 264v44m-5-22h10"/>
+    </g>
+    <g fill="white" stroke="none" fill-opacity=".65">
+      <circle cx="738" cy="200" r="2"/><circle cx="426" cy="286" r="2"/>
+    </g>
+  </g>
+</svg>

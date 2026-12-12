@@ -11,6 +11,18 @@ reduces automated abuse but does not establish ownership of the submitted email.
 There is no payment, license issuance, public discount code, or commerce account
 creation in this feature.
 
+## Local form testing
+
+With the public signup settings unset, Astro dev serves the landing page’s
+`/api/waitlist` on localhost. This development route accepts same-origin
+requests only and retains a keyed digest of each normalized address until the
+dev server stops. It sends no mail or advertising events and never contacts the
+production database. Use an address such as `demo@example.invalid`.
+
+The dev route is excluded from static builds. A production signup still
+requires the published Turnstile site key, public signup flag and the Netlify
+production configuration described below.
+
 ## Optional advertising measurement
 
 Measurement is separate from email consent. The browser asks before loading the

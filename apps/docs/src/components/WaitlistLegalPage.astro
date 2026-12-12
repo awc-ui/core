@@ -1,5 +1,6 @@
 ---
 import GoogleTag from './GoogleTag.astro';
+import StandaloneTheme from './StandaloneTheme.astro';
 interface Props { title: string; description: string; noindex?: boolean; }
 const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://awc-ui.dev').href;
@@ -39,6 +40,7 @@ const jsonLd = JSON.stringify({
     <GoogleTag sensitive={noindex} />
   </head>
   <body>
+    <StandaloneTheme />
     <main>
       <a href="/">AWC UI</a>
       <h1>{title}</h1>
@@ -49,9 +51,9 @@ const jsonLd = JSON.stringify({
 </html>
 <style>
   :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
-  body { margin: 0; background: light-dark(#fffbfe, #141218); color: light-dark(#1d1b20, #e6e0e9); }
+  body { margin: 0; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); }
   main { max-width: 46rem; padding: 3rem 1.25rem; margin-inline: auto; line-height: 1.7; }
-  a { color: light-dark(#6750a4, #d0bcff); text-underline-offset: 0.2em; }
+  a { color: var(--md-sys-color-primary); text-underline-offset: 0.2em; }
   a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
   h1 { line-height: 1.2; }
   :global(h2) { margin-top: 2rem; line-height: 1.35; }

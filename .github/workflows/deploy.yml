@@ -41,6 +41,7 @@ jobs:
       # These are public build settings, never runtime credentials. PR artifacts
       # cannot activate the production signup form, regardless of repository vars.
       CONTEXT: ${{ github.event_name == 'pull_request' && 'deploy-preview' || 'production' }}
+      PUBLIC_LABORATORY_URL: ${{ vars.PUBLIC_LABORATORY_URL }}
       PUBLIC_WAITLIST_ENABLED: ${{ github.event_name != 'pull_request' && vars.PUBLIC_WAITLIST_ENABLED == 'true' && 'true' || 'false' }}
       PUBLIC_WAITLIST_SIGNUP_CHECK_ENABLED: ${{ github.event_name != 'pull_request' && vars.PUBLIC_WAITLIST_SIGNUP_CHECK_ENABLED == 'true' && 'true' || 'false' }}
       PUBLIC_META_MEASUREMENT_ENABLED: ${{ github.event_name != 'pull_request' && vars.PUBLIC_META_MEASUREMENT_ENABLED == 'true' && 'true' || 'false' }}

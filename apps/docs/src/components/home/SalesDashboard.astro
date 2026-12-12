@@ -1,0 +1,489 @@
+---
+const categories = [
+  { id: 'apparel', label: 'Apparel', color: 'primary', share: 0.31 },
+  { id: 'home', label: 'Home', color: 'secondary', share: 0.24 },
+  { id: 'beauty', label: 'Beauty', color: 'tertiary', share: 0.18 },
+  { id: 'tech', label: 'Tech', color: 'error', share: 0.17 },
+  { id: 'accessories', label: 'Accessories', color: 'success', share: 0.10 },
+];
+
+const orders = [
+  { customer: 'Olivia Chen', item: 'Field jacket', channel: 'web', amount: 248, time: '2 min ago', status: 'Paid' },
+  { customer: 'Mateo Silva', item: 'Ceramic set', channel: 'retail', amount: 186, time: '8 min ago', status: 'Paid' },
+  { customer: 'Ava Patel', item: 'Daily planner', channel: 'web', amount: 64, time: '14 min ago', status: 'Packing' },
+  { customer: 'Noah Williams', item: 'Arc lamp', channel: 'web', amount: 320, time: '21 min ago', status: 'Paid' },
+  { customer: 'Isla Martin', item: 'Everyday tee', channel: 'retail', amount: 58, time: '32 min ago', status: 'Paid' },
+];
+---
+
+<div class="sales-dashboard" data-sales-dashboard>
+  <header class="sales-toolbar">
+    <div class="sales-brand">
+      <span class="sales-brand-icon" aria-hidden="true"><svg class="sales-icon" viewBox="0 0 24 24"><path d="M3 10.5h18l-1.6-6H4.6L3 10.5Z"/><path d="M4 10.5v9h16v-9M9 19.5v-6h6v6M3 10.5c0 1.4 1 2.5 2.3 2.5s2.3-1.1 2.3-2.5c0 1.4 1 2.5 2.4 2.5s2.4-1.1 2.4-2.5c0 1.4 1 2.5 2.4 2.5s2.4-1.1 2.4-2.5c0 1.4 1 2.5 2.3 2.5s2.3-1.1 2.3-2.5"/></svg></span>
+      <div><strong>Northstar</strong><span>Sales overview</span></div>
+    </div>
+      <div class="sales-controls">
+      <md-segmented-button-set data-period aria-label="Reporting period" density="-2">
+        <md-segmented-button value="7" label="7D" no-checkmark selected></md-segmented-button>
+        <md-segmented-button value="30" label="30D" no-checkmark></md-segmented-button>
+        <md-segmented-button value="90" label="90D" no-checkmark></md-segmented-button>
+      </md-segmented-button-set>
+      <md-select class="channel-select" data-channel label="Channel" value="all" density="-2">
+        <md-select-option value="all" label="All channels">All channels</md-select-option>
+        <md-select-option value="web" label="Online">Online</md-select-option>
+        <md-select-option value="retail" label="Retail">Retail</md-select-option>
+      </md-select>
+      <md-button data-export variant="text" size="sm" icon="download" aria-label="Export sales summary">Export</md-button>
+    </div>
+  </header>
+
+  <div class="sales-content">
+    <div class="sales-heading">
+      <div><h3>Good morning, Alex <span aria-hidden="true">✦</span></h3><p><span data-range-name>Last 7 days</span><i>·</i><span data-range-dates>Jun 10–16, 2025</span></p></div>
+      <div class="sales-updated"><span class="sales-live-dot"></span><span>Updated just now</span></div>
+    </div>
+
+    <section class="sales-metrics" aria-label="Sales performance">
+      <md-card variant="outlined" class="sales-metric sales-metric--revenue">
+        <div class="metric-top"><span>Total revenue</span><svg class="sales-icon metric-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 15h3"/><path d="M16 12.5c-.9-.8-2.6-.4-2.6.7 0 1.2 2.6.8 2.6 2 0 1-1.6 1.5-2.7.7M14.7 11.6v5.1"/></svg></div>
+        <strong data-metric="revenue">$127,100</strong>
+        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="revenue" label="↑ 12.8%"></md-chip><span>vs. previous period</span></div>
+        <md-sparkline data-spark="revenue" variant="area" color="primary" height="28px" show-tooltip="false" aria-label="Revenue trend"></md-sparkline>
+      </md-card>
+      <md-card variant="outlined" class="sales-metric">
+        <div class="metric-top"><span>Orders</span><svg class="sales-icon metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1.2 12H3.8L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></div>
+        <strong data-metric="orders">1,344</strong>
+        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="orders" label="↑ 8.2%"></md-chip><span>vs. previous period</span></div>
+        <md-sparkline data-spark="orders" variant="line" color="secondary" height="28px" show-tooltip="false" aria-label="Orders trend"></md-sparkline>
+      </md-card>
+      <md-card variant="outlined" class="sales-metric">
+        <div class="metric-top"><span>Avg. order value</span><svg class="sales-icon metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8v-17Z"/><path d="M9 8h6M9 11.5h6M9 15h3"/></svg></div>
+        <strong data-metric="average">$94.57</strong>
+        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="average" label="↑ 4.3%"></md-chip><span>vs. previous period</span></div>
+        <md-sparkline data-spark="average" variant="line" color="tertiary" height="28px" show-tooltip="false" aria-label="Average order value trend"></md-sparkline>
+      </md-card>
+      <md-card variant="outlined" class="sales-metric">
+        <div class="metric-top"><span>Conversion</span><svg class="sales-icon metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 11 11-5 .6 2.8 5-2.4 1.3-2.8-5L6 20 5 3Z"/><path d="m16.5 4 .5-2M20 8l2-1M18.5 12l2 1"/></svg></div>
+        <strong data-metric="conversion">3.42%</strong>
+        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="conversion" label="↑ 0.4 pp"></md-chip><span>vs. previous period</span></div>
+        <md-sparkline data-spark="conversion" variant="line" color="success" height="28px" show-tooltip="false" aria-label="Conversion trend"></md-sparkline>
+      </md-card>
+    </section>
+
+    <div class="sales-charts">
+      <md-card variant="outlined" class="sales-panel sales-revenue">
+        <div class="panel-heading">
+          <div><span class="panel-kicker">Performance</span></div>
+          <label class="compare-control"><md-switch data-compare selected density="-3" aria-label="Compare with previous period"></md-switch><span>Compare</span></label>
+        </div>
+        <div class="chart-summary"><strong data-chart-total>$127.1k</strong><span><b data-chart-delta>↑ 12.8%</b><i>vs. previous period</i></span></div>
+        <md-area-chart data-revenue-chart label="Revenue over time" height="190px" curve="monotone" stack="none" grid="horizontal" legend="none" tooltip="axis"></md-area-chart>
+        <div class="chart-legend"><span><i class="legend-dot legend-dot--current"></i>This period</span><span data-previous-legend><i class="legend-dot legend-dot--previous"></i>Previous period</span><span class="chart-unit">USD</span></div>
+      </md-card>
+
+      <md-card variant="outlined" class="sales-panel sales-mix">
+        <div class="panel-heading"><div><span class="panel-kicker">What sells</span></div></div>
+        <div class="mix-layout">
+          <div class="donut-wrap">
+            <md-pie-chart data-category-chart label="Revenue by category" inner-radius="70%" outer-radius="90%" padding-angle="2" legend="none" show-labels="false" highlight="slice" height="172px"></md-pie-chart>
+            <div class="donut-center"><span>Gross sales</span><strong data-mix-total>$127k</strong></div>
+          </div>
+          <div class="category-legend" role="group" aria-label="Choose a category to explore top products">
+            {categories.map(category => (
+              <md-button variant="text" size="xs" class="category-row" toggle data-category-filter={category.id}>
+                <span class={`category-dot category-dot--${category.color}`} aria-hidden="true"></span><span class="category-label">{category.label}</span><strong data-category-value={category.id}>$39.4k</strong>
+              </md-button>
+            ))}
+          </div>
+        </div>
+      </md-card>
+    </div>
+
+    <div class="sales-bottom">
+      <md-card variant="outlined" class="sales-panel sales-products">
+        <div class="panel-heading"><div><span class="panel-kicker">Merchandising</span></div><span class="panel-caption">By revenue</span></div>
+        <md-bar-chart data-product-chart label="Top products by revenue" layout="horizontal" height="154px" legend="none" grid="none" show-labels tooltip="item"></md-bar-chart>
+      </md-card>
+
+      <md-card variant="outlined" class="sales-panel sales-orders">
+        <div class="panel-heading"><div><span class="panel-kicker">Live activity</span><h4>Recent orders</h4></div>
+          <md-segmented-button-set data-order-sort aria-label="Sort recent orders" density="-3">
+            <md-segmented-button value="recent" label="Recent" no-checkmark selected></md-segmented-button>
+            <md-segmented-button value="amount" label="Value" no-checkmark></md-segmented-button>
+          </md-segmented-button-set>
+        </div>
+        <div class="orders-table-wrap"><table class="orders-table"><thead><tr><th scope="col">Customer</th><th scope="col">Item</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead><tbody data-order-rows>
+          {orders.slice(0, 3).map(order => <tr><td><span class="customer-name">{order.customer}</span></td><td><span class="order-item">{order.item}</span><small class="order-time">{order.time}</small></td><td>${order.amount}</td><td><md-chip variant="assist" density="-4" label={order.status}></md-chip></td></tr>)}
+        </tbody></table></div>
+      </md-card>
+    </div>
+    <p class="sales-status" data-sales-status role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+  type Period = '7' | '30' | '90';
+  type Channel = 'all' | 'web' | 'retail';
+  const periodData: Record<Period, { label: string; dates: string; labels: string[]; revenue: number[]; orders: number; growth: number; orderGrowth: number; conversion: number; conversionDelta: number }> = {
+    '7': { label: 'Last 7 days', dates: 'Jun 10–16, 2025', labels: ['Tue 10', 'Wed 11', 'Thu 12', 'Fri 13', 'Sat 14', 'Sun 15', 'Mon 16'], revenue: [12400, 14800, 17600, 15400, 19000, 22500, 26600], orders: 1344, growth: 12.8, orderGrowth: 8.2, conversion: 3.42, conversionDelta: 0.4 },
+    '30': { label: 'Last 30 days', dates: 'May 18–Jun 16, 2025', labels: ['May 18', 'May 21', 'May 24', 'May 27', 'May 30', 'Jun 2', 'Jun 5', 'Jun 8', 'Jun 11', 'Jun 14', 'Jun 16', 'Today'], revenue: [26800, 29400, 31900, 28300, 35400, 37100, 35200, 39100, 42500, 38800, 44700, 48900], orders: 4628, growth: 15.6, orderGrowth: 11.4, conversion: 3.31, conversionDelta: 0.3 },
+    '90': { label: 'Last 90 days', dates: 'Mar 19–Jun 16, 2025', labels: ['Mar 19', 'Mar 26', 'Apr 2', 'Apr 9', 'Apr 16', 'Apr 23', 'Apr 30', 'May 7', 'May 14', 'May 21', 'May 28', 'Jun 4'], revenue: [85000, 92000, 96000, 94000, 101000, 107000, 111000, 118000, 120000, 126000, 132000, 146000], orders: 13784, growth: 18.9, orderGrowth: 15.2, conversion: 3.18, conversionDelta: 0.2 },
+  };
+  const channelShare: Record<Channel, { revenue: number; orders: number; conversion: number }> = {
+    all: { revenue: 1, orders: 1, conversion: 1 },
+    web: { revenue: 0.64, orders: 0.67, conversion: 1.12 },
+    retail: { revenue: 0.36, orders: 0.33, conversion: 0.82 },
+  };
+  const categories = [
+    { id: 'apparel', label: 'Apparel', color: 'primary', share: 0.31 },
+    { id: 'home', label: 'Home', color: 'secondary', share: 0.24 },
+    { id: 'beauty', label: 'Beauty', color: 'tertiary', share: 0.18 },
+    { id: 'tech', label: 'Tech', color: 'error', share: 0.17 },
+    { id: 'accessories', label: 'Accessories', color: 'success', share: 0.10 },
+  ];
+  const products: Record<string, Array<{ name: string; revenue: number }>> = {
+    all: [
+      { name: 'Field jacket', revenue: 12800 }, { name: 'Arc lamp', revenue: 11300 },
+      { name: 'Daily planner', revenue: 9900 }, { name: 'Ceramic set', revenue: 8800 },
+    ],
+    apparel: [{ name: 'Field jacket', revenue: 12800 }, { name: 'Everyday tee', revenue: 7400 }, { name: 'Canvas tote', revenue: 5200 }],
+    home: [{ name: 'Arc lamp', revenue: 11300 }, { name: 'Ceramic set', revenue: 8800 }, { name: 'Linen throw', revenue: 6100 }],
+    beauty: [{ name: 'Daily planner', revenue: 9900 }, { name: 'Skin set', revenue: 7200 }, { name: 'Travel kit', revenue: 4800 }],
+    tech: [{ name: 'Studio speaker', revenue: 10800 }, { name: 'Desk light', revenue: 7900 }, { name: 'Travel charger', revenue: 5300 }],
+    accessories: [{ name: 'Canvas tote', revenue: 6800 }, { name: 'Leather pouch', revenue: 4900 }, { name: 'Bottle set', revenue: 3700 }],
+  };
+  const orderData = [
+    { customer: 'Olivia Chen', item: 'Field jacket', channel: 'web', amount: 248, time: '2 min ago', status: 'Paid' },
+    { customer: 'Mateo Silva', item: 'Ceramic set', channel: 'retail', amount: 186, time: '8 min ago', status: 'Paid' },
+    { customer: 'Ava Patel', item: 'Daily planner', channel: 'web', amount: 64, time: '14 min ago', status: 'Packing' },
+    { customer: 'Noah Williams', item: 'Arc lamp', channel: 'web', amount: 320, time: '21 min ago', status: 'Paid' },
+    { customer: 'Isla Martin', item: 'Everyday tee', channel: 'retail', amount: 58, time: '32 min ago', status: 'Paid' },
+  ];
+  const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+  const moneyExact = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const compact = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 });
+
+  function initDashboard(dashboard: HTMLElement) {
+    const periodControl = dashboard.querySelector('md-segmented-button-set[data-period]') as (HTMLElement & EventTarget) | null;
+    const channelControl = dashboard.querySelector('md-select[data-channel]') as (HTMLElement & EventTarget & { value: Channel }) | null;
+    const compareControl = dashboard.querySelector('md-switch[data-compare]') as (HTMLElement & EventTarget & { selected: boolean }) | null;
+    const area = dashboard.querySelector('[data-revenue-chart]') as (HTMLElement & { xAxis?: unknown; yAxis?: unknown; series?: unknown[] }) | null;
+    const pie = dashboard.querySelector('[data-category-chart]') as (HTMLElement & { data?: unknown[] }) | null;
+    const bar = dashboard.querySelector('[data-product-chart]') as (HTMLElement & { xAxis?: unknown; series?: unknown[] }) | null;
+    const status = dashboard.querySelector<HTMLElement>('[data-sales-status]');
+    let period: Period = '7';
+    let channel: Channel = 'all';
+    let category = 'all';
+    let sort: 'recent' | 'amount' = 'recent';
+
+    function selectCategory(next: string) {
+      if (!categories.some(item => item.id === next)) return;
+      category = next;
+      dashboard.querySelectorAll<HTMLElement & { selected: boolean }>('[data-category-filter]').forEach(button => {
+        const selected = button.dataset.categoryFilter === category;
+        button.selected = selected;
+        button.classList.toggle('category-row--selected', selected);
+      });
+      renderProducts();
+    }
+
+    const filteredOrders = () => orderData
+      .filter(order => channel === 'all' || order.channel === channel)
+      .sort((a, b) => sort === 'recent' ? orderData.indexOf(a) - orderData.indexOf(b) : b.amount - a.amount)
+      .slice(0, 3);
+
+    function renderOrders() {
+      const body = dashboard.querySelector<HTMLElement>('[data-order-rows]');
+      if (!body) return;
+      body.innerHTML = filteredOrders().map(order => `<tr>
+        <td><span class="customer-name">${order.customer}</span></td>
+        <td><span class="order-item">${order.item}</span><small class="order-time">${order.time}</small></td><td>${money.format(order.amount)}</td>
+        <td><md-chip variant="assist" density="-4" label="${order.status}"></md-chip></td>
+      </tr>`).join('');
+    }
+
+    function renderProducts() {
+      if (!bar) return;
+      const items = products[category] || products.all;
+      const scale = channelShare[channel].revenue;
+      bar.xAxis = { data: items.map(item => item.name) };
+      bar.series = [{ label: 'Revenue', color: 'primary', data: items.map(item => Math.round(item.revenue * scale)) }];
+    }
+
+    function render() {
+      const current = periodData[period];
+      const channelData = channelShare[channel];
+      const revenue = Math.round(current.revenue.reduce((sum, value) => sum + value, 0) * channelData.revenue);
+      const orderCount = Math.round(current.orders * channelData.orders);
+      const average = orderCount ? revenue / orderCount : 0;
+      const comparison = current.growth;
+      const currentSeries = current.revenue.map(value => Math.round(value * channelData.revenue));
+      const previousSeries = currentSeries.map(value => Math.round(value / (1 + comparison / 100)));
+      const chartLabels = current.labels;
+
+      dashboard.querySelector<HTMLElement>('[data-range-name]')!.textContent = current.label;
+      dashboard.querySelector<HTMLElement>('[data-range-dates]')!.textContent = current.dates;
+      dashboard.querySelector<HTMLElement>('[data-metric="revenue"]')!.textContent = money.format(revenue);
+      dashboard.querySelector<HTMLElement>('[data-metric="orders"]')!.textContent = new Intl.NumberFormat('en-US').format(orderCount);
+      dashboard.querySelector<HTMLElement>('[data-metric="average"]')!.textContent = moneyExact.format(average);
+      dashboard.querySelector<HTMLElement>('[data-metric="conversion"]')!.textContent = `${(current.conversion * channelData.conversion).toFixed(2)}%`;
+      const averageGrowth = ((1 + current.growth / 100) / (1 + current.orderGrowth / 100) - 1) * 100;
+      const trendLabels: Record<string, string> = {
+        revenue: `↑ ${current.growth.toFixed(1)}%`,
+        orders: `↑ ${current.orderGrowth.toFixed(1)}%`,
+        average: `↑ ${averageGrowth.toFixed(1)}%`,
+        conversion: `↑ ${current.conversionDelta.toFixed(1)} pp`,
+      };
+      dashboard.querySelectorAll<HTMLElement & { label?: string }>('[data-trend]').forEach(chip => {
+        const label = trendLabels[chip.dataset.trend || ''] || '';
+        chip.label = label;
+        chip.setAttribute('label', label);
+      });
+      dashboard.querySelector<HTMLElement>('[data-chart-total]')!.textContent = compact.format(revenue);
+      dashboard.querySelector<HTMLElement>('[data-chart-delta]')!.textContent = `↑ ${comparison.toFixed(1)}%`;
+      dashboard.querySelector<HTMLElement>('[data-mix-total]')!.textContent = compact.format(revenue);
+
+      if (area) {
+        area.xAxis = { data: chartLabels };
+        area.yAxis = { min: 0, valueFormatter: (value: string | number | Date) => compact.format(Number(value)) };
+        area.series = [
+          { label: 'This period', color: 'primary', data: currentSeries },
+          ...(compareControl?.selected ? [{ label: 'Previous period', color: 'surface-variant', data: previousSeries }] : []),
+        ];
+      }
+      const previousLegend = dashboard.querySelector<HTMLElement>('[data-previous-legend]');
+      if (previousLegend) previousLegend.hidden = !compareControl?.selected;
+
+      const categoryData = categories.map(item => ({
+        id: item.id,
+        label: item.label,
+        value: Math.round(revenue * item.share),
+        color: item.color,
+      }));
+      if (pie) pie.data = categoryData;
+      for (const item of categories) {
+        const label = dashboard.querySelector<HTMLElement>(`[data-category-value="${item.id}"]`);
+        if (label) label.textContent = compact.format(revenue * item.share);
+      }
+      for (const sparkline of dashboard.querySelectorAll<HTMLElement & { data?: number[] }>('[data-spark]')) {
+        const values = sparkline.dataset.spark === 'revenue' ? currentSeries
+          : sparkline.dataset.spark === 'orders' ? currentSeries.map(value => Math.round(value / 94))
+            : sparkline.dataset.spark === 'average' ? currentSeries.map((_, index) => 82 + index * 2 + (index % 2 ? 3 : 0))
+              : currentSeries.map((_, index) => 2.7 + index * 0.08 + (index % 2 ? 0.12 : 0));
+        sparkline.data = values;
+      }
+      renderProducts();
+      renderOrders();
+    }
+
+    periodControl?.addEventListener('mdChange', event => {
+      if (event.target !== periodControl) return;
+      const next = (event as CustomEvent<string[]>).detail?.[0] as Period;
+      if (next === '7' || next === '30' || next === '90') {
+        period = next;
+        render();
+      }
+    });
+    channelControl?.addEventListener('mdChange', event => {
+      if (event.target !== channelControl || !['all', 'web', 'retail'].includes((event as CustomEvent<string>).detail)) return;
+      channel = (event as CustomEvent<Channel>).detail;
+      render();
+    });
+    compareControl?.addEventListener('mdChange', event => {
+      if (event.target === compareControl) render();
+    });
+    dashboard.querySelector('[data-order-sort]')?.addEventListener('mdChange', event => {
+      const next = (event as CustomEvent<string[]>).detail?.[0];
+      if (next === 'recent' || next === 'amount') {
+        sort = next;
+        renderOrders();
+      }
+    });
+    dashboard.querySelectorAll<HTMLElement>('[data-category-filter]').forEach(button => {
+      button.addEventListener('mdChange', event => {
+        if (event.target === button) {
+          const value = (event as CustomEvent<{ value?: string }>).detail?.value;
+          selectCategory(value || button.dataset.categoryFilter || '');
+        }
+      });
+    });
+    pie?.addEventListener('mdSliceClick', event => {
+      const clicked = (event as CustomEvent<{ series?: { id?: string } }>).detail?.series?.id;
+      if (clicked) selectCategory(clicked);
+    });
+    dashboard.querySelector('[data-export]')?.addEventListener('mdClick', () => {
+      const current = periodData[period];
+      const csv = `Metric,Value\nRevenue,${dashboard.querySelector('[data-metric="revenue"]')?.textContent}\nOrders,${dashboard.querySelector('[data-metric="orders"]')?.textContent}\nAverage order value,${dashboard.querySelector('[data-metric="average"]')?.textContent}\nPeriod,${current.label}\nChannel,${channel}`;
+      const file = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(file);
+      link.download = 'northstar-sales-summary.csv';
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(link.href), 0);
+      if (status) status.textContent = 'Sales summary exported.';
+    });
+
+    render();
+  }
+
+  const dashboard = document.querySelector<HTMLElement>('[data-sales-dashboard]');
+  if (dashboard) {
+    Promise.all(['md-area-chart', 'md-pie-chart', 'md-bar-chart', 'md-sparkline', 'md-button', 'md-chip', 'md-select', 'md-select-option', 'md-segmented-button-set', 'md-switch'].map(tag => customElements.whenDefined(tag)))
+      .then(() => initDashboard(dashboard));
+  }
+</script>
+
+<style>
+  .sales-dashboard {
+    --md-sys-color-primary: var(--accent);
+    --md-sys-color-on-primary: var(--button-ink);
+    --md-sys-color-primary-container: color-mix(in srgb, var(--accent) 18%, var(--panel));
+    --md-sys-color-on-primary-container: var(--ink);
+    --md-sys-color-secondary: var(--green);
+    --md-sys-color-on-secondary: var(--bg);
+    --md-sys-color-secondary-container: color-mix(in srgb, var(--green) 18%, var(--panel));
+    --md-sys-color-on-secondary-container: var(--ink);
+    --md-sys-color-tertiary: var(--shine);
+    --md-sys-color-success: light-dark(#155ca6,#71b8ff);
+    --md-sys-color-surface: var(--panel);
+    --md-sys-color-surface-container: var(--panel);
+    --md-sys-color-surface-container-low: var(--bg);
+    --md-sys-color-on-surface: var(--ink);
+    --md-sys-color-on-surface-variant: var(--muted);
+    --md-sys-color-outline: var(--quiet);
+    --md-sys-color-outline-variant: var(--edge);
+    display: grid;
+    gap: 20px;
+    padding: 32px;
+    min-width: 0;
+    color: var(--ink);
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.45;
+    container-type: inline-size;
+  }
+  .sales-toolbar, .sales-brand, .sales-controls, .sales-heading, .metric-top, .metric-bottom, .panel-heading, .chart-summary, .chart-legend, .category-row, .sales-updated, .compare-control {
+    display: flex;
+    align-items: center;
+  }
+  .sales-toolbar { min-width: 0; justify-content: space-between; gap: 10px; }
+  .sales-brand { gap: 9px; flex: none; }
+  .sales-brand-icon { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; color: var(--button-ink); background: var(--button); }
+  .sales-icon { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+  .metric-icon { width: 17px; height: 17px; }
+  .sales-brand > div { display: grid; line-height: 1.15; }
+  .sales-brand strong { font-size: 15px; letter-spacing: -.02em; }
+  .sales-brand > div > span { margin-top: 3px; color: var(--muted); font-size: 11px; }
+  .sales-controls { justify-content: flex-end; gap: 12px; min-width: 0; }
+  .sales-controls .channel-select { width: 164px; --md-select-container-shape: 12px; }
+  .sales-controls md-button { flex: none; }
+  .sales-content { display: grid; gap: 18px; min-width: 0; }
+  .sales-heading { justify-content: space-between; gap: 12px; }
+  .sales-heading h3 { font-size: 20px; font-weight: 680; letter-spacing: -.035em; }
+  .sales-heading h3 span { color: var(--shine); font-size: 13px; }
+  .sales-heading p { display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; padding-top: 3px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .sales-heading p i { padding-inline: 3px; font-style: normal; color: var(--quiet); }
+  .sales-updated { gap: 8px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+  .sales-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 14%, transparent); }
+  .sales-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .sales-dashboard md-card { min-width: 0; --md-card-container-color: var(--panel); --md-card-outline-color: var(--edge); --md-card-container-shape: 13px; --md-card-padding: 0; }
+  .sales-metric { position: relative; display: grid; align-content: start; gap: 5px; min-height: 134px; padding: 18px 20px 14px !important; overflow: hidden; }
+  .metric-top { justify-content: space-between; color: var(--muted); font-size: 12px; }
+  .metric-top .sales-icon { color: var(--quiet); }
+  .sales-metric > strong { padding-top: 2px; font-size: clamp(21px, 2.1cqi, 29px); line-height: 1.15; letter-spacing: -.055em; font-weight: 680; font-variant-numeric: tabular-nums; }
+  .metric-bottom { gap: 8px; min-width: 0; color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .metric-bottom > span { overflow: hidden; text-overflow: ellipsis; }
+  .metric-bottom md-chip { flex: none; --md-chip-container-color: color-mix(in srgb, var(--green) 14%, var(--panel)); --md-chip-label-color: var(--green); --md-chip-container-height: 21px; }
+  .sales-metric md-sparkline { display: block; width: 100%; height: 30px; margin-top: 3px; opacity: .8; }
+  .sales-charts { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, .98fr); gap: 20px; min-width: 0; }
+  .sales-panel { min-width: 0; padding: 22px 24px !important; }
+  .panel-heading { justify-content: space-between; gap: 12px; min-height: 36px; }
+  .panel-kicker { display: block; color: var(--quiet); font-size: 10px; line-height: 1.2; letter-spacing: .09em; text-transform: uppercase; font-weight: 680; }
+  .panel-heading h4 { margin: 1px 0 0; font-size: 15px; line-height: 1.3; font-weight: 630; letter-spacing: -.02em; }
+  .panel-caption { color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .compare-control { gap: 8px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+  .compare-control md-switch { --md-switch-track-width: 29px; --md-switch-track-height: 16px; --md-switch-thumb-size: 11px; }
+  .chart-summary { gap: 12px; padding: 8px 0 0; }
+  .chart-summary strong { font-size: 20px; line-height: 1.1; font-weight: 660; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+  .chart-summary > span { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 6px; color: var(--green); font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .chart-summary i { color: var(--muted); font-style: normal; font-weight: 450; }
+  .sales-revenue md-area-chart { display: block; width: 100%; min-width: 0; --md-area-chart-block-size: 196px; --md-area-chart-aspect-ratio: auto; --md-area-chart-background: transparent; --md-area-chart-padding: 0px; --md-area-chart-shape: 0px; }
+  .chart-legend { gap: 16px; min-height: 22px; color: var(--muted); font-size: 11px; }
+  .chart-legend > span { display: inline-flex; align-items: center; gap: 5px; }
+  .chart-legend .chart-unit { margin-left: auto; color: var(--quiet); }
+  .legend-dot, .category-dot { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; }
+  .legend-dot--current { background: var(--accent); }
+  .legend-dot--previous { background: var(--quiet); }
+  .sales-mix .panel-heading { margin-bottom: 5px; }
+  .mix-layout { display: grid; grid-template-columns: minmax(155px, .92fr) minmax(150px, 1fr); align-items: center; gap: 12px; min-height: 212px; }
+  .donut-wrap { position: relative; min-width: 0; }
+  .donut-wrap md-pie-chart { display: block; width: 100%; --md-pie-chart-block-size: 174px; --md-pie-chart-aspect-ratio: auto; --md-pie-chart-background: transparent; --md-pie-chart-padding: 0px; --md-pie-chart-shape: 0px; }
+  .donut-center { position: absolute; inset: 24px 0 0; display: grid; align-content: center; justify-items: center; pointer-events: none; transform: translateY(1px); }
+  .donut-center span { color: var(--muted); font-size: 10px; }
+  .donut-center strong { font-size: 16px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .category-legend { display: grid; gap: 5px; min-width: 0; }
+  .category-row { justify-content: flex-start; width: 100%; min-width: 0; min-height: 30px; gap: 8px; padding: 2px 6px; border-radius: 8px; color: var(--muted); text-align: left; --md-button-label-color: var(--muted); --md-button-container-shape: 8px; }
+  .category-row::part(label) { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; text-align: left; }
+  .category-row:hover, .category-row.category-row--selected { background: color-mix(in srgb, var(--accent) 11%, transparent); --md-button-label-color: var(--ink); }
+  .category-row .category-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; }
+  .category-row strong { color: var(--ink); font-size: 11px; font-weight: 590; font-variant-numeric: tabular-nums; }
+  .category-dot--primary { background: var(--accent); }
+  .category-dot--secondary { background: var(--green); }
+  .category-dot--tertiary { background: var(--shine); }
+  .category-dot--error { background: var(--md-sys-color-error); }
+  .category-dot--success { background: var(--md-sys-color-success); }
+  .sales-bottom { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px; min-width: 0; }
+  .sales-products md-bar-chart { display: block; width: 100%; --md-bar-chart-block-size: 160px; --md-bar-chart-aspect-ratio: auto; --md-bar-chart-background: transparent; --md-bar-chart-padding: 0px; --md-bar-chart-shape: 0px; }
+  .sales-orders .panel-heading { margin-bottom: 4px; }
+  .sales-orders md-segmented-button-set { flex: none; }
+  .orders-table-wrap { width: 100%; min-width: 0; overflow-x: auto; }
+  .orders-table { width: 100%; border-collapse: collapse; table-layout: auto; text-align: left; font-size: 12px; }
+  .orders-table th { padding: 8px 6px; color: var(--quiet); font-size: 10px; font-weight: 550; white-space: nowrap; }
+  .orders-table :global(td) { height: 38px; padding: 6px; border-top: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .orders-table :global(td:first-child) { color: var(--ink); }
+  .orders-table :global(td:nth-child(3)) { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 580; }
+  .orders-table :global(.order-item) { display: block; color: var(--ink); }
+  .orders-table :global(.order-time) { display: block; margin-top: 2px; color: var(--quiet); font-size: 10px; }
+  .orders-table :global(.customer-name) { vertical-align: middle; }
+  .orders-table md-chip { --md-chip-container-color: color-mix(in srgb, var(--green) 13%, var(--panel)); --md-chip-label-color: var(--green); --md-chip-container-height: 17px; }
+  .sales-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  @container (max-width: 1050px) {
+    .metric-bottom > span { display: none; }
+  }
+  @container (max-width: 650px) {
+    .sales-updated { display: none; }
+    .sales-dashboard { padding: 16px; gap: 16px; }
+    .sales-content { gap: 16px; }
+    .sales-toolbar { align-items: flex-start; flex-direction: column; }
+    .sales-controls { width: 100%; justify-content: space-between; }
+    .sales-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .sales-charts { grid-template-columns: minmax(0, 1fr); }
+    .sales-bottom { grid-template-columns: minmax(0, 1fr); }
+    .mix-layout { grid-template-columns: minmax(125px, .85fr) minmax(145px, 1fr); }
+    .sales-metric { min-height: 122px; padding: 16px !important; }
+    .sales-panel { padding: 18px !important; }
+  }
+  @container (max-width: 490px) {
+    .mix-layout { grid-template-columns: 1fr; }
+    .category-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @container (max-width: 380px) {
+    .sales-dashboard { gap: 14px; }
+    .sales-content { gap: 14px; }
+    .sales-controls { gap: 4px; flex-wrap: wrap; }
+    .sales-controls .channel-select { width: 140px; }
+    .sales-heading h3 { font-size: 16px; }
+    .sales-metric { min-height: 116px; padding: 12px !important; }
+    .sales-metric > strong { font-size: clamp(18px, 7cqi, 23px); }
+    .metric-bottom { font-size: 10px; gap: 5px; }
+    .sales-panel { padding: 16px !important; }
+    .donut-wrap md-pie-chart { --md-pie-chart-block-size: 168px; }
+    .sales-revenue md-area-chart { --md-area-chart-block-size: 172px; }
+    .orders-table td:nth-child(2), .orders-table th:nth-child(2) { display: none; }
+  }
+  @media (max-width: 650px) {
+    .sales-dashboard { padding: 16px; }
+    .sales-heading { align-items: flex-start; flex-wrap: wrap; }
+  }
+</style>

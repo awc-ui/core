@@ -5,6 +5,7 @@ import { defineConfig } from 'astro/config';
 import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
+import developmentWaitlist from './src/integrations/development-waitlist.mjs';
 import frameShowcase from './src/integrations/frame-showcase.mjs';
 import workspaceShowcases from './src/integrations/workspace-showcases.mjs';
 import componentsManifest from './src/data/components.json';
@@ -221,6 +222,7 @@ export default defineConfig({
       // render as empty boxes — see src/components/Head.astro.
       components: {
         Head: './src/components/Head.astro',
+        PageFrame: './src/components/SiteFrame.astro',
         Search: './src/components/Search.astro',
         SocialIcons: './src/components/ReleaseLinks.astro',
       },
@@ -570,7 +572,7 @@ export default defineConfig({
     }),
   ],
   vite: {
-    plugins: [showcaseDirectoryIndex(PUBLIC_DIR)],
+    plugins: [developmentWaitlist(), showcaseDirectoryIndex(PUBLIC_DIR)],
     optimizeDeps: {
       exclude: ['@awc-ui/core'],
       // Pre-bundle the theme generator's color engine at startup instead of

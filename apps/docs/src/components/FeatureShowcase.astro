@@ -1,407 +1,119 @@
 ---
+import { platforms } from '../data/home-platforms';
+import Icon from './home/Icon.astro';
+
+interface Props { theme: string; }
+const { theme } = Astro.props;
 const features = [
-  {
-    icon: "deployed_code",
-    tone: "primary",
-    title: "Technology agnostic",
-    text:
-      "Standard web components that work with any technology, or none at all. Typed wrappers are published for React, Angular, Vue, and Svelte.",
-    highlight: "5 technologies",
-  },
-  {
-    icon: "palette",
-    tone: "tertiary",
-    title: "Deep theming",
-    text:
-      "Over 200 MD3 design tokens, 950+ component-level CSS custom properties, and ::part() selectors, with light and dark themes included.",
-    highlight: "200+ tokens",
-  },
-  {
-    icon: "accessibility_new",
-    tone: "secondary",
-    title: "Accessible by default",
-    text:
-      "WAI-ARIA roles, keyboard navigation, focus management, and screen-reader support, audited against WCAG 2.1 AA in continuous integration.",
-    highlight: "WCAG 2.1 AA",
-  },
-  {
-    icon: "design_services",
-    tone: "primary",
-    title: "Built to the MD3 spec",
-    text:
-      "Variants, sizes, states, and motion follow the Material Design 3 specification, including state layers, ripples, and shape morphing.",
-    highlight: "M3 spec",
-  },
-  {
-    icon: "format_textdirection_r_to_l",
-    tone: "tertiary",
-    title: "RTL & i18n ready",
-    text:
-      "CSS logical properties throughout, with directional icons that mirror automatically. Layout, positioning, and keyboard navigation all follow the document's reading direction.",
-    highlight: "Full RTL",
-  },
-  {
-    icon: "smart_toy",
-    tone: "secondary",
-    title: "AI-ready",
-    text:
-      "Ships with an LLM manifest that gives AI coding assistants accurate component APIs and usage guidance for generating correct code.",
-    highlight: "LLM manifest",
-  },
-  {
-    icon: "colorize",
-    tone: "primary",
-    title: "Custom theme generator",
-    text:
-      "Generate a complete MD3 theme from seed colors with the built-in theme generator — matching light and dark palettes, exported as CSS tokens.",
-    highlight: "Theme generator",
-  },
-  {
-    icon: "inventory_2",
-    tone: "tertiary",
-    title: "Zero dependencies",
-    text:
-      "The core package has no runtime dependencies. Components load lazily and individually.",
-    highlight: "0 dependencies",
-  },
-  {
-    icon: "fact_check",
-    tone: "secondary",
-    title: "Native form validation",
-    text:
-      "Inputs are form-associated custom elements built on ElementInternals: they submit real FormData, honor required and reset, and report validity to the surrounding form.",
-    highlight: "Form-associated",
-  },
-  {
-    icon: "translate",
-    tone: "primary",
-    title: "Translation ready",
-    text:
-      "Every user-visible string is a component prop with an English default, so any i18n stack plugs in without adapters. The documentation demos ship in seven locales.",
-    highlight: "Any i18n stack",
-  },
-  {
-    icon: "dns",
-    tone: "tertiary",
-    title: "Server-side rendering",
-    text:
-      "A hydrate module renders components to declarative shadow DOM on the server, with validated reference apps for Next.js, Nuxt, SvelteKit, Astro, and Angular SSR.",
-    highlight: "SSR + DSD",
-  },
-  {
-    icon: "compress",
-    tone: "secondary",
-    title: "Density system",
-    text:
-      "A global density scale condenses every component through four steps for data-heavy screens — set one attribute on any ancestor, or tune per component.",
-    highlight: "4 density steps",
-  },
+  { icon: 'deployed_code', tone: 'primary', title: 'Works across stacks', text: 'Use standard custom elements anywhere, with typed wrappers for React, Angular, Vue, and Svelte.', detail: `${platforms.length} technologies`, href: '/frameworks/web-components/', link: 'Explore frameworks' },
+  { icon: 'palette', tone: 'tertiary', title: 'Make it yours', text: 'Tune 200+ design tokens and 950+ component properties. Light and dark themes are ready to adapt.', detail: '200+ tokens', href: '/theming/overview/', link: 'Explore theming' },
+  { icon: 'accessibility_new', tone: 'secondary', title: 'Accessible interactions', text: 'Keyboard behavior, focus handling, and screen-reader semantics are built into each component.', detail: 'WCAG 2.1 AA', href: '/guides/accessibility/', link: 'Accessibility guide' },
+  { icon: 'design_services', tone: 'primary', title: 'Material 3 details', text: 'Variants, states, shape, and motion follow Material Design 3 patterns across the library.', detail: 'Material Design 3', href: '/theming/overview/', link: 'See the design system' },
+  { icon: 'format_textdirection_r_to_l', tone: 'tertiary', title: 'Ready for RTL', text: 'Logical layout properties and direction-aware behavior adapt to the document’s reading direction.', detail: 'RTL support', href: '/behaviour/rtl/', link: 'RTL guide' },
+  { icon: 'smart_toy', tone: 'secondary', title: 'Useful with AI tools', text: 'An LLM manifest gives coding assistants current component APIs and practical usage guidance.', detail: 'LLM manifest', href: '#ai', link: 'See AI examples' },
+  { icon: 'colorize', tone: 'primary', title: 'Generate a theme', text: 'Start with seed colors and export a coordinated light and dark palette as CSS tokens.', detail: 'Theme generator', href: theme, link: 'Open generator' },
+  { icon: 'inventory_2', tone: 'tertiary', title: 'No runtime dependencies', text: 'The core package has no runtime dependencies. Components load individually when needed.', detail: 'Zero dependencies', href: '/getting-started/installation/', link: 'Installation guide' },
+  { icon: 'fact_check', tone: 'secondary', title: 'Native form behavior', text: 'Form-associated inputs submit FormData, honor reset, and report validity to their form.', detail: 'ElementInternals', href: '/guides/forms/', link: 'Forms guide' },
+  { icon: 'translate', tone: 'primary', title: 'Bring your own i18n', text: 'Set component text through props and use the translation stack already in your app.', detail: 'No adapter needed', href: '/components/', link: 'Browse components' },
+  { icon: 'dns', tone: 'tertiary', title: 'Server-rendered UI', text: 'Render declarative shadow DOM on the server, with validated framework reference apps.', detail: 'SSR + DSD', href: '/frameworks/ssr/', link: 'SSR guide' },
+  { icon: 'compress', tone: 'secondary', title: 'Scale component density', text: 'Set one density level across a screen, then fine-tune individual components when needed.', detail: '4 density steps', href: '/behaviour/density/', link: 'Density guide' },
 ];
+const iconPaths: Record<string, string> = {
+  deployed_code: 'M12 3 21 8l-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5M12 8v5',
+  palette: 'M12 3a9 9 0 1 0 0 18h1.2a2 2 0 0 0 1.4-3.4 1.8 1.8 0 0 1 1.3-3.1H18a3 3 0 0 0 3-3c0-4.7-4-8.5-9-8.5ZM7.5 11h.1m3-4h.1m5 1h.1m-6 7h.1',
+  accessibility_new: 'M12 4a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM4 7h16M12 7v5m0 0-5 8m5-8 5 8',
+  design_services: 'm4 7 8-4 8 4-8 4-8-4Zm0 5 8 4 8-4m-16 5 8 4 8-4M7 7h.1m9.9 0h.1',
+  format_textdirection_r_to_l: 'M4 7h16M4 12h12M4 17h8m7-7 3 3-3 3m0-6v10',
+  smart_toy: 'M8 3h8v4H8zM5 8h14v11H5zM2 11v5m20-5v5M9 12h.1m6 0h.1m-5 4h4M12 3V1',
+  colorize: 'M12 2c-2.7 4-7 8.6-7 13a7 7 0 0 0 14 0c0-4.4-4.3-9-7-13Zm-3 14a3 3 0 0 0 3 3',
+  inventory_2: 'M3 7h18v14H3zM3 7l2-4h14l2 4M3 11h18M9 11v4h6v-4',
+  fact_check: 'M5 4h14v17H5zM8 9l1.5 1.5L12 8m2 2h3m-9 5 1.5 1.5L12 14m2 2h3',
+  translate: 'M3 5h12M9 3v2m4 0c-1 5-4 8-9 10m2-8c1 3 4 6 8 8m-1 4 4-10 4 10m-6-3h4',
+  dns: 'M3 4h18v6H3zM3 14h18v6H3zM7 7h.1m4 0h6M7 17h.1m4 0h6',
+  compress: 'M8 3v5H3m18 0h-5V3M3 16h5v5m8 0v-5h5M8 8 3 3m13 5 5-5M8 16l-5 5m13-5 5 5',
+};
 ---
 
-<section class="awc-features">
-  <div class="awc-features__header" data-awc-reveal>
-    <span class="awc-features__eyebrow">Why AWC UI</span>
-    <h2 class="awc-features__title">
-      Material Design 3,<br/>
-      <span class="awc-features__title-accent">end to end.</span>
-    </h2>
-    <p class="awc-features__lede">
-      Every component follows the Material&nbsp;Design&nbsp;3 specification &mdash;
-      variants, states, motion, and accessibility included &mdash; and every release
-      is verified by unit, end-to-end, and accessibility test suites.
-    </p>
+<section class="awc-features" aria-labelledby="features-title">
+  <div class="section-head">
+    <div>
+      <div class="section-tag"><Icon name="layers"/> Features</div>
+      <h2 id="features-title">A design system that fits your work</h2>
+      <p>Consistent components, practical tools, and flexible foundations for production interfaces.</p>
+    </div>
   </div>
 
-  <div class="awc-features__grid" data-awc-reveal-stagger>
-    {features.map((f) => (
-      <article class={`awc-feature awc-feature--${f.tone}`}>
-        <div class="awc-feature__icon" aria-hidden="true">
-          <span class="material-symbols-outlined">{f.icon}</span>
+  <div class="awc-features__grid">
+    {features.map((feature) => (
+      <md-card class={`awc-feature awc-feature--${feature.tone}`} variant="outlined" full-height>
+        <div class="awc-feature__top">
+          <span class="awc-feature__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={iconPaths[feature.icon]}/></svg></span>
+          <span class="awc-feature__detail">
+            <md-chip variant="input" selectable="false" removable="false" inert aria-hidden="true">{feature.detail}</md-chip>
+            <span class="sr-only">{feature.detail}</span>
+          </span>
         </div>
-
-        <div class="awc-feature__body">
-          <span class="awc-feature__highlight">{f.highlight}</span>
-          <h3 class="awc-feature__title">{f.title}</h3>
-          <p class="awc-feature__text">{f.text}</p>
-        </div>
-
-        <div class="awc-feature__shape" aria-hidden="true"></div>
-      </article>
+        <h3 class="awc-feature__title">{feature.title}</h3>
+        <p class="awc-feature__text">{feature.text}</p>
+        <md-button class="awc-feature__link" variant="text" size="sm" href={feature.href}>
+          {feature.link}<span slot="trailing-icon"><Icon name="arrow" size={16}/></span>
+        </md-button>
+      </md-card>
     ))}
   </div>
 </section>
 
 <style>
-  .awc-features {
-    position: relative;
-    background: var(--md-sys-color-surface);
-    padding-block: clamp(4rem, 8vw, 7rem);
-    padding-inline: clamp(1.5rem, 5vw, 4rem);
-    overflow: hidden;
-  }
-
-  .awc-features__header {
-    max-inline-size: 720px;
-    margin-inline: auto;
-    text-align: center;
-    margin-block-end: clamp(2.5rem, 5vw, 4rem);
-  }
-
-  .awc-features__eyebrow {
-    display: inline-block;
-    padding-block: 0.3125rem;
-    padding-inline: 0.875rem;
-    background: var(--md-sys-color-secondary-container);
-    color: var(--md-sys-color-on-secondary-container);
-    border-radius: var(--md-sys-shape-corner-full, 9999px);
-    font-size: 0.75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-block-end: 1.25rem;
-  }
-
-  .awc-features__title {
-    font-size: clamp(1.875rem, 4vw, 2.875rem);
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: -0.025em;
-    color: var(--md-sys-color-on-surface);
-    margin: 0 0 1rem;
-    text-wrap: balance;
-  }
-
-  .awc-features__title-accent {
-    display: inline-block;
-    background: linear-gradient(
-      105deg,
-      var(--md-sys-color-primary),
-      var(--md-sys-color-tertiary)
-    );
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .awc-features__lede {
-    margin: 0;
-    font-size: 1.0625rem;
-    line-height: 1.65;
-    color: var(--md-sys-color-on-surface-variant);
-    text-wrap: pretty;
-  }
-
-  /* Uniform 3-col grid on desktop; reflows cleanly at narrow widths. */
-  .awc-features__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-    max-inline-size: 1240px;
-    margin-inline: auto;
-  }
-
-  .awc-features__grid > * {
-    /* While the stagger reveal hasn't fired, keep cards invisible so the
-       grid doesn't pop in unstyled. */
-    transform: translateY(20px);
-    opacity: 0;
-  }
-
-  .awc-features__grid.is-visible > * {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
+  .awc-features { width: 100%; color: var(--ink); }
+  .awc-features .section-head { padding-bottom: 28px; }
+  .awc-features .section-head h2 { max-width: 22ch; color: var(--ink); font-size: clamp(30px, 3.2vw, 46px); font-weight: 690; letter-spacing: -.04em; line-height: 1.12; }
+  .awc-features .section-head p { max-width: 66ch; margin-top: 12px; color: var(--muted); font-size: 16px; line-height: 1.55; }
+  .awc-features__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; width: 100%; }
   .awc-feature {
-    position: relative;
-    overflow: hidden;
-    isolation: isolate;
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: 1.5rem;
-    padding: 1.75rem;
-    border-radius: var(--md-sys-shape-corner-extra-large, 28px);
-    background: var(--md-sys-color-surface-container-lowest);
-    border: 1px solid var(--md-sys-color-outline-variant);
-    transition:
-      transform var(--md-sys-motion-duration-medium2, 300ms) var(--awc-spring-spatial),
-      box-shadow var(--md-sys-motion-duration-medium2, 300ms) var(--awc-spring-effects),
-      border-color var(--awc-dur-default) var(--awc-spring-effects);
+    --feature-color: var(--accent);
+    --feature-tint: color-mix(in srgb, var(--accent) 10%, var(--panel));
+    --md-sys-color-on-surface: var(--ink);
+    --md-card-container-color: var(--panel);
+    --md-card-outline-color: var(--edge);
+    --md-card-container-shape: 16px;
+    --md-card-padding: 18px;
+    --md-card-gap: 9px;
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    color: var(--ink);
+    transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
   }
-
-  .awc-feature:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--md-sys-elevation-3);
-  }
-
-  /* Decorative shape — large blurred container-tone blob, pinned to the
-     bottom-right corner of each card. Shifts on hover for a tiny bit of
-     spatial energy. */
-  .awc-feature__shape {
-    position: absolute;
-    inset-block-end: -25%;
-    inset-inline-end: -25%;
-    inline-size: 60%;
-    block-size: 60%;
-    border-radius: 50%;
-    z-index: -1;
-    filter: blur(40px);
-    opacity: 0.55;
-    transition: transform var(--md-sys-motion-duration-medium4, 400ms) var(--awc-spring-spatial);
-  }
-
-  .awc-feature:hover .awc-feature__shape {
-    transform: translate(-12%, -12%) scale(1.1);
-  }
-
-  /* Tonal variants — three families that rotate to feel "Material" */
-  .awc-feature--primary {
-    background: linear-gradient(
-      155deg,
-      var(--md-sys-color-surface-container-lowest) 30%,
-      color-mix(in srgb, var(--md-sys-color-primary-container) 60%, transparent) 100%
-    );
-  }
-
-  .awc-feature--primary .awc-feature__icon {
-    background: var(--md-sys-color-primary);
-    color: var(--md-sys-color-on-primary);
-  }
-
-  .awc-feature--primary .awc-feature__highlight {
-    background: var(--md-sys-color-primary-container);
-    color: var(--md-sys-color-on-primary-container);
-  }
-
-  .awc-feature--primary .awc-feature__shape {
-    background: var(--md-sys-color-primary-container);
-  }
-
-  .awc-feature--secondary {
-    background: linear-gradient(
-      155deg,
-      var(--md-sys-color-surface-container-lowest) 30%,
-      color-mix(in srgb, var(--md-sys-color-secondary-container) 60%, transparent) 100%
-    );
-  }
-
-  .awc-feature--secondary .awc-feature__icon {
-    background: var(--md-sys-color-secondary);
-    color: var(--md-sys-color-on-secondary);
-  }
-
-  .awc-feature--secondary .awc-feature__highlight {
-    background: var(--md-sys-color-secondary-container);
-    color: var(--md-sys-color-on-secondary-container);
-  }
-
-  .awc-feature--secondary .awc-feature__shape {
-    background: var(--md-sys-color-secondary-container);
-  }
-
-  .awc-feature--tertiary {
-    background: linear-gradient(
-      155deg,
-      var(--md-sys-color-surface-container-lowest) 30%,
-      color-mix(in srgb, var(--md-sys-color-tertiary-container) 60%, transparent) 100%
-    );
-  }
-
-  .awc-feature--tertiary .awc-feature__icon {
-    background: var(--md-sys-color-tertiary);
-    color: var(--md-sys-color-on-tertiary);
-  }
-
-  .awc-feature--tertiary .awc-feature__highlight {
-    background: var(--md-sys-color-tertiary-container);
-    color: var(--md-sys-color-on-tertiary-container);
-  }
-
-  .awc-feature--tertiary .awc-feature__shape {
-    background: var(--md-sys-color-tertiary-container);
-  }
-
-  /* Icon — solid tonal pill */
-  .awc-feature__icon {
-    inline-size: 56px;
-    block-size: 56px;
-    display: inline-grid;
-    place-items: center;
-    border-radius: var(--md-sys-shape-corner-large, 16px);
-    box-shadow: var(--md-sys-elevation-1);
-    transition: transform var(--md-sys-motion-duration-medium2, 300ms) var(--awc-spring-spatial);
-  }
-
-  .awc-feature:hover .awc-feature__icon {
-    transform: scale(1.05) rotate(-4deg);
-  }
-
-  .awc-feature__icon .material-symbols-outlined {
-    font-size: 28px;
-  }
-
-  .awc-feature__highlight {
-    display: inline-block;
-    margin-block-end: 0.625rem;
-    padding-block: 0.1875rem;
-    padding-inline: 0.625rem;
-    border-radius: var(--md-sys-shape-corner-full, 9999px);
-    font-size: 0.6875rem;
+  .awc-feature--primary { --feature-color: var(--accent); --feature-tint: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+  .awc-feature--secondary { --feature-color: var(--trace); --feature-tint: color-mix(in srgb, var(--trace) 11%, var(--panel)); }
+  .awc-feature--tertiary { --feature-color: var(--shine); --feature-tint: color-mix(in srgb, var(--shine) 11%, var(--panel)); }
+  .awc-feature:hover { --md-card-outline-color: color-mix(in srgb, var(--feature-color) 42%, var(--edge)); transform: translateY(-2px); }
+  .awc-feature__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
+  .awc-feature__icon { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 11px; background: var(--feature-tint); color: var(--feature-color); }
+  .awc-feature__icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .awc-feature__detail md-chip {
+    --md-chip-container-color: var(--feature-tint);
+    --md-chip-label-color: var(--feature-color);
+    --md-chip-container-shape: 999px;
+    --md-chip-container-height: 24px;
+    --md-chip-outline-color: color-mix(in srgb, var(--feature-color) 25%, transparent);
+    padding-inline: 10px;
+    font-size: 11px;
     font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    white-space: nowrap;
   }
-
-  .awc-feature__title {
-    margin: 0 0 0.5rem;
-    font-size: 1.3125rem;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--md-sys-color-on-surface);
+  .awc-feature__detail .sr-only { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .awc-feature__title { margin: 3px 0 0; color: var(--ink); font-size: 16px; font-weight: 650; line-height: 1.3; letter-spacing: -.02em; }
+  .awc-feature__text { flex: 1; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+  .awc-feature__link { align-self: flex-start; margin: 3px 0 0 -7px; color: var(--feature-color); --md-button-label-color: var(--feature-color); --md-button-container-shape: 8px; }
+  .awc-feature__link:hover { --md-button-label-color: var(--ink); }
+  @media (max-width: 1120px) { .awc-features__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 820px) { .awc-features__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .awc-features .section-head { padding-bottom: 20px; }
+    .awc-features .section-head p { font-size: 15px; }
+    .awc-features__grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .awc-feature { --md-card-padding: 16px; }
   }
-
-  .awc-feature__text {
-    margin: 0;
-    font-size: 0.9375rem;
-    line-height: 1.6;
-    color: var(--md-sys-color-on-surface-variant);
-  }
-
-  /* ============================================================
-     Responsive
-     ============================================================ */
-  @media (max-width: 64rem) {
-    .awc-features__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (max-width: 40rem) {
-    .awc-features__grid {
-      grid-template-columns: 1fr;
-    }
-
-    .awc-feature {
-      padding: 1.5rem;
-    }
-
-    .awc-feature__icon {
-      inline-size: 48px;
-      block-size: 48px;
-    }
-
-    .awc-feature__icon .material-symbols-outlined {
-      font-size: 24px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .awc-feature,
-    .awc-feature__shape,
-    .awc-feature__icon {
-      transition: none !important;
-      transform: none !important;
-    }
-  }
+  @media (prefers-reduced-motion: reduce) { .awc-feature { transition: none; } .awc-feature:hover { transform: none; } }
 </style>

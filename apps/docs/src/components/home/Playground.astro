@@ -1,0 +1,101 @@
+---
+import { codeToHtml } from 'shiki';
+import { platforms } from '../../data/home-platforms';
+import samples from '../../data/home-samples.json';
+import Icon from './Icon.astro';
+import { platformIcons } from './platform-icons';
+
+interface Props { laboratory: string }
+const { laboratory } = Astro.props;
+const examples = await Promise.all(platforms.map(async platform => ({
+  ...platform,
+  source: await codeToHtml(platform.code, {
+    lang: platform.language, themes: { dark: 'github-dark', light: 'github-light' }, defaultColor: false,
+  }),
+  guide: laboratory
+    ? laboratory + '?section=start&guide=getting-started-installation&technology=' + platform.id
+    : platform.href,
+})));
+---
+<section class="wrap section-space lab" id="laboratory" aria-labelledby="lab-heading" data-laboratory={laboratory}>
+  <div class="section-head">
+    <div>
+      <div class="section-tag"><Icon name="lab"/> Laboratory</div>
+      <h2 id="lab-heading">Try it in your stack</h2>
+      <p>Pick one of {samples.length} components, then switch technologies to copy the code.</p>
+    </div>
+    <md-button class="text-link" variant="outlined" data-open-lab href={laboratory + '#md-button'}>
+      Open in Laboratory <span slot="trailing-icon"><Icon name="external"/></span>
+    </md-button>
+  </div>
+  <md-card variant="outlined" full-width class="bench-shell">
+    <div id="component-showcase" class="bench">
+      <div class="stage">
+        <div class="bench-bar">
+          <md-select data-component-picker label="Component" value="md-button" filterable search-placeholder="Find a component" density="-1" max-height="360">
+            {samples.map(({tag, name, icon}) => (
+              <md-select-option value={tag} label={name} icon={icon} supporting-text={tag}></md-select-option>
+            ))}
+          </md-select>
+          <md-button variant="text" data-reference href={laboratory + '#md-button'} aria-label="Open md-button in Laboratory">
+            <span data-tag>md-button</span><span slot="trailing-icon"><Icon name="external" size={15}/></span>
+          </md-button>
+        </div>
+        <div class="canvas" aria-label="Live web preview">
+          <div class="sample" data-preview>
+            <md-button variant="filled" data-sample>Continue</md-button>
+          </div>
+          <output aria-live="polite"></output>
+        </div>
+        <div class="controls">
+          <md-segmented-button-set aria-label="Button variant" density="-1" data-variants>
+            <md-segmented-button label="Filled" value="filled" selected no-checkmark></md-segmented-button>
+            <md-segmented-button label="Tonal" value="tonal" no-checkmark></md-segmented-button>
+            <md-segmented-button label="Outlined" value="outlined" no-checkmark></md-segmented-button>
+          </md-segmented-button-set>
+          <div class="preview-tools" hidden>
+            <span class="live"><md-status-dot inline state="online"></md-status-dot>Live web preview</span>
+            <md-button variant="text" data-reset>Reset preview</md-button>
+          </div>
+        </div>
+      </div>
+      <div class="editor">
+        <div class="bench-bar">
+          <div class="picker">
+            <span class="technology-label">Technology</span>
+            <md-button id="platform-trigger" data-platform-picker variant="outlined" aria-haspopup="menu" aria-controls="technology-menu" aria-label="Technology: HTML">
+              <span class="technology-value">
+                {examples.map(({id},index) => <span data-language-icon={id} hidden={index !== 0} set:html={platformIcons[id]}/>)}
+                {examples.map(({id,label},index) => <span data-platform-label={id} hidden={index !== 0}>{label}</span>)}
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7 10h10l-5 5z"/></svg>
+              </span>
+            </md-button>
+            <md-menu id="technology-menu" data-platform-menu anchor="platform-trigger" placement="bottom-start" match-anchor-width responsive max-height="416">
+              {examples.map(({id,label},index) => (
+                <md-menu-item type="radio" selected={index === 0} headline={label} data-platform-option={id}>
+                  <span slot="leading-icon" set:html={platformIcons[id]}/>
+                </md-menu-item>
+              ))}
+            </md-menu>
+          </div>
+          <md-button variant="text" class="copy-code" data-copy-code>
+            <span slot="leading-icon"><Icon name="copy" size={16}/><Icon name="check" size={16}/></span>Copy code
+          </md-button>
+        </div>
+        {examples.map(({id, file, source, guide, note, install},idx) => (
+          <div class="language" data-language={id} hidden={idx !== 0}>
+            <div class="filename">{file}</div>
+            <div class="source" set:html={source}/>
+            <div class="setup">
+              {install ? <md-button variant="text" class="copy-command" data-copy={install} aria-label={'Copy '+install} title={note}>
+                <span>{install}</span><span slot="trailing-icon"><Icon name="copy" size={16}/><Icon name="check" size={16}/></span>
+              </md-button> : <span>{note}</span>}
+              {guide && <md-button variant="text" class="text-link" href={guide}>Setup <span slot="trailing-icon"><Icon name="arrow" size={16}/></span></md-button>}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </md-card>
+  <div class="sample-message" role="status"></div>
+</section>

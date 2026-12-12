@@ -24,6 +24,7 @@
 
 import "@awc-ui/tokens/tokens.css";
 import GoogleTag from "../../components/GoogleTag.astro";
+import StandaloneTheme from "../../components/StandaloneTheme.astro";
 import { marked } from "marked";
 import { mainLlmWeb } from "../../lib/llm-web";
 
@@ -191,6 +192,7 @@ const lineCount = mainLlmWeb.split("\n").length;
             </svg>
             <span>Download .md</span>
           </a>
+          <StandaloneTheme placement="inline" />
 
         </div>
       </div>

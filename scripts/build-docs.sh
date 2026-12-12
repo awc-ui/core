@@ -68,6 +68,7 @@ echo ""
 echo "==> Building Astro docs site..."
 pnpm --filter @awc-ui/docs exec astro build
 node scripts/verify-standalone-showcases.mjs
+node scripts/verify-laboratory-release.mjs
 
 echo ""
 echo "==> Done! Output: apps/docs/dist/"

@@ -1,0 +1,498 @@
+---
+import Icon from './Icon.astro';
+import roomPhoto from '../../../../smart-home/public/images/living-room.png';
+
+const rooms = [
+  { value: 'living', label: 'Living room' },
+  { value: 'kitchen', label: 'Kitchen' },
+  { value: 'bedroom', label: 'Bedroom' },
+];
+
+const scenes = [
+  { value: 'welcome', label: 'Welcome home', icon: 'home' },
+  { value: 'movie', label: 'Movie night', icon: 'viewer' },
+  { value: 'away', label: 'Away', icon: 'route' },
+  { value: 'sleep', label: 'Good night', icon: 'moon' },
+] as const;
+---
+
+<section class="smart-home" data-smart-home aria-label="Maple House smart home">
+  <header class="sh-topbar">
+    <div class="sh-brand">
+      <span class="sh-brand__mark" aria-hidden="true"><Icon name="home" size={19}/></span>
+      <span class="sh-brand__name">Maple House</span>
+      <span class="sh-brand__divider" aria-hidden="true"></span>
+      <span class="sh-brand__place">Home, made comfortable</span>
+    </div>
+    <div class="sh-topbar__right">
+      <md-chip class="sh-connected" variant="assist" density="-3" icon="check_circle" label="All systems online"></md-chip>
+      <md-icon-button class="sh-profile" variant="tonal" aria-label="Alex's home profile" title="Alex's home profile"><span>AM</span></md-icon-button>
+    </div>
+  </header>
+
+  <div class="sh-heading">
+    <div>
+      <span class="sh-eyebrow"><i aria-hidden="true"></i> HOME OVERVIEW</span>
+      <h2>Good evening, Alex<span class="sh-spark" aria-hidden="true">✦</span></h2>
+      <p>Everything is in tune. Make a quick adjustment or choose a scene.</p>
+    </div>
+    <div class="sh-heading__meta"><span class="sh-weather" aria-hidden="true"><Icon name="sun" size={20}/></span><strong>18°</strong><span>Clear outside</span></div>
+  </div>
+
+  <div class="sh-roombar">
+    <span class="sh-label">Your rooms</span>
+    <md-segmented-button-set data-room-switcher aria-label="Choose a room" density="-2">
+      {rooms.map(({ value, label }, index) => <md-segmented-button value={value} label={label} no-checkmark selected={index === 0}></md-segmented-button>)}
+    </md-segmented-button-set>
+    <span class="sh-roombar__count"><b data-active-count>3</b> devices active</span>
+  </div>
+
+  <div class="sh-layout">
+    <div class="sh-main-column">
+      <section class="sh-room-hero" aria-label="Selected room overview">
+        <div class="sh-room-photo" style={`--sh-room-photo: url("${roomPhoto.src}")`} role="img" aria-label="Warmly lit living room looking out to a garden at dusk"></div>
+        <div class="sh-room-shade"></div>
+        <div class="sh-room-content">
+          <div class="sh-room-content__top">
+            <span class="sh-photo-kicker">MAPLE HOUSE <i></i> <span data-photo-room>Living room</span></span>
+            <md-chip class="sh-photo-chip" variant="assist" density="-3" icon="bolt" label="Comfort is on"></md-chip>
+          </div>
+          <div class="sh-room-content__bottom">
+            <div>
+              <span class="sh-room-ambient">A little more calm.</span>
+              <h3 data-room-title>Living room</h3>
+              <p><strong data-room-temperature>21.8°</strong><span> inside</span><i>·</i><span data-room-lights>2 lights on</span></p>
+            </div>
+            <div class="sh-room-glow" aria-hidden="true"><Icon name="spark" size={22}/></div>
+          </div>
+        </div>
+        <div class="sh-photo-corner" aria-hidden="true"><span></span><span></span></div>
+      </section>
+
+      <section class="sh-scenes" aria-label="Quick home scenes">
+        <div class="sh-section-heading">
+          <div><span class="sh-kicker">ONE-TAP ROUTINES</span><h3>Quick scenes</h3></div>
+          <span class="sh-section-note">Set the mood in a moment</span>
+        </div>
+        <div class="sh-scene-grid">
+          {scenes.map(({ value, label, icon }, index) => (
+            <md-button class="sh-scene" variant={index === 0 ? 'tonal' : 'outlined'} size="sm" toggle value={value} selected={index === 0} data-scene={value}>
+              <span slot="leading-icon" class="sh-scene__icon"><Icon name={icon} size={17}/></span>{label}
+            </md-button>
+          ))}
+        </div>
+      </section>
+
+      <section class="sh-devices" aria-label="Lighting devices">
+        <div class="sh-section-heading sh-section-heading--devices">
+          <div><span class="sh-kicker">ROOM CONTROLS</span><h3>Lighting</h3></div>
+          <span class="sh-section-note"><span class="sh-live-dot"></span>Synced just now</span>
+        </div>
+        <div class="sh-device-grid">
+          <md-card class="sh-device-card" variant="outlined">
+            <div class="sh-device-card__top">
+              <span class="sh-device-icon sh-device-icon--lamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3.5h8l2.2 7.2H5.8L8 3.5Z"/><path d="M8.2 10.7 10 14h4l1.8-3.3M12 14v4m-3 2h6"/></svg></span>
+              <md-switch selected data-device="main-light" aria-label="Ceiling lights"></md-switch>
+            </div>
+            <div class="sh-device-title"><div><h4 data-main-light-name>Ceiling lights</h4><p data-main-light-state>On · Warm white</p></div><strong data-main-brightness>68%</strong></div>
+            <md-slider data-control="brightness" min="0" max="100" step="1" value="68" value-indicator aria-label="Ceiling light brightness"></md-slider>
+            <div class="sh-slider-foot"><span>Soft</span><span>Brightness</span><span>Bright</span></div>
+          </md-card>
+
+          <md-card class="sh-device-card" variant="outlined">
+            <div class="sh-device-card__top">
+              <span class="sh-device-icon sh-device-icon--ambient" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17.5c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0 2.2-2 2.8-2.5"/><path d="M4 21c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0 2.2-2 2.8-2.5"/><path d="M7 3v3m5-4v3m5-2v3"/><path d="M7 9h10l2 5H5l2-5Z"/></svg></span>
+              <md-switch selected data-device="ambient-light" aria-label="Ambient lighting"></md-switch>
+            </div>
+            <div class="sh-device-title"><div><h4>Ambient lighting</h4><p data-ambient-state>On · Cove strip</p></div><strong data-ambient-brightness>34%</strong></div>
+            <md-slider data-control="ambient" min="0" max="100" step="1" value="34" value-indicator aria-label="Ambient light brightness"></md-slider>
+            <div class="sh-slider-foot"><span>Subtle</span><span>Brightness</span><span>Vivid</span></div>
+          </md-card>
+        </div>
+      </section>
+    </div>
+
+    <aside class="sh-side-column" aria-label="Climate and energy">
+      <md-card class="sh-climate" variant="outlined">
+        <div class="sh-card-heading">
+          <div><span class="sh-kicker">COMFORT</span><h3>Climate</h3></div>
+          <md-switch selected data-device="climate" aria-label="Climate control"></md-switch>
+        </div>
+        <div class="sh-current-weather"><span class="sh-temp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 14.8V5a3 3 0 0 0-6 0v9.8a5 5 0 1 0 6 0Z"/><path d="M11 12v6"/></svg></span><span><b data-current-temperature>21.8°</b><small>Current temperature</small></span><span class="sh-current-divider"></span><span class="sh-humidity"><b data-humidity>44%</b><small>Humidity</small></span></div>
+        <div class="sh-target-row"><div><span class="sh-kicker">TARGET TEMPERATURE</span><strong><span data-target-temperature>22</span><sup>°</sup></strong></div><div class="sh-target-buttons">
+          <md-icon-button variant="tonal" size="sm" data-temp-step="-1" aria-label="Lower target temperature"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></md-icon-button>
+          <md-icon-button variant="tonal" size="sm" data-temp-step="1" aria-label="Raise target temperature"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></md-icon-button>
+        </div></div>
+        <md-slider data-control="temperature" min="16" max="28" step="0.5" value="22" aria-label="Target temperature in degrees Celsius"></md-slider>
+        <div class="sh-climate-scale"><span>16°</span><span>21°</span><span>28°</span></div>
+        <div class="sh-mode-wrap"><span class="sh-label">System mode</span>
+          <md-segmented-button-set data-climate-mode aria-label="Climate mode" density="-3">
+            <md-segmented-button value="auto" label="Auto" no-checkmark selected></md-segmented-button>
+            <md-segmented-button value="heat" label="Heat" no-checkmark></md-segmented-button>
+            <md-segmented-button value="cool" label="Cool" no-checkmark></md-segmented-button>
+          </md-segmented-button-set>
+        </div>
+        <div class="sh-climate-footer"><span><i aria-hidden="true"></i><span data-climate-summary>Maintaining a gentle 22°</span></span><span class="sh-cloud-icon" aria-hidden="true"><Icon name="spark" size={15}/></span></div>
+      </md-card>
+
+      <md-card class="sh-energy" variant="outlined">
+        <div class="sh-card-heading sh-card-heading--energy">
+          <div><span class="sh-kicker">TODAY AT HOME</span><h3>Energy use</h3></div>
+          <span class="sh-energy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/></svg></span>
+        </div>
+        <div class="sh-energy-main"><strong><span data-energy-use>8.4</span><small>kWh</small></strong><md-chip variant="assist" density="-4" icon="trending_down" label="12% less"></md-chip></div>
+        <div class="sh-energy-bar" aria-hidden="true"><span data-energy-bar style="width:42%"></span></div>
+        <div class="sh-energy-foot"><span>Estimated live draw</span><strong data-live-draw>0.72 kW</strong></div>
+        <p>Approximate device estimate · No hardware connected</p>
+      </md-card>
+
+      <div class="sh-routine-note"><span class="sh-routine-icon" aria-hidden="true"><Icon name="calendar" size={17}/></span><span><b>Up next</b><small>Sunrise routine · 7:00 AM</small></span><Icon name="chevron" size={17}/></div>
+    </aside>
+  </div>
+
+  <p class="sh-status" data-home-status role="status" aria-live="polite">Your living room is set for a relaxed evening.</p>
+</section>
+
+<script>
+  type RoomKey = 'living' | 'kitchen' | 'bedroom';
+  type SceneKey = 'welcome' | 'movie' | 'away' | 'sleep';
+  type ClimateMode = 'auto' | 'heat' | 'cool';
+  type RoomState = { name: string; current: number; humidity: number; brightness: number; ambient: number; mainOn: boolean; ambientOn: boolean; climateOn: boolean; target: number; mode: ClimateMode };
+
+  const initialRooms: Record<RoomKey, RoomState> = {
+    living: { name: 'Living room', current: 21.8, humidity: 44, brightness: 68, ambient: 34, mainOn: true, ambientOn: true, climateOn: true, target: 22, mode: 'auto' },
+    kitchen: { name: 'Kitchen', current: 20.6, humidity: 42, brightness: 82, ambient: 0, mainOn: true, ambientOn: false, climateOn: true, target: 21, mode: 'auto' },
+    bedroom: { name: 'Bedroom', current: 19.7, humidity: 47, brightness: 0, ambient: 0, mainOn: false, ambientOn: false, climateOn: true, target: 19.5, mode: 'heat' },
+  };
+
+  const scenes: Record<SceneKey, Partial<RoomState> & { label: string; confirmation: string }> = {
+    welcome: { label: 'Welcome home', confirmation: 'Welcome home — your lights are warm and the climate is comfortable.', mainOn: true, ambientOn: true, brightness: 72, ambient: 35, climateOn: true, target: 22, mode: 'auto' },
+    movie: { label: 'Movie night', confirmation: 'Movie night is ready — soft ambient light and a cooler, comfortable room.', mainOn: false, ambientOn: true, brightness: 0, ambient: 24, climateOn: true, target: 20.5, mode: 'auto' },
+    away: { label: 'Away', confirmation: 'Away scene set — lights are off and climate is set back.', mainOn: false, ambientOn: false, brightness: 0, ambient: 0, climateOn: false, target: 18, mode: 'auto' },
+    sleep: { label: 'Good night', confirmation: 'Good night — lights are off and the bedroom is gently warmed.', mainOn: false, ambientOn: false, brightness: 0, ambient: 0, climateOn: true, target: 19, mode: 'heat' },
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-smart-home]').forEach((app) => {
+    const $ = <T extends HTMLElement = HTMLElement>(selector: string) => app.querySelector<T>(selector);
+    const all = <T extends HTMLElement = HTMLElement>(selector: string) => Array.from(app.querySelectorAll<T>(selector));
+    const roomPicker = $('[data-room-switcher]');
+    const climateMode = $('[data-climate-mode]');
+    const status = $('[data-home-status]');
+    if (!roomPicker || !climateMode || !status) return;
+
+    const rooms = structuredClone(initialRooms);
+    let activeRoom: RoomKey = 'living';
+    let energyUse = 8.4;
+
+    const formatTemp = (value: number) => Number.isInteger(value) ? String(value) : value.toFixed(1);
+    const setSelected = (element: HTMLElement | null, selected: boolean) => {
+      if (!element) return;
+      (element as HTMLElement & { selected?: boolean }).selected = selected;
+      element.toggleAttribute('selected', selected);
+    };
+    const setValue = (element: HTMLElement | null, value: number) => {
+      if (!element) return;
+      (element as HTMLElement & { value?: number }).value = value;
+      element.setAttribute('value', String(value));
+    };
+    const setSegments = (container: HTMLElement, value: string) => {
+      container.querySelectorAll<HTMLElement>('md-segmented-button').forEach(button => setSelected(button, button.getAttribute('value') === value));
+    };
+
+    const render = (message?: string) => {
+      const state = rooms[activeRoom];
+      const activeLights = Number(state.mainOn) + Number(state.ambientOn);
+      const activeDevices = activeLights + Number(state.climateOn);
+      const draw = (state.mainOn ? state.brightness * 0.0042 : 0) + (state.ambientOn ? state.ambient * 0.0018 : 0) + (state.climateOn ? 0.38 + Math.abs(state.target - state.current) * 0.045 : 0);
+      const drawText = `${draw.toFixed(2)} kW`;
+
+      const title = $('[data-room-title]');
+      if (title) title.textContent = state.name;
+      const photoRoom = $('[data-photo-room]');
+      if (photoRoom) photoRoom.textContent = state.name;
+      for (const selector of ['[data-room-temperature]', '[data-current-temperature]']) {
+        const node = $(selector);
+        if (node) node.textContent = `${formatTemp(state.current)}°`;
+      }
+      const humidity = $('[data-humidity]');
+      if (humidity) humidity.textContent = `${state.humidity}%`;
+      const roomLights = $('[data-room-lights]');
+      if (roomLights) roomLights.textContent = `${activeLights} ${activeLights === 1 ? 'light' : 'lights'} on`;
+      const activeCount = $('[data-active-count]');
+      if (activeCount) activeCount.textContent = String(activeDevices);
+
+      const mainSwitch = $('[data-device="main-light"]');
+      const ambientSwitch = $('[data-device="ambient-light"]');
+      const climateSwitch = $('[data-device="climate"]');
+      setSelected(mainSwitch, state.mainOn);
+      setSelected(ambientSwitch, state.ambientOn);
+      setSelected(climateSwitch, state.climateOn);
+      const mainName = $('[data-main-light-name]');
+      if (mainName) mainName.textContent = activeRoom === 'kitchen' ? 'Ceiling pendants' : activeRoom === 'bedroom' ? 'Bedside lights' : 'Ceiling lights';
+      const mainState = $('[data-main-light-state]');
+      if (mainState) mainState.textContent = state.mainOn ? 'On · Warm white' : 'Off · Ready when you are';
+      const ambientState = $('[data-ambient-state]');
+      if (ambientState) ambientState.textContent = state.ambientOn ? 'On · Soft glow' : 'Off · Cove strip';
+      const mainPercent = $('[data-main-brightness]');
+      if (mainPercent) mainPercent.textContent = `${state.mainOn ? state.brightness : 0}%`;
+      const ambientPercent = $('[data-ambient-brightness]');
+      if (ambientPercent) ambientPercent.textContent = `${state.ambientOn ? state.ambient : 0}%`;
+      setValue($('[data-control="brightness"]'), state.brightness);
+      setValue($('[data-control="ambient"]'), state.ambient);
+      setValue($('[data-control="temperature"]'), state.target);
+      setSegments(climateMode, state.mode);
+      const tempLabel = $('[data-target-temperature]');
+      if (tempLabel) tempLabel.textContent = formatTemp(state.target);
+      const climateSummary = $('[data-climate-summary]');
+      if (climateSummary) climateSummary.textContent = state.climateOn ? `Maintaining a gentle ${formatTemp(state.target)}°` : 'Climate is paused in this room';
+      const temperatureControl = $('[data-control="temperature"]') as (HTMLElement & { disabled?: boolean }) | null;
+      if (temperatureControl) temperatureControl.disabled = !state.climateOn;
+      for (const control of all('[data-temp-step], [data-climate-mode] md-segmented-button')) {
+        control.toggleAttribute('disabled', !state.climateOn);
+      }
+      const drawLabel = $('[data-live-draw]');
+      if (drawLabel) drawLabel.textContent = drawText;
+      const energyLabel = $('[data-energy-use]');
+      if (energyLabel) energyLabel.textContent = energyUse.toFixed(1);
+      const energyBar = $('[data-energy-bar]');
+      if (energyBar) energyBar.setAttribute('style', `width:${Math.min(96, 28 + draw * 34)}%`);
+      const photoChip = $('.sh-photo-chip');
+      if (photoChip) photoChip.setAttribute('label', activeLights ? `${activeLights} ${activeLights === 1 ? 'light' : 'lights'} on` : 'Lights are off');
+      if (message) status.textContent = message;
+    };
+
+    roomPicker.addEventListener('mdChange', event => {
+      const [value] = (event as CustomEvent<string[]>).detail;
+      if (!value || !(value in rooms)) return;
+      activeRoom = value as RoomKey;
+      render(`${rooms[activeRoom].name} selected. Room settings are ready to adjust.`);
+    });
+
+    app.addEventListener('mdChange', event => {
+      const target = event.target as HTMLElement;
+      const detail = (event as CustomEvent<{ selected?: boolean; value?: number }>).detail;
+      const state = rooms[activeRoom];
+      const device = target.dataset.device;
+      if (device === 'main-light') state.mainOn = Boolean(detail.selected);
+      else if (device === 'ambient-light') state.ambientOn = Boolean(detail.selected);
+      else if (device === 'climate') state.climateOn = Boolean(detail.selected);
+      else if (target.dataset.control === 'brightness') state.brightness = Number(detail.value);
+      else if (target.dataset.control === 'ambient') state.ambient = Number(detail.value);
+      else if (target.dataset.control === 'temperature') state.target = Number(detail.value);
+      else if (target === climateMode) {
+        const [mode] = (event as CustomEvent<string[]>).detail;
+        if (mode === 'auto' || mode === 'heat' || mode === 'cool') state.mode = mode;
+      }
+      if (device || target.dataset.control || target === climateMode) render('Room controls updated. Your settings are saved for this preview.');
+    });
+
+    app.addEventListener('mdInput', event => {
+      const target = event.target as HTMLElement;
+      const detail = (event as CustomEvent<{ value: number }>).detail;
+      const state = rooms[activeRoom];
+      const value = Number(detail.value);
+      if (target.dataset.control === 'brightness') state.brightness = value;
+      if (target.dataset.control === 'ambient') state.ambient = value;
+      if (target.dataset.control === 'temperature') state.target = value;
+      if (target.dataset.control) render();
+    });
+
+    app.addEventListener('mdClick', event => {
+      const target = event.target as HTMLElement;
+      const stepButton = target.closest<HTMLElement>('[data-temp-step]');
+      if (stepButton) {
+        const state = rooms[activeRoom];
+        state.target = Math.max(16, Math.min(28, state.target + Number(stepButton.dataset.tempStep)));
+        render(`Target temperature set to ${formatTemp(state.target)} degrees.`);
+        return;
+      }
+      const sceneButton = target.closest<HTMLElement>('[data-scene]');
+      const sceneKey = sceneButton?.dataset.scene as SceneKey | undefined;
+      const scene = sceneKey ? scenes[sceneKey] : undefined;
+      if (!scene || !sceneKey) return;
+      Object.assign(rooms[activeRoom], scene);
+      all<HTMLElement>('[data-scene]').forEach(button => setSelected(button, button.dataset.scene === sceneKey));
+      render(`${scene.confirmation} This is a local simulation; no home devices are connected.`);
+      energyUse = Math.max(5.2, Math.min(12.8, energyUse + (sceneKey === 'away' ? -0.2 : sceneKey === 'welcome' ? 0.15 : -0.05)));
+      const energyLabel = $('[data-energy-use]');
+      if (energyLabel) energyLabel.textContent = energyUse.toFixed(1);
+    });
+
+    render();
+  });
+</script>
+
+<style>
+  .smart-home {
+    --sh-radius: 24px;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: clamp(18px, 2.8vw, 36px);
+    overflow: hidden;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 88% 2%, color-mix(in srgb, var(--shine) 38%, transparent), transparent 35%),
+      linear-gradient(160deg, var(--bg), color-mix(in srgb, var(--panel) 76%, var(--bg)) 72%);
+    font: 500 14px/1.45 var(--sl-font, ui-sans-serif, system-ui, sans-serif);
+    isolation: isolate;
+  }
+  .smart-home * { box-sizing: border-box; }
+  .smart-home :is(h2,h3,h4,p) { margin: 0; }
+  .sh-topbar, .sh-brand, .sh-topbar__right, .sh-heading, .sh-heading__meta, .sh-roombar,
+  .sh-section-heading, .sh-device-card__top, .sh-device-title, .sh-card-heading,
+  .sh-current-weather, .sh-target-row, .sh-target-buttons, .sh-mode-wrap,
+  .sh-climate-footer, .sh-energy-main, .sh-energy-foot, .sh-routine-note { display: flex; align-items: center; }
+  .sh-topbar { justify-content: space-between; gap: 16px; padding-block-end: 20px; border-block-end: 1px solid var(--line); }
+  .sh-brand { gap: 11px; min-width: 0; }
+  .sh-brand__mark { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid color-mix(in srgb, var(--accent) 18%, var(--edge)); border-radius: 13px; color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--panel)); }
+  .sh-brand__name { color: var(--ink); font-size: 15px; font-weight: 720; letter-spacing: -.025em; white-space: nowrap; }
+  .sh-brand__divider { width: 1px; height: 18px; margin-inline: 3px; background: var(--edge); }
+  .sh-brand__place { overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+  .sh-topbar__right { gap: 11px; flex: none; }
+  .sh-connected { --md-chip-container-color: color-mix(in srgb, var(--accent) 8%, var(--panel)); --md-chip-label-color: var(--accent); }
+  .sh-profile { --md-icon-button-container-size: 38px; --md-icon-button-container-shape: 50%; --md-icon-button-container-color: var(--raised); --md-icon-button-icon-color: var(--ink); color: var(--ink); font-size: 11px; font-weight: 720; }
+  .sh-heading { justify-content: space-between; align-items: flex-end; gap: 20px; padding-block: clamp(22px, 3vw, 34px) 25px; }
+  .sh-eyebrow, .sh-kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; font-weight: 760; letter-spacing: .14em; }
+  .sh-eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 13%, transparent); }
+  .sh-heading h2 { margin-block-start: 10px; color: var(--ink); font-size: clamp(25px, 3.3vw, 40px); font-weight: 650; letter-spacing: -.055em; line-height: 1.08; }
+  .sh-spark { display: inline-block; margin-inline-start: 10px; color: var(--accent); font-size: .58em; vertical-align: .28em; }
+  .sh-heading p { margin-block-start: 8px; color: var(--muted); font-size: 14px; }
+  .sh-heading__meta { gap: 9px; flex: none; color: var(--muted); font-size: 12px; }
+  .sh-heading__meta strong { color: var(--ink); font-size: 18px; font-weight: 650; }
+  .sh-weather { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+  .sh-roombar { justify-content: space-between; gap: 16px; min-height: 52px; margin-block-end: 16px; padding: 8px 11px 8px 15px; border: 1px solid var(--edge); border-radius: 17px; background: color-mix(in srgb, var(--panel) 78%, transparent); }
+  .sh-label { color: var(--muted); font-size: 11px; font-weight: 650; }
+  .sh-roombar md-segmented-button-set { --md-segmented-button-container-color: transparent; --md-segmented-button-selected-container-color: var(--raised); --md-segmented-button-label-color: var(--muted); --md-segmented-button-selected-label-color: var(--ink); }
+  .sh-roombar__count { flex: none; color: var(--muted); font-size: 11px; }
+  .sh-roombar__count b { color: var(--accent); font-weight: 750; }
+  .sh-layout { display: grid; grid-template-columns: minmax(0, 1.58fr) minmax(270px, .82fr); align-items: start; gap: 16px; }
+  .sh-main-column, .sh-side-column { display: grid; min-width: 0; gap: 16px; }
+  .sh-room-hero { position: relative; min-height: clamp(260px, 30vw, 348px); overflow: hidden; border: 1px solid color-mix(in srgb, var(--shine) 24%, var(--edge)); border-radius: var(--sh-radius); color: white; background: var(--panel); isolation: isolate; }
+  .sh-room-photo { position: absolute; z-index: -2; inset: 0; background-image: var(--sh-room-photo); background-repeat: no-repeat; background-size: cover; background-position: center 54%; transform: scale(1.015); transition: background-position .5s ease, transform .8s cubic-bezier(.2,.8,.2,1); }
+  .sh-room-hero:hover .sh-room-photo { transform: scale(1.04); }
+  .sh-room-shade { position: absolute; z-index: -1; inset: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 24%, transparent), transparent 38%, color-mix(in srgb, var(--ink) 84%, transparent)), linear-gradient(90deg, color-mix(in srgb, var(--ink) 20%, transparent), transparent 76%); }
+  .sh-room-content { display: flex; min-height: inherit; flex-direction: column; justify-content: space-between; padding: clamp(17px, 2vw, 24px); }
+  .sh-room-content__top, .sh-room-content__bottom { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; }
+  .sh-photo-kicker { display: inline-flex; align-items: center; gap: 8px; color: color-mix(in srgb, white 78%, transparent); font-size: 10px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+  .sh-photo-kicker i { width: 3px; height: 3px; border-radius: 50%; background: color-mix(in srgb, white 54%, transparent); }
+  .sh-photo-chip { --md-chip-container-color: color-mix(in srgb, var(--panel) 42%, transparent); --md-chip-label-color: white; --md-chip-icon-color: var(--shine); backdrop-filter: blur(14px); }
+  .sh-room-content__bottom { align-items: flex-end; }
+  .sh-room-ambient { color: color-mix(in srgb, white 78%, transparent); font-size: 12px; }
+  .sh-room-content h3 { margin-block-start: 4px; color: white; font-size: clamp(25px, 3vw, 37px); font-weight: 620; letter-spacing: -.045em; }
+  .sh-room-content p { margin-block-start: 8px; color: color-mix(in srgb, white 76%, transparent); font-size: 12px; }
+  .sh-room-content p strong { color: white; font-size: 14px; font-weight: 700; }
+  .sh-room-content p i { margin-inline: 8px; font-style: normal; opacity: .7; }
+  .sh-room-glow { display: grid; width: 42px; height: 42px; flex: none; place-items: center; border: 1px solid color-mix(in srgb, white 28%, transparent); border-radius: 50%; color: white; background: color-mix(in srgb, white 13%, transparent); backdrop-filter: blur(10px); }
+  .sh-photo-corner { position: absolute; inset-inline-end: 18px; inset-block-end: 18px; display: flex; gap: 4px; opacity: .72; }
+  .sh-photo-corner span { width: 4px; height: 4px; border-radius: 50%; background: white; }
+  .sh-scenes, .sh-devices { display: grid; gap: 12px; }
+  .sh-section-heading { justify-content: space-between; gap: 12px; }
+  .sh-section-heading h3, .sh-card-heading h3 { margin-block-start: 3px; color: var(--ink); font-size: 17px; font-weight: 650; letter-spacing: -.03em; }
+  .sh-section-note { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; }
+  .sh-scene-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .sh-scene { --md-button-container-shape: 14px; --md-button-container-color: color-mix(in srgb, var(--panel) 82%, transparent); --md-button-label-color: var(--ink); --md-button-outline-color: var(--edge); min-width: 0; white-space: nowrap; }
+  .sh-scene[selected] { --md-button-container-color: color-mix(in srgb, var(--accent) 12%, var(--panel)); --md-button-label-color: var(--accent); --md-button-outline-color: color-mix(in srgb, var(--accent) 27%, var(--edge)); }
+  .sh-scene__icon { display: grid; place-items: center; }
+  .sh-devices { margin-block-start: 4px; }
+  .sh-section-heading--devices { padding-block-end: 1px; }
+  .sh-live-dot, .sh-climate-footer i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent); }
+  .sh-device-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  .sh-device-card, .sh-climate, .sh-energy { --md-card-container-color: var(--panel); --md-card-outline-color: var(--edge); --md-card-container-shape: 19px; min-width: 0; }
+  .sh-device-card { display: grid; gap: 12px; padding: 15px 16px 13px; }
+  .sh-device-card__top { justify-content: space-between; gap: 10px; }
+  .sh-device-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+  .sh-device-icon svg, .sh-temp-icon svg, .sh-energy-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  .sh-device-icon--ambient { color: var(--muted); background: var(--wash); }
+  .sh-device-title { justify-content: space-between; gap: 8px; }
+  .sh-device-title h4 { color: var(--ink); font-size: 13px; font-weight: 680; }
+  .sh-device-title p { margin-block-start: 3px; color: var(--muted); font-size: 10px; }
+  .sh-device-title strong { flex: none; color: var(--ink); font-size: 12px; font-weight: 690; }
+  .sh-device-card md-slider { inline-size: 100%; --md-slider-active-track-color: var(--accent); --md-slider-thumb-color: var(--accent); }
+  .sh-slider-foot { display: flex; justify-content: space-between; margin-block-start: -8px; color: var(--muted); font-size: 9px; }
+  .sh-side-column { gap: 12px; }
+  .sh-climate { display: grid; gap: 14px; padding: 17px; }
+  .sh-card-heading { justify-content: space-between; gap: 10px; }
+  .sh-current-weather { gap: 10px; min-height: 54px; padding: 10px 12px; border: 1px solid var(--edge); border-radius: 14px; background: color-mix(in srgb, var(--raised) 70%, var(--panel)); }
+  .sh-temp-icon { display: grid; width: 32px; height: 32px; flex: none; place-items: center; border-radius: 11px; color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, var(--panel)); }
+  .sh-current-weather b, .sh-humidity b { display: block; color: var(--ink); font-size: 13px; font-weight: 700; }
+  .sh-current-weather small, .sh-humidity small { display: block; margin-block-start: 2px; color: var(--muted); font-size: 9px; }
+  .sh-current-divider { width: 1px; height: 26px; margin-inline: auto 2px; background: var(--edge); }
+  .sh-humidity { min-width: 48px; text-align: end; }
+  .sh-target-row { justify-content: space-between; gap: 12px; padding-block-start: 1px; }
+  .sh-target-row strong { display: block; margin-block-start: 2px; color: var(--ink); font-size: 30px; font-weight: 620; letter-spacing: -.05em; line-height: 1; }
+  .sh-target-row sup { margin-inline-start: 2px; color: var(--muted); font-size: 15px; vertical-align: top; }
+  .sh-target-buttons { gap: 5px; }
+  .sh-target-buttons md-icon-button { --md-icon-button-container-size: 34px; --md-icon-button-container-shape: 50%; --md-icon-button-container-color: var(--raised); --md-icon-button-icon-color: var(--ink); }
+  .sh-target-buttons svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .sh-climate > md-slider { inline-size: 100%; margin-block: -6px; --md-slider-active-track-color: var(--accent); --md-slider-thumb-color: var(--accent); }
+  .sh-climate-scale { display: flex; justify-content: space-between; margin-block-start: -13px; color: var(--muted); font-size: 9px; }
+  .sh-mode-wrap { justify-content: space-between; gap: 8px; }
+  .sh-mode-wrap md-segmented-button-set { --md-segmented-button-container-color: var(--raised); --md-segmented-button-selected-container-color: var(--panel); --md-segmented-button-label-color: var(--muted); --md-segmented-button-selected-label-color: var(--ink); }
+  .sh-climate-footer { justify-content: space-between; gap: 8px; padding-block-start: 11px; border-block-start: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+  .sh-climate-footer > span:first-child { display: inline-flex; align-items: center; gap: 8px; }
+  .sh-climate-footer i { width: 6px; height: 6px; flex: none; }
+  .sh-cloud-icon { display: grid; width: 25px; height: 25px; flex: none; place-items: center; border-radius: 50%; color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--panel)); }
+  .sh-energy { display: grid; gap: 10px; padding: 16px 17px 14px; }
+  .sh-card-heading--energy h3 { font-size: 15px; }
+  .sh-energy-icon { display: grid; width: 32px; height: 32px; flex: none; place-items: center; border-radius: 11px; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
+  .sh-energy-main { justify-content: space-between; gap: 8px; }
+  .sh-energy-main > strong { color: var(--ink); font-size: 25px; font-weight: 650; letter-spacing: -.04em; }
+  .sh-energy-main > strong small { margin-inline-start: 4px; color: var(--muted); font-size: 11px; font-weight: 580; letter-spacing: 0; }
+  .sh-energy-main md-chip { --md-chip-container-color: color-mix(in srgb, var(--accent) 9%, var(--panel)); --md-chip-label-color: var(--accent); }
+  .sh-energy-bar { height: 6px; overflow: hidden; border-radius: 99px; background: var(--wash); }
+  .sh-energy-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--shine)); transition: width .3s ease; }
+  .sh-energy-foot { justify-content: space-between; gap: 8px; color: var(--muted); font-size: 10px; }
+  .sh-energy-foot strong { color: var(--ink); font-size: 11px; font-weight: 680; }
+  .sh-energy > p { padding-block-start: 9px; border-block-start: 1px solid var(--line); color: var(--muted); font-size: 9px; }
+  .sh-routine-note { gap: 10px; min-height: 48px; padding: 8px 11px; border: 1px solid var(--edge); border-radius: 15px; color: var(--muted); background: color-mix(in srgb, var(--panel) 78%, transparent); }
+  .sh-routine-note > span:nth-child(2) { display: grid; flex: 1; gap: 2px; }
+  .sh-routine-note b { color: var(--ink); font-size: 10px; font-weight: 700; }
+  .sh-routine-note small { color: var(--muted); font-size: 10px; }
+  .sh-routine-icon { display: grid; width: 29px; height: 29px; flex: none; place-items: center; border-radius: 10px; color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--panel)); }
+  .sh-status { min-height: 0; margin-block-start: 11px !important; color: var(--muted); font-size: 10px; text-align: end; }
+
+  @media (max-width: 900px) {
+    .sh-layout { grid-template-columns: minmax(0, 1.3fr) minmax(250px, .8fr); gap: 12px; }
+    .sh-device-grid { grid-template-columns: 1fr; }
+    .sh-device-card { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 700px) {
+    .smart-home { padding: 16px; }
+    .sh-heading { align-items: flex-start; }
+    .sh-heading__meta { gap: 6px; }
+    .sh-heading__meta > span:last-child { display: none; }
+    .sh-roombar { flex-wrap: wrap; justify-content: flex-start; }
+    .sh-roombar__count { margin-inline-start: auto; }
+    .sh-layout { grid-template-columns: 1fr; }
+    .sh-device-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sh-side-column { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .sh-climate { grid-row: span 2; }
+  }
+  @media (max-width: 510px) {
+    .smart-home { padding: 12px; }
+    .sh-topbar { padding-block-end: 14px; }
+    .sh-brand__divider, .sh-brand__place, .sh-connected { display: none; }
+    .sh-heading { padding-block: 21px 17px; }
+    .sh-heading h2 { font-size: 26px; }
+    .sh-heading p { max-width: 245px; font-size: 12px; }
+    .sh-roombar { display: grid; grid-template-columns: auto 1fr; gap: 7px 10px; padding-inline: 10px; }
+    .sh-roombar md-segmented-button-set { grid-column: 1 / -1; width: 100%; justify-content: center; }
+    .sh-roombar__count { grid-column: 2; grid-row: 1; justify-self: end; }
+    .sh-room-hero { min-height: 260px; }
+    .sh-room-photo { background-position: center 54%; }
+    .sh-photo-chip { max-width: 130px; }
+    .sh-photo-kicker { flex-wrap: wrap; max-width: 142px; font-size: 8px; }
+    .sh-scene-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sh-scene { justify-content: flex-start; }
+    .sh-device-grid { grid-template-columns: 1fr; }
+    .sh-side-column { grid-template-columns: 1fr; }
+    .sh-climate { grid-row: auto; }
+    .sh-mode-wrap { align-items: flex-start; flex-direction: column; }
+    .sh-mode-wrap md-segmented-button-set { width: 100%; justify-content: center; }
+    .sh-status { text-align: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sh-room-photo, .sh-energy-bar span { transition: none; }
+  }
+</style>

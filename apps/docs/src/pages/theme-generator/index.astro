@@ -25,6 +25,7 @@
 import "@awc-ui/core/css/tokens.css";
 import "@awc-ui/core/css/pre-upgrade.css";
 import GoogleTag from "../../components/GoogleTag.astro";
+import StandaloneTheme from "../../components/StandaloneTheme.astro";
 
 const DEFAULT_PRIMARY = "#6750A4";
 const DEFAULT_SECONDARY = "#625B71";
@@ -189,6 +190,7 @@ const CONTRAST_PAIRS = [
         >
         GitHub
       </a>
+      <StandaloneTheme placement="inline" registerRuntime={false} />
     </header>
 
     <main class="tg-main">

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" fill="none">
+  <defs>
+    <linearGradient id="fade" x1="190" y1="250" x2="820" y2="85" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".36" stop-color="white" stop-opacity=".45"/>
+      <stop offset=".72" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="plane" x1="60" y1="0" x2="380" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity=".28"/>
+      <stop offset="1" stop-color="white" stop-opacity=".035"/>
+    </linearGradient>
+    <mask id="drawing"><path fill="url(#fade)" d="M0 0h900v420H0z"/></mask>
+  </defs>
+  <g mask="url(#drawing)" stroke="white" stroke-width="1" stroke-linejoin="round">
+    <!-- Cover, page edges, and the two leaves of the open spread. -->
+    <g transform="matrix(.92 .25 -.7 .38 475 10)" stroke-linecap="round">
+      <g transform="translate(7 42)">
+        <path d="M14 30q82-23 182 8 99-33 198-8a12 12 0 0 1 9 12v183q0 11-11 9-97-23-196 5-95-28-181-6-11 3-11-8V42q0-9 10-12z" fill="white" fill-opacity=".035" stroke-opacity=".3"/>
+      </g>
+      <g transform="translate(4 24)">
+        <path d="M14 30q82-23 182 8 99-33 198-8a12 12 0 0 1 9 12v183q0 11-11 9-97-23-196 5-95-28-181-6-11 3-11-8V42q0-9 10-12z" fill="white" fill-opacity=".06" stroke-opacity=".46"/>
+        <path d="M21 221q88-21 175 6 94-27 190-5" stroke-opacity=".26"/>
+      </g>
+      <path d="M16 32q89-26 180 13v181q-87-35-172-11-8 2-8-7z" fill="url(#plane)" stroke-opacity=".85"/>
+      <path d="M196 45q89-40 187-17 9 2 9 11v175q0 8-8 6-95-25-188 6z" fill="url(#plane)" stroke-opacity=".85"/>
+      <path d="M196 45v181m7-178v168" stroke-opacity=".53"/>
+      <path d="M37 67q56-13 107 0m-101 26q57-13 121 4m-120 12q59-12 118 5m-119 11q48-11 94-2m-94 40q57-13 118 4m-119 12q42-10 82-2" stroke-opacity=".46"/>
+      <path d="M222 79q20-11 53-16m-53 34q59-27 135-19m-135 35q61-27 133-19m-133 36q45-20 99-22" stroke-opacity=".48"/>
+      <path d="M227 151q38-19 90-19 7 0 7 7v34q0 6-7 6-52 2-90 18-6 2-6-4v-34q0-6 6-8z" fill="white" fill-opacity=".13" stroke-opacity=".43"/>
+      <path d="M235 170q34-14 66-15m-66 26q23-9 50-13m51-14q15 0 28 2m-28 9q13 0 22 2" stroke-opacity=".34"/>
+      <path d="M314 23q13-2 28-1v52l-14-10-14 10z" fill="white" fill-opacity=".23" stroke-opacity=".47"/>
+    </g>
+
+    <g transform="matrix(.92 .25 -.7 .38 302 158)" stroke-linecap="round">
+      <rect y="38" width="230" height="168" rx="40" stroke-opacity=".3"/>
+      <rect y="18" width="230" height="168" rx="40" fill="white" fill-opacity=".045" stroke-opacity=".4"/>
+      <rect width="230" height="168" rx="40" fill="url(#plane)" stroke-opacity=".7"/>
+      <rect x="17" y="17" width="196" height="134" rx="30" stroke-opacity=".16"/>
+      <rect x="49" y="37" width="122" height="74" rx="19" fill="white" fill-opacity=".16" stroke-opacity=".53"/>
+      <path d="M62 64q23-7 46 2 23-10 48-8v31q-24-2-48 7-24-8-46-3zm46 2v30m-55 27h39m13 0h44" stroke-opacity=".4"/>
+    </g>
+    <g stroke-width=".7" stroke-opacity=".22">
+      <path d="m348 116 461 125M239 275 668 42M498 321l224-121"/>
+      <path d="M738 178v80m-5-58h10M426 264v44m-5-22h10"/>
+    </g>
+    <g fill="white" stroke="none" fill-opacity=".65">
+      <circle cx="738" cy="200" r="2"/><circle cx="426" cy="286" r="2"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,127 @@
+---
+import FlightBooking from './FlightBooking.astro';
+import SmartHome from './SmartHome.astro';
+import SalesDashboard from './SalesDashboard.astro';
+import Icon from './Icon.astro';
+
+interface Props { guide: string }
+const { guide } = Astro.props;
+const setup = 'npm install @awc-ui/core\nnpx --no-install awc-ui ai-setup';
+const screens = [
+  {
+    id: 'dashboard', title: 'Dashboard',
+    prompt: 'Build a responsive sales dashboard with AWC UI. Show revenue, orders, average order value and conversion. Compare trends, break down sales by category and list recent orders. Add 7, 30 and 90 day filters, online and retail channels, and CSV export.',
+  },
+  {
+    id: 'flights', title: 'Flights',
+    prompt: 'Build a flight finder with AWC UI. Let travelers swap airports and choose the date, cabin and passenger count. Sort sample flights by price or duration and update the trip total when a traveler selects a flight.',
+  },
+  {
+    id: 'home', title: 'Smart home',
+    prompt: 'Build a smart home dashboard with AWC UI. Let me switch rooms, set a scene and adjust the lights and thermostat. Show how each change affects the number of active devices and estimated energy use. Use simulated data.',
+  },
+];
+---
+
+<section class="wrap section-space" id="ai" aria-labelledby="ai-heading">
+  <div class="section-head">
+    <div>
+      <div class="section-tag"><Icon name="spark"/> AI</div>
+      <h2 id="ai-heading">Build any interface <span>with AI</span></h2>
+      <p>Describe the screen in plain language. Your assistant can look up the right components, properties and events for your installed version of AWC UI.</p>
+    </div>
+    <md-button variant="text" class="text-link" href={guide}>AI setup guide<span slot="trailing-icon"><Icon name="arrow"/></span></md-button>
+  </div>
+  <md-card class="ai-demo" variant="outlined" full-width>
+    <div class="examples">
+      <md-segmented-button-set aria-label="Example screen" density="-1">
+        {screens.map(({id,title}, i) => <md-segmented-button label={title} value={id} no-checkmark selected={i === 0 || undefined}></md-segmented-button>)}
+      </md-segmented-button-set>
+      {screens.map(({id,prompt}, i) => (
+        <div data-example={id} hidden={i !== 0}>
+          <p>{prompt}</p>
+          <md-button variant="tonal" data-copy={prompt}>
+            <span slot="leading-icon"><Icon name="copy" size={17}/><Icon name="check" size={17}/></span>Copy prompt
+          </md-button>
+        </div>
+      ))}
+    </div>
+    <div class="ai-preview">
+      <div class="full-dashboard" data-example="dashboard"><SalesDashboard /></div>
+      <div class="full-dashboard" data-example="flights" hidden><FlightBooking /></div>
+      <div class="full-dashboard" data-example="home" hidden><SmartHome /></div>
+    </div>
+  </md-card>
+  <div class="ai-install">
+    <div>
+      <h3>Set up once, then paste a prompt</h3>
+      <p>Run these commands in your project to connect Codex, Claude Code, Cursor or GitHub Copilot to AWC UI’s component guides.</p>
+    </div>
+    <md-button variant="outlined" class="copy-command" type="button" aria-label="Copy AI setup commands" data-copy={setup}>
+      <span>{setup}</span><span slot="trailing-icon"><Icon name="copy" size={17}/><Icon name="check" size={17}/></span>
+    </md-button>
+  </div>
+</section>
+
+<script>
+  const ai = document.querySelector<HTMLElement>('.awc-home #ai');
+  if (ai) {
+    ai.querySelector('.examples md-segmented-button-set')!.addEventListener('mdChange', (event) => {
+      const [id] = (event as CustomEvent<string[]>).detail;
+      if (!id) return;
+      ai.querySelectorAll<HTMLElement>('[data-example]').forEach(screen => {
+        screen.hidden = screen.dataset.example !== id;
+      });
+    });
+  }
+</script>
+
+<style>
+  #ai h2 span { color: var(--accent); }
+  #ai h2 + p { max-width: 70ch; }
+  .ai-install { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ai-demo {
+    display: block; --md-card-padding: 0; --md-card-gap: 0;
+    --md-card-container-color: var(--panel); --md-card-outline-color: var(--edge);
+    --md-card-container-shape: 24px;
+    background: var(--panel);
+    border-radius: 24px;
+    overflow: clip;
+    --md-sys-color-primary: var(--accent);
+    --md-sys-color-on-primary: var(--button-ink);
+    --md-sys-color-surface: var(--panel);
+    --md-sys-color-on-surface: var(--ink);
+    --md-sys-color-on-surface-variant: var(--muted);
+    --md-sys-color-outline: var(--quiet);
+    --md-sys-color-outline-variant: var(--edge);
+    --md-sys-color-secondary-container: color-mix(in srgb,var(--accent) 23%,var(--panel));
+    --md-sys-color-on-secondary-container: var(--ink);
+  }
+  .examples { display: grid; align-items: center; gap: 14px; padding: 30px 32px; }
+  .examples md-segmented-button-set { justify-self: start; max-width: 100%; }
+  .examples [data-example] { display: flex; align-items: center; gap: 24px; justify-content: space-between; }
+  .examples p { font-size: 16px; max-width: 88ch; color: var(--ink); line-height: 1.55; }
+  .examples md-button { flex: none; }
+  .examples [slot] { display: flex; }
+  .ai-preview { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--edge); background: var(--bg); }
+  .full-dashboard { width: 100%; min-width: 0; }
+  .ai-install { align-items: center; gap: 30px; padding-top: 32px; }
+  .ai-install p { color: var(--muted); padding-top: 8px; font-size: 15px; max-width: 58ch; }
+  #ai .copy-command {
+    height: auto; --md-button-label-color: var(--ink); --md-button-container-shape: 14px;
+    border-radius: 14px; border: 1px solid var(--edge); background: var(--panel);
+    color: var(--ink); padding: 14px 20px; font: 13px/1.8 var(--mono); justify-content: space-between;
+  }
+  #ai .copy-command:hover { border-color: var(--accent); }
+  .copy-command span { white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 880px) {
+    .ai-install { grid-template-columns: minmax(0, 1fr); }
+    .ai-install { gap: 18px; }
+  }
+  @media (max-width: 520px) {
+    .examples { padding: 22px 16px; grid-template-columns: minmax(0,1fr); }
+    .examples md-segmented-button-set { overflow-x: auto; }
+    #ai .copy-command { padding: 12px; font-size: 12px; }
+    .examples [data-example] { flex-direction: column; align-items: flex-start; gap: 14px; }
+  }
+</style>

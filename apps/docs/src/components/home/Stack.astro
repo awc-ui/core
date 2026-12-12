@@ -1,0 +1,74 @@
+---
+import { platforms } from '../../data/home-platforms';
+import { platformIcons } from './platform-icons';
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+import './stack.css';
+
+// Mirror two trace layouts across the chip. Endpoints also position the links.
+const sockets = {
+  html: [183, 54], react: [417, 54], angular: [536, 153], vue: [536, 347],
+  svelte: [417, 446], swiftui: [183, 446], android: [64, 347], blazor: [64, 153],
+} as const;
+const nodes = platforms.map(({id, label}) => {
+  const [x,y] = sockets[id];
+  const horizontal = x < 100 || x > 500;
+  const transform = `translate(300 250) scale(${x < 300 ? 1 : -1} ${y < 250 ? 1 : -1}) translate(-300 -250)`;
+  const trace = horizontal ? 'M208 210H165L108 153H64' : 'M260 166V137L210 87H183V54';
+  return {id, label, x, y, transform, trace, horizontal};
+});
+const pins = [-72,-56,-40,-24,-8,8,24,40,56,72];
+---
+<nav class="hub" aria-label="Explore Material Design 3 by technology">
+  <svg class="network" viewBox="0 0 600 500" aria-hidden="true" fill="none">
+    <defs>
+      <pattern id="dot-field" width="16" height="16" patternUnits="userSpaceOnUse">
+        <circle cx="4" cy="2" r="1" fill="currentColor" opacity=".3"/>
+      </pattern>
+      <radialGradient id="grid-fade">
+        <stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+      </radialGradient>
+      <mask id="grid-mask"><ellipse cx="300" cy="250" rx="340" ry="265" fill="url(#grid-fade)"/></mask>
+    </defs>
+    <rect width="600" height="500" mask="url(#grid-mask)" fill="url(#dot-field)"/>
+    {nodes.map(({transform,trace,horizontal},i) => (
+      <g transform={transform} stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+        {horizontal && (
+          <g class="copper">
+            <path d="M206 194H168L135 161H100M206 226H149L116 193H88M206 242H140L127 229H63L42 208"/>
+            <path d="M205 178H177L153 154V134L129 110H96M233 164V139L198 104H159L142 87"/>
+            <path d="M276 168V128L240 92V42M292 168V104L261 73V58"/>
+            <path d="M46 97H72L110 59V41M167 167V151L184 134M111 250H72L54 268" opacity=".52"/>
+            {[[42,208],[96,110],[240,42],[261,58],[46,97],[110,41],[184,134],[111,250]].map(([cx,cy]) =>
+              <circle cx={cx} cy={cy} r="3" fill="var(--panel)"/>
+            )}
+          </g>
+        )}
+        <path d={trace} stroke-width="2" opacity=".56"/>
+        <path class="signal" style={`--delay: ${-i * .43}s`} d={trace} pathLength="100" stroke-width="3"/>
+      </g>
+    ))}
+    <g class="pins" stroke-width="5" stroke-linecap="round">
+      {pins.map(offset => (
+        <>
+          <path d={`M${300+offset} 149v19M${300+offset} 351v-19`}/>
+          <path d={`M190 ${250+offset}h18M410 ${250+offset}h-18`}/>
+        </>
+      ))}
+    </g>
+  </svg>
+  <md-card variant="outlined" class="core">
+    <div class="identity">
+      <BrandMark size={48}/>
+      <strong>AWC UI</strong>
+      <span>Material Design 3</span>
+      <md-button href="#ai" variant="text" class="ai-pill"><span slot="leading-icon"><Icon name="spark"/></span>AI powered</md-button>
+    </div>
+  </md-card>
+  {nodes.map(({id,label,x,y}) => (
+    <md-button class="node" href="#laboratory" variant="text" data-platform-link={id}
+      style={`left: ${x/6}%; top: ${y/5}%`}>
+      <span class="technology"><Fragment set:html={platformIcons[id]}/>{label}</span>
+    </md-button>
+  ))}
+</nav>
