@@ -1,0 +1,721 @@
+{
+  "tag": "md-icon-button",
+  "className": "MdIconButton",
+  "properties": [
+    {
+      "name": "variant",
+      "type": "'standard' | 'filled' | 'outlined' | 'tonal'",
+      "default": "'standard'",
+      "defaultValue": "standard",
+      "options": [
+        "standard",
+        "filled",
+        "outlined",
+        "tonal"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "variant",
+      "optional": false,
+      "description": "Visual style variant"
+    },
+    {
+      "name": "size",
+      "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+      "default": "'sm'",
+      "defaultValue": "sm",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "size",
+      "optional": false,
+      "description": "M3 Expressive size"
+    },
+    {
+      "name": "shape",
+      "type": "'round' | 'square'",
+      "default": "'round'",
+      "defaultValue": "round",
+      "options": [
+        "round",
+        "square"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "shape",
+      "optional": false,
+      "description": "Container shape"
+    },
+    {
+      "name": "buttonWidth",
+      "type": "'narrow' | 'default' | 'wide'",
+      "default": "'default'",
+      "defaultValue": "default",
+      "options": [
+        "narrow",
+        "default",
+        "wide"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "button-width",
+      "optional": false,
+      "description": "M3 Expressive width (narrow, default, wide)"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": "Prevents interaction and removes from tab order"
+    },
+    {
+      "name": "softDisabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "soft-disabled",
+      "optional": false,
+      "description": "Visually disabled but remains focusable for discoverability"
+    },
+    {
+      "name": "toggle",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "toggle",
+      "optional": false,
+      "description": "Enable toggle behavior (selected/unselected)"
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": false,
+      "attribute": "selected",
+      "optional": false,
+      "description": "Current selected state (toggle mode)"
+    },
+    {
+      "name": "shapeMorph",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "shape-morph",
+      "optional": false,
+      "description": "Enable M3 Expressive shape morphing on press and toggle"
+    },
+    {
+      "name": "ripple",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "ripple",
+      "optional": false,
+      "description": "Whether to show the ripple effect"
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "icon",
+      "optional": false,
+      "description": "Material Symbols icon name"
+    },
+    {
+      "name": "selectedIcon",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "selected-icon",
+      "optional": false,
+      "description": "Icon shown when selected in toggle mode"
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "href",
+      "optional": false,
+      "description": "Turns the button into a link"
+    },
+    {
+      "name": "target",
+      "type": "string",
+      "default": "'_self'",
+      "defaultValue": "_self",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "target",
+      "optional": false,
+      "description": "Link target attribute"
+    },
+    {
+      "name": "connectedLeft",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "connected-left",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "connectedRight",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "connected-right",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "groupTabindex",
+      "type": "number | null",
+      "default": "null",
+      "defaultValue": null,
+      "options": [],
+      "mutable": true,
+      "reflect": false,
+      "attribute": "group-tabindex",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "hasSlottedIcon",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSlottedBadge",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSlottedSelected",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "pressed",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdClick",
+      "detail": "{ selected: boolean }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": ""
+    },
+    {
+      "name": "selected",
+      "description": "Custom selected icon (toggle)"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "state-layer",
+      "description": "State-layer overlay"
+    },
+    {
+      "name": "icon",
+      "description": "Default icon wrapper"
+    },
+    {
+      "name": "selected-icon",
+      "description": "Selected icon wrapper (toggle)"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-icon-button-container-color",
+      "description": "Container background"
+    },
+    {
+      "name": "--md-icon-button-icon-color",
+      "description": "Icon color"
+    },
+    {
+      "name": "--md-icon-button-state-layer-color",
+      "description": "State-layer ink (hover / focus / press)"
+    },
+    {
+      "name": "--md-icon-button-icon-size",
+      "description": "Icon dimensions"
+    },
+    {
+      "name": "--md-icon-button-container-shape",
+      "description": "Border-radius override"
+    },
+    {
+      "name": "--md-icon-button-outline-color",
+      "description": "Outlined border color"
+    },
+    {
+      "name": "--md-icon-button-outline-width",
+      "description": "Outlined border width"
+    },
+    {
+      "name": "--md-icon-button-container-width",
+      "description": "Container width override"
+    },
+    {
+      "name": "--md-icon-button-container-height",
+      "description": "Container height override"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-icon-button': true,\n          [`md-icon-button--${this.variant}`]: true,\n          [`md-icon-button--${this.size}`]: true,\n          [`md-icon-button--${this.shape}`]: true,\n          [`md-icon-button--width-${this.buttonWidth}`]: this.buttonWidth !== 'default',\n          'md-icon-button--selected': this.selected,\n          'md-icon-button--toggle': this.toggle,\n          'md-icon-button--disabled': this.disabled || this.softDisabled,\n          'md-icon-button--shape-morph': this.shapeMorph,\n          'md-icon-button--has-badge': this.hasSlottedBadge,\n          'md-icon-button--pressed': this.shapeMorph && this.pressed,\n          'md-icon-button--connected-left': this.connectedLeft,\n          'md-icon-button--connected-right': this.connectedRight,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "button"
+      },
+      {
+        "name": "aria-disabled",
+        "value": "isEffectivelyDisabled ? 'true' : 'false'"
+      },
+      {
+        "name": "aria-pressed",
+        "value": "this.toggle ? String(this.selected) : undefined"
+      },
+      {
+        "name": "tabindex",
+        "value": "this.disabled\n            ? '-1'\n            : (this.groupTabindex !== null ? String(this.groupTabindex) : '0')"
+      },
+      {
+        "name": "onClick",
+        "value": "this.handleClick"
+      },
+      {
+        "name": "onKeyDown",
+        "value": "this.handleKeyDown"
+      },
+      {
+        "name": "onPointerDown",
+        "value": "this.handlePointerDown"
+      },
+      {
+        "name": "onPointerUp",
+        "value": "this.handlePointerUp"
+      },
+      {
+        "name": "onPointerLeave",
+        "value": "this.handlePointerUp"
+      },
+      {
+        "name": "onPointerCancel",
+        "value": "this.handlePointerUp"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.ripple && <md-ripple disabled={isEffectivelyDisabled}></md-ripple>"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "span",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-icon-button__state-layer"
+          },
+          {
+            "name": "part",
+            "value": "state-layer"
+          },
+          {
+            "name": "aria-hidden",
+            "value": "true"
+          }
+        ],
+        "children": []
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "span",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "{\n            'md-icon-button__icon': true,\n            'md-icon-button__icon--on': showDefaultIconLayer,\n          }"
+          },
+          {
+            "name": "part",
+            "value": "icon"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "slot",
+            "attributes": [],
+            "children": []
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "showDefaultIconLayer && hasIcon && !this.hasSlottedIcon && (\n            <span class=\"md-icon-button__icon-font material-symbols-outlined\" aria-hidden=\"true\">\n              {showSelected && this.selectedIcon ? this.selectedIcon : this.icon}\n            </span>\n          )"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.toggle && (this.selectedIcon || this.hasSlottedSelected) && (\n          <span\n            class={{\n              'md-icon-button__icon': true,\n              'md-icon-button__icon--on': showSelected,\n            }}\n            part=\"selected-icon\"\n          >\n            <slot name=\"selected\" />\n            {!this.hasSlottedSelected && this.selectedIcon && (\n              <span class=\"md-icon-button__icon-font material-symbols-outlined\" aria-hidden=\"true\">\n                {this.selectedIcon}\n              </span>\n            )}\n          </span>\n        )"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 109
+    },
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 112
+    },
+    {
+      "code": "SLOT_INTROSPECTION",
+      "severity": "warning",
+      "message": "assignedNodes depends on browser semantics and requires a native adapter.",
+      "line": 126
+    },
+    {
+      "code": "DOM_GLOBAL",
+      "severity": "warning",
+      "message": "Window access requires a native adapter.",
+      "line": 185
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 13
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-icon-button/md-icon-button.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "cd8becedea66c544851cbc99f0ec1c98beb4827dc3580a6b26cf6ee48359edea"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Icon Button",
+  "category": "Actions",
+  "parent": null,
+  "description": "A common action expressed as an icon alone. Four emphasis styles, five sizes, three container widths, round/square shape with shape morphing, and an optional toggle mode with a distinct selected glyph.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-icon-button.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-icon-button/md-icon-button.tsx",
+    "css": "packages/core/src/components/md-icon-button/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "variant",
+        "size",
+        "shape",
+        "buttonWidth",
+        "disabled",
+        "softDisabled",
+        "toggle",
+        "selected",
+        "shapeMorph",
+        "ripple",
+        "icon",
+        "selectedIcon",
+        "href",
+        "target",
+        "connectedLeft",
+        "connectedRight",
+        "value",
+        "groupTabindex",
+        "density"
+      ],
+      "events": [
+        "mdClick"
+      ],
+      "methods": [],
+      "slots": [
+        "",
+        "selected"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated SwiftUI icon-button implements the source 5 sizes, 3 widths and 5 density rungs, 4 variant palettes including toggle/selected/disabled precedence, bundled Material Symbols, shape morphing and logical connected corners. It shares the tested native focus/responder and pointer-origin ripple infrastructure with md-button.",
+        "Default/selected named children obey meaningful-content fallback: raw whitespace and md-badge do not mask the icon prop; AWCNode.slotText creates an authored element-like wrapper, including an explicit empty wrapper, and AWCNode.symbol uses the real Material font. Selected glyphs swap only in selected toggle mode; selected palette/morph also applies without toggle. Avatar children retain their own size; badge adornments anchor to the physical top-right of the icon wrapper and may overflow the host.",
+        "AWCIconButtonAction preserves source navigation, then toggle commit, then mdClick({selected}) ordering. The event supports native scoped capture/target/bubble and cancellation metadata, but canceling this post-action notification cannot undo navigation or selection. There is no mdChange, source imperative method, or form-submit behavior. Native activation.source identifies pointer, keyboard, accessibility or unknown entry.",
+        "Enter/Space activate on keydown with a 150ms press pulse; pointer press holds until release/cancel. Hard-disabled excludes focus; soft-disabled remains focusable and inert. groupTabindex implements ordinary/null, 0 and -1 native focus semantics. Positive browser tabindex ordering is not emulated. aria-label supplies the authored native accessible name; decorative Material glyph names are not spoken. Source role remains button even when href is present.",
+        "Target is supplied to AWCURLRouter; AWCNavigationCoordinator can provide explicit self/blank/parent/top/named native presentation contexts. It does not create browser windows, opener/referrer behavior or DOM events. Relative routes require a host base URL. The default SwiftUI openURL fallback delegates presentation to the app.",
+        "Nine public visual hooks map to validated AWCIconButtonAppearance values inherited fieldwise through View.awcIconButtonAppearance. All three CSS parts have measured native visual counterparts; arbitrary CSS selectors and CSS execution remain Web APIs. Corner radius overrides resting shape, while selected/pressed morph targets and connected corner precedence follow the source.",
+        "Actual NSHostingView geometry, palette pixels, slot updates, pointer, keyboard, native focus and accessibility are covered by a checked-in test runner. macOS SwiftUI library/live/snapshot products compile and run. This environment has Command Line Tools only; iOS SDK/device/VoiceOver execution is unverified. See audits/md-icon-button.md."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "state-layer",
+        "icon",
+        "selected-icon"
+      ],
+      "appearance": {
+        "api": "AWCIconButtonAppearance / View.awcIconButtonAppearance",
+        "fields": [
+          "containerColor",
+          "iconColor",
+          "stateLayerColor",
+          "iconSize",
+          "cornerRadius",
+          "outlineColor",
+          "outlineWidth",
+          "width",
+          "height"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "buttonWidth",
+        "connectedLeft",
+        "connectedRight",
+        "density",
+        "disabled",
+        "groupTabindex",
+        "href",
+        "icon",
+        "ripple",
+        "selected",
+        "selectedIcon",
+        "shape",
+        "shapeMorph",
+        "size",
+        "softDisabled",
+        "target",
+        "toggle",
+        "value",
+        "variant"
+      ],
+      "events": [
+        "mdClick"
+      ],
+      "methods": [],
+      "slots": [
+        "",
+        "selected"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated Compose renderer implements all 19 source properties, all five size and density rungs, narrow/default/wide widths, four source palettes, selected/pressed/resting morph precedence, connected logical corners, pointer-origin ripple, keyboard focus and native group coordination. Default/selected slots replace glyph fallbacks; direct native badges adorn without suppressing the icon and avatars retain their own dimensions. Navigation and toggle commit before cancelable mdClick notification, exactly as the source does; no mdChange is emitted. The nine public CSS hooks map to AWCIconButtonAppearance. Native layout evidence covers the visual root, state-layer and active icon part. Source DOM objects, CSS selector evaluation, browser windows and forced-colors media queries remain platform-specific."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "state-layer",
+        "icon",
+        "selected-icon"
+      ],
+      "appearance": {
+        "api": "AWCIconButtonAppearance / AWCIconButtonAppearanceScope",
+        "fields": [
+          "containerColor",
+          "iconColor",
+          "stateLayerColor",
+          "iconSize",
+          "cornerRadius",
+          "outlineColor",
+          "outlineWidth",
+          "width",
+          "height"
+        ]
+      },
+      "nativeEquivalents": {
+        "SHADOW_DOM": {
+          "status": "implemented",
+          "api": "AWCSlotsScope / AWCSlotRegistry / AWCComponent content",
+          "description": "Default and selected composable slots replace source glyphs. Direct native badges and avatars preserve their source slot sizing roles.",
+          "limitations": [
+            "Native composition replaces shadow DOM; arbitrary DOM inspection is not exposed."
+          ]
+        },
+        "DOM_QUERY": {
+          "status": "implemented",
+          "api": "AWCSlotRegistry / AWCNavigationScope",
+          "description": "Native slot lookup and injected application routing replace the component-specific DOM queries.",
+          "limitations": [
+            "No arbitrary CSS selector engine or browser window is created."
+          ]
+        },
+        "SLOT_INTROSPECTION": {
+          "status": "implemented",
+          "api": "AWCSlotRegistry / native subcomposition",
+          "description": "Subcomposition detects actual child layout and selects the default or selected icon layer; badges do not count as replacement icons. Explicit Text composables, including empty editor text, represent authored replacement elements.",
+          "limitations": [
+            "Compose children replace DOM nodes; omission restores fallback while an authored empty element suppresses it."
+          ]
+        },
+        "DOM_GLOBAL": {
+          "status": "implemented",
+          "api": "AWCNavigationCoordinator / AWCNavigationContext / AWCNavigationScope / AWCURLRouter",
+          "description": "Safe relative links resolve against the source native context current URL. Observable native contexts implement self, blank, parent, top and reusable named destinations, independent history, back and subtree close. A host can reject navigation before commit and present accepted destinations after commit. Unsafe raw links never fall through to form actions.",
+          "limitations": [
+            "Contexts are native application state, not browser windows, documents, origins or opener relationships; no page is fetched by the coordinator.",
+            "Named native destinations are deliberately reusable; source window.open with noopener/noreferrer may instead create fresh browser contexts. Browser modifier/middle-click navigation and window APIs are not reproduced.",
+            "URLs must parse as native URIs. Applications supply presentation for coordinator destinations; the legacy default router still opens absolute Android URIs."
+          ]
+        },
+        "CANCELABLE_EVENT": {
+          "status": "implemented",
+          "api": "AWCActionScope / AWCActionTargetScope / AWCActionEvent",
+          "description": "Scoped native capture/target/bubble delivery exposes cancelable mdClick after safe navigation and selection have already committed, matching the source icon-button ordering.",
+          "limitations": [
+            "Calling preventDefault marks the notification but cannot undo effects that preceded it. OS input and DOM propagation are not fabricated."
+          ]
+        }
+      }
+    }
+  }
+}

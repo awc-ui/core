@@ -1,0 +1,163 @@
+{
+  "tag": "md-tab-panels",
+  "className": "MdTabPanels",
+  "properties": [
+    {
+      "name": "for",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "for",
+      "optional": false,
+      "description": "id of the `md-tabs` to follow. Empty = nearest preceding md-tabs sibling."
+    },
+    {
+      "name": "sizing",
+      "type": "'stable' | 'active'",
+      "default": "'stable'",
+      "defaultValue": "stable",
+      "options": [
+        "stable",
+        "active"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "sizing",
+      "optional": false,
+      "description": "stable = reserve the largest panel's box; active = size to the active panel."
+    }
+  ],
+  "state": [],
+  "events": [],
+  "methods": [],
+  "slots": [
+    {
+      "name": ""
+    }
+  ],
+  "cssParts": [],
+  "cssProperties": [],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "slot",
+        "attributes": [],
+        "children": []
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_OBSERVER",
+      "severity": "warning",
+      "message": "DOM mutation observation has no direct native counterpart.",
+      "line": 36
+    },
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 55
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 55
+    },
+    {
+      "code": "SLOT_INTROSPECTION",
+      "severity": "warning",
+      "message": "assignedElements depends on browser semantics and requires a native adapter.",
+      "line": 122
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-tab-panels/md-tab-panels.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "31e2b25a72be87db76d37cf24476698e0c4cf12ae1f3069559f8674f4dc6e7a3"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Tab Panels",
+  "category": "Navigation",
+  "parent": "md-tabs",
+  "description": "The content container that pairs with a md-tabs strip. It finds the strip, follows its mdTabChange, drives active / inert on its md-tab-panel children, and wires the tab↔panel ARIA in both directions.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-tab-panels.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-tab-panels/md-tab-panels.tsx",
+    "css": "packages/core/src/components/md-tab-panels/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "for",
+        "sizing"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Shows the panel of the linked md-tabs' active tab: `for` names an md-tabs node ID within the same tree or AWCNativeScope; without it, the nearest preceding md-tabs sibling, as the source.",
+        "sizing stable keeps every panel laid out (the tallest one sizes the region) and shows only the active one; active lays out only the active panel."
+      ],
+      "verification": "not-device-verified"
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "for",
+        "sizing"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Shows the panel of the linked md-tabs' active tab: `for` names an md-tabs node ID within the same tree or AWCNativeScope; without it, the nearest preceding md-tabs sibling, as the source.",
+        "sizing stable keeps every panel laid out (the tallest one sizes the region) and shows only the active one; active lays out only the active panel."
+      ],
+      "verification": "not-device-verified"
+    }
+  }
+}

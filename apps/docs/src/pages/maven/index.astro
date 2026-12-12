@@ -1,0 +1,89 @@
+---
+import { version } from '../../../../../packages/core/package.json';
+import StandaloneTheme from '../../components/StandaloneTheme.astro';
+import Icon from '../../components/home/Icon.astro';
+
+const artifact = `/maven/dev/awc-ui/compose/${version}/compose-${version}`;
+const canonical = 'https://awc-ui.dev/maven/';
+const title = 'AWC UI for Android · Maven Central';
+const central = `https://central.sonatype.com/artifact/dev.awc-ui/compose/${version}`;
+const description = 'Add AWC UI for Android to a Jetpack Compose project with Gradle. Download the library, sources and checksums.';
+const metadata = { '@context': 'https://schema.org', '@type': 'WebPage', name: title, description, url: canonical, inLanguage: 'en' };
+const steps = [
+  ['settings.gradle.kts', `dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}`],
+  ['app/build.gradle.kts', `dependencies {
+    implementation("dev.awc-ui:compose:${version}")
+}`],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content="https://awc-ui.dev/og-awc-ui-dev.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(metadata)} />
+    <link rel="stylesheet" href="/awc-runtime/md3/md3.css" />
+  </head>
+  <body>
+    <StandaloneTheme />
+    <main>
+      <a href="/">AWC UI</a> &nbsp; / &nbsp; Maven repository
+      <h1>Jetpack Compose <span>{version}</span></h1>
+      <p>AWC UI is available on <a href={central}>Maven Central</a>. Check that your project includes Google’s Maven repository and Maven Central. Add the dependency to your app module and sync Gradle.</p>
+      {steps.map(([file, code]) => <section>
+        <h2>{file}</h2>
+        <md-card variant="outlined" full-width>
+          <pre><code>{code}</code></pre>
+          <md-button data-command={code} variant="tonal" aria-label={'Copy ' + file}>
+            <span slot="leading-icon"><Icon name="content_copy" size={16}/></span>Copy
+          </md-button>
+        </md-card>
+      </section>)}
+      <p id="copy-result" role="status"></p>
+      <md-button variant="filled" href="/laboratory/?technology=android&section=start&guide=getting-started-installation">Android setup guide <span slot="trailing-icon"><Icon name="arrow_forward" size={18}/></span></md-button>
+      <nav aria-label="Maven artifacts">
+        <a href={artifact + '.aar'}>Android library</a>
+        <a href={artifact + '-sources.jar'}>Sources</a>
+        <a href={artifact + '.pom'}>POM</a>
+        <a href={artifact + '.aar.sha256'}>SHA-256</a>
+        <a href="/maven/dev/awc-ui/compose/maven-metadata.xml">All versions</a>
+      </nav>
+    </main>
+    <script>
+      for (const button of document.querySelectorAll<HTMLElement>('[data-command]')) {
+        button.addEventListener('click', async () => {
+          const result = document.getElementById('copy-result')!;
+          try {
+            await navigator.clipboard.writeText(button.dataset.command!);
+            result.textContent = 'Copied to clipboard';
+          } catch { result.textContent = 'Select and copy the Gradle snippet above.'; }
+        });
+      }
+    </script>
+  </body>
+</html>
+<style>
+  body { margin: 0; background: var(--md-sys-color-surface); color: var(--md-sys-color-on-surface); font: 1rem/1.6 Roboto, system-ui, sans-serif; }
+  main { max-width: 46rem; margin: auto; padding: 3.5rem 1.25rem; }
+  h1 { font-size: clamp(2rem, 6vw, 3.4rem); line-height: 1.1; letter-spacing: -.04em; margin: 2rem 0 1rem; }
+  h2 { font-size: 1rem; margin: 1.5rem 0 .5rem; }
+  a, h1 span { color: var(--md-sys-color-primary); }
+  pre { margin: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; }
+  md-card md-button { margin: 0 1rem 1rem; align-self: flex-start; }
+  nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 2rem; }
+  #copy-result { min-height: 1.6em; margin: .5rem 0; }
+</style>

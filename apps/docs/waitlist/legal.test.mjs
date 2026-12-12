@@ -41,6 +41,9 @@ function compile(source, filename, imports = {}) {
       module: ts.ModuleKind.ESNext,
     },
   }).outputText;
+  // CSS imports are extracted in production by Astro/Vite and are irrelevant
+  // to the server-rendered assertions in this isolated data-URL harness.
+  javascript = javascript.replace(/^import "[^\n"]+\.css";\s*$/gm, "");
   // Resolve the compiled layout just as Vite resolves its .astro import.
   for (const [specifier, target] of Object.entries(imports)) {
     javascript = javascript.replace(
@@ -51,21 +54,58 @@ function compile(source, filename, imports = {}) {
   return `data:text/javascript;base64,${Buffer.from(javascript).toString("base64")}`;
 }
 
+function withoutScripts(source) {
+  const scripts = parseAstro(source).ast.body.filter(
+    (node) =>
+      node.type === "JSXElement" &&
+      node.openingElement.name.name?.toLowerCase() === "script",
+  );
+  return scripts.reduceRight(
+    (template, node) => template.slice(0, node.start) + template.slice(node.end),
+    source,
+  );
+}
+
 const googleSource = readFileSync(new URL("../src/components/GoogleTag.astro", import.meta.url), "utf8");
-const googleScripts = parseAstro(googleSource).ast.body.filter((node) =>
-  node.type === "JSXElement" && node.openingElement.name.name?.toLowerCase() === "script",
-);
-const googleTemplate = googleScripts.reduceRight(
-  (source, node) => source.slice(0, node.start) + source.slice(node.end), googleSource,
-).replace(/import\.meta\.env\.([A-Z0-9_]+)/g, "undefined");
+const googleTemplate = withoutScripts(googleSource).replace(/import\.meta\.env\.([A-Z0-9_]+)/g, "undefined");
 const googleTag = compile(googleTemplate, "GoogleTag.astro");
+const icon = compile(
+  readFileSync(new URL("../src/components/home/Icon.astro", import.meta.url), "utf8"),
+  "Icon.astro",
+);
+const themeStudioSource = readFileSync(
+  new URL("../src/components/ThemeStudio.astro", import.meta.url),
+  "utf8",
+);
+const themeStudioTemplate = withoutScripts(themeStudioSource);
+const themePackage = pathToFileURL(
+  realpathSync(new URL("../node_modules/@awc-ui/theme/dist/index.mjs", import.meta.url)),
+).href;
+const themeStudio = compile(themeStudioTemplate, "ThemeStudio.astro", {
+  "@awc-ui/theme": themePackage,
+  "./home/Icon.astro": icon,
+});
+const standaloneTheme = compile(
+  withoutScripts(readFileSync(
+    new URL("../src/components/StandaloneTheme.astro", import.meta.url),
+    "utf8",
+  )),
+  "StandaloneTheme.astro",
+  {
+    "./home/Icon.astro": icon,
+    "./ThemeStudio.astro": themeStudio,
+  },
+);
 const layout = compile(
   readFileSync(
     new URL("../src/components/WaitlistLegalPage.astro", import.meta.url),
     "utf8",
   ),
   "WaitlistLegalPage.astro",
-  { "./GoogleTag.astro": googleTag },
+  {
+    "./GoogleTag.astro": googleTag,
+    "./StandaloneTheme.astro": standaloneTheme,
+  },
 );
 
 function* descendants(node) {

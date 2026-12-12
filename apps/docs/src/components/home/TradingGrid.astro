@@ -1,0 +1,403 @@
+---
+import Icon from './Icon.astro';
+
+const holdings = [
+  { symbol: 'NVDA', name: 'NVIDIA Corporation', sector: 'Semiconductors', shares: 35, cost: 118.2, last: 141.31, prevClose: 137.41, trend: [118, 121, 119, 124, 126, 128, 127, 132, 130, 136, 139, 141] },
+  { symbol: 'MSFT', name: 'Microsoft Corporation', sector: 'Software', shares: 24, cost: 431.1, last: 483.19, prevClose: 476.95, trend: [455, 458, 462, 459, 466, 471, 469, 475, 472, 479, 481, 483] },
+  { symbol: 'AAPL', name: 'Apple Inc.', sector: 'Technology', shares: 80, cost: 198.4, last: 212.44, prevClose: 211.09, trend: [204, 207, 206, 210, 208, 211, 209, 214, 212, 210, 211, 212] },
+  { symbol: 'AMZN', name: 'Amazon.com, Inc.', sector: 'Consumer', shares: 31, cost: 221.05, last: 204.71, prevClose: 206.61, trend: [212, 215, 210, 213, 209, 211, 207, 210, 205, 207, 206, 205] },
+  { symbol: 'GOOGL', name: 'Alphabet Inc.', sector: 'Technology', shares: 45, cost: 165.9, last: 178.23, prevClose: 180.8, trend: [183, 181, 184, 180, 182, 179, 181, 177, 180, 176, 179, 178] },
+  { symbol: 'AVGO', name: 'Broadcom Inc.', sector: 'Semiconductors', shares: 18, cost: 231.21, last: 257.4, prevClose: 249.71, trend: [230, 234, 232, 238, 241, 239, 245, 249, 246, 252, 255, 257] },
+  { symbol: 'TSLA', name: 'Tesla, Inc.', sector: 'Automotive', shares: 12, cost: 341.65, last: 316.12, prevClose: 323, trend: [332, 336, 329, 333, 325, 328, 321, 326, 319, 322, 318, 316] },
+  { symbol: 'VTI', name: 'Vanguard Total Stock Market ETF', sector: 'ETF', shares: 62, cost: 275.4, last: 292.22, prevClose: 290.97, trend: [286, 287, 285, 289, 288, 290, 289, 291, 290, 293, 291, 292] },
+];
+const money = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
+const moneyCompact = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 }).format(value);
+const totals = holdings.reduce((sum, item) => ({
+  value: sum.value + item.shares * item.last,
+  cost: sum.cost + item.shares * item.cost,
+  day: sum.day + item.shares * (item.last - item.prevClose),
+}), { value: 0, cost: 0, day: 0 });
+const calcReturn = (item: typeof holdings[number]) => (item.last - item.cost) * item.shares;
+const dayPercent = (item: typeof holdings[number]) => (item.last - item.prevClose) / item.prevClose * 100;
+const sortedHoldings = [...holdings].sort((a, b) => b.shares * b.last - a.shares * a.last);
+---
+
+<section class="trading-grid" data-trading-grid data-seed={JSON.stringify(sortedHoldings)} aria-labelledby="trading-heading">
+  <header class="trading-grid__header">
+    <div class="trading-grid__title">
+      <div class="trading-grid__overline"><span class="trading-grid__pulse"></span> Market workspace <md-chip label="SIMULATED DATA" variant="assist" density="-4"></md-chip></div>
+      <h3 id="trading-heading">Portfolio positions</h3>
+      <p>Sort, select a cell, or edit share counts to see the grid recalculate.</p>
+    </div>
+    <div class="trading-grid__summary" aria-label="Portfolio summary">
+      <div><span>Market value</span><strong data-total-value>{moneyCompact(totals.value)}</strong></div>
+      <div><span>Today · P&amp;L</span><strong class={totals.day >= 0 ? 'is-positive' : 'is-negative'} data-total-day>{totals.day >= 0 ? '+' : ''}{money(totals.day)}</strong></div>
+      <div><span>Unrealized</span><strong class={totals.value >= totals.cost ? 'is-positive' : 'is-negative'} data-total-return>{moneyCompact(totals.value - totals.cost)}</strong></div>
+    </div>
+  </header>
+
+  <div class="trading-grid__toolbar">
+    <md-text-field data-search label="Find a symbol" placeholder="Search positions" density="-2" type="search" clearable>
+      <span slot="leading-icon"><Icon name="search"/></span>
+    </md-text-field>
+    <md-select data-sector label="Sector" value="all" density="-2">
+      <md-select-option value="all" label="All sectors">All sectors</md-select-option>
+      <md-select-option value="Technology" label="Technology">Technology</md-select-option>
+      <md-select-option value="Semiconductors" label="Semiconductors">Semiconductors</md-select-option>
+      <md-select-option value="Software" label="Software">Software</md-select-option>
+      <md-select-option value="Consumer" label="Consumer">Consumer</md-select-option>
+      <md-select-option value="Automotive" label="Automotive">Automotive</md-select-option>
+      <md-select-option value="ETF" label="ETF">ETF</md-select-option>
+    </md-select>
+    <md-button data-reset variant="text" size="sm">Reset demo</md-button>
+  </div>
+
+  <div class="trading-grid__formula" aria-label="Formula bar">
+    <span class="trading-grid__cell-ref" data-cell-ref>H7</span>
+    <span class="trading-grid__fx" aria-hidden="true"><Icon name="function"/></span>
+    <md-text-field data-formula aria-label="Selected cell formula" value="=C7*E7" readonly density="-3"></md-text-field>
+    <span class="trading-grid__selection" data-selection>1 position selected</span>
+  </div>
+
+  <md-table-container class="trading-grid__table-wrap" variant="outlined">
+    <md-table data-table label="Portfolio positions" summary="Illustrative simulated prices. Select rows, sort columns, or edit share counts." density="-2" selection="multiple" striped hoverable motion="expressive" sort-by="market" sort-order="desc" column-template="44px 1.45fr .68fr .8fr .8fr .8fr .64fr .98fr .95fr 90px" min-width="1060px">
+      <md-table-head>
+        <md-table-row rowgroup="head">
+          <md-table-cell head scope="col" padding="checkbox"><md-checkbox data-select-all aria-label="Select all positions"></md-checkbox></md-table-cell>
+          <md-table-cell head scope="col"><md-table-sort-label column="symbol">Asset</md-table-sort-label></md-table-cell>
+          <md-table-cell head scope="col" numeric><md-table-sort-label column="shares">Shares</md-table-sort-label></md-table-cell>
+          <md-table-cell head scope="col" numeric><md-table-sort-label column="cost">Avg. cost</md-table-sort-label></md-table-cell>
+          <md-table-cell head scope="col" numeric><md-table-sort-label column="last">Last price</md-table-sort-label></md-table-cell>
+          <md-table-cell head scope="col" numeric><md-table-sort-label column="prevClose">Prior close</md-table-sort-label></md-table-cell>
+          <md-table-cell head scope="col" numeric><md-table-sort-label column="day">Day</md-table-sort-label></md-table-cell>
+          <md-table-cell head scope="col" numeric><md-table-sort-label column="market">Market value</md-table-sort-label></md-table-cell>
+          <md-table-cell head scope="col" numeric><md-table-sort-label column="return">Total return</md-table-sort-label></md-table-cell>
+          <md-table-cell head scope="col">Trend · 1M</md-table-cell>
+        </md-table-row>
+      </md-table-head>
+      <md-table-body data-rows>
+        {sortedHoldings.map((item) => (
+          <md-table-row value={item.symbol} data-position={item.symbol} selected={item.symbol === 'NVDA' || undefined}>
+            <md-table-cell padding="checkbox"><md-checkbox aria-label={`Select ${item.symbol}`}></md-checkbox></md-table-cell>
+            <md-table-cell head scope="row"><span class="trading-grid__asset"><strong>{item.symbol}</strong><small>{item.name}</small></span></md-table-cell>
+            <md-table-cell numeric><md-text-field class="trading-grid__shares" data-shares={item.symbol} type="number" min="1" step="1" value={String(item.shares)} aria-label={`${item.symbol} share count`} density="-4"></md-text-field></md-table-cell>
+            <md-table-cell numeric><span data-cost>{money(item.cost)}</span></md-table-cell>
+            <md-table-cell numeric><strong class="trading-grid__last">{money(item.last)}</strong></md-table-cell>
+            <md-table-cell numeric><span data-prev-close>{money(item.prevClose)}</span></md-table-cell>
+            <md-table-cell numeric><span class={`trading-grid__change ${dayPercent(item) >= 0 ? 'is-positive' : 'is-negative'}`}>{dayPercent(item) >= 0 ? '+' : ''}{dayPercent(item).toFixed(2)}%</span></md-table-cell>
+            <md-table-cell numeric><strong data-market>{money(item.shares * item.last)}</strong></md-table-cell>
+            <md-table-cell numeric><span class={`trading-grid__change ${calcReturn(item) >= 0 ? 'is-positive' : 'is-negative'}`} data-return>{calcReturn(item) >= 0 ? '+' : ''}{money(calcReturn(item))}</span></md-table-cell>
+            <md-table-cell><md-sparkline data-spark={item.symbol} variant="line" color={dayPercent(item) >= 0 ? 'success' : 'error'} height="26px" show-tooltip="false" show-marks="none" aria-label={`${item.symbol} one month trend`}></md-sparkline></md-table-cell>
+          </md-table-row>
+        ))}
+      </md-table-body>
+    </md-table>
+  </md-table-container>
+
+  <footer class="trading-grid__footer">
+    <span><span class="trading-grid__pulse"></span> Market open <span class="trading-grid__separator">·</span> 09:41:12 ET</span>
+    <span data-row-count>8 positions <span class="trading-grid__separator">·</span> USD</span>
+    <span>Illustrative data for product preview</span>
+  </footer>
+  <p class="trading-grid__status" data-status aria-live="polite" role="status"></p>
+</section>
+
+<script>
+  type Holding = { symbol: string; name: string; sector: string; shares: number; cost: number; last: number; prevClose: number; trend: number[] };
+  const root = document.querySelector<HTMLElement>('[data-trading-grid]');
+  const seed: Holding[] = root ? JSON.parse(root.dataset.seed || '[]') as Holding[] : [];
+  const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const compact = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 });
+  const quantity = new Intl.NumberFormat('en-US');
+
+  function initTradingGrid(root: HTMLElement) {
+    const table = root.querySelector('md-table') as (HTMLElement & { sortBy?: string; sortOrder?: string; animateNextChange?: () => Promise<void> }) | null;
+    const body = root.querySelector('[data-rows]') as HTMLElement | null;
+    const search = root.querySelector('md-text-field[data-search]') as (HTMLElement & { value: string }) | null;
+    const sector = root.querySelector('md-select[data-sector]') as (HTMLElement & { value: string }) | null;
+    const formula = root.querySelector('md-text-field[data-formula]') as (HTMLElement & { value: string }) | null;
+    const status = root.querySelector<HTMLElement>('[data-status]');
+    if (!table || !body) return;
+    let data: Holding[] = seed.map(item => ({ ...item, trend: [...item.trend] }));
+    let filterText = '';
+    let filterSector = 'all';
+    let sortBy = 'market';
+    let sortOrder: 'asc' | 'desc' | 'none' = 'desc';
+    let selectedSymbol = 'NVDA';
+    let selectedCell = 'market';
+    let selectedSymbols = new Set<string>();
+    let hasInitializedSelection = false;
+    const marketValue = (item: Holding) => item.shares * item.last;
+    const totalValue = () => data.reduce((sum, item) => sum + marketValue(item), 0);
+    const totalDay = () => data.reduce((sum, item) => sum + (item.last - item.prevClose) * item.shares, 0);
+    const totalReturn = () => data.reduce((sum, item) => sum + (item.last - item.cost) * item.shares, 0);
+    const dayPercent = (item: Holding) => (item.last - item.prevClose) / item.prevClose * 100;
+    const sortValue = (item: Holding, key: string): string | number => key === 'market' ? marketValue(item)
+      : key === 'return' ? (item.last - item.cost) * item.shares
+        : key === 'day' ? dayPercent(item)
+        : item[key as keyof Holding] as string | number;
+    const visible = () => {
+      const rows = data.filter(item => (filterSector === 'all' || item.sector === filterSector)
+        && `${item.symbol} ${item.name} ${item.sector}`.toLowerCase().includes(filterText));
+      if (sortOrder !== 'none') rows.sort((a, b) => {
+        const av = sortValue(a, sortBy);
+        const bv = sortValue(b, sortBy);
+        const order = sortOrder === 'asc' ? 1 : -1;
+        return (typeof av === 'string' ? av.localeCompare(String(bv)) : Number(av) - Number(bv)) * order;
+      });
+      return rows;
+    };
+    const formulaFor = (column: string, row: number) => {
+      const excelRow = row + 2;
+      const item = data.find(position => position.symbol === selectedSymbol);
+      if (!item) return '';
+      const literals: Record<string, string> = {
+        select: 'Selected',
+        symbol: `${item.symbol} · ${item.name}`,
+        shares: quantity.format(item.shares),
+        cost: currency.format(item.cost),
+        last: currency.format(item.last),
+        prevClose: currency.format(item.prevClose),
+        trend: '12 simulated closing prices · 1M',
+      };
+      const formulas: Record<string, string> = {
+        day: `=(E${excelRow}-F${excelRow})/F${excelRow}`,
+        market: `=C${excelRow}*E${excelRow}`,
+        return: `=(E${excelRow}-D${excelRow})*C${excelRow}`,
+      };
+      return formulas[column] || literals[column] || '';
+    };
+    function updateSummary() {
+      const day = totalDay();
+      const ret = totalReturn();
+      const valueEl = root.querySelector<HTMLElement>('[data-total-value]');
+      const dayEl = root.querySelector<HTMLElement>('[data-total-day]');
+      const returnEl = root.querySelector<HTMLElement>('[data-total-return]');
+      if (valueEl) valueEl.textContent = compact.format(totalValue());
+      if (dayEl) { dayEl.textContent = `${day >= 0 ? '+' : ''}${currency.format(day)}`; dayEl.classList.toggle('is-positive', day >= 0); dayEl.classList.toggle('is-negative', day < 0); }
+      if (returnEl) { returnEl.textContent = `${ret >= 0 ? '+' : ''}${compact.format(ret)}`; returnEl.classList.toggle('is-positive', ret >= 0); returnEl.classList.toggle('is-negative', ret < 0); }
+    }
+    function updateFormula() {
+      const rowIndex = visible().findIndex(item => item.symbol === selectedSymbol);
+      const ref = root.querySelector<HTMLElement>('[data-cell-ref]');
+      const selection = root.querySelector<HTMLElement>('[data-selection]');
+      const chosen = (table as HTMLElement & { getSelection?: () => Promise<{ count: number }> }).getSelection;
+      ref && (ref.textContent = `${({ select: 'A', symbol: 'B', shares: 'C', cost: 'D', last: 'E', prevClose: 'F', day: 'G', market: 'H', return: 'I', trend: 'J' } as Record<string, string>)[selectedCell] ?? 'H'}${Math.max(2, rowIndex + 2)}`);
+      if (formula) formula.value = formulaFor(selectedCell, Math.max(0, rowIndex));
+      if (selection) {
+        void chosen?.call(table).then(result => { selection.textContent = result.count ? `${result.count} ${result.count === 1 ? 'position' : 'positions'} selected` : 'No positions selected'; });
+      }
+    }
+    function sparkMarkup(item: Holding) {
+      return `<md-sparkline data-spark="${item.symbol}" variant="line" color="${dayPercent(item) >= 0 ? 'success' : 'error'}" height="26px" show-tooltip="false" show-marks="none" aria-label="${item.symbol} one month trend"></md-sparkline>`;
+    }
+    function rowMarkup(item: Holding) {
+      const change = (item.last - item.cost) * item.shares;
+      return `<md-table-row value="${item.symbol}" data-position="${item.symbol}">
+        <md-table-cell padding="checkbox"><md-checkbox aria-label="Select ${item.symbol}"></md-checkbox></md-table-cell>
+        <md-table-cell head scope="row"><span class="trading-grid__asset"><strong>${item.symbol}</strong><small>${item.name}</small></span></md-table-cell>
+        <md-table-cell numeric><md-text-field class="trading-grid__shares" data-shares="${item.symbol}" type="number" min="1" step="1" value="${item.shares}" aria-label="${item.symbol} share count" density="-4"></md-text-field></md-table-cell>
+        <md-table-cell numeric><span data-cost>${currency.format(item.cost)}</span></md-table-cell>
+        <md-table-cell numeric><strong class="trading-grid__last">${currency.format(item.last)}</strong></md-table-cell>
+        <md-table-cell numeric><span data-prev-close>${currency.format(item.prevClose)}</span></md-table-cell>
+        <md-table-cell numeric><span class="trading-grid__change ${dayPercent(item) >= 0 ? 'is-positive' : 'is-negative'}">${dayPercent(item) >= 0 ? '+' : ''}${dayPercent(item).toFixed(2)}%</span></md-table-cell>
+        <md-table-cell numeric><strong data-market>${currency.format(marketValue(item))}</strong></md-table-cell>
+        <md-table-cell numeric><span class="trading-grid__change ${change >= 0 ? 'is-positive' : 'is-negative'}" data-return>${change >= 0 ? '+' : ''}${currency.format(change)}</span></md-table-cell>
+        <md-table-cell>${sparkMarkup(item)}</md-table-cell>
+      </md-table-row>`;
+    }
+    function renderRows() {
+      if (!body) return;
+      const rows = visible();
+      if (!rows.some(item => item.symbol === selectedSymbol) && rows[0]) selectedSymbol = rows[0].symbol;
+      selectedSymbols = new Set([...selectedSymbols].filter(symbol => rows.some(item => item.symbol === symbol)));
+      if (!hasInitializedSelection && rows[0]) { selectedSymbols.add(selectedSymbol); hasInitializedSelection = true; }
+      body.innerHTML = rows.map(rowMarkup).join('') || '<md-table-row><md-table-cell colspan="10" align="center">No matching positions</md-table-cell></md-table-row>';
+      for (const item of rows) {
+        const spark = root.querySelector<HTMLElement & { data?: number[] }>(`md-sparkline[data-spark="${item.symbol}"]`);
+        if (spark) spark.data = item.trend;
+      }
+      rows.forEach(item => {
+        if (selectedSymbols.has(item.symbol)) {
+          const selectedRow = root.querySelector<HTMLElement & { selected: boolean }>(`md-table-row[data-position="${item.symbol}"]`);
+          if (selectedRow) selectedRow.selected = true;
+        }
+      });
+      const count = root.querySelector<HTMLElement>('[data-row-count]');
+      if (count) count.innerHTML = `${visible().length} ${visible().length === 1 ? 'position' : 'positions'} <span class="trading-grid__separator">·</span> USD`;
+      updateSummary();
+      updateFormula();
+    }
+    function refreshPosition(symbol: string) {
+      const item = data.find(position => position.symbol === symbol);
+      const row = root.querySelector(`md-table-row[data-position="${symbol}"]`);
+      if (!item || !row) return;
+      const cells = row.querySelectorAll('md-table-cell');
+      const value = marketValue(item);
+      const ret = (item.last - item.cost) * item.shares;
+      const sharesField = row.querySelector('md-text-field[data-shares]') as (HTMLElement & { value: string }) | null;
+      if (sharesField && sharesField.value !== String(item.shares)) sharesField.value = String(item.shares);
+      const market = cells[7]?.querySelector<HTMLElement>('[data-market]');
+      const total = cells[8]?.querySelector<HTMLElement>('[data-return]');
+      if (market) market.textContent = currency.format(value);
+      if (total) { total.textContent = `${ret >= 0 ? '+' : ''}${currency.format(ret)}`; total.classList.toggle('is-positive', ret >= 0); total.classList.toggle('is-negative', ret < 0); }
+      updateSummary();
+      updateFormula();
+      if (status) status.textContent = `${symbol} position updated. Market value ${currency.format(value)}.`;
+    }
+    function filterRows() { void (table as HTMLElement & { animateNextChange?: () => Promise<void> }).animateNextChange?.(); renderRows(); }
+
+    root.addEventListener('mdInput', event => {
+      const target = event.target as HTMLElement;
+      if (target === search) { filterText = (search?.value || '').trim().toLowerCase(); filterRows(); }
+    });
+    sector?.addEventListener('mdChange', event => {
+      if (event.target !== sector) return;
+      filterSector = (event as CustomEvent<string>).detail || 'all';
+      filterRows();
+    });
+    root.addEventListener('mdChange', event => {
+      const target = event.target as HTMLElement & { value?: string };
+      const symbol = target.dataset?.shares;
+      if (!symbol || !target.value) return;
+      const item = data.find(position => position.symbol === symbol);
+      const next = Math.max(1, Math.round(Number(target.value)));
+      if (item && Number.isFinite(next)) {
+        item.shares = next;
+        if (sortBy === 'market' || sortBy === 'return') filterRows();
+        else refreshPosition(symbol);
+      }
+    });
+    table.addEventListener('mdSortChange', event => {
+      const { column, order } = (event as CustomEvent<{ column: string; order: 'asc' | 'desc' | 'none' }>).detail;
+      if (!['symbol', 'shares', 'cost', 'last', 'prevClose', 'day', 'market', 'return'].includes(column)) return;
+      sortBy = column;
+      sortOrder = order;
+      filterRows();
+    });
+    table.addEventListener('mdSelectionChange', event => {
+      const detail = (event as CustomEvent<{ count: number; values: string[] }>).detail;
+      selectedSymbols = new Set(detail.values);
+      selectedSymbol = detail.values[0] || selectedSymbol;
+      updateFormula();
+    });
+    table.addEventListener('click', event => {
+      const path = event.composedPath();
+      const cell = path.find(node => node instanceof HTMLElement && node.localName === 'md-table-cell') as HTMLElement | undefined;
+      const row = path.find(node => node instanceof HTMLElement && node.localName === 'md-table-row') as HTMLElement | undefined;
+      if (!cell || !row?.dataset.position) return;
+      const cells = Array.from(row.querySelectorAll('md-table-cell'));
+      const index = cells.indexOf(cell);
+      const columns = ['select', 'symbol', 'shares', 'cost', 'last', 'prevClose', 'day', 'market', 'return', 'trend'];
+      selectedSymbol = row.dataset.position;
+      selectedCell = columns[index] || 'market';
+      updateFormula();
+    });
+    root.querySelector('[data-reset]')?.addEventListener('mdClick', () => {
+      data = seed.map(item => ({ ...item, trend: [...item.trend] }));
+      selectedSymbols = new Set(['NVDA']);
+      if (search) search.value = '';
+      if (sector) sector.value = 'all';
+      filterText = '';
+      filterSector = 'all';
+      sortBy = 'market';
+      sortOrder = 'desc';
+      table.setAttribute('sort-by', sortBy);
+      table.setAttribute('sort-order', sortOrder);
+      renderRows();
+      if (status) status.textContent = 'Demo portfolio reset to its starting positions.';
+    });
+    renderRows();
+  }
+
+  if (root) {
+    Promise.all(['md-table-container', 'md-table', 'md-table-row', 'md-table-cell', 'md-table-sort-label', 'md-checkbox', 'md-text-field', 'md-select', 'md-select-option', 'md-sparkline', 'md-chip', 'md-button'].map(tag => customElements.whenDefined(tag)))
+      .then(() => initTradingGrid(root));
+  }
+</script>
+
+<style>
+  .trading-grid {
+    --md-sys-color-primary: var(--accent);
+    --md-sys-color-on-primary: var(--bg);
+    --md-sys-color-secondary: var(--shine);
+    --md-sys-color-tertiary: var(--accent);
+    --md-sys-color-success: var(--green);
+    --md-sys-color-surface: var(--panel);
+    --md-sys-color-surface-container: var(--panel);
+    --md-sys-color-surface-container-low: var(--bg);
+    --md-sys-color-on-surface: var(--ink);
+    --md-sys-color-on-surface-variant: var(--muted);
+    --md-sys-color-outline: var(--edge);
+    --md-sys-color-outline-variant: var(--edge);
+    display: grid;
+    gap: 0;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--edge);
+    border-radius: 18px;
+    background: var(--panel);
+    color: var(--ink);
+  }
+  .trading-grid__header { display: flex; align-items: flex-end; justify-content: space-between; gap: 22px; padding: 24px 26px 20px; }
+  .trading-grid__title { min-width: 0; }
+  .trading-grid__overline { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; font-weight: 580; letter-spacing: .01em; }
+  .trading-grid__overline md-chip { --md-chip-container-color: color-mix(in srgb, var(--accent) 10%, var(--panel)); --md-chip-label-color: var(--accent); --md-chip-container-height: 19px; font-size: 9px; }
+  .trading-grid__pulse { display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 12%, transparent); }
+  .trading-grid__title h3 { margin-top: 9px; color: var(--ink); font-size: 22px; font-weight: 670; letter-spacing: -.035em; line-height: 1.2; }
+  .trading-grid__title p { margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+  .trading-grid__summary { display: grid; grid-template-columns: repeat(3, max-content); gap: 24px; flex: none; }
+  .trading-grid__summary > div { display: grid; gap: 4px; }
+  .trading-grid__summary span { color: var(--muted); font-size: 10px; white-space: nowrap; }
+  .trading-grid__summary strong { font-size: 16px; font-weight: 640; letter-spacing: -.025em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .trading-grid :global(.is-positive) { color: var(--green) !important; }
+  .trading-grid :global(.is-negative) { color: var(--md-sys-color-error) !important; }
+  .trading-grid__toolbar { display: flex; align-items: center; gap: 10px; padding: 12px 26px; border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge); background: color-mix(in srgb, var(--bg) 42%, var(--panel)); }
+  .trading-grid__toolbar md-text-field { width: min(250px, 42%); --md-text-field-container-shape: 10px; }
+  .trading-grid__toolbar md-select { width: 180px; --md-select-container-shape: 10px; }
+  .trading-grid__toolbar [data-reset] { margin-left: auto; --md-button-label-color: var(--muted); }
+  .trading-grid__formula { display: grid; grid-template-columns: 54px 27px minmax(0, 1fr) max-content; align-items: center; gap: 9px; min-height: 48px; padding: 6px 26px; border-bottom: 1px solid var(--edge); }
+  .trading-grid__cell-ref { display: grid; place-items: center; min-height: 28px; border: 1px solid var(--edge); border-radius: 6px; color: var(--muted); font: 11px var(--mono); }
+  .trading-grid__fx { color: var(--accent); font: italic 600 13px Georgia, serif; text-align: center; }
+  .trading-grid__formula md-text-field { min-width: 0; --md-text-field-container-shape: 6px; --md-text-field-container-height: 32px; }
+  .trading-grid__selection { color: var(--muted); font-size: 10px; white-space: nowrap; }
+  .trading-grid__table-wrap { min-width: 0; --md-table-container-color: var(--panel); --md-table-container-outline-color: transparent; --md-table-container-shape: 0px; }
+  .trading-grid__table-wrap md-table { --md-table-head-bg: color-mix(in srgb, var(--bg) 62%, var(--panel)); --md-table-row-hover-color: var(--accent); --md-table-row-selected-bg: color-mix(in srgb, var(--accent) 9%, var(--panel)); --md-table-row-selected-color: var(--ink); --md-table-divider-color: color-mix(in srgb, var(--edge) 72%, transparent); }
+  .trading-grid :global(.trading-grid__asset) { display: grid; gap: 2px; min-width: 0; }
+  .trading-grid :global(.trading-grid__asset strong) { color: var(--ink); font-size: 12px; font-weight: 650; letter-spacing: .01em; }
+  .trading-grid :global(.trading-grid__asset small) { overflow: hidden; max-width: 190px; color: var(--muted); font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+  .trading-grid :global(.trading-grid__shares) { width: 76px; --md-text-field-container-shape: 6px; --md-text-field-container-height: 29px; --md-text-field-outline-color: transparent; --md-text-field-container-color: transparent; }
+  .trading-grid :global(.trading-grid__shares:hover), .trading-grid :global(.trading-grid__shares:focus-within) { --md-text-field-outline-color: var(--edge); --md-text-field-container-color: var(--bg); }
+  .trading-grid :global(.trading-grid__last), .trading-grid :global([data-market]), .trading-grid :global([data-cost]), .trading-grid :global([data-prev-close]) { color: var(--ink); font-weight: 560; font-variant-numeric: tabular-nums; }
+  .trading-grid :global(.trading-grid__change) { font-size: 11px; font-weight: 590; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .trading-grid :global(md-sparkline) { display: block; width: 76px; --md-sparkline-block-size: 26px; }
+  .trading-grid__footer { display: flex; align-items: center; gap: 14px; min-height: 42px; padding: 8px 26px; border-top: 1px solid var(--edge); color: var(--muted); font-size: 10px; }
+  .trading-grid__footer > span { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+  .trading-grid__footer > span:last-child { margin-left: auto; }
+  .trading-grid :global(.trading-grid__separator) { color: var(--edge); }
+  .trading-grid__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (max-width: 840px) {
+    .trading-grid__header { align-items: flex-start; flex-direction: column; }
+    .trading-grid__summary { width: 100%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .trading-grid__toolbar { padding-inline: 16px; }
+    .trading-grid__formula { padding-inline: 16px; }
+    .trading-grid__footer { padding-inline: 16px; flex-wrap: wrap; }
+  }
+  @media (max-width: 520px) {
+    .trading-grid__header { padding: 18px 16px 16px; gap: 16px; }
+    .trading-grid__title h3 { font-size: 19px; }
+    .trading-grid__summary { gap: 7px; }
+    .trading-grid__summary strong { font-size: 14px; }
+    .trading-grid__summary span { font-size: 9px; }
+    .trading-grid__toolbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .trading-grid__toolbar md-text-field { width: 100%; grid-column: 1 / -1; }
+    .trading-grid__toolbar md-select { width: 100%; }
+    .trading-grid__toolbar [data-reset] { margin-left: 0; justify-self: end; }
+    .trading-grid__formula { grid-template-columns: 44px 20px minmax(0, 1fr); gap: 6px; }
+    .trading-grid__selection { display: none; }
+    .trading-grid__footer { gap: 8px 12px; }
+    .trading-grid__footer > span:last-child { width: 100%; margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .trading-grid, .trading-grid * { scroll-behavior: auto !important; } }
+</style>

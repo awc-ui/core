@@ -1,0 +1,296 @@
+{
+  "tag": "md-badge",
+  "className": "MdBadge",
+  "properties": [
+    {
+      "name": "variant",
+      "type": "'small' | 'large'",
+      "default": "'large'",
+      "defaultValue": "large",
+      "options": [
+        "small",
+        "large"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "variant",
+      "optional": false,
+      "description": "Badge size — small renders a dot; large renders a label"
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value",
+      "optional": false,
+      "description": "Text or number to display (large variant only, max 4 visible characters)"
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "999",
+      "defaultValue": 999,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "max",
+      "optional": false,
+      "description": "Numeric threshold. When the parsed value exceeds this, the badge\nshows `{max}+` (e.g. `999+`). Ignored for non-numeric values."
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "icon",
+      "optional": false,
+      "description": "Material Symbols icon name (large variant only, e.g. `\"error\"`)"
+    },
+    {
+      "name": "shape",
+      "type": "'rect' | 'circle'",
+      "default": "'rect'",
+      "defaultValue": "rect",
+      "options": [
+        "rect",
+        "circle"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "shape",
+      "optional": false,
+      "description": "The SHAPE of the thing the badge is anchored to.\n\nThe badge pins to its containing block's top-inline-end CORNER and\ntranslates itself onto it, which is right for a `rect` host — a button, a\ntab, a tile. On a `circle` it is wrong for the same reason it is wrong for\n`md-status-dot`: a circle's bounding-box corner lies outside the visible\nshape, so the badge floats clear of the avatar with nothing behind it.\n\n`circle` anchors it to the 45° point on the rim instead — the top-trailing\narc, where a count badge on an avatar belongs. Percentage insets, so it is\ncorrect at every avatar size without being told the size, and it needs no\nhand-tuned offsets at the call site.\n\n`rect` stays the default: changing it would move every badge already\nsitting on a button or a tab."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "hasSlottedIcon",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [],
+  "methods": [],
+  "slots": [
+    {
+      "name": "icon"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "icon"
+    },
+    {
+      "name": "label"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-badge-container-color"
+    },
+    {
+      "name": "--md-badge-label-color"
+    },
+    {
+      "name": "--md-badge-container-shape"
+    },
+    {
+      "name": "--md-badge-icon-color"
+    },
+    {
+      "name": "--md-badge-icon-size"
+    },
+    {
+      "name": "--md-badge-offset-x"
+    },
+    {
+      "name": "--md-badge-offset-y"
+    },
+    {
+      "name": "--md-badge-large-height"
+    },
+    {
+      "name": "--md-badge-large-padding"
+    },
+    {
+      "name": "--md-badge-small-size"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-badge': true,\n          'md-badge--small': isSmall,\n          'md-badge--large': !isSmall,\n          // Only the circular case gets a class — `rect` is the corner anchor\n          // the base rule already is, so a `--rect` class would name nothing.\n          'md-badge--circle': this.shape === 'circle',\n          'md-badge--has-content': hasContent,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "status"
+      },
+      {
+        "name": "aria-label",
+        "value": "this.accessibleLabel"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "!isSmall && (\n          <slot name=\"icon\" onSlotchange={this.readSlottedIcon}>\n            {this.icon ? (\n              <span class=\"md-badge__icon material-symbols-outlined\" part=\"icon\" aria-hidden=\"true\">\n                {this.icon}\n              </span>\n            ) : null}\n          </slot>\n        )"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "hasLabel && (\n          <span class=\"md-badge__label\" part=\"label\">\n            {display}\n          </span>\n        )"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [],
+  "source": {
+    "file": "packages/core/src/components/md-badge/md-badge.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "aed72002719cc7c032fa3a6b175d4af086e3e7e01cc66021ea8d7d1e3448c920"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Badge",
+  "category": "Communication",
+  "parent": null,
+  "description": "A small count or marker attached to another element. A dot, or a count pill. variant=\"small\" is a bare dot for \"something is here\"; variant=\"large\" is a pill carrying a number or a glyph. It positions itself absolutely at the upper-right corner of the nearest positioned ancestor — a physical anchor (top: 0; right: 0), which does not mirror in RTL — and never takes pointer events.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-badge.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-badge/md-badge.tsx",
+    "css": "packages/core/src/components/md-badge/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "variant",
+        "value",
+        "max",
+        "icon",
+        "shape",
+        "density"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [
+        "icon"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated SwiftUI badge implements all six source properties, the authored icon slot and ten typed appearance hooks. awcBadgeOverlay uses the actual parent size for physical top-right rect/circle anchors; offsets combine native lengths with fractions of badge size. Explicit empty icon elements suppress fallback. Native layout and font rasterization replace CSS/browser rendering; runtime acceptance is recorded separately in the parity audit."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "label",
+        "icon"
+      ],
+      "appearance": {
+        "api": "AWCBadgeAppearance / awcBadgeAppearance / AWCBadgeOffset / AWCBadgePadding",
+        "fields": [
+          "containerColor",
+          "labelColor",
+          "cornerRadius",
+          "iconColor",
+          "iconSize",
+          "offsetX",
+          "offsetY",
+          "largeHeight",
+          "largePadding",
+          "smallSize"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "density",
+        "icon",
+        "max",
+        "shape",
+        "value",
+        "variant"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [
+        "icon"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native badge implements all six source properties, the authored icon slot and ten typed appearance hooks. AWCBadgeHost uses the actual parent size for physical top-right rect/circle anchors; offsets combine native lengths with fractions of badge size. Explicit empty icon content suppresses fallback. Native layout and font rasterization replace CSS/browser rendering; runtime acceptance is recorded separately in the parity audit."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "label",
+        "icon"
+      ],
+      "appearance": {
+        "api": "AWCBadgeAppearance / AWCBadgeAppearanceScope / AWCBadgeOffset / AWCBadgePadding",
+        "fields": [
+          "containerColor",
+          "labelColor",
+          "cornerRadius",
+          "iconColor",
+          "iconSize",
+          "offsetX",
+          "offsetY",
+          "largeHeight",
+          "largePadding",
+          "smallSize"
+        ]
+      }
+    }
+  }
+}

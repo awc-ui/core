@@ -217,6 +217,11 @@ jobs:
           name: core-dist
           path: packages/core/
 
+      - name: Check SwiftUI and Jetpack Compose generated sources
+        run: |
+          pnpm native:check
+          pnpm native:test
+
       - name: Build react + vue + angular wrappers
         run: pnpm ci:wrappers
 

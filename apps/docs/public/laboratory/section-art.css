@@ -1,0 +1,19 @@
+#laboratory-guides[data-section="start"] .handbook {
+  --studio-art: url("/laboratory/section-start.svg");
+}
+
+#laboratory-guides[data-section="guides"] .handbook {
+  --studio-art: url("/laboratory/section-guides.svg");
+}
+
+#laboratory-guides[data-section="theme"] .handbook {
+  --studio-art: url("/laboratory/section-theme.svg");
+}
+
+#laboratory-guides[data-section="examples"] .handbook {
+  --studio-art: url("/laboratory/section-examples.svg");
+}
+
+#laboratory-guides[data-guide="guides-building-with-ai"] .handbook {
+  --studio-art: url("/laboratory/section-ai.svg");
+}

@@ -1,0 +1,44 @@
+---
+interface Props {
+  /** Google Material Symbols Outlined ligature. */
+  name: string;
+  size?: number | string;
+  class?: string;
+}
+
+const { name, size = 18, class: className } = Astro.props;
+---
+<span
+  class:list={['home-symbol', 'material-symbols-outlined', className]}
+  aria-hidden="true"
+  style={{ fontSize: typeof size === 'number' ? size + 'px' : size }}
+>{name}</span>
+
+<style>
+  /* Standalone pages also use this component without the docs font links. */
+  @font-face {
+    font-family: 'AWC Local Symbols';
+    src: url('/laboratory/fonts/material-symbols-outlined.woff2') format('woff2');
+    font-display: block;
+    font-weight: 100 700;
+  }
+
+  .home-symbol {
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
+    vertical-align: middle;
+    font-family: 'Material Symbols Outlined', 'AWC Local Symbols';
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    direction: ltr;
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+  }
+</style>

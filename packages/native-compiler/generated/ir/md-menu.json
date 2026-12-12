@@ -1,0 +1,679 @@
+{
+  "tag": "md-menu",
+  "className": "MdMenu",
+  "properties": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "open",
+      "optional": false,
+      "description": "Whether the menu is open."
+    },
+    {
+      "name": "anchor",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "anchor",
+      "optional": false,
+      "description": "ID of the anchor element to position relative to."
+    },
+    {
+      "name": "placement",
+      "type": "'bottom-start' | 'bottom-end' | 'top-start' | 'top-end'",
+      "default": "'bottom-start'",
+      "defaultValue": "bottom-start",
+      "options": [
+        "bottom-start",
+        "bottom-end",
+        "top-start",
+        "top-end"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "placement",
+      "optional": false,
+      "description": "Position of the menu relative to the anchor."
+    },
+    {
+      "name": "quick",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "quick",
+      "optional": false,
+      "description": "Skip open/close animation."
+    },
+    {
+      "name": "variant",
+      "type": "'baseline' | 'standard' | 'vibrant'",
+      "default": "'baseline'",
+      "defaultValue": "baseline",
+      "options": [
+        "baseline",
+        "standard",
+        "vibrant"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "variant",
+      "optional": false,
+      "description": "Visual variant.\n- 'baseline': MD3 baseline menu (square corners, surface container)\n- 'standard': M3 Expressive vertical menu (rounded, surface-based colors)\n- 'vibrant': M3 Expressive vertical menu (rounded, tertiary-based colors)"
+    },
+    {
+      "name": "layout",
+      "type": "'standard' | 'grouped'",
+      "default": "'standard'",
+      "defaultValue": "standard",
+      "options": [
+        "standard",
+        "grouped"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "layout",
+      "optional": false,
+      "description": "Layout style for vertical menus. 'standard' is flat, 'grouped' uses visual section separators."
+    },
+    {
+      "name": "useGap",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "use-gap",
+      "optional": false,
+      "description": "Use gap separators instead of dividers between groups (vertical menu only)."
+    },
+    {
+      "name": "emptyText",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "empty-text",
+      "optional": false,
+      "description": "Message shown when all menu items are hidden (e.g. no filter results). Empty string disables."
+    },
+    {
+      "name": "matchAnchorWidth",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "match-anchor-width",
+      "optional": false,
+      "description": "When true, the menu surface min-width matches the anchor element's width. The menu still grows wider if items need more space."
+    },
+    {
+      "name": "responsive",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "responsive",
+      "optional": false,
+      "description": "Adapt to compact viewports. The menu is *always* clamped within the\nviewport (it never overflows the screen and pins to the edges with a\nmargin). When `responsive` is set, on viewports at or below the compact\nbreakpoint (600px) the menu additionally expands to near-full-width\nbelow the trigger for comfortable touch use."
+    },
+    {
+      "name": "persistent",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "persistent",
+      "optional": false,
+      "description": "When set, the menu does NOT auto-dismiss in response to interaction\nelsewhere on the page. By default a menu closes when:\n  1. The user clicks outside the menu and its anchor.\n  2. Another non-persistent menu opens (single-open coordination —\n     opening menu B closes menu A so two top-level menus never\n     overlap each other on screen).\n\n`persistent` opts out of both auto-dismiss paths. The menu then only\ncloses via `close()`, the anchor's toggle, item activation, or\nEscape. Useful for modal-style pickers, multi-step menus, and any\ncontext where the consumer manages dismissal explicitly.\n\nSubmenus (an `<md-menu>` rendered inside a parent menu's `submenu`\nslot) are never affected by sibling-menu dismissal even without this\nflag — ancestors and descendants are always preserved."
+    },
+    {
+      "name": "autoFocus",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "auto-focus",
+      "optional": false,
+      "description": "When false, opening the menu initializes roving tabindex without moving\nfocus to the first item. The consumer handles focus (e.g. docked pickers\nthat scroll to the selected option). `show({ autoFocus: false })` still\ntakes precedence for a single open."
+    },
+    {
+      "name": "maxHeight",
+      "type": "number | string",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "max-height",
+      "optional": true,
+      "description": "Cap the menu surface block-size. When the items exceed it the list\nscrolls vertically inside a plain scroll viewport. A number is treated\nas pixels; any CSS length is passed through (e.g. `'50vh'`). Unset, the\ncap falls back to `--md-menu-max-block-size` (250px). Applies to menus\nwith submenus too: their flyouts are `position: fixed` and escape the\nscroll viewport rather than being clipped by it."
+    },
+    {
+      "name": "listLabel",
+      "type": "string",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "list-label",
+      "optional": true,
+      "description": ""
+    },
+    {
+      "name": "listbox",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "listbox",
+      "optional": false,
+      "description": "Present the popup as a WAI-ARIA listbox (surface `role=\"presentation\"`,\nanchor `aria-haspopup=\"listbox\"`) rather than a menu. `md-select` sets this\nfor both its virtual and non-virtual lists so the popup is a listbox of\noptions regardless of size. (The virtual path additionally registers a\nprovider, which adds the aria-activedescendant focus model.)"
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "closing",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "sectioned",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "empty",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSubmenu",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "listboxMode",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdOpen",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": false,
+      "composed": false
+    },
+    {
+      "name": "mdClose",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": false,
+      "composed": false
+    }
+  ],
+  "methods": [
+    {
+      "name": "setComboboxElement",
+      "parameters": [
+        {
+          "name": "el",
+          "type": "HTMLElement | null"
+        }
+      ],
+      "returnType": "inferred"
+    },
+    {
+      "name": "setVirtualProvider",
+      "parameters": [
+        {
+          "name": "provider",
+          "type": "VirtualMenuProvider | null"
+        }
+      ],
+      "returnType": "inferred"
+    },
+    {
+      "name": "getScrollViewport",
+      "parameters": [],
+      "returnType": "Promise<HTMLElement | null>"
+    },
+    {
+      "name": "show",
+      "parameters": [
+        {
+          "name": "opts",
+          "type": "{ autoFocus?: boolean }"
+        }
+      ],
+      "returnType": "inferred"
+    },
+    {
+      "name": "reposition",
+      "parameters": [],
+      "returnType": "inferred"
+    },
+    {
+      "name": "whenClosed",
+      "parameters": [],
+      "returnType": "Promise<void>"
+    },
+    {
+      "name": "close",
+      "parameters": [],
+      "returnType": "inferred"
+    }
+  ],
+  "slots": [
+    {
+      "name": ""
+    },
+    {
+      "name": "header"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "empty-text"
+    },
+    {
+      "name": "surface"
+    },
+    {
+      "name": "menu-viewport"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-menu-min-width",
+      "description": "Min container width (default 112px)"
+    },
+    {
+      "name": "--md-menu-max-width",
+      "description": "Max container width (default 280px)"
+    },
+    {
+      "name": "--md-menu-max-block-size",
+      "description": "Max height before the list scrolls (default 250px);"
+    },
+    {
+      "name": "--md-menu-inline-surface-color",
+      "description": "Background for md-menu--inline-fill only (default transparent)"
+    },
+    {
+      "name": "--md-menu-inline-fill-radius-end",
+      "description": "Bottom corner radius for inline-fill embed (default 0)"
+    },
+    {
+      "name": "--md-menu-viewport-margin"
+    },
+    {
+      "name": "--md-menu-group-gap"
+    },
+    {
+      "name": "--md-menu-section-gap"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-menu': true,\n          'md-menu--open': this.open,\n          'md-menu--closing': this.closing,\n          'md-menu--quick': this.quick,\n          [`md-menu--${this.variant}`]: true,\n          [`md-menu--${this.layout}`]: this.variant !== 'baseline',\n          'md-menu--gap': this.useGap,\n          'md-menu--sectioned': this.sectioned,\n          'md-menu--empty': this.empty,\n          'md-menu--responsive': this.responsive,\n          'md-menu--has-submenu': this.hasSubmenu,\n          'md-menu--scroll': this.scrollCapped,\n        }"
+      },
+      {
+        "name": "aria-hidden",
+        "value": "(!this.open || this.closing) ? 'true' : 'false'"
+      },
+      {
+        "name": "inert",
+        "value": "!this.open || this.closing"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "div",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-menu__surface"
+          },
+          {
+            "name": "part",
+            "value": "surface"
+          },
+          {
+            "name": "role",
+            "value": "this.asListbox ? 'presentation' : 'menu'"
+          },
+          {
+            "name": "id",
+            "value": "this.menuId"
+          },
+          {
+            "name": "aria-orientation",
+            "value": "this.asListbox ? undefined : 'vertical'"
+          },
+          {
+            "name": "aria-labelledby",
+            "value": "this.asListbox ? undefined : this.anchor || undefined"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "slot",
+            "attributes": [
+              {
+                "name": "name",
+                "value": "header"
+              }
+            ],
+            "children": []
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "this.useScrollViewport ? (\n            <div\n              class=\"md-menu__scroll-shadow\"\n              part=\"menu-viewport\"\n              // Keyboard access to the scrolling option list (WCAG 2.1.1): the\n              // active option's roving tabindex can sit on a PINNED HEADER item\n              // (e.g. a select's \"Select all\") that lives outside this viewport,\n              // leaving the scroll area with no focusable child. Make it focusable\n              // — but ONLY in listbox mode. There the surface is role=\"presentation\"\n              // (the owner renders the real listbox), so a focusable tabindex=\"0\"\n              // viewport is harmless. In a plain role=\"menu\" the viewport would be a\n              // role-less `div[tabindex]` OWNED by the menu, which axe flags as a\n              // disallowed menu child (aria-required-children) — and a menu's own\n              // menuitems (roving tabindex) already satisfy WCAG 2.1.1 without it.\n              tabindex={this.asListbox ? '0' : undefined}\n              // inline-fill is bounded by its flex parent; a capped menu is\n              // bounded by max-height so the viewport scrolls within it. Clamp\n              // to the viewport so an oversized cap can't run off-screen.\n              style={\n                this.inlineFill\n                  ? undefined // flexes to fill its parent; no fixed cap\n                  : {\n                      // Bound the scroll region to the smallest of: any explicit\n                      // max-height, the default cap, the space on the chosen side\n                      // (--md-menu-avail-block, set by positionMenu), and the\n                      // viewport — so it scrolls instead of overflowing.\n                      //\n                      // `--md-menu-max-block-size` is in the fallback branch and\n                      // NOT the first, because this is where a capped menu is\n                      // actually sized: the CSS rule on `.md-menu__surface` never\n                      // applies to `md-menu--scroll`, which is the variant\n                      // md-select, md-multi-select and md-autocomplete all use.\n                      // A default set only in the stylesheet therefore reached\n                      // every menu except the three that most needed it.\n                      maxBlockSize: this.maxHeightValue\n                        ? `min(${this.maxHeightValue}, var(--md-menu-avail-block, 100dvh), calc(100dvh - 2 * var(--md-menu-viewport-margin, 8px)))`\n                        : `min(var(--md-menu-max-block-size, 250px), var(--md-menu-avail-block, 100dvh), calc(100dvh - 2 * var(--md-menu-viewport-margin, 8px)))`,\n                    }\n              }\n            >\n              {this.renderMenuBody()}\n            </div>\n          ) : (\n            this.renderMenuBody()\n          )"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_OBSERVER",
+      "severity": "warning",
+      "message": "DOM mutation observation has no direct native counterpart.",
+      "line": 148
+    },
+    {
+      "code": "DOM_GLOBAL",
+      "severity": "warning",
+      "message": "Document access requires a native adapter.",
+      "line": 218
+    },
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 288
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 288
+    },
+    {
+      "code": "ANIMATION_FRAME",
+      "severity": "warning",
+      "message": "Animation timing requires a native lifecycle adapter.",
+      "line": 441
+    },
+    {
+      "code": "DOM_LAYOUT",
+      "severity": "warning",
+      "message": "getBoundingClientRect depends on browser semantics and requires a native adapter.",
+      "line": 454
+    },
+    {
+      "code": "SLOT_INTROSPECTION",
+      "severity": "warning",
+      "message": "assignedElements depends on browser semantics and requires a native adapter.",
+      "line": 1307
+    },
+    {
+      "code": "DOM_MUTATION",
+      "severity": "warning",
+      "message": "classList depends on browser semantics and requires a native adapter.",
+      "line": 1430
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 25
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-menu/md-menu.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "7e56c9855f7944cba194f8bf5d2be1827bb9bd3e10ddef3046d5097ccfc8da09"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Menu",
+  "category": "Navigation",
+  "parent": null,
+  "description": "A temporary set of actions or options, anchored to a trigger. Handles placement, viewport flipping and clamping, roving focus, typeahead and dismissal. It is also the dropdown surface inside md-select, md-multi-select, md-autocomplete and md-date-picker.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-menu.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-menu/md-menu.tsx",
+    "css": "packages/core/src/components/md-menu/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "open",
+        "anchor",
+        "placement",
+        "quick",
+        "variant",
+        "layout",
+        "useGap",
+        "emptyText",
+        "matchAnchorWidth",
+        "responsive",
+        "persistent",
+        "autoFocus",
+        "maxHeight",
+        "listLabel",
+        "listbox",
+        "density"
+      ],
+      "events": [
+        "mdOpen",
+        "mdClose"
+      ],
+      "methods": [
+        "getScrollViewport",
+        "show",
+        "reposition",
+        "whenClosed",
+        "close",
+        "setComboboxElement",
+        "setVirtualProvider"
+      ],
+      "slots": [
+        "",
+        "header"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native renderer (SwiftUI / Compose): the baseline, standard and vibrant surfaces, the standard and grouped (gap) layouts, the header slot, empty text, density, a capped scrolling viewport (max-height, --md-menu-max-block-size) and the 150 ms scale-and-fade entrance and exit (quick and Reduce Motion snap), verified against the Mac Chrome 153 oracles (paint, interaction states and motion).",
+        "Anchored menus present in the nearest AWCMenuScope (the menus' top layer): bottom/top-start/end placement against the anchor's live frame (physical, as the source), flipped and kept inside the viewport margin, match-anchor-width and the responsive full-width surface. Outside a scope a menu renders in flow.",
+        "Source behaviour: auto-focus of the first row, roving focus with typeahead, Escape and Tab close the tree and restore focus to the anchor, outside clicks close non-persistent menus, opening a menu closes its open peers; mdOpen / mdClose as the source. listbox exposes the surface as a listbox of options.",
+        "The six menu hooks and the five row hooks (inherited by every row) through .awcMenuAppearance(…) / AWCMenuAppearanceScope.",
+        "setComboboxElement(id) and setVirtualProvider(provider) through AWCMenuHandle (AWCMenuVirtualProvider: count, label, disabled, ensureVisible, row id, findPrefix): the provider's indices drive ArrowUp/Down (wrapping past disabled rows), Home/End, typeahead and Enter; the combobox keeps focus while activeDescendant names the active windowed row; the surface is a listbox.",
+        "Typed part appearances for the 16 CSS parts (AWCMenuPartAppearance: background, color, outline, corner radius, opacity, letter spacing) per part for every element of the tag or for one element ID, carried into flyouts."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "empty-text",
+        "surface",
+        "menu-viewport"
+      ],
+      "appearance": {
+        "api": ".awcMenuAppearance(AWCMenuAppearance)",
+        "fields": [
+          "minWidth",
+          "maxWidth",
+          "maxBlockSize",
+          "viewportMargin",
+          "groupGap",
+          "sectionGap",
+          "groupShape",
+          "groupContainerShape",
+          "itemHeight",
+          "itemPaddingInline",
+          "itemGap",
+          "itemIconSize",
+          "itemCheckSize"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "open",
+        "anchor",
+        "placement",
+        "quick",
+        "variant",
+        "layout",
+        "useGap",
+        "emptyText",
+        "matchAnchorWidth",
+        "responsive",
+        "persistent",
+        "autoFocus",
+        "maxHeight",
+        "listLabel",
+        "listbox",
+        "density"
+      ],
+      "events": [
+        "mdOpen",
+        "mdClose"
+      ],
+      "methods": [
+        "getScrollViewport",
+        "show",
+        "reposition",
+        "whenClosed",
+        "close",
+        "setComboboxElement",
+        "setVirtualProvider"
+      ],
+      "slots": [
+        "",
+        "header"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native renderer (SwiftUI / Compose): the baseline, standard and vibrant surfaces, the standard and grouped (gap) layouts, the header slot, empty text, density, a capped scrolling viewport (max-height, --md-menu-max-block-size) and the 150 ms scale-and-fade entrance and exit (quick and Reduce Motion snap), verified against the Mac Chrome 153 oracles (paint, interaction states and motion).",
+        "Anchored menus present in the nearest AWCMenuScope (the menus' top layer): bottom/top-start/end placement against the anchor's live frame (physical, as the source), flipped and kept inside the viewport margin, match-anchor-width and the responsive full-width surface. Outside a scope a menu renders in flow.",
+        "Source behaviour: auto-focus of the first row, roving focus with typeahead, Escape and Tab close the tree and restore focus to the anchor, outside clicks close non-persistent menus, opening a menu closes its open peers; mdOpen / mdClose as the source. listbox exposes the surface as a listbox of options.",
+        "The six menu hooks and the five row hooks (inherited by every row) through .awcMenuAppearance(…) / AWCMenuAppearanceScope.",
+        "setComboboxElement(id) and setVirtualProvider(provider) through AWCMenuHandle (AWCMenuVirtualProvider: count, label, disabled, ensureVisible, row id, findPrefix): the provider's indices drive ArrowUp/Down (wrapping past disabled rows), Home/End, typeahead and Enter; the combobox keeps focus while activeDescendant names the active windowed row; the surface is a listbox.",
+        "Typed part appearances for the 16 CSS parts (AWCMenuPartAppearance: background, color, outline, corner radius, opacity, letter spacing) per part for every element of the tag or for one element ID, carried into flyouts."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "empty-text",
+        "surface",
+        "menu-viewport"
+      ],
+      "appearance": {
+        "api": "AWCMenuAppearanceScope(AWCMenuAppearance)",
+        "fields": [
+          "minWidth",
+          "maxWidth",
+          "maxBlockSize",
+          "viewportMargin",
+          "groupGap",
+          "sectionGap",
+          "groupShape",
+          "groupContainerShape",
+          "itemHeight",
+          "itemPaddingInline",
+          "itemGap",
+          "itemIconSize",
+          "itemCheckSize"
+        ]
+      }
+    }
+  }
+}

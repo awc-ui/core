@@ -1,0 +1,48 @@
+/* Tonal, rounded architectural layers outside the component's rendering surface. */
+.shell > :is(main, .handbook-reader) {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The local fullscreen fallback must still cover the sticky app header. */
+.shell > main:has(.workspace-grid.expanded-fallback) {
+  z-index: 1001;
+}
+
+.shell > :is(main, .handbook-reader)::before,
+.shell > :is(main, .handbook-reader)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.shell > :is(main, .handbook-reader)::before {
+  inset: 0;
+  --hero-width: min(72%, 880px);
+  --page-art: var(--studio-art, url("/laboratory/studio-architecture.svg")) right top / var(--hero-width) auto no-repeat;
+  background: var(--primary);
+  opacity: .24;
+  -webkit-mask: var(--page-art);
+  mask: var(--page-art);
+}
+
+@media (max-width: 1200px) {
+  .shell > :is(main, .handbook-reader)::before {
+    --hero-width: 68%;
+    opacity: .15;
+  }
+}
+
+@media (max-width: 700px) {
+  .shell > :is(main, .handbook-reader)::before {
+    --hero-width: 100%;
+    opacity: .09;
+  }
+}
+
+@media (forced-colors: active), print {
+  .shell > :is(main, .handbook-reader)::before {
+    display: none;
+  }
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" fill="none">
+  <defs>
+    <linearGradient id="fade" x1="190" y1="250" x2="820" y2="85" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".36" stop-color="white" stop-opacity=".45"/>
+      <stop offset=".72" stop-color="white"/>
+      <stop offset="1" stop-color="white" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="plane" x1="60" y1="0" x2="380" y2="240" gradientUnits="userSpaceOnUse">
+      <stop stop-color="white" stop-opacity=".28"/>
+      <stop offset="1" stop-color="white" stop-opacity=".035"/>
+    </linearGradient>
+    <mask id="drawing"><path fill="url(#fade)" d="M0 0h900v420H0z"/></mask>
+  </defs>
+  <g mask="url(#drawing)" stroke="white" stroke-width="1" stroke-linejoin="round">
+    <g transform="matrix(.92 .25 -.7 .38 484 58)">
+      <rect x="10" width="382" height="250" rx="48" fill="white" fill-opacity=".045" stroke-opacity=".32"/>
+      <rect x="31" y="19" width="340" height="212" rx="36" stroke-opacity=".16"/>
+      <path d="M57 191c81 0 56-46 124-48h72" stroke-linecap="round" stroke-dasharray="3 8" stroke-opacity=".52"/>
+      <circle cx="57" cy="191" r="4" fill="white" fill-opacity=".24" stroke-opacity=".6"/>
+    </g>
+    <!-- Folded paper lifted above its route. -->
+    <g stroke-linecap="round">
+      <path d="m387 111 410-71-188 114-92-31-30 27-9-36z" fill="white" fill-opacity=".08" stroke-opacity=".27" transform="translate(0 11)"/>
+      <path d="m387 104 410-71-188 114-92-31-30 27-9-36z" fill="white" fill-opacity=".05" stroke-opacity=".46" transform="translate(0 5)"/>
+      <path d="m387 104 410-71-319 74z" fill="white" fill-opacity=".09" stroke-opacity=".86"/>
+      <path d="m478 107 319-74-280 83-30 27z" fill="white" fill-opacity=".13" stroke-opacity=".64"/>
+      <path d="m487 143 30-27 21 7z" fill="white" fill-opacity=".23" stroke-opacity=".6"/>
+      <path d="m517 116 280-83-188 114z" fill="white" fill-opacity=".19" stroke-opacity=".88"/>
+      <path d="m547 117 168-57m-166 58 57 19m-174-34 155-27" stroke-opacity=".31"/>
+      <path d="m396 120-29 5m38 0-51 8m65-3-32 6" stroke-opacity=".27"/>
+    </g>
+
+    <g transform="matrix(.92 .25 -.7 .38 302 158)" stroke-linecap="round">
+      <rect y="38" width="230" height="168" rx="40" stroke-opacity=".3"/>
+      <rect y="18" width="230" height="168" rx="40" fill="white" fill-opacity=".045" stroke-opacity=".4"/>
+      <rect width="230" height="168" rx="40" fill="url(#plane)" stroke-opacity=".7"/>
+      <rect x="17" y="17" width="196" height="134" rx="30" stroke-opacity=".16"/>
+      <path d="M54 111c12-29 39-48 73-58l42-12-19 31 16 24-37-4c-23 4-45 18-61 36z" fill="white" fill-opacity=".12" stroke-opacity=".56"/>
+      <path d="m117 69 44-23m-17 42 21 7m-105 20-10 15m125-87 12-4" stroke-opacity=".36"/>
+    </g>
+    <g stroke-width=".7" stroke-opacity=".22">
+      <path d="m348 116 461 125M239 275 668 42M498 321l224-121"/>
+      <path d="M738 178v80m-5-58h10M426 264v44m-5-22h10"/>
+    </g>
+    <g fill="white" stroke="none" fill-opacity=".65">
+      <circle cx="738" cy="200" r="2"/><circle cx="426" cy="286" r="2"/>
+    </g>
+  </g>
+</svg>

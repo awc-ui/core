@@ -1,0 +1,51 @@
+---
+import "@awc-ui/core/css/tokens.css";
+import "@awc-ui/core/css/pre-upgrade.css";
+import Icon from './home/Icon.astro';
+import ThemeStudio from './ThemeStudio.astro';
+
+interface Props {
+  placement?: 'fixed' | 'inline';
+  registerRuntime?: boolean;
+}
+
+const { placement = 'fixed', registerRuntime = true } = Astro.props;
+---
+
+<div class:list={['standalone-theme', `standalone-theme--${placement}`]} data-register-runtime={String(registerRuntime)}>
+  <md-icon-button data-open-theme variant="tonal" aria-label="Open theme settings" title="Open theme settings" aria-haspopup="dialog" aria-controls="theme-sheet">
+    <span style="display:grid"><Icon name="palette" size={21}/></span>
+  </md-icon-button>
+</div>
+<ThemeStudio />
+
+<script is:inline type="module">
+  if (document.querySelector('.standalone-theme[data-register-runtime="true"]')) {
+    import('/awc-runtime/md3/md3.esm.js').catch((err) =>
+      console.error('[awc-ui] standalone component registration failed', err),
+    );
+  }
+</script>
+
+<style>
+  .standalone-theme {
+    z-index: 100;
+    display: grid;
+    place-items: center;
+  }
+  .standalone-theme--fixed {
+    position: fixed;
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+  }
+  .standalone-theme--inline { position: relative; flex: none; }
+  .standalone-theme md-icon-button {
+    --md-icon-button-container-size: 44px;
+    --md-icon-button-container-shape: 50%;
+    --md-icon-button-icon-color: var(--md-sys-color-on-secondary-container);
+  }
+  .standalone-theme md-icon-button:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 3px;
+  }
+</style>

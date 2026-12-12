@@ -1,0 +1,63 @@
+.awc-home .hub {
+  position: relative; width: 100%; aspect-ratio: 6 / 5; container-type: inline-size;
+  --circuit: color-mix(in srgb, var(--accent) 90%, var(--ink));
+  --chip-face: color-mix(in srgb, var(--md-sys-color-primary-container) 75%, var(--bg));
+  & .network { width: 100%; height: 100%; display: block; color: var(--trace); }
+  & .copper { opacity: .54; stroke-width: 1.15; }
+  & .trace { stroke: var(--circuit); stroke-width: 1.8; opacity: .74; }
+  & .pins { stroke: var(--circuit); }
+  & .signal {
+    stroke: color-mix(in srgb, var(--accent) 38%, var(--ink));
+    stroke-dasharray: 12 100; stroke-dashoffset: 12;
+    animation: deliver 3s var(--delay) linear infinite;
+  }
+  & .network g:nth-of-type(even) .signal { stroke: var(--shine); }
+  & .core, & .node { position: absolute; transform: translate(-50%,-50%); }
+  & .core {
+    top: 50%; left: 50%; width: 33cqi; height: 30cqi; display: grid; place-items: center;
+    --md-card-padding: 0; --md-card-outline-color: transparent; --md-card-container-shape: 3cqi;
+    --md-card-container-color: transparent;
+    border-radius: 3cqi; border: 1.5px solid transparent;
+    background: linear-gradient(135deg, var(--md-sys-color-primary-container), var(--chip-face) 56%,
+        color-mix(in srgb,var(--md-sys-color-tertiary-container) 78%,var(--bg))) padding-box,
+      linear-gradient(140deg, var(--ink), var(--accent) 44%, var(--shine)) border-box;
+  }
+  & .identity { display: grid; justify-items: center; gap: .55cqi; line-height: 1.17; }
+  & .identity .studio-logo { width: 7.4cqi; height: auto; margin-bottom: .45cqi; border-radius: 28%; }
+  & .identity strong { font-size: 4.65cqi; color: var(--md-sys-color-on-primary-container); font-weight: 740; letter-spacing: -.055em; }
+  & .identity > span { font-size: 2.45cqi; color: var(--md-sys-color-on-primary-container); font-weight: 500; letter-spacing: -.01em; }
+  & .identity .ai-pill {
+    --md-button-label-color: white; --md-button-icon-color: white;
+    --md-button-container-color: transparent; --md-button-min-width: 0px; --md-button-min-height: 0px;
+    --md-button-icon-size: 2.8cqi;
+    height: 5.2cqi; margin-top: .75cqi; padding-inline: 1.95cqi; gap: .85cqi;
+    font-size: 2.15cqi; line-height: 1; letter-spacing: .01em; font-weight: 600;
+  }
+  & .core::before {
+    content: ''; position: absolute; inset: .95cqi; pointer-events: none;
+    border-radius: 2.25cqi; border: 1px solid color-mix(in srgb,var(--circuit) 38%,transparent);
+  }
+  & .node {
+    --md-button-min-width: 0px; --md-button-min-height: 0px;
+    --md-button-label-color: var(--ink); --md-button-container-shape: 3.8cqi;
+    width: 16.3cqi; height: 14.8cqi; padding: 0;
+    border: 1px solid color-mix(in srgb, var(--circuit) 45%, var(--panel)); border-radius: 3.8cqi;
+    background: var(--panel);
+    transition: box-shadow .25s, border-color .25s;
+  }
+  & .node:hover, & .node:focus-within { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  & .technology { display: grid; justify-items: center; gap: 1.35cqi; font: 560 clamp(10px,2.4cqi,15px)/1.1 var(--sl-font); letter-spacing: -.015em; }
+  & .technology svg { width: 5.3cqi; height: 5.3cqi; }
+  @container (width < 425px) {
+    & .node { width: 19cqi; height: 17cqi; }
+    & .technology svg { width: 6cqi; height: 6cqi; }
+    & .identity .ai-pill { font-size: 2.65cqi; height: 5.9cqi; }
+    & .identity > span { font-size: 3cqi; }
+  }
+  @media (prefers-reduced-motion: reduce) { & .signal { display: none; } }
+}
+@keyframes deliver {
+  0% { stroke-dashoffset: 12; opacity: 0; }
+  18%, 49% { opacity: 1; }
+  76%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}

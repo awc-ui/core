@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en" data-static-laboratory>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>AWC UI · Laboratory</title>
+  <link rel="stylesheet" href="/page-loader.css" />
+  <link rel="stylesheet" href="/awc-runtime/md3/md3.css" />
+  <link rel="stylesheet" href="/laboratory/styles.css" />
+  <link rel="stylesheet" href="/laboratory/studio.css" />
+  <link rel="stylesheet" href="/laboratory/theme-editor.css" />
+  <link rel="stylesheet" href="/laboratory/canvas-tools.css" />
+  <link rel="stylesheet" href="/laboratory/studio-backdrop.css" />
+  <link rel="stylesheet" href="/laboratory/laboratory-guides.css" />
+  <link rel="stylesheet" href="/laboratory/inline-theme.css" />
+  <link rel="stylesheet" href="/laboratory/example-gallery.css" />
+  <link rel="stylesheet" href="/laboratory/section-art.css" />
+  <link rel="stylesheet" href="/laboratory/api-reference.css" />
+  <script type="module" src="/laboratory/app.js"></script>
+  <script type="module" src="/laboratory/laboratory-guides.js"></script>
+</head>
+<body>
+  <dialog id="awc-page-loader" aria-label="Laboratory">
+    <md-loading-indicator label="Loading Laboratory" role="progressbar" aria-label="Loading Laboratory"></md-loading-indicator>
+  </dialog>
+  <script async src="/page-loader.js"></script>
+  <md-app-bar class="app-header" variant="small" aria-label="AWC UI Laboratory">
+    <div slot="leading" class="laboratory-brand-block">
+      <div class="laboratory-brand-row">
+        <a href="/" class="studio-brand" aria-label="AWC UI home">
+          <svg class="studio-logo" width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="studio-brand-gradient" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop class="studio-logo-primary" offset="0%" />
+                <stop class="studio-logo-tertiary" offset="100%" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="10" fill="url(#studio-brand-gradient)" />
+            <g class="studio-logo-symbol" transform="translate(6 30) scale(0.025)">
+              <path d="m270-120-10-88 114-314q15 14 32.5 23.5T444-484L334-182l-64 62Zm420 0-64-62-110-302q20-5 37.5-14.5T586-522l114 314-10 88ZM480-520q-50 0-85-35t-35-85q0-39 22.5-69.5T440-752v-88h80v88q35 12 57.5 42.5T600-640q0 50-35 85t-85 35Zm0-80q17 0 28.5-11.5T520-640q0-17-11.5-28.5T480-680q-17 0-28.5 11.5T440-640q0 17 11.5 28.5T480-600Z" />
+            </g>
+          </svg>
+          <strong>AWC UI</strong>
+        </a>
+        <span class="studio-app-title"><md-divider class="studio-brand-divider" vertical aria-hidden="true"></md-divider><span>Laboratory</span></span>
+      </div>
+    </div>
+    <div slot="headline" class="laboratory-header-content">
+      <nav id="laboratory-navigation" aria-label="Laboratory sections">
+        <md-button variant="text" size="sm" data-laboratory-section="start">Start Here</md-button>
+        <md-button variant="tonal" size="sm" data-laboratory-section="components" aria-current="page">Components</md-button>
+        <md-button variant="text" size="sm" data-laboratory-section="guides">Guides</md-button>
+        <md-button variant="text" size="sm" data-laboratory-section="theme">Theme</md-button>
+        <md-button variant="text" size="sm" data-laboratory-section="examples">Showcase</md-button>
+        <md-button variant="text" size="sm" icon="auto_awesome" aria-label="AI" data-laboratory-ai>AI</md-button>
+      </nav>
+      <md-icon-button id="laboratory-navigation-mobile" icon="menu" aria-label="Laboratory sections" aria-haspopup="menu" aria-controls="laboratory-navigation-menu"></md-icon-button>
+    </div>
+    <div slot="trailing" class="laboratory-links">
+      <a class="laboratory-archive" href="https://awc-ui.dev/getting-started/" target="_blank" rel="noopener noreferrer" aria-label="Docs – Deprecated (opens in a new tab)">
+        Docs <span class="archive-status">Deprecated</span><span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
+      </a>
+      <md-button id="roadmap-trigger" variant="text" size="sm" icon="route" aria-label="Roadmap" aria-haspopup="dialog" aria-controls="laboratory-roadmap" aria-expanded="false">
+        <span class="roadmap-name">Roadmap</span><span class="roadmap-signal" aria-hidden="true"></span>
+      </md-button>
+      <nav class="studio-project-links" aria-label="Project links">
+        <a href="https://github.com/awc-ui/core" target="_blank" rel="noopener noreferrer" aria-label="AWC UI source on GitHub (opens in a new tab)" title="AWC UI on GitHub">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          <span class="studio-project-link-label">GitHub</span>
+        </a>
+        <a href="https://www.npmjs.com/package/@awc-ui/core/v/1.3.2" target="_blank" rel="noopener noreferrer" aria-label="AWC UI on npm; Published web runtime 1.3.2 (opens in a new tab)" title="Published web runtime: 1.3.2">
+          <span class="studio-npm-label">npm</span><span class="studio-package-version">v1.3.2</span>
+        </a>
+      </nav>
+    </div>
+    <md-icon-button slot="trailing" id="open-theme" variant="tonal" icon="palette" aria-label="Open theme settings" title="Open theme settings"></md-icon-button>
+    <md-icon-button slot="trailing" id="theme-toggle" icon="dark_mode" aria-label="Switch to dark theme" title="Switch theme"></md-icon-button>
+  </md-app-bar>
+  <md-side-sheet id="laboratory-roadmap" variant="modal" side="end" headline="Roadmap" sheet-aria-label="Roadmap" closeable top-divider>
+    <div class="roadmap-content">
+      <section>
+        <h3>In progress</h3>
+        <ul>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">table_view</span>
+            <div>Grid-Pro<span class="roadmap-signal" aria-hidden="true"></span></div>
+            <md-badge value="Paid"></md-badge>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">calendar_month</span>
+            <div>Scheduler-Pro<span class="roadmap-signal" aria-hidden="true"></span></div>
+            <md-badge value="Paid"></md-badge>
+          </li>
+        </ul>
+      </section>
+      <md-divider></md-divider>
+      <section>
+        <h3>Next</h3>
+        <ul>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">view_carousel</span>
+            <div>Carousel</div>
+            <md-badge value="Free"></md-badge>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">code</span>
+            <div>API prefix migration<small><code>md-*</code> → <code>awc-*</code></small></div>
+            <md-badge value="Free"></md-badge>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">monitoring</span>
+            <div>Charts-Pro</div>
+            <md-badge value="Paid"></md-badge>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">forum</span>
+            <div>Chat-Pro</div>
+            <md-badge value="Paid"></md-badge>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">cloud_upload</span>
+            <div>Uploader-Pro</div>
+            <md-badge value="Paid"></md-badge>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">account_tree</span>
+            <div>Tree-Pro</div>
+            <md-badge value="Paid"></md-badge>
+          </li>
+          <li>
+            <span class="material-symbols-outlined" aria-hidden="true">visibility</span>
+            <div>Viewer-Pro</div>
+            <md-badge value="Paid"></md-badge>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </md-side-sheet>
+  <md-menu id="laboratory-navigation-menu" anchor="laboratory-navigation-mobile" placement="bottom-start" list-label="Laboratory sections">
+    <md-menu-item headline="Start Here" data-laboratory-section="start"></md-menu-item>
+    <md-menu-item headline="Components" data-laboratory-section="components"></md-menu-item>
+    <md-menu-item headline="Guides" data-laboratory-section="guides"></md-menu-item>
+    <md-menu-item headline="Theme" data-laboratory-section="theme"></md-menu-item>
+    <md-menu-item headline="Showcase" data-laboratory-section="examples"></md-menu-item>
+    <md-menu-item headline="AI" data-laboratory-ai></md-menu-item>
+    <md-menu-item headline="Docs – Deprecated" data-laboratory-archive></md-menu-item>
+  </md-menu>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Component navigation">
+      <div class="sidebar-heading"><span>COMPONENTS</span><md-chip class="count-chip" id="component-count" variant="input" selectable="false" removable="false" density="-4" inert aria-hidden="true">—</md-chip></div>
+      <md-text-field id="search" placeholder="Find a component…" aria-label="Find a component" variant="outlined" density="-3" clearable="internal"></md-text-field>
+      <nav id="component-list" aria-label="Components"><p class="muted">Reading component manifest…</p></nav>
+      <footer class="sidebar-footer"><span class="studio-symbol material-symbols-outlined" aria-hidden="true">science</span><div><strong>Built with AWC UI</strong><span>One system. Every surface.</span></div></footer>
+    </aside>
+    <main>
+      <section class="component-heading"><div><md-breadcrumbs class="component-kicker" label="Component location" density="-2"><md-breadcrumb-item>Library</md-breadcrumb-item><md-breadcrumb-item><span id="category-label">Actions</span></md-breadcrumb-item><md-breadcrumb-item current><code id="tag-label">md-button</code></md-breadcrumb-item></md-breadcrumbs><div class="component-title-row">
+          <h1 id="component-title">Button</h1>
+          <div id="chart-variation" hidden></div>
+        </div><p id="component-description"></p></div></section>
+      <div class="workspace-grid">
+        <div class="studio-main-column">
+          <section class="preview-panel" aria-label="Component preview">
+            <md-card class="studio-card" variant="outlined" full-width>
+            <div class="preview-toolbar">
+            <div class="canvas-toolbar" role="group" aria-label="Canvas controls">
+              <div class="viewport-controls"><span id="canvas-dimensions" class="canvas-dimensions" aria-label="Preview dimensions">Measuring…</span><span class="studio-status" role="status" aria-live="polite" aria-atomic="true"><md-chip id="canvas-direction" class="studio-status-chip" variant="input" selectable="false" removable="false" density="-4" inert aria-hidden="true">LTR →</md-chip><span id="canvas-direction-announcement" class="studio-visually-hidden">Left-to-right layout</span></span></div>
+              <span id="canvas-expanded-label" hidden>Expanded studio · Esc to exit</span>
+              <div class="canvas-toggles"><md-tooltip id="canvas-storybook-tooltip" text="Open this component in Storybook" position="bottom"><a id="canvas-storybook-link" class="canvas-storybook-link" hidden href="https://awc-ui.dev/storybook/" target="_blank" rel="noopener noreferrer" aria-label="Open component in Storybook (opens in a new tab)" title="Open component in Storybook"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" aria-hidden="true" focusable="false" viewBox="0 0 32 32"><g fill="none" fill-rule="evenodd"><path fill="#FF4785" fill-rule="nonzero" d="M3.19456517,29.5523576 L2.20116517,3.08035756 C2.16820317,2.206041 2.83853396,1.46497625 3.71176517,1.41035756 L26.2285652,0.00315756388 C26.6728415,-0.0246745074 27.1088544,0.132425741 27.4332785,0.437229126 C27.7577026,0.74203251 27.9415652,1.16741027 27.9415652,1.61255756 L27.9415652,30.4585576 C27.9415652,30.8987416 27.7615266,31.3197739 27.4433606,31.6239653 C27.1251947,31.9281568 26.6965078,32.0890657 26.2567652,32.0693576 L4.73376517,31.1027576 C3.89549138,31.0651477 3.22618762,30.3908861 3.19476517,29.5523576 L3.19456517,29.5523576 Z"/><path fill="#FFF" d="M24.4581652,0.113957564 L21.3591652,0.307557564 L21.2081652,3.94195756 C21.2043927,4.0349625 21.2546048,4.1217998 21.3370927,4.16492627 C21.4195807,4.20805273 21.5195442,4.19973049 21.5937652,4.14355756 L23.0057652,3.07275756 L24.1981652,4.01215756 C24.2717133,4.07021898 24.3722957,4.08025391 24.4558654,4.03786787 C24.539435,3.99548183 24.5907604,3.90840015 24.5873652,3.81475756 L24.4581652,0.113757564 L24.4581652,0.113957564 Z M22.0463652,12.2851576 C21.4791652,12.7257576 17.2533652,13.0265576 17.2533652,12.3991576 C17.3427652,10.0053576 16.2709652,9.90035756 15.6755652,9.90035756 C15.1099652,9.90035756 14.1575652,10.0713576 14.1575652,11.3537576 C14.1575652,12.6605576 15.5495652,13.3983576 17.1835652,14.2643576 C19.5049652,15.4943576 22.3143652,16.9831576 22.3143652,20.7295576 C22.3143652,24.3201576 19.3967652,26.3037576 15.6755652,26.3037576 C11.8353652,26.3037576 8.47936517,24.7499576 8.85836517,19.3633576 C9.00716517,18.7307576 13.8895652,18.8811576 13.8895652,19.3633576 C13.8299652,21.5861576 14.3359652,22.2399576 15.6161652,22.2399576 C16.5985652,22.2399576 17.0449652,21.6983576 17.0449652,20.7865576 C17.0449652,19.4065576 15.5945652,18.5919576 13.9259652,17.6551576 C11.6665652,16.3865576 9.00716517,14.8935576 9.00716517,11.4679576 C9.00716517,8.04835756 11.3591652,5.76855756 15.5565652,5.76855756 C19.7541652,5.76855756 22.0463652,8.01335756 22.0463652,12.2853576 L22.0463652,12.2851576 Z"/></g></svg></a></md-tooltip><md-tooltip text="Reset preview to its default size" position="bottom"><md-icon-button id="canvas-reset-size" icon="restart_alt" aria-label="Reset preview size"></md-icon-button></md-tooltip><md-tooltip text="Switch left-to-right / right-to-left layout" position="bottom"><md-icon-button id="canvas-rtl" icon="format_textdirection_l_to_r" toggle aria-label="Toggle right-to-left layout"></md-icon-button></md-tooltip><md-tooltip text="8px grid with 64px pixel rulers" position="bottom"><md-icon-button id="canvas-grid" icon="grid_4x4" toggle aria-label="Toggle pixel grid and rulers"></md-icon-button></md-tooltip><md-tooltip text="Inspect size, padding, spacing and typography" position="bottom"><md-icon-button id="canvas-bounds" icon="design_services" toggle aria-label="Inspect component measurements"></md-icon-button></md-tooltip><md-tooltip id="canvas-expand-tooltip" text="Expand canvas and properties" position="bottom"><md-icon-button id="canvas-fullscreen" icon="fullscreen" aria-label="Expand studio with properties" aria-expanded="false"></md-icon-button></md-tooltip></div>
+            </div>
+            </div>
+            <p id="canvas-help" hidden></p>
+            <p id="canvas-resize-help" class="studio-visually-hidden">Drag a preview edge or corner to resize. When a resize handle is focused, use the arrow keys for 10 pixel steps or Shift and an arrow key for 50 pixel steps. Press Home to fit the available space.</p>
+            <div id="preview-stage" class="preview-stage" role="region" aria-label="Component viewport" tabindex="0"><div id="preview-content"></div></div>
+            <div class="preview-footer"><div class="preview-runtime-caption"><span class="studio-status" role="status" aria-live="polite" aria-atomic="true"><md-chip id="preview-runtime" class="runtime-badge studio-status-chip" variant="input" selectable="false" removable="false" density="-4" inert aria-hidden="true">LIVE WEB</md-chip><span id="preview-runtime-announcement" class="studio-visually-hidden">LIVE WEB</span></span><span id="preview-caption">Original AWC component</span></div><div class="preview-footer-actions"><span id="recipe-status">Live reference</span></div></div>
+            </md-card>
+          </section>
+          <section class="studio-documentation" aria-label="Component documentation">
+            <md-card class="studio-card" variant="outlined" full-width>
+            <md-tabs id="studio-doc-tabs" variant="secondary" tab-width="auto" aria-label="Documentation sections">
+              <md-tab id="usage-tab" label="Usage" controls="usage-docs" icon="code" inline-icon active></md-tab>
+              <md-tab id="api-reference-tab" label="API Reference" controls="api-reference-panel" icon="menu_book" inline-icon></md-tab>
+              <md-tab id="coverage-tab" label="Test coverage" controls="coverage-panel" icon="fact_check" inline-icon></md-tab>
+              <md-tab id="events-tab" label="Events" controls="events-panel" icon="bolt" inline-icon></md-tab>
+              <md-tab id="ai-instructions-tab" label="AI instructions" controls="ai-instructions-panel" icon="auto_awesome" inline-icon></md-tab>
+            </md-tabs>
+            <div id="usage-docs" role="tabpanel" aria-labelledby="usage-tab" tabindex="0"></div>
+            <div id="api-reference-panel" role="tabpanel" aria-labelledby="api-reference-tab" tabindex="0" hidden></div>
+            <div id="coverage-panel" role="tabpanel" aria-labelledby="coverage-tab" tabindex="0" hidden></div>
+            <div id="ai-instructions-panel" role="tabpanel" aria-labelledby="ai-instructions-tab" tabindex="0" hidden></div>
+            <section id="events-panel" class="inspector-panel" role="tabpanel" aria-labelledby="events-tab" tabindex="0" hidden><div class="inspector-toolbar"><h3>Live events</h3></div><div id="inspector-content"></div></section>
+            </md-card>
+          </section>
+          <p class="footnote">Interact with the Web preview above. Choose a technology in Usage to see its code.</p>
+        </div>
+        <aside class="props-panel" aria-label="Component properties">
+          <md-card class="studio-card props-card" variant="outlined" full-width>
+          <md-tabs id="properties-tabs" variant="secondary" aria-label="Component configuration">
+            <md-tab id="properties-tab" label="Properties" controls="properties-tabpanel" active><md-chip id="props-count" slot="badge" class="count-chip" variant="input" selectable="false" removable="false" density="-4" inert aria-hidden="true">0</md-chip></md-tab>
+            <md-tab id="css-variables-tab" label="CSS variables" controls="css-variables-tabpanel"><md-chip id="css-variables-count" slot="badge" class="count-chip" variant="input" selectable="false" removable="false" density="-4" inert aria-hidden="true">0</md-chip></md-tab>
+          </md-tabs>
+          <div class="props-panel-actions">
+            <md-tooltip text="Restore initial properties, content and styles; clear recorded events." position="bottom">
+              <md-button id="reset" variant="text" size="sm" icon="restart_alt" full-width aria-label="Reset component">Reset component</md-button>
+            </md-tooltip>
+          </div>
+          <div id="properties-panel">
+            <section id="properties-tabpanel" role="tabpanel" aria-labelledby="properties-tab" tabindex="0">
+              <p class="props-hint">Changes apply to the web reference.</p>
+              <md-text-field id="props-search" class="props-search" placeholder="Find a property…" aria-label="Search properties" variant="outlined" density="-3" clearable="internal"></md-text-field>
+              <div id="props-controls"></div><p id="props-empty" class="prop-note" hidden>No matching properties.</p>
+            </section>
+            <section id="css-variables-tabpanel" class="css-variables-panel" role="tabpanel" aria-labelledby="css-variables-tab" tabindex="0" hidden><div id="button-appearance-controls" hidden></div><p id="css-variables-note" class="prop-note"></p><div id="css-controls"></div></section>
+          </div>
+          <div class="props-panel-footer"><span class="material-symbols-outlined" aria-hidden="true">info</span>Hover an info icon for details and platform support.</div>
+          </md-card>
+        </aside>
+      </div>
+    </main>
+  </div>
+  <main id="laboratory-guides" aria-labelledby="laboratory-guides-title" hidden></main>
+  <md-side-sheet id="theme-sheet" variant="modal" side="end" headline="Theme studio" closeable sheet-aria-label="Theme studio">
+    <div class="theme-editor"><p class="theme-intro">Make it yours. Your palette updates the studio and component previews together.</p>
+      <div class="theme-section-title"><h3>Color palette</h3><span>Material 3 · HCT</span></div>
+      <div class="theme-color-field"><span class="theme-color-label">Primary seed</span><md-color-picker id="theme-primary" variant="popover" dismiss-on-outside-click format="hex" show-inputs="false" density="-2" value="#6750A4" aria-label="Primary seed color"><md-button id="theme-primary-trigger" slot="trigger" variant="outlined" size="sm" full-width aria-label="Choose primary seed color, #6750A4"><span slot="leading-icon" class="theme-seed-swatch" aria-hidden="true"></span><span class="theme-seed-value">#6750A4</span></md-button></md-color-picker></div>
+      <div class="theme-color-field"><div class="theme-label-row"><span class="theme-color-label">Secondary seed</span><label class="theme-auto"><md-switch id="theme-secondary-auto" selected density="-3" aria-label="Derive secondary color" aria-describedby="theme-auto-help"></md-switch>Auto</label></div><md-color-picker id="theme-secondary" variant="popover" dismiss-on-outside-click format="hex" show-inputs="false" density="-2" value="#625B71" aria-label="Secondary seed color" disabled><md-button id="theme-secondary-trigger" slot="trigger" variant="outlined" size="sm" full-width aria-label="Choose secondary seed color, #625B71" disabled><span slot="leading-icon" class="theme-seed-swatch" aria-hidden="true"></span><span class="theme-seed-value">#625B71</span></md-button></md-color-picker></div>
+      <div class="theme-color-field"><div class="theme-label-row"><span class="theme-color-label">Tertiary seed</span><label class="theme-auto"><md-switch id="theme-tertiary-auto" selected density="-3" aria-label="Derive tertiary color" aria-describedby="theme-auto-help"></md-switch>Auto</label></div><md-color-picker id="theme-tertiary" variant="popover" dismiss-on-outside-click format="hex" show-inputs="false" density="-2" value="#7D5260" aria-label="Tertiary seed color" disabled><md-button id="theme-tertiary-trigger" slot="trigger" variant="outlined" size="sm" full-width aria-label="Choose tertiary seed color, #7D5260" disabled><span slot="leading-icon" class="theme-seed-swatch" aria-hidden="true"></span><span class="theme-seed-value">#7D5260</span></md-button></md-color-picker></div>
+      <p id="theme-auto-help" class="theme-auto-help">Auto follows your primary seed. Turn it off to choose a color.</p>
+      <p id="theme-error" class="prop-error" role="status" hidden></p>
+      <md-select id="theme-contrast" label="Contrast" value="0" density="-2"><md-select-option value="0">Standard</md-select-option><md-select-option value="0.5">Medium</md-select-option><md-select-option value="1">High</md-select-option></md-select>
+      <div class="theme-section-title"><h3>Your color roles</h3><span id="theme-mode-label">Light</span></div><div id="theme-swatches" class="theme-swatches"></div>
+      <md-card class="theme-export-card" variant="outlined" full-width>
+        <section class="theme-export" aria-labelledby="theme-export-title">
+          <div class="theme-export-heading"><h3 id="theme-export-title">Export theme</h3><p>Bring this palette into your app.</p></div>
+          <md-tabs id="theme-export-tabs" variant="secondary" tab-width="equal" aria-label="Theme export format"><md-tab id="theme-css-tab" label="CSS" controls="theme-export-panel" active></md-tab><md-tab id="theme-javascript-tab" label="JavaScript" controls="theme-export-panel"></md-tab></md-tabs>
+          <div id="theme-export-panel" role="tabpanel" aria-labelledby="theme-css-tab">
+            <p id="theme-export-description" class="theme-export-description">Light and dark CSS variables, ready for your stylesheet.</p>
+            <div class="theme-export-toolbar"><code id="theme-export-filename">theme.css</code><md-button id="theme-copy-export" variant="tonal" size="sm" icon="content_copy" aria-label="Copy theme CSS">Copy CSS</md-button></div>
+            <pre id="theme-code" class="theme-export-code" tabindex="0" role="region" aria-label="theme.css source code"></pre>
+          </div>
+        </section>
+      </md-card>
+      <div class="theme-reset-section"><div><h3>Start over</h3><p>Restore default seeds and contrast.</p></div><md-button id="theme-reset" variant="text" size="sm" icon="restart_alt">Reset theme</md-button></div>
+    </div>
+  </md-side-sheet>
+  <md-snackbar id="toast" position="bottom" closeable auto-hide-duration="4000"></md-snackbar>
+</body>
+</html>

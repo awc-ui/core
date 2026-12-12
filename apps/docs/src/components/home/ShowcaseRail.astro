@@ -1,0 +1,268 @@
+---
+import Icon from './Icon.astro';
+
+const showcases = [
+  { id: 'aero', name: 'Aero', type: 'Flight booking', build: 'react' },
+  { id: 'banking', name: 'Vela', type: 'Retail banking', build: 'react' },
+  { id: 'booking', name: 'Roam', type: 'Travel booking', build: 'html' },
+  { id: 'community', name: 'Corvus', type: 'Community feed', build: 'react' },
+  { id: 'credit-risk', name: 'Aurelia Bank', type: 'Credit risk analysis', build: 'react' },
+  { id: 'design', name: 'Pictor', type: 'Design studio', build: 'react' },
+  { id: 'encore', name: 'Encore', type: 'Live event tickets', build: 'html' },
+  { id: 'frame', name: 'Frame', type: 'Video discovery', build: 'html' },
+  { id: 'medflow', name: 'Medflow', type: 'Clinical workspace', build: 'html' },
+  { id: 'metro-monitor', name: 'Metro pulse', type: 'Transit operations', build: 'react' },
+  { id: 'music', name: 'Cygnus', type: 'Music streaming', build: 'react' },
+  { id: 'pharma', name: 'Vela Labs', type: 'Pharma operations', build: 'html' },
+  { id: 'scada', name: 'Sentinel', type: 'Water systems monitoring', build: 'html' },
+  { id: 'smart-home', name: 'Habitat', type: 'Smart home', build: 'html' },
+  { id: 'social', name: 'Lyra', type: 'Social platform', build: 'react' },
+  { id: 'wealth', name: 'Kestrel', type: 'Wealth management', build: 'react' },
+];
+---
+
+<section class="showcase-rail" data-showcase-rail aria-label="App showcase" aria-roledescription="carousel">
+  <div class="showcase-rail__viewport" data-rail-viewport>
+    <div class="showcase-rail__track" data-rail-track>
+      {[false, true].map((duplicate) => (
+        <div aria-hidden={duplicate ? 'true' : undefined} class:list={['showcase-rail__group', { 'showcase-rail__group--copy': duplicate }]}>
+          {showcases.map(({id, name, type, build}) => (
+            <a href={`/showcase/${id}/${build}/`} class="app-link" tabindex={duplicate ? -1 : undefined} aria-label={`${name}, ${type}`}>
+              <md-card class="app-tile" variant="outlined" full-width full-height>
+                <div class="app-screen"><img src={`/home/showcase-${id}.jpg`} width="1152" height="720" loading="lazy" decoding="async" alt=""/></div>
+                <div class="app-descr"><div><h3>{name}</h3><span>{type}</span></div><Icon name="north_east" size={20}/></div>
+              </md-card>
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
+    <md-icon-button variant="filled" size="sm" class="showcase-rail__arrow showcase-rail__arrow--previous" data-rail-previous aria-label="Previous showcases" title="Previous showcases" icon="chevron_left"></md-icon-button>
+    <md-icon-button variant="filled" size="sm" class="showcase-rail__arrow showcase-rail__arrow--next" data-rail-next aria-label="Next showcases" title="Next showcases" icon="chevron_right"></md-icon-button>
+  </div>
+  <div class="showcase-rail__controls">
+    <md-icon-button variant="outlined" size="sm" class="showcase-rail__toggle" data-rail-toggle aria-label="Pause showcase movement" aria-pressed="false" title="Pause showcase movement" icon="pause"></md-icon-button>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-showcase-rail]').forEach((rail) => {
+    const viewport = rail.querySelector<HTMLElement>('[data-rail-viewport]');
+    const track = rail.querySelector<HTMLElement>('[data-rail-track]');
+    const group = rail.querySelector<HTMLElement>('.showcase-rail__group:not(.showcase-rail__group--copy)');
+    const toggle = rail.querySelector<HTMLElement>('[data-rail-toggle]');
+    const previous = rail.querySelector<HTMLElement>('[data-rail-previous]');
+    const next = rail.querySelector<HTMLElement>('[data-rail-next]');
+    if (!viewport || !track || !group || !toggle || !previous || !next) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const cycleMs = 132_000;
+    let userPaused = false;
+    let touchStart: { x: number; pointerId: number } | undefined;
+    let nudgeFrame = 0;
+    let resumeTimer = 0;
+    let suppressClickUntil = 0;
+
+    const animation = () => track.getAnimations()[0];
+    const links = () => Array.from(group.querySelectorAll<HTMLAnchorElement>('.app-link'));
+    const cardStep = () => {
+      const card = group.querySelector<HTMLElement>('.app-link');
+      if (!card) return 0;
+      const styles = getComputedStyle(group);
+      return card.getBoundingClientRect().width + (parseFloat(styles.columnGap) || 0);
+    };
+
+    const setPaused = (paused: boolean) => {
+      userPaused = paused;
+      rail.classList.toggle('is-paused', paused);
+      toggle.setAttribute('aria-pressed', String(paused));
+      toggle.setAttribute('icon', paused ? 'play_arrow' : 'pause');
+      const label = paused ? 'Play showcase movement' : 'Pause showcase movement';
+      toggle.setAttribute('aria-label', label);
+      toggle.setAttribute('title', label);
+    };
+
+    const move = (direction: number, count = 1) => {
+      const step = cardStep();
+      if (!step) return;
+      if (reducedMotion.matches) {
+        track.scrollBy({ left: direction * step * count, behavior: 'instant' });
+        return;
+      }
+      const running = animation();
+      const groupWidth = group.getBoundingClientRect().width;
+      if (!running || !groupWidth) return;
+      const increment = direction * cycleMs * (step * count) / groupWidth;
+      const start = performance.now();
+      let previousProgress = 0;
+      cancelAnimationFrame(nudgeFrame);
+      function nudge(now: number) {
+        const elapsed = Math.max(0, Math.min(1, (now - start) / 380));
+        const progress = 1 - (1 - elapsed) ** 3;
+        const current = Number(running.currentTime ?? 0);
+        running.currentTime = (current + increment * (progress - previousProgress) + cycleMs) % cycleMs;
+        previousProgress = progress;
+        if (elapsed < 1) nudgeFrame = requestAnimationFrame(nudge);
+      }
+      nudgeFrame = requestAnimationFrame(nudge);
+    };
+
+    toggle.addEventListener('mdClick', () => setPaused(!userPaused));
+    previous.addEventListener('mdClick', () => move(-1));
+    next.addEventListener('mdClick', () => move(1));
+
+    // Keep every keyboard-focused link in view while the motion pauses for focus.
+    viewport.addEventListener('focusin', (event) => {
+      if (reducedMotion.matches) return;
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('.app-link');
+      const index = links().indexOf(link!);
+      const groupWidth = group.getBoundingClientRect().width;
+      const step = cardStep();
+      const running = animation();
+      if (index < 0 || !groupWidth || !step || !running) return;
+      const edgeFade = Math.min(120, window.innerWidth * 0.08);
+      running.currentTime = Math.max(0, cycleMs * (index * step - edgeFade) / groupWidth);
+    });
+
+    // On touch screens, let a deliberate horizontal swipe move by whole cards.
+    viewport.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'touch' || reducedMotion.matches) return;
+      touchStart = { x: event.clientX, pointerId: event.pointerId };
+      rail.classList.add('is-touching');
+      window.clearTimeout(resumeTimer);
+    });
+    viewport.addEventListener('pointerup', (event) => {
+      if (!touchStart || event.pointerId !== touchStart.pointerId) return;
+      const delta = event.clientX - touchStart.x;
+      const step = cardStep();
+      touchStart = undefined;
+      if (Math.abs(delta) > 36 && step) {
+        const count = Math.max(1, Math.round(Math.abs(delta) / step));
+        move(delta > 0 ? -1 : 1, count);
+        suppressClickUntil = Date.now() + 450;
+      }
+      resumeTimer = window.setTimeout(() => rail.classList.remove('is-touching'), userPaused ? 0 : 900);
+    });
+    viewport.addEventListener('pointercancel', () => {
+      touchStart = undefined;
+      rail.classList.remove('is-touching');
+    });
+    viewport.addEventListener('click', (event) => {
+      if (Date.now() < suppressClickUntil) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, true);
+  });
+</script>
+
+<style>
+  .showcase-rail { width: 100%; }
+  .showcase-rail__viewport {
+    position: relative;
+    container-type: inline-size;
+    width: 100%;
+    overflow: hidden;
+    padding-block: 4px 14px;
+    isolation: isolate;
+    touch-action: pan-y;
+  }
+  .showcase-rail__viewport::before,
+  .showcase-rail__viewport::after {
+    position: absolute;
+    z-index: 1;
+    inset-block: 0;
+    width: clamp(44px, 8vw, 144px);
+    content: '';
+    pointer-events: none;
+  }
+  .showcase-rail__viewport::before { inset-inline-start: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+  .showcase-rail__viewport::after { inset-inline-end: 0; background: linear-gradient(270deg, var(--bg), transparent); }
+  .showcase-rail__track {
+    --showcase-card-width: clamp(320px, 26cqi, 450px);
+    display: flex;
+    width: max-content;
+    animation: showcase-rail-drift 132s linear infinite;
+    will-change: transform;
+  }
+  .showcase-rail__group {
+    box-sizing: border-box;
+    display: flex;
+    flex: none;
+    gap: 16px;
+    width: max-content;
+    padding-inline-end: 16px;
+  }
+  .showcase-rail .app-link {
+    box-sizing: border-box;
+    flex: 0 0 var(--showcase-card-width);
+    min-width: 0;
+    border-radius: 20px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .showcase-rail .app-link:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+  .showcase-rail .app-tile {
+    --md-card-container-color: var(--panel);
+    --md-card-outline-color: color-mix(in srgb, var(--ink) 16%, transparent);
+    --md-card-container-shape: 20px;
+    overflow: hidden;
+  }
+  .showcase-rail .app-screen { overflow: hidden; border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
+  .showcase-rail .app-screen img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1152 / 720;
+    object-fit: cover;
+    transition: transform .45s;
+  }
+  .showcase-rail .app-link:hover img { transform: scale(1.035); }
+  .showcase-rail .app-descr { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 82px; padding: 17px 20px; }
+  .showcase-rail .app-descr h3 { font-size: 17px; }
+  .showcase-rail .app-descr > div > span { display: block; padding-top: 3px; color: color-mix(in srgb, var(--ink) 62%, transparent); font-size: 13px; }
+  .showcase-rail .app-descr :global(.home-symbol) { flex: none; color: var(--accent); }
+  .showcase-rail__arrow {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: 50%;
+    border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
+    border-radius: 50%;
+    --md-icon-button-container-color: color-mix(in srgb, var(--panel) 90%, transparent);
+    --md-icon-button-icon-color: var(--ink);
+    transform: translateY(-50%);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--ink) 12%, transparent);
+  }
+  .showcase-rail__arrow--previous { inset-inline-start: clamp(8px, 2vw, 24px); }
+  .showcase-rail__arrow--next { inset-inline-end: clamp(8px, 2vw, 24px); }
+  .showcase-rail__controls { display: flex; justify-content: center; margin-top: 10px; }
+  .showcase-rail__toggle {
+    border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+    border-radius: 50%;
+    --md-icon-button-container-color: var(--panel);
+    --md-icon-button-icon-color: color-mix(in srgb, var(--ink) 74%, transparent);
+  }
+  .showcase-rail.is-paused .showcase-rail__track,
+  .showcase-rail.is-touching .showcase-rail__track,
+  .showcase-rail__viewport:has(.app-link:focus) .showcase-rail__track { animation-play-state: paused; }
+  @media (hover: hover) {
+    .showcase-rail__viewport:hover .showcase-rail__track { animation-play-state: paused; }
+  }
+  @keyframes showcase-rail-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (max-width: 970px) { .showcase-rail__track { --showcase-card-width: calc((100cqi - 16px) / 2); } }
+  @media (max-width: 740px) {
+    .showcase-rail__track { --showcase-card-width: min(78cqi, 340px); }
+    .showcase-rail__group { gap: 12px; padding-inline-end: 12px; }
+    .showcase-rail__arrow { --md-icon-button-container-color: color-mix(in srgb, var(--panel) 94%, transparent); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .showcase-rail__controls { display: none; }
+    .showcase-rail__viewport { touch-action: auto; }
+    .showcase-rail__track { overflow-x: auto; width: 100%; scrollbar-width: thin; }
+    .showcase-rail__group { padding-inline: clamp(52px, 8vw, 144px); }
+    .showcase-rail__track { animation: none; transform: none; will-change: auto; }
+    .showcase-rail__group--copy { display: none; }
+    .showcase-rail .app-screen img { transition: none; }
+  }
+</style>

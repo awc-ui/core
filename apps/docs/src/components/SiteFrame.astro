@@ -1,0 +1,16 @@
+---
+import PageFrame from '@astrojs/starlight/components/PageFrame.astro';
+import ThemeStudio from './ThemeStudio.astro';
+import Home from './home/Home.astro';
+---
+
+{Astro.url.pathname === '/' ? (
+  <Home />
+) : (
+  <PageFrame>
+    <slot name="header" slot="header" />
+    <slot name="sidebar" slot="sidebar" />
+    <slot />
+  </PageFrame>
+)}
+<ThemeStudio />

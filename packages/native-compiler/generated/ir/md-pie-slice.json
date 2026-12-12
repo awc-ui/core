@@ -1,0 +1,210 @@
+{
+  "tag": "md-pie-slice",
+  "className": "MdPieSlice",
+  "properties": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "label",
+      "optional": false,
+      "description": "Slice name in the legend, tooltip and accessible table."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value",
+      "optional": false,
+      "description": "Value proportional to the slice's angle."
+    },
+    {
+      "name": "color",
+      "type": "string",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "color",
+      "optional": true,
+      "description": "Material color role or CSS color."
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "selected",
+      "optional": true,
+      "description": "Explode this slice outward."
+    },
+    {
+      "name": "radius",
+      "type": "number",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "radius",
+      "optional": true,
+      "description": "Relative outer radius, interpreted by the pie chart."
+    },
+    {
+      "name": "sliceId",
+      "type": "string",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "slice-id",
+      "optional": true,
+      "description": "Stable datum identity; the standard DOM id remains independent."
+    },
+    {
+      "name": "sliceHidden",
+      "type": "boolean",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "slice-hidden",
+      "optional": true,
+      "description": "Datum visibility; the standard DOM hidden attribute remains independent."
+    },
+    {
+      "name": "childSlices",
+      "type": "MdPieDatum[]",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "child-slices",
+      "optional": true,
+      "description": "Child-data fallback when there are no direct default-slot md-pie-slice children. Reassign to update."
+    }
+  ],
+  "state": [],
+  "events": [],
+  "methods": [],
+  "slots": [
+    {
+      "name": ""
+    }
+  ],
+  "cssParts": [],
+  "cssProperties": [],
+  "render": {
+    "kind": "element",
+    "tag": "slot",
+    "attributes": [],
+    "children": []
+  },
+  "diagnostics": [],
+  "source": {
+    "file": "packages/core/src/components/md-pie-slice/md-pie-slice.tsx",
+    "styleUrl": "md-pie-slice.css",
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "0aa575c551e3beee3c23de367feea51d78637942ff0aa638b9e7210ec49f253b"
+  },
+  "styles": [
+    {
+      "selector": ":host",
+      "context": null,
+      "declarations": [
+        {
+          "property": "display",
+          "value": "none",
+          "important": true
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Pie Slice",
+  "category": "Charts",
+  "parent": "md-pie-chart",
+  "description": "A nonvisual slice descriptor for md-pie-chart. Each slice has separate typed properties: label, value, color, selected, radius, sliceId, sliceHidden, and childSlices.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-pie-slice.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-pie-slice/md-pie-slice.tsx",
+    "css": "packages/core/src/components/md-pie-slice/md-pie-slice.css",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "label",
+        "value",
+        "color",
+        "selected",
+        "radius",
+        "sliceId",
+        "sliceHidden",
+        "childSlices"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Data-only pie slice. label defaults to an empty string and value to zero; other supplied values, including false, zero, empty collections and explicit null, are preserved.",
+        "sliceId maps to datum.id, sliceHidden to datum.hidden and childSlices to datum.children. Standard element id/hidden do not configure slice identity/visibility.",
+        "Only direct default-slot nested md-pie-slice nodes participate. They replace childSlices while present; removing them restores the unchanged childSlices array. The descriptor paints no standalone content."
+      ],
+      "verification": "not-device-verified"
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "label",
+        "value",
+        "color",
+        "selected",
+        "radius",
+        "sliceId",
+        "sliceHidden",
+        "childSlices"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Nonvisual direct default-slot slice descriptor. sliceId/sliceHidden map to data.id/data.hidden; DOM/node id and hidden retain their host meaning. Direct nested slices replace childSlices recursively in authored order; removing them restores childSlices. Empty label and zero value are defaults."
+      ],
+      "verification": "not-device-verified"
+    }
+  }
+}

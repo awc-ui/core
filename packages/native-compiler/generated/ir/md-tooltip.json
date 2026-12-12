@@ -1,0 +1,608 @@
+{
+  "tag": "md-tooltip",
+  "className": "MdTooltip",
+  "properties": [
+    {
+      "name": "anchor",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "anchor",
+      "optional": false,
+      "description": "ID of an existing trigger in the same document or shadow root. Takes precedence over the default slot."
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "text",
+      "optional": false,
+      "description": "Plain tooltip text, or rich tooltip supporting text"
+    },
+    {
+      "name": "subhead",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "subhead",
+      "optional": false,
+      "description": "Rich tooltip subhead (headline)"
+    },
+    {
+      "name": "variant",
+      "type": "'plain' | 'rich'",
+      "default": "'plain'",
+      "defaultValue": "plain",
+      "options": [
+        "plain",
+        "rich"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "variant",
+      "optional": false,
+      "description": "Visual variant"
+    },
+    {
+      "name": "position",
+      "type": "Placement",
+      "default": "'top'",
+      "defaultValue": "top",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "position",
+      "optional": false,
+      "description": "Preferred placement relative to the trigger"
+    },
+    {
+      "name": "autoPosition",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "auto-position",
+      "optional": false,
+      "description": "Automatically reposition if overflowing the viewport"
+    },
+    {
+      "name": "offset",
+      "type": "number",
+      "default": "8",
+      "defaultValue": 8,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "offset",
+      "optional": false,
+      "description": "Distance from the trigger in pixels"
+    },
+    {
+      "name": "crossOffset",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "cross-offset",
+      "optional": false,
+      "description": "Cross-axis offset in pixels"
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "open",
+      "optional": false,
+      "description": "Programmatic open state"
+    },
+    {
+      "name": "showDelay",
+      "type": "number",
+      "default": "500",
+      "defaultValue": 500,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "show-delay",
+      "optional": false,
+      "description": "Delay before showing (ms)"
+    },
+    {
+      "name": "hideDelay",
+      "type": "number",
+      "default": "200",
+      "defaultValue": 200,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "hide-delay",
+      "optional": false,
+      "description": "Delay before hiding (ms) — for rich variant hover-out grace period"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": "When true, hover/focus handlers are ignored and any open tooltip is dismissed."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "isVisible",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "resolvedPlacement",
+      "type": "Placement",
+      "initializer": "'top'"
+    },
+    {
+      "name": "hasSlottedActions",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSlottedSubhead",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdOpen",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": false,
+      "composed": false
+    },
+    {
+      "name": "mdClose",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": false,
+      "composed": false
+    }
+  ],
+  "methods": [
+    {
+      "name": "show",
+      "parameters": [],
+      "returnType": "inferred"
+    },
+    {
+      "name": "hide",
+      "parameters": [],
+      "returnType": "inferred"
+    }
+  ],
+  "slots": [
+    {
+      "name": ""
+    },
+    {
+      "name": "subhead",
+      "description": "Rich tooltip subhead"
+    },
+    {
+      "name": "content",
+      "description": "Rich tooltip supporting text"
+    },
+    {
+      "name": "actions",
+      "description": "Rich tooltip action buttons"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "anchor"
+    },
+    {
+      "name": "popup",
+      "description": "Tooltip popup container"
+    },
+    {
+      "name": "subhead",
+      "description": "Rich tooltip subhead wrapper"
+    },
+    {
+      "name": "supporting-text",
+      "description": "Rich tooltip supporting text wrapper"
+    },
+    {
+      "name": "actions",
+      "description": "Rich tooltip action button wrapper"
+    },
+    {
+      "name": "text",
+      "description": "Plain tooltip text wrapper"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-tooltip-plain-container-color",
+      "description": "Plain tooltip background"
+    },
+    {
+      "name": "--md-tooltip-plain-text-color",
+      "description": "Plain tooltip text color"
+    },
+    {
+      "name": "--md-tooltip-rich-container-color",
+      "description": "Rich tooltip background"
+    },
+    {
+      "name": "--md-tooltip-rich-subhead-color",
+      "description": "Rich subhead text color"
+    },
+    {
+      "name": "--md-tooltip-rich-text-color",
+      "description": "Rich supporting text color"
+    },
+    {
+      "name": "--md-tooltip-rich-action-color",
+      "description": "Rich action button color"
+    },
+    {
+      "name": "--md-tooltip-container-shape",
+      "description": "Border-radius (plain)"
+    },
+    {
+      "name": "--md-tooltip-plain-max-inline-size",
+      "description": "Plain tooltip max width"
+    },
+    {
+      "name": "--md-tooltip-rich-container-shape",
+      "description": "Border-radius (rich)"
+    },
+    {
+      "name": "--md-tooltip-rich-min-inline-size",
+      "description": "Rich tooltip min width"
+    },
+    {
+      "name": "--md-tooltip-rich-max-inline-size",
+      "description": "Rich tooltip max width"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "md-tooltip-wrapper"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "slot",
+        "attributes": [],
+        "children": []
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "div",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "{\n            'md-tooltip__popup': true,\n            'md-tooltip__popup--plain': !isRich,\n            'md-tooltip__popup--rich': isRich,\n            'md-tooltip__popup--visible': this.isVisible,\n            [`md-tooltip__popup--${this.resolvedPlacement}`]: true,\n          }"
+          },
+          {
+            "name": "id",
+            "value": "this.tooltipId"
+          },
+          {
+            "name": "role",
+            "value": "tooltip"
+          },
+          {
+            "name": "part",
+            "value": "popup"
+          },
+          {
+            "name": "aria-hidden",
+            "value": "this.isVisible ? 'false' : 'true'"
+          },
+          {
+            "name": "ref",
+            "value": "el => (this.popupEl = el)"
+          },
+          {
+            "name": "onMouseEnter",
+            "value": "this.handlePopupEnter"
+          },
+          {
+            "name": "onMouseLeave",
+            "value": "this.handlePopupLeave"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "isRich ? ([\n            hasSubhead && (\n              <div class=\"md-tooltip__subhead\" part=\"subhead\" key=\"subhead\">\n                <slot name=\"subhead\">{this.subhead}</slot>\n              </div>\n            ),\n            <div class=\"md-tooltip__supporting-text\" part=\"supporting-text\" key=\"text\">\n              <slot name=\"content\">{this.text}</slot>\n            </div>,\n            <div class={{ 'md-tooltip__actions': true, 'md-tooltip__actions--empty': !hasActions }} part=\"actions\" key=\"actions\">\n              <slot name=\"actions\"></slot>\n            </div>,\n          ]) : (\n            <span class=\"md-tooltip__text\" part=\"text\">{this.text}</span>\n          )"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_OBSERVER",
+      "severity": "warning",
+      "message": "DOM mutation observation has no direct native counterpart.",
+      "line": 119
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 182
+    },
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 185
+    },
+    {
+      "code": "SLOT_INTROSPECTION",
+      "severity": "warning",
+      "message": "assignedElements depends on browser semantics and requires a native adapter.",
+      "line": 223
+    },
+    {
+      "code": "DOM_GLOBAL",
+      "severity": "warning",
+      "message": "Document access requires a native adapter.",
+      "line": 566
+    },
+    {
+      "code": "ANIMATION_FRAME",
+      "severity": "warning",
+      "message": "Animation timing requires a native lifecycle adapter.",
+      "line": 604
+    },
+    {
+      "code": "DOM_LAYOUT",
+      "severity": "warning",
+      "message": "getBoundingClientRect depends on browser semantics and requires a native adapter.",
+      "line": 651
+    },
+    {
+      "code": "CSS_RUNTIME",
+      "severity": "warning",
+      "message": "Computed CSS must become native theme/layout values.",
+      "line": 860
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 50
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-tooltip/md-tooltip.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "a0cf78e4104603188c83c9d1d24213a13b4eba7b1dbda83d1c80f7e213f09d90"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Tooltip",
+  "category": "Communication",
+  "parent": null,
+  "description": "A short explanation of a UI element, shown on hover or focus. Plain tooltips label icon-only controls; rich tooltips add a subhead, body text and actions. You wrap the trigger in the default slot and the component positions, flips and clamps the popup for you.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-tooltip.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-tooltip/md-tooltip.tsx",
+    "css": "packages/core/src/components/md-tooltip/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "text",
+        "subhead",
+        "variant",
+        "position",
+        "autoPosition",
+        "offset",
+        "crossOffset",
+        "open",
+        "showDelay",
+        "hideDelay",
+        "disabled",
+        "density"
+      ],
+      "events": [
+        "mdOpen",
+        "mdClose"
+      ],
+      "methods": [
+        "show",
+        "hide"
+      ],
+      "slots": [
+        "",
+        "subhead",
+        "content",
+        "actions"
+      ],
+      "unsupportedProperties": [
+        "anchor"
+      ],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native anchor and overlay scope retain all twelve properties, four content outlets, two lifecycle methods, eleven appearance hooks and five typed part targets.",
+        "Source mdOpen/mdClose events have null detail and are cancelable, non-bubbling and non-composed: same-tree capture and target listeners run; cancellation does not undo committed visibility.",
+        "Public typed slots, part styles and measured overlay coordinates replace DOM selectors, shadow slots and computed CSS. Arbitrary native content keeps its own handlers and explicitly authored layout.",
+        "The native overlay scope must cover the intended viewport. Hover/focus delays, grace periods, RTL placement, flipping, clamping, Escape ownership and retained updates are implemented. Hover and owned focus keep the popup visible independently; leaving one interaction preserves any delayed opening still requested by the other. The 2026-12-01 macOS Communication audit passes 2600 rendered-view, 57 controller and 45 live-host checks.",
+        "macOS SwiftUI/AppKit, iOS simulator (iPhone and iPad on iOS 26.3, iPhone on iOS 18.6; docs/native-parity/ios-harness.md) and Android emulator renderers are verified against the Chrome oracles; their accessibility trees are compared with Chrome's on all three platforms by tools/ax (docs/native-parity/accessibility.md). Spoken VoiceOver/TalkBack output is not automated."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "popup",
+        "subhead",
+        "supporting-text",
+        "actions",
+        "text"
+      ],
+      "appearance": {
+        "api": ".awcTooltipAppearance(AWCTooltipAppearance)",
+        "fields": [
+          "plainContainerColor",
+          "plainTextColor",
+          "richContainerColor",
+          "richSubheadColor",
+          "richTextColor",
+          "richActionColor",
+          "plainShape",
+          "plainMaxWidth",
+          "richShape",
+          "richMinWidth",
+          "richMaxWidth"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "text",
+        "subhead",
+        "variant",
+        "position",
+        "autoPosition",
+        "offset",
+        "crossOffset",
+        "open",
+        "showDelay",
+        "hideDelay",
+        "disabled",
+        "density"
+      ],
+      "events": [
+        "mdOpen",
+        "mdClose"
+      ],
+      "methods": [
+        "show",
+        "hide"
+      ],
+      "slots": [
+        "",
+        "subhead",
+        "content",
+        "actions"
+      ],
+      "unsupportedProperties": [
+        "anchor"
+      ],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native anchor and overlay scope retain all twelve properties, four content outlets, two lifecycle methods, eleven appearance hooks and five typed part targets.",
+        "Source mdOpen/mdClose events have null detail and are cancelable, non-bubbling and non-composed: same-tree capture and target listeners run; cancellation does not undo committed visibility.",
+        "Public typed slots, part styles and measured overlay coordinates replace DOM selectors, shadow slots and computed CSS. Arbitrary native content keeps its own handlers and explicitly authored layout.",
+        "The native overlay scope must cover the intended viewport. Hover/focus delays, grace periods, RTL placement, flipping, clamping, Escape ownership and retained updates are implemented.",
+        "Android Compose rendering, authored callbacks, focus/hover, event boundary and retained-host checks are recorded; TalkBack delivery and OS accessibility traversal remain unverified."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "popup",
+        "subhead",
+        "supporting-text",
+        "actions",
+        "text"
+      ],
+      "appearance": {
+        "api": "AWCTooltipAppearanceScope(AWCTooltipAppearance)",
+        "fields": [
+          "plainContainerColor",
+          "plainTextColor",
+          "richContainerColor",
+          "richSubheadColor",
+          "richTextColor",
+          "richActionColor",
+          "plainShape",
+          "plainMaxWidth",
+          "richShape",
+          "richMinWidth",
+          "richMaxWidth"
+        ]
+      }
+    }
+  }
+}

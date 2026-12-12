@@ -68,6 +68,19 @@ const linkedin = production && !sensitive && import.meta.env.PUBLIC_LINKEDIN_MEA
   .awc-advertising .awc-advertising-close { position: absolute; top: 0.375rem; right: 0.375rem; display: grid; place-items: center; width: 44px; padding: 0; border-color: transparent; color: var(--advertising-muted); }
   .awc-advertising :focus-visible { outline: 2px solid var(--advertising-accent); outline-offset: 3px; }
   .awc-advertising .awc-advertising-preferences { position: fixed; z-index: 9999; bottom: max(0.75rem, env(safe-area-inset-bottom)); left: 0.75rem; padding-inline: 1rem; font-size: 0.75rem; font-weight: 500; background: var(--advertising-surface); box-shadow: 0 2px 8px #0001; }
+  .awc-advertising-home { min-width: 0; font: inherit; color: inherit; }
+  .awc-advertising-home:has(.awc-advertising-panel:not([hidden])) { flex: 1 0 100%; }
+  .awc-advertising-home .awc-advertising-panel {
+    position: relative; inset: auto; width: 100%; max-height: none; margin: 0 0 0.75rem;
+  }
+  .awc-advertising-home .awc-advertising-preferences {
+    position: static; z-index: auto; inset: auto; padding-inline: 8px; margin-inline: -8px;
+    --md-button-label-color: var(--quiet);
+    font: inherit; letter-spacing: normal; color: inherit; background: transparent; box-shadow: none;
+  }
+  .awc-advertising-home md-button { font-family: inherit; }
+  .awc-advertising-home .awc-advertising-preferences::part(label) { font: inherit; letter-spacing: inherit; }
+  .awc-advertising-home .awc-advertising-preferences:hover { --md-button-label-color: var(--ink); }
   .awc-advertising [data-advertising-status] { grid-column: 1 / -1; padding-top: 0.75rem; font-size: 0.75rem; }
   .awc-advertising [data-advertising-status]:empty { display: none; }
   @media (max-width: 680px) {
@@ -75,6 +88,7 @@ const linkedin = production && !sensitive && import.meta.env.PUBLIC_LINKEDIN_MEA
     .awc-advertising h2 { padding-right: 1.5rem; }
     .awc-advertising-actions { min-width: 0; }
     .awc-advertising [data-advertising-status] { padding-top: 0; }
+    .awc-advertising-home .awc-advertising-panel { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .awc-advertising button { transition: none; }

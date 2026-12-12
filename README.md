@@ -176,7 +176,11 @@ awc-ui/
 │   ├── react/       Wrapper — generated, never hand-edited
 │   ├── angular/     Wrapper — generated
 │   ├── vue/         Wrapper — generated
-│   └── svelte/      Wrapper — generated
+│   ├── svelte/      Wrapper — generated
+│   ├── blazor/      Blazor and server rendering generators, libraries and tests
+│   ├── native-compiler/  Shared SwiftUI and Jetpack Compose generator
+│   ├── native-ios/       Swift package and SwiftUI adapters
+│   └── native-android/   Gradle library and Jetpack Compose adapters
 ├── apps/
 │   ├── docs/        awc-ui.dev — Astro + Starlight
 │   ├── storybook/   Stories for every component
@@ -205,6 +209,12 @@ Use `pnpm dev:docs` for a docs preview that builds core/theme, generates the
 reference, and watches component changes. Run one of these previews at a time
 because they currently share core build output. The canonical
 [contributor guide](CONTRIBUTING.md) covers scaffolding, targeted tests and checks.
+
+### Wrapper generators
+
+See [SwiftUI and Jetpack Compose generation](packages/native-compiler/README.md)
+for the shared compiler and its checks. The [Blazor generator](packages/blazor/generator/)
+runs separately with `pnpm --filter @awc-ui/blazor generate`.
 
 ### Storybook
 

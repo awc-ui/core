@@ -1,8 +1,9 @@
 import test, { after, before } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, realpathSync } from "node:fs";
+import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { createRequire } from "node:module";
-import { pathToFileURL } from "node:url";
+import { pathToFileURL, fileURLToPath } from "node:url";
+import { join, relative, sep } from "node:path";
 import { chromium } from "@playwright/test";
 import ts from "typescript";
 
@@ -19,6 +20,10 @@ const { experimental_AstroContainer: AstroContainer } = await import(
 const runtime = pathToFileURL(
   astroRequire.resolve("astro/compiler-runtime"),
 ).href;
+const runtimeDir = [
+  fileURLToPath(new URL("../public/awc-runtime/md3/", import.meta.url)),
+  fileURLToPath(new URL("../../../packages/core/dist/md3/", import.meta.url)),
+].find((directory) => existsSync(join(directory, "md3.esm.js")));
 const source = readFileSync(
   new URL("../src/components/WaitlistForm.astro", import.meta.url),
   "utf8",
@@ -91,6 +96,8 @@ function compile(source, filename) {
 
 async function render(flag, sitekey, fullSection = false, options = {}) {
   const env = {
+    DEV: false,
+    PROD: false,
     PUBLIC_WAITLIST_ENABLED: flag,
     PUBLIC_TURNSTILE_SITE_KEY: sitekey,
     ...options.env,
@@ -178,6 +185,12 @@ async function harness(t, behavior = {}) {
   const pageErrors = [];
   page.on("pageerror", (error) => pageErrors.push(error.message));
   let markup = behavior.markup ?? enabledHtml;
+  if (behavior.awcRuntime && runtimeDir) {
+    markup = markup.replace(
+      "</head>",
+      '<link rel="stylesheet" href="/awc-runtime/md3/md3.css"><script type="module" src="/awc-runtime/md3/md3.esm.js"></script></head>',
+    );
+  }
   if (behavior.consent) {
     const source = readFileSync(new URL("../src/components/GoogleTag.astro", import.meta.url), "utf8");
     const scripts = parse(source).ast.body.filter((node) => node.type === "JSXElement" && node.openingElement.name.name?.toLowerCase() === "script");
@@ -207,6 +220,27 @@ async function harness(t, behavior = {}) {
   // No request reaches the real site, Cloudflare, or the signup endpoint.
   await page.route("**/*", async (route) => {
     const request = route.request();
+    const url = new URL(request.url());
+    if (url.origin === "https://awc-ui.dev" && url.pathname.startsWith("/awc-runtime/md3/")) {
+      if (!runtimeDir) {
+        await route.abort("failed");
+        return;
+      }
+      const requested = decodeURIComponent(url.pathname.slice("/awc-runtime/md3/".length));
+      const file = join(runtimeDir, requested);
+      const rel = relative(runtimeDir, file);
+      if (rel.startsWith(`..${sep}`) || rel === ".." || !existsSync(file)) {
+        await route.abort("failed");
+        return;
+      }
+      const extension = file.slice(file.lastIndexOf(".") + 1);
+      const contentType = extension === "js" ? "application/javascript"
+        : extension === "css" ? "text/css"
+          : extension === "wasm" ? "application/wasm"
+            : extension === "svg" ? "image/svg+xml" : "application/octet-stream";
+      await route.fulfill({ contentType, body: readFileSync(file) });
+      return;
+    }
     if (
       request.url() ===
       "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
@@ -432,6 +466,7 @@ test("new and duplicate signups share success feedback, private payload transpor
       website: "",
     });
     const headers = await calls[0].allHeaders();
+    assert.equal(headers.origin, "https://awc-ui.dev");
     assert.equal(headers.referer, undefined);
     assert.equal(headers.cookie, undefined);
     assert.equal((await scripts[0].allHeaders()).referer, undefined);
@@ -659,3 +694,115 @@ test("rejecting the consent panel leaves the real waitlist usable on desktop and
     assert.equal(calls[0].postDataJSON().advertising, undefined);
   }
 });
+
+test(
+  "DEV preview joins the local waitlist with real AWC controls and sends no token or email",
+  { skip: !runtimeDir && "The AWC md3 runtime is not staged and core dist is unavailable." },
+  async (t) => {
+    const markup = await render("false", "test-public-key", false, {
+      env: { DEV: true, PROD: false, CONTEXT: "development" },
+      props: { awcControls: true },
+    });
+    const { page, calls, scripts, pageErrors } = await harness(t, {
+      markup,
+      awcRuntime: true,
+      response: { ok: true },
+      response: { ok: true, development: true },
+    });
+    await page.waitForFunction(
+      () => Boolean(customElements.get("md-text-field") && customElements.get("md-button")),
+    );
+
+    const email = page.getByLabel("Email address", { exact: true });
+    const field = page.locator("md-text-field#waitlist-email");
+    const join = page.getByRole("button", { name: "Join the waitlist", exact: true });
+    assert.equal(await field.evaluate((element) => element.localName), "md-text-field");
+    assert.equal(await join.isVisible(), true);
+    assert.equal(await page.locator("form").getAttribute("action"), "/api/waitlist");
+    assert.equal(await page.locator("form").getAttribute("method"), "post");
+    assert.equal(await page.locator("[data-waitlist-preview]").count(), 1);
+    assert.equal(await page.locator("form").evaluate((form) => form.noValidate), true);
+    await email.fill("not-an-email");
+    await join.click();
+    await page.waitForFunction(() => {
+      const input = document.querySelector("md-text-field#waitlist-email");
+      return input?.hasAttribute("error") && Boolean(input.getAttribute("error-text"));
+    });
+    assert.equal(calls.length, 0);
+    assert.equal(scripts.length, 0, "development signup skips Turnstile");
+
+    await email.fill("preview@example.test");
+    await page.waitForFunction(() => {
+      const input = document.querySelector("md-text-field#waitlist-email");
+      return !input?.hasAttribute("error") && !input?.getAttribute("error-text");
+    });
+    await join.click();
+    await page.waitForFunction(() =>
+      document.querySelector("[data-waitlist-status]")?.textContent?.includes("Saved to the development waitlist. No email was sent."),
+    );
+    assert.equal(calls.length, 1, "development signup uses only the mocked same-origin endpoint");
+    assert.deepEqual(calls[0].postDataJSON(), {
+      email: "preview@example.test",
+      website: "",
+    });
+    assert.equal(scripts.length, 0, "development signup does not request verification");
+    assert.deepEqual(pageErrors, []);
+  },
+);
+
+test(
+  "production AWC controls expose inline email errors and clear them on input before any signup request",
+  { skip: !runtimeDir && "The AWC md3 runtime is not staged and core dist is unavailable." },
+  async (t) => {
+    const markup = await render("true", "test-public-key", false, {
+      env: { DEV: false, PROD: true, CONTEXT: "production" },
+      props: { awcControls: true },
+    });
+    const { page, calls, scripts, pageErrors } = await harness(t, {
+      markup,
+      awcRuntime: true,
+    });
+    await page.waitForFunction(
+      () => Boolean(customElements.get("md-text-field") && customElements.get("md-button")),
+    );
+    await page.waitForFunction(() => window.__turnstile?.renders === 1);
+    const email = page.getByLabel("Email address", { exact: true });
+    const field = page.locator("md-text-field#waitlist-email");
+    const submit = page.locator("md-button[data-waitlist-submit]");
+    assert.equal(await submit.getAttribute("type"), "submit");
+    assert.equal(await submit.textContent(), "Join the waitlist");
+    assert.equal(await page.locator("form").evaluate((form) => form.noValidate), true);
+    await verify(page, "production-awc-token");
+
+    await email.fill("not-an-email");
+    await submit.click();
+    await page.waitForFunction(() => {
+      const input = document.querySelector("md-text-field#waitlist-email");
+      return input?.hasAttribute("error") && Boolean(input.getAttribute("error-text"));
+    });
+    assert.equal(calls.length, 0, "invalid email never reaches the mocked signup endpoint");
+
+    await email.fill("person@example.test");
+    await page.waitForFunction(() => {
+      const input = document.querySelector("md-text-field#waitlist-email");
+      return !input?.hasAttribute("error") && !input?.getAttribute("error-text");
+    });
+    assert.equal(calls.length, 0, "correcting an error does not submit the form");
+    assert.equal(scripts.length, 1, "production verification is served by the local Turnstile mock");
+    await submit.click();
+    await outcome(page, "success");
+    assert.equal(calls.length, 1, "the AWC button submits a valid production signup");
+    assert.deepEqual(calls[0].postDataJSON(), {
+      email: "person@example.test",
+      token: "production-awc-token",
+      website: "",
+    });
+    const headers = await calls[0].allHeaders();
+    assert.equal(headers.origin, "https://awc-ui.dev");
+    assert.equal(
+      await page.locator("[data-waitlist-status]").textContent(),
+      "Thank you! Your waitlist request has been received. If this address is already on the list, you’re all set.",
+    );
+    assert.deepEqual(pageErrors, []);
+  },
+);

@@ -1,0 +1,616 @@
+{
+  "tag": "md-color-picker",
+  "className": "MdColorPicker",
+  "properties": [
+    {
+      "name": "locale",
+      "type": "string",
+      "default": "'en-US'",
+      "defaultValue": "en-US",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "locale",
+      "optional": false,
+      "description": "BCP-47 locale for built-in accessible labels (English, Arabic, Romanian)."
+    },
+    {
+      "name": "variant",
+      "type": "ColorPickerVariant",
+      "default": "'inline'",
+      "defaultValue": "inline",
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "variant",
+      "optional": false,
+      "description": "Layout variant.\n- `inline` (default) — picker UI is always visible.\n- `popover` — opens the picker in a floating panel anchored to itself,\n  behind a trigger YOU slot into `trigger`. There is no built-in trigger."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "'#6750A4'",
+      "defaultValue": "#6750A4",
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "value",
+      "optional": false,
+      "description": "Current value. Accepts any 3/4/6/8-digit hex, `rgb()`, `rgba()`, or\nthe formats emitted by this component. Two-way bindable."
+    },
+    {
+      "name": "awcManagedValue",
+      "type": "{ readonly value: string }",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "awc-managed-value",
+      "optional": true,
+      "description": "Property-only authoritative handoff for a managed inline picker. A fresh\nobject reapplies the selection even when the value equals the last commit."
+    },
+    {
+      "name": "format",
+      "type": "ColorFormat",
+      "default": "'hex'",
+      "defaultValue": "hex",
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "format",
+      "optional": false,
+      "description": "Output format for `value` and `mdChange` events."
+    },
+    {
+      "name": "alpha",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "alpha",
+      "optional": false,
+      "description": "Show the alpha slider + alpha hex field."
+    },
+    {
+      "name": "showHex",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "show-hex",
+      "optional": false,
+      "description": "Show the hex input field below the sliders."
+    },
+    {
+      "name": "showInputs",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "show-inputs",
+      "optional": false,
+      "description": "Show the RGB/HSL numeric inputs."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": "Disable the entire control."
+    },
+    {
+      "name": "presets",
+      "type": "string | string[]",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "presets",
+      "optional": false,
+      "description": "Swatch presets. When non-empty, a small palette appears below the sliders\nfor one-tap colour selection.\n\nTakes either form, so it behaves like every other list-valued prop in the\nlibrary rather than being the one exception:\n  - attribute — `presets=\"#000000,#FFFFFF,#FF5722\"` (comma-separated)\n  - property  — `el.presets = ['#000000', '#FFFFFF', '#FF5722']`"
+    },
+    {
+      "name": "ariaLabelProp",
+      "type": "string",
+      "default": "'Color picker'",
+      "defaultValue": "Color picker",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "aria-label",
+      "optional": false,
+      "description": "Accessible label for the whole picker. Defaults to \"Color picker\"."
+    },
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "open",
+      "optional": false,
+      "description": "Whether the popover is open. Only meaningful when variant=`popover`."
+    },
+    {
+      "name": "dismissOnOutsideClick",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "dismiss-on-outside-click",
+      "optional": false,
+      "description": "When true and `variant=\"popover\"`, clicking outside the component\ncloses the open panel. Defaults to `false` so existing popovers keep\ntheir current behaviour until opted in."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "hsva",
+      "type": "Hsva",
+      "initializer": "{ h: 268, s: 53, v: 64, a: 1 }"
+    },
+    {
+      "name": "hexInput",
+      "type": "string",
+      "initializer": "''"
+    },
+    {
+      "name": "hexInvalid",
+      "type": "boolean",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSlottedTrigger",
+      "type": "boolean",
+      "initializer": "false"
+    },
+    {
+      "name": "popoverEntering",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdInput",
+      "detail": "{ value: string }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdChange",
+      "detail": "{ value: string }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdOpenChange",
+      "detail": "{ open: boolean }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [
+    {
+      "name": "show",
+      "parameters": [],
+      "returnType": "Promise<void>"
+    },
+    {
+      "name": "close",
+      "parameters": [],
+      "returnType": "Promise<void>"
+    }
+  ],
+  "slots": [
+    {
+      "name": "trigger"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "plate"
+    },
+    {
+      "name": "thumb"
+    },
+    {
+      "name": "hue"
+    },
+    {
+      "name": "alpha"
+    },
+    {
+      "name": "field-hex"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "field-a"
+    },
+    {
+      "name": "inputs"
+    },
+    {
+      "name": "field-r"
+    },
+    {
+      "name": "field-g"
+    },
+    {
+      "name": "field-b"
+    },
+    {
+      "name": "field-h"
+    },
+    {
+      "name": "field-s"
+    },
+    {
+      "name": "field-l"
+    },
+    {
+      "name": "presets"
+    },
+    {
+      "name": "preset"
+    },
+    {
+      "name": "panel"
+    },
+    {
+      "name": "sliders"
+    },
+    {
+      "name": "preview"
+    },
+    {
+      "name": "popover"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-color-picker-width",
+      "description": "Panel inline-size"
+    },
+    {
+      "name": "--md-color-picker-plate-height",
+      "description": "Saturation/value plate height"
+    },
+    {
+      "name": "--md-color-picker-radius",
+      "description": "Outer container radius"
+    },
+    {
+      "name": "--md-color-picker-surface-color",
+      "description": "Panel background colour"
+    },
+    {
+      "name": "--md-color-picker-on-surface",
+      "description": "Panel text colour"
+    },
+    {
+      "name": "--md-color-picker-outline-color",
+      "description": "Field outlines"
+    },
+    {
+      "name": "--md-color-picker-thumb-size",
+      "description": "Slider thumb size"
+    },
+    {
+      "name": "--md-color-picker-thumb-border",
+      "description": "Thumb ring colour"
+    },
+    {
+      "name": "--md-color-picker-preset-size",
+      "description": "Preset swatch size"
+    },
+    {
+      "name": "--md-color-picker-popover-elevation",
+      "description": "Popover shadow/elevation"
+    },
+    {
+      "name": "--md-color-picker-outline-strong"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-color-picker': true,\n          'md-color-picker--inline': true,\n          'md-color-picker--disabled': this.disabled,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "group"
+      },
+      {
+        "name": "aria-label",
+        "value": "this.ariaLabelProp"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.renderPanel()"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 166
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 166
+    },
+    {
+      "code": "CSS_RUNTIME",
+      "severity": "warning",
+      "message": "Computed CSS must become native theme/layout values.",
+      "line": 261
+    },
+    {
+      "code": "DOM_LAYOUT",
+      "severity": "warning",
+      "message": "getBoundingClientRect depends on browser semantics and requires a native adapter.",
+      "line": 317
+    },
+    {
+      "code": "DOM_GLOBAL",
+      "severity": "warning",
+      "message": "Document access requires a native adapter.",
+      "line": 624
+    },
+    {
+      "code": "ANIMATION_FRAME",
+      "severity": "warning",
+      "message": "Animation timing requires a native lifecycle adapter.",
+      "line": 628
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 40
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-color-picker/md-color-picker.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "06f218e3328a6e5bd4a03cf1d4d750211d30bb13250bdf2db62110f60842a2e1"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Color Picker",
+  "category": "Selection",
+  "parent": null,
+  "description": "Pick an arbitrary colour. A saturation/value plate with hue and optional alpha sliders, numeric fields in hex / RGB / HSL, and an optional preset swatch row. Renders inline or as a popover behind a trigger you supply.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-color-picker.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-color-picker/md-color-picker.tsx",
+    "css": "packages/core/src/components/md-color-picker/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "locale",
+        "variant",
+        "value",
+        "format",
+        "alpha",
+        "showHex",
+        "showInputs",
+        "disabled",
+        "presets",
+        "ariaLabelProp",
+        "open",
+        "dismissOnOutsideClick",
+        "density"
+      ],
+      "events": [
+        "mdInput",
+        "mdChange",
+        "mdOpenChange"
+      ],
+      "methods": [
+        "show",
+        "close"
+      ],
+      "slots": [
+        "trigger"
+      ],
+      "unsupportedProperties": [
+        "awcManagedValue"
+      ],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native renderers (SwiftUI AWCNativeColorPicker, Compose NativeColorPicker): the saturation / value plate, the hue and alpha tracks, the hex and channel fields, the presets, the inline variant and the popover with the consumer's trigger in the trigger slot.",
+        "The eleven source hooks through AWCColorPickerAppearance (.awcColorPickerAppearance(_:) / AWCColorPickerAppearanceScope): lengths in points / dp, #RRGGBB(AA) colours and the popover elevation as CSS box-shadow text.",
+        "Methods through AWCColorPickerController: show() and close() act on a popover picker (show() not while disabled), emit mdOpenChange, and close() returns focus that was inside the popover to the trigger.",
+        "mdInput only when the formatted value changes and mdChange on commit; keyboard steps with RTL-mirrored arrows; Escape is claimed inside an md-dialog. macOS SwiftUI, the iOS simulator and the Android emulator are verified against the Chrome 153 oracles (paint and interaction)."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "popover",
+        "plate",
+        "thumb",
+        "hue",
+        "alpha",
+        "field-hex",
+        "label",
+        "field-a",
+        "inputs",
+        "field-r",
+        "field-g",
+        "field-b",
+        "field-h",
+        "field-s",
+        "field-l",
+        "presets",
+        "preset",
+        "panel",
+        "sliders",
+        "preview"
+      ],
+      "appearance": {
+        "api": ".awcColorPickerAppearance(AWCColorPickerAppearance)",
+        "fields": [
+          "width",
+          "plateHeight",
+          "radius",
+          "surfaceColor",
+          "onSurface",
+          "outlineColor",
+          "outlineStrong",
+          "thumbSize",
+          "thumbBorder",
+          "presetSize",
+          "popoverElevation"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "locale",
+        "variant",
+        "value",
+        "format",
+        "alpha",
+        "showHex",
+        "showInputs",
+        "disabled",
+        "presets",
+        "ariaLabelProp",
+        "open",
+        "dismissOnOutsideClick",
+        "density"
+      ],
+      "events": [
+        "mdInput",
+        "mdChange",
+        "mdOpenChange"
+      ],
+      "methods": [
+        "show",
+        "close"
+      ],
+      "slots": [
+        "trigger"
+      ],
+      "unsupportedProperties": [
+        "awcManagedValue"
+      ],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native renderers (SwiftUI AWCNativeColorPicker, Compose NativeColorPicker): the saturation / value plate, the hue and alpha tracks, the hex and channel fields, the presets, the inline variant and the popover with the consumer's trigger in the trigger slot.",
+        "The eleven source hooks through AWCColorPickerAppearance (.awcColorPickerAppearance(_:) / AWCColorPickerAppearanceScope): lengths in points / dp, #RRGGBB(AA) colours and the popover elevation as CSS box-shadow text.",
+        "Methods through AWCColorPickerController: show() and close() act on a popover picker (show() not while disabled), emit mdOpenChange, and close() returns focus that was inside the popover to the trigger.",
+        "mdInput only when the formatted value changes and mdChange on commit; keyboard steps with RTL-mirrored arrows; Escape is claimed inside an md-dialog. macOS SwiftUI, the iOS simulator and the Android emulator are verified against the Chrome 153 oracles (paint and interaction)."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "popover",
+        "plate",
+        "thumb",
+        "hue",
+        "alpha",
+        "field-hex",
+        "label",
+        "field-a",
+        "inputs",
+        "field-r",
+        "field-g",
+        "field-b",
+        "field-h",
+        "field-s",
+        "field-l",
+        "presets",
+        "preset",
+        "panel",
+        "sliders",
+        "preview"
+      ],
+      "appearance": {
+        "api": "AWCColorPickerAppearanceScope(AWCColorPickerAppearance)",
+        "fields": [
+          "width",
+          "plateHeight",
+          "radius",
+          "surfaceColor",
+          "onSurface",
+          "outlineColor",
+          "outlineStrong",
+          "thumbSize",
+          "thumbBorder",
+          "presetSize",
+          "popoverElevation"
+        ]
+      }
+    }
+  }
+}

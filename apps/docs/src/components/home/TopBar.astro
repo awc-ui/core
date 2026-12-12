@@ -1,0 +1,57 @@
+---
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+import { githubUrl } from '../../lib/release.mjs';
+
+interface Props { laboratory: string; version: string; npm: string }
+const { laboratory, version, npm } = Astro.props;
+const sections = [
+  ['Components', 'laboratory'], ['Features', 'features'], ['Showcase', 'showcase'],
+  ['Waitlist', 'waitlist'], ['AI', 'ai'],
+];
+---
+<header class="home-header" data-pagefind-ignore>
+  <md-app-bar class="home-bar" variant="small" aria-label="AWC UI">
+    <a slot="leading" href="#home" aria-label="AWC UI home" class="home-brand">
+      <BrandMark />
+      <strong>AWC UI</strong>
+    </a>
+    <nav slot="headline" id="site-nav" class="site-nav" aria-label="Main">
+      {sections.map(([label, id]) => (
+        <md-button class:list={[{ "ai-pill": id === "ai" }]} size="sm" variant="text" href={`#${id}`} data-section={id}>
+          {id === 'ai' && <span slot="leading-icon"><Icon name="auto_awesome" size={18}/></span>}{label}
+        </md-button>
+      ))}
+    </nav>
+    <div slot="trailing" class="project-links">
+      <md-button size="sm" variant="text" href="#roadmap" data-section="roadmap">
+        <span slot="leading-icon"><Icon name="route" size={17}/></span>Roadmap<span class="roadmap-signal" slot="trailing-icon" aria-hidden="true"></span>
+      </md-button>
+      <a class="source" href={githubUrl} aria-label="GitHub repository">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+      <a class="package" href={npm} aria-label={`@awc-ui/core v${version} on npm`}>
+        npm <span>v{version}</span>
+      </a>
+      <md-icon-button class="mobile-menu" aria-label="Toggle navigation" aria-controls="compact-nav" aria-expanded="false">
+        <span style="display:grid"><Icon name="menu" size={23}/></span>
+      </md-icon-button>
+    </div>
+    <md-icon-button slot="trailing" id="open-theme" data-open-theme variant="tonal" aria-label="Open theme settings" title="Open theme settings" aria-haspopup="dialog" aria-controls="theme-sheet">
+      <span style="display:grid"><Icon name="palette" size={21}/></span>
+    </md-icon-button>
+    <md-icon-button slot="trailing" class="theme-button" aria-label="Toggle color scheme" title="Toggle color scheme">
+      <span><span class="sun"><Icon name="light_mode" size={21}/></span><span class="moon"><Icon name="dark_mode" size={21}/></span></span>
+    </md-icon-button>
+  </md-app-bar>
+  <nav class="compact-nav" aria-label="Sections" id="compact-nav" hidden>
+    <md-button variant="text" href={laboratory}>Laboratory</md-button>
+    {sections.map(([label,id]) => <md-button variant="text" href={`#${id}`} data-section={id}>{label}</md-button>)}
+    <md-button variant="text" href="#roadmap" data-section="roadmap">Roadmap</md-button>
+    <md-button variant="text" href={githubUrl}>GitHub</md-button>
+    <md-button variant="text" href={npm}>npm v{version}</md-button>
+  </nav>
+</header>

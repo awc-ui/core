@@ -1,0 +1,431 @@
+{
+  "tag": "md-table-container",
+  "className": "MdTableContainer",
+  "properties": [
+    {
+      "name": "variant",
+      "type": "'elevated' | 'outlined' | 'filled' | 'flat'",
+      "default": "'elevated'",
+      "defaultValue": "elevated",
+      "options": [
+        "elevated",
+        "outlined",
+        "filled",
+        "flat"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "variant",
+      "optional": false,
+      "description": "Visual surface variant.\n- `elevated` — surface-container-low + box-shadow\n- `outlined` — surface + 1px outline\n- `filled`   — surface-container-low, no shadow / outline\n- `flat`     — transparent (use when nesting inside another surface)"
+    },
+    {
+      "name": "shape",
+      "type": "'extra-large' | 'large' | 'medium' | 'small' | 'none'",
+      "default": "'large'",
+      "defaultValue": "large",
+      "options": [
+        "extra-large",
+        "large",
+        "medium",
+        "small",
+        "none"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "shape",
+      "optional": false,
+      "description": "Container shape — large for dashboards, medium for dense, small for compact.\nMaps to MD3 `--md-sys-shape-corner-{size}` tokens."
+    },
+    {
+      "name": "maxHeight",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "max-height",
+      "optional": false,
+      "description": "If set, the table area becomes scrollable up to this max-height\n(e.g. `\"480px\"`, `\"60vh\"`). Required for sticky header / column."
+    },
+    {
+      "name": "minHeight",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "min-height",
+      "optional": false,
+      "description": "If set, the table area becomes scrollable up to this min-height\n(useful to keep an empty-state visible)."
+    },
+    {
+      "name": "vibrant",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "vibrant",
+      "optional": false,
+      "description": "Vibrant tonality: tints the whole table with primary/tertiary container\ntones (coloured header, primary hover, tertiary selection, primary-tinted\nsurface). Cascades to the contained md-table via CSS custom properties."
+    },
+    {
+      "name": "elevation",
+      "type": "0 | 1 | 2 | 3 | 4 | 5",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "elevation",
+      "optional": true,
+      "description": "Explicit MD3 elevation level (0–5), overriding the variant's default\nshadow. Handy to raise/flatten the surface without changing `variant`\n(e.g. `variant=\"outlined\" elevation=\"2\"`). Also settable via\n`--md-table-container-elevation`."
+    }
+  ],
+  "state": [],
+  "events": [],
+  "methods": [],
+  "slots": [
+    {
+      "name": ""
+    },
+    {
+      "name": "top"
+    },
+    {
+      "name": "bottom"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "grid"
+    },
+    {
+      "name": "top",
+      "description": "Wrapper around `slot[name=\"top\"]` (toolbar etc.)"
+    },
+    {
+      "name": "scroll",
+      "description": "The scroll viewport that contains the table"
+    },
+    {
+      "name": "bottom",
+      "description": "Wrapper around `slot[name=\"bottom\"]` (pagination etc.)"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-table-container-color",
+      "description": "Surface background"
+    },
+    {
+      "name": "--md-table-container-shape",
+      "description": "Border-radius"
+    },
+    {
+      "name": "--md-table-container-elevation",
+      "description": "Box-shadow"
+    },
+    {
+      "name": "--md-table-container-outline-color",
+      "description": "Outline color (variant=outlined)"
+    },
+    {
+      "name": "--md-table-container-outline-width",
+      "description": "Outline width (variant=outlined)"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-table-container': true,\n          [`md-table-container--${this.variant}`]: true,\n          [`md-table-container--shape-${this.shape}`]: true,\n          'md-table-container--scrollable': !!this.maxHeight,\n          'md-table-container--frozen-header': frozen,\n          'md-table-container--vibrant': this.vibrant,\n        }"
+      },
+      {
+        "name": "style",
+        "value": "style"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "div",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-table-container__top"
+          },
+          {
+            "name": "part",
+            "value": "top"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "slot",
+            "attributes": [
+              {
+                "name": "name",
+                "value": "top"
+              }
+            ],
+            "children": []
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "div",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-table-container__scroll"
+          },
+          {
+            "name": "part",
+            "value": "scroll"
+          },
+          {
+            "name": "onKeyDown",
+            "value": "this.onScrollKeyDown"
+          },
+          {
+            "name": "ref",
+            "value": "(el) => { this.scrollEl = el; }"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "slot",
+            "attributes": [
+              {
+                "name": "onSlotchange",
+                "value": "this.observeScroll"
+              }
+            ],
+            "children": []
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "div",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-table-container__bottom"
+          },
+          {
+            "name": "part",
+            "value": "bottom"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "slot",
+            "attributes": [
+              {
+                "name": "name",
+                "value": "bottom"
+              }
+            ],
+            "children": []
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_OBSERVER",
+      "severity": "warning",
+      "message": "DOM mutation observation has no direct native counterpart.",
+      "line": 83
+    },
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 146
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 147
+    },
+    {
+      "code": "CSS_RUNTIME",
+      "severity": "warning",
+      "message": "Computed CSS must become native theme/layout values.",
+      "line": 185
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-table-container/md-table-container.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "9820b6affc3fb0a73f97e00a4ce8e134ada6f4688afd40f659944310c8213a79"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Table Container",
+  "category": "Data Display",
+  "parent": "md-table",
+  "description": "The surface around a md-table. It supplies elevation, shape and the scroll region, plus the top / bottom bands where a toolbar and pagination sit outside the scroll. It also brackets pagination changes with the table's built-in motion.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-table-container.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-table-container/md-table-container.tsx",
+    "css": "packages/core/src/components/md-table-container/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "variant",
+        "shape",
+        "maxHeight",
+        "minHeight",
+        "vibrant",
+        "elevation"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [
+        "",
+        "top",
+        "bottom"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native md-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Variants, shapes, vibrant, elevation, max / min height (scrollport with sticky header and footer), top / bottom slots.",
+        "Hooks through AWCTableContainerAppearance. As in the source, the shape class and the variant surface rules win over --md-table-container-shape / -color (no visible effect; decision log).",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion).",
+        "Typed part appearances for the family's ::part() targets (AWCTablePart with the shared AWCPartStyle; .awcTablePartAppearance / AWCTablePartAppearanceScope) for every element of the tag or one node ID; part rules win over the hooks and state rules."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "top",
+        "scroll",
+        "bottom"
+      ],
+      "appearance": {
+        "api": ".awcTableContainerAppearance(AWCTableContainerAppearance)",
+        "fields": [
+          "color",
+          "shape",
+          "elevation",
+          "outlineColor",
+          "outlineWidth"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "variant",
+        "shape",
+        "maxHeight",
+        "minHeight",
+        "vibrant",
+        "elevation"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [
+        "",
+        "top",
+        "bottom"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native md-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Variants, shapes, vibrant, elevation, max / min height (scrollport with sticky header and footer), top / bottom slots.",
+        "Hooks through AWCTableContainerAppearance. As in the source, the shape class and the variant surface rules win over --md-table-container-shape / -color (no visible effect; decision log).",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion).",
+        "Typed part appearances for the family's ::part() targets (AWCTablePart with the shared AWCPartStyle; .awcTablePartAppearance / AWCTablePartAppearanceScope) for every element of the tag or one node ID; part rules win over the hooks and state rules."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "top",
+        "scroll",
+        "bottom"
+      ],
+      "appearance": {
+        "api": "AWCTableContainerAppearanceScope(AWCTableContainerAppearance)",
+        "fields": [
+          "color",
+          "shape",
+          "elevation",
+          "outlineColor",
+          "outlineWidth"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,427 @@
+{
+  "tag": "md-breadcrumbs",
+  "className": "MdBreadcrumbs",
+  "properties": [
+    {
+      "name": "label",
+      "type": "string",
+      "default": "'Breadcrumb'",
+      "defaultValue": "Breadcrumb",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "label",
+      "optional": false,
+      "description": "Accessible name. Defaults to \"Breadcrumb\"."
+    },
+    {
+      "name": "expandLabel",
+      "type": "string",
+      "default": "'Show full breadcrumb trail'",
+      "defaultValue": "Show full breadcrumb trail",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "expand-label",
+      "optional": false,
+      "description": "Accessible name for the overflow (\"…\") toggle button. Surface this\nin your i18n layer so screen-reader users in non-English locales hear\na localized announcement when collapsing is in effect."
+    },
+    {
+      "name": "separator",
+      "type": "string",
+      "default": "'/'",
+      "defaultValue": "/",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "separator",
+      "optional": false,
+      "description": "Separator glyph placed between items. Use any single character\nor short string (e.g. `/`, `›`, `→`, `»`). For SVG / icon\nseparators, override `::part(separator)` from the light DOM\nwith a CSS `background-image` — see readme."
+    },
+    {
+      "name": "maxItems",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "max-items",
+      "optional": false,
+      "description": "When the number of crumbs exceeds `maxItems`, the middle ones\ncollapse behind an \"…\" toggle. Set to `0` to disable collapsing."
+    },
+    {
+      "name": "itemsBeforeCollapse",
+      "type": "number",
+      "default": "1",
+      "defaultValue": 1,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "items-before-collapse",
+      "optional": false,
+      "description": "How many items to ALWAYS show at the start of the trail when\ncollapsed. Default 1."
+    },
+    {
+      "name": "itemsAfterCollapse",
+      "type": "number",
+      "default": "2",
+      "defaultValue": 2,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "items-after-collapse",
+      "optional": false,
+      "description": "How many items to ALWAYS show at the end of the trail when\ncollapsed. Default 2."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "expanded",
+      "type": "boolean",
+      "initializer": "false"
+    },
+    {
+      "name": "itemCount",
+      "type": "inferred",
+      "initializer": "0"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdExpand",
+      "detail": "MdBreadcrumbsExpandDetail",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [
+    {
+      "name": "expand",
+      "parameters": [],
+      "returnType": "Promise<void>"
+    },
+    {
+      "name": "collapse",
+      "parameters": [],
+      "returnType": "Promise<void>"
+    }
+  ],
+  "slots": [
+    {
+      "name": ""
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "list",
+      "description": "The <ol> element."
+    },
+    {
+      "name": "overflow",
+      "description": "The \"…\" collapse list item."
+    },
+    {
+      "name": "overflow-button",
+      "description": "The button inside the overflow item."
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-breadcrumbs-gap",
+      "description": "Gap between items / separators"
+    },
+    {
+      "name": "--md-breadcrumbs-separator-color",
+      "description": "Separator glyph colour"
+    },
+    {
+      "name": "--md-breadcrumbs-text-color",
+      "description": "Item label colour (resting)"
+    },
+    {
+      "name": "--md-breadcrumbs-stagger",
+      "description": "Per-item entrance delay"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{ 'md-breadcrumbs': true, 'md-breadcrumbs--prerendered': this.prerendered }"
+      },
+      {
+        "name": "role",
+        "value": "navigation"
+      },
+      {
+        "name": "aria-label",
+        "value": "this.label"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "ol",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-breadcrumbs__list"
+          },
+          {
+            "name": "part",
+            "value": "list"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "slot",
+            "attributes": [
+              {
+                "name": "onSlotchange",
+                "value": "this.refreshItems"
+              }
+            ],
+            "children": []
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "expression",
+            "source": "showCollapseToggle && (\n            <li class=\"md-breadcrumbs__overflow\" part=\"overflow\">\n              {/* Render the leading separator only when there's an\n                  item to the LEFT of the overflow (i.e. a \"before\"\n                  item). When `items-before-collapse=0`, the overflow\n                  is the very first thing in the trail, so a leading\n                  separator would dangle. The trailing separator is\n                  intentionally NOT rendered here — the first \"after\"\n                  item already renders its own leading separator\n                  (because its `itemIndex > 0`), which serves as the\n                  separator between the overflow toggle and the\n                  resumed trail. */}\n              {Math.max(0, this.itemsBeforeCollapse) > 0\n                ? this.renderSeparator(-2)\n                : null}\n              <button\n                type=\"button\"\n                class=\"md-breadcrumbs__overflow-btn\"\n                part=\"overflow-button\"\n                aria-label={this.expandLabel}\n                aria-expanded={this.expanded ? 'true' : 'false'}\n                onClick={this.toggleExpanded}\n              >\n                <svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\">\n                  <circle cx=\"6\" cy=\"12\" r=\"1.6\"/>\n                  <circle cx=\"12\" cy=\"12\" r=\"1.6\"/>\n                  <circle cx=\"18\" cy=\"12\" r=\"1.6\"/>\n                </svg>\n              </button>\n            </li>\n          )"
+          },
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "slot",
+            "attributes": [
+              {
+                "name": "name",
+                "value": "trailingSlot"
+              },
+              {
+                "name": "onSlotchange",
+                "value": "this.refreshItems"
+              }
+            ],
+            "children": []
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_MUTATION",
+      "severity": "warning",
+      "message": "classList depends on browser semantics and requires a native adapter.",
+      "line": 111
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 197
+    },
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 212
+    },
+    {
+      "code": "ANIMATION_FRAME",
+      "severity": "warning",
+      "message": "Animation timing requires a native lifecycle adapter.",
+      "line": 216
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 32
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/md-breadcrumbs/md-breadcrumbs.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "e9ea591203853183be7586812338b2c1d300af4eec6ebeb881635d0a641ebddb"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Breadcrumbs",
+  "category": "Navigation",
+  "parent": null,
+  "description": "Where the user is in a hierarchy, and the way back up. Wraps a trail of md-breadcrumb-item children in a labelled navigation region, keeps their position data in sync, and can collapse the middle of a long trail behind an overflow control.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/md-breadcrumbs.json",
+  "sources": {
+    "stencil": "packages/core/src/components/md-breadcrumbs/md-breadcrumbs.tsx",
+    "css": "packages/core/src/components/md-breadcrumbs/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "label",
+        "expandLabel",
+        "separator",
+        "maxItems",
+        "itemsBeforeCollapse",
+        "itemsAfterCollapse",
+        "density"
+      ],
+      "events": [
+        "mdExpand"
+      ],
+      "methods": [
+        "expand",
+        "collapse"
+      ],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native renderer (SwiftUI / Compose): the wrapping list, separators, the collapse window with the overflow toggle, the current-page promotion and the staggered entrance computed from the authored md-breadcrumb-item children, as the source.",
+        "expand() / collapse() through AWCBreadcrumbsController emit mdExpand { expanded, itemCount } (cancelable like the source event; the state does not depend on it). The toggle moves focus to the first revealed link.",
+        "The twelve hooks through .awcBreadcrumbsAppearance(…) / AWCBreadcrumbsAppearanceScope; density follows the md3 ladder including the rung-only spacing tokens.",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against the Mac Chrome 153 oracles (paint, interaction states and motion); the trail is a labelled navigation container.",
+        "Typed ::part() targets (AWCBreadcrumbsPartAppearance): list (background, physical padding), separator (the overflow separator: colour, font size), overflow-button (background in every state, dots colour) and overflow as a box (AWCPartBox: background, border width / colour, corner radius and physical padding with the layout shift)."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "list",
+        "separator",
+        "overflow-button",
+        "overflow"
+      ],
+      "appearance": {
+        "api": ".awcBreadcrumbsAppearance(AWCBreadcrumbsAppearance)",
+        "fields": [
+          "gap",
+          "separatorColor",
+          "textColor",
+          "stagger",
+          "linkColor",
+          "currentColor",
+          "currentBackground",
+          "disabledColor",
+          "hoverColor",
+          "stateLayerColor",
+          "itemGap",
+          "itemPadding"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "label",
+        "expandLabel",
+        "separator",
+        "maxItems",
+        "itemsBeforeCollapse",
+        "itemsAfterCollapse",
+        "density"
+      ],
+      "events": [
+        "mdExpand"
+      ],
+      "methods": [
+        "expand",
+        "collapse"
+      ],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native renderer (SwiftUI / Compose): the wrapping list, separators, the collapse window with the overflow toggle, the current-page promotion and the staggered entrance computed from the authored md-breadcrumb-item children, as the source.",
+        "expand() / collapse() through AWCBreadcrumbsController emit mdExpand { expanded, itemCount } (cancelable like the source event; the state does not depend on it). The toggle moves focus to the first revealed link.",
+        "The twelve hooks through .awcBreadcrumbsAppearance(…) / AWCBreadcrumbsAppearanceScope; density follows the md3 ladder including the rung-only spacing tokens.",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against the Mac Chrome 153 oracles (paint, interaction states and motion); the trail is a labelled navigation container.",
+        "Typed ::part() targets (AWCBreadcrumbsPartAppearance): list (background, physical padding), separator (the overflow separator: colour, font size), overflow-button (background in every state, dots colour) and overflow as a box (AWCPartBox: background, border width / colour, corner radius and physical padding with the layout shift)."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "list",
+        "separator",
+        "overflow-button",
+        "overflow"
+      ],
+      "appearance": {
+        "api": "AWCBreadcrumbsAppearanceScope(AWCBreadcrumbsAppearance)",
+        "fields": [
+          "gap",
+          "separatorColor",
+          "textColor",
+          "stagger",
+          "linkColor",
+          "currentColor",
+          "currentBackground",
+          "disabledColor",
+          "hoverColor",
+          "stateLayerColor",
+          "itemGap",
+          "itemPadding"
+        ]
+      }
+    }
+  }
+}
