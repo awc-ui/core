@@ -4,11 +4,19 @@
 </h1>
 
 <p align="center">
-  <strong>Material Design 3 for web and native apps</strong>
+  <strong>56 Material Design 3 components</strong>
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@awc-ui/core"><img src="https://img.shields.io/badge/Web-npm-CB3837?style=flat&amp;logo=npm&amp;logoColor=white" alt="Web on npm" /></a>
+  <a href="https://www.npmjs.com/package/@awc-ui/react"><img src="https://img.shields.io/badge/React-npm-176489?style=flat&amp;logo=react&amp;logoColor=white" alt="React on npm" /></a>
+  <a href="https://www.npmjs.com/package/@awc-ui/angular"><img src="https://img.shields.io/badge/Angular-npm-C3002F?style=flat&amp;logo=angular&amp;logoColor=white" alt="Angular on npm" /></a>
+  <a href="https://www.npmjs.com/package/@awc-ui/vue"><img src="https://img.shields.io/badge/Vue-npm-187954?style=flat&amp;logo=vuedotjs&amp;logoColor=white" alt="Vue on npm" /></a>
+  <a href="https://www.npmjs.com/package/@awc-ui/svelte"><img src="https://img.shields.io/badge/Svelte-npm-C73A0A?style=flat&amp;logo=svelte&amp;logoColor=white" alt="Svelte on npm" /></a>
+  <a href="https://www.npmjs.com/package/@awc-ui/core"><img src="https://img.shields.io/badge/Plain_HTML-npm-C54718?style=flat&amp;logo=html5&amp;logoColor=white" alt="Plain HTML on npm" /></a>
+  <a href="https://awc-ui.dev/frameworks/ssr/"><img src="https://img.shields.io/badge/SSR-Guide-6750A4?style=flat" alt="SSR guide" /></a>
+</p>
+
+<p align="center">
   <a href="https://swiftpackageindex.com/awc-ui/swiftui"><img src="https://img.shields.io/badge/SwiftUI-SwiftPM-C5441C?style=flat&amp;logo=swift&amp;logoColor=white" alt="SwiftUI on SwiftPM" /></a>
   <a href="https://central.sonatype.com/artifact/dev.awc-ui/compose"><img src="https://img.shields.io/badge/Android-Maven_Central-137451?style=flat&amp;logo=android&amp;logoColor=white" alt="Android on Maven Central" /></a>
   <a href="https://www.nuget.org/packages/AWCUI.Blazor/"><img src="https://img.shields.io/badge/Blazor-NuGet-5B36B9?style=flat&amp;logo=nuget&amp;logoColor=white" alt="Blazor on NuGet" /></a>
@@ -22,7 +30,9 @@
   <a href="https://github.com/awc-ui/core/releases">Releases</a>
 </p>
 
-Build with **SwiftUI**, **Android with Jetpack Compose**, **Blazor**, or Web Components. The [Laboratory](https://awc-ui.dev/laboratory/) lets you try **56 components** in an interactive web preview and copy code for your platform.
+Use **React**, **Angular**, **Vue**, **Svelte**, or **plain HTML** with optional [server-side rendering (SSR)](https://awc-ui.dev/frameworks/ssr/). AWC UI also supports **SwiftUI**, **Android with Jetpack Compose**, and **Blazor**.
+
+Try the interactive web preview in the [Laboratory](https://awc-ui.dev/laboratory/) and copy code for your platform.
 
 ## Packages
 
@@ -31,11 +41,12 @@ Build with **SwiftUI**, **Android with Jetpack Compose**, **Blazor**, or Web Com
 | **SwiftUI** | [`AWCUI`](https://swiftpackageindex.com/awc-ui/swiftui) | [Swift Package Manager](https://awc-ui.dev/laboratory/?technology=swiftui&section=start&guide=getting-started-installation) · iOS 17+ and macOS 14+ |
 | **Android** | [`dev.awc-ui:compose`](https://central.sonatype.com/artifact/dev.awc-ui/compose) | [Jetpack Compose with Gradle](https://awc-ui.dev/laboratory/?technology=android&section=start&guide=getting-started-installation) · API 26+ |
 | **Blazor** | [`AWCUI.Blazor`](https://www.nuget.org/packages/AWCUI.Blazor/) | [Razor components on .NET 10](https://awc-ui.dev/laboratory/?technology=blazor&section=start&guide=getting-started-installation) · [Optional SSR package](https://www.nuget.org/packages/AWCUI.Blazor.Ssr/) |
-| **HTML** | [`@awc-ui/core`](https://www.npmjs.com/package/@awc-ui/core) | [Web Components](https://awc-ui.dev/frameworks/web-components/) |
+| **Plain HTML** | [`@awc-ui/core`](https://www.npmjs.com/package/@awc-ui/core) | [Web Components](https://awc-ui.dev/frameworks/web-components/) |
 | **React** | [`@awc-ui/react`](https://www.npmjs.com/package/@awc-ui/react) | [React 18+ and Next.js](https://awc-ui.dev/frameworks/react/) |
 | **Angular** | [`@awc-ui/angular`](https://www.npmjs.com/package/@awc-ui/angular) | [Angular 20.3.31+ and Angular SSR](https://awc-ui.dev/frameworks/angular/) |
 | **Vue** | [`@awc-ui/vue`](https://www.npmjs.com/package/@awc-ui/vue) | [Vue 3 and Nuxt](https://awc-ui.dev/frameworks/vue/) |
 | **Svelte** | [`@awc-ui/svelte`](https://www.npmjs.com/package/@awc-ui/svelte) | [Svelte 5.57+ and SvelteKit](https://awc-ui.dev/frameworks/svelte/) |
+| **SSR** | [`@awc-ui/core/hydrate`](packages/core/ssr/) | [Server-side rendering](https://awc-ui.dev/frameworks/ssr/) · Next.js, Angular SSR, Nuxt, SvelteKit, and Astro |
 
 [SwiftUI](packages/native-ios/) and [Jetpack Compose](packages/native-android/) render native controls. [Blazor](packages/blazor/) wraps the web components in typed Razor components. Supported properties, events, and rendering modes vary by platform.
 
@@ -95,7 +106,7 @@ dotnet add package AWCUI.Blazor --version 1.3.2
 </details>
 
 <details>
-<summary><strong>Web · HTML, React, Angular, Vue, and Svelte</strong></summary>
+<summary><strong>React, Angular, Vue, Svelte, and plain HTML</strong></summary>
 
 Install Core in an app with a JavaScript bundler. For a framework integration, install the matching wrapper from the [packages table](#packages) alongside Core.
 
@@ -114,6 +125,15 @@ In an HTML entry point, import `@awc-ui/core/define` to register the custom elem
 ```
 
 [Create a new project](https://awc-ui.dev/getting-started/quick-start/) · [Icon and typography fonts](https://awc-ui.dev/getting-started/installation/#required-fonts) · [Server-side rendering](https://awc-ui.dev/frameworks/ssr/)
+
+</details>
+
+<details>
+<summary><strong>SSR · Server-side rendering</strong></summary>
+
+For React with Next.js, use [`@awc-ui/react/server`](https://awc-ui.dev/frameworks/react/). For [Angular](https://awc-ui.dev/frameworks/angular/), [Vue with Nuxt](https://awc-ui.dev/frameworks/vue/), and [SvelteKit](https://awc-ui.dev/frameworks/svelte/), follow the framework’s SSR setup.
+
+For a custom server, import `renderToString` from `@awc-ui/core/hydrate` on the server. The [SSR guide](https://awc-ui.dev/frameworks/ssr/) covers HTML transformation and client hydration.
 
 </details>
 
