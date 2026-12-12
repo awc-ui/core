@@ -2,6 +2,7 @@
 html:has(.awc-home) { scroll-padding-block-start: 76px; }
 /* The landing page shares the docs theme preference but has its own layout. */
 .awc-home {
+  --md-sys-icon-font-family: 'Material Symbols Outlined', 'AWC Local Symbols';
   --bg: var(--md-sys-color-surface-container-lowest);
   --panel: var(--md-sys-color-surface);
   --raised: var(--md-sys-color-surface-container-low);
@@ -81,7 +82,7 @@ html[data-theme="light"] .awc-home {
     background-size: 100% 100%, 250% 100%; border: 1px solid transparent;
     animation: aurora 6s ease infinite alternate;
   }
-  & .ai-invite svg:first-child { color: var(--accent); }
+  & .ai-invite .home-symbol:first-child { color: var(--accent); }
   & .ai-invite:hover { box-shadow: 0 0 24px var(--wash); }
   & .install:hover { border-color: var(--accent); color: var(--ink); }
   & md-button.action {
@@ -111,7 +112,7 @@ html[data-theme="light"] .awc-home {
     color: var(--muted); font-size: 13px; font-weight: 500;
   }
   & .core-benefits span { display: inline-flex; gap: 6px; align-items: center; }
-  & .core-benefits svg { color: var(--accent); }
+  & .core-benefits .home-symbol { color: var(--accent); }
   & .install {
     --md-button-min-height: 0px; --md-button-label-color: var(--muted); --md-button-container-shape: 14px;
     gap: 11px; border: 1px solid var(--edge); font: 500 13px var(--mono); color: var(--muted);
@@ -189,16 +190,19 @@ html[data-theme="light"] .awc-home {
     display: flex; width: 100%; align-items: center; gap: 12px;
     font: 400 16px/1.3 var(--sl-font); letter-spacing: .01em;
   }
-  & .technology-value > svg { margin-inline-start: auto; color: var(--muted); }
+  & .technology-value > .home-symbol { margin-inline-start: auto; color: var(--muted); }
   & .picker [data-language-icon] { display: grid; place-items: center; }
   & .picker [data-language-icon] svg, & .picker md-menu-item svg { width: 22px; height: 22px; }
   & .picker:has([aria-expanded=true]) .technology-label { color: var(--accent); }
   & [data-platform-picker][aria-expanded=true] { --md-button-outline-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
-  & [data-platform-picker][aria-expanded=true] .technology-value > svg { transform: rotate(180deg); }
+  & [data-platform-picker][aria-expanded=true] .technology-value > .home-symbol { transform: rotate(180deg); }
   & .copy-code, & .copy-command { color: var(--muted); }
   & .copy-code:hover, & .copy-command:hover { color: var(--accent); }
   & .language { flex: 1; }
   & .filename { color: var(--quiet); font: 12px var(--mono); padding: 22px 24px 12px; }
+  & .filename:has(.nuget-link) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  & .nuget-link { display: inline-flex; gap: 4px; align-items: center; color: var(--accent); font: 500 13px/1.5 var(--sl-font); }
+  & .nuget-link:hover { text-decoration: underline; }
   & .source { padding: 0 24px 24px; flex: 1; }
   & .source pre { overflow: auto; max-height: 360px; white-space: pre; font: 13px/1.7 var(--mono); border: none; background: transparent; }
   & .source code { font: inherit; }
@@ -206,8 +210,8 @@ html[data-theme="light"] .awc-home {
   & .setup { flex-wrap: wrap; border-top: 1px solid var(--line); min-height: 82px; color: var(--muted); }
   & .copy-command::part(label) { white-space: normal; overflow-wrap: anywhere; font: inherit; }
   & .copy-command { min-width: 0; font: 12px/1.6 var(--mono); gap: 12px; text-align: left; }
-  & [data-copy]:not(.copied) svg:last-child, & [data-copy-code]:not(.copied) svg:last-of-type,
-  & [data-copy].copied svg:first-of-type, & [data-copy-code].copied svg:first-of-type { display: none; }
+  & :is([data-copy],[data-copy-code]):not(.copied) .home-symbol + .home-symbol,
+  & :is([data-copy],[data-copy-code]).copied .home-symbol:has(+ .home-symbol) { display: none; }
   & .copy-notice:not(:empty) { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 550; padding: 12px 18px; border-radius: 16px; z-index: 22; }
 }
 html[data-theme=light] .awc-home .source span { color: var(--shiki-light); }
@@ -224,7 +228,7 @@ html[data-theme=light] .awc-home .source span { color: var(--shiki-light); }
   & .app-link:hover img { transform: scale(1.035); }
   & .app-descr, & .resources md-card { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 21px 24px; }
   & .app-descr span, & .resources p { font-size: 15px; color: var(--muted); display: block; padding-top: 3px; }
-  & .app-descr svg, & .resources svg { color: var(--accent); }
+  & .app-descr .home-symbol, & .resources .home-symbol { color: var(--accent); }
   & .resources { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; padding-top: 20px; }
   & .resources md-card {
     --md-card-padding: 0; --md-card-container-color: transparent; --md-card-outline-color: transparent;
@@ -249,7 +253,7 @@ html[data-theme=light] .awc-home .source span { color: var(--shiki-light); }
   }
   & .tier.free { --md-badge-label-color: var(--green); --md-badge-container-color: color-mix(in srgb,var(--green) 11%,transparent); }
   & .upcoming li { padding: 12px 0; border-top: 1px solid var(--line); }
-  & .upcoming svg { color: var(--muted); }
+  & .upcoming .home-symbol { color: var(--muted); }
   & .upcoming .tier { margin-left: auto; }
   & .upcoming small { font: 12px var(--mono); color: var(--muted); padding-left: 12px; display: inline-block; }
   & .awc-waitlist__coming-soon { max-width: 46ch; font-size: 15px; line-height: 1.65; color: var(--muted); }

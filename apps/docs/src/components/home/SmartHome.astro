@@ -10,9 +10,9 @@ const rooms = [
 
 const scenes = [
   { value: 'welcome', label: 'Welcome home', icon: 'home' },
-  { value: 'movie', label: 'Movie night', icon: 'viewer' },
-  { value: 'away', label: 'Away', icon: 'route' },
-  { value: 'sleep', label: 'Good night', icon: 'moon' },
+  { value: 'movie', label: 'Movie night', icon: 'movie' },
+  { value: 'away', label: 'Away', icon: 'directions_walk' },
+  { value: 'sleep', label: 'Good night', icon: 'dark_mode' },
 ] as const;
 ---
 
@@ -26,17 +26,17 @@ const scenes = [
     </div>
     <div class="sh-topbar__right">
       <md-chip class="sh-connected" variant="assist" density="-3" icon="check_circle" label="All systems online"></md-chip>
-      <md-icon-button class="sh-profile" variant="tonal" aria-label="Alex's home profile" title="Alex's home profile"><span>AM</span></md-icon-button>
+      <md-avatar class="sh-profile" initials="AM" label="Alex’s home profile" color-from-name="false"></md-avatar>
     </div>
   </header>
 
   <div class="sh-heading">
     <div>
       <span class="sh-eyebrow"><i aria-hidden="true"></i> HOME OVERVIEW</span>
-      <h2>Good evening, Alex<span class="sh-spark" aria-hidden="true">✦</span></h2>
+      <h2>Good evening, Alex<span class="sh-spark" aria-hidden="true"><Icon name="auto_awesome" size="1em"/></span></h2>
       <p>Everything is in tune. Make a quick adjustment or choose a scene.</p>
     </div>
-    <div class="sh-heading__meta"><span class="sh-weather" aria-hidden="true"><Icon name="sun" size={20}/></span><strong>18°</strong><span>Clear outside</span></div>
+    <div class="sh-heading__meta"><span class="sh-weather" aria-hidden="true"><Icon name="light_mode" size={20}/></span><strong>18°</strong><span>Clear outside</span></div>
   </div>
 
   <div class="sh-roombar">
@@ -63,7 +63,7 @@ const scenes = [
               <h3 data-room-title>Living room</h3>
               <p><strong data-room-temperature>21.8°</strong><span> inside</span><i>·</i><span data-room-lights>2 lights on</span></p>
             </div>
-            <div class="sh-room-glow" aria-hidden="true"><Icon name="spark" size={22}/></div>
+            <div class="sh-room-glow" aria-hidden="true"><Icon name="auto_awesome" size={22}/></div>
           </div>
         </div>
         <div class="sh-photo-corner" aria-hidden="true"><span></span><span></span></div>
@@ -91,7 +91,7 @@ const scenes = [
         <div class="sh-device-grid">
           <md-card class="sh-device-card" variant="outlined">
             <div class="sh-device-card__top">
-              <span class="sh-device-icon sh-device-icon--lamp" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3.5h8l2.2 7.2H5.8L8 3.5Z"/><path d="M8.2 10.7 10 14h4l1.8-3.3M12 14v4m-3 2h6"/></svg></span>
+              <span class="sh-device-icon sh-device-icon--lamp" aria-hidden="true"><Icon name="light" size={20}/></span>
               <md-switch selected data-device="main-light" aria-label="Ceiling lights"></md-switch>
             </div>
             <div class="sh-device-title"><div><h4 data-main-light-name>Ceiling lights</h4><p data-main-light-state>On · Warm white</p></div><strong data-main-brightness>68%</strong></div>
@@ -101,7 +101,7 @@ const scenes = [
 
           <md-card class="sh-device-card" variant="outlined">
             <div class="sh-device-card__top">
-              <span class="sh-device-icon sh-device-icon--ambient" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17.5c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0 2.2-2 2.8-2.5"/><path d="M4 21c2.2-2 4.4-2 6.6 0s4.4 2 6.6 0 2.2-2 2.8-2.5"/><path d="M7 3v3m5-4v3m5-2v3"/><path d="M7 9h10l2 5H5l2-5Z"/></svg></span>
+              <span class="sh-device-icon sh-device-icon--ambient" aria-hidden="true"><Icon name="lightbulb" size={20}/></span>
               <md-switch selected data-device="ambient-light" aria-label="Ambient lighting"></md-switch>
             </div>
             <div class="sh-device-title"><div><h4>Ambient lighting</h4><p data-ambient-state>On · Cove strip</p></div><strong data-ambient-brightness>34%</strong></div>
@@ -118,10 +118,10 @@ const scenes = [
           <div><span class="sh-kicker">COMFORT</span><h3>Climate</h3></div>
           <md-switch selected data-device="climate" aria-label="Climate control"></md-switch>
         </div>
-        <div class="sh-current-weather"><span class="sh-temp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 14.8V5a3 3 0 0 0-6 0v9.8a5 5 0 1 0 6 0Z"/><path d="M11 12v6"/></svg></span><span><b data-current-temperature>21.8°</b><small>Current temperature</small></span><span class="sh-current-divider"></span><span class="sh-humidity"><b data-humidity>44%</b><small>Humidity</small></span></div>
+        <div class="sh-current-weather"><span class="sh-temp-icon" aria-hidden="true"><Icon name="thermostat" size={20}/></span><span><b data-current-temperature>21.8°</b><small>Current temperature</small></span><span class="sh-current-divider"></span><span class="sh-humidity"><b data-humidity>44%</b><small>Humidity</small></span></div>
         <div class="sh-target-row"><div><span class="sh-kicker">TARGET TEMPERATURE</span><strong><span data-target-temperature>22</span><sup>°</sup></strong></div><div class="sh-target-buttons">
-          <md-icon-button variant="tonal" size="sm" data-temp-step="-1" aria-label="Lower target temperature"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></md-icon-button>
-          <md-icon-button variant="tonal" size="sm" data-temp-step="1" aria-label="Raise target temperature"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></md-icon-button>
+          <md-icon-button variant="tonal" size="sm" data-temp-step="-1" icon="remove" aria-label="Lower target temperature"></md-icon-button>
+          <md-icon-button variant="tonal" size="sm" data-temp-step="1" icon="add" aria-label="Raise target temperature"></md-icon-button>
         </div></div>
         <md-slider data-control="temperature" min="16" max="28" step="0.5" value="22" aria-label="Target temperature in degrees Celsius"></md-slider>
         <div class="sh-climate-scale"><span>16°</span><span>21°</span><span>28°</span></div>
@@ -132,13 +132,13 @@ const scenes = [
             <md-segmented-button value="cool" label="Cool" no-checkmark></md-segmented-button>
           </md-segmented-button-set>
         </div>
-        <div class="sh-climate-footer"><span><i aria-hidden="true"></i><span data-climate-summary>Maintaining a gentle 22°</span></span><span class="sh-cloud-icon" aria-hidden="true"><Icon name="spark" size={15}/></span></div>
+        <div class="sh-climate-footer"><span><i aria-hidden="true"></i><span data-climate-summary>Maintaining a gentle 22°</span></span><span class="sh-cloud-icon" aria-hidden="true"><Icon name="auto_awesome" size={15}/></span></div>
       </md-card>
 
       <md-card class="sh-energy" variant="outlined">
         <div class="sh-card-heading sh-card-heading--energy">
           <div><span class="sh-kicker">TODAY AT HOME</span><h3>Energy use</h3></div>
-          <span class="sh-energy-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/></svg></span>
+          <span class="sh-energy-icon" aria-hidden="true"><Icon name="bolt" size={20}/></span>
         </div>
         <div class="sh-energy-main"><strong><span data-energy-use>8.4</span><small>kWh</small></strong><md-chip variant="assist" density="-4" icon="trending_down" label="12% less"></md-chip></div>
         <div class="sh-energy-bar" aria-hidden="true"><span data-energy-bar style="width:42%"></span></div>
@@ -146,7 +146,7 @@ const scenes = [
         <p>Approximate device estimate · No hardware connected</p>
       </md-card>
 
-      <div class="sh-routine-note"><span class="sh-routine-icon" aria-hidden="true"><Icon name="calendar" size={17}/></span><span><b>Up next</b><small>Sunrise routine · 7:00 AM</small></span><Icon name="chevron" size={17}/></div>
+      <div class="sh-routine-note"><span class="sh-routine-icon" aria-hidden="true"><Icon name="calendar_month" size={17}/></span><span><b>Up next</b><small>Sunrise routine · 7:00 AM</small></span><Icon name="chevron_right" size={17}/></div>
     </aside>
   </div>
 
@@ -351,7 +351,13 @@ const scenes = [
   .sh-brand__place { overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
   .sh-topbar__right { gap: 11px; flex: none; }
   .sh-connected { --md-chip-container-color: color-mix(in srgb, var(--accent) 8%, var(--panel)); --md-chip-label-color: var(--accent); }
-  .sh-profile { --md-icon-button-container-size: 38px; --md-icon-button-container-shape: 50%; --md-icon-button-container-color: var(--raised); --md-icon-button-icon-color: var(--ink); color: var(--ink); font-size: 11px; font-weight: 720; }
+  .sh-profile {
+    --md-avatar-size: 38px;
+    --md-avatar-label-font-size: 14px;
+    --md-avatar-label-font-weight: 600;
+    --md-avatar-container-color: var(--md-sys-color-primary-container);
+    --md-avatar-label-color: var(--md-sys-color-on-primary-container);
+  }
   .sh-heading { justify-content: space-between; align-items: flex-end; gap: 20px; padding-block: clamp(22px, 3vw, 34px) 25px; }
   .sh-eyebrow, .sh-kicker { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; font-weight: 760; letter-spacing: .14em; }
   .sh-eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 13%, transparent); }
@@ -402,7 +408,6 @@ const scenes = [
   .sh-device-card { display: grid; gap: 12px; padding: 15px 16px 13px; }
   .sh-device-card__top { justify-content: space-between; gap: 10px; }
   .sh-device-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px; color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); }
-  .sh-device-icon svg, .sh-temp-icon svg, .sh-energy-icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .sh-device-icon--ambient { color: var(--muted); background: var(--wash); }
   .sh-device-title { justify-content: space-between; gap: 8px; }
   .sh-device-title h4 { color: var(--ink); font-size: 13px; font-weight: 680; }
@@ -423,8 +428,7 @@ const scenes = [
   .sh-target-row strong { display: block; margin-block-start: 2px; color: var(--ink); font-size: 30px; font-weight: 620; letter-spacing: -.05em; line-height: 1; }
   .sh-target-row sup { margin-inline-start: 2px; color: var(--muted); font-size: 15px; vertical-align: top; }
   .sh-target-buttons { gap: 5px; }
-  .sh-target-buttons md-icon-button { --md-icon-button-container-size: 34px; --md-icon-button-container-shape: 50%; --md-icon-button-container-color: var(--raised); --md-icon-button-icon-color: var(--ink); }
-  .sh-target-buttons svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  .sh-target-buttons md-icon-button { --md-icon-button-icon-size: 18px; --md-icon-button-container-size: 34px; --md-icon-button-container-shape: 50%; --md-icon-button-container-color: var(--raised); --md-icon-button-icon-color: var(--ink); }
   .sh-climate > md-slider { inline-size: 100%; margin-block: -6px; --md-slider-active-track-color: var(--accent); --md-slider-thumb-color: var(--accent); }
   .sh-climate-scale { display: flex; justify-content: space-between; margin-block-start: -13px; color: var(--muted); font-size: 9px; }
   .sh-mode-wrap { justify-content: space-between; gap: 8px; }

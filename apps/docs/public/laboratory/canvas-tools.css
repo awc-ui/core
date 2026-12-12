@@ -65,6 +65,7 @@
 .canvas-viewport-shell{position:relative;flex:none;min-width:0;max-width:none;overflow:visible;border-radius:9px;outline:1px solid var(--border)}
 .canvas-viewport-scale{position:absolute;inset:0 auto auto 0;transform-origin:top left;overflow:hidden;border-radius:inherit}
 .canvas-viewport-scale>#component-frame{min-width:0;max-width:none;margin:0;border:0;box-shadow:none;transition:none}
+.canvas-viewport-scale>iframe[aria-hidden="true"]{position:absolute;inset:0;display:block;border:0;pointer-events:none}
 .canvas-resize-handle {
   position: absolute;
   z-index: 5;

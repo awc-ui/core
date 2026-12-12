@@ -1,0 +1,37 @@
+/* Only the startup dialog is covered. Indicators in demos keep their own sizes. */
+#awc-page-loader {
+  --md-loading-indicator-size: 80px;
+  --md-loading-indicator-shape-size: 64px;
+  margin: auto;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--md-sys-color-primary, #6750a4);
+}
+#awc-page-loader[open] { display: grid; place-items: center; }
+#awc-page-loader::backdrop { background: var(--md-sys-color-surface-container-lowest, Canvas); }
+#awc-page-loader > md-loading-indicator { display: flex; }
+
+/* Stencil hides its hosts until the lazy chunk arrives. Paint the first
+   shape outside the host, then hand over to its seven-shape animation. */
+#awc-page-loader:where(:not(:has(> .hydrated)))::before {
+  content: "";
+  position: absolute;
+  inline-size: 48px;
+  block-size: 48px;
+  background: currentColor;
+  border-radius: 35% 50%;
+  animation: awc-loading-start 1.3s cubic-bezier(.34, 1.4, .4, 1) infinite;
+}
+#awc-page-loader > md-loading-indicator:not(.hydrated) { inline-size: 80px; block-size: 80px; }
+@keyframes awc-loading-start {
+  50% { transform: rotate(135deg); border-radius: 50% 20%; }
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #awc-page-loader::before, #awc-page-loader md-loading-indicator::part(shape) { animation: none; }
+}
+@media (forced-colors: active) {
+  #awc-page-loader::before { background: CanvasText; }
+}

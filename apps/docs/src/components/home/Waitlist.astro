@@ -5,14 +5,14 @@ import './grid-highlights.css';
 import TradingGrid from './TradingGrid.astro';
 
 const highlights = [
-  { icon: 'grid', title: 'Million-row grids', text: 'Jump to any row and load data as you scroll.' },
-  { icon: 'formula', title: 'Excel-style formulas', text: 'Calculate with XLOOKUP, SUMIFS and NPV.' },
-  { icon: 'pivot', title: 'Pivot tables', text: 'Break down sales by region, product or quarter.' },
-  { icon: 'pulse', title: 'Real-time data', text: 'Watch prices and positions change as trades arrive.' },
-  { icon: 'fill', title: 'Smart fill and undo', text: 'Fill a series of dates or numbers. Undo in one step.' },
-  { icon: 'filter', title: 'Advanced filters', text: 'Combine AND and OR rules and save your view.' },
-  { icon: 'pin', title: 'Pinned rows and columns', text: 'Keep tickers and totals visible as you scroll.' },
-  { icon: 'download', title: 'CSV export', text: 'Download the data for analysis in a spreadsheet.' },
+  { icon: 'speed', title: 'Native-speed engine', text: 'Sort and filter a million rows in a blink.' },
+  { icon: 'package_2', title: 'Tiny bundle', text: 'Ship only the features you use.' },
+  { icon: 'table_view', title: 'Feels like Excel', text: 'Copy, paste, fill and undo just like Excel.' },
+  { icon: 'auto_awesome', title: 'AI-ready', text: 'Let an AI agent read and edit your grid.' },
+  { icon: 'all_inclusive', title: 'Unlimited data', text: 'Scroll through a billion cells, using no extra memory.' },
+  { icon: 'pivot_table_chart', title: 'Everything included', text: 'Pivot, grouping, tree data and export in one product.' },
+  { icon: 'accessibility_new', title: 'Accessible by design', text: 'Works with screen readers and the keyboard.' },
+  { icon: 'code', title: 'Any framework', text: 'Use it in React, Vue, Angular or plain HTML.' },
 ] as const;
 ---
 
@@ -21,24 +21,22 @@ const highlights = [
     <md-card variant="outlined" class="waitlist-card">
       <div class="waitlist-layout">
         <div class="waitlist-intro" id="pro-tier">
-          <div class="section-tag"><Icon name="grid" size={17}/>First Pro product</div>
+          <div class="section-tag"><Icon name="table_chart" size={17}/>First Pro product</div>
           <h2 id="waitlist-heading">Grid-Pro waitlist</h2>
           <p>A spreadsheet for your web app, powered by Rust and WebAssembly. Explore current and planned features.</p>
-          <div class="grid-highlights" role="list" aria-label="Grid-Pro features in development">
+          <ul class="grid-highlights" role="list" aria-label="Grid-Pro features in development">
             {highlights.map(({ icon, title, text }) => (
-              <md-card role="listitem" variant="outlined" full-width full-height class="grid-feature">
-                <div class="grid-feature-content">
-                  <span class="highlight-icon"><Icon name={icon} size={17}/></span>
-                  <div><h3>{title}</h3><p>{text}</p></div>
-                </div>
-              </md-card>
+              <li>
+                <h3><span class="highlight-icon"><Icon name={icon} size={19} /></span>{title}</h3>
+                <p>{text}</p>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
         <div class="waitlist-signup" aria-label="Data Grid signup">
           <WaitlistForm awcControls />
-          <md-button variant="text" class="text-link terms" href="/waitlist-terms/">Read the waitlist terms<span slot="trailing-icon"><Icon name="arrow" size={16}/></span></md-button>
+          <md-button variant="text" class="text-link terms" href="/waitlist-terms/">Read the waitlist terms<span slot="trailing-icon"><Icon name="arrow_forward" size={16}/></span></md-button>
         </div>
         <div class="trading-grid-shell"><TradingGrid /></div>
       </div>

@@ -26,11 +26,11 @@ const screens = [
 <section class="wrap section-space" id="ai" aria-labelledby="ai-heading">
   <div class="section-head">
     <div>
-      <div class="section-tag"><Icon name="spark"/> AI</div>
+      <div class="section-tag"><Icon name="auto_awesome"/> AI</div>
       <h2 id="ai-heading">Build any interface <span>with AI</span></h2>
       <p>Describe the screen in plain language. Your assistant can look up the right components, properties and events for your installed version of AWC UI.</p>
     </div>
-    <md-button variant="text" class="text-link" href={guide}>AI setup guide<span slot="trailing-icon"><Icon name="arrow"/></span></md-button>
+    <md-button variant="text" class="text-link" href={guide}>AI setup guide<span slot="trailing-icon"><Icon name="arrow_forward"/></span></md-button>
   </div>
   <md-card class="ai-demo" variant="outlined" full-width>
     <div class="examples">
@@ -41,7 +41,7 @@ const screens = [
         <div data-example={id} hidden={i !== 0}>
           <p>{prompt}</p>
           <md-button variant="tonal" data-copy={prompt}>
-            <span slot="leading-icon"><Icon name="copy" size={17}/><Icon name="check" size={17}/></span>Copy prompt
+            <span slot="leading-icon"><Icon name="content_copy" size={17}/><Icon name="check" size={17}/></span>Copy prompt
           </md-button>
         </div>
       ))}
@@ -58,7 +58,7 @@ const screens = [
       <p>Run these commands in your project to connect Codex, Claude Code, Cursor or GitHub Copilot to AWC UI’s component guides.</p>
     </div>
     <md-button variant="outlined" class="copy-command" type="button" aria-label="Copy AI setup commands" data-copy={setup}>
-      <span>{setup}</span><span slot="trailing-icon"><Icon name="copy" size={17}/><Icon name="check" size={17}/></span>
+      <span>{setup}</span><span slot="trailing-icon"><Icon name="content_copy" size={17}/><Icon name="check" size={17}/></span>
     </md-button>
   </div>
 </section>

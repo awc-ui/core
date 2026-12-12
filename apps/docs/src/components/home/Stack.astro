@@ -23,7 +23,7 @@ const pins = [-72,-56,-40,-24,-8,8,24,40,56,72];
   <svg class="network" viewBox="0 0 600 500" aria-hidden="true" fill="none">
     <defs>
       <pattern id="dot-field" width="16" height="16" patternUnits="userSpaceOnUse">
-        <circle cx="4" cy="2" r="1" fill="currentColor" opacity=".3"/>
+        <circle cx="4" cy="2" r=".9" fill="currentColor" opacity=".22"/>
       </pattern>
       <radialGradient id="grid-fade">
         <stop offset=".45" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
@@ -44,8 +44,8 @@ const pins = [-72,-56,-40,-24,-8,8,24,40,56,72];
             )}
           </g>
         )}
-        <path d={trace} stroke-width="2" opacity=".56"/>
-        <path class="signal" style={`--delay: ${-i * .43}s`} d={trace} pathLength="100" stroke-width="3"/>
+        <path class="trace" d={trace}/>
+        <path class="signal" style={`--delay: ${-i * .43}s`} d={trace} pathLength="100" stroke-width="3.5"/>
       </g>
     ))}
     <g class="pins" stroke-width="5" stroke-linecap="round">
@@ -62,7 +62,7 @@ const pins = [-72,-56,-40,-24,-8,8,24,40,56,72];
       <BrandMark size={48}/>
       <strong>AWC UI</strong>
       <span>Material Design 3</span>
-      <md-button href="#ai" variant="text" class="ai-pill"><span slot="leading-icon"><Icon name="spark"/></span>AI powered</md-button>
+      <md-button href="#ai" variant="text" class="ai-pill"><span slot="leading-icon"><Icon name="auto_awesome" size="2.8cqi"/></span>AI powered</md-button>
     </div>
   </md-card>
   {nodes.map(({id,label,x,y}) => (

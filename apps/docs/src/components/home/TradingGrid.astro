@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 const holdings = [
   { symbol: 'NVDA', name: 'NVIDIA Corporation', sector: 'Semiconductors', shares: 35, cost: 118.2, last: 141.31, prevClose: 137.41, trend: [118, 121, 119, 124, 126, 128, 127, 132, 130, 136, 139, 141] },
   { symbol: 'MSFT', name: 'Microsoft Corporation', sector: 'Software', shares: 24, cost: 431.1, last: 483.19, prevClose: 476.95, trend: [455, 458, 462, 459, 466, 471, 469, 475, 472, 479, 481, 483] },
@@ -37,7 +39,7 @@ const sortedHoldings = [...holdings].sort((a, b) => b.shares * b.last - a.shares
 
   <div class="trading-grid__toolbar">
     <md-text-field data-search label="Find a symbol" placeholder="Search positions" density="-2" type="search" clearable>
-      <svg slot="leading-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+      <span slot="leading-icon"><Icon name="search"/></span>
     </md-text-field>
     <md-select data-sector label="Sector" value="all" density="-2">
       <md-select-option value="all" label="All sectors">All sectors</md-select-option>
@@ -53,7 +55,7 @@ const sortedHoldings = [...holdings].sort((a, b) => b.shares * b.last - a.shares
 
   <div class="trading-grid__formula" aria-label="Formula bar">
     <span class="trading-grid__cell-ref" data-cell-ref>H7</span>
-    <span class="trading-grid__fx" aria-hidden="true">ƒx</span>
+    <span class="trading-grid__fx" aria-hidden="true"><Icon name="function"/></span>
     <md-text-field data-formula aria-label="Selected cell formula" value="=C7*E7" readonly density="-3"></md-text-field>
     <span class="trading-grid__selection" data-selection>1 position selected</span>
   </div>

@@ -18,7 +18,7 @@
     display: flex; align-items: center; white-space: nowrap;
   }
   & .home-brand { gap: 12px; color: var(--ink); }
-  & .home-brand md-divider { height: 24px; }
+  & .home-brand md-divider { align-self: center; block-size: 24px; }
   & .studio-brand { gap: 8px; color: var(--accent); font-size: 23px; letter-spacing: -.01em; }
   & .lab-title { font-size: 18px; font-weight: 500; }
   & .lab-title:hover { color: var(--accent); }

@@ -12,7 +12,7 @@ const presets = [
     <div class="studio-heading">
       <h3>Color palette</h3>
       <md-icon-button data-studio-mode aria-label="Toggle theme mode">
-        <span class="mode-icons"><Icon name="sun" size={20}/><Icon name="moon" size={20}/></span>
+        <span class="mode-icons"><Icon name="light_mode" size={20}/><Icon name="dark_mode" size={20}/></span>
       </md-icon-button>
     </div>
     <div class="studio-presets" role="group" aria-label="Primary color presets">
@@ -34,7 +34,7 @@ const presets = [
           <md-button slot="trigger" variant="outlined" size="sm" full-width>
             <span slot="leading-icon" class="seed-swatch"></span>
             <span class="seed-value">{DEFAULT_SEED_COLORS[role]}</span>
-            <span slot="trailing-icon"><Icon name="chevron" size={16}/></span>
+            <span slot="trailing-icon"><Icon name="chevron_right" size={16}/></span>
           </md-button>
         </md-color-picker>
       </div>
@@ -54,7 +54,7 @@ const presets = [
     </div>
     <div class="studio-heading">
       <md-button size="sm" variant="text" data-reset-palette>Reset theme</md-button>
-      <md-button size="sm" variant="tonal" data-studio-copy><span slot="leading-icon"><Icon name="copy" size={15}/></span>Copy CSS</md-button>
+      <md-button size="sm" variant="tonal" data-studio-copy><span slot="leading-icon"><Icon name="content_copy" size={15}/></span>Copy CSS</md-button>
     </div>
     <p role="status" data-studio-status></p>
   </div>
@@ -90,7 +90,7 @@ const presets = [
   .studio-presets md-icon-button { --md-icon-button-container-size: 38px; }
   .studio-presets [aria-pressed=true] .preset { outline: 2px solid var(--md-sys-color-primary); outline-offset: 2px; }
   .mode-icons { display: grid; }
-  .studio-presets [aria-pressed=false] .preset :global(svg),
-  :global(html[data-theme=light]) .mode-icons :global(svg:first-child),
-  :global(html[data-theme=dark]) .mode-icons :global(svg:last-child) { display: none; }
+  .studio-presets [aria-pressed=false] .preset :global(.home-symbol),
+  :global(html[data-theme=light]) .mode-icons :global(.home-symbol:first-child),
+  :global(html[data-theme=dark]) .mode-icons :global(.home-symbol:last-child) { display: none; }
 </style>

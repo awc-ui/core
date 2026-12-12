@@ -77,8 +77,8 @@ export const platforms = [
     file: 'Home.razor',
     language: 'razor',
     code: `@using Awc.Blazor.Components\n@using Microsoft.AspNetCore.Components.Web\n@rendermode @(new InteractiveServerRenderMode(prerender: true))\n\n<MdButton Variant="MdButtonVariant.Filled" Text="Continue" />`,
-    install: null,
-    note: 'Blazor preview · Build the NuGet package locally to use typed Razor components.',
-    href: null,
+    install: `dotnet add package AWCUI.Blazor --version ${version}`,
+    note: 'Install typed Razor components from NuGet.',
+    href: `https://www.nuget.org/packages/AWCUI.Blazor/${version}`,
   },
 ] as const;

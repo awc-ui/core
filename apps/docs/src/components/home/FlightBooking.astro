@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 const airports = [
   { code: 'LHR', city: 'London', airport: 'Heathrow' },
   { code: 'CDG', city: 'Paris', airport: 'Charles de Gaulle' },
@@ -15,10 +17,10 @@ const flights = [
 <section class="flight-booking" data-flight-booking aria-label="Aero flight finder">
   <header class="flight-topbar">
     <div class="airline-mark" aria-label="Aero Air">
-      <span class="airline-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 20.5 28 5l-8.5 22-4.1-9.2L4 20.5Z"/><path d="m15.4 17.8 7.1-6.1"/></svg></span>
+      <span class="airline-symbol" aria-hidden="true"><Icon name="near_me" size={27}/></span>
       <span><strong>AERO</strong><small>Fly a little lighter</small></span>
     </div>
-    <div class="topbar-right"><span class="demo-indicator"><i></i> Booking preview</span><md-button variant="text" size="sm" data-help>Help <span slot="trailing-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9a2.3 2.3 0 0 1 4.5.7c0 1.8-2.3 2-2.3 3.7M12 17.2h.01"/></svg></span></md-button></div>
+    <div class="topbar-right"><span class="demo-indicator"><i></i> Booking preview</span><md-button variant="text" size="sm" data-help trailing-icon="help" aria-label="Help">Help</md-button></div>
   </header>
 
   <div class="flight-content">
@@ -34,7 +36,7 @@ const flights = [
             {airports.map(({code, city, airport}) => <md-select-option value={code} label={`${city} · ${code}`} supporting-text={airport}></md-select-option>)}
           </md-select>
         </div>
-        <md-icon-button class="swap-button" data-flight-swap aria-label="Swap departure and destination" title="Swap route"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3m3 3-3 3M17 17H5l3 3m-3-3 3-3"/></svg></md-icon-button>
+        <md-icon-button class="swap-button" data-flight-swap aria-label="Swap departure and destination" title="Swap route" icon="swap_horiz"></md-icon-button>
         <div class="airport-field">
           <md-select data-flight-to label="To" value="CDG" density="-2">
             {airports.map(({code, city, airport}) => <md-select-option value={code} label={`${city} · ${code}`} supporting-text={airport}></md-select-option>)}
@@ -48,14 +50,14 @@ const flights = [
             <md-select-option value="1" label="1 traveler">1 traveler</md-select-option><md-select-option value="2" label="2 travelers">2 travelers</md-select-option><md-select-option value="3" label="3 travelers">3 travelers</md-select-option><md-select-option value="4" label="4 travelers">4 travelers</md-select-option>
           </md-select>
         </div>
-        <md-button class="search-button" variant="filled" data-flight-search><span slot="leading-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg></span>Find flights</md-button>
+        <md-button class="search-button" variant="filled" data-flight-search icon="search" aria-label="Find flights">Find flights</md-button>
       </div>
       <div class="cabin-line"><span>Cabin</span><md-segmented-button-set aria-label="Choose cabin class" density="-2" data-flight-cabin>
         <md-segmented-button value="economy" label="Economy" no-checkmark selected></md-segmented-button><md-segmented-button value="premium" label="Premium" no-checkmark></md-segmented-button><md-segmented-button value="business" label="Business" no-checkmark></md-segmented-button>
-      </md-segmented-button-set><span class="flex-spacer"></span><span class="flexibility"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3m-15.4-6.4 2.1 2.1m10.6 10.6 2.1 2.1m0-14.8-2.1 2.1M7.4 16.6l-2.1 2.1"/><circle cx="12" cy="12" r="5"/></svg>Flexible dates</span></div>
+      </md-segmented-button-set><span class="flex-spacer"></span><span class="flexibility"><Icon name="light_mode" size={15}/>Flexible dates</span></div>
     </md-card>
 
-    <div class="results-head"><div><span class="eyebrow">A better way to get there</span><h3><span data-route-title>London to Paris</span><span class="route-sparkle" aria-hidden="true">✦</span></h3><p><span data-result-count>3</span> carefully picked flights <span class="dot-separator">·</span> <span data-trip-date></span></p></div>
+    <div class="results-head"><div><span class="eyebrow">A better way to get there</span><h3><span data-route-title>London to Paris</span><Icon name="auto_awesome" size={15}/></h3><p><span data-result-count>3</span> carefully picked flights <span class="dot-separator">·</span> <span data-trip-date></span></p></div>
       <md-segmented-button-set aria-label="Sort flight results" density="-2" data-flight-sort>
         <md-segmented-button value="best" label="Best" no-checkmark selected></md-segmented-button><md-segmented-button value="cheapest" label="Cheapest" no-checkmark></md-segmented-button><md-segmented-button value="fastest" label="Fastest" no-checkmark></md-segmented-button>
       </md-segmented-button-set>
@@ -65,23 +67,23 @@ const flights = [
       <div class="flight-list" data-flight-list>
         {flights.map((flight, index) => <md-card variant="outlined" class:list={['flight-result', index === 0 && 'is-selected']} data-flight-result={flight.id}>
           <div class="flight-card-top"><span class={`carrier-mark carrier-mark--${flight.color}`} aria-hidden="true">{flight.airline === 'Aero Air' ? 'A' : 'N'}</span><div class="carrier-name"><strong>{flight.airline}</strong><small>{flight.code}</small></div><md-chip variant="assist" label={flight.tag}></md-chip><span class="fare-label">one-way · each</span><strong class="fare-price" data-flight-price={flight.id}>{flight.id === 'sunrise' ? '€101' : flight.id === 'swift' ? '€124' : '€90'}</strong></div>
-          <div class="flight-card-main"><div class="flight-time"><strong data-flight-depart={flight.id}>{flight.depart}</strong><span data-flight-origin>LHR</span></div><div class="flight-path"><div class="flight-path-label"><span data-flight-duration={flight.id}>{flight.duration}</span><span>{flight.stops}</span></div><div class="path-line"><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 19-9-6 15-3.1-6.2L2 16Z"/></svg><i></i></div></div><div class="flight-time flight-time--arrival"><strong data-flight-arrive={flight.id}>{flight.arrive}</strong><span data-flight-dest>CDG</span></div><md-button variant={index === 0 ? 'filled' : 'outlined'} size="sm" data-select-flight={flight.id}>{index === 0 ? 'Selected' : 'Select flight'}</md-button></div>
-          {index === 0 && <div class="flight-included"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>Carry-on included</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-5-3 5 3 5-3M7 7l5-3 5 3"/></svg>Lower emissions</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM8 9h8M8 13h5"/></svg>Changes for €35</span></div>}
+          <div class="flight-card-main"><div class="flight-time"><strong data-flight-depart={flight.id}>{flight.depart}</strong><span data-flight-origin>LHR</span></div><div class="flight-path"><div class="flight-path-label"><span data-flight-duration={flight.id}>{flight.duration}</span><span>{flight.stops}</span></div><div class="path-line"><i></i><Icon name="flight" size={14}/><i></i></div></div><div class="flight-time flight-time--arrival"><strong data-flight-arrive={flight.id}>{flight.arrive}</strong><span data-flight-dest>CDG</span></div><md-button variant={index === 0 ? 'filled' : 'outlined'} size="sm" data-select-flight={flight.id}>{index === 0 ? 'Selected' : 'Select flight'}</md-button></div>
+          {index === 0 && <div class="flight-included"><span><Icon name="check" size={13}/>Carry-on included</span><span><Icon name="eco" size={13}/>Lower emissions</span><span><Icon name="edit_calendar" size={13}/>Changes for €35</span></div>}
         </md-card>)}
       </div>
 
       <aside class="trip-aside">
         <md-card variant="outlined" class="ticket-card">
-          <div class="ticket-heading"><span class="ticket-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M4 20.5 28 5l-8.5 22-4.1-9.2L4 20.5Z"/><path d="m15.4 17.8 7.1-6.1"/></svg></span><div><span class="eyebrow">Your trip, at a glance</span><strong>One lovely getaway</strong></div></div>
-          <div class="ticket-route"><div class="ticket-point"><strong data-ticket-origin>LHR</strong><span data-ticket-origin-city>London</span></div><div class="ticket-journey"><span data-ticket-duration>1h 20m</span><div><i></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 16 19-9-6 15-3.1-6.2L2 16Z"/></svg><i></i></div><span>Nonstop</span></div><div class="ticket-point ticket-point--right"><strong data-ticket-dest>CDG</strong><span data-ticket-dest-city>Paris</span></div></div>
+          <div class="ticket-heading"><span class="ticket-icon" aria-hidden="true"><Icon name="near_me" size={24}/></span><div><span class="eyebrow">Your trip, at a glance</span><strong>One lovely getaway</strong></div></div>
+          <div class="ticket-route"><div class="ticket-point"><strong data-ticket-origin>LHR</strong><span data-ticket-origin-city>London</span></div><div class="ticket-journey"><span data-ticket-duration>1h 20m</span><div class="path-line"><i></i><Icon name="flight" size={13}/><i></i></div><span>Nonstop</span></div><div class="ticket-point ticket-point--right"><strong data-ticket-dest>CDG</strong><span data-ticket-dest-city>Paris</span></div></div>
           <md-divider></md-divider>
           <div class="ticket-details"><span>Departure</span><strong data-ticket-date></strong><span>Flight</span><strong data-ticket-flight>Aero Air · AE 204</strong><span>Cabin</span><strong data-ticket-cabin>Economy · 2 travelers</strong></div>
           <md-divider></md-divider>
           <div class="ticket-total"><div><span>Estimated total</span><small>One way · taxes included</small></div><strong data-ticket-total>€202</strong></div>
-          <md-button variant="tonal" full-width data-trip-summary>View trip summary <span slot="trailing-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span></md-button>
-          <p class="preview-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>Preview only. No booking or payment takes place.</p>
+          <md-button variant="tonal" full-width data-trip-summary trailing-icon="chevron_right" mirror-icon aria-label="View trip summary">View trip summary</md-button>
+          <p class="preview-note"><Icon name="info" size={14}/>Preview only. No booking or payment takes place.</p>
         </md-card>
-        <md-card variant="outlined" class="care-card"><span class="care-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s8-4 8-11V5l-8-3-8 3v5c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><strong>Good trips start with care</strong><p>Thoughtful choices, from takeoff to landing.</p></div></md-card>
+        <md-card variant="outlined" class="care-card"><span class="care-icon" aria-hidden="true"><Icon name="verified_user" size={17}/></span><div><strong>Good trips start with care</strong><p>Thoughtful choices, from takeoff to landing.</p></div></md-card>
       </aside>
     </div>
     <p class="flight-status" data-flight-status role="status" aria-live="polite"></p>
@@ -253,15 +255,14 @@ const flights = [
     font: 400 14px/1.45 var(--sl-font, Inter, system-ui, sans-serif);
   }
   .flight-booking * { box-sizing: border-box; }
+  .flight-booking md-button { --md-button-icon-size:18px; }
   .flight-topbar { min-height: 76px; padding: 14px clamp(18px, 3.5vw, 42px); display:flex; align-items:center; justify-content:space-between; gap:18px; border-bottom:1px solid var(--line); background:var(--panel); }
   .airline-mark { display:inline-flex; align-items:center; gap:11px; color:var(--ink); text-decoration:none; }
   .airline-symbol { display:grid; place-items:center; width:40px; height:40px; border-radius:13px; color:var(--bg); background:var(--accent); }
-  .airline-symbol svg { width:27px; height:27px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   .airline-mark strong { display:block; font-size:15px; letter-spacing:.14em; }
   .airline-mark small { display:block; margin-top:1px; color:var(--muted); font-size:11px; }
   .topbar-right { display:flex; align-items:center; gap:10px; }
   .topbar-right md-button { --md-button-label-color:var(--muted); }
-  .topbar-right svg, .search-button svg, .flight-booking [slot="trailing-icon"] svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
   .demo-indicator { display:inline-flex; align-items:center; gap:7px; color:var(--muted); font-size:12px; }
   .demo-indicator i { width:7px; height:7px; border-radius:50%; background:var(--shine); box-shadow:0 0 0 4px color-mix(in srgb,var(--shine) 13%,transparent); }
   .flight-content { padding:clamp(22px,4vw,48px) clamp(18px,4vw,56px) 32px; background:radial-gradient(ellipse at 75% -5%,var(--wash),transparent 40%),var(--bg); }
@@ -275,21 +276,20 @@ const flights = [
   .search-card { display:block; padding:0; overflow:visible; border-color:var(--edge); border-radius:19px; background:var(--panel); --md-card-container-color:var(--panel); --md-card-outline-color:var(--edge); --md-card-container-shape:19px; --md-card-padding:0; box-shadow:0 10px 28px color-mix(in srgb,var(--ink) 5%,transparent); }
   .route-fields { display:grid; grid-template-columns:minmax(155px,1fr) 38px minmax(155px,1fr) 1px minmax(165px,.92fr) minmax(146px,.8fr) auto; align-items:center; gap:13px; padding:17px 18px; }
   .airport-field,.traveler-field { min-width:0; display:grid; gap:5px; }
-  .route-fields md-select { width:100%; --md-select-container-shape:11px; --md-select-container-color:var(--raised); --md-select-outline-color:var(--edge); }
-  .swap-button { width:38px; height:38px; color:var(--accent); --md-icon-button-container-color:var(--wash); --md-icon-button-icon-color:var(--accent); }
-  .swap-button svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .airport-field,.traveler-field,.date-field { align-self:start; }
+  .route-fields md-select { width:100%; --md-text-field-container-shape:11px; }
+  .swap-button { justify-self:center; width:38px; height:38px; --md-icon-button-icon-size:19px; --md-icon-button-container-color:var(--wash); --md-icon-button-icon-color:var(--accent); }
   .field-divider { height:42px; --md-divider-color:var(--line); }
-  .date-field { min-width:0; width:100%; --md-date-picker-field-container-shape:11px; }
+  .date-field { min-width:0; width:100%; --md-date-picker-trigger-max-width:100%; --md-date-picker-field-container-shape:11px; }
   .search-button { min-height:48px; white-space:nowrap; --md-button-container-shape:13px; }
   .cabin-line { display:flex; align-items:center; gap:14px; min-height:56px; padding:10px 19px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
   .cabin-line md-segmented-button-set { max-width:100%; --md-segmented-button-container-color:var(--raised); --md-segmented-button-outline-color:var(--edge); }
   .flex-spacer { flex:1; }
   .flexibility { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; }
-  .flexibility svg { width:15px; height:15px; fill:none; stroke:var(--shine); stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
   .results-head { display:flex; align-items:end; justify-content:space-between; gap:16px; margin:34px 0 16px; }
   .results-head h3 { display:flex; align-items:center; gap:8px; margin:4px 0; font-size:22px; letter-spacing:-.035em; }
   .results-head p { margin:0; color:var(--muted); font-size:12px; }
-  .route-sparkle { color:var(--shine); font-size:15px; }
+  .results-head h3 :global(.home-symbol), .flexibility :global(.home-symbol) { color:var(--shine); }
   .dot-separator { padding-inline:5px; color:var(--edge); }
   .results-head md-segmented-button-set { --md-segmented-button-container-color:var(--panel); --md-segmented-button-outline-color:var(--edge); }
   .results-layout { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(250px,.8fr); gap:18px; align-items:start; }
@@ -322,20 +322,21 @@ const flights = [
   .flight-time--arrival { text-align:right; }
   .flight-path { min-width:0; display:grid; gap:6px; }
   .flight-path-label { display:flex; justify-content:space-between; gap:6px; color:var(--muted); font-size:9px; white-space:nowrap; }
-  .path-line { position:relative; display:flex; align-items:center; gap:5px; height:10px; }
-  .path-line i { z-index:1; width:6px; height:6px; border:1.5px solid var(--accent); border-radius:50%; background:var(--panel); }
-  .path-line i:last-child { background:var(--accent); }
-  .path-line::before { content:''; position:absolute; inset-inline:5px; height:1px; background:var(--edge); }
-  .path-line svg { position:absolute; z-index:2; left:50%; width:14px; height:14px; transform:translateX(-50%); fill:var(--accent); }
+  .path-line { display:flex; align-items:center; width:100%; height:10px; color:var(--accent); }
+  .path-line i { width:6px; height:6px; border:1.5px solid currentColor; border-radius:50%; }
+  .path-line i:first-child { order:-1; }
+  .path-line i:last-child { order:1; background:currentColor; }
+  .path-line::before, .path-line::after { content:''; flex:1; height:1px; background:var(--edge); }
+  .path-line :global(.home-symbol) { margin-inline:4px; transform:rotate(90deg); }
+  .path-line:dir(rtl) :global(.home-symbol) { transform:rotate(-90deg); }
   .flight-card-main md-button { white-space:nowrap; --md-button-container-shape:10px; }
   .flight-included { display:flex; flex-wrap:wrap; gap:8px 18px; padding:9px 17px 12px; border-top:1px dashed var(--line); color:var(--muted); font-size:10px; }
-  .flight-included span { display:inline-flex; align-items:center; gap:5px; }
-  .flight-included svg { width:13px; height:13px; fill:none; stroke:var(--accent); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .flight-included > span { display:inline-flex; align-items:center; gap:5px; }
+  .flight-included :global(.home-symbol) { color:var(--accent); }
   .trip-aside { display:grid; gap:12px; }
   .ticket-card { position:relative; display:grid; gap:16px; padding:19px; border-color:var(--edge); border-radius:17px; background:linear-gradient(145deg,var(--panel),color-mix(in srgb,var(--wash) 44%,var(--panel))); --md-card-container-color:var(--panel); --md-card-outline-color:var(--edge); --md-card-container-shape:17px; --md-card-padding:0; }
   .ticket-heading { display:flex; align-items:center; gap:11px; }
   .ticket-icon { display:grid; place-items:center; width:39px; height:39px; flex:none; border-radius:13px; color:var(--accent); background:var(--wash); }
-  .ticket-icon svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   .ticket-heading .eyebrow { font-size:9px; }
   .ticket-heading strong { display:block; margin-top:3px; font-size:13px; }
   .ticket-route { display:grid; grid-template-columns:auto minmax(80px,1fr) auto; align-items:center; gap:10px; }
@@ -344,10 +345,7 @@ const flights = [
   .ticket-point span { color:var(--muted); font-size:10px; }
   .ticket-point--right { text-align:right; }
   .ticket-journey { display:grid; gap:5px; justify-items:center; color:var(--muted); font-size:9px; white-space:nowrap; }
-  .ticket-journey > div { position:relative; display:flex; align-items:center; justify-content:space-between; width:100%; }
-  .ticket-journey > div::before { content:''; position:absolute; inset-inline:4px; height:1px; background:var(--edge); }
-  .ticket-journey i { z-index:1; width:5px; height:5px; border-radius:50%; background:var(--accent); }
-  .ticket-journey svg { position:absolute; left:50%; width:13px; height:13px; transform:translateX(-50%); fill:var(--accent); }
+  .ticket-journey i { width:5px; height:5px; background:currentColor; }
   .ticket-card md-divider { --md-divider-color:var(--line); }
   .ticket-details { display:grid; grid-template-columns:1fr auto; gap:8px 10px; }
   .ticket-details span { color:var(--muted); font-size:10px; }
@@ -359,17 +357,15 @@ const flights = [
   .ticket-total > strong { color:var(--accent); font-size:24px; letter-spacing:-.045em; }
   .ticket-card > md-button { --md-button-container-shape:11px; }
   .preview-note { display:flex; align-items:start; gap:7px; margin:0; color:var(--muted); font-size:9px; line-height:1.45; }
-  .preview-note svg { flex:none; width:14px; height:14px; fill:none; stroke:var(--muted); stroke-width:1.5; }
   .care-card { display:flex; align-items:center; gap:11px; padding:13px 15px; --md-card-container-color:var(--raised); --md-card-outline-color:var(--line); --md-card-container-shape:15px; --md-card-padding:0; }
   .care-icon { display:grid; place-items:center; width:32px; height:32px; flex:none; border-radius:10px; color:var(--shine); background:color-mix(in srgb,var(--shine) 13%,transparent); }
-  .care-icon svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
   .care-card strong { display:block; font-size:10px; }
   .care-card p { margin:3px 0 0; color:var(--muted); font-size:9px; }
   .flight-status { min-height:0; margin:0; color:var(--muted); font-size:12px; }
   .flight-status:not(:empty) { margin-top:12px; padding:10px 13px; border-radius:10px; color:var(--accent); background:var(--wash); }
   .flight-booking :is(md-button,md-icon-button,md-select,md-segmented-button-set,.date-field):focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-  @media (max-width: 1130px) {
-    .route-fields { grid-template-columns:minmax(0,1fr) 36px minmax(0,1fr) minmax(145px,.8fr); gap:14px; }
+  @media (max-width: 1200px) {
+    .route-fields { grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr) minmax(145px,.8fr); gap:14px; }
     .field-divider { display:none; }
     .search-button { grid-column:4 / -1; grid-row:1 / 3; }
     .airport-field:nth-of-type(2) { grid-column:3; grid-row:1; }
@@ -419,7 +415,8 @@ const flights = [
     .flight-intro h2 { font-size:28px; }
     .flight-intro p { max-width:32ch; font-size:12px; }
     .route-fields { padding:17px 12px 12px; }
-    .airport-field md-select { --md-select-container-shape:9px; }
+    .route-fields md-select { --md-text-field-container-shape:9px; }
+    .date-field { --md-date-picker-field-container-shape:9px; }
     .swap-button { width:34px; height:34px; }
     .flight-card-top { gap:7px; padding-inline:11px; }
     .carrier-mark { width:28px; height:28px; }

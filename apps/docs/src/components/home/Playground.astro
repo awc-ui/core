@@ -20,12 +20,12 @@ const examples = await Promise.all(platforms.map(async platform => ({
 <section class="wrap section-space lab" id="laboratory" aria-labelledby="lab-heading" data-laboratory={laboratory}>
   <div class="section-head">
     <div>
-      <div class="section-tag"><Icon name="lab"/> Laboratory</div>
+      <div class="section-tag"><Icon name="science"/> Laboratory</div>
       <h2 id="lab-heading">Try it in your stack</h2>
       <p>Pick one of {samples.length} components, then switch technologies to copy the code.</p>
     </div>
     <md-button class="text-link" variant="outlined" data-open-lab href={laboratory + '#md-button'}>
-      Open in Laboratory <span slot="trailing-icon"><Icon name="external"/></span>
+      Open in Laboratory <span slot="trailing-icon"><Icon name="north_east"/></span>
     </md-button>
   </div>
   <md-card variant="outlined" full-width class="bench-shell">
@@ -38,7 +38,7 @@ const examples = await Promise.all(platforms.map(async platform => ({
             ))}
           </md-select>
           <md-button variant="text" data-reference href={laboratory + '#md-button'} aria-label="Open md-button in Laboratory">
-            <span data-tag>md-button</span><span slot="trailing-icon"><Icon name="external" size={15}/></span>
+            <span data-tag>md-button</span><span slot="trailing-icon"><Icon name="north_east" size={15}/></span>
           </md-button>
         </div>
         <div class="canvas" aria-label="Live web preview">
@@ -67,7 +67,7 @@ const examples = await Promise.all(platforms.map(async platform => ({
               <span class="technology-value">
                 {examples.map(({id},index) => <span data-language-icon={id} hidden={index !== 0} set:html={platformIcons[id]}/>)}
                 {examples.map(({id,label},index) => <span data-platform-label={id} hidden={index !== 0}>{label}</span>)}
-                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7 10h10l-5 5z"/></svg>
+                <Icon name="arrow_drop_down" size={24}/>
               </span>
             </md-button>
             <md-menu id="technology-menu" data-platform-menu anchor="platform-trigger" placement="bottom-start" match-anchor-width responsive max-height="416">
@@ -79,18 +79,20 @@ const examples = await Promise.all(platforms.map(async platform => ({
             </md-menu>
           </div>
           <md-button variant="text" class="copy-code" data-copy-code>
-            <span slot="leading-icon"><Icon name="copy" size={16}/><Icon name="check" size={16}/></span>Copy code
+            <span slot="leading-icon"><Icon name="content_copy" size={16}/><Icon name="check" size={16}/></span>Copy code
           </md-button>
         </div>
-        {examples.map(({id, file, source, guide, note, install},idx) => (
+        {examples.map(({id, file, source, guide, note, install, href},idx) => (
           <div class="language" data-language={id} hidden={idx !== 0}>
-            <div class="filename">{file}</div>
+            <div class="filename">{file}
+              {id === 'blazor' && <a class="nuget-link" href={href}>Available on NuGet <Icon name="north_east" size={14}/></a>}
+            </div>
             <div class="source" set:html={source}/>
             <div class="setup">
               {install ? <md-button variant="text" class="copy-command" data-copy={install} aria-label={'Copy '+install} title={note}>
-                <span>{install}</span><span slot="trailing-icon"><Icon name="copy" size={16}/><Icon name="check" size={16}/></span>
+                <span>{install}</span><span slot="trailing-icon"><Icon name="content_copy" size={16}/><Icon name="check" size={16}/></span>
               </md-button> : <span>{note}</span>}
-              {guide && <md-button variant="text" class="text-link" href={guide}>Setup <span slot="trailing-icon"><Icon name="arrow" size={16}/></span></md-button>}
+              {guide && <md-button variant="text" class="text-link" href={guide}>Setup <span slot="trailing-icon"><Icon name="arrow_forward" size={16}/></span></md-button>}
             </div>
           </div>
         ))}

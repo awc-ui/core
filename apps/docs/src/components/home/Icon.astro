@@ -1,44 +1,44 @@
 ---
-const paths = {
-  home: 'M3 11 12 3l9 8v10h-6v-7H9v7H3z',
-  pivot: 'M3 3h7v7H3zM14 5h6v6m0-6-7 7M5 14v6h6m3-4h7m-7 4h7',
-  pulse: 'M2 12h5l3-9 4 18 3-9h5',
-  pin: 'm14 3 7 7-3 1-4 5-1 5L3 11l5-1 5-4zM8 16l-5 5',
-  download: 'M12 3v13m-5-5 5 5 5-5M3 16v5h18v-5',
-  verified: 'm12 2 3 2 4-.1L20 8l2 3.8-2 3.2-1 4-4-.1-3 3-3-3-4 .1-1-4-2-3.2L4 8l1-4.1L9 4zM8 12l2.5 2.5 5.5-6',
-  infinity: 'M12 12c-2-3-3.6-5-6-5a5 5 0 0 0 0 10c4.8 0 7.2-10 12-10a5 5 0 0 1 0 10c-2.4 0-4-2-6-5Z',
-  accessible: 'M14 4a2 2 0 1 1-4 0 2 2 0 0 1 4 0ZM3 8q9 2 18 0M12 9v5m0 0-4 7m4-7 4 7',
-  palette: 'M12 3a9 9 0 0 0 0 18c1.7 0 2.2-1.6 1.4-2.7-1.3-1.7-.5-3.3 1.4-3.3H17c2.6 0 4-2 4-4.3C21 6.4 17 3 12 3ZM7.5 11h.2M10 7.6h.2m3.7 0h.2m2.5 3.2h.2',
-  arrow: 'M4 12h16m-7-7 7 7-7 7',
-  external: 'M6 18 18 6M6 6h12v12',
-  chevron: 'm9 6 6 6-6 6',
-  copy: 'M8 8h12v13H8zM15 5V3H4v13h1',
-  check: 'm4 12 5 5L20 6',
-  moon: 'M20.5 13A9 9 0 0 1 11 3a9 9 0 1 0 9.5 10Z',
-  sun: 'M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42M16.5 12a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0Z',
-  menu: 'M3 6h18M3 12h18M3 18h18',
-  close: 'M5 5l14 14m0-14L5 19',
-  lab: 'M9 3h6m-5 0v6L3.8 18.1A1.9 1.9 0 0 0 5.4 21h13.2a1.9 1.9 0 0 0 1.6-2.9L14 9V3M7 14c4-3 6 3 10 0',
-  layers: 'm2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5',
-  route: 'M5 8v8a3.5 3.5 0 1 0 7 0V8a3.5 3.5 0 1 1 7 0v8M8 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm14 14a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
-  app: 'M3 4h18v16H3zM3 9h18M11 9v11',
-  grid: 'M3 4h18v16H3zM3 9h18M3 14.5h18M9 9v11m6-11v11',
-  formula: 'M14 4c-3-2-5 0-5.5 3L6 17c-.5 2-1.5 4-4 3M5 10h8m0 3 7 7m0-7-7 7',
-  fill: 'M14 18H4V4h14v10m-3 1h6v6h-6zM8 8l5 5m0-4v4H9',
-  filter: 'M3 6h5m5 0h8M3 12h10m5 0h3M3 18h2m5 0h11M8 4h5v4H8zM13 10h5v4h-5zM5 16h5v4H5z',
-  calendar: 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2',
-  chart: 'M3 3v18h18M6 15l5-6 4 3 6-8',
-  chat: 'M3 4h18v13H8l-5 4Z M7 9h10M7 12h6',
-  carousel: 'M7 4h10v16H7zM3 7v10M21 7v10',
-  code: 'm7 6-6 6 6 6M17 6l6 6-6 6m-3-15-4 18',
-  upload: 'M12 16V3m-6 6 6-6 6 6M3 15v5h18v-5',
-  tree: 'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4',
-  viewer: 'M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
-  spark: 'M10 4c1 6 2 7 8 8-6 1-7 2-8 8-1-6-2-7-8-8 6-1 7-2 8-8Zm9-3v6m-3-3h6m-2 12v5m-2.5-2.5h5',
-};
-interface Props { name: keyof typeof paths; size?: number }
-const { name, size = 18 } = Astro.props;
+interface Props {
+  /** Google Material Symbols Outlined ligature. */
+  name: string;
+  size?: number | string;
+  class?: string;
+}
+
+const { name, size = 18, class: className } = Astro.props;
 ---
-<svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <path d={paths[name]} />
-</svg>
+<span
+  class:list={['home-symbol', 'material-symbols-outlined', className]}
+  aria-hidden="true"
+  style={{ fontSize: typeof size === 'number' ? size + 'px' : size }}
+>{name}</span>
+
+<style>
+  /* Standalone pages also use this component without the docs font links. */
+  @font-face {
+    font-family: 'AWC Local Symbols';
+    src: url('/laboratory/fonts/material-symbols-outlined.woff2') format('woff2');
+    font-display: block;
+    font-weight: 100 700;
+  }
+
+  .home-symbol {
+    display: inline-block;
+    flex: none;
+    width: 1em;
+    height: 1em;
+    overflow: hidden;
+    vertical-align: middle;
+    font-family: 'Material Symbols Outlined', 'AWC Local Symbols';
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    direction: ltr;
+    font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+  }
+</style>

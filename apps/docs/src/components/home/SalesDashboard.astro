@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+
 const categories = [
   { id: 'apparel', label: 'Apparel', color: 'primary', share: 0.31 },
   { id: 'home', label: 'Home', color: 'secondary', share: 0.24 },
@@ -19,7 +21,7 @@ const orders = [
 <div class="sales-dashboard" data-sales-dashboard>
   <header class="sales-toolbar">
     <div class="sales-brand">
-      <span class="sales-brand-icon" aria-hidden="true"><svg class="sales-icon" viewBox="0 0 24 24"><path d="M3 10.5h18l-1.6-6H4.6L3 10.5Z"/><path d="M4 10.5v9h16v-9M9 19.5v-6h6v6M3 10.5c0 1.4 1 2.5 2.3 2.5s2.3-1.1 2.3-2.5c0 1.4 1 2.5 2.4 2.5s2.4-1.1 2.4-2.5c0 1.4 1 2.5 2.4 2.5s2.4-1.1 2.4-2.5c0 1.4 1 2.5 2.3 2.5s2.3-1.1 2.3-2.5"/></svg></span>
+      <span class="sales-brand-icon" aria-hidden="true"><Icon name="storefront" size={18}/></span>
       <div><strong>Northstar</strong><span>Sales overview</span></div>
     </div>
       <div class="sales-controls">
@@ -39,33 +41,33 @@ const orders = [
 
   <div class="sales-content">
     <div class="sales-heading">
-      <div><h3>Good morning, Alex <span aria-hidden="true">✦</span></h3><p><span data-range-name>Last 7 days</span><i>·</i><span data-range-dates>Jun 10–16, 2025</span></p></div>
+      <div><h3>Good morning, Alex <Icon name="auto_awesome" size={15}/></h3><p><span data-range-name>Last 7 days</span><i>·</i><span data-range-dates>Jun 10–16, 2025</span></p></div>
       <div class="sales-updated"><span class="sales-live-dot"></span><span>Updated just now</span></div>
     </div>
 
     <section class="sales-metrics" aria-label="Sales performance">
       <md-card variant="outlined" class="sales-metric sales-metric--revenue">
-        <div class="metric-top"><span>Total revenue</span><svg class="sales-icon metric-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 15h3"/><path d="M16 12.5c-.9-.8-2.6-.4-2.6.7 0 1.2 2.6.8 2.6 2 0 1-1.6 1.5-2.7.7M14.7 11.6v5.1"/></svg></div>
+        <div class="metric-top"><span>Total revenue</span><Icon name="payments" size={17}/></div>
         <strong data-metric="revenue">$127,100</strong>
-        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="revenue" label="↑ 12.8%"></md-chip><span>vs. previous period</span></div>
+        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="revenue" icon="arrow_upward" label="12.8%"></md-chip><span>vs. previous period</span></div>
         <md-sparkline data-spark="revenue" variant="area" color="primary" height="28px" show-tooltip="false" aria-label="Revenue trend"></md-sparkline>
       </md-card>
       <md-card variant="outlined" class="sales-metric">
-        <div class="metric-top"><span>Orders</span><svg class="sales-icon metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1.2 12H3.8L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></div>
+        <div class="metric-top"><span>Orders</span><Icon name="shopping_bag" size={17}/></div>
         <strong data-metric="orders">1,344</strong>
-        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="orders" label="↑ 8.2%"></md-chip><span>vs. previous period</span></div>
+        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="orders" icon="arrow_upward" label="8.2%"></md-chip><span>vs. previous period</span></div>
         <md-sparkline data-spark="orders" variant="line" color="secondary" height="28px" show-tooltip="false" aria-label="Orders trend"></md-sparkline>
       </md-card>
       <md-card variant="outlined" class="sales-metric">
-        <div class="metric-top"><span>Avg. order value</span><svg class="sales-icon metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-3-1.8-3 1.8-3-1.8-3 1.8v-17Z"/><path d="M9 8h6M9 11.5h6M9 15h3"/></svg></div>
+        <div class="metric-top"><span>Avg. order value</span><Icon name="receipt_long" size={17}/></div>
         <strong data-metric="average">$94.57</strong>
-        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="average" label="↑ 4.3%"></md-chip><span>vs. previous period</span></div>
+        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="average" icon="arrow_upward" label="4.3%"></md-chip><span>vs. previous period</span></div>
         <md-sparkline data-spark="average" variant="line" color="tertiary" height="28px" show-tooltip="false" aria-label="Average order value trend"></md-sparkline>
       </md-card>
       <md-card variant="outlined" class="sales-metric">
-        <div class="metric-top"><span>Conversion</span><svg class="sales-icon metric-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 11 11-5 .6 2.8 5-2.4 1.3-2.8-5L6 20 5 3Z"/><path d="m16.5 4 .5-2M20 8l2-1M18.5 12l2 1"/></svg></div>
+        <div class="metric-top"><span>Conversion</span><Icon name="ads_click" size={17}/></div>
         <strong data-metric="conversion">3.42%</strong>
-        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="conversion" label="↑ 0.4 pp"></md-chip><span>vs. previous period</span></div>
+        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="conversion" icon="arrow_upward" label="0.4 pp"></md-chip><span>vs. previous period</span></div>
         <md-sparkline data-spark="conversion" variant="line" color="success" height="28px" show-tooltip="false" aria-label="Conversion trend"></md-sparkline>
       </md-card>
     </section>
@@ -76,7 +78,7 @@ const orders = [
           <div><span class="panel-kicker">Performance</span></div>
           <label class="compare-control"><md-switch data-compare selected density="-3" aria-label="Compare with previous period"></md-switch><span>Compare</span></label>
         </div>
-        <div class="chart-summary"><strong data-chart-total>$127.1k</strong><span><b data-chart-delta>↑ 12.8%</b><i>vs. previous period</i></span></div>
+        <div class="chart-summary"><strong data-chart-total>$127.1k</strong><span><b><Icon name="arrow_upward" size={14}/><span class="sales-sr-only">Up </span><span data-chart-delta>12.8%</span></b><i>vs. previous period</i></span></div>
         <md-area-chart data-revenue-chart label="Revenue over time" height="190px" curve="monotone" stack="none" grid="horizontal" legend="none" tooltip="axis"></md-area-chart>
         <div class="chart-legend"><span><i class="legend-dot legend-dot--current"></i>This period</span><span data-previous-legend><i class="legend-dot legend-dot--previous"></i>Previous period</span><span class="chart-unit">USD</span></div>
       </md-card>
@@ -229,18 +231,19 @@ const orders = [
       dashboard.querySelector<HTMLElement>('[data-metric="conversion"]')!.textContent = `${(current.conversion * channelData.conversion).toFixed(2)}%`;
       const averageGrowth = ((1 + current.growth / 100) / (1 + current.orderGrowth / 100) - 1) * 100;
       const trendLabels: Record<string, string> = {
-        revenue: `↑ ${current.growth.toFixed(1)}%`,
-        orders: `↑ ${current.orderGrowth.toFixed(1)}%`,
-        average: `↑ ${averageGrowth.toFixed(1)}%`,
-        conversion: `↑ ${current.conversionDelta.toFixed(1)} pp`,
+        revenue: `${current.growth.toFixed(1)}%`,
+        orders: `${current.orderGrowth.toFixed(1)}%`,
+        average: `${averageGrowth.toFixed(1)}%`,
+        conversion: `${current.conversionDelta.toFixed(1)} pp`,
       };
       dashboard.querySelectorAll<HTMLElement & { label?: string }>('[data-trend]').forEach(chip => {
         const label = trendLabels[chip.dataset.trend || ''] || '';
         chip.label = label;
         chip.setAttribute('label', label);
+        chip.setAttribute('aria-label', `Up ${label}`);
       });
       dashboard.querySelector<HTMLElement>('[data-chart-total]')!.textContent = compact.format(revenue);
-      dashboard.querySelector<HTMLElement>('[data-chart-delta]')!.textContent = `↑ ${comparison.toFixed(1)}%`;
+      dashboard.querySelector<HTMLElement>('[data-chart-delta]')!.textContent = `${comparison.toFixed(1)}%`;
       dashboard.querySelector<HTMLElement>('[data-mix-total]')!.textContent = compact.format(revenue);
 
       if (area) {
@@ -344,7 +347,8 @@ const orders = [
     --md-sys-color-secondary-container: color-mix(in srgb, var(--green) 18%, var(--panel));
     --md-sys-color-on-secondary-container: var(--ink);
     --md-sys-color-tertiary: var(--shine);
-    --md-sys-color-success: light-dark(#155ca6,#71b8ff);
+    /* Canvas needs a concrete color when reading the token from computed styles. */
+    --md-sys-color-success: #71b8ff;
     --md-sys-color-surface: var(--panel);
     --md-sys-color-surface-container: var(--panel);
     --md-sys-color-surface-container-low: var(--bg);
@@ -362,6 +366,7 @@ const orders = [
     line-height: 1.45;
     container-type: inline-size;
   }
+  :global(html[data-theme="light"]) .sales-dashboard { --md-sys-color-success: #155ca6; }
   .sales-toolbar, .sales-brand, .sales-controls, .sales-heading, .metric-top, .metric-bottom, .panel-heading, .chart-summary, .chart-legend, .category-row, .sales-updated, .compare-control {
     display: flex;
     align-items: center;
@@ -369,8 +374,6 @@ const orders = [
   .sales-toolbar { min-width: 0; justify-content: space-between; gap: 10px; }
   .sales-brand { gap: 9px; flex: none; }
   .sales-brand-icon { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 10px; color: var(--button-ink); background: var(--button); }
-  .sales-icon { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
-  .metric-icon { width: 17px; height: 17px; }
   .sales-brand > div { display: grid; line-height: 1.15; }
   .sales-brand strong { font-size: 15px; letter-spacing: -.02em; }
   .sales-brand > div > span { margin-top: 3px; color: var(--muted); font-size: 11px; }
@@ -380,7 +383,7 @@ const orders = [
   .sales-content { display: grid; gap: 18px; min-width: 0; }
   .sales-heading { justify-content: space-between; gap: 12px; }
   .sales-heading h3 { font-size: 20px; font-weight: 680; letter-spacing: -.035em; }
-  .sales-heading h3 span { color: var(--shine); font-size: 13px; }
+  .sales-heading h3 :global(.home-symbol) { color: var(--shine); }
   .sales-heading p { display: flex; align-items: center; flex-wrap: nowrap; gap: 6px; padding-top: 3px; color: var(--muted); font-size: 12px; white-space: nowrap; }
   .sales-heading p i { padding-inline: 3px; font-style: normal; color: var(--quiet); }
   .sales-updated { gap: 8px; color: var(--muted); font-size: 12px; white-space: nowrap; }
@@ -389,11 +392,11 @@ const orders = [
   .sales-dashboard md-card { min-width: 0; --md-card-container-color: var(--panel); --md-card-outline-color: var(--edge); --md-card-container-shape: 13px; --md-card-padding: 0; }
   .sales-metric { position: relative; display: grid; align-content: start; gap: 5px; min-height: 134px; padding: 18px 20px 14px !important; overflow: hidden; }
   .metric-top { justify-content: space-between; color: var(--muted); font-size: 12px; }
-  .metric-top .sales-icon { color: var(--quiet); }
+  .metric-top :global(.home-symbol) { color: var(--quiet); }
   .sales-metric > strong { padding-top: 2px; font-size: clamp(21px, 2.1cqi, 29px); line-height: 1.15; letter-spacing: -.055em; font-weight: 680; font-variant-numeric: tabular-nums; }
   .metric-bottom { gap: 8px; min-width: 0; color: var(--muted); font-size: 11px; white-space: nowrap; }
   .metric-bottom > span { overflow: hidden; text-overflow: ellipsis; }
-  .metric-bottom md-chip { flex: none; --md-chip-container-color: color-mix(in srgb, var(--green) 14%, var(--panel)); --md-chip-label-color: var(--green); --md-chip-container-height: 21px; }
+  .metric-bottom md-chip { flex: none; --md-chip-icon-size: 14px; --md-chip-icon-color: var(--green); --md-chip-container-color: color-mix(in srgb, var(--green) 14%, var(--panel)); --md-chip-label-color: var(--green); --md-chip-container-height: 21px; }
   .sales-metric md-sparkline { display: block; width: 100%; height: 30px; margin-top: 3px; opacity: .8; }
   .sales-charts { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, .98fr); gap: 20px; min-width: 0; }
   .sales-panel { min-width: 0; padding: 22px 24px !important; }
@@ -405,7 +408,8 @@ const orders = [
   .compare-control md-switch { --md-switch-track-width: 29px; --md-switch-track-height: 16px; --md-switch-thumb-size: 11px; }
   .chart-summary { gap: 12px; padding: 8px 0 0; }
   .chart-summary strong { font-size: 20px; line-height: 1.1; font-weight: 660; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
-  .chart-summary > span { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 6px; color: var(--green); font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .chart-summary > span { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; color: var(--green); font-size: 11px; font-weight: 600; white-space: nowrap; }
+  .chart-summary b { display: inline-flex; align-items: center; gap: 2px; }
   .chart-summary i { color: var(--muted); font-style: normal; font-weight: 450; }
   .sales-revenue md-area-chart { display: block; width: 100%; min-width: 0; --md-area-chart-block-size: 196px; --md-area-chart-aspect-ratio: auto; --md-area-chart-background: transparent; --md-area-chart-padding: 0px; --md-area-chart-shape: 0px; }
   .chart-legend { gap: 16px; min-height: 22px; color: var(--muted); font-size: 11px; }
@@ -446,7 +450,7 @@ const orders = [
   .orders-table :global(.order-time) { display: block; margin-top: 2px; color: var(--quiet); font-size: 10px; }
   .orders-table :global(.customer-name) { vertical-align: middle; }
   .orders-table md-chip { --md-chip-container-color: color-mix(in srgb, var(--green) 13%, var(--panel)); --md-chip-label-color: var(--green); --md-chip-container-height: 17px; }
-  .sales-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .sales-status, .sales-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   @container (max-width: 1050px) {
     .metric-bottom > span { display: none; }

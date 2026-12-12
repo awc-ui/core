@@ -19,7 +19,7 @@ import { CHART_DATA_TAGS, renderChartDataEditor, bindChartDataEditor } from './c
 import { createStudioUI, createCoverageUI } from './studio-ui.js';
 import { createAIInstructionsUI } from './ai-instructions-ui.js';
 import { createComponentNavigation, filterDocumentationNavigation } from './component-navigation-ui.js';
-import { initializePreviewFrame } from './preview-frame.js';
+import { initializePreviewFrame, mountPreviewFrame } from './preview-frame.js';
 import { updateWebPreviewSize } from './canvas-tools.js';
 import { storybookStoryUrl } from './storybook-links.js';
 import { setButtonSelection } from './button-configuration.js';
@@ -71,8 +71,29 @@ async function loadComponentDocumentation(component) {
   try {
     const reference = await componentReference(component.tag);
     Object.assign(component, mergeComponentDocumentation(component, {}, reference), { documentationLoaded: true });
-    if (state.selected === component) renderProperties();
   } catch { documentationRequests.delete(component.tag); }
+}
+async function showComponentProperties(component) {
+  // Enrich the manifest in parallel with the preview. Commit the panels once,
+  // and don't let a slow reference request block the controls indefinitely.
+  const generation = state.previewGeneration;
+  const panels = [$('#props-controls'), $('#css-controls'), $('#usage-docs')];
+  for (const panel of panels) panel.inert = true;
+  function show() {
+    if (generation !== state.previewGeneration) return;
+    for (const panel of panels) panel.inert = false;
+    renderProperties();
+  }
+  const fallback = setTimeout(show, 500);
+  await loadComponentDocumentation(component);
+  clearTimeout(fallback);
+  if (generation !== state.previewGeneration) return;
+  if (panels[0].inert) show();
+  else if (component.documentationLoaded) {
+    // The fallback already exposed the editable controls. Reconcile only the
+    // supplementary examples (such as typed event payloads) in place.
+    documentationUI.renderUsage({ frameworkOnly: true });
+  }
 }
 async function getJSON(url) { const response = await fetch(url); if (!response.ok) throw new Error(`${response.status} ${url}`); return response.json(); }
 
@@ -183,16 +204,15 @@ function selectComponent(pageId) {
     storyLink.setAttribute('aria-label', storyLink.title + ' (opens in a new tab)');
   }
   text('#props-count', component.properties.length); text('#findings-count', portabilityFindings(component).total); text('#event-count', '0');
-  renderNavigation(); renderPreview(); renderProperties(); renderEvents(); if (state.docSection === 'coverage') void coverageUI.load();
+  renderNavigation(); renderPreview(); void showComponentProperties(component); renderEvents(); if (state.docSection === 'coverage') void coverageUI.load();
   if (state.docSection === 'reference') void apiUI.show(tag, state.components);
   if (state.docSection === 'ai') void aiInstructionsUI.load();
-  void loadComponentDocumentation(component);
 }
 function renderPreview() {
   state.previewCleanup?.(); state.previewCleanup = null;
   state.previewObserver?.disconnect(); state.previewDocument = null;
   const generation = state.previewGeneration = (state.previewGeneration || 0) + 1;
-  const root = $('#preview-content'); root.replaceChildren(); state.target = null;
+  const root = $('#preview-content'); state.target = null;
   text('.props-hint', state.chartRecipe ? state.chartRecipe.note + ' settings appear first. Edits update the chart and code.'
     : 'Explore every property. Changes update the component and usage code.');
   if (!state.ready) { root.innerHTML = '<div class="load-error">Web runtime unavailable. Build <code>@awc-ui/core</code> and reload.</div>'; return; }
@@ -204,7 +224,7 @@ function renderPreview() {
     isCurrent: () => generation === state.previewGeneration && state.platform === 'web',
     onDocument: doc => {
       state.previewDocument = doc;
-      studioUI.applyTheme(); studioUI.applyCanvas();
+      studioUI.applyPreviewTheme(); studioUI.applyCanvas();
     },
     onReady: doc => {
       const canvas = doc.querySelector('#preview-content');
@@ -217,11 +237,14 @@ function renderPreview() {
       state.previewCleanup = recipe.setup?.(canvas); documentationUI.applyOverrides();
       for (const name of new Set(['click', ...(tag === 'md-segmented-button' ? ['mdChange'] : []), ...(state.selected.events || []).map(event => event.name), ...(recipe.events || [])])) canvas.addEventListener(name, recordEvent);
       canvas.addEventListener('click', event => { if (event.composedPath().some(element => element?.tagName === 'A')) event.preventDefault(); });
+    },
+    onVisible: doc => {
+      root.querySelector('iframe[aria-hidden="true"]')?.remove();
+      const canvas = doc.querySelector('#preview-content');
       const resizePreview = () => updateWebPreviewSize({ tag, canvas, frame, applyCanvas: () => studioUI.applyCanvas() });
       state.previewObserver = new ResizeObserver(resizePreview);
       state.previewObserver.observe(canvas.querySelector('.demo'));
       resizePreview();
-      renderProperties(); studioUI.applyCanvas();
     },
     onError: error => {
       state.previewObserver?.disconnect(); state.previewObserver = null;
@@ -230,10 +253,8 @@ function renderPreview() {
       studioUI.applyCanvas();
     },
   });
-  // Wrap before insertion: moving a mounted iframe would reload its component.
-  const viewportShell = document.createElement('div'); viewportShell.className = 'canvas-viewport-shell';
-  const viewportScene = document.createElement('div'); viewportScene.className = 'canvas-viewport-scale';
-  viewportScene.append(frame); viewportShell.append(viewportScene); root.append(viewportShell); studioUI.applyCanvas();
+  mountPreviewFrame(root, frame);
+  studioUI.applyCanvas();
   text('#preview-caption', 'AWC web component · live browser rendering'); text('#recipe-status', recipe.note);
 }
 
@@ -374,7 +395,7 @@ function syncReferenceState() {
   documentationUI.updateSnippet();
 }
 function recordEvent(event) {
-  if (state.platform !== 'web') return;
+  if (state.platform !== 'web' || event.currentTarget.ownerDocument !== state.previewDocument) return;
   if (event.target === state.target && ['mdOpen', 'mdClose'].includes(event.type)) {
     if (setOverlayOpen(state, event.type === 'mdOpen')) {
       const input = $('#prop-open');

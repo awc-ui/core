@@ -51,12 +51,12 @@ const steps = [
         <md-card variant="outlined" full-width>
           <pre><code>{code}</code></pre>
           <md-button data-command={code} variant="tonal" aria-label={'Copy ' + file}>
-            <span slot="leading-icon"><Icon name="copy" size={16}/></span>Copy
+            <span slot="leading-icon"><Icon name="content_copy" size={16}/></span>Copy
           </md-button>
         </md-card>
       </section>)}
       <p id="copy-result" role="status"></p>
-      <md-button variant="filled" href="/laboratory/?technology=android&section=start&guide=getting-started-installation">Android setup guide <span slot="trailing-icon"><Icon name="arrow" size={18}/></span></md-button>
+      <md-button variant="filled" href="/laboratory/?technology=android&section=start&guide=getting-started-installation">Android setup guide <span slot="trailing-icon"><Icon name="arrow_forward" size={18}/></span></md-button>
       <nav aria-label="Maven artifacts">
         <a href={artifact + '.aar'}>Android library</a>
         <a href={artifact + '-sources.jar'}>Sources</a>

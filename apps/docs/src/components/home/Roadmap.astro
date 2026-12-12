@@ -2,17 +2,17 @@
 import Icon from './Icon.astro';
 
 const active = [
-  { title: 'Grid-Pro', icon: 'grid' },
-  { title: 'Scheduler-Pro', icon: 'calendar' },
+  { title: 'Grid-Pro', icon: 'table_chart' },
+  { title: 'Scheduler-Pro', icon: 'calendar_month' },
 ] as const;
 const next = [
-  { title: 'Carousel', icon: 'carousel', paid: false },
+  { title: 'Carousel', icon: 'view_carousel', paid: false },
   { title: 'API prefix migration', icon: 'code', paid: false },
-  { title: 'Charts-Pro', icon: 'chart', paid: true },
+  { title: 'Charts-Pro', icon: 'insert_chart', paid: true },
   { title: 'Chat-Pro', icon: 'chat', paid: true },
   { title: 'Uploader-Pro', icon: 'upload', paid: true },
-  { title: 'Tree-Pro', icon: 'tree', paid: true },
-  { title: 'Viewer-Pro', icon: 'viewer', paid: true },
+  { title: 'Tree-Pro', icon: 'account_tree', paid: true },
+  { title: 'Viewer-Pro', icon: 'visibility', paid: true },
 ] as const;
 ---
 <section id="roadmap" class="roadmap" aria-labelledby="roadmap-title">
@@ -22,7 +22,7 @@ const next = [
         <div class="section-tag"><Icon name="route"/>Roadmap</div>
         <h2 id="roadmap-title">What’s next for AWC UI</h2>
       </div>
-      <md-button variant="text" class="text-link" href="https://github.com/awc-ui/core/issues">Discuss on GitHub<span slot="trailing-icon"><Icon name="external"/></span></md-button>
+      <md-button variant="text" class="text-link" href="https://github.com/awc-ui/core/issues">Discuss on GitHub<span slot="trailing-icon"><Icon name="north_east"/></span></md-button>
     </div>
     <div class="milestones">
       <div class="building">
@@ -34,7 +34,7 @@ const next = [
             </li>
           )}
         </ul>
-        <md-button variant="text" class="text-link" href="#waitlist">Grid-Pro waitlist<span slot="trailing-icon"><Icon name="arrow"/></span></md-button>
+        <md-button variant="text" class="text-link" href="#waitlist">Grid-Pro waitlist<span slot="trailing-icon"><Icon name="arrow_forward"/></span></md-button>
       </div>
       <div class="upcoming">
         <h3>Next</h3>

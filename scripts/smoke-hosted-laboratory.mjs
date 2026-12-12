@@ -76,6 +76,38 @@ try {
     }
     console.log(id, 'live component and example passed');
   }
+  // Sample the painted preview while navigating, including an interrupted
+  // selection. A blank canvas between two successful renders is a regression.
+  await page.evaluate(() => {
+    const root = document.querySelector('#preview-content');
+    let active = true;
+    const failures = [];
+    const sample = () => {
+      if (!active) return;
+      const frames = [...root.querySelectorAll('iframe')];
+      const visible = frames.filter(frame => frame.checkVisibility({ visibilityProperty: true }) &&
+        frame.contentDocument?.querySelector('#preview-content .demo'));
+      if (visible.length !== 1 || frames.length > 2) failures.push(location.hash);
+      requestAnimationFrame(sample);
+    };
+    window.stopPreviewSampling = () => { active = false; return failures; };
+    sample();
+  });
+  for (const tag of ['md-switch', 'md-button']) {
+    if (tag === 'md-button') {
+      await page.evaluate(() => { location.hash = 'md-checkbox'; });
+      await page.waitForFunction(() => document.querySelector('#tag-label').textContent === 'md-checkbox');
+    }
+    await page.locator(`#component-list [data-tag="${tag}"]`).click();
+    await page.waitForFunction(tag => {
+      const frame = document.querySelector('#component-frame:not([aria-busy])');
+      return frame?.contentDocument?.querySelector(tag + '.hydrated') &&
+        document.querySelectorAll('#preview-content iframe').length === 1 &&
+        !document.querySelector('#props-controls').inert;
+    }, tag);
+  }
+  assert.deepEqual(await page.evaluate(() => window.stopPreviewSampling()), []);
+  console.log('Continuous preview during component changes passed.');
   for (const [id, selector] of [['api-reference', '#api-reference-panel'], ['coverage', '#coverage-panel .coverage-body'], ['ai-instructions', '#ai-instructions-panel .ai-instructions-code']]) {
     await page.locator('#' + id + '-tab').click();
     await page.locator(selector).first().waitFor();
@@ -92,6 +124,21 @@ try {
     else {
       await page.locator('#install-' + id).click();
       await page.locator(selector).waitFor();
+    }
+    const install = page.locator('#installation-panel [data-guide-step="0"]');
+    if (id === 'swiftui') {
+      assert.match(await install.innerText(), /Swift Package Manager/);
+      assert.ok((await install.textContent()).includes('https://github.com/awc-ui/swiftui.git'));
+    }
+    if (id === 'android') {
+      assert.ok((await install.textContent()).includes('https://awc-ui.dev/maven'));
+      assert.ok((await install.textContent()).includes('implementation("dev.awc-ui:compose:'));
+    }
+    if (id === 'blazor') {
+      assert.match(await install.innerText(), /dotnet new blazor/);
+      await install.locator('md-segmented-button[value="existing"]').click();
+      await page.waitForFunction(() => document.querySelector('#installation-panel pre').textContent.startsWith('dotnet add package AWCUI.Blazor'));
+      assert.doesNotMatch(await install.innerText(), /dotnet new|pack:dotnet|artifacts\/packages/);
     }
     console.log(id, 'setup guide passed');
   }

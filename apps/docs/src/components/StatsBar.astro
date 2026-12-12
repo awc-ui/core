@@ -1,4 +1,5 @@
 ---
+import Icon from "./home/Icon.astro";
 import stats from "../data/stats.json";
 import { platforms } from "../data/home-platforms";
 
@@ -46,20 +47,13 @@ const items = [
     label: "WCAG 2.1",
   },
 ];
-const icons: Record<string, string> = {
-  widgets: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
-  verified: "M12 3 20 6v5c0 5-3.4 8.3-8 10-4.6-1.7-8-5-8-10V6l8-3Zm-4 9 2.5 2.5L16 9",
-  package_2: "m12 3 9 5-9 5-9-5 9-5Zm-9 5v9l9 5 9-5V8M12 13v9",
-  deployed_code: "M4 5h16v11H4zM8 20h8m-4-4v4M8 9l2 2 4-4",
-  accessibility_new: "M12 4a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM4 7h16M12 7v5m0 0-5 8m5-8 5 8",
-};
 ---
 
 <section class="awc-stats" aria-label="AWC UI at a glance">
   <div class="awc-stats__inner wrap">
     {items.map((item) => (
       <md-card variant="outlined" full-height class={`awc-stat awc-stat--${item.tone}`} data-awc-stat>
-        <div class="awc-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={icons[item.icon]}/></svg></div>
+        <div class="awc-stat__icon" aria-hidden="true"><Icon name={item.icon} size={21}/></div>
         <div class="awc-stat__copy">
           <div
             class="awc-stat__value"
@@ -130,7 +124,6 @@ const icons: Record<string, string> = {
   .awc-stat__icon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; color: var(--accent); background: color-mix(in srgb,var(--accent) 18%,var(--panel)); }
   .awc-stat--secondary .awc-stat__icon { color: var(--ink); background: color-mix(in srgb,var(--muted) 24%,var(--panel)); }
   .awc-stat--tertiary .awc-stat__icon { color: var(--shine); background: color-mix(in srgb,var(--shine) 18%,var(--panel)); }
-  .awc-stat__icon svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .awc-stat__copy { display: flex; min-width: 0; flex-direction: column; }
   .awc-stat__value { color: var(--ink); font-size: 23px; font-weight: 730; line-height: 1.05; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
   .awc-stat__label { margin-top: 4px; color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: .075em; text-transform: uppercase; white-space: nowrap; }

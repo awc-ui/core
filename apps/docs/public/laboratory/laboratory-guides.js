@@ -52,18 +52,19 @@ export function installationView(setup, existing = false) {
   if (setup.projectOptions) {
     const [create, install, example, run] = steps;
     const commands = existing ? install.blocks[0].code : [create, install].map(step => step.blocks[0].code).join('\n');
+    const blazor = setup.id === 'blazor';
+    const title = existing ? 'Install the package' : 'Set up your project';
     return [
-      { title: existing ? 'Install the package' : 'Set up your project', label: 'Install',
+      { title: blazor ? 'Install from NuGet' : title, label: blazor ? 'NuGet' : 'Install',
         body: existing ? install.body : create.body,
         blocks: [{ filename: 'Terminal', language: 'bash', code: commands }] },
-      { ...example, label: 'Add a button' },
+      { ...example, label: blazor ? 'Configure' : 'Add a button' },
       { ...run, label: 'Run the app' },
     ];
   }
   const labels = {
-    swiftui: ['Add package', 'Link AWCUI', 'Add a button', 'Run the app'],
-    android: ['Add repository', 'Add dependency', 'Add a button', 'Run the app'],
-    blazor: ['Create app', 'Pack', 'Install', 'Configure', 'Run the app'],
+    swiftui: ['Swift Package Manager', 'Link AWCUI', 'Add a button', 'Run the app'],
+    android: ['Gradle', 'Sync project', 'Add a button', 'Run the app'],
   };
   return steps.map((step, index) => ({ ...step, label: labels[setup.id][index] }));
 }
@@ -389,6 +390,7 @@ export function createLaboratoryGuides({ document: doc, window: win, content = g
                 <div class="handbook-step-heading"><h2>${escape(step.title)}</h2>${i===0 ? projectToggle : ''}</div>
                 ${i===0 ? `<p class="handbook-requirement">${icon('info')}<span>${inline(setup.prerequisites)}</span></p>` : ''}
                 <p>${inline(step.body)}</p>${snippets(step,i)}${check(step)}
+                ${i === 0 && setup.packageLink ? `<div>${linkMarkup(setup.packageLink)}</div>` : ''}
                 ${i===steps.length-1 ? `<div class="handbook-result"><strong>Expected interaction</strong>${sampleButton()}</div>` : ''}
               </section>`).join('')}
             </div>

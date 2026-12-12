@@ -1,39 +1,43 @@
 .awc-home .waitlist-intro {
   container-type: inline-size;
+
   & .grid-highlights {
     margin-top: 22px;
+    list-style: none;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-  }
-  & .grid-feature {
-    --detail: var(--accent);
-    --md-card-padding: 13px;
-    --md-card-gap: 0px;
-    --md-card-container-shape: 13px;
-    --md-card-outline-color: color-mix(in srgb, var(--detail) 12%, var(--line));
-    --md-card-container-color: color-mix(in srgb, var(--detail) 3%, var(--raised));
-    min-width: 0;
-  }
-  & .grid-feature:is(:nth-child(4n+2), :nth-child(4n+3)) { --detail: var(--shine); }
-  & .grid-feature-content {
-    display: grid;
-    grid-template-columns: 29px minmax(0, 1fr);
     gap: 10px;
-    align-items: start;
+  }
+  & .grid-highlights li {
+    --tone: var(--accent);
+    padding: 14px 16px;
+    border: 1px solid color-mix(in srgb, var(--tone) 15%, var(--line));
+    border-radius: 16px;
+    background: linear-gradient(115deg, color-mix(in srgb, var(--tone) 6%, var(--raised)), var(--raised));
+  }
+  & .grid-highlights li:is(:nth-child(4n + 2), :nth-child(4n + 3)) { --tone: var(--shine); }
+  & .grid-highlights h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -.015em;
   }
   & .highlight-icon {
+    flex: none;
     display: grid;
     place-items: center;
-    aspect-ratio: 1;
-    color: var(--detail);
-    background: color-mix(in srgb, var(--detail) 13%, transparent);
-    border-radius: 9px;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--tone) 14%, transparent);
+    color: var(--tone);
   }
-  & .grid-feature h3 { font-size: 15px; line-height: 1.3; font-weight: 650; letter-spacing: -.015em; }
-  & .grid-feature p { margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
-  @container (width < 460px) {
-    & .grid-highlights { grid-template-columns: minmax(0, 1fr); gap: 7px; }
-    & .grid-feature { --md-card-padding: 11px 12px; }
+  & .grid-highlights p { margin-top: 7px; font-size: 14px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+
+  @container (width < 480px) {
+    & .grid-highlights { grid-template-columns: 1fr; }
   }
 }

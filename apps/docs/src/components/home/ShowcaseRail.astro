@@ -30,25 +30,18 @@ const showcases = [
             <a href={`/showcase/${id}/${build}/`} class="app-link" tabindex={duplicate ? -1 : undefined} aria-label={`${name}, ${type}`}>
               <md-card class="app-tile" variant="outlined" full-width full-height>
                 <div class="app-screen"><img src={`/home/showcase-${id}.jpg`} width="1152" height="720" loading="lazy" decoding="async" alt=""/></div>
-                <div class="app-descr"><div><h3>{name}</h3><span>{type}</span></div><Icon name="external" size={20}/></div>
+                <div class="app-descr"><div><h3>{name}</h3><span>{type}</span></div><Icon name="north_east" size={20}/></div>
               </md-card>
             </a>
           ))}
         </div>
       ))}
     </div>
-    <md-icon-button variant="filled" size="sm" class="showcase-rail__arrow showcase-rail__arrow--previous" data-rail-previous aria-label="Previous showcases" title="Previous showcases">
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></span>
-    </md-icon-button>
-    <md-icon-button variant="filled" size="sm" class="showcase-rail__arrow showcase-rail__arrow--next" data-rail-next aria-label="Next showcases" title="Next showcases">
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></span>
-    </md-icon-button>
+    <md-icon-button variant="filled" size="sm" class="showcase-rail__arrow showcase-rail__arrow--previous" data-rail-previous aria-label="Previous showcases" title="Previous showcases" icon="chevron_left"></md-icon-button>
+    <md-icon-button variant="filled" size="sm" class="showcase-rail__arrow showcase-rail__arrow--next" data-rail-next aria-label="Next showcases" title="Next showcases" icon="chevron_right"></md-icon-button>
   </div>
   <div class="showcase-rail__controls">
-    <md-icon-button variant="outlined" size="sm" class="showcase-rail__toggle" data-rail-toggle aria-label="Pause showcase movement" aria-pressed="false" title="Pause showcase movement">
-      <span><svg class="pause-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
-      <svg class="play-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7z"/></svg></span>
-    </md-icon-button>
+    <md-icon-button variant="outlined" size="sm" class="showcase-rail__toggle" data-rail-toggle aria-label="Pause showcase movement" aria-pressed="false" title="Pause showcase movement" icon="pause"></md-icon-button>
   </div>
 </section>
 
@@ -83,6 +76,7 @@ const showcases = [
       userPaused = paused;
       rail.classList.toggle('is-paused', paused);
       toggle.setAttribute('aria-pressed', String(paused));
+      toggle.setAttribute('icon', paused ? 'play_arrow' : 'pause');
       const label = paused ? 'Play showcase movement' : 'Pause showcase movement';
       toggle.setAttribute('aria-label', label);
       toggle.setAttribute('title', label);
@@ -226,8 +220,8 @@ const showcases = [
   .showcase-rail .app-link:hover img { transform: scale(1.035); }
   .showcase-rail .app-descr { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 82px; padding: 17px 20px; }
   .showcase-rail .app-descr h3 { font-size: 17px; }
-  .showcase-rail .app-descr span { display: block; padding-top: 3px; color: color-mix(in srgb, var(--ink) 62%, transparent); font-size: 13px; }
-  .showcase-rail .app-descr svg { flex: none; color: var(--accent); }
+  .showcase-rail .app-descr > div > span { display: block; padding-top: 3px; color: color-mix(in srgb, var(--ink) 62%, transparent); font-size: 13px; }
+  .showcase-rail .app-descr :global(.home-symbol) { flex: none; color: var(--accent); }
   .showcase-rail__arrow {
     position: absolute;
     z-index: 2;
@@ -242,9 +236,6 @@ const showcases = [
   }
   .showcase-rail__arrow--previous { inset-inline-start: clamp(8px, 2vw, 24px); }
   .showcase-rail__arrow--next { inset-inline-end: clamp(8px, 2vw, 24px); }
-  .showcase-rail md-icon-button > span { display: grid; place-items: center; }
-  .showcase-rail__arrow svg,
-  .showcase-rail__toggle svg { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .showcase-rail__controls { display: flex; justify-content: center; margin-top: 10px; }
   .showcase-rail__toggle {
     border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
@@ -252,9 +243,6 @@ const showcases = [
     --md-icon-button-container-color: var(--panel);
     --md-icon-button-icon-color: color-mix(in srgb, var(--ink) 74%, transparent);
   }
-  .showcase-rail__toggle .play-icon { display: none; }
-  .showcase-rail.is-paused .showcase-rail__toggle .pause-icon { display: none; }
-  .showcase-rail.is-paused .showcase-rail__toggle .play-icon { display: block; }
   .showcase-rail.is-paused .showcase-rail__track,
   .showcase-rail.is-touching .showcase-rail__track,
   .showcase-rail__viewport:has(.app-link:focus) .showcase-rail__track { animation-play-state: paused; }

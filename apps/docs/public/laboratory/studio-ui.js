@@ -61,10 +61,13 @@ export function createStudioUI({ getState, onLayoutChange, notify }) {
   if (linked) saveStudioTheme(linked);
   state.studioTheme = computeStudioTheme(linked || loadStudioTheme());
   const themeExport = createThemeExportUI({ root: $('#theme-sheet'), getTheme: () => state.studioTheme, notify });
-  function applyTheme() {
-    applyStudioTheme(state.studioTheme, { root: document.documentElement });
+  function applyPreviewTheme() {
     const frameRoot = state.previewDocument?.documentElement;
     if (frameRoot) applyStudioTheme(state.studioTheme, { root: frameRoot });
+  }
+  function applyTheme() {
+    applyStudioTheme(state.studioTheme, { root: document.documentElement });
+    applyPreviewTheme();
     $('#theme-toggle').icon = state.studioTheme.config.mode === 'dark' ? 'light_mode' : 'dark_mode';
     $('#theme-toggle').setAttribute('aria-label', `Switch to ${state.studioTheme.config.mode === 'dark' ? 'light' : 'dark'} theme`);
   }
@@ -135,7 +138,7 @@ export function createStudioUI({ getState, onLayoutChange, notify }) {
     themeExport.init();
     canvas.init();
   }
-  return { init, applyTheme, applyCanvas: canvas.update, dispose: canvas.dispose };
+  return { init, applyTheme, applyPreviewTheme, applyCanvas: canvas.update, dispose: canvas.dispose };
 }
 
 const coverageMetricLabels = { lines: 'Lines', branches: 'Branches', functions: 'Functions', statements: 'Statements' };

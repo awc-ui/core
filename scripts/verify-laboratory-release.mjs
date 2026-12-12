@@ -18,10 +18,14 @@ const { groups } = await json('laboratory/data/navigation.json');
 const tags = groups.flatMap(group => group.items.map(item => item.tag));
 const manifest = await json('laboratory/repo/packages/core/custom-elements.json');
 const contracts = manifest.modules.flatMap(m => m.declarations || []).map(c => c.tagName).filter(Boolean);
+const { version } = JSON.parse(await readFile(new URL('../packages/core/package.json', import.meta.url), 'utf8'));
+const compose = `dev.awc-ui:compose:${version}`;
+const swift = `.package(url: "https://github.com/awc-ui/swiftui.git", exact: "${version}")`;
 
 const index = await text('laboratory/index.html');
 const app = await text('laboratory/app.js');
 assert.match(index, /data-static-laboratory/);
+assert.ok(index.includes(`@awc-ui/core/v/${version}"`), 'Laboratory npm badge is out of sync');
 assert.match(index, /<a href="\/" class="studio-brand"/);
 assert.doesNotMatch(index, /preview-platform-buttons/);
 assert.doesNotMatch(app, /\/api\/(?:native|blazor)|native-example-image|new WebSocket/);
@@ -38,7 +42,9 @@ for (const [tag, id] of Object.entries(stories)) {
   const report = await json(`laboratory/data/coverage/${tag}.json`);
   assert.equal(report.tag, tag);
   if (tags.includes(tag)) checkLaboratoryCoverage(report);
-  assert.ok((await json(`laboratory/data/ai-instructions/${tag}.json`)).markdown, tag);
+  const { markdown } = await json(`laboratory/data/ai-instructions/${tag}.json`);
+  assert.ok(markdown.includes(compose) && markdown.includes(swift), `Stale native instructions for ${tag}`);
+  assert.doesNotMatch(markdown, /AWCUI-[\d.]+\.zip/);
 }
 for (const page of chartPages.values()) {
   assert.equal(entries[page.storyId || stories[page.tag]]?.type, 'story', `Missing chart story for ${page.id}`);
@@ -50,12 +56,20 @@ async function checkDownload(path) {
   assert.equal(digest, (await text(path + '.sha256')).trim().split(/\s+/)[0], `Wrong checksum for ${path}`);
 }
 const repo = 'maven/dev/awc-ui/compose';
-const { version } = JSON.parse(await readFile(new URL('../packages/core/package.json', import.meta.url), 'utf8'));
 const metadata = await text(repo + '/maven-metadata.xml');
 assert.ok(metadata.includes(`<release>${version}</release>`), 'Compose and Core release versions differ');
-assert.ok((await text('maven/index.html')).includes(`dev.awc-ui:compose:${version}`));
+assert.ok((await text('maven/index.html')).includes(compose));
 const guide = await text('laboratory/laboratory-guide-content.js');
-assert.ok(guide.includes('github.com/awc-ui/swiftui.git') && guide.includes(`dev.awc-ui:compose:${version}`));
+const { installationTechnologies } = await lab('laboratory-guide-content.js');
+for (const id of ['swiftui', 'android', 'blazor']) {
+  const setup = installationTechnologies.find(item => item.id === id);
+  assert.ok(setup.packageLink.label.includes(version), `Outdated ${id} package link`);
+  assert.doesNotMatch(JSON.stringify(setup.steps), /\.zip|mavenLocal\(|pack:dotnet|artifacts\/packages/);
+}
+assert.ok(guide.includes(`dotnet add package AWCUI.Blazor --version ${version}`));
+for (const source of [guide, await text('laboratory/native-api-examples.js')]) {
+  assert.ok(source.includes(compose) && source.replaceAll('\\"', '"').includes(swift), 'Stale package examples');
+}
 await checkDownload(repo + '/maven-metadata.xml');
 for (const v of new Set(['0.1.0', '1.3.1', version])) {
   assert.ok(metadata.includes(`<version>${v}</version>`), `Missing Maven version ${v}`);
