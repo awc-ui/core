@@ -4,7 +4,7 @@
 </h1>
 
 <p align="center">
-  <strong>56 Material Design 3 components</strong>
+  <strong>56 Material Design 3 components</strong> for web and native
 </p>
 
 <p align="center">
