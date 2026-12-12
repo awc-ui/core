@@ -1,277 +1,186 @@
-# AWC UI — Web Components for React, Angular, Vue, Svelte and SSR
+<h1 align="center">
+  <img src="apps/docs/public/favicon.svg" width="48" height="48" alt="" /><br />
+  AWC UI
+</h1>
 
-![Material Design 3](https://img.shields.io/badge/Material%20Design-3-6750A4?style=flat-square&logo=material-design&logoColor=white)
-![StencilJS](https://img.shields.io/badge/StencilJS-4-16161D?style=flat-square&logo=stencil&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)
-[![npm version](https://img.shields.io/npm/v/%40awc-ui%2Fcore?style=flat-square&label=npm)](https://www.npmjs.com/package/@awc-ui/core)
-[![npm downloads](https://img.shields.io/npm/dm/%40awc-ui%2Fcore?style=flat-square)](https://www.npmjs.com/package/@awc-ui/core)
-[![CI](https://github.com/awc-ui/core/actions/workflows/ci.yml/badge.svg)](https://github.com/awc-ui/core/actions/workflows/ci.yml)
+<p align="center">
+  <strong>Material Design 3 for web and native apps</strong>
+</p>
 
-![Web Components](https://img.shields.io/badge/Web%20Components-native-29ABE2?style=flat-square&logo=webcomponents.org&logoColor=white)
-![React](https://img.shields.io/badge/React-%E2%89%A518-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Angular](https://img.shields.io/badge/Angular-%E2%89%A517-DD0031?style=flat-square&logo=angular&logoColor=white)
-![Vue](https://img.shields.io/badge/Vue-3-35495E?style=flat-square&logo=vuedotjs&logoColor=4FC08D)
-![Svelte](https://img.shields.io/badge/Svelte-%E2%89%A54-FF3E00?style=flat-square&logo=svelte&logoColor=white)
+<p align="center">
+  <a href="https://www.npmjs.com/package/@awc-ui/core"><img src="https://img.shields.io/badge/Web-npm-CB3837?style=flat&amp;logo=npm&amp;logoColor=white" alt="Web on npm" /></a>
+  <a href="https://swiftpackageindex.com/awc-ui/swiftui"><img src="https://img.shields.io/badge/SwiftUI-SwiftPM-C5441C?style=flat&amp;logo=swift&amp;logoColor=white" alt="SwiftUI on SwiftPM" /></a>
+  <a href="https://central.sonatype.com/artifact/dev.awc-ui/compose"><img src="https://img.shields.io/badge/Android-Maven_Central-137451?style=flat&amp;logo=android&amp;logoColor=white" alt="Android on Maven Central" /></a>
+  <a href="https://www.nuget.org/packages/AWCUI.Blazor/"><img src="https://img.shields.io/badge/Blazor-NuGet-5B36B9?style=flat&amp;logo=nuget&amp;logoColor=white" alt="Blazor on NuGet" /></a>
+</p>
 
-**56 accessible, open-source Material Design 3 Web Components**, built with
-[Stencil](https://stenciljs.com/) and shipped as standard custom elements. Use
-the same component library in React, Angular, Vue, Svelte, or plain HTML, with
-typed framework integrations and server-side rendering (SSR) for Next.js,
-Angular SSR, Nuxt, and SvelteKit, plus RTL, theming, and AI-ready documentation.
+<p align="center">
+  <a href="https://awc-ui.dev/">Website</a> ·
+  <a href="https://awc-ui.dev/laboratory/">Laboratory</a> ·
+  <a href="https://awc-ui.dev/getting-started/">Documentation</a> ·
+  <a href="https://awc-ui.dev/theme-generator/">Theme generator</a> ·
+  <a href="https://github.com/awc-ui/core/releases">Releases</a>
+</p>
 
-**[awc-ui.dev](https://awc-ui.dev)** · [Web Components](https://awc-ui.dev/frameworks/web-components/) ·
-[React](https://awc-ui.dev/frameworks/react/) · [Angular](https://awc-ui.dev/frameworks/angular/) ·
-[Vue](https://awc-ui.dev/frameworks/vue/) · [Svelte](https://awc-ui.dev/frameworks/svelte/) ·
-[SSR guide](https://awc-ui.dev/frameworks/ssr/)
-
-## Quick start
-
-For an existing app, follow the [React](https://awc-ui.dev/frameworks/react/),
-[Angular](https://awc-ui.dev/frameworks/angular/), [Vue](https://awc-ui.dev/frameworks/vue/),
-or [Svelte](https://awc-ui.dev/frameworks/svelte/) setup, including its SSR section
-when your framework renders on the server.
-
-For a new plain HTML app, use Node 22.13+ (22.x) or Node 24+ and Vite:
-
-```bash
-mkdir awc-example
-cd awc-example
-npm init -y
-npm install @awc-ui/core
-npm install --save-dev vite@7
-```
-
-Create `index.html`:
-
-```html
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AWC UI example</title>
-  </head>
-  <body>
-    <script type="module">
-      import "@awc-ui/core/define";
-      document.querySelector('md-button').addEventListener('mdClick', () => {
-        document.querySelector('output').textContent = 'Created!';
-      });
-    </script>
-    <md-button variant="filled">Create</md-button>
-    <output aria-live="polite"></output>
-  </body>
-</html>
-```
-
-Run `npx vite` and open the local URL it prints. Build for production with
-`npx vite build`. Vite resolves the npm import; opening this file directly or
-serving it from a plain static server does not resolve package names.
-
-`/define` registers components and includes the tokens stylesheet. A separate
-`@awc-ui/tokens` dependency is optional. Add the
-[icon and typography fonts](https://awc-ui.dev/getting-started/installation/#required-fonts)
-when using icons or Roboto; subset the icon font for production.
+Build with **SwiftUI**, **Android with Jetpack Compose**, **Blazor**, or Web Components. The [Laboratory](https://awc-ui.dev/laboratory/) lets you try **56 components** in an interactive web preview and copy code for your platform.
 
 ## Packages
 
-Every public package links back to the same component reference and is
-published with npm provenance from GitHub Actions.
+| Platform | Package | Setup |
+| --- | --- | --- |
+| **SwiftUI** | [`AWCUI`](https://swiftpackageindex.com/awc-ui/swiftui) | [Swift Package Manager](https://awc-ui.dev/laboratory/?technology=swiftui&section=start&guide=getting-started-installation) · iOS 17+ and macOS 14+ |
+| **Android** | [`dev.awc-ui:compose`](https://central.sonatype.com/artifact/dev.awc-ui/compose) | [Jetpack Compose with Gradle](https://awc-ui.dev/laboratory/?technology=android&section=start&guide=getting-started-installation) · API 26+ |
+| **Blazor** | [`AWCUI.Blazor`](https://www.nuget.org/packages/AWCUI.Blazor/) | [Razor components on .NET 10](https://awc-ui.dev/laboratory/?technology=blazor&section=start&guide=getting-started-installation) · [Optional SSR package](https://www.nuget.org/packages/AWCUI.Blazor.Ssr/) |
+| **HTML** | [`@awc-ui/core`](https://www.npmjs.com/package/@awc-ui/core) | [Web Components](https://awc-ui.dev/frameworks/web-components/) |
+| **React** | [`@awc-ui/react`](https://www.npmjs.com/package/@awc-ui/react) | [React 18+ and Next.js](https://awc-ui.dev/frameworks/react/) |
+| **Angular** | [`@awc-ui/angular`](https://www.npmjs.com/package/@awc-ui/angular) | [Angular 20.3.31+ and Angular SSR](https://awc-ui.dev/frameworks/angular/) |
+| **Vue** | [`@awc-ui/vue`](https://www.npmjs.com/package/@awc-ui/vue) | [Vue 3 and Nuxt](https://awc-ui.dev/frameworks/vue/) |
+| **Svelte** | [`@awc-ui/svelte`](https://www.npmjs.com/package/@awc-ui/svelte) | [Svelte 5.57+ and SvelteKit](https://awc-ui.dev/frameworks/svelte/) |
 
-| Package                                                            | Use it for                                                                  |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------- |
-| [`@awc-ui/core`](https://www.npmjs.com/package/@awc-ui/core)       | Framework-agnostic Web Components, SSR/hydration, and per-component imports |
-| [`@awc-ui/react`](https://www.npmjs.com/package/@awc-ui/react)     | Typed React 18+ components and a Next.js SSR entry                          |
-| [`@awc-ui/angular`](https://www.npmjs.com/package/@awc-ui/angular) | Angular 20.3.31+ components, forms directives, and Angular SSR support       |
-| [`@awc-ui/vue`](https://www.npmjs.com/package/@awc-ui/vue)         | Typed Vue 3 components, plugin registration, and Nuxt SSR support           |
-| [`@awc-ui/svelte`](https://www.npmjs.com/package/@awc-ui/svelte)   | Svelte 5 components and SvelteKit SSR support                             |
-| [`@awc-ui/tokens`](https://www.npmjs.com/package/@awc-ui/tokens)   | MD3 design tokens as framework-agnostic CSS custom properties               |
-| [`@awc-ui/theme`](https://www.npmjs.com/package/@awc-ui/theme)     | Seed-color theme generation, static CSS, and a Web Worker entry             |
+[SwiftUI](packages/native-ios/) and [Jetpack Compose](packages/native-android/) render native controls. [Blazor](packages/blazor/) wraps the web components in typed Razor components. Supported properties, events, and rendering modes vary by platform.
+
+## Quick start
+
+<details>
+<summary><strong>SwiftUI · Swift Package Manager</strong></summary>
+
+In Xcode, choose **File → Add Package Dependencies**, enter `https://github.com/awc-ui/swiftui.git`, and add the `AWCUI` product to your target.
+
+For a Swift package, add this entry to the dependencies in `Package.swift`.
+
+```swift
+.package(url: "https://github.com/awc-ui/swiftui.git", exact: "1.3.2")
+```
+
+[Link the target and render your first SwiftUI button](packages/native-ios/README.md#add-the-package-in-packageswift)
+
+</details>
+
+<details>
+<summary><strong>Android · Jetpack Compose</strong></summary>
+
+Enable Compose and include `google()` and `mavenCentral()` in the repositories in `settings.gradle.kts`. Add the dependency to your app’s `build.gradle.kts`.
+
+```kotlin
+dependencies {
+    implementation("dev.awc-ui:compose:1.3.2")
+}
+```
+
+[Render a Compose button](packages/native-android/README.md#render-a-button)
+
+</details>
+
+<details>
+<summary><strong>Blazor · NuGet</strong></summary>
+
+```sh
+dotnet add package AWCUI.Blazor --version 1.3.2
+```
+
+1. Register `builder.Services.AddAwcBlazor();` in `Program.cs`.
+2. Add `@using Awc.Blazor.Components` to `_Imports.razor`.
+3. Place `<MdHead />` after `<ImportMap />` and before your app styles. Add `defer` to the existing `blazor.web.js` script.
+
+```razor
+<MdTextField Label="Display name" @bind-Value="_name" />
+
+@code {
+    private string? _name;
+}
+```
+
+[Supported render modes](packages/blazor/README.md#supported-profiles-for-132) · [Server-side rendering](packages/blazor/src/Awc.Blazor.Ssr/README.md)
+
+</details>
+
+<details>
+<summary><strong>Web · HTML, React, Angular, Vue, and Svelte</strong></summary>
+
+Install Core in an app with a JavaScript bundler. For a framework integration, install the matching wrapper from the [packages table](#packages) alongside Core.
+
+```sh
+npm install @awc-ui/core
+```
+
+In an HTML entry point, import `@awc-ui/core/define` to register the custom elements and load the design tokens.
+
+```html
+<script type="module">
+  import "@awc-ui/core/define";
+</script>
+
+<md-button variant="filled">Continue</md-button>
+```
+
+[Create a new project](https://awc-ui.dev/getting-started/quick-start/) · [Icon and typography fonts](https://awc-ui.dev/getting-started/installation/#required-fonts) · [Server-side rendering](https://awc-ui.dev/frameworks/ssr/)
+
+</details>
 
 ## Components
 
-56 components across eight categories. Every one has a full manual — see
-[Documentation](#documentation).
+<details>
+<summary><strong>Browse all 56 components by category</strong></summary>
 
-| Category              | Components                                                                                                                 |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| **Actions** (7)       | Button, Button Group, FAB, FAB Menu, Icon Button, Segmented Button, Split Button                                           |
-| **Selection** (12)    | Checkbox, Chip, Color Picker, Date Picker, Multi Select, Radio, Rating, Select, Slider, Switch, Time Picker, Transfer List |
-| **Text Inputs** (5)   | Autocomplete, Number Field, OTP Field, Search, Text Field                                                                  |
-| **Navigation** (8)    | App Bar, Breadcrumbs, Menu, Navigation Bar, Navigation Rail, Stepper, Tabs, Toolbar                                        |
-| **Containment** (8)   | Accordion, Bottom Sheet, Card, Dialog, Divider, List, Side Sheet, Tooltip                                                  |
-| **Communication** (8) | Badge, Loading Indicator, Meter, Progress Indicator, Skeleton, Snackbar, Status Dot, Ripple                                |
-| **Data Display** (3)  | Avatar, Organization Chart, Table                                                                                          |
-| **Charts** (5)        | Area, Bar, Line, Pie, Sparkline                                                                                            |
+Each link opens the component in the Laboratory.
 
-Charts are a hand-rolled Canvas 2D engine — no charting dependency.
+| Category | Components |
+| --- | --- |
+| Actions | [Button](https://awc-ui.dev/laboratory/#md-button), [Button Group](https://awc-ui.dev/laboratory/#md-button-group), [FAB](https://awc-ui.dev/laboratory/#md-fab), [FAB Menu](https://awc-ui.dev/laboratory/#md-fab-menu), [Icon Button](https://awc-ui.dev/laboratory/#md-icon-button), [Segmented Button](https://awc-ui.dev/laboratory/#md-segmented-button), [Split Button](https://awc-ui.dev/laboratory/#md-split-button) |
+| Charts | [Area Chart](https://awc-ui.dev/laboratory/#md-area-chart), [Bar Chart](https://awc-ui.dev/laboratory/#md-bar-chart), [Line Chart](https://awc-ui.dev/laboratory/#md-line-chart), [Pie Chart](https://awc-ui.dev/laboratory/#md-pie-chart), [Sparkline](https://awc-ui.dev/laboratory/#md-sparkline) |
+| Communication | [Badge](https://awc-ui.dev/laboratory/#md-badge), [Loading Indicator](https://awc-ui.dev/laboratory/#md-loading-indicator), [Meter](https://awc-ui.dev/laboratory/#md-meter), [Progress Indicator](https://awc-ui.dev/laboratory/#md-progress-indicator), [Skeleton](https://awc-ui.dev/laboratory/#md-skeleton), [Snackbar](https://awc-ui.dev/laboratory/#md-snackbar), [Status Dot](https://awc-ui.dev/laboratory/#md-status-dot), [Tooltip](https://awc-ui.dev/laboratory/#md-tooltip) |
+| Containment | [Accordion](https://awc-ui.dev/laboratory/#md-accordion), [Bottom Sheet](https://awc-ui.dev/laboratory/#md-bottom-sheet), [Card](https://awc-ui.dev/laboratory/#md-card), [Dialog](https://awc-ui.dev/laboratory/#md-dialog), [Divider](https://awc-ui.dev/laboratory/#md-divider), [List](https://awc-ui.dev/laboratory/#md-list), [Ripple](https://awc-ui.dev/laboratory/#md-ripple), [Side Sheet](https://awc-ui.dev/laboratory/#md-side-sheet) |
+| Data Display | [Avatar](https://awc-ui.dev/laboratory/#md-avatar), [Organization Chart](https://awc-ui.dev/laboratory/#md-organization-chart), [Table](https://awc-ui.dev/laboratory/#md-table) |
+| Navigation | [App Bar](https://awc-ui.dev/laboratory/#md-app-bar), [Breadcrumbs](https://awc-ui.dev/laboratory/#md-breadcrumbs), [Menu](https://awc-ui.dev/laboratory/#md-menu), [Navigation Bar](https://awc-ui.dev/laboratory/#md-navigation-bar), [Navigation Rail](https://awc-ui.dev/laboratory/#md-navigation-rail), [Stepper](https://awc-ui.dev/laboratory/#md-stepper), [Tabs](https://awc-ui.dev/laboratory/#md-tabs), [Toolbar](https://awc-ui.dev/laboratory/#md-toolbar) |
+| Selection | [Checkbox](https://awc-ui.dev/laboratory/#md-checkbox), [Chip](https://awc-ui.dev/laboratory/#md-chip), [Color Picker](https://awc-ui.dev/laboratory/#md-color-picker), [Date Picker](https://awc-ui.dev/laboratory/#md-date-picker), [Multi Select](https://awc-ui.dev/laboratory/#md-multi-select), [Radio](https://awc-ui.dev/laboratory/#md-radio), [Rating](https://awc-ui.dev/laboratory/#md-rating), [Select](https://awc-ui.dev/laboratory/#md-select), [Slider](https://awc-ui.dev/laboratory/#md-slider), [Switch](https://awc-ui.dev/laboratory/#md-switch), [Time Picker](https://awc-ui.dev/laboratory/#md-time-picker), [Transfer List](https://awc-ui.dev/laboratory/#md-transfer-list) |
+| Text Inputs | [Autocomplete](https://awc-ui.dev/laboratory/#md-autocomplete), [Number Field](https://awc-ui.dev/laboratory/#md-number-field), [OTP Field](https://awc-ui.dev/laboratory/#md-otp-field), [Search](https://awc-ui.dev/laboratory/#md-search), [Text Field](https://awc-ui.dev/laboratory/#md-text-field) |
 
-## Framework support
-
-The elements work untouched anywhere. Typed wrappers add props, events and JSX
-types:
-
-| Framework                                                         | Package           | Requires      |
-| ----------------------------------------------------------------- | ----------------- | ------------- |
-| [React and Next.js SSR](https://awc-ui.dev/frameworks/react/)     | `@awc-ui/react`   | React >= 18   |
-| [Angular and Angular SSR](https://awc-ui.dev/frameworks/angular/) | `@awc-ui/angular` | Angular >= 17 |
-| [Vue and Nuxt SSR](https://awc-ui.dev/frameworks/vue/)            | `@awc-ui/vue`     | Vue >= 3      |
-| [Svelte and SvelteKit SSR](https://awc-ui.dev/frameworks/svelte/) | `@awc-ui/svelte`  | Svelte >= 5.57   |
-| Anything else                                                     | `@awc-ui/core`    | —             |
-
-**[Server-side rendering](https://awc-ui.dev/frameworks/ssr/)** is supported
-through `@awc-ui/core/hydrate`, with a validated reference app for Next.js,
-Nuxt, SvelteKit, Astro, and Angular SSR under `apps/`.
+</details>
 
 ## Theming
 
-Everything visual resolves from `--md-sys-*` design tokens, so a theme is a
-stylesheet, not a fork. Dark mode is one attribute:
+[Generate a palette](https://awc-ui.dev/theme-generator/) from a brand color. On the web, customize the `--md-sys-*` CSS properties or switch to dark mode with `data-theme="dark"` on the root element.
 
-```js
-document.documentElement.setAttribute("data-theme", "dark");
-```
-
-Three more global switches work the same way — `dir="rtl"`, `data-density`
-(0 to -4), `data-ripple` and `data-shape-morph`. See
-[Global behaviour](https://awc-ui.dev/behaviour/density/).
-
-Build a palette from a source colour with the
-[theme generator](https://awc-ui.dev/theme-generator/).
+- [`@awc-ui/tokens`](https://www.npmjs.com/package/@awc-ui/tokens) provides standalone Material Design 3 tokens.
+- [`@awc-ui/theme`](https://www.npmjs.com/package/@awc-ui/theme) generates palettes and CSS from a seed color.
 
 ## Working with AI assistants
 
-From your app's directory, install Core if needed and connect your assistant
-to its bundled documentation:
+Run these commands in your web project to connect your assistant to the component manuals shipped with your installed version of Core.
 
 ```sh
 npm install @awc-ui/core
 npx --no-install awc-ui ai-setup
 ```
 
-Then describe what you want to build, change, or review. The assistant follows
-your existing project decisions and reads the component manuals for your
-installed version. See [Building with AI](https://awc-ui.dev/guides/building-with-ai/)
-for examples and setup details.
-
-[AI skills and MCP](docs/ai-integration.md) are optional additions for reusable
-workflows and searchable documentation. Connect `@awc-ui/mcp` from npm, or
-install the skills included in Core with `npx --no-install awc-ui ai-setup --skills`.
-
-The core package also publishes a standard
-[`custom-elements.json`](https://custom-elements-manifest.open-wc.org/) manifest,
-so IDEs, documentation tools, and Web Component catalogs can discover all
-elements, properties, events, slots, CSS parts, and CSS custom properties.
-
-## Monorepo layout
-
-```
-awc-ui/
-├── packages/
-│   ├── core/        Stencil components — src/components/<tag>/ is the source of truth
-│   ├── mcp/         Read-only MCP server with bundled Core documentation
-│   ├── tokens/      MD3 design tokens (CSS custom properties)
-│   ├── theme/       Palette generation from a source colour
-│   ├── react/       Wrapper — generated, never hand-edited
-│   ├── angular/     Wrapper — generated
-│   ├── vue/         Wrapper — generated
-│   ├── svelte/      Wrapper — generated
-│   ├── blazor/      Blazor and server rendering generators, libraries and tests
-│   ├── native-compiler/  Shared SwiftUI and Jetpack Compose generator
-│   ├── native-ios/       Swift package and SwiftUI adapters
-│   └── native-android/   Gradle library and Jetpack Compose adapters
-├── apps/
-│   ├── docs/        awc-ui.dev — Astro + Starlight
-│   ├── storybook/   Stories for every component
-│   ├── example-*/   SSR reference apps (next, nuxt, sveltekit, astro, angular-ssr)
-│   └── test-*/      Per-framework integration apps
-└── main-llm.md        The AI build director (shipped inside @awc-ui/core)
-```
-
-Each component folder holds its implementation, styles, spec and e2e tests, and
-its `readme.md` — one directory, everything about that component.
+[Building with AI](https://awc-ui.dev/guides/building-with-ai/) · [Skills and MCP setup](docs/ai-integration.md) · [`@awc-ui/mcp`](https://www.npmjs.com/package/@awc-ui/mcp)
 
 ## Development
 
-Use Node 22.13+ (22.x) or Node 24+ and the pinned `pnpm@9.5.0`.
-`.nvmrc` selects Node 22.
+[![CI](https://github.com/awc-ui/core/actions/workflows/ci.yml/badge.svg)](https://github.com/awc-ui/core/actions/workflows/ci.yml)
 
-```bash
-nvm install                         # if you use nvm
+Use Node.js `^22.13.0` or `>=24.0.0` with `pnpm@9.5.0`.
+
+```sh
 corepack enable
 node scripts/check-environment.mjs
-pnpm install
-pnpm dev                            # focused Storybook workflow; builds prerequisites
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-Use `pnpm dev:docs` for a docs preview that builds core/theme, generates the
-reference, and watches component changes. Run one of these previews at a time
-because they currently share core build output. The canonical
-[contributor guide](CONTRIBUTING.md) covers scaffolding, targeted tests and checks.
+Open [Storybook](http://localhost:6006) to work on a component. Use `pnpm dev:docs` for the docs site. Run one preview at a time and stop it before a production build because both write to `packages/core/dist`.
 
-### Wrapper generators
-
-See [SwiftUI and Jetpack Compose generation](packages/native-compiler/README.md)
-for the shared compiler and its checks. The [Blazor generator](packages/blazor/generator/)
-runs separately with `pnpm --filter @awc-ui/blazor generate`.
-
-### Storybook
-
-Every component has stories, and Storybook is the fastest way to work on one.
-From the **repo root**:
-
-```bash
-pnpm storybook
-```
-
-Then open **<http://localhost:6006>**.
-
-The command checks Node, builds `@awc-ui/theme`, builds core using the lean
-`stencil.config.dev.ts`, then starts the core watcher and Storybook on port 6006.
-Editing component `.tsx` or `.css` files rebuilds the component and reloads its story.
-
-The two run side by side under `concurrently`, prefixed `CORE` and `SB` in the
-output, so you can see which half is talking.
-
-**If port 6006 is taken** — usually an earlier session still running — Storybook
-asks whether to use 6007 instead and waits for an answer. If it looks like it
-has hung at startup, that prompt is why. Free the port instead:
-
-```bash
-pkill -f "storybook.*dev -p 6006"
-```
-
-**Adding a new `@Prop`, `@Method` or event needs a full restart**, not just a
-save. HMR reloads the story but Stencil's component metadata is captured at
-startup, so a newly added member is invisible until Storybook is restarted.
-
-**Before a production build, stop the preview.** Development and production
-currently share `packages/core/dist`; a running watcher can overwrite a
-production build. `pnpm --filter @awc-ui/core build` already clears `dist`
-before rebuilding, so no separate cleanup command is needed.
-
-Other Storybook commands:
-
-| Command                                           | What                                     |
-| ------------------------------------------------- | ---------------------------------------- |
-| `pnpm --filter @awc-ui/storybook build-storybook` | Static build (what CI publishes)         |
-| `pnpm --filter @awc-ui/storybook test:a11y`       | axe accessibility sweep over every story |
-| `pnpm --filter @awc-ui/storybook test:stories`    | Run the story interaction tests          |
+| Source | What you’ll find |
+| --- | --- |
+| [Core](packages/core/src/components/) | Stencil components, styles, tests, and component manuals |
+| [SwiftUI and Android generator](packages/native-compiler/) | Shared compiler, generated contracts, and platform checks |
+| [Blazor generator](packages/blazor/generator/) | Razor wrapper generation and diagnostics |
+| [Laboratory](apps/docs/public/laboratory/) | Web preview and [data generation scripts](scripts/laboratory/) |
 
 ## Contributing
 
-Bug reports, feature requests and new component proposals each have a template
-and a guide:
-
-- [Report a bug](https://awc-ui.dev/contributing/reporting-a-bug/)
-- [Request a feature](https://awc-ui.dev/contributing/feature-requests/)
-- [Request a component](https://awc-ui.dev/contributing/new-component-requests/)
-- [Contributing guide](CONTRIBUTING.md)
-
-You do not need to write code to help — a bug report we can reproduce is worth
-more than a patch we cannot verify.
+[Contributing guide](CONTRIBUTING.md) · [Report a bug](https://awc-ui.dev/contributing/reporting-a-bug/) · [Request a feature](https://awc-ui.dev/contributing/feature-requests/) · [Suggest a component](https://awc-ui.dev/contributing/new-component-requests/)
 
 ## License
 
-[MIT](./LICENSE) © AWC UI contributors
+[MIT](LICENSE) © AWC UI contributors
