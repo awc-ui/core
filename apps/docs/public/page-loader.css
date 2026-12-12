@@ -5,6 +5,8 @@
   margin: auto;
   inset: 0;
   border: 0;
+  /* showModal() focuses this non-interactive dialog during startup. */
+  outline: none;
   padding: 0;
   background: transparent;
   color: var(--md-sys-color-primary, #6750a4);

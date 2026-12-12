@@ -68,8 +68,8 @@ export const platforms = [
     language: 'kotlin',
     code: `import androidx.compose.material3.Text\nimport androidx.compose.runtime.Composable\nimport dev.awc.nativeui.AWCTheme\nimport dev.awc.nativeui.generated.AWCButton\nimport dev.awc.nativeui.generated.AWCButtonProperties\nimport dev.awc.nativeui.generated.AWCButtonVariant\n\n@Composable\nfun ContinueButton() {\n    AWCTheme {\n        AWCButton(\n            properties = AWCButtonProperties(\n                variant = AWCButtonVariant.FILLED\n            )\n        ) { slot ->\n            if (slot == "") Text("Continue")\n        }\n    }\n}`,
     install: `implementation("dev.awc-ui:compose:${version}")`,
-    note: 'Add https://awc-ui.dev/maven to Gradle repositories.',
-    href: '/maven/',
+    note: 'Copy the Gradle dependency from Maven Central.',
+    href: `https://central.sonatype.com/artifact/dev.awc-ui/compose/${version}`,
   },
   {
     id: 'blazor',

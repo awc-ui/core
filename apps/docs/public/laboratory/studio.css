@@ -388,7 +388,7 @@ md-app-bar.app-header {
 .studio-logo-symbol { fill: var(--md-sys-color-on-primary-container, var(--primary)); }
 .studio-app-title { display: inline-flex; align-items: center; gap: var(--md-sys-spacing-inset-md, 12px); font-size: 18px; font-weight: 500; }
 .component-canvas [data-awc-divider-context] > md-divider[vertical] { justify-self: center; }
-.studio-brand-divider { --md-divider-color: var(--border); block-size: 24px; align-self: center; }
+.studio-brand-divider { --md-divider-color: var(--border); block-size: 24px; margin-block: auto; }
 .studio-project-links { display: flex; align-items: center; gap: 4px; margin-inline-end: 8px; font-size: 13px; font-weight: 500; line-height: 1.25; }
 .studio-project-links a { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-inline-size: 44px; min-block-size: 44px; padding-inline: 10px; border-radius: 999px; color: var(--muted); text-decoration: none; white-space: nowrap; }
 .studio-project-links a:hover { background: var(--md-sys-color-surface-container-high); color: var(--ink); }

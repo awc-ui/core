@@ -64,6 +64,11 @@ const { installationTechnologies } = await lab('laboratory-guide-content.js');
 for (const id of ['swiftui', 'android', 'blazor']) {
   const setup = installationTechnologies.find(item => item.id === id);
   assert.ok(setup.packageLink.label.includes(version), `Outdated ${id} package link`);
+  if (id === 'android') {
+    assert.equal(setup.packageLink.href, `https://central.sonatype.com/artifact/dev.awc-ui/compose/${version}`);
+    assert.match(JSON.stringify(setup.steps), /mavenCentral\(\)/);
+    assert.doesNotMatch(JSON.stringify(setup.steps), /awc-ui\.dev\/maven/);
+  }
   assert.doesNotMatch(JSON.stringify(setup.steps), /\.zip|mavenLocal\(|pack:dotnet|artifacts\/packages/);
 }
 assert.ok(guide.includes(`dotnet add package AWCUI.Blazor --version ${version}`));

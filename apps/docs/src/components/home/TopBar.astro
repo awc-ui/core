@@ -12,14 +12,10 @@ const sections = [
 ---
 <header class="home-header" data-pagefind-ignore>
   <md-app-bar class="home-bar" variant="small" aria-label="AWC UI">
-    <div slot="leading" class="home-brand">
-      <a href="#home" aria-label="AWC UI home" class="studio-brand">
-        <BrandMark />
-        <strong>AWC UI</strong>
-      </a>
-      <md-divider vertical aria-hidden="true"></md-divider>
-      <a class="lab-title" href={laboratory}>Laboratory</a>
-    </div>
+    <a slot="leading" href="#home" aria-label="AWC UI home" class="home-brand">
+      <BrandMark />
+      <strong>AWC UI</strong>
+    </a>
     <nav slot="headline" id="site-nav" class="site-nav" aria-label="Main">
       {sections.map(([label, id]) => (
         <md-button class:list={[{ "ai-pill": id === "ai" }]} size="sm" variant="text" href={`#${id}`} data-section={id}>

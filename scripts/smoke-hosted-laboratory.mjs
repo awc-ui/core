@@ -28,9 +28,25 @@ async function open(path, selector) {
   assert.equal(response.status(), 200, path);
   await page.locator(selector).first().waitFor({ state: 'visible' });
 }
+async function checkLaboratoryDivider() {
+  const header = page.locator('.laboratory-brand-row');
+  await header.locator('md-divider[vertical].hydrated').waitFor();
+  const centers = await header.evaluate(el => {
+    const mark = el.querySelector('.studio-brand svg');
+    const rule = el.querySelector('md-divider').shadowRoot.querySelector('[part="divider"]');
+    const label = el.querySelector('.studio-app-title > span');
+    return [mark, rule, label].map(node => {
+      const { top, height } = node.getBoundingClientRect();
+      return top + height / 2;
+    });
+  });
+  assert.ok(Math.max(...centers) - Math.min(...centers) <= 1, `Off-center Laboratory divider: ${centers}`);
+}
 try {
   if (!process.argv.includes('--lab-only')) {
     await open('/', '.awc-home [data-preview] md-button.hydrated');
+    assert.equal((await page.locator('.home-header [slot="leading"]').innerText()).trim(), 'AWC UI');
+    assert.equal(await page.locator('.home-header md-divider').count(), 0);
     assert.equal(await page.locator('.home-header [href="/getting-started/"]').count(), 0);
     assert.equal(await page.locator('.home-header md-button[href="#roadmap"]').count(), 2);
     assert.equal(await page.locator('[data-component-picker] md-select-option').count(), 56);
@@ -63,6 +79,7 @@ try {
       && document.querySelector('#usage-snippet')?.textContent?.trim().length > 20, i);
     const button = page.frameLocator('#component-frame').locator('md-button.hydrated').first();
     await button.waitFor();
+    if (i === 0) await checkLaboratoryDivider();
     assert.equal(await page.locator('#preview-platform-buttons').isVisible(), false);
     if (id === 'swiftui' || id === 'android') {
       assert.match(await page.locator('#usage-snippet').textContent(), id === 'swiftui'
@@ -131,7 +148,8 @@ try {
       assert.ok((await install.textContent()).includes('https://github.com/awc-ui/swiftui.git'));
     }
     if (id === 'android') {
-      assert.ok((await install.textContent()).includes('https://awc-ui.dev/maven'));
+      assert.match(await install.textContent(), /mavenCentral\(\)/);
+      assert.doesNotMatch(await install.textContent(), /awc-ui\.dev\/maven/);
       assert.ok((await install.textContent()).includes('implementation("dev.awc-ui:compose:'));
     }
     if (id === 'blazor') {

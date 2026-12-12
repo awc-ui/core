@@ -451,7 +451,7 @@ export const installationTechnologies = [
   {
     "id": "android",
     "label": "Android",
-    "summary": "Install AWC UI Compose 1.3.2 with Gradle from the AWC UI Maven repository and handle a button press.",
+    "summary": "Install AWC UI Compose 1.3.2 from Maven Central with Gradle and handle a button press.",
     "prerequisites": "A Jetpack Compose app with compileSdk 36, minSdk 26 or higher, and Java 17 bytecode support.",
     "sources": [
       "packages/native-android/README.md",
@@ -463,12 +463,12 @@ export const installationTechnologies = [
     "steps": [
       {
         "title": "Install with Gradle",
-        "body": "Add the AWC UI Maven repository inside `dependencyResolutionManagement.repositories` in your settings file. Keep `google()` and `mavenCentral()` for AndroidX and Kotlin. Add the dependency to your app module.",
+        "body": "Check that your settings file already lists `google()` and `mavenCentral()`. Add any missing repository, then add the dependency to your app module.",
         "blocks": [
           {
             "filename": "settings.gradle.kts · inside dependencyResolutionManagement.repositories",
             "language": "kotlin",
-            "code": "maven {\n    url = uri(\"https://awc-ui.dev/maven\")\n    content { includeGroup(\"dev.awc-ui\") }\n}"
+            "code": "google()\nmavenCentral()"
           },
           {
             "filename": "app/build.gradle.kts · inside dependencies",
@@ -476,7 +476,7 @@ export const installationTechnologies = [
             "code": "implementation(\"dev.awc-ui:compose:1.3.2\")"
           }
         ],
-        "check": "Gradle downloads the library from AWC UI when you sync the project."
+        "check": "Gradle downloads AWC UI from Maven Central when you sync the project."
       },
       {
         "title": "Sync and verify the dependency",
@@ -523,8 +523,8 @@ export const installationTechnologies = [
       }
     ],
     "packageLink": {
-      "label": "Compose 1.3.2 on AWC Maven",
-      "href": "https://awc-ui.dev/maven/"
+      "label": "Compose 1.3.2 on Maven Central",
+      "href": "https://central.sonatype.com/artifact/dev.awc-ui/compose/1.3.2"
     }
   },
   {
