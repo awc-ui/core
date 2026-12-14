@@ -13,7 +13,7 @@ in the same change as the upgrade.
 
 What changes with the tag:
 
-- Tag-based entry points: `@awc-ui/core/components/awc-button.js` (and
+- Tag-based entry points: `@awc-ui/core/components/awc-button` (and
   `components-csr/`), whose exported class is now `AwcButton`.
 - Tag-derived TypeScript names: `HTMLAwcButtonElement`,
   `AwcButtonCustomEvent`, `Components.AwcButton`, `JSX.AwcButton`, and the

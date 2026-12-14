@@ -25,7 +25,7 @@ Support covers the implemented typed members, not every Core API. Advanced
 Razor slots, mutable JavaScript engine references, chart export, editable
 virtualization and additional hosting combinations remain deferred where
 specified below. The member inventory records the detailed omissions.
-Core 1.3.1 chart declarations `awc-chart-series`, `awc-pie-slice` and
+The Core 2.0 chart declarations `awc-chart-series`, `awc-pie-slice` and
 `awc-sparkline-point` do not yet have public Razor adapters. Use the existing
 typed chart `Series`/`Data` parameters.
 Physical devices, desktop Safari and manual screen readers need their own

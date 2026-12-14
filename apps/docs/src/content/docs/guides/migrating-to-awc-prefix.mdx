@@ -22,8 +22,8 @@ with other Material libraries. An element such as Material Web's
 - **CSS and DOM selectors.** `awc-button`, `awc-button:not(.hydrated)`,
   `querySelector('awc-select')`, `element.localName === 'awc-tab'`,
   `tagName === 'AWC-TAB'`.
-- **Tag-based entry points.** `@awc-ui/core/components/md-button.js` is now
-  `@awc-ui/core/components/awc-button.js` (same for `components-csr/`). The
+- **Tag-based entry points.** `@awc-ui/core/components/md-button` is now
+  `@awc-ui/core/components/awc-button` (same for `components-csr/`). The
   class each entry exports is named after the tag, so it is now `AwcButton`.
 - **Generated TypeScript names derived from the tag.** `HTMLMdButtonElement` is
   now `HTMLAwcButtonElement`, `MdButtonCustomEvent` is `AwcButtonCustomEvent`,
@@ -87,13 +87,17 @@ if (el.tagName === 'AWC-BUTTON') { /* … */ }
 
 ```ts
 // Before
-import { defineCustomElement } from '@awc-ui/core/components/md-button.js';
+import { defineCustomElement } from '@awc-ui/core/components/md-button';
 import type { MdButtonCustomEvent, MdButtonClickDetail } from '@awc-ui/core';
 
 // After
-import { defineCustomElement } from '@awc-ui/core/components/awc-button.js';
+import { defineCustomElement } from '@awc-ui/core/components/awc-button';
 import type { AwcButtonCustomEvent, MdButtonClickDetail } from '@awc-ui/core';
 ```
+
+Omit the file extension for the `components/` and `components-csr/` package
+exports. If you use the longer `dist/` paths, keep the extension, as in
+`@awc-ui/core/dist/components/awc-button.js`.
 
 Wrapper imports are unchanged:
 

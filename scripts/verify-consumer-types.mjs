@@ -51,6 +51,11 @@ try {
     imports.push(`import { defineCustomElement as long${i} } from '@awc-ui/core/dist/components/${tag}.js';`);
     imports.push(`import { defineCustomElement as longCsr${i} } from '@awc-ui/core/dist/components-csr/${tag}.js';`);
   }
+  // Compile the actual upgrade example against the installed tarball as well.
+  const guide=await readFile(join(root,'apps/docs/src/content/docs/guides/migrating-to-awc-prefix.mdx'),'utf8');
+  const example=guide.match(/### Imports\s+```ts\n[\s\S]*?\/\/ After\n([\s\S]+?)\n```/u)?.[1];
+  if(!example?.includes('defineCustomElement'))throw new Error('Missing migration guide import example');
+  imports.push(example);
   const file=join(scratch,'consumer.mts');await writeFile(file,imports.join('\n'));
   for(const [name,module,moduleResolution] of [
     ['Bundler',ts.ModuleKind.ESNext,ts.ModuleResolutionKind.Bundler],
