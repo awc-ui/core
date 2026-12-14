@@ -67,12 +67,12 @@ function inspectFieldLayout() {
     const labelBounds = label.getBoundingClientRect();
     const inputBounds = input.getBoundingClientRect();
     const classes = selector.startsWith('awc-date-picker')
-      ? ['md-date-picker__textfield', 'awc-text-field', 'md-text-field--outlined', 'md-text-field--floating']
-      : ['md-select__field', 'awc-text-field', selector.includes('Color') ? 'md-text-field--filled' : 'md-text-field--outlined'];
+      ? ['md-date-picker__textfield', 'md-text-field', 'md-text-field--outlined', 'md-text-field--floating']
+      : ['md-select__field', 'md-text-field', selector.includes('Color') ? 'md-text-field--filled' : 'md-text-field--outlined'];
     const child = shadow.querySelector(selector.startsWith('awc-date-picker') ? '[part="calendar-button"]' : '[part="menu"]');
     const childClasses = selector.startsWith('awc-date-picker')
-      ? ['md-date-picker__calendar-button', 'awc-icon-button', 'md-icon-button--standard']
-      : ['awc-menu', 'md-menu--baseline'];
+      ? ['md-date-picker__calendar-button', 'md-icon-button', 'md-icon-button--standard']
+      : ['md-menu', 'md-menu--baseline'];
     return {
       label: label.textContent.trim(),
       value: input.value,

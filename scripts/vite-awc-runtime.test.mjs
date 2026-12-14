@@ -54,7 +54,7 @@ test('production runtime warms initial dependencies from the app, preserves base
     assert.match(entry, /awc-esm\/loader\.js/, 'Loader is warmed');
     assert.match(entry, /awc-esm\/index-[^/]+\.js/, 'Runtime is warmed alongside the loader');
     assert.match(entry, /awc-esm\/awc-loading-indicator\.entry\.js/, 'Initial nested spinner entry is warmed');
-    assert.match(entry, /awc-esm\/md-loading-indicator-[^/]+\.js/, 'Spinner implementation avoids a second waterfall');
+    assert.match(entry, /awc-esm\/awc-loading-indicator-[^/]+\.js/, 'Spinner implementation avoids a second waterfall');
     const mount = base === './' ? '/arbitrary/nested/' : base;
     const scriptUrl = new URL(entryUrl, `https://example.test${mount}`);
     const assetUrls = [...entry.matchAll(/new URL\("([^\"]+)",import\.meta\.url\)/g)]
@@ -70,9 +70,9 @@ test('production runtime warms initial dependencies from the app, preserves base
       const source = await readFile(join(outDir, 'awc-esm', name), 'utf8');
       return (await moduleMetadata(source, name)).exports;
     }));
-    const grouped = warmedExports.find(exports => exports.includes('md_button'));
-    assert(grouped?.includes('md_ripple'), 'Distinct component export aliases resolve to their grouped entry');
-    for (const exported of ['md_checkbox', 'md_text_field', 'md_select', 'md_loading_indicator']) {
+    const grouped = warmedExports.find(exports => exports.includes('awc_button'));
+    assert(grouped?.includes('awc_ripple'), 'Distinct component export aliases resolve to their grouped entry');
+    for (const exported of ['awc_checkbox', 'awc_text_field', 'awc_select', 'awc_loading_indicator']) {
       assert(warmedExports.flat().includes(exported), `Warmup includes the entry exporting ${exported}`);
     }
     const originalNames = await readdir(join(repo, 'packages/core/dist/esm'));

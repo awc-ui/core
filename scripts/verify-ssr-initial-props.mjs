@@ -75,7 +75,7 @@ async function assertNestedState(page, runtime, phase) {
   for (const {tag, classes, parentClass, parentScope, adopted} of Object.values(observed)) {
     const context = `${runtime} ${phase} ${parentClass ?? tag}: ${classes.join(' ')}`;
     assert(adopted, context);
-    const stable = [tag, 'hydrated', `sc-${tag}`, parentScope, parentClass].filter(Boolean);
+    const stable = [tag.replace(/^awc-/, 'md-'), 'hydrated', `sc-${tag}`, parentScope, parentClass].filter(Boolean);
     for (const token of stable) assert(classes.includes(token), `${context} missing ${token}`);
   }
   for (const [field, floating] of [[observed.date, !changed], [observed.color, changed]]) {
@@ -207,7 +207,7 @@ try {
       const host = state.hosts.find(host => host.id === id);
       assert.equal(host.selected ?? host.checked, !serverSelected, `${runtime} ${id} property`);
       assert.equal(host.aria, String(!serverSelected), `${runtime} ${id} ARIA`);
-      const selectedClass = id === 'radio' ? 'md-radio--checked' : id === 'cb' ? 'md-checkbox--selected' : `${id === 'sw' ? 'awc-switch' : id === 'button' ? 'awc-button' : 'awc-icon-button'}--selected`;
+      const selectedClass = id === 'radio' ? 'md-radio--checked' : id === 'cb' ? 'md-checkbox--selected' : `${id === 'sw' ? 'md-switch' : id === 'button' ? 'md-button' : 'md-icon-button'}--selected`;
       assert.equal(host.classes.split(' ').includes(selectedClass), !serverSelected, `${runtime} ${id} classes`);
     }
     assert.equal(state.field, 'client', `${runtime} pre-upgrade own string property`);
@@ -220,7 +220,7 @@ try {
     assert.match(state.hosts.find(host => host.id === 'override').classes, /md-switch--consumer/);
     for (const id of ['card','same-variant']) {
       const classes=state.hosts.find(host => host.id === id).classes.split(' ');
-      assert.ok(classes.includes('new-theme') && classes.includes('awc-card') && classes.includes('sc-awc-card'));
+      assert.ok(classes.includes('new-theme') && classes.includes('md-card') && classes.includes('sc-awc-card'));
       assert.equal(classes.includes('old'),false);
     }
     assert.match(state.hosts.find(host => host.id === 'same-variant').classes,/md-card--elevated/);

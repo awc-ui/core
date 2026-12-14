@@ -62,7 +62,7 @@ test('Core Select and Button keep their static readouts through both readiness o
             page.on('response', response => {
               if (response.status() >= 400) errors.push(response.status() + ' ' + response.url());
             });
-            const paths = /\/dist\/components\/md-(select|button)\.js$/;
+            const paths = /\/dist\/components\/awc-(select|button)\.js$/;
             let openGate;
             const networkGate = new Promise(resolve => { openGate = resolve; });
             await page.route(paths, async route => {
@@ -72,7 +72,7 @@ test('Core Select and Button keep their static readouts through both readiness o
             await page.goto(origin + (attachFirst ? '/' : '/?reverse'));
             await page.waitForFunction(() => window.run?.frames.length >= 2);
             if (attachFirst) await page.evaluate(() => window.run.attach());
-            const requests = ['select', 'button'].map(kind => page.waitForRequest('**/dist/components/md-' + kind + '.js'));
+            const requests = ['select', 'button'].map(kind => page.waitForRequest('**/dist/components/awc-' + kind + '.js'));
             await page.evaluate(() => { void window.run.upgrade(); });
             await Promise.all(requests);
             await delay(3000);
