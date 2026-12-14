@@ -135,6 +135,33 @@ try {
     }
     console.log(id, 'passed');
   }
+  // Editors retain literal text across a framework switch, including an
+  // intentional empty string. Text resembling markup must stay text.
+  const literal = 'Crème & "tea" <em>à la carte</em>';
+  await page.locator('#usage-tab').click();
+  await page.locator('#usage-language-tabs awc-tab').first().click();
+  for (const [tag, selector, text] of [
+    ['awc-text-field', '[data-method-name="setCustomValidity"]', JSON.stringify([literal])],
+    ['awc-button', '[data-slot-index="0"]', literal],
+  ]) {
+    await page.evaluate(tag => { location.hash = tag; }, tag);
+    await page.waitForFunction(tag => document.querySelector('#tag-label')?.textContent === tag
+      && !document.querySelector('#usage-docs').inert, tag);
+    const field = page.locator('#usage-docs ' + selector);
+    await field.waitFor({ state: 'attached' });
+    for (const [index, value] of [[1, text], [0, '']]) {
+      await field.evaluate((input, value) => {
+        input.value = value;
+        input.dispatchEvent(new CustomEvent('mdInput', { detail: value, bubbles: true }));
+      }, value);
+      await page.locator('#usage-language-tabs awc-tab').nth(index).click();
+      await page.waitForFunction(index => document.querySelector('#usage-language-tabs').activeTabIndex === index
+        && !document.querySelector('#usage-docs').hasAttribute('aria-busy'), index);
+      assert.equal(await field.evaluate(input => input.value), value);
+      assert.equal(await field.getAttribute('value'), value);
+    }
+  }
+  console.log('Method arguments and slot text preserved across framework switches.');
   for (const [i, id] of technologies.entries()) {
     const selector = `#installation-panel[aria-labelledby="install-${id}"] awc-stepper.hydrated`;
     if (deepLinks || i === 0) await open(`/laboratory/?technology=${id}&section=start&guide=getting-started-installation`, selector);
@@ -183,6 +210,22 @@ try {
   await page.evaluate(async () => { await Promise.all([...document.querySelectorAll('a[href*="/showcase/"] img')].map(img => { img.loading = 'eager'; return img.decode(); })); });
   await open('/laboratory/?section=examples&guide=recipes-app-shell', 'iframe[src*="recipe-frame"]');
   await page.frameLocator('iframe[src*="recipe-frame"]').locator('#recipe .hydrated').first().waitFor({ state:'attached' });
+  const recipe = await page.locator('iframe[src*="recipe-frame"]').elementHandle();
+  const search = page.locator('#laboratory-guide-search');
+  for (const value of ['Responsive app shell', 'recipes', 'no matching example here', '']) {
+    await search.evaluate((field, value) => field.dispatchEvent(new CustomEvent('mdInput', { detail: value })), value);
+    const results = page.locator('#example-results');
+    const count = await results.locator('.example-card').count();
+    const label = count === 1 ? '1 result' : count + ' results';
+    if (value === 'Responsive app shell') assert.equal(count, 1);
+    else if (value === 'recipes') assert.ok(count > 1);
+    else assert.equal(count, 0);
+    assert.equal(await page.locator('#laboratory-guide-notice').textContent(), value ? label : '');
+    assert.equal(await results.isVisible(), Boolean(value));
+    if (value) assert.equal(await results.locator('.handbook-heading p').textContent(), count ? label : 'No matches. Try another search.');
+  }
+  assert.ok(await recipe.evaluate(frame => frame.isConnected && !frame.closest('[hidden]')));
+  console.log('Gallery search counts, empty state and recipe preservation passed.');
   await page.locator('a.studio-brand').click();
   await page.waitForURL(origin + '/', { waitUntil: 'domcontentloaded' });
   await page.locator('.awc-home h1').first().waitFor();

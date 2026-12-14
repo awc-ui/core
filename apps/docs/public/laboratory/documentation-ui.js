@@ -386,7 +386,7 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
   function slotEditor(slot, index) {
     const state = getState(), component = state.selected;
     if (!editableTextSlot(component, slot.name)) return '<p class="prop-note">Use the composition above for this slot. Its icons, controls or child components remain interactive in the preview.</p>';
-    return `<div class="usage-try-it"><p>Try plain text in the Web preview and usage code. Clear the field to render empty content.</p><awc-text-field id="slot-${index}" data-slot-index="${index}" label="${escape(slot.name || 'Default')} slot text" aria-label="${escape(slot.name || 'Default')} slot text" placeholder="Use fixture content" value="${escape(slotValue(slot.name))}" density="-2" variant="outlined"></awc-text-field></div>`;
+    return `<div class="usage-try-it"><p>Try plain text in the Web preview and usage code. Clear the field to render empty content.</p><awc-text-field id="slot-${index}" data-slot-index="${index}" label="${escape(slot.name || 'Default')} slot text" aria-label="${escape(slot.name || 'Default')} slot text" placeholder="Use fixture content" density="-2" variant="outlined"></awc-text-field></div>`;
   }
   function memberRow(kind, member, content = '') {
     const state = getState(), doc = memberDocumentation(state.selected, kind, member, documentationPlatform());
@@ -444,7 +444,6 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
     const firstSection = [['Events', component.events], ['Slots', component.slots], ['Methods', component.methods], ['CSS parts', component.cssParts]].find(([, members]) => members?.length)?.[0];
     const expandedSections = sameComponent ? new Set([...root.querySelectorAll('[data-usage-section]')].filter(item => item.expanded).map(item => item.dataset.usageSection)) : new Set(firstSection ? [firstSection] : []);
     const openDisclosures = sameComponent ? [...root.querySelectorAll('[data-usage-disclosure]')].filter(item => item.expanded).map(item => item.id) : [];
-    const methodArguments = sameComponent ? new Map([...root.querySelectorAll('[data-method-name]')].map(input => [input.dataset.methodName, input.value])) : new Map();
     const focused = sameComponent && (root.contains(document.activeElement) || cssRoot.contains(document.activeElement)) ? document.activeElement : null;
     const editor = focused?.shadowRoot?.activeElement || focused;
     const focus = focused?.id ? { id: focused.id, start: editor.selectionStart, end: editor.selectionEnd } : null;
@@ -471,24 +470,30 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
         const doc = memberDocumentation(component, 'method', method, documentationPlatform());
         const available = web || typeof invokeNativeMethod === 'function' && nativeMethodSupported(component.tag, method.name, component.support?.[state.platform]);
         const signature = method.signature || `${method.name}(${method.params || (method.parameters || []).map(p => `${p.name}: ${p.type?.text || p.type || 'unknown'}`).join(', ')})`;
-        return memberRow('method', method, `<code class="usage-signature">${escape(signature)}</code>${doc.returnType && doc.returnType !== 'inferred' ? `<p>Returns <code>${escape(doc.returnType)}</code></p>` : ''}${memberExample('method', method, index)}<div class="usage-try-it"><p>${available ? `Try this method in the ${web ? 'Web' : 'native'} preview. Supply arguments as a JSON array.` : 'Switch the preview to Web to try this source method.'}</p><awc-text-field id="method-${index}" data-method-args="${index}" data-method-name="${escape(method.name)}" label="Arguments (JSON array)" value="${escape(methodArguments.get(method.name) ?? JSON.stringify(methodExampleArguments(component, method) ?? []))}" density="-2" variant="outlined" ${available ? '' : 'disabled'}></awc-text-field><awc-button type="button" class="usage-action" variant="tonal" size="xs" data-run-method="${index}" ${available ? '' : 'disabled'}>Run ${escape(method.name)}</awc-button><output class="usage-result" id="method-result-${index}" aria-live="polite"></output></div>`);
+        return memberRow('method', method, `<code class="usage-signature">${escape(signature)}</code>${doc.returnType && doc.returnType !== 'inferred' ? `<p>Returns <code>${escape(doc.returnType)}</code></p>` : ''}${memberExample('method', method, index)}<div class="usage-try-it"><p>${available ? `Try this method in the ${web ? 'Web' : 'native'} preview. Supply arguments as a JSON array.` : 'Switch the preview to Web to try this source method.'}</p><awc-text-field id="method-${index}" data-method-args="${index}" data-method-name="${escape(method.name)}" label="Arguments (JSON array)" density="-2" variant="outlined" ${available ? '' : 'disabled'}></awc-text-field><awc-button type="button" class="usage-action" variant="tonal" size="xs" data-run-method="${index}" ${available ? '' : 'disabled'}>Run ${escape(method.name)}</awc-button><output class="usage-result" id="method-result-${index}" aria-live="polite"></output></div>`);
       }).join(''))}
       ${section('CSS parts', parts, parts.map((part, index) => memberRow('cssPart', part, memberExample('cssPart', part, index))).join(''))}
       ${(component.dataTypes?.length || component.callableProps?.length) ? section('Data & callback types', [...(component.dataTypes || []), ...(component.callableProps || [])], [...(component.dataTypes || []).map(type => ['dataType', type]), ...(component.callableProps || []).map(type => ['callableProp', type])].map(([kind, type], index) => memberRow(kind, type, codeCard({ id: `usage-data-type-${index}`, title: type.name, description: snippetLanguage === 'blazor' ? 'Underlying Web component contract. The Razor examples show the supported C# parameters and callbacks.' : kind === 'callableProp' ? 'The function signature accepted by this callback property.' : 'The TypeScript declaration used by this component.', language: 'typescript', code: type.body || type.type?.text || type.type || '' }))).join('')) : ''}</div>`;
     const template = document.createElement('template'); template.innerHTML = markup;
+    // Keep editable values out of the HTML parser. Read them at commit time
+    // so edits made while a framework switch is preparing are preserved.
     const commit = () => {
     if (generation !== renderGeneration) return;
     codeRenderer.clear();
     usageListeners.splice(0).forEach(remove => remove());
-    if (sameComponent) {
-      const currentArguments = new Map([...root.querySelectorAll('[data-method-name]')].map(input => [input.dataset.methodName, input.value]));
-      for (const input of template.content.querySelectorAll('[data-method-name]')) {
-        if (currentArguments.has(input.dataset.methodName)) input.setAttribute('value', currentArguments.get(input.dataset.methodName));
-      }
-      for (const input of template.content.querySelectorAll('[data-slot-index]')) input.setAttribute('value', slotValue(slots[Number(input.dataset.slotIndex)].name));
+    const currentArguments = sameComponent
+      ? new Map([...root.querySelectorAll('[data-method-name]')].map(input => [input.dataset.methodName, input.value]))
+      : new Map();
+    for (const input of template.content.querySelectorAll('[data-method-args]')) {
+      const method = methods[Number(input.dataset.methodArgs)];
+      const value = currentArguments.get(method.name) ?? JSON.stringify(methodExampleArguments(component, method) ?? []);
+      input.setAttribute('value', value);
+    }
+    for (const input of template.content.querySelectorAll('[data-slot-index]')) {
+      input.setAttribute('value', slotValue(slots[Number(input.dataset.slotIndex)].name));
     }
     if (sameComponent) reconcile(root, template.content);
-    else { root.innerHTML = markup; remember(root); }
+    else { root.replaceChildren(template.content); remember(root); }
     root.removeAttribute('aria-busy');
     // These are public component properties; reflect the shared selection even
     // when an AWC host has not yet reflected a recent user selection itself.
@@ -514,8 +519,8 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
     }
     updateSnippet();
     const changeFramework = id => {
-      if (id === snippetLanguage || !snippetLanguages.some(language => language.id === id)) return;
-      hide(); snippetLanguage = id; state.snippetLanguage = id;
+      if (id === snippetLanguage || !setFramework(id)) return;
+      hide();
       return renderUsage({ frameworkOnly: true });
     };
     bindUsage(root.querySelector('#usage-language-tabs'), 'mdTabChange', event => {
@@ -562,5 +567,12 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
     }
     commit();
   }
-  return { infoButton, renderUsage, exampleCode: language => usageExample(language).code, setFramework(id) { if (snippetLanguages.some(language => language.id === id)) { snippetLanguage = id; getState().snippetLanguage = id; } }, updateSnippet, applyOverrides, textControl, configurationControls: () => buttonConfigurationUI.markup() + groupConfigurationUI.markup() + segmentedConfigurationUI.markup() + meterConfigurationUI.markup(), syncGroupSelection: groupConfigurationUI.sync, syncSegmentedSelection: segmentedConfigurationUI.sync, bindTextControl, filterProperties, beginRender() { hide(); }, dispose() { hide(); codeRenderer.clear(); ++renderGeneration; cancelPreparation(); usageListeners.splice(0).forEach(remove => remove()); supportListeners.splice(0).forEach(remove => remove()); listeners.splice(0).forEach(remove => remove()); } };
+  function setFramework(id) {
+    const language = snippetLanguages.find(item => item.id === id);
+    if (!language) return false;
+    snippetLanguage = language.id;
+    getState().snippetLanguage = language.id;
+    return true;
+  }
+  return { infoButton, renderUsage, exampleCode: language => usageExample(language).code, setFramework, updateSnippet, applyOverrides, textControl, configurationControls: () => buttonConfigurationUI.markup() + groupConfigurationUI.markup() + segmentedConfigurationUI.markup() + meterConfigurationUI.markup(), syncGroupSelection: groupConfigurationUI.sync, syncSegmentedSelection: segmentedConfigurationUI.sync, bindTextControl, filterProperties, beginRender() { hide(); }, dispose() { hide(); codeRenderer.clear(); ++renderGeneration; cancelPreparation(); usageListeners.splice(0).forEach(remove => remove()); supportListeners.splice(0).forEach(remove => remove()); listeners.splice(0).forEach(remove => remove()); } };
 }

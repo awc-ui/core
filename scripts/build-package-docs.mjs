@@ -11,10 +11,9 @@
  * `src/components/*​/readme.md` directly, so the tarball carries the exact file
  * the repo has and there is no second rendering to drift out of sync.
  *
- * main-llm.md itself lives at the repo root, because it documents the library
- * rather than one package. Its links are repo-relative there — `../md-foo` for a
- * sibling component — and would point at nothing once published, so they are
- * rewritten here for the installed layout.
+ * main-llm.md lives at the repo root and documents the whole library.
+ * This step rewrites repository paths such as
+ * `./packages/core/src/components/awc-button/readme.md` for the installed layout.
  *
  * Run:   node scripts/build-package-docs.mjs
  */

@@ -193,7 +193,7 @@
       "sourceExamples": [
         "apps/test-html/index.html",
         "apps/test-html/src/main.ts",
-        "packages/core/src/components/awc-dialog/dialog-utils.ts"
+        "packages/core/src/components/awc-dialog/awc-dialog.tsx"
       ],
       "sourceFileCount": 5
     },
@@ -825,8 +825,8 @@
     "opacity": {
       "glyph": "opacity",
       "sourceExamples": [
-        "packages/core/src/components/awc-color-picker/color-picker-labels.ts",
         "packages/core/src/components/awc-color-picker/awc-color-picker.tsx",
+        "packages/core/src/components/awc-color-picker/color-picker-labels.ts",
         "packages/core/src/components/awc-meter/awc-meter.tsx"
       ],
       "sourceFileCount": 9

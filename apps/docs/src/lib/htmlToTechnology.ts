@@ -46,7 +46,6 @@ import { parseFragment, type DefaultTreeAdapterTypes } from 'parse5';
 
 const AWC_TAG_PATTERN = /<\/?awc-[a-z0-9-]+/g;
 
-/** Pascal-case the rest of a `md-foo-bar` tag → `MdFooBar`. */
 /** awc-button -> MdButton: the framework wrappers keep their Md* names. */
 function tagToPascal(tag: string): string {
   return tag

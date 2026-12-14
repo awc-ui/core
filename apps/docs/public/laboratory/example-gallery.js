@@ -130,14 +130,16 @@ function bindGallerySearch(workspace, collections, href) {
       return;
     }
     const total = matches[0].length + matches[1].length;
-    notice.textContent = `${total} ${total === 1 ? 'result' : 'results'}`;
+    const countLabel = `${total} ${total === 1 ? 'result' : 'results'}`;
+    notice.textContent = countLabel;
     results.innerHTML = `<header class="handbook-heading">
       <div><h1 id="example-results-title">Search results</h1>
-        <p>${total ? notice.textContent : 'No matches. Try another search.'}</p></div>
+        <p></p></div>
       </header>${matches.map((items, i) => !items.length ? '' : `
-        <section><h2>${collections[i].title}</h2>
+        <section><h2>${escape(collections[i].title)}</h2>
           <div class="example-grid">${items.map(item => exampleCard(item, href)).join('')}</div>
         </section>`).join('')}`;
+    results.querySelector('.handbook-heading p').textContent = total ? countLabel : 'No matches. Try another search.';
     view.scrollTo({ top: 0 });
   });
 }

@@ -16,7 +16,7 @@
  * glob is eager because getStaticPaths has to enumerate every component before
  * the build emits routes.
  *
- * Slug is the tag minus its `md-` prefix (awc-table-cell -> table-cell), which
+ * Slug is the tag minus its `awc-` prefix (awc-table-cell -> table-cell), which
  * is the same mapping the docs pages and generate-docs.mjs already use.
  */
 
