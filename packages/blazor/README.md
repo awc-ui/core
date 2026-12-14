@@ -196,8 +196,9 @@ submission for that draft. Shorten the text before submitting again.
 Replace each raw `awc-*` tag with its typed Razor component. Move the label and
 presentation values to the component parameters and replace property writes
 and interop listeners with `@bind-Value`, typed callbacks, or a value contract.
-For selectors that relied on a direct child, target `awc-shell > awc-*` in the
-same parent or use a descendant selector.
+If a selector relied on a direct child, include the wrapper and the concrete
+element name. For example, use `.actions > awc-shell > awc-button` for a button
+inside an `.actions` container.
 
 Let `MdHead` supply the packaged Core assets for the converted controls. During
 a gradual migration, keep raw controls and their application handlers separate

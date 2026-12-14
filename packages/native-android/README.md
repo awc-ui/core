@@ -35,7 +35,7 @@ fun ContinueButton(onContinue: () -> Unit) {
 }
 ```
 
-For dynamic component names, use `dev.awc.nativeui.AWCComponent`. For example, you can make the same button inside `AWCTheme`.
+In 2.0, use `awc-*` tags for dynamic components. Typed functions such as `AWCButton` and event names such as `mdClick` keep their names. To build the same button dynamically inside `AWCTheme`, use `dev.awc.nativeui.AWCComponent`.
 
 ```kotlin
 AWCComponent(

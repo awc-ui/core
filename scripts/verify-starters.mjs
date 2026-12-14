@@ -9,6 +9,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { inspectStarterFirstPaint } from './lib/starter-first-paint.mjs';
+import { packedStarterHtml } from './lib/starter-html.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -87,13 +88,8 @@ async function start(name, cwd) {
     if (source === 'packed') {
       // The new major cannot be on the public CDN until its candidate passes.
       const { version } = JSON.parse(await readFile(join(installed, 'package.json'), 'utf8'));
-      const cdn = 'https://cdn.jsdelivr.net/npm/@awc-ui/core@';
-      const pins = [...html.matchAll(/https:\/\/cdn\.jsdelivr\.net\/npm\/@awc-ui\/core@(\d+\.\d+\.\d+)\/dist\/md3\//g)];
-      assert.equal(pins.length, 3, 'expected the loader and both Core stylesheets');
-      const pin = pins[0][1];
-      assert(pins.every(match => match[1] === pin), 'Core CDN versions must agree');
-      assert.equal(pin.split('.')[0], version.split('.')[0], 'CDN and candidate need the same major');
-      html = html.replaceAll(`${cdn}${pin}/dist/md3/`, '/packed-core/');
+      const { dependencies } = JSON.parse(await readFile(join(root, 'starters/html/package.json'), 'utf8'));
+      html = packedStarterHtml(html, dependencies['@awc-ui/core'], version);
     }
     const server = createServer(async (request, response) => {
       if (request.url === '/') {
@@ -139,12 +135,18 @@ async function start(name, cwd) {
   });
   let startupError;
   child.once('error', (error) => { startupError = error; });
+  const signalServer = (signal) => {
+    try {
+      if (process.platform === 'win32') child.kill(signal);
+      else process.kill(-child.pid, signal);
+    } catch { /* The process may already have exited. */ }
+  };
   const stop = async () => {
     if (child.exitCode !== null || !child.pid) return;
-    try { process.platform === 'win32' ? child.kill('SIGTERM') : process.kill(-child.pid, 'SIGTERM'); } catch {}
+    signalServer('SIGTERM');
     await new Promise((resolve) => {
       const timer = setTimeout(() => {
-        try { process.platform === 'win32' ? child.kill('SIGKILL') : process.kill(-child.pid, 'SIGKILL'); } catch {}
+        signalServer('SIGKILL');
         resolve();
       }, 5000);
       child.once('exit', () => { clearTimeout(timer); resolve(); });

@@ -43,6 +43,8 @@ struct ContentView: View {
 
 ## Compose views and handle events
 
+In 2.0, use `awc-*` tags for dynamic nodes and for comparisons with the source tag in event handlers. For example, use `AWCNode(tag: "awc-button", children: [.text("Continue")])`. Typed views such as `AWCButton` and event names such as `mdClick` keep their names.
+
 Use a typed component such as `AWCButton` for a fixed layout. For dynamic content, pass an `AWCNode` to `AWCNativeView(node:)`. Supply properties using their original camelCase names. Keep node IDs stable when updating a tree. Use `AWCNode.text` for text and a child node’s `slot` field for named slots.
 
 Event callbacks receive the event name, source tag, node ID and serializable details. Update component properties to change the view. The library follows system appearance by default. Override colors with `.awcTheme(...)` or customize individual controls with modifiers such as `.awcButtonAppearance(...)`.
