@@ -235,7 +235,7 @@ test('a later native reconnect recreates a disposed canvas with no new entrance'
 });
 
 test('Authored chart height reserves space while the Core modules are delayed', allEngineOptions, async ({ page }) => {
-  const entry = /\/core\/components\/md-(area|bar|line|pie)-chart(?:[.][^/.]+)?[.]js$/;
+  const entry = /\/core\/components\/awc-(area|bar|line|pie)-chart(?:[.][^/.]+)?[.]js$/;
   const requested = new Set();
   const gate = Promise.withResolvers();
   await page.route(entry, async route => {

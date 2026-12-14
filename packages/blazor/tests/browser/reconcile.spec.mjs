@@ -232,7 +232,7 @@ scenario('reconcile: 100 snapshots on a prerendered awc-text-field write only co
     assert.deepEqual(result.shellAfter, result.shellBefore);
     assert.ok(!result.shellAfter.some(attribute => attribute.startsWith('style=')), 'the Shell has no style attribute');
     assert.equal(result.coreDeclaration, '2px', "Core's inline declaration survives");
-    assert.ok(result.classes.includes('hydrated') && result.classes.includes('awc-text-field'), `Core's classes survive: ${result.classes}`);
+    assert.ok(result.classes.includes('hydrated') && result.classes.includes('md-text-field'), `Core's classes survive: ${result.classes}`);
     assert.ok(result.others.length > 0, 'Core wrote between snapshots (writer attribution saw both writers)');
     assert.deepEqual(result.reports, []);
     assert.deepEqual(errors, []);

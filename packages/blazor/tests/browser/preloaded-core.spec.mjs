@@ -65,7 +65,7 @@ for (const { route, runtime, visit } of modes) {
           try {
             const core = await import(url.href);
             if (identity === 'matching') core.defineCustomElement();
-            constructor = core.MdTextField;
+            constructor = core.AwcTextField;
           } finally {
             if (identity !== 'matching') {
               if (ownDefine) Object.defineProperty(registry, 'define', ownDefine);
