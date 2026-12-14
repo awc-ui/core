@@ -1,6 +1,14 @@
 # AWCUI.Blazor changelog
 
-## 1.3.2 — official candidate (not published)
+## 2.0.0 — release candidate
+
+The Core elements rendered by Blazor now use the `awc-*` prefix. Upgrade
+`AWCUI.Blazor` and `AWCUI.Blazor.Ssr` together. Update direct HTML, DOM
+queries, selectors and integration hooks in the same deployment. Old tag
+aliases are unavailable. Razor component names, events and CSS tokens stay
+the same. Use the .NET 10.0.16 servicing update or later.
+
+## 1.3.2
 
 Prepared first official NuGet release of the implemented typed component catalog.
 The extended catalog supports Interactive Server with prerender enabled or

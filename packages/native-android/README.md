@@ -8,7 +8,7 @@ Enable Compose in an Android module with `minSdk` 26 or higher. Include `google(
 
 ```kotlin
 dependencies {
-    implementation("dev.awc-ui:compose:1.3.2")
+    implementation("dev.awc-ui:compose:2.0.0")
 }
 ```
 

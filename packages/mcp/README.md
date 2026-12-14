@@ -1,5 +1,7 @@
 # AWC UI Core MCP server
 
+Use `awc-*` names such as `awc-button` and `awc-text-field` when looking up Core 2.0 elements. See the [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/).
+
 `@awc-ui/mcp` gives AI assistants read-only access to Core's component catalog,
 exact API contracts, component manuals, and framework/theming guides. It uses
 the [official MCP SDK](https://ts.sdk.modelcontextprotocol.io/v2/) over stdio.

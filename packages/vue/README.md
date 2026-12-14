@@ -1,5 +1,7 @@
 # Vue Web Components and Nuxt SSR — @awc-ui/vue
 
+In 2.0, the `MdButton` wrapper registers `<awc-button>`. Use `awc-*` names in DOM queries and native templates. See the [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/).
+
 `@awc-ui/vue` provides typed Vue 3 wrappers that register their underlying
 custom elements when imported.
 

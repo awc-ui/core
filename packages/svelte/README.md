@@ -1,5 +1,7 @@
 # Svelte Web Components and SvelteKit SSR — @awc-ui/svelte
 
+Svelte templates use `awc-*` tags in 2.0, including `<awc-button>` and `<awc-text-field>`. Existing `mdChange` event names stay the same. See the [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/).
+
 `@awc-ui/svelte` supplies types for AWC UI's native custom elements in Svelte
 5.57 or later. Property types and custom-event payloads come from the core
 declarations.

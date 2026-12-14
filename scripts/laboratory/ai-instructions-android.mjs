@@ -123,7 +123,7 @@ export function androidGuide(component, sourcesByPath) {
     '## Android / Jetpack Compose AI instructions',
     `This section describes the native Android adapter for ${code(component.tag)} from the current Kotlin API and Android support policy. A generated property or wrapper is not proof of implemented behavior. Android and iOS have separate support policies; do not copy a support claim between platforms.`,
     '### Android integration and toolchain',
-    `The Compose library ${code('dev.awc-ui:compose:1.3.2')} declares minSdk ${minSdk}, compileSdk ${compileSdk}, Java/Kotlin JVM target ${java}, Compose enabled and Compose BOM ${code(bom)}. The reference Gradle root uses Android Gradle Plugin ${code(agp)}, Kotlin ${code(kotlin)} and the Compose compiler plugin ${code(composePlugin)}. These versions come from this checkout, not a recommendation for the latest releases.`,
+    `The Compose library ${code('dev.awc-ui:compose:2.0.0')} declares minSdk ${minSdk}, compileSdk ${compileSdk}, Java/Kotlin JVM target ${java}, Compose enabled and Compose BOM ${code(bom)}. The reference Gradle root uses Android Gradle Plugin ${code(agp)}, Kotlin ${code(kotlin)} and the Compose compiler plugin ${code(composePlugin)}. These versions come from this checkout, not a recommendation for the latest releases.`,
     'In settings.gradle.kts, include Google’s Maven repository and Maven Central in dependencyResolutionManagement.',
     fence(`dependencyResolutionManagement {
     repositories {
@@ -147,7 +147,7 @@ android {
     }
     kotlinOptions { jvmTarget = "${java}" }
 }
-dependencies { implementation("dev.awc-ui:compose:1.3.2") }`),
+dependencies { implementation("dev.awc-ui:compose:2.0.0") }`),
     '### Public Compose usage',
     nativeGuideOverview(component, policy, 'android'),
     wrapper ? `Use the verified ${code(wrapper.name)} composable and ${code(wrapper.propertyType)} class from ${code(wrapper.namespace)}. They accept properties, Modifier, onEvent and an optional composable slot callback. Place the component inside AWCTheme.`

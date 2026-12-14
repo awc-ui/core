@@ -1,7 +1,7 @@
 {
   "name": "@awc-ui/tokens",
-  "version": "1.3.2",
-  "description": "Material Design 3 design tokens for AWC UI as framework-agnostic CSS custom properties with light and dark themes",
+  "version": "2.0.0",
+  "description": "Material Design 3 CSS custom properties for awc-* Web Components with light and dark color schemes",
   "main": "src/tokens.css",
   "style": "src/tokens.css",
   "sideEffects": [

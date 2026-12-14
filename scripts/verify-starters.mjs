@@ -17,8 +17,8 @@ if (args.includes('--help')) {
 
 Default: packed candidates, all starters, Chromium verification.
 Build core + React first. Packed mode runs pnpm pack with lifecycle scripts disabled;
-registry mode uses each starter's declared package ranges unchanged. HTML always
-installs its package manifest but checks published CDN URLs, with no build step.
+registry mode uses each starter's declared package ranges and published CDN URLs.
+The HTML starter uses the installed runtime in packed mode, without a build step.
 Install/build work and npm's cache use a fresh OS temporary directory.
 --cache=PATH reuses an explicit cache; --offline requires cached registry packages.
 An explicit npm_config_cache environment variable is also respected. --skip-browser validates install/build/server HTML only and reports
@@ -82,10 +82,32 @@ async function start(name, cwd) {
   await new Promise((resolve) => reservation.close(resolve));
   const url = `http://127.0.0.1:${port}/`;
   if (name === 'html') {
-    const html = await readFile(join(cwd, 'index.html'));
-    const server = createServer((_request, response) => {
-      response.setHeader('content-type', 'text/html');
-      response.end(html);
+    let html = await readFile(join(cwd, 'index.html'), 'utf8');
+    const installed = join(cwd, 'node_modules/@awc-ui/core');
+    if (source === 'packed') {
+      // The new major cannot be on the public CDN until its candidate passes.
+      const { version } = JSON.parse(await readFile(join(installed, 'package.json'), 'utf8'));
+      const cdn = 'https://cdn.jsdelivr.net/npm/@awc-ui/core@';
+      const pins = [...html.matchAll(/https:\/\/cdn\.jsdelivr\.net\/npm\/@awc-ui\/core@(\d+\.\d+\.\d+)\/dist\/md3\//g)];
+      assert.equal(pins.length, 3, 'expected the loader and both Core stylesheets');
+      const pin = pins[0][1];
+      assert(pins.every(match => match[1] === pin), 'Core CDN versions must agree');
+      assert.equal(pin.split('.')[0], version.split('.')[0], 'CDN and candidate need the same major');
+      html = html.replaceAll(`${cdn}${pin}/dist/md3/`, '/packed-core/');
+    }
+    const server = createServer(async (request, response) => {
+      if (request.url === '/') {
+        response.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }).end(html);
+        return;
+      }
+      const asset = /^\/packed-core\/([\w.-]+\.(js|css))$/.exec(request.url);
+      if (source !== 'packed' || !asset) return response.writeHead(404).end();
+      try {
+        const bytes = await readFile(join(installed, 'dist/md3', asset[1]));
+        response.writeHead(200, { 'content-type': asset[2] === 'js' ? 'text/javascript' : 'text/css' }).end(bytes);
+      } catch {
+        response.writeHead(404).end();
+      }
     });
     await listen(server, port);
     return { url, stop: () => new Promise((resolve) => server.close(resolve)) };
@@ -185,7 +207,7 @@ try {
     browser = await puppeteer.launch({ headless: true, userDataDir: join(scratch, 'browser-profile'), args: ['--no-sandbox'] });
   }
   for (const name of names) {
-    console.log(`[verify-starters] ${name}${name === 'html' ? ' (published CDN URLs)' : ''}`);
+    console.log(`[verify-starters] ${name}${name === 'html' ? (source === 'packed' ? ' (packed runtime)' : ' (published CDN URLs)') : ''}`);
     const cwd = join(scratch, name);
     await cp(join(root, 'starters', name), cwd, { recursive: true, filter: (path) => !excluded.has(path.split(/[\\/]/).at(-1)) });
     {
@@ -213,7 +235,7 @@ try {
         if (name !== 'html') await inspectStarterFirstPaint(browser, server.url, { framework: name, artifactDir: join(scratch, 'evidence') });
         await inspectBrowser(server.url);
       }
-      console.log(`[verify-starters] PASS ${name}: install${name === 'html' ? ', CDN document' : '/build, server DSD'}${browser ? ', browser upgrade/adoption, chart and switch' : '; browser checks SKIPPED'}`);
+      console.log(`[verify-starters] PASS ${name}: install${name === 'html' ? ', HTML document' : '/build, server DSD'}${browser ? ', browser upgrade/adoption, chart and switch' : '; browser checks SKIPPED'}`);
     } finally { await server.stop(); }
   }
 } finally {

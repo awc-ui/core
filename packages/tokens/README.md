@@ -1,5 +1,7 @@
 # @awc-ui/tokens
 
+Core 2.0 uses `awc-*` element names. Continue to style them with the same CSS tokens, including `--md-sys-color-primary`. See the [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/).
+
 Framework-agnostic Material Design 3 design tokens for
 [AWC UI](https://awc-ui.dev), published as CSS custom properties. The package
 contains the default light and dark color schemes, typography, elevation,

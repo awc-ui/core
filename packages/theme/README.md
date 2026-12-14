@@ -1,5 +1,7 @@
 # @awc-ui/theme
 
+Generated colors apply to `awc-*` Web Components in Core 2.0. CSS token names such as `--md-sys-color-primary` stay the same. See the [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/).
+
 Material Design 3 theme generation for [AWC UI](https://www.npmjs.com/package/@awc-ui/core): compute full MD3 color schemes from a seed color (via Google's [`@material/material-color-utilities`](https://www.npmjs.com/package/@material/material-color-utilities)), emit them as CSS custom properties, and apply them at runtime.
 
 ## Install

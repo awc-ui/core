@@ -7,8 +7,8 @@
     "start": "npx --yes serve ."
   },
   "dependencies": {
-    "@awc-ui/core": "^1.0.0-beta",
-    "@awc-ui/tokens": "^1.0.0-beta"
+    "@awc-ui/core": "^2.0.0",
+    "@awc-ui/tokens": "^2.0.0"
   },
   "engines": {
     "node": ">=20.19.0"

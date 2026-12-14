@@ -1,5 +1,7 @@
 # Angular Web Components and Angular SSR — @awc-ui/angular
 
+Use `awc-*` tags such as `<awc-button>` in Angular templates. The 2.0 directives use the same selectors. See the [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/).
+
 Angular 20.3.31+ integration for AWC UI.
 
 The wrapper is built with the patched Angular 20 compiler. Applications must use

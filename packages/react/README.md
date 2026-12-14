@@ -1,5 +1,7 @@
 # React Web Components and Next.js SSR — @awc-ui/react
 
+In 2.0, `MdButton` renders `<awc-button>`. Keep React component names and update DOM selectors to `awc-*`. See the [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/).
+
 Typed React 18+ components for [AWC UI](https://www.npmjs.com/package/@awc-ui/core) — accessible Material Design 3 Web Components with a dedicated Next.js and React SSR entry.
 
 ## Install

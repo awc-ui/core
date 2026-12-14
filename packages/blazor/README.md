@@ -2,7 +2,7 @@
 
 Typed Razor components for AWC UI. The wrappers use AWC Core for the rendered controls and manage browser startup, DOM ownership, and Blazor binding.
 
-## Supported profiles for 1.3.2
+## Supported profiles for 2.0.0
 
 This candidate promotes the currently implemented typed catalog for normal
 application use. Public component names retain their `Md` casing. No
@@ -38,7 +38,7 @@ The candidate targets .NET 10. Add the directory containing the local package to
 From the consuming project, install the exact version from the configured local feed.
 
 ```sh
-dotnet add package AWCUI.Blazor --version 1.3.2
+dotnet add package AWCUI.Blazor --version 2.0.0
 ```
 
 The NuGet IDs are `AWCUI.Blazor` and `AWCUI.Blazor.Ssr`. Assemblies and C# namespaces remain `Awc.Blazor` and `Awc.Blazor.Ssr`; public component names retain their `Md` casing. Static assets remain under `_content/Awc.Blazor/v/<version>/`. The supported initializer is `AWCUI.Blazor.lib.module.js`, loaded automatically by Blazor.
@@ -212,7 +212,7 @@ Use the packaged Core build for deployment qualification.
 
 ## Use the private SSR provider
 
-Install `AWCUI.Blazor.Ssr` version `1.3.2` in the ASP.NET Core server project and register it there. Its dependency on `AWCUI.Blazor` is exact; keep both packages in version lockstep. Its private renderer serves the baseline and implemented catalog projections.
+Install `AWCUI.Blazor.Ssr` version `2.0.0` in the ASP.NET Core server project and register it there. Its dependency on `AWCUI.Blazor` is exact; keep both packages in version lockstep. Its private renderer serves the baseline and implemented catalog projections.
 
 ```csharp
 builder.Services.AddAwcBlazorSsr(options =>
