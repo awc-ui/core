@@ -22,7 +22,7 @@ M3 has no org-chart page. The guidance below is house rules.
 :::
 
 <ChartDemo
-  tag="md-organization-chart"
+  tag="awc-organization-chart"
   label="Live preview"
   storyId="data-display-organization-chart--playground"
   attrs={{ label: 'Reporting structure', 'selection-mode': 'single' }}
@@ -53,7 +53,7 @@ M3 has no org-chart page. The guidance below is house rules.
 
 ## Install
 
-<ComponentSetup tag="md-organization-chart" example="" />
+<ComponentSetup tag="awc-organization-chart" example="" />
 
 ## When to use
 
@@ -65,11 +65,11 @@ M3 has no org-chart page. The guidance below is house rules.
 
 | Situation | Use instead |
 |---|---|
-| A flat list | [`md-list`](/components/list/) |
-| Tabular data | [`md-table`](/components/table/) |
-| A file-tree navigation sidebar | [`md-list`](/components/list/) with indentation, or a tree control |
-| Where-am-I in a path | [`md-breadcrumbs`](/components/breadcrumbs/) |
-| Progressive disclosure of sections | [`md-accordion`](/components/accordion/) |
+| A flat list | [`awc-list`](/components/list/) |
+| Tabular data | [`awc-table`](/components/table/) |
+| A file-tree navigation sidebar | [`awc-list`](/components/list/) with indentation, or a tree control |
+| Where-am-I in a path | [`awc-breadcrumbs`](/components/breadcrumbs/) |
+| Progressive disclosure of sections | [`awc-accordion`](/components/accordion/) |
 | Quantities or trends | The chart components |
 | A very large graph (thousands of nodes) | A dedicated graph library |
 
@@ -105,7 +105,7 @@ you like: Stencil reads own properties off the element when it upgrades, so a
 :::
 
 ```js
-const el = document.querySelector('md-organization-chart');
+const el = document.querySelector('awc-organization-chart');
 el.nodes = [{ id: 'ceo', name: 'Ada Lovelace', title: 'CEO', avatar: '/u/ada.jpg',
               children: [{ id: 'cto', name: 'Grace Hopper', title: 'CTO' }] }];
 el.selectedIds = ['cto'];
@@ -115,16 +115,16 @@ The attribute form is what makes the chart usable from plain markup — a CMS
 field, or a server-rendered template with no script to run:
 
 ```html
-<md-organization-chart
+<awc-organization-chart
   nodes='[{"id":"ceo","name":"Ada Lovelace","title":"CEO",
            "children":[{"id":"cto","name":"Grace Hopper","title":"CTO"}]}]'
-></md-organization-chart>
+></awc-organization-chart>
 ```
 
 That markup is the demo below — nothing feeds it, the attribute is the data:
 
 <ComponentDemo
-  html={`<md-organization-chart label="Reporting structure" nodes='[{"id":"ceo","name":"Ada Lovelace","title":"CEO","children":[{"id":"cto","name":"Grace Hopper","title":"CTO"},{"id":"cfo","name":"Katherine Johnson","title":"CFO"}]}]'></md-organization-chart>`}
+  html={`<awc-organization-chart label="Reporting structure" nodes='[{"id":"ceo","name":"Ada Lovelace","title":"CEO","children":[{"id":"cto","name":"Grace Hopper","title":"CTO"},{"id":"cfo","name":"Katherine Johnson","title":"CFO"}]}]'></awc-organization-chart>`}
   label="Rendered from the nodes attribute alone"
 />
 
@@ -149,7 +149,7 @@ Everything except `id` and `name` is optional, so the terse form — an id, a na
 and a `children` array — is a complete tree:
 
 <ComponentDemo
-  html={`<md-organization-chart label="Category tree" nodes='[{"id":"all","name":"Catalogue","children":[{"id":"hw","name":"Hardware"},{"id":"sw","name":"Software"}]}]'></md-organization-chart>`}
+  html={`<awc-organization-chart label="Category tree" nodes='[{"id":"all","name":"Catalogue","children":[{"id":"hw","name":"Hardware"},{"id":"sw","name":"Software"}]}]'></awc-organization-chart>`}
   label="The minimum viable node — id, name, children"
 />
 
@@ -169,7 +169,7 @@ run.
 forces horizontal scrolling.
 
 <ChartDemo
-  tag="md-organization-chart"
+  tag="awc-organization-chart"
   label="Horizontal"
   attrs={{ orientation: 'horizontal', label: 'Reporting structure', 'selection-mode': 'single' }}
   fixture={{
@@ -193,7 +193,7 @@ side as independent trees inside one `role="tree"` — for a company with parall
 divisions, or a taxonomy with no single top term.
 
 <ChartDemo
-  tag="md-organization-chart"
+  tag="awc-organization-chart"
   label="Two roots, side by side"
   attrs={{ label: 'Regional structure' }}
   fixture={{
@@ -222,7 +222,7 @@ selectable.
 | `multiple` | On selectable nodes | Accumulates; the tree gains `aria-multiselectable` |
 
 <ChartDemo
-  tag="md-organization-chart"
+  tag="awc-organization-chart"
   label="Single selection — picking another swaps it, picking the same one clears it"
   attrs={{ 'selection-mode': 'single', label: 'Reporting structure' }}
   fixture={{
@@ -240,7 +240,7 @@ selectable.
 />
 
 <ChartDemo
-  tag="md-organization-chart"
+  tag="awc-organization-chart"
   label="Multiple selection — clicking an already-selected node removes it"
   attrs={{ 'selection-mode': 'multiple', label: 'Team picker' }}
   fixture={{
@@ -265,7 +265,7 @@ tabindex — it simply never advertises or accepts a selection. Use it for group
 headers and structural rows that exist to hold a branch, not to be picked.
 
 <ChartDemo
-  tag="md-organization-chart"
+  tag="awc-organization-chart"
   label="Two nodes opted out — they take focus but never select"
   attrs={{ 'selection-mode': 'single', label: 'Team picker' }}
   fixture={{
@@ -300,7 +300,7 @@ never renders an empty or broken avatar.
 | Neither, `name: 'Ada Lovelace'` | `AL` |
 
 <ChartDemo
-  tag="md-organization-chart"
+  tag="awc-organization-chart"
   label="Initials fallback — no avatar URLs anywhere in this tree"
   attrs={{ label: 'Departments' }}
   fixture={{
@@ -330,7 +330,7 @@ virtualize, so a fully-expanded 500-node tree is slow and unreadable, and deep
 trees are hard to navigate by keyboard.
 
 <ChartDemo
-  tag="md-organization-chart"
+  tag="awc-organization-chart"
   label="Collapsed branches — click a toggle to open one"
   attrs={{ label: 'Taxonomy' }}
   fixture={{
@@ -367,7 +367,7 @@ container carries `role="status"`, so the message is announced when a tree
 resolves to nothing.
 
 <ChartDemo
-  tag="md-organization-chart"
+  tag="awc-organization-chart"
   label="Empty state"
   attrs={{ label: 'Reporting structure' }}
   fixture={{ nodes: [] }}
@@ -389,7 +389,7 @@ placeholder child to be openable. Open either branch below: the placeholder is
 swapped for the fetched rows about half a second later.
 
 <ChartDemo
-  tag="md-organization-chart"
+  tag="awc-organization-chart"
   label="Lazy branches — open one and watch the placeholder be replaced"
   attrs={{ label: 'Reporting structure' }}
   fixture={{
@@ -471,7 +471,7 @@ interface OrgChartToggleDetail {
 :::note[Neither event can be vetoed, and neither fires programmatically]
 Selection and expansion are committed facts by the time they are announced, so
 `preventDefault()` on either is ignored — there is no before-change hook, unlike
-[`md-button`](/components/button/#events)'s `mdClick`. To reject a selection,
+[`awc-button`](/components/button/#events)'s `mdClick`. To reject a selection,
 handle it and reassign `selectedIds`.
 
 Setting `chart.selectedIds = ['cto']` in code emits nothing, the same way
@@ -484,9 +484,9 @@ every payload lands in the log:
 
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:12px;align-items:stretch;">
-  <md-organization-chart data-events selection-mode="single" label="Reporting structure" nodes='[{"id":"ceo","name":"Ada Lovelace","title":"CEO","children":[{"id":"cto","name":"Grace Hopper","title":"CTO","children":[{"id":"eng1","name":"Alan Turing","title":"Engineer"}]},{"id":"cfo","name":"Katherine Johnson","title":"CFO"}]}]'>
+  <awc-organization-chart data-events selection-mode="single" label="Reporting structure" nodes='[{"id":"ceo","name":"Ada Lovelace","title":"CEO","children":[{"id":"cto","name":"Grace Hopper","title":"CTO","children":[{"id":"eng1","name":"Alan Turing","title":"Engineer"}]},{"id":"cfo","name":"Katherine Johnson","title":"CFO"}]}]'>
     <div slot="empty">No people yet.</div>
-  </md-organization-chart>
+  </awc-organization-chart>
   <output data-events-log style="font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.85;white-space:pre-line;">Pick a node, or fold a branch — both events land here.</output>
 </div>`}
   script={`
@@ -504,9 +504,9 @@ every payload lands in the log:
     log('mdNodeToggle → node ' + e.detail.node.id + ' · expanded ' + e.detail.expanded);
   });`}
   label="Both events, logged live — select a node, then fold a branch"
-  htmlCode={`<md-organization-chart id="org" selection-mode="single" label="Reporting structure">
+  htmlCode={`<awc-organization-chart id="org" selection-mode="single" label="Reporting structure">
   <div slot="empty">No people yet.</div>
-</md-organization-chart>
+</awc-organization-chart>
 
 <script type="module">
   const org = document.getElementById('org');
@@ -560,7 +560,7 @@ export function OrgChart() {
   // [nodes] is a property binding on the custom element, so the array lands
   // as a property — no ViewChild, no ngAfterViewInit.
   template: \`
-    <md-organization-chart
+    <awc-organization-chart
       [nodes]="people"
       selection-mode="single"
       label="Reporting structure"
@@ -568,7 +568,7 @@ export function OrgChart() {
       (mdNodeToggle)="onToggle($event)"
     >
       <div slot="empty">No people yet.</div>
-    </md-organization-chart>
+    </awc-organization-chart>
   \`,
 })
 export class OrgChartComponent {
@@ -599,7 +599,7 @@ function onToggle(e: CustomEvent) { console.log(e.detail.node.id, e.detail.expan
 </script>
 
 <template>
-  <md-organization-chart
+  <awc-organization-chart
     :nodes="people"
     selection-mode="single"
     label="Reporting structure"
@@ -607,7 +607,7 @@ function onToggle(e: CustomEvent) { console.log(e.detail.node.id, e.detail.expan
     @mdNodeToggle="onToggle"
   >
     <div slot="empty">No people yet.</div>
-  </md-organization-chart>
+  </awc-organization-chart>
 </template>`}
   svelte={`<script lang="ts">
   const people = [{
@@ -623,7 +623,7 @@ function onToggle(e: CustomEvent) { console.log(e.detail.node.id, e.detail.expan
   function onToggle(e: CustomEvent) { console.log(e.detail.node.id, e.detail.expanded); }
 </script>
 
-<md-organization-chart
+<awc-organization-chart
   nodes={people}
   selection-mode="single"
   label="Reporting structure"
@@ -631,7 +631,7 @@ function onToggle(e: CustomEvent) { console.log(e.detail.node.id, e.detail.expan
   on:mdNodeToggle={onToggle}
 >
   <div slot="empty">No people yet.</div>
-</md-organization-chart>`}
+</awc-organization-chart>`}
 />
 
 ## API Reference
@@ -643,9 +643,9 @@ No lazy loading, no virtualization, **no drag-to-pan and no zoom**. Scroll
 panning *is* built in: the `viewport` part is an `overflow: auto` container, so
 a tree wider than its box scrolls rather than clipping. It lives inside the
 shadow root — style it with `::part(viewport)`, and put any zoom or drag chrome
-around the `<md-organization-chart>` element itself. Node chrome is rendered from
-the node data using [`md-avatar`](/components/avatar/) and
-[`md-tooltip`](/components/tooltip/) internally, so don't compose your own
+around the `<awc-organization-chart>` element itself. Node chrome is rendered from
+the node data using [`awc-avatar`](/components/avatar/) and
+[`awc-tooltip`](/components/tooltip/) internally, so don't compose your own
 avatar inside a node.
 :::
 
@@ -686,7 +686,7 @@ Tab into this chart and drive it entirely from the keyboard — one Tab stop, th
 the arrows walk the tree:
 
 <ChartDemo
-  tag="md-organization-chart"
+  tag="awc-organization-chart"
   label="Keyboard and screen-reader behaviour"
   storyId="data-display-organization-chart--accessibility"
   attrs={{ label: 'Company org chart', 'selection-mode': 'single' }}
@@ -734,13 +734,13 @@ the whole flow flip in the horizontal one:
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:20px 16px;align-items:center;">
   <span style="inline-size:2.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;">
-    <md-organization-chart label="Reporting structure" nodes='[{"id":"ceo","name":"Ada Lovelace","title":"CEO","children":[{"id":"cto","name":"Grace Hopper","title":"CTO"},{"id":"cfo","name":"Katherine Johnson","title":"CFO"}]}]'></md-organization-chart>
-    <md-organization-chart orientation="horizontal" label="Reporting structure" nodes='[{"id":"ceo","name":"Ada Lovelace","title":"CEO","children":[{"id":"cto","name":"Grace Hopper","title":"CTO"},{"id":"cfo","name":"Katherine Johnson","title":"CFO"}]}]'></md-organization-chart>
+    <awc-organization-chart label="Reporting structure" nodes='[{"id":"ceo","name":"Ada Lovelace","title":"CEO","children":[{"id":"cto","name":"Grace Hopper","title":"CTO"},{"id":"cfo","name":"Katherine Johnson","title":"CFO"}]}]'></awc-organization-chart>
+    <awc-organization-chart orientation="horizontal" label="Reporting structure" nodes='[{"id":"ceo","name":"Ada Lovelace","title":"CEO","children":[{"id":"cto","name":"Grace Hopper","title":"CTO"},{"id":"cfo","name":"Katherine Johnson","title":"CFO"}]}]'></awc-organization-chart>
   </div>
   <span style="inline-size:2.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;">
-    <md-organization-chart label="Reporting structure" nodes='[{"id":"ceo","name":"Ada Lovelace","title":"CEO","children":[{"id":"cto","name":"Grace Hopper","title":"CTO"},{"id":"cfo","name":"Katherine Johnson","title":"CFO"}]}]'></md-organization-chart>
-    <md-organization-chart orientation="horizontal" label="Reporting structure" nodes='[{"id":"ceo","name":"Ada Lovelace","title":"CEO","children":[{"id":"cto","name":"Grace Hopper","title":"CTO"},{"id":"cfo","name":"Katherine Johnson","title":"CFO"}]}]'></md-organization-chart>
+    <awc-organization-chart label="Reporting structure" nodes='[{"id":"ceo","name":"Ada Lovelace","title":"CEO","children":[{"id":"cto","name":"Grace Hopper","title":"CTO"},{"id":"cfo","name":"Katherine Johnson","title":"CFO"}]}]'></awc-organization-chart>
+    <awc-organization-chart orientation="horizontal" label="Reporting structure" nodes='[{"id":"ceo","name":"Ada Lovelace","title":"CEO","children":[{"id":"cto","name":"Grace Hopper","title":"CTO"},{"id":"cfo","name":"Katherine Johnson","title":"CFO"}]}]'></awc-organization-chart>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl — vertical and horizontal"
@@ -757,10 +757,10 @@ around it. Both rows below sit inside the same `dir="rtl"` block:
 <ComponentDemo
   html={`<div dir="rtl" style="display:grid;grid-template-columns:auto 1fr;gap:20px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
-  <md-organization-chart orientation="horizontal" label="الهيكل التنظيمي" expand-label="توسيع" collapse-label="طي" nodes='[{"id":"c","name":"إيمي إلسنر","title":"الرئيس التنفيذي","children":[{"id":"p","name":"آسيا جافايانت","title":"قائدة المنتج"},{"id":"e","name":"أونياما ليمبا","title":"قائد الهندسة"}]}]'></md-organization-chart>
+  <awc-organization-chart orientation="horizontal" label="الهيكل التنظيمي" expand-label="توسيع" collapse-label="طي" nodes='[{"id":"c","name":"إيمي إلسنر","title":"الرئيس التنفيذي","children":[{"id":"p","name":"آسيا جافايانت","title":"قائدة المنتج"},{"id":"e","name":"أونياما ليمبا","title":"قائد الهندسة"}]}]'></awc-organization-chart>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
   <div dir="ltr">
-    <md-organization-chart orientation="horizontal" label="الهيكل التنظيمي" expand-label="توسيع" collapse-label="طي" nodes='[{"id":"c","name":"إيمي إلسنر","title":"الرئيس التنفيذي","children":[{"id":"p","name":"آسيا جافايانت","title":"قائدة المنتج"},{"id":"e","name":"أونياما ليمبا","title":"قائد الهندسة"}]}]'></md-organization-chart>
+    <awc-organization-chart orientation="horizontal" label="الهيكل التنظيمي" expand-label="توسيع" collapse-label="طي" nodes='[{"id":"c","name":"إيمي إلسنر","title":"الرئيس التنفيذي","children":[{"id":"p","name":"آسيا جافايانت","title":"قائدة المنتج"},{"id":"e","name":"أونياما ليمبا","title":"قائد الهندسة"}]}]'></awc-organization-chart>
   </div>
 </div>`}
   label="Inherited dir vs a pinned dir=ltr, both inside an RTL block"
@@ -775,15 +775,15 @@ level and sibling gaps — the whole tree contracts, not just the cards.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:24px 16px;align-items:center;">
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <md-organization-chart density="0" label="Density 0" nodes='[{"id":"r","name":"Ada Lovelace","title":"CEO","children":[{"id":"a","name":"Grace Hopper","title":"CTO"},{"id":"b","name":"Katherine Johnson","title":"CFO"}]}]'></md-organization-chart>
+  <awc-organization-chart density="0" label="Density 0" nodes='[{"id":"r","name":"Ada Lovelace","title":"CEO","children":[{"id":"a","name":"Grace Hopper","title":"CTO"},{"id":"b","name":"Katherine Johnson","title":"CFO"}]}]'></awc-organization-chart>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <md-organization-chart density="-1" label="Density -1" nodes='[{"id":"r","name":"Ada Lovelace","title":"CEO","children":[{"id":"a","name":"Grace Hopper","title":"CTO"},{"id":"b","name":"Katherine Johnson","title":"CFO"}]}]'></md-organization-chart>
+  <awc-organization-chart density="-1" label="Density -1" nodes='[{"id":"r","name":"Ada Lovelace","title":"CEO","children":[{"id":"a","name":"Grace Hopper","title":"CTO"},{"id":"b","name":"Katherine Johnson","title":"CFO"}]}]'></awc-organization-chart>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <md-organization-chart density="-2" label="Density -2" nodes='[{"id":"r","name":"Ada Lovelace","title":"CEO","children":[{"id":"a","name":"Grace Hopper","title":"CTO"},{"id":"b","name":"Katherine Johnson","title":"CFO"}]}]'></md-organization-chart>
+  <awc-organization-chart density="-2" label="Density -2" nodes='[{"id":"r","name":"Ada Lovelace","title":"CEO","children":[{"id":"a","name":"Grace Hopper","title":"CTO"},{"id":"b","name":"Katherine Johnson","title":"CFO"}]}]'></awc-organization-chart>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <md-organization-chart density="-3" label="Density -3" nodes='[{"id":"r","name":"Ada Lovelace","title":"CEO","children":[{"id":"a","name":"Grace Hopper","title":"CTO"},{"id":"b","name":"Katherine Johnson","title":"CFO"}]}]'></md-organization-chart>
+  <awc-organization-chart density="-3" label="Density -3" nodes='[{"id":"r","name":"Ada Lovelace","title":"CEO","children":[{"id":"a","name":"Grace Hopper","title":"CTO"},{"id":"b","name":"Katherine Johnson","title":"CFO"}]}]'></awc-organization-chart>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <md-organization-chart density="-4" label="Density -4" nodes='[{"id":"r","name":"Ada Lovelace","title":"CEO","children":[{"id":"a","name":"Grace Hopper","title":"CTO"},{"id":"b","name":"Katherine Johnson","title":"CFO"}]}]'></md-organization-chart>
+  <awc-organization-chart density="-4" label="Density -4" nodes='[{"id":"r","name":"Ada Lovelace","title":"CEO","children":[{"id":"a","name":"Grace Hopper","title":"CTO"},{"id":"b","name":"Katherine Johnson","title":"CFO"}]}]'></awc-organization-chart>
 </div>`}
   label="Density 0 through -4 — cards, type and gaps all taper"
 />
@@ -803,7 +803,7 @@ right-to-left horizontal tree at rung `-2`, with one node's branch folded:
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2">
-  <md-organization-chart orientation="horizontal" label="الهيكل التنظيمي" expand-label="توسيع" collapse-label="طي" nodes='[{"id":"c","name":"إيمي إلسنر","title":"الرئيس التنفيذي","children":[{"id":"p","name":"آسيا جافايانت","title":"قائدة المنتج","expanded":false,"children":[{"id":"u","name":"آنا فالي","title":"مصممة تجربة"}]},{"id":"e","name":"أونياما ليمبا","title":"قائد الهندسة"}]}]'></md-organization-chart>
+  <awc-organization-chart orientation="horizontal" label="الهيكل التنظيمي" expand-label="توسيع" collapse-label="طي" nodes='[{"id":"c","name":"إيمي إلسنر","title":"الرئيس التنفيذي","children":[{"id":"p","name":"آسيا جافايانت","title":"قائدة المنتج","expanded":false,"children":[{"id":"u","name":"آنا فالي","title":"مصممة تجربة"}]},{"id":"e","name":"أونياما ليمبا","title":"قائد الهندسة"}]}]'></awc-organization-chart>
 </div>`}
   label="dir=rtl with data-density=-2 — flow and taper compose"
 />
@@ -829,10 +829,10 @@ Plus the `empty` slot content, which is entirely yours.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:24px 16px;align-items:center;">
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">de</span>
-  <md-organization-chart label="Organigramm" expand-label="Erweitern" collapse-label="Reduzieren" nodes='[{"id":"c","name":"Amy Elsner","title":"Gründerin und CEO","children":[{"id":"p","name":"Asiya Javayant","title":"Produktleitung"},{"id":"e","name":"Onyama Limba","title":"Technische Leitung"}]}]'></md-organization-chart>
+  <awc-organization-chart label="Organigramm" expand-label="Erweitern" collapse-label="Reduzieren" nodes='[{"id":"c","name":"Amy Elsner","title":"Gründerin und CEO","children":[{"id":"p","name":"Asiya Javayant","title":"Produktleitung"},{"id":"e","name":"Onyama Limba","title":"Technische Leitung"}]}]'></awc-organization-chart>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ar</span>
   <div dir="rtl">
-    <md-organization-chart label="الهيكل التنظيمي" expand-label="توسيع" collapse-label="طي" nodes='[{"id":"c","name":"إيمي إلسنر","title":"المؤسِّسة والرئيس التنفيذي","children":[{"id":"p","name":"آسيا جافايانت","title":"قائدة المنتج"},{"id":"e","name":"أونياما ليمبا","title":"قائد الهندسة"}]}]'></md-organization-chart>
+    <awc-organization-chart label="الهيكل التنظيمي" expand-label="توسيع" collapse-label="طي" nodes='[{"id":"c","name":"إيمي إلسنر","title":"المؤسِّسة والرئيس التنفيذي","children":[{"id":"p","name":"آسيا جافايانت","title":"قائدة المنتج"},{"id":"e","name":"أونياما ليمبا","title":"قائد الهندسة"}]}]'></awc-organization-chart>
   </div>
 </div>`}
   label="Localised affordance labels — German and Arabic"
@@ -858,7 +858,7 @@ name and title truncate with an ellipsis rather than reflowing the tree.
 | `--md-org-chart-duration` | Expand / collapse timing | `motion-duration-medium2` (300ms) |
 
 <ChartDemo
-  tag="md-organization-chart"
+  tag="awc-organization-chart"
   label="Branded instance — connectors, outline, radius and selection recoloured"
   attrs={{ 'selection-mode': 'single', label: 'Reporting structure' }}
   style="--md-org-chart-connector-color: #7c4dff; --md-org-chart-node-outline-color: #7c4dff; --md-org-chart-node-shape: 20px; --md-org-chart-selected-color: #7c4dff; --md-org-chart-sibling-gap: 24px;"
@@ -881,7 +881,7 @@ custom properties follows the theme on its own. Switch this page between light
 and dark — the chart below is untouched markup:
 
 <ChartDemo
-  tag="md-organization-chart"
+  tag="awc-organization-chart"
   label="Untouched defaults — follows the page theme"
   attrs={{ 'selection-mode': 'single', label: 'Reporting structure' }}
   fixture={{
@@ -907,14 +907,14 @@ cover — the type treatment of a label, or a selected node's ring:
   .parts-org::part(title) { font-style: italic; opacity: .8; }
   .parts-org::part(node-selected) { box-shadow: 0 0 0 3px var(--md-sys-color-tertiary); }
 </style>
-<md-organization-chart class="parts-org" selection-mode="single" label="Reporting structure" nodes='[{"id":"ceo","name":"Ada Lovelace","title":"Founder and CEO","children":[{"id":"prod","name":"Grace Hopper","title":"Product Lead"},{"id":"eng","name":"Alan Turing","title":"Engineering Lead"}]}]'></md-organization-chart>`}
+<awc-organization-chart class="parts-org" selection-mode="single" label="Reporting structure" nodes='[{"id":"ceo","name":"Ada Lovelace","title":"Founder and CEO","children":[{"id":"prod","name":"Grace Hopper","title":"Product Lead"},{"id":"eng","name":"Alan Turing","title":"Engineering Lead"}]}]'></awc-organization-chart>`}
   htmlForCode={`<style>
   .parts-org::part(name)          { text-transform: uppercase; letter-spacing: .06em; }
   .parts-org::part(title)         { font-style: italic; opacity: .8; }
   .parts-org::part(node-selected) { box-shadow: 0 0 0 3px var(--md-sys-color-tertiary); }
 </style>
 
-<md-organization-chart class="parts-org" selection-mode="single"></md-organization-chart>`}
+<awc-organization-chart class="parts-org" selection-mode="single"></awc-organization-chart>`}
   label="CSS parts — click a node to see the selected ring"
 />
 
@@ -923,7 +923,7 @@ cover — the type treatment of a label, or a selected node's ring:
 **Slot** — `empty`.
 
 ```css
-md-organization-chart.compact {
+awc-organization-chart.compact {
   --md-org-chart-node-max-width: 180px;
   --md-org-chart-level-gap: 24px;
   --md-org-chart-connector-color: var(--md-sys-color-outline-variant);
@@ -938,13 +938,13 @@ still matches it. Order your rules accordingly.
 
 ## Related
 
-[`md-list`](/components/list/) ·
-[`md-accordion`](/components/accordion/) ·
-[`md-breadcrumbs`](/components/breadcrumbs/) ·
-[`md-avatar`](/components/avatar/) ·
-[`md-tooltip`](/components/tooltip/) ·
-[`md-icon-button`](/components/icon-button/)
+[`awc-list`](/components/list/) ·
+[`awc-accordion`](/components/accordion/) ·
+[`awc-breadcrumbs`](/components/breadcrumbs/) ·
+[`awc-avatar`](/components/avatar/) ·
+[`awc-tooltip`](/components/tooltip/) ·
+[`awc-icon-button`](/components/icon-button/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-organization-chart" />
+<LLMContext tag="awc-organization-chart" />

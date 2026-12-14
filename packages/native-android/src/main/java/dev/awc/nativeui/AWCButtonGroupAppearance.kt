@@ -2,7 +2,7 @@ package dev.awc.nativeui
 
 import androidx.compose.runtime.*
 
-/** Public md-button-group layout hooks, expressed in density-independent pixels. */
+/** Public awc-button-group layout hooks, expressed in density-independent pixels. */
 @Immutable
 data class AWCButtonGroupAppearance(
     val gap: Double? = null, val width: Double? = null, val minWidth: Double? = null,

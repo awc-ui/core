@@ -7,7 +7,7 @@
  *   2. stamp the render markers that prove the document was made for THIS
  *      request,
  *   3. run the finished HTML through the AWC UI hydrate module, so every
- *      `md-*` element arrives with its shadow DOM already in it.
+ *      `awc-*` element arrives with its shadow DOM already in it.
  *
  * `app.html` is a template, not a source file: whatever is written in it ships
  * to every visitor, comments included. So the explanation lives here.
@@ -63,7 +63,7 @@
  * ── 3. THE SHADOW DOM ────────────────────────────────────────────────────────
  *
  * `renderToString` is framework-agnostic: it takes an HTML string containing
- * `md-*` tags and returns it with declarative shadow DOM injected. The identical
+ * `awc-*` tags and returns it with declarative shadow DOM injected. The identical
  * eight lines hang off Astro's middleware and Nuxt's Nitro hook; here the seam
  * is `transformPageChunk`.
  *
@@ -146,7 +146,7 @@ const HYDRATE_OPTIONS: SerializeDocumentOptions = {
   maxHydrateCount: 10_000,
 };
 
-/** Inject declarative shadow DOM for every `md-*` element in a rendered page. */
+/** Inject declarative shadow DOM for every `awc-*` element in a rendered page. */
 async function injectShadowRoots(html: string): Promise<string> {
   const { html: hydrated, diagnostics } = await renderToString(html, {
     ...HYDRATE_OPTIONS,
@@ -184,7 +184,7 @@ export const handle: Handle = async ({ event, resolve }) => {
 
       // Nothing to hydrate: skip the parse rather than pay for it on a 404 page.
       // The markers above still go in, because a 404 is a per-request render too.
-      if (!filled.includes('<md-')) return filled;
+      if (!filled.includes('<awc-')) return filled;
 
       try {
         return await injectShadowRoots(filled);

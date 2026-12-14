@@ -26,7 +26,7 @@ public sealed class MdSegmentedButtonSetTests : BunitContext
             .AddUnmatched("aria-label", "Options")
             .Add(x => x.ChildContent, Segments("a", "b")));
         Assert.Single(set.FindAll("awc-shell"));
-        Assert.Empty(set.FindAll("md-segmented-button"));
+        Assert.Empty(set.FindAll("awc-segmented-button"));
         set.WaitForAssertion(() => Assert.Equal(2, Sent(peer).Length));
 
         var snapshot = Assert.Single(Sent(peer).OfType<SnapshotMessage>());

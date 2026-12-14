@@ -24,11 +24,11 @@ export interface MenuElement extends HTMLElement {
 }
 
 /**
- * Data-model adapter that lets `md-menu` drive keyboard navigation, typeahead,
+ * Data-model adapter that lets `awc-menu` drive keyboard navigation, typeahead,
  * and focus over a *virtualized* option list — where only the rows in the
- * current scroll window exist in the DOM. The host (md-select / md-multi-select)
+ * current scroll window exist in the DOM. The host (awc-select / awc-multi-select)
  * implements it backed by a `WasmOptionStore`; the menu queries it instead of
- * `querySelectorAll('md-menu-item')` whenever a provider is registered.
+ * `querySelectorAll('awc-menu-item')` whenever a provider is registered.
  */
 export interface VirtualMenuProvider {
   /** Total number of rows in the current (filtered) list. */
@@ -39,7 +39,7 @@ export interface VirtualMenuProvider {
   isDisabledAt(index: number): boolean;
   /** Scroll filtered `index` into the rendered window and await the re-render. */
   ensureVisible(index: number): Promise<void>;
-  /** The rendered `md-menu-item` for filtered `index`, if currently windowed. */
+  /** The rendered `awc-menu-item` for filtered `index`, if currently windowed. */
   domItemForIndex(index: number): HTMLElement | null;
   /**
    * Typeahead: first filtered index at/after `from` whose label starts with

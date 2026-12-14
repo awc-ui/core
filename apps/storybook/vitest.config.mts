@@ -70,7 +70,7 @@ export default defineConfig({
      * custom-elements build, rebuilding that unminified with maps, and inlining
      * the maps with pre-bundling — and each reported 0/0 or attributed built
      * dist files instead of .tsx. The alias route additionally crashed the suite
-     * with a stack overflow in md-text-field.
+     * with a stack overflow in awc-text-field.
      *
      * Real library coverage is `pnpm test:coverage`, served at
      * /library-coverage/: it drives the stories in a real browser and remaps V8

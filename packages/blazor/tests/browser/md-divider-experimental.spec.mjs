@@ -7,7 +7,7 @@ scenario('Experimental MdDivider preserves layout, separator semantics and Core 
     const page = await context.newPage();
     await page.goto('/md-divider-experimental');
     await expect(page.getByTestId('runtime')).toHaveText('Server');
-    const shell = page.locator('awc-shell[data-awc-kind="md-divider"]');
+    const shell = page.locator('awc-shell[data-awc-kind="awc-divider"]');
     await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/);
     const divider = page.getByRole('separator');
     const line = divider.locator('[part="divider"]');
@@ -64,7 +64,7 @@ scenario('Experimental MdDivider preserves layout, separator semantics and Core 
     await expect(divider).toHaveAttribute('aria-orientation', 'horizontal');
     await expect(line).toHaveCSS('height', '2px');
 
-    const host = shell.locator('md-divider');
+    const host = shell.locator('awc-divider');
     await click('Change metadata');
     await expect(divider).toHaveClass(/alternate-divider/);
     await expect(divider).not.toHaveClass(/example-divider/);
@@ -94,7 +94,7 @@ scenario('Experimental MdDivider preserves layout, separator semantics and Core 
 scenario('Experimental MdDivider recovers after the Core module fails to load', engines, async ({ browser }) => {
   const context = await browser.newContext();
   const page = await context.newPage();
-  const entry = url => /\/core\/components\/md-divider(?:\.[^/.]+)?\.js$/.test(url.pathname);
+  const entry = url => /\/core\/components\/awc-divider(?:\.[^/.]+)?\.js$/.test(url.pathname);
   try {
     await page.route(entry, route => route.fulfill({ status: 404, contentType: 'text/javascript', body: '' }));
     await page.goto('/md-divider-experimental', { waitUntil: 'domcontentloaded' });
@@ -119,7 +119,7 @@ scenario('Experimental MdDivider first appears with the requested vertical inset
   const requested = Promise.withResolvers();
   const release = Promise.withResolvers();
   try {
-    await page.route(url => /\/core\/components\/md-divider(?:\.[^/.]+)?\.js$/.test(url.pathname), async route => {
+    await page.route(url => /\/core\/components\/awc-divider(?:\.[^/.]+)?\.js$/.test(url.pathname), async route => {
       requested.resolve();
       await release.promise;
       await route.continue();
@@ -136,7 +136,7 @@ scenario('Experimental MdDivider first appears with the requested vertical inset
     await page.evaluate(() => {
       window.firstVisibleDivider = null;
       const sample = () => {
-        const host = document.querySelector('md-divider');
+        const host = document.querySelector('awc-divider');
         const line = host?.shadowRoot?.querySelector('[part="divider"]');
         if (!line || getComputedStyle(host).visibility !== 'visible') {
           requestAnimationFrame(sample);

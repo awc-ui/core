@@ -134,17 +134,17 @@ export function analyticsScreen(t, locale) {
         subtitle: t('banking.common.thisMonth'),
         actions:
           totals.budgetOverCount > 0
-            ? html`<md-chip${attrs({
+            ? html`<awc-chip${attrs({
                 variant: 'assist',
                 appearance: 'outlined',
                 color: 'error',
                 label: String(totals.budgetOverCount),
                 icon: 'warning',
-              })}></md-chip>`
+              })}></awc-chip>`
             : null,
         children: html`<div class="grid-2">
             ${budgets.map(
-              (budget) => html`<md-card variant="outlined" full-width class="surface-card">
+              (budget) => html`<awc-card variant="outlined" full-width class="surface-card">
                 <div class="budget-row">
                   <div class="budget-row__head">
                     ${categoryChip(t, budget.category)}
@@ -169,7 +169,7 @@ export function analyticsScreen(t, locale) {
                     },
                   })}
                 </div>
-              </md-card>`,
+              </awc-card>`,
             )}
           </div>
 
@@ -187,25 +187,25 @@ export function analyticsScreen(t, locale) {
         children:
           merchants.length === 0
             ? html`<div class="empty"><p>${t('banking.empty.transactions')}</p></div>`
-            : html`<md-list${attrs({
+            : html`<awc-list${attrs({
                 label: t('banking.panel.byMerchant'),
                 'interaction-mode': 'multi-action',
                 'list-style': 'segmented',
               })}>
                 ${merchants.map(
-                  (merchant) => html`<md-list-item${attrs({
+                  (merchant) => html`<awc-list-item${attrs({
                     headline: merchant.name,
                     overline: t(merchant.categoryKey),
                     'supporting-text': t('banking.common.visits', { count: merchant.transactionCount }),
                     lines: '3',
                   })}>
                     <span slot="leading">
-                      <md-avatar${attrs({ initials: merchant.initials, size: 'small' })}></md-avatar>
+                      <awc-avatar${attrs({ initials: merchant.initials, size: 'small' })}></awc-avatar>
                     </span>
                     <span slot="trailing">${money(t, merchant.amountEur)}</span>
-                  </md-list-item>`,
+                  </awc-list-item>`,
                 )}
-              </md-list>`,
+              </awc-list>`,
       })}`,
   });
 }

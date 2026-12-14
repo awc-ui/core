@@ -19,7 +19,7 @@ test('the inventory accounts for public metadata and Core-internal manifest memb
       seen.add(key);
     }
   }
-  for (const tag of ['md-chart-series', 'md-pie-slice', 'md-sparkline-point']) {
+  for (const tag of ['awc-chart-series', 'awc-pie-slice', 'awc-sparkline-point']) {
     const descriptor = catalog.find(component => component.tag === tag);
     assert.equal(descriptor.status, 'explicitly deferred', tag);
     assert.ok(descriptor.members.every(member => member.status === 'explicitly deferred'), tag);
@@ -36,7 +36,7 @@ test('the inventory uses the public React component name for every Core tag', ()
   const reactNames = new Map();
   for (const [, name] of publicNames) {
     const declaration = readFileSync(new URL('components/' + name + '.ts', react), 'utf8');
-    const tag = declaration.match(/\btagName:\s*'(md-[a-z0-9-]+)'/)?.[1];
+    const tag = declaration.match(/\btagName:\s*'(awc-[a-z0-9-]+)'/)?.[1];
     assert.ok(tag, 'Missing Core tag in React wrapper ' + name);
     assert.ok(!reactNames.has(tag), 'Multiple React names for ' + tag);
     reactNames.set(tag, name);
@@ -48,17 +48,17 @@ test('the inventory uses the public React component name for every Core tag', ()
 
 test('Core command semantics and dependent options are visible without claiming release qualification', () => {
   const catalog = buildCatalog();
-  const button = catalog.find(component => component.tag === 'md-button');
+  const button = catalog.find(component => component.tag === 'awc-button');
   const click = button.members.find(member => member.kind === 'event' && member.name === 'mdClick');
   assert.deepEqual([click.class, click.cancelable, click.frequency, click.cancellationPolicy],
     ['command', true, 'every', 'snapshot']);
-  const checkbox = catalog.find(component => component.tag === 'md-checkbox');
+  const checkbox = catalog.find(component => component.tag === 'awc-checkbox');
   const toggle = checkbox.members.find(member => member.kind === 'event' && member.name === 'mdChange');
   assert.deepEqual([toggle.class, toggle.frequency, toggle.cancellationPolicy], ['value', 'every', 'none']);
-  const field = catalog.find(component => component.tag === 'md-text-field');
+  const field = catalog.find(component => component.tag === 'awc-text-field');
   const input = field.members.find(member => member.kind === 'event' && member.name === 'mdInput');
   assert.deepEqual([input.class, input.frequency], ['value', 'latest']);
-  const option = catalog.find(component => component.tag === 'md-select-option');
+  const option = catalog.find(component => component.tag === 'awc-select-option');
   assert.equal(option.status, 'dependent/internal');
   const selected = option.members.find(member => member.kind === 'property' && member.name === 'selected');
   assert.equal(selected.status, 'explicitly deferred');
@@ -68,11 +68,11 @@ test('Core command semantics and dependent options are visible without claiming 
 
 test('the summary reports supported hosting without inventing qualification evidence', () => {
   const catalog = buildCatalog();
-  const fab = catalog.find(component => component.tag === 'md-fab');
+  const fab = catalog.find(component => component.tag === 'awc-fab');
   assert.equal(fab.status, 'generated, awaiting qualification');
   assert.equal(fab.supportProfile, 'server-prerender');
   assert.equal(fab.experimentalDiagnostic, undefined);
-  const group = catalog.find(component => component.tag === 'md-button-group');
+  const group = catalog.find(component => component.tag === 'awc-button-group');
   assert.equal(group.status, 'generated, awaiting qualification');
   assert.equal(group.supportProfile, 'server-prerender');
   assert.equal(group.experimentalDiagnostic, undefined);
@@ -95,7 +95,7 @@ test('the summary reports supported hosting without inventing qualification evid
   assert.match(summary, /MdChip.*server-prerender/);
   assert.match(summary, /MdAvatar.*server-prerender/);
   assert.match(summary, /MdBadge.*server-prerender/);
-  const badge = catalog.find(component => component.tag === 'md-badge');
+  const badge = catalog.find(component => component.tag === 'awc-badge');
   assert.equal(badge.supportProfile, 'server-prerender');
   assert.equal(badge.experimentalDiagnostic, undefined);
   assert.deepEqual(badge.members.filter(member => member.kind === 'property').map(member => member.parameter),
@@ -103,7 +103,7 @@ test('the summary reports supported hosting without inventing qualification evid
   assert.equal(badge.members.find(member => member.kind === 'slot' && member.name === 'icon').status,
     'explicitly deferred');
   assert.match(summary, /MdDivider.*server-prerender/);
-  const divider = catalog.find(component => component.tag === 'md-divider');
+  const divider = catalog.find(component => component.tag === 'awc-divider');
   assert.equal(divider.status, 'generated, awaiting qualification');
   assert.equal(divider.supportProfile, 'server-prerender');
   assert.equal(divider.experimentalDiagnostic, undefined);
@@ -114,32 +114,32 @@ test('the summary reports supported hosting without inventing qualification evid
   assert.match(summary, /MdLoadingIndicator.*server-prerender/);
   assert.match(summary, /MdProgressIndicator.*server-prerender/);
   assert.match(summary, /MdMeter.*server-prerender/);
-  const appBar = catalog.find(component => component.tag === 'md-app-bar');
+  const appBar = catalog.find(component => component.tag === 'awc-app-bar');
   assert.equal(appBar.supportProfile, 'server-prerender');
   assert.equal(appBar.experimentalDiagnostic, undefined);
   assert.equal(appBar.prerender, true);
   assert.match(appBar.members.find(member => member.name === 'variant').deferredLiterals.search, /qualification/);
   assert.equal(appBar.members.find(member => member.name === 'trailing').status, 'explicitly deferred');
-  const multiSelect = catalog.find(component => component.tag === 'md-multi-select');
+  const multiSelect = catalog.find(component => component.tag === 'awc-multi-select');
   assert.equal(multiSelect.supportProfile, 'server-prerender');
   assert.equal(multiSelect.experimentalDiagnostic, undefined);
   assert.equal(multiSelect.prerender, true);
   assert.equal(multiSelect.members.find(member => member.name === 'loadOptions').status, 'explicitly deferred');
-  const meter = catalog.find(component => component.tag === 'md-meter');
+  const meter = catalog.find(component => component.tag === 'awc-meter');
   assert.equal(meter.status, 'generated, awaiting qualification');
   assert.equal(meter.members.length, 14);
   assert.ok(meter.members.every(member => member.kind === 'property' && member.ownership === 'consumer'));
-  const skeleton = catalog.find(component => component.tag === 'md-skeleton');
+  const skeleton = catalog.find(component => component.tag === 'awc-skeleton');
   assert.match(summary, /MdSkeleton.*server-prerender/);
   assert.equal(skeleton.status, 'generated, awaiting qualification');
   assert.deepEqual(skeleton.members.map(member => member.parameter),
     ['Animation', 'Announce', 'Label', 'Density', 'FullHeight', 'FullWidth', 'Height', 'Lines', 'Variant', 'Width']);
-  const statusDot = catalog.find(component => component.tag === 'md-status-dot');
+  const statusDot = catalog.find(component => component.tag === 'awc-status-dot');
   assert.match(summary, /MdStatusDot.*server-prerender/);
   assert.equal(statusDot.status, 'generated, awaiting qualification');
   assert.deepEqual(statusDot.members.map(member => member.parameter),
     ['Density', 'Inline', 'Label', 'Live', 'Shape', 'Size', 'State']);
-  const progress = catalog.find(component => component.tag === 'md-progress-indicator');
+  const progress = catalog.find(component => component.tag === 'awc-progress-indicator');
   const complete = progress.members.find(member => member.kind === 'event' && member.name === 'mdComplete');
   assert.deepEqual([complete.callback, complete.class, complete.frequency], ['OnComplete', 'command', 'every']);
   assert.ok(!summary.includes('MdSelectOption'));
@@ -147,8 +147,8 @@ test('the summary reports supported hosting without inventing qualification evid
 
 test('the segmented set and dependent segment expose the supported ownership contract', () => {
   const catalog = buildCatalog();
-  const set = catalog.find(component => component.tag === 'md-segmented-button-set');
-  const segment = catalog.find(component => component.tag === 'md-segmented-button');
+  const set = catalog.find(component => component.tag === 'awc-segmented-button-set');
+  const segment = catalog.find(component => component.tag === 'awc-segmented-button');
   assert.equal(set.supportProfile, 'server-prerender');
   assert.equal(set.experimentalDiagnostic, undefined);
   assert.deepEqual([segment.supportProfile, segment.status, segment.parent, segment.discovery],
@@ -189,7 +189,7 @@ test('catalog evidence requires a single hosted attempt for every automated resu
 });
 
 test('Autocomplete inventories managed selection and explicit API deferrals', () => {
-  const component = buildCatalog().find(({ tag }) => tag === 'md-autocomplete');
+  const component = buildCatalog().find(({ tag }) => tag === 'awc-autocomplete');
   assert.equal(component.supportProfile, 'server-prerender');
   assert.equal(component.experimentalDiagnostic, undefined);
   assert.equal(component.prerender, true);
@@ -214,7 +214,7 @@ test('support profiles are explicit and cannot substitute for runtime evidence',
   const catalog = buildCatalog();
   assert.equal(catalog.filter(row => row.supportProfile === 'server-prerender').length, 75);
   assert.equal(catalog.filter(row => row.supportProfile === 'baseline-render-modes').length, 5);
-  assert.equal(catalog.find(row => row.tag === 'md-ripple').supportProfile, undefined);
+  assert.equal(catalog.find(row => row.tag === 'awc-ripple').supportProfile, undefined);
   assert.ok(catalog.every(row => row.experimentalDiagnostic === undefined));
   assert.ok(catalog.every(row => row.members.every(member => member.status !== 'supported and tested')));
 });

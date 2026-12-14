@@ -69,7 +69,7 @@ internal sealed class MenuRegistration
         json.WriteStartArray("children");
         foreach (var nested in child.Children)
         {
-            if (child.Tag == "md-menu-item-group" && nested.Tag == "md-menu-item-group")
+            if (child.Tag == "awc-menu-item-group" && nested.Tag == "awc-menu-item-group")
                 throw new InvalidOperationException("An MdMenuItemGroup cannot contain another MdMenuItemGroup.");
             var entry = WriteChild(nested, seen);
             json.WriteStartObject();

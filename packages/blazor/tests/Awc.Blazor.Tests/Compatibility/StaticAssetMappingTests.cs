@@ -85,7 +85,7 @@ public sealed partial class StaticAssetMappingTests
         var primary = assets.Where(asset => asset.Role == "Primary").Select(asset => Plain(asset.RelativePath)).Order(StringComparer.Ordinal).ToArray();
         Assert.Equal(Expected(), primary);
         Assert.Contains($"v/{Version}/awc-bridge.js", primary);
-        Assert.Contains($"v/{Version}/core/components/md-text-field.js", primary);
+        Assert.Contains($"v/{Version}/core/components/awc-text-field.js", primary);
         Assert.True(File.Exists(Path.Combine(CompatibilityPaths.LibraryScriptDir, "awc-bridge.stamp.json")), "the script build writes its stamp");
         Assert.DoesNotContain(assets, asset => asset.Identity.EndsWith("awc-bridge.stamp.json", StringComparison.Ordinal));
     }

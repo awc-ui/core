@@ -167,11 +167,11 @@ const { navigator, window, Event, setTimeout } = globalThis;
           ><span>{{ t("Grid") }}</span
           ><strong>{{ t("20px snapping") }}</strong>
         </div>
-        <md-button
+        <awc-button
           variant="tonal"
           icon="add"
           @click="() => window.dispatchEvent(new Event('pictor:insert'))"
-          >{{ t("Insert something") }}</md-button
+          >{{ t("Insert something") }}</awc-button
         >
         <p class="studio-tip">
           {{
@@ -203,7 +203,7 @@ const { navigator, window, Event, setTimeout } = globalThis;
             }}</template>
           </p>
           <pre class="studio-code"><code>{{ snippet }}</code></pre>
-          <md-button
+          <awc-button
             variant="tonal"
             @click="
               async () => {
@@ -221,7 +221,7 @@ const { navigator, window, Event, setTimeout } = globalThis;
               on: {},
             }"
             ><template v-if="copied">{{ t("Copied") }}</template
-            ><template v-else>{{ t("Copy code") }}</template></md-button
+            ><template v-else>{{ t("Copy code") }}</template></awc-button
           >
           <div class="studio-canvas-spec">
             <span>{{ t("Layer ID") }}</span
@@ -362,7 +362,7 @@ const { navigator, window, Event, setTimeout } = globalThis;
             :aria-label="t('Align selected layers')"
           >
             <template v-for="axis in ALIGN_ORDER" :key="axis"
-              ><md-icon-button
+              ><awc-icon-button
                 :aria-label="t(alignKey(axis))"
                 :data-align="axis"
                 @click="() => doc.align(axis)"
@@ -373,11 +373,11 @@ const { navigator, window, Event, setTimeout } = globalThis;
                   },
                   on: {},
                 }"
-              ></md-icon-button
+              ></awc-icon-button
             ></template>
           </div>
           <div class="studio-arrange">
-            <md-icon-button
+            <awc-icon-button
               icon="horizontal_distribute"
               :aria-label="t('Distribute horizontally')"
               @click="() => doc.distribute('horizontal')"
@@ -385,8 +385,8 @@ const { navigator, window, Event, setTimeout } = globalThis;
                 props: { disabled: selected.length < 3 || undefined },
                 on: {},
               }"
-            ></md-icon-button
-            ><md-icon-button
+            ></awc-icon-button
+            ><awc-icon-button
               icon="vertical_distribute"
               :aria-label="t('Distribute vertically')"
               @click="() => doc.distribute('vertical')"
@@ -394,18 +394,18 @@ const { navigator, window, Event, setTimeout } = globalThis;
                 props: { disabled: selected.length < 3 || undefined },
                 on: {},
               }"
-            ></md-icon-button
-            ><md-icon-button
+            ></awc-icon-button
+            ><awc-icon-button
               icon="flip_to_front"
               :aria-label="t('Bring to front')"
               @click="() => reorder('front')"
-            ></md-icon-button
-            ><md-icon-button
+            ></awc-icon-button
+            ><awc-icon-button
               icon="flip_to_back"
               :aria-label="t('Send to back')"
               @click="() => reorder('back')"
-            ></md-icon-button
-            ><md-icon-button
+            ></awc-icon-button
+            ><awc-icon-button
               icon="folder"
               :aria-label="t('Group layers')"
               @click="() => doc.group()"
@@ -413,8 +413,8 @@ const { navigator, window, Event, setTimeout } = globalThis;
                 props: { disabled: selected.length < 2 || undefined },
                 on: {},
               }"
-            ></md-icon-button
-            ><md-icon-button
+            ></awc-icon-button
+            ><awc-icon-button
               icon="folder_off"
               :aria-label="t('Ungroup')"
               @click="() => doc.ungroup()"
@@ -427,7 +427,7 @@ const { navigator, window, Event, setTimeout } = globalThis;
                 },
                 on: {},
               }"
-            ></md-icon-button>
+            ></awc-icon-button>
           </div>
         </section>
         <template v-if="selected.some((layer) => layer.kind === 'image')"
@@ -451,16 +451,16 @@ const { navigator, window, Event, setTimeout } = globalThis;
             ></ToggleControl></section></template
         ><template v-else></template>
         <section class="inspector__section">
-          <md-button
+          <awc-button
             variant="tonal"
             icon="content_copy"
             @click="() => doc.duplicate()"
-            >{{ t("Duplicate selection") }}</md-button
-          ><md-button
+            >{{ t("Duplicate selection") }}</awc-button
+          ><awc-button
             variant="text"
             icon="delete"
             @click="() => doc.remove()"
-            >{{ t("Delete selection") }}</md-button
+            >{{ t("Delete selection") }}</awc-button
           >
         </section>
       </template></template

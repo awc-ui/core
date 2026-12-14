@@ -14,7 +14,7 @@ for (const showcase of ['banking', 'social', 'wealth']) {
       getAttribute: () => href,
       addEventListener: (event, handler) => { assert.equal(event, 'mdClick'); click = handler; },
     };
-    const root = { querySelector: (selector) => selector === 'md-fab[data-fab-href]' ? fab : null };
+    const root = { querySelector: (selector) => selector === 'awc-fab[data-fab-href]' ? fab : null };
     const originalWindow = globalThis.window;
     globalThis.window = {
       location: { href: 'https://example.test/showcase/en/', origin: 'https://example.test', assign: (url) => assigned.push(url) },
@@ -133,8 +133,8 @@ test('booking date-field values cannot introduce markup or attributes into trave
       node.childNodes?.forEach(visit);
     };
     visit(parseFragment(body));
-    assert.deepEqual(nodes.map((node) => node.tagName), ['p', 'div', 'md-date-picker', 'md-date-picker']);
-    const pickers = nodes.filter((node) => node.tagName === 'md-date-picker');
+    assert.deepEqual(nodes.map((node) => node.tagName), ['p', 'div', 'awc-date-picker', 'awc-date-picker']);
+    const pickers = nodes.filter((node) => node.tagName === 'awc-date-picker');
     const attr = (node, name) => node.attrs.find((attribute) => attribute.name === name)?.value;
     assert.equal(attr(pickers[0], 'value'), value);
     assert.equal(attr(pickers[1], 'min'), value);

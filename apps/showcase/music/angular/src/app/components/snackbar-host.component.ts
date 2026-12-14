@@ -12,13 +12,13 @@ import { SnackbarService } from '../lib/snackbar.service';
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   changeDetection: ChangeDetectionStrategy.Default,
-  template: `<md-snackbar
+  template: `<awc-snackbar
     class="app-snackbar"
     [attr.open]="snackbar.message() !== null ? '' : null"
     [attr.message]="text"
     [attr.duration]="4000"
     (mdClose)="snackbar.close()"
-  ></md-snackbar>`,
+  ></awc-snackbar>`,
 })
 export class SnackbarHostComponent {
   private readonly showcase = inject(ShowcaseService);

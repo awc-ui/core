@@ -23,9 +23,9 @@ const t = useT();
   >
     <template #aside>
       <!-- `href` on the component, never a component inside an `<a>`. -->
-      <md-button variant="tonal" size="sm" icon="dashboard" :href="withBase(route.overview())">
+      <awc-button variant="tonal" size="sm" icon="dashboard" :href="withBase(route.overview())">
         {{ t('wealth.nav.overview') }}
-      </md-button>
+      </awc-button>
     </template>
     <EmptyState :message="t('wealth.empty.generic')" />
   </Screen>

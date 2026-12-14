@@ -29,13 +29,13 @@ export function ListeningRoom() {
   const playing = loaded && player.transport.state === 'playing';
   return (
     <section className="listening-room" aria-label={copy.choose}>
-      <md-card class="listening-room__card" variant="filled" full-width>
+      <awc-card class="listening-room__card" variant="filled" full-width>
         <div className="listening-room__feature">
           <div className="listening-room__copy">
             <span className="listening-room__eyebrow">{copy.eyebrow}</span>
             <h2>{copy.title}</h2>
             <p>{copy.description}</p>
-            <md-button-group
+            <awc-button-group
               class="listening-room__modes"
               variant="standard"
               selection-mode="single-select"
@@ -43,7 +43,7 @@ export function ListeningRoom() {
               aria-label={copy.choose}
             >
               {SESSION_MODES.map((value, index) => (
-                <md-button
+                <awc-button
                   key={value}
                   variant="tonal"
                   toggle
@@ -53,9 +53,9 @@ export function ListeningRoom() {
                   onClick={() => setMode(value)}
                 >
                   {copy.modes[index]}
-                </md-button>
+                </awc-button>
               ))}
-            </md-button-group>
+            </awc-button-group>
             <div className="listening-room__session" aria-live="polite">
               <h3>{copy.names[at]}</h3>
               <p>{copy.notes[at]}</p>
@@ -68,14 +68,14 @@ export function ListeningRoom() {
                 </span>
               </div>
             </div>
-            <md-button
+            <awc-button
               class="listening-room__play"
               variant="filled"
               icon={playing ? 'pause' : 'play_arrow'}
               onClick={() => (loaded ? player.toggle() : player.playSession(session.tracks))}
             >
               {playing ? copy.pause : loaded ? copy.resume : copy.play}
-            </md-button>
+            </awc-button>
             <small className="listening-room__demo">{copy.demo}</small>
           </div>
           <div className="listening-room__artwork" aria-hidden="true">
@@ -90,8 +90,8 @@ export function ListeningRoom() {
             <div className="listening-room__record" />
           </div>
         </div>
-      </md-card>
-      <md-card
+      </awc-card>
+      <awc-card
         class="listening-queue"
         variant="outlined"
         role="complementary"
@@ -110,7 +110,7 @@ export function ListeningRoom() {
               key={track.id}
               data-current={track.id === player.transport.trackId || undefined}
             >
-              <md-icon-button
+              <awc-icon-button
                 icon={
                   track.id === player.transport.trackId && player.transport.state === 'playing'
                     ? 'pause'
@@ -128,7 +128,7 @@ export function ListeningRoom() {
                   {artistById(track.artistId)?.name} · {clock(track.durationSec)}
                 </span>
               </div>
-              <md-icon-button
+              <awc-icon-button
                 icon="close"
                 size="sm"
                 disabled={track.id === player.transport.trackId || undefined}
@@ -138,7 +138,7 @@ export function ListeningRoom() {
             </div>
           ))}
         </div>
-      </md-card>
+      </awc-card>
     </section>
   );
 }

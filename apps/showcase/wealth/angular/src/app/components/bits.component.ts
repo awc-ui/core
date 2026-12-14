@@ -210,16 +210,16 @@ export class NumComponent extends ShowcaseComponent {
 }
 
 /**
- * A count, as a small chip: `<md-chip awcCount [value]="n">`.
+ * A count, as a small chip: `<awc-chip awcCount [value]="n">`.
  *
  * This is what goes in a KPI tile's foot and beside a panel title — NOT
- * `md-badge`. A badge has to sit on a host it can overlap, and dropped into a
+ * `awc-badge`. A badge has to sit on a host it can overlap, and dropped into a
  * card's foot it anchors to the card's corner and is clipped in half. A chip is
  * a standalone element that takes its own space, which is what a count in a row
  * of facts actually is.
  */
 @Component({
-  selector: 'md-chip[awcCount]',
+  selector: 'awc-chip[awcCount]',
   standalone: true,
   host: {
     variant: 'assist',
@@ -299,7 +299,7 @@ export class FactComponent {
 
 /**
  * A status dot beside a name, without the dot pushing the baseline around:
- * `<span awcNameCell><md-status-dot dot awcDot … /> name</span>`.
+ * `<span awcNameCell><awc-status-dot dot awcDot … /> name</span>`.
  */
 @Component({
   selector: 'span[awcNameCell]',
@@ -388,7 +388,7 @@ export class HighlightComponent {
  * passes nodes. `hasFoot` gates the foot row because Angular cannot ask whether
  * a slot received content — set it when passing `[hint]` or `[trailing]`.
  *
- * `[trailing]` must be a `md-chip[awcCount]`, never a bare `md-badge`: a badge
+ * `[trailing]` must be a `awc-chip[awcCount]`, never a bare `awc-badge`: a badge
  * anchors absolutely against the nearest positioned ancestor and translates
  * itself past that ancestor's corner, so dropped in here it lands on the
  * card's top-right corner and is sliced in half by the card's own
@@ -401,13 +401,13 @@ export class HighlightComponent {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [SparklineComponent],
   template: `
-    <md-card variant="filled" full-width>
+    <awc-card variant="filled" full-width>
       <div class="kpi">
         <p class="kpi__label">{{ label }}</p>
         <p class="kpi__value"><ng-content select="[value]" /></p>
         @if (trend && trend.length > 1) {
           <div class="kpi__spark">
-            <awc-sparkline
+            <awc-showcase-sparkline
               [data]="trend"
               [labels]="trendLabels"
               [valueFormatter]="formatTrend"
@@ -422,7 +422,7 @@ export class HighlightComponent {
           </div>
         }
       </div>
-    </md-card>
+    </awc-card>
   `,
 })
 export class KpiTileComponent {
@@ -461,7 +461,7 @@ type ChipKind =
   | 'activityCategory';
 
 /**
- * Every state chip, in one component: `<md-chip awcChip kind="…" [value]="…">`.
+ * Every state chip, in one component: `<awc-chip awcChip kind="…" [value]="…">`.
  *
  * The React build has eighteen one-line chip components because a React
  * component is a function call; an Angular component is a decorated class, and
@@ -473,7 +473,7 @@ type ChipKind =
  * removable user input. A screen that wants a toggleable facet wants
  * `variant="filter"` and owns its own state.
  *
- * An ATTRIBUTE selector on `md-chip` itself, so this component IS the chip
+ * An ATTRIBUTE selector on `awc-chip` itself, so this component IS the chip
  * rather than wrapping one — the DOM a screen reader walks stays identical to
  * the other builds', and a chip stays the SIBLING of the dot beside it.
  *
@@ -487,7 +487,7 @@ type ChipKind =
  * this console, and a sell is neither.
  */
 @Component({
-  selector: 'md-chip[awcChip]',
+  selector: 'awc-chip[awcChip]',
   standalone: true,
   host: {
     variant: 'assist',
@@ -588,19 +588,19 @@ export class ChipComponent extends ShowcaseComponent {
 /* ------------------------------------------------------------------- dots */
 
 /**
- * The status dots: `<md-status-dot awcDot kind="…" [value]="…">`.
+ * The status dots: `<awc-status-dot awcDot kind="…" [value]="…">`.
  *
- * Every dot here carries a `label`. `md-status-dot`'s colour is the only thing
+ * Every dot here carries a `label`. `awc-status-dot`'s colour is the only thing
  * it renders, so an unlabelled one leaves colour as the sole carrier of
  * meaning — which is exactly the failure the `label` prop exists to prevent.
  * The only case for dropping the label is a dot sitting immediately beside a
  * chip that already says the same word; none of the wealth dots does.
  *
- * `inline` on every one: without it `md-status-dot` is a block, and a dot set
+ * `inline` on every one: without it `awc-status-dot` is a block, and a dot set
  * beside a word sits on its own baseline a few pixels low.
  */
 @Component({
-  selector: 'md-status-dot[awcDot]',
+  selector: 'awc-status-dot[awcDot]',
   standalone: true,
   host: {
     inline: '',
@@ -643,7 +643,7 @@ export class DotComponent extends ShowcaseComponent {
 /**
  * A fraction against a cap, as a labelled linear meter.
  *
- * `md-meter` is for a read-only value in a known range — a funded percentage, a
+ * `awc-meter` is for a read-only value in a known range — a funded percentage, a
  * weight, a coverage ratio. It is NOT a progress indicator: nothing here is
  * loading.
  */
@@ -653,7 +653,7 @@ export class DotComponent extends ShowcaseComponent {
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <md-meter
+    <awc-meter
       [attr.value]="clamped"
       min="0"
       [attr.max]="max * 100"
@@ -663,7 +663,7 @@ export class DotComponent extends ShowcaseComponent {
       show-label
       show-value
       [attr.value-text]="t.formatPercent(fraction, { maximumFractionDigits: 1 })"
-    ></md-meter>
+    ></awc-meter>
   `,
 })
 export class RatioMeterComponent extends ShowcaseComponent {
@@ -691,7 +691,7 @@ export class RatioMeterComponent extends ShowcaseComponent {
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <md-meter
+    <awc-meter
       [attr.value]="clamped"
       min="0"
       max="100"
@@ -701,7 +701,7 @@ export class RatioMeterComponent extends ShowcaseComponent {
       show-label
       show-value
       [attr.value-text]="t.formatPercent(fraction, { maximumFractionDigits: 0 })"
-    ></md-meter>
+    ></awc-meter>
   `,
 })
 export class FundedMeterComponent extends ShowcaseComponent {
@@ -720,7 +720,7 @@ export class FundedMeterComponent extends ShowcaseComponent {
 /**
  * Allocation drift, as a meter.
  *
- * `drift` is a SIGNED fraction and can be negative — underweight. `md-meter`
+ * `drift` is a SIGNED fraction and can be negative — underweight. `awc-meter`
  * has no negative range, so the bar shows the DISTANCE from target scaled into
  * 0…10 percentage points and the direction is carried by the colour, the
  * status chip and the signed text beside it. Reading the bar alone never says a
@@ -732,7 +732,7 @@ export class FundedMeterComponent extends ShowcaseComponent {
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <md-meter
+    <awc-meter
       [attr.value]="scaled"
       min="0"
       max="10"
@@ -744,7 +744,7 @@ export class FundedMeterComponent extends ShowcaseComponent {
       [attr.value-text]="
         t.formatPercent(drift, { maximumFractionDigits: 1, signDisplay: 'exceptZero' })
       "
-    ></md-meter>
+    ></awc-meter>
   `,
 })
 export class DriftMeterComponent extends ShowcaseComponent {

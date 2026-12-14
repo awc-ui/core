@@ -19,9 +19,9 @@ const router = useRouter();
   >
     <EmptyState :message="t('community.screen.notFound.subtitle')" />
     <div class="row">
-      <md-button variant="tonal" icon="arrow_back" @click="router.push(route.feed())">
+      <awc-button variant="tonal" icon="arrow_back" @click="router.push(route.feed())">
         {{ t('community.nav.feed') }}
-      </md-button>
+      </awc-button>
     </div>
   </Screen>
 </template>

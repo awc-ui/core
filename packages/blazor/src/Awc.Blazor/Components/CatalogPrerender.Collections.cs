@@ -18,7 +18,7 @@ public sealed partial class MdBreadcrumbs
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         PrepareCatalogParameters();
-        return CatalogPrerender.Create("md-breadcrumbs", BuildPresentation(), children: CollectItems());
+        return CatalogPrerender.Create("awc-breadcrumbs", BuildPresentation(), children: CollectItems());
     }
 }
 
@@ -35,7 +35,7 @@ public sealed partial class MdList
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         PrepareCatalogParameters();
-        return CatalogPrerender.Create("md-list", BuildPresentation(), children: CollectRows());
+        return CatalogPrerender.Create("awc-list", BuildPresentation(), children: CollectRows());
     }
 }
 
@@ -65,7 +65,7 @@ public sealed partial class MdNavigationBar
             json.WriteEndObject();
         }
         using var document = JsonDocument.Parse(buffer.WrittenMemory);
-        return CatalogPrerender.Create("md-navigation-bar", document.RootElement, children: BuildChildren());
+        return CatalogPrerender.Create("awc-navigation-bar", document.RootElement, children: BuildChildren());
     }
 }
 
@@ -82,7 +82,7 @@ public sealed partial class MdNavigationRail
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
 
-        return CatalogPrerender.Create("md-navigation-rail", BuildPresentation(), children: BuildChildren());
+        return CatalogPrerender.Create("awc-navigation-rail", BuildPresentation(), children: BuildChildren());
     }
 }
 
@@ -99,7 +99,7 @@ public sealed partial class MdFabMenu
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         PrepareCatalogParameters();
-        return CatalogPrerender.Create("md-fab-menu", BuildPresentation(), children: BuildChildren());
+        return CatalogPrerender.Create("awc-fab-menu", BuildPresentation(), children: BuildChildren());
     }
 }
 
@@ -117,6 +117,6 @@ public sealed partial class MdMenu
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         PrepareCatalogParameters();
-        return CatalogPrerender.Create("md-menu", BuildPresentation(), children: MenuRegistration.Layout(_children.DeclaredChildren));
+        return CatalogPrerender.Create("awc-menu", BuildPresentation(), children: MenuRegistration.Layout(_children.DeclaredChildren));
     }
 }

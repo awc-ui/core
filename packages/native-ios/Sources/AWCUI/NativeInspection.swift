@@ -44,7 +44,7 @@ private struct AWCNativeInspectionScopeKey: EnvironmentKey {
 }
 
 extension View {
-    /// Hidden sizing copies (md-menu top-layer measuring pass) publish no inspection nodes.
+    /// Hidden sizing copies (awc-menu top-layer measuring pass) publish no inspection nodes.
     func awcInspectionSuppressed() -> some View { environment(\.awcNativeInspectionScope, nil) }
 }
 
@@ -248,7 +248,7 @@ private struct AWCNativeInspectionPart: ViewModifier {
 
     @ViewBuilder func body(content: Content) -> some View {
         if let scope, !scope.matches(nodeID), let alias, alias.childID == nodeID, scope.matches(alias.parentID) {
-            // A composed child reported as a part of the inspected component (md-fab-menu items: `component.item-N…`).
+            // A composed child reported as a part of the inspected component (awc-fab-menu items: `component.item-N…`).
             let base = "component.\(alias.part)"
             content.background {
                 GeometryReader { geometry in

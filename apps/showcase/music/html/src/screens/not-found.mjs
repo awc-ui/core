@@ -20,12 +20,12 @@ export function notFoundScreen(t, locale) {
     subtitle: t('music.screen.notFound.subtitle'),
     children: html`${emptyState(t('music.screen.notFound.subtitle'))}
       <div class="row">
-        <md-button${attrs({
+        <awc-button${attrs({
           class: 'notfound__home',
           variant: 'filled',
           icon: 'home',
           href: localeHref(locale, route.home()),
-        })}>${t('music.nav.home')}</md-button>
+        })}>${t('music.nav.home')}</awc-button>
       </div>`,
   });
 }

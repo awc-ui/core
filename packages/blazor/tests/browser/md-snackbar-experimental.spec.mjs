@@ -2,9 +2,9 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const path = '/md-snackbar-experimental';
-const entry = /\/core\/components\/md-snackbar(?:\.[^/.]+)?\.js$/;
+const entry = /\/core\/components\/awc-snackbar(?:\.[^/.]+)?\.js$/;
 const shell = (page, id) => page.getByTestId(id).locator('awc-shell');
-const host = (page, id) => shell(page, id).locator('md-snackbar');
+const host = (page, id) => shell(page, id).locator('awc-snackbar');
 const events = page => page.getByTestId('events').locator('li');
 const control = (page, name) => page.getByRole('button', { name, exact: true });
 
@@ -18,7 +18,7 @@ function snackbarScenario(title, body) {
 
 async function ready(page) {
   await expect(page.getByTestId('runtime')).toHaveText('Server');
-  await expect(page.locator('awc-shell[data-awc-kind=md-snackbar][data-awc-ready~=attached]')).toHaveCount(3);
+  await expect(page.locator('awc-shell[data-awc-kind=awc-snackbar][data-awc-ready~=attached]')).toHaveCount(3);
 }
 
 snackbarScenario('Experimental Snackbar waits for a closed first render and a persistent live region',
@@ -53,7 +53,7 @@ snackbarScenario('Experimental Snackbar routes action and typed close, then rest
     await page.addInitScript(() => {
       window.closedSnackbarAnimated = false;
       function sample() {
-        for (const host of document.querySelectorAll('md-snackbar')) {
+        for (const host of document.querySelectorAll('awc-snackbar')) {
           if (host.open === false && host.getAnimations().length) window.closedSnackbarAnimated = true;
         }
         requestAnimationFrame(sample);
@@ -138,7 +138,7 @@ snackbarScenario('Core Snackbar announces text changes inside a retained native 
     await page.goto(path);
     await ready(page);
     await page.evaluate(async () => {
-      const snackbar = document.createElement('md-snackbar');
+      const snackbar = document.createElement('awc-snackbar');
       snackbar.id = 'native-notice';
       snackbar.autoHide = false;
       const text = document.createElement('span');

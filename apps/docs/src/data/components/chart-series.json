@@ -1,9 +1,9 @@
 {
-  "tag": "md-chart-series",
+  "tag": "awc-chart-series",
   "title": "Chart Series",
   "slug": "chart-series",
   "category": "Charts",
-  "subComponentOf": "md-line-chart",
+  "subComponentOf": "awc-line-chart",
   "storyId": null,
   "props": [
     {

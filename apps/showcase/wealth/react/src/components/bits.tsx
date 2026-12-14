@@ -193,7 +193,7 @@ export function Signed({
  * A count, as a small chip.
  *
  * This is what goes in a KPI tile's `trailing` slot and beside a panel title —
- * NOT `md-badge`. A badge has to sit on a host it can overlap, and dropped into
+ * NOT `awc-badge`. A badge has to sit on a host it can overlap, and dropped into
  * a card's foot it anchors to the card's corner and is clipped in half. A chip
  * is a standalone element that takes its own space, which is what a count in a
  * row of facts actually is.
@@ -201,7 +201,7 @@ export function Signed({
 export function Count({ value, color = 'primary' }: { value: number; color?: string }) {
   const t = useT();
   return (
-    <md-chip
+    <awc-chip
       variant="assist"
       appearance="outlined"
       color={color}
@@ -382,7 +382,7 @@ export function KpiTile({
   /**
    * A small node at the end of the foot row — a chip, a dot, a count.
    *
-   * NOT a bare `md-badge`. A badge anchors absolutely against the nearest
+   * NOT a bare `awc-badge`. A badge anchors absolutely against the nearest
    * POSITIONED ancestor and translates itself past that ancestor's corner, so
    * dropped in here it lands on the card's top-right corner and is sliced in
    * half by the card's own `overflow: hidden`. A badge needs a host to sit on
@@ -392,7 +392,7 @@ export function KpiTile({
 }) {
   const { state } = useShowcase();
   return (
-    <md-card variant="filled" full-width>
+    <awc-card variant="filled" full-width>
       <div className="kpi">
         <p className="kpi__label">{label}</p>
         <p className="kpi__value">{value}</p>
@@ -418,7 +418,7 @@ export function KpiTile({
           </div>
         ) : null}
       </div>
-    </md-card>
+    </awc-card>
   );
 }
 
@@ -446,7 +446,7 @@ function StateChip({
 }) {
   const t = useT();
   return (
-    <md-chip
+    <awc-chip
       variant="assist"
       appearance={appearance}
       color={color}
@@ -524,7 +524,7 @@ export function AssetClassChip({ assetClass }: { assetClass: AssetClass }) {
    * see the note on `assetClassRole` for why it has no role of its own.
    */
   return (
-    <md-chip
+    <awc-chip
       variant="assist"
       appearance="filled"
       color={assetClassRole[assetClass]}
@@ -595,7 +595,7 @@ export function ActivityCategoryChip({ category }: { category: string }) {
 /**
  * Every dot below carries a `label`.
  *
- * `md-status-dot`'s colour is the only thing it renders, so an unlabelled one
+ * `awc-status-dot`'s colour is the only thing it renders, so an unlabelled one
  * leaves colour as the sole carrier of meaning — which is exactly the failure
  * the `label` prop exists to prevent. The only case for dropping it is a dot
  * sitting immediately beside a chip that already says the same word, where
@@ -604,7 +604,7 @@ export function ActivityCategoryChip({ category }: { category: string }) {
 export function KycDot({ status }: { status: KycStatus }) {
   const t = useT();
   return (
-    <md-status-dot
+    <awc-status-dot
       inline
       state={kycDot[status]}
       size="small"
@@ -616,7 +616,7 @@ export function KycDot({ status }: { status: KycStatus }) {
 export function AllocationDot({ status }: { status: AllocationStatus }) {
   const t = useT();
   return (
-    <md-status-dot
+    <awc-status-dot
       inline
       state={allocationDot[status]}
       size="small"
@@ -628,7 +628,7 @@ export function AllocationDot({ status }: { status: AllocationStatus }) {
 export function GoalDot({ status }: { status: GoalStatus }) {
   const t = useT();
   return (
-    <md-status-dot
+    <awc-status-dot
       inline
       state={goalDot[status]}
       size="small"
@@ -640,7 +640,7 @@ export function GoalDot({ status }: { status: GoalStatus }) {
 export function OrderDot({ status }: { status: OrderStatus }) {
   const t = useT();
   return (
-    <md-status-dot
+    <awc-status-dot
       inline
       state={orderDot[status]}
       size="small"
@@ -654,7 +654,7 @@ export function OrderDot({ status }: { status: OrderStatus }) {
 /**
  * A fraction against a cap, as a labelled linear meter.
  *
- * `md-meter` is for a read-only value in a known range — a funded percentage, a
+ * `awc-meter` is for a read-only value in a known range — a funded percentage, a
  * weight, a coverage ratio. It is NOT a progress indicator: nothing here is
  * loading.
  */
@@ -674,7 +674,7 @@ export function RatioMeter({
 }) {
   const t = useT();
   return (
-    <md-meter
+    <awc-meter
       value={Math.max(0, Math.min(max, fraction)) * 100}
       min="0"
       max={max * 100}
@@ -697,7 +697,7 @@ export function RatioMeter({
 export function FundedMeter({ fraction, status }: { fraction: number; status: GoalStatus }) {
   const t = useT();
   return (
-    <md-meter
+    <awc-meter
       value={Math.max(0, Math.min(1, fraction)) * 100}
       min="0"
       max="100"
@@ -714,7 +714,7 @@ export function FundedMeter({ fraction, status }: { fraction: number; status: Go
 /**
  * Allocation drift, as a meter.
  *
- * `drift` is a SIGNED fraction and can be negative — underweight. `md-meter`
+ * `drift` is a SIGNED fraction and can be negative — underweight. `awc-meter`
  * has no negative range, so the bar shows the DISTANCE from target scaled into
  * 0…10 percentage points and the direction is carried by the colour, the
  * status chip and the signed text beside it. Reading the bar alone never says a
@@ -724,7 +724,7 @@ export function DriftMeter({ drift }: { drift: number }) {
   const t = useT();
   const distance = Math.abs(drift);
   return (
-    <md-meter
+    <awc-meter
       value={Math.min(10, distance * 100)}
       min="0"
       max="10"

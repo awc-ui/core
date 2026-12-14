@@ -8,8 +8,8 @@ import puppeteer from 'puppeteer';
 
 const core = new URL('../', import.meta.url);
 const font = new URL('../../../apps/shared/fonts/material-symbols-outlined-subset.woff2', import.meta.url);
-const pickerTags = ['md-select', 'md-autocomplete', 'md-multi-select'];
-const tags = ['md-text-field', ...pickerTags];
+const pickerTags = ['awc-select', 'awc-autocomplete', 'awc-multi-select'];
+const tags = ['awc-text-field', ...pickerTags];
 const options = 'options=\'[{"value":"apple","label":"Apple"}]\'';
 const wideIcon = '<svg slot="dropdown-icon" width="40" height="20" viewBox="0 0 40 20" aria-hidden="true"><rect width="40" height="20"/></svg>';
 const html = `<!doctype html><meta charset="UTF-8">
@@ -24,11 +24,11 @@ const html = `<!doctype html><meta charset="UTF-8">
   #font-proof { position: fixed; inset-inline-start: -10000px; font: 24px/1 'Material Symbols Outlined'; font-feature-settings: 'liga'; }
 </style>
 <main>
-  <md-text-field id="field" label="Password" variant="outlined" type="password" value="demo" density="-3"
-    password-toggle="internal" clearable="internal" error error-text="Check the value"></md-text-field>
-  <md-select id="select" label="Select" ${options}></md-select>
-  <md-autocomplete id="auto" label="Autocomplete" density="-2" ${options}></md-autocomplete>
-  <md-multi-select id="multi" label="Multi-select" clearable ${options}></md-multi-select>
+  <awc-text-field id="field" label="Password" variant="outlined" type="password" value="demo" density="-3"
+    password-toggle="internal" clearable="internal" error error-text="Check the value"></awc-text-field>
+  <awc-select id="select" label="Select" ${options}></awc-select>
+  <awc-autocomplete id="auto" label="Autocomplete" density="-2" ${options}></awc-autocomplete>
+  <awc-multi-select id="multi" label="Multi-select" clearable ${options}></awc-multi-select>
   ${pickerTags.map(tag => `<${tag} id="svg-${tag}" label="Custom icon" ${options}>${wideIcon}</${tag}>`).join('')}
 </main>
 <span id="font-proof" aria-hidden="true">arrow_drop_down</span>
@@ -105,7 +105,7 @@ test('field icon fonts do not shift built-in glyphs, inputs, or custom dropdown 
       const caret = part(host, 'caret');
       if (caret) {
         targets[`${host.id} caret`] = caret;
-        targets[`${host.id} glyph`] = host.querySelector('svg') ?? caret.querySelector(`.${host.localName}__caret-glyph`);
+        targets[`${host.id} glyph`] = host.querySelector('svg') ?? caret.querySelector(`.${host.localName.replace(/^awc-/, 'md-')}__caret-glyph`);
       }
       for (const glyph of field.shadowRoot.querySelectorAll('.material-symbols-outlined')) {
         targets[`${host.id} ${glyph.textContent.trim()}`] = glyph;

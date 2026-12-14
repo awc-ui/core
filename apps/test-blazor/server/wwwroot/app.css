@@ -323,11 +323,11 @@ awc-blazor-host {
 }
 /* The control grid sets geometry before the interactive consumer class arrives. */
 .lab-control,
-.control-space > awc-shell > :is(md-text-field, md-select) {
+.control-space > awc-shell > :is(awc-text-field, awc-select) {
   width: 100%;
   max-width: var(--lab-control-max-width, 100%);
 }
-md-checkbox.lab-control {
+awc-checkbox.lab-control {
   width: auto;
 }
 .checkbox-label {

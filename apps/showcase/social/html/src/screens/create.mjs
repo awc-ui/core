@@ -2,7 +2,7 @@
  * The composer — the form screen, and the one that argues back.
  *
  * FOUR STEPS IN A LINEAR STEPPER: pick a picture, write a caption, choose an
- * audience, check it. `md-stepper` in `linear` mode refuses to advance while a
+ * audience, check it. `awc-stepper` in `linear` mode refuses to advance while a
  * step is invalid, which is the behaviour worth demonstrating — a wizard that
  * lets you reach the last step with nothing filled in and then says no is a
  * wizard that wasted four clicks.
@@ -64,7 +64,7 @@ export function createScreen(t, locale) {
                variant="linear" was an invalid value the component ignored and
                the wizard was never linear. And the controlled prop is active;
                active-index is not a prop at all. -->
-          <md-stepper${attrs({
+          <awc-stepper${attrs({
             class: 'composer__stepper',
             mode: 'linear',
             active: '0',
@@ -84,7 +84,7 @@ export function createScreen(t, locale) {
             'data-need-media': t('social.hint.needMedia'),
             'data-need-caption': t('social.hint.needCaption'),
           })}>
-            <md-step${attrs({ label: t('social.panel.media'), icon: 'image' })}>
+            <awc-step${attrs({ label: t('social.panel.media'), icon: 'image' })}>
               <p class="muted">${t('social.hint.pickPicture')}</p>
               <ul class="composer__library">
                 ${library.map(
@@ -97,10 +97,10 @@ export function createScreen(t, locale) {
                   </li>`,
                 )}
               </ul>
-            </md-step>
+            </awc-step>
 
-            <md-step${attrs({ label: t('social.panel.caption'), icon: 'edit' })}>
-              <md-text-field${attrs({
+            <awc-step${attrs({ label: t('social.panel.caption'), icon: 'edit' })}>
+              <awc-text-field${attrs({
                 class: 'composer__caption',
                 label: t('social.panel.caption'),
                 multiline: true,
@@ -108,7 +108,7 @@ export function createScreen(t, locale) {
                 'full-width': true,
                 maxlength: String(CAPTION_MAX),
                 'supporting-text': t('social.hint.captionLimit', { max: CAPTION_MAX }),
-              })}></md-text-field>
+              })}></awc-text-field>
               <!-- Another two-hole template refilled in place as the reader
                    types. "0 of 280 characters" is not that sentence in Arabic. -->
               <p class="muted composer__count"${attrs({
@@ -117,9 +117,9 @@ export function createScreen(t, locale) {
                   max: '%max%',
                 }),
               })}>${t('social.common.characters', { count: 0, max: CAPTION_MAX })}</p>
-            </md-step>
+            </awc-step>
 
-            <md-step${attrs({ label: t('social.panel.audience'), icon: 'visibility', completed: true })}>
+            <awc-step${attrs({ label: t('social.panel.audience'), icon: 'visibility', completed: true })}>
               <!-- A RADIO GROUP, NOT A SELECT. Four options, each of which needs
                    a sentence of explanation — a select shows one at a time and
                    hides the explanations behind it, which is the wrong shape for
@@ -135,11 +135,11 @@ export function createScreen(t, locale) {
                     'data-icon': audienceIcon[option.value],
                     'data-on': option.value === first.value,
                   })}>
-                    <md-radio${attrs({
+                    <awc-radio${attrs({
                       name: 'audience',
                       value: option.value,
                       checked: option.value === first.value,
-                    })}></md-radio>
+                    })}></awc-radio>
                     <span class="composer__option-text">
                       <span class="strong"><span class="material-symbols-outlined" aria-hidden="true">${
                         audienceIcon[option.value]
@@ -155,30 +155,30 @@ export function createScreen(t, locale) {
               <p class="muted">${t('social.hint.tapToTag')}</p>
               <div class="facet-row composer__tags">
                 ${people.slice(0, 8).map(
-                  (person) => html`<md-chip${attrs({
+                  (person) => html`<awc-chip${attrs({
                     variant: 'filter',
                     appearance: 'outlined',
                     'data-person': person.id,
                     label: person.displayName,
-                  })}></md-chip>`,
+                  })}></awc-chip>`,
                 )}
               </div>
-            </md-step>
+            </awc-step>
 
-            <md-step${attrs({ label: t('social.panel.preview'), icon: 'task_alt' })}>
+            <awc-step${attrs({ label: t('social.panel.preview'), icon: 'task_alt' })}>
               <div class="row">
-                <md-button${attrs({
+                <awc-button${attrs({
                   class: 'composer__post',
                   variant: 'filled',
                   icon: 'send',
                   'data-msg': t('social.msg.posted'),
-                })}>${t('social.action.post')}</md-button>
-                <md-button${attrs({ class: 'composer__cancel', variant: 'text' })}>${t(
+                })}>${t('social.action.post')}</awc-button>
+                <awc-button${attrs({ class: 'composer__cancel', variant: 'text' })}>${t(
                   'social.action.cancel',
-                )}</md-button>
+                )}</awc-button>
               </div>
-            </md-step>
-          </md-stepper>
+            </awc-step>
+          </awc-stepper>
         </div>
 
         <!-- THE PREVIEW IS ALWAYS VISIBLE, not a fourth step you arrive at. It
@@ -200,14 +200,14 @@ export function createScreen(t, locale) {
                     ${personName(t, viewer)}
                   </span>
                 </span>
-                <md-chip${attrs({
+                <awc-chip${attrs({
                   class: 'composer__audience-chip',
                   variant: 'assist',
                   appearance: 'outlined',
                   color: 'secondary',
                   icon: audienceIcon[first.value],
                   label: t(first.labelKey),
-                })}></md-chip>
+                })}></awc-chip>
               </header>
 
               <!-- Every picture in the library is written here too, hidden, so

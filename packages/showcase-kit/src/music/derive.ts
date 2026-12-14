@@ -76,7 +76,7 @@ export const togglePlay = (t: Transport): Transport =>
  * Move the playhead.
  *
  * CLAMPED AT BOTH ENDS AND ROUNDED TO A WHOLE SECOND. The rounding is not
- * fussiness: the readout is mm:ss and the scrubber is an `md-slider` whose step
+ * fussiness: the readout is mm:ss and the scrubber is an `awc-slider` whose step
  * is 1, so a fractional position would render one way in the label and another
  * in the control. Clamping matters because a slider's max is the track's
  * duration and a keyboard End press can land exactly on it.

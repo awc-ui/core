@@ -6,7 +6,7 @@ import { loadModules } from "./support/bundle.mjs";
 const { createOverlayPreviewLibrary, metadata } = await loadModules([
   "./client/src/overlay-preview-library.ts", "./client/src/generated/metadata.ts",
 ]);
-for (const tag of ["md-dialog", "md-side-sheet", "md-bottom-sheet"]) test(`${tag} adopts SSR text and action carriers without replacing or duplicating content`, async t => {
+for (const tag of ["awc-dialog", "awc-side-sheet", "awc-bottom-sheet"]) test(`${tag} adopts SSR text and action carriers without replacing or duplicating content`, async t => {
   const { window } = new JSDOM(`<awc-shell data-awc-mode="shell" data-awc-kind="${tag}"><${tag}><p data-awc-overlay-text>Original</p><button data-awc-overlay-action type="button">Continue</button><span slot="headline">Heading</span></${tag}></awc-shell>`, { url: "https://example.test/", pretendToBeVisual: true });
   t.after(() => window.close());
   const host = window.document.querySelector(tag);

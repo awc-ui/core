@@ -1,13 +1,13 @@
 /**
- * Shared option model + reader for `md-select` / `md-multi-select`.
+ * Shared option model + reader for `awc-select` / `awc-multi-select`.
  *
  * Both components accept options two ways (decided by the consumer):
- *   1. Declarative slotted `<md-select-option>` children (primary API —
+ *   1. Declarative slotted `<awc-select-option>` children (primary API —
  *      framework-friendly, supports rich labels + per-option icons).
  *   2. A programmatic `options` array prop (data-driven lists).
  *
  * `collectOptions()` normalises either source into a single flat
- * `SelectOptionData[]` the pickers render into `md-menu-item`s. When
+ * `SelectOptionData[]` the pickers render into `awc-menu-item`s. When
  * slotted children are present they take precedence; otherwise the
  * array prop is used. This keeps the result predictable (no silent
  * duplication when a consumer accidentally supplies both).
@@ -46,7 +46,7 @@ export interface SelectOptionInit {
   selected?: boolean;
 }
 
-/** Element-side shape of a slotted `<md-select-option>`. */
+/** Element-side shape of a slotted `<awc-select-option>`. */
 interface SelectOptionEl extends HTMLElement {
   value?: string;
   label?: string;
@@ -119,7 +119,7 @@ export function normalizeInits(inits: ReadonlyArray<SelectOptionInit>): SelectOp
 }
 
 /**
- * Read the option set for a picker host. Slotted `<md-select-option>`
+ * Read the option set for a picker host. Slotted `<awc-select-option>`
  * children win when present; otherwise the `options` array is used.
  */
 export function collectOptions(
@@ -129,7 +129,7 @@ export function collectOptions(
   // Direct light-DOM children only (avoids `:scope`, which mock-doc/older
   // engines don't support, and avoids reaching into nested option groups).
   const slotted = Array.from(host.children).filter(
-    (c) => c.tagName.toLowerCase() === 'md-select-option',
+    (c) => c.tagName.toLowerCase() === 'awc-select-option',
   ) as SelectOptionEl[];
 
   if (slotted.length > 0) {

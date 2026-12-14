@@ -10,19 +10,19 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdStepperCustomEvent } from "@awc-ui/core";
+import type { AwcStepperCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdStepper as MdStepperElement, defineCustomElement as defineMdStepper } from "@awc-ui/core/dist/components/md-stepper.js";
+import { AwcStepper as AwcStepperElement, defineCustomElement as defineAwcStepper } from "@awc-ui/core/dist/components/awc-stepper.js";
 
 export type MdStepperEvents = {
-    onMdBeforeChange: EventName<MdStepperCustomEvent<{ index: number; previous: number }>>,
-    onMdStepChange: EventName<MdStepperCustomEvent<{ index: number; previous: number }>>,
-    onMdComplete: EventName<MdStepperCustomEvent<void>>
+    onMdBeforeChange: EventName<AwcStepperCustomEvent<{ index: number; previous: number }>>,
+    onMdStepChange: EventName<AwcStepperCustomEvent<{ index: number; previous: number }>>,
+    onMdComplete: EventName<AwcStepperCustomEvent<void>>
 };
 
-export const MdStepper: StencilReactComponent<MdStepperElement, MdStepperEvents, Components.MdStepper> = /*@__PURE__*/ createComponent<MdStepperElement, MdStepperEvents, Components.MdStepper>({
-    tagName: 'md-stepper',
-    elementClass: MdStepperElement,
+export const MdStepper: StencilReactComponent<AwcStepperElement, MdStepperEvents, Components.AwcStepper> = /*@__PURE__*/ createComponent<AwcStepperElement, MdStepperEvents, Components.AwcStepper>({
+    tagName: 'awc-stepper',
+    elementClass: AwcStepperElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -30,5 +30,5 @@ export const MdStepper: StencilReactComponent<MdStepperElement, MdStepperEvents,
         onMdStepChange: 'mdStepChange',
         onMdComplete: 'mdComplete'
     } as MdStepperEvents,
-    defineCustomElement: defineMdStepper
+    defineCustomElement: defineAwcStepper
 });

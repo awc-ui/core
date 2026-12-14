@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Constraint validity of md-switch / md-checkbox / md-radio, in the source's `getValidity()` shape:
+/// Constraint validity of awc-switch / awc-checkbox / awc-radio, in the source's `getValidity()` shape:
 /// a custom message (`setCustomValidity`) wins as `customError`; otherwise an empty required control is
 /// `valueMissing` with its `valueMissingLabel`.
 public struct AWCSelectionValidity: Equatable, Sendable {
@@ -28,7 +28,7 @@ final class AWCSelectionControlHandle {
     var setCustom: (String) -> Void = { _ in }
 }
 
-/// Native counterparts of the md-switch / md-checkbox / md-radio methods: `setFocus`, `setBlur`, `select`
+/// Native counterparts of the awc-switch / awc-checkbox / awc-radio methods: `setFocus`, `setBlur`, `select`
 /// (radio), `getValidity`, `checkValidity`, `reportValidity`, `setCustomValidity` and `syncValidityFromGroup`.
 /// Attach with `.awcSelectionControlController(_:for:)` (SwiftUI) to the control with that node id, or to every
 /// descendant selection control when no id is given.
@@ -40,7 +40,7 @@ public final class AWCSelectionControlController {
     @discardableResult public func setFocus() -> Bool { handle?.setFocus() ?? false }
     /// Removes focus from the control.
     public func setBlur() { handle?.setBlur() }
-    /// md-radio `select()`: checks an enabled, unchecked radio (siblings uncheck silently) and emits `mdChange`.
+    /// awc-radio `select()`: checks an enabled, unchecked radio (siblings uncheck silently) and emits `mdChange`.
     public func select() { handle?.select() }
     /// The current validity (`valid`, `validationMessage`, `flags`).
     public func getValidity() -> AWCSelectionValidity { handle?.validity() ?? .init(missing: false, missingMessage: "", customMessage: "") }
@@ -54,7 +54,7 @@ public final class AWCSelectionControlController {
     }
     /// A non-empty message marks the control invalid (`customError`) until it is cleared with an empty string.
     public func setCustomValidity(_ message: String) { handle?.setCustom(message) }
-    /// md-radio group coordination: validity and the roving tab stop are derived natively, so this is a refresh.
+    /// awc-radio group coordination: validity and the roving tab stop are derived natively, so this is a refresh.
     public func syncValidityFromGroup() {}
 }
 
@@ -68,7 +68,7 @@ private struct AWCSelectionControllerModifier: ViewModifier {
     func body(content: Content) -> some View { var c = inherited; c[id] = controller; return content.environment(\.awcSelectionControllers, c) }
 }
 public extension View {
-    /// Attach a method controller to the md-switch / md-checkbox / md-radio with node id `id` rendered inside this
+    /// Attach a method controller to the awc-switch / awc-checkbox / awc-radio with node id `id` rendered inside this
     /// view, or to the descendant selection controls when `id` is nil.
     func awcSelectionControlController(_ controller: AWCSelectionControlController, for id: String? = nil) -> some View {
         modifier(AWCSelectionControllerModifier(id: id ?? "", controller: controller))

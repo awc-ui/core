@@ -13,7 +13,7 @@ const configurations = [
 ];
 const cache = new Map();
 const within = (root, file) => file.startsWith(root + path.sep);
-const tagPattern = /^md-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const tagPattern = /^awc-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const labels = { unit: 'Unit', component: 'Component', e2e: 'End-to-end', accessibility: 'Accessibility' };
 
 /** A finite set of evidence families; the server must also retain realpath containment checks. */
@@ -92,7 +92,7 @@ function accessibilityConfiguration(document, node, inherited = false) {
   return disabled?.kind !== ts.SyntaxKind.TrueKeyword && !(mode && ts.isStringLiteralLike(mode) && mode.text === 'off');
 }
 
-const literalTags = text => [...new Set(text.match(/\bmd-[a-z0-9]+(?:-[a-z0-9]+)*\b/g) || [])];
+const literalTags = text => [...new Set(text.match(/\bawc-[a-z0-9]+(?:-[a-z0-9]+)*\b/g) || [])];
 const escapePattern = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const storyKey = value => value.toLowerCase().replace(/[^a-z0-9]/g, '');
 function accessibilityKinds(node, title = '') {
@@ -125,7 +125,7 @@ function inspectTests(text, file, defaultOwner, knownTags) {
     const imported = statement.moduleSpecifier.text;
     if (!imported.startsWith('.')) continue;
     const target = path.posix.normalize(path.posix.join(path.posix.dirname(file), imported));
-    const tag = /^packages\/core\/src\/components\/(md-[a-z0-9-]+)\/\1(?:\.tsx?)?$/.exec(target)?.[1];
+    const tag = /^packages\/core\/src\/components\/(awc-[a-z0-9-]+)\/\1(?:\.tsx?)?$/.exec(target)?.[1];
     const bindings = statement.importClause?.namedBindings;
     if (tag && knownTags.has(tag) && bindings && ts.isNamedImports(bindings)) for (const element of bindings.elements) componentImports.set(element.name.text, tag);
   }
@@ -279,8 +279,8 @@ function inspectTests(text, file, defaultOwner, knownTags) {
         const mounted = defaultOwner ? mountedTags(node) : [];
         const parameters = parameterTags(node.expression);
         const runtimeTag = parameters.length > 0 && (ts.isTemplateExpression(titleNode) || /%[sdifjo#]/.test(titleNode.text));
-        const leadingSubject = /^\s*(md-[a-z0-9]+(?:-[a-z0-9]+)*)\b/.exec(ts.isStringLiteralLike(titleNode) ? titleNode.text : titleNode.head.text)?.[1];
-        const outerSubject = /^\s*(md-[a-z0-9]+(?:-[a-z0-9]+)*)\b/.exec(ancestors[0] || '')?.[1];
+        const leadingSubject = /^\s*(awc-[a-z0-9]+(?:-[a-z0-9]+)*)\b/.exec(ts.isStringLiteralLike(titleNode) ? titleNode.text : titleNode.head.text)?.[1];
+        const outerSubject = /^\s*(awc-[a-z0-9]+(?:-[a-z0-9]+)*)\b/.exec(ancestors[0] || '')?.[1];
         const mountedSubject = leadingSubject && mounted.includes(leadingSubject) ? [leadingSubject] : [];
         const helpers = !defaultOwner && !declaredTags.length ? helperFixtureTags(node) : [];
         const caseTags = runtimeTag ? parameters : defaultOwner
@@ -318,7 +318,7 @@ function inspectTests(text, file, defaultOwner, knownTags) {
 
 function frameworkOwner(file, tags) {
   const name = path.basename(file).replace(/\.spec\.tsx?$/, '');
-  return [name, `md-${name}`].find(tag => tags.has(tag));
+  return [name, `awc-${name}`].find(tag => tags.has(tag));
 }
 
 function matchingDeclarations(source, test) {
@@ -438,7 +438,7 @@ async function buildInventory(root) {
     const source = await safeRead(root, file); if (!source) continue;
     const story = file.includes('/stories/'), framework = /^apps\/test-(react|vue|svelte|angular)\//.exec(file)?.[1];
     const categoryID = story || framework && framework !== 'angular' ? 'component' : file.includes('.e2e.') || framework === 'angular' ? 'e2e' : 'unit';
-    const coreOwner = /^packages\/core\/src\/components\/(md-[a-z0-9-]+)\//.exec(file)?.[1];
+    const coreOwner = /^packages\/core\/src\/components\/(awc-[a-z0-9-]+)\//.exec(file)?.[1];
     const fallbackOwner = framework ? frameworkOwner(file, tags) : undefined;
     const parsed = inspectTests(source.text, file, coreOwner || fallbackOwner, tags), declarations = story ? parsed.stories : parsed.tests;
     const owner = story ? storyOwner(file, parsed.document, tags) : coreOwner && parsed.tests.every(item => item.tags.length === 1 && item.tags[0] === coreOwner && !item.runtimeTag) ? coreOwner : undefined;

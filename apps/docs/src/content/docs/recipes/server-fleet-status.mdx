@@ -8,14 +8,14 @@ tableOfContents:
 import ComponentDemo from "../../../components/ComponentDemo.astro";
 
 **A monitoring wall in one table.** Six hosts in an
-[`md-table`](/components/table/), each row carrying an
-[`md-status-dot`](/components/status-dot/) beside the state word, CPU and
-memory as [`md-meter`](/components/meter/) bars that recolour at 75% and 90%
-thresholds, a p95-latency [`md-sparkline`](/components/sparkline/) on a shared
-0–250 ms scale, and an [`md-tooltip`](/components/tooltip/) with the last
+[`awc-table`](/components/table/), each row carrying an
+[`awc-status-dot`](/components/status-dot/) beside the state word, CPU and
+memory as [`awc-meter`](/components/meter/) bars that recolour at 75% and 90%
+thresholds, a p95-latency [`awc-sparkline`](/components/sparkline/) on a shared
+0–250 ms scale, and an [`awc-tooltip`](/components/tooltip/) with the last
 health-check result. A segmented button filters by region (the table's FLIP
 motion animates rows out), and the refresh button shows an
-[`md-loading-indicator`](/components/loading-indicator/) while new readings
+[`awc-loading-indicator`](/components/loading-indicator/) while new readings
 land.
 
 <ComponentDemo
@@ -27,178 +27,178 @@ land.
       <span data-updated style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Updated 08:40:12 UTC</span>
     </div>
     <div style="display: flex; align-items: center; gap: 12px;">
-      <md-loading-indicator data-refreshing hidden label="Refreshing readings" style="--md-loading-indicator-size: 28px;"></md-loading-indicator>
-      <md-segmented-button-set data-region-filter aria-label="Region filter" density="-1">
-        <md-segmented-button value="all" label="All" selected></md-segmented-button>
-        <md-segmented-button value="us-east" label="us-east"></md-segmented-button>
-        <md-segmented-button value="eu-west" label="eu-west"></md-segmented-button>
-      </md-segmented-button-set>
-      <md-button data-refresh variant="tonal" icon="refresh">Refresh</md-button>
+      <awc-loading-indicator data-refreshing hidden label="Refreshing readings" style="--md-loading-indicator-size: 28px;"></awc-loading-indicator>
+      <awc-segmented-button-set data-region-filter aria-label="Region filter" density="-1">
+        <awc-segmented-button value="all" label="All" selected></awc-segmented-button>
+        <awc-segmented-button value="us-east" label="us-east"></awc-segmented-button>
+        <awc-segmented-button value="eu-west" label="eu-west"></awc-segmented-button>
+      </awc-segmented-button-set>
+      <awc-button data-refresh variant="tonal" icon="refresh">Refresh</awc-button>
     </div>
   </div>
-  <md-table-container variant="outlined">
-    <md-table data-fleet label="Server fleet status"
+  <awc-table-container variant="outlined">
+    <awc-table data-fleet label="Server fleet status"
               column-template="minmax(130px, 1.2fr) 150px minmax(100px, 1fr) minmax(100px, 1fr) 130px"
               min-width="640px">
-      <md-table-head>
-        <md-table-row rowgroup="head">
-          <md-table-cell head scope="col">Host</md-table-cell>
-          <md-table-cell head scope="col">Status</md-table-cell>
-          <md-table-cell head scope="col">CPU</md-table-cell>
-          <md-table-cell head scope="col">Memory</md-table-cell>
-          <md-table-cell head scope="col">Latency p95</md-table-cell>
-        </md-table-row>
-      </md-table-head>
-      <md-table-body>
-        <md-table-row value="edge-01" data-region="us-east" data-host="edge-01">
-          <md-table-cell ellipsis>edge-01.use1</md-table-cell>
-          <md-table-cell>
-            <md-tooltip text="Last check 08:40:12 UTC — agent v2.14, HTTP 200 in 38 ms" position="bottom">
+      <awc-table-head>
+        <awc-table-row rowgroup="head">
+          <awc-table-cell head scope="col">Host</awc-table-cell>
+          <awc-table-cell head scope="col">Status</awc-table-cell>
+          <awc-table-cell head scope="col">CPU</awc-table-cell>
+          <awc-table-cell head scope="col">Memory</awc-table-cell>
+          <awc-table-cell head scope="col">Latency p95</awc-table-cell>
+        </awc-table-row>
+      </awc-table-head>
+      <awc-table-body>
+        <awc-table-row value="edge-01" data-region="us-east" data-host="edge-01">
+          <awc-table-cell ellipsis>edge-01.use1</awc-table-cell>
+          <awc-table-cell>
+            <awc-tooltip text="Last check 08:40:12 UTC — agent v2.14, HTTP 200 in 38 ms" position="bottom">
               <span tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface);">
-                <md-status-dot state="online" inline></md-status-dot>
+                <awc-status-dot state="online" inline></awc-status-dot>
                 Healthy
               </span>
-            </md-tooltip>
-          </md-table-cell>
-          <md-table-cell><md-meter label="CPU load, edge-01" value="34" show-value color="success"></md-meter></md-table-cell>
-          <md-table-cell><md-meter label="Memory used, edge-01" value="61" show-value color="success"></md-meter></md-table-cell>
-          <md-table-cell><md-sparkline data-spark min="0" max="250" height="24px" color="primary"></md-sparkline></md-table-cell>
-        </md-table-row>
-        <md-table-row value="api-01" data-region="us-east" data-host="api-01">
-          <md-table-cell ellipsis>api-01.use1</md-table-cell>
-          <md-table-cell>
-            <md-tooltip text="Last check 08:40:10 UTC — agent v2.14, HTTP 200 in 52 ms" position="bottom">
+            </awc-tooltip>
+          </awc-table-cell>
+          <awc-table-cell><awc-meter label="CPU load, edge-01" value="34" show-value color="success"></awc-meter></awc-table-cell>
+          <awc-table-cell><awc-meter label="Memory used, edge-01" value="61" show-value color="success"></awc-meter></awc-table-cell>
+          <awc-table-cell><awc-sparkline data-spark min="0" max="250" height="24px" color="primary"></awc-sparkline></awc-table-cell>
+        </awc-table-row>
+        <awc-table-row value="api-01" data-region="us-east" data-host="api-01">
+          <awc-table-cell ellipsis>api-01.use1</awc-table-cell>
+          <awc-table-cell>
+            <awc-tooltip text="Last check 08:40:10 UTC — agent v2.14, HTTP 200 in 52 ms" position="bottom">
               <span tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface);">
-                <md-status-dot state="online" inline></md-status-dot>
+                <awc-status-dot state="online" inline></awc-status-dot>
                 Healthy
               </span>
-            </md-tooltip>
-          </md-table-cell>
-          <md-table-cell><md-meter label="CPU load, api-01" value="41" show-value color="success"></md-meter></md-table-cell>
-          <md-table-cell><md-meter label="Memory used, api-01" value="58" show-value color="success"></md-meter></md-table-cell>
-          <md-table-cell><md-sparkline data-spark min="0" max="250" height="24px" color="primary"></md-sparkline></md-table-cell>
-        </md-table-row>
-        <md-table-row value="queue-01" data-region="us-east" data-host="queue-01">
-          <md-table-cell ellipsis>queue-01.use1</md-table-cell>
-          <md-table-cell>
-            <md-tooltip text="Last check 08:40:11 UTC — agent v2.14, HTTP 200 in 187 ms (slow)" position="bottom">
+            </awc-tooltip>
+          </awc-table-cell>
+          <awc-table-cell><awc-meter label="CPU load, api-01" value="41" show-value color="success"></awc-meter></awc-table-cell>
+          <awc-table-cell><awc-meter label="Memory used, api-01" value="58" show-value color="success"></awc-meter></awc-table-cell>
+          <awc-table-cell><awc-sparkline data-spark min="0" max="250" height="24px" color="primary"></awc-sparkline></awc-table-cell>
+        </awc-table-row>
+        <awc-table-row value="queue-01" data-region="us-east" data-host="queue-01">
+          <awc-table-cell ellipsis>queue-01.use1</awc-table-cell>
+          <awc-table-cell>
+            <awc-tooltip text="Last check 08:40:11 UTC — agent v2.14, HTTP 200 in 187 ms (slow)" position="bottom">
               <span tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface);">
-                <md-status-dot state="away" inline></md-status-dot>
+                <awc-status-dot state="away" inline></awc-status-dot>
                 Degraded
               </span>
-            </md-tooltip>
-          </md-table-cell>
-          <md-table-cell><md-meter label="CPU load, queue-01" value="88" show-value color="warning"></md-meter></md-table-cell>
-          <md-table-cell><md-meter label="Memory used, queue-01" value="74" show-value color="success"></md-meter></md-table-cell>
-          <md-table-cell><md-sparkline data-spark min="0" max="250" height="24px" color="warning"></md-sparkline></md-table-cell>
-        </md-table-row>
-        <md-table-row value="db-01" data-region="eu-west" data-host="db-01">
-          <md-table-cell ellipsis>db-01.euw1</md-table-cell>
-          <md-table-cell>
-            <md-tooltip text="Last check 08:40:09 UTC — agent v2.14, HTTP 200 in 44 ms" position="bottom">
+            </awc-tooltip>
+          </awc-table-cell>
+          <awc-table-cell><awc-meter label="CPU load, queue-01" value="88" show-value color="warning"></awc-meter></awc-table-cell>
+          <awc-table-cell><awc-meter label="Memory used, queue-01" value="74" show-value color="success"></awc-meter></awc-table-cell>
+          <awc-table-cell><awc-sparkline data-spark min="0" max="250" height="24px" color="warning"></awc-sparkline></awc-table-cell>
+        </awc-table-row>
+        <awc-table-row value="db-01" data-region="eu-west" data-host="db-01">
+          <awc-table-cell ellipsis>db-01.euw1</awc-table-cell>
+          <awc-table-cell>
+            <awc-tooltip text="Last check 08:40:09 UTC — agent v2.14, HTTP 200 in 44 ms" position="bottom">
               <span tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface);">
-                <md-status-dot state="online" inline></md-status-dot>
+                <awc-status-dot state="online" inline></awc-status-dot>
                 Healthy
               </span>
-            </md-tooltip>
-          </md-table-cell>
-          <md-table-cell><md-meter label="CPU load, db-01" value="23" show-value color="success"></md-meter></md-table-cell>
-          <md-table-cell><md-meter label="Memory used, db-01" value="79" show-value color="warning"></md-meter></md-table-cell>
-          <md-table-cell><md-sparkline data-spark min="0" max="250" height="24px" color="primary"></md-sparkline></md-table-cell>
-        </md-table-row>
-        <md-table-row value="cache-01" data-region="eu-west" data-host="cache-01" data-down>
-          <md-table-cell ellipsis>cache-01.euw1</md-table-cell>
-          <md-table-cell>
-            <md-tooltip text="Last check 08:40:12 UTC — connection refused after 3 retries" position="bottom">
+            </awc-tooltip>
+          </awc-table-cell>
+          <awc-table-cell><awc-meter label="CPU load, db-01" value="23" show-value color="success"></awc-meter></awc-table-cell>
+          <awc-table-cell><awc-meter label="Memory used, db-01" value="79" show-value color="warning"></awc-meter></awc-table-cell>
+          <awc-table-cell><awc-sparkline data-spark min="0" max="250" height="24px" color="primary"></awc-sparkline></awc-table-cell>
+        </awc-table-row>
+        <awc-table-row value="cache-01" data-region="eu-west" data-host="cache-01" data-down>
+          <awc-table-cell ellipsis>cache-01.euw1</awc-table-cell>
+          <awc-table-cell>
+            <awc-tooltip text="Last check 08:40:12 UTC — connection refused after 3 retries" position="bottom">
               <span tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-error);">
-                <md-status-dot state="busy" live inline></md-status-dot>
+                <awc-status-dot state="busy" live inline></awc-status-dot>
                 Down
               </span>
-            </md-tooltip>
-          </md-table-cell>
-          <md-table-cell><md-meter label="CPU load, cache-01" value="0" value-text="no data" show-value></md-meter></md-table-cell>
-          <md-table-cell><md-meter label="Memory used, cache-01" value="0" value-text="no data" show-value></md-meter></md-table-cell>
-          <md-table-cell><md-sparkline data-spark min="0" max="250" height="24px" color="error"></md-sparkline></md-table-cell>
-        </md-table-row>
-        <md-table-row value="worker-02" data-region="eu-west" data-host="worker-02">
-          <md-table-cell ellipsis>worker-02.euw1</md-table-cell>
-          <md-table-cell>
-            <md-tooltip text="Last check 08:40:08 UTC — agent v2.14, HTTP 200 in 61 ms" position="bottom">
+            </awc-tooltip>
+          </awc-table-cell>
+          <awc-table-cell><awc-meter label="CPU load, cache-01" value="0" value-text="no data" show-value></awc-meter></awc-table-cell>
+          <awc-table-cell><awc-meter label="Memory used, cache-01" value="0" value-text="no data" show-value></awc-meter></awc-table-cell>
+          <awc-table-cell><awc-sparkline data-spark min="0" max="250" height="24px" color="error"></awc-sparkline></awc-table-cell>
+        </awc-table-row>
+        <awc-table-row value="worker-02" data-region="eu-west" data-host="worker-02">
+          <awc-table-cell ellipsis>worker-02.euw1</awc-table-cell>
+          <awc-table-cell>
+            <awc-tooltip text="Last check 08:40:08 UTC — agent v2.14, HTTP 200 in 61 ms" position="bottom">
               <span tabindex="0" style="display: inline-flex; align-items: center; gap: 10px; font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface);">
-                <md-status-dot state="online" inline></md-status-dot>
+                <awc-status-dot state="online" inline></awc-status-dot>
                 Healthy
               </span>
-            </md-tooltip>
-          </md-table-cell>
-          <md-table-cell><md-meter label="CPU load, worker-02" value="56" show-value color="success"></md-meter></md-table-cell>
-          <md-table-cell><md-meter label="Memory used, worker-02" value="47" show-value color="success"></md-meter></md-table-cell>
-          <md-table-cell><md-sparkline data-spark min="0" max="250" height="24px" color="primary"></md-sparkline></md-table-cell>
-        </md-table-row>
-      </md-table-body>
-    </md-table>
-  </md-table-container>
+            </awc-tooltip>
+          </awc-table-cell>
+          <awc-table-cell><awc-meter label="CPU load, worker-02" value="56" show-value color="success"></awc-meter></awc-table-cell>
+          <awc-table-cell><awc-meter label="Memory used, worker-02" value="47" show-value color="success"></awc-meter></awc-table-cell>
+          <awc-table-cell><awc-sparkline data-spark min="0" max="250" height="24px" color="primary"></awc-sparkline></awc-table-cell>
+        </awc-table-row>
+      </awc-table-body>
+    </awc-table>
+  </awc-table-container>
 </div>`}
   htmlForCode={`<div class="fleet-toolbar">
-  <md-loading-indicator hidden label="Refreshing readings"></md-loading-indicator>
-  <md-segmented-button-set aria-label="Region filter" density="-1">
-    <md-segmented-button value="all" label="All" selected></md-segmented-button>
-    <md-segmented-button value="us-east" label="us-east"></md-segmented-button>
-    <md-segmented-button value="eu-west" label="eu-west"></md-segmented-button>
-  </md-segmented-button-set>
-  <md-button variant="tonal" icon="refresh">Refresh</md-button>
+  <awc-loading-indicator hidden label="Refreshing readings"></awc-loading-indicator>
+  <awc-segmented-button-set aria-label="Region filter" density="-1">
+    <awc-segmented-button value="all" label="All" selected></awc-segmented-button>
+    <awc-segmented-button value="us-east" label="us-east"></awc-segmented-button>
+    <awc-segmented-button value="eu-west" label="eu-west"></awc-segmented-button>
+  </awc-segmented-button-set>
+  <awc-button variant="tonal" icon="refresh">Refresh</awc-button>
 </div>
 
-<md-table-container variant="outlined">
-  <md-table label="Server fleet status" min-width="640px"
+<awc-table-container variant="outlined">
+  <awc-table label="Server fleet status" min-width="640px"
             column-template="minmax(130px, 1.2fr) 150px minmax(100px, 1fr) minmax(100px, 1fr) 130px">
-    <md-table-head>
-      <md-table-row rowgroup="head">
-        <md-table-cell head scope="col">Host</md-table-cell>
-        <md-table-cell head scope="col">Status</md-table-cell>
-        <md-table-cell head scope="col">CPU</md-table-cell>
-        <md-table-cell head scope="col">Memory</md-table-cell>
-        <md-table-cell head scope="col">Latency p95</md-table-cell>
-      </md-table-row>
-    </md-table-head>
-    <md-table-body>
-      <md-table-row value="edge-01">
-        <md-table-cell ellipsis>edge-01.use1</md-table-cell>
-        <md-table-cell>
-          <md-tooltip text="Last check 08:40:12 UTC — agent v2.14, HTTP 200 in 38 ms" position="bottom">
+    <awc-table-head>
+      <awc-table-row rowgroup="head">
+        <awc-table-cell head scope="col">Host</awc-table-cell>
+        <awc-table-cell head scope="col">Status</awc-table-cell>
+        <awc-table-cell head scope="col">CPU</awc-table-cell>
+        <awc-table-cell head scope="col">Memory</awc-table-cell>
+        <awc-table-cell head scope="col">Latency p95</awc-table-cell>
+      </awc-table-row>
+    </awc-table-head>
+    <awc-table-body>
+      <awc-table-row value="edge-01">
+        <awc-table-cell ellipsis>edge-01.use1</awc-table-cell>
+        <awc-table-cell>
+          <awc-tooltip text="Last check 08:40:12 UTC — agent v2.14, HTTP 200 in 38 ms" position="bottom">
             <span tabindex="0" class="host-status">
-              <span class="dot-anchor"><md-status-dot state="online"></md-status-dot></span>
+              <span class="dot-anchor"><awc-status-dot state="online"></awc-status-dot></span>
               Healthy
             </span>
-          </md-tooltip>
-        </md-table-cell>
-        <md-table-cell><md-meter label="CPU load, edge-01" value="34" show-value color="success"></md-meter></md-table-cell>
-        <md-table-cell><md-meter label="Memory used, edge-01" value="61" show-value color="success"></md-meter></md-table-cell>
-        <md-table-cell><md-sparkline min="0" max="250" height="24px"></md-sparkline></md-table-cell>
-      </md-table-row>
-      <md-table-row value="cache-01">
-        <md-table-cell ellipsis>cache-01.euw1</md-table-cell>
-        <md-table-cell>
-          <md-tooltip text="Last check 08:40:12 UTC — connection refused after 3 retries" position="bottom">
+          </awc-tooltip>
+        </awc-table-cell>
+        <awc-table-cell><awc-meter label="CPU load, edge-01" value="34" show-value color="success"></awc-meter></awc-table-cell>
+        <awc-table-cell><awc-meter label="Memory used, edge-01" value="61" show-value color="success"></awc-meter></awc-table-cell>
+        <awc-table-cell><awc-sparkline min="0" max="250" height="24px"></awc-sparkline></awc-table-cell>
+      </awc-table-row>
+      <awc-table-row value="cache-01">
+        <awc-table-cell ellipsis>cache-01.euw1</awc-table-cell>
+        <awc-table-cell>
+          <awc-tooltip text="Last check 08:40:12 UTC — connection refused after 3 retries" position="bottom">
             <span tabindex="0" class="host-status">
-              <span class="dot-anchor"><md-status-dot state="busy" live></md-status-dot></span>
+              <span class="dot-anchor"><awc-status-dot state="busy" live></awc-status-dot></span>
               Down
             </span>
-          </md-tooltip>
-        </md-table-cell>
-        <md-table-cell><md-meter label="CPU load, cache-01" value="0" value-text="no data" show-value></md-meter></md-table-cell>
-        <md-table-cell><md-meter label="Memory used, cache-01" value="0" value-text="no data" show-value></md-meter></md-table-cell>
-        <md-table-cell><md-sparkline min="0" max="250" height="24px" color="error"></md-sparkline></md-table-cell>
-      </md-table-row>
-    </md-table-body>
-  </md-table>
-</md-table-container>`}
+          </awc-tooltip>
+        </awc-table-cell>
+        <awc-table-cell><awc-meter label="CPU load, cache-01" value="0" value-text="no data" show-value></awc-meter></awc-table-cell>
+        <awc-table-cell><awc-meter label="Memory used, cache-01" value="0" value-text="no data" show-value></awc-meter></awc-table-cell>
+        <awc-table-cell><awc-sparkline min="0" max="250" height="24px" color="error"></awc-sparkline></awc-table-cell>
+      </awc-table-row>
+    </awc-table-body>
+  </awc-table>
+</awc-table-container>`}
   script={`
     const table = root.querySelector('[data-fleet]');
     const filter = root.querySelector('[data-region-filter]');
     const refreshBtn = root.querySelector('[data-refresh]');
     const spinner = root.querySelector('[data-refreshing]');
     const updated = root.querySelector('[data-updated]');
-    const rows = Array.from(root.querySelectorAll('md-table-row[data-host]'));
+    const rows = Array.from(root.querySelectorAll('awc-table-row[data-host]'));
 
     // Eight readings per host, 5-minute intervals; shared 0-250 ms scale.
     const latency = {
@@ -212,7 +212,7 @@ land.
     const times = ['08:05', '08:10', '08:15', '08:20', '08:25', '08:30', '08:35', '08:40'];
 
     rows.forEach((row) => {
-      const spark = row.querySelector('md-sparkline');
+      const spark = row.querySelector('awc-sparkline');
       spark.data = latency[row.getAttribute('data-host')].slice();
       spark.labels = times.slice();
       spark.valueFormatter = (v) => (v == null ? 'no data' : v + ' ms');
@@ -244,14 +244,14 @@ land.
       setTimeout(() => {
         const time = new Date().toISOString().slice(11, 19);
         rows.forEach((row) => {
-          const tip = row.querySelector('md-tooltip');
-          const spark = row.querySelector('md-sparkline');
+          const tip = row.querySelector('awc-tooltip');
+          const spark = row.querySelector('awc-sparkline');
           const series = latency[row.getAttribute('data-host')];
           if (row.hasAttribute('data-down')) {
             tip.text = 'Last check ' + time + ' UTC — connection refused after 3 retries';
             return;
           }
-          const meters = row.querySelectorAll('md-meter');
+          const meters = row.querySelectorAll('awc-meter');
           meters.forEach((m) => {
             const next = jitter(m.value, 5, 98);
             m.value = next;
@@ -384,7 +384,7 @@ export default function FleetBoard() {
     </div>
   );
 }`}
-  angular={`// fleet-board.component.ts — standalone; the md-* tags are used directly
+  angular={`// fleet-board.component.ts — standalone; the awc-* tags are used directly
 // (elements registered once in main.ts:  import '@awc-ui/core/define';)
 import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, ViewChild, computed, signal } from '@angular/core';
 
@@ -405,7 +405,7 @@ const HOSTS: Host[] = [
 @Component({
   selector: 'app-fleet-board',
   standalone: true,
-  // Without this the compiler rejects the property bindings on md-* tags.
+  // Without this the compiler rejects the property bindings on awc-* tags.
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './fleet-board.component.html',
 })
@@ -452,56 +452,56 @@ export class FleetBoardComponent {
 <!-- fleet-board.component.html -->
 <div class="fleet-toolbar">
   <span>Updated {{ updated() }} UTC</span>
-  <md-loading-indicator [hidden]="!refreshing()" label="Refreshing readings"></md-loading-indicator>
-  <md-segmented-button-set aria-label="Region filter" density="-1" (mdChange)="onRegion($event)">
-    <md-segmented-button value="all" label="All" [selected]="region() === 'all'"></md-segmented-button>
-    <md-segmented-button value="us-east" label="us-east" [selected]="region() === 'us-east'"></md-segmented-button>
-    <md-segmented-button value="eu-west" label="eu-west" [selected]="region() === 'eu-west'"></md-segmented-button>
-  </md-segmented-button-set>
-  <md-button variant="tonal" icon="refresh" [disabled]="refreshing()" (mdClick)="refresh()">Refresh</md-button>
+  <awc-loading-indicator [hidden]="!refreshing()" label="Refreshing readings"></awc-loading-indicator>
+  <awc-segmented-button-set aria-label="Region filter" density="-1" (mdChange)="onRegion($event)">
+    <awc-segmented-button value="all" label="All" [selected]="region() === 'all'"></awc-segmented-button>
+    <awc-segmented-button value="us-east" label="us-east" [selected]="region() === 'us-east'"></awc-segmented-button>
+    <awc-segmented-button value="eu-west" label="eu-west" [selected]="region() === 'eu-west'"></awc-segmented-button>
+  </awc-segmented-button-set>
+  <awc-button variant="tonal" icon="refresh" [disabled]="refreshing()" (mdClick)="refresh()">Refresh</awc-button>
 </div>
 
-<md-table-container variant="outlined">
-  <md-table #fleet label="Server fleet status" min-width="640px"
+<awc-table-container variant="outlined">
+  <awc-table #fleet label="Server fleet status" min-width="640px"
             column-template="minmax(130px, 1.2fr) 150px minmax(100px, 1fr) minmax(100px, 1fr) 130px">
-    <md-table-head>
-      <md-table-row rowgroup="head">
-        <md-table-cell head scope="col">Host</md-table-cell>
-        <md-table-cell head scope="col">Status</md-table-cell>
-        <md-table-cell head scope="col">CPU</md-table-cell>
-        <md-table-cell head scope="col">Memory</md-table-cell>
-        <md-table-cell head scope="col">Latency p95</md-table-cell>
-      </md-table-row>
-    </md-table-head>
-    <md-table-body>
+    <awc-table-head>
+      <awc-table-row rowgroup="head">
+        <awc-table-cell head scope="col">Host</awc-table-cell>
+        <awc-table-cell head scope="col">Status</awc-table-cell>
+        <awc-table-cell head scope="col">CPU</awc-table-cell>
+        <awc-table-cell head scope="col">Memory</awc-table-cell>
+        <awc-table-cell head scope="col">Latency p95</awc-table-cell>
+      </awc-table-row>
+    </awc-table-head>
+    <awc-table-body>
       @for (h of visible(); track h.id) {
-        <md-table-row [value]="h.id">
-          <md-table-cell ellipsis>{{ h.name }}</md-table-cell>
-          <md-table-cell>
-            <md-tooltip [text]="h.check" position="bottom">
+        <awc-table-row [value]="h.id">
+          <awc-table-cell ellipsis>{{ h.name }}</awc-table-cell>
+          <awc-table-cell>
+            <awc-tooltip [text]="h.check" position="bottom">
               <span tabindex="0" class="host-status">
-                <md-status-dot [state]="dot[h.status]" [live]="h.status === 'down'"></md-status-dot>
+                <awc-status-dot [state]="dot[h.status]" [live]="h.status === 'down'"></awc-status-dot>
                 {{ word[h.status] }}
               </span>
-            </md-tooltip>
-          </md-table-cell>
-          <md-table-cell>
-            <md-meter [label]="'CPU load, ' + h.id" [value]="h.cpu ?? 0" show-value
-                      [valueText]="h.cpu == null ? 'no data' : ''" [color]="meterColor(h.cpu)"></md-meter>
-          </md-table-cell>
-          <md-table-cell>
-            <md-meter [label]="'Memory used, ' + h.id" [value]="h.mem ?? 0" show-value
-                      [valueText]="h.mem == null ? 'no data' : ''" [color]="meterColor(h.mem)"></md-meter>
-          </md-table-cell>
-          <md-table-cell>
-            <md-sparkline min="0" max="250" height="24px" [color]="spark[h.status]"
-                          [data]="h.latency" [labels]="times" [valueFormatter]="fmtMs"></md-sparkline>
-          </md-table-cell>
-        </md-table-row>
+            </awc-tooltip>
+          </awc-table-cell>
+          <awc-table-cell>
+            <awc-meter [label]="'CPU load, ' + h.id" [value]="h.cpu ?? 0" show-value
+                      [valueText]="h.cpu == null ? 'no data' : ''" [color]="meterColor(h.cpu)"></awc-meter>
+          </awc-table-cell>
+          <awc-table-cell>
+            <awc-meter [label]="'Memory used, ' + h.id" [value]="h.mem ?? 0" show-value
+                      [valueText]="h.mem == null ? 'no data' : ''" [color]="meterColor(h.mem)"></awc-meter>
+          </awc-table-cell>
+          <awc-table-cell>
+            <awc-sparkline min="0" max="250" height="24px" [color]="spark[h.status]"
+                          [data]="h.latency" [labels]="times" [valueFormatter]="fmtMs"></awc-sparkline>
+          </awc-table-cell>
+        </awc-table-row>
       }
-    </md-table-body>
-  </md-table>
-</md-table-container>`}
+    </awc-table-body>
+  </awc-table>
+</awc-table-container>`}
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
@@ -538,7 +538,7 @@ const jitter = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, 
 
 function onRegion(e: CustomEvent<string[]>) {
   const next = e.detail[0] || 'all';
-  // The wrapper's $el is the md-table element — arm the FLIP, then filter.
+  // The wrapper's $el is the awc-table element — arm the FLIP, then filter.
   table.value.$el.animateNextChange().then(() => { region.value = next; });
 }
 
@@ -611,7 +611,7 @@ function refresh() {
   </MdTableContainer>
 </template>`}
   svelte={`<script>
-  // Register the md-* elements once on the client. In SvelteKit, guard it:
+  // Register the awc-* elements once on the client. In SvelteKit, guard it:
   //   if (browser) defineCustomElements(window);
   import { defineCustomElements } from '@awc-ui/svelte';
   defineCustomElements(window);
@@ -649,7 +649,7 @@ function refresh() {
       node.labels = TIMES.slice();
       node.valueFormatter = fmtMs;
     };
-    customElements.whenDefined('md-sparkline').then(() => apply(host));
+    customElements.whenDefined('awc-sparkline').then(() => apply(host));
     return { update: apply };
   }
 
@@ -677,68 +677,68 @@ function refresh() {
 
 <div class="fleet-toolbar">
   <span>Updated {updated} UTC</span>
-  <md-loading-indicator hidden={!refreshing} label="Refreshing readings"></md-loading-indicator>
-  <md-segmented-button-set aria-label="Region filter" density="-1" on:mdChange={onRegion}>
-    <md-segmented-button value="all" label="All" selected={region === 'all'}></md-segmented-button>
-    <md-segmented-button value="us-east" label="us-east" selected={region === 'us-east'}></md-segmented-button>
-    <md-segmented-button value="eu-west" label="eu-west" selected={region === 'eu-west'}></md-segmented-button>
-  </md-segmented-button-set>
-  <md-button variant="tonal" icon="refresh" disabled={refreshing} on:mdClick={refresh}>Refresh</md-button>
+  <awc-loading-indicator hidden={!refreshing} label="Refreshing readings"></awc-loading-indicator>
+  <awc-segmented-button-set aria-label="Region filter" density="-1" on:mdChange={onRegion}>
+    <awc-segmented-button value="all" label="All" selected={region === 'all'}></awc-segmented-button>
+    <awc-segmented-button value="us-east" label="us-east" selected={region === 'us-east'}></awc-segmented-button>
+    <awc-segmented-button value="eu-west" label="eu-west" selected={region === 'eu-west'}></awc-segmented-button>
+  </awc-segmented-button-set>
+  <awc-button variant="tonal" icon="refresh" disabled={refreshing} on:mdClick={refresh}>Refresh</awc-button>
 </div>
 
-<md-table-container variant="outlined">
-  <md-table bind:this={table} label="Server fleet status" min-width="640px"
+<awc-table-container variant="outlined">
+  <awc-table bind:this={table} label="Server fleet status" min-width="640px"
             column-template="minmax(130px, 1.2fr) 150px minmax(100px, 1fr) minmax(100px, 1fr) 130px">
-    <md-table-head>
-      <md-table-row rowgroup="head">
-        <md-table-cell head scope="col">Host</md-table-cell>
-        <md-table-cell head scope="col">Status</md-table-cell>
-        <md-table-cell head scope="col">CPU</md-table-cell>
-        <md-table-cell head scope="col">Memory</md-table-cell>
-        <md-table-cell head scope="col">Latency p95</md-table-cell>
-      </md-table-row>
-    </md-table-head>
-    <md-table-body>
+    <awc-table-head>
+      <awc-table-row rowgroup="head">
+        <awc-table-cell head scope="col">Host</awc-table-cell>
+        <awc-table-cell head scope="col">Status</awc-table-cell>
+        <awc-table-cell head scope="col">CPU</awc-table-cell>
+        <awc-table-cell head scope="col">Memory</awc-table-cell>
+        <awc-table-cell head scope="col">Latency p95</awc-table-cell>
+      </awc-table-row>
+    </awc-table-head>
+    <awc-table-body>
       {#each visible as h (h.id)}
-        <md-table-row value={h.id}>
-          <md-table-cell ellipsis>{h.name}</md-table-cell>
-          <md-table-cell>
-            <md-tooltip text={h.check} position="bottom">
+        <awc-table-row value={h.id}>
+          <awc-table-cell ellipsis>{h.name}</awc-table-cell>
+          <awc-table-cell>
+            <awc-tooltip text={h.check} position="bottom">
               <span tabindex="0" class="host-status">
-                <md-status-dot state={DOT[h.status]} live={h.status === 'down'}></md-status-dot>
+                <awc-status-dot state={DOT[h.status]} live={h.status === 'down'}></awc-status-dot>
                 {WORD[h.status]}
               </span>
-            </md-tooltip>
-          </md-table-cell>
-          <md-table-cell>
-            <md-meter label={'CPU load, ' + h.id} value={h.cpu ?? 0} show-value
-                      value-text={h.cpu == null ? 'no data' : undefined} color={meterColor(h.cpu)}></md-meter>
-          </md-table-cell>
-          <md-table-cell>
-            <md-meter label={'Memory used, ' + h.id} value={h.mem ?? 0} show-value
-                      value-text={h.mem == null ? 'no data' : undefined} color={meterColor(h.mem)}></md-meter>
-          </md-table-cell>
-          <md-table-cell>
-            <md-sparkline use:spark={h} min="0" max="250" height="24px" color={SPARK[h.status]}></md-sparkline>
-          </md-table-cell>
-        </md-table-row>
+            </awc-tooltip>
+          </awc-table-cell>
+          <awc-table-cell>
+            <awc-meter label={'CPU load, ' + h.id} value={h.cpu ?? 0} show-value
+                      value-text={h.cpu == null ? 'no data' : undefined} color={meterColor(h.cpu)}></awc-meter>
+          </awc-table-cell>
+          <awc-table-cell>
+            <awc-meter label={'Memory used, ' + h.id} value={h.mem ?? 0} show-value
+                      value-text={h.mem == null ? 'no data' : undefined} color={meterColor(h.mem)}></awc-meter>
+          </awc-table-cell>
+          <awc-table-cell>
+            <awc-sparkline use:spark={h} min="0" max="250" height="24px" color={SPARK[h.status]}></awc-sparkline>
+          </awc-table-cell>
+        </awc-table-row>
       {/each}
-    </md-table-body>
-  </md-table>
-</md-table-container>`}
+    </awc-table-body>
+  </awc-table>
+</awc-table-container>`}
 />
 
 ## How it's built
 
 | Component | Role in this screen |
 |---|---|
-| [`md-table`](/components/table/) | The board. A hand-authored CSS-Grid table — `column-template` declares the five tracks, `min-width="640px"` trades squished columns for a horizontal scroll inside [`md-table-container`](/components/table-container/), and `animateNextChange()` FLIP-animates the region filter. |
-| [`md-status-dot`](/components/status-dot/) | Health pip beside the state word: `online` = healthy, `away` = degraded, `busy` = down. The down host adds `live` — the one genuinely-changing state on the board gets the pulse. |
-| [`md-meter`](/components/meter/) | CPU and memory readings. `show-value` renders the percentage, `color` swaps `success` → `warning` → `error` as thresholds are crossed, and the unreachable host shows `value-text="no data"` so the same string drives the visible text and `aria-valuetext`. |
-| [`md-sparkline`](/components/sparkline/) | Latency trend per row. Every instance pins `min="0" max="250"`, so six sparklines share one comparable scale instead of each auto-scaling to its own drama. |
-| [`md-tooltip`](/components/tooltip/) | Last-check details on hover *and* keyboard focus — the trigger span carries `tabindex="0"` because a bare span gets hover only. |
-| [`md-segmented-button-set`](/components/segmented-button-set/) | Single-select region filter (`role="radiogroup"`); its `mdChange` payload is the array of selected values. |
-| [`md-loading-indicator`](/components/loading-indicator/) | Indeterminate refresh moment next to the [`md-button`](/components/button/) that triggers it — removed when readings land, never left spinning. |
+| [`awc-table`](/components/table/) | The board. A hand-authored CSS-Grid table — `column-template` declares the five tracks, `min-width="640px"` trades squished columns for a horizontal scroll inside [`awc-table-container`](/components/table-container/), and `animateNextChange()` FLIP-animates the region filter. |
+| [`awc-status-dot`](/components/status-dot/) | Health pip beside the state word: `online` = healthy, `away` = degraded, `busy` = down. The down host adds `live` — the one genuinely-changing state on the board gets the pulse. |
+| [`awc-meter`](/components/meter/) | CPU and memory readings. `show-value` renders the percentage, `color` swaps `success` → `warning` → `error` as thresholds are crossed, and the unreachable host shows `value-text="no data"` so the same string drives the visible text and `aria-valuetext`. |
+| [`awc-sparkline`](/components/sparkline/) | Latency trend per row. Every instance pins `min="0" max="250"`, so six sparklines share one comparable scale instead of each auto-scaling to its own drama. |
+| [`awc-tooltip`](/components/tooltip/) | Last-check details on hover *and* keyboard focus — the trigger span carries `tabindex="0"` because a bare span gets hover only. |
+| [`awc-segmented-button-set`](/components/segmented-button-set/) | Single-select region filter (`role="radiogroup"`); its `mdChange` payload is the array of selected values. |
+| [`awc-loading-indicator`](/components/loading-indicator/) | Indeterminate refresh moment next to the [`awc-button`](/components/button/) that triggers it — removed when readings land, never left spinning. |
 
 ## The details that make it production-grade
 
@@ -750,7 +750,7 @@ function refresh() {
 - **The sparklines share a fixed scale.** Left to auto-scale, a 36–41 ms flat
   line and a 60–250 ms meltdown would look identical; pinning `min`/`max`
   across all six rows is what makes them comparable at a glance.
-- **Filtering can't make the page jump.** `md-table`'s height ratchet
+- **Filtering can't make the page jump.** `awc-table`'s height ratchet
   (`keep-height`, on by default) keeps the board at its initial height when a
   region filter drops rows, and `animateNextChange()` glides survivors into
   place — with `prefers-reduced-motion` winning over both the FLIP and the
@@ -760,18 +760,18 @@ function refresh() {
   stays hoverable across the gap (WCAG 1.4.13), and `Escape` dismisses it. The
   tooltip sets `aria-description` on the trigger — a description, never the
   accessible name.
-- **One string per reading, seen and spoken.** `md-meter` clamps `value` into
+- **One string per reading, seen and spoken.** `awc-meter` clamps `value` into
   range, and `value-text` overrides the visible value and `aria-valuetext`
   together, so the "no data" state on the down host can never drift between
   what sighted users see and what screen readers announce.
 
 ## Variations
 
-- **Large fleets:** add `frozen-header` plus `md-table-container
+- **Large fleets:** add `frozen-header` plus `awc-table-container
   max-height="60vh"` so the header stays put while hundreds of hosts scroll;
   with pagination, set `row-offset`/`row-count` so AT announces "row 41 of
   480" instead of a per-page position.
-- **Sortable hot-spots:** wrap the CPU header in an `md-table-sort-label
+- **Sortable hot-spots:** wrap the CPU header in an `awc-table-sort-label
   column="cpu" default-order="desc"` and reorder rows in the `mdSortChange`
   handler — the table animates the reorder for free.
 - **Bulk actions:** `selection="multiple"` with a checkbox column turns the
@@ -783,7 +783,7 @@ function refresh() {
 
 - Recipe: [Two-factor verification](/recipes/two-factor-verification/) — the
   same loading-indicator pattern gating an async check.
-- Component manuals: [`md-table`](/components/table/) — the grid architecture,
-  frozen headers, and column pinning; [`md-sparkline`](/components/sparkline/)
+- Component manuals: [`awc-table`](/components/table/) — the grid architecture,
+  frozen headers, and column pinning; [`awc-sparkline`](/components/sparkline/)
   — the shared-scale rule and reference areas for flagging outage windows.
 

@@ -10,7 +10,7 @@ import UIKit
 // Chrome moves Tab / Shift+Tab through the tabbable elements in DOM order. AppKit's window key-view loop, and AWCUI's
 // UIKit loop that reproduces it (NativeKeyViewLoop.swift), order key views by geometry: rows from top to bottom, then
 // leading to trailing. That differs from DOM order wherever the layout does not follow the source: a standard
-// md-side-sheet beside the page puts its header row before page controls further down. SwiftUI combines preference
+// awc-side-sheet beside the page puts its header row before page controls further down. SwiftUI combines preference
 // values in view-tree order, which is the source order of the content, so every AWC focus bridge publishes a token and a
 // document-order root numbers the tokens of its content (keeping known positions: `zIndex` reorders siblings' values). `AWCModalScope`, which applications place at their content root,
 // is that root. In a key-view loop the root's AWC focus views take the positions the loop gives them, in document order;
@@ -151,7 +151,7 @@ extension AWCDocumentTabOrder {
     }
     /// Tab from `view` in a window without a document-order root: the next key view of the same geometric loop (the first one from
     /// the last: AppKit's loop wraps). The counterpart of `movePrevious`: a field editor's Tab through AppKit's own chain stays on the
-    /// field when SwiftUI added the views after the window was shown (md-table-pagination's rows-per-page select).
+    /// field when SwiftUI added the views after the window was shown (awc-table-pagination's rows-per-page select).
     @discardableResult static func moveNext(from view: NSView) -> Bool {
         guard let window = view.window else { return false }
         let view = (view as? NSTextView).flatMap { $0.isFieldEditor ? $0.delegate as? NSView : nil } ?? view
@@ -169,7 +169,7 @@ extension AWCDocumentTabOrder {
     /// vertical extents overlap by at least half of the smaller height sharing a row, then leading to trailing; the order
     /// AWCUI's UIKit loop reproduces), with the document-order roots' focus views filled in; nil when no focus view has a
     /// root and `current` reads left to right (AppKit's own loop then). Under a right-to-left layout a row reads from the
-    /// trailing edge, as Chrome's DOM order does there and AppKit's geometric loop does not (md-autocomplete: Tab from the
+    /// trailing edge, as Chrome's DOM order does there and AppKit's geometric loop does not (awc-autocomplete: Tab from the
     /// input reaches its clear button). `current` is included even when it is not a Tab stop. (The views' own `nextKeyView` chain is not that loop:
     /// AppKit leaves it unset for views SwiftUI adds after the window was shown.)
     static func loop(in window: NSWindow, including current: NSView?, requireRoot: Bool = true) -> [NSView]? {

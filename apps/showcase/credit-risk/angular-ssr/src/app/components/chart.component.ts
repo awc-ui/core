@@ -12,8 +12,8 @@ export interface ChartSeries {
 /**
  * One wrapper for all three plot types.
  *
- * `@switch` on the tag rather than three components: `md-bar-chart`,
- * `md-line-chart` and `md-area-chart` take the same props and would otherwise be
+ * `@switch` on the tag rather than three components: `awc-bar-chart`,
+ * `awc-line-chart` and `awc-area-chart` take the same props and would otherwise be
  * three files that drift. `series`, the axes and `valueFormatter` are PROPERTY
  * bindings because they have no attribute form; everything else is an attribute
  * binding so it survives the server render. See `element.md`.
@@ -32,8 +32,8 @@ export interface ChartSeries {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     @switch (tag) {
-      @case ('md-line-chart') {
-        <md-line-chart
+      @case ('awc-line-chart') {
+        <awc-line-chart
           [series]="series"
           [xAxis]="xAxis"
           [yAxis]="yAxis"
@@ -49,10 +49,10 @@ export interface ChartSeries {
           [attr.grid]="grid"
           [attr.axis-ticks]="axisTicks ? '' : null"
           [attr.show-marks]="showMarks"
-        ></md-line-chart>
+        ></awc-line-chart>
       }
-      @case ('md-area-chart') {
-        <md-area-chart
+      @case ('awc-area-chart') {
+        <awc-area-chart
           [series]="series"
           [xAxis]="xAxis"
           [yAxis]="yAxis"
@@ -67,10 +67,10 @@ export interface ChartSeries {
           [attr.curve]="curve"
           [attr.stack]="stack"
           [attr.axis-ticks]="axisTicks ? '' : null"
-        ></md-area-chart>
+        ></awc-area-chart>
       }
       @default {
-        <md-bar-chart
+        <awc-bar-chart
           [series]="series"
           [xAxis]="xAxis"
           [yAxis]="yAxis"
@@ -87,13 +87,13 @@ export interface ChartSeries {
           [attr.clickable]="clickable ? '' : null"
           [attr.corner-radius]="cornerRadius"
           [attr.axis-ticks]="axisTicks ? '' : null"
-        ></md-bar-chart>
+        ></awc-bar-chart>
       }
     }
   `,
 })
 export class ChartComponent extends ShowcaseComponent {
-  @Input() tag: 'md-bar-chart' | 'md-line-chart' | 'md-area-chart' = 'md-bar-chart';
+  @Input() tag: 'awc-bar-chart' | 'awc-line-chart' | 'awc-area-chart' = 'awc-bar-chart';
   @Input({ required: true }) series!: ChartSeries[];
   @Input() xAxis?: Record<string, unknown>;
   @Input() yAxis?: Record<string, unknown>;

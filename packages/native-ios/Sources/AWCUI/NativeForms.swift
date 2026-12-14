@@ -69,10 +69,10 @@ public struct AWCFormControl: Equatable, Sendable {
     public let tag: String
     public var properties: [String: AWCValue]
     public init(tag: String, properties: [String: AWCValue] = [:]) { self.tag = tag; self.properties = properties }
-    public static let tags: Set<String> = ["md-text-field", "md-checkbox", "md-radio", "md-switch", "md-select", "md-multi-select", "md-autocomplete", "md-slider", "md-number-field", "md-date-picker", "md-time-picker", "md-rating", "md-otp-field"]
-    public var valueKey: String { tag == "md-switch" ? "selected" : ["md-checkbox", "md-radio"].contains(tag) ? "checked" : "value" }
+    public static let tags: Set<String> = ["awc-text-field", "awc-checkbox", "awc-radio", "awc-switch", "awc-select", "awc-multi-select", "awc-autocomplete", "awc-slider", "awc-number-field", "awc-date-picker", "awc-time-picker", "awc-rating", "awc-otp-field"]
+    public var valueKey: String { tag == "awc-switch" ? "selected" : ["awc-checkbox", "awc-radio"].contains(tag) ? "checked" : "value" }
     public var value: AWCValue {
-        if tag == "md-slider", flag("range") { return ["valueStart": properties["valueStart"] ?? .number(0), "valueEnd": properties["valueEnd"] ?? .number(100)] }
+        if tag == "awc-slider", flag("range") { return ["valueStart": properties["valueStart"] ?? .number(0), "valueEnd": properties["valueEnd"] ?? .number(100)] }
         return properties[valueKey] ?? (["checked", "selected"].contains(valueKey) ? .bool(false) : .string(""))
     }
     func flag(_ key: String) -> Bool { properties[key]?.bool == true }
@@ -80,7 +80,7 @@ public struct AWCFormControl: Equatable, Sendable {
     func number(_ key: String) -> Double? { properties[key]?.number.flatMap { $0.isFinite ? $0 : nil } }
     public var rules: AWCFormRules {
         var rules = AWCFormRules(required: flag("required"))
-        if tag == "md-text-field" {
+        if tag == "awc-text-field" {
             rules.minimumLength = AWCFormRules.lengthConstraint(properties["minLength"])
             rules.maximumLength = AWCFormRules.lengthConstraint(properties["maxLength"])
             rules.pattern = text("pattern"); rules.inputType = text("type")
@@ -94,31 +94,31 @@ public struct AWCFormControl: Equatable, Sendable {
     }
     func entries(id: String, name: String, value: AWCValue) -> [AWCFormEntry] {
         func row(_ name: String, _ value: AWCValue) -> AWCFormEntry { AWCFormEntry(id: id, name: name, value: .string(value.string)) }
-        if tag == "md-slider", flag("range") {
+        if tag == "awc-slider", flag("range") {
             guard !name.isEmpty || !text("nameStart").isEmpty || !text("nameEnd").isEmpty else { return [] }
             return [row(text("nameStart").isEmpty ? name : text("nameStart"), value["valueStart"]), row(text("nameEnd").isEmpty ? name : text("nameEnd"), value["valueEnd"])]
         }
         // These source controls supply FormData directly, including an empty key.
-        if tag == "md-multi-select" || (tag == "md-autocomplete" && flag("multiple")) { return value.array.map { row(name, $0) } }
+        if tag == "awc-multi-select" || (tag == "awc-autocomplete" && flag("multiple")) { return value.array.map { row(name, $0) } }
         guard !name.isEmpty else { return [] }
-        if ["md-checkbox", "md-radio", "md-switch"].contains(tag) {
+        if ["awc-checkbox", "awc-radio", "awc-switch"].contains(tag) {
             guard value.bool == true else { return [] }
             let configured = properties["value"]?.string ?? "on"
-            return [row(name, .string(tag == "md-radio" && configured.isEmpty ? "on" : configured))]
+            return [row(name, .string(tag == "awc-radio" && configured.isEmpty ? "on" : configured))]
         }
-        if ["md-select", "md-date-picker", "md-autocomplete", "md-otp-field"].contains(tag) && value.string.isEmpty { return [] }
-        if tag == "md-number-field" && value == .null { return [] }
-        if tag == "md-rating" && (value.number ?? 0) == 0 { return [] }
+        if ["awc-select", "awc-date-picker", "awc-autocomplete", "awc-otp-field"].contains(tag) && value.string.isEmpty { return [] }
+        if tag == "awc-number-field" && value == .null { return [] }
+        if tag == "awc-rating" && (value.number ?? 0) == 0 { return [] }
         return [row(name, value)]
     }
     func validationMessage(value: AWCValue) -> String? {
-        if tag == "md-rating", flag("required"), (value.number ?? 0) == 0 { return "This field is required." }
-        if tag == "md-otp-field", flag("required"), !value.string.isEmpty,
+        if tag == "awc-rating", flag("required"), (value.number ?? 0) == 0 { return "This field is required." }
+        if tag == "awc-otp-field", flag("required"), !value.string.isEmpty,
            value.string.utf16.count < (AWCFormRules.lengthConstraint(properties["length"]) ?? 6),
            properties["incompleteLabel"]?.string != "" {
             return text("incompleteLabel").isEmpty ? "Complete the code." : text("incompleteLabel")
         }
-        if tag == "md-time-picker", !value.string.isEmpty {
+        if tag == "awc-time-picker", !value.string.isEmpty {
             func minutes(_ string: String) -> Int? {
                 let parts = string.split(separator: ":", omittingEmptySubsequences: false)
                 guard parts.count == 2, let h = Int(parts[0]), let m = Int(parts[1]), (0..<24).contains(h), (0..<60).contains(m) else { return nil }; return h * 60 + m
@@ -215,7 +215,7 @@ public enum AWCFormEncoding {
         if fields[id] == nil { order.append(id) }
         fields[id] = Field(name: name, value: value, initialValue: initial, disabled: disabled, rules: rules, control: control, validator: validator, reset: onReset, change: onChange)
         if disabled { validationMessages[id] = nil }; revision &+= 1
-        if control?.tag == "md-radio", value.bool == true { selectRadio(id: id) }
+        if control?.tag == "awc-radio", value.bool == true { selectRadio(id: id) }
     }
     public func registerSubmitter(id: String, activate: @escaping () -> AWCButtonActionResult) {
         if submitters[id] == nil { submitterOrder.append(id) }; submitters[id] = activate
@@ -225,25 +225,25 @@ public enum AWCFormEncoding {
     private func selectRadio(id: String) {
         guard let selected = fields[id], !selected.name.isEmpty else { return }
         for sibling in order where sibling != id {
-            guard let field = fields[sibling], field.control?.tag == "md-radio", field.name == selected.name, field.value.bool == true else { continue }
+            guard let field = fields[sibling], field.control?.tag == "awc-radio", field.name == selected.name, field.value.bool == true else { continue }
             fields[sibling]?.value = .bool(false); field.change?(.bool(false)); validationMessages[sibling] = nil
         }
     }
     public func setValue(_ value: AWCValue, for id: String) {
         guard var field = fields[id], field.value != value else { return }
         field.value = value; fields[id] = field; validationMessages[id] = nil; revision &+= 1
-        if field.control?.tag == "md-radio", value.bool == true { selectRadio(id: id) }
+        if field.control?.tag == "awc-radio", value.bool == true { selectRadio(id: id) }
     }
     @discardableResult public func validate() -> Bool {
         var errors: [String: String] = [:]
         for id in order {
             guard let field = fields[id], !field.disabled else { continue }
-            if field.control?.tag == "md-text-field", field.control?.flag("readOnly") == true { continue }
+            if field.control?.tag == "awc-text-field", field.control?.flag("readOnly") == true { continue }
             var value = field.value
             var rules = field.rules
-            if field.control?.tag == "md-radio", !field.name.isEmpty {
-                value = .bool(order.contains { other in fields[other]?.control?.tag == "md-radio" && fields[other]?.name == field.name && fields[other]?.value.bool == true })
-                rules.required = order.contains { other in fields[other]?.control?.tag == "md-radio" && fields[other]?.name == field.name && fields[other]?.rules.required == true }
+            if field.control?.tag == "awc-radio", !field.name.isEmpty {
+                value = .bool(order.contains { other in fields[other]?.control?.tag == "awc-radio" && fields[other]?.name == field.name && fields[other]?.value.bool == true })
+                rules.required = order.contains { other in fields[other]?.control?.tag == "awc-radio" && fields[other]?.name == field.name && fields[other]?.rules.required == true }
             }
             if let error = rules.validationMessage(for: value) ?? field.control?.validationMessage(value: value) ?? field.validator?(value) { errors[id] = error }
         }
@@ -276,10 +276,10 @@ public enum AWCFormEncoding {
         // defaults are checked. Registration order chooses the final member.
         var radioWinners: [String: String] = [:]
         for (id, value, _) in resets {
-            if let field = fields[id], field.control?.tag == "md-radio", !field.name.isEmpty, value.bool == true { radioWinners[field.name] = id }
+            if let field = fields[id], field.control?.tag == "awc-radio", !field.name.isEmpty, value.bool == true { radioWinners[field.name] = id }
         }
         let normalized = resets.map { id, value, callback -> (String, AWCValue, ((AWCValue) -> Void)?) in
-            if let field = fields[id], field.control?.tag == "md-radio", !field.name.isEmpty {
+            if let field = fields[id], field.control?.tag == "awc-radio", !field.name.isEmpty {
                 return (id, .bool(radioWinners[field.name] == id), callback)
             }
             return (id, value, callback)

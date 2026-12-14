@@ -4,7 +4,7 @@ import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
 
-// md-table family model shared by the Compose renderers (port of TableModel.swift; same CSS Grid subset).
+// awc-table family model shared by the Compose renderers (port of TableModel.swift; same CSS Grid subset).
 
 sealed class AWCTableTrackMin {
     data class Px(val v: Double) : AWCTableTrackMin()
@@ -27,7 +27,7 @@ data class AWCTableTrack(val min: AWCTableTrackMin, val max: AWCTableTrackMax) {
     val flex: Double get() = (max as? AWCTableTrackMax.Fr)?.v ?: 0.0
 }
 
-/** `grid-template-columns` subset used by md-table (px / % / fr / auto / min- and max-content, minmax(), max() floors, fit-content(), repeat()). */
+/** `grid-template-columns` subset used by awc-table (px / % / fr / auto / min- and max-content, minmax(), max() floors, fit-content(), repeat()). */
 object AWCTableTemplate {
     fun parse(raw: String): List<AWCTableTrack>? {
         val tokens = split(raw.trim())
@@ -114,7 +114,7 @@ object AWCTableTemplate {
 
 data class AWCTableContribution(val start: Int, val span: Int, val minContent: Double, val maxContent: Double)
 
-/** CSS Grid track sizing (css-grid-1 §11) for md-table's single column axis (see TableModel.swift). */
+/** CSS Grid track sizing (css-grid-1 §11) for awc-table's single column axis (see TableModel.swift). */
 object AWCTableColumnSolver {
     data class Result(val widths: List<Double>, val width: Double)
     fun solve(tracks: List<AWCTableTrack>, items: List<AWCTableContribution>, available: Double, minWidth: Double?): Result {
@@ -206,7 +206,7 @@ object AWCTableColumnSolver {
     }
 }
 
-/** Density metrics (md-table.css): rows 36 / 52 / 60, head 56, ±4 px per rung, padding per density. */
+/** Density metrics (awc-table.css): rows 36 / 52 / 60, head 56, ±4 px per rung, padding per density. */
 data class AWCTableMetrics(val rowHeight: Double, val headHeight: Double, val padInline: Double, val padBlock: Double,
                            val fontSize: Double, val lineHeight: Double, val scale: Double, val compact: Boolean, val comfortable: Boolean) {
     companion object {
@@ -241,7 +241,7 @@ data class AWCTableHooks(
     val rowSelectedColor: String? = null, val stripeColor: String? = null,
 ) {
     companion object {
-        /** md-table's hooks from the family's custom properties (inherited and authored). */
+        /** awc-table's hooks from the family's custom properties (inherited and authored). */
         internal fun vars(v: AWCTableVars) = AWCTableHooks(
             bodyMaxHeight = v.length("--md-table-body-max-h"), cellPaddingBlock = v.length("--md-table-cell-padding-block"),
             cellPaddingInline = v.length("--md-table-cell-padding-inline"), columnsTemplate = v["--md-table-columns-template"],
@@ -330,7 +330,7 @@ data class AWCTablePaginationModel(val count: Int, val page: Int, val rowsPerPag
 
 fun awcTableSelectedLabel(template: String, count: Int): String = template.replaceFirst("%count%", "%,d".format(count))
 
-/** md-table.tsx ensurePinBase / applyPinLayout: ORIGINAL tracks of an explicit template (no repeat()), one cell per column,
+/** awc-table.tsx ensurePinBase / applyPinLayout: ORIGINAL tracks of an explicit template (no repeat()), one cell per column,
  *  no colspans; pins seed from the head row's `sticky` cells; display order = start pins, the rest, end pins; hidden drop out. */
 data class AWCTablePinLayout(val base: List<String>, val pins: Map<Int, String>, val hidden: Set<Int>) {
     val order: List<Int> get() = base.indices.filter { pins[it] == "start" } + base.indices.filter { pins[it] == null } + base.indices.filter { pins[it] == "end" }

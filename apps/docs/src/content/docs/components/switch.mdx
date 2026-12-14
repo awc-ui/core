@@ -18,15 +18,15 @@ before-change event** for controlled usage.
 
 <ComponentDemo
   html={`<label style="display: flex; align-items: center; gap: 12px; color: var(--md-sys-color-on-surface); cursor: pointer;">
-  <md-switch selected></md-switch>
+  <awc-switch selected></awc-switch>
   Dark mode
 </label>
 <label style="display: flex; align-items: center; gap: 12px; color: var(--md-sys-color-on-surface); cursor: pointer;">
-  <md-switch icons></md-switch>
+  <awc-switch icons></awc-switch>
   Wi-Fi
 </label>
 <label style="display: flex; align-items: center; gap: 12px; color: var(--md-sys-color-on-surface); cursor: pointer;">
-  <md-switch selected icons></md-switch>
+  <awc-switch selected icons></awc-switch>
   Bluetooth
 </label>`}
   label="Live preview"
@@ -35,7 +35,7 @@ before-change event** for controlled usage.
 
 ## Install
 
-<ComponentSetup tag="md-switch" example="" />
+<ComponentSetup tag="awc-switch" example="" />
 
 ## When to use
 
@@ -47,13 +47,13 @@ before-change event** for controlled usage.
 
 | Situation | Use instead |
 |---|---|
-| Selecting one or more options from a list | [`md-checkbox`](/components/checkbox/) |
-| Selecting exactly one from a list | [`md-radio`](/components/radio/) |
-| Choosing between two **opposing** options (A vs B) | [`md-button-group`](/components/button-group/), connected |
-| The change requires an explicit save step | [`md-checkbox`](/components/checkbox/) |
-| Triggering an action | [`md-button`](/components/button/) |
-| Filtering | [`md-chip`](/components/chip/) |
-| A value in a range | [`md-slider`](/components/slider/) |
+| Selecting one or more options from a list | [`awc-checkbox`](/components/checkbox/) |
+| Selecting exactly one from a list | [`awc-radio`](/components/radio/) |
+| Choosing between two **opposing** options (A vs B) | [`awc-button-group`](/components/button-group/), connected |
+| The change requires an explicit save step | [`awc-checkbox`](/components/checkbox/) |
+| Triggering an action | [`awc-button`](/components/button/) |
+| Filtering | [`awc-chip`](/components/chip/) |
+| A value in a range | [`awc-slider`](/components/slider/) |
 
 ## Labelling
 
@@ -61,7 +61,7 @@ Put the label **outside** the control — M3 is explicit that text inside a swit
 would be inaccessibly small. Describe what **on** does, and keep it short.
 
 :::danger[There is no default slot]
-`<md-switch>Dark mode</md-switch>` renders **nothing** for the text — the only
+`<awc-switch>Dark mode</awc-switch>` renders **nothing** for the text — the only
 slots are `selected-icon` and `unselected-icon`. Wrap the switch in a `<label>`
 (which also gives you the hit target) or set `aria-label` / `aria-labelledby`. A
 bare switch has no accessible name.
@@ -70,15 +70,15 @@ bare switch has no accessible name.
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 16px;">
   <label style="display: flex; align-items: center; gap: 12px; color: var(--md-sys-color-on-surface); cursor: pointer;">
-    <md-switch></md-switch>
+    <awc-switch></awc-switch>
     Wi-Fi
   </label>
   <label style="display: flex; align-items: center; gap: 12px; color: var(--md-sys-color-on-surface); cursor: pointer;">
-    <md-switch selected icons></md-switch>
+    <awc-switch selected icons></awc-switch>
     Bluetooth
   </label>
   <label style="display: flex; align-items: center; gap: 12px; color: var(--md-sys-color-on-surface); cursor: pointer;">
-    <md-switch disabled></md-switch>
+    <awc-switch disabled></awc-switch>
     Airplane mode
   </label>
 </div>`}
@@ -95,14 +95,14 @@ is a plain disc — and **slotted icons are ignored**.
 <ComponentDemo
   html={`<div style="display: grid; grid-template-columns: auto auto auto; gap: 16px 20px; align-items: center; color: var(--md-sys-color-on-surface);">
   <span>Without icons</span>
-  <md-switch aria-label="Without icons, off"></md-switch>
-  <md-switch selected aria-label="Without icons, on"></md-switch>
+  <awc-switch aria-label="Without icons, off"></awc-switch>
+  <awc-switch selected aria-label="Without icons, on"></awc-switch>
   <span>Icon on selected</span>
-  <md-switch show-only-selected-icon aria-label="Icon on selected, off"></md-switch>
-  <md-switch selected show-only-selected-icon aria-label="Icon on selected, on"></md-switch>
+  <awc-switch show-only-selected-icon aria-label="Icon on selected, off"></awc-switch>
+  <awc-switch selected show-only-selected-icon aria-label="Icon on selected, on"></awc-switch>
   <span>Icons on both</span>
-  <md-switch icons aria-label="Icons on both, off"></md-switch>
-  <md-switch selected icons aria-label="Icons on both, on"></md-switch>
+  <awc-switch icons aria-label="Icons on both, off"></awc-switch>
+  <awc-switch selected icons aria-label="Icons on both, on"></awc-switch>
 </div>`}
   label="Three icon configurations, off and on"
   storyId="selection-switch--configurations"
@@ -118,23 +118,23 @@ alone — a slotted glyph alone will not appear.
 <ComponentDemo
   html={`<div style="display: grid; grid-template-columns: auto auto auto; gap: 16px 20px; align-items: center; color: var(--md-sys-color-on-surface);">
   <span>Default (check / close)</span>
-  <md-switch icons aria-label="Default icons, off"></md-switch>
-  <md-switch selected icons aria-label="Default icons, on"></md-switch>
+  <awc-switch icons aria-label="Default icons, off"></awc-switch>
+  <awc-switch selected icons aria-label="Default icons, on"></awc-switch>
   <span>bolt / power_off</span>
-  <md-switch icons selected-icon="bolt" unselected-icon="power_off" aria-label="Glyph overrides, off"></md-switch>
-  <md-switch selected icons selected-icon="bolt" unselected-icon="power_off" aria-label="Glyph overrides, on"></md-switch>
+  <awc-switch icons selected-icon="bolt" unselected-icon="power_off" aria-label="Glyph overrides, off"></awc-switch>
+  <awc-switch selected icons selected-icon="bolt" unselected-icon="power_off" aria-label="Glyph overrides, on"></awc-switch>
   <span>dark_mode / light_mode</span>
-  <md-switch icons selected-icon="dark_mode" unselected-icon="light_mode" aria-label="Theme icons, off"></md-switch>
-  <md-switch selected icons selected-icon="dark_mode" unselected-icon="light_mode" aria-label="Theme icons, on"></md-switch>
+  <awc-switch icons selected-icon="dark_mode" unselected-icon="light_mode" aria-label="Theme icons, off"></awc-switch>
+  <awc-switch selected icons selected-icon="dark_mode" unselected-icon="light_mode" aria-label="Theme icons, on"></awc-switch>
   <span>Slotted SVG</span>
-  <md-switch icons aria-label="Slotted SVG icons, off">
+  <awc-switch icons aria-label="Slotted SVG icons, off">
     <svg slot="selected-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
     <svg slot="unselected-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
-  </md-switch>
-  <md-switch selected icons aria-label="Slotted SVG icons, on">
+  </awc-switch>
+  <awc-switch selected icons aria-label="Slotted SVG icons, on">
     <svg slot="selected-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
     <svg slot="unselected-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
-  </md-switch>
+  </awc-switch>
 </div>`}
   label="Glyph overrides and slotted icons"
   storyId="selection-switch--custom-icons"
@@ -155,14 +155,14 @@ check / X on the handle.
 <ComponentDemo
   html={`<div style="display: grid; grid-template-columns: auto auto auto; gap: 16px 20px; align-items: center; color: var(--md-sys-color-on-surface);">
   <span>Enabled</span>
-  <md-switch aria-label="Enabled, off"></md-switch>
-  <md-switch selected aria-label="Enabled, on"></md-switch>
+  <awc-switch aria-label="Enabled, off"></awc-switch>
+  <awc-switch selected aria-label="Enabled, on"></awc-switch>
   <span>Disabled</span>
-  <md-switch disabled aria-label="Disabled, off"></md-switch>
-  <md-switch selected disabled aria-label="Disabled, on"></md-switch>
+  <awc-switch disabled aria-label="Disabled, off"></awc-switch>
+  <awc-switch selected disabled aria-label="Disabled, on"></awc-switch>
   <span>Soft-disabled</span>
-  <md-switch soft-disabled aria-label="Soft-disabled, off"></md-switch>
-  <md-switch selected soft-disabled aria-label="Soft-disabled, on"></md-switch>
+  <awc-switch soft-disabled aria-label="Soft-disabled, off"></awc-switch>
+  <awc-switch selected soft-disabled aria-label="Soft-disabled, on"></awc-switch>
 </div>`}
   label="States — try tabbing through them"
   storyId="selection-switch--states"
@@ -170,7 +170,7 @@ check / X on the handle.
 
 ## Forms
 
-`md-switch` is form-associated: when **selected** it submits `value` (default
+`awc-switch` is form-associated: when **selected** it submits `value` (default
 `"on"`) under `name`, and a form reset restores its initial state. `required`
 genuinely blocks submission until the switch is on — customise the message with
 `value-missing-label`.
@@ -178,16 +178,16 @@ genuinely blocks submission until the switch is on — customise the message wit
 <ComponentDemo
   html={`<form style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start;">
   <label style="display: flex; align-items: center; gap: 12px; color: var(--md-sys-color-on-surface); cursor: pointer;">
-    <md-switch name="notifications" value="on" selected></md-switch>
+    <awc-switch name="notifications" value="on" selected></awc-switch>
     Email notifications
   </label>
   <label style="display: flex; align-items: center; gap: 12px; color: var(--md-sys-color-on-surface); cursor: pointer;">
-    <md-switch name="terms" required value-missing-label="Please turn this on if you want to proceed."></md-switch>
+    <awc-switch name="terms" required value-missing-label="Please turn this on if you want to proceed."></awc-switch>
     Accept the terms (required)
   </label>
   <div style="display: flex; gap: 12px;">
-    <md-button variant="filled" type="submit">Save</md-button>
-    <md-button variant="text" type="reset">Reset</md-button>
+    <awc-button variant="filled" type="submit">Save</awc-button>
+    <awc-button variant="text" type="reset">Reset</awc-button>
   </div>
 </form>`}
   label="Form participation — Save is blocked until the required switch is on"
@@ -200,14 +200,14 @@ under its `name`, with no wrapper API of its own:
 <TechnologyTabs
   html={`<form id="settings">
   <label>
-    <md-switch name="notifications" value="on" selected></md-switch>
+    <awc-switch name="notifications" value="on" selected></awc-switch>
     Email notifications
   </label>
   <label>
-    <md-switch name="terms" required value-missing-label="Please turn this on if you want to proceed."></md-switch>
+    <awc-switch name="terms" required value-missing-label="Please turn this on if you want to proceed."></awc-switch>
     Accept the terms
   </label>
-  <md-button variant="filled" type="submit">Save</md-button>
+  <awc-button variant="filled" type="submit">Save</awc-button>
 </form>
 
 <script type="module">
@@ -253,18 +253,18 @@ export function SettingsForm() {
   template: \`
     <form (submit)="onSubmit($event)">
       <label>
-        <md-switch name="notifications" value="on" selected></md-switch>
+        <awc-switch name="notifications" value="on" selected></awc-switch>
         Email notifications
       </label>
       <label>
-        <md-switch
+        <awc-switch
           name="terms"
           required
           value-missing-label="Please turn this on if you want to proceed."
-        ></md-switch>
+        ></awc-switch>
         Accept the terms
       </label>
-      <md-button variant="filled" type="submit">Save</md-button>
+      <awc-button variant="filled" type="submit">Save</awc-button>
     </form>
   \`,
 })
@@ -288,18 +288,18 @@ function onSubmit(e: Event) {
 <template>
   <form @submit="onSubmit">
     <label>
-      <md-switch name="notifications" value="on" selected />
+      <awc-switch name="notifications" value="on" selected />
       Email notifications
     </label>
     <label>
-      <md-switch
+      <awc-switch
         name="terms"
         required
         value-missing-label="Please turn this on if you want to proceed."
       />
       Accept the terms
     </label>
-    <md-button variant="filled" type="submit">Save</md-button>
+    <awc-button variant="filled" type="submit">Save</awc-button>
   </form>
 </template>`}
   svelte={`<script lang="ts">
@@ -313,18 +313,18 @@ function onSubmit(e: Event) {
 
 <form on:submit={onSubmit}>
   <label>
-    <md-switch name="notifications" value="on" selected></md-switch>
+    <awc-switch name="notifications" value="on" selected></awc-switch>
     Email notifications
   </label>
   <label>
-    <md-switch
+    <awc-switch
       name="terms"
       required
       value-missing-label="Please turn this on if you want to proceed."
-    ></md-switch>
+    ></awc-switch>
     Accept the terms
   </label>
-  <md-button variant="filled" type="submit">Save</md-button>
+  <awc-button variant="filled" type="submit">Save</awc-button>
 </form>`}
 />
 
@@ -341,11 +341,11 @@ cancels `mdInput`, waits for a (simulated, 600 ms) save, and only then assigns
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;">
   <label style="display:flex;align-items:center;gap:12px;color:var(--md-sys-color-on-surface);cursor:pointer;">
-    <md-switch id="sw-uncontrolled" icons></md-switch>
+    <awc-switch id="sw-uncontrolled" icons></awc-switch>
     Uncontrolled — flips the moment you click
   </label>
   <label style="display:flex;align-items:center;gap:12px;color:var(--md-sys-color-on-surface);cursor:pointer;">
-    <md-switch id="sw-controlled" icons></md-switch>
+    <awc-switch id="sw-controlled" icons></awc-switch>
     Controlled — mdInput is cancelled, the owner commits after the save
   </label>
 </div>
@@ -383,7 +383,7 @@ cancels `mdInput`, waits for a (simulated, 600 ms) save, and only then assigns
   `}
   label="Uncontrolled vs controlled — the second switch waits for its save"
   storyId="selection-switch--controlled-mode"
-  htmlCode={`<md-switch id="sync" aria-label="Cloud sync"></md-switch>
+  htmlCode={`<awc-switch id="sync" aria-label="Cloud sync"></awc-switch>
 
 <script type="module">
   const sw = document.getElementById('sync');
@@ -417,7 +417,7 @@ export function SyncSwitch() {
 @Component({
   selector: 'app-sync-switch',
   template: \`
-    <md-switch [selected]="on" aria-label="Cloud sync" (mdInput)="onInput($event)"></md-switch>
+    <awc-switch [selected]="on" aria-label="Cloud sync" (mdInput)="onInput($event)"></awc-switch>
   \`,
 })
 export class SyncSwitchComponent {
@@ -442,7 +442,7 @@ async function onInput(e: CustomEvent<{ selected: boolean }>) {
 </script>
 
 <template>
-  <md-switch :selected="on" aria-label="Cloud sync" @mdInput="onInput" />
+  <awc-switch :selected="on" aria-label="Cloud sync" @mdInput="onInput" />
 </template>`}
   svelte={`<script lang="ts">
   let on = false;
@@ -454,7 +454,7 @@ async function onInput(e: CustomEvent<{ selected: boolean }>) {
   }
 </script>
 
-<md-switch selected={on} aria-label="Cloud sync" on:mdInput={onInput} />`}
+<awc-switch selected={on} aria-label="Cloud sync" on:mdInput={onInput} />`}
 />
 
 :::caution[A cancelled `mdInput` means no `mdChange`]
@@ -472,7 +472,7 @@ either. In controlled mode, `mdInput` is your only event.
 | `mdValidityChange` | no | `{ valid, validationMessage, flags }` | Only on a validity change |
 
 :::caution[`mdValidityChange` is not composed]
-It does not cross the shadow boundary. Listen on the `md-switch` element itself
+It does not cross the shadow boundary. Listen on the `awc-switch` element itself
 or on a light-DOM ancestor — never from inside another component's shadow root.
 :::
 
@@ -501,7 +501,7 @@ emits nothing. If your own code changes the state, your own code already knows.
 | Track whether a `required` switch satisfies its form | `mdValidityChange` |
 
 The detail payloads, for reference — these are inline shapes on the emitters,
-not exported type names. `@awc-ui/core` exports `MdSwitchCustomEvent<T>` as the
+not exported type names. `@awc-ui/core` exports `AwcSwitchCustomEvent<T>` as the
 event wrapper:
 
 ```ts
@@ -520,11 +520,11 @@ validity never moves:
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;">
   <label style="display:flex;align-items:center;gap:12px;color:var(--md-sys-color-on-surface);cursor:pointer;">
-    <md-switch id="sw-ev-notify" icons></md-switch>
+    <awc-switch id="sw-ev-notify" icons></awc-switch>
     Notifications — mdInput, then mdChange
   </label>
   <label style="display:flex;align-items:center;gap:12px;color:var(--md-sys-color-on-surface);cursor:pointer;">
-    <md-switch id="sw-ev-terms" name="terms" required value-missing-label="Please turn this on if you want to proceed."></md-switch>
+    <awc-switch id="sw-ev-terms" name="terms" required value-missing-label="Please turn this on if you want to proceed."></awc-switch>
     Accept the terms (required) — also emits mdValidityChange
   </label>
 </div>
@@ -554,7 +554,7 @@ validity never moves:
     });
   `}
   label="Event order — mdInput, mdChange, and mdValidityChange on the required switch"
-  htmlCode={`<md-switch id="notify" icons aria-label="Notifications"></md-switch>
+  htmlCode={`<awc-switch id="notify" icons aria-label="Notifications"></awc-switch>
 
 <script type="module">
   const sw = document.getElementById('notify');
@@ -590,13 +590,13 @@ export function NotificationsSwitch() {
 @Component({
   selector: 'app-notifications-switch',
   template: \`
-    <md-switch
+    <awc-switch
       icons
       aria-label="Notifications"
       (mdInput)="onInput($event)"
       (mdChange)="onChange($event)"
       (mdValidityChange)="onValidity($event)"
-    ></md-switch>
+    ></awc-switch>
   \`,
 })
 export class NotificationsSwitchComponent {
@@ -623,7 +623,7 @@ function onValidity(e: CustomEvent<{ valid: boolean; validationMessage: string }
 </script>
 
 <template>
-  <md-switch
+  <awc-switch
     icons
     aria-label="Notifications"
     @mdInput="onInput"
@@ -643,7 +643,7 @@ function onValidity(e: CustomEvent<{ valid: boolean; validationMessage: string }
   }
 </script>
 
-<md-switch
+<awc-switch
   icons
   aria-label="Notifications"
   on:mdInput={onInput}
@@ -662,7 +662,7 @@ function onValidity(e: CustomEvent<{ valid: boolean; validationMessage: string }
   `aria-labelledby`. There is no default slot.
 - Exposed with the switch role and an on/off state. **`Space` toggles; `Enter`
   does not** — per the WAI-ARIA switch pattern, `Enter` stays reserved for form
-  submission (matching `md-checkbox` / `md-radio`).
+  submission (matching `awc-checkbox` / `awc-radio`).
 - `disabled` leaves the tab order (`tabindex="-1"`); `soft-disabled` stays
   focusable (`tabindex="0"`) so keyboard users can discover it. Both are inert to
   clicks and keys.
@@ -677,20 +677,20 @@ the soft-disabled switch still takes focus, and the disabled one is skipped.
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;">
   <label style="display:flex;align-items:center;gap:12px;color:var(--md-sys-color-on-surface);cursor:pointer;">
-    <md-switch icons></md-switch>
+    <awc-switch icons></awc-switch>
     Wrapped in a label — the text both names it and toggles it
   </label>
   <div style="display:flex;align-items:center;gap:12px;color:var(--md-sys-color-on-surface);">
     <span id="sw-a11y-bt">Bluetooth</span>
-    <md-switch selected icons aria-labelledby="sw-a11y-bt"></md-switch>
+    <awc-switch selected icons aria-labelledby="sw-a11y-bt"></awc-switch>
   </div>
-  <md-switch aria-label="Airplane mode"></md-switch>
+  <awc-switch aria-label="Airplane mode"></awc-switch>
   <label style="display:flex;align-items:center;gap:12px;color:var(--md-sys-color-on-surface);cursor:pointer;">
-    <md-switch soft-disabled></md-switch>
+    <awc-switch soft-disabled></awc-switch>
     Soft-disabled — still focusable, inert to clicks and keys
   </label>
   <label style="display:flex;align-items:center;gap:12px;color:var(--md-sys-color-on-surface);cursor:pointer;">
-    <md-switch selected disabled></md-switch>
+    <awc-switch selected disabled></awc-switch>
     Disabled — skipped by Tab
   </label>
 </div>`}
@@ -711,7 +711,7 @@ spacing. See [RTL](/behaviour/rtl/).
 ```html
 <div dir="rtl">
   <label style="display:flex;align-items:center;gap:12px;">
-    <md-switch selected icons></md-switch>
+    <awc-switch selected icons></awc-switch>
     واي فاي
   </label>
 </div>
@@ -724,13 +724,13 @@ rows — only `dir` changes, and the handle travels the other way on its own:
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;color:var(--md-sys-color-on-surface);">
-    <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><md-switch selected icons></md-switch>Wi-Fi</label>
-    <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><md-switch icons></md-switch>Bluetooth</label>
+    <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><awc-switch selected icons></awc-switch>Wi-Fi</label>
+    <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><awc-switch icons></awc-switch>Bluetooth</label>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;color:var(--md-sys-color-on-surface);">
-    <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><md-switch selected icons></md-switch>واي فاي</label>
-    <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><md-switch icons></md-switch>بلوتوث</label>
+    <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><awc-switch selected icons></awc-switch>واي فاي</label>
+    <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><awc-switch icons></awc-switch>بلوتوث</label>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -749,13 +749,13 @@ under RTL. Use `gap` (or `margin-inline-start`) instead. Both rows below are
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
   <div dir="rtl" style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;color:var(--md-sys-color-on-surface);">
-    <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><md-switch selected icons></md-switch>واي فاي</label>
-    <label style="display:flex;align-items:center;cursor:pointer;"><md-switch icons></md-switch><span style="margin-inline-start:12px;">بلوتوث</span></label>
+    <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><awc-switch selected icons></awc-switch>واي فاي</label>
+    <label style="display:flex;align-items:center;cursor:pointer;"><awc-switch icons></awc-switch><span style="margin-inline-start:12px;">بلوتوث</span></label>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
   <div dir="rtl" style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;color:var(--md-sys-color-on-surface);">
-    <label style="display:flex;align-items:center;cursor:pointer;"><md-switch selected icons></md-switch><span style="margin-left:12px;">واي فاي</span></label>
-    <label style="display:flex;align-items:center;cursor:pointer;"><md-switch icons></md-switch><span style="margin-left:12px;">بلوتوث</span></label>
+    <label style="display:flex;align-items:center;cursor:pointer;"><awc-switch selected icons></awc-switch><span style="margin-left:12px;">واي فاي</span></label>
+    <label style="display:flex;align-items:center;cursor:pointer;"><awc-switch icons></awc-switch><span style="margin-left:12px;">بلوتوث</span></label>
   </div>
 </div>`}
   label="Logical vs physical label spacing under dir=rtl"
@@ -775,15 +775,15 @@ rungs, the same switch, so the taper is visible in one place:
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;color:var(--md-sys-color-on-surface);"><md-switch aria-label="Off at the default rung"></md-switch><md-switch selected aria-label="On at the default rung"></md-switch><md-switch selected icons aria-label="On with icons at the default rung"></md-switch></div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;color:var(--md-sys-color-on-surface);"><awc-switch aria-label="Off at the default rung"></awc-switch><awc-switch selected aria-label="On at the default rung"></awc-switch><awc-switch selected icons aria-label="On with icons at the default rung"></awc-switch></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;color:var(--md-sys-color-on-surface);"><md-switch density="-1" aria-label="Off at density -1"></md-switch><md-switch selected density="-1" aria-label="On at density -1"></md-switch><md-switch selected icons density="-1" aria-label="On with icons at density -1"></md-switch></div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;color:var(--md-sys-color-on-surface);"><awc-switch density="-1" aria-label="Off at density -1"></awc-switch><awc-switch selected density="-1" aria-label="On at density -1"></awc-switch><awc-switch selected icons density="-1" aria-label="On with icons at density -1"></awc-switch></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;color:var(--md-sys-color-on-surface);"><md-switch density="-2" aria-label="Off at density -2"></md-switch><md-switch selected density="-2" aria-label="On at density -2"></md-switch><md-switch selected icons density="-2" aria-label="On with icons at density -2"></md-switch></div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;color:var(--md-sys-color-on-surface);"><awc-switch density="-2" aria-label="Off at density -2"></awc-switch><awc-switch selected density="-2" aria-label="On at density -2"></awc-switch><awc-switch selected icons density="-2" aria-label="On with icons at density -2"></awc-switch></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;color:var(--md-sys-color-on-surface);"><md-switch density="-3" aria-label="Off at density -3"></md-switch><md-switch selected density="-3" aria-label="On at density -3"></md-switch><md-switch selected icons density="-3" aria-label="On with icons at density -3"></md-switch></div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;color:var(--md-sys-color-on-surface);"><awc-switch density="-3" aria-label="Off at density -3"></awc-switch><awc-switch selected density="-3" aria-label="On at density -3"></awc-switch><awc-switch selected icons density="-3" aria-label="On with icons at density -3"></awc-switch></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;color:var(--md-sys-color-on-surface);"><md-switch density="-4" aria-label="Off at density -4"></md-switch><md-switch selected density="-4" aria-label="On at density -4"></md-switch><md-switch selected icons density="-4" aria-label="On with icons at density -4"></md-switch></div>
+  <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;color:var(--md-sys-color-on-surface);"><awc-switch density="-4" aria-label="Off at density -4"></awc-switch><awc-switch selected density="-4" aria-label="On at density -4"></awc-switch><awc-switch selected icons density="-4" aria-label="On with icons at density -4"></awc-switch></div>
 </div>`}
   label="Density 0 through -4 — track and handle taper, the 16px glyph does not"
   storyId="selection-switch--density"
@@ -807,7 +807,7 @@ further to `-4` and one resetting all the way back to the default rung with an
 inline `--md-sys-density-scale: 0`.
 
 :::caution[`density="0"` is not an opt-out]
-There is deliberately no `[density="0"]` rule — not in `md-switch`, which defines
+There is deliberately no `[density="0"]` rule — not in `awc-switch`, which defines
 only `-1` through `-4`, and not in the token layer, because reflected props write
 `density="0"` onto virtually every element and such a rule would pin every
 component to rung 0 and break global inheritance outright. Absence of a rung
@@ -818,10 +818,10 @@ signal directly with `style="--md-sys-density-scale: 0"`.
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2" style="display:flex;gap:24px;flex-wrap:wrap;align-items:center;color:var(--md-sys-color-on-surface);">
-  <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><md-switch selected icons></md-switch>واي فاي</label>
-  <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><md-switch icons></md-switch>بلوتوث</label>
-  <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><md-switch selected icons density="-4"></md-switch>مضغوط</label>
-  <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><md-switch selected icons style="--md-sys-density-scale: 0;"></md-switch>افتراضي</label>
+  <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><awc-switch selected icons></awc-switch>واي فاي</label>
+  <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><awc-switch icons></awc-switch>بلوتوث</label>
+  <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><awc-switch selected icons density="-4"></awc-switch>مضغوط</label>
+  <label style="display:flex;align-items:center;gap:12px;cursor:pointer;"><awc-switch selected icons style="--md-sys-density-scale: 0;"></awc-switch>افتراضي</label>
 </div>`}
   label="dir=rtl at data-density=-2: two switches inherit, one tightens to -4, one resets via --md-sys-density-scale: 0"
 />
@@ -850,9 +850,9 @@ Keep labels short: M3 requires the text to sit outside the control.
 | `--md-switch-focus-ring-color` | Focus ring | `secondary` |
 
 <ComponentDemo
-  html={`<md-switch selected icons aria-label="Error toned" style="--md-switch-selected-track-color: var(--md-sys-color-error); --md-switch-selected-handle-color: var(--md-sys-color-on-error);"></md-switch>
-<md-switch selected aria-label="Large track" style="--md-switch-track-width: 72px; --md-switch-track-height: 40px;"></md-switch>
-<md-switch aria-label="Tertiary outline" style="--md-switch-track-outline-color: var(--md-sys-color-tertiary); --md-switch-handle-color: var(--md-sys-color-tertiary);"></md-switch>`}
+  html={`<awc-switch selected icons aria-label="Error toned" style="--md-switch-selected-track-color: var(--md-sys-color-error); --md-switch-selected-handle-color: var(--md-sys-color-on-error);"></awc-switch>
+<awc-switch selected aria-label="Large track" style="--md-switch-track-width: 72px; --md-switch-track-height: 40px;"></awc-switch>
+<awc-switch aria-label="Tertiary outline" style="--md-switch-track-outline-color: var(--md-sys-color-tertiary); --md-switch-handle-color: var(--md-sys-color-tertiary);"></awc-switch>`}
   label="Themed instances"
   storyId="selection-switch--custom-css"
 />
@@ -862,10 +862,10 @@ custom properties follows the theme on its own:
 
 <ComponentDemo
   html={`<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;">
-  <md-switch aria-label="Off"></md-switch>
-  <md-switch selected aria-label="On"></md-switch>
-  <md-switch selected icons aria-label="On with icons"></md-switch>
-  <md-switch disabled aria-label="Disabled"></md-switch>
+  <awc-switch aria-label="Off"></awc-switch>
+  <awc-switch selected aria-label="On"></awc-switch>
+  <awc-switch selected icons aria-label="On with icons"></awc-switch>
+  <awc-switch disabled aria-label="Disabled"></awc-switch>
 </div>`}
   label="Untouched defaults — follows the page theme"
   storyId="selection-switch--dark-theme"
@@ -887,15 +887,15 @@ custom properties follows the theme on its own:
   .parts-switch::part(state-layer) { background: var(--md-sys-color-tertiary); }
 </style>
 <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;">
-  <md-switch class="parts-switch" aria-label="Squared off"></md-switch>
-  <md-switch class="parts-switch" selected icons aria-label="Squared on"></md-switch>
+  <awc-switch class="parts-switch" aria-label="Squared off"></awc-switch>
+  <awc-switch class="parts-switch" selected icons aria-label="Squared on"></awc-switch>
 </div>`}
   label="track, handle and state-layer"
   storyId="selection-switch--css-parts"
 />
 
 ```css
-md-switch::part(track) {
+awc-switch::part(track) {
   border-radius: 8px;
 }
 ```
@@ -903,12 +903,12 @@ md-switch::part(track) {
 
 ## Related
 
-[`md-checkbox`](/components/checkbox/) ·
-[`md-radio`](/components/radio/) ·
-[`md-button-group`](/components/button-group/) ·
-[`md-chip`](/components/chip/) ·
-[`md-slider`](/components/slider/)
+[`awc-checkbox`](/components/checkbox/) ·
+[`awc-radio`](/components/radio/) ·
+[`awc-button-group`](/components/button-group/) ·
+[`awc-chip`](/components/chip/) ·
+[`awc-slider`](/components/slider/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-switch" />
+<LLMContext tag="awc-switch" />

@@ -39,7 +39,7 @@ export const installationTechnologies = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>AWC UI example</title>\n</head>\n<body>\n  <script type=\"module\">\n    import '@awc-ui/core/define';\n    document.querySelector('md-button').addEventListener('mdClick', () => {\n      document.querySelector('output').textContent = 'Created!';\n    });\n  </script>\n  <md-button variant=\"filled\">Create</md-button>\n  <output aria-live=\"polite\">Ready</output>\n</body>\n</html>"
+            "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>AWC UI example</title>\n</head>\n<body>\n  <script type=\"module\">\n    import '@awc-ui/core/define';\n    document.querySelector('awc-button').addEventListener('mdClick', () => {\n      document.querySelector('output').textContent = 'Created!';\n    });\n  </script>\n  <awc-button variant=\"filled\">Create</awc-button>\n  <output aria-live=\"polite\">Ready</output>\n</body>\n</html>"
           }
         ]
       },
@@ -192,7 +192,7 @@ export const installationTechnologies = [
           {
             "filename": "src/app/app.ts",
             "language": "ts",
-            "code": "import { Component } from '@angular/core';\nimport { MdButton } from '@awc-ui/angular';\n\n@Component({\n  selector: 'app-root',\n  standalone: true,\n  imports: [MdButton],\n  template: `\n    <md-button variant=\"filled\" (mdClick)=\"created = 'Created!'\">Create</md-button>\n    <output aria-live=\"polite\">{{ created }}</output>\n  `,\n})\nexport class App { created = 'Ready'; }"
+            "code": "import { Component } from '@angular/core';\nimport { MdButton } from '@awc-ui/angular';\n\n@Component({\n  selector: 'app-root',\n  standalone: true,\n  imports: [MdButton],\n  template: `\n    <awc-button variant=\"filled\" (mdClick)=\"created = 'Created!'\">Create</awc-button>\n    <output aria-live=\"polite\">{{ created }}</output>\n  `,\n})\nexport class App { created = 'Ready'; }"
           }
         ]
       },
@@ -341,12 +341,12 @@ export const installationTechnologies = [
           {
             "filename": "src/main.ts · add to existing file",
             "language": "ts",
-            "code": "import type {} from '@awc-ui/svelte';\nimport '@awc-ui/core/css/tokens.css';\nimport '@awc-ui/core/components/md-button';"
+            "code": "import type {} from '@awc-ui/svelte';\nimport '@awc-ui/core/css/tokens.css';\nimport '@awc-ui/core/components/awc-button';"
           },
           {
             "filename": "src/App.svelte",
             "language": "svelte",
-            "code": "<script lang=\"ts\">\n  let message = 'Ready';\n</script>\n\n<md-button variant=\"filled\" on:mdClick={() => message = 'Created!'}>Create</md-button>\n<output aria-live=\"polite\">{message}</output>"
+            "code": "<script lang=\"ts\">\n  let message = 'Ready';\n</script>\n\n<awc-button variant=\"filled\" on:mdClick={() => message = 'Created!'}>Create</awc-button>\n<output aria-live=\"polite\">{message}</output>"
           }
         ]
       },
@@ -767,14 +767,14 @@ export const aiPromptExamples = [
     "id": "react-booking",
     "title": "Build a React booking form",
     "summary": "A pair of date pickers with native validation and a predictable submit payload.",
-    "prompt": "Add a booking form to the existing React app using the typed wrappers from @awc-ui/react. Read the installed manuals for md-date-picker, md-text-field, and md-button before editing.\n\nUse a required email field and two required date pickers named checkIn and checkOut. Keep date values as ISO YYYY-MM-DD strings. Use the committed onMdChange event to update each picker's min or max from the other date. Submit the booking once from the native form and use FormData to capture email, checkIn, and checkOut. Use the app's existing submit handler or a local confirmation if this route has no booking endpoint.\n\nKeep the existing theme. Stack the fields on narrow screens and announce confirmation in a polite live region. Using the keyboard, verify that Cancel preserves the previous date, invalid or incomplete data blocks submission, and a valid booking produces all three values.",
+    "prompt": "Add a booking form to the existing React app using the typed wrappers from @awc-ui/react. Read the installed manuals for awc-date-picker, awc-text-field, and awc-button before editing.\n\nUse a required email field and two required date pickers named checkIn and checkOut. Keep date values as ISO YYYY-MM-DD strings. Use the committed onMdChange event to update each picker's min or max from the other date. Submit the booking once from the native form and use FormData to capture email, checkIn, and checkOut. Use the app's existing submit handler or a local confirmation if this route has no booking endpoint.\n\nKeep the existing theme. Stack the fields on narrow screens and announce confirmation in a polite live region. Using the keyboard, verify that Cancel preserves the previous date, invalid or incomplete data blocks submission, and a valid booking produces all three values.",
     "check": "A keyboard-only booking submits one payload with an email and two ISO dates. Cancel keeps the previous date."
   },
   {
     "id": "chart-series",
     "title": "Compare two chart series",
     "summary": "A month-by-month revenue chart with a missing data point and an accessible readout.",
-    "prompt": "Add a monthly revenue chart to the existing analytics page. Use md-line-chart with direct md-chart-series children for Actual and Target. Check the installed manuals for md-line-chart and md-chart-series before choosing the API.\n\nUse Jan–Apr on the x-axis. Set Actual to [42, 48, null, 57] and Target to [45, 50, 55, 60], in thousands. Bind xAxis and each series' data as properties. Use marks for Actual and a dashed stroke for Target. Keep the missing Actual value as a visible gap. Reassign the data array when the dashboard refreshes.\n\nUse the current page theme and give the chart a meaningful label and summary. Check that the legend identifies both series, the March readout still shows the Target value, and the plot can be explored using the keyboard. Run the existing story or page at a narrow width as well.",
+    "prompt": "Add a monthly revenue chart to the existing analytics page. Use awc-line-chart with direct awc-chart-series children for Actual and Target. Check the installed manuals for awc-line-chart and awc-chart-series before choosing the API.\n\nUse Jan–Apr on the x-axis. Set Actual to [42, 48, null, 57] and Target to [45, 50, 55, 60], in thousands. Bind xAxis and each series' data as properties. Use marks for Actual and a dashed stroke for Target. Keep the missing Actual value as a visible gap. Reassign the data array when the dashboard refreshes.\n\nUse the current page theme and give the chart a meaningful label and summary. Check that the legend identifies both series, the March readout still shows the Target value, and the plot can be explored using the keyboard. Run the existing story or page at a narrow width as well.",
     "check": "Both lines are identifiable, March Actual stays a gap, and keyboard navigation exposes the values."
   },
   {
@@ -788,14 +788,14 @@ export const aiPromptExamples = [
     "id": "vue-select",
     "title": "Fix a Vue select binding",
     "summary": "A focused bug fix for a selected value that never reaches app state.",
-    "prompt": "Fix the priority field on the existing Vue edit form. Reproduce the issue where choosing High changes the select visibly but leaves the saved priority unchanged. Read the installed md-select manual and Vue integration guide before changing code.\n\nKeep the current integration. For the typed MdSelect wrapper, use v-model. For raw md-select, use a value property binding and handle mdChange using the string in event.detail. Keep the existing option values and save handler.\n\nVerify that the initial Low value renders, choosing High updates both the field and the saved value, and reopening the form shows the saved value. If the field is clearable, verify that clearing produces an empty string. Report the cause and the files changed.",
+    "prompt": "Fix the priority field on the existing Vue edit form. Reproduce the issue where choosing High changes the select visibly but leaves the saved priority unchanged. Read the installed awc-select manual and Vue integration guide before changing code.\n\nKeep the current integration. For the typed MdSelect wrapper, use v-model. For raw awc-select, use a value property binding and handle mdChange using the string in event.detail. Keep the existing option values and save handler.\n\nVerify that the initial Low value renders, choosing High updates both the field and the saved value, and reopening the form shows the saved value. If the field is clearable, verify that clearing produces an empty string. Report the cause and the files changed.",
     "check": "Choosing High updates the saved priority and a reopened form displays High."
   },
   {
     "id": "accessibility-review",
     "title": "Review dialog accessibility",
     "summary": "A read-only review of the keyboard path through a real AWC dialog.",
-    "prompt": "Review the existing edit dialog and return findings only. Read the installed manuals for md-dialog and the controls inside it. Follow the flow from the icon-only launcher through opening, editing, dismissing, and returning to the page.\n\nCheck the launcher's accessible name, the dialog's title, field labels, initial focus, Tab and Shift+Tab wrapping, and focus restoration to the launcher. Try Escape with an unsaved edit and verify dismissal does not save it. Submit an invalid form and check that its errors can be located and understood with the keyboard and a screen reader.\n\nReport each finding with severity, file or control, steps to reproduce, and the expected behavior from the AWC manual. Mark checks you could not run as unverified. Keep the review read-only.",
+    "prompt": "Review the existing edit dialog and return findings only. Read the installed manuals for awc-dialog and the controls inside it. Follow the flow from the icon-only launcher through opening, editing, dismissing, and returning to the page.\n\nCheck the launcher's accessible name, the dialog's title, field labels, initial focus, Tab and Shift+Tab wrapping, and focus restoration to the launcher. Try Escape with an unsaved edit and verify dismissal does not save it. Submit an invalid form and check that its errors can be located and understood with the keyboard and a screen reader.\n\nReport each finding with severity, file or control, steps to reproduce, and the expected behavior from the AWC manual. Mark checks you could not run as unverified. Keep the review read-only.",
     "check": "Each finding includes a reproducible interaction and the expected behavior. Unverified checks are identified."
   }
 ];
@@ -829,7 +829,7 @@ export const guides = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<html data-density=\"-2\">\n  <md-button variant=\"filled\">Save</md-button>\n  <md-text-field label=\"Project name\"></md-text-field>\n</html>"
+            "code": "<html data-density=\"-2\">\n  <awc-button variant=\"filled\">Save</awc-button>\n  <awc-text-field label=\"Project name\"></awc-text-field>\n</html>"
           }
         ]
       },
@@ -840,7 +840,7 @@ export const guides = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<html data-density=\"-2\">\n  <md-table density=\"-4\"></md-table>\n  <md-button density=\"0\">Comfortable</md-button>\n</html>"
+            "code": "<html data-density=\"-2\">\n  <awc-table density=\"-4\"></awc-table>\n  <awc-button density=\"0\">Comfortable</awc-button>\n</html>"
           }
         ],
         "check": "The page uses density -2, while the table is tighter and the button returns to the default size."
@@ -880,7 +880,7 @@ export const guides = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<html data-ripple=\"off\">\n  <md-button variant=\"filled\">Save</md-button>\n</html>"
+            "code": "<html data-ripple=\"off\">\n  <awc-button variant=\"filled\">Save</awc-button>\n</html>"
           }
         ]
       },
@@ -891,7 +891,7 @@ export const guides = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<html data-ripple=\"off\">\n  <section data-ripple=\"on\">\n    <md-button variant=\"filled\">Animated here</md-button>\n  </section>\n  <md-button variant=\"filled\" ripple=\"on\">Animated here too</md-button>\n</html>"
+            "code": "<html data-ripple=\"off\">\n  <section data-ripple=\"on\">\n    <awc-button variant=\"filled\">Animated here</awc-button>\n  </section>\n  <awc-button variant=\"filled\" ripple=\"on\">Animated here too</awc-button>\n</html>"
           },
           {
             "filename": "styles.css",
@@ -908,7 +908,7 @@ export const guides = [
         "href": "/behaviour/shape-morph/"
       },
       {
-        "label": "`md-ripple`",
+        "label": "`awc-ripple`",
         "href": "/components/ripple/"
       }
     ]
@@ -928,7 +928,7 @@ export const guides = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<html lang=\"ar\" dir=\"rtl\">\n  <md-text-field label=\"الاسم\"></md-text-field>\n  <md-button variant=\"filled\">إرسال</md-button>\n</html>"
+            "code": "<html lang=\"ar\" dir=\"rtl\">\n  <awc-text-field label=\"الاسم\"></awc-text-field>\n  <awc-button variant=\"filled\">إرسال</awc-button>\n</html>"
           }
         ]
       },
@@ -939,7 +939,7 @@ export const guides = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<div dir=\"rtl\">\n  <md-button variant=\"filled\" trailing-icon=\"arrow_forward\" mirror-icon>التالي</md-button>\n  <md-icon-button icon=\"search\" aria-label=\"بحث\"></md-icon-button>\n</div>"
+            "code": "<div dir=\"rtl\">\n  <awc-button variant=\"filled\" trailing-icon=\"arrow_forward\" mirror-icon>التالي</awc-button>\n  <awc-icon-button icon=\"search\" aria-label=\"بحث\"></awc-icon-button>\n</div>"
           }
         ],
         "check": "Text and component layout flow right to left, and only the arrow follows the reading direction."
@@ -962,7 +962,7 @@ export const guides = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<html data-shape-morph=\"off\">\n  <md-button variant=\"filled\">Press and hold</md-button>\n</html>"
+            "code": "<html data-shape-morph=\"off\">\n  <awc-button variant=\"filled\">Press and hold</awc-button>\n</html>"
           }
         ]
       },
@@ -973,7 +973,7 @@ export const guides = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<html data-shape-morph=\"off\">\n  <section data-shape-morph=\"on\">\n    <md-button variant=\"filled\">Morphs here</md-button>\n  </section>\n  <md-button variant=\"filled\" shape-morph=\"on\">Morphs too</md-button>\n</html>"
+            "code": "<html data-shape-morph=\"off\">\n  <section data-shape-morph=\"on\">\n    <awc-button variant=\"filled\">Morphs here</awc-button>\n  </section>\n  <awc-button variant=\"filled\" shape-morph=\"on\">Morphs too</awc-button>\n</html>"
           },
           {
             "filename": "styles.css",
@@ -1094,7 +1094,7 @@ export const guides = [
     "steps": [
       {
         "title": "Search the component catalog",
-        "body": "Look through the catalog, including less obvious names such as `md-transfer-list`, `md-otp-field`, and `md-split-button`."
+        "body": "Look through the catalog, including less obvious names such as `awc-transfer-list`, `awc-otp-field`, and `awc-split-button`."
       },
       {
         "title": "Explain the missing capability",
@@ -1220,7 +1220,7 @@ export const guides = [
           {
             "filename": "src/app/app.component.ts",
             "language": "ts",
-            "code": "import { Component } from '@angular/core';\nimport { FormsModule } from '@angular/forms';\nimport { MdButton, MdTextField, TextValueAccessor } from '@awc-ui/angular';\n\n@Component({\n  selector: 'app-root',\n  standalone: true,\n  imports: [FormsModule, MdButton, MdTextField, TextValueAccessor],\n  template: `\n    <md-text-field label=\"Email\" type=\"email\" [(ngModel)]=\"email\"></md-text-field>\n    <md-button variant=\"filled\">Continue</md-button>\n  `,\n})\nexport class AppComponent { email = ''; }"
+            "code": "import { Component } from '@angular/core';\nimport { FormsModule } from '@angular/forms';\nimport { MdButton, MdTextField, TextValueAccessor } from '@awc-ui/angular';\n\n@Component({\n  selector: 'app-root',\n  standalone: true,\n  imports: [FormsModule, MdButton, MdTextField, TextValueAccessor],\n  template: `\n    <awc-text-field label=\"Email\" type=\"email\" [(ngModel)]=\"email\"></awc-text-field>\n    <awc-button variant=\"filled\">Continue</awc-button>\n  `,\n})\nexport class AppComponent { email = ''; }"
           }
         ]
       },
@@ -1358,7 +1358,7 @@ export const guides = [
           {
             "filename": "src/client.ts",
             "language": "ts",
-            "code": "import '@awc-ui/core/components/md-button';\nimport '@awc-ui/core/components/md-text-field';"
+            "code": "import '@awc-ui/core/components/awc-button';\nimport '@awc-ui/core/components/awc-text-field';"
           }
         ]
       },
@@ -1426,7 +1426,7 @@ export const guides = [
           {
             "filename": "src/main.ts",
             "language": "ts",
-            "code": "import type {} from '@awc-ui/svelte';\nimport '@awc-ui/core/css/tokens.css';\nimport '@awc-ui/core/components/md-text-field';\nimport '@awc-ui/core/components/md-button';"
+            "code": "import type {} from '@awc-ui/svelte';\nimport '@awc-ui/core/css/tokens.css';\nimport '@awc-ui/core/components/awc-text-field';\nimport '@awc-ui/core/components/awc-button';"
           }
         ]
       },
@@ -1437,7 +1437,7 @@ export const guides = [
           {
             "filename": "src/App.svelte",
             "language": "svelte",
-            "code": "<script lang=\"ts\">\n  let name = '';\n</script>\n\n<md-text-field label=\"Project name\" value={name}\n  on:mdInput={(event) => name = event.detail}></md-text-field>\n<md-button variant=\"filled\">Create project</md-button>"
+            "code": "<script lang=\"ts\">\n  let name = '';\n</script>\n\n<awc-text-field label=\"Project name\" value={name}\n  on:mdInput={(event) => name = event.detail}></awc-text-field>\n<awc-button variant=\"filled\">Create project</awc-button>"
           }
         ]
       },
@@ -1501,7 +1501,7 @@ export const guides = [
           {
             "filename": "nuxt.config.ts",
             "language": "ts",
-            "code": "export default defineNuxtConfig({\n  vue: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('md-') } },\n  css: ['@awc-ui/core/css/tokens.css'],\n});"
+            "code": "export default defineNuxtConfig({\n  vue: { compilerOptions: { isCustomElement: (tag) => tag.startsWith('awc-') } },\n  css: ['@awc-ui/core/css/tokens.css'],\n});"
           }
         ]
       },
@@ -1564,12 +1564,12 @@ export const guides = [
           {
             "filename": "src/main.ts",
             "language": "ts",
-            "code": "import '@awc-ui/core/css/tokens.css';\nimport '@awc-ui/core/components/md-button';\nimport '@awc-ui/core/components/md-text-field';"
+            "code": "import '@awc-ui/core/css/tokens.css';\nimport '@awc-ui/core/components/awc-button';\nimport '@awc-ui/core/components/awc-text-field';"
           },
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<md-text-field label=\"Project name\" required></md-text-field>\n<md-button variant=\"filled\">Create project</md-button>"
+            "code": "<awc-text-field label=\"Project name\" required></awc-text-field>\n<awc-button variant=\"filled\">Create project</awc-button>"
           }
         ],
         "check": "Open the page and confirm both elements are styled and the browser console has no unresolved custom element warnings."
@@ -1700,7 +1700,7 @@ export const guides = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>AWC UI example</title>\n</head>\n<body>\n  <md-button variant=\"filled\">Create</md-button>\n  <output aria-live=\"polite\"></output>\n  <script type=\"module\">\n    import '@awc-ui/core/define';\n    document.querySelector('md-button').addEventListener('mdClick', () => {\n      document.querySelector('output').textContent = 'Created!';\n    });\n  </script>\n</body>\n</html>"
+            "code": "<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>AWC UI example</title>\n</head>\n<body>\n  <awc-button variant=\"filled\">Create</awc-button>\n  <output aria-live=\"polite\"></output>\n  <script type=\"module\">\n    import '@awc-ui/core/define';\n    document.querySelector('awc-button').addEventListener('mdClick', () => {\n      document.querySelector('output').textContent = 'Created!';\n    });\n  </script>\n</body>\n</html>"
           }
         ]
       },
@@ -1751,7 +1751,7 @@ export const guides = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<md-text-field label=\"Email\" type=\"email\"></md-text-field>\n<md-icon-button icon=\"close\" aria-label=\"Close dialog\"></md-icon-button>"
+            "code": "<awc-text-field label=\"Email\" type=\"email\"></awc-text-field>\n<awc-icon-button icon=\"close\" aria-label=\"Close dialog\"></awc-icon-button>"
           }
         ]
       },
@@ -1800,7 +1800,7 @@ export const guides = [
       },
       {
         "title": "Check the proposed API against the package",
-        "body": "Start with `node_modules/@awc-ui/core/main-llm.md`, then open the component contract, such as `node_modules/@awc-ui/core/src/components/md-date-picker/readme.md`. Check imports, props, slots, CSS parts, and event payloads. `md-date-picker` commits an ISO date in `mdChange.detail.value`, while `md-select` sends the new string directly in `mdChange.detail`. Use property bindings for chart arrays and objects, and use `--md-sys-*` tokens or documented `::part()` hooks for styling.",
+        "body": "Start with `node_modules/@awc-ui/core/main-llm.md`, then open the component contract, such as `node_modules/@awc-ui/core/src/components/awc-date-picker/readme.md`. Check imports, props, slots, CSS parts, and event payloads. `awc-date-picker` commits an ISO date in `mdChange.detail.value`, while `awc-select` sends the new string directly in `mdChange.detail`. Use property bindings for chart arrays and objects, and use `--md-sys-*` tokens or documented `::part()` hooks for styling.",
         "check": "The app builds with its usual command. Reproduce the requested interaction and compare the submitted values, focus movement, or rendered data with the acceptance test."
       },
       {
@@ -1842,7 +1842,7 @@ export const guides = [
             "code": "claude mcp add --transport stdio --scope project awc-ui -- npx -y @awc-ui/mcp"
           }
         ],
-        "check": "Ask the assistant to look up `md-date-picker` and compare the returned `coreVersion` with `npm ls @awc-ui/core`. If the versions differ, use your installed manuals as the API reference."
+        "check": "Ask the assistant to look up `awc-date-picker` and compare the returned `coreVersion` with `npm ls @awc-ui/core`. If the versions differ, use your installed manuals as the API reference."
       }
     ],
     "links": [
@@ -1879,7 +1879,7 @@ export const guides = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<form id=\"account-form\">\n  <md-text-field id=\"name\" name=\"name\" label=\"Full name\"\n    autocomplete=\"name\" required min-length=\"2\"\n    supporting-text=\"Use the name your team knows you by\"\n    reserve-supporting-space></md-text-field>\n  <md-text-field id=\"email\" name=\"email\" label=\"Work email\"\n    type=\"email\" autocomplete=\"email\" inputmode=\"email\"\n    required reserve-supporting-space></md-text-field>\n  <label class=\"form-terms\">\n    <md-checkbox id=\"terms\" name=\"terms\" value=\"accepted\" required></md-checkbox>\n    I agree to the terms of service\n  </label>\n  <div class=\"form-actions\">\n    <md-button type=\"submit\" variant=\"filled\">Create account</md-button>\n    <md-button type=\"reset\" variant=\"text\">Clear form</md-button>\n  </div>\n  <p id=\"form-status\" role=\"status\" aria-live=\"polite\">Try taken@example.com to see an email error. This example stays in your browser.</p>\n</form>\n<script type=\"module\" src=\"./form.js\"></script>"
+            "code": "<form id=\"account-form\">\n  <awc-text-field id=\"name\" name=\"name\" label=\"Full name\"\n    autocomplete=\"name\" required min-length=\"2\"\n    supporting-text=\"Use the name your team knows you by\"\n    reserve-supporting-space></awc-text-field>\n  <awc-text-field id=\"email\" name=\"email\" label=\"Work email\"\n    type=\"email\" autocomplete=\"email\" inputmode=\"email\"\n    required reserve-supporting-space></awc-text-field>\n  <label class=\"form-terms\">\n    <awc-checkbox id=\"terms\" name=\"terms\" value=\"accepted\" required></awc-checkbox>\n    I agree to the terms of service\n  </label>\n  <div class=\"form-actions\">\n    <awc-button type=\"submit\" variant=\"filled\">Create account</awc-button>\n    <awc-button type=\"reset\" variant=\"text\">Clear form</awc-button>\n  </div>\n  <p id=\"form-status\" role=\"status\" aria-live=\"polite\">Try taken@example.com to see an email error. This example stays in your browser.</p>\n</form>\n<script type=\"module\" src=\"./form.js\"></script>"
           }
         ],
         "check": "Try submitting with empty fields, an invalid email, and an unchecked terms box. Each control blocks submission and shows its own validation feedback."
@@ -1948,7 +1948,7 @@ export const guides = [
       {
         "title": "Use a Material Symbol",
         "body": "AWC's icon property accepts a Material Symbols name. Use it for the built-in set; use the component's icon slot when you need your own artwork.",
-        "blocks": [{ "filename": "index.html", "language": "html", "code": "<md-button variant=\"filled\" icon=\"rocket_launch\">Launch</md-button>" }]
+        "blocks": [{ "filename": "index.html", "language": "html", "code": "<awc-button variant=\"filled\" icon=\"rocket_launch\">Launch</awc-button>" }]
       },
       {
         "title": "Add your own inline SVG",
@@ -1956,7 +1956,7 @@ export const guides = [
         "blocks": [{
           "filename": "index.html",
           "language": "html",
-          "code": "<md-button variant=\"filled\">\n  <svg slot=\"leading-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\">\n    <path d=\"M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z\"/>\n  </svg>\n  Continue\n</md-button>"
+          "code": "<awc-button variant=\"filled\">\n  <svg slot=\"leading-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"currentColor\" aria-hidden=\"true\">\n    <path d=\"M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z\"/>\n  </svg>\n  Continue\n</awc-button>"
         }],
         "check": "The live example shows the same custom mark beside Continue. Copy copies the complete button markup."
       },
@@ -1983,7 +1983,7 @@ export const guides = [
     "steps": [
       {
         "title": "One button, three rendering paths",
-        "body": "On the web, `md-button` is a custom element. The React, Angular, Vue and Blazor integrations expose it through their own APIs. SwiftUI and Jetpack Compose render native controls with the same design language."
+        "body": "On the web, `awc-button` is a custom element. The React, Angular, Vue and Blazor integrations expose it through their own APIs. SwiftUI and Jetpack Compose render native controls with the same design language."
       },
       {
         "title": "Find the API for your project",
@@ -2011,42 +2011,42 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<!-- The chrome renders at fixed, token-driven sizes: no layout shift on first paint. -->\n<!-- A slotted md-search draws its own pill, hover overlay and press ripple —\n     blank the app bar's built-in ones (container via custom property, hover\n     state layer via its exported part, ripple via the opacity token that\n     cascades through the part): -->\n<style>\n  md-app-bar::part(search-state-layer) { display: none; }\n  md-app-bar::part(search) { --md-ripple-opacity: 0; }\n</style>\n<md-app-bar variant=\"search\" leading-icon=\"menu\" leading-icon-label=\"Toggle navigation\"\n  style=\"--md-app-bar-search-container-color: transparent; --md-app-bar-search-container-color-scrolled: transparent;\">\n  <md-search slot=\"search\" layout=\"docked\" trigger=\"bar\" full-width debounce=\"200\"\n    placeholder=\"Search projects, files, and people\">\n    <md-list slot=\"results\" label=\"Search results\"></md-list>\n  </md-search>\n  <md-icon-button slot=\"trailing\" id=\"account\" aria-haspopup=\"menu\" aria-label=\"Account: Priya Raman\">\n    <md-avatar initials=\"PR\"></md-avatar>\n  </md-icon-button>\n</md-app-bar>\n<md-menu anchor=\"account\" placement=\"bottom-end\">\n  <md-menu-item headline=\"Profile\"></md-menu-item>\n  <md-menu-item headline=\"Workspace settings\" divider></md-menu-item>\n  <md-menu-item headline=\"Sign out\"></md-menu-item>\n</md-menu>\n\n<!-- Desktop: side rail. Hide with a media query below 600px. -->\n<md-navigation-rail class=\"wide-only\" label=\"Main navigation\" active-index=\"1\">\n  <md-navigation-rail-tab icon=\"home\" label=\"Home\" value=\"home\"></md-navigation-rail-tab>\n  <md-navigation-rail-tab icon=\"folder\" label=\"Projects\" value=\"projects\"></md-navigation-rail-tab>\n  <md-navigation-rail-tab icon=\"rate_review\" label=\"Reviews\" value=\"reviews\" badge-value=\"3\"></md-navigation-rail-tab>\n  <md-navigation-rail-tab icon=\"settings\" label=\"Settings\" value=\"settings\" badge></md-navigation-rail-tab>\n</md-navigation-rail>\n\n<main>\n  <md-breadcrumbs label=\"Breadcrumb\">\n    <md-breadcrumb-item href=\"/\" icon=\"home\">Home</md-breadcrumb-item>\n    <md-breadcrumb-item href=\"/projects\">Projects</md-breadcrumb-item>\n    <md-breadcrumb-item>Atlas ingestion pipeline</md-breadcrumb-item>\n  </md-breadcrumbs>\n  <h1>Atlas ingestion pipeline</h1>\n</main>\n\n<!-- Mobile: bottom bar. Show only below 600px. -->\n<md-navigation-bar class=\"compact-only\" aria-label=\"Main navigation\" active-index=\"1\">\n  <md-navigation-tab icon=\"home\" active-icon=\"home\" label=\"Home\"></md-navigation-tab>\n  <md-navigation-tab icon=\"folder\" active-icon=\"folder\" label=\"Projects\"></md-navigation-tab>\n  <md-navigation-tab icon=\"rate_review\" label=\"Reviews\" badge-value=\"3\"></md-navigation-tab>\n  <md-navigation-tab icon=\"settings\" label=\"Settings\" badge></md-navigation-tab>\n</md-navigation-bar>",
+        "code": "<!-- The chrome renders at fixed, token-driven sizes: no layout shift on first paint. -->\n<!-- A slotted awc-search draws its own pill, hover overlay and press ripple —\n     blank the app bar's built-in ones (container via custom property, hover\n     state layer via its exported part, ripple via the opacity token that\n     cascades through the part): -->\n<style>\n  awc-app-bar::part(search-state-layer) { display: none; }\n  awc-app-bar::part(search) { --md-ripple-opacity: 0; }\n</style>\n<awc-app-bar variant=\"search\" leading-icon=\"menu\" leading-icon-label=\"Toggle navigation\"\n  style=\"--md-app-bar-search-container-color: transparent; --md-app-bar-search-container-color-scrolled: transparent;\">\n  <awc-search slot=\"search\" layout=\"docked\" trigger=\"bar\" full-width debounce=\"200\"\n    placeholder=\"Search projects, files, and people\">\n    <awc-list slot=\"results\" label=\"Search results\"></awc-list>\n  </awc-search>\n  <awc-icon-button slot=\"trailing\" id=\"account\" aria-haspopup=\"menu\" aria-label=\"Account: Priya Raman\">\n    <awc-avatar initials=\"PR\"></awc-avatar>\n  </awc-icon-button>\n</awc-app-bar>\n<awc-menu anchor=\"account\" placement=\"bottom-end\">\n  <awc-menu-item headline=\"Profile\"></awc-menu-item>\n  <awc-menu-item headline=\"Workspace settings\" divider></awc-menu-item>\n  <awc-menu-item headline=\"Sign out\"></awc-menu-item>\n</awc-menu>\n\n<!-- Desktop: side rail. Hide with a media query below 600px. -->\n<awc-navigation-rail class=\"wide-only\" label=\"Main navigation\" active-index=\"1\">\n  <awc-navigation-rail-tab icon=\"home\" label=\"Home\" value=\"home\"></awc-navigation-rail-tab>\n  <awc-navigation-rail-tab icon=\"folder\" label=\"Projects\" value=\"projects\"></awc-navigation-rail-tab>\n  <awc-navigation-rail-tab icon=\"rate_review\" label=\"Reviews\" value=\"reviews\" badge-value=\"3\"></awc-navigation-rail-tab>\n  <awc-navigation-rail-tab icon=\"settings\" label=\"Settings\" value=\"settings\" badge></awc-navigation-rail-tab>\n</awc-navigation-rail>\n\n<main>\n  <awc-breadcrumbs label=\"Breadcrumb\">\n    <awc-breadcrumb-item href=\"/\" icon=\"home\">Home</awc-breadcrumb-item>\n    <awc-breadcrumb-item href=\"/projects\">Projects</awc-breadcrumb-item>\n    <awc-breadcrumb-item>Atlas ingestion pipeline</awc-breadcrumb-item>\n  </awc-breadcrumbs>\n  <h1>Atlas ingestion pipeline</h1>\n</main>\n\n<!-- Mobile: bottom bar. Show only below 600px. -->\n<awc-navigation-bar class=\"compact-only\" aria-label=\"Main navigation\" active-index=\"1\">\n  <awc-navigation-tab icon=\"home\" active-icon=\"home\" label=\"Home\"></awc-navigation-tab>\n  <awc-navigation-tab icon=\"folder\" active-icon=\"folder\" label=\"Projects\"></awc-navigation-tab>\n  <awc-navigation-tab icon=\"rate_review\" label=\"Reviews\" badge-value=\"3\"></awc-navigation-tab>\n  <awc-navigation-tab icon=\"settings\" label=\"Settings\" badge></awc-navigation-tab>\n</awc-navigation-bar>",
         "language": "html",
         "filename": "app-shell.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-app-bar`",
+        "label": "`awc-app-bar`",
         "href": "/components/app-bar/"
       },
       {
-        "label": "`md-search`",
+        "label": "`awc-search`",
         "href": "/components/search/"
       },
       {
-        "label": "`md-navigation-rail`",
+        "label": "`awc-navigation-rail`",
         "href": "/components/navigation-rail/"
       },
       {
-        "label": "`md-navigation-bar`",
+        "label": "`awc-navigation-bar`",
         "href": "/components/navigation-bar/"
       },
       {
-        "label": "`md-breadcrumbs`",
+        "label": "`awc-breadcrumbs`",
         "href": "/components/breadcrumbs/"
       },
       {
-        "label": "`md-menu`",
+        "label": "`awc-menu`",
         "href": "/components/menu/"
       },
       {
-        "label": "`md-avatar`",
+        "label": "`awc-avatar`",
         "href": "/components/avatar/"
       },
       {
-        "label": "`md-icon-button`",
+        "label": "`awc-icon-button`",
         "href": "/components/icon-button/"
       },
       {
@@ -2074,38 +2074,38 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<md-stepper label=\"Booking progress\" finish-label=\"Book appointment\" next-disabled>\n  <md-step label=\"Service\" description=\"What do you need?\">\n    <md-card interactive variant=\"outlined\" aria-label=\"Choose initial assessment, 60 minutes, 70 euro\">\n      <span>Initial assessment</span>\n      <span>60 min · €70</span>\n    </md-card>\n  </md-step>\n  <md-step label=\"Date &amp; time\" description=\"Pick a free slot\">\n    <md-date-picker label=\"Date\" required clearable\n      min=\"2026-09-01\" max=\"2026-10-30\"\n      locale=\"en-GB\" first-day-of-week=\"1\"\n      supporting-text=\"Monday to Friday\" reserve-supporting-space\n    ></md-date-picker>\n    <md-time-picker label=\"Time\" required\n      format=\"24h\" min=\"09:00\" max=\"16:30\" minute-step=\"30\"\n    ></md-time-picker>\n  </md-step>\n  <md-step label=\"Confirm\" description=\"Review your booking\">\n    Summary rows go here.\n  </md-step>\n</md-stepper>\n\n<md-dialog headline=\"Appointment booked\" icon=\"event_available\" scrim-dismissible=\"false\">\n  <p>Initial assessment on Tuesday 15 September 2026 at 09:30.</p>\n  <md-split-button id=\"cal-split\" variant=\"tonal\" icon=\"event\" label=\"Add to calendar\"\n    menu-label=\"More calendar options\" controls=\"cal-menu\"></md-split-button>\n  <md-button slot=\"actions\" variant=\"text\">Done</md-button>\n</md-dialog>\n\n<md-menu id=\"cal-menu\" anchor=\"cal-split\" placement=\"bottom-start\">\n  <md-menu-item headline=\"Download .ics file\"></md-menu-item>\n  <md-menu-item headline=\"Copy details\"></md-menu-item>\n</md-menu>",
+        "code": "<awc-stepper label=\"Booking progress\" finish-label=\"Book appointment\" next-disabled>\n  <awc-step label=\"Service\" description=\"What do you need?\">\n    <awc-card interactive variant=\"outlined\" aria-label=\"Choose initial assessment, 60 minutes, 70 euro\">\n      <span>Initial assessment</span>\n      <span>60 min · €70</span>\n    </awc-card>\n  </awc-step>\n  <awc-step label=\"Date &amp; time\" description=\"Pick a free slot\">\n    <awc-date-picker label=\"Date\" required clearable\n      min=\"2026-09-01\" max=\"2026-10-30\"\n      locale=\"en-GB\" first-day-of-week=\"1\"\n      supporting-text=\"Monday to Friday\" reserve-supporting-space\n    ></awc-date-picker>\n    <awc-time-picker label=\"Time\" required\n      format=\"24h\" min=\"09:00\" max=\"16:30\" minute-step=\"30\"\n    ></awc-time-picker>\n  </awc-step>\n  <awc-step label=\"Confirm\" description=\"Review your booking\">\n    Summary rows go here.\n  </awc-step>\n</awc-stepper>\n\n<awc-dialog headline=\"Appointment booked\" icon=\"event_available\" scrim-dismissible=\"false\">\n  <p>Initial assessment on Tuesday 15 September 2026 at 09:30.</p>\n  <awc-split-button id=\"cal-split\" variant=\"tonal\" icon=\"event\" label=\"Add to calendar\"\n    menu-label=\"More calendar options\" controls=\"cal-menu\"></awc-split-button>\n  <awc-button slot=\"actions\" variant=\"text\">Done</awc-button>\n</awc-dialog>\n\n<awc-menu id=\"cal-menu\" anchor=\"cal-split\" placement=\"bottom-start\">\n  <awc-menu-item headline=\"Download .ics file\"></awc-menu-item>\n  <awc-menu-item headline=\"Copy details\"></awc-menu-item>\n</awc-menu>",
         "language": "html",
         "filename": "appointment-booking.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-stepper`",
+        "label": "`awc-stepper`",
         "href": "/components/stepper/"
       },
       {
-        "label": "`md-card`",
+        "label": "`awc-card`",
         "href": "/components/card/"
       },
       {
-        "label": "`md-date-picker`",
+        "label": "`awc-date-picker`",
         "href": "/components/date-picker/"
       },
       {
-        "label": "`md-time-picker`",
+        "label": "`awc-time-picker`",
         "href": "/components/time-picker/"
       },
       {
-        "label": "`md-dialog`",
+        "label": "`awc-dialog`",
         "href": "/components/dialog/"
       },
       {
-        "label": "`md-split-button`",
+        "label": "`awc-split-button`",
         "href": "/components/split-button/"
       },
       {
-        "label": "`md-menu`",
+        "label": "`awc-menu`",
         "href": "/components/menu/"
       },
       {
@@ -2129,46 +2129,46 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<!-- Initial load: ONE live region, every skeleton inside it silent -->\n<div role=\"status\" aria-label=\"Loading export jobs\">\n  <md-skeleton variant=\"circular\" width=\"12px\" height=\"12px\" announce=\"false\"></md-skeleton>\n  <md-skeleton variant=\"text\" lines=\"2\" full-width announce=\"false\"></md-skeleton>\n</div>\n\n<md-list label=\"Export jobs\" interaction-mode=\"multi-action\">\n  <!-- RUNNING: live labelled dot + determinate progress + cancel affordance -->\n  <md-list-item headline=\"Usage rollup - July\">\n    <span slot=\"leading\" style=\"position: relative; display: inline-flex; width: 12px; height: 12px;\">\n      <md-status-dot state=\"online\" live label=\"Running\"></md-status-dot>\n    </span>\n    <span slot=\"supporting-text\">\n      <span>Step 3 of 5 - aggregating events (38%)</span>\n      <md-progress-indicator value=\"38\" max=\"100\" label=\"Usage rollup progress\"></md-progress-indicator>\n    </span>\n    <md-icon-button slot=\"trailing\" icon=\"close\" size=\"xs\"\n      aria-label=\"Cancel the usage rollup export\"></md-icon-button>\n  </md-list-item>\n  <!-- QUEUED: indeterminate wait, no fake percentages -->\n  <md-list-item headline=\"Invoice PDF batch (412 files)\"\n    supporting-text=\"Queued behind 1 job - no worker assigned yet\">\n    <span slot=\"leading\" style=\"position: relative; display: inline-flex; width: 12px; height: 12px;\">\n      <md-status-dot state=\"neutral\" label=\"Queued\"></md-status-dot>\n    </span>\n    <md-loading-indicator slot=\"trailing\" label=\"Waiting for a worker\"\n      style=\"--md-loading-indicator-size: 28px;\"></md-loading-indicator>\n  </md-list-item>\n  <!-- FAILED: state as words + an inline retry affordance -->\n  <md-list-item headline=\"Webhook redelivery - order.created\"\n    supporting-text=\"Attempt 2 failed at 09:12 - endpoint returned 503\">\n    <span slot=\"leading\" style=\"position: relative; display: inline-flex; width: 12px; height: 12px;\">\n      <md-status-dot state=\"busy\" label=\"Failed\"></md-status-dot>\n    </span>\n    <md-icon-button slot=\"trailing\" icon=\"refresh\" variant=\"tonal\" size=\"xs\"\n      aria-label=\"Retry webhook redelivery\"></md-icon-button>\n  </md-list-item>\n</md-list>\n\n<!-- ONE snackbar element serves all three conventions -->\n<md-snackbar></md-snackbar>\n\n<!-- Destructive cancellation blocks the flow and cannot be click-away dismissed -->\n<md-dialog headline=\"Cancel this export?\" icon=\"warning\" scrim-dismissible=\"false\">\n  <p>Cancelling discards the partial file.</p>\n  <md-button slot=\"actions\" variant=\"text\">Keep running</md-button>\n  <md-button slot=\"actions\" variant=\"filled\">Cancel export</md-button>\n</md-dialog>",
+        "code": "<!-- Initial load: ONE live region, every skeleton inside it silent -->\n<div role=\"status\" aria-label=\"Loading export jobs\">\n  <awc-skeleton variant=\"circular\" width=\"12px\" height=\"12px\" announce=\"false\"></awc-skeleton>\n  <awc-skeleton variant=\"text\" lines=\"2\" full-width announce=\"false\"></awc-skeleton>\n</div>\n\n<awc-list label=\"Export jobs\" interaction-mode=\"multi-action\">\n  <!-- RUNNING: live labelled dot + determinate progress + cancel affordance -->\n  <awc-list-item headline=\"Usage rollup - July\">\n    <span slot=\"leading\" style=\"position: relative; display: inline-flex; width: 12px; height: 12px;\">\n      <awc-status-dot state=\"online\" live label=\"Running\"></awc-status-dot>\n    </span>\n    <span slot=\"supporting-text\">\n      <span>Step 3 of 5 - aggregating events (38%)</span>\n      <awc-progress-indicator value=\"38\" max=\"100\" label=\"Usage rollup progress\"></awc-progress-indicator>\n    </span>\n    <awc-icon-button slot=\"trailing\" icon=\"close\" size=\"xs\"\n      aria-label=\"Cancel the usage rollup export\"></awc-icon-button>\n  </awc-list-item>\n  <!-- QUEUED: indeterminate wait, no fake percentages -->\n  <awc-list-item headline=\"Invoice PDF batch (412 files)\"\n    supporting-text=\"Queued behind 1 job - no worker assigned yet\">\n    <span slot=\"leading\" style=\"position: relative; display: inline-flex; width: 12px; height: 12px;\">\n      <awc-status-dot state=\"neutral\" label=\"Queued\"></awc-status-dot>\n    </span>\n    <awc-loading-indicator slot=\"trailing\" label=\"Waiting for a worker\"\n      style=\"--md-loading-indicator-size: 28px;\"></awc-loading-indicator>\n  </awc-list-item>\n  <!-- FAILED: state as words + an inline retry affordance -->\n  <awc-list-item headline=\"Webhook redelivery - order.created\"\n    supporting-text=\"Attempt 2 failed at 09:12 - endpoint returned 503\">\n    <span slot=\"leading\" style=\"position: relative; display: inline-flex; width: 12px; height: 12px;\">\n      <awc-status-dot state=\"busy\" label=\"Failed\"></awc-status-dot>\n    </span>\n    <awc-icon-button slot=\"trailing\" icon=\"refresh\" variant=\"tonal\" size=\"xs\"\n      aria-label=\"Retry webhook redelivery\"></awc-icon-button>\n  </awc-list-item>\n</awc-list>\n\n<!-- ONE snackbar element serves all three conventions -->\n<awc-snackbar></awc-snackbar>\n\n<!-- Destructive cancellation blocks the flow and cannot be click-away dismissed -->\n<awc-dialog headline=\"Cancel this export?\" icon=\"warning\" scrim-dismissible=\"false\">\n  <p>Cancelling discards the partial file.</p>\n  <awc-button slot=\"actions\" variant=\"text\">Keep running</awc-button>\n  <awc-button slot=\"actions\" variant=\"filled\">Cancel export</awc-button>\n</awc-dialog>",
         "language": "html",
         "filename": "async-feedback-patterns.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-skeleton`",
+        "label": "`awc-skeleton`",
         "href": "/components/skeleton/"
       },
       {
-        "label": "`md-loading-indicator`",
+        "label": "`awc-loading-indicator`",
         "href": "/components/loading-indicator/"
       },
       {
-        "label": "`md-progress-indicator`",
+        "label": "`awc-progress-indicator`",
         "href": "/components/progress-indicator/"
       },
       {
-        "label": "`md-status-dot`",
+        "label": "`awc-status-dot`",
         "href": "/components/status-dot/"
       },
       {
-        "label": "`md-dialog`",
+        "label": "`awc-dialog`",
         "href": "/components/dialog/"
       },
       {
-        "label": "`md-list`",
+        "label": "`awc-list`",
         "href": "/components/list/"
       },
       {
-        "label": "`md-icon-button`",
+        "label": "`awc-icon-button`",
         "href": "/components/icon-button/"
       },
       {
-        "label": "`md-button`",
+        "label": "`awc-button`",
         "href": "/components/button/"
       },
       {
-        "label": "`md-snackbar`",
+        "label": "`awc-snackbar`",
         "href": "/components/snackbar/"
       },
       {
@@ -2196,42 +2196,42 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<md-segmented-button-set aria-label=\"Chart palette preset\">\n  <md-segmented-button value=\"default\" label=\"Baseline\" selected></md-segmented-button>\n  <md-segmented-button value=\"forest\" label=\"Forest\"></md-segmented-button>\n</md-segmented-button-set>\n\n<md-line-chart label=\"Weekly active users\" height=\"240px\" show-marks curve=\"monotone\"></md-line-chart>\n<md-area-chart label=\"Storage by type\" height=\"230px\"></md-area-chart>\n<md-bar-chart label=\"Revenue by region\" height=\"230px\"></md-bar-chart>\n<md-pie-chart label=\"Traffic by source\" inner-radius=\"45%\" legend=\"bottom\" show-labels=\"false\"></md-pie-chart>\n\n<md-sparkline variant=\"bar\" color=\"primary\" height=\"36px\"></md-sparkline>\n<md-meter value=\"62\" label=\"Storage used\" show-label show-value value-text=\"1.24 TB of 2 TB\"></md-meter>\n<md-progress-indicator value=\"412\" max=\"605\" label=\"Nightly export\"></md-progress-indicator>",
+        "code": "<awc-segmented-button-set aria-label=\"Chart palette preset\">\n  <awc-segmented-button value=\"default\" label=\"Baseline\" selected></awc-segmented-button>\n  <awc-segmented-button value=\"forest\" label=\"Forest\"></awc-segmented-button>\n</awc-segmented-button-set>\n\n<awc-line-chart label=\"Weekly active users\" height=\"240px\" show-marks curve=\"monotone\"></awc-line-chart>\n<awc-area-chart label=\"Storage by type\" height=\"230px\"></awc-area-chart>\n<awc-bar-chart label=\"Revenue by region\" height=\"230px\"></awc-bar-chart>\n<awc-pie-chart label=\"Traffic by source\" inner-radius=\"45%\" legend=\"bottom\" show-labels=\"false\"></awc-pie-chart>\n\n<awc-sparkline variant=\"bar\" color=\"primary\" height=\"36px\"></awc-sparkline>\n<awc-meter value=\"62\" label=\"Storage used\" show-label show-value value-text=\"1.24 TB of 2 TB\"></awc-meter>\n<awc-progress-indicator value=\"412\" max=\"605\" label=\"Nightly export\"></awc-progress-indicator>",
         "language": "html",
         "filename": "charts-gallery.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-line-chart`",
+        "label": "`awc-line-chart`",
         "href": "/components/line-chart/"
       },
       {
-        "label": "`md-area-chart`",
+        "label": "`awc-area-chart`",
         "href": "/components/area-chart/"
       },
       {
-        "label": "`md-bar-chart`",
+        "label": "`awc-bar-chart`",
         "href": "/components/bar-chart/"
       },
       {
-        "label": "`md-pie-chart`",
+        "label": "`awc-pie-chart`",
         "href": "/components/pie-chart/"
       },
       {
-        "label": "`md-sparkline`",
+        "label": "`awc-sparkline`",
         "href": "/components/sparkline/"
       },
       {
-        "label": "`md-meter`",
+        "label": "`awc-meter`",
         "href": "/components/meter/"
       },
       {
-        "label": "`md-progress-indicator`",
+        "label": "`awc-progress-indicator`",
         "href": "/components/progress-indicator/"
       },
       {
-        "label": "`md-segmented-button`",
+        "label": "`awc-segmented-button`",
         "href": "/components/segmented-button/"
       },
       {
@@ -2259,42 +2259,42 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<md-stepper label=\"Checkout progress\" finish-label=\"Place order\">\n  <md-step label=\"Shipping\" description=\"Address and destination\" editable\n           error-text=\"Complete the highlighted fields\">\n    <md-text-field label=\"Full name\" name=\"name\" required variant=\"outlined\"\n      error-text=\"Enter the recipient's name\" reserve-supporting-space></md-text-field>\n    <md-select label=\"Country\" name=\"country\" required variant=\"outlined\"\n      value-missing-label=\"Select a destination country.\">\n      <md-select-option value=\"ro\">Romania</md-select-option>\n      <md-select-option value=\"de\">Germany</md-select-option>\n    </md-select>\n  </md-step>\n  <md-step label=\"Payment\" description=\"Method and order\" editable\n           error-text=\"Accept the terms of sale to continue\">\n    <label><md-radio name=\"pay-method\" value=\"card\" checked></md-radio> Credit or debit card</label>\n    <label><md-radio name=\"pay-method\" value=\"bank\"></md-radio> Bank transfer</label>\n    <md-card variant=\"outlined\">\n      <md-number-field label=\"Qty\" value=\"1\" min=\"1\" max=\"10\" step=\"1\"\n        variant=\"outlined\" density=\"-2\"></md-number-field>\n    </md-card>\n    <label>\n      <md-checkbox name=\"terms\" required\n        error-text=\"You must accept the terms to place an order\"></md-checkbox>\n      I agree to the terms of sale\n    </label>\n  </md-step>\n  <md-step label=\"Review\">Summary rendered from the entered values.</md-step>\n</md-stepper>\n<md-snackbar message=\"Order OD-58412 placed — a confirmation email is on its way\"></md-snackbar>",
+        "code": "<awc-stepper label=\"Checkout progress\" finish-label=\"Place order\">\n  <awc-step label=\"Shipping\" description=\"Address and destination\" editable\n           error-text=\"Complete the highlighted fields\">\n    <awc-text-field label=\"Full name\" name=\"name\" required variant=\"outlined\"\n      error-text=\"Enter the recipient's name\" reserve-supporting-space></awc-text-field>\n    <awc-select label=\"Country\" name=\"country\" required variant=\"outlined\"\n      value-missing-label=\"Select a destination country.\">\n      <awc-select-option value=\"ro\">Romania</awc-select-option>\n      <awc-select-option value=\"de\">Germany</awc-select-option>\n    </awc-select>\n  </awc-step>\n  <awc-step label=\"Payment\" description=\"Method and order\" editable\n           error-text=\"Accept the terms of sale to continue\">\n    <label><awc-radio name=\"pay-method\" value=\"card\" checked></awc-radio> Credit or debit card</label>\n    <label><awc-radio name=\"pay-method\" value=\"bank\"></awc-radio> Bank transfer</label>\n    <awc-card variant=\"outlined\">\n      <awc-number-field label=\"Qty\" value=\"1\" min=\"1\" max=\"10\" step=\"1\"\n        variant=\"outlined\" density=\"-2\"></awc-number-field>\n    </awc-card>\n    <label>\n      <awc-checkbox name=\"terms\" required\n        error-text=\"You must accept the terms to place an order\"></awc-checkbox>\n      I agree to the terms of sale\n    </label>\n  </awc-step>\n  <awc-step label=\"Review\">Summary rendered from the entered values.</awc-step>\n</awc-stepper>\n<awc-snackbar message=\"Order OD-58412 placed — a confirmation email is on its way\"></awc-snackbar>",
         "language": "html",
         "filename": "checkout-wizard.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-stepper`",
+        "label": "`awc-stepper`",
         "href": "/components/stepper/"
       },
       {
-        "label": "`md-text-field`",
+        "label": "`awc-text-field`",
         "href": "/components/text-field/"
       },
       {
-        "label": "`md-select`",
+        "label": "`awc-select`",
         "href": "/components/select/"
       },
       {
-        "label": "`md-radio`",
+        "label": "`awc-radio`",
         "href": "/components/radio/"
       },
       {
-        "label": "`md-number-field`",
+        "label": "`awc-number-field`",
         "href": "/components/number-field/"
       },
       {
-        "label": "`md-card`",
+        "label": "`awc-card`",
         "href": "/components/card/"
       },
       {
-        "label": "`md-checkbox`",
+        "label": "`awc-checkbox`",
         "href": "/components/checkbox/"
       },
       {
-        "label": "`md-snackbar`",
+        "label": "`awc-snackbar`",
         "href": "/components/snackbar/"
       },
       {
@@ -2318,34 +2318,34 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<md-stepper next-disabled label=\"CSV import progress\">\n  <md-step label=\"Upload\" description=\"Choose your file\">\n    <md-progress-indicator value=\"0\" max=\"2148\" label=\"Uploading contacts.csv\"></md-progress-indicator>\n    <md-button variant=\"tonal\">Upload contacts.csv</md-button>\n  </md-step>\n  <md-step label=\"Map columns\" description=\"Match CSV to fields\">\n    <md-select label=\"email_address\" value=\"email\">\n      <md-select-option value=\"full_name\">Full name</md-select-option>\n      <md-select-option value=\"email\">Email</md-select-option>\n      <md-select-option value=\"company\">Company</md-select-option>\n      <md-select-option value=\"skip\">Do not import</md-select-option>\n    </md-select>\n    <md-table-container>\n      <md-table column-template=\"1fr 1.4fr 1fr\" label=\"CSV preview\" density=\"compact\">\n        <md-table-head>\n          <md-table-row rowgroup=\"head\">\n            <md-table-cell head scope=\"col\">name</md-table-cell>\n            <md-table-cell head scope=\"col\">email_address</md-table-cell>\n            <md-table-cell head scope=\"col\">company</md-table-cell>\n          </md-table-row>\n        </md-table-head>\n        <md-table-body>\n          <md-table-row>\n            <md-table-cell>Priya Raman</md-table-cell>\n            <md-table-cell>priya.raman@northwind.io</md-table-cell>\n            <md-table-cell>Northwind</md-table-cell>\n          </md-table-row>\n        </md-table-body>\n      </md-table>\n    </md-table-container>\n  </md-step>\n  <md-step label=\"Validate\" description=\"Review issues\">\n    <span style=\"position: relative; display: inline-flex; width: 12px; height: 12px;\">\n      <md-status-dot state=\"busy\"></md-status-dot>\n    </span>\n    Error — row 214: invalid email address. The row will be skipped.\n  </md-step>\n  <md-step label=\"Import\" description=\"Bring the data in\">\n    <md-progress-indicator value=\"0\" max=\"2146\" label=\"Importing contacts\"></md-progress-indicator>\n  </md-step>\n</md-stepper>\n<md-snackbar closeable auto-hide-duration=\"6000\"></md-snackbar>",
+        "code": "<awc-stepper next-disabled label=\"CSV import progress\">\n  <awc-step label=\"Upload\" description=\"Choose your file\">\n    <awc-progress-indicator value=\"0\" max=\"2148\" label=\"Uploading contacts.csv\"></awc-progress-indicator>\n    <awc-button variant=\"tonal\">Upload contacts.csv</awc-button>\n  </awc-step>\n  <awc-step label=\"Map columns\" description=\"Match CSV to fields\">\n    <awc-select label=\"email_address\" value=\"email\">\n      <awc-select-option value=\"full_name\">Full name</awc-select-option>\n      <awc-select-option value=\"email\">Email</awc-select-option>\n      <awc-select-option value=\"company\">Company</awc-select-option>\n      <awc-select-option value=\"skip\">Do not import</awc-select-option>\n    </awc-select>\n    <awc-table-container>\n      <awc-table column-template=\"1fr 1.4fr 1fr\" label=\"CSV preview\" density=\"compact\">\n        <awc-table-head>\n          <awc-table-row rowgroup=\"head\">\n            <awc-table-cell head scope=\"col\">name</awc-table-cell>\n            <awc-table-cell head scope=\"col\">email_address</awc-table-cell>\n            <awc-table-cell head scope=\"col\">company</awc-table-cell>\n          </awc-table-row>\n        </awc-table-head>\n        <awc-table-body>\n          <awc-table-row>\n            <awc-table-cell>Priya Raman</awc-table-cell>\n            <awc-table-cell>priya.raman@northwind.io</awc-table-cell>\n            <awc-table-cell>Northwind</awc-table-cell>\n          </awc-table-row>\n        </awc-table-body>\n      </awc-table>\n    </awc-table-container>\n  </awc-step>\n  <awc-step label=\"Validate\" description=\"Review issues\">\n    <span style=\"position: relative; display: inline-flex; width: 12px; height: 12px;\">\n      <awc-status-dot state=\"busy\"></awc-status-dot>\n    </span>\n    Error — row 214: invalid email address. The row will be skipped.\n  </awc-step>\n  <awc-step label=\"Import\" description=\"Bring the data in\">\n    <awc-progress-indicator value=\"0\" max=\"2146\" label=\"Importing contacts\"></awc-progress-indicator>\n  </awc-step>\n</awc-stepper>\n<awc-snackbar closeable auto-hide-duration=\"6000\"></awc-snackbar>",
         "language": "html",
         "filename": "csv-import-wizard.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-stepper`",
+        "label": "`awc-stepper`",
         "href": "/components/stepper/"
       },
       {
-        "label": "`md-progress-indicator`",
+        "label": "`awc-progress-indicator`",
         "href": "/components/progress-indicator/"
       },
       {
-        "label": "`md-select`",
+        "label": "`awc-select`",
         "href": "/components/select/"
       },
       {
-        "label": "`md-table`",
+        "label": "`awc-table`",
         "href": "/components/table/"
       },
       {
-        "label": "`md-status-dot`",
+        "label": "`awc-status-dot`",
         "href": "/components/status-dot/"
       },
       {
-        "label": "`md-snackbar`",
+        "label": "`awc-snackbar`",
         "href": "/components/snackbar/"
       },
       {
@@ -2369,42 +2369,42 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<md-search layout=\"docked\" trigger=\"bar\" full-width debounce=\"200\"\n           placeholder=\"Search name or role\" input-aria-label=\"Search members\">\n  <div slot=\"results\">12 of 12 members match</div>\n</md-search>\n\n<div role=\"group\" aria-label=\"Filter by status\">\n  <md-chip variant=\"filter\" label=\"Active\"></md-chip>\n  <md-chip variant=\"filter\" label=\"Invited\"></md-chip>\n  <md-chip variant=\"filter\" label=\"Suspended\"></md-chip>\n</div>\n\n<md-table-container variant=\"outlined\">\n  <md-table-toolbar slot=\"top\" headline=\"Workspace members\" supporting-text=\"Fabrikam GmbH · 12 seats\" auto-bind>\n    <md-split-button slot=\"actions\" id=\"export-split\" variant=\"tonal\" icon=\"download\"\n                     label=\"Export CSV\" menu-label=\"More export options\" controls=\"export-menu\"></md-split-button>\n    <md-button slot=\"selection-actions\" variant=\"filled\" icon=\"person_off\">Deactivate</md-button>\n  </md-table-toolbar>\n\n  <md-table selection=\"multiple\" striped label=\"Workspace members\"\n            column-template=\"auto 1.6fr 1fr 1.2fr 110px\" min-width=\"620px\"\n            sort-by=\"last-active\" sort-order=\"desc\" row-count=\"12\">\n    <md-table-head>\n      <md-table-row rowgroup=\"head\">\n        <md-table-cell head padding=\"checkbox\"><md-checkbox aria-label=\"Select all members\"></md-checkbox></md-table-cell>\n        <md-table-cell head scope=\"col\"><md-table-sort-label column=\"name\">Member</md-table-sort-label></md-table-cell>\n        <md-table-cell head scope=\"col\">Role</md-table-cell>\n        <md-table-cell head scope=\"col\">Status</md-table-cell>\n        <md-table-cell head scope=\"col\" numeric><md-table-sort-label column=\"last-active\" default-order=\"desc\">Last active</md-table-sort-label></md-table-cell>\n      </md-table-row>\n    </md-table-head>\n    <md-table-body>\n      <md-table-row value=\"u-01\">\n        <md-table-cell padding=\"checkbox\"><md-checkbox aria-label=\"Select Ada Okafor\"></md-checkbox></md-table-cell>\n        <md-table-cell>Ada Okafor</md-table-cell>\n        <md-table-cell>Owner</md-table-cell>\n        <md-table-cell><span style=\"display: inline-flex; align-items: center; gap: 8px;\"><md-status-dot size=\"small\" state=\"online\" inline></md-status-dot>Active</span></md-table-cell>\n        <md-table-cell numeric>1h ago</md-table-cell>\n      </md-table-row>\n      <!-- one md-table-row per record; render them from your data -->\n    </md-table-body>\n    <div slot=\"empty\">No members match the current filters.</div>\n  </md-table>\n\n  <md-table-pagination slot=\"bottom\" count=\"12\" rows-per-page=\"5\" rows-per-page-options=\"5,10,all\"></md-table-pagination>\n</md-table-container>\n\n<md-menu id=\"export-menu\" anchor=\"export-split\" placement=\"bottom-end\">\n  <md-menu-item headline=\"Export filtered rows\"></md-menu-item>\n  <md-menu-item headline=\"Export selected rows\"></md-menu-item>\n  <md-menu-item headline=\"Export all members\"></md-menu-item>\n</md-menu>\n\n<md-snackbar action=\"Undo\"></md-snackbar>",
+        "code": "<awc-search layout=\"docked\" trigger=\"bar\" full-width debounce=\"200\"\n           placeholder=\"Search name or role\" input-aria-label=\"Search members\">\n  <div slot=\"results\">12 of 12 members match</div>\n</awc-search>\n\n<div role=\"group\" aria-label=\"Filter by status\">\n  <awc-chip variant=\"filter\" label=\"Active\"></awc-chip>\n  <awc-chip variant=\"filter\" label=\"Invited\"></awc-chip>\n  <awc-chip variant=\"filter\" label=\"Suspended\"></awc-chip>\n</div>\n\n<awc-table-container variant=\"outlined\">\n  <awc-table-toolbar slot=\"top\" headline=\"Workspace members\" supporting-text=\"Fabrikam GmbH · 12 seats\" auto-bind>\n    <awc-split-button slot=\"actions\" id=\"export-split\" variant=\"tonal\" icon=\"download\"\n                     label=\"Export CSV\" menu-label=\"More export options\" controls=\"export-menu\"></awc-split-button>\n    <awc-button slot=\"selection-actions\" variant=\"filled\" icon=\"person_off\">Deactivate</awc-button>\n  </awc-table-toolbar>\n\n  <awc-table selection=\"multiple\" striped label=\"Workspace members\"\n            column-template=\"auto 1.6fr 1fr 1.2fr 110px\" min-width=\"620px\"\n            sort-by=\"last-active\" sort-order=\"desc\" row-count=\"12\">\n    <awc-table-head>\n      <awc-table-row rowgroup=\"head\">\n        <awc-table-cell head padding=\"checkbox\"><awc-checkbox aria-label=\"Select all members\"></awc-checkbox></awc-table-cell>\n        <awc-table-cell head scope=\"col\"><awc-table-sort-label column=\"name\">Member</awc-table-sort-label></awc-table-cell>\n        <awc-table-cell head scope=\"col\">Role</awc-table-cell>\n        <awc-table-cell head scope=\"col\">Status</awc-table-cell>\n        <awc-table-cell head scope=\"col\" numeric><awc-table-sort-label column=\"last-active\" default-order=\"desc\">Last active</awc-table-sort-label></awc-table-cell>\n      </awc-table-row>\n    </awc-table-head>\n    <awc-table-body>\n      <awc-table-row value=\"u-01\">\n        <awc-table-cell padding=\"checkbox\"><awc-checkbox aria-label=\"Select Ada Okafor\"></awc-checkbox></awc-table-cell>\n        <awc-table-cell>Ada Okafor</awc-table-cell>\n        <awc-table-cell>Owner</awc-table-cell>\n        <awc-table-cell><span style=\"display: inline-flex; align-items: center; gap: 8px;\"><awc-status-dot size=\"small\" state=\"online\" inline></awc-status-dot>Active</span></awc-table-cell>\n        <awc-table-cell numeric>1h ago</awc-table-cell>\n      </awc-table-row>\n      <!-- one awc-table-row per record; render them from your data -->\n    </awc-table-body>\n    <div slot=\"empty\">No members match the current filters.</div>\n  </awc-table>\n\n  <awc-table-pagination slot=\"bottom\" count=\"12\" rows-per-page=\"5\" rows-per-page-options=\"5,10,all\"></awc-table-pagination>\n</awc-table-container>\n\n<awc-menu id=\"export-menu\" anchor=\"export-split\" placement=\"bottom-end\">\n  <awc-menu-item headline=\"Export filtered rows\"></awc-menu-item>\n  <awc-menu-item headline=\"Export selected rows\"></awc-menu-item>\n  <awc-menu-item headline=\"Export all members\"></awc-menu-item>\n</awc-menu>\n\n<awc-snackbar action=\"Undo\"></awc-snackbar>",
         "language": "html",
         "filename": "data-grid-console.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-table`",
+        "label": "`awc-table`",
         "href": "/components/table/"
       },
       {
-        "label": "`md-search`",
+        "label": "`awc-search`",
         "href": "/components/search/"
       },
       {
-        "label": "`md-chip`",
+        "label": "`awc-chip`",
         "href": "/components/chip/"
       },
       {
-        "label": "`md-checkbox`",
+        "label": "`awc-checkbox`",
         "href": "/components/checkbox/"
       },
       {
-        "label": "`md-status-dot`",
+        "label": "`awc-status-dot`",
         "href": "/components/status-dot/"
       },
       {
-        "label": "`md-split-button`",
+        "label": "`awc-split-button`",
         "href": "/components/split-button/"
       },
       {
-        "label": "`md-menu`",
+        "label": "`awc-menu`",
         "href": "/components/menu/"
       },
       {
-        "label": "`md-snackbar`",
+        "label": "`awc-snackbar`",
         "href": "/components/snackbar/"
       },
       {
@@ -2428,46 +2428,46 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<div style=\"position: relative; display: flex; block-size: clamp(540px, 78vh, 820px);\">\n  <md-navigation-rail label=\"Mailboxes\" active-index=\"0\">\n    <md-navigation-rail-tab icon=\"inbox\" label=\"Inbox\" value=\"inbox\" badge-value=\"3\"></md-navigation-rail-tab>\n    <md-navigation-rail-tab icon=\"star\" label=\"Starred\" value=\"starred\"></md-navigation-rail-tab>\n    <md-navigation-rail-tab icon=\"send\" label=\"Sent\" value=\"sent\"></md-navigation-rail-tab>\n    <md-navigation-rail-tab icon=\"draft\" label=\"Drafts\" value=\"drafts\" badge-value=\"2\"></md-navigation-rail-tab>\n  </md-navigation-rail>\n\n  <div style=\"flex: 1; display: flex; flex-direction: column;\">\n    <md-search layout=\"docked\" trigger=\"bar\" full-width debounce=\"200\"\n               placeholder=\"Search mail\" input-aria-label=\"Search mail\">\n      <md-list slot=\"results\" label=\"Search results\"></md-list>\n    </md-search>\n\n    <md-list selection-mode=\"single-select\" label=\"Inbox conversations\">\n      <md-list-item leading-avatar-name=\"Priya Raghavan\" headline=\"Priya Raghavan\"\n                    supporting-text=\"Q3 budget review — final numbers\" lines=\"2\">\n        <md-status-dot label=\"Unread\" style=\"--md-status-dot-color: var(--md-sys-color-primary);\" inline></md-status-dot>\n      </md-list-item>\n      <md-list-item leading-avatar-name=\"Sofia Lindqvist\" headline=\"Sofia Lindqvist\"\n                    supporting-text=\"Design tokens migration plan\" lines=\"2\"\n                    trailing-supporting-text=\"Yesterday\"></md-list-item>\n    </md-list>\n  </div>\n\n  <md-side-sheet variant=\"standard\" side=\"end\" top-divider bottom-divider>\n    <p>Message body…</p>\n    <md-split-button slot=\"actions\" id=\"reply-split\" icon=\"reply\" label=\"Reply\"\n                     menu-label=\"More reply options\" controls=\"reply-menu\"></md-split-button>\n    <md-button slot=\"actions\" variant=\"text\">Archive</md-button>\n  </md-side-sheet>\n</div>\n\n<md-menu id=\"reply-menu\" anchor=\"reply-split\" placement=\"top-end\">\n  <md-menu-item headline=\"Reply all\"></md-menu-item>\n  <md-menu-item headline=\"Forward\"></md-menu-item>\n</md-menu>\n\n<md-snackbar action=\"Undo\"></md-snackbar>",
+        "code": "<div style=\"position: relative; display: flex; block-size: clamp(540px, 78vh, 820px);\">\n  <awc-navigation-rail label=\"Mailboxes\" active-index=\"0\">\n    <awc-navigation-rail-tab icon=\"inbox\" label=\"Inbox\" value=\"inbox\" badge-value=\"3\"></awc-navigation-rail-tab>\n    <awc-navigation-rail-tab icon=\"star\" label=\"Starred\" value=\"starred\"></awc-navigation-rail-tab>\n    <awc-navigation-rail-tab icon=\"send\" label=\"Sent\" value=\"sent\"></awc-navigation-rail-tab>\n    <awc-navigation-rail-tab icon=\"draft\" label=\"Drafts\" value=\"drafts\" badge-value=\"2\"></awc-navigation-rail-tab>\n  </awc-navigation-rail>\n\n  <div style=\"flex: 1; display: flex; flex-direction: column;\">\n    <awc-search layout=\"docked\" trigger=\"bar\" full-width debounce=\"200\"\n               placeholder=\"Search mail\" input-aria-label=\"Search mail\">\n      <awc-list slot=\"results\" label=\"Search results\"></awc-list>\n    </awc-search>\n\n    <awc-list selection-mode=\"single-select\" label=\"Inbox conversations\">\n      <awc-list-item leading-avatar-name=\"Priya Raghavan\" headline=\"Priya Raghavan\"\n                    supporting-text=\"Q3 budget review — final numbers\" lines=\"2\">\n        <awc-status-dot label=\"Unread\" style=\"--md-status-dot-color: var(--md-sys-color-primary);\" inline></awc-status-dot>\n      </awc-list-item>\n      <awc-list-item leading-avatar-name=\"Sofia Lindqvist\" headline=\"Sofia Lindqvist\"\n                    supporting-text=\"Design tokens migration plan\" lines=\"2\"\n                    trailing-supporting-text=\"Yesterday\"></awc-list-item>\n    </awc-list>\n  </div>\n\n  <awc-side-sheet variant=\"standard\" side=\"end\" top-divider bottom-divider>\n    <p>Message body…</p>\n    <awc-split-button slot=\"actions\" id=\"reply-split\" icon=\"reply\" label=\"Reply\"\n                     menu-label=\"More reply options\" controls=\"reply-menu\"></awc-split-button>\n    <awc-button slot=\"actions\" variant=\"text\">Archive</awc-button>\n  </awc-side-sheet>\n</div>\n\n<awc-menu id=\"reply-menu\" anchor=\"reply-split\" placement=\"top-end\">\n  <awc-menu-item headline=\"Reply all\"></awc-menu-item>\n  <awc-menu-item headline=\"Forward\"></awc-menu-item>\n</awc-menu>\n\n<awc-snackbar action=\"Undo\"></awc-snackbar>",
         "language": "html",
         "filename": "inbox-shell.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-navigation-rail`",
+        "label": "`awc-navigation-rail`",
         "href": "/components/navigation-rail/"
       },
       {
-        "label": "`md-list`",
+        "label": "`awc-list`",
         "href": "/components/list/"
       },
       {
-        "label": "`md-status-dot`",
+        "label": "`awc-status-dot`",
         "href": "/components/status-dot/"
       },
       {
-        "label": "`md-search`",
+        "label": "`awc-search`",
         "href": "/components/search/"
       },
       {
-        "label": "`md-side-sheet`",
+        "label": "`awc-side-sheet`",
         "href": "/components/side-sheet/"
       },
       {
-        "label": "`md-split-button`",
+        "label": "`awc-split-button`",
         "href": "/components/split-button/"
       },
       {
-        "label": "`md-snackbar`",
+        "label": "`awc-snackbar`",
         "href": "/components/snackbar/"
       },
       {
-        "label": "`md-avatar`",
+        "label": "`awc-avatar`",
         "href": "/components/avatar/"
       },
       {
-        "label": "`md-menu`",
+        "label": "`awc-menu`",
         "href": "/components/menu/"
       },
       {
@@ -2491,42 +2491,42 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<md-segmented-button-set aria-label=\"Date range\" density=\"-1\">\n  <md-segmented-button value=\"7d\" label=\"7 days\" selected></md-segmented-button>\n  <md-segmented-button value=\"30d\" label=\"30 days\"></md-segmented-button>\n  <md-segmented-button value=\"90d\" label=\"90 days\"></md-segmented-button>\n</md-segmented-button-set>\n\n<md-tooltip text=\"Unique users with at least one session in the period\">\n  <md-card variant=\"outlined\" full-width>\n    <span>Active users</span>\n    <span>24,318</span>\n    <md-status-dot state=\"online\" label=\"Trending up\" inline></md-status-dot>\n    <span>+12.4% vs prior period</span>\n    <md-sparkline show-tooltip=\"false\" height=\"28px\" color=\"primary\"></md-sparkline>\n  </md-card>\n</md-tooltip>\n\n<md-area-chart label=\"Active users\" subtitle=\"Daily\" height=\"280px\"\n  loading loading-label=\"Loading active users\"></md-area-chart>\n<md-bar-chart label=\"Revenue\" subtitle=\"USD, by period\" stack=\"normal\" height=\"280px\"\n  loading loading-label=\"Loading revenue\"></md-bar-chart>",
+        "code": "<awc-segmented-button-set aria-label=\"Date range\" density=\"-1\">\n  <awc-segmented-button value=\"7d\" label=\"7 days\" selected></awc-segmented-button>\n  <awc-segmented-button value=\"30d\" label=\"30 days\"></awc-segmented-button>\n  <awc-segmented-button value=\"90d\" label=\"90 days\"></awc-segmented-button>\n</awc-segmented-button-set>\n\n<awc-tooltip text=\"Unique users with at least one session in the period\">\n  <awc-card variant=\"outlined\" full-width>\n    <span>Active users</span>\n    <span>24,318</span>\n    <awc-status-dot state=\"online\" label=\"Trending up\" inline></awc-status-dot>\n    <span>+12.4% vs prior period</span>\n    <awc-sparkline show-tooltip=\"false\" height=\"28px\" color=\"primary\"></awc-sparkline>\n  </awc-card>\n</awc-tooltip>\n\n<awc-area-chart label=\"Active users\" subtitle=\"Daily\" height=\"280px\"\n  loading loading-label=\"Loading active users\"></awc-area-chart>\n<awc-bar-chart label=\"Revenue\" subtitle=\"USD, by period\" stack=\"normal\" height=\"280px\"\n  loading loading-label=\"Loading revenue\"></awc-bar-chart>",
         "language": "html",
         "filename": "kpi-overview.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-card`",
+        "label": "`awc-card`",
         "href": "/components/card/"
       },
       {
-        "label": "`md-sparkline`",
+        "label": "`awc-sparkline`",
         "href": "/components/sparkline/"
       },
       {
-        "label": "`md-status-dot`",
+        "label": "`awc-status-dot`",
         "href": "/components/status-dot/"
       },
       {
-        "label": "`md-area-chart`",
+        "label": "`awc-area-chart`",
         "href": "/components/area-chart/"
       },
       {
-        "label": "`md-bar-chart`",
+        "label": "`awc-bar-chart`",
         "href": "/components/bar-chart/"
       },
       {
-        "label": "`md-segmented-button-set`",
+        "label": "`awc-segmented-button-set`",
         "href": "/components/segmented-button/"
       },
       {
-        "label": "`md-skeleton`",
+        "label": "`awc-skeleton`",
         "href": "/components/skeleton/"
       },
       {
-        "label": "`md-tooltip`",
+        "label": "`awc-tooltip`",
         "href": "/components/tooltip/"
       },
       {
@@ -2550,38 +2550,38 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<div style=\"display: flex; justify-content: space-between;\">\n  <h2>Running shoes</h2>\n  <md-button variant=\"tonal\" icon=\"tune\">Filters</md-button>\n</div>\n<div class=\"applied-filters\"><!-- removable md-chip per active filter --></div>\n<div class=\"product-grid\">\n  <md-card variant=\"outlined\">\n    <span>Nike</span>\n    <span>Pegasus 41</span>\n    <span>$130</span>\n  </md-card>\n  <!-- more cards … -->\n</div>\n\n<md-bottom-sheet headline=\"Filter products\" closeable top-divider bottom-divider>\n  <md-multi-select label=\"Brand\" placeholder=\"All brands\" clearable>\n    <md-select-option value=\"Nike\">Nike</md-select-option>\n    <md-select-option value=\"Adidas\">Adidas</md-select-option>\n  </md-multi-select>\n  <md-slider range min=\"100\" max=\"200\" step=\"5\" value-start=\"100\" value-end=\"200\"\n    label-start=\"Minimum price\" label-end=\"Maximum price\"></md-slider>\n  <md-chip variant=\"filter\" label=\"EU 40\"></md-chip>\n  <md-chip variant=\"filter\" label=\"EU 41\"></md-chip>\n  <md-segmented-button-set aria-label=\"Sort by\">\n    <md-segmented-button value=\"featured\" label=\"Featured\" selected></md-segmented-button>\n    <md-segmented-button value=\"price\" label=\"Price\"></md-segmented-button>\n    <md-segmented-button value=\"name\" label=\"Name\"></md-segmented-button>\n  </md-segmented-button-set>\n  <md-button slot=\"actions\" variant=\"text\">Reset</md-button>\n  <md-button slot=\"actions\" variant=\"filled\">Show 6 results</md-button>\n</md-bottom-sheet>",
+        "code": "<div style=\"display: flex; justify-content: space-between;\">\n  <h2>Running shoes</h2>\n  <awc-button variant=\"tonal\" icon=\"tune\">Filters</awc-button>\n</div>\n<div class=\"applied-filters\"><!-- removable awc-chip per active filter --></div>\n<div class=\"product-grid\">\n  <awc-card variant=\"outlined\">\n    <span>Nike</span>\n    <span>Pegasus 41</span>\n    <span>$130</span>\n  </awc-card>\n  <!-- more cards … -->\n</div>\n\n<awc-bottom-sheet headline=\"Filter products\" closeable top-divider bottom-divider>\n  <awc-multi-select label=\"Brand\" placeholder=\"All brands\" clearable>\n    <awc-select-option value=\"Nike\">Nike</awc-select-option>\n    <awc-select-option value=\"Adidas\">Adidas</awc-select-option>\n  </awc-multi-select>\n  <awc-slider range min=\"100\" max=\"200\" step=\"5\" value-start=\"100\" value-end=\"200\"\n    label-start=\"Minimum price\" label-end=\"Maximum price\"></awc-slider>\n  <awc-chip variant=\"filter\" label=\"EU 40\"></awc-chip>\n  <awc-chip variant=\"filter\" label=\"EU 41\"></awc-chip>\n  <awc-segmented-button-set aria-label=\"Sort by\">\n    <awc-segmented-button value=\"featured\" label=\"Featured\" selected></awc-segmented-button>\n    <awc-segmented-button value=\"price\" label=\"Price\"></awc-segmented-button>\n    <awc-segmented-button value=\"name\" label=\"Name\"></awc-segmented-button>\n  </awc-segmented-button-set>\n  <awc-button slot=\"actions\" variant=\"text\">Reset</awc-button>\n  <awc-button slot=\"actions\" variant=\"filled\">Show 6 results</awc-button>\n</awc-bottom-sheet>",
         "language": "html",
         "filename": "mobile-filter-sheet.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-card`",
+        "label": "`awc-card`",
         "href": "/components/card/"
       },
       {
-        "label": "`md-bottom-sheet`",
+        "label": "`awc-bottom-sheet`",
         "href": "/components/bottom-sheet/"
       },
       {
-        "label": "`md-multi-select`",
+        "label": "`awc-multi-select`",
         "href": "/components/multi-select/"
       },
       {
-        "label": "`md-slider`",
+        "label": "`awc-slider`",
         "href": "/components/slider/"
       },
       {
-        "label": "`md-chip`",
+        "label": "`awc-chip`",
         "href": "/components/chip/"
       },
       {
-        "label": "`md-segmented-button-set`",
+        "label": "`awc-segmented-button-set`",
         "href": "/components/segmented-button/"
       },
       {
-        "label": "`md-button`",
+        "label": "`awc-button`",
         "href": "/components/button/"
       },
       {
@@ -2609,46 +2609,46 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<div style=\"display: flex; align-items: center; justify-content: space-between;\">\n  <span>Moderation queue</span>\n  <span style=\"position: relative;\">Pending<md-badge value=\"4\"></md-badge></span>\n</div>\n\n<md-card variant=\"outlined\" full-width>\n  <div style=\"display: flex; align-items: center; gap: 12px;\">\n    <md-avatar initials=\"PD\"></md-avatar>\n    <div>\n      <span>Priya Desai</span>\n      <span>Reported @glowdeals · 12 min ago · Report #4821</span>\n    </div>\n  </div>\n  <blockquote>\"FINAL HOURS!! Send a $50 gift card code to claim your prize before midnight.\"</blockquote>\n  <div role=\"group\" aria-label=\"Report reasons\">\n    <md-chip variant=\"assist\" label=\"Scam or fraud\" color=\"error\"></md-chip>\n    <md-chip variant=\"assist\" label=\"Spam\" color=\"warning\"></md-chip>\n  </div>\n  <md-meter label=\"Model confidence — high\" value=\"94\" color=\"error\" show-label show-value></md-meter>\n  <md-divider></md-divider>\n  <md-segmented-button-set aria-label=\"Verdict\">\n    <md-segmented-button value=\"approve\" label=\"Approve\"></md-segmented-button>\n    <md-segmented-button value=\"escalate\" label=\"Escalate\"></md-segmented-button>\n    <md-segmented-button value=\"remove\" label=\"Remove\"></md-segmented-button>\n  </md-segmented-button-set>\n  <md-button variant=\"filled\" disabled>Submit verdict</md-button>\n  <md-split-button id=\"remove-split\" variant=\"filled\" label=\"Remove post\"\n    menu-label=\"More removal options\" controls=\"remove-menu\"></md-split-button>\n  <md-menu id=\"remove-menu\" anchor=\"remove-split\" placement=\"bottom-end\">\n    <md-menu-item headline=\"Remove and warn author\"></md-menu-item>\n    <md-menu-item headline=\"Remove and ban author\"></md-menu-item>\n  </md-menu>\n</md-card>\n\n<md-snackbar></md-snackbar>",
+        "code": "<div style=\"display: flex; align-items: center; justify-content: space-between;\">\n  <span>Moderation queue</span>\n  <span style=\"position: relative;\">Pending<awc-badge value=\"4\"></awc-badge></span>\n</div>\n\n<awc-card variant=\"outlined\" full-width>\n  <div style=\"display: flex; align-items: center; gap: 12px;\">\n    <awc-avatar initials=\"PD\"></awc-avatar>\n    <div>\n      <span>Priya Desai</span>\n      <span>Reported @glowdeals · 12 min ago · Report #4821</span>\n    </div>\n  </div>\n  <blockquote>\"FINAL HOURS!! Send a $50 gift card code to claim your prize before midnight.\"</blockquote>\n  <div role=\"group\" aria-label=\"Report reasons\">\n    <awc-chip variant=\"assist\" label=\"Scam or fraud\" color=\"error\"></awc-chip>\n    <awc-chip variant=\"assist\" label=\"Spam\" color=\"warning\"></awc-chip>\n  </div>\n  <awc-meter label=\"Model confidence — high\" value=\"94\" color=\"error\" show-label show-value></awc-meter>\n  <awc-divider></awc-divider>\n  <awc-segmented-button-set aria-label=\"Verdict\">\n    <awc-segmented-button value=\"approve\" label=\"Approve\"></awc-segmented-button>\n    <awc-segmented-button value=\"escalate\" label=\"Escalate\"></awc-segmented-button>\n    <awc-segmented-button value=\"remove\" label=\"Remove\"></awc-segmented-button>\n  </awc-segmented-button-set>\n  <awc-button variant=\"filled\" disabled>Submit verdict</awc-button>\n  <awc-split-button id=\"remove-split\" variant=\"filled\" label=\"Remove post\"\n    menu-label=\"More removal options\" controls=\"remove-menu\"></awc-split-button>\n  <awc-menu id=\"remove-menu\" anchor=\"remove-split\" placement=\"bottom-end\">\n    <awc-menu-item headline=\"Remove and warn author\"></awc-menu-item>\n    <awc-menu-item headline=\"Remove and ban author\"></awc-menu-item>\n  </awc-menu>\n</awc-card>\n\n<awc-snackbar></awc-snackbar>",
         "language": "html",
         "filename": "moderation-queue.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-card`",
+        "label": "`awc-card`",
         "href": "/components/card/"
       },
       {
-        "label": "`md-avatar`",
+        "label": "`awc-avatar`",
         "href": "/components/avatar/"
       },
       {
-        "label": "`md-chip`",
+        "label": "`awc-chip`",
         "href": "/components/chip/"
       },
       {
-        "label": "`md-meter`",
+        "label": "`awc-meter`",
         "href": "/components/meter/"
       },
       {
-        "label": "`md-segmented-button-set`",
+        "label": "`awc-segmented-button-set`",
         "href": "/components/segmented-button/"
       },
       {
-        "label": "`md-split-button`",
+        "label": "`awc-split-button`",
         "href": "/components/split-button/"
       },
       {
-        "label": "`md-snackbar`",
+        "label": "`awc-snackbar`",
         "href": "/components/snackbar/"
       },
       {
-        "label": "`md-badge`",
+        "label": "`awc-badge`",
         "href": "/components/badge/"
       },
       {
-        "label": "`md-menu`",
+        "label": "`awc-menu`",
         "href": "/components/menu/"
       },
       {
@@ -2672,38 +2672,38 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<div style=\"display: flex; align-items: center; gap: 12px;\">\n  <span id=\"mute-label\">Mute all notifications</span>\n  <md-chip color=\"warning\" appearance=\"filled\" label=\"Notifications paused\" hidden></md-chip>\n  <md-switch aria-labelledby=\"mute-label\" icons></md-switch>\n</div>\n\n<md-accordion heading-level=\"3\" default-expanded=\"0\">\n  <md-accordion-item headline=\"Product\" supporting-text=\"3 of 6 channels on\" icon=\"rocket_launch\">\n    <div role=\"group\" aria-label=\"Product notification channels\">\n      <!-- one grid row per notification type; every switch is named by\n           its row label AND its column header -->\n      <span id=\"p-em\">Email</span> <span id=\"p-pu\">Push</span> <span id=\"p-sm\">SMS</span>\n      <span id=\"p-feat\">Feature announcements</span>\n      <md-switch selected aria-labelledby=\"p-feat p-em\"></md-switch>\n      <md-switch selected aria-labelledby=\"p-feat p-pu\"></md-switch>\n      <md-switch aria-labelledby=\"p-feat p-sm\"></md-switch>\n    </div>\n  </md-accordion-item>\n  <!-- Billing and Security items follow the same shape -->\n</md-accordion>\n\n<md-multi-select label=\"Weekly digest topics\" clearable\n  supporting-text=\"Bundled into one summary email every Monday at 09:00\">\n  <md-select-option value=\"releases\" selected>Release notes</md-select-option>\n  <md-select-option value=\"advisories\" selected>Security advisories</md-select-option>\n  <md-select-option value=\"roadmap\">Roadmap updates</md-select-option>\n</md-multi-select>\n\n<md-time-picker label=\"Start\" name=\"quiet_start\" format=\"24h\" value=\"22:00\" minute-step=\"15\"></md-time-picker>\n<md-time-picker label=\"End\" name=\"quiet_end\" format=\"24h\" value=\"07:00\" minute-step=\"15\"></md-time-picker>\n\n<md-button variant=\"filled\">Save preferences</md-button>\n<md-snackbar closeable></md-snackbar>",
+        "code": "<div style=\"display: flex; align-items: center; gap: 12px;\">\n  <span id=\"mute-label\">Mute all notifications</span>\n  <awc-chip color=\"warning\" appearance=\"filled\" label=\"Notifications paused\" hidden></awc-chip>\n  <awc-switch aria-labelledby=\"mute-label\" icons></awc-switch>\n</div>\n\n<awc-accordion heading-level=\"3\" default-expanded=\"0\">\n  <awc-accordion-item headline=\"Product\" supporting-text=\"3 of 6 channels on\" icon=\"rocket_launch\">\n    <div role=\"group\" aria-label=\"Product notification channels\">\n      <!-- one grid row per notification type; every switch is named by\n           its row label AND its column header -->\n      <span id=\"p-em\">Email</span> <span id=\"p-pu\">Push</span> <span id=\"p-sm\">SMS</span>\n      <span id=\"p-feat\">Feature announcements</span>\n      <awc-switch selected aria-labelledby=\"p-feat p-em\"></awc-switch>\n      <awc-switch selected aria-labelledby=\"p-feat p-pu\"></awc-switch>\n      <awc-switch aria-labelledby=\"p-feat p-sm\"></awc-switch>\n    </div>\n  </awc-accordion-item>\n  <!-- Billing and Security items follow the same shape -->\n</awc-accordion>\n\n<awc-multi-select label=\"Weekly digest topics\" clearable\n  supporting-text=\"Bundled into one summary email every Monday at 09:00\">\n  <awc-select-option value=\"releases\" selected>Release notes</awc-select-option>\n  <awc-select-option value=\"advisories\" selected>Security advisories</awc-select-option>\n  <awc-select-option value=\"roadmap\">Roadmap updates</awc-select-option>\n</awc-multi-select>\n\n<awc-time-picker label=\"Start\" name=\"quiet_start\" format=\"24h\" value=\"22:00\" minute-step=\"15\"></awc-time-picker>\n<awc-time-picker label=\"End\" name=\"quiet_end\" format=\"24h\" value=\"07:00\" minute-step=\"15\"></awc-time-picker>\n\n<awc-button variant=\"filled\">Save preferences</awc-button>\n<awc-snackbar closeable></awc-snackbar>",
         "language": "html",
         "filename": "notification-preferences.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-accordion`",
+        "label": "`awc-accordion`",
         "href": "/components/accordion/"
       },
       {
-        "label": "`md-switch`",
+        "label": "`awc-switch`",
         "href": "/components/switch/"
       },
       {
-        "label": "`md-multi-select`",
+        "label": "`awc-multi-select`",
         "href": "/components/multi-select/"
       },
       {
-        "label": "`md-time-picker`",
+        "label": "`awc-time-picker`",
         "href": "/components/time-picker/"
       },
       {
-        "label": "`md-chip`",
+        "label": "`awc-chip`",
         "href": "/components/chip/"
       },
       {
-        "label": "`md-snackbar`",
+        "label": "`awc-snackbar`",
         "href": "/components/snackbar/"
       },
       {
-        "label": "`md-button`",
+        "label": "`awc-button`",
         "href": "/components/button/"
       },
       {
@@ -2727,34 +2727,34 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<div class=\"order-status\">\n  <header>\n    <h2>Order #48213</h2>\n    <md-chip label=\"In transit\" color=\"info\" appearance=\"filled\"></md-chip>\n    <span style=\"position: relative; display: inline-flex;\">\n      <md-status-dot state=\"online\" live label=\"Carrier feed live\"></md-status-dot>\n    </span>\n  </header>\n\n  <md-meter label=\"Route progress — Bucharest to Cluj-Napoca\"\n    max=\"449\" value=\"302\" value-text=\"302 km of 449 km\"\n    show-label show-value></md-meter>\n\n  <md-stepper orientation=\"vertical\" nav=\"false\" auto-complete=\"false\"\n    active=\"2\" label=\"Shipment timeline\">\n    <md-step label=\"Order placed\" description=\"Mon 18 Aug, 09:14\" completed editable>\n      Payment confirmed. Two items reserved at the Bucharest warehouse.\n    </md-step>\n    <md-step label=\"Packed\" description=\"Mon 18 Aug, 16:40\" completed editable>\n      Sealed in one parcel and handed to Curier Express.\n    </md-step>\n    <md-step label=\"In transit\" description=\"Last scan: Sibiu hub, 07:52\">\n      Departed the Sibiu sorting hub on line-haul RO-114.\n    </md-step>\n    <md-step label=\"Out for delivery\" description=\"Estimated Wed 20 Aug\"></md-step>\n    <md-step label=\"Delivered\" description=\"Signature required\"></md-step>\n  </md-stepper>\n\n  <md-button variant=\"outlined\">Contact support</md-button>\n</div>\n\n<md-side-sheet variant=\"modal\" headline=\"Delivery support\" detached top-divider bottom-divider>\n  <md-list>\n    <md-list-item type=\"link\" href=\"tel:+40723118402\" leading-icon=\"call\"\n      headline=\"Call the courier\" supporting-text=\"Andrei V. — +40 723 118 402\"></md-list-item>\n    <md-list-item type=\"link\" href=\"mailto:support@curierexpress.ro\" leading-icon=\"mail\"\n      headline=\"Email support\" supporting-text=\"Replies within one business day\"></md-list-item>\n    <md-list-item type=\"button\" leading-icon=\"report\"\n      headline=\"Report a problem\" supporting-text=\"Damaged, delayed, or missing parcel\"></md-list-item>\n  </md-list>\n  <md-button slot=\"actions\" variant=\"text\">Done</md-button>\n</md-side-sheet>",
+        "code": "<div class=\"order-status\">\n  <header>\n    <h2>Order #48213</h2>\n    <awc-chip label=\"In transit\" color=\"info\" appearance=\"filled\"></awc-chip>\n    <span style=\"position: relative; display: inline-flex;\">\n      <awc-status-dot state=\"online\" live label=\"Carrier feed live\"></awc-status-dot>\n    </span>\n  </header>\n\n  <awc-meter label=\"Route progress — Bucharest to Cluj-Napoca\"\n    max=\"449\" value=\"302\" value-text=\"302 km of 449 km\"\n    show-label show-value></awc-meter>\n\n  <awc-stepper orientation=\"vertical\" nav=\"false\" auto-complete=\"false\"\n    active=\"2\" label=\"Shipment timeline\">\n    <awc-step label=\"Order placed\" description=\"Mon 18 Aug, 09:14\" completed editable>\n      Payment confirmed. Two items reserved at the Bucharest warehouse.\n    </awc-step>\n    <awc-step label=\"Packed\" description=\"Mon 18 Aug, 16:40\" completed editable>\n      Sealed in one parcel and handed to Curier Express.\n    </awc-step>\n    <awc-step label=\"In transit\" description=\"Last scan: Sibiu hub, 07:52\">\n      Departed the Sibiu sorting hub on line-haul RO-114.\n    </awc-step>\n    <awc-step label=\"Out for delivery\" description=\"Estimated Wed 20 Aug\"></awc-step>\n    <awc-step label=\"Delivered\" description=\"Signature required\"></awc-step>\n  </awc-stepper>\n\n  <awc-button variant=\"outlined\">Contact support</awc-button>\n</div>\n\n<awc-side-sheet variant=\"modal\" headline=\"Delivery support\" detached top-divider bottom-divider>\n  <awc-list>\n    <awc-list-item type=\"link\" href=\"tel:+40723118402\" leading-icon=\"call\"\n      headline=\"Call the courier\" supporting-text=\"Andrei V. — +40 723 118 402\"></awc-list-item>\n    <awc-list-item type=\"link\" href=\"mailto:support@curierexpress.ro\" leading-icon=\"mail\"\n      headline=\"Email support\" supporting-text=\"Replies within one business day\"></awc-list-item>\n    <awc-list-item type=\"button\" leading-icon=\"report\"\n      headline=\"Report a problem\" supporting-text=\"Damaged, delayed, or missing parcel\"></awc-list-item>\n  </awc-list>\n  <awc-button slot=\"actions\" variant=\"text\">Done</awc-button>\n</awc-side-sheet>",
         "language": "html",
         "filename": "order-tracking.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-stepper`",
+        "label": "`awc-stepper`",
         "href": "/components/stepper/"
       },
       {
-        "label": "`md-chip`",
+        "label": "`awc-chip`",
         "href": "/components/chip/"
       },
       {
-        "label": "`md-status-dot`",
+        "label": "`awc-status-dot`",
         "href": "/components/status-dot/"
       },
       {
-        "label": "`md-meter`",
+        "label": "`awc-meter`",
         "href": "/components/meter/"
       },
       {
-        "label": "`md-side-sheet`",
+        "label": "`awc-side-sheet`",
         "href": "/components/side-sheet/"
       },
       {
-        "label": "`md-list`",
+        "label": "`awc-list`",
         "href": "/components/list/"
       },
       {
@@ -2772,48 +2772,48 @@ export const guides = [
     "route": "/recipes/org-chart-explorer/",
     "section": "examples",
     "title": "Org chart explorer",
-    "summary": "Build a searchable people directory with md-organization-chart, highlighted matches, profile details, contact actions, and breadcrumb reporting lines.",
+    "summary": "Build a searchable people directory with awc-organization-chart, highlighted matches, profile details, contact actions, and breadcrumb reporting lines.",
     "source": "apps/docs/src/content/docs/recipes/org-chart-explorer.mdx",
     "steps": [
       {
         "title": "Build the workflow",
-        "body": "Build a searchable people directory with md-organization-chart, highlighted matches, profile details, contact actions, and breadcrumb reporting lines."
+        "body": "Build a searchable people directory with awc-organization-chart, highlighted matches, profile details, contact actions, and breadcrumb reporting lines."
       },
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<md-search id=\"people-search\" layout=\"docked\" trigger=\"bar\" full-width\n  debounce=\"200\" placeholder=\"Search people and roles\"\n  results-label=\"{count} people found\"\n  no-results-label=\"No one matches that search\">\n  <div slot=\"results\" id=\"people-results\"></div>\n</md-search>\n\n<md-organization-chart id=\"org\" selection-mode=\"single\"\n  label=\"Meridian Robotics reporting structure\">\n  <div slot=\"empty\">No people loaded.</div>\n</md-organization-chart>\n\n<md-side-sheet id=\"profile\" variant=\"modal\" headline=\"Profile\">\n  <span style=\"position: relative; display: inline-block;\">\n    <md-avatar id=\"profile-avatar\" size=\"large\"></md-avatar>\n    <md-badge id=\"report-count\"></md-badge>\n  </span>\n  <md-breadcrumbs id=\"reporting-line\" label=\"Reporting line\" separator=\"›\"></md-breadcrumbs>\n  <md-chip id=\"email-chip\" variant=\"assist\" icon=\"mail\"></md-chip>\n  <md-chip id=\"phone-chip\" variant=\"assist\" icon=\"call\"></md-chip>\n</md-side-sheet>",
+        "code": "<awc-search id=\"people-search\" layout=\"docked\" trigger=\"bar\" full-width\n  debounce=\"200\" placeholder=\"Search people and roles\"\n  results-label=\"{count} people found\"\n  no-results-label=\"No one matches that search\">\n  <div slot=\"results\" id=\"people-results\"></div>\n</awc-search>\n\n<awc-organization-chart id=\"org\" selection-mode=\"single\"\n  label=\"Meridian Robotics reporting structure\">\n  <div slot=\"empty\">No people loaded.</div>\n</awc-organization-chart>\n\n<awc-side-sheet id=\"profile\" variant=\"modal\" headline=\"Profile\">\n  <span style=\"position: relative; display: inline-block;\">\n    <awc-avatar id=\"profile-avatar\" size=\"large\"></awc-avatar>\n    <awc-badge id=\"report-count\"></awc-badge>\n  </span>\n  <awc-breadcrumbs id=\"reporting-line\" label=\"Reporting line\" separator=\"›\"></awc-breadcrumbs>\n  <awc-chip id=\"email-chip\" variant=\"assist\" icon=\"mail\"></awc-chip>\n  <awc-chip id=\"phone-chip\" variant=\"assist\" icon=\"call\"></awc-chip>\n</awc-side-sheet>",
         "language": "html",
         "filename": "org-chart-explorer.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-organization-chart`",
+        "label": "`awc-organization-chart`",
         "href": "/components/organization-chart/"
       },
       {
-        "label": "`md-search`",
+        "label": "`awc-search`",
         "href": "/components/search/"
       },
       {
-        "label": "`md-side-sheet`",
+        "label": "`awc-side-sheet`",
         "href": "/components/side-sheet/"
       },
       {
-        "label": "`md-avatar`",
+        "label": "`awc-avatar`",
         "href": "/components/avatar/"
       },
       {
-        "label": "`md-badge`",
+        "label": "`awc-badge`",
         "href": "/components/badge/"
       },
       {
-        "label": "`md-chip`",
+        "label": "`awc-chip`",
         "href": "/components/chip/"
       },
       {
-        "label": "`md-breadcrumbs`",
+        "label": "`awc-breadcrumbs`",
         "href": "/components/breadcrumbs/"
       },
       {
@@ -2837,50 +2837,50 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<div class=\"portfolio\">\n  <header>\n    <span>Portfolio value</span>\n    <strong>$108,136.40</strong>\n    <md-chip variant=\"assist\" appearance=\"filled\" color=\"success\" label=\"+$1,142.18 today\"></md-chip>\n    <md-status-dot state=\"online\" size=\"small\" inline></md-status-dot>\n    NYSE — Market open\n    <md-segmented-button-set aria-label=\"Chart range\">\n      <md-segmented-button value=\"1w\" label=\"1W\" selected></md-segmented-button>\n      <md-segmented-button value=\"1m\" label=\"1M\"></md-segmented-button>\n      <md-segmented-button value=\"1y\" label=\"1Y\"></md-segmented-button>\n    </md-segmented-button-set>\n  </header>\n\n  <md-line-chart area curve=\"monotone\" legend=\"none\" height=\"240px\"\n    summary=\"Portfolio value over the selected range.\"></md-line-chart>\n\n  <md-table-container>\n    <md-table label=\"Holdings\" column-template=\"1.1fr 0.8fr 1fr 0.9fr 0.9fr 0.7fr\" min-width=\"640px\">\n      <md-table-head>\n        <md-table-row rowgroup=\"head\">\n          <md-table-cell head scope=\"col\">Symbol</md-table-cell>\n          <md-table-cell head scope=\"col\" numeric>Last</md-table-cell>\n          <md-table-cell head scope=\"col\">7 days</md-table-cell>\n          <md-table-cell head scope=\"col\" numeric>Value</md-table-cell>\n          <md-table-cell head scope=\"col\">Gain/loss</md-table-cell>\n          <md-table-cell head scope=\"col\"></md-table-cell>\n        </md-table-row>\n      </md-table-head>\n      <md-table-body>\n        <md-table-row value=\"AAPL\">\n          <md-table-cell><strong>AAPL</strong> Apple Inc.</md-table-cell>\n          <md-table-cell numeric>$232.10</md-table-cell>\n          <md-table-cell><md-sparkline color=\"success\" show-tooltip=\"false\" height=\"24px\"></md-sparkline></md-table-cell>\n          <md-table-cell numeric>$9,284.00</md-table-cell>\n          <md-table-cell><md-chip variant=\"assist\" appearance=\"filled\" color=\"success\" label=\"+18.4%\"></md-chip></md-table-cell>\n          <md-table-cell><md-button variant=\"text\">Trade</md-button></md-table-cell>\n        </md-table-row>\n      </md-table-body>\n    </md-table>\n  </md-table-container>\n</div>\n\n<md-bottom-sheet headline=\"Trade AAPL\" closeable bottom-divider>\n  <md-segmented-button-set aria-label=\"Order side\">\n    <md-segmented-button value=\"buy\" label=\"Buy\" selected></md-segmented-button>\n    <md-segmented-button value=\"sell\" label=\"Sell\"></md-segmented-button>\n  </md-segmented-button-set>\n  <md-number-field name=\"shares\" label=\"Shares\" min=\"1\" max=\"53\" step=\"1\" value=\"10\"\n    supporting-text=\"Market order — executes at the next available price\"></md-number-field>\n  <md-slider aria-label=\"Shares\" min=\"1\" max=\"53\" step=\"1\" value=\"10\" value-indicator></md-slider>\n  <md-button slot=\"actions\" variant=\"text\">Cancel</md-button>\n  <md-button slot=\"actions\" variant=\"filled\">Buy 10 AAPL</md-button>\n</md-bottom-sheet>",
+        "code": "<div class=\"portfolio\">\n  <header>\n    <span>Portfolio value</span>\n    <strong>$108,136.40</strong>\n    <awc-chip variant=\"assist\" appearance=\"filled\" color=\"success\" label=\"+$1,142.18 today\"></awc-chip>\n    <awc-status-dot state=\"online\" size=\"small\" inline></awc-status-dot>\n    NYSE — Market open\n    <awc-segmented-button-set aria-label=\"Chart range\">\n      <awc-segmented-button value=\"1w\" label=\"1W\" selected></awc-segmented-button>\n      <awc-segmented-button value=\"1m\" label=\"1M\"></awc-segmented-button>\n      <awc-segmented-button value=\"1y\" label=\"1Y\"></awc-segmented-button>\n    </awc-segmented-button-set>\n  </header>\n\n  <awc-line-chart area curve=\"monotone\" legend=\"none\" height=\"240px\"\n    summary=\"Portfolio value over the selected range.\"></awc-line-chart>\n\n  <awc-table-container>\n    <awc-table label=\"Holdings\" column-template=\"1.1fr 0.8fr 1fr 0.9fr 0.9fr 0.7fr\" min-width=\"640px\">\n      <awc-table-head>\n        <awc-table-row rowgroup=\"head\">\n          <awc-table-cell head scope=\"col\">Symbol</awc-table-cell>\n          <awc-table-cell head scope=\"col\" numeric>Last</awc-table-cell>\n          <awc-table-cell head scope=\"col\">7 days</awc-table-cell>\n          <awc-table-cell head scope=\"col\" numeric>Value</awc-table-cell>\n          <awc-table-cell head scope=\"col\">Gain/loss</awc-table-cell>\n          <awc-table-cell head scope=\"col\"></awc-table-cell>\n        </awc-table-row>\n      </awc-table-head>\n      <awc-table-body>\n        <awc-table-row value=\"AAPL\">\n          <awc-table-cell><strong>AAPL</strong> Apple Inc.</awc-table-cell>\n          <awc-table-cell numeric>$232.10</awc-table-cell>\n          <awc-table-cell><awc-sparkline color=\"success\" show-tooltip=\"false\" height=\"24px\"></awc-sparkline></awc-table-cell>\n          <awc-table-cell numeric>$9,284.00</awc-table-cell>\n          <awc-table-cell><awc-chip variant=\"assist\" appearance=\"filled\" color=\"success\" label=\"+18.4%\"></awc-chip></awc-table-cell>\n          <awc-table-cell><awc-button variant=\"text\">Trade</awc-button></awc-table-cell>\n        </awc-table-row>\n      </awc-table-body>\n    </awc-table>\n  </awc-table-container>\n</div>\n\n<awc-bottom-sheet headline=\"Trade AAPL\" closeable bottom-divider>\n  <awc-segmented-button-set aria-label=\"Order side\">\n    <awc-segmented-button value=\"buy\" label=\"Buy\" selected></awc-segmented-button>\n    <awc-segmented-button value=\"sell\" label=\"Sell\"></awc-segmented-button>\n  </awc-segmented-button-set>\n  <awc-number-field name=\"shares\" label=\"Shares\" min=\"1\" max=\"53\" step=\"1\" value=\"10\"\n    supporting-text=\"Market order — executes at the next available price\"></awc-number-field>\n  <awc-slider aria-label=\"Shares\" min=\"1\" max=\"53\" step=\"1\" value=\"10\" value-indicator></awc-slider>\n  <awc-button slot=\"actions\" variant=\"text\">Cancel</awc-button>\n  <awc-button slot=\"actions\" variant=\"filled\">Buy 10 AAPL</awc-button>\n</awc-bottom-sheet>",
         "language": "html",
         "filename": "portfolio-markets.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-line-chart`",
+        "label": "`awc-line-chart`",
         "href": "/components/line-chart/"
       },
       {
-        "label": "`md-segmented-button-set`",
+        "label": "`awc-segmented-button-set`",
         "href": "/components/segmented-button/"
       },
       {
-        "label": "`md-sparkline`",
+        "label": "`awc-sparkline`",
         "href": "/components/sparkline/"
       },
       {
-        "label": "`md-chip`",
+        "label": "`awc-chip`",
         "href": "/components/chip/"
       },
       {
-        "label": "`md-status-dot`",
+        "label": "`awc-status-dot`",
         "href": "/components/status-dot/"
       },
       {
-        "label": "`md-bottom-sheet`",
+        "label": "`awc-bottom-sheet`",
         "href": "/components/bottom-sheet/"
       },
       {
-        "label": "`md-number-field`",
+        "label": "`awc-number-field`",
         "href": "/components/number-field/"
       },
       {
-        "label": "`md-slider`",
+        "label": "`awc-slider`",
         "href": "/components/slider/"
       },
       {
-        "label": "`md-table`",
+        "label": "`awc-table`",
         "href": "/components/table/"
       },
       {
-        "label": "`md-button`",
+        "label": "`awc-button`",
         "href": "/components/button/"
       },
       {
@@ -2908,38 +2908,38 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<md-segmented-button-set aria-label=\"Billing period\">\n  <md-segmented-button value=\"monthly\" label=\"Monthly\" selected></md-segmented-button>\n  <md-segmented-button value=\"annual\" label=\"Annual\"></md-segmented-button>\n</md-segmented-button-set>\n\n<md-card variant=\"outlined\" style=\"position: relative;\">\n  <md-badge icon=\"star\"\n    style=\"--md-badge-offset-x: -14px; --md-badge-offset-y: 14px;\"></md-badge>\n  <h3>Pro · Most popular</h3>\n  <p><strong>$49</strong> per month, billed monthly</p>\n  <div role=\"group\" aria-label=\"Pro plan highlights\">\n    <md-chip variant=\"assist\" label=\"SSO\"></md-chip>\n    <md-chip variant=\"assist\" label=\"Priority support\"></md-chip>\n  </div>\n  <md-button variant=\"filled\" full-width>Choose Pro</md-button>\n</md-card>\n\n<md-table-container variant=\"outlined\">\n  <md-table column-template=\"1.5fr 1fr 1fr 1fr\" label=\"Plan comparison\" striped>\n    <md-table-head>\n      <md-table-row rowgroup=\"head\">\n        <md-table-cell head scope=\"col\">Feature</md-table-cell>\n        <md-table-cell head scope=\"col\" align=\"center\">Pro</md-table-cell>\n      </md-table-row>\n    </md-table-head>\n    <md-table-body>\n      <md-table-row value=\"sla\">\n        <md-table-cell head scope=\"row\">\n          <md-tooltip text=\"Measured per calendar month; credits apply automatically.\">\n            <span tabindex=\"0\">Uptime SLA</span>\n          </md-tooltip>\n        </md-table-cell>\n        <md-table-cell align=\"center\">99.9%</md-table-cell>\n      </md-table-row>\n    </md-table-body>\n  </md-table>\n</md-table-container>\n\n<md-accordion exclusive heading-level=\"3\" variant=\"outlined\">\n  <md-accordion-item headline=\"Can I change plans later?\">\n    <p>Yes — upgrades apply immediately and are prorated.</p>\n  </md-accordion-item>\n</md-accordion>",
+        "code": "<awc-segmented-button-set aria-label=\"Billing period\">\n  <awc-segmented-button value=\"monthly\" label=\"Monthly\" selected></awc-segmented-button>\n  <awc-segmented-button value=\"annual\" label=\"Annual\"></awc-segmented-button>\n</awc-segmented-button-set>\n\n<awc-card variant=\"outlined\" style=\"position: relative;\">\n  <awc-badge icon=\"star\"\n    style=\"--md-badge-offset-x: -14px; --md-badge-offset-y: 14px;\"></awc-badge>\n  <h3>Pro · Most popular</h3>\n  <p><strong>$49</strong> per month, billed monthly</p>\n  <div role=\"group\" aria-label=\"Pro plan highlights\">\n    <awc-chip variant=\"assist\" label=\"SSO\"></awc-chip>\n    <awc-chip variant=\"assist\" label=\"Priority support\"></awc-chip>\n  </div>\n  <awc-button variant=\"filled\" full-width>Choose Pro</awc-button>\n</awc-card>\n\n<awc-table-container variant=\"outlined\">\n  <awc-table column-template=\"1.5fr 1fr 1fr 1fr\" label=\"Plan comparison\" striped>\n    <awc-table-head>\n      <awc-table-row rowgroup=\"head\">\n        <awc-table-cell head scope=\"col\">Feature</awc-table-cell>\n        <awc-table-cell head scope=\"col\" align=\"center\">Pro</awc-table-cell>\n      </awc-table-row>\n    </awc-table-head>\n    <awc-table-body>\n      <awc-table-row value=\"sla\">\n        <awc-table-cell head scope=\"row\">\n          <awc-tooltip text=\"Measured per calendar month; credits apply automatically.\">\n            <span tabindex=\"0\">Uptime SLA</span>\n          </awc-tooltip>\n        </awc-table-cell>\n        <awc-table-cell align=\"center\">99.9%</awc-table-cell>\n      </awc-table-row>\n    </awc-table-body>\n  </awc-table>\n</awc-table-container>\n\n<awc-accordion exclusive heading-level=\"3\" variant=\"outlined\">\n  <awc-accordion-item headline=\"Can I change plans later?\">\n    <p>Yes — upgrades apply immediately and are prorated.</p>\n  </awc-accordion-item>\n</awc-accordion>",
         "language": "html",
         "filename": "pricing-page.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-segmented-button-set`",
+        "label": "`awc-segmented-button-set`",
         "href": "/components/segmented-button/"
       },
       {
-        "label": "`md-card`",
+        "label": "`awc-card`",
         "href": "/components/card/"
       },
       {
-        "label": "`md-badge`",
+        "label": "`awc-badge`",
         "href": "/components/badge/"
       },
       {
-        "label": "`md-chip`",
+        "label": "`awc-chip`",
         "href": "/components/chip/"
       },
       {
-        "label": "`md-table`",
+        "label": "`awc-table`",
         "href": "/components/table/"
       },
       {
-        "label": "`md-tooltip`",
+        "label": "`awc-tooltip`",
         "href": "/components/tooltip/"
       },
       {
-        "label": "`md-accordion`",
+        "label": "`awc-accordion`",
         "href": "/components/accordion/"
       },
       {
@@ -2967,38 +2967,38 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<!-- Aggregate score -->\n<md-rating value=\"4.5\" precision=\"0.5\" readonly rating-label=\"Average rating 4.4 out of 5\"></md-rating>\n<md-meter label=\"5 stars\" value=\"82\" max=\"128\" value-text=\"82 reviews\" show-label show-value thickness=\"6\"></md-meter>\n<md-meter label=\"4 stars\" value=\"29\" max=\"128\" value-text=\"29 reviews\" show-label show-value thickness=\"6\"></md-meter>\n\n<!-- Write a review -->\n<form>\n  <md-rating name=\"score\" size=\"lg\" rating-label=\"Rate this product\"></md-rating>\n  <md-text-field name=\"body\" label=\"Your review\" multiline=\"auto-grow\" rows=\"3\"\n    max-length=\"500\" supporting-text=\"What worked, what didn't — be specific.\"\n    variant=\"outlined\"></md-text-field>\n  <md-button type=\"submit\" variant=\"filled\">Post review</md-button>\n</form>\n\n<!-- Sort + review list -->\n<md-segmented-button-set aria-label=\"Sort reviews\">\n  <md-segmented-button value=\"recent\" label=\"Most recent\" selected></md-segmented-button>\n  <md-segmented-button value=\"helpful\" label=\"Most helpful\"></md-segmented-button>\n</md-segmented-button-set>\n<md-list label=\"Customer reviews\">\n  <md-list-item supporting-text=\"Battery lasted my whole work week on one charge.\"\n    trailing-supporting-text=\"Aug 18\">\n    <md-avatar slot=\"leading\" initials=\"MI\"></md-avatar>\n    <span slot=\"headline\">Mara Ionescu\n      <md-chip variant=\"assist\" appearance=\"outlined\" color=\"success\" icon=\"verified\"\n        label=\"Verified purchase\" density=\"-2\"></md-chip>\n    </span>\n    <md-rating slot=\"overline\" readonly size=\"xs\" value=\"5\" rating-label=\"Rated 5 out of 5\"></md-rating>\n  </md-list-item>\n</md-list>",
+        "code": "<!-- Aggregate score -->\n<awc-rating value=\"4.5\" precision=\"0.5\" readonly rating-label=\"Average rating 4.4 out of 5\"></awc-rating>\n<awc-meter label=\"5 stars\" value=\"82\" max=\"128\" value-text=\"82 reviews\" show-label show-value thickness=\"6\"></awc-meter>\n<awc-meter label=\"4 stars\" value=\"29\" max=\"128\" value-text=\"29 reviews\" show-label show-value thickness=\"6\"></awc-meter>\n\n<!-- Write a review -->\n<form>\n  <awc-rating name=\"score\" size=\"lg\" rating-label=\"Rate this product\"></awc-rating>\n  <awc-text-field name=\"body\" label=\"Your review\" multiline=\"auto-grow\" rows=\"3\"\n    max-length=\"500\" supporting-text=\"What worked, what didn't — be specific.\"\n    variant=\"outlined\"></awc-text-field>\n  <awc-button type=\"submit\" variant=\"filled\">Post review</awc-button>\n</form>\n\n<!-- Sort + review list -->\n<awc-segmented-button-set aria-label=\"Sort reviews\">\n  <awc-segmented-button value=\"recent\" label=\"Most recent\" selected></awc-segmented-button>\n  <awc-segmented-button value=\"helpful\" label=\"Most helpful\"></awc-segmented-button>\n</awc-segmented-button-set>\n<awc-list label=\"Customer reviews\">\n  <awc-list-item supporting-text=\"Battery lasted my whole work week on one charge.\"\n    trailing-supporting-text=\"Aug 18\">\n    <awc-avatar slot=\"leading\" initials=\"MI\"></awc-avatar>\n    <span slot=\"headline\">Mara Ionescu\n      <awc-chip variant=\"assist\" appearance=\"outlined\" color=\"success\" icon=\"verified\"\n        label=\"Verified purchase\" density=\"-2\"></awc-chip>\n    </span>\n    <awc-rating slot=\"overline\" readonly size=\"xs\" value=\"5\" rating-label=\"Rated 5 out of 5\"></awc-rating>\n  </awc-list-item>\n</awc-list>",
         "language": "html",
         "filename": "product-reviews.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-rating`",
+        "label": "`awc-rating`",
         "href": "/components/rating/"
       },
       {
-        "label": "`md-meter`",
+        "label": "`awc-meter`",
         "href": "/components/meter/"
       },
       {
-        "label": "`md-text-field`",
+        "label": "`awc-text-field`",
         "href": "/components/text-field/"
       },
       {
-        "label": "`md-segmented-button-set`",
+        "label": "`awc-segmented-button-set`",
         "href": "/components/segmented-button/"
       },
       {
-        "label": "`md-list`",
+        "label": "`awc-list`",
         "href": "/components/list/"
       },
       {
-        "label": "`md-chip`",
+        "label": "`awc-chip`",
         "href": "/components/chip/"
       },
       {
-        "label": "`md-avatar`",
+        "label": "`awc-avatar`",
         "href": "/components/avatar/"
       },
       {
@@ -3026,46 +3026,46 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<md-table-container variant=\"outlined\">\n  <md-table id=\"deploys\" label=\"Recent deploys\"\n            column-template=\"minmax(130px, 1.1fr) 120px 140px minmax(150px, 1.4fr)\">\n    <md-table-head>\n      <md-table-row rowgroup=\"head\">\n        <md-table-cell head scope=\"col\">Version</md-table-cell>\n        <md-table-cell head scope=\"col\">Environment</md-table-cell>\n        <md-table-cell head scope=\"col\">Status</md-table-cell>\n        <md-table-cell head scope=\"col\">Error rate (24 h)</md-table-cell>\n      </md-table-row>\n    </md-table-head>\n    <md-table-body>\n      <md-table-row value=\"v2.14.0\" clickable>\n        <md-table-cell>v2.14.0</md-table-cell>\n        <md-table-cell><md-chip label=\"Production\" color=\"primary\" appearance=\"filled\"></md-chip></md-table-cell>\n        <md-table-cell>\n          <md-status-dot size=\"small\" state=\"online\" inline></md-status-dot>\n          Healthy\n        </md-table-cell>\n        <md-table-cell>\n          0.4% <md-sparkline color=\"success\" min=\"0\" max=\"6\" height=\"24px\" show-tooltip=\"false\"></md-sparkline>\n        </md-table-cell>\n      </md-table-row>\n    </md-table-body>\n  </md-table>\n</md-table-container>\n\n<md-side-sheet id=\"detail\" variant=\"modal\" headline=\"Deploy detail\" top-divider bottom-divider>\n  <md-area-chart id=\"errors\" label=\"Errors by class\" height=\"200px\" legend=\"bottom\"></md-area-chart>\n  <md-meter id=\"adoption\" label=\"Fleet adoption\" show-label show-value></md-meter>\n  <md-split-button slot=\"actions\" id=\"rollback-btn\" icon=\"undo\" label=\"Roll back\"\n                   menu-label=\"More rollback options\" controls=\"rollback-menu\"></md-split-button>\n</md-side-sheet>\n\n<md-menu id=\"rollback-menu\" anchor=\"rollback-btn\" placement=\"top-start\">\n  <md-menu-item headline=\"Roll back and pause auto-deploy\"></md-menu-item>\n  <md-menu-item headline=\"Roll back canary only\"></md-menu-item>\n</md-menu>",
+        "code": "<awc-table-container variant=\"outlined\">\n  <awc-table id=\"deploys\" label=\"Recent deploys\"\n            column-template=\"minmax(130px, 1.1fr) 120px 140px minmax(150px, 1.4fr)\">\n    <awc-table-head>\n      <awc-table-row rowgroup=\"head\">\n        <awc-table-cell head scope=\"col\">Version</awc-table-cell>\n        <awc-table-cell head scope=\"col\">Environment</awc-table-cell>\n        <awc-table-cell head scope=\"col\">Status</awc-table-cell>\n        <awc-table-cell head scope=\"col\">Error rate (24 h)</awc-table-cell>\n      </awc-table-row>\n    </awc-table-head>\n    <awc-table-body>\n      <awc-table-row value=\"v2.14.0\" clickable>\n        <awc-table-cell>v2.14.0</awc-table-cell>\n        <awc-table-cell><awc-chip label=\"Production\" color=\"primary\" appearance=\"filled\"></awc-chip></awc-table-cell>\n        <awc-table-cell>\n          <awc-status-dot size=\"small\" state=\"online\" inline></awc-status-dot>\n          Healthy\n        </awc-table-cell>\n        <awc-table-cell>\n          0.4% <awc-sparkline color=\"success\" min=\"0\" max=\"6\" height=\"24px\" show-tooltip=\"false\"></awc-sparkline>\n        </awc-table-cell>\n      </awc-table-row>\n    </awc-table-body>\n  </awc-table>\n</awc-table-container>\n\n<awc-side-sheet id=\"detail\" variant=\"modal\" headline=\"Deploy detail\" top-divider bottom-divider>\n  <awc-area-chart id=\"errors\" label=\"Errors by class\" height=\"200px\" legend=\"bottom\"></awc-area-chart>\n  <awc-meter id=\"adoption\" label=\"Fleet adoption\" show-label show-value></awc-meter>\n  <awc-split-button slot=\"actions\" id=\"rollback-btn\" icon=\"undo\" label=\"Roll back\"\n                   menu-label=\"More rollback options\" controls=\"rollback-menu\"></awc-split-button>\n</awc-side-sheet>\n\n<awc-menu id=\"rollback-menu\" anchor=\"rollback-btn\" placement=\"top-start\">\n  <awc-menu-item headline=\"Roll back and pause auto-deploy\"></awc-menu-item>\n  <awc-menu-item headline=\"Roll back canary only\"></awc-menu-item>\n</awc-menu>",
         "language": "html",
         "filename": "release-health-drilldown.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-table`",
+        "label": "`awc-table`",
         "href": "/components/table/"
       },
       {
-        "label": "`md-chip`",
+        "label": "`awc-chip`",
         "href": "/components/chip/"
       },
       {
-        "label": "`md-status-dot`",
+        "label": "`awc-status-dot`",
         "href": "/components/status-dot/"
       },
       {
-        "label": "`md-sparkline`",
+        "label": "`awc-sparkline`",
         "href": "/components/sparkline/"
       },
       {
-        "label": "`md-side-sheet`",
+        "label": "`awc-side-sheet`",
         "href": "/components/side-sheet/"
       },
       {
-        "label": "`md-area-chart`",
+        "label": "`awc-area-chart`",
         "href": "/components/area-chart/"
       },
       {
-        "label": "`md-meter`",
+        "label": "`awc-meter`",
         "href": "/components/meter/"
       },
       {
-        "label": "`md-split-button`",
+        "label": "`awc-split-button`",
         "href": "/components/split-button/"
       },
       {
-        "label": "`md-menu`",
+        "label": "`awc-menu`",
         "href": "/components/menu/"
       },
       {
@@ -3089,34 +3089,34 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<md-select id=\"role\" label=\"Role\" value=\"support\">\n  <md-select-option value=\"support\" supporting-text=\"14 members\">Support agent</md-select-option>\n  <md-select-option value=\"billing\" supporting-text=\"3 members\">Billing admin</md-select-option>\n</md-select>\n\n<md-transfer-list id=\"permissions\"\n  source-title=\"Available permissions\"\n  target-title=\"Granted permissions\"\n  move-right-label=\"Grant selected permissions\"\n  move-left-label=\"Revoke selected permissions\"\n  move-all-right-label=\"Grant all permissions\"\n  move-all-left-label=\"Revoke all permissions\"\n  style=\"--md-transfer-list-height: 380px;\"\n></md-transfer-list>\n\n<md-button variant=\"filled\" id=\"save\">Save changes</md-button>\n\n<md-dialog id=\"confirm\" headline=\"Grant elevated access?\" icon=\"warning\" scrim-dismissible=\"false\">\n  <p>This grants <strong id=\"elevated-names\"></strong> to every member of this role.</p>\n  <md-button slot=\"actions\" variant=\"text\" id=\"confirm-cancel\">Cancel</md-button>\n  <md-button slot=\"actions\" variant=\"filled\" id=\"confirm-grant\">Grant access</md-button>\n</md-dialog>\n\n<md-snackbar id=\"saved\" action=\"Undo\" position=\"bottom-start\"></md-snackbar>",
+        "code": "<awc-select id=\"role\" label=\"Role\" value=\"support\">\n  <awc-select-option value=\"support\" supporting-text=\"14 members\">Support agent</awc-select-option>\n  <awc-select-option value=\"billing\" supporting-text=\"3 members\">Billing admin</awc-select-option>\n</awc-select>\n\n<awc-transfer-list id=\"permissions\"\n  source-title=\"Available permissions\"\n  target-title=\"Granted permissions\"\n  move-right-label=\"Grant selected permissions\"\n  move-left-label=\"Revoke selected permissions\"\n  move-all-right-label=\"Grant all permissions\"\n  move-all-left-label=\"Revoke all permissions\"\n  style=\"--md-transfer-list-height: 380px;\"\n></awc-transfer-list>\n\n<awc-button variant=\"filled\" id=\"save\">Save changes</awc-button>\n\n<awc-dialog id=\"confirm\" headline=\"Grant elevated access?\" icon=\"warning\" scrim-dismissible=\"false\">\n  <p>This grants <strong id=\"elevated-names\"></strong> to every member of this role.</p>\n  <awc-button slot=\"actions\" variant=\"text\" id=\"confirm-cancel\">Cancel</awc-button>\n  <awc-button slot=\"actions\" variant=\"filled\" id=\"confirm-grant\">Grant access</awc-button>\n</awc-dialog>\n\n<awc-snackbar id=\"saved\" action=\"Undo\" position=\"bottom-start\"></awc-snackbar>",
         "language": "html",
         "filename": "role-permission-assignment.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-select`",
+        "label": "`awc-select`",
         "href": "/components/select/"
       },
       {
-        "label": "`md-transfer-list`",
+        "label": "`awc-transfer-list`",
         "href": "/components/transfer-list/"
       },
       {
-        "label": "`md-dialog`",
+        "label": "`awc-dialog`",
         "href": "/components/dialog/"
       },
       {
-        "label": "`md-snackbar`",
+        "label": "`awc-snackbar`",
         "href": "/components/snackbar/"
       },
       {
-        "label": "`md-button`",
+        "label": "`awc-button`",
         "href": "/components/button/"
       },
       {
-        "label": "`md-multi-select`",
+        "label": "`awc-multi-select`",
         "href": "/components/multi-select/"
       },
       {
@@ -3140,42 +3140,42 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<div class=\"fleet-toolbar\">\n  <md-loading-indicator hidden label=\"Refreshing readings\"></md-loading-indicator>\n  <md-segmented-button-set aria-label=\"Region filter\" density=\"-1\">\n    <md-segmented-button value=\"all\" label=\"All\" selected></md-segmented-button>\n    <md-segmented-button value=\"us-east\" label=\"us-east\"></md-segmented-button>\n    <md-segmented-button value=\"eu-west\" label=\"eu-west\"></md-segmented-button>\n  </md-segmented-button-set>\n  <md-button variant=\"tonal\" icon=\"refresh\">Refresh</md-button>\n</div>\n\n<md-table-container variant=\"outlined\">\n  <md-table label=\"Server fleet status\" min-width=\"640px\"\n            column-template=\"minmax(130px, 1.2fr) 150px minmax(100px, 1fr) minmax(100px, 1fr) 130px\">\n    <md-table-head>\n      <md-table-row rowgroup=\"head\">\n        <md-table-cell head scope=\"col\">Host</md-table-cell>\n        <md-table-cell head scope=\"col\">Status</md-table-cell>\n        <md-table-cell head scope=\"col\">CPU</md-table-cell>\n        <md-table-cell head scope=\"col\">Memory</md-table-cell>\n        <md-table-cell head scope=\"col\">Latency p95</md-table-cell>\n      </md-table-row>\n    </md-table-head>\n    <md-table-body>\n      <md-table-row value=\"edge-01\">\n        <md-table-cell ellipsis>edge-01.use1</md-table-cell>\n        <md-table-cell>\n          <md-tooltip text=\"Last check 08:40:12 UTC — agent v2.14, HTTP 200 in 38 ms\" position=\"bottom\">\n            <span tabindex=\"0\" class=\"host-status\">\n              <span class=\"dot-anchor\"><md-status-dot state=\"online\"></md-status-dot></span>\n              Healthy\n            </span>\n          </md-tooltip>\n        </md-table-cell>\n        <md-table-cell><md-meter label=\"CPU load, edge-01\" value=\"34\" show-value color=\"success\"></md-meter></md-table-cell>\n        <md-table-cell><md-meter label=\"Memory used, edge-01\" value=\"61\" show-value color=\"success\"></md-meter></md-table-cell>\n        <md-table-cell><md-sparkline min=\"0\" max=\"250\" height=\"24px\"></md-sparkline></md-table-cell>\n      </md-table-row>\n      <md-table-row value=\"cache-01\">\n        <md-table-cell ellipsis>cache-01.euw1</md-table-cell>\n        <md-table-cell>\n          <md-tooltip text=\"Last check 08:40:12 UTC — connection refused after 3 retries\" position=\"bottom\">\n            <span tabindex=\"0\" class=\"host-status\">\n              <span class=\"dot-anchor\"><md-status-dot state=\"busy\" live></md-status-dot></span>\n              Down\n            </span>\n          </md-tooltip>\n        </md-table-cell>\n        <md-table-cell><md-meter label=\"CPU load, cache-01\" value=\"0\" value-text=\"no data\" show-value></md-meter></md-table-cell>\n        <md-table-cell><md-meter label=\"Memory used, cache-01\" value=\"0\" value-text=\"no data\" show-value></md-meter></md-table-cell>\n        <md-table-cell><md-sparkline min=\"0\" max=\"250\" height=\"24px\" color=\"error\"></md-sparkline></md-table-cell>\n      </md-table-row>\n    </md-table-body>\n  </md-table>\n</md-table-container>",
+        "code": "<div class=\"fleet-toolbar\">\n  <awc-loading-indicator hidden label=\"Refreshing readings\"></awc-loading-indicator>\n  <awc-segmented-button-set aria-label=\"Region filter\" density=\"-1\">\n    <awc-segmented-button value=\"all\" label=\"All\" selected></awc-segmented-button>\n    <awc-segmented-button value=\"us-east\" label=\"us-east\"></awc-segmented-button>\n    <awc-segmented-button value=\"eu-west\" label=\"eu-west\"></awc-segmented-button>\n  </awc-segmented-button-set>\n  <awc-button variant=\"tonal\" icon=\"refresh\">Refresh</awc-button>\n</div>\n\n<awc-table-container variant=\"outlined\">\n  <awc-table label=\"Server fleet status\" min-width=\"640px\"\n            column-template=\"minmax(130px, 1.2fr) 150px minmax(100px, 1fr) minmax(100px, 1fr) 130px\">\n    <awc-table-head>\n      <awc-table-row rowgroup=\"head\">\n        <awc-table-cell head scope=\"col\">Host</awc-table-cell>\n        <awc-table-cell head scope=\"col\">Status</awc-table-cell>\n        <awc-table-cell head scope=\"col\">CPU</awc-table-cell>\n        <awc-table-cell head scope=\"col\">Memory</awc-table-cell>\n        <awc-table-cell head scope=\"col\">Latency p95</awc-table-cell>\n      </awc-table-row>\n    </awc-table-head>\n    <awc-table-body>\n      <awc-table-row value=\"edge-01\">\n        <awc-table-cell ellipsis>edge-01.use1</awc-table-cell>\n        <awc-table-cell>\n          <awc-tooltip text=\"Last check 08:40:12 UTC — agent v2.14, HTTP 200 in 38 ms\" position=\"bottom\">\n            <span tabindex=\"0\" class=\"host-status\">\n              <span class=\"dot-anchor\"><awc-status-dot state=\"online\"></awc-status-dot></span>\n              Healthy\n            </span>\n          </awc-tooltip>\n        </awc-table-cell>\n        <awc-table-cell><awc-meter label=\"CPU load, edge-01\" value=\"34\" show-value color=\"success\"></awc-meter></awc-table-cell>\n        <awc-table-cell><awc-meter label=\"Memory used, edge-01\" value=\"61\" show-value color=\"success\"></awc-meter></awc-table-cell>\n        <awc-table-cell><awc-sparkline min=\"0\" max=\"250\" height=\"24px\"></awc-sparkline></awc-table-cell>\n      </awc-table-row>\n      <awc-table-row value=\"cache-01\">\n        <awc-table-cell ellipsis>cache-01.euw1</awc-table-cell>\n        <awc-table-cell>\n          <awc-tooltip text=\"Last check 08:40:12 UTC — connection refused after 3 retries\" position=\"bottom\">\n            <span tabindex=\"0\" class=\"host-status\">\n              <span class=\"dot-anchor\"><awc-status-dot state=\"busy\" live></awc-status-dot></span>\n              Down\n            </span>\n          </awc-tooltip>\n        </awc-table-cell>\n        <awc-table-cell><awc-meter label=\"CPU load, cache-01\" value=\"0\" value-text=\"no data\" show-value></awc-meter></awc-table-cell>\n        <awc-table-cell><awc-meter label=\"Memory used, cache-01\" value=\"0\" value-text=\"no data\" show-value></awc-meter></awc-table-cell>\n        <awc-table-cell><awc-sparkline min=\"0\" max=\"250\" height=\"24px\" color=\"error\"></awc-sparkline></awc-table-cell>\n      </awc-table-row>\n    </awc-table-body>\n  </awc-table>\n</awc-table-container>",
         "language": "html",
         "filename": "server-fleet-status.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-table`",
+        "label": "`awc-table`",
         "href": "/components/table/"
       },
       {
-        "label": "`md-status-dot`",
+        "label": "`awc-status-dot`",
         "href": "/components/status-dot/"
       },
       {
-        "label": "`md-meter`",
+        "label": "`awc-meter`",
         "href": "/components/meter/"
       },
       {
-        "label": "`md-sparkline`",
+        "label": "`awc-sparkline`",
         "href": "/components/sparkline/"
       },
       {
-        "label": "`md-tooltip`",
+        "label": "`awc-tooltip`",
         "href": "/components/tooltip/"
       },
       {
-        "label": "`md-loading-indicator`",
+        "label": "`awc-loading-indicator`",
         "href": "/components/loading-indicator/"
       },
       {
-        "label": "`md-segmented-button-set`",
+        "label": "`awc-segmented-button-set`",
         "href": "/components/segmented-button/"
       },
       {
-        "label": "`md-button`",
+        "label": "`awc-button`",
         "href": "/components/button/"
       },
       {
@@ -3199,26 +3199,26 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<div style=\"display: grid; gap: 8px;\">\n  <span>Quarterly product survey</span>\n  <md-progress-indicator value=\"0\" max=\"4\" label=\"Survey progress\"></md-progress-indicator>\n</div>\n\n<md-stepper label=\"Survey questions\" next-disabled finish-label=\"Submit survey\">\n  <md-step label=\"Satisfaction\" description=\"Overall experience\">\n    <md-rating size=\"lg\" rating-label=\"Overall satisfaction\"></md-rating>\n  </md-step>\n  <md-step label=\"Recommend\" description=\"0-10 scale\">\n    <div role=\"group\" aria-label=\"Likelihood to recommend, 0 to 10\">\n      <md-button variant=\"outlined\" size=\"xs\" toggle value=\"0\">0</md-button>\n      <!-- ...one toggle button per score, 1 through 9... -->\n      <md-button variant=\"outlined\" size=\"xs\" toggle value=\"10\">10</md-button>\n    </div>\n  </md-step>\n  <md-step label=\"Usage\" description=\"How you work\">\n    <div role=\"radiogroup\" aria-label=\"Usage frequency\">\n      <label><md-radio name=\"survey-frequency\" value=\"daily\"></md-radio>Every day</label>\n      <label><md-radio name=\"survey-frequency\" value=\"weekly\"></md-radio>A few times a week</label>\n      <label><md-radio name=\"survey-frequency\" value=\"monthly\"></md-radio>A few times a month</label>\n      <label><md-radio name=\"survey-frequency\" value=\"rarely\"></md-radio>Rarely</label>\n    </div>\n    <md-multi-select label=\"Features you use regularly\" supporting-text=\"Optional — pick any that apply\">\n      <md-select-option value=\"pipelines\">Pipelines</md-select-option>\n      <md-select-option value=\"email-sync\">Email sync</md-select-option>\n      <md-select-option value=\"reports\">Reports</md-select-option>\n      <md-select-option value=\"automations\">Automations</md-select-option>\n      <md-select-option value=\"mobile\">Mobile app</md-select-option>\n    </md-multi-select>\n  </md-step>\n  <md-step label=\"Wrap-up\" description=\"Almost done\">\n    <md-slider min=\"0\" max=\"100\" step=\"10\" stops value=\"60\" value-indicator\n      aria-label=\"Likelihood to renew\" value-text=\"60 percent\"></md-slider>\n    <label><md-checkbox name=\"contact\" value=\"yes\"></md-checkbox>You can contact me about this feedback</label>\n  </md-step>\n</md-stepper>\n\n<md-card variant=\"filled\" hidden>\n  <span>Thanks — your feedback is in.</span>\n</md-card>",
+        "code": "<div style=\"display: grid; gap: 8px;\">\n  <span>Quarterly product survey</span>\n  <awc-progress-indicator value=\"0\" max=\"4\" label=\"Survey progress\"></awc-progress-indicator>\n</div>\n\n<awc-stepper label=\"Survey questions\" next-disabled finish-label=\"Submit survey\">\n  <awc-step label=\"Satisfaction\" description=\"Overall experience\">\n    <awc-rating size=\"lg\" rating-label=\"Overall satisfaction\"></awc-rating>\n  </awc-step>\n  <awc-step label=\"Recommend\" description=\"0-10 scale\">\n    <div role=\"group\" aria-label=\"Likelihood to recommend, 0 to 10\">\n      <awc-button variant=\"outlined\" size=\"xs\" toggle value=\"0\">0</awc-button>\n      <!-- ...one toggle button per score, 1 through 9... -->\n      <awc-button variant=\"outlined\" size=\"xs\" toggle value=\"10\">10</awc-button>\n    </div>\n  </awc-step>\n  <awc-step label=\"Usage\" description=\"How you work\">\n    <div role=\"radiogroup\" aria-label=\"Usage frequency\">\n      <label><awc-radio name=\"survey-frequency\" value=\"daily\"></awc-radio>Every day</label>\n      <label><awc-radio name=\"survey-frequency\" value=\"weekly\"></awc-radio>A few times a week</label>\n      <label><awc-radio name=\"survey-frequency\" value=\"monthly\"></awc-radio>A few times a month</label>\n      <label><awc-radio name=\"survey-frequency\" value=\"rarely\"></awc-radio>Rarely</label>\n    </div>\n    <awc-multi-select label=\"Features you use regularly\" supporting-text=\"Optional — pick any that apply\">\n      <awc-select-option value=\"pipelines\">Pipelines</awc-select-option>\n      <awc-select-option value=\"email-sync\">Email sync</awc-select-option>\n      <awc-select-option value=\"reports\">Reports</awc-select-option>\n      <awc-select-option value=\"automations\">Automations</awc-select-option>\n      <awc-select-option value=\"mobile\">Mobile app</awc-select-option>\n    </awc-multi-select>\n  </awc-step>\n  <awc-step label=\"Wrap-up\" description=\"Almost done\">\n    <awc-slider min=\"0\" max=\"100\" step=\"10\" stops value=\"60\" value-indicator\n      aria-label=\"Likelihood to renew\" value-text=\"60 percent\"></awc-slider>\n    <label><awc-checkbox name=\"contact\" value=\"yes\"></awc-checkbox>You can contact me about this feedback</label>\n  </awc-step>\n</awc-stepper>\n\n<awc-card variant=\"filled\" hidden>\n  <span>Thanks — your feedback is in.</span>\n</awc-card>",
         "language": "html",
         "filename": "survey-nps.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-stepper`",
+        "label": "`awc-stepper`",
         "href": "/components/stepper/"
       },
       {
-        "label": "`md-progress-indicator`",
+        "label": "`awc-progress-indicator`",
         "href": "/components/progress-indicator/"
       },
       {
-        "label": "`md-rating`",
+        "label": "`awc-rating`",
         "href": "/components/rating/"
       },
       {
-        "label": "`md-button`",
+        "label": "`awc-button`",
         "href": "/components/button/"
       },
       {
@@ -3226,23 +3226,23 @@ export const guides = [
         "href": "/components/segmented-button/"
       },
       {
-        "label": "`md-slider`",
+        "label": "`awc-slider`",
         "href": "/components/slider/"
       },
       {
-        "label": "`md-multi-select`",
+        "label": "`awc-multi-select`",
         "href": "/components/multi-select/"
       },
       {
-        "label": "`md-card`",
+        "label": "`awc-card`",
         "href": "/components/card/"
       },
       {
-        "label": "`md-radio`",
+        "label": "`awc-radio`",
         "href": "/components/radio/"
       },
       {
-        "label": "`md-checkbox`",
+        "label": "`awc-checkbox`",
         "href": "/components/checkbox/"
       },
       {
@@ -3270,26 +3270,26 @@ export const guides = [
       {
         "title": "Starter markup",
         "body": "Use this markup as a starting point. Import `@awc-ui/core/define` once in your app entry.",
-        "code": "<form>\n  <md-otp-field\n    name=\"code\"\n    length=\"6\"\n    required\n    label=\"Six-digit verification code\"\n    supporting-text=\"The code expires in 10 minutes\"\n    error-text=\"That code didn't match. Check the latest message.\"\n    reserve-supporting-space\n  ></md-otp-field>\n  <md-button type=\"submit\" variant=\"filled\">Verify</md-button>\n  <md-button variant=\"text\" disabled>Resend code (30)</md-button>\n</form>",
+        "code": "<form>\n  <awc-otp-field\n    name=\"code\"\n    length=\"6\"\n    required\n    label=\"Six-digit verification code\"\n    supporting-text=\"The code expires in 10 minutes\"\n    error-text=\"That code didn't match. Check the latest message.\"\n    reserve-supporting-space\n  ></awc-otp-field>\n  <awc-button type=\"submit\" variant=\"filled\">Verify</awc-button>\n  <awc-button variant=\"text\" disabled>Resend code (30)</awc-button>\n</form>",
         "language": "html",
         "filename": "two-factor-verification.mdx"
       }
     ],
     "links": [
       {
-        "label": "`md-otp-field`",
+        "label": "`awc-otp-field`",
         "href": "/components/otp-field/"
       },
       {
-        "label": "`md-button`",
+        "label": "`awc-button`",
         "href": "/components/button/"
       },
       {
-        "label": "`md-loading-indicator`",
+        "label": "`awc-loading-indicator`",
         "href": "/components/loading-indicator/"
       },
       {
-        "label": "`md-dialog`",
+        "label": "`awc-dialog`",
         "href": "/components/dialog/"
       },
       {
@@ -4833,12 +4833,12 @@ export const guides = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<md-button class=\"archive\" variant=\"filled\">Archive</md-button>"
+            "code": "<awc-button class=\"archive\" variant=\"filled\">Archive</awc-button>"
           },
           {
             "filename": "theme.css",
             "language": "css",
-            "code": "md-button.archive {\n  --md-button-container-color: #005ac1;\n  --md-button-label-color: #fff;\n}"
+            "code": "awc-button.archive {\n  --md-button-container-color: #005ac1;\n  --md-button-label-color: #fff;\n}"
           }
         ]
       },
@@ -4849,7 +4849,7 @@ export const guides = [
           {
             "filename": "theme.css",
             "language": "css",
-            "code": "md-button.archive::part(label) {\n  font-weight: 600;\n  letter-spacing: 0.02em;\n}"
+            "code": "awc-button.archive::part(label) {\n  font-weight: 600;\n  letter-spacing: 0.02em;\n}"
           }
         ]
       },
@@ -4860,7 +4860,7 @@ export const guides = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<md-button class=\"archive\" variant=\"filled\">\n  <svg slot=\"leading-icon\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\"\n       fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n    <path d=\"M3 4h18v5H3zM5 9v11h14V9M9 13h6\" />\n  </svg>\n  Archive\n</md-button>"
+            "code": "<awc-button class=\"archive\" variant=\"filled\">\n  <svg slot=\"leading-icon\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\"\n       fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n    <path d=\"M3 4h18v5H3zM5 9v11h14V9M9 13h6\" />\n  </svg>\n  Archive\n</awc-button>"
           }
         ],
         "check": "The Archive button has a blue background and an archive icon. Other buttons still use the app theme."
@@ -4883,7 +4883,7 @@ export const guides = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<main data-theme=\"dark\">\n  <md-button variant=\"filled\">Dark action</md-button>\n</main>"
+            "code": "<main data-theme=\"dark\">\n  <awc-button variant=\"filled\">Dark action</awc-button>\n</main>"
           }
         ]
       },
@@ -4928,7 +4928,7 @@ export const guides = [
           {
             "filename": "index.html",
             "language": "html",
-            "code": "<md-button variant=\"filled\" style=\"\n  --md-button-container-color: var(--md-sys-color-tertiary);\n  --md-button-label-color: var(--md-sys-color-on-tertiary);\n\">Save</md-button>"
+            "code": "<awc-button variant=\"filled\" style=\"\n  --md-button-container-color: var(--md-sys-color-tertiary);\n  --md-button-label-color: var(--md-sys-color-on-tertiary);\n\">Save</awc-button>"
           }
         ]
       }

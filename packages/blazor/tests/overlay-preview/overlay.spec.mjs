@@ -13,7 +13,7 @@ function preview(title, test) {
 }
 
 const shell = page => page.locator('#mount > awc-shell');
-const host = page => shell(page).locator(':scope > md-dialog');
+const host = page => shell(page).locator(':scope > awc-dialog');
 const trigger = page => page.getByRole('button', { name: 'Open overlay' });
 const editor = page => page.getByRole('textbox', { name: 'Preview input' });
 const surface = page => page.getByRole('alertdialog', { name: 'Preview dialog' });
@@ -59,7 +59,7 @@ preview('Overlay keeps one Shell host through native Escape and the real exit mo
   const identities = await host(page).evaluate(node => {
     window.overlayNode = node;
     window.inputNode = node.querySelector('input');
-    return [document.querySelectorAll('md-dialog').length, node.parentElement.localName, document.body.style.overflow];
+    return [document.querySelectorAll('awc-dialog').length, node.parentElement.localName, document.body.style.overflow];
   });
   expect(identities).toEqual([1, 'awc-shell', 'hidden']);
   await editor(page).press('Escape');
@@ -195,7 +195,7 @@ preview('Connection replacement retains the node and retires the previous cycle'
 });
 
 preview('A missing Core module fails visibly and reload starts a fresh overlay', async page => {
-  const module = '**/core/components/md-dialog.js';
+  const module = '**/core/components/awc-dialog.js';
   await page.route(module, route => route.fulfill({ status: 404, body: 'Missing overlay module' }));
   const call = await page.evaluate(() => {
     overlayPreview.mount();

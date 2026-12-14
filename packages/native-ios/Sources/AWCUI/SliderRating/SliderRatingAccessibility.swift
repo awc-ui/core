@@ -1,6 +1,6 @@
 import SwiftUI
 
-// The native focus and accessibility element of md-slider's thumbs (the Web's native range inputs) and of md-rating
+// The native focus and accessibility element of awc-slider's thumbs (the Web's native range inputs) and of awc-rating
 // (role slider; img when readonly): an AppKit / UIKit view in AWCUI's key-view loop (Tab / Shift+Tab like the other
 // AWC controls), first-responder focus with or without the indicator (keyboard vs pointer / script), the slider keys
 // routed to the component, and the platform slider element — AXSlider with AXValue / AXMinValue / AXMaxValue /

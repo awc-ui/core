@@ -1,4 +1,4 @@
-const tags = { text: 'md-text-field', checkbox: 'md-checkbox', select: 'md-select' };
+const tags = { text: 'awc-text-field', checkbox: 'awc-checkbox', select: 'awc-select' };
 const attributes = {
   id: 'id', value: 'value', label: 'label', placeholder: 'placeholder',
   className: 'class', disabled: 'disabled', required: 'required',
@@ -179,7 +179,7 @@ export async function renderSelect(renderToString, encodeSsrAttributes, escapeSs
     const attributes = optionFields
       .filter(([field]) => option[field] !== '')
       .map(([field, attribute]) => ` ${attribute}="${htmlValue(option[field])}"`).join('');
-    return `<md-select-option${attributes}${option.disabled ? ' disabled=""' : ''}></md-select-option>`;
+    return `<awc-select-option${attributes}${option.disabled ? ' disabled=""' : ''}></awc-select-option>`;
   }).join('');
 
   const selected = hostProps.value && children.find(option => option.value === hostProps.value)?.label.trim();
@@ -189,7 +189,7 @@ export async function renderSelect(renderToString, encodeSsrAttributes, escapeSs
   const floating = display ? ' data-awc-placeholder-floating=""' : '';
   const supportMarkup = support || hostProps.reserveSupportingSpace
     ? `<span data-awc-placeholder-support=""><span>${htmlValue(support)}</span></span>` : '';
-  const readout = '<span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-select" aria-busy="true"' +
+  const readout = '<span slot="awc-browser-placeholder" data-awc-browser-placeholder="awc-select" aria-busy="true"' +
     ` data-awc-placeholder-variant="${hostProps.variant}"${density}${floating}>` +
     `<span data-awc-placeholder-label="">${htmlValue(hostProps.label)}</span>` +
     `<span data-awc-placeholder-value="">${htmlValue(display)}</span>${supportMarkup}</span>`;
@@ -198,11 +198,11 @@ export async function renderSelect(renderToString, encodeSsrAttributes, escapeSs
     encoded.properties, readout + optionMarkup, {
       // Pending hides the closed menu. Hydrating each generated row's shadow
       // root would multiply the response size with no first-paint benefit.
-      excludeComponents: ['md-select-option', 'md-menu-item'],
+      excludeComponents: ['awc-select-option', 'awc-menu-item'],
       afterHydrate(document) {
         const host = document.querySelector(tags.select);
         for (const option of Array.from(host.children)) {
-          if (option.localName === 'md-select-option') option.remove();
+          if (option.localName === 'awc-select-option') option.remove();
         }
         host.append(document.createComment('awc-ssr-select-options'));
       },
@@ -226,11 +226,11 @@ export function validateButtonRequest(request) {
 
 export async function renderButton(renderToString, encodeSsrAttributes, escapeSsrAttribute, props) {
   const { text, ...hostProps } = props;
-  const tag = 'md-button';
+  const tag = 'awc-button';
   const encoded = encodeSsrAttributes(tag, hostProps, {
     variant: 'variant', size: 'size', density: 'density', fullWidth: 'full-width', disabled: 'disabled',
   });
-  const readout = '<span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-button" aria-busy="true">' +
+  const readout = '<span slot="awc-browser-placeholder" data-awc-browser-placeholder="awc-button" aria-busy="true">' +
     `<span>${escapeSsrAttribute(text)}</span></span>`;
   const result = await renderHost(renderToString, tag, encoded.attributes + ' data-awc-browser-pending=""',
     encoded.properties, readout);

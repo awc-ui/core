@@ -45,10 +45,10 @@ const outFile = path.join(outDir, 'md3.css');
 const componentsDir = path.join(repoRoot, 'packages/core/src/components');
 const tags = fs
   .readdirSync(componentsDir, { withFileTypes: true })
-  .filter((e) => e.isDirectory() && e.name.startsWith('md-'))
+  .filter((e) => e.isDirectory() && e.name.startsWith('awc-'))
   .map((e) => e.name)
   .sort();
-if (tags.length === 0) throw new Error('emit-tokens-css: no md-* components found');
+if (tags.length === 0) throw new Error('emit-tokens-css: no awc-* components found');
 const prehydration =
   `\n/* Pre-hydration visibility — see scripts/emit-tokens-css.mjs. */\n` +
   `${tags.map((t) => `${t}:not(.hydrated)`).join(',')}{visibility:hidden}\n`;

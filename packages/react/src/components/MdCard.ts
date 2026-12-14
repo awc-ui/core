@@ -10,20 +10,20 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdCardCustomEvent, MdCardDragDetail } from "@awc-ui/core";
+import type { AwcCardCustomEvent, MdCardDragDetail } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdCard as MdCardElement, defineCustomElement as defineMdCard } from "@awc-ui/core/dist/components/md-card.js";
+import { AwcCard as AwcCardElement, defineCustomElement as defineAwcCard } from "@awc-ui/core/dist/components/awc-card.js";
 
 export type MdCardEvents = {
-    onMdClick: EventName<MdCardCustomEvent<MouseEvent>>,
-    onMdDragStart: EventName<MdCardCustomEvent<MdCardDragDetail>>,
-    onMdDragMove: EventName<MdCardCustomEvent<MdCardDragDetail>>,
-    onMdDragEnd: EventName<MdCardCustomEvent<MdCardDragDetail>>
+    onMdClick: EventName<AwcCardCustomEvent<MouseEvent>>,
+    onMdDragStart: EventName<AwcCardCustomEvent<MdCardDragDetail>>,
+    onMdDragMove: EventName<AwcCardCustomEvent<MdCardDragDetail>>,
+    onMdDragEnd: EventName<AwcCardCustomEvent<MdCardDragDetail>>
 };
 
-export const MdCard: StencilReactComponent<MdCardElement, MdCardEvents, Components.MdCard> = /*@__PURE__*/ createComponent<MdCardElement, MdCardEvents, Components.MdCard>({
-    tagName: 'md-card',
-    elementClass: MdCardElement,
+export const MdCard: StencilReactComponent<AwcCardElement, MdCardEvents, Components.AwcCard> = /*@__PURE__*/ createComponent<AwcCardElement, MdCardEvents, Components.AwcCard>({
+    tagName: 'awc-card',
+    elementClass: AwcCardElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -32,5 +32,5 @@ export const MdCard: StencilReactComponent<MdCardElement, MdCardEvents, Componen
         onMdDragMove: 'mdDragMove',
         onMdDragEnd: 'mdDragEnd'
     } as MdCardEvents,
-    defineCustomElement: defineMdCard
+    defineCustomElement: defineAwcCard
 });

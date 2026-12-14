@@ -3,9 +3,9 @@
 
   A proposal IS the document in this domain — a draft advice paper moving
   through five review steps — so this list is `getProposalsFor()` and not a
-  second, invented entity. `md-list` rather than a table (§5.5: a short
+  second, invented entity. `awc-list` rather than a table (§5.5: a short
   vertical set of records), rows are `type="text"`, and the drill is the
-  trailing `md-icon-button`: routing from the icon button's own `mdClick`
+  trailing `awc-icon-button`: routing from the icon button's own `mdClick`
   keeps the navigation in the SPA, where a row-level `href` would hand it to
   `window.location` and reload the whole application.
 -->
@@ -24,7 +24,7 @@ const t = useT();
 const router = useRouter();
 
 // Delegated to the list: `mdClick` bubbles and is composed, and the retargeted
-// `event.target` is the `md-icon-button` host carrying the `data-id`.
+// `event.target` is the `awc-icon-button` host carrying the `data-id`.
 const listListeners = {
   mdClick(event: Event) {
     const id = (event.target as HTMLElement | null)?.dataset?.id;
@@ -36,14 +36,14 @@ const listListeners = {
 
 <template>
   <EmptyState v-if="proposals.length === 0" :message="t('wealth.empty.proposals')" />
-  <md-list
+  <awc-list
     v-else
     v-awc="{ on: listListeners }"
     :label="t('wealth.kpi.proposals')"
     interaction-mode="multi-action"
     list-style="segmented"
   >
-    <md-list-item
+    <awc-list-item
       v-for="proposal in proposals"
       :key="proposal.id"
       :headline="t(proposal.typeKey)"
@@ -61,12 +61,12 @@ const listListeners = {
       <span slot="trailing" class="row">
         <ProposalTypeChip :type="proposal.type" />
         <ProposalStatusChip :status="proposal.status" />
-        <md-icon-button
+        <awc-icon-button
           :data-id="proposal.id"
           icon="open_in_new"
           :aria-label="`${t('wealth.action.review')} — ${proposal.id}`"
-        ></md-icon-button>
+        ></awc-icon-button>
       </span>
-    </md-list-item>
-  </md-list>
+    </awc-list-item>
+  </awc-list>
 </template>

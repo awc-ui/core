@@ -8,10 +8,11 @@ import {swiftComponents,kotlinComponents,swiftCatalog,kotlinCatalog,swiftTokens,
 export const repositoryRoot=resolve(dirname(fileURLToPath(import.meta.url)),'../../..');
 const json=async path=>JSON.parse(await readFile(path,'utf8'));
 const hash=text=>createHash('sha256').update(text).digest('hex');
+// Pre-awc builds wrote md-<tag>.json; both prefixes are this compiler's own output.
 export async function staleIRFiles(root,tags){
   const directory='packages/native-compiler/generated/ir';
   let files=[];try{files=await readdir(join(root,directory));}catch(error){if(error.code!=='ENOENT')throw error;}
-  return files.filter(file=>/^md-[a-z0-9-]+\.json$/.test(file)&&!tags.has(file.slice(0,-5))).map(file=>`${directory}/${file}`).sort();
+  return files.filter(file=>/^(?:awc|md)-[a-z0-9-]+\.json$/.test(file)&&!tags.has(file.slice(0,-5))).map(file=>`${directory}/${file}`).sort();
 }
 async function readPolicy(root,platform){
   const paths=platform==='ios'?['packages/native-ios/NativeSupport.json','packages/native-ios/support.json']:['packages/native-android/support.json','packages/native-android/NativeSupport.json'];
@@ -63,7 +64,7 @@ export async function compile({root=repositoryRoot,write=true,check=false,strict
   const declarations=manifest.modules.flatMap(m=>m.declarations??[]).filter(d=>d.customElement);
   const byTag=new Map(declarations.map(d=>[d.tagName,d]));
   const sourceDir=join(root,'packages/core/src/components');
-  const tags=(await readdir(sourceDir,{withFileTypes:true})).filter(d=>d.isDirectory()&&d.name.startsWith('md-')).map(d=>d.name).sort();
+  const tags=(await readdir(sourceDir,{withFileTypes:true})).filter(d=>d.isDirectory()&&d.name.startsWith('awc-')).map(d=>d.name).sort();
   const policies={ios:await readPolicy(root,'ios'),android:await readPolicy(root,'android')};
   const components=[],outputs=new Map();
   const swiftPath='packages/native-ios/Sources/AWCUI/Generated/Components.swift';
@@ -74,7 +75,7 @@ export async function compile({root=repositoryRoot,write=true,check=false,strict
     const source=await readFile(join(root,sourcePath),'utf8');
     const ir=analyzeSource(source,sourcePath,byTag.get(tag));
     if(ir.tag!==tag)throw new Error(`Source directory ${tag} differs from @Component tag ${ir.tag}`);
-    const doc=await json(join(root,`apps/docs/src/data/components/${tag.replace(/^md-/,'')}.json`));
+    const doc=await json(join(root,`apps/docs/src/data/components/${tag.replace(/^awc-/,'')}.json`));
     const cssPath=`packages/core/src/components/${tag}/${ir.source.styleUrl}`;
     let css='';
     if(ir.source.styleUrl) css=await readFile(join(root,cssPath),'utf8');

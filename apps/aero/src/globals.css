@@ -56,22 +56,22 @@ a:focus-visible {
   outline-offset: 4px;
   border-radius: var(--md-sys-shape-corner-small);
 }
-md-text-field,
-md-autocomplete,
-md-select,
-md-date-picker {
+awc-text-field,
+awc-autocomplete,
+awc-select,
+awc-date-picker {
   min-inline-size: 0;
   inline-size: 100%;
 }
-md-card {
+awc-card {
   --md-card-padding: var(--md-sys-spacing-inset-xl, 24px);
   --md-card-gap: var(--md-sys-spacing-gap-lg, 16px);
   min-inline-size: 0;
 }
-md-list {
+awc-list {
   min-inline-size: 0;
 }
-md-divider {
+awc-divider {
   flex-shrink: 0;
 }
 .material-symbols-outlined {
@@ -183,7 +183,7 @@ md-divider {
 .trip-type-group {
   --md-button-group-max-width: 280px;
 }
-.search-options md-select {
+.search-options awc-select {
   inline-size: 156px;
 }
 .search-grid {
@@ -198,7 +198,7 @@ md-divider {
 .route-tools {
   display: none;
 }
-.date-fields md-date-picker {
+.date-fields awc-date-picker {
   --md-date-picker-trigger-max-width: none;
 }
 .airport-fields {
@@ -253,7 +253,7 @@ md-divider {
   gap: 8px;
   cursor: pointer;
 }
-.check-label md-checkbox {
+.check-label awc-checkbox {
   flex-shrink: 0;
 }
 .flight-list {
@@ -409,7 +409,7 @@ md-divider {
   font-size: 20px;
   color: var(--md-sys-color-primary);
 }
-.fare-option > md-button {
+.fare-option > awc-button {
   margin-block-start: auto;
 }
 .error {
@@ -517,7 +517,7 @@ md-divider {
   gap: 24px;
   flex-wrap: wrap;
 }
-.seat-controls md-select {
+.seat-controls awc-select {
   inline-size: 260px;
 }
 .seat-layout {
@@ -791,8 +791,8 @@ footer > span:last-child {
   .seat-details {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .seat-details md-divider,
-  .seat-details md-list,
+  .seat-details awc-divider,
+  .seat-details awc-list,
   .seat-notice {
     grid-column: 1/-1;
   }
@@ -821,7 +821,7 @@ footer > span:last-child {
     grid-row: 1/3;
     align-self: center;
   }
-  .fare-option > md-button {
+  .fare-option > awc-button {
     grid-column: 2;
     grid-row: 3;
     align-self: end;
@@ -838,7 +838,7 @@ footer > span:last-child {
   h1 {
     font: var(--md-sys-typescale-headline-medium-font);
   }
-  md-card {
+  awc-card {
     --md-card-padding: var(--md-sys-spacing-inset-lg, 16px);
   }
   .header-meta {
@@ -861,7 +861,7 @@ footer > span:last-child {
   .search-options {
     gap: 16px;
   }
-  .search-options md-select {
+  .search-options awc-select {
     flex: 1;
     min-inline-size: 132px;
   }
@@ -899,7 +899,7 @@ footer > span:last-child {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
-  .search-grid > md-button {
+  .search-grid > awc-button {
     inline-size: 100%;
   }
   .results-heading {
@@ -911,7 +911,7 @@ footer > span:last-child {
   .results-toolbar {
     gap: 12px;
   }
-  .results-toolbar md-segmented-button-set {
+  .results-toolbar awc-segmented-button-set {
     inline-size: 100%;
   }
   .flight-card {
@@ -961,14 +961,14 @@ footer > span:last-child {
     flex-direction: column;
     align-items: stretch;
   }
-  .form-actions md-button,
-  .next-row md-button {
+  .form-actions awc-button,
+  .next-row awc-button {
     inline-size: 100%;
   }
   .seat-controls {
     gap: 16px;
   }
-  .seat-controls md-select {
+  .seat-controls awc-select {
     inline-size: 100%;
   }
   .bag-choice {
@@ -1059,7 +1059,7 @@ footer > span:last-child {
     --md-button-group-max-width: 100%;
     flex-basis: 100%;
   }
-  .search-options md-select {
+  .search-options awc-select {
     inline-size: 100%;
     flex-basis: 100%;
   }

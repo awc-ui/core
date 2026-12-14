@@ -10,26 +10,26 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdSearchCustomEvent, MdSearchLeadingIconClickDetail, MdSearchTrailingIconClickDetail } from "@awc-ui/core";
+import type { AwcSearchCustomEvent, MdSearchLeadingIconClickDetail, MdSearchTrailingIconClickDetail } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdSearch as MdSearchElement, defineCustomElement as defineMdSearch } from "@awc-ui/core/dist/components/md-search.js";
+import { AwcSearch as AwcSearchElement, defineCustomElement as defineAwcSearch } from "@awc-ui/core/dist/components/awc-search.js";
 
 export type MdSearchEvents = {
-    onMdInput: EventName<MdSearchCustomEvent<{ value: string }>>,
-    onMdSearch: EventName<MdSearchCustomEvent<{ value: string }>>,
-    onMdSubmit: EventName<MdSearchCustomEvent<{ value: string }>>,
-    onMdChange: EventName<MdSearchCustomEvent<{ value: string }>>,
-    onMdOpen: EventName<MdSearchCustomEvent<void>>,
-    onMdClose: EventName<MdSearchCustomEvent<void>>,
-    onMdClear: EventName<MdSearchCustomEvent<void>>,
-    onMdVoice: EventName<MdSearchCustomEvent<{ value: string; final: boolean }>>,
-    onMdLeadingIconClick: EventName<MdSearchCustomEvent<MdSearchLeadingIconClickDetail>>,
-    onMdTrailingIconClick: EventName<MdSearchCustomEvent<MdSearchTrailingIconClickDetail>>
+    onMdInput: EventName<AwcSearchCustomEvent<{ value: string }>>,
+    onMdSearch: EventName<AwcSearchCustomEvent<{ value: string }>>,
+    onMdSubmit: EventName<AwcSearchCustomEvent<{ value: string }>>,
+    onMdChange: EventName<AwcSearchCustomEvent<{ value: string }>>,
+    onMdOpen: EventName<AwcSearchCustomEvent<void>>,
+    onMdClose: EventName<AwcSearchCustomEvent<void>>,
+    onMdClear: EventName<AwcSearchCustomEvent<void>>,
+    onMdVoice: EventName<AwcSearchCustomEvent<{ value: string; final: boolean }>>,
+    onMdLeadingIconClick: EventName<AwcSearchCustomEvent<MdSearchLeadingIconClickDetail>>,
+    onMdTrailingIconClick: EventName<AwcSearchCustomEvent<MdSearchTrailingIconClickDetail>>
 };
 
-export const MdSearch: StencilReactComponent<MdSearchElement, MdSearchEvents, Components.MdSearch> = /*@__PURE__*/ createComponent<MdSearchElement, MdSearchEvents, Components.MdSearch>({
-    tagName: 'md-search',
-    elementClass: MdSearchElement,
+export const MdSearch: StencilReactComponent<AwcSearchElement, MdSearchEvents, Components.AwcSearch> = /*@__PURE__*/ createComponent<AwcSearchElement, MdSearchEvents, Components.AwcSearch>({
+    tagName: 'awc-search',
+    elementClass: AwcSearchElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -44,5 +44,5 @@ export const MdSearch: StencilReactComponent<MdSearchElement, MdSearchEvents, Co
         onMdLeadingIconClick: 'mdLeadingIconClick',
         onMdTrailingIconClick: 'mdTrailingIconClick'
     } as MdSearchEvents,
-    defineCustomElement: defineMdSearch
+    defineCustomElement: defineAwcSearch
 });

@@ -1,10 +1,10 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// md-tabs / md-tab typed hooks: the two tablist hooks (--md-tabs-*) and md-tab's nine public hooks (--md-tab-*), which the
-// tablist passes down to every tab (custom properties inherit). On the md-tabs page the inherited md-tab container and
+// awc-tabs / awc-tab typed hooks: the two tablist hooks (--md-tabs-*) and awc-tab's nine public hooks (--md-tab-*), which the
+// tablist passes down to every tab (custom properties inherit). On the awc-tabs page the inherited awc-tab container and
 // divider hooks are named tabContainerColor / tabDividerColor. Field order follows the native initializers (Swift requires
 // labelled arguments in order). The indicator height in px (points on SwiftUI, dp on Android); the glide duration in ms.
-// --md-tab-glide-x / --md-tab-glide-scale are not hooks: md-tabs writes them inline on every indicator glide.
+// --md-tab-glide-x / --md-tab-glide-scale are not hooks: awc-tabs writes them inline on every indicator glide.
 const tabs = (name, label, suffix, kind) => appearanceField('tabs', name, label, suffix, kind);
 const tab = (name, label, suffix, kind) => appearanceField('tab', name, label, suffix, kind);
 const shared = [

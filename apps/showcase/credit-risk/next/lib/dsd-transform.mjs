@@ -37,7 +37,7 @@ export {
  * Options copied from the sibling starters, plus one.
  *
  * `maxHydrateCount` defaults to 300. These screens go well past that — the
- * facility and counterparty tables alone are hundreds of `md-table-cell`s — and
+ * facility and counterparty tables alone are hundreds of `awc-table-cell`s — and
  * the limit is silent: components past it are left as inert tags, so the page
  * looks half server-rendered and nothing says why.
  */
@@ -49,7 +49,7 @@ export const HYDRATE_OPTIONS = {
   maxHydrateCount: 10_000,
 };
 
-/** Inject Declarative Shadow DOM for every `md-*` element in a rendered page. */
+/** Inject Declarative Shadow DOM for every `awc-*` element in a rendered page. */
 export async function injectShadowRoots(html) {
   const { html: hydrated, diagnostics } = await renderToString(html, {
     ...HYDRATE_OPTIONS,

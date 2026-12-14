@@ -2,7 +2,7 @@
  * The small, repeated pieces: a count, a clock, cover art, a peak strip, a
  * track row and the shelf cards.
  *
- * EVERY BINDING ONTO AN md-* ELEMENT IS [attr.x], NEVER [x].
+ * EVERY BINDING ONTO AN awc-* ELEMENT IS [attr.x], NEVER [x].
  *
  * A lazily-hydrated custom element does not have the property yet when Angular
  * first binds, so a plain [icon] sets a field on a plain HTMLElement and the
@@ -164,7 +164,7 @@ export class PeaksComponent {
         <!-- "toggle" + "selected"; the FILL comes from the font axis in
              "app.css", because the Outlined face draws both ligature names the
              same and swapping the name alone changes nothing. -->
-        <md-icon-button
+        <awc-icon-button
           class="track-row__like"
           toggle=""
           [attr.selected]="liked ? '' : null"
@@ -173,14 +173,14 @@ export class PeaksComponent {
           [attr.data-liked]="liked ? '' : null"
           [attr.aria-label]="t(liked ? 'music.action.unlike' : 'music.action.like') + ': ' + track.title"
           (click)="player.toggleLike(track)"
-        ></md-icon-button>
-        <md-icon-button
+        ></awc-icon-button>
+        <awc-icon-button
           class="track-row__play"
           [attr.icon]="current && player.transport().state === 'playing' ? 'pause' : 'play_arrow'"
           size="sm"
           [attr.aria-label]="t('music.action.play') + ': ' + track.title"
           (click)="current ? player.toggle() : player.play(track)"
-        ></md-icon-button>
+        ></awc-icon-button>
       </span>
     </div>
   `,

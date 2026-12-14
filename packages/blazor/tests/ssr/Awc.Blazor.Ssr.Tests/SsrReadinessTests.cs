@@ -146,7 +146,7 @@ public sealed class SsrReadinessTests
                   appendFileSync(activity, job + '\n');
                   if (job === 'active') while (!existsSync(release)) await setTimeout(10);
                   await send({ type: 'result', id, outcome: 'host',
-                    html: '<md-text-field><template shadowrootmode="open"></template></md-text-field>' });
+                    html: '<awc-text-field><template shadowrootmode="open"></template></awc-text-field>' });
                 }
                 """, cancellation);
             await File.WriteAllTextAsync(wrapper,

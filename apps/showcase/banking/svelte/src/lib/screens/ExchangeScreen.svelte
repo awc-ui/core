@@ -32,7 +32,7 @@
 
   let from: Currency = 'EUR';
   let to: Currency = 'GBP';
-  /* A NUMBER: `md-number-field` emits one already parsed and renders its own
+  /* A NUMBER: `awc-number-field` emits one already parsed and renders its own
      steppers. `null` is empty — distinct from 0, a real amount. */
   let amount: number | null = 250;
   let done = false;
@@ -112,40 +112,40 @@
         <!-- Both selects carry supporting text: only one having any made the
              row bottom-align two boxes of different heights. -->
         <div class="ticket">
-          <md-select
+          <awc-select
             label={$t('banking.table.send')}
             value={from}
             supporting-text={balanceIn(from)}
             on:mdChange={onFrom}
           >
             {#each sendOptions as code (code)}
-              <md-select-option value={code} label={code}></md-select-option>
+              <awc-select-option value={code} label={code}></awc-select-option>
             {/each}
-          </md-select>
+          </awc-select>
 
-          <md-tooltip text={$t('banking.hint.cannotSwap')} disabled={canSwap || undefined}>
-            <md-icon-button
+          <awc-tooltip text={$t('banking.hint.cannotSwap')} disabled={canSwap || undefined}>
+            <awc-icon-button
               class="ticket__swap"
               icon="swap_horiz"
               aria-label={$t('banking.action.swap')}
               soft-disabled={!canSwap || undefined}
               on:click={swap}
-            ></md-icon-button>
-          </md-tooltip>
+            ></awc-icon-button>
+          </awc-tooltip>
 
-          <md-select
+          <awc-select
             label={$t('banking.table.receive')}
             value={to}
             supporting-text={balanceIn(to)}
             on:mdChange={onTo}
           >
             {#each receiveOptions as code (code)}
-              <md-select-option value={code} label={code}></md-select-option>
+              <awc-select-option value={code} label={code}></awc-select-option>
             {/each}
-          </md-select>
+          </awc-select>
         </div>
 
-        <md-number-field
+        <awc-number-field
           label={$t('banking.table.amount')}
           value={amount}
           min={0}
@@ -156,7 +156,7 @@
           format-options={formatOptions}
           on:mdInput={onAmountInput}
           on:mdChange={onAmountChange}
-        ></md-number-field>
+        ></awc-number-field>
 
         {#if priced}
           <div class="stack">
@@ -189,16 +189,16 @@
         {/if}
 
         <div class="row">
-          <md-tooltip text={reason ?? ''} disabled={reason === null || undefined}>
-            <md-button
+          <awc-tooltip text={reason ?? ''} disabled={reason === null || undefined}>
+            <awc-button
               variant="filled"
               icon="check"
               soft-disabled={reason !== null || done || undefined}
               on:click={() => (done = true)}
             >
               {$t('banking.action.confirm')}
-            </md-button>
-          </md-tooltip>
+            </awc-button>
+          </awc-tooltip>
           {#if done}<span class="muted">{$t('banking.msg.exchanged')}</span>{/if}
         </div>
       </div>
@@ -213,7 +213,7 @@
       </svelte:fragment>
       {#if history.length > 0}
         <Chart
-          tag="md-line-chart"
+          tag="awc-line-chart"
           class="chart-md"
           series={[{ id: 'rate', label: `${charted?.base}/${charted?.quote}`, data: history.map((p) => p.rate) }]}
           xAxis={{ data: history.map((p) => $t.formatDate(p.date, 'short')), scale: 'category' }}
@@ -229,7 +229,7 @@
   <Panel title={$t('banking.panel.details')} subtitle={$t('banking.screen.exchange.subtitle')}>
     <div class="grid-3">
       {#each pairs as pair (pair.id)}
-        <md-card variant="outlined" full-width class="surface-card">
+        <awc-card variant="outlined" full-width class="surface-card">
           <div class="row row--between">
             <span class="strong">{pair.base}/{pair.quote}</span>
             <Signed value={pair.thirtyDayChangePct} kind="percent" />
@@ -252,7 +252,7 @@
               </dd>
             </div>
           </dl>
-        </md-card>
+        </awc-card>
       {/each}
     </div>
   </Panel>
@@ -261,7 +261,7 @@
     <div class="row">
       {#each accounts as account (account.id)}
         <span class="row">
-          <md-chip variant="assist" appearance="outlined" color="secondary" label={account.currency}></md-chip>
+          <awc-chip variant="assist" appearance="outlined" color="secondary" label={account.currency}></awc-chip>
           <Money value={account.balance} currency={account.currency} />
         </span>
       {/each}

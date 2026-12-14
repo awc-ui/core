@@ -1,10 +1,10 @@
 import SwiftUI
 
-// md-table family accessibility. The source's ARIA: md-table role="table" (role="treegrid" once any row is expandable),
-// named by `label` / the caption; md-table-row role="row" (aria-selected / aria-expanded stamped by the table: selected
-// only with a selection mode, expanded only under a treegrid); md-table-cell cell / gridcell (treegrid) / columnheader /
-// rowheader, named from content; aria-rowcount / aria-rowindex for paged data; md-table-toolbar role="toolbar";
-// md-table-pagination role="navigation". Sub-tags shown alone have no table around them on the Web: the native wrapper
+// awc-table family accessibility. The source's ARIA: awc-table role="table" (role="treegrid" once any row is expandable),
+// named by `label` / the caption; awc-table-row role="row" (aria-selected / aria-expanded stamped by the table: selected
+// only with a selection mode, expanded only under a treegrid); awc-table-cell cell / gridcell (treegrid) / columnheader /
+// rowheader, named from content; aria-rowcount / aria-rowindex for paged data; awc-table-toolbar role="toolbar";
+// awc-table-pagination role="navigation". Sub-tags shown alone have no table around them on the Web: the native wrapper
 // table is presentational.
 
 enum AWCTableAXMode: Equatable { case table, treegrid, presentational }
@@ -33,7 +33,7 @@ enum AWCTableAX {
             switch n.tag {
             case "#text", "#slot-text": return [n.properties["text"]?.string ?? ""]
             case "#symbol", "md-icon": return []
-            case "md-table-sort-label": return [sortLabelName(n, env: env)]
+            case "awc-table-sort-label": return [sortLabelName(n, env: env)]
             default:
                 if let label = n.properties["ariaLabel"]?.string, !label.isEmpty { return [label] }
                 if n.properties["class"]?.string.contains("material-symbols") == true { return [] }
@@ -84,7 +84,7 @@ struct AWCTableAXRoot: ViewModifier {
     var hint = ""
     var ariaRowCount: Int? = nil
     var columnCount = 0
-    /// macOS: hide only the parts the element re-exposes (a pagination keeps its md-select in SwiftUI's tree).
+    /// macOS: hide only the parts the element re-exposes (a pagination keeps its awc-select in SwiftUI's tree).
     var hideContent = true
     @ViewBuilder func body(content: Content) -> some View {
         #if canImport(AppKit)
@@ -126,7 +126,7 @@ struct AWCTableAXText: ViewModifier {
 #if canImport(AppKit)
 import AppKit
 
-/// One md-table family element on macOS, laid over the SwiftUI part it stands for (its frame is that part's frame).
+/// One awc-table family element on macOS, laid over the SwiftUI part it stands for (its frame is that part's frame).
 final class AWCTableAXView: NSView {
     enum Kind { case table, group, toolbar, landmark, row, cell, text, heading }
     struct Info: Equatable {
@@ -134,7 +134,7 @@ final class AWCTableAXView: NSView {
         var label = ""
         var identifier = ""
         var help = ""
-        /// row: the md-table-row id (its focus surface stands for the row when the row is a tab stop).
+        /// row: the awc-table-row id (its focus surface stands for the row when the row is a tab stop).
         var rowID = ""
         var selected: Bool? = nil
         var expanded: Bool? = nil
@@ -149,7 +149,7 @@ final class AWCTableAXView: NSView {
         var columnCount = 0
         /// row: the table's id; cell: its row's id (structure by identity, so rows scrolled out of view stay in place).
         var ownerID = ""
-        /// row: the focus surfaces (ids) that are this row's cells, whatever their frames (md-date-picker: a clipped week's days).
+        /// row: the focus surfaces (ids) that are this row's cells, whatever their frames (awc-date-picker: a clipped week's days).
         var memberIDs: [String] = []
     }
     var info = Info(kind: .text)
@@ -296,7 +296,7 @@ enum AWCTableAXTree {
 #elseif canImport(UIKit)
 import UIKit
 
-/// iOS: md-table is a UIKit data table (UIAccessibilityContainerDataTable) over the SwiftUI layout, whose own elements are
+/// iOS: awc-table is a UIKit data table (UIAccessibilityContainerDataTable) over the SwiftUI layout, whose own elements are
 /// hidden (as on macOS): a cell is a static-text element at its row / column (header cells are the column headers); a control
 /// inside a cell is its focus surface, placed at that cell (aria-rowindex when the table has row-count); a row's tab stop is its
 /// focus surface at its row. The family's other parts stay labelled SwiftUI containers (UIKit has no toolbar / landmark element).

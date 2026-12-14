@@ -42,7 +42,7 @@ questions, and `scripts/verify-ssr.mjs` at the repo root asks both:
 
 **1. The markup arrives without a browser.** Fetched with `fetch`, which runs no
 JavaScript, the response body already contains `<template shadowrootmode="open">`
-for every `md-*` element. `server/plugins/awc-ssr-dsd.ts` runs the rendered body
+for every `awc-*` element. `server/plugins/awc-ssr-dsd.ts` runs the rendered body
 through `@awc-ui/core/hydrate` on Nitro's `render:html` hook — the same eight
 lines as `starters/nuxt`, `apps/example-nuxt` and the Astro build's middleware,
 hung off each framework's own response seam.
@@ -82,8 +82,8 @@ directive (`plugins/awc.ts`) instead, which also carries the object-valued props
 all. One directive, both problems, explained in one place:
 
 ```vue
-<md-table v-awc="{ on: { mdSortChange: onSortChange } }" />
-<md-bar-chart v-awc="{ props: { series, xAxis, valueFormatter } }" />
+<awc-table v-awc="{ on: { mdSortChange: onSortChange } }" />
+<awc-bar-chart v-awc="{ props: { series, xAxis, valueFormatter } }" />
 ```
 
 Props are re-assigned on every update, which is what a locale switch needs — a

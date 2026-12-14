@@ -36,13 +36,13 @@ data class AWCFormRules(
     }
 }
 
-internal val awcFormTags = setOf("md-text-field", "md-checkbox", "md-radio", "md-switch", "md-select", "md-multi-select", "md-autocomplete", "md-slider", "md-number-field", "md-date-picker", "md-time-picker", "md-rating", "md-otp-field")
+internal val awcFormTags = setOf("awc-text-field", "awc-checkbox", "awc-radio", "awc-switch", "awc-select", "awc-multi-select", "awc-autocomplete", "awc-slider", "awc-number-field", "awc-date-picker", "awc-time-picker", "awc-rating", "awc-otp-field")
 internal fun formInitialValue(tag: String, p: Props): AWCValue = when (tag) {
-    "md-checkbox", "md-radio" -> p.bool("checked")
-    "md-switch" -> p.bool("selected")
-    "md-slider" -> if (p.bool("range")) mapOf("start" to p["valueStart"], "end" to p["valueEnd"]) else p["value"]
-    "md-multi-select" -> p.list("value")
-    "md-autocomplete" -> if (p.bool("multiple")) p.list("value") else p["value"]
+    "awc-checkbox", "awc-radio" -> p.bool("checked")
+    "awc-switch" -> p.bool("selected")
+    "awc-slider" -> if (p.bool("range")) mapOf("start" to p["valueStart"], "end" to p["valueEnd"]) else p["value"]
+    "awc-multi-select" -> p.list("value")
+    "awc-autocomplete" -> if (p.bool("multiple")) p.list("value") else p["value"]
     else -> p["value"]
 }
 internal fun nativeFormEntries(field: AWCFormField): List<AWCFormEntry> {
@@ -52,19 +52,19 @@ internal fun nativeFormEntries(field: AWCFormField): List<AWCFormEntry> {
         if ((!allowEmptyName && key.isEmpty()) || v == null || v is Number && !v.toDouble().isFinite()) emptyList()
         else listOf(AWCFormEntry(key, if (v is Number) formNumberString(v) else v.toString()))
     return when (field.tag) {
-        "md-checkbox", "md-switch" -> if (value == true) scalar(p.str("value", "on")) else emptyList()
-        "md-radio" -> if (value == true) scalar(p.str("value", "on").ifEmpty { "on" }) else emptyList()
-        "md-number-field" -> scalar(value?.toString()?.toDoubleOrNull())
-        "md-select", "md-date-picker", "md-otp-field" -> if (value?.toString().isNullOrEmpty()) emptyList() else scalar(value)
-        "md-rating" -> if ((value as? Number)?.toDouble() == 0.0) emptyList() else scalar(value)
-        "md-slider" -> if (p.bool("range")) {
+        "awc-checkbox", "awc-switch" -> if (value == true) scalar(p.str("value", "on")) else emptyList()
+        "awc-radio" -> if (value == true) scalar(p.str("value", "on").ifEmpty { "on" }) else emptyList()
+        "awc-number-field" -> scalar(value?.toString()?.toDoubleOrNull())
+        "awc-select", "awc-date-picker", "awc-otp-field" -> if (value?.toString().isNullOrEmpty()) emptyList() else scalar(value)
+        "awc-rating" -> if ((value as? Number)?.toDouble() == 0.0) emptyList() else scalar(value)
+        "awc-slider" -> if (p.bool("range")) {
             val range = value as? Map<*, *> ?: emptyMap<Any, Any>()
             if (name.isEmpty() && p.str("nameStart").isEmpty() && p.str("nameEnd").isEmpty()) emptyList()
             else scalar(range["start"], p.str("nameStart").ifEmpty { name }, true) + scalar(range["end"], p.str("nameEnd").ifEmpty { name }, true)
         } else scalar(value)
-        "md-multi-select" -> (value as? List<*>)?.flatMap { scalar(it, allowEmptyName = true) }.orEmpty()
-        "md-autocomplete" -> if (p.bool("multiple")) (value as? List<*>)?.flatMap { scalar(it, allowEmptyName = true) }.orEmpty() else if (value?.toString().isNullOrEmpty()) emptyList() else scalar(value)
-        "md-text-field", "md-time-picker" -> scalar(value ?: "")
+        "awc-multi-select" -> (value as? List<*>)?.flatMap { scalar(it, allowEmptyName = true) }.orEmpty()
+        "awc-autocomplete" -> if (p.bool("multiple")) (value as? List<*>)?.flatMap { scalar(it, allowEmptyName = true) }.orEmpty() else if (value?.toString().isNullOrEmpty()) emptyList() else scalar(value)
+        "awc-text-field", "awc-time-picker" -> scalar(value ?: "")
         else -> if (value is List<*>) value.flatMap { scalar(it) } else scalar(value)
     }
 }
@@ -75,9 +75,9 @@ internal fun formNumberString(value: Number): String {
     return if (abs(numeric) >= 1e21 || abs(numeric) < 1e-6) decimal.toString().replace("E", "e") else decimal.toPlainString()
 }
 internal fun validateNativeControl(tag: String, p: Props, value: AWCValue, initial: AWCValue): String? {
-    if (p.bool("disabled") || tag == "md-text-field" && p.bool("readOnly")) return null
+    if (p.bool("disabled") || tag == "awc-text-field" && p.bool("readOnly")) return null
     val required = p.bool("required")
-    val textRules = tag == "md-text-field"
+    val textRules = tag == "awc-text-field"
     val numeric = textRules && p.str("type") == "number"
     val step = if (numeric && p.str("step") != "any") p["step"]?.toString()?.toDoubleOrNull()?.takeIf { it > 0 } ?: 1.0 else null
     val min = if (numeric) p["min"]?.toString()?.toDoubleOrNull() else null
@@ -90,9 +90,9 @@ internal fun validateNativeControl(tag: String, p: Props, value: AWCValue, initi
         type = if (textRules) p.str("type", "text") else "text")
     val basic = rules.validate(value)
     if (basic != null) return basic
-    if (tag == "md-number-field" && !value?.toString().isNullOrEmpty() && value.toString().toDoubleOrNull()?.isFinite() != true) return "Enter a number"
-    if (tag == "md-otp-field" && required && value.toString().length != p.int("length", 6)) return p.str("incompleteLabel", "Complete the code")
-    if (tag == "md-time-picker" && !value?.toString().isNullOrEmpty()) {
+    if (tag == "awc-number-field" && !value?.toString().isNullOrEmpty() && value.toString().toDoubleOrNull()?.isFinite() != true) return "Enter a number"
+    if (tag == "awc-otp-field" && required && value.toString().length != p.int("length", 6)) return p.str("incompleteLabel", "Complete the code")
+    if (tag == "awc-time-picker" && !value?.toString().isNullOrEmpty()) {
         val time = runCatching { LocalTime.parse(value.toString()) }.getOrNull() ?: return "Enter a valid time"
         val low = runCatching { LocalTime.parse(p.str("min")) }.getOrNull()
         val high = runCatching { LocalTime.parse(p.str("max")) }.getOrNull()
@@ -115,11 +115,11 @@ internal class AWCAutomaticFormControl(val field: AWCFormField, val form: AWCFor
     }
     DisposableEffect(form, field) { form.attach(field); onDispose { form.unregister(field) } }
     val external = formInitialValue(tag, source)
-    LaunchedEffect(external, form) { field.value = copyFormValue(external); if (tag == "md-radio") form.selectRadio(field); form.refreshErrors() }
+    LaunchedEffect(external, form) { field.value = copyFormValue(external); if (tag == "awc-radio") form.selectRadio(field); form.refreshErrors() }
     val controlled = when (tag) {
-        "md-checkbox", "md-radio" -> source + mapOf("checked" to field.value)
-        "md-switch" -> source + mapOf("selected" to field.value)
-        "md-slider" -> if (source.bool("range")) source + mapOf("valueStart" to (field.value as? Map<*, *>)?.get("start"), "valueEnd" to (field.value as? Map<*, *>)?.get("end")) else source + mapOf("value" to field.value)
+        "awc-checkbox", "awc-radio" -> source + mapOf("checked" to field.value)
+        "awc-switch" -> source + mapOf("selected" to field.value)
+        "awc-slider" -> if (source.bool("range")) source + mapOf("valueStart" to (field.value as? Map<*, *>)?.get("start"), "valueEnd" to (field.value as? Map<*, *>)?.get("end")) else source + mapOf("value" to field.value)
         else -> source + mapOf("value" to field.value)
     }
     val resetAware = controlled + mapOf("_awcFormReset" to field.resetVersion)
@@ -128,15 +128,15 @@ internal class AWCAutomaticFormControl(val field: AWCFormField, val form: AWCFor
         if (name == "mdInput" || name == "mdChange" || name == "mdSelected") {
             val map = detail as? Map<*, *>
             when (tag) {
-                "md-checkbox", "md-radio" -> if (map?.containsKey("checked") == true) field.value = map["checked"]
-                "md-switch" -> if (map?.containsKey("selected") == true) field.value = map["selected"]
-                "md-number-field" -> if (map?.containsKey("value") == true) field.value = map["value"]
-                "md-slider" -> if (map != null) field.value = if (source.bool("range")) mapOf("start" to map["valueStart"], "end" to map["valueEnd"]) else map["value"]
-                "md-autocomplete", "md-select", "md-multi-select" -> if (name != "mdInput") field.value = detail
-                "md-date-picker", "md-time-picker" -> field.value = if (map?.containsKey("value") == true) map["value"] else detail
+                "awc-checkbox", "awc-radio" -> if (map?.containsKey("checked") == true) field.value = map["checked"]
+                "awc-switch" -> if (map?.containsKey("selected") == true) field.value = map["selected"]
+                "awc-number-field" -> if (map?.containsKey("value") == true) field.value = map["value"]
+                "awc-slider" -> if (map != null) field.value = if (source.bool("range")) mapOf("start" to map["valueStart"], "end" to map["valueEnd"]) else map["value"]
+                "awc-autocomplete", "awc-select", "awc-multi-select" -> if (name != "mdInput") field.value = detail
+                "awc-date-picker", "awc-time-picker" -> field.value = if (map?.containsKey("value") == true) map["value"] else detail
                 else -> field.value = detail
             }
-            if (tag == "md-radio") form.selectRadio(field)
+            if (tag == "awc-radio") form.selectRadio(field)
             form.refreshErrors()
         }
         emit(name, detail)

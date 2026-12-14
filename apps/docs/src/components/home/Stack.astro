@@ -57,18 +57,18 @@ const pins = [-72,-56,-40,-24,-8,8,24,40,56,72];
       ))}
     </g>
   </svg>
-  <md-card variant="outlined" class="core">
+  <awc-card variant="outlined" class="core">
     <div class="identity">
       <BrandMark size={48}/>
       <strong>AWC UI</strong>
       <span>Material Design 3</span>
-      <md-button href="#ai" variant="text" class="ai-pill"><span slot="leading-icon"><Icon name="auto_awesome" size="2.8cqi"/></span>AI powered</md-button>
+      <awc-button href="#ai" variant="text" class="ai-pill"><span slot="leading-icon"><Icon name="auto_awesome" size="2.8cqi"/></span>AI powered</awc-button>
     </div>
-  </md-card>
+  </awc-card>
   {nodes.map(({id,label,x,y}) => (
-    <md-button class="node" href="#laboratory" variant="text" data-platform-link={id}
+    <awc-button class="node" href="#laboratory" variant="text" data-platform-link={id}
       style={`left: ${x/6}%; top: ${y/5}%`}>
       <span class="technology"><Fragment set:html={platformIcons[id]}/>{label}</span>
-    </md-button>
+    </awc-button>
   ))}
 </nav>

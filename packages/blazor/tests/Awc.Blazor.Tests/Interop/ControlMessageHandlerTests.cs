@@ -180,10 +180,10 @@ public sealed class ControlMessageHandlerTests
     public void ReplayAValidScriptDiagnosticIsReportedAndTheFirstDropAtEachMemberIsReported()
     {
         var harness = new Harness();
-        Assert.Null(harness.HandleNow(new DiagnosticMessage("AWC2002", ["edit", "md-text-field", "40000", "31744"])));
+        Assert.Null(harness.HandleNow(new DiagnosticMessage("AWC2002", ["edit", "awc-text-field", "40000", "31744"])));
         var (descriptor, args) = Assert.Single(harness.Diagnostics.Reports);
         Assert.Same(AwcDiagnosticDescriptors.Find("AWC2002"), descriptor);
-        Assert.Equal(["edit", "md-text-field", 40000, 31744], args);
+        Assert.Equal(["edit", "awc-text-field", 40000, 31744], args);
 
         Assert.Null(harness.HandleNow(new DiagnosticMessage("AWC2001", ["1.0.0"])));
         Assert.Null(harness.HandleNow(new DiagnosticMessage("AWC2001", ["1.0.0", "2.0.0", "3.0.0"])));

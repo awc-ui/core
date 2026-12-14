@@ -1,10 +1,10 @@
 <!--
   The card a panel is, without the card.
 
-  The skeletons cannot use `md-card`: it is a lazily-hydrated custom element
+  The skeletons cannot use `awc-card`: it is a lazily-hydrated custom element
   exactly like the content it stands in for. But a bare div has no border, no
   radius and no surface — `.skel-panel` carries an outlined card's box, and it
-  pads by 16 because `md-card` pads its own host by 16 ON TOP of
+  pads by 16 because `awc-card` pads its own host by 16 ON TOP of
   `.panel__inner`'s 16. Both are needed, or the placeholder is 32px shorter than
   the panel it covers, per panel.
 

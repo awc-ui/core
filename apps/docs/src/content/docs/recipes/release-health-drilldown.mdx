@@ -8,14 +8,14 @@ tableOfContents:
 import ComponentDemo from "../../../components/ComponentDemo.astro";
 
 **Master-detail for on-call engineers.** A deploy table built on
-[`md-table`](/components/table/): each row pairs a version with an environment
-[`md-chip`](/components/chip/), an [`md-status-dot`](/components/status-dot/)
+[`awc-table`](/components/table/): each row pairs a version with an environment
+[`awc-chip`](/components/chip/), an [`awc-status-dot`](/components/status-dot/)
 whose meaning is carried in words, and a 24-hour error-rate
-[`md-sparkline`](/components/sparkline/) on a shared scale. Clicking a row
-opens a modal [`md-side-sheet`](/components/side-sheet/) with the full story —
-stacked 5xx/4xx errors in an [`md-area-chart`](/components/area-chart/), fleet
-adoption in an [`md-meter`](/components/meter/) — and an
-[`md-split-button`](/components/split-button/) whose default action rolls back
+[`awc-sparkline`](/components/sparkline/) on a shared scale. Clicking a row
+opens a modal [`awc-side-sheet`](/components/side-sheet/) with the full story —
+stacked 5xx/4xx errors in an [`awc-area-chart`](/components/area-chart/), fleet
+adoption in an [`awc-meter`](/components/meter/) — and an
+[`awc-split-button`](/components/split-button/) whose default action rolls back
 to the previous version, with variations in a paired menu.
 
 <ComponentDemo
@@ -25,134 +25,134 @@ to the previous version, with variations in a paired menu.
     <span style="font: var(--md-sys-typescale-title-medium); color: var(--md-sys-color-on-surface);">checkout-service — recent deploys</span>
     <span style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Error rate is the last 24 hours; all sparklines share a 0–6% scale.</span>
   </div>
-  <md-table-container variant="outlined">
-    <md-table data-deploys label="Recent deploys" caption=""
+  <awc-table-container variant="outlined">
+    <awc-table data-deploys label="Recent deploys" caption=""
               column-template="minmax(130px, 1.1fr) 120px 140px minmax(150px, 1.4fr)">
-      <md-table-head>
-        <md-table-row rowgroup="head">
-          <md-table-cell head scope="col">Version</md-table-cell>
-          <md-table-cell head scope="col">Environment</md-table-cell>
-          <md-table-cell head scope="col">Status</md-table-cell>
-          <md-table-cell head scope="col">Error rate (24 h)</md-table-cell>
-        </md-table-row>
-      </md-table-head>
-      <md-table-body>
-        <md-table-row value="v2.14.0" clickable>
-          <md-table-cell><span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;">v2.14.0</span></md-table-cell>
-          <md-table-cell><md-chip label="Production" color="primary" appearance="filled"></md-chip></md-table-cell>
-          <md-table-cell>
-            <md-status-dot size="small" state="online" inline></md-status-dot>
+      <awc-table-head>
+        <awc-table-row rowgroup="head">
+          <awc-table-cell head scope="col">Version</awc-table-cell>
+          <awc-table-cell head scope="col">Environment</awc-table-cell>
+          <awc-table-cell head scope="col">Status</awc-table-cell>
+          <awc-table-cell head scope="col">Error rate (24 h)</awc-table-cell>
+        </awc-table-row>
+      </awc-table-head>
+      <awc-table-body>
+        <awc-table-row value="v2.14.0" clickable>
+          <awc-table-cell><span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;">v2.14.0</span></awc-table-cell>
+          <awc-table-cell><awc-chip label="Production" color="primary" appearance="filled"></awc-chip></awc-table-cell>
+          <awc-table-cell>
+            <awc-status-dot size="small" state="online" inline></awc-status-dot>
             <span data-status>Healthy</span>
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             <span style="display: flex; align-items: center; gap: 10px;">
               <span style="min-inline-size: 3.2em; font: var(--md-sys-typescale-body-medium);">0.4%</span>
-              <md-sparkline data-spark="v2.14.0" color="success" min="0" max="6" height="24px" show-tooltip="false" style="flex: 1;"></md-sparkline>
+              <awc-sparkline data-spark="v2.14.0" color="success" min="0" max="6" height="24px" show-tooltip="false" style="flex: 1;"></awc-sparkline>
             </span>
-          </md-table-cell>
-        </md-table-row>
-        <md-table-row value="v2.14.1-rc.2" clickable>
-          <md-table-cell><span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;">v2.14.1-rc.2</span></md-table-cell>
-          <md-table-cell><md-chip label="Staging" color="secondary" appearance="filled"></md-chip></md-table-cell>
-          <md-table-cell>
-            <md-status-dot size="small" state="away" inline></md-status-dot>
+          </awc-table-cell>
+        </awc-table-row>
+        <awc-table-row value="v2.14.1-rc.2" clickable>
+          <awc-table-cell><span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;">v2.14.1-rc.2</span></awc-table-cell>
+          <awc-table-cell><awc-chip label="Staging" color="secondary" appearance="filled"></awc-chip></awc-table-cell>
+          <awc-table-cell>
+            <awc-status-dot size="small" state="away" inline></awc-status-dot>
             <span data-status>Degraded</span>
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             <span style="display: flex; align-items: center; gap: 10px;">
               <span style="min-inline-size: 3.2em; font: var(--md-sys-typescale-body-medium);">2.8%</span>
-              <md-sparkline data-spark="v2.14.1-rc.2" color="warning" min="0" max="6" height="24px" show-tooltip="false" style="flex: 1;"></md-sparkline>
+              <awc-sparkline data-spark="v2.14.1-rc.2" color="warning" min="0" max="6" height="24px" show-tooltip="false" style="flex: 1;"></awc-sparkline>
             </span>
-          </md-table-cell>
-        </md-table-row>
-        <md-table-row value="v2.14.1-canary" clickable>
-          <md-table-cell><span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;">v2.14.1-canary</span></md-table-cell>
-          <md-table-cell><md-chip label="Canary" color="warning" appearance="filled"></md-chip></md-table-cell>
-          <md-table-cell>
-            <md-status-dot size="small" state="busy" live inline></md-status-dot>
+          </awc-table-cell>
+        </awc-table-row>
+        <awc-table-row value="v2.14.1-canary" clickable>
+          <awc-table-cell><span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;">v2.14.1-canary</span></awc-table-cell>
+          <awc-table-cell><awc-chip label="Canary" color="warning" appearance="filled"></awc-chip></awc-table-cell>
+          <awc-table-cell>
+            <awc-status-dot size="small" state="busy" live inline></awc-status-dot>
             <span data-status>Failing</span>
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             <span style="display: flex; align-items: center; gap: 10px;">
               <span style="min-inline-size: 3.2em; font: var(--md-sys-typescale-body-medium);">5.1%</span>
-              <md-sparkline data-spark="v2.14.1-canary" color="error" min="0" max="6" height="24px" show-tooltip="false" style="flex: 1;"></md-sparkline>
+              <awc-sparkline data-spark="v2.14.1-canary" color="error" min="0" max="6" height="24px" show-tooltip="false" style="flex: 1;"></awc-sparkline>
             </span>
-          </md-table-cell>
-        </md-table-row>
-        <md-table-row value="v2.13.2" clickable>
-          <md-table-cell><span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;">v2.13.2</span></md-table-cell>
-          <md-table-cell><md-chip label="Production" color="primary" appearance="filled"></md-chip></md-table-cell>
-          <md-table-cell>
-            <md-status-dot size="small" state="online" inline></md-status-dot>
+          </awc-table-cell>
+        </awc-table-row>
+        <awc-table-row value="v2.13.2" clickable>
+          <awc-table-cell><span style="font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;">v2.13.2</span></awc-table-cell>
+          <awc-table-cell><awc-chip label="Production" color="primary" appearance="filled"></awc-chip></awc-table-cell>
+          <awc-table-cell>
+            <awc-status-dot size="small" state="online" inline></awc-status-dot>
             <span data-status>Healthy</span>
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             <span style="display: flex; align-items: center; gap: 10px;">
               <span style="min-inline-size: 3.2em; font: var(--md-sys-typescale-body-medium);">0.3%</span>
-              <md-sparkline data-spark="v2.13.2" color="success" min="0" max="6" height="24px" show-tooltip="false" style="flex: 1;"></md-sparkline>
+              <awc-sparkline data-spark="v2.13.2" color="success" min="0" max="6" height="24px" show-tooltip="false" style="flex: 1;"></awc-sparkline>
             </span>
-          </md-table-cell>
-        </md-table-row>
-      </md-table-body>
-    </md-table>
-  </md-table-container>
+          </awc-table-cell>
+        </awc-table-row>
+      </awc-table-body>
+    </awc-table>
+  </awc-table-container>
 </div>
-<md-side-sheet data-detail variant="modal" headline="Deploy detail" top-divider bottom-divider>
+<awc-side-sheet data-detail variant="modal" headline="Deploy detail" top-divider bottom-divider>
   <div style="display: grid; gap: 16px;">
     <span data-meta style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);"></span>
-    <md-area-chart data-errors label="Errors by class" subtitle="Per minute, last 24 h"
-                   height="200px" legend="bottom" grid="horizontal"></md-area-chart>
+    <awc-area-chart data-errors label="Errors by class" subtitle="Per minute, last 24 h"
+                   height="200px" legend="bottom" grid="horizontal"></awc-area-chart>
     <div style="display: grid; gap: 4px;">
-      <md-meter data-adoption label="Fleet adoption" show-label show-value></md-meter>
+      <awc-meter data-adoption label="Fleet adoption" show-label show-value></awc-meter>
       <span style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Share of pods currently running this version.</span>
     </div>
   </div>
-  <md-split-button slot="actions" data-rollback id="rh-rollback-btn"
+  <awc-split-button slot="actions" data-rollback id="rh-rollback-btn"
                    icon="undo" label="Roll back" variant="filled"
-                   menu-label="More rollback options" controls="rh-rollback-menu"></md-split-button>
-</md-side-sheet>
-<md-menu id="rh-rollback-menu" anchor="rh-rollback-btn" placement="top-start">
-  <md-menu-item headline="Roll back and pause auto-deploy" supporting-text="Stops the pipeline after reverting"></md-menu-item>
-  <md-menu-item headline="Roll back canary only" supporting-text="Staging keeps the new build"></md-menu-item>
-</md-menu>`}
-  htmlForCode={`<md-table-container variant="outlined">
-  <md-table id="deploys" label="Recent deploys"
+                   menu-label="More rollback options" controls="rh-rollback-menu"></awc-split-button>
+</awc-side-sheet>
+<awc-menu id="rh-rollback-menu" anchor="rh-rollback-btn" placement="top-start">
+  <awc-menu-item headline="Roll back and pause auto-deploy" supporting-text="Stops the pipeline after reverting"></awc-menu-item>
+  <awc-menu-item headline="Roll back canary only" supporting-text="Staging keeps the new build"></awc-menu-item>
+</awc-menu>`}
+  htmlForCode={`<awc-table-container variant="outlined">
+  <awc-table id="deploys" label="Recent deploys"
             column-template="minmax(130px, 1.1fr) 120px 140px minmax(150px, 1.4fr)">
-    <md-table-head>
-      <md-table-row rowgroup="head">
-        <md-table-cell head scope="col">Version</md-table-cell>
-        <md-table-cell head scope="col">Environment</md-table-cell>
-        <md-table-cell head scope="col">Status</md-table-cell>
-        <md-table-cell head scope="col">Error rate (24 h)</md-table-cell>
-      </md-table-row>
-    </md-table-head>
-    <md-table-body>
-      <md-table-row value="v2.14.0" clickable>
-        <md-table-cell>v2.14.0</md-table-cell>
-        <md-table-cell><md-chip label="Production" color="primary" appearance="filled"></md-chip></md-table-cell>
-        <md-table-cell>
-          <md-status-dot size="small" state="online" inline></md-status-dot>
+    <awc-table-head>
+      <awc-table-row rowgroup="head">
+        <awc-table-cell head scope="col">Version</awc-table-cell>
+        <awc-table-cell head scope="col">Environment</awc-table-cell>
+        <awc-table-cell head scope="col">Status</awc-table-cell>
+        <awc-table-cell head scope="col">Error rate (24 h)</awc-table-cell>
+      </awc-table-row>
+    </awc-table-head>
+    <awc-table-body>
+      <awc-table-row value="v2.14.0" clickable>
+        <awc-table-cell>v2.14.0</awc-table-cell>
+        <awc-table-cell><awc-chip label="Production" color="primary" appearance="filled"></awc-chip></awc-table-cell>
+        <awc-table-cell>
+          <awc-status-dot size="small" state="online" inline></awc-status-dot>
           Healthy
-        </md-table-cell>
-        <md-table-cell>
-          0.4% <md-sparkline color="success" min="0" max="6" height="24px" show-tooltip="false"></md-sparkline>
-        </md-table-cell>
-      </md-table-row>
-    </md-table-body>
-  </md-table>
-</md-table-container>
+        </awc-table-cell>
+        <awc-table-cell>
+          0.4% <awc-sparkline color="success" min="0" max="6" height="24px" show-tooltip="false"></awc-sparkline>
+        </awc-table-cell>
+      </awc-table-row>
+    </awc-table-body>
+  </awc-table>
+</awc-table-container>
 
-<md-side-sheet id="detail" variant="modal" headline="Deploy detail" top-divider bottom-divider>
-  <md-area-chart id="errors" label="Errors by class" height="200px" legend="bottom"></md-area-chart>
-  <md-meter id="adoption" label="Fleet adoption" show-label show-value></md-meter>
-  <md-split-button slot="actions" id="rollback-btn" icon="undo" label="Roll back"
-                   menu-label="More rollback options" controls="rollback-menu"></md-split-button>
-</md-side-sheet>
+<awc-side-sheet id="detail" variant="modal" headline="Deploy detail" top-divider bottom-divider>
+  <awc-area-chart id="errors" label="Errors by class" height="200px" legend="bottom"></awc-area-chart>
+  <awc-meter id="adoption" label="Fleet adoption" show-label show-value></awc-meter>
+  <awc-split-button slot="actions" id="rollback-btn" icon="undo" label="Roll back"
+                   menu-label="More rollback options" controls="rollback-menu"></awc-split-button>
+</awc-side-sheet>
 
-<md-menu id="rollback-menu" anchor="rollback-btn" placement="top-start">
-  <md-menu-item headline="Roll back and pause auto-deploy"></md-menu-item>
-  <md-menu-item headline="Roll back canary only"></md-menu-item>
-</md-menu>`}
+<awc-menu id="rollback-menu" anchor="rollback-btn" placement="top-start">
+  <awc-menu-item headline="Roll back and pause auto-deploy"></awc-menu-item>
+  <awc-menu-item headline="Roll back canary only"></awc-menu-item>
+</awc-menu>`}
   script={`
     const table = root.querySelector('[data-deploys]');
     const sheet = root.querySelector('[data-detail]');
@@ -241,9 +241,9 @@ to the previous version, with variations in a paired menu.
     menu.addEventListener('mdClose', () => { split.trailingChecked = false; });
 
     function rollback() {
-      const row = table.querySelector('md-table-row[value="' + current + '"]');
+      const row = table.querySelector('awc-table-row[value="' + current + '"]');
       if (row) {
-        const dot = row.querySelector('md-status-dot');
+        const dot = row.querySelector('awc-status-dot');
         const text = row.querySelector('[data-status]');
         dot.state = 'busy';
         dot.live = true;
@@ -404,7 +404,7 @@ const DEPLOYS: Deploy[] = [
 @Component({
   selector: 'app-release-health',
   standalone: true,
-  // AwcUiModule provides the md-* directives, so [series] and (mdRowClick)
+  // AwcUiModule provides the awc-* directives, so [series] and (mdRowClick)
   // are typed property/event bindings — no querySelector anywhere.
   imports: [AwcUiModule],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
@@ -444,63 +444,63 @@ export class ReleaseHealthComponent {
 }
 
 <!-- release-health.component.html -->
-<md-table-container variant="outlined">
-  <md-table label="Recent deploys"
+<awc-table-container variant="outlined">
+  <awc-table label="Recent deploys"
             column-template="minmax(130px, 1.1fr) 120px 140px minmax(150px, 1.4fr)">
-    <md-table-head>
-      <md-table-row rowgroup="head">
-        <md-table-cell head scope="col">Version</md-table-cell>
-        <md-table-cell head scope="col">Environment</md-table-cell>
-        <md-table-cell head scope="col">Status</md-table-cell>
-        <md-table-cell head scope="col">Error rate (24 h)</md-table-cell>
-      </md-table-row>
-    </md-table-head>
-    <md-table-body>
+    <awc-table-head>
+      <awc-table-row rowgroup="head">
+        <awc-table-cell head scope="col">Version</awc-table-cell>
+        <awc-table-cell head scope="col">Environment</awc-table-cell>
+        <awc-table-cell head scope="col">Status</awc-table-cell>
+        <awc-table-cell head scope="col">Error rate (24 h)</awc-table-cell>
+      </awc-table-row>
+    </awc-table-head>
+    <awc-table-body>
       @for (d of deploys; track d.version) {
-        <md-table-row [value]="d.version" clickable [highlight]="rolledBack.has(d.version)"
+        <awc-table-row [value]="d.version" clickable [highlight]="rolledBack.has(d.version)"
                       (mdRowClick)="openDeploy(d)">
-          <md-table-cell>{{ d.version }}</md-table-cell>
-          <md-table-cell>
-            <md-chip [label]="d.env" [color]="d.envColor" appearance="filled"></md-chip>
-          </md-table-cell>
-          <md-table-cell>
-            <md-status-dot size="small" [state]="rolledBack.has(d.version) ? 'offline' : d.dot"
-                           [live]="!rolledBack.has(d.version) && d.dot === 'busy'"></md-status-dot>
+          <awc-table-cell>{{ d.version }}</awc-table-cell>
+          <awc-table-cell>
+            <awc-chip [label]="d.env" [color]="d.envColor" appearance="filled"></awc-chip>
+          </awc-table-cell>
+          <awc-table-cell>
+            <awc-status-dot size="small" [state]="rolledBack.has(d.version) ? 'offline' : d.dot"
+                           [live]="!rolledBack.has(d.version) && d.dot === 'busy'"></awc-status-dot>
             {{ rolledBack.has(d.version) ? 'Rolled back' : d.status }}
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             {{ d.rate }}
-            <md-sparkline [data]="d.spark" [labels]="hours" [color]="d.sparkColor"
+            <awc-sparkline [data]="d.spark" [labels]="hours" [color]="d.sparkColor"
                           [min]="0" [max]="6" heightProp="24px" [showTooltip]="false"
-                          [valueFormatter]="pct"></md-sparkline>
-          </md-table-cell>
-        </md-table-row>
+                          [valueFormatter]="pct"></awc-sparkline>
+          </awc-table-cell>
+        </awc-table-row>
       }
-    </md-table-body>
-  </md-table>
-</md-table-container>
+    </awc-table-body>
+  </awc-table>
+</awc-table-container>
 
-<md-side-sheet variant="modal" top-divider bottom-divider [open]="sheetOpen"
+<awc-side-sheet variant="modal" top-divider bottom-divider [open]="sheetOpen"
                [headline]="current ? current.version + ' · ' + current.env : 'Deploy detail'"
                (mdOpen)="chart?.resize()" (mdClose)="sheetOpen = false">
   <p>{{ current?.meta }}</p>
-  <md-area-chart label="Errors by class" subtitle="Per minute, last 24 h" heightProp="200px"
+  <awc-area-chart label="Errors by class" subtitle="Per minute, last 24 h" heightProp="200px"
                  legend="bottom" grid="horizontal" [series]="series" [xAxis]="xAxis"
-                 [valueFormatter]="perMin"></md-area-chart>
-  <md-meter label="Fleet adoption" show-label show-value [value]="current?.adoption ?? 0"
-            [color]="(current?.adoption ?? 0) >= 90 ? 'success' : 'primary'"></md-meter>
-  <md-split-button slot="actions" id="rollback-btn" icon="undo" variant="filled"
+                 [valueFormatter]="perMin"></awc-area-chart>
+  <awc-meter label="Fleet adoption" show-label show-value [value]="current?.adoption ?? 0"
+            [color]="(current?.adoption ?? 0) >= 90 ? 'success' : 'primary'"></awc-meter>
+  <awc-split-button slot="actions" id="rollback-btn" icon="undo" variant="filled"
                    [label]="current ? 'Roll back to ' + current.previous : 'Roll back'"
                    menu-label="More rollback options" controls="rollback-menu"
                    [trailingChecked]="menuOpen" (mdLeadingClick)="rollback()"
-                   (mdTrailingClick)="menuOpen = $event.detail.checked"></md-split-button>
-</md-side-sheet>
+                   (mdTrailingClick)="menuOpen = $event.detail.checked"></awc-split-button>
+</awc-side-sheet>
 
-<md-menu id="rollback-menu" anchor="rollback-btn" placement="top-start" [open]="menuOpen"
+<awc-menu id="rollback-menu" anchor="rollback-btn" placement="top-start" [open]="menuOpen"
          (mdClose)="menuOpen = false">
-  <md-menu-item headline="Roll back and pause auto-deploy" (mdClick)="rollback()"></md-menu-item>
-  <md-menu-item headline="Roll back canary only" (mdClick)="rollback()"></md-menu-item>
-</md-menu>`}
+  <awc-menu-item headline="Roll back and pause auto-deploy" (mdClick)="rollback()"></awc-menu-item>
+  <awc-menu-item headline="Roll back canary only" (mdClick)="rollback()"></awc-menu-item>
+</awc-menu>`}
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
@@ -617,7 +617,7 @@ function onSheetOpen() {
   import { browser } from '$app/environment';
   import { defineCustomElements } from '@awc-ui/svelte';
 
-  // Register the md-* elements once, on the client only (SvelteKit SSR guard).
+  // Register the awc-* elements once, on the client only (SvelteKit SSR guard).
   if (browser) defineCustomElements(window);
 
   const HOURS = ['00:00', '06:00', '12:00', '18:00'];
@@ -646,7 +646,7 @@ function onSheetOpen() {
 
   // Arrays never cross the attribute boundary — assign them as properties.
   onMount(async () => {
-    await customElements.whenDefined('md-sparkline');
+    await customElements.whenDefined('awc-sparkline');
     sparkEls.forEach((el, i) => {
       el.data = DEPLOYS[i].spark;
       el.labels = HOURS;
@@ -674,89 +674,89 @@ function onSheetOpen() {
   }
 </script>
 
-<md-table-container variant="outlined">
+<awc-table-container variant="outlined">
   <!-- mdRowClick bubbles: one listener on the table serves every row. -->
-  <md-table label="Recent deploys" on:mdRowClick={openDeploy}
+  <awc-table label="Recent deploys" on:mdRowClick={openDeploy}
             column-template="minmax(130px, 1.1fr) 120px 140px minmax(150px, 1.4fr)">
-    <md-table-head>
-      <md-table-row rowgroup="head">
-        <md-table-cell head scope="col">Version</md-table-cell>
-        <md-table-cell head scope="col">Environment</md-table-cell>
-        <md-table-cell head scope="col">Status</md-table-cell>
-        <md-table-cell head scope="col">Error rate (24 h)</md-table-cell>
-      </md-table-row>
-    </md-table-head>
-    <md-table-body>
+    <awc-table-head>
+      <awc-table-row rowgroup="head">
+        <awc-table-cell head scope="col">Version</awc-table-cell>
+        <awc-table-cell head scope="col">Environment</awc-table-cell>
+        <awc-table-cell head scope="col">Status</awc-table-cell>
+        <awc-table-cell head scope="col">Error rate (24 h)</awc-table-cell>
+      </awc-table-row>
+    </awc-table-head>
+    <awc-table-body>
       {#each DEPLOYS as d, i (d.version)}
-        <md-table-row value={d.version} clickable highlight={!!rolledBack[d.version]}>
-          <md-table-cell>{d.version}</md-table-cell>
-          <md-table-cell><md-chip label={d.env} color={d.envColor} appearance="filled"></md-chip></md-table-cell>
-          <md-table-cell>
-            <md-status-dot size="small" state={rolledBack[d.version] ? 'offline' : d.dot}
-                           live={!rolledBack[d.version] && d.dot === 'busy'}></md-status-dot>
+        <awc-table-row value={d.version} clickable highlight={!!rolledBack[d.version]}>
+          <awc-table-cell>{d.version}</awc-table-cell>
+          <awc-table-cell><awc-chip label={d.env} color={d.envColor} appearance="filled"></awc-chip></awc-table-cell>
+          <awc-table-cell>
+            <awc-status-dot size="small" state={rolledBack[d.version] ? 'offline' : d.dot}
+                           live={!rolledBack[d.version] && d.dot === 'busy'}></awc-status-dot>
             {rolledBack[d.version] ? 'Rolled back' : d.status}
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             {d.rate}
-            <md-sparkline bind:this={sparkEls[i]} color={d.sparkColor} min="0" max="6"
-                          height="24px" show-tooltip="false"></md-sparkline>
-          </md-table-cell>
-        </md-table-row>
+            <awc-sparkline bind:this={sparkEls[i]} color={d.sparkColor} min="0" max="6"
+                          height="24px" show-tooltip="false"></awc-sparkline>
+          </awc-table-cell>
+        </awc-table-row>
       {/each}
-    </md-table-body>
-  </md-table>
-</md-table-container>
+    </awc-table-body>
+  </awc-table>
+</awc-table-container>
 
-<md-side-sheet bind:this={sheetEl} variant="modal" top-divider bottom-divider
+<awc-side-sheet bind:this={sheetEl} variant="modal" top-divider bottom-divider
                headline={current ? current.version + ' · ' + current.env : 'Deploy detail'}
                on:mdOpen={() => chartEl.resize()}>
   <p>{current ? current.meta : ''}</p>
-  <md-area-chart bind:this={chartEl} label="Errors by class" subtitle="Per minute, last 24 h"
-                 height="200px" legend="bottom" grid="horizontal"></md-area-chart>
-  <md-meter label="Fleet adoption" show-label show-value value={current ? current.adoption : 0}
-            color={current && current.adoption >= 90 ? 'success' : 'primary'}></md-meter>
-  <md-split-button bind:this={splitEl} slot="actions" id="rollback-btn" icon="undo" variant="filled"
+  <awc-area-chart bind:this={chartEl} label="Errors by class" subtitle="Per minute, last 24 h"
+                 height="200px" legend="bottom" grid="horizontal"></awc-area-chart>
+  <awc-meter label="Fleet adoption" show-label show-value value={current ? current.adoption : 0}
+            color={current && current.adoption >= 90 ? 'success' : 'primary'}></awc-meter>
+  <awc-split-button bind:this={splitEl} slot="actions" id="rollback-btn" icon="undo" variant="filled"
                    label={current ? 'Roll back to ' + current.previous : 'Roll back'}
                    menu-label="More rollback options" controls="rollback-menu"
                    on:mdLeadingClick={rollback}
-                   on:mdTrailingClick={(e) => (e.detail.checked ? menuEl.show() : menuEl.close())}></md-split-button>
-</md-side-sheet>
+                   on:mdTrailingClick={(e) => (e.detail.checked ? menuEl.show() : menuEl.close())}></awc-split-button>
+</awc-side-sheet>
 
 <!-- Keep the chevron truthful when the menu closes by outside click / Escape. -->
-<md-menu bind:this={menuEl} id="rollback-menu" anchor="rollback-btn" placement="top-start"
+<awc-menu bind:this={menuEl} id="rollback-menu" anchor="rollback-btn" placement="top-start"
          on:mdClose={() => (splitEl.trailingChecked = false)}>
-  <md-menu-item headline="Roll back and pause auto-deploy" on:mdClick={rollback}></md-menu-item>
-  <md-menu-item headline="Roll back canary only" on:mdClick={rollback}></md-menu-item>
-</md-menu>`}
+  <awc-menu-item headline="Roll back and pause auto-deploy" on:mdClick={rollback}></awc-menu-item>
+  <awc-menu-item headline="Roll back canary only" on:mdClick={rollback}></awc-menu-item>
+</awc-menu>`}
 />
 
 ## How it's built
 
 | Component | Role in this screen |
 |---|---|
-| [`md-table`](/components/table/) | The master list. Rows are hand-authored, `clickable`, and carry a `value` — `mdRowClick` reports which deploy was chosen, and `column-template` declares the four tracks explicitly. |
-| [`md-chip`](/components/chip/) | The environment tag (`appearance="filled"`, semantic `color` role names — no raw hex). |
-| [`md-status-dot`](/components/status-dot/) | The health pip. Left unlabelled, it is decorative (`role="presentation"`); the adjacent text carries the state as words. `live` pulses only on the actively failing canary. |
-| [`md-sparkline`](/components/sparkline/) | The 24-hour error-rate trend. All four share `min="0" max="6"` so they read on one scale, and `show-tooltip="false"` keeps the hover card off the row's click target. |
-| [`md-side-sheet`](/components/side-sheet/) | The drilldown surface. `variant="modal"` gives it a scrim, a focus trap and Escape handling; `bottom-divider` separates the rollback actions row. |
-| [`md-area-chart`](/components/area-chart/) | Stacked (the default) 5xx over 4xx error volume — composition of the total error load over the day. |
-| [`md-meter`](/components/meter/) | Fleet adoption as a `role="meter"` reading — value clamped, announced once via `aria-valuetext`. |
-| [`md-split-button`](/components/split-button/) + [`md-menu`](/components/menu/) | "Roll back to v2.13.2" as the default action; the trailing chevron opens a menu of genuine variations of that same action. |
+| [`awc-table`](/components/table/) | The master list. Rows are hand-authored, `clickable`, and carry a `value` — `mdRowClick` reports which deploy was chosen, and `column-template` declares the four tracks explicitly. |
+| [`awc-chip`](/components/chip/) | The environment tag (`appearance="filled"`, semantic `color` role names — no raw hex). |
+| [`awc-status-dot`](/components/status-dot/) | The health pip. Left unlabelled, it is decorative (`role="presentation"`); the adjacent text carries the state as words. `live` pulses only on the actively failing canary. |
+| [`awc-sparkline`](/components/sparkline/) | The 24-hour error-rate trend. All four share `min="0" max="6"` so they read on one scale, and `show-tooltip="false"` keeps the hover card off the row's click target. |
+| [`awc-side-sheet`](/components/side-sheet/) | The drilldown surface. `variant="modal"` gives it a scrim, a focus trap and Escape handling; `bottom-divider` separates the rollback actions row. |
+| [`awc-area-chart`](/components/area-chart/) | Stacked (the default) 5xx over 4xx error volume — composition of the total error load over the day. |
+| [`awc-meter`](/components/meter/) | Fleet adoption as a `role="meter"` reading — value clamped, announced once via `aria-valuetext`. |
+| [`awc-split-button`](/components/split-button/) + [`awc-menu`](/components/menu/) | "Roll back to v2.13.2" as the default action; the trailing chevron opens a menu of genuine variations of that same action. |
 
 ## The details that make it production-grade
 
 - **Row clicks never fight embedded controls.** `mdRowClick` is suppressed for
-  clicks landing on interactive descendants (the `md-chip` is on that list),
+  clicks landing on interactive descendants (the `awc-chip` is on that list),
   and a `clickable` row is a real tab stop — Enter and Space open the
   drilldown from the keyboard.
-- **Comparable sparklines, by contract.** Each `md-sparkline` auto-scales to
+- **Comparable sparklines, by contract.** Each `awc-sparkline` auto-scales to
   its own data by default, which would make a 0.4% row look as dramatic as a
   5.1% one — pinning the same `min`/`max` on all four is what makes the column
   honest.
 - **The modal sheet owns its accessibility.** `role="dialog"` with
   `aria-modal`, focus moved in on open, trapped while open, and restored to
   the clicked row on close — no wiring in the demo does any of that.
-- **The chevron cannot lie.** `md-split-button` flips `trailing-checked`
+- **The chevron cannot lie.** `awc-split-button` flips `trailing-checked`
   itself and mirrors it to `aria-expanded`; the one thing it cannot know — the
   menu closing via outside click or Escape — is resynced from the menu's
   `mdClose`.
@@ -770,9 +770,9 @@ function onSheetOpen() {
   it beside the table — no scrim, no focus trap, and the table stays
   interactive while the detail panel is open.
 - **Bulk rollback:** add `selection="multiple"` to the table plus slotted
-  `md-checkbox` cells; the table auto-wires them and `mdSelectionChange`
+  `awc-checkbox` cells; the table auto-wires them and `mdSelectionChange`
   reports the selected versions for a batch action.
-- **Long deploy history:** wrap in `md-table-container max-height="420px"`
+- **Long deploy history:** wrap in `awc-table-container max-height="420px"`
   with `frozen-header`, so the header stays put while the body scrolls.
 - **Discrete periods:** `variant="bar"` on the sparklines reads better when
   the error rate is bucketed per deploy window rather than sampled
@@ -783,6 +783,6 @@ function onSheetOpen() {
 - Recipe: [Two-factor verification](/recipes/two-factor-verification/) —
   another full screen where component contracts (form participation, focus
   management) do the heavy lifting.
-- Component manuals: [`md-table`](/components/table/) — the grid architecture
-  and selection model; [`md-side-sheet`](/components/side-sheet/) — the
+- Component manuals: [`awc-table`](/components/table/) — the grid architecture
+  and selection model; [`awc-side-sheet`](/components/side-sheet/) — the
   standard vs modal accessibility contracts.

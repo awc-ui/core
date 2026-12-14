@@ -6,14 +6,14 @@ import Speech
 
 // MARK: Methods
 
-/// Native counterparts of the md-text-field methods. Attach with `.awcTextFieldController(_:for:)`.
+/// Native counterparts of the awc-text-field methods. Attach with `.awcTextFieldController(_:for:)`.
 @MainActor public final class AWCTextFieldController {
     weak var runtime: AWCTextFieldRuntime?
     public init() {}
     public var isConnected: Bool { runtime != nil }
     /// `setFocus()`: focuses the native input (caret at the end).
     @discardableResult public func setFocus() -> Bool { runtime?.input.focus() ?? false }
-    /// Shows the focus state (focus events, focused styling) before the platform responder follows (md-select's iOS press).
+    /// Shows the focus state (focus events, focused styling) before the platform responder follows (awc-select's iOS press).
     public func markFocused() { runtime?.earlyFocus?() }
     /// `select()`: focuses and selects the whole value.
     public func select() { guard let r = runtime else { return }; _ = r.input.focus(); r.input.selectAll() }
@@ -50,7 +50,7 @@ private struct AWCTextFieldControllerModifier: ViewModifier {
     func body(content: Content) -> some View { var c = inherited; c[id] = controller; return content.environment(\.awcTextFieldControllers, c) }
 }
 public extension View {
-    /// Attach a method controller to the md-text-field with node id `id`, or to descendant fields when nil.
+    /// Attach a method controller to the awc-text-field with node id `id`, or to descendant fields when nil.
     func awcTextFieldController(_ controller: AWCTextFieldController, for id: String? = nil) -> some View {
         modifier(AWCTextFieldControllerModifier(id: id ?? "", controller: controller))
     }
@@ -94,8 +94,8 @@ public extension View {
 
 // MARK: Renderer
 
-/// Hooks a composite built on the text field uses (md-number-field, md-otp-field, md-search): the source composes an
-/// md-text-field and listens to its input, keydown, focus and blur events inside its own shadow root.
+/// Hooks a composite built on the text field uses (awc-number-field, awc-otp-field, awc-search): the source composes an
+/// awc-text-field and listens to its input, keydown, focus and blur events inside its own shadow root.
 struct AWCFieldHooks {
     /// A user edit before any event: return false to keep the previous text (no input event, as a prevented keydown or a
     /// reverted paste). Arguments: previous text, new text.
@@ -110,10 +110,10 @@ struct AWCFieldHooks {
     /// The composite's controller for the inner input (an embedded field attaches to no other controller).
     var controller: AWCTextFieldController? = nil
     /// Backspace / Delete / ArrowLeft / ArrowRight / Home / End reach `key` before the text system (unhandled keys keep their
-    /// own editing): md-autocomplete / md-multi-select remove the last chip on Backspace in an empty input.
+    /// own editing): awc-autocomplete / awc-multi-select remove the last chip on Backspace in an empty input.
     var editingKeys = false
     /// Space and printable characters typed into a read-only input reach `key` (the character itself, " " for Space): Chrome
-    /// still dispatches keydown in a readonly input (md-select / md-multi-select open on Space).
+    /// still dispatches keydown in a readonly input (awc-select / awc-multi-select open on Space).
     var readOnlyKeys = false
 }
 
@@ -130,7 +130,7 @@ struct AWCNativeTextField: View {
     var formDisabled = false
     var submit: () -> Void = {}
     var validityBox: AWCFieldValidityBox? = nil
-    /// Set by composites (see AWCFieldHooks); nil for a standalone md-text-field.
+    /// Set by composites (see AWCFieldHooks); nil for a standalone awc-text-field.
     var hooks: AWCFieldHooks? = nil
     @Environment(\.awcTextFieldAppearance) private var inheritedAppearance
     @Environment(\.awcTextFieldAppearanceTargets) private var appearanceTargets
@@ -206,7 +206,7 @@ struct AWCNativeTextField: View {
     private var secure: Bool { model.type == "password" && !(model.passwordToggle == .internal && rt.passwordVisible) }
     private var passwordRevealed: Bool { model.passwordToggle == .internal ? rt.passwordVisible : model.type != "password" }
     private var clearDisabled: Bool { disabled || model.readOnly || value.isEmpty }
-    private var trailingIsButton: Bool { hooks?.trailing != nil || trailing.contains { ["md-icon-button", "md-button", "button", "a", "input", "select", "textarea"].contains($0.tag) || $0.properties["tabindex"] != nil } }
+    private var trailingIsButton: Bool { hooks?.trailing != nil || trailing.contains { ["awc-icon-button", "awc-button", "button", "a", "input", "select", "textarea"].contains($0.tag) || $0.properties["tabindex"] != nil } }
 
     private struct Targets: Equatable { var floated: Double, legend: Double, label: String, indicatorH: Double, indicator: String, outline: String, container: String, layer: Double }
     private var targets: Targets {
@@ -402,7 +402,7 @@ struct AWCNativeTextField: View {
         // Speech needs the host's usage descriptions; without them it is unsupported, as without Web Speech.
         guard Bundle.main.object(forInfoDictionaryKey: "NSSpeechRecognitionUsageDescription") != nil,
               Bundle.main.object(forInfoDictionaryKey: "NSMicrophoneUsageDescription") != nil else {
-            print("md-text-field: speech recognition is not supported by this host."); return
+            print("awc-text-field: speech recognition is not supported by this host."); return
         }
         let base = value, separator = !base.isEmpty && !base.hasSuffix(" ") ? " " : ""
         let session = AWCFieldSpeechSession(locale: speechLocale)
@@ -420,7 +420,7 @@ struct AWCNativeTextField: View {
             emit("mdSpeechResult", ["transcript": .string(finalText), "listening": .bool(false)])
         })
         #else
-        print("md-text-field: speech recognition is not supported by this host.")
+        print("awc-text-field: speech recognition is not supported by this host.")
         #endif
     }
 
@@ -446,7 +446,7 @@ struct AWCNativeTextField: View {
                     }
                         .foregroundStyle(Color(awcHex: st.supportColor(s)))
                         .awcInspect(nodeID: node.id, part: "supporting-text", name: "supporting-text") { _ in ["role": .string(hasError ? "alert" : "")] }
-                        // Always plain static text: inside a composite (md-number-field) the combined support row otherwise picked up the
+                        // Always plain static text: inside a composite (awc-number-field) the combined support row otherwise picked up the
                         // host's actions on macOS and read as a selectable option.
                         .accessibilityAddTraits(.isStaticText)
                     Spacer(minLength: count.isEmpty ? 0 : 16)
@@ -463,7 +463,7 @@ struct AWCNativeTextField: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         // Runtime values are captured by value: the inspection re-evaluates when they change (a composite's value can arrive after
         // the field appeared without any geometry change, macOS).
-        .awcInspect(nodeID: node.id, part: hooks == nil ? nil : "text-field", name: "md-text-field") { [focused = rt.focused, editing = shownText, composing = rt.composing,
+        .awcInspect(nodeID: node.id, part: hooks == nil ? nil : "text-field", name: "awc-text-field") { [focused = rt.focused, editing = shownText, composing = rt.composing,
                                                                                                          passwordVisible = rt.passwordVisible, listening = rt.listening] _ in   // composed: a part of the host
             ["focused": .bool(focused), "floating": .bool(floating), "hover": .bool(hover), "error": .bool(hasError), "value": .string(value),
              "displayValue": .string(editing), "composing": .bool(composing), "passwordVisible": .bool(passwordVisible), "listening": .bool(listening),
@@ -885,7 +885,7 @@ struct AWCFieldLineBox: Layout {
 struct AWCFieldChipsLayout: Layout {
     let wrap: Bool, gap: Double
     /// The chips box (`.md-text-field__chips`, inline-flex, `gap`): one line, or with `chips-wrap` rows `gap` apart. A child wider
-    /// than the box (a composite's own wrapping chip container, md-multi-select) lays out at the box's width.
+    /// than the box (a composite's own wrapping chip container, awc-multi-select) lays out at the box's width.
     private func arrange(_ maxW: Double, _ subviews: Subviews) -> (frames: [CGRect], size: CGSize) {
         var x = 0.0, y = 0.0, rowH = 0.0, w = 0.0, frames: [CGRect] = []
         for s in subviews {
@@ -910,7 +910,7 @@ struct AWCFieldChipsLayout: Layout {
 /// chips box fills the row (flex 1 1 auto) and the input takes none of it (flex 0 1 0), as the source's single-line chips own the row.
 /// With `chips-wrap` it is a wrapping flex row (`gap` 4, `row-gap` 6): the chips box at its max-content width (the whole row once
 /// wider, its chips wrapping inside) and the input group (flex 1 0 40px) beside it when 40 pt fit, otherwise on the next line at the
-/// full width: the field grows with its chips (md-multi-select's inline wrap). Lines centre.
+/// full width: the field grows with its chips (awc-multi-select's inline wrap). Lines centre.
 struct AWCFieldChipsRowLayout: Layout {
     let wrap: Bool, hasChips: Bool, gap: Double, rowGap: Double, inputMin: Double
     private func lines(_ width: Double, _ subviews: Subviews) -> (chips: CGSize, input: CGSize, wrapped: Bool) {

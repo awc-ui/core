@@ -28,9 +28,9 @@ import { EmptyStateComponent } from '../components/empty-state.component';
            path matched nothing, so there is no parent to name — and a lone
            underlined hyperlink under an empty state reads as a stray. -->
       <div class="row">
-        <md-button variant="tonal" icon="arrow_back" (mdClick)="goHome()">
+        <awc-button variant="tonal" icon="arrow_back" (mdClick)="goHome()">
           {{ t('community.nav.feed') }}
-        </md-button>
+        </awc-button>
       </div>
     </awc-screen>
   `,

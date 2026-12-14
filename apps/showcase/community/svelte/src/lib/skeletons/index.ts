@@ -1,9 +1,9 @@
 /**
  * The placeholder shapes every screen shows while it settles.
  *
- * PLAIN DOM, NOT `md-skeleton`. Every shape is a `<div class="skel">` styled
+ * PLAIN DOM, NOT `awc-skeleton`. Every shape is a `<div class="skel">` styled
  * from tokens in the kit's `app.css`, and that is the single most important
- * thing about this directory. `md-skeleton` and `md-card` are lazily-hydrated
+ * thing about this directory. `awc-skeleton` and `awc-card` are lazily-hydrated
  * custom elements exactly like the content they stand in for, so a placeholder
  * built from them catches the same disease it is there to treat: measured on
  * holdings (in the React build), it was 172px tall for three frames, 228px for
@@ -11,7 +11,7 @@
  * paint, before a chunk has loaded — the only property a placeholder actually
  * needs.
  *
- * `md-skeleton` remains the right answer for a placeholder INSIDE an already-
+ * `awc-skeleton` remains the right answer for a placeholder INSIDE an already-
  * hydrated screen — a panel waiting on one fetch, a row streaming in. It is
  * the wrong answer for the placeholder that covers a screen's own first paint.
  *

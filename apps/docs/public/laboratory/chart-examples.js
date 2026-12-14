@@ -10,11 +10,12 @@ const trafficSeries = [
 const trafficAxis = { data: months, label: 'Month' };
 
 const ex = (tag, slug, title, label, props = {}, extra = {}) => ({
-  id: `${tag}--${slug}`, tag, title, label, props, ...extra,
+  // Keep published chart addresses stable independently of the DOM tag.
+  id: `${tag.replace(/^awc-/, 'md-')}--${slug}`, tag, title, label, props, ...extra,
 });
 
 export const chartExamples = [
-  ex('md-area-chart', 'race', 'Energy race', 'Press play, or drag the slider', {
+  ex('awc-area-chart', 'race', 'Energy race', 'Press play, or drag the slider', {
     label: 'Energy mix', stack: 'normal', curve: 'linear', legend: 'top-end',
     series: [
       { label: 'Coal', color: 'tertiary', data: [58, 54, 47, 40, 31, 22, 15] },
@@ -22,112 +23,112 @@ export const chartExamples = [
       { label: 'Solar', color: 'primary', data: [1, 3, 7, 14, 24, 38, 55] },
     ], xAxis: { data: [2000, 2004, 2008, 2012, 2016, 2020, 2024] },
   }, { behavior: 'race' }),
-  ...[false, true].map(rtl => ex('md-area-chart', rtl ? 'rtl' : 'ltr', rtl ? 'Right to left' : 'Left to right',
+  ...[false, true].map(rtl => ex('awc-area-chart', rtl ? 'rtl' : 'ltr', rtl ? 'Right to left' : 'Left to right',
     rtl ? 'Time flows from right to left' : 'Time flows from left to right', {
     label: 'Traffic sources', stack: 'normal', legend: 'bottom',
     series: trafficSeries, xAxis: trafficAxis,
   }, { wrapperStyle: `direction:${rtl ? 'rtl' : 'ltr'};` })),
-  ex('md-area-chart', 'rtl-reversed', 'Reversed data', 'Reversed months and values in a right-to-left chart', {
+  ex('awc-area-chart', 'rtl-reversed', 'Reversed data', 'Reversed months and values in a right-to-left chart', {
     label: 'Traffic sources', stack: 'normal', legend: 'none',
     series: trafficSeries.map(item => ({ ...item, data: [...item.data].reverse() })), xAxis: { ...trafficAxis, data: [...months].reverse() },
   }, { wrapperStyle: 'direction:rtl;' }),
-  ...[0, -1, -2, -3, -4].map(density => ex('md-area-chart', `density-${String(density).replace('-', 'minus-')}`,
+  ...[0, -1, -2, -3, -4].map(density => ex('awc-area-chart', `density-${String(density).replace('-', 'minus-')}`,
     `Density ${density}`, 'Density 0 through -4 — padding, corner radius and axis type all taper', {
       density, label: 'Sessions', stack: 'normal', legend: 'none',
       series: trafficSeries, xAxis: trafficAxis,
     })),
-  ...[0, -3].map(density => ex('md-area-chart', `rtl-density-${String(density).replace('-', 'minus-')}`,
+  ...[0, -3].map(density => ex('awc-area-chart', `rtl-density-${String(density).replace('-', 'minus-')}`,
     `RTL density ${density}`, 'dir=rtl at density 0 and -3', {
       density, label: 'Sessions', stack: 'normal', legend: 'none',
       series: trafficSeries, xAxis: trafficAxis,
     }, { wrapperStyle: 'direction:rtl;' })),
-  ex('md-area-chart', 'zoom-parts', 'Zoom slider parts', 'Drag the slider to inspect the themed zoom handle', {
+  ex('awc-area-chart', 'zoom-parts', 'Zoom slider parts', 'Drag the slider to inspect the themed zoom handle', {
     label: 'Sessions', stack: 'normal', zoom: 'slider', legend: 'bottom',
     series: trafficSeries, xAxis: trafficAxis,
   }, { style: '.chart-example::part(zoom-handle) { background: var(--md-sys-color-primary); }' }),
 
-  ex('md-bar-chart', 'drilldown', 'Regional drilldown', 'Click a bar to descend', {
+  ex('awc-bar-chart', 'drilldown', 'Regional drilldown', 'Click a bar to descend', {
     label: 'Population', legend: 'none', showLabels: true, clickable: true,
     series: [{ label: 'Population (M)', color: 'primary', data: [1460, 4753, 748, 1041, 45] }],
     xAxis: { data: ['Africa', 'Asia', 'Europe', 'Americas', 'Oceania'] },
   }, { behavior: 'drilldown' }),
-  ex('md-bar-chart', 'race', 'City population race', 'Press play — city populations, 1950 → 2020', {
+  ex('awc-bar-chart', 'race', 'City population race', 'Press play — city populations, 1950 → 2020', {
     label: 'City population', layout: 'horizontal', legend: 'none', showLabels: true,
     series: [{ label: 'Population (M)', color: 'primary', data: [18.8, 37.4, 30.3, 27.1, 21.8, 22.0] }],
     xAxis: { data: ['New York', 'Tokyo', 'Delhi', 'Shanghai', 'Mexico City', 'São Paulo'] },
   }, { behavior: 'race' }),
-  ex('md-bar-chart', 'events', 'Chart events', 'Every event, live — click a bar, toggle a legend chip, drag the zoom slider', {
+  ex('awc-bar-chart', 'events', 'Chart events', 'Every event, live — click a bar, toggle a legend chip, drag the zoom slider', {
     label: 'Revenue by region', legend: 'top-end', zoom: 'slider', clickable: true,
     series: trafficSeries, xAxis: trafficAxis,
   }),
-  ...[false, true].map(rtl => ex('md-bar-chart', rtl ? 'rtl' : 'ltr', rtl ? 'Right to left' : 'Left to right',
+  ...[false, true].map(rtl => ex('awc-bar-chart', rtl ? 'rtl' : 'ltr', rtl ? 'Right to left' : 'Left to right',
     'Same markup, dir=ltr vs dir=rtl', { label: 'Revenue by region', legend: 'top-end',
       series: trafficSeries, xAxis: trafficAxis }, { wrapperStyle: `direction:${rtl ? 'rtl' : 'ltr'};` })),
-  ex('md-bar-chart', 'rtl-locale', 'Arabic locale', 'dir=rtl with locale=ar-EG vs dir=rtl alone', {
+  ex('awc-bar-chart', 'rtl-locale', 'Arabic locale', 'dir=rtl with locale=ar-EG vs dir=rtl alone', {
     locale: 'ar-EG', label: 'الإيرادات حسب المنطقة', legend: 'none', showLabels: true,
     series: [{ label: 'الإيرادات', data: [1234, 980, 1520, 1120] }],
     xAxis: { data: ['القاهرة', 'دبي', 'الرياض', 'عمّان'] },
   }, { wrapperStyle: 'direction:rtl;' }),
-  ...[0, -1, -2, -3, -4].map(density => ex('md-bar-chart', `density-${String(density).replace('-', 'minus-')}`,
+  ...[0, -1, -2, -3, -4].map(density => ex('awc-bar-chart', `density-${String(density).replace('-', 'minus-')}`,
     `Density ${density}`, 'Density 0 through -4 — padding, shape and the height floor all taper', {
       density, label: 'Revenue by region', legend: 'none', series: trafficSeries, xAxis: trafficAxis,
     })),
-  ...[0, -4].map(density => ex('md-bar-chart', `rtl-density-${String(density).replace('-', 'minus-')}`,
+  ...[0, -4].map(density => ex('awc-bar-chart', `rtl-density-${String(density).replace('-', 'minus-')}`,
     `RTL density ${density}`, 'dir=rtl at density 0 and -4', {
       density, locale: 'ar-EG', label: 'الإيرادات', legend: 'none', showLabels: true,
       series: trafficSeries, xAxis: trafficAxis,
     }, { wrapperStyle: 'direction:rtl;' })),
-  ex('md-bar-chart', 'canvas-part', 'Canvas part', '::part(canvas) — the plot box, outlined', {
+  ex('awc-bar-chart', 'canvas-part', 'Canvas part', '::part(canvas) — the plot box, outlined', {
     label: 'Sessions by device', legend: 'bottom', series: [{ label: 'Sessions', data: [320, 210, 150] }],
     xAxis: { data: ['Desktop', 'Mobile', 'Tablet'] },
   }, { style: '.chart-example::part(canvas) { outline: 2px solid var(--md-sys-color-primary); }' }),
 
   ...['expressive', 'grow', 'fade', 'draw', 'stagger', 'none'].map(animation =>
-    ex('md-line-chart', `animation-${animation}`, animation === 'none' ? 'No animation' : `${animation[0].toUpperCase()}${animation.slice(1)} animation`,
+    ex('awc-line-chart', `animation-${animation}`, animation === 'none' ? 'No animation' : `${animation[0].toUpperCase()}${animation.slice(1)} animation`,
       animation === 'none' ? 'Render the final values immediately' : 'Use Reset to replay the entrance animation', {
         animation, curve: 'smooth', grid: 'both', legend: 'none',
         series: [{ label: 'Revenue', data: [40, 62, 55, 78, 70, 96, 88, 110, 102, 128] }],
         xAxis: { data: [...months, 'Jul', 'Aug', 'Sep', 'Oct'] },
       }, { style: 'block-size:200px;' })),
-  ex('md-line-chart', 'sequential-draw', 'Sequential draw', 'Use Reset to draw each line in turn', {
+  ex('awc-line-chart', 'sequential-draw', 'Sequential draw', 'Use Reset to draw each line in turn', {
     label: 'Units sold by region', animation: 'stagger', animationDuration: 700, legend: 'bottom',
     series: [{ label: 'North', data: [12, 18, 15, 23, 28] }, { label: 'South', data: [8, 11, 16, 17, 24] }],
     xAxis: { data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'] },
   }),
-  ex('md-line-chart', 'race', 'Championship race', 'Press play, or drag the slider', {
+  ex('awc-line-chart', 'race', 'Championship race', 'Press play, or drag the slider', {
     label: "F1 drivers' championship", curve: 'linear', legend: 'top-end',
     series: [{ label: 'Driver A', data: [10, 18, 22, 30, 38, 45] }, { label: 'Driver B', data: [15, 20, 24, 27, 32, 40] }],
     xAxis: { data: [1, 2, 3, 4, 5, 6], label: 'Race' },
   }, { behavior: 'race' }),
-  ...[false, true].map(rtl => ex('md-line-chart', rtl ? 'rtl' : 'ltr', rtl ? 'Right to left' : 'Left to right',
+  ...[false, true].map(rtl => ex('awc-line-chart', rtl ? 'rtl' : 'ltr', rtl ? 'Right to left' : 'Left to right',
     'Same markup and the same data, dir=ltr vs dir=rtl', { label: 'Sessions', legend: 'top-end',
       grid: 'horizontal', showMarks: true, series: trafficSeries, xAxis: trafficAxis }, { wrapperStyle: `direction:${rtl ? 'rtl' : 'ltr'};` })),
-  ...[0, -1, -2, -3, -4].map(density => ex('md-line-chart', `density-${String(density).replace('-', 'minus-')}`,
+  ...[0, -1, -2, -3, -4].map(density => ex('awc-line-chart', `density-${String(density).replace('-', 'minus-')}`,
     `Density ${density}`, 'Density 0 through -4 — padding, axis labels and the legend all taper', {
       density, label: 'Sessions', legend: 'top-end', series: trafficSeries, xAxis: trafficAxis,
     })),
-  ex('md-line-chart', 'custom-parts', 'Canvas and footer parts', '::part(canvas) and ::part(footer) overridden from outside the shadow root', {
+  ex('awc-line-chart', 'custom-parts', 'Canvas and footer parts', '::part(canvas) and ::part(footer) overridden from outside the shadow root', {
     label: 'Sessions', legend: 'top-end', series: trafficSeries, xAxis: trafficAxis,
   }, { style: '.chart-example::part(canvas) { outline: 1px solid var(--md-sys-color-outline); } .chart-example::part(footer) { color: var(--md-sys-color-primary); }' }),
 
-  ex('md-pie-chart', 'donut-race', 'Donut race', 'Press play, or drag the year', {
+  ex('awc-pie-chart', 'donut-race', 'Donut race', 'Press play, or drag the year', {
     label: 'Nuclear generation by country', innerRadius: '40%',
     data: [{ label: 'United States', value: 781.86 }, { label: 'United Kingdom', value: 40.59 }, { label: 'France', value: 380.45 }, { label: 'Germany', value: 0 }, { label: 'Japan', value: 84.91 }],
   }, { behavior: 'race' }),
-  ex('md-pie-chart', 'drilldown', 'Category drilldown', 'Click a slice to descend', {
+  ex('awc-pie-chart', 'drilldown', 'Category drilldown', 'Click a slice to descend', {
     label: 'Traffic sources', legend: 'right', innerRadius: '45%',
     data: [{ label: 'Direct', value: 320 }, { label: 'Organic search', value: 240 }, { label: 'Paid social', value: 180 }, { label: 'Referral', value: 120 }],
   }, { behavior: 'drilldown' }),
 
-  ex('md-sparkline', 'kpi-card', 'KPI card', 'Weekly signups with an inline trend', {
+  ex('awc-sparkline', 'kpi-card', 'KPI card', 'Weekly signups with an inline trend', {
     variant: 'area', color: 'primary', heightProp: '32px', data: [12, 18, 15, 24, 31, 27, 36],
   }, { wrapperStyle: 'max-inline-size:260px;padding:16px;display:grid;gap:6px;' }),
-  ...[false, true].map(rtl => ex('md-sparkline', rtl ? 'rtl' : 'ltr', rtl ? 'Right to left' : 'Left to right',
+  ...[false, true].map(rtl => ex('awc-sparkline', rtl ? 'rtl' : 'ltr', rtl ? 'Right to left' : 'Left to right',
     'Same array, dir=ltr vs dir=rtl — the rise climbs right, then left', { variant: 'bar', color: 'primary', min: 0, heightProp: '64px', data: [4, 9, 14, 20, 27, 35, 44] }, { wrapperStyle: `direction:${rtl ? 'rtl' : 'ltr'};` })),
-  ex('md-sparkline', 'fixed-height', 'Fixed height', 'The default 28px height stays fixed at density -4', {
+  ex('awc-sparkline', 'fixed-height', 'Fixed height', 'The default 28px height stays fixed at density -4', {
     variant: 'area', color: 'primary', data: [4, 9, 14, 20, 27, 35, 44],
   }, { density: -4 }),
-  ex('md-sparkline', 'canvas-part', 'Canvas part', '::part(canvas) — the drawing surface outlined, so you can see the box the engine gets', {
+  ex('awc-sparkline', 'canvas-part', 'Canvas part', '::part(canvas) — the drawing surface outlined, so you can see the box the engine gets', {
     variant: 'line', color: 'primary', heightProp: '48px', data: [12, 18, 15, 24, 31, 27, 36],
   }, { style: '.chart-example::part(canvas) { outline: 2px solid var(--md-sys-color-primary); }' }),
 ];
@@ -170,25 +171,25 @@ export function bindChartExample(node, example) {
   controls.className = 'chart-example-controls';
   controls.style.cssText = 'display:flex;align-items:center;gap:8px;margin-block:8px;flex-wrap:wrap;';
   const button = (text, label) => {
-    const el = doc.createElement('md-button'); el.setAttribute('variant', 'tonal'); el.setAttribute('density', '-2'); el.textContent = text; el.setAttribute('aria-label', label); return el;
+    const el = doc.createElement('awc-button'); el.setAttribute('variant', 'tonal'); el.setAttribute('density', '-2'); el.textContent = text; el.setAttribute('aria-label', label); return el;
   };
   let removeBehavior = () => {};
   if (example.behavior === 'race') {
     const play = button('Play', 'Play chart race');
     const reset = button('Reset', 'Reset chart race');
     const slider = doc.createElement('input'); slider.type = 'range'; slider.min = '0'; slider.max = '1000'; slider.value = '1000'; slider.setAttribute('aria-label', 'Race progress'); slider.style.flex = '1 1 160px';
-    const readout = doc.createElement('output'); readout.textContent = example.tag === 'md-pie-chart' ? String(PIE_YEARS.at(-1)) : example.tag === 'md-bar-chart' ? '2020' : '100%';
+    const readout = doc.createElement('output'); readout.textContent = example.tag === 'awc-pie-chart' ? String(PIE_YEARS.at(-1)) : example.tag === 'awc-bar-chart' ? '2020' : '100%';
     controls.append(play, slider, reset, readout); parent.append(controls);
     const win = doc.defaultView;
     let raf = 0, last = 0, progress = 1;
     const setPlayState = running => { play.textContent = running ? 'Pause' : 'Play'; play.setAttribute('aria-label', running ? 'Pause chart race' : 'Play chart race'); };
     const update = p => {
       progress = Math.max(0, Math.min(1, p)); slider.value = String(Math.round(progress * 1000));
-      if (example.tag === 'md-pie-chart') {
+      if (example.tag === 'awc-pie-chart') {
         const t = progress * (PIE_YEARS.length - 1), i = Math.min(PIE_YEARS.length - 2, Math.floor(t)), f = t >= PIE_YEARS.length - 1 ? 1 : t - i;
         node.data = PIE_HISTORY.map(s => ({ label: s.label, value: Math.max(0, Math.round((s.values[i] + (s.values[i + 1] - s.values[i]) * f) * 10) / 10) }));
         readout.textContent = String(Math.round(PIE_YEARS[0] + (PIE_YEARS.at(-1) - PIE_YEARS[0]) * progress));
-      } else if (example.tag === 'md-bar-chart') {
+      } else if (example.tag === 'awc-bar-chart') {
         const t = progress * (BAR_FRAMES.length - 1), i = Math.min(BAR_FRAMES.length - 2, Math.floor(t)), f = t >= BAR_FRAMES.length - 1 ? 1 : t - i;
         const ordered = BAR_CITIES.map((label, k) => ({ label, value: Math.round((BAR_FRAMES[i][k] + (BAR_FRAMES[i + 1][k] - BAR_FRAMES[i][k]) * f) * 10) / 10 })).sort((a, b) => b.value - a.value);
         node.xAxis = { data: ordered.map(d => d.label) };
@@ -221,14 +222,14 @@ export function bindChartExample(node, example) {
     removeBehavior = () => { stop(); play.removeEventListener('click', toggle); reset.removeEventListener('click', resetRace); slider.removeEventListener('input', input); };
   } else {
     const back = button('Back', 'Go up one chart level'); back.disabled = true;
-    const trail = doc.createElement('output'); trail.textContent = example.tag === 'md-pie-chart' ? 'All traffic' : 'World';
+    const trail = doc.createElement('output'); trail.textContent = example.tag === 'awc-pie-chart' ? 'All traffic' : 'World';
     controls.append(back, trail); parent.append(controls);
-    const tree = example.tag === 'md-pie-chart' ? PIE_TREE : BAR_TREE;
+    const tree = example.tag === 'awc-pie-chart' ? PIE_TREE : BAR_TREE;
     let level = tree, parentIndex = -1, busy = false;
     const show = () => {
-      if (example.tag === 'md-pie-chart') node.data = level.map(d => ({ label: d.label, value: d.value }));
+      if (example.tag === 'awc-pie-chart') node.data = level.map(d => ({ label: d.label, value: d.value }));
       else { node.series = [{ label: 'Population (M)', color: 'primary', data: level.map(d => d.value) }]; node.xAxis = { data: level.map(d => d.label) }; node.clickable = level.some(d => d.children?.length); }
-      back.disabled = parentIndex < 0; trail.textContent = parentIndex < 0 ? (example.tag === 'md-pie-chart' ? 'All traffic' : 'World') : `${example.tag === 'md-pie-chart' ? 'All traffic' : 'World'} › ${tree[parentIndex].label}`;
+      back.disabled = parentIndex < 0; trail.textContent = parentIndex < 0 ? (example.tag === 'awc-pie-chart' ? 'All traffic' : 'World') : `${example.tag === 'awc-pie-chart' ? 'All traffic' : 'World'} › ${tree[parentIndex].label}`;
     };
     const click = async event => {
       if (busy) return;
@@ -242,7 +243,7 @@ export function bindChartExample(node, example) {
       busy = true;
       try { await node.drill?.(parentIndex, 'up'); parentIndex = -1; level = tree; show(); } finally { busy = false; }
     };
-    const eventName = example.tag === 'md-pie-chart' ? 'mdSliceClick' : 'mdBarClick';
+    const eventName = example.tag === 'awc-pie-chart' ? 'mdSliceClick' : 'mdBarClick';
     node.addEventListener(eventName, click); back.addEventListener('click', goBack);
     removeBehavior = () => { node.removeEventListener(eventName, click); back.removeEventListener('click', goBack); };
   }

@@ -6,7 +6,7 @@ import AppKit
 import UIKit
 #endif
 
-// Dedicated SwiftUI renderer for md-stepper / md-step. AWCStepperModel owns the behaviour (active index and its watcher,
+// Dedicated SwiftUI renderer for awc-stepper / awc-step. AWCStepperModel owns the behaviour (active index and its watcher,
 // linear reachability, auto-complete, navigation, the cancelable mdBeforeChange, announcements); AWCStepperLayout gives
 // every box and colour as Chrome lays them out (row / grid / rail / mobile bar, density, hooks, RTL) and runs the CSS
 // transitions through AWCStepperMotion. The chrome (bubbles, dots, halos, state layers, connectors, labels, focus ring)
@@ -60,7 +60,7 @@ public struct AWCStepperAppearance: Equatable, Sendable {
     public func merging(_ o: Self) -> Self { .init(cssValues: css.merging(o.css) { _, new in new }) }
 }
 
-/// md-stepper's methods: `next()`, `prev()`, `goTo(_:)`, `reset()` (the source's navigation rules and events).
+/// awc-stepper's methods: `next()`, `prev()`, `goTo(_:)`, `reset()` (the source's navigation rules and events).
 @MainActor @Observable public final class AWCStepperController {
     @ObservationIgnored var actions: ((String, Int?) -> Void)?
     nonisolated public init() {}
@@ -83,7 +83,7 @@ public extension EnvironmentValues {
     var awcStepperReducedMotion: Bool? { get { self[AWCStepperReducedMotionKey.self] } set { self[AWCStepperReducedMotionKey.self] = newValue } }
     /// Renders steppers below settled — every transition and keyframe animation at its end (snapshots, still previews).
     var awcStepperSettled: Bool { get { self[AWCStepperSettledKey.self] } set { self[AWCStepperSettledKey.self] = newValue } }
-    /// The viewport width (CSS px = pt) that md-step.css's `@media (max-width: 599px)` compact row reads (Web: the layout viewport, md-step.css:608).
+    /// The viewport width (CSS px = pt) that awc-step.css's `@media (max-width: 599px)` compact row reads (Web: the layout viewport, awc-step.css:608).
     /// nil = the hosting width: on iOS the width of the window scene the view lives in (split view and Stage Manager included), on macOS 1200
     /// (a window is not a viewport). Tests set it to the oracle's viewport.
     var awcViewportWidth: Double? { get { self[AWCViewportWidthKey.self] } set { self[AWCViewportWidthKey.self] = newValue } }
@@ -94,7 +94,7 @@ private struct AWCStepperAppearanceModifier: ViewModifier {
     func body(content: Content) -> some View { content.environment(\.awcStepperAppearance, inherited.merging(value)) }
 }
 public extension View {
-    /// Applies md-stepper / md-step hook values to descendant steppers (inherited; nearer values win).
+    /// Applies awc-stepper / awc-step hook values to descendant steppers (inherited; nearer values win).
     func awcStepperAppearance(_ value: AWCStepperAppearance) -> some View { modifier(AWCStepperAppearanceModifier(value: value)) }
     /// Binds `next()`, `prev()`, `goTo(_:)` and `reset()` of the stepper below.
     func awcStepperController(_ controller: AWCStepperController) -> some View { environment(\.awcStepperController, controller) }
@@ -139,7 +139,7 @@ final class AWCStepperRuntime: ObservableObject {
     }
 }
 
-/// The bundled Material Symbols face at FILL / wght (GRAD 0, opsz 24), as md-step's glyph uses it.
+/// The bundled Material Symbols face at FILL / wght (GRAD 0, opsz 24), as awc-step's glyph uses it.
 func awcStepperSymbolFont(size: Double, fill: Double, weight: Double) -> CTFont {
     _ = AWCNativeFonts.symbol(size: size)
     let axes: [NSNumber: Double] = [NSNumber(value: 0x46494C4C): fill, NSNumber(value: 0x77676874): weight,
@@ -247,8 +247,8 @@ struct AWCStepPanelBody: Layout {
 
 // MARK: - View
 
-/// md-stepper: on macOS the content sits in a navigation landmark (R6-13, decision 16): an AppKit container (role group, subrole
-/// AXLandmarkNavigation, named by `label`) around a nested hosting view; a standalone md-step has none.
+/// awc-stepper: on macOS the content sits in a navigation landmark (R6-13, decision 16): an AppKit container (role group, subrole
+/// AXLandmarkNavigation, named by `label`) around a nested hosting view; a standalone awc-step has none.
 struct AWCNativeStepper: View {
     let node: AWCNode
     let properties: [String: AWCValue]
@@ -278,7 +278,7 @@ struct AWCNativeStepperContent: View {
     let node: AWCNode
     let properties: [String: AWCValue]
     let theme: AWCTheme
-    /// A standalone md-step (no stepper): rendered like the source with its data-* defaults.
+    /// A standalone awc-step (no stepper): rendered like the source with its data-* defaults.
     var standalone = false
     /// Inside the macOS landmark: the landmark is the labelled container.
     var nested = false
@@ -306,7 +306,7 @@ struct AWCNativeStepperContent: View {
     @State private var internalDispatcher = AWCEventDispatcher(id: "md-stepper-internal", handler: { _ in })
 
     var reduced: Bool { reducedOverride ?? systemReduceMotion }
-    var stepNodes: [AWCNode] { standalone ? [node] : node.children.filter { $0.tag == "md-step" } }
+    var stepNodes: [AWCNode] { standalone ? [node] : node.children.filter { $0.tag == "awc-step" } }
     var slotNodes: [AWCNode] { standalone ? [] : node.children.filter { $0.slot == "content" } }
     func contentNodes(_ step: AWCNode) -> [AWCNode] {
         step.children.filter { $0.slot == nil && !($0.tag == "#text" && ($0.properties["text"]?.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) }
@@ -359,8 +359,8 @@ struct AWCNativeStepperContent: View {
             var d: AWCValue = .null
             if let detail { d = .object(detail.reduce(into: [:]) { $0[$1.key] = ($1.value as? Int).map { .number(Double($0)) } ?? .null }) }
             // A watcher run during a host sync (a host write to `active`) reports after the update, never during body.
-            if box.syncing { DispatchQueue.main.async { _ = dispatch(name, isStep ? "md-step" : "md-stepper", target.id, d, false) }; return true }
-            return dispatch(name, isStep ? "md-step" : "md-stepper", target.id, d, cancelable)
+            if box.syncing { DispatchQueue.main.async { _ = dispatch(name, isStep ? "awc-step" : "awc-stepper", target.id, d, false) }; return true }
+            return dispatch(name, isStep ? "awc-step" : "awc-stepper", target.id, d, cancelable)
         }
         m.onWrite = { [setActive] what, _, value in
             if what == "active", let v = value as? Int { DispatchQueue.main.async { setActive(v) } }
@@ -466,9 +466,9 @@ struct AWCNativeStepperContent: View {
         return r
     }
 
-    /// A built-in md-button (size sm): its own events stay internal (the source stops their composed mdClick).
+    /// A built-in awc-button (size sm): its own events stay internal (the source stops their composed mdClick).
     func navButton(_ key: String, label: String, filled: Bool, enabled: Bool, loading: Bool, action: @escaping () -> Void) -> some View {
-        let n = AWCNode(id: "\(node.id)-\(key)", tag: "md-button",
+        let n = AWCNode(id: "\(node.id)-\(key)", tag: "awc-button",
                         properties: ["variant": .string(filled ? "filled" : "text"), "size": "sm", "disabled": .bool(!enabled), "loading": .bool(loading),
                                      "density": .number(rt.paint.buttonDensity)],
                         children: [.text(label)])
@@ -528,7 +528,7 @@ struct AWCNativeStepperContent: View {
                     },
                     activate: { rt.perform { rt.model.activateHeader(i) } },
                     activateFrom: { source in
-                        if source == .keyboard { rt.ripple(i).trigger() }      // md-step: keyboard activation runs a centred wave
+                        if source == .keyboard { rt.ripple(i).trigger() }      // awc-step: keyboard activation runs a centred wave
                         rt.perform { rt.model.activateHeader(i) }
                     },
                     keyPress: { rt.perform { rt.model.focusVisible = i } },
@@ -591,7 +591,7 @@ struct AWCNativeStepperContent: View {
     }
 
     func actionButton(_ i: Int, back: Bool, label: String, enabled: Bool, density: Double, action: @escaping () -> Void) -> some View {
-        let n = AWCNode(id: "\(stepNodes[i].id)-\(back ? "back" : "next")", tag: "md-button",
+        let n = AWCNode(id: "\(stepNodes[i].id)-\(back ? "back" : "next")", tag: "awc-button",
                         properties: ["variant": .string(back ? "text" : "filled"), "size": "sm", "disabled": .bool(!enabled),
                                      "loading": .bool(!back && rt.model.p.loading), "density": .number(density)],
                         children: [.text(label)])
@@ -610,7 +610,7 @@ struct AWCStepperChrome: View {
     var body: some View {
         Canvas { ctx, size in
             let p = rt.paint
-            // ::part(list / content / nav / mobile-nav) and md-step ::part(content) backgrounds, under everything else.
+            // ::part(list / content / nav / mobile-nav) and awc-step ::part(content) backgrounds, under everything else.
             func bg(_ r: AWCStepperRect?, _ c: AWCStepperRGBA?) {
                 guard let r, let c, !r.isEmpty else { return }
                 ctx.fill(Path(CGRect(x: r.x, y: r.y, width: r.width, height: r.height)), with: .color(Color(awcStepper: c)))
@@ -788,7 +788,7 @@ struct AWCStepperAnnouncer: ViewModifier {
 // MARK: - Dispatch
 
 extension AWCNativeView {
-    /// md-stepper: the dedicated renderer (its md-step children are the steps; `content`-slot children the shared panel).
+    /// awc-stepper: the dedicated renderer (its awc-step children are the steps; `content`-slot children the shared panel).
     @ViewBuilder var nativeStepper: some View {
         AWCNativeStepper(node: node, properties: (AWCComponentCatalog.defaults[node.tag] ?? [:]).merging(node.properties) { _, new in new }, theme: theme,
                          setActive: { set("active", .number(Double($0))) },
@@ -800,7 +800,7 @@ extension AWCNativeView {
                          },
                          renderChild: { child($0) })
     }
-    /// A standalone md-step renders like the source with no stepper around it (data-* defaults: first, horizontal, shared).
+    /// A standalone awc-step renders like the source with no stepper around it (data-* defaults: first, horizontal, shared).
     @ViewBuilder var nativeStep: some View {
         AWCNativeStepper(node: node, properties: [:], theme: theme, standalone: true, setActive: { _ in },
                          dispatch: { name, tag, id, detail, _ in emit(name, detail); return true },

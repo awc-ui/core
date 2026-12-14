@@ -37,36 +37,36 @@ async function waitForIcon(page, host, selector, icon) {
 }
 
 async function exerciseCatalogIcons(page, check) {
-  const field = 'md-text-field';
+  const field = 'awc-text-field';
   const switchGlyph = '.md-switch__icon';
   const passwordGlyph = '.md-text-field__password-toggle .material-symbols-outlined';
-  const picker = 'md-date-picker';
+  const picker = 'awc-date-picker';
 
   await page.evaluate(() => {
-    const field = document.querySelector('md-text-field');
+    const field = document.querySelector('awc-text-field');
     Object.assign(field, { type: 'password', passwordToggle: 'internal', clearable: 'internal', value: 'demo' });
-    Object.assign(document.querySelector('md-switch'), { icons: true, selected: false });
-    document.querySelector('md-navigation-rail').expandable = true;
+    Object.assign(document.querySelector('awc-switch'), { icons: true, selected: false });
+    document.querySelector('awc-navigation-rail').expandable = true;
   });
   await waitForIcon(page, field, passwordGlyph, 'visibility');
-  await waitForIcon(page, 'md-switch', switchGlyph, 'close');
-  await page.waitForFunction(() => document.querySelector('md-navigation-rail').shadowRoot
-    .querySelector('[part="toggle"] md-icon-button')?.shadowRoot
+  await waitForIcon(page, 'awc-switch', switchGlyph, 'close');
+  await page.waitForFunction(() => document.querySelector('awc-navigation-rail').shadowRoot
+    .querySelector('[part="toggle"] awc-icon-button')?.shadowRoot
     ?.querySelector('.material-symbols-outlined')?.textContent.trim() === 'menu');
   await check(['cancel', 'visibility', 'close', 'menu']);
 
   await page.evaluate(async () => {
-    document.querySelector('md-text-field').shadowRoot.querySelector('.md-text-field__password-toggle').click();
-    document.querySelector('md-switch').selected = true;
-    await document.querySelector('md-navigation-rail').expand();
-    const picker = document.querySelector('md-date-picker');
+    document.querySelector('awc-text-field').shadowRoot.querySelector('.md-text-field__password-toggle').click();
+    document.querySelector('awc-switch').selected = true;
+    await document.querySelector('awc-navigation-rail').expand();
+    const picker = document.querySelector('awc-date-picker');
     picker.variant = 'modal';
     await picker.show();
   });
   await waitForIcon(page, field, passwordGlyph, 'visibility_off');
-  await waitForIcon(page, 'md-switch', switchGlyph, 'check');
-  await page.waitForFunction(() => document.querySelector('md-navigation-rail').shadowRoot
-    .querySelector('[part="toggle"] md-icon-button')?.shadowRoot
+  await waitForIcon(page, 'awc-switch', switchGlyph, 'check');
+  await page.waitForFunction(() => document.querySelector('awc-navigation-rail').shadowRoot
+    .querySelector('[part="toggle"] awc-icon-button')?.shadowRoot
     ?.querySelector('.material-symbols-outlined')?.textContent.trim() === 'menu_open');
   const modeGlyph = '[part="mode-toggle"]';
   await page.waitForFunction((picker, part) => document.querySelector(picker).shadowRoot.querySelector(part)
@@ -117,9 +117,9 @@ export async function verifyCatalogIconCoverage(browser, root, coverage) {
       assert.equal(hash, coverage.subsetSha256, `${framework}: rebuild with the generated icon font`);
       await page.waitForFunction(() => {
         const visit = root => [...root.querySelectorAll('*')].every(element =>
-          (!element.localName.startsWith('md-') || element.classList.contains('hydrated')) &&
+          (!element.localName.startsWith('awc-') || element.classList.contains('hydrated')) &&
           (!element.shadowRoot || visit(element.shadowRoot)));
-        return document.querySelector('md-date-picker') && visit(document);
+        return document.querySelector('awc-date-picker') && visit(document);
       });
       const observed = new Set();
       const check = async required => {

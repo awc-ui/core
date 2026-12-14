@@ -212,7 +212,7 @@ input {
   font-size: 11px;
   color: var(--md-sys-color-on-surface-variant);
 }
-.rail-account md-tooltip {
+.rail-account awc-tooltip {
   flex: 0 0 auto;
 }
 .workspace {
@@ -289,7 +289,7 @@ input {
   gap: 16px;
   margin-block-end: 24px;
 }
-md-card {
+awc-card {
   inline-size: 100%;
   min-inline-size: 0;
   --md-card-container-color: var(--md-sys-color-surface-container-lowest);
@@ -329,7 +329,7 @@ md-card {
 .attention-card {
   --md-card-padding: 24px;
 }
-.chart-card md-area-chart {
+.chart-card awc-area-chart {
   display: block;
   inline-size: 100%;
   min-inline-size: 0;
@@ -391,11 +391,11 @@ md-card {
   gap: 8px;
   padding: 0 20px 20px;
 }
-md-table-container {
+awc-table-container {
   inline-size: 100%;
   --md-table-container-shape: var(--md-sys-shape-corner-large);
 }
-md-table-cell {
+awc-table-cell {
   min-inline-size: 0;
 }
 .cell-title {
@@ -465,7 +465,7 @@ md-table-cell {
   margin-block: 22px 8px;
   font-size: 12px;
 }
-.analyst-card md-meter {
+.analyst-card awc-meter {
   display: block;
   margin-block-end: 20px;
 }
@@ -658,7 +658,7 @@ md-table-cell {
   display: grid;
   gap: 10px;
 }
-.auth-fields md-text-field {
+.auth-fields awc-text-field {
   inline-size: 100%;
 }
 .auth-error {
@@ -739,13 +739,13 @@ md-table-cell {
   letter-spacing: 0.28em;
   margin-block: 6px;
 }
-.auth-verification md-otp-field {
+.auth-verification awc-otp-field {
   inline-size: 100%;
 }
-.auth-verification md-otp-field::part(cells) {
+.auth-verification awc-otp-field::part(cells) {
   justify-content: center;
 }
-.auth-verification md-otp-field::part(supporting-text) {
+.auth-verification awc-otp-field::part(supporting-text) {
   inline-size: 100%;
   justify-content: center;
   text-align: center;
@@ -1059,11 +1059,11 @@ md-table-cell {
 .form-span {
   grid-column: 1 / -1;
 }
-.form-grid md-text-field,
-.form-grid md-number-field,
-.form-grid md-select,
-.overlay-form md-text-field,
-.overlay-form md-select {
+.form-grid awc-text-field,
+.form-grid awc-number-field,
+.form-grid awc-select,
+.overlay-form awc-text-field,
+.overlay-form awc-select {
   inline-size: 100%;
 }
 .form-actions {
@@ -1149,7 +1149,7 @@ md-table-cell {
   color: var(--md-sys-color-on-surface-variant);
   margin-block-end: 16px;
 }
-.detail-section md-progress-indicator {
+.detail-section awc-progress-indicator {
   display: block;
   margin-block-end: 10px;
 }
@@ -1171,7 +1171,7 @@ md-table-cell {
   --md-list-item-expanded-panel-padding-block: 12px;
   --md-list-item-expanded-panel-padding-inline: 16px;
 }
-.research-notes md-list-item::part(supporting-text) {
+.research-notes awc-list-item::part(supporting-text) {
   -webkit-line-clamp: unset;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -1205,7 +1205,7 @@ md-table-cell {
   .new-run-dialog::part(container) {
     inline-size: calc(100vw - 24px);
   }
-  .auth-verification md-otp-field {
+  .auth-verification awc-otp-field {
     --md-otp-field-cell-width: 40px;
     --md-otp-field-cell-gap: 6px;
   }

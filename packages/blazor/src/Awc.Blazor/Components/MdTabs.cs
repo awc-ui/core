@@ -91,7 +91,7 @@ public sealed partial class MdTabs : IAsyncDisposable
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         var (tabs, sizing) = ReadTabsWithPanels();
-        return CatalogPrerender.Create("md-tabs",
+        return CatalogPrerender.Create("awc-tabs",
             SnapshotActionChannel.CreatePresentation(AdditionalAttributes, false, null,
                 WritePresentationProperties, WritePresentationSlots),
             IndexConverter.Write(ResolveIndex(tabs, ActiveTabIndex)),

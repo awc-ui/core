@@ -236,16 +236,16 @@ export function initializeAdvertisingConsent(): void {
   const homepage = Boolean(homeFooter);
   if (homepage) root.classList.add("awc-advertising-home");
   const acceptControl = homepage
-    ? '<md-button type="button" variant="outlined" aria-label="Accept advertising" data-advertising-accept>Accept</md-button>'
+    ? '<awc-button type="button" variant="outlined" aria-label="Accept advertising" data-advertising-accept>Accept</awc-button>'
     : '<button type="button" aria-label="Accept advertising" data-advertising-accept>Accept</button>';
   const rejectControl = homepage
-    ? '<md-button type="button" variant="outlined" aria-label="Reject advertising" data-advertising-reject>Reject</md-button>'
+    ? '<awc-button type="button" variant="outlined" aria-label="Reject advertising" data-advertising-reject>Reject</awc-button>'
     : '<button type="button" aria-label="Reject advertising" data-advertising-reject>Reject</button>';
   const closeControl = homepage
-    ? '<md-button class="awc-advertising-close" type="button" variant="text" data-advertising-close aria-label="Close advertising preferences"><svg slot="leading-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></md-button>'
+    ? '<awc-button class="awc-advertising-close" type="button" variant="text" data-advertising-close aria-label="Close advertising preferences"><svg slot="leading-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></awc-button>'
     : '<button class="awc-advertising-close" type="button" data-advertising-close aria-label="Close advertising preferences"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" /></svg></button>';
   const preferencesControl = homepage
-    ? '<md-button class="awc-advertising-preferences" type="button" variant="text" data-advertising-preferences>Advertising preferences</md-button>'
+    ? '<awc-button class="awc-advertising-preferences" type="button" variant="text" data-advertising-preferences>Advertising preferences</awc-button>'
     : '<button class="awc-advertising-preferences" type="button" data-advertising-preferences>Advertising preferences</button>';
   root.innerHTML = `<section class="awc-advertising-panel" aria-labelledby="awc-advertising-title" aria-describedby="awc-advertising-description" hidden>
     <div class="awc-advertising-copy">

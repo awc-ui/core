@@ -5,7 +5,7 @@
   export let variant: 'elevated' | 'filled' | 'outlined' = 'outlined';
 </script>
 
-<md-card {variant} class="panel" full-width>
+<awc-card {variant} class="panel" full-width>
   <div class="panel__inner">
     {#if title}
       <div class="panel__head">
@@ -24,4 +24,4 @@
     {/if}
     <slot />
   </div>
-</md-card>
+</awc-card>

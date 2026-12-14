@@ -11,7 +11,7 @@ public sealed partial class MdTable
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         PrepareCatalogParameters();
-        return CatalogPrerender.Create("md-table", Presentation(), children:
+        return CatalogPrerender.Create("awc-table", Presentation(), children:
             TableSnapshot.Create(Data, _declarations.Sections, Sort, Selection));
     }
 }
@@ -28,6 +28,6 @@ public sealed partial class MdTableContainer
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         PrepareCatalogParameters();
-        return CatalogPrerender.Create("md-table-container", Presentation(), children: BuildSnapshot());
+        return CatalogPrerender.Create("awc-table-container", Presentation(), children: BuildSnapshot());
     }
 }

@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdStatusDot as MdStatusDotElement, defineCustomElement as defineMdStatusDot } from "@awc-ui/core/dist/components/md-status-dot.js";
+import { AwcStatusDot as AwcStatusDotElement, defineCustomElement as defineAwcStatusDot } from "@awc-ui/core/dist/components/awc-status-dot.js";
 
 export type MdStatusDotEvents = NonNullable<unknown>;
 
-export const MdStatusDot: StencilReactComponent<MdStatusDotElement, MdStatusDotEvents, Components.MdStatusDot> = /*@__PURE__*/ createComponent<MdStatusDotElement, MdStatusDotEvents, Components.MdStatusDot>({
-    tagName: 'md-status-dot',
-    elementClass: MdStatusDotElement,
+export const MdStatusDot: StencilReactComponent<AwcStatusDotElement, MdStatusDotEvents, Components.AwcStatusDot> = /*@__PURE__*/ createComponent<AwcStatusDotElement, MdStatusDotEvents, Components.AwcStatusDot>({
+    tagName: 'awc-status-dot',
+    elementClass: AwcStatusDotElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdStatusDotEvents,
-    defineCustomElement: defineMdStatusDot
+    defineCustomElement: defineAwcStatusDot
 });

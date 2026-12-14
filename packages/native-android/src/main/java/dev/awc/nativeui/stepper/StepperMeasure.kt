@@ -4,7 +4,7 @@ import android.graphics.Paint
 import android.graphics.Typeface
 
 /**
- * md-step text measured with the bundled Roboto (400 / 500 / 700; CSS weight 600 matches the bold face, as Chrome's font
+ * awc-step text measured with the bundled Roboto (400 / 500 / 700; CSS weight 600 matches the bold face, as Chrome's font
  * matching picks it) at 2048 px — Roboto's units per em — and scaled: at that size the hinted advances are whole font
  * units, i.e. the unhinted advances Chrome lays out with. Letter spacing is added after every character, as CSS does.
  */

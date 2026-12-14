@@ -1,7 +1,7 @@
 /**
  * Domain value → component vocabulary.
  *
- * `md-chip`, `md-meter`, `md-badge` and `md-status-dot` each take a fixed
+ * `awc-chip`, `awc-meter`, `awc-badge` and `awc-status-dot` each take a fixed
  * enumeration (`color`, `state`). Mapping banking states onto them in ONE place
  * keeps an over-budget category the same red everywhere, and keeps the mapping
  * auditable — the alternative is a `status === 'over' ? 'error' : …` ternary in
@@ -30,7 +30,7 @@ import type {
   TransactionType,
 } from './types';
 
-/** The `color` enumeration shared by md-chip, md-meter, md-badge and md-progress-indicator. */
+/** The `color` enumeration shared by awc-chip, awc-meter, awc-badge and awc-progress-indicator. */
 export type MdColor =
   | 'primary'
   | 'secondary'
@@ -40,7 +40,7 @@ export type MdColor =
   | 'warning'
   | 'info';
 
-/** The `state` enumeration of md-status-dot. */
+/** The `state` enumeration of awc-status-dot. */
 export type MdDotState = 'online' | 'away' | 'busy' | 'offline' | 'invisible' | 'neutral';
 
 /* ------------------------------------------------------------------ budget */

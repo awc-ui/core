@@ -65,7 +65,7 @@ const PUBLIC_DIR = fileURLToPath(new URL('./public', import.meta.url));
 // of every directory, which mixed the 54 components in with their 25 internal
 // parts and gave no sense of what belongs together.
 //
-// Parts (md-table-cell, md-menu-item, …) are listed alongside their parent
+// Parts (awc-table-cell, awc-menu-item, …) are listed alongside their parent
 // rather than hidden — they are real elements people search for — and because
 // their labels share the parent's prefix they sort adjacent to it inside the
 // group ("Table", "Table Body", "Table Cell", …).
@@ -172,29 +172,29 @@ export default defineConfig({
   // Preserve URLs for references and guides folded into their parent pages.
   redirects: {
     '/guides/ai-assistants/': '/guides/building-with-ai/#optional-mcp-and-skills',
-    '/components/breadcrumb-item/': '/components/breadcrumbs/#md-breadcrumb-item',
-    '/components/select-option/': '/components/select/#md-select-option',
-    '/components/menu-item/': '/components/menu/#md-menu-item',
-    '/components/menu-item-group/': '/components/menu/#md-menu-item-group',
-    '/components/sub-menu-item/': '/components/menu/#md-sub-menu-item',
-    '/components/navigation-tab/': '/components/navigation-bar/#md-navigation-tab',
-    '/components/navigation-rail-tab/': '/components/navigation-rail/#md-navigation-rail-tab',
-    '/components/step/': '/components/stepper/#md-step',
-    '/components/tab/': '/components/tabs/#md-tab',
-    '/components/tab-panel/': '/components/tabs/#md-tab-panel',
-    '/components/tab-panels/': '/components/tabs/#md-tab-panels',
+    '/components/breadcrumb-item/': '/components/breadcrumbs/#awc-breadcrumb-item',
+    '/components/select-option/': '/components/select/#awc-select-option',
+    '/components/menu-item/': '/components/menu/#awc-menu-item',
+    '/components/menu-item-group/': '/components/menu/#awc-menu-item-group',
+    '/components/sub-menu-item/': '/components/menu/#awc-sub-menu-item',
+    '/components/navigation-tab/': '/components/navigation-bar/#awc-navigation-tab',
+    '/components/navigation-rail-tab/': '/components/navigation-rail/#awc-navigation-rail-tab',
+    '/components/step/': '/components/stepper/#awc-step',
+    '/components/tab/': '/components/tabs/#awc-tab',
+    '/components/tab-panel/': '/components/tabs/#awc-tab-panel',
+    '/components/tab-panels/': '/components/tabs/#awc-tab-panels',
     '/components/accordion-item/': '/components/accordion/#the-item--md-accordion-item',
     '/components/list-item/': '/components/list/#the-row--md-list-item',
-    '/components/table-body/': '/components/table/#md-table-body',
-    '/components/table-cell/': '/components/table/#md-table-cell',
-    '/components/table-container/': '/components/table/#md-table-container',
-    '/components/table-expand-toggle/': '/components/table/#md-table-expand-toggle',
-    '/components/table-foot/': '/components/table/#md-table-foot',
-    '/components/table-head/': '/components/table/#md-table-head',
-    '/components/table-pagination/': '/components/table/#md-table-pagination',
-    '/components/table-row/': '/components/table/#md-table-row',
-    '/components/table-sort-label/': '/components/table/#md-table-sort-label',
-    '/components/table-toolbar/': '/components/table/#md-table-toolbar',
+    '/components/table-body/': '/components/table/#awc-table-body',
+    '/components/table-cell/': '/components/table/#awc-table-cell',
+    '/components/table-container/': '/components/table/#awc-table-container',
+    '/components/table-expand-toggle/': '/components/table/#awc-table-expand-toggle',
+    '/components/table-foot/': '/components/table/#awc-table-foot',
+    '/components/table-head/': '/components/table/#awc-table-head',
+    '/components/table-pagination/': '/components/table/#awc-table-pagination',
+    '/components/table-row/': '/components/table/#awc-table-row',
+    '/components/table-sort-label/': '/components/table/#awc-table-sort-label',
+    '/components/table-toolbar/': '/components/table/#awc-table-toolbar',
   },
   markdown: {
     // Keep the docs table wrapper on the remark/rehype pipeline in Astro 7.
@@ -316,7 +316,7 @@ export default defineConfig({
           },
         },
         // Rounded is NOT interchangeable with Outlined: components whose glyph
-        // stack asks for `Material Symbols Rounded` first (md-rating's stars)
+        // stack asks for `Material Symbols Rounded` first (awc-rating's stars)
         // silently fell back to Outlined here — pointier corners than the same
         // component in Storybook, which loads both. Keep this in step with
         // apps/storybook/.storybook/preview-head.html.

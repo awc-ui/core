@@ -70,9 +70,9 @@ public sealed partial class StaticAssetServingTests
             await Served(root + path, source);
         }
 
-        // md-text-field.js and the ./p-*.js chunks it imports, followed transitively.
-        var pending = new Queue<string>(["md-text-field.js"]);
-        var seen = new HashSet<string>(StringComparer.Ordinal) { "md-text-field.js" };
+        // awc-text-field.js and the ./p-*.js chunks it imports, followed transitively.
+        var pending = new Queue<string>(["awc-text-field.js"]);
+        var seen = new HashSet<string>(StringComparer.Ordinal) { "awc-text-field.js" };
         while (pending.TryDequeue(out var module))
         {
             var body = await Served(root + "core/components/" + module, Path.Combine(CompatibilityPaths.CoreComponentsDir, module));
@@ -82,7 +82,7 @@ public sealed partial class StaticAssetServingTests
             }
         }
 
-        Assert.True(seen.Count > 1, "md-text-field.js imports no chunk; the chunk check saw nothing");
+        Assert.True(seen.Count > 1, "awc-text-field.js imports no chunk; the chunk check saw nothing");
 
         foreach (var path in new[]
         {

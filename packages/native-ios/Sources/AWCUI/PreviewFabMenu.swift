@@ -11,8 +11,8 @@ public struct AWCPreviewFabMenu:View {
         self.node=node;self.controller=controller;self.viewport=viewport;self.onEvent=onEvent
     }
     private var menu:AWCNode {
-        if node.tag=="md-fab-menu" {return node}
-        var parent=AWCExamples.node(for:"md-fab-menu")
+        if node.tag=="awc-fab-menu" {return node}
+        var parent=AWCExamples.node(for:"awc-fab-menu")
         parent.id="demo-fab-menu"
         // The item editor must expose its selected child immediately. The menu
         // editor above retains its authored open state and closed default.
@@ -22,7 +22,7 @@ public struct AWCPreviewFabMenu:View {
     }
     public var body:some View {
         AWCFabMenuScope {
-            AWCNativeView(node:.init(id:"demo-fab-anchor",tag:"md-fab",properties:["icon":"add","aria-label":"Create actions"]),onEvent:onEvent)
+            AWCNativeView(node:.init(id:"demo-fab-anchor",tag:"awc-fab",properties:["icon":"add","aria-label":"Create actions"]),onEvent:onEvent)
                 .padding(viewport == nil ? 0 : 32)
                 .frame(maxWidth:.infinity,maxHeight:.infinity,alignment:.bottom)
             AWCNativeView(node:menu,onEvent:onEvent).awcFabMenuController(controller)

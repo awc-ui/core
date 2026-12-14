@@ -2,7 +2,7 @@ import { metadata } from "./generated/metadata";
 import { listen, type EventRoute, type EventSink } from "./listen";
 import type { TextFieldUpdateOn } from "./protocol/presentation";
 
-const { binding, events } = metadata["md-text-field"];
+const { binding, events } = metadata["awc-text-field"];
 const change = "mdChange" satisfies keyof typeof events;
 const routes: readonly EventRoute[] = [
   ...Object.entries(events).map(([name, event]): EventRoute => name === binding.event

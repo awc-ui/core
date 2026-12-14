@@ -57,7 +57,7 @@ internal fun performNativeSplitButtonAction(p: Props, trailing: Boolean, checked
     val name = if(trailing) "mdTrailingClick" else "mdLeadingClick"
     val detail: Map<String,AWCValue> = if(trailing) mapOf("checked" to !checked) else emptyMap()
     if(trailing) commit(!checked)
-    dispatchNativeAction(AWCActionEvent(name,"md-split-button",detail,targetID=targetID,activation=activation,
+    dispatchNativeAction(AWCActionEvent(name,"awc-split-button",detail,targetID=targetID,activation=activation,
         rawDetail=if(trailing) detail else null),actions,listeners)
     emit(name,if(trailing) detail else null)
     return true
@@ -96,7 +96,7 @@ private val SplitFont = FontFamily(Font(R.font.awc_roboto_regular,FontWeight.Nor
         AWCButtonFocusScope(trailingFocus) {
             SplitHalf(p,metrics,appearance,true,checked,null) { activate(true,it) }
         }
-    }, modifier=Modifier.inspectAWCNode(inspection,"","md-split-button",
+    }, modifier=Modifier.inspectAWCNode(inspection,"","awc-split-button",
         AWCInspectionMetrics(gap=AWCInspectionGap(2.0,2.0),display="Flex",direction=if(rtl) "rtl" else "ltr"))) { measurables,constraints ->
         val gap=2.dp.roundToPx()
         val trailing=measurables[1].measure(Constraints())

@@ -24,12 +24,12 @@ this component's actual behaviour — treat them as house rules, not spec.
 :::
 
 <ComponentDemo
-  html={`<md-transfer-list
+  html={`<awc-transfer-list
   id="tl-hero"
   source-title="Available roles"
   target-title="Assigned roles"
   style="--md-transfer-list-height: 340px; --md-transfer-list-column-min-width: 190px;"
-></md-transfer-list>
+></awc-transfer-list>
 
 \x3Cscript type="module">
   const ITEMS = [
@@ -54,12 +54,12 @@ this component's actual behaviour — treat them as house rules, not spec.
   };
   requestAnimationFrame(wire);
 \x3C/script>`}
-  htmlForCode={`<md-transfer-list
+  htmlForCode={`<awc-transfer-list
   id="roles"
   source-title="Available roles"
   target-title="Assigned roles"
   style="--md-transfer-list-height: 340px;"
-></md-transfer-list>
+></awc-transfer-list>
 
 <script type="module">
   const el = document.getElementById('roles');
@@ -110,14 +110,14 @@ import { Component } from '@angular/core';
 @Component({
   selector: 'app-roles',
   template: \`
-    <md-transfer-list
+    <awc-transfer-list
       source-title="Available roles"
       target-title="Assigned roles"
       [items]="roles"
       [value]="assigned"
       (mdChange)="assigned = $event.detail"
       style="--md-transfer-list-height: 340px;"
-    ></md-transfer-list>
+    ></awc-transfer-list>
   \`,
 })
 export class RolesComponent {
@@ -141,7 +141,7 @@ const assigned = ref(['support']);
 </script>
 
 <template>
-  <md-transfer-list
+  <awc-transfer-list
     source-title="Available roles"
     target-title="Assigned roles"
     :items="roles"
@@ -161,21 +161,21 @@ const assigned = ref(['support']);
   let assigned = ['support'];
 </script>
 
-<md-transfer-list
+<awc-transfer-list
   source-title="Available roles"
   target-title="Assigned roles"
   items={roles}
   value={assigned}
   on:mdChange={(e) => (assigned = e.detail)}
   style="--md-transfer-list-height: 340px;"
-></md-transfer-list>`}
+></awc-transfer-list>`}
   label="Live preview — check rows and move them across"
   storyId="selection-transfer-list--basic"
 />
 
 ## Install
 
-<ComponentSetup tag="md-transfer-list" example="" />
+<ComponentSetup tag="awc-transfer-list" example="" />
 
 ## When to use
 
@@ -189,13 +189,13 @@ const assigned = ref(['support']);
 
 | Situation | Use instead |
 |---|---|
-| Picking a handful from a short list (< ~10) | [`md-multi-select`](/components/multi-select/) |
-| Picking exactly one | [`md-select`](/components/select/) |
-| Free-text entry with suggestions | [`md-autocomplete`](/components/autocomplete/) |
-| A flat multi-select where order/side doesn't matter | [`md-checkbox`](/components/checkbox/) group or [`md-list`](/components/list/) |
-| Toggling a handful of independent options | [`md-switch`](/components/switch/) / [`md-checkbox`](/components/checkbox/) |
+| Picking a handful from a short list (< ~10) | [`awc-multi-select`](/components/multi-select/) |
+| Picking exactly one | [`awc-select`](/components/select/) |
+| Free-text entry with suggestions | [`awc-autocomplete`](/components/autocomplete/) |
+| A flat multi-select where order/side doesn't matter | [`awc-checkbox`](/components/checkbox/) group or [`awc-list`](/components/list/) |
+| Toggling a handful of independent options | [`awc-switch`](/components/switch/) / [`awc-checkbox`](/components/checkbox/) |
 | The two sides mean different *things* (not the same items relocated) | Two separate lists |
-| Narrow mobile viewports | [`md-multi-select`](/components/multi-select/) — three columns don't fit |
+| Narrow mobile viewports | [`awc-multi-select`](/components/multi-select/) — three columns don't fit |
 
 ## The data model
 
@@ -204,12 +204,12 @@ on the source side. There is no separate "source items" prop — the component
 derives the source side by subtraction.
 
 <ComponentDemo
-  html={`<md-transfer-list
+  html={`<awc-transfer-list
   id="tl-model"
   source-title="Source (items minus value)"
   target-title="Target (value)"
   style="inline-size: 100%; --md-transfer-list-height: 220px; --md-transfer-list-column-min-width: 190px;"
-></md-transfer-list>`}
+></awc-transfer-list>`}
   script={`
     var el = root.querySelector('#tl-model');
     el.items = [
@@ -219,10 +219,10 @@ derives the source side by subtraction.
     ];
     el.value = ['b'];
   `}
-  htmlCode={`<md-transfer-list id="roles"
+  htmlCode={`<awc-transfer-list id="roles"
   source-title="Source (items minus value)"
   target-title="Target (value)"
-></md-transfer-list>
+></awc-transfer-list>
 
 <script type="module">
   const el = document.getElementById('roles');
@@ -261,13 +261,13 @@ export function Roles() {
 @Component({
   selector: 'app-roles',
   template: \`
-    <md-transfer-list
+    <awc-transfer-list
       source-title="Source (items minus value)"
       target-title="Target (value)"
       [items]="items"
       [value]="value"
       (mdChange)="value = $event.detail"
-    ></md-transfer-list>
+    ></awc-transfer-list>
   \`,
 })
 export class RolesComponent {
@@ -291,7 +291,7 @@ const value = ref(['b']); // starts in the TARGET column
 </script>
 
 <template>
-  <md-transfer-list
+  <awc-transfer-list
     source-title="Source (items minus value)"
     target-title="Target (value)"
     :items="items"
@@ -310,13 +310,13 @@ const value = ref(['b']); // starts in the TARGET column
   let value = ['b']; // starts in the TARGET column
 </script>
 
-<md-transfer-list
+<awc-transfer-list
   source-title="Source (items minus value)"
   target-title="Target (value)"
   {items}
   {value}
   on:mdChange={(e) => (value = e.detail)}
-></md-transfer-list>`}
+></awc-transfer-list>`}
   label="items minus value on the left, value on the right"
 />
 
@@ -345,14 +345,14 @@ Check state is tracked **per side** and is cleared for that side after a move.
 `disabled` items never move, in single-step or bulk.
 
 <ComponentDemo
-  html={`<md-transfer-list
+  html={`<awc-transfer-list
   id="tl-single"
   source-title="Columns"
   target-title="Shown in report"
   single-step-only
   show-select-all="false"
   style="--md-transfer-list-height: 300px; --md-transfer-list-column-min-width: 190px;"
-></md-transfer-list>
+></awc-transfer-list>
 
 \x3Cscript type="module">
   const ITEMS = [
@@ -376,13 +376,13 @@ Check state is tracked **per side** and is cleared for that side after a move.
   };
   requestAnimationFrame(wire);
 \x3C/script>`}
-  htmlForCode={`<md-transfer-list
+  htmlForCode={`<awc-transfer-list
   id="columns"
   source-title="Columns"
   target-title="Shown in report"
   single-step-only
   show-select-all="false"
-></md-transfer-list>`}
+></awc-transfer-list>`}
   script={`
     var el = root.querySelector('#columns');
     el.items = [
@@ -406,7 +406,7 @@ field is noise. `density="-1…-4"` tightens row padding and is forwarded to bot
 search fields.
 
 <ComponentDemo
-  html={`<md-transfer-list
+  html={`<awc-transfer-list
   id="tl-dense"
   source-title="Tags"
   target-title="Applied"
@@ -415,9 +415,9 @@ search fields.
   target-search-placeholder="Search applied"
   count-template="{checked}/{total} selected"
   style="--md-transfer-list-height: 300px; --md-transfer-list-column-min-width: 190px;"
-></md-transfer-list>
+></awc-transfer-list>
 
-<md-transfer-list
+<awc-transfer-list
   id="tl-plain"
   source-title="Short list"
   target-title="Picked"
@@ -425,7 +425,7 @@ search fields.
   empty-icon="inbox"
   empty-text="Nothing here yet"
   style="--md-transfer-list-height: 300px; --md-transfer-list-column-min-width: 190px;"
-></md-transfer-list>
+></awc-transfer-list>
 
 \x3Cscript type="module">
   const TAGS = [
@@ -461,20 +461,20 @@ search fields.
   wire('tl-dense', TAGS, ['frontend', 'a11y']);
   wire('tl-plain', SHORT, []);
 \x3C/script>`}
-  htmlForCode={`<md-transfer-list
+  htmlForCode={`<awc-transfer-list
   id="tags"
   source-title="Tags" target-title="Applied"
   density="-2"
   source-search-placeholder="Search tags"
   target-search-placeholder="Search applied"
   count-template="{checked}/{total} selected"
-></md-transfer-list>
+></awc-transfer-list>
 
-<md-transfer-list
+<awc-transfer-list
   source-title="Short list" target-title="Picked"
   searchable="false"
   empty-icon="inbox" empty-text="Nothing here yet"
-></md-transfer-list>`}
+></awc-transfer-list>`}
   script={`
     var el = root.querySelector('#tags');
     el.items = [
@@ -506,12 +506,12 @@ The update lands **with** the event. Persist on `mdChange`.
 :::
 
 <ComponentDemo
-  html={`<md-transfer-list
+  html={`<awc-transfer-list
   id="tl-events"
   source-title="Available roles"
   target-title="Assigned roles"
   style="inline-size: 100%; --md-transfer-list-height: 220px; --md-transfer-list-column-min-width: 190px;"
-></md-transfer-list>
+></awc-transfer-list>
 <output id="tl-events-log" style="display:block; margin-block-start:16px; min-block-size:3.2em; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Move a row to see mdMove and mdChange fire.</output>`}
   script={`
     var el = root.querySelector('#tl-events');
@@ -540,12 +540,12 @@ The update lands **with** the event. Persist on `mdChange`.
     });
   `}
   label="mdMove and mdChange as rows cross"
-  htmlCode={`<md-transfer-list
+  htmlCode={`<awc-transfer-list
   id="roles"
   source-title="Available roles"
   target-title="Assigned roles"
   density="-1"
-></md-transfer-list>
+></awc-transfer-list>
 
 <script type="module">
   const el = document.getElementById('roles');
@@ -598,7 +598,7 @@ export function RoleAssignment() {
 @Component({
   selector: 'app-role-assignment',
   template: \`
-    <md-transfer-list
+    <awc-transfer-list
       source-title="Available roles"
       target-title="Assigned roles"
       density="-1"
@@ -606,7 +606,7 @@ export function RoleAssignment() {
       [value]="assigned"
       (mdChange)="assigned = $event.detail"
       (mdMove)="onMove($event)"
-    ></md-transfer-list>
+    ></awc-transfer-list>
   \`,
 })
 export class RoleAssignmentComponent {
@@ -636,7 +636,7 @@ const assigned = ref(['support']);
 </script>
 
 <template>
-  <md-transfer-list
+  <awc-transfer-list
     source-title="Available roles"
     target-title="Assigned roles"
     density="-1"
@@ -658,7 +658,7 @@ const assigned = ref(['support']);
   let assigned = ['support'];
 </script>
 
-<md-transfer-list
+<awc-transfer-list
   source-title="Available roles"
   target-title="Assigned roles"
   density="-1"
@@ -666,7 +666,7 @@ const assigned = ref(['support']);
   value={assigned}
   on:mdChange={(e) => (assigned = e.detail)}
   on:mdMove={(e) => console.log(e.detail.direction, e.detail.moved)}
-></md-transfer-list>`}
+></awc-transfer-list>`}
 />
 
 ## API Reference
@@ -679,7 +679,7 @@ const assigned = ref(['support']);
   `role="listbox"` with `aria-multiselectable="true"`, labelled by its column
   title; rows are `role="option"` with `aria-selected` / `aria-disabled`.
 - Rows are keyboard-operable: `Tab` to a row, `Space` or `Enter` to toggle.
-- The inner `md-checkbox` per row is `inert` + `aria-hidden` — **the row itself
+- The inner `awc-checkbox` per row is `inert` + `aria-hidden` — **the row itself
   is the control**, which avoids a nested interactive element.
 - Mover buttons take their accessible names from the four `move-*-label` props.
   Note these are deliberately **not** `aria-*`-prefixed attributes: a custom
@@ -689,13 +689,13 @@ const assigned = ref(['support']);
   so they stay reachable (axe `scrollable-region-focusable`).
 
 <ComponentDemo
-  html={`<md-transfer-list
+  html={`<awc-transfer-list
   id="tl-disabled"
   source-title="Available"
   target-title="Assigned"
   disabled
   style="--md-transfer-list-height: 260px; --md-transfer-list-column-min-width: 190px;"
-></md-transfer-list>
+></awc-transfer-list>
 
 \x3Cscript type="module">
   let tries = 0;
@@ -715,7 +715,7 @@ const assigned = ref(['support']);
   };
   requestAnimationFrame(wire);
 \x3C/script>`}
-  htmlForCode={`<md-transfer-list id="locked" source-title="Available" target-title="Assigned" disabled></md-transfer-list>`}
+  htmlForCode={`<awc-transfer-list id="locked" source-title="Available" target-title="Assigned" disabled></awc-transfer-list>`}
   script={`
     var el = root.querySelector('#locked');
     el.items = [
@@ -737,7 +737,7 @@ yourself. See [RTL](/behaviour/rtl/).
 
 <ComponentDemo
   html={`<div dir="rtl">
-  <md-transfer-list
+  <awc-transfer-list
     id="tl-rtl"
     dir="rtl"
     source-title="الأدوار المتاحة"
@@ -749,7 +749,7 @@ yourself. See [RTL](/behaviour/rtl/).
     move-all-right-icon="keyboard_double_arrow_left"
     move-all-left-icon="keyboard_double_arrow_right"
     style="inline-size: 100%; --md-transfer-list-height: 260px; --md-transfer-list-column-min-width: 180px;"
-  ></md-transfer-list>
+  ></awc-transfer-list>
 </div>`}
   script={`
     var el = root.querySelector('#tl-rtl');
@@ -769,11 +769,11 @@ search fields. See [Density](/behaviour/density/).
 
 <ComponentDemo
   html={`<div data-tl-dens style="display: grid; gap: 24px;">
-  <md-transfer-list density="0" source-title="Density 0" target-title="Assigned" style="inline-size:100%; --md-transfer-list-height: 190px;"></md-transfer-list>
-  <md-transfer-list density="-1" source-title="Density -1" target-title="Assigned" style="inline-size:100%; --md-transfer-list-height: 190px;"></md-transfer-list>
-  <md-transfer-list density="-2" source-title="Density -2" target-title="Assigned" style="inline-size:100%; --md-transfer-list-height: 190px;"></md-transfer-list>
-  <md-transfer-list density="-3" source-title="Density -3" target-title="Assigned" style="inline-size:100%; --md-transfer-list-height: 190px;"></md-transfer-list>
-  <md-transfer-list density="-4" source-title="Density -4" target-title="Assigned" style="inline-size:100%; --md-transfer-list-height: 190px;"></md-transfer-list>
+  <awc-transfer-list density="0" source-title="Density 0" target-title="Assigned" style="inline-size:100%; --md-transfer-list-height: 190px;"></awc-transfer-list>
+  <awc-transfer-list density="-1" source-title="Density -1" target-title="Assigned" style="inline-size:100%; --md-transfer-list-height: 190px;"></awc-transfer-list>
+  <awc-transfer-list density="-2" source-title="Density -2" target-title="Assigned" style="inline-size:100%; --md-transfer-list-height: 190px;"></awc-transfer-list>
+  <awc-transfer-list density="-3" source-title="Density -3" target-title="Assigned" style="inline-size:100%; --md-transfer-list-height: 190px;"></awc-transfer-list>
+  <awc-transfer-list density="-4" source-title="Density -4" target-title="Assigned" style="inline-size:100%; --md-transfer-list-height: 190px;"></awc-transfer-list>
 </div>`}
   script={`
     var ROLES = [
@@ -782,21 +782,21 @@ search fields. See [Density](/behaviour/density/).
       { value: 'content', label: 'Content editor' },
       { value: 'support', label: 'Support agent' },
     ];
-    root.querySelectorAll('[data-tl-dens] md-transfer-list').forEach(function (tl) {
+    root.querySelectorAll('[data-tl-dens] awc-transfer-list').forEach(function (tl) {
       tl.items = ROLES;
       tl.value = ['support'];
     });
   `}
-  htmlForCode={`<md-transfer-list density="0"  source-title="Roles" target-title="Assigned"></md-transfer-list>
-<md-transfer-list density="-1" source-title="Roles" target-title="Assigned"></md-transfer-list>
-<md-transfer-list density="-2" source-title="Roles" target-title="Assigned"></md-transfer-list>
-<md-transfer-list density="-3" source-title="Roles" target-title="Assigned"></md-transfer-list>
-<md-transfer-list density="-4" source-title="Roles" target-title="Assigned"></md-transfer-list>
+  htmlForCode={`<awc-transfer-list density="0"  source-title="Roles" target-title="Assigned"></awc-transfer-list>
+<awc-transfer-list density="-1" source-title="Roles" target-title="Assigned"></awc-transfer-list>
+<awc-transfer-list density="-2" source-title="Roles" target-title="Assigned"></awc-transfer-list>
+<awc-transfer-list density="-3" source-title="Roles" target-title="Assigned"></awc-transfer-list>
+<awc-transfer-list density="-4" source-title="Roles" target-title="Assigned"></awc-transfer-list>
 
 <script type="module">
   // Plain HTML has nowhere to put an array, so items / value are assigned as
   // properties. Every framework below binds them directly instead.
-  for (const tl of document.querySelectorAll('md-transfer-list')) {
+  for (const tl of document.querySelectorAll('awc-transfer-list')) {
     tl.items = roles;
     tl.value = ['support'];
   }
@@ -833,14 +833,14 @@ export function DensityScale() {
 @Component({
   selector: 'app-density-scale',
   template: \`
-    <md-transfer-list
+    <awc-transfer-list
       *ngFor="let density of densities"
       [density]="density"
       [sourceTitle]="'Density ' + density"
       targetTitle="Assigned"
       [items]="roles"
       [value]="assigned"
-    ></md-transfer-list>
+    ></awc-transfer-list>
   \`,
 })
 export class DensityScaleComponent {
@@ -867,7 +867,7 @@ const roles = [
 </script>
 
 <template>
-  <md-transfer-list
+  <awc-transfer-list
     v-for="density in densities"
     :key="density"
     :density="density"
@@ -891,13 +891,13 @@ const roles = [
 </script>
 
 {#each densities as density}
-  <md-transfer-list
+  <awc-transfer-list
     {density}
     source-title="Density {density}"
     target-title="Assigned"
     items={roles}
     value={assigned}
-  ></md-transfer-list>
+  ></awc-transfer-list>
 {/each}`}
   label="Every rung, 0 through -4 — row padding and both search fields tighten together"
 />
@@ -909,7 +909,7 @@ Per the house i18n approach, resolve these from your dictionary in the consumer
 layer rather than inside the component.
 
 <ComponentDemo
-  html={`<md-transfer-list
+  html={`<awc-transfer-list
   id="tl-fr"
   source-title="Rôles disponibles" target-title="Rôles attribués"
   source-search-placeholder="Rechercher" target-search-placeholder="Rechercher"
@@ -920,7 +920,7 @@ layer rather than inside the component.
   move-all-right-label="Tout déplacer vers la droite"
   move-all-left-label="Tout déplacer vers la gauche"
   style="inline-size: 100%; --md-transfer-list-height: 260px;"
-></md-transfer-list>`}
+></awc-transfer-list>`}
   script={`
     var el = root.querySelector('#tl-fr');
     el.items = [
@@ -958,9 +958,9 @@ Every default resolves through an `md-sys-color` role, so a transfer list that
 sets no custom properties follows the theme on its own:
 
 <ComponentDemo
-  html={`<md-transfer-list id="tl-dark" style="inline-size:100%;"></md-transfer-list>
+  html={`<awc-transfer-list id="tl-dark" style="inline-size:100%;"></awc-transfer-list>
 `}
-  htmlForCode={`<md-transfer-list></md-transfer-list>`}
+  htmlForCode={`<awc-transfer-list></awc-transfer-list>`}
   script={`
     var el = root.querySelector('#tl-dark');
     el.items = [
@@ -970,7 +970,7 @@ sets no custom properties follows the theme on its own:
     ];
     el.value = ['support'];
   `}
-  htmlForCode={`<md-transfer-list id="roles" source-title="Choices" target-title="Chosen"></md-transfer-list>`}
+  htmlForCode={`<awc-transfer-list id="roles" source-title="Choices" target-title="Chosen"></awc-transfer-list>`}
   label="Untouched defaults — follows the page theme"
   storyId="selection-transfer-list--dark-theme"
 />
@@ -992,13 +992,13 @@ sets no custom properties follows the theme on its own:
   .tl-parts::part(list) { border-radius: 12px; outline: 1px solid var(--md-sys-color-outline-variant); }
   .tl-parts::part(actions) { gap: 12px; }
 </style>
-<md-transfer-list
+<awc-transfer-list
   id="tl-parts"
   class="tl-parts"
   source-title="Available"
   target-title="Assigned"
   style="inline-size: 100%; --md-transfer-list-height: 260px; --md-transfer-list-column-min-width: 190px;"
-></md-transfer-list>`}
+></awc-transfer-list>`}
   script={`
     var el = root.querySelector('#tl-parts');
     el.items = [
@@ -1011,14 +1011,14 @@ sets no custom properties follows the theme on its own:
     el.value = ['support'];
   `}
   htmlCode={`<style>
-  md-transfer-list::part(header) { text-transform: uppercase; letter-spacing: .08em; }
-  md-transfer-list::part(header-title) { font-weight: 700; color: var(--md-sys-color-primary); }
-  md-transfer-list::part(count) { font-variant-numeric: tabular-nums; color: var(--md-sys-color-tertiary); }
-  md-transfer-list::part(list) { border-radius: 12px; outline: 1px solid var(--md-sys-color-outline-variant); }
-  md-transfer-list::part(actions) { gap: 12px; }
+  awc-transfer-list::part(header) { text-transform: uppercase; letter-spacing: .08em; }
+  awc-transfer-list::part(header-title) { font-weight: 700; color: var(--md-sys-color-primary); }
+  awc-transfer-list::part(count) { font-variant-numeric: tabular-nums; color: var(--md-sys-color-tertiary); }
+  awc-transfer-list::part(list) { border-radius: 12px; outline: 1px solid var(--md-sys-color-outline-variant); }
+  awc-transfer-list::part(actions) { gap: 12px; }
 </style>
 
-<md-transfer-list id="roles" source-title="Available" target-title="Assigned"></md-transfer-list>
+<awc-transfer-list id="roles" source-title="Available" target-title="Assigned"></awc-transfer-list>
 
 <script type="module">
   const el = document.getElementById('roles');
@@ -1032,14 +1032,14 @@ sets no custom properties follows the theme on its own:
 
 ## Related
 
-[`md-multi-select`](/components/multi-select/) ·
-[`md-select`](/components/select/) ·
-[`md-autocomplete`](/components/autocomplete/) ·
-[`md-checkbox`](/components/checkbox/) ·
-[`md-list`](/components/list/) ·
-[`md-text-field`](/components/text-field/) ·
-[`md-icon-button`](/components/icon-button/)
+[`awc-multi-select`](/components/multi-select/) ·
+[`awc-select`](/components/select/) ·
+[`awc-autocomplete`](/components/autocomplete/) ·
+[`awc-checkbox`](/components/checkbox/) ·
+[`awc-list`](/components/list/) ·
+[`awc-text-field`](/components/text-field/) ·
+[`awc-icon-button`](/components/icon-button/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-transfer-list" />
+<LLMContext tag="awc-transfer-list" />

@@ -2,11 +2,11 @@
 #nullable enable
 namespace Awc.Blazor.Prerendering;
 
-/// <summary>The prerender request of <c>MdSelect</c> (<c>md-select</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdSelect</c> (<c>awc-select</c>): its values when its prerender pass calls the port.</summary>
 public sealed record MdSelectPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-select</c>.</summary>
-    public override string Tag => "md-select";
+    /// <summary>The Core tag, <c>awc-select</c>.</summary>
+    public override string Tag => "awc-select";
 
     /// <summary>The bound <c>Value</c> as <c>MdSelect</c> shows it.</summary>
     public string Value { get; init; } = "";

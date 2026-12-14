@@ -2,7 +2,7 @@
 #nullable enable
 namespace Awc.Blazor.Components;
 
-/// <summary><c>md-select</c> — Material Design 3 single-select dropdown.</summary>
+/// <summary><c>awc-select</c> — Material Design 3 single-select dropdown.</summary>
 /// <typeparam name="TValue">The model's bound value type.</typeparam>
 public sealed partial class MdSelect<TValue> : global::Awc.Blazor.Components.MdInputBase<TValue>
 {
@@ -64,7 +64,7 @@ public sealed partial class MdSelect<TValue> : global::Awc.Blazor.Components.MdI
 
     /// <summary>
     /// Match the dropdown width to the trigger width. When <c>false</c> the menu
-    /// sizes to its content (down to its own min-width). Maps to <c>md-menu</c>'s
+    /// sizes to its content (down to its own min-width). Maps to <c>awc-menu</c>'s
     /// <c>match-anchor-width</c>. Default <c>true</c> — the expected select behaviour.
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool MatchTriggerWidth { get; set; } = true;
@@ -72,7 +72,7 @@ public sealed partial class MdSelect<TValue> : global::Awc.Blazor.Components.MdI
     /// <summary>
     /// Cap the dropdown height. When the options exceed it the list scrolls
     /// vertically with top/bottom edge shadows. A number is pixels; any CSS
-    /// length is passed through (e.g. <c>'50vh'</c>). Forwarded to <c>md-menu</c>'s
+    /// length is passed through (e.g. <c>'50vh'</c>). Forwarded to <c>awc-menu</c>'s
     /// <c>max-height</c>.
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string? MaxHeight { get; set; }
@@ -89,7 +89,7 @@ public sealed partial class MdSelect<TValue> : global::Awc.Blazor.Components.MdI
     /// <summary>Placeholder shown when no value is selected.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string Placeholder { get; set; } = "";
 
-    /// <summary>Menu placement relative to the trigger — forwarded to <c>md-menu</c>.</summary>
+    /// <summary>Menu placement relative to the trigger — forwarded to <c>awc-menu</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdSelectPlacement Placement { get; set; } = global::Awc.Blazor.Components.MdSelectPlacement.BottomStart;
 
     /// <summary>Required (form validation parity).</summary>
@@ -98,7 +98,7 @@ public sealed partial class MdSelect<TValue> : global::Awc.Blazor.Components.MdI
     /// <summary>
     /// Always occupy the supporting-text line, even when there is no message, so a
     /// validation error does not push the content below it down. Forwarded to the
-    /// embedded md-text-field. See that component for why it is opt-in.
+    /// embedded awc-text-field. See that component for why it is opt-in.
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool ReserveSupportingSpace { get; set; }
 
@@ -116,7 +116,7 @@ public sealed partial class MdSelect<TValue> : global::Awc.Blazor.Components.MdI
 
     /// <summary>
     /// <para>Localized constraint-validation message shown when <c>required</c> is unmet.</para>
-    /// <para>A prop rather than a hardcoded string, matching md-time-picker's
+    /// <para>A prop rather than a hardcoded string, matching awc-time-picker's
     /// <c>value-missing-label</c>: components stay i18n-engine-agnostic and the
     /// consumer localizes through its own dictionary. Native inputs get their
     /// message from the browser's locale for free; a form-associated custom
@@ -125,7 +125,7 @@ public sealed partial class MdSelect<TValue> : global::Awc.Blazor.Components.MdI
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string ValueMissingLabel { get; set; } = "Please select an item in the list.";
 
-    /// <summary>Visual variant — forwarded to the inner <c>md-text-field</c>.</summary>
+    /// <summary>Visual variant — forwarded to the inner <c>awc-text-field</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdSelectVariant Variant { get; set; } = global::Awc.Blazor.Components.MdSelectVariant.Outlined;
 
     /// <summary>
@@ -152,9 +152,9 @@ public sealed partial class MdSelect<TValue> : global::Awc.Blazor.Components.MdI
     /// <summary>
     /// <para>Fires when this control's validity CHANGES — never on every keystroke, and
     /// never for a re-publish that lands on the same state.</para>
-    /// <para><c>composed: false</c> is deliberate. Composites like md-select embed an
-    /// md-text-field, and a composed event escapes that inner shadow root, so a
-    /// listener on md-select would receive the inner field's event as well as the
+    /// <para><c>composed: false</c> is deliberate. Composites like awc-select embed an
+    /// awc-text-field, and a composed event escapes that inner shadow root, so a
+    /// listener on awc-select would receive the inner field's event as well as the
     /// host's — two events, different payloads, for one logical control. Keeping
     /// it uncomposed means each component reports only for itself, while
     /// <c>bubbles: true</c> still lets a &lt;form&gt; or app root hear every control.</para>
@@ -165,7 +165,7 @@ public sealed partial class MdSelect<TValue> : global::Awc.Blazor.Components.MdI
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    /// <summary>Constraint-validation API, matching md-text-field and the native contract.</summary>
+    /// <summary>Constraint-validation API, matching awc-text-field and the native contract.</summary>
     /// <param name="cancellationToken">Cancels waiting for the result.</param>
     /// <exception cref="global::Awc.Blazor.Components.AwcMethodNotReadyException">The browser's readiness deadline elapsed.</exception>
     public global::System.Threading.Tasks.Task<bool> CheckValidityAsync(global::System.Threading.CancellationToken cancellationToken = default) =>
@@ -327,7 +327,7 @@ public sealed partial class MdSelect<TValue> : global::Awc.Blazor.Components.MdI
     };
 }
 
-/// <summary>The values Core accepts for the property <c>filterMode</c> of <c>md-select</c>.</summary>
+/// <summary>The values Core accepts for the property <c>filterMode</c> of <c>awc-select</c>.</summary>
 public enum MdSelectFilterMode
 {
     /// <summary>The Core literal <c>fuzzy</c>.</summary>
@@ -340,7 +340,7 @@ public enum MdSelectFilterMode
     Substring,
 }
 
-/// <summary>The values Core accepts for the property <c>placement</c> of <c>md-select</c>.</summary>
+/// <summary>The values Core accepts for the property <c>placement</c> of <c>awc-select</c>.</summary>
 public enum MdSelectPlacement
 {
     /// <summary>The Core literal <c>bottom-end</c>.</summary>
@@ -356,7 +356,7 @@ public enum MdSelectPlacement
     TopStart,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-select</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-select</c>.</summary>
 public enum MdSelectVariant
 {
     /// <summary>The Core literal <c>filled</c>.</summary>
@@ -366,7 +366,7 @@ public enum MdSelectVariant
     Outlined,
 }
 
-/// <summary>The values Core accepts for the property <c>virtualize</c> of <c>md-select</c>.</summary>
+/// <summary>The values Core accepts for the property <c>virtualize</c> of <c>awc-select</c>.</summary>
 public enum MdSelectVirtualize
 {
     /// <summary>The Core literal <c>always</c>.</summary>
@@ -379,24 +379,24 @@ public enum MdSelectVirtualize
     Never,
 }
 
-/// <summary>The detail of the Core event <c>mdChange</c> of <c>md-select</c>.</summary>
+/// <summary>The detail of the Core event <c>mdChange</c> of <c>awc-select</c>.</summary>
 public sealed class MdSelectChangeEventArgs : global::System.EventArgs
 {
     /// <summary>The <c>mdChange</c> event detail.</summary>
     public required string Value { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdClose</c> of <c>md-select</c>.</summary>
+/// <summary>The detail of the Core event <c>mdClose</c> of <c>awc-select</c>.</summary>
 public sealed class MdSelectCloseEventArgs : global::System.EventArgs
 {
 }
 
-/// <summary>The detail of the Core event <c>mdOpen</c> of <c>md-select</c>.</summary>
+/// <summary>The detail of the Core event <c>mdOpen</c> of <c>awc-select</c>.</summary>
 public sealed class MdSelectOpenEventArgs : global::System.EventArgs
 {
 }
 
-/// <summary>The detail of the Core event <c>mdValidityChange</c> of <c>md-select</c>.</summary>
+/// <summary>The detail of the Core event <c>mdValidityChange</c> of <c>awc-select</c>.</summary>
 public sealed class MdSelectValidityChangeEventArgs : global::System.EventArgs
 {
     /// <summary>The <c>valid</c> member of the <c>mdValidityChange</c> event detail.</summary>

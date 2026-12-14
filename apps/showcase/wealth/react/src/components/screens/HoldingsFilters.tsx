@@ -11,7 +11,7 @@
  * writes — `search`, `assetClass`, `region`, `currency` — exists on BOTH
  * `PositionFilter` and `InstrumentFilter` with the same meaning, so one bar
  * narrows the book and the tabs only choose how you look at what is left. It
- * also keeps the element ids the two `md-menu`s anchor to unique: a per-table
+ * also keeps the element ids the two `awc-menu`s anchor to unique: a per-table
  * copy of this bar would put two `#wealth-holdings-export` triggers in one
  * document and the menus would anchor to whichever the browser found first.
  *
@@ -85,7 +85,7 @@ export type ExportTarget = 'holdings' | 'instruments' | 'concentration';
 /*
  * Element ids, written out rather than generated.
  *
- * `md-menu` resolves `anchor` with `getElementById`, so the trigger needs a
+ * `awc-menu` resolves `anchor` with `getElementById`, so the trigger needs a
  * stable id in the document. `useId()` would give one per mount, but its value
  * contains colons, which is a trap the moment anything reaches for
  * `querySelector('#…')`. Exactly one holdings screen is ever mounted, so a
@@ -96,7 +96,7 @@ const EXPORT_MENU = 'wealth-holdings-export-menu';
 const MORE_TRIGGER = 'wealth-holdings-more';
 const MORE_MENU = 'wealth-holdings-more-menu';
 
-/** The `md-menu` / `md-search` methods used here. All of them are async. */
+/** The `awc-menu` / `awc-search` methods used here. All of them are async. */
 type PopupElement = HTMLElement & {
   show?: (options?: unknown) => Promise<void>;
   close?: () => Promise<void>;
@@ -169,10 +169,10 @@ export function HoldingsFilters({
 
   const resultsRef = useRef<HTMLElement | null>(null);
 
-  // The rows are `md-list-item type="button"`, so each one emits `mdClick` and
+  // The rows are `awc-list-item type="button"`, so each one emits `mdClick` and
   // it bubbles: one delegated listener on the list covers every result.
   useCustomEvent<CustomEvent<{ item: HTMLElement }>>(resultsRef, 'mdClick', (event) => {
-    const row = (event.target as HTMLElement | null)?.closest?.('md-list-item') as HTMLElement | null;
+    const row = (event.target as HTMLElement | null)?.closest?.('awc-list-item') as HTMLElement | null;
     const instrumentId = row?.dataset.instrument;
     if (!instrumentId) return;
     onChange({ ...state, instrumentId });
@@ -250,7 +250,7 @@ export function HoldingsFilters({
    */
   useCustomEvent<CustomEvent<void>>(chipsRef, 'mdRemove', (event) => {
     event.preventDefault();
-    const chip = (event.target as HTMLElement | null)?.closest?.('md-chip') as HTMLElement | null;
+    const chip = (event.target as HTMLElement | null)?.closest?.('awc-chip') as HTMLElement | null;
     const id = chip?.dataset.filter;
     const match = chips.find((entry) => entry.id === id);
     if (match) onChange(match.next);
@@ -267,7 +267,7 @@ export function HoldingsFilters({
    * button is the only thing in here that can emit one.
    */
   useCustomEvent<CustomEvent<{ selected: boolean }>>(chipsRef, 'mdClick', (event) => {
-    if ((event.target as HTMLElement | null)?.closest?.('md-button')) onChange(NO_FILTERS);
+    if ((event.target as HTMLElement | null)?.closest?.('awc-button')) onChange(NO_FILTERS);
   });
 
   /* ----------------------------------------------------------------- menus */
@@ -298,7 +298,7 @@ export function HoldingsFilters({
   });
 
   useCustomEvent<CustomEvent<{ selected: boolean }>>(exportMenuRef, 'mdClick', (event) => {
-    const item = (event.target as HTMLElement | null)?.closest?.('md-menu-item') as HTMLElement | null;
+    const item = (event.target as HTMLElement | null)?.closest?.('awc-menu-item') as HTMLElement | null;
     const target = item?.dataset.export as ExportTarget | undefined;
     if (target) onExport(target);
   });
@@ -312,12 +312,12 @@ export function HoldingsFilters({
    *
    * `mdClick` bubbles out of the nested submenus too, so the rows carry
    * `data-*` rather than being told apart by position. A click on the
-   * `md-sub-menu-item` row itself also lands here and carries no `data-action`,
+   * `awc-sub-menu-item` row itself also lands here and carries no `data-action`,
    * which is exactly right: opening a branch is a hover / ArrowRight gesture,
    * not a command.
    */
   useCustomEvent<CustomEvent<{ selected: boolean }>>(moreMenuRef, 'mdClick', (event) => {
-    const row = (event.target as HTMLElement | null)?.closest?.('md-menu-item') as HTMLElement | null;
+    const row = (event.target as HTMLElement | null)?.closest?.('awc-menu-item') as HTMLElement | null;
     const action = row?.dataset.action;
     const value = row?.dataset.value ?? '';
     if (action === 'region') onChange({ ...state, region: (value || null) as Region | null });
@@ -331,7 +331,7 @@ export function HoldingsFilters({
       <div className="row">
         {/*
           A SEARCH SURFACE, not a text field with a magnifier.
-          `md-search` earns its keep here because it has a results panel: the
+          `awc-search` earns its keep here because it has a results panel: the
           matches appear as you type and picking one narrows the table to that
           instrument. The query also drives the table itself, so the panel is a
           shortcut rather than the only way through.
@@ -340,7 +340,7 @@ export function HoldingsFilters({
           override is what lets it shrink below the component's 360px default,
           which would otherwise overflow a 420px viewport.
         */}
-        <md-search
+        <awc-search
           ref={searchRef}
           layout="docked"
           trigger="bar"
@@ -372,9 +372,9 @@ export function HoldingsFilters({
             } as CSSProperties
           }
         >
-          <md-list ref={resultsRef} slot="results">
+          <awc-list ref={resultsRef} slot="results">
             {suggestions.map((position) => (
-              <md-list-item
+              <awc-list-item
                 key={position.id}
                 type="button"
                 data-instrument={position.instrumentId}
@@ -386,10 +386,10 @@ export function HoldingsFilters({
                 <span slot="trailing-supporting-text">
                   <Money value={position.marketValueEur} compact />
                 </span>
-              </md-list-item>
+              </awc-list-item>
             ))}
-          </md-list>
-        </md-search>
+          </awc-list>
+        </awc-search>
 
         {/*
           Several values from a closed list of five-ish — the multi-select row of
@@ -397,7 +397,7 @@ export function HoldingsFilters({
           filters already have a chip row below, and two sets of chips for one
           selection is two things to keep in step.
         */}
-        <md-multi-select
+        <awc-multi-select
           ref={classesRef}
           label={t('wealth.table.assetClass')}
           placeholder={t('wealth.common.all')}
@@ -407,7 +407,7 @@ export function HoldingsFilters({
           style={{ flex: '0 1 220px', minInlineSize: '180px' } as CSSProperties}
         >
           {classOptions.map((option) => (
-            <md-select-option
+            <awc-select-option
               key={option.assetClass}
               value={option.assetClass}
               label={t(option.assetClassKey)}
@@ -424,15 +424,15 @@ export function HoldingsFilters({
               })}
             />
           ))}
-        </md-multi-select>
+        </awc-multi-select>
 
         {/*
-          Type-to-find over forty instruments: `md-autocomplete`, not a select.
+          Type-to-find over forty instruments: `awc-autocomplete`, not a select.
           The label carries the ticker AND the name so substring matching finds
           either, and the committed value is the instrument id the kit filters
           by.
         */}
-        <md-autocomplete
+        <awc-autocomplete
           ref={instrumentRef}
           label={t('wealth.table.instrument')}
           variant="outlined"
@@ -451,7 +451,7 @@ export function HoldingsFilters({
           no-results-text={t('wealth.empty.generic')}
           /*
             `{count}` survives on purpose: the kit's translator leaves a token it
-            was not given in place, and md-autocomplete substitutes it with the
+            was not given in place, and awc-autocomplete substitutes it with the
             number of visible suggestions. So one existing key becomes
             "12 of 40" without inventing a dictionary entry.
           */
@@ -459,14 +459,14 @@ export function HoldingsFilters({
           style={{ flex: '1 1 240px', minInlineSize: '200px' } as CSSProperties}
         >
           {instruments.map((instrument) => (
-            <md-select-option
+            <awc-select-option
               key={instrument.id}
               value={instrument.id}
               label={`${instrument.ticker} · ${instrument.name}`}
               supporting-text={t(instrument.assetClassKey)}
             />
           ))}
-        </md-autocomplete>
+        </awc-autocomplete>
 
         {/*
           Export: one default action plus variations of it. The leading half
@@ -479,7 +479,7 @@ export function HoldingsFilters({
           trailing button is still distinguishable in the accessibility tree by
           its `aria-haspopup="menu"` and its live `aria-expanded`.
         */}
-        <md-split-button
+        <awc-split-button
           ref={splitRef}
           id={EXPORT_TRIGGER}
           controls={EXPORT_MENU}
@@ -496,7 +496,7 @@ export function HoldingsFilters({
           alone would hide the sort group; two words joined by a separator stay
           translated and say what the menu holds.
         */}
-        <md-icon-button
+        <awc-icon-button
           ref={moreRef}
           id={MORE_TRIGGER}
           icon="more_vert"
@@ -548,7 +548,7 @@ export function HoldingsFilters({
             action is its ✕. The chip's own accessible name for that button is
             generated as "Remove {label}", so the row needs no extra wiring.
           */
-          <md-chip
+          <awc-chip
             key={chip.id}
             data-filter={chip.id}
             variant="input"
@@ -559,16 +559,16 @@ export function HoldingsFilters({
           />
         ))}
         {chips.length ? (
-          <md-button variant="text" size="xs" icon="filter_alt_off">
+          <awc-button variant="text" size="xs" icon="filter_alt_off">
             {t('wealth.action.clearFilters')}
-          </md-button>
+          </awc-button>
         ) : null}
       </div>
 
       {/* --------------------------------------------------------- menus --- */}
 
       {/*
-        Never rendered `open`: md-menu wires positioning and dismissal from the
+        Never rendered `open`: awc-menu wires positioning and dismissal from the
         `open` CHANGE handler, and an attribute that is already there at first
         paint never fires it. Both menus are opened by a method call instead.
 
@@ -576,38 +576,38 @@ export function HoldingsFilters({
         included. The default is `baseline` — square corners on a surface
         container; `vibrant` is the M3 Expressive vertical menu, 16px corners on
         tertiary-based colour. A submenu does NOT inherit the parent's variant,
-        because it is its own `md-menu` element, so each one carries it.
+        because it is its own `awc-menu` element, so each one carries it.
       */}
-      <md-menu
+      <awc-menu
         ref={exportMenuRef}
         id={EXPORT_MENU}
         anchor={EXPORT_TRIGGER}
         placement="bottom-end"
         variant="vibrant"
       >
-        <md-menu-item data-export="holdings" headline={t('wealth.panel.holdings')} />
-        <md-menu-item data-export="instruments" headline={t('wealth.panel.universe')} />
-        <md-menu-item data-export="concentration" headline={t('wealth.panel.concentration')} />
-      </md-menu>
+        <awc-menu-item data-export="holdings" headline={t('wealth.panel.holdings')} />
+        <awc-menu-item data-export="instruments" headline={t('wealth.panel.universe')} />
+        <awc-menu-item data-export="concentration" headline={t('wealth.panel.concentration')} />
+      </awc-menu>
 
-      <md-menu
+      <awc-menu
         ref={moreMenuRef}
         id={MORE_MENU}
         anchor={MORE_TRIGGER}
         placement="bottom-end"
         variant="vibrant"
       >
-        <md-menu-item-group label={t('wealth.action.filter')}>
+        <awc-menu-item-group label={t('wealth.action.filter')}>
           {/*
-            EACH BRANCH CARRIES ITS OWN GROUP. `md-menu-item` resolves radio
-            exclusivity with `closest('md-menu-item-group')`, and a row inside a
+            EACH BRANCH CARRIES ITS OWN GROUP. `awc-menu-item` resolves radio
+            exclusivity with `closest('awc-menu-item-group')`, and a row inside a
             submenu is still a DOM descendant of the OUTER group — so without an
             inner group, picking a region would silently clear the currency.
           */}
-          <md-sub-menu-item headline={t('wealth.table.region')}>
-            <md-menu slot="submenu" variant="vibrant">
-              <md-menu-item-group label={t('wealth.table.region')}>
-                <md-menu-item
+          <awc-sub-menu-item headline={t('wealth.table.region')}>
+            <awc-menu slot="submenu" variant="vibrant">
+              <awc-menu-item-group label={t('wealth.table.region')}>
+                <awc-menu-item
                   data-action="region"
                   data-value=""
                   type="radio"
@@ -615,7 +615,7 @@ export function HoldingsFilters({
                   headline={t('wealth.common.all')}
                 />
                 {regionOptions.map((option) => (
-                  <md-menu-item
+                  <awc-menu-item
                     key={option.region}
                     data-action="region"
                     data-value={option.region}
@@ -625,14 +625,14 @@ export function HoldingsFilters({
                     trailing-text={String(option.positionCount)}
                   />
                 ))}
-              </md-menu-item-group>
-            </md-menu>
-          </md-sub-menu-item>
+              </awc-menu-item-group>
+            </awc-menu>
+          </awc-sub-menu-item>
 
-          <md-sub-menu-item headline={t('wealth.table.currency')} divider>
-            <md-menu slot="submenu" variant="vibrant">
-              <md-menu-item-group label={t('wealth.table.currency')}>
-                <md-menu-item
+          <awc-sub-menu-item headline={t('wealth.table.currency')} divider>
+            <awc-menu slot="submenu" variant="vibrant">
+              <awc-menu-item-group label={t('wealth.table.currency')}>
+                <awc-menu-item
                   data-action="currency"
                   data-value=""
                   type="radio"
@@ -640,7 +640,7 @@ export function HoldingsFilters({
                   headline={t('wealth.common.all')}
                 />
                 {currencyOptions.map((option) => (
-                  <md-menu-item
+                  <awc-menu-item
                     key={option.currency}
                     data-action="currency"
                     data-value={option.currency}
@@ -650,25 +650,25 @@ export function HoldingsFilters({
                     trailing-text={String(option.positionCount)}
                   />
                 ))}
-              </md-menu-item-group>
-            </md-menu>
-          </md-sub-menu-item>
+              </awc-menu-item-group>
+            </awc-menu>
+          </awc-sub-menu-item>
 
-          <md-menu-item
+          <awc-menu-item
             data-action="clear"
             headline={t('wealth.action.clearFilters')}
             disabled={!isFiltered(state) || undefined}
           />
-        </md-menu-item-group>
+        </awc-menu-item-group>
 
         {/*
           The sort group mirrors whichever table is on screen — its rows are the
           same column keys the sort labels emit, so the menu and the headers can
           never disagree about what is sortable.
         */}
-        <md-menu-item-group label={t('wealth.action.sortBy')}>
+        <awc-menu-item-group label={t('wealth.action.sortBy')}>
           {sortColumns.map((column) => (
-            <md-menu-item
+            <awc-menu-item
               key={column.key}
               data-action="sort"
               data-value={column.key}
@@ -677,8 +677,8 @@ export function HoldingsFilters({
               headline={column.label}
             />
           ))}
-        </md-menu-item-group>
-      </md-menu>
+        </awc-menu-item-group>
+      </awc-menu>
     </div>
   );
 }

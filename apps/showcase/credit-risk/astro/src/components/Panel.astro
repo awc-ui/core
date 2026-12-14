@@ -18,7 +18,7 @@ interface Props {
 const { title, subtitle, variant = 'outlined', ...rest } = Astro.props;
 ---
 
-<md-card variant={variant} class="panel" full-width {...rest}>
+<awc-card variant={variant} class="panel" full-width {...rest}>
   <div class="panel__inner">
     {
       title && (
@@ -33,4 +33,4 @@ const { title, subtitle, variant = 'outlined', ...rest } = Astro.props;
     }
     <slot />
   </div>
-</md-card>
+</awc-card>

@@ -2,7 +2,7 @@
 #nullable enable
 namespace Awc.Blazor.Components;
 
-/// <summary><c>md-step</c> — one step inside an <c>&lt;md-stepper&gt;</c>.</summary>
+/// <summary><c>awc-step</c> — one step inside an <c>&lt;awc-stepper&gt;</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// <para>The following Core members remain deferred:</para>

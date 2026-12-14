@@ -2,8 +2,8 @@ import type { Config } from '@stencil/core';
 import { basename } from 'node:path';
 import { transform } from 'lightningcss';
 
-const buttonSheet = 'md-button.css';
-const optimizedSheets = new Set([buttonSheet, 'md-ripple.css', 'md-loading-indicator.css']);
+const buttonSheet = 'awc-button.css';
+const optimizedSheets = new Set([buttonSheet, 'awc-ripple.css', 'awc-loading-indicator.css']);
 
 // Match declarations and var() arguments in Lightning CSS output. Quoted text,
 // comments and escapes take precedence, so their contents remain literal.

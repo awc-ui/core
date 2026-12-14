@@ -12,7 +12,7 @@ namespace Awc.Blazor.Components;
 /// <para>The following Core members remain deferred:</para>
 /// <list type="bullet">
 /// <item><description>slot <c>icon</c>: Use Icon for a Core Material Symbol. Custom icon markup needs a structured slot contract.</description></item>
-/// <item><description>method <c>setMenuIcon</c>: The Core md-fab-menu owns its temporary morph icon; the consumer controls the authored Icon.</description></item>
+/// <item><description>method <c>setMenuIcon</c>: The Core awc-fab-menu owns its temporary morph icon; the consumer controls the authored Icon.</description></item>
 /// </list>
 /// </remarks>
 public sealed partial class MdFab : global::Awc.Blazor.Components.MdComponentBase
@@ -28,38 +28,38 @@ public sealed partial class MdFab : global::Awc.Blazor.Components.MdComponentBas
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public int Density { get; set; }
 
-    /// <summary>Maps the Core property <c>disabled</c> of <c>md-fab</c>.</summary>
+    /// <summary>Maps the Core property <c>disabled</c> of <c>awc-fab</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Disabled { get; set; }
 
     /// <summary>
     /// Whether the FAB shows its label (extended) or collapses to an icon-only
     /// circle. Leave unset for the default behaviour (extended whenever a <c>label</c>
-    /// is provided). Set explicitly — e.g. by <c>&lt;md-navigation-rail&gt;</c> on
+    /// is provided). Set explicitly — e.g. by <c>&lt;awc-navigation-rail&gt;</c> on
     /// collapse — to morph between extended and icon-only: the label width/opacity
     /// springs closed and the container shrinks to a 56px circle, while the label
     /// stays available as the accessible name.
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool? Extended { get; set; }
 
-    /// <summary>Maps the Core property <c>icon</c> of <c>md-fab</c>.</summary>
+    /// <summary>Maps the Core property <c>icon</c> of <c>awc-fab</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string Icon { get; set; } = "";
 
-    /// <summary>Maps the Core property <c>label</c> of <c>md-fab</c>.</summary>
+    /// <summary>Maps the Core property <c>label</c> of <c>awc-fab</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string Label { get; set; } = "";
 
-    /// <summary>Maps the Core property <c>lowered</c> of <c>md-fab</c>.</summary>
+    /// <summary>Maps the Core property <c>lowered</c> of <c>awc-fab</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Lowered { get; set; }
 
-    /// <summary>Maps the Core property <c>ripple</c> of <c>md-fab</c>.</summary>
+    /// <summary>Maps the Core property <c>ripple</c> of <c>awc-fab</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Ripple { get; set; } = true;
 
-    /// <summary>Maps the Core property <c>size</c> of <c>md-fab</c>.</summary>
+    /// <summary>Maps the Core property <c>size</c> of <c>awc-fab</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdFabSize Size { get; set; } = global::Awc.Blazor.Components.MdFabSize.Standard;
 
-    /// <summary>Maps the Core property <c>softDisabled</c> of <c>md-fab</c>.</summary>
+    /// <summary>Maps the Core property <c>softDisabled</c> of <c>awc-fab</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool SoftDisabled { get; set; }
 
-    /// <summary>Maps the Core property <c>variant</c> of <c>md-fab</c>.</summary>
+    /// <summary>Maps the Core property <c>variant</c> of <c>awc-fab</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdFabVariant Variant { get; set; } = global::Awc.Blazor.Components.MdFabVariant.PrimaryContainer;
 
     /// <summary>
@@ -68,7 +68,7 @@ public sealed partial class MdFab : global::Awc.Blazor.Components.MdComponentBas
     /// <c>soft-disabled</c>. Bubbles and is composed so a delegated listener
     /// on a parent element works.</para>
     /// <para>```ts
-    /// document.querySelector('md-fab')!.addEventListener('mdClick', (e) =&gt; {
+    /// document.querySelector('awc-fab')!.addEventListener('mdClick', (e) =&gt; {
     /// const mouseEvent = (e as CustomEvent&lt;MouseEvent&gt;).detail;
     /// console.log('FAB clicked at', mouseEvent.clientX, mouseEvent.clientY);
     /// });
@@ -136,7 +136,7 @@ public sealed partial class MdFab : global::Awc.Blazor.Components.MdComponentBas
     };
 }
 
-/// <summary>The values Core accepts for the property <c>size</c> of <c>md-fab</c>.</summary>
+/// <summary>The values Core accepts for the property <c>size</c> of <c>awc-fab</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -152,7 +152,7 @@ public enum MdFabSize
     Standard,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-fab</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-fab</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -180,7 +180,7 @@ public enum MdFabVariant
     TertiaryContainer,
 }
 
-/// <summary>The detail of the Core event <c>mdClick</c> of <c>md-fab</c>.</summary>
+/// <summary>The detail of the Core event <c>mdClick</c> of <c>awc-fab</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

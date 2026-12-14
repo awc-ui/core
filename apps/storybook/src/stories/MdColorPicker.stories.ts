@@ -8,7 +8,7 @@ import { t } from '../i18n';
 type PickerEl = HTMLElement & { value: string; format: string };
 const getPicker = async (
   root: HTMLElement,
-  selector = 'md-color-picker',
+  selector = 'awc-color-picker',
 ): Promise<PickerEl> => {
   const el = root.querySelector(selector) as PickerEl;
   await waitFor(() => expect(el.classList.contains('hydrated')).toBe(true));
@@ -29,7 +29,7 @@ const key = (target: Element, k: string) =>
 
 const meta: Meta = {
   title: 'Selection/Color Picker',
-  component: 'md-color-picker',
+  component: 'awc-color-picker',
   tags: ['autodocs'],
   parameters: { docs: { source: { language: 'html' } } },
   argTypes: {
@@ -73,7 +73,7 @@ const labelStyle =
 /* ─── Playground ──────────────────────────────────────────── */
 export const Playground: Story = {
   render: (args) => html`
-    <md-color-picker
+    <awc-color-picker
       variant=${args.variant}
       format=${args.format}
       value=${args.value}
@@ -82,14 +82,14 @@ export const Playground: Story = {
       .showHex=${args['show-hex']}
       .showInputs=${args['show-inputs']}
       presets=${args.presets}
-    ></md-color-picker>
+    ></awc-color-picker>
   `,
 };
 
 /* ─── Inline (default) ────────────────────────────────────── */
 export const Inline: Story = {
   render: () => html`
-    <md-color-picker value="#6750A4"></md-color-picker>
+    <awc-color-picker value="#6750A4"></awc-color-picker>
   `,
   /** The hue slider is a real APG slider: Home/End/arrows move it, each
    *  committed move reflects a new `value` and emits `mdChange`. */
@@ -285,13 +285,13 @@ export const Inline: Story = {
 export const Popover: Story = {
   render: () => html`
     <div style="height: 360px;">
-      <md-color-picker
+      <awc-color-picker
         variant="popover"
         value="#FF5722"
         dismiss-on-outside-click
       >
-        <md-button slot="trigger" variant="tonal">Pick a colour</md-button>
-      </md-color-picker>
+        <awc-button slot="trigger" variant="tonal">Pick a colour</awc-button>
+      </awc-color-picker>
     </div>
   `,
   /** The popover trigger toggles a `role="dialog"` surface; because this story
@@ -307,7 +307,7 @@ export const Popover: Story = {
       expect(surface()).toBeNull();
       expect(el.hasAttribute('open')).toBe(false);
       await waitFor(() => expect(trigger().getAttribute('aria-expanded')).toBe('false'));
-      // A trigger click is a silent no-op until the md-button hydrates — gate on it.
+      // A trigger click is a silent no-op until the awc-button hydrates — gate on it.
       await waitFor(() => expect(trigger().classList.contains('hydrated')).toBe(true));
 
       let opened: { open: boolean } | undefined;
@@ -359,7 +359,7 @@ export const Popover: Story = {
 /* ─── With Alpha ──────────────────────────────────────────── */
 export const WithAlpha: Story = {
   render: () => html`
-    <md-color-picker value="rgba(103, 80, 164, 0.6)" alpha></md-color-picker>
+    <awc-color-picker value="rgba(103, 80, 164, 0.6)" alpha></awc-color-picker>
   `,
   /** With `alpha`, an opacity slider and an A field appear; both drive the
    *  alpha channel through the same commit path as the colour sliders. */
@@ -414,22 +414,22 @@ export const Formats: Story = {
     <div style="display: grid; gap: 32px; grid-template-columns: 1fr 1fr 1fr;">
       <div>
         <div style="${labelStyle}">Hex (default)</div>
-        <md-color-picker format="hex" value="#6750A4"></md-color-picker>
+        <awc-color-picker format="hex" value="#6750A4"></awc-color-picker>
       </div>
       <div>
         <div style="${labelStyle}">RGB</div>
-        <md-color-picker format="rgb" value="rgb(103, 80, 164)"></md-color-picker>
+        <awc-color-picker format="rgb" value="rgb(103, 80, 164)"></awc-color-picker>
       </div>
       <div>
         <div style="${labelStyle}">HSL</div>
-        <md-color-picker format="hsl" value="hsl(259, 35%, 48%)"></md-color-picker>
+        <awc-color-picker format="hsl" value="hsl(259, 35%, 48%)"></awc-color-picker>
       </div>
     </div>
   `,
   /** `format` is a view concern: flipping it re-labels the same underlying
    *  colour without mutating `value`. */
   play: async ({ canvasElement, step }) => {
-    const el = await getPicker(canvasElement, 'md-color-picker[format="hex"]');
+    const el = await getPicker(canvasElement, 'awc-color-picker[format="hex"]');
     const preview = () => part(el, 'preview');
 
     let hexLabel = '';
@@ -506,11 +506,11 @@ export const WithPresets: Story = {
   },
   render: () => html`
     <div style="display:flex; gap:32px; flex-wrap:wrap; align-items:flex-start;">
-      <md-color-picker
+      <awc-color-picker
         value="#4CAF50"
         presets="#000000,#FFFFFF,#F44336,#FF9800,#FFEB3B,#4CAF50,#2196F3,#9C27B0,#795548,#607D8B"
-      ></md-color-picker>
-      <md-color-picker
+      ></awc-color-picker>
+      <awc-color-picker
         value="#4CAF50"
         .presets=${[
           '#000000',
@@ -524,7 +524,7 @@ export const WithPresets: Story = {
           '#795548',
           '#607D8B',
         ]}
-      ></md-color-picker>
+      ></awc-color-picker>
     </div>
   `,
   /** Each preset is an `role="option"` swatch; clicking one commits that colour
@@ -629,7 +629,7 @@ export const WithPresets: Story = {
     });
 
     await step('The array-property picker renders the same swatch row', async () => {
-      const byArray = canvasElement.querySelectorAll('md-color-picker')[1] as HTMLElement;
+      const byArray = canvasElement.querySelectorAll('awc-color-picker')[1] as HTMLElement;
       await waitFor(() => expect(byArray.classList.contains('hydrated')).toBe(true));
       const swatches = byArray.shadowRoot!.querySelectorAll('[part="preset"]');
       expect(swatches.length).toBe(presets().length);
@@ -642,19 +642,19 @@ export const WithPresets: Story = {
 export const MaterialPalettePopover: Story = {
   render: () => html`
     <div style="height: 380px;">
-      <md-color-picker
+      <awc-color-picker
         variant="popover"
         value="#6750A4"
         presets="#6750A4,#625B71,#7D5260,#B3261E,#FF5722,#FF9800,#FFEB3B,#4CAF50,#2196F3,#9C27B0,#795548,#607D8B,#000000,#FFFFFF"
       >
-        <md-button slot="trigger" variant="tonal">Material palette</md-button>
-      </md-color-picker>
+        <awc-button slot="trigger" variant="tonal">Material palette</awc-button>
+      </awc-color-picker>
     </div>
   `,
   /** The popover can also be driven programmatically: `show()` / `close()`
    *  toggle the dialog surface, and Escape dismisses an open panel. */
   play: async ({ canvasElement, step }) => {
-    const el = await getPicker(canvasElement, 'md-color-picker[variant="popover"]');
+    const el = await getPicker(canvasElement, 'awc-color-picker[variant="popover"]');
     const popover = el as PickerEl & { show: () => Promise<void>; close: () => Promise<void> };
     const surface = () => el.shadowRoot!.querySelector('[part="popover"]');
 
@@ -714,11 +714,11 @@ export const Compact: Story = {
     <div style="display: grid; gap: 24px;">
       <div>
         <div style="${labelStyle}">Hex only</div>
-        <md-color-picker .showInputs=${false} value="#2196F3"></md-color-picker>
+        <awc-color-picker .showInputs=${false} value="#2196F3"></awc-color-picker>
       </div>
       <div>
         <div style="${labelStyle}">No inputs at all</div>
-        <md-color-picker .showHex=${false} .showInputs=${false} value="#FF5722"></md-color-picker>
+        <awc-color-picker .showHex=${false} .showInputs=${false} value="#FF5722"></awc-color-picker>
       </div>
     </div>
   `,
@@ -727,7 +727,7 @@ export const Compact: Story = {
 /* ─── Disabled ────────────────────────────────────────────── */
 export const Disabled: Story = {
   render: () => html`
-    <md-color-picker value="#9E9E9E" disabled></md-color-picker>
+    <awc-color-picker value="#9E9E9E" disabled></awc-color-picker>
   `,
 };
 
@@ -735,7 +735,7 @@ export const Disabled: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl">
-      <md-color-picker value="#6750A4" alpha></md-color-picker>
+      <awc-color-picker value="#6750A4" alpha></awc-color-picker>
     </div>
   `,
 };
@@ -743,7 +743,7 @@ export const RTL: Story = {
 /* ─── Dark Theme ──────────────────────────────────────────── */
 export const DarkTheme: Story = {
   render: () => html`
-    <md-color-picker value="#82B1FF" alpha></md-color-picker>
+    <awc-color-picker value="#82B1FF" alpha></awc-color-picker>
   `,
   decorators: [
     (story) => html`
@@ -769,11 +769,11 @@ export const CustomCSS: Story = {
         --md-color-picker-preset-size: 24px;
       }
     </style>
-    <md-color-picker
+    <awc-color-picker
       class="compact-picker"
       value="#FF5722"
       presets="#000000,#F44336,#FF9800,#FFEB3B,#4CAF50,#2196F3,#9C27B0"
-    ></md-color-picker>
+    ></awc-color-picker>
   `,
 };
 
@@ -833,11 +833,11 @@ export const Responsiveness: Story = {
             <div>
               <div class="cp-resp-vp__label">${vp.label}</div>
               <div class="cp-resp-vp" style="inline-size: ${vp.width}; max-inline-size: 100%;">
-                <md-color-picker
+                <awc-color-picker
                   value="#6750A4"
                   alpha
                   presets="#F44336,#FF9800,#FFEB3B,#4CAF50,#2196F3,#9C27B0,#795548,#607D8B"
-                ></md-color-picker>
+                ></awc-color-picker>
               </div>
             </div>
           `,
@@ -850,11 +850,11 @@ export const Responsiveness: Story = {
           Use CSS custom properties to shrink the plate and swatches in tight layouts.
         </p>
         <div class="cp-resp-vp" style="inline-size: 280px; max-inline-size: 100%;">
-          <md-color-picker
+          <awc-color-picker
             value="#FF5722"
             style="--md-color-picker-width: 100%; --md-color-picker-plate-height: 120px; --md-color-picker-preset-size: 24px;"
             presets="#000000,#F44336,#FF9800,#4CAF50,#2196F3"
-          ></md-color-picker>
+          ></awc-color-picker>
         </div>
       </section>
 
@@ -873,9 +873,9 @@ export const Responsiveness: Story = {
               <div class="cp-resp-vp" style="inline-size: ${vp.width}; max-inline-size: 100%; min-block-size: 200px;">
                 <label style="display: flex; flex-direction: column; gap: 4px; font: 500 12px/16px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant);">
                   ${t(globals.locale, 'color-picker.brand-color')}
-                  <md-color-picker variant="popover" value="#6750A4" dismiss-on-outside-click>
-                    <md-button slot="trigger" variant="tonal">Pick a colour</md-button>
-                  </md-color-picker>
+                  <awc-color-picker variant="popover" value="#6750A4" dismiss-on-outside-click>
+                    <awc-button slot="trigger" variant="tonal">Pick a colour</awc-button>
+                  </awc-color-picker>
                 </label>
               </div>
             </div>
@@ -889,10 +889,10 @@ export const Responsiveness: Story = {
           Drag the bottom-right corner to see the inline panel reflow.
         </p>
         <div class="cp-resp-vp cp-resp-live">
-          <md-color-picker
+          <awc-color-picker
             value="#6750A4"
             presets="#F44336,#FF9800,#FFEB3B,#4CAF50,#2196F3,#9C27B0"
-          ></md-color-picker>
+          ></awc-color-picker>
         </div>
       </section>
     </div>

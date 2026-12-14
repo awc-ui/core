@@ -4,7 +4,7 @@ import org.junit.Assert.*
 import org.junit.Test
 
 /** Numeric timing/transform oracle captured from real hydrated Web CSS animations.
- * Source: outputs/native-parity/md-skeleton/web-animation.json, 15 configurations×9 times.
+ * Source: outputs/native-parity/awc-skeleton/web-animation.json, 15 configurations×9 times.
  * This fixture is independent of the native easing and rendering implementation. */
 class NativeSkeletonMotionOracleTest {
     private data class Case(val id:String,val animation:String,val rtl:Boolean,val time:Double,val bloom:Double,val pulse:Double,val wave:Double,

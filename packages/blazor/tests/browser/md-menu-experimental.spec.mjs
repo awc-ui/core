@@ -2,15 +2,15 @@ import { test, expect } from '@playwright/test';
 import { allEngineOptions } from './scenario.mjs';
 
 const path = '/md-menu-experimental';
-const shell = page => page.locator('awc-shell[data-awc-kind=md-menu]');
-const host = page => shell(page).locator(':scope > md-menu');
+const shell = page => page.locator('awc-shell[data-awc-kind=awc-menu]');
+const host = page => shell(page).locator(':scope > awc-menu');
 const trigger = page => page.getByRole('button', { name: 'Project actions' });
 const item = (page, name, role = 'menuitem') => page.getByRole(role, { name, exact: true });
 
 async function ready(page) {
   await page.goto(path);
   await expect(shell(page)).toHaveAttribute('data-awc-ready', /\battached\b/);
-  await expect(host(page).locator(':scope > md-menu-item, :scope > md-menu-item-group, :scope > md-sub-menu-item'))
+  await expect(host(page).locator(':scope > awc-menu-item, :scope > awc-menu-item-group, :scope > awc-sub-menu-item'))
     .toHaveCount(3);
   await expect(host(page).locator('awc-shell')).toHaveCount(0);
 }
@@ -44,7 +44,7 @@ test('Core roving and nested keyboard commands deliver once in order and return 
   await expect(nested).toBeFocused();
   const exit = await nested.evaluate(node => {
     window.menuExitStart = performance.now();
-    const root = node.closest('awc-shell').querySelector(':scope > md-menu');
+    const root = node.closest('awc-shell').querySelector(':scope > awc-menu');
     const observer = new MutationObserver(() => {
       if (node.isConnected) return;
       window.menuExitRemoved = performance.now() - window.menuExitStart;
@@ -52,7 +52,7 @@ test('Core roving and nested keyboard commands deliver once in order and return 
       observer.disconnect();
     });
     observer.observe(root, { subtree: true, childList: true });
-    return node.closest('md-menu').getAttribute('slot');
+    return node.closest('awc-menu').getAttribute('slot');
   });
   expect(exit).toBe('submenu');
   await page.keyboard.press('Enter');

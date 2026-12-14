@@ -1,6 +1,6 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// md-text-field's seventeen typed hooks and its retained property updates. Field order follows the native initializers
+// awc-text-field's seventeen typed hooks and its retained property updates. Field order follows the native initializers
 // (Swift requires labelled arguments in order). Lengths are px (points on SwiftUI, dp on Android); colours #RRGGBB or
 // #RRGGBBAA. Three hooks are not plain lengths: the focus inset and the optical nudge are signed (the source moves the
 // focus ring and the outlined input text by these px), and the cursor is a CSS cursor keyword.
@@ -97,7 +97,7 @@ const BOOLEANS = new Set(['reserveSupportingSpace', 'spellcheck', 'disabled', 'r
 const MODES = new Set(['clearable', 'passwordToggle', 'speechToText']);
 const COUNTS = new Set(['minLength', 'maxLength', 'rows', 'debounce', 'throttle']);
 const text = value => typeof value === 'string' && new TextEncoder().encode(value).length <= 4096;
-/** True when `value` is a valid retained update of md-text-field `key` (the source property types). */
+/** True when `value` is a valid retained update of awc-text-field `key` (the source property types). */
 export function validTextFieldUpdate(key, value) {
   if (BOOLEANS.has(key)) return typeof value === 'boolean';
   if (MODES.has(key)) return typeof value === 'boolean' || ['internal', 'external'].includes(value);

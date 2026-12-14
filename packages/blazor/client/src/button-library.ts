@@ -13,10 +13,10 @@ import { hasHostReadiness, setHostReadiness } from "./readiness";
 import { type Reconciler, type ReconcileKind } from "./reconcile";
 import { clearStartupFailure, showStartupFailure } from "./startup-failure";
 
-const tag = "md-button";
+const tag = "awc-button";
 const pending = "data-awc-browser-pending";
 const prepared = "data-awc-button-prepared";
-const readoutSelector = ':scope > [data-awc-browser-placeholder="md-button"]';
+const readoutSelector = ':scope > [data-awc-browser-placeholder="awc-button"]';
 const textSelector = ":scope > [data-awc-button-text]";
 
 export interface ButtonNavigation {

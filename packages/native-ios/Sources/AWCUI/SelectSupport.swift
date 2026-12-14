@@ -3,7 +3,7 @@ import QuartzCore
 
 // MARK: Options (utils/select-options.ts)
 
-/// One option of md-select / md-multi-select / md-autocomplete (`SelectOptionData`).
+/// One option of awc-select / awc-multi-select / awc-autocomplete (`SelectOptionData`).
 struct AWCSelectOptionData: Equatable, Identifiable {
     var value = "", label = "", disabled = false, icon = "", iconColor = "", supportingText = "", selected = false
     var id: String { value }
@@ -33,9 +33,9 @@ enum AWCSelectOptions {
         }
         return v.array.compactMap(from(init:))
     }
-    static func isOption(_ n: AWCNode) -> Bool { n.tag == "md-select-option" }
+    static func isOption(_ n: AWCNode) -> Bool { n.tag == "awc-select-option" }
     static func hidden(_ n: AWCNode) -> Bool { n.properties["hidden"]?.bool ?? false }
-    /// `collectOptions`: slotted md-select-option children (hidden ones skipped) win over the `options` property.
+    /// `collectOptions`: slotted awc-select-option children (hidden ones skipped) win over the `options` property.
     static func collect(_ node: AWCNode, options: AWCValue?) -> [AWCSelectOptionData] {
         let slotted = node.children.filter(isOption)
         if !slotted.isEmpty { return slotted.filter { !hidden($0) }.map(from(option:)) }
@@ -50,7 +50,7 @@ enum AWCSelectOptions {
 
 // MARK: Hooks
 
-/// The eight md-select hooks (`--md-select-*`); lengths are points (= CSS px), colours `#RRGGBB[AA]`.
+/// The eight awc-select hooks (`--md-select-*`); lengths are points (= CSS px), colours `#RRGGBB[AA]`.
 public struct AWCSelectAppearance: Equatable, Sendable {
     public var width: Double?, minWidth: Double?, caretColor: String?, caretSize: Double?, clearColor: String?
     public var trailingGap: Double?, optionIconColor: String?, spinnerSize: Double?
@@ -96,13 +96,13 @@ private struct AWCSelectAppearanceModifier: ViewModifier {
     }
 }
 public extension View {
-    /// md-select hooks for the select with node id `id`, or for every descendant select when nil.
+    /// awc-select hooks for the select with node id `id`, or for every descendant select when nil.
     func awcSelectAppearance(_ appearance: AWCSelectAppearance, for id: String? = nil) -> some View { modifier(AWCSelectAppearanceModifier(value: appearance, id: id)) }
 }
 
 // MARK: Methods
 
-/// md-select methods: `show`, `close`, `focusTrigger`, `reset`, `getValidity`, `checkValidity`, `reportValidity`,
+/// awc-select methods: `show`, `close`, `focusTrigger`, `reset`, `getValidity`, `checkValidity`, `reportValidity`,
 /// `setCustomValidity`, `setQuery`, `loadOptions`, `getLabels`. Attach with `.awcSelectController(_:for:)`.
 @MainActor public final class AWCSelectController {
     weak var runtime: AWCSelectRuntime?
@@ -133,11 +133,11 @@ private struct AWCSelectControllerModifier: ViewModifier {
     func body(content: Content) -> some View { var c = inherited; c[id] = controller; return content.environment(\.awcSelectControllers, c) }
 }
 public extension View {
-    /// Attach a method controller to the md-select with node id `id`, or to descendant selects when nil.
+    /// Attach a method controller to the awc-select with node id `id`, or to descendant selects when nil.
     func awcSelectController(_ controller: AWCSelectController, for id: String? = nil) -> some View { modifier(AWCSelectControllerModifier(id: id ?? "", controller: controller)) }
 }
 
-/// Runtime state of one md-select (open sync guard, event dedupe, query, validity presentation).
+/// Runtime state of one awc-select (open sync guard, event dedupe, query, validity presentation).
 @MainActor @Observable final class AWCSelectRuntime {
     var query = ""
     @ObservationIgnored var queryText: String?
@@ -164,7 +164,7 @@ public extension View {
     @ObservationIgnored var labels: ([String]) -> [String: String] = { _ in [:] }
 }
 
-// MARK: Field click (the composite's onClick on its md-text-field)
+// MARK: Field click (the composite's onClick on its awc-text-field)
 
 extension AWCMenuRegistry {
     /// A pointer click inside `frame` (scope coordinates), outside every `exclude` frame, calls `handler` before the open menus
@@ -178,7 +178,7 @@ struct AWCMenuClickObserver { var frame: CGRect, exclude: [CGRect], handler: () 
 
 /// `FilterMode` of utils/wasm-option-store.ts: `substring` (default), `prefix`, `fuzzy` (subsequence). The WASM engine matches the
 /// lower-cased LABEL only; an unknown mode falls back to substring (`FILTER_MODE[mode] ?? FILTER_SUBSTRING`). Substring keeps the
-/// components' own default filter (label, supporting text; md-autocomplete also the value), so the default filtering is unchanged.
+/// components' own default filter (label, supporting text; awc-autocomplete also the value), so the default filtering is unchanged.
 /// Matching keeps the option order (the engine does not score or reorder).
 enum AWCSelectFilter {
     static func mode(_ raw: String?) -> String { raw == "prefix" || raw == "fuzzy" ? raw! : "substring" }
@@ -197,7 +197,7 @@ enum AWCSelectFilter {
         default: return options.filter { $0.label.lowercased().contains(q) || (includeValue && $0.value.lowercased().contains(q)) || $0.supportingText.lowercased().contains(q) }
         }
     }
-    /// md-multi-select `countText()`: '' for none, else the `countFormatter` result, else "{n} selected".
+    /// awc-multi-select `countText()`: '' for none, else the `countFormatter` result, else "{n} selected".
     static func countText(_ n: Int, formatter: ((Int) -> String)?) -> String { n == 0 ? "" : (formatter?(n) ?? "\(n) selected") }
     /// The in-menu search spinner (`md-select__search-spinner`), named by `searchingLabel` (default "Searching").
     static func searchingLabel(_ raw: String?) -> String { raw ?? "Searching" }

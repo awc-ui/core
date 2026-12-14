@@ -2,7 +2,7 @@
 #nullable enable
 namespace Awc.Blazor.Components;
 
-/// <summary><c>md-navigation-bar</c> — Material Design 3 navigation bar.</summary>
+/// <summary><c>awc-navigation-bar</c> — Material Design 3 navigation bar.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// <para>The following Core members remain deferred:</para>
@@ -66,7 +66,7 @@ public sealed partial class MdNavigationBar : global::Awc.Blazor.Components.MdCo
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-navigation-bar";
+    internal override string InteractiveOnlyTag => "awc-navigation-bar";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -90,7 +90,7 @@ public sealed partial class MdNavigationBar : global::Awc.Blazor.Components.MdCo
     };
 }
 
-/// <summary>The values Core accepts for the property <c>labelBehavior</c> of <c>md-navigation-bar</c>.</summary>
+/// <summary>The values Core accepts for the property <c>labelBehavior</c> of <c>awc-navigation-bar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -106,7 +106,7 @@ public enum MdNavigationBarLabelBehavior
     Selected,
 }
 
-/// <summary>The detail of the Core event <c>mdChange</c> of <c>md-navigation-bar</c>.</summary>
+/// <summary>The detail of the Core event <c>mdChange</c> of <c>awc-navigation-bar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

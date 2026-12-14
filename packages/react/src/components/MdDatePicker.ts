@@ -10,27 +10,27 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdDatePickerChangeDetail, MdDatePickerCustomEvent, MdDatePickerMenuOpenDetail, MdDatePickerMenuSelectDetail, MdDatePickerModeChangeDetail, MdDatePickerSelectedDetail, MdDatePickerViewChangeDetail } from "@awc-ui/core";
+import type { AwcDatePickerCustomEvent, MdDatePickerChangeDetail, MdDatePickerMenuOpenDetail, MdDatePickerMenuSelectDetail, MdDatePickerModeChangeDetail, MdDatePickerSelectedDetail, MdDatePickerViewChangeDetail } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdDatePicker as MdDatePickerElement, defineCustomElement as defineMdDatePicker } from "@awc-ui/core/dist/components/md-date-picker.js";
+import { AwcDatePicker as AwcDatePickerElement, defineCustomElement as defineAwcDatePicker } from "@awc-ui/core/dist/components/awc-date-picker.js";
 
 export type MdDatePickerEvents = {
-    onMdChange: EventName<MdDatePickerCustomEvent<MdDatePickerChangeDetail>>,
-    onMdSelected: EventName<MdDatePickerCustomEvent<MdDatePickerSelectedDetail>>,
-    onMdInput: EventName<MdDatePickerCustomEvent<{ value: string }>>,
-    onMdOpen: EventName<MdDatePickerCustomEvent<void>>,
-    onMdClose: EventName<MdDatePickerCustomEvent<void>>,
-    onMdCancel: EventName<MdDatePickerCustomEvent<void>>,
-    onMdViewChange: EventName<MdDatePickerCustomEvent<MdDatePickerViewChangeDetail>>,
-    onMdMenuOpen: EventName<MdDatePickerCustomEvent<MdDatePickerMenuOpenDetail>>,
-    onMdMenuSelect: EventName<MdDatePickerCustomEvent<MdDatePickerMenuSelectDetail>>,
-    onMdModeChange: EventName<MdDatePickerCustomEvent<MdDatePickerModeChangeDetail>>,
-    onMdValidityChange: EventName<MdDatePickerCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdChange: EventName<AwcDatePickerCustomEvent<MdDatePickerChangeDetail>>,
+    onMdSelected: EventName<AwcDatePickerCustomEvent<MdDatePickerSelectedDetail>>,
+    onMdInput: EventName<AwcDatePickerCustomEvent<{ value: string }>>,
+    onMdOpen: EventName<AwcDatePickerCustomEvent<void>>,
+    onMdClose: EventName<AwcDatePickerCustomEvent<void>>,
+    onMdCancel: EventName<AwcDatePickerCustomEvent<void>>,
+    onMdViewChange: EventName<AwcDatePickerCustomEvent<MdDatePickerViewChangeDetail>>,
+    onMdMenuOpen: EventName<AwcDatePickerCustomEvent<MdDatePickerMenuOpenDetail>>,
+    onMdMenuSelect: EventName<AwcDatePickerCustomEvent<MdDatePickerMenuSelectDetail>>,
+    onMdModeChange: EventName<AwcDatePickerCustomEvent<MdDatePickerModeChangeDetail>>,
+    onMdValidityChange: EventName<AwcDatePickerCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdDatePicker: StencilReactComponent<MdDatePickerElement, MdDatePickerEvents, Components.MdDatePicker> = /*@__PURE__*/ createComponent<MdDatePickerElement, MdDatePickerEvents, Components.MdDatePicker>({
-    tagName: 'md-date-picker',
-    elementClass: MdDatePickerElement,
+export const MdDatePicker: StencilReactComponent<AwcDatePickerElement, MdDatePickerEvents, Components.AwcDatePicker> = /*@__PURE__*/ createComponent<AwcDatePickerElement, MdDatePickerEvents, Components.AwcDatePicker>({
+    tagName: 'awc-date-picker',
+    elementClass: AwcDatePickerElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -46,5 +46,5 @@ export const MdDatePicker: StencilReactComponent<MdDatePickerElement, MdDatePick
         onMdModeChange: 'mdModeChange',
         onMdValidityChange: 'mdValidityChange'
     } as MdDatePickerEvents,
-    defineCustomElement: defineMdDatePicker
+    defineCustomElement: defineAwcDatePicker
 });

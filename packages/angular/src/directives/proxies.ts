@@ -6,97 +6,97 @@ import { initializeSsrInputs, ProxyCmp, proxyOutputs } from './ssr-inputs';
 
 import type { Components } from '@awc-ui/core/dist/components';
 
-import { defineCustomElement as defineMdAccordion } from '@awc-ui/core/dist/components/md-accordion.js';
-import { defineCustomElement as defineMdAccordionItem } from '@awc-ui/core/dist/components/md-accordion-item.js';
-import { defineCustomElement as defineMdAppBar } from '@awc-ui/core/dist/components/md-app-bar.js';
-import { defineCustomElement as defineMdAreaChart } from '@awc-ui/core/dist/components/md-area-chart.js';
-import { defineCustomElement as defineMdAutocomplete } from '@awc-ui/core/dist/components/md-autocomplete.js';
-import { defineCustomElement as defineMdAvatar } from '@awc-ui/core/dist/components/md-avatar.js';
-import { defineCustomElement as defineMdBadge } from '@awc-ui/core/dist/components/md-badge.js';
-import { defineCustomElement as defineMdBarChart } from '@awc-ui/core/dist/components/md-bar-chart.js';
-import { defineCustomElement as defineMdBottomSheet } from '@awc-ui/core/dist/components/md-bottom-sheet.js';
-import { defineCustomElement as defineMdBreadcrumbItem } from '@awc-ui/core/dist/components/md-breadcrumb-item.js';
-import { defineCustomElement as defineMdBreadcrumbs } from '@awc-ui/core/dist/components/md-breadcrumbs.js';
-import { defineCustomElement as defineMdButton } from '@awc-ui/core/dist/components/md-button.js';
-import { defineCustomElement as defineMdButtonGroup } from '@awc-ui/core/dist/components/md-button-group.js';
-import { defineCustomElement as defineMdCard } from '@awc-ui/core/dist/components/md-card.js';
-import { defineCustomElement as defineMdChartSeries } from '@awc-ui/core/dist/components/md-chart-series.js';
-import { defineCustomElement as defineMdCheckbox } from '@awc-ui/core/dist/components/md-checkbox.js';
-import { defineCustomElement as defineMdChip } from '@awc-ui/core/dist/components/md-chip.js';
-import { defineCustomElement as defineMdColorPicker } from '@awc-ui/core/dist/components/md-color-picker.js';
-import { defineCustomElement as defineMdDatePicker } from '@awc-ui/core/dist/components/md-date-picker.js';
-import { defineCustomElement as defineMdDialog } from '@awc-ui/core/dist/components/md-dialog.js';
-import { defineCustomElement as defineMdDivider } from '@awc-ui/core/dist/components/md-divider.js';
-import { defineCustomElement as defineMdFab } from '@awc-ui/core/dist/components/md-fab.js';
-import { defineCustomElement as defineMdFabMenu } from '@awc-ui/core/dist/components/md-fab-menu.js';
-import { defineCustomElement as defineMdFabMenuItem } from '@awc-ui/core/dist/components/md-fab-menu-item.js';
-import { defineCustomElement as defineMdIconButton } from '@awc-ui/core/dist/components/md-icon-button.js';
-import { defineCustomElement as defineMdLineChart } from '@awc-ui/core/dist/components/md-line-chart.js';
-import { defineCustomElement as defineMdList } from '@awc-ui/core/dist/components/md-list.js';
-import { defineCustomElement as defineMdListItem } from '@awc-ui/core/dist/components/md-list-item.js';
-import { defineCustomElement as defineMdLoadingIndicator } from '@awc-ui/core/dist/components/md-loading-indicator.js';
-import { defineCustomElement as defineMdMenu } from '@awc-ui/core/dist/components/md-menu.js';
-import { defineCustomElement as defineMdMenuItem } from '@awc-ui/core/dist/components/md-menu-item.js';
-import { defineCustomElement as defineMdMenuItemGroup } from '@awc-ui/core/dist/components/md-menu-item-group.js';
-import { defineCustomElement as defineMdMeter } from '@awc-ui/core/dist/components/md-meter.js';
-import { defineCustomElement as defineMdMultiSelect } from '@awc-ui/core/dist/components/md-multi-select.js';
-import { defineCustomElement as defineMdNavigationBar } from '@awc-ui/core/dist/components/md-navigation-bar.js';
-import { defineCustomElement as defineMdNavigationRail } from '@awc-ui/core/dist/components/md-navigation-rail.js';
-import { defineCustomElement as defineMdNavigationRailTab } from '@awc-ui/core/dist/components/md-navigation-rail-tab.js';
-import { defineCustomElement as defineMdNavigationTab } from '@awc-ui/core/dist/components/md-navigation-tab.js';
-import { defineCustomElement as defineMdNumberField } from '@awc-ui/core/dist/components/md-number-field.js';
-import { defineCustomElement as defineMdOrganizationChart } from '@awc-ui/core/dist/components/md-organization-chart.js';
-import { defineCustomElement as defineMdOtpField } from '@awc-ui/core/dist/components/md-otp-field.js';
-import { defineCustomElement as defineMdPieChart } from '@awc-ui/core/dist/components/md-pie-chart.js';
-import { defineCustomElement as defineMdPieSlice } from '@awc-ui/core/dist/components/md-pie-slice.js';
-import { defineCustomElement as defineMdProgressIndicator } from '@awc-ui/core/dist/components/md-progress-indicator.js';
-import { defineCustomElement as defineMdRadio } from '@awc-ui/core/dist/components/md-radio.js';
-import { defineCustomElement as defineMdRating } from '@awc-ui/core/dist/components/md-rating.js';
-import { defineCustomElement as defineMdRipple } from '@awc-ui/core/dist/components/md-ripple.js';
-import { defineCustomElement as defineMdSearch } from '@awc-ui/core/dist/components/md-search.js';
-import { defineCustomElement as defineMdSegmentedButton } from '@awc-ui/core/dist/components/md-segmented-button.js';
-import { defineCustomElement as defineMdSegmentedButtonSet } from '@awc-ui/core/dist/components/md-segmented-button-set.js';
-import { defineCustomElement as defineMdSelect } from '@awc-ui/core/dist/components/md-select.js';
-import { defineCustomElement as defineMdSelectOption } from '@awc-ui/core/dist/components/md-select-option.js';
-import { defineCustomElement as defineMdSideSheet } from '@awc-ui/core/dist/components/md-side-sheet.js';
-import { defineCustomElement as defineMdSkeleton } from '@awc-ui/core/dist/components/md-skeleton.js';
-import { defineCustomElement as defineMdSlider } from '@awc-ui/core/dist/components/md-slider.js';
-import { defineCustomElement as defineMdSnackbar } from '@awc-ui/core/dist/components/md-snackbar.js';
-import { defineCustomElement as defineMdSparkline } from '@awc-ui/core/dist/components/md-sparkline.js';
-import { defineCustomElement as defineMdSparklinePoint } from '@awc-ui/core/dist/components/md-sparkline-point.js';
-import { defineCustomElement as defineMdSplitButton } from '@awc-ui/core/dist/components/md-split-button.js';
-import { defineCustomElement as defineMdStatusDot } from '@awc-ui/core/dist/components/md-status-dot.js';
-import { defineCustomElement as defineMdStep } from '@awc-ui/core/dist/components/md-step.js';
-import { defineCustomElement as defineMdStepper } from '@awc-ui/core/dist/components/md-stepper.js';
-import { defineCustomElement as defineMdSubMenuItem } from '@awc-ui/core/dist/components/md-sub-menu-item.js';
-import { defineCustomElement as defineMdSwitch } from '@awc-ui/core/dist/components/md-switch.js';
-import { defineCustomElement as defineMdTab } from '@awc-ui/core/dist/components/md-tab.js';
-import { defineCustomElement as defineMdTabPanel } from '@awc-ui/core/dist/components/md-tab-panel.js';
-import { defineCustomElement as defineMdTabPanels } from '@awc-ui/core/dist/components/md-tab-panels.js';
-import { defineCustomElement as defineMdTable } from '@awc-ui/core/dist/components/md-table.js';
-import { defineCustomElement as defineMdTableBody } from '@awc-ui/core/dist/components/md-table-body.js';
-import { defineCustomElement as defineMdTableCell } from '@awc-ui/core/dist/components/md-table-cell.js';
-import { defineCustomElement as defineMdTableContainer } from '@awc-ui/core/dist/components/md-table-container.js';
-import { defineCustomElement as defineMdTableExpandToggle } from '@awc-ui/core/dist/components/md-table-expand-toggle.js';
-import { defineCustomElement as defineMdTableFoot } from '@awc-ui/core/dist/components/md-table-foot.js';
-import { defineCustomElement as defineMdTableHead } from '@awc-ui/core/dist/components/md-table-head.js';
-import { defineCustomElement as defineMdTablePagination } from '@awc-ui/core/dist/components/md-table-pagination.js';
-import { defineCustomElement as defineMdTableRow } from '@awc-ui/core/dist/components/md-table-row.js';
-import { defineCustomElement as defineMdTableSortLabel } from '@awc-ui/core/dist/components/md-table-sort-label.js';
-import { defineCustomElement as defineMdTableToolbar } from '@awc-ui/core/dist/components/md-table-toolbar.js';
-import { defineCustomElement as defineMdTabs } from '@awc-ui/core/dist/components/md-tabs.js';
-import { defineCustomElement as defineMdTextField } from '@awc-ui/core/dist/components/md-text-field.js';
-import { defineCustomElement as defineMdTimePicker } from '@awc-ui/core/dist/components/md-time-picker.js';
-import { defineCustomElement as defineMdToolbar } from '@awc-ui/core/dist/components/md-toolbar.js';
-import { defineCustomElement as defineMdTooltip } from '@awc-ui/core/dist/components/md-tooltip.js';
-import { defineCustomElement as defineMdTransferList } from '@awc-ui/core/dist/components/md-transfer-list.js';
+import { defineCustomElement as defineAwcAccordion } from '@awc-ui/core/dist/components/awc-accordion.js';
+import { defineCustomElement as defineAwcAccordionItem } from '@awc-ui/core/dist/components/awc-accordion-item.js';
+import { defineCustomElement as defineAwcAppBar } from '@awc-ui/core/dist/components/awc-app-bar.js';
+import { defineCustomElement as defineAwcAreaChart } from '@awc-ui/core/dist/components/awc-area-chart.js';
+import { defineCustomElement as defineAwcAutocomplete } from '@awc-ui/core/dist/components/awc-autocomplete.js';
+import { defineCustomElement as defineAwcAvatar } from '@awc-ui/core/dist/components/awc-avatar.js';
+import { defineCustomElement as defineAwcBadge } from '@awc-ui/core/dist/components/awc-badge.js';
+import { defineCustomElement as defineAwcBarChart } from '@awc-ui/core/dist/components/awc-bar-chart.js';
+import { defineCustomElement as defineAwcBottomSheet } from '@awc-ui/core/dist/components/awc-bottom-sheet.js';
+import { defineCustomElement as defineAwcBreadcrumbItem } from '@awc-ui/core/dist/components/awc-breadcrumb-item.js';
+import { defineCustomElement as defineAwcBreadcrumbs } from '@awc-ui/core/dist/components/awc-breadcrumbs.js';
+import { defineCustomElement as defineAwcButton } from '@awc-ui/core/dist/components/awc-button.js';
+import { defineCustomElement as defineAwcButtonGroup } from '@awc-ui/core/dist/components/awc-button-group.js';
+import { defineCustomElement as defineAwcCard } from '@awc-ui/core/dist/components/awc-card.js';
+import { defineCustomElement as defineAwcChartSeries } from '@awc-ui/core/dist/components/awc-chart-series.js';
+import { defineCustomElement as defineAwcCheckbox } from '@awc-ui/core/dist/components/awc-checkbox.js';
+import { defineCustomElement as defineAwcChip } from '@awc-ui/core/dist/components/awc-chip.js';
+import { defineCustomElement as defineAwcColorPicker } from '@awc-ui/core/dist/components/awc-color-picker.js';
+import { defineCustomElement as defineAwcDatePicker } from '@awc-ui/core/dist/components/awc-date-picker.js';
+import { defineCustomElement as defineAwcDialog } from '@awc-ui/core/dist/components/awc-dialog.js';
+import { defineCustomElement as defineAwcDivider } from '@awc-ui/core/dist/components/awc-divider.js';
+import { defineCustomElement as defineAwcFab } from '@awc-ui/core/dist/components/awc-fab.js';
+import { defineCustomElement as defineAwcFabMenu } from '@awc-ui/core/dist/components/awc-fab-menu.js';
+import { defineCustomElement as defineAwcFabMenuItem } from '@awc-ui/core/dist/components/awc-fab-menu-item.js';
+import { defineCustomElement as defineAwcIconButton } from '@awc-ui/core/dist/components/awc-icon-button.js';
+import { defineCustomElement as defineAwcLineChart } from '@awc-ui/core/dist/components/awc-line-chart.js';
+import { defineCustomElement as defineAwcList } from '@awc-ui/core/dist/components/awc-list.js';
+import { defineCustomElement as defineAwcListItem } from '@awc-ui/core/dist/components/awc-list-item.js';
+import { defineCustomElement as defineAwcLoadingIndicator } from '@awc-ui/core/dist/components/awc-loading-indicator.js';
+import { defineCustomElement as defineAwcMenu } from '@awc-ui/core/dist/components/awc-menu.js';
+import { defineCustomElement as defineAwcMenuItem } from '@awc-ui/core/dist/components/awc-menu-item.js';
+import { defineCustomElement as defineAwcMenuItemGroup } from '@awc-ui/core/dist/components/awc-menu-item-group.js';
+import { defineCustomElement as defineAwcMeter } from '@awc-ui/core/dist/components/awc-meter.js';
+import { defineCustomElement as defineAwcMultiSelect } from '@awc-ui/core/dist/components/awc-multi-select.js';
+import { defineCustomElement as defineAwcNavigationBar } from '@awc-ui/core/dist/components/awc-navigation-bar.js';
+import { defineCustomElement as defineAwcNavigationRail } from '@awc-ui/core/dist/components/awc-navigation-rail.js';
+import { defineCustomElement as defineAwcNavigationRailTab } from '@awc-ui/core/dist/components/awc-navigation-rail-tab.js';
+import { defineCustomElement as defineAwcNavigationTab } from '@awc-ui/core/dist/components/awc-navigation-tab.js';
+import { defineCustomElement as defineAwcNumberField } from '@awc-ui/core/dist/components/awc-number-field.js';
+import { defineCustomElement as defineAwcOrganizationChart } from '@awc-ui/core/dist/components/awc-organization-chart.js';
+import { defineCustomElement as defineAwcOtpField } from '@awc-ui/core/dist/components/awc-otp-field.js';
+import { defineCustomElement as defineAwcPieChart } from '@awc-ui/core/dist/components/awc-pie-chart.js';
+import { defineCustomElement as defineAwcPieSlice } from '@awc-ui/core/dist/components/awc-pie-slice.js';
+import { defineCustomElement as defineAwcProgressIndicator } from '@awc-ui/core/dist/components/awc-progress-indicator.js';
+import { defineCustomElement as defineAwcRadio } from '@awc-ui/core/dist/components/awc-radio.js';
+import { defineCustomElement as defineAwcRating } from '@awc-ui/core/dist/components/awc-rating.js';
+import { defineCustomElement as defineAwcRipple } from '@awc-ui/core/dist/components/awc-ripple.js';
+import { defineCustomElement as defineAwcSearch } from '@awc-ui/core/dist/components/awc-search.js';
+import { defineCustomElement as defineAwcSegmentedButton } from '@awc-ui/core/dist/components/awc-segmented-button.js';
+import { defineCustomElement as defineAwcSegmentedButtonSet } from '@awc-ui/core/dist/components/awc-segmented-button-set.js';
+import { defineCustomElement as defineAwcSelect } from '@awc-ui/core/dist/components/awc-select.js';
+import { defineCustomElement as defineAwcSelectOption } from '@awc-ui/core/dist/components/awc-select-option.js';
+import { defineCustomElement as defineAwcSideSheet } from '@awc-ui/core/dist/components/awc-side-sheet.js';
+import { defineCustomElement as defineAwcSkeleton } from '@awc-ui/core/dist/components/awc-skeleton.js';
+import { defineCustomElement as defineAwcSlider } from '@awc-ui/core/dist/components/awc-slider.js';
+import { defineCustomElement as defineAwcSnackbar } from '@awc-ui/core/dist/components/awc-snackbar.js';
+import { defineCustomElement as defineAwcSparkline } from '@awc-ui/core/dist/components/awc-sparkline.js';
+import { defineCustomElement as defineAwcSparklinePoint } from '@awc-ui/core/dist/components/awc-sparkline-point.js';
+import { defineCustomElement as defineAwcSplitButton } from '@awc-ui/core/dist/components/awc-split-button.js';
+import { defineCustomElement as defineAwcStatusDot } from '@awc-ui/core/dist/components/awc-status-dot.js';
+import { defineCustomElement as defineAwcStep } from '@awc-ui/core/dist/components/awc-step.js';
+import { defineCustomElement as defineAwcStepper } from '@awc-ui/core/dist/components/awc-stepper.js';
+import { defineCustomElement as defineAwcSubMenuItem } from '@awc-ui/core/dist/components/awc-sub-menu-item.js';
+import { defineCustomElement as defineAwcSwitch } from '@awc-ui/core/dist/components/awc-switch.js';
+import { defineCustomElement as defineAwcTab } from '@awc-ui/core/dist/components/awc-tab.js';
+import { defineCustomElement as defineAwcTabPanel } from '@awc-ui/core/dist/components/awc-tab-panel.js';
+import { defineCustomElement as defineAwcTabPanels } from '@awc-ui/core/dist/components/awc-tab-panels.js';
+import { defineCustomElement as defineAwcTable } from '@awc-ui/core/dist/components/awc-table.js';
+import { defineCustomElement as defineAwcTableBody } from '@awc-ui/core/dist/components/awc-table-body.js';
+import { defineCustomElement as defineAwcTableCell } from '@awc-ui/core/dist/components/awc-table-cell.js';
+import { defineCustomElement as defineAwcTableContainer } from '@awc-ui/core/dist/components/awc-table-container.js';
+import { defineCustomElement as defineAwcTableExpandToggle } from '@awc-ui/core/dist/components/awc-table-expand-toggle.js';
+import { defineCustomElement as defineAwcTableFoot } from '@awc-ui/core/dist/components/awc-table-foot.js';
+import { defineCustomElement as defineAwcTableHead } from '@awc-ui/core/dist/components/awc-table-head.js';
+import { defineCustomElement as defineAwcTablePagination } from '@awc-ui/core/dist/components/awc-table-pagination.js';
+import { defineCustomElement as defineAwcTableRow } from '@awc-ui/core/dist/components/awc-table-row.js';
+import { defineCustomElement as defineAwcTableSortLabel } from '@awc-ui/core/dist/components/awc-table-sort-label.js';
+import { defineCustomElement as defineAwcTableToolbar } from '@awc-ui/core/dist/components/awc-table-toolbar.js';
+import { defineCustomElement as defineAwcTabs } from '@awc-ui/core/dist/components/awc-tabs.js';
+import { defineCustomElement as defineAwcTextField } from '@awc-ui/core/dist/components/awc-text-field.js';
+import { defineCustomElement as defineAwcTimePicker } from '@awc-ui/core/dist/components/awc-time-picker.js';
+import { defineCustomElement as defineAwcToolbar } from '@awc-ui/core/dist/components/awc-toolbar.js';
+import { defineCustomElement as defineAwcTooltip } from '@awc-ui/core/dist/components/awc-tooltip.js';
+import { defineCustomElement as defineAwcTransferList } from '@awc-ui/core/dist/components/awc-transfer-list.js';
 @ProxyCmp({
   ssrAttributes: {"value":false},
-  defineCustomElementFn: defineMdAccordion,
+  defineCustomElementFn: defineAwcAccordion,
   inputs: ['bringToFront', 'defaultExpanded', 'density', 'elevation', 'exclusive', 'floating', 'headingLevel', 'initialX', 'initialY', 'keepOneExpanded', 'region', 'regionThreshold', 'reorderable', 'transition', 'value', 'variant']
 })
 @Component({
-  selector: 'md-accordion',
+  selector: 'awc-accordion',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -114,9 +114,9 @@ export class MdAccordion {
 }
 
 
-import type { MdAccordionDragDetail as IMdAccordionMdAccordionDragDetail } from '@awc-ui/core/dist/components';
+import type { MdAccordionDragDetail as IAwcAccordionMdAccordionDragDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdAccordion extends Components.MdAccordion {
+export declare interface MdAccordion extends Components.AwcAccordion {
   /**
    * Emitted when an item expands or collapses. Detail carries the
 full set of expanded indices.
@@ -132,25 +132,25 @@ index 0 to index 2 yields `order: [1, 2, 0]`.
   /**
    * Emitted once a floating panel starts being dragged.
    */
-  mdDragStart: EventEmitter<CustomEvent<IMdAccordionMdAccordionDragDetail>>;
+  mdDragStart: EventEmitter<CustomEvent<IAwcAccordionMdAccordionDragDetail>>;
   /**
    * Emitted continuously while a floating panel is being dragged.
    */
-  mdDragMove: EventEmitter<CustomEvent<IMdAccordionMdAccordionDragDetail>>;
+  mdDragMove: EventEmitter<CustomEvent<IAwcAccordionMdAccordionDragDetail>>;
   /**
    * Emitted when a floating panel is released.
    */
-  mdDragEnd: EventEmitter<CustomEvent<IMdAccordionMdAccordionDragDetail>>;
+  mdDragEnd: EventEmitter<CustomEvent<IAwcAccordionMdAccordionDragDetail>>;
 }
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdAccordionItem,
+  defineCustomElementFn: defineAwcAccordionItem,
   inputs: ['collapsible', 'contentMaxHeight', 'density', 'disabled', 'expanded', 'headingLevel', 'headline', 'icon', 'regionRole', 'supportingText', 'value'],
   methods: ['toggle', 'focusHeader']
 })
 @Component({
-  selector: 'md-accordion-item',
+  selector: 'awc-accordion-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -168,9 +168,9 @@ export class MdAccordionItem {
 }
 
 
-export declare interface MdAccordionItem extends Components.MdAccordionItem {
+export declare interface MdAccordionItem extends Components.AwcAccordionItem {
   /**
-   * Emitted whenever the item toggles. The parent `md-accordion` uses
+   * Emitted whenever the item toggles. The parent `awc-accordion` uses
 this to coordinate exclusive mode.
    */
   mdItemToggle: EventEmitter<CustomEvent<{ expanded: boolean; index: number }>>;
@@ -189,11 +189,11 @@ through the shadow.
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdAppBar,
+  defineCustomElementFn: defineAwcAppBar,
   inputs: ['density', 'headline', 'leadingIcon', 'leadingIconLabel', 'scrolled', 'searchAriaLabel', 'searchDisabled', 'searchPlaceholder', 'searchValue', 'subtitle', 'titleAlignment', 'variant']
 })
 @Component({
-  selector: 'md-app-bar',
+  selector: 'awc-app-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -211,14 +211,14 @@ export class MdAppBar {
 }
 
 
-export declare interface MdAppBar extends Components.MdAppBar {
+export declare interface MdAppBar extends Components.AwcAppBar {
   /**
    * Emitted when the prop-based leading icon button is activated.
    */
   mdLeadingClick: EventEmitter<CustomEvent<MouseEvent>>;
   /**
    * Search variant only: emitted when the inline search field is selected
-(click, focus, Enter, or Space). Wire this to `md-search.show()` to open
+(click, focus, Enter, or Space). Wire this to `awc-search.show()` to open
 the full-screen search view per the MD3 spec.
    */
   mdSearchActivate: EventEmitter<CustomEvent<{ value: string }>>;
@@ -231,12 +231,12 @@ the full-screen search view per the MD3 spec.
 
 @ProxyCmp({
   ssrAttributes: {"series":false,"xAxis":false,"yAxis":false,"valueFormatter":false,"tooltipRenderer":false,"heightProp":"height","tableLabels":false},
-  defineCustomElementFn: defineMdAreaChart,
+  defineCustomElementFn: defineAwcAreaChart,
   inputs: ['animation', 'animationDuration', 'axisTicks', 'connectNulls', 'curve', 'density', 'fillOpacity', 'grid', 'heightProp', 'inverted', 'label', 'labelEmpty', 'labelPlot', 'labelPoint', 'labelZoomEnd', 'labelZoomStart', 'legend', 'lineWidth', 'loading', 'loadingLabel', 'locale', 'markSize', 'noAnimation', 'series', 'seriesLabels', 'showLabels', 'showLine', 'showMarks', 'stack', 'subtitle', 'summary', 'tableLabels', 'titleAlign', 'tooltip', 'tooltipRenderer', 'valueFormatter', 'xAxis', 'yAxis', 'zoom'],
   methods: ['refreshTheme', 'resize', 'replay', 'toDataURL', 'getInstance', 'setZoom', 'resetZoom']
 })
 @Component({
-  selector: 'md-area-chart',
+  selector: 'awc-area-chart',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -254,33 +254,33 @@ export class MdAreaChart {
 }
 
 
-import type { MdChartClickDetail as IMdAreaChartMdChartClickDetail } from '@awc-ui/core/dist/components';
-import type { MdChartSeriesData as IMdAreaChartMdChartSeriesData } from '@awc-ui/core/dist/components';
-import type { MdChartAxisClickDetail as IMdAreaChartMdChartAxisClickDetail } from '@awc-ui/core/dist/components';
-import type { MdChartHoverDetail as IMdAreaChartMdChartHoverDetail } from '@awc-ui/core/dist/components';
+import type { MdChartClickDetail as IAwcAreaChartMdChartClickDetail } from '@awc-ui/core/dist/components';
+import type { MdChartSeriesData as IAwcAreaChartMdChartSeriesData } from '@awc-ui/core/dist/components';
+import type { MdChartAxisClickDetail as IAwcAreaChartMdChartAxisClickDetail } from '@awc-ui/core/dist/components';
+import type { MdChartHoverDetail as IAwcAreaChartMdChartHoverDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdAreaChart extends Components.MdAreaChart {
+export declare interface MdAreaChart extends Components.AwcAreaChart {
 
-  mdMarkerClick: EventEmitter<CustomEvent<IMdAreaChartMdChartClickDetail<IMdAreaChartMdChartSeriesData>>>;
+  mdMarkerClick: EventEmitter<CustomEvent<IAwcAreaChartMdChartClickDetail<IAwcAreaChartMdChartSeriesData>>>;
   /**
    * Fires when a series' drawn line is clicked *between* its data points (a
 click on a point emits `mdMarkerClick` instead).
    */
-  mdLineClick: EventEmitter<CustomEvent<IMdAreaChartMdChartClickDetail<IMdAreaChartMdChartSeriesData>>>;
+  mdLineClick: EventEmitter<CustomEvent<IAwcAreaChartMdChartClickDetail<IAwcAreaChartMdChartSeriesData>>>;
   /**
    * Fires when a series' filled area is clicked — the band between its line
 and its base (its own band when stacked), excluding its line and points.
    */
-  mdAreaClick: EventEmitter<CustomEvent<IMdAreaChartMdChartClickDetail<IMdAreaChartMdChartSeriesData>>>;
+  mdAreaClick: EventEmitter<CustomEvent<IAwcAreaChartMdChartClickDetail<IAwcAreaChartMdChartSeriesData>>>;
   /**
    * Fires when the plot background is clicked (inside the plot, but not on a
 mark, line or area): the nearest x plus every visible series' value there.
    */
-  mdAxisClick: EventEmitter<CustomEvent<IMdAreaChartMdChartAxisClickDetail>>;
+  mdAxisClick: EventEmitter<CustomEvent<IAwcAreaChartMdChartAxisClickDetail>>;
 
   mdLegendClick: EventEmitter<CustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>;
 
-  mdHover: EventEmitter<CustomEvent<IMdAreaChartMdChartHoverDetail>>;
+  mdHover: EventEmitter<CustomEvent<IAwcAreaChartMdChartHoverDetail>>;
 
   mdReady: EventEmitter<CustomEvent<void>>;
   /**
@@ -292,12 +292,12 @@ mark, line or area): the nearest x plus every visible series' value there.
 
 @ProxyCmp({
   ssrAttributes: {"options":["options","json"],"value":["value","values"],"filterer":false},
-  defineCustomElementFn: defineMdAutocomplete,
+  defineCustomElementFn: defineAwcAutocomplete,
   inputs: ['chipPosition', 'clearIcon', 'clearOnBlur', 'clearable', 'density', 'disableCloseOnSelect', 'disabled', 'dropdownIcon', 'error', 'errorText', 'filterMode', 'filterer', 'freeSolo', 'inputValue', 'label', 'limitResults', 'loading', 'loadingText', 'matchTriggerWidth', 'maxHeight', 'maxSelected', 'multiple', 'name', 'noOptionsText', 'noResultsText', 'open', 'options', 'placeholder', 'placement', 'required', 'reserveSupportingSpace', 'rowHeight', 'softDisabled', 'statusTemplate', 'supportingText', 'value', 'valueMissingLabel', 'variant', 'virtualize'],
   methods: ['focusInput', 'showMenu', 'closeMenu', 'loadOptions', 'getLabels', 'getValidity', 'checkValidity', 'reportValidity', 'setCustomValidity']
 })
 @Component({
-  selector: 'md-autocomplete',
+  selector: 'awc-autocomplete',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -315,7 +315,7 @@ export class MdAutocomplete {
 }
 
 
-export declare interface MdAutocomplete extends Components.MdAutocomplete {
+export declare interface MdAutocomplete extends Components.AwcAutocomplete {
   /**
    * Fires whenever the committed selection changes.
    */
@@ -340,9 +340,9 @@ export declare interface MdAutocomplete extends Components.MdAutocomplete {
    * Fires when this control's validity CHANGES — never on every keystroke, and
 never for a re-publish that lands on the same state.
 
-`composed: false` is deliberate. Composites like md-select embed an
-md-text-field, and a composed event escapes that inner shadow root, so a
-listener on md-select would receive the inner field's event as well as the
+`composed: false` is deliberate. Composites like awc-select embed an
+awc-text-field, and a composed event escapes that inner shadow root, so a
+listener on awc-select would receive the inner field's event as well as the
 host's — two events, different payloads, for one logical control. Keeping
 it uncomposed means each component reports only for itself, while
 `bubbles: true` still lets a <form> or app root hear every control.
@@ -352,11 +352,11 @@ it uncomposed means each component reports only for itself, while
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdAvatar,
+  defineCustomElementFn: defineAwcAvatar,
   inputs: ['alt', 'colorFromName', 'crossorigin', 'density', 'initials', 'label', 'loading', 'name', 'shape', 'size', 'src']
 })
 @Component({
-  selector: 'md-avatar',
+  selector: 'awc-avatar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -374,7 +374,7 @@ export class MdAvatar {
 }
 
 
-export declare interface MdAvatar extends Components.MdAvatar {
+export declare interface MdAvatar extends Components.AwcAvatar {
   /**
    * Image successfully loaded.
    */
@@ -387,11 +387,11 @@ export declare interface MdAvatar extends Components.MdAvatar {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdBadge,
+  defineCustomElementFn: defineAwcBadge,
   inputs: ['density', 'icon', 'max', 'shape', 'value', 'variant']
 })
 @Component({
-  selector: 'md-badge',
+  selector: 'awc-badge',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -408,17 +408,17 @@ export class MdBadge {
 }
 
 
-export declare interface MdBadge extends Components.MdBadge {}
+export declare interface MdBadge extends Components.AwcBadge {}
 
 
 @ProxyCmp({
   ssrAttributes: {"series":false,"xAxis":false,"yAxis":false,"yAxis2":false,"valueFormatter":false,"tooltipRenderer":false,"heightProp":"height"},
-  defineCustomElementFn: defineMdBarChart,
+  defineCustomElementFn: defineAwcBarChart,
   inputs: ['animation', 'animationDuration', 'axisTicks', 'barGap', 'barWidth', 'categoryGap', 'chevron', 'clickable', 'cornerRadius', 'density', 'heightProp', 'label', 'labelPlot', 'labelPoint', 'labelZoomEnd', 'labelZoomStart', 'layout', 'legend', 'loading', 'loadingLabel', 'locale', 'noAnimation', 'polar', 'polarHole', 'polarSweep', 'series', 'showLabels', 'showTotals', 'stack', 'subtitle', 'titleAlign', 'tooltip', 'tooltipRenderer', 'valueFormatter', 'xAxis', 'yAxis', 'yAxis2', 'zoom'],
   methods: ['refreshTheme', 'resize', 'replay', 'drill', 'toDataURL', 'getInstance', 'setZoom', 'resetZoom']
 })
 @Component({
-  selector: 'md-bar-chart',
+  selector: 'awc-bar-chart',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -436,17 +436,17 @@ export class MdBarChart {
 }
 
 
-import type { MdChartClickDetail as IMdBarChartMdChartClickDetail } from '@awc-ui/core/dist/components';
-import type { MdChartSeriesData as IMdBarChartMdChartSeriesData } from '@awc-ui/core/dist/components';
-import type { MdChartHoverDetail as IMdBarChartMdChartHoverDetail } from '@awc-ui/core/dist/components';
+import type { MdChartClickDetail as IAwcBarChartMdChartClickDetail } from '@awc-ui/core/dist/components';
+import type { MdChartSeriesData as IAwcBarChartMdChartSeriesData } from '@awc-ui/core/dist/components';
+import type { MdChartHoverDetail as IAwcBarChartMdChartHoverDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdBarChart extends Components.MdBarChart {
+export declare interface MdBarChart extends Components.AwcBarChart {
 
-  mdBarClick: EventEmitter<CustomEvent<IMdBarChartMdChartClickDetail<IMdBarChartMdChartSeriesData>>>;
+  mdBarClick: EventEmitter<CustomEvent<IAwcBarChartMdChartClickDetail<IAwcBarChartMdChartSeriesData>>>;
 
   mdLegendClick: EventEmitter<CustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>;
 
-  mdHover: EventEmitter<CustomEvent<IMdBarChartMdChartHoverDetail>>;
+  mdHover: EventEmitter<CustomEvent<IAwcBarChartMdChartHoverDetail>>;
 
   mdReady: EventEmitter<CustomEvent<void>>;
   /**
@@ -458,12 +458,12 @@ export declare interface MdBarChart extends Components.MdBarChart {
 
 @ProxyCmp({
   ssrAttributes: {"sheetAriaLabel":"aria-label"},
-  defineCustomElementFn: defineMdBottomSheet,
+  defineCustomElementFn: defineAwcBottomSheet,
   inputs: ['bottomDivider', 'closeable', 'contentAlign', 'density', 'headline', 'headlineAlign', 'open', 'scrimDismissible', 'scrollShadow', 'sheetAriaLabel', 'showDragHandle', 'topDivider', 'variant'],
   methods: ['show', 'whenClosed', 'close']
 })
 @Component({
-  selector: 'md-bottom-sheet',
+  selector: 'awc-bottom-sheet',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -481,7 +481,7 @@ export class MdBottomSheet {
 }
 
 
-export declare interface MdBottomSheet extends Components.MdBottomSheet {
+export declare interface MdBottomSheet extends Components.AwcBottomSheet {
   /**
    * Emits when the sheet opens
    */
@@ -498,11 +498,11 @@ export declare interface MdBottomSheet extends Components.MdBottomSheet {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdBreadcrumbItem,
+  defineCustomElementFn: defineAwcBreadcrumbItem,
   inputs: ['collapsed', 'current', 'density', 'disabled', 'href', 'icon', 'itemIndex', 'itemTotal', 'rel', 'target']
 })
 @Component({
-  selector: 'md-breadcrumb-item',
+  selector: 'awc-breadcrumb-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -520,9 +520,9 @@ export class MdBreadcrumbItem {
 }
 
 
-import type { MdBreadcrumbSelectDetail as IMdBreadcrumbItemMdBreadcrumbSelectDetail } from '@awc-ui/core/dist/components';
+import type { MdBreadcrumbSelectDetail as IAwcBreadcrumbItemMdBreadcrumbSelectDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdBreadcrumbItem extends Components.MdBreadcrumbItem {
+export declare interface MdBreadcrumbItem extends Components.AwcBreadcrumbItem {
   /**
    * Fires when the user activates a navigable crumb — i.e. when an item with
 a non-empty `href` (and not marked `current` / `disabled`) is clicked or
@@ -534,11 +534,11 @@ the breadcrumb render a real `<a>` (so right-click / middle-click /
 route through your client-side router instead of a full page reload.
 
 The event bubbles, so consumers can attach a single listener on the
-parent `<md-breadcrumbs>` for delegation. The event is composed, so
+parent `<awc-breadcrumbs>` for delegation. The event is composed, so
 listeners outside the shadow tree (the typical case) receive it.
 
 ```ts
-document.querySelector('md-breadcrumbs')!
+document.querySelector('awc-breadcrumbs')!
   .addEventListener('mdSelect', (e) => {
     const { href, label, itemIndex } = (e as CustomEvent).detail;
     e.preventDefault();              // stop the <a> from navigating
@@ -546,17 +546,17 @@ document.querySelector('md-breadcrumbs')!
   });
 ```
    */
-  mdSelect: EventEmitter<CustomEvent<IMdBreadcrumbItemMdBreadcrumbSelectDetail>>;
+  mdSelect: EventEmitter<CustomEvent<IAwcBreadcrumbItemMdBreadcrumbSelectDetail>>;
 }
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdBreadcrumbs,
+  defineCustomElementFn: defineAwcBreadcrumbs,
   inputs: ['density', 'expandLabel', 'itemsAfterCollapse', 'itemsBeforeCollapse', 'label', 'maxItems', 'separator'],
   methods: ['expand', 'collapse']
 })
 @Component({
-  selector: 'md-breadcrumbs',
+  selector: 'awc-breadcrumbs',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -574,9 +574,9 @@ export class MdBreadcrumbs {
 }
 
 
-import type { MdBreadcrumbsExpandDetail as IMdBreadcrumbsMdBreadcrumbsExpandDetail } from '@awc-ui/core/dist/components';
+import type { MdBreadcrumbsExpandDetail as IAwcBreadcrumbsMdBreadcrumbsExpandDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdBreadcrumbs extends Components.MdBreadcrumbs {
+export declare interface MdBreadcrumbs extends Components.AwcBreadcrumbs {
   /**
    * Fires when the user reveals the full breadcrumb trail by activating
 the overflow ("…") toggle, or when consumers programmatically call
@@ -587,16 +587,16 @@ who wants to see the full path.
 Bubbles + composed, so consumers outside the shadow tree (the typical
 case) receive it.
    */
-  mdExpand: EventEmitter<CustomEvent<IMdBreadcrumbsMdBreadcrumbsExpandDetail>>;
+  mdExpand: EventEmitter<CustomEvent<IAwcBreadcrumbsMdBreadcrumbsExpandDetail>>;
 }
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdButton,
+  defineCustomElementFn: defineAwcButton,
   inputs: ['density', 'disabled', 'fullWidth', 'href', 'icon', 'loading', 'mirrorIcon', 'ripple', 'roleOverride', 'selected', 'shape', 'shapeMorph', 'size', 'softDisabled', 'suppressExpandIconFlip', 'target', 'toggle', 'trailingIcon', 'type', 'variant']
 })
 @Component({
-  selector: 'md-button',
+  selector: 'awc-button',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -614,10 +614,10 @@ export class MdButton {
 }
 
 
-import type { MdButtonClickDetail as IMdButtonMdButtonClickDetail } from '@awc-ui/core/dist/components';
-import type { MdButtonChangeDetail as IMdButtonMdButtonChangeDetail } from '@awc-ui/core/dist/components';
+import type { MdButtonClickDetail as IAwcButtonMdButtonClickDetail } from '@awc-ui/core/dist/components';
+import type { MdButtonChangeDetail as IAwcButtonMdButtonChangeDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdButton extends Components.MdButton {
+export declare interface MdButton extends Components.AwcButton {
   /**
    * Fires every time the user activates the button (mouse click, touch,
 or `Enter`/`Space` while focused). The event is **cancelable** and
@@ -633,13 +633,13 @@ The event bubbles and is composed, so listeners outside the
 shadow tree (the typical case) receive it.
 
 ```ts
-document.querySelector('md-button')!.addEventListener('mdClick', (e) => {
+document.querySelector('awc-button')!.addEventListener('mdClick', (e) => {
   const { href, selected } = (e as CustomEvent).detail;
   if (!confirm('Continue?')) e.preventDefault();
 });
 ```
    */
-  mdClick: EventEmitter<CustomEvent<IMdButtonMdButtonClickDetail>>;
+  mdClick: EventEmitter<CustomEvent<IAwcButtonMdButtonClickDetail>>;
   /**
    * Fires when toggle mode flips the `selected` state in response to a
 user activation. Not cancelable — the state change has already
@@ -647,16 +647,16 @@ happened. Pair with `mdClick` (cancelable) when you need a veto.
 
 Bubbles and is composed.
    */
-  mdChange: EventEmitter<CustomEvent<IMdButtonMdButtonChangeDetail>>;
+  mdChange: EventEmitter<CustomEvent<IAwcButtonMdButtonChangeDetail>>;
 }
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdButtonGroup,
+  defineCustomElementFn: defineAwcButtonGroup,
   inputs: ['density', 'fullWidth', 'required', 'selectionMode', 'shape', 'size', 'variant']
 })
 @Component({
-  selector: 'md-button-group',
+  selector: 'awc-button-group',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -674,9 +674,9 @@ export class MdButtonGroup {
 }
 
 
-import type { MdButtonGroupChangeDetail as IMdButtonGroupMdButtonGroupChangeDetail } from '@awc-ui/core/dist/components';
+import type { MdButtonGroupChangeDetail as IAwcButtonGroupMdButtonGroupChangeDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdButtonGroup extends Components.MdButtonGroup {
+export declare interface MdButtonGroup extends Components.AwcButtonGroup {
   /**
    * Fires for each admitted child activation, including when a required
 selection is kept. The detail object describes both the new selection
@@ -696,16 +696,16 @@ group.addEventListener('mdSelectionChange', (e: CustomEvent<MdButtonGroupChangeD
 });
 ```
    */
-  mdSelectionChange: EventEmitter<CustomEvent<IMdButtonGroupMdButtonGroupChangeDetail>>;
+  mdSelectionChange: EventEmitter<CustomEvent<IAwcButtonGroupMdButtonGroupChangeDetail>>;
 }
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdCard,
+  defineCustomElementFn: defineAwcCard,
   inputs: ['density', 'disabled', 'dragEnabled', 'fullHeight', 'fullWidth', 'interactive', 'ripple', 'softDisabled', 'variant']
 })
 @Component({
-  selector: 'md-card',
+  selector: 'awc-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -723,9 +723,9 @@ export class MdCard {
 }
 
 
-import type { MdCardDragDetail as IMdCardMdCardDragDetail } from '@awc-ui/core/dist/components';
+import type { MdCardDragDetail as IAwcCardMdCardDragDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdCard extends Components.MdCard {
+export declare interface MdCard extends Components.AwcCard {
   /**
    * Emits when an interactive card is clicked or activated via keyboard
    */
@@ -733,24 +733,24 @@ export declare interface MdCard extends Components.MdCard {
   /**
    * Emits once when a draggable card starts being dragged (after crossing the movement threshold)
    */
-  mdDragStart: EventEmitter<CustomEvent<IMdCardMdCardDragDetail>>;
+  mdDragStart: EventEmitter<CustomEvent<IAwcCardMdCardDragDetail>>;
   /**
    * Emits continuously as a dragged card moves — use for drop-zone detection or position tracking
    */
-  mdDragMove: EventEmitter<CustomEvent<IMdCardMdCardDragDetail>>;
+  mdDragMove: EventEmitter<CustomEvent<IAwcCardMdCardDragDetail>>;
   /**
    * Emits when a draggable card is released after dragging
    */
-  mdDragEnd: EventEmitter<CustomEvent<IMdCardMdCardDragDetail>>;
+  mdDragEnd: EventEmitter<CustomEvent<IAwcCardMdCardDragDetail>>;
 }
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdChartSeries,
+  defineCustomElementFn: defineAwcChartSeries,
   inputs: ['color', 'connectNulls', 'curve', 'dash', 'dashAfter', 'data', 'fill', 'hollow', 'label', 'lineWidth', 'markSize', 'overlay', 'pointColors', 'pointSymbols', 'pointWidths', 'range', 'seriesHidden', 'seriesId', 'showMarks', 'stack', 'stroke', 'symbol', 'widthRatio', 'yAxisIndex']
 })
 @Component({
-  selector: 'md-chart-series',
+  selector: 'awc-chart-series',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -767,16 +767,16 @@ export class MdChartSeries {
 }
 
 
-export declare interface MdChartSeries extends Components.MdChartSeries {}
+export declare interface MdChartSeries extends Components.AwcChartSeries {}
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdCheckbox,
+  defineCustomElementFn: defineAwcCheckbox,
   inputs: ['checked', 'density', 'disabled', 'error', 'errorText', 'indeterminate', 'name', 'required', 'softDisabled', 'supportingText', 'value', 'valueMissingLabel'],
   methods: ['getValidity', 'checkValidity', 'reportValidity', 'setCustomValidity']
 })
 @Component({
-  selector: 'md-checkbox',
+  selector: 'awc-checkbox',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -794,7 +794,7 @@ export class MdCheckbox {
 }
 
 
-export declare interface MdCheckbox extends Components.MdCheckbox {
+export declare interface MdCheckbox extends Components.AwcCheckbox {
   /**
    * Emits when checked or indeterminate state changes
    */
@@ -803,9 +803,9 @@ export declare interface MdCheckbox extends Components.MdCheckbox {
    * Fires when this control's validity CHANGES — never on every keystroke, and
 never for a re-publish that lands on the same state.
 
-`composed: false` is deliberate. Composites like md-select embed an
-md-text-field, and a composed event escapes that inner shadow root, so a
-listener on md-select would receive the inner field's event as well as the
+`composed: false` is deliberate. Composites like awc-select embed an
+awc-text-field, and a composed event escapes that inner shadow root, so a
+listener on awc-select would receive the inner field's event as well as the
 host's — two events, different payloads, for one logical control. Keeping
 it uncomposed means each component reports only for itself, while
 `bubbles: true` still lets a <form> or app root hear every control.
@@ -815,11 +815,11 @@ it uncomposed means each component reports only for itself, while
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdChip,
+  defineCustomElementFn: defineAwcChip,
   inputs: ['appearance', 'color', 'contentAlign', 'density', 'disabled', 'elevated', 'icon', 'label', 'removable', 'selectable', 'selected', 'softDisabled', 'trailingIcon', 'variant']
 })
 @Component({
-  selector: 'md-chip',
+  selector: 'awc-chip',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -837,7 +837,7 @@ export class MdChip {
 }
 
 
-export declare interface MdChip extends Components.MdChip {
+export declare interface MdChip extends Components.AwcChip {
   /**
    * Emits when the chip is clicked or activated via keyboard
    */
@@ -861,12 +861,12 @@ list and will re-render with the chip gone).
 
 @ProxyCmp({
   ssrAttributes: {"awcManagedValue":false,"ariaLabelProp":"aria-label"},
-  defineCustomElementFn: defineMdColorPicker,
+  defineCustomElementFn: defineAwcColorPicker,
   inputs: ['alpha', 'ariaLabelProp', 'density', 'disabled', 'dismissOnOutsideClick', 'format', 'locale', 'open', 'presets', 'showHex', 'showInputs', 'value', 'variant'],
   methods: ['show', 'close']
 })
 @Component({
-  selector: 'md-color-picker',
+  selector: 'awc-color-picker',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -884,7 +884,7 @@ export class MdColorPicker {
 }
 
 
-export declare interface MdColorPicker extends Components.MdColorPicker {
+export declare interface MdColorPicker extends Components.AwcColorPicker {
   /**
    * Emitted on every change while the user drags / types.
    */
@@ -903,12 +903,12 @@ Enter, or click a preset).
 
 @ProxyCmp({
   ssrAttributes: {"isDateDisabled":false},
-  defineCustomElementFn: defineMdDatePicker,
+  defineCustomElementFn: defineAwcDatePicker,
   inputs: ['calendarIcon', 'cancelLabel', 'chooseMonthAndYearLabel', 'chooseMonthLabel', 'chooseMonthYearLabel', 'chooseYearLabel', 'clearLabel', 'clearable', 'closeCalendarLabel', 'commitOnSelect', 'dateSeparator', 'density', 'disabled', 'enterDatesLabel', 'error', 'errorText', 'fieldVariant', 'firstDayOfWeek', 'headline', 'invalidDateLabel', 'isDateDisabled', 'label', 'locale', 'max', 'min', 'name', 'nextMonthLabel', 'nextYearLabel', 'okLabel', 'open', 'openCalendarLabel', 'outsideClickDismissible', 'placeholder', 'previousMonthLabel', 'previousYearLabel', 'required', 'reserveSupportingSpace', 'scrimDismissible', 'selectDateLabel', 'supportingText', 'toggleCalendarLabel', 'toggleTextLabel', 'value', 'valueMissingLabel', 'variant', 'yearGridLabel'],
   methods: ['show', 'close', 'clear', 'commitDraft', 'setCommittedValue', 'focusInput', 'getValidity', 'checkValidity', 'reportValidity', 'setCustomValidity']
 })
 @Component({
-  selector: 'md-date-picker',
+  selector: 'awc-date-picker',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -926,22 +926,22 @@ export class MdDatePicker {
 }
 
 
-import type { MdDatePickerChangeDetail as IMdDatePickerMdDatePickerChangeDetail } from '@awc-ui/core/dist/components';
-import type { MdDatePickerSelectedDetail as IMdDatePickerMdDatePickerSelectedDetail } from '@awc-ui/core/dist/components';
-import type { MdDatePickerViewChangeDetail as IMdDatePickerMdDatePickerViewChangeDetail } from '@awc-ui/core/dist/components';
-import type { MdDatePickerMenuOpenDetail as IMdDatePickerMdDatePickerMenuOpenDetail } from '@awc-ui/core/dist/components';
-import type { MdDatePickerMenuSelectDetail as IMdDatePickerMdDatePickerMenuSelectDetail } from '@awc-ui/core/dist/components';
-import type { MdDatePickerModeChangeDetail as IMdDatePickerMdDatePickerModeChangeDetail } from '@awc-ui/core/dist/components';
+import type { MdDatePickerChangeDetail as IAwcDatePickerMdDatePickerChangeDetail } from '@awc-ui/core/dist/components';
+import type { MdDatePickerSelectedDetail as IAwcDatePickerMdDatePickerSelectedDetail } from '@awc-ui/core/dist/components';
+import type { MdDatePickerViewChangeDetail as IAwcDatePickerMdDatePickerViewChangeDetail } from '@awc-ui/core/dist/components';
+import type { MdDatePickerMenuOpenDetail as IAwcDatePickerMdDatePickerMenuOpenDetail } from '@awc-ui/core/dist/components';
+import type { MdDatePickerMenuSelectDetail as IAwcDatePickerMdDatePickerMenuSelectDetail } from '@awc-ui/core/dist/components';
+import type { MdDatePickerModeChangeDetail as IAwcDatePickerMdDatePickerModeChangeDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdDatePicker extends Components.MdDatePicker {
+export declare interface MdDatePicker extends Components.AwcDatePicker {
   /**
    * Emitted when the user commits a selection.
    */
-  mdChange: EventEmitter<CustomEvent<IMdDatePickerMdDatePickerChangeDetail>>;
+  mdChange: EventEmitter<CustomEvent<IAwcDatePickerMdDatePickerChangeDetail>>;
   /**
    * Emitted when the user selects a day in the calendar (click or keyboard).
    */
-  mdSelected: EventEmitter<CustomEvent<IMdDatePickerMdDatePickerSelectedDetail>>;
+  mdSelected: EventEmitter<CustomEvent<IAwcDatePickerMdDatePickerSelectedDetail>>;
   /**
    * Emitted on every keystroke in a text-entry field.
    */
@@ -961,26 +961,26 @@ export declare interface MdDatePicker extends Components.MdDatePicker {
   /**
    * Emitted when the displayed calendar month/year changes from user navigation.
    */
-  mdViewChange: EventEmitter<CustomEvent<IMdDatePickerMdDatePickerViewChangeDetail>>;
+  mdViewChange: EventEmitter<CustomEvent<IAwcDatePickerMdDatePickerViewChangeDetail>>;
   /**
    * Emitted when the user opens the month or year selection menu / grid.
    */
-  mdMenuOpen: EventEmitter<CustomEvent<IMdDatePickerMdDatePickerMenuOpenDetail>>;
+  mdMenuOpen: EventEmitter<CustomEvent<IAwcDatePickerMdDatePickerMenuOpenDetail>>;
   /**
    * Emitted when the user picks a month or year from a selection menu / grid.
    */
-  mdMenuSelect: EventEmitter<CustomEvent<IMdDatePickerMdDatePickerMenuSelectDetail>>;
+  mdMenuSelect: EventEmitter<CustomEvent<IAwcDatePickerMdDatePickerMenuSelectDetail>>;
   /**
    * Emitted when the user toggles between calendar and typed-entry views.
    */
-  mdModeChange: EventEmitter<CustomEvent<IMdDatePickerMdDatePickerModeChangeDetail>>;
+  mdModeChange: EventEmitter<CustomEvent<IAwcDatePickerMdDatePickerModeChangeDetail>>;
   /**
    * Fires when this control's validity CHANGES — never on every keystroke, and
 never for a re-publish that lands on the same state.
 
-`composed: false` is deliberate. Composites like md-select embed an
-md-text-field, and a composed event escapes that inner shadow root, so a
-listener on md-select would receive the inner field's event as well as the
+`composed: false` is deliberate. Composites like awc-select embed an
+awc-text-field, and a composed event escapes that inner shadow root, so a
+listener on awc-select would receive the inner field's event as well as the
 host's — two events, different payloads, for one logical control. Keeping
 it uncomposed means each component reports only for itself, while
 `bubbles: true` still lets a <form> or app root hear every control.
@@ -990,12 +990,12 @@ it uncomposed means each component reports only for itself, while
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdDialog,
+  defineCustomElementFn: defineAwcDialog,
   inputs: ['cancelLabel', 'closeLabel', 'density', 'divider', 'fullscreen', 'headerDivider', 'headline', 'icon', 'locale', 'okLabel', 'open', 'scrimDismissible'],
   methods: ['show', 'whenClosed', 'close']
 })
 @Component({
-  selector: 'md-dialog',
+  selector: 'awc-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1013,7 +1013,7 @@ export class MdDialog {
 }
 
 
-export declare interface MdDialog extends Components.MdDialog {
+export declare interface MdDialog extends Components.AwcDialog {
   /**
    * Emits when the dialog opens
    */
@@ -1030,11 +1030,11 @@ export declare interface MdDialog extends Components.MdDialog {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdDivider,
+  defineCustomElementFn: defineAwcDivider,
   inputs: ['inset', 'insetEnd', 'insetStart', 'vertical']
 })
 @Component({
-  selector: 'md-divider',
+  selector: 'awc-divider',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1051,16 +1051,16 @@ export class MdDivider {
 }
 
 
-export declare interface MdDivider extends Components.MdDivider {}
+export declare interface MdDivider extends Components.AwcDivider {}
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdFab,
+  defineCustomElementFn: defineAwcFab,
   inputs: ['density', 'disabled', 'extended', 'icon', 'label', 'lowered', 'ripple', 'size', 'softDisabled', 'variant'],
   methods: ['setMenuIcon']
 })
 @Component({
-  selector: 'md-fab',
+  selector: 'awc-fab',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1078,7 +1078,7 @@ export class MdFab {
 }
 
 
-export declare interface MdFab extends Components.MdFab {
+export declare interface MdFab extends Components.AwcFab {
   /**
    * Fires when the user activates the FAB (mouse click, touch, or
 `Enter`/`Space` while focused). Not emitted when `disabled` or
@@ -1086,7 +1086,7 @@ export declare interface MdFab extends Components.MdFab {
 on a parent element works.
 
 ```ts
-document.querySelector('md-fab')!.addEventListener('mdClick', (e) => {
+document.querySelector('awc-fab')!.addEventListener('mdClick', (e) => {
   const mouseEvent = (e as CustomEvent<MouseEvent>).detail;
   console.log('FAB clicked at', mouseEvent.clientX, mouseEvent.clientY);
 });
@@ -1097,12 +1097,12 @@ document.querySelector('md-fab')!.addEventListener('mdClick', (e) => {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdFabMenu,
+  defineCustomElementFn: defineAwcFabMenu,
   inputs: ['anchor', 'density', 'menuLabel', 'open', 'placement', 'quick', 'variant'],
   methods: ['show', 'whenClosed', 'close']
 })
 @Component({
-  selector: 'md-fab-menu',
+  selector: 'awc-fab-menu',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1120,7 +1120,7 @@ export class MdFabMenu {
 }
 
 
-export declare interface MdFabMenu extends Components.MdFabMenu {
+export declare interface MdFabMenu extends Components.AwcFabMenu {
   /**
    * Fires when the menu opens.
    */
@@ -1133,11 +1133,11 @@ export declare interface MdFabMenu extends Components.MdFabMenu {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdFabMenuItem,
+  defineCustomElementFn: defineAwcFabMenuItem,
   inputs: ['density', 'disabled', 'icon', 'label', 'rovingFocusVisible', 'softDisabled']
 })
 @Component({
-  selector: 'md-fab-menu-item',
+  selector: 'awc-fab-menu-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1155,7 +1155,7 @@ export class MdFabMenuItem {
 }
 
 
-export declare interface MdFabMenuItem extends Components.MdFabMenuItem {
+export declare interface MdFabMenuItem extends Components.AwcFabMenuItem {
   /**
    * Fires when the item is activated.
    */
@@ -1164,11 +1164,11 @@ export declare interface MdFabMenuItem extends Components.MdFabMenuItem {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdIconButton,
+  defineCustomElementFn: defineAwcIconButton,
   inputs: ['buttonWidth', 'density', 'disabled', 'href', 'icon', 'ripple', 'selected', 'selectedIcon', 'shape', 'shapeMorph', 'size', 'softDisabled', 'target', 'toggle', 'variant']
 })
 @Component({
-  selector: 'md-icon-button',
+  selector: 'awc-icon-button',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1186,7 +1186,7 @@ export class MdIconButton {
 }
 
 
-export declare interface MdIconButton extends Components.MdIconButton {
+export declare interface MdIconButton extends Components.AwcIconButton {
   /**
    * Fires on pointer or keyboard activation. Detail includes toggle `selected` state.
    */
@@ -1196,12 +1196,12 @@ export declare interface MdIconButton extends Components.MdIconButton {
 
 @ProxyCmp({
   ssrAttributes: {"markLines":false,"series":false,"xAxis":false,"yAxis":false,"yAxes":false,"tableLabels":false,"valueFormatter":false,"tooltipRenderer":false,"heightProp":"height"},
-  defineCustomElementFn: defineMdLineChart,
+  defineCustomElementFn: defineAwcLineChart,
   inputs: ['animation', 'animationDuration', 'area', 'axisTicks', 'connectNulls', 'curve', 'density', 'grid', 'heightProp', 'inverted', 'label', 'labelEmpty', 'labelPlot', 'labelPoint', 'labelZoomEnd', 'labelZoomStart', 'legend', 'lineWidth', 'loading', 'loadingLabel', 'locale', 'markLines', 'markSize', 'noAnimation', 'series', 'seriesLabels', 'showLabels', 'showLine', 'showMarks', 'stack', 'subtitle', 'summary', 'tableLabels', 'titleAlign', 'tooltip', 'tooltipRenderer', 'valueFormatter', 'xAxis', 'yAxes', 'yAxis', 'zoom'],
   methods: ['refreshTheme', 'resize', 'replay', 'toDataURL', 'getInstance', 'setZoom', 'resetZoom']
 })
 @Component({
-  selector: 'md-line-chart',
+  selector: 'awc-line-chart',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1219,35 +1219,35 @@ export class MdLineChart {
 }
 
 
-import type { MdChartClickDetail as IMdLineChartMdChartClickDetail } from '@awc-ui/core/dist/components';
-import type { MdChartXYSeries as IMdLineChartMdChartXYSeries } from '@awc-ui/core/dist/components';
-import type { MdChartAxisClickDetail as IMdLineChartMdChartAxisClickDetail } from '@awc-ui/core/dist/components';
-import type { MdChartHoverDetail as IMdLineChartMdChartHoverDetail } from '@awc-ui/core/dist/components';
+import type { MdChartClickDetail as IAwcLineChartMdChartClickDetail } from '@awc-ui/core/dist/components';
+import type { MdChartXYSeries as IAwcLineChartMdChartXYSeries } from '@awc-ui/core/dist/components';
+import type { MdChartAxisClickDetail as IAwcLineChartMdChartAxisClickDetail } from '@awc-ui/core/dist/components';
+import type { MdChartHoverDetail as IAwcLineChartMdChartHoverDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdLineChart extends Components.MdLineChart {
+export declare interface MdLineChart extends Components.AwcLineChart {
   /**
    * Fires on marker click. `dataIndex` addresses the clicked series' own
 `data` array (its point index, for series that carry their own x).
    */
-  mdMarkerClick: EventEmitter<CustomEvent<IMdLineChartMdChartClickDetail<IMdLineChartMdChartXYSeries>>>;
+  mdMarkerClick: EventEmitter<CustomEvent<IAwcLineChartMdChartClickDetail<IAwcLineChartMdChartXYSeries>>>;
   /**
    * Fires when a series' drawn line is clicked *between* its data points (a
 click on a point emits `mdMarkerClick` instead). `dataIndex` is the point
 the click is nearest along x.
    */
-  mdLineClick: EventEmitter<CustomEvent<IMdLineChartMdChartClickDetail<IMdLineChartMdChartXYSeries>>>;
+  mdLineClick: EventEmitter<CustomEvent<IAwcLineChartMdChartClickDetail<IAwcLineChartMdChartXYSeries>>>;
   /**
    * Fires when a series' filled area is clicked (`area` charts only) — the
 region between that series' line and its baseline, excluding its line and
 points. `dataIndex` is the point the click is nearest along x.
    */
-  mdAreaClick: EventEmitter<CustomEvent<IMdLineChartMdChartClickDetail<IMdLineChartMdChartXYSeries>>>;
+  mdAreaClick: EventEmitter<CustomEvent<IAwcLineChartMdChartClickDetail<IAwcLineChartMdChartXYSeries>>>;
   /**
    * Fires when the plot background is clicked (inside the plot, but not on a
 mark, line or area): the nearest x position plus every visible series'
 value there.
    */
-  mdAxisClick: EventEmitter<CustomEvent<IMdLineChartMdChartAxisClickDetail>>;
+  mdAxisClick: EventEmitter<CustomEvent<IAwcLineChartMdChartAxisClickDetail>>;
   /**
    * Fires when a legend entry is clicked.
    */
@@ -1255,7 +1255,7 @@ value there.
   /**
    * Fires (throttled to rAF) as the pointer crosses the plot.
    */
-  mdHover: EventEmitter<CustomEvent<IMdLineChartMdChartHoverDetail>>;
+  mdHover: EventEmitter<CustomEvent<IAwcLineChartMdChartHoverDetail>>;
   /**
    * Fires after the chart finishes its initial render.
    */
@@ -1268,12 +1268,12 @@ value there.
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdList,
+  defineCustomElementFn: defineAwcList,
   inputs: ['density', 'interactionMode', 'label', 'labelledby', 'listStyle', 'reorderable', 'roleOverride', 'selectionMode'],
   methods: ['activateNext', 'activatePrevious', 'selectItem', 'getSelectedIndices']
 })
 @Component({
-  selector: 'md-list',
+  selector: 'awc-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1291,17 +1291,17 @@ export class MdList {
 }
 
 
-import type { MdListSelectDetail as IMdListMdListSelectDetail } from '@awc-ui/core/dist/components';
+import type { MdListSelectDetail as IAwcListMdListSelectDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdList extends Components.MdList {
+export declare interface MdList extends Components.AwcList {
   /**
    * Emitted when selection changes via user input (click / Enter / Space).
    */
-  mdSelect: EventEmitter<CustomEvent<IMdListMdListSelectDetail>>;
+  mdSelect: EventEmitter<CustomEvent<IAwcListMdListSelectDetail>>;
   /**
    * Emitted whenever roving focus lands on a different row.
    */
-  mdActivate: EventEmitter<CustomEvent<{ index: number; item: HTMLMdListItemElement }>>;
+  mdActivate: EventEmitter<CustomEvent<{ index: number; item: HTMLAwcListItemElement }>>;
   /**
    * Emitted after a drag (or keyboard) reorder completes.
 
@@ -1316,12 +1316,12 @@ export declare interface MdList extends Components.MdList {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdListItem,
+  defineCustomElementFn: defineAwcListItem,
   inputs: ['containerRole', 'density', 'disabled', 'expandable', 'expanded', 'headline', 'href', 'interactionMode', 'leadingAvatar', 'leadingAvatarAlt', 'leadingAvatarLabel', 'leadingAvatarName', 'leadingIcon', 'leadingImage', 'leadingImageAlt', 'lines', 'overline', 'reorderable', 'rovingFocusVisible', 'selected', 'selectionMode', 'softDisabled', 'supportingText', 'tabbable', 'target', 'trailingIcon', 'trailingSupportingText', 'type'],
   methods: ['setFocus', 'focusItem', 'toggle', 'expand', 'collapse']
 })
 @Component({
-  selector: 'md-list-item',
+  selector: 'awc-list-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1339,29 +1339,29 @@ export class MdListItem {
 }
 
 
-import type { MdListItemExpandDetail as IMdListItemMdListItemExpandDetail } from '@awc-ui/core/dist/components';
+import type { MdListItemExpandDetail as IAwcListItemMdListItemExpandDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdListItem extends Components.MdListItem {
+export declare interface MdListItem extends Components.AwcListItem {
   /**
    * Fired when an interactive row is activated (click, Enter, or Space).
    */
   mdClick: EventEmitter<CustomEvent<{ item: HTMLElement }>>;
   /**
-   * Bubbles to parent `md-list` so it can manage selection state.
+   * Bubbles to parent `awc-list` so it can manage selection state.
    */
   mdItemClick: EventEmitter<CustomEvent<{ index: number; selected: boolean }>>;
   /**
-   * Bubbles to parent `md-list` when an `expanded-content` child row is
+   * Bubbles to parent `awc-list` when an `expanded-content` child row is
 selected. The list re-emits `mdSelect` with the parent's list index,
 `childIndex`, `expanded`, and the child in `item`.
    */
-  mdItemSelect: EventEmitter<CustomEvent<{ index: number; value: string; selected: boolean; item: HTMLMdListItemElement; }>>;
+  mdItemSelect: EventEmitter<CustomEvent<{ index: number; value: string; selected: boolean; item: HTMLAwcListItemElement; }>>;
   /**
-   * Asks the parent `md-list` to give this row roving focus.
+   * Asks the parent `awc-list` to give this row roving focus.
    */
   mdRequestActivation: EventEmitter<CustomEvent<void>>;
   /**
-   * Internal event the parent `md-list` listens to for keyboard reordering
+   * Internal event the parent `awc-list` listens to for keyboard reordering
 (`Alt + ArrowUp / ArrowDown`). Bubbles + composed so it crosses the
 shadow boundary up to the list.
    */
@@ -1369,16 +1369,16 @@ shadow boundary up to the list.
   /**
    * Fires whenever the expanded state of an expandable row changes.
    */
-  mdExpand: EventEmitter<CustomEvent<IMdListItemMdListItemExpandDetail>>;
+  mdExpand: EventEmitter<CustomEvent<IAwcListItemMdListItemExpandDetail>>;
 }
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdLoadingIndicator,
+  defineCustomElementFn: defineAwcLoadingIndicator,
   inputs: ['density', 'label', 'variant']
 })
 @Component({
-  selector: 'md-loading-indicator',
+  selector: 'awc-loading-indicator',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1395,16 +1395,16 @@ export class MdLoadingIndicator {
 }
 
 
-export declare interface MdLoadingIndicator extends Components.MdLoadingIndicator {}
+export declare interface MdLoadingIndicator extends Components.AwcLoadingIndicator {}
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdMenu,
+  defineCustomElementFn: defineAwcMenu,
   inputs: ['anchor', 'autoFocus', 'density', 'emptyText', 'layout', 'listLabel', 'listbox', 'matchAnchorWidth', 'maxHeight', 'open', 'persistent', 'placement', 'quick', 'responsive', 'useGap', 'variant'],
   methods: ['setComboboxElement', 'setVirtualProvider', 'getScrollViewport', 'show', 'reposition', 'whenClosed', 'close']
 })
 @Component({
-  selector: 'md-menu',
+  selector: 'awc-menu',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1422,12 +1422,12 @@ export class MdMenu {
 }
 
 
-export declare interface MdMenu extends Components.MdMenu {
+export declare interface MdMenu extends Components.AwcMenu {
   /**
    * Fires when the menu opens. Scoped to the menu element: `bubbles: false`
 stops it climbing the light-DOM tree, and `composed: false` stops it
-escaping the shadow root of a host that embeds this menu (md-select,
-md-multi-select, md-date-picker …). Without `composed: false` a
+escaping the shadow root of a host that embeds this menu (awc-select,
+awc-multi-select, awc-date-picker …). Without `composed: false` a
 `composed` event still surfaces at the embedding host as an
 `AT_TARGET` event — so a consumer's `mdOpen` listener on the wrapper
 would fire for both the wrapper's own event and this inner one
@@ -1443,11 +1443,11 @@ element itself, which still fires regardless.
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdMenuItem,
+  defineCustomElementFn: defineAwcMenuItem,
   inputs: ['badge', 'checkPosition', 'density', 'disabled', 'divider', 'gap', 'headline', 'indeterminate', 'keepOpen', 'presentation', 'roleOverride', 'selected', 'supportingText', 'trailingText', 'type']
 })
 @Component({
-  selector: 'md-menu-item',
+  selector: 'awc-menu-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1465,7 +1465,7 @@ export class MdMenuItem {
 }
 
 
-export declare interface MdMenuItem extends Components.MdMenuItem {
+export declare interface MdMenuItem extends Components.AwcMenuItem {
   /**
    * Fires when the item is activated.
    */
@@ -1474,11 +1474,11 @@ export declare interface MdMenuItem extends Components.MdMenuItem {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdMenuItemGroup,
+  defineCustomElementFn: defineAwcMenuItemGroup,
   inputs: ['density', 'label']
 })
 @Component({
-  selector: 'md-menu-item-group',
+  selector: 'awc-menu-item-group',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1495,16 +1495,16 @@ export class MdMenuItemGroup {
 }
 
 
-export declare interface MdMenuItemGroup extends Components.MdMenuItemGroup {}
+export declare interface MdMenuItemGroup extends Components.AwcMenuItemGroup {}
 
 
 @ProxyCmp({
   ssrAttributes: {"formatOptions":false},
-  defineCustomElementFn: defineMdMeter,
+  defineCustomElementFn: defineAwcMeter,
   inputs: ['color', 'density', 'formatOptions', 'label', 'locale', 'max', 'min', 'showLabel', 'showValue', 'size', 'thickness', 'value', 'valueText', 'variant']
 })
 @Component({
-  selector: 'md-meter',
+  selector: 'awc-meter',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1521,17 +1521,17 @@ export class MdMeter {
 }
 
 
-export declare interface MdMeter extends Components.MdMeter {}
+export declare interface MdMeter extends Components.AwcMeter {}
 
 
 @ProxyCmp({
   ssrAttributes: {"options":["options","json"],"value":[null,"values"],"countFormatter":false},
-  defineCustomElementFn: defineMdMultiSelect,
+  defineCustomElementFn: defineAwcMultiSelect,
   inputs: ['chipOverflow', 'chipPosition', 'clearIcon', 'clearLabel', 'clearable', 'countFormatter', 'density', 'disabled', 'displayMode', 'dropdownIcon', 'error', 'errorText', 'filterLabel', 'filterMode', 'filterable', 'label', 'loading', 'loadingText', 'matchTriggerWidth', 'maxHeight', 'maxSelected', 'name', 'noOptionsText', 'noResultsText', 'open', 'options', 'placeholder', 'placement', 'required', 'reserveSupportingSpace', 'rowHeight', 'searchPlaceholder', 'searchingLabel', 'selectAllLabel', 'showSelectAll', 'softDisabled', 'supportingText', 'trigger', 'triggerIcon', 'triggerLabel', 'value', 'valueMissingLabel', 'variant', 'virtualize'],
   methods: ['show', 'close', 'focusTrigger', 'reset', 'loadOptions', 'setQuery', 'getLabels', 'getValidity', 'checkValidity', 'reportValidity', 'setCustomValidity']
 })
 @Component({
-  selector: 'md-multi-select',
+  selector: 'awc-multi-select',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1549,7 +1549,7 @@ export class MdMultiSelect {
 }
 
 
-export declare interface MdMultiSelect extends Components.MdMultiSelect {
+export declare interface MdMultiSelect extends Components.AwcMultiSelect {
   /**
    * Emits the full selected-value array whenever the selection changes.
    */
@@ -1574,9 +1574,9 @@ export declare interface MdMultiSelect extends Components.MdMultiSelect {
    * Fires when this control's validity CHANGES — never on every keystroke, and
 never for a re-publish that lands on the same state.
 
-`composed: false` is deliberate. Composites like md-select embed an
-md-text-field, and a composed event escapes that inner shadow root, so a
-listener on md-select would receive the inner field's event as well as the
+`composed: false` is deliberate. Composites like awc-select embed an
+awc-text-field, and a composed event escapes that inner shadow root, so a
+listener on awc-select would receive the inner field's event as well as the
 host's — two events, different payloads, for one logical control. Keeping
 it uncomposed means each component reports only for itself, while
 `bubbles: true` still lets a <form> or app root hear every control.
@@ -1586,12 +1586,12 @@ it uncomposed means each component reports only for itself, while
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdNavigationBar,
+  defineCustomElementFn: defineAwcNavigationBar,
   inputs: ['activeIndex', 'density', 'labelBehavior', 'manualActivation'],
   methods: ['select', 'focusTab']
 })
 @Component({
-  selector: 'md-navigation-bar',
+  selector: 'awc-navigation-bar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1609,7 +1609,7 @@ export class MdNavigationBar {
 }
 
 
-export declare interface MdNavigationBar extends Components.MdNavigationBar {
+export declare interface MdNavigationBar extends Components.AwcNavigationBar {
   /**
    * Emitted when the selected destination changes (user click,
 keyboard activation, or programmatic `activeIndex` / `select()` update).
@@ -1621,12 +1621,12 @@ can short-circuit no-op reselects.
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdNavigationRail,
+  defineCustomElementFn: defineAwcNavigationRail,
   inputs: ['activeIndex', 'alignment', 'density', 'disableFocusManagement', 'expandable', 'fullHeight', 'label', 'labelVisibility', 'maxVisible', 'modal', 'orientation', 'overflowIcon', 'overflowLabel', 'toggleLabel', 'variant'],
   methods: ['expand', 'collapse', 'toggle', 'focusTab']
 })
 @Component({
-  selector: 'md-navigation-rail',
+  selector: 'awc-navigation-rail',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1644,7 +1644,7 @@ export class MdNavigationRail {
 }
 
 
-export declare interface MdNavigationRail extends Components.MdNavigationRail {
+export declare interface MdNavigationRail extends Components.AwcNavigationRail {
   /**
    * Emitted when the user selects a destination.
    */
@@ -1661,12 +1661,12 @@ export declare interface MdNavigationRail extends Components.MdNavigationRail {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdNavigationRailTab,
+  defineCustomElementFn: defineAwcNavigationRailTab,
   inputs: ['active', 'badge', 'badgeValue', 'density', 'disabled', 'expanded', 'href', 'icon', 'label', 'labelVisibility', 'target', 'value'],
   methods: ['clearSubmenuSelection']
 })
 @Component({
-  selector: 'md-navigation-rail-tab',
+  selector: 'awc-navigation-rail-tab',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1684,13 +1684,13 @@ export class MdNavigationRailTab {
 }
 
 
-export declare interface MdNavigationRailTab extends Components.MdNavigationRailTab {
+export declare interface MdNavigationRailTab extends Components.AwcNavigationRailTab {
   /**
    * Fired when the user activates the destination (click / Enter / Space).
    */
   mdTabClick: EventEmitter<CustomEvent<{ value: string }>>;
   /**
-   * Fired when this destination's slotted dropdown opens or closes. `md-menu`'s
+   * Fired when this destination's slotted dropdown opens or closes. `awc-menu`'s
 own `mdOpen` / `mdClose` are deliberately non-bubbling and non-composed, so
 the rail has no way to hear them — this is the signal it listens for (it
 lifts its stacking context so the fixed-position menu is not trapped).
@@ -1700,12 +1700,12 @@ lifts its stacking context so the fixed-position menu is not trapped).
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdNavigationTab,
+  defineCustomElementFn: defineAwcNavigationTab,
   inputs: ['active', 'activeIcon', 'badge', 'badgeMax', 'badgeValue', 'density', 'disabled', 'href', 'icon', 'label', 'labelBehavior', 'softDisabled', 'target'],
   methods: ['focusEl']
 })
 @Component({
-  selector: 'md-navigation-tab',
+  selector: 'awc-navigation-tab',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1723,10 +1723,10 @@ export class MdNavigationTab {
 }
 
 
-export declare interface MdNavigationTab extends Components.MdNavigationTab {
+export declare interface MdNavigationTab extends Components.AwcNavigationTab {
   /**
    * Fired when the tab is activated by an ordinary click, Enter or Space
-while enabled. Modified link clicks keep native browser behavior. The parent `md-navigation-bar` listens for this to drive
+while enabled. Modified link clicks keep native browser behavior. The parent `awc-navigation-bar` listens for this to drive
 selection; external code may also listen to detect per-tab activation
 (including a re-click of the already-active tab, which does not emit
 `mdChange` on the bar).
@@ -1737,12 +1737,12 @@ selection; external code may also listen to detect per-tab activation
 
 @ProxyCmp({
   ssrAttributes: {"readOnly":"readonly"},
-  defineCustomElementFn: defineMdNumberField,
+  defineCustomElementFn: defineAwcNumberField,
   inputs: ['allowOutOfRange', 'allowWheelScrub', 'decrementLabel', 'density', 'disabled', 'error', 'errorText', 'formatOptions', 'incrementLabel', 'label', 'largeStep', 'locale', 'max', 'min', 'name', 'placeholder', 'readOnly', 'required', 'reserveSupportingSpace', 'smallStep', 'snapOnStep', 'step', 'steppers', 'supportingText', 'value', 'valueMissingLabel', 'variant'],
   methods: ['setFocus', 'select', 'commitDraft', 'setCommittedValue', 'stepUp', 'stepDown', 'getValidity', 'checkValidity', 'reportValidity', 'setCustomValidity']
 })
 @Component({
-  selector: 'md-number-field',
+  selector: 'awc-number-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1760,17 +1760,17 @@ export class MdNumberField {
 }
 
 
-import type { MdNumberFieldChangeDetail as IMdNumberFieldMdNumberFieldChangeDetail } from '@awc-ui/core/dist/components';
+import type { MdNumberFieldChangeDetail as IAwcNumberFieldMdNumberFieldChangeDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdNumberField extends Components.MdNumberField {
+export declare interface MdNumberField extends Components.AwcNumberField {
   /**
    * Fires on every value change (typing included).
    */
-  mdInput: EventEmitter<CustomEvent<IMdNumberFieldMdNumberFieldChangeDetail>>;
+  mdInput: EventEmitter<CustomEvent<IAwcNumberFieldMdNumberFieldChangeDetail>>;
   /**
    * Fires at commit points: blur/Enter reformat, stepping, wheel.
    */
-  mdChange: EventEmitter<CustomEvent<IMdNumberFieldMdNumberFieldChangeDetail>>;
+  mdChange: EventEmitter<CustomEvent<IAwcNumberFieldMdNumberFieldChangeDetail>>;
   /**
    * Fires when this control's validity CHANGES — never on every keystroke, and
 never for a re-publish that lands on the same state.
@@ -1785,11 +1785,11 @@ lets a `<form>` or app root hear every control.
 
 @ProxyCmp({
   ssrAttributes: {"nodes":["nodes","json"],"selectedIds":false},
-  defineCustomElementFn: defineMdOrganizationChart,
+  defineCustomElementFn: defineAwcOrganizationChart,
   inputs: ['collapseLabel', 'collapsible', 'density', 'expandLabel', 'label', 'nodes', 'orientation', 'selectedIds', 'selectionMode']
 })
 @Component({
-  selector: 'md-organization-chart',
+  selector: 'awc-organization-chart',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1807,29 +1807,29 @@ export class MdOrganizationChart {
 }
 
 
-import type { OrgChartSelectionChangeDetail as IMdOrganizationChartOrgChartSelectionChangeDetail } from '@awc-ui/core/dist/components';
-import type { OrgChartToggleDetail as IMdOrganizationChartOrgChartToggleDetail } from '@awc-ui/core/dist/components';
+import type { OrgChartSelectionChangeDetail as IAwcOrganizationChartOrgChartSelectionChangeDetail } from '@awc-ui/core/dist/components';
+import type { OrgChartToggleDetail as IAwcOrganizationChartOrgChartToggleDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdOrganizationChart extends Components.MdOrganizationChart {
+export declare interface MdOrganizationChart extends Components.AwcOrganizationChart {
   /**
    * Fired when the selection changes.
    */
-  mdSelectionChange: EventEmitter<CustomEvent<IMdOrganizationChartOrgChartSelectionChangeDetail>>;
+  mdSelectionChange: EventEmitter<CustomEvent<IAwcOrganizationChartOrgChartSelectionChangeDetail>>;
   /**
    * Fired when a node is expanded or collapsed.
    */
-  mdNodeToggle: EventEmitter<CustomEvent<IMdOrganizationChartOrgChartToggleDetail>>;
+  mdNodeToggle: EventEmitter<CustomEvent<IAwcOrganizationChartOrgChartToggleDetail>>;
 }
 
 
 @ProxyCmp({
   ssrAttributes: {"inputMode":"inputmode","readOnly":"readonly"},
-  defineCustomElementFn: defineMdOtpField,
+  defineCustomElementFn: defineAwcOtpField,
   inputs: ['autoSubmit', 'cellLabelTemplate', 'density', 'disabled', 'error', 'errorText', 'groupSize', 'incompleteLabel', 'inputMode', 'label', 'length', 'mask', 'name', 'readOnly', 'required', 'reserveSupportingSpace', 'supportingText', 'transform', 'validationType', 'value', 'valueMissingLabel'],
   methods: ['setFocus', 'clear', 'getValidity', 'setCustomValidity', 'checkValidity', 'reportValidity']
 })
 @Component({
-  selector: 'md-otp-field',
+  selector: 'awc-otp-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1847,11 +1847,11 @@ export class MdOtpField {
 }
 
 
-import type { MdOtpFieldCompleteDetail as IMdOtpFieldMdOtpFieldCompleteDetail } from '@awc-ui/core/dist/components';
-import type { MdOtpFieldInvalidDetail as IMdOtpFieldMdOtpFieldInvalidDetail } from '@awc-ui/core/dist/components';
-import type { MdOtpFieldValidityDetail as IMdOtpFieldMdOtpFieldValidityDetail } from '@awc-ui/core/dist/components';
+import type { MdOtpFieldCompleteDetail as IAwcOtpFieldMdOtpFieldCompleteDetail } from '@awc-ui/core/dist/components';
+import type { MdOtpFieldInvalidDetail as IAwcOtpFieldMdOtpFieldInvalidDetail } from '@awc-ui/core/dist/components';
+import type { MdOtpFieldValidityDetail as IAwcOtpFieldMdOtpFieldValidityDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdOtpField extends Components.MdOtpField {
+export declare interface MdOtpField extends Components.AwcOtpField {
   /**
    * Fires on every value change from user input (typing, clearing, paste, autofill).
    */
@@ -1863,29 +1863,29 @@ export declare interface MdOtpField extends Components.MdOtpField {
   /**
    * Fires when every cell is filled. A complete paste re-fires it even if the value is unchanged.
    */
-  mdComplete: EventEmitter<CustomEvent<IMdOtpFieldMdOtpFieldCompleteDetail>>;
+  mdComplete: EventEmitter<CustomEvent<IAwcOtpFieldMdOtpFieldCompleteDetail>>;
   /**
    * Fires when typed/pasted characters are rejected by the `validationType` charset.
    */
-  mdInvalidInput: EventEmitter<CustomEvent<IMdOtpFieldMdOtpFieldInvalidDetail>>;
+  mdInvalidInput: EventEmitter<CustomEvent<IAwcOtpFieldMdOtpFieldInvalidDetail>>;
   /**
    * Fires when this control's validity CHANGES — never on mount, never for a
 re-publish landing on the same state. `composed: false` by the library
 convention: each control reports only for itself; `bubbles: true` still
 reaches `<form>`-level listeners in the same DOM tree.
    */
-  mdValidityChange: EventEmitter<CustomEvent<IMdOtpFieldMdOtpFieldValidityDetail>>;
+  mdValidityChange: EventEmitter<CustomEvent<IAwcOtpFieldMdOtpFieldValidityDetail>>;
 }
 
 
 @ProxyCmp({
   ssrAttributes: {"data":false,"tableLabels":false,"tooltipRenderer":false,"valueFormatter":false,"ringWidths":false,"heightProp":"height"},
-  defineCustomElementFn: defineMdPieChart,
+  defineCustomElementFn: defineAwcPieChart,
   inputs: ['animation', 'animationDuration', 'cornerRadius', 'data', 'density', 'endAngle', 'gradient', 'heightProp', 'highlight', 'innerRadius', 'label', 'labelEmpty', 'labelMode', 'labelPlot', 'labelPoint', 'legend', 'loading', 'loadingLabel', 'locale', 'monochrome', 'noAnimation', 'outerRadius', 'paddingAngle', 'ringWidths', 'showLabels', 'startAngle', 'subtitle', 'summary', 'tableLabels', 'titleAlign', 'tooltip', 'tooltipRenderer', 'valueFormatter'],
   methods: ['refreshTheme', 'resize', 'replay', 'drill', 'toDataURL', 'getInstance']
 })
 @Component({
-  selector: 'md-pie-chart',
+  selector: 'awc-pie-chart',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1903,12 +1903,12 @@ export class MdPieChart {
 }
 
 
-import type { MdChartClickDetail as IMdPieChartMdChartClickDetail } from '@awc-ui/core/dist/components';
-import type { MdPieDatum as IMdPieChartMdPieDatum } from '@awc-ui/core/dist/components';
+import type { MdChartClickDetail as IAwcPieChartMdChartClickDetail } from '@awc-ui/core/dist/components';
+import type { MdPieDatum as IAwcPieChartMdPieDatum } from '@awc-ui/core/dist/components';
 
-export declare interface MdPieChart extends Components.MdPieChart {
+export declare interface MdPieChart extends Components.AwcPieChart {
 
-  mdSliceClick: EventEmitter<CustomEvent<IMdPieChartMdChartClickDetail<IMdPieChartMdPieDatum>>>;
+  mdSliceClick: EventEmitter<CustomEvent<IAwcPieChartMdChartClickDetail<IAwcPieChartMdPieDatum>>>;
 
   mdLegendClick: EventEmitter<CustomEvent<{ dataIndex: number; selected: boolean }>>;
 
@@ -1917,11 +1917,11 @@ export declare interface MdPieChart extends Components.MdPieChart {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdPieSlice,
+  defineCustomElementFn: defineAwcPieSlice,
   inputs: ['childSlices', 'color', 'label', 'radius', 'selected', 'sliceHidden', 'sliceId', 'value']
 })
 @Component({
-  selector: 'md-pie-slice',
+  selector: 'awc-pie-slice',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1938,15 +1938,15 @@ export class MdPieSlice {
 }
 
 
-export declare interface MdPieSlice extends Components.MdPieSlice {}
+export declare interface MdPieSlice extends Components.AwcPieSlice {}
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdProgressIndicator,
+  defineCustomElementFn: defineAwcProgressIndicator,
   inputs: ['complete', 'density', 'fourColor', 'indeterminate', 'label', 'max', 'size', 'thickness', 'value', 'variant', 'wave', 'waveAmplitude', 'waveLength', 'waveSpeed']
 })
 @Component({
-  selector: 'md-progress-indicator',
+  selector: 'awc-progress-indicator',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1964,7 +1964,7 @@ export class MdProgressIndicator {
 }
 
 
-export declare interface MdProgressIndicator extends Components.MdProgressIndicator {
+export declare interface MdProgressIndicator extends Components.AwcProgressIndicator {
   /**
    * Fired when the completion animation finishes (and the indicator has hidden
 itself, or — for flat circular — settled on its empty track ring).
@@ -1974,12 +1974,12 @@ itself, or — for flat circular — settled on its empty track ring).
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdRadio,
+  defineCustomElementFn: defineAwcRadio,
   inputs: ['checked', 'density', 'disabled', 'name', 'required', 'softDisabled', 'value', 'valueMissingLabel'],
   methods: ['syncValidityFromGroup', 'getValidity', 'checkValidity', 'reportValidity', 'setCustomValidity', 'setFocus', 'setBlur', 'select']
 })
 @Component({
-  selector: 'md-radio',
+  selector: 'awc-radio',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -1997,7 +1997,7 @@ export class MdRadio {
 }
 
 
-export declare interface MdRadio extends Components.MdRadio {
+export declare interface MdRadio extends Components.AwcRadio {
   /**
    * Emits when the checked state changes via user interaction
    */
@@ -2014,9 +2014,9 @@ export declare interface MdRadio extends Components.MdRadio {
    * Fires when this control's validity CHANGES — never on every keystroke, and
 never for a re-publish that lands on the same state.
 
-`composed: false` is deliberate. Composites like md-select embed an
-md-text-field, and a composed event escapes that inner shadow root, so a
-listener on md-select would receive the inner field's event as well as the
+`composed: false` is deliberate. Composites like awc-select embed an
+awc-text-field, and a composed event escapes that inner shadow root, so a
+listener on awc-select would receive the inner field's event as well as the
 host's — two events, different payloads, for one logical control. Keeping
 it uncomposed means each component reports only for itself, while
 `bubbles: true` still lets a <form> or app root hear every control.
@@ -2027,12 +2027,12 @@ it uncomposed means each component reports only for itself, while
 
 @ProxyCmp({
   ssrAttributes: {"getLabel":false},
-  defineCustomElementFn: defineMdRating,
+  defineCustomElementFn: defineAwcRating,
   inputs: ['defaultValue', 'density', 'disabled', 'emptyIcon', 'getLabel', 'hover', 'icon', 'max', 'name', 'outlineEmpty', 'precision', 'ratingLabel', 'readonly', 'showValueLabel', 'size', 'softDisabled', 'value'],
   methods: ['focusRating']
 })
 @Component({
-  selector: 'md-rating',
+  selector: 'awc-rating',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2050,7 +2050,7 @@ export class MdRating {
 }
 
 
-export declare interface MdRating extends Components.MdRating {
+export declare interface MdRating extends Components.AwcRating {
   /**
    * Fires while the user is hovering (or `null` when the cursor leaves).
    */
@@ -2063,12 +2063,12 @@ export declare interface MdRating extends Components.MdRating {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdRipple,
+  defineCustomElementFn: defineAwcRipple,
   inputs: ['disabled'],
   methods: ['whenSettled', 'trigger']
 })
 @Component({
-  selector: 'md-ripple',
+  selector: 'awc-ripple',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2085,17 +2085,17 @@ export class MdRipple {
 }
 
 
-export declare interface MdRipple extends Components.MdRipple {}
+export declare interface MdRipple extends Components.AwcRipple {}
 
 
 @ProxyCmp({
   ssrAttributes: {"triggerElement":false},
-  defineCustomElementFn: defineMdSearch,
+  defineCustomElementFn: defineAwcSearch,
   inputs: ['announceResults', 'debounce', 'density', 'disabled', 'dismissOnOutsideClick', 'elevation', 'escapeCloses', 'fullWidth', 'initialFocus', 'inputAriaLabel', 'layout', 'leadingIcon', 'loading', 'loadingLabel', 'maxBlockSize', 'noResultsLabel', 'open', 'openLeadingIcon', 'placeholder', 'resultsLabel', 'scrollShadow', 'showClearButton', 'throttle', 'trigger', 'triggerElement', 'triggerFor', 'triggerIcon', 'value', 'variant', 'voiceSearch'],
   methods: ['show', 'close', 'whenClosed', 'toggle', 'focusInput', 'startVoice', 'stopVoice']
 })
 @Component({
-  selector: 'md-search',
+  selector: 'awc-search',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2113,10 +2113,10 @@ export class MdSearch {
 }
 
 
-import type { MdSearchLeadingIconClickDetail as IMdSearchMdSearchLeadingIconClickDetail } from '@awc-ui/core/dist/components';
-import type { MdSearchTrailingIconClickDetail as IMdSearchMdSearchTrailingIconClickDetail } from '@awc-ui/core/dist/components';
+import type { MdSearchLeadingIconClickDetail as IAwcSearchMdSearchLeadingIconClickDetail } from '@awc-ui/core/dist/components';
+import type { MdSearchTrailingIconClickDetail as IAwcSearchMdSearchTrailingIconClickDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdSearch extends Components.MdSearch {
+export declare interface MdSearch extends Components.AwcSearch {
   /**
    * Fires on every input change (immediate, every keystroke).
    */
@@ -2164,23 +2164,23 @@ icon. The default back button still dismisses the panel as before; this
 event is additive. The closed resting search glyph is intentionally NOT a
 click target (a click there focuses the input), so it does not emit.
    */
-  mdLeadingIconClick: EventEmitter<CustomEvent<IMdSearchMdSearchLeadingIconClickDetail>>;
+  mdLeadingIconClick: EventEmitter<CustomEvent<IAwcSearchMdSearchLeadingIconClickDetail>>;
   /**
    * Fires when a slotted `trailing` affordance is clicked. The built-in clear
 (×) and voice (mic) buttons own their dedicated `mdClear` / `mdVoice`
 events and do NOT trigger this. Only emitted when slotted trailing content
 is actually present and was the click target.
    */
-  mdTrailingIconClick: EventEmitter<CustomEvent<IMdSearchMdSearchTrailingIconClickDetail>>;
+  mdTrailingIconClick: EventEmitter<CustomEvent<IAwcSearchMdSearchTrailingIconClickDetail>>;
 }
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdSegmentedButton,
+  defineCustomElementFn: defineAwcSegmentedButton,
   inputs: ['density', 'disabled', 'icon', 'label', 'noCheckmark', 'ripple', 'segmentDensity', 'segmentIndex', 'segmentMultiselect', 'segmentTotal', 'selected', 'softDisabled', 'value']
 })
 @Component({
-  selector: 'md-segmented-button',
+  selector: 'awc-segmented-button',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2198,7 +2198,7 @@ export class MdSegmentedButton {
 }
 
 
-export declare interface MdSegmentedButton extends Components.MdSegmentedButton {
+export declare interface MdSegmentedButton extends Components.AwcSegmentedButton {
   /**
    * Internal event — caught by the set
    */
@@ -2207,11 +2207,11 @@ export declare interface MdSegmentedButton extends Components.MdSegmentedButton 
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdSegmentedButtonSet,
+  defineCustomElementFn: defineAwcSegmentedButtonSet,
   inputs: ['density', 'multiselect', 'value']
 })
 @Component({
-  selector: 'md-segmented-button-set',
+  selector: 'awc-segmented-button-set',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2229,7 +2229,7 @@ export class MdSegmentedButtonSet {
 }
 
 
-export declare interface MdSegmentedButtonSet extends Components.MdSegmentedButtonSet {
+export declare interface MdSegmentedButtonSet extends Components.AwcSegmentedButtonSet {
   /**
    * Reports the selection after each segment activation.
    */
@@ -2239,12 +2239,12 @@ export declare interface MdSegmentedButtonSet extends Components.MdSegmentedButt
 
 @ProxyCmp({
   ssrAttributes: {"options":["options","json"]},
-  defineCustomElementFn: defineMdSelect,
+  defineCustomElementFn: defineAwcSelect,
   inputs: ['clearIcon', 'clearLabel', 'clearable', 'density', 'disabled', 'dropdownIcon', 'error', 'errorText', 'filterLabel', 'filterMode', 'filterable', 'fullWidth', 'label', 'loading', 'loadingText', 'matchTriggerWidth', 'maxHeight', 'name', 'noOptionsText', 'noResultsText', 'open', 'options', 'placeholder', 'placement', 'required', 'reserveSupportingSpace', 'rowHeight', 'searchPlaceholder', 'searchingLabel', 'supportingText', 'value', 'valueMissingLabel', 'variant', 'virtualize'],
   methods: ['show', 'close', 'focusTrigger', 'reset', 'loadOptions', 'setQuery', 'getLabels', 'getValidity', 'checkValidity', 'reportValidity', 'setCustomValidity']
 })
 @Component({
-  selector: 'md-select',
+  selector: 'awc-select',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2262,7 +2262,7 @@ export class MdSelect {
 }
 
 
-export declare interface MdSelect extends Components.MdSelect {
+export declare interface MdSelect extends Components.AwcSelect {
   /**
    * Emits the newly selected value whenever the selection changes.
    */
@@ -2279,9 +2279,9 @@ export declare interface MdSelect extends Components.MdSelect {
    * Fires when this control's validity CHANGES — never on every keystroke, and
 never for a re-publish that lands on the same state.
 
-`composed: false` is deliberate. Composites like md-select embed an
-md-text-field, and a composed event escapes that inner shadow root, so a
-listener on md-select would receive the inner field's event as well as the
+`composed: false` is deliberate. Composites like awc-select embed an
+awc-text-field, and a composed event escapes that inner shadow root, so a
+listener on awc-select would receive the inner field's event as well as the
 host's — two events, different payloads, for one logical control. Keeping
 it uncomposed means each component reports only for itself, while
 `bubbles: true` still lets a <form> or app root hear every control.
@@ -2291,11 +2291,11 @@ it uncomposed means each component reports only for itself, while
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdSelectOption,
+  defineCustomElementFn: defineAwcSelectOption,
   inputs: ['disabled', 'icon', 'iconColor', 'label', 'selected', 'supportingText', 'value']
 })
 @Component({
-  selector: 'md-select-option',
+  selector: 'awc-select-option',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2313,7 +2313,7 @@ export class MdSelectOption {
 }
 
 
-export declare interface MdSelectOption extends Components.MdSelectOption {
+export declare interface MdSelectOption extends Components.AwcSelectOption {
   /**
    * Fired when the option mounts, unmounts, or its data changes so the
 parent picker can re-read its option set.
@@ -2324,12 +2324,12 @@ parent picker can re-read its option set.
 
 @ProxyCmp({
   ssrAttributes: {"sheetAriaLabel":"aria-label"},
-  defineCustomElementFn: defineMdSideSheet,
+  defineCustomElementFn: defineAwcSideSheet,
   inputs: ['bottomDivider', 'closeable', 'density', 'detached', 'headline', 'open', 'scrimDismissible', 'sheetAriaLabel', 'showBack', 'side', 'topDivider', 'variant'],
   methods: ['show', 'whenClosed', 'close']
 })
 @Component({
-  selector: 'md-side-sheet',
+  selector: 'awc-side-sheet',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2347,7 +2347,7 @@ export class MdSideSheet {
 }
 
 
-export declare interface MdSideSheet extends Components.MdSideSheet {
+export declare interface MdSideSheet extends Components.AwcSideSheet {
   /**
    * Emits when the sheet opens
    */
@@ -2369,11 +2369,11 @@ export declare interface MdSideSheet extends Components.MdSideSheet {
 
 @ProxyCmp({
   ssrAttributes: {"ariaLabelProp":"aria-label"},
-  defineCustomElementFn: defineMdSkeleton,
+  defineCustomElementFn: defineAwcSkeleton,
   inputs: ['animation', 'announce', 'ariaLabelProp', 'density', 'fullHeight', 'fullWidth', 'height', 'lines', 'variant', 'width']
 })
 @Component({
-  selector: 'md-skeleton',
+  selector: 'awc-skeleton',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2390,16 +2390,16 @@ export class MdSkeleton {
 }
 
 
-export declare interface MdSkeleton extends Components.MdSkeleton {}
+export declare interface MdSkeleton extends Components.AwcSkeleton {}
 
 
 @ProxyCmp({
   ssrAttributes: {"awcManagedValue":false,"sliderAriaLabel":"aria-label","ariaLabelStart":"label-start","ariaLabelEnd":"label-end"},
-  defineCustomElementFn: defineMdSlider,
+  defineCustomElementFn: defineAwcSlider,
   inputs: ['ariaLabelEnd', 'ariaLabelStart', 'awcManagedValue', 'controlled', 'density', 'disabled', 'fullHeight', 'icon', 'insetIcon', 'labeled', 'max', 'min', 'name', 'nameEnd', 'nameStart', 'orientation', 'range', 'size', 'sliderAriaLabel', 'step', 'stops', 'value', 'valueEnd', 'valueEndText', 'valueIndicator', 'valueStart', 'valueStartText', 'valueText', 'variant']
 })
 @Component({
-  selector: 'md-slider',
+  selector: 'awc-slider',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2417,45 +2417,45 @@ export class MdSlider {
 }
 
 
-import type { MdSliderValueDetail as IMdSliderMdSliderValueDetail } from '@awc-ui/core/dist/components';
-import type { MdSliderThumbDetail as IMdSliderMdSliderThumbDetail } from '@awc-ui/core/dist/components';
-import type { MdSliderDragDetail as IMdSliderMdSliderDragDetail } from '@awc-ui/core/dist/components';
+import type { MdSliderValueDetail as IAwcSliderMdSliderValueDetail } from '@awc-ui/core/dist/components';
+import type { MdSliderThumbDetail as IAwcSliderMdSliderThumbDetail } from '@awc-ui/core/dist/components';
+import type { MdSliderDragDetail as IAwcSliderMdSliderDragDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdSlider extends Components.MdSlider {
+export declare interface MdSlider extends Components.AwcSlider {
   /**
    * Fires continuously while the user drags or presses arrow keys.
    */
-  mdInput: EventEmitter<CustomEvent<IMdSliderMdSliderValueDetail>>;
+  mdInput: EventEmitter<CustomEvent<IAwcSliderMdSliderValueDetail>>;
   /**
    * Fires once when the user commits a value (pointer up, keyboard release, change event).
    */
-  mdChange: EventEmitter<CustomEvent<IMdSliderMdSliderValueDetail>>;
+  mdChange: EventEmitter<CustomEvent<IAwcSliderMdSliderValueDetail>>;
   /**
    * Fires when a slider thumb receives focus.
    */
-  mdFocus: EventEmitter<CustomEvent<IMdSliderMdSliderThumbDetail>>;
+  mdFocus: EventEmitter<CustomEvent<IAwcSliderMdSliderThumbDetail>>;
   /**
    * Fires when a slider thumb loses focus.
    */
-  mdBlur: EventEmitter<CustomEvent<IMdSliderMdSliderThumbDetail>>;
+  mdBlur: EventEmitter<CustomEvent<IAwcSliderMdSliderThumbDetail>>;
   /**
    * Fires when a drag/keyboard interaction begins.
    */
-  mdDragStart: EventEmitter<CustomEvent<IMdSliderMdSliderDragDetail>>;
+  mdDragStart: EventEmitter<CustomEvent<IAwcSliderMdSliderDragDetail>>;
   /**
    * Fires when a drag/keyboard interaction ends.
    */
-  mdDragEnd: EventEmitter<CustomEvent<IMdSliderMdSliderDragDetail>>;
+  mdDragEnd: EventEmitter<CustomEvent<IAwcSliderMdSliderDragDetail>>;
 }
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdSnackbar,
+  defineCustomElementFn: defineAwcSnackbar,
   inputs: ['action', 'autoHide', 'autoHideDuration', 'closeable', 'density', 'dismissLabel', 'message', 'open', 'politeness', 'position', 'stacked'],
   methods: ['show', 'whenClosed', 'hide']
 })
 @Component({
-  selector: 'md-snackbar',
+  selector: 'awc-snackbar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2473,7 +2473,7 @@ export class MdSnackbar {
 }
 
 
-export declare interface MdSnackbar extends Components.MdSnackbar {
+export declare interface MdSnackbar extends Components.AwcSnackbar {
   /**
    * Emits when the snackbar becomes visible
    */
@@ -2491,12 +2491,12 @@ export declare interface MdSnackbar extends Components.MdSnackbar {
 
 @ProxyCmp({
   ssrAttributes: {"data":false,"labels":false,"referenceAreas":false,"valueFormatter":false,"heightProp":"height"},
-  defineCustomElementFn: defineMdSparkline,
+  defineCustomElementFn: defineAwcSparkline,
   inputs: ['barWidth', 'color', 'cornerRadius', 'curve', 'data', 'heightProp', 'labels', 'lineWidth', 'markSize', 'max', 'min', 'noAnimation', 'referenceAreas', 'showMarks', 'showTooltip', 'valueFormatter', 'variant'],
   methods: ['refreshTheme', 'resize', 'getInstance']
 })
 @Component({
-  selector: 'md-sparkline',
+  selector: 'awc-sparkline',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2514,7 +2514,7 @@ export class MdSparkline {
 }
 
 
-export declare interface MdSparkline extends Components.MdSparkline {
+export declare interface MdSparkline extends Components.AwcSparkline {
 
   mdSparkClick: EventEmitter<CustomEvent<{ dataIndex: number; value: number | null }>>;
 
@@ -2523,11 +2523,11 @@ export declare interface MdSparkline extends Components.MdSparkline {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdSparklinePoint,
+  defineCustomElementFn: defineAwcSparklinePoint,
   inputs: ['label', 'value']
 })
 @Component({
-  selector: 'md-sparkline-point',
+  selector: 'awc-sparkline-point',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2544,15 +2544,15 @@ export class MdSparklinePoint {
 }
 
 
-export declare interface MdSparklinePoint extends Components.MdSparklinePoint {}
+export declare interface MdSparklinePoint extends Components.AwcSparklinePoint {}
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdSplitButton,
+  defineCustomElementFn: defineAwcSplitButton,
   inputs: ['controls', 'density', 'disabled', 'fullWidth', 'haspopup', 'icon', 'label', 'menuLabel', 'ripple', 'size', 'softDisabled', 'trailingChecked', 'trailingIcon', 'variant']
 })
 @Component({
-  selector: 'md-split-button',
+  selector: 'awc-split-button',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2570,7 +2570,7 @@ export class MdSplitButton {
 }
 
 
-export declare interface MdSplitButton extends Components.MdSplitButton {
+export declare interface MdSplitButton extends Components.AwcSplitButton {
   /**
    * Fired when the leading button is activated
    */
@@ -2583,11 +2583,11 @@ export declare interface MdSplitButton extends Components.MdSplitButton {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdStatusDot,
+  defineCustomElementFn: defineAwcStatusDot,
   inputs: ['density', 'inline', 'label', 'live', 'shape', 'size', 'state']
 })
 @Component({
-  selector: 'md-status-dot',
+  selector: 'awc-status-dot',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2604,15 +2604,15 @@ export class MdStatusDot {
 }
 
 
-export declare interface MdStatusDot extends Components.MdStatusDot {}
+export declare interface MdStatusDot extends Components.AwcStatusDot {}
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdStep,
+  defineCustomElementFn: defineAwcStep,
   inputs: ['accessibleName', 'active', 'completed', 'completedIcon', 'density', 'description', 'disabled', 'editable', 'error', 'errorIcon', 'errorText', 'hideActions', 'icon', 'label', 'optional', 'value']
 })
 @Component({
-  selector: 'md-step',
+  selector: 'awc-step',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2630,30 +2630,30 @@ export class MdStep {
 }
 
 
-export declare interface MdStep extends Components.MdStep {
+export declare interface MdStep extends Components.AwcStep {
   /**
    * Bubbled to the parent stepper, which decides whether the move is allowed.
-Internal coordination event — consumed (and stopped) by `md-stepper`.
+Internal coordination event — consumed (and stopped) by `awc-stepper`.
    */
   mdStepClick: EventEmitter<CustomEvent<{ index: number }>>;
   /**
-   * Continue pressed in this step's content panel. Consumed by `md-stepper`.
+   * Continue pressed in this step's content panel. Consumed by `awc-stepper`.
    */
   mdStepNext: EventEmitter<CustomEvent<{ index: number }>>;
   /**
-   * Back pressed in this step's content panel. Consumed by `md-stepper`.
+   * Back pressed in this step's content panel. Consumed by `awc-stepper`.
    */
   mdStepBack: EventEmitter<CustomEvent<{ index: number }>>;
 }
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdStepper,
+  defineCustomElementFn: defineAwcStepper,
   inputs: ['active', 'activeKey', 'autoComplete', 'backLabel', 'completedWord', 'currentWord', 'density', 'errorWord', 'finishLabel', 'indicator', 'label', 'lazy', 'loading', 'mode', 'nav', 'nextDisabled', 'nextLabel', 'ofWord', 'optionalWord', 'orientation', 'readonly', 'stepWord', 'variant'],
   methods: ['next', 'prev', 'goTo', 'reset']
 })
 @Component({
-  selector: 'md-stepper',
+  selector: 'awc-stepper',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2671,7 +2671,7 @@ export class MdStepper {
 }
 
 
-export declare interface MdStepper extends Components.MdStepper {
+export declare interface MdStepper extends Components.AwcStepper {
   /**
    * Fires BEFORE a user-driven step change commits (step click, built-in nav, or
 `next()`/`prev()`/`goTo()`). Cancelable: call `event.preventDefault()` to
@@ -2693,12 +2693,12 @@ yourself to commit authoritatively (e.g. after async validation).
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdSubMenuItem,
+  defineCustomElementFn: defineAwcSubMenuItem,
   inputs: ['badge', 'closeDelay', 'density', 'disabled', 'divider', 'gap', 'headline', 'openDelay', 'supportingText'],
   methods: ['collapse']
 })
 @Component({
-  selector: 'md-sub-menu-item',
+  selector: 'awc-sub-menu-item',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2716,7 +2716,7 @@ export class MdSubMenuItem {
 }
 
 
-export declare interface MdSubMenuItem extends Components.MdSubMenuItem {
+export declare interface MdSubMenuItem extends Components.AwcSubMenuItem {
   /**
    * Fires when the item row itself is clicked (not the submenu).
    */
@@ -2725,12 +2725,12 @@ export declare interface MdSubMenuItem extends Components.MdSubMenuItem {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdSwitch,
+  defineCustomElementFn: defineAwcSwitch,
   inputs: ['density', 'disabled', 'icons', 'name', 'required', 'selected', 'selectedIcon', 'showOnlySelectedIcon', 'softDisabled', 'unselectedIcon', 'value', 'valueMissingLabel'],
   methods: ['setFocus', 'getValidity', 'checkValidity', 'reportValidity', 'setCustomValidity']
 })
 @Component({
-  selector: 'md-switch',
+  selector: 'awc-switch',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2748,7 +2748,7 @@ export class MdSwitch {
 }
 
 
-export declare interface MdSwitch extends Components.MdSwitch {
+export declare interface MdSwitch extends Components.AwcSwitch {
   /**
    * Fires **before** the state changes. Call `event.preventDefault()` to
 block the internal toggle and manage state externally (controlled mode).
@@ -2777,9 +2777,9 @@ switch.addEventListener('mdChange', (e) => {
    * Fires when this control's validity CHANGES — never on every keystroke, and
 never for a re-publish that lands on the same state.
 
-`composed: false` is deliberate. Composites like md-select embed an
-md-text-field, and a composed event escapes that inner shadow root, so a
-listener on md-select would receive the inner field's event as well as the
+`composed: false` is deliberate. Composites like awc-select embed an
+awc-text-field, and a composed event escapes that inner shadow root, so a
+listener on awc-select would receive the inner field's event as well as the
 host's — two events, different payloads, for one logical control. Keeping
 it uncomposed means each component reports only for itself, while
 `bubbles: true` still lets a <form> or app root hear every control.
@@ -2789,11 +2789,11 @@ it uncomposed means each component reports only for itself, while
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdTab,
+  defineCustomElementFn: defineAwcTab,
   inputs: ['active', 'badge', 'controls', 'density', 'disabled', 'icon', 'inlineIcon', 'label', 'variant']
 })
 @Component({
-  selector: 'md-tab',
+  selector: 'awc-tab',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2811,7 +2811,7 @@ export class MdTab {
 }
 
 
-export declare interface MdTab extends Components.MdTab {
+export declare interface MdTab extends Components.AwcTab {
   /**
    * Emits when the tab is activated by click or keyboard
    */
@@ -2820,11 +2820,11 @@ export declare interface MdTab extends Components.MdTab {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdTabPanel,
+  defineCustomElementFn: defineAwcTabPanel,
   inputs: ['active']
 })
 @Component({
-  selector: 'md-tab-panel',
+  selector: 'awc-tab-panel',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2841,15 +2841,15 @@ export class MdTabPanel {
 }
 
 
-export declare interface MdTabPanel extends Components.MdTabPanel {}
+export declare interface MdTabPanel extends Components.AwcTabPanel {}
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdTabPanels,
+  defineCustomElementFn: defineAwcTabPanels,
   inputs: ['for', 'sizing']
 })
 @Component({
-  selector: 'md-tab-panels',
+  selector: 'awc-tab-panels',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2866,16 +2866,16 @@ export class MdTabPanels {
 }
 
 
-export declare interface MdTabPanels extends Components.MdTabPanels {}
+export declare interface MdTabPanels extends Components.AwcTabPanels {}
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdTable,
+  defineCustomElementFn: defineAwcTable,
   inputs: ['caption', 'columnTemplate', 'columns', 'density', 'empty', 'frozenHeader', 'hoverable', 'keepHeight', 'label', 'loading', 'loadingMode', 'loadingRows', 'minWidth', 'motion', 'noDividers', 'pinIcon', 'pinMode', 'rowCount', 'rowOffset', 'scrollbar', 'selection', 'sortBy', 'sortOrder', 'stickyFooter', 'stickyHeader', 'striped', 'summary'],
   methods: ['getSelection', 'selectAll', 'deselectAll', 'toggleSelectAll', 'setSort', 'pinColumn', 'setColumnVisibility', 'animateNextChange']
 })
 @Component({
-  selector: 'md-table',
+  selector: 'awc-table',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2893,18 +2893,18 @@ export class MdTable {
 }
 
 
-import type { MdTableSortState as IMdTableMdTableSortState } from '@awc-ui/core/dist/components';
-import type { MdTableSelectionState as IMdTableMdTableSelectionState } from '@awc-ui/core/dist/components';
+import type { MdTableSortState as IAwcTableMdTableSortState } from '@awc-ui/core/dist/components';
+import type { MdTableSelectionState as IAwcTableMdTableSelectionState } from '@awc-ui/core/dist/components';
 
-export declare interface MdTable extends Components.MdTable {
+export declare interface MdTable extends Components.AwcTable {
   /**
-   * Emitted when sort changes (after a `md-table-sort-label` is clicked).
+   * Emitted when sort changes (after a `awc-table-sort-label` is clicked).
    */
-  mdSortChange: EventEmitter<CustomEvent<IMdTableMdTableSortState>>;
+  mdSortChange: EventEmitter<CustomEvent<IAwcTableMdTableSortState>>;
   /**
    * Emitted whenever the row selection state changes.
    */
-  mdSelectionChange: EventEmitter<CustomEvent<IMdTableMdTableSelectionState>>;
+  mdSelectionChange: EventEmitter<CustomEvent<IAwcTableMdTableSelectionState>>;
   /**
    * Emits when a column is pinned/unpinned via `pinColumn`.
    */
@@ -2921,10 +2921,10 @@ export declare interface MdTable extends Components.MdTable {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdTableBody
+  defineCustomElementFn: defineAwcTableBody
 })
 @Component({
-  selector: 'md-table-body',
+  selector: 'awc-table-body',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2941,16 +2941,16 @@ export class MdTableBody {
 }
 
 
-export declare interface MdTableBody extends Components.MdTableBody {}
+export declare interface MdTableBody extends Components.AwcTableBody {}
 
 
 @ProxyCmp({
   ssrAttributes: {"colSpan":"colspan","rowSpan":"rowspan"},
-  defineCustomElementFn: defineMdTableCell,
+  defineCustomElementFn: defineAwcTableCell,
   inputs: ['align', 'colSpan', 'density', 'ellipsis', 'head', 'noPinIndicator', 'numeric', 'padding', 'pinIcon', 'rowSpan', 'scope', 'sticky', 'variant']
 })
 @Component({
-  selector: 'md-table-cell',
+  selector: 'awc-table-cell',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2967,15 +2967,15 @@ export class MdTableCell {
 }
 
 
-export declare interface MdTableCell extends Components.MdTableCell {}
+export declare interface MdTableCell extends Components.AwcTableCell {}
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdTableContainer,
+  defineCustomElementFn: defineAwcTableContainer,
   inputs: ['elevation', 'maxHeight', 'minHeight', 'shape', 'variant', 'vibrant']
 })
 @Component({
-  selector: 'md-table-container',
+  selector: 'awc-table-container',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -2992,15 +2992,15 @@ export class MdTableContainer {
 }
 
 
-export declare interface MdTableContainer extends Components.MdTableContainer {}
+export declare interface MdTableContainer extends Components.AwcTableContainer {}
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdTableExpandToggle,
+  defineCustomElementFn: defineAwcTableExpandToggle,
   inputs: ['buttonLabel', 'icon']
 })
 @Component({
-  selector: 'md-table-expand-toggle',
+  selector: 'awc-table-expand-toggle',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -3017,14 +3017,14 @@ export class MdTableExpandToggle {
 }
 
 
-export declare interface MdTableExpandToggle extends Components.MdTableExpandToggle {}
+export declare interface MdTableExpandToggle extends Components.AwcTableExpandToggle {}
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdTableFoot
+  defineCustomElementFn: defineAwcTableFoot
 })
 @Component({
-  selector: 'md-table-foot',
+  selector: 'awc-table-foot',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -3041,14 +3041,14 @@ export class MdTableFoot {
 }
 
 
-export declare interface MdTableFoot extends Components.MdTableFoot {}
+export declare interface MdTableFoot extends Components.AwcTableFoot {}
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdTableHead
+  defineCustomElementFn: defineAwcTableHead
 })
 @Component({
-  selector: 'md-table-head',
+  selector: 'awc-table-head',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -3065,16 +3065,16 @@ export class MdTableHead {
 }
 
 
-export declare interface MdTableHead extends Components.MdTableHead {}
+export declare interface MdTableHead extends Components.AwcTableHead {}
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdTablePagination,
+  defineCustomElementFn: defineAwcTablePagination,
   inputs: ['compact', 'count', 'density', 'disabled', 'labelAll', 'labelDisplayedRows', 'labelFirstPage', 'labelLastPage', 'labelNextPage', 'labelPreviousPage', 'labelRowsPerPage', 'page', 'rowsPerPage', 'rowsPerPageOptions', 'showFirstLast'],
   methods: ['goToPage', 'setRowsPerPage']
 })
 @Component({
-  selector: 'md-table-pagination',
+  selector: 'awc-table-pagination',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -3092,7 +3092,7 @@ export class MdTablePagination {
 }
 
 
-export declare interface MdTablePagination extends Components.MdTablePagination {
+export declare interface MdTablePagination extends Components.AwcTablePagination {
   /**
    * Fired when the user changes the page.
    */
@@ -3105,12 +3105,12 @@ export declare interface MdTablePagination extends Components.MdTablePagination 
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdTableRow,
+  defineCustomElementFn: defineAwcTableRow,
   inputs: ['clickable', 'disabled', 'expandable', 'expanded', 'highlight', 'rowgroup', 'selectable', 'selected', 'value'],
   methods: ['toggle']
 })
 @Component({
-  selector: 'md-table-row',
+  selector: 'awc-table-row',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -3128,13 +3128,13 @@ export class MdTableRow {
 }
 
 
-export declare interface MdTableRow extends Components.MdTableRow {
+export declare interface MdTableRow extends Components.AwcTableRow {
   /**
    * Fired when the user clicks (or Enter/Space-activates) the row.
    */
   mdRowClick: EventEmitter<CustomEvent<{ value: string; row: HTMLElement }>>;
   /**
-   * Fired when the `selected` state changes (used by `<md-table>` for
+   * Fired when the `selected` state changes (used by `<awc-table>` for
 selection coordination).
    */
   mdRowSelectionChange: EventEmitter<CustomEvent<{ selected: boolean; value: string }>>;
@@ -3146,11 +3146,11 @@ selection coordination).
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdTableSortLabel,
+  defineCustomElementFn: defineAwcTableSortLabel,
   inputs: ['active', 'column', 'defaultOrder', 'density', 'disabled', 'icon', 'iconPosition', 'inactiveIcon', 'order', 'sortedAscendingLabel', 'sortedDescendingLabel']
 })
 @Component({
-  selector: 'md-table-sort-label',
+  selector: 'awc-table-sort-label',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -3168,7 +3168,7 @@ export class MdTableSortLabel {
 }
 
 
-export declare interface MdTableSortLabel extends Components.MdTableSortLabel {
+export declare interface MdTableSortLabel extends Components.AwcTableSortLabel {
   /**
    * Fired when the user requests to sort by this column.
    */
@@ -3177,11 +3177,11 @@ export declare interface MdTableSortLabel extends Components.MdTableSortLabel {
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdTableToolbar,
+  defineCustomElementFn: defineAwcTableToolbar,
   inputs: ['autoBind', 'compact', 'density', 'headline', 'labelSelected', 'numSelected', 'supportingText']
 })
 @Component({
-  selector: 'md-table-toolbar',
+  selector: 'awc-table-toolbar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -3198,17 +3198,17 @@ export class MdTableToolbar {
 }
 
 
-export declare interface MdTableToolbar extends Components.MdTableToolbar {}
+export declare interface MdTableToolbar extends Components.AwcTableToolbar {}
 
 
 @ProxyCmp({
   ssrAttributes: {"ariaLabelProp":"aria-label"},
-  defineCustomElementFn: defineMdTabs,
+  defineCustomElementFn: defineAwcTabs,
   inputs: ['activeTabIndex', 'ariaLabelProp', 'divider', 'tabWidth', 'variant', 'width'],
   methods: ['selectTab']
 })
 @Component({
-  selector: 'md-tabs',
+  selector: 'awc-tabs',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -3226,7 +3226,7 @@ export class MdTabs {
 }
 
 
-export declare interface MdTabs extends Components.MdTabs {
+export declare interface MdTabs extends Components.AwcTabs {
   /**
    * Emits when the active tab changes
    */
@@ -3236,12 +3236,12 @@ export declare interface MdTabs extends Components.MdTabs {
 
 @ProxyCmp({
   ssrAttributes: {"inputMode":"inputmode","enterKeyHint":"enterkeyhint","autoCapitalize":"autocapitalize","readOnly":"readonly","formatter":false,"parser":false},
-  defineCustomElementFn: defineMdTextField,
+  defineCustomElementFn: defineAwcTextField,
   inputs: ['appearFocused', 'autoCapitalize', 'autocomplete', 'chipsWrap', 'clearable', 'debounce', 'density', 'disabled', 'enterKeyHint', 'error', 'errorText', 'focusBorderWidth', 'formatOn', 'formatter', 'hidePasswordLabel', 'inputAriaAutocomplete', 'inputExpanded', 'inputMode', 'inputRole', 'label', 'max', 'maxLength', 'min', 'minLength', 'multiline', 'name', 'parser', 'passwordToggle', 'pattern', 'placeholder', 'prefixText', 'readOnly', 'required', 'reserveSupportingSpace', 'restrict', 'rows', 'showPasswordLabel', 'speechLang', 'speechToText', 'spellcheck', 'step', 'suffixText', 'supportingText', 'throttle', 'type', 'value', 'variant'],
   methods: ['setFocus', 'select', 'getInputElement', 'getValidity', 'setCustomValidity', 'checkValidity', 'reportValidity']
 })
 @Component({
-  selector: 'md-text-field',
+  selector: 'awc-text-field',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -3259,7 +3259,7 @@ export class MdTextField {
 }
 
 
-export declare interface MdTextField extends Components.MdTextField {
+export declare interface MdTextField extends Components.AwcTextField {
 
   mdInput: EventEmitter<CustomEvent<string>>;
 
@@ -3278,9 +3278,9 @@ export declare interface MdTextField extends Components.MdTextField {
    * Fires when this control's validity CHANGES — never on every keystroke, and
 never for a re-publish that lands on the same state.
 
-`composed: false` is deliberate. Composites like md-select embed an
-md-text-field, and a composed event escapes that inner shadow root, so a
-listener on md-select would receive the inner field's event as well as the
+`composed: false` is deliberate. Composites like awc-select embed an
+awc-text-field, and a composed event escapes that inner shadow root, so a
+listener on awc-select would receive the inner field's event as well as the
 host's — two events, different payloads, for one logical control. Keeping
 it uncomposed means each component reports only for itself, while
 `bubbles: true` still lets a <form> or app root hear every control.
@@ -3291,12 +3291,12 @@ it uncomposed means each component reports only for itself, while
 
 @ProxyCmp({
   ssrAttributes: {"awcManagedValue":false},
-  defineCustomElementFn: defineMdTimePicker,
+  defineCustomElementFn: defineAwcTimePicker,
   inputs: ['amLabel', 'awcManagedValue', 'cancelLabel', 'density', 'disabled', 'error', 'errorText', 'format', 'headline', 'headlineDialLabel', 'headlineInputLabel', 'hideTrigger', 'hourLabel', 'label', 'max', 'min', 'minuteLabel', 'minuteStep', 'name', 'okLabel', 'open', 'orientation', 'periodLabel', 'periodLayout', 'pmLabel', 'rangeOutsideLabel', 'rangeOverflowLabel', 'rangeUnderflowLabel', 'required', 'reserveSupportingSpace', 'responsive', 'supportingText', 'toggleDialLabel', 'toggleInputLabel', 'value', 'valueMissingLabel', 'variant'],
   methods: ['show', 'hide', 'checkValidity', 'reportValidity', 'getValidity']
 })
 @Component({
-  selector: 'md-time-picker',
+  selector: 'awc-time-picker',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -3314,10 +3314,10 @@ export class MdTimePicker {
 }
 
 
-import type { MdTimePickerChangeDetail as IMdTimePickerMdTimePickerChangeDetail } from '@awc-ui/core/dist/components';
-import type { MdTimePickerModeChangeDetail as IMdTimePickerMdTimePickerModeChangeDetail } from '@awc-ui/core/dist/components';
+import type { MdTimePickerChangeDetail as IAwcTimePickerMdTimePickerChangeDetail } from '@awc-ui/core/dist/components';
+import type { MdTimePickerModeChangeDetail as IAwcTimePickerMdTimePickerModeChangeDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdTimePicker extends Components.MdTimePicker {
+export declare interface MdTimePicker extends Components.AwcTimePicker {
   /**
    * Emitted when the user confirms the chosen time (OK button, or
 Enter inside the HH/MM fields while the buffers are valid).
@@ -3328,7 +3328,7 @@ The detail bundle includes both the human-friendly `value` and
 three industry-standard ISO / Date representations so
 downstream code never has to re-format the time itself.
    */
-  mdChange: EventEmitter<CustomEvent<IMdTimePickerMdTimePickerChangeDetail>>;
+  mdChange: EventEmitter<CustomEvent<IAwcTimePickerMdTimePickerChangeDetail>>;
   /**
    * Emitted on every intermediate change while the dialog is
 open — dial drag, dial-mode keyboard typing, AM/PM toggle,
@@ -3336,12 +3336,12 @@ and input-variant keystrokes that produce a valid HH:MM.
 
 Mirrors the HTML `input` event semantics ("fires for every
 user-driven mutation") and matches the pattern used by
-`md-date-picker` / `md-text-field`. Use `mdInput` for live
+`awc-date-picker` / `awc-text-field`. Use `mdInput` for live
 previews and `mdChange` for the final commit. The detail
 shape is identical to `mdChange` so a previewer can read the
 same fields regardless of which event arrived.
    */
-  mdInput: EventEmitter<CustomEvent<IMdTimePickerMdTimePickerChangeDetail>>;
+  mdInput: EventEmitter<CustomEvent<IAwcTimePickerMdTimePickerChangeDetail>>;
   /**
    * Emitted when the picker opens.
    */
@@ -3361,14 +3361,14 @@ analytics or sibling UI react to the variant change (e.g.
 announce the new mode to screen readers, or resize a hosting
 dialog wrapper).
    */
-  mdModeChange: EventEmitter<CustomEvent<IMdTimePickerMdTimePickerModeChangeDetail>>;
+  mdModeChange: EventEmitter<CustomEvent<IAwcTimePickerMdTimePickerModeChangeDetail>>;
   /**
    * Fires when this control's validity CHANGES — never on every keystroke, and
 never for a re-publish that lands on the same state.
 
-`composed: false` is deliberate. Composites like md-select embed an
-md-text-field, and a composed event escapes that inner shadow root, so a
-listener on md-select would receive the inner field's event as well as the
+`composed: false` is deliberate. Composites like awc-select embed an
+awc-text-field, and a composed event escapes that inner shadow root, so a
+listener on awc-select would receive the inner field's event as well as the
 host's — two events, different payloads, for one logical control. Keeping
 it uncomposed means each component reports only for itself, while
 `bubbles: true` still lets a <form> or app root hear every control.
@@ -3379,12 +3379,12 @@ it uncomposed means each component reports only for itself, while
 
 @ProxyCmp({
   ssrAttributes: {"ariaLabelProp":"aria-label"},
-  defineCustomElementFn: defineMdToolbar,
+  defineCustomElementFn: defineAwcToolbar,
   inputs: ['alignment', 'ariaLabelProp', 'ariaLabelledby', 'color', 'containerSemantics', 'density', 'layout', 'variant'],
   methods: ['setFocus']
 })
 @Component({
-  selector: 'md-toolbar',
+  selector: 'awc-toolbar',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -3401,16 +3401,16 @@ export class MdToolbar {
 }
 
 
-export declare interface MdToolbar extends Components.MdToolbar {}
+export declare interface MdToolbar extends Components.AwcToolbar {}
 
 
 @ProxyCmp({
-  defineCustomElementFn: defineMdTooltip,
+  defineCustomElementFn: defineAwcTooltip,
   inputs: ['anchor', 'autoPosition', 'crossOffset', 'density', 'disabled', 'hideDelay', 'offset', 'open', 'position', 'showDelay', 'subhead', 'text', 'variant'],
   methods: ['show', 'hide']
 })
 @Component({
-  selector: 'md-tooltip',
+  selector: 'awc-tooltip',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -3428,11 +3428,11 @@ export class MdTooltip {
 }
 
 
-export declare interface MdTooltip extends Components.MdTooltip {
+export declare interface MdTooltip extends Components.AwcTooltip {
   /**
    * Emits when the tooltip becomes visible. `bubbles:false` + `composed:false` keep it
 from crossing the shadow boundary and retargeting onto an embedding host (the repo's
-documented composed-event-leak class — see md-date-picker's swallow guards).
+documented composed-event-leak class — see awc-date-picker's swallow guards).
    */
   mdOpen: EventEmitter<CustomEvent<void>>;
   /**
@@ -3444,12 +3444,12 @@ documented composed-event-leak class — see md-date-picker's swallow guards).
 
 @ProxyCmp({
   ssrAttributes: {"items":["items","json"],"value":false},
-  defineCustomElementFn: defineMdTransferList,
+  defineCustomElementFn: defineAwcTransferList,
   inputs: ['countTemplate', 'density', 'disabled', 'emptyIcon', 'emptyText', 'items', 'moveAllLeftIcon', 'moveAllLeftLabel', 'moveAllRightIcon', 'moveAllRightLabel', 'moveLeftIcon', 'moveLeftLabel', 'moveRightIcon', 'moveRightLabel', 'searchIcon', 'searchable', 'showSelectAll', 'singleStepOnly', 'sourceSearchPlaceholder', 'sourceTitle', 'targetSearchPlaceholder', 'targetTitle', 'value'],
   methods: ['moveSelectedRight', 'moveSelectedLeft']
 })
 @Component({
-  selector: 'md-transfer-list',
+  selector: 'awc-transfer-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<ng-content></ng-content>',
   // eslint-disable-next-line @angular-eslint/no-inputs-metadata-property
@@ -3467,7 +3467,7 @@ export class MdTransferList {
 }
 
 
-export declare interface MdTransferList extends Components.MdTransferList {
+export declare interface MdTransferList extends Components.AwcTransferList {
   /**
    * Fires on every change to the target value.
    */

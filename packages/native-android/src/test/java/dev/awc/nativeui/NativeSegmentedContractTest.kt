@@ -16,9 +16,9 @@ class NativeSegmentedContractTest {
     }
     @Test fun scopedChangeRetainsExactArrayShapeAndTypedValues() {
         val values=listOf("same","same","")
-        val event=AWCActionEvent("mdChange","md-segmented-button-set",mapOf("values" to values),rawDetail=values)
+        val event=AWCActionEvent("mdChange","awc-segmented-button-set",mapOf("values" to values),rawDetail=values)
         assertSame(values,event.rawDetail);assertEquals(values,event.segmentedSelectionValues)
-        assertNull(AWCActionEvent("mdChange","md-button",mapOf("selected" to true)).segmentedSelectionValues)
+        assertNull(AWCActionEvent("mdChange","awc-button",mapOf("selected" to true)).segmentedSelectionValues)
     }
     @Test fun parentDensityClassesAndLocalInsetTokenFollowTheSourceCascade() {
         for(rung in 0 downTo -4) {

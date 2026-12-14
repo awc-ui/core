@@ -56,13 +56,13 @@ private class ChartDataChild(val kind: String) {
 @Composable internal fun NativeChartDataNode(tag: String, properties: Props, slot: Slot?) {
     val child = remember(tag) { ChartDataChild(tag) }
     SideEffect { child.properties = properties }
-    if (tag != "md-pie-slice" || slot == null) {
+    if (tag != "awc-pie-slice" || slot == null) {
         SideEffect { child.children = emptyList() }
         Layout(content = {}, modifier = Modifier.layoutId(child).clearAndSetSemantics {}) { _, _ -> layout(0, 0) {} }
         return
     }
     SubcomposeLayout(modifier = Modifier.layoutId(child).clearAndSetSemantics {}) {
-        val markers = subcompose("children") { slot("") }.filter { (it.layoutId as? ChartDataChild)?.kind == "md-pie-slice" }
+        val markers = subcompose("children") { slot("") }.filter { (it.layoutId as? ChartDataChild)?.kind == "awc-pie-slice" }
         val measured = markers.map { it.measure(Constraints.fixed(0, 0)) }
         // Structural changes are observable too, even though every descriptor measures zero pixels.
         val nested = markers.map { it.layoutId as ChartDataChild }
@@ -73,13 +73,13 @@ private class ChartDataChild(val kind: String) {
 
 @Composable internal fun NativeChartWithDataChildren(tag: String, properties: Props, emit: EventSink, slot: Slot?) {
     if (slot == null) { NativeChartView(tag, properties, emit); return }
-    val kind = if (tag == "md-pie-chart") "md-pie-slice" else "md-sparkline-point"
+    val kind = if (tag == "awc-pie-chart") "awc-pie-slice" else "awc-sparkline-point"
     SubcomposeLayout { constraints ->
         val markers = subcompose("data") { slot("") }.filter { (it.layoutId as? ChartDataChild)?.kind == kind }
         // Resolve recursive descendants after measuring their data-only layouts; reads below track retained edits.
         val dataNodes = markers.map { it.measure(Constraints.fixed(0, 0)) }
         val children = markers.map { it.layoutId as ChartDataChild }
-        val resolved = if (tag == "md-pie-chart") awcPiePropertiesWithSliceChildren(properties, children.map { it.pieNode() })
+        val resolved = if (tag == "awc-pie-chart") awcPiePropertiesWithSliceChildren(properties, children.map { it.pieNode() })
             else awcSparklinePropertiesWithPointChildren(properties, children.map { it.properties })
         val charts = subcompose("chart") { NativeChartView(tag, resolved, emit, slot) }.map { it.measure(constraints) }
         layout(charts.maxOfOrNull { it.width } ?: 0, charts.maxOfOrNull { it.height } ?: 0) {

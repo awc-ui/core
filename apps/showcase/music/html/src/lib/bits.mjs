@@ -146,7 +146,7 @@ export function trackRow(t, locale, track, { index, showArtist = true, showAlbum
     }
     <span class="track-row__time">${clockText(track.durationSec)}</span>
     <span class="row">
-      <md-icon-button${attrs({
+      <awc-icon-button${attrs({
         class: 'track-row__like',
         'data-like-track': track.id,
         toggle: true,
@@ -161,14 +161,14 @@ export function trackRow(t, locale, track, { index, showArtist = true, showAlbum
         'data-label-unlike': `${t('music.action.unlike')}: ${track.title}`,
         'data-msg-liked': t('music.msg.liked', { name: track.title }),
         'data-msg-unliked': t('music.msg.unliked', { name: track.title }),
-      })}></md-icon-button>
-      <md-icon-button${attrs({
+      })}></awc-icon-button>
+      <awc-icon-button${attrs({
         class: 'track-row__play',
         icon: 'play_arrow',
         size: 'sm',
         'aria-label': `${t('music.action.play')}: ${track.title}`,
         'data-play': track.id,
-      })}></md-icon-button>
+      })}></awc-icon-button>
     </span>
   </div>`;
 }

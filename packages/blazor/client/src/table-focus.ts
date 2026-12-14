@@ -9,7 +9,7 @@ export interface TableRowFocus {
 
 export function captureTableRowFocus(host: HTMLElement, active: Element | null): TableRowFocus | undefined {
   if (!active) return;
-  const row = active.closest<HTMLElement>("md-table-body > md-table-row");
+  const row = active.closest<HTMLElement>("awc-table-body > awc-table-row");
   if (!row?.parentElement || !host.contains(row)) return;
   return { row, index: Array.from(row.parentElement.children).indexOf(row), kind: active.localName };
 }
@@ -18,8 +18,8 @@ const readyAttribute = "data-awc-motion-ready";
 const disabled = "[disabled],[aria-disabled=true]";
 
 function rowControl(table: HTMLElement, original: TableRowFocus): HTMLElement | null | undefined {
-  if (original.kind !== "md-table-expand-toggle" && original.kind !== "md-checkbox") return;
-  const body = Array.from(table.children).find(child => child.localName === "md-table-body");
+  if (original.kind !== "awc-table-expand-toggle" && original.kind !== "awc-checkbox") return;
+  const body = Array.from(table.children).find(child => child.localName === "awc-table-body");
   if (!body) return;
   const rows = Array.from(body.children);
   const pivot = Math.min(original.index, rows.length);
@@ -28,15 +28,15 @@ function rowControl(table: HTMLElement, original: TableRowFocus): HTMLElement | 
       .find(child => child.localName === original.kind) as HTMLElement | undefined;
     if (!control || control.matches(disabled)) continue;
     if (!control.hasAttribute(readyAttribute)) return null;
-    const target = original.kind === "md-table-expand-toggle"
-      ? control.shadowRoot?.querySelector<HTMLElement>("md-icon-button") : control;
+    const target = original.kind === "awc-table-expand-toggle"
+      ? control.shadowRoot?.querySelector<HTMLElement>("awc-icon-button") : control;
     if (!target?.hasAttribute(readyAttribute)) return null;
     if (!target.matches(disabled) && target.tabIndex >= 0) return target;
   }
 }
 
 function pagerControl(host: HTMLElement): HTMLElement | undefined {
-  const pager = Array.from(host.children).find(child => child.localName === "md-table-pagination");
+  const pager = Array.from(host.children).find(child => child.localName === "awc-table-pagination");
   const next = pager?.shadowRoot?.querySelector<HTMLElement>('[part="next-button"]');
   const previous = pager?.shadowRoot?.querySelector<HTMLElement>('[part="prev-button"]');
   return [next, previous].find(button => button && button.tabIndex >= 0 && !button.matches(disabled)) ?? undefined;

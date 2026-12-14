@@ -1,4 +1,4 @@
-// Postbuild: Angular prerenders the app to inert <md-*> tags. Run the AWC UI
+// Postbuild: Angular prerenders the app to inert <awc-*> tags. Run the AWC UI
 // hydrate module over each built HTML file to inject Declarative Shadow DOM —
 // the same primitive as the Nuxt/SvelteKit/Astro hooks, applied to Angular's
 // prerendered output.
@@ -17,7 +17,7 @@ for (const f of readdirSync(browserDir)) {
   if (!f.endsWith('.html')) continue;
   const p = join(browserDir, f);
   const html = readFileSync(p, 'utf8');
-  if (!html.includes('<md-')) continue;
+  if (!html.includes('<awc-')) continue;
   const { html: hydrated } = await renderToString(html, {
     fullDocument: html.includes('<html'),
     serializeShadowRoot: 'declarative-shadow-dom',

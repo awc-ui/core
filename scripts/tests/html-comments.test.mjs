@@ -88,12 +88,12 @@ test('SSR removes only light-DOM Stencil markers and preserves hydration boundar
   const source = `<!doctype html><html><head><script>
     const annotation = '<!--r.99-->';
     const boundary = '</template><template>';
-    </script></head><body><!--container--><md-button s-id="1" data-marker="<!--r.98-->">
+    </script></head><body><!--container--><awc-button s-id="1" data-marker="<!--r.98-->">
     <!--r.1--><TEMPLATE shadowrootmode="open"><!--r.2--><span c-id="2.0.1"><!--t.2.0.1-->Shadow</span>
       <template><!--r.3--></template>
     </TEMPLATE><!--t.1.0.1-->Light
     <template><!--r.4--></template><!--r.5-->
-    </md-button><!--ngetn--><!--ngtns--><!--ng-container--><!--r.not-a-marker-->
+    </awc-button><!--ngetn--><!--ngtns--><!--ng-container--><!--r.not-a-marker-->
     <textarea><!--r.6--></textarea>&lt;!--r.7--&gt;</body></html>`;
   const result = stripLightDomAnnotations(source);
   assert.deepEqual(comments(result).sort(), [

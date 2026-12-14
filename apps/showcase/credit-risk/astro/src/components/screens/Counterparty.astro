@@ -2,8 +2,8 @@
 /**
  * Screen 3 — counterparty detail. Two rungs down.
  *
- * Facilities, rating history and the group tree, behind tabs. `md-tabs` and
- * `md-tab-panels` handle their own selection entirely inside the components —
+ * Facilities, rating history and the group tree, behind tabs. `awc-tabs` and
+ * `awc-tab-panels` handle their own selection entirely inside the components —
  * no host state, in any framework — so this is one of the places where the
  * Astro build and the React build are line-for-line the same idea.
  */
@@ -114,20 +114,20 @@ const pdSeries = history.map((o) => o.pd);
 </section>
 
 <Panel>
-  <md-tabs id={tabsId} aria-label={t('nav.label')} variant="primary" tab-width="auto" divider="full">
-    <md-tab label={t('nav.facilities')} icon="account_balance_wallet" inline-icon></md-tab>
-    <md-tab label={t('rating.history')} icon="timeline" inline-icon></md-tab>
-    <md-tab label={t('nav.groups')} icon="account_tree" inline-icon></md-tab>
-  </md-tabs>
+  <awc-tabs id={tabsId} aria-label={t('nav.label')} variant="primary" tab-width="auto" divider="full">
+    <awc-tab label={t('nav.facilities')} icon="account_balance_wallet" inline-icon></awc-tab>
+    <awc-tab label={t('rating.history')} icon="timeline" inline-icon></awc-tab>
+    <awc-tab label={t('nav.groups')} icon="account_tree" inline-icon></awc-tab>
+  </awc-tabs>
 
-  <md-tab-panels for={tabsId} sizing="stable">
-    <md-tab-panel>
+  <awc-tab-panels for={tabsId} sizing="stable">
+    <awc-tab-panel>
       <FacilityTable locale={locale} counterpartyId={cp.id} />
-    </md-tab-panel>
+    </awc-tab-panel>
 
-    <md-tab-panel>
+    <awc-tab-panel>
       <div class="stack">
-        <md-line-chart
+        <awc-line-chart
           {...props({ series: [{ label: t('table.pd'), data: pdSeries }] })}
           data-chart={chartConfig({
             xAxis: { data: history.map((o) => o.quarter), scale: 'category' },
@@ -144,11 +144,11 @@ const pdSeries = history.map((o) => o.pd);
           label={t('rating.history')}
           subtitle={t('rating.historyHint', { quarter: REPORTING_QUARTER })}
           summary={t('chart.summary.line', { label: t('rating.history'), count: 1 })}
-        ></md-line-chart>
+        ></awc-line-chart>
         <div class="row">
           {
             history.map((observation) => (
-              <md-chip
+              <awc-chip
                 variant="assist"
                 appearance="outlined"
                 label={`${observation.quarter} · ${t(`rating.${observation.label}`)}`}
@@ -158,9 +158,9 @@ const pdSeries = history.map((o) => o.pd);
           }
         </div>
       </div>
-    </md-tab-panel>
+    </awc-tab-panel>
 
-    <md-tab-panel>
+    <awc-tab-panel>
       {
         tree ? (
           <div class="stack">
@@ -190,7 +190,7 @@ const pdSeries = history.map((o) => o.pd);
                 <dd>{t.formatPercent(tree.totals.weightedAvgPd, { maximumFractionDigits: 2 })}</dd>
               </div>
             </dl>
-            <md-organization-chart
+            <awc-organization-chart
               {...props({ nodes: orgNodes })}
               label={t('screen.groups.title')}
               expand-label={t('action.expand')}
@@ -204,6 +204,6 @@ const pdSeries = history.map((o) => o.pd);
           </div>
         )
       }
-    </md-tab-panel>
-  </md-tab-panels>
+    </awc-tab-panel>
+  </awc-tab-panels>
 </Panel>

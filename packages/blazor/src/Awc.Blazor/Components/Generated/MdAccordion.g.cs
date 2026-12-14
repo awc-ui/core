@@ -3,7 +3,7 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// **Progressive disclosure for a set of sections.** Groups <c>md-accordion-item</c>
+/// **Progressive disclosure for a set of sections.** Groups <c>awc-accordion-item</c>
 /// children, coordinates which are expanded, wires their heading level and panel
 /// roles, and adds optional drag/keyboard reordering plus a draggable floating
 /// panel mode.
@@ -77,7 +77,7 @@ public sealed partial class MdAccordion : global::Awc.Blazor.Components.MdInputB
     /// <summary>
     /// <para>Motion preset applied when items expand and collapse. The prop
     /// is reflected so the item CSS can pick it up via
-    /// <c>:host-context(md-accordion[transition="…"])</c>.</para>
+    /// <c>:host-context(awc-accordion[transition="…"])</c>.</para>
     /// <list type="bullet">
     /// <item><description><c>expressive</c> (default) — full MD3 Expressive choreography: asymmetric easing (decelerate-on-open, accelerate-on-close), spring-spatial chevron rotation, container shape &amp; elevation morph, leading-icon FILL-axis swap. Use for hero surfaces, settings shells, anything that wants to feel premium.</description></item>
     /// <item><description><c>standard</c> — MD3 standard easing (symmetric <c>emphasized</c>) with no spring overshoot. Container morph still happens. The "neutral" preset — good default for dense product UI.</description></item>
@@ -101,7 +101,7 @@ public sealed partial class MdAccordion : global::Awc.Blazor.Components.MdInputB
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-accordion";
+    internal override string InteractiveOnlyTag => "awc-accordion";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json, bool error, string errorText)
     {
@@ -148,7 +148,7 @@ public sealed partial class MdAccordion : global::Awc.Blazor.Components.MdInputB
     };
 }
 
-/// <summary>The values Core accepts for the property <c>region</c> of <c>md-accordion</c>.</summary>
+/// <summary>The values Core accepts for the property <c>region</c> of <c>awc-accordion</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -164,7 +164,7 @@ public enum MdAccordionRegion
     Never,
 }
 
-/// <summary>The values Core accepts for the property <c>transition</c> of <c>md-accordion</c>.</summary>
+/// <summary>The values Core accepts for the property <c>transition</c> of <c>awc-accordion</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -186,7 +186,7 @@ public enum MdAccordionTransition
     Standard,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-accordion</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-accordion</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

@@ -76,7 +76,7 @@ const priceFormatter = computed(() => {
 
     <Panel>
       <div class="instrument-head">
-        <md-avatar :initials="instrument.initials" size="large"></md-avatar>
+        <awc-avatar :initials="instrument.initials" size="large"></awc-avatar>
         <div class="stack">
           <span class="strong">{{ instrument.ticker }}</span>
           <span class="muted">
@@ -111,7 +111,7 @@ const priceFormatter = computed(() => {
 
     <Panel :title="t('banking.panel.performance')">
       <Chart
-        tag="md-area-chart"
+        tag="awc-area-chart"
         class="chart-lg"
         :series="[{ id: instrument.id, label: instrument.ticker, data: instrument.history.map((p) => p.price) }]"
         :x-axis="{ data: instrument.history.map((p) => t.formatDate(p.date, 'short')), scale: 'category' }"
@@ -154,8 +154,8 @@ const priceFormatter = computed(() => {
     <Panel :title="t('banking.panel.tradeHistory')">
       <template #actions><Count :value="trades.length" /></template>
       <EmptyState v-if="trades.length === 0" :message="t('banking.empty.trades')" />
-      <md-list v-else :label="t('banking.panel.tradeHistory')" interaction-mode="multi-action" list-style="segmented">
-        <md-list-item
+      <awc-list v-else :label="t('banking.panel.tradeHistory')" interaction-mode="multi-action" list-style="segmented">
+        <awc-list-item
           v-for="trade in trades"
           :key="trade.id"
           :headline="t.formatDate(trade.date, 'medium')"
@@ -168,8 +168,8 @@ const priceFormatter = computed(() => {
             <StateChip :label-key="trade.statusKey" :color="tradeStatusColor[trade.status]" />
             <Money :value="trade.amountEur" />
           </span>
-        </md-list-item>
-      </md-list>
+        </awc-list-item>
+      </awc-list>
     </Panel>
   </Screen>
 </template>

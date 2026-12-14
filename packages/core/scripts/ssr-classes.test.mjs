@@ -6,8 +6,8 @@ import { mergeSsrClasses } from '../ssr/classes-internal.mjs';
 import { createSvelteHydration } from '../ssr/sveltekit.mjs';
 
 const { JSDOM } = createRequire(import.meta.url)('jsdom');
-function fixture(tag = 'md-card', state = 'outlined') {
-  const dom = new JSDOM(`<!doctype html><style>${tag}:not(.hydrated){visibility:hidden}</style><${tag} s-id="1" class="old-app ${tag} ${tag}--${state} sc-${tag}-h sc-${tag} hydrated"></${tag}>`, { pretendToBeVisual: true });
+function fixture(tag = 'awc-card', state = 'outlined') {
+  const dom = new JSDOM(`<!doctype html><style>${tag}:not(.hydrated){visibility:hidden}</style><${tag} s-id="1" class="old-app ${tag.replace('awc-', 'md-')} ${tag.replace('awc-', 'md-')}--${state} sc-${tag}-h sc-${tag} hydrated"></${tag}>`, { pretendToBeVisual: true });
   const element = dom.window.document.querySelector(tag);
   element.attachShadow({ mode: 'open' }).innerHTML = '<span>Server content</span>';
   return { dom, element, document: dom.window.document, flush: () => new Promise(resolve => dom.window.queueMicrotask(resolve)) };
@@ -49,7 +49,7 @@ test('framework class replacement preserves native DSD visibility and keeps the 
     await f.flush();
     assert.equal(f.dom.window.getComputedStyle(f.element).visibility, 'visible');
     assert(f.element.classList.contains('md-card--outlined'));
-    assert(f.element.classList.contains('sc-md-card-h'));
+    assert(f.element.classList.contains('sc-awc-card-h'));
     assert(f.element.classList.contains('new-app'));
     assert(!f.element.classList.contains('old-app'));
     finish();
@@ -90,7 +90,7 @@ test('runtime-first loading keeps classes during framework claim even after s-id
 });
 
 test('a real component state update during claim replaces the baseline rather than replaying selected state', async () => {
-  const f = fixture('md-button', 'selected');
+  const f = fixture('awc-button', 'selected');
   try {
     const finish = preserveSsrClasses(f.document);
     f.element.classList.remove('md-button--selected');
@@ -121,7 +121,7 @@ test('disconnected SSR hosts are released and cannot receive stale class repairs
 test('unrendered custom elements and framework-owned class names are not promoted into hydrated content', () => {
   const f = fixture();
   try {
-    const empty = f.document.createElement('md-card');
+    const empty = f.document.createElement('awc-card');
     empty.setAttribute('s-id', '2');
     empty.className = 'new-app';
     f.document.body.append(empty);
@@ -155,7 +155,7 @@ test('Svelte restore merges reserved classes without discarding application chan
 
 
 test('Svelte restoration does not replay stale selected state after a component rendered during claim', async () => {
-  const f = fixture('md-button', 'selected');
+  const f = fixture('awc-button', 'selected');
   try {
     const lifecycle = createSvelteHydration();
     lifecycle.capture(f.document);
@@ -169,7 +169,7 @@ test('Svelte restoration does not replay stale selected state after a component 
 });
 
 test('Svelte restore does not replay consumed ownership annotations or removed props after runtime-first adoption', () => {
-  const f = fixture('md-switch', 'selected');
+  const f = fixture('awc-switch', 'selected');
   try {
     f.element.setAttribute('selected', '');
     f.element.setAttribute('s-attrs', '["md-switch md-switch--selected",[["aria-checked","true"]]]');
@@ -195,7 +195,7 @@ test('Svelte restore does not replay consumed ownership annotations or removed p
 
 
 test('same-task component state changes survive a subsequent wholesale framework class write', async () => {
-  const f = fixture('md-button', 'selected');
+  const f = fixture('awc-button', 'selected');
   try {
     const finish = preserveSsrClasses(f.document);
     f.element.classList.remove('md-button--selected');
@@ -210,7 +210,7 @@ test('same-task component state changes survive a subsequent wholesale framework
 });
 
 test('finishing claim synchronously flushes the latest component state before repairing class replacement', () => {
-  const f = fixture('md-button', 'selected');
+  const f = fixture('awc-button', 'selected');
   try {
     const finish = preserveSsrClasses(f.document);
     f.element.classList.remove('md-button--selected');
@@ -223,7 +223,7 @@ test('finishing claim synchronously flushes the latest component state before re
 });
 
 test('Svelte synchronous restoration cannot replay a state superseded in the same task', () => {
-  const f = fixture('md-button', 'selected');
+  const f = fixture('awc-button', 'selected');
   try {
     const lifecycle = createSvelteHydration();
     lifecycle.capture(f.document);
@@ -353,7 +353,7 @@ test('a later Svelte root remains protected after an earlier root unmounted', as
     f.element.remove();
     await f.flush();
     assert.equal(stats.active, 0);
-    const replacement = f.document.createElement('md-card');
+    const replacement = f.document.createElement('awc-card');
     replacement.className = 'md-card hydrated';
     replacement.setAttribute('s-id', '2');
     replacement.attachShadow({ mode: 'open' });
@@ -404,7 +404,7 @@ test('partial-root protection does not observe unrelated class mutations', async
 });
 
 test('input capture releases a target before handlers change state, including a later finish call', async () => {
-  const f = fixture('md-button', 'selected');
+  const f = fixture('awc-button', 'selected');
   try {
     const stats = trackResources(f);
     const add = f.document.addEventListener.bind(f.document);
@@ -428,3 +428,34 @@ test('input capture releases a target before handlers change state, including a 
     assert.equal(f.element.className, 'later-state');
   } finally { f.dom.window.close(); }
 });
+
+test('foreign hydrated hosts keep ownership of their markers, classes and lifetime', async () => {
+  const f = fixture('awc-foreign-widget');
+  try {
+    const stats = trackResources(f);
+    const marker = f.document.createComment('r.1');
+    f.element.append(marker);
+    const lifecycle = createSvelteHydration();
+    lifecycle.capture(f.document);
+    assert.equal(marker.parentNode, f.element);
+    f.element.className = 'third-party';
+    f.element.removeAttribute('s-id');
+    await f.flush();
+    lifecycle.restore();
+    assert.equal(f.element.className, 'third-party');
+    assert.equal(f.element.hasAttribute('s-id'), false);
+    assert.equal(stats.active, 0);
+    assert.equal(stats.inputListeners, 0);
+  } finally { f.dom.window.close(); }
+});
+
+for (const [tag, base] of [['awc-organization-chart', 'md-org-chart'], ['awc-tooltip', 'md-tooltip-wrapper']]) {
+  test(`${tag} retains its component-specific host class`, () => {
+    const f = fixture(tag);
+    try {
+      f.element.className = 'app';
+      mergeSsrClasses(f.element, `${base} hydrated external`);
+      assert.equal(f.element.className, `app ${base} hydrated`);
+    } finally { f.dom.window.close(); }
+  });
+}

@@ -10,7 +10,7 @@ import { useRef, useState } from 'react';
 import { MdButton, MdDialog, useOverlay } from '@awc-ui/react';
 
 function CreateDialog({ onClosed }: { onClosed: () => void }) {
-  const dialog = useRef<HTMLMdDialogElement>(null);
+  const dialog = useRef<HTMLAwcDialogElement>(null);
   const overlay = useOverlay(dialog, { onClosed });
 
   return (

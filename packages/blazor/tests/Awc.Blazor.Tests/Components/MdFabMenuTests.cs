@@ -43,8 +43,8 @@ public sealed class MdFabMenuTests : BunitContext
         var old = Children()[1];
         Assert.Null(typeof(MdFabMenu).GetCustomAttribute<ExperimentalAttribute>());
         Assert.Null(typeof(MdFabMenuItem).GetCustomAttribute<ExperimentalAttribute>());
-        Assert.Equal("md-fab-menu", menu.Find("awc-shell").GetAttribute("data-awc-kind"));
-        Assert.Empty(menu.FindAll("md-fab-menu-item"));
+        Assert.Equal("awc-fab-menu", menu.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Empty(menu.FindAll("awc-fab-menu-item"));
 
         menu.Render(p => p.Add(x => x.ChildContent, Register("two", "one")));
         ExpectOrder("two", "one");

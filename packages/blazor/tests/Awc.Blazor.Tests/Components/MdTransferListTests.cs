@@ -44,7 +44,7 @@ public sealed class MdTransferListTests : BunitContext
         var field = form.FindComponent<MdTransferList>();
         field.WaitForAssertion(() => Assert.Equal(2, Sent(peer).Length));
         Assert.Null(typeof(MdTransferList).GetCustomAttribute<ExperimentalAttribute>());
-        Assert.Equal("md-transfer-list", field.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-transfer-list", field.Find("awc-shell").GetAttribute("data-awc-kind"));
         var props = Assert.Single(Sent(peer).OfType<SnapshotMessage>()).Presentation.GetProperty("properties");
         Assert.False(props.TryGetProperty("value", out _));
         var items = Json(props.GetProperty("items").GetString()!);

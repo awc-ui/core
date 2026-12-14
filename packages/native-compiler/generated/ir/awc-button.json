@@ -1,0 +1,877 @@
+{
+  "tag": "awc-button",
+  "className": "MdButton",
+  "properties": [
+    {
+      "name": "type",
+      "type": "'button' | 'submit' | 'reset'",
+      "default": "'button'",
+      "defaultValue": "button",
+      "options": [
+        "button",
+        "submit",
+        "reset"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "type",
+      "optional": false,
+      "description": "Activation behavior, mirroring the native `<button type>`:\n- `button` (default): no implicit form action.\n- `submit`: submits the associated form (`requestSubmit`, so the form's\n  `submit` event fires and constraint validation runs).\n- `reset`: resets the associated form."
+    },
+    {
+      "name": "variant",
+      "type": "'filled' | 'outlined' | 'text' | 'elevated' | 'tonal'",
+      "default": "'filled'",
+      "defaultValue": "filled",
+      "options": [
+        "filled",
+        "outlined",
+        "text",
+        "elevated",
+        "tonal"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "variant",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "size",
+      "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+      "default": "'sm'",
+      "defaultValue": "sm",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "size",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "shape",
+      "type": "'round' | 'square'",
+      "default": "'round'",
+      "defaultValue": "round",
+      "options": [
+        "round",
+        "square"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "shape",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "softDisabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "soft-disabled",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "ripple",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "ripple",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "loading",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "loading",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "icon",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "trailingIcon",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "trailing-icon",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "href",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "href",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "target",
+      "type": "string",
+      "default": "'_self'",
+      "defaultValue": "_self",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "target",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "toggle",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "toggle",
+      "optional": false,
+      "description": "Enable toggle behavior (selected/unselected)"
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": false,
+      "attribute": "selected",
+      "optional": false,
+      "description": "Current selected state (toggle mode)"
+    },
+    {
+      "name": "shapeMorph",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "shape-morph",
+      "optional": false,
+      "description": "Enable M3 Expressive shape morphing on press and toggle"
+    },
+    {
+      "name": "mirrorIcon",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "mirror-icon",
+      "optional": false,
+      "description": "Mirror leading and trailing icons horizontally when the button is\nrendered in a right-to-left context. Set this on buttons that use\n**directional** Material Symbols (arrows, chevrons, send, reply…)\n— non-directional icons (add, search, favorite…) should leave it\n`false` so the glyph stays semantically correct."
+    },
+    {
+      "name": "suppressExpandIconFlip",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "suppress-expand-icon-flip",
+      "optional": false,
+      "description": "When true, suppresses the default 180° trailing-icon rotation while\n`aria-expanded=\"true\"`. Use when the consumer swaps the glyph (e.g.\ndocked `awc-date-picker` month/year triggers use `chevron_right`)."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "full-width",
+      "optional": false,
+      "description": "Stretch the button to fill its inline-axis container.\n\nSwitches the host from `inline-flex` to `flex` and sets\n`inline-size: 100%` so the button consumes the full width of its\nparent — the standard pattern for primary CTAs in forms, modals,\nand bottom sheets. The size's `min-block-size` (touch target) is\npreserved.\n\nFor arbitrary fixed widths or heights, set the\n`--md-button-width`, `--md-button-height`, `--md-button-min-width`,\n`--md-button-min-height`, or `--md-button-max-width` CSS custom\nproperties on the host instead."
+    },
+    {
+      "name": "connectedLeft",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "connected-left",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "connectedRight",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "connected-right",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "groupTabindex",
+      "type": "number | null",
+      "default": "null",
+      "defaultValue": null,
+      "options": [],
+      "mutable": true,
+      "reflect": false,
+      "attribute": "group-tabindex",
+      "optional": false,
+      "description": ""
+    },
+    {
+      "name": "roleOverride",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "role-override",
+      "optional": false,
+      "description": "Override the default `role=\"button\"`. Used by composite widgets such as\n`awc-date-picker` day cells (`role=\"gridcell\"`). Leave empty for `button`."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "slottedIcons",
+      "type": "inferred",
+      "initializer": "0"
+    },
+    {
+      "name": "pressed",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "browserPresentation",
+      "type": "'live' | 'readout' | 'prepared'",
+      "initializer": "'live'"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdClick",
+      "detail": "MdButtonClickDetail",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdChange",
+      "detail": "MdButtonChangeDetail",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": ""
+    },
+    {
+      "name": "loader"
+    },
+    {
+      "name": "leading-icon",
+      "description": "Custom leading icon (replaces icon prop)"
+    },
+    {
+      "name": "trailing-icon",
+      "description": "Custom trailing icon (replaces trailingIcon prop)"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "anchor"
+    },
+    {
+      "name": "state-layer",
+      "description": "State-layer overlay"
+    },
+    {
+      "name": "label",
+      "description": "Label text wrapper"
+    },
+    {
+      "name": "loading",
+      "description": "Loading spinner"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-button-container-color",
+      "description": "Container background"
+    },
+    {
+      "name": "--md-button-label-color",
+      "description": "Label + icon text color"
+    },
+    {
+      "name": "--md-button-icon-color",
+      "description": "Icon-only color override"
+    },
+    {
+      "name": "--md-button-icon-size",
+      "description": "Icon dimensions"
+    },
+    {
+      "name": "--md-button-container-shape",
+      "description": "Border-radius override"
+    },
+    {
+      "name": "--md-button-outline-color",
+      "description": "Outlined border color"
+    },
+    {
+      "name": "--md-button-outline-width",
+      "description": "Outlined border width"
+    },
+    {
+      "name": "--md-button-width",
+      "description": "Fixed inline-size (default: auto)"
+    },
+    {
+      "name": "--md-button-min-width",
+      "description": "Minimum inline-size (default: per-size touch target)"
+    },
+    {
+      "name": "--md-button-max-width",
+      "description": "Maximum inline-size (default: none)"
+    },
+    {
+      "name": "--md-button-height",
+      "description": "Fixed block-size (default: auto)"
+    },
+    {
+      "name": "--md-button-min-height",
+      "description": "Minimum block-size (default: per-size touch target)"
+    },
+    {
+      "name": "--md-button-loading-size"
+    },
+    {
+      "name": "--md-button-focus-ring-color"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "key",
+        "value": "host"
+      },
+      {
+        "name": "class",
+        "value": "{\n          'md-button': true,\n          [`md-button--${this.variant}`]: true,\n          [`md-button--${this.size}`]: true,\n          [`md-button--${this.shape}`]: true,\n          'md-button--with-leading-icon': hasLeadingIcon || !!(this.slottedIcons & 1),\n          'md-button--with-trailing-icon': hasTrailingIcon || !!(this.slottedIcons & 2),\n          'md-button--disabled': this.disabled || this.softDisabled,\n          'md-button--loading': this.loading,\n          'md-button--toggle': this.toggle,\n          'md-button--selected': this.selected,\n          'md-button--shape-morph': this.shapeMorph,\n          'md-button--pressed': this.shapeMorph && this.pressed,\n          'md-button--connected-left': this.connectedLeft,\n          'md-button--connected-right': this.connectedRight,\n          'md-button--full-width': this.fullWidth,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "pending ? undefined : this.roleOverride || (linkHref ? null : 'button')"
+      },
+      {
+        "name": "aria-busy",
+        "value": "!pending && this.loading ? \"true\" : undefined"
+      },
+      {
+        "name": "aria-disabled",
+        "value": "pending ? undefined : String(isEffectivelyDisabled)"
+      },
+      {
+        "name": "aria-pressed",
+        "value": "!pending && this.toggle ? String(this.selected) : undefined"
+      },
+      {
+        "name": "tabindex",
+        "value": "pending || linkHref\n            ? null\n            : this.disabled\n              ? '-1'\n              : groupTabindex"
+      },
+      {
+        "name": "onClick",
+        "value": "this.handleClick"
+      },
+      {
+        "name": "onKeyDown",
+        "value": "this.handleKeyDown"
+      },
+      {
+        "name": "onPointerDown",
+        "value": "this.handlePointerDown"
+      },
+      {
+        "name": "onPointerUp",
+        "value": "this.handlePointerUp"
+      },
+      {
+        "name": "onPointerLeave",
+        "value": "this.handlePointerUp"
+      },
+      {
+        "name": "onPointerCancel",
+        "value": "this.handlePointerUp"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "slot",
+        "attributes": [
+          {
+            "name": "key",
+            "value": "placeholder"
+          },
+          {
+            "name": "name",
+            "value": "awc-browser-placeholder"
+          }
+        ],
+        "children": []
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "content && (linkHref ? (\n          <a\n            class=\"md-button__anchor\"\n            part=\"anchor\"\n            role=\"link\"\n            href={linkHref}\n            target={this.target || undefined}\n            rel={opensNewContext ? SAFE_LINK_REL : undefined}\n            tabindex={groupTabindex}\n          >\n            {content}\n          </a>\n        ) : (\n          content\n        ))"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HTML_FORM",
+      "severity": "warning",
+      "message": "HTML form association requires explicit native form state.",
+      "line": 66
+    },
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 280
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 280
+    },
+    {
+      "code": "DOM_GLOBAL",
+      "severity": "warning",
+      "message": "Window access requires a native adapter.",
+      "line": 294
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 51
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-button/awc-button.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": true,
+    "sha256": "4bfc7f3e796dcc76167c0a3ee83de9ee07a68e2178fa878eedf20490af27b32d"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Button",
+  "category": "Actions",
+  "parent": null,
+  "description": "A discrete, committed action. Five emphasis levels, five sizes, round/square shape with M3-Expressive shape morphing, optional toggle mode, and native form participation (submit/reset) via ElementInternals.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-button.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-button/awc-button.tsx",
+    "css": "packages/core/src/components/awc-button/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "variant",
+        "size",
+        "shape",
+        "loading",
+        "icon",
+        "trailingIcon",
+        "href",
+        "toggle",
+        "selected",
+        "fullWidth",
+        "value",
+        "disabled",
+        "softDisabled",
+        "shapeMorph",
+        "density",
+        "ripple",
+        "connectedLeft",
+        "connectedRight",
+        "mirrorIcon",
+        "suppressExpandIconFlip",
+        "type",
+        "target",
+        "groupTabindex",
+        "roleOverride"
+      ],
+      "events": [
+        "mdClick",
+        "mdChange"
+      ],
+      "methods": [],
+      "slots": [
+        "",
+        "leading-icon",
+        "trailing-icon",
+        "loader"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native Button uses source size/density metrics, variant/toggle/disabled color tokens, Roboto and Material Symbols fonts, slot fallback, and source loader placement.",
+        "Actual SwiftUI isPressed drives shape morphing (200ms press, 400ms release). Pointer-origin ripple uses source farthest-corner geometry and 450ms growth/150ms fade; hover and pointer geometry are forwarded by the native preview. Reduce Motion suppresses shape/ripple animations. Per-instance source visual hooks are exposed through AWCButtonAppearance rather than CSS execution.",
+        "Loading draws the source 48-vertex morphing polygons with the original 4.55s keyframes and easing; Reduce Motion uses the source opacity pulse. Native button groups inject direct child size, shape, toggle and connected corner props; composite-specific neighbor motion is not reproduced. RTL icon mirroring uses native layout direction; expanded trailing-icon rotation requires an explicit aria-expanded property on the native node.",
+        "mdClick describes the proposed state before commit and includes value, toggle, selected, href and target; mdChange follows commit and includes selected and value. originalEvent is omitted; activation.source identifies pointer, keyboard, accessibility or unknown native provenance.",
+        "AWCButtonAction dispatches actual native capture, target and bubble phases before defaults. preventDefault vetoes activation; stopPropagation retains same-scope listeners and stopImmediatePropagation stops them. Legacy onEvent receives final cancellation, propagationPath and native activation metadata. Native mdChange is noncancelable. Soft-disabled and loading controls keep native keyboard focus while suppressing activation.",
+        "type submit/reset uses the nearest AWCFormScope or an explicit owner registry. All 13 source form-control families auto-register with stable per-view identity, ordered successful values and validation. Cancelable mdSubmit/mdReset precede form effects; reset restores initial native bindings (OTP clears). Single-line Enter activates the first registered default submit button. AWCFormEncoding generates local UTF-8 URL-encoded data without network submission. target is passed to AWCURLRouter; raw nonempty href suppresses form actions.",
+        "AWCNavigationCoordinator implements local _self/_blank/_parent/_top and named presentation contexts, current-base relative resolution, ordered histories/back and host veto/presentation callbacks. AWCButtonNavigationDemo shows real button propagation controls and local navigation without external page loads. Named reuse is an explicit native policy, not source noopener browser behavior.",
+        "groupTabindex implements the source null/0/-1 native focus contract: -1 skips sequential keyboard entry while retaining pointer, programmatic and accessibility actions. Hard-disabled excludes focus; soft-disabled/loading remain focusable and inert. Positive HTML tabindex sorting is not reproduced.",
+        "roleOverride supports native button/link/gridcell mappings with safe inference for empty/unknown roles. Gridcell selected state is independent of toggle. AppKit exposes a native actionable cell; UIKit supplies button/selected traits and data-table-cell coordinates through explicit AWCGridCellContext, not arbitrary ARIA roles or a browser calendar grid.",
+        "Native responder/accessibility assertions run on macOS. UIKit focus-engine/responder synchronization is implemented against documented iOS 17+ APIs, but this host has no iOS SDK/device to validate hardware keyboard or VoiceOver runtime behavior.",
+        "AWCButtonAppearance and View.awcButtonAppearance provide validated native appearance values inherited fieldwise by subtree and overridden locally. These are native visual equivalents; CSS parts/selectors/custom properties remain Web-only. Explicit cornerRadius fixes ordinary states; connected corners take source precedence; custom colors preserve disabled alpha. Nested slotted components may retain their own authored styling.",
+        "Width/minWidth/maxWidth/height/minHeight use source border-box sizing with minimum constraints winning conflicts; content remains centered and nowrap, with overflow clipped by the button shape. Typed AWCNode.symbol / AWCMaterialSymbol children inherit icon sizing and color and are decorative by default. A supplied circular indeterminate progress loader keeps its own dimensions."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "anchor",
+        "state-layer",
+        "icon",
+        "label",
+        "trailing-icon",
+        "loading"
+      ],
+      "appearance": {
+        "api": "AWCButtonAppearance / View.awcButtonAppearance",
+        "fields": [
+          "containerColor",
+          "labelColor",
+          "iconColor",
+          "trailingIconColor",
+          "loadingColor",
+          "stateLayerColor",
+          "outlineColor",
+          "iconSize",
+          "trailingIconSize",
+          "loadingSize",
+          "fontSize",
+          "fontWeight",
+          "lineHeight",
+          "letterSpacing",
+          "cornerRadius",
+          "outlineWidth",
+          "paddingInline",
+          "paddingBlock",
+          "gap",
+          "hoverOpacity",
+          "focusOpacity",
+          "pressedOpacity",
+          "stateLayerOpacity",
+          "focusRingColor",
+          "width",
+          "minWidth",
+          "maxWidth",
+          "height",
+          "minHeight"
+        ]
+      },
+      "nativeEquivalents": {
+        "HTML_FORM": {
+          "status": "implemented",
+          "api": "AWCFormState / AWCFormScope / AWCFormRegistryScope / AWCFormControl / AWCFormEncoding",
+          "description": "Actual native awc-button submit/reset and text-field Enter use explicit form owners, all 13 source form-control families, source successful-value rules, ordered entries, validation, cancelable form events and reset bindings. Encoding is local and deterministic.",
+          "limitations": [
+            "This implements the native form contract, not DOM ElementInternals, HTML form attributes, browser validation bubbles, autofill, CSS pseudo-classes or HTTP navigation. Explicit owner IDs resolve through an injected AWCFormRegistry.",
+            "ICU patterns and Foundation URL parsing differ from browser JavaScript v-mode regex and URL parsing. UTF-16 length, common email/URL/number constraints, time bounds and native custom validators are supported; HTML dirty-value validity timing and every ValidityState flag are not reproduced.",
+            "Implicit submission uses native single-line onSubmit and the first registered default submit button. Source number-field commits then submits directly. Browser composition/deferred autocomplete selection and DOM tree-order algorithms are not emulated.",
+            "Source awc-button requestSubmit does not contribute a submitter name/value. Native submit(submitter:) can carry explicit host metadata, without adding a source button entry. Native form events are mdSubmit/mdReset/mdInvalid, not browser SubmitEvent/ResetEvent objects."
+          ]
+        },
+        "CANCELABLE_EVENT": {
+          "status": "implemented",
+          "api": "AWCEventDispatcher / AWCEventScope / AWCEventTargetScope / AWCEventContext",
+          "description": "Actual awc-button activation dispatches scoped native capture, target and bubble listeners with a stable path/target/current scope, explicit boundaries, synchronous cancellation and both propagation stops. Defaults follow accepted mdClick; noncancelable mdChange follows toggle commit. Legacy observations include final cancellation, native activation metadata and path.",
+          "limitations": [
+            "These are explicit native scopes and boundaries, not DOM nodes, browser capture/retargeting, shadow roots or a browser composedPath. Boundary crossing is a native dispatch option; target identity is never silently retargeted.",
+            "Activation metadata identifies entry through native control, implicit-submit or programmatic action. It does not fabricate a DOM MouseEvent, raw OS event, modifier/middle-button semantics or browser isTrusted. Finished synchronous contexts cannot be canceled later."
+          ]
+        },
+        "DOM_GLOBAL": {
+          "status": "implemented",
+          "api": "AWCNavigationCoordinator / AWCNavigationContext / AWCNavigationTransition / AWCURLRouter",
+          "description": "Observable native contexts resolve safe relative routes against current source history, implement self/blank/parent/top destinations and reusable named contexts, and provide local back navigation. Host approval precedes state changes; presentation callbacks observe committed state. The navigation demo renders local context and history state without external navigation.",
+          "limitations": [
+            "Native contexts replace presentation destinations, not browser window/document objects, browsing-context groups, window.open, opener relationships, referrers, origin security or HTTP page loads. No network request or application launch occurs in the coordinator.",
+            "Named destinations are intentionally reusable native contexts. The source browser route uses noopener/noreferrer and may create fresh browsing contexts for named targets. Reserved native targets are case-insensitive; other underscore-prefixed names are rejected.",
+            "Relative routes use Foundation URL resolution and explicit native context base URLs; URL parsing is not claimed identical to the browser. Schemes are allowlisted and executable/file/data routes rejected. The default SwiftUI openURL fallback still delegates external presentation to the host and does not interpret browser target contexts."
+          ]
+        },
+        "SHADOW_DOM": {
+          "status": "implemented",
+          "api": "AWCNode / AWCNativeView",
+          "description": "An explicit native component tree owns nested content and rendering without accessing browser shadow roots.",
+          "limitations": [
+            "This replaces component content ownership; it does not implement CSS shadow-tree encapsulation or DOM retargeting."
+          ]
+        },
+        "DOM_QUERY": {
+          "status": "implemented",
+          "api": "AWCNode.firstDescendant(id:) / AWCNode.descendants(tag:)",
+          "description": "Typed tree traversal finds native descendants by stable node ID or source tag without querying browser elements.",
+          "limitations": [
+            "Supports explicit native ID/tag lookup, not arbitrary CSS selectors, live DOM collections or imperative HTMLElement references."
+          ]
+        }
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "connectedLeft",
+        "connectedRight",
+        "density",
+        "disabled",
+        "fullWidth",
+        "groupTabindex",
+        "href",
+        "icon",
+        "loading",
+        "mirrorIcon",
+        "ripple",
+        "roleOverride",
+        "selected",
+        "shape",
+        "shapeMorph",
+        "size",
+        "softDisabled",
+        "suppressExpandIconFlip",
+        "target",
+        "toggle",
+        "trailingIcon",
+        "type",
+        "value",
+        "variant"
+      ],
+      "events": [
+        "mdChange",
+        "mdClick"
+      ],
+      "methods": [],
+      "slots": [
+        "",
+        "leading-icon",
+        "loader",
+        "trailing-icon"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Native Compose button with explicit forms, cancelable action scopes, safe routing and named content; browser-specific gaps are described in nativeEquivalents.",
+        "Dedicated Compose button matches source size/density rules, all five palette/toggle variants, bundled source Roboto and Material Symbols fonts, 200ms press/400ms release corner morph, source pointer-origin ripple timing and polygon loading animation. Real Compose PressInteraction owns press state. Source slots replace icon/label/loader fallbacks. Native form scopes automatically register source field adapters, collect ordered successful entries, apply declarative rules and support vetoable submit/reset and Enter; native action scopes can synchronously cancel defaults or stop scoped propagation; safe application routing carries target metadata. Literal browser form APIs, browser documents/origins, DOM nodes, platform elevation shadows, antialiasing and unrestricted browser ARIA roles remain different. Native groupTabindex supports null/0 sequential entry and -1 omission while preserving native programmatic focus, touch and accessibility actions. Hard-disabled controls are excluded; soft-disabled/loading controls remain focusable and block activation. roleOverride supports button and gridcell; unknown values safely retain Button semantics. Grid cells expose selected state independent of toggle plus explicit AWCGridScope/AWCGridCellScope collection metadata. mdClick reports proposed selected state before commit; mdChange follows commit. DOM originalEvent is omitted. RTL mirroring/expanded rotation currently applies to icon string fallbacks; custom icon slots retain their own transforms. Per-instance CSS custom properties are not evaluated."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "anchor",
+        "state-layer",
+        "icon",
+        "label",
+        "trailing-icon",
+        "loading"
+      ],
+      "appearance": {
+        "api": "AWCButtonAppearance / AWCButtonAppearanceScope",
+        "fields": [
+          "containerColor",
+          "labelColor",
+          "iconColor",
+          "trailingIconColor",
+          "loadingColor",
+          "stateLayerColor",
+          "outlineColor",
+          "iconSize",
+          "trailingIconSize",
+          "loadingSize",
+          "fontSize",
+          "fontWeight",
+          "lineHeight",
+          "letterSpacing",
+          "cornerRadius",
+          "outlineWidth",
+          "paddingInline",
+          "paddingBlock",
+          "gap",
+          "hoverOpacity",
+          "focusOpacity",
+          "pressedOpacity",
+          "stateLayerOpacity",
+          "width",
+          "minWidth",
+          "maxWidth",
+          "height",
+          "minHeight",
+          "focusRingColor"
+        ]
+      },
+      "nativeEquivalents": {
+        "HTML_FORM": {
+          "status": "implemented",
+          "api": "AWCFormScope / AWCFormRules / AWCFormRegistryScope / AWCFormSubmission.entries / encodeAWCForm",
+          "description": "AWC source field adapters register automatically with native form scopes. Shared declarative rules, ordered successful-control entries, duplicate names, multi-values, native Enter/default submission, vetoable submit/reset, initial-state restoration and explicit owner IDs replace the button form contract.",
+          "limitations": [
+            "Native scope ownership replaces ElementInternals; no DOM nodes, browser validation popup or browser network submission is created.",
+            "Pattern validation uses Kotlin/Java full-match regular expressions, not the HTML JavaScript v-flag grammar. Native declarative text types cover text, email, URL and number.",
+            "Entry order follows native registration order. Applications that reorder retained keyed controls must re-register them when a new data order is required."
+          ]
+        },
+        "SHADOW_DOM": {
+          "status": "implemented",
+          "api": "AWCSlotsScope / AWCSlotRegistry",
+          "description": "Scoped Compose content supplies the button label, leading/trailing icons and loader without a shadow root.",
+          "limitations": [
+            "This is native composition; browser style encapsulation and DOM node access are not exposed."
+          ]
+        },
+        "DOM_QUERY": {
+          "status": "implemented",
+          "api": "AWCSlotRegistry / AWCNavigationScope",
+          "description": "Explicit named-content lookup and injected navigation replace the button-specific anchor and slot queries.",
+          "limitations": [
+            "Arbitrary CSS selectors and DOM traversal are not provided."
+          ]
+        },
+        "DOM_GLOBAL": {
+          "status": "implemented",
+          "api": "AWCNavigationCoordinator / AWCNavigationContext / AWCNavigationScope / AWCURLRouter",
+          "description": "Safe relative links resolve against the source native context current URL. Observable native contexts implement self, blank, parent, top and reusable named destinations, independent history, back and subtree close. A host can reject navigation before commit and present accepted destinations after commit. Unsafe raw links never fall through to form actions.",
+          "limitations": [
+            "Contexts are native application state, not browser windows, documents, origins or opener relationships; no page is fetched by the coordinator.",
+            "Named native destinations are deliberately reusable; source window.open with noopener/noreferrer may instead create fresh browser contexts. Browser modifier/middle-click navigation and window APIs are not reproduced.",
+            "URLs must parse as native URIs. Applications supply presentation for coordinator destinations; the legacy default router still opens absolute Android URIs."
+          ]
+        },
+        "CANCELABLE_EVENT": {
+          "status": "implemented",
+          "api": "AWCActionEvent / AWCActionScope / AWCActionTargetScope / AWCActionListener",
+          "description": "Synchronous native capture, target and bubble dispatch uses stable target/path/scope IDs and ordered listeners. Cancelable mdClick runs before defaults, with separate stopPropagation and stopImmediatePropagation controls; committed mdChange is noncancelable. Explicit boundaries and nonbubbling events are supported; legacy callbacks still observe actions after dispatch.",
+          "limitations": [
+            "The event path contains explicit native scopes, not DOM nodes or browser shadow-tree retargeting.",
+            "Activation metadata defaults to unknown when the host cannot identify the source; DOM originalEvent, isTrusted, browser modifiers and cancellation of native OS input are not claimed."
+          ]
+        }
+      }
+    }
+  }
+}

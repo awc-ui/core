@@ -56,7 +56,7 @@ public sealed class CatalogLoadingTextTests
         Assert.Empty(document.QuerySelectorAll("script"));
         var host = Assert.Single(document.QuerySelectorAll("awc-shell > [data-awc-catalog-unrendered]"));
         Assert.Equal("awc-catalog", host.GetAttribute("inert"));
-        Assert.Equal(input ? "md-switch" : "md-badge", host.LocalName);
+        Assert.Equal(input ? "awc-switch" : "awc-badge", host.LocalName);
     }
 
     [Theory]
@@ -95,6 +95,6 @@ public sealed class CatalogLoadingTextTests
         Assert.Empty(document.QuerySelectorAll("script"));
         var group = Assert.Single(document.QuerySelectorAll("awc-shell[data-awc-kind=div] > div[role=radiogroup]"));
         Assert.Equal("awc-catalog", group.GetAttribute("inert"));
-        Assert.Equal(2, group.QuerySelectorAll("md-radio").Length);
+        Assert.Equal(2, group.QuerySelectorAll("awc-radio").Length);
     }
 }

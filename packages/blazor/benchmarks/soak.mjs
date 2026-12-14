@@ -31,13 +31,13 @@ assert.ok(Number.isFinite(duration) && duration > 0 && Number.isFinite(interval)
 
 const root = new URL(values.url);
 const fieldUrl = new URL('md-text-field-binding/server/prerender-on?provider=browser', root).href;
-const buttonUrl = new URL('md-button/server/prerender-on', root).href;
+const buttonUrl = new URL('awc-button/server/prerender-on', root).href;
 const catalogRoutes = values.catalog ? [
-  { path: 'catalog-prerender/numeric-controls-experimental', tags: ['md-number-field', 'md-slider', 'md-slider'],
+  { path: 'catalog-prerender/numeric-controls-experimental', tags: ['awc-number-field', 'awc-slider', 'awc-slider'],
     action: 'German native number draft + Tab commits target-model' },
-  { path: 'catalog-prerender/md-tabs-experimental', tags: ['md-tabs', 'md-tabs'],
+  { path: 'catalog-prerender/md-tabs-experimental', tags: ['awc-tabs', 'awc-tabs'],
     action: 'Insert and remove a direct MdTab declaration' },
-  { path: 'catalog-prerender/md-data-charts-experimental', tags: ['md-area-chart', 'md-bar-chart', 'md-line-chart', 'md-pie-chart'],
+  { path: 'catalog-prerender/md-data-charts-experimental', tags: ['awc-area-chart', 'awc-bar-chart', 'awc-line-chart', 'awc-pie-chart'],
     action: 'Line chart Home + Enter delivers exactly one managed axis callback' },
 ].map(route => ({ ...route, url: new URL(route.path, root).href,
   profile: 'Interactive Server, server SSR with DSD, prerender on, Enhanced navigation',
@@ -237,7 +237,7 @@ async function catalogCycle(index) {
   await expect(page.getByTestId('runtime')).toHaveText('Server');
   await expect(page.getByTestId('target-model')).toHaveText('1.5');
   const target = 2.5 + index % 7;
-  const input = page.locator('md-number-field md-text-field[part="field"] input');
+  const input = page.locator('awc-number-field awc-text-field[part="field"] input');
   await input.fill(String(target).replace('.', ','));
   await input.press('Tab');
   await expect(page.getByTestId('target-model')).toHaveText(String(target));
@@ -256,7 +256,7 @@ async function catalogCycle(index) {
 
   await navigateCatalog(catalogRoutes[2]);
   for (const tag of catalogRoutes[2].tags) await expect(page.locator(`${tag} [part="canvas"] canvas`)).toBeVisible();
-  const plot = page.locator('md-line-chart [part="canvas"]');
+  const plot = page.locator('awc-line-chart [part="canvas"]');
   await expect(page.getByTestId('chart-events')).toHaveText('');
   await plot.press('Home');
   await plot.press('Enter');
@@ -266,17 +266,17 @@ async function catalogCycle(index) {
 
 async function cycle(index) {
   await navigate(fieldUrl, '[data-testid="text-draft"] awc-shell[data-awc-ready~="attached"]', 1);
-  const input = page.locator('[data-testid="text-draft"] md-text-field input');
+  const input = page.locator('[data-testid="text-draft"] awc-text-field input');
   const value = 'Soak ' + String(index).padStart(5, '0');
   await input.fill(value);
   await expect(page.getByTestId('text-model')).toHaveText(value);
   if (values.catalog) await catalogCycle(index);
-  await navigate(buttonUrl, 'awc-shell[data-awc-kind="md-button"][data-awc-ready~="attached"]', 4);
+  await navigate(buttonUrl, 'awc-shell[data-awc-kind="awc-button"][data-awc-ready~="attached"]', 4);
 }
 
 try {
   await page.goto(buttonUrl);
-  await expect(page.locator('awc-shell[data-awc-kind="md-button"][data-awc-ready~="attached"]')).toHaveCount(4);
+  await expect(page.locator('awc-shell[data-awc-kind="awc-button"][data-awc-ready~="attached"]')).toHaveCount(4);
   await page.evaluate(() => { window.awcSoakDocument = 'initial'; });
   assert.ok(await page.evaluate(symbol => !!window[Symbol.for(symbol)], Symbol.keyFor(owns)));
   for (let index = 0; index < warmup; index++) await cycle(index);

@@ -2,9 +2,9 @@ import SwiftUI
 
 extension AWCNativeView {
     var sheet: some View {
-        Button(label.isEmpty ? "Open \(node.tag.replacingOccurrences(of: "md-", with: ""))" : label) { showOverlay(true) }
+        Button(label.isEmpty ? "Open \(node.tag.replacingOccurrences(of: "awc-", with: ""))" : label) { showOverlay(true) }
             .buttonStyle(AWCActionStyle(primary: true, theme: theme))
-            .awcPreviewSheet(isPresented: $local[awcBool: "open"], onChange: { value in if !value { emit("mdCancel") }; emit(value ? "mdOpen" : "mdClose") }, placement: node.tag == "md-bottom-sheet" ? .bottom : node.tag == "md-side-sheet" ? .trailing : .center, scrimDismissible: b("scrimDismissible", true)) {
+            .awcPreviewSheet(isPresented: $local[awcBool: "open"], onChange: { value in if !value { emit("mdCancel") }; emit(value ? "mdOpen" : "mdClose") }, placement: node.tag == "awc-bottom-sheet" ? .bottom : node.tag == "awc-side-sheet" ? .trailing : .center, scrimDismissible: b("scrimDismissible", true)) {
                 VStack(alignment: .leading, spacing: 20) {
                     HStack {
                         if b("showBack") { Button { emit("mdBack") } label: { Image(systemName: "arrow.left") }.accessibilityLabel("Back") }
@@ -15,10 +15,10 @@ extension AWCNativeView {
                     content("headline"); ScrollView { content(); content("content") }
                     if b("bottomDivider") || b("divider") { Divider() }
                     content("actions")
-                    if node.tag == "md-dialog" && !node.children.contains(where: { $0.slot == "actions" }) {
+                    if node.tag == "awc-dialog" && !node.children.contains(where: { $0.slot == "actions" }) {
                         HStack { Spacer(); Button(s("cancelLabel").isEmpty ? "Cancel" : s("cancelLabel")) { emit("mdCancel"); showOverlay(false) }; Button(s("okLabel").isEmpty ? "OK" : s("okLabel")) { showOverlay(false) }.buttonStyle(AWCActionStyle(primary: true, theme: theme)) }
                     }
-                }.padding(24).presentationDetents(node.tag == "md-bottom-sheet" ? [.medium, .large] : [.large])
+                }.padding(24).presentationDetents(node.tag == "awc-bottom-sheet" ? [.medium, .large] : [.large])
                 .presentationDragIndicator(b("showDragHandle", true) ? .visible : .hidden)
                 .interactiveDismissDisabled(!b("scrimDismissible", true))
             }

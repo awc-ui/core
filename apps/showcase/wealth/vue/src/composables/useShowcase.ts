@@ -81,11 +81,11 @@ let unsubscribe: (() => void) | undefined;
  * That re-render is not merely wasted, it is VISIBLE IN THE SHIPPED DOM, and
  * this is the non-obvious part. Vue picks property-versus-attribute for a custom
  * element by testing `key in el`, so the FIRST render writes `href`/`variant` as
- * attributes (Stencil has not upgraded `md-button` yet) and any LATER render
+ * attributes (Stencil has not upgraded `awc-button` yet) and any LATER render
  * writes them as properties, dropping the now-stale attributes. Whether the
  * second render lands before or after the upgrade is a race, so the same build
- * served the same bytes produced `<md-button href="…">` on some loads and
- * `<md-button>` on others — measured at 2 of 12 loads keeping the attribute
+ * served the same bytes produced `<awc-button href="…">` on some loads and
+ * `<awc-button>` on others — measured at 2 of 12 loads keeping the attribute
  * before this guard, and 12 of 12 after.
  *
  * Nothing about the rendering depended on it either way — Stencil reads the

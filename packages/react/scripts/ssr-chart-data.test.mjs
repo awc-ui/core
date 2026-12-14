@@ -25,7 +25,7 @@ test('all eight pie slice fields survive React SSR, including children, false, z
   const values = { label: 'Slice "quoted" & <safe>', value: 0, color: '', selected: false, radius: 0, sliceId: '', sliceHidden: false, childSlices };
   assert.equal(Object.keys(values).length, 8);
   const document = new JSDOM(renderToStaticMarkup(await MdPieSlice(values))).window.document;
-  const slice = document.querySelector('md-pie-slice');
+  const slice = document.querySelector('awc-pie-slice');
   const aliases = { sliceId: 'slice-id', sliceHidden: 'slice-hidden', childSlices: 'child-slices' };
   for (const [key, value] of Object.entries(values)) {
     if (key === 'childSlices') assert.deepEqual(JSON.parse(slice.getAttribute(aliases[key])), value);
@@ -33,7 +33,7 @@ test('all eight pie slice fields survive React SSR, including children, false, z
   }
   assert.equal(document.querySelector('safe'), null);
   const nullChildren = new JSDOM(renderToStaticMarkup(await MdPieSlice({ childSlices: null }))).window.document;
-  assert.equal(nullChildren.querySelector('md-pie-slice').getAttribute('child-slices'), 'null');
+  assert.equal(nullChildren.querySelector('awc-pie-slice').getAttribute('child-slices'), 'null');
 });
 
 test('Pie streaming SSR uses direct slices and retains recursive descendants and array fallback', async () => {
@@ -44,16 +44,16 @@ test('Pie streaming SSR uses direct slices and retains recursive descendants and
     React.createElement(MdPieSlice, { label: 'Sibling', value: 40, childSlices: [{ label: 'Array child', value: 3 }] }),
     React.createElement(MdPieSlice, { slot: 'header', label: 'Ignored header', value: 888 }));
   const document = await stream(tree);
-  const chart = document.querySelector('md-pie-chart');
+  const chart = document.querySelector('awc-pie-chart');
   const table = chart.querySelector('template').content.querySelector('table');
   assert.match(table.textContent, /Parent/);
   assert.match(table.textContent, /Sibling/);
   assert.doesNotMatch(table.textContent, /Legacy root|Ignored header|Fallback child|Array child/);
   assert.deepEqual([...table.querySelectorAll('tbody td')].map(cell => cell.textContent.trim()), ['60', '60', '40', '40']);
-  const direct = chart.querySelectorAll(':scope > md-pie-slice:not([slot])');
+  const direct = chart.querySelectorAll(':scope > awc-pie-slice:not([slot])');
   assert.equal(direct.length, 2);
-  const child = direct[0].querySelector(':scope > md-pie-slice');
-  const leaf = child.querySelector(':scope > md-pie-slice');
+  const child = direct[0].querySelector(':scope > awc-pie-slice');
+  const leaf = child.querySelector(':scope > awc-pie-slice');
   assert.equal(child.getAttribute('label'), 'Child');
   assert.equal(child.getAttribute('slice-id'), 'child');
   assert.equal(child.getAttribute('slice-hidden'), 'false');
@@ -67,10 +67,10 @@ test('Pie streaming SSR uses direct slices and retains recursive descendants and
   const rehydrated = await renderToString(chart.outerHTML, {
     fullDocument: false, serializeShadowRoot: 'declarative-shadow-dom',
     afterHydrate(document) {
-      const read = host => [...host.children].filter(node => node.localName === 'md-pie-slice' && !node.getAttribute('slot'))
+      const read = host => [...host.children].filter(node => node.localName === 'awc-pie-slice' && !node.getAttribute('slot'))
         .map(slice => ({ label: slice.label, value: slice.value, id: slice.sliceId, hidden: slice.sliceHidden,
           selected: slice.selected, radius: slice.radius, childSlices: slice.childSlices, children: read(slice) }));
-      restored = read(document.querySelector('md-pie-chart'));
+      restored = read(document.querySelector('awc-pie-chart'));
     },
   });
   assert.deepEqual(rehydrated.diagnostics.filter(diagnostic => diagnostic.level === 'error'), []);
@@ -90,10 +90,10 @@ test('Sparkline streaming SSR preserves null gaps, zero values and every label t
   const document = await stream(React.createElement(MdSparkline, { data: [999], labels: ['Legacy'] },
     ...values.map((value, index) => React.createElement(MdSparklinePoint, { key: index, value, label: labels[index] })),
     React.createElement(MdSparklinePoint, { slot: 'header', value: 888 })));
-  const chart = document.querySelector('md-sparkline');
+  const chart = document.querySelector('awc-sparkline');
   assert.match(chart.getAttribute('aria-label'), /latest 3, range 0 to 3/);
   assert.doesNotMatch(chart.getAttribute('aria-label'), /999|888/);
-  const points = [...chart.querySelectorAll(':scope > md-sparkline-point:not([slot])')];
+  const points = [...chart.querySelectorAll(':scope > awc-sparkline-point:not([slot])')];
   assert.deepEqual(points.map(point => point.getAttribute('value')), ['1', 'null', '0', '3', 'null']);
   assert.deepEqual(points.map(point => JSON.parse(point.getAttribute('label'))), [
     { $awcPointLabel: 'number', value: 0 },
@@ -108,11 +108,11 @@ test('Core hydrate restores typed Sparkline labels from descriptor SSR markup wi
   const date = '2026-11-30T12:34:56.000Z';
   const labels = [{ $awcPointLabel: 'number', value: 0 }, { $awcPointLabel: 'string', value: '0' }, { $awcPointLabel: 'date', value: date }, { $awcPointLabel: 'null', value: null }];
   let restored;
-  const markup = labels.map((label, index) => `<md-sparkline-point value="${index === 1 ? 'null' : index}" label='${JSON.stringify(label)}'></md-sparkline-point>`).join('');
-  const result = await renderToString(`<md-sparkline>${markup}</md-sparkline>`, {
+  const markup = labels.map((label, index) => `<awc-sparkline-point value="${index === 1 ? 'null' : index}" label='${JSON.stringify(label)}'></awc-sparkline-point>`).join('');
+  const result = await renderToString(`<awc-sparkline>${markup}</awc-sparkline>`, {
     fullDocument: false, serializeShadowRoot: 'declarative-shadow-dom',
     afterHydrate(document) {
-      restored = [...document.querySelectorAll('md-sparkline-point')].map(point => ({ value: point.value, label: point.label }));
+      restored = [...document.querySelectorAll('awc-sparkline-point')].map(point => ({ value: point.value, label: point.label }));
     },
   });
   assert.deepEqual(result.diagnostics.filter(diagnostic => diagnostic.level === 'error'), []);

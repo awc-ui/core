@@ -22,8 +22,8 @@ const registration = `<Project><ItemGroup><StaticWebAsset Include="../staticweba
 </StaticWebAsset></ItemGroup></Project>`;
 // The versioned static web assets every Awc.Blazor package must carry (Story 1.10).
 const stamp = version => `export const mark = ctor => Object.defineProperty(ctor, Symbol.for("@awc-ui/core:definition-version:v1"), { value: "${version}" });`;
-const coreTags = ['md-button', 'md-checkbox', 'md-select', 'md-select-option', 'md-text-field', 'md-fab', 'md-icon-button',
-  'md-split-button', 'md-button-group', 'md-segmented-button-set', 'md-segmented-button', 'md-chip', 'md-avatar', 'md-badge', 'md-divider', 'md-loading-indicator', 'md-meter', 'md-progress-indicator', 'md-ripple', 'md-skeleton', 'md-status-dot', 'md-autocomplete', 'md-search', 'md-otp-field', 'md-rating', 'md-number-field', 'md-slider', 'md-switch', 'md-multi-select', 'md-date-picker', 'md-radio', 'md-time-picker', 'md-color-picker', 'md-transfer-list', 'md-card', 'md-toolbar', 'md-app-bar', 'md-accordion', 'md-accordion-item', 'md-list', 'md-list-item', 'md-tabs', 'md-tab', 'md-stepper', 'md-breadcrumbs', 'md-breadcrumb-item', 'md-navigation-bar', 'md-navigation-tab', 'md-navigation-rail', 'md-navigation-rail-tab', 'md-menu', 'md-menu-item', 'md-menu-item-group', 'md-sub-menu-item', 'md-fab-menu', 'md-fab-menu-item', 'md-snackbar', 'md-sparkline', 'md-tooltip', 'md-step', 'md-table', 'md-table-head', 'md-table-body', 'md-table-foot', 'md-table-row', 'md-table-cell', 'md-table-container', 'md-table-sort-label', 'md-table-expand-toggle', 'md-table-pagination', 'md-table-toolbar', 'md-dialog', 'md-bottom-sheet', 'md-side-sheet', 'md-area-chart', 'md-bar-chart', 'md-line-chart', 'md-pie-chart', 'md-tab-panel', 'md-tab-panels', 'md-organization-chart'];
+const coreTags = ['awc-button', 'awc-checkbox', 'awc-select', 'awc-select-option', 'awc-text-field', 'awc-fab', 'awc-icon-button',
+  'awc-split-button', 'awc-button-group', 'awc-segmented-button-set', 'awc-segmented-button', 'awc-chip', 'awc-avatar', 'awc-badge', 'awc-divider', 'awc-loading-indicator', 'awc-meter', 'awc-progress-indicator', 'awc-ripple', 'awc-skeleton', 'awc-status-dot', 'awc-autocomplete', 'awc-search', 'awc-otp-field', 'awc-rating', 'awc-number-field', 'awc-slider', 'awc-switch', 'awc-multi-select', 'awc-date-picker', 'awc-radio', 'awc-time-picker', 'awc-color-picker', 'awc-transfer-list', 'awc-card', 'awc-toolbar', 'awc-app-bar', 'awc-accordion', 'awc-accordion-item', 'awc-list', 'awc-list-item', 'awc-tabs', 'awc-tab', 'awc-stepper', 'awc-breadcrumbs', 'awc-breadcrumb-item', 'awc-navigation-bar', 'awc-navigation-tab', 'awc-navigation-rail', 'awc-navigation-rail-tab', 'awc-menu', 'awc-menu-item', 'awc-menu-item-group', 'awc-sub-menu-item', 'awc-fab-menu', 'awc-fab-menu-item', 'awc-snackbar', 'awc-sparkline', 'awc-tooltip', 'awc-step', 'awc-table', 'awc-table-head', 'awc-table-body', 'awc-table-foot', 'awc-table-row', 'awc-table-cell', 'awc-table-container', 'awc-table-sort-label', 'awc-table-expand-toggle', 'awc-table-pagination', 'awc-table-toolbar', 'awc-dialog', 'awc-bottom-sheet', 'awc-side-sheet', 'awc-area-chart', 'awc-bar-chart', 'awc-line-chart', 'awc-pie-chart', 'awc-tab-panel', 'awc-tab-panels', 'awc-organization-chart'];
 const versionedAssets = (version = '1.1.0') => ({
   [registrationPath]: registration,
   [initializerEntry]: 'export function beforeWebStart() {}\n',
@@ -37,7 +37,7 @@ const versionedAssets = (version = '1.1.0') => ({
   [`staticwebassets/v/${version}/awc-early.js`]: "export const awcEarlyModule = 'awc-early';\n",
   [`staticwebassets/v/${version}/awc-fonts.css`]: "@font-face { font-family: 'Material Symbols Outlined'; src: url('fonts/material-symbols-outlined.woff2') format('woff2'); }\n",
   [`staticwebassets/v/${version}/core/md3/md3.css`]: ':root { --md-sys-color-primary: #6750A4; }\n',
-  [`staticwebassets/v/${version}/core/md3/pre-upgrade.css`]: 'md-text-field:not(.hydrated) { display: block; }\n',
+  [`staticwebassets/v/${version}/core/md3/pre-upgrade.css`]: 'awc-text-field:not(.hydrated) { display: block; }\n',
   [`staticwebassets/v/${version}/fonts/material-symbols-outlined.woff2`]: new Uint8Array([0x77, 0x4f, 0x46, 0x32]),
   [`staticwebassets/v/${version}/fonts/LICENSE-material-symbols.txt`]: 'Apache License\n',
 });
@@ -203,11 +203,11 @@ const run = (packages, { overrides, self = canary, readCore = readCoreAsset } = 
 const corePath = 'staticwebassets/v/1.1.0/core/components/';
 test('rejects a stale Core component even when another component leads to a stamped runtime', () => {
   const { errors } = run([library({
-    [corePath + 'md-checkbox.js']: 'export { define } from "./stale.js";',
+    [corePath + 'awc-checkbox.js']: 'export { define } from "./stale.js";',
     [corePath + 'stale.js']: 'export function define() {}',
   })]);
   assert.equal(errors.length, 1);
-  assert.match(errors[0], /md-checkbox\.js: Core constructor version marker is missing, expected 1\.1\.0/);
+  assert.match(errors[0], /awc-checkbox\.js: Core constructor version marker is missing, expected 1\.1\.0/);
 });
 
 test('rejects a stale Core runtime version even when the package version matches', () => {
@@ -218,7 +218,7 @@ test('rejects a stale Core runtime version even when the package version matches
 
 test('rejects mixed runtime marker versions reachable from one entry', () => {
   const { errors } = run([library({
-    [corePath + 'md-text-field.js']: 'export { mark as obsolete } from "./obsolete.js"; export { mark } from "./runtime.js";',
+    [corePath + 'awc-text-field.js']: 'export { mark as obsolete } from "./obsolete.js"; export { mark } from "./runtime.js";',
     [corePath + 'obsolete.js']: stamp('1.0.9'),
   })]);
   assert.equal(errors.length, 1);
@@ -226,30 +226,30 @@ test('rejects mixed runtime marker versions reachable from one entry', () => {
 });
 
 test('detects a missing component entry and a missing static dependency', () => {
-  const missingComponent = library({ [corePath + 'md-button.js']: 'import "./missing.js"; export { mark } from "./runtime.js";' });
-  delete missingComponent.entries[corePath + 'md-button-group.js'];
+  const missingComponent = library({ [corePath + 'awc-button.js']: 'import "./missing.js"; export { mark } from "./runtime.js";' });
+  delete missingComponent.entries[corePath + 'awc-button-group.js'];
   const { errors } = run([missingComponent]);
   assert.equal(errors.length, 2);
-  assert.ok(errors.some(error => error.includes('Core component entry md-button-group.js is missing')));
+  assert.ok(errors.some(error => error.includes('Core component entry awc-button-group.js is missing')));
   assert.ok(errors.some(error => /Core static dependency .*missing\.js is missing/.test(error)));
 });
 
 test('requires the segmented, chip, avatar, badge, divider, loading and progress indicators, ripple, skeleton, and status dot entries and checks the static dependency graph', () => {
-  for (const tag of ['md-segmented-button-set', 'md-segmented-button', 'md-chip', 'md-avatar', 'md-badge', 'md-divider', 'md-loading-indicator', 'md-meter', 'md-progress-indicator', 'md-ripple', 'md-skeleton', 'md-status-dot']) {
+  for (const tag of ['awc-segmented-button-set', 'awc-segmented-button', 'awc-chip', 'awc-avatar', 'awc-badge', 'awc-divider', 'awc-loading-indicator', 'awc-meter', 'awc-progress-indicator', 'awc-ripple', 'awc-skeleton', 'awc-status-dot']) {
     const pkg = library();
     delete pkg.entries[corePath + tag + '.js'];
     assert.match(run([pkg]).errors.join('\n'), new RegExp(`Core component entry ${tag}\\.js is missing`));
   }
   const { errors } = run([library({
-    [corePath + 'md-segmented-button.js']: 'import "./segment-support.js"; export { mark } from "./runtime.js";',
+    [corePath + 'awc-segmented-button.js']: 'import "./segment-support.js"; export { mark } from "./runtime.js";',
   })]);
   assert.equal(errors.length, 1);
-  assert.match(errors[0], /md-segmented-button\.js: Core static dependency .*segment-support\.js is missing/);
+  assert.match(errors[0], /awc-segmented-button\.js: Core static dependency .*segment-support\.js is missing/);
 });
 
 test('dynamic imports and side-effect-only imports cannot supply a Core entry version', () => {
   for (const source of ['export const open = () => import("./runtime.js");', 'import "./runtime.js"; export const old = true;']) {
-    const { errors } = run([library({ [corePath + 'md-text-field.js']: source })]);
+    const { errors } = run([library({ [corePath + 'awc-text-field.js']: source })]);
     assert.equal(errors.length, 1);
     assert.match(errors[0], /Core constructor version marker is missing/);
   }
@@ -258,7 +258,7 @@ test('dynamic imports and side-effect-only imports cannot supply a Core entry ve
 test('comments and mutable descriptors cannot supply a Core version', () => {
   for (const bad of ['/* ' + stamp('1.1.0') + ' */', stamp('1.1.0').replace('{ value:', '{ writable: true, value:')]) {
     const { errors } = run([library({
-      [corePath + 'md-text-field.js']: 'export * from "./invalid.js";',
+      [corePath + 'awc-text-field.js']: 'export * from "./invalid.js";',
       [corePath + 'invalid.js']: bad,
     })]);
     assert.equal(errors.length, 1);
@@ -418,8 +418,8 @@ test('the library package declares and carries its README, icon, license and API
 
 test('Core modules are excluded from the script scan and Library scripts are scanned', () => {
   const { errors, report } = run([library({
-    'staticwebassets/v/1.1.0/core/md-text-field.entry.js': hookScript,
-    'staticwebassets/v/1.1.0/core/md-text-field.entry.js.gz': gzipSync(strToU8(hookScript)),
+    'staticwebassets/v/1.1.0/core/awc-text-field.entry.js': hookScript,
+    'staticwebassets/v/1.1.0/core/awc-text-field.entry.js.gz': gzipSync(strToU8(hookScript)),
     'staticwebassets/v/1.1.0/awc-bridge.js': cleanScript,
   }), ssr()]);
   assert.deepEqual(errors, []);

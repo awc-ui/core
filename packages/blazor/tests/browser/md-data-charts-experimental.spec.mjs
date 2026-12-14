@@ -2,8 +2,8 @@ import { test, expect } from '@playwright/test';
 import { allEngineOptions } from './scenario.mjs';
 
 const families = ['area', 'bar', 'line', 'pie'];
-const shell = (page, family) => page.locator(`awc-shell[data-awc-kind=md-${family}-chart]`);
-const chart = (page, family) => shell(page, family).locator(`:scope > md-${family}-chart`);
+const shell = (page, family) => page.locator(`awc-shell[data-awc-kind=awc-${family}-chart]`);
+const chart = (page, family) => shell(page, family).locator(`:scope > awc-${family}-chart`);
 const plot = (page, family) => chart(page, family).locator('[part=canvas]');
 const events = page => page.getByTestId('chart-events');
 const method = page => page.getByTestId('chart-method');
@@ -134,7 +134,7 @@ test('a retired reference and its detached chart cannot act on the replacement',
 });
 
 test('A missing chart entry leaves the other charts interactive and exposes Retry', allEngineOptions, async ({ page }) => {
-  const entry = /\/core\/components\/md-area-chart(?:[.][^/.]+)?[.]js$/;
+  const entry = /\/core\/components\/awc-area-chart(?:[.][^/.]+)?[.]js$/;
   let rejected = 0;
   await page.route(entry, route => {
     rejected++;
@@ -176,7 +176,7 @@ test('moving an attached Shell retains the engine and keeps managed Resize effec
   await ready(page);
   await page.evaluate(async () => {
     window.retainedCharts = [];
-    for (const host of document.querySelectorAll('md-area-chart,md-bar-chart,md-line-chart,md-pie-chart')) {
+    for (const host of document.querySelectorAll('awc-area-chart,awc-bar-chart,awc-line-chart,awc-pie-chart')) {
       const ownedShell = host.parentElement;
       const engine = await host.getInstance();
       const canvas = host.shadowRoot.querySelector('[part="canvas"] canvas');
@@ -211,7 +211,7 @@ test('moving an attached Shell retains the engine and keeps managed Resize effec
 test('a later native reconnect recreates a disposed canvas with no new entrance', allEngineOptions, async ({ page }) => {
   await ready(page);
   const result = await page.evaluate(async () => {
-    const native = document.createElement('md-pie-chart');
+    const native = document.createElement('awc-pie-chart');
     native.data = [{ label: 'East', value: 3 }, { label: 'West', value: 5 }];
     let readyEvents = 0;
     native.addEventListener('mdReady', () => readyEvents++);

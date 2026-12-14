@@ -6,7 +6,7 @@ import kotlinx.coroutines.delay
 private val ModalHex = Regex("^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$")
 internal fun awcModalColor(value: String?) = value?.takeIf { it.matches(ModalHex) }?.uppercase(java.util.Locale.ROOT)
 
-/** The ten public md-dialog hooks (`--md-dialog-*`). Colours are #RRGGBB[AA]; the z-index hooks become paint keys. */
+/** The ten public awc-dialog hooks (`--md-dialog-*`). Colours are #RRGGBB[AA]; the z-index hooks become paint keys. */
 @Immutable data class AWCDialogAppearance(
     val containerColor: String? = null, val containerShape: AWCCornerShape? = null, val headlineColor: String? = null,
     val contentColor: String? = null, val iconColor: String? = null, val iconSize: Double? = null, val scrimColor: String? = null,
@@ -29,7 +29,7 @@ internal fun awcModalColor(value: String?) = value?.takeIf { it.matches(ModalHex
     }
 }
 
-/** The eleven md-dialog parts (`::part(...)`). */
+/** The eleven awc-dialog parts (`::part(...)`). */
 enum class AWCDialogPart(val source: String) {
     Scrim("scrim"), Container("container"), Header("header"), Icon("icon"), Headline("headline"), Content("content"), Divider("divider"),
     Actions("actions"), CancelButton("cancel-button"), OkButton("ok-button"), CloseButton("close-button")
@@ -52,14 +52,14 @@ internal val LocalAWCDialogAppearanceTargets = staticCompositionLocalOf<Map<Stri
 /** Keys: "part" (every dialog below) or "id|part" (one dialog). */
 internal val LocalAWCDialogParts = staticCompositionLocalOf<Map<String, AWCModalPartAppearance>> { emptyMap() }
 
-/** md-dialog hooks for every dialog below, or only the dialog whose `id` property is [id]. */
+/** awc-dialog hooks for every dialog below, or only the dialog whose `id` property is [id]. */
 @Composable fun AWCDialogAppearanceScope(appearance: AWCDialogAppearance, id: String? = null, content: @Composable () -> Unit) {
     val value = appearance.normalized()
     if (id == null) CompositionLocalProvider(LocalAWCDialogAppearance provides LocalAWCDialogAppearance.current.merge(value), content = content)
     else { val t = LocalAWCDialogAppearanceTargets.current
         CompositionLocalProvider(LocalAWCDialogAppearanceTargets provides t + (id to (t[id] ?: AWCDialogAppearance()).merge(value)), content = content) }
 }
-/** Style one md-dialog part (`::part(name)`) for every dialog below, or only [id]. */
+/** Style one awc-dialog part (`::part(name)`) for every dialog below, or only [id]. */
 @Composable fun AWCDialogPartAppearanceScope(part: AWCDialogPart, appearance: AWCModalPartAppearance, id: String? = null, content: @Composable () -> Unit) {
     val key = if (id == null) part.source else "$id|${part.source}"
     val parts = LocalAWCDialogParts.current
@@ -67,7 +67,7 @@ internal val LocalAWCDialogParts = staticCompositionLocalOf<Map<String, AWCModal
 }
 
 /**
- * Source methods of one md-dialog: `show()`, `close()` and `whenClosed()` (resumes once the open cycle and the
+ * Source methods of one awc-dialog: `show()`, `close()` and `whenClosed()` (resumes once the open cycle and the
  * shell exit motion have finished; immediately under reduced motion). Bind it with [AWCDialogControllerScope].
  */
 @Stable class AWCDialogController {
@@ -81,7 +81,7 @@ internal val LocalAWCDialogParts = staticCompositionLocalOf<Map<String, AWCModal
     suspend fun whenClosed() { while (openState() || exiting()) delay(4) }
 }
 internal val LocalAWCDialogController = staticCompositionLocalOf<AWCDialogController?> { null }
-/** Binds [controller] to the md-dialog rendered directly below (nested dialogs do not inherit it). */
+/** Binds [controller] to the awc-dialog rendered directly below (nested dialogs do not inherit it). */
 @Composable fun AWCDialogControllerScope(controller: AWCDialogController, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCDialogController provides controller, content = content)
 

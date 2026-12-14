@@ -47,43 +47,43 @@ import { MoneyComponent, PercentComponent, SignedComponent } from '../components
             <!-- Both selects carry supporting text: only one having any made
                  the row bottom-align two boxes of different heights. -->
             <div class="ticket">
-              <md-select
+              <awc-select
                 [attr.label]="t('banking.table.send')"
                 [attr.value]="from()"
                 [attr.supporting-text]="balanceIn(from())"
                 (mdChange)="onFrom($event)"
               >
                 @for (code of sendOptions(); track code) {
-                  <md-select-option [attr.value]="code" [attr.label]="code"></md-select-option>
+                  <awc-select-option [attr.value]="code" [attr.label]="code"></awc-select-option>
                 }
-              </md-select>
+              </awc-select>
 
-              <md-tooltip
+              <awc-tooltip
                 [attr.text]="t('banking.hint.cannotSwap')"
                 [attr.disabled]="canSwap() ? '' : null"
               >
-                <md-icon-button
+                <awc-icon-button
                   class="ticket__swap"
                   icon="swap_horiz"
                   [attr.aria-label]="t('banking.action.swap')"
                   [attr.soft-disabled]="canSwap() ? null : ''"
                   (click)="swap()"
-                ></md-icon-button>
-              </md-tooltip>
+                ></awc-icon-button>
+              </awc-tooltip>
 
-              <md-select
+              <awc-select
                 [attr.label]="t('banking.table.receive')"
                 [attr.value]="to()"
                 [attr.supporting-text]="balanceIn(to())"
                 (mdChange)="onTo($event)"
               >
                 @for (code of receiveOptions(); track code) {
-                  <md-select-option [attr.value]="code" [attr.label]="code"></md-select-option>
+                  <awc-select-option [attr.value]="code" [attr.label]="code"></awc-select-option>
                 }
-              </md-select>
+              </awc-select>
             </div>
 
-            <md-number-field
+            <awc-number-field
               [attr.label]="t('banking.table.amount')"
               [attr.value]="amount()"
               [attr.min]="0"
@@ -94,7 +94,7 @@ import { MoneyComponent, PercentComponent, SignedComponent } from '../components
               [attr.format-options]="formatOptions()"
               (mdInput)="onAmountInput($event)"
               (mdChange)="onAmountChange($event)"
-            ></md-number-field>
+            ></awc-number-field>
 
             @if (priced(); as p) {
               <div class="stack">
@@ -135,19 +135,19 @@ import { MoneyComponent, PercentComponent, SignedComponent } from '../components
               <!-- The tooltip exists only while the gate does: once the ticket
                    is priced the button is live, and an explanation would be a
                    lie. -->
-              <md-tooltip
+              <awc-tooltip
                 [attr.text]="reason() ?? ''"
                 [attr.disabled]="reason() === null ? '' : null"
               >
-                <md-button
+                <awc-button
                   variant="filled"
                   icon="check"
                   [attr.soft-disabled]="reason() !== null || done() ? '' : null"
                   (click)="done.set(true)"
                 >
                   {{ t('banking.action.confirm') }}
-                </md-button>
-              </md-tooltip>
+                </awc-button>
+              </awc-tooltip>
               @if (done()) {
                 <span class="muted">{{ t('banking.msg.exchanged') }}</span>
               }
@@ -164,7 +164,7 @@ import { MoneyComponent, PercentComponent, SignedComponent } from '../components
           }
           @if (history().length > 0) {
             <awc-chart
-              tag="md-line-chart"
+              tag="awc-line-chart"
               chartClass="chart-md"
               [series]="rateSeriesProp()"
               [xAxis]="rateAxis()"
@@ -183,7 +183,7 @@ import { MoneyComponent, PercentComponent, SignedComponent } from '../components
       >
         <div class="grid-3">
           @for (pair of pairs; track pair.id) {
-            <md-card variant="outlined" full-width class="surface-card">
+            <awc-card variant="outlined" full-width class="surface-card">
               <div class="row row--between">
                 <span class="strong">{{ pair.base }}/{{ pair.quote }}</span>
                 <bdi awcSigned [value]="pair.thirtyDayChangePct" kind="percent"></bdi>
@@ -210,7 +210,7 @@ import { MoneyComponent, PercentComponent, SignedComponent } from '../components
                   </dd>
                 </div>
               </dl>
-            </md-card>
+            </awc-card>
           }
         </div>
       </awc-panel>
@@ -219,12 +219,12 @@ import { MoneyComponent, PercentComponent, SignedComponent } from '../components
         <div class="row">
           @for (account of accounts; track account.id) {
             <span class="row">
-              <md-chip
+              <awc-chip
                 variant="assist"
                 appearance="outlined"
                 color="secondary"
                 [attr.label]="account.currency"
-              ></md-chip>
+              ></awc-chip>
               <span awcMoney [value]="account.balance" [currency]="account.currency"></span>
             </span>
           }
@@ -244,7 +244,7 @@ export class ExchangeScreen extends ShowcaseComponent {
 
   protected readonly from = signal<Currency>('EUR');
   protected readonly to = signal<Currency>('GBP');
-  /* A NUMBER: `md-number-field` emits one already parsed and renders its own
+  /* A NUMBER: `awc-number-field` emits one already parsed and renders its own
      steppers. `null` is empty — distinct from 0, a real amount. */
   protected readonly amount = signal<number | null>(250);
   protected readonly done = signal(false);

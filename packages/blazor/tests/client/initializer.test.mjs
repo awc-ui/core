@@ -23,18 +23,18 @@ function fixture(t, meta = valid, importer) {
   hooks.afterWebStarted(Object.freeze({ addEventListener(name, callback) { assert.equal(name, 'enhancedload'); enhanced = callback; } }));
   return { window, calls, errors, hooks, setMeta, enhanced: () => enhanced(), reloads: () => reloads };
 }
-function add(window, tag = 'md-text-field', id = A) {
+function add(window, tag = 'awc-text-field', id = A) {
   const shell = window.document.createElement('awc-shell'); shell.setAttribute('data-awc-id', id); shell.setAttribute('data-awc-kind', tag);
   shell.append(window.document.createElement(tag)); window.document.body.append(shell); return shell;
 }
 const settle = () => new Promise(resolve => setImmediate(resolve));
 
 test('start loads bridge and unique undefined retained Core tags at the page base without awaiting imports', async t => {
-  const f = fixture(t); add(f.window); add(f.window, 'md-text-field', 'b'.repeat(32)); add(f.window, 'md-checkbox', 'c'.repeat(32));
-  f.window.customElements.define('md-checkbox', class extends f.window.HTMLElement {});
+  const f = fixture(t); add(f.window); add(f.window, 'awc-text-field', 'b'.repeat(32)); add(f.window, 'awc-checkbox', 'c'.repeat(32));
+  f.window.customElements.define('awc-checkbox', class extends f.window.HTMLElement {});
   assert.equal(f.hooks.beforeWebStart({}), undefined);
   await settle();
-  assert.deepEqual(f.calls, ['https://h/app/_content/Awc.Blazor/v/1.2.0/awc-bridge.js', 'https://h/app/_content/Awc.Blazor/v/1.2.0/core/components/md-text-field.js']);
+  assert.deepEqual(f.calls, ['https://h/app/_content/Awc.Blazor/v/1.2.0/awc-bridge.js', 'https://h/app/_content/Awc.Blazor/v/1.2.0/core/components/awc-text-field.js']);
 });
 test('all start hooks return undefined and share one install/load with deep-frozen options', t => {
   const f = fixture(t); const options = Object.freeze({ webAssembly: Object.freeze({ environment: 'Test' }), circuit: Object.freeze({}) });
@@ -73,9 +73,9 @@ test('foreign shapes and malformed same-version stores never import or mutate fo
   }
 });
 test('equal enhanced meta loads newly retained tags once without reload', async t => {
-  const f = fixture(t); add(f.window); f.hooks.beforeWebStart(); add(f.window, 'md-select', 'd'.repeat(32)); f.enhanced(); f.enhanced();
+  const f = fixture(t); add(f.window); f.hooks.beforeWebStart(); add(f.window, 'awc-select', 'd'.repeat(32)); f.enhanced(); f.enhanced();
   await settle();
-  assert.equal(f.calls.length, 3); assert.match(f.calls[2], /md-select\.js$/); assert.equal(f.reloads(), 0);
+  assert.equal(f.calls.length, 3); assert.match(f.calls[2], /awc-select\.js$/); assert.equal(f.reloads(), 0);
 });
 test('enhanced changes of any member reload exactly once before importing a destination set', t => {
   for (const next of [{ ...valid, library: '9.9.9' }, { ...valid, core: '9.9.9' }, { ...valid, protocol: protocol - 1 }]) {
@@ -159,10 +159,10 @@ test('enhancedload resets the closed-window cache for late Shells', async t => {
 
   const shell = f.window.document.createElement('awc-shell');
   shell.setAttribute('data-awc-id', A);
-  shell.setAttribute('data-awc-kind', 'md-text-field');
+  shell.setAttribute('data-awc-kind', 'awc-text-field');
   shell.setAttribute('data-awc-mode', 'shell');
   shell.setAttribute('data-awc-restore', 'server:1000');
-  const host = f.window.document.createElement('md-text-field');
+  const host = f.window.document.createElement('awc-text-field');
   shell.append(host);
   f.window.document.body.append(shell);
   shell.remove();
@@ -177,7 +177,7 @@ test('native radio group hosts are retained without trying to import a Core div 
   shell.setAttribute('data-awc-mode', 'shell');
   const group = shell.firstElementChild;
   group.setAttribute('role', 'radiogroup');
-  const radio = f.window.document.createElement('md-radio');
+  const radio = f.window.document.createElement('awc-radio');
   group.append(radio);
   f.hooks.beforeWebStart({});
   await settle();

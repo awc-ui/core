@@ -75,9 +75,9 @@ public struct AWCNativeView: View {
             .modifier(AWCNativeForeground(style: node.tag == "#text" ? inheritedTextInk ?? theme.onSurface : theme.onSurface, inherit: AWCAuthoredElement.tags.contains(node.tag)))
             .environment(\.awcTextInk, nil).environment(\.awcTextLineBox, nil)
             .tint(theme.primary)
-            // md-button owns its hard/soft input policy in AWCNativeActionControl. A duplicate
+            // awc-button owns its hard/soft input policy in AWCNativeActionControl. A duplicate
             // disabled environment here can retain the initial state inside a nested hosting view.
-            .disabled(disabled && node.tag != "md-tooltip" && node.tag != "md-chip" && node.tag != "md-switch" && node.tag != "md-checkbox" && node.tag != "md-radio" && node.tag != "md-list-item" && node.tag != "md-transfer-list" && !b("_retainFocus") && node.tag != "md-menu-item" && node.tag != "md-sub-menu-item" && !(nativeGroupContext?.selection(node.id) != nil && !b("disabled")) && !(node.tag=="md-split-button" || node.tag=="md-segmented-button" || node.tag=="md-fab-menu-item" || ((node.tag=="md-fab" || node.tag=="md-icon-button") && !b("disabled")) || node.tag=="md-button"))
+            .disabled(disabled && node.tag != "awc-tooltip" && node.tag != "awc-chip" && node.tag != "awc-switch" && node.tag != "awc-checkbox" && node.tag != "awc-radio" && node.tag != "awc-list-item" && node.tag != "awc-transfer-list" && !b("_retainFocus") && node.tag != "awc-menu-item" && node.tag != "awc-sub-menu-item" && !(nativeGroupContext?.selection(node.id) != nil && !b("disabled")) && !(node.tag=="awc-split-button" || node.tag=="awc-segmented-button" || node.tag=="awc-fab-menu-item" || ((node.tag=="awc-fab" || node.tag=="awc-icon-button") && !b("disabled")) || node.tag=="awc-button"))
             .accessibilityIdentifier(node.id)
             .modifier(AWCMenuAnchorAuto(id: node.id, label: { awcMenuAnchorName(node, local) }))
             .awcKeyViewEntry()
@@ -94,19 +94,19 @@ public struct AWCNativeView: View {
                 let selectionTextState = local
                 let retainedKeys: [String]
                 switch node.tag {
-                case "md-checkbox": retainedKeys = ["checked", "indeterminate"]
-                case "md-radio": retainedKeys = ["checked"]
-                case "md-switch", "md-chip": retainedKeys = ["selected"]
-                case "md-autocomplete": retainedKeys = ["value", "inputValue", "open"]
-                case "md-select", "md-multi-select", "md-date-picker", "md-time-picker", "md-search": retainedKeys = ["value", "open"]
-                case "md-text-field", "md-number-field", "md-otp-field", "md-rating", "md-transfer-list": retainedKeys = ["value"]
+                case "awc-checkbox": retainedKeys = ["checked", "indeterminate"]
+                case "awc-radio": retainedKeys = ["checked"]
+                case "awc-switch", "awc-chip": retainedKeys = ["selected"]
+                case "awc-autocomplete": retainedKeys = ["value", "inputValue", "open"]
+                case "awc-select", "awc-multi-select", "awc-date-picker", "awc-time-picker", "awc-search": retainedKeys = ["value", "open"]
+                case "awc-text-field", "awc-number-field", "awc-otp-field", "awc-rating", "awc-transfer-list": retainedKeys = ["value"]
                 default: retainedKeys = []
                 }
                 local = (AWCComponentCatalog.defaults[node.tag] ?? [:]).merging(value) { _, new in new }
-                if ["md-fab-menu","md-snackbar","md-tooltip","md-dialog","md-bottom-sheet","md-side-sheet"].contains(node.tag),previous["open"]==value["open"] {local["open"]=menuOpen}
-                if node.tag=="md-split-button",previous["trailingChecked"]==value["trailingChecked"] {local["trailingChecked"]=splitChecked}
-                // md-color-picker owns value and open once interaction wrote them; an unrelated property edit keeps them.
-                if node.tag=="md-color-picker" { if previous["value"]==value["value"] {local["value"]=pickerValue}; if previous["open"]==value["open"] {local["open"]=menuOpen} }
+                if ["awc-fab-menu","awc-snackbar","awc-tooltip","awc-dialog","awc-bottom-sheet","awc-side-sheet"].contains(node.tag),previous["open"]==value["open"] {local["open"]=menuOpen}
+                if node.tag=="awc-split-button",previous["trailingChecked"]==value["trailingChecked"] {local["trailingChecked"]=splitChecked}
+                // awc-color-picker owns value and open once interaction wrote them; an unrelated property edit keeps them.
+                if node.tag=="awc-color-picker" { if previous["value"]==value["value"] {local["value"]=pickerValue}; if previous["open"]==value["open"] {local["open"]=menuOpen} }
                 // Unrelated authored-property edits preserve interaction state; an actual authored
                 // value change (including removing the property) still replaces it.
                 for key in retainedKeys where previous[key] == value[key] { local[key] = selectionTextState[key] }
@@ -117,8 +117,8 @@ public struct AWCNativeView: View {
             .modifier(AWCStackingHost(tag: node.tag))
     }
     func synchronizeLinkedState() {
-        // md-tabs publishes its selection itself (AWCNativeTabs).
-        if node.tag == "md-radio" && b("checked") && !s("name").isEmpty { interactionStore.radioValues[s("name")] = s("value") }
+        // awc-tabs publishes its selection itself (AWCNativeTabs).
+        if node.tag == "awc-radio" && b("checked") && !s("name").isEmpty { interactionStore.radioValues[s("name")] = s("value") }
     }
     var disabled: Bool { b("disabled") || b("softDisabled") }
     var readOnly: Bool { b("readOnly") || b("readonly") }
@@ -145,8 +145,8 @@ public struct AWCNativeView: View {
 
     func child(_ node: AWCNode, properties: [String: AWCValue] = [:], handler: ((AWCEvent) -> Void)? = nil) -> AnyView {
         var result = node; result.properties.merge(properties) { _, new in new }
-        // md-tab-panels without `for` follows the nearest preceding md-tabs sibling.
-        let precedingTabs = result.tag == "md-tab-panels" ? self.node.children.prefix { $0.id != result.id }.last { $0.tag == "md-tabs" }?.id : nil
+        // awc-tab-panels without `for` follows the nearest preceding awc-tabs sibling.
+        let precedingTabs = result.tag == "awc-tab-panels" ? self.node.children.prefix { $0.id != result.id }.last { $0.tag == "awc-tabs" }?.id : nil
         return AnyView(AWCNativeView(node: result, onEvent: handler ?? onEvent).environment(\.awcPrecedingTabsID, precedingTabs))
     }
     func content(_ slot: String? = nil) -> AnyView {
@@ -179,83 +179,83 @@ public struct AWCNativeView: View {
     /// (no layout, focus or accessibility node); its properties and form state stay in `local`. The host-level
     /// source `cursor` applies over the rendered component.
     @ViewBuilder var hostRendered: some View {
-        // md-ripple keeps tracking its surface while hidden (the source attaches to the parent): it handles `hidden` itself.
-        if b("hidden") && node.tag != "md-ripple" { AWCHiddenHost(nodeID: node.id) /* R2-D11 */ } else { rendered.awcCursor(awcHostCursor(tag: node.tag, properties: local)) }
+        // awc-ripple keeps tracking its surface while hidden (the source attaches to the parent): it handles `hidden` itself.
+        if b("hidden") && node.tag != "awc-ripple" { AWCHiddenHost(nodeID: node.id) /* R2-D11 */ } else { rendered.awcCursor(awcHostCursor(tag: node.tag, properties: local)) }
     }
     @ViewBuilder var rendered: some View {
         switch node.tag {
         case "#text": Text(awcBidiParagraph(s("text"), layoutDirection)).accessibilityLabel(s("text")).modifier(AWCInheritedLineBox(box: inheritedTextLineBox))
         case "#symbol": AWCMaterialSymbol(s("name"))
-        case "md-button": nativeButton
-        case "md-icon-button": nativeIconButton
-        case "md-fab": nativeFab
-        case "md-fab-menu-item": nativeFabMenuItem
-        case "md-fab-menu": AWCNativeFabMenu(node:node,properties:local,theme:theme,onEvent:onEvent,onOpenChanged:{set("open",.bool($0))})
-        case "md-split-button": nativeSplitButton
-        case "md-button-group": nativeButtonGroup
-        case "md-segmented-button-set": AWCNativeSegmentedSet(node:node,onEvent:onEvent)
-        case "md-segmented-button": nativeSegmentedButton
-        case "md-switch": nativeSwitch
-        case "md-checkbox": nativeCheckbox
-        case "md-radio": nativeRadio
-        case "md-chip": nativeChip
-        case "md-text-field": nativeTextField
-        case "md-number-field": nativeNumberField
-        case "md-otp-field": nativeOTPField
-        case "md-select": nativeSelect
-        case "md-multi-select": nativeMultiSelect
-        case "md-autocomplete": nativeAutocomplete
-        case "md-select-option": selectOption
-        case "md-slider": slider
-        case "md-rating": rating
-        case "md-date-picker": nativeDatePicker
-        case "md-time-picker": nativeTimePicker
-        case "md-color-picker": nativeColorPicker
-        case "md-divider": divider
-        case "md-avatar": nativeAvatar
-        case "md-badge", "md-status-dot": badge
-        case "md-skeleton": skeleton
-        case "md-loading-indicator": AWCNativeLoadingIndicator(nodeID:node.id,properties:local,theme:theme)
-        case "md-meter": AWCNativeMeter(nodeID:node.id,properties:local,theme:theme)
-        case "md-progress-indicator": AWCNativeProgressIndicator(nodeID:node.id,properties:local,theme:theme,onComplete:{emit("mdComplete")})
-        case "md-ripple": AWCNativeRippleNode(node: node)
-        case "md-card": nativeCard
-        case "md-accordion": AWCNativeAccordionGroup(node: node, theme: theme.awcForced(forcedColors), onEvent: onEvent)
-        case "md-accordion-item": AWCNativeAccordionStandaloneItem(node: node, theme: theme.awcForced(forcedColors), onEvent: onEvent)
-        case "md-list": nativeList
-        case "md-list-item": nativeListItem
-        case "md-app-bar": nativeAppBar
-        case "md-toolbar": nativeToolbar
-        case "md-navigation-bar": nativeNavigationBar
-        case "md-navigation-rail": nativeNavigationRail
-        case "md-tabs": nativeTabs
-        case "md-navigation-tab": nativeNavigationTab
-        case "md-navigation-rail-tab": nativeNavigationRailTab
-        case "md-tab": nativeTab
-        case "md-tab-panels": nativeTabPanels
-        case "md-tab-panel": nativeTabPanel
-        case "md-breadcrumbs": nativeBreadcrumbs
-        case "md-breadcrumb-item": nativeBreadcrumbItem
+        case "awc-button": nativeButton
+        case "awc-icon-button": nativeIconButton
+        case "awc-fab": nativeFab
+        case "awc-fab-menu-item": nativeFabMenuItem
+        case "awc-fab-menu": AWCNativeFabMenu(node:node,properties:local,theme:theme,onEvent:onEvent,onOpenChanged:{set("open",.bool($0))})
+        case "awc-split-button": nativeSplitButton
+        case "awc-button-group": nativeButtonGroup
+        case "awc-segmented-button-set": AWCNativeSegmentedSet(node:node,onEvent:onEvent)
+        case "awc-segmented-button": nativeSegmentedButton
+        case "awc-switch": nativeSwitch
+        case "awc-checkbox": nativeCheckbox
+        case "awc-radio": nativeRadio
+        case "awc-chip": nativeChip
+        case "awc-text-field": nativeTextField
+        case "awc-number-field": nativeNumberField
+        case "awc-otp-field": nativeOTPField
+        case "awc-select": nativeSelect
+        case "awc-multi-select": nativeMultiSelect
+        case "awc-autocomplete": nativeAutocomplete
+        case "awc-select-option": selectOption
+        case "awc-slider": slider
+        case "awc-rating": rating
+        case "awc-date-picker": nativeDatePicker
+        case "awc-time-picker": nativeTimePicker
+        case "awc-color-picker": nativeColorPicker
+        case "awc-divider": divider
+        case "awc-avatar": nativeAvatar
+        case "awc-badge", "awc-status-dot": badge
+        case "awc-skeleton": skeleton
+        case "awc-loading-indicator": AWCNativeLoadingIndicator(nodeID:node.id,properties:local,theme:theme)
+        case "awc-meter": AWCNativeMeter(nodeID:node.id,properties:local,theme:theme)
+        case "awc-progress-indicator": AWCNativeProgressIndicator(nodeID:node.id,properties:local,theme:theme,onComplete:{emit("mdComplete")})
+        case "awc-ripple": AWCNativeRippleNode(node: node)
+        case "awc-card": nativeCard
+        case "awc-accordion": AWCNativeAccordionGroup(node: node, theme: theme.awcForced(forcedColors), onEvent: onEvent)
+        case "awc-accordion-item": AWCNativeAccordionStandaloneItem(node: node, theme: theme.awcForced(forcedColors), onEvent: onEvent)
+        case "awc-list": nativeList
+        case "awc-list-item": nativeListItem
+        case "awc-app-bar": nativeAppBar
+        case "awc-toolbar": nativeToolbar
+        case "awc-navigation-bar": nativeNavigationBar
+        case "awc-navigation-rail": nativeNavigationRail
+        case "awc-tabs": nativeTabs
+        case "awc-navigation-tab": nativeNavigationTab
+        case "awc-navigation-rail-tab": nativeNavigationRailTab
+        case "awc-tab": nativeTab
+        case "awc-tab-panels": nativeTabPanels
+        case "awc-tab-panel": nativeTabPanel
+        case "awc-breadcrumbs": nativeBreadcrumbs
+        case "awc-breadcrumb-item": nativeBreadcrumbItem
         // Dedicated renderers (Stepper/NativeStepper.swift): Web geometry, motion, navigation rules and announcements.
-        case "md-stepper": nativeStepper
-        case "md-step": nativeStep
-        case "md-dialog": nativeDialog
-        case "md-bottom-sheet": nativeBottomSheet
-        case "md-side-sheet": nativeSideSheet
-        case "md-menu": nativeMenu
-        case "md-menu-item", "md-sub-menu-item", "md-menu-item-group": nativeMenuItem
-        case "md-snackbar": snackbar
-        case "md-tooltip": tooltip
-        case "md-search": nativeSearch
-        case "md-table", "md-table-container", "md-table-head", "md-table-body", "md-table-foot", "md-table-row", "md-table-cell", "md-table-toolbar", "md-table-pagination", "md-table-sort-label", "md-table-expand-toggle": nativeTableFamily
-        case "md-transfer-list": nativeTransferList
-        case "md-organization-chart": nativeOrgChart
-        case "md-line-chart", "md-area-chart", "md-bar-chart", "md-pie-chart", "md-sparkline":
+        case "awc-stepper": nativeStepper
+        case "awc-step": nativeStep
+        case "awc-dialog": nativeDialog
+        case "awc-bottom-sheet": nativeBottomSheet
+        case "awc-side-sheet": nativeSideSheet
+        case "awc-menu": nativeMenu
+        case "awc-menu-item", "awc-sub-menu-item", "awc-menu-item-group": nativeMenuItem
+        case "awc-snackbar": snackbar
+        case "awc-tooltip": tooltip
+        case "awc-search": nativeSearch
+        case "awc-table", "awc-table-container", "awc-table-head", "awc-table-body", "awc-table-foot", "awc-table-row", "awc-table-cell", "awc-table-toolbar", "awc-table-pagination", "awc-table-sort-label", "awc-table-expand-toggle": nativeTableFamily
+        case "awc-transfer-list": nativeTransferList
+        case "awc-organization-chart": nativeOrgChart
+        case "awc-line-chart", "awc-area-chart", "awc-bar-chart", "awc-pie-chart", "awc-sparkline":
             // Dedicated renderer (Charts/NativeChartView.swift): the ported engine's scene, hover layer, tooltips, legend, zoom, keyboard.
             AWCNativeChartView(nodeID: node.id, tag: node.tag,
                                properties: AWCChartSeriesChildren.properties(tag: node.tag, properties: local, children: node.children),
                                slots: Dictionary(grouping: node.children.filter { $0.slot != nil }, by: { $0.slot ?? "" }), onEvent: onEvent)
-        case "md-chart-series", "md-pie-slice", "md-sparkline-point": EmptyView() // Data-only children, consumed by their chart parent.
+        case "awc-chart-series", "awc-pie-slice", "awc-sparkline-point": EmptyView() // Data-only children, consumed by their chart parent.
         // Plain authored HTML in a slot (div, span, p …): the inline style subset (AuthoredContent.swift).
         case "div", "span", "p", "strong", "em", "b", "i", "small", "br": AWCAuthoredElement(node: node, onEvent: onEvent)
         default: Text("Unsupported native tag: \(node.tag)").foregroundStyle(.red)

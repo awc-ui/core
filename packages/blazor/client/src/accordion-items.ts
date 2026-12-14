@@ -3,7 +3,7 @@ import { readAssetFailureMs } from "./head-config";
 import { childKeyAttribute, createKeyedChildren, type KeyedChild } from "./keyed-children";
 import type { ChildEntry } from "./protocol/messages";
 
-const itemTag = "md-accordion-item";
+const itemTag = "awc-accordion-item";
 const attributes = [
   childKeyAttribute, "value", "headline", "supporting-text", "icon", "disabled",
   "content-max-height", "density",

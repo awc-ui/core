@@ -23,16 +23,16 @@ form.
 :::
 
 <ComponentDemo
-  html={`<md-time-picker label="Start time" value="09:30"></md-time-picker>
-<md-time-picker label="24-hour" format="24h" value="17:45"></md-time-picker>
-<md-time-picker label="Dial first" variant="dial" value="12:15"></md-time-picker>`}
+  html={`<awc-time-picker label="Start time" value="09:30"></awc-time-picker>
+<awc-time-picker label="24-hour" format="24h" value="17:45"></awc-time-picker>
+<awc-time-picker label="Dial first" variant="dial" value="12:15"></awc-time-picker>`}
   label="Live preview — click a field to open the picker"
   storyId="selection-time-picker--all-variants"
 />
 
 ## Install
 
-<ComponentSetup tag="md-time-picker" example="" />
+<ComponentSetup tag="awc-time-picker" example="" />
 
 ## When to use
 
@@ -43,12 +43,12 @@ form.
 
 | Situation | Use instead |
 |---|---|
-| A date | [`md-date-picker`](/components/date-picker/) |
-| A duration ("90 minutes") | [`md-text-field`](/components/text-field/) `type="number"` / [`md-select`](/components/select/) |
+| A date | [`awc-date-picker`](/components/date-picker/) |
+| A duration ("90 minutes") | [`awc-text-field`](/components/text-field/) `type="number"` / [`awc-select`](/components/select/) |
 | A time range | Two pickers with `min`/`max` wired to each other |
-| A few fixed slots | [`md-select`](/components/select/) / [`md-chip`](/components/chip/) |
+| A few fixed slots | [`awc-select`](/components/select/) / [`awc-chip`](/components/chip/) |
 | A timestamp the user shouldn't edit | Formatted text |
-| Timezone selection | [`md-select`](/components/select/) |
+| Timezone selection | [`awc-select`](/components/select/) |
 
 ### Decision cues
 
@@ -78,10 +78,10 @@ than dragging a dial for most users. Either way both modes stay reachable — th
 dialog carries a toggle in its footer.
 
 <ComponentDemo
-  html={`<md-time-picker label="Input variant" variant="input" value="08:00"></md-time-picker>
-<md-time-picker label="Dial variant" variant="dial" value="08:00"></md-time-picker>
-<md-time-picker label="Dial, landscape" variant="dial" orientation="horizontal" value="08:00"></md-time-picker>
-<md-time-picker label="Responsive" responsive value="08:00"></md-time-picker>`}
+  html={`<awc-time-picker label="Input variant" variant="input" value="08:00"></awc-time-picker>
+<awc-time-picker label="Dial variant" variant="dial" value="08:00"></awc-time-picker>
+<awc-time-picker label="Dial, landscape" variant="dial" orientation="horizontal" value="08:00"></awc-time-picker>
+<awc-time-picker label="Responsive" responsive value="08:00"></awc-time-picker>`}
   label="Input, dial, landscape dial, responsive"
   storyId="selection-time-picker--all-variants"
 />
@@ -92,9 +92,9 @@ dialog carries a toggle in its footer.
 it. Set it from the user's locale convention — do not hardcode `12h`.
 
 <ComponentDemo
-  html={`<md-time-picker label="12-hour (default)" format="12h" value="14:30"></md-time-picker>
-<md-time-picker label="24-hour" format="24h" value="14:30"></md-time-picker>
-<md-time-picker label="12h, horizontal AM/PM" format="12h" period-layout="horizontal" value="14:30"></md-time-picker>`}
+  html={`<awc-time-picker label="12-hour (default)" format="12h" value="14:30"></awc-time-picker>
+<awc-time-picker label="24-hour" format="24h" value="14:30"></awc-time-picker>
+<awc-time-picker label="12h, horizontal AM/PM" format="12h" period-layout="horizontal" value="14:30"></awc-time-picker>`}
   label="Formats — all three hold the same 14:30 value"
   storyId="selection-time-picker--input-formats-comparison"
 />
@@ -105,9 +105,9 @@ it. Set it from the user's locale convention — do not hardcode `12h`.
 minute precision for hour-long slots is needless precision.
 
 <ComponentDemo
-  html={`<md-time-picker label="Every minute (default)" variant="dial" value="10:07"></md-time-picker>
-<md-time-picker label="Every 5 minutes" variant="dial" minute-step="5" value="10:05"></md-time-picker>
-<md-time-picker label="Every 15 minutes" variant="dial" minute-step="15" value="10:15"></md-time-picker>`}
+  html={`<awc-time-picker label="Every minute (default)" variant="dial" value="10:07"></awc-time-picker>
+<awc-time-picker label="Every 5 minutes" variant="dial" minute-step="5" value="10:05"></awc-time-picker>
+<awc-time-picker label="Every 15 minutes" variant="dial" minute-step="15" value="10:15"></awc-time-picker>`}
   label="Minute step 1, 5 and 15"
   storyId="selection-time-picker--minute-step5"
 />
@@ -126,7 +126,7 @@ translating or the message loses the values it exists to state.
 | `range-outside-label` | Outside a wrapping range (`min` later than `max`) |
 
 <ComponentDemo
-  html={`<md-time-picker
+  html={`<awc-time-picker
   label="Office hours"
   name="start"
   format="24h"
@@ -138,10 +138,10 @@ translating or the message loses the values it exists to state.
   range-underflow-label="Please choose a time at or after {min}."
   range-overflow-label="Please choose a time at or before {max}."
   value-missing-label="Please select a time."
-></md-time-picker>
+></awc-time-picker>
 
-<md-time-picker label="Overnight shift" format="24h" min="22:00" max="06:00" value="23:00"
-  range-outside-label="Please choose a time at or after {min} or at or before {max}."></md-time-picker>`}
+<awc-time-picker label="Overnight shift" format="24h" min="22:00" max="06:00" value="23:00"
+  range-outside-label="Please choose a time at or after {min} or at or before {max}."></awc-time-picker>`}
   label="Bounded pickers with templated messages"
   storyId="selection-time-picker--value-normalization-and-validity"
 />
@@ -149,9 +149,9 @@ translating or the message loses the values it exists to state.
 ## States
 
 <ComponentDemo
-  html={`<md-time-picker label="Enabled" value="09:00"></md-time-picker>
-<md-time-picker label="Disabled" value="09:00" disabled></md-time-picker>
-<md-time-picker label="Required, empty" required></md-time-picker>`}
+  html={`<awc-time-picker label="Enabled" value="09:00"></awc-time-picker>
+<awc-time-picker label="Disabled" value="09:00" disabled></awc-time-picker>
+<awc-time-picker label="Required, empty" required></awc-time-picker>`}
   label="States"
   storyId="selection-time-picker--states"
 />
@@ -163,14 +163,14 @@ own layout. You call `show()` — and **`hide()` to close it**, not `close()`.
 
 :::caution[This picker uses `hide()`, not `close()`]
 It is the one member of the picker family that does.
-[`md-date-picker`](/components/date-picker/) uses `close()`. Calling `close()`
+[`awc-date-picker`](/components/date-picker/) uses `close()`. Calling `close()`
 here is a silent no-op.
 :::
 
 <ComponentDemo
-  html={`<md-button id="tp-open" variant="filled" icon="schedule">Pick a time</md-button>
+  html={`<awc-button id="tp-open" variant="filled" icon="schedule">Pick a time</awc-button>
 <span id="tp-out" style="align-self:center; font-family:ui-monospace, monospace; color:var(--md-sys-color-on-surface-variant);">no time chosen</span>
-<md-time-picker id="tp-embedded" hide-trigger format="24h" minute-step="5"></md-time-picker>
+<awc-time-picker id="tp-embedded" hide-trigger format="24h" minute-step="5"></awc-time-picker>
 
 \x3Cscript type="module">
   const picker = document.getElementById('tp-embedded');
@@ -180,8 +180,8 @@ here is a silent no-op.
   picker.addEventListener('mdChange', (e) => { out.textContent = 'value = ' + picker.value; });
   picker.addEventListener('mdCancel', () => { out.textContent = 'dismissed'; });
 \x3C/script>`}
-  htmlForCode={`<md-button id="tp-open" variant="filled" icon="schedule">Pick a time</md-button>
-<md-time-picker id="tp" hide-trigger format="24h" minute-step="5"></md-time-picker>
+  htmlForCode={`<awc-button id="tp-open" variant="filled" icon="schedule">Pick a time</awc-button>
+<awc-time-picker id="tp" hide-trigger format="24h" minute-step="5"></awc-time-picker>
 
 <script type="module">
   const picker = document.getElementById('tp');
@@ -213,11 +213,11 @@ never see it.
 :::
 
 <ComponentDemo
-  html={`<md-time-picker id="tp-ev" label="Start time" name="start"
+  html={`<awc-time-picker id="tp-ev" label="Start time" name="start"
   format="24h" min="09:00" max="17:00" minute-step="15" required
   range-underflow-label="Please choose a time at or after {min}."
   range-overflow-label="Please choose a time at or before {max}."
-></md-time-picker>
+></awc-time-picker>
 <output id="tp-ev-log" style="display: block; margin-block-start: 16px; min-block-size: 3.4em; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant); white-space: pre-line;">Open the picker, commit a time, then try one outside 09:00–17:00.</output>`}
   script={`
     var t = root.querySelector('#tp-ev');
@@ -241,11 +241,11 @@ never see it.
     });
   `}
   label="mdChange, mdCancel and mdValidityChange as they fire"
-  htmlCode={`<md-time-picker id="start" label="Start time" name="start"
+  htmlCode={`<awc-time-picker id="start" label="Start time" name="start"
   format="24h" min="09:00" max="17:00" minute-step="15" required
   range-underflow-label="Please choose a time at or after {min}."
   range-overflow-label="Please choose a time at or before {max}."
-></md-time-picker>
+></awc-time-picker>
 
 <script type="module">
   const t = document.getElementById('start');
@@ -283,12 +283,12 @@ export function StartTime() {
 @Component({
   selector: 'app-start-time',
   template: \`
-    <md-time-picker
+    <awc-time-picker
       label="Start time" name="start" format="24h"
       min="09:00" max="17:00" minute-step="15" required
       [value]="value"
       (mdChange)="onChange($event)"
-    ></md-time-picker>
+    ></awc-time-picker>
   \`,
 })
 export class StartTimeComponent {
@@ -307,7 +307,7 @@ function onChange(e: CustomEvent) {
 </script>
 
 <template>
-  <md-time-picker
+  <awc-time-picker
     label="Start time" name="start" format="24h"
     min="09:00" max="17:00" minute-step="15" required
     :value="value"
@@ -322,12 +322,12 @@ function onChange(e: CustomEvent) {
   }
 </script>
 
-<md-time-picker
+<awc-time-picker
   label="Start time" name="start" format="24h"
   min="09:00" max="17:00" minute-step="15" required
   {value}
   on:mdChange={onChange}
-></md-time-picker>`}
+></awc-time-picker>`}
 />
 
 ## Ranges
@@ -339,8 +339,8 @@ other's bounds tighten.
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap;">
-  <md-time-picker id="tp-from" label="From" format="24h" minute-step="15" value="09:00"></md-time-picker>
-  <md-time-picker id="tp-to" label="To" format="24h" minute-step="15" value="17:00"></md-time-picker>
+  <awc-time-picker id="tp-from" label="From" format="24h" minute-step="15" value="09:00"></awc-time-picker>
+  <awc-time-picker id="tp-to" label="To" format="24h" minute-step="15" value="17:00"></awc-time-picker>
 </div>
 <output id="tp-range-out" style="display: block; margin-block-start: 16px; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">From 09:00 to 17:00 — no bounds applied yet.</output>`}
   script={`
@@ -357,8 +357,8 @@ other's bounds tighten.
     from.addEventListener('mdChange', function () { to.min = from.value; report(); });
     to.addEventListener('mdChange', function () { from.max = to.value; report(); });
   `}
-  htmlForCode={`<md-time-picker id="from" label="From" format="24h" minute-step="15" value="09:00"></md-time-picker>
-<md-time-picker id="to" label="To" format="24h" minute-step="15" value="17:00"></md-time-picker>
+  htmlForCode={`<awc-time-picker id="from" label="From" format="24h" minute-step="15" value="09:00"></awc-time-picker>
+<awc-time-picker id="to" label="To" format="24h" minute-step="15" value="17:00"></awc-time-picker>
 
 <script type="module">
   const from = document.getElementById('from');
@@ -407,11 +407,11 @@ produce a dial you cannot hit. See [Density](/behaviour/density/).
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap;">
-  <md-time-picker label="Density 0" format="24h" value="09:00" density="0"></md-time-picker>
-  <md-time-picker label="-1" format="24h" value="09:00" density="-1"></md-time-picker>
-  <md-time-picker label="-2" format="24h" value="09:00" density="-2"></md-time-picker>
-  <md-time-picker label="-3" format="24h" value="09:00" density="-3"></md-time-picker>
-  <md-time-picker label="-4" format="24h" value="09:00" density="-4"></md-time-picker>
+  <awc-time-picker label="Density 0" format="24h" value="09:00" density="0"></awc-time-picker>
+  <awc-time-picker label="-1" format="24h" value="09:00" density="-1"></awc-time-picker>
+  <awc-time-picker label="-2" format="24h" value="09:00" density="-2"></awc-time-picker>
+  <awc-time-picker label="-3" format="24h" value="09:00" density="-3"></awc-time-picker>
+  <awc-time-picker label="-4" format="24h" value="09:00" density="-4"></awc-time-picker>
 </div>`}
   label="Trigger field — density 0 through -4 (56 → 40px)"
 />
@@ -424,7 +424,7 @@ messages. Keep `{min}` / `{max}` intact in the range messages, and set `format`
 from the locale's convention.
 
 <ComponentDemo
-  html={`<md-time-picker
+  html={`<awc-time-picker
   label="Heure de début"
   format="24h"
   value="09:30"
@@ -437,7 +437,7 @@ from the locale's convention.
   toggle-dial-label="Basculer vers le cadran"
   toggle-input-label="Basculer vers la saisie"
   value-missing-label="Veuillez sélectionner une heure."
-></md-time-picker>`}
+></awc-time-picker>`}
   label="Fully localized (fr)"
   storyId="selection-time-picker--localized"
 />
@@ -456,10 +456,10 @@ from the locale's convention.
 | `--md-time-picker-input-bg` / `-input-active-bg` | Entry fields |
 
 <ComponentDemo
-  html={`<md-time-picker label="Tertiary accent" value="11:20"
-  style="--md-time-picker-dial-hand-color: var(--md-sys-color-tertiary); --md-time-picker-headline-color: var(--md-sys-color-tertiary); --md-time-picker-input-active-bg: var(--md-sys-color-tertiary-container);"></md-time-picker>
-<md-time-picker label="Squared trigger" value="11:20"
-  style="--md-time-picker-trigger-shape: 6px; --md-time-picker-dialog-shape: 8px;"></md-time-picker>`}
+  html={`<awc-time-picker label="Tertiary accent" value="11:20"
+  style="--md-time-picker-dial-hand-color: var(--md-sys-color-tertiary); --md-time-picker-headline-color: var(--md-sys-color-tertiary); --md-time-picker-input-active-bg: var(--md-sys-color-tertiary-container);"></awc-time-picker>
+<awc-time-picker label="Squared trigger" value="11:20"
+  style="--md-time-picker-trigger-shape: 6px; --md-time-picker-dialog-shape: 8px;"></awc-time-picker>`}
   label="Themed instances — open one to see the dialog tokens"
   storyId="selection-time-picker--custom-css"
 />
@@ -488,13 +488,13 @@ custom properties follows the theme on its own.
   .parts-tp::part(headline) { font-style: italic; }
   .parts-tp::part(confirm-button) { font-weight: 700; }
 </style>
-<md-time-picker class="parts-tp" label="Styled parts" value="14:30" variant="dial" style="min-inline-size: 240px;"></md-time-picker>`}
+<awc-time-picker class="parts-tp" label="Styled parts" value="14:30" variant="dial" style="min-inline-size: 240px;"></awc-time-picker>`}
   label="trigger-icon, dial-hand, headline and confirm-button — open it"
   storyId="selection-time-picker--css-parts"
 />
 
 ```css
-md-time-picker::part(dial-hand) {
+awc-time-picker::part(dial-hand) {
   opacity: 0.9;
 }
 ```
@@ -502,13 +502,13 @@ md-time-picker::part(dial-hand) {
 
 ## Related
 
-[`md-date-picker`](/components/date-picker/) ·
-[`md-text-field`](/components/text-field/) ·
-[`md-select`](/components/select/) ·
-[`md-dialog`](/components/dialog/) ·
-[`md-icon-button`](/components/icon-button/) ·
-[`md-button`](/components/button/)
+[`awc-date-picker`](/components/date-picker/) ·
+[`awc-text-field`](/components/text-field/) ·
+[`awc-select`](/components/select/) ·
+[`awc-dialog`](/components/dialog/) ·
+[`awc-icon-button`](/components/icon-button/) ·
+[`awc-button`](/components/button/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-time-picker" />
+<LLMContext tag="awc-time-picker" />

@@ -12,7 +12,7 @@ import kotlin.math.min
 // what to draw at time t. Also the host box metrics, the legend chip layout and the a11y summary of the five charts.
 
 enum class ChartKind(val tag: String) {
-    LINE("md-line-chart"), AREA("md-area-chart"), BAR("md-bar-chart"), PIE("md-pie-chart"), SPARKLINE("md-sparkline");
+    LINE("awc-line-chart"), AREA("awc-area-chart"), BAR("awc-bar-chart"), PIE("awc-pie-chart"), SPARKLINE("awc-sparkline");
     val prefix get() = tag
     companion object { fun of(tag: String) = values().firstOrNull { it.tag == tag } ?: LINE }
 }
@@ -123,7 +123,7 @@ fun chartSummary(kind: ChartKind, pr: ChartProps, formatters: ChartFormatters): 
             val xs = if (kind == ChartKind.LINE) chartNormalizeSeriesX(series.map { awcList(awcMap(it)["data"]) }, axisData,
                 ChartScaleType.of(xAxis["scale"] as? String) ?: ChartScaleType.CATEGORY).xValues else axisData ?: emptyList()
             val type = if (kind == ChartKind.BAR) "bar" else if (kind == ChartKind.AREA || pr.bool("area")) "area" else "line"
-            // md-bar-chart builds its summary without the locale.
+            // awc-bar-chart builds its summary without the locale.
             chartBuildSummary(pr.str("label", ""), type, series.size, xs.firstOrNull(), xs.lastOrNull(), if (kind == ChartKind.BAR) "" else locale)
         }
     }
@@ -308,7 +308,7 @@ class ChartController(val measure: ChartTextMeasurer) {
         }
     }
 
-    /** md-bar-chart / md-pie-chart drill(): the next data swap grows out of its slots (cascading on the way down). */
+    /** awc-bar-chart / awc-pie-chart drill(): the next data swap grows out of its slots (cascading on the way down). */
     fun drill(index: Int, direction: String) {
         if (kind == ChartKind.PIE) { pie?.drill(index, direction); return }
         barDrill = Triple(direction != "up", null, now())
@@ -377,7 +377,7 @@ class ChartController(val measure: ChartTextMeasurer) {
         }
         val tr = intro.progress(t)
         if (tr != null && target != null) {
-            // md-bar-chart steps its finished (mirrored) scene (bar-chart.ts playIntro); the line/area engine sweeps in
+            // awc-bar-chart steps its finished (mirrored) scene (bar-chart.ts playIntro); the line/area engine sweeps in
             // LTR space and mirrors each frame, except the first, drawn before the loop from the un-mirrored scene (chart.ts).
             val first = intro.firstPaint
             intro.firstPaint = false

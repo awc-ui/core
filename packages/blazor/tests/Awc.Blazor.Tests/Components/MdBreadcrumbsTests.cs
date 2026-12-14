@@ -26,8 +26,8 @@ public sealed class MdBreadcrumbsTests : BunitContext
         Assert.Null(typeof(MdBreadcrumbItem).GetCustomAttribute<ExperimentalAttribute>());
         trail.WaitForAssertion(() => Assert.Equal(new AwcUiStrings().Slow, trail.Find("[data-awc-catalog-status][role=status]").TextContent));
         var shell = trail.Find("awc-shell");
-        Assert.NotNull(shell.QuerySelector("md-breadcrumbs[data-awc-catalog-pending]"));
-        Assert.Equal("md-breadcrumbs", shell.GetAttribute("data-awc-kind"));
+        Assert.NotNull(shell.QuerySelector("awc-breadcrumbs[data-awc-catalog-pending]"));
+        Assert.Equal("awc-breadcrumbs", shell.GetAttribute("data-awc-kind"));
         Assert.False(shell.HasAttribute("data-awc-attach"));
         Assert.DoesNotContain("current", trail.Markup);
     }
@@ -54,7 +54,7 @@ public sealed class MdBreadcrumbsTests : BunitContext
             .Add(x => x.OnItemSelect, selections.Add)
             .Add(x => x.OnMdExpand, expansions.Add));
         trail.WaitForAssertion(() => Assert.Equal(["home", "restricted", "current"], Snapshot(peer).Children!.Select(x => x.Key)));
-        Assert.Empty(trail.FindAll("md-breadcrumb-item"));
+        Assert.Empty(trail.FindAll("awc-breadcrumb-item"));
         var home = Snapshot(peer).Children![0].Data;
         Assert.Equal("<home>", home.GetProperty("label").GetString());
         Assert.False(home.TryGetProperty("current", out _));

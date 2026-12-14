@@ -41,7 +41,7 @@ public sealed partial class MdRadio : global::Awc.Blazor.Components.MdInputBase<
 
     /// <summary>
     /// <para>Localized constraint-validation message shown when <c>required</c> is unmet.</para>
-    /// <para>A prop rather than a hardcoded string, matching md-time-picker's
+    /// <para>A prop rather than a hardcoded string, matching awc-time-picker's
     /// <c>value-missing-label</c>: components stay i18n-engine-agnostic and the
     /// consumer localizes through its own dictionary. Native inputs get their
     /// message from the browser's locale for free; a form-associated custom
@@ -62,9 +62,9 @@ public sealed partial class MdRadio : global::Awc.Blazor.Components.MdInputBase<
     /// <summary>
     /// <para>Fires when this control's validity CHANGES — never on every keystroke, and
     /// never for a re-publish that lands on the same state.</para>
-    /// <para><c>composed: false</c> is deliberate. Composites like md-select embed an
-    /// md-text-field, and a composed event escapes that inner shadow root, so a
-    /// listener on md-select would receive the inner field's event as well as the
+    /// <para><c>composed: false</c> is deliberate. Composites like awc-select embed an
+    /// awc-text-field, and a composed event escapes that inner shadow root, so a
+    /// listener on awc-select would receive the inner field's event as well as the
     /// host's — two events, different payloads, for one logical control. Keeping
     /// it uncomposed means each component reports only for itself, while
     /// <c>bubbles: true</c> still lets a &lt;form&gt; or app root hear every control.</para>
@@ -75,7 +75,7 @@ public sealed partial class MdRadio : global::Awc.Blazor.Components.MdInputBase<
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    /// <summary>Constraint-validation API, matching md-text-field and the native contract.</summary>
+    /// <summary>Constraint-validation API, matching awc-text-field and the native contract.</summary>
     /// <param name="cancellationToken">Cancels waiting for the result.</param>
     /// <exception cref="global::Awc.Blazor.Components.AwcMethodNotReadyException">The browser's readiness deadline elapsed.</exception>
     public global::System.Threading.Tasks.Task<bool> CheckValidityAsync(global::System.Threading.CancellationToken cancellationToken = default) =>
@@ -118,7 +118,7 @@ public sealed partial class MdRadio : global::Awc.Blazor.Components.MdInputBase<
     public global::System.Threading.Tasks.Task FocusAsync(global::System.Threading.CancellationToken cancellationToken = default) =>
         CallVoidMethodAsync("setFocus", NoMethodArgs, cancellationToken);
 
-    internal override string InteractiveOnlyTag => "md-radio";
+    internal override string InteractiveOnlyTag => "awc-radio";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json, bool error, string errorText)
     {
@@ -136,7 +136,7 @@ public sealed partial class MdRadio : global::Awc.Blazor.Components.MdInputBase<
     }
 }
 
-/// <summary>The detail of the Core event <c>mdChange</c> of <c>md-radio</c>.</summary>
+/// <summary>The detail of the Core event <c>mdChange</c> of <c>awc-radio</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -149,7 +149,7 @@ public sealed class MdRadioChangeEventArgs : global::System.EventArgs
     public required string Value { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdValidityChange</c> of <c>md-radio</c>.</summary>
+/// <summary>The detail of the Core event <c>mdValidityChange</c> of <c>awc-radio</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

@@ -2,9 +2,9 @@
  * The two tables of the holdings screen: every position in the book, and the
  * instrument universe behind them.
  *
- * WHAT THE TABLE DOES AND WHAT THIS FILE DOES. `md-table` sorts nothing and
+ * WHAT THE TABLE DOES AND WHAT THIS FILE DOES. `awc-table` sorts nothing and
  * pages nothing: `sort-by` / `sort-order` are display state, `mdSortChange` is
- * a REQUEST, and `md-table-pagination` reports intent. So the sort request is
+ * a REQUEST, and `awc-table-pagination` reports intent. So the sort request is
  * pushed into the screen's state and the rows are re-read through the kit's
  * selector, whose filter takes the very same sort keys the headers offer — the
  * ordering is done by the module that owns the data, never by a second
@@ -113,35 +113,35 @@ export interface SortState<K extends string> {
 /**
  * The header row, shared by both tables.
  *
- * The sort labels carry no `active` / `order`: `md-table` already declares
+ * The sort labels carry no `active` / `order`: `awc-table` already declares
  * `sort-by` / `sort-order` and pushes both down into every label on sync, so
  * anything written here could only ever disagree with it.
  */
 function Head<K extends string>({ columns }: { columns: Column<K>[] }) {
   return (
-    <md-table-head>
-      <md-table-row rowgroup="head">
+    <awc-table-head>
+      <awc-table-row rowgroup="head">
         {columns.map((column) => (
-          <md-table-cell key={column.label} head scope="col" numeric={column.numeric || undefined}>
+          <awc-table-cell key={column.label} head scope="col" numeric={column.numeric || undefined}>
             {column.key ? (
-              <md-table-sort-label
+              <awc-table-sort-label
                 column={column.key}
                 default-order={column.numeric ? 'desc' : 'asc'}
                 icon-position={column.numeric ? 'start' : 'end'}
               >
                 {column.label}
-              </md-table-sort-label>
+              </awc-table-sort-label>
             ) : (
               column.label
             )}
-          </md-table-cell>
+          </awc-table-cell>
         ))}
-      </md-table-row>
-    </md-table-head>
+      </awc-table-row>
+    </awc-table-head>
   );
 }
 
-/** The one `md-table` method used here. Async, like every `@Method`. */
+/** The one `awc-table` method used here. Async, like every `@Method`. */
 type SortableTable = HTMLElement & {
   setSort?: (column: string, order: 'asc' | 'desc' | 'none') => Promise<void>;
 };
@@ -190,7 +190,7 @@ function usePaging<Row>(rows: Row[], initialRowsPerPage: number) {
   return { safePage, rowsPerPage, offset, pageRows, setPage, setRowsPerPage };
 }
 
-/** The seven translated labels `md-table-pagination` would otherwise ship in English. */
+/** The seven translated labels `awc-table-pagination` would otherwise ship in English. */
 function paginationLabels(t: T) {
   return {
     'label-rows-per-page': t('wealth.table.rowsPerPage'),
@@ -251,14 +251,14 @@ export function PositionsTable({
   });
 
   return (
-    <md-table-container variant="outlined" max-height="70vh" class="table-host">
+    <awc-table-container variant="outlined" max-height="70vh" class="table-host">
       {/*
         The toolbar goes in the container's `top` slot and the pagination in its
         `bottom` slot — outside the scroll region, so both stay put while the
         rows move (§7.1). The filters live above the whole tab strip: they drive
         both tables, and one copy is what keeps the two menus' anchor ids unique.
       */}
-      <md-table-toolbar
+      <awc-table-toolbar
         slot="top"
         headline={t('wealth.panel.holdings')}
         supporting-text={t('wealth.common.showing', {
@@ -267,7 +267,7 @@ export function PositionsTable({
         })}
       />
 
-      <md-table
+      <awc-table
         ref={tableRef}
         label={t('wealth.panel.holdings')}
         column-template={layout.columns}
@@ -282,7 +282,7 @@ export function PositionsTable({
         sort-order={sort.order}
         // Without these, assistive tech announces "row 1 of 25" on every page
         // instead of the row's place in the filtered book. `row-count` takes the
-        // BODY total; md-table adds the head rows itself.
+        // BODY total; awc-table adds the head rows itself.
         row-offset={paging.offset}
         row-count={rows.length}
         // The empty state belongs INSIDE the table, not instead of it: the
@@ -296,12 +296,12 @@ export function PositionsTable({
 
         <Head columns={columns} />
 
-        <md-table-body>
+        <awc-table-body>
           {paging.pageRows.map((position) => {
             const household = getHouseholdById(position.householdId);
             return (
-              <md-table-row key={position.id} value={position.id} expandable>
-                <md-table-cell>
+              <awc-table-row key={position.id} value={position.id} expandable>
+                <awc-table-cell>
                   <span className="with-dot">
                     {/*
                       In the ticker cell, not in a cell of its own: the kit owns
@@ -309,49 +309,49 @@ export function PositionsTable({
                       The label names the row, because twenty toggles all called
                       "Expand row" tell a screen-reader user nothing.
                     */}
-                    <md-table-expand-toggle
+                    <awc-table-expand-toggle
                       button-label={`${t('wealth.table.instrument')} ${position.ticker}`}
                     />
                     <span className="strong">
                       <Highlight text={position.ticker} query={query} />
                     </span>
                   </span>
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <Highlight text={position.instrumentName} query={query} />
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   {household ? (
                     <Drill href={route.household(household.id)}>{household.name}</Drill>
                   ) : (
                     t('wealth.common.na')
                   )}
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <AssetClassChip assetClass={position.assetClass} />
-                </md-table-cell>
-                <md-table-cell>{position.currency}</md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell>{position.currency}</awc-table-cell>
+                <awc-table-cell numeric>
                   <Num value={position.quantity} />
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Money value={position.price} currency={position.currency} digits={2} />
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Money value={position.marketValueEur} />
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Signed value={position.unrealisedPl} />
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Signed value={position.unrealisedPlPct} kind="percent" />
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Percent value={position.weight} digits={1} />
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Signed value={position.dayChangePct} kind="percent" />
-                </md-table-cell>
+                </awc-table-cell>
 
                 {/* The detail belongs to the row, in its `expanded` slot: it
                     follows its row in the reading order and goes inert with it,
@@ -359,13 +359,13 @@ export function PositionsTable({
                 <div slot="expanded">
                   <PositionDetail position={position} />
                 </div>
-              </md-table-row>
+              </awc-table-row>
             );
           })}
-        </md-table-body>
-      </md-table>
+        </awc-table-body>
+      </awc-table>
 
-      <md-table-pagination
+      <awc-table-pagination
         ref={pagerRef}
         slot="bottom"
         count={rows.length}
@@ -375,7 +375,7 @@ export function PositionsTable({
         show-first-last
         {...paginationLabels(t)}
       />
-    </md-table-container>
+    </awc-table-container>
   );
 }
 
@@ -514,8 +514,8 @@ export function InstrumentsTable({
   );
 
   return (
-    <md-table-container variant="outlined" max-height="70vh" class="table-host">
-      <md-table-toolbar
+    <awc-table-container variant="outlined" max-height="70vh" class="table-host">
+      <awc-table-toolbar
         slot="top"
         headline={t('wealth.panel.universe')}
         supporting-text={t('wealth.common.showing', {
@@ -524,7 +524,7 @@ export function InstrumentsTable({
         })}
       />
 
-      <md-table
+      <awc-table
         ref={tableRef}
         label={t('wealth.panel.universe')}
         column-template={layout.columns}
@@ -544,38 +544,38 @@ export function InstrumentsTable({
 
         <Head columns={columns} />
 
-        <md-table-body>
+        <awc-table-body>
           {paging.pageRows.map((instrument) => (
-            <md-table-row key={instrument.id} value={instrument.id}>
-              <md-table-cell>
+            <awc-table-row key={instrument.id} value={instrument.id}>
+              <awc-table-cell>
                 <span className="strong">
                   <Highlight text={instrument.ticker} query={query} />
                 </span>
-              </md-table-cell>
-              <md-table-cell>
+              </awc-table-cell>
+              <awc-table-cell>
                 <Highlight text={instrument.name} query={query} />
-              </md-table-cell>
-              <md-table-cell>
+              </awc-table-cell>
+              <awc-table-cell>
                 <InstrumentTypeChip type={instrument.type} />
-              </md-table-cell>
-              <md-table-cell>
+              </awc-table-cell>
+              <awc-table-cell>
                 <AssetClassChip assetClass={instrument.assetClass} />
-              </md-table-cell>
-              <md-table-cell>{t(instrument.sectorKey)}</md-table-cell>
-              <md-table-cell>{t(instrument.regionKey)}</md-table-cell>
-              <md-table-cell>{instrument.currency}</md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell>{t(instrument.sectorKey)}</awc-table-cell>
+              <awc-table-cell>{t(instrument.regionKey)}</awc-table-cell>
+              <awc-table-cell>{instrument.currency}</awc-table-cell>
+              <awc-table-cell numeric>
                 <Money value={instrument.price} currency={instrument.currency} digits={2} />
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 <Signed value={instrument.dayChangePct} kind="percent" />
-              </md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>
                 <Signed value={instrument.twelveMonthReturn} kind="percent" />
-              </md-table-cell>
-              <md-table-cell>
+              </awc-table-cell>
+              <awc-table-cell>
                 {/*
-                  `aria-hidden`, and deliberately. md-sparkline names itself with
+                  `aria-hidden`, and deliberately. awc-sparkline names itself with
                   a generated English sentence, and twenty-five of those would be
                   read out in a table whose previous three columns already carry
                   the price, the day's move and the twelve-month return in
@@ -603,13 +603,13 @@ export function InstrumentsTable({
                     height="28px"
                   />
                 </div>
-              </md-table-cell>
-            </md-table-row>
+              </awc-table-cell>
+            </awc-table-row>
           ))}
-        </md-table-body>
-      </md-table>
+        </awc-table-body>
+      </awc-table>
 
-      <md-table-pagination
+      <awc-table-pagination
         ref={pagerRef}
         slot="bottom"
         count={rows.length}
@@ -619,6 +619,6 @@ export function InstrumentsTable({
         show-first-last
         {...paginationLabels(t)}
       />
-    </md-table-container>
+    </awc-table-container>
   );
 }

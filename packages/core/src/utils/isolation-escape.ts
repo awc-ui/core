@@ -10,12 +10,12 @@
  * covers the popup. The symptom is a menu that renders behind its surroundings
  * AND stops taking clicks, because hit-testing follows paint order.
  *
- * This is not hypothetical: a select's menu in md-table-toolbar was painted over
- * by the md-table sibling next to it, and md-navigation-rail hit the identical
+ * This is not hypothetical: a select's menu in awc-table-toolbar was painted over
+ * by the awc-table sibling next to it, and awc-navigation-rail hit the identical
  * thing and worked around it locally with
  * `:host(.md-navigation-rail--submenu-open) { isolation: auto; }`
- * (md-navigation-rail.css:680-689). That workaround is per-ancestor and has to
- * be written again for every isolating host — md-table-container and md-table
+ * (awc-navigation-rail.css:680-689). That workaround is per-ancestor and has to
+ * be written again for every isolating host — awc-table-container and awc-table
  * both isolate too, and so does arbitrary consumer markup the library never
  * sees. This generalises it: while a popup is open, relax EVERY isolating
  * ancestor, then put every one of them back.
@@ -23,9 +23,9 @@
  * Only `isolation` is touched — never `z-index`, `transform` or `opacity`.
  * Isolation is a defensive guard against accidental collisions between
  * unrelated z-indexes, and it is safe to suspend for the moment a popup is
- * open. A numeric z-index is a deliberate rank (md-table-row's sticky head at
- * 2, md-card's state layer at 1) and is left alone; rewriting those is the
- * whack-a-mole md-chip.css:120-131 warns about.
+ * open. A numeric z-index is a deliberate rank (awc-table-row's sticky head at
+ * 2, awc-card's state layer at 1) and is left alone; rewriting those is the
+ * whack-a-mole awc-chip.css:120-131 warns about.
  *
  * A consumer whose isolate genuinely must survive an open popup can pin it with
  * `isolation: isolate !important` — an important author declaration outranks

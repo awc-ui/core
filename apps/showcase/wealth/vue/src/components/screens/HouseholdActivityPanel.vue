@@ -13,8 +13,8 @@ const t = useT();
 
 <template>
   <EmptyState v-if="activity.length === 0" :message="t('wealth.empty.activity')" />
-  <md-list v-else :label="t('wealth.panel.activity')">
-    <md-list-item
+  <awc-list v-else :label="t('wealth.panel.activity')">
+    <awc-list-item
       v-for="entry in activity"
       :key="entry.id"
       :headline="t(entry.actionKey)"
@@ -29,6 +29,6 @@ const t = useT();
       <span slot="trailing-supporting-text">
         <DateText :value="entry.date" date-style="short" />
       </span>
-    </md-list-item>
-  </md-list>
+    </awc-list-item>
+  </awc-list>
 </template>

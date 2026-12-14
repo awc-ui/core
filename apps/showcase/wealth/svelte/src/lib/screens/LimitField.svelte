@@ -5,7 +5,7 @@
   seeded write must read the CURRENT limit price at the moment the field
   mounts, and a fresh component instance's init-time `objectProps` application
   is what guarantees that. `value` is seeded rather than controlled — see the
-  note at the top of `TradeTicket.svelte` about `md-number-field` treating a
+  note at the top of `TradeTicket.svelte` about `awc-number-field` treating a
   programmatic write as a commit.
 
   Both value events, for the reason given beside the quantity field: typing
@@ -45,7 +45,7 @@
   denominated in the security's own currency rather than the mandate's
   reporting currency.
 -->
-<md-number-field
+<awc-number-field
   use:objectProps={fieldProps}
   name="limit"
   variant="outlined"
@@ -75,4 +75,4 @@
   reserve-supporting-space
   on:mdInput={onValue}
   on:mdChange={onValue}
-></md-number-field>
+></awc-number-field>

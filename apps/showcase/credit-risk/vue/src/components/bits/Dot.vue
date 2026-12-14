@@ -1,11 +1,11 @@
 <!--
-  The status dots. `inline` on every one: without it `md-status-dot` is a block,
+  The status dots. `inline` on every one: without it `awc-status-dot` is a block,
   and a dot set beside a word sits on its own baseline a few pixels low.
 
   The `severity` dot carries NO label, and that is the interesting one. It is
   rendered immediately beside a chip holding the same word, so naming it too
   makes every watchlist row announce the severity twice. Unlabelled,
-  `md-status-dot` falls back to `role="presentation"` + `aria-hidden`, which is
+  `awc-status-dot` falls back to `role="presentation"` + `aria-hidden`, which is
   what a decorative mark sitting next to its own label should be. The `watch` dot
   stands alone, so its label is the only word available and it keeps one.
 -->
@@ -40,5 +40,5 @@ const label = computed(() => {
 </script>
 
 <template>
-  <md-status-dot inline :state="state" :size="size" :label="label"></md-status-dot>
+  <awc-status-dot inline :state="state" :size="size" :label="label"></awc-status-dot>
 </template>

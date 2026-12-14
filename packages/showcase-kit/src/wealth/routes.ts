@@ -15,8 +15,8 @@
  *   SvelteKit's `base`, Angular's `APP_BASE_HREF`, this build's own `<Link>`.
  *   Prefixing here as well would double the segment.
  * - `withBase(route.household('hh-01'))` → `/showcase/wealth/react/households/hh-01/`.
- *   For anywhere nothing prefixes for us: a raw `href` on `md-breadcrumb-item`
- *   or `md-navigation-rail-tab`, an `<a>` in a static page, `location.assign`.
+ *   For anywhere nothing prefixes for us: a raw `href` on `awc-breadcrumb-item`
+ *   or `awc-navigation-rail-tab`, an `<a>` in a static page, `location.assign`.
  *
  * Every path ends in `/`. The static builds export directories with an
  * `index.html`, and a static host cannot issue the redirect that a missing
@@ -68,7 +68,7 @@ export type RouteName = keyof typeof route;
  * choosing a household from the overview's book. Listing it in the rail would
  * put a destination in the navigation surface that has no address.
  *
- * The count also has to hold for the compact layout. `md-navigation-bar` is
+ * The count also has to hold for the compact layout. `awc-navigation-bar` is
  * specified for 3–5 destinations and its manual says so twice ("Avoid more than
  * five items"); six would have made the bar an M3 violation on every phone-width
  * viewport. Five works in both surfaces — the rail takes 3–7 — so the rail and

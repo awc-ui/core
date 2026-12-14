@@ -39,7 +39,7 @@ For dynamic component names, use `dev.awc.nativeui.AWCComponent`. For example, y
 
 ```kotlin
 AWCComponent(
-    tag = "md-button",
+    tag = "awc-button",
     properties = mapOf("variant" to "filled"),
     onEvent = { name, _ -> if (name == "mdClick") onContinue() }
 ) { slot ->

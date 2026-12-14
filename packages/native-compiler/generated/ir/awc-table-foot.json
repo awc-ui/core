@@ -1,0 +1,141 @@
+{
+  "tag": "awc-table-foot",
+  "className": "MdTableFoot",
+  "properties": [
+    {
+      "name": "presentational",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "presentational",
+      "optional": false,
+      "description": ""
+    }
+  ],
+  "state": [],
+  "events": [],
+  "methods": [],
+  "slots": [
+    {
+      "name": ""
+    }
+  ],
+  "cssParts": [],
+  "cssProperties": [],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "md-table-foot"
+      },
+      {
+        "name": "role",
+        "value": "this.presentational ? 'presentation' : 'rowgroup'"
+      },
+      {
+        "name": "data-md-rowgroup",
+        "value": "foot"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "slot",
+        "attributes": [
+          {
+            "name": "onSlotchange",
+            "value": "() =>\n            // Row mutations happen inside THIS shadow slot — slotchange is not\n            // composed, so awc-table would never see reorders (a sorted row\n            // kept its stale data-last stamp, losing its divider). Relay as a\n            // bubbling light-DOM event the table listens for.\n            this.el.dispatchEvent(new CustomEvent('mdRowgroupSlotChange', { bubbles: true }))"
+          }
+        ],
+        "children": []
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [],
+  "source": {
+    "file": "packages/core/src/components/awc-table-foot/awc-table-foot.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "8cabb9bd3a22e8068445630ae79f62c3f31f875998fde23640703e0be1185337"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Table Foot",
+  "category": "Data Display",
+  "parent": "awc-table",
+  "description": "The summary rowgroup — for awc-table. A marker element that groups totals and aggregate rows. awc-table reads it to give those rows the footer surface and its own top divider, and to keep them out of the selection model. It has no author-settable props and no box of its own.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-table-foot.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-table-foot/awc-table-foot.tsx",
+    "css": "packages/core/src/components/awc-table-foot/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "presentational"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native awc-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). The foot row group (sticky footer from the table).",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion)."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": []
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "presentational"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native awc-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). The foot row group (sticky footer from the table).",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion)."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": []
+    }
+  }
+}

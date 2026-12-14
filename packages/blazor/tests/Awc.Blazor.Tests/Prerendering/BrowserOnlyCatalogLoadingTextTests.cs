@@ -32,7 +32,7 @@ public sealed class BrowserOnlyCatalogLoadingTextTests
         var status = Assert.Single(document.QuerySelectorAll("[data-awc-catalog-status]"));
         Assert.Equal(slow, status.TextContent);
         Assert.Equal("status", status.GetAttribute("role"));
-        Assert.NotNull(document.QuerySelector("md-meter[data-awc-catalog-unrendered]"));
+        Assert.NotNull(document.QuerySelector("awc-meter[data-awc-catalog-unrendered]"));
         Assert.Null(document.QuerySelector("script, #attack"));
         Assert.DoesNotContain("Actions become available", html);
     }

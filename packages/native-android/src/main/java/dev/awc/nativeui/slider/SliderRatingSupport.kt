@@ -9,7 +9,7 @@ import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
 
-// md-slider / md-rating support: CSS colour parsing with the canvas `fillStyle` normalisation (named colours, hsl()/hwb(),
+// awc-slider / awc-rating support: CSS colour parsing with the canvas `fillStyle` normalisation (named colours, hsl()/hwb(),
 // modern rgb() syntax → 8-bit sRGB), JS number formatting / parseFloat / Math.round, the stylesheet cubic-bezier easing and
 // the Roboto text measurer. Copied from the chart port (n5: charts/ChartColor.kt, ChartAnimate.kt, ChartModel.kt,
 // ChartScale.kt, ChartIntlAndroid.kt, ChartRenderer.kt) under slider/rating names so that the two renderer families install

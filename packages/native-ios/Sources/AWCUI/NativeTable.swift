@@ -77,7 +77,7 @@ struct AWCTableRowEntry: Identifiable, Equatable {
     /// Index among the table's body rows (head / foot rows: within their group) — the default identity (T1).
     var groupIndex: Int
     var id: String { node.id }
-    var cells: [AWCNode] { node.children.filter { $0.tag == "md-table-cell" && ($0.slot ?? "").isEmpty } }
+    var cells: [AWCNode] { node.children.filter { $0.tag == "awc-table-cell" && ($0.slot ?? "").isEmpty } }
     var expandedContent: [AWCNode] { node.children.filter { $0.slot == "expanded" } }
     func bool(_ key: String, _ fallback: Bool = false) -> Bool { node.properties[key]?.bool ?? fallback }
     var value: String { node.properties["value"]?.string ?? "" }
@@ -85,17 +85,17 @@ struct AWCTableRowEntry: Identifiable, Equatable {
 }
 
 extension AWCNode {
-    /// md-table rows in document order: head rows, body rows (rows directly in md-table count as body), foot rows.
+    /// awc-table rows in document order: head rows, body rows (rows directly in awc-table count as body), foot rows.
     var awcTableRows: [AWCTableRowEntry] {
         var out: [AWCTableRowEntry] = []
         var counters: [AWCTableRowGroup: Int] = [:]
         func add(_ row: AWCNode, _ g: AWCTableRowGroup) { out.append(.init(node: row, group: g, groupIndex: counters[g, default: 0])); counters[g, default: 0] += 1 }
         for child in children where (child.slot ?? "").isEmpty || child.slot == "head" {
             switch child.tag {
-            case "md-table-head": child.children.filter { $0.tag == "md-table-row" }.forEach { add($0, .head) }
-            case "md-table-body": child.children.filter { $0.tag == "md-table-row" }.forEach { add($0, .body) }
-            case "md-table-foot": child.children.filter { $0.tag == "md-table-row" }.forEach { add($0, .foot) }
-            case "md-table-row": add(child, .body)
+            case "awc-table-head": child.children.filter { $0.tag == "awc-table-row" }.forEach { add($0, .head) }
+            case "awc-table-body": child.children.filter { $0.tag == "awc-table-row" }.forEach { add($0, .body) }
+            case "awc-table-foot": child.children.filter { $0.tag == "awc-table-row" }.forEach { add($0, .foot) }
+            case "awc-table-row": add(child, .body)
             default: break
             }
         }
@@ -105,7 +105,7 @@ extension AWCNode {
 
 // MARK: Runtime state
 
-/// Interaction state one md-table owns natively (the source keeps it on reflected row / label properties).
+/// Interaction state one awc-table owns natively (the source keeps it on reflected row / label properties).
 /// Host property changes replace the matching local override.
 @Observable final class AWCTableRuntime {
     var selected: [String: Bool] = [:]
@@ -167,7 +167,7 @@ extension AWCNode {
     }
 }
 
-/// Everything a row / cell needs from its md-table.
+/// Everything a row / cell needs from its awc-table.
 struct AWCTableEnvironment {
     var metrics: AWCTableMetrics
     var hooks: AWCTableHooks

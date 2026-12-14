@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdTableToolbar as MdTableToolbarElement, defineCustomElement as defineMdTableToolbar } from "@awc-ui/core/dist/components/md-table-toolbar.js";
+import { AwcTableToolbar as AwcTableToolbarElement, defineCustomElement as defineAwcTableToolbar } from "@awc-ui/core/dist/components/awc-table-toolbar.js";
 
 export type MdTableToolbarEvents = NonNullable<unknown>;
 
-export const MdTableToolbar: StencilReactComponent<MdTableToolbarElement, MdTableToolbarEvents, Components.MdTableToolbar> = /*@__PURE__*/ createComponent<MdTableToolbarElement, MdTableToolbarEvents, Components.MdTableToolbar>({
-    tagName: 'md-table-toolbar',
-    elementClass: MdTableToolbarElement,
+export const MdTableToolbar: StencilReactComponent<AwcTableToolbarElement, MdTableToolbarEvents, Components.AwcTableToolbar> = /*@__PURE__*/ createComponent<AwcTableToolbarElement, MdTableToolbarEvents, Components.AwcTableToolbar>({
+    tagName: 'awc-table-toolbar',
+    elementClass: AwcTableToolbarElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdTableToolbarEvents,
-    defineCustomElement: defineMdTableToolbar
+    defineCustomElement: defineAwcTableToolbar
 });

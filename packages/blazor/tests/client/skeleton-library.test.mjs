@@ -10,13 +10,13 @@ import { loadModules, packageRoot } from "./support/bundle.mjs";
 const { createSkeletonLibrary, metadata } = await loadModules([
   "./client/src/action-library.ts", "./client/src/generated/metadata.ts",
 ]);
-const tag = "md-skeleton";
+const tag = "awc-skeleton";
 const control = "a".repeat(32);
 const connection = "b".repeat(32);
 const core = await build({
   ...bundleOptions,
   absWorkingDir: packageRoot,
-  entryPoints: ["./node_modules/@awc-ui/core/dist/components/md-skeleton.js"],
+  entryPoints: ["./node_modules/@awc-ui/core/dist/components/awc-skeleton.js"],
   format: "iife",
   write: false,
 });
@@ -26,7 +26,7 @@ const initial = {
 };
 
 function fixture(t, reduced = false) {
-  const { window } = new JSDOM('<awc-shell data-awc-kind="md-skeleton"><md-skeleton></md-skeleton></awc-shell>', {
+  const { window } = new JSDOM('<awc-shell data-awc-kind="awc-skeleton"><awc-skeleton></awc-skeleton></awc-shell>', {
     pretendToBeVisual: true, runScripts: "outside-only",
   });
   const shell = window.document.querySelector("awc-shell");
@@ -133,8 +133,8 @@ test("Skeleton can first attach while decorative and delegates reduced-motion ch
 
 test("The shell stylesheet blocks the host entrance while Core owns pulse, wave and reduced motion", () => {
   const shellCss = readFileSync(new URL("../../src/Awc.Blazor/wwwroot/dist/awc-blazor.css", import.meta.url), "utf8");
-  const coreCss = readFileSync(new URL("../../../core/src/components/md-skeleton/md-skeleton.css", import.meta.url), "utf8");
-  assert.match(shellCss, /awc-shell\[data-awc-kind="md-skeleton"\] > md-skeleton\s*\{\s*animation-name: none;\s*\}/);
+  const coreCss = readFileSync(new URL("../../../core/src/components/awc-skeleton/awc-skeleton.css", import.meta.url), "utf8");
+  assert.match(shellCss, /awc-shell\[data-awc-kind="awc-skeleton"\] > awc-skeleton\s*\{\s*animation-name: none;\s*\}/);
   assert.match(coreCss, /:host\(:is\(\.md-skeleton--anim-pulse, \.md-skeleton--anim-wave\):not\(\.md-skeleton--prerendered, \.md-skeleton--anim-none\)\)\s*\{\s*animation: md-skeleton-bloom/);
   assert.match(coreCss, /\.md-skeleton__line\s*\{\s*animation: md-skeleton-pulse[^;]+infinite;/);
   assert.match(coreCss, /\.md-skeleton__line::after\s*\{[^}]*animation: md-skeleton-wave[^;]+infinite;/);

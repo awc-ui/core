@@ -5,7 +5,7 @@ import { createActionRunner } from "../src/loading.js";
 function fixture() {
   const attributes = new Map();
   const button = {
-    localName: "md-button",
+    localName: "awc-button",
     loading: false,
     disabled: false,
     getAttribute: (key) => attributes.get(key) ?? null,

@@ -10,23 +10,23 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdTextFieldCustomEvent } from "@awc-ui/core";
+import type { AwcTextFieldCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdTextField as MdTextFieldElement, defineCustomElement as defineMdTextField } from "@awc-ui/core/dist/components/md-text-field.js";
+import { AwcTextField as AwcTextFieldElement, defineCustomElement as defineAwcTextField } from "@awc-ui/core/dist/components/awc-text-field.js";
 
 export type MdTextFieldEvents = {
-    onMdInput: EventName<MdTextFieldCustomEvent<string>>,
-    onMdChange: EventName<MdTextFieldCustomEvent<string>>,
-    onMdSearch: EventName<MdTextFieldCustomEvent<string>>,
-    onMdClear: EventName<MdTextFieldCustomEvent<void>>,
-    onMdPasswordToggle: EventName<MdTextFieldCustomEvent<{ visible: boolean }>>,
-    onMdSpeechResult: EventName<MdTextFieldCustomEvent<{ transcript: string; listening: boolean }>>,
-    onMdValidityChange: EventName<MdTextFieldCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdInput: EventName<AwcTextFieldCustomEvent<string>>,
+    onMdChange: EventName<AwcTextFieldCustomEvent<string>>,
+    onMdSearch: EventName<AwcTextFieldCustomEvent<string>>,
+    onMdClear: EventName<AwcTextFieldCustomEvent<void>>,
+    onMdPasswordToggle: EventName<AwcTextFieldCustomEvent<{ visible: boolean }>>,
+    onMdSpeechResult: EventName<AwcTextFieldCustomEvent<{ transcript: string; listening: boolean }>>,
+    onMdValidityChange: EventName<AwcTextFieldCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdTextField: StencilReactComponent<MdTextFieldElement, MdTextFieldEvents, Components.MdTextField> = /*@__PURE__*/ createComponent<MdTextFieldElement, MdTextFieldEvents, Components.MdTextField>({
-    tagName: 'md-text-field',
-    elementClass: MdTextFieldElement,
+export const MdTextField: StencilReactComponent<AwcTextFieldElement, MdTextFieldEvents, Components.AwcTextField> = /*@__PURE__*/ createComponent<AwcTextFieldElement, MdTextFieldEvents, Components.AwcTextField>({
+    tagName: 'awc-text-field',
+    elementClass: AwcTextFieldElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -38,5 +38,5 @@ export const MdTextField: StencilReactComponent<MdTextFieldElement, MdTextFieldE
         onMdSpeechResult: 'mdSpeechResult',
         onMdValidityChange: 'mdValidityChange'
     } as MdTextFieldEvents,
-    defineCustomElement: defineMdTextField
+    defineCustomElement: defineAwcTextField
 });

@@ -2,9 +2,9 @@
 // Data only: per tag, the ownership mode, the binding, each property's ownership class, the Core value null stands
 // for on each enum property that has one, each event's class (or deferred), each slot's parameter, and the class,
 // attribute, and inline declaration names the Library script never writes on the Core element (a trailing * marks a prefix).
-export const coreComponentTags = ["md-accordion","md-accordion-item","md-app-bar","md-area-chart","md-autocomplete","md-avatar","md-badge","md-bar-chart","md-bottom-sheet","md-breadcrumb-item","md-breadcrumbs","md-button","md-button-group","md-card","md-checkbox","md-chip","md-color-picker","md-date-picker","md-dialog","md-divider","md-fab","md-fab-menu","md-fab-menu-item","md-icon-button","md-line-chart","md-list","md-list-item","md-loading-indicator","md-menu","md-menu-item","md-menu-item-group","md-meter","md-multi-select","md-navigation-bar","md-navigation-rail","md-navigation-rail-tab","md-navigation-tab","md-number-field","md-organization-chart","md-otp-field","md-pie-chart","md-progress-indicator","md-radio","md-rating","md-search","md-segmented-button","md-segmented-button-set","md-select","md-select-option","md-side-sheet","md-skeleton","md-slider","md-snackbar","md-sparkline","md-split-button","md-status-dot","md-step","md-stepper","md-sub-menu-item","md-switch","md-tab","md-tab-panel","md-tab-panels","md-table","md-table-body","md-table-cell","md-table-container","md-table-expand-toggle","md-table-foot","md-table-head","md-table-pagination","md-table-row","md-table-sort-label","md-table-toolbar","md-tabs","md-text-field","md-time-picker","md-toolbar","md-tooltip","md-transfer-list"] as const;
+export const coreComponentTags = ["awc-accordion","awc-accordion-item","awc-app-bar","awc-area-chart","awc-autocomplete","awc-avatar","awc-badge","awc-bar-chart","awc-bottom-sheet","awc-breadcrumb-item","awc-breadcrumbs","awc-button","awc-button-group","awc-card","awc-checkbox","awc-chip","awc-color-picker","awc-date-picker","awc-dialog","awc-divider","awc-fab","awc-fab-menu","awc-fab-menu-item","awc-icon-button","awc-line-chart","awc-list","awc-list-item","awc-loading-indicator","awc-menu","awc-menu-item","awc-menu-item-group","awc-meter","awc-multi-select","awc-navigation-bar","awc-navigation-rail","awc-navigation-rail-tab","awc-navigation-tab","awc-number-field","awc-organization-chart","awc-otp-field","awc-pie-chart","awc-progress-indicator","awc-radio","awc-rating","awc-search","awc-segmented-button","awc-segmented-button-set","awc-select","awc-select-option","awc-side-sheet","awc-skeleton","awc-slider","awc-snackbar","awc-sparkline","awc-split-button","awc-status-dot","awc-step","awc-stepper","awc-sub-menu-item","awc-switch","awc-tab","awc-tab-panel","awc-tab-panels","awc-table","awc-table-body","awc-table-cell","awc-table-container","awc-table-expand-toggle","awc-table-foot","awc-table-head","awc-table-pagination","awc-table-row","awc-table-sort-label","awc-table-toolbar","awc-tabs","awc-text-field","awc-time-picker","awc-toolbar","awc-tooltip","awc-transfer-list"] as const;
 export const metadata = {
-  "md-accordion": {
+  "awc-accordion": {
     mode: "shell",
     binding: { property: "value", event: "mdToggle", wire: "string-array" },
     properties: {
@@ -30,14 +30,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-accordion", "md-accordion--*", "sc-md-*"],
+      classes: ["hydrated", "md-accordion", "md-accordion--*", "sc-awc-*"],
       attributes: ["bring-to-front", "default-expanded", "density", "elevation", "exclusive", "floating", "heading-level", "initial-x", "initial-y", "keep-one-expanded", "region", "region-threshold", "reorderable", "transition", "variant", "role", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-accordion-item": {
+  "awc-accordion-item": {
     mode: "registration-only",
-    parent: "md-accordion",
+    parent: "awc-accordion",
     discovery: "direct",
     binding: null,
     properties: {
@@ -63,12 +63,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-accordion-item", "md-accordion-item--*", "sc-md-*"],
+      classes: ["hydrated", "md-accordion-item", "md-accordion-item--*", "sc-awc-*"],
       attributes: ["collapsible", "content-max-height", "density", "disabled", "expanded", "heading-level", "headline", "icon", "region-role", "supporting-text", "value", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-app-bar": {
+  "awc-app-bar": {
     mode: "shell",
     binding: null,
     properties: {
@@ -91,12 +91,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-app-bar", "md-app-bar--*", "sc-md-*"],
+      classes: ["hydrated", "md-app-bar", "md-app-bar--*", "sc-awc-*"],
       attributes: ["density", "headline", "leading-icon", "leading-icon-label", "scrolled", "search-aria-label", "search-disabled", "search-placeholder", "search-value", "subtitle", "title-alignment", "variant", "role", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-area-chart": {
+  "awc-area-chart": {
     mode: "shell",
     binding: null,
     properties: {
@@ -139,12 +139,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-area-chart", "md-area-chart--*", "sc-md-*"],
+      classes: ["hydrated", "md-area-chart", "md-area-chart--*", "sc-awc-*"],
       attributes: ["animation", "animation-duration", "axis-ticks", "connect-nulls", "curve", "density", "fill-opacity", "grid", "height", "inverted", "label", "label-empty", "label-plot", "label-point", "label-zoom-end", "label-zoom-start", "legend", "line-width", "loading", "loading-label", "locale", "mark-size", "no-animation", "series-labels", "show-labels", "show-line", "show-marks", "stack", "subtitle", "summary", "title-align", "tooltip", "zoom", "role", "aria-label", "aria-labelledby", "aria-describedby", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["block-size"],
     },
   },
-  "md-autocomplete": {
+  "awc-autocomplete": {
     mode: "shell",
     binding: { property: "value", event: "mdChange", wire: "string" },
     properties: {
@@ -192,12 +192,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-autocomplete", "md-autocomplete--*", "sc-md-*"],
+      classes: ["hydrated", "md-autocomplete", "md-autocomplete--*", "sc-awc-*"],
       attributes: ["chip-position", "clear-icon", "clear-on-blur", "clearable", "density", "disable-close-on-select", "disabled", "dropdown-icon", "error", "error-text", "filter-mode", "free-solo", "input-value", "label", "limit-results", "loading", "loading-text", "match-trigger-width", "max-height", "max-selected", "multiple", "name", "no-options-text", "no-results-text", "open", "options", "placeholder", "placement", "required", "reserve-supporting-space", "row-height", "soft-disabled", "status-template", "supporting-text", "value", "value-missing-label", "variant", "virtualize", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-avatar": {
+  "awc-avatar": {
     mode: "shell",
     binding: null,
     properties: {
@@ -223,12 +223,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-avatar", "md-avatar--*", "sc-md-*"],
+      classes: ["hydrated", "md-avatar", "md-avatar--*", "sc-awc-*"],
       attributes: ["alt", "color-from-name", "crossorigin", "density", "initials", "label", "loading", "name", "shape", "size", "src", "role", "aria-label", "aria-hidden", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["--_avatar-size-from-prop"],
     },
   },
-  "md-badge": {
+  "awc-badge": {
     mode: "shell",
     binding: null,
     properties: {
@@ -246,12 +246,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-badge", "md-badge--*", "sc-md-*"],
+      classes: ["hydrated", "md-badge", "md-badge--*", "sc-awc-*"],
       attributes: ["density", "icon", "max", "shape", "value", "variant", "role", "aria-label", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-bar-chart": {
+  "awc-bar-chart": {
     mode: "shell",
     binding: null,
     properties: {
@@ -287,12 +287,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-bar-chart", "md-bar-chart--*", "sc-md-*"],
+      classes: ["hydrated", "md-bar-chart", "md-bar-chart--*", "sc-awc-*"],
       attributes: ["animation", "animation-duration", "axis-ticks", "bar-gap", "bar-width", "category-gap", "chevron", "clickable", "corner-radius", "density", "height", "label", "label-plot", "label-point", "label-zoom-end", "label-zoom-start", "layout", "legend", "loading", "loading-label", "locale", "no-animation", "polar", "polar-hole", "polar-sweep", "show-labels", "show-totals", "stack", "subtitle", "title-align", "tooltip", "zoom", "role", "aria-label", "aria-labelledby", "aria-describedby", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["block-size"],
     },
   },
-  "md-bottom-sheet": {
+  "awc-bottom-sheet": {
     mode: "shell",
     binding: null,
     properties: {
@@ -319,14 +319,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-bottom-sheet", "md-bottom-sheet--*", "sc-md-*"],
+      classes: ["hydrated", "md-bottom-sheet", "md-bottom-sheet--*", "sc-awc-*"],
       attributes: ["bottom-divider", "closeable", "content-align", "density", "headline", "headline-align", "open", "scrim-dismissible", "scroll-shadow", "aria-label", "show-drag-handle", "top-divider", "variant", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-breadcrumb-item": {
+  "awc-breadcrumb-item": {
     mode: "registration-only",
-    parent: "md-breadcrumbs",
+    parent: "awc-breadcrumbs",
     discovery: "direct",
     binding: null,
     properties: {
@@ -350,12 +350,12 @@ export const metadata = {
       "": "Label",
     },
     reserved: {
-      classes: ["hydrated", "md-breadcrumb-item", "md-breadcrumb-item--*", "sc-md-*"],
+      classes: ["hydrated", "md-breadcrumb-item", "md-breadcrumb-item--*", "sc-awc-*"],
       attributes: ["collapsed", "current", "density", "disabled", "href", "icon", "item-index", "item-total", "rel", "target", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-breadcrumbs": {
+  "awc-breadcrumbs": {
     mode: "shell",
     binding: null,
     properties: {
@@ -375,12 +375,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-breadcrumbs", "md-breadcrumbs--*", "sc-md-*"],
+      classes: ["hydrated", "md-breadcrumbs", "md-breadcrumbs--*", "sc-awc-*"],
       attributes: ["density", "expand-label", "items-after-collapse", "items-before-collapse", "label", "max-items", "separator", "role", "aria-label", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-button": {
+  "awc-button": {
     mode: "shell",
     binding: null,
     properties: {
@@ -415,12 +415,12 @@ export const metadata = {
       "": "Text",
     },
     reserved: {
-      classes: ["hydrated", "md-button", "md-button--*", "sc-md-*"],
+      classes: ["hydrated", "md-button", "md-button--*", "sc-awc-*"],
       attributes: ["density", "disabled", "full-width", "href", "icon", "loading", "mirror-icon", "ripple", "role-override", "selected", "shape", "shape-morph", "size", "soft-disabled", "suppress-expand-icon-flip", "target", "toggle", "trailing-icon", "type", "variant", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-button-group": {
+  "awc-button-group": {
     mode: "shell",
     binding: null,
     properties: {
@@ -440,12 +440,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-button-group", "md-button-group--*", "sc-md-*"],
+      classes: ["hydrated", "md-button-group", "md-button-group--*", "sc-awc-*"],
       attributes: ["density", "full-width", "required", "selection-mode", "shape", "size", "variant", "role", "tabindex", "aria-orientation", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-card": {
+  "awc-card": {
     mode: "shell",
     binding: null,
     properties: {
@@ -470,12 +470,12 @@ export const metadata = {
       "": "Content",
     },
     reserved: {
-      classes: ["hydrated", "md-card", "md-card--*", "sc-md-*"],
+      classes: ["hydrated", "md-card", "md-card--*", "sc-awc-*"],
       attributes: ["density", "disabled", "drag-enabled", "full-height", "full-width", "interactive", "ripple", "soft-disabled", "variant", "role", "aria-disabled", "aria-grabbed", "tabindex", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["transform", "z-index"],
     },
   },
-  "md-checkbox": {
+  "awc-checkbox": {
     mode: "shell",
     binding: { property: "checked", event: "mdChange", wire: "boolean" },
     properties: {
@@ -501,12 +501,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-checkbox", "md-checkbox--*", "sc-md-*"],
+      classes: ["hydrated", "md-checkbox", "md-checkbox--*", "sc-awc-*"],
       attributes: ["checked", "density", "disabled", "error", "error-text", "indeterminate", "name", "required", "soft-disabled", "supporting-text", "value", "value-missing-label", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-chip": {
+  "awc-chip": {
     mode: "shell",
     binding: null,
     properties: {
@@ -535,12 +535,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-chip", "md-chip--*", "sc-md-*"],
+      classes: ["hydrated", "md-chip", "md-chip--*", "sc-awc-*"],
       attributes: ["appearance", "color", "content-align", "density", "disabled", "elevated", "icon", "label", "removable", "selectable", "selected", "soft-disabled", "trailing-icon", "variant", "role", "tabindex", "aria-disabled", "aria-label", "aria-pressed", "aria-roledescription", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-color-picker": {
+  "awc-color-picker": {
     mode: "shell",
     binding: { property: "value", event: "mdChange", wire: "string" },
     properties: {
@@ -564,12 +564,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-color-picker", "md-color-picker--*", "sc-md-*"],
+      classes: ["hydrated", "md-color-picker", "md-color-picker--*", "sc-awc-*"],
       attributes: ["alpha", "aria-label", "density", "disabled", "dismiss-on-outside-click", "format", "locale", "open", "presets", "show-hex", "show-inputs", "value", "variant", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-date-picker": {
+  "awc-date-picker": {
     mode: "shell",
     binding: { property: "value", event: "mdChange", wire: "string" },
     properties: {
@@ -635,12 +635,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-date-picker", "md-date-picker--*", "sc-md-*"],
+      classes: ["hydrated", "md-date-picker", "md-date-picker--*", "sc-awc-*"],
       attributes: ["calendar-icon", "cancel-label", "choose-month-and-year-label", "choose-month-label", "choose-month-year-label", "choose-year-label", "clear-label", "clearable", "close-calendar-label", "commit-on-select", "date-separator", "density", "disabled", "enter-dates-label", "error", "error-text", "field-variant", "first-day-of-week", "headline", "invalid-date-label", "label", "locale", "max", "min", "name", "next-month-label", "next-year-label", "ok-label", "open", "open-calendar-label", "outside-click-dismissible", "placeholder", "previous-month-label", "previous-year-label", "required", "reserve-supporting-space", "scrim-dismissible", "select-date-label", "supporting-text", "toggle-calendar-label", "toggle-text-label", "value", "value-missing-label", "variant", "year-grid-label", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-dialog": {
+  "awc-dialog": {
     mode: "shell",
     binding: null,
     properties: {
@@ -667,12 +667,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-dialog", "md-dialog--*", "sc-md-*"],
+      classes: ["hydrated", "md-dialog", "md-dialog--*", "sc-awc-*"],
       attributes: ["cancel-label", "close-label", "density", "divider", "fullscreen", "header-divider", "headline", "icon", "locale", "ok-label", "open", "scrim-dismissible", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-divider": {
+  "awc-divider": {
     mode: "shell",
     binding: null,
     properties: {
@@ -688,12 +688,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-divider", "md-divider--*", "sc-md-*"],
+      classes: ["hydrated", "md-divider", "md-divider--*", "sc-awc-*"],
       attributes: ["inset", "inset-end", "inset-start", "vertical", "role", "aria-orientation", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-fab": {
+  "awc-fab": {
     mode: "shell",
     binding: null,
     properties: {
@@ -716,12 +716,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-fab", "md-fab--*", "sc-md-*"],
+      classes: ["hydrated", "md-fab", "md-fab--*", "sc-awc-*"],
       attributes: ["density", "disabled", "extended", "icon", "label", "lowered", "ripple", "size", "soft-disabled", "variant", "aria-label", "aria-labelledby", "aria-disabled", "role", "tabindex", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["--_fab-label-w"],
     },
   },
-  "md-fab-menu": {
+  "awc-fab-menu": {
     mode: "shell",
     binding: null,
     properties: {
@@ -741,14 +741,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-fab-menu", "md-fab-menu--*", "sc-md-*"],
+      classes: ["hydrated", "md-fab-menu", "md-fab-menu--*", "sc-awc-*"],
       attributes: ["anchor", "density", "menu-label", "open", "placement", "quick", "variant", "role", "aria-hidden", "aria-orientation", "aria-label", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-fab-menu-item": {
+  "awc-fab-menu-item": {
     mode: "registration-only",
-    parent: "md-fab-menu",
+    parent: "awc-fab-menu",
     discovery: "direct",
     binding: null,
     properties: {
@@ -767,12 +767,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-fab-menu-item", "md-fab-menu-item--*", "sc-md-*"],
+      classes: ["hydrated", "md-fab-menu-item", "md-fab-menu-item--*", "sc-awc-*"],
       attributes: ["density", "disabled", "icon", "label", "roving-focus-visible", "soft-disabled", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-icon-button": {
+  "awc-icon-button": {
     mode: "shell",
     binding: null,
     properties: {
@@ -800,12 +800,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-icon-button", "md-icon-button--*", "sc-md-*"],
+      classes: ["hydrated", "md-icon-button", "md-icon-button--*", "sc-awc-*"],
       attributes: ["button-width", "density", "disabled", "href", "icon", "ripple", "selected", "selected-icon", "shape", "shape-morph", "size", "soft-disabled", "target", "toggle", "variant", "role", "tabindex", "aria-disabled", "aria-pressed", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-line-chart": {
+  "awc-line-chart": {
     mode: "shell",
     binding: null,
     properties: {
@@ -848,12 +848,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-line-chart", "md-line-chart--*", "sc-md-*"],
+      classes: ["hydrated", "md-line-chart", "md-line-chart--*", "sc-awc-*"],
       attributes: ["animation", "animation-duration", "area", "axis-ticks", "connect-nulls", "curve", "density", "grid", "height", "inverted", "label", "label-empty", "label-plot", "label-point", "label-zoom-end", "label-zoom-start", "legend", "line-width", "loading", "loading-label", "locale", "mark-size", "no-animation", "series-labels", "show-labels", "show-line", "show-marks", "stack", "subtitle", "summary", "title-align", "tooltip", "zoom", "role", "aria-label", "aria-labelledby", "aria-describedby", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["block-size"],
     },
   },
-  "md-list": {
+  "awc-list": {
     mode: "shell",
     binding: null,
     properties: {
@@ -873,14 +873,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-list", "md-list--*", "sc-md-*"],
+      classes: ["hydrated", "md-list", "md-list--*", "sc-awc-*"],
       attributes: ["density", "interaction-mode", "label", "labelledby", "list-style", "reorderable", "role-override", "selection-mode", "role", "aria-label", "aria-labelledby", "aria-multiselectable", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-list-item": {
+  "awc-list-item": {
     mode: "registration-only",
-    parent: "md-list",
+    parent: "awc-list",
     discovery: "direct",
     binding: null,
     properties: {
@@ -918,12 +918,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-list-item", "md-list-item--*", "sc-md-*"],
+      classes: ["hydrated", "md-list-item", "md-list-item--*", "sc-awc-*"],
       attributes: ["container-role", "density", "disabled", "expandable", "expanded", "headline", "href", "interaction-mode", "leading-avatar", "leading-avatar-alt", "leading-avatar-label", "leading-avatar-name", "leading-icon", "leading-image", "leading-image-alt", "lines", "overline", "reorderable", "roving-focus-visible", "selected", "selection-mode", "soft-disabled", "supporting-text", "tabbable", "target", "trailing-icon", "trailing-supporting-text", "type", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-loading-indicator": {
+  "awc-loading-indicator": {
     mode: "shell",
     binding: null,
     properties: {
@@ -938,12 +938,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-loading-indicator", "md-loading-indicator--*", "sc-md-*"],
+      classes: ["hydrated", "md-loading-indicator", "md-loading-indicator--*", "sc-awc-*"],
       attributes: ["density", "label", "variant", "role", "aria-label", "aria-labelledby", "aria-live", "aria-valuenow", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-menu": {
+  "awc-menu": {
     mode: "shell",
     binding: null,
     properties: {
@@ -970,14 +970,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-menu", "md-menu--*", "sc-md-*"],
+      classes: ["hydrated", "md-menu", "md-menu--*", "sc-awc-*"],
       attributes: ["anchor", "auto-focus", "density", "empty-text", "layout", "list-label", "listbox", "match-anchor-width", "max-height", "open", "persistent", "placement", "quick", "responsive", "use-gap", "variant", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["--md-menu-avail-block"],
     },
   },
-  "md-menu-item": {
+  "awc-menu-item": {
     mode: "registration-only",
-    parent: "md-menu",
+    parent: "awc-menu",
     discovery: "direct",
     binding: null,
     properties: {
@@ -1003,14 +1003,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-menu-item", "md-menu-item--*", "sc-md-*"],
+      classes: ["hydrated", "md-menu-item", "md-menu-item--*", "sc-awc-*"],
       attributes: ["badge", "check-position", "density", "disabled", "divider", "gap", "headline", "indeterminate", "keep-open", "presentation", "role-override", "selected", "supporting-text", "trailing-text", "type", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-menu-item-group": {
+  "awc-menu-item-group": {
     mode: "registration-only",
-    parent: "md-menu",
+    parent: "awc-menu",
     discovery: "direct",
     binding: null,
     properties: {
@@ -1024,12 +1024,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-menu-item-group", "md-menu-item-group--*", "sc-md-*"],
+      classes: ["hydrated", "md-menu-item-group", "md-menu-item-group--*", "sc-awc-*"],
       attributes: ["density", "label", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-meter": {
+  "awc-meter": {
     mode: "shell",
     binding: null,
     properties: {
@@ -1055,12 +1055,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-meter", "md-meter--*", "sc-md-*"],
+      classes: ["hydrated", "md-meter", "md-meter--*", "sc-awc-*"],
       attributes: ["color", "density", "label", "locale", "max", "min", "show-label", "show-value", "size", "thickness", "value", "value-text", "variant", "role", "aria-label", "aria-labelledby", "aria-valuemin", "aria-valuemax", "aria-valuenow", "aria-valuetext", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["--_c-main", "--_c-container", "--_thickness", "--_size"],
     },
   },
-  "md-multi-select": {
+  "awc-multi-select": {
     mode: "shell",
     binding: { property: "value", event: "mdChange", wire: "string-array" },
     properties: {
@@ -1091,12 +1091,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-multi-select", "md-multi-select--*", "sc-md-*"],
+      classes: ["hydrated", "md-multi-select", "md-multi-select--*", "sc-awc-*"],
       attributes: ["chip-overflow", "chip-position", "clear-icon", "clear-label", "clearable", "density", "disabled", "display-mode", "dropdown-icon", "error", "error-text", "filter-label", "filter-mode", "filterable", "label", "loading", "loading-text", "match-trigger-width", "max-height", "max-selected", "name", "no-options-text", "no-results-text", "open", "options", "placeholder", "placement", "required", "reserve-supporting-space", "row-height", "search-placeholder", "searching-label", "select-all-label", "show-select-all", "soft-disabled", "supporting-text", "trigger", "trigger-icon", "trigger-label", "value-missing-label", "variant", "virtualize", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-navigation-bar": {
+  "awc-navigation-bar": {
     mode: "shell",
     binding: null,
     properties: {
@@ -1113,12 +1113,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-navigation-bar", "md-navigation-bar--*", "sc-md-*"],
+      classes: ["hydrated", "md-navigation-bar", "md-navigation-bar--*", "sc-awc-*"],
       attributes: ["active-index", "density", "label-behavior", "manual-activation", "role", "data-tab-count", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-navigation-rail": {
+  "awc-navigation-rail": {
     mode: "shell",
     binding: null,
     properties: {
@@ -1140,14 +1140,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-navigation-rail", "md-navigation-rail--*", "sc-md-*"],
+      classes: ["hydrated", "md-navigation-rail", "md-navigation-rail--*", "sc-awc-*"],
       attributes: ["active-index", "alignment", "density", "disable-focus-management", "expandable", "full-height", "label", "label-visibility", "max-visible", "modal", "orientation", "overflow-icon", "overflow-label", "toggle-label", "variant", "role", "aria-label", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-navigation-rail-tab": {
+  "awc-navigation-rail-tab": {
     mode: "registration-only",
-    parent: "md-navigation-rail",
+    parent: "awc-navigation-rail",
     discovery: "direct",
     binding: null,
     properties: {
@@ -1173,14 +1173,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-navigation-rail-tab", "md-navigation-rail-tab--*", "sc-md-*"],
+      classes: ["hydrated", "md-navigation-rail-tab", "md-navigation-rail-tab--*", "sc-awc-*"],
       attributes: ["active", "badge", "badge-value", "density", "disabled", "expanded", "href", "icon", "label", "label-visibility", "target", "value", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-navigation-tab": {
+  "awc-navigation-tab": {
     mode: "registration-only",
-    parent: "md-navigation-bar",
+    parent: "awc-navigation-bar",
     discovery: "direct",
     binding: null,
     properties: {
@@ -1206,12 +1206,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-navigation-tab", "md-navigation-tab--*", "sc-md-*"],
+      classes: ["hydrated", "md-navigation-tab", "md-navigation-tab--*", "sc-awc-*"],
       attributes: ["active", "active-icon", "badge", "badge-max", "badge-value", "density", "disabled", "href", "icon", "label", "label-behavior", "soft-disabled", "target", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-number-field": {
+  "awc-number-field": {
     mode: "shell",
     binding: { property: "value", event: "mdChange", wire: "number" },
     properties: {
@@ -1253,12 +1253,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-number-field", "md-number-field--*", "sc-md-*"],
+      classes: ["hydrated", "md-number-field", "md-number-field--*", "sc-awc-*"],
       attributes: ["allow-out-of-range", "allow-wheel-scrub", "decrement-label", "density", "disabled", "error", "error-text", "format-options", "increment-label", "label", "large-step", "locale", "max", "min", "name", "placeholder", "readonly", "required", "reserve-supporting-space", "small-step", "snap-on-step", "step", "steppers", "supporting-text", "value", "value-missing-label", "variant", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-organization-chart": {
+  "awc-organization-chart": {
     mode: "shell",
     binding: null,
     properties: {
@@ -1280,12 +1280,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-organization-chart", "md-organization-chart--*", "sc-md-*"],
+      classes: ["hydrated", "md-org-chart", "md-org-chart--*", "sc-awc-*"],
       attributes: ["collapse-label", "collapsible", "density", "expand-label", "label", "nodes", "orientation", "selection-mode", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-otp-field": {
+  "awc-otp-field": {
     mode: "shell",
     binding: { property: "value", event: "mdInput", wire: "string" },
     properties: {
@@ -1317,12 +1317,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-otp-field", "md-otp-field--*", "sc-md-*"],
+      classes: ["hydrated", "md-otp-field", "md-otp-field--*", "sc-awc-*"],
       attributes: ["auto-submit", "cell-label-template", "density", "disabled", "error", "error-text", "group-size", "incomplete-label", "inputmode", "label", "length", "mask", "name", "readonly", "required", "reserve-supporting-space", "supporting-text", "transform", "validation-type", "value", "value-missing-label", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-pie-chart": {
+  "awc-pie-chart": {
     mode: "shell",
     binding: null,
     properties: {
@@ -1357,12 +1357,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-pie-chart", "md-pie-chart--*", "sc-md-*"],
+      classes: ["hydrated", "md-pie-chart", "md-pie-chart--*", "sc-awc-*"],
       attributes: ["animation", "animation-duration", "corner-radius", "density", "end-angle", "gradient", "height", "highlight", "inner-radius", "label", "label-empty", "label-mode", "label-plot", "label-point", "legend", "loading", "loading-label", "locale", "monochrome", "no-animation", "outer-radius", "padding-angle", "show-labels", "start-angle", "subtitle", "summary", "title-align", "tooltip", "role", "aria-label", "aria-labelledby", "aria-describedby", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["--_pie-center-x", "--_pie-center-y", "--_pie-hole", "--_pie-hole-h", "block-size"],
     },
   },
-  "md-progress-indicator": {
+  "awc-progress-indicator": {
     mode: "shell",
     binding: null,
     properties: {
@@ -1389,12 +1389,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-progress-indicator", "md-progress-indicator--*", "sc-md-*"],
+      classes: ["hydrated", "md-progress-indicator", "md-progress-indicator--*", "sc-awc-*"],
       attributes: ["complete", "density", "four-color", "indeterminate", "label", "max", "size", "thickness", "value", "variant", "wave", "wave-amplitude", "wave-length", "wave-speed", "role", "aria-label", "aria-labelledby", "aria-valuemin", "aria-valuemax", "aria-valuenow", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-radio": {
+  "awc-radio": {
     mode: "shell",
     binding: { property: "checked", event: "mdChange", wire: "boolean" },
     properties: {
@@ -1418,12 +1418,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-radio", "md-radio--*", "sc-md-*"],
+      classes: ["hydrated", "md-radio", "md-radio--*", "sc-awc-*"],
       attributes: ["checked", "density", "disabled", "name", "required", "soft-disabled", "value", "value-missing-label", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-rating": {
+  "awc-rating": {
     mode: "shell",
     binding: { property: "value", event: "mdChange", wire: "number" },
     properties: {
@@ -1453,12 +1453,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-rating", "md-rating--*", "sc-md-*"],
+      classes: ["hydrated", "md-rating", "md-rating--*", "sc-awc-*"],
       attributes: ["default-value", "density", "disabled", "empty-icon", "hover", "icon", "max", "name", "outline-empty", "precision", "rating-label", "readonly", "show-value-label", "size", "soft-disabled", "value", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-search": {
+  "awc-search": {
     mode: "shell",
     binding: { property: "value", event: "mdInput", wire: "string" },
     properties: {
@@ -1486,14 +1486,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-search", "md-search--*", "sc-md-*"],
+      classes: ["hydrated", "md-search", "md-search--*", "sc-awc-*"],
       attributes: ["announce-results", "debounce", "density", "disabled", "dismiss-on-outside-click", "elevation", "escape-closes", "full-width", "initial-focus", "input-aria-label", "layout", "leading-icon", "loading", "loading-label", "max-block-size", "no-results-label", "open", "open-leading-icon", "placeholder", "results-label", "scroll-shadow", "show-clear-button", "throttle", "trigger", "trigger-for", "trigger-icon", "value", "variant", "voice-search", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-segmented-button": {
+  "awc-segmented-button": {
     mode: "registration-only",
-    parent: "md-segmented-button-set",
+    parent: "awc-segmented-button-set",
     discovery: "direct",
     binding: null,
     properties: {
@@ -1519,12 +1519,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-segmented-button", "md-segmented-button--*", "sc-md-*"],
+      classes: ["hydrated", "md-segmented-button", "md-segmented-button--*", "sc-awc-*"],
       attributes: ["density", "disabled", "icon", "label", "no-checkmark", "ripple", "segment-density", "segment-index", "segment-multiselect", "segment-total", "selected", "soft-disabled", "value", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-segmented-button-set": {
+  "awc-segmented-button-set": {
     mode: "shell",
     binding: { property: "value", event: "mdChange", wire: "string-array" },
     properties: {
@@ -1540,12 +1540,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-segmented-button-set", "md-segmented-button-set--*", "sc-md-*"],
+      classes: ["hydrated", "md-segmented-button-set", "md-segmented-button-set--*", "sc-awc-*"],
       attributes: ["density", "multiselect", "role", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-select": {
+  "awc-select": {
     mode: "shell",
     binding: { property: "value", event: "mdChange", wire: "string" },
     properties: {
@@ -1595,14 +1595,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-select", "md-select--*", "sc-md-*"],
+      classes: ["hydrated", "md-select", "md-select--*", "sc-awc-*"],
       attributes: ["clear-icon", "clear-label", "clearable", "density", "disabled", "dropdown-icon", "error", "error-text", "filter-label", "filter-mode", "filterable", "full-width", "label", "loading", "loading-text", "match-trigger-width", "max-height", "name", "no-options-text", "no-results-text", "open", "options", "placeholder", "placement", "required", "reserve-supporting-space", "row-height", "search-placeholder", "searching-label", "supporting-text", "value", "value-missing-label", "variant", "virtualize", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-select-option": {
+  "awc-select-option": {
     mode: "registration-only",
-    parent: "md-select",
+    parent: "awc-select",
     discovery: "direct",
     binding: null,
     properties: {
@@ -1621,12 +1621,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-select-option", "md-select-option--*", "sc-md-*"],
+      classes: ["hydrated", "md-select-option", "md-select-option--*", "sc-awc-*"],
       attributes: ["disabled", "icon", "icon-color", "label", "selected", "supporting-text", "value", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-side-sheet": {
+  "awc-side-sheet": {
     mode: "shell",
     binding: null,
     properties: {
@@ -1653,12 +1653,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-side-sheet", "md-side-sheet--*", "sc-md-*"],
+      classes: ["hydrated", "md-side-sheet", "md-side-sheet--*", "sc-awc-*"],
       attributes: ["bottom-divider", "closeable", "density", "detached", "headline", "open", "scrim-dismissible", "aria-label", "show-back", "side", "top-divider", "variant", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-skeleton": {
+  "awc-skeleton": {
     mode: "shell",
     binding: null,
     properties: {
@@ -1680,12 +1680,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-skeleton", "md-skeleton--*", "sc-md-*"],
+      classes: ["hydrated", "md-skeleton", "md-skeleton--*", "sc-awc-*"],
       attributes: ["animation", "announce", "aria-label", "density", "full-height", "full-width", "height", "lines", "variant", "width", "role", "aria-labelledby", "aria-busy", "aria-live", "aria-hidden", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["--_w", "--_h"],
     },
   },
-  "md-slider": {
+  "awc-slider": {
     mode: "shell",
     binding: { property: "value", event: "mdChange", wire: "number" },
     properties: {
@@ -1720,12 +1720,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-slider", "md-slider--*", "sc-md-*"],
+      classes: ["hydrated", "md-slider", "md-slider--*", "sc-awc-*"],
       attributes: ["label-end", "label-start", "controlled", "density", "disabled", "full-height", "icon", "inset-icon", "labeled", "max", "min", "name", "name-end", "name-start", "orientation", "range", "size", "aria-label", "step", "stops", "value", "value-end", "value-end-text", "value-indicator", "value-start", "value-start-text", "value-text", "variant", "aria-orientation", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["--_value-pct", "--_center-pct", "--_active-start-pct", "--_active-width-pct", "--_centered-start-gap", "--_centered-end-gap", "--_start-pct", "--_end-pct"],
     },
   },
-  "md-snackbar": {
+  "awc-snackbar": {
     mode: "shell",
     binding: null,
     properties: {
@@ -1750,12 +1750,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-snackbar", "md-snackbar--*", "sc-md-*"],
+      classes: ["hydrated", "md-snackbar", "md-snackbar--*", "sc-awc-*"],
       attributes: ["action", "auto-hide", "auto-hide-duration", "closeable", "density", "dismiss-label", "message", "open", "politeness", "position", "stacked", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["--_stack-order"],
     },
   },
-  "md-sparkline": {
+  "awc-sparkline": {
     mode: "shell",
     binding: null,
     properties: {
@@ -1776,12 +1776,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-sparkline", "md-sparkline--*", "sc-md-*"],
+      classes: ["hydrated", "md-sparkline", "md-sparkline--*", "sc-awc-*"],
       attributes: ["bar-width", "color", "corner-radius", "curve", "height", "line-width", "mark-size", "max", "min", "no-animation", "show-marks", "show-tooltip", "variant", "role", "aria-label", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["block-size"],
     },
   },
-  "md-split-button": {
+  "awc-split-button": {
     mode: "shell",
     binding: null,
     properties: {
@@ -1809,12 +1809,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-split-button", "md-split-button--*", "sc-md-*"],
+      classes: ["hydrated", "md-split-button", "md-split-button--*", "sc-awc-*"],
       attributes: ["controls", "density", "disabled", "full-width", "haspopup", "icon", "label", "menu-label", "ripple", "size", "soft-disabled", "trailing-checked", "trailing-icon", "variant", "role", "tabindex", "aria-label", "aria-disabled", "aria-expanded", "aria-controls", "aria-haspopup", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-status-dot": {
+  "awc-status-dot": {
     mode: "shell",
     binding: null,
     properties: {
@@ -1833,14 +1833,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-status-dot", "md-status-dot--*", "sc-md-*"],
+      classes: ["hydrated", "md-status-dot", "md-status-dot--*", "sc-awc-*"],
       attributes: ["density", "inline", "label", "live", "shape", "size", "state", "role", "aria-label", "aria-labelledby", "aria-hidden", "aria-live", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-step": {
+  "awc-step": {
     mode: "registration-only",
-    parent: "md-stepper",
+    parent: "awc-stepper",
     discovery: "direct",
     binding: null,
     properties: {
@@ -1871,12 +1871,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-step", "md-step--*", "sc-md-*"],
+      classes: ["hydrated", "md-step", "md-step--*", "sc-awc-*"],
       attributes: ["accessible-name", "active", "completed", "completed-icon", "density", "description", "disabled", "editable", "error", "error-icon", "error-text", "hide-actions", "icon", "label", "optional", "value", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-stepper": {
+  "awc-stepper": {
     mode: "shell",
     binding: { property: "activeKey", event: "mdStepChange", wire: "string" },
     properties: {
@@ -1913,14 +1913,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-stepper", "md-stepper--*", "sc-md-*"],
+      classes: ["hydrated", "md-stepper", "md-stepper--*", "sc-awc-*"],
       attributes: ["active", "active-key", "auto-complete", "back-label", "completed-word", "current-word", "density", "error-word", "finish-label", "indicator", "label", "lazy", "loading", "mode", "nav", "next-disabled", "next-label", "of-word", "optional-word", "orientation", "readonly", "step-word", "variant", "role", "aria-label", "data-panel-mode", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["--md-stepper-step-count"],
     },
   },
-  "md-sub-menu-item": {
+  "awc-sub-menu-item": {
     mode: "registration-only",
-    parent: "md-menu",
+    parent: "awc-menu",
     discovery: "direct",
     binding: null,
     properties: {
@@ -1942,12 +1942,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-sub-menu-item", "md-sub-menu-item--*", "sc-md-*"],
+      classes: ["hydrated", "md-sub-menu-item", "md-sub-menu-item--*", "sc-awc-*"],
       attributes: ["badge", "close-delay", "density", "disabled", "divider", "gap", "headline", "open-delay", "supporting-text", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-switch": {
+  "awc-switch": {
     mode: "shell",
     binding: { property: "selected", event: "mdChange", wire: "boolean" },
     properties: {
@@ -1974,14 +1974,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-switch", "md-switch--*", "sc-md-*"],
+      classes: ["hydrated", "md-switch", "md-switch--*", "sc-awc-*"],
       attributes: ["density", "disabled", "icons", "name", "required", "selected", "selected-icon", "show-only-selected-icon", "soft-disabled", "unselected-icon", "value", "value-missing-label", "role", "aria-checked", "aria-disabled", "aria-required", "aria-invalid", "tabindex", "checked", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-tab": {
+  "awc-tab": {
     mode: "registration-only",
-    parent: "md-tabs",
+    parent: "awc-tabs",
     discovery: "direct",
     binding: null,
     properties: {
@@ -2002,14 +2002,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-tab", "md-tab--*", "sc-md-*"],
+      classes: ["hydrated", "md-tab", "md-tab--*", "sc-awc-*"],
       attributes: ["active", "badge", "controls", "density", "disabled", "icon", "inline-icon", "label", "variant", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-tab-panel": {
+  "awc-tab-panel": {
     mode: "registration-only",
-    parent: "md-tab-panels",
+    parent: "awc-tab-panels",
     discovery: "direct",
     binding: null,
     properties: {
@@ -2022,14 +2022,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-tab-panel", "md-tab-panel--*", "sc-md-*"],
+      classes: ["hydrated", "md-tab-panel", "md-tab-panel--*", "sc-awc-*"],
       attributes: ["active", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-tab-panels": {
+  "awc-tab-panels": {
     mode: "registration-only",
-    parent: "md-tabs",
+    parent: "awc-tabs",
     discovery: "direct",
     binding: null,
     properties: {
@@ -2043,12 +2043,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-tab-panels", "md-tab-panels--*", "sc-md-*"],
+      classes: ["hydrated", "md-tab-panels", "md-tab-panels--*", "sc-awc-*"],
       attributes: ["for", "sizing", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-table": {
+  "awc-table": {
     mode: "shell",
     binding: null,
     properties: {
@@ -2073,14 +2073,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-table", "md-table--*", "sc-md-*"],
+      classes: ["hydrated", "md-table", "md-table--*", "sc-awc-*"],
       attributes: ["caption", "column-template", "columns", "density", "empty", "frozen-header", "hoverable", "keep-height", "label", "loading", "loading-mode", "loading-rows", "min-width", "motion", "no-dividers", "pin-icon", "pin-mode", "row-count", "row-offset", "scrollbar", "selection", "sort-by", "sort-order", "sticky-footer", "sticky-header", "striped", "summary", "aria-label", "aria-labelledby", "role", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["--_columns-template", "--_derived-template", "--_min-width", "min-block-size"],
     },
   },
-  "md-table-body": {
+  "awc-table-body": {
     mode: "registration-only",
-    parent: "md-table",
+    parent: "awc-table",
     discovery: "direct",
     binding: null,
     properties: {
@@ -2092,14 +2092,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-table-body", "md-table-body--*", "sc-md-*"],
+      classes: ["hydrated", "md-table-body", "md-table-body--*", "sc-awc-*"],
       attributes: ["s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-table-cell": {
+  "awc-table-cell": {
     mode: "registration-only",
-    parent: "md-table",
+    parent: "awc-table",
     discovery: "direct",
     binding: null,
     properties: {
@@ -2117,12 +2117,12 @@ export const metadata = {
       "": "Text",
     },
     reserved: {
-      classes: ["hydrated", "md-table-cell", "md-table-cell--*", "sc-md-*"],
+      classes: ["hydrated", "md-table-cell", "md-table-cell--*", "sc-awc-*"],
       attributes: ["align", "colspan", "density", "ellipsis", "head", "no-pin-indicator", "numeric", "padding", "pin-icon", "rowspan", "scope", "sticky", "variant", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-table-container": {
+  "awc-table-container": {
     mode: "shell",
     binding: null,
     properties: {
@@ -2138,14 +2138,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-table-container", "md-table-container--*", "sc-md-*"],
+      classes: ["hydrated", "md-table-container", "md-table-container--*", "sc-awc-*"],
       attributes: ["elevation", "max-height", "min-height", "shape", "variant", "vibrant", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["--_max-h", "--_min-h", "--md-table-body-max-h"],
     },
   },
-  "md-table-expand-toggle": {
+  "awc-table-expand-toggle": {
     mode: "registration-only",
-    parent: "md-table",
+    parent: "awc-table",
     discovery: "direct",
     binding: null,
     properties: {
@@ -2159,14 +2159,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-table-expand-toggle", "md-table-expand-toggle--*", "sc-md-*"],
+      classes: ["hydrated", "md-table-expand-toggle", "md-table-expand-toggle--*", "sc-awc-*"],
       attributes: ["button-label", "icon", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-table-foot": {
+  "awc-table-foot": {
     mode: "registration-only",
-    parent: "md-table",
+    parent: "awc-table",
     discovery: "direct",
     binding: null,
     properties: {
@@ -2178,14 +2178,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-table-foot", "md-table-foot--*", "sc-md-*"],
+      classes: ["hydrated", "md-table-foot", "md-table-foot--*", "sc-awc-*"],
       attributes: ["s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-table-head": {
+  "awc-table-head": {
     mode: "registration-only",
-    parent: "md-table",
+    parent: "awc-table",
     discovery: "direct",
     binding: null,
     properties: {
@@ -2197,14 +2197,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-table-head", "md-table-head--*", "sc-md-*"],
+      classes: ["hydrated", "md-table-head", "md-table-head--*", "sc-awc-*"],
       attributes: ["s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-table-pagination": {
+  "awc-table-pagination": {
     mode: "registration-only",
-    parent: "md-table",
+    parent: "awc-table",
     discovery: "direct",
     binding: null,
     properties: {
@@ -2230,14 +2230,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-table-pagination", "md-table-pagination--*", "sc-md-*"],
+      classes: ["hydrated", "md-table-pagination", "md-table-pagination--*", "sc-awc-*"],
       attributes: ["compact", "count", "density", "disabled", "label-all", "label-displayed-rows", "label-first-page", "label-last-page", "label-next-page", "label-previous-page", "label-rows-per-page", "page", "rows-per-page", "rows-per-page-options", "show-first-last", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-table-row": {
+  "awc-table-row": {
     mode: "registration-only",
-    parent: "md-table",
+    parent: "awc-table",
     discovery: "direct",
     binding: null,
     properties: {
@@ -2254,14 +2254,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-table-row", "md-table-row--*", "sc-md-*"],
+      classes: ["hydrated", "md-table-row", "md-table-row--*", "sc-awc-*"],
       attributes: ["clickable", "disabled", "expandable", "expanded", "highlight", "rowgroup", "selectable", "selected", "value", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-table-sort-label": {
+  "awc-table-sort-label": {
     mode: "registration-only",
-    parent: "md-table",
+    parent: "awc-table",
     discovery: "direct",
     binding: null,
     properties: {
@@ -2285,14 +2285,14 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-table-sort-label", "md-table-sort-label--*", "sc-md-*"],
+      classes: ["hydrated", "md-table-sort-label", "md-table-sort-label--*", "sc-awc-*"],
       attributes: ["active", "column", "default-order", "density", "disabled", "icon", "icon-position", "inactive-icon", "order", "sorted-ascending-label", "sorted-descending-label", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-table-toolbar": {
+  "awc-table-toolbar": {
     mode: "registration-only",
-    parent: "md-table",
+    parent: "awc-table",
     discovery: "direct",
     binding: null,
     properties: {
@@ -2309,12 +2309,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-table-toolbar", "md-table-toolbar--*", "sc-md-*"],
+      classes: ["hydrated", "md-table-toolbar", "md-table-toolbar--*", "sc-awc-*"],
       attributes: ["auto-bind", "compact", "density", "headline", "label-selected", "num-selected", "supporting-text", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-tabs": {
+  "awc-tabs": {
     mode: "shell",
     binding: { property: "activeTabIndex", event: "mdTabChange", wire: "number" },
     properties: {
@@ -2333,12 +2333,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-tabs", "md-tabs--*", "sc-md-*"],
+      classes: ["hydrated", "md-tabs", "md-tabs--*", "sc-awc-*"],
       attributes: ["active-tab-index", "aria-label", "divider", "tab-width", "variant", "width", "role", "aria-orientation", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["--_tab-width", "inline-size"],
     },
   },
-  "md-text-field": {
+  "awc-text-field": {
     mode: "shell",
     binding: { property: "value", event: "mdInput", wire: "string" },
     properties: {
@@ -2414,12 +2414,12 @@ export const metadata = {
       "trailing-icon": "TrailingIcon",
     },
     reserved: {
-      classes: ["hydrated", "md-text-field", "md-text-field--*", "sc-md-*"],
+      classes: ["hydrated", "md-text-field", "md-text-field--*", "sc-awc-*"],
       attributes: ["appear-focused", "autocapitalize", "autocomplete", "chips-wrap", "clearable", "debounce", "density", "disabled", "enterkeyhint", "error", "error-text", "focus-border-width", "format-on", "hide-password-label", "input-aria-autocomplete", "input-expanded", "inputmode", "input-role", "label", "max", "max-length", "min", "min-length", "multiline", "name", "password-toggle", "pattern", "placeholder", "prefix-text", "readonly", "required", "reserve-supporting-space", "restrict", "rows", "show-password-label", "speech-lang", "speech-to-text", "spellcheck", "step", "suffix-text", "supporting-text", "throttle", "type", "value", "variant", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: ["--md-text-field-focus-border-width", "--md-text-field-focus-inset"],
     },
   },
-  "md-time-picker": {
+  "awc-time-picker": {
     mode: "shell",
     binding: { property: "value", event: "mdChange", wire: "string" },
     properties: {
@@ -2472,12 +2472,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-time-picker", "md-time-picker--*", "sc-md-*"],
+      classes: ["hydrated", "md-time-picker", "md-time-picker--*", "sc-awc-*"],
       attributes: ["am-label", "cancel-label", "density", "disabled", "error", "error-text", "format", "headline", "headline-dial-label", "headline-input-label", "hide-trigger", "hour-label", "label", "max", "min", "minute-label", "minute-step", "name", "ok-label", "open", "orientation", "period-label", "period-layout", "pm-label", "range-outside-label", "range-overflow-label", "range-underflow-label", "required", "reserve-supporting-space", "responsive", "supporting-text", "toggle-dial-label", "toggle-input-label", "value", "value-missing-label", "variant", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-toolbar": {
+  "awc-toolbar": {
     mode: "shell",
     binding: null,
     properties: {
@@ -2497,12 +2497,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-toolbar", "md-toolbar--*", "sc-md-*"],
+      classes: ["hydrated", "md-toolbar", "md-toolbar--*", "sc-awc-*"],
       attributes: ["alignment", "aria-label", "aria-labelledby", "color", "container-semantics", "density", "layout", "variant", "role", "aria-orientation", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-tooltip": {
+  "awc-tooltip": {
     mode: "shell",
     binding: null,
     properties: {
@@ -2529,12 +2529,12 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-tooltip", "md-tooltip--*", "sc-md-*"],
+      classes: ["hydrated", "md-tooltip-wrapper", "md-tooltip-wrapper--*", "sc-awc-*"],
       attributes: ["anchor", "auto-position", "cross-offset", "density", "disabled", "hide-delay", "offset", "open", "position", "show-delay", "subhead", "text", "variant", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },
   },
-  "md-transfer-list": {
+  "awc-transfer-list": {
     mode: "shell",
     binding: { property: "value", event: "mdChange", wire: "string-array" },
     properties: {
@@ -2571,7 +2571,7 @@ export const metadata = {
     slots: {
     },
     reserved: {
-      classes: ["hydrated", "md-transfer-list", "md-transfer-list--*", "sc-md-*"],
+      classes: ["hydrated", "md-transfer-list", "md-transfer-list--*", "sc-awc-*"],
       attributes: ["count-template", "density", "disabled", "empty-icon", "empty-text", "items", "move-all-left-icon", "move-all-left-label", "move-all-right-icon", "move-all-right-label", "move-left-icon", "move-left-label", "move-right-icon", "move-right-label", "search-icon", "searchable", "show-select-all", "single-step-only", "source-search-placeholder", "source-title", "target-search-placeholder", "target-title", "role", "aria-disabled", "value", "name", "form", "s-id", "c-id", "slot", "data-awc-*", "on*"],
       declarations: [],
     },

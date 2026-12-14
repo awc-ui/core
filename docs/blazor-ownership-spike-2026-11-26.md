@@ -8,9 +8,9 @@ Evidence: one complete harness run, `apps/test-blazor/test-results/ownership-spi
 
 Core finds dependent elements only as direct children:
 
-- `md-select` reads its direct `md-select-option` children (`packages/core/src/utils/select-options.ts:131-133`).
-- `md-tabs` reads the tabs assigned to its default slot (`packages/core/src/components/md-tabs/tablist-selection.ts:2-13`).
-- `md-text-field` takes `leading-icon` from a direct child that carries `slot` (`packages/core/src/components/md-text-field/md-text-field.tsx:288-294,610-630`).
+- `awc-select` reads its direct `awc-select-option` children (`packages/core/src/utils/select-options.ts:131-133`).
+- `awc-tabs` reads the tabs assigned to its default slot (`packages/core/src/components/awc-tabs/tablist-selection.ts:2-13`).
+- `awc-text-field` takes `leading-icon` from a direct child that carries `slot` (`packages/core/src/components/awc-text-field/awc-text-field.tsx:288-294,610-630`).
 
 The spike measured which AD-4 ownership mode keeps that true, preserves node identity across activation, follows Razor updates, and meets NFR-3, so the public API does not freeze on a guess.
 
@@ -19,8 +19,8 @@ The spike measured which AD-4 ownership mode keeps that true, preserves node ide
 - **Neither mode meets every FR-57 consequence.** Each mode fails a different one. The pattern is the same in all four render modes and both startup orders.
 - **Shell-hosted passes identity and first display.** It keeps the prerendered host, its shadow root, and every prerendered child through activation, in all 40 Shell-hosted runs. The children stay direct children that Core reads, and first display passes in all 40, including when Core arrives 3 s after Blazor. Add, Relabel, Remove selected, and Remove first are followed in all 32 Shell-hosted collection runs.
 - **Shell-hosted cannot reorder.** Insert first fails with unchanged children (0/16) and passes when the children re-render on every parent render (16/16). **Reverse fails with both techniques (0/32):** every snapshot .NET sent after Reverse kept the previous order. The reorder gap therefore belongs to lifecycle-based registration itself; making the children re-render does not close it.
-- **Razor-hosted follows every operation but loses its nodes.** It follows every operation, including Reverse and Relabel, in all 24 runs; Relabel reaches the element as a script property write. **Blazor replaces every prerendered node at activation** (0/24 keep the host). The prerender is light DOM only, and Core's stylesheet hides `md-*:not(.hydrated)`. So when Blazor attaches before Core, the control is **hidden from first paint until Core upgrades it**, about 3 s, in all 12 Core-delayed runs. With Core first there is **no activation flash**: 0 toggles and CLS 0 in all 12 runs.
-- **Selection splits by kind, not by mode.** `md-select` agrees with .NET in every run. After Remove first, `md-tabs` keeps its active tab element while .NET keeps its index, in all 24 tab runs and every mode. The spike has no binding, so this is a binding question rather than an ownership one.
+- **Razor-hosted follows every operation but loses its nodes.** It follows every operation, including Reverse and Relabel, in all 24 runs; Relabel reaches the element as a script property write. **Blazor replaces every prerendered node at activation** (0/24 keep the host). The prerender is light DOM only, and Core's stylesheet hides `awc-*:not(.hydrated)`. So when Blazor attaches before Core, the control is **hidden from first paint until Core upgrades it**, about 3 s, in all 12 Core-delayed runs. With Core first there is **no activation flash**: 0 toggles and CLS 0 in all 12 runs.
+- **Selection splits by kind, not by mode.** `awc-select` agrees with .NET in every run. After Remove first, `awc-tabs` keeps its active tab element while .NET keeps its index, in all 24 tab runs and every mode. The spike has no binding, so this is a binding question rather than an ownership one.
 - **Recommendation: all three kinds Shell-hosted**, with registration-only children whose parameters always change and with parameter-only slot content. This is AD-4's existing fallback rule, and the Core-delayed evidence triggers it for every Razor-hosted kind. Reordering needs an ordered data parameter or a proven ordering signal. FR-11's `RenderFragment` slots need a PRD change for Shell-hosted kinds. See [Unmet consequences](#unmet-fr-57-and-fr-11-consequences).
 
 ## Method
@@ -31,9 +31,9 @@ The prototypes live only in `apps/test-blazor/client/Spike/Ownership/`. They use
 
 | Kind | Shell-hosted, unchanged children (`…Spike.Ownership.Shell`) | Shell-hosted, re-rendering children (`…Spike.Ownership.ShellRerender`) | Razor-hosted (`…Spike.Ownership.Razor`) |
 |---|---|---|---|
-| `MdSelect` + `MdSelectOption` | Razor renders exactly `<awc-spike-shell>`. `MdSelectOption` is registration-only: it renders no DOM and registers `{key, value, label}` with its parent. The script materializes keyed `md-select-option` children of the Core host. | As Shell-hosted, but each `MdSelectOption` also takes an always-changed `ChildContent`, so it re-renders on every parent render. | Razor renders `<md-select>` and its `<md-select-option>` children, each with a frozen attribute set. |
+| `MdSelect` + `MdSelectOption` | Razor renders exactly `<awc-spike-shell>`. `MdSelectOption` is registration-only: it renders no DOM and registers `{key, value, label}` with its parent. The script materializes keyed `awc-select-option` children of the Core host. | As Shell-hosted, but each `MdSelectOption` also takes an always-changed `ChildContent`, so it re-renders on every parent render. | Razor renders `<awc-select>` and its `<awc-select-option>` children, each with a frozen attribute set. |
 | `MdTextField` `leading-icon` | `LeadingIcon="search"` is a string parameter. The script materializes `<span slot="leading-icon">` as a direct child of the host. | — | `LeadingIcon` is a `RenderFragment`, Razor-rendered inside a `<span slot="leading-icon">` that is a direct child of the host. |
-| `MdTabs` + `MdTab` | `MdTab` is registration-only (`label`). The script materializes keyed `md-tab` children. | As Shell-hosted, with an always-changed `ChildContent` on `MdTab`. | Razor renders `<md-tabs>` and `<md-tab>` children. |
+| `MdTabs` + `MdTab` | `MdTab` is registration-only (`label`). The script materializes keyed `awc-tab` children. | As Shell-hosted, with an always-changed `ChildContent` on `MdTab`. | Razor renders `<awc-tabs>` and `<awc-tab>` children. |
 
 - **Shell-hosted**
   - The Shell carries `data-awc-id`, `data-awc-kind`, and `data-awc-mode="shell"`, and has no Razor child frames in interactive render. Registration-only children render next to the Shell, never inside it.
@@ -70,7 +70,7 @@ The prototypes live only in `apps/test-blazor/client/Spike/Ownership/`. They use
 
   The harness records the runtime and the .NET version each run used.
 - **Startup orders:**
-  - **Core delayed:** every Core *component implementation* (`/awc/esm/*.entry.js`) is held for 3 s from the first request. The Core loader and `defineCustomElements` run normally, so every `md-*` tag is already defined, as a lazy proxy, when Blazor attaches. `bootstrap.mjs` waits only for `awc-blazor-host > md-*`, and the spike pages have none, so Blazor starts first.
+  - **Core delayed:** every Core *component implementation* (`/awc/esm/*.entry.js`) is held for 3 s from the first request. The Core loader and `defineCustomElements` run normally, so every `awc-*` tag is already defined, as a lazy proxy, when Blazor attaches. `bootstrap.mjs` waits only for `awc-blazor-host > awc-*`, and the spike pages have none, so Blazor starts first.
   - **Core first:** `?blazorDelay=3000` delays `Blazor.start()` by 3 s.
 
   The harness records the order actually observed.
@@ -80,16 +80,16 @@ The prototypes live only in `apps/test-blazor/client/Spike/Ownership/`. They use
 
 The probe is installed with `addInitScript`, so its observers start before any page script runs.
 
-- **Direct children:** measured after *Blazor-attached* and Core-upgraded. For every `md-select-option`, `md-tab`, or `[slot="leading-icon"]` in the prototype, the probe checks whether `parentElement` is the Core host. It also checks Core's own state, read through Stencil's host reference:
-  - `md-select`: the `optionsData` value/label pairs, cross-checked against the rendered menu rows and the trigger label.
-  - `md-tabs`: `tabCount` and `tabs`, and whether those tab elements are the current children.
-  - `md-text-field`: `hasSlottedLeading`, slot assignment, and whether the icon wrapper is displayed.
+- **Direct children:** measured after *Blazor-attached* and Core-upgraded. For every `awc-select-option`, `awc-tab`, or `[slot="leading-icon"]` in the prototype, the probe checks whether `parentElement` is the Core host. It also checks Core's own state, read through Stencil's host reference:
+  - `awc-select`: the `optionsData` value/label pairs, cross-checked against the rendered menu rows and the trigger label.
+  - `awc-tabs`: `tabCount` and `tabs`, and whether those tab elements are the current children.
+  - `awc-text-field`: `hasSlottedLeading`, slot assignment, and whether the icon wrapper is displayed.
 - **Identity:** the host, its shadow root, and each child by key are captured when parsing ends (`readyState` `interactive`), before any page script. They are compared after activation. *Adopted* means every prerendered child is the same node and present once.
 - **Dynamic children:** after each operation the harness waits for the .NET model to change. It then waits, frame by frame and for at most 5 s, for the DOM entries and Core's list to equal the model, and reads them two frames later. Console errors are attributed to the operation that produced them.
-- **Selection:** .NET's selection is compared with Core's after *Blazor-attached* and after every operation. For `md-select` that is the value and the displayed label; for `md-tabs`, the active index and label. It is reported apart from child order.
+- **Selection:** .NET's selection is compared with Core's after *Blazor-attached* and after every operation. For `awc-select` that is the value and the displayed label; for `awc-tabs`, the active index and label. It is reported apart from child order.
 - **First display** (first paint to first interaction):
   - **CLS:** the sum of `layout-shift` entries without recent input.
-  - **Visibility toggle:** one per sampled `requestAnimationFrame` where a host or child that was visible becomes invisible (`display`, `visibility`, `opacity`, or a zero rect), or becomes visible again after its first visible frame. *Hidden frames* counts the frames from first paint until the host was first visible. `md-select-option` is a data carrier that Core keeps `display: none`, so select children are excluded from visibility.
+  - **Visibility toggle:** one per sampled `requestAnimationFrame` where a host or child that was visible becomes invisible (`display`, `visibility`, `opacity`, or a zero rect), or becomes visible again after its first visible frame. *Hidden frames* counts the frames from first paint until the host was first visible. `awc-select-option` is a data carrier that Core keeps `display: none`, so select children are excluded from visibility.
   - **Animations:** `animationstart` and `transitionrun` in the document and in every shadow root, plus per-frame `getAnimations()`. Each is classified with Core's own `test:motion` allowlist (`packages/core/scripts/initial-motion.test.mjs:306-315`).
   - **Observation window:** after readiness the harness observes 30 more frames before the first interaction. There are no fixed delays.
 - **Provenance:** each result records the .NET runtime of every run and a SHA-256 of the spike sources.
@@ -277,139 +277,139 @@ From the spike script's `getDiagnostics()` at the end of each run. Shell-hosted 
 
 | Run | Observed tree (after Blazor-attached) | Shell: created / moved / removed / rehomed | Razor: handoffs (properties written) | Script errors | Blazor error UI |
 |---|---|---|---|---|---|
-| `select-shell/server/core-delayed` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-shell-rerender/server/core-delayed` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-razor/server/core-delayed` | div > md-select > md-select-option | — | 1 (none) | 0 | hidden |
-| `text-shell/server/core-delayed` | div > awc-spike-shell > md-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
-| `text-razor/server/core-delayed` | div > md-text-field > span | — | 1 (none) | 0 | hidden |
-| `tabs-shell/server/core-delayed` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-shell-rerender/server/core-delayed` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-razor/server/core-delayed` | div > md-tabs > md-tab | — | 1 (none) | 0 | hidden |
-| `select-shell/server/core-first` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-shell-rerender/server/core-first` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-razor/server/core-first` | div > md-select > md-select-option | — | 1 (none) | 0 | hidden |
-| `text-shell/server/core-first` | div > awc-spike-shell > md-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
-| `text-razor/server/core-first` | div > md-text-field > span | — | 1 (none) | 0 | hidden |
-| `tabs-shell/server/core-first` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-shell-rerender/server/core-first` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-razor/server/core-first` | div > md-tabs > md-tab | — | 1 (none) | 0 | hidden |
-| `select-shell/wasm/core-delayed` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-shell-rerender/wasm/core-delayed` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-razor/wasm/core-delayed` | div > md-select > md-select-option | — | 1 (none) | 0 | hidden |
-| `text-shell/wasm/core-delayed` | div > awc-spike-shell > md-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
-| `text-razor/wasm/core-delayed` | div > md-text-field > span | — | 1 (none) | 0 | hidden |
-| `tabs-shell/wasm/core-delayed` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-shell-rerender/wasm/core-delayed` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-razor/wasm/core-delayed` | div > md-tabs > md-tab | — | 1 (none) | 0 | hidden |
-| `select-shell/wasm/core-first` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-shell-rerender/wasm/core-first` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-razor/wasm/core-first` | div > md-select > md-select-option | — | 1 (none) | 0 | hidden |
-| `text-shell/wasm/core-first` | div > awc-spike-shell > md-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
-| `text-razor/wasm/core-first` | div > md-text-field > span | — | 1 (none) | 0 | hidden |
-| `tabs-shell/wasm/core-first` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-shell-rerender/wasm/core-first` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-razor/wasm/core-first` | div > md-tabs > md-tab | — | 1 (none) | 0 | hidden |
-| `select-shell/auto-cold/core-delayed` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-shell-rerender/auto-cold/core-delayed` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-razor/auto-cold/core-delayed` | div > md-select > md-select-option | — | 1 (none) | 0 | hidden |
-| `text-shell/auto-cold/core-delayed` | div > awc-spike-shell > md-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
-| `text-razor/auto-cold/core-delayed` | div > md-text-field > span | — | 1 (none) | 0 | hidden |
-| `tabs-shell/auto-cold/core-delayed` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-shell-rerender/auto-cold/core-delayed` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-razor/auto-cold/core-delayed` | div > md-tabs > md-tab | — | 1 (none) | 0 | hidden |
-| `select-shell/auto-cold/core-first` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-shell-rerender/auto-cold/core-first` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-razor/auto-cold/core-first` | div > md-select > md-select-option | — | 1 (none) | 0 | hidden |
-| `text-shell/auto-cold/core-first` | div > awc-spike-shell > md-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
-| `text-razor/auto-cold/core-first` | div > md-text-field > span | — | 1 (none) | 0 | hidden |
-| `tabs-shell/auto-cold/core-first` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-shell-rerender/auto-cold/core-first` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-razor/auto-cold/core-first` | div > md-tabs > md-tab | — | 1 (none) | 0 | hidden |
-| `select-shell/auto-warm/core-delayed` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-shell-rerender/auto-warm/core-delayed` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-razor/auto-warm/core-delayed` | div > md-select > md-select-option | — | 1 (none) | 0 | hidden |
-| `text-shell/auto-warm/core-delayed` | div > awc-spike-shell > md-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
-| `text-razor/auto-warm/core-delayed` | div > md-text-field > span | — | 1 (none) | 0 | hidden |
-| `tabs-shell/auto-warm/core-delayed` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-shell-rerender/auto-warm/core-delayed` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-razor/auto-warm/core-delayed` | div > md-tabs > md-tab | — | 1 (none) | 0 | hidden |
-| `select-shell/auto-warm/core-first` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-shell-rerender/auto-warm/core-first` | div > awc-spike-shell > md-select > md-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `select-razor/auto-warm/core-first` | div > md-select > md-select-option | — | 1 (none) | 0 | hidden |
-| `text-shell/auto-warm/core-first` | div > awc-spike-shell > md-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
-| `text-razor/auto-warm/core-first` | div > md-text-field > span | — | 1 (none) | 0 | hidden |
-| `tabs-shell/auto-warm/core-first` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-shell-rerender/auto-warm/core-first` | div > awc-spike-shell > md-tabs > md-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
-| `tabs-razor/auto-warm/core-first` | div > md-tabs > md-tab | — | 1 (none) | 0 | hidden |
+| `select-shell/server/core-delayed` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-shell-rerender/server/core-delayed` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-razor/server/core-delayed` | div > awc-select > awc-select-option | — | 1 (none) | 0 | hidden |
+| `text-shell/server/core-delayed` | div > awc-spike-shell > awc-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
+| `text-razor/server/core-delayed` | div > awc-text-field > span | — | 1 (none) | 0 | hidden |
+| `tabs-shell/server/core-delayed` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-shell-rerender/server/core-delayed` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-razor/server/core-delayed` | div > awc-tabs > awc-tab | — | 1 (none) | 0 | hidden |
+| `select-shell/server/core-first` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-shell-rerender/server/core-first` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-razor/server/core-first` | div > awc-select > awc-select-option | — | 1 (none) | 0 | hidden |
+| `text-shell/server/core-first` | div > awc-spike-shell > awc-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
+| `text-razor/server/core-first` | div > awc-text-field > span | — | 1 (none) | 0 | hidden |
+| `tabs-shell/server/core-first` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-shell-rerender/server/core-first` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-razor/server/core-first` | div > awc-tabs > awc-tab | — | 1 (none) | 0 | hidden |
+| `select-shell/wasm/core-delayed` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-shell-rerender/wasm/core-delayed` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-razor/wasm/core-delayed` | div > awc-select > awc-select-option | — | 1 (none) | 0 | hidden |
+| `text-shell/wasm/core-delayed` | div > awc-spike-shell > awc-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
+| `text-razor/wasm/core-delayed` | div > awc-text-field > span | — | 1 (none) | 0 | hidden |
+| `tabs-shell/wasm/core-delayed` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-shell-rerender/wasm/core-delayed` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-razor/wasm/core-delayed` | div > awc-tabs > awc-tab | — | 1 (none) | 0 | hidden |
+| `select-shell/wasm/core-first` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-shell-rerender/wasm/core-first` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-razor/wasm/core-first` | div > awc-select > awc-select-option | — | 1 (none) | 0 | hidden |
+| `text-shell/wasm/core-first` | div > awc-spike-shell > awc-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
+| `text-razor/wasm/core-first` | div > awc-text-field > span | — | 1 (none) | 0 | hidden |
+| `tabs-shell/wasm/core-first` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-shell-rerender/wasm/core-first` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-razor/wasm/core-first` | div > awc-tabs > awc-tab | — | 1 (none) | 0 | hidden |
+| `select-shell/auto-cold/core-delayed` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-shell-rerender/auto-cold/core-delayed` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-razor/auto-cold/core-delayed` | div > awc-select > awc-select-option | — | 1 (none) | 0 | hidden |
+| `text-shell/auto-cold/core-delayed` | div > awc-spike-shell > awc-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
+| `text-razor/auto-cold/core-delayed` | div > awc-text-field > span | — | 1 (none) | 0 | hidden |
+| `tabs-shell/auto-cold/core-delayed` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-shell-rerender/auto-cold/core-delayed` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-razor/auto-cold/core-delayed` | div > awc-tabs > awc-tab | — | 1 (none) | 0 | hidden |
+| `select-shell/auto-cold/core-first` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-shell-rerender/auto-cold/core-first` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-razor/auto-cold/core-first` | div > awc-select > awc-select-option | — | 1 (none) | 0 | hidden |
+| `text-shell/auto-cold/core-first` | div > awc-spike-shell > awc-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
+| `text-razor/auto-cold/core-first` | div > awc-text-field > span | — | 1 (none) | 0 | hidden |
+| `tabs-shell/auto-cold/core-first` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-shell-rerender/auto-cold/core-first` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-razor/auto-cold/core-first` | div > awc-tabs > awc-tab | — | 1 (none) | 0 | hidden |
+| `select-shell/auto-warm/core-delayed` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-shell-rerender/auto-warm/core-delayed` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-razor/auto-warm/core-delayed` | div > awc-select > awc-select-option | — | 1 (none) | 0 | hidden |
+| `text-shell/auto-warm/core-delayed` | div > awc-spike-shell > awc-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
+| `text-razor/auto-warm/core-delayed` | div > awc-text-field > span | — | 1 (none) | 0 | hidden |
+| `tabs-shell/auto-warm/core-delayed` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-shell-rerender/auto-warm/core-delayed` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-razor/auto-warm/core-delayed` | div > awc-tabs > awc-tab | — | 1 (none) | 0 | hidden |
+| `select-shell/auto-warm/core-first` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-shell-rerender/auto-warm/core-first` | div > awc-spike-shell > awc-select > awc-select-option | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `select-razor/auto-warm/core-first` | div > awc-select > awc-select-option | — | 1 (none) | 0 | hidden |
+| `text-shell/auto-warm/core-first` | div > awc-spike-shell > awc-text-field > span | 1 / 0 / 1 / 1 | — | 0 | hidden |
+| `text-razor/auto-warm/core-first` | div > awc-text-field > span | — | 1 (none) | 0 | hidden |
+| `tabs-shell/auto-warm/core-first` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-shell-rerender/auto-warm/core-first` | div > awc-spike-shell > awc-tabs > awc-tab | 2 / 0 / 2 / 1 | — | 0 | hidden |
+| `tabs-razor/auto-warm/core-first` | div > awc-tabs > awc-tab | — | 1 (none) | 0 | hidden |
 
 ### What Core read from its children after Blazor-attached
 
 | Run | Children | Parent of each | Core |
 |---|---|---|---|
-| `select-shell/server/core-delayed` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-shell-rerender/server/core-delayed` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-razor/server/core-delayed` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `text-shell/server/core-delayed` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `text-razor/server/core-delayed` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `tabs-shell/server/core-delayed` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-shell-rerender/server/core-delayed` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-razor/server/core-delayed` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `select-shell/server/core-first` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-shell-rerender/server/core-first` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-razor/server/core-first` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `text-shell/server/core-first` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `text-razor/server/core-first` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `tabs-shell/server/core-first` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-shell-rerender/server/core-first` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-razor/server/core-first` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `select-shell/wasm/core-delayed` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-shell-rerender/wasm/core-delayed` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-razor/wasm/core-delayed` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `text-shell/wasm/core-delayed` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `text-razor/wasm/core-delayed` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `tabs-shell/wasm/core-delayed` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-shell-rerender/wasm/core-delayed` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-razor/wasm/core-delayed` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `select-shell/wasm/core-first` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-shell-rerender/wasm/core-first` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-razor/wasm/core-first` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `text-shell/wasm/core-first` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `text-razor/wasm/core-first` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `tabs-shell/wasm/core-first` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-shell-rerender/wasm/core-first` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-razor/wasm/core-first` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `select-shell/auto-cold/core-delayed` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-shell-rerender/auto-cold/core-delayed` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-razor/auto-cold/core-delayed` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `text-shell/auto-cold/core-delayed` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `text-razor/auto-cold/core-delayed` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `tabs-shell/auto-cold/core-delayed` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-shell-rerender/auto-cold/core-delayed` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-razor/auto-cold/core-delayed` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `select-shell/auto-cold/core-first` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-shell-rerender/auto-cold/core-first` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-razor/auto-cold/core-first` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `text-shell/auto-cold/core-first` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `text-razor/auto-cold/core-first` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `tabs-shell/auto-cold/core-first` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-shell-rerender/auto-cold/core-first` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-razor/auto-cold/core-first` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `select-shell/auto-warm/core-delayed` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-shell-rerender/auto-warm/core-delayed` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-razor/auto-warm/core-delayed` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `text-shell/auto-warm/core-delayed` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `text-razor/auto-warm/core-delayed` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `tabs-shell/auto-warm/core-delayed` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-shell-rerender/auto-warm/core-delayed` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-razor/auto-warm/core-delayed` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `select-shell/auto-warm/core-first` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-shell-rerender/auto-warm/core-first` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `select-razor/auto-warm/core-first` | 3 | md-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
-| `text-shell/auto-warm/core-first` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `text-razor/auto-warm/core-first` | 1 | md-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
-| `tabs-shell/auto-warm/core-first` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-shell-rerender/auto-warm/core-first` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
-| `tabs-razor/auto-warm/core-first` | 3 | md-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `select-shell/server/core-delayed` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-shell-rerender/server/core-delayed` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-razor/server/core-delayed` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `text-shell/server/core-delayed` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `text-razor/server/core-delayed` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `tabs-shell/server/core-delayed` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-shell-rerender/server/core-delayed` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-razor/server/core-delayed` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `select-shell/server/core-first` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-shell-rerender/server/core-first` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-razor/server/core-first` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `text-shell/server/core-first` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `text-razor/server/core-first` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `tabs-shell/server/core-first` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-shell-rerender/server/core-first` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-razor/server/core-first` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `select-shell/wasm/core-delayed` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-shell-rerender/wasm/core-delayed` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-razor/wasm/core-delayed` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `text-shell/wasm/core-delayed` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `text-razor/wasm/core-delayed` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `tabs-shell/wasm/core-delayed` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-shell-rerender/wasm/core-delayed` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-razor/wasm/core-delayed` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `select-shell/wasm/core-first` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-shell-rerender/wasm/core-first` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-razor/wasm/core-first` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `text-shell/wasm/core-first` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `text-razor/wasm/core-first` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `tabs-shell/wasm/core-first` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-shell-rerender/wasm/core-first` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-razor/wasm/core-first` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `select-shell/auto-cold/core-delayed` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-shell-rerender/auto-cold/core-delayed` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-razor/auto-cold/core-delayed` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `text-shell/auto-cold/core-delayed` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `text-razor/auto-cold/core-delayed` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `tabs-shell/auto-cold/core-delayed` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-shell-rerender/auto-cold/core-delayed` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-razor/auto-cold/core-delayed` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `select-shell/auto-cold/core-first` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-shell-rerender/auto-cold/core-first` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-razor/auto-cold/core-first` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `text-shell/auto-cold/core-first` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `text-razor/auto-cold/core-first` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `tabs-shell/auto-cold/core-first` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-shell-rerender/auto-cold/core-first` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-razor/auto-cold/core-first` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `select-shell/auto-warm/core-delayed` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-shell-rerender/auto-warm/core-delayed` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-razor/auto-warm/core-delayed` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `text-shell/auto-warm/core-delayed` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `text-razor/auto-warm/core-delayed` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `tabs-shell/auto-warm/core-delayed` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-shell-rerender/auto-warm/core-delayed` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-razor/auto-warm/core-delayed` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `select-shell/auto-warm/core-first` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-shell-rerender/auto-warm/core-first` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `select-razor/auto-warm/core-first` | 3 | awc-select | options blue=Blue, green=Green, red=Red; menu rows Blue, Green, Red; trigger shows "Green" |
+| `text-shell/auto-warm/core-first` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `text-razor/auto-warm/core-first` | 1 | awc-text-field | hasSlottedLeading true; assigned 1; icon wrapper displayed true |
+| `tabs-shell/auto-warm/core-first` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-shell-rerender/auto-warm/core-first` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
+| `tabs-razor/auto-warm/core-first` | 3 | awc-tabs | tab count 3; tabs One, Two, Three; active "Two" |
 
 ### Shell-hosted snapshots sent by .NET
 
@@ -462,81 +462,81 @@ None in any run.
 
 | Run | At (ms) | Blazor-attached | Type | Name | Owner | Target | Allowed by Core test:motion |
 |---|---|---|---|---|---|---|---|
-| `select-shell/server/core-delayed` | 85 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell-rerender/server/core-delayed` | 83 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-razor/server/core-delayed` | 3066 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-shell/server/core-delayed` | 80 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-razor/server/core-delayed` | 3054 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell/server/core-first` | 84 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell/server/core-first` | 3073 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell-rerender/server/core-first` | 81 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell-rerender/server/core-first` | 3072 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-razor/server/core-first` | 79 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-razor/server/core-first` | 3061 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-shell/server/core-first` | 81 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-shell/server/core-first` | 3070 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-razor/server/core-first` | 76 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-razor/server/core-first` | 3061 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell/wasm/core-delayed` | 100 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell/wasm/core-delayed` | 511 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell-rerender/wasm/core-delayed` | 95 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell-rerender/wasm/core-delayed` | 509 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-razor/wasm/core-delayed` | 3068 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-shell/wasm/core-delayed` | 89 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-shell/wasm/core-delayed` | 495 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-razor/wasm/core-delayed` | 3058 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell/wasm/core-first` | 85 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell/wasm/core-first` | 3556 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell-rerender/wasm/core-first` | 86 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell-rerender/wasm/core-first` | 3542 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-razor/wasm/core-first` | 79 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-razor/wasm/core-first` | 3529 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-shell/wasm/core-first` | 81 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-shell/wasm/core-first` | 3522 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-razor/wasm/core-first` | 81 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-razor/wasm/core-first` | 3507 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell/auto-cold/core-delayed` | 86 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell/auto-cold/core-delayed` | 2086 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell-rerender/auto-cold/core-delayed` | 84 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell-rerender/auto-cold/core-delayed` | 2090 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-razor/auto-cold/core-delayed` | 3077 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-shell/auto-cold/core-delayed` | 81 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-shell/auto-cold/core-delayed` | 2083 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-razor/auto-cold/core-delayed` | 3053 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell/auto-cold/core-first` | 85 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell/auto-cold/core-first` | 5087 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell-rerender/auto-cold/core-first` | 87 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell-rerender/auto-cold/core-first` | 5094 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-razor/auto-cold/core-first` | 79 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-razor/auto-cold/core-first` | 5085 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-shell/auto-cold/core-first` | 79 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-shell/auto-cold/core-first` | 5086 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-razor/auto-cold/core-first` | 78 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-razor/auto-cold/core-first` | 5074 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell/auto-warm/core-delayed` | 89 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell/auto-warm/core-delayed` | 754 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell-rerender/auto-warm/core-delayed` | 96 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell-rerender/auto-warm/core-delayed` | 738 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-razor/auto-warm/core-delayed` | 3067 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-shell/auto-warm/core-delayed` | 87 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-shell/auto-warm/core-delayed` | 698 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-razor/auto-warm/core-delayed` | 3052 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell/auto-warm/core-first` | 82 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell/auto-warm/core-first` | 3728 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell-rerender/auto-warm/core-first` | 83 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-shell-rerender/auto-warm/core-first` | 3736 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-razor/auto-warm/core-first` | 79 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `select-razor/auto-warm/core-first` | 3737 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-shell/auto-warm/core-first` | 78 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-shell/auto-warm/core-first` | 3709 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-razor/auto-warm/core-first` | 77 | no | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
-| `text-razor/auto-warm/core-first` | 3726 | yes | animationstart | md-tf-autofill-cancel | md-text-field | input | yes |
+| `select-shell/server/core-delayed` | 85 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell-rerender/server/core-delayed` | 83 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-razor/server/core-delayed` | 3066 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-shell/server/core-delayed` | 80 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-razor/server/core-delayed` | 3054 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell/server/core-first` | 84 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell/server/core-first` | 3073 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell-rerender/server/core-first` | 81 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell-rerender/server/core-first` | 3072 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-razor/server/core-first` | 79 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-razor/server/core-first` | 3061 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-shell/server/core-first` | 81 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-shell/server/core-first` | 3070 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-razor/server/core-first` | 76 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-razor/server/core-first` | 3061 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell/wasm/core-delayed` | 100 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell/wasm/core-delayed` | 511 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell-rerender/wasm/core-delayed` | 95 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell-rerender/wasm/core-delayed` | 509 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-razor/wasm/core-delayed` | 3068 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-shell/wasm/core-delayed` | 89 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-shell/wasm/core-delayed` | 495 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-razor/wasm/core-delayed` | 3058 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell/wasm/core-first` | 85 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell/wasm/core-first` | 3556 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell-rerender/wasm/core-first` | 86 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell-rerender/wasm/core-first` | 3542 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-razor/wasm/core-first` | 79 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-razor/wasm/core-first` | 3529 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-shell/wasm/core-first` | 81 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-shell/wasm/core-first` | 3522 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-razor/wasm/core-first` | 81 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-razor/wasm/core-first` | 3507 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell/auto-cold/core-delayed` | 86 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell/auto-cold/core-delayed` | 2086 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell-rerender/auto-cold/core-delayed` | 84 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell-rerender/auto-cold/core-delayed` | 2090 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-razor/auto-cold/core-delayed` | 3077 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-shell/auto-cold/core-delayed` | 81 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-shell/auto-cold/core-delayed` | 2083 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-razor/auto-cold/core-delayed` | 3053 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell/auto-cold/core-first` | 85 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell/auto-cold/core-first` | 5087 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell-rerender/auto-cold/core-first` | 87 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell-rerender/auto-cold/core-first` | 5094 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-razor/auto-cold/core-first` | 79 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-razor/auto-cold/core-first` | 5085 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-shell/auto-cold/core-first` | 79 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-shell/auto-cold/core-first` | 5086 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-razor/auto-cold/core-first` | 78 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-razor/auto-cold/core-first` | 5074 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell/auto-warm/core-delayed` | 89 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell/auto-warm/core-delayed` | 754 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell-rerender/auto-warm/core-delayed` | 96 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell-rerender/auto-warm/core-delayed` | 738 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-razor/auto-warm/core-delayed` | 3067 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-shell/auto-warm/core-delayed` | 87 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-shell/auto-warm/core-delayed` | 698 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-razor/auto-warm/core-delayed` | 3052 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell/auto-warm/core-first` | 82 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell/auto-warm/core-first` | 3728 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell-rerender/auto-warm/core-first` | 83 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-shell-rerender/auto-warm/core-first` | 3736 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-razor/auto-warm/core-first` | 79 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `select-razor/auto-warm/core-first` | 3737 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-shell/auto-warm/core-first` | 78 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-shell/auto-warm/core-first` | 3709 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-razor/auto-warm/core-first` | 77 | no | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
+| `text-razor/auto-warm/core-first` | 3726 | yes | animationstart | md-tf-autofill-cancel | awc-text-field | input | yes |
 
 ## Findings
 
 ### 1. Direct children: every mode, every run
 
-All 64 runs pass. In Shell-hosted mode each child's observed path is `div > awc-spike-shell > md-select > md-select-option`, and likewise for `md-tabs > md-tab` and `md-text-field > span`; in Razor-hosted mode it is `div > md-select > md-select-option` (see [Spike diagnostics](#spike-diagnostics)). In both, every child's parent is the Core host, and Core reads its children:
+All 64 runs pass. In Shell-hosted mode each child's observed path is `div > awc-spike-shell > awc-select > awc-select-option`, and likewise for `awc-tabs > awc-tab` and `awc-text-field > span`; in Razor-hosted mode it is `div > awc-select > awc-select-option` (see [Spike diagnostics](#spike-diagnostics)). In both, every child's parent is the Core host, and Core reads its children:
 
 - Core's option pairs equal the children, the menu rows read Blue, Green, Red, and the trigger shows "Green" from `Value="green"`.
 - The tab count is 3, the tab elements are the current children, and "Two" is active from `ActiveTabIndex="1"`.
@@ -567,8 +567,8 @@ Counts are summed over select and tabs; the [per-operation table](#dynamic-child
 
 ### 4. Selection
 
-- **`md-select`:** .NET and Core agree in all 24 select runs, including after Relabel selected (the trigger shows the new label) and after Remove selected (both keep `green`, and the trigger shows nothing). Option churn never changes Core's value.
-- **`md-tabs`:** they disagree after Remove first in all 24 tab runs, in every mode. Core keeps the active tab element and moves it to index 0, while .NET still holds `ActiveTabIndex="1"`, which now names another tab.
+- **`awc-select`:** .NET and Core agree in all 24 select runs, including after Relabel selected (the trigger shows the new label) and after Remove selected (both keep `green`, and the trigger shows nothing). Option churn never changes Core's value.
+- **`awc-tabs`:** they disagree after Remove first in all 24 tab runs, in every mode. Core keeps the active tab element and moves it to index 0, while .NET still holds `ActiveTabIndex="1"`, which now names another tab.
 
   In the unchanged-children Shell mode the disagreement continues through Insert first and Reverse, whose order also failed. In the re-rendering and Razor-hosted modes the indexes agree again after those operations, but only because "Three" happened to land at index 1.
 
@@ -576,9 +576,9 @@ Counts are summed over select and tabs; the [per-operation table](#dynamic-child
 
 ### 5. First display (NFR-3)
 
-- **Shell-hosted:** 40/40 pass. CLS is 0, there are no toggles and no hidden or empty host frames, and the host is visible from first paint in both orders. The only animation observed is md-text-field's allowlisted `md-tf-autofill-cancel`. It starts again after the host is moved into the new Shell, because reinsertion restarts CSS animations. A kind with a visible running animation would restart it at activation; that was not measured.
+- **Shell-hosted:** 40/40 pass. CLS is 0, there are no toggles and no hidden or empty host frames, and the host is visible from first paint in both orders. The only animation observed is awc-text-field's allowlisted `md-tf-autofill-cancel`. It starts again after the host is moved into the new Shell, because reinsertion restarts CSS animations. A kind with a visible running animation would restart it at activation; that was not measured.
 - **Razor-hosted, Core first:** 12/12 pass, with no toggle at the replacement. The replacement is already rendered in the first frame after Blazor inserts it, because Stencil schedules a component's initial render with `queueMicrotask` once the component's module is loaded (`scheduleUpdate`, `isInitialLoad`, in the staged Core 1.1.0 runtime chunk `apps/test-blazor/server/wwwroot/awc/esm/index-*.js`).
-- **Razor-hosted, Core delayed:** 0/12 pass. The light-DOM-only prerender is hidden from first paint (`visibility`, from `md-*:not(.hydrated)`) until Core upgrades the replacement, 322–360 frames later. There are no toggles, because the control was never visible before Core. The saved run recorded no layout shift.
+- **Razor-hosted, Core delayed:** 0/12 pass. The light-DOM-only prerender is hidden from first paint (`visibility`, from `awc-*:not(.hydrated)`) until Core upgrades the replacement, 322–360 frames later. There are no toggles, because the control was never visible before Core. The saved run recorded no layout shift.
 
 ### 6. The open question "Razor-hosted activation flash"
 
@@ -594,8 +594,8 @@ So Razor-hosted meets NFR-3 only when Core wins the race. AD-4's rule applies: "
 | Kind | Recommended | Fallback | Evidence |
 |---|---|---|---|
 | `MdTextField` (`leading-icon` and other slots) | Shell-hosted; slot content as typed parameters (`LeadingIcon="search"`) | None needed. Razor-hosted is not a fallback: it replaces the element at activation and fails NFR-3 when Core is late. | `text-shell` passes every check in 8/8 runs; `text-razor` identity 0/8, first display 4/8 |
-| `MdSelect` + `MdSelectOption` | Shell-hosted `MdSelect`; registration-only `MdSelectOption` with an always-changed parameter, so insertion at any position is followed | Reordering uses an ordered `Options` data parameter, which Core's `md-select` already accepts (`packages/core/src/components/md-select/md-select.tsx:191-199`), unless an ordering signal for declarative children is proven before the freeze | `select-shell-rerender` follows every operation except Reverse (8/8 each); `select-shell` also misses Insert first; `select-razor` identity 0/8, first display 4/8 |
-| `MdTabs` + `MdTab` | Shell-hosted `MdTabs`; registration-only `MdTab` with parameter-only content (`Label`, and `Icon`/`Badge` as Core props) and an always-changed parameter | The same: an ordered tab data parameter that the script materializes as `md-tab` children. Razor-hosted is excluded by AD-4's NFR-3 fallback rule. | `tabs-shell-rerender` follows every operation except Reverse; `tabs-razor` identity 0/8, first display 4/8 |
+| `MdSelect` + `MdSelectOption` | Shell-hosted `MdSelect`; registration-only `MdSelectOption` with an always-changed parameter, so insertion at any position is followed | Reordering uses an ordered `Options` data parameter, which Core's `awc-select` already accepts (`packages/core/src/components/awc-select/awc-select.tsx:191-199`), unless an ordering signal for declarative children is proven before the freeze | `select-shell-rerender` follows every operation except Reverse (8/8 each); `select-shell` also misses Insert first; `select-razor` identity 0/8, first display 4/8 |
+| `MdTabs` + `MdTab` | Shell-hosted `MdTabs`; registration-only `MdTab` with parameter-only content (`Label`, and `Icon`/`Badge` as Core props) and an always-changed parameter | The same: an ordered tab data parameter that the script materializes as `awc-tab` children. Razor-hosted is excluded by AD-4's NFR-3 fallback rule. | `tabs-shell-rerender` follows every operation except Reverse; `tabs-razor` identity 0/8, first display 4/8 |
 
 - **Discovery rule:** AD-4's `discovery: direct` rule holds. `MdSelectOption` and `MdTab` are registration-only under Shell-hosted parents and are never Shell-hosted themselves.
 - **Focus:** focus and caret were measured in neither mode. The spike's `adopt` omits the bridge's focus and selection restore (`packages/blazor/client/src/bridge.ts:482-493`). The lab browser suite already shows the bridge's rehome keeping focus inside the moved host across activation (`apps/test-blazor/scripts/verify-browser.mjs:105,112`), which is evidence that Shell-hosted rehoming can keep focus.

@@ -10,7 +10,7 @@
  * Use `route.*` with this app's `<Link>` and `useRouter().push()`: they prefix
  * `BASE_PATH` themselves, exactly as Next's `<Link>` prefixed `basePath`.
  * Passing an already-prefixed path would double the segment. Use `withBase()`
- * for raw `href`s on custom elements (`md-breadcrumb-item`, `md-button`), where
+ * for raw `href`s on custom elements (`awc-breadcrumb-item`, `awc-button`), where
  * nothing prefixes anything for us.
  *
  * `FRAMEWORKS` is re-exported straight from the kit and never restated. It was

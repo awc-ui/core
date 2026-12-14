@@ -3,7 +3,7 @@ package dev.awc.nativeui
 import androidx.compose.runtime.*
 import kotlin.math.max
 
-/** The md-list-item CSS parts (CEM order). Part rules come from the outer tree, so a
+/** The awc-list-item CSS parts (CEM order). Part rules come from the outer tree, so a
  * native part appearance wins over the hooks and every internal state rule. */
 enum class AWCListItemPart(val source:String) {
     Row("row"),StateLayer("state-layer"),Primary("primary"),Leading("leading"),Content("content"),Headline("headline"),Overline("overline"),
@@ -25,13 +25,13 @@ internal val LocalAWCListShapeMorph=staticCompositionLocalOf { true }
 internal val LocalAWCListReducedMotion=staticCompositionLocalOf<Boolean?> { null }
 internal val LocalAWCListInspection=staticCompositionLocalOf<AWCListInspection?> { null }
 
-/** md-list hooks for descendant lists. */
+/** awc-list hooks for descendant lists. */
 @Composable fun AWCListAppearanceScope(appearance:AWCListAppearance,content:@Composable ()->Unit) {
     val inherited=LocalAWCListAppearance.current
     CompositionLocalProvider(LocalAWCListAppearance provides inherited.merge(appearance.normalized()),content=content)
 }
 /**
- * md-list-item hooks. Without [id] the values are inherited by every descendant row (like setting
+ * awc-list-item hooks. Without [id] the values are inherited by every descendant row (like setting
  * them on the list, so the list's per-position shape rules win over them); with [id] they are
  * declared on the row whose `id` property matches (inline style: they win over the list rules).
  */
@@ -41,12 +41,12 @@ internal val LocalAWCListInspection=staticCompositionLocalOf<AWCListInspection?>
     else { val targets=LocalAWCListItemAppearanceTargets.current
         CompositionLocalProvider(LocalAWCListItemAppearanceTargets provides targets+(id to (targets[id] ?: AWCListItemAppearance()).merge(appearance.normalized())),content=content) }
 }
-/** `md-list-item::part(<part>)` styling for descendant rows. */
+/** `awc-list-item::part(<part>)` styling for descendant rows. */
 @Composable fun AWCListItemPartAppearanceScope(part:AWCListItemPart,appearance:AWCAccordionPartAppearance,content:@Composable ()->Unit) {
     val inherited=LocalAWCListItemParts.current
     CompositionLocalProvider(LocalAWCListItemParts provides inherited+(part to (inherited[part] ?: AWCAccordionPartAppearance()).merged(appearance)),content=content)
 }
-/** `md-list::part(drop-placeholder)` styling. */
+/** `awc-list::part(drop-placeholder)` styling. */
 @Composable fun AWCListPlaceholderPartAppearanceScope(appearance:AWCAccordionPartAppearance,content:@Composable ()->Unit) {
     CompositionLocalProvider(LocalAWCListPlaceholderPart provides appearance.normalized(),content=content)
 }
@@ -67,7 +67,7 @@ class AWCListInspection {
 }
 @Composable fun AWCListInspectionScope(inspection:AWCListInspection,content:@Composable ()->Unit) { CompositionLocalProvider(LocalAWCListInspection provides inspection,content=content) }
 
-/** md-list-item's property and class logic (md-list-item.tsx getters and render()). */
+/** awc-list-item's property and class logic (awc-list-item.tsx getters and render()). */
 internal data class NativeListItemModel(val p:Props) {
     val type=p["type"]?.toString() ?: "text"
     val headline=p.str("headline");val overline=p.str("overline");val supportingText=p.str("supportingText");val trailingSupportingText=p.str("trailingSupportingText")
@@ -86,14 +86,14 @@ internal data class NativeListItemModel(val p:Props) {
 }
 internal data class NativeListItemStates(val hover:Boolean=false,val active:Boolean=false,val pressed:Boolean=false,val focusVisible:Boolean=false,val roving:Boolean=false,val dragged:Boolean=false)
 
-/** What a hosting md-list (or a parent row's expanded panel) tells one row. */
+/** What a hosting awc-list (or a parent row's expanded panel) tells one row. */
 internal data class NativeListItemContext(
     val listStyle:String="standard",val selectionMode:String="none",val interactionMode:String="single-action",val containerRole:String="list",
     val reorderable:Boolean=false,val hostList:Boolean=false,val first:Boolean=false,val last:Boolean=false,val index:Int=0,val childIndex:Int?=null,
     val inPanel:Boolean=false,val lastInLastExpanded:Boolean=false,
 ) { val inSelectionMode get()=selectionMode=="single-select" || selectionMode=="multi-select" }
 
-/** md-list-item.css resolved rule by rule (specificity, then source order). */
+/** awc-list-item.css resolved rule by rule (specificity, then source order). */
 internal class NativeListItemStyle(
     val model:NativeListItemModel,val ctx:NativeListItemContext?,val inline:AWCListItemAppearance,val inherited:AWCListItemAppearance,
     val tokens:Map<String,String>,val rtl:Boolean,val density:Double,val rung:Double,val selected:Boolean,val expanded:Boolean,
@@ -116,7 +116,7 @@ internal class NativeListItemStyle(
     val hasPrimaryAction get()=!participates && !reorderable && containerRole !in setOf("menu","menubar") && (model.type=="button" || model.type=="link")
     val expandableOnly get()=model.expandable && !participates && model.type=="text"
     val focusable get()=(interactive && !expandableOnly) || reorderable
-    /** A stop of its list's roving focus (md-list isItemFocusable): in a selection list an expandable-only row is one too. */
+    /** A stop of its list's roving focus (awc-list isItemFocusable): in a selection list an expandable-only row is one too. */
     val rovingFocusable get()=if(inList && ctx?.inPanel!=true) !model.disabled && (inSelection || reorderable || model.type!="text") else focusable
     val onSurface get()=color("on-surface","#1C1B1F")
     val disabledInk get()=mix(onSurface,.38)
@@ -207,7 +207,7 @@ internal class NativeListItemStyle(
 
 // MARK: Methods
 
-/** Native counterparts of md-list's methods; attach with [AWCListControllerScope] (by the list's `id`). */
+/** Native counterparts of awc-list's methods; attach with [AWCListControllerScope] (by the list's `id`). */
 @Stable class AWCListController {
     internal var owner:NativeListOwner? by mutableStateOf(null)
     val isConnected:Boolean get()=owner!=null
@@ -220,7 +220,7 @@ internal class NativeListItemStyle(
     /** Indices of the selected rows in displayed order. */
     fun getSelectedIndices():List<Int> = owner?.selectedIndices() ?: emptyList()
 }
-/** Native counterparts of md-list-item's methods; attach with [AWCListItemControllerScope] (by the row's `id`). */
+/** Native counterparts of awc-list-item's methods; attach with [AWCListItemControllerScope] (by the row's `id`). */
 @Stable class AWCListItemController {
     internal var row:NativeListRow? by mutableStateOf(null)
     val isConnected:Boolean get()=row!=null

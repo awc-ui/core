@@ -42,7 +42,7 @@ const preview = import.meta.env.DEV && awcControls && !enabled && !requestedOper
       hidden={enabled}
     >
       {awcControls ? (
-        <md-text-field
+        <awc-text-field
           id="waitlist-email"
           name="email"
           label="Email address"
@@ -55,7 +55,7 @@ const preview = import.meta.env.DEV && awcControls && !enabled && !requestedOper
           variant="outlined"
           density="-1"
           required
-        ></md-text-field>
+        ></awc-text-field>
       ) : (
         <>
           <label for="waitlist-email">Email address</label>
@@ -85,12 +85,12 @@ const preview = import.meta.env.DEV && awcControls && !enabled && !requestedOper
       <div data-waitlist-challenge></div>
       {awcControls ? (
         <>
-          <md-button class="awc-waitlist__retry" type="button" variant="outlined" size="md" full-width data-waitlist-retry hidden>
+          <awc-button class="awc-waitlist__retry" type="button" variant="outlined" size="md" full-width data-waitlist-retry hidden>
             Retry security check
-          </md-button>
-          <md-button class="awc-waitlist__submit" type="submit" variant="filled" size="md" full-width data-waitlist-submit disabled>
+          </awc-button>
+          <awc-button class="awc-waitlist__submit" type="submit" variant="filled" size="md" full-width data-waitlist-submit disabled>
             Join the waitlist
-          </md-button>
+          </awc-button>
         </>
       ) : (
         <>
@@ -183,7 +183,7 @@ const preview = import.meta.env.DEV && awcControls && !enabled && !requestedOper
     font-size: 1rem;
   }
 
-  .awc-waitlist md-text-field {
+  .awc-waitlist awc-text-field {
     display: block;
     inline-size: 100%;
     min-inline-size: 0;
@@ -224,12 +224,12 @@ const preview = import.meta.env.DEV && awcControls && !enabled && !requestedOper
     color: var(--md-sys-color-primary, #6750a4);
   }
 
-  .awc-waitlist md-button.awc-waitlist__submit {
+  .awc-waitlist awc-button.awc-waitlist__submit {
     --md-button-container-color: var(--md-sys-color-tertiary, #7d5260);
     --md-button-label-color: var(--md-sys-color-on-tertiary, #fff);
   }
 
-  .awc-waitlist md-button.awc-waitlist__retry {
+  .awc-waitlist awc-button.awc-waitlist__retry {
     --md-button-outline-color: var(--md-sys-color-outline, #79747e);
     --md-button-label-color: var(--md-sys-color-primary, #6750a4);
   }

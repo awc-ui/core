@@ -2,11 +2,11 @@
 import TechnologyTabs from './TechnologyTabs.astro';
 
 interface Props {
-  /** The custom-element tag, e.g. "md-button". The class name is derived automatically. */
+  /** The custom-element tag, e.g. "awc-button". The class name is derived automatically. */
   tag: string;
   /**
    * Optional inner text content used inside the tag in every snippet.
-   * Defaults to a title-cased form of the tag (e.g. "md-icon-button" -> "Icon Button").
+   * Defaults to a title-cased form of the tag (e.g. "awc-icon-button" -> "Icon Button").
    * Components that take attributes instead of children can pass `example=""`.
    */
   example?: string;
@@ -14,17 +14,17 @@ interface Props {
 
 const { tag, example } = Astro.props;
 
-// "md-button"        -> "MdButton"
-// "md-icon-button"   -> "MdIconButton"
+// "awc-button"        -> "MdButton"
+// "awc-icon-button"   -> "MdIconButton"
 const className = tag
   .split('-')
   .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
   .join('');
 
-// "md-button"      -> "Button"
-// "md-icon-button" -> "Icon Button"
+// "awc-button"      -> "Button"
+// "awc-icon-button" -> "Icon Button"
 const friendlyTitle = tag
-  .replace(/^md-/, '')
+  .replace(/^awc-/, '')
   .split('-')
   .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
   .join(' ');
@@ -61,7 +61,7 @@ const htmlSnippet = `<!-- ─── Option A: global registration (all component
 
 const reactSnippet = `// ─── Option A: typed React wrapper (registers all components) ───
 //   Importing from '@awc-ui/react' calls defineCustomElements() as a
-//   side effect, so every md-* element becomes available in the browser.
+//   side effect, so every awc-* element becomes available in the browser.
 import { ${className} } from '@awc-ui/react';
 
 export function Example() {
@@ -97,7 +97,7 @@ import '@awc-ui/core/components/${tag}';
   <${tag}>${inner}</${tag}>
 </template>`;
 
-const angularSnippet = `// ─── Option A: schema module (any md-* element accepted) ───
+const angularSnippet = `// ─── Option A: schema module (any awc-* element accepted) ───
 //   Pair with \`defineCustomElements(window)\` in main.ts.
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { AwcUiModule } from '@awc-ui/angular';

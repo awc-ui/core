@@ -5,7 +5,7 @@ import type { Plugin } from 'vite';
 /**
  * Vite plugin that loads modules together with their external .map files,
  * so the final bundle's source map traces back to the original sources
- * (e.g. Stencil md-button.tsx -> compiled md-button.js -> bundle).
+ * (e.g. Stencil awc-button.tsx -> compiled awc-button.js -> bundle).
  */
 export function sourcemapChain(patterns: string[]): Plugin {
   return {

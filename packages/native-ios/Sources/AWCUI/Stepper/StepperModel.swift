@@ -1,10 +1,10 @@
 import Foundation
 
-/// md-step's host properties (one render's worth).
+/// awc-step's host properties (one render's worth).
 public struct AWCStepProps: Equatable, Sendable {
     public var label = "", description = "", errorText = "", icon = "", completedIcon = "check", errorIcon = "priority_high"
     public var accessibleName: String? = nil
-    /// A standalone md-step's own `active` (inside a stepper the stepper's index decides).
+    /// A standalone awc-step's own `active` (inside a stepper the stepper's index decides).
     public var active: Bool? = nil
     /// The step's own inline `style` (its `--md-step-*` hooks win over the stepper's).
     public var style = ""
@@ -15,7 +15,7 @@ public struct AWCStepProps: Equatable, Sendable {
     public init() {}
 }
 
-/// md-stepper's host properties.
+/// awc-stepper's host properties.
 public struct AWCStepperProps: Equatable, Sendable {
     public var orientation = "horizontal", indicator = "numbered", variant = "default", mode = "linear"
     public var active = 0.0
@@ -26,7 +26,7 @@ public struct AWCStepperProps: Equatable, Sendable {
     public init() {}
 }
 
-/// md-stepper + md-step behaviour (md-stepper.tsx / md-step.tsx): the active index and its watcher (clamp,
+/// awc-stepper + awc-step behaviour (awc-stepper.tsx / awc-step.tsx): the active index and its watcher (clamp,
 /// auto-complete, mdStepChange, the polite announcement), linear reachability (fix J), navigation (next / prev / goTo /
 /// reset, header activation, the built-in nav), the cancelable mdBeforeChange and the error announcement driven by app
 /// writes to `error` (fix K). Host properties arrive through `sync(_:steps:)` with Stencil's watcher semantics: a
@@ -43,7 +43,7 @@ public final class AWCStepperModel {
     public var focusVisible: Int? = nil
     public enum Focus: Equatable { case header(Int), nav(Int), action(Int, Int) }
     public var focus: Focus? = nil
-    /// A standalone md-step (no stepper): its composed name counts `data-total`, which is then absent (0).
+    /// A standalone awc-step (no stepper): its composed name counts `data-total`, which is then absent (0).
     public var labelTotal: Int? = nil
     /// (name, detail, cancelable) → false when prevented.
     public var emit: (String, [String: Any]?, Bool) -> Bool = { _, _, _ in true }
@@ -86,11 +86,11 @@ public final class AWCStepperModel {
         else if clamp(active) != active { setActive(clamp(active)) }
     }
 
-    // MARK: derived state (md-step)
+    // MARK: derived state (awc-step)
 
     public var count: Int { steps.count }
     public func clamp(_ i: Int) -> Int { steps.isEmpty ? 0 : Swift.max(0, Swift.min(steps.count - 1, i)) }
-    /// A standalone md-step (no stepper): its own `active` property, index 0, a total of 0.
+    /// A standalone awc-step (no stepper): its own `active` property, index 0, a total of 0.
     public var standalone = false
     public func isActive(_ i: Int) -> Bool { standalone ? (i < steps.count && steps[i].active == true) : i == active }
     public var panelMode: String { p.orientation == "horizontal" && steps.contains { $0.hasContent } ? "step" : "shared" }
@@ -134,7 +134,7 @@ public final class AWCStepperModel {
     public func regionLabel(_ i: Int) -> String { steps[i].label.isEmpty ? a11yLabel(i) : steps[i].label }
     public var isFinishStep: Bool { active >= steps.count - 1 }
 
-    // MARK: md-stepper behaviour
+    // MARK: awc-stepper behaviour
 
     /// @Watch('active'): clamp, auto-complete (forward completes the passed non-disabled steps and clears their error;
     /// backward un-completes the target and later steps unless the target is editable and completed), mdStepChange, announce.
@@ -189,7 +189,7 @@ public final class AWCStepperModel {
         for i in steps.indices { write(i, completed: false, error: false) }
         setActive(0)
     }
-    /// md-step click / Enter / Space: mdStepClick when the header is a live control, then the stepper's onStepClick.
+    /// awc-step click / Enter / Space: mdStepClick when the header is a live control, then the stepper's onStepClick.
     @discardableResult public func activateHeader(_ i: Int) -> Bool {
         guard i >= 0, i < steps.count, !p.readonly, !effectivelyDisabled(i) else { return false }
         _ = emit("mdStepClick", ["index": i], false)

@@ -10,17 +10,17 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdButtonGroupChangeDetail, MdButtonGroupCustomEvent } from "@awc-ui/core";
+import type { AwcButtonGroupCustomEvent, MdButtonGroupChangeDetail } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdButtonGroup as MdButtonGroupElement, defineCustomElement as defineMdButtonGroup } from "@awc-ui/core/dist/components/md-button-group.js";
+import { AwcButtonGroup as AwcButtonGroupElement, defineCustomElement as defineAwcButtonGroup } from "@awc-ui/core/dist/components/awc-button-group.js";
 
-export type MdButtonGroupEvents = { onMdSelectionChange: EventName<MdButtonGroupCustomEvent<MdButtonGroupChangeDetail>> };
+export type MdButtonGroupEvents = { onMdSelectionChange: EventName<AwcButtonGroupCustomEvent<MdButtonGroupChangeDetail>> };
 
-export const MdButtonGroup: StencilReactComponent<MdButtonGroupElement, MdButtonGroupEvents, Components.MdButtonGroup> = /*@__PURE__*/ createComponent<MdButtonGroupElement, MdButtonGroupEvents, Components.MdButtonGroup>({
-    tagName: 'md-button-group',
-    elementClass: MdButtonGroupElement,
+export const MdButtonGroup: StencilReactComponent<AwcButtonGroupElement, MdButtonGroupEvents, Components.AwcButtonGroup> = /*@__PURE__*/ createComponent<AwcButtonGroupElement, MdButtonGroupEvents, Components.AwcButtonGroup>({
+    tagName: 'awc-button-group',
+    elementClass: AwcButtonGroupElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: { onMdSelectionChange: 'mdSelectionChange' } as MdButtonGroupEvents,
-    defineCustomElement: defineMdButtonGroup
+    defineCustomElement: defineAwcButtonGroup
 });

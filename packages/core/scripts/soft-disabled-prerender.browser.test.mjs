@@ -5,16 +5,16 @@ import { readFile } from 'node:fs/promises';
 import puppeteer from 'puppeteer';
 import { renderToString } from '../hydrate/index.mjs';
 
-const tags = ['md-button', 'md-checkbox', 'md-icon-button', 'md-list-item',
-  'md-segmented-button', 'md-switch', 'md-fab', 'md-card', 'md-fab-menu-item',
-  'md-chip', 'md-split-button', 'md-radio'];
+const tags = ['awc-button', 'awc-checkbox', 'awc-icon-button', 'awc-list-item',
+  'awc-segmented-button', 'awc-switch', 'awc-fab', 'awc-card', 'awc-fab-menu-item',
+  'awc-chip', 'awc-split-button', 'awc-radio'];
 let browser;
 before(async () => { browser = await puppeteer.launch({ headless: 'shell', args: ['--no-sandbox'],
   executablePath: process.env.PUPPETEER_EXECUTABLE_PATH || process.env.CHROME_PATH }); });
 after(async () => { await browser?.close(); });
 
 for (const tag of tags) test(`${tag}: false SSR soft-disabled is visibly enabled`, async () => {
-  const rendered = await renderToString(`<${tag}${tag === 'md-list-item' ? ' type="link" href="/preview"' : ''} soft-disabled="false" interactive="true" label="Preview">Preview</${tag}>`, {
+  const rendered = await renderToString(`<${tag}${tag === 'awc-list-item' ? ' type="link" href="/preview"' : ''} soft-disabled="false" interactive="true" label="Preview">Preview</${tag}>`, {
     fullDocument: false, serializeShadowRoot: 'declarative-shadow-dom',
   });
   assert.equal(rendered.diagnostics.some(d => d.level === 'error'), false);

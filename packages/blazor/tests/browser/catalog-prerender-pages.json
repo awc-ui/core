@@ -3,28 +3,28 @@
     "path": "/catalog-prerender/md-accordion-experimental",
     "component": "MdAccordionExperimentalLab",
     "tags": [
-      "md-accordion"
+      "awc-accordion"
     ],
     "samples": [
       {
-        "host": "md-accordion",
+        "host": "awc-accordion",
         "visible": true,
         "text": "Overview"
       }
     ],
     "children": {
-      "md-accordion-item": 4
+      "awc-accordion-item": 4
     }
   },
   {
     "path": "/catalog-prerender/md-app-bar-experimental",
     "component": "MdAppBarExperimentalLab",
     "tags": [
-      "md-app-bar"
+      "awc-app-bar"
     ],
     "samples": [
       {
-        "host": "[data-testid=\"small-bar\"] md-app-bar",
+        "host": "[data-testid=\"small-bar\"] awc-app-bar",
         "visible": true,
         "text": "Project overview"
       }
@@ -35,11 +35,11 @@
     "path": "/catalog-prerender/md-autocomplete-experimental",
     "component": "MdAutocompleteExperimentalLab",
     "tags": [
-      "md-autocomplete"
+      "awc-autocomplete"
     ],
     "samples": [
       {
-        "host": "md-autocomplete",
+        "host": "awc-autocomplete",
         "visible": true,
         "selector": "input",
         "value": "Boston"
@@ -51,17 +51,17 @@
     "path": "/catalog-prerender/md-avatar-experimental",
     "component": "MdAvatarExperimentalLab",
     "tags": [
-      "md-avatar"
+      "awc-avatar"
     ],
     "samples": [
       {
-        "host": "[data-testid=\"initials-avatar\"] md-avatar",
+        "host": "[data-testid=\"initials-avatar\"] awc-avatar",
         "visible": true,
         "text": "\u00c9VA",
         "selector": "[part=\"initials\"]"
       },
       {
-        "host": "[data-testid=\"decorative-avatar\"] md-avatar",
+        "host": "[data-testid=\"decorative-avatar\"] awc-avatar",
         "visible": true,
         "text": "person",
         "selector": "[part=\"icon\"]"
@@ -73,11 +73,11 @@
     "path": "/catalog-prerender/md-badge-experimental",
     "component": "MdBadgeExperimentalLab",
     "tags": [
-      "md-badge"
+      "awc-badge"
     ],
     "samples": [
       {
-        "host": "[data-testid=\"badge-rectangle\"] md-badge",
+        "host": "[data-testid=\"badge-rectangle\"] awc-badge",
         "visible": true,
         "text": "98"
       }
@@ -88,28 +88,28 @@
     "path": "/catalog-prerender/md-breadcrumbs-experimental",
     "component": "MdBreadcrumbsExperimentalLab",
     "tags": [
-      "md-breadcrumbs"
+      "awc-breadcrumbs"
     ],
     "samples": [
       {
-        "host": "md-breadcrumbs",
+        "host": "awc-breadcrumbs",
         "visible": true,
         "text": "Routed section"
       }
     ],
     "children": {
-      "md-breadcrumb-item": 1
+      "awc-breadcrumb-item": 1
     }
   },
   {
     "path": "/catalog-prerender/md-button-group-experimental",
     "component": "MdButtonGroupExperimentalLab",
     "tags": [
-      "md-button-group"
+      "awc-button-group"
     ],
     "samples": [
       {
-        "host": "md-button-group",
+        "host": "awc-button-group",
         "visible": true,
         "text": "List"
       }
@@ -120,11 +120,11 @@
     "path": "/catalog-prerender/md-card-experimental",
     "component": "MdCardExperimentalLab",
     "tags": [
-      "md-card"
+      "awc-card"
     ],
     "samples": [
       {
-        "host": "md-card",
+        "host": "awc-card",
         "visible": true,
         "text": "Open collection"
       }
@@ -135,11 +135,11 @@
     "path": "/catalog-prerender/md-chip-experimental",
     "component": "MdChipExperimentalLab",
     "tags": [
-      "md-chip"
+      "awc-chip"
     ],
     "samples": [
       {
-        "host": "md-chip",
+        "host": "awc-chip",
         "visible": true,
         "text": "Archived"
       }
@@ -150,11 +150,11 @@
     "path": "/catalog-prerender/md-color-picker-experimental",
     "component": "MdColorPickerExperimentalLab",
     "tags": [
-      "md-color-picker"
+      "awc-color-picker"
     ],
     "samples": [
       {
-        "host": "md-color-picker",
+        "host": "awc-color-picker",
         "visible": true,
         "selector": "[part=\"field-hex\"] input",
         "value": "#126A7080"
@@ -166,14 +166,14 @@
     "path": "/catalog-prerender/md-data-charts-experimental",
     "component": "MdDataChartsExperimentalLab",
     "tags": [
-      "md-area-chart",
-      "md-bar-chart",
-      "md-line-chart",
-      "md-pie-chart"
+      "awc-area-chart",
+      "awc-bar-chart",
+      "awc-line-chart",
+      "awc-pie-chart"
     ],
     "samples": [
       {
-        "host": "md-area-chart",
+        "host": "awc-area-chart",
         "visible": true,
         "attributes": {
           "aria-label": "Area sample, Area chart."
@@ -182,7 +182,7 @@
         "graphicInk": "--md-sys-color-primary"
       },
       {
-        "host": "md-bar-chart",
+        "host": "awc-bar-chart",
         "visible": true,
         "attributes": {
           "aria-label": "Bar sample, Bar chart."
@@ -191,7 +191,7 @@
         "graphicInk": "--md-sys-color-primary"
       },
       {
-        "host": "md-line-chart",
+        "host": "awc-line-chart",
         "visible": true,
         "attributes": {
           "aria-label": "Line sample, Line chart, from 10 to 40."
@@ -200,7 +200,7 @@
         "graphicInk": "--md-sys-color-primary"
       },
       {
-        "host": "md-pie-chart",
+        "host": "awc-pie-chart",
         "visible": true,
         "attributes": {
           "aria-label": "Pie sample, Pie chart, with 2 slices."
@@ -215,11 +215,11 @@
     "path": "/catalog-prerender/md-date-picker-experimental",
     "component": "MdDatePickerExperimentalLab",
     "tags": [
-      "md-date-picker"
+      "awc-date-picker"
     ],
     "samples": [
       {
-        "host": "md-date-picker",
+        "host": "awc-date-picker",
         "visible": true,
         "selector": "input",
         "value": "28.02.2024"
@@ -231,11 +231,11 @@
     "path": "/catalog-prerender/md-dialog-preview",
     "component": "MdDialogPreviewLab",
     "tags": [
-      "md-dialog"
+      "awc-dialog"
     ],
     "samples": [
       {
-        "host": "[data-testid=\"first-dialog\"] md-dialog",
+        "host": "[data-testid=\"first-dialog\"] awc-dialog",
         "visible": false,
         "text": "First dialog",
         "selector": "[part=\"container\"]"
@@ -247,11 +247,11 @@
     "path": "/catalog-prerender/md-divider-experimental",
     "component": "MdDividerExperimentalLab",
     "tags": [
-      "md-divider"
+      "awc-divider"
     ],
     "samples": [
       {
-        "host": "md-divider",
+        "host": "awc-divider",
         "visible": true,
         "attributes": {
           "title": "Section divider"
@@ -265,12 +265,12 @@
     "path": "/catalog-prerender/md-fab-menu-experimental",
     "component": "MdFabMenuExperimentalLab",
     "tags": [
-      "md-fab",
-      "md-fab-menu"
+      "awc-fab",
+      "awc-fab-menu"
     ],
     "samples": [
       {
-        "host": "md-fab",
+        "host": "awc-fab",
         "visible": true,
         "text": "add",
         "attributes": {
@@ -279,23 +279,23 @@
         }
       },
       {
-        "host": "md-fab-menu",
+        "host": "awc-fab-menu",
         "visible": false
       }
     ],
     "children": {
-      "md-fab-menu-item": 1
+      "awc-fab-menu-item": 1
     }
   },
   {
     "path": "/catalog-prerender/md-icon-button-experimental",
     "component": "MdIconButtonExperimentalLab",
     "tags": [
-      "md-icon-button"
+      "awc-icon-button"
     ],
     "samples": [
       {
-        "host": "md-icon-button",
+        "host": "awc-icon-button",
         "visible": true,
         "attributes": {
           "aria-label": "Bookmark"
@@ -309,28 +309,28 @@
     "path": "/catalog-prerender/md-list-experimental",
     "component": "MdListExperimentalLab",
     "tags": [
-      "md-list"
+      "awc-list"
     ],
     "samples": [
       {
-        "host": "md-list",
+        "host": "awc-list",
         "visible": true,
         "text": "Workspace summary"
       }
     ],
     "children": {
-      "md-list-item": 1
+      "awc-list-item": 1
     }
   },
   {
     "path": "/catalog-prerender/md-loading-indicator-experimental",
     "component": "MdLoadingIndicatorExperimentalLab",
     "tags": [
-      "md-loading-indicator"
+      "awc-loading-indicator"
     ],
     "samples": [
       {
-        "host": "md-loading-indicator",
+        "host": "awc-loading-indicator",
         "visible": true,
         "attributes": {
           "aria-label": "Loading results"
@@ -344,39 +344,39 @@
     "path": "/catalog-prerender/md-menu-experimental",
     "component": "MdMenuExperimentalLab",
     "tags": [
-      "md-button",
-      "md-menu"
+      "awc-button",
+      "awc-menu"
     ],
     "samples": [
       {
-        "host": "awc-shell[data-awc-kind=\"md-button\"] > md-button",
+        "host": "awc-shell[data-awc-kind=\"awc-button\"] > awc-button",
         "visible": true,
         "text": "Project actions",
-        "baseline": "md-button"
+        "baseline": "awc-button"
       },
       {
-        "host": "md-menu",
+        "host": "awc-menu",
         "visible": false
       }
     ],
     "children": {
-      "md-menu-item": 1,
-      "md-menu-item-group": 1,
-      "md-sub-menu-item": 1
+      "awc-menu-item": 1,
+      "awc-menu-item-group": 1,
+      "awc-sub-menu-item": 1
     },
     "baseline": {
-      "md-button": "Project actions"
+      "awc-button": "Project actions"
     }
   },
   {
     "path": "/catalog-prerender/md-meter-experimental",
     "component": "MdMeterExperimentalLab",
     "tags": [
-      "md-meter"
+      "awc-meter"
     ],
     "samples": [
       {
-        "host": "md-meter",
+        "host": "awc-meter",
         "visible": true,
         "text": "Storage used"
       }
@@ -387,62 +387,62 @@
     "path": "/catalog-prerender/md-multi-select-experimental",
     "component": "MdMultiSelectExperimentalLab",
     "tags": [
-      "md-multi-select"
+      "awc-multi-select"
     ],
     "samples": [
       {
-        "host": "md-multi-select",
+        "host": "awc-multi-select",
         "visible": true,
         "text": "One"
       }
     ],
     "children": {
-      "md-select-option": 3
+      "awc-select-option": 3
     }
   },
   {
     "path": "/catalog-prerender/md-navigation-bar-experimental",
     "component": "MdNavigationBarExperimentalLab",
     "tags": [
-      "md-navigation-bar"
+      "awc-navigation-bar"
     ],
     "samples": [
       {
-        "host": "md-navigation-bar",
+        "host": "awc-navigation-bar",
         "visible": true,
         "text": "Overview"
       }
     ],
     "children": {
-      "md-navigation-tab": 7
+      "awc-navigation-tab": 7
     }
   },
   {
     "path": "/catalog-prerender/md-navigation-rail-experimental",
     "component": "MdNavigationRailExperimentalLab",
     "tags": [
-      "md-navigation-rail"
+      "awc-navigation-rail"
     ],
     "samples": [
       {
-        "host": "md-navigation-rail",
+        "host": "awc-navigation-rail",
         "visible": true,
         "text": "Overview"
       }
     ],
     "children": {
-      "md-navigation-rail-tab": 6
+      "awc-navigation-rail-tab": 6
     }
   },
   {
     "path": "/catalog-prerender/md-organization-chart-experimental",
     "component": "MdOrganizationChartExperimentalLab",
     "tags": [
-      "md-organization-chart"
+      "awc-organization-chart"
     ],
     "samples": [
       {
-        "host": "md-organization-chart",
+        "host": "awc-organization-chart",
         "visible": true,
         "text": "Director"
       }
@@ -453,11 +453,11 @@
     "path": "/catalog-prerender/md-otp-field-experimental",
     "component": "MdOtpFieldExperimentalLab",
     "tags": [
-      "md-otp-field"
+      "awc-otp-field"
     ],
     "samples": [
       {
-        "host": "md-otp-field",
+        "host": "awc-otp-field",
         "visible": true,
         "selector": "input[part~=\"cell\"]",
         "value": ""
@@ -469,11 +469,11 @@
     "path": "/catalog-prerender/md-progress-indicator-experimental",
     "component": "MdProgressIndicatorExperimentalLab",
     "tags": [
-      "md-progress-indicator"
+      "awc-progress-indicator"
     ],
     "samples": [
       {
-        "host": "md-progress-indicator",
+        "host": "awc-progress-indicator",
         "visible": true,
         "attributes": {
           "aria-valuenow": "50"
@@ -481,7 +481,7 @@
         "surface": "[part=\"track\"]"
       },
       {
-        "host": "md-progress-indicator",
+        "host": "awc-progress-indicator",
         "selector": "[part=\"active-indicator\"]",
         "visible": true,
         "surface": "[part=\"active-indicator\"]"
@@ -493,7 +493,7 @@
     "path": "/catalog-prerender/md-radio-experimental",
     "component": "MdRadioExperimentalLab",
     "tags": [
-      "md-radio"
+      "awc-radio"
     ],
     "samples": [
       {
@@ -514,7 +514,7 @@
       }
     ],
     "children": {
-      "md-radio": 8
+      "awc-radio": 8
     },
     "nativeRadioGroups": [
       {
@@ -570,11 +570,11 @@
     "path": "/catalog-prerender/md-rating-experimental",
     "component": "MdRatingExperimentalLab",
     "tags": [
-      "md-rating"
+      "awc-rating"
     ],
     "samples": [
       {
-        "host": "md-rating",
+        "host": "awc-rating",
         "visible": true,
         "selector": "[part=\"items\"]",
         "attributes": {
@@ -589,11 +589,11 @@
     "path": "/catalog-prerender/md-search-experimental",
     "component": "MdSearchExperimentalLab",
     "tags": [
-      "md-search"
+      "awc-search"
     ],
     "samples": [
       {
-        "host": "md-search",
+        "host": "awc-search",
         "visible": true,
         "attributes": {
           "layout": "docked",
@@ -601,7 +601,7 @@
         }
       },
       {
-        "host": "md-search",
+        "host": "awc-search",
         "visible": true,
         "selector": "input[part=\"input\"]",
         "value": "forest"
@@ -613,40 +613,40 @@
     "path": "/catalog-prerender/md-segmented-button-set-experimental",
     "component": "MdSegmentedButtonSetExperimentalLab",
     "tags": [
-      "md-segmented-button-set"
+      "awc-segmented-button-set"
     ],
     "samples": [
       {
-        "host": "md-segmented-button-set",
+        "host": "awc-segmented-button-set",
         "visible": true,
         "text": "One"
       }
     ],
     "children": {
-      "md-segmented-button": 5
+      "awc-segmented-button": 5
     }
   },
   {
     "path": "/catalog-prerender/md-sheet-preview",
     "component": "MdSheetPreviewLab",
     "tags": [
-      "md-side-sheet",
-      "md-bottom-sheet",
-      "md-dialog"
+      "awc-side-sheet",
+      "awc-bottom-sheet",
+      "awc-dialog"
     ],
     "samples": [
       {
-        "host": "md-side-sheet",
+        "host": "awc-side-sheet",
         "visible": false,
         "text": "Side sheet"
       },
       {
-        "host": "md-bottom-sheet",
+        "host": "awc-bottom-sheet",
         "visible": false,
         "text": "Drag the handle down"
       },
       {
-        "host": "md-dialog",
+        "host": "awc-dialog",
         "visible": false,
         "text": "Top dialog"
       }
@@ -657,11 +657,11 @@
     "path": "/catalog-prerender/md-skeleton-experimental",
     "component": "MdSkeletonExperimentalLab",
     "tags": [
-      "md-skeleton"
+      "awc-skeleton"
     ],
     "samples": [
       {
-        "host": "md-skeleton",
+        "host": "awc-skeleton",
         "visible": true,
         "surface": "[part~=\"line\"]",
         "attributes": {
@@ -675,11 +675,11 @@
     "path": "/catalog-prerender/md-snackbar-experimental",
     "component": "MdSnackbarExperimentalLab",
     "tags": [
-      "md-snackbar"
+      "awc-snackbar"
     ],
     "samples": [
       {
-        "host": "[data-testid=\"archive\"] md-snackbar",
+        "host": "[data-testid=\"archive\"] awc-snackbar",
         "visible": false,
         "text": "File archived"
       }
@@ -690,11 +690,11 @@
     "path": "/catalog-prerender/md-sparkline-experimental",
     "component": "MdSparklineExperimentalLab",
     "tags": [
-      "md-sparkline"
+      "awc-sparkline"
     ],
     "samples": [
       {
-        "host": "md-sparkline",
+        "host": "awc-sparkline",
         "visible": true,
         "graphic": "[part=\"canvas\"]",
         "attributes": {
@@ -709,11 +709,11 @@
     "path": "/catalog-prerender/md-split-button-experimental",
     "component": "MdSplitButtonExperimentalLab",
     "tags": [
-      "md-split-button"
+      "awc-split-button"
     ],
     "samples": [
       {
-        "host": "md-split-button",
+        "host": "awc-split-button",
         "visible": true,
         "text": "Save"
       }
@@ -724,12 +724,12 @@
     "path": "/catalog-prerender/md-status-dot-experimental",
     "component": "MdStatusDotExperimentalLab",
     "tags": [
-      "md-avatar",
-      "md-status-dot"
+      "awc-avatar",
+      "awc-status-dot"
     ],
     "samples": [
       {
-        "host": "[data-testid=\"inline-status\"] md-status-dot",
+        "host": "[data-testid=\"inline-status\"] awc-status-dot",
         "visible": true,
         "attributes": {
           "aria-label": "Presence: Online"
@@ -737,7 +737,7 @@
         "surface": ":host"
       },
       {
-        "host": "[data-testid=\"status-anchor\"] md-avatar",
+        "host": "[data-testid=\"status-anchor\"] awc-avatar",
         "selector": "[part=\"initials\"]",
         "visible": true,
         "text": "AL"
@@ -749,28 +749,28 @@
     "path": "/catalog-prerender/md-stepper-experimental",
     "component": "MdStepperExperimentalLab",
     "tags": [
-      "md-stepper"
+      "awc-stepper"
     ],
     "samples": [
       {
-        "host": "md-stepper",
+        "host": "awc-stepper",
         "visible": true,
         "text": "Enter your account information."
       }
     ],
     "children": {
-      "md-step": 4
+      "awc-step": 4
     }
   },
   {
     "path": "/catalog-prerender/md-switch-experimental",
     "component": "MdSwitchExperimentalLab",
     "tags": [
-      "md-switch"
+      "awc-switch"
     ],
     "samples": [
       {
-        "host": "md-switch",
+        "host": "awc-switch",
         "visible": true,
         "attributes": {
           "aria-label": "Enable alerts"
@@ -784,23 +784,23 @@
     "path": "/catalog-prerender/md-tab-panels-preview",
     "component": "MdTabPanelsPreviewLab",
     "tags": [
-      "md-tabs"
+      "awc-tabs"
     ],
     "samples": [
       {
-        "host": "md-tabs[aria-label=\"Project\"]",
+        "host": "awc-tabs[aria-label=\"Project\"]",
         "visible": true,
         "text": "Summary"
       },
       {
-        "host": "md-tabs[aria-label=\"Project\"]",
+        "host": "awc-tabs[aria-label=\"Project\"]",
         "scope": "shell",
         "selector": "[data-awc-tab-panels] [data-awc-child-key=\"summary\"]",
         "visible": true,
         "text": "<b>Summary text</b>"
       },
       {
-        "host": "md-tabs[aria-label=\"Legacy\"]",
+        "host": "awc-tabs[aria-label=\"Legacy\"]",
         "scope": "shell",
         "selector": "[data-awc-tab-panels] [data-awc-child-key=\"legacy\"]",
         "visible": true,
@@ -808,98 +808,98 @@
       }
     ],
     "children": {
-      "md-tab": 3,
-      "md-tab-panels": 1,
-      "md-tab-panel": 2
+      "awc-tab": 3,
+      "awc-tab-panels": 1,
+      "awc-tab-panel": 2
     }
   },
   {
     "path": "/catalog-prerender/md-table-controls-experimental",
     "component": "MdTableControlsLab",
     "tags": [
-      "md-table-container"
+      "awc-table-container"
     ],
     "samples": [
       {
-        "host": "md-table-container",
+        "host": "awc-table-container",
         "visible": true,
         "text": "Beta"
       },
       {
-        "host": "md-table-toolbar",
+        "host": "awc-table-toolbar",
         "visible": true,
         "text": "Projects"
       },
       {
-        "host": "md-table-pagination",
+        "host": "awc-table-pagination",
         "visible": true,
         "text": "1\u20132"
       }
     ],
     "children": {
-      "md-table-row": 3,
-      "md-table-sort-label": 1,
-      "md-table-expand-toggle": 1,
-      "md-table-toolbar": 1,
-      "md-table-pagination": 1
+      "awc-table-row": 3,
+      "awc-table-sort-label": 1,
+      "awc-table-expand-toggle": 1,
+      "awc-table-toolbar": 1,
+      "awc-table-pagination": 1
     }
   },
   {
     "path": "/catalog-prerender/md-table-data-experimental",
     "component": "MdTableDataExperimentalLab",
     "tags": [
-      "md-table-container"
+      "awc-table-container"
     ],
     "samples": [
       {
-        "host": "md-table-container",
+        "host": "awc-table-container",
         "visible": true,
         "text": "Available"
       }
     ],
     "children": {
-      "md-table-head": 1,
-      "md-table-body": 1,
-      "md-table-row": 26,
-      "md-table-foot": 1
+      "awc-table-head": 1,
+      "awc-table-body": 1,
+      "awc-table-row": 26,
+      "awc-table-foot": 1
     }
   },
   {
     "path": "/catalog-prerender/md-table-experimental",
     "component": "MdTableExperimentalLab",
     "tags": [
-      "md-table",
-      "md-table-container"
+      "awc-table",
+      "awc-table-container"
     ],
     "samples": [
       {
-        "host": "md-table",
+        "host": "awc-table",
         "visible": true,
         "text": "Atlas"
       },
       {
-        "host": "md-table-container",
+        "host": "awc-table-container",
         "visible": true,
         "text": "Stainless bolts"
       }
     ],
     "children": {
-      "md-table-head": 1,
-      "md-table-body": 1,
-      "md-table-row": 3,
-      "md-table-cell": 6,
-      "md-table-foot": 1
+      "awc-table-head": 1,
+      "awc-table-body": 1,
+      "awc-table-row": 3,
+      "awc-table-cell": 6,
+      "awc-table-foot": 1
     }
   },
   {
     "path": "/catalog-prerender/md-time-picker-experimental",
     "component": "MdTimePickerExperimentalLab",
     "tags": [
-      "md-time-picker"
+      "awc-time-picker"
     ],
     "samples": [
       {
-        "host": "md-time-picker",
+        "host": "awc-time-picker",
         "visible": true,
         "selector": "[part=\"trigger\"] input",
         "value": "09:05"
@@ -911,11 +911,11 @@
     "path": "/catalog-prerender/md-toolbar-experimental",
     "component": "MdToolbarExperimentalLab",
     "tags": [
-      "md-toolbar"
+      "awc-toolbar"
     ],
     "samples": [
       {
-        "host": "md-toolbar",
+        "host": "awc-toolbar",
         "visible": true,
         "text": "Write"
       }
@@ -926,36 +926,36 @@
     "path": "/catalog-prerender/md-tooltip-experimental",
     "component": "MdTooltipExperimentalLab",
     "tags": [
-      "md-button",
-      "md-tooltip"
+      "awc-button",
+      "awc-tooltip"
     ],
     "samples": [
       {
-        "host": "awc-shell[data-awc-kind=\"md-button\"] > md-button",
+        "host": "awc-shell[data-awc-kind=\"awc-button\"] > awc-button",
         "visible": true,
         "text": "Save",
-        "baseline": "md-button"
+        "baseline": "awc-button"
       },
       {
-        "host": "md-tooltip",
+        "host": "awc-tooltip",
         "visible": false,
         "text": "Save your document"
       }
     ],
     "children": {},
     "baseline": {
-      "md-button": "Save"
+      "awc-button": "Save"
     }
   },
   {
     "path": "/catalog-prerender/md-transfer-list-experimental",
     "component": "MdTransferListExperimentalLab",
     "tags": [
-      "md-transfer-list"
+      "awc-transfer-list"
     ],
     "samples": [
       {
-        "host": "md-transfer-list",
+        "host": "awc-transfer-list",
         "visible": true,
         "text": "Alpha"
       }
@@ -966,18 +966,18 @@
     "path": "/catalog-prerender/numeric-controls-experimental",
     "component": "NumericControlsExperimentalLab",
     "tags": [
-      "md-number-field",
-      "md-slider"
+      "awc-number-field",
+      "awc-slider"
     ],
     "samples": [
       {
-        "host": "md-number-field",
+        "host": "awc-number-field",
         "visible": true,
         "selector": "input",
         "value": "1,5"
       },
       {
-        "host": "md-slider",
+        "host": "awc-slider",
         "visible": true,
         "surface": "[part=\"track-inactive\"]"
       }
@@ -988,11 +988,11 @@
     "path": "/catalog-prerender/md-fab-experimental",
     "component": "MdFabExperimentalLab",
     "tags": [
-      "md-fab"
+      "awc-fab"
     ],
     "samples": [
       {
-        "host": "md-fab",
+        "host": "awc-fab",
         "visible": true,
         "attributes": {
           "aria-label": "Create"
@@ -1006,7 +1006,7 @@
     "path": "/catalog-prerender/md-tabs-experimental",
     "component": "Awc.Blazor.Prototype.Client.TabsProduct.TabsProductLab",
     "tags": [
-      "md-tabs"
+      "awc-tabs"
     ],
     "samples": [
       {
@@ -1030,7 +1030,7 @@
       }
     ],
     "children": {
-      "md-tab": 5
+      "awc-tab": 5
     }
   }
 ]

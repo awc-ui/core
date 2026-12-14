@@ -2,11 +2,11 @@
 #nullable enable
 namespace Awc.Blazor.Prerendering;
 
-/// <summary>The prerender request of <c>MdButton</c> (<c>md-button</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdButton</c> (<c>awc-button</c>): its values when its prerender pass calls the port.</summary>
 public sealed record MdButtonPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-button</c>.</summary>
-    public override string Tag => "md-button";
+    /// <summary>The Core tag, <c>awc-button</c>.</summary>
+    public override string Tag => "awc-button";
 
     /// <summary>The <see cref="global::Awc.Blazor.Components.MdButton.Density"/> parameter.</summary>
     public int Density { get; init; }

@@ -64,11 +64,11 @@ ${storyRailSection(t, rail)}
       <div class="feed-layout">
         <div class="feed">
 <div class="discovery-tools"${attrs({ 'data-discovery-page': FEED_PAGE, 'data-discovery-count-labels': JSON.stringify(Array.from({ length: items.length + 1 }, (_, i) => discoveryCount(i, locale))) })}>
-            <md-text-field${attrs({ label: copy.search, value: '' })}><span slot="leading-icon" class="material-symbols-outlined" aria-hidden="true">search</span></md-text-field>
-            <div class="discovery-tools__filters" role="group"${attrs({ 'aria-label': copy.eyebrow })}><md-button${attrs({ variant: 'tonal', size: 'sm', icon: 'auto_awesome', 'data-discovery-filter': 'all', 'aria-pressed': 'true' })}>${copy.all}</md-button>
-<md-button${attrs({ variant: 'text', size: 'sm', icon: 'bookmark', 'data-discovery-filter': 'saved', 'aria-pressed': 'false' })}>${copy.second}</md-button>
-<md-button${attrs({ variant: 'text', size: 'sm', icon: 'view_carousel', 'data-discovery-filter': 'carousel', 'aria-pressed': 'false' })}>${copy.third}</md-button></div>
-            <div class="discovery-tools__row"><p class="discovery-tools__count" role="status"><span class="discovery-count">${discoveryCount(items.length, locale)}</span></p><md-button class="discovery-tools__reset" size="sm" variant="text" icon="restart_alt" disabled>${copy.clear}</md-button></div>
+            <awc-text-field${attrs({ label: copy.search, value: '' })}><span slot="leading-icon" class="material-symbols-outlined" aria-hidden="true">search</span></awc-text-field>
+            <div class="discovery-tools__filters" role="group"${attrs({ 'aria-label': copy.eyebrow })}><awc-button${attrs({ variant: 'tonal', size: 'sm', icon: 'auto_awesome', 'data-discovery-filter': 'all', 'aria-pressed': 'true' })}>${copy.all}</awc-button>
+<awc-button${attrs({ variant: 'text', size: 'sm', icon: 'bookmark', 'data-discovery-filter': 'saved', 'aria-pressed': 'false' })}>${copy.second}</awc-button>
+<awc-button${attrs({ variant: 'text', size: 'sm', icon: 'view_carousel', 'data-discovery-filter': 'carousel', 'aria-pressed': 'false' })}>${copy.third}</awc-button></div>
+            <div class="discovery-tools__row"><p class="discovery-tools__count" role="status"><span class="discovery-count">${discoveryCount(items.length, locale)}</span></p><awc-button class="discovery-tools__reset" size="sm" variant="text" icon="restart_alt" disabled>${copy.clear}</awc-button></div>
           </div>
           <div class="empty discovery-empty" hidden><p class="strong">${copy.empty}</p><p class="muted">${copy.hint}</p></div>
           ${
@@ -103,14 +103,14 @@ ${storyRailSection(t, rail)}
                hides itself and unhides the other when it is pressed; with
                JavaScript off the button is inert and the first twelve posts
                plus a live "view all" is still an honest page. Neither block
-               holds an md-* element, so unlike the posts above they can be
+               holds an awc-* element, so unlike the posts above they can be
                hidden in place rather than kept in a template. -->
           ${
             items.length > FEED_PAGE
               ? html`<div class="feed__more">
-                <md-button${attrs({ variant: 'tonal', icon: 'expand_more' })}>${t(
+                <awc-button${attrs({ variant: 'tonal', icon: 'expand_more' })}>${t(
                   'social.action.viewAll',
-                )}</md-button>
+                )}</awc-button>
               </div>`
               : null
           }
@@ -129,7 +129,7 @@ ${storyRailSection(t, rail)}
           ${panel({
             title: t('social.panel.suggested'),
             actions: count(t, suggestions.length),
-            children: html`<!-- PLAIN ROWS, NOT md-list-item. Four text slots and
+            children: html`<!-- PLAIN ROWS, NOT awc-list-item. Four text slots and
                    a trailing action do not fit in a 340px aside: the handle
                    rendered as a truncated small-caps overline and "Follows you"
                    wrapped to three lines beside the button. The component was

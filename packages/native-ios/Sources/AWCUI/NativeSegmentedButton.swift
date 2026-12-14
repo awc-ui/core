@@ -130,7 +130,7 @@ private struct AWCSegmentedSurface: View {
             .foregroundStyle(ink)
             .background {
                 shape.fill(fill).animation(reduceMotion ? nil:.timingCurve(0.2,0,0,1,duration:0.1),value:fill)
-                    .overlay {shape.fill(layer).opacity(alpha).animation(reduceMotion ? nil:.timingCurve(0.2,0,0,1,duration:0.1),value:alpha).awcInspect(nodeID:style.id,part:"state-layer",name:"md-segmented-button ::part(state-layer)")}
+                    .overlay {shape.fill(layer).opacity(alpha).animation(reduceMotion ? nil:.timingCurve(0.2,0,0,1,duration:0.1),value:alpha).awcInspect(nodeID:style.id,part:"state-layer",name:"awc-segmented-button ::part(state-layer)")}
                     .overlay {if style.ripple {AWCNativeButtonRipple(pressed:pressed,nativePressed:style.nativePressed && !style.disabled,nativeActivation:style.activation,color:layer,origin:origin).opacity(style.disabled ? 0:1)}}
             }.clipShape(shape).contentShape(shape)
             .overlay {
@@ -150,7 +150,7 @@ private struct AWCSegmentedSurface: View {
             .background {GeometryReader {geometry in Color.clear.onChange(of:geometry.frame(in:.named("awc-native-preview")),initial:true){_,value in frame=value}}}
             .awcObservePointerOrigin(enabled:pointer == nil){origin,down in localOrigin=origin;localDown=down}
             .onHover{hovered=$0}.onChange(of:pressed){_,down in if down {style.pointerPressed()}}
-            .awcInspect(nodeID:style.id,name:"md-segmented-button"){_ in inspection}
+            .awcInspect(nodeID:style.id,name:"awc-segmented-button"){_ in inspection}
     }
 }
 extension AWCNativeView {
@@ -194,7 +194,7 @@ extension AWCNativeView {
                         let check=selected && !noCheckmark
                         AWCMaterialSymbol(check ? "check":s("icon"),size:metrics.icon)
                             .opacity(hasIcon || selected ? 1:0)
-                            .awcInspect(nodeID:node.id,part:check ? "checkmark":hasIcon ? "icon":"graphic-reservation",parentPart:"content",name:check ? "md-segmented-button ::part(checkmark)":hasIcon ? "md-segmented-button ::part(icon)":"Hidden checkmark reservation")
+                            .awcInspect(nodeID:node.id,part:check ? "checkmark":hasIcon ? "icon":"graphic-reservation",parentPart:"content",name:check ? "awc-segmented-button ::part(checkmark)":hasIcon ? "awc-segmented-button ::part(icon)":"Hidden checkmark reservation")
                     }
                     ForEach(icons) { icon in
                         Group {
@@ -205,7 +205,7 @@ extension AWCNativeView {
                     }
                     if hasLabel {
                         AWCExactTextWidth(width:segmentedLabelWidth(metrics)) {segmentedLabelContent.fixedSize()}.frame(minHeight:metrics.line)
-                            .awcInspect(nodeID:node.id,part:"label",parentPart:"content",name:"md-segmented-button ::part(label)")
+                            .awcInspect(nodeID:node.id,part:"label",parentPart:"content",name:"awc-segmented-button ::part(label)")
                     } else {
                         ForEach(node.children(inSlot:nil).filter{$0.tag != "#text" || !$0.authoredTextContent.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty}) { item in
                             if item.tag=="#slot-text" {Text(item.properties["text"]?.string ?? "")}
@@ -214,7 +214,7 @@ extension AWCNativeView {
                     }
                     if !hasIcon && !noCheckmark {Color.clear.frame(width:metrics.icon,height:0)}
                 }.font(AWCNativeFonts.label(size:metrics.font,weight:metrics.weight)).tracking(metrics.tracking).fixedSize()
-                    .awcInspect(nodeID:node.id,part:"content",name:"md-segmented-button content")
+                    .awcInspect(nodeID:node.id,part:"content",name:"awc-segmented-button content")
             }
         }
     }

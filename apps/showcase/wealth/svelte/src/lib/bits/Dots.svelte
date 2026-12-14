@@ -1,14 +1,14 @@
 <!--
   The status dots, behind one `kind`. `inline` on every one: without it
-  `md-status-dot` is a block, and a dot set beside a word sits on its own
+  `awc-status-dot` is a block, and a dot set beside a word sits on its own
   baseline a few pixels low.
 
-  EVERY DOT HERE CARRIES A LABEL. `md-status-dot`'s colour is the only thing it
+  EVERY DOT HERE CARRIES A LABEL. `awc-status-dot`'s colour is the only thing it
   renders, so an unlabelled one leaves colour as the sole carrier of meaning —
   exactly the failure the `label` prop exists to prevent. The only case for
   dropping it is a dot sitting immediately beside a chip that already says the
   same word, where naming both announces the state twice per row; a screen that
-  needs that renders a raw `<md-status-dot>` and says why.
+  needs that renders a raw `<awc-status-dot>` and says why.
 -->
 <script lang="ts">
   import {
@@ -36,5 +36,5 @@
   $: look = LOOKS[kind];
 </script>
 
-<md-status-dot inline state={look.state[value]} size="small" label={$t(`${look.key}.${value}`)}
-></md-status-dot>
+<awc-status-dot inline state={look.state[value]} size="small" label={$t(`${look.key}.${value}`)}
+></awc-status-dot>

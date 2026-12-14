@@ -135,7 +135,7 @@ html:not([data-has-sidebar]) .lg\:sl-flex {
 
    Since splash / non-sidebar pages are landing pages with fully
    custom layouts (NOT markdown content), we disable Starlight's
-   sibling-margin rule entirely on them. This catches `md-*`
+   sibling-margin rule entirely on them. This catches `awc-*`
    custom elements, `awc-*` wrappers, and anything else without
    needing per-element overrides. Real docs pages keep a sidebar,
    so they keep Starlight's spacing intact. */
@@ -721,7 +721,7 @@ main h1[id='_top'] {
   --ec-frm-edTabBrdRad: 0 !important;
 
   /* Inline buttons (Copy / Wrap toggles) — M3 state-layer opacities so the
-     icon button reads like an md-icon-button on the surface. */
+     icon button reads like an awc-icon-button on the surface. */
   --ec-frm-inlBtnFg: var(--md-sys-color-on-surface-variant) !important;
   --ec-frm-inlBtnBg: var(--md-sys-color-on-surface) !important;
   --ec-frm-inlBtnBgIdleOpa: 0 !important;
@@ -1381,7 +1381,7 @@ starlight-toc a[aria-current='true'] {
    18. Page entry animation (docs body)
 
    IMPORTANT: this animation must NOT use `transform`. A descendant
-   `position: fixed` element (e.g. `<md-dialog>` opening on a docs
+   `position: fixed` element (e.g. `<awc-dialog>` opening on a docs
    page) becomes positioned relative to the nearest ancestor with
    `transform != none`, *including* `translateY(0)`. Even after the
    animation finishes, some browsers retain the compositor layer and
@@ -1416,7 +1416,7 @@ main .sl-markdown-content {
    excludes a handful of inline HTML elements — so it also hits
    our layout containers and live previews. Five places break:
 
-     a) <md-*> custom elements after the first one inside
+     a) <awc-*> custom elements after the first one inside
         <ComponentDemo> live previews (flex row, align-items:
         center). The 16px top margin enlarges the item's
         margin box on the cross axis and pushes the 2nd–nth
@@ -1459,7 +1459,7 @@ main .sl-markdown-content {
         into prose elsewhere on the page.
    ============================================================ */
 /* Preview/demo inner content: descendant combinator (no `>`) — buttons
-   nested inside group wrappers like <md-button-group> need the override
+   nested inside group wrappers like <awc-button-group> need the override
    too, not just direct children of the preview pane. */
 .sl-markdown-content .component-demo__preview * + *,
 .sl-markdown-content .guideline__demo * + *,

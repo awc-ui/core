@@ -138,7 +138,7 @@ internal fun statusDotColor(hex: String): Color {
             if (m.live) liveRegion = LiveRegionMode.Polite else role = Role.Image
         }
     Layout(content = {}, modifier = semantics
-        .inspectAWCNode(inspection, "", "md-status-dot", AWCInspectionMetrics(
+        .inspectAWCNode(inspection, "", "awc-status-dot", AWCInspectionMetrics(
             padding = AWCInspectionInsets(), margin = AWCInspectionInsets(), border = AWCInspectionInsets(),
             display = "Compose Circle", direction = if (rtl) "rtl" else "ltr"), allowZeroSize = true)
         .drawBehind {

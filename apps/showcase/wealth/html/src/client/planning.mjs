@@ -38,7 +38,7 @@
  * ────────────────────────────────────────────────────────────────────────────
  * WHAT IS DELIBERATELY MISSING: THE LOADING INDICATOR
  *
- * React wires `md-loading-indicator` to `useDeferredValue` — it is on exactly
+ * React wires `awc-loading-indicator` to `useDeferredValue` — it is on exactly
  * while the deferred projection has not landed, and on a fast machine it is
  * rarely seen. There is no deferred render here: a slider move calls
  * `goalProjection` and assigns the result synchronously, so there is no window
@@ -60,7 +60,7 @@ const COMPACT_QUERY = '(max-width: 899px)';
 const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 
 export function enhancePlanning(root = document) {
-  const board = root.querySelector('md-card[data-plan-objectives]');
+  const board = root.querySelector('awc-card[data-plan-objectives]');
   if (!board || board.hasAttribute('data-bound')) return;
 
   let payload;
@@ -180,7 +180,7 @@ export function enhancePlanning(root = document) {
     const value = (index) => tiles[index]?.querySelector('.kpi__value');
     const valueNum = (index) => tiles[index]?.querySelector('.kpi__value .num');
     const footNum = (index) => tiles[index]?.querySelector('.kpi__foot .num');
-    const footChip = (index) => tiles[index]?.querySelector('.kpi__foot md-chip');
+    const footChip = (index) => tiles[index]?.querySelector('.kpi__foot awc-chip');
 
     const targetTotal = valueNum(0);
     if (targetTotal) targetTotal.textContent = moneyText(summary.targetTotal, { compact: true });
@@ -431,7 +431,7 @@ export function enhancePlanning(root = document) {
   function renderSelection() {
     for (const [id, card] of cards) {
       const on = selected?.id === id;
-      // `data-selected`, NEVER a toggled `class`: the class list on an `md-*`
+      // `data-selected`, NEVER a toggled `class`: the class list on an `awc-*`
       // element carries Stencil's own host classes AND the runtime's `hydrated`
       // flag, and rewriting it paints the card `visibility: hidden` for good.
       card.toggleAttribute('data-selected', on);
@@ -566,9 +566,9 @@ export function enhancePlanning(root = document) {
 
   /*
    * The controls live in exactly ONE place: inline in the projection panel above
-   * 900px, inside an `md-bottom-sheet` below it. The node is MOVED between the
+   * 900px, inside an `awc-bottom-sheet` below it. The node is MOVED between the
    * two — never cloned — because two identically-labelled sliders in one
-   * document is what the React build refuses to render, and `md-bottom-sheet`
+   * document is what the React build refuses to render, and `awc-bottom-sheet`
    * never unmounts its content, so a copy parked in there would be permanent.
    */
   const sheetTemplate = root.querySelector('template[data-plan-sheet]');
@@ -684,7 +684,7 @@ export function enhancePlanning(root = document) {
 
   for (const type of ['mdInput', 'mdChange']) {
     document.addEventListener(type, (event) => {
-      if (event.target instanceof Element && event.target.matches('md-slider')) onSlide(event);
+      if (event.target instanceof Element && event.target.matches('awc-slider')) onSlide(event);
     });
   }
 

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The four public md-divider style hooks. Lengths are native points.
+/// The four public awc-divider style hooks. Lengths are native points.
 public struct AWCDividerAppearance: Equatable, Sendable {
     public let color: String?
     public let thickness: Double?

@@ -10,19 +10,19 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdAppBarCustomEvent } from "@awc-ui/core";
+import type { AwcAppBarCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdAppBar as MdAppBarElement, defineCustomElement as defineMdAppBar } from "@awc-ui/core/dist/components/md-app-bar.js";
+import { AwcAppBar as AwcAppBarElement, defineCustomElement as defineAwcAppBar } from "@awc-ui/core/dist/components/awc-app-bar.js";
 
 export type MdAppBarEvents = {
-    onMdLeadingClick: EventName<MdAppBarCustomEvent<MouseEvent>>,
-    onMdSearchActivate: EventName<MdAppBarCustomEvent<{ value: string }>>,
-    onMdSearchInput: EventName<MdAppBarCustomEvent<{ value: string }>>
+    onMdLeadingClick: EventName<AwcAppBarCustomEvent<MouseEvent>>,
+    onMdSearchActivate: EventName<AwcAppBarCustomEvent<{ value: string }>>,
+    onMdSearchInput: EventName<AwcAppBarCustomEvent<{ value: string }>>
 };
 
-export const MdAppBar: StencilReactComponent<MdAppBarElement, MdAppBarEvents, Components.MdAppBar> = /*@__PURE__*/ createComponent<MdAppBarElement, MdAppBarEvents, Components.MdAppBar>({
-    tagName: 'md-app-bar',
-    elementClass: MdAppBarElement,
+export const MdAppBar: StencilReactComponent<AwcAppBarElement, MdAppBarEvents, Components.AwcAppBar> = /*@__PURE__*/ createComponent<AwcAppBarElement, MdAppBarEvents, Components.AwcAppBar>({
+    tagName: 'awc-app-bar',
+    elementClass: AwcAppBarElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -30,5 +30,5 @@ export const MdAppBar: StencilReactComponent<MdAppBarElement, MdAppBarEvents, Co
         onMdSearchActivate: 'mdSearchActivate',
         onMdSearchInput: 'mdSearchInput'
     } as MdAppBarEvents,
-    defineCustomElement: defineMdAppBar
+    defineCustomElement: defineAwcAppBar
 });

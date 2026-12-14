@@ -1,4 +1,4 @@
-import type { MdPieDatum } from '../../components/md-pie-chart/md-pie-chart.types';
+import type { MdPieDatum } from '../../components/awc-pie-chart/awc-pie-chart.types';
 import type { MdChartAxisValue } from './types';
 
 /** Internal notifications; public interaction events stay on the chart. */
@@ -22,7 +22,7 @@ export function readPieChildren(value: unknown): MdPieDatum[] | null | undefined
 
 /** No descriptors means the caller must keep its legacy array unchanged. */
 export function readPieSlices(host: Element): MdPieDatum[] | undefined {
-  const children = directChildren(host, 'md-pie-slice');
+  const children = directChildren(host, 'awc-pie-slice');
   if (!children.length) return undefined;
   return children.map(child => {
     const props = child as unknown as Record<string, unknown>;
@@ -72,7 +72,7 @@ export interface SparklinePoints {
   labels: (MdChartAxisValue | undefined)[];
 }
 export function readSparklinePoints(host: Element): SparklinePoints | undefined {
-  const children = directChildren(host, 'md-sparkline-point');
+  const children = directChildren(host, 'awc-sparkline-point');
   if (!children.length) return undefined;
   return {
     data: children.map(child => readSparklineValue((child as unknown as { value?: unknown }).value)),
@@ -120,6 +120,6 @@ function observeData<T>(host: HTMLElement, tag: string, event: string, recursive
 }
 
 export const observePieSlices = (host: HTMLElement, changed: (slices: MdPieDatum[] | undefined) => void) =>
-  observeData(host, 'md-pie-slice', PIE_SLICE_CHANGE, true, readPieSlices, changed);
+  observeData(host, 'awc-pie-slice', PIE_SLICE_CHANGE, true, readPieSlices, changed);
 export const observeSparklinePoints = (host: HTMLElement, changed: (points: SparklinePoints | undefined) => void) =>
-  observeData(host, 'md-sparkline-point', SPARKLINE_POINT_CHANGE, false, readSparklinePoints, changed);
+  observeData(host, 'awc-sparkline-point', SPARKLINE_POINT_CHANGE, false, readSparklinePoints, changed);

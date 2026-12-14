@@ -61,7 +61,7 @@
       </span>
     </div>
 
-    <md-text-field
+    <awc-text-field
       variant="outlined"
       label={$t('community.panel.compose')}
       value={body}
@@ -69,21 +69,21 @@
       rows="3"
       full-width
       on:mdInput={onInput}
-    ></md-text-field>
+    ></awc-text-field>
 
     <div class="composer__foot">
       {#each AUDIENCES as option (option.value)}
-        <md-chip
+        <awc-chip
           variant="filter"
           appearance="outlined"
           icon={audienceIcon[option.value]}
           label={$t(option.labelKey)}
           selected={audience === option.value || undefined}
           on:click={() => (audience = option.value)}
-        ></md-chip>
+        ></awc-chip>
       {/each}
       <span class="composer__spacer" />
-      <md-button
+      <awc-button
         variant="text"
         on:mdClick={() => {
           open = false;
@@ -91,15 +91,15 @@
         }}
       >
         {$t('community.action.cancel')}
-      </md-button>
-      <md-button
+      </awc-button>
+      <awc-button
         variant="filled"
         icon="send"
         soft-disabled={body.trim() === '' || undefined}
         on:mdClick={post}
       >
         {$t('community.action.post')}
-      </md-button>
+      </awc-button>
     </div>
   </div>
 {/if}

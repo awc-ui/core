@@ -1,12 +1,12 @@
 import { PIE_SLICE_CHANGE, SPARKLINE_POINT_CHANGE, observePieSlices, observeSparklinePoints, readPieChildren, readPieSlices, readSparklineLabel, readSparklinePoints, readSparklineValue, resolveSparklineLabels } from './data-elements';
 
 const element = (tag: string, props: Record<string, unknown> = {}) => Object.assign(document.createElement(tag), props);
-const slice = (props: Record<string, unknown> = {}) => element('md-pie-slice', props);
-const point = (props: Record<string, unknown> = {}) => element('md-sparkline-point', props);
+const slice = (props: Record<string, unknown> = {}) => element('awc-pie-slice', props);
+const point = (props: Record<string, unknown> = {}) => element('awc-sparkline-point', props);
 
 describe('declarative pie data', () => {
   it('preserves all eight fields, explicit zero/false/empty, and separates DOM id/hidden', () => {
-    const host = element('md-pie-chart');
+    const host = element('awc-pie-chart');
     const children = [{ label: 'fallback', value: 3 }];
     host.append(slice({ label: '', value: 0, color: '', selected: false, radius: 0, sliceId: '', sliceHidden: false, childSlices: children, id: 'DOM', hidden: true, unknown: 9 }));
     expect(readPieSlices(host)).toEqual([{ label: '', value: 0, color: '', selected: false, radius: 0, id: '', hidden: false, children }]);
@@ -14,7 +14,7 @@ describe('declarative pie data', () => {
   });
 
   it('recursively overrides fallback children in DOM order and restores them after removal', () => {
-    const host = element('md-pie-chart'); const fallback = [{ label: 'fallback', value: 7, custom: 'kept' }];
+    const host = element('awc-pie-chart'); const fallback = [{ label: 'fallback', value: 7, custom: 'kept' }];
     const a = slice({ label: 'A', value: 20, childSlices: fallback }); const b = slice({ label: 'B', value: 3 });
     const c = slice({ label: 'C', value: 4 }); const d = slice({ label: 'D', value: 1 });
     host.append(a); a.append(b, c); b.append(d);
@@ -25,7 +25,7 @@ describe('declarative pie data', () => {
   });
 
   it('ignores named-slot and wrapper descendants at every depth, preserving empty descriptors', () => {
-    const host = element('md-pie-chart'); const a = slice(); const named = slice({ label: 'named' }); named.setAttribute('slot', 'header');
+    const host = element('awc-pie-chart'); const a = slice(); const named = slice({ label: 'named' }); named.setAttribute('slot', 'header');
     const wrapper = element('div'); wrapper.append(slice({ label: 'wrapped' })); a.append(named, wrapper); host.append(a);
     expect(readPieSlices(host)).toEqual([{ label: '', value: 0 }]);
     named.setAttribute('slot', ''); expect(readPieSlices(host)![0].children).toEqual([{ label: 'named', value: 0 }]);
@@ -47,7 +47,7 @@ describe('declarative sparkline data', () => {
     expect(readSparklineValue(value)).toBe(expected);
   });
   it('preserves gap positions and resolves partial labels without discarding zero/empty/null', () => {
-    const host = element('md-sparkline'); const labels = ['Parent A', 'Parent B', 'Parent C'];
+    const host = element('awc-sparkline'); const labels = ['Parent A', 'Parent B', 'Parent C'];
     const points = [point({ value: 0, label: 0 }), point(), point({ value: 8, label: '' }), point({ label: null }), point()];
     host.append(...points);
     const read = readSparklinePoints(host)!;
@@ -59,7 +59,7 @@ describe('declarative sparkline data', () => {
     expect(resolveSparklineLabels(readSparklinePoints(host), undefined)).toBeUndefined();
   });
   it('ignores named-slot and wrapped points and tracks DOM order', () => {
-    const host = element('md-sparkline'); const a = point({ value: 1 }); const b = point({ value: 2 });
+    const host = element('awc-sparkline'); const a = point({ value: 1 }); const b = point({ value: 2 });
     const named = point({ value: 99 }); named.setAttribute('slot', 'named'); const wrap = element('span'); wrap.append(point({ value: 88 }));
     host.append(a, b, named, wrap); host.prepend(b);
     expect(readSparklinePoints(host)!.data).toEqual([2, 1]); a.remove(); b.remove(); expect(readSparklinePoints(host)).toBeUndefined();
@@ -88,7 +88,7 @@ describe('descriptor lifecycle observation', () => {
   const emit = (target: Element, event: string) => target.dispatchEvent(new CustomEvent(event, { bubbles: true }));
 
   it('batches deep pie changes, follows slot transitions and cancels pending work on disposal', async () => {
-    const host = element('md-pie-chart'); const a = slice({ label: 'A' }); const b = slice({ label: 'B', value: 1 }); a.append(b); host.append(a);
+    const host = element('awc-pie-chart'); const a = slice({ label: 'A' }); const b = slice({ label: 'B', value: 1 }); a.append(b); host.append(a);
     const changed = jest.fn(); const stop = observePieSlices(host, changed);
     (b as any).value = 2; emit(b, PIE_SLICE_CHANGE); emit(b, PIE_SLICE_CHANGE); await Promise.resolve();
     expect(changed).toHaveBeenCalledTimes(2); expect(changed.mock.calls[1][0][0].children[0].value).toBe(2);
@@ -99,9 +99,9 @@ describe('descriptor lifecycle observation', () => {
   });
 
   it('ignores wrapped or named pie branches and nested sparkline points', async () => {
-    const pie = element('md-pie-chart'); const named = slice(); named.setAttribute('slot', 'named'); const nested = slice(); named.append(nested); pie.append(named);
+    const pie = element('awc-pie-chart'); const named = slice(); named.setAttribute('slot', 'named'); const nested = slice(); named.append(nested); pie.append(named);
     const changed = jest.fn(); const stop = observePieSlices(pie, changed); emit(nested, PIE_SLICE_CHANGE); mutation(named); await Promise.resolve(); expect(changed).toHaveBeenCalledTimes(1); stop();
-    const spark = element('md-sparkline'); const a = point(); const child = point(); a.append(child); spark.append(a);
+    const spark = element('awc-sparkline'); const a = point(); const child = point(); a.append(child); spark.append(a);
     const updated = jest.fn(); const dispose = observeSparklinePoints(spark, updated); emit(child, SPARKLINE_POINT_CHANGE); mutation(child, 'attributes'); mutation(a); await Promise.resolve(); expect(updated).toHaveBeenCalledTimes(1);
     a.remove(); mutation(spark); await Promise.resolve(); expect(updated).toHaveBeenLastCalledWith(undefined); dispose();
   });

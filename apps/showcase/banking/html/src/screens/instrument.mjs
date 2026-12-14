@@ -46,7 +46,7 @@ export function instrumentScreen(t, locale, id) {
     aside: instrumentKindChip(t, instrument.kind),
     children: html`${panel({
         children: html`<div class="instrument-head">
-            <md-avatar${attrs({ initials: instrument.initials, size: 'large' })}></md-avatar>
+            <awc-avatar${attrs({ initials: instrument.initials, size: 'large' })}></awc-avatar>
             <div class="stack">
               <span class="strong">${instrument.ticker}</span>
               <span class="muted">${
@@ -144,13 +144,13 @@ export function instrumentScreen(t, locale, id) {
         children:
           trades.length === 0
             ? html`<div class="empty"><p>${t('banking.empty.trades')}</p></div>`
-            : html`<md-list${attrs({
+            : html`<awc-list${attrs({
                 label: t('banking.panel.tradeHistory'),
                 'interaction-mode': 'multi-action',
                 'list-style': 'segmented',
               })}>
                 ${trades.map(
-                  (trade) => html`<md-list-item${attrs({
+                  (trade) => html`<awc-list-item${attrs({
                     headline: t.formatDate(trade.date, 'medium'),
                     overline: trade.id,
                     'supporting-text': `${t('banking.table.price')} ${t.formatCurrency(trade.priceEur)}`,
@@ -161,9 +161,9 @@ export function instrumentScreen(t, locale, id) {
                       ${tradeStatusChip(t, trade.status)}
                       ${money(t, trade.amountEur)}
                     </span>
-                  </md-list-item>`,
+                  </awc-list-item>`,
                 )}
-              </md-list>`,
+              </awc-list>`,
       })}`,
   });
 }

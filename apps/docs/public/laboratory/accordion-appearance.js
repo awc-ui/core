@@ -1,7 +1,7 @@
 import { normalizeCornerShape, cornerShapeCSS, parseCornerShape, cornerShapeNativeValue } from './corner-shape.js';
 import { normalizeSkeletonLength, skeletonLengthCSS, parseSkeletonLength, skeletonLengthNativeValue } from './skeleton-length.js';
 
-// Typed source hooks of md-accordion (fourteen) and md-accordion-item (twenty-four).
+// Typed source hooks of awc-accordion (fourteen) and awc-accordion-item (twenty-four).
 // Field order follows the native initializers (Swift requires labelled arguments in order).
 const invalid = (code, message) => Object.assign(new Error(message), { code });
 const number = '[+-]?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?';

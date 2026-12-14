@@ -15,7 +15,7 @@
  *
  * WHAT IT IS FOR IN THIS BUILD: EVERYTHING VISIBLE. Nothing renders this page
  * ahead of the browser — no server, no prerender — so the document that arrives
- * is an empty shell, Angular fills it with inert `md-*` tags, and this runtime
+ * is an empty shell, Angular fills it with inert `awc-*` tags, and this runtime
  * is what turns those tags into components: it attaches every shadow root, draws
  * the charts into their canvases, and answers the dock when the language, theme
  * or density changes in place. The server-rendered twin at

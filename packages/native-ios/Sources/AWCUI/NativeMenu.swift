@@ -4,7 +4,7 @@ import QuartzCore
 import AppKit
 #endif
 
-// md-menu, md-menu-item, md-sub-menu-item, md-menu-item-group: dedicated SwiftUI renderers.
+// awc-menu, awc-menu-item, awc-sub-menu-item, awc-menu-item-group: dedicated SwiftUI renderers.
 // Contract: docs/native-parity/md-menu-source-review.md; geometry and colors from the source CSS (MenuSupport.swift).
 
 /// Where a row sits in its menu (the `::slotted` / `:first-child` / `data-*` inputs of the source CSS).
@@ -12,12 +12,12 @@ struct AWCMenuItemContext: Equatable {
     var variant = "baseline", first = false, last = false, afterGap = false, directChild = true
     var gapCard = false, useGap = false, inGroup = false, groupShape = 12.0, radioScope = "", listbox = false
 }
-/// A submenu row hosting a nested md-menu (`slot="submenu"`): its frame in the menu scope and open state.
+/// A submenu row hosting a nested awc-menu (`slot="submenu"`): its frame in the menu scope and open state.
 struct AWCMenuFlyoutHost: Equatable { let rowID: String; let frame: CGRect; let open: Bool }
 private struct AWCMenuItemContextKey: EnvironmentKey { static let defaultValue: AWCMenuItemContext? = nil }
 private struct AWCMenuHeaderSlotsKey: EnvironmentKey { static let defaultValue: [String: AnyView] = [:] }
 public extension View {
-    /// Authored `header` slot content of the md-menu node `menuID` (pinned above the scroll viewport).
+    /// Authored `header` slot content of the awc-menu node `menuID` (pinned above the scroll viewport).
     func awcMenuHeader<V: View>(for menuID: String, @ViewBuilder _ content: () -> V) -> some View { modifier(AWCMenuHeaderModifier(id: menuID, view: AnyView(content()))) }
 }
 private struct AWCMenuHeaderModifier: ViewModifier {
@@ -56,7 +56,7 @@ struct AWCMenuCarry: ViewModifier {
     }
 }
 
-// MARK: - md-menu
+// MARK: - awc-menu
 
 struct AWCNativeMenu: View {
     let node: AWCNode, properties: [String: AWCValue], theme: AWCTheme
@@ -132,8 +132,8 @@ struct AWCNativeMenu: View {
     static func rowIDs(_ n: AWCNode) -> [String] {
         n.children.flatMap { c -> [String] in
             if c.properties["hidden"]?.bool == true { return [] }
-            if c.tag == "md-menu-item" || c.tag == "md-sub-menu-item" { return [c.id] }
-            if c.tag == "md-menu-item-group" { return rowIDs(c) }
+            if c.tag == "awc-menu-item" || c.tag == "awc-sub-menu-item" { return [c.id] }
+            if c.tag == "awc-menu-item-group" { return rowIDs(c) }
             return []
         }
     }
@@ -299,13 +299,13 @@ struct AWCMenuSurface: View {
         let capValue = inlineFill ? Double.greatestFiniteMagnitude : cap ?? AWCMenuSurfacePlacement.defaultCap(model: model, appearance: appearance, viewport: vw, margin: margin)
         let header = node.children(inSlot: "header")
         let rows = visibleChildren
-        let hasSub = node.children.contains { $0.tag == "md-sub-menu-item" } || node.children.contains { $0.tag == "md-menu-item-group" && $0.children.contains { $0.tag == "md-sub-menu-item" } }
+        let hasSub = node.children.contains { $0.tag == "awc-sub-menu-item" } || node.children.contains { $0.tag == "awc-menu-item-group" && $0.children.contains { $0.tag == "awc-sub-menu-item" } }
         let column = AWCMenuColumn(gap: cards ? (AWCMenuLength(appearance.groupGap)?.resolve(viewport: vw) ?? 4) : 0) {
             ForEach(Array(rows.enumerated()), id: \.element.id) { i, child in
                 AWCNativeView(node: child, onEvent: onEvent)
                     .environment(\.awcMenuItemContext, context(i, rows, cards: cards))
                     .padding(.bottom, model.variant == "baseline" && sectioned(rows) && child.properties["gap"]?.bool == true ? AWCMenuSurfacePlacement.sectionGap(appearance: appearance, viewport: vw) : 0)
-                    .awcMenuCardShadow(cards && hasSub && child.tag == "md-menu-item-group")
+                    .awcMenuCardShadow(cards && hasSub && child.tag == "awc-menu-item-group")
             }
             if rows.isEmpty || !rows.contains(where: Self.hasVisibleItem), !model.emptyText.isEmpty {
                 Text(model.emptyText).font(AWCNativeFonts.label(size: 14, weight: 400)).tracking(emptyPart?.letterSpacing ?? 0).modifier(AWCCSSLineBox(size: 14, line: 20))
@@ -355,13 +355,13 @@ struct AWCMenuSurface: View {
             if let parent = controller.parent, let row = controller.parentRowID { if inside { parent.rows[row]?.openSubmenu(false) } else { parent.rows[row]?.hoverLeave() } }
         }
         .awcInspect(nodeID: node.id, part: "surface", name: "surface") { _ in ["variant": .string(model.variant), "radius": .number(radius)] }
-        .awcInspect(nodeID: node.id, name: "md-menu") { _ in ["open": .bool(controller.isOpen), "role": .string(model.listbox || controller.listboxMode ? "presentation" : "menu"),
+        .awcInspect(nodeID: node.id, name: "awc-menu") { _ in ["open": .bool(controller.isOpen), "role": .string(model.listbox || controller.listboxMode ? "presentation" : "menu"),
                                                              "activeDescendant": controller.activeDescendant.map { .string($0) } ?? .null] }
         .environment(\.awcMenuController, controller)
         .modifier(AWCMenuDensityModifier(value: model.density))
         .modifier(AWCMenuContainerAccessibility(listbox: model.listbox || controller.listboxMode, label: model.listbox || controller.listboxMode ? model.listLabel : menuName, id: node.id))
     }
-    private var visibleChildren: [AWCNode] { node.children.filter { $0.tag.hasPrefix("md-") && $0.slot != "header" && $0.properties["hidden"]?.bool != true } }
+    private var visibleChildren: [AWCNode] { node.children.filter { $0.tag.hasPrefix("awc-") && $0.slot != "header" && $0.properties["hidden"]?.bool != true } }
     /// The menu is named after its anchor (Web ariaLabelledByElements = [anchor]); a flyout after its submenu row.
     private var menuName: String {
         guard let registry = controller.registry else { return "" }
@@ -370,8 +370,8 @@ struct AWCMenuSurface: View {
     }
     static func hasVisibleItem(_ n: AWCNode) -> Bool {
         if n.properties["hidden"]?.bool == true { return false }
-        if n.tag == "md-menu-item" || n.tag == "md-sub-menu-item" { return true }
-        return n.tag == "md-menu-item-group" && n.children.contains(where: hasVisibleItem)
+        if n.tag == "awc-menu-item" || n.tag == "awc-sub-menu-item" { return true }
+        return n.tag == "awc-menu-item-group" && n.children.contains(where: hasVisibleItem)
     }
     private func sectioned(_ rows: [AWCNode]) -> Bool { rows.contains { $0.properties["gap"]?.bool == true } }
     private func context(_ i: Int, _ rows: [AWCNode], cards: Bool) -> AWCMenuItemContext {
@@ -433,7 +433,7 @@ struct AWCMenuViewport: Layout {
 
 // MARK: - rows
 
-/// Flex row of md-menu-item / md-sub-menu-item: fixed children keep their width (plus margin-inline-start),
+/// Flex row of awc-menu-item / awc-sub-menu-item: fixed children keep their width (plus margin-inline-start),
 /// the content column takes the rest (min-width 0, ellipsis). Laid out physically (RTL mirrors the order).
 private struct AWCMenuRowRole: LayoutValueKey { static let defaultValue: Double? = 0 }   // nil = flexible content; value = margin-inline-start
 /// Exact max-content width (CoreText advances) of a text-sized row child.
@@ -526,7 +526,7 @@ struct AWCNativeMenuRow: View {
         guard primed else { layer.snap(next.layer); for i in 0..<4 { corners[i].snap(next.corners[i]) }
             fill.set(Color(awcHex: next.fill), now: 0, duration: 0, curve: [0, 0, 1, 1]); ink.set(Color(awcHex: next.ink), now: 0, duration: 0, curve: [0, 0, 1, 1]); primed = true; return }
         let standard = [0.2, 0, 0, 1.0]
-        // State layer: 100 ms while :hover / :active match (md-menu-item) and always on submenu rows; leaving is instant on md-menu-item.
+        // State layer: 100 ms while :hover / :active match (awc-menu-item) and always on submenu rows; leaving is instant on awc-menu-item.
         let entering = next.layer > layer.presented(now)
         layer.set(next.layer, now: now, duration: (model.sub || entering) ? 100 : 0, curve: standard)
         for i in 0..<4 { corners[i].set(next.corners[i], now: now, duration: reduced ? 0 : 300, curve: [0.05, 0.7, 0.1, 1]) }
@@ -604,7 +604,7 @@ struct AWCNativeMenuRow: View {
         .allowsHitTesting(!model.disabled)
         .background { focusBridge }
         .overlay(alignment: .topLeading) { if model.sub { submenu } }
-        .awcInspect(nodeID: node.id, name: model.sub ? "md-sub-menu-item" : "md-menu-item") { _ in
+        .awcInspect(nodeID: node.id, name: model.sub ? "awc-sub-menu-item" : "awc-menu-item") { _ in
             ["role": .string(model.sub ? "menuitem" : model.role), "ariaChecked": model.ariaChecked.map { .string($0) } ?? .null, "selected": .bool(model.selected),
              "disabled": .bool(model.disabled), "focusRing": .bool(ring), "layerOpacity": .number(layerOpacity), "corners": .array(radii.values.map { .number($0) }),
              "expanded": model.sub ? .bool(subOpen) : .null, "renderTime": .number(t), "minHeight": .number(m.height)]
@@ -663,7 +663,7 @@ struct AWCNativeMenuRow: View {
     }
     // MARK: submenu flyout
     @ViewBuilder private var submenu: some View {
-        if measuring { EmptyView() } else if let child = node.children(inSlot: "submenu").first(where: { $0.tag == "md-menu" }) {
+        if measuring { EmptyView() } else if let child = node.children(inSlot: "submenu").first(where: { $0.tag == "awc-menu" }) {
             AWCNativeView(node: child, onEvent: onEvent)
                 .environment(\.awcMenuFlyoutHost, AWCMenuFlyoutHost(rowID: node.id, frame: scopeFrame, open: subOpen))
                 .environment(\.awcMenuItemContext, nil)
@@ -733,7 +733,7 @@ struct AWCNativeMenuRow: View {
     private func pointerDown(at p: CGPoint) {
         guard !pressed else { return }
         pressed = true; pressOrigin = p; activation &+= 1; controller?.keyboardModality = false; focus.showFocus = false
-        // iOS md-select / md-multi-select: the row takes the logical focus, the UIKit responder stays on the trigger field.
+        // iOS awc-select / awc-multi-select: the row takes the logical focus, the UIKit responder stays on the trigger field.
         if let c = controller, c.logicalRowFocus, c.comboboxID == nil { _ = c.focus(node.id, ring: false) } else { _ = focus.requestPointerFocus?() }
     }
     /// iOS raw touch (see `AWCTouchPressRouter`): press on touch down, click on touch up inside, as Chrome's pointer.
@@ -742,7 +742,7 @@ struct AWCNativeMenuRow: View {
               ended: { inside in touch.end(completed: true); pressed = false; if inside { click() } },
               cancelled: { touch.end(completed: false); pressed = false })
     }
-    /// md-menu-item `handleClick`; md-sub-menu-item only emits mdClick (its flyout opens on hover / keys).
+    /// awc-menu-item `handleClick`; awc-sub-menu-item only emits mdClick (its flyout opens on hover / keys).
     private func click() {
         guard !model.disabled else { return }
         if model.sub { emit("mdClick"); return }
@@ -777,17 +777,17 @@ struct AWCNativeMenuRow: View {
         var policy: [String: AWCValue] = ["disabled": .bool(model.disabled), "roleOverride": .string(["menuitemradio": "radio", "menuitemcheckbox": "checkbox", "option": "option", "checkbox": "checkbox", "radio": "radio"][model.role] ?? "menuitem"), "_menuRoving": true,
                                           "groupTabindex": .number(controller?.focusedID == node.id ? 0 : -1)]
         if model.type != "button" { policy["selected"] = .bool(model.selected) }
-        // aria-checked="mixed" (an indeterminate, not selected checkbox row: md-multi-select's "Select all").
+        // aria-checked="mixed" (an indeterminate, not selected checkbox row: awc-multi-select's "Select all").
         if model.ariaChecked == "mixed" { policy["mixed"] = true }
         return AWCNativeButtonFocusBridge(configuration: .init(id: node.id, label: accessibleName, policy: AWCButtonAccessibilityPolicy(properties: policy), group: nil, cell: nil,
             handle: focus, focusChanged: { f in if f { controller?.didFocus(node.id) } }, activate: { keyActivate("Enter") },
             routeKey: { key, shift, modified in routeKey(key, shift: shift, modified: modified) }, menuExpanded: model.sub ? subOpen : nil, touchPress: touchHandler))
     }
 }
-/// md-ripple as Chrome runs it inside md-menu-item: the wave's Web Animation starts when it is ready, two frames after
+/// awc-ripple as Chrome runs it inside awc-menu-item: the wave's Web Animation starts when it is ready, two frames after
 /// the press (or the keyboard `trigger()`), grows 450 ms (cubic-bezier(0.2, 0, 0, 1), opacity 0.12), and the release
 /// fade (150 ms, same easing) is created when the grow finishes or at the release, and starts one frame later.
-/// The wave's colour is the row's currentColor; md-ripple ignores reduced motion (Web Animations).
+/// The wave's colour is the row's currentColor; awc-ripple ignores reduced motion (Web Animations).
 struct AWCMenuRipple: View {
     let pressed: Bool, activation: Int, color: Color, origin: CGPoint?
     var inspectNodeID: String? = nil
@@ -828,11 +828,11 @@ struct AWCMenuRipple: View {
             let now = CACurrentMediaTime() * 1000
             token &+= 1
             if let origin {
-                // Pointer press (md-ripple onPointerDown): the wave starts at the press point on the next frame and is held until
+                // Pointer press (awc-ripple onPointerDown): the wave starts at the press point on the next frame and is held until
                 // the release; a press whose release arrived in the same update (`pressed` already false) releases at once.
                 start = now + Self.frame; waveOrigin = origin; release = pressed ? nil : now
             } else {
-                // Keyboard activation (md-menu-item triggerRipple): a centered wave that releases itself when its grow finishes.
+                // Keyboard activation (awc-menu-item triggerRipple): a centered wave that releases itself when its grow finishes.
                 start = now + 2 * Self.frame; waveOrigin = nil; release = now
             }
             if release != nil { finish() }
@@ -865,7 +865,7 @@ struct AWCMenuContainerAccessibility: ViewModifier {
 }
 
 #if canImport(AppKit)
-/// The open menu (Web role="menu") and its labelled groups (md-menu-item-group role="group") as AppKit elements: the
+/// The open menu (Web role="menu") and its labelled groups (awc-menu-item-group role="group") as AppKit elements: the
 /// SwiftUI content stays hidden; the menu owns its groups and the rows outside them, a group owns the rows inside it,
 /// in reading order (top to bottom, then along the line).
 final class AWCMenuAccessibilityElementView: NSView {
@@ -916,7 +916,7 @@ struct AWCMenuScopeFrame: ViewModifier {
     }
 }
 
-// MARK: - md-menu-item-group
+// MARK: - awc-menu-item-group
 
 struct AWCNativeMenuGroup: View {
     let node: AWCNode, theme: AWCTheme, onEvent: (AWCEvent) -> Void
@@ -927,7 +927,7 @@ struct AWCNativeMenuGroup: View {
         let density = node.properties["density"]?.number
         let rung: Double = { if let d = density, d <= -2 { return d }; return inheritedRung }()
         let sp = AWCMenuSpacing(rung: rung), label = node.properties["label"]?.string ?? ""
-        let rows = node.children.filter { $0.tag.hasPrefix("md-") && $0.properties["hidden"]?.bool != true }
+        let rows = node.children.filter { $0.tag.hasPrefix("awc-") && $0.properties["hidden"]?.bool != true }
         let card = c.gapCard && c.variant != "baseline"
         VStack(spacing: 0) {
             VStack(alignment: .leading, spacing: 0) {
@@ -954,7 +954,7 @@ struct AWCNativeMenuGroup: View {
         .modifier(AWCMenuDensityModifier(value: density))
         .accessibilityElement(children: .contain).accessibilityLabel(label)
         .modifier(AWCMenuGroupAccessibility(menuMode: !c.listbox, label: label, id: node.id, owner: c.radioScope))
-        .awcInspect(nodeID: node.id, name: "md-menu-item-group") { _ in ["role": "group", "label": .string(label), "radius": .number(card ? c.groupShape : 0)] }
+        .awcInspect(nodeID: node.id, name: "awc-menu-item-group") { _ in ["role": "group", "label": .string(label), "radius": .number(card ? c.groupShape : 0)] }
     }
 }
 
@@ -989,7 +989,7 @@ extension AWCNativeView {
         AWCNativeMenu(node: node, properties: local, theme: theme, onEvent: onEvent, emit: { emit($0) }, setOpen: { set("open", .bool($0)) })
     }
     @ViewBuilder var nativeMenuItem: some View {
-        if node.tag == "md-menu-item-group" { AWCNativeMenuGroup(node: node, theme: theme, onEvent: onEvent) }
+        if node.tag == "awc-menu-item-group" { AWCNativeMenuGroup(node: node, theme: theme, onEvent: onEvent) }
         else { AWCNativeMenuRowHost(node: node, local: local, theme: theme, set: { set("selected", .bool($0)) }, emit: { emit($0) }, onEvent: onEvent) }
     }
 }

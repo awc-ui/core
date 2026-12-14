@@ -2,7 +2,7 @@ package dev.awc.nativeui
 
 import androidx.compose.runtime.*
 
-/** The nine md-icon-button CSS hooks expressed as native colors and dp dimensions. */
+/** The nine awc-icon-button CSS hooks expressed as native colors and dp dimensions. */
 @Immutable
 data class AWCIconButtonAppearance(
     val containerColor: String? = null,

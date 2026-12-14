@@ -26,9 +26,9 @@ import { appPath, route } from '../lib/routes';
     <awc-screen [title]="t('music.screen.notFound.title')" [subtitle]="t('music.screen.notFound.subtitle')">
       <awc-empty-state [message]="t('music.screen.notFound.subtitle')" />
       <div class="row">
-        <md-button class="notfound__home" variant="filled" icon="home" (click)="home()">
+        <awc-button class="notfound__home" variant="filled" icon="home" (click)="home()">
           {{ t('music.nav.home') }}
-        </md-button>
+        </awc-button>
       </div>
     </awc-screen>
   `,

@@ -66,7 +66,7 @@ public sealed partial class MdSideSheet : global::Awc.Blazor.Components.MdCompon
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-side-sheet";
+    internal override string InteractiveOnlyTag => "awc-side-sheet";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -103,7 +103,7 @@ public sealed partial class MdSideSheet : global::Awc.Blazor.Components.MdCompon
     };
 }
 
-/// <summary>The values Core accepts for the property <c>side</c> of <c>md-side-sheet</c>.</summary>
+/// <summary>The values Core accepts for the property <c>side</c> of <c>awc-side-sheet</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -116,7 +116,7 @@ public enum MdSideSheetSide
     Start,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-side-sheet</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-side-sheet</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

@@ -26,10 +26,10 @@ import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.max
 
-// md-number-field: the source composes md-text-field (the input, label, supporting row) with md-icon-button steppers (inline in
+// awc-number-field: the source composes awc-text-field (the input, label, supporting row) with awc-icon-button steppers (inline in
 // the trailing slot, or tonal circles split around the field). Display / parse / key filter follow Intl.NumberFormat via ICU.
 
-/** The five md-number-field hooks (`--md-number-field-*`, dp); the md-text-field hooks pass through to the inner field. */
+/** The five awc-number-field hooks (`--md-number-field-*`, dp); the awc-text-field hooks pass through to the inner field. */
 @Immutable data class AWCNumberFieldAppearance(val width:Double?=null,val minWidth:Double?=null,val stepperIconSize:Double?=null,val stepperColor:String?=null,
                                                val splitStepperSize:Double?=null) {
     private fun l(v:Double?)=v?.takeIf { it.isFinite() && it>=0 }
@@ -42,8 +42,8 @@ import kotlin.math.max
     }
 }
 internal val LocalAWCNumberFieldAppearance=staticCompositionLocalOf { AWCNumberFieldAppearance() }
-/** Typed counterpart of md-number-field's `::part(field)` (the inner md-text-field host). Part values come from the outer tree: the
- *  md-text-field hooks declared on the part win over the number field's own (the inline steppers' end padding) and over hooks
+/** Typed counterpart of awc-number-field's `::part(field)` (the inner awc-text-field host). Part values come from the outer tree: the
+ *  awc-text-field hooks declared on the part win over the number field's own (the inline steppers' end padding) and over hooks
  *  inherited from outside; its background and opacity paint the whole inner field box (container and support row). */
 @Immutable data class AWCNumberFieldPartAppearance(val field:AWCTextFieldAppearance?=null,val fieldBackgroundColor:String?=null,val fieldOpacity:Double?=null) {
     internal fun normalized()=AWCNumberFieldPartAppearance(field?.normalized(),switchColorHex(fieldBackgroundColor),fieldOpacity?.takeIf { it.isFinite() }?.coerceIn(0.0,1.0))
@@ -208,7 +208,7 @@ internal fun NativeNumberField(p:Props,onEvent:EventSink,controlEvent:EventSink,
     val scale=resolveAWCDensity(p["density"],LocalAWCNativeDensity.current)
     val inspection=LocalAWCInspection.current
     fun emit(name:String,detail:AWCValue) {
-        dispatchNativeAction(AWCActionEvent(name,"md-number-field",(detail as? Map<*,*>)?.entries?.associate { it.key.toString() to it.value } ?: emptyMap(),cancelable=false,targetID=target?.id ?: targetID,rawDetail=detail),
+        dispatchNativeAction(AWCActionEvent(name,"awc-number-field",(detail as? Map<*,*>)?.entries?.associate { it.key.toString() to it.value } ?: emptyMap(),cancelable=false,targetID=target?.id ?: targetID,rawDetail=detail),
             actions,target?.listeners?.invoke().orEmpty())
         emitControl(name,detail)
     }
@@ -300,13 +300,13 @@ internal fun NativeNumberField(p:Props,onEvent:EventSink,controlEvent:EventSink,
     val inspector=LocalAWCNumberFieldInspector.current
     val focusedNow=rt.focused   // read in composition: a focus change recomposes the host
     val nfParts=LocalAWCNumberFieldPartAppearance.current
-    SideEffect { inspector?.invoke(mapOf("md-number-field" to mapOf("value" to rt.value,"formattedValue" to rt.inputValue,"focused" to focusedNow,
+    SideEffect { inspector?.invoke(mapOf("awc-number-field" to mapOf("value" to rt.value,"formattedValue" to rt.inputValue,"focused" to focusedNow,
         "validationMessage" to validationMessage,"valid" to validity.valid,"inputMode" to inputMode),
         "increment" to mapOf("disabled" to (disabled || m.readOnly || atBound(1.0))),"decrement" to mapOf("disabled" to (disabled || m.readOnly || atBound(-1.0))),
         "field" to mapOf("background" to (nfParts.fieldBackgroundColor ?: ""),"opacity" to (nfParts.fieldOpacity ?: 1.0)))) }
     val minW=appearance.minWidth ?: 200.0
     val hostMod=Modifier.let { if(appearance.width!=null) it.width(max(appearance.width,minW).dp) else it.fillMaxWidth().widthIn(min=minW.dp) }
-        .inspectAWCNode(inspection,"md-number-field","md-number-field")
+        .inspectAWCNode(inspection,"awc-number-field","awc-number-field")
         .pointerInput(Unit) { awaitPointerEventScope { while(true) {
             val e=awaitPointerEvent();if(e.type!=PointerEventType.Scroll) continue
             val c=e.changes.firstOrNull() ?: continue;val d=c.scrollDelta;val km=e.keyboardModifiers
@@ -358,7 +358,7 @@ internal val LocalAWCNumberFieldInspector=staticCompositionLocalOf<((Map<String,
             }
         }) {
             // The steppers' click / mdClick stay inside the number field (the source stops their propagation).
-            CompositionLocalProvider(LocalAWCAction provides null,LocalAWCActionTarget provides null) { AWCComponent("md-icon-button",mapOf("variant" to (if(m.inline) "standard" else "tonal"),"icon" to (if(dir>0) "add" else "remove"),
+            CompositionLocalProvider(LocalAWCAction provides null,LocalAWCActionTarget provides null) { AWCComponent("awc-icon-button",mapOf("variant" to (if(m.inline) "standard" else "tonal"),"icon" to (if(dir>0) "add" else "remove"),
                 "aria-label" to (if(dir>0) m.incrementLabel else m.decrementLabel),"disabled" to off,"groupTabindex" to -1),onEvent={ _,_-> }) }
         }
     }

@@ -50,7 +50,7 @@ import dev.awc.nativeui.slider.*
 import kotlin.math.max
 import kotlin.math.min
 
-// Dedicated Compose renderer for md-slider: SliderInteraction (the component + its native range inputs) drives values,
+// Dedicated Compose renderer for awc-slider: SliderInteraction (the component + its native range inputs) drives values,
 // events and focus; SliderLayout gives every painted box as Chrome lays it out (1 CSS px = 1 dp); SliderMotion runs
 // the stylesheet's transitions (knob press morph, the stops spring, stop fades).
 
@@ -171,7 +171,7 @@ private object SliderInsetGlyph
     val px = LocalDensity.current.density
     var dragging by remember { mutableStateOf(false) }
     Box(Modifier.size(paint.width.dp, paint.height.dp).alpha(paint.opacity.toFloat())
-        .inspectAWCNode(LocalAWCInspection.current, "", "md-slider", AWCInspectionMetrics(display = "Compose Box", direction = if (s.rtl) "rtl" else "ltr"))
+        .inspectAWCNode(LocalAWCInspection.current, "", "awc-slider", AWCInspectionMetrics(display = "Compose Box", direction = if (s.rtl) "rtl" else "ltr"))
         .pointerInput(paint.rail, s.disabled) {
             if (s.disabled) return@pointerInput
             awaitEachGesture {

@@ -4,7 +4,7 @@ import CoreText
 
 // MARK: - Hooks
 
-/// The twelve public hooks of md-breadcrumbs (`--md-breadcrumbs-*`) and md-breadcrumb-item (`--md-breadcrumb-item-*`).
+/// The twelve public hooks of awc-breadcrumbs (`--md-breadcrumbs-*`) and awc-breadcrumb-item (`--md-breadcrumb-item-*`).
 /// Lengths are points; the stagger is milliseconds; `itemPadding` is the CSS padding shorthand (one to four px values).
 /// Unset hooks keep the density-derived defaults of the source; nearer values win.
 public struct AWCBreadcrumbsAppearance: Equatable, Sendable {
@@ -62,7 +62,7 @@ private struct AWCBreadcrumbsAppearanceModifier: ViewModifier {
     func body(content: Content) -> some View { content.environment(\.awcBreadcrumbsAppearance, inherited.merging(value)) }
 }
 public extension View {
-    /// Applies md-breadcrumbs / md-breadcrumb-item hook values to descendant trails.
+    /// Applies awc-breadcrumbs / awc-breadcrumb-item hook values to descendant trails.
     func awcBreadcrumbsAppearance(_ value: AWCBreadcrumbsAppearance) -> some View { modifier(AWCBreadcrumbsAppearanceModifier(value: value)) }
     /// Binds expand() / collapse() to the trails below.
     func awcBreadcrumbsController(_ controller: AWCBreadcrumbsController) -> some View { environment(\.awcBreadcrumbsController, controller) }
@@ -70,7 +70,7 @@ public extension View {
 
 // MARK: - Parts
 
-/// `::part()` styling of md-breadcrumb-item: separator (color, font-size), icon / label (color), link (color,
+/// `::part()` styling of awc-breadcrumb-item: separator (color, font-size), icon / label (color), link (color,
 /// `text-decoration: underline`), static (color, background-color, border width and colour) and state-layer
 /// (background-color, opacity). Part rules come from the outer tree, so they win over the hooks and every internal state rule:
 /// a link colour holds on hover, a static colour / background replaces the current-page and disabled ones, and a state-layer
@@ -106,7 +106,7 @@ public struct AWCBreadcrumbItemPartAppearance: Equatable, Sendable {
               staticBorderColor: o.staticBorderColor ?? staticBorderColor, stateLayerColor: o.stateLayerColor ?? stateLayerColor, stateLayerOpacity: o.stateLayerOpacity ?? stateLayerOpacity)
     }
 }
-/// `::part()` styling of md-breadcrumbs: list (background-color and the CSS padding shorthand, physical edges), separator (the
+/// `::part()` styling of awc-breadcrumbs: list (background-color and the CSS padding shorthand, physical edges), separator (the
 /// overflow item's separator: color, font-size) and overflow-button (background-color in every state, replacing the hover /
 /// focus tint, and the colour of its dots) and overflow (the overflow item's box: background, border, radius and padding with the
 /// layout shift, `AWCPartBox`; gate-7 R6-17).
@@ -168,13 +168,13 @@ private struct AWCBreadcrumbsPartAppearanceModifier: ViewModifier {
     }
 }
 public extension View {
-    /// Applies md-breadcrumb-item `::part()` styling to descendant crumbs, or to the crumb with `id`.
+    /// Applies awc-breadcrumb-item `::part()` styling to descendant crumbs, or to the crumb with `id`.
     func awcBreadcrumbItemPartAppearance(_ value: AWCBreadcrumbItemPartAppearance, for id: String? = nil) -> some View { modifier(AWCBreadcrumbItemPartAppearanceModifier(value: value, id: id)) }
-    /// Applies md-breadcrumbs `::part()` styling to descendant trails, or to the trail with `id`.
+    /// Applies awc-breadcrumbs `::part()` styling to descendant trails, or to the trail with `id`.
     func awcBreadcrumbsPartAppearance(_ value: AWCBreadcrumbsPartAppearance, for id: String? = nil) -> some View { modifier(AWCBreadcrumbsPartAppearanceModifier(value: value, id: id)) }
 }
 
-/// md-breadcrumbs' methods: expand() and collapse() set the trail state and emit mdExpand (even with maxItems 0, as the source).
+/// awc-breadcrumbs' methods: expand() and collapse() set the trail state and emit mdExpand (even with maxItems 0, as the source).
 @MainActor @Observable public final class AWCBreadcrumbsController {
     @ObservationIgnored var setExpanded: ((Bool) -> Void)?
     nonisolated public init() {}
@@ -192,7 +192,7 @@ struct AWCBreadcrumbsModel {
     /// A crumb outside a trail: never promoted to the current page (only an authored `current` makes it one).
     let standalone: Bool
     init(node: AWCNode, properties: [String: AWCValue], expanded: Bool) {
-        items = node.children.filter { $0.tag == "md-breadcrumb-item" }
+        items = node.children.filter { $0.tag == "awc-breadcrumb-item" }
         standalone = properties["_standalone"]?.bool == true
         func int(_ k: String, _ d: Int) -> Int { properties[k]?.number.flatMap { $0.isFinite ? Int($0.rounded(.towardZero)) : nil } ?? d }
         maxItems = int("maxItems", 0); before = max(0, int("itemsBeforeCollapse", 1)); after = max(1, int("itemsAfterCollapse", 2)); self.expanded = expanded
@@ -438,9 +438,9 @@ struct AWCBreadcrumbCapWidth: Layout {
     }
 }
 
-/// One md-breadcrumb-item: the leading separator (index > 0) and its surface — a link (href, not current, not disabled)
+/// One awc-breadcrumb-item: the leading separator (index > 0) and its surface — a link (href, not current, not disabled)
 /// with hover (hover colour, 2-point inline nudge, 8 % layer), keyboard focus (12 % layer, 3-point secondary ring offset 2),
-/// press (12 % layer) and the md-ripple wave, or a static span (current page pill: secondary-container, weight 600, FILL 1
+/// press (12 % layer) and the awc-ripple wave, or a static span (current page pill: secondary-container, weight 600, FILL 1
 /// icon). Labels truncate at 32 ch with an ellipsis and keep the full accessible name. Hover follows the host pointer
 /// (`awcNativePointerState`) when one is supplied, otherwise the platform hover.
 struct AWCBreadcrumbItemView: View {
@@ -562,7 +562,7 @@ struct AWCBreadcrumbItemView: View {
             }
         }
         .opacity(opacity).offset(x: slide)
-        .awcInspect(nodeID: item.id, name: "md-breadcrumb-item") { _ in
+        .awcInspect(nodeID: item.id, name: "awc-breadcrumb-item") { _ in
             ["itemIndex": .number(Double(index)), "itemTotal": .number(Double(total)), "current": .bool(current), "disabled": .bool(disabled), "density": .number(density),
              "opacity": .number(opacity), "slide": .number(slide), "renderTime": .number(now), "entranceStart": .number(motion.entranceStart.flatMap { $0.isFinite ? $0 : nil } ?? -1e9)]
         }
@@ -731,7 +731,7 @@ struct AWCBreadcrumbsTextElement: NSViewRepresentable {
     func handle(_ id: String) -> AWCButtonFocusHandle { if let h = handles[id] { return h }; let h = AWCButtonFocusHandle(); handles[id] = h; return h }
 }
 
-/// md-breadcrumbs: a navigation landmark (label) holding the wrapping list of crumbs, the separators and the overflow toggle.
+/// awc-breadcrumbs: a navigation landmark (label) holding the wrapping list of crumbs, the separators and the overflow toggle.
 struct AWCNativeBreadcrumbs: View {
     let node: AWCNode, properties: [String: AWCValue], expanded: Bool, theme: AWCTheme
     /// The density inherited from outside the trail (the trail's own environment already holds its resolved value) and
@@ -781,7 +781,7 @@ struct AWCNativeBreadcrumbs: View {
         .modifier(AWCBreadcrumbsLandmark(label: label, enabled: !model.standalone, id: node.id))
         .onAppear { bind(model) }
         .onChange(of: model.count) { _, _ in bind(model) }
-        .awcInspect(nodeID: node.id, name: "md-breadcrumbs") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-breadcrumbs") { _ in
             ["itemCount": .number(Double(model.count)), "expanded": .bool(expanded), "collapsing": .bool(model.collapsing), "listGap": .number(appearance.gap ?? m.listGap),
              "listPadding": .array([.number(list.0), .number(list.1), .number(list.2), .number(list.3)]),
              "density": .number(density), "label": .string(label)]
@@ -821,7 +821,7 @@ struct AWCNativeBreadcrumbs: View {
 }
 
 extension AWCNativeView {
-    /// md-breadcrumbs: the dedicated renderer (items are its md-breadcrumb-item children).
+    /// awc-breadcrumbs: the dedicated renderer (items are its awc-breadcrumb-item children).
     @ViewBuilder var nativeBreadcrumbs: some View {
         let properties = node.properties.merging(local) { _, l in l }
         AWCNativeBreadcrumbs(node: node, properties: properties, expanded: b("_expanded"), theme: theme,
@@ -830,7 +830,7 @@ extension AWCNativeView {
                 guard b("_expanded") != next else { return }
                 set("_expanded", .bool(next))
                 // Cancelable like the source event; the trail state does not depend on it (documented "cancelable but ignored").
-                let detail: AWCValue = .object(["expanded": .bool(next), "itemCount": .number(Double(node.children.filter { $0.tag == "md-breadcrumb-item" }.count))])
+                let detail: AWCValue = .object(["expanded": .bool(next), "itemCount": .number(Double(node.children.filter { $0.tag == "awc-breadcrumb-item" }.count))])
                 onEvent(AWCEventDispatcher.dispatch(AWCEvent(name: "mdExpand", tag: node.tag, nodeID: node.id, detail: detail), through: eventDispatcher, cancelable: true, targetListeners: eventTargetListeners).observedEvent)
             },
             renderChild: { child($0) },
@@ -838,7 +838,7 @@ extension AWCNativeView {
     }
     /// A crumb outside a trail renders as the first crumb (no separator, never current unless authored).
     @ViewBuilder var nativeBreadcrumbItem: some View {
-        let trail = AWCNode(id: node.id + "-trail", tag: "md-breadcrumbs", properties: [:], children: [node])
+        let trail = AWCNode(id: node.id + "-trail", tag: "awc-breadcrumbs", properties: [:], children: [node])
         AWCNativeBreadcrumbs(node: trail, properties: ["_standalone": true], expanded: false, theme: theme, outerDensity: inheritedDensity, compactSmallGap: inheritedCompactSmallGap, setExpanded: { _, _ in }, renderChild: { child($0) },
                              select: { item, index, total, current, _ in selectCrumb(item, index: index, total: total, current: current) })
     }
@@ -847,7 +847,7 @@ extension AWCNativeView {
         let href = item.properties["href"]?.string ?? ""
         let label = item.children.filter { $0.slot != "icon" }.map(\.authoredTextContent).joined().trimmingCharacters(in: .whitespacesAndNewlines)
         let detail: AWCValue = .object(["href": .string(href), "label": .string(label), "current": .bool(current), "itemIndex": .number(Double(index)), "itemTotal": .number(Double(total))])
-        let context = AWCEventDispatcher.dispatch(AWCEvent(name: "mdSelect", tag: "md-breadcrumb-item", nodeID: item.id, detail: detail), through: eventDispatcher, cancelable: true, targetListeners: eventTargetListeners)
+        let context = AWCEventDispatcher.dispatch(AWCEvent(name: "mdSelect", tag: "awc-breadcrumb-item", nodeID: item.id, detail: detail), through: eventDispatcher, cancelable: true, targetListeners: eventTargetListeners)
         onEvent(context.observedEvent)
         guard !context.defaultPrevented else { return }
         let router = urlRouter ?? AWCURLRouter { request in openURL(request.url); return true }

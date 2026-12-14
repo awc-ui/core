@@ -165,7 +165,7 @@ async function click(page, selector, index = 0) {
   const nested = await page.evaluate(() => {
     const inAnchor = (selector) =>
       [...document.querySelectorAll(selector)].filter((el) => el.closest('a') !== null).length;
-    return { anchors: inAnchor('a a'), controls: inAnchor('md-button, md-icon-button, button') };
+    return { anchors: inAnchor('a a'), controls: inAnchor('awc-button, awc-icon-button, button') };
   });
   ok('no anchor is nested inside another', nested.anchors === 0, `${nested.anchors} nested`);
   ok('no control sits inside a link', nested.controls === 0, `${nested.controls} inside anchors`);
@@ -333,7 +333,7 @@ async function click(page, selector, index = 0) {
 
   /* The comment box gates on an empty draft, then appends. */
   const gated = await page.evaluate(() =>
-    document.querySelector('.comment-compose md-button')?.hasAttribute('soft-disabled'),
+    document.querySelector('.comment-compose awc-button')?.hasAttribute('soft-disabled'),
   );
   ok('the comment button is gated while the draft is empty', gated === true);
 
@@ -342,11 +342,11 @@ async function click(page, selector, index = 0) {
     /* `mdInput`, whose detail IS the bare string — not the native `input`
        event. Binding the wrong one is silent, which is why this is typed. */
     document
-      .querySelector('.comment-compose md-text-field')
+      .querySelector('.comment-compose awc-text-field')
       .dispatchEvent(new CustomEvent('mdInput', { detail: 'Agreed.', bubbles: true, composed: true }));
   });
   await settle(page);
-  await click(page, '.comment-compose md-button');
+  await click(page, '.comment-compose awc-button');
   const countAfter = await page.evaluate(() => document.querySelectorAll('.comment').length);
   ok('a posted comment joins the thread', countAfter === countBefore + 1,
     `${countBefore} -> ${countAfter}`);
@@ -437,11 +437,11 @@ async function click(page, selector, index = 0) {
     () => document.querySelector('.person-row[data-person]')?.getAttribute('data-person'),
   );
   const beforeRows = await page.evaluate(() => document.querySelectorAll('.person-row').length);
-  await click(page, '.request-actions md-button');
+  await click(page, '.request-actions awc-button');
   const after = await page.evaluate((id) => ({
     rows: document.querySelectorAll('.person-row').length,
     stillThere: !!document.querySelector(`.person-row[data-person="${id}"]`),
-    snack: document.querySelector('md-snackbar')?.getAttribute('message'),
+    snack: document.querySelector('awc-snackbar')?.getAttribute('message'),
   }), rowId);
   ok('accepting keeps the row where it is', after.stillThere && after.rows === beforeRows,
     `${beforeRows} -> ${after.rows} rows`);
@@ -474,7 +474,7 @@ async function click(page, selector, index = 0) {
     const now = await page.evaluate(() => ({
       label: document.querySelector('.friend-button')?.textContent?.trim() ?? '',
       dead: document.querySelector('.friend-button')?.hasAttribute('soft-disabled'),
-      snack: document.querySelector('md-snackbar')?.getAttribute('message') ?? '',
+      snack: document.querySelector('awc-snackbar')?.getAttribute('message') ?? '',
     }));
     cycle.push({ from: before, to: now.label, dead: now.dead, snack: now.snack });
   }
@@ -497,7 +497,7 @@ async function click(page, selector, index = 0) {
 
   const shape = await page.evaluate(() => ({
     cards: document.querySelectorAll('.group-card').length,
-    roleChips: document.querySelectorAll('.group-card md-chip').length,
+    roleChips: document.querySelectorAll('.group-card awc-chip').length,
   }));
   ok('groups render in both sections', shape.cards > 5, `${shape.cards} cards`);
   ok('and carry their privacy and role', shape.roleChips > 0, `${shape.roleChips} chips`);
@@ -510,15 +510,15 @@ async function click(page, selector, index = 0) {
    */
   const joined = await page.evaluate(() => {
     const card = [...document.querySelectorAll('.group-card')].find((c) => {
-      const chips = [...c.querySelectorAll('md-chip')].map((x) => x.getAttribute('icon'));
+      const chips = [...c.querySelectorAll('awc-chip')].map((x) => x.getAttribute('icon'));
       /* EXACTLY ONE CHIP, and it is the lock: a private group the viewer has no
          standing in at all. `roleTone.none` is null so a non-member renders no
          role chip, which makes "one chip" the precise test — anything looser
          keeps matching the group that is already PENDING, where pressing the
          button cancels rather than asks. */
-      return chips.length === 1 && chips[0] === 'lock' && c.querySelector('md-button');
+      return chips.length === 1 && chips[0] === 'lock' && c.querySelector('awc-button');
     });
-    const button = card?.querySelector('md-button');
+    const button = card?.querySelector('awc-button');
     const label = button?.textContent?.trim();
     button?.click();
     return { label, id: card?.getAttribute('data-group') };
@@ -526,11 +526,11 @@ async function click(page, selector, index = 0) {
   await settle(page);
   const outcome = await page.evaluate(
     (id) => ({
-      label: document.querySelector(`.group-card[data-group="${id}"] md-button`)?.textContent?.trim(),
-      chips: [...document.querySelectorAll(`.group-card[data-group="${id}"] md-chip`)].map((c) =>
+      label: document.querySelector(`.group-card[data-group="${id}"] awc-button`)?.textContent?.trim(),
+      chips: [...document.querySelectorAll(`.group-card[data-group="${id}"] awc-chip`)].map((c) =>
         c.getAttribute('icon'),
       ),
-      snack: document.querySelector('md-snackbar')?.getAttribute('message'),
+      snack: document.querySelector('awc-snackbar')?.getAttribute('message'),
     }),
     joined.id,
   );
@@ -555,7 +555,7 @@ async function click(page, selector, index = 0) {
     dates: document.querySelectorAll('.event-date').length,
     /* ONE ROW. `:first-of-type` matches the first `.event-row` in EACH bucket,
        so it counted five rows' worth of buttons. */
-    choices: document.querySelectorAll('.event-row')[0].querySelectorAll('md-icon-button').length,
+    choices: document.querySelectorAll('.event-row')[0].querySelectorAll('awc-icon-button').length,
   }));
   ok('events render', shape.rows > 0, `${shape.rows} events`);
   ok('grouped into buckets', shape.buckets >= 3, `${shape.buckets} buckets`);
@@ -573,21 +573,21 @@ async function click(page, selector, index = 0) {
    */
   const target = await page.evaluate(() => {
     const row = [...document.querySelectorAll('.event-row')].find(
-      (r) => !r.querySelector('md-icon-button[data-rsvp="interested"]')?.hasAttribute('data-on'),
+      (r) => !r.querySelector('awc-icon-button[data-rsvp="interested"]')?.hasAttribute('data-on'),
     );
     return row?.getAttribute('data-event') ?? null;
   });
   const before = await page.evaluate(
     (id) =>
       document
-        .querySelector(`.event-row[data-event="${id}"] md-icon-button[data-rsvp="interested"]`)
+        .querySelector(`.event-row[data-event="${id}"] awc-icon-button[data-rsvp="interested"]`)
         ?.hasAttribute('data-on'),
     target,
   );
   await page.evaluate(
     (id) =>
       document
-        .querySelector(`.event-row[data-event="${id}"] md-icon-button[data-rsvp="interested"]`)
+        .querySelector(`.event-row[data-event="${id}"] awc-icon-button[data-rsvp="interested"]`)
         .click(),
     target,
   );
@@ -595,9 +595,9 @@ async function click(page, selector, index = 0) {
   const after = await page.evaluate(
     (id) => ({
       on: document
-        .querySelector(`.event-row[data-event="${id}"] md-icon-button[data-rsvp="interested"]`)
+        .querySelector(`.event-row[data-event="${id}"] awc-icon-button[data-rsvp="interested"]`)
         ?.hasAttribute('data-on'),
-      snack: document.querySelector('md-snackbar')?.getAttribute('message'),
+      snack: document.querySelector('awc-snackbar')?.getAttribute('message'),
     }),
     target,
   );
@@ -630,7 +630,7 @@ async function click(page, selector, index = 0) {
 
   const collapsed = await page.evaluate(() => ({
     trigger: !!document.querySelector('.composer__trigger'),
-    field: !!document.querySelector('.composer__open md-text-field'),
+    field: !!document.querySelector('.composer__open awc-text-field'),
     /* STILL IN ITS TEMPLATE. If the client cloned at load rather than on
        press, this is 0 and the parity census fails on the four screens that
        carry a composer — which is exactly how it failed once already. */
@@ -641,9 +641,9 @@ async function click(page, selector, index = 0) {
 
   await click(page, '.composer__trigger');
   const opened = await page.evaluate(() => ({
-    field: !!document.querySelector('.composer__open md-text-field'),
-    audiences: document.querySelectorAll('.composer__foot md-chip').length,
-    gated: [...document.querySelectorAll('.composer__foot md-button')]
+    field: !!document.querySelector('.composer__open awc-text-field'),
+    audiences: document.querySelectorAll('.composer__foot awc-chip').length,
+    gated: [...document.querySelectorAll('.composer__foot awc-button')]
       .pop()
       ?.hasAttribute('soft-disabled'),
   }));
@@ -653,24 +653,24 @@ async function click(page, selector, index = 0) {
 
   await page.evaluate(() => {
     document
-      .querySelector('.composer__open md-text-field')
+      .querySelector('.composer__open awc-text-field')
       .dispatchEvent(new CustomEvent('mdInput', { detail: 'Hello there.', bubbles: true, composed: true }));
   });
   await settle(page);
   const typed = await page.evaluate(() =>
-    [...document.querySelectorAll('.composer__foot md-button')].pop()?.hasAttribute('soft-disabled'),
+    [...document.querySelectorAll('.composer__foot awc-button')].pop()?.hasAttribute('soft-disabled'),
   );
   /* THE ONE THAT WOULD HAVE CAUGHT IT. */
   ok('typing into it ungates Post', typed === false);
 
-  /* The LAST button in the foot is Post; the four audiences are `md-chip`, not
+  /* The LAST button in the foot is Post; the four audiences are `awc-chip`, not
      buttons, so an index counted over the whole row misses. */
   await page.evaluate(() => {
-    [...document.querySelectorAll('.composer__foot md-button')].pop().click();
+    [...document.querySelectorAll('.composer__foot awc-button')].pop().click();
   });
   await settle(page, 500);
   const posted = await page.evaluate(() => ({
-    snack: document.querySelector('md-snackbar')?.getAttribute('message'),
+    snack: document.querySelector('awc-snackbar')?.getAttribute('message'),
     collapsed: document.querySelector('.composer__open')?.hasAttribute('hidden') !== false,
   }));
   ok('posting says so and collapses', (posted.snack ?? '').length > 0 && posted.collapsed,
@@ -719,7 +719,7 @@ async function click(page, selector, index = 0) {
      must NOT navigate: the rest of the feed is already in the document, in a
      template, and revealing it is a clone rather than a page load. */
   const url = page.url();
-  await click(page, '.feed__more md-button');
+  await click(page, '.feed__more awc-button');
   await settle(page, 400);
   ok('the pager reveals without navigating', page.url() === url);
 

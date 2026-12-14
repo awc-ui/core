@@ -26,8 +26,8 @@ public sealed class MdDatePickerTests : BunitContext
         Assert.Null(typeof(MdDatePicker).GetCustomAttribute<ExperimentalAttribute>());
         field.WaitForAssertion(() => Assert.Equal(new AwcUiStrings().Slow, field.Find("[data-awc-catalog-status][role=status]").TextContent));
         var shell = field.Find("awc-shell");
-        Assert.NotNull(shell.QuerySelector("md-date-picker[data-awc-catalog-pending]"));
-        Assert.Equal("md-date-picker", shell.GetAttribute("data-awc-kind"));
+        Assert.NotNull(shell.QuerySelector("awc-date-picker[data-awc-catalog-pending]"));
+        Assert.Equal("awc-date-picker", shell.GetAttribute("data-awc-kind"));
         Assert.False(shell.HasAttribute("data-awc-attach"));
         Assert.DoesNotContain("2024-02-29", field.Markup);
     }

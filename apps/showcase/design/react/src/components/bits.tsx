@@ -34,7 +34,7 @@ import { useT } from '@/lib/showcase';
 export function StateChip({ file }: { file: DesignFile }) {
   const t = useT();
   return (
-    <md-chip
+    <awc-chip
       label={t(fileStateKey(file.state))}
       icon={fileStateIcon(file.state)}
       tone={fileStateTone(file.state)}
@@ -46,7 +46,7 @@ export function StateChip({ file }: { file: DesignFile }) {
 /** A layer's kind, for the places a row has room to spell it out. */
 export function KindChip({ layer }: { layer: Layer }) {
   const t = useT();
-  return <md-chip label={t(layer.kindKey)} icon={layerIcon(layer.kind)} size="small" tone="neutral" />;
+  return <awc-chip label={t(layer.kindKey)} icon={layerIcon(layer.kind)} size="small" tone="neutral" />;
 }
 
 /* ------------------------------------------------------------------ people */
@@ -63,7 +63,7 @@ export function EditorStack({ handles }: { handles: readonly string[] }) {
   return (
     <div className="row row--tight" aria-label={t('design.label.editors', { count: String(handles.length) })}>
       {handles.map((handle) => (
-        <md-avatar key={handle} name={handleInitial(handle)} label={handle} size="x-small" />
+        <awc-avatar key={handle} name={handleInitial(handle)} label={handle} size="x-small" />
       ))}
     </div>
   );

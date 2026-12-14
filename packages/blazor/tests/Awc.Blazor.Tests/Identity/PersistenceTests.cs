@@ -243,7 +243,7 @@ public sealed class PersistenceTests
         var pre=Create(false);await using var context=pre.Context;
         var field=Field(context,"fixture",RenderMode.InteractiveServer);
         var normalized=field.Markup.Replace(field.Instance.ControlIdentity.Id.ToString("N"),"0123456789abcdef0123456789abcdef",StringComparison.Ordinal);
-        var path=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../protocol/fixtures/dom/md-text-field.prerender.html"));
+        var path=Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,"../../../../../protocol/fixtures/dom/awc-text-field.prerender.html"));
         Assert.Equal(File.ReadAllText(path).Trim(),normalized);
         var active=Create(true);await using var interactive=active.Context;
         var cut=Field(interactive,"fixture",RenderMode.InteractiveServer);
@@ -254,12 +254,12 @@ public sealed class PersistenceTests
         cut.Render(p => p.Add(x => x.Label, "changed"));
         Assert.Equal(attach, cut.Find("awc-shell").GetAttribute("data-awc-attach"));
         Assert.Equal(id.ToString("N"),cut.Find("awc-shell").GetAttribute("data-awc-id"));
-        Assert.Equal("md-text-field",cut.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-text-field",cut.Find("awc-shell").GetAttribute("data-awc-kind"));
         Assert.Equal("shell",cut.Find("awc-shell").GetAttribute("data-awc-mode"));
         Assert.Empty(cut.Find("awc-shell").Children);
         // bUnit supplies the two real renders; the contract harness transfers the retained
         // prerender host, as the separately owned JS activation boundary does in a browser.
-        cut.Find("awc-shell").AppendChild(field.Find("md-text-field").Clone(true));
+        cut.Find("awc-shell").AppendChild(field.Find("awc-text-field").Clone(true));
         var adopted = cut.Find("awc-shell").OuterHtml
             .Replace(id.ToString("N"), "0123456789abcdef0123456789abcdef", StringComparison.Ordinal)
             .Replace(attach!, "fedcba9876543210fedcba9876543210", StringComparison.Ordinal);

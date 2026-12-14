@@ -10,7 +10,7 @@ public sealed partial class MdNumberField<TValue>
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         var parameters = ReadParameters();
-        return CatalogPrerender.Create("md-number-field", BuildPresentation(parameters), Converter.Write(parameters.Value));
+        return CatalogPrerender.Create("awc-number-field", BuildPresentation(parameters), Converter.Write(parameters.Value));
     }
 }
 
@@ -20,7 +20,7 @@ public sealed partial class MdSlider<TValue>
     {
         PrepareCatalogParameters();
         var parameters = ReadParameters();
-        return CatalogPrerender.Create("md-slider", BuildPresentation(parameters), Converter.Write(parameters.Value));
+        return CatalogPrerender.Create("awc-slider", BuildPresentation(parameters), Converter.Write(parameters.Value));
     }
 }
 
@@ -30,7 +30,7 @@ public sealed partial class MdRating<TValue>
     {
         PrepareCatalogParameters();
         var parameters = ReadParameters();
-        return CatalogPrerender.Create("md-rating", BuildPresentation(parameters), Converter.Write(parameters.Value));
+        return CatalogPrerender.Create("awc-rating", BuildPresentation(parameters), Converter.Write(parameters.Value));
     }
 }
 
@@ -40,7 +40,7 @@ public sealed partial class MdColorPicker
     {
         PrepareCatalogParameters();
         var parameters = ReadParameters();
-        return CatalogPrerender.Create("md-color-picker", BuildPresentation(parameters), Converter.Write(parameters.Value));
+        return CatalogPrerender.Create("awc-color-picker", BuildPresentation(parameters), Converter.Write(parameters.Value));
     }
 }
 
@@ -50,7 +50,7 @@ public sealed partial class MdDatePicker
     {
         PrepareCatalogParameters();
         var parameters = ReadParameters();
-        return CatalogPrerender.Create("md-date-picker", BuildPresentation(parameters), Converter.Write(parameters.Value));
+        return CatalogPrerender.Create("awc-date-picker", BuildPresentation(parameters), Converter.Write(parameters.Value));
     }
 }
 
@@ -60,7 +60,7 @@ public sealed partial class MdTimePicker
     {
         PrepareCatalogParameters();
         var parameters = ReadParameters();
-        return CatalogPrerender.Create("md-time-picker", BuildPresentation(parameters), Converter.Write(parameters.Value));
+        return CatalogPrerender.Create("awc-time-picker", BuildPresentation(parameters), Converter.Write(parameters.Value));
     }
 }
 
@@ -70,7 +70,7 @@ public sealed partial class MdOtpField
     {
         PrepareCatalogParameters();
         var parameters = ReadParameters();
-        return CatalogPrerender.Create("md-otp-field", BuildPresentation(parameters), MdValueConverter<string>.Instance.Write(parameters.Value));
+        return CatalogPrerender.Create("awc-otp-field", BuildPresentation(parameters), MdValueConverter<string>.Instance.Write(parameters.Value));
     }
 }
 
@@ -79,7 +79,7 @@ public sealed partial class MdSwitch
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         var parameters = ReadParameters();
-        return CatalogPrerender.Create("md-switch", BuildPresentation(parameters), SelectedConverter.Instance.Write(parameters.Value));
+        return CatalogPrerender.Create("awc-switch", BuildPresentation(parameters), SelectedConverter.Instance.Write(parameters.Value));
     }
 }
 
@@ -88,7 +88,7 @@ public sealed partial class MdSearch
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         var parameters = ReadParameters();
-        return CatalogPrerender.Create("md-search", BuildPresentation(parameters), MdValueConverter<string>.Instance.Write(parameters.Value));
+        return CatalogPrerender.Create("awc-search", BuildPresentation(parameters), MdValueConverter<string>.Instance.Write(parameters.Value));
     }
 }
 
@@ -97,7 +97,7 @@ public sealed partial class MdAutocomplete
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         var parameters = ReadParameters();
-        return CatalogPrerender.Create("md-autocomplete", BuildPresentation(parameters), MdValueConverter<string>.Instance.Write(parameters.Value),
+        return CatalogPrerender.Create("awc-autocomplete", BuildPresentation(parameters), MdValueConverter<string>.Instance.Write(parameters.Value),
             children: [.. CollectOptions().Select(option => new ChildEntry(option.Key, option.Data.WriteSnapshotData()))]);
     }
 }
@@ -107,6 +107,6 @@ public sealed partial class MdTransferList
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         var parameters = ReadParameters();
-        return CatalogPrerender.Create("md-transfer-list", BuildPresentation(parameters), SelectionConverter.Instance.Write(parameters.Value));
+        return CatalogPrerender.Create("awc-transfer-list", BuildPresentation(parameters), SelectionConverter.Instance.Write(parameters.Value));
     }
 }

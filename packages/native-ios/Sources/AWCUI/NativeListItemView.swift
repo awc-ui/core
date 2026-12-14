@@ -1,7 +1,7 @@
 import SwiftUI
 import QuartzCore
 
-/// One md-list-item: row chrome, state layer, ripple, focus, morph, panel and events.
+/// One awc-list-item: row chrome, state layer, ripple, focus, morph, panel and events.
 /// See `AWCNativeListItemView.renderShift`.
 final class AWCListRenderShift { var dy: CGFloat = 0 }
 
@@ -43,7 +43,7 @@ struct AWCNativeListItemView: View {
     @State private var pressMature = false
     @State private var supportingTruncated = false
     @State private var imageNamed: CGRect = .zero
-    /// md-avatar's image failed to load (its `error`): the avatar shows its initials, else the person icon.
+    /// awc-avatar's image failed to load (its `error`): the avatar shows its initials, else the person icon.
     @State private var avatarFailed = false
     @State private var trailingFrames: [String: CGRect] = [:]
     @State private var caretFocus = AWCButtonFocusHandle()
@@ -235,7 +235,7 @@ struct AWCNativeListItemView: View {
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .global) } action: { globalFrame = $0; if runtime?.dragID == nil { runtime?.frames[node.id] = $0 } }
         .offset(y: isDragged ? (runtime?.dragDelta ?? 0) : shiftTrack.presented(t))
         .zIndex(ring || isDragged || shadowTrack.presented(t) > 0 ? 1 : 0)
-        .awcInspect(nodeID: node.id, name: "md-list-item") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-list-item") { _ in
             func rgba(_ hex: String) -> AWCValue { let r = Color(awcHex: hex).resolve(in: EnvironmentValues()); return .array([.number(Double(r.red)), .number(Double(r.green)), .number(Double(r.blue)), .number(Double(r.opacity))]) }
             return ["renderTime": .number(t), "layerOpacity": .number(s.layerVisible ? opacity : -1), "layerColor": rgba(s.stateLayerColor),
                     "radius": .array(logical.map { .number($0) }), "background": rgba(s.containerColor), "labelColor": rgba(s.labelColor),
@@ -291,7 +291,7 @@ struct AWCNativeListItemView: View {
         // An option is named by its full text (as on Web): its visible texts are not repeated as separate elements.
         .accessibilityHidden(s.participates)
         .awcFocusBridgeLayer { if (s.focusable || s.rovingFocusable || s.participates || menuRow(s)) && runtime != nil || (s.focusable && ctx == nil) { focusBridge(s).accessibilityHidden(false) } }
-        // md-list-item.css: interactive row pointer; text rows outside selection/expansion default (higher specificity);
+        // awc-list-item.css: interactive row pointer; text rows outside selection/expansion default (higher specificity);
         // [soft-disabled] row default; otherwise the row inherits the host (`--disabled` default).
         .awcCursor({ () -> AWCCursorStyle? in
             // `:host(.md-list-item--disabled) { pointer-events: none }` (soft-disabled restores events): no own cursor.
@@ -317,7 +317,7 @@ struct AWCNativeListItemView: View {
                 }
             }
             .frame(minWidth: 24).foregroundStyle(ink).awcInspect(nodeID: node.id, part: "leading", name: "leading")
-            .frame(maxHeight: s.lines == 3 && !slotted.contains { $0.tag == "md-avatar" } ? nil : nil, alignment: .top)
+            .frame(maxHeight: s.lines == 3 && !slotted.contains { $0.tag == "awc-avatar" } ? nil : nil, alignment: .top)
         } else if model.hasAvatar {
             avatar(s, a).frame(minWidth: 24).awcInspect(nodeID: node.id, part: "leading", name: "leading").modifier(AWCListPartPaint(value: parts[.leading]))
         } else if !model.leadingImage.isEmpty {
@@ -332,8 +332,8 @@ struct AWCNativeListItemView: View {
     /// Slotted authored content keeps its own box (an author `width`/`height` on the element).
     @ViewBuilder private func authored(_ child: AWCNode) -> some View {
         if let box = authoredBoxes[child.id] { renderChild(child).frame(width: box.width, height: box.height) }
-        // md-switch's host box is 52×48 in the source (its 48px touch target), which sets the row's height.
-        else if child.tag == "md-switch" { renderChild(child).frame(minWidth: 52, minHeight: 48) }
+        // awc-switch's host box is 52×48 in the source (its 48px touch target), which sets the row's height.
+        else if child.tag == "awc-switch" { renderChild(child).frame(minWidth: 52, minHeight: 48) }
         else { renderChild(child) }
     }
 
@@ -345,8 +345,8 @@ struct AWCNativeListItemView: View {
             let words = model.leadingAvatarName.split(separator: " ").filter { !$0.isEmpty }
             return words.count > 1 ? String(words.first!.prefix(1) + words.last!.prefix(1)).uppercased() : String(words.first?.prefix(1) ?? "").uppercased()
         }()
-        // md-avatar's modes: the image, else (none or a failed one) the initials, else the person icon. ::part(avatar) is
-        // md-avatar's host: its background and corner shape (which clips, overflow hidden) win over the avatar tokens.
+        // awc-avatar's modes: the image, else (none or a failed one) the initials, else the person icon. ::part(avatar) is
+        // awc-avatar's host: its background and corner shape (which clips, overflow hidden) win over the avatar tokens.
         let showsImage = !model.leadingAvatar.isEmpty && !avatarFailed && !AWCListImage.undecodable(model.leadingAvatar)
         let pa = parts[.avatar], clip = pa?.cornerShape.map { AWCNativeCornerShape(corners: $0) } ?? shape
         return ZStack {
@@ -488,14 +488,14 @@ struct AWCNativeListItemView: View {
         let ringed = caretFocus.isFocusVisible
         let over = pointer?.location.map { caretNamed.contains($0) } ?? caretHover
         let pressing = pointer.map { $0.isPointerDown && $0.pressLocation.map(caretNamed.contains) == true } ?? false
-        // md-icon-button's own state layer (ink): pressed 0.10 > focus-visible 0.12 > hover 0.08 (source order).
+        // awc-icon-button's own state layer (ink): pressed 0.10 > focus-visible 0.12 > hover 0.08 (source order).
         let caretLayer = s.disabledClass ? 0 : pressing ? 0.1 : ringed ? 0.12 : over ? 0.08 : 0
-        // md-icon-button's exported parts: ::part(expand-button-state-layer) (its opacity replaces the state opacity),
-        // ::part(expand-button-icon); ::part(expand-button) is the md-icon-button host.
+        // awc-icon-button's exported parts: ::part(expand-button-state-layer) (its opacity replaces the state opacity),
+        // ::part(expand-button-icon); ::part(expand-button) is the awc-icon-button host.
         let pb = parts[.expandButton], psl = parts[.expandButtonStateLayer], pic = parts[.expandButtonIcon], layerOpacity = psl?.opacity ?? caretLayer
         return ZStack {
             Circle().fill(open ? Color(awcHex: s.color("primary", "#6750A4")) : .clear)
-            // md-icon-button :focus-visible: the focus state layer (12%) and a 3px secondary outline offset by 2px.
+            // awc-icon-button :focus-visible: the focus state layer (12%) and a 3px secondary outline offset by 2px.
             if layerOpacity > 0 { Circle().fill(Color(awcHex: psl?.backgroundColor ?? ink).opacity(layerOpacity)) }
             AWCListGlyph(name: "expand_more", size: chevron, color: Color(awcHex: pic?.color ?? ink)).opacity(pic?.opacity ?? 1).rotationEffect(.degrees(180 * caret.presented(t)))
         }
@@ -513,14 +513,14 @@ struct AWCNativeListItemView: View {
         .padding(.trailing, -4)
     }
 
-    /// The expand button is its own tab stop (md-icon-button in the source).
+    /// The expand button is its own tab stop (awc-icon-button in the source).
     private func caretBridge(_ s: AWCListItemStyle) -> some View {
         let props: [String: AWCValue] = ["disabled": .bool(model.disabled), "softDisabled": .bool(model.softDisabled)]
         var configuration = AWCNativeFocusConfiguration(id: node.id + ".expand-button", label: expanded ? "Collapse" : "Expand", policy: AWCButtonAccessibilityPolicy(properties: props), group: nil, cell: nil,
                                                         handle: caretFocus, focusChanged: { focusWithin.set(caret: $0) { requestActivation(s, caret: true) } }, activate: { if !s.disabledClass { toggleExpanded() } })
         configuration.disclosureExpanded = expanded
-        // The caret sits in the row's shadow tree: md-list-item's host key handler and the list's roving take its keys
-        // (ArrowRight/Left expand/collapse; Enter/Space activate md-icon-button and then click the host, as Chrome does).
+        // The caret sits in the row's shadow tree: awc-list-item's host key handler and the list's roving take its keys
+        // (ArrowRight/Left expand/collapse; Enter/Space activate awc-icon-button and then click the host, as Chrome does).
         configuration.routeKey = { key, _, modified in
             if modified { return false }
             if s.interactive && !s.disabledClass {
@@ -535,12 +535,12 @@ struct AWCNativeListItemView: View {
         return AWCNativeButtonFocusBridge(configuration: configuration)
     }
     @ViewBuilder private func panelView(_ s: AWCListItemStyle, _ a: AWCListItemAppearance, _ t: Double) -> some View {
-        let children = node.children(inSlot: "expanded-content"), rows = children.filter { $0.tag == "md-list-item" }
+        let children = node.children(inSlot: "expanded-content"), rows = children.filter { $0.tag == "awc-list-item" }
         let fraction = panel.presented(t), offset = -8 * (1 - inner.presented(t))
         let start = a.expandedPanelPaddingInlineStart ?? a.expandedPanelPaddingInline ?? 0, end = a.expandedPanelPaddingInline ?? 0, block = a.expandedPanelPaddingBlock ?? 0
         VStack(spacing: 0) {
             ForEach(children.filter { $0.tag != "#text" }) { child in
-                if child.tag == "md-list-item" {
+                if child.tag == "awc-list-item" {
                     let i = rows.firstIndex { $0.id == child.id } ?? 0
                     AWCNativeListItemView(node: child, theme: theme, ctx: panelContext(i, rows.count), runtime: runtime, emitItem: emitItem, renderChild: renderChild,
                                           onPanelClick: { c in
@@ -608,7 +608,7 @@ struct AWCNativeListItemView: View {
         // A press inside the expand button or an authored trailing control keeps that control's own
         // activation; the row is only :active (the source host matches :active through its descendants).
         if caretFrame.contains(p) || trailingFrames.values.contains(where: { $0.contains(p) }) {
-            // The expand button (md-icon-button) takes focus on pointerdown, like any button in Chrome.
+            // The expand button (awc-icon-button) takes focus on pointerdown, like any button in Chrome.
             if caretFrame.contains(p) && !style.disabledClass { _ = caretFocus.requestPointerFocus?() }
             if style.interactive { controlPress = true; held = true; if !style.disabledClass { pressOrigin = CGPoint(x: p.x - globalFrame.minX, y: p.y - globalFrame.minY) } }; return }
         let s = style
@@ -657,7 +657,7 @@ struct AWCNativeListItemView: View {
     }
     /// Source handleFocus: focus entering a row hosted directly by a list (not an expanded-content child) asks the list for
     /// roving activation.
-    /// Source handleFocus: focus entering the item from outside asks its list for roving activation. md-list answers by making a
+    /// Source handleFocus: focus entering the item from outside asks its list for roving activation. awc-list answers by making a
     /// roving row its active row (`mdActivate` first: the list's listener runs before the event leaves the list); the row's own
     /// focus has activated it already, the caret's has not.
     private func requestActivation(_ s: AWCListItemStyle, caret: Bool = false) {
@@ -675,7 +675,7 @@ struct AWCNativeListItemView: View {
     }
     private func focusBridge(_ s: AWCListItemStyle) -> some View {
         var props: [String: AWCValue] = ["disabled": .bool(model.disabled), "softDisabled": .bool(model.softDisabled), "groupTabindex": .number(s.rovingFocusable && tabbable ? 0 : -1)]
-        // Accessibility roles (md-list-item.tsx): a selection row is an `option` with `aria-selected` (a radio button
+        // Accessibility roles (awc-list-item.tsx): a selection row is an `option` with `aria-selected` (a radio button
         // in a single-select listbox, a checkbox in a multi-select one), a button/link row inside a menu is a
         // `menuitem`, otherwise the primary action is a button or link. The row's index is its set position.
         if s.participates { props["roleOverride"] = "option"; props["selected"] = .bool(s.selected) }
@@ -711,7 +711,7 @@ struct AWCNativeListItemView: View {
 /// Focus inside one list item (its row and its caret), set synchronously by their focus bridges. The source host's `focus`
 /// event fires only when focus enters the item from outside: a move between the row and its caret is not an entry, so a
 /// blur stays pending until the next run-loop turn.
-/// md-list-item `::part()` paint declarations (md-list.md "Parts"): `backgroundColor` fills the part's box in its corner shape,
+/// awc-list-item `::part()` paint declarations (awc-list.md "Parts"): `backgroundColor` fills the part's box in its corner shape,
 /// `cornerShape` also clips the parts the source clips, `opacity` fades the part with its content (replacing the part's own
 /// opacity where it has one). Text and glyph parts take `color` where they draw.
 struct AWCListPartPaint: ViewModifier {

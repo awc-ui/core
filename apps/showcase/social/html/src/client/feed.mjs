@@ -16,7 +16,7 @@ export function enhanceFeed(root = document, onCloned = () => {}) {
   // Full labels are translated at build time, including singular and dual forms.
   const countLabels = JSON.parse(tools.getAttribute('data-discovery-count-labels') ?? '[]');
   const page = Number(tools.getAttribute('data-discovery-page'));
-  const field = tools.querySelector('md-text-field');
+  const field = tools.querySelector('awc-text-field');
   const reset = tools.querySelector('.discovery-tools__reset');
   let query = '';
   let filter = 'all';
@@ -68,7 +68,7 @@ export function enhanceFeed(root = document, onCloned = () => {}) {
     field.value = '';
     render();
   });
-  more?.querySelector('md-button')?.addEventListener('mdClick', () => {
+  more?.querySelector('awc-button')?.addEventListener('mdClick', () => {
     shown = cards.length;
     render();
   });

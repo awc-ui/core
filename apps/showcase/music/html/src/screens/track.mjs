@@ -44,15 +44,15 @@ export function trackScreen(t, locale, trackId) {
             </div>
             ${peaks(track.peaks)}
             <div class="row">
-              <md-button${attrs({
+              <awc-button${attrs({
                 class: 'track__play',
                 variant: 'filled',
                 icon: 'play_arrow',
                 'data-play': track.id,
                 'data-label-play': t('music.action.play'),
                 'data-label-pause': t('music.action.pause'),
-              })}>${t('music.action.play')}</md-button>
-              <md-button${attrs({
+              })}>${t('music.action.play')}</awc-button>
+              <awc-button${attrs({
                 class: 'track__like',
                 'data-like-track': track.id,
                 variant: liked ? 'tonal' : 'outlined',
@@ -62,14 +62,14 @@ export function trackScreen(t, locale, trackId) {
                 'data-label-unlike': t('music.action.unlike'),
                 'data-msg-liked': t('music.msg.liked', { name: track.title }),
                 'data-msg-unliked': t('music.msg.unliked', { name: track.title }),
-              })}>${t(liked ? 'music.action.unlike' : 'music.action.like')}</md-button>
-              <md-button${attrs({
+              })}>${t(liked ? 'music.action.unlike' : 'music.action.like')}</awc-button>
+              <awc-button${attrs({
                 class: 'track__queue',
                 'data-enqueue': track.id,
                 variant: 'text',
                 icon: 'queue_music',
                 'data-msg': t('music.msg.queued', { name: track.title }),
-              })}>${t('music.action.addToQueue')}</md-button>
+              })}>${t('music.action.addToQueue')}</awc-button>
             </div>
           </div>
         </div>`,

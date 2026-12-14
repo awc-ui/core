@@ -88,8 +88,8 @@ export function TransactionsScreen() {
 
   const searchRef = useRef<HTMLElement | null>(null);
   /*
-   * `md-search` carries `{ value }` on every one of its events — unlike
-   * `md-text-field`, whose `mdInput` detail IS the bare string. The two are
+   * `awc-search` carries `{ value }` on every one of its events — unlike
+   * `awc-text-field`, whose `mdInput` detail IS the bare string. The two are
    * different components and the shapes do not match; assuming one from the
    * other set the query to an object here and to `undefined` on the amount
    * field, and neither failed loudly.
@@ -186,7 +186,7 @@ export function TransactionsScreen() {
         {/* `trigger="bar"` and `full-width`: the default trigger is an icon
             that opens the field, which in a filter panel renders as a lone
             magnifying glass and reads as broken. */}
-        <md-search
+        <awc-search
           ref={searchRef}
           layout="docked"
           trigger="bar"
@@ -205,7 +205,7 @@ export function TransactionsScreen() {
             pressing the current one does nothing. */}
         {facet(t('banking.facet.month'), monthRef, (<>
           {months.map((value) => (
-            <md-chip
+            <awc-chip
               key={value}
               data-month={value}
               variant="filter"
@@ -220,7 +220,7 @@ export function TransactionsScreen() {
               label={t.formatDate(`${value}-01`, 'monthYear')}
             />
           ))}
-          <md-chip
+          <awc-chip
             data-month={ALL_MONTHS}
             variant="filter"
             appearance="outlined"
@@ -231,7 +231,7 @@ export function TransactionsScreen() {
 
         {facet(t('banking.facet.account'), accountRef, (<>
           {accounts.map((account) => (
-            <md-chip
+            <awc-chip
               key={account.id}
               data-account={account.id}
               variant="filter"
@@ -244,7 +244,7 @@ export function TransactionsScreen() {
 
         {facet(t('banking.facet.category'), categoryRef, (<>
           {categories.map((row) => (
-            <md-chip
+            <awc-chip
               key={row.category}
               data-category={row.category}
               variant="filter"
@@ -257,7 +257,7 @@ export function TransactionsScreen() {
 
         {facet(t('banking.facet.status'), statusRef, (<>
           {STATUSES.map((value) => (
-            <md-chip
+            <awc-chip
               key={value}
               data-status={value}
               variant="filter"
@@ -282,9 +282,9 @@ export function TransactionsScreen() {
           {/* The reset exists only while there is something to reset; a
               permanently-inert control in a filter bar is furniture. */}
           {filtered ? (
-            <md-button variant="text" size="sm" icon="restart_alt" onClick={clear}>
+            <awc-button variant="text" size="sm" icon="restart_alt" onClick={clear}>
               {t('banking.action.clearFilters')}
-            </md-button>
+            </awc-button>
           ) : null}
         </div>
       </div>
@@ -306,8 +306,8 @@ export function TransactionsScreen() {
         list never looks like the whole one.
       */}
       {phone ? (
-        <md-accordion variant="outlined" heading-level="2">
-          <md-accordion-item
+        <awc-accordion variant="outlined" heading-level="2">
+          <awc-accordion-item
             headline={t('banking.action.filter')}
             icon="filter_list"
             supporting-text={
@@ -317,8 +317,8 @@ export function TransactionsScreen() {
             }
           >
             {filterBody()}
-          </md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+        </awc-accordion>
       ) : (
         <Panel title={t('banking.action.filter')}>
           {filterBody()}
@@ -332,7 +332,7 @@ export function TransactionsScreen() {
           {days.map((day) => (
             <div key={day.date} className="stack">
               <StatementDayHeading date={day.date} netEur={day.netEur} />
-              <md-list
+              <awc-list
                 label={t.formatDate(day.date, 'long')}
                 interaction-mode="multi-action"
                 list-style="segmented"
@@ -340,7 +340,7 @@ export function TransactionsScreen() {
                 {day.rows.map((txn) => (
                   <TransactionRow key={txn.id} txn={txn} showDate={false} />
                 ))}
-              </md-list>
+              </awc-list>
             </div>
           ))}
         </Panel>

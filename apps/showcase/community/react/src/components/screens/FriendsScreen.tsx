@@ -98,7 +98,7 @@ export function FriendsScreen() {
                 <PersonRow key={person.id} person={person}>
                   {state === 'incoming' ? (
                     <span className="request-actions">
-                      <md-button
+                      <awc-button
                         variant="filled"
                         size="sm"
                         onClick={() => {
@@ -107,8 +107,8 @@ export function FriendsScreen() {
                         }}
                       >
                         {t('community.action.accept')}
-                      </md-button>
-                      <md-button
+                      </awc-button>
+                      <awc-button
                         variant="outlined"
                         size="sm"
                         onClick={() => {
@@ -117,7 +117,7 @@ export function FriendsScreen() {
                         }}
                       >
                         {t('community.action.decline')}
-                      </md-button>
+                      </awc-button>
                     </span>
                   ) : (
                     /* Answered. The row stays and states the outcome rather

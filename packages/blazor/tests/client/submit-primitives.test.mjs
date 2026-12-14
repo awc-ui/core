@@ -93,16 +93,16 @@ test("a submit cut survives view acknowledgement but never follows a superseded 
 });
 
 test("submit prepares a change-mode draft once and leaves IME candidates alone", (t) => {
-  const { window } = new JSDOM("<md-text-field></md-text-field>");
+  const { window } = new JSDOM("<awc-text-field></awc-text-field>");
   t.after(() => window.close());
-  const host = window.document.querySelector("md-text-field");
+  const host = window.document.querySelector("awc-text-field");
   const editor = window.document.createElement("input");
   editor.setAttribute("part", "input");
   host.attachShadow({ mode: "open" }).append(editor);
   host.value = "model";
   const calls = [];
   const events = listenToTextField(window, host, {
-    tag: "md-text-field",
+    tag: "awc-text-field",
     edit: value => calls.push(["edit", value]),
     command: (name, payload) => calls.push([name, payload.detail]),
     notify: () => assert.fail("submit should not replay a notification"),

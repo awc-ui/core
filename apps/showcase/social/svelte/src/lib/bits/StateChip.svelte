@@ -8,4 +8,4 @@
   export let appearance = 'outlined';
 </script>
 
-<md-chip variant="assist" {appearance} {color} {icon} label={$t(labelKey)}></md-chip>
+<awc-chip variant="assist" {appearance} {color} {icon} label={$t(labelKey)}></awc-chip>

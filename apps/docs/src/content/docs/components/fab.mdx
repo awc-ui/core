@@ -17,32 +17,32 @@ colour mappings and three sizes, and morphs between an icon-only circle and an
 **extended** pill that carries a label.
 
 <ComponentDemo
-  html={`<md-fab icon="add" aria-label="Create"></md-fab>
-<md-fab icon="edit" label="Compose"></md-fab>
-<md-fab variant="primary" size="large" icon="add" aria-label="Create"></md-fab>`}
+  html={`<awc-fab icon="add" aria-label="Create"></awc-fab>
+<awc-fab icon="edit" label="Compose"></awc-fab>
+<awc-fab variant="primary" size="large" icon="add" aria-label="Create"></awc-fab>`}
   label="Live preview"
   storyId="actions-fab--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-fab" example="" />
+<ComponentSetup tag="awc-fab" example="" />
 
 ## When to use
 
 - **One** primary, constructive action per screen: compose, add, create, edit.
 - The action is the reason the screen exists — not one option among several.
-- Inside a [`md-navigation-rail`](/components/navigation-rail/), where it
+- Inside a [`awc-navigation-rail`](/components/navigation-rail/), where it
   collapses to icon-only as the rail collapses.
 
 ### When not to use
 
 | Situation | Use instead |
 |---|---|
-| A second prominent action on the same screen | [`md-button variant="filled"`](/components/button/) |
-| Minor, overflow, unclear or **destructive** actions | [`md-button`](/components/button/) / [`md-menu`](/components/menu/) |
+| A second prominent action on the same screen | [`awc-button variant="filled"`](/components/button/) |
+| Minor, overflow, unclear or **destructive** actions | [`awc-button`](/components/button/) / [`awc-menu`](/components/menu/) |
 | An action scoped to a card or other container | A button inside it |
-| 2–6 related creation actions behind one trigger | [`md-fab-menu`](/components/fab-menu/) |
+| 2–6 related creation actions behind one trigger | [`awc-fab-menu`](/components/fab-menu/) |
 | Screens where imagery already represents the primary action | Nothing — M3 says a FAB isn't always needed |
 
 ## Variants
@@ -57,22 +57,22 @@ component defaults to `primary-container` instead, so pass `variant="surface"`
 explicitly when you want the spec's baseline.
 
 <ComponentDemo
-  html={`<md-fab variant="surface" icon="add" aria-label="Surface"></md-fab>
-<md-fab variant="primary-container" icon="add" aria-label="Add"></md-fab>
-<md-fab variant="secondary-container" icon="add" aria-label="Add"></md-fab>
-<md-fab variant="tertiary-container" icon="add" aria-label="Add"></md-fab>
-<md-fab variant="primary" icon="add" aria-label="Add"></md-fab>
-<md-fab variant="secondary" icon="add" aria-label="Add"></md-fab>
-<md-fab variant="tertiary" icon="add" aria-label="Add"></md-fab>`}
+  html={`<awc-fab variant="surface" icon="add" aria-label="Surface"></awc-fab>
+<awc-fab variant="primary-container" icon="add" aria-label="Add"></awc-fab>
+<awc-fab variant="secondary-container" icon="add" aria-label="Add"></awc-fab>
+<awc-fab variant="tertiary-container" icon="add" aria-label="Add"></awc-fab>
+<awc-fab variant="primary" icon="add" aria-label="Add"></awc-fab>
+<awc-fab variant="secondary" icon="add" aria-label="Add"></awc-fab>
+<awc-fab variant="tertiary" icon="add" aria-label="Add"></awc-fab>`}
   label="Six colour mappings"
 />
 
 ## Sizes
 
 <ComponentDemo
-  html={`<md-fab size="standard" icon="add" aria-label="Add"></md-fab>
-<md-fab size="medium" icon="add" aria-label="Add"></md-fab>
-<md-fab size="large" icon="add" aria-label="Add"></md-fab>`}
+  html={`<awc-fab size="standard" icon="add" aria-label="Add"></awc-fab>
+<awc-fab size="medium" icon="add" aria-label="Add"></awc-fab>
+<awc-fab size="large" icon="add" aria-label="Add"></awc-fab>`}
   label="standard · medium · large"
 />
 
@@ -80,26 +80,26 @@ explicitly when you want the spec's baseline.
 
 `lowered` drops the resting elevation for FABs that sit on an already-elevated
 surface. `disabled` and `soft-disabled` behave as they do on
-[`md-button`](/components/button/#states) — the soft one stays focusable.
+[`awc-button`](/components/button/#states) — the soft one stays focusable.
 
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;">
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">default</span>
   <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
-    <md-fab icon="add" aria-label="Create"></md-fab>
-    <md-fab variant="secondary" icon="edit" aria-label="Edit"></md-fab>
-    <md-fab variant="tertiary" icon="share" aria-label="Share"></md-fab>
+    <awc-fab icon="add" aria-label="Create"></awc-fab>
+    <awc-fab variant="secondary" icon="edit" aria-label="Edit"></awc-fab>
+    <awc-fab variant="tertiary" icon="share" aria-label="Share"></awc-fab>
   </div>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">lowered</span>
   <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
-    <md-fab lowered icon="add" aria-label="Create, lowered"></md-fab>
-    <md-fab lowered variant="secondary" icon="edit" aria-label="Edit, lowered"></md-fab>
-    <md-fab lowered variant="tertiary" icon="share" aria-label="Share, lowered"></md-fab>
+    <awc-fab lowered icon="add" aria-label="Create, lowered"></awc-fab>
+    <awc-fab lowered variant="secondary" icon="edit" aria-label="Edit, lowered"></awc-fab>
+    <awc-fab lowered variant="tertiary" icon="share" aria-label="Share, lowered"></awc-fab>
   </div>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">disabled</span>
   <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
-    <md-fab disabled icon="add" aria-label="Create, disabled"></md-fab>
-    <md-fab soft-disabled icon="edit" aria-label="Edit, soft-disabled"></md-fab>
+    <awc-fab disabled icon="add" aria-label="Create, disabled"></awc-fab>
+    <awc-fab soft-disabled icon="edit" aria-label="Edit, soft-disabled"></awc-fab>
   </div>
 </div>`}
   label="Elevation and disabled states — tab through the last row"
@@ -111,21 +111,21 @@ surface. `disabled` and `soft-disabled` behave as they do on
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;">
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">primary</span>
   <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
-    <md-fab size="standard" icon="add" aria-label="Create standard"></md-fab>
-    <md-fab size="medium" icon="add" aria-label="Create medium"></md-fab>
-    <md-fab size="large" icon="add" aria-label="Create large"></md-fab>
+    <awc-fab size="standard" icon="add" aria-label="Create standard"></awc-fab>
+    <awc-fab size="medium" icon="add" aria-label="Create medium"></awc-fab>
+    <awc-fab size="large" icon="add" aria-label="Create large"></awc-fab>
   </div>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">secondary</span>
   <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
-    <md-fab variant="secondary" size="standard" icon="edit" aria-label="Edit standard"></md-fab>
-    <md-fab variant="secondary" size="medium" icon="edit" aria-label="Edit medium"></md-fab>
-    <md-fab variant="secondary" size="large" icon="edit" aria-label="Edit large"></md-fab>
+    <awc-fab variant="secondary" size="standard" icon="edit" aria-label="Edit standard"></awc-fab>
+    <awc-fab variant="secondary" size="medium" icon="edit" aria-label="Edit medium"></awc-fab>
+    <awc-fab variant="secondary" size="large" icon="edit" aria-label="Edit large"></awc-fab>
   </div>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">tertiary</span>
   <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
-    <md-fab variant="tertiary" size="standard" icon="share" aria-label="Share standard"></md-fab>
-    <md-fab variant="tertiary" size="medium" icon="share" aria-label="Share medium"></md-fab>
-    <md-fab variant="tertiary" size="large" icon="share" aria-label="Share large"></md-fab>
+    <awc-fab variant="tertiary" size="standard" icon="share" aria-label="Share standard"></awc-fab>
+    <awc-fab variant="tertiary" size="medium" icon="share" aria-label="Share medium"></awc-fab>
+    <awc-fab variant="tertiary" size="large" icon="share" aria-label="Share large"></awc-fab>
   </div>
 </div>`}
   label="The full matrix"
@@ -136,16 +136,16 @@ surface. `disabled` and `soft-disabled` behave as they do on
 Setting a `label` makes the FAB extended automatically.
 
 <ComponentDemo
-  html={`<md-fab icon="edit" label="Compose"></md-fab>
-<md-fab label="Start a chat"></md-fab>
-<md-fab lowered icon="add" label="Add item"></md-fab>`}
+  html={`<awc-fab icon="edit" label="Compose"></awc-fab>
+<awc-fab label="Start a chat"></awc-fab>
+<awc-fab lowered icon="add" label="Add item"></awc-fab>`}
   label="Extended, label-only, and lowered"
 />
 
 :::note[`extended` is tri-state]
 Left unset it is **derived** — extended whenever a `label` is present. Setting
 it explicitly (`true`/`false`) pins the state and lets the FAB **morph**
-between forms, which is how `md-navigation-rail` collapses it. Don't set it
+between forms, which is how `awc-navigation-rail` collapses it. Don't set it
 unless you're driving that transition.
 
 An extended FAB may omit its icon, but it can never be icon-only — that's a
@@ -155,11 +155,11 @@ plain FAB.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:9rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">unset + label</span>
-  <div><md-fab icon="add" label="Compose"></md-fab></div>
+  <div><awc-fab icon="add" label="Compose"></awc-fab></div>
   <span style="inline-size:9rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">extended="false"</span>
-  <div><md-fab icon="add" label="Compose" extended="false"></md-fab></div>
+  <div><awc-fab icon="add" label="Compose" extended="false"></awc-fab></div>
   <span style="inline-size:9rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">no label</span>
-  <div><md-fab icon="add" aria-label="Compose"></md-fab></div>
+  <div><awc-fab icon="add" aria-label="Compose"></awc-fab></div>
 </div>`}
   label="The three states — same label, different extended"
 />
@@ -170,8 +170,8 @@ label stays in the DOM the whole time.
 
 <ComponentDemo
   html={`<div style="display:flex;gap:16px;align-items:center;">
-  <md-button id="fab-morph-btn" variant="outlined">Collapse</md-button>
-  <md-fab id="fab-morph" icon="add" label="Compose"></md-fab>
+  <awc-button id="fab-morph-btn" variant="outlined">Collapse</awc-button>
+  <awc-fab id="fab-morph" icon="add" label="Compose"></awc-fab>
 </div>
 <script type="module">
   const fab = document.getElementById('fab-morph');
@@ -190,8 +190,8 @@ label stays in the DOM the whole time.
 The FAB does **not** position itself. Placement is yours:
 
 ```html
-<md-fab icon="add" aria-label="New item"
-        style="position: fixed; inset-block-end: 24px; inset-inline-end: 24px;"></md-fab>
+<awc-fab icon="add" aria-label="New item"
+        style="position: fixed; inset-block-end: 24px; inset-inline-end: 24px;"></awc-fab>
 ```
 
 Use logical properties (`inset-inline-end`) so it moves to the correct corner
@@ -209,7 +209,7 @@ Not an object — there is no `detail.selected`. This FAB has **no toggle mode**
 
 <ComponentDemo
   html={`<div style="display:flex;gap:16px;align-items:center;">
-  <md-fab id="fab-ev" icon="favorite" aria-label="Like"></md-fab>
+  <awc-fab id="fab-ev" icon="favorite" aria-label="Like"></awc-fab>
   <code id="fab-ev-out" style="opacity:.75;font-size:.85rem;">not pressed yet</code>
 </div>
 <script type="module">
@@ -219,7 +219,7 @@ Not an object — there is no `detail.selected`. This FAB has **no toggle mode**
     out.textContent = 'mdClick #' + (++n) + ' — detail is the original MouseEvent (' + e.detail.type + ')';
   });
 </script>`}
-  htmlForCode={`<md-fab id="like" icon="favorite" aria-label="Like"></md-fab>
+  htmlForCode={`<awc-fab id="like" icon="favorite" aria-label="Like"></awc-fab>
 
 <script type="module">
   document.getElementById('like').addEventListener('mdClick', (e) => {
@@ -231,14 +231,14 @@ Not an object — there is no `detail.selected`. This FAB has **no toggle mode**
 />
 
 :::note[`detail` is the MouseEvent itself]
-Unlike most components here, `md-fab`'s `mdClick` carries the original
+Unlike most components here, `awc-fab`'s `mdClick` carries the original
 `MouseEvent` as its detail rather than a custom payload object — so modifier
 keys and coordinates are read straight off `e.detail`. A disabled or
 soft-disabled FAB swallows the activation and emits nothing.
 :::
 
 <TechnologyTabs
-  html={`<md-fab id="create" icon="add" label="Create"></md-fab>
+  html={`<awc-fab id="create" icon="add" label="Create"></awc-fab>
 
 <script type="module">
   document.getElementById('create')
@@ -253,7 +253,7 @@ export function CreateFab() {
 
 @Component({
   selector: 'app-create-fab',
-  template: \`<md-fab icon="add" label="Create" (mdClick)="openComposer()"></md-fab>\`,
+  template: \`<awc-fab icon="add" label="Create" (mdClick)="openComposer()"></awc-fab>\`,
 })
 export class CreateFabComponent {
   openComposer() { /* … */ }
@@ -263,13 +263,13 @@ function openComposer() { /* … */ }
 </script>
 
 <template>
-  <md-fab icon="add" label="Create" @mdClick="openComposer" />
+  <awc-fab icon="add" label="Create" @mdClick="openComposer" />
 </template>`}
   svelte={`<script lang="ts">
   function openComposer() { /* … */ }
 </script>
 
-<md-fab icon="add" label="Create" on:mdClick={openComposer} />`}
+<awc-fab icon="add" label="Create" on:mdClick={openComposer} />`}
 />
 
 ## In a navigation rail
@@ -278,10 +278,10 @@ The rail owns the FAB's extended state across its collapse transition — slot
 it and leave `extended` alone.
 
 ```html
-<md-navigation-rail expandable>
-  <md-fab slot="fab" icon="add" label="Create"></md-fab>
-  <md-navigation-rail-tab icon="home" label="Home" value="home"></md-navigation-rail-tab>
-</md-navigation-rail>
+<awc-navigation-rail expandable>
+  <awc-fab slot="fab" icon="add" label="Create"></awc-fab>
+  <awc-navigation-rail-tab icon="home" label="Home" value="home"></awc-navigation-rail-tab>
+</awc-navigation-rail>
 ```
 
 ## API Reference
@@ -309,16 +309,16 @@ first render**:
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;">
   <span style="inline-size:8rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">aria-label</span>
   <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
-    <md-fab icon="add" aria-label="Create document"></md-fab>
+    <awc-fab icon="add" aria-label="Create document"></awc-fab>
   </div>
   <span style="inline-size:8rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">aria-labelledby</span>
   <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
     <span id="fab-name-src" style="opacity:.7;font-size:.85rem;">Create document</span>
-    <md-fab icon="add" aria-labelledby="fab-name-src"></md-fab>
+    <awc-fab icon="add" aria-labelledby="fab-name-src"></awc-fab>
   </div>
   <span style="inline-size:8rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">label (extended)</span>
   <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
-    <md-fab extended icon="add" label="Create document"></md-fab>
+    <awc-fab extended icon="add" label="Create document"></awc-fab>
   </div>
 </div>`}
   label="All three announce the same name"
@@ -356,13 +356,13 @@ re-check M3's no-wrap/no-truncate rule per locale.
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;">
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
-    <md-fab icon="add" aria-label="Create"></md-fab>
-    <md-fab extended icon="add" label="Create document"></md-fab>
+    <awc-fab icon="add" aria-label="Create"></awc-fab>
+    <awc-fab extended icon="add" label="Create document"></awc-fab>
   </div>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
-    <md-fab icon="add" aria-label="إنشاء"></md-fab>
-    <md-fab extended icon="add" label="إنشاء مستند"></md-fab>
+    <awc-fab icon="add" aria-label="إنشاء"></awc-fab>
+    <awc-fab extended icon="add" label="إنشاء مستند"></awc-fab>
   </div>
 </div>`}
   label="Extended FABs mirror; the icon leads in both directions"
@@ -377,15 +377,15 @@ nothing to mirror.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;">
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><md-fab density="0" icon="add" aria-label="Create 0"></md-fab><md-fab density="0" extended icon="add" label="Create"></md-fab></div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><awc-fab density="0" icon="add" aria-label="Create 0"></awc-fab><awc-fab density="0" extended icon="add" label="Create"></awc-fab></div>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><md-fab density="-1" icon="add" aria-label="Create -1"></md-fab><md-fab density="-1" extended icon="add" label="Create"></md-fab></div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><awc-fab density="-1" icon="add" aria-label="Create -1"></awc-fab><awc-fab density="-1" extended icon="add" label="Create"></awc-fab></div>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><md-fab density="-2" icon="add" aria-label="Create -2"></md-fab><md-fab density="-2" extended icon="add" label="Create"></md-fab></div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><awc-fab density="-2" icon="add" aria-label="Create -2"></awc-fab><awc-fab density="-2" extended icon="add" label="Create"></awc-fab></div>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><md-fab density="-3" icon="add" aria-label="Create -3"></md-fab><md-fab density="-3" extended icon="add" label="Create"></md-fab></div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><awc-fab density="-3" icon="add" aria-label="Create -3"></awc-fab><awc-fab density="-3" extended icon="add" label="Create"></awc-fab></div>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><md-fab density="-4" icon="add" aria-label="Create -4"></md-fab><md-fab density="-4" extended icon="add" label="Create"></md-fab></div>
+  <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;"><awc-fab density="-4" icon="add" aria-label="Create -4"></awc-fab><awc-fab density="-4" extended icon="add" label="Create"></awc-fab></div>
 </div>`}
   label="density 0 through -4"
 />
@@ -420,10 +420,10 @@ query that raises the target back on touch.
   .fab-big-icon::part(icon) { transform: scale(1.3); }
 </style>
 <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
-  <md-fab class="fab-brand" icon="add" aria-label="Brand colour"></md-fab>
-  <md-fab class="fab-brand" extended icon="add" label="Brand extended"></md-fab>
-  <md-fab class="fab-square" icon="edit" aria-label="Square shape"></md-fab>
-  <md-fab class="fab-big-icon" variant="secondary" icon="share" aria-label="Larger icon via ::part"></md-fab>
+  <awc-fab class="fab-brand" icon="add" aria-label="Brand colour"></awc-fab>
+  <awc-fab class="fab-brand" extended icon="add" label="Brand extended"></awc-fab>
+  <awc-fab class="fab-square" icon="edit" aria-label="Square shape"></awc-fab>
+  <awc-fab class="fab-big-icon" variant="secondary" icon="share" aria-label="Larger icon via ::part"></awc-fab>
 </div>`}
   label="Custom properties for colour and shape, ::part for the icon"
 />
@@ -434,12 +434,12 @@ properties cannot reach, such as transforming the glyph itself.
 
 ## Related
 
-[`md-fab-menu`](/components/fab-menu/) ·
-[`md-button`](/components/button/) ·
-[`md-icon-button`](/components/icon-button/) ·
-[`md-navigation-rail`](/components/navigation-rail/) ·
-[`md-toolbar`](/components/toolbar/)
+[`awc-fab-menu`](/components/fab-menu/) ·
+[`awc-button`](/components/button/) ·
+[`awc-icon-button`](/components/icon-button/) ·
+[`awc-navigation-rail`](/components/navigation-rail/) ·
+[`awc-toolbar`](/components/toolbar/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-fab" />
+<LLMContext tag="awc-fab" />

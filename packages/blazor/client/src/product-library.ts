@@ -119,31 +119,31 @@ export function createProductModule(extraAdapters: ReadonlyMap<string, Additiona
             const clearSlow = waitForCoreSlow(scope, host, slowMs);
             // Select reads the dependent custom element's change event when a
             // retained option is renamed or otherwise updated in place.
-            const dependencies = host.localName === "md-select"
-              ? ["md-select-option"]
-              : ["md-autocomplete", "md-date-picker", "md-number-field"].includes(host.localName) ? ["md-text-field"]
-              : host.localName === "md-time-picker" ? ["md-text-field", "md-button", "md-icon-button", "md-ripple"]
-              : host.localName === "md-transfer-list" ? ["md-text-field", "md-chip", "md-checkbox", "md-icon-button", "md-ripple"]
-              : host.localName === "md-breadcrumbs" ? ["md-breadcrumb-item", "md-ripple"]
-              : host.localName === "md-navigation-bar" ? ["md-navigation-tab", "md-ripple"]
-              : host.localName === "md-navigation-rail" ? ["md-navigation-rail-tab", "md-ripple"]
-              : host.localName === "md-stepper" ? ["md-step", "md-button", "md-ripple"]
-              : host.localName === "md-tabs" ? ["md-tab", "md-ripple"]
-              : host.localName === "md-list" ? ["md-list-item", "md-ripple"]
-              : host.localName === "md-organization-chart" ? ["md-avatar", "md-icon-button", "md-tooltip", "md-ripple"]
-              : host.localName === "md-accordion" ? ["md-accordion-item"]
-              : ["md-table", "md-table-container"].includes(host.localName)
-                ? ["md-table-head", "md-table-body", "md-table-foot", "md-table-row", "md-table-cell",
-                    "md-ripple", "md-checkbox", "md-icon-button", "md-table-sort-label", "md-table-expand-toggle",
-                    ...(host.localName === "md-table-container" ? ["md-table", "md-select-option", "md-select",
-                      "md-table-toolbar", "md-table-pagination"] : [])]
-              : host.localName === "md-menu" ? ["md-ripple", "md-menu-item", "md-menu-item-group", "md-sub-menu-item"]
-              : host.localName === "md-fab-menu" ? ["md-ripple", "md-fab", "md-fab-menu-item"]
-              : host.localName === "md-snackbar" ? ["md-button", "md-icon-button", "md-ripple"]
-              : host.localName === "md-search" ? ["md-ripple"]
-              : host.localName === "md-button-group" ? ["md-button", "md-icon-button", "md-ripple"]
-              : host.localName === "md-segmented-button-set" ? ["md-ripple", "md-segmented-button"]
-              : ["md-chip", "md-fab", "md-icon-button", "md-split-button"].includes(host.localName) ? ["md-ripple"] : extraAdapters.get(host.localName)?.dependencies ?? [];
+            const dependencies = host.localName === "awc-select"
+              ? ["awc-select-option"]
+              : ["awc-autocomplete", "awc-date-picker", "awc-number-field"].includes(host.localName) ? ["awc-text-field"]
+              : host.localName === "awc-time-picker" ? ["awc-text-field", "awc-button", "awc-icon-button", "awc-ripple"]
+              : host.localName === "awc-transfer-list" ? ["awc-text-field", "awc-chip", "awc-checkbox", "awc-icon-button", "awc-ripple"]
+              : host.localName === "awc-breadcrumbs" ? ["awc-breadcrumb-item", "awc-ripple"]
+              : host.localName === "awc-navigation-bar" ? ["awc-navigation-tab", "awc-ripple"]
+              : host.localName === "awc-navigation-rail" ? ["awc-navigation-rail-tab", "awc-ripple"]
+              : host.localName === "awc-stepper" ? ["awc-step", "awc-button", "awc-ripple"]
+              : host.localName === "awc-tabs" ? ["awc-tab", "awc-ripple"]
+              : host.localName === "awc-list" ? ["awc-list-item", "awc-ripple"]
+              : host.localName === "awc-organization-chart" ? ["awc-avatar", "awc-icon-button", "awc-tooltip", "awc-ripple"]
+              : host.localName === "awc-accordion" ? ["awc-accordion-item"]
+              : ["awc-table", "awc-table-container"].includes(host.localName)
+                ? ["awc-table-head", "awc-table-body", "awc-table-foot", "awc-table-row", "awc-table-cell",
+                    "awc-ripple", "awc-checkbox", "awc-icon-button", "awc-table-sort-label", "awc-table-expand-toggle",
+                    ...(host.localName === "awc-table-container" ? ["awc-table", "awc-select-option", "awc-select",
+                      "awc-table-toolbar", "awc-table-pagination"] : [])]
+              : host.localName === "awc-menu" ? ["awc-ripple", "awc-menu-item", "awc-menu-item-group", "awc-sub-menu-item"]
+              : host.localName === "awc-fab-menu" ? ["awc-ripple", "awc-fab", "awc-fab-menu-item"]
+              : host.localName === "awc-snackbar" ? ["awc-button", "awc-icon-button", "awc-ripple"]
+              : host.localName === "awc-search" ? ["awc-ripple"]
+              : host.localName === "awc-button-group" ? ["awc-button", "awc-icon-button", "awc-ripple"]
+              : host.localName === "awc-segmented-button-set" ? ["awc-ripple", "awc-segmented-button"]
+              : ["awc-chip", "awc-fab", "awc-icon-button", "awc-split-button"].includes(host.localName) ? ["awc-ripple"] : extraAdapters.get(host.localName)?.dependencies ?? [];
             let dependenciesReady = dependencies.length === 0;
             let retry: number | undefined;
             const observer = new scope.MutationObserver(offer);
@@ -218,60 +218,60 @@ export function createProductModule(extraAdapters: ReadonlyMap<string, Additiona
       },
     };
     const adapters = new Map<string, DeliveryModule>([
-      ["md-organization-chart", createOrganizationChartLibrary(options, { tag: "md-organization-chart", ...metadata["md-organization-chart"] })],
-      ["md-text-field", text],
-      ["md-checkbox", createCheckboxLibrary(options)],
-      ["md-radio", createRadioLibrary(options)],
-      ["md-accordion", createAccordionLibrary(options, { tag: "md-accordion", ...metadata["md-accordion"] })],
-      ["md-breadcrumbs", createBreadcrumbsLibrary(options, { tag: "md-breadcrumbs", ...metadata["md-breadcrumbs"] }, router)],
-      ["md-navigation-bar", createNavigationBarLibrary(options, { tag: "md-navigation-bar", ...metadata["md-navigation-bar"] }, router)],
-      ["md-navigation-rail", createNavigationRailLibrary(options, { tag: "md-navigation-rail", ...metadata["md-navigation-rail"] }, router)],
-      ["md-stepper", createStepperLibrary(options, { tag: "md-stepper", ...metadata["md-stepper"] })],
-      ["md-tabs", createTabsLibrary(options, { tag: "md-tabs", ...metadata["md-tabs"] }, async () => {
-        await Promise.all(["md-tab-panels", "md-tab-panel"].map(tag =>
+      ["awc-organization-chart", createOrganizationChartLibrary(options, { tag: "awc-organization-chart", ...metadata["awc-organization-chart"] })],
+      ["awc-text-field", text],
+      ["awc-checkbox", createCheckboxLibrary(options)],
+      ["awc-radio", createRadioLibrary(options)],
+      ["awc-accordion", createAccordionLibrary(options, { tag: "awc-accordion", ...metadata["awc-accordion"] })],
+      ["awc-breadcrumbs", createBreadcrumbsLibrary(options, { tag: "awc-breadcrumbs", ...metadata["awc-breadcrumbs"] }, router)],
+      ["awc-navigation-bar", createNavigationBarLibrary(options, { tag: "awc-navigation-bar", ...metadata["awc-navigation-bar"] }, router)],
+      ["awc-navigation-rail", createNavigationRailLibrary(options, { tag: "awc-navigation-rail", ...metadata["awc-navigation-rail"] }, router)],
+      ["awc-stepper", createStepperLibrary(options, { tag: "awc-stepper", ...metadata["awc-stepper"] })],
+      ["awc-tabs", createTabsLibrary(options, { tag: "awc-tabs", ...metadata["awc-tabs"] }, async () => {
+        await Promise.all(["awc-tab-panels", "awc-tab-panel"].map(tag =>
           loadCoreDefinition(scope, compatibility, tag, importModule, store)));
       })],
-      ["md-table", createTableLibrary(options, { tag: "md-table", ...metadata["md-table"] })],
-      ["md-table-container", createTableLibrary(options, { tag: "md-table-container", ...metadata["md-table-container"] })],
-      ["md-area-chart", createDataChartLibrary(options, { tag: "md-area-chart", ...metadata["md-area-chart"] })],
-      ["md-bar-chart", createDataChartLibrary(options, { tag: "md-bar-chart", ...metadata["md-bar-chart"] })],
-      ["md-line-chart", createDataChartLibrary(options, { tag: "md-line-chart", ...metadata["md-line-chart"] })],
-      ["md-pie-chart", createDataChartLibrary(options, { tag: "md-pie-chart", ...metadata["md-pie-chart"] })],
-      ["md-sparkline", createSparklineLibrary(options, { tag: "md-sparkline", ...metadata["md-sparkline"] })],
-      ["md-snackbar", createSnackbarLibrary(options, { tag: "md-snackbar", ...metadata["md-snackbar"] })],
-      ["md-menu", createMenuLibrary(options, { tag: "md-menu", ...metadata["md-menu"] })],
-      ["md-fab-menu", createFabMenuLibrary(options, { tag: "md-fab-menu", ...metadata["md-fab-menu"] })],
-      ["md-tooltip", createTooltipLibrary(options, { tag: "md-tooltip", ...metadata["md-tooltip"] })],
-      ["md-app-bar", createAppBarLibrary(options, { tag: "md-app-bar", ...metadata["md-app-bar"] })],
-      ["md-list", createListLibrary(options, { tag: "md-list", ...metadata["md-list"] })],
-      ["md-time-picker", createTimePickerLibrary(options, { tag: "md-time-picker", ...metadata["md-time-picker"] })],
-      ["md-color-picker", createColorPickerLibrary(options, { tag: "md-color-picker", ...metadata["md-color-picker"] })],
-      ["md-transfer-list", createTransferListLibrary(options, { tag: "md-transfer-list", ...metadata["md-transfer-list"] })],
-      ["md-avatar", createAvatarLibrary(options, { tag: "md-avatar", ...metadata["md-avatar"] })],
-      ["md-badge", createBadgeLibrary(options, { tag: "md-badge", ...metadata["md-badge"] })],
-      ["md-card", createCardLibrary(options, { tag: "md-card", ...metadata["md-card"] })],
-      ["md-chip", createChipLibrary(options, { tag: "md-chip", ...metadata["md-chip"] })],
-      ["md-divider", createDividerLibrary(options, { tag: "md-divider", ...metadata["md-divider"] })],
-      ["md-loading-indicator", createLoadingIndicatorLibrary(options, { tag: "md-loading-indicator", ...metadata["md-loading-indicator"] })],
-      ["md-meter", createMeterLibrary(options, { tag: "md-meter", ...metadata["md-meter"] })],
-      ["md-progress-indicator", createProgressIndicatorLibrary(options, { tag: "md-progress-indicator", ...metadata["md-progress-indicator"] })],
-      ["md-skeleton", createSkeletonLibrary(options, { tag: "md-skeleton", ...metadata["md-skeleton"] })],
-      ["md-status-dot", createStatusDotLibrary(options, { tag: "md-status-dot", ...metadata["md-status-dot"] })],
-      ["md-fab", createFabLibrary(options, { tag: "md-fab", ...metadata["md-fab"] })],
-      ["md-segmented-button-set", createSegmentedSetLibrary(options, { tag: "md-segmented-button-set", ...metadata["md-segmented-button-set"] })],
-      ["md-autocomplete", createAutocompleteLibrary(options, { tag: "md-autocomplete", ...metadata["md-autocomplete"] })],
-      ["md-search", createSearchLibrary(options, { tag: "md-search", ...metadata["md-search"] })],
-      ["md-otp-field", createOtpFieldLibrary(options, { tag: "md-otp-field", ...metadata["md-otp-field"] })],
-      ["md-rating", createRatingLibrary(options, { tag: "md-rating", ...metadata["md-rating"] })],
-      ["md-date-picker", createDatePickerLibrary(options, { tag: "md-date-picker", ...metadata["md-date-picker"] })],
-      ["md-number-field", createNumberFieldLibrary(options, { tag: "md-number-field", ...metadata["md-number-field"] })],
-      ["md-slider", createSliderLibrary(options, { tag: "md-slider", ...metadata["md-slider"] })],
-      ["md-switch", createSwitchLibrary(options, { tag: "md-switch", ...metadata["md-switch"] })],
-      ["md-select", createSelectLibrary(options, { tag: "md-select", ...metadata["md-select"] })],
-      ["md-button-group", createButtonGroupLibrary(options, { tag: "md-button-group", ...metadata["md-button-group"] })],
-      ["md-button", createButtonLibrary(options, { tag: "md-button", ...metadata["md-button"] }, router)],
-      ["md-icon-button", createIconButtonLibrary(options, { tag: "md-icon-button", ...metadata["md-icon-button"] }, router)],
-      ["md-split-button", createSplitButtonLibrary(options, { tag: "md-split-button", ...metadata["md-split-button"] })],
+      ["awc-table", createTableLibrary(options, { tag: "awc-table", ...metadata["awc-table"] })],
+      ["awc-table-container", createTableLibrary(options, { tag: "awc-table-container", ...metadata["awc-table-container"] })],
+      ["awc-area-chart", createDataChartLibrary(options, { tag: "awc-area-chart", ...metadata["awc-area-chart"] })],
+      ["awc-bar-chart", createDataChartLibrary(options, { tag: "awc-bar-chart", ...metadata["awc-bar-chart"] })],
+      ["awc-line-chart", createDataChartLibrary(options, { tag: "awc-line-chart", ...metadata["awc-line-chart"] })],
+      ["awc-pie-chart", createDataChartLibrary(options, { tag: "awc-pie-chart", ...metadata["awc-pie-chart"] })],
+      ["awc-sparkline", createSparklineLibrary(options, { tag: "awc-sparkline", ...metadata["awc-sparkline"] })],
+      ["awc-snackbar", createSnackbarLibrary(options, { tag: "awc-snackbar", ...metadata["awc-snackbar"] })],
+      ["awc-menu", createMenuLibrary(options, { tag: "awc-menu", ...metadata["awc-menu"] })],
+      ["awc-fab-menu", createFabMenuLibrary(options, { tag: "awc-fab-menu", ...metadata["awc-fab-menu"] })],
+      ["awc-tooltip", createTooltipLibrary(options, { tag: "awc-tooltip", ...metadata["awc-tooltip"] })],
+      ["awc-app-bar", createAppBarLibrary(options, { tag: "awc-app-bar", ...metadata["awc-app-bar"] })],
+      ["awc-list", createListLibrary(options, { tag: "awc-list", ...metadata["awc-list"] })],
+      ["awc-time-picker", createTimePickerLibrary(options, { tag: "awc-time-picker", ...metadata["awc-time-picker"] })],
+      ["awc-color-picker", createColorPickerLibrary(options, { tag: "awc-color-picker", ...metadata["awc-color-picker"] })],
+      ["awc-transfer-list", createTransferListLibrary(options, { tag: "awc-transfer-list", ...metadata["awc-transfer-list"] })],
+      ["awc-avatar", createAvatarLibrary(options, { tag: "awc-avatar", ...metadata["awc-avatar"] })],
+      ["awc-badge", createBadgeLibrary(options, { tag: "awc-badge", ...metadata["awc-badge"] })],
+      ["awc-card", createCardLibrary(options, { tag: "awc-card", ...metadata["awc-card"] })],
+      ["awc-chip", createChipLibrary(options, { tag: "awc-chip", ...metadata["awc-chip"] })],
+      ["awc-divider", createDividerLibrary(options, { tag: "awc-divider", ...metadata["awc-divider"] })],
+      ["awc-loading-indicator", createLoadingIndicatorLibrary(options, { tag: "awc-loading-indicator", ...metadata["awc-loading-indicator"] })],
+      ["awc-meter", createMeterLibrary(options, { tag: "awc-meter", ...metadata["awc-meter"] })],
+      ["awc-progress-indicator", createProgressIndicatorLibrary(options, { tag: "awc-progress-indicator", ...metadata["awc-progress-indicator"] })],
+      ["awc-skeleton", createSkeletonLibrary(options, { tag: "awc-skeleton", ...metadata["awc-skeleton"] })],
+      ["awc-status-dot", createStatusDotLibrary(options, { tag: "awc-status-dot", ...metadata["awc-status-dot"] })],
+      ["awc-fab", createFabLibrary(options, { tag: "awc-fab", ...metadata["awc-fab"] })],
+      ["awc-segmented-button-set", createSegmentedSetLibrary(options, { tag: "awc-segmented-button-set", ...metadata["awc-segmented-button-set"] })],
+      ["awc-autocomplete", createAutocompleteLibrary(options, { tag: "awc-autocomplete", ...metadata["awc-autocomplete"] })],
+      ["awc-search", createSearchLibrary(options, { tag: "awc-search", ...metadata["awc-search"] })],
+      ["awc-otp-field", createOtpFieldLibrary(options, { tag: "awc-otp-field", ...metadata["awc-otp-field"] })],
+      ["awc-rating", createRatingLibrary(options, { tag: "awc-rating", ...metadata["awc-rating"] })],
+      ["awc-date-picker", createDatePickerLibrary(options, { tag: "awc-date-picker", ...metadata["awc-date-picker"] })],
+      ["awc-number-field", createNumberFieldLibrary(options, { tag: "awc-number-field", ...metadata["awc-number-field"] })],
+      ["awc-slider", createSliderLibrary(options, { tag: "awc-slider", ...metadata["awc-slider"] })],
+      ["awc-switch", createSwitchLibrary(options, { tag: "awc-switch", ...metadata["awc-switch"] })],
+      ["awc-select", createSelectLibrary(options, { tag: "awc-select", ...metadata["awc-select"] })],
+      ["awc-button-group", createButtonGroupLibrary(options, { tag: "awc-button-group", ...metadata["awc-button-group"] })],
+      ["awc-button", createButtonLibrary(options, { tag: "awc-button", ...metadata["awc-button"] }, router)],
+      ["awc-icon-button", createIconButtonLibrary(options, { tag: "awc-icon-button", ...metadata["awc-icon-button"] }, router)],
+      ["awc-split-button", createSplitButtonLibrary(options, { tag: "awc-split-button", ...metadata["awc-split-button"] })],
     ]);
     for (const [tag, { create }] of extraAdapters) adapters.set(tag, create(options));
     library = {

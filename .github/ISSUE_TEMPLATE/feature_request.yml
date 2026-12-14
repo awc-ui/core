@@ -17,7 +17,7 @@ body:
     id: component
     attributes:
       label: Component
-      placeholder: "md-select"
+      placeholder: "awc-select"
     validations:
       required: true
 
@@ -50,7 +50,7 @@ body:
       description: Optional, and you will not be held to it. Markup is fine.
       render: html
       placeholder: |
-        <md-select match="contains">…</md-select>
+        <awc-select match="contains">…</awc-select>
 
   - type: input
     id: spec

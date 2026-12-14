@@ -78,7 +78,7 @@ function answer(choice: (typeof RSVP_CHOICES)[number]) {
     <!-- THREE CHOICES, NOT FIVE. `invited` is a state somebody else put the
          reader in, and `none` is the absence of an answer rather than one. -->
     <span class="event-row__action row">
-      <md-icon-button
+      <awc-icon-button
         v-for="choice in RSVP_CHOICES"
         :key="choice"
         :icon="rsvpIcon[choice]"

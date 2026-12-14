@@ -79,13 +79,13 @@ export function FeedScreen() {
       <div className="columns">
         <div className="columns__main">
           <div className="discovery-tools">
-            <md-text-field ref={searchRef} label={copy.search} value={search}>
+            <awc-text-field ref={searchRef} label={copy.search} value={search}>
               <span slot="leading-icon" className="material-symbols-outlined" aria-hidden="true">
                 search
               </span>
-            </md-text-field>
+            </awc-text-field>
             <div className="discovery-tools__filters" role="group" aria-label={copy.eyebrow}>
-              <md-button
+              <awc-button
                 variant={filter === 'all' ? 'tonal' : 'text'}
                 size="sm"
                 icon="auto_awesome"
@@ -96,8 +96,8 @@ export function FeedScreen() {
                 }}
               >
                 {copy.all}
-              </md-button>
-              <md-button
+              </awc-button>
+              <awc-button
                 variant={filter === 'friends' ? 'tonal' : 'text'}
                 size="sm"
                 icon="people"
@@ -108,8 +108,8 @@ export function FeedScreen() {
                 }}
               >
                 {copy.second}
-              </md-button>
-              <md-button
+              </awc-button>
+              <awc-button
                 variant={filter === 'groups' ? 'tonal' : 'text'}
                 size="sm"
                 icon="groups"
@@ -120,13 +120,13 @@ export function FeedScreen() {
                 }}
               >
                 {copy.third}
-              </md-button>
+              </awc-button>
             </div>
             <div className="discovery-tools__row">
               <p className="discovery-tools__count" role="status">
                 {discoveryCount(items.length, t.locale)}
               </p>
-              <md-button
+              <awc-button
                 class="discovery-tools__reset"
                 size="sm"
                 variant="text"
@@ -139,7 +139,7 @@ export function FeedScreen() {
                 }}
               >
                 {copy.clear}
-              </md-button>
+              </awc-button>
             </div>
           </div>
           <Panel>
@@ -154,9 +154,9 @@ export function FeedScreen() {
 
           {shown < items.length ? (
             <div className="feed__more">
-              <md-button variant="tonal" icon="expand_more" onClick={() => setShown(items.length)}>
+              <awc-button variant="tonal" icon="expand_more" onClick={() => setShown(items.length)}>
                 {t('community.action.viewAll')}
-              </md-button>
+              </awc-button>
             </div>
           ) : (
             <div className="feed__end" hidden={items.length === 0}>

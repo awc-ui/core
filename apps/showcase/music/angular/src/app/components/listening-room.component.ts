@@ -20,19 +20,19 @@ import { ArtComponent } from './bits.component';
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   styles: ':host { display: contents; }',
   template: ` <section class="listening-room" [attr.aria-label]="copy().choose">
-    <md-card class="listening-room__card" variant="filled" full-width
+    <awc-card class="listening-room__card" variant="filled" full-width
       ><div class="listening-room__feature">
         <div class="listening-room__copy">
           <span class="listening-room__eyebrow">{{ copy().eyebrow }}</span>
           <h2>{{ copy().title }}</h2>
           <p>{{ copy().description }}</p>
-          <md-button-group
+          <awc-button-group
             class="listening-room__modes"
             variant="standard"
             selection-mode="single-select"
             required
             [attr.aria-label]="copy().choose"
-            ><md-button
+            ><awc-button
               *ngFor="let value of modes; index as index"
               variant="tonal"
               toggle
@@ -40,8 +40,8 @@ import { ArtComponent } from './bits.component';
               [attr.selected]="mode() === value ? '' : null"
               [attr.aria-pressed]="mode() === value"
               (click)="mode.set(value)"
-              >{{ copy().modes[index] }}</md-button
-            ></md-button-group
+              >{{ copy().modes[index] }}</awc-button
+            ></awc-button-group
           >
           <div class="listening-room__session" aria-live="polite">
             <h3>{{ copy().names[at()] }}</h3>
@@ -51,12 +51,12 @@ import { ArtComponent } from './bits.component';
               ><span>{{ clock(session().duration) }} {{ copy().duration }}</span>
             </div>
           </div>
-          <md-button
+          <awc-button
             class="listening-room__play"
             variant="filled"
             [attr.icon]="playing() ? 'pause' : 'play_arrow'"
             (click)="loaded() ? player.toggle() : player.playSession(session().tracks)"
-            >{{ playing() ? copy().pause : loaded() ? copy().resume : copy().play }}</md-button
+            >{{ playing() ? copy().pause : loaded() ? copy().resume : copy().play }}</awc-button
           >
           <small class="listening-room__demo">{{ copy().demo }}</small>
         </div>
@@ -69,8 +69,8 @@ import { ArtComponent } from './bits.component';
           </div>
           <div class="listening-room__record"></div>
         </div>
-      </div> </md-card
-    ><md-card
+      </div> </awc-card
+    ><awc-card
       variant="outlined"
       role="complementary"
       class="listening-queue"
@@ -85,7 +85,7 @@ import { ArtComponent } from './bits.component';
           class="listening-queue__row"
           [attr.data-current]="track.id === player.transport().trackId ? '' : null"
         >
-          <md-icon-button
+          <awc-icon-button
             [attr.icon]="
               track.id === player.transport().trackId && player.transport().state === 'playing'
                 ? 'pause'
@@ -107,7 +107,7 @@ import { ArtComponent } from './bits.component';
             <strong>{{ track.title }}</strong
             ><span>{{ artistById(track.artistId)?.name }} · {{ clock(track.durationSec) }}</span>
           </div>
-          <md-icon-button
+          <awc-icon-button
             icon="close"
             size="sm"
             [attr.disabled]="track.id === player.transport().trackId ? '' : null"
@@ -116,7 +116,7 @@ import { ArtComponent } from './bits.component';
           />
         </div>
       </div>
-    </md-card>
+    </awc-card>
   </section>`,
 })
 export class ListeningRoomComponent {

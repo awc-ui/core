@@ -67,7 +67,7 @@ export type RouteName = keyof typeof route;
  * choosing something on the screen above. Listing them would put a destination
  * in the navigation surface with no address.
  *
- * `md-navigation-bar` is specified for 3–5 and its manual says so twice; the
+ * `awc-navigation-bar` is specified for 3–5 and its manual says so twice; the
  * rail takes 3–7. Five works in both, so the rail and the bar render the SAME
  * array and the two surfaces cannot disagree about what the app contains.
  *

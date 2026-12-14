@@ -7,7 +7,7 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
-// Component-side model for md-line-chart / md-area-chart: properties → engine spec, the theme read
+// Component-side model for awc-line-chart / awc-area-chart: properties → engine spec, the theme read
 // (theme.ts), xy.ts normalisation, the measured-legend pass and the RTL mirror (chart.ts render()).
 
 /** Author callbacks the Web component takes as function-valued properties. */
@@ -214,7 +214,7 @@ class ChartCartesianInput(
 
 fun chartBuildCartesianSpec(input: ChartCartesianInput, t: ChartTheme): ChartLineSpec {
     val pr = input.props
-    val isArea = input.tag == "md-area-chart"
+    val isArea = input.tag == "awc-area-chart"
     val stack = pr.str("stack", if (isArea) "normal" else "none")
     val percentage = stack == "percentage"
     val locale = pr.str("locale", "")

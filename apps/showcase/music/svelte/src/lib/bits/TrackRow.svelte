@@ -46,7 +46,7 @@
     <!-- `toggle` + `selected`; the FILL comes from the font axis in `app.css`,
          because the Outlined face draws `favorite` and `favorite_border` the
          same and swapping the ligature alone changes nothing. -->
-    <md-icon-button
+    <awc-icon-button
       class="track-row__like"
       toggle
       selected={liked || undefined}
@@ -55,13 +55,13 @@
       data-liked={liked ? '' : undefined}
       aria-label={`${$t(liked ? 'music.action.unlike' : 'music.action.like')}: ${track.title}`}
       on:click={() => toggleLike(track)}
-    ></md-icon-button>
-    <md-icon-button
+    ></awc-icon-button>
+    <awc-icon-button
       class="track-row__play"
       icon={current && $player.transport.state === 'playing' ? 'pause' : 'play_arrow'}
       size="sm"
       aria-label={`${$t('music.action.play')}: ${track.title}`}
       on:click={() => (current ? toggle() : play(track))}
-    ></md-icon-button>
+    ></awc-icon-button>
   </span>
 </div>

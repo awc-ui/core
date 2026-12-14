@@ -10,7 +10,7 @@
   fields replaced, handed to `goalProjection()`. Nothing is added, subtracted,
   divided or compared against a threshold in this file: where a ratio is
   wanted, the component gets `value` and `max` and works it out itself
-  (`md-meter`, `md-progress-indicator`).
+  (`awc-meter`, `awc-progress-indicator`).
 
   WHY THE SCENARIO CARRIES A SYNTHETIC ID — `goalProjection` memoises on
   `goal.id`, so a modified goal reusing its own id would be served the
@@ -25,7 +25,7 @@
   still joined on `month`, not position, so a sampling change degrades to a gap
   in the band instead of a misalignment.
 
-  THE DEFERRED RECOMPUTE — React wires `md-loading-indicator` to
+  THE DEFERRED RECOMPUTE — React wires `awc-loading-indicator` to
   `useDeferredValue`. Svelte has no deferred-render primitive, so the same
   contract is kept by hand: the sliders write `contribution`/`horizonIndex`
   at pointer speed, while the scenario the chart and readout are measured at
@@ -36,14 +36,14 @@
   lagging scenario from the PREVIOUS objective would be measured against the
   wrong baseline.
 
-  `md-meter` vs `md-progress-indicator`: a meter is a STATE ("how full"), a
+  `awc-meter` vs `awc-progress-indicator`: a meter is a STATE ("how full"), a
   progress indicator an ACTIVITY ("how far along") — so funding is a meter and
   the review of open proposals is the determinate indicator.
 
-  `md-color-picker` is `variant="inline"` inside the accordion rather than a
-  popover: the panel surface is an `md-card`, which clips. The goal cards are
+  `awc-color-picker` is `variant="inline"` inside the accordion rather than a
+  popover: the panel surface is an `awc-card`, which clips. The goal cards are
   NOT `interactive` (they hold focusable chips — the manual drops the card's
-  keyboard path for that), so selection is the panel's `md-select`.
+  keyboard path for that), so selection is the panel's `awc-select`.
 -->
 <script lang="ts">
   import { onDestroy } from 'svelte';
@@ -85,7 +85,7 @@
 
   /* ------------------------------------------------------------- constants */
 
-  /** `md-select`'s empty value means "nothing chosen", so the "all" row needs one of its own. */
+  /** `awc-select`'s empty value means "nothing chosen", so the "all" row needs one of its own. */
   const ALL = 'all';
 
   /** The `sortBy` values `GoalFilter` documents, with the dictionary key for each. */
@@ -97,7 +97,7 @@
   ];
 
   /**
-   * The theme roles offered as colour presets, in the order `md-color-picker`
+   * The theme roles offered as colour presets, in the order `awc-color-picker`
    * shows them. Role NAMES, not colours — they are resolved from the live token
    * sheet at render time, so the swatches follow the dock's accent preset and
    * dark mode instead of freezing a hex into this file.
@@ -411,16 +411,16 @@
   })}
 >
   <svelte:fragment slot="aside">
-    <md-chip
+    <awc-chip
       variant="assist"
       appearance="outlined"
       icon="event"
       label={$t('wealth.app.reportingDate', { date: $t.formatDate(REPORTING_DATE, 'medium') })}
-    ></md-chip>
+    ></awc-chip>
   </svelte:fragment>
 
   <svelte:fragment slot="actions">
-    <md-button
+    <awc-button
       variant="text"
       size="sm"
       icon="filter_list_off"
@@ -428,7 +428,7 @@
       on:mdClick={clearFilters}
     >
       {$t('wealth.action.clearFilters')}
-    </md-button>
+    </awc-button>
   </svelte:fragment>
 
   <section class="kpi-grid">
@@ -470,16 +470,16 @@
         value={householdId}
         onChange={(value) => (householdId = value)}
       >
-        <md-select-option value={ALL}>{$t('wealth.common.all')}</md-select-option>
+        <awc-select-option value={ALL}>{$t('wealth.common.all')}</awc-select-option>
         {#each households as household (household.id)}
-          <md-select-option value={household.id}>{household.name}</md-select-option>
+          <awc-select-option value={household.id}>{household.name}</awc-select-option>
         {/each}
       </SelectField>
 
       <SelectField label={$t('wealth.table.type')} value={type} onChange={(value) => (type = value)}>
-        <md-select-option value={ALL}>{$t('wealth.common.all')}</md-select-option>
+        <awc-select-option value={ALL}>{$t('wealth.common.all')}</awc-select-option>
         {#each typeOptions as value (value)}
-          <md-select-option {value}>{$t(`wealth.goalType.${value}`)}</md-select-option>
+          <awc-select-option {value}>{$t(`wealth.goalType.${value}`)}</awc-select-option>
         {/each}
       </SelectField>
 
@@ -488,9 +488,9 @@
         value={status}
         onChange={(value) => (status = value)}
       >
-        <md-select-option value={ALL}>{$t('wealth.common.all')}</md-select-option>
+        <awc-select-option value={ALL}>{$t('wealth.common.all')}</awc-select-option>
         {#each statusOptions as value (value)}
-          <md-select-option {value}>{$t(`wealth.goalStatus.${value}`)}</md-select-option>
+          <awc-select-option {value}>{$t(`wealth.goalStatus.${value}`)}</awc-select-option>
         {/each}
       </SelectField>
 
@@ -500,7 +500,7 @@
         onChange={setSortBy}
       >
         {#each SORT_OPTIONS as option (option.value)}
-          <md-select-option value={option.value}>{$t(option.labelKey)}</md-select-option>
+          <awc-select-option value={option.value}>{$t(option.labelKey)}</awc-select-option>
         {/each}
       </SelectField>
     </div>
@@ -540,7 +540,7 @@
                  — a spinner that moves the controls it is reporting on. -->
             <span class="plan-busy" aria-hidden={!recomputing}>
               {#if recomputing}
-                <md-loading-indicator label={$t('wealth.panel.projection')}></md-loading-indicator>
+                <awc-loading-indicator label={$t('wealth.panel.projection')}></awc-loading-indicator>
               {/if}
             </span>
             <SelectField
@@ -550,22 +550,22 @@
               fullWidth={false}
             >
               {#each filtered as goal (goal.id)}
-                <md-select-option value={goal.id}>
+                <awc-select-option value={goal.id}>
                   {`${$t(goal.typeKey)} · ${goal.householdName}`}
-                </md-select-option>
+                </awc-select-option>
               {/each}
             </SelectField>
             {#if $compact}
-              <md-button variant="tonal" size="sm" icon="tune" on:mdClick={() => (sheetOpen = true)}>
+              <awc-button variant="tonal" size="sm" icon="tune" on:mdClick={() => (sheetOpen = true)}>
                 {$t('wealth.panel.projection')}
-              </md-button>
+              </awc-button>
             {/if}
           </div>
         </svelte:fragment>
 
         <div class="stack">
           <Chart
-            tag="md-area-chart"
+            tag="awc-area-chart"
             label={`${$t(selected.typeKey)} · ${selected.householdName}`}
             {series}
             {xAxis}
@@ -611,7 +611,7 @@
             fixture's own projection, not this scenario's, and borrowing the
             baseline's colour would claim a verdict nothing computed.
           -->
-          <md-meter
+          <awc-meter
             value={scenarioProjected}
             min="0"
             max={selected.targetAmount}
@@ -625,7 +625,7 @@
               notation: 'compact',
               maximumFractionDigits: 1,
             })}
-          ></md-meter>
+          ></awc-meter>
 
           {#if !$compact}
             <Controls
@@ -645,8 +645,8 @@
 
       <div class="stack">
         <Panel>
-          <md-accordion variant="outlined" heading-level="3" default-expanded="0">
-            <md-accordion-item
+          <awc-accordion variant="outlined" heading-level="3" default-expanded="0">
+            <awc-accordion-item
               headline={$t('wealth.goal.assumedGrowth', {
                 value: $t.formatPercent(selected.assumedAnnualGrowth, {
                   maximumFractionDigits: 1,
@@ -688,11 +688,11 @@
               <p class="muted">
                 {$t('wealth.common.since', { date: $t.formatDate(selected.createdDate, 'medium') })}
               </p>
-            </md-accordion-item>
+            </awc-accordion-item>
 
             <MandateAssumptions householdId={selected.householdId} />
 
-            <md-accordion-item headline={$t(selected.typeKey)} icon="palette">
+            <awc-accordion-item headline={$t(selected.typeKey)} icon="palette">
               <!--
                 The category's colour in the chart legend.
 
@@ -704,7 +704,7 @@
                 on because a swatch alone is not an accessible carrier of the
                 value.
               -->
-              <md-color-picker
+              <awc-color-picker
                 class="plan-picker"
                 variant="inline"
                 format="hex"
@@ -714,9 +714,9 @@
                 aria-label={$t(selected.typeKey)}
                 on:mdInput={onPickerInput}
                 on:mdChange={onPickerChange}
-              ></md-color-picker>
-            </md-accordion-item>
-          </md-accordion>
+              ></awc-color-picker>
+            </awc-accordion-item>
+          </awc-accordion>
         </Panel>
 
         <Panel title={$t('wealth.panel.review')} subtitle={selected.householdName}>
@@ -746,7 +746,7 @@
       `closeable` ✕ in the header, the drag handle, the scrim and Escape — and
       all four emit `mdClose`, which is what the handler below listens to.
     -->
-    <md-bottom-sheet
+    <awc-bottom-sheet
       open={sheetOpen || undefined}
       variant="standard"
       closeable
@@ -768,7 +768,7 @@
           onReset={resetScenario}
         />
       </div>
-    </md-bottom-sheet>
+    </awc-bottom-sheet>
   {/if}
 
   <!--

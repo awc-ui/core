@@ -23,7 +23,7 @@ import { ShowcaseComponent } from '../lib/screen.base';
  * The React build has a `bits.tsx` full of one-line components because a React
  * component is a function call and costs nothing to declare. An Angular
  * component is a decorated class with its own template and imports, and eight
- * files that each render a single `<md-chip>` with a different colour lookup
+ * files that each render a single `<awc-chip>` with a different colour lookup
  * would be more ceremony than the thing they wrap. So they share a module, and
  * the two that vary by domain value take a `kind`.
  *
@@ -46,10 +46,10 @@ import { ShowcaseComponent } from '../lib/screen.base';
  */
 
 @Component({
-  selector: 'md-chip[awcChip]',
+  selector: 'awc-chip[awcChip]',
   standalone: true,
   /*
-   * An ATTRIBUTE selector on `md-chip` itself, so this component IS the chip
+   * An ATTRIBUTE selector on `awc-chip` itself, so this component IS the chip
    * rather than wrapping one. `display: contents` would have hidden a wrapper
    * from layout, but not from the DOM — and the DOM is what a screen reader
    * walks. A chip nested inside a wrapper element is no longer the SIBLING of the
@@ -105,18 +105,18 @@ export class ChipComponent extends ShowcaseComponent {
 }
 
 /**
- * The status dots. `inline` on every one: without it `md-status-dot` is a block,
+ * The status dots. `inline` on every one: without it `awc-status-dot` is a block,
  * and a dot set beside a word sits on its own baseline a few pixels low.
  *
  * The `severity` dot carries NO label, and that is the interesting one. It is
  * rendered immediately beside a chip holding the same word, so naming it too
  * makes every watchlist row announce the severity twice. Unlabelled,
- * `md-status-dot` falls back to `role="presentation"` + `aria-hidden`, which is
+ * `awc-status-dot` falls back to `role="presentation"` + `aria-hidden`, which is
  * what a decorative mark sitting next to its own label should be. The `watch`
  * dot stands alone, so its label is the only word available and it keeps one.
  */
 @Component({
-  selector: 'md-status-dot[awcDot]',
+  selector: 'awc-status-dot[awcDot]',
   standalone: true,
   /* An attribute selector, for the same reason the chip above has one. */
   host: {
@@ -158,13 +158,13 @@ export class DotComponent extends ShowcaseComponent {
  * immediately beside it held the same word, so naming both announced the
  * severity twice per row. Here the dot stands alone at the other end of the
  * row, so an unlabelled one would leave its colour as the only carrier of
- * meaning — exactly the failure `md-status-dot`'s `label` exists to prevent.
+ * meaning — exactly the failure `awc-status-dot`'s `label` exists to prevent.
  *
  * An attribute selector, like the chip and dot above, so the component IS the
  * element rather than wrapping one.
  */
 @Component({
-  selector: 'md-status-dot[awcSeverityDot]',
+  selector: 'awc-status-dot[awcSeverityDot]',
   standalone: true,
   host: {
     inline: '',
@@ -193,7 +193,7 @@ export class SeverityDotComponent extends ShowcaseComponent {
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <md-meter
+    <awc-meter
       [attr.value]="clamped"
       min="0"
       [attr.max]="max * 100"
@@ -203,7 +203,7 @@ export class SeverityDotComponent extends ShowcaseComponent {
       show-label
       show-value
       [attr.value-text]="t.formatPercent(fraction, { maximumFractionDigits: 1 })"
-    ></md-meter>
+    ></awc-meter>
   `,
 })
 export class RatioMeterComponent extends ShowcaseComponent {
@@ -221,7 +221,7 @@ export class RatioMeterComponent extends ShowcaseComponent {
  * One covenant, as a headroom meter.
  *
  * `headroomPct` is a SIGNED fraction of the threshold and can be negative — a
- * breach. `md-meter` has no negative range, so the bar shows headroom clamped
+ * breach. `awc-meter` has no negative range, so the bar shows headroom clamped
  * into 0…50% of threshold and the sign is carried by the colour, the status chip
  * and the signed percentage text. Reading the bar alone never tells you a
  * breached covenant is fine: at a breach the bar is empty AND red.
@@ -236,9 +236,9 @@ export class RatioMeterComponent extends ShowcaseComponent {
     <div class="covenant">
       <div class="covenant__head">
         <h3 class="covenant__name">{{ t(covenant.nameKey + '.abbr') }}</h3>
-        <md-chip awcChip kind="covenant" [value]="covenant.status"></md-chip>
+        <awc-chip awcChip kind="covenant" [value]="covenant.status"></awc-chip>
       </div>
-      <md-meter
+      <awc-meter
         [attr.value]="clamped"
         min="0"
         max="50"
@@ -248,7 +248,7 @@ export class RatioMeterComponent extends ShowcaseComponent {
         show-label
         [attr.value-text]="headroomText"
         show-value
-      ></md-meter>
+      ></awc-meter>
       <div class="covenant__figures">
         <span>{{ t('table.direction') }}: {{ t('covenantDirection.' + covenant.direction) }}</span>
         <span class="num">
@@ -288,7 +288,7 @@ export class CovenantMeterComponent extends ShowcaseComponent {
  * A KPI tile: label, figure, its own eight-point sparkline, and a footnote.
  *
  * The badge is projected rather than an input, because the only tile that has
- * one wants a `<md-badge>` anchored beside a `<md-button>`.
+ * one wants a `<awc-badge>` anchored beside a `<awc-button>`.
  */
 @Component({
   selector: 'awc-kpi-tile',
@@ -297,7 +297,7 @@ export class CovenantMeterComponent extends ShowcaseComponent {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   imports: [],
   template: `
-    <md-card variant="filled" full-width>
+    <awc-card variant="filled" full-width>
       <div class="kpi">
         <p class="kpi__label">{{ label }}</p>
         <p class="kpi__value">{{ value }}</p>
@@ -310,7 +310,7 @@ export class CovenantMeterComponent extends ShowcaseComponent {
           <div class="kpi__foot"><span>{{ hint }}</span></div>
         }
       </div>
-    </md-card>
+    </awc-card>
   `,
 })
 export class KpiTileComponent {

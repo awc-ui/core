@@ -15,7 +15,7 @@ import { createSegmentMembers, readSegmentMembers, segmentsRendered } from "./se
 import { clearStartupFailure, showStartupFailure } from "./startup-failure";
 import { attachDiscreteSubmit } from "./submit-flush";
 
-const tag = "md-segmented-button-set";
+const tag = "awc-segmented-button-set";
 const selectionEvent = "awc-segmented-set-selection";
 
 interface SegmentedHost extends HTMLElement {

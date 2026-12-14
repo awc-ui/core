@@ -23,10 +23,10 @@ const CAPTION_MAX = 280;
  * The composer — the form screen, and the one that argues back.
  *
  * FOUR STEPS IN A LINEAR STEPPER: pick a picture, write a caption, choose an
- * audience, check it. `md-stepper` in `linear` mode refuses to advance while a
+ * audience, check it. `awc-stepper` in `linear` mode refuses to advance while a
  * step is invalid.
  *
- * THREE THINGS ABOUT `md-stepper` THAT ARE EASY TO GET WRONG, all found by
+ * THREE THINGS ABOUT `awc-stepper` THAT ARE EASY TO GET WRONG, all found by
  * pressing the buttons in the React port:
  *   · the mode prop is `mode`, not `variant` (`variant` is default | mobile);
  *   · the controlled index is `active`, not `active-index`;
@@ -65,7 +65,7 @@ const CAPTION_MAX = 280;
 
       <div class="composer">
         <div class="composer__form">
-          <md-stepper
+          <awc-stepper
             mode="linear"
             [attr.active]="step"
             orientation="vertical"
@@ -82,7 +82,7 @@ const CAPTION_MAX = 280;
             (mdBeforeChange)="onBeforeChange($any($event))"
             (mdStepChange)="step = $any($event).detail?.index ?? 0"
           >
-            <md-step
+            <awc-step
               [attr.label]="t('social.panel.media')"
               icon="image"
               [attr.completed]="media ? '' : null"
@@ -104,14 +104,14 @@ const CAPTION_MAX = 280;
                   </li>
                 }
               </ul>
-            </md-step>
+            </awc-step>
 
-            <md-step
+            <awc-step
               [attr.label]="t('social.panel.caption')"
               icon="edit"
               [attr.completed]="caption.trim() !== '' ? '' : null"
             >
-              <md-text-field
+              <awc-text-field
                 [attr.label]="t('social.panel.caption')"
                 [attr.value]="caption"
                 multiline="fixed"
@@ -120,13 +120,13 @@ const CAPTION_MAX = 280;
                 [attr.maxlength]="captionMax"
                 [attr.supporting-text]="t('social.hint.captionLimit', { max: captionMax })"
                 (mdInput)="onCaption($any($event))"
-              ></md-text-field>
+              ></awc-text-field>
               <p class="muted composer__count">
                 {{ t('social.common.characters', { count: caption.length, max: captionMax }) }}
               </p>
-            </md-step>
+            </awc-step>
 
-            <md-step [attr.label]="t('social.panel.audience')" icon="visibility" completed>
+            <awc-step [attr.label]="t('social.panel.audience')" icon="visibility" completed>
               <!-- A RADIO GROUP, NOT A SELECT. Four options, each needing a
                    sentence of explanation — a select shows one at a time and
                    hides the explanations behind it. -->
@@ -137,12 +137,12 @@ const CAPTION_MAX = 280;
               >
                 @for (option of audiences; track option.value) {
                   <label class="composer__option" [attr.data-on]="audience === option.value ? '' : null">
-                    <md-radio
+                    <awc-radio
                       name="audience"
                       [attr.value]="option.value"
                       [attr.checked]="audience === option.value ? '' : null"
                       (click)="audience = option.value"
-                    ></md-radio>
+                    ></awc-radio>
                     <span class="composer__option-text">
                       <span class="strong">
                         <span class="material-symbols-outlined" aria-hidden="true">{{
@@ -161,28 +161,28 @@ const CAPTION_MAX = 280;
               <p class="muted">{{ t('social.hint.tapToTag') }}</p>
               <div class="facet-row">
                 @for (person of people; track person.id) {
-                  <md-chip
+                  <awc-chip
                     variant="filter"
                     appearance="outlined"
                     [attr.label]="person.displayName"
                     [attr.selected]="tagged.includes(person.id) ? '' : null"
                     (click)="toggleTag(person.id)"
-                  ></md-chip>
+                  ></awc-chip>
                 }
               </div>
-            </md-step>
+            </awc-step>
 
-            <md-step [attr.label]="t('social.panel.preview')" icon="task_alt">
+            <awc-step [attr.label]="t('social.panel.preview')" icon="task_alt">
               <div class="row">
-                <md-button variant="filled" icon="send" (mdClick)="publish()">
+                <awc-button variant="filled" icon="send" (mdClick)="publish()">
                   {{ t('social.action.post') }}
-                </md-button>
-                <md-button variant="text" (mdClick)="reset()">
+                </awc-button>
+                <awc-button variant="text" (mdClick)="reset()">
                   {{ t('social.action.cancel') }}
-                </md-button>
+                </awc-button>
               </div>
-            </md-step>
-          </md-stepper>
+            </awc-step>
+          </awc-stepper>
         </div>
 
         <!-- THE PREVIEW IS ALWAYS VISIBLE, not a fourth step you arrive at. It
@@ -194,7 +194,7 @@ const CAPTION_MAX = 280;
             <article class="post-card">
               <header class="post-card__head">
                 <span class="post-card__author">
-                  <awc-avatar [person]="viewer" size="small" />
+                  <awc-showcase-avatar [person]="viewer" size="small" />
                   <span class="post-card__names">
                     <!-- Not a link: this previews a post that does not exist
                          yet, and a profile link inside it invites the reader to
@@ -202,13 +202,13 @@ const CAPTION_MAX = 280;
                     <awc-person-name [person]="viewer" />
                   </span>
                 </span>
-                <md-chip
+                <awc-chip
                   variant="assist"
                   appearance="outlined"
                   color="secondary"
                   [attr.icon]="icon(audience)"
                   [attr.label]="t(audienceLabelKey)"
-                ></md-chip>
+                ></awc-chip>
               </header>
 
               @if (media) {
@@ -248,7 +248,7 @@ const CAPTION_MAX = 280;
         </aside>
       </div>
 
-      <awc-snackbar [message]="message" [onClose]="close" />
+      <awc-showcase-snackbar [message]="message" [onClose]="close" />
     </awc-screen>
   `,
 })

@@ -10,23 +10,23 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdTooltipCustomEvent } from "@awc-ui/core";
+import type { AwcTooltipCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdTooltip as MdTooltipElement, defineCustomElement as defineMdTooltip } from "@awc-ui/core/dist/components/md-tooltip.js";
+import { AwcTooltip as AwcTooltipElement, defineCustomElement as defineAwcTooltip } from "@awc-ui/core/dist/components/awc-tooltip.js";
 
 export type MdTooltipEvents = {
-    onMdOpen: EventName<MdTooltipCustomEvent<void>>,
-    onMdClose: EventName<MdTooltipCustomEvent<void>>
+    onMdOpen: EventName<AwcTooltipCustomEvent<void>>,
+    onMdClose: EventName<AwcTooltipCustomEvent<void>>
 };
 
-export const MdTooltip: StencilReactComponent<MdTooltipElement, MdTooltipEvents, Components.MdTooltip> = /*@__PURE__*/ createComponent<MdTooltipElement, MdTooltipEvents, Components.MdTooltip>({
-    tagName: 'md-tooltip',
-    elementClass: MdTooltipElement,
+export const MdTooltip: StencilReactComponent<AwcTooltipElement, MdTooltipEvents, Components.AwcTooltip> = /*@__PURE__*/ createComponent<AwcTooltipElement, MdTooltipEvents, Components.AwcTooltip>({
+    tagName: 'awc-tooltip',
+    elementClass: AwcTooltipElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
         onMdOpen: 'mdOpen',
         onMdClose: 'mdClose'
     } as MdTooltipEvents,
-    defineCustomElement: defineMdTooltip
+    defineCustomElement: defineAwcTooltip
 });

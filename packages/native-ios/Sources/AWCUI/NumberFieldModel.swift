@@ -2,7 +2,7 @@ import Foundation
 import JavaScriptCore
 import SwiftUI
 
-/// md-number-field properties (source defaults).
+/// awc-number-field properties (source defaults).
 struct AWCNumberFieldModel: Equatable {
     var variant = "filled", label = "", placeholder = "", supportingText = "", errorText = ""
     var error = false, disabled = false, readOnly = false, required = false, reserveSupportingSpace = false, hidden = false
@@ -127,7 +127,7 @@ struct AWCNumberFieldModel: Equatable {
     func cleanFloat(_ n: Double) -> Double { api.invokeMethod("cleanFloat", withArguments: [n])?.toDouble() ?? n }
 }
 
-/// Constraint validity of md-number-field: a custom message wins (customError), else an empty required field is
+/// Constraint validity of awc-number-field: a custom message wins (customError), else an empty required field is
 /// valueMissing with `errorText || valueMissingLabel`.
 struct AWCNumberFieldValidity: Equatable {
     let valid: Bool, message: String, flags: [String: Bool], flag: String?

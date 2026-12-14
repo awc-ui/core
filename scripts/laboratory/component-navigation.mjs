@@ -32,7 +32,7 @@ export function buildDocumentationNavigation(manifest, excluded) {
   const seen = new Set();
   for (const component of manifest.components) {
     if (typeof component.slug !== 'string' || typeof component.tag !== 'string'
-      || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(component.slug) || !/^md-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(component.tag)
+      || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(component.slug) || !/^awc-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(component.tag)
       || !validText(component.title) || !validText(component.category) || seen.has(component.tag)) throw new Error('Invalid docs component.');
     seen.add(component.tag);
     if (excluded.has(component.slug)) continue;

@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// The exported `::part()` targets of md-line-chart / md-area-chart / md-bar-chart (header, canvas, empty, loading, footer and
-/// the zoom strip: zoom, zoom-slider, zoom-pan, zoom-band and md-slider's zoom-track / zoom-window / zoom-handle),
-/// md-pie-chart (header, canvas, center, empty, loading, footer) and md-sparkline (canvas).
+/// The exported `::part()` targets of awc-line-chart / awc-area-chart / awc-bar-chart (header, canvas, empty, loading, footer and
+/// the zoom strip: zoom, zoom-slider, zoom-pan, zoom-band and awc-slider's zoom-track / zoom-window / zoom-handle),
+/// awc-pie-chart (header, canvas, center, empty, loading, footer) and awc-sparkline (canvas).
 public enum AWCChartPart: String, CaseIterable, Sendable, Hashable {
     case header, canvas, empty, loading, footer, center
     case zoom, zoomSlider = "zoom-slider", zoomPan = "zoom-pan", zoomBand = "zoom-band"
@@ -10,8 +10,8 @@ public enum AWCChartPart: String, CaseIterable, Sendable, Hashable {
     /// The parts a chart kind exports (its CEM `cssParts`).
     public static func exported(by tag: String) -> [AWCChartPart] {
         switch tag {
-        case "md-pie-chart": return [.header, .canvas, .center, .empty, .loading, .footer]
-        case "md-sparkline": return [.canvas]
+        case "awc-pie-chart": return [.header, .canvas, .center, .empty, .loading, .footer]
+        case "awc-sparkline": return [.canvas]
         default: return [.zoom, .zoomSlider, .zoomPan, .header, .canvas, .empty, .loading, .zoomBand, .footer, .zoomTrack, .zoomWindow, .zoomHandle]
         }
     }

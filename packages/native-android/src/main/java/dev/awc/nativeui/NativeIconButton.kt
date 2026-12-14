@@ -58,7 +58,7 @@ internal data class NativeIconButtonPalette(val container: String?, val icon: St
     }
 }
 
-/** Unlike md-button, the source icon button commits navigation/selection before notification. */
+/** Unlike awc-button, the source icon button commits navigation/selection before notification. */
 internal fun performNativeIconButtonAction(
     p: Props, selected: Boolean, emit: EventSink, action: AWCActionDispatcher?, router: AWCURLRouter,
     targetID: String, listeners: List<(AWCActionEvent)->Unit>, activation: AWCActivationMetadata,
@@ -69,7 +69,7 @@ internal fun performNativeIconButtonAction(
     val next = if(p.bool("toggle")) !selected else selected
     if(p.bool("toggle")) commit(next)
     val detail = eventDetail("selected" to next)
-    dispatchNativeAction(AWCActionEvent("mdClick","md-icon-button",detail,targetID=targetID,activation=activation),action,listeners)
+    dispatchNativeAction(AWCActionEvent("mdClick","awc-icon-button",detail,targetID=targetID,activation=activation),action,listeners)
     emit("mdClick",detail)
     return true
 }
@@ -133,7 +133,7 @@ private data class IconWave(val press: PressInteraction.Press, val start: Long?=
     val keyboardScope=rememberCoroutineScope()
     var keyboardJob by remember { mutableStateOf<Job?>(null) }
     DisposableEffect(enabled) { onDispose { keyboardJob?.cancel();keyboardPressed=false } }
-    // md-ripple's wave ignores reduced motion (Chrome grows and fades it with reduce set): only the system animator setting.
+    // awc-ripple's wave ignores reduced motion (Chrome grows and fades it with reduce set): only the system animator setting.
     val rippleReduced=!ValueAnimator.areAnimatorsEnabled()
     val waves=remember { mutableStateListOf<IconWave>() }
     var now by remember { mutableLongStateOf(0) }
@@ -159,7 +159,7 @@ private data class IconWave(val press: PressInteraction.Press, val start: Long?=
     }
     val morph=p.bool("shapeMorph",true)
     val resting=appearance.cornerRadius?.toFloat() ?: if(p.str("shape")=="square") metrics.square else metrics.round
-    // Source morph targets override a fixed resting radius, unlike md-button's hook.
+    // Source morph targets override a fixed resting radius, unlike awc-button's hook.
     val targetRadius=if(morph && pressed) metrics.pressed else if(morph && selected) {
         if(p.str("shape")=="square") metrics.round else metrics.square
     } else resting
@@ -209,7 +209,7 @@ private data class IconWave(val press: PressInteraction.Press, val start: Long?=
     val groupAppearance=if(direct) LocalAWCButtonGroupAppearance.current else null
     if(direct) group!!.childSizing[identity]=ButtonGroupSizing(connectedFloor,borderWidth*2,0f,height.coerceAtMost(groupAppearance?.maxHeight?.toFloat() ?: Float.POSITIVE_INFINITY))
     val dimensions=if(!direct) Modifier.requiredSize(width.dp,height.dp) else Modifier.widthIn(min=connectedFloor.dp).width(width.dp).height(height.coerceAtMost(groupAppearance?.maxHeight?.toFloat() ?: Float.POSITIVE_INFINITY).dp)
-    Box(dimensions.inspectAWCNode(inspection,"","md-icon-button",rootMetrics)
+    Box(dimensions.inspectAWCNode(inspection,"","awc-icon-button",rootMetrics)
         .zIndex(if(focused) 1f else 0f)
         .drawBehind {
             if(focused && !p.bool("disabled")) {
@@ -237,7 +237,7 @@ private data class IconWave(val press: PressInteraction.Press, val start: Long?=
                         val growth=if(rippleReduced) 1f else IconStandard.transform((elapsed/450f).coerceIn(0f,1f))
                         val fade=wave.end?.let { max(450f,(it-(wave.start ?: now))/1_000_000f) } ?: Float.POSITIVE_INFINITY
                         val alpha=if(rippleReduced) { if(wave.end==null) .12f else 0f } else .12f*(1-IconStandard.transform(((elapsed-fade)/150f).coerceIn(0f,1f)))
-                        // md-ripple inherits currentColor, independently of state-layer ink.
+                        // awc-ripple inherits currentColor, independently of state-layer ink.
                         drawCircle(icon.copy(alpha=icon.alpha*alpha),r*growth,origin)
                     }
                 }
@@ -280,7 +280,7 @@ private data class IconWave(val press: PressInteraction.Press, val start: Long?=
             if(!enabled) disabled()
             if(p.bool("toggle")) this.selected=selected
             if(label.isNotEmpty()) contentDescription=label
-            // aria-expanded (a disclosure icon button, e.g. md-table-expand-toggle): its state and the expand / collapse action.
+            // aria-expanded (a disclosure icon button, e.g. awc-table-expand-toggle): its state and the expand / collapse action.
             when(p.str("aria-expanded")) {
                 "true" -> { stateDescription="Expanded"; collapse { activate(AWCActivationMetadata("accessibility")); true } }
                 "false" -> { stateDescription="Collapsed"; expand { activate(AWCActivationMetadata("accessibility")); true } }

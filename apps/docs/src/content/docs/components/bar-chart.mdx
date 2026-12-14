@@ -24,7 +24,7 @@ the dependency tree suggests. The guidance below is house rules.
 :::
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Live preview"
   storyId="charts-bar-chart--playground"
   attrs={{ label: 'Sales by quarter', legend: 'top-end' }}
@@ -40,7 +40,7 @@ the dependency tree suggests. The guidance below is house rules.
 
 ## Install
 
-<ComponentSetup tag="md-bar-chart" example="" />
+<ComponentSetup tag="awc-bar-chart" example="" />
 
 ## When to use
 
@@ -53,11 +53,11 @@ the dependency tree suggests. The guidance below is house rules.
 
 | Situation | Use instead |
 |---|---|
-| A trend over time | [`md-line-chart`](/components/line-chart/) |
-| Trend plus cumulative volume | [`md-area-chart`](/components/area-chart/) |
-| Parts of a single whole (≤ ~6) | [`md-pie-chart`](/components/pie-chart/) |
-| An inline micro-trend | [`md-sparkline`](/components/sparkline/) |
-| Exact values users must read | [`md-table`](/components/table/) |
+| A trend over time | [`awc-line-chart`](/components/line-chart/) |
+| Trend plus cumulative volume | [`awc-area-chart`](/components/area-chart/) |
+| Parts of a single whole (≤ ~6) | [`awc-pie-chart`](/components/pie-chart/) |
+| An inline micro-trend | [`awc-sparkline`](/components/sparkline/) |
+| Exact values users must read | [`awc-table`](/components/table/) |
 | Two or three numbers | Plain text |
 | A continuous distribution | A histogram — build the bins yourself into `series` |
 
@@ -80,7 +80,7 @@ the dependency tree suggests. The guidance below is house rules.
 ### Vertical (default)
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Vertical"
   storyId="charts-bar-chart--basic"
   attrs={{ layout: 'vertical' }}
@@ -96,7 +96,7 @@ Use it for long category names. Don't rotate labels to 90° to make a vertical
 chart fit — turn the chart instead.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Horizontal"
   storyId="charts-bar-chart--horizontal"
   attrs={{ layout: 'horizontal' }}
@@ -113,7 +113,7 @@ is the layout for a ranked comparison of a few series across named categories �
 the labels get the room they need and each group still reads as one row.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Grouped bars, horizontal"
   storyId="charts-bar-chart--grouped-horizontal"
   attrs={{ layout: 'horizontal', legend: 'bottom', 'show-labels': true }}
@@ -130,14 +130,14 @@ the labels get the room they need and each group still reads as one row.
 ## Stack modes
 
 :::caution[The default is `none`, not `normal`]
-`md-bar-chart` renders grouped bars by default. That is the opposite of
-[`md-area-chart`](/components/area-chart/), where `stack` defaults to `normal`.
+`awc-bar-chart` renders grouped bars by default. That is the opposite of
+[`awc-area-chart`](/components/area-chart/), where `stack` defaults to `normal`.
 :::
 
 ### Grouped (default)
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Grouped"
   storyId="charts-bar-chart--grouped"
   fixture={{
@@ -152,7 +152,7 @@ the labels get the room they need and each group still reads as one row.
 ### Stacked
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Stacked, with totals"
   attrs={{ stack: 'normal', 'show-totals': true }}
   fixture={{
@@ -168,7 +168,7 @@ the labels get the room they need and each group still reads as one row.
 ### Percentage (share-of-total)
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Share-of-total"
   storyId="charts-bar-chart--percentage"
   attrs={{ stack: 'percentage' }}
@@ -193,7 +193,7 @@ row starts and ends in the same place, so the eye compares segment boundaries
 rather than bar ends.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Share of traffic per channel"
   storyId="charts-bar-chart--stacked-bar"
   attrs={{ layout: 'horizontal', stack: 'percentage', legend: 'bottom', 'corner-radius': 4 }}
@@ -224,7 +224,7 @@ const series = [
 ```
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Two stacks per category, side by side"
   storyId="charts-bar-chart--stacked-and-grouped"
   attrs={{ stack: 'normal', legend: 'bottom', 'corner-radius': 4, 'show-labels': true }}
@@ -251,7 +251,7 @@ unit, a period or a source, so the axis label doesn't have to carry it.
 plot.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Title, subtitle and a formatted value axis"
   storyId="charts-bar-chart--column-chart"
   attrs={{ label: 'Cereal production', subtitle: 'Source: FAOSTAT, 2023', legend: 'bottom' }}
@@ -270,7 +270,7 @@ Centre the title when the chart is the whole story rather than one panel in a
 grid — a centred title over a share-of-total chart reads as a headline:
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="title-align=center over a percentage stack"
   storyId="charts-bar-chart--percentage-stacked"
   attrs={{
@@ -301,7 +301,7 @@ accept either a CSS-style percentage string (`"30%"`) or a raw number.
 contexts where rounded corners cost too many pixels.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Soft corners, MD3 Expressive"
   storyId="charts-bar-chart--rounded-corners"
   attrs={{ 'corner-radius': 12, 'category-gap': '40%' }}
@@ -328,7 +328,7 @@ const series = [{
 ```
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Length = cost per hour, width = share of GDP"
   storyId="charts-bar-chart--variwide"
   attrs={{ legend: 'none', 'corner-radius': 4, 'category-gap': '12%', 'show-labels': true }}
@@ -361,7 +361,7 @@ tick, which is the convention for names too long to sit upright. Without it,
 labels that don't fit their own band are truncated with an ellipsis instead.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="labelRotation: -45 — long city names leaning under their ticks"
   storyId="charts-bar-chart--rotated-labels"
   attrs={{ legend: 'none', 'corner-radius': 6, 'show-labels': true }}
@@ -381,7 +381,7 @@ few awkward names, not a substitute for turning the chart.
 ## Inline data labels
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="show-labels — the value printed on each bar"
   storyId="charts-bar-chart--with-data-labels"
   attrs={{ 'show-labels': true }}
@@ -402,7 +402,7 @@ number, and drop `show-labels` when they aren't: a total above a stack of thin
 slivers still tells the reader the thing they came for.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="show-totals with a normal stack"
   storyId="charts-bar-chart--stacked-with-totals"
   attrs={{ label: 'Sessions by device', stack: 'normal', 'show-totals': true, legend: 'bottom' }}
@@ -423,7 +423,7 @@ role: it follows the theme and stays legible in dark mode, where a hardcoded hex
 will not.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Role names — primary, secondary, tertiary"
   storyId="charts-bar-chart--custom-colors"
   attrs={{ legend: 'bottom' }}
@@ -438,7 +438,7 @@ will not.
 />
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Explicit CSS colours — hex, rgb and named"
   storyId="charts-bar-chart--series-color-formats"
   attrs={{ legend: 'bottom' }}
@@ -463,7 +463,7 @@ cut. Reach for it when a category is genuinely an order of magnitude out; if the
 spread is merely wide, a log scale or a second chart is the better answer.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="breaks: 'auto' — Infra dwarfs the rest"
   storyId="charts-bar-chart--axis-breaks"
   attrs={{ legend: 'none', 'show-labels': true }}
@@ -482,7 +482,7 @@ baseline — the shape for a spread (daily temperature range, min/max latency,
 a salary band) where zero is not the interesting reference point.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="range: [[low, high], …] — monthly temperature spread"
   storyId="charts-bar-chart--column-range"
   attrs={{ legend: 'none' }}
@@ -506,7 +506,7 @@ Bars that cross zero fill both ways, and the axis keeps the zero line where the
 data puts it.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Net change"
   storyId="charts-bar-chart--negative-values"
   attrs={{ 'show-labels': true, legend: 'none' }}
@@ -528,7 +528,7 @@ gutter. It exists for exactly this chart: with labels on one side only, a name
 sits a long way from half the data it names.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Age structure — mirrored labels, one side negated"
   storyId="charts-bar-chart--population-pyramid"
   attrs={{ label: 'Population by age', layout: 'horizontal', stack: 'normal', legend: 'bottom', 'corner-radius': 8 }}
@@ -562,7 +562,7 @@ against the same position. The engine zero-aligns the two axes, so the chart
 keeps one baseline and negative months open downward on both.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Rainfall on the left axis, temperature overlaid on the right"
   storyId="charts-bar-chart--fixed-placement"
   attrs={{ label: 'Oslo climate', legend: 'bottom', 'corner-radius': 4, 'category-gap': '34%' }}
@@ -596,7 +596,7 @@ reading competing for attention — give it equal weight and the chart stops
 having a subject.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="2015 baseline behind, 2024 in front"
   storyId="charts-bar-chart--column-comparison"
   attrs={{ label: 'Renewable generation', legend: 'top-end', 'corner-radius': 6, 'category-gap': '30%' }}
@@ -630,7 +630,7 @@ balance.
 :::
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Forces on a Mars lander — blue decelerates, red accelerates"
   storyId="charts-bar-chart--force-chart"
   style="block-size: 180px;"
@@ -656,7 +656,7 @@ the fraction of the circle the plot covers — leaving a gap makes the start and
 end of the scale distinguishable, which a closed ring cannot do.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="One series — each ring is a category"
   attrs={{ polar: true, 'polar-hole': 0.25, legend: 'bottom' }}
   fixture={{
@@ -677,7 +677,7 @@ between rings — both matter more here than on a bar chart, because adjacent
 rings are only separated by that gap.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Stacked rings — Olympic medals by nation"
   storyId="charts-bar-chart--radial-bars"
   attrs={{
@@ -721,7 +721,7 @@ out. It falls back to a plain swap when the index doesn't resolve, or under
 `prefers-reduced-motion`.
 
 ```ts
-const chart = document.querySelector('md-bar-chart');
+const chart = document.querySelector('awc-bar-chart');
 
 chart.clickable = true;                    // hand cursor over a bar — the affordance
 
@@ -743,10 +743,10 @@ Click a continent to descend, then use **Back** to come up again:
 <ComponentDemo
   html={`<div style="inline-size:100%;display:flex;flex-direction:column;gap:12px;">
   <div style="display:flex;align-items:center;gap:12px;">
-    <md-button id="drill-up" variant="outlined" disabled>Back</md-button>
-    <md-breadcrumbs id="drill-trail" separator="›" aria-label="Drill-down trail" style="min-block-size:32px;"></md-breadcrumbs>
+    <awc-button id="drill-up" variant="outlined" disabled>Back</awc-button>
+    <awc-breadcrumbs id="drill-trail" separator="›" aria-label="Drill-down trail" style="min-block-size:32px;"></awc-breadcrumbs>
   </div>
-  <md-bar-chart id="drill-chart" legend="none" show-labels style="inline-size:100%;block-size:300px;"></md-bar-chart>
+  <awc-bar-chart id="drill-chart" legend="none" show-labels style="inline-size:100%;block-size:300px;"></awc-bar-chart>
 </div>
 <script type="module">
   // The hierarchy is YOURS. The chart never walks it — drill() only animates
@@ -794,14 +794,14 @@ Click a continent to descend, then use **Back** to come up again:
     // The LAST crumb is the level you are on, so it is marked current and is
     // not a link — a breadcrumb to where you already are is a dead control.
     trail.innerHTML = path
-      .map((label, k) => '<md-breadcrumb-item href="#"' + (k === path.length - 1 ? ' current' : '') +
-                         '>' + label + '</md-breadcrumb-item>')
+      .map((label, k) => '<awc-breadcrumb-item href="#"' + (k === path.length - 1 ? ' current' : '') +
+                         '>' + label + '</awc-breadcrumb-item>')
       .join('');
   }
 
   // Crumbs navigate too: clicking "World" is the same move as Back.
   trail.addEventListener('click', (e) => {
-    const crumb = e.target.closest?.('md-breadcrumb-item');
+    const crumb = e.target.closest?.('awc-breadcrumb-item');
     if (!crumb || crumb.hasAttribute('current')) return;
     e.preventDefault();                       // href="#" would jump the page
     back.click();
@@ -840,7 +840,7 @@ Click a continent to descend, then use **Back** to come up again:
   ];
 
   export function DrillDown() {
-    const chart = useRef<HTMLMdBarChartElement>(null);
+    const chart = useRef<HTMLAwcBarChartElement>(null);
     const [level, setLevel] = useState(TREE);
     const [parent, setParent] = useState(-1);
     const path = parent < 0 ? ['World'] : ['World', TREE[parent].label];
@@ -893,20 +893,20 @@ Click a continent to descend, then use **Back** to come up again:
   @Component({
     selector: 'app-drill',
     template: \`
-      <md-button variant="outlined" [disabled]="parent < 0" (mdClick)="up()">Back</md-button>
-      <md-breadcrumbs separator="›" aria-label="Drill-down trail">
-        <md-breadcrumb-item *ngFor="let label of path(); let i = index"
-                            href="#" [attr.current]="i === path().length - 1 ? '' : null">{{ label }}</md-breadcrumb-item>
-      </md-breadcrumbs>
+      <awc-button variant="outlined" [disabled]="parent < 0" (mdClick)="up()">Back</awc-button>
+      <awc-breadcrumbs separator="›" aria-label="Drill-down trail">
+        <awc-breadcrumb-item *ngFor="let label of path(); let i = index"
+                            href="#" [attr.current]="i === path().length - 1 ? '' : null">{{ label }}</awc-breadcrumb-item>
+      </awc-breadcrumbs>
 
-      <md-bar-chart #chart legend="none" show-labels
+      <awc-bar-chart #chart legend="none" show-labels
                     [clickable]="hasChildren()"
                     [series]="series()" [xAxis]="xAxis()"
-                    (mdBarClick)="down($event)"></md-bar-chart>
+                    (mdBarClick)="down($event)"></awc-bar-chart>
     \`,
   })
   export class DrillDownComponent {
-    @ViewChild('chart') chartRef!: ElementRef<HTMLMdBarChartElement>;
+    @ViewChild('chart') chartRef!: ElementRef<HTMLAwcBarChartElement>;
 
     level = TREE;
     parent = -1;
@@ -966,15 +966,15 @@ Click a continent to descend, then use **Back** to come up again:
   \x3C/script>
 
   <template>
-    <md-button variant="outlined" :disabled="parent < 0" @mdClick="up">Back</md-button>
-    <md-breadcrumbs separator="›" aria-label="Drill-down trail">
-      <md-breadcrumb-item v-for="(label, i) in path" :key="label" href="#"
-                          :current="i === path.length - 1">{{ label }}</md-breadcrumb-item>
-    </md-breadcrumbs>
+    <awc-button variant="outlined" :disabled="parent < 0" @mdClick="up">Back</awc-button>
+    <awc-breadcrumbs separator="›" aria-label="Drill-down trail">
+      <awc-breadcrumb-item v-for="(label, i) in path" :key="label" href="#"
+                          :current="i === path.length - 1">{{ label }}</awc-breadcrumb-item>
+    </awc-breadcrumbs>
 
     <!-- camelCase, not kebab: Vue sets a prop only when the name is IN the
-         element, and "x-axis" is not a property of md-bar-chart. -->
-    <md-bar-chart ref="chart" legend="none" show-labels
+         element, and "x-axis" is not a property of awc-bar-chart. -->
+    <awc-bar-chart ref="chart" legend="none" show-labels
                   :clickable="level.some((d) => d.children?.length)"
                   :series="series" :xAxis="xAxis" @mdBarClick="down" />
   </template>`}
@@ -1010,14 +1010,14 @@ Click a continent to descend, then use **Back** to come up again:
     }
   \x3C/script>
 
-  <md-button variant="outlined" disabled={parent < 0} on:mdClick={up}>Back</md-button>
-  <md-breadcrumbs separator="›" aria-label="Drill-down trail">
+  <awc-button variant="outlined" disabled={parent < 0} on:mdClick={up}>Back</awc-button>
+  <awc-breadcrumbs separator="›" aria-label="Drill-down trail">
     {#each path as label, i}
-      <md-breadcrumb-item href="#" current={i === path.length - 1}>{label}</md-breadcrumb-item>
+      <awc-breadcrumb-item href="#" current={i === path.length - 1}>{label}</awc-breadcrumb-item>
     {/each}
-  </md-breadcrumbs>
+  </awc-breadcrumbs>
 
-  <md-bar-chart bind:this={chart} legend="none" show-labels
+  <awc-bar-chart bind:this={chart} legend="none" show-labels
                 clickable={level.some((d) => d.children?.length)}
                 {series} {xAxis} on:mdBarClick={down} />`}
 />
@@ -1045,11 +1045,11 @@ const timer = setInterval(() => {
 <ComponentDemo
   html={`<div style="inline-size:100%;display:flex;flex-direction:column;gap:12px;">
   <div style="display:flex;align-items:center;gap:16px;min-inline-size:0;">
-    <md-icon-button id="bar-race-play" variant="filled" icon="play_arrow" aria-label="Play or pause"></md-icon-button>
-    <md-slider id="bar-race-slider" min="1950" max="2020" step="0.1" value="2020" style="flex:1; min-inline-size:0;" aria-label="Year"></md-slider>
+    <awc-icon-button id="bar-race-play" variant="filled" icon="play_arrow" aria-label="Play or pause"></awc-icon-button>
+    <awc-slider id="bar-race-slider" min="1950" max="2020" step="0.1" value="2020" style="flex:1; min-inline-size:0;" aria-label="Year"></awc-slider>
     <span id="bar-race-year" style="font-size:1rem;font-weight:600;min-inline-size:5ch;text-align:end;">2020</span>
   </div>
-  <md-bar-chart id="bar-race-chart" layout="horizontal" legend="none" show-labels no-animation style="inline-size:100%;min-inline-size:0;block-size:320px;"></md-bar-chart>
+  <awc-bar-chart id="bar-race-chart" layout="horizontal" legend="none" show-labels no-animation style="inline-size:100%;min-inline-size:0;block-size:320px;"></awc-bar-chart>
 </div>
 <script type="module">
   const CITIES = ['New York', 'Tokyo', 'Delhi', 'Shanghai', 'Mexico City', 'São Paulo'];
@@ -1246,14 +1246,14 @@ const timer = setInterval(() => {
   @Component({
     selector: 'app-bar-race',
     template: \`
-      <md-icon-button variant="filled" [icon]="playing ? 'pause' : 'play_arrow'"
-                      aria-label="Play or pause" (mdClick)="toggle()"></md-icon-button>
-      <md-slider [min]="FIRST" [max]="LAST" step="0.1" [value]="year"
-                 aria-label="Year" (mdInput)="scrub($event)"></md-slider>
+      <awc-icon-button variant="filled" [icon]="playing ? 'pause' : 'play_arrow'"
+                      aria-label="Play or pause" (mdClick)="toggle()"></awc-icon-button>
+      <awc-slider [min]="FIRST" [max]="LAST" step="0.1" [value]="year"
+                 aria-label="Year" (mdInput)="scrub($event)"></awc-slider>
       <span>{{ year | number: '1.0-0' }}</span>
 
-      <md-bar-chart layout="horizontal" legend="none" show-labels no-animation
-                    [xAxis]="xAxis" [yAxis]="yAxis" [series]="series()"></md-bar-chart>
+      <awc-bar-chart layout="horizontal" legend="none" show-labels no-animation
+                    [xAxis]="xAxis" [yAxis]="yAxis" [series]="series()"></awc-bar-chart>
     \`,
   })
   export class BarRaceComponent implements OnDestroy {
@@ -1367,14 +1367,14 @@ const timer = setInterval(() => {
   \x3C/script>
 
   <template>
-    <md-icon-button variant="filled" :icon="playing ? 'pause' : 'play_arrow'"
+    <awc-icon-button variant="filled" :icon="playing ? 'pause' : 'play_arrow'"
                     aria-label="Play or pause" @mdClick="toggle" />
-    <md-slider :min="FIRST" :max="LAST" step="0.1" :value="year" aria-label="Year" @mdInput="scrub" />
+    <awc-slider :min="FIRST" :max="LAST" step="0.1" :value="year" aria-label="Year" @mdInput="scrub" />
     <span>{{ Math.round(year) }}</span>
 
     <!-- camelCase, not kebab: Vue only sets a PROPERTY when the name is in the
-         element, and "x-axis" is not a property of md-bar-chart. -->
-    <md-bar-chart layout="horizontal" legend="none" show-labels no-animation
+         element, and "x-axis" is not a property of awc-bar-chart. -->
+    <awc-bar-chart layout="horizontal" legend="none" show-labels no-animation
                   :xAxis="{ data: CITIES }" :yAxis="{ min: 0, max: 40 }" :series="series" />
   </template>`}
   svelte={`<script>
@@ -1435,13 +1435,13 @@ const timer = setInterval(() => {
     onDestroy(stop);              // don't let the loop outlive the component
   \x3C/script>
 
-  <md-icon-button variant="filled" icon={playing ? 'pause' : 'play_arrow'}
+  <awc-icon-button variant="filled" icon={playing ? 'pause' : 'play_arrow'}
                   aria-label="Play or pause" on:mdClick={toggle} />
-  <md-slider min={FIRST} max={LAST} step="0.1" value={year} aria-label="Year"
+  <awc-slider min={FIRST} max={LAST} step="0.1" value={year} aria-label="Year"
              on:mdInput={(e) => { stop(); year = e.detail.value; }} />
   <span>{Math.round(year)}</span>
 
-  <md-bar-chart layout="horizontal" legend="none" show-labels no-animation
+  <awc-bar-chart layout="horizontal" legend="none" show-labels no-animation
                 xAxis={{ data: CITIES }} yAxis={{ min: 0, max: 40 }} {series} />`}
 />
 
@@ -1459,7 +1459,7 @@ Zoom is a **view** — the window slices what the engine draws and leaves your
 `series` array untouched, so every event still reports **absolute** indices.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Long series with a zoom band"
   storyId="charts-bar-chart--zoom"
   attrs={{ zoom: 'both', legend: 'none' }}
@@ -1483,7 +1483,7 @@ data, and a translucent loader would let that ghost grid read as real. An empty
 is the wrong answer to "where is my data?" mid-fetch.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Default loader"
   attrs={{ label: 'Revenue by region', loading: true, 'loading-label': 'Fetching revenue…' }}
   fixture={{ series: [], xAxis: { data: [] } }}
@@ -1494,7 +1494,7 @@ spinner. The demos here hold `loading` on permanently; in practice you clear it
 when the fetch resolves:
 
 ```ts
-const chart = document.querySelector('md-bar-chart');
+const chart = document.querySelector('awc-bar-chart');
 
 chart.loading = true;
 const rows = await fetch('/api/revenue').then((r) => r.json());
@@ -1515,30 +1515,30 @@ entirely: a linear bar suits a wide tile, where a small circle floating in the
 middle reads as lost.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Slotted linear loader"
   attrs={{ label: 'Revenue by region', loading: true }}
   fixture={{ series: [], xAxis: { data: [] } }}
   innerHtml={`<div slot="loading" style="inline-size: min(320px, 70%); display: grid; gap: 12px; justify-items: center;">
-  <md-progress-indicator variant="linear" indeterminate label="Fetching revenue" style="inline-size: 100%;"></md-progress-indicator>
+  <awc-progress-indicator variant="linear" indeterminate label="Fetching revenue" style="inline-size: 100%;"></awc-progress-indicator>
   <span>Fetching revenue…</span>
 </div>`}
 />
 
-A circular [`md-progress-indicator`](/components/progress-indicator/) in the
+A circular [`awc-progress-indicator`](/components/progress-indicator/) in the
 `loader` slot keeps the default shape while letting you set its size, colour or
 label — the route to a branded mark or a skeleton is the same slot.
 
 <ChartDemo
-  tag="md-bar-chart"
-  label="A circular md-progress-indicator slotted over the default loader"
+  tag="awc-bar-chart"
+  label="A circular awc-progress-indicator slotted over the default loader"
   attrs={{ label: 'Revenue by region', loading: true, 'loading-label': 'Fetching revenue…' }}
   fixture={{ series: [], xAxis: { data: [] } }}
-  innerHtml={`<md-progress-indicator slot="loader" variant="circular" indeterminate size="40" label="Loading"></md-progress-indicator>`}
+  innerHtml={`<awc-progress-indicator slot="loader" variant="circular" indeterminate size="40" label="Loading"></awc-progress-indicator>`}
 />
 
 :::caution[Use the indicator components, not your own spinner]
-`md-progress-indicator` (linear or circular) and `md-loading-indicator` already
+`awc-progress-indicator` (linear or circular) and `awc-loading-indicator` already
 carry the MD3 motion tokens, the reduced-motion fallback and the right ARIA. A
 hand-rolled spinner in a `loading` slot gets none of that.
 :::
@@ -1553,16 +1553,16 @@ slotting into `empty`, and style it with the `--md-bar-chart-empty-*` custom
 properties.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="No data"
   attrs={{ label: 'Revenue by region', legend: 'none' }}
   fixture={{ series: [], xAxis: { data: [] } }}
 />
 
 ```html
-<md-bar-chart>
+<awc-bar-chart>
   <div slot="empty">No revenue recorded for this period.</div>
-</md-bar-chart>
+</awc-bar-chart>
 ```
 
 The slot replaces the message, not the surface: a slotted empty state still sits
@@ -1574,7 +1574,7 @@ element** rather than one wrapper: a Material Symbols icon is auto-sized to
 direct children and would miss an icon nested inside a `<div>`.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="A slotted empty state"
   attrs={{ label: 'Revenue by region', legend: 'none' }}
   fixture={{ series: [], xAxis: { data: [] } }}
@@ -1607,7 +1607,7 @@ exist once you have every series at the hovered category, which is exactly what
 `ctx.series` is.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="tooltipRenderer — column total and per-series share"
   storyId="charts-bar-chart--stacked"
   react={`import { useCallback } from 'react';
@@ -1649,7 +1649,7 @@ exist once you have every series at the hovered category, which is exactly what
   @Component({
     selector: 'app-sessions',
     template: \`
-      <md-bar-chart
+      <awc-bar-chart
         [series]="series"
         [xAxis]="xAxis"
         [tooltipRenderer]="tooltipRenderer"
@@ -1657,7 +1657,7 @@ exist once you have every series at the hovered category, which is exactly what
         stack="normal"
         tooltip="axis"
         legend="bottom"
-      ></md-bar-chart>
+      ></awc-bar-chart>
     \`,
   })
   export class SessionsComponent {
@@ -1694,7 +1694,7 @@ exist once you have every series at the hovered category, which is exactly what
     <!-- camelCase, not kebab. Vue sets a PROPERTY only when the name is IN the
          element; "tooltip-renderer" is not, so the kebab form would setAttribute
          a stringified function and the chart would ignore it. -->
-    <md-bar-chart
+    <awc-bar-chart
       :series="series"
       :xAxis="xAxis"
       :tooltipRenderer="tooltipRenderer"
@@ -1721,7 +1721,7 @@ exist once you have every series at the hovered category, which is exactly what
 
   <!-- Shorthand only works because the local names match the prop names; Svelte
        assigns these as PROPERTIES on an upgraded custom element. -->
-  <md-bar-chart
+  <awc-bar-chart
     {series}
     {xAxis}
     {tooltipRenderer}
@@ -1869,7 +1869,7 @@ it has already been and gone by the time you read this.
 
 <ComponentDemo
   html={`<div style="inline-size:100%;display:flex;flex-direction:column;gap:12px;">
-  <md-bar-chart id="ev-chart" label="Revenue by region" legend="top-end" zoom="slider" clickable style="inline-size:100%;block-size:300px;"></md-bar-chart>
+  <awc-bar-chart id="ev-chart" label="Revenue by region" legend="top-end" zoom="slider" clickable style="inline-size:100%;block-size:300px;"></awc-bar-chart>
   <div id="ev-hover" style="font-family:ui-monospace,monospace;font-size:.75rem;opacity:.65;">mdHover — hover the plot</div>
   <output id="ev-log" style="display:block;min-block-size:5.5rem;padding:10px 12px;border-radius:12px;background:var(--md-sys-color-surface-container-highest);font-family:ui-monospace,monospace;font-size:.75rem;line-height:1.7;white-space:pre-wrap;">Click a bar, toggle a legend chip, or drag the zoom slider.</output>
 </div>`}
@@ -1909,7 +1909,7 @@ chart.addEventListener('mdZoom', (e) =>
 chart.addEventListener('mdHover', (e) => {
   hover.textContent = 'mdHover — category ' + e.detail.dataIndex + '  series ' + e.detail.seriesIndices.join(', ');
 });`}
-  htmlCode={`<md-bar-chart id="revenue" label="Revenue by region" legend="top-end" zoom="slider" clickable></md-bar-chart>
+  htmlCode={`<awc-bar-chart id="revenue" label="Revenue by region" legend="top-end" zoom="slider" clickable></awc-bar-chart>
 
 \x3Cscript type="module">
   const chart = document.getElementById('revenue');
@@ -1965,7 +1965,7 @@ export function RevenueChart() {
 @Component({
   selector: 'app-revenue-chart',
   template: \`
-    <md-bar-chart
+    <awc-bar-chart
       label="Revenue by region"
       legend="top-end"
       zoom="slider"
@@ -1978,7 +1978,7 @@ export function RevenueChart() {
       (mdLegendClick)="onLegendClick($event)"
       (mdHover)="onHover($event)"
       (mdZoom)="onZoom($event)"
-    ></md-bar-chart>
+    ></awc-bar-chart>
   \`,
 })
 export class RevenueChartComponent {
@@ -2022,8 +2022,8 @@ function onZoom(e) { console.log('zoom', e.detail.startIndex, e.detail.endIndex)
 
 <template>
   <!-- camelCase, not kebab: Vue sets a PROPERTY only when the name is IN the
-       element, and "x-axis" is not a property of md-bar-chart. -->
-  <md-bar-chart
+       element, and "x-axis" is not a property of awc-bar-chart. -->
+  <awc-bar-chart
     label="Revenue by region"
     legend="top-end"
     zoom="slider"
@@ -2059,7 +2059,7 @@ function onZoom(e) { console.log('zoom', e.detail.startIndex, e.detail.endIndex)
 
 <!-- Shorthand works because the local names match the prop names; Svelte
      assigns these as PROPERTIES on an upgraded custom element. -->
-<md-bar-chart
+<awc-bar-chart
   label="Revenue by region"
   legend="top-end"
   zoom="slider"
@@ -2098,7 +2098,7 @@ through it is outside the component's contract.
 - Don't rely on colour alone to distinguish series — the legend, direct labels
   (`show-labels`) and a meaningful order all help.
 - Honour `prefers-reduced-motion` with `no-animation` (or `animation="none"`).
-- Zoom controls are [`md-slider`](/components/slider/)s and need
+- Zoom controls are [`awc-slider`](/components/slider/)s and need
   `label-zoom-start` / `label-zoom-end` translated.
 
 The host is `role="figure"`. Its accessible name is a summary the component
@@ -2116,7 +2116,7 @@ leaving the page. Each move is spoken through a polite live region, formatted by
 `label-point`.
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Tab into the plot, then walk it with the arrow keys"
   attrs={{
     label: 'Revenue by region',
@@ -2150,16 +2150,16 @@ the reading direction too — <kbd>←</kbd> advances in RTL.
 
 ```html
 <div dir="rtl">
-  <md-bar-chart label="الإيرادات حسب المنطقة" locale="ar-EG"></md-bar-chart>
+  <awc-bar-chart label="الإيرادات حسب المنطقة" locale="ar-EG"></awc-bar-chart>
 </div>
 ```
 
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
-  <md-bar-chart id="dir-ltr" dir="ltr" label="Revenue by region" legend="top-end" style="inline-size:100%;block-size:220px;"></md-bar-chart>
+  <awc-bar-chart id="dir-ltr" dir="ltr" label="Revenue by region" legend="top-end" style="inline-size:100%;block-size:220px;"></awc-bar-chart>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
-  <md-bar-chart id="dir-rtl" dir="rtl" label="Revenue by region" legend="top-end" style="inline-size:100%;block-size:220px;"></md-bar-chart>
+  <awc-bar-chart id="dir-rtl" dir="rtl" label="Revenue by region" legend="top-end" style="inline-size:100%;block-size:220px;"></awc-bar-chart>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
   script={`const fixture = {
@@ -2183,9 +2183,9 @@ axis ticks, the data labels and the tooltip alike, because they all fall back to
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
-  <md-bar-chart id="loc-right" dir="rtl" locale="ar-EG" label="الإيرادات حسب المنطقة" legend="none" show-labels style="inline-size:100%;block-size:220px;"></md-bar-chart>
+  <awc-bar-chart id="loc-right" dir="rtl" locale="ar-EG" label="الإيرادات حسب المنطقة" legend="none" show-labels style="inline-size:100%;block-size:220px;"></awc-bar-chart>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
-  <md-bar-chart id="loc-wrong" dir="rtl" label="الإيرادات حسب المنطقة" legend="none" show-labels style="inline-size:100%;block-size:220px;"></md-bar-chart>
+  <awc-bar-chart id="loc-wrong" dir="rtl" label="الإيرادات حسب المنطقة" legend="none" show-labels style="inline-size:100%;block-size:220px;"></awc-bar-chart>
 </div>`}
   label="dir=rtl with locale=ar-EG vs dir=rtl alone"
   script={`const fixture = {
@@ -2209,15 +2209,15 @@ gives ground.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <md-bar-chart class="rung" density="0" legend="none" show-labels style="inline-size:100%;block-size:150px;"></md-bar-chart>
+  <awc-bar-chart class="rung" density="0" legend="none" show-labels style="inline-size:100%;block-size:150px;"></awc-bar-chart>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <md-bar-chart class="rung" density="-1" legend="none" show-labels style="inline-size:100%;block-size:150px;"></md-bar-chart>
+  <awc-bar-chart class="rung" density="-1" legend="none" show-labels style="inline-size:100%;block-size:150px;"></awc-bar-chart>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <md-bar-chart class="rung" density="-2" legend="none" show-labels style="inline-size:100%;block-size:150px;"></md-bar-chart>
+  <awc-bar-chart class="rung" density="-2" legend="none" show-labels style="inline-size:100%;block-size:150px;"></awc-bar-chart>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <md-bar-chart class="rung" density="-3" legend="none" show-labels style="inline-size:100%;block-size:150px;"></md-bar-chart>
+  <awc-bar-chart class="rung" density="-3" legend="none" show-labels style="inline-size:100%;block-size:150px;"></awc-bar-chart>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <md-bar-chart class="rung" density="-4" legend="none" show-labels style="inline-size:100%;block-size:150px;"></md-bar-chart>
+  <awc-bar-chart class="rung" density="-4" legend="none" show-labels style="inline-size:100%;block-size:150px;"></awc-bar-chart>
 </div>`}
   label="Density 0 through -4 — padding, shape and the height floor all taper"
   script={`const fixture = {
@@ -2235,9 +2235,9 @@ The two are independent signals: `dir` decides which way the frame is mirrored,
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;" dir="rtl">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl / 0</span>
-  <md-bar-chart class="rtl-rung" density="0" locale="ar-EG" label="الإيرادات" legend="none" show-labels style="inline-size:100%;block-size:170px;"></md-bar-chart>
+  <awc-bar-chart class="rtl-rung" density="0" locale="ar-EG" label="الإيرادات" legend="none" show-labels style="inline-size:100%;block-size:170px;"></awc-bar-chart>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl / -4</span>
-  <md-bar-chart class="rtl-rung" density="-4" locale="ar-EG" label="الإيرادات" legend="none" show-labels style="inline-size:100%;block-size:170px;"></md-bar-chart>
+  <awc-bar-chart class="rtl-rung" density="-4" locale="ar-EG" label="الإيرادات" legend="none" show-labels style="inline-size:100%;block-size:170px;"></awc-bar-chart>
 </div>`}
   label="dir=rtl at density 0 and -4"
   script={`const fixture = {
@@ -2281,7 +2281,7 @@ values. See [RTL](/behaviour/rtl/).
 </div>
 
 ```css
-md-bar-chart.dashboard {
+awc-bar-chart.dashboard {
   --md-bar-chart-background: var(--md-sys-color-surface-container);
   --md-bar-chart-padding: 16px;
   --md-bar-chart-shape: 16px;
@@ -2290,7 +2290,7 @@ md-bar-chart.dashboard {
 ```
 
 <ChartDemo
-  tag="md-bar-chart"
+  tag="awc-bar-chart"
   label="Custom surface via CSS custom properties"
   storyId="charts-bar-chart--custom-css"
   attrs={{ label: 'Themed surface', legend: 'bottom', 'corner-radius': 8 }}
@@ -2317,7 +2317,7 @@ the plot surface itself — an absolutely positioned box inset by
 `--md-bar-chart-padding` — and `zoom` the band reserved under it:
 
 ```css
-md-bar-chart.framed::part(canvas) {
+awc-bar-chart.framed::part(canvas) {
   outline: 1px dashed var(--md-sys-color-outline-variant);
   outline-offset: 4px;
   border-radius: 8px;
@@ -2326,13 +2326,13 @@ md-bar-chart.framed::part(canvas) {
 
 <ComponentDemo
   html={`<style>
-  md-bar-chart.framed::part(canvas) {
+  awc-bar-chart.framed::part(canvas) {
     outline: 1px dashed var(--md-sys-color-outline-variant);
     outline-offset: 4px;
     border-radius: 8px;
   }
 </style>
-<md-bar-chart id="part-demo" class="framed" label="::part(canvas) outlined" legend="bottom" style="inline-size:100%;block-size:260px;"></md-bar-chart>`}
+<awc-bar-chart id="part-demo" class="framed" label="::part(canvas) outlined" legend="bottom" style="inline-size:100%;block-size:260px;"></awc-bar-chart>`}
   label="::part(canvas) — the plot box, outlined"
   script={`const chart = root.querySelector('#part-demo');
 if (chart) Object.assign(chart, {
@@ -2343,14 +2343,14 @@ if (chart) Object.assign(chart, {
   ],
 });`}
   htmlCode={`<style>
-  md-bar-chart.framed::part(canvas) {
+  awc-bar-chart.framed::part(canvas) {
     outline: 1px dashed var(--md-sys-color-outline-variant);
     outline-offset: 4px;
     border-radius: 8px;
   }
 </style>
 
-<md-bar-chart id="framed" class="framed" label="Sessions by device" legend="bottom"></md-bar-chart>
+<awc-bar-chart id="framed" class="framed" label="Sessions by device" legend="bottom"></awc-bar-chart>
 
 \x3Cscript type="module">
   Object.assign(document.getElementById('framed'), {
@@ -2386,8 +2386,8 @@ export function FramedChart() {
 @Component({
   selector: 'app-framed-chart',
   template: \`
-    <md-bar-chart class="framed" label="Sessions by device" legend="bottom"
-                  [series]="series" [xAxis]="xAxis"></md-bar-chart>
+    <awc-bar-chart class="framed" label="Sessions by device" legend="bottom"
+                  [series]="series" [xAxis]="xAxis"></awc-bar-chart>
   \`,
   // Emulated encapsulation rewrites every selector with an _ngcontent attribute
   // that Angular cannot put inside a shadow root, so a ::part() rule written in
@@ -2395,7 +2395,7 @@ export function FramedChart() {
   // rule to global styles.css.
   encapsulation: ViewEncapsulation.None,
   styles: [\`
-    md-bar-chart.framed::part(canvas) {
+    awc-bar-chart.framed::part(canvas) {
       outline: 1px dashed var(--md-sys-color-outline-variant);
       outline-offset: 4px;
       border-radius: 8px;
@@ -2418,7 +2418,7 @@ const xAxis = { data: ['Q1', 'Q2', 'Q3', 'Q4'] };
 \x3C/script>
 
 <template>
-  <md-bar-chart class="framed" label="Sessions by device" legend="bottom"
+  <awc-bar-chart class="framed" label="Sessions by device" legend="bottom"
                 :series="series" :xAxis="xAxis" />
 </template>
 
@@ -2426,7 +2426,7 @@ const xAxis = { data: ['Q1', 'Q2', 'Q3', 'Q4'] };
      the component's data-v attribute, which nothing inside the shadow root
      carries, so the ::part() rule would stop matching. -->
 <style>
-md-bar-chart.framed::part(canvas) {
+awc-bar-chart.framed::part(canvas) {
   outline: 1px dashed var(--md-sys-color-outline-variant);
   outline-offset: 4px;
   border-radius: 8px;
@@ -2440,13 +2440,13 @@ md-bar-chart.framed::part(canvas) {
   const xAxis = { data: ['Q1', 'Q2', 'Q3', 'Q4'] };
 \x3C/script>
 
-<md-bar-chart class="framed" label="Sessions by device" legend="bottom"
+<awc-bar-chart class="framed" label="Sessions by device" legend="bottom"
               {series} {xAxis} />
 
 <!-- Svelte scopes component styles and prunes selectors it cannot see in the
      markup, so a bare ::part() rule is dropped at compile time. :global() keeps it. -->
 <style>
-  :global(md-bar-chart.framed::part(canvas)) {
+  :global(awc-bar-chart.framed::part(canvas)) {
     outline: 1px dashed var(--md-sys-color-outline-variant);
     outline-offset: 4px;
     border-radius: 8px;
@@ -2474,12 +2474,12 @@ Switching theme after the chart has drawn leaves the old colours on the canvas �
 
 ## Related
 
-[`md-line-chart`](/components/line-chart/) ·
-[`md-area-chart`](/components/area-chart/) ·
-[`md-pie-chart`](/components/pie-chart/) ·
-[`md-sparkline`](/components/sparkline/) ·
-[`md-slider`](/components/slider/)
+[`awc-line-chart`](/components/line-chart/) ·
+[`awc-area-chart`](/components/area-chart/) ·
+[`awc-pie-chart`](/components/pie-chart/) ·
+[`awc-sparkline`](/components/sparkline/) ·
+[`awc-slider`](/components/slider/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-bar-chart" />
+<LLMContext tag="awc-bar-chart" />

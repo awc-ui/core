@@ -2,14 +2,14 @@
 #nullable enable
 namespace Awc.Blazor.Prerendering;
 
-/// <summary>The prerender request of <c>MdChip</c> (<c>md-chip</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdChip</c> (<c>awc-chip</c>): its values when its prerender pass calls the port.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
 public sealed record MdChipPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-chip</c>.</summary>
-    public override string Tag => "md-chip";
+    /// <summary>The Core tag, <c>awc-chip</c>.</summary>
+    public override string Tag => "awc-chip";
 
     /// <summary>The <see cref="global::Awc.Blazor.Components.MdChip.Appearance"/> parameter.</summary>
     public global::Awc.Blazor.Components.MdChipAppearance Appearance { get; init; } = global::Awc.Blazor.Components.MdChipAppearance.Outlined;

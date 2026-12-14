@@ -2,7 +2,7 @@
 
 Vanilla HTML playground that renders every AWC UI custom element (no
 framework binding) on a single page so you can inspect components,
-states, and theming against the raw `<md-*>` tags as a sanity check
+states, and theming against the raw `<awc-*>` tags as a sanity check
 that the published web components work without any wrapper.
 
 ## Run

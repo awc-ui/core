@@ -1,9 +1,9 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// The md-table family in the Laboratory: the typed hooks of md-table, md-table-cell, md-table-container,
-// md-table-expand-toggle, md-table-pagination, md-table-row, md-table-sort-label and md-table-toolbar (field order follows
+// The awc-table family in the Laboratory: the typed hooks of awc-table, awc-table-cell, awc-table-container,
+// awc-table-expand-toggle, awc-table-pagination, awc-table-row, awc-table-sort-label and awc-table-toolbar (field order follows
 // the native initializers AWCTable…Appearance), the retained property updates of all eleven tags and the methods with
-// results (md-table, md-table-row, md-table-pagination).
+// results (awc-table, awc-table-row, awc-table-pagination).
 const invalid = (code, message) => Object.assign(new Error(message), { code });
 const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value) && [Object.prototype, null].includes(Object.getPrototypeOf(value));
 const NUMBER = '[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?';
@@ -116,27 +116,27 @@ export const TABLE_TOOLBAR_APPEARANCE_FIELDS = fields('table-toolbar', [
 ]);
 
 const SPEC = {
-  'md-table': ['tableAppearance', TABLE_APPEARANCE_FIELDS, 'INVALID_TABLE_APPEARANCE', 'Table', 'AWCTableAppearance', 'awcTableAppearance',
+  'awc-table': ['tableAppearance', TABLE_APPEARANCE_FIELDS, 'INVALID_TABLE_APPEARANCE', 'Table', 'AWCTableAppearance', 'awcTableAppearance',
     [['Rows', ['rowHeightCompact', 'rowHeightStandard', 'rowHeightComfortable', 'headerHeight', 'stripeColor', 'rowHoverColor', 'rowSelectedBackground', 'rowSelectedColor']],
      ['Cells and dividers', ['cellPaddingInline', 'cellPaddingBlock', 'dividerColor']], ['Header and footer', ['headBackground', 'headColor', 'footBackground']],
      ['Layout', ['columnsTemplate', 'minWidth', 'bodyMaxHeight', 'emptyMinHeight']]],
     'Hooks inherit down the table, as CSS custom properties do: rows, cells, sort labels and expand toggles read them. The column template applies when the columnTemplate property is empty; the body maximum height applies to a frozen header. Density rows win over the row height hooks only through the density property. Colors accept #RRGGBB or #RRGGBBAA.'],
-  'md-table-cell': ['tableCellAppearance', TABLE_CELL_APPEARANCE_FIELDS, 'INVALID_TABLE_CELL_APPEARANCE', 'Table Cell', 'AWCTableCellAppearance', 'awcTableCellAppearance',
+  'awc-table-cell': ['tableCellAppearance', TABLE_CELL_APPEARANCE_FIELDS, 'INVALID_TABLE_CELL_APPEARANCE', 'Table Cell', 'AWCTableCellAppearance', 'awcTableCellAppearance',
     [['Content', ['color', 'background', 'paddingInline', 'paddingBlock', 'minHeight']], ['Pinned column', ['stickyBackground', 'stickyTransition', 'pinDisplay', 'pinColor', 'pinSize']]],
     'Styles apply to this cell (shown inside its table). Pinned cells paint the pinned background instead of the cell background; the row’s own pinned background wins over an inherited one, as in the source.'],
-  'md-table-container': ['tableContainerAppearance', TABLE_CONTAINER_APPEARANCE_FIELDS, 'INVALID_TABLE_CONTAINER_APPEARANCE', 'Table Container', 'AWCTableContainerAppearance', 'awcTableContainerAppearance',
+  'awc-table-container': ['tableContainerAppearance', TABLE_CONTAINER_APPEARANCE_FIELDS, 'INVALID_TABLE_CONTAINER_APPEARANCE', 'Table Container', 'AWCTableContainerAppearance', 'awcTableContainerAppearance',
     [['Surface', ['color', 'shape', 'elevation']], ['Outline', ['outlineColor', 'outlineWidth']]],
     'On Web, surface color and corners override the variant and shape defaults. Elevation and outline hooks apply to their corresponding variants (elevated, outlined). Native implementations retain their existing container hook behavior.'],
-  'md-table-expand-toggle': ['tableExpandToggleAppearance', TABLE_EXPAND_TOGGLE_APPEARANCE_FIELDS, 'INVALID_TABLE_EXPAND_TOGGLE_APPEARANCE', 'Table Expand Toggle', 'AWCTableExpandToggleAppearance', 'awcTableExpandToggleAppearance',
+  'awc-table-expand-toggle': ['tableExpandToggleAppearance', TABLE_EXPAND_TOGGLE_APPEARANCE_FIELDS, 'INVALID_TABLE_EXPAND_TOGGLE_APPEARANCE', 'Table Expand Toggle', 'AWCTableExpandToggleAppearance', 'awcTableExpandToggleAppearance',
     [['Caret', ['rotation']]], 'The caret turns to this angle while its row is expanded (mirrored in right-to-left layouts).'],
-  'md-table-pagination': ['tablePaginationAppearance', TABLE_PAGINATION_APPEARANCE_FIELDS, 'INVALID_TABLE_PAGINATION_APPEARANCE', 'Table Pagination', 'AWCTablePaginationAppearance', 'awcTablePaginationAppearance',
+  'awc-table-pagination': ['tablePaginationAppearance', TABLE_PAGINATION_APPEARANCE_FIELDS, 'INVALID_TABLE_PAGINATION_APPEARANCE', 'Table Pagination', 'AWCTablePaginationAppearance', 'awcTablePaginationAppearance',
     [['Bar', ['color', 'background', 'paddingBlock', 'paddingInline']], ['Rows per page', ['selectWidth']]],
     'On Web, inline padding overrides the density default; compact still controls block padding. Native implementations retain their existing inline padding behavior.'],
-  'md-table-row': ['tableRowAppearance', TABLE_ROW_APPEARANCE_FIELDS, 'INVALID_TABLE_ROW_APPEARANCE', 'Table Row', 'AWCTableRowAppearance', 'awcTableRowAppearance',
+  'awc-table-row': ['tableRowAppearance', TABLE_ROW_APPEARANCE_FIELDS, 'INVALID_TABLE_ROW_APPEARANCE', 'Table Row', 'AWCTableRowAppearance', 'awcTableRowAppearance',
     [['States', ['hoverColor']]], 'The hover layer of this row (shown inside its table); the table’s row hover color is the inherited default.'],
-  'md-table-sort-label': ['tableSortLabelAppearance', TABLE_SORT_LABEL_APPEARANCE_FIELDS, 'INVALID_TABLE_SORT_LABEL_APPEARANCE', 'Table Sort Label', 'AWCTableSortLabelAppearance', 'awcTableSortLabelAppearance',
+  'awc-table-sort-label': ['tableSortLabelAppearance', TABLE_SORT_LABEL_APPEARANCE_FIELDS, 'INVALID_TABLE_SORT_LABEL_APPEARANCE', 'Table Sort Label', 'AWCTableSortLabelAppearance', 'awcTableSortLabelAppearance',
     [['Label', ['color', 'activeColor', 'gap']], ['Arrow', ['iconSize', 'restOpacity']]], 'The active color applies while the label is the active sort; the inactive arrow opacity applies to an inactive label’s arrow.'],
-  'md-table-toolbar': ['tableToolbarAppearance', TABLE_TOOLBAR_APPEARANCE_FIELDS, 'INVALID_TABLE_TOOLBAR_APPEARANCE', 'Table Toolbar', 'AWCTableToolbarAppearance', 'awcTableToolbarAppearance',
+  'awc-table-toolbar': ['tableToolbarAppearance', TABLE_TOOLBAR_APPEARANCE_FIELDS, 'INVALID_TABLE_TOOLBAR_APPEARANCE', 'Table Toolbar', 'AWCTableToolbarAppearance', 'awcTableToolbarAppearance',
     [['Bar', ['color', 'background', 'paddingBlock', 'paddingInline', 'minHeight']], ['Selection mode', ['selectionBackground', 'selectionColor']]],
     'Selection colors apply while rows are selected (numSelected, or the bound table with autoBind). compact wins over the padding and minimum height hooks, as in the source.'],
 };
@@ -147,7 +147,7 @@ export const TABLE_APPEARANCES = Object.freeze(Object.fromEntries(TABLE_APPEARAN
 export const TABLE_APPEARANCE_REGISTRY = Object.freeze(Object.fromEntries(TABLE_APPEARANCE_TAGS.map(tag => {
   const [key, list, , , nativeType, swiftModifier, groups, note] = SPEC[tag], p = TABLE_APPEARANCES[tag];
   return [tag, Object.freeze({ key, fields: list, normalize: p.normalize, css: p.css, parseInput: p.parseInput, formatInput: p.formatInput, nativeValue: p.nativeValue,
-    nativeImports: tag === 'md-table-container' ? ['AWCBoxShadow', 'AWCCornerLength', 'AWCCornerRadius', 'AWCCornerShape'] : [], swiftModifier, nativeType, groups, note })];
+    nativeImports: tag === 'awc-table-container' ? ['AWCBoxShadow', 'AWCCornerLength', 'AWCCornerRadius', 'AWCCornerShape'] : [], swiftModifier, nativeType, groups, note })];
 })));
 /** [key, tag, error code] triples for native-render.mjs. */
 export const TABLE_APPEARANCE_RENDER = Object.freeze(TABLE_APPEARANCE_TAGS.map(tag => [SPEC[tag][0], tag, SPEC[tag][2]]));
@@ -157,30 +157,30 @@ const E = values => ({ enum: values });
 const DENSITY = E([0, -1, -2, -3, -4]);
 const S = 'string', N = 'number', B = 'boolean';
 export const TABLE_PROPERTY_TYPES = Object.freeze({
-  'md-table': { density: E(['compact', 'standard', 'comfortable', 0, -1, -2, -3, -4]), columnTemplate: S, columns: N, minWidth: S, stickyHeader: B, frozenHeader: B,
+  'awc-table': { density: E(['compact', 'standard', 'comfortable', 0, -1, -2, -3, -4]), columnTemplate: S, columns: N, minWidth: S, stickyHeader: B, frozenHeader: B,
     keepHeight: B, scrollbar: E(['overlay', 'gutter']), pinMode: E(['stack', 'static']), pinIcon: S, stickyFooter: B, striped: B, noDividers: B, hoverable: B,
     motion: E(['expressive', 'none']), selection: E(['none', 'single', 'multiple']), sortBy: S, sortOrder: E(['asc', 'desc', 'none']), loading: B,
     loadingMode: E(['overlay', 'skeleton']), loadingRows: N, empty: B, label: S, caption: S, summary: S, rowOffset: N, rowCount: N },
-  'md-table-body': { presentational: B },
-  'md-table-foot': { presentational: B },
-  'md-table-cell': { align: E(['start', 'center', 'end', 'justify']), numeric: B, padding: E(['default', 'none', 'checkbox']), head: B,
+  'awc-table-body': { presentational: B },
+  'awc-table-foot': { presentational: B },
+  'awc-table-cell': { align: E(['start', 'center', 'end', 'justify']), numeric: B, padding: E(['default', 'none', 'checkbox']), head: B,
     scope: E(['col', 'row', 'colgroup', 'rowgroup', '']), sticky: E(['start', 'end', '']), colSpan: N, rowSpan: N, ellipsis: B, variant: E(['body', 'meta']),
     noPinIndicator: B, pinIcon: S, density: DENSITY },
-  'md-table-container': { variant: E(['elevated', 'outlined', 'filled', 'flat']), shape: E(['extra-large', 'large', 'medium', 'small', 'none']), maxHeight: S, minHeight: S,
+  'awc-table-container': { variant: E(['elevated', 'outlined', 'filled', 'flat']), shape: E(['extra-large', 'large', 'medium', 'small', 'none']), maxHeight: S, minHeight: S,
     vibrant: B, elevation: E([0, 1, 2, 3, 4, 5]) },
-  'md-table-expand-toggle': { buttonLabel: S, icon: S },
-  'md-table-pagination': { count: N, page: N, rowsPerPage: N, rowsPerPageOptions: S, showFirstLast: B, labelDisplayedRows: S, labelRowsPerPage: S, labelFirstPage: S,
+  'awc-table-expand-toggle': { buttonLabel: S, icon: S },
+  'awc-table-pagination': { count: N, page: N, rowsPerPage: N, rowsPerPageOptions: S, showFirstLast: B, labelDisplayedRows: S, labelRowsPerPage: S, labelFirstPage: S,
     labelPreviousPage: S, labelNextPage: S, labelLastPage: S, labelAll: S, label: S, compact: B, disabled: B, density: DENSITY },
-  'md-table-row': { rowgroup: E(['head', 'body', 'foot']), selected: B, disabled: B, selectable: B, clickable: B, value: S, expandable: B, expanded: B, highlight: B },
-  'md-table-sort-label': { column: S, disabled: B, defaultOrder: E(['asc', 'desc']), iconPosition: E(['start', 'end']), icon: S, inactiveIcon: E(['always', 'hover']),
+  'awc-table-row': { rowgroup: E(['head', 'body', 'foot']), selected: B, disabled: B, selectable: B, clickable: B, value: S, expandable: B, expanded: B, highlight: B },
+  'awc-table-sort-label': { column: S, disabled: B, defaultOrder: E(['asc', 'desc']), iconPosition: E(['start', 'end']), icon: S, inactiveIcon: E(['always', 'hover']),
     active: B, order: E(['asc', 'desc', 'none']), sortedAscendingLabel: S, sortedDescendingLabel: S, density: DENSITY },
-  'md-table-toolbar': { headline: S, supportingText: S, numSelected: N, autoBind: B, labelSelected: S, compact: B, density: DENSITY },
+  'awc-table-toolbar': { headline: S, supportingText: S, numSelected: N, autoBind: B, labelSelected: S, compact: B, density: DENSITY },
 });
-/** md-table-head has no properties, so it has no retained updates. */
+/** awc-table-head has no properties, so it has no retained updates. */
 export const TABLE_UPDATE_PROPERTIES = Object.freeze(Object.fromEntries(Object.entries(TABLE_PROPERTY_TYPES).map(([tag, types]) => [tag, Object.freeze(Object.keys(types))])));
-export const TABLE_UPDATE_LABELS = Object.freeze({ 'md-table': 'Table', 'md-table-body': 'Table Body', 'md-table-foot': 'Table Foot', 'md-table-cell': 'Table Cell',
-  'md-table-container': 'Table Container', 'md-table-expand-toggle': 'Table Expand Toggle', 'md-table-pagination': 'Table Pagination', 'md-table-row': 'Table Row',
-  'md-table-sort-label': 'Table Sort Label', 'md-table-toolbar': 'Table Toolbar' });
+export const TABLE_UPDATE_LABELS = Object.freeze({ 'awc-table': 'Table', 'awc-table-body': 'Table Body', 'awc-table-foot': 'Table Foot', 'awc-table-cell': 'Table Cell',
+  'awc-table-container': 'Table Container', 'awc-table-expand-toggle': 'Table Expand Toggle', 'awc-table-pagination': 'Table Pagination', 'awc-table-row': 'Table Row',
+  'awc-table-sort-label': 'Table Sort Label', 'awc-table-toolbar': 'Table Toolbar' });
 const bytes = value => new TextEncoder().encode(value).length;
 export function validTableUpdate(tag, key, value) {
   const type = TABLE_PROPERTY_TYPES[tag]?.[key];
@@ -193,8 +193,8 @@ export function validTableUpdate(tag, key, value) {
 
 // ---- methods with results ----------------------------------------------------------------------------------------
 export const TABLE_METHODS = Object.freeze({
-  'md-table': ['getSelection', 'selectAll', 'deselectAll', 'toggleSelectAll', 'setSort', 'pinColumn', 'setColumnVisibility', 'animateNextChange'],
-  'md-table-row': ['toggle'], 'md-table-pagination': ['goToPage', 'setRowsPerPage'],
+  'awc-table': ['getSelection', 'selectAll', 'deselectAll', 'toggleSelectAll', 'setSort', 'pinColumn', 'setColumnVisibility', 'animateNextChange'],
+  'awc-table-row': ['toggle'], 'awc-table-pagination': ['goToPage', 'setRowsPerPage'],
 });
 export const nativeTableMethod = (tag, method) => Boolean(TABLE_METHODS[tag]?.includes(method));
 /** Wire arguments: setSort(column, order); pinColumn(column, side); setColumnVisibility(column, visible); goToPage(page);
@@ -240,5 +240,5 @@ export function tableMethodValue(envelope) {
   return { value: { count, total, values: [...values], all, indeterminate } };
 }
 
-/** The md-table family's typed part targets per tag (::part names; AWCTablePart natively, gate-7 r5 R5-07). */
-export const TABLE_PARTS = Object.freeze({"md-table": ["caption", "grid", "header-grid", "hscrollbar", "hscrollbar-thumb", "vscrollbar", "vscrollbar-thumb", "skeleton-row", "loading", "progress", "empty"], "md-table-cell": ["content", "pin"], "md-table-container": ["top", "scroll", "bottom"], "md-table-row": ["expanded"], "md-table-sort-label": ["icon", "label"], "md-table-toolbar": ["main", "leading", "headline", "supporting-text", "selection-caption", "actions"], "md-table-pagination": ["display", "rpp", "rpp-select", "nav", "first-button", "prev-button", "next-button", "last-button"]});
+/** The awc-table family's typed part targets per tag (::part names; AWCTablePart natively, gate-7 r5 R5-07). */
+export const TABLE_PARTS = Object.freeze({"awc-table": ["caption", "grid", "header-grid", "hscrollbar", "hscrollbar-thumb", "vscrollbar", "vscrollbar-thumb", "skeleton-row", "loading", "progress", "empty"], "awc-table-cell": ["content", "pin"], "awc-table-container": ["top", "scroll", "bottom"], "awc-table-row": ["expanded"], "awc-table-sort-label": ["icon", "label"], "awc-table-toolbar": ["main", "leading", "headline", "supporting-text", "selection-caption", "actions"], "awc-table-pagination": ["display", "rpp", "rpp-select", "nav", "first-button", "prev-button", "next-button", "last-button"]});

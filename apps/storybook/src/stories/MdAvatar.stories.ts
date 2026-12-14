@@ -68,7 +68,7 @@ const grid = (children: unknown) => html`
    ═══════════════════════════════════════════════════════════════════════════ */
 const meta: Meta = {
   title: 'Data Display/Avatar',
-  component: 'md-avatar',
+  component: 'awc-avatar',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -123,7 +123,7 @@ type Story = StoryObj;
    ═══════════════════════════════════════════════════════════════════════════ */
 export const Playground: Story = {
   render: (args) => html`
-    <md-avatar
+    <awc-avatar
       src=${args.src || ''}
       alt=${args.alt || ''}
       name=${args.name || ''}
@@ -133,7 +133,7 @@ export const Playground: Story = {
       label=${args.label || ''}
       color-from-name=${args.colorFromName ? 'true' : 'false'}
       loading=${args.loading}
-    ></md-avatar>
+    ></awc-avatar>
   `,
   /**
    * Drives the runtime code paths that static rendering never reaches:
@@ -142,7 +142,7 @@ export const Playground: Story = {
    * fallback, and the custom-size coercion guard.
    */
   play: async ({ canvasElement, step }) => {
-    const avatar = await hydrateAvatar(canvasElement.querySelector('md-avatar') as AvatarEl);
+    const avatar = await hydrateAvatar(canvasElement.querySelector('awc-avatar') as AvatarEl);
 
     await step('setting src → @Watch resets state, image renders, mdLoad fires', async () => {
       let loaded: { src: string } | undefined;
@@ -287,11 +287,11 @@ export const FallbackChain: Story = {
       'The avatar resolves the first available source: `src` (image) → `initials` (explicit) → `name` (auto-derived) → default slot → built-in person icon.',
     )}
     ${row(html`
-      <md-avatar src="https://i.pravatar.cc/80?img=11" alt="Photo avatar"></md-avatar>
-      <md-avatar name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-      <md-avatar initials="JD" label="John Doe"></md-avatar>
-      <md-avatar name="Cher" label="Cher"></md-avatar>
-      <md-avatar></md-avatar>
+      <awc-avatar src="https://i.pravatar.cc/80?img=11" alt="Photo avatar"></awc-avatar>
+      <awc-avatar name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+      <awc-avatar initials="JD" label="John Doe"></awc-avatar>
+      <awc-avatar name="Cher" label="Cher"></awc-avatar>
+      <awc-avatar></awc-avatar>
     `)}
     ${caption('From left: image · auto-initials from name · explicit initials · single-letter from one-word name · icon fallback.')}
   `,
@@ -307,9 +307,9 @@ export const Sizes: Story = {
       <div>
         ${sectionLabel('Presets')}
         ${row(html`
-          <md-avatar size="small" name="Ada Lovelace"></md-avatar>
-          <md-avatar size="medium" name="Ada Lovelace"></md-avatar>
-          <md-avatar size="large" name="Ada Lovelace"></md-avatar>
+          <awc-avatar size="small" name="Ada Lovelace"></awc-avatar>
+          <awc-avatar size="medium" name="Ada Lovelace"></awc-avatar>
+          <awc-avatar size="large" name="Ada Lovelace"></awc-avatar>
         `)}
       </div>
 
@@ -317,14 +317,14 @@ export const Sizes: Story = {
         ${sectionLabel('Custom sizes (prop-driven)')}
         ${caption('`size="72"` → 72px · `size="4rem"` · `size="10vw"` · `size="clamp(...)"`')}
         ${row(html`
-          <md-avatar size="72" name="Ada Lovelace" label="72px"></md-avatar>
-          <md-avatar size="4rem" name="Linus Torvalds" label="4rem"></md-avatar>
-          <md-avatar
+          <awc-avatar size="72" name="Ada Lovelace" label="72px"></awc-avatar>
+          <awc-avatar size="4rem" name="Linus Torvalds" label="4rem"></awc-avatar>
+          <awc-avatar
             size="clamp(28px, 4vw, 72px)"
             name="Grace Hopper"
             label="clamp 28–72px"
-          ></md-avatar>
-          <md-avatar size="96" name="Marie Curie" label="96px"></md-avatar>
+          ></awc-avatar>
+          <awc-avatar size="96" name="Marie Curie" label="96px"></awc-avatar>
         `)}
       </div>
 
@@ -332,8 +332,8 @@ export const Sizes: Story = {
         ${sectionLabel('Custom sizes (CSS-property override)')}
         ${caption('Per-instance `--md-avatar-size` still works — and wins over the prop.')}
         ${row(html`
-          <md-avatar style="--md-avatar-size: 72px;" name="Ada Lovelace"></md-avatar>
-          <md-avatar style="--md-avatar-size: 96px;" name="Ada Lovelace"></md-avatar>
+          <awc-avatar style="--md-avatar-size: 72px;" name="Ada Lovelace"></awc-avatar>
+          <awc-avatar style="--md-avatar-size: 96px;" name="Ada Lovelace"></awc-avatar>
         `)}
       </div>
     `)}
@@ -347,12 +347,12 @@ export const Shapes: Story = {
   render: () => html`
     ${caption('Three shape presets: `circle` (default), `rounded` (12px), `square` (sharp).')}
     ${row(html`
-      <md-avatar shape="circle" name="Ada Lovelace"></md-avatar>
-      <md-avatar shape="rounded" name="Ada Lovelace"></md-avatar>
-      <md-avatar shape="square" name="Ada Lovelace"></md-avatar>
-      <md-avatar shape="circle" src="https://i.pravatar.cc/80?img=11" alt="A"></md-avatar>
-      <md-avatar shape="rounded" src="https://i.pravatar.cc/80?img=11" alt="A"></md-avatar>
-      <md-avatar shape="square" src="https://i.pravatar.cc/80?img=11" alt="A"></md-avatar>
+      <awc-avatar shape="circle" name="Ada Lovelace"></awc-avatar>
+      <awc-avatar shape="rounded" name="Ada Lovelace"></awc-avatar>
+      <awc-avatar shape="square" name="Ada Lovelace"></awc-avatar>
+      <awc-avatar shape="circle" src="https://i.pravatar.cc/80?img=11" alt="A"></awc-avatar>
+      <awc-avatar shape="rounded" src="https://i.pravatar.cc/80?img=11" alt="A"></awc-avatar>
+      <awc-avatar shape="square" src="https://i.pravatar.cc/80?img=11" alt="A"></awc-avatar>
     `)}
   `,
 };
@@ -367,10 +367,10 @@ export const Initials: Story = {
         ${sectionLabel('First + last (most common)')}
         ${caption('`name="Ada Lovelace"` → `AL`')}
         ${row(html`
-          <md-avatar name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-          <md-avatar name="Marie Curie" label="Marie Curie"></md-avatar>
-          <md-avatar name="Linus Torvalds" label="Linus Torvalds"></md-avatar>
-          <md-avatar name="Grace Hopper" label="Grace Hopper"></md-avatar>
+          <awc-avatar name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+          <awc-avatar name="Marie Curie" label="Marie Curie"></awc-avatar>
+          <awc-avatar name="Linus Torvalds" label="Linus Torvalds"></awc-avatar>
+          <awc-avatar name="Grace Hopper" label="Grace Hopper"></awc-avatar>
         `)}
       </div>
 
@@ -378,10 +378,10 @@ export const Initials: Story = {
         ${sectionLabel('Single token → first letter')}
         ${caption('`name="Cher"` → `C`')}
         ${row(html`
-          <md-avatar name="Cher" label="Cher"></md-avatar>
-          <md-avatar name="Madonna" label="Madonna"></md-avatar>
-          <md-avatar name="Prince" label="Prince"></md-avatar>
-          <md-avatar name="Banksy" label="Banksy"></md-avatar>
+          <awc-avatar name="Cher" label="Cher"></awc-avatar>
+          <awc-avatar name="Madonna" label="Madonna"></awc-avatar>
+          <awc-avatar name="Prince" label="Prince"></awc-avatar>
+          <awc-avatar name="Banksy" label="Banksy"></awc-avatar>
         `)}
       </div>
 
@@ -389,10 +389,10 @@ export const Initials: Story = {
         ${sectionLabel('Three+ tokens → first + last')}
         ${caption('`name="Mary Jane Watson"` → `MW`')}
         ${row(html`
-          <md-avatar name="Mary Jane Watson" label="Mary Jane Watson"></md-avatar>
-          <md-avatar name="John Ronald Reuel Tolkien" label="J.R.R. Tolkien"></md-avatar>
-          <md-avatar name="José Saramago" label="José Saramago"></md-avatar>
-          <md-avatar name="Émilie Du Châtelet" label="Émilie Du Châtelet"></md-avatar>
+          <awc-avatar name="Mary Jane Watson" label="Mary Jane Watson"></awc-avatar>
+          <awc-avatar name="John Ronald Reuel Tolkien" label="J.R.R. Tolkien"></awc-avatar>
+          <awc-avatar name="José Saramago" label="José Saramago"></awc-avatar>
+          <awc-avatar name="Émilie Du Châtelet" label="Émilie Du Châtelet"></awc-avatar>
         `)}
       </div>
 
@@ -400,10 +400,10 @@ export const Initials: Story = {
         ${sectionLabel('Explicit override via `initials`')}
         ${caption('`initials="VIP"` — verbatim, max 3 graphemes')}
         ${row(html`
-          <md-avatar initials="VIP" label="VIP"></md-avatar>
-          <md-avatar initials="🚀" label=${t(globals.locale, 'avatar.rocketAccount')}></md-avatar>
-          <md-avatar initials="α" label=${t(globals.locale, 'avatar.alphaCohort')}></md-avatar>
-          <md-avatar initials="MD3" label="MD3 team"></md-avatar>
+          <awc-avatar initials="VIP" label="VIP"></awc-avatar>
+          <awc-avatar initials="🚀" label=${t(globals.locale, 'avatar.rocketAccount')}></awc-avatar>
+          <awc-avatar initials="α" label=${t(globals.locale, 'avatar.alphaCohort')}></awc-avatar>
+          <awc-avatar initials="MD3" label="MD3 team"></awc-avatar>
         `)}
       </div>
     `)}
@@ -419,23 +419,23 @@ export const TonalPalette: Story = {
       'With `color-from-name` (default `true`) the container color is a deterministic hash of the seed. Reloading or rendering the same name elsewhere produces the same color — perfect for identity-by-color.',
     )}
     ${row(html`
-      <md-avatar name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-      <md-avatar name="Linus Torvalds" label="Linus Torvalds"></md-avatar>
-      <md-avatar name="Grace Hopper" label="Grace Hopper"></md-avatar>
-      <md-avatar name="Marie Curie" label="Marie Curie"></md-avatar>
-      <md-avatar name="Alan Turing" label="Alan Turing"></md-avatar>
-      <md-avatar name="Margaret Hamilton" label="Margaret Hamilton"></md-avatar>
-      <md-avatar name="Dennis Ritchie" label="Dennis Ritchie"></md-avatar>
-      <md-avatar name="Hedy Lamarr" label="Hedy Lamarr"></md-avatar>
-      <md-avatar name="Tim Berners-Lee" label="Tim Berners-Lee"></md-avatar>
-      <md-avatar name="Radia Perlman" label="Radia Perlman"></md-avatar>
+      <awc-avatar name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+      <awc-avatar name="Linus Torvalds" label="Linus Torvalds"></awc-avatar>
+      <awc-avatar name="Grace Hopper" label="Grace Hopper"></awc-avatar>
+      <awc-avatar name="Marie Curie" label="Marie Curie"></awc-avatar>
+      <awc-avatar name="Alan Turing" label="Alan Turing"></awc-avatar>
+      <awc-avatar name="Margaret Hamilton" label="Margaret Hamilton"></awc-avatar>
+      <awc-avatar name="Dennis Ritchie" label="Dennis Ritchie"></awc-avatar>
+      <awc-avatar name="Hedy Lamarr" label="Hedy Lamarr"></awc-avatar>
+      <awc-avatar name="Tim Berners-Lee" label="Tim Berners-Lee"></awc-avatar>
+      <awc-avatar name="Radia Perlman" label="Radia Perlman"></awc-avatar>
     `)}
     ${caption('Disable the palette with `color-from-name="false"` to use the neutral on-surface tone:')}
     ${row(html`
-      <md-avatar color-from-name="false" name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-      <md-avatar color-from-name="false" name="Linus Torvalds" label="Linus Torvalds"></md-avatar>
-      <md-avatar color-from-name="false" name="Grace Hopper" label="Grace Hopper"></md-avatar>
-      <md-avatar color-from-name="false" name="Marie Curie" label="Marie Curie"></md-avatar>
+      <awc-avatar color-from-name="false" name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+      <awc-avatar color-from-name="false" name="Linus Torvalds" label="Linus Torvalds"></awc-avatar>
+      <awc-avatar color-from-name="false" name="Grace Hopper" label="Grace Hopper"></awc-avatar>
+      <awc-avatar color-from-name="false" name="Marie Curie" label="Marie Curie"></awc-avatar>
     `)}
   `,
 };
@@ -447,17 +447,17 @@ export const Image: Story = {
   render: (_args, { globals }) => html`
     ${caption('When `src` loads successfully it fills the tile. When it errors the avatar automatically falls back to initials.')}
     ${row(html`
-      <md-avatar src="https://i.pravatar.cc/80?img=11" alt="User A"></md-avatar>
-      <md-avatar src="https://i.pravatar.cc/80?img=47" alt="User B"></md-avatar>
-      <md-avatar src="https://i.pravatar.cc/80?img=33" alt="User C"></md-avatar>
-      <md-avatar src="https://i.pravatar.cc/80?img=5" alt="User D"></md-avatar>
+      <awc-avatar src="https://i.pravatar.cc/80?img=11" alt="User A"></awc-avatar>
+      <awc-avatar src="https://i.pravatar.cc/80?img=47" alt="User B"></awc-avatar>
+      <awc-avatar src="https://i.pravatar.cc/80?img=33" alt="User C"></awc-avatar>
+      <awc-avatar src="https://i.pravatar.cc/80?img=5" alt="User D"></awc-avatar>
     `)}
     ${caption('Image error fallback — broken URL falls back to initials from `name`:')}
     ${row(html`
-      <md-avatar src="https://broken.example.com/missing.jpg" name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-      <md-avatar src="https://broken.example.com/missing.jpg" name="Linus Torvalds" label="Linus Torvalds"></md-avatar>
-      <md-avatar src="https://broken.example.com/missing.jpg" initials="JD" label="John Doe"></md-avatar>
-      <md-avatar src="https://broken.example.com/missing.jpg" label=${t(globals.locale, 'avatar.unknownUser')}></md-avatar>
+      <awc-avatar src="https://broken.example.com/missing.jpg" name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+      <awc-avatar src="https://broken.example.com/missing.jpg" name="Linus Torvalds" label="Linus Torvalds"></awc-avatar>
+      <awc-avatar src="https://broken.example.com/missing.jpg" initials="JD" label="John Doe"></awc-avatar>
+      <awc-avatar src="https://broken.example.com/missing.jpg" label=${t(globals.locale, 'avatar.unknownUser')}></awc-avatar>
     `)}
   `,
 };
@@ -469,18 +469,18 @@ export const CustomFallback: Story = {
   render: (_args, { globals }) => html`
     ${caption('Slot any element to replace the built-in person icon when no src/initials are available.')}
     ${row(html`
-      <md-avatar label=${t(globals.locale, 'avatar.robotAccount')}>
+      <awc-avatar label=${t(globals.locale, 'avatar.robotAccount')}>
         <span class="material-symbols-outlined">smart_toy</span>
-      </md-avatar>
-      <md-avatar label=${t(globals.locale, 'avatar.verifiedAccount')}>
+      </awc-avatar>
+      <awc-avatar label=${t(globals.locale, 'avatar.verifiedAccount')}>
         <span class="material-symbols-outlined">verified</span>
-      </md-avatar>
-      <md-avatar label=${t(globals.locale, 'avatar.system')}>
+      </awc-avatar>
+      <awc-avatar label=${t(globals.locale, 'avatar.system')}>
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-      </md-avatar>
-      <md-avatar label=${t(globals.locale, 'avatar.partyEmoji')}>
+      </awc-avatar>
+      <awc-avatar label=${t(globals.locale, 'avatar.partyEmoji')}>
         <span>🎉</span>
-      </md-avatar>
+      </awc-avatar>
     `)}
   `,
 };
@@ -497,31 +497,31 @@ export const AvatarGroup: Story = {
   render: (_args, { globals }) => html`
     ${caption('Stack avatars with a negative margin and a descending z-index. Each tile is opaque, so the front avatar fully covers the one behind it — exactly the "bite-mark" pattern.')}
     <div style="display: inline-flex; align-items: center;">
-      <md-avatar
+      <awc-avatar
         size="medium"
         name="Ada Lovelace"
         label="Ada Lovelace"
         style="margin-inline-end: -12px; z-index: 4;"
-      ></md-avatar>
-      <md-avatar
+      ></awc-avatar>
+      <awc-avatar
         size="medium"
         name="Linus Torvalds"
         label="Linus Torvalds"
         style="margin-inline-end: -12px; z-index: 3;"
-      ></md-avatar>
-      <md-avatar
+      ></awc-avatar>
+      <awc-avatar
         size="medium"
         name="Grace Hopper"
         label="Grace Hopper"
         style="margin-inline-end: -12px; z-index: 2;"
-      ></md-avatar>
-      <md-avatar
+      ></awc-avatar>
+      <awc-avatar
         size="medium"
         initials="+5"
         label=${t(globals.locale, 'avatar.moreMembers')}
         color-from-name="false"
         style="z-index: 1;"
-      ></md-avatar>
+      ></awc-avatar>
     </div>
   `,
 };
@@ -535,31 +535,31 @@ export const AvatarGroupOutlined: Story = {
   render: (_args, { globals }) => html`
     ${caption('Use this when the group sits on imagery or a patterned background and a clear separator helps readability. A 2 px surface-colored outline gives each tile a discrete ring.')}
     <div style="display: inline-flex; align-items: center;">
-      <md-avatar
+      <awc-avatar
         size="medium"
         name="Ada Lovelace"
         label="Ada Lovelace"
         style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 4;"
-      ></md-avatar>
-      <md-avatar
+      ></awc-avatar>
+      <awc-avatar
         size="medium"
         name="Linus Torvalds"
         label="Linus Torvalds"
         style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 3;"
-      ></md-avatar>
-      <md-avatar
+      ></awc-avatar>
+      <awc-avatar
         size="medium"
         name="Grace Hopper"
         label="Grace Hopper"
         style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 2;"
-      ></md-avatar>
-      <md-avatar
+      ></awc-avatar>
+      <awc-avatar
         size="medium"
         initials="+5"
         label=${t(globals.locale, 'avatar.moreMembers')}
         color-from-name="false"
         style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; z-index: 1;"
-      ></md-avatar>
+      ></awc-avatar>
     </div>
   `,
 };
@@ -576,48 +576,48 @@ export const AvatarGroupBlended: Story = {
     <div
       style="display: inline-flex; align-items: center; isolation: isolate; padding: 8px;"
     >
-      <md-avatar
+      <awc-avatar
         size="medium"
         name="Ada Lovelace"
         style="margin-inline-end: -12px; mix-blend-mode: multiply; z-index: 4;"
-      ></md-avatar>
-      <md-avatar
+      ></awc-avatar>
+      <awc-avatar
         size="medium"
         name="Linus Torvalds"
         style="margin-inline-end: -12px; mix-blend-mode: multiply; z-index: 3;"
-      ></md-avatar>
-      <md-avatar
+      ></awc-avatar>
+      <awc-avatar
         size="medium"
         name="Grace Hopper"
         style="margin-inline-end: -12px; mix-blend-mode: multiply; z-index: 2;"
-      ></md-avatar>
-      <md-avatar
+      ></awc-avatar>
+      <awc-avatar
         size="medium"
         initials="+5"
         color-from-name="false"
         style="mix-blend-mode: multiply; z-index: 1;"
-      ></md-avatar>
+      ></awc-avatar>
     </div>
   `,
 };
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   10. IN LISTS — md-list-item integration
+   10. IN LISTS — awc-list-item integration
    ═══════════════════════════════════════════════════════════════════════════ */
 export const InList: Story = {
   render: (_args, { globals }) => html`
     ${caption(
-      'The avatar is reused by `md-list-item` for the leading slot. The list-item accepts `leading-avatar` (URL), `leading-avatar-name` (auto-initials seed), or `leading-avatar-label` (explicit initials) and falls through the same chain.',
+      'The avatar is reused by `awc-list-item` for the leading slot. The list-item accepts `leading-avatar` (URL), `leading-avatar-name` (auto-initials seed), or `leading-avatar-label` (explicit initials) and falls through the same chain.',
     )}
-    <md-list style="max-inline-size: 380px;" label="Team">
-      <md-list-item
+    <awc-list style="max-inline-size: 380px;" label="Team">
+      <awc-list-item
         type="button"
         headline="Ada Lovelace"
         supporting-text=${t(globals.locale, 'avatar.online')}
         leading-avatar-name="Ada Lovelace"
         trailing-icon="chevron_right"
-      ></md-list-item>
-      <md-list-item
+      ></awc-list-item>
+      <awc-list-item
         type="button"
         headline="Linus Torvalds"
         supporting-text=${t(globals.locale, 'avatar.lastSeen')}
@@ -625,22 +625,22 @@ export const InList: Story = {
         leading-avatar-alt="Linus Torvalds"
         leading-avatar-name="Linus Torvalds"
         trailing-icon="chevron_right"
-      ></md-list-item>
-      <md-list-item
+      ></awc-list-item>
+      <awc-list-item
         type="button"
         headline="Grace Hopper"
         supporting-text=${t(globals.locale, 'avatar.idle')}
         leading-avatar-label="GH"
         trailing-icon="chevron_right"
-      ></md-list-item>
-      <md-list-item
+      ></awc-list-item>
+      <awc-list-item
         type="button"
         headline="Marie Curie"
         supporting-text=${t(globals.locale, 'avatar.offline')}
         leading-avatar-name="Marie Curie"
         trailing-icon="chevron_right"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -659,21 +659,21 @@ export const StatusDot: Story = {
     docs: {
       description: {
         story:
-          'Pair `md-avatar` with the dedicated `md-status-dot` component to surface ' +
+          'Pair `awc-avatar` with the dedicated `awc-status-dot` component to surface ' +
           'user state (online · away · do-not-disturb · offline · invisible). The ' +
           'dot is a separate component (see the **Components / StatusDot** story for ' +
           'its full API) — it ships its own state colors, sizes, RTL-safe anchor ' +
           'logic, motion-safe pulse animation and forced-colors fallback, so a ' +
           'consumer only needs a single positioned wrapper:<br><br>' +
           '<code>&lt;span style="position: relative; display: inline-flex"&gt;<br>' +
-          '&nbsp;&nbsp;&lt;md-avatar name="Ada" label="Ada, online" /&gt;<br>' +
-          '&nbsp;&nbsp;&lt;md-status-dot state="online" /&gt;<br>' +
+          '&nbsp;&nbsp;&lt;awc-avatar name="Ada" label="Ada, online" /&gt;<br>' +
+          '&nbsp;&nbsp;&lt;awc-status-dot state="online" /&gt;<br>' +
           '&lt;/span&gt;</code><br><br>' +
           '**Accessibility:** the dot is decorative by default (`role="presentation"` + ' +
           '`aria-hidden`) — the avatar\'s own `label` carries the spoken status, so ' +
           'screen readers hear *"Ada Lovelace, online, image"* once instead of ' +
           'doubling. For numeric badges (unread counts, +N overflow) reach for ' +
-          '`md-badge` instead — it\'s a sibling component for the top-corner ' +
+          '`awc-badge` instead — it\'s a sibling component for the top-corner ' +
           'notification slot.',
       },
     },
@@ -693,24 +693,24 @@ export const StatusDot: Story = {
         ${caption('Six semantic states. Color is paired with the avatar\'s `label` so colour-blind and screen-reader users get the same information through other channels.')}
         ${row(html`
           <span class="status-anchor">
-            <md-avatar name="Ada Lovelace"   label="Ada Lovelace, online"></md-avatar>
-            <md-status-dot state="online"></md-status-dot>
+            <awc-avatar name="Ada Lovelace"   label="Ada Lovelace, online"></awc-avatar>
+            <awc-status-dot state="online"></awc-status-dot>
           </span>
           <span class="status-anchor">
-            <md-avatar name="Linus Torvalds" label="Linus Torvalds, away"></md-avatar>
-            <md-status-dot state="away"></md-status-dot>
+            <awc-avatar name="Linus Torvalds" label="Linus Torvalds, away"></awc-avatar>
+            <awc-status-dot state="away"></awc-status-dot>
           </span>
           <span class="status-anchor">
-            <md-avatar name="Grace Hopper"   label="Grace Hopper, do not disturb"></md-avatar>
-            <md-status-dot state="busy"></md-status-dot>
+            <awc-avatar name="Grace Hopper"   label="Grace Hopper, do not disturb"></awc-avatar>
+            <awc-status-dot state="busy"></awc-status-dot>
           </span>
           <span class="status-anchor">
-            <md-avatar name="Marie Curie"    label="Marie Curie, offline"></md-avatar>
-            <md-status-dot state="offline"></md-status-dot>
+            <awc-avatar name="Marie Curie"    label="Marie Curie, offline"></awc-avatar>
+            <awc-status-dot state="offline"></awc-status-dot>
           </span>
           <span class="status-anchor">
-            <md-avatar name="Alan Turing"    label="Alan Turing, invisible"></md-avatar>
-            <md-status-dot state="invisible"></md-status-dot>
+            <awc-avatar name="Alan Turing"    label="Alan Turing, invisible"></awc-avatar>
+            <awc-status-dot state="invisible"></awc-status-dot>
           </span>
         `)}
       </div>
@@ -720,16 +720,16 @@ export const StatusDot: Story = {
         ${caption('Pair `size="small/medium/large"` on the dot with the matching avatar size — 8 / 12 / 16 px lands at roughly 1/3 of the tile diameter on each preset.')}
         ${row(html`
           <span class="status-anchor">
-            <md-avatar size="small"  name="Ada Lovelace" label=${t(globals.locale, 'avatar.onlineLower')}></md-avatar>
-            <md-status-dot state="online" size="small"></md-status-dot>
+            <awc-avatar size="small"  name="Ada Lovelace" label=${t(globals.locale, 'avatar.onlineLower')}></awc-avatar>
+            <awc-status-dot state="online" size="small"></awc-status-dot>
           </span>
           <span class="status-anchor">
-            <md-avatar size="medium" name="Ada Lovelace" label=${t(globals.locale, 'avatar.onlineLower')}></md-avatar>
-            <md-status-dot state="online" size="medium"></md-status-dot>
+            <awc-avatar size="medium" name="Ada Lovelace" label=${t(globals.locale, 'avatar.onlineLower')}></awc-avatar>
+            <awc-status-dot state="online" size="medium"></awc-status-dot>
           </span>
           <span class="status-anchor">
-            <md-avatar size="large"  name="Ada Lovelace" label=${t(globals.locale, 'avatar.onlineLower')}></md-avatar>
-            <md-status-dot state="online" size="large"></md-status-dot>
+            <awc-avatar size="large"  name="Ada Lovelace" label=${t(globals.locale, 'avatar.onlineLower')}></awc-avatar>
+            <awc-status-dot state="online" size="large"></awc-status-dot>
           </span>
         `)}
       </div>
@@ -739,22 +739,22 @@ export const StatusDot: Story = {
         ${caption('The default offset hugs a circular avatar. For rounded or square avatars, nudge the anchor outward via `--md-status-dot-inset-end` and `--md-status-dot-inset-block-end` so the pip kisses the corner instead of overlapping the radius.')}
         ${row(html`
           <span class="status-anchor">
-            <md-avatar shape="circle"  name="Ada Lovelace" label=${t(globals.locale, 'avatar.onlineLower')}></md-avatar>
-            <md-status-dot state="online"></md-status-dot>
+            <awc-avatar shape="circle"  name="Ada Lovelace" label=${t(globals.locale, 'avatar.onlineLower')}></awc-avatar>
+            <awc-status-dot state="online"></awc-status-dot>
           </span>
           <span class="status-anchor">
-            <md-avatar shape="rounded" name="Ada Lovelace" label=${t(globals.locale, 'avatar.onlineLower')}></md-avatar>
-            <md-status-dot
+            <awc-avatar shape="rounded" name="Ada Lovelace" label=${t(globals.locale, 'avatar.onlineLower')}></awc-avatar>
+            <awc-status-dot
               state="online"
               style="--md-status-dot-inset-end: -3px; --md-status-dot-inset-block-end: -3px;"
-            ></md-status-dot>
+            ></awc-status-dot>
           </span>
           <span class="status-anchor">
-            <md-avatar shape="square"  name="Ada Lovelace" label=${t(globals.locale, 'avatar.onlineLower')}></md-avatar>
-            <md-status-dot
+            <awc-avatar shape="square"  name="Ada Lovelace" label=${t(globals.locale, 'avatar.onlineLower')}></awc-avatar>
+            <awc-status-dot
               state="online"
               style="--md-status-dot-inset-end: -4px; --md-status-dot-inset-block-end: -4px; border-radius: 4px;"
-            ></md-status-dot>
+            ></awc-status-dot>
           </span>
         `)}
       </div>
@@ -764,16 +764,16 @@ export const StatusDot: Story = {
         ${caption('Add the `live` boolean to pulse the dot outward in its own colour — green pulses green, busy pulses red, away pulses amber. The animation is wrapped in `prefers-reduced-motion: no-preference`; reduced-motion users see a static dot.')}
         ${row(html`
           <span class="status-anchor">
-            <md-avatar name="Ada Lovelace"   label="Ada Lovelace, live now"></md-avatar>
-            <md-status-dot state="online" live></md-status-dot>
+            <awc-avatar name="Ada Lovelace"   label="Ada Lovelace, live now"></awc-avatar>
+            <awc-status-dot state="online" live></awc-status-dot>
           </span>
           <span class="status-anchor">
-            <md-avatar src="https://i.pravatar.cc/80?img=47" alt="Linus Torvalds, streaming"></md-avatar>
-            <md-status-dot state="busy" live></md-status-dot>
+            <awc-avatar src="https://i.pravatar.cc/80?img=47" alt="Linus Torvalds, streaming"></awc-avatar>
+            <awc-status-dot state="busy" live></awc-status-dot>
           </span>
           <span class="status-anchor">
-            <md-avatar size="large" name="Grace Hopper" label="Grace Hopper, in a meeting"></md-avatar>
-            <md-status-dot state="away" size="large" live></md-status-dot>
+            <awc-avatar size="large" name="Grace Hopper" label="Grace Hopper, in a meeting"></awc-avatar>
+            <awc-status-dot state="away" size="large" live></awc-status-dot>
           </span>
         `)}
       </div>
@@ -783,61 +783,61 @@ export const StatusDot: Story = {
         ${caption('Combine the bite-mark group with per-tile dots. Each tile gets its own positioned wrapper; the group\'s `aria-label` summarises membership and presence in one AT announcement, and individual tiles are silenced.')}
         <div role="group" aria-label="Active reviewers — Ada Lovelace (online), Linus Torvalds (away), Grace Hopper (do not disturb)" style="display: inline-flex; align-items: center; padding: 8px;">
           <span class="status-anchor" style="margin-inline-end: -12px; z-index: 3;">
-            <md-avatar name="Ada Lovelace" aria-hidden="true"></md-avatar>
-            <md-status-dot state="online" aria-hidden="true"></md-status-dot>
+            <awc-avatar name="Ada Lovelace" aria-hidden="true"></awc-avatar>
+            <awc-status-dot state="online" aria-hidden="true"></awc-status-dot>
           </span>
           <span class="status-anchor" style="margin-inline-end: -12px; z-index: 2;">
-            <md-avatar name="Linus Torvalds" aria-hidden="true"></md-avatar>
-            <md-status-dot state="away" aria-hidden="true"></md-status-dot>
+            <awc-avatar name="Linus Torvalds" aria-hidden="true"></awc-avatar>
+            <awc-status-dot state="away" aria-hidden="true"></awc-status-dot>
           </span>
           <span class="status-anchor" style="z-index: 1;">
-            <md-avatar name="Grace Hopper" aria-hidden="true"></md-avatar>
-            <md-status-dot state="busy" aria-hidden="true"></md-status-dot>
+            <awc-avatar name="Grace Hopper" aria-hidden="true"></awc-avatar>
+            <awc-status-dot state="busy" aria-hidden="true"></awc-status-dot>
           </span>
         </div>
       </div>
 
       <div>
         ${sectionLabel('In a list')}
-        ${caption('Inside a labelled `md-list-item`, the avatar is decorative (the row owns the label). Move the *spoken* status into `supporting-text` — the colored dot is the sighted-only cue; the supporting text is the AT cue.')}
-        <md-list label="Team" style="max-inline-size: 380px;">
-          <md-list-item type="button" headline="Ada Lovelace" supporting-text=${t(globals.locale, 'avatar.online')} trailing-icon="chevron_right">
+        ${caption('Inside a labelled `awc-list-item`, the avatar is decorative (the row owns the label). Move the *spoken* status into `supporting-text` — the colored dot is the sighted-only cue; the supporting text is the AT cue.')}
+        <awc-list label="Team" style="max-inline-size: 380px;">
+          <awc-list-item type="button" headline="Ada Lovelace" supporting-text=${t(globals.locale, 'avatar.online')} trailing-icon="chevron_right">
             <span slot="leading" class="status-anchor" aria-hidden="true">
-              <md-avatar size="small" name="Ada Lovelace"></md-avatar>
-              <md-status-dot state="online" size="small"></md-status-dot>
+              <awc-avatar size="small" name="Ada Lovelace"></awc-avatar>
+              <awc-status-dot state="online" size="small"></awc-status-dot>
             </span>
-          </md-list-item>
-          <md-list-item type="button" headline="Linus Torvalds" supporting-text=${t(globals.locale, 'avatar.awayBack')} trailing-icon="chevron_right">
+          </awc-list-item>
+          <awc-list-item type="button" headline="Linus Torvalds" supporting-text=${t(globals.locale, 'avatar.awayBack')} trailing-icon="chevron_right">
             <span slot="leading" class="status-anchor" aria-hidden="true">
-              <md-avatar size="small" name="Linus Torvalds"></md-avatar>
-              <md-status-dot state="away" size="small"></md-status-dot>
+              <awc-avatar size="small" name="Linus Torvalds"></awc-avatar>
+              <awc-status-dot state="away" size="small"></awc-status-dot>
             </span>
-          </md-list-item>
-          <md-list-item type="button" headline="Grace Hopper" supporting-text=${t(globals.locale, 'avatar.doNotDisturb')} trailing-icon="chevron_right">
+          </awc-list-item>
+          <awc-list-item type="button" headline="Grace Hopper" supporting-text=${t(globals.locale, 'avatar.doNotDisturb')} trailing-icon="chevron_right">
             <span slot="leading" class="status-anchor" aria-hidden="true">
-              <md-avatar size="small" name="Grace Hopper"></md-avatar>
-              <md-status-dot state="busy" size="small"></md-status-dot>
+              <awc-avatar size="small" name="Grace Hopper"></awc-avatar>
+              <awc-status-dot state="busy" size="small"></awc-status-dot>
             </span>
-          </md-list-item>
-        </md-list>
+          </awc-list-item>
+        </awc-list>
       </div>
 
       <div>
         ${sectionLabel('RTL — anchor auto-flips')}
-        ${caption('`md-status-dot` uses logical-property insets internally, so wrapping the parent in `dir="rtl"` flips the dot to the bottom-left automatically — no CSS overrides, no media queries.')}
+        ${caption('`awc-status-dot` uses logical-property insets internally, so wrapping the parent in `dir="rtl"` flips the dot to the bottom-left automatically — no CSS overrides, no media queries.')}
         <div dir="rtl">
           ${row(html`
             <span class="status-anchor">
-              <md-avatar name="إيدا لوفليس" label="إيدا لوفليس، متصل"></md-avatar>
-              <md-status-dot state="online"></md-status-dot>
+              <awc-avatar name="إيدا لوفليس" label="إيدا لوفليس، متصل"></awc-avatar>
+              <awc-status-dot state="online"></awc-status-dot>
             </span>
             <span class="status-anchor">
-              <md-avatar name="عمر خالد"    label="عمر خالد، غير متصل"></md-avatar>
-              <md-status-dot state="offline"></md-status-dot>
+              <awc-avatar name="عمر خالد"    label="عمر خالد، غير متصل"></awc-avatar>
+              <awc-status-dot state="offline"></awc-status-dot>
             </span>
             <span class="status-anchor">
-              <md-avatar name="ليلى أحمد"   label="ليلى أحمد، مشغول"></md-avatar>
-              <md-status-dot state="busy"></md-status-dot>
+              <awc-avatar name="ليلى أحمد"   label="ليلى أحمد، مشغول"></awc-avatar>
+              <awc-status-dot state="busy"></awc-status-dot>
             </span>
           `)}
         </div>
@@ -845,20 +845,20 @@ export const StatusDot: Story = {
 
       <div style="grid-column: 1 / -1;">
         ${sectionLabel('Implementation pattern — copy & paste')}
-        ${caption('Drop this snippet next to any `md-avatar`. The status logic — colors, sizes, anchor, RTL flip, motion-safe pulse — is owned by `md-status-dot`, so the consumer only writes the positioned wrapper.')}
+        ${caption('Drop this snippet next to any `awc-avatar`. The status logic — colors, sizes, anchor, RTL flip, motion-safe pulse — is owned by `awc-status-dot`, so the consumer only writes the positioned wrapper.')}
         <pre style="margin: 0; padding: 12px 14px; background: var(--md-sys-color-surface-container, #F3EDF7); border-radius: 8px; font: 400 12px/18px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--md-sys-color-on-surface); white-space: pre-wrap;"><code>&lt;span style="position: relative; display: inline-flex;"&gt;
-  &lt;md-avatar name="Ada Lovelace" label="Ada Lovelace, online"&gt;&lt;/md-avatar&gt;
-  &lt;md-status-dot state="online"&gt;&lt;/md-status-dot&gt;
+  &lt;awc-avatar name="Ada Lovelace" label="Ada Lovelace, online"&gt;&lt;/awc-avatar&gt;
+  &lt;awc-status-dot state="online"&gt;&lt;/awc-status-dot&gt;
 &lt;/span&gt;
 
 &lt;!-- Live / pulsing --&gt;
 &lt;span style="position: relative; display: inline-flex;"&gt;
-  &lt;md-avatar name="Ada Lovelace" label="Ada Lovelace, live now"&gt;&lt;/md-avatar&gt;
-  &lt;md-status-dot state="online" live&gt;&lt;/md-status-dot&gt;
+  &lt;awc-avatar name="Ada Lovelace" label="Ada Lovelace, live now"&gt;&lt;/awc-avatar&gt;
+  &lt;awc-status-dot state="online" live&gt;&lt;/awc-status-dot&gt;
 &lt;/span&gt;
 
 &lt;!-- Standalone (no avatar) — promote to role="status" with a label --&gt;
-&lt;md-status-dot state="busy" label="In a meeting until 3pm"&gt;&lt;/md-status-dot&gt;</code></pre>
+&lt;awc-status-dot state="busy" label="In a meeting until 3pm"&gt;&lt;/awc-status-dot&gt;</code></pre>
       </div>
     `)}
   `,
@@ -872,18 +872,18 @@ export const RTL: Story = {
     ${caption('The avatar is intrinsically square so the tile itself is direction-agnostic. Surrounding flow (margins, stacks) flips automatically because every layout rule uses logical properties (`margin-inline-*`, `inset-inline-*`).')}
     <div dir="rtl">
       ${row(html`
-        <md-avatar name="إيدا لوفليس" label="إيدا لوفليس"></md-avatar>
-        <md-avatar src="https://i.pravatar.cc/80?img=33" alt="بروفايل"></md-avatar>
-        <md-avatar initials="أ" label="مستخدم"></md-avatar>
-        <md-avatar label="مستخدم بلا اسم"></md-avatar>
+        <awc-avatar name="إيدا لوفليس" label="إيدا لوفليس"></awc-avatar>
+        <awc-avatar src="https://i.pravatar.cc/80?img=33" alt="بروفايل"></awc-avatar>
+        <awc-avatar initials="أ" label="مستخدم"></awc-avatar>
+        <awc-avatar label="مستخدم بلا اسم"></awc-avatar>
       `)}
     </div>
     ${caption('Avatar group in RTL — `margin-inline-end` flips, so the leftmost-in-DOM tile becomes the rightmost-on-screen and the bite-mark direction reverses naturally.')}
     <div dir="rtl" style="display: inline-flex; align-items: center; padding-block-start: 8px;">
-      <md-avatar name="ليلى أحمد"   style="margin-inline-end: -12px; z-index: 4;"></md-avatar>
-      <md-avatar name="عمر خالد"    style="margin-inline-end: -12px; z-index: 3;"></md-avatar>
-      <md-avatar name="سارة يوسف"   style="margin-inline-end: -12px; z-index: 2;"></md-avatar>
-      <md-avatar initials="+5" color-from-name="false" style="z-index: 1;"></md-avatar>
+      <awc-avatar name="ليلى أحمد"   style="margin-inline-end: -12px; z-index: 4;"></awc-avatar>
+      <awc-avatar name="عمر خالد"    style="margin-inline-end: -12px; z-index: 3;"></awc-avatar>
+      <awc-avatar name="سارة يوسف"   style="margin-inline-end: -12px; z-index: 2;"></awc-avatar>
+      <awc-avatar initials="+5" color-from-name="false" style="z-index: 1;"></awc-avatar>
     </div>
   `,
 };
@@ -903,7 +903,7 @@ export const Localization: Story = {
     docs: {
       description: {
         story:
-          '`md-avatar` is **content-agnostic and locale-aware out of the box**. ' +
+          '`awc-avatar` is **content-agnostic and locale-aware out of the box**. ' +
           'Every visible string is caller-supplied (via `name`, `initials`, `label`, ' +
           '`alt`); the component itself ships zero hard-coded user-facing copy. ' +
           'Initials are derived with `Intl.Segmenter` (`granularity: "grapheme"`), ' +
@@ -945,16 +945,16 @@ export const Localization: Story = {
       ${grid(html`
         <div>
           ${sectionLabel('Auto-initials across scripts')}
-          ${caption('Each tile is `<md-avatar lang="…" name="…">`. Initials are derived by `Intl.Segmenter`; the second column shows the expected derivation so you can verify visually.')}
+          ${caption('Each tile is `<awc-avatar lang="…" name="…">`. Initials are derived by `Intl.Segmenter`; the second column shows the expected derivation so you can verify visually.')}
           <div style="display: grid; grid-template-columns: max-content 1fr max-content; gap: 12px 16px; align-items: center;">
             ${samples.map(
               (s) => html`
-                <md-avatar
+                <awc-avatar
                   lang=${s.lang}
                   dir=${s.dir ?? 'ltr'}
                   name=${s.name}
                   label=${s.name}
-                ></md-avatar>
+                ></awc-avatar>
                 <span style="font: 400 14px/20px var(--md-sys-typescale-body-medium-font-family, system-ui); color: var(--md-sys-color-on-surface);" lang=${s.lang} dir=${s.dir ?? 'ltr'}>
                   ${s.name}
                 </span>
@@ -970,12 +970,12 @@ export const Localization: Story = {
           ${sectionLabel('Single-token names → one grapheme')}
           ${caption('When the name is a single token, only the first grapheme cluster is taken — works for stage names, mononyms, monograms and aksharas alike.')}
           ${row(html`
-            <md-avatar lang="en" name="Cher"        label="Cher"></md-avatar>
-            <md-avatar lang="en" name="Madonna"     label="Madonna"></md-avatar>
-            <md-avatar lang="hi" name="कृष्ण"        label="कृष्ण"></md-avatar>
-            <md-avatar lang="ta" name="அருண்"       label="அருண்"></md-avatar>
-            <md-avatar lang="ja" name="桜"           label="桜"></md-avatar>
-            <md-avatar lang="ko" name="박"           label="박"></md-avatar>
+            <awc-avatar lang="en" name="Cher"        label="Cher"></awc-avatar>
+            <awc-avatar lang="en" name="Madonna"     label="Madonna"></awc-avatar>
+            <awc-avatar lang="hi" name="कृष्ण"        label="कृष्ण"></awc-avatar>
+            <awc-avatar lang="ta" name="அருண்"       label="அருண்"></awc-avatar>
+            <awc-avatar lang="ja" name="桜"           label="桜"></awc-avatar>
+            <awc-avatar lang="ko" name="박"           label="박"></awc-avatar>
           `)}
         </div>
 
@@ -983,11 +983,11 @@ export const Localization: Story = {
           ${sectionLabel('Emoji & ZWJ sequences')}
           ${caption('A "letter" can be a multi-code-point emoji. Family ZWJ (`👨‍👩‍👧‍👦`), flag (`🇪🇺`), modifier (`👋🏽`) and skin-tone sequences are all counted as a **single** grapheme — `Intl.Segmenter` keeps them whole.')}
           ${row(html`
-            <md-avatar initials="🚀"           label=${t(globals.locale, 'avatar.rocketProject')}></md-avatar>
-            <md-avatar initials="🇪🇺"          label=${t(globals.locale, 'avatar.euTeam')}></md-avatar>
-            <md-avatar initials="👋🏽"          label=${t(globals.locale, 'avatar.greeter')}></md-avatar>
-            <md-avatar initials="👨‍👩‍👧‍👦"   label=${t(globals.locale, 'avatar.familyAccount')}></md-avatar>
-            <md-avatar initials="🏳️‍🌈"        label=${t(globals.locale, 'avatar.prideChannel')}></md-avatar>
+            <awc-avatar initials="🚀"           label=${t(globals.locale, 'avatar.rocketProject')}></awc-avatar>
+            <awc-avatar initials="🇪🇺"          label=${t(globals.locale, 'avatar.euTeam')}></awc-avatar>
+            <awc-avatar initials="👋🏽"          label=${t(globals.locale, 'avatar.greeter')}></awc-avatar>
+            <awc-avatar initials="👨‍👩‍👧‍👦"   label=${t(globals.locale, 'avatar.familyAccount')}></awc-avatar>
+            <awc-avatar initials="🏳️‍🌈"        label=${t(globals.locale, 'avatar.prideChannel')}></awc-avatar>
           `)}
         </div>
 
@@ -995,11 +995,11 @@ export const Localization: Story = {
           ${sectionLabel('Combining marks stay glued')}
           ${caption('Diacritics composed via combining code points (`E + ◌́` → `É`) count as one grapheme. Without `Intl.Segmenter` the avatar would render `E` and drop the accent; with it the accent is preserved.')}
           ${row(html`
-            <md-avatar name="É̀mile Zola"      label="Émile Zola"></md-avatar>
-            <md-avatar name="Łukasz Kowalski" label="Łukasz"></md-avatar>
-            <md-avatar name="Søren Kierkegaard" label="Søren"></md-avatar>
-            <md-avatar name="Müller Schmidt"  label="Müller"></md-avatar>
-            <md-avatar name="Ñoño Pérez"      label="Ñoño Pérez"></md-avatar>
+            <awc-avatar name="É̀mile Zola"      label="Émile Zola"></awc-avatar>
+            <awc-avatar name="Łukasz Kowalski" label="Łukasz"></awc-avatar>
+            <awc-avatar name="Søren Kierkegaard" label="Søren"></awc-avatar>
+            <awc-avatar name="Müller Schmidt"  label="Müller"></awc-avatar>
+            <awc-avatar name="Ñoño Pérez"      label="Ñoño Pérez"></awc-avatar>
           `)}
         </div>
 
@@ -1008,9 +1008,9 @@ export const Localization: Story = {
           ${caption('Set `dir="rtl"` on the avatar itself when an Arabic / Hebrew / Persian name appears in an otherwise LTR layout — the bidi algorithm renders the name in its correct visual order without affecting the rest of the page.')}
           <div style="display: flex; gap: 16px; align-items: center;" dir="ltr">
             <span style="font: 400 14px/20px system-ui;">${t(globals.locale, 'avatar.teamMembers')}</span>
-            <md-avatar dir="rtl" lang="ar" name="إيدا لوفليس" label="إيدا لوفليس"></md-avatar>
-            <md-avatar dir="rtl" lang="he" name="דנה כהן"     label="דנה כהן"></md-avatar>
-            <md-avatar lang="en" name="Ada Lovelace"           label="Ada Lovelace"></md-avatar>
+            <awc-avatar dir="rtl" lang="ar" name="إيدا لوفليس" label="إيدا لوفليس"></awc-avatar>
+            <awc-avatar dir="rtl" lang="he" name="דנה כהן"     label="דנה כהן"></awc-avatar>
+            <awc-avatar lang="en" name="Ada Lovelace"           label="Ada Lovelace"></awc-avatar>
           </div>
         </div>
 
@@ -1022,7 +1022,7 @@ const fullName = intl.formatMessage(
   { id: 'profile.fullName' },
   { first: user.first, last: user.last }
 );
-&lt;md-avatar lang={intl.locale} dir={intl.locale === 'ar' ? 'rtl' : 'ltr'}
+&lt;awc-avatar lang={intl.locale} dir={intl.locale === 'ar' ? 'rtl' : 'ltr'}
            name={fullName} label={fullName} /&gt;</code></pre>
         </div>
       `)}
@@ -1043,7 +1043,7 @@ export const Accessibility: Story = {
     docs: {
       description: {
         story:
-          '`md-avatar` ships **opinionated, WCAG 2.1 AA-clean defaults** so the ' +
+          '`awc-avatar` ships **opinionated, WCAG 2.1 AA-clean defaults** so the ' +
           'common case ("user/group identity tile") needs zero ARIA from the caller:<br><br>' +
           '• When any of `label`, `alt`, or `name` resolves to a non-empty string, ' +
           'the host gets `role="img"` + `aria-label` (in that priority order).<br>' +
@@ -1101,7 +1101,7 @@ export const Accessibility: Story = {
         ${sectionLabel('1 · Labelled tile (default — `role="img"`)')}
         ${caption('A `name` is enough — the host is announced as "Ada Lovelace, image" by VoiceOver / NVDA / TalkBack. Initials are silent (`aria-hidden`), so the label isn\'t doubled.')}
         <div class="a11y-card">
-          <md-avatar name="Ada Lovelace"></md-avatar>
+          <awc-avatar name="Ada Lovelace"></awc-avatar>
           <p class="a11y-card__notes">
             <strong>host:</strong> role="img" · aria-label="Ada Lovelace"<br>
             <strong>initials:</strong> aria-hidden="true"<br>
@@ -1114,7 +1114,7 @@ export const Accessibility: Story = {
         ${sectionLabel('2 · Explicit `label` overrides')}
         ${caption('Use `label` when the visible initials are abbreviated or symbolic — the screen reader gets the full name, the eye gets the glyph.')}
         <div class="a11y-card">
-          <md-avatar initials="JD" label="John Doe (administrator)"></md-avatar>
+          <awc-avatar initials="JD" label="John Doe (administrator)"></awc-avatar>
           <p class="a11y-card__notes">
             <strong>host:</strong> role="img" · aria-label="John Doe (administrator)"<br>
             <strong>SR output:</strong> <em>"John Doe (administrator), image"</em>
@@ -1126,7 +1126,7 @@ export const Accessibility: Story = {
         ${sectionLabel('3 · Image with `alt` fallback')}
         ${caption('When `src` is set, `alt` is mirrored onto both the host (as `aria-label`) **and** the internal `<img>` (as the native `alt` attribute) so a broken-image glyph still has a sighted-user caption. Crucially the img is also `aria-hidden="true"`, so AT only sees the host\'s single label — there\'s no double announcement.')}
         <div class="a11y-card">
-          <md-avatar src="https://i.pravatar.cc/80?img=11" alt="Photo of Ada Lovelace"></md-avatar>
+          <awc-avatar src="https://i.pravatar.cc/80?img=11" alt="Photo of Ada Lovelace"></awc-avatar>
           <p class="a11y-card__notes">
             <strong>host:</strong> role="img" · aria-label="Photo of Ada Lovelace"<br>
             <strong>img:</strong> alt="Photo of Ada Lovelace" · aria-hidden="true" (silent to AT)<br>
@@ -1139,7 +1139,7 @@ export const Accessibility: Story = {
         ${sectionLabel('4 · Decorative — `role="presentation"`')}
         ${caption('When no label, alt or name can be derived, the avatar is hidden from AT entirely. Use this inside a list-item / button / link whose own headline already names the user — pairing a labelled tile next to a labelled control would announce the same name twice.')}
         <div class="a11y-card">
-          <md-avatar></md-avatar>
+          <awc-avatar></awc-avatar>
           <p class="a11y-card__notes">
             <strong>host:</strong> role="presentation" · aria-hidden="true"<br>
             <strong>SR output:</strong> <em>(silent — fully decorative)</em>
@@ -1148,27 +1148,27 @@ export const Accessibility: Story = {
       </div>
 
       <div>
-        ${sectionLabel('5 · Status dot pairing — use `md-status-dot`')}
-        ${caption('Compose a presence indicator with the dedicated `md-status-dot` component. The dot is decorative by default (`role="presentation"` + `aria-hidden`) — encode the state in the avatar\'s `label` so screen-reader users hear the status without doubling.')}
+        ${sectionLabel('5 · Status dot pairing — use `awc-status-dot`')}
+        ${caption('Compose a presence indicator with the dedicated `awc-status-dot` component. The dot is decorative by default (`role="presentation"` + `aria-hidden`) — encode the state in the avatar\'s `label` so screen-reader users hear the status without doubling.')}
         <div class="a11y-card">
           <span class="a11y-status">
-            <md-avatar name="Ada Lovelace" label="Ada Lovelace, online"></md-avatar>
-            <md-status-dot state="online"></md-status-dot>
+            <awc-avatar name="Ada Lovelace" label="Ada Lovelace, online"></awc-avatar>
+            <awc-status-dot state="online"></awc-status-dot>
           </span>
           <p class="a11y-card__notes">
-            <strong>md-avatar:</strong> role="img" · aria-label="Ada Lovelace, online"<br>
-            <strong>md-status-dot:</strong> role="presentation" · aria-hidden="true" (decorative by default)<br>
+            <strong>awc-avatar:</strong> role="img" · aria-label="Ada Lovelace, online"<br>
+            <strong>awc-status-dot:</strong> role="presentation" · aria-hidden="true" (decorative by default)<br>
             <strong>SR output:</strong> <em>"Ada Lovelace, online, image"</em>
           </p>
         </div>
         <div style="display: flex; gap: 16px; padding-block-start: 12px; align-items: center;">
           <span class="a11y-status">
-            <md-avatar name="Linus Torvalds" label="Linus Torvalds, away"></md-avatar>
-            <md-status-dot state="away"></md-status-dot>
+            <awc-avatar name="Linus Torvalds" label="Linus Torvalds, away"></awc-avatar>
+            <awc-status-dot state="away"></awc-status-dot>
           </span>
           <span class="a11y-status">
-            <md-avatar name="Grace Hopper" label="Grace Hopper, do not disturb"></md-avatar>
-            <md-status-dot state="busy"></md-status-dot>
+            <awc-avatar name="Grace Hopper" label="Grace Hopper, do not disturb"></awc-avatar>
+            <awc-status-dot state="busy"></awc-status-dot>
           </span>
         </div>
       </div>
@@ -1178,10 +1178,10 @@ export const Accessibility: Story = {
         ${caption('A group of avatars is a single semantic unit. Mark each tile decorative (`color-from-name="false"` is unrelated — keep their visuals; just don\'t label individual tiles) and put one `aria-label` on the group wrapper that summarises the membership.')}
         <div class="a11y-card">
           <div role="group" aria-label="Pull request reviewers — Ada Lovelace, Linus Torvalds, Grace Hopper, plus 5 more" style="display: inline-flex; align-items: center;">
-            <md-avatar name="Ada Lovelace"   aria-hidden="true" style="margin-inline-end: -12px; z-index: 4;"></md-avatar>
-            <md-avatar name="Linus Torvalds" aria-hidden="true" style="margin-inline-end: -12px; z-index: 3;"></md-avatar>
-            <md-avatar name="Grace Hopper"   aria-hidden="true" style="margin-inline-end: -12px; z-index: 2;"></md-avatar>
-            <md-avatar initials="+5" color-from-name="false" aria-hidden="true" style="z-index: 1;"></md-avatar>
+            <awc-avatar name="Ada Lovelace"   aria-hidden="true" style="margin-inline-end: -12px; z-index: 4;"></awc-avatar>
+            <awc-avatar name="Linus Torvalds" aria-hidden="true" style="margin-inline-end: -12px; z-index: 3;"></awc-avatar>
+            <awc-avatar name="Grace Hopper"   aria-hidden="true" style="margin-inline-end: -12px; z-index: 2;"></awc-avatar>
+            <awc-avatar initials="+5" color-from-name="false" aria-hidden="true" style="z-index: 1;"></awc-avatar>
           </div>
           <p class="a11y-card__notes">
             <strong>group:</strong> role="group" · aria-label="Pull request reviewers — Ada Lovelace, Linus Torvalds, Grace Hopper, plus 5 more"<br>
@@ -1193,16 +1193,16 @@ export const Accessibility: Story = {
 
       <div>
         ${sectionLabel('7 · Inside a labelled control (list-item / button)')}
-        ${caption('When the avatar sits inside a row that already carries a label (a `md-list-item` headline, a profile-menu button, a chip), let the avatar be decorative. The list-item becomes the focusable, labelled element; the avatar is silent.')}
-        <md-list label="Team" style="max-inline-size: 380px;">
-          <md-list-item
+        ${caption('When the avatar sits inside a row that already carries a label (a `awc-list-item` headline, a profile-menu button, a chip), let the avatar be decorative. The list-item becomes the focusable, labelled element; the avatar is silent.')}
+        <awc-list label="Team" style="max-inline-size: 380px;">
+          <awc-list-item
             type="button"
             headline="Ada Lovelace"
             supporting-text=${t(globals.locale, 'avatar.online')}
             leading-avatar-name="Ada Lovelace"
             trailing-icon="chevron_right"
-          ></md-list-item>
-          <md-list-item
+          ></awc-list-item>
+          <awc-list-item
             type="button"
             headline="Linus Torvalds"
             supporting-text=${t(globals.locale, 'avatar.lastSeen')}
@@ -1210,8 +1210,8 @@ export const Accessibility: Story = {
             leading-avatar-alt="Linus Torvalds"
             leading-avatar-name="Linus Torvalds"
             trailing-icon="chevron_right"
-          ></md-list-item>
-        </md-list>
+          ></awc-list-item>
+        </awc-list>
         <p style="margin: 8px 0 0; font: 400 12px/18px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--md-sys-color-on-surface-variant);">
           <strong>The list-item is the labelled control;</strong> the inner avatar is exposed as decorative so the row is read once: <em>"Ada Lovelace, online, button"</em>.
         </p>
@@ -1231,35 +1231,35 @@ export const Accessibility: Story = {
       </div>
 
       <div>
-        ${sectionLabel('9 · Keyboard / focus — wrap in `md-button`')}
-        ${caption('A bare `<md-avatar>` is **non-interactive** — no `role="button"`, no `tabindex`, no Enter/Space handlers. For a clickable identity chip, drop the avatar into the `leading-icon` slot of an `md-button` (or any other interactive component in the library: `md-icon-button`, `md-list-item type="button"`, `md-chip`). The button owns the focus ring, the ripple, the keyboard activation and the announced role; the avatar stays a pure presentational tile.')}
+        ${sectionLabel('9 · Keyboard / focus — wrap in `awc-button`')}
+        ${caption('A bare `<awc-avatar>` is **non-interactive** — no `role="button"`, no `tabindex`, no Enter/Space handlers. For a clickable identity chip, drop the avatar into the `leading-icon` slot of an `awc-button` (or any other interactive component in the library: `awc-icon-button`, `awc-list-item type="button"`, `awc-chip`). The button owns the focus ring, the ripple, the keyboard activation and the announced role; the avatar stays a pure presentational tile.')}
         ${row(html`
-          <md-button variant="tonal" size="lg" aria-label="Open Ada Lovelace's profile">
-            <md-avatar slot="leading-icon" size="small" name="Ada Lovelace" aria-hidden="true"></md-avatar>
+          <awc-button variant="tonal" size="lg" aria-label="Open Ada Lovelace's profile">
+            <awc-avatar slot="leading-icon" size="small" name="Ada Lovelace" aria-hidden="true"></awc-avatar>
             Ada Lovelace
-          </md-button>
-          <md-button variant="outlined" size="lg" aria-label="Switch account: Linus Torvalds">
-            <md-avatar slot="leading-icon" size="small" src="https://i.pravatar.cc/48?img=47" alt="" aria-hidden="true"></md-avatar>
+          </awc-button>
+          <awc-button variant="outlined" size="lg" aria-label="Switch account: Linus Torvalds">
+            <awc-avatar slot="leading-icon" size="small" src="https://i.pravatar.cc/48?img=47" alt="" aria-hidden="true"></awc-avatar>
             ${t(globals.locale, 'avatar.switchAccount')}
-          </md-button>
-          <md-button variant="text" size="lg" aria-label="View profile: Grace Hopper" trailing-icon="chevron_right">
-            <md-avatar slot="leading-icon" size="small" name="Grace Hopper" aria-hidden="true"></md-avatar>
+          </awc-button>
+          <awc-button variant="text" size="lg" aria-label="View profile: Grace Hopper" trailing-icon="chevron_right">
+            <awc-avatar slot="leading-icon" size="small" name="Grace Hopper" aria-hidden="true"></awc-avatar>
             Grace Hopper
-          </md-button>
+          </awc-button>
         `)}
         <p style="margin: 8px 0 0; font: 400 12px/18px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--md-sys-color-on-surface-variant);">
-          <strong>md-button:</strong> role="button" · aria-label="Open Ada Lovelace's profile" · keyboard activation (Enter / Space) and ripple<br>
-          <strong>md-avatar:</strong> aria-hidden="true" (parent owns the label, focus ring, ripple)
+          <strong>awc-button:</strong> role="button" · aria-label="Open Ada Lovelace's profile" · keyboard activation (Enter / Space) and ripple<br>
+          <strong>awc-avatar:</strong> aria-hidden="true" (parent owns the label, focus ring, ripple)
         </p>
-        <pre class="a11y-pre" style="margin-block-start: 12px;"><code>&lt;md-button variant="tonal" size="lg" aria-label="Open Ada Lovelace's profile"&gt;
-  &lt;md-avatar
+        <pre class="a11y-pre" style="margin-block-start: 12px;"><code>&lt;awc-button variant="tonal" size="lg" aria-label="Open Ada Lovelace's profile"&gt;
+  &lt;awc-avatar
     slot="leading-icon"
     size="small"
     name="Ada Lovelace"
     aria-hidden="true"
-  &gt;&lt;/md-avatar&gt;
+  &gt;&lt;/awc-avatar&gt;
   Ada Lovelace
-&lt;/md-button&gt;</code></pre>
+&lt;/awc-button&gt;</code></pre>
       </div>
     `)}
   `,
@@ -1271,11 +1271,11 @@ export const Accessibility: Story = {
 export const DarkTheme: Story = {
   render: () => html`
     ${row(html`
-      <md-avatar src="https://i.pravatar.cc/80?img=11" alt="A"></md-avatar>
-      <md-avatar name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-      <md-avatar name="Linus Torvalds" label="Linus Torvalds"></md-avatar>
-      <md-avatar name="Grace Hopper" label="Grace Hopper"></md-avatar>
-      <md-avatar label="Fallback"></md-avatar>
+      <awc-avatar src="https://i.pravatar.cc/80?img=11" alt="A"></awc-avatar>
+      <awc-avatar name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+      <awc-avatar name="Linus Torvalds" label="Linus Torvalds"></awc-avatar>
+      <awc-avatar name="Grace Hopper" label="Grace Hopper"></awc-avatar>
+      <awc-avatar label="Fallback"></awc-avatar>
     `)}
   `,
   decorators: [
@@ -1306,17 +1306,17 @@ export const CustomCSS: Story = {
       <div>
         ${sectionLabel('Custom properties (per-instance)')}
         ${row(html`
-          <md-avatar class="brand" color-from-name="false" name="Brand" label="Brand"></md-avatar>
-          <md-avatar class="danger" color-from-name="false" initials="!" label="Danger"></md-avatar>
-          <md-avatar style="--md-avatar-container-color: teal; --md-avatar-label-color: white;" color-from-name="false" name="Teal team" label="Teal team"></md-avatar>
+          <awc-avatar class="brand" color-from-name="false" name="Brand" label="Brand"></awc-avatar>
+          <awc-avatar class="danger" color-from-name="false" initials="!" label="Danger"></awc-avatar>
+          <awc-avatar style="--md-avatar-container-color: teal; --md-avatar-label-color: white;" color-from-name="false" name="Teal team" label="Teal team"></awc-avatar>
         `)}
       </div>
       <div>
         ${sectionLabel('CSS Shadow Parts')}
         ${row(html`
-          <md-avatar class="ring" src="https://i.pravatar.cc/80?img=5" alt="With ring"></md-avatar>
-          <md-avatar class="uppercase" name="Ada Lovelace" label="Uppercase initials"></md-avatar>
-          <md-avatar class="pixelated" src="https://i.pravatar.cc/24?img=12" alt="Pixelated"></md-avatar>
+          <awc-avatar class="ring" src="https://i.pravatar.cc/80?img=5" alt="With ring"></awc-avatar>
+          <awc-avatar class="uppercase" name="Ada Lovelace" label="Uppercase initials"></awc-avatar>
+          <awc-avatar class="pixelated" src="https://i.pravatar.cc/24?img=12" alt="Pixelated"></awc-avatar>
         `)}
       </div>
     `)}
@@ -1332,9 +1332,9 @@ export const CustomCSS: Story = {
    ═══════════════════════════════════════════════════════════════════════════ */
 export const SegmenterFallback: Story = {
   name: 'Intl.Segmenter fallback',
-  render: () => html`<md-avatar name="Ada Lovelace" label="Ada Lovelace"></md-avatar>`,
+  render: () => html`<awc-avatar name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>`,
   play: async ({ canvasElement }) => {
-    const avatar = await hydrateAvatar(canvasElement.querySelector('md-avatar') as AvatarEl);
+    const avatar = await hydrateAvatar(canvasElement.querySelector('awc-avatar') as AvatarEl);
     // Baseline with Segmenter present: two-token name → "AL".
     await waitFor(() => expect(initialsTextOf(avatar)).toBe('AL'));
 

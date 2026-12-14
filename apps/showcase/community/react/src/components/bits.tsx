@@ -127,7 +127,7 @@ export function StateChip({
   appearance?: 'outlined' | 'filled';
 }) {
   const t = useT();
-  return <md-chip variant="assist" appearance={appearance} color={color} icon={icon} label={t(labelKey)} />;
+  return <awc-chip variant="assist" appearance={appearance} color={color} icon={icon} label={t(labelKey)} />;
 }
 
 /** A group's privacy. Always shown — it changes what a non-member can see. */
@@ -164,7 +164,7 @@ export function Avatar({
 }) {
   const t = useT();
   return (
-    <md-avatar
+    <awc-avatar
       class={className}
       src={person.avatar}
       name={person.displayName}
@@ -184,11 +184,11 @@ export function Verified({ person }: { person: Person }) {
   const t = useT();
   if (!person.verified) return null;
   return (
-    <md-tooltip text={t('community.verified')}>
+    <awc-tooltip text={t('community.verified')}>
       <span className="verified material-symbols-outlined" role="img" aria-label={t('community.verified')}>
         verified
       </span>
-    </md-tooltip>
+    </awc-tooltip>
   );
 }
 
@@ -268,7 +268,7 @@ export function FriendButton({
     state === 'none' ? 'outgoing' : state === 'outgoing' ? 'none' : state === 'friend' ? 'none' : 'incoming';
 
   return (
-    <md-button
+    <awc-button
       variant={action.variant}
       size={size}
       icon={action.icon ?? undefined}
@@ -276,7 +276,7 @@ export function FriendButton({
       onClick={() => onAct(next)}
     >
       {t(action.labelKey)}
-    </md-button>
+    </awc-button>
   );
 }
 
@@ -395,7 +395,7 @@ export function ReactButton({
 
   return (
     <span className="react">
-      <md-button
+      <awc-button
         class="react__main"
         variant="text"
         icon={reactionIcon[current]}
@@ -405,7 +405,7 @@ export function ReactButton({
         onClick={() => onPick(mine ? null : 'like')}
       >
         {t(`community.reaction.${current}`)}
-      </md-button>
+      </awc-button>
 
       <span className="react__picker" data-open={open ? '' : undefined} role="group" aria-label={t('community.reaction.pick')}>
         {REACTIONS.map((kind) => (
@@ -433,7 +433,7 @@ export function ReactButton({
       {/* The touch path. `pointer: coarse` hides the hover affordance, so this
           is the only way in on a phone — and it is a real button with a name
           rather than a long-press nobody can discover. */}
-      <md-icon-button
+      <awc-icon-button
         class="react__toggle"
         icon="add_reaction"
         aria-label={t('community.reaction.pick')}
@@ -450,10 +450,10 @@ export function ReactButton({
 export function AudienceMark({ audience, labelKey }: { audience: Parameters<typeof audienceIcon.public extends never ? never : (a: keyof typeof audienceIcon) => void>[0]; labelKey: string }) {
   const t = useT();
   return (
-    <md-tooltip text={t(labelKey)}>
+    <awc-tooltip text={t(labelKey)}>
       <span className="material-symbols-outlined" role="img" aria-label={t(labelKey)}>
         {audienceIcon[audience]}
       </span>
-    </md-tooltip>
+    </awc-tooltip>
   );
 }

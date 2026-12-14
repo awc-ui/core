@@ -2,8 +2,8 @@ import SwiftUI
 
 // CSS stacking across containers (gate-7 r3-19).
 //
-// The source's floating md-accordion (`position: fixed; z-index: 1000`, raised by bring-to-front) and its dragged
-// md-card (`transform` + `z-index: 1000`) stack against the whole document. SwiftUI's `zIndex` orders a view among
+// The source's floating awc-accordion (`position: fixed; z-index: 1000`, raised by bring-to-front) and its dragged
+// awc-card (`transform` + `z-index: 1000`) stack against the whole document. SwiftUI's `zIndex` orders a view among
 // the children of one layout container only, so the later siblings of any ancestor painted over them.
 //
 // Lift chain: a lifted component publishes its z-index upward; every AWC host on the way to the root takes the
@@ -46,14 +46,14 @@ struct AWCStackingHost: ViewModifier {
     @Environment(\.awcStackingNested) private var nested
     func body(content: Content) -> some View {
         let inner = content.environment(\.awcStackingNested, true)
-        if nested && !tag.hasPrefix("#") && !tag.hasPrefix("md-table") { inner.modifier(AWCStackingLift()) } else { inner }
+        if nested && !tag.hasPrefix("#") && !tag.hasPrefix("awc-table") { inner.modifier(AWCStackingLift()) } else { inner }
     }
 }
 
 public extension View {
     /// Joins the document stacking of AWC components. Apply it to an application container that sits between AWC
     /// components and the siblings they should rise above (and to root-level AWC views that share a stack): while a
-    /// floating `md-accordion` or a dragged `md-card` inside it is lifted, the view paints above its later siblings.
+    /// floating `awc-accordion` or a dragged `awc-card` inside it is lifted, the view paints above its later siblings.
     /// `zIndex` is the view's own order; pass it here instead of a separate `.zIndex`, which SwiftUI would resolve
     /// innermost-first.
     func awcStackingLift(zIndex: Double = 0) -> some View { modifier(AWCStackingLift(own: zIndex)) }

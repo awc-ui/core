@@ -25,8 +25,8 @@ Support covers the implemented typed members, not every Core API. Advanced
 Razor slots, mutable JavaScript engine references, chart export, editable
 virtualization and additional hosting combinations remain deferred where
 specified below. The member inventory records the detailed omissions.
-Core 1.3.1 chart declarations `md-chart-series`, `md-pie-slice` and
-`md-sparkline-point` do not yet have public Razor adapters. Use the existing
+Core 1.3.1 chart declarations `awc-chart-series`, `awc-pie-slice` and
+`awc-sparkline-point` do not yet have public Razor adapters. Use the existing
 typed chart `Series`/`Data` parameters.
 Physical devices, desktop Safari and manual screen readers need their own
 dated evidence; an automated WebKit result is not a physical Safari result.
@@ -193,10 +193,10 @@ submission for that draft. Shorten the text before submitting again.
 
 ## Migrate existing Core controls
 
-Replace each raw `md-*` tag with its typed Razor component. Move the label and
+Replace each raw `awc-*` tag with its typed Razor component. Move the label and
 presentation values to the component parameters and replace property writes
 and interop listeners with `@bind-Value`, typed callbacks, or a value contract.
-For selectors that relied on a direct child, target `awc-shell > md-*` in the
+For selectors that relied on a direct child, target `awc-shell > awc-*` in the
 same parent or use a descendant selector.
 
 Let `MdHead` supply the packaged Core assets for the converted controls. During

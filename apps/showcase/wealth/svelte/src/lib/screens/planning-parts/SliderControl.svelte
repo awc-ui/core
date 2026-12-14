@@ -35,7 +35,7 @@
     <span class="plan-control__value"><slot name="display" /></span>
   </div>
   <div class="plan-control__rail">
-    <md-slider
+    <awc-slider
       controlled
       size="sm"
       aria-label={label}
@@ -47,6 +47,6 @@
       value-text={valueText}
       on:mdInput={handle}
       on:mdChange={handle}
-    ></md-slider>
+    ></awc-slider>
   </div>
 </div>

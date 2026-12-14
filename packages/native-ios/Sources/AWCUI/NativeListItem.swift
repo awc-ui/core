@@ -8,7 +8,7 @@ import UIKit
 
 // MARK: Source model
 
-/// md-list-item's property and class logic (md-list-item.tsx getters and render()).
+/// awc-list-item's property and class logic (awc-list-item.tsx getters and render()).
 struct AWCListItemModel: Equatable {
     var type = "text", headline = "", overline = "", supportingText = "", trailingSupportingText = ""
     var leadingIcon = "", trailingIcon = "", leadingAvatar = "", leadingAvatarAlt = "", leadingAvatarName = "", leadingAvatarLabel = ""
@@ -39,7 +39,7 @@ struct AWCListItemStates: Equatable, Hashable {
     var hover = false, active = false, pressed = false, focusVisible = false, roving = false, dragged = false
 }
 
-/// md-list-item.css resolved rule by rule (specificity, then source order).
+/// awc-list-item.css resolved rule by rule (specificity, then source order).
 struct AWCListItemStyle {
     let model: AWCListItemModel, ctx: AWCListItemContext?, inline: AWCListItemAppearance, inherited: AWCListItemAppearance
     let tokens: [String: String], rtl: Bool, density: Double, rung: Double, selected: Bool, expanded: Bool
@@ -65,7 +65,7 @@ struct AWCListItemStyle {
     var hasPrimaryAction: Bool { !participates && !reorderable && !(["menu", "menubar"].contains(ctx?.containerRole ?? model.containerRole)) && (model.type == "button" || model.type == "link") }
     var expandableOnly: Bool { model.expandable && !participates && model.type == "text" }
     var focusable: Bool { (interactive && !expandableOnly) || reorderable }
-    /// A stop of its list's roving focus (md-list isItemFocusable): in a selection list an expandable-only row is one too.
+    /// A stop of its list's roving focus (awc-list isItemFocusable): in a selection list an expandable-only row is one too.
     var rovingFocusable: Bool { inList && !(ctx?.inPanel ?? false) ? !model.disabled && (inSelection || reorderable || model.type != "text") : focusable }
     var onSurface: String { color("on-surface", "#1C1B1F") }
     var disabledInk: String { Self.mix(onSurface, 0.38) }

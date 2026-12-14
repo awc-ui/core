@@ -24,7 +24,7 @@ internal val LocalAWCMenuInspection=staticCompositionLocalOf<AWCMenuInspection?>
     CompositionLocalProvider(LocalAWCMenuInspection provides inspection,content=content)
 }
 
-/** Imperative md-menu methods (show, close, reposition, getScrollViewport) for one menu id inside an [AWCMenuScope]. */
+/** Imperative awc-menu methods (show, close, reposition, getScrollViewport) for one menu id inside an [AWCMenuScope]. */
 class AWCMenuHandle internal constructor(private val registry:()->NativeMenuRegistry?,val id:String) {
     private val c get()=registry()?.controllers?.get(id)
     internal val controller get()=c
@@ -38,7 +38,7 @@ class AWCMenuHandle internal constructor(private val registry:()->NativeMenuRegi
     suspend fun whenClosed() { val m=c ?: return;if(!m.isOpen) return;val d=kotlinx.coroutines.CompletableDeferred<Unit>();m.closeWaiters+=d;d.await() }
     fun getScrollViewport():Map<String,Double>? { val m=c?.takeIf { it.isOpen } ?: return null
         return mapOf("scrollTop" to m.scrollTop,"scrollHeight" to m.contentHeight,"clientHeight" to m.viewportHeight) }
-    /** md-sub-menu-item `collapse()` on the submenu row [rowID] of this menu. */
+    /** awc-sub-menu-item `collapse()` on the submenu row [rowID] of this menu. */
     fun collapse(rowID:String):Boolean { val r=c?.rows?.get(rowID) ?: return false;r.collapse();return true }
     val isClosing get()=c?.closing ?: false
     /** Row ids of this menu in document order (mounted rows of an open surface). */
@@ -49,13 +49,13 @@ class AWCMenuHandle internal constructor(private val registry:()->NativeMenuRegi
         set(v) { c?.scrollTop=v }
     /** Row focus as `HTMLElement.focus()` from script (ring per Chrome's :focus-visible heuristic when [ring] is null). */
     fun focusRow(rowID:String,ring:Boolean?=null):Boolean { val m=c ?: return false;return m.focus(rowID,ring ?: (m.registry?.pointerModality!=true)) }
-    /** md-sub-menu-item opening its flyout (keyboard: [autoFocus] focuses the flyout's first row). */
+    /** awc-sub-menu-item opening its flyout (keyboard: [autoFocus] focuses the flyout's first row). */
     fun openSubmenu(rowID:String,autoFocus:Boolean):Boolean { val r=c?.rows?.get(rowID) ?: return false;r.openSubmenu(autoFocus);return true }
     val focusedRow:String? get()=c?.registry?.focusedRow
 }
 
 /**
- * One md-menu instance: open / closing state, its rows (roving focus, typeahead, radio scopes), its flyouts and the
+ * One awc-menu instance: open / closing state, its rows (roving focus, typeahead, radio scopes), its flyouts and the
  * source's close-the-tree rules. Nested flyout menus link to the menu of their submenu row. Times are frame-clock ms.
  */
 @Stable internal class NativeMenuController(val nodeID:String) {
@@ -81,7 +81,7 @@ class AWCMenuHandle internal constructor(private val registry:()->NativeMenuRegi
     var setOpen:(Boolean)->Unit={}
     var emit:(String)->Unit={}
     var focusAnchorAction:(()->Boolean)?=null
-    /** The owner's claim on keys typed on a row before typeahead (printable characters and "Backspace"): md-autocomplete keeps
+    /** The owner's claim on keys typed on a row before typeahead (printable characters and "Backspace"): awc-autocomplete keeps
      *  typing in its input (`handleListboxKeyDown`). Returns true when the owner consumed the key. */
     var rowKeyClaim:((String)->Boolean)?=null
     var focusManager:FocusManager?=null
@@ -129,7 +129,7 @@ class AWCMenuHandle internal constructor(private val registry:()->NativeMenuRegi
     }
     private fun requestTime()=registry?.inputTime ?: Double.NaN
 
-    // MARK: open / close (md-menu show() / close())
+    // MARK: open / close (awc-menu show() / close())
     /** [at]: the frame-clock time of the request when it is not the latest input (a hover timer). */
     fun show(autoFocus:Boolean?=null,keyboard:Boolean=false,at:Double=Double.NaN) {
         closeJob?.cancel();lingerJob?.cancel();closing=false;lingering=false
@@ -154,7 +154,7 @@ class AWCMenuHandle internal constructor(private val registry:()->NativeMenuRegi
         closeJob=scope?.launch { delay(150);if(closing) finishClose() }
         if(scope==null) { lingering=false;finishClose() }
     }
-    /** `open = false` without the exit (md-sub-menu-item `collapse()`). */
+    /** `open = false` without the exit (awc-sub-menu-item `collapse()`). */
     fun closeNow() { if(!isOpen) return;collapseSubmenus();closeJob?.cancel();lingerJob?.cancel();lingering=false;finishClose() }
     val closeWaiters=mutableListOf<kotlinx.coroutines.CompletableDeferred<Unit>>()
     private fun finishClose() { closing=false;isOpen=false;ringed=null;focusedID=null;virtualIndex=-1;virtualRing=null;activeDescendant=null;setOpen(false);emit("mdClose")
@@ -259,7 +259,7 @@ class AWCMenuHandle internal constructor(private val registry:()->NativeMenuRegi
             }
         }
     }
-    /** md-menu `handleKeyDown` for a row of this menu (focus is on the row). */
+    /** awc-menu `handleKeyDown` for a row of this menu (focus is on the row). */
     fun key(key:String,from:String,shift:Boolean,modified:Boolean,rtl:Boolean,time:Double):Boolean {
         if(!isOpen) return false
         keyboardModality=true;registry?.pointerModality=false

@@ -9,7 +9,7 @@
 
   `showDate` is false inside a day group, where the heading already states it.
 
-  NO STATUS DOT. `md-status-dot` anchors absolutely to a positioned parent's
+  NO STATUS DOT. `awc-status-dot` anchors absolutely to a positioned parent's
   bottom-end corner, which lands across the last two digits of a currency
   figure. `data-status` on the row drives the treatment from `app.css`.
 -->
@@ -28,7 +28,7 @@
   ].join(' · ');
 </script>
 
-<md-list-item
+<awc-list-item
   headline={txn.counterparty}
   overline={showDate ? $t.formatDate(txn.date, 'medium') : undefined}
   supporting-text={meta}
@@ -44,4 +44,4 @@
       <span class="muted"><Flow value={txn.amountEur} /></span>
     {/if}
   </span>
-</md-list-item>
+</awc-list-item>

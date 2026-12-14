@@ -33,8 +33,8 @@
   export let onClear: () => void;
 
   /*
-   * `md-search` carries `{ value }` on EVERY one of its events — unlike
-   * `md-text-field`, whose detail is the bare string. The two are different
+   * `awc-search` carries `{ value }` on EVERY one of its events — unlike
+   * `awc-text-field`, whose detail is the bare string. The two are different
    * components and the shapes do not match.
    *
    * `mdSearch` rather than `mdInput`: debounced and distinct-until-changed,
@@ -78,7 +78,7 @@
   <!-- `trigger="bar"` and `full-width`: the default trigger is an icon that
        opens the field, which in a filter panel is a lone magnifying glass and
        reads as broken. -->
-  <md-search
+  <awc-search
     layout="docked"
     trigger="bar"
     variant="contained"
@@ -88,27 +88,27 @@
     placeholder={$t('banking.table.merchant')}
     value={search}
     on:mdSearch={onSearch}
-  ></md-search>
+  ></awc-search>
 
   <div class="facet">
     <p class="facet__label">{$t('banking.facet.month')}</p>
     <div class="facet-row" on:mdSelect={onMonth} role="group" aria-label={$t('banking.facet.month')}>
       {#each months as value (value)}
-        <md-chip
+        <awc-chip
           data-month={value}
           variant="filter"
           appearance="outlined"
           selected={month === value}
           label={$t.formatDate(`${value}-01`, 'monthYear')}
-        ></md-chip>
+        ></awc-chip>
       {/each}
-      <md-chip
+      <awc-chip
         data-month={allMonths}
         variant="filter"
         appearance="outlined"
         selected={month === allMonths}
         label={$t('banking.common.all')}
-      ></md-chip>
+      ></awc-chip>
     </div>
   </div>
 
@@ -116,13 +116,13 @@
     <p class="facet__label">{$t('banking.facet.account')}</p>
     <div class="facet-row" on:mdSelect={onAccount} role="group" aria-label={$t('banking.facet.account')}>
       {#each accounts as account (account.id)}
-        <md-chip
+        <awc-chip
           data-account={account.id}
           variant="filter"
           appearance="outlined"
           selected={accountId === account.id}
           label={account.nickname}
-        ></md-chip>
+        ></awc-chip>
       {/each}
     </div>
   </div>
@@ -131,13 +131,13 @@
     <p class="facet__label">{$t('banking.facet.category')}</p>
     <div class="facet-row" on:mdSelect={onCategory} role="group" aria-label={$t('banking.facet.category')}>
       {#each categories as row (row.category)}
-        <md-chip
+        <awc-chip
           data-category={row.category}
           variant="filter"
           appearance="outlined"
           selected={category === row.category}
           label={$t(row.categoryKey)}
-        ></md-chip>
+        ></awc-chip>
       {/each}
     </div>
   </div>
@@ -146,13 +146,13 @@
     <p class="facet__label">{$t('banking.facet.status')}</p>
     <div class="facet-row" on:mdSelect={onStatus} role="group" aria-label={$t('banking.facet.status')}>
       {#each statuses as value (value)}
-        <md-chip
+        <awc-chip
           data-status={value}
           variant="filter"
           appearance="outlined"
           selected={status === value}
           label={$t(`banking.txnStatus.${value}`)}
-        ></md-chip>
+        ></awc-chip>
       {/each}
     </div>
   </div>
@@ -163,9 +163,9 @@
   <div class="row row--between facet-foot">
     <span class="muted">{$t('banking.common.showing', { shown, total })}</span>
     {#if filtered}
-      <md-button variant="text" size="sm" icon="restart_alt" on:click={onClear}>
+      <awc-button variant="text" size="sm" icon="restart_alt" on:click={onClear}>
         {$t('banking.action.clearFilters')}
-      </md-button>
+      </awc-button>
     {/if}
   </div>
 </div>

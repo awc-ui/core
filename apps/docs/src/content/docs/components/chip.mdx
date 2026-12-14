@@ -17,18 +17,18 @@ roles, optional selection and optional removal. M3 is explicit that a lone chip
 is a design error: if there is only one, you wanted a button.
 
 <ComponentDemo
-  html={`<md-chip variant="assist" icon="event">Assist</md-chip>
-<md-chip variant="filter">Filter</md-chip>
-<md-chip variant="filter" selected>Selected filter</md-chip>
-<md-chip variant="input">Input</md-chip>
-<md-chip variant="suggestion">Suggestion</md-chip>`}
+  html={`<awc-chip variant="assist" icon="event">Assist</awc-chip>
+<awc-chip variant="filter">Filter</awc-chip>
+<awc-chip variant="filter" selected>Selected filter</awc-chip>
+<awc-chip variant="input">Input</awc-chip>
+<awc-chip variant="suggestion">Suggestion</awc-chip>`}
   label="Live preview"
   storyId="selection-chip--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-chip" example="Chip" />
+<ComponentSetup tag="awc-chip" example="Chip" />
 
 ## When to use
 
@@ -43,13 +43,13 @@ is a design error: if there is only one, you wanted a button.
 
 | Situation | Use instead |
 |---|---|
-| The primary or final action in a task | [`md-button`](/components/button/) |
-| Moving to the next or previous step | [`md-button`](/components/button/) |
+| The primary or final action in a task | [`awc-button`](/components/button/) |
+| Moving to the next or previous step | [`awc-button`](/components/button/) |
 | A single standalone option | Nothing — M3: chips must appear in a set |
-| Exclusive choice among 2–5 visible options | [`md-segmented-button`](/components/segmented-button/) |
-| A long list of selectable values | [`md-multi-select`](/components/multi-select/) |
-| A status label that isn't interactive | [`md-badge`](/components/badge/) / [`md-status-dot`](/components/status-dot/) |
-| Navigation | [`md-tabs`](/components/tabs/) / [`md-navigation-bar`](/components/navigation-bar/) |
+| Exclusive choice among 2–5 visible options | [`awc-segmented-button`](/components/segmented-button/) |
+| A long list of selectable values | [`awc-multi-select`](/components/multi-select/) |
+| A status label that isn't interactive | [`awc-badge`](/components/badge/) / [`awc-status-dot`](/components/status-dot/) |
+| Navigation | [`awc-tabs`](/components/tabs/) / [`awc-navigation-bar`](/components/navigation-bar/) |
 | A filter with only one possible value | Nothing — M3: filter chips need more than one option |
 
 ### Decision cues
@@ -79,10 +79,10 @@ is a design error: if there is only one, you wanted a button.
 | `suggestion` | A recommendation to accept | Not selectable |
 
 <ComponentDemo
-  html={`<md-chip variant="assist" icon="directions">Directions</md-chip>
-<md-chip variant="filter">Unread</md-chip>
-<md-chip variant="input">alice@example.com</md-chip>
-<md-chip variant="suggestion">Add a caption</md-chip>`}
+  html={`<awc-chip variant="assist" icon="directions">Directions</awc-chip>
+<awc-chip variant="filter">Unread</awc-chip>
+<awc-chip variant="input">alice@example.com</awc-chip>
+<awc-chip variant="suggestion">Add a caption</awc-chip>`}
   label="The four variants"
   storyId="selection-chip--all-variants"
 />
@@ -96,12 +96,12 @@ instance `selectable="false"` on an input chip that is purely a token, so
 clicking the body doesn't flash a misleading "active" state.
 
 <ComponentDemo
-  html={`<md-chip variant="filter">Selectable by default</md-chip>
-<md-chip variant="input">Removable by default</md-chip>
-<md-chip variant="input" selectable="false">Token — remove only</md-chip>
-<md-chip variant="input" removable="false">Opted out of removal</md-chip>
-<md-chip variant="assist" selectable>Explicitly selectable</md-chip>
-<md-chip variant="suggestion" removable>Explicitly removable</md-chip>`}
+  html={`<awc-chip variant="filter">Selectable by default</awc-chip>
+<awc-chip variant="input">Removable by default</awc-chip>
+<awc-chip variant="input" selectable="false">Token — remove only</awc-chip>
+<awc-chip variant="input" removable="false">Opted out of removal</awc-chip>
+<awc-chip variant="assist" selectable>Explicitly selectable</awc-chip>
+<awc-chip variant="suggestion" removable>Explicitly removable</awc-chip>`}
   label="Derived versus explicit selectable / removable"
   storyId="selection-chip--non-selectable-token"
 />
@@ -119,9 +119,9 @@ chip type can be outlined, filled or elevated. `color` tints it.
 | Semantic tone | `color="primary\|secondary\|tertiary\|error\|success\|warning\|info"` |
 
 <ComponentDemo
-  html={`<md-chip appearance="outlined" icon="event">Outlined</md-chip>
-<md-chip appearance="filled" icon="event">Filled</md-chip>
-<md-chip appearance="elevated" icon="event">Elevated</md-chip>`}
+  html={`<awc-chip appearance="outlined" icon="event">Outlined</awc-chip>
+<awc-chip appearance="filled" icon="event">Filled</awc-chip>
+<awc-chip appearance="elevated" icon="event">Elevated</awc-chip>`}
   label="Three appearances"
   storyId="selection-chip--appearance-and-color"
 />
@@ -133,14 +133,14 @@ undefined name degrades to the neutral treatment rather than rendering broken.
 Only the named roles above are contrast-verified.
 
 <ComponentDemo
-  html={`<md-chip appearance="filled" color="primary">Primary</md-chip>
-<md-chip appearance="filled" color="secondary">Secondary</md-chip>
-<md-chip appearance="filled" color="tertiary">Tertiary</md-chip>
-<md-chip appearance="filled" color="error">Overdue</md-chip>
-<md-chip appearance="filled" color="success">Paid</md-chip>
-<md-chip appearance="filled" color="warning">Expiring</md-chip>
-<md-chip appearance="filled" color="info">Updated</md-chip>
-<md-chip appearance="outlined" color="error">Outlined error</md-chip>`}
+  html={`<awc-chip appearance="filled" color="primary">Primary</awc-chip>
+<awc-chip appearance="filled" color="secondary">Secondary</awc-chip>
+<awc-chip appearance="filled" color="tertiary">Tertiary</awc-chip>
+<awc-chip appearance="filled" color="error">Overdue</awc-chip>
+<awc-chip appearance="filled" color="success">Paid</awc-chip>
+<awc-chip appearance="filled" color="warning">Expiring</awc-chip>
+<awc-chip appearance="filled" color="info">Updated</awc-chip>
+<awc-chip appearance="outlined" color="error">Outlined error</awc-chip>`}
   label="Semantic colour roles"
   storyId="selection-chip--elevated"
 />
@@ -160,17 +160,17 @@ wins, and takes any glyph — SVG, an icon font, an emoji. `trailing-icon` and
 its matching slot cover the trailing side.
 
 <ComponentDemo
-  html={`<md-chip icon="search">Search</md-chip>
-<md-chip variant="filter" icon="check_circle" selected>Verified</md-chip>
-<md-chip variant="input" icon="person">Contact</md-chip>
-<md-chip>
+  html={`<awc-chip icon="search">Search</awc-chip>
+<awc-chip variant="filter" icon="check_circle" selected>Verified</awc-chip>
+<awc-chip variant="input" icon="person">Contact</awc-chip>
+<awc-chip>
   <svg slot="leading-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
   Slotted SVG
-</md-chip>
-<md-chip>
+</awc-chip>
+<awc-chip>
   <span slot="leading-icon">🚀</span>
   Slotted emoji
-</md-chip>`}
+</awc-chip>`}
   label="Prop icons and slotted icons"
   storyId="selection-chip--slotted-icons"
 />
@@ -190,9 +190,9 @@ two then share a leading edge and read as one unit.
 
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:repeat(3,220px);gap:12px;">
-  <md-chip appearance="filled" color="primary" content-align="start">start</md-chip>
-  <md-chip appearance="filled" color="primary">center (default)</md-chip>
-  <md-chip appearance="filled" color="primary" content-align="end">end</md-chip>
+  <awc-chip appearance="filled" color="primary" content-align="start">start</awc-chip>
+  <awc-chip appearance="filled" color="primary">center (default)</awc-chip>
+  <awc-chip appearance="filled" color="primary" content-align="end">end</awc-chip>
 </div>`}
   label="Three alignments, each in a 220px grid column"
   storyId="selection-chip--content-alignment"
@@ -201,11 +201,11 @@ two then share a leading edge and read as one unit.
 ## States
 
 <ComponentDemo
-  html={`<md-chip variant="filter">Enabled</md-chip>
-<md-chip variant="filter" selected>Selected</md-chip>
-<md-chip variant="filter" disabled>Disabled</md-chip>
-<md-chip variant="filter" disabled selected>Disabled selected</md-chip>
-<md-chip variant="filter" soft-disabled>Soft-disabled</md-chip>`}
+  html={`<awc-chip variant="filter">Enabled</awc-chip>
+<awc-chip variant="filter" selected>Selected</awc-chip>
+<awc-chip variant="filter" disabled>Disabled</awc-chip>
+<awc-chip variant="filter" disabled selected>Disabled selected</awc-chip>
+<awc-chip variant="filter" soft-disabled>Soft-disabled</awc-chip>`}
   label="States — try tabbing through them"
   storyId="selection-chip--states"
 />
@@ -222,10 +222,10 @@ scrolling and overflow are yours.
 
 <ComponentDemo
   html={`<div role="group" aria-label="Message filters" style="display: flex; gap: 8px; flex-wrap: wrap;">
-  <md-chip variant="filter">Unread</md-chip>
-  <md-chip variant="filter" selected>Starred</md-chip>
-  <md-chip variant="filter">Has attachment</md-chip>
-  <md-chip variant="filter">Muted</md-chip>
+  <awc-chip variant="filter">Unread</awc-chip>
+  <awc-chip variant="filter" selected>Starred</awc-chip>
+  <awc-chip variant="filter">Has attachment</awc-chip>
+  <awc-chip variant="filter">Muted</awc-chip>
 </div>`}
   label="A filter set — click to toggle"
   storyId="selection-chip--filter-chips"
@@ -236,14 +236,14 @@ into a wall of chips:
 
 <ComponentDemo
   html={`<div role="group" aria-label="Cuisine filters" style="display: flex; gap: 8px; overflow-x: auto; inline-size: 100%; padding-block-end: 8px;">
-  <md-chip variant="filter" style="flex: none;">Italian</md-chip>
-  <md-chip variant="filter" style="flex: none;">Japanese</md-chip>
-  <md-chip variant="filter" style="flex: none;">Mexican</md-chip>
-  <md-chip variant="filter" style="flex: none;">Thai</md-chip>
-  <md-chip variant="filter" style="flex: none;">Ethiopian</md-chip>
-  <md-chip variant="filter" style="flex: none;">Vietnamese</md-chip>
-  <md-chip variant="filter" style="flex: none;">Lebanese</md-chip>
-  <md-chip variant="filter" style="flex: none;">Peruvian</md-chip>
+  <awc-chip variant="filter" style="flex: none;">Italian</awc-chip>
+  <awc-chip variant="filter" style="flex: none;">Japanese</awc-chip>
+  <awc-chip variant="filter" style="flex: none;">Mexican</awc-chip>
+  <awc-chip variant="filter" style="flex: none;">Thai</awc-chip>
+  <awc-chip variant="filter" style="flex: none;">Ethiopian</awc-chip>
+  <awc-chip variant="filter" style="flex: none;">Vietnamese</awc-chip>
+  <awc-chip variant="filter" style="flex: none;">Lebanese</awc-chip>
+  <awc-chip variant="filter" style="flex: none;">Peruvian</awc-chip>
 </div>`}
   label="A horizontally scrolling set"
   storyId="selection-chip--responsiveness"
@@ -257,9 +257,9 @@ a confirmation step.
 
 <ComponentDemo
   html={`<div role="group" aria-label="Recipients" style="display: flex; gap: 8px; flex-wrap: wrap;">
-  <md-chip variant="input" icon="person">alice@example.com</md-chip>
-  <md-chip variant="input" icon="person">bob@example.com</md-chip>
-  <md-chip variant="input" icon="person">carol@example.com</md-chip>
+  <awc-chip variant="input" icon="person">alice@example.com</awc-chip>
+  <awc-chip variant="input" icon="person">bob@example.com</awc-chip>
+  <awc-chip variant="input" icon="person">carol@example.com</awc-chip>
 </div>`}
   label="Input chips with a remove affordance"
   storyId="selection-chip--removal-interactions"
@@ -304,11 +304,11 @@ the element; `preventDefault()` on `mdSelect` does nothing.
 
 <ComponentDemo
   html={`<div role="group" aria-label="Applied filters" style="display:flex;gap:8px;flex-wrap:wrap;">
-  <md-chip variant="filter" selected>Unread</md-chip>
-  <md-chip variant="filter">Starred</md-chip>
-  <md-chip variant="input" removable>ada@example.com</md-chip>
-  <md-chip variant="input" removable>grace@example.com</md-chip>
-  <md-chip variant="assist" soft-disabled icon="event">Add to calendar</md-chip>
+  <awc-chip variant="filter" selected>Unread</awc-chip>
+  <awc-chip variant="filter">Starred</awc-chip>
+  <awc-chip variant="input" removable>ada@example.com</awc-chip>
+  <awc-chip variant="input" removable>grace@example.com</awc-chip>
+  <awc-chip variant="assist" soft-disabled icon="event">Add to calendar</awc-chip>
 </div>`}
   label="A named group — Tab across it, Delete to remove"
   storyId="selection-chip--input-chips"
@@ -325,15 +325,15 @@ leading edge in both directions.
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;">
   <span style="inline-size:2.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="display:flex;gap:8px;flex-wrap:wrap;">
-    <md-chip variant="filter" selected icon="check">Unread</md-chip>
-    <md-chip variant="input" removable icon="person">Ada Lovelace</md-chip>
-    <md-chip variant="assist" icon="event">Add to calendar</md-chip>
+    <awc-chip variant="filter" selected icon="check">Unread</awc-chip>
+    <awc-chip variant="input" removable icon="person">Ada Lovelace</awc-chip>
+    <awc-chip variant="assist" icon="event">Add to calendar</awc-chip>
   </div>
   <span style="inline-size:2.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex;gap:8px;flex-wrap:wrap;">
-    <md-chip variant="filter" selected icon="check">غير مقروء</md-chip>
-    <md-chip variant="input" removable icon="person">إيمي إلسنر</md-chip>
-    <md-chip variant="assist" icon="event">إضافة إلى التقويم</md-chip>
+    <awc-chip variant="filter" selected icon="check">غير مقروء</awc-chip>
+    <awc-chip variant="input" removable icon="person">إيمي إلسنر</awc-chip>
+    <awc-chip variant="assist" icon="event">إضافة إلى التقويم</awc-chip>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl — icon and remove sides swap"
@@ -346,15 +346,15 @@ leading edge in both directions.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center;">
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;"><md-chip density="0" variant="filter" selected>Unread</md-chip><md-chip density="0" variant="assist" icon="event">Calendar</md-chip><md-chip density="0" variant="input" removable>Token</md-chip></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;"><awc-chip density="0" variant="filter" selected>Unread</awc-chip><awc-chip density="0" variant="assist" icon="event">Calendar</awc-chip><awc-chip density="0" variant="input" removable>Token</awc-chip></div>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;"><md-chip density="-1" variant="filter" selected>Unread</md-chip><md-chip density="-1" variant="assist" icon="event">Calendar</md-chip><md-chip density="-1" variant="input" removable>Token</md-chip></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;"><awc-chip density="-1" variant="filter" selected>Unread</awc-chip><awc-chip density="-1" variant="assist" icon="event">Calendar</awc-chip><awc-chip density="-1" variant="input" removable>Token</awc-chip></div>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;"><md-chip density="-2" variant="filter" selected>Unread</md-chip><md-chip density="-2" variant="assist" icon="event">Calendar</md-chip><md-chip density="-2" variant="input" removable>Token</md-chip></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;"><awc-chip density="-2" variant="filter" selected>Unread</awc-chip><awc-chip density="-2" variant="assist" icon="event">Calendar</awc-chip><awc-chip density="-2" variant="input" removable>Token</awc-chip></div>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;"><md-chip density="-3" variant="filter" selected>Unread</md-chip><md-chip density="-3" variant="assist" icon="event">Calendar</md-chip><md-chip density="-3" variant="input" removable>Token</md-chip></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;"><awc-chip density="-3" variant="filter" selected>Unread</awc-chip><awc-chip density="-3" variant="assist" icon="event">Calendar</awc-chip><awc-chip density="-3" variant="input" removable>Token</awc-chip></div>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;"><md-chip density="-4" variant="filter" selected>Unread</md-chip><md-chip density="-4" variant="assist" icon="event">Calendar</md-chip><md-chip density="-4" variant="input" removable>Token</md-chip></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;"><awc-chip density="-4" variant="filter" selected>Unread</awc-chip><awc-chip density="-4" variant="assist" icon="event">Calendar</awc-chip><awc-chip density="-4" variant="input" removable>Token</awc-chip></div>
 </div>`}
   label="Density 0 through -4"
 />
@@ -383,9 +383,9 @@ translations arrive.
 | `--md-chip-elevation` | Box-shadow override | `elevation-0` (the `elevated` appearance sets its own) |
 
 <ComponentDemo
-  html={`<md-chip appearance="filled" style="--md-chip-container-shape: 4px;">Squared off</md-chip>
-<md-chip style="--md-chip-container-height: 40px; --md-chip-icon-size: 22px;" icon="event">Taller</md-chip>
-<md-chip style="--md-chip-outline-color: var(--md-sys-color-primary); --md-chip-outline-width: 2px;">Heavy outline</md-chip>`}
+  html={`<awc-chip appearance="filled" style="--md-chip-container-shape: 4px;">Squared off</awc-chip>
+<awc-chip style="--md-chip-container-height: 40px; --md-chip-icon-size: 22px;" icon="event">Taller</awc-chip>
+<awc-chip style="--md-chip-outline-color: var(--md-sys-color-primary); --md-chip-outline-width: 2px;">Heavy outline</awc-chip>`}
   label="Themed instances"
   storyId="selection-chip--custom-css"
 />
@@ -395,11 +395,11 @@ custom properties follows the theme on its own:
 
 <ComponentDemo
   html={`<div style="display:flex;gap:8px;flex-wrap:wrap;">
-  <md-chip variant="assist" icon="event">Assist</md-chip>
-  <md-chip variant="filter" selected>Filter, selected</md-chip>
-  <md-chip variant="input" removable icon="person">Input</md-chip>
-  <md-chip variant="suggestion">Suggestion</md-chip>
-  <md-chip appearance="elevated">Elevated</md-chip>
+  <awc-chip variant="assist" icon="event">Assist</awc-chip>
+  <awc-chip variant="filter" selected>Filter, selected</awc-chip>
+  <awc-chip variant="input" removable icon="person">Input</awc-chip>
+  <awc-chip variant="suggestion">Suggestion</awc-chip>
+  <awc-chip appearance="elevated">Elevated</awc-chip>
 </div>`}
   label="Untouched defaults — follows the page theme"
   storyId="selection-chip--dark-theme"
@@ -426,16 +426,16 @@ custom properties follows the theme on its own:
   .parts-chip::part(remove) { color: var(--md-sys-color-error); }
 </style>
 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-  <md-chip class="parts-chip" variant="filter" selected>Selected</md-chip>
-  <md-chip class="parts-chip" variant="filter">Unselected</md-chip>
-  <md-chip class="parts-chip" variant="input" removable icon="person">Removable</md-chip>
+  <awc-chip class="parts-chip" variant="filter" selected>Selected</awc-chip>
+  <awc-chip class="parts-chip" variant="filter">Unselected</awc-chip>
+  <awc-chip class="parts-chip" variant="input" removable icon="person">Removable</awc-chip>
 </div>`}
   label="label, outline, checkmark and remove"
   storyId="selection-chip--css-parts"
 />
 
 ```css
-md-chip::part(label) {
+awc-chip::part(label) {
   letter-spacing: 0.3px;
 }
 ```
@@ -443,14 +443,14 @@ md-chip::part(label) {
 
 ## Related
 
-[`md-button`](/components/button/) ·
-[`md-segmented-button`](/components/segmented-button/) ·
-[`md-multi-select`](/components/multi-select/) ·
-[`md-badge`](/components/badge/) ·
-[`md-status-dot`](/components/status-dot/) ·
-[`md-menu`](/components/menu/) ·
-[`md-ripple`](/components/ripple/)
+[`awc-button`](/components/button/) ·
+[`awc-segmented-button`](/components/segmented-button/) ·
+[`awc-multi-select`](/components/multi-select/) ·
+[`awc-badge`](/components/badge/) ·
+[`awc-status-dot`](/components/status-dot/) ·
+[`awc-menu`](/components/menu/) ·
+[`awc-ripple`](/components/ripple/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-chip" />
+<LLMContext tag="awc-chip" />

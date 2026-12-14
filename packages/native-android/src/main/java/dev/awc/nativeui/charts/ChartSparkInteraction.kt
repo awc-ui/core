@@ -2,7 +2,7 @@ package dev.awc.nativeui.charts
 
 import dev.awc.nativeui.AWCValue
 
-// md-sparkline's interaction: the line engine (line / area) or the bar engine (bar) with only the hover card
+// awc-sparkline's interaction: the line engine (line / area) or the bar engine (bar) with only the hover card
 // (`show-tooltip`) and the point click — no keyboard, legend or zoom. A variant swap disposes the engine, so the
 // controller is rebuilt and its hover state starts fresh.
 
@@ -19,7 +19,7 @@ class ChartSparkInteraction {
     lateinit var plot: ChartPlotInteraction; private set
     val hasPlot get() = this::plot.isInitialized
 
-    /** Any property change: md-sparkline applyEngine (a variant change swaps the engine first). */
+    /** Any property change: awc-sparkline applyEngine (a variant change swaps the engine first). */
     fun applyEngine(variant: String) {
         val kind = if (variant == "bar") "bar" else "line"
         if (!this::plot.isInitialized || (kind == "bar") != (plot is ChartBarInteraction)) {

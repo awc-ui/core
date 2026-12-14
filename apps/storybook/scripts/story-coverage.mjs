@@ -197,7 +197,7 @@ const run = async () => {
   // gives the same answer without corrupting the metrics.
   try {
     const compDir = path.join(REPO, 'packages/core/src/components');
-    const onDisk = fs.readdirSync(compDir).filter((d) => d.startsWith('md-'));
+    const onDisk = fs.readdirSync(compDir).filter((d) => d.startsWith('awc-'));
     const lcov = fs.readFileSync(path.join(options.outputDir, 'lcov.info'), 'utf8');
     const missing = onDisk.filter((c) => !lcov.includes(`/components/${c}/${c}.tsx`));
     console.log(`story-coverage: ${onDisk.length - missing.length}/${onDisk.length} components exercised`);

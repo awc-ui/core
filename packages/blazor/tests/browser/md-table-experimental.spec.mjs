@@ -4,9 +4,9 @@ import { engines, scenario } from './scenario.mjs';
 const path = '/md-table-experimental';
 const roster = page => page.getByRole('table', { name: 'Project roster' });
 const inventory = page => page.getByRole('table', { name: 'Warehouse inventory' });
-const tableHost = page => page.locator('awc-shell[data-awc-kind="md-table"] > md-table');
-const part = (table, name) => table.locator('md-table-' + name);
-const keyed = (table, key) => table.locator('md-table-row[data-awc-child-key="' + key + '"]');
+const tableHost = page => page.locator('awc-shell[data-awc-kind="awc-table"] > awc-table');
+const part = (table, name) => table.locator('awc-table-' + name);
+const keyed = (table, key) => table.locator('awc-table-row[data-awc-child-key="' + key + '"]');
 
 function withTable(title, exercise) {
   scenario(title, engines, async ({ browser, browserName }, testInfo) => {
@@ -16,8 +16,8 @@ function withTable(title, exercise) {
     try {
       await page.goto(path);
       await expect(page.getByTestId('runtime')).toHaveText('Server');
-      await expect(page.locator('awc-shell[data-awc-kind="md-table"][data-awc-ready~="attached"]')).toHaveCount(1);
-      await expect(page.locator('awc-shell[data-awc-kind="md-table-container"][data-awc-ready~="attached"]')).toHaveCount(1);
+      await expect(page.locator('awc-shell[data-awc-kind="awc-table"][data-awc-ready~="attached"]')).toHaveCount(1);
+      await expect(page.locator('awc-shell[data-awc-kind="awc-table-container"][data-awc-ready~="attached"]')).toHaveCount(1);
       await exercise(page, browserName);
       expect(errors).toEqual([]);
     } finally { await page.close(); }
@@ -47,8 +47,8 @@ withTable('Structural tables expose native Core roles, names, descriptions and g
           - rowheader "Total"
           - cell "2"
   `);
-  await expect(tableHost(page).locator(':scope > md-table-head > md-table-row > md-table-cell')).toHaveCount(2);
-  await expect(tableHost(page).locator(':scope > md-table-body > md-table-row')).toHaveCount(2);
+  await expect(tableHost(page).locator(':scope > awc-table-head > awc-table-row > awc-table-cell')).toHaveCount(2);
+  await expect(tableHost(page).locator(':scope > awc-table-body > awc-table-row')).toHaveCount(2);
   await expect(tableHost(page).locator('awc-shell')).toHaveCount(0);
 
   if (browserName === 'chromium') {
@@ -84,7 +84,7 @@ withTable('Declarative row and cell updates preserve keyed nodes and Core contex
   });
   await footer.evaluate(node => { window.heldFooter = node; });
   await page.getByRole('button', { name: 'Insert project' }).click();
-  await expect(part(table, 'body').locator('md-table-row').first()).toHaveAttribute('data-awc-child-key', 'cirrus');
+  await expect(part(table, 'body').locator('awc-table-row').first()).toHaveAttribute('data-awc-child-key', 'cirrus');
   await expect(atlas).toHaveAttribute('data-stripe', 'true');
   await expect(atlas).toHaveJSProperty('rowgroup', 'body');
   await expect(atlas).toHaveAttribute('highlight', '');
@@ -104,14 +104,14 @@ withTable('Declarative row and cell updates preserve keyed nodes and Core contex
   await page.getByRole('button', { name: 'Toggle headings' }).click();
   await expect(table.getByRole('columnheader', { name: 'Project' })).toBeVisible();
   await expect.poll(() => table.evaluate(node => Array.from(node.children, child => child.localName)))
-    .toEqual(['md-table-head', 'md-table-body', 'md-table-foot']);
+    .toEqual(['awc-table-head', 'awc-table-body', 'awc-table-foot']);
   expect(await atlas.evaluate(node => node === window.heldRow)).toBe(true);
 });
 
 withTable('Container scrolls by keyboard at a narrow viewport and Data moves the original row', async (page, browserName) => {
   await page.setViewportSize({ width: 320, height: 900 });
-  const container = page.locator('md-table-container');
-  const table = container.locator(':scope > md-table');
+  const container = page.locator('awc-table-container');
+  const table = container.locator(':scope > awc-table');
   const scroller = container.locator('[part="scroll"]');
   await expect(inventory(page)).toBeVisible();
   await expect(table.getByRole('columnheader')).toHaveCount(3);
@@ -129,7 +129,7 @@ withTable('Container scrolls by keyboard at a narrow viewport and Data moves the
   const bolts = keyed(table, 'bolts');
   await bolts.evaluate(node => { window.stockRow = node; });
   await page.getByRole('button', { name: 'Reverse inventory' }).click();
-  await expect(part(table, 'body').locator('md-table-row').first()).toHaveAttribute('data-awc-child-key', 'washers');
+  await expect(part(table, 'body').locator('awc-table-row').first()).toHaveAttribute('data-awc-child-key', 'washers');
   await expect(bolts).toHaveAttribute('data-stripe', 'true');
   expect(await bolts.evaluate(node => node === window.stockRow)).toBe(true);
   await expect.poll(() => scroller.evaluate(node => node.scrollLeft)).toBeGreaterThan(0);
@@ -142,14 +142,14 @@ withTable('Container scrolls by keyboard at a narrow viewport and Data moves the
 withTable('Removing and recreating a table releases its old Shell without changing its sibling', async page => {
   await tableHost(page).evaluate(node => {
     window.previousTable = node;
-    window.siblingTable = document.querySelector('md-table-container > md-table');
+    window.siblingTable = document.querySelector('awc-table-container > awc-table');
   });
   await page.getByRole('button', { name: 'Toggle roster' }).click();
   await expect(tableHost(page)).toHaveCount(0);
   expect(await page.evaluate(() => window.previousTable.isConnected)).toBe(false);
-  await expect(page.locator('md-table-container > md-table').getByRole('row')).toHaveCount(4);
+  await expect(page.locator('awc-table-container > awc-table').getByRole('row')).toHaveCount(4);
   await page.getByRole('button', { name: 'Toggle roster' }).click();
   await expect(tableHost(page).getByRole('row')).toHaveCount(4);
   expect(await tableHost(page).evaluate(node => node !== window.previousTable &&
-    document.querySelector('md-table-container > md-table') === window.siblingTable)).toBe(true);
+    document.querySelector('awc-table-container > awc-table') === window.siblingTable)).toBe(true);
 });

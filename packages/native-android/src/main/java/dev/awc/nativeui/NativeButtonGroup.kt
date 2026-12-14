@@ -56,7 +56,7 @@ internal fun buttonGroupCorners(size:String,square:Boolean,icon:Boolean,previous
     val target=LocalAWCActionTarget.current
     val targetID=remember { java.util.UUID.randomUUID().toString() }
     SideEffect { scope.groupAction={ detail,activation ->
-        dispatchNativeAction(AWCActionEvent("mdSelectionChange","md-button-group",detail,targetID=target?.id ?: targetID,activation=activation),actions,target?.listeners?.invoke().orEmpty())
+        dispatchNativeAction(AWCActionEvent("mdSelectionChange","awc-button-group",detail,targetID=target?.id ?: targetID,activation=activation),actions,target?.listeners?.invoke().orEmpty())
         scope.emit("mdSelectionChange",detail)
     } }
     val state=LocalAWCButtonGroupState.current
@@ -99,7 +99,7 @@ internal fun buttonGroupCorners(size:String,square:Boolean,icon:Boolean,previous
     MultiMeasureLayout(content={ CompositionLocalProvider(LocalAWCButtonGroupState provides null) { slot?.invoke("") } }, modifier=Modifier
         .then(if(p.str("selectionMode","single-select")=="single-select") Modifier.selectableGroup() else Modifier)
         .semantics { collectionInfo=CollectionInfo(1,scope.indices.size) }
-        .inspectAWCNode(inspection,"","md-button-group",metrics).buttonGroupTree(scope=scope)) { measurables,constraints ->
+        .inspectAWCNode(inspection,"","awc-button-group",metrics).buttonGroupTree(scope=scope)) { measurables,constraints ->
         // The final child pass uses fixed flex constraints. Observe motion here
         // too, so changing its content inset invalidates the natural-size pass.
         scope.motionOffsets.toMap()

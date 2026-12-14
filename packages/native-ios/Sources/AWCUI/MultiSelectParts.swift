@@ -1,13 +1,13 @@
 import SwiftUI
 
-/// md-multi-select's re-exported parts (`exportparts` of the source): `menu-header` (its own box around the menu-header slot),
-/// `button-desc` (the description under the button trigger), `menu-surface` (md-menu's `surface`), `chip-remove` (md-chip's
-/// `remove`) and `field-input` (md-text-field's `input`).
+/// awc-multi-select's re-exported parts (`exportparts` of the source): `menu-header` (its own box around the menu-header slot),
+/// `button-desc` (the description under the button trigger), `menu-surface` (awc-menu's `surface`), `chip-remove` (awc-chip's
+/// `remove`) and `field-input` (awc-text-field's `input`).
 public enum AWCMultiSelectPart: String, CaseIterable, Sendable, Hashable {
     case menuHeader = "menu-header", menuSurface = "menu-surface", chipRemove = "chip-remove", buttonDesc = "button-desc", fieldInput = "field-input"
 }
 
-/// Typed `::part()` declarations of md-multi-select. A declared field wins over the hooks and the internal state rules.
+/// Typed `::part()` declarations of awc-multi-select. A declared field wins over the hooks and the internal state rules.
 /// - `menuHeader`, `buttonDesc`: a CSS box (colour, background, border, corner shape, padding, opacity, min height; the description also takes font size, line height, weight and letter spacing).
 /// - `menuSurface`: the menu surface (background, outline, corner radius, opacity).
 /// - `chipRemove`: the ink of the chips' remove glyph (#RRGGBB or #RRGGBBAA).
@@ -48,7 +48,7 @@ private struct AWCMultiSelectPartsModifier: ViewModifier {
     }
 }
 public extension View {
-    /// `md-multi-select::part(menu-header | menu-surface | chip-remove | button-desc | field-input)` for descendant multi-selects, or the one with node id `id`.
+    /// `awc-multi-select::part(menu-header | menu-surface | chip-remove | button-desc | field-input)` for descendant multi-selects, or the one with node id `id`.
     func awcMultiSelectPartAppearance(_ value: AWCMultiSelectPartAppearance, for id: String? = nil) -> some View { modifier(AWCMultiSelectPartsModifier(value: value, id: id)) }
     @ViewBuilder func awcApplyIf<T, V: View>(_ value: T?, _ transform: (Self, T) -> V) -> some View { if let value { transform(self, value) } else { self } }
 }

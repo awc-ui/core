@@ -55,14 +55,14 @@
   subtitle={$t('wealth.screen.trade.subtitle', { working: totals.workingOrderCount })}
 >
   <svelte:fragment slot="actions">
-    <md-button
+    <awc-button
       variant="text"
       size="sm"
       icon="edit_note"
       on:click={() => ticket?.focusInstrument()}
     >
       {$t('wealth.action.newOrder')}
-    </md-button>
+    </awc-button>
   </svelte:fragment>
 
   <section class="kpi-grid">

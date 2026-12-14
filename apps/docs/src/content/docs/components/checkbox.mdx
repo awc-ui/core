@@ -19,13 +19,13 @@ box.
 
 <ComponentDemo
   html={`<label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
-  <md-checkbox></md-checkbox> Unchecked
+  <awc-checkbox></awc-checkbox> Unchecked
 </label>
 <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
-  <md-checkbox checked></md-checkbox> Checked
+  <awc-checkbox checked></awc-checkbox> Checked
 </label>
 <label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
-  <md-checkbox indeterminate></md-checkbox> Indeterminate
+  <awc-checkbox indeterminate></awc-checkbox> Indeterminate
 </label>`}
   label="Live preview"
   storyId="selection-checkbox--playground"
@@ -33,7 +33,7 @@ box.
 
 ## Install
 
-<ComponentSetup tag="md-checkbox" example="" />
+<ComponentSetup tag="awc-checkbox" example="" />
 
 ## When to use
 
@@ -47,13 +47,13 @@ box.
 
 | Situation | Use instead |
 |---|---|
-| Exactly one option from a list | [`md-radio`](/components/radio/) |
-| A setting that takes effect **immediately** | [`md-switch`](/components/switch/) |
-| More than ~7 options, or space is tight | [`md-multi-select`](/components/multi-select/) |
-| Assigning a subset from a large pool | [`md-transfer-list`](/components/transfer-list/) |
-| Filtering by removable criteria | [`md-chip`](/components/chip/) |
-| Two opposing choices (on/off framing) | [`md-switch`](/components/switch/), or [`md-button-group`](/components/button-group/) |
-| Running an action | [`md-button`](/components/button/) |
+| Exactly one option from a list | [`awc-radio`](/components/radio/) |
+| A setting that takes effect **immediately** | [`awc-switch`](/components/switch/) |
+| More than ~7 options, or space is tight | [`awc-multi-select`](/components/multi-select/) |
+| Assigning a subset from a large pool | [`awc-transfer-list`](/components/transfer-list/) |
+| Filtering by removable criteria | [`awc-chip`](/components/chip/) |
+| Two opposing choices (on/off framing) | [`awc-switch`](/components/switch/), or [`awc-button-group`](/components/button-group/) |
+| Running an action | [`awc-button`](/components/button/) |
 
 ### Decision cues
 
@@ -69,7 +69,7 @@ box.
 
 ## Labelling — there is no slot
 
-:::danger[`<md-checkbox>Label</md-checkbox>` renders nothing]
+:::danger[`<awc-checkbox>Label</awc-checkbox>` renders nothing]
 The component has **no default slot**. Text placed between the tags is
 discarded, and a bare checkbox has no accessible name at all (axe
 `aria-toggle-field-name`). Wrap it in a `<label>` — that gives both the name
@@ -78,11 +78,11 @@ and a larger hit target — or set `aria-label` / `aria-labelledby` on the host.
 
 <ComponentDemo
   html={`<label style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
-  <md-checkbox name="news" value="yes"></md-checkbox> Email me updates
+  <awc-checkbox name="news" value="yes"></awc-checkbox> Email me updates
 </label>
-<md-checkbox aria-label="Standalone checkbox with an aria-label"></md-checkbox>
+<awc-checkbox aria-label="Standalone checkbox with an aria-label"></awc-checkbox>
 <span id="cb-external-label">Labelled by another element</span>
-<md-checkbox aria-labelledby="cb-external-label"></md-checkbox>`}
+<awc-checkbox aria-labelledby="cb-external-label"></awc-checkbox>`}
   label="label wrapper, aria-label, aria-labelledby"
 />
 
@@ -101,19 +101,19 @@ modifiers:
 
 <ComponentDemo
   html={`<label style="display: inline-flex; align-items: center; gap: 8px;">
-  <md-checkbox></md-checkbox> Unchecked
+  <awc-checkbox></awc-checkbox> Unchecked
 </label>
 <label style="display: inline-flex; align-items: center; gap: 8px;">
-  <md-checkbox checked></md-checkbox> Checked
+  <awc-checkbox checked></awc-checkbox> Checked
 </label>
 <label style="display: inline-flex; align-items: center; gap: 8px;">
-  <md-checkbox indeterminate></md-checkbox> Indeterminate
+  <awc-checkbox indeterminate></awc-checkbox> Indeterminate
 </label>
 <label style="display: inline-flex; align-items: center; gap: 8px;">
-  <md-checkbox disabled checked></md-checkbox> Disabled
+  <awc-checkbox disabled checked></awc-checkbox> Disabled
 </label>
 <label style="display: inline-flex; align-items: center; gap: 8px;">
-  <md-checkbox soft-disabled></md-checkbox> Soft-disabled
+  <awc-checkbox soft-disabled></awc-checkbox> Soft-disabled
 </label>`}
   label="All five states — try tabbing through them"
 />
@@ -132,13 +132,13 @@ recompute it every time a child changes.
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 4px; inline-size: 100%;">
   <label style="display: inline-flex; align-items: center; gap: 8px;">
-    <md-checkbox id="cb-tree-all" indeterminate></md-checkbox> Select all
+    <awc-checkbox id="cb-tree-all" indeterminate></awc-checkbox> Select all
   </label>
   <label style="display: inline-flex; align-items: center; gap: 8px; margin-inline-start: 32px;">
-    <md-checkbox class="cb-tree-kid" checked></md-checkbox> Analytics
+    <awc-checkbox class="cb-tree-kid" checked></awc-checkbox> Analytics
   </label>
   <label style="display: inline-flex; align-items: center; gap: 8px; margin-inline-start: 32px;">
-    <md-checkbox class="cb-tree-kid"></md-checkbox> Billing
+    <awc-checkbox class="cb-tree-kid"></awc-checkbox> Billing
   </label>
 </div>`}
   script={`
@@ -159,9 +159,9 @@ recompute it every time a child changes.
     sync();
   `}
   label="Parent / child — click a child and the parent recomputes"
-  htmlForCode={`<label><md-checkbox id="all"></md-checkbox> Select all</label>
-<label><md-checkbox class="child" value="a"></md-checkbox> Analytics</label>
-<label><md-checkbox class="child" value="b"></md-checkbox> Billing</label>
+  htmlForCode={`<label><awc-checkbox id="all"></awc-checkbox> Select all</label>
+<label><awc-checkbox class="child" value="a"></awc-checkbox> Analytics</label>
+<label><awc-checkbox class="child" value="b"></awc-checkbox> Billing</label>
 
 <script type="module">
   const all = document.getElementById('all');
@@ -225,19 +225,19 @@ export function PermissionTree() {
   selector: 'app-permission-tree',
   template: \`
     <label>
-      <md-checkbox
+      <awc-checkbox
         [checked]="allChecked"
         [indeterminate]="indeterminate"
         (mdChange)="setAll($event)"
-      ></md-checkbox>
+      ></awc-checkbox>
       Select all
     </label>
     <label>
-      <md-checkbox [checked]="kids.a" (mdChange)="set('a', $event)"></md-checkbox>
+      <awc-checkbox [checked]="kids.a" (mdChange)="set('a', $event)"></awc-checkbox>
       Analytics
     </label>
     <label>
-      <md-checkbox [checked]="kids.b" (mdChange)="set('b', $event)"></md-checkbox>
+      <awc-checkbox [checked]="kids.b" (mdChange)="set('b', $event)"></awc-checkbox>
       Billing
     </label>
   \`,
@@ -266,7 +266,7 @@ function setAll(e: CustomEvent) {
 
 <template>
   <label>
-    <md-checkbox
+    <awc-checkbox
       :checked="allChecked"
       :indeterminate="indeterminate"
       @mdChange="setAll"
@@ -274,11 +274,11 @@ function setAll(e: CustomEvent) {
     Select all
   </label>
   <label>
-    <md-checkbox :checked="kids.a" @mdChange="(e) => (kids.a = e.detail.checked)" />
+    <awc-checkbox :checked="kids.a" @mdChange="(e) => (kids.a = e.detail.checked)" />
     Analytics
   </label>
   <label>
-    <md-checkbox :checked="kids.b" @mdChange="(e) => (kids.b = e.detail.checked)" />
+    <awc-checkbox :checked="kids.b" @mdChange="(e) => (kids.b = e.detail.checked)" />
     Billing
   </label>
 </template>`}
@@ -294,7 +294,7 @@ function setAll(e: CustomEvent) {
 </script>
 
 <label>
-  <md-checkbox
+  <awc-checkbox
     checked={allChecked}
     {indeterminate}
     on:mdChange={setAll}
@@ -302,11 +302,11 @@ function setAll(e: CustomEvent) {
   Select all
 </label>
 <label>
-  <md-checkbox checked={kids.a} on:mdChange={(e) => (kids.a = e.detail.checked)} />
+  <awc-checkbox checked={kids.a} on:mdChange={(e) => (kids.a = e.detail.checked)} />
   Analytics
 </label>
 <label>
-  <md-checkbox checked={kids.b} on:mdChange={(e) => (kids.b = e.detail.checked)} />
+  <awc-checkbox checked={kids.b} on:mdChange={(e) => (kids.b = e.detail.checked)} />
   Billing
 </label>`}
 />
@@ -349,20 +349,20 @@ centred, as the snippets below do.
 
 <ComponentDemo
   html={`<label style="display: inline-flex; align-items: flex-start; gap: 8px;">
-  <md-checkbox supporting-text="You can change this later"></md-checkbox>
+  <awc-checkbox supporting-text="You can change this later"></awc-checkbox>
   <span style="display: flex; align-items: center; min-block-size: 48px;">Email me updates</span>
 </label>
 <label style="display: inline-flex; align-items: flex-start; gap: 8px;">
-  <md-checkbox error error-text="You must accept to continue" required></md-checkbox>
+  <awc-checkbox error error-text="You must accept to continue" required></awc-checkbox>
   <span style="display: flex; align-items: center; min-block-size: 48px;">I accept the terms</span>
 </label>`}
   htmlForCode={`<label style="display: inline-flex; align-items: flex-start; gap: 8px;">
-  <md-checkbox supporting-text="You can change this later"></md-checkbox>
+  <awc-checkbox supporting-text="You can change this later"></awc-checkbox>
   <span style="display: flex; align-items: center; min-block-size: 48px;">Email me updates</span>
 </label>
 
 <label style="display: inline-flex; align-items: flex-start; gap: 8px;">
-  <md-checkbox error error-text="You must accept to continue" required></md-checkbox>
+  <awc-checkbox error error-text="You must accept to continue" required></awc-checkbox>
   <span style="display: flex; align-items: center; min-block-size: 48px;">I accept the terms</span>
 </label>`}
   label="Supporting text and error text"
@@ -370,7 +370,7 @@ centred, as the snippets below do.
 
 ## Forms
 
-`md-checkbox` is form-associated through `ElementInternals`. When checked it
+`awc-checkbox` is form-associated through `ElementInternals`. When checked it
 submits `value` (default `"on"`) under `name`, and it restores its authored
 state on form reset. **Don't add a hidden `<input>`** — the mirror
 double-submits.
@@ -384,29 +384,29 @@ box" message.
         onsubmit="event.preventDefault(); this.querySelector('[data-out]').textContent = 'Submitted — terms=' + new FormData(this).get('terms');"
         onreset="this.querySelector('[data-out]').textContent = '';">
   <label style="display: inline-flex; align-items: flex-start; gap: 8px;">
-    <md-checkbox name="terms" value="accepted" required value-missing-label="Please accept the terms." error-text="You must accept to continue"></md-checkbox>
+    <awc-checkbox name="terms" value="accepted" required value-missing-label="Please accept the terms." error-text="You must accept to continue"></awc-checkbox>
     <span style="display: flex; align-items: center; min-block-size: 48px;">I accept the terms</span>
   </label>
   <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-    <md-button variant="filled" type="submit">Continue</md-button>
-    <md-button variant="text" type="reset">Reset</md-button>
+    <awc-button variant="filled" type="submit">Continue</awc-button>
+    <awc-button variant="text" type="reset">Reset</awc-button>
     <span data-out style="opacity:.75;font-size:.85rem;"></span>
   </div>
 </form>`}
   htmlForCode={`<form>
   <label style="display: inline-flex; align-items: flex-start; gap: 8px;">
-    <md-checkbox
+    <awc-checkbox
       name="terms"
       value="accepted"
       required
       value-missing-label="Please accept the terms."
       error-text="You must accept to continue"
-    ></md-checkbox>
+    ></awc-checkbox>
     <span style="display: flex; align-items: center; min-block-size: 48px;">I accept the terms</span>
   </label>
 
-  <md-button variant="filled" type="submit">Continue</md-button>
-  <md-button variant="text" type="reset">Reset</md-button>
+  <awc-button variant="filled" type="submit">Continue</awc-button>
+  <awc-button variant="text" type="reset">Reset</awc-button>
 </form>`}
   label="Required consent — submit with the box unchecked"
 />
@@ -417,12 +417,12 @@ Reading the submitted value back out — the checkbox appears in `FormData` unde
 <TechnologyTabs
   html={`<form id="signup">
   <label>
-    <md-checkbox name="terms" value="accepted" required></md-checkbox>
+    <awc-checkbox name="terms" value="accepted" required></awc-checkbox>
     I accept the terms
   </label>
 
-  <md-button variant="filled" type="submit">Continue</md-button>
-  <md-button variant="text" type="reset">Reset</md-button>
+  <awc-button variant="filled" type="submit">Continue</awc-button>
+  <awc-button variant="text" type="reset">Reset</awc-button>
 </form>
 
 <script type="module">
@@ -460,12 +460,12 @@ export function SignupForm() {
   template: \`
     <form (submit)="onSubmit($event)">
       <label>
-        <md-checkbox name="terms" value="accepted" required></md-checkbox>
+        <awc-checkbox name="terms" value="accepted" required></awc-checkbox>
         I accept the terms
       </label>
 
-      <md-button variant="filled" type="submit">Continue</md-button>
-      <md-button variant="text" type="reset">Reset</md-button>
+      <awc-button variant="filled" type="submit">Continue</awc-button>
+      <awc-button variant="text" type="reset">Reset</awc-button>
     </form>
   \`,
 })
@@ -487,12 +487,12 @@ function onSubmit(e: Event) {
 <template>
   <form @submit="onSubmit">
     <label>
-      <md-checkbox name="terms" value="accepted" required />
+      <awc-checkbox name="terms" value="accepted" required />
       I accept the terms
     </label>
 
-    <md-button variant="filled" type="submit">Continue</md-button>
-    <md-button variant="text" type="reset">Reset</md-button>
+    <awc-button variant="filled" type="submit">Continue</awc-button>
+    <awc-button variant="text" type="reset">Reset</awc-button>
   </form>
 </template>`}
   svelte={`<script lang="ts">
@@ -505,12 +505,12 @@ function onSubmit(e: Event) {
 
 <form on:submit={onSubmit}>
   <label>
-    <md-checkbox name="terms" value="accepted" required />
+    <awc-checkbox name="terms" value="accepted" required />
     I accept the terms
   </label>
 
-  <md-button variant="filled" type="submit">Continue</md-button>
-  <md-button variant="text" type="reset">Reset</md-button>
+  <awc-button variant="filled" type="submit">Continue</awc-button>
+  <awc-button variant="text" type="reset">Reset</awc-button>
 </form>`}
 />
 
@@ -526,17 +526,17 @@ function onSubmit(e: Event) {
 | `mdValidityChange` | no | `{ valid, validationMessage, flags }` | Only when validity **changes** |
 
 Both details are inline shapes — there is no exported `…Detail` type for either.
-The typed handle the library does export is `MdCheckboxCustomEvent<T>`:
+The typed handle the library does export is `AwcCheckboxCustomEvent<T>`:
 
 ```ts
-import type { MdCheckboxCustomEvent } from '@awc-ui/core';
+import type { AwcCheckboxCustomEvent } from '@awc-ui/core';
 
-type ChangeEvent = MdCheckboxCustomEvent<{
+type ChangeEvent = AwcCheckboxCustomEvent<{
   checked: boolean;
   indeterminate: boolean;   // always false after a user click
 }>;
 
-type ValidityEvent = MdCheckboxCustomEvent<{
+type ValidityEvent = AwcCheckboxCustomEvent<{
   valid: boolean;
   validationMessage: string;
   flags: Record<string, boolean>;   // e.g. { valueMissing: true }
@@ -559,10 +559,10 @@ starting state with `getValidity()` instead.
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:8px;">
   <label style="display:inline-flex;align-items:center;gap:8px;">
-    <md-checkbox id="cb-ev-terms" name="terms" value="accepted" required></md-checkbox> I accept the terms (required)
+    <awc-checkbox id="cb-ev-terms" name="terms" value="accepted" required></awc-checkbox> I accept the terms (required)
   </label>
   <label style="display:inline-flex;align-items:center;gap:8px;">
-    <md-checkbox id="cb-ev-mixed" indeterminate></md-checkbox> Partial selection (starts indeterminate)
+    <awc-checkbox id="cb-ev-mixed" indeterminate></awc-checkbox> Partial selection (starts indeterminate)
   </label>
 </div>
 <output id="cb-ev-log" style="display:block; margin-block-start:16px; min-block-size:3.2em; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Toggle either box. The first is required, so its validity flips too; the second resolves its mixed state on the first click.</output>`}
@@ -590,7 +590,7 @@ starting state with `getValidity()` instead.
     });
   `}
   label="mdChange delegated on the wrapper, mdValidityChange bound on the box"
-  htmlCode={`<md-checkbox id="terms" name="terms" required></md-checkbox>
+  htmlCode={`<awc-checkbox id="terms" name="terms" required></awc-checkbox>
 
 <script type="module">
   const cb = document.getElementById('terms');
@@ -621,12 +621,12 @@ export function TermsCheckbox() {
 @Component({
   selector: 'app-terms-checkbox',
   template: \`
-    <md-checkbox
+    <awc-checkbox
       name="terms"
       required
       (mdChange)="onChange($event)"
       (mdValidityChange)="onValidity($event)"
-    ></md-checkbox>
+    ></awc-checkbox>
   \`,
 })
 export class TermsCheckboxComponent {
@@ -647,7 +647,7 @@ function onValidity(e: CustomEvent) {
 </script>
 
 <template>
-  <md-checkbox
+  <awc-checkbox
     name="terms"
     required
     @mdChange="onChange"
@@ -663,7 +663,7 @@ function onValidity(e: CustomEvent) {
   }
 </script>
 
-<md-checkbox
+<awc-checkbox
   name="terms"
   required
   on:mdChange={onChange}
@@ -705,10 +705,10 @@ first `Space` resolves it.
 
 <ComponentDemo
   html={`<div role="group" aria-label="Notification preferences" style="display:flex;flex-direction:column;gap:8px;">
-  <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox checked></md-checkbox> Email</label>
-  <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox indeterminate></md-checkbox> Push (some channels)</label>
-  <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox soft-disabled></md-checkbox> SMS — unavailable on your plan</label>
-  <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox disabled></md-checkbox> Fax — skipped by Tab</label>
+  <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox checked></awc-checkbox> Email</label>
+  <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox indeterminate></awc-checkbox> Push (some channels)</label>
+  <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox soft-disabled></awc-checkbox> SMS — unavailable on your plan</label>
+  <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox disabled></awc-checkbox> Fax — skipped by Tab</label>
 </div>`}
   label="A named group — Tab through it, Space to toggle"
 />
@@ -717,12 +717,12 @@ first `Space` resolves it.
 
 **RTL** — the box, its state layer and the supporting line are all laid out
 with logical properties, so the control flips side with the document direction
-on its own. Nothing on `md-checkbox` needs setting. See
+on its own. Nothing on `awc-checkbox` needs setting. See
 [RTL](/behaviour/rtl/).
 
 ```html
 <div dir="rtl">
-  <label><md-checkbox checked></md-checkbox> تذكرني</label>
+  <label><awc-checkbox checked></awc-checkbox> تذكرني</label>
 </div>
 ```
 
@@ -730,13 +730,13 @@ on its own. Nothing on `md-checkbox` needs setting. See
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="display:flex;gap:20px;flex-wrap:wrap;">
-    <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox checked></md-checkbox> Remember me</label>
-    <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox indeterminate></md-checkbox> Partial</label>
+    <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox checked></awc-checkbox> Remember me</label>
+    <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox indeterminate></awc-checkbox> Partial</label>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex;gap:20px;flex-wrap:wrap;">
-    <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox checked></md-checkbox> تذكرني</label>
-    <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox indeterminate></md-checkbox> جزئي</label>
+    <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox checked></awc-checkbox> تذكرني</label>
+    <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox indeterminate></awc-checkbox> جزئي</label>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -754,13 +754,13 @@ flush with its parent instead of stepping in from it.
   html={`<div dir="rtl" style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
   <div style="display:flex;flex-direction:column;gap:4px;">
-    <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox indeterminate></md-checkbox> تحديد الكل</label>
-    <label style="display:inline-flex;align-items:center;gap:8px;margin-inline-start:32px;"><md-checkbox checked></md-checkbox> التحليلات</label>
+    <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox indeterminate></awc-checkbox> تحديد الكل</label>
+    <label style="display:inline-flex;align-items:center;gap:8px;margin-inline-start:32px;"><awc-checkbox checked></awc-checkbox> التحليلات</label>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
   <div style="display:flex;flex-direction:column;gap:4px;">
-    <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox indeterminate></md-checkbox> تحديد الكل</label>
-    <label style="display:inline-flex;align-items:center;gap:8px;margin-left:32px;"><md-checkbox checked></md-checkbox> التحليلات</label>
+    <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox indeterminate></awc-checkbox> تحديد الكل</label>
+    <label style="display:inline-flex;align-items:center;gap:8px;margin-left:32px;"><awc-checkbox checked></awc-checkbox> التحليلات</label>
   </div>
 </div>`}
   label="margin-inline-start vs margin-left — both rows under dir=rtl"
@@ -784,15 +784,15 @@ it holds at 40px through rung -2 and only starts shrinking at -3. See
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <div style="display:flex;gap:16px;align-items:center;"><md-checkbox density="0" checked></md-checkbox><md-checkbox density="0" indeterminate></md-checkbox><md-checkbox density="0"></md-checkbox></div>
+  <div style="display:flex;gap:16px;align-items:center;"><awc-checkbox density="0" checked></awc-checkbox><awc-checkbox density="0" indeterminate></awc-checkbox><awc-checkbox density="0"></awc-checkbox></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <div style="display:flex;gap:16px;align-items:center;"><md-checkbox density="-1" checked></md-checkbox><md-checkbox density="-1" indeterminate></md-checkbox><md-checkbox density="-1"></md-checkbox></div>
+  <div style="display:flex;gap:16px;align-items:center;"><awc-checkbox density="-1" checked></awc-checkbox><awc-checkbox density="-1" indeterminate></awc-checkbox><awc-checkbox density="-1"></awc-checkbox></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <div style="display:flex;gap:16px;align-items:center;"><md-checkbox density="-2" checked></md-checkbox><md-checkbox density="-2" indeterminate></md-checkbox><md-checkbox density="-2"></md-checkbox></div>
+  <div style="display:flex;gap:16px;align-items:center;"><awc-checkbox density="-2" checked></awc-checkbox><awc-checkbox density="-2" indeterminate></awc-checkbox><awc-checkbox density="-2"></awc-checkbox></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <div style="display:flex;gap:16px;align-items:center;"><md-checkbox density="-3" checked></md-checkbox><md-checkbox density="-3" indeterminate></md-checkbox><md-checkbox density="-3"></md-checkbox></div>
+  <div style="display:flex;gap:16px;align-items:center;"><awc-checkbox density="-3" checked></awc-checkbox><awc-checkbox density="-3" indeterminate></awc-checkbox><awc-checkbox density="-3"></awc-checkbox></div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <div style="display:flex;gap:16px;align-items:center;"><md-checkbox density="-4" checked></md-checkbox><md-checkbox density="-4" indeterminate></md-checkbox><md-checkbox density="-4"></md-checkbox></div>
+  <div style="display:flex;gap:16px;align-items:center;"><awc-checkbox density="-4" checked></awc-checkbox><awc-checkbox density="-4" indeterminate></awc-checkbox><awc-checkbox density="-4"></awc-checkbox></div>
 </div>`}
   label="Density 0 through -4"
   storyId="selection-checkbox--responsiveness"
@@ -818,7 +818,7 @@ rung.
 
 ```css
 /* a 48px target at density -4 */
-md-checkbox[density="-4"].needs-touch {
+awc-checkbox[density="-4"].needs-touch {
   --md-checkbox-touch-target-size: 64px;   /* 64 − 4×4 = 48 */
 }
 ```
@@ -843,9 +843,9 @@ override an ancestor; to escape a dense subtree, put the checkbox outside it.
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2" style="display:flex;flex-direction:column;gap:8px;inline-size:100%;">
-  <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox checked></md-checkbox> بريد إلكتروني</label>
-  <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox indeterminate></md-checkbox> إشعارات</label>
-  <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox density="-4" checked></md-checkbox> رسائل قصيرة — density=&quot;-4&quot;</label>
+  <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox checked></awc-checkbox> بريد إلكتروني</label>
+  <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox indeterminate></awc-checkbox> إشعارات</label>
+  <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox density="-4" checked></awc-checkbox> رسائل قصيرة — density=&quot;-4&quot;</label>
 </div>`}
   label="dir=rtl with data-density=-2, and one checkbox overriding to -4"
 />
@@ -876,10 +876,10 @@ from your dictionary.
 
 <ComponentDemo
   html={`<label style="display: inline-flex; align-items: center; gap: 8px;">
-  <md-checkbox checked style="--md-checkbox-selected-container-color: var(--md-sys-color-tertiary); --md-checkbox-container-shape: 999px;"></md-checkbox> Round and tertiary
+  <awc-checkbox checked style="--md-checkbox-selected-container-color: var(--md-sys-color-tertiary); --md-checkbox-container-shape: 999px;"></awc-checkbox> Round and tertiary
 </label>
 <label style="display: inline-flex; align-items: center; gap: 8px;">
-  <md-checkbox checked style="--md-checkbox-container-size: 24px; --md-checkbox-icon-size: 22px;"></md-checkbox> Larger box
+  <awc-checkbox checked style="--md-checkbox-container-size: 24px; --md-checkbox-icon-size: 22px;"></awc-checkbox> Larger box
 </label>`}
   label="Themed instances"
 />
@@ -889,9 +889,9 @@ no custom properties follows the theme on its own:
 
 <ComponentDemo
   html={`<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:center;">
-  <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox checked></md-checkbox> Checked</label>
-  <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox indeterminate></md-checkbox> Mixed</label>
-  <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox></md-checkbox> Unchecked</label>
+  <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox checked></awc-checkbox> Checked</label>
+  <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox indeterminate></awc-checkbox> Mixed</label>
+  <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox></awc-checkbox> Unchecked</label>
 </div>`}
   label="Untouched defaults — follows the page theme"
 />
@@ -908,7 +908,7 @@ no custom properties follows the theme on its own:
 
 :::note[`icon` is a font glyph]
 It renders `check`, or `remove` when `indeterminate`, at `FILL 1 / wght 600` —
-the same face [`md-step`](/components/stepper/#md-step) uses for a completed
+the same face [`awc-step`](/components/stepper/#awc-step) uses for a completed
 step, so the two marks match exactly. Style it with font properties
 (`font-size`, `color`, `font-variation-settings`) or `transform`; SVG
 properties like `stroke` and `fill` have nothing to act on.
@@ -922,14 +922,14 @@ properties like `stroke` and `fill` have nothing to act on.
   .parts-cb::part(supporting-text) { font-style: italic; letter-spacing: .02em; }
 </style>
 <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;">
-  <label style="display:inline-flex;align-items:center;gap:8px;"><md-checkbox class="parts-cb" checked></md-checkbox> Round box</label>
-  <md-checkbox class="parts-cb" checked supporting-text="Styled supporting text" aria-label="With supporting text"></md-checkbox>
+  <label style="display:inline-flex;align-items:center;gap:8px;"><awc-checkbox class="parts-cb" checked></awc-checkbox> Round box</label>
+  <awc-checkbox class="parts-cb" checked supporting-text="Styled supporting text" aria-label="With supporting text"></awc-checkbox>
 </div>`}
   label="container, icon, state-layer and supporting-text"
 />
 
 ```css
-md-checkbox::part(supporting-text) {
+awc-checkbox::part(supporting-text) {
   font-style: italic;
 }
 ```
@@ -937,13 +937,13 @@ md-checkbox::part(supporting-text) {
 
 ## Related
 
-[`md-radio`](/components/radio/) ·
-[`md-switch`](/components/switch/) ·
-[`md-multi-select`](/components/multi-select/) ·
-[`md-transfer-list`](/components/transfer-list/) ·
-[`md-chip`](/components/chip/) ·
-[`md-ripple`](/components/ripple/)
+[`awc-radio`](/components/radio/) ·
+[`awc-switch`](/components/switch/) ·
+[`awc-multi-select`](/components/multi-select/) ·
+[`awc-transfer-list`](/components/transfer-list/) ·
+[`awc-chip`](/components/chip/) ·
+[`awc-ripple`](/components/ripple/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-checkbox" />
+<LLMContext tag="awc-checkbox" />

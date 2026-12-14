@@ -8,9 +8,9 @@ import type { ReconcileKind } from "./reconcile";
 import { bindShellOverlay, type ShellOverlayHost } from "./shell-overlay";
 import { showStartupFailure } from "./startup-failure";
 
-const group = "md-menu-item-group";
-const leaf = "md-menu-item";
-const branch = "md-sub-menu-item";
+const group = "awc-menu-item-group";
+const leaf = "awc-menu-item";
+const branch = "awc-sub-menu-item";
 const instanceAttribute = "data-awc-menu-instance";
 const managedAttribute = "data-awc-menu-managed";
 const cancelClickAttribute = "data-awc-menu-cancel-click";
@@ -97,9 +97,9 @@ function createMenuTree() {
       inputs.set(node, item.attributes);
 
       if (item.tag === branch) {
-        let menu = node.querySelector<HTMLElement>(':scope > md-menu[slot="submenu"]');
+        let menu = node.querySelector<HTMLElement>(':scope > awc-menu[slot="submenu"]');
         if (!menu) {
-          menu = host.ownerDocument.createElement("md-menu");
+          menu = host.ownerDocument.createElement("awc-menu");
           menu.slot = "submenu";
           node.append(menu);
         }
@@ -240,7 +240,7 @@ export function createMenuLibrary(options: LibraryOptions, kind: ReconcileKind) 
       states.delete(host);
     };
   }, host => Boolean(host.shadowRoot?.querySelector("slot")) &&
-      Array.from(host.querySelectorAll("md-menu-item,md-menu-item-group,md-sub-menu-item,md-menu")).every(node => node.shadowRoot),
+      Array.from(host.querySelectorAll("awc-menu-item,awc-menu-item-group,awc-sub-menu-item,awc-menu")).every(node => node.shadowRoot),
   entries => {
     const items = readItems(entries);
     return host => {

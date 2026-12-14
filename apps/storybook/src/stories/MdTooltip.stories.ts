@@ -8,7 +8,7 @@ import '@awc-ui/core/define';
  *  roots, so interactions address the popup inside the tooltip's shadow directly. */
 type TooltipEl = HTMLElement & { text: string; open: boolean; disabled: boolean; hideDelay: number };
 const getTooltip = async (canvasElement: HTMLElement): Promise<TooltipEl> => {
-  const tip = canvasElement.querySelector('md-tooltip') as TooltipEl;
+  const tip = canvasElement.querySelector('awc-tooltip') as TooltipEl;
   await waitFor(() => expect(tip.classList.contains('hydrated')).toBe(true));
   return tip;
 };
@@ -17,7 +17,7 @@ const popupOf = (tip: TooltipEl) =>
 
 const meta: Meta = {
   title: 'Communication/Tooltip',
-  component: 'md-tooltip',
+  component: 'awc-tooltip',
   tags: ['autodocs'],
   parameters: {
     docs: { source: { language: 'html' } },
@@ -66,7 +66,7 @@ type Story = StoryObj;
 export const Playground: Story = {
   render: (args) => html`
     <div style="padding: 120px; display: flex; justify-content: center;">
-      <md-tooltip
+      <awc-tooltip
         variant=${args.variant}
         text=${args.text}
         subhead=${args.subhead}
@@ -77,15 +77,15 @@ export const Playground: Story = {
         show-delay=${args.showDelay}
         hide-delay=${args.hideDelay}
       >
-        <md-button variant="filled">Hover me</md-button>
-      </md-tooltip>
+        <awc-button variant="filled">Hover me</awc-button>
+      </awc-tooltip>
     </div>
   `,
   /** Focus (not hover — hover is non-deterministic headless) drives the open
    *  transition, then Escape guards dismissal. See the Interactions panel. */
   play: async ({ canvasElement, step }) => {
     const tip = await getTooltip(canvasElement);
-    const trigger = tip.querySelector('md-button') as HTMLElement;
+    const trigger = tip.querySelector('awc-button') as HTMLElement;
     const popup = popupOf(tip);
 
     await step('aria-description mirrors the tooltip text onto the anchor', async () => {
@@ -221,21 +221,21 @@ export const Playground: Story = {
 export const PlainTooltips: Story = {
   render: (_args, { globals }) => html`
     <div style="padding: 80px; display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; align-items: center;">
-      <md-tooltip text=${t(globals.locale, 'save')} position="top">
-        <md-icon-button icon="save" aria-label="Save"></md-icon-button>
-      </md-tooltip>
-      <md-tooltip text=${t(globals.locale, 'delete')} position="bottom">
-        <md-icon-button icon="delete" aria-label="Delete"></md-icon-button>
-      </md-tooltip>
-      <md-tooltip text=${t(globals.locale, 'edit')} position="left">
-        <md-icon-button icon="edit" aria-label="Edit"></md-icon-button>
-      </md-tooltip>
-      <md-tooltip text=${t(globals.locale, 'tooltip.share')} position="right">
-        <md-icon-button icon="share" aria-label="Share"></md-icon-button>
-      </md-tooltip>
-      <md-tooltip text=${t(globals.locale, 'tooltip.favoriteThisItem')} position="top">
-        <md-icon-button icon="favorite" aria-label="Favorite"></md-icon-button>
-      </md-tooltip>
+      <awc-tooltip text=${t(globals.locale, 'save')} position="top">
+        <awc-icon-button icon="save" aria-label="Save"></awc-icon-button>
+      </awc-tooltip>
+      <awc-tooltip text=${t(globals.locale, 'delete')} position="bottom">
+        <awc-icon-button icon="delete" aria-label="Delete"></awc-icon-button>
+      </awc-tooltip>
+      <awc-tooltip text=${t(globals.locale, 'edit')} position="left">
+        <awc-icon-button icon="edit" aria-label="Edit"></awc-icon-button>
+      </awc-tooltip>
+      <awc-tooltip text=${t(globals.locale, 'tooltip.share')} position="right">
+        <awc-icon-button icon="share" aria-label="Share"></awc-icon-button>
+      </awc-tooltip>
+      <awc-tooltip text=${t(globals.locale, 'tooltip.favoriteThisItem')} position="top">
+        <awc-icon-button icon="favorite" aria-label="Favorite"></awc-icon-button>
+      </awc-tooltip>
     </div>
   `,
 };
@@ -253,9 +253,9 @@ export const AllPlacements: Story = {
     return html`
       <div style="padding: 120px 80px; display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; align-items: center;">
         ${placements.map(p => html`
-          <md-tooltip text=${`Position: ${p}`} position=${p} show-delay="200">
-            <md-button variant="outlined" style="min-width: 120px;">${p}</md-button>
-          </md-tooltip>
+          <awc-tooltip text=${`Position: ${p}`} position=${p} show-delay="200">
+            <awc-button variant="outlined" style="min-width: 120px;">${p}</awc-button>
+          </awc-tooltip>
         `)}
       </div>
     `;
@@ -263,12 +263,12 @@ export const AllPlacements: Story = {
   /** Open every placement so updatePosition/calcCoords runs for each side (top/bottom
    *  centered + start/end, and left/right which also exercise the cross-axis clamp). */
   play: async ({ canvasElement }) => {
-    const tips = Array.from(canvasElement.querySelectorAll('md-tooltip')) as TooltipEl[];
+    const tips = Array.from(canvasElement.querySelectorAll('awc-tooltip')) as TooltipEl[];
     await waitFor(() => expect(tips.every((tp) => tp.classList.contains('hydrated'))).toBe(true));
 
     // Focusing each trigger opens its tooltip (synthetic focus doesn't move real focus,
     // so opening one can't blur another) — all 12 placements position in parallel.
-    tips.forEach((tp) => (tp.querySelector('md-button') as HTMLElement).dispatchEvent(new FocusEvent('focus')));
+    tips.forEach((tp) => (tp.querySelector('awc-button') as HTMLElement).dispatchEvent(new FocusEvent('focus')));
 
     // Every popup becomes visible AND receives inline fixed coords — proof that
     // updatePosition (calcCoords + toFixedCoords) actually ran for its placement.
@@ -303,14 +303,14 @@ export const AllPlacements: Story = {
 export const RichTooltip: Story = {
   render: (_args, { globals }) => html`
     <div style="padding: 120px; display: flex; justify-content: center;">
-      <md-tooltip
+      <awc-tooltip
         variant="rich"
         subhead=${t(globals.locale, 'tooltip.grantCameraAccess')}
         text=${t(globals.locale, 'tooltip.cameraAccessBody')}
         position="bottom"
       >
-        <md-icon-button icon="videocam" aria-label="Camera access"></md-icon-button>
-      </md-tooltip>
+        <awc-icon-button icon="videocam" aria-label="Camera access"></awc-icon-button>
+      </awc-tooltip>
     </div>
   `,
   play: async ({ canvasElement }) => {
@@ -336,66 +336,66 @@ export const RichConfigurations: Story = {
     <div style="padding: 120px 40px; display: flex; gap: 48px; flex-wrap: wrap; justify-content: center; align-items: center;">
 
       <!-- 1. Subhead + text + 2 buttons -->
-      <md-tooltip
+      <awc-tooltip
         variant="rich"
         subhead=${t(globals.locale, 'tooltip.autoSave')}
         text=${t(globals.locale, 'tooltip.autoSaveBody')}
         position="bottom"
       >
-        <md-button variant="outlined">Subhead + text + 2 buttons</md-button>
+        <awc-button variant="outlined">Subhead + text + 2 buttons</awc-button>
         <div slot="actions">
-          <md-button variant="text">${t(globals.locale, 'tooltip.learnMore')}</md-button>
-          <md-button variant="text">${t(globals.locale, 'tooltip.gotIt')}</md-button>
+          <awc-button variant="text">${t(globals.locale, 'tooltip.learnMore')}</awc-button>
+          <awc-button variant="text">${t(globals.locale, 'tooltip.gotIt')}</awc-button>
         </div>
-      </md-tooltip>
+      </awc-tooltip>
 
       <!-- 2. Subhead + text + 1 button -->
-      <md-tooltip
+      <awc-tooltip
         variant="rich"
         subhead=${t(globals.locale, 'tooltip.newFeature')}
         text=${t(globals.locale, 'tooltip.newFeatureBody')}
         position="bottom"
       >
-        <md-button variant="outlined">Subhead + text + 1 button</md-button>
+        <awc-button variant="outlined">Subhead + text + 1 button</awc-button>
         <div slot="actions">
-          <md-button variant="text">${t(globals.locale, 'tooltip.gotIt')}</md-button>
+          <awc-button variant="text">${t(globals.locale, 'tooltip.gotIt')}</awc-button>
         </div>
-      </md-tooltip>
+      </awc-tooltip>
 
       <!-- 3. Subhead + text only -->
-      <md-tooltip
+      <awc-tooltip
         variant="rich"
         subhead=${t(globals.locale, 'tooltip.keyboardShortcut')}
         text=${t(globals.locale, 'tooltip.ctrlSBody')}
         position="bottom"
       >
-        <md-button variant="outlined">Subhead + text</md-button>
-      </md-tooltip>
+        <awc-button variant="outlined">Subhead + text</awc-button>
+      </awc-tooltip>
 
       <!-- 4. Text + 1 button -->
-      <md-tooltip
+      <awc-tooltip
         variant="rich"
         text=${t(globals.locale, 'tooltip.undoneBody')}
         position="bottom"
       >
-        <md-button variant="outlined">Text + 1 button</md-button>
+        <awc-button variant="outlined">Text + 1 button</awc-button>
         <div slot="actions">
-          <md-button variant="text">${t(globals.locale, 'tooltip.dismiss')}</md-button>
+          <awc-button variant="text">${t(globals.locale, 'tooltip.dismiss')}</awc-button>
         </div>
-      </md-tooltip>
+      </awc-tooltip>
 
       <!-- 5. Text + 2 buttons -->
-      <md-tooltip
+      <awc-tooltip
         variant="rich"
         text=${t(globals.locale, 'tooltip.enableNotificationsBody')}
         position="bottom"
       >
-        <md-button variant="outlined">Text + 2 buttons</md-button>
+        <awc-button variant="outlined">Text + 2 buttons</awc-button>
         <div slot="actions">
-          <md-button variant="text">${t(globals.locale, 'tooltip.notNow')}</md-button>
-          <md-button variant="text">${t(globals.locale, 'tooltip.enable')}</md-button>
+          <awc-button variant="text">${t(globals.locale, 'tooltip.notNow')}</awc-button>
+          <awc-button variant="text">${t(globals.locale, 'tooltip.enable')}</awc-button>
         </div>
-      </md-tooltip>
+      </awc-tooltip>
 
     </div>
   `,
@@ -410,21 +410,21 @@ export const AutoPositioning: Story = {
         These tooltips prefer "top" placement but will auto-flip when near viewport edges.
       </p>
       <div style="display: flex; gap: 16px; justify-content: space-between;">
-        <md-tooltip text="Auto-positioned tooltip" position="top" auto-position show-delay="200">
-          <md-button variant="tonal">Top-left area</md-button>
-        </md-tooltip>
-        <md-tooltip text="Auto-positioned tooltip" position="top" auto-position show-delay="200">
-          <md-button variant="tonal">Top-right area</md-button>
-        </md-tooltip>
+        <awc-tooltip text="Auto-positioned tooltip" position="top" auto-position show-delay="200">
+          <awc-button variant="tonal">Top-left area</awc-button>
+        </awc-tooltip>
+        <awc-tooltip text="Auto-positioned tooltip" position="top" auto-position show-delay="200">
+          <awc-button variant="tonal">Top-right area</awc-button>
+        </awc-tooltip>
       </div>
       <div style="height: 300px;"></div>
       <div style="display: flex; gap: 16px; justify-content: space-between;">
-        <md-tooltip text="Auto-positioned tooltip" position="bottom" auto-position show-delay="200">
-          <md-button variant="tonal">Bottom-left area</md-button>
-        </md-tooltip>
-        <md-tooltip text="Auto-positioned tooltip" position="bottom" auto-position show-delay="200">
-          <md-button variant="tonal">Bottom-right area</md-button>
-        </md-tooltip>
+        <awc-tooltip text="Auto-positioned tooltip" position="bottom" auto-position show-delay="200">
+          <awc-button variant="tonal">Bottom-left area</awc-button>
+        </awc-tooltip>
+        <awc-tooltip text="Auto-positioned tooltip" position="bottom" auto-position show-delay="200">
+          <awc-button variant="tonal">Bottom-right area</awc-button>
+        </awc-tooltip>
       </div>
     </div>
   `,
@@ -435,18 +435,18 @@ export const AutoPositioning: Story = {
 export const Offsets: Story = {
   render: () => html`
     <div style="padding: 120px; display: flex; gap: 48px; flex-wrap: wrap; justify-content: center; align-items: center;">
-      <md-tooltip text="Default offset (8px)" position="top" show-delay="200">
-        <md-button variant="outlined">offset=8 (default)</md-button>
-      </md-tooltip>
-      <md-tooltip text="Large offset (24px)" position="top" offset="24" show-delay="200">
-        <md-button variant="outlined">offset=24</md-button>
-      </md-tooltip>
-      <md-tooltip text="Zero offset" position="top" offset="0" show-delay="200">
-        <md-button variant="outlined">offset=0</md-button>
-      </md-tooltip>
-      <md-tooltip text="Cross offset (20px)" position="top" cross-offset="20" show-delay="200">
-        <md-button variant="outlined">cross-offset=20</md-button>
-      </md-tooltip>
+      <awc-tooltip text="Default offset (8px)" position="top" show-delay="200">
+        <awc-button variant="outlined">offset=8 (default)</awc-button>
+      </awc-tooltip>
+      <awc-tooltip text="Large offset (24px)" position="top" offset="24" show-delay="200">
+        <awc-button variant="outlined">offset=24</awc-button>
+      </awc-tooltip>
+      <awc-tooltip text="Zero offset" position="top" offset="0" show-delay="200">
+        <awc-button variant="outlined">offset=0</awc-button>
+      </awc-tooltip>
+      <awc-tooltip text="Cross offset (20px)" position="top" cross-offset="20" show-delay="200">
+        <awc-button variant="outlined">cross-offset=20</awc-button>
+      </awc-tooltip>
     </div>
   `,
 };
@@ -456,26 +456,26 @@ export const Offsets: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl" style="padding: 120px; display: flex; gap: 48px; flex-wrap: wrap; justify-content: center; align-items: center;">
-      <md-tooltip text="يمين" position="right" show-delay="200">
-        <md-button variant="filled">Right (RTL)</md-button>
-      </md-tooltip>
-      <md-tooltip text="يسار" position="left" show-delay="200">
-        <md-button variant="filled">Left (RTL)</md-button>
-      </md-tooltip>
-      <md-tooltip text="أعلى" position="top-start" show-delay="200">
-        <md-button variant="filled">Top Start (RTL)</md-button>
-      </md-tooltip>
-      <md-tooltip
+      <awc-tooltip text="يمين" position="right" show-delay="200">
+        <awc-button variant="filled">Right (RTL)</awc-button>
+      </awc-tooltip>
+      <awc-tooltip text="يسار" position="left" show-delay="200">
+        <awc-button variant="filled">Left (RTL)</awc-button>
+      </awc-tooltip>
+      <awc-tooltip text="أعلى" position="top-start" show-delay="200">
+        <awc-button variant="filled">Top Start (RTL)</awc-button>
+      </awc-tooltip>
+      <awc-tooltip
         variant="rich"
         subhead="ميزة جديدة"
         text="جرب المحرر الجديد بالسحب والإفلات."
         position="bottom"
       >
-        <md-button variant="outlined">Rich RTL</md-button>
+        <awc-button variant="outlined">Rich RTL</awc-button>
         <div slot="actions">
-          <md-button variant="text">فهمت</md-button>
+          <awc-button variant="text">فهمت</awc-button>
         </div>
-      </md-tooltip>
+      </awc-tooltip>
     </div>
   `,
 };
@@ -485,20 +485,20 @@ export const RTL: Story = {
 export const DarkTheme: Story = {
   render: () => html`
     <div data-theme="dark" style="background: var(--md-sys-color-surface, #1C1B1F); padding: 120px; border-radius: 16px; display: flex; gap: 48px; flex-wrap: wrap; justify-content: center; align-items: center;">
-      <md-tooltip text="Dark plain tooltip" position="top" show-delay="200">
-        <md-button variant="filled">Plain</md-button>
-      </md-tooltip>
-      <md-tooltip
+      <awc-tooltip text="Dark plain tooltip" position="top" show-delay="200">
+        <awc-button variant="filled">Plain</awc-button>
+      </awc-tooltip>
+      <awc-tooltip
         variant="rich"
         subhead="Dark rich tooltip"
         text="Rich tooltip in dark theme with actions."
         position="bottom"
       >
-        <md-button variant="outlined">Rich</md-button>
+        <awc-button variant="outlined">Rich</awc-button>
         <div slot="actions">
-          <md-button variant="text">Learn more</md-button>
+          <awc-button variant="text">Learn more</awc-button>
         </div>
-      </md-tooltip>
+      </awc-tooltip>
     </div>
   `,
   decorators: [
@@ -525,21 +525,21 @@ export const CustomCSS: Story = {
       }
     </style>
     <div style="padding: 120px; display: flex; gap: 48px; flex-wrap: wrap; justify-content: center; align-items: center;">
-      <md-tooltip class="custom-plain" text="Custom styled" position="top" show-delay="200">
-        <md-button variant="filled">Custom Plain</md-button>
-      </md-tooltip>
-      <md-tooltip
+      <awc-tooltip class="custom-plain" text="Custom styled" position="top" show-delay="200">
+        <awc-button variant="filled">Custom Plain</awc-button>
+      </awc-tooltip>
+      <awc-tooltip
         class="custom-rich"
         variant="rich"
         subhead="Custom Colors"
         text="Rich tooltip with warm color overrides."
         position="bottom"
       >
-        <md-button variant="outlined">Custom Rich</md-button>
+        <awc-button variant="outlined">Custom Rich</awc-button>
         <div slot="actions">
-          <md-button variant="text">Action</md-button>
+          <awc-button variant="text">Action</awc-button>
         </div>
-      </md-tooltip>
+      </awc-tooltip>
     </div>
   `,
 };
@@ -565,18 +565,18 @@ export const CSSParts: Story = {
       }
     </style>
     <div style="padding: 120px; display: flex; gap: 48px; flex-wrap: wrap; justify-content: center; align-items: center;">
-      <md-tooltip class="parts-demo" text="Styled with ::part" position="top" show-delay="200">
-        <md-button variant="filled">Part Styling</md-button>
-      </md-tooltip>
-      <md-tooltip
+      <awc-tooltip class="parts-demo" text="Styled with ::part" position="top" show-delay="200">
+        <awc-button variant="filled">Part Styling</awc-button>
+      </awc-tooltip>
+      <awc-tooltip
         class="parts-rich"
         variant="rich"
         subhead="Styled Subhead"
         text="Supporting text styled via CSS parts."
         position="bottom"
       >
-        <md-button variant="outlined">Rich Parts</md-button>
-      </md-tooltip>
+        <awc-button variant="outlined">Rich Parts</awc-button>
+      </awc-tooltip>
     </div>
   `,
 };
@@ -586,8 +586,8 @@ export const CSSParts: Story = {
 export const SlottedContent: Story = {
   render: () => html`
     <div style="padding: 120px; display: flex; gap: 48px; flex-wrap: wrap; justify-content: center; align-items: center;">
-      <md-tooltip variant="rich" position="bottom">
-        <md-icon-button icon="help_outline" aria-label="Help"></md-icon-button>
+      <awc-tooltip variant="rich" position="bottom">
+        <awc-icon-button icon="help_outline" aria-label="Help"></awc-icon-button>
         <span slot="subhead" style="display: flex; align-items: center; gap: 6px;">
           <span class="material-symbols-outlined" style="font-size: 18px;">info</span>
           Slotted Subhead
@@ -597,15 +597,15 @@ export const SlottedContent: Story = {
           rich HTML formatting.
         </span>
         <div slot="actions">
-          <md-button variant="text">Learn more</md-button>
-          <md-button variant="text">Got it</md-button>
+          <awc-button variant="text">Learn more</awc-button>
+          <awc-button variant="text">Got it</awc-button>
         </div>
-      </md-tooltip>
+      </awc-tooltip>
     </div>
   `,
   play: async ({ canvasElement }) => {
     const tip = await getTooltip(canvasElement);
-    const trigger = tip.querySelector('md-icon-button') as HTMLElement;
+    const trigger = tip.querySelector('awc-icon-button') as HTMLElement;
 
     // With no text/subhead props, computeDescription falls back to the SLOTTED
     // subhead + content so a slot-only rich tooltip is still announced to SRs.
@@ -653,30 +653,30 @@ export const Localization: Story = {
     <div style="padding: 64px 48px; display: grid; gap: 96px; justify-items: start; max-width: 760px;">
       <div>
         <p style="${ttLabelStyle}">English · plain</p>
-        <md-tooltip text="Save to your library" position="bottom" show-delay="150" ?open=${viewMode !== 'docs'}>
-          <md-button variant="filled">Save</md-button>
-        </md-tooltip>
+        <awc-tooltip text="Save to your library" position="bottom" show-delay="150" ?open=${viewMode !== 'docs'}>
+          <awc-button variant="filled">Save</awc-button>
+        </awc-tooltip>
       </div>
       <div lang="de">
         <p style="${ttLabelStyle}">German · long compound copy (wraps, not clipped)</p>
-        <md-tooltip
+        <awc-tooltip
           text="Änderungen werden automatisch in Ihrem Benutzerkonto gespeichert und mit allen Geräten synchronisiert."
           position="bottom"
           show-delay="150"
           ?open=${viewMode !== 'docs'}
         >
-          <md-button variant="filled">Speichern</md-button>
-        </md-tooltip>
+          <awc-button variant="filled">Speichern</awc-button>
+        </awc-tooltip>
       </div>
       <div lang="ja">
         <p style="${ttLabelStyle}">Japanese · CJK glyph width</p>
-        <md-tooltip text="変更内容は自動的に保存され、すべてのデバイスと同期されます。" position="bottom" show-delay="150" ?open=${viewMode !== 'docs'}>
-          <md-button variant="filled">保存</md-button>
-        </md-tooltip>
+        <awc-tooltip text="変更内容は自動的に保存され、すべてのデバイスと同期されます。" position="bottom" show-delay="150" ?open=${viewMode !== 'docs'}>
+          <awc-button variant="filled">保存</awc-button>
+        </awc-tooltip>
       </div>
       <div dir="rtl" lang="ar">
         <p style="${ttLabelStyle}">Arabic · RTL rich tooltip (placement + actions mirror)</p>
-        <md-tooltip
+        <awc-tooltip
           variant="rich"
           subhead="ميزة جديدة"
           text="يتم حفظ التغييرات تلقائيًا ومزامنتها عبر جميع أجهزتك المتصلة."
@@ -684,12 +684,12 @@ export const Localization: Story = {
           show-delay="150"
           ?open=${viewMode !== 'docs'}
         >
-          <md-button variant="filled">حفظ</md-button>
+          <awc-button variant="filled">حفظ</awc-button>
           <div slot="actions">
-            <md-button variant="text">فهمت</md-button>
-            <md-button variant="text">معرفة المزيد</md-button>
+            <awc-button variant="text">فهمت</awc-button>
+            <awc-button variant="text">معرفة المزيد</awc-button>
           </div>
-        </md-tooltip>
+        </awc-tooltip>
       </div>
     </div>
   `,
@@ -715,14 +715,14 @@ export const Responsiveness: Story = {
         <p style="${ttNoteStyle}; margin-bottom: 24px;">
           Capped at <code>--md-tooltip-plain-max-inline-size</code> (280px default) and wrapped below it, so there is no sideways scrolling on small screens.
         </p>
-        <md-tooltip
+        <awc-tooltip
           text="On a narrow screen this longer supporting sentence wraps onto multiple lines and stays within the width cap instead of forcing the layout to scroll sideways."
           position="bottom"
           show-delay="150"
           ?open=${viewMode !== 'docs'}
         >
-          <md-button variant="filled">Long tooltip</md-button>
-        </md-tooltip>
+          <awc-button variant="filled">Long tooltip</awc-button>
+        </awc-tooltip>
       </div>
 
       <div>
@@ -731,25 +731,25 @@ export const Responsiveness: Story = {
           Same text, three caps set with a per-instance custom property (e.g. narrower on phones, wider on desktop).
         </p>
         <div style="display: flex; gap: 20px; flex-wrap: wrap;">
-          <md-tooltip text="This supporting text wraps to stay within the width cap." position="bottom" show-delay="120">
-            <md-button variant="tonal">280px · default</md-button>
-          </md-tooltip>
-          <md-tooltip
+          <awc-tooltip text="This supporting text wraps to stay within the width cap." position="bottom" show-delay="120">
+            <awc-button variant="tonal">280px · default</awc-button>
+          </awc-tooltip>
+          <awc-tooltip
             text="This supporting text wraps to stay within the width cap."
             style="--md-tooltip-plain-max-inline-size: 160px;"
             position="bottom"
             show-delay="120"
           >
-            <md-button variant="tonal">160px</md-button>
-          </md-tooltip>
-          <md-tooltip
+            <awc-button variant="tonal">160px</awc-button>
+          </awc-tooltip>
+          <awc-tooltip
             text="This supporting text wraps to stay within the width cap."
             style="--md-tooltip-plain-max-inline-size: 440px;"
             position="bottom"
             show-delay="120"
           >
-            <md-button variant="tonal">440px</md-button>
-          </md-tooltip>
+            <awc-button variant="tonal">440px</awc-button>
+          </awc-tooltip>
         </div>
       </div>
 
@@ -759,15 +759,15 @@ export const Responsiveness: Story = {
           Edge-anchored triggers shift inward, and top/bottom flips, so the popup is never cut off. Resize the canvas narrower to watch it adapt.
         </p>
         <div style="display: flex; justify-content: space-between; align-items: center;">
-          <md-tooltip text="Left-edge anchor — the popup clamps inward so nothing is cut off." position="top" show-delay="120">
-            <md-icon-button icon="first_page" aria-label="Left edge"></md-icon-button>
-          </md-tooltip>
-          <md-tooltip text="Centered anchor keeps its centered placement." position="top" show-delay="120">
-            <md-icon-button icon="filter_center_focus" aria-label="Center"></md-icon-button>
-          </md-tooltip>
-          <md-tooltip text="Right-edge anchor — the popup clamps inward so nothing is cut off." position="top" show-delay="120">
-            <md-icon-button icon="last_page" aria-label="Right edge"></md-icon-button>
-          </md-tooltip>
+          <awc-tooltip text="Left-edge anchor — the popup clamps inward so nothing is cut off." position="top" show-delay="120">
+            <awc-icon-button icon="first_page" aria-label="Left edge"></awc-icon-button>
+          </awc-tooltip>
+          <awc-tooltip text="Centered anchor keeps its centered placement." position="top" show-delay="120">
+            <awc-icon-button icon="filter_center_focus" aria-label="Center"></awc-icon-button>
+          </awc-tooltip>
+          <awc-tooltip text="Right-edge anchor — the popup clamps inward so nothing is cut off." position="top" show-delay="120">
+            <awc-icon-button icon="last_page" aria-label="Right edge"></awc-icon-button>
+          </awc-tooltip>
         </div>
       </div>
     </div>
@@ -803,15 +803,15 @@ export const Accessibility: Story = {
           style="margin-block-end: 20px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--md-sys-color-outline-variant); width: 100%; box-sizing: border-box;"
         />
         <div style="display: flex; gap: 40px; flex-wrap: wrap; padding-block: 40px;">
-          <md-tooltip text="Undo the last action" position="top" show-delay="0">
-            <md-icon-button icon="undo" aria-label="Undo"></md-icon-button>
-          </md-tooltip>
-          <md-tooltip text="Redo the last action" position="top" show-delay="0">
-            <md-icon-button icon="redo" aria-label="Redo"></md-icon-button>
-          </md-tooltip>
-          <md-tooltip text="Save changes" position="top" show-delay="0">
-            <md-button variant="filled">Save</md-button>
-          </md-tooltip>
+          <awc-tooltip text="Undo the last action" position="top" show-delay="0">
+            <awc-icon-button icon="undo" aria-label="Undo"></awc-icon-button>
+          </awc-tooltip>
+          <awc-tooltip text="Redo the last action" position="top" show-delay="0">
+            <awc-icon-button icon="redo" aria-label="Redo"></awc-icon-button>
+          </awc-tooltip>
+          <awc-tooltip text="Save changes" position="top" show-delay="0">
+            <awc-button variant="filled">Save</awc-button>
+          </awc-tooltip>
         </div>
       </div>
       <div>
@@ -820,27 +820,27 @@ export const Accessibility: Story = {
           The button below is announced as “More options, <em>Open the overflow menu</em>”. Inspect the trigger to see the
           <code>aria-description</code> the tooltip mirrors onto it.
         </p>
-        <md-tooltip text="Open the overflow menu" position="bottom" show-delay="150">
-          <md-icon-button icon="more_vert" aria-label="More options"></md-icon-button>
-        </md-tooltip>
+        <awc-tooltip text="Open the overflow menu" position="bottom" show-delay="150">
+          <awc-icon-button icon="more_vert" aria-label="More options"></awc-icon-button>
+        </awc-tooltip>
       </div>
       <div>
         <p style="${ttLabelStyle}">Hoverable (WCAG 1.4.13) — move onto the tooltip to read it</p>
         <p style="${ttNoteStyle}; margin-bottom: 40px;">
           Hover the trigger, then move the pointer onto the tooltip: it stays visible long enough to reach and read (rich tooltips keep their action buttons reachable too).
         </p>
-        <md-tooltip
+        <awc-tooltip
           variant="rich"
           subhead="Keyboard shortcuts"
           text="Press ⌘K to open the command palette from anywhere in the app."
           position="bottom"
           hide-delay="400"
         >
-          <md-icon-button icon="keyboard" aria-label="Keyboard shortcuts"></md-icon-button>
+          <awc-icon-button icon="keyboard" aria-label="Keyboard shortcuts"></awc-icon-button>
           <div slot="actions">
-            <md-button variant="text">View all</md-button>
+            <awc-button variant="text">View all</awc-button>
           </div>
-        </md-tooltip>
+        </awc-tooltip>
       </div>
     </div>
   `,
@@ -851,13 +851,13 @@ export const Accessibility: Story = {
 export const NativeButtonTrigger: Story = {
   render: () => html`
     <div style="padding: 120px; display: flex; justify-content: center;">
-      <md-tooltip text="Native button tooltip" position="top" show-delay="0">
+      <awc-tooltip text="Native button tooltip" position="top" show-delay="0">
         <button type="button" style="padding: 8px 16px;">Native button</button>
-      </md-tooltip>
+      </awc-tooltip>
     </div>
   `,
   /** A native <button> trigger takes the interactive-element path in useHostHover
-   *  (hover/focus bind to the button, not the host) — distinct from md-* triggers. */
+   *  (hover/focus bind to the button, not the host) — distinct from awc-* triggers. */
   play: async ({ canvasElement }) => {
     const tip = await getTooltip(canvasElement);
     const trigger = tip.querySelector('button') as HTMLButtonElement;
@@ -883,16 +883,16 @@ export const NativeButtonTrigger: Story = {
 export const InsideTransformedContainer: Story = {
   render: () => html`
     <div style="transform: translateZ(0); padding: 120px; display: flex; justify-content: center;">
-      <md-tooltip text="Inside a transformed containing block" position="bottom" show-delay="0">
-        <md-button variant="filled">Transformed ancestor</md-button>
-      </md-tooltip>
+      <awc-tooltip text="Inside a transformed containing block" position="bottom" show-delay="0">
+        <awc-button variant="filled">Transformed ancestor</awc-button>
+      </awc-tooltip>
     </div>
   `,
   /** An ancestor with `transform` becomes the popup's position:fixed containing block,
    *  exercising getFixedContainingBlock + toFixedCoords' viewport→block conversion. */
   play: async ({ canvasElement }) => {
     const tip = await getTooltip(canvasElement);
-    const trigger = tip.querySelector('md-button') as HTMLElement;
+    const trigger = tip.querySelector('awc-button') as HTMLElement;
     const popup = popupOf(tip);
 
     trigger.dispatchEvent(new FocusEvent('focus'));
@@ -917,9 +917,9 @@ export const ReparentedTrigger: Story = {
   render: () => html`
     <div style="padding: 120px; display: flex; gap: 64px; justify-content: center;">
       <div id="tt-home">
-        <md-tooltip text="Reparent me" position="top" show-delay="0" hide-delay="0">
-          <md-button variant="filled">Move target</md-button>
-        </md-tooltip>
+        <awc-tooltip text="Reparent me" position="top" show-delay="0" hide-delay="0">
+          <awc-button variant="filled">Move target</awc-button>
+        </awc-tooltip>
       </div>
       <div id="tt-dest" style="min-width: 140px; min-height: 40px;"></div>
     </div>
@@ -974,9 +974,9 @@ export const ReparentedTrigger: Story = {
 export const RTLPlacement: Story = {
   render: () => html`
     <div dir="rtl" style="padding: 160px; display: flex; justify-content: center;">
-      <md-tooltip text="يمين" position="right" show-delay="0" hide-delay="0">
-        <md-button variant="filled">RTL right</md-button>
-      </md-tooltip>
+      <awc-tooltip text="يمين" position="right" show-delay="0" hide-delay="0">
+        <awc-button variant="filled">RTL right</awc-button>
+      </awc-tooltip>
     </div>
   `,
   /** In RTL the inline-axis SIDE mirrors: position="right" must resolve to the
@@ -1007,7 +1007,7 @@ export const RTLPlacement: Story = {
 export const RichFocusRetention: Story = {
   render: () => html`
     <div style="padding: 160px; display: flex; justify-content: center;">
-      <md-tooltip
+      <awc-tooltip
         variant="rich"
         subhead="Heads up"
         text="Moving focus onto the action button keeps the tooltip open."
@@ -1015,11 +1015,11 @@ export const RichFocusRetention: Story = {
         show-delay="0"
         hide-delay="150"
       >
-        <md-button variant="outlined">Rich focus</md-button>
+        <awc-button variant="outlined">Rich focus</awc-button>
         <div slot="actions">
-          <md-button variant="text">Got it</md-button>
+          <awc-button variant="text">Got it</awc-button>
         </div>
-      </md-tooltip>
+      </awc-tooltip>
     </div>
   `,
   /** handleTriggerBlur: focus leaving the trigger but INTO the tooltip (a rich
@@ -1028,8 +1028,8 @@ export const RichFocusRetention: Story = {
   play: async ({ canvasElement }) => {
     const tip = await getTooltip(canvasElement);
     const popup = popupOf(tip);
-    const trigger = tip.querySelector('md-button') as HTMLElement; // first md-button = trigger
-    const actionBtn = tip.querySelector('[slot="actions"] md-button') as HTMLElement;
+    const trigger = tip.querySelector('awc-button') as HTMLElement; // first awc-button = trigger
+    const actionBtn = tip.querySelector('[slot="actions"] awc-button') as HTMLElement;
 
     await (tip as unknown as { show(): Promise<void> }).show();
     await waitFor(() => expect(popup.classList.contains('md-tooltip__popup--visible')).toBe(true));
@@ -1056,9 +1056,9 @@ export const EdgeAutoFlip: Story = {
   parameters: { layout: 'fullscreen', visual: { skip: true } },
   render: () => html`
     <div style="position: fixed; top: 2px; left: 50%; transform: none;">
-      <md-tooltip text="Flips below the trigger" position="top" show-delay="0" hide-delay="0">
-        <md-button variant="filled">Top edge</md-button>
-      </md-tooltip>
+      <awc-tooltip text="Flips below the trigger" position="top" show-delay="0" hide-delay="0">
+        <awc-button variant="filled">Top edge</awc-button>
+      </awc-tooltip>
     </div>
   `,
   /** A trigger pinned to the viewport's top edge can't fit a "top" popup, so
@@ -1066,7 +1066,7 @@ export const EdgeAutoFlip: Story = {
    *  resolved placement becomes "bottom". */
   play: async ({ canvasElement }) => {
     const tip = await getTooltip(canvasElement);
-    const trigger = tip.querySelector('md-button') as HTMLElement;
+    const trigger = tip.querySelector('awc-button') as HTMLElement;
     const popup = popupOf(tip);
 
     trigger.dispatchEvent(new FocusEvent('focus'));

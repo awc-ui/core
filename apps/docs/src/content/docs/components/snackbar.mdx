@@ -17,15 +17,15 @@ over the content, auto-hides after 4 seconds, and can carry a single action —
 canonically "Undo".
 
 <ComponentDemo
-  html={`<md-button variant="filled" onclick="document.getElementById('snack-preview').show()">Show snackbar</md-button>
-<md-snackbar id="snack-preview" message="Message archived" action="Undo" closeable></md-snackbar>`}
+  html={`<awc-button variant="filled" onclick="document.getElementById('snack-preview').show()">Show snackbar</awc-button>
+<awc-snackbar id="snack-preview" message="Message archived" action="Undo" closeable></awc-snackbar>`}
   label="Live preview"
   storyId="communication-snackbar--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-snackbar" example="" />
+<ComponentSetup tag="awc-snackbar" example="" />
 
 ## When to use
 
@@ -37,11 +37,11 @@ canonically "Undo".
 
 | Situation | Use instead |
 |---|---|
-| A decision that must block the flow | [`md-dialog`](/components/dialog/) |
-| Critical errors the user must acknowledge | [`md-dialog`](/components/dialog/) |
-| Explaining a control | [`md-tooltip`](/components/tooltip/) |
-| Persistent status | Inline text, [`md-chip`](/components/chip/), [`md-badge`](/components/badge/) |
-| A message needing an icon | [`md-dialog`](/components/dialog/) — M3 says avoid icons in snackbars |
+| A decision that must block the flow | [`awc-dialog`](/components/dialog/) |
+| Critical errors the user must acknowledge | [`awc-dialog`](/components/dialog/) |
+| Explaining a control | [`awc-tooltip`](/components/tooltip/) |
+| Persistent status | Inline text, [`awc-chip`](/components/chip/), [`awc-badge`](/components/badge/) |
+| A message needing an icon | [`awc-dialog`](/components/dialog/) — M3 says avoid icons in snackbars |
 | A message needing a link | Add a button instead, or a different component |
 | Several messages at once | Queue them — never stack or place them side by side |
 | Form validation | Inline field errors |
@@ -53,14 +53,14 @@ or elevated buttons here, so don't slot one in. Keep the label to one line where
 possible (two on mobile).
 
 <ComponentDemo
-  html={`<md-button variant="filled" onclick="document.getElementById('snack-single').show()">Single line</md-button>
-<md-button variant="filled" onclick="document.getElementById('snack-action').show()">Single line + action</md-button>
-<md-button variant="filled" onclick="document.getElementById('snack-two').show()">Two lines</md-button>
-<md-button variant="filled" onclick="document.getElementById('snack-two-action').show()">Two lines + action</md-button>
-<md-snackbar id="snack-single" message="File saved successfully"></md-snackbar>
-<md-snackbar id="snack-action" message="Item deleted" action="Undo"></md-snackbar>
-<md-snackbar id="snack-two" message="Your export finished and is ready to download from the reports page"></md-snackbar>
-<md-snackbar id="snack-two-action" message="Your export finished and is ready to download from the reports page" action="Undo"></md-snackbar>`}
+  html={`<awc-button variant="filled" onclick="document.getElementById('snack-single').show()">Single line</awc-button>
+<awc-button variant="filled" onclick="document.getElementById('snack-action').show()">Single line + action</awc-button>
+<awc-button variant="filled" onclick="document.getElementById('snack-two').show()">Two lines</awc-button>
+<awc-button variant="filled" onclick="document.getElementById('snack-two-action').show()">Two lines + action</awc-button>
+<awc-snackbar id="snack-single" message="File saved successfully"></awc-snackbar>
+<awc-snackbar id="snack-action" message="Item deleted" action="Undo"></awc-snackbar>
+<awc-snackbar id="snack-two" message="Your export finished and is ready to download from the reports page"></awc-snackbar>
+<awc-snackbar id="snack-two-action" message="Your export finished and is ready to download from the reports page" action="Undo"></awc-snackbar>`}
   label="One line, two lines, with and without an action"
   storyId="communication-snackbar--single-line-with-action"
 />
@@ -77,8 +77,8 @@ Each of the four is its own story:
 long action would otherwise crowd each other.
 
 <ComponentDemo
-  html={`<md-button variant="filled" onclick="document.getElementById('snack-stacked').show()">Stacked</md-button>
-<md-snackbar id="snack-stacked" message="Item moved to trash and removed from all shared boards" action="Undo this move" closeable stacked></md-snackbar>`}
+  html={`<awc-button variant="filled" onclick="document.getElementById('snack-stacked').show()">Stacked</awc-button>
+<awc-snackbar id="snack-stacked" message="Item moved to trash and removed from all shared boards" action="Undo this move" closeable stacked></awc-snackbar>`}
   label="Stacked action"
   storyId="communication-snackbar--stacked"
 />
@@ -107,14 +107,14 @@ self-dismiss, either give it no `action`, or close it yourself from `mdAction`
 :::
 
 <ComponentDemo
-  html={`<md-button variant="filled" onclick="document.getElementById('snack-close').show()">Closeable</md-button>
-<md-button variant="filled" onclick="document.getElementById('snack-action-close').show()">Action + close</md-button>
-<md-button variant="filled" onclick="document.getElementById('snack-slow').show()">Longer duration (10s)</md-button>
-<md-button variant="filled" onclick="document.getElementById('snack-persist').show()">Persistent</md-button>
-<md-snackbar id="snack-close" message="Connection restored" closeable></md-snackbar>
-<md-snackbar id="snack-action-close" message="Message archived" action="View" closeable></md-snackbar>
-<md-snackbar id="snack-slow" message="Take your time reading this one" action="Undo" auto-hide-duration="10000" closeable></md-snackbar>
-<md-snackbar id="snack-persist" message="No connection" action="Retry" auto-hide="false" closeable politeness="assertive" dismiss-label="Dismiss"></md-snackbar>`}
+  html={`<awc-button variant="filled" onclick="document.getElementById('snack-close').show()">Closeable</awc-button>
+<awc-button variant="filled" onclick="document.getElementById('snack-action-close').show()">Action + close</awc-button>
+<awc-button variant="filled" onclick="document.getElementById('snack-slow').show()">Longer duration (10s)</awc-button>
+<awc-button variant="filled" onclick="document.getElementById('snack-persist').show()">Persistent</awc-button>
+<awc-snackbar id="snack-close" message="Connection restored" closeable></awc-snackbar>
+<awc-snackbar id="snack-action-close" message="Message archived" action="View" closeable></awc-snackbar>
+<awc-snackbar id="snack-slow" message="Take your time reading this one" action="Undo" auto-hide-duration="10000" closeable></awc-snackbar>
+<awc-snackbar id="snack-persist" message="No connection" action="Retry" auto-hide="false" closeable politeness="assertive" dismiss-label="Dismiss"></awc-snackbar>`}
   label="Closeable, longer duration, and persistent"
   storyId="communication-snackbar--with-action-and-close"
 />
@@ -131,24 +131,24 @@ RTL. M3: don't place a snackbar flush to one edge of the layout, in front of
 navigation, or in front of / behind a FAB.
 
 <ComponentDemo
-  html={`<md-button variant="outlined" onclick="document.getElementById('snack-ts').show()">top-start</md-button>
-<md-button variant="outlined" onclick="document.getElementById('snack-t').show()">top</md-button>
-<md-button variant="outlined" onclick="document.getElementById('snack-te').show()">top-end</md-button>
-<md-button variant="outlined" onclick="document.getElementById('snack-s').show()">start</md-button>
-<md-button variant="outlined" onclick="document.getElementById('snack-c').show()">center</md-button>
-<md-button variant="outlined" onclick="document.getElementById('snack-e').show()">end</md-button>
-<md-button variant="outlined" onclick="document.getElementById('snack-bs').show()">bottom-start</md-button>
-<md-button variant="filled" onclick="document.getElementById('snack-b').show()">bottom</md-button>
-<md-button variant="outlined" onclick="document.getElementById('snack-be').show()">bottom-end</md-button>
-<md-snackbar id="snack-ts" position="top-start" message="Top-start snackbar" closeable></md-snackbar>
-<md-snackbar id="snack-t" position="top" message="Top snackbar" closeable></md-snackbar>
-<md-snackbar id="snack-te" position="top-end" message="Top-end snackbar" closeable></md-snackbar>
-<md-snackbar id="snack-s" position="start" message="Start snackbar" closeable></md-snackbar>
-<md-snackbar id="snack-c" position="center" message="Center snackbar" closeable></md-snackbar>
-<md-snackbar id="snack-e" position="end" message="End snackbar" closeable></md-snackbar>
-<md-snackbar id="snack-bs" position="bottom-start" message="Bottom-start snackbar" closeable></md-snackbar>
-<md-snackbar id="snack-b" position="bottom" message="Bottom snackbar (default)" closeable></md-snackbar>
-<md-snackbar id="snack-be" position="bottom-end" message="Bottom-end snackbar" closeable></md-snackbar>`}
+  html={`<awc-button variant="outlined" onclick="document.getElementById('snack-ts').show()">top-start</awc-button>
+<awc-button variant="outlined" onclick="document.getElementById('snack-t').show()">top</awc-button>
+<awc-button variant="outlined" onclick="document.getElementById('snack-te').show()">top-end</awc-button>
+<awc-button variant="outlined" onclick="document.getElementById('snack-s').show()">start</awc-button>
+<awc-button variant="outlined" onclick="document.getElementById('snack-c').show()">center</awc-button>
+<awc-button variant="outlined" onclick="document.getElementById('snack-e').show()">end</awc-button>
+<awc-button variant="outlined" onclick="document.getElementById('snack-bs').show()">bottom-start</awc-button>
+<awc-button variant="filled" onclick="document.getElementById('snack-b').show()">bottom</awc-button>
+<awc-button variant="outlined" onclick="document.getElementById('snack-be').show()">bottom-end</awc-button>
+<awc-snackbar id="snack-ts" position="top-start" message="Top-start snackbar" closeable></awc-snackbar>
+<awc-snackbar id="snack-t" position="top" message="Top snackbar" closeable></awc-snackbar>
+<awc-snackbar id="snack-te" position="top-end" message="Top-end snackbar" closeable></awc-snackbar>
+<awc-snackbar id="snack-s" position="start" message="Start snackbar" closeable></awc-snackbar>
+<awc-snackbar id="snack-c" position="center" message="Center snackbar" closeable></awc-snackbar>
+<awc-snackbar id="snack-e" position="end" message="End snackbar" closeable></awc-snackbar>
+<awc-snackbar id="snack-bs" position="bottom-start" message="Bottom-start snackbar" closeable></awc-snackbar>
+<awc-snackbar id="snack-b" position="bottom" message="Bottom snackbar (default)" closeable></awc-snackbar>
+<awc-snackbar id="snack-be" position="bottom-end" message="Bottom-end snackbar" closeable></awc-snackbar>`}
   label="All nine positions"
   storyId="communication-snackbar--positions"
 />
@@ -159,10 +159,10 @@ The default slot replaces `message` when you need light inline markup. Keep it
 plain text-ish — M3 forbids icons and inline links in a snackbar.
 
 <ComponentDemo
-  html={`<md-button variant="filled" onclick="document.getElementById('snack-slotted').show()">Slotted message</md-button>
-<md-snackbar id="snack-slotted" closeable>
+  html={`<awc-button variant="filled" onclick="document.getElementById('snack-slotted').show()">Slotted message</awc-button>
+<awc-snackbar id="snack-slotted" closeable>
   File <strong style="color: var(--md-sys-color-inverse-primary, #D0BCFF)">report.pdf</strong> uploaded
-</md-snackbar>`}
+</awc-snackbar>`}
   label="Slotted message content"
   storyId="communication-snackbar--slotted-content"
 />
@@ -174,7 +174,7 @@ built-in text button and icon button aren't enough — but keep the action a
 ## There is no queue
 
 One element shows one message. Showing two at once violates M3, so serialise
-them yourself: reuse a **single** `md-snackbar`, set `message` before each
+them yourself: reuse a **single** `awc-snackbar`, set `message` before each
 `show()`, and wait for `mdClose` before moving on.
 
 :::caution[Drive it with `show()`, not with a bound `open`]
@@ -186,9 +186,9 @@ appear. Every framework tab below keeps a ref and calls `show()`.
 :::
 
 <ComponentDemo
-  html={`<md-button variant="filled" id="snack-q-go">Fire three toasts</md-button>
+  html={`<awc-button variant="filled" id="snack-q-go">Fire three toasts</awc-button>
 <output id="snack-q-log" style="display:block; margin-block-start:16px; min-block-size:2.4em; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">One element, three messages — they show one after another.</output>
-<md-snackbar id="snack-q-bar" closeable></md-snackbar>`}
+<awc-snackbar id="snack-q-bar" closeable></awc-snackbar>`}
   script={`
     var bar = root.querySelector('#snack-q-bar');
     var log = root.querySelector('#snack-q-log');
@@ -224,7 +224,7 @@ appear. Every framework tab below keeps a ref and calls `show()`.
     });
   `}
   label="One element, three queued messages"
-  htmlCode={`<md-snackbar id="bar" closeable></md-snackbar>
+  htmlCode={`<awc-snackbar id="bar" closeable></awc-snackbar>
 
 <script type="module">
   import '@awc-ui/core/define';
@@ -247,7 +247,7 @@ appear. Every framework tab below keeps a ref and calls `show()`.
 import { useCallback, useRef, useState } from 'react';
 
 export function Toaster() {
-  const bar = useRef<HTMLMdSnackbarElement>(null);
+  const bar = useRef<HTMLAwcSnackbarElement>(null);
   const queue = useRef<string[]>([]);
   const [message, setMessage] = useState('');
 
@@ -285,12 +285,12 @@ export function Toaster() {
 @Component({
   selector: 'app-toaster',
   template: \`
-    <md-snackbar #bar [message]="message" closeable
-                 (mdClose)="onClose()"></md-snackbar>
+    <awc-snackbar #bar [message]="message" closeable
+                 (mdClose)="onClose()"></awc-snackbar>
   \`,
 })
 export class ToasterComponent {
-  @ViewChild('bar') bar!: ElementRef<HTMLMdSnackbarElement>;
+  @ViewChild('bar') bar!: ElementRef<HTMLAwcSnackbarElement>;
   message = '';
   private queue: string[] = [];
 
@@ -316,7 +316,7 @@ export class ToasterComponent {
 import { nextTick, ref } from 'vue';
 import '@awc-ui/core/define';
 
-const bar = ref<HTMLMdSnackbarElement | null>(null);
+const bar = ref<HTMLAwcSnackbarElement | null>(null);
 const message = ref('');
 const queue: string[] = [];
 
@@ -341,13 +341,13 @@ function onClose() {
 </script>
 
 <template>
-  <md-snackbar ref="bar" :message="message" closeable @mdClose="onClose" />
+  <awc-snackbar ref="bar" :message="message" closeable @mdClose="onClose" />
 </template>`}
   svelte={`<script lang="ts">
   import { tick } from 'svelte';
   import '@awc-ui/core/define';
 
-  let bar: HTMLMdSnackbarElement;
+  let bar: HTMLAwcSnackbarElement;
   let message = '';
   const queue: string[] = [];
 
@@ -371,7 +371,7 @@ function onClose() {
   }
 </script>
 
-<md-snackbar bind:this={bar} {message} closeable on:mdClose={onClose} />`}
+<awc-snackbar bind:this={bar} {message} closeable on:mdClose={onClose} />`}
 />
 
 ## Events
@@ -414,9 +414,9 @@ All three events **bubble** and are **composed**, so one delegated listener on a
 ancestor catches every snackbar on the page.
 
 <ComponentDemo
-  html={`<md-button variant="filled" id="snack-ev-show">Archive message</md-button>
+  html={`<awc-button variant="filled" id="snack-ev-show">Archive message</awc-button>
 <output id="snack-ev-log" style="display:block; margin-block-start:16px; min-block-size:4.4em; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Press Archive message, then press Undo, close it, or let it time out.</output>
-<md-snackbar id="snack-ev-bar" message="Message archived" action="Undo" closeable></md-snackbar>`}
+<awc-snackbar id="snack-ev-bar" message="Message archived" action="Undo" closeable></awc-snackbar>`}
   script={`
     var bar = root.querySelector('#snack-ev-bar');
     var log = root.querySelector('#snack-ev-log');
@@ -448,8 +448,8 @@ ancestor catches every snackbar on the page.
     });
   `}
   label="Event log — press Undo, close it, or let it time out"
-  htmlCode={`<md-button variant="filled" id="show">Archive message</md-button>
-<md-snackbar id="bar" message="Message archived" action="Undo" closeable></md-snackbar>
+  htmlCode={`<awc-button variant="filled" id="show">Archive message</awc-button>
+<awc-snackbar id="bar" message="Message archived" action="Undo" closeable></awc-snackbar>
 
 <script type="module">
   import '@awc-ui/core/define';
@@ -472,7 +472,7 @@ ancestor catches every snackbar on the page.
 import { useRef } from 'react';
 
 export function ArchiveToast() {
-  const bar = useRef<HTMLMdSnackbarElement>(null);
+  const bar = useRef<HTMLAwcSnackbarElement>(null);
 
   return (
     <>
@@ -500,9 +500,9 @@ export function ArchiveToast() {
 @Component({
   selector: 'app-archive-toast',
   template: \`
-    <md-button variant="filled" (click)="bar.show()">Archive message</md-button>
+    <awc-button variant="filled" (click)="bar.show()">Archive message</awc-button>
 
-    <md-snackbar
+    <awc-snackbar
       #bar
       message="Message archived"
       action="Undo"
@@ -510,11 +510,11 @@ export function ArchiveToast() {
       (mdOpen)="onOpen()"
       (mdAction)="bar.hide('action')"
       (mdClose)="onClose($event)"
-    ></md-snackbar>
+    ></awc-snackbar>
   \`,
 })
 export class ArchiveToastComponent {
-  @ViewChild('bar') barRef!: ElementRef<HTMLMdSnackbarElement>;
+  @ViewChild('bar') barRef!: ElementRef<HTMLAwcSnackbarElement>;
 
   onOpen() {
     console.log('shown');
@@ -529,7 +529,7 @@ export class ArchiveToastComponent {
 import { ref } from 'vue';
 import '@awc-ui/core/define';
 
-const bar = ref<HTMLMdSnackbarElement | null>(null);
+const bar = ref<HTMLAwcSnackbarElement | null>(null);
 
 function onClose(e: CustomEvent<{ reason: 'auto' | 'action' | 'close' }>) {
   if (e.detail.reason === 'action') undoArchive();
@@ -538,9 +538,9 @@ function onClose(e: CustomEvent<{ reason: 'auto' | 'action' | 'close' }>) {
 </script>
 
 <template>
-  <md-button variant="filled" @click="bar?.show()">Archive message</md-button>
+  <awc-button variant="filled" @click="bar?.show()">Archive message</awc-button>
 
-  <md-snackbar
+  <awc-snackbar
     ref="bar"
     message="Message archived"
     action="Undo"
@@ -553,7 +553,7 @@ function onClose(e: CustomEvent<{ reason: 'auto' | 'action' | 'close' }>) {
   svelte={`<script lang="ts">
   import '@awc-ui/core/define';
 
-  let bar: HTMLMdSnackbarElement;
+  let bar: HTMLAwcSnackbarElement;
 
   function onClose(e: CustomEvent<{ reason: 'auto' | 'action' | 'close' }>) {
     if (e.detail.reason === 'action') undoArchive();
@@ -561,9 +561,9 @@ function onClose(e: CustomEvent<{ reason: 'auto' | 'action' | 'close' }>) {
   }
 </script>
 
-<md-button variant="filled" on:click={() => bar.show()}>Archive message</md-button>
+<awc-button variant="filled" on:click={() => bar.show()}>Archive message</awc-button>
 
-<md-snackbar
+<awc-snackbar
   bind:this={bar}
   message="Message archived"
   action="Undo"
@@ -578,7 +578,7 @@ Wired against a real list — hold the pending row, and reverse it only when the
 close reason is `action`:
 
 <TechnologyTabs
-  html={`<md-snackbar id="bar" action="Undo" position="bottom-start"></md-snackbar>
+  html={`<awc-snackbar id="bar" action="Undo" position="bottom-start"></awc-snackbar>
 
 <script type="module">
   const bar = document.getElementById('bar');
@@ -604,7 +604,7 @@ close reason is `action`:
 import { useRef, useState } from 'react';
 
 export function ArchiveToast() {
-  const bar = useRef<HTMLMdSnackbarElement>(null);
+  const bar = useRef<HTMLAwcSnackbarElement>(null);
   const [pending, setPending] = useState<Item | null>(null);
 
   function archive(item: Item) {
@@ -633,9 +633,9 @@ export function ArchiveToast() {
 @Component({
   selector: 'app-archive-toast',
   template: \`
-    <md-snackbar #bar message="Message archived" action="Undo"
+    <awc-snackbar #bar message="Message archived" action="Undo"
                  position="bottom-start" (mdAction)="onAction()"
-                 (mdClose)="onClose($event)"></md-snackbar>
+                 (mdClose)="onClose($event)"></awc-snackbar>
   \`,
 })
 export class ArchiveToastComponent {
@@ -680,7 +680,7 @@ function onClose(e: CustomEvent<{ reason: 'auto' | 'action' | 'close' }>) {
 </script>
 
 <template>
-  <md-snackbar
+  <awc-snackbar
     ref="bar"
     message="Message archived"
     action="Undo"
@@ -706,7 +706,7 @@ function onClose(e: CustomEvent<{ reason: 'auto' | 'action' | 'close' }>) {
   }
 </script>
 
-<md-snackbar
+<awc-snackbar
   bind:this={bar}
   message="Message archived"
   action="Undo"
@@ -750,10 +750,10 @@ timer to pause (it sets `auto-hide="false"`), so use it to hear `role="alert"`
 interrupt instead.
 
 <ComponentDemo
-  html={`<md-button variant="filled" onclick="document.getElementById('snack-a11y-polite').show()">polite (role=status)</md-button>
-<md-button variant="outlined" onclick="document.getElementById('snack-a11y-assertive').show()">assertive (role=alert)</md-button>
-<md-snackbar id="snack-a11y-polite" message="Draft saved" action="Undo" closeable dismiss-label="Dismiss"></md-snackbar>
-<md-snackbar id="snack-a11y-assertive" message="No connection" action="Retry" closeable politeness="assertive" auto-hide="false" dismiss-label="Dismiss notification"></md-snackbar>`}
+  html={`<awc-button variant="filled" onclick="document.getElementById('snack-a11y-polite').show()">polite (role=status)</awc-button>
+<awc-button variant="outlined" onclick="document.getElementById('snack-a11y-assertive').show()">assertive (role=alert)</awc-button>
+<awc-snackbar id="snack-a11y-polite" message="Draft saved" action="Undo" closeable dismiss-label="Dismiss"></awc-snackbar>
+<awc-snackbar id="snack-a11y-assertive" message="No connection" action="Retry" closeable politeness="assertive" auto-hide="false" dismiss-label="Dismiss notification"></awc-snackbar>`}
   label="Keyboard and screen-reader behaviour — hover to pause, Escape to close"
 />
 
@@ -771,7 +771,7 @@ nothing else in the markup changes:
 
 ```html
 <div dir="rtl">
-  <md-snackbar position="bottom-start" message="…" closeable></md-snackbar>
+  <awc-snackbar position="bottom-start" message="…" closeable></awc-snackbar>
 </div>
 ```
 
@@ -784,13 +784,13 @@ Press both and watch the corners swap — `bottom-start` is bottom-left under
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="display:flex;flex-wrap:wrap;gap:12px;">
-    <md-button variant="filled" onclick="document.getElementById('snack-rtl-a').show()">bottom-start</md-button>
-    <md-snackbar id="snack-rtl-a" position="bottom-start" message="dir=ltr — this lands bottom-left" closeable></md-snackbar>
+    <awc-button variant="filled" onclick="document.getElementById('snack-rtl-a').show()">bottom-start</awc-button>
+    <awc-snackbar id="snack-rtl-a" position="bottom-start" message="dir=ltr — this lands bottom-left" closeable></awc-snackbar>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex;flex-wrap:wrap;gap:12px;">
-    <md-button variant="filled" onclick="document.getElementById('snack-rtl-b').show()">bottom-start</md-button>
-    <md-snackbar id="snack-rtl-b" position="bottom-start" message="dir=rtl — this lands bottom-right" closeable></md-snackbar>
+    <awc-button variant="filled" onclick="document.getElementById('snack-rtl-b').show()">bottom-start</awc-button>
+    <awc-snackbar id="snack-rtl-b" position="bottom-start" message="dir=rtl — this lands bottom-right" closeable></awc-snackbar>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -807,17 +807,17 @@ look identical in both directions. Both rows below are inside `dir="rtl"`.
   html={`<div dir="rtl" style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">mirrors</span>
   <div style="display:flex;flex-wrap:wrap;gap:12px;">
-    <md-button variant="filled" onclick="document.getElementById('snack-rtl-start').show()">start</md-button>
-    <md-button variant="filled" onclick="document.getElementById('snack-rtl-end').show()">end</md-button>
-    <md-snackbar id="snack-rtl-start" position="start" message="position=start — inline start, so the right edge here" closeable></md-snackbar>
-    <md-snackbar id="snack-rtl-end" position="end" message="position=end — inline end, so the left edge here" closeable></md-snackbar>
+    <awc-button variant="filled" onclick="document.getElementById('snack-rtl-start').show()">start</awc-button>
+    <awc-button variant="filled" onclick="document.getElementById('snack-rtl-end').show()">end</awc-button>
+    <awc-snackbar id="snack-rtl-start" position="start" message="position=start — inline start, so the right edge here" closeable></awc-snackbar>
+    <awc-snackbar id="snack-rtl-end" position="end" message="position=end — inline end, so the left edge here" closeable></awc-snackbar>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">neutral</span>
   <div style="display:flex;flex-wrap:wrap;gap:12px;">
-    <md-button variant="outlined" onclick="document.getElementById('snack-rtl-bottom').show()">bottom</md-button>
-    <md-button variant="outlined" onclick="document.getElementById('snack-rtl-center').show()">center</md-button>
-    <md-snackbar id="snack-rtl-bottom" position="bottom" message="position=bottom — centred, identical in both directions" closeable></md-snackbar>
-    <md-snackbar id="snack-rtl-center" position="center" message="position=center — centred, identical in both directions" closeable></md-snackbar>
+    <awc-button variant="outlined" onclick="document.getElementById('snack-rtl-bottom').show()">bottom</awc-button>
+    <awc-button variant="outlined" onclick="document.getElementById('snack-rtl-center').show()">center</awc-button>
+    <awc-snackbar id="snack-rtl-bottom" position="bottom" message="position=bottom — centred, identical in both directions" closeable></awc-snackbar>
+    <awc-snackbar id="snack-rtl-center" position="center" message="position=center — centred, identical in both directions" closeable></awc-snackbar>
   </div>
 </div>`}
   label="Logical positions mirror, centred ones do not"
@@ -834,35 +834,35 @@ stops, because 288px is the floor.
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
   <div style="display:flex;flex-wrap:wrap;gap:12px;">
-    <md-button variant="filled" onclick="document.getElementById('snack-d0').show()">show</md-button>
-    <md-snackbar id="snack-d0" density="0" message="Message archived at density 0" action="Undo" closeable></md-snackbar>
+    <awc-button variant="filled" onclick="document.getElementById('snack-d0').show()">show</awc-button>
+    <awc-snackbar id="snack-d0" density="0" message="Message archived at density 0" action="Undo" closeable></awc-snackbar>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
   <div style="display:flex;flex-wrap:wrap;gap:12px;">
-    <md-button variant="outlined" onclick="document.getElementById('snack-d1').show()">show</md-button>
-    <md-snackbar id="snack-d1" density="-1" message="Message archived at density -1" action="Undo" closeable></md-snackbar>
+    <awc-button variant="outlined" onclick="document.getElementById('snack-d1').show()">show</awc-button>
+    <awc-snackbar id="snack-d1" density="-1" message="Message archived at density -1" action="Undo" closeable></awc-snackbar>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
   <div style="display:flex;flex-wrap:wrap;gap:12px;">
-    <md-button variant="outlined" onclick="document.getElementById('snack-d2').show()">show</md-button>
-    <md-snackbar id="snack-d2" density="-2" message="Message archived at density -2" action="Undo" closeable></md-snackbar>
+    <awc-button variant="outlined" onclick="document.getElementById('snack-d2').show()">show</awc-button>
+    <awc-snackbar id="snack-d2" density="-2" message="Message archived at density -2" action="Undo" closeable></awc-snackbar>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
   <div style="display:flex;flex-wrap:wrap;gap:12px;">
-    <md-button variant="outlined" onclick="document.getElementById('snack-d3').show()">show</md-button>
-    <md-snackbar id="snack-d3" density="-3" message="Message archived at density -3" action="Undo" closeable></md-snackbar>
+    <awc-button variant="outlined" onclick="document.getElementById('snack-d3').show()">show</awc-button>
+    <awc-snackbar id="snack-d3" density="-3" message="Message archived at density -3" action="Undo" closeable></awc-snackbar>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
   <div style="display:flex;flex-wrap:wrap;gap:12px;">
-    <md-button variant="outlined" onclick="document.getElementById('snack-d4').show()">show</md-button>
-    <md-snackbar id="snack-d4" density="-4" message="Message archived at density -4" action="Undo" closeable></md-snackbar>
+    <awc-button variant="outlined" onclick="document.getElementById('snack-d4').show()">show</awc-button>
+    <awc-snackbar id="snack-d4" density="-4" message="Message archived at density -4" action="Undo" closeable></awc-snackbar>
   </div>
 </div>`}
   label="Density 0 through -4 — one at a time, surface and text both taper"
 />
 
 :::caution[The close target stops shrinking at `-2`]
-`closeable` puts an `md-icon-button` in the surface, and it tapers to a floor:
+`closeable` puts an `awc-icon-button` in the surface, and it tapers to a floor:
 **40 → 36 → 32px** across `0`, `-1`, `-2`, and `-3` / `-4` are pixel-identical to
 `-2`. So the smallest touch target is already reached at `-2` — measure it there,
 not at `-4`. 32px is under the 48×48px guidance in
@@ -879,10 +879,10 @@ names `-4` for itself and shrinks past its ancestor while still mirroring.
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-1" style="display:flex;flex-wrap:wrap;gap:12px;">
-  <md-button variant="filled" onclick="document.getElementById('snack-dd-a').show()">inherits -1</md-button>
-  <md-button variant="outlined" onclick="document.getElementById('snack-dd-b').show()">local -4</md-button>
-  <md-snackbar id="snack-dd-a" position="bottom-start" message="dir=rtl, inherited density -1" action="Undo" closeable></md-snackbar>
-  <md-snackbar id="snack-dd-b" position="top-start" density="-4" message="dir=rtl, local density -4" action="Undo" closeable></md-snackbar>
+  <awc-button variant="filled" onclick="document.getElementById('snack-dd-a').show()">inherits -1</awc-button>
+  <awc-button variant="outlined" onclick="document.getElementById('snack-dd-b').show()">local -4</awc-button>
+  <awc-snackbar id="snack-dd-a" position="bottom-start" message="dir=rtl, inherited density -1" action="Undo" closeable></awc-snackbar>
+  <awc-snackbar id="snack-dd-b" position="top-start" density="-4" message="dir=rtl, local density -4" action="Undo" closeable></awc-snackbar>
 </div>`}
   label="dir=rtl with data-density=-1, and one snackbar overriding to -4"
 />
@@ -916,8 +916,8 @@ switches all three at once.
 | `--md-snackbar-min-width` / `--md-snackbar-max-width` | Width bounds | `288px` / `568px` |
 
 <ComponentDemo
-  html={`<md-button variant="filled" onclick="document.getElementById('snack-themed').show()">Themed snackbar</md-button>
-<md-snackbar id="snack-themed" message="Wider, squared, error-toned" action="Undo" closeable style="--md-snackbar-container-color: var(--md-sys-color-error); --md-snackbar-message-color: var(--md-sys-color-on-error); --md-snackbar-action-color: var(--md-sys-color-on-error); --md-snackbar-close-color: var(--md-sys-color-on-error); --md-snackbar-container-shape: 2px; --md-snackbar-max-width: 560px;"></md-snackbar>`}
+  html={`<awc-button variant="filled" onclick="document.getElementById('snack-themed').show()">Themed snackbar</awc-button>
+<awc-snackbar id="snack-themed" message="Wider, squared, error-toned" action="Undo" closeable style="--md-snackbar-container-color: var(--md-sys-color-error); --md-snackbar-message-color: var(--md-sys-color-on-error); --md-snackbar-action-color: var(--md-sys-color-on-error); --md-snackbar-close-color: var(--md-sys-color-on-error); --md-snackbar-container-shape: 2px; --md-snackbar-max-width: 560px;"></awc-snackbar>`}
   label="Themed instance"
   storyId="communication-snackbar--custom-css"
 />
@@ -944,14 +944,14 @@ the surface, type style on the message, spacing between the controls:
   #snack-parts::part(message) { font-style: italic; }
   #snack-parts::part(actions) { gap: 16px; }
 </style>
-<md-button variant="filled" onclick="document.getElementById('snack-parts').show()">Styled parts</md-button>
-<md-snackbar id="snack-parts" message="Styled with ::part()" action="Nice" closeable></md-snackbar>`}
+<awc-button variant="filled" onclick="document.getElementById('snack-parts').show()">Styled parts</awc-button>
+<awc-snackbar id="snack-parts" message="Styled with ::part()" action="Nice" closeable></awc-snackbar>`}
   label="::part() overrides"
   storyId="communication-snackbar--css-parts"
 />
 
 ```css
-md-snackbar::part(message) {
+awc-snackbar::part(message) {
   letter-spacing: 0.25px;
 }
 ```
@@ -962,13 +962,13 @@ legible, but M3 warns against significantly altering the container shape.
 
 ## Related
 
-[`md-dialog`](/components/dialog/) ·
-[`md-tooltip`](/components/tooltip/) ·
-[`md-button`](/components/button/) ·
-[`md-icon-button`](/components/icon-button/) ·
-[`md-bottom-sheet`](/components/bottom-sheet/) ·
-[`md-progress-indicator`](/components/progress-indicator/)
+[`awc-dialog`](/components/dialog/) ·
+[`awc-tooltip`](/components/tooltip/) ·
+[`awc-button`](/components/button/) ·
+[`awc-icon-button`](/components/icon-button/) ·
+[`awc-bottom-sheet`](/components/bottom-sheet/) ·
+[`awc-progress-indicator`](/components/progress-indicator/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-snackbar" />
+<LLMContext tag="awc-snackbar" />

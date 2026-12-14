@@ -49,7 +49,7 @@ export function PostScreen({ postId }: { postId: string }) {
   /*
    * `mdInput` THROUGH A REF, NOT `onInput` AS A JSX PROP.
    *
-   * React's `onInput` binds the NATIVE input event, and `md-text-field` reports
+   * React's `onInput` binds the NATIVE input event, and `awc-text-field` reports
    * through a custom `mdInput` whose detail IS the bare string. The two never
    * met: the draft stayed empty, the Post button stayed soft-disabled, and
    * nothing threw — the field simply did not work. Found by
@@ -102,7 +102,7 @@ export function PostScreen({ postId }: { postId: string }) {
 
             <div className="row">
               {post.topics.map((id) => (
-                <md-chip
+                <awc-chip
                   key={id}
                   variant="assist"
                   appearance="outlined"
@@ -164,7 +164,7 @@ export function PostScreen({ postId }: { postId: string }) {
                 <p>{t('social.empty.commentsHint')}</p>
               </div>
             ) : (
-              <md-list
+              <awc-list
                 label={t('social.panel.comments')}
                 interaction-mode="multi-action"
                 list-style="segmented"
@@ -174,10 +174,10 @@ export function PostScreen({ postId }: { postId: string }) {
                   const parent = comment.replyToId ? getCommentById(comment.replyToId) : null;
                   const parentAuthor = parent ? getPersonById(parent.authorId) : null;
                   return (
-                    <md-list-item
+                    <awc-list-item
                       key={comment.id}
                       /* A reply is indented from a data attribute rather than a
-                         nested list: `md-list` inside `md-list` gives a screen
+                         nested list: `awc-list` inside `awc-list` gives a screen
                          reader a second list to escape, and the thread is only
                          ever one level deep — the fixture asserts it. */
                       data-reply={comment.replyToId ? '' : undefined}
@@ -223,12 +223,12 @@ export function PostScreen({ postId }: { postId: string }) {
                           <span className="visually-hidden">{t('social.count.likes')}</span>
                         </span>
                       </span>
-                    </md-list-item>
+                    </awc-list-item>
                   );
                 })}
 
                 {added.map((body, index) => (
-                  <md-list-item
+                  <awc-list-item
                     key={`added-${index}`}
                     data-mine=""
                     headline={t('social.common.you')}
@@ -238,9 +238,9 @@ export function PostScreen({ postId }: { postId: string }) {
                     <span slot="trailing">
                       <When at={new Date().toISOString()} />
                     </span>
-                  </md-list-item>
+                  </awc-list-item>
                 ))}
-              </md-list>
+              </awc-list>
             )}
 
             {post.commentsDisabled ? null : (
@@ -251,7 +251,7 @@ export function PostScreen({ postId }: { postId: string }) {
                     textarea itself — `multiline="fixed"` with `rows` is the
                     other option and is for a box whose size is part of the
                     layout, which the composer's caption is and this is not. */}
-                <md-text-field
+                <awc-text-field
                   ref={draftRef}
                   /*
                    * OUTLINED, not the default filled — and the reason is the
@@ -272,7 +272,7 @@ export function PostScreen({ postId }: { postId: string }) {
                   rows={1}
                   full-width
                 />
-                <md-button
+                <awc-button
                   variant="filled"
                   icon="send"
                   /* Soft-disabled with a stated reason rather than silently
@@ -286,7 +286,7 @@ export function PostScreen({ postId }: { postId: string }) {
                   }}
                 >
                   {t('social.action.post')}
-                </md-button>
+                </awc-button>
               </div>
             )}
           </Panel>

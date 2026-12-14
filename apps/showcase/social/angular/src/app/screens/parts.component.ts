@@ -63,18 +63,18 @@ import {
   styles: ':host { display: contents; }',
   template: `
     <section class="story-rail" [attr.aria-label]="t('social.panel.stories')">
-      <md-icon-button
+      <awc-icon-button
         class="story-rail__nav story-rail__nav--prev"
         icon="chevron_left"
         [attr.aria-label]="t('social.action.previous')"
         [attr.soft-disabled]="atStart ? '' : null"
         (mdClick)="page(false)"
-      ></md-icon-button>
+      ></awc-icon-button>
 
       <div #scroller class="story-rail__scroller" (scroll)="measure()">
         @for (ring of rings; track ring.person.id) {
           <div class="story">
-            <awc-avatar [person]="ring.person" size="medium" [ring]="!ring.self" />
+            <awc-showcase-avatar [person]="ring.person" size="medium" [ring]="!ring.self" />
             <span class="story__name">{{
               ring.self ? t('social.hint.yourStory') : ring.person.handle
             }}</span>
@@ -82,13 +82,13 @@ import {
         }
       </div>
 
-      <md-icon-button
+      <awc-icon-button
         class="story-rail__nav story-rail__nav--next"
         icon="chevron_right"
         [attr.aria-label]="t('social.action.next')"
         [attr.soft-disabled]="atEnd ? '' : null"
         (mdClick)="page(true)"
-      ></md-icon-button>
+      ></awc-icon-button>
     </section>
   `,
 })
@@ -168,7 +168,7 @@ export class StoryRailComponent extends ShowcaseComponent {
              invalid HTML that a framework builds without complaint and a screen
              reader reads as two overlapping links. -->
         <a class="post-card__author" [routerLink]="appPath(route.person(item.author.handle))">
-          <awc-avatar [person]="item.author" size="small" [ring]="true" />
+          <awc-showcase-avatar [person]="item.author" size="small" [ring]="true" />
           <span class="post-card__names">
             <awc-person-name [person]="item.author" />
             @if (item.post.locationKey) {
@@ -305,7 +305,7 @@ export class PostCardComponent extends ShowcaseComponent {
   template: `
     <awc-panel>
       <div class="profile-head">
-        <awc-avatar [person]="summary.person" size="large" [ring]="true" />
+        <awc-showcase-avatar [person]="summary.person" size="large" [ring]="true" />
 
         <div class="profile-head__text">
           <div class="profile-head__names">
@@ -354,13 +354,13 @@ export class PostCardComponent extends ShowcaseComponent {
         <div class="row">
           <span class="muted">{{ t('social.panel.topics') }}</span>
           @for (topic of summary.topTopics; track topic.id) {
-            <md-chip
+            <awc-chip
               variant="assist"
               appearance="outlined"
               color="secondary"
               [attr.icon]="topic.icon"
               [attr.label]="t(topic.labelKey)"
-            ></md-chip>
+            ></awc-chip>
           }
         </div>
       }

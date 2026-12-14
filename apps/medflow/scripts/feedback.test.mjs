@@ -38,7 +38,7 @@ class Element {
       );
   }
   querySelector() {
-    return this.childNodes.find((child) => child.localName === "md-button");
+    return this.childNodes.find((child) => child.localName === "awc-button");
   }
 }
 const installDOM = () => {
@@ -57,7 +57,7 @@ const deferred = () => {
 test("pending form action blocks duplicate submits and restores button state only after completion", async () => {
   installDOM();
   const form = new Element("form"),
-    button = new Element("md-button", "Save case");
+    button = new Element("awc-button", "Save case");
   form.append(button);
   button.setAttribute("aria-label", "Save this case");
   const work = deferred();
@@ -70,7 +70,7 @@ test("pending form action blocks duplicate submits and restores button state onl
   assert.equal(button.loading, true);
   assert.equal(button.getAttribute("aria-label"), "Updating case view…");
   assert.equal(button.childNodes[0].textContent, "Updating case view…");
-  assert.equal(button.childNodes[1].localName, "md-progress-indicator");
+  assert.equal(button.childNodes[1].localName, "awc-progress-indicator");
   assert.deepEqual(
     await runAction(form, "Updating case view…", () => {
       runs++;
@@ -89,7 +89,7 @@ test("pending form action blocks duplicate submits and restores button state onl
 
 test("sync and async errors clean up and allow a retry without changing its error", async () => {
   installDOM();
-  const button = new Element("md-button", "Export");
+  const button = new Element("awc-button", "Export");
   const failure = new Error("failed");
   await assert.rejects(
     runAction(button, "Preparing export…", () => {
@@ -112,7 +112,7 @@ test("sync and async errors clean up and allow a retry without changing its erro
 
 test("icon actions use the native slot and soft-disabled state and restore both", async () => {
   installDOM();
-  const button = new Element("md-icon-button");
+  const button = new Element("awc-icon-button");
   button.setAttribute("aria-label", "Assign");
   const work = deferred();
   const action = runAction(button, "Opening assignment…", () => work.promise);
@@ -128,7 +128,7 @@ test("icon actions use the native slot and soft-disabled state and restore both"
 test("action labels and skeleton announcements use the current language", async () => {
   installDOM();
   setLanguage("ar");
-  const button = new Element("md-button", "تصدير");
+  const button = new Element("awc-button", "تصدير");
   const work = deferred();
   const action = runAction(button, "Preparing export…", () => work.promise);
   assert.equal(button.getAttribute("aria-label"), "جارٍ تجهيز التصدير…");
@@ -146,7 +146,7 @@ test("readiness waits for definitions and real component hydration", async () =>
     hydration = deferred();
   let initialized = false;
   const el = {
-    localName: "md-card",
+    localName: "awc-card",
     componentOnReady() {
       initialized = true;
       return hydration.promise;
@@ -178,7 +178,7 @@ test("readiness waits for definitions and real component hydration", async () =>
 test("failed or stalled components reject so callers can remove skeletons", async () => {
   const root = {
     localName: "main",
-    querySelectorAll: () => [{ localName: "md-card" }],
+    querySelectorAll: () => [{ localName: "awc-card" }],
   };
   await assert.rejects(
     waitForComponents(root, {

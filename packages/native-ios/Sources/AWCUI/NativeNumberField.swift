@@ -5,10 +5,10 @@ import AppKit
 import UIKit
 #endif
 
-// md-number-field: the source composes md-text-field (the input, label, supporting row) with md-icon-button steppers
+// awc-number-field: the source composes awc-text-field (the input, label, supporting row) with awc-icon-button steppers
 // (inline in the trailing slot, or tonal circles split around the field). Intl display/parse via AWCNumberIntl.
 
-/// The five md-number-field hooks (`--md-number-field-*`); the md-text-field hooks pass through to the inner field.
+/// The five awc-number-field hooks (`--md-number-field-*`); the awc-text-field hooks pass through to the inner field.
 public struct AWCNumberFieldAppearance: Equatable, Sendable {
     public let width: Double?, minWidth: Double?, stepperIconSize: Double?, stepperColor: String?, splitStepperSize: Double?
     public init(width: Double? = nil, minWidth: Double? = nil, stepperIconSize: Double? = nil, stepperColor: String? = nil, splitStepperSize: Double? = nil) {
@@ -25,11 +25,11 @@ public struct AWCNumberFieldAppearance: Equatable, Sendable {
               stepperColor: o.stepperColor ?? stepperColor, splitStepperSize: o.splitStepperSize ?? splitStepperSize)
     }
 }
-/// Typed counterpart of md-number-field's `::part(field)` (the inner md-text-field host). Part values come from the outer
-/// tree: the md-text-field hooks declared on the part win over the number field's own (the inline steppers' end padding) and
+/// Typed counterpart of awc-number-field's `::part(field)` (the inner awc-text-field host). Part values come from the outer
+/// tree: the awc-text-field hooks declared on the part win over the number field's own (the inline steppers' end padding) and
 /// over hooks inherited from outside; its background and opacity paint the whole inner field box (container and support row).
 public struct AWCNumberFieldPartAppearance: Equatable, Sendable {
-    /// md-text-field hooks (`--md-text-field-*`) declared on `::part(field)`.
+    /// awc-text-field hooks (`--md-text-field-*`) declared on `::part(field)`.
     public let field: AWCTextFieldAppearance?
     /// `::part(field) { background-color; opacity }`.
     public let fieldBackgroundColor: String?, fieldOpacity: Double?
@@ -82,15 +82,15 @@ private struct AWCNumberFieldControllerModifier: ViewModifier {
     func body(content: Content) -> some View { var c = controllers; c[id ?? ""] = controller; return content.environment(\.awcNumberFieldControllers, c) }
 }
 public extension View {
-    /// md-number-field hook values for descendant number fields, or for the one with node id `id`.
+    /// awc-number-field hook values for descendant number fields, or for the one with node id `id`.
     func awcNumberFieldAppearance(_ value: AWCNumberFieldAppearance, for id: String? = nil) -> some View { modifier(AWCNumberFieldAppearanceModifier(value: value, id: id)) }
     /// Attaches `controller` to the number field with node id `id` (every descendant number field without an id).
     func awcNumberFieldController(_ controller: AWCNumberFieldController, for id: String? = nil) -> some View { modifier(AWCNumberFieldControllerModifier(controller: controller, id: id)) }
-    /// md-number-field `::part(field)` values for descendant number fields, or for the one with node id `id`.
+    /// awc-number-field `::part(field)` values for descendant number fields, or for the one with node id `id`.
     func awcNumberFieldPartAppearance(_ value: AWCNumberFieldPartAppearance, for id: String? = nil) -> some View { modifier(AWCNumberFieldPartAppearanceModifier(value: value, id: id)) }
 }
 
-/// Native counterparts of md-number-field's methods: setFocus, select, stepUp, stepDown, getValidity, checkValidity,
+/// Native counterparts of awc-number-field's methods: setFocus, select, stepUp, stepDown, getValidity, checkValidity,
 /// reportValidity, setCustomValidity.
 @MainActor public final class AWCNumberFieldController {
     weak var runtime: AWCNumberFieldRuntime?
@@ -172,7 +172,7 @@ struct AWCNativeNumberField: View {
         if let min = model.min, min >= 0, !fractional { return "numeric" }
         return "decimal"
     }
-    // Density-tapered metrics (md-number-field.css §1).
+    // Density-tapered metrics (awc-number-field.css §1).
     private var stepperIcon: Double { appearance.stepperIconSize ?? max(14, 20 + scale) }
     private var inlineStepper: Double { max(20, 28 + scale * 2) }
     private var splitStepper: Double { appearance.splitStepperSize ?? max(32, 40 + scale * 4) }
@@ -217,7 +217,7 @@ struct AWCNativeNumberField: View {
     }
     private func inspected(_ m: AWCNumberFieldModel) -> some View {
         let metrics = hostMetrics
-        return sized(m).awcInspect(nodeID: node.id, name: "md-number-field") { _ in metrics }
+        return sized(m).awcInspect(nodeID: node.id, name: "awc-number-field") { _ in metrics }
     }
     private func lifecycle(_ m: AWCNumberFieldModel) -> some View {
         let formatKey: String = m.locale + "|" + m.formatJSON
@@ -264,7 +264,7 @@ struct AWCNativeNumberField: View {
         p["inputMode"] = .string(inputMode); p["autocomplete"] = .string("off"); p["spellcheck"] = .bool(false)
         if let d = m.density { p["density"] = .number(d) }
         if !m.ariaLabel.isEmpty { p["aria-label"] = .string(m.ariaLabel) }
-        let inner = AWCNode(id: node.id, tag: "md-text-field", properties: p)
+        let inner = AWCNode(id: node.id, tag: "awc-text-field", properties: p)
         var hooks = AWCFieldHooks()
         hooks.controller = controller?.field ?? fallbackField
         hooks.accept = { old, new in accept(old, new) }
@@ -310,7 +310,7 @@ struct AWCNativeNumberField: View {
                 #endif
             }
         let metrics: [String: AWCValue] = ["disabled": .bool(off), "label": .string(dir > 0 ? m.incrementLabel : m.decrementLabel)]
-        return child(AWCNode(id: "\(node.id)-\(kind)", tag: "md-icon-button", properties: props), { _ in })
+        return child(AWCNode(id: "\(node.id)-\(kind)", tag: "awc-icon-button", properties: props), { _ in })
             .awcIconButtonAppearance(look)
             .simultaneousGesture(press)
             // S71-04: the composed icon button exposed AppKit's extra action set (AXDelete...) in some processes; the

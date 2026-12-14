@@ -6,7 +6,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** md-list-item.css cascade rules resolved by NativeListItemStyle (values measured in Chrome, web-oracle paint/states). */
+/** awc-list-item.css cascade rules resolved by NativeListItemStyle (values measured in Chrome, web-oracle paint/states). */
 class NativeListStyleTest {
     private val tokens=AWCGeneratedTokens.light
     private fun style(p:Map<String,Any?> = emptyMap(),ctx:NativeListItemContext?=NativeListItemContext(hostList=true),inline:AWCListItemAppearance=AWCListItemAppearance(),

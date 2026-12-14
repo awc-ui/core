@@ -11,11 +11,11 @@ const t = useT();
        write `selected="false"`, which the Svelte port omits entirely. Two
        builds would then disagree on the DOM for a chip that is simply not
        chosen. -->
-  <md-chip
+  <awc-chip
     variant="filter"
     appearance="outlined"
     :data-topic="id"
     :selected="selected || undefined"
     :label="t(`social.topic.${id}`)"
-  ></md-chip>
+  ></awc-chip>
 </template>

@@ -2,13 +2,13 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const route = '/md-tab-panels-preview';
-const childAsset = /\/core\/components\/md-tab-panel(?:[.][^/.]+)?[.]js$/;
-const shell = page => page.locator('awc-shell[data-awc-kind=md-tabs]').first();
-const tabs = page => shell(page).locator('md-tabs');
+const childAsset = /\/core\/components\/awc-tab-panel(?:[.][^/.]+)?[.]js$/;
+const shell = page => page.locator('awc-shell[data-awc-kind=awc-tabs]').first();
+const tabs = page => shell(page).locator('awc-tabs');
 const panels = page => shell(page).locator('[data-awc-tab-panels]');
 const selected = page => page.getByTestId('selected');
-const summary = page => tabs(page).locator('md-tab[label=Summary]');
-const archive = page => tabs(page).locator('md-tab[label=Archive]');
+const summary = page => tabs(page).locator('awc-tab[label=Summary]');
+const archive = page => tabs(page).locator('awc-tab[label=Archive]');
 const fire = (page, name) => page.getByRole('button', { name, exact: true }).evaluate(button => button.click());
 
 async function usingPage(browser, body, options = {}) {
@@ -48,7 +48,7 @@ scenario('Native handoff blocks input until the ordered panels are ready', engin
       await expect(selected(page)).toHaveText('0');
     } finally { release(); }
 
-    await expect(panels(page).locator('md-tab-panel[active]')).toHaveText('<b>Summary text</b>');
+    await expect(panels(page).locator('awc-tab-panel[active]')).toHaveText('<b>Summary text</b>');
     await expect(shell(page)).not.toHaveAttribute('inert');
     await archive(page).click();
     await expect(selected(page)).toHaveText('2');
@@ -58,7 +58,7 @@ scenario('Native handoff blocks input until the ordered panels are ready', engin
 scenario('A native panel without a Core readout cannot make Tabs attached', engines, ({ browser }, testInfo) => {
   testInfo.setTimeout(60_000);
   return usingPage(browser, async page => {
-    await page.addInitScript(() => customElements.define('md-tab-panel', class extends HTMLElement {}));
+    await page.addInitScript(() => customElements.define('awc-tab-panel', class extends HTMLElement {}));
     await page.goto(route);
     const retry = shell(page).getByRole('button', { name: 'Retry' });
     const attached = shell(page).and(page.locator('[data-awc-ready~="attached"]'));
@@ -105,7 +105,7 @@ scenario('Focus follows the selected tab after a native panel hides or is replac
     const external = page.getByRole('button', { name: 'Toggle native panels' });
     await external.focus();
     await fire(page, 'Toggle native panels');
-    await expect(panels(page)).toHaveJSProperty('localName', 'md-tab-panels');
+    await expect(panels(page)).toHaveJSProperty('localName', 'awc-tab-panels');
     await expect(active('Archive')).toBeVisible();
     await expect(external).toBeFocused();
   }));

@@ -23,7 +23,7 @@ for (const mode of ['server', 'wasm', 'auto-cold', 'auto-warm']) {
       const context = await browser.newContext();
       const page = await context.newPage();
       const main = page.locator(lab);
-      const host = main.locator('awc-shell > md-text-field');
+      const host = main.locator('awc-shell > awc-text-field');
       const input = host.locator('input');
       let releaseEarly;
       try {
@@ -55,7 +55,7 @@ for (const mode of ['server', 'wasm', 'auto-cold', 'auto-warm']) {
         }
         if (beforeCore) {
           expect(await page.evaluate(() => ({
-            core: Boolean(customElements.get('md-text-field')),
+            core: Boolean(customElements.get('awc-text-field')),
             early: Boolean(window[Symbol.for('awc.blazor.ownership')]),
           }))).toEqual({ core: false, early: false });
         } else {
@@ -64,9 +64,9 @@ for (const mode of ['server', 'wasm', 'auto-cold', 'auto-warm']) {
           await page.evaluate(async () => {
             const meta = document.querySelector('meta[name="awc-compat"]');
             const { library } = JSON.parse(meta.content);
-            const asset = new URL(`_content/Awc.Blazor/v/${library}/core/components/md-text-field.js`, document.baseURI);
+            const asset = new URL(`_content/Awc.Blazor/v/${library}/core/components/awc-text-field.js`, document.baseURI);
             const { defineCustomElement } = await import(asset.href);
-            if (!customElements.get('md-text-field')) defineCustomElement();
+            if (!customElements.get('awc-text-field')) defineCustomElement();
           });
           await expect(host).toHaveAttribute('data-awc-motion-ready', '');
           await expect.poll(() => page.evaluate(() => window[Symbol.for('awc.blazor.ownership')]?.installedBy)).toBe('early');
@@ -123,9 +123,9 @@ scenario('MdTextField restores two early drafts and keeps change timing scoped t
     await page.goto('/md-text-field-readiness?provider=browser&ChangeOnBlur=true');
     await page.evaluate(async () => {
       const { library } = JSON.parse(document.querySelector('meta[name="awc-compat"]').content);
-      const asset = new URL(`_content/Awc.Blazor/v/${library}/core/components/md-text-field.js`, document.baseURI);
+      const asset = new URL(`_content/Awc.Blazor/v/${library}/core/components/awc-text-field.js`, document.baseURI);
       const { defineCustomElement } = await import(asset.href);
-      if (!customElements.get('md-text-field')) defineCustomElement();
+      if (!customElements.get('awc-text-field')) defineCustomElement();
     });
 
     const first = page.getByTestId('first-field').locator('awc-shell');
@@ -163,7 +163,7 @@ scenario('MdTextField commits one native clipboard paste made before Core and Bl
     await gateBlazor(page);
     releaseEarly = await gateAsset(page, earlyAsset);
     await page.goto('/md-text-field-binding/server/prerender-on', { waitUntil: 'commit' });
-    const host = page.locator(lab).locator('awc-shell > md-text-field');
+    const host = page.locator(lab).locator('awc-shell > awc-text-field');
     const input = host.locator('input');
     await expect(input).toBeEditable();
     await page.evaluate(() => {
@@ -180,7 +180,7 @@ scenario('MdTextField commits one native clipboard paste made before Core and Bl
     await source.press('ControlOrMeta+a');
     await source.press('ControlOrMeta+c');
     await input.press('ControlOrMeta+a');
-    expect(await page.evaluate(() => Boolean(customElements.get('md-text-field')))).toBe(false);
+    expect(await page.evaluate(() => Boolean(customElements.get('awc-text-field')))).toBe(false);
     await input.press('ControlOrMeta+v');
     await expect(input).toHaveValue('Pasted draft');
     expect(await page.evaluate(() => window.awcPasteWasNative)).toBe(true);
@@ -202,7 +202,7 @@ scenario('MdTextField does not commit an ongoing native IME composition during a
   const page = await context.newPage();
   const session = await context.newCDPSession(page);
   const main = page.locator(lab);
-  const host = main.locator('awc-shell > md-text-field');
+  const host = main.locator('awc-shell > awc-text-field');
   const input = host.locator('input');
   try {
     await gateBlazor(page);
@@ -211,7 +211,7 @@ scenario('MdTextField does not commit an ongoing native IME composition during a
       const setRange = HTMLInputElement.prototype.setSelectionRange;
       HTMLInputElement.prototype.setSelectionRange = function (...args) {
         const result = setRange.apply(this, args);
-        if (this.getRootNode().host?.localName === 'md-text-field') {
+        if (this.getRootNode().host?.localName === 'awc-text-field') {
           window.awcCompositionRanges.push({ args, applied: [this.selectionStart, this.selectionEnd], value: this.value });
         }
         return result;
@@ -221,9 +221,9 @@ scenario('MdTextField does not commit an ongoing native IME composition during a
     await page.evaluate(async () => {
       const meta = document.querySelector('meta[name="awc-compat"]');
       const { library } = JSON.parse(meta.content);
-      const asset = new URL(`_content/Awc.Blazor/v/${library}/core/components/md-text-field.js`, document.baseURI);
+      const asset = new URL(`_content/Awc.Blazor/v/${library}/core/components/awc-text-field.js`, document.baseURI);
       const { defineCustomElement } = await import(asset.href);
-      if (!customElements.get('md-text-field')) defineCustomElement();
+      if (!customElements.get('awc-text-field')) defineCustomElement();
       window.awcCompositionEvents = [];
       for (const type of ['compositionstart', 'compositionend']) {
         document.addEventListener(type, event => window.awcCompositionEvents.push({ type, trusted: event.isTrusted }), true);
@@ -286,9 +286,9 @@ scenario('MdTextField preserves browser address autofill before Blazor attaches'
     await page.goto('/md-text-field-autofill', { waitUntil: 'commit' });
     await page.evaluate(async () => {
       const { library } = JSON.parse(document.querySelector('meta[name="awc-compat"]').content);
-      const url = new URL(`_content/Awc.Blazor/v/${library}/core/components/md-text-field.js`, document.baseURI);
+      const url = new URL(`_content/Awc.Blazor/v/${library}/core/components/awc-text-field.js`, document.baseURI);
       const { defineCustomElement } = await import(url.href);
-      if (!customElements.get('md-text-field')) defineCustomElement();
+      if (!customElements.get('awc-text-field')) defineCustomElement();
     });
     const firstName = page.getByRole('textbox', { name: 'Given name' });
     await expect(firstName).toBeEditable();

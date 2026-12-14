@@ -17,12 +17,12 @@
  *
  * THREE DECISIONS WORTH KNOWING, all of them forced by a component manual:
  *
- *   1. THE SCREEN HAS NO `md-toolbar`. `md-fab-menu`'s manual (and M3) say not
+ *   1. THE SCREEN HAS NO `awc-toolbar`. `awc-fab-menu`'s manual (and M3) say not
  *      to pair a FAB menu with a toolbar or a navigation rail. The screen's
  *      actions therefore live where they belong anyway — the table's filters in
- *      `md-table-toolbar`, the period picker in the chart panel's head — and the
+ *      `awc-table-toolbar`, the period picker in the chart panel's head — and the
  *      quick-actions FAB is rendered ONLY below the rail breakpoint, where
- *      `app.css` takes the rail out of the DOM and `md-navigation-bar` (a FAB's
+ *      `app.css` takes the rail out of the DOM and `awc-navigation-bar` (a FAB's
  *      proper companion) takes its place. Exactly one prominent action exists at
  *      each width: the rail's FAB at desktop, this one on compact.
  *
@@ -34,7 +34,7 @@
  *      (`useTokenColors`); that was a workaround for the series path not
  *      calling the resolver, fixed in the library.
  *
- *   3. THE DONUT IS NOT `<PieChart>`. `md-pie-chart`'s data prop is `data`, not
+ *   3. THE DONUT IS NOT `<PieChart>`. `awc-pie-chart`'s data prop is `data`, not
  *      `series` — it is the one chart in the library that differs — so the shared
  *      wrapper, which assigns `series`, would render an empty ring. `Donut`
  *      below uses `useElementProps` from `elements.tsx`, the same primitive the
@@ -42,7 +42,7 @@
  *
  * THE SKELETON BEAT lives in `../skeletons` now, and `<Screen>` owns the swap
  * for every screen. What stays here is this screen's own SHAPE, because it is
- * the one screen whose opening is not a KPI row and two panels. `md-skeleton` is
+ * the one screen whose opening is not a KPI row and two panels. `awc-skeleton` is
  * for content whose shape is known in advance (§7.2), so the placeholder is the
  * REAL layout — four KPI tiles in the same grid, two panels in the same
  * `grid-wide`, two more in the same `grid-2`, the table and the trail — and
@@ -188,7 +188,7 @@ export function OverviewScreen() {
       crumbs={crumbsFor(pathname)}
       skeleton={<OverviewSkeleton />}
       aside={
-        <md-chip
+        <awc-chip
           variant="assist"
           appearance="outlined"
           icon="groups"
@@ -312,7 +312,7 @@ function KpiRow() {
 
       {/* No sparkline: there is no history behind these two counts in the
           fixture, and drawing a flat line would invent one. `trailing` is a
-          `Count` chip rather than an `md-badge`, which would anchor to the
+          `Count` chip rather than an `awc-badge`, which would anchor to the
           card's corner and be clipped in half — see `bits.tsx`. */}
       <KpiTile
         label={t('wealth.kpi.driftBreaches')}
@@ -370,7 +370,7 @@ function PerformancePanel() {
    *
    * Typed locally because `ChartSeries` in `elements.tsx` models only the four
    * fields the wrappers needed on day one — `dash`, `color` and `symbol` are
-   * real per-series options of `md-line-chart` that it does not carry yet.
+   * real per-series options of `awc-line-chart` that it does not carry yet.
    * Widening it HERE rather than there keeps the shared file out of this
    * screen's diff; the array is built as a variable so the extra field is not
    * an excess property on a fresh literal.
@@ -393,9 +393,9 @@ function PerformancePanel() {
         months: windowReturn.months,
       })}
       actions={
-        <md-segmented-button-set ref={pickerRef} aria-label={title}>
+        <awc-segmented-button-set ref={pickerRef} aria-label={title}>
           {PERIODS.map((period) => (
-            <md-segmented-button
+            <awc-segmented-button
               key={period}
               value={String(period)}
               // `label`, never slotted text: slotted label content is read once
@@ -405,7 +405,7 @@ function PerformancePanel() {
               selected={period === months}
             />
           ))}
-        </md-segmented-button-set>
+        </awc-segmented-button-set>
       }
     >
       {/* The chart carries no `label` of its own — the panel above already says
@@ -425,7 +425,7 @@ function PerformancePanel() {
         summary={t('chart.summary.line', { label: title, count: 2 })}
       />
 
-      <md-divider />
+      <awc-divider />
 
       {/* The numbers the curve is being read for, and the reason the picker is
           not decoration: all three come from `returnWindow()` for the selected
@@ -448,7 +448,7 @@ function PerformancePanel() {
 /* ---------------------------------------------------------------- donut */
 
 /**
- * `md-pie-chart`, wired by hand.
+ * `awc-pie-chart`, wired by hand.
  *
  * The shared chart wrappers assign `series`; this component reads `data`, which
  * is the one place the five charts disagree. `useElementProps` is the same
@@ -490,9 +490,9 @@ function Donut({
   );
 
   return (
-    <md-pie-chart ref={ref} locale={locale} label-plot={t('wealth.chart.plotHint')} {...attributes}>
+    <awc-pie-chart ref={ref} locale={locale} label-plot={t('wealth.chart.plotHint')} {...attributes}>
       <div slot="center">{centre}</div>
-    </md-pie-chart>
+    </awc-pie-chart>
   );
 }
 
@@ -561,7 +561,7 @@ function AllocationPanel() {
 /**
  * One asset class, target against actual, with the drift as a meter.
  *
- * `md-card`, not a `<div>` with a border. The old `.alloc-row` rule hand-rolled
+ * `awc-card`, not a `<div>` with a border. The old `.alloc-row` rule hand-rolled
  * an outlined card — 1px outline-variant, medium corner, surface-container-low
  * — which is exactly what `variant="outlined"` already is, only without the
  * component's density scale, its RTL-safe logical padding, or its state layer.
@@ -570,13 +570,13 @@ function AllocationPanel() {
 function AllocationRowBlock({ row }: { row: AllocationRow }) {
   const t = useT();
   return (
-    <md-card variant="outlined" full-width class="alloc-row">
+    <awc-card variant="outlined" full-width class="alloc-row">
       <div className="alloc-row__head">
         <h3 className="alloc-row__name">{t(row.assetClassKey)}</h3>
         <AllocationChip status={row.status} />
       </div>
 
-      {/* `md-meter`, not `md-progress-indicator`: this is a STATE (how far from
+      {/* `awc-meter`, not `awc-progress-indicator`: this is a STATE (how far from
           target), not an activity. The bar carries the distance and the colour
           carries the band, while the signed text beside the label carries the
           direction — colour is never the only signal. */}
@@ -593,7 +593,7 @@ function AllocationRowBlock({ row }: { row: AllocationRow }) {
           {t('wealth.table.rebalance')} <Signed value={row.rebalanceAmount} compact />
         </span>
       </div>
-    </md-card>
+    </awc-card>
   );
 }
 
@@ -622,13 +622,13 @@ function DriftedRow({ entry }: { entry: DriftedMandate }) {
   const { household, worst } = entry;
 
   return (
-    <md-card variant="outlined" full-width class="alloc-row">
+    <awc-card variant="outlined" full-width class="alloc-row">
       <div className="alloc-row__head">
         <span className="with-dot">
           {/* `label` names it for assistive tech; `name` only supplies the
               initials. A household is not a control and opens nothing, so the
               avatar is presentational beside the link that does. */}
-          <md-avatar name={household.name} label={household.name} size="small" />
+          <awc-avatar name={household.name} label={household.name} size="small" />
           <Drill href={route.household(household.id)}>{household.name}</Drill>
         </span>
         <AllocationChip status={worst.status} />
@@ -645,7 +645,7 @@ function DriftedRow({ entry }: { entry: DriftedMandate }) {
           {t('wealth.allocationStatus.drifted')} <Num value={entry.driftedCount} />
         </span>
       </div>
-    </md-card>
+    </awc-card>
   );
 }
 
@@ -674,7 +674,7 @@ function RebalancePanel() {
       subtitle={t('wealth.panel.rebalanceHint')}
       actions={<Count value={drifted.length} color="warning" />}
     >
-      <md-button-group
+      <awc-button-group
         ref={filterRef}
         class="overview-filters"
         variant="connected"
@@ -684,7 +684,7 @@ function RebalancePanel() {
         size="sm"
       >
         {REBALANCE_FILTERS.map((option) => (
-          <md-button
+          <awc-button
             key={option.value}
             value={option.value}
             icon={option.icon}
@@ -692,9 +692,9 @@ function RebalancePanel() {
             aria-pressed={filter === option.value}
           >
             {t(option.labelKey)}
-          </md-button>
+          </awc-button>
         ))}
-      </md-button-group>
+      </awc-button-group>
       <p className="muted overview-result" role="status">
         {t('wealth.common.showing', { shown: drifted.length, total: driftedMandates().length })}
       </p>
@@ -725,7 +725,7 @@ function ActivityPanel() {
   /*
    * A custom element's `href` is the BROWSER's link, not the router's.
    *
-   * `md-list-item type="link"` renders a real anchor inside its shadow root,
+   * `awc-list-item type="link"` renders a real anchor inside its shadow root,
    * which is right — it gives the row a URL to copy and a ⌘-click that opens a
    * tab. But nothing in a shadow root reaches React's synthetic click system,
    * so a plain click walked the whole document out of the SPA. The rail and the
@@ -739,7 +739,7 @@ function ActivityPanel() {
       .composedPath()
       .find(
         (node): node is HTMLElement =>
-          node instanceof HTMLElement && node.tagName === 'MD-LIST-ITEM',
+          node instanceof HTMLElement && node.tagName === 'AWC-LIST-ITEM',
       );
     const href = item?.getAttribute('href');
     if (!href) return;
@@ -756,7 +756,7 @@ function ActivityPanel() {
    * across both. `Panel`'s `title` is optional precisely for this.
    *
    * The caret is the component's, not ours. An `expandable` row renders its own
-   * trailing `md-icon-button` carrying `aria-expanded` and `aria-controls`,
+   * trailing `awc-icon-button` carrying `aria-expanded` and `aria-controls`,
    * gets the icon-button shape morph while expanded, and rotates its glyph —
    * which is the persistent "this is open" state the hand-rolled toggle in the
    * panel head never had, because a `standard` icon button has no container
@@ -770,7 +770,7 @@ function ActivityPanel() {
         </div>
       ) : (
         /*
-         * `md-list`, not a hand-rolled `<ul>`. The household screen's own
+         * `awc-list`, not a hand-rolled `<ul>`. The household screen's own
          * activity panel (HouseholdTabs.tsx) already renders this same feed as
          * a list, and two views of one entity should not disagree about what
          * an activity row looks like.
@@ -780,8 +780,8 @@ function ActivityPanel() {
          * the row gets the ripple, focus ring and roving focus that a bare
          * `<li>` had none of.
          */
-        <md-list ref={listRef} label={t('wealth.panel.activity')}>
-          <md-list-item
+        <awc-list ref={listRef} label={t('wealth.panel.activity')}>
+          <awc-list-item
             expandable
             expanded
             leading-icon="history"
@@ -794,13 +794,13 @@ function ActivityPanel() {
           >
             {rows.map((entry, index) => (
               <Fragment key={entry.id}>
-                {/* Hairlines are interleaved `md-divider`s — `md-list` has no
+                {/* Hairlines are interleaved `awc-divider`s — `awc-list` has no
                     `dividers` prop, and the list hides them from assistive tech
                     itself, because a `list` role may not own a separator.
                     Everything in here is slotted: `expanded-content` takes a
-                    FLAT run of rows, never a nested `md-list` chassis. */}
-                {index > 0 ? <md-divider slot="expanded-content" inset /> : null}
-                <md-list-item
+                    FLAT run of rows, never a nested `awc-list` chassis. */}
+                {index > 0 ? <awc-divider slot="expanded-content" inset /> : null}
+                <awc-list-item
                   slot="expanded-content"
                   type="link"
                   // Base-prefixed, because this one IS the browser's URL: the
@@ -819,11 +819,11 @@ function ActivityPanel() {
                   <span slot="trailing-supporting-text">
                     <DateText value={entry.date} style="short" /> · {entry.actorName}
                   </span>
-                </md-list-item>
+                </awc-list-item>
               </Fragment>
             ))}
-          </md-list-item>
-        </md-list>
+          </awc-list-item>
+        </awc-list>
       )}
     </Panel>
   );
@@ -834,11 +834,11 @@ function ActivityPanel() {
 /**
  * The compact-width primary action: one FAB that fans out into three.
  *
- * WHY IT IS COMPACT-ONLY. `md-fab-menu`'s manual is explicit — do not pair a
+ * WHY IT IS COMPACT-ONLY. `awc-fab-menu`'s manual is explicit — do not pair a
  * FAB menu with a toolbar or a navigation rail, and M3 says the same. Above
  * 900px this app HAS a rail, and that rail already carries the one FAB M3 allows
  * there. Below 900px `app.css` takes the rail out of the DOM entirely and docks
- * `md-navigation-bar` instead, which is the surface a FAB is specified to sit
+ * `awc-navigation-bar` instead, which is the surface a FAB is specified to sit
  * beside. So the menu appears exactly where it is legal, and the screen never
  * shows two prominent actions at once.
  *
@@ -884,7 +884,7 @@ function QuickActionsMenu() {
    * `mdClick` from an item carries NO detail — the pressed row is
    * `event.target` even from a listener on the menu, because the event bubbles
    * and is composed. The route rides on a data attribute rather than a prop:
-   * `md-fab-menu-item` has no `value`, and `dataset` reads it back without
+   * `awc-fab-menu-item` has no `value`, and `dataset` reads it back without
    * coupling to the component.
    *
    * The menu closes itself and returns focus to the FAB; calling `close()` from
@@ -899,7 +899,7 @@ function QuickActionsMenu() {
 
   return (
     <>
-      <md-fab
+      <awc-fab
         id={FAB_ID}
         icon="add"
         aria-label={t('wealth.nav.toolbar')}
@@ -911,21 +911,21 @@ function QuickActionsMenu() {
           zIndex: 'var(--md-sys-z-index-navigation, 200)',
         }}
       />
-      <md-fab-menu
+      <awc-fab-menu
         ref={menuRef}
         anchor={FAB_ID}
         placement="up"
         menu-label={t('wealth.nav.toolbar')}
       >
         {QUICK_ACTIONS.map((action) => (
-          <md-fab-menu-item
+          <awc-fab-menu-item
             key={action.labelKey}
             icon={action.icon}
             label={t(action.labelKey)}
             data-path={action.path}
           />
         ))}
-      </md-fab-menu>
+      </awc-fab-menu>
     </>
   );
 }
@@ -939,7 +939,7 @@ function QuickActionsMenu() {
  * `.kpi-grid`, `.grid-wide`, `.grid-3` — so the swap moves nothing on the page.
  * That is the whole point of a skeleton over a spinner (§5.5, §7.2).
  *
- * Exactly ONE of these announces. `md-skeleton` is a polite live region by
+ * Exactly ONE of these announces. `awc-skeleton` is a polite live region by
  * default, and fourteen of them saying "loading" is fourteen announcements for
  * one event.
  */
@@ -964,7 +964,7 @@ function OverviewSkeleton() {
       </section>
 
       <div className="table-host">
-        <md-card variant="outlined" class="panel" full-width>
+        <awc-card variant="outlined" class="panel" full-width>
           <div className="panel__inner">
             <div className="panel__head">
               <div className="skel" style={{ inlineSize: '120px', blockSize: '16px' }} />
@@ -972,7 +972,7 @@ function OverviewSkeleton() {
             </div>
             <div className="skel" style={{ inlineSize: '100%', blockSize: '320px' }} />
           </div>
-        </md-card>
+        </awc-card>
       </div>
 
       <PanelSkeleton lines={8} />

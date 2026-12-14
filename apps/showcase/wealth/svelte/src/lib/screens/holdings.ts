@@ -125,7 +125,7 @@ export interface SortState<K extends string> {
   order: 'asc' | 'desc';
 }
 
-/** The one `md-table` method used here. Async, like every `@Method`. */
+/** The one `awc-table` method used here. Async, like every `@Method`. */
 type SortableTable = HTMLElement & {
   setSort?: (column: string, order: 'asc' | 'desc' | 'none') => Promise<void>;
 };
@@ -158,7 +158,7 @@ export function resolveSort<K extends string>(
 
 /* -------------------------------------------------------------- pagination */
 
-/** The seven translated labels `md-table-pagination` would otherwise ship in English. */
+/** The seven translated labels `awc-table-pagination` would otherwise ship in English. */
 export function paginationLabels(t: T): Record<string, string> {
   return {
     'label-rows-per-page': t('wealth.table.rowsPerPage'),

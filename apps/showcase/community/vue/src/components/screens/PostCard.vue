@@ -85,12 +85,12 @@ const summary = computed(() =>
             }
           "
         />
-        <md-button variant="text" icon="mode_comment" :aria-expanded="open" @click="open = !open">
+        <awc-button variant="text" icon="mode_comment" :aria-expanded="open" @click="open = !open">
           {{ t('community.action.comment') }}
-        </md-button>
-        <md-button variant="text" icon="share" @click="emit('message', 'community.msg.linkCopied')">
+        </awc-button>
+        <awc-button variant="text" icon="share" @click="emit('message', 'community.msg.linkCopied')">
           {{ t('community.action.share') }}
-        </md-button>
+        </awc-button>
       </div>
 
       <template v-if="open">

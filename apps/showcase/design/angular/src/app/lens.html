@@ -47,15 +47,15 @@
           tabindex="0"
         ><code>{{current.markup.length>5000?current.markup.slice(0,5000)+'\n'+studio.t('… Preview truncated; copy includes the complete element.'):current.markup}}</code></pre>
         <div class="component-lens__actions">
-          <md-button variant="tonal" icon="content_copy" (click)="copy()"
-            >{{ studio.t('Copy HTML') }}</md-button
-          ><md-button
+          <awc-button variant="tonal" icon="content_copy" (click)="copy()"
+            >{{ studio.t('Copy HTML') }}</awc-button
+          ><awc-button
             variant="text"
             icon="open_in_new"
-            [href]="'https://awc-ui.dev/components/'+current.tag.slice(3)+'/'"
+            [href]="'https://awc-ui.dev/components/'+current.tag.slice(4)+'/'"
             target="_blank"
             rel="noopener noreferrer"
-            >{{ studio.t('Component API') }}</md-button
+            >{{ studio.t('Component API') }}</awc-button
           >
         </div>
         <span role="status">{{studio.t(copyStatus)}}</span>
@@ -72,8 +72,8 @@
         >{{ studio.t('Choose your framework →') }}</a
       >
     </div>
-    <md-button actions variant="text" (click)="open=false"
-      >{{ studio.t('Back to Pictor') }}</md-button
+    <awc-button actions variant="text" (click)="open=false"
+      >{{ studio.t('Back to Pictor') }}</awc-button
     ></pictor-dialog
   >}
 </div>

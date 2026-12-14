@@ -1,7 +1,7 @@
 /**
  * The proposal builder's instruments step.
  *
- * WHY THIS FILE EXISTS. `md-transfer-list` takes its universe as `items`, a JS
+ * WHY THIS FILE EXISTS. `awc-transfer-list` takes its universe as `items`, a JS
  * PROPERTY holding an array of objects — and `value`, which has no attribute
  * form at all. A build that emits a string of HTML and stops cannot set either,
  * so the server render leaves the control empty and the step arrives with no
@@ -18,7 +18,7 @@
  * ESG off, weights = the mandate's targets) is what the server rendered, and
  * this recomputes from the controls' CURRENT state on every change.
  *
- * PRUNING IS PART OF THE CONTRACT, not a nicety: `md-transfer-list` never moves
+ * PRUNING IS PART OF THE CONTRACT, not a nicety: `awc-transfer-list` never moves
  * a `disabled` item in either direction, so an instrument that becomes
  * ineligible while it is already chosen would be stranded on the target side
  * with no way to take it out. Anything that stops being eligible is dropped from
@@ -49,17 +49,17 @@ function weightedClasses(root) {
 /** Instrument types the reader has excluded, from the type checkboxes. */
 function excludedTypes(root) {
   const out = new Set();
-  for (const box of root.querySelectorAll('md-checkbox[name="excludedTypes"]')) {
+  for (const box of root.querySelectorAll('awc-checkbox[name="excludedTypes"]')) {
     if (box.checked) out.add(box.getAttribute('value'));
   }
   return out;
 }
 
 export function enhanceProposals(root = document) {
-  const stepper = root.querySelector('md-stepper[data-builder]');
+  const stepper = root.querySelector('awc-stepper[data-builder]');
   if (!stepper || stepper.hasAttribute('data-bound')) return;
 
-  const list = root.querySelector('md-transfer-list[data-field="transfer"]');
+  const list = root.querySelector('awc-transfer-list[data-field="transfer"]');
   if (!list) return;
 
   let config;
@@ -74,7 +74,7 @@ export function enhanceProposals(root = document) {
   if (!Array.isArray(config.items)) return;
   stepper.setAttribute('data-bound', '');
 
-  const esg = root.querySelector('md-switch[data-field="esg"]');
+  const esg = root.querySelector('awc-switch[data-field="esg"]');
 
   /**
    * The chosen set — the instruments already held, which belong on the target
@@ -117,7 +117,7 @@ export function enhanceProposals(root = document) {
   // switch; the weight fields also emit `mdInput` while the reader types, and
   // an instrument should not stay enabled through a half-typed zero.
   for (const control of root.querySelectorAll(
-    'md-checkbox[name="excludedTypes"], md-switch[data-field="esg"], [name^="weight-"]',
+    'awc-checkbox[name="excludedTypes"], awc-switch[data-field="esg"], [name^="weight-"]',
   )) {
     control.addEventListener('mdChange', apply);
     control.addEventListener('mdInput', apply);

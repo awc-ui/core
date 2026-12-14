@@ -1,6 +1,6 @@
 import SwiftUI
 
-// Dedicated SwiftUI renderer for md-rating: AWCRatingInteraction (hover preview, click / reset, keyboard, the
+// Dedicated SwiftUI renderer for awc-rating: AWCRatingInteraction (hover preview, click / reset, keyboard, the
 // readonly / disabled / soft-disabled gates) drives the value and events; AWCRatingLayout gives the row, the item
 // boxes, the clipped glyph layers, the value label and the focus ring as Chrome lays them out; AWCSliderMotion runs
 // the hover pop and state-layer transitions; presses start the glyph-clipped ripple (420 ms).
@@ -130,7 +130,7 @@ struct AWCNativeRatingView: View {
         }
         .frame(width: settled.width, height: settled.height)
         .environment(\.layoutDirection, .leftToRight)   // the layout model already mirrors RTL
-        .awcInspect(nodeID: nodeID, name: "md-rating") { size in
+        .awcInspect(nodeID: nodeID, name: "awc-rating") { size in
             var m: [String: AWCValue] = ["width": .number(Double(size.width)), "height": .number(Double(size.height)), "value": .number(model.r.value),
                                          "focused": .bool(model.r.focused), "items": .number(Double(settled.itemList.count)), "activeColor": .string(awcSRHex(settled.activeColor))]
             if let first = settled.itemList.first { m["itemSize"] = .number(first.rect.height) }

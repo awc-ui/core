@@ -4,10 +4,10 @@ const object = value => value !== null && typeof value === 'object' && !Array.is
 const fields = (value, names) => object(value) && Object.keys(value).every(key => names.includes(key));
 const check = value => { if (!value) throw new TypeError('Invalid catalog data'); };
 const point = value => value === null || typeof value === 'number' && Number.isFinite(value);
-const chartKinds = { 'md-sparkline': 'sparkline', 'md-area-chart': 'category', 'md-bar-chart': 'category', 'md-line-chart': 'line', 'md-pie-chart': 'pie' };
+const chartKinds = { 'awc-sparkline': 'sparkline', 'awc-area-chart': 'category', 'awc-bar-chart': 'category', 'awc-line-chart': 'line', 'awc-pie-chart': 'pie' };
 
 export function projectDataProperty(tag, name, wire) {
-  if (tag === 'md-meter' && name === 'formatOptions') {
+  if (tag === 'awc-meter' && name === 'formatOptions') {
     if (wire === null) return { value: undefined };
     check(typeof wire === 'string');
     const value = JSON.parse(wire);
@@ -37,7 +37,7 @@ export function projectDataProperty(tag, name, wire) {
     }
     return { value: data };
   }
-  if (tag === 'md-transfer-list' && name === 'items') {
+  if (tag === 'awc-transfer-list' && name === 'items') {
     check(typeof wire === 'string');
     const data = JSON.parse(wire);
     check(Array.isArray(data) && data.length <= 1024);
@@ -94,7 +94,7 @@ export function assertCatalogRenderWork(tree) {
     // This is a conservative work budget; the worker's reply cap still applies.
     budget.bytes += 2 * escapedBytes(JSON.stringify(props)) + escapedBytes(JSON.stringify(node.attributes)) +
       escapedBytes(node.text) + escapedBytes(node.style ?? '');
-    if (node.tag === 'md-rating') {
+    if (node.tag === 'awc-rating') {
       const items = count(props.max ?? 5, 64);
       const precision = props.precision ?? 1;
       check(precision === 1 || precision === 0.5);
@@ -105,15 +105,15 @@ export function assertCatalogRenderWork(tree) {
       const icon = escapedBytes(props.icon ?? 'star');
       const empty = props.outlineEmpty === false ? escapedBytes(props.emptyIcon ?? 'star') : icon;
       budget.bytes += items * (3 * icon + empty) + labels * 32;
-    } else if (node.tag === 'md-otp-field') {
+    } else if (node.tag === 'awc-otp-field') {
       const cells = Math.max(1, count(props.length ?? 6, 64));
       budget.units += 4 * cells; // inputs and the maximum separator structure
       budget.bytes += cells * (escapedBytes(props.cellLabelTemplate ?? 'Digit {index} of {length}') +
         escapedBytes(props.inputMode ?? 'numeric') + 16);
-    } else if (node.tag === 'md-skeleton') {
+    } else if (node.tag === 'awc-skeleton') {
       const lines = Math.max(1, count(props.lines ?? 1, 128));
       if ((props.variant ?? 'text') === 'text') budget.units += lines;
-    } else if (node.tag === 'md-slider' && props.stops && (props.step ?? 1) > 0) {
+    } else if (node.tag === 'awc-slider' && props.stops && (props.step ?? 1) > 0) {
       const ticks = Math.floor(((props.max ?? 100) - (props.min ?? 0)) / (props.step ?? 1)) + 1;
       check(Number.isFinite(ticks) && ticks <= 256);
       budget.units += Math.max(0, ticks);

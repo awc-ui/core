@@ -77,7 +77,7 @@ public sealed partial class MdSnackbar : global::Awc.Blazor.Components.MdCompone
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-snackbar";
+    internal override string InteractiveOnlyTag => "awc-snackbar";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -121,7 +121,7 @@ public sealed partial class MdSnackbar : global::Awc.Blazor.Components.MdCompone
     };
 }
 
-/// <summary>The values Core accepts for the property <c>politeness</c> of <c>md-snackbar</c>.</summary>
+/// <summary>The values Core accepts for the property <c>politeness</c> of <c>awc-snackbar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -134,7 +134,7 @@ public enum MdSnackbarPoliteness
     Polite,
 }
 
-/// <summary>The values Core accepts for the property <c>position</c> of <c>md-snackbar</c>.</summary>
+/// <summary>The values Core accepts for the property <c>position</c> of <c>awc-snackbar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -168,7 +168,7 @@ public enum MdSnackbarPosition
     TopStart,
 }
 
-/// <summary>The detail of the Core event <c>mdClose</c> of <c>md-snackbar</c>.</summary>
+/// <summary>The detail of the Core event <c>mdClose</c> of <c>awc-snackbar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

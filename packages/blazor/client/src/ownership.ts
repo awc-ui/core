@@ -296,23 +296,23 @@ export function installOwnership(scope: OwnershipWindow, entry: 'early' | 'initi
     const hosts = Array.from(shell.children).filter(child => child.localName === kind);
     return hosts.length === 1 ? hosts[0] : undefined;
   }
-  const shellKinds = new Set(['md-navigation-bar', 'md-navigation-rail', 'md-breadcrumbs', 'md-tabs', 'md-stepper', 'md-app-bar', 'md-text-field', 'md-checkbox', 'md-time-picker', 'md-color-picker', 'md-transfer-list', 'md-radio', 'md-avatar', 'md-list', 'md-organization-chart', 'md-toolbar', 'md-accordion', 'md-card', 'md-badge', 'md-chip', 'md-date-picker', 'md-divider', 'md-loading-indicator', 'md-meter', 'md-progress-indicator', 'md-skeleton', 'md-status-dot', 'md-select', 'md-autocomplete', 'md-search', 'md-otp-field', 'md-rating', 'md-number-field', 'md-slider', 'md-switch', 'md-button', 'md-fab', 'md-icon-button', 'md-split-button', 'md-button-group', 'md-segmented-button-set', 'md-multi-select']);
+  const shellKinds = new Set(['awc-navigation-bar', 'awc-navigation-rail', 'awc-breadcrumbs', 'awc-tabs', 'awc-stepper', 'awc-app-bar', 'awc-text-field', 'awc-checkbox', 'awc-time-picker', 'awc-color-picker', 'awc-transfer-list', 'awc-radio', 'awc-avatar', 'awc-list', 'awc-organization-chart', 'awc-toolbar', 'awc-accordion', 'awc-card', 'awc-badge', 'awc-chip', 'awc-date-picker', 'awc-divider', 'awc-loading-indicator', 'awc-meter', 'awc-progress-indicator', 'awc-skeleton', 'awc-status-dot', 'awc-select', 'awc-autocomplete', 'awc-search', 'awc-otp-field', 'awc-rating', 'awc-number-field', 'awc-slider', 'awc-switch', 'awc-button', 'awc-fab', 'awc-icon-button', 'awc-split-button', 'awc-button-group', 'awc-segmented-button-set', 'awc-multi-select']);
   // MdRadioGroup's one library-owned native radiogroup, retained by the same Shell lease.
   shellKinds.add('div');
-  shellKinds.add('md-table');
-  shellKinds.add('md-table-container');
-  shellKinds.add('md-sparkline');
-  shellKinds.add('md-area-chart');
-  shellKinds.add('md-bar-chart');
-  shellKinds.add('md-line-chart');
-  shellKinds.add('md-pie-chart');
-  shellKinds.add('md-dialog');
-  shellKinds.add('md-bottom-sheet');
-  shellKinds.add('md-side-sheet');
-  shellKinds.add('md-snackbar');
-  shellKinds.add('md-menu');
-  shellKinds.add('md-fab-menu');
-  shellKinds.add('md-tooltip');
+  shellKinds.add('awc-table');
+  shellKinds.add('awc-table-container');
+  shellKinds.add('awc-sparkline');
+  shellKinds.add('awc-area-chart');
+  shellKinds.add('awc-bar-chart');
+  shellKinds.add('awc-line-chart');
+  shellKinds.add('awc-pie-chart');
+  shellKinds.add('awc-dialog');
+  shellKinds.add('awc-bottom-sheet');
+  shellKinds.add('awc-side-sheet');
+  shellKinds.add('awc-snackbar');
+  shellKinds.add('awc-menu');
+  shellKinds.add('awc-fab-menu');
+  shellKinds.add('awc-tooltip');
   function supportsShell(shell: Element) {
     return shellKinds.has(shell.getAttribute('data-awc-kind') ?? '');
   }

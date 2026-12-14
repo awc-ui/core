@@ -197,7 +197,7 @@ export function HouseholdScreen({ householdId }: { householdId: string }) {
           {/*
             Avatar, member-count badge and KYC dot as ONE object.
 
-            `md-badge` and `md-status-dot` both position themselves absolutely
+            `awc-badge` and `awc-status-dot` both position themselves absolutely
             against the nearest POSITIONED ancestor, which is what
             `.badge-anchor` is for — dropped in bare they anchor to whatever box
             happens to be positioned above them and get clipped by it. The badge
@@ -206,9 +206,9 @@ export function HouseholdScreen({ householdId }: { householdId: string }) {
             same word, and naming both announces the state twice.
           */}
           <span className="badge-anchor">
-            <md-avatar name={household.name} label={household.name} size="medium" />
-            <md-badge shape="circle" value={String(household.memberCount)} />
-            <md-status-dot shape="circle" state={kycDot[household.kycStatus]} size="small" />
+            <awc-avatar name={household.name} label={household.name} size="medium" />
+            <awc-badge shape="circle" value={String(household.memberCount)} />
+            <awc-status-dot shape="circle" state={kycDot[household.kycStatus]} size="small" />
           </span>
           <SegmentChip segment={household.segment} />
           <MandateChip mandate={household.mandate} />
@@ -218,8 +218,8 @@ export function HouseholdScreen({ householdId }: { householdId: string }) {
       }
       actions={
         <>
-          {/* An `md-toolbar` is ONE tab stop with arrow-key movement between its
-              DIRECT children, so these are bare `md-button`s — a wrapper around
+          {/* An `awc-toolbar` is ONE tab stop with arrow-key movement between its
+              DIRECT children, so these are bare `awc-button`s — a wrapper around
               any of them would drop it out of the roving group. None is
               emphasised: the rail's FAB is already the loudest control here. */}
           <ActionButton icon="balance" onActivate={() => router.push(route.trade())}>
@@ -339,14 +339,14 @@ export function HouseholdScreen({ householdId }: { householdId: string }) {
 
             {/*
               THE SAME SURFACE THE CHART SITS ON, and read off the chart rather
-              than picked by eye: `md-line-chart`'s host paints
+              than picked by eye: `awc-line-chart`'s host paints
               `--md-sys-color-surface-container-low` at a 16px corner, which is
-              exactly what `md-card variant="outlined"` is. The two blocks
+              exactly what `awc-card variant="outlined"` is. The two blocks
               answer one question between them — how did this mandate do — so
               putting them on the same surface says so, where a bare `dl`
               floating under the chart read as an afterthought.
             */}
-            <md-card variant="outlined" full-width class="surface-card fact-card">
+            <awc-card variant="outlined" full-width class="surface-card fact-card">
               <dl className="dl">
                 {windows.map((window) => (
                   <Fact
@@ -363,7 +363,7 @@ export function HouseholdScreen({ householdId }: { householdId: string }) {
                 </Fact>
                 <Fact label={t('wealth.table.benchmark')}>{portfolio.benchmarkName}</Fact>
               </dl>
-            </md-card>
+            </awc-card>
           </div>
         </Panel>
       ) : null}
@@ -409,7 +409,7 @@ export function HouseholdScreen({ householdId }: { householdId: string }) {
               The weights stay FRACTIONS all the way to the axis —
               `valueFormatter` is what turns 0.62 into 62%, so nothing is
               multiplied by 100 on the way in and the tooltip, the axis and the
-              figures beside them cannot disagree. `md-bar-chart` has no
+              figures beside them cannot disagree. `awc-bar-chart` has no
               `summary` prop, so `label` is both the visible title and the seed
               of the accessible name; it names what the bars MEASURE rather than
               repeating the panel heading above it.
@@ -440,7 +440,7 @@ export function HouseholdScreen({ householdId }: { householdId: string }) {
 
             <div className="grid-2">
               {rebalanceRows.map((row) => (
-                <md-card variant="outlined" full-width class="alloc-row" key={row.assetClass}>
+                <awc-card variant="outlined" full-width class="alloc-row" key={row.assetClass}>
                   <div className="alloc-row__head">
                     <h3 className="alloc-row__name">{t(row.assetClassKey)}</h3>
                     <AllocationChip status={row.status} />
@@ -469,7 +469,7 @@ export function HouseholdScreen({ householdId }: { householdId: string }) {
                     <span className="muted">{t('wealth.table.rebalance')}</span>
                     <Signed value={row.rebalanceAmount} compact />
                   </div>
-                </md-card>
+                </awc-card>
               ))}
             </div>
 
@@ -492,7 +492,7 @@ export function HouseholdScreen({ householdId }: { householdId: string }) {
               tickets, and `list-style="segmented"` keeps each one a tile rather
               than a hairline row inside a card that is already outlined.
             */}
-            <md-divider />
+            <awc-divider />
 
             <div className="row row--between">
               <h3 className="panel__title" id="household-tickets">
@@ -510,9 +510,9 @@ export function HouseholdScreen({ householdId }: { householdId: string }) {
 
                  `interaction-mode="multi-action"` even though no row is
                  clickable — the two state chips in each trailing slot are
-                 `md-chip variant="assist"`, which is a focusable control, and
+                 `awc-chip variant="assist"`, which is a focusable control, and
                  the default `single-action` treats a row as one target. */
-              <md-list
+              <awc-list
                 labelledby="household-tickets"
                 list-style="segmented"
                 interaction-mode="multi-action"
@@ -520,7 +520,7 @@ export function HouseholdScreen({ householdId }: { householdId: string }) {
                 {orders.map((order) => (
                   <TicketRow key={order.id} order={order} />
                 ))}
-              </md-list>
+              </awc-list>
             )}
           </div>
         )}
@@ -622,7 +622,7 @@ export function HouseholdScreen({ householdId }: { householdId: string }) {
         — the navigation bar is `.wealth-snackbar`, shared with the other two
         screens that toast so all three land in the same place.
       */}
-      <md-snackbar
+      <awc-snackbar
         ref={snackbarRef}
         class="wealth-snackbar"
         open={message !== null}
@@ -661,7 +661,7 @@ function TicketRow({ order }: { order: Order }) {
   const t = useT();
 
   return (
-    <md-list-item
+    <awc-list-item
       headline={order.instrumentName}
       overline={`${order.ticker} · ${t(order.assetClassKey)}`}
       leading-icon="receipt_long"
@@ -680,7 +680,7 @@ function TicketRow({ order }: { order: Order }) {
         <OrderStatusChip status={order.status} />
         <Money value={order.estimatedValueEur} compact />
       </span>
-    </md-list-item>
+    </awc-list-item>
   );
 }
 
@@ -727,7 +727,7 @@ function TicketRow({ order }: { order: Order }) {
  *                −12 when in band       88px per list row with a 2px seam
  *                                       between them, and the panel head loses
  *                                       12px when there is no drift chip in it.
- *   the tabs     497 + 88 × members     `md-tab-panels sizing="active"` takes
+ *   the tabs     497 + 88 × members     `awc-tab-panels sizing="active"` takes
  *                                       its height from the open panel, and the
  *                                       open one is the members list.
  *
@@ -773,7 +773,7 @@ function HouseholdSkeleton({
       {/* Allocation: the bar chart, the rebalance cards, and the blotter. */}
       <PanelSkeleton height={`${681 + 90 * orders - (drifted ? 0 : 12)}px`} />
 
-      {/* A real `md-table` inside a `.table-host`, so it gets the table shape. */}
+      {/* A real `awc-table` inside a `.table-host`, so it gets the table shape. */}
       <TableSkeleton height={`${173 + 53 * positions}px`} />
 
       {/* Objectives: one `.goal-row` per goal in a `.grid-3`. */}

@@ -18,7 +18,7 @@ function shellWindow(t) {
   const { window } = new JSDOM(`<!doctype html><div id="root">
     <awc-blazor-host data-bridge-id="control" data-kind="text" data-epoch="0"
       data-ack-sequence="0" data-consumer-class="user-old">
-      <md-text-field class="md-text-field hydrated user-old" value="initial"></md-text-field>
+      <awc-text-field class="md-text-field hydrated user-old" value="initial"></awc-text-field>
     </awc-blazor-host></div>`, { url: "http://localhost/" });
   t.after(() => window.close());
   return window;

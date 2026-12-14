@@ -7,19 +7,19 @@ import { loadModules } from "./support/bundle.mjs";
 const { createButtonGroupLibrary, metadata } = await loadModules([
   "./client/src/button-group-library.ts", "./client/src/generated/metadata.ts",
 ]);
-const tag = "md-button-group";
+const tag = "awc-button-group";
 const control = "a".repeat(32);
 const connection = "b".repeat(32);
 const connected = JSON.stringify({ type: "connected", stateVersion: 1, environment: "Production", verbosity: "none" });
 const keyOf = member => member.getAttribute("data-awc-child-key");
 
 test("ButtonGroup keeps direct keyed members and forwards each committed selection once", async t => {
-  const { window } = new JSDOM('<awc-shell><md-button-group></md-button-group></awc-shell>', {
+  const { window } = new JSDOM('<awc-shell><awc-button-group></awc-button-group></awc-shell>', {
     url: "https://example.test/",
     pretendToBeVisual: true,
   });
   t.after(() => window.close());
-  for (const name of ["md-button", "md-icon-button"]) {
+  for (const name of ["awc-button", "awc-icon-button"]) {
     window.customElements.define(name, class extends window.HTMLElement {
       get selected() { return this.hasAttribute("selected"); }
       set selected(value) { this.toggleAttribute("selected", value); }

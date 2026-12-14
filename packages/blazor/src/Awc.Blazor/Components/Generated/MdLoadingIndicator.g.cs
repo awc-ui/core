@@ -60,7 +60,7 @@ public sealed partial class MdLoadingIndicator : global::Awc.Blazor.Components.M
     };
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-loading-indicator</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-loading-indicator</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

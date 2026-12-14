@@ -19,7 +19,7 @@ func awcSwitchColor(_ value: String?) -> String? {
     return value.uppercased()
 }
 
-/// The twelve public md-switch hooks (`--md-switch-*`). Track width replaces the
+/// The twelve public awc-switch hooks (`--md-switch-*`). Track width replaces the
 /// density-scaled default; track height is the density base (each rung trims 4,
 /// floored at 16); handle size replaces the selected handle (unselected = 2/3,
 /// pressed = 7/6 of it). Interaction and disabled rules still override the color
@@ -115,7 +115,7 @@ private struct AWCSwitchPartAppearanceModifier: ViewModifier {
     }
 }
 public extension View {
-    /// Applies md-switch hook values to descendant switches, or to the switch with `id`.
+    /// Applies awc-switch hook values to descendant switches, or to the switch with `id`.
     func awcSwitchAppearance(_ value: AWCSwitchAppearance, for id: String? = nil) -> some View { modifier(AWCSwitchAppearanceModifier(value: value, id: id)) }
     /// Applies `::part(track|handle|icon|state-layer)` styling to descendant switches, or to the switch with `id`.
     func awcSwitchPartAppearance(_ value: AWCSwitchPartAppearance, for id: String? = nil) -> some View { modifier(AWCSwitchPartAppearanceModifier(value: value, id: id)) }

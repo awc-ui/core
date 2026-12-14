@@ -2,14 +2,14 @@
 #nullable enable
 namespace Awc.Blazor.Prerendering;
 
-/// <summary>The prerender request of <c>MdSkeleton</c> (<c>md-skeleton</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdSkeleton</c> (<c>awc-skeleton</c>): its values when its prerender pass calls the port.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
 public sealed record MdSkeletonPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-skeleton</c>.</summary>
-    public override string Tag => "md-skeleton";
+    /// <summary>The Core tag, <c>awc-skeleton</c>.</summary>
+    public override string Tag => "awc-skeleton";
 
     /// <summary>The <see cref="global::Awc.Blazor.Components.MdSkeleton.Animation"/> parameter.</summary>
     public global::Awc.Blazor.Components.MdSkeletonAnimation Animation { get; init; } = global::Awc.Blazor.Components.MdSkeletonAnimation.Pulse;

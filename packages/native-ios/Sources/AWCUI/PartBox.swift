@@ -4,8 +4,8 @@ import SwiftUI
 /// `border-radius` and the `padding` shorthand. Border and padding take layout space around the wrapper's content
 /// (the source's boxes are content-box), so everything inside and after the wrapper shifts as in Chrome; the padding
 /// edges are physical (left stays left in right-to-left layouts). Colours `#RRGGBB(AA)`, lengths in points.
-/// Used by md-tab `content`, md-navigation-tab `container` / `icon-container`, md-breadcrumbs `overflow` and
-/// md-toolbar `fab-container`.
+/// Used by awc-tab `content`, awc-navigation-tab `container` / `icon-container`, awc-breadcrumbs `overflow` and
+/// awc-toolbar `fab-container`.
 public struct AWCPartBox: Equatable, Sendable {
     public let background: String?, borderWidth: Double?, borderColor: String?, cornerRadius: Double?, padding: [Double]?
     public init(background: String? = nil, borderWidth: Double? = nil, borderColor: String? = nil, cornerRadius: Double? = nil, padding: [Double]? = nil) {

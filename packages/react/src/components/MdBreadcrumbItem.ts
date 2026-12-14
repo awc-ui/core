@@ -10,17 +10,17 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdBreadcrumbItemCustomEvent, MdBreadcrumbSelectDetail } from "@awc-ui/core";
+import type { AwcBreadcrumbItemCustomEvent, MdBreadcrumbSelectDetail } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdBreadcrumbItem as MdBreadcrumbItemElement, defineCustomElement as defineMdBreadcrumbItem } from "@awc-ui/core/dist/components/md-breadcrumb-item.js";
+import { AwcBreadcrumbItem as AwcBreadcrumbItemElement, defineCustomElement as defineAwcBreadcrumbItem } from "@awc-ui/core/dist/components/awc-breadcrumb-item.js";
 
-export type MdBreadcrumbItemEvents = { onMdSelect: EventName<MdBreadcrumbItemCustomEvent<MdBreadcrumbSelectDetail>> };
+export type MdBreadcrumbItemEvents = { onMdSelect: EventName<AwcBreadcrumbItemCustomEvent<MdBreadcrumbSelectDetail>> };
 
-export const MdBreadcrumbItem: StencilReactComponent<MdBreadcrumbItemElement, MdBreadcrumbItemEvents, Components.MdBreadcrumbItem> = /*@__PURE__*/ createComponent<MdBreadcrumbItemElement, MdBreadcrumbItemEvents, Components.MdBreadcrumbItem>({
-    tagName: 'md-breadcrumb-item',
-    elementClass: MdBreadcrumbItemElement,
+export const MdBreadcrumbItem: StencilReactComponent<AwcBreadcrumbItemElement, MdBreadcrumbItemEvents, Components.AwcBreadcrumbItem> = /*@__PURE__*/ createComponent<AwcBreadcrumbItemElement, MdBreadcrumbItemEvents, Components.AwcBreadcrumbItem>({
+    tagName: 'awc-breadcrumb-item',
+    elementClass: AwcBreadcrumbItemElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: { onMdSelect: 'mdSelect' } as MdBreadcrumbItemEvents,
-    defineCustomElement: defineMdBreadcrumbItem
+    defineCustomElement: defineAwcBreadcrumbItem
 });

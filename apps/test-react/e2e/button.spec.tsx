@@ -12,12 +12,12 @@ declare global {
 
 async function waitForComponent(page: Page) {
   await page.waitForFunction(() => {
-    const el = document.querySelector('md-button');
+    const el = document.querySelector('awc-button');
     return el && el.shadowRoot && el.shadowRoot.querySelector('.md-button__label');
   }, null, { timeout: 10_000 });
 }
 
-test.describe('md-button', () => {
+test.describe('awc-button', () => {
 
   /* ==============================================================
      VARIANTS
@@ -28,7 +28,7 @@ test.describe('md-button', () => {
     for (const variant of variants) {
       test(`renders ${variant} variant with correct class`, async ({ mount, page }) => {
         const component = await mount(
-          <md-button variant={variant}>{variant}</md-button>,
+          <awc-button variant={variant}>{variant}</awc-button>,
         );
         await waitForComponent(page);
         await expect(component).toBeVisible();
@@ -46,7 +46,7 @@ test.describe('md-button', () => {
     for (const size of sizes) {
       test(`renders ${size} size with correct class`, async ({ mount, page }) => {
         const component = await mount(
-          <md-button variant="filled" size={size}>{size}</md-button>,
+          <awc-button variant="filled" size={size}>{size}</awc-button>,
         );
         await waitForComponent(page);
         await expect(component).toHaveClass(new RegExp(`md-button--${size}`));
@@ -59,14 +59,14 @@ test.describe('md-button', () => {
      ============================================================== */
   test.describe('shapes', () => {
     test('renders round shape by default', async ({ mount, page }) => {
-      const component = await mount(<md-button variant="filled">Round</md-button>);
+      const component = await mount(<awc-button variant="filled">Round</awc-button>);
       await waitForComponent(page);
       await expect(component).toHaveClass(/md-button--round/);
     });
 
     test('renders square shape', async ({ mount, page }) => {
       const component = await mount(
-        <md-button variant="filled" shape="square">Square</md-button>,
+        <awc-button variant="filled" shape="square">Square</awc-button>,
       );
       await waitForComponent(page);
       await expect(component).toHaveClass(/md-button--square/);
@@ -77,7 +77,7 @@ test.describe('md-button', () => {
      CLICK / EVENT
      ============================================================== */
   test('fires mdClick event on click', async ({ mount, page }) => {
-    const component = await mount(<md-button variant="filled">Click me</md-button>);
+    const component = await mount(<awc-button variant="filled">Click me</awc-button>);
     await waitForComponent(page);
 
     const clicked = await component.evaluate((el) => {
@@ -93,16 +93,16 @@ test.describe('md-button', () => {
   /* ==============================================================
      HREF NAVIGATION
      ============================================================== */
-  /* md-button used to fake links: no anchor, role="button" on the host, and
+  /* awc-button used to fake links: no anchor, role="button" on the host, and
      navigation performed in JS via window.open. It now renders a real <a>, so
      the browser owns activation — which is what makes middle-click, cmd-click
      and "copy link address" work, none of which ever reach a JS handler.
      Asserted on the rendered markup because that is what the browser acts on. */
   test('button with href renders a real anchor the browser can act on', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" href="https://example.com" target="_blank">
+      <awc-button variant="filled" href="https://example.com" target="_blank">
         Link
-      </md-button>,
+      </awc-button>,
     );
     await waitForComponent(page);
 
@@ -129,7 +129,7 @@ test.describe('md-button', () => {
      ============================================================== */
   test('disabled button has aria-disabled and does not fire mdClick', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" disabled>Disabled</md-button>,
+      <awc-button variant="filled" disabled>Disabled</awc-button>,
     );
     await waitForComponent(page);
     await expect(component).toHaveAttribute('aria-disabled', 'true');
@@ -146,7 +146,7 @@ test.describe('md-button', () => {
 
   test('disabled button has tabindex="-1"', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" disabled>Disabled</md-button>,
+      <awc-button variant="filled" disabled>Disabled</awc-button>,
     );
     await waitForComponent(page);
     await expect(component).toHaveAttribute('tabindex', '-1');
@@ -157,7 +157,7 @@ test.describe('md-button', () => {
      ============================================================== */
   test('soft-disabled button is visually disabled but remains focusable', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" soft-disabled>Paste</md-button>,
+      <awc-button variant="filled" soft-disabled>Paste</awc-button>,
     );
     await waitForComponent(page);
     await expect(component).toHaveAttribute('aria-disabled', 'true');
@@ -167,7 +167,7 @@ test.describe('md-button', () => {
 
   test('soft-disabled button does not fire mdClick', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" soft-disabled>Paste</md-button>,
+      <awc-button variant="filled" soft-disabled>Paste</awc-button>,
     );
     await waitForComponent(page);
 
@@ -186,7 +186,7 @@ test.describe('md-button', () => {
      ============================================================== */
   test('loading button shows spinner in shadow DOM', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" loading>Loading</md-button>,
+      <awc-button variant="filled" loading>Loading</awc-button>,
     );
     await waitForComponent(page);
     await expect(component).toHaveAttribute('aria-disabled', 'true');
@@ -202,7 +202,7 @@ test.describe('md-button', () => {
 
   test('non-loading button does NOT render spinner', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled">Not loading</md-button>,
+      <awc-button variant="filled">Not loading</awc-button>,
     );
     await waitForComponent(page);
 
@@ -217,7 +217,7 @@ test.describe('md-button', () => {
      ============================================================== */
   test('renders leading icon in shadow DOM', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" icon="add">With Icon</md-button>,
+      <awc-button variant="filled" icon="add">With Icon</awc-button>,
     );
     await waitForComponent(page);
 
@@ -230,7 +230,7 @@ test.describe('md-button', () => {
 
   test('renders trailing icon in shadow DOM', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" trailing-icon="arrow_forward">Next</md-button>,
+      <awc-button variant="filled" trailing-icon="arrow_forward">Next</awc-button>,
     );
     await waitForComponent(page);
 
@@ -243,7 +243,7 @@ test.describe('md-button', () => {
 
   test('renders both leading and trailing icons', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" icon="add" trailing-icon="arrow_forward">Both</md-button>,
+      <awc-button variant="filled" icon="add" trailing-icon="arrow_forward">Both</awc-button>,
     );
     await waitForComponent(page);
 
@@ -261,10 +261,10 @@ test.describe('md-button', () => {
      ============================================================== */
   test('renders slotted leading icon via named slot', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled">
+      <awc-button variant="filled">
         <span slot="leading-icon" data-testid="custom-icon">★</span>
         Starred
-      </md-button>,
+      </awc-button>,
     );
     await waitForComponent(page);
 
@@ -277,10 +277,10 @@ test.describe('md-button', () => {
 
   test('renders slotted trailing icon via named slot', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled">
+      <awc-button variant="filled">
         Go
         <span slot="trailing-icon" data-testid="custom-trailing">→</span>
-      </md-button>,
+      </awc-button>,
     );
     await waitForComponent(page);
 
@@ -294,24 +294,24 @@ test.describe('md-button', () => {
   /* ==============================================================
      RIPPLE
      ============================================================== */
-  test('renders md-ripple by default (ripple enabled)', async ({ mount, page }) => {
-    const component = await mount(<md-button variant="filled">With Ripple</md-button>);
+  test('renders awc-ripple by default (ripple enabled)', async ({ mount, page }) => {
+    const component = await mount(<awc-button variant="filled">With Ripple</awc-button>);
     await waitForComponent(page);
 
     const hasRipple = await component.evaluate(
-      (el) => el.shadowRoot!.querySelector('md-ripple') !== null,
+      (el) => el.shadowRoot!.querySelector('awc-ripple') !== null,
     );
     expect(hasRipple).toBe(true);
   });
 
-  test('does not render md-ripple when ripple=false', async ({ mount, page }) => {
+  test('does not render awc-ripple when ripple=false', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" ripple={false}>No Ripple</md-button>,
+      <awc-button variant="filled" ripple={false}>No Ripple</awc-button>,
     );
     await waitForComponent(page);
 
     const hasRipple = await component.evaluate(
-      (el) => el.shadowRoot!.querySelector('md-ripple') !== null,
+      (el) => el.shadowRoot!.querySelector('awc-ripple') !== null,
     );
     expect(hasRipple).toBe(false);
   });
@@ -321,7 +321,7 @@ test.describe('md-button', () => {
      ============================================================== */
   test('exposes part attributes on internal elements', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" icon="add" loading>Parts</md-button>,
+      <awc-button variant="filled" icon="add" loading>Parts</awc-button>,
     );
     await waitForComponent(page);
 
@@ -346,7 +346,7 @@ test.describe('md-button', () => {
      reliably tracks the handleKeyDown code path.
      ============================================================== */
   test('keyboard Enter fires mdClick', async ({ mount, page }) => {
-    const component = await mount(<md-button variant="filled">Press me</md-button>);
+    const component = await mount(<awc-button variant="filled">Press me</awc-button>);
     await waitForComponent(page);
 
     const fired = await component.evaluate((el) => {
@@ -360,7 +360,7 @@ test.describe('md-button', () => {
   });
 
   test('keyboard Space fires mdClick', async ({ mount, page }) => {
-    const component = await mount(<md-button variant="filled">Press me</md-button>);
+    const component = await mount(<awc-button variant="filled">Press me</awc-button>);
     await waitForComponent(page);
 
     const fired = await component.evaluate((el) => {
@@ -374,7 +374,7 @@ test.describe('md-button', () => {
   });
 
   test('non-matching key does NOT fire mdClick', async ({ mount, page }) => {
-    const component = await mount(<md-button variant="filled">Press me</md-button>);
+    const component = await mount(<awc-button variant="filled">Press me</awc-button>);
     await waitForComponent(page);
 
     const fired = await component.evaluate((el) => {
@@ -389,7 +389,7 @@ test.describe('md-button', () => {
 
   test('keyboard Enter does NOT fire mdClick on disabled button', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" disabled>Disabled</md-button>,
+      <awc-button variant="filled" disabled>Disabled</awc-button>,
     );
     await waitForComponent(page);
 
@@ -405,7 +405,7 @@ test.describe('md-button', () => {
 
   test('keyboard Space does NOT fire mdClick on soft-disabled button', async ({ mount, page }) => {
     const component = await mount(
-      <md-button variant="filled" soft-disabled>Paste</md-button>,
+      <awc-button variant="filled" soft-disabled>Paste</awc-button>,
     );
     await waitForComponent(page);
 
@@ -423,14 +423,14 @@ test.describe('md-button', () => {
      A11Y — manual assertions
      ============================================================== */
   test('button has role="button" and tabindex="0"', async ({ mount, page }) => {
-    const component = await mount(<md-button variant="filled">OK</md-button>);
+    const component = await mount(<awc-button variant="filled">OK</awc-button>);
     await waitForComponent(page);
     await expect(component).toHaveAttribute('role', 'button');
     await expect(component).toHaveAttribute('tabindex', '0');
   });
 
   test('button label is rendered via slot', async ({ mount, page }) => {
-    const component = await mount(<md-button variant="filled">Hello World</md-button>);
+    const component = await mount(<awc-button variant="filled">Hello World</awc-button>);
     await waitForComponent(page);
     const text = await component.textContent();
     expect(text?.trim()).toBe('Hello World');
@@ -455,7 +455,7 @@ test.describe('md-button', () => {
 
     for (const variant of variants) {
       test(`${variant} variant passes axe scan`, async ({ mount, page }) => {
-        await mount(<md-button variant={variant}>Label</md-button>);
+        await mount(<awc-button variant={variant}>Label</awc-button>);
         await waitForComponent(page);
         const results = await scanPage(page);
         expect(results.violations).toEqual([]);
@@ -463,56 +463,56 @@ test.describe('md-button', () => {
     }
 
     test('disabled button passes axe scan', async ({ mount, page }) => {
-      await mount(<md-button variant="filled" disabled>Disabled</md-button>);
+      await mount(<awc-button variant="filled" disabled>Disabled</awc-button>);
       await waitForComponent(page);
       const results = await scanPage(page);
       expect(results.violations).toEqual([]);
     });
 
     test('soft-disabled button passes axe scan', async ({ mount, page }) => {
-      await mount(<md-button variant="filled" soft-disabled>Paste</md-button>);
+      await mount(<awc-button variant="filled" soft-disabled>Paste</awc-button>);
       await waitForComponent(page);
       const results = await scanPage(page);
       expect(results.violations).toEqual([]);
     });
 
     test('loading button passes axe scan', async ({ mount, page }) => {
-      await mount(<md-button variant="filled" loading>Loading</md-button>);
+      await mount(<awc-button variant="filled" loading>Loading</awc-button>);
       await waitForComponent(page);
       const results = await scanPage(page);
       expect(results.violations).toEqual([]);
     });
 
     test('button with leading icon passes axe scan', async ({ mount, page }) => {
-      await mount(<md-button variant="filled" icon="add">Add</md-button>);
+      await mount(<awc-button variant="filled" icon="add">Add</awc-button>);
       await waitForComponent(page);
       const results = await scanPage(page);
       expect(results.violations).toEqual([]);
     });
 
     test('button with trailing icon passes axe scan', async ({ mount, page }) => {
-      await mount(<md-button variant="filled" trailing-icon="arrow_forward">Next</md-button>);
+      await mount(<awc-button variant="filled" trailing-icon="arrow_forward">Next</awc-button>);
       await waitForComponent(page);
       const results = await scanPage(page);
       expect(results.violations).toEqual([]);
     });
 
     test('button with both icons passes axe scan', async ({ mount, page }) => {
-      await mount(<md-button variant="filled" icon="edit" trailing-icon="arrow_forward">Edit</md-button>);
+      await mount(<awc-button variant="filled" icon="edit" trailing-icon="arrow_forward">Edit</awc-button>);
       await waitForComponent(page);
       const results = await scanPage(page);
       expect(results.violations).toEqual([]);
     });
 
     test('xl size button passes axe scan', async ({ mount, page }) => {
-      await mount(<md-button variant="filled" size="xl">Extra Large</md-button>);
+      await mount(<awc-button variant="filled" size="xl">Extra Large</awc-button>);
       await waitForComponent(page);
       const results = await scanPage(page);
       expect(results.violations).toEqual([]);
     });
 
     test('square shape button passes axe scan', async ({ mount, page }) => {
-      await mount(<md-button variant="outlined" shape="square">Square</md-button>);
+      await mount(<awc-button variant="outlined" shape="square">Square</awc-button>);
       await waitForComponent(page);
       const results = await scanPage(page);
       expect(results.violations).toEqual([]);

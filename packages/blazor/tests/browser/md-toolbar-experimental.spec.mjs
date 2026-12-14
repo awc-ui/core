@@ -3,8 +3,8 @@ import { engines, scenario } from './scenario.mjs';
 import { gateBlazor } from './startup-gates.mjs';
 
 const path = '/md-toolbar-experimental';
-const shellFor = page => page.locator('awc-shell[data-awc-kind="md-toolbar"]');
-const toolbarFor = page => shellFor(page).locator(':scope > md-toolbar');
+const shellFor = page => page.locator('awc-shell[data-awc-kind="awc-toolbar"]');
+const toolbarFor = page => shellFor(page).locator(':scope > awc-toolbar');
 const action = (toolbar, name) => toolbar.getByRole('button', { name, exact: true });
 const model = (page, commands) => expect(page.getByTestId('commands')).toHaveText(JSON.stringify(commands));
 
@@ -36,9 +36,9 @@ scenario('Experimental MdToolbar keeps Core roving focus and forwards keyed comm
     const slots = () => toolbar.evaluate(host => Array.from(host.shadowRoot.querySelectorAll('slot'),
       slot => [slot.name, slot.assignedElements().map(child => [child.value, child.localName, child.parentElement === host])]));
     await expect.poll(slots).toEqual([
-      ['leading', [['start', 'md-icon-button', true]]],
-      ['', [['write', 'md-button', true], ['blocked', 'md-button', true], ['tools', 'md-icon-button', true]]],
-      ['trailing', [['finish', 'md-button', true]]],
+      ['leading', [['start', 'awc-icon-button', true]]],
+      ['', [['write', 'awc-button', true], ['blocked', 'awc-button', true], ['tools', 'awc-icon-button', true]]],
+      ['trailing', [['finish', 'awc-button', true]]],
       ['fab', []],
     ]);
     await expect(blocked).toBeDisabled();
@@ -92,7 +92,7 @@ scenario('Experimental MdToolbar keeps Core roving focus and forwards keyed comm
   }
 });
 
-for (const missing of ['md-toolbar', 'md-icon-button']) {
+for (const missing of ['awc-toolbar', 'awc-icon-button']) {
   scenario(`Experimental MdToolbar recovers after a failed ${missing} module`, engines, async ({ browser }, testInfo) => {
     testInfo.setTimeout(60_000);
     const page = await browser.newPage({ reducedMotion: 'reduce' });
@@ -144,7 +144,7 @@ for (const semantics of ['toolbar', 'generic']) {
         await write.focus();
         await assertRoving('write');
         const commands = [];
-        for (const tag of ['md-icon-button', 'md-button']) {
+        for (const tag of ['awc-icon-button', 'awc-button']) {
           await button('Toggle write icon').dispatchEvent('click');
           await expect(write).toHaveJSProperty('localName', tag);
           await expect(write).toBeFocused();

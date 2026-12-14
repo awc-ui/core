@@ -891,7 +891,7 @@ export const ro: Dictionary = {
   'wealth.proposal.trail.value': 'Mută {value}, comision trimestrial {fee}',
   'wealth.proposal.currentStep': 'La {name}',
 
-  /* ------------------------------------------------------ md-date-picker i18n */
+  /* ------------------------------------------------------ awc-date-picker i18n */
 
   'wealth.proposal.date.headline': 'Alegeți data întâlnirii',
   'wealth.proposal.date.selectDate': 'Alegeți o dată',
@@ -912,7 +912,7 @@ export const ro: Dictionary = {
   'wealth.proposal.date.toggleText': 'Comută la tastare',
   'wealth.proposal.date.yearGrid': 'An',
 
-  /* ------------------------------------------------------ md-time-picker i18n */
+  /* ------------------------------------------------------ awc-time-picker i18n */
 
   'wealth.proposal.time.headlineInput': 'Tastați ora întâlnirii',
   'wealth.proposal.time.headlineDial': 'Alegeți ora întâlnirii',

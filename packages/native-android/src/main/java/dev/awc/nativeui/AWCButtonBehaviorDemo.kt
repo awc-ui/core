@@ -32,7 +32,7 @@ fun AWCButtonBehaviorDemo(properties: Map<String, AWCValue> = emptyMap(), onEven
                 true
             }) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    AWCComponent("md-text-field", mapOf("label" to "Name", "name" to "name", "value" to "Ada", "required" to true, "minLength" to 2, "maxLength" to 40), onEvent = onEvent)
+                    AWCComponent("awc-text-field", mapOf("label" to "Name", "name" to "name", "value" to "Ada", "required" to true, "minLength" to 2, "maxLength" to 40), onEvent = onEvent)
                     Text("Enter submits this form", style = MaterialTheme.typography.bodySmall)
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Switch(cancel, { cancel = it }, Modifier.semantics { contentDescription = "Cancel actions" })
@@ -44,15 +44,15 @@ fun AWCButtonBehaviorDemo(properties: Map<String, AWCValue> = emptyMap(), onEven
                     }
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         val appearance = properties + mapOf("size" to "sm", "loading" to false, "disabled" to false, "softDisabled" to false)
-                        AWCComponent("md-button", appearance + mapOf("label" to "Submit", "value" to "submit", "type" to "submit", "toggle" to false, "href" to ""), onEvent = onEvent)
-                        AWCComponent("md-button", appearance + mapOf("label" to "Reset", "value" to "reset", "type" to "reset", "toggle" to false, "href" to ""), onEvent = onEvent)
+                        AWCComponent("awc-button", appearance + mapOf("label" to "Submit", "value" to "submit", "type" to "submit", "toggle" to false, "href" to ""), onEvent = onEvent)
+                        AWCComponent("awc-button", appearance + mapOf("label" to "Reset", "value" to "reset", "type" to "reset", "toggle" to false, "href" to ""), onEvent = onEvent)
                         AWCSlotsScope(AWCSlotRegistry(mapOf("leading-icon" to { Text("★") }))) {
-                            AWCComponent("md-button", appearance + mapOf("label" to "Toggle", "value" to "toggle", "type" to "button", "toggle" to true, "selected" to selected, "href" to ""), onEvent = { event, detail ->
+                            AWCComponent("awc-button", appearance + mapOf("label" to "Toggle", "value" to "toggle", "type" to "button", "toggle" to true, "selected" to selected, "href" to ""), onEvent = { event, detail ->
                                 if (event == "mdChange") selected = (detail as? Map<*, *>)?.get("selected") == true
                                 onEvent(event, detail)
                             })
                         }
-                        AWCComponent("md-button", appearance + mapOf("label" to "Link", "value" to "link", "type" to "button", "toggle" to false, "href" to "https://example.com", "target" to "_blank"), onEvent = onEvent)
+                        AWCComponent("awc-button", appearance + mapOf("label" to "Link", "value" to "link", "type" to "button", "toggle" to false, "href" to "https://example.com", "target" to "_blank"), onEvent = onEvent)
                     }
                     Text("Value: ${form.values["name"].orEmptyText()}")
                     Text("Selected: $selected")

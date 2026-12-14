@@ -37,8 +37,8 @@ const duration = computed(() => track.value?.durationSec ?? 0);
 const playing = computed(() => transport.value.state === 'playing');
 
 /*
- * `md-slider`'s `mdInput` detail is `{ value }`, AN OBJECT — while
- * `md-text-field`'s detail IS the bare string. Assuming one shape for both
+ * `awc-slider`'s `mdInput` detail is `{ value }`, AN OBJECT — while
+ * `awc-text-field`'s detail IS the bare string. Assuming one shape for both
  * yields `Number({value: 42})` → NaN, which then fails silently because the
  * clamps in `derive.ts` turn NaN back into the value already there.
  */
@@ -60,7 +60,7 @@ const sliderValue = (event: Event): number => {
 
     <div class="transport__controls">
       <div class="transport__buttons">
-        <md-icon-button
+        <awc-icon-button
           class="transport__button transport__shuffle"
           icon="shuffle"
           size="sm"
@@ -70,7 +70,7 @@ const sliderValue = (event: Event): number => {
           :aria-label="t('music.action.shuffle')"
           @click="player.toggleShuffle()"
         />
-        <md-icon-button
+        <awc-icon-button
           class="transport__button transport__previous"
           icon="skip_previous"
           :aria-label="t('music.action.previous')"
@@ -79,7 +79,7 @@ const sliderValue = (event: Event): number => {
         <!-- THE GLYPH IS THE ACTION, NOT THE STATE: a transport that is playing
              shows PAUSE, because pressing it pauses. The icon and the label come
              from the same two maps in the kit so they cannot disagree. -->
-        <md-icon-button
+        <awc-icon-button
           class="transport__button transport__play"
           :icon="transportIcon[transport.state]"
           variant="filled"
@@ -87,13 +87,13 @@ const sliderValue = (event: Event): number => {
           :data-playing="playing ? '' : undefined"
           @click="player.toggle()"
         />
-        <md-icon-button
+        <awc-icon-button
           class="transport__button transport__next"
           icon="skip_next"
           :aria-label="t('music.action.next')"
           @click="player.next()"
         />
-        <md-icon-button
+        <awc-icon-button
           class="transport__button transport__repeat"
           :icon="repeatIcon[transport.repeat]"
           size="sm"
@@ -106,7 +106,7 @@ const sliderValue = (event: Event): number => {
 
       <div class="transport__scrub">
         <span class="transport__time transport__elapsed">{{ clock(transport.positionSec) }}</span>
-        <md-slider
+        <awc-slider
           class="transport__slider"
           :min="0"
           :max="Math.max(1, duration)"
@@ -120,7 +120,7 @@ const sliderValue = (event: Event): number => {
     </div>
 
     <div class="transport__side">
-      <md-icon-button
+      <awc-icon-button
         class="transport__mute"
         :icon="transport.muted || transport.volume === 0 ? 'volume_off' : 'volume_up'"
         size="sm"
@@ -130,7 +130,7 @@ const sliderValue = (event: Event): number => {
       />
       <!-- The fader shows where it IS, not what you can hear: muting must not
            slide it to zero, or un-muting cannot put it back. -->
-      <md-slider
+      <awc-slider
         class="transport__volume"
         :min="0"
         :max="100"

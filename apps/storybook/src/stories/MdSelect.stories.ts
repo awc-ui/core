@@ -8,28 +8,28 @@ import { t } from '../i18n';
  *  shadow roots, so interactions address the real internals directly. */
 type SelectEl = HTMLElement & { value: string; open: boolean };
 const getSelect = async (canvasElement: HTMLElement): Promise<SelectEl> => {
-  const sel = canvasElement.querySelector('md-select') as SelectEl;
+  const sel = canvasElement.querySelector('awc-select') as SelectEl;
   await waitFor(() => expect(sel.classList.contains('hydrated')).toBe(true));
   return sel;
 };
 const fieldOf = (sel: SelectEl) =>
-  sel.shadowRoot!.querySelector('md-text-field') as HTMLElement;
+  sel.shadowRoot!.querySelector('awc-text-field') as HTMLElement;
 const inputOf = (sel: SelectEl) =>
   fieldOf(sel).shadowRoot!.querySelector('input') as HTMLInputElement;
 const optionsOf = (sel: SelectEl) =>
-  [...sel.shadowRoot!.querySelectorAll('md-menu-item')] as Array<
+  [...sel.shadowRoot!.querySelectorAll('awc-menu-item')] as Array<
     HTMLElement & { headline?: string }
   >;
 const key = (target: Element, k: string) =>
   target.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, composed: true }));
 
 /**
- * `md-select` — Material Design 3 single-select dropdown.
+ * `awc-select` — Material Design 3 single-select dropdown.
  *
- * Built from the library's own primitives: an `md-text-field` trigger
- * (readonly, `appear-focused` while open) and an `md-menu` option surface
+ * Built from the library's own primitives: an `awc-text-field` trigger
+ * (readonly, `appear-focused` while open) and an `awc-menu` option surface
  * (anchoring, viewport flip/clamp, roving tabindex, type-ahead, Escape).
- * Options are authored as slotted `<md-select-option>` children **or** via
+ * Options are authored as slotted `<awc-select-option>` children **or** via
  * the programmatic `options` array.
  */
 
@@ -50,7 +50,7 @@ const countryOptions = [
 
 const meta: Meta = {
   title: 'Selection/Select',
-  component: 'md-select',
+  component: 'awc-select',
   tags: ['autodocs'],
   parameters: { docs: { source: { language: 'html' } } },
   argTypes: {
@@ -92,7 +92,7 @@ const HEADING =
 export const Playground: Story = {
   render: (args, { globals }) => html`
     <div style="${BOX}">
-      <md-select
+      <awc-select
         variant=${args.variant}
         label=${args.label}
         placeholder=${args.placeholder}
@@ -104,11 +104,11 @@ export const Playground: Story = {
         max-height=${args.maxHeight ?? nothing}
         placement=${args.placement}
       >
-        <md-select-option value="red">${t(globals.locale, 'select.red')}</md-select-option>
-        <md-select-option value="green">${t(globals.locale, 'select.green')}</md-select-option>
-        <md-select-option value="blue">${t(globals.locale, 'select.blue')}</md-select-option>
-        <md-select-option value="purple">${t(globals.locale, 'select.purple')}</md-select-option>
-      </md-select>
+        <awc-select-option value="red">${t(globals.locale, 'select.red')}</awc-select-option>
+        <awc-select-option value="green">${t(globals.locale, 'select.green')}</awc-select-option>
+        <awc-select-option value="blue">${t(globals.locale, 'select.blue')}</awc-select-option>
+        <awc-select-option value="purple">${t(globals.locale, 'select.purple')}</awc-select-option>
+      </awc-select>
     </div>
   `,
   /** The core pointer + keyboard select flow, scripted (see the Interactions panel). */
@@ -122,7 +122,7 @@ export const Playground: Story = {
       for (const opt of optionsOf(sel)) expect(opt.getAttribute('role')).toBe('option');
       // The Playground's default args set no value, so nothing is selected yet.
       expect(
-        sel.shadowRoot!.querySelectorAll('md-menu-item[aria-selected="true"]').length,
+        sel.shadowRoot!.querySelectorAll('awc-menu-item[aria-selected="true"]').length,
       ).toBe(0);
     });
 
@@ -141,7 +141,7 @@ export const Playground: Story = {
       field.focus();
       key(field, 'ArrowDown');
       await waitFor(() => expect(sel.open).toBe(true));
-      const selected = sel.shadowRoot!.querySelectorAll('md-menu-item[aria-selected="true"]');
+      const selected = sel.shadowRoot!.querySelectorAll('awc-menu-item[aria-selected="true"]');
       expect(selected.length).toBe(1);
       key(field, 'Escape');
       await waitFor(() => expect(sel.open).toBe(false));
@@ -158,19 +158,19 @@ export const Variants: Story = {
     <div style="display:flex; gap:24px; padding:24px; flex-wrap:wrap;">
       <div style="width:240px;">
         <p style="${HEADING}">Outlined (default)</p>
-        <md-select variant="outlined" label="${t(globals.locale, 'select.colour')}" value="green">
-          <md-select-option value="red">${t(globals.locale, 'select.red')}</md-select-option>
-          <md-select-option value="green">${t(globals.locale, 'select.green')}</md-select-option>
-          <md-select-option value="blue">${t(globals.locale, 'select.blue')}</md-select-option>
-        </md-select>
+        <awc-select variant="outlined" label="${t(globals.locale, 'select.colour')}" value="green">
+          <awc-select-option value="red">${t(globals.locale, 'select.red')}</awc-select-option>
+          <awc-select-option value="green">${t(globals.locale, 'select.green')}</awc-select-option>
+          <awc-select-option value="blue">${t(globals.locale, 'select.blue')}</awc-select-option>
+        </awc-select>
       </div>
       <div style="width:240px;">
         <p style="${HEADING}">Filled</p>
-        <md-select variant="filled" label="${t(globals.locale, 'select.colour')}" value="blue">
-          <md-select-option value="red">${t(globals.locale, 'select.red')}</md-select-option>
-          <md-select-option value="green">${t(globals.locale, 'select.green')}</md-select-option>
-          <md-select-option value="blue">${t(globals.locale, 'select.blue')}</md-select-option>
-        </md-select>
+        <awc-select variant="filled" label="${t(globals.locale, 'select.colour')}" value="blue">
+          <awc-select-option value="red">${t(globals.locale, 'select.red')}</awc-select-option>
+          <awc-select-option value="green">${t(globals.locale, 'select.green')}</awc-select-option>
+          <awc-select-option value="blue">${t(globals.locale, 'select.blue')}</awc-select-option>
+        </awc-select>
       </div>
     </div>
   `,
@@ -182,16 +182,16 @@ export const AuthoringModes: Story = {
   render: (_args, { globals }) => html`
     <div style="display:flex; gap:24px; padding:24px; flex-wrap:wrap;">
       <div style="width:260px;">
-        <p style="${HEADING}">Slotted &lt;md-select-option&gt;</p>
-        <md-select label="${t(globals.locale, 'select.colour')}" value="red">
-          <md-select-option value="red" icon="circle" icon-color="#E53935">${t(globals.locale, 'select.red')}</md-select-option>
-          <md-select-option value="green" icon="circle" icon-color="#43A047">${t(globals.locale, 'select.green')}</md-select-option>
-          <md-select-option value="blue" icon="circle" icon-color="#1E88E5">${t(globals.locale, 'select.blue')}</md-select-option>
-        </md-select>
+        <p style="${HEADING}">Slotted &lt;awc-select-option&gt;</p>
+        <awc-select label="${t(globals.locale, 'select.colour')}" value="red">
+          <awc-select-option value="red" icon="circle" icon-color="#E53935">${t(globals.locale, 'select.red')}</awc-select-option>
+          <awc-select-option value="green" icon="circle" icon-color="#43A047">${t(globals.locale, 'select.green')}</awc-select-option>
+          <awc-select-option value="blue" icon="circle" icon-color="#1E88E5">${t(globals.locale, 'select.blue')}</awc-select-option>
+        </awc-select>
       </div>
       <div style="width:260px;">
         <p style="${HEADING}">Programmatic .options array</p>
-        <md-select label="${t(globals.locale, 'select.country')}" .options=${countryOptions} value="us"></md-select>
+        <awc-select label="${t(globals.locale, 'select.country')}" .options=${countryOptions} value="us"></awc-select>
         <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin-top:8px;">
           Brazil is <code>disabled</code> in the data.
         </p>
@@ -205,17 +205,17 @@ export const WithIconsAndSupportingText: Story = {
   name: 'Icons + supporting text',
   render: (_args, { globals }) => html`
     <div style="${BOX}">
-      <md-select label="${t(globals.locale, 'select.account')}" value="checking">
-        <md-select-option value="checking" icon="account_balance" supporting-text="•••• 4021">
+      <awc-select label="${t(globals.locale, 'select.account')}" value="checking">
+        <awc-select-option value="checking" icon="account_balance" supporting-text="•••• 4021">
           ${t(globals.locale, 'select.checking')}
-        </md-select-option>
-        <md-select-option value="savings" icon="savings" supporting-text="•••• 8830">
+        </awc-select-option>
+        <awc-select-option value="savings" icon="savings" supporting-text="•••• 8830">
           ${t(globals.locale, 'select.savings')}
-        </md-select-option>
-        <md-select-option value="credit" icon="credit_card" supporting-text="•••• 1102">
+        </awc-select-option>
+        <awc-select-option value="credit" icon="credit_card" supporting-text="•••• 1102">
           ${t(globals.locale, 'select.creditCard')}
-        </md-select-option>
-      </md-select>
+        </awc-select-option>
+      </awc-select>
     </div>
   `,
 };
@@ -227,22 +227,22 @@ export const MatchTriggerWidth: Story = {
     <div style="display:flex; gap:48px; padding:24px; flex-wrap:wrap;">
       <div style="width:320px;">
         <p style="${HEADING}">match-trigger-width (default)</p>
-        <md-select label="${t(globals.locale, 'select.fruit')}" match-trigger-width value="kiwi">
-          <md-select-option value="apple">${t(globals.locale, 'select.apple')}</md-select-option>
-          <md-select-option value="kiwi">${t(globals.locale, 'select.kiwi')}</md-select-option>
-          <md-select-option value="watermelon">${t(globals.locale, 'select.watermelon')}</md-select-option>
-        </md-select>
+        <awc-select label="${t(globals.locale, 'select.fruit')}" match-trigger-width value="kiwi">
+          <awc-select-option value="apple">${t(globals.locale, 'select.apple')}</awc-select-option>
+          <awc-select-option value="kiwi">${t(globals.locale, 'select.kiwi')}</awc-select-option>
+          <awc-select-option value="watermelon">${t(globals.locale, 'select.watermelon')}</awc-select-option>
+        </awc-select>
         <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin-top:8px;">
           Menu fills the trigger width.
         </p>
       </div>
       <div style="width:320px;">
         <p style="${HEADING}">match-trigger-width="false"</p>
-        <md-select label="${t(globals.locale, 'select.fruit')}" .matchTriggerWidth=${false} value="kiwi">
-          <md-select-option value="apple">${t(globals.locale, 'select.apple')}</md-select-option>
-          <md-select-option value="kiwi">${t(globals.locale, 'select.kiwi')}</md-select-option>
-          <md-select-option value="watermelon">${t(globals.locale, 'select.watermelon')}</md-select-option>
-        </md-select>
+        <awc-select label="${t(globals.locale, 'select.fruit')}" .matchTriggerWidth=${false} value="kiwi">
+          <awc-select-option value="apple">${t(globals.locale, 'select.apple')}</awc-select-option>
+          <awc-select-option value="kiwi">${t(globals.locale, 'select.kiwi')}</awc-select-option>
+          <awc-select-option value="watermelon">${t(globals.locale, 'select.watermelon')}</awc-select-option>
+        </awc-select>
         <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin-top:8px;">
           Menu sizes to its content instead.
         </p>
@@ -256,40 +256,40 @@ export const States: Story = {
   render: (_args, { globals }) => html`
     <div style="display:flex; flex-direction:column; gap:8px; padding:24px; width:280px;">
       <p style="${HEADING}">Empty</p>
-      <md-select label="${t(globals.locale, 'select.colour')}" placeholder="${t(globals.locale, 'select.choose')}">
-        <md-select-option value="red">${t(globals.locale, 'select.red')}</md-select-option>
-        <md-select-option value="green">${t(globals.locale, 'select.green')}</md-select-option>
-      </md-select>
+      <awc-select label="${t(globals.locale, 'select.colour')}" placeholder="${t(globals.locale, 'select.choose')}">
+        <awc-select-option value="red">${t(globals.locale, 'select.red')}</awc-select-option>
+        <awc-select-option value="green">${t(globals.locale, 'select.green')}</awc-select-option>
+      </awc-select>
 
       <p style="${HEADING}">Selected</p>
-      <md-select label="${t(globals.locale, 'select.colour')}" value="green">
-        <md-select-option value="red">${t(globals.locale, 'select.red')}</md-select-option>
-        <md-select-option value="green">${t(globals.locale, 'select.green')}</md-select-option>
-      </md-select>
+      <awc-select label="${t(globals.locale, 'select.colour')}" value="green">
+        <awc-select-option value="red">${t(globals.locale, 'select.red')}</awc-select-option>
+        <awc-select-option value="green">${t(globals.locale, 'select.green')}</awc-select-option>
+      </awc-select>
 
       <p style="${HEADING}">Error</p>
-      <md-select label="${t(globals.locale, 'select.colour')}" error error-text="${t(globals.locale, 'select.selectionRequired')}" required>
-        <md-select-option value="red">${t(globals.locale, 'select.red')}</md-select-option>
-        <md-select-option value="green">${t(globals.locale, 'select.green')}</md-select-option>
-      </md-select>
+      <awc-select label="${t(globals.locale, 'select.colour')}" error error-text="${t(globals.locale, 'select.selectionRequired')}" required>
+        <awc-select-option value="red">${t(globals.locale, 'select.red')}</awc-select-option>
+        <awc-select-option value="green">${t(globals.locale, 'select.green')}</awc-select-option>
+      </awc-select>
 
       <p style="${HEADING}">Supporting text</p>
-      <md-select label="${t(globals.locale, 'select.colour')}" supporting-text="${t(globals.locale, 'select.pickFavourite')}" value="red">
-        <md-select-option value="red">${t(globals.locale, 'select.red')}</md-select-option>
-        <md-select-option value="green">${t(globals.locale, 'select.green')}</md-select-option>
-      </md-select>
+      <awc-select label="${t(globals.locale, 'select.colour')}" supporting-text="${t(globals.locale, 'select.pickFavourite')}" value="red">
+        <awc-select-option value="red">${t(globals.locale, 'select.red')}</awc-select-option>
+        <awc-select-option value="green">${t(globals.locale, 'select.green')}</awc-select-option>
+      </awc-select>
 
       <p style="${HEADING}">Disabled</p>
-      <md-select label="${t(globals.locale, 'select.colour')}" disabled value="red">
-        <md-select-option value="red">${t(globals.locale, 'select.red')}</md-select-option>
-        <md-select-option value="green">${t(globals.locale, 'select.green')}</md-select-option>
-      </md-select>
+      <awc-select label="${t(globals.locale, 'select.colour')}" disabled value="red">
+        <awc-select-option value="red">${t(globals.locale, 'select.red')}</awc-select-option>
+        <awc-select-option value="green">${t(globals.locale, 'select.green')}</awc-select-option>
+      </awc-select>
     </div>
   `,
   /** Guard: a disabled select must not open — by pointer, keyboard, or the show() API. */
   play: async ({ canvasElement, step }) => {
-    const enabled = canvasElement.querySelector('md-select:not([disabled])') as SelectEl;
-    const disabled = canvasElement.querySelector('md-select[disabled]') as SelectEl;
+    const enabled = canvasElement.querySelector('awc-select:not([disabled])') as SelectEl;
+    const disabled = canvasElement.querySelector('awc-select[disabled]') as SelectEl;
     await waitFor(() => expect(enabled.classList.contains('hydrated')).toBe(true));
     await waitFor(() => expect(disabled.classList.contains('hydrated')).toBe(true));
 
@@ -325,11 +325,11 @@ export const States: Story = {
 export const Clearable: Story = {
   render: (_args, { globals }) => html`
     <div style="${BOX}">
-      <md-select label="${t(globals.locale, 'select.colour')}" clearable value="blue">
-        <md-select-option value="red">${t(globals.locale, 'select.red')}</md-select-option>
-        <md-select-option value="green">${t(globals.locale, 'select.green')}</md-select-option>
-        <md-select-option value="blue">${t(globals.locale, 'select.blue')}</md-select-option>
-      </md-select>
+      <awc-select label="${t(globals.locale, 'select.colour')}" clearable value="blue">
+        <awc-select-option value="red">${t(globals.locale, 'select.red')}</awc-select-option>
+        <awc-select-option value="green">${t(globals.locale, 'select.green')}</awc-select-option>
+        <awc-select-option value="blue">${t(globals.locale, 'select.blue')}</awc-select-option>
+      </awc-select>
       <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin-top:8px;">
         A clear (✕) button appears in the trigger once a value is chosen.
       </p>
@@ -372,11 +372,11 @@ export const Density: Story = {
     <div style="display:flex; flex-direction:column; gap:16px; padding:24px; width:280px;">
       ${[0, -1, -2, -3].map(
         (d) => html`
-          <md-select label="Density ${d}" .density=${d} value="green">
-            <md-select-option value="red">${t(globals.locale, 'select.red')}</md-select-option>
-            <md-select-option value="green">${t(globals.locale, 'select.green')}</md-select-option>
-            <md-select-option value="blue">${t(globals.locale, 'select.blue')}</md-select-option>
-          </md-select>
+          <awc-select label="Density ${d}" .density=${d} value="green">
+            <awc-select-option value="red">${t(globals.locale, 'select.red')}</awc-select-option>
+            <awc-select-option value="green">${t(globals.locale, 'select.green')}</awc-select-option>
+            <awc-select-option value="blue">${t(globals.locale, 'select.blue')}</awc-select-option>
+          </awc-select>
         `,
       )}
     </div>
@@ -392,11 +392,11 @@ export const LongList: Story = {
     ];
     return html`
       <div style="${BOX}">
-        <md-select label="${t(globals.locale, 'select.month')}" value="June" max-height="240">
+        <awc-select label="${t(globals.locale, 'select.month')}" value="June" max-height="240">
           ${months.map(
-            (m) => html`<md-select-option value=${m}>${m}</md-select-option>`,
+            (m) => html`<awc-select-option value=${m}>${m}</awc-select-option>`,
           )}
-        </md-select>
+        </awc-select>
         <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin-top:8px;">
           <code>max-height="240"</code> caps the dropdown — the list scrolls with
           top/bottom edge shadows. Type "s" to jump to September (type-ahead).
@@ -453,13 +453,13 @@ export const VirtualizedTenMillion: Story = {
     };
     return html`
       <div style="${BOX}">
-        <md-select
+        <awc-select
           ${ref(onRef)}
           label="${t(globals.locale, 'select.option')}"
           virtualize="always"
           filterable
           max-height="320"
-        ></md-select>
+        ></awc-select>
         <p
           class="vstatus"
           style="font:500 12px/16px Roboto,sans-serif; color: var(--md-sys-color-on-surface-variant, #49454F); margin-top:8px; min-height:16px;"
@@ -512,13 +512,13 @@ export const VirtualizedWithIconsAndSupportingText: Story = {
     };
     return html`
       <div style="${BOX}">
-        <md-select
+        <awc-select
           ${ref(onRef)}
           label="${t(globals.locale, 'select.item')}"
           virtualize="always"
           filterable
           max-height="360"
-        ></md-select>
+        ></awc-select>
         <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin-top:8px;">
           100,000 virtualized rows, each with a leading icon and a supporting line —
           both packed into WASM next to the label. Open and scroll; only the
@@ -597,7 +597,7 @@ const virtualRich5MLoaded = new WeakSet<Element>();
 
 export const VirtualizedFiveMillionWithIconsAndText: Story = {
   render: (_args, { globals }) => {
-    // `ref` fires with the <md-select> element once it's in the DOM. Load there
+    // `ref` fires with the <awc-select> element once it's in the DOM. Load there
     // (not at module scope) so we have the real element to call loadOptions on.
     const onRef = (el?: Element) => {
       if (!el || virtualRich5MLoaded.has(el)) return; // load once per element
@@ -630,13 +630,13 @@ export const VirtualizedFiveMillionWithIconsAndText: Story = {
 
     return html`
       <div style="${BOX}">
-        <md-select
+        <awc-select
           ${ref(onRef)}
           label="${t(globals.locale, 'select.item')}"
           virtualize="always"
           filterable
           max-height="360"
-        ></md-select>
+        ></awc-select>
         <p
           class="vstatus"
           style="font:500 12px/16px Roboto,sans-serif; color: var(--md-sys-color-on-surface-variant, #49454F); margin-top:8px; min-height:16px;"
@@ -658,11 +658,11 @@ export const VirtualizedFiveMillionWithIconsAndText: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl" style="${BOX}">
-      <md-select label="اللون" value="green">
-        <md-select-option value="red">أحمر</md-select-option>
-        <md-select-option value="green">أخضر</md-select-option>
-        <md-select-option value="blue">أزرق</md-select-option>
-      </md-select>
+      <awc-select label="اللون" value="green">
+        <awc-select-option value="red">أحمر</awc-select-option>
+        <awc-select-option value="green">أخضر</awc-select-option>
+        <awc-select-option value="blue">أزرق</awc-select-option>
+      </awc-select>
     </div>
   `,
 };
@@ -730,7 +730,7 @@ export const Localization: Story = {
               <p style="font:600 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0 0 8px;">
                 ${loc.code.toUpperCase()} · ${loc.dir.toUpperCase()}
               </p>
-              <md-select
+              <awc-select
                 ${ref(loaderFor(loc))}
                 label="${loc.label}"
                 placeholder="${loc.placeholder}"
@@ -742,7 +742,7 @@ export const Localization: Story = {
                 search-placeholder="${loc.search}"
                 no-results-text="${loc.noResults}"
                 clear-label="${loc.clear}"
-              ></md-select>
+              ></awc-select>
             </div>
           `,
         )}
@@ -766,23 +766,23 @@ export const IconCustomization: Story = {
         <p style="font:600 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0 0 8px;">
           clear-icon + dropdown-icon props
         </p>
-        <md-select
+        <awc-select
           label="${t(globals.locale, 'select.priority')}"
           value="high"
           clearable
           clear-icon="cancel"
           dropdown-icon="expand_more"
         >
-          <md-select-option value="low">${t(globals.locale, 'select.low')}</md-select-option>
-          <md-select-option value="medium">${t(globals.locale, 'select.medium')}</md-select-option>
-          <md-select-option value="high">${t(globals.locale, 'select.high')}</md-select-option>
-        </md-select>
+          <awc-select-option value="low">${t(globals.locale, 'select.low')}</awc-select-option>
+          <awc-select-option value="medium">${t(globals.locale, 'select.medium')}</awc-select-option>
+          <awc-select-option value="high">${t(globals.locale, 'select.high')}</awc-select-option>
+        </awc-select>
       </div>
       <div style="width:240px;">
         <p style="font:600 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0 0 8px;">
           slotted caret (custom SVG)
         </p>
-        <md-select label="${t(globals.locale, 'select.sort')}" value="az">
+        <awc-select label="${t(globals.locale, 'select.sort')}" value="az">
           <svg
             slot="dropdown-icon"
             width="18"
@@ -795,9 +795,9 @@ export const IconCustomization: Story = {
           >
             <path d="M6 9l6 6 6-6" />
           </svg>
-          <md-select-option value="az">A–Z</md-select-option>
-          <md-select-option value="za">Z–A</md-select-option>
-        </md-select>
+          <awc-select-option value="az">A–Z</awc-select-option>
+          <awc-select-option value="za">Z–A</awc-select-option>
+        </awc-select>
       </div>
     </div>
   `,
@@ -820,13 +820,13 @@ export const Loading: Story = {
         <p style="font:600 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0 0 8px;">
           trigger spinner + open menu shows a wavy progress bar
         </p>
-        <md-select label="${t(globals.locale, 'select.account')}" loading ?open=${viewMode !== 'docs'} placeholder="${t(globals.locale, 'select.loadingAccounts')}"></md-select>
+        <awc-select label="${t(globals.locale, 'select.account')}" loading ?open=${viewMode !== 'docs'} placeholder="${t(globals.locale, 'select.loadingAccounts')}"></awc-select>
       </div>
       <div style="width:240px;">
         <p style="font:600 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:0 0 8px;">
           custom loader (slot)
         </p>
-        <md-select label="${t(globals.locale, 'select.account')}" loading placeholder="${t(globals.locale, 'select.fetching')}">
+        <awc-select label="${t(globals.locale, 'select.account')}" loading placeholder="${t(globals.locale, 'select.fetching')}">
           <span
             slot="loader"
             class="material-symbols-outlined"
@@ -834,7 +834,7 @@ export const Loading: Story = {
             aria-hidden="true"
             >progress_activity</span
           >
-        </md-select>
+        </awc-select>
       </div>
     </div>
     <style>
@@ -876,12 +876,12 @@ export const FullWidthResponsive: Story = {
           border-radius: 12px;
         "
       >
-        <md-select full-width match-trigger-width label="${t(globals.locale, 'select.country')}" value="us">
-          <md-select-option value="us">United States</md-select-option>
-          <md-select-option value="gb">United Kingdom</md-select-option>
-          <md-select-option value="de">Germany</md-select-option>
-          <md-select-option value="jp">Japan</md-select-option>
-        </md-select>
+        <awc-select full-width match-trigger-width label="${t(globals.locale, 'select.country')}" value="us">
+          <awc-select-option value="us">United States</awc-select-option>
+          <awc-select-option value="gb">United Kingdom</awc-select-option>
+          <awc-select-option value="de">Germany</awc-select-option>
+          <awc-select-option value="jp">Japan</awc-select-option>
+        </awc-select>
       </div>
 
       <p style="font:400 12px/16px Roboto,sans-serif; color:var(--md-sys-color-on-surface-variant, #49454F); margin:8px 0 0;">
@@ -889,14 +889,14 @@ export const FullWidthResponsive: Story = {
         the layout stays responsive as the row shrinks.
       </p>
       <div style="display:flex; gap:16px; flex-wrap:wrap;">
-        <md-select full-width style="flex:1 1 200px;" label="${t(globals.locale, 'select.firstName')}" value="a">
-          <md-select-option value="a">Ada</md-select-option>
-          <md-select-option value="b">Grace</md-select-option>
-        </md-select>
-        <md-select full-width style="flex:1 1 200px;" label="${t(globals.locale, 'select.lastName')}" value="x">
-          <md-select-option value="x">Lovelace</md-select-option>
-          <md-select-option value="y">Hopper</md-select-option>
-        </md-select>
+        <awc-select full-width style="flex:1 1 200px;" label="${t(globals.locale, 'select.firstName')}" value="a">
+          <awc-select-option value="a">Ada</awc-select-option>
+          <awc-select-option value="b">Grace</awc-select-option>
+        </awc-select>
+        <awc-select full-width style="flex:1 1 200px;" label="${t(globals.locale, 'select.lastName')}" value="x">
+          <awc-select-option value="x">Lovelace</awc-select-option>
+          <awc-select-option value="y">Hopper</awc-select-option>
+        </awc-select>
       </div>
     </div>
   `,
@@ -913,11 +913,11 @@ export const DarkTheme: Story = {
   ],
   render: (_args, { globals }) => html`
     <div style="width:280px;">
-      <md-select label="${t(globals.locale, 'select.colour')}" value="blue">
-        <md-select-option value="red">${t(globals.locale, 'select.red')}</md-select-option>
-        <md-select-option value="green">${t(globals.locale, 'select.green')}</md-select-option>
-        <md-select-option value="blue">${t(globals.locale, 'select.blue')}</md-select-option>
-      </md-select>
+      <awc-select label="${t(globals.locale, 'select.colour')}" value="blue">
+        <awc-select-option value="red">${t(globals.locale, 'select.red')}</awc-select-option>
+        <awc-select-option value="green">${t(globals.locale, 'select.green')}</awc-select-option>
+        <awc-select-option value="blue">${t(globals.locale, 'select.blue')}</awc-select-option>
+      </awc-select>
     </div>
   `,
 };
@@ -934,9 +934,9 @@ export const FormParticipation: Story = {
         out.textContent = `colour = ${data.get('colour') ?? '(none)'}`;
       }}
     >
-      <md-select name="colour" label="${t(globals.locale, 'select.colour')}" value="green" .options=${colorOptions.map((o) => ({ ...o, label: t(globals.locale, 'select.' + o.value) }))}></md-select>
+      <awc-select name="colour" label="${t(globals.locale, 'select.colour')}" value="green" .options=${colorOptions.map((o) => ({ ...o, label: t(globals.locale, 'select.' + o.value) }))}></awc-select>
       <div style="margin-top:16px; display:flex; gap:8px;">
-        <md-button type="submit" variant="filled">${t(globals.locale, 'submit')}</md-button>
+        <awc-button type="submit" variant="filled">${t(globals.locale, 'submit')}</awc-button>
       </div>
       <div
         id="select-form-out"
@@ -951,8 +951,8 @@ export const FormParticipation: Story = {
     const form = canvasElement.querySelector('form') as HTMLFormElement;
     const sel = await getSelect(canvasElement);
     const out = canvasElement.querySelector('#select-form-out') as HTMLElement;
-    const submitBtn = canvasElement.querySelector('md-button[type="submit"]') as HTMLElement;
-    // The submit md-button must be hydrated or its click is a silent no-op
+    const submitBtn = canvasElement.querySelector('awc-button[type="submit"]') as HTMLElement;
+    // The submit awc-button must be hydrated or its click is a silent no-op
     // (form never submits, readout stays on the placeholder).
     await waitFor(() => expect(submitBtn.classList.contains('hydrated')).toBe(true));
     const submit = () => submitBtn.click();
@@ -1042,20 +1042,20 @@ export const CustomCSS: Story = {
     <div style="display:flex; gap:32px; padding:24px; flex-wrap:wrap;">
       <div>
         <p style="${HEADING}">Design tokens</p>
-        <md-select class="brand-select" variant="outlined" label="${t(globals.locale, 'select.colour')}" clearable value="green">
-          <md-select-option value="red" icon="circle">${t(globals.locale, 'select.red')}</md-select-option>
-          <md-select-option value="green" icon="circle">${t(globals.locale, 'select.green')}</md-select-option>
-          <md-select-option value="blue" icon="circle">${t(globals.locale, 'select.blue')}</md-select-option>
-        </md-select>
+        <awc-select class="brand-select" variant="outlined" label="${t(globals.locale, 'select.colour')}" clearable value="green">
+          <awc-select-option value="red" icon="circle">${t(globals.locale, 'select.red')}</awc-select-option>
+          <awc-select-option value="green" icon="circle">${t(globals.locale, 'select.green')}</awc-select-option>
+          <awc-select-option value="blue" icon="circle">${t(globals.locale, 'select.blue')}</awc-select-option>
+        </awc-select>
       </div>
 
       <div style="width:280px;">
         <p style="${HEADING}">::part() styling</p>
-        <md-select class="part-select" variant="outlined" label="${t(globals.locale, 'select.colour')}" value="blue">
-          <md-select-option value="red" icon="circle">${t(globals.locale, 'select.red')}</md-select-option>
-          <md-select-option value="green" icon="circle">${t(globals.locale, 'select.green')}</md-select-option>
-          <md-select-option value="blue" icon="circle">${t(globals.locale, 'select.blue')}</md-select-option>
-        </md-select>
+        <awc-select class="part-select" variant="outlined" label="${t(globals.locale, 'select.colour')}" value="blue">
+          <awc-select-option value="red" icon="circle">${t(globals.locale, 'select.red')}</awc-select-option>
+          <awc-select-option value="green" icon="circle">${t(globals.locale, 'select.green')}</awc-select-option>
+          <awc-select-option value="blue" icon="circle">${t(globals.locale, 'select.blue')}</awc-select-option>
+        </awc-select>
       </div>
     </div>
   `,
@@ -1083,11 +1083,11 @@ export const ProgrammaticApi: Story = {
   name: 'Programmatic API',
   render: (_args, { globals }) => html`
     <div style="${BOX}">
-      <md-select label="${t(globals.locale, 'select.colour')}" value="green">
-        <md-select-option value="red">${t(globals.locale, 'select.red')}</md-select-option>
-        <md-select-option value="green">${t(globals.locale, 'select.green')}</md-select-option>
-        <md-select-option value="blue">${t(globals.locale, 'select.blue')}</md-select-option>
-      </md-select>
+      <awc-select label="${t(globals.locale, 'select.colour')}" value="green">
+        <awc-select-option value="red">${t(globals.locale, 'select.red')}</awc-select-option>
+        <awc-select-option value="green">${t(globals.locale, 'select.green')}</awc-select-option>
+        <awc-select-option value="blue">${t(globals.locale, 'select.blue')}</awc-select-option>
+      </awc-select>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
@@ -1106,7 +1106,7 @@ export const ProgrammaticApi: Story = {
     await step('focusTrigger() moves focus onto the trigger field', async () => {
       inputOf(sel).blur();
       await api.focusTrigger();
-      // Focus lands on the inner input → md-text-field is sel.shadowRoot's activeElement.
+      // Focus lands on the inner input → awc-text-field is sel.shadowRoot's activeElement.
       await waitFor(() => expect(sel.shadowRoot!.activeElement).toBe(fieldOf(sel)));
     });
 

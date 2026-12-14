@@ -10,21 +10,21 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdOtpFieldCompleteDetail, MdOtpFieldCustomEvent, MdOtpFieldInvalidDetail, MdOtpFieldValidityDetail } from "@awc-ui/core";
+import type { AwcOtpFieldCustomEvent, MdOtpFieldCompleteDetail, MdOtpFieldInvalidDetail, MdOtpFieldValidityDetail } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdOtpField as MdOtpFieldElement, defineCustomElement as defineMdOtpField } from "@awc-ui/core/dist/components/md-otp-field.js";
+import { AwcOtpField as AwcOtpFieldElement, defineCustomElement as defineAwcOtpField } from "@awc-ui/core/dist/components/awc-otp-field.js";
 
 export type MdOtpFieldEvents = {
-    onMdInput: EventName<MdOtpFieldCustomEvent<string>>,
-    onMdChange: EventName<MdOtpFieldCustomEvent<string>>,
-    onMdComplete: EventName<MdOtpFieldCustomEvent<MdOtpFieldCompleteDetail>>,
-    onMdInvalidInput: EventName<MdOtpFieldCustomEvent<MdOtpFieldInvalidDetail>>,
-    onMdValidityChange: EventName<MdOtpFieldCustomEvent<MdOtpFieldValidityDetail>>
+    onMdInput: EventName<AwcOtpFieldCustomEvent<string>>,
+    onMdChange: EventName<AwcOtpFieldCustomEvent<string>>,
+    onMdComplete: EventName<AwcOtpFieldCustomEvent<MdOtpFieldCompleteDetail>>,
+    onMdInvalidInput: EventName<AwcOtpFieldCustomEvent<MdOtpFieldInvalidDetail>>,
+    onMdValidityChange: EventName<AwcOtpFieldCustomEvent<MdOtpFieldValidityDetail>>
 };
 
-export const MdOtpField: StencilReactComponent<MdOtpFieldElement, MdOtpFieldEvents, Components.MdOtpField> = /*@__PURE__*/ createComponent<MdOtpFieldElement, MdOtpFieldEvents, Components.MdOtpField>({
-    tagName: 'md-otp-field',
-    elementClass: MdOtpFieldElement,
+export const MdOtpField: StencilReactComponent<AwcOtpFieldElement, MdOtpFieldEvents, Components.AwcOtpField> = /*@__PURE__*/ createComponent<AwcOtpFieldElement, MdOtpFieldEvents, Components.AwcOtpField>({
+    tagName: 'awc-otp-field',
+    elementClass: AwcOtpFieldElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -34,5 +34,5 @@ export const MdOtpField: StencilReactComponent<MdOtpFieldElement, MdOtpFieldEven
         onMdInvalidInput: 'mdInvalidInput',
         onMdValidityChange: 'mdValidityChange'
     } as MdOtpFieldEvents,
-    defineCustomElement: defineMdOtpField
+    defineCustomElement: defineAwcOtpField
 });

@@ -34,11 +34,11 @@ const cp = getCounterpartyById(Astro.params.id!)!;
     ]}
   >
     <Fragment slot="aside">
-      <md-status-dot {...watchDotProps(t, cp.watchlist)} />
-      <md-chip {...ratingChip(t, cp.ratingLabel, cp.ratingBand, cp.grade)} />
+      <awc-status-dot {...watchDotProps(t, cp.watchlist)} />
+      <awc-chip {...ratingChip(t, cp.ratingLabel, cp.ratingBand, cp.grade)} />
       {
         cp.watchlist && (
-          <md-chip
+          <awc-chip
             variant="assist"
             appearance="filled"
             color="error"

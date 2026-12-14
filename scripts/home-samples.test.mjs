@@ -34,7 +34,7 @@ test('homepage samples cover the 56 published main components with all eight rea
   assert.equal(new Set(samples.map(({ tag }) => tag)).size, samples.length);
 
   for (const sample of samples) {
-    const component = JSON.parse(readFileSync(resolve(componentData, `${sample.tag.slice(3)}.json`), 'utf8'));
+    const component = JSON.parse(readFileSync(resolve(componentData, `${sample.tag.slice(4)}.json`), 'utf8'));
     assert.equal(component.subComponentOf, null, `${sample.tag} is a main component`);
     assert.equal(sample.parent, null, `${sample.tag} is not a subcomponent`);
     assert.match(sample.icon, /^[a-z][a-z0-9_]*$/, `${sample.tag} has a Material Symbol`);
@@ -73,7 +73,7 @@ test('Blazor examples stay native and the line chart carries its dashboard serie
     assert.doesNotMatch(sample.code.blazor, /IJSRuntime|JS\.Invoke|eval\s*\(|<script\b/i, `${sample.tag} has no Razor JavaScript fallback`);
   }
 
-  const chart = samples.find(({ tag }) => tag === 'md-line-chart');
+  const chart = samples.find(({ tag }) => tag === 'awc-line-chart');
   assert.ok(chart, 'line chart sample exists');
   assert.match(chart.code.blazor, /<MdLineChart\b/);
   assert.match(chart.code.blazor, /<MdChartSeriesContent\b/);
@@ -95,11 +95,11 @@ test('sample selectors and component launchers have live targets', () => {
   ]) assert.ok(playground.includes(selector.replaceAll('[', '').replaceAll(']', '').replaceAll('.', '')), `Playground has ${selector}`);
 
   assert.match(playgroundLogic, /get\('\[data-preview\] '\s*\+\s*current\.tag\)/);
-  assert.equal(playground.match(/href=\{laboratory \+ '#md-button'\}/g)?.length, 2);
+  assert.equal(playground.match(/href=\{laboratory \+ '#awc-button'\}/g)?.length, 2);
   assert.ok(readFileSync(resolve(componentDocs, 'button.mdx'), 'utf8').length > 0, 'default component launcher target exists');
 
   for (const sample of samples) {
-    const slug = (sample.parent ?? sample.tag).replace(/^md-/, '').replace(/^segmented-button-set$/, 'segmented-button');
+    const slug = (sample.parent ?? sample.tag).replace(/^awc-/, '').replace(/^segmented-button-set$/, 'segmented-button');
     assert.ok(readFileSync(resolve(componentDocs, `${slug}.mdx`), 'utf8').length > 0, `${sample.tag} reference target exists`);
   }
 });
@@ -119,9 +119,9 @@ test('Laboratory links open the web preview with the chosen component and Usage 
 
 test('Laboratory links drop legacy platform overrides without mutating the base URL', () => {
   for (const [platform, technology] of [['ios', 'swiftui'], ['android', 'android']]) {
-    const base = new URL(`https://awc-ui.dev/laboratory/?platform=${platform}#md-card`);
-    assert.equal(laboratoryExampleURL(base, 'md-button', technology),
-      `https://awc-ui.dev/laboratory/?technology=${technology}#md-button`);
+    const base = new URL(`https://awc-ui.dev/laboratory/?platform=${platform}#awc-card`);
+    assert.equal(laboratoryExampleURL(base, 'awc-button', technology),
+      `https://awc-ui.dev/laboratory/?technology=${technology}#awc-button`);
     assert.equal(base.searchParams.get('platform'), platform);
   }
 });

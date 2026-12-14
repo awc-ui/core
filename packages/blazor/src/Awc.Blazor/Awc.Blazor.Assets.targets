@@ -107,10 +107,10 @@
     <Error Condition="!Exists('$(_AwcCorePackageJson)')"
            Text="Core's package.json is missing: $(_AwcCorePackageJson) does not exist (AwcCorePackageDir is '$(AwcCorePackageDir)'). Install the workspace with: pnpm install" />
     <ItemGroup>
-      <_AwcCoreModule Include="$(_AwcCoreComponentsDir)md-*.js" />
+      <_AwcCoreModule Include="$(_AwcCoreComponentsDir)awc-*.js" />
     </ItemGroup>
     <Error Condition="'@(_AwcCoreModule)' == ''"
-           Text="Core's hydration-capable build is missing: no md-*.js in $(_AwcCoreComponentsDir) (AwcCorePackageDir is '$(AwcCorePackageDir)'). Build it with: pnpm --filter @awc-ui/core build" />
+           Text="Core's hydration-capable build is missing: no awc-*.js in $(_AwcCoreComponentsDir) (AwcCorePackageDir is '$(AwcCorePackageDir)'). Build it with: pnpm --filter @awc-ui/core build" />
 
     <PropertyGroup>
       <_AwcCorePackageText>$([System.IO.File]::ReadAllText('$(_AwcCorePackageJson)'))</_AwcCorePackageText>

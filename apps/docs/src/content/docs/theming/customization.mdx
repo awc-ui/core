@@ -20,23 +20,23 @@ Every component exposes public CSS custom properties following the `--md-{name}-
 ### Per-Instance Override (inline)
 
 ```html
-<md-button
+<awc-button
   variant="filled"
   style="--md-button-container-color: coral;
          --md-button-label-color: white;">
   Custom Colors
-</md-button>
+</awc-button>
 ```
 
 ### Class-Based Theming
 
 ```css
-md-button.danger {
+awc-button.danger {
   --md-button-container-color: var(--md-sys-color-error);
   --md-button-label-color: var(--md-sys-color-on-error);
 }
 
-md-button.brand {
+awc-button.brand {
   --md-button-container-color: #6200ee;
   --md-button-label-color: #ffffff;
   --md-button-container-shape: 8px;
@@ -44,14 +44,14 @@ md-button.brand {
 ```
 
 ```html
-<md-button variant="filled" class="danger">Delete</md-button>
-<md-button variant="filled" class="brand">Brand</md-button>
+<awc-button variant="filled" class="danger">Delete</awc-button>
+<awc-button variant="filled" class="brand">Brand</awc-button>
 ```
 
 ### Per-Variant Override
 
 ```css
-md-button[variant="outlined"].subtle {
+awc-button[variant="outlined"].subtle {
   --md-button-outline-color: transparent;
   --md-button-label-color: var(--md-sys-color-tertiary);
 }
@@ -79,28 +79,28 @@ Every styleable internal element has a `part` attribute, allowing direct CSS sty
 
 ```css
 /* Style the label text */
-md-button::part(label) {
+awc-button::part(label) {
   text-transform: uppercase;
   letter-spacing: 1.5px;
 }
 
 /* Style the icon */
-md-button::part(icon) {
+awc-button::part(icon) {
   font-variation-settings: 'FILL' 1;
 }
 
 /* Style the state layer */
-md-button::part(state-layer) {
+awc-button::part(state-layer) {
   background-color: teal;
 }
 
 /* Combine with pseudo-classes */
-md-button:hover::part(label) {
+awc-button:hover::part(label) {
   text-decoration: underline;
 }
 
 /* Target specific variants */
-md-button[variant="filled"]::part(icon) {
+awc-button[variant="filled"]::part(icon) {
   filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
 }
 ```
@@ -125,41 +125,41 @@ Replace the default Material Symbols icon with any custom element:
 
 ```html
 <!-- SVG icon -->
-<md-button variant="filled">
+<awc-button variant="filled">
   <svg slot="leading-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77..."/>
   </svg>
   Starred
-</md-button>
+</awc-button>
 
 <!-- FontAwesome icon -->
-<md-button variant="outlined">
+<awc-button variant="outlined">
   <i slot="leading-icon" class="fa-solid fa-plus"></i>
   Add Item
-</md-button>
+</awc-button>
 
 <!-- Emoji -->
-<md-button variant="elevated">
+<awc-button variant="elevated">
   <span slot="leading-icon">🚀</span>
   Launch
-</md-button>
+</awc-button>
 ```
 
 ### Dialog Slots
 
 ```html
-<md-dialog headline="Edit Profile">
+<awc-dialog headline="Edit Profile">
   <!-- Default slot: body content -->
   <form>
-    <md-text-field variant="outlined" label="Name"></md-text-field>
+    <awc-text-field variant="outlined" label="Name"></awc-text-field>
   </form>
 
   <!-- Actions slot: footer buttons -->
   <div slot="actions">
-    <md-button variant="text">Cancel</md-button>
-    <md-button variant="filled">Save</md-button>
+    <awc-button variant="text">Cancel</awc-button>
+    <awc-button variant="filled">Save</awc-button>
   </div>
-</md-dialog>
+</awc-dialog>
 ```
 
 ## Combining Techniques
@@ -168,28 +168,28 @@ For maximum control, combine all three approaches:
 
 ```html
 <style>
-  md-button.premium {
+  awc-button.premium {
     --md-button-container-color: linear-gradient(135deg, #667eea, #764ba2);
     --md-button-label-color: white;
     --md-button-container-shape: 12px;
   }
 
-  md-button.premium::part(label) {
+  awc-button.premium::part(label) {
     font-weight: 700;
     letter-spacing: 0.5px;
   }
 
-  md-button.premium::part(icon) {
+  awc-button.premium::part(icon) {
     filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.5));
   }
 </style>
 
-<md-button variant="filled" class="premium">
+<awc-button variant="filled" class="premium">
   <svg slot="leading-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77..."/>
   </svg>
   Premium Action
-</md-button>
+</awc-button>
 ```
 
 ## Global Theme Override

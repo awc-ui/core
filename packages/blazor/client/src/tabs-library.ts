@@ -14,10 +14,10 @@ import { setHostReadiness } from "./readiness";
 import type { Reconciler, ReconcileKind } from "./reconcile";
 import { clearStartupFailure, showStartupFailure } from "./startup-failure";
 
-const tag = "md-tabs";
-const childTag = "md-tab";
+const tag = "awc-tabs";
+const childTag = "awc-tab";
 const panelContainer = "data-awc-tab-panels";
-const nativePanelRoot = "md-tab-panels";
+const nativePanelRoot = "awc-tab-panels";
 const tabAttributes = [childKeyAttribute, "id", "label", "icon", "disabled", "inline-icon", "density", "controls"];
 const panelAttributes = [childKeyAttribute, "id", "role", "aria-labelledby", "tabindex"];
 
@@ -122,7 +122,7 @@ function applyMembers(controlId: string, connection: Connection, frame: Frame) {
       host.after(root);
     }
     connection.panelRoot = root;
-    connection.panelChildren = createKeyedChildren(root, native ? "md-tab-panel" : "div",
+    connection.panelChildren = createKeyedChildren(root, native ? "awc-tab-panel" : "div",
       native ? [childKeyAttribute, "id"] : panelAttributes, () => {}, { preserveExisting: true });
   }
   if (frame.panelSizing) {
@@ -188,7 +188,7 @@ function nativePanelsReady(connection: Connection, frame: Frame): boolean {
     const tab = members[index];
     const panel = panelRoot.children[index];
     const active = index === host.activeTabIndex;
-    return tab.getAttribute(childKeyAttribute) === key && panel.localName === "md-tab-panel" &&
+    return tab.getAttribute(childKeyAttribute) === key && panel.localName === "awc-tab-panel" &&
       panel.getAttribute(childKeyAttribute) === key && panel.getAttribute("role") === "tabpanel" &&
       panel.hasAttribute("data-awc-motion-ready") && tab.id !== "" && panel.id !== "" &&
       tab.getAttribute("aria-controls") === panel.id && panel.getAttribute("aria-labelledby") === tab.id &&

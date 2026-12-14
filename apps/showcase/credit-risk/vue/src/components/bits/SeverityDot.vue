@@ -6,7 +6,7 @@
   immediately beside it held the same word, so naming both announced the
   severity twice per row. Here the dot stands alone at the other end of the row,
   so an unlabelled one would leave its colour as the only carrier of meaning —
-  exactly the failure `md-status-dot`'s `label` exists to prevent.
+  exactly the failure `awc-status-dot`'s `label` exists to prevent.
 -->
 <script setup lang="ts">
 import { computed } from 'vue';
@@ -22,5 +22,5 @@ const label = computed(() => t.value(`severity.${props.severity}`));
 </script>
 
 <template>
-  <md-status-dot inline :state="state" size="small" :label="label"></md-status-dot>
+  <awc-status-dot inline :state="state" size="small" :label="label"></awc-status-dot>
 </template>

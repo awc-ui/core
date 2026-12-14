@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// md-card sizing hooks: px, %, em, rem and ch with additive calc(). Percentages
+/// awc-card sizing hooks: px, %, em, rem and ch with additive calc(). Percentages
 /// resolve against the proposed parent size like the source's containing block.
 public typealias AWCCardLength = AWCSkeletonLength
 
@@ -24,7 +24,7 @@ func awcCardColor(_ value: String?) -> String? {
     return value.uppercased()
 }
 
-/// The fourteen public md-card hooks (`--md-card-*`). Unset fields keep the
+/// The fourteen public awc-card hooks (`--md-card-*`). Unset fields keep the
 /// variant/theme/density defaults; state rules still override the elevation
 /// hook and the disabled rules override color and elevation, as in the source.
 public struct AWCCardAppearance: Equatable, Sendable {
@@ -119,7 +119,7 @@ private struct AWCCardPartAppearanceModifier: ViewModifier {
     }
 }
 public extension View {
-    /// Applies md-card hook values to descendant cards, or to the card with `id`.
+    /// Applies awc-card hook values to descendant cards, or to the card with `id`.
     func awcCardAppearance(_ value: AWCCardAppearance, for id: String? = nil) -> some View { modifier(AWCCardAppearanceModifier(value: value, id: id)) }
     /// Applies `::part(state-layer)` / `::part(outline)` styling to descendant cards, or to the card with `id`.
     func awcCardPartAppearance(_ value: AWCCardPartAppearance, for id: String? = nil) -> some View { modifier(AWCCardPartAppearanceModifier(value: value, id: id)) }

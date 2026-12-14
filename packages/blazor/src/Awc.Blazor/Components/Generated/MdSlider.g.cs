@@ -37,7 +37,7 @@ public sealed partial class MdSlider<TValue> : global::Awc.Blazor.Components.MdI
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public int Density { get; set; }
 
-    /// <summary>Maps the Core property <c>disabled</c> of <c>md-slider</c>.</summary>
+    /// <summary>Maps the Core property <c>disabled</c> of <c>awc-slider</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Disabled { get; set; }
 
     /// <summary>
@@ -54,22 +54,22 @@ public sealed partial class MdSlider<TValue> : global::Awc.Blazor.Components.MdI
     /// <summary>Standard slider only: inset icon area (use <c>icon</c> or <c>inset-icon</c> slot)</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool InsetIcon { get; set; }
 
-    /// <summary>Maps the Core property <c>max</c> of <c>md-slider</c>.</summary>
+    /// <summary>Maps the Core property <c>max</c> of <c>awc-slider</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public double Max { get; set; } = 100;
 
-    /// <summary>Maps the Core property <c>min</c> of <c>md-slider</c>.</summary>
+    /// <summary>Maps the Core property <c>min</c> of <c>awc-slider</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public double Min { get; set; }
 
-    /// <summary>Maps the Core property <c>orientation</c> of <c>md-slider</c>.</summary>
+    /// <summary>Maps the Core property <c>orientation</c> of <c>awc-slider</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdSliderOrientation Orientation { get; set; } = global::Awc.Blazor.Components.MdSliderOrientation.Horizontal;
 
     /// <summary>Expressive size (default XS per MD3 spec)</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdSliderSize Size { get; set; } = global::Awc.Blazor.Components.MdSliderSize.Xs;
 
-    /// <summary>Maps the Core property <c>sliderAriaLabel</c> of <c>md-slider</c>.</summary>
+    /// <summary>Maps the Core property <c>sliderAriaLabel</c> of <c>awc-slider</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string AriaLabel { get; set; } = "";
 
-    /// <summary>Maps the Core property <c>step</c> of <c>md-slider</c>.</summary>
+    /// <summary>Maps the Core property <c>step</c> of <c>awc-slider</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public double Step { get; set; } = 1;
 
     /// <summary>Stop / tick marks at each step.</summary>
@@ -91,7 +91,7 @@ public sealed partial class MdSlider<TValue> : global::Awc.Blazor.Components.MdI
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-slider";
+    internal override string InteractiveOnlyTag => "awc-slider";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json, bool error, string errorText)
     {
@@ -144,7 +144,7 @@ public sealed partial class MdSlider<TValue> : global::Awc.Blazor.Components.MdI
     };
 }
 
-/// <summary>The values Core accepts for the property <c>orientation</c> of <c>md-slider</c>.</summary>
+/// <summary>The values Core accepts for the property <c>orientation</c> of <c>awc-slider</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -157,7 +157,7 @@ public enum MdSliderOrientation
     Vertical,
 }
 
-/// <summary>The values Core accepts for the property <c>size</c> of <c>md-slider</c>.</summary>
+/// <summary>The values Core accepts for the property <c>size</c> of <c>awc-slider</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -179,7 +179,7 @@ public enum MdSliderSize
     Xs,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-slider</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-slider</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -192,7 +192,7 @@ public enum MdSliderVariant
     Standard,
 }
 
-/// <summary>The detail of the Core event <c>mdInput</c> of <c>md-slider</c>.</summary>
+/// <summary>The detail of the Core event <c>mdInput</c> of <c>awc-slider</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

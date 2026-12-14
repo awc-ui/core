@@ -3,17 +3,17 @@ import { engines, scenario } from './scenario.mjs';
 import { gateBlazor } from './startup-gates.mjs';
 
 const path = '/md-fab-menu-experimental';
-const shellFor = page => page.locator('awc-shell[data-awc-kind="md-fab-menu"]');
-const coreFor = page => shellFor(page).locator(':scope > md-fab-menu');
-const triggerFor = page => page.locator('md-fab#quick-actions');
+const shellFor = page => page.locator('awc-shell[data-awc-kind="awc-fab-menu"]');
+const coreFor = page => shellFor(page).locator(':scope > awc-fab-menu');
+const triggerFor = page => page.locator('awc-fab#quick-actions');
 const control = (page, name) => page.getByRole('button', { name, exact: true });
-const item = (page, key) => coreFor(page).locator(`md-fab-menu-item[data-awc-child-key="${key}"]`);
+const item = (page, key) => coreFor(page).locator(`awc-fab-menu-item[data-awc-child-key="${key}"]`);
 const outside = page => page.getByRole('textbox', { name: 'After menu' });
 const events = (page, expected) => expect(page.getByTestId('events')).toHaveText(JSON.stringify(expected));
 
 async function ready(page) {
   await expect(shellFor(page)).toHaveAttribute('data-awc-ready', /\battached\b/);
-  await expect(page.locator('awc-shell[data-awc-kind="md-fab"]')).toHaveAttribute('data-awc-ready', /\battached\b/);
+  await expect(page.locator('awc-shell[data-awc-kind="awc-fab"]')).toHaveAttribute('data-awc-ready', /\battached\b/);
   await expect(triggerFor(page)).toHaveAttribute('aria-expanded', 'false');
 }
 
@@ -58,7 +58,7 @@ scenario('Experimental MdFabMenu keeps keyed focus and sends ordered actions thr
       await expect(item(page, 'edit')).toBeFocused();
       const originalEdit = await item(page, 'edit').elementHandle();
       await control(page, 'Reverse actions').dispatchEvent('keydown', { key: 'F2' });
-      await expect(coreFor(page).locator(':scope > md-fab-menu-item').first()).toHaveAttribute('data-awc-child-key', 'share');
+      await expect(coreFor(page).locator(':scope > awc-fab-menu-item').first()).toHaveAttribute('data-awc-child-key', 'share');
       expect(await item(page, 'edit').evaluate((node, old) => node === old, originalEdit)).toBe(true);
       await expect(item(page, 'edit')).toBeFocused();
       await expect(coreFor(page).locator(':scope > [tabindex="0"]')).toHaveCount(1);
@@ -184,7 +184,7 @@ scenario('Experimental MdFabMenu preserves exit content, recovers after removal,
     } finally { await page.close(); }
   });
 
-for (const missing of ['md-fab-menu', 'md-fab-menu-item', 'md-fab']) {
+for (const missing of ['awc-fab-menu', 'awc-fab-menu-item', 'awc-fab']) {
   scenario(`Experimental MdFabMenu recovers after a missing ${missing} module`, engines,
     async ({ browser }, testInfo) => {
       testInfo.setTimeout(60_000);

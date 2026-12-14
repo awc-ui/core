@@ -1,7 +1,7 @@
 <!--
   A fraction against a cap, as a labelled linear meter.
 
-  `md-meter` is for a read-only value in a known range — a funded percentage, a
+  `awc-meter` is for a read-only value in a known range — a funded percentage, a
   weight, a coverage ratio. It is NOT a progress indicator: nothing here is
   loading. The bar is clamped into 0…max; the text keeps the real value.
 -->
@@ -16,7 +16,7 @@
   export let thickness = 10;
 </script>
 
-<md-meter
+<awc-meter
   value={Math.max(0, Math.min(max, fraction)) * 100}
   min="0"
   max={max * 100}
@@ -26,4 +26,4 @@
   show-label
   show-value
   value-text={$t.formatPercent(fraction, { maximumFractionDigits: 1 })}
-></md-meter>
+></awc-meter>

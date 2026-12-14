@@ -79,9 +79,9 @@ async function observeListeners(page) {
     const remove = EventTarget.prototype.removeEventListener;
     const capture = options => options === true || options?.capture === true;
     const relevantTarget = target => target === document ||
-      (target instanceof Element && (target.localName === 'md-text-field' ||
-        target.getRootNode().host?.localName === 'md-text-field')) ||
-      (target instanceof ShadowRoot && target.host.localName === 'md-text-field');
+      (target instanceof Element && (target.localName === 'awc-text-field' ||
+        target.getRootNode().host?.localName === 'awc-text-field')) ||
+      (target instanceof ShadowRoot && target.host.localName === 'awc-text-field');
     function forget(target, type, listener, useCapture) {
       const records = tracked.get(target);
       if (!records) return;
@@ -134,14 +134,14 @@ try {
   await expect(page.locator('#packed-runtime')).toHaveAttribute('data-interactive', 'true');
   await expect(page.locator('awc-shell')).toHaveAttribute('data-awc-ready', /\battached\b/);
   const initialVisit = await page.evaluate(() => window.awcWatchVisit);
-  const input = page.locator('awc-shell md-text-field input');
+  const input = page.locator('awc-shell awc-text-field input');
   await input.evaluate(node => { window.awcWatchInput = node; });
   await input.fill('Draft retained through ten updates');
   await input.press('Tab');
   await expect(page.locator('#bound-value')).toHaveText('Draft retained through ten updates');
   report.baseline = await page.evaluate(() => window.awcWatchSnapshot());
   assert.equal(report.baseline.ids.length, 1);
-  assert.equal(report.baseline.listeners['md-text-field:mdInput'], 1, 'Expected exactly one binding listener.');
+  assert.equal(report.baseline.listeners['awc-text-field:mdInput'], 1, 'Expected exactly one binding listener.');
   const selectionListeners = report.baseline.listeners['document:selectionchange'];
   assert.ok(selectionListeners >= 1, 'The listener observer must see ownership selection tracking.');
 
@@ -160,14 +160,14 @@ try {
   // Force one same-id Shell replacement after the hot reload cycles. Do this
   // last because the probe deliberately replaces a Razor-owned element.
   report.replacement = await page.locator('awc-shell').evaluate(old => {
-    const host = old.querySelector('md-text-field');
+    const host = old.querySelector('awc-text-field');
     const input = host.shadowRoot.querySelector('input');
     const replacement = document.createElement('awc-shell');
     for (const { name, value } of old.attributes) replacement.setAttribute(name, value);
     old.replaceWith(replacement);
     return {
       newShell: replacement.isConnected && !old.isConnected,
-      sameInput: replacement.querySelector('md-text-field')?.shadowRoot.querySelector('input') === input,
+      sameInput: replacement.querySelector('awc-text-field')?.shadowRoot.querySelector('input') === input,
       counts: window.awcWatchSnapshot(),
     };
   });
@@ -178,8 +178,8 @@ try {
   await expect(page.locator('#changed-value')).toHaveText('Binding still active');
   report.staleReplacement = await page.locator('awc-shell').evaluate(old => {
     const id = old.getAttribute('data-awc-id');
-    const oldHost = old.querySelector('md-text-field');
-    const newHost = document.createElement('md-text-field');
+    const oldHost = old.querySelector('awc-text-field');
+    const newHost = document.createElement('awc-text-field');
     const newShell = document.createElement('awc-shell');
     for (const { name, value } of old.attributes) newShell.setAttribute(name, value);
     newShell.append(newHost);

@@ -7,12 +7,12 @@ import { loadModules } from "./support/bundle.mjs";
 const { createDividerLibrary, metadata } = await loadModules([
   "./client/src/action-library.ts", "./client/src/generated/metadata.ts",
 ]);
-const tag = "md-divider";
+const tag = "awc-divider";
 const control = "a".repeat(32);
 const connection = "b".repeat(32);
 
 test("Divider waits for Core handoff and reconciles each snapshot without claiming Core metadata", async t => {
-  const { window } = new JSDOM('<awc-shell><md-divider class="hydrated md-divider" role="separator" aria-orientation="horizontal" data-external="keep"></md-divider></awc-shell>', { pretendToBeVisual: true });
+  const { window } = new JSDOM('<awc-shell><awc-divider class="hydrated md-divider" role="separator" aria-orientation="horizontal" data-external="keep"></awc-divider></awc-shell>', { pretendToBeVisual: true });
   t.after(() => window.close());
   window.customElements.define(tag, class extends window.HTMLElement {});
   const host = window.document.querySelector(tag);

@@ -25,17 +25,17 @@ const orders = [
       <div><strong>Northstar</strong><span>Sales overview</span></div>
     </div>
       <div class="sales-controls">
-      <md-segmented-button-set data-period aria-label="Reporting period" density="-2">
-        <md-segmented-button value="7" label="7D" no-checkmark selected></md-segmented-button>
-        <md-segmented-button value="30" label="30D" no-checkmark></md-segmented-button>
-        <md-segmented-button value="90" label="90D" no-checkmark></md-segmented-button>
-      </md-segmented-button-set>
-      <md-select class="channel-select" data-channel label="Channel" value="all" density="-2">
-        <md-select-option value="all" label="All channels">All channels</md-select-option>
-        <md-select-option value="web" label="Online">Online</md-select-option>
-        <md-select-option value="retail" label="Retail">Retail</md-select-option>
-      </md-select>
-      <md-button data-export variant="text" size="sm" icon="download" aria-label="Export sales summary">Export</md-button>
+      <awc-segmented-button-set data-period aria-label="Reporting period" density="-2">
+        <awc-segmented-button value="7" label="7D" no-checkmark selected></awc-segmented-button>
+        <awc-segmented-button value="30" label="30D" no-checkmark></awc-segmented-button>
+        <awc-segmented-button value="90" label="90D" no-checkmark></awc-segmented-button>
+      </awc-segmented-button-set>
+      <awc-select class="channel-select" data-channel label="Channel" value="all" density="-2">
+        <awc-select-option value="all" label="All channels">All channels</awc-select-option>
+        <awc-select-option value="web" label="Online">Online</awc-select-option>
+        <awc-select-option value="retail" label="Retail">Retail</awc-select-option>
+      </awc-select>
+      <awc-button data-export variant="text" size="sm" icon="download" aria-label="Export sales summary">Export</awc-button>
     </div>
   </header>
 
@@ -46,78 +46,78 @@ const orders = [
     </div>
 
     <section class="sales-metrics" aria-label="Sales performance">
-      <md-card variant="outlined" class="sales-metric sales-metric--revenue">
+      <awc-card variant="outlined" class="sales-metric sales-metric--revenue">
         <div class="metric-top"><span>Total revenue</span><Icon name="payments" size={17}/></div>
         <strong data-metric="revenue">$127,100</strong>
-        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="revenue" icon="arrow_upward" label="12.8%"></md-chip><span>vs. previous period</span></div>
-        <md-sparkline data-spark="revenue" variant="area" color="primary" height="28px" show-tooltip="false" aria-label="Revenue trend"></md-sparkline>
-      </md-card>
-      <md-card variant="outlined" class="sales-metric">
+        <div class="metric-bottom"><awc-chip variant="assist" density="-3" data-trend="revenue" icon="arrow_upward" label="12.8%"></awc-chip><span>vs. previous period</span></div>
+        <awc-sparkline data-spark="revenue" variant="area" color="primary" height="28px" show-tooltip="false" aria-label="Revenue trend"></awc-sparkline>
+      </awc-card>
+      <awc-card variant="outlined" class="sales-metric">
         <div class="metric-top"><span>Orders</span><Icon name="shopping_bag" size={17}/></div>
         <strong data-metric="orders">1,344</strong>
-        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="orders" icon="arrow_upward" label="8.2%"></md-chip><span>vs. previous period</span></div>
-        <md-sparkline data-spark="orders" variant="line" color="secondary" height="28px" show-tooltip="false" aria-label="Orders trend"></md-sparkline>
-      </md-card>
-      <md-card variant="outlined" class="sales-metric">
+        <div class="metric-bottom"><awc-chip variant="assist" density="-3" data-trend="orders" icon="arrow_upward" label="8.2%"></awc-chip><span>vs. previous period</span></div>
+        <awc-sparkline data-spark="orders" variant="line" color="secondary" height="28px" show-tooltip="false" aria-label="Orders trend"></awc-sparkline>
+      </awc-card>
+      <awc-card variant="outlined" class="sales-metric">
         <div class="metric-top"><span>Avg. order value</span><Icon name="receipt_long" size={17}/></div>
         <strong data-metric="average">$94.57</strong>
-        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="average" icon="arrow_upward" label="4.3%"></md-chip><span>vs. previous period</span></div>
-        <md-sparkline data-spark="average" variant="line" color="tertiary" height="28px" show-tooltip="false" aria-label="Average order value trend"></md-sparkline>
-      </md-card>
-      <md-card variant="outlined" class="sales-metric">
+        <div class="metric-bottom"><awc-chip variant="assist" density="-3" data-trend="average" icon="arrow_upward" label="4.3%"></awc-chip><span>vs. previous period</span></div>
+        <awc-sparkline data-spark="average" variant="line" color="tertiary" height="28px" show-tooltip="false" aria-label="Average order value trend"></awc-sparkline>
+      </awc-card>
+      <awc-card variant="outlined" class="sales-metric">
         <div class="metric-top"><span>Conversion</span><Icon name="ads_click" size={17}/></div>
         <strong data-metric="conversion">3.42%</strong>
-        <div class="metric-bottom"><md-chip variant="assist" density="-3" data-trend="conversion" icon="arrow_upward" label="0.4 pp"></md-chip><span>vs. previous period</span></div>
-        <md-sparkline data-spark="conversion" variant="line" color="success" height="28px" show-tooltip="false" aria-label="Conversion trend"></md-sparkline>
-      </md-card>
+        <div class="metric-bottom"><awc-chip variant="assist" density="-3" data-trend="conversion" icon="arrow_upward" label="0.4 pp"></awc-chip><span>vs. previous period</span></div>
+        <awc-sparkline data-spark="conversion" variant="line" color="success" height="28px" show-tooltip="false" aria-label="Conversion trend"></awc-sparkline>
+      </awc-card>
     </section>
 
     <div class="sales-charts">
-      <md-card variant="outlined" class="sales-panel sales-revenue">
+      <awc-card variant="outlined" class="sales-panel sales-revenue">
         <div class="panel-heading">
           <div><span class="panel-kicker">Performance</span></div>
-          <label class="compare-control"><md-switch data-compare selected density="-3" aria-label="Compare with previous period"></md-switch><span>Compare</span></label>
+          <label class="compare-control"><awc-switch data-compare selected density="-3" aria-label="Compare with previous period"></awc-switch><span>Compare</span></label>
         </div>
         <div class="chart-summary"><strong data-chart-total>$127.1k</strong><span><b><Icon name="arrow_upward" size={14}/><span class="sales-sr-only">Up </span><span data-chart-delta>12.8%</span></b><i>vs. previous period</i></span></div>
-        <md-area-chart data-revenue-chart label="Revenue over time" height="190px" curve="monotone" stack="none" grid="horizontal" legend="none" tooltip="axis"></md-area-chart>
+        <awc-area-chart data-revenue-chart label="Revenue over time" height="190px" curve="monotone" stack="none" grid="horizontal" legend="none" tooltip="axis"></awc-area-chart>
         <div class="chart-legend"><span><i class="legend-dot legend-dot--current"></i>This period</span><span data-previous-legend><i class="legend-dot legend-dot--previous"></i>Previous period</span><span class="chart-unit">USD</span></div>
-      </md-card>
+      </awc-card>
 
-      <md-card variant="outlined" class="sales-panel sales-mix">
+      <awc-card variant="outlined" class="sales-panel sales-mix">
         <div class="panel-heading"><div><span class="panel-kicker">What sells</span></div></div>
         <div class="mix-layout">
           <div class="donut-wrap">
-            <md-pie-chart data-category-chart label="Revenue by category" inner-radius="70%" outer-radius="90%" padding-angle="2" legend="none" show-labels="false" highlight="slice" height="172px"></md-pie-chart>
+            <awc-pie-chart data-category-chart label="Revenue by category" inner-radius="70%" outer-radius="90%" padding-angle="2" legend="none" show-labels="false" highlight="slice" height="172px"></awc-pie-chart>
             <div class="donut-center"><span>Gross sales</span><strong data-mix-total>$127k</strong></div>
           </div>
           <div class="category-legend" role="group" aria-label="Choose a category to explore top products">
             {categories.map(category => (
-              <md-button variant="text" size="xs" class="category-row" toggle data-category-filter={category.id}>
+              <awc-button variant="text" size="xs" class="category-row" toggle data-category-filter={category.id}>
                 <span class={`category-dot category-dot--${category.color}`} aria-hidden="true"></span><span class="category-label">{category.label}</span><strong data-category-value={category.id}>$39.4k</strong>
-              </md-button>
+              </awc-button>
             ))}
           </div>
         </div>
-      </md-card>
+      </awc-card>
     </div>
 
     <div class="sales-bottom">
-      <md-card variant="outlined" class="sales-panel sales-products">
+      <awc-card variant="outlined" class="sales-panel sales-products">
         <div class="panel-heading"><div><span class="panel-kicker">Merchandising</span></div><span class="panel-caption">By revenue</span></div>
-        <md-bar-chart data-product-chart label="Top products by revenue" layout="horizontal" height="154px" legend="none" grid="none" show-labels tooltip="item"></md-bar-chart>
-      </md-card>
+        <awc-bar-chart data-product-chart label="Top products by revenue" layout="horizontal" height="154px" legend="none" grid="none" show-labels tooltip="item"></awc-bar-chart>
+      </awc-card>
 
-      <md-card variant="outlined" class="sales-panel sales-orders">
+      <awc-card variant="outlined" class="sales-panel sales-orders">
         <div class="panel-heading"><div><span class="panel-kicker">Live activity</span><h4>Recent orders</h4></div>
-          <md-segmented-button-set data-order-sort aria-label="Sort recent orders" density="-3">
-            <md-segmented-button value="recent" label="Recent" no-checkmark selected></md-segmented-button>
-            <md-segmented-button value="amount" label="Value" no-checkmark></md-segmented-button>
-          </md-segmented-button-set>
+          <awc-segmented-button-set data-order-sort aria-label="Sort recent orders" density="-3">
+            <awc-segmented-button value="recent" label="Recent" no-checkmark selected></awc-segmented-button>
+            <awc-segmented-button value="amount" label="Value" no-checkmark></awc-segmented-button>
+          </awc-segmented-button-set>
         </div>
         <div class="orders-table-wrap"><table class="orders-table"><thead><tr><th scope="col">Customer</th><th scope="col">Item</th><th scope="col">Amount</th><th scope="col">Status</th></tr></thead><tbody data-order-rows>
-          {orders.slice(0, 3).map(order => <tr><td><span class="customer-name">{order.customer}</span></td><td><span class="order-item">{order.item}</span><small class="order-time">{order.time}</small></td><td>${order.amount}</td><td><md-chip variant="assist" density="-4" label={order.status}></md-chip></td></tr>)}
+          {orders.slice(0, 3).map(order => <tr><td><span class="customer-name">{order.customer}</span></td><td><span class="order-item">{order.item}</span><small class="order-time">{order.time}</small></td><td>${order.amount}</td><td><awc-chip variant="assist" density="-4" label={order.status}></awc-chip></td></tr>)}
         </tbody></table></div>
-      </md-card>
+      </awc-card>
     </div>
     <p class="sales-status" data-sales-status role="status" aria-live="polite"></p>
   </div>
@@ -166,9 +166,9 @@ const orders = [
   const compact = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 });
 
   function initDashboard(dashboard: HTMLElement) {
-    const periodControl = dashboard.querySelector('md-segmented-button-set[data-period]') as (HTMLElement & EventTarget) | null;
-    const channelControl = dashboard.querySelector('md-select[data-channel]') as (HTMLElement & EventTarget & { value: Channel }) | null;
-    const compareControl = dashboard.querySelector('md-switch[data-compare]') as (HTMLElement & EventTarget & { selected: boolean }) | null;
+    const periodControl = dashboard.querySelector('awc-segmented-button-set[data-period]') as (HTMLElement & EventTarget) | null;
+    const channelControl = dashboard.querySelector('awc-select[data-channel]') as (HTMLElement & EventTarget & { value: Channel }) | null;
+    const compareControl = dashboard.querySelector('awc-switch[data-compare]') as (HTMLElement & EventTarget & { selected: boolean }) | null;
     const area = dashboard.querySelector('[data-revenue-chart]') as (HTMLElement & { xAxis?: unknown; yAxis?: unknown; series?: unknown[] }) | null;
     const pie = dashboard.querySelector('[data-category-chart]') as (HTMLElement & { data?: unknown[] }) | null;
     const bar = dashboard.querySelector('[data-product-chart]') as (HTMLElement & { xAxis?: unknown; series?: unknown[] }) | null;
@@ -200,7 +200,7 @@ const orders = [
       body.innerHTML = filteredOrders().map(order => `<tr>
         <td><span class="customer-name">${order.customer}</span></td>
         <td><span class="order-item">${order.item}</span><small class="order-time">${order.time}</small></td><td>${money.format(order.amount)}</td>
-        <td><md-chip variant="assist" density="-4" label="${order.status}"></md-chip></td>
+        <td><awc-chip variant="assist" density="-4" label="${order.status}"></awc-chip></td>
       </tr>`).join('');
     }
 
@@ -331,7 +331,7 @@ const orders = [
 
   const dashboard = document.querySelector<HTMLElement>('[data-sales-dashboard]');
   if (dashboard) {
-    Promise.all(['md-area-chart', 'md-pie-chart', 'md-bar-chart', 'md-sparkline', 'md-button', 'md-chip', 'md-select', 'md-select-option', 'md-segmented-button-set', 'md-switch'].map(tag => customElements.whenDefined(tag)))
+    Promise.all(['awc-area-chart', 'awc-pie-chart', 'awc-bar-chart', 'awc-sparkline', 'awc-button', 'awc-chip', 'awc-select', 'awc-select-option', 'awc-segmented-button-set', 'awc-switch'].map(tag => customElements.whenDefined(tag)))
       .then(() => initDashboard(dashboard));
   }
 </script>
@@ -379,7 +379,7 @@ const orders = [
   .sales-brand > div > span { margin-top: 3px; color: var(--muted); font-size: 11px; }
   .sales-controls { justify-content: flex-end; gap: 12px; min-width: 0; }
   .sales-controls .channel-select { width: 164px; --md-select-container-shape: 12px; }
-  .sales-controls md-button { flex: none; }
+  .sales-controls awc-button { flex: none; }
   .sales-content { display: grid; gap: 18px; min-width: 0; }
   .sales-heading { justify-content: space-between; gap: 12px; }
   .sales-heading h3 { font-size: 20px; font-weight: 680; letter-spacing: -.035em; }
@@ -389,15 +389,15 @@ const orders = [
   .sales-updated { gap: 8px; color: var(--muted); font-size: 12px; white-space: nowrap; }
   .sales-live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 14%, transparent); }
   .sales-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  .sales-dashboard md-card { min-width: 0; --md-card-container-color: var(--panel); --md-card-outline-color: var(--edge); --md-card-container-shape: 13px; --md-card-padding: 0; }
+  .sales-dashboard awc-card { min-width: 0; --md-card-container-color: var(--panel); --md-card-outline-color: var(--edge); --md-card-container-shape: 13px; --md-card-padding: 0; }
   .sales-metric { position: relative; display: grid; align-content: start; gap: 5px; min-height: 134px; padding: 18px 20px 14px !important; overflow: hidden; }
   .metric-top { justify-content: space-between; color: var(--muted); font-size: 12px; }
   .metric-top :global(.home-symbol) { color: var(--quiet); }
   .sales-metric > strong { padding-top: 2px; font-size: clamp(21px, 2.1cqi, 29px); line-height: 1.15; letter-spacing: -.055em; font-weight: 680; font-variant-numeric: tabular-nums; }
   .metric-bottom { gap: 8px; min-width: 0; color: var(--muted); font-size: 11px; white-space: nowrap; }
   .metric-bottom > span { overflow: hidden; text-overflow: ellipsis; }
-  .metric-bottom md-chip { flex: none; --md-chip-icon-size: 14px; --md-chip-icon-color: var(--green); --md-chip-container-color: color-mix(in srgb, var(--green) 14%, var(--panel)); --md-chip-label-color: var(--green); --md-chip-container-height: 21px; }
-  .sales-metric md-sparkline { display: block; width: 100%; height: 30px; margin-top: 3px; opacity: .8; }
+  .metric-bottom awc-chip { flex: none; --md-chip-icon-size: 14px; --md-chip-icon-color: var(--green); --md-chip-container-color: color-mix(in srgb, var(--green) 14%, var(--panel)); --md-chip-label-color: var(--green); --md-chip-container-height: 21px; }
+  .sales-metric awc-sparkline { display: block; width: 100%; height: 30px; margin-top: 3px; opacity: .8; }
   .sales-charts { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, .98fr); gap: 20px; min-width: 0; }
   .sales-panel { min-width: 0; padding: 22px 24px !important; }
   .panel-heading { justify-content: space-between; gap: 12px; min-height: 36px; }
@@ -405,13 +405,13 @@ const orders = [
   .panel-heading h4 { margin: 1px 0 0; font-size: 15px; line-height: 1.3; font-weight: 630; letter-spacing: -.02em; }
   .panel-caption { color: var(--muted); font-size: 11px; white-space: nowrap; }
   .compare-control { gap: 8px; color: var(--muted); font-size: 11px; white-space: nowrap; }
-  .compare-control md-switch { --md-switch-track-width: 29px; --md-switch-track-height: 16px; --md-switch-thumb-size: 11px; }
+  .compare-control awc-switch { --md-switch-track-width: 29px; --md-switch-track-height: 16px; --md-switch-thumb-size: 11px; }
   .chart-summary { gap: 12px; padding: 8px 0 0; }
   .chart-summary strong { font-size: 20px; line-height: 1.1; font-weight: 660; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
   .chart-summary > span { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; color: var(--green); font-size: 11px; font-weight: 600; white-space: nowrap; }
   .chart-summary b { display: inline-flex; align-items: center; gap: 2px; }
   .chart-summary i { color: var(--muted); font-style: normal; font-weight: 450; }
-  .sales-revenue md-area-chart { display: block; width: 100%; min-width: 0; --md-area-chart-block-size: 196px; --md-area-chart-aspect-ratio: auto; --md-area-chart-background: transparent; --md-area-chart-padding: 0px; --md-area-chart-shape: 0px; }
+  .sales-revenue awc-area-chart { display: block; width: 100%; min-width: 0; --md-area-chart-block-size: 196px; --md-area-chart-aspect-ratio: auto; --md-area-chart-background: transparent; --md-area-chart-padding: 0px; --md-area-chart-shape: 0px; }
   .chart-legend { gap: 16px; min-height: 22px; color: var(--muted); font-size: 11px; }
   .chart-legend > span { display: inline-flex; align-items: center; gap: 5px; }
   .chart-legend .chart-unit { margin-left: auto; color: var(--quiet); }
@@ -421,7 +421,7 @@ const orders = [
   .sales-mix .panel-heading { margin-bottom: 5px; }
   .mix-layout { display: grid; grid-template-columns: minmax(155px, .92fr) minmax(150px, 1fr); align-items: center; gap: 12px; min-height: 212px; }
   .donut-wrap { position: relative; min-width: 0; }
-  .donut-wrap md-pie-chart { display: block; width: 100%; --md-pie-chart-block-size: 174px; --md-pie-chart-aspect-ratio: auto; --md-pie-chart-background: transparent; --md-pie-chart-padding: 0px; --md-pie-chart-shape: 0px; }
+  .donut-wrap awc-pie-chart { display: block; width: 100%; --md-pie-chart-block-size: 174px; --md-pie-chart-aspect-ratio: auto; --md-pie-chart-background: transparent; --md-pie-chart-padding: 0px; --md-pie-chart-shape: 0px; }
   .donut-center { position: absolute; inset: 24px 0 0; display: grid; align-content: center; justify-items: center; pointer-events: none; transform: translateY(1px); }
   .donut-center span { color: var(--muted); font-size: 10px; }
   .donut-center strong { font-size: 16px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
@@ -437,9 +437,9 @@ const orders = [
   .category-dot--error { background: var(--md-sys-color-error); }
   .category-dot--success { background: var(--md-sys-color-success); }
   .sales-bottom { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 20px; min-width: 0; }
-  .sales-products md-bar-chart { display: block; width: 100%; --md-bar-chart-block-size: 160px; --md-bar-chart-aspect-ratio: auto; --md-bar-chart-background: transparent; --md-bar-chart-padding: 0px; --md-bar-chart-shape: 0px; }
+  .sales-products awc-bar-chart { display: block; width: 100%; --md-bar-chart-block-size: 160px; --md-bar-chart-aspect-ratio: auto; --md-bar-chart-background: transparent; --md-bar-chart-padding: 0px; --md-bar-chart-shape: 0px; }
   .sales-orders .panel-heading { margin-bottom: 4px; }
-  .sales-orders md-segmented-button-set { flex: none; }
+  .sales-orders awc-segmented-button-set { flex: none; }
   .orders-table-wrap { width: 100%; min-width: 0; overflow-x: auto; }
   .orders-table { width: 100%; border-collapse: collapse; table-layout: auto; text-align: left; font-size: 12px; }
   .orders-table th { padding: 8px 6px; color: var(--quiet); font-size: 10px; font-weight: 550; white-space: nowrap; }
@@ -449,7 +449,7 @@ const orders = [
   .orders-table :global(.order-item) { display: block; color: var(--ink); }
   .orders-table :global(.order-time) { display: block; margin-top: 2px; color: var(--quiet); font-size: 10px; }
   .orders-table :global(.customer-name) { vertical-align: middle; }
-  .orders-table md-chip { --md-chip-container-color: color-mix(in srgb, var(--green) 13%, var(--panel)); --md-chip-label-color: var(--green); --md-chip-container-height: 17px; }
+  .orders-table awc-chip { --md-chip-container-color: color-mix(in srgb, var(--green) 13%, var(--panel)); --md-chip-label-color: var(--green); --md-chip-container-height: 17px; }
   .sales-status, .sales-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   @container (max-width: 1050px) {
@@ -482,8 +482,8 @@ const orders = [
     .sales-metric > strong { font-size: clamp(18px, 7cqi, 23px); }
     .metric-bottom { font-size: 10px; gap: 5px; }
     .sales-panel { padding: 16px !important; }
-    .donut-wrap md-pie-chart { --md-pie-chart-block-size: 168px; }
-    .sales-revenue md-area-chart { --md-area-chart-block-size: 172px; }
+    .donut-wrap awc-pie-chart { --md-pie-chart-block-size: 168px; }
+    .sales-revenue awc-area-chart { --md-area-chart-block-size: 172px; }
     .orders-table td:nth-child(2), .orders-table th:nth-child(2) { display: none; }
   }
   @media (max-width: 650px) {

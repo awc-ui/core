@@ -7,7 +7,7 @@ internal static partial class ShellContract
 {
     // Validate only the new opening-tag contract, then preserve every provider HTML byte.
     // In particular, do not parse/reserialize inner HTML: quote style, encoding and comments matter.
-    internal static string WithoutIdentity(string markup, string? kind = "md-text-field")
+    internal static string WithoutIdentity(string markup, string? kind = "awc-text-field")
     {
         var end = markup.IndexOf('>');
         Assert.True(end >= 0);

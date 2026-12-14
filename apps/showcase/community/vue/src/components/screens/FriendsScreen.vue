@@ -62,7 +62,7 @@ const friends = getFriends();
       <div v-else class="person-grid">
         <PersonRow v-for="person in requests" :key="person.id" :person="person">
           <span v-if="friendshipFor(person) === 'incoming'" class="request-actions">
-            <md-button
+            <awc-button
               variant="filled"
               size="sm"
               @click="
@@ -73,8 +73,8 @@ const friends = getFriends();
               "
             >
               {{ t('community.action.accept') }}
-            </md-button>
-            <md-button
+            </awc-button>
+            <awc-button
               variant="outlined"
               size="sm"
               @click="
@@ -85,7 +85,7 @@ const friends = getFriends();
               "
             >
               {{ t('community.action.decline') }}
-            </md-button>
+            </awc-button>
           </span>
           <!-- Answered. The row states the outcome rather than disappearing
                under the reader's hand. -->

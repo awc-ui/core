@@ -46,7 +46,7 @@ export function groupCard(t, locale, group) {
           : ''
       }</p>
       ${action
-        ? html`<md-button${attrs({
+        ? html`<awc-button${attrs({
             class: 'group-join',
             variant: action.variant,
             size: 'sm',
@@ -62,7 +62,7 @@ export function groupCard(t, locale, group) {
             'data-msg-requested': t('community.msg.requested', { name: group.name }),
             'data-msg-cancelled': t('community.msg.requestCancelled', { name: group.name }),
             'data-msg-left': t('community.msg.left', { name: group.name }),
-          })}>${t(action.labelKey)}</md-button>`
+          })}>${t(action.labelKey)}</awc-button>`
         : null}
     </div>`,
   });

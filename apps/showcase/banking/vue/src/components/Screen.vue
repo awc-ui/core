@@ -9,7 +9,7 @@
   Two problems had to die here, and the React source's Shell.tsx records the
   post-mortem in full:
 
-  FIRST: `md-*` components hydrate from lazily-loaded chunks, so a subtree
+  FIRST: `awc-*` components hydrate from lazily-loaded chunks, so a subtree
   mounted at the moment a placeholder is removed is revealed still un-upgraded
   and contributing no size. That is why the children go into the tree from the
   FIRST render and their chunks load during the placeholder's window.
@@ -29,7 +29,7 @@
   is the thing announcing.
 
   Rendered ONCE, never as a second copy: element ids in this app are literals
-  (`md-menu` resolves `anchor` with `getElementById`), so two mounted copies
+  (`awc-menu` resolves `anchor` with `getElementById`), so two mounted copies
   would give two of each trigger and the menus would anchor to whichever came
   first.
 
@@ -56,7 +56,7 @@ defineProps<{
 /**
  * Slots, beyond the default body:
  *  - `aside`    chips, dots or counts that belong beside the heading.
- *  - `actions`  screen-level actions, rendered inside the ONE `md-toolbar`.
+ *  - `actions`  screen-level actions, rendered inside the ONE `awc-toolbar`.
  *  - `skeleton` the placeholder shown while the screen settles. Omit it and
  *    the screen gets `<ScreenSkeleton>`; pass one when the opening is
  *    materially different, so the swap does not move the page.
@@ -87,11 +87,11 @@ const ready = useScreenReady();
          `vibrant` puts the pill on primary-container and applies the MD3
          expressive toolbar-only token map to the icon buttons inside it —
          scoped to slotted children, so it does not touch icon buttons
-         elsewhere. This is the app's ONLY `md-toolbar`; every screen's actions
+         elsewhere. This is the app's ONLY `awc-toolbar`; every screen's actions
          pass through here, so one attribute is every toolbar. -->
-    <md-toolbar variant="floating" color="vibrant" :aria-label="t('banking.nav.toolbar')">
+    <awc-toolbar variant="floating" color="vibrant" :aria-label="t('banking.nav.toolbar')">
       <slot name="actions" />
-    </md-toolbar>
+    </awc-toolbar>
   </div>
 
   <div class="screen-stage">

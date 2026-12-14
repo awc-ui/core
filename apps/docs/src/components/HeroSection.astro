@@ -113,11 +113,11 @@ import ReleaseLinks from './ReleaseLinks.astro';
 
         <div class="awc-hero__card awc-hero__card--main">
           <div class="awc-hero__card-header">
-            <md-loading-indicator
+            <awc-loading-indicator
               variant="contained"
               label="Personalising"
               class="awc-hero__card-loader"
-            ></md-loading-indicator>
+            ></awc-loading-indicator>
             <div class="awc-hero__card-heading">
               <h2 class="awc-hero__card-title">Material&nbsp;You</h2>
               <p class="awc-hero__card-subtitle">Rendered live on this page by the components themselves.</p>
@@ -130,7 +130,7 @@ import ReleaseLinks from './ReleaseLinks.astro';
                 <span class="material-symbols-outlined">notifications_active</span>
               </span>
               <span class="awc-hero__control-label">Push notifications</span>
-              <md-switch selected aria-label="Push notifications"></md-switch>
+              <awc-switch selected aria-label="Push notifications"></awc-switch>
             </div>
 
             <div class="awc-hero__control">
@@ -138,7 +138,7 @@ import ReleaseLinks from './ReleaseLinks.astro';
                 <span class="material-symbols-outlined">dark_mode</span>
               </span>
               <span class="awc-hero__control-label">Dark mode</span>
-              <md-switch data-awc-cycle aria-label="Dark mode"></md-switch>
+              <awc-switch data-awc-cycle aria-label="Dark mode"></awc-switch>
             </div>
 
             <div class="awc-hero__control">
@@ -146,22 +146,22 @@ import ReleaseLinks from './ReleaseLinks.astro';
                 <span class="material-symbols-outlined">auto_awesome</span>
               </span>
               <span class="awc-hero__control-label">Smart suggestions</span>
-              <md-switch selected aria-label="Smart suggestions"></md-switch>
+              <awc-switch selected aria-label="Smart suggestions"></awc-switch>
             </div>
 
             {/* Sub-panel for the "Smart suggestions" toggle: a label, a
-                slider for intensity, and an md-button-group whose
+                slider for intensity, and an awc-button-group whose
                 pressed button expands while neighbours absorb the same
                 width — the M3 Expressive shape-morph press effect.
                 The selection auto-cycles to keep the morph visible. */}
             <div class="awc-hero__suggestion">
               <span class="awc-hero__suggestion-label">Suggestion intensity</span>
-              <md-slider
+              <awc-slider
                 value="65"
                 aria-label="Suggestion intensity"
                 class="awc-hero__suggestion-slider"
-              ></md-slider>
-              <md-button-group
+              ></awc-slider>
+              <awc-button-group
                 class="awc-hero__suggestion-tones"
                 variant="standard"
                 size="sm"
@@ -171,45 +171,45 @@ import ReleaseLinks from './ReleaseLinks.astro';
                 aria-label="Suggestion cadence"
                 data-awc-buttongroup-cycle
               >
-                <md-tooltip
+                <awc-tooltip
                   text="Instant suggestions"
                   position="top"
                   class="awc-hero__suggestion-tip awc-hero__suggestion-tip--icon"
                 >
-                  <md-icon-button
+                  <awc-icon-button
                     variant="tonal"
                     icon="bolt"
                     aria-label="Realtime"
-                  ></md-icon-button>
-                </md-tooltip>
-                <md-tooltip
+                  ></awc-icon-button>
+                </awc-tooltip>
+                <awc-tooltip
                   text="Daily digest"
                   position="top"
                   class="awc-hero__suggestion-tip"
                 >
-                  <md-button variant="tonal" icon="today">Daily</md-button>
-                </md-tooltip>
-                <md-tooltip
+                  <awc-button variant="tonal" icon="today">Daily</awc-button>
+                </awc-tooltip>
+                <awc-tooltip
                   text="Weekly summary"
                   position="top"
                   class="awc-hero__suggestion-tip"
                 >
-                  <md-button variant="tonal" icon="calendar_view_week" selected>
+                  <awc-button variant="tonal" icon="calendar_view_week" selected>
                     Weekly
-                  </md-button>
-                </md-tooltip>
-                <md-tooltip
+                  </awc-button>
+                </awc-tooltip>
+                <awc-tooltip
                   text="Custom cadence"
                   position="top"
                   class="awc-hero__suggestion-tip awc-hero__suggestion-tip--icon"
                 >
-                  <md-icon-button
+                  <awc-icon-button
                     variant="tonal"
                     icon="tune"
                     aria-label="Custom"
-                  ></md-icon-button>
-                </md-tooltip>
-              </md-button-group>
+                  ></awc-icon-button>
+                </awc-tooltip>
+              </awc-button-group>
             </div>
           </div>
         </div>
@@ -252,7 +252,7 @@ import ReleaseLinks from './ReleaseLinks.astro';
   const preview = document.querySelector<HTMLElement>('[data-awc-hero-preview]');
   const previewReady = Promise.all(
     Array.from(preview?.querySelectorAll<HTMLElement>('*') ?? [])
-      .filter((element) => element.localName.startsWith('md-'))
+      .filter((element) => element.localName.startsWith('awc-'))
       .map(async (element) => {
         await customElements.whenDefined(element.localName);
         await (element as HTMLElement & { componentOnReady?: () => Promise<unknown> }).componentOnReady?.();
@@ -334,10 +334,10 @@ import ReleaseLinks from './ReleaseLinks.astro';
       }
     }
 
-    // 5. Auto-cycle the md-button-group selection so the M3 Expressive
+    // 5. Auto-cycle the awc-button-group selection so the M3 Expressive
     //    press shape-morph (active button expands, neighbours absorb the
     //    width) animates without user interaction. We dispatch a real
-    //    PointerEvent (which triggers md-button-group's internal
+    //    PointerEvent (which triggers awc-button-group's internal
     //    runMotion via its pointerdown listener) followed by a click
     //    (which moves the selection through onGroupClick). Pauses when
     //    the preview is offscreen and skipped under prefers-reduced-motion.
@@ -347,7 +347,7 @@ import ReleaseLinks from './ReleaseLinks.astro';
     const groupPreviewEl = document.querySelector('[data-awc-hero-preview]');
     if (buttonGroup && groupPreviewEl) {
       const groupButtons = Array.from(
-        buttonGroup.querySelectorAll<HTMLElement>('md-button, md-icon-button'),
+        buttonGroup.querySelectorAll<HTMLElement>('awc-button, awc-icon-button'),
       );
       if (groupButtons.length > 0) {
         let bIdx = groupButtons.findIndex((b) => b.hasAttribute('selected'));
@@ -367,15 +367,15 @@ import ReleaseLinks from './ReleaseLinks.astro';
           }
         };
         const fireMorph = (btn: HTMLElement) => {
-          // 1. pointerdown → md-button-group's runMotion (group-level
-          //    width/padding press morph) AND md-button.handlePointerDown
+          // 1. pointerdown → awc-button-group's runMotion (group-level
+          //    width/padding press morph) AND awc-button.handlePointerDown
           //    (sets `pressed = true`, which CSS-morphs corners to a
           //    squarer shape).
           firePointer(btn, 'pointerdown');
-          // 2. click → md-button.handleClick toggles `selected`, then
+          // 2. click → awc-button.handleClick toggles `selected`, then
           //    onGroupClick (bubbled) deselects the other children.
           btn.click();
-          // 3. pointerup → md-button.handlePointerUp clears `pressed`,
+          // 3. pointerup → awc-button.handlePointerUp clears `pressed`,
           //    so the corner-radius CSS-morphs back to the resting
           //    pill shape. WITHOUT this, the previous button would
           //    stay visually stuck in its pressed shape because we
@@ -1094,8 +1094,8 @@ import ReleaseLinks from './ReleaseLinks.astro';
      Sits directly under the "Smart suggestions" toggle inside the
      controls block. Composed of:
        1. a small caption label,
-       2. a horizontal slider (md-slider) for intensity, and
-       3. a segmented-button group (md-segmented-button-set) whose
+       2. a horizontal slider (awc-slider) for intensity, and
+       3. a segmented-button group (awc-segmented-button-set) whose
           selected segment auto-cycles to showcase M3 Expressive
           shape-morph behaviour.
      A subtle top divider visually attaches the panel to the
@@ -1133,14 +1133,14 @@ import ReleaseLinks from './ReleaseLinks.astro';
     margin-block-end: 0.125rem;
   }
 
-  /* md-button-group — we override the component's inline-flex host
+  /* awc-button-group — we override the component's inline-flex host
      layout with a CSS grid so every child cell has guaranteed-equal
      row height (40px) and `align-items: center` is applied to *every*
      cell uniformly. Flex with mixed inline-block / inline-flex
      children was producing a baseline-derived offset on the leading
      icon-only button; grid eliminates that variability entirely.
 
-     `!important` is required because md-button-group sets
+     `!important` is required because awc-button-group sets
      `display: inline-flex` on its host inside the component's
      shadow CSS (and the component-level rule has higher cascade
      position than ours otherwise). */
@@ -1157,7 +1157,7 @@ import ReleaseLinks from './ReleaseLinks.astro';
     min-block-size: 40px;
   }
 
-  /* Each button is wrapped in an md-tooltip whose shadow DOM
+  /* Each button is wrapped in an awc-tooltip whose shadow DOM
      contains BOTH the trigger slot AND the popup div as siblings.
      Even though the popup is `position: absolute`, before JS
      positions it, its block-direction static position can leak a
@@ -1173,7 +1173,7 @@ import ReleaseLinks from './ReleaseLinks.astro';
      ignores tooltip-internal margin/padding/baseline entirely, so
      all four cells share an identical visual centreline.
 
-     `!important` is required because md-tooltip's shadow CSS sets
+     `!important` is required because awc-tooltip's shadow CSS sets
      `display: inline-block` on its own host. */
   .awc-hero__suggestion-tip {
     display: block !important;
@@ -1191,8 +1191,8 @@ import ReleaseLinks from './ReleaseLinks.astro';
   /* Pin the trigger button to the geometric centre of its 40 px
      wrapper. This eliminates any influence from the tooltip's
      internal popup sibling, baseline metrics, or line-height. */
-  .awc-hero__suggestion-tip md-button,
-  .awc-hero__suggestion-tip md-icon-button {
+  .awc-hero__suggestion-tip awc-button,
+  .awc-hero__suggestion-tip awc-icon-button {
     position: absolute;
     inset-block-start: 50%;
     inset-inline-start: 50%;
@@ -1201,7 +1201,7 @@ import ReleaseLinks from './ReleaseLinks.astro';
   }
 
   /* Text buttons stretch to fill the available column width. */
-  .awc-hero__suggestion-tip md-button {
+  .awc-hero__suggestion-tip awc-button {
     inline-size: 100%;
   }
 
@@ -1270,11 +1270,11 @@ import ReleaseLinks from './ReleaseLinks.astro';
      lazy proxies before their CSS exists, so :defined is too early here.
      The switch and xs slider floors mirror their documented public sizing;
      the cadence group already reserves 40px cells above. */
-  .awc-hero__preview-stage :is(md-switch, md-slider, md-loading-indicator, md-button-group, md-button, md-icon-button, md-tooltip):not(.hydrated) {
+  .awc-hero__preview-stage :is(awc-switch, awc-slider, awc-loading-indicator, awc-button-group, awc-button, awc-icon-button, awc-tooltip):not(.hydrated) {
     visibility: hidden;
   }
 
-  .awc-hero__preview-stage md-switch:not(.hydrated) {
+  .awc-hero__preview-stage awc-switch:not(.hydrated) {
     display: inline-block;
     inline-size: var(--md-switch-track-width, max(28px, calc(52px + var(--md-sys-density-scale, 0) * 6px)));
     min-block-size: max(48px, calc(var(--md-switch-track-height, 32px) + var(--md-sys-density-scale, 0) * 4px));
@@ -1296,11 +1296,11 @@ import ReleaseLinks from './ReleaseLinks.astro';
     animation-play-state: paused;
   }
 
-  .awc-hero__preview-stage md-switch {
+  .awc-hero__preview-stage awc-switch {
     --md-switch-track-shape: var(--md-sys-shape-corner-full);
   }
 
-  .awc-hero__preview-stage md-button[variant='filled'] {
+  .awc-hero__preview-stage awc-button[variant='filled'] {
     --md-button-container-color: var(--md-sys-color-primary);
   }
 

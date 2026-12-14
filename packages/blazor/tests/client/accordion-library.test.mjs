@@ -13,11 +13,11 @@ const child = (key, text = key) => ({ key, data: {
 } });
 
 test("Accordion applies direct keyed text, retains stable nodes and queues each typed toggle on its own ordered Edit", async t => {
-  const { window } = new JSDOM("<awc-shell><md-accordion></md-accordion></awc-shell>", {
+  const { window } = new JSDOM("<awc-shell><awc-accordion></awc-accordion></awc-shell>", {
     url: "https://example.test/", pretendToBeVisual: true,
   });
   t.after(() => window.close());
-  const host = window.document.querySelector("md-accordion");
+  const host = window.document.querySelector("awc-accordion");
   host.attachShadow({ mode: "open" }).append(window.document.createElement("slot"));
   const id = "a".repeat(32);
   const channel = "b".repeat(32);
@@ -43,7 +43,7 @@ test("Accordion applies direct keyed text, retains stable nodes and queues each 
       apply();
       rendered();
     } },
-  }, { tag: "md-accordion", ...metadata["md-accordion"] });
+  }, { tag: "awc-accordion", ...metadata["awc-accordion"] });
   let stateVersion = 1;
   let replyToFirst;
   const send = (type, fields) => library.receive(id, channel, { type, stateVersion: ++stateVersion, ...fields });

@@ -31,20 +31,20 @@ const features = [
 
   <div class="awc-features__grid">
     {features.map((feature) => (
-      <md-card class={`awc-feature awc-feature--${feature.tone}`} variant="outlined" full-height>
+      <awc-card class={`awc-feature awc-feature--${feature.tone}`} variant="outlined" full-height>
         <div class="awc-feature__top">
           <span class="awc-feature__icon" aria-hidden="true"><Icon name={feature.icon} size={20}/></span>
           <span class="awc-feature__detail">
-            <md-chip variant="input" selectable="false" removable="false" inert aria-hidden="true">{feature.detail}</md-chip>
+            <awc-chip variant="input" selectable="false" removable="false" inert aria-hidden="true">{feature.detail}</awc-chip>
             <span class="sr-only">{feature.detail}</span>
           </span>
         </div>
         <h3 class="awc-feature__title">{feature.title}</h3>
         <p class="awc-feature__text">{feature.text}</p>
-        <md-button class="awc-feature__link" variant="text" size="sm" href={feature.href}>
+        <awc-button class="awc-feature__link" variant="text" size="sm" href={feature.href}>
           {feature.link}<span slot="trailing-icon"><Icon name="arrow_forward" size={16}/></span>
-        </md-button>
-      </md-card>
+        </awc-button>
+      </awc-card>
     ))}
   </div>
 </section>
@@ -76,7 +76,7 @@ const features = [
   .awc-feature:hover { --md-card-outline-color: color-mix(in srgb, var(--feature-color) 42%, var(--edge)); transform: translateY(-2px); }
   .awc-feature__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; }
   .awc-feature__icon { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 11px; background: var(--feature-tint); color: var(--feature-color); }
-  .awc-feature__detail md-chip {
+  .awc-feature__detail awc-chip {
     --md-chip-container-color: var(--feature-tint);
     --md-chip-label-color: var(--feature-color);
     --md-chip-container-shape: 999px;

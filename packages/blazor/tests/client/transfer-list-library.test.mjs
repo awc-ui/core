@@ -13,16 +13,16 @@ test("TransferList sends only atomic host commits and retires a rejected move be
   const channel = "b".repeat(32);
   const binding = { generation: 0, revision: 0 };
   const { window } = new JSDOM(
-    `<form><awc-shell data-awc-kind="md-transfer-list" data-awc-mode="shell" data-awc-attach="yes"
-       data-awc-ready="mounting" data-awc-id="${id}"><md-transfer-list></md-transfer-list></awc-shell></form>`,
+    `<form><awc-shell data-awc-kind="awc-transfer-list" data-awc-mode="shell" data-awc-attach="yes"
+       data-awc-ready="mounting" data-awc-id="${id}"><awc-transfer-list></awc-transfer-list></awc-shell></form>`,
     { url: "https://example.test/", pretendToBeVisual: true },
   );
   t.after(() => window.close());
   const form = window.document.querySelector("form");
-  const host = form.querySelector("md-transfer-list");
-  window.customElements.define("md-transfer-list", class extends window.HTMLElement { value = []; });
+  const host = form.querySelector("awc-transfer-list");
+  window.customElements.define("awc-transfer-list", class extends window.HTMLElement { value = []; });
   const shadow = host.attachShadow({ mode: "open" });
-  shadow.innerHTML = '<div part="controls"><md-checkbox></md-checkbox></div>';
+  shadow.innerHTML = '<div part="controls"><awc-checkbox></awc-checkbox></div>';
   host.setAttribute("role", "group");
   submitFlushFeature.install({ window });
 
@@ -34,7 +34,7 @@ test("TransferList sends only atomic host commits and retires a rejected move be
       host.setAttribute("data-awc-motion-ready", "");
       apply();
     } },
-  }, { tag: "md-transfer-list", ...metadata["md-transfer-list"] });
+  }, { tag: "awc-transfer-list", ...metadata["awc-transfer-list"] });
   let stateVersion = 1;
   let finishEdit;
   const messages = [];
@@ -56,7 +56,7 @@ test("TransferList sends only atomic host commits and retires a rejected move be
   assert.equal(host.items, '[{"value":"beta","label":"Beta"}]');
 
   const emit = (source, name, detail) => source.dispatchEvent(new window.CustomEvent(name, { detail, bubbles: true, composed: true }));
-  emit(shadow.querySelector("md-checkbox"), "mdChange", ["alpha"]);
+  emit(shadow.querySelector("awc-checkbox"), "mdChange", ["alpha"]);
   emit(host, "mdMove", { target: ["alpha"] });
   emit(host, "awc-form-lifecycle", { source: "formReset", value: false });
   await setImmediate();

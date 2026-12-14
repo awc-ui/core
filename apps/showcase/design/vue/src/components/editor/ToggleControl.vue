@@ -10,7 +10,7 @@ const change = (event: CustomEvent) => props.onValue(event.detail.selected);
 <template>
   <label class="studio-toggle"
     ><span>{{ label }}</span
-    ><md-switch
+    ><awc-switch
       v-awc="{ props: { selected }, on: { mdChange: change } }"
       :aria-label="label"
   /></label>

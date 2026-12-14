@@ -1,8 +1,8 @@
 @if(asset;as item){<pictor-screen
   [title]="item.name"
   [subtitle]="studio.t('One ingredient. Endless possible compositions.')"
-  ><md-button aside variant="filled" icon="add" (click)="insert()"
-    >{{ studio.t('Add to canvas') }}</md-button
+  ><awc-button aside variant="filled" icon="add" (click)="insert()"
+    >{{ studio.t('Add to canvas') }}</awc-button
   >
   <div class="pictor-asset-detail">
     <div class="pictor-asset-detail__art">
@@ -33,21 +33,21 @@
         >{{ studio.t('YOUR CREATIVE INGREDIENT') }}</span
       >
       <h2>{{item.name}}</h2>
-      <md-chip [label]="t(item.kindKey)" />
+      <awc-chip [label]="t(item.kindKey)" />
       <p>
         {{ studio.t('Add this asset as an editable layer in your current design.
         Move it, resize it, and make it part of something new.') }}
       </p>
-      @if(item.color){<code>{{colorOf(item.color)}}</code>}<md-button
+      @if(item.color){<code>{{colorOf(item.color)}}</code>}<awc-button
         variant="filled"
         icon="add"
         (click)="insert()"
-        >{{ studio.t('Use in my design') }}</md-button
-      ><md-button
+        >{{ studio.t('Use in my design') }}</awc-button
+      ><awc-button
         variant="text"
         icon="arrow_back"
         (click)="studio.go(route.assets())"
-        >{{ studio.t('Explore the library') }}</md-button
+        >{{ studio.t('Explore the library') }}</awc-button
       >
     </div>
   </div>
@@ -72,7 +72,7 @@
 >}@else{<pictor-screen
   [title]="studio.t('Asset not found')"
   [subtitle]="studio.t('Find another ingredient in your library.')"
-  ><md-button variant="filled" (click)="studio.go(route.assets())"
-    >{{ studio.t('Explore the library') }}</md-button
+  ><awc-button variant="filled" (click)="studio.go(route.assets())"
+    >{{ studio.t('Explore the library') }}</awc-button
   ></pictor-screen
 >}

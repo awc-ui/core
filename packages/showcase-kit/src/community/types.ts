@@ -199,7 +199,7 @@ export interface Person {
   handle: string;
   /** A proper noun. Never translated. */
   displayName: string;
-  /** Two letters for `md-avatar`, for the moment before the image decodes. */
+  /** Two letters for `awc-avatar`, for the moment before the image decodes. */
   initials: string;
   /** Generated portrait artwork, as a data URI. */
   avatar: string;

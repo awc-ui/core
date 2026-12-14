@@ -55,7 +55,7 @@ app.mount(container);
  * incidental.
  *
  * Vue picks property-versus-attribute per binding on a custom element by testing
- * `key in el`. Mount first and `md-button` is still an unknown element, so
+ * `key in el`. Mount first and `awc-button` is still an unknown element, so
  * `variant` and `icon` go out as ATTRIBUTES and Stencil reads them when it
  * upgrades — which is the DOM every sibling build produces and the DOM
  * `scripts/verify-showcase-parity.mjs` fingerprints. Let the runtime win the

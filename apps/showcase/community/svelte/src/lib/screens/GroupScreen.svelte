@@ -76,9 +76,9 @@
               {$t('community.count.members').toLocaleLowerCase($t.locale)}
             </span>
             {#if action}
-              <md-button variant={action.variant} icon={action.icon} on:mdClick={press}>
+              <awc-button variant={action.variant} icon={action.icon} on:mdClick={press}>
                 {$t(action.labelKey)}
-              </md-button>
+              </awc-button>
             {/if}
           </div>
           <p>{$t(summary.group.descriptionKey)}</p>

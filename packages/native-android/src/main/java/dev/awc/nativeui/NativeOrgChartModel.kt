@@ -6,8 +6,8 @@ import android.graphics.Typeface
 import kotlin.math.max
 import kotlin.math.min
 
-// md-organization-chart: data, appearance hooks, metrics and the CSS layout model (the flex tree and the pseudo-element
-// connectors of md-organization-chart.css), shared by the Compose renderer and its tests. Geometry is in CSS px (dp).
+// awc-organization-chart: data, appearance hooks, metrics and the CSS layout model (the flex tree and the pseudo-element
+// connectors of awc-organization-chart.css), shared by the Compose renderer and its tests. Geometry is in CSS px (dp).
 // Port of packages/native-ios/Sources/AWCUI/OrgChartModel.swift; both are checked against the same Chrome 153 oracle.
 
 /** A rectangle in CSS px. */
@@ -69,7 +69,7 @@ data class AWCOrgChartAppearance(
     }
 }
 
-/** Source metrics at a density rung (md-organization-chart.css), with the hooks applied. */
+/** Source metrics at a density rung (awc-organization-chart.css), with the hooks applied. */
 data class OrgChartMetrics(val density: Double, val a: AWCOrgChartAppearance, val parts: OrgChartParts = OrgChartParts()) {
     val toggle = a.toggleSize ?: max(20.0, 24 + density); val levelGap = a.levelGap ?: max(24.0, 28 + density); val siblingGap = a.siblingGap ?: max(8.0, 12 + density)
     val outline = a.nodeOutlineWidth ?: 1.0; val minWidth = a.nodeMinWidth ?: 176.0; val maxWidth = a.nodeMaxWidth ?: 260.0; val line = a.connectorWidth ?: 1.5
@@ -144,7 +144,7 @@ class OrgChartLayout {
     var path: Set<String> = emptySet()
 }
 
-/** The source state model (md-organization-chart.tsx) and the layout of its visible tree. */
+/** The source state model (awc-organization-chart.tsx) and the layout of its visible tree. */
 class OrgChartModel(val roots: List<OrgChartNode>, val collapsed: Set<String>, val collapsible: Boolean, val mode: String, val selection: List<String>,
                     val vertical: Boolean, val rtl: Boolean, val metrics: OrgChartMetrics, val text: OrgChartText) {
     fun isExpanded(n: OrgChartNode) = !collapsible || n.id !in collapsed

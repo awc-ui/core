@@ -5,7 +5,7 @@ namespace Awc.Blazor.Components;
 /// <summary>
 /// **A vertical set of related rows.** It owns the container role and selection.
 /// Roving focus, arrow-key and typeahead navigation, and optional drag-to-reorder
-/// are all coordinated here on behalf of its <c>md-list-item</c> children.
+/// are all coordinated here on behalf of its <c>awc-list-item</c> children.
 /// </summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
@@ -43,7 +43,7 @@ public sealed partial class MdList : global::Awc.Blazor.Components.MdComponentBa
     /// <summary>
     /// <para>Visual style of the list.</para>
     /// <list type="bullet">
-    /// <item><description><c>standard</c> (default, M3 Expressive): rows share a single rounded chassis with **no gap** between them. The first row rounds its top corners, the last rounds its bottom corners, and middle rows are square so the stack reads as one continuous shape — the M3 "connected" pattern. Best for settings panels, option groups, and iOS-style sectioned tables. To add hairline separators between rows, interleave <c>&lt;md-divider&gt;</c> elements.</description></item>
+    /// <item><description><c>standard</c> (default, M3 Expressive): rows share a single rounded chassis with **no gap** between them. The first row rounds its top corners, the last rounds its bottom corners, and middle rows are square so the stack reads as one continuous shape — the M3 "connected" pattern. Best for settings panels, option groups, and iOS-style sectioned tables. To add hairline separators between rows, interleave <c>&lt;awc-divider&gt;</c> elements.</description></item>
     /// <item><description><c>segmented</c> (M3 Expressive): rows are individually rounded "tiles" separated by a small gap. Each tile rounds all four corners. Best for action sets, quick-action menus, and card-like sections where each row should read as its own affordance.</description></item>
     /// </list>
     /// </summary>
@@ -75,7 +75,7 @@ public sealed partial class MdList : global::Awc.Blazor.Components.MdComponentBa
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-list";
+    internal override string InteractiveOnlyTag => "awc-list";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -108,7 +108,7 @@ public sealed partial class MdList : global::Awc.Blazor.Components.MdComponentBa
     };
 }
 
-/// <summary>The values Core accepts for the property <c>listStyle</c> of <c>md-list</c>.</summary>
+/// <summary>The values Core accepts for the property <c>listStyle</c> of <c>awc-list</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -121,7 +121,7 @@ public enum MdListListStyle
     Standard,
 }
 
-/// <summary>The values Core accepts for the property <c>selectionMode</c> of <c>md-list</c>.</summary>
+/// <summary>The values Core accepts for the property <c>selectionMode</c> of <c>awc-list</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -137,7 +137,7 @@ public enum MdListSelectionMode
     SingleSelect,
 }
 
-/// <summary>The detail of the Core event <c>mdActivate</c> of <c>md-list</c>.</summary>
+/// <summary>The detail of the Core event <c>mdActivate</c> of <c>awc-list</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -147,7 +147,7 @@ public sealed class MdListActivateEventArgs : global::System.EventArgs
     public required string Key { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdSelect</c> of <c>md-list</c>.</summary>
+/// <summary>The detail of the Core event <c>mdSelect</c> of <c>awc-list</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

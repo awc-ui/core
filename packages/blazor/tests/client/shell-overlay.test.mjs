@@ -13,9 +13,9 @@ function deferred() {
 
 function fixture(t) {
   const { window } = new JSDOM(`<button id="outside">Trigger</button>
-    <awc-shell data-awc-kind="md-dialog" data-awc-mode="shell"><md-dialog><input></md-dialog></awc-shell>`);
+    <awc-shell data-awc-kind="awc-dialog" data-awc-mode="shell"><awc-dialog><input></awc-dialog></awc-shell>`);
   t.after(() => window.close());
-  const host = window.document.querySelector("md-dialog");
+  const host = window.document.querySelector("awc-dialog");
   const trigger = window.document.querySelector("button");
   const closeEvent = () => host.dispatchEvent(new window.Event("mdClose"));
   return { host, trigger, closeEvent, window };

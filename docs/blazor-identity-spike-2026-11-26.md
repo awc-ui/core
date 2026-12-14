@@ -99,11 +99,11 @@ The wrapper is markup that the lab component renders, not a component of its own
 
 The capture is installed with `addInitScript`, so its observers exist before any page script runs.
 
-- **Prerender identity:** when parsing ends (`readyState` `interactive`), for each Shell: its truth label, `data-awc-id`, `data-spike-key`, and its `md-text-field` host node, plus the allocator's prerender report.
+- **Prerender identity:** when parsing ends (`readyState` `interactive`), for each Shell: its truth label, `data-awc-id`, `data-spike-key`, and its `awc-text-field` host node, plus the allocator's prerender report.
 - **Typed text:** every page loads with `?blazorDelay=3000`, so `apps/test-blazor/server/wwwroot/awc/bootstrap.mjs:23-27` delays `Blazor.start()` by 3 s after `data-awc-ready`. Once Core has upgraded every prerendered host, the harness `fill`s each truth label into that control's native input. A document-level `input` listener stamps each fill in page time. The typing window closes at the earliest of the scheduled `Blazor.start()` (`data-awc-ready` + 3000 ms), `data-blazor-started`, and Blazor's first insertion or removal of a Shell. A fill outside the window makes that control's typed check *not measured*, never a pass.
 - **After activation:** the harness waits, frame by frame and within bounds, for the interactive lab, the allocator's window to close, and every Shell to be connected or rejected by the spike script. It then observes 30 more frames. For each interactive Shell, by truth label:
   - **Pairing:** *restored* if it has its own prerender identity, *swapped* if it has another control's, *fresh* if it has none. A control with no prerendered counterpart is correct only when fresh.
-  - **Own host:** whether its `md-text-field` is the node its own prerendered Shell held.
+  - **Own host:** whether its `awc-text-field` is the node its own prerendered Shell held.
   - **Own shadow root:** whether that host's shadow root is the one its own prerendered host had when parsing ended.
   - **Focus:** which Shell holds `document.activeElement` after activation. The harness leaves focus in the last control it filled.
   - **Typed text:** whether the native input shows its own truth label. This reads the host the Shell adopted, so it follows the host result; delivery to the .NET model is not measured (`ValueChanged` never fires).

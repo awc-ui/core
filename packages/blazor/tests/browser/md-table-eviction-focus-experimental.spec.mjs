@@ -2,9 +2,9 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const path = '/table-window-review-probe';
-const shellFor = page => page.locator('awc-shell[data-awc-kind="md-table-container"]');
+const shellFor = page => page.locator('awc-shell[data-awc-kind="awc-table-container"]');
 const button = (page, name) => page.getByRole('button', { name, exact: true });
-const row = (page, key) => shellFor(page).locator(`md-table-row[data-awc-child-key="${key}"]`);
+const row = (page, key) => shellFor(page).locator(`awc-table-row[data-awc-child-key="${key}"]`);
 const checkbox = (page, key) => row(page, key).getByRole('checkbox', { name: `Select ${key}` });
 const disclosure = (page, key) => row(page, key).getByRole('button', { name: `Details for ${key}` });
 

@@ -3,7 +3,7 @@ import type { Presentation } from "./protocol/presentation";
 
 const maxPoints = 16_384; // Matches ChartDataWire.MaxPoints.
 const maxSeries = 128;
-const zoomCharts = new Set(["md-area-chart", "md-bar-chart", "md-line-chart"]);
+const zoomCharts = new Set(["awc-area-chart", "awc-bar-chart", "awc-line-chart"]);
 
 interface ChartHost extends HTMLElement {
   refreshTheme(): Promise<void>;

@@ -84,7 +84,7 @@ async function click(page, selector) {
 /**
  * Raise the event a component would raise.
  *
- * `md-number-field` and `md-switch` report through custom events whose detail
+ * `awc-number-field` and `awc-switch` report through custom events whose detail
  * this build reads; driving them by keystroke would be testing the components,
  * which have their own suite. What is under test here is the ENHANCEMENT's
  * response to the shape the component actually emits — which is exactly the
@@ -113,13 +113,13 @@ const browser = await puppeteer.launch({ headless: 'shell' });
 
   const probe = await page.evaluate(() => ({
     brand: document.title.includes('Vela'),
-    appBar: !!document.querySelector('md-app-bar.shell__appbar'),
-    railTabs: document.querySelectorAll('md-navigation-rail-tab').length,
-    barTabs: document.querySelectorAll('md-navigation-bar md-navigation-tab').length,
+    appBar: !!document.querySelector('awc-app-bar.shell__appbar'),
+    railTabs: document.querySelectorAll('awc-navigation-rail-tab').length,
+    barTabs: document.querySelectorAll('awc-navigation-bar awc-navigation-tab').length,
     heading: (document.querySelector('.screen-head h1')?.textContent ?? '').trim().length > 0,
     // Every destination href is absolute and carries the mount prefix; a bare
     // path would resolve against the wrong base three directories down.
-    hrefsPrefixed: [...document.querySelectorAll('md-navigation-rail-tab')].every((tab) =>
+    hrefsPrefixed: [...document.querySelectorAll('awc-navigation-rail-tab')].every((tab) =>
       (tab.getAttribute('href') || '').startsWith('/showcase/banking/html/'),
     ),
     dock: !!document.querySelector('awc-showcase-dock[locale-route="en"]'),
@@ -147,7 +147,7 @@ const browser = await puppeteer.launch({ headless: 'shell' });
 
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle0', timeout: 90000 });
   await page.waitForFunction(
-    () => document.querySelector('md-navigation-rail')?.classList.contains('hydrated'),
+    () => document.querySelector('awc-navigation-rail')?.classList.contains('hydrated'),
     { timeout: 60000 },
   );
   await new Promise((r) => setTimeout(r, 2000));
@@ -157,31 +157,31 @@ const browser = await puppeteer.launch({ headless: 'shell' });
     // carries a hydrated class; its own check is the one below.
     const els = [
       ...document.querySelectorAll(
-        'md-app-bar,md-navigation-rail,md-navigation-rail-tab,md-navigation-bar,md-fab,md-chip,md-avatar,md-tooltip,md-breadcrumbs',
+        'awc-app-bar,awc-navigation-rail,awc-navigation-rail-tab,awc-navigation-bar,awc-fab,awc-chip,awc-avatar,awc-tooltip,awc-breadcrumbs',
       ),
     ];
     return {
       total: els.length,
       hydrated: els.filter((e) => e.classList.contains('hydrated')).length,
       zeroHeight: [
-        document.querySelector('md-app-bar'),
-        document.querySelector('md-navigation-rail'),
+        document.querySelector('awc-app-bar'),
+        document.querySelector('awc-navigation-rail'),
         document.querySelector('awc-showcase-dock'),
       ]
         .filter((e) => e && e.getBoundingClientRect().height === 0)
         .map((e) => e.tagName.toLowerCase()),
-      // The dock's controls are md-* components created by TAG NAME, without
+      // The dock's controls are awc-* components created by TAG NAME, without
       // importing the library — a runtime that never registered leaves a bar
       // full of zero-size unknown elements behind a height the CSS reserves.
       dock: (() => {
         const dockRoot = document.querySelector('awc-showcase-dock')?.shadowRoot;
         if (!dockRoot) return null;
         const controls = [
-          ...dockRoot.querySelectorAll('md-select,md-segmented-button-set,md-switch,md-button,md-icon-button'),
+          ...dockRoot.querySelectorAll('awc-select,awc-segmented-button-set,awc-switch,awc-button,awc-icon-button'),
         ];
         return { total: controls.length, upgraded: controls.filter((el) => el.shadowRoot).length };
       })(),
-      railVariant: document.querySelector('md-navigation-rail')?.getAttribute('variant'),
+      railVariant: document.querySelector('awc-navigation-rail')?.getAttribute('variant'),
     };
   });
 
@@ -201,7 +201,7 @@ const browser = await puppeteer.launch({ headless: 'shell' });
       .querySelector('.shell__appbar')
       ?.dispatchEvent(new CustomEvent('mdLeadingClick', { bubbles: true }));
     await new Promise((r) => setTimeout(r, 200));
-    return document.querySelector('md-navigation-rail')?.getAttribute('variant');
+    return document.querySelector('awc-navigation-rail')?.getAttribute('variant');
   });
   ok(
     'the app bar toggle expands the rail',
@@ -221,7 +221,7 @@ const browser = await puppeteer.launch({ headless: 'shell' });
     localeRoute: document.documentElement.hasAttribute('data-locale-route'),
     arabic: /[؀-ۿ]/.test(document.body.textContent),
     // In-locale drilling: every rail href stays inside the /ar/ tree.
-    hrefsInLocale: [...document.querySelectorAll('md-navigation-rail-tab')].every((tab) =>
+    hrefsInLocale: [...document.querySelectorAll('awc-navigation-rail-tab')].every((tab) =>
       (tab.getAttribute('href') || '').startsWith('/showcase/banking/html/ar/'),
     ),
     alternates: document.querySelectorAll('link[rel="alternate"][hreflang]').length,
@@ -286,11 +286,11 @@ const browser = await puppeteer.launch({ headless: 'shell' });
 
   const read = () =>
     page.evaluate(() => ({
-      rows: document.querySelectorAll('[data-groups] md-list-item').length,
+      rows: document.querySelectorAll('[data-groups] awc-list-item').length,
       days: document.querySelectorAll('[data-groups] [data-day]').length,
       count: document.querySelector('[data-count]')?.textContent?.trim(),
       aside: document.querySelector('[data-result-count]')?.getAttribute('label'),
-      reset: !!document.querySelector('.facet-foot md-button'),
+      reset: !!document.querySelector('.facet-foot awc-button'),
       net: document.querySelector('[data-day-net]')?.textContent?.trim(),
     }));
 
@@ -300,7 +300,7 @@ const browser = await puppeteer.launch({ headless: 'shell' });
     `${before.rows} rows in ${before.days} days`);
   ok('with no reset control, there being nothing to reset', !before.reset);
 
-  await click(page, '[data-facet="category"] md-chip');
+  await click(page, '[data-facet="category"] awc-chip');
   const filtered = await read();
   ok('a category chip narrows it', filtered.rows > 0 && filtered.rows < before.rows,
     `${before.rows} -> ${filtered.rows}`);
@@ -312,7 +312,7 @@ const browser = await puppeteer.launch({ headless: 'shell' });
   ok("the day's net is re-derived, not left stale", filtered.net !== before.net,
     `${before.net} -> ${filtered.net}`);
 
-  await click(page, '.facet-foot md-button');
+  await click(page, '.facet-foot awc-button');
   const reset = await read();
   ok('the reset restores every row', reset.rows === before.rows, `${reset.rows} rows`);
   ok('and the net with them', reset.net === before.net, reset.net ?? '');
@@ -354,8 +354,8 @@ const browser = await puppeteer.launch({ headless: 'shell' });
     to: document.querySelector('[data-to]')?.value,
     rate: document.querySelector('[data-quote-rate]')?.textContent?.trim(),
     pair: document.querySelector('[data-history-panel] .panel__sub')?.textContent?.trim(),
-    send: [...document.querySelectorAll('[data-from] md-select-option')].map((o) => o.getAttribute('value')),
-    receive: [...document.querySelectorAll('[data-to] md-select-option')].map((o) => o.getAttribute('value')),
+    send: [...document.querySelectorAll('[data-from] awc-select-option')].map((o) => o.getAttribute('value')),
+    receive: [...document.querySelectorAll('[data-to] awc-select-option')].map((o) => o.getAttribute('value')),
   }));
   ok('the swap turns the pair around', swapped.from === 'GBP' && swapped.to === 'EUR',
     `${swapped.from} -> ${swapped.to}`);
@@ -368,7 +368,7 @@ const browser = await puppeteer.launch({ headless: 'shell' });
   const empty = await page.evaluate(() => ({
     breakdown: !!document.querySelector('[data-quote]'),
     off: document.querySelector('[data-confirm]')?.hasAttribute('soft-disabled'),
-    /* THE PROPERTY, not the attribute: `md-tooltip.text` is declared without
+    /* THE PROPERTY, not the attribute: `awc-tooltip.text` is declared without
        `reflect`, so setting it writes no attribute and the build omits the
        empty one it ships with. The attribute stays as the fallback for a
        tooltip that has not upgraded. */
@@ -439,17 +439,17 @@ const browser = await puppeteer.launch({ headless: 'shell' });
   const before = await page.evaluate(() => ({
     title: document.querySelector('[data-detail-panel] .panel__title')?.textContent?.trim(),
     number: document.querySelector('.card-tile__number')?.textContent?.trim(),
-    recent: document.querySelectorAll('[data-recent] md-list-item').length,
+    recent: document.querySelectorAll('[data-recent] awc-list-item').length,
   }));
   console.log('\n[8] the cards');
   ok('the first card is live in the document', (before.title ?? '').length > 0, before.title ?? '');
 
-  await page.evaluate(() => document.querySelectorAll('md-list-item[data-card]')[1]?.click());
+  await page.evaluate(() => document.querySelectorAll('awc-list-item[data-card]')[1]?.click());
   await settled(page);
   const swapped = await page.evaluate(() => ({
     title: document.querySelector('[data-detail-panel] .panel__title')?.textContent?.trim(),
     number: document.querySelector('.card-tile__number')?.textContent?.trim(),
-    selected: [...document.querySelectorAll('md-list-item[data-card]')].findIndex((r) => r.selected),
+    selected: [...document.querySelectorAll('awc-list-item[data-card]')].findIndex((r) => r.selected),
     recentSub: document.querySelector('[data-recent-panel] .panel__sub')?.textContent?.trim(),
     limit: !!document.querySelector('[data-limit]')?.firstElementChild,
   }));
@@ -460,14 +460,14 @@ const browser = await puppeteer.launch({ headless: 'shell' });
   ok('and retitles the recent panel', swapped.recentSub === swapped.title, swapped.recentSub ?? '');
   ok('and the limit block came too', swapped.limit);
 
-  await emit(page, 'md-switch[data-control="freeze"]', 'mdChange', { selected: true });
+  await emit(page, 'awc-switch[data-control="freeze"]', 'mdChange', { selected: true });
   const frozen = await page.evaluate(() => ({
     tile: document.querySelector('.card-tile')?.getAttribute('data-state'),
-    chip: document.querySelector('[data-card-status] md-chip')?.getAttribute('label') ?? '',
+    chip: document.querySelector('[data-card-status] awc-chip')?.getAttribute('label') ?? '',
     hint: !!document.querySelector('[data-detail] [data-state-hint="frozen"]'),
     rowChip:
-      document.querySelectorAll('md-list-item[data-card]')[1]?.querySelector('md-chip')?.getAttribute('label') ?? '',
-    controlsOff: [...document.querySelectorAll('md-switch[data-control]')]
+      document.querySelectorAll('awc-list-item[data-card]')[1]?.querySelector('awc-chip')?.getAttribute('label') ?? '',
+    controlsOff: [...document.querySelectorAll('awc-switch[data-control]')]
       .filter((s) => s.dataset.control !== 'freeze')
       .every((s) => s.disabled),
     snack: document.querySelector('[data-snackbar]')?.message ?? '',
@@ -479,7 +479,7 @@ const browser = await puppeteer.launch({ headless: 'shell' });
   ok('and moots the three spending controls', frozen.controlsOff);
   ok('and raises a snackbar', frozen.snack.length > 0, frozen.snack);
 
-  await emit(page, 'md-switch[data-control="freeze"]', 'mdChange', { selected: false });
+  await emit(page, 'awc-switch[data-control="freeze"]', 'mdChange', { selected: false });
   const thawed = await page.evaluate(() => ({
     tile: document.querySelector('.card-tile')?.getAttribute('data-state'),
     hint: !!document.querySelector('[data-detail] [data-state-hint="frozen"]'),

@@ -3,7 +3,7 @@ import QuartzCore
 
 // MARK: Source model
 
-/// md-chip's class/attribute logic (md-chip.tsx render) as a pure model.
+/// awc-chip's class/attribute logic (awc-chip.tsx render) as a pure model.
 struct AWCChipModel: Equatable {
     var variant = "assist", icon = "", trailingIcon = "", selected = false, selectable: Bool? = nil
     var appearance = "outlined", color: String? = nil, elevated = false, disabled = false, softDisabled = false
@@ -36,7 +36,7 @@ struct AWCChipModel: Equatable {
 /// Pseudo-class inputs of the cascade.
 struct AWCChipStates: Equatable, Hashable { var hover = false, focusVisible = false, active = false }
 
-/// The source cascade (md-chip.css), applied rule by rule in specificity and source order.
+/// The source cascade (awc-chip.css), applied rule by rule in specificity and source order.
 struct AWCChipStyle {
     let model: AWCChipModel, appearance: AWCChipHookAppearance, parts: AWCChipPartAppearance, tokens: [String: String]
     func token(_ name: String, _ fallback: String) -> String { tokens["--md-sys-color-" + name] ?? fallback }
@@ -319,7 +319,7 @@ struct AWCNativeChip<Leading: View, Label: View, Trailing: View>: View {
         .onContinuousHover(coordinateSpace: .global) { phase in var next = false; if case .active = phase { next = true }; if hovered != next { hovered = next } }
         .simultaneousGesture(pointerGesture)
         .allowsHitTesting(!pointerInert))
-        .awcInspect(nodeID: node.id, name: "md-chip") { size in
+        .awcInspect(nodeID: node.id, name: "awc-chip") { size in
             ["renderTime": .number(t), "layerOpacity": .number(style.layerVisible ? opacity : -1),
              "shadow": .array(shadow.flatMap { s -> [AWCValue] in let c = Color(awcHex: s.color).resolve(in: EnvironmentValues())
                  return [.number(s.x), .number(s.y), .number(s.blur), .number(s.spread), .number(Double(c.red)), .number(Double(c.green)), .number(Double(c.blue)), .number(Double(c.opacity))] }),
@@ -465,7 +465,7 @@ func awcChipRGBA(_ c: Color) -> AWCValue {
 }
 
 extension AWCNativeView {
-    /// md-chip: the dedicated renderer (default, leading-icon and trailing-icon slots).
+    /// awc-chip: the dedicated renderer (default, leading-icon and trailing-icon slots).
     @ViewBuilder var nativeChip: some View {
         if b("_removed") { EmptyView() } else {
             let leading = node.children(inSlot: "leading-icon"), trailing = node.children(inSlot: "trailing-icon"), labelNodes = node.children(inSlot: nil)

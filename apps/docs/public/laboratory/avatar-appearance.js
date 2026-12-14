@@ -1,7 +1,7 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// The twenty-five md-avatar source hooks: the eleven documented ones and the fourteen tonal
-// palette hooks --md-avatar-palette-{1…7}-container/label (implemented in md-avatar.css; the CEM
+// The twenty-five awc-avatar source hooks: the eleven documented ones and the fourteen tonal
+// palette hooks --md-avatar-palette-{1…7}-container/label (implemented in awc-avatar.css; the CEM
 // omits them). Field order follows the native initializers (Swift requires labelled arguments in order).
 const lengthHint = 'px, em or rem; additive calc(). em resolves against the avatar font size (16 by default).';
 const field = (name, label, suffix, kind) => {

@@ -1,5 +1,5 @@
 {
-  "tag": "md-select",
+  "tag": "awc-select",
   "title": "Select",
   "slug": "select",
   "category": "Selection",
@@ -412,7 +412,7 @@
     },
     {
       "name": "option",
-      "description": "Each option row (`md-menu-item`)."
+      "description": "Each option row (`awc-menu-item`)."
     },
     {
       "name": "option-selected",
@@ -458,12 +458,12 @@
     }
   ],
   "dependencies": [
-    "md-select-option",
-    "md-text-field",
-    "md-icon-button",
-    "md-menu-item",
-    "md-menu",
-    "md-progress-indicator"
+    "awc-select-option",
+    "awc-text-field",
+    "awc-icon-button",
+    "awc-menu-item",
+    "awc-menu",
+    "awc-progress-indicator"
   ],
   "dataTypes": [
     {

@@ -53,7 +53,7 @@
           <PersonRow {person}>
             {#if friendshipFor($friendships, person) === 'incoming'}
               <span class="request-actions">
-                <md-button
+                <awc-button
                   variant="filled"
                   size="sm"
                   on:mdClick={() => {
@@ -62,8 +62,8 @@
                   }}
                 >
                   {$t('community.action.accept')}
-                </md-button>
-                <md-button
+                </awc-button>
+                <awc-button
                   variant="outlined"
                   size="sm"
                   on:mdClick={() => {
@@ -72,7 +72,7 @@
                   }}
                 >
                   {$t('community.action.decline')}
-                </md-button>
+                </awc-button>
               </span>
             {:else}
               <!-- Answered. The row states the outcome rather than disappearing

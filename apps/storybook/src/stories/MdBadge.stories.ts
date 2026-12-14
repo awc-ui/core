@@ -11,7 +11,7 @@ const hydrateBadge = async (el: HTMLElement): Promise<HTMLElement> => {
 
 const meta: Meta = {
   title: 'Communication/Badge',
-  component: 'md-badge',
+  component: 'awc-badge',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -56,12 +56,12 @@ export const Playground: Story = {
       <div style="${ROW}">
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="${ICON}">notifications</span>
-          <md-badge
+          <awc-badge
             variant="${args.variant}"
             value="${args.value}"
             max="${args.max}"
             icon="${args.icon}"
-          ></md-badge>
+          ></awc-badge>
         </div>
       </div>
     </div>
@@ -79,15 +79,15 @@ export const Variants: Story = {
       <div style="${ROW}">
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="${ICON}">notifications</span>
-          <md-badge variant="small"></md-badge>
+          <awc-badge variant="small"></awc-badge>
         </div>
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="${ICON}">mail</span>
-          <md-badge variant="small"></md-badge>
+          <awc-badge variant="small"></awc-badge>
         </div>
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="${ICON}">chat</span>
-          <md-badge variant="small"></md-badge>
+          <awc-badge variant="small"></awc-badge>
         </div>
       </div>
 
@@ -95,19 +95,19 @@ export const Variants: Story = {
       <div style="${ROW}">
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="${ICON}">notifications</span>
-          <md-badge value="1"></md-badge>
+          <awc-badge value="1"></awc-badge>
         </div>
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="${ICON}">mail</span>
-          <md-badge value="24"></md-badge>
+          <awc-badge value="24"></awc-badge>
         </div>
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="${ICON}">chat</span>
-          <md-badge value="999"></md-badge>
+          <awc-badge value="999"></awc-badge>
         </div>
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="${ICON}">shopping_cart</span>
-          <md-badge value="2000" max="999"></md-badge>
+          <awc-badge value="2000" max="999"></awc-badge>
         </div>
       </div>
 
@@ -115,7 +115,7 @@ export const Variants: Story = {
       <div style="${ROW}">
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="${ICON}">notifications</span>
-          <md-badge></md-badge>
+          <awc-badge></awc-badge>
         </div>
       </div>
     </div>
@@ -123,7 +123,7 @@ export const Variants: Story = {
   play: async ({ canvasElement }) => {
     // Overflow: value 2000 with max 999 must collapse to the "{max}+" indicator.
     const overflow = (await hydrateBadge(
-      canvasElement.querySelector('md-badge[value="2000"]') as HTMLElement,
+      canvasElement.querySelector('awc-badge[value="2000"]') as HTMLElement,
     ));
     await waitFor(() =>
       expect(overflow.shadowRoot!.querySelector('.md-badge__label')?.textContent).toBe('999+'),
@@ -133,7 +133,7 @@ export const Variants: Story = {
 
     // Small dot: derives the "notification" label and renders no visible content.
     const dot = await hydrateBadge(
-      canvasElement.querySelector('md-badge[variant="small"]') as HTMLElement,
+      canvasElement.querySelector('awc-badge[variant="small"]') as HTMLElement,
     );
     await waitFor(() => expect(dot.getAttribute('aria-label')).toBe('notification'));
     expect(dot.shadowRoot!.querySelector('.md-badge__label')).toBeNull();
@@ -141,7 +141,7 @@ export const Variants: Story = {
 
     // A plain in-range numeric label renders verbatim (no clamping).
     const labeled = await hydrateBadge(
-      canvasElement.querySelector('md-badge[value="24"]') as HTMLElement,
+      canvasElement.querySelector('awc-badge[value="24"]') as HTMLElement,
     );
     await waitFor(() =>
       expect(labeled.shadowRoot!.querySelector('.md-badge__label')?.textContent).toBe('24'),
@@ -154,7 +154,7 @@ export const Variants: Story = {
     const empty = await hydrateBadge(
       await waitFor(() => {
         const el = canvasElement.querySelector(
-          'md-badge[variant="large"]:not([value]):not([icon])',
+          'awc-badge[variant="large"]:not([value]):not([icon])',
         ) as HTMLElement | null;
         expect(el).not.toBeNull();
         return el!;
@@ -214,7 +214,7 @@ export const NumericValues: Story = {
             <div style="text-align:center;">
               <div style="${ICON_WRAPPER}">
                 <span class="material-icons" style="${ICON}">mail</span>
-                <md-badge value="${n}"></md-badge>
+                <awc-badge value="${n}"></awc-badge>
               </div>
               <div style="margin-top:8px; font-size:11px; color:#49454F;">${n}</div>
             </div>
@@ -229,7 +229,7 @@ export const NumericValues: Story = {
             <div style="text-align:center;">
               <div style="${ICON_WRAPPER}">
                 <span class="material-icons" style="${ICON}">notifications</span>
-                <md-badge value="${n}" max="9"></md-badge>
+                <awc-badge value="${n}" max="9"></awc-badge>
               </div>
               <div style="margin-top:8px; font-size:11px; color:#49454F;">${n}</div>
             </div>
@@ -244,7 +244,7 @@ export const NumericValues: Story = {
             <div style="text-align:center;">
               <div style="${ICON_WRAPPER}">
                 <span class="material-icons" style="${ICON}">chat</span>
-                <md-badge value="${n}" max="99"></md-badge>
+                <awc-badge value="${n}" max="99"></awc-badge>
               </div>
               <div style="margin-top:8px; font-size:11px; color:#49454F;">${n}</div>
             </div>
@@ -269,7 +269,7 @@ export const StringLabels: Story = {
             <div style="text-align:center;">
               <div style="${ICON_WRAPPER}">
                 <span class="material-icons" style="${ICON}">star</span>
-                <md-badge value="${label}"></md-badge>
+                <awc-badge value="${label}"></awc-badge>
               </div>
               <div style="margin-top:8px; font-size:11px; color:#49454F;">"${label}"</div>
             </div>
@@ -294,7 +294,7 @@ export const WithIcons: Story = {
             <div style="text-align:center;">
               <div style="${ICON_WRAPPER}">
                 <span class="material-icons" style="${ICON}">notifications</span>
-                <md-badge icon="${iconName}"></md-badge>
+                <awc-badge icon="${iconName}"></awc-badge>
               </div>
               <div style="margin-top:8px; font-size:11px; color:#49454F;">${iconName}</div>
             </div>
@@ -306,11 +306,11 @@ export const WithIcons: Story = {
       <div style="${ROW}">
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="${ICON}">mail</span>
-          <md-badge icon="priority_high" value="5"></md-badge>
+          <awc-badge icon="priority_high" value="5"></awc-badge>
         </div>
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="${ICON}">chat</span>
-          <md-badge icon="star" value="${t(globals.locale, 'badge.new')}"></md-badge>
+          <awc-badge icon="star" value="${t(globals.locale, 'badge.new')}"></awc-badge>
         </div>
       </div>
     </div>
@@ -319,7 +319,7 @@ export const WithIcons: Story = {
     // Icon-only: no value, so accessibleLabel falls back to the icon name,
     // and the default icon slot renders the Material Symbols glyph text.
     const iconOnly = await hydrateBadge(
-      canvasElement.querySelector('md-badge[icon="error"]') as HTMLElement,
+      canvasElement.querySelector('awc-badge[icon="error"]') as HTMLElement,
     );
     await waitFor(() => expect(iconOnly.getAttribute('aria-label')).toBe('error'));
     const glyph = iconOnly.shadowRoot!.querySelector('.md-badge__icon');
@@ -331,7 +331,7 @@ export const WithIcons: Story = {
     // Icon + value: the visible label wins over the icon for the derived aria-label,
     // and both the icon glyph and the label span render together.
     const iconLabel = await hydrateBadge(
-      canvasElement.querySelector('md-badge[icon="priority_high"][value="5"]') as HTMLElement,
+      canvasElement.querySelector('awc-badge[icon="priority_high"][value="5"]') as HTMLElement,
     );
     await waitFor(() => expect(iconLabel.getAttribute('aria-label')).toBe('5'));
     expect(iconLabel.shadowRoot!.querySelector('.md-badge__icon')).not.toBeNull();
@@ -370,20 +370,20 @@ export const CustomIconSlot: Story = {
       <div style="${ROW}">
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="${ICON}">favorite</span>
-          <md-badge icon="custom">
+          <awc-badge icon="custom">
             <svg slot="icon" viewBox="0 0 24 24" width="10" height="10" fill="currentColor">
               <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
             </svg>
-          </md-badge>
+          </awc-badge>
         </div>
 
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="${ICON}">security</span>
-          <md-badge icon="custom">
+          <awc-badge icon="custom">
             <svg slot="icon" viewBox="0 0 24 24" width="10" height="10" fill="currentColor">
               <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
             </svg>
-          </md-badge>
+          </awc-badge>
         </div>
       </div>
 
@@ -391,15 +391,15 @@ export const CustomIconSlot: Story = {
       <div style="${ROW}">
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="${ICON}">local_fire_department</span>
-          <md-badge icon="custom">
+          <awc-badge icon="custom">
             <span slot="icon" style="font-size:10px; line-height:1;">🔥</span>
-          </md-badge>
+          </awc-badge>
         </div>
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="${ICON}">bolt</span>
-          <md-badge icon="custom">
+          <awc-badge icon="custom">
             <span slot="icon" style="font-size:10px; line-height:1;">⚡</span>
-          </md-badge>
+          </awc-badge>
         </div>
       </div>
     </div>
@@ -428,10 +428,10 @@ export const WithNavigation: Story = {
                 ${item.icon}
               </span>
               ${item.badge || item.variant
-                ? html`<md-badge
+                ? html`<awc-badge
                     variant="${item.variant || 'large'}"
                     value="${item.badge}"
-                  ></md-badge>`
+                  ></awc-badge>`
                 : ''}
             </div>
           `,
@@ -601,7 +601,7 @@ export const Localization: Story = {
                       (n) => html`
                         <div class="l10n-badge__icon-wrap">
                           <span class="l10n-badge__icon">notifications</span>
-                          <md-badge value=${fmt(n)} max=${999}></md-badge>
+                          <awc-badge value=${fmt(n)} max=${999}></awc-badge>
                         </div>
                       `,
                     )}
@@ -641,11 +641,11 @@ export const Localization: Story = {
                   <div class="l10n-badge__row">
                     <div class="l10n-badge__icon-wrap">
                       <span class="l10n-badge__icon">mail</span>
-                      <md-badge value=${compact.format(1284)}></md-badge>
+                      <awc-badge value=${compact.format(1284)}></awc-badge>
                     </div>
                     <div class="l10n-badge__icon-wrap">
                       <span class="l10n-badge__icon">forum</span>
-                      <md-badge value=${compact.format(28500)}></md-badge>
+                      <awc-badge value=${compact.format(28500)}></awc-badge>
                     </div>
                   </div>
                   <p class="l10n-badge__caption">
@@ -680,7 +680,7 @@ export const Localization: Story = {
                   <div class="l10n-badge__row">
                     <div class="l10n-badge__icon-wrap">
                       <span class="l10n-badge__icon">notifications</span>
-                      <md-badge value=${fmt(7)} aria-label=${label}></md-badge>
+                      <awc-badge value=${fmt(7)} aria-label=${label}></awc-badge>
                     </div>
                   </div>
                   <p class="l10n-badge__sr">aria-label: ${label}</p>
@@ -786,7 +786,7 @@ export const RTL: Story = {
       /* RTL-aware override that flips the anchor for RTL contexts.
          Uses :dir() so the override only fires when the closest dir
          is rtl — works for nested LTR islands inside an RTL page. */
-      .rtl-badge__leading-anchored:dir(rtl) md-badge {
+      .rtl-badge__leading-anchored:dir(rtl) awc-badge {
         --md-badge-offset-x: -50%;
         right: auto;
         left: 0;
@@ -828,7 +828,7 @@ export const RTL: Story = {
                 (it) => html`
                   <div class="rtl-badge__icon-wrap">
                     <span class="rtl-badge__icon">${it.icon}</span>
-                    <md-badge value=${it.value} variant=${it.value ? 'large' : 'small'}></md-badge>
+                    <awc-badge value=${it.value} variant=${it.value ? 'large' : 'small'}></awc-badge>
                   </div>
                 `,
               )}
@@ -851,7 +851,7 @@ export const RTL: Story = {
                 (it) => html`
                   <div class="rtl-badge__icon-wrap">
                     <span class="rtl-badge__icon">${it.icon}</span>
-                    <md-badge value=${it.value} variant=${it.value ? 'large' : 'small'}></md-badge>
+                    <awc-badge value=${it.value} variant=${it.value ? 'large' : 'small'}></awc-badge>
                   </div>
                 `,
               )}
@@ -874,7 +874,7 @@ export const RTL: Story = {
             <div class="rtl-badge__row">
               <div class="rtl-badge__icon-wrap">
                 <span class="rtl-badge__icon">notifications</span>
-                <md-badge value="42" aria-label="42 unread notifications"></md-badge>
+                <awc-badge value="42" aria-label="42 unread notifications"></awc-badge>
               </div>
               <span>Unread mail</span>
             </div>
@@ -884,7 +884,7 @@ export const RTL: Story = {
             <div class="rtl-badge__row">
               <div class="rtl-badge__icon-wrap">
                 <span class="rtl-badge__icon">notifications</span>
-                <md-badge value="42" aria-label="42 התראות שלא נקראו"></md-badge>
+                <awc-badge value="42" aria-label="42 התראות שלא נקראו"></awc-badge>
               </div>
               <span>הודעות שלא נקראו</span>
             </div>
@@ -903,7 +903,7 @@ export const RTL: Story = {
         <div class="rtl-badge__row" dir="rtl" lang="ar-EG">
           <div class="rtl-badge__icon-wrap">
             <span class="rtl-badge__icon">mail</span>
-            <md-badge value="42" aria-label="42 إشعارات غير مقروءة"></md-badge>
+            <awc-badge value="42" aria-label="42 إشعارات غير مقروءة"></awc-badge>
           </div>
           <span class="rtl-badge__bidi">
             <span lang="en" style="unicode-bidi: isolate;">42</span>
@@ -1063,7 +1063,7 @@ export const Accessibility: Story = {
             <div class="a11y-badge__demo">
               <div class="a11y-badge__icon-wrap">
                 <span class="a11y-badge__icon">notifications</span>
-                <md-badge value="3"></md-badge>
+                <awc-badge value="3"></awc-badge>
               </div>
             </div>
             <pre class="a11y-badge__sr">SR: "status, 3"</pre>
@@ -1075,7 +1075,7 @@ export const Accessibility: Story = {
             <div class="a11y-badge__demo">
               <div class="a11y-badge__icon-wrap">
                 <span class="a11y-badge__icon">mail</span>
-                <md-badge value="3" aria-label="3 unread emails"></md-badge>
+                <awc-badge value="3" aria-label="3 unread emails"></awc-badge>
               </div>
             </div>
             <pre class="a11y-badge__sr">SR: "status, 3 unread emails"</pre>
@@ -1096,7 +1096,7 @@ export const Accessibility: Story = {
               >
                 <span class="a11y-badge__icon" style="font-size:20px;">inbox</span>
                 <span>Inbox</span>
-                <md-badge value="3" aria-hidden="true"></md-badge>
+                <awc-badge value="3" aria-hidden="true"></awc-badge>
               </button>
             </div>
             <pre class="a11y-badge__sr">SR: "Open inbox, 3 unread emails, button"</pre>
@@ -1118,13 +1118,13 @@ export const Accessibility: Story = {
             <div class="a11y-badge__demo">
               <div class="a11y-badge__icon-wrap" role="status" aria-live="polite" aria-atomic="true">
                 <span class="a11y-badge__icon">forum</span>
-                <md-badge data-a11y-count value="0" aria-label="0 new replies"></md-badge>
+                <awc-badge data-a11y-count value="0" aria-label="0 new replies"></awc-badge>
               </div>
             </div>
             <div class="a11y-badge__live-controls">
-              <md-button data-a11y-action="inc" variant="filled" size="sm" icon="add">+1</md-button>
-              <md-button data-a11y-action="dec" variant="outlined" size="sm" icon="remove">−1</md-button>
-              <md-button data-a11y-action="reset" variant="text" size="sm" icon="refresh">Reset</md-button>
+              <awc-button data-a11y-action="inc" variant="filled" size="sm" icon="add">+1</awc-button>
+              <awc-button data-a11y-action="dec" variant="outlined" size="sm" icon="remove">−1</awc-button>
+              <awc-button data-a11y-action="reset" variant="text" size="sm" icon="refresh">Reset</awc-button>
             </div>
             <pre class="a11y-badge__sr">SR: "0 new replies" → "1 new reply" → "2 new replies"</pre>
           </article>
@@ -1143,15 +1143,15 @@ export const Accessibility: Story = {
           <div class="a11y-badge__demo">
             <div class="a11y-badge__icon-wrap">
               <span class="a11y-badge__icon">notifications</span>
-              <md-badge value="3"></md-badge>
+              <awc-badge value="3"></awc-badge>
             </div>
             <div class="a11y-badge__icon-wrap">
               <span class="a11y-badge__icon">mail</span>
-              <md-badge value="42"></md-badge>
+              <awc-badge value="42"></awc-badge>
             </div>
             <div class="a11y-badge__icon-wrap">
               <span class="a11y-badge__icon">favorite</span>
-              <md-badge variant="small"></md-badge>
+              <awc-badge variant="small"></awc-badge>
             </div>
           </div>
         </div>
@@ -1208,10 +1208,10 @@ export const Accessibility: Story = {
       <section>
         <h3>5 · Note on Event Emitters &amp; Controlled vs Uncontrolled</h3>
         <p>
-          <code>md-badge</code> is purely presentational — it has no events and no internal state.
+          <code>awc-badge</code> is purely presentational — it has no events and no internal state.
           Every visible field comes from a prop the parent passes in, so the controlled / uncontrolled
           distinction does not apply. If you need click handling, attach the listener to the
-          surrounding element (an <code>md-button</code>, <code>md-icon-button</code>, or any other
+          surrounding element (an <code>awc-button</code>, <code>awc-icon-button</code>, or any other
           actionable parent); the badge sits on top with <code>pointer-events: none</code> so it never
           intercepts the click.
         </p>
@@ -1267,28 +1267,28 @@ export const CustomCSS: Story = {
         <div style="text-align:center;">
           <div style="${ICON_WRAPPER}">
             <span class="material-icons" style="${ICON}">check_circle</span>
-            <md-badge value="OK" style="--md-badge-container-color: #1B5E20; --md-badge-label-color: #FFFFFF;"></md-badge>
+            <awc-badge value="OK" style="--md-badge-container-color: #1B5E20; --md-badge-label-color: #FFFFFF;"></awc-badge>
           </div>
           <div style="margin-top:8px; font-size:11px; color:#49454F;">Green success</div>
         </div>
         <div style="text-align:center;">
           <div style="${ICON_WRAPPER}">
             <span class="material-icons" style="${ICON}">warning</span>
-            <md-badge value="!" style="--md-badge-container-color: #E65100; --md-badge-label-color: #FFFFFF;"></md-badge>
+            <awc-badge value="!" style="--md-badge-container-color: #E65100; --md-badge-label-color: #FFFFFF;"></awc-badge>
           </div>
           <div style="margin-top:8px; font-size:11px; color:#49454F;">Orange warning</div>
         </div>
         <div style="text-align:center;">
           <div style="${ICON_WRAPPER}">
             <span class="material-icons" style="${ICON}">info</span>
-            <md-badge value="i" style="--md-badge-container-color: #0D47A1; --md-badge-label-color: #FFFFFF;"></md-badge>
+            <awc-badge value="i" style="--md-badge-container-color: #0D47A1; --md-badge-label-color: #FFFFFF;"></awc-badge>
           </div>
           <div style="margin-top:8px; font-size:11px; color:#49454F;">Blue info</div>
         </div>
         <div style="text-align:center;">
           <div style="${ICON_WRAPPER}">
             <span class="material-icons" style="${ICON}">notifications</span>
-            <md-badge variant="small" style="--md-badge-container-color: #1B5E20;"></md-badge>
+            <awc-badge variant="small" style="--md-badge-container-color: #1B5E20;"></awc-badge>
           </div>
           <div style="margin-top:8px; font-size:11px; color:#49454F;">Green dot</div>
         </div>
@@ -1299,14 +1299,14 @@ export const CustomCSS: Story = {
         <div style="text-align:center;">
           <div style="${ICON_WRAPPER}">
             <span class="material-icons" style="font-size:32px; color:#49454F;">mail</span>
-            <md-badge value="99+" style="--md-badge-large-height: 20px; --md-badge-large-padding: 0 6px;"></md-badge>
+            <awc-badge value="99+" style="--md-badge-large-height: 20px; --md-badge-large-padding: 0 6px;"></awc-badge>
           </div>
           <div style="margin-top:8px; font-size:11px; color:#49454F;">Larger badge</div>
         </div>
         <div style="text-align:center;">
           <div style="${ICON_WRAPPER}">
             <span class="material-icons" style="font-size:32px; color:#49454F;">notifications</span>
-            <md-badge variant="small" style="--md-badge-small-size: 10px;"></md-badge>
+            <awc-badge variant="small" style="--md-badge-small-size: 10px;"></awc-badge>
           </div>
           <div style="margin-top:8px; font-size:11px; color:#49454F;">Larger dot</div>
         </div>
@@ -1317,14 +1317,14 @@ export const CustomCSS: Story = {
         <div style="text-align:center;">
           <div style="${ICON_WRAPPER}">
             <span class="material-icons" style="${ICON}">mail</span>
-            <md-badge value="5" style="--md-badge-container-shape: 4px;"></md-badge>
+            <awc-badge value="5" style="--md-badge-container-shape: 4px;"></awc-badge>
           </div>
           <div style="margin-top:8px; font-size:11px; color:#49454F;">Square corners</div>
         </div>
         <div style="text-align:center;">
           <div style="${ICON_WRAPPER}">
             <span class="material-icons" style="${ICON}">mail</span>
-            <md-badge value="5" style="--md-badge-container-shape: 0;"></md-badge>
+            <awc-badge value="5" style="--md-badge-container-shape: 0;"></awc-badge>
           </div>
           <div style="margin-top:8px; font-size:11px; color:#49454F;">Sharp corners</div>
         </div>
@@ -1335,14 +1335,14 @@ export const CustomCSS: Story = {
         <div style="text-align:center;">
           <div style="${ICON_WRAPPER}">
             <span class="material-icons" style="${ICON}">mail</span>
-            <md-badge value="3" style="--md-badge-offset-x: 80%; --md-badge-offset-y: -80%;"></md-badge>
+            <awc-badge value="3" style="--md-badge-offset-x: 80%; --md-badge-offset-y: -80%;"></awc-badge>
           </div>
           <div style="margin-top:8px; font-size:11px; color:#49454F;">Pushed outward</div>
         </div>
         <div style="text-align:center;">
           <div style="${ICON_WRAPPER}">
             <span class="material-icons" style="${ICON}">mail</span>
-            <md-badge value="3" style="--md-badge-offset-x: 20%; --md-badge-offset-y: -20%;"></md-badge>
+            <awc-badge value="3" style="--md-badge-offset-x: 20%; --md-badge-offset-y: -20%;"></awc-badge>
           </div>
           <div style="margin-top:8px; font-size:11px; color:#49454F;">Pulled inward</div>
         </div>
@@ -1353,14 +1353,14 @@ export const CustomCSS: Story = {
         <div style="text-align:center;">
           <div style="${ICON_WRAPPER}">
             <span class="material-icons" style="${ICON}">lock</span>
-            <md-badge icon="star" style="--md-badge-icon-size: 12px; --md-badge-large-height: 20px;"></md-badge>
+            <awc-badge icon="star" style="--md-badge-icon-size: 12px; --md-badge-large-height: 20px;"></awc-badge>
           </div>
           <div style="margin-top:8px; font-size:11px; color:#49454F;">Larger icon</div>
         </div>
         <div style="text-align:center;">
           <div style="${ICON_WRAPPER}">
             <span class="material-icons" style="${ICON}">lock</span>
-            <md-badge icon="error" style="--md-badge-container-color: #E65100; --md-badge-icon-color: #FFF8E1;"></md-badge>
+            <awc-badge icon="error" style="--md-badge-container-color: #E65100; --md-badge-icon-color: #FFF8E1;"></awc-badge>
           </div>
           <div style="margin-top:8px; font-size:11px; color:#49454F;">Custom icon color</div>
         </div>
@@ -1386,19 +1386,19 @@ export const DarkTheme: Story = {
       <div style="${ROW}">
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="font-size:24px; color:#CAC4D0;">notifications</span>
-          <md-badge variant="small"></md-badge>
+          <awc-badge variant="small"></awc-badge>
         </div>
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="font-size:24px; color:#CAC4D0;">mail</span>
-          <md-badge value="5"></md-badge>
+          <awc-badge value="5"></awc-badge>
         </div>
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="font-size:24px; color:#CAC4D0;">chat</span>
-          <md-badge value="2000" max="999"></md-badge>
+          <awc-badge value="2000" max="999"></awc-badge>
         </div>
         <div style="${ICON_WRAPPER}">
           <span class="material-icons" style="font-size:24px; color:#CAC4D0;">lock</span>
-          <md-badge icon="error"></md-badge>
+          <awc-badge icon="error"></awc-badge>
         </div>
       </div>
     </div>

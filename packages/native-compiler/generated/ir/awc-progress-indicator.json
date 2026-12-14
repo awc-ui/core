@@ -1,0 +1,504 @@
+{
+  "tag": "awc-progress-indicator",
+  "className": "MdProgressIndicator",
+  "properties": [
+    {
+      "name": "variant",
+      "type": "'circular' | 'linear'",
+      "default": "'linear'",
+      "defaultValue": "linear",
+      "options": [
+        "circular",
+        "linear"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "variant",
+      "optional": false,
+      "description": "Visual variant: linear (horizontal bar) or circular (ring)."
+    },
+    {
+      "name": "value",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value",
+      "optional": false,
+      "description": "Current progress value (0 to max)."
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": "100",
+      "defaultValue": 100,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "max",
+      "optional": false,
+      "description": "Maximum progress value."
+    },
+    {
+      "name": "indeterminate",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "indeterminate",
+      "optional": false,
+      "description": "Indeterminate mode — looping animation when progress is unknown."
+    },
+    {
+      "name": "thickness",
+      "type": "number",
+      "default": "4",
+      "defaultValue": 4,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "thickness",
+      "optional": false,
+      "description": "Track / stroke thickness in dp."
+    },
+    {
+      "name": "wave",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "wave",
+      "optional": false,
+      "description": "Enable the wavy (M3 Expressive) active indicator."
+    },
+    {
+      "name": "waveAmplitude",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "wave-amplitude",
+      "optional": false,
+      "description": "Wave amplitude (center-to-peak) in dp. `0` = auto per M3 spec\n(linear 3px, circular 1.6px)."
+    },
+    {
+      "name": "waveLength",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "wave-length",
+      "optional": false,
+      "description": "Wavelength (peak-to-peak) in dp. `0` = auto\n(linear 40px for both determinate + indeterminate, circular 15px)."
+    },
+    {
+      "name": "waveSpeed",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "wave-speed",
+      "optional": false,
+      "description": "Wave travel speed in dp/second. `0` = auto (= wavelength, i.e. one\nwavelength per second per the M3 default)."
+    },
+    {
+      "name": "size",
+      "type": "number",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "size",
+      "optional": false,
+      "description": "Circular indicator outer size in dp. `0` = auto (non-wavy 40px,\nwavy 48px per the M3 expressive spec). Clamped to the M3 range 24–240px."
+    },
+    {
+      "name": "fourColor",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "four-color",
+      "optional": false,
+      "description": "Four-color cycling animation (circular indeterminate only)."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "'Progress'",
+      "defaultValue": "Progress",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "label",
+      "optional": false,
+      "description": "Accessible label for screen readers."
+    },
+    {
+      "name": "complete",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "complete",
+      "optional": false,
+      "description": "Set to `true` to trigger the completion (\"closing TV\") animation. After it\nplays, the indicator self-hides (`visibility:hidden`) and emits `mdComplete` —\nEXCEPT the flat (non-wavy) circular variant, which instead rests showing its\nempty track ring (the active indicator erases away and the track fades in).\nNo-op on indeterminate indicators."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. A negative value overrides the density inherited from\nthe theme. 0 follows the theme and -4 is ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "reducedMotion",
+      "type": "boolean",
+      "initializer": "false"
+    },
+    {
+      "name": "_completing",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "_completed",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "_completedTrack",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "_fillComplete",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdComplete",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [],
+  "slots": [],
+  "cssParts": [
+    {
+      "name": "track",
+      "description": "Background track (rect or SVG circle/path)"
+    },
+    {
+      "name": "stop-indicator",
+      "description": "Stop dot at track end (linear determinate)"
+    },
+    {
+      "name": "active-indicator",
+      "description": "Active progress fill"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-progress-indicator-active-indicator-color",
+      "description": "Active indicator fill"
+    },
+    {
+      "name": "--md-progress-indicator-active-indicator-shape",
+      "description": "Active indicator corner radius"
+    },
+    {
+      "name": "--md-progress-indicator-track-color",
+      "description": "Track background"
+    },
+    {
+      "name": "--md-progress-indicator-track-shape",
+      "description": "Track corner radius"
+    },
+    {
+      "name": "--md-progress-indicator-stop-indicator-color",
+      "description": "Stop dot color"
+    },
+    {
+      "name": "--md-progress-indicator-stop-indicator-shape",
+      "description": "Stop dot corner radius"
+    },
+    {
+      "name": "--md-progress-indicator-stop-indicator-size",
+      "description": "Stop dot diameter"
+    },
+    {
+      "name": "--md-progress-indicator-stop-indicator-trailing-space",
+      "description": "Space past the stop dot to the trailing edge (default 0)"
+    },
+    {
+      "name": "--md-progress-indicator-track-active-indicator-space",
+      "description": "Gap between track and active indicator (default 4px)"
+    },
+    {
+      "name": "--md-progress-indicator-four-color-1"
+    },
+    {
+      "name": "--md-progress-indicator-four-color-2"
+    },
+    {
+      "name": "--md-progress-indicator-four-color-3"
+    },
+    {
+      "name": "--md-progress-indicator-four-color-4"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-progress-indicator': true,\n          [`md-progress-indicator--${variant}`]: true,\n          'md-progress-indicator--indeterminate': this.indeterminate && !this._completedTrack,\n          'md-progress-indicator--wave': this.wave && !this._completedTrack,\n          'md-progress-indicator--four-color': this.fourColor,\n          'md-progress-indicator--completing': this._completing,\n          'md-progress-indicator--complete': this._completed,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "progressbar"
+      },
+      {
+        "name": "aria-label",
+        "value": "this.label || undefined"
+      },
+      {
+        "name": "aria-valuemin",
+        "value": "0"
+      },
+      {
+        "name": "aria-valuemax",
+        "value": "this.ariaValueMax"
+      },
+      {
+        "name": "aria-valuenow",
+        "value": "this.ariaValueNow"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "variant === 'circular' ? this.renderCircular() : this.renderLinear()"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_OBSERVER",
+      "severity": "warning",
+      "message": "Native visibility tracking must replace IntersectionObserver.",
+      "line": 188
+    },
+    {
+      "code": "CSS_RUNTIME",
+      "severity": "warning",
+      "message": "Computed CSS must become native theme/layout values.",
+      "line": 256
+    },
+    {
+      "code": "DOM_GLOBAL",
+      "severity": "warning",
+      "message": "Window access requires a native adapter.",
+      "line": 338
+    },
+    {
+      "code": "DOM_LAYOUT",
+      "severity": "warning",
+      "message": "getBoundingClientRect depends on browser semantics and requires a native adapter.",
+      "line": 420
+    },
+    {
+      "code": "ANIMATION_FRAME",
+      "severity": "warning",
+      "message": "Animation timing requires a native lifecycle adapter.",
+      "line": 515
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 76
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-progress-indicator/awc-progress-indicator.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "aab43d351b95258fbdc50f22e2025a9e0c01c8695654d7d3dc5f030af1941640"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Progress Indicator",
+  "category": "Communication",
+  "parent": null,
+  "description": "How far along an activity is. Linear or circular, determinate or indeterminate, with the M3 Expressive wave treatment and four-colour mode.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-progress-indicator.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-progress-indicator/awc-progress-indicator.tsx",
+    "css": "packages/core/src/components/awc-progress-indicator/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "variant",
+        "value",
+        "max",
+        "indeterminate",
+        "thickness",
+        "wave",
+        "waveAmplitude",
+        "waveLength",
+        "waveSpeed",
+        "size",
+        "fourColor",
+        "label",
+        "complete",
+        "density"
+      ],
+      "events": [
+        "mdComplete"
+      ],
+      "methods": [],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native Progress renderer implements all fourteen source properties, thirteen sparse appearance hooks, real exposed part geometry, linear/circular waves, source indeterminate choreography and four-color cycling. Structured physical corners, signed spaces, density, RTL, zero/negative thickness and finite extreme used lengths are retained.",
+        "The complete watcher is retained on the same mounted native root: initial true is inert, later true runs the source lifecycle and emits one null-detail mdComplete, false does not reset terminal state. Reduced motion keeps the source variant-specific behavior. Public awcProgressForcedColors is an explicit semantic-palette scope; native increased contrast alone preserves authored colors.",
+        "Actual SwiftUI/AppKit fixture passes 2808 checks across184 hydrated Web theme configurations,52numeric/direction edge cases and54timed animation cases, plus39real live-host checks and20compiled public examples. Inspection measures actual paint layers; rotated SVG counterparts retain transformed element boxes rather than tighter curve bounds. macOS semantics are verified; iOS SDK/device execution is unavailable. See audits/awc-progress-indicator.md."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "track",
+        "active-indicator",
+        "stop-indicator"
+      ],
+      "appearance": {
+        "api": "AWCProgressIndicatorAppearance / View.awcProgressIndicatorAppearance",
+        "fields": [
+          "activeIndicatorColor",
+          "activeIndicatorShape",
+          "trackColor",
+          "trackShape",
+          "stopIndicatorColor",
+          "stopIndicatorShape",
+          "stopIndicatorSize",
+          "stopIndicatorTrailingSpace",
+          "trackActiveIndicatorSpace",
+          "fourColor1",
+          "fourColor2",
+          "fourColor3",
+          "fourColor4"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "complete",
+        "density",
+        "fourColor",
+        "indeterminate",
+        "label",
+        "max",
+        "size",
+        "thickness",
+        "value",
+        "variant",
+        "wave",
+        "waveAmplitude",
+        "waveLength",
+        "waveSpeed"
+      ],
+      "events": [
+        "mdComplete"
+      ],
+      "methods": [],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native progress paths implement all fourteen source properties, thirteen typed appearance hooks and the mounted completion lifecycle. Initial complete=true is inert; later completion emits one void mdComplete after the actual visual sequence. Reduced-motion and native accessibility range behavior are provided without a default action or live region. Runtime verification and native coordinate limits are recorded separately in the parity audit."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "track",
+        "active-indicator",
+        "stop-indicator"
+      ],
+      "appearance": {
+        "api": "AWCProgressIndicatorAppearance / AWCProgressIndicatorAppearanceScope / AWCCornerShape",
+        "fields": [
+          "activeIndicatorColor",
+          "activeIndicatorShape",
+          "trackColor",
+          "trackShape",
+          "stopIndicatorColor",
+          "stopIndicatorShape",
+          "stopIndicatorSize",
+          "stopIndicatorTrailingSpace",
+          "trackActiveIndicatorSpace",
+          "fourColor1",
+          "fourColor2",
+          "fourColor3",
+          "fourColor4"
+        ]
+      }
+    }
+  }
+}

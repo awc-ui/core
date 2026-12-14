@@ -1,11 +1,11 @@
 <!--
-  An `md-button` that reports through `mdClick`.
+  An `awc-button` that reports through `mdClick`.
 
   §9.1: listen to the component's own event, never the native `click` — the
   native one fires even when the component's `disabled` / `soft-disabled` /
   `loading` guard has already suppressed the action. A component rather than a
   copy-pasted guard at six call sites; it renders NO wrapper element, because an
-  `md-toolbar` wires roving focus over its DIRECT children and a wrapper around
+  `awc-toolbar` wires roving focus over its DIRECT children and a wrapper around
   the button would drop it out of the roving group.
 
   The React build exports this from `HouseholdTabs.tsx`; a Svelte component is
@@ -26,7 +26,7 @@
   }
 </script>
 
-<md-button
+<awc-button
   {variant}
   size="sm"
   {icon}
@@ -34,4 +34,4 @@
   on:mdClick={activate}
 >
   <slot />
-</md-button>
+</awc-button>

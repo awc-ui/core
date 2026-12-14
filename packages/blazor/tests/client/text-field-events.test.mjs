@@ -9,7 +9,7 @@ const { checkPresentation, listenToTextField, metadata } = await loadModules([
   "./client/src/text-field-events.ts",
   "./client/src/generated/metadata.ts",
 ]);
-const tag = "md-text-field";
+const tag = "awc-text-field";
 
 test("presentation admits only generated plain-text slots and a boolean input notification option", () => {
   const kind = metadata[tag];

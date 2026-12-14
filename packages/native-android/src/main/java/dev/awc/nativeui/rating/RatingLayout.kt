@@ -12,12 +12,12 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sqrt
 
-// md-rating.css as a geometry + colour model: the host row (items + value label), each item box with its glyph
+// awc-rating.css as a geometry + colour model: the host row (items + value label), each item box with its glyph
 // layers (empty / filled with the inline-start clip / state layer / press ripple), the hover pop, the focus ring
 // and the value label, resolved the way Chrome lays them out. The Compose and SwiftUI views draw exactly these;
 // the paint harness compares them with the Chrome capture.
 
-/** The md-sys tokens md-rating reads. */
+/** The md-sys tokens awc-rating reads. */
 data class RatingTheme(
     val secondary: String, val onSurface: String, val onSurfaceVariant: String,
     /** Page density (0 … -4) and the spacing rung that came with it. */

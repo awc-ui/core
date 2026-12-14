@@ -8,12 +8,12 @@ tableOfContents:
 import ComponentDemo from "../../../components/ComponentDemo.astro";
 
 **The social-proof block every product page needs.** An aggregate score built
-from [`md-rating`](/components/rating/) in `readonly` mode, a per-star
-distribution rendered as five [`md-meter`](/components/meter/) bars sharing one
+from [`awc-rating`](/components/rating/) in `readonly` mode, a per-star
+distribution rendered as five [`awc-meter`](/components/meter/) bars sharing one
 `max`, a write-a-review form where an interactive rating and a multiline
-[`md-text-field`](/components/text-field/) submit together, and a review list
+[`awc-text-field`](/components/text-field/) submit together, and a review list
 that re-sorts between *Most recent* and *Most helpful* from an
-[`md-segmented-button-set`](/components/segmented-button/). Submitting with no
+[`awc-segmented-button-set`](/components/segmented-button/). Submitting with no
 stars is blocked — a rating of `0` means "no rating given", and the form treats
 it that way.
 
@@ -23,117 +23,117 @@ it that way.
   <div style="display: flex; gap: 32px; flex-wrap: wrap; align-items: center;">
     <div style="display: grid; gap: 4px; justify-items: center;">
       <span style="font: var(--md-sys-typescale-display-medium); color: var(--md-sys-color-on-surface);">4.4</span>
-      <md-rating value="4.5" precision="0.5" readonly rating-label="Average rating 4.4 out of 5"></md-rating>
+      <awc-rating value="4.5" precision="0.5" readonly rating-label="Average rating 4.4 out of 5"></awc-rating>
       <span style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">128 reviews</span>
     </div>
     <div style="flex: 1; min-width: 260px; display: grid; gap: 6px;">
-      <md-meter label="5 stars" value="82" max="128" value-text="82 reviews" show-label show-value thickness="6"></md-meter>
-      <md-meter label="4 stars" value="29" max="128" value-text="29 reviews" show-label show-value thickness="6"></md-meter>
-      <md-meter label="3 stars" value="9" max="128" value-text="9 reviews" show-label show-value thickness="6"></md-meter>
-      <md-meter label="2 stars" value="5" max="128" value-text="5 reviews" show-label show-value thickness="6"></md-meter>
-      <md-meter label="1 star" value="3" max="128" value-text="3 reviews" show-label show-value thickness="6"></md-meter>
+      <awc-meter label="5 stars" value="82" max="128" value-text="82 reviews" show-label show-value thickness="6"></awc-meter>
+      <awc-meter label="4 stars" value="29" max="128" value-text="29 reviews" show-label show-value thickness="6"></awc-meter>
+      <awc-meter label="3 stars" value="9" max="128" value-text="9 reviews" show-label show-value thickness="6"></awc-meter>
+      <awc-meter label="2 stars" value="5" max="128" value-text="5 reviews" show-label show-value thickness="6"></awc-meter>
+      <awc-meter label="1 star" value="3" max="128" value-text="3 reviews" show-label show-value thickness="6"></awc-meter>
     </div>
   </div>
   <form style="display: grid; gap: 12px; padding: 16px; border-radius: 16px; background: var(--md-sys-color-surface-container-low);">
     <span style="font: var(--md-sys-typescale-title-medium); color: var(--md-sys-color-on-surface);">Write a review</span>
     <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-      <md-rating data-write-rating name="score" size="lg" rating-label="Rate this product"></md-rating>
+      <awc-rating data-write-rating name="score" size="lg" rating-label="Rate this product"></awc-rating>
       <span data-rating-hint hidden style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-error);">Choose a star rating first.</span>
     </div>
-    <md-text-field name="body" label="Your review" multiline="auto-grow" rows="3"
+    <awc-text-field name="body" label="Your review" multiline="auto-grow" rows="3"
       max-length="500" supporting-text="What worked, what didn't — be specific."
-      variant="outlined"></md-text-field>
-    <md-button type="submit" variant="filled" style="justify-self: start;">Post review</md-button>
+      variant="outlined"></awc-text-field>
+    <awc-button type="submit" variant="filled" style="justify-self: start;">Post review</awc-button>
   </form>
   <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
     <span style="font: var(--md-sys-typescale-title-medium); color: var(--md-sys-color-on-surface);">128 reviews</span>
-    <md-segmented-button-set aria-label="Sort reviews">
-      <md-segmented-button value="recent" label="Most recent" selected></md-segmented-button>
-      <md-segmented-button value="helpful" label="Most helpful"></md-segmented-button>
-    </md-segmented-button-set>
+    <awc-segmented-button-set aria-label="Sort reviews">
+      <awc-segmented-button value="recent" label="Most recent" selected></awc-segmented-button>
+      <awc-segmented-button value="helpful" label="Most helpful"></awc-segmented-button>
+    </awc-segmented-button-set>
   </div>
-  <md-list label="Customer reviews">
-    <md-list-item data-date="2026-08-18" data-helpful="34"
+  <awc-list label="Customer reviews">
+    <awc-list-item data-date="2026-08-18" data-helpful="34"
       supporting-text="Battery lasted my whole work week on one charge, and the noise cancelling makes open-office Mondays bearable. Pairing with two laptops at once just works."
       trailing-supporting-text="Aug 18">
-      <md-avatar slot="leading" initials="MI"></md-avatar>
+      <awc-avatar slot="leading" initials="MI"></awc-avatar>
       <span slot="headline" style="display: flex; align-items: center; gap: 8px;">Mara Ionescu
-        <md-chip variant="assist" appearance="outlined" color="success" icon="verified" label="Verified purchase" density="-2"></md-chip>
+        <awc-chip variant="assist" appearance="outlined" color="success" icon="verified" label="Verified purchase" density="-2"></awc-chip>
       </span>
-      <md-rating slot="overline" readonly size="xs" value="5" rating-label="Rated 5 out of 5"></md-rating>
-    </md-list-item>
-    <md-list-item data-date="2026-08-11" data-helpful="21"
+      <awc-rating slot="overline" readonly size="xs" value="5" rating-label="Rated 5 out of 5"></awc-rating>
+    </awc-list-item>
+    <awc-list-item data-date="2026-08-11" data-helpful="21"
       supporting-text="Sound is warm and the app EQ is genuinely useful. One star off: the carrying case is bulkier than the photos suggest."
       trailing-supporting-text="Aug 11">
-      <md-avatar slot="leading" initials="DP"></md-avatar>
+      <awc-avatar slot="leading" initials="DP"></awc-avatar>
       <span slot="headline" style="display: flex; align-items: center; gap: 8px;">Dan Popa
-        <md-chip variant="assist" appearance="outlined" color="success" icon="verified" label="Verified purchase" density="-2"></md-chip>
+        <awc-chip variant="assist" appearance="outlined" color="success" icon="verified" label="Verified purchase" density="-2"></awc-chip>
       </span>
-      <md-rating slot="overline" readonly size="xs" value="4" rating-label="Rated 4 out of 5"></md-rating>
-    </md-list-item>
-    <md-list-item data-date="2026-08-05" data-helpful="9"
+      <awc-rating slot="overline" readonly size="xs" value="4" rating-label="Rated 4 out of 5"></awc-rating>
+    </awc-list-item>
+    <awc-list-item data-date="2026-08-05" data-helpful="9"
       supporting-text="Upgraded from the previous generation — the new ear cushions alone are worth it. Multipoint switching is instant."
       trailing-supporting-text="Aug 5">
-      <md-avatar slot="leading" initials="EK"></md-avatar>
+      <awc-avatar slot="leading" initials="EK"></awc-avatar>
       <span slot="headline">Elif Kaya</span>
-      <md-rating slot="overline" readonly size="xs" value="5" rating-label="Rated 5 out of 5"></md-rating>
-    </md-list-item>
-    <md-list-item data-date="2026-07-30" data-helpful="48"
+      <awc-rating slot="overline" readonly size="xs" value="5" rating-label="Rated 5 out of 5"></awc-rating>
+    </awc-list-item>
+    <awc-list-item data-date="2026-07-30" data-helpful="48"
       supporting-text="Comfort and battery are excellent, but firmware 2.1 introduced a faint hiss on transparency mode. Support acknowledged it; holding a star until the fix ships."
       trailing-supporting-text="Jul 30">
-      <md-avatar slot="leading" initials="JW"></md-avatar>
+      <awc-avatar slot="leading" initials="JW"></awc-avatar>
       <span slot="headline" style="display: flex; align-items: center; gap: 8px;">Jonas Weber
-        <md-chip variant="assist" appearance="outlined" color="success" icon="verified" label="Verified purchase" density="-2"></md-chip>
+        <awc-chip variant="assist" appearance="outlined" color="success" icon="verified" label="Verified purchase" density="-2"></awc-chip>
       </span>
-      <md-rating slot="overline" readonly size="xs" value="3" rating-label="Rated 3 out of 5"></md-rating>
-    </md-list-item>
-  </md-list>
+      <awc-rating slot="overline" readonly size="xs" value="3" rating-label="Rated 3 out of 5"></awc-rating>
+    </awc-list-item>
+  </awc-list>
 </div>`}
   htmlForCode={`<!-- Aggregate score -->
-<md-rating value="4.5" precision="0.5" readonly rating-label="Average rating 4.4 out of 5"></md-rating>
-<md-meter label="5 stars" value="82" max="128" value-text="82 reviews" show-label show-value thickness="6"></md-meter>
-<md-meter label="4 stars" value="29" max="128" value-text="29 reviews" show-label show-value thickness="6"></md-meter>
+<awc-rating value="4.5" precision="0.5" readonly rating-label="Average rating 4.4 out of 5"></awc-rating>
+<awc-meter label="5 stars" value="82" max="128" value-text="82 reviews" show-label show-value thickness="6"></awc-meter>
+<awc-meter label="4 stars" value="29" max="128" value-text="29 reviews" show-label show-value thickness="6"></awc-meter>
 
 <!-- Write a review -->
 <form>
-  <md-rating name="score" size="lg" rating-label="Rate this product"></md-rating>
-  <md-text-field name="body" label="Your review" multiline="auto-grow" rows="3"
+  <awc-rating name="score" size="lg" rating-label="Rate this product"></awc-rating>
+  <awc-text-field name="body" label="Your review" multiline="auto-grow" rows="3"
     max-length="500" supporting-text="What worked, what didn't — be specific."
-    variant="outlined"></md-text-field>
-  <md-button type="submit" variant="filled">Post review</md-button>
+    variant="outlined"></awc-text-field>
+  <awc-button type="submit" variant="filled">Post review</awc-button>
 </form>
 
 <!-- Sort + review list -->
-<md-segmented-button-set aria-label="Sort reviews">
-  <md-segmented-button value="recent" label="Most recent" selected></md-segmented-button>
-  <md-segmented-button value="helpful" label="Most helpful"></md-segmented-button>
-</md-segmented-button-set>
-<md-list label="Customer reviews">
-  <md-list-item supporting-text="Battery lasted my whole work week on one charge."
+<awc-segmented-button-set aria-label="Sort reviews">
+  <awc-segmented-button value="recent" label="Most recent" selected></awc-segmented-button>
+  <awc-segmented-button value="helpful" label="Most helpful"></awc-segmented-button>
+</awc-segmented-button-set>
+<awc-list label="Customer reviews">
+  <awc-list-item supporting-text="Battery lasted my whole work week on one charge."
     trailing-supporting-text="Aug 18">
-    <md-avatar slot="leading" initials="MI"></md-avatar>
+    <awc-avatar slot="leading" initials="MI"></awc-avatar>
     <span slot="headline">Mara Ionescu
-      <md-chip variant="assist" appearance="outlined" color="success" icon="verified"
-        label="Verified purchase" density="-2"></md-chip>
+      <awc-chip variant="assist" appearance="outlined" color="success" icon="verified"
+        label="Verified purchase" density="-2"></awc-chip>
     </span>
-    <md-rating slot="overline" readonly size="xs" value="5" rating-label="Rated 5 out of 5"></md-rating>
-  </md-list-item>
-</md-list>`}
+    <awc-rating slot="overline" readonly size="xs" value="5" rating-label="Rated 5 out of 5"></awc-rating>
+  </awc-list-item>
+</awc-list>`}
   script={`
-    const list = root.querySelector('md-list');
-    const sortSet = root.querySelector('md-segmented-button-set');
+    const list = root.querySelector('awc-list');
+    const sortSet = root.querySelector('awc-segmented-button-set');
     const form = root.querySelector('form');
     const writeRating = root.querySelector('[data-write-rating]');
-    const field = root.querySelector('md-text-field');
+    const field = root.querySelector('awc-text-field');
     const hint = root.querySelector('[data-rating-hint]');
 
     // Localized per-value announcement + hover preview text.
     writeRating.getLabel = function (v) { return v + ' out of 5 stars'; };
 
-    // Sorting: reorder the real md-list-item children in the DOM.
+    // Sorting: reorder the real awc-list-item children in the DOM.
     let sortBy = 'recent';
     function resort() {
-      const items = Array.from(list.querySelectorAll('md-list-item'));
+      const items = Array.from(list.querySelectorAll('awc-list-item'));
       items.sort(function (a, b) {
         if (sortBy === 'helpful') {
           return Number(b.dataset.helpful) - Number(a.dataset.helpful);
@@ -156,19 +156,19 @@ it that way.
       }
       hint.hidden = true;
 
-      const item = document.createElement('md-list-item');
+      const item = document.createElement('awc-list-item');
       item.dataset.date = new Date().toISOString().slice(0, 10);
       item.dataset.helpful = '0';
       item.setAttribute('headline', 'Alex Petrescu');
       item.setAttribute('supporting-text', field.value || 'No written review.');
       item.setAttribute('trailing-supporting-text', 'Just now');
 
-      const avatar = document.createElement('md-avatar');
+      const avatar = document.createElement('awc-avatar');
       avatar.setAttribute('slot', 'leading');
       avatar.setAttribute('initials', 'AP');
       item.appendChild(avatar);
 
-      const stars = document.createElement('md-rating');
+      const stars = document.createElement('awc-rating');
       stars.setAttribute('slot', 'overline');
       stars.setAttribute('readonly', '');
       stars.setAttribute('size', 'xs');
@@ -306,37 +306,37 @@ import {
     '<div class="reviews">' +
     '<div class="aggregate">' +
     '<div class="score"><span class="num">4.4</span>' +
-    '<md-rating [value]="4.5" [precision]="0.5" readonly rating-label="Average rating 4.4 out of 5"></md-rating>' +
+    '<awc-rating [value]="4.5" [precision]="0.5" readonly rating-label="Average rating 4.4 out of 5"></awc-rating>' +
     '<span>128 reviews</span></div>' +
     '<div class="bars">' +
     '@for (bar of distribution; track bar.label) {' +
-    '<md-meter [label]="bar.label" [value]="bar.count" [max]="128" [valueText]="bar.text" show-label show-value thickness="6"></md-meter>' +
+    '<awc-meter [label]="bar.label" [value]="bar.count" [max]="128" [valueText]="bar.text" show-label show-value thickness="6"></awc-meter>' +
     '}</div></div>' +
     '<form class="write" (ngSubmit)="submit()">' +
     '<span>Write a review</span>' +
     '<div class="stars">' +
-    '<md-rating name="score" size="lg" rating-label="Rate this product" [getLabel]="labelFor" [(ngModel)]="score"></md-rating>' +
+    '<awc-rating name="score" size="lg" rating-label="Rate this product" [getLabel]="labelFor" [(ngModel)]="score"></awc-rating>' +
     '@if (needsRating) {<span class="hint">Choose a star rating first.</span>}' +
     '</div>' +
-    '<md-text-field name="body" label="Your review" multiline="auto-grow" rows="3" max-length="500" ' +
-    '[supportingText]="supportingHint" variant="outlined" [(ngModel)]="body"></md-text-field>' +
-    '<md-button type="submit" variant="filled" class="post">Post review</md-button>' +
+    '<awc-text-field name="body" label="Your review" multiline="auto-grow" rows="3" max-length="500" ' +
+    '[supportingText]="supportingHint" variant="outlined" [(ngModel)]="body"></awc-text-field>' +
+    '<awc-button type="submit" variant="filled" class="post">Post review</awc-button>' +
     '</form>' +
     '<div class="sort"><span>128 reviews</span>' +
-    '<md-segmented-button-set aria-label="Sort reviews" (mdChange)="onSort($event)">' +
-    '<md-segmented-button value="recent" label="Most recent" [selected]="isRecent"></md-segmented-button>' +
-    '<md-segmented-button value="helpful" label="Most helpful" [selected]="isHelpful"></md-segmented-button>' +
-    '</md-segmented-button-set></div>' +
-    '<md-list label="Customer reviews">' +
+    '<awc-segmented-button-set aria-label="Sort reviews" (mdChange)="onSort($event)">' +
+    '<awc-segmented-button value="recent" label="Most recent" [selected]="isRecent"></awc-segmented-button>' +
+    '<awc-segmented-button value="helpful" label="Most helpful" [selected]="isHelpful"></awc-segmented-button>' +
+    '</awc-segmented-button-set></div>' +
+    '<awc-list label="Customer reviews">' +
     '@for (r of sorted; track r.name + r.date) {' +
-    '<md-list-item [supportingText]="r.body" [trailingSupportingText]="r.dateLabel">' +
-    '<md-avatar slot="leading" [initials]="r.initials"></md-avatar>' +
+    '<awc-list-item [supportingText]="r.body" [trailingSupportingText]="r.dateLabel">' +
+    '<awc-avatar slot="leading" [initials]="r.initials"></awc-avatar>' +
     '<span slot="headline" class="who">{{ r.name }}' +
-    '@if (r.verified) {<md-chip variant="assist" appearance="outlined" color="success" icon="verified" label="Verified purchase" density="-2"></md-chip>}' +
+    '@if (r.verified) {<awc-chip variant="assist" appearance="outlined" color="success" icon="verified" label="Verified purchase" density="-2"></awc-chip>}' +
     '</span>' +
-    '<md-rating slot="overline" readonly size="xs" [value]="r.rating" [ratingLabel]="ratedLabel(r.rating)"></md-rating>' +
-    '</md-list-item>}' +
-    '</md-list></div>',
+    '<awc-rating slot="overline" readonly size="xs" [value]="r.rating" [ratingLabel]="ratedLabel(r.rating)"></awc-rating>' +
+    '</awc-list-item>}' +
+    '</awc-list></div>',
   styles: [
     '.reviews { max-width: 680px; margin-inline: auto; display: grid; gap: 24px; }' +
     ' .aggregate { display: flex; gap: 32px; flex-wrap: wrap; align-items: center; }' +
@@ -504,7 +504,7 @@ function submit() {
 </style>
 `}
   svelte={`<script>
-  // Registers every md-* element once on the client.
+  // Registers every awc-* element once on the client.
   // In SvelteKit, run this behind an if (browser) guard from '$app/environment'.
   import { defineCustomElements } from '@awc-ui/svelte';
   import { onMount } from 'svelte';
@@ -553,51 +553,51 @@ function submit() {
   <div class="aggregate">
     <div class="score">
       <span class="num">4.4</span>
-      <md-rating value="4.5" precision="0.5" readonly rating-label="Average rating 4.4 out of 5"></md-rating>
+      <awc-rating value="4.5" precision="0.5" readonly rating-label="Average rating 4.4 out of 5"></awc-rating>
       <span>128 reviews</span>
     </div>
     <div class="bars">
       {#each distribution as bar (bar.label)}
-        <md-meter label={bar.label} value={bar.count} max="128" value-text={bar.count + ' reviews'}
-          show-label show-value thickness="6"></md-meter>
+        <awc-meter label={bar.label} value={bar.count} max="128" value-text={bar.count + ' reviews'}
+          show-label show-value thickness="6"></awc-meter>
       {/each}
     </div>
   </div>
   <form class="write" on:submit|preventDefault={submit}>
     <span>Write a review</span>
     <div class="stars">
-      <md-rating bind:this={writeRating} name="score" size="lg" rating-label="Rate this product"
-        value={score} on:mdChange={(e) => (score = e.detail)}></md-rating>
+      <awc-rating bind:this={writeRating} name="score" size="lg" rating-label="Rate this product"
+        value={score} on:mdChange={(e) => (score = e.detail)}></awc-rating>
       {#if needsRating}<span class="hint">Choose a star rating first.</span>{/if}
     </div>
-    <md-text-field label="Your review" multiline="auto-grow" rows="3" max-length="500"
+    <awc-text-field label="Your review" multiline="auto-grow" rows="3" max-length="500"
       supporting-text="What worked, what didn't — be specific." variant="outlined"
-      value={body} on:mdInput={(e) => (body = e.detail)}></md-text-field>
-    <md-button type="submit" variant="filled" class="post">Post review</md-button>
+      value={body} on:mdInput={(e) => (body = e.detail)}></awc-text-field>
+    <awc-button type="submit" variant="filled" class="post">Post review</awc-button>
   </form>
   <div class="sort">
     <span>128 reviews</span>
-    <md-segmented-button-set aria-label="Sort reviews" on:mdChange={onSort}>
-      <md-segmented-button value="recent" label="Most recent" selected={sortBy === 'recent'}></md-segmented-button>
-      <md-segmented-button value="helpful" label="Most helpful" selected={sortBy === 'helpful'}></md-segmented-button>
-    </md-segmented-button-set>
+    <awc-segmented-button-set aria-label="Sort reviews" on:mdChange={onSort}>
+      <awc-segmented-button value="recent" label="Most recent" selected={sortBy === 'recent'}></awc-segmented-button>
+      <awc-segmented-button value="helpful" label="Most helpful" selected={sortBy === 'helpful'}></awc-segmented-button>
+    </awc-segmented-button-set>
   </div>
-  <md-list label="Customer reviews">
+  <awc-list label="Customer reviews">
     {#each sorted as r (r.name + r.date)}
-      <md-list-item supporting-text={r.body} trailing-supporting-text={r.dateLabel}>
-        <md-avatar slot="leading" initials={r.initials}></md-avatar>
+      <awc-list-item supporting-text={r.body} trailing-supporting-text={r.dateLabel}>
+        <awc-avatar slot="leading" initials={r.initials}></awc-avatar>
         <span slot="headline" class="who">
           {r.name}
           {#if r.verified}
-            <md-chip variant="assist" appearance="outlined" color="success" icon="verified"
-              label="Verified purchase" density="-2"></md-chip>
+            <awc-chip variant="assist" appearance="outlined" color="success" icon="verified"
+              label="Verified purchase" density="-2"></awc-chip>
           {/if}
         </span>
-        <md-rating slot="overline" readonly size="xs" value={r.rating}
-          rating-label={'Rated ' + r.rating + ' out of 5'}></md-rating>
-      </md-list-item>
+        <awc-rating slot="overline" readonly size="xs" value={r.rating}
+          rating-label={'Rated ' + r.rating + ' out of 5'}></awc-rating>
+      </awc-list-item>
     {/each}
-  </md-list>
+  </awc-list>
 </div>
 
 <style>
@@ -620,16 +620,16 @@ function submit() {
 
 | Component | Role in this screen |
 |---|---|
-| [`md-rating`](/components/rating/) | Three jobs: the interactive input (`name="score"`, `getLabel` for per-value announcements), the aggregate display (`readonly` + `precision="0.5"` switches it to `role="img"` and folds the score into its name), and the tiny `size="xs"` per-review stars in each row's `overline` slot. |
-| [`md-meter`](/components/meter/) | The star distribution. All five bars share `max="128"`, so widths are comparable at a glance; `value-text="82 reviews"` drives the visible value *and* `aria-valuetext` from one string. |
-| [`md-text-field`](/components/text-field/) | The review body — `multiline="auto-grow"` starts at 3 rows and grows with the text; `max-length="500"` renders a live character counter. |
-| [`md-segmented-button-set`](/components/segmented-button/) | The recent/helpful sort. Single-select `radiogroup` semantics; its `mdChange` detail is the array of selected values, and the script reorders the real list rows. |
-| [`md-list`](/components/list/) + `md-list-item` | One row per review: `md-avatar` in the `leading` slot, name + verified [`md-chip`](/components/chip/) in the `headline` slot, stars in `overline`, date as `trailing-supporting-text`. |
-| [`md-avatar`](/components/avatar/) | Reviewer identity via `initials` only — with `name`, `alt` and `label` all empty it renders `role="presentation"`, so the name isn't announced twice next to the headline text. |
+| [`awc-rating`](/components/rating/) | Three jobs: the interactive input (`name="score"`, `getLabel` for per-value announcements), the aggregate display (`readonly` + `precision="0.5"` switches it to `role="img"` and folds the score into its name), and the tiny `size="xs"` per-review stars in each row's `overline` slot. |
+| [`awc-meter`](/components/meter/) | The star distribution. All five bars share `max="128"`, so widths are comparable at a glance; `value-text="82 reviews"` drives the visible value *and* `aria-valuetext` from one string. |
+| [`awc-text-field`](/components/text-field/) | The review body — `multiline="auto-grow"` starts at 3 rows and grows with the text; `max-length="500"` renders a live character counter. |
+| [`awc-segmented-button-set`](/components/segmented-button/) | The recent/helpful sort. Single-select `radiogroup` semantics; its `mdChange` detail is the array of selected values, and the script reorders the real list rows. |
+| [`awc-list`](/components/list/) + `awc-list-item` | One row per review: `awc-avatar` in the `leading` slot, name + verified [`awc-chip`](/components/chip/) in the `headline` slot, stars in `overline`, date as `trailing-supporting-text`. |
+| [`awc-avatar`](/components/avatar/) | Reviewer identity via `initials` only — with `name`, `alt` and `label` all empty it renders `role="presentation"`, so the name isn't announced twice next to the headline text. |
 
 ## The details that make it production-grade
 
-- **An unrated form can't slip through.** `md-rating` submits nothing when its
+- **An unrated form can't slip through.** `awc-rating` submits nothing when its
   value is `0` — that state means "no rating given" — so the submit handler
   checks `writeRating.value` and shows an inline error instead of posting a
   zero-star review.
@@ -646,7 +646,7 @@ function submit() {
   arrow-key direction follows reading order and mirrors under RTL.
 - **Sorting keeps list semantics intact.** The segmented set is a
   `radiogroup` where every segment is a real tab stop, and re-sorting moves
-  the actual `md-list-item` elements — `md-list` re-indexes its children
+  the actual `awc-list-item` elements — `awc-list` re-indexes its children
   through a `MutationObserver`, so typeahead and roving focus stay correct.
 
 ## Variations
@@ -660,15 +660,15 @@ function submit() {
   `color="warning"`/`color="error"` when their share crosses a threshold —
   pair the color with the visible count, never color alone.
 - **Helpful votes:** make each row `type="button"` and toggle a "Helpful"
-  count from `md-list`'s `mdSelect`, or slot an `md-button variant="text"`
+  count from `awc-list`'s `mdSelect`, or slot an `awc-button variant="text"`
   into the row's `trailing` slot.
 
 ## Related
 
 - Recipe: [Moderation queue](/recipes/moderation-queue/) — the other side of
   this screen: triaging the reviews users submit.
-- Recipe: [KPI overview](/recipes/kpi-overview/) — more `md-meter`, as
+- Recipe: [KPI overview](/recipes/kpi-overview/) — more `awc-meter`, as
   dashboard rings and bars.
-- Component manuals: [`md-rating`](/components/rating/),
-  [`md-meter`](/components/meter/) — full API, keyboard maps, and
+- Component manuals: [`awc-rating`](/components/rating/),
+  [`awc-meter`](/components/meter/) — full API, keyboard maps, and
   anti-pattern lists.

@@ -4,7 +4,7 @@
 
   `mdClick`, not a native click: the library's buttons route soft-disabled
   presses through `mdClick`'s cancelable path, so md-events are the house rule
-  for every md-button in this vertical.
+  for every awc-button in this vertical.
 -->
 <script setup lang="ts">
 import { useCopy } from './proposal-copy';
@@ -25,20 +25,20 @@ const restartListeners = {
 <template>
   <div class="stack">
     <div class="row">
-      <md-chip
+      <awc-chip
         variant="assist"
         appearance="filled"
         color="success"
         icon="check"
         :label="c('wealth.proposal.builder.done')"
-      ></md-chip>
+      ></awc-chip>
       <span class="strong">{{ title }}</span>
     </div>
     <p class="muted">{{ c('wealth.proposal.builder.doneHint') }}</p>
     <div class="row row--end">
-      <md-button v-awc="{ on: restartListeners }" variant="tonal" icon="note_add">
+      <awc-button v-awc="{ on: restartListeners }" variant="tonal" icon="note_add">
         {{ c('wealth.proposal.builder.restart') }}
-      </md-button>
+      </awc-button>
     </div>
   </div>
 </template>

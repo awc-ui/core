@@ -89,8 +89,8 @@
   <svelte:fragment slot="aside"><Count value={rows.length} /></svelte:fragment>
 
   {#if $phone}
-    <md-accordion variant="outlined" heading-level="2">
-      <md-accordion-item
+    <awc-accordion variant="outlined" heading-level="2">
+      <awc-accordion-item
         headline={$t('banking.action.filter')}
         icon="filter_list"
         supporting-text={activeCount > 0
@@ -113,8 +113,8 @@
           bind:search
           onClear={clear}
         />
-      </md-accordion-item>
-    </md-accordion>
+      </awc-accordion-item>
+    </awc-accordion>
   {:else}
     <Panel title={$t('banking.action.filter')}>
       <TransactionsFilters
@@ -146,13 +146,13 @@
             <span><DateText value={day.date} format="long" /></span>
             <Flow value={day.netEur} />
           </div>
-          <md-list
+          <awc-list
             label={$t.formatDate(day.date, 'long')}
             interaction-mode="multi-action"
             list-style="segmented"
           >
             {#each day.rows as txn (txn.id)}<StatementRow {txn} showDate={false} />{/each}
-          </md-list>
+          </awc-list>
         </div>
       {/each}
     </Panel>

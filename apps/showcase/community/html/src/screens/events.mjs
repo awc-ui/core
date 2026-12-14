@@ -62,7 +62,7 @@ export function eventRow(t, locale, event) {
          reader in, and none is the absence of an answer rather than one. -->
     <span class="event-row__action row">
       ${RSVP_CHOICES.map(
-        (choice) => html`<md-icon-button${attrs({
+        (choice) => html`<awc-icon-button${attrs({
           class: 'event-rsvp',
           icon: rsvpIcon[choice],
           'data-event': event.id,
@@ -79,7 +79,7 @@ export function eventRow(t, locale, event) {
                 : 'community.msg.rsvpDeclined',
             { name: event.name },
           ),
-        })}></md-icon-button>`,
+        })}></awc-icon-button>`,
       )}
     </span>
   </div>`;

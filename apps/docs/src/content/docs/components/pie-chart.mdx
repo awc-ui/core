@@ -27,7 +27,7 @@ the dependency tree suggests. The guidance below is house rules.
 ## Preview
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="Live Preview"
   storyId="charts-pie-chart--playground"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 340px;"
@@ -45,7 +45,7 @@ the dependency tree suggests. The guidance below is house rules.
 
 ## Install
 
-<ComponentSetup tag="md-pie-chart" />
+<ComponentSetup tag="awc-pie-chart" />
 
 ## When to use
 
@@ -59,13 +59,13 @@ the dependency tree suggests. The guidance below is house rules.
 
 | Situation | Use instead |
 |---|---|
-| Comparing magnitudes across categories | [`md-bar-chart`](/components/bar-chart/) |
-| Change over time | [`md-line-chart`](/components/line-chart/) |
-| Composition **over time** | [`md-area-chart`](/components/area-chart/) with `stack="percentage"` |
-| Values that don't sum to a meaningful whole | [`md-bar-chart`](/components/bar-chart/) |
-| More than ~6 categories | [`md-bar-chart`](/components/bar-chart/), sorted |
-| Precise comparison between similar slices | [`md-bar-chart`](/components/bar-chart/) — angles are hard to compare |
-| Exact values users must read | [`md-table`](/components/table/) |
+| Comparing magnitudes across categories | [`awc-bar-chart`](/components/bar-chart/) |
+| Change over time | [`awc-line-chart`](/components/line-chart/) |
+| Composition **over time** | [`awc-area-chart`](/components/area-chart/) with `stack="percentage"` |
+| Values that don't sum to a meaningful whole | [`awc-bar-chart`](/components/bar-chart/) |
+| More than ~6 categories | [`awc-bar-chart`](/components/bar-chart/), sorted |
+| Precise comparison between similar slices | [`awc-bar-chart`](/components/bar-chart/) — angles are hard to compare |
+| Exact values users must read | [`awc-table`](/components/table/) |
 
 :::caution[Angle is the hardest encoding to compare]
 People read length far more accurately than angle or area. Two slices within a
@@ -96,7 +96,7 @@ is "this one is most of it".
 ### Pie
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="Pie"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 300px;"
   storyId="charts-pie-chart--pie"
@@ -114,7 +114,7 @@ is "this one is most of it".
 ### Donut
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="Donut with centre KPI"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 320px;"
   storyId="charts-pie-chart--donut"
@@ -136,7 +136,7 @@ is "this one is most of it".
 ### Semi-circle (gauge)
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="Storage gauge"
   attrs={{
     'inner-radius': '60%',
@@ -165,7 +165,7 @@ Set `selected: true` on a datum to pull it outward — useful for "this slice ma
 most" stories.
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="Exploded slice"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 300px;"
   storyId="charts-pie-chart--exploded"
@@ -198,7 +198,7 @@ separated slices is just all four set at once.
 </div>
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="padding-angle separates the slices"
   storyId="charts-pie-chart--padding-angles"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 300px;"
@@ -226,7 +226,7 @@ the aspect ratio to `2 / 1` so the box matches the shape and the chart doesn't
 reserve empty space below.
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="A gauge built from a half donut"
   storyId="charts-pie-chart--semi-circle-donut"
   style="--md-pie-chart-aspect-ratio: 2 / 1;"
@@ -247,7 +247,7 @@ is a rose / Nightingale chart, and it earns its keep only when the second
 measure genuinely matters; otherwise it just looks busy.
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="Angle = area, radius = density"
   storyId="charts-pie-chart--variable-radius"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 460px;"
@@ -272,7 +272,7 @@ the outer one *which version of it*, and the two can never disagree. Nesting the
 data **is** the API; there is no "enable rings" prop.
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="Families inside, versions outside"
   storyId="charts-pie-chart--nested-rings"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 520px;"
@@ -350,7 +350,7 @@ version rather than across to the next family.
 per ring, read as ratios. It is a property, not an attribute:
 
 ```html
-<md-pie-chart id="rings" inner-radius="28%" outer-radius="72%"></md-pie-chart>
+<awc-pie-chart id="rings" inner-radius="28%" outer-radius="72%"></awc-pie-chart>
 
 <script type="module">
   const chart = document.querySelector('#rings');
@@ -372,7 +372,7 @@ while the outermost labels sit on leader lines and need no more than their arc.
 than spilling over its neighbours.
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="label-mode='both'"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 320px;"
   attrs={{ 'show-labels': true, 'label-mode': 'both', legend: 'none', 'inner-radius': '35%' }}
@@ -391,7 +391,7 @@ Each datum's `color` takes an **MD3 role name** or any CSS colour. Without one,
 slices cycle the theme palette in order.
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="Explicit roles per slice"
   storyId="charts-pie-chart--custom-colors"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 320px;"
@@ -413,7 +413,7 @@ Because the ramp follows the order, it reads as a **sequence** — sorted shares
 stages of a funnel — and stops being arbitrary decoration.
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="One hue, ramped by order"
   storyId="charts-pie-chart--monochrome"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 320px;"
@@ -435,7 +435,7 @@ stages of a funnel — and stops being arbitrary decoration.
 changing what the colours mean.
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="gradient"
   storyId="charts-pie-chart--gradient-fill"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 320px;"
@@ -457,7 +457,7 @@ changing what the colours mean.
 gutter beside it would otherwise be empty.
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="legend='left'"
   storyId="charts-pie-chart--legend-positions"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 300px;"
@@ -486,19 +486,19 @@ arcs glide instead of stepping once a second.
   hideCode
   html={`<div style="inline-size:100%; min-inline-size:0; display:grid; gap:12px;">
   <div style="display:flex; align-items:center; gap:16px; min-inline-size:0;">
-    <md-icon-button id="donut-play" variant="filled" shape="round" icon="play_arrow"
-                    aria-label="Play or pause"></md-icon-button>
-    <md-slider id="donut-slider" min="1965" max="2024" step="0.01" value="1965"
-               style="flex:1; min-inline-size:0;" aria-label="Year"></md-slider>
+    <awc-icon-button id="donut-play" variant="filled" shape="round" icon="play_arrow"
+                    aria-label="Play or pause"></awc-icon-button>
+    <awc-slider id="donut-slider" min="1965" max="2024" step="0.01" value="1965"
+               style="flex:1; min-inline-size:0;" aria-label="Year"></awc-slider>
   </div>
-  <md-pie-chart id="donut-race" label="Nuclear generation by country" inner-radius="40%"
+  <awc-pie-chart id="donut-race" label="Nuclear generation by country" inner-radius="40%"
                 legend="right" no-animation padding-angle="1"
                 style="inline-size:100%; min-inline-size:0; --md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 340px;">
     <div slot="center">
       <div id="donut-year" style="font-size:28px; font-weight:600; line-height:1;">1965</div>
       <div id="donut-total" style="font-size:12px; opacity:0.7;">—</div>
     </div>
-  </md-pie-chart>
+  </awc-pie-chart>
 </div>
 <script type="module">
   const FIRST = 1965, LAST = 2024;
@@ -580,11 +580,11 @@ descent rather than a jump cut.
   hideCode
   html={`<div style="inline-size:100%; min-inline-size:0; display:grid; gap:16px;">
   <div style="display:flex; align-items:center; gap:12px; min-inline-size:0;">
-    <md-button id="pie-up" variant="outlined" disabled>Back</md-button>
-    <md-breadcrumbs id="pie-trail" separator="›" aria-label="Drill-down trail" style="min-block-size:32px;"></md-breadcrumbs>
+    <awc-button id="pie-up" variant="outlined" disabled>Back</awc-button>
+    <awc-breadcrumbs id="pie-trail" separator="›" aria-label="Drill-down trail" style="min-block-size:32px;"></awc-breadcrumbs>
   </div>
-  <md-pie-chart id="pie-drill" legend="right" inner-radius="45%"
-                style="inline-size:100%; min-inline-size:0; --md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 320px;"></md-pie-chart>
+  <awc-pie-chart id="pie-drill" legend="right" inner-radius="45%"
+                style="inline-size:100%; min-inline-size:0; --md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 320px;"></awc-pie-chart>
 </div>
 <script type="module">
   const TREE = [
@@ -608,8 +608,8 @@ descent rather than a jump cut.
     chart.data = items.map((d) => ({ label: d.label, value: d.value }));
     back.disabled = parentIndex < 0;
     trail.innerHTML = path
-      .map((label, k) => '<md-breadcrumb-item href="#"' + (k === path.length - 1 ? ' current' : '') +
-                         '>' + label + '</md-breadcrumb-item>')
+      .map((label, k) => '<awc-breadcrumb-item href="#"' + (k === path.length - 1 ? ' current' : '') +
+                         '>' + label + '</awc-breadcrumb-item>')
       .join('');
   }
 
@@ -632,7 +632,7 @@ descent rather than a jump cut.
   });
 
   trail.addEventListener('click', (e) => {
-    const crumb = e.target.closest?.('md-breadcrumb-item');
+    const crumb = e.target.closest?.('awc-breadcrumb-item');
     if (!crumb || crumb.hasAttribute('current')) return;
     e.preventDefault();
     back.click();
@@ -654,7 +654,7 @@ still draws a placeholder ring when there is no data. An empty `data` array
 shows `label-empty` instead. The two never stack.
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="loading"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 260px;"
   attrs={{ label: 'Traffic', loading: true, 'loading-label': 'Fetching traffic…' }}
@@ -662,25 +662,25 @@ shows `label-empty` instead. The two never stack.
 />
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="Slotted — an indeterminate linear indicator"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 260px;"
   attrs={{ label: 'Traffic', loading: true }}
   fixture={{ data: [] }}
   innerHtml={`<div slot="loading" style="inline-size: min(320px, 70%); display: grid; gap: 12px; justify-items: center;">
-  <md-progress-indicator variant="linear" indeterminate label="Fetching traffic" style="inline-size: 100%;"></md-progress-indicator>
+  <awc-progress-indicator variant="linear" indeterminate label="Fetching traffic" style="inline-size: 100%;"></awc-progress-indicator>
   <span>Fetching traffic…</span>
 </div>`}
 />
 
 :::caution[Use the indicator components, not your own spinner]
-`md-progress-indicator` (linear or circular) and `md-loading-indicator` already
+`awc-progress-indicator` (linear or circular) and `awc-loading-indicator` already
 carry the MD3 motion tokens, the reduced-motion fallback and the right ARIA. A
 hand-rolled spinner in a `loading` slot gets none of that.
 :::
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="Empty state"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 260px;"
   attrs={{ label: 'Traffic', 'label-empty': 'No traffic recorded yet' }}
@@ -690,15 +690,15 @@ hand-rolled spinner in a `loading` slot gets none of that.
 
 Slot your own into `loader` (the older name `loading` still works) when the
 default spinner isn't the right affordance — a circular
-[`md-progress-indicator`](/components/progress-indicator/), a branded mark, a
+[`awc-progress-indicator`](/components/progress-indicator/), a branded mark, a
 skeleton.
 
 <ChartDemo
-  tag="md-pie-chart"
-  label="A circular md-progress-indicator slotted over the default loader"
+  tag="awc-pie-chart"
+  label="A circular awc-progress-indicator slotted over the default loader"
   attrs={{ label: 'Share', loading: true, 'loading-label': 'Fetching share…' }}
   fixture={{ data: [] }}
-  innerHtml={`<md-progress-indicator slot="loader" variant="circular" indeterminate size="40" label="Loading"></md-progress-indicator>`}
+  innerHtml={`<awc-progress-indicator slot="loader" variant="circular" indeterminate size="40" label="Loading"></awc-progress-indicator>`}
 />
 
 ## Tooltips
@@ -717,7 +717,7 @@ to fall back to the built-in card, or `null` to draw none. See
 field-by-field reference — the contract is identical across charts.
 
 <ChartDemo
-  tag="md-pie-chart"
+  tag="awc-pie-chart"
   label="tooltipRenderer — share of the whole"
   style="--md-pie-chart-aspect-ratio: auto; --md-pie-chart-block-size: 320px;"
   attrs={{ label: 'Traffic', 'inner-radius': '45%', legend: 'right' }}
@@ -838,7 +838,7 @@ In Storybook: [dark theme](/storybook/?path=/story/charts-pie-chart--dark-theme)
 | `--md-pie-chart-empty-color` / `-empty-background` / `-empty-font` / `-empty-font-size` / `-empty-icon-size` | Empty state |
 
 ```css
-md-pie-chart.dashboard {
+awc-pie-chart.dashboard {
   --md-pie-chart-background: var(--md-sys-color-surface-container);
   --md-pie-chart-padding: 16px;
   --md-pie-chart-shape: 16px;
@@ -862,8 +862,8 @@ Switching theme after the chart has drawn leaves the old colours on the canvas �
 
 ## Related
 
-- [`md-bar-chart`](/components/bar-chart/) — ranking categories
-- [`md-area-chart`](/components/area-chart/) — composition over time
-- [`md-progress-indicator`](/components/progress-indicator/) — a single value, without a chart
+- [`awc-bar-chart`](/components/bar-chart/) — ranking categories
+- [`awc-area-chart`](/components/area-chart/) — composition over time
+- [`awc-progress-indicator`](/components/progress-indicator/) — a single value, without a chart
 
-<LLMContext tag="md-pie-chart" />
+<LLMContext tag="awc-pie-chart" />

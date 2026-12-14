@@ -1,5 +1,5 @@
 {
-  "tag": "md-time-picker",
+  "tag": "awc-time-picker",
   "title": "Time Picker",
   "slug": "time-picker",
   "category": "Selection",
@@ -367,7 +367,7 @@
     },
     {
       "name": "trigger",
-      "description": "Composed md-text-field that opens the dialog"
+      "description": "Composed awc-text-field that opens the dialog"
     },
     {
       "name": "trigger-icon",
@@ -589,7 +589,7 @@
     },
     {
       "name": "--md-time-picker-trigger-shape",
-      "description": "Trigger corner-radius (piped onto md-text-field)"
+      "description": "Trigger corner-radius (piped onto awc-text-field)"
     },
     {
       "name": "--md-time-picker-dialog-shape",
@@ -605,11 +605,11 @@
     },
     {
       "name": "--md-time-picker-action-shape",
-      "description": "Cancel / OK button corner-radius (piped onto md-button)"
+      "description": "Cancel / OK button corner-radius (piped onto awc-button)"
     },
     {
       "name": "--md-time-picker-toggle-shape",
-      "description": "Mode-toggle corner-radius (piped onto md-icon-button)"
+      "description": "Mode-toggle corner-radius (piped onto awc-icon-button)"
     },
     {
       "name": "--md-time-picker-trigger-min-width",
@@ -777,10 +777,10 @@
     }
   ],
   "dependencies": [
-    "md-text-field",
-    "md-ripple",
-    "md-icon-button",
-    "md-button"
+    "awc-text-field",
+    "awc-ripple",
+    "awc-icon-button",
+    "awc-button"
   ],
   "dataTypes": [],
   "callableProps": [],

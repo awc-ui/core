@@ -11,17 +11,17 @@ function surfaceFor(host) {
   if (!host?.isConnected || !host.matches(':defined') || !host.shadowRoot) return;
   const shadow = host.shadowRoot;
   switch (host.localName) {
-    case 'md-text-field':
+    case 'awc-text-field':
       return { target: shadow.querySelector(':is(input,textarea)[part~="input"]'), roots: [shadow] };
-    case 'md-select': {
-      const field = shadow.querySelector('md-text-field[part~="field"]')?.shadowRoot;
+    case 'awc-select': {
+      const field = shadow.querySelector('awc-text-field[part~="field"]')?.shadowRoot;
       return { target: field?.querySelector(':is(input,textarea)[part~="input"]'), roots: field ? [shadow, field] : [shadow] };
     }
-    case 'md-checkbox':
+    case 'awc-checkbox':
       return { target: host, roots: [shadow] };
-    case 'md-button':
+    case 'awc-button':
       return { target: shadow.querySelector('a[part~="anchor"]') ?? host, roots: [shadow] };
-    case 'md-split-button':
+    case 'awc-split-button':
       return { target: shadow.querySelector('button[part~="leading"]'), roots: [shadow] };
   }
 }
@@ -73,7 +73,7 @@ function removeCheckboxSupport(binding) {
 
 function checkboxSupport(binding, target) {
   const { host } = binding;
-  const text = host.localName === 'md-checkbox' && binding.references.describedBy.some(reference => inScope(target, reference))
+  const text = host.localName === 'awc-checkbox' && binding.references.describedBy.some(reference => inScope(target, reference))
     ? host.shadowRoot.querySelector('[part~="supporting-text"]')?.textContent : '';
   if (!text?.trim()) {
     removeCheckboxSupport(binding);

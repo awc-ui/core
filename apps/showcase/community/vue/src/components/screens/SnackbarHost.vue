@@ -32,7 +32,7 @@ const text = computed(() =>
 </script>
 
 <template>
-  <md-snackbar
+  <awc-snackbar
     v-awc="{ on: listeners }"
     class="app-snackbar"
     position="bottom"
@@ -41,5 +41,5 @@ const text = computed(() =>
     :open="message !== null || undefined"
     :message="text"
     :dismiss-label="t('community.action.close')"
-  ></md-snackbar>
+  ></awc-snackbar>
 </template>

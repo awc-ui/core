@@ -8,7 +8,7 @@ import { t } from "../i18n";
  *  so interactions address the picker's real internals directly. */
 type DpPlayEl = HTMLElement & { value: string; open: boolean };
 const getDatePicker = async (canvasElement: HTMLElement): Promise<DpPlayEl> => {
-  const el = canvasElement.querySelector("md-date-picker") as DpPlayEl;
+  const el = canvasElement.querySelector("awc-date-picker") as DpPlayEl;
   await waitFor(() => expect(el.classList.contains("hydrated")).toBe(true));
   return el;
 };
@@ -16,7 +16,7 @@ const dpDayCell = (el: DpPlayEl, iso: string) =>
   el.shadowRoot!.querySelector(`[data-date="${iso}"]`) as HTMLElement | null;
 const dpFieldInput = (el: DpPlayEl) =>
   (el
-    .shadowRoot!.querySelector("md-text-field")
+    .shadowRoot!.querySelector("awc-text-field")
     ?.shadowRoot?.querySelector(".md-text-field__input") ??
     null) as HTMLInputElement | null;
 const dpActionButton = (el: DpPlayEl, part: "ok-button" | "cancel-button") =>
@@ -40,7 +40,7 @@ const DOCS_PREVIEW_IFRAME_HEIGHT = 680;
 
 const meta: Meta = {
   title: "Selection/Date Picker",
-  component: "md-date-picker",
+  component: "awc-date-picker",
   tags: ["autodocs"],
   parameters: {
     layout: "padded",
@@ -249,7 +249,7 @@ function syncLiveState(picker: DatePickerEl, valueId: string, openId: string) {
 export const Playground: Story = {
   render: (args) => html`
     <div style="padding: 24px; max-width: 700px;">
-      <md-date-picker
+      <awc-date-picker
         style=${args.variant === "docked" ? "max-inline-size: 280px;" : ""}
         variant=${args.variant}
         label=${args.label}
@@ -273,15 +273,15 @@ export const Playground: Story = {
         .scrimDismissible=${args.scrimDismissible}
         .outsideClickDismissible=${args.outsideClickDismissible}
         ?commit-on-select=${args.commitOnSelect}
-      ></md-date-picker>
+      ></awc-date-picker>
     </div>
   `,
   play: async ({ canvasElement }) => {
-    const el = canvasElement.querySelector("md-date-picker") as HTMLElement;
+    const el = canvasElement.querySelector("awc-date-picker") as HTMLElement;
     await waitFor(() => expect(el.classList.contains("hydrated")).toBe(true));
 
     // Coverage-gated: opening the panel and switching variants is highly
-    // visible, and play() runs whenever the story is viewed. md-date-picker is
+    // visible, and play() runs whenever the story is viewed. awc-date-picker is
     // the second-largest coverage gap in the library (346 uncovered lines) and
     // none of these paths were reachable from a story.
     if (!drivingCoverage()) return;
@@ -316,33 +316,33 @@ export const Variants: Story = {
         <h4 style="margin: 0 0 8px; font: 500 14px system-ui;">
           Modal input (default)
         </h4>
-        <md-date-picker
+        <awc-date-picker
           variant="modal-input"
           label=${t(globals.locale, "date-picker.event-date")}
           value="2025-06-15"
-        ></md-date-picker>
+        ></awc-date-picker>
       </div>
 
       <div>
         <h4 style="margin: 0 0 8px; font: 500 14px system-ui;">Docked</h4>
-        <md-date-picker
+        <awc-date-picker
           variant="docked"
           label=${t(globals.locale, "date-picker.start-date")}
-        ></md-date-picker>
+        ></awc-date-picker>
       </div>
 
       <div>
         <h4 style="margin: 0 0 8px; font: 500 14px system-ui;">
           Modal (surface from your own trigger)
         </h4>
-        <md-button id="dp-modal-trigger" variant="filled"
-          >${t(globals.locale, "date-picker.pick-a-date")}</md-button
+        <awc-button id="dp-modal-trigger" variant="filled"
+          >${t(globals.locale, "date-picker.pick-a-date")}</awc-button
         >
-        <md-date-picker
+        <awc-date-picker
           id="dp-modal"
           variant="modal"
           label=${t(globals.locale, "date-picker.report-date")}
-        ></md-date-picker>
+        ></awc-date-picker>
         <script>
           (() => {
             const btn = document.getElementById("dp-modal-trigger");
@@ -360,12 +360,12 @@ export const ModalInputOpen: Story = {
   parameters: { controls: { disable: true } },
   render: (_args, { viewMode }) => html`
     <div style="padding: 24px;">
-      <md-date-picker
+      <awc-date-picker
         variant="modal-input"
         label="Appointment"
         value="2025-06-15"
         ?open=${viewMode !== "docs"}
-      ></md-date-picker>
+      ></awc-date-picker>
     </div>
   `,
   /** Modal calendar: clicking a day stages it (mdSelected); only OK commits value + closes. */
@@ -452,13 +452,13 @@ export const ModalDateInputOpen: Story = {
   parameters: { controls: { disable: true } },
   render: (_args, { viewMode }) => html`
     <div style="padding: 24px;">
-      <md-date-picker
+      <awc-date-picker
         id="modal-date-input-demo"
         variant="modal-input"
         label="Date"
         headline="Select date"
         ?open=${viewMode !== "docs"}
-      ></md-date-picker>
+      ></awc-date-picker>
     </div>
   `,
   play: async () => {
@@ -477,7 +477,7 @@ export const ModalDateInputOpen: Story = {
  * The docked anatomy: an outlined text field above an anchored calendar whose
  * header uses month + year dropdown menu buttons, each flanked by prev/next
  * chevron icon buttons (`‹ [Aug ▾] ›   ‹ [2025 ▾] ›`; active trigger shows `▸`),
- * baseline md-menu month/year
+ * baseline awc-menu month/year
  * pickers (radio on the left, replaces the day grid while open), weekday row,
  * four distinct day-cell states (unselected box, today ring, selected fill,
  * outside muted), and a Cancel / OK action row.
@@ -486,14 +486,14 @@ export const DockedOpen: Story = {
   parameters: { controls: { disable: true } },
   render: (_args, { viewMode }) => html`
     <div style="padding: 24px; block-size: 620px;">
-      <md-date-picker
+      <awc-date-picker
         style="max-inline-size: 280px;"
         variant="docked"
         label="Date"
         value="2025-08-17"
         supporting-text="MM/DD/YYYY"
         ?open=${viewMode !== "docs"}
-      ></md-date-picker>
+      ></awc-date-picker>
     </div>
   `,
   /** Pick a day → it stages (mdSelected) but only OK commits value + closes. */
@@ -581,14 +581,14 @@ export const DockedOpenRight: Story = {
     <div
       style="display: flex; justify-content: flex-end; padding: 24px; inline-size: 100%; min-block-size: 620px; box-sizing: border-box;"
     >
-      <md-date-picker
+      <awc-date-picker
         style="max-inline-size: 280px;"
         variant="docked"
         label="Date"
         value="2025-08-17"
         supporting-text="MM/DD/YYYY"
         ?open=${viewMode !== "docs"}
-      ></md-date-picker>
+      ></awc-date-picker>
     </div>
   `,
 };
@@ -617,27 +617,27 @@ export const CommitOnSelect: Story = {
   render: () => html`
     <div style="${ROW} gap: 24px;">
       <div style=${DEMO_COL}>
-        <md-date-picker
+        <awc-date-picker
           label="Default"
           value="2026-08-10"
-        ></md-date-picker>
+        ></awc-date-picker>
         <p style=${CAPTION}>Pick a day → staged. Only OK commits.</p>
       </div>
       <div style=${DEMO_COL}>
-        <md-date-picker
+        <awc-date-picker
           label="commit-on-select"
           value="2026-08-10"
           commit-on-select
-        ></md-date-picker>
+        ></awc-date-picker>
         <p style=${CAPTION}>Pick a day → committed and closed, no action row.</p>
       </div>
       <div style=${DEMO_COL}>
-        <md-date-picker
+        <awc-date-picker
           label="docked + commit-on-select"
           variant="docked"
           value="2026-08-10"
           commit-on-select
-        ></md-date-picker>
+        ></awc-date-picker>
         <p style=${CAPTION}>Same one-click commit in the docked popup.</p>
       </div>
     </div>
@@ -645,7 +645,7 @@ export const CommitOnSelect: Story = {
   /** Proves the difference: the same day click stages in one picker and commits in the other. */
   play: async ({ canvasElement, step }) => {
     const [staging, instant] = Array.from(
-      canvasElement.querySelectorAll("md-date-picker"),
+      canvasElement.querySelectorAll("awc-date-picker"),
     ) as DpPlayEl[];
     await waitFor(() =>
       expect(instant.classList.contains("hydrated")).toBe(true),
@@ -695,20 +695,20 @@ export const OutsideClickDismissible: Story = {
   render: () => html`
     <div style="${ROW} gap: 24px;">
       <div style=${DEMO_COL}>
-        <md-date-picker
+        <awc-date-picker
           label="Default"
           variant="docked"
           value="2026-08-10"
-        ></md-date-picker>
+        ></awc-date-picker>
         <p style=${CAPTION}>Open it, then click the background — it closes.</p>
       </div>
       <div style=${DEMO_COL}>
-        <md-date-picker
+        <awc-date-picker
           label="outside-click-dismissible=false"
           variant="docked"
           value="2026-08-10"
           outside-click-dismissible="false"
-        ></md-date-picker>
+        ></awc-date-picker>
         <p style=${CAPTION}>Same click leaves this one open. Esc still closes it.</p>
       </div>
     </div>
@@ -716,7 +716,7 @@ export const OutsideClickDismissible: Story = {
   /** Opens both, then sends one outside pointerdown: exactly one panel should react. */
   play: async ({ canvasElement, step }) => {
     const [dismissible, sticky] = Array.from(
-      canvasElement.querySelectorAll("md-date-picker"),
+      canvasElement.querySelectorAll("awc-date-picker"),
     ) as DpPlayEl[];
     await waitFor(() => expect(sticky.classList.contains("hydrated")).toBe(true));
 
@@ -752,29 +752,29 @@ export const States: Story = {
     <div
       style="display: flex; flex-direction: column; gap: 24px; padding: 24px; max-width: 360px;"
     >
-      <md-date-picker label="Default"></md-date-picker>
-      <md-date-picker label="Pre-selected" value="2025-06-15"></md-date-picker>
-      <md-date-picker
+      <awc-date-picker label="Default"></awc-date-picker>
+      <awc-date-picker label="Pre-selected" value="2025-06-15"></awc-date-picker>
+      <awc-date-picker
         label="Required"
         required
         supporting-text=${t(globals.locale, "date-picker.field-required")}
-      ></md-date-picker>
-      <md-date-picker
+      ></awc-date-picker>
+      <awc-date-picker
         label="With error"
         error
         error-text=${t(globals.locale, "date-picker.invalid-date")}
-      ></md-date-picker>
-      <md-date-picker
+      ></awc-date-picker>
+      <awc-date-picker
         label="Constrained"
         min="2025-06-01"
         max="2025-06-30"
         supporting-text=${t(globals.locale, "date-picker.june-only")}
-      ></md-date-picker>
-      <md-date-picker
+      ></awc-date-picker>
+      <awc-date-picker
         label="Disabled"
         value="2025-06-15"
         disabled
-      ></md-date-picker>
+      ></awc-date-picker>
     </div>
   `,
 };
@@ -792,30 +792,30 @@ export const DateSeparators: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             label="Slash (en-US)"
             locale="en-US"
             date-separator="/"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">date-separator="/" → 06/15/2025</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             label="Dot (de-DE)"
             locale="de-DE"
             date-separator="."
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">date-separator="." → 15.06.2025</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             label="Dash"
             locale="en-US"
             date-separator="-"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">date-separator="-" → 06-15-2025</p>
         </div>
       </div>
@@ -829,7 +829,7 @@ export const Localization: Story = {
     <div
       style="display: flex; flex-direction: column; gap: 24px; padding: 24px; max-width: 360px;"
     >
-      <md-date-picker
+      <awc-date-picker
         label="Français"
         locale="fr-FR"
         value="2025-06-15"
@@ -838,8 +838,8 @@ export const Localization: Story = {
         enter-dates-label="Saisir une date"
         cancel-label="Annuler"
         ok-label="OK"
-      ></md-date-picker>
-      <md-date-picker
+      ></awc-date-picker>
+      <awc-date-picker
         label="Deutsch (week starts Monday)"
         locale="de-DE"
         value="2025-06-15"
@@ -848,8 +848,8 @@ export const Localization: Story = {
         enter-dates-label="Datum eingeben"
         cancel-label="Abbrechen"
         ok-label="OK"
-      ></md-date-picker>
-      <md-date-picker
+      ></awc-date-picker>
+      <awc-date-picker
         label="日付"
         locale="ja-JP"
         value="2025-06-15"
@@ -871,12 +871,12 @@ export const Localization: Story = {
         open-calendar-label="カレンダーを開く"
         close-calendar-label="カレンダーを閉じる"
         year-grid-label="年"
-      ></md-date-picker>
-      <md-date-picker
+      ></awc-date-picker>
+      <awc-date-picker
         label="Force Monday start"
         first-day-of-week="1"
         value="2025-06-15"
-      ></md-date-picker>
+      ></awc-date-picker>
     </div>
   `,
 };
@@ -886,7 +886,7 @@ export const JapaneseLocale: Story = {
   parameters: { controls: { disable: true } },
   render: () => html`
     <div style="padding: 24px;">
-      <md-date-picker locale="ja-JP" value="2025-06-15"></md-date-picker>
+      <awc-date-picker locale="ja-JP" value="2025-06-15"></awc-date-picker>
     </div>
   `,
 };
@@ -896,7 +896,7 @@ export const JapaneseDocked: Story = {
   parameters: { controls: { disable: true } },
   render: () => html`
     <div style="padding: 24px; max-width: 360px;">
-      <md-date-picker
+      <awc-date-picker
         variant="docked"
         label="日付"
         locale="ja-JP"
@@ -909,7 +909,7 @@ export const JapaneseDocked: Story = {
         choose-year-label="年を選択"
         cancel-label="キャンセル"
         ok-label="OK"
-      ></md-date-picker>
+      ></awc-date-picker>
     </div>
   `,
 };
@@ -924,7 +924,7 @@ export const RTL: Story = {
     >
       <div>
         <h4 style="margin: 0 0 8px; font: 500 14px system-ui;">Modal input</h4>
-        <md-date-picker
+        <awc-date-picker
           label="التاريخ"
           locale="ar"
           value="2025-06-15"
@@ -933,12 +933,12 @@ export const RTL: Story = {
           enter-dates-label="أدخل التاريخ"
           cancel-label="إلغاء"
           ok-label="موافق"
-        ></md-date-picker>
+        ></awc-date-picker>
       </div>
 
       <div>
         <h4 style="margin: 0 0 8px; font: 500 14px system-ui;">Docked</h4>
-        <md-date-picker
+        <awc-date-picker
           style="max-inline-size: 280px;"
           variant="docked"
           label="التاريخ"
@@ -952,7 +952,7 @@ export const RTL: Story = {
           choose-year-label="اختر السنة"
           cancel-label="إلغاء"
           ok-label="موافق"
-        ></md-date-picker>
+        ></awc-date-picker>
       </div>
     </div>
   `,
@@ -972,7 +972,7 @@ export const DarkTheme: Story = {
     `,
   ],
   render: () => html`
-    <md-date-picker label="Dark date" value="2025-06-15"></md-date-picker>
+    <awc-date-picker label="Dark date" value="2025-06-15"></awc-date-picker>
   `,
 };
 
@@ -986,14 +986,14 @@ export const CustomCSS: Story = {
     docs: {
       source: {
         code: `/* Calendar trigger icon — prop shorthand */
-<md-date-picker label="Schedule" calendar-icon="schedule" value="2025-06-15"></md-date-picker>
+<awc-date-picker label="Schedule" calendar-icon="schedule" value="2025-06-15"></awc-date-picker>
 
 /* Calendar trigger icon — custom SVG via slot */
-<md-date-picker class="brand-theme" label="Event" value="2025-06-15">
+<awc-date-picker class="brand-theme" label="Event" value="2025-06-15">
   <svg slot="calendar-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
     <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/>
   </svg>
-</md-date-picker>
+</awc-date-picker>
 
 <style>
 .brand-theme {
@@ -1160,37 +1160,37 @@ export const CustomCSS: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             label="Default (calendar_today)"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">Built-in <code>calendar_today</code></p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="icon-event"
             label="Event"
             calendar-icon="event"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}"><code>calendar-icon="event"</code></p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="icon-clock"
             label="Today"
             calendar-icon="today"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}"><code>calendar-icon="today"</code></p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="icon-star"
             label="Schedule"
             calendar-icon="schedule"
             value="2025-09-01"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}"><code>calendar-icon="schedule"</code></p>
         </div>
       </div>
@@ -1201,7 +1201,7 @@ export const CustomCSS: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="icon-star"
             label="Star (SVG)"
             value="2025-06-15"
@@ -1218,13 +1218,13 @@ export const CustomCSS: Story = {
                 d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
               />
             </svg>
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">
             Gold star SVG · <code>--md-date-picker-icon-color: #f9a825</code>
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="icon-emoji"
             label="Calendar (emoji)"
             value="2025-12-31"
@@ -1235,13 +1235,13 @@ export const CustomCSS: Story = {
               aria-hidden="true"
               >📅</span
             >
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">
             Calendar emoji · icon color <code>#e65100</code>
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="icon-heart"
             label="Favorite (SVG)"
             value="2025-02-14"
@@ -1258,11 +1258,11 @@ export const CustomCSS: Story = {
                 d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
               />
             </svg>
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">Heart SVG · pink <code>#e91e63</code></p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="icon-clock"
             label="Schedule (clock)"
             value="2025-09-01"
@@ -1279,7 +1279,7 @@ export const CustomCSS: Story = {
                 d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"
               />
             </svg>
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">Clock SVG · purple <code>#5e35b1</code></p>
         </div>
       </div>
@@ -1287,7 +1287,7 @@ export const CustomCSS: Story = {
       <p style="${HEADING}">Leading field icon vs calendar trigger icon</p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="icon-coral"
             label="Both icons"
             value="2025-06-15"
@@ -1295,14 +1295,14 @@ export const CustomCSS: Story = {
             <span slot="leading-icon" class="material-symbols-outlined"
               >cake</span
             >
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">
             Leading <code>cake</code> + default trailing
             <code>calendar_today</code>
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="icon-teal"
             label="Leading + custom trigger"
             value="2025-06-15"
@@ -1311,7 +1311,7 @@ export const CustomCSS: Story = {
             <span slot="leading-icon" class="material-symbols-outlined"
               >cake</span
             >
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">
             Leading <code>cake</code> + trailing <code>event</code> via prop
           </p>
@@ -1323,24 +1323,24 @@ export const CustomCSS: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="icon-coral"
             label="Coral trigger"
             calendar-icon="event"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             <code>::part(calendar-button)</code> + host icon color
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="icon-teal"
             variant="docked"
             style="max-inline-size:280px;"
             label="Docked nav"
             value="2025-08-17"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             Docked chevrons, menu carets, and calendar toggle
           </p>
@@ -1353,38 +1353,38 @@ export const CustomCSS: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="sel-default"
             label="Default pill"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">MD3 primary fill — no overrides</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="sel-brand"
             label="Brand purple"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             <code>--md-date-picker-day-selected-bg: #6750a4</code><br />
             <code>--md-date-picker-day-selected-color: #fff</code>
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="sel-coral"
             label="Coral pill"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">Coral bg + white label via CSS vars</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="sel-error"
             label="Error pill"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">Error token bg + on-error label color</p>
         </div>
       </div>
@@ -1396,39 +1396,39 @@ export const CustomCSS: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker label="Default today ring"></md-date-picker>
+          <awc-date-picker label="Default today ring"></awc-date-picker>
           <p style="${CAPTION}">Primary outline ring — MD3 default</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="today-brand-ring"
             label="Brand ring"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             <code>--md-date-picker-today-outline-color: #6750a4</code>
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="today-error-ring"
             label="Error ring"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">Error token outline ring</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="today-ocean-ring"
             label="Ocean ring"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             <code>--md-date-picker-today-outline-color: #00897b</code>
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="today-coral-ring"
             label="Coral ring"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             <code>--md-date-picker-today-outline-color: #ff6f61</code>
           </p>
@@ -1440,37 +1440,37 @@ export const CustomCSS: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="colors-brand"
             label="Brand theme"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             Full brand palette — ${OPEN_HINT.toLowerCase()}
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="colors-danger"
             label="Error theme"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">Selection, today ring, weekdays, OK/Cancel</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="colors-ocean"
             label="Ocean teal"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">Day text, selected bg, today ring, nav icons</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             label="Inline override"
             value="2025-06-15"
             style="--md-date-picker-day-selected-bg: coral; --md-date-picker-day-selected-color: white; --md-date-picker-today-outline-color: coral;"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">Per-instance <code>style</code> attribute</p>
         </div>
       </div>
@@ -1478,11 +1478,11 @@ export const CustomCSS: Story = {
       <p style="${HEADING}">Custom backgrounds — panel, header, menu surface</p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="bg-warm"
             label="Warm panel"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             <code>--md-date-picker-container-color</code>,
             <code>--md-date-picker-header-color</code> — open calendar to
@@ -1490,22 +1490,22 @@ export const CustomCSS: Story = {
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="bg-cool"
             label="Cool panel"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             Container + header +
             <code>--md-date-picker-menu-color</code> (docked menus)
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="bg-surface"
             label="Surface tokens"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             MD3 surface-container-low / surface-container header band
           </p>
@@ -1517,11 +1517,11 @@ export const CustomCSS: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="field-ocean"
             label="Ocean field"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             Outline, label, and input text color on the trigger field
           </p>
@@ -1534,7 +1534,7 @@ export const CustomCSS: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="field-pill-brand"
             field-variant="filled"
             label="Pill · brand"
@@ -1542,14 +1542,14 @@ export const CustomCSS: Story = {
             date-separator="/"
             value="2025-06-15"
             supporting-text="MM/DD/YYYY"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             <code>field-filled-pill: 1</code> + <code>corner-full</code> ·
             purple fill
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="field-square-coral"
             field-variant="filled"
             label="Square · coral"
@@ -1557,7 +1557,7 @@ export const CustomCSS: Story = {
             date-separator="/"
             value="2025-06-15"
             supporting-text="MM/DD/YYYY"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             <code>--md-date-picker-field-container-shape: corner-none</code> ·
             coral fill
@@ -1570,26 +1570,26 @@ export const CustomCSS: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="panel-sharp"
             label="Sharp panel"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">0px — square dialog corners</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="panel-subtle"
             label="Subtle panel"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">8px — reduced corner radius</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             label="Default shape"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             Default <code>--md-sys-shape-corner-extra-large</code>
           </p>
@@ -1785,17 +1785,17 @@ export const CSSParts: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="sel-part-default"
             variant="docked"
             style="max-inline-size:280px;"
             label="Default circle"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">MD3 filled circle — no ::part overrides</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="sel-part-pill-brand"
             variant="docked"
             style="max-inline-size:280px;"
@@ -1805,14 +1805,14 @@ export const CSSParts: Story = {
             date-separator="/"
             value="2025-06-15"
             supporting-text="MM/DD/YYYY"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             <code>field-filled-pill: 1</code> + <code>corner-full</code> ·
             purple fill · 06/15/2025
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="sel-part-square-coral"
             variant="docked"
             style="max-inline-size:280px;"
@@ -1822,20 +1822,20 @@ export const CSSParts: Story = {
             date-separator="/"
             value="2025-06-15"
             supporting-text="MM/DD/YYYY"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             <code>corner-none</code> + coral <code>#c0392b</code> fill ·
             06/15/2025
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="sel-part-rounded-error"
             variant="docked"
             style="max-inline-size:280px;"
             label="Rounded · error"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             12px radius + error token fill on
             <code>::part(day-selected)</code> only
@@ -1852,48 +1852,48 @@ export const CSSParts: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="today-part-default"
             variant="docked"
             style="max-inline-size:280px;"
             label="Default ring"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">1px primary outline ring</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="today-part-thick"
             variant="docked"
             style="max-inline-size:280px;"
             label="Thick outline"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}"><code>box-shadow: 0 0 0 3px #1565c0</code></p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="today-part-filled"
             variant="docked"
             style="max-inline-size:280px;"
             label="Filled today"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">Teal fill + white label, no ring</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="today-part-coral-ring"
             variant="docked"
             style="max-inline-size:280px;"
             label="Coral ring"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">2px coral outline + matching label color</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="today-part-square"
             variant="docked"
             style="max-inline-size:280px;"
             label="Square ring"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}"><code>corner-none</code> + brand-purple ring</p>
         </div>
       </div>
@@ -1908,50 +1908,50 @@ export const CSSParts: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="docked"
             style="max-inline-size:280px;"
             label="Circular (default)"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             Default MD3 — filled circle on select, ring on today
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="day-shape-square"
             variant="docked"
             style="max-inline-size:280px;"
             label="Square corners"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             <code>--md-button-container-shape: corner-none</code> on selected +
             today
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="day-shape-pill"
             variant="docked"
             style="max-inline-size:280px;"
             label="Pill selected"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             <code>--md-button-container-shape: corner-full</code> on selected
             day
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="day-shape-rounded"
             variant="docked"
             style="max-inline-size:280px;"
             label="Rounded 12px"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             12px radius on selected + today via <code>::part()</code>
           </p>
@@ -1961,19 +1961,19 @@ export const CSSParts: Story = {
       <p style="${HEADING}">::part(field) — trigger field + icon color var</p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="parts-field"
             label="Custom field"
             value="2025-06-15"
             supporting-text="MM/DD/YYYY"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
-            Outline + label via nested <code>md-text-field</code> vars on
+            Outline + label via nested <code>awc-text-field</code> vars on
             <code>::part(field)</code>
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="parts-leading-icon"
             label="Leading icon part"
             value="2025-06-15"
@@ -1981,7 +1981,7 @@ export const CSSParts: Story = {
             <span slot="leading-icon" class="material-symbols-outlined"
               >event</span
             >
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">
             <code>--md-date-picker-icon-color</code> — slotted leading icon +
             trailing toggle
@@ -1992,22 +1992,22 @@ export const CSSParts: Story = {
       <p style="${HEADING}">::part(header) / ::part(panel) — backgrounds</p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="parts-header"
             label="Header gradient"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             <code>::part(header)</code>, <code>::part(headline)</code>,
             <code>::part(supporting)</code>
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             class="parts-panel"
             label="Panel gradient"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             <code>::part(panel)</code> — dialog / docked popup surface
           </p>
@@ -2018,24 +2018,24 @@ export const CSSParts: Story = {
         ::part(calendar-button) / ::part(prev-button) / ::part(next-button)
       </p>
       <div style="${ROW}">
-        <md-date-picker
+        <awc-date-picker
           class="parts-nav"
           label="Nav parts"
           value="2025-06-15"
-        ></md-date-picker>
+        ></awc-date-picker>
       </div>
 
       <p style="${HEADING}">
         ::part(prev-month-button) / ::part(menu-caret) — docked nav
       </p>
       <div style="${ROW}">
-        <md-date-picker
+        <awc-date-picker
           class="parts-docked-nav"
           variant="docked"
           style="max-inline-size:280px;"
           label="Docked nav"
           value="2025-08-17"
-        ></md-date-picker>
+        ></awc-date-picker>
       </div>
 
       <p style="${HEADING}">
@@ -2044,33 +2044,33 @@ export const CSSParts: Story = {
       </p>
       <p style="${CAPTION}; margin-block-end:12px;">${OPEN_HINT}</p>
       <div style="${ROW}">
-        <md-date-picker
+        <awc-date-picker
           class="parts-days"
           variant="docked"
           style="max-inline-size:280px;"
           label="Day cell colors"
           value="2025-06-15"
-        ></md-date-picker>
+        ></awc-date-picker>
       </div>
 
       <p style="${HEADING}">::part(cancel-button) / ::part(ok-button)</p>
       <div style="${ROW}">
-        <md-date-picker
+        <awc-date-picker
           class="parts-actions"
           label="Actions"
           value="2025-06-15"
-        ></md-date-picker>
+        ></awc-date-picker>
       </div>
 
       <p style="${HEADING}">
         ::part(mode-toggle) — calendar / text-input switch
       </p>
       <div style="${ROW}">
-        <md-date-picker
+        <awc-date-picker
           class="parts-toggle"
           label="Mode toggle"
           value="2025-06-15"
-        ></md-date-picker>
+        ></awc-date-picker>
       </div>
 
       <p
@@ -2101,14 +2101,14 @@ export const Slots: Story = {
     docs: {
       source: {
         code: `<!-- Calendar trigger icon — prop shorthand -->
-<md-date-picker label="Schedule" calendar-icon="schedule" value="2025-06-15"></md-date-picker>
+<awc-date-picker label="Schedule" calendar-icon="schedule" value="2025-06-15"></awc-date-picker>
 
 <!-- Calendar trigger icon — custom SVG via slot (overrides prop) -->
-<md-date-picker label="Event date" value="2025-06-15">
+<awc-date-picker label="Event date" value="2025-06-15">
   <svg slot="calendar-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
     <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/>
   </svg>
-</md-date-picker>`,
+</awc-date-picker>`,
       },
     },
   },
@@ -2145,11 +2145,11 @@ export const Slots: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             label="Default trigger"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}">
             Built-in <code>calendar_today</code> trailing toggle
           </p>
@@ -2161,33 +2161,33 @@ export const Slots: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             class="slot-icon-event"
             label="Event"
             calendar-icon="event"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}"><code>calendar-icon="event"</code></p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             class="slot-icon-clock"
             label="Today"
             calendar-icon="today"
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}"><code>calendar-icon="today"</code></p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             class="slot-icon-fa"
             label="Schedule"
             calendar-icon="schedule"
             value="2025-09-01"
-          ></md-date-picker>
+          ></awc-date-picker>
           <p style="${CAPTION}"><code>calendar-icon="schedule"</code></p>
         </div>
       </div>
@@ -2197,7 +2197,7 @@ export const Slots: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             class="slot-icon-star"
             label="Star (SVG)"
@@ -2215,11 +2215,11 @@ export const Slots: Story = {
                 d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
               />
             </svg>
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">Gold star SVG</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             class="slot-icon-emoji"
             label="Calendar (emoji)"
@@ -2231,11 +2231,11 @@ export const Slots: Story = {
               aria-hidden="true"
               >📅</span
             >
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">Calendar emoji 📅</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             class="slot-icon-heart"
             label="Favorite (SVG)"
@@ -2253,11 +2253,11 @@ export const Slots: Story = {
                 d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
               />
             </svg>
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">Heart SVG</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             class="slot-icon-clock"
             label="Schedule (clock)"
@@ -2275,11 +2275,11 @@ export const Slots: Story = {
                 d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"
               />
             </svg>
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">Clock SVG</p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             class="slot-icon-fa"
             label="FontAwesome-style"
@@ -2291,7 +2291,7 @@ export const Slots: Story = {
               aria-hidden="true"
               >⏰</i
             >
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">Icon-font / emoji — any inline element works</p>
         </div>
       </div>
@@ -2303,7 +2303,7 @@ export const Slots: Story = {
       </p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             class="slot-icon-cake"
             label="Leading only"
@@ -2312,14 +2312,14 @@ export const Slots: Story = {
             <span slot="leading-icon" class="material-symbols-outlined"
               >cake</span
             >
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">
             Leading <code>cake</code> + default trailing
             <code>calendar_today</code>
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             class="slot-icon-schedule"
             label="Trigger only"
@@ -2337,14 +2337,14 @@ export const Slots: Story = {
                 d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"
               />
             </svg>
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">
             No leading icon · custom event/schedule SVG via
             <code>slot="calendar-icon"</code>
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             class="slot-icon-event"
             label="Both icons"
@@ -2365,7 +2365,7 @@ export const Slots: Story = {
                 d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"
               />
             </svg>
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">
             Leading <code>cake</code> + custom clock SVG trigger
           </p>
@@ -2378,7 +2378,7 @@ export const Slots: Story = {
       <p style="${CAPTION}; margin-block-end:12px;">${SLOT_OPEN_HINT}</p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             label="Custom header"
             value="2025-06-15"
@@ -2389,13 +2389,13 @@ export const Slots: Story = {
             >
               Pick your date ✨
             </div>
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">
             Closed field — click calendar icon to preview
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             label="Custom header preview"
             value="2025-06-15"
@@ -2406,7 +2406,7 @@ export const Slots: Story = {
             >
               Pick your date ✨
             </div>
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">
             Same slotted header — click the calendar icon to preview (see
             ModalInputOpen story for a pre-opened panel)
@@ -2420,7 +2420,7 @@ export const Slots: Story = {
       <p style="${CAPTION}; margin-block-end:12px;">${SLOT_OPEN_HINT}</p>
       <div style="${ROW}">
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             label="Custom actions"
             value="2025-06-15"
@@ -2429,16 +2429,16 @@ export const Slots: Story = {
               slot="actions"
               style="display:flex; gap:8px; justify-content:flex-end; padding:8px 12px 12px;"
             >
-              <md-button variant="text">Skip</md-button>
-              <md-button variant="filled" icon="check">Confirm</md-button>
+              <awc-button variant="text">Skip</awc-button>
+              <awc-button variant="filled" icon="check">Confirm</awc-button>
             </div>
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">
             Closed field — click calendar icon to preview
           </p>
         </div>
         <div style="${DEMO_COL}">
-          <md-date-picker
+          <awc-date-picker
             variant="modal-input"
             label="Custom actions preview"
             value="2025-06-15"
@@ -2447,10 +2447,10 @@ export const Slots: Story = {
               slot="actions"
               style="display:flex; gap:8px; justify-content:flex-end; padding:8px 12px 12px;"
             >
-              <md-button variant="text">Skip</md-button>
-              <md-button variant="filled" icon="check">Confirm</md-button>
+              <awc-button variant="text">Skip</awc-button>
+              <awc-button variant="filled" icon="check">Confirm</awc-button>
             </div>
-          </md-date-picker>
+          </awc-date-picker>
           <p style="${CAPTION}">
             Same slotted actions — click the calendar icon to preview (see
             ModalInputOpen story for a pre-opened panel)
@@ -2520,12 +2520,12 @@ export const Uncontrolled: Story = {
           >
             Uncontrolled — picker owns <code>value</code> and <code>open</code>
           </h3>
-          <md-date-picker
+          <awc-date-picker
             id="uncontrolled-date-picker"
             variant="modal-input"
             label="Event date"
             headline="Select date"
-          ></md-date-picker>
+          ></awc-date-picker>
         </div>
 
         <div style="display: flex; flex-wrap: wrap; gap: 8px;">
@@ -2646,7 +2646,7 @@ export const Controlled: Story = {
           >
             Controlled — parent owns <code>value</code> and <code>open</code>
           </h3>
-          <md-date-picker
+          <awc-date-picker
             id="controlled-date-picker"
             variant="modal-input"
             label="Appointment"
@@ -2658,7 +2658,7 @@ export const Controlled: Story = {
             @mdOpen=${handleOpen}
             @mdClose=${handleClose}
             @mdCancel=${handleCancel}
-          ></md-date-picker>
+          ></awc-date-picker>
         </div>
 
         <div>
@@ -2835,10 +2835,10 @@ export const Accessibility: Story = {
         <li>PageUp / PageDown change month (Shift = year)</li>
         <li>Enter / Space select; Escape dismisses</li>
       </ul>
-      <md-date-picker
+      <awc-date-picker
         label="Try keyboard nav"
         value="2025-06-15"
-      ></md-date-picker>
+      ></awc-date-picker>
     </div>
   `,
 };
@@ -2922,14 +2922,14 @@ export const Responsiveness: Story = {
                 style="inline-size: ${vp.width}; max-inline-size: 100%;"
               >
                 <div class="dp-resp-form">
-                  <md-date-picker
+                  <awc-date-picker
                     label=${t(globals.locale, "date-picker.check-in")}
                     value="2025-06-15"
-                  ></md-date-picker>
-                  <md-date-picker
+                  ></awc-date-picker>
+                  <awc-date-picker
                     label=${t(globals.locale, "date-picker.check-out")}
                     value="2025-06-22"
-                  ></md-date-picker>
+                  ></awc-date-picker>
                 </div>
               </div>
             </div>
@@ -2958,16 +2958,16 @@ export const Responsiveness: Story = {
                 style="inline-size: ${vp.width}; max-inline-size: 100%; container-type: inline-size;"
               >
                 <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-                  <md-date-picker
+                  <awc-date-picker
                     label=${t(globals.locale, "date-picker.start-date")}
                     value="2025-01-01"
                     style="flex: 1 1 200px; min-inline-size: 0;"
-                  ></md-date-picker>
-                  <md-date-picker
+                  ></awc-date-picker>
+                  <awc-date-picker
                     label=${t(globals.locale, "date-picker.end-date")}
                     value="2025-12-31"
                     style="flex: 1 1 200px; min-inline-size: 0;"
-                  ></md-date-picker>
+                  ></awc-date-picker>
                 </div>
               </div>
             </div>
@@ -2983,10 +2983,10 @@ export const Responsiveness: Story = {
           Drag the bottom-right corner to see the trigger adapt.
         </p>
         <div class="dp-resp-vp dp-resp-live">
-          <md-date-picker
+          <awc-date-picker
             label=${t(globals.locale, "date-picker.event-date")}
             value="2025-06-15"
-          ></md-date-picker>
+          ></awc-date-picker>
         </div>
       </section>
     </div>
@@ -2999,12 +2999,12 @@ export const ImperativeMethods: Story = {
   parameters: { controls: { disable: true } },
   render: () => html`
     <div style="padding: 24px;">
-      <md-date-picker
+      <awc-date-picker
         id="imperative-dp"
         variant="modal-input"
         label="Date"
         value="2025-06-15"
-      ></md-date-picker>
+      ></awc-date-picker>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
@@ -3078,7 +3078,7 @@ export const ImperativeMethods: Story = {
       "focusInput() moves focus into the trigger text field",
       async () => {
         await api.focusInput();
-        const tf = picker.shadowRoot!.querySelector("md-text-field") as
+        const tf = picker.shadowRoot!.querySelector("awc-text-field") as
           | (HTMLElement & { shadowRoot: ShadowRoot })
           | null;
         expect(tf).toBeTruthy();
@@ -3096,12 +3096,12 @@ export const ModalYearGrid: Story = {
   parameters: { controls: { disable: true } },
   render: (_args, { viewMode }) => html`
     <div style="padding: 24px;">
-      <md-date-picker
+      <awc-date-picker
         variant="modal-input"
         label="Date"
         value="2025-06-15"
         ?open=${viewMode !== "docs"}
-      ></md-date-picker>
+      ></awc-date-picker>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
@@ -3194,13 +3194,13 @@ export const DockedNavigation: Story = {
   parameters: { controls: { disable: true } },
   render: (_args, { viewMode }) => html`
     <div style="padding: 24px; block-size: 620px;">
-      <md-date-picker
+      <awc-date-picker
         style="max-inline-size: 280px;"
         variant="docked"
         label="Date"
         value="2025-08-17"
         ?open=${viewMode !== "docs"}
-      ></md-date-picker>
+      ></awc-date-picker>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
@@ -3349,12 +3349,12 @@ export const KeyboardNavigation: Story = {
   parameters: { controls: { disable: true } },
   render: (_args, { viewMode }) => html`
     <div style="padding: 24px;">
-      <md-date-picker
+      <awc-date-picker
         variant="modal-input"
         label="Date"
         value="2025-06-15"
         ?open=${viewMode !== "docs"}
-      ></md-date-picker>
+      ></awc-date-picker>
     </div>
   `,
   play: async ({ canvasElement, step }) => {

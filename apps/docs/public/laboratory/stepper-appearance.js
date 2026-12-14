@@ -1,8 +1,8 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// md-stepper and md-step in the Laboratory: their typed hooks (the 22 --md-step-* hooks, which a stepper passes on to every
+// awc-stepper and awc-step in the Laboratory: their typed hooks (the 22 --md-step-* hooks, which a stepper passes on to every
 // step, plus --md-stepper-gap; field order follows the native initializers AWCStepperAppearance), the retained property
-// updates (every source property) and md-stepper's methods next(), prev(), goTo(index), reset().
+// updates (every source property) and awc-stepper's methods next(), prev(), goTo(index), reset().
 const st = (name, label, suffix, kind) => appearanceField('step', name, label, suffix, kind);
 export const STEP_APPEARANCE_FIELDS = Object.freeze([
   st('indicatorSize', 'Indicator size', 'indicator-size', 'length'), st('indicatorRing', 'Indicator ring', 'indicator-ring', 'length'),
@@ -35,10 +35,10 @@ const E = values => ({ enum: values });
 const DENSITY = E([0, -1, -2, -3, -4]);
 const S = 'string', N = 'number', B = 'boolean', I = 'index';
 export const STEPPER_PROPERTY_TYPES = Object.freeze({
-  'md-stepper': { orientation: E(['horizontal', 'vertical']), indicator: E(['numbered', 'dot']), variant: E(['default', 'mobile']), mode: E(['linear', 'non-linear']),
+  'awc-stepper': { orientation: E(['horizontal', 'vertical']), indicator: E(['numbered', 'dot']), variant: E(['default', 'mobile']), mode: E(['linear', 'non-linear']),
     active: I, autoComplete: B, nav: B, readonly: B, nextDisabled: B, loading: B, lazy: B, label: S, stepWord: S, ofWord: S, completedWord: S, currentWord: S,
     errorWord: S, optionalWord: S, nextLabel: S, backLabel: S, finishLabel: S, density: DENSITY },
-  'md-step': { label: S, description: S, completed: B, active: B, error: B, errorText: S, disabled: B, optional: B, editable: B, icon: S, completedIcon: S,
+  'awc-step': { label: S, description: S, completed: B, active: B, error: B, errorText: S, disabled: B, optional: B, editable: B, icon: S, completedIcon: S,
     errorIcon: S, accessibleName: S, hideActions: B, density: DENSITY },
 });
 export const STEPPER_UPDATE_PROPERTIES = Object.freeze(Object.fromEntries(Object.entries(STEPPER_PROPERTY_TYPES).map(([tag, types]) => [tag, Object.freeze(Object.keys(types))])));
@@ -57,7 +57,7 @@ export function validStepperUpdate(tag, key, value) {
 }
 
 // ---- methods with results -------------------------------------------------------------------------------------------
-export const STEPPER_METHODS = Object.freeze({ 'md-stepper': ['next', 'prev', 'goTo', 'reset'] });
+export const STEPPER_METHODS = Object.freeze({ 'awc-stepper': ['next', 'prev', 'goTo', 'reset'] });
 export const nativeStepperMethod = (tag, method) => Boolean(STEPPER_METHODS[tag]?.includes(method));
 /** goTo(index) takes one step index; next(), prev() and reset() take none. */
 export function stepperMethodArguments(tag, method, args) {

@@ -42,7 +42,7 @@ const tracks = computed(() =>
     : [],
 );
 
-/* See the note in the React build: `md-slider`'s detail is an OBJECT. */
+/* See the note in the React build: `awc-slider`'s detail is an OBJECT. */
 const sliderValue = (event: Event): number => {
   const raw = (event as CustomEvent<{ value: number }>).detail?.value;
   return Number.isFinite(raw) ? Number(raw) : 0;
@@ -77,7 +77,7 @@ const sliderValue = (event: Event): number => {
                  a horizontal one leaves its hit area and arrow keys
                  horizontal — a control that looks vertical and behaves
                  otherwise. -->
-            <md-slider
+            <awc-slider
               class="strip__fader"
               orientation="vertical"
               full-height
@@ -90,10 +90,10 @@ const sliderValue = (event: Event): number => {
             />
           </div>
 
-          <!-- Horizontal, because `md-meter` has no vertical orientation: it is
+          <!-- Horizontal, because `awc-meter` has no vertical orientation: it is
                linear or circular, and a linear one squeezed into a ten-pixel
                column reads as a smudge. Static, since nothing plays. -->
-          <md-meter
+          <awc-meter
             class="strip__meter"
             :value="Math.round(track.level * 100)"
             :min="0"
@@ -104,7 +104,7 @@ const sliderValue = (event: Event): number => {
 
           <Readouts :volume="track.volume" />
 
-          <md-slider
+          <awc-slider
             class="strip__pan"
             :min="-100"
             :max="100"
@@ -116,7 +116,7 @@ const sliderValue = (event: Event): number => {
           <Readouts :pan="track.pan" />
 
           <div class="strip__buttons">
-            <md-icon-button
+            <awc-icon-button
               class="strip__mute"
               :icon="muteIcon(player.audible.value.has(track.id))"
               size="sm"
@@ -129,7 +129,7 @@ const sliderValue = (event: Event): number => {
                 say(track.muted ? 'music.msg.unmuted' : 'music.msg.muted', { name: track.name });
               "
             />
-            <md-icon-button
+            <awc-icon-button
               class="strip__solo"
               icon="headphones"
               size="sm"

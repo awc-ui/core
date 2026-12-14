@@ -9,7 +9,7 @@
  *
  * Use `route.*` with Next's `<Link>`: it prefixes `basePath` itself, and
  * passing an already-prefixed path would double the segment. Use `withBase()`
- * for raw `href`s on custom elements (`md-breadcrumb-item`) and for
+ * for raw `href`s on custom elements (`awc-breadcrumb-item`) and for
  * `location.assign`, where nothing prefixes anything for us.
  *
  * `FRAMEWORKS` is re-exported straight from the kit and never restated. It was

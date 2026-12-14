@@ -1,7 +1,7 @@
 import SwiftUI
 import Observation
 
-/// The seven public md-radio hooks (`--md-radio-*`). Sizes are points (the state-layer hook is the density base:
+/// The seven public awc-radio hooks (`--md-radio-*`). Sizes are points (the state-layer hook is the density base:
 /// each rung trims 4, floor 24); colours are `#RRGGBB`/`#RRGGBBAA`.
 public struct AWCRadioAppearance: Equatable, Sendable {
     public let iconColor: String?, selectedIconColor: String?, iconSize: Double?, innerCircleSize: Double?
@@ -56,13 +56,13 @@ private struct AWCRadioPartAppearanceModifier: ViewModifier {
     func body(content: Content) -> some View { content.environment(\.awcRadioPartAppearance, inherited.merging(value)) }
 }
 public extension View {
-    /// Applies md-radio hook values to descendant radios.
+    /// Applies awc-radio hook values to descendant radios.
     func awcRadioAppearance(_ value: AWCRadioAppearance) -> some View { modifier(AWCRadioAppearanceModifier(value: value)) }
     /// Applies `::part(...)` styling to descendant radios.
     func awcRadioPartAppearance(_ value: AWCRadioPartAppearance) -> some View { modifier(AWCRadioPartAppearanceModifier(value: value)) }
 }
 
-/// Name-scoped radio groups of one native tree (the source's `md-radio[name]` in one root): registration order is
+/// Name-scoped radio groups of one native tree (the source's `awc-radio[name]` in one root): registration order is
 /// the arrow order; the checked member, the single roving tab stop and the group's `required` state derive from it.
 @MainActor @Observable final class AWCRadioGroups {
     private final class WeakStore { weak var value: AWCInteractionStore?; init(_ value: AWCInteractionStore) { self.value = value } }

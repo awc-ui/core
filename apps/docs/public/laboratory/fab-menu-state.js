@@ -1,6 +1,6 @@
 /** Retain committed state when a platform switch recreates the recipe. */
 export function setFabMenuOpen(state, open) {
-  if (state.selected?.tag !== 'md-fab-menu' || state.nativeScenario || typeof open !== 'boolean') return false;
+  if (state.selected?.tag !== 'awc-fab-menu' || state.nativeScenario || typeof open !== 'boolean') return false;
   const changed = state.props?.open !== open;
   state.props ||= {};
   state.props.open = open;
@@ -16,7 +16,7 @@ export function updateFabMenuState(state, events) {
   if (!['ios', 'android'].includes(state.platform)) return false;
   let open;
   for (const event of events) {
-    if (event.tag !== 'md-fab-menu' || event.nodeID !== 'component') continue;
+    if (event.tag !== 'awc-fab-menu' || event.nodeID !== 'component') continue;
     if (event.name === 'mdOpen') open = true;
     else if (event.name === 'mdClose') open = false;
   }

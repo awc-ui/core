@@ -31,7 +31,7 @@ import {
  * their own arrays disagree the first time one of them forgets the id
  * tie-break; two ports that call the same selector cannot.
  *
- * `md-table` SORTS NOTHING BY ITSELF. `sort-by` / `sort-order` are display
+ * `awc-table` SORTS NOTHING BY ITSELF. `sort-by` / `sort-order` are display
  * state and `mdSortChange` is a request — the three-state cycle
  * (asc → desc → off) reports `order: 'none'` with an empty column, which is
  * what the reset branch below is for.
@@ -54,7 +54,7 @@ import {
  * rows is a control that never has a second page to go to.
  *
  * The chip row's listener is DELEGATED: `mdSelect` bubbles and is composed, and
- * the retargeted `event.target` is the `md-chip` host carrying the `data-class`
+ * the retargeted `event.target` is the `awc-chip` host carrying the `data-class`
  * attribute — so one listener on the row replaces one per chip.
  */
 
@@ -107,13 +107,13 @@ interface FootTotals {
            bits.component.ts and these do not. -->
       <div class="row" (mdSelect)="onFacet($event)">
         @for (facet of facets; track facet.assetClass) {
-          <md-chip
+          <awc-chip
             [attr.data-class]="facet.assetClass"
             variant="filter"
             appearance="outlined"
             [attr.label]="t(facet.assetClassKey)"
             [attr.selected]="assetClass === facet.assetClass ? '' : null"
-          ></md-chip>
+          ></awc-chip>
         }
         <span class="muted">
           {{ t('wealth.common.showing', { shown: rows.length, total: all.length }) }}
@@ -123,8 +123,8 @@ interface FootTotals {
       @if (rows.length === 0) {
         <awc-empty-state [message]="t('wealth.empty.holdings')" [hint]="true" />
       } @else {
-        <md-table-container variant="outlined" class="table-host">
-          <md-table
+        <awc-table-container variant="outlined" class="table-host">
+          <awc-table
             [attr.label]="t('wealth.panel.holdings')"
             [attr.column-template]="layout.columns"
             [attr.min-width]="layout.minWidth"
@@ -134,90 +134,90 @@ interface FootTotals {
             [attr.sort-order]="sort.order"
             (mdSortChange)="onSortChange($event)"
           >
-            <md-table-head>
-              <!-- No active / order on the labels: md-table declares the
+            <awc-table-head>
+              <!-- No active / order on the labels: awc-table declares the
                    sort above and pushes both down into every label on sync, so
                    a value written here could only ever disagree with it. -->
-              <md-table-row rowgroup="head">
+              <awc-table-row rowgroup="head">
                 @for (column of columns; track column.label) {
-                  <md-table-cell head scope="col" [attr.numeric]="column.numeric ? '' : null">
+                  <awc-table-cell head scope="col" [attr.numeric]="column.numeric ? '' : null">
                     @if (column.key) {
-                      <md-table-sort-label
+                      <awc-table-sort-label
                         [attr.column]="column.key"
                         [attr.default-order]="isNumericKey(column.key) ? 'desc' : 'asc'"
                         [attr.icon-position]="column.numeric ? 'start' : 'end'"
                       >
                         {{ column.label }}
-                      </md-table-sort-label>
+                      </awc-table-sort-label>
                     } @else {
                       {{ column.label }}
                     }
-                  </md-table-cell>
+                  </awc-table-cell>
                 }
-              </md-table-row>
-            </md-table-head>
+              </awc-table-row>
+            </awc-table-head>
 
-            <md-table-body>
+            <awc-table-body>
               @for (position of rows; track position.id) {
-                <md-table-row [attr.value]="position.id">
-                  <md-table-cell>
+                <awc-table-row [attr.value]="position.id">
+                  <awc-table-cell>
                     <span class="strong">{{ position.ticker }}</span>
-                  </md-table-cell>
-                  <md-table-cell>{{ position.instrumentName }}</md-table-cell>
-                  <md-table-cell>
-                    <md-chip awcChip kind="assetClass" [value]="position.assetClass"></md-chip>
-                  </md-table-cell>
-                  <md-table-cell>{{ position.currency }}</md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell>{{ position.instrumentName }}</awc-table-cell>
+                  <awc-table-cell>
+                    <awc-chip awcChip kind="assetClass" [value]="position.assetClass"></awc-chip>
+                  </awc-table-cell>
+                  <awc-table-cell>{{ position.currency }}</awc-table-cell>
+                  <awc-table-cell numeric>
                     <span awcNum [value]="position.quantity"></span>
-                  </md-table-cell>
+                  </awc-table-cell>
                   <!-- The LOCAL price, in the instrument's own currency — the
                        EUR twin is the market-value column beside it. -->
-                  <md-table-cell numeric>
+                  <awc-table-cell numeric>
                     <span
                       awcMoney
                       [value]="position.price"
                       [currency]="position.currency"
                       [digits]="2"
                     ></span>
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <span awcMoney [value]="position.marketValueEur" [compact]="true"></span>
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <bdi awcSigned [value]="position.unrealisedPl" [compact]="true"></bdi>
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <bdi awcSigned [value]="position.unrealisedPlPct" kind="percent"></bdi>
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <span awcPercent [value]="position.weight" [digits]="1"></span>
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <bdi awcSigned [value]="position.dayChangePct" kind="percent"></bdi>
-                  </md-table-cell>
-                </md-table-row>
+                  </awc-table-cell>
+                </awc-table-row>
               }
-            </md-table-body>
+            </awc-table-body>
 
             @if (totals; as totals) {
-              <md-table-foot>
-                <md-table-row rowgroup="foot">
-                  <md-table-cell head scope="row" colspan="6">{{ t('wealth.common.total') }}</md-table-cell>
-                  <md-table-cell numeric>
+              <awc-table-foot>
+                <awc-table-row rowgroup="foot">
+                  <awc-table-cell head scope="row" colspan="6">{{ t('wealth.common.total') }}</awc-table-cell>
+                  <awc-table-cell numeric>
                     <span awcMoney [value]="totals.marketValue" [compact]="true"></span>
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <bdi awcSigned [value]="totals.unrealisedPl" [compact]="true"></bdi>
-                  </md-table-cell>
-                  <md-table-cell></md-table-cell>
-                  <md-table-cell></md-table-cell>
-                  <md-table-cell></md-table-cell>
-                </md-table-row>
-              </md-table-foot>
+                  </awc-table-cell>
+                  <awc-table-cell></awc-table-cell>
+                  <awc-table-cell></awc-table-cell>
+                  <awc-table-cell></awc-table-cell>
+                </awc-table-row>
+              </awc-table-foot>
             }
-          </md-table>
-        </md-table-container>
+          </awc-table>
+        </awc-table-container>
       }
     </div>
   `,

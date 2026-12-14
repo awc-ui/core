@@ -15,7 +15,7 @@ const getProductSeries = (locale: string | undefined) => [
 
 const meta: Meta = {
   title: 'Charts/Bar Chart',
-  component: 'md-bar-chart',
+  component: 'awc-bar-chart',
   tags: ['autodocs'],
   // Charts size fluidly to their container width (aspect-ratio driven); the
   // global 'centered' layout shrink-wraps the wrapper to the chart's minimum,
@@ -50,10 +50,10 @@ type BarChartEl = HTMLElement & {
   toDataURL: () => Promise<string>;
   getInstance: () => Promise<unknown | null>;
 };
-/** First `md-bar-chart` in the canvas — hydrated + with a live engine. */
+/** First `awc-bar-chart` in the canvas — hydrated + with a live engine. */
 const getChart = async (
   canvasElement: HTMLElement,
-  selector = 'md-bar-chart',
+  selector = 'awc-bar-chart',
 ): Promise<BarChartEl> => {
   const el = canvasElement.querySelector(selector) as BarChartEl;
   await waitFor(() => expect(el.classList.contains('hydrated')).toBe(true));
@@ -73,7 +73,7 @@ const getChart = async (
 export const Playground: Story = {
   render: (args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-bar-chart
+      <awc-bar-chart
         label="${t(globals.locale, 'barChart.salesByQuarter')}"
         layout=${args.layout}
         stack=${args.stack}
@@ -83,7 +83,7 @@ export const Playground: Story = {
         ?show-labels=${args.showLabels}
         .series=${getProductSeries(globals.locale)}
         .xAxis=${{ data: categories }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -92,10 +92,10 @@ export const Playground: Story = {
 export const Basic: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 560px;">
-      <md-bar-chart
+      <awc-bar-chart
         .series=${[{ label: t(globals.locale, 'barChart.visits'), data: [120, 200, 150, 80, 70, 110, 130] }]}
         .xAxis=${{ data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -104,11 +104,11 @@ export const Basic: Story = {
 export const Grouped: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-bar-chart
+      <awc-bar-chart
         label="Grouped (default)"
         .series=${getProductSeries(globals.locale)}
         .xAxis=${{ data: categories }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -117,12 +117,12 @@ export const Grouped: Story = {
 export const Stacked: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-bar-chart
+      <awc-bar-chart
         label="Stacked additively"
         stack="normal"
         .series=${getProductSeries(globals.locale)}
         .xAxis=${{ data: categories }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -131,12 +131,12 @@ export const Stacked: Story = {
 export const Percentage: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-bar-chart
+      <awc-bar-chart
         label="${t(globals.locale, 'barChart.shareOfTotal')}"
         stack="percentage"
         .series=${getProductSeries(globals.locale)}
         .xAxis=${{ data: categories }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -145,12 +145,12 @@ export const Percentage: Story = {
 export const Horizontal: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 640px;">
-      <md-bar-chart
+      <awc-bar-chart
         layout="horizontal"
         label="Horizontal layout (great for long labels)"
         .series=${[{ label: t(globals.locale, 'barChart.score'), data: [89, 76, 92, 68, 81] }]}
         .xAxis=${{ data: [t(globals.locale, 'barChart.performance'), t(globals.locale, 'barChart.accessibility'), t(globals.locale, 'barChart.bestPractices'), 'SEO', 'PWA'] }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -163,12 +163,12 @@ export const RoundedCorners: Story = {
         (cornerRadius) => html`
           <div>
             <p style="margin: 0 0 4px; font-size: 12px; opacity: 0.7;">cornerRadius=${cornerRadius}</p>
-            <md-bar-chart
+            <awc-bar-chart
               corner-radius=${cornerRadius}
               .series=${[{ label: 'value', data: [12, 18, 14, 22, 28, 24] }]}
               .xAxis=${{ data: ['A', 'B', 'C', 'D', 'E', 'F'] }}
               style="--md-bar-chart-aspect-ratio: 16 / 12;"
-            ></md-bar-chart>
+            ></awc-bar-chart>
           </div>
         `,
       )}
@@ -180,12 +180,12 @@ export const RoundedCorners: Story = {
 export const WithDataLabels: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 640px;">
-      <md-bar-chart
+      <awc-bar-chart
         show-labels
         label="Inline data labels"
         .series=${[{ label: t(globals.locale, 'barChart.score'), data: [82, 91, 67, 88, 75] }]}
         .xAxis=${{ data: ['Q1', 'Q2', 'Q3', 'Q4', 'Q1'] }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -194,14 +194,14 @@ export const WithDataLabels: Story = {
 export const CustomColors: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 640px;">
-      <md-bar-chart
+      <awc-bar-chart
         label="Per-series colours"
         .series=${[
           { label: t(globals.locale, 'barChart.good'), data: [40, 50, 60, 70], color: '#43a047' },
           { label: t(globals.locale, 'barChart.bad'), data: [20, 15, 25, 10], color: '#e53935' },
         ]}
         .xAxis=${{ data: categories }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -213,10 +213,10 @@ export const DarkTheme: Story = {
       data-theme="dark"
       style="background: var(--md-sys-color-surface); padding: 16px; border-radius: 16px; max-width: 640px;"
     >
-      <md-bar-chart
+      <awc-bar-chart
         .series=${getProductSeries(globals.locale)}
         .xAxis=${{ data: categories }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -232,12 +232,12 @@ export const CustomCSS: Story = {
       }
     </style>
     <div style="max-width: 640px;">
-      <md-bar-chart
+      <awc-bar-chart
         class="surface-card"
         label="Inside a surface card"
         .series=${getProductSeries(globals.locale)}
         .xAxis=${{ data: categories }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -252,7 +252,7 @@ export const CustomCSS: Story = {
 export const SeriesColorFormats: Story = {
   render: () => html`
     <div style="max-width: 640px;">
-      <md-bar-chart
+      <awc-bar-chart
         label="Series colour formats"
         .series=${[
           { label: 'Hex', data: [40, 50, 60, 70], color: '#43a047' },
@@ -261,7 +261,7 @@ export const SeriesColorFormats: Story = {
           { label: 'Named', data: [30, 25, 35, 20], color: 'red' },
         ]}
         .xAxis=${{ data: categories }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: async ({ canvasElement }) => {
@@ -295,7 +295,7 @@ export const GroupedHorizontal: Story = {
     const year = (y: number) => t(globals.locale, 'barChart.year').replace('%y%', String(y));
     return html`
       <div style="max-width: 760px;">
-        <md-bar-chart
+        <awc-bar-chart
           style="height: 460px;"
           locale=${globals.locale}
           layout="horizontal"
@@ -319,7 +319,7 @@ export const GroupedHorizontal: Story = {
             ],
           }}
           .yAxis=${{ label: t(globals.locale, 'barChart.popAxis') }}
-        ></md-bar-chart>
+        ></awc-bar-chart>
       </div>
     `;
   },
@@ -343,7 +343,7 @@ export const ColumnChart: Story = {
       v >= 1000 ? `${(v / 1000).toLocaleString(globals.locale)}k` : v.toLocaleString(globals.locale);
     return html`
       <div style="max-width: 780px;">
-        <md-bar-chart
+        <awc-bar-chart
           style="height: 440px;"
           locale=${globals.locale}
           label=${t(globals.locale, 'barChart.cropTitle')}
@@ -364,7 +364,7 @@ export const ColumnChart: Story = {
             ],
           }}
           .yAxis=${{ label: t(globals.locale, 'barChart.cropAxis'), valueFormatter: (v: number) => thousands(v) }}
-        ></md-bar-chart>
+        ></awc-bar-chart>
       </div>
     `;
   },
@@ -512,7 +512,7 @@ export const BarRace: Story = {
           <span class="bar-race-year" ${ref((el) => (yearEl = el as HTMLElement))}>${FIRST}</span>
           <span class="bar-race-total" ${ref((el) => (totalEl = el as HTMLElement))}></span>
         </div>
-        <md-bar-chart
+        <awc-bar-chart
           style="height: 420px;"
           locale=${globals.locale}
           layout="horizontal"
@@ -528,9 +528,9 @@ export const BarRace: Story = {
             chartEl = el as typeof chartEl;
             if (chartEl) apply();
           })}
-        ></md-bar-chart>
+        ></awc-bar-chart>
         <div style="display:flex; align-items:center; gap:16px; margin-top:12px;">
-          <md-icon-button
+          <awc-icon-button
             class="bar-race-play"
             variant="filled"
             shape="round"
@@ -538,8 +538,8 @@ export const BarRace: Story = {
             aria-label=${t(globals.locale, 'barChart.racePlay')}
             ${ref((el) => (btnEl = el as typeof btnEl))}
             @click=${() => (raf ? stop() : play())}
-          ></md-icon-button>
-          <md-slider
+          ></awc-icon-button>
+          <awc-slider
             min=${FIRST}
             max=${LAST}
             step="0.1"
@@ -558,7 +558,7 @@ export const BarRace: Story = {
               progress = Number((e.target as HTMLInputElement).value);
               apply();
             }}
-          ></md-slider>
+          ></awc-slider>
         </div>
       </div>
     `;
@@ -584,7 +584,7 @@ export const StackedAndGrouped: Story = {
   args: { stack: 'normal' },
   render: (_args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-bar-chart
+      <awc-bar-chart
         style="height: 420px;"
         locale=${globals.locale}
         stack="normal"
@@ -607,7 +607,7 @@ export const StackedAndGrouped: Story = {
           ],
         }}
         .yAxis=${{ label: t(globals.locale, 'barChart.fruitAxis') }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -637,7 +637,7 @@ const shortMonths = (locale: string | undefined) => {
 export const ColumnRange: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 760px;">
-      <md-bar-chart
+      <awc-bar-chart
         style="height: 460px;"
         locale=${globals.locale}
         layout="horizontal"
@@ -669,7 +669,7 @@ export const ColumnRange: Story = {
         .yAxis=${{ label: t(globals.locale, 'barChart.tempAxis') }}
         .valueFormatter=${(v: number | null | undefined) =>
           typeof v === 'number' ? `${v.toLocaleString(globals.locale, { maximumFractionDigits: 1 })}°` : ''}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -710,7 +710,7 @@ const LABOUR = [
 export const Variwide: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 820px;">
-      <md-bar-chart
+      <awc-bar-chart
         style="height: 440px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'barChart.variwideTitle')}
@@ -740,7 +740,7 @@ export const Variwide: Story = {
           el.append(head, body);
           return el;
         }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -778,7 +778,7 @@ export const NegativeValues: Story = {
   args: { showLabels: true },
   render: (_args, { globals }) => html`
     <div style="max-width: 900px;">
-      <md-bar-chart
+      <awc-bar-chart
         style="height: 440px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'barChart.balanceTitle')}
@@ -803,7 +803,7 @@ export const NegativeValues: Story = {
           typeof v === 'number'
             ? `${v > 0 ? '+' : ''}${v.toLocaleString(globals.locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%`
             : ''}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -827,7 +827,7 @@ export const StackedWithTotals: Story = {
   args: { stack: 'normal', showLabels: true },
   render: (_args, { globals }) => html`
     <div style="max-width: 780px;">
-      <md-bar-chart
+      <awc-bar-chart
         style="height: 460px;"
         locale=${globals.locale}
         stack="normal"
@@ -852,7 +852,7 @@ export const StackedWithTotals: Story = {
           ],
         }}
         .yAxis=${{ label: t(globals.locale, 'barChart.medals') }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -873,7 +873,7 @@ export const PercentageStacked: Story = {
   args: { stack: 'percentage', showLabels: true },
   render: (_args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-bar-chart
+      <awc-bar-chart
         style="height: 460px;"
         locale=${globals.locale}
         stack="percentage"
@@ -892,7 +892,7 @@ export const PercentageStacked: Story = {
         ]}
         .xAxis=${{ data: ['2019', '2020', '2021'] }}
         .yAxis=${{ label: t(globals.locale, 'barChart.percent') }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -912,7 +912,7 @@ export const StackedBar: Story = {
   args: { layout: 'horizontal', stack: 'percentage', showLabels: true },
   render: (_args, { globals }) => html`
     <div style="max-width: 860px;">
-      <md-bar-chart
+      <awc-bar-chart
         style="height: 400px;"
         locale=${globals.locale}
         layout="horizontal"
@@ -937,7 +937,7 @@ export const StackedBar: Story = {
             t(globals.locale, 'barChart.qRecommend'),
           ],
         }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -959,7 +959,7 @@ export const StackedBar: Story = {
 export const RotatedLabels: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 760px;">
-      <md-bar-chart
+      <awc-bar-chart
         style="height: 440px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'barChart.citiesTitle')}
@@ -988,7 +988,7 @@ export const RotatedLabels: Story = {
           ],
         }}
         .yAxis=${{ label: t(globals.locale, 'barChart.population') }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1058,7 +1058,7 @@ const POPULATION_TREE: DrillNode[] = [
  * the swap would render un-animated and the drill would arm itself for whatever
  * change came after.
  *
- * The trail is a real `md-breadcrumbs`, so the whole path stays reachable
+ * The trail is a real `awc-breadcrumbs`, so the whole path stays reachable
  * rather than only the step immediately above. The path is held as i18n KEYS,
  * not as the rendered labels, so switching locale mid-drill doesn't strand it.
  */
@@ -1090,7 +1090,7 @@ export const DrillDown: Story = {
       trailEl.innerHTML = crumbs
         .map(
           (label, i) =>
-            `<md-breadcrumb-item href="#" ${i === crumbs.length - 1 ? 'current' : ''}>${label}</md-breadcrumb-item>`,
+            `<awc-breadcrumb-item href="#" ${i === crumbs.length - 1 ? 'current' : ''}>${label}</awc-breadcrumb-item>`,
         )
         .join('');
     };
@@ -1115,7 +1115,7 @@ export const DrillDown: Story = {
 
     return html`
       <div style="max-width: 780px;">
-        <md-breadcrumbs
+        <awc-breadcrumbs
           separator="›"
           aria-label=${t(globals.locale, 'barChart.drillTrail')}
           style="display:block; margin-bottom:8px; min-height:32px;"
@@ -1127,8 +1127,8 @@ export const DrillDown: Story = {
             e.preventDefault();
             upTo(e.detail.itemIndex);
           }}
-        ></md-breadcrumbs>
-        <md-bar-chart
+        ></awc-breadcrumbs>
+        <awc-bar-chart
           style="height: 420px;"
           locale=${globals.locale}
           label=${t(globals.locale, 'barChart.drillTitle')}
@@ -1142,7 +1142,7 @@ export const DrillDown: Story = {
             chartEl = el as typeof chartEl;
             if (el) requestAnimationFrame(apply);
           })}
-        ></md-bar-chart>
+        ></awc-bar-chart>
       </div>
     `;
   },
@@ -1181,7 +1181,7 @@ export const PopulationPyramid: Story = {
         : '';
     return html`
       <div style="max-width: 900px;">
-        <md-bar-chart
+        <awc-bar-chart
           style="height: 560px;"
           locale=${globals.locale}
           layout="horizontal"
@@ -1199,7 +1199,7 @@ export const PopulationPyramid: Story = {
           .xAxis=${{ data: PYRAMID_AGES, label: t(globals.locale, 'barChart.ageGroup'), mirrorLabels: true }}
           .yAxis=${{ label: t(globals.locale, 'barChart.pyramidAxis'), valueFormatter: pct }}
           .valueFormatter=${pct}
-        ></md-bar-chart>
+        ></awc-bar-chart>
       </div>
     `;
   },
@@ -1225,7 +1225,7 @@ export const FixedPlacement: Story = {
   parameters: { controls: { disable: true } },
   render: (_args, { globals }) => html`
     <div style="max-width: 820px;">
-      <md-bar-chart
+      <awc-bar-chart
         style="height: 440px;"
         locale=${globals.locale}
         label=${t(globals.locale, 'barChart.climateTitle')}
@@ -1258,7 +1258,7 @@ export const FixedPlacement: Story = {
           label: t(globals.locale, 'barChart.temperature'),
           valueFormatter: (v: number) => `${v}°`,
         }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1320,7 +1320,7 @@ export const ColumnComparison: Story = {
     return html`
       <div style="max-width: 780px;">
         <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
-          <md-segmented-button-set
+          <awc-segmented-button-set
             aria-label=${t(globals.locale, 'barChart.compareYear')}
             @mdChange=${(e: CustomEvent<string[]>) => {
               year = e.detail[0] ?? year;
@@ -1329,11 +1329,11 @@ export const ColumnComparison: Story = {
           >
             ${years.map(
               (y) =>
-                html`<md-segmented-button value=${y} label=${y} ?selected=${y === year}></md-segmented-button>`,
+                html`<awc-segmented-button value=${y} label=${y} ?selected=${y === year}></awc-segmented-button>`,
             )}
-          </md-segmented-button-set>
+          </awc-segmented-button-set>
         </div>
-        <md-bar-chart
+        <awc-bar-chart
           style="height: 420px;"
           locale=${globals.locale}
           label=${t(globals.locale, 'barChart.compareTitle')}
@@ -1347,7 +1347,7 @@ export const ColumnComparison: Story = {
             chartEl = el as typeof chartEl;
             if (el) requestAnimationFrame(apply);
           })}
-        ></md-bar-chart>
+        ></awc-bar-chart>
       </div>
     `;
   },
@@ -1407,7 +1407,7 @@ export const ForceChart: Story = {
           <span>${t(globals.locale, 'barChart.forceMin')}: ${total(-1)}</span>
           <span>${t(globals.locale, 'barChart.forceMax')}: ${total(1)}</span>
         </div>
-        <md-bar-chart
+        <awc-bar-chart
           style="height: 170px;"
           locale=${globals.locale}
           layout="horizontal"
@@ -1427,7 +1427,7 @@ export const ForceChart: Story = {
           }))}
           .xAxis=${{ data: [t(globals.locale, 'barChart.force')], hidden: true, axisLine: false }}
           .yAxis=${{ hideTicks: true, axisLine: false }}
-        ></md-bar-chart>
+        ></awc-bar-chart>
       </div>
     `;
   },
@@ -1457,7 +1457,7 @@ export const RadialBars: Story = {
   args: { stack: 'normal' },
   render: (_args, { globals }) => html`
     <div style="max-width: 620px;">
-      <md-bar-chart
+      <awc-bar-chart
         style="height: 540px;"
         locale=${globals.locale}
         polar
@@ -1483,7 +1483,7 @@ export const RadialBars: Story = {
             t(globals.locale, 'barChart.china'),
           ],
         }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1499,7 +1499,7 @@ export const RadialBars: Story = {
 export const AxisBreaks: Story = {
   render: () => html`
     <div style="max-width: 640px;">
-      <md-bar-chart
+      <awc-bar-chart
         label="Budget by department"
         subtitle="An axis break keeps the small departments readable next to the outlier"
         show-labels
@@ -1507,7 +1507,7 @@ export const AxisBreaks: Story = {
         .series=${[{ label: 'Spend ($k)', color: '#6750A4', data: [42, 55, 38, 1200, 61, 47] }]}
         .xAxis=${{ data: ['Design', 'Eng', 'Sales', 'Infra', 'Support', 'Ops'] }}
         .yAxis=${{ label: 'Spend ($k)', breaks: 'auto' }}
-      ></md-bar-chart>
+      ></awc-bar-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1527,14 +1527,14 @@ export const Zoom: Story = {
     const data = Array.from({ length: 30 }, (_, i) => Math.round(70 + 45 * Math.sin(i / 3.2) + (i % 4) * 9));
     return html`
       <div style="max-width: 760px;">
-        <md-bar-chart
+        <awc-bar-chart
           label="Daily active users"
           subtitle="Drag across the plot to zoom, or use the slider below — double-click to reset"
           zoom="both"
           corner-radius="4"
           .series=${[{ label: 'DAU', color: '#6750A4', data }]}
           .xAxis=${{ data: days }}
-        ></md-bar-chart>
+        ></awc-bar-chart>
       </div>
     `;
   },

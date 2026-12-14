@@ -1,5 +1,5 @@
 {
-  "tag": "md-number-field",
+  "tag": "awc-number-field",
   "title": "Number Field",
   "slug": "number-field",
   "category": "Text Inputs",
@@ -283,7 +283,7 @@
   "cssParts": [
     {
       "name": "field",
-      "description": "Inner md-text-field"
+      "description": "Inner awc-text-field"
     }
   ],
   "cssCustomProps": [
@@ -309,8 +309,8 @@
     }
   ],
   "dependencies": [
-    "md-icon-button",
-    "md-text-field"
+    "awc-icon-button",
+    "awc-text-field"
   ],
   "dataTypes": [],
   "callableProps": [],

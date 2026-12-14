@@ -26,7 +26,7 @@ import { attrs, html, raw } from './html.mjs';
 import { prop } from './props.mjs';
 
 /**
- * @param {string} tag one of md-bar-chart / md-line-chart / md-area-chart
+ * @param {string} tag one of awc-bar-chart / awc-line-chart / awc-area-chart
  * @param {object} options
  *   `series`     — plotted data, serialised into the attribute
  *   `config`     — { xAxis, yAxis, yAxes, format, axisFormats } for the client
@@ -40,9 +40,9 @@ function chart(tag, { series, config = {}, attributes = {} }) {
   })}></${raw(tag)}>`;
 }
 
-export const barChart = (options) => chart('md-bar-chart', options);
-export const lineChart = (options) => chart('md-line-chart', options);
-export const areaChart = (options) => chart('md-area-chart', options);
+export const barChart = (options) => chart('awc-bar-chart', options);
+export const lineChart = (options) => chart('awc-line-chart', options);
+export const areaChart = (options) => chart('awc-area-chart', options);
 
 /**
  * The KPI-tile sparkline. `labels` and `data` are both structured; `format`
@@ -50,14 +50,14 @@ export const areaChart = (options) => chart('md-area-chart', options);
  * is a closure too.
  */
 export function sparkline({ data, labels, format = 'currency', attributes = {} }) {
-  return html`<md-sparkline${attrs({
+  return html`<awc-sparkline${attrs({
     data: prop(data),
     labels: prop(labels),
     'data-chart': JSON.stringify({ format }),
     ...attributes,
-  })}></md-sparkline>`;
+  })}></awc-sparkline>`;
 }
 
 export function organizationChart({ nodes, attributes = {} }) {
-  return html`<md-organization-chart${attrs({ nodes: prop(nodes), ...attributes })}></md-organization-chart>`;
+  return html`<awc-organization-chart${attrs({ nodes: prop(nodes), ...attributes })}></awc-organization-chart>`;
 }

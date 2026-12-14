@@ -56,7 +56,7 @@
          component that fills a glyph does so through
          `font-variation-settings: 'FILL' 1`, and against a static face that
          declaration is inert: the glyph stays an outline and only its colour
-         changes. `md-rating` was the visible casualty — clicking three stars set
+         changes. `awc-rating` was the visible casualty — clicking three stars set
          `value` to 3 and the label to "3 of 5" while the stars stayed hollow,
          which reads exactly like a broken control.
 
@@ -80,7 +80,7 @@
 
          Vue chooses per binding whether to write a DOM property or an HTML
          attribute on a custom element, and the test is `key in el`. If
-         `md-chip` is already DEFINED when Vue creates it, `variant` and `icon`
+         `awc-chip` is already DEFINED when Vue creates it, `variant` and `icon`
          are on the instance, so Vue writes properties and no attribute is ever
          set; if it is not yet defined, Vue writes attributes and Stencil reads
          them on upgrade. Both produce the same rendering — but only the second

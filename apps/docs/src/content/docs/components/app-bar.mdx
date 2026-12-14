@@ -17,20 +17,20 @@ number of trailing actions — in `small` / `medium` / `large` heights, plus a
 dedicated `search` variant for apps where search is the primary global function.
 
 <ComponentDemo
-  html={`<md-app-bar headline="Inbox" subtitle="12 unread" leading-icon="menu" leading-icon-label="Open navigation">
-  <md-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search"></md-icon-button>
-  <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-</md-app-bar>`}
+  html={`<awc-app-bar headline="Inbox" subtitle="12 unread" leading-icon="menu" leading-icon-label="Open navigation">
+  <awc-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search"></awc-icon-button>
+  <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+</awc-app-bar>`}
   label="Live preview"
   storyId="navigation-app-bar--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-app-bar" example="" />
+<ComponentSetup tag="awc-app-bar" example="" />
 
 :::note[The bar reports, it does not navigate]
-`md-app-bar` renders a header and emits events. It never opens a drawer,
+`awc-app-bar` renders a header and emits events. It never opens a drawer,
 routes, runs a search, or watches the scroll position — every one of those is
 your wiring. The prop it looks most likely to own, [`scrolled`](#scrolled-state),
 is one you set.
@@ -47,12 +47,12 @@ is one you set.
 
 | Situation | Use instead |
 |---|---|
-| Local, page-specific action clusters | [`md-toolbar`](/components/toolbar/) |
-| Top-level destinations | [`md-navigation-bar`](/components/navigation-bar/) / [`md-navigation-rail`](/components/navigation-rail/) |
-| Sibling views inside a screen | [`md-tabs`](/components/tabs/) |
-| Search scoped to one view | [`md-search`](/components/search/) |
-| Where-am-I hierarchy | [`md-breadcrumbs`](/components/breadcrumbs/) |
-| A row of related actions | [`md-button-group`](/components/button-group/) |
+| Local, page-specific action clusters | [`awc-toolbar`](/components/toolbar/) |
+| Top-level destinations | [`awc-navigation-bar`](/components/navigation-bar/) / [`awc-navigation-rail`](/components/navigation-rail/) |
+| Sibling views inside a screen | [`awc-tabs`](/components/tabs/) |
+| Search scoped to one view | [`awc-search`](/components/search/) |
+| Where-am-I hierarchy | [`awc-breadcrumbs`](/components/breadcrumbs/) |
+| A row of related actions | [`awc-button-group`](/components/button-group/) |
 
 ### Decision cues
 
@@ -80,17 +80,17 @@ expanded title block below the action row — M3 allows their headline to wrap t
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 24px; inline-size: 100%;">
-  <md-app-bar headline="Small" leading-icon="arrow_back" leading-icon-label="Back">
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar headline="Small" leading-icon="arrow_back" leading-icon-label="Back">
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 
-  <md-app-bar variant="medium" headline="Medium headline" leading-icon="arrow_back" leading-icon-label="Back">
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar variant="medium" headline="Medium headline" leading-icon="arrow_back" leading-icon-label="Back">
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 
-  <md-app-bar variant="large" headline="Quarterly performance review" subtitle="Updated 2 minutes ago" leading-icon="arrow_back" leading-icon-label="Back">
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar variant="large" headline="Quarterly performance review" subtitle="Updated 2 minutes ago" leading-icon="arrow_back" leading-icon-label="Back">
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 </div>`}
   label="Small, medium and large"
   storyId="navigation-app-bar--small-variants"
@@ -106,13 +106,13 @@ so overriding only the first silently does nothing on a bar with a subtitle.
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 24px; inline-size: 100%;">
-  <md-app-bar variant="medium" headline="Medium, no subtitle" leading-icon="arrow_back" leading-icon-label="Back">
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar variant="medium" headline="Medium, no subtitle" leading-icon="arrow_back" leading-icon-label="Back">
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 
-  <md-app-bar variant="medium" headline="Medium, with subtitle" subtitle="24px taller" leading-icon="arrow_back" leading-icon-label="Back">
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar variant="medium" headline="Medium, with subtitle" subtitle="24px taller" leading-icon="arrow_back" leading-icon-label="Back">
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 </div>`}
   label="Medium — the subtitle adds 24px"
   storyId="navigation-app-bar--medium-variants"
@@ -120,13 +120,13 @@ so overriding only the first silently does nothing on a bar with a subtitle.
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 24px; inline-size: 100%;">
-  <md-app-bar variant="large" headline="Large, no subtitle" leading-icon="arrow_back" leading-icon-label="Back">
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar variant="large" headline="Large, no subtitle" leading-icon="arrow_back" leading-icon-label="Back">
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 
-  <md-app-bar variant="large" headline="Large, with subtitle" subtitle="32px taller" leading-icon="arrow_back" leading-icon-label="Back">
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar variant="large" headline="Large, with subtitle" subtitle="32px taller" leading-icon="arrow_back" leading-icon-label="Back">
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 </div>`}
   label="Large — the subtitle adds 32px"
   storyId="navigation-app-bar--large-variants"
@@ -139,13 +139,13 @@ effect on the expanded title block of `medium` / `large`.
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 24px; inline-size: 100%;">
-  <md-app-bar headline="Start aligned" leading-icon="menu" leading-icon-label="Open navigation">
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar headline="Start aligned" leading-icon="menu" leading-icon-label="Open navigation">
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 
-  <md-app-bar title-alignment="center" headline="Centre aligned" leading-icon="menu" leading-icon-label="Open navigation">
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar title-alignment="center" headline="Centre aligned" leading-icon="menu" leading-icon-label="Open navigation">
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 </div>`}
   label="Title alignment"
 />
@@ -158,15 +158,15 @@ composition is a leading affordance, an in-pill trailing action via the
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 24px; inline-size: 100%;">
-  <md-app-bar variant="search" search-placeholder="Search mail" search-aria-label="Search mail" leading-icon="menu" leading-icon-label="Open navigation">
-    <md-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></md-icon-button>
-    <md-avatar slot="trailing" name="Ada Lovelace" label="Account"></md-avatar>
-  </md-app-bar>
+  <awc-app-bar variant="search" search-placeholder="Search mail" search-aria-label="Search mail" leading-icon="menu" leading-icon-label="Open navigation">
+    <awc-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></awc-icon-button>
+    <awc-avatar slot="trailing" name="Ada Lovelace" label="Account"></awc-avatar>
+  </awc-app-bar>
 
-  <md-app-bar variant="search" title-alignment="center" search-placeholder="Search mail" search-aria-label="Search mail" leading-icon="menu" leading-icon-label="Open navigation">
-    <md-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></md-icon-button>
-    <md-avatar slot="trailing" name="Ada Lovelace" label="Account"></md-avatar>
-  </md-app-bar>
+  <awc-app-bar variant="search" title-alignment="center" search-placeholder="Search mail" search-aria-label="Search mail" leading-icon="menu" leading-icon-label="Open navigation">
+    <awc-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></awc-icon-button>
+    <awc-avatar slot="trailing" name="Ada Lovelace" label="Account"></awc-avatar>
+  </awc-app-bar>
 </div>`}
   label="Search bars — type in the pill to fire mdSearchInput"
   storyId="navigation-app-bar--search-bars"
@@ -175,7 +175,7 @@ composition is a leading affordance, an in-pill trailing action via the
 :::caution[This is a field, not a search surface]
 The search variant is a **bar-integrated input**. It has no results panel, no
 suggestions and no full-screen view. If you need those, use
-[`md-search`](/components/search/) and open it from a trailing icon.
+[`awc-search`](/components/search/) and open it from a trailing icon.
 :::
 
 ### Value and disabled state
@@ -187,13 +187,13 @@ never takes the focused state.
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 24px; inline-size: 100%;">
-  <md-app-bar variant="search" search-value="quarterly report" search-aria-label="Search mail" leading-icon="menu" leading-icon-label="Open navigation">
-    <md-icon-button slot="search-trailing" icon="close" variant="standard" size="md" button-width="narrow" aria-label="Clear search"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar variant="search" search-value="quarterly report" search-aria-label="Search mail" leading-icon="menu" leading-icon-label="Open navigation">
+    <awc-icon-button slot="search-trailing" icon="close" variant="standard" size="md" button-width="narrow" aria-label="Clear search"></awc-icon-button>
+  </awc-app-bar>
 
-  <md-app-bar variant="search" search-disabled search-placeholder="Search (disabled)" search-aria-label="Search mail" leading-icon="menu" leading-icon-label="Open navigation">
-    <md-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar variant="search" search-disabled search-placeholder="Search (disabled)" search-aria-label="Search mail" leading-icon="menu" leading-icon-label="Open navigation">
+    <awc-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></awc-icon-button>
+  </awc-app-bar>
 </div>`}
   label="A pre-filled value, and a disabled pill"
   storyId="navigation-app-bar--disabled-search"
@@ -215,9 +215,9 @@ English into every locale.
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 24px; inline-size: 100%;">
-  <md-app-bar variant="search" search-aria-label="Search all mail" search-placeholder="Type here" leading-icon="menu" leading-icon-label="Open navigation"></md-app-bar>
+  <awc-app-bar variant="search" search-aria-label="Search all mail" search-placeholder="Type here" leading-icon="menu" leading-icon-label="Open navigation"></awc-app-bar>
 
-  <md-app-bar variant="search" search-placeholder="" leading-icon="menu" leading-icon-label="Open navigation"></md-app-bar>
+  <awc-app-bar variant="search" search-placeholder="" leading-icon="menu" leading-icon-label="Open navigation"></awc-app-bar>
 </div>`}
   label="Named field, and one falling through to the literal Search"
   storyId="navigation-app-bar--search-label-fallback"
@@ -230,10 +230,10 @@ framework-controlled input, or an autocomplete. The pill, its state layer and
 the `search-trailing` bay stay; only the field is yours.
 
 <ComponentDemo
-  html={`<md-app-bar variant="search" leading-icon="menu" leading-icon-label="Open navigation">
+  html={`<awc-app-bar variant="search" leading-icon="menu" leading-icon-label="Open navigation">
   <input slot="search" aria-label="Custom search field" placeholder="Your own input" style="inline-size:100%;border:0;background:none;outline:none;font:inherit;color:inherit;" />
-  <md-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></md-icon-button>
-</md-app-bar>`}
+  <awc-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></awc-icon-button>
+</awc-app-bar>`}
   label="Slotted search field — the bar keeps the pill, you own the input"
   storyId="navigation-app-bar--dynamic-slots"
 />
@@ -260,18 +260,18 @@ compact hide. Row gaps and the 48px touch targets never shrink.
 <ComponentDemo
   html={`<div style="display:grid;gap:20px;inline-size:100%;">
   <div style="inline-size:min(100%,320px);">
-    <md-app-bar variant="search" search-placeholder="320px — 12px hint" search-aria-label="Search" leading-icon="menu" leading-icon-label="Open navigation">
-      <md-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></md-icon-button>
-      <md-icon-button slot="search-trailing" data-compact-keep icon="auto_awesome" variant="standard" size="md" button-width="narrow" aria-label="AI search"></md-icon-button>
-      <md-icon-button slot="search-trailing" icon="tune" variant="standard" size="md" button-width="narrow" aria-label="Search filters"></md-icon-button>
-    </md-app-bar>
+    <awc-app-bar variant="search" search-placeholder="320px — 12px hint" search-aria-label="Search" leading-icon="menu" leading-icon-label="Open navigation">
+      <awc-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></awc-icon-button>
+      <awc-icon-button slot="search-trailing" data-compact-keep icon="auto_awesome" variant="standard" size="md" button-width="narrow" aria-label="AI search"></awc-icon-button>
+      <awc-icon-button slot="search-trailing" icon="tune" variant="standard" size="md" button-width="narrow" aria-label="Search filters"></awc-icon-button>
+    </awc-app-bar>
   </div>
   <div style="inline-size:min(100%,520px);">
-    <md-app-bar variant="search" search-placeholder="~510px — 16px hint" search-aria-label="Search" leading-icon="menu" leading-icon-label="Open navigation">
-      <md-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></md-icon-button>
-      <md-icon-button slot="search-trailing" data-compact-keep icon="auto_awesome" variant="standard" size="md" button-width="narrow" aria-label="AI search"></md-icon-button>
-      <md-icon-button slot="search-trailing" icon="tune" variant="standard" size="md" button-width="narrow" aria-label="Search filters"></md-icon-button>
-    </md-app-bar>
+    <awc-app-bar variant="search" search-placeholder="~510px — 16px hint" search-aria-label="Search" leading-icon="menu" leading-icon-label="Open navigation">
+      <awc-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></awc-icon-button>
+      <awc-icon-button slot="search-trailing" data-compact-keep icon="auto_awesome" variant="standard" size="md" button-width="narrow" aria-label="AI search"></awc-icon-button>
+      <awc-icon-button slot="search-trailing" icon="tune" variant="standard" size="md" button-width="narrow" aria-label="Search filters"></awc-icon-button>
+    </awc-app-bar>
   </div>
 </div>`}
   label="Both frames are under 600px — the tune icon is hidden in both, only the hint inset differs"
@@ -292,13 +292,13 @@ The bar never installs a scroll listener. It repaints when *you* flip the prop.
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 24px; inline-size: 100%;">
-  <md-app-bar headline="At rest" leading-icon="menu" leading-icon-label="Open navigation">
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar headline="At rest" leading-icon="menu" leading-icon-label="Open navigation">
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 
-  <md-app-bar scrolled headline="Scrolled" leading-icon="menu" leading-icon-label="Open navigation">
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar scrolled headline="Scrolled" leading-icon="menu" leading-icon-label="Open navigation">
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 </div>`}
   label="Resting vs scrolled container colour"
 />
@@ -333,23 +333,23 @@ replaces `leading-icon` whenever it has content.
 :::
 
 <ComponentDemo
-  html={`<md-app-bar leading-icon="menu" leading-icon-label="Open navigation">
+  html={`<awc-app-bar leading-icon="menu" leading-icon-label="Open navigation">
   <span slot="headline">Inbox</span>
   <span slot="subtitle">12 unread</span>
-  <md-icon-button slot="trailing" icon="filter_list" variant="standard" size="md" button-width="narrow" aria-label="Filter"></md-icon-button>
-  <md-avatar slot="trailing" name="Ada Lovelace" label="Account"></md-avatar>
-</md-app-bar>`}
+  <awc-icon-button slot="trailing" icon="filter_list" variant="standard" size="md" button-width="narrow" aria-label="Filter"></awc-icon-button>
+  <awc-avatar slot="trailing" name="Ada Lovelace" label="Account"></awc-avatar>
+</awc-app-bar>`}
   label="Slotted headline, subtitle and trailing content — no headline prop set"
 />
 
 Flexible bars project slotted content into the **expanded** block the same way:
 
 <ComponentDemo
-  html={`<md-app-bar variant="medium" leading-icon="arrow_back" leading-icon-label="Back">
+  html={`<awc-app-bar variant="medium" leading-icon="arrow_back" leading-icon-label="Back">
   <span slot="headline">Slotted headline</span>
   <span slot="subtitle">Slotted subtitle</span>
-  <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-</md-app-bar>`}
+  <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+</awc-app-bar>`}
   label="Slotted expanded headline on a medium bar"
   storyId="navigation-app-bar--slotted-expanded-headline"
 />
@@ -361,37 +361,37 @@ warning is logged in development. Removing a visible one re-reveals a hidden one
 — the bar re-syncs on `slotchange`.
 
 <ComponentDemo
-  html={`<md-app-bar headline="Five requested, three rendered" leading-icon="menu" leading-icon-label="Open navigation">
-  <md-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search"></md-icon-button>
-  <md-icon-button slot="trailing" icon="filter_list" variant="standard" size="md" button-width="narrow" aria-label="Filter"></md-icon-button>
-  <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  <md-icon-button slot="trailing" icon="delete" variant="standard" size="md" button-width="narrow" aria-label="Delete"></md-icon-button>
-  <md-icon-button slot="trailing" icon="archive" variant="standard" size="md" button-width="narrow" aria-label="Archive"></md-icon-button>
-</md-app-bar>`}
+  html={`<awc-app-bar headline="Five requested, three rendered" leading-icon="menu" leading-icon-label="Open navigation">
+  <awc-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search"></awc-icon-button>
+  <awc-icon-button slot="trailing" icon="filter_list" variant="standard" size="md" button-width="narrow" aria-label="Filter"></awc-icon-button>
+  <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  <awc-icon-button slot="trailing" icon="delete" variant="standard" size="md" button-width="narrow" aria-label="Delete"></awc-icon-button>
+  <awc-icon-button slot="trailing" icon="archive" variant="standard" size="md" button-width="narrow" aria-label="Archive"></awc-icon-button>
+</awc-app-bar>`}
   label="Trailing icon limit — the 4th and 5th are hidden"
   storyId="navigation-app-bar--trailing-icon-limit"
 />
 
 This is a guardrail, not a bug: M3 caps an app bar at three trailing actions.
-Past three, move the rest behind an overflow [`md-menu`](/components/menu/).
+Past three, move the rest behind an overflow [`awc-menu`](/components/menu/).
 
 ### Custom icons
 
-Slot `md-icon-button` (or a raw SVG) into `leading`, `trailing` or
+Slot `awc-icon-button` (or a raw SVG) into `leading`, `trailing` or
 `search-trailing` when the Material Symbols name isn't enough — a brand glyph,
 an icon font, a logo. Host `::slotted` rules map the icon button onto the bar's
 48px touch target for you.
 
 <ComponentDemo
-  html={`<md-app-bar headline="Custom glyphs">
-  <md-icon-button slot="leading" variant="standard" size="md" button-width="narrow" aria-label="Home">
+  html={`<awc-app-bar headline="Custom glyphs">
+  <awc-icon-button slot="leading" variant="standard" size="md" button-width="narrow" aria-label="Home">
     <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 3l9 8h-3v10h-5v-6h-2v6H6V11H3z"/></svg>
-  </md-icon-button>
-  <md-icon-button slot="trailing" variant="standard" size="md" button-width="narrow" aria-label="Starred">
+  </awc-icon-button>
+  <awc-icon-button slot="trailing" variant="standard" size="md" button-width="narrow" aria-label="Starred">
     <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
-  </md-icon-button>
-  <md-avatar slot="trailing" name="Ada Lovelace" label="Account"></md-avatar>
-</md-app-bar>`}
+  </awc-icon-button>
+  <awc-avatar slot="trailing" name="Ada Lovelace" label="Account"></awc-avatar>
+</awc-app-bar>`}
   label="Slotted SVG glyphs in leading and trailing"
   storyId="navigation-app-bar--custom-icons"
 />
@@ -415,7 +415,7 @@ an icon font, a logo. Host `::slotted` rules map the icon button onto the bar's
 
 :::note[None of them are cancelable]
 There is no before-change hook here, unlike
-[`md-button`](/components/button/#events)'s `mdClick`. `mdSearchActivate` also
+[`awc-button`](/components/button/#events)'s `mdClick`. `mdSearchActivate` also
 fires on **focus**, not only on `Enter` — so treat it as "the user is starting a
 search", not as a submit.
 :::
@@ -425,18 +425,18 @@ That wiring is yours — the affordance below is a real button that emits the
 event and does nothing else.
 
 <ComponentDemo
-  html={`<md-app-bar headline="Press the menu icon" leading-icon="menu" leading-icon-label="Open navigation">
-  <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-</md-app-bar>`}
+  html={`<awc-app-bar headline="Press the menu icon" leading-icon="menu" leading-icon-label="Open navigation">
+  <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+</awc-app-bar>`}
   label="mdLeadingClick — open in Storybook to watch it fire"
   storyId="navigation-app-bar--leading-icon-click"
 />
 
 <TechnologyTabs
-  html={`<md-app-bar id="bar" variant="search" headline="Inbox"
+  html={`<awc-app-bar id="bar" variant="search" headline="Inbox"
             leading-icon="menu" leading-icon-label="Open navigation"
             search-placeholder="Search mail" search-aria-label="Search mail">
-</md-app-bar>
+</awc-app-bar>
 
 <script type="module">
   const bar = document.getElementById('bar');
@@ -479,7 +479,7 @@ export function Header() {
 @Component({
   selector: 'app-header',
   template: \`
-    <md-app-bar
+    <awc-app-bar
       variant="search"
       headline="Inbox"
       leading-icon="menu"
@@ -490,7 +490,7 @@ export function Header() {
       (mdLeadingClick)="onLeading()"
       (mdSearchInput)="onInput($event)"
       (mdSearchActivate)="onActivate($event)"
-    ></md-app-bar>
+    ></awc-app-bar>
   \`,
 })
 export class HeaderComponent {
@@ -514,7 +514,7 @@ onUnmounted(() => removeEventListener('scroll', onScroll));
 </script>
 
 <template>
-  <md-app-bar
+  <awc-app-bar
     variant="search"
     headline="Inbox"
     leading-icon="menu"
@@ -533,7 +533,7 @@ onUnmounted(() => removeEventListener('scroll', onScroll));
 
 <svelte:window on:scroll={() => (scrolled = window.scrollY > 0)} />
 
-<md-app-bar
+<awc-app-bar
   variant="search"
   headline="Inbox"
   leading-icon="menu"
@@ -555,7 +555,7 @@ onUnmounted(() => removeEventListener('scroll', onScroll));
 
 - Give the leading affordance a localized `leading-icon-label` — it is an
   icon-only control and needs an accessible name.
-- Every trailing `md-icon-button` needs its own `aria-label`.
+- Every trailing `awc-icon-button` needs its own `aria-label`.
 - The headline's styling is **not** a heading. Slot a real heading element, or
   provide one elsewhere in the document outline.
 - For the search variant set `search-aria-label`; the
@@ -576,11 +576,11 @@ The search pill shows a focus ring only under **keyboard** modality, so a
 pointer click does not leave a ring behind.
 
 <ComponentDemo
-  html={`<md-app-bar headline="Company mail" subtitle="Accessible header" leading-icon="menu" leading-icon-label="Open navigation menu">
-  <md-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search mail"></md-icon-button>
-  <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  <md-avatar slot="trailing" name="Ada Lovelace" label="Account for Ada Lovelace"></md-avatar>
-</md-app-bar>`}
+  html={`<awc-app-bar headline="Company mail" subtitle="Accessible header" leading-icon="menu" leading-icon-label="Open navigation menu">
+  <awc-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search mail"></awc-icon-button>
+  <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  <awc-avatar slot="trailing" name="Ada Lovelace" label="Account for Ada Lovelace"></awc-avatar>
+</awc-app-bar>`}
   label="Tab through it — every control has its own accessible name"
   storyId="navigation-app-bar--accessibility"
 />
@@ -594,15 +594,15 @@ pointer click does not leave a ring behind.
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:20px 16px;align-items:center;">
   <span style="inline-size:2.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr">
-    <md-app-bar headline="Inbox" subtitle="12 unread" leading-icon="arrow_back" leading-icon-label="Back">
-      <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-    </md-app-bar>
+    <awc-app-bar headline="Inbox" subtitle="12 unread" leading-icon="arrow_back" leading-icon-label="Back">
+      <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+    </awc-app-bar>
   </div>
   <span style="inline-size:2.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl">
-    <md-app-bar headline="البريد الوارد" subtitle="12 غير مقروءة" leading-icon="arrow_back" leading-icon-label="رجوع">
-      <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="خيارات أخرى"></md-icon-button>
-    </md-app-bar>
+    <awc-app-bar headline="البريد الوارد" subtitle="12 غير مقروءة" leading-icon="arrow_back" leading-icon-label="رجوع">
+      <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="خيارات أخرى"></awc-icon-button>
+    </awc-app-bar>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -614,9 +614,9 @@ The `leading-icon` prop mirrors on its own. A glyph you **slot** does not — th
 bar cannot tell an arrow from a logo. Mark the directional ones:
 
 ```html
-<md-icon-button slot="leading" data-directional aria-label="رجوع">
+<awc-icon-button slot="leading" data-directional aria-label="رجوع">
   <svg viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></svg>
-</md-icon-button>
+</awc-icon-button>
 ```
 :::
 
@@ -629,15 +629,15 @@ avatar, the title type scale and the expanded heights together.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;inline-size:100%;">
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <md-app-bar density="0" headline="Density 0" leading-icon="menu" leading-icon-label="Open navigation"><md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button></md-app-bar>
+  <awc-app-bar density="0" headline="Density 0" leading-icon="menu" leading-icon-label="Open navigation"><awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button></awc-app-bar>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <md-app-bar density="-1" headline="Density -1" leading-icon="menu" leading-icon-label="Open navigation"><md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button></md-app-bar>
+  <awc-app-bar density="-1" headline="Density -1" leading-icon="menu" leading-icon-label="Open navigation"><awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button></awc-app-bar>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <md-app-bar density="-2" headline="Density -2" leading-icon="menu" leading-icon-label="Open navigation"><md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button></md-app-bar>
+  <awc-app-bar density="-2" headline="Density -2" leading-icon="menu" leading-icon-label="Open navigation"><awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button></awc-app-bar>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <md-app-bar density="-3" headline="Density -3" leading-icon="menu" leading-icon-label="Open navigation"><md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button></md-app-bar>
+  <awc-app-bar density="-3" headline="Density -3" leading-icon="menu" leading-icon-label="Open navigation"><awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button></awc-app-bar>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <md-app-bar density="-4" headline="Density -4" leading-icon="menu" leading-icon-label="Open navigation"><md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button></md-app-bar>
+  <awc-app-bar density="-4" headline="Density -4" leading-icon="menu" leading-icon-label="Open navigation"><awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button></awc-app-bar>
 </div>`}
   label="Density 0 through -4 — row height, icons and type all taper"
 />
@@ -659,14 +659,14 @@ long string truncates there.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:20px 16px;align-items:center;">
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">de</span>
-  <md-app-bar variant="medium" headline="Posteingang" subtitle="12 ungelesene Nachrichten" leading-icon="menu" leading-icon-label="Navigation öffnen">
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="Weitere Optionen"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar variant="medium" headline="Posteingang" subtitle="12 ungelesene Nachrichten" leading-icon="menu" leading-icon-label="Navigation öffnen">
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="Weitere Optionen"></awc-icon-button>
+  </awc-app-bar>
   <span style="inline-size:2rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ar</span>
   <div dir="rtl">
-    <md-app-bar variant="medium" headline="البريد الوارد" subtitle="12 رسالة غير مقروءة" leading-icon="menu" leading-icon-label="فتح التنقل">
-      <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="خيارات أخرى"></md-icon-button>
-    </md-app-bar>
+    <awc-app-bar variant="medium" headline="البريد الوارد" subtitle="12 رسالة غير مقروءة" leading-icon="menu" leading-icon-label="فتح التنقل">
+      <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="خيارات أخرى"></awc-icon-button>
+    </awc-app-bar>
   </div>
 </div>`}
   label="Localised headline, subtitle and affordance labels"
@@ -696,13 +696,13 @@ long string truncates there.
 | `--md-app-bar-search-placeholder-color` / `-input-color` | Hint / typed text | `on-surface-variant` / `on-surface` |
 
 <ComponentDemo
-  html={`<md-app-bar
+  html={`<awc-app-bar
   headline="Themed"
   leading-icon="menu"
   leading-icon-label="Open navigation"
   style="--md-app-bar-container-color: var(--md-sys-color-primary-container); --md-app-bar-headline-color: var(--md-sys-color-on-primary-container); --md-app-bar-leading-icon-color: var(--md-sys-color-on-primary-container); --md-app-bar-trailing-icon-color: var(--md-sys-color-on-primary-container);">
-  <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-</md-app-bar>`}
+  <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+</awc-app-bar>`}
   label="Themed instance"
   storyId="navigation-app-bar--custom-css"
 />
@@ -715,20 +715,20 @@ too, though M3 wants a square, flat header.
 
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:24px;inline-size:100%;">
-  <md-app-bar headline="Tonal, both states" leading-icon="menu" leading-icon-label="Open navigation"
+  <awc-app-bar headline="Tonal, both states" leading-icon="menu" leading-icon-label="Open navigation"
     style="--md-app-bar-container-color: var(--md-sys-color-secondary-container); --md-app-bar-headline-color: var(--md-sys-color-on-secondary-container); --md-app-bar-leading-icon-color: var(--md-sys-color-on-secondary-container); --md-app-bar-trailing-icon-color: var(--md-sys-color-on-secondary-container);">
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 
-  <md-app-bar scrolled headline="Scrolled recolour" leading-icon="menu" leading-icon-label="Open navigation"
+  <awc-app-bar scrolled headline="Scrolled recolour" leading-icon="menu" leading-icon-label="Open navigation"
     style="--md-app-bar-container-color-scrolled: var(--md-sys-color-tertiary-container); --md-app-bar-headline-color: var(--md-sys-color-on-tertiary-container); --md-app-bar-leading-icon-color: var(--md-sys-color-on-tertiary-container); --md-app-bar-trailing-icon-color: var(--md-sys-color-on-tertiary-container);">
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 
-  <md-app-bar headline="Rounded and raised" leading-icon="menu" leading-icon-label="Open navigation"
+  <awc-app-bar headline="Rounded and raised" leading-icon="menu" leading-icon-label="Open navigation"
     style="--md-app-bar-container-shape: 20px; --md-app-bar-container-elevation: var(--md-sys-elevation-level3); --md-app-bar-container-color: var(--md-sys-color-surface-container-high);">
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 </div>`}
   label="Container colour at rest, when scrolled, plus shape and elevation"
 />
@@ -741,22 +741,22 @@ when you need one specific measurement rather than the whole taper.
 
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:24px;inline-size:100%;">
-  <md-app-bar headline="Default metrics" leading-icon="menu" leading-icon-label="Open navigation">
-    <md-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search"></md-icon-button>
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar headline="Default metrics" leading-icon="menu" leading-icon-label="Open navigation">
+    <awc-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search"></awc-icon-button>
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 
-  <md-app-bar headline="Taller row, wide padding, big glyphs" leading-icon="menu" leading-icon-label="Open navigation"
+  <awc-app-bar headline="Taller row, wide padding, big glyphs" leading-icon="menu" leading-icon-label="Open navigation"
     style="--md-app-bar-row-height: 88px; --md-app-bar-padding-inline-start: 24px; --md-app-bar-padding-inline-end: 24px; --md-app-bar-icon-size: 32px; --md-app-bar-trailing-gap: 16px;">
-    <md-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search"></md-icon-button>
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+    <awc-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search"></awc-icon-button>
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 
-  <md-app-bar headline="Shorter row, tight glyphs" leading-icon="menu" leading-icon-label="Open navigation"
+  <awc-app-bar headline="Shorter row, tight glyphs" leading-icon="menu" leading-icon-label="Open navigation"
     style="--md-app-bar-row-height: 52px; --md-app-bar-icon-size: 20px; --md-app-bar-icon-button-size: 40px; --md-app-bar-trailing-gap: 0px;">
-    <md-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search"></md-icon-button>
-    <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-  </md-app-bar>
+    <awc-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search"></awc-icon-button>
+    <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+  </awc-app-bar>
 </div>`}
   label="Row height, padding, glyph size, touch target and trailing gap"
 />
@@ -774,14 +774,14 @@ whether a subtitle is present. Override the wrong one and nothing happens.
 
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:24px;inline-size:100%;">
-  <md-app-bar variant="medium" headline="Medium, custom no-subtitle height" leading-icon="arrow_back" leading-icon-label="Back"
-    style="--md-app-bar-medium-height: 96px;"></md-app-bar>
+  <awc-app-bar variant="medium" headline="Medium, custom no-subtitle height" leading-icon="arrow_back" leading-icon-label="Back"
+    style="--md-app-bar-medium-height: 96px;"></awc-app-bar>
 
-  <md-app-bar variant="medium" headline="Medium with subtitle" subtitle="needs the -with-subtitle property" leading-icon="arrow_back" leading-icon-label="Back"
-    style="--md-app-bar-medium-height-with-subtitle: 168px;"></md-app-bar>
+  <awc-app-bar variant="medium" headline="Medium with subtitle" subtitle="needs the -with-subtitle property" leading-icon="arrow_back" leading-icon-label="Back"
+    style="--md-app-bar-medium-height-with-subtitle: 168px;"></awc-app-bar>
 
-  <md-app-bar variant="large" headline="Large, custom expanded padding" subtitle="wide inline inset" leading-icon="arrow_back" leading-icon-label="Back"
-    style="--md-app-bar-large-height-with-subtitle: 172px; --md-app-bar-expanded-padding-inline: 40px;"></md-app-bar>
+  <awc-app-bar variant="large" headline="Large, custom expanded padding" subtitle="wide inline inset" leading-icon="arrow_back" leading-icon-label="Back"
+    style="--md-app-bar-large-height-with-subtitle: 172px; --md-app-bar-expanded-padding-inline: 40px;"></awc-app-bar>
 </div>`}
   label="Expanded heights and the expanded block's inline padding"
 />
@@ -793,19 +793,19 @@ the row around it.
 
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:24px;inline-size:100%;">
-  <md-app-bar variant="search" search-placeholder="Default pill" search-aria-label="Search" leading-icon="menu" leading-icon-label="Open navigation">
-    <md-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></md-icon-button>
-  </md-app-bar>
+  <awc-app-bar variant="search" search-placeholder="Default pill" search-aria-label="Search" leading-icon="menu" leading-icon-label="Open navigation">
+    <awc-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></awc-icon-button>
+  </awc-app-bar>
 
-  <md-app-bar variant="search" search-placeholder="Squared, tinted, taller" search-aria-label="Search" leading-icon="menu" leading-icon-label="Open navigation"
+  <awc-app-bar variant="search" search-placeholder="Squared, tinted, taller" search-aria-label="Search" leading-icon="menu" leading-icon-label="Open navigation"
     style="--md-app-bar-search-container-color: var(--md-sys-color-primary-container); --md-app-bar-search-container-shape: 8px; --md-app-bar-search-container-height: 64px; --md-app-bar-search-placeholder-color: var(--md-sys-color-on-primary-container); --md-app-bar-search-input-color: var(--md-sys-color-on-primary-container); --md-app-bar-search-trailing-icon-color: var(--md-sys-color-on-primary-container);">
-    <md-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></md-icon-button>
-  </md-app-bar>
+    <awc-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></awc-icon-button>
+  </awc-app-bar>
 
-  <md-app-bar variant="search" search-placeholder="Flush hint, wide row gap" search-aria-label="Search" leading-icon="menu" leading-icon-label="Open navigation"
+  <awc-app-bar variant="search" search-placeholder="Flush hint, wide row gap" search-aria-label="Search" leading-icon="menu" leading-icon-label="Open navigation"
     style="--md-app-bar-search-padding-inline-start: 8px; --md-app-bar-search-row-gap: 20px; --md-app-bar-search-container-color: var(--md-sys-color-surface-container-low);">
-    <md-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></md-icon-button>
-  </md-app-bar>
+    <awc-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></awc-icon-button>
+  </awc-app-bar>
 </div>`}
   label="Pill fill, shape, height and hint inset"
 />
@@ -817,10 +817,10 @@ custom properties follows the theme on its own. Switch this page between light
 and dark — the bar below is untouched markup:
 
 <ComponentDemo
-  html={`<md-app-bar headline="Untouched defaults" subtitle="Follows the page theme" leading-icon="menu" leading-icon-label="Open navigation">
-  <md-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search"></md-icon-button>
-  <md-avatar slot="trailing" name="Ada Lovelace" label="Account"></md-avatar>
-</md-app-bar>`}
+  html={`<awc-app-bar headline="Untouched defaults" subtitle="Follows the page theme" leading-icon="menu" leading-icon-label="Open navigation">
+  <awc-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search"></awc-icon-button>
+  <awc-avatar slot="trailing" name="Ada Lovelace" label="Account"></awc-avatar>
+</awc-app-bar>`}
   label="Untouched defaults — follows the page theme"
   storyId="navigation-app-bar--dark-theme"
 />
@@ -834,7 +834,7 @@ for everything else — type treatment, layout of a wrapper, the pill's internal
 |---|---|---|
 | `row` | The action row | Always |
 | `leading` | Leading slot wrapper | Always |
-| `leading-icon` | The prop-built leading `md-icon-button` | Only with `leading-icon` |
+| `leading-icon` | The prop-built leading `awc-icon-button` | Only with `leading-icon` |
 | `icon` / `state-layer` | Glyph / state layer, **exported** from `leading-icon` | Only with `leading-icon` |
 | `title` | Inline title | `small`; hidden copy on `medium` / `large` |
 | `subtitle` | Subtitle text | Inline on `small`, expanded on flexible bars |
@@ -858,10 +858,10 @@ for everything else — type treatment, layout of a wrapper, the pill's internal
   .parts-bar::part(trailing) { gap: 12px; }
   .parts-bar::part(row)      { border-block-end: 2px solid var(--md-sys-color-primary); }
 </style>
-<md-app-bar class="parts-bar" headline="Styled parts" subtitle="title, subtitle, trailing, row" leading-icon="menu" leading-icon-label="Open navigation">
-  <md-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search"></md-icon-button>
-  <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-</md-app-bar>`}
+<awc-app-bar class="parts-bar" headline="Styled parts" subtitle="title, subtitle, trailing, row" leading-icon="menu" leading-icon-label="Open navigation">
+  <awc-icon-button slot="trailing" icon="search" variant="standard" size="md" button-width="narrow" aria-label="Search"></awc-icon-button>
+  <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+</awc-app-bar>`}
   label="row, title, subtitle and trailing"
   storyId="navigation-app-bar--css-parts"
 />
@@ -885,9 +885,9 @@ block and restyle the headline independently.
   }
   .parts-flex::part(subtitle) { text-transform: uppercase; letter-spacing: .12em; font-size: 11px; }
 </style>
-<md-app-bar class="parts-flex" variant="large" headline="Quarterly review" subtitle="Updated 2 minutes ago" leading-icon="arrow_back" leading-icon-label="Back">
-  <md-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></md-icon-button>
-</md-app-bar>`}
+<awc-app-bar class="parts-flex" variant="large" headline="Quarterly review" subtitle="Updated 2 minutes ago" leading-icon="arrow_back" leading-icon-label="Back">
+  <awc-icon-button slot="trailing" icon="more_vert" variant="standard" size="md" button-width="narrow" aria-label="More options"></awc-icon-button>
+</awc-app-bar>`}
   label="expanded and expanded-headline on a large bar"
 />
 
@@ -903,10 +903,10 @@ block and restyle the headline independently.
   .parts-search::part(search-trailing) { gap: 10px; }
   .parts-search::part(leading-icon)  { color: var(--md-sys-color-primary); }
 </style>
-<md-app-bar class="parts-search" variant="search" search-placeholder="Styled pill internals" search-aria-label="Search" leading-icon="menu" leading-icon-label="Open navigation">
-  <md-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></md-icon-button>
-  <md-avatar slot="trailing" name="Ada Lovelace" label="Account"></md-avatar>
-</md-app-bar>`}
+<awc-app-bar class="parts-search" variant="search" search-placeholder="Styled pill internals" search-aria-label="Search" leading-icon="menu" leading-icon-label="Open navigation">
+  <awc-icon-button slot="search-trailing" icon="mic" variant="standard" size="md" button-width="narrow" aria-label="Voice search"></awc-icon-button>
+  <awc-avatar slot="trailing" name="Ada Lovelace" label="Account"></awc-avatar>
+</awc-app-bar>`}
   label="search, search-input and search-trailing"
 />
 
@@ -917,7 +917,7 @@ the wrong one fails silently.
 :::
 
 ```css
-md-app-bar::part(title) {
+awc-app-bar::part(title) {
   letter-spacing: 0.15px;
 }
 ```
@@ -925,14 +925,14 @@ md-app-bar::part(title) {
 
 ## Related
 
-[`md-toolbar`](/components/toolbar/) ·
-[`md-search`](/components/search/) ·
-[`md-navigation-rail`](/components/navigation-rail/) ·
-[`md-navigation-bar`](/components/navigation-bar/) ·
-[`md-tabs`](/components/tabs/) ·
-[`md-breadcrumbs`](/components/breadcrumbs/) ·
-[`md-icon-button`](/components/icon-button/)
+[`awc-toolbar`](/components/toolbar/) ·
+[`awc-search`](/components/search/) ·
+[`awc-navigation-rail`](/components/navigation-rail/) ·
+[`awc-navigation-bar`](/components/navigation-bar/) ·
+[`awc-tabs`](/components/tabs/) ·
+[`awc-breadcrumbs`](/components/breadcrumbs/) ·
+[`awc-icon-button`](/components/icon-button/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-app-bar" />
+<LLMContext tag="awc-app-bar" />

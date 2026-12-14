@@ -74,15 +74,15 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         const incumbent = await openBuild(browser, t);
         const existingPreserved = await incumbent.evaluate(async ({ entry, marker }) => {
           class Existing extends HTMLElement {}
-          customElements.define('md-text-field', Existing);
+          customElements.define('awc-text-field', Existing);
           if (entry.endsWith('.mjs')) {
             const { defineCustomElements } = await import(entry);
             await defineCustomElements(window);
           } else {
-            const { defineCustomElement } = await import(`${entry}/md-text-field.js`);
+            const { defineCustomElement } = await import(`${entry}/awc-text-field.js`);
             defineCustomElement();
           }
-          return customElements.get('md-text-field') === Existing && !Object.hasOwn(Existing, Symbol.for(marker));
+          return customElements.get('awc-text-field') === Existing && !Object.hasOwn(Existing, Symbol.for(marker));
         }, { entry, marker });
         assert.equal(existingPreserved, true);
       });
@@ -93,7 +93,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
 test('the marker covers every generated direct and CSR module', async () => {
   for (const directory of ['components', 'components-csr']) {
     const assets = await readdir(new URL(`dist/${directory}/`, core));
-    const components = assets.filter(name => /^md-[\w-]+\.js$/.test(name)).map(name => name.slice(0, -3)).sort();
+    const components = assets.filter(name => /^awc-[\w-]+\.js$/.test(name)).map(name => name.slice(0, -3)).sort();
     assert.deepEqual(components, tags);
   }
 });

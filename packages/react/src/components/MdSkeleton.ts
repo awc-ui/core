@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdSkeleton as MdSkeletonElement, defineCustomElement as defineMdSkeleton } from "@awc-ui/core/dist/components/md-skeleton.js";
+import { AwcSkeleton as AwcSkeletonElement, defineCustomElement as defineAwcSkeleton } from "@awc-ui/core/dist/components/awc-skeleton.js";
 
 export type MdSkeletonEvents = NonNullable<unknown>;
 
-export const MdSkeleton: StencilReactComponent<MdSkeletonElement, MdSkeletonEvents, Components.MdSkeleton> = /*@__PURE__*/ createComponent<MdSkeletonElement, MdSkeletonEvents, Components.MdSkeleton>({
-    tagName: 'md-skeleton',
-    elementClass: MdSkeletonElement,
+export const MdSkeleton: StencilReactComponent<AwcSkeletonElement, MdSkeletonEvents, Components.AwcSkeleton> = /*@__PURE__*/ createComponent<AwcSkeletonElement, MdSkeletonEvents, Components.AwcSkeleton>({
+    tagName: 'awc-skeleton',
+    elementClass: AwcSkeletonElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdSkeletonEvents,
-    defineCustomElement: defineMdSkeleton
+    defineCustomElement: defineAwcSkeleton
 });

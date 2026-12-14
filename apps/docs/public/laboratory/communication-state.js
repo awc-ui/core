@@ -1,4 +1,4 @@
-const overlayTags = new Set(['md-snackbar', 'md-tooltip', 'md-dialog', 'md-bottom-sheet', 'md-side-sheet']);
+const overlayTags = new Set(['awc-snackbar', 'awc-tooltip', 'awc-dialog', 'awc-bottom-sheet', 'awc-side-sheet']);
 
 /** Persist committed overlay state when the preview is recreated on another platform. */
 export function setOverlayOpen(state, open) {

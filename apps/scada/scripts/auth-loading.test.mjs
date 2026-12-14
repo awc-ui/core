@@ -36,18 +36,18 @@ class Control {
 }
 
 function fixture(context) {
-  const code = new Control("md-otp-field", "code", DEMO_CODE);
-  const button = new Control("md-button");
-  const recoveryLink = new Control("md-button");
-  const unavailable = new Control("md-button");
+  const code = new Control("awc-otp-field", "code", DEMO_CODE);
+  const button = new Control("awc-button");
+  const recoveryLink = new Control("awc-button");
+  const unavailable = new Control("awc-button");
   unavailable.disabled = true;
   const form = new Control("form");
   form.controls = [code, button, recoveryLink, unavailable];
   form.querySelectorAll = () => form.controls;
   form.querySelector = (selector) =>
-    selector === "md-otp-field"
+    selector === "awc-otp-field"
       ? code
-      : selector === 'md-button[type="submit"]'
+      : selector === 'awc-button[type="submit"]'
         ? button
         : null;
   const error = new Control("p");
@@ -224,7 +224,7 @@ test(
   { concurrency: false },
   async (context) => {
     const f = fixture(context);
-    const recoveryButton = new Control("md-button");
+    const recoveryButton = new Control("awc-button");
     let recoveryChecks = 0;
     // The app's recovery handler uses this same runner key. Holding it first
     // catches a regression where wireAuth changes to an independent MFA key.

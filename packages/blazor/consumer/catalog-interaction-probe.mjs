@@ -11,10 +11,10 @@ export async function observeCatalogInteractions(page) {
       return chain;
     };
     const snapshot = () => {
-      const number = document.querySelector('md-number-field');
-      const field = number?.shadowRoot?.querySelector('md-text-field');
+      const number = document.querySelector('awc-number-field');
+      const field = number?.shadowRoot?.querySelector('awc-text-field');
       const input = field?.shadowRoot?.querySelector('input');
-      const search = document.querySelector('md-search');
+      const search = document.querySelector('awc-search');
       return {
         at: performance.now(), active: active(),
         number: { value: number?.value, draft: number?.getAttribute('data-awc-number-draft'),
@@ -25,7 +25,7 @@ export async function observeCatalogInteractions(page) {
     };
     const record = event => {
       const path = event.composedPath();
-      if (event.type !== 'change' && !path.some(node => ['MD-SEARCH', 'MD-NUMBER-FIELD'].includes(node?.tagName))) return;
+      if (event.type !== 'change' && !path.some(node => ['AWC-SEARCH', 'AWC-NUMBER-FIELD'].includes(node?.tagName))) return;
       const origin = path[0];
       records.push({ type: event.type, trusted: event.isTrusted, origin: origin?.localName,
         originValue: origin?.value, key: event.key, inputType: event.inputType,
@@ -38,7 +38,7 @@ export async function observeCatalogInteractions(page) {
       document.addEventListener(type, record, true);
     }
     // Native change does not compose across the nested text field shadow root.
-    document.querySelector('md-number-field')?.shadowRoot?.querySelector('md-text-field')
+    document.querySelector('awc-number-field')?.shadowRoot?.querySelector('awc-text-field')
       ?.shadowRoot?.querySelector('input')?.addEventListener('change', record, true);
     window.__awcCatalogInteractions = { records, snapshot };
   });
@@ -91,7 +91,7 @@ export async function deferSearchFocusUntilNumberFocus(page) {
       return cancel.call(window, id);
     };
     const handoff = event => {
-      if (!event.composedPath().some(node => node?.localName === 'md-number-field')) return;
+      if (!event.composedPath().some(node => node?.localName === 'awc-number-field')) return;
       state.handoffs++;
       record('number-focused');
       // Playwright fill focuses/selects before its separate native insertText.

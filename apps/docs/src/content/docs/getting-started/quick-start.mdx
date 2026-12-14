@@ -31,7 +31,7 @@ its npm import. The other tabs assume the corresponding framework guide's setup.
     import '@awc-ui/core/define';
   </script>
 
-  <md-button variant="filled" icon="add">Add Item</md-button>
+  <awc-button variant="filled" icon="add">Add Item</awc-button>
 </body>
 </html>`}
   react={`// src/App.tsx
@@ -57,10 +57,10 @@ import { MdButton } from '@awc-ui/angular';
   standalone: true,
   imports: [MdButton],
   template: \`
-    <md-button variant="filled" icon="add"
+    <awc-button variant="filled" icon="add"
       (mdClick)="handleClick()">
       Add Item
-    </md-button>
+    </awc-button>
   \`
 })
 export class AppComponent {
@@ -75,10 +75,10 @@ function handleClick() {
 </script>
 
 <template>
-  <md-button variant="filled" icon="add"
+  <awc-button variant="filled" icon="add"
     @mdClick="handleClick">
     Add Item
-  </md-button>
+  </awc-button>
 </template>`}
   svelte={`<script>
   function handleClick() {
@@ -86,10 +86,10 @@ function handleClick() {
   }
 </script>
 
-<md-button variant="filled" icon="add"
+<awc-button variant="filled" icon="add"
   on:mdClick={handleClick}>
   Add Item
-</md-button>`}
+</awc-button>`}
 />
 
 ## Building a Form
@@ -98,24 +98,24 @@ Here is a complete form using several AWC UI components:
 
 ```html
 <form style="display: flex; flex-direction: column; gap: 16px; max-width: 400px;">
-  <md-text-field name="name" variant="outlined" label="Full name" required></md-text-field>
-  <md-text-field name="email" variant="outlined" label="Email" type="email"
-    leading-icon="email"></md-text-field>
+  <awc-text-field name="name" variant="outlined" label="Full name" required></awc-text-field>
+  <awc-text-field name="email" variant="outlined" label="Email" type="email"
+    leading-icon="email"></awc-text-field>
 
-  <md-select name="role" variant="outlined" label="Role">
-    <md-select-option value="admin">Admin</md-select-option>
-    <md-select-option value="editor">Editor</md-select-option>
-    <md-select-option value="viewer">Viewer</md-select-option>
-  </md-select>
+  <awc-select name="role" variant="outlined" label="Role">
+    <awc-select-option value="admin">Admin</awc-select-option>
+    <awc-select-option value="editor">Editor</awc-select-option>
+    <awc-select-option value="viewer">Viewer</awc-select-option>
+  </awc-select>
 
-  <!-- md-checkbox has no label prop and no slot, so the text must come from a
+  <!-- awc-checkbox has no label prop and no slot, so the text must come from a
        wrapping <label>. That is also what makes the text clickable. -->
   <label style="display: flex; align-items: center; gap: 12px;">
-    <md-checkbox name="terms" required></md-checkbox>
+    <awc-checkbox name="terms" required></awc-checkbox>
     I agree to the terms
   </label>
 
-  <md-button type="submit" variant="filled">Submit</md-button>
+  <awc-button type="submit" variant="filled">Submit</awc-button>
 </form>
 ```
 
@@ -128,22 +128,22 @@ handler to `mdClick` and use `interactive` for keyboard activation.
 
 ```html
 <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
-  <md-card variant="elevated" interactive>
+  <awc-card variant="elevated" interactive>
     <h2>Project Alpha</h2>
     <p>Status: Active</p>
     <div style="display: flex; gap: 8px;">
-      <md-button variant="text">Open</md-button>
-      <md-icon-button variant="standard" icon="more_vert" aria-label="More project actions"></md-icon-button>
+      <awc-button variant="text">Open</awc-button>
+      <awc-icon-button variant="standard" icon="more_vert" aria-label="More project actions"></awc-icon-button>
     </div>
-  </md-card>
+  </awc-card>
 
-  <md-card variant="outlined">
+  <awc-card variant="outlined">
     <h2>Project Orion</h2>
     <p>Status: Draft</p>
     <div style="display: flex; gap: 8px;">
-      <md-button variant="text">Open</md-button>
+      <awc-button variant="text">Open</awc-button>
     </div>
-  </md-card>
+  </awc-card>
 </div>
 ```
 

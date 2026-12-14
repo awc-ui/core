@@ -17,10 +17,10 @@
  *    every request, and the two `<meta>` markers below say so in a way that can
  *    be checked from outside — see `stampRenderMarkers`.
  * 2. IT INJECTS DECLARATIVE SHADOW DOM. Angular's renderer emits
- *    `<md-card class="panel">…</md-card>` — a bare custom-element tag with no
+ *    `<awc-card class="panel">…</awc-card>` — a bare custom-element tag with no
  *    shadow root, because a custom element is only ever upgraded by a browser.
  *    `renderToString` from `@awc-ui/core/hydrate` takes the finished HTML string
- *    and gives every `md-*` element the shadow root and the styles it would
+ *    and gives every `awc-*` element the shadow root and the styles it would
  *    have had in a browser. The canonical use of that module is
  *    `apps/showcase/credit-risk/astro/src/middleware.ts`; this is the same eight
  *    lines hung off Angular's response instead of Astro's.
@@ -98,7 +98,7 @@ const host = process.env['HOST'] ?? 'localhost';
  * Options copied from the sibling builds, plus one.
  *
  * `maxHydrateCount` defaults to 300. These screens go well past it — the
- * facility and counterparty tables alone are hundreds of `md-table-cell`s — and
+ * facility and counterparty tables alone are hundreds of `awc-table-cell`s — and
  * the limit is SILENT: components past it are left as inert tags, so the page
  * looks half server-rendered and nothing says why.
  *
@@ -179,7 +179,7 @@ function stampRenderMarkers(html: string, renderedAt: string): string {
 }
 
 /**
- * Give every `md-*` element in a rendered page its declarative shadow root,
+ * Give every `awc-*` element in a rendered page its declarative shadow root,
  * then hand the light DOM back to Angular unannotated.
  */
 async function injectShadowRoots(html: string): Promise<string> {
@@ -312,7 +312,7 @@ export function app(options: AppOptions = {}): express.Express {
 
         // Nothing to hydrate — a screen that failed to match a route. Skip the
         // parse rather than pay for it on a page with no components in it.
-        if (html.includes('<md-')) {
+        if (html.includes('<awc-')) {
           html = injectHead(
             html,
             `<script data-awc-preboot>${PREBOOT_SCRIPT}</script>` +

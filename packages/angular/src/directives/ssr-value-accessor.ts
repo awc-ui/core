@@ -14,8 +14,8 @@ export class ValueAccessor extends GeneratedValueAccessor {
     if (!this.server) return;
     if (property === "value") {
       const arraySelection =
-        element.localName === "md-multi-select" ||
-        element.localName === "md-autocomplete";
+        element.localName === "awc-multi-select" ||
+        element.localName === "awc-autocomplete";
       if (
         arraySelection &&
         Array.isArray(value) &&

@@ -1,13 +1,13 @@
 export function formsDemoMarkup() {
   return `<form id="handbook-account-form" class="handbook-form">
     <div class="handbook-form-fields">
-      <md-text-field id="handbook-name" name="name" label="Full name" autocomplete="name" required min-length="2" supporting-text="Use the name your team knows you by" reserve-supporting-space></md-text-field>
-      <md-text-field id="handbook-email" name="email" label="Work email" type="email" autocomplete="email" inputmode="email" required supporting-text="We'll use this for account access" reserve-supporting-space></md-text-field>
+      <awc-text-field id="handbook-name" name="name" label="Full name" autocomplete="name" required min-length="2" supporting-text="Use the name your team knows you by" reserve-supporting-space></awc-text-field>
+      <awc-text-field id="handbook-email" name="email" label="Work email" type="email" autocomplete="email" inputmode="email" required supporting-text="We'll use this for account access" reserve-supporting-space></awc-text-field>
     </div>
-    <label class="handbook-form-terms"><md-checkbox id="handbook-terms" name="terms" value="accepted" required></md-checkbox><span>I agree to the terms of service</span></label>
+    <label class="handbook-form-terms"><awc-checkbox id="handbook-terms" name="terms" value="accepted" required></awc-checkbox><span>I agree to the terms of service</span></label>
     <div class="handbook-form-actions">
-      <md-button type="submit" variant="filled" size="sm">Create account</md-button>
-      <md-button type="reset" variant="text" size="sm">Clear form</md-button>
+      <awc-button type="submit" variant="filled" size="sm">Create account</awc-button>
+      <awc-button type="reset" variant="text" size="sm">Clear form</awc-button>
     </div>
     <p class="handbook-form-status" role="status" aria-live="polite">Try taken@example.com to see an email error. This example stays in your browser.</p>
   </form>`;

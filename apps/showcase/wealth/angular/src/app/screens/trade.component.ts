@@ -67,7 +67,7 @@ import { OrderBlotterComponent } from './order-blotter.component';
       <!-- A native (click): the button is never soft-disabled, so there is no
            preventDefault-without-stopping-propagation path to guard against —
            the same reason the React build uses onClick here. -->
-      <md-button
+      <awc-button
         actions
         variant="text"
         size="sm"
@@ -75,7 +75,7 @@ import { OrderBlotterComponent } from './order-blotter.component';
         (click)="focusTicket()"
       >
         {{ t('wealth.action.newOrder') }}
-      </md-button>
+      </awc-button>
 
       <section class="kpi-grid">
         <awc-kpi-tile [label]="t('wealth.kpi.workingOrders')" [hasFoot]="true">

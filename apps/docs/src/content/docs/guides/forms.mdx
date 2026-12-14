@@ -13,8 +13,8 @@ with the form — no adapters, no hidden inputs, no framework glue.
 
 ```html
 <form id="signup">
-  <md-text-field name="email" label="Email" type="email" required></md-text-field>
-  <md-button type="submit" variant="filled">Create account</md-button>
+  <awc-text-field name="email" label="Email" type="email" required></awc-text-field>
+  <awc-button type="submit" variant="filled">Create account</awc-button>
 </form>
 ```
 
@@ -38,16 +38,16 @@ Every control below submits under `name` and restores on form reset.
 
 | Control | Submits | Empty means |
 |---|---|---|
-| `md-text-field` | its `value` | `""` |
-| `md-select` | selected `value` | nothing submitted |
-| `md-multi-select` | one entry per selection | nothing submitted |
-| `md-autocomplete` | selected `value` | nothing submitted |
-| `md-checkbox` | `value` (default `"on"`) when `checked` | nothing submitted |
-| `md-switch` | `value` (default `"on"`) when `selected` | nothing submitted |
-| `md-radio` | `value` of the **checked** member of the `name` group | nothing submitted |
-| `md-date-picker` | ISO date string | nothing submitted |
-| `md-time-picker` | time string | nothing submitted |
-| `md-rating` | numeric rating | nothing submitted |
+| `awc-text-field` | its `value` | `""` |
+| `awc-select` | selected `value` | nothing submitted |
+| `awc-multi-select` | one entry per selection | nothing submitted |
+| `awc-autocomplete` | selected `value` | nothing submitted |
+| `awc-checkbox` | `value` (default `"on"`) when `checked` | nothing submitted |
+| `awc-switch` | `value` (default `"on"`) when `selected` | nothing submitted |
+| `awc-radio` | `value` of the **checked** member of the `name` group | nothing submitted |
+| `awc-date-picker` | ISO date string | nothing submitted |
+| `awc-time-picker` | time string | nothing submitted |
+| `awc-rating` | numeric rating | nothing submitted |
 
 Unchecked boxes, switches and radios submit **nothing at all** — this matches
 native behaviour, where an unchecked control is simply absent from the payload
@@ -58,8 +58,8 @@ const data = new FormData(form);
 const subscribed = data.has('subscribe'); // not data.get(...) === 'false'
 ```
 
-:::caution[md-switch uses `selected`, not `checked`]
-`md-checkbox` and `md-radio` take `checked`; `md-switch` takes `selected`.
+:::caution[awc-switch uses `selected`, not `checked`]
+`awc-checkbox` and `awc-radio` take `checked`; `awc-switch` takes `selected`.
 Setting `.checked` on a switch silently does nothing — it is not a property the
 component defines, so the assignment lands on the element and is ignored.
 :::
@@ -71,9 +71,9 @@ submits, and checking one unchecks the rest automatically.
 
 ```html
 <form>
-  <md-radio name="plan" value="free" checked>Free</md-radio>
-  <md-radio name="plan" value="pro">Pro</md-radio>
-  <md-radio name="plan" value="team">Team</md-radio>
+  <awc-radio name="plan" value="free" checked>Free</awc-radio>
+  <awc-radio name="plan" value="pro">Pro</awc-radio>
+  <awc-radio name="plan" value="team">Team</awc-radio>
 </form>
 <!-- FormData: { plan: "free" } -->
 ```
@@ -91,12 +91,12 @@ surfaces the browser's own validation message.
 
 ```html
 <form>
-  <md-select name="country" label="Country" required>
-    <md-select-option value="pt">Portugal</md-select-option>
-    <md-select-option value="ro">Romania</md-select-option>
-  </md-select>
-  <md-checkbox name="terms" required>I accept the terms</md-checkbox>
-  <md-button type="submit" variant="filled">Continue</md-button>
+  <awc-select name="country" label="Country" required>
+    <awc-select-option value="pt">Portugal</awc-select-option>
+    <awc-select-option value="ro">Romania</awc-select-option>
+  </awc-select>
+  <awc-checkbox name="terms" required>I accept the terms</awc-checkbox>
+  <awc-button type="submit" variant="filled">Continue</awc-button>
 </form>
 ```
 
@@ -149,20 +149,20 @@ control stays invalid forever.
 ### Showing your own error text
 
 The native bubble is fine for quick work, but most designs want the message
-inline. `md-text-field`, `md-select`, `md-multi-select`, `md-autocomplete` and
-`md-date-picker` take `error` and `error-text`, which render in the
+inline. `awc-text-field`, `awc-select`, `awc-multi-select`, `awc-autocomplete` and
+`awc-date-picker` take `error` and `error-text`, which render in the
 supporting-text slot beneath the field:
 
 ```html
-<md-text-field
+<awc-text-field
   name="email"
   label="Email"
   error
   error-text="Enter a valid email address"
-></md-text-field>
+></awc-text-field>
 ```
 
-`md-time-picker` does not currently expose these two, so pair it with your own
+`awc-time-picker` does not currently expose these two, so pair it with your own
 message element if you need inline text there.
 
 Drive them from validity rather than duplicating the rules:
@@ -237,7 +237,7 @@ expect:
 
 The message is written onto the control's own `error` / `error-text`, so it
 renders inline under the field rather than only in the native bubble. Controls
-without those props (`md-checkbox`, `md-radio`, `md-switch`) are skipped — they
+without those props (`awc-checkbox`, `awc-radio`, `awc-switch`) are skipped — they
 still carry `aria-invalid`. Pass `showErrors: false` to drive the display
 yourself.
 
@@ -294,14 +294,14 @@ cancel pending debounces.
 
 ## Submitting and Resetting
 
-`md-button` supports the native button types, so submit and reset need no
+`awc-button` supports the native button types, so submit and reset need no
 JavaScript at all:
 
 ```html
 <form>
-  <md-text-field name="q" label="Search"></md-text-field>
-  <md-button type="submit" variant="filled">Search</md-button>
-  <md-button type="reset" variant="text">Clear</md-button>
+  <awc-text-field name="q" label="Search"></awc-text-field>
+  <awc-button type="submit" variant="filled">Search</awc-button>
+  <awc-button type="reset" variant="text">Clear</awc-button>
 </form>
 ```
 
@@ -325,7 +325,7 @@ Gating the button is still a legitimate house style. If you want it, drive it
 from the form's own validity rather than re-implementing the rules:
 
 ```js
-const submit = form.querySelector('md-button[type="submit"]');
+const submit = form.querySelector('awc-button[type="submit"]');
 
 // Read validity on the NEXT frame, not inside the handler. A control publishes
 // its new value first and re-publishes validity on its next render, so a
@@ -348,34 +348,34 @@ otherwise you have removed the only affordance that explained the problem.
 
 ```html
 <form id="profile">
-  <md-text-field name="name" label="Full name" required></md-text-field>
-  <md-text-field name="email" label="Email" type="email" required></md-text-field>
+  <awc-text-field name="name" label="Full name" required></awc-text-field>
+  <awc-text-field name="email" label="Email" type="email" required></awc-text-field>
 
-  <md-select name="country" label="Country" required>
-    <md-select-option value="pt">Portugal</md-select-option>
-    <md-select-option value="ro">Romania</md-select-option>
-  </md-select>
+  <awc-select name="country" label="Country" required>
+    <awc-select-option value="pt">Portugal</awc-select-option>
+    <awc-select-option value="ro">Romania</awc-select-option>
+  </awc-select>
 
-  <md-multi-select name="skills" label="Skills">
-    <md-select-option value="ts">TypeScript</md-select-option>
-    <md-select-option value="css">CSS</md-select-option>
-  </md-multi-select>
+  <awc-multi-select name="skills" label="Skills">
+    <awc-select-option value="ts">TypeScript</awc-select-option>
+    <awc-select-option value="css">CSS</awc-select-option>
+  </awc-multi-select>
 
-  <md-date-picker name="start" label="Start date" required></md-date-picker>
-  <md-time-picker name="time" label="Preferred time"></md-time-picker>
+  <awc-date-picker name="start" label="Start date" required></awc-date-picker>
+  <awc-time-picker name="time" label="Preferred time"></awc-time-picker>
 
   <fieldset>
     <legend>Plan</legend>
-    <md-radio name="plan" value="free" checked>Free</md-radio>
-    <md-radio name="plan" value="pro">Pro</md-radio>
+    <awc-radio name="plan" value="free" checked>Free</awc-radio>
+    <awc-radio name="plan" value="pro">Pro</awc-radio>
   </fieldset>
 
-  <md-rating name="experience" rating-label="Experience"></md-rating>
-  <md-switch name="newsletter"></md-switch>
-  <md-checkbox name="terms" required>I accept the terms</md-checkbox>
+  <awc-rating name="experience" rating-label="Experience"></awc-rating>
+  <awc-switch name="newsletter"></awc-switch>
+  <awc-checkbox name="terms" required>I accept the terms</awc-checkbox>
 
-  <md-button type="submit" variant="filled">Save</md-button>
-  <md-button type="reset" variant="text">Reset</md-button>
+  <awc-button type="submit" variant="filled">Save</awc-button>
+  <awc-button type="reset" variant="text">Reset</awc-button>
 </form>
 
 <script type="module">
@@ -423,14 +423,14 @@ import { AwcUiModule } from '@awc-ui/angular';
 @Component({
   standalone: true,
   imports: [ReactiveFormsModule, AwcUiModule],
-  template: `<md-text-field label="Email" [formControl]="email"></md-text-field>`,
+  template: `<awc-text-field label="Email" [formControl]="email"></awc-text-field>`,
 })
 export class ProfileComponent {
   email = new FormControl('');
 }
 ```
 
-For raw `md-*` tags, register the Core elements used by the template, import
+For raw `awc-*` tags, register the Core elements used by the template, import
 the accessors from `@awc-ui/angular/forms`, and add `CUSTOM_ELEMENTS_SCHEMA` to
 the component.
 
@@ -455,12 +455,12 @@ const country = ref('');
 </template>
 ```
 
-For raw `md-*` tags, configure `isCustomElement` in the build-time compiler as
+For raw `awc-*` tags, configure `isCustomElement` in the build-time compiler as
 shown in the [Vue guide](/frameworks/vue/), then bind the property and exact-case
 event explicitly:
 
 ```vue
-<md-select :value.prop="country" @mdChange="country = $event.detail" />
+<awc-select :value.prop="country" @mdChange="country = $event.detail" />
 ```
 
 ### Svelte
@@ -470,7 +470,7 @@ register the core components used by the app. Bind properties and synchronize
 on the control's event:
 
 ```svelte
-<md-text-field value={email} on:mdInput={(event) => email = event.detail} />
+<awc-text-field value={email} on:mdInput={(event) => email = event.detail} />
 ```
 
 The package types infer the event payload. See the
@@ -484,7 +484,7 @@ checkboxes, switches and radios, either wrap in a `<label>` or pass
 
 ```html
 <label>
-  <md-checkbox name="terms"></md-checkbox>
+  <awc-checkbox name="terms"></awc-checkbox>
   I accept the terms
 </label>
 ```

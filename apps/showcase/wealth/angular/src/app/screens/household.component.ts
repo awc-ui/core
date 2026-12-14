@@ -203,7 +203,7 @@ interface HouseholdData {
         <!--
           Avatar, member-count badge and KYC dot as ONE object.
 
-          md-badge and md-status-dot both position themselves absolutely against
+          awc-badge and awc-status-dot both position themselves absolutely against
           the nearest POSITIONED ancestor, which is what .badge-anchor is for —
           dropped in bare they anchor to whatever box happens to be positioned
           above them and get clipped by it. The badge takes the top corner and
@@ -212,41 +212,41 @@ interface HouseholdData {
           the state twice.
         -->
         <span aside class="badge-anchor">
-          <md-avatar
+          <awc-avatar
             [attr.name]="data.household.name"
             [attr.label]="data.household.name"
             size="medium"
-          ></md-avatar>
-          <md-badge shape="circle" [attr.value]="data.household.memberCount"></md-badge>
-          <md-status-dot
+          ></awc-avatar>
+          <awc-badge shape="circle" [attr.value]="data.household.memberCount"></awc-badge>
+          <awc-status-dot
             shape="circle"
             [attr.state]="kycDot[data.household.kycStatus]"
             size="small"
-          ></md-status-dot>
+          ></awc-status-dot>
         </span>
-        <md-chip aside awcChip kind="segment" [value]="data.household.segment"></md-chip>
-        <md-chip aside awcChip kind="mandate" [value]="data.household.mandate"></md-chip>
-        <md-chip aside awcChip kind="strategy" [value]="data.household.strategy"></md-chip>
-        <md-chip aside awcChip kind="kyc" [value]="data.household.kycStatus"></md-chip>
+        <awc-chip aside awcChip kind="segment" [value]="data.household.segment"></awc-chip>
+        <awc-chip aside awcChip kind="mandate" [value]="data.household.mandate"></awc-chip>
+        <awc-chip aside awcChip kind="strategy" [value]="data.household.strategy"></awc-chip>
+        <awc-chip aside awcChip kind="kyc" [value]="data.household.kycStatus"></awc-chip>
 
-        <!-- An md-toolbar is ONE tab stop with arrow-key movement between its
+        <!-- An awc-toolbar is ONE tab stop with arrow-key movement between its
              DIRECT children, so these are bare md-buttons — a wrapper around
              any of them would drop it out of the roving group. None is
              emphasised: the rail's FAB is already the loudest control here. -->
-        <md-button actions awcAction icon="balance" (activate)="openTrade()">
+        <awc-button actions awcAction icon="balance" (activate)="openTrade()">
           {{ t('wealth.action.rebalance') }}
-        </md-button>
-        <md-button
+        </awc-button>
+        <awc-button
           actions
           awcAction
           icon="mail"
           (activate)="message = t('wealth.activity.client-contacted')"
         >
           {{ t('wealth.action.contact') }}
-        </md-button>
-        <md-button actions awcAction icon="tune" (activate)="settingsOpen = true">
+        </awc-button>
+        <awc-button actions awcAction icon="tune" (activate)="settingsOpen = true">
           {{ t('wealth.action.filter') }}
-        </md-button>
+        </awc-button>
 
         <!--
           THE PLACEHOLDER FOR THIS SCREEN, rather than the generic one.
@@ -275,7 +275,7 @@ interface HouseholdData {
                          −12 when in band       cards is 88px per list row with a
                                                 2px seam, and the panel head
                                                 loses 12px with no drift chip.
-            the tabs     497 + 88 × members     md-tab-panels sizing="active"
+            the tabs     497 + 88 × members     awc-tab-panels sizing="active"
                                                 takes its height from the open
                                                 panel, and that is the members
                                                 list.
@@ -308,7 +308,7 @@ interface HouseholdData {
           <!-- Allocation: the bar chart, the rebalance cards, and the blotter. -->
           <awc-panel-skeleton [height]="allocationSkeletonHeight" />
 
-          <!-- A real md-table inside a .table-host, so it gets the table shape. -->
+          <!-- A real awc-table inside a .table-host, so it gets the table shape. -->
           <awc-table-skeleton [height]="holdingsSkeletonHeight" />
 
           <!-- Objectives: one .goal-row per goal in a .grid-3. -->
@@ -375,23 +375,23 @@ interface HouseholdData {
             <ng-container ngProjectAs="[hint]">
               {{ t('wealth.allocationStatus.drifted') }}
             </ng-container>
-            <md-chip
+            <awc-chip
               awcCount
               ngProjectAs="[trailing]"
               [value]="data.drifted?.driftedCount ?? 0"
               color="warning"
-            ></md-chip>
+            ></awc-chip>
           </awc-kpi-tile>
 
           <awc-kpi-tile [label]="t('wealth.kpi.goals')" [hasFoot]="true">
             <span awcNum ngProjectAs="[value]" [value]="data.objectives.count"></span>
             <ng-container ngProjectAs="[hint]">{{ t('wealth.kpi.goalsOnTrack') }}</ng-container>
-            <md-chip
+            <awc-chip
               awcCount
               ngProjectAs="[trailing]"
               [value]="data.objectives.onTrack"
               color="success"
-            ></md-chip>
+            ></awc-chip>
           </awc-kpi-tile>
         </section>
 
@@ -422,7 +422,7 @@ interface HouseholdData {
                 because the panel's own heading already names the chart.
               -->
               <awc-chart
-                tag="md-line-chart"
+                tag="awc-line-chart"
                 [series]="growthSeries"
                 [xAxis]="growthXAxis"
                 [yAxis]="growthYAxis"
@@ -436,13 +436,13 @@ interface HouseholdData {
 
               <!--
                 THE SAME SURFACE THE CHART SITS ON, and read off the chart
-                rather than picked by eye: md-line-chart's host paints
+                rather than picked by eye: awc-line-chart's host paints
                 --md-sys-color-surface-container-low at a 16px corner, which is
-                exactly what md-card variant="outlined" is. The two blocks
+                exactly what awc-card variant="outlined" is. The two blocks
                 answer one question between them — how did this mandate do — so
                 putting them on the same surface says so.
               -->
-              <md-card variant="outlined" full-width class="surface-card fact-card">
+              <awc-card variant="outlined" full-width class="surface-card fact-card">
                 <dl class="dl">
                   @for (window of data.windows; track window.months) {
                     <div
@@ -461,7 +461,7 @@ interface HouseholdData {
                     {{ portfolio.benchmarkName }}
                   </div>
                 </dl>
-              </md-card>
+              </awc-card>
             </div>
           </awc-panel>
         }
@@ -473,7 +473,7 @@ interface HouseholdData {
           [subtitle]="t('wealth.panel.allocationHint')"
         >
           @if (data.drifted; as drifted) {
-            <md-chip actions awcChip kind="allocation" [value]="drifted.worst.status"></md-chip>
+            <awc-chip actions awcChip kind="allocation" [value]="drifted.worst.status"></awc-chip>
           }
 
           @if (allocationRows.length === 0) {
@@ -500,13 +500,13 @@ interface HouseholdData {
                 The weights stay FRACTIONS all the way to the axis —
                 valueFormatter is what turns 0.62 into 62%, so nothing is
                 multiplied by 100 on the way in and the tooltip, the axis and
-                the figures beside them cannot disagree. md-bar-chart has no
+                the figures beside them cannot disagree. awc-bar-chart has no
                 summary prop, so label is both the visible title and the seed of
                 the accessible name; it names what the bars MEASURE rather than
                 repeating the panel heading above it.
               -->
               <awc-chart
-                tag="md-bar-chart"
+                tag="awc-bar-chart"
                 [series]="allocationSeries"
                 [xAxis]="allocationXAxis"
                 [yAxis]="allocationYAxis"
@@ -518,10 +518,10 @@ interface HouseholdData {
 
               <div class="grid-2">
                 @for (row of rebalanceRows; track row.assetClass) {
-                  <md-card variant="outlined" full-width class="alloc-row">
+                  <awc-card variant="outlined" full-width class="alloc-row">
                     <div class="alloc-row__head">
                       <h3 class="alloc-row__name">{{ t(row.assetClassKey) }}</h3>
-                      <md-chip awcChip kind="allocation" [value]="row.status"></md-chip>
+                      <awc-chip awcChip kind="allocation" [value]="row.status"></awc-chip>
                     </div>
                     <!-- The meter shows the DISTANCE from target and its colour
                          how far; the direction is in the signed value beside it
@@ -545,11 +545,11 @@ interface HouseholdData {
                     <div class="row">
                       <!-- side is the kit's own 'buy' | 'sell', and the signed
                            amount agrees with it: a sell is a negative trade. -->
-                      <md-chip awcChip kind="orderSide" [value]="row.side"></md-chip>
+                      <awc-chip awcChip kind="orderSide" [value]="row.side"></awc-chip>
                       <span class="muted">{{ t('wealth.table.rebalance') }}</span>
                       <bdi awcSigned [value]="row.rebalanceAmount" [compact]="true"></bdi>
                     </div>
-                  </md-card>
+                  </awc-card>
                 }
               </div>
 
@@ -570,13 +570,13 @@ interface HouseholdData {
                 tickets, and list-style="segmented" keeps each one a tile rather
                 than a hairline row inside a card that is already outlined.
               -->
-              <md-divider></md-divider>
+              <awc-divider></awc-divider>
 
               <div class="row row--between">
                 <h3 class="panel__title" id="household-tickets">
                   {{ t('wealth.panel.blotter') }}
                 </h3>
-                <md-chip awcCount [value]="data.orders.length"></md-chip>
+                <awc-chip awcCount [value]="data.orders.length"></awc-chip>
               </div>
 
               @if (data.orders.length === 0) {
@@ -590,7 +590,7 @@ interface HouseholdData {
                      clickable — the two state chips in each trailing slot are
                      assist chips, which are focusable controls, and the default
                      single-action treats a row as one target. -->
-                <md-list
+                <awc-list
                   labelledby="household-tickets"
                   list-style="segmented"
                   interaction-mode="multi-action"
@@ -614,7 +614,7 @@ interface HouseholdData {
                       elements: the slot lays its children out as a column, so
                       siblings stack and triple the row height.
                     -->
-                    <md-list-item
+                    <awc-list-item
                       [attr.headline]="order.instrumentName"
                       [attr.overline]="order.ticker + ' · ' + t(order.assetClassKey)"
                       leading-icon="receipt_long"
@@ -631,13 +631,13 @@ interface HouseholdData {
                         · <time awcDate [value]="order.createdDate" dateStyle="short"></time>
                       </span>
                       <span slot="trailing" class="row">
-                        <md-chip awcChip kind="orderSide" [value]="order.side"></md-chip>
-                        <md-chip awcChip kind="orderStatus" [value]="order.status"></md-chip>
+                        <awc-chip awcChip kind="orderSide" [value]="order.side"></awc-chip>
+                        <awc-chip awcChip kind="orderStatus" [value]="order.status"></awc-chip>
                         <span awcMoney [value]="order.estimatedValueEur" [compact]="true"></span>
                       </span>
-                    </md-list-item>
+                    </awc-list-item>
                   }
-                </md-list>
+                </awc-list>
               }
             </div>
           }
@@ -646,7 +646,7 @@ interface HouseholdData {
         <!-- -------------------------------------------------------- holdings -->
 
         <awc-panel [title]="t('wealth.panel.holdings')" [subtitle]="data.portfolio?.reference">
-          <md-chip actions awcCount [value]="data.household.positionCount"></md-chip>
+          <awc-chip actions awcCount [value]="data.household.positionCount"></awc-chip>
           <awc-household-holdings [household]="data.household" [portfolio]="data.portfolio" />
         </awc-panel>
 
@@ -660,7 +660,7 @@ interface HouseholdData {
             })
           "
         >
-          <md-chip actions awcCount [value]="data.objectives.count"></md-chip>
+          <awc-chip actions awcCount [value]="data.objectives.count"></awc-chip>
 
           @if (data.goals.length === 0) {
             <awc-empty-state [message]="t('wealth.empty.goals')" />
@@ -670,13 +670,13 @@ interface HouseholdData {
                 <div class="goal-row">
                   <div class="row row--between">
                     <span class="strong">{{ t(goal.typeKey) }}</span>
-                    <md-chip awcChip kind="goal" [value]="goal.status"></md-chip>
+                    <awc-chip awcChip kind="goal" [value]="goal.status"></awc-chip>
                   </div>
                   <!-- The bar is clamped at 100% but the TEXT is not, so an
                        over-funded objective reads "119%" beside a full bar. -->
                   <awc-funded-meter [fraction]="goal.fundedPct" [status]="goal.status" />
                   <div class="row">
-                    <md-chip awcChip kind="priority" [value]="goal.priority"></md-chip>
+                    <awc-chip awcChip kind="priority" [value]="goal.priority"></awc-chip>
                     <span class="muted">
                       {{ goal.beneficiaryName ?? t('wealth.common.household') }}
                     </span>
@@ -753,7 +753,7 @@ interface HouseholdData {
           angular.json), shared with the other two screens that toast so all
           three land in the same place.
         -->
-        <md-snackbar
+        <awc-snackbar
           class="wealth-snackbar"
           [attr.open]="message !== null ? '' : null"
           [attr.message]="message ?? ''"
@@ -762,7 +762,7 @@ interface HouseholdData {
           auto-hide
           [attr.dismiss-label]="t('wealth.action.close')"
           (mdClose)="message = null"
-        ></md-snackbar>
+        ></awc-snackbar>
       </awc-screen>
     } @else {
       <awc-screen

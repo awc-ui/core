@@ -25,7 +25,7 @@ async function setup(browser) {
         evidence.definitions++;
         const connected = constructor.prototype.connectedCallback;
         constructor.prototype.connectedCallback = function () {
-          const id = this.getAttribute('data-awc-id'); const host = [...this.children].find(child => child.localName === 'md-text-field');
+          const id = this.getAttribute('data-awc-id'); const host = [...this.children].find(child => child.localName === 'awc-text-field');
           if (host && !evidence.probes.has(id)) evidence.probes.set(id, { shell: this, host, shadow: host.shadowRoot });
           connected.call(this);
         };
@@ -76,16 +76,16 @@ async function interactive(page) {
 async function captureShadows(fixture) {
   const { page } = fixture;
   await fixture.awaitStartup();
-  await expect(page.locator('#initializer-lab awc-shell > md-text-field')).toHaveCount(2);
+  await expect(page.locator('#initializer-lab awc-shell > awc-text-field')).toHaveCount(2);
   // Define real Core against the prerendered probes while the actual framework
   // response is held. Blazor still starts through its standard deferred script.
   await page.evaluate(async () => {
     const { library } = JSON.parse(document.querySelector('meta[name="awc-compat"]').content);
-    const url = new URL('_content/Awc.Blazor/v/' + library + '/core/components/md-text-field.js', document.baseURI);
+    const url = new URL('_content/Awc.Blazor/v/' + library + '/core/components/awc-text-field.js', document.baseURI);
     const core = await import(url.href);
     core.defineCustomElement();
   });
-  await expect(page.locator('#initializer-lab md-text-field.hydrated')).toHaveCount(2);
+  await expect(page.locator('#initializer-lab awc-text-field.hydrated')).toHaveCount(2);
   await page.evaluate(() => {
     const lab = document.querySelector('#initializer-lab');
     if (lab.getAttribute('data-interactive') !== 'false') throw Error('SSR snapshot was captured after activation');
@@ -181,14 +181,14 @@ scenario('early module diagnoses duplicates before initializer and imports real 
     const response = await f.page.request.get('/initializer/server'); const html = await response.text();
     const metas = html.match(/<meta name="awc-(?:compat|config|strings)"[^>]*>/g).join('\n');
     const early = html.match(/<script[^>]+src="([^"]*awc-early[^"]*)"[^>]*>/)[1];
-    const id = 'a'.repeat(32); const shell = `<awc-shell data-awc-id="${id}" data-awc-kind="md-text-field" data-awc-mode="shell"><md-text-field label="Probe"></md-text-field></awc-shell>`;
+    const id = 'a'.repeat(32); const shell = `<awc-shell data-awc-id="${id}" data-awc-kind="awc-text-field" data-awc-mode="shell"><awc-text-field label="Probe"></awc-text-field></awc-shell>`;
     let duplicateBeforeRequest = false;
     f.page.on('request', request => { if (initializerPattern.test(request.url())) duplicateBeforeRequest = f.messages.some(m => m.includes(diagnostic('DuplicateControlIdentity'))); });
     await f.page.route('**/initializer-fixture', route => route.fulfill({ contentType: 'text/html', body: `<!doctype html><html><head><base href="/">${metas}</head><body>${shell}${shell}<script type="module">await import(new URL(${JSON.stringify(early)}, document.baseURI).href); const initializer = await import('./_content/Awc.Blazor/AWCUI.Blazor.lib.module.js'); initializer.beforeWebStart({});</script></body></html>` }));
-    await f.page.goto('/initializer-fixture'); await f.page.waitForSelector('md-text-field.hydrated');
+    await f.page.goto('/initializer-fixture'); await f.page.waitForSelector('awc-text-field.hydrated');
     assert.equal(duplicateBeforeRequest, true);
     assert.equal(f.requests.filter(r => bridgePattern.test(r.url)).length, 1);
-    assert.equal(f.requests.filter(r => r.url.endsWith(`/v/${expectedPackageVersion}/core/components/md-text-field.js`)).length, 1);
+    assert.equal(f.requests.filter(r => r.url.endsWith(`/v/${expectedPackageVersion}/core/components/awc-text-field.js`)).length, 1);
     assert.equal(await f.page.evaluate(() => window[Symbol.for('awc.blazor.ownership')].host('a'.repeat(32)).classList.contains('hydrated')), true);
     assert.deepEqual(f.errors, []);
   } finally { await f.context.close(); }

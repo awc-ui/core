@@ -29,7 +29,7 @@ export const textFieldReadinessFeature: OwnershipFeature = {
   name: "text-field-readiness",
   install({ window: scope }) {
     function update(host: Element): void {
-      if (!(host instanceof scope.HTMLElement) || host.localName !== "md-text-field") return;
+      if (!(host instanceof scope.HTMLElement) || host.localName !== "awc-text-field") return;
       const pending = host.hasAttribute("data-awc-browser-pending");
       const mounting = host.parentElement?.getAttribute("data-awc-ready")?.split(/\s+/).includes("mounting");
       if (!mounting || pending) setHostReadiness(host, "markup-available");
@@ -47,7 +47,7 @@ export const textFieldReadinessFeature: OwnershipFeature = {
         setHostReadiness(host, "capture-ready");
       }
     }
-    for (const host of scope.document.querySelectorAll("awc-shell > md-text-field")) update(host);
+    for (const host of scope.document.querySelectorAll("awc-shell > awc-text-field")) update(host);
 
     // This attribute is a per-host signal from Core, independent of whether
     // Blazor has opened the .NET channel. No global readiness await is needed.

@@ -8,10 +8,10 @@ tableOfContents:
 import ComponentDemo from "../../../components/ComponentDemo.astro";
 
 **One screen, the whole viz family.** A compact operations dashboard that puts
-[`md-line-chart`](/components/line-chart/), [`md-area-chart`](/components/area-chart/),
-[`md-bar-chart`](/components/bar-chart/), and [`md-pie-chart`](/components/pie-chart/)
-next to the small stuff — [`md-sparkline`](/components/sparkline/) KPI tiles,
-[`md-meter`](/components/meter/) readings, and an [`md-progress-indicator`](/components/progress-indicator/).
+[`awc-line-chart`](/components/line-chart/), [`awc-area-chart`](/components/area-chart/),
+[`awc-bar-chart`](/components/bar-chart/), and [`awc-pie-chart`](/components/pie-chart/)
+next to the small stuff — [`awc-sparkline`](/components/sparkline/) KPI tiles,
+[`awc-meter`](/components/meter/) readings, and an [`awc-progress-indicator`](/components/progress-indicator/).
 A segmented button swaps palette presets by writing `--md-sys-color-*` custom
 properties onto the gallery wrapper: the CSS-driven components re-theme
 instantly, and the Canvas2D charts get the one nudge they need — a `series`
@@ -25,32 +25,32 @@ reassignment — to repaint in the new brand.
       <span style="font: var(--md-sys-typescale-title-large); color: var(--md-sys-color-on-surface);">Northwind Cloud — August 2026</span>
       <span style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">Usage, revenue, and platform health</span>
     </div>
-    <md-segmented-button-set aria-label="Chart palette preset">
-      <md-segmented-button value="default" label="Baseline" selected></md-segmented-button>
-      <md-segmented-button value="forest" label="Forest"></md-segmented-button>
-      <md-segmented-button value="ocean" label="Ocean"></md-segmented-button>
-      <md-segmented-button value="sunset" label="Sunset"></md-segmented-button>
-    </md-segmented-button-set>
+    <awc-segmented-button-set aria-label="Chart palette preset">
+      <awc-segmented-button value="default" label="Baseline" selected></awc-segmented-button>
+      <awc-segmented-button value="forest" label="Forest"></awc-segmented-button>
+      <awc-segmented-button value="ocean" label="Ocean"></awc-segmented-button>
+      <awc-segmented-button value="sunset" label="Sunset"></awc-segmented-button>
+    </awc-segmented-button-set>
   </div>
 
-  <md-line-chart data-line label="Weekly active users" subtitle="March – August"
-    height="240px" show-marks curve="monotone"></md-line-chart>
+  <awc-line-chart data-line label="Weekly active users" subtitle="March – August"
+    height="240px" show-marks curve="monotone"></awc-line-chart>
 
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
-    <md-area-chart data-area label="Storage by type" subtitle="Stacked, GB"
-      height="230px"></md-area-chart>
-    <md-bar-chart data-bar label="Revenue by region" subtitle="USD thousands"
-      height="230px" corner-radius="4"></md-bar-chart>
+    <awc-area-chart data-area label="Storage by type" subtitle="Stacked, GB"
+      height="230px"></awc-area-chart>
+    <awc-bar-chart data-bar label="Revenue by region" subtitle="USD thousands"
+      height="230px" corner-radius="4"></awc-bar-chart>
   </div>
 
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;">
-    <md-pie-chart data-pie label="Traffic by source" subtitle="Last 30 days" show-labels="false"
+    <awc-pie-chart data-pie label="Traffic by source" subtitle="Last 30 days" show-labels="false"
       inner-radius="45%" legend="bottom" height="300px">
       <div slot="center" style="text-align: center;">
         <strong style="font: var(--md-sys-typescale-headline-small); color: var(--md-sys-color-on-surface);">11,540</strong><br>
         <span style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">visits</span>
       </div>
-    </md-pie-chart>
+    </awc-pie-chart>
 
     <div style="display: grid; gap: 12px; align-content: start;">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--md-sys-color-surface-container-low);">
@@ -58,54 +58,54 @@ reassignment — to repaint in the new brand.
           <span style="font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">Deploys per day</span>
           <span style="font: var(--md-sys-typescale-title-large); color: var(--md-sys-color-on-surface);">14</span>
         </div>
-        <md-sparkline data-spark-deploys variant="bar" color="primary" height="36px" style="width: 120px;"></md-sparkline>
+        <awc-sparkline data-spark-deploys variant="bar" color="primary" height="36px" style="width: 120px;"></awc-sparkline>
       </div>
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--md-sys-color-surface-container-low);">
         <div style="display: grid; gap: 2px;">
           <span style="font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">p95 latency</span>
           <span style="font: var(--md-sys-typescale-title-large); color: var(--md-sys-color-on-surface);">318 ms</span>
         </div>
-        <md-sparkline data-spark-latency color="tertiary" height="36px" style="width: 120px;"></md-sparkline>
+        <awc-sparkline data-spark-latency color="tertiary" height="36px" style="width: 120px;"></awc-sparkline>
       </div>
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--md-sys-color-surface-container-low);">
         <div style="display: grid; gap: 2px;">
           <span style="font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">Error rate</span>
           <span style="font: var(--md-sys-typescale-title-large); color: var(--md-sys-color-on-surface);">0.21%</span>
         </div>
-        <md-sparkline data-spark-errors variant="area" color="secondary" height="36px" style="width: 120px;"></md-sparkline>
+        <awc-sparkline data-spark-errors variant="area" color="secondary" height="36px" style="width: 120px;"></awc-sparkline>
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 16px; border-radius: 12px; background: var(--md-sys-color-surface-container-low);">
         <div style="display: grid; gap: 12px;">
-          <md-meter value="62" label="Storage used" show-label show-value
-            value-text="1.24 TB of 2 TB"></md-meter>
+          <awc-meter value="62" label="Storage used" show-label show-value
+            value-text="1.24 TB of 2 TB"></awc-meter>
           <div style="display: grid; gap: 6px;">
             <span style="font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">Nightly export — 412 of 605 tables</span>
-            <md-progress-indicator value="412" max="605" label="Nightly export"></md-progress-indicator>
+            <awc-progress-indicator value="412" max="605" label="Nightly export"></awc-progress-indicator>
           </div>
         </div>
-        <md-meter variant="circular" value="84" size="88" thickness="8"
-          label="API quota" show-label show-value color="tertiary"></md-meter>
+        <awc-meter variant="circular" value="84" size="88" thickness="8"
+          label="API quota" show-label show-value color="tertiary"></awc-meter>
       </div>
     </div>
   </div>
 </div>`}
-  htmlForCode={`<md-segmented-button-set aria-label="Chart palette preset">
-  <md-segmented-button value="default" label="Baseline" selected></md-segmented-button>
-  <md-segmented-button value="forest" label="Forest"></md-segmented-button>
-</md-segmented-button-set>
+  htmlForCode={`<awc-segmented-button-set aria-label="Chart palette preset">
+  <awc-segmented-button value="default" label="Baseline" selected></awc-segmented-button>
+  <awc-segmented-button value="forest" label="Forest"></awc-segmented-button>
+</awc-segmented-button-set>
 
-<md-line-chart label="Weekly active users" height="240px" show-marks curve="monotone"></md-line-chart>
-<md-area-chart label="Storage by type" height="230px"></md-area-chart>
-<md-bar-chart label="Revenue by region" height="230px"></md-bar-chart>
-<md-pie-chart label="Traffic by source" inner-radius="45%" legend="bottom" show-labels="false"></md-pie-chart>
+<awc-line-chart label="Weekly active users" height="240px" show-marks curve="monotone"></awc-line-chart>
+<awc-area-chart label="Storage by type" height="230px"></awc-area-chart>
+<awc-bar-chart label="Revenue by region" height="230px"></awc-bar-chart>
+<awc-pie-chart label="Traffic by source" inner-radius="45%" legend="bottom" show-labels="false"></awc-pie-chart>
 
-<md-sparkline variant="bar" color="primary" height="36px"></md-sparkline>
-<md-meter value="62" label="Storage used" show-label show-value value-text="1.24 TB of 2 TB"></md-meter>
-<md-progress-indicator value="412" max="605" label="Nightly export"></md-progress-indicator>`}
+<awc-sparkline variant="bar" color="primary" height="36px"></awc-sparkline>
+<awc-meter value="62" label="Storage used" show-label show-value value-text="1.24 TB of 2 TB"></awc-meter>
+<awc-progress-indicator value="412" max="605" label="Nightly export"></awc-progress-indicator>`}
   script={`
     const wrap = root.querySelector('[data-gallery]');
-    const presetSet = root.querySelector('md-segmented-button-set');
+    const presetSet = root.querySelector('awc-segmented-button-set');
     const line = root.querySelector('[data-line]');
     const area = root.querySelector('[data-area]');
     const bar = root.querySelector('[data-bar]');
@@ -220,7 +220,7 @@ reassignment — to repaint in the new brand.
       area.series = area.series.slice();
       bar.series = bar.series.slice();
       pie.data = pie.data.slice();
-      root.querySelectorAll('md-sparkline').forEach(function (s) {
+      root.querySelectorAll('awc-sparkline').forEach(function (s) {
         s.data = s.data.slice();
       });
     }
@@ -376,33 +376,33 @@ const PRESETS: any = {
     '  [style.--md-sys-color-tertiary]="tokens?.tertiary || null">' +
     '  <header>' +
     '    <div><h2>Northwind Cloud — August 2026</h2><span>Usage, revenue, and platform health</span></div>' +
-    '    <md-segmented-button-set aria-label="Chart palette preset" (mdChange)="onPreset($event)">' +
+    '    <awc-segmented-button-set aria-label="Chart palette preset" (mdChange)="onPreset($event)">' +
     '      @for (p of segments; track p.value) {' +
-    '        <md-segmented-button [value]="p.value" [label]="p.label" [selected]="preset === p.value"></md-segmented-button>' +
+    '        <awc-segmented-button [value]="p.value" [label]="p.label" [selected]="preset === p.value"></awc-segmented-button>' +
     '      }' +
-    '    </md-segmented-button-set>' +
+    '    </awc-segmented-button-set>' +
     '  </header>' +
-    '  <md-line-chart label="Weekly active users" subtitle="May – August" heightProp="240px" [showMarks]="true" curve="monotone" [xAxis]="monthsAxis" [yAxis]="usersAxis" [series]="lineSeries"></md-line-chart>' +
+    '  <awc-line-chart label="Weekly active users" subtitle="May – August" heightProp="240px" [showMarks]="true" curve="monotone" [xAxis]="monthsAxis" [yAxis]="usersAxis" [series]="lineSeries"></awc-line-chart>' +
     '  <div class="row">' +
-    '    <md-area-chart label="Storage by type" subtitle="Stacked, GB" heightProp="230px" [xAxis]="monthsAxis" [yAxis]="gbAxis" [series]="areaSeries" [valueFormatter]="fmtGb"></md-area-chart>' +
-    '    <md-bar-chart label="Revenue by region" subtitle="USD thousands" heightProp="230px" [cornerRadius]="4" [xAxis]="regionAxis" [yAxis]="usdAxis" [series]="barSeries"></md-bar-chart>' +
+    '    <awc-area-chart label="Storage by type" subtitle="Stacked, GB" heightProp="230px" [xAxis]="monthsAxis" [yAxis]="gbAxis" [series]="areaSeries" [valueFormatter]="fmtGb"></awc-area-chart>' +
+    '    <awc-bar-chart label="Revenue by region" subtitle="USD thousands" heightProp="230px" [cornerRadius]="4" [xAxis]="regionAxis" [yAxis]="usdAxis" [series]="barSeries"></awc-bar-chart>' +
     '  </div>' +
     '  <div class="row">' +
-    '    <md-pie-chart label="Traffic by source" subtitle="Last 30 days" [showLabels]="false" innerRadius="45%" legend="bottom" heightProp="300px" [data]="pieData">' +
+    '    <awc-pie-chart label="Traffic by source" subtitle="Last 30 days" [showLabels]="false" innerRadius="45%" legend="bottom" heightProp="300px" [data]="pieData">' +
     '      <div slot="center" style="text-align: center;"><strong>11,540</strong><br>visits</div>' +
-    '    </md-pie-chart>' +
+    '    </awc-pie-chart>' +
     '    <div class="tiles">' +
     '      <div class="tile"><div><div>Deploys per day</div><strong>14</strong></div>' +
-    '        <md-sparkline variant="bar" color="primary" heightProp="36px" style="width: 120px" [data]="deploys" [labels]="days"></md-sparkline></div>' +
+    '        <awc-sparkline variant="bar" color="primary" heightProp="36px" style="width: 120px" [data]="deploys" [labels]="days"></awc-sparkline></div>' +
     '      <div class="tile"><div><div>p95 latency</div><strong>318 ms</strong></div>' +
-    '        <md-sparkline color="tertiary" heightProp="36px" style="width: 120px" [data]="latency" [labels]="days" [valueFormatter]="fmtMs"></md-sparkline></div>' +
+    '        <awc-sparkline color="tertiary" heightProp="36px" style="width: 120px" [data]="latency" [labels]="days" [valueFormatter]="fmtMs"></awc-sparkline></div>' +
     '      <div class="tile">' +
     '        <div class="gauges">' +
-    '          <md-meter [value]="62" label="Storage used" [showLabel]="true" [showValue]="true" valueText="1.24 TB of 2 TB"></md-meter>' +
+    '          <awc-meter [value]="62" label="Storage used" [showLabel]="true" [showValue]="true" valueText="1.24 TB of 2 TB"></awc-meter>' +
     '          <div><div>Nightly export — 412 of 605 tables</div>' +
-    '            <md-progress-indicator [value]="412" [max]="605" label="Nightly export"></md-progress-indicator></div>' +
+    '            <awc-progress-indicator [value]="412" [max]="605" label="Nightly export"></awc-progress-indicator></div>' +
     '        </div>' +
-    '        <md-meter variant="circular" [value]="84" [size]="88" [thickness]="8" label="API quota" [showLabel]="true" [showValue]="true" color="tertiary"></md-meter>' +
+    '        <awc-meter variant="circular" [value]="84" [size]="88" [thickness]="8" label="API quota" [showLabel]="true" [showValue]="true" color="tertiary"></awc-meter>' +
     '      </div>' +
     '    </div>' +
     '  </div>' +
@@ -595,7 +595,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 .gauges { display: grid; gap: 12px; flex: 1; }
 </style>`}
   svelte={`<script>
-  // The Svelte package ships the raw md-* elements — register them once on the client.
+  // The Svelte package ships the raw awc-* elements — register them once on the client.
   import { defineCustomElements } from '@awc-ui/svelte';
   if (typeof window !== 'undefined') defineCustomElements(window); // SvelteKit: if (browser) ...
 
@@ -663,7 +663,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
   $: preset, applyData(); // re-runs on every palette swap
 
   onMount(async () => {
-    await customElements.whenDefined('md-line-chart');
+    await customElements.whenDefined('awc-line-chart');
     applyData();
   });
 
@@ -675,47 +675,47 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 <div class="gallery" style={styleVars}>
   <header>
     <div><h2>Northwind Cloud — August 2026</h2><span>Usage, revenue, and platform health</span></div>
-    <md-segmented-button-set aria-label="Chart palette preset" on:mdChange={onPreset}>
-      <md-segmented-button value="default" label="Baseline" selected={preset === 'default'}></md-segmented-button>
-      <md-segmented-button value="forest" label="Forest" selected={preset === 'forest'}></md-segmented-button>
-      <md-segmented-button value="ocean" label="Ocean" selected={preset === 'ocean'}></md-segmented-button>
-      <md-segmented-button value="sunset" label="Sunset" selected={preset === 'sunset'}></md-segmented-button>
-    </md-segmented-button-set>
+    <awc-segmented-button-set aria-label="Chart palette preset" on:mdChange={onPreset}>
+      <awc-segmented-button value="default" label="Baseline" selected={preset === 'default'}></awc-segmented-button>
+      <awc-segmented-button value="forest" label="Forest" selected={preset === 'forest'}></awc-segmented-button>
+      <awc-segmented-button value="ocean" label="Ocean" selected={preset === 'ocean'}></awc-segmented-button>
+      <awc-segmented-button value="sunset" label="Sunset" selected={preset === 'sunset'}></awc-segmented-button>
+    </awc-segmented-button-set>
   </header>
 
-  <md-line-chart bind:this={lineEl} label="Weekly active users" subtitle="May – August"
-    height="240px" show-marks curve="monotone"></md-line-chart>
+  <awc-line-chart bind:this={lineEl} label="Weekly active users" subtitle="May – August"
+    height="240px" show-marks curve="monotone"></awc-line-chart>
 
   <div class="row">
-    <md-area-chart bind:this={areaEl} label="Storage by type" subtitle="Stacked, GB" height="230px"></md-area-chart>
-    <md-bar-chart bind:this={barEl} label="Revenue by region" subtitle="USD thousands" height="230px" corner-radius="4"></md-bar-chart>
+    <awc-area-chart bind:this={areaEl} label="Storage by type" subtitle="Stacked, GB" height="230px"></awc-area-chart>
+    <awc-bar-chart bind:this={barEl} label="Revenue by region" subtitle="USD thousands" height="230px" corner-radius="4"></awc-bar-chart>
   </div>
 
   <div class="row">
-    <md-pie-chart bind:this={pieEl} label="Traffic by source" subtitle="Last 30 days"
+    <awc-pie-chart bind:this={pieEl} label="Traffic by source" subtitle="Last 30 days"
       show-labels="false" inner-radius="45%" legend="bottom" height="300px">
       <div slot="center" style="text-align: center;"><strong>11,540</strong><br />visits</div>
-    </md-pie-chart>
+    </awc-pie-chart>
 
     <div class="tiles">
       <div class="tile">
         <div><div>Deploys per day</div><strong>14</strong></div>
-        <md-sparkline bind:this={deploysEl} variant="bar" color="primary" height="36px" style="width: 120px"></md-sparkline>
+        <awc-sparkline bind:this={deploysEl} variant="bar" color="primary" height="36px" style="width: 120px"></awc-sparkline>
       </div>
       <div class="tile">
         <div><div>p95 latency</div><strong>318 ms</strong></div>
-        <md-sparkline bind:this={latencyEl} color="tertiary" height="36px" style="width: 120px"></md-sparkline>
+        <awc-sparkline bind:this={latencyEl} color="tertiary" height="36px" style="width: 120px"></awc-sparkline>
       </div>
       <div class="tile">
         <div class="gauges">
-          <md-meter value="62" label="Storage used" show-label show-value value-text="1.24 TB of 2 TB"></md-meter>
+          <awc-meter value="62" label="Storage used" show-label show-value value-text="1.24 TB of 2 TB"></awc-meter>
           <div>
             <div>Nightly export — 412 of 605 tables</div>
-            <md-progress-indicator value="412" max="605" label="Nightly export"></md-progress-indicator>
+            <awc-progress-indicator value="412" max="605" label="Nightly export"></awc-progress-indicator>
           </div>
         </div>
-        <md-meter variant="circular" value="84" size="88" thickness="8"
-          label="API quota" show-label show-value color="tertiary"></md-meter>
+        <awc-meter variant="circular" value="84" size="88" thickness="8"
+          label="API quota" show-label show-value color="tertiary"></awc-meter>
       </div>
     </div>
   </div>
@@ -735,14 +735,14 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 
 | Component | Role in this screen |
 |---|---|
-| [`md-line-chart`](/components/line-chart/) | The trend headline. `series` and `xAxis` are JS properties (arrays never cross the attribute boundary); `curve="monotone"` avoids the overshoot a smooth spline adds to monotonic data; `show-marks` puts a point at each reading. |
-| [`md-area-chart`](/components/area-chart/) | Storage composition — `stack="normal"` is its default, so three series become a cumulative total with no extra configuration. |
-| [`md-bar-chart`](/components/bar-chart/) | Year-over-year comparison across four discrete regions — the case lines must not imply continuity for. |
-| [`md-pie-chart`](/components/pie-chart/) | Donut via `inner-radius="45%"`, with the headline total slotted into `center` — the hole is the layout. |
-| [`md-sparkline`](/components/sparkline/) | Three KPI tiles: `bar`, `line`, and `area` variants, each ~36px tall with no axes or legend. The number stays in the tile as text — the sparkline is the trend, never the value. |
-| [`md-meter`](/components/meter/) | Two static readings: a linear storage gauge with `value-text="1.24 TB of 2 TB"` overriding the percent readout, and a circular quota ring with the value centered inside it. |
-| [`md-progress-indicator`](/components/progress-indicator/) | The nightly export is an *activity*, not a state — so it gets a progress bar, fed the raw count (`value="412" max="605"`) rather than a pre-computed percentage. |
-| [`md-segmented-button`](/components/segmented-button/) | The palette switcher: a single-select set (`role="radiogroup"`), whose `mdChange` reports the selected preset. The handler writes `--md-sys-color-*` custom properties on the gallery wrapper. |
+| [`awc-line-chart`](/components/line-chart/) | The trend headline. `series` and `xAxis` are JS properties (arrays never cross the attribute boundary); `curve="monotone"` avoids the overshoot a smooth spline adds to monotonic data; `show-marks` puts a point at each reading. |
+| [`awc-area-chart`](/components/area-chart/) | Storage composition — `stack="normal"` is its default, so three series become a cumulative total with no extra configuration. |
+| [`awc-bar-chart`](/components/bar-chart/) | Year-over-year comparison across four discrete regions — the case lines must not imply continuity for. |
+| [`awc-pie-chart`](/components/pie-chart/) | Donut via `inner-radius="45%"`, with the headline total slotted into `center` — the hole is the layout. |
+| [`awc-sparkline`](/components/sparkline/) | Three KPI tiles: `bar`, `line`, and `area` variants, each ~36px tall with no axes or legend. The number stays in the tile as text — the sparkline is the trend, never the value. |
+| [`awc-meter`](/components/meter/) | Two static readings: a linear storage gauge with `value-text="1.24 TB of 2 TB"` overriding the percent readout, and a circular quota ring with the value centered inside it. |
+| [`awc-progress-indicator`](/components/progress-indicator/) | The nightly export is an *activity*, not a state — so it gets a progress bar, fed the raw count (`value="412" max="605"`) rather than a pre-computed percentage. |
+| [`awc-segmented-button`](/components/segmented-button/) | The palette switcher: a single-select set (`role="radiogroup"`), whose `mdChange` reports the selected preset. The handler writes `--md-sys-color-*` custom properties on the gallery wrapper. |
 
 ## The details that make it production-grade
 
@@ -757,9 +757,9 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
   keys (announced via `label-point`), and a screen-reader-only data table
   renders inside the component. The sparklines are `role="img"` with a
   generated "latest / range" label.
-- **Meter vs progress is a semantic split, not a visual one.** `md-meter` is
+- **Meter vs progress is a semantic split, not a visual one.** `awc-meter` is
   `role="meter"` — a state that sits still, with clamping and locale-aware
-  value text. `md-progress-indicator` is an activity; it takes the raw
+  value text. `awc-progress-indicator` is an activity; it takes the raw
   `412 of 605` count and computes the fraction itself.
 - **The preset switcher is a real radiogroup.** The set owns selection —
   clicking a segment emits `mdChange` with the full value snapshot, arrow keys
@@ -771,7 +771,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 
 ## Variations
 
-- **Zoomable history:** add `zoom="slider"` to the line chart — an `md-slider`
+- **Zoomable history:** add `zoom="slider"` to the line chart — an `awc-slider`
   band under the plot with focusable thumbs; `mdZoom` reports absolute indices
   you can mirror onto the area chart for linked panning.
 - **Share-of-total storage:** switch the area chart to `stack="percentage"`
@@ -789,6 +789,6 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
   arranged as a scanning-first summary page.
 - Recipe: [Release health drilldown](/recipes/release-health-drilldown/) —
   charts wired to drill interactions instead of palette swaps.
-- Component manuals: [`md-line-chart`](/components/line-chart/),
-  [`md-pie-chart`](/components/pie-chart/), [`md-meter`](/components/meter/) —
+- Component manuals: [`awc-line-chart`](/components/line-chart/),
+  [`awc-pie-chart`](/components/pie-chart/), [`awc-meter`](/components/meter/) —
   full API tables, behavioral contracts, and anti-pattern lists.

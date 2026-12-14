@@ -46,7 +46,7 @@ enhanceHoldings();
 // picker's live-token presets, and the compact bottom sheet.
 enhancePlanning();
 
-// Every screen with an md-rating. `getLabel` is a function prop with no
+// Every screen with an awc-rating. `getLabel` is a function prop with no
 // attribute form, so without this the control falls back to the component's
 // English defaults — on the Romanian and Arabic pages too.
 enhanceRatings();
@@ -57,7 +57,7 @@ enhanceRatings();
 // the mandate review gate — plus the snackbar all three of them raise.
 enhanceHousehold();
 
-// Proposals screen: the builder's instrument universe. `md-transfer-list` takes
+// Proposals screen: the builder's instrument universe. `awc-transfer-list` takes
 // it as a JS property, so unlike the enhancements above this one is not an
 // improvement on a complete control — without it the step has an empty one.
 enhanceProposals();

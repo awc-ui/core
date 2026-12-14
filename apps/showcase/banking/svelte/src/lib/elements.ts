@@ -16,7 +16,7 @@
  *   or on any ancestor they bubble to.
  * - CAPTURE-PHASE NATIVE LISTENERS (`useDomEvent(…, true)` there): the
  *   `on:click|capture` modifier. The compact navigation bar needs it —
- *   `md-navigation-tab` reads `event.defaultPrevented` BEFORE it acts, so only
+ *   `awc-navigation-tab` reads `event.defaultPrevented` BEFORE it acts, so only
  *   a capture-phase ancestor listener can have set it.
  *
  * Strings, numbers and booleans are plain attributes and need none of this.

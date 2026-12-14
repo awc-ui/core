@@ -23,8 +23,8 @@ public sealed class MdSnackbarTests : BunitContext
         var component = Render<MdSnackbar>(p => p.Add(x => x.Message, "Saved"));
         component.WaitForAssertion(() => Assert.Equal(new AwcUiStrings().Slow, component.Find("[data-awc-catalog-status][role=status]").TextContent));
         var shell = component.Find("awc-shell");
-        Assert.NotNull(shell.QuerySelector("md-snackbar[data-awc-catalog-pending]"));
-        Assert.Equal("md-snackbar", shell.GetAttribute("data-awc-kind"));
+        Assert.NotNull(shell.QuerySelector("awc-snackbar[data-awc-catalog-pending]"));
+        Assert.Equal("awc-snackbar", shell.GetAttribute("data-awc-kind"));
         Assert.False(shell.HasAttribute("data-awc-attach"));
         Assert.Null(typeof(MdSnackbar).GetCustomAttribute<ExperimentalAttribute>());
     }

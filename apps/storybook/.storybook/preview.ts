@@ -278,7 +278,7 @@ function bridgeShadowPseudoStates(root: ParentNode): void {
 // `lang` alone can't reach these — Intl(undefined) uses the JS runtime locale,
 // not `lang` — so we forward the global locale onto their `locale` prop.
 const LOCALE_AWARE =
-  'md-date-picker, md-dialog, md-line-chart, md-area-chart, md-bar-chart, md-meter, md-number-field';
+  'awc-date-picker, awc-dialog, awc-line-chart, awc-area-chart, awc-bar-chart, awc-meter, awc-number-field';
 
 const withDirectionLocale: Decorator = (story, context) => {
   const locale = (context.globals.locale as string) || 'en-US';
@@ -433,7 +433,7 @@ const preview: Preview = {
   // (story → meta → preview.ts → addons), so this project-level hook is awaited
   // BEFORE the addon's axe hook on every story — no per-story play() needed.
   //
-  // Traps encoded here (learned the hard way on md-multi-select):
+  // Traps encoded here (learned the hard way on awc-multi-select):
   // - generous cap (6s), not a short deadline: under load hydration can take
   //   seconds; an expired deadline means axe scans a half-built shadow DOM.
   // - abort-aware: on fast story switching Storybook aborts the abandoned

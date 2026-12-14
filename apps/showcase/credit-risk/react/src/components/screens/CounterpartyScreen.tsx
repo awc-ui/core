@@ -1,7 +1,7 @@
 /**
  * Screen 3 — the obligor. Header, then three tabs.
  *
- * TABS. `md-tabs` owns the strip and `md-tab-panels` follows it by `for`; the
+ * TABS. `awc-tabs` owns the strip and `awc-tab-panels` follows it by `for`; the
  * panels are matched to the tabs by DOM order, so the two lists must stay the
  * same length and the same order. All three panels are rendered up front — the
  * panel component hides the inactive ones — which is what we want: the rating
@@ -85,7 +85,7 @@ export function CounterpartyScreen({ counterpartyId }: { counterpartyId: string 
           <WatchDot on={cp.watchlist} />
           <RatingChip label={cp.ratingLabel} band={cp.ratingBand} grade={cp.grade} />
           {cp.watchlist ? (
-            <md-chip
+            <awc-chip
               variant="assist"
               appearance="filled"
               color="error"
@@ -134,18 +134,18 @@ export function CounterpartyScreen({ counterpartyId }: { counterpartyId: string 
       </section>
 
       <Panel>
-        <md-tabs id={tabsId} aria-label={t('nav.label')} variant="primary" tab-width="auto" divider="full">
-          <md-tab label={t('nav.facilities')} icon="account_balance_wallet" inline-icon />
-          <md-tab label={t('rating.history')} icon="timeline" inline-icon />
-          <md-tab label={t('nav.groups')} icon="account_tree" inline-icon />
-        </md-tabs>
+        <awc-tabs id={tabsId} aria-label={t('nav.label')} variant="primary" tab-width="auto" divider="full">
+          <awc-tab label={t('nav.facilities')} icon="account_balance_wallet" inline-icon />
+          <awc-tab label={t('rating.history')} icon="timeline" inline-icon />
+          <awc-tab label={t('nav.groups')} icon="account_tree" inline-icon />
+        </awc-tabs>
 
-        <md-tab-panels for={tabsId} sizing="stable">
-          <md-tab-panel>
+        <awc-tab-panels for={tabsId} sizing="stable">
+          <awc-tab-panel>
             <FacilityTable counterpartyId={cp.id} />
-          </md-tab-panel>
+          </awc-tab-panel>
 
-          <md-tab-panel>
+          <awc-tab-panel>
             <div className="stack">
               <LineChart
                 series={[{ label: t('table.pd'), data: history.map((o) => o.pd) }]}
@@ -165,7 +165,7 @@ export function CounterpartyScreen({ counterpartyId }: { counterpartyId: string 
               />
               <div className="row">
                 {history.map((observation) => (
-                  <md-chip
+                  <awc-chip
                     key={observation.quarter}
                     variant="assist"
                     appearance="outlined"
@@ -175,9 +175,9 @@ export function CounterpartyScreen({ counterpartyId }: { counterpartyId: string 
                 ))}
               </div>
             </div>
-          </md-tab-panel>
+          </awc-tab-panel>
 
-          <md-tab-panel>
+          <awc-tab-panel>
             {tree ? (
               <div className="stack">
                 <dl className="dl">
@@ -203,8 +203,8 @@ export function CounterpartyScreen({ counterpartyId }: { counterpartyId: string 
             ) : (
               <EmptyState message={t('screen.groups.subtitle')} />
             )}
-          </md-tab-panel>
-        </md-tab-panels>
+          </awc-tab-panel>
+        </awc-tab-panels>
       </Panel>
     </Screen>
   );

@@ -10,23 +10,23 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdTimePickerChangeDetail, MdTimePickerCustomEvent, MdTimePickerModeChangeDetail } from "@awc-ui/core";
+import type { AwcTimePickerCustomEvent, MdTimePickerChangeDetail, MdTimePickerModeChangeDetail } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdTimePicker as MdTimePickerElement, defineCustomElement as defineMdTimePicker } from "@awc-ui/core/dist/components/md-time-picker.js";
+import { AwcTimePicker as AwcTimePickerElement, defineCustomElement as defineAwcTimePicker } from "@awc-ui/core/dist/components/awc-time-picker.js";
 
 export type MdTimePickerEvents = {
-    onMdChange: EventName<MdTimePickerCustomEvent<MdTimePickerChangeDetail>>,
-    onMdInput: EventName<MdTimePickerCustomEvent<MdTimePickerChangeDetail>>,
-    onMdOpen: EventName<MdTimePickerCustomEvent<void>>,
-    onMdClose: EventName<MdTimePickerCustomEvent<void>>,
-    onMdCancel: EventName<MdTimePickerCustomEvent<void>>,
-    onMdModeChange: EventName<MdTimePickerCustomEvent<MdTimePickerModeChangeDetail>>,
-    onMdValidityChange: EventName<MdTimePickerCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdChange: EventName<AwcTimePickerCustomEvent<MdTimePickerChangeDetail>>,
+    onMdInput: EventName<AwcTimePickerCustomEvent<MdTimePickerChangeDetail>>,
+    onMdOpen: EventName<AwcTimePickerCustomEvent<void>>,
+    onMdClose: EventName<AwcTimePickerCustomEvent<void>>,
+    onMdCancel: EventName<AwcTimePickerCustomEvent<void>>,
+    onMdModeChange: EventName<AwcTimePickerCustomEvent<MdTimePickerModeChangeDetail>>,
+    onMdValidityChange: EventName<AwcTimePickerCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdTimePicker: StencilReactComponent<MdTimePickerElement, MdTimePickerEvents, Components.MdTimePicker> = /*@__PURE__*/ createComponent<MdTimePickerElement, MdTimePickerEvents, Components.MdTimePicker>({
-    tagName: 'md-time-picker',
-    elementClass: MdTimePickerElement,
+export const MdTimePicker: StencilReactComponent<AwcTimePickerElement, MdTimePickerEvents, Components.AwcTimePicker> = /*@__PURE__*/ createComponent<AwcTimePickerElement, MdTimePickerEvents, Components.AwcTimePicker>({
+    tagName: 'awc-time-picker',
+    elementClass: AwcTimePickerElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -38,5 +38,5 @@ export const MdTimePicker: StencilReactComponent<MdTimePickerElement, MdTimePick
         onMdModeChange: 'mdModeChange',
         onMdValidityChange: 'mdValidityChange'
     } as MdTimePickerEvents,
-    defineCustomElement: defineMdTimePicker
+    defineCustomElement: defineAwcTimePicker
 });

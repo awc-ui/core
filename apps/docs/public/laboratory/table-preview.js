@@ -1,4 +1,4 @@
-// Application-owned sample rows: md-table coordinates layout and interaction,
+// Application-owned sample rows: awc-table coordinates layout and interaction,
 // while the consumer applies sorting and pagination to its authored children.
 const samples = [
   ['apple', 'Apple platforms', 'SwiftUI', 'Released'],
@@ -15,14 +15,14 @@ const samples = [
   ['web', 'Web', 'JavaScript', 'Preview'],
 ];
 const columns = ['platform', 'framework', 'status'];
-const cells = values => values.map((text, index) => `<md-table-cell${index < 2 ? ' sticky="start"' : ''}>${text}</md-table-cell>`).join('');
-const selectionCell = label => `<span class="table-preview-selection" style="display:inline-flex;align-items:center;justify-content:center;flex:0 0 48px"><md-checkbox aria-label="${label}"></md-checkbox></span>`;
-const expansionCell = toggle => `<span class="table-preview-expansion" style="display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px"${toggle ? '' : ' aria-hidden="true"'}>${toggle ? '<md-table-expand-toggle></md-table-expand-toggle>' : ''}</span>`;
+const cells = values => values.map((text, index) => `<awc-table-cell${index < 2 ? ' sticky="start"' : ''}>${text}</awc-table-cell>`).join('');
+const selectionCell = label => `<span class="table-preview-selection" style="display:inline-flex;align-items:center;justify-content:center;flex:0 0 48px"><awc-checkbox aria-label="${label}"></awc-checkbox></span>`;
+const expansionCell = toggle => `<span class="table-preview-expansion" style="display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px"${toggle ? '' : ' aria-hidden="true"'}>${toggle ? '<awc-table-expand-toggle></awc-table-expand-toggle>' : ''}</span>`;
 const platformCell = (selection, expansion, content) => `<span class="table-preview-platform" style="display:flex;align-items:center;gap:8px">${selection}${expansion}${content}</span>`;
 const rows = samples.map(([value, ...values]) => {
   const label = values[0];
   values[0] = platformCell(selectionCell(`Select ${label}`), expansionCell(value === 'android'), `<span>${label}</span>`);
-  return `<md-table-row value="${value}"${value === 'android' ? ' expandable' : ''}>${cells(values)}${value === 'android' ? '<div slot="expanded" style="padding:16px">Android builds include native Compose components and shared design tokens.</div>' : ''}</md-table-row>`;
+  return `<awc-table-row value="${value}"${value === 'android' ? ' expandable' : ''}>${cells(values)}${value === 'android' ? '<div slot="expanded" style="padding:16px">Android builds include native Compose components and shared design tokens.</div>' : ''}</awc-table-row>`;
 }).join('');
 
 export const TABLE_PROPERTY_NOTES = Object.freeze({
@@ -48,10 +48,10 @@ export const TABLE_PROPERTY_NOTES = Object.freeze({
 
 export function tablePreviewRecipe() {
   return {
-    html: `<style>md-table .table-preview-selection[hidden]{display:none!important}md-table .table-preview-platform-header::part(pin){order:1;margin-inline-start:8px;margin-inline-end:0}</style><md-table-container variant="outlined" max-height="280px"><md-table-toolbar slot="top" headline="Platform releases" supporting-text="Sort headers, select rows or change page"></md-table-toolbar><md-table label="Platform releases"><md-table-head><md-table-row>${columns.map((key, index) => {
-      const sortLabel = `<md-table-sort-label column="${key}">${['Platform', 'Framework', 'Status'][index]}</md-table-sort-label>`;
-      return `<md-table-cell head${index < 2 ? ' sticky="start"' : ''}${index === 0 ? ' class="table-preview-platform-header"' : ''}>${index === 0 ? platformCell(selectionCell('Select all rows'), expansionCell(false), sortLabel) : sortLabel}</md-table-cell>`;
-    }).join('')}</md-table-row></md-table-head><md-table-body>${rows}</md-table-body><md-table-foot><md-table-row>${cells(['12 platforms', '3 columns', 'AWC UI'])}</md-table-row></md-table-foot></md-table><md-table-pagination slot="bottom" count="12" rows-per-page="6" rows-per-page-options="3,6,12" show-first-last></md-table-pagination></md-table-container>`,
+    html: `<style>awc-table .table-preview-selection[hidden]{display:none!important}awc-table .table-preview-platform-header::part(pin){order:1;margin-inline-start:8px;margin-inline-end:0}</style><awc-table-container variant="outlined" max-height="280px"><awc-table-toolbar slot="top" headline="Platform releases" supporting-text="Sort headers, select rows or change page"></awc-table-toolbar><awc-table label="Platform releases"><awc-table-head><awc-table-row>${columns.map((key, index) => {
+      const sortLabel = `<awc-table-sort-label column="${key}">${['Platform', 'Framework', 'Status'][index]}</awc-table-sort-label>`;
+      return `<awc-table-cell head${index < 2 ? ' sticky="start"' : ''}${index === 0 ? ' class="table-preview-platform-header"' : ''}>${index === 0 ? platformCell(selectionCell('Select all rows'), expansionCell(false), sortLabel) : sortLabel}</awc-table-cell>`;
+    }).join('')}</awc-table-row></awc-table-head><awc-table-body>${rows}</awc-table-body><awc-table-foot><awc-table-row>${cells(['12 platforms', '3 columns', 'AWC UI'])}</awc-table-row></awc-table-foot></awc-table><awc-table-pagination slot="bottom" count="12" rows-per-page="6" rows-per-page-options="3,6,12" show-first-last></awc-table-pagination></awc-table-container>`,
     props: { selection: 'multiple', keepHeight: false, rowCount: samples.length },
     mode: 'wide', note: 'Sort, select and paginate the sample rows',
     setup: setupTablePreview,
@@ -60,10 +60,10 @@ export function tablePreviewRecipe() {
 }
 
 export function setupTablePreview(root) {
-  const table = root.querySelector('md-table');
-  const body = table?.querySelector('md-table-body');
-  const pagination = root.querySelector('md-table-pagination');
-  const toolbar = root.querySelector('md-table-toolbar');
+  const table = root.querySelector('awc-table');
+  const body = table?.querySelector('awc-table-body');
+  const pagination = root.querySelector('awc-table-pagination');
+  const toolbar = root.querySelector('awc-table-toolbar');
   if (!table || !body || !pagination) return;
   const authoredRows = [...body.children];
   const sampleValues = new Map(samples.map(([value, ...fields]) => [value, fields]));
@@ -96,8 +96,8 @@ export function setupTablePreview(root) {
     const visible = ordered.slice(offset, offset + size);
     // Keep live row instances and their state across order/page changes.
     if (visible.length !== body.children.length || visible.some((row, i) => row !== body.children[i])) body.replaceChildren(...visible);
-    for (const checkbox of table.querySelectorAll('md-checkbox')) {
-      checkbox.hidden = showEmpty || table.selection === 'none' || checkbox.closest('md-table-head') && table.selection !== 'multiple';
+    for (const checkbox of table.querySelectorAll('awc-checkbox')) {
+      checkbox.hidden = showEmpty || table.selection === 'none' || checkbox.closest('awc-table-head') && table.selection !== 'multiple';
     }
     for (const slot of table.querySelectorAll('.table-preview-selection')) slot.hidden = showEmpty || table.selection === 'none';
     if (updateOffset) table.rowOffset = offset;

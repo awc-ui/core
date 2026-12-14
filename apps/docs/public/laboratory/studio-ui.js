@@ -118,20 +118,20 @@ export function createStudioUI({ getState, onLayoutChange, notify }) {
       picker.addEventListener('mdChange', event => { if (event.target === picker) changeTheme({ [`${role}Hex`]: event.detail.value }); });
       picker.addEventListener('mdOpenChange', event => {
         if (event.target !== picker || !event.detail.open) return;
-        document.querySelectorAll('.theme-color-field md-color-picker').forEach(other => { if (other !== picker) other.open = false; });
+        document.querySelectorAll('.theme-color-field awc-color-picker').forEach(other => { if (other !== picker) other.open = false; });
       });
       if (role !== 'primary') $(`#theme-${role}-auto`).addEventListener('mdChange', event => changeTheme({ [`${role}Hex`]: event.detail.selected ? null : state.studioTheme.swatches[role] }));
     }
     $('#theme-sheet').addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;
-      const picker = document.querySelector('.theme-color-field md-color-picker[open]');
+      const picker = document.querySelector('.theme-color-field awc-color-picker[open]');
       if (!picker) return;
       event.preventDefault(); event.stopPropagation();
       picker.open = false;
       picker.querySelector('[slot="trigger"]').focus();
     });
     $('#theme-sheet').addEventListener('mdClose', event => {
-      if (event.target === $('#theme-sheet')) document.querySelectorAll('.theme-color-field md-color-picker').forEach(picker => { picker.open = false; });
+      if (event.target === $('#theme-sheet')) document.querySelectorAll('.theme-color-field awc-color-picker').forEach(picker => { picker.open = false; });
     });
     $('#theme-contrast').addEventListener('mdChange', event => { if (event.target === $('#theme-contrast')) changeTheme({ contrastLevel: Number(event.detail) }); });
     $('#theme-reset').addEventListener('click', () => changeTheme({ ...DEFAULT_STUDIO_THEME, mode: state.studioTheme.config.mode }));
@@ -266,9 +266,9 @@ function renderAccessibilityRun(run) {
   if (!rows.length) return '';
   const sourceNote = !run.verified ? 'Saved results · unverified report'
     : run.state !== 'running' && !run.source?.matchesCurrent ? 'Saved results · tested inputs changed or could not be verified' : '';
-  return `<section class="coverage-run-group coverage-accessibility" aria-label="${escape(heading)}"><md-card class="coverage-report-card" variant="outlined" full-width density="-1">
+  return `<section class="coverage-run-group coverage-accessibility" aria-label="${escape(heading)}"><awc-card class="coverage-report-card" variant="outlined" full-width density="-1">
     <h3>${escape(heading)}</h3>${sourceNote ? `<p class="coverage-run-description">${sourceNote}</p>` : ''}${rows.join('')}
-  </md-card></section>`;
+  </awc-card></section>`;
 }
 
 export function renderCoverageRun(run, category) {
@@ -283,14 +283,14 @@ export function renderCoverageRun(run, category) {
   const metricHTML = metrics.map(metric => {
     const rag = coverageRagStatus(metric.percent);
     return `<div class="coverage-measurement"><div><span>${metric.label}</span><strong>${metric.text}</strong></div>
-      ${rag ? `<md-meter variant="linear" min="0" max="100" value="${metric.percent}" color="${rag.color}" label="${escape(heading)} ${metric.label} coverage" value-text="${metric.text} · ${rag.label}" thickness="6"></md-meter>` : ''}
+      ${rag ? `<awc-meter variant="linear" min="0" max="100" value="${metric.percent}" color="${rag.color}" label="${escape(heading)} ${metric.label} coverage" value-text="${metric.text} · ${rag.label}" thickness="6"></awc-meter>` : ''}
       <small>${metric.covered} of ${metric.total} covered${rag ? ` · ${rag.label}` : ''}</small></div>`;
   }).join('');
-  return `<section class="coverage-run-group" aria-label="${escape(heading)}"><md-card class="coverage-report-card" variant="outlined" full-width density="-1">
+  return `<section class="coverage-run-group" aria-label="${escape(heading)}"><awc-card class="coverage-report-card" variant="outlined" full-width density="-1">
     <h3>${escape(heading)}</h3>
     ${sourceNote ? `<p class="coverage-run-description">${sourceNote}</p>` : ''}
     ${metricHTML ? `<div class="coverage-measurements">${metricHTML}</div>` : `<p class="coverage-empty">${run.state === 'running' ? 'Coverage measurement in progress.' : 'No coverage measurement available.'}</p>`}
-  </md-card></section>`;
+  </awc-card></section>`;
 }
 
 export function renderCoverageContent(entry, category) {
@@ -307,9 +307,9 @@ export function renderCoverageContent(entry, category) {
   const reports = runs.map(run => renderCoverageRun(run, category)).join('')
     || `<p class="coverage-empty">${category === 'accessibility' ? 'No accessibility results recorded.' : 'No coverage measurement available.'}</p>`;
   const files = entry.files || [];
-  const sourceRow = file => `<md-list-item type="link" href="https://github.com/awc-ui/core/blob/main/${escape(file.path)}" target="_blank" leading-icon="description" trailing-icon="open_in_new" supporting-text="${escape(file.kind === 'storybook-a11y-configuration' ? 'Configuration only' : `${file.testCount ?? 0} ${file.countKind === 'static-story-exports' ? 'story' : 'test'} declarations`)}" density="-2"><code slot="headline">${escape(file.path)}</code></md-list-item>`;
+  const sourceRow = file => `<awc-list-item type="link" href="https://github.com/awc-ui/core/blob/main/${escape(file.path)}" target="_blank" leading-icon="description" trailing-icon="open_in_new" supporting-text="${escape(file.kind === 'storybook-a11y-configuration' ? 'Configuration only' : `${file.testCount ?? 0} ${file.countKind === 'static-story-exports' ? 'story' : 'test'} declarations`)}" density="-2"><code slot="headline">${escape(file.path)}</code></awc-list-item>`;
   return `${reports}
-    <h3>Source files</h3>${files.length ? `<md-list class="coverage-source-list" label="Component test sources" density="-2">${files.map(sourceRow).join('<md-divider></md-divider>')}</md-list>` : '<p class="usage-empty">No test sources are attributed to this component in this category.</p>'}`;
+    <h3>Source files</h3>${files.length ? `<awc-list class="coverage-source-list" label="Component test sources" density="-2">${files.map(sourceRow).join('<awc-divider></awc-divider>')}</awc-list>` : '<p class="usage-empty">No test sources are attributed to this component in this category.</p>'}`;
 }
 
 export function createCoverageUI({ getState }) {
@@ -333,7 +333,7 @@ export function createCoverageUI({ getState }) {
     const request = { tag, generation: ++generation }; inFlight = request; currentTag = tag;
     if (!keep) {
       result = null; view = null;
-      root.innerHTML = '<div class="coverage-loading" role="status"><md-progress-indicator variant="circular" indeterminate size="24" label="Loading coverage evidence"></md-progress-indicator><span>Reading test sources and reports…</span></div>';
+      root.innerHTML = '<div class="coverage-loading" role="status"><awc-progress-indicator variant="circular" indeterminate size="24" label="Loading coverage evidence"></awc-progress-indicator><span>Reading test sources and reports…</span></div>';
     } else { view.error.hidden = true; view.error.textContent = ''; }
     busy(true);
     request.promise = (async () => {
@@ -373,8 +373,8 @@ export function createCoverageUI({ getState }) {
     staging.hidden = true;
     staging.setAttribute('aria-hidden', 'true');
     const panels = keys.map(key => `<div class="coverage-category" data-category="${key}" hidden>${renderCoverageContent(data.categories[key], key)}</div>`).join('');
-    staging.innerHTML = reuse ? panels : `<div class="coverage-heading"><div><h2>Test coverage</h2><p id="coverage-description"></p></div><md-button id="coverage-refresh" variant="text" size="sm" icon="refresh">Refresh</md-button></div>
-      <md-tabs id="coverage-tabs" variant="secondary" tab-width="auto" active-tab-index="${keys.indexOf(category)}" aria-label="Coverage category">${keys.map(key => `<md-tab label="${escape(data.categories[key].label)}"></md-tab>`).join('')}</md-tabs>
+    staging.innerHTML = reuse ? panels : `<div class="coverage-heading"><div><h2>Test coverage</h2><p id="coverage-description"></p></div><awc-button id="coverage-refresh" variant="text" size="sm" icon="refresh">Refresh</awc-button></div>
+      <awc-tabs id="coverage-tabs" variant="secondary" tab-width="auto" active-tab-index="${keys.indexOf(category)}" aria-label="Coverage category">${keys.map(key => `<awc-tab label="${escape(data.categories[key].label)}"></awc-tab>`).join('')}</awc-tabs>
       <p id="coverage-error" class="load-error" role="alert" hidden></p><div class="coverage-body">${panels}</div>`;
     const nextPanels = [...staging.querySelectorAll('.coverage-category')];
     // Hydrate in the final connected location: moving a hydrated AWC host can

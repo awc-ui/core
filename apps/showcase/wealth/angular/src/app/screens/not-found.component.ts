@@ -27,7 +27,7 @@ import { EmptyStateComponent } from '../components/empty-state.component';
       [title]="t('wealth.screen.notFound.title')"
       [subtitle]="t('wealth.screen.notFound.subtitle')"
     >
-      <md-button
+      <awc-button
         aside
         variant="tonal"
         size="sm"
@@ -35,7 +35,7 @@ import { EmptyStateComponent } from '../components/empty-state.component';
         [attr.href]="withBase(route.overview())"
       >
         {{ t('wealth.nav.overview') }}
-      </md-button>
+      </awc-button>
       <awc-empty-state [message]="t('wealth.empty.generic')" />
     </awc-screen>
   `,

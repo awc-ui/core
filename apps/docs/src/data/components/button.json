@@ -1,5 +1,5 @@
 {
-  "tag": "md-button",
+  "tag": "awc-button",
   "title": "Button",
   "slug": "button",
   "category": "Actions",
@@ -309,7 +309,7 @@
     }
   ],
   "dependencies": [
-    "md-ripple"
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],
@@ -318,7 +318,7 @@
       "name": "MdButtonClickDetail",
       "kind": "interface",
       "extends": "",
-      "body": "  /** The button's `value` prop (useful when grouped via `md-button-group`). */\n  value: string;\n  /** Whether toggle mode is enabled. */\n  toggle: boolean;\n  /**\n   * Selected state the button WILL transition to if the click is not\n   * cancelled. In non-toggle mode this is identical to `selected`.\n   */\n  selected: boolean;\n  /** Navigation target (empty if the button is not a link). */\n  href: string;\n  /** Browsing context (`_self`, `_blank`, …). */\n  target: string;\n  /** The original DOM event that triggered the activation. */\n  originalEvent: MouseEvent | KeyboardEvent;"
+      "body": "  /** The button's `value` prop (useful when grouped via `awc-button-group`). */\n  value: string;\n  /** Whether toggle mode is enabled. */\n  toggle: boolean;\n  /**\n   * Selected state the button WILL transition to if the click is not\n   * cancelled. In non-toggle mode this is identical to `selected`.\n   */\n  selected: boolean;\n  /** Navigation target (empty if the button is not a link). */\n  href: string;\n  /** Browsing context (`_self`, `_blank`, …). */\n  target: string;\n  /** The original DOM event that triggered the activation. */\n  originalEvent: MouseEvent | KeyboardEvent;"
     },
     {
       "name": "MdButtonChangeDetail",

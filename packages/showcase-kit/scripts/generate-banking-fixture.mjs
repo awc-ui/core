@@ -86,7 +86,7 @@ function monthStartBack(n) {
 const stampOn = (isoDate) =>
   `${isoDate}T${pad(ui(7, 22))}:${pad(ui(0, 59))}:${pad(ui(0, 59))}Z`;
 
-/** Two initials from a name, for md-avatar. */
+/** Two initials from a name, for awc-avatar. */
 function initialsOf(name) {
   const parts = name.replace(/[^\p{L}\s]/gu, ' ').trim().split(/\s+/);
   const a = parts[0]?.[0] ?? '';

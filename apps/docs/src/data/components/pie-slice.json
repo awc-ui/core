@@ -1,9 +1,9 @@
 {
-  "tag": "md-pie-slice",
+  "tag": "awc-pie-slice",
   "title": "Pie Slice",
   "slug": "pie-slice",
   "category": "Charts",
-  "subComponentOf": "md-pie-chart",
+  "subComponentOf": "awc-pie-chart",
   "storyId": null,
   "props": [
     {

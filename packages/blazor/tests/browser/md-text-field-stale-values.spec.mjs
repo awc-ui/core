@@ -345,7 +345,7 @@ async function exercise({ browser, browserName }, testInfo, config, rtt, testCas
     evidence.readiness = await page.evaluate(() => {
       const lab = document.querySelector('#md-text-field-stale-values');
       const shell = lab?.querySelector('awc-shell');
-      const host = shell?.querySelector('md-text-field');
+      const host = shell?.querySelector('awc-text-field');
       const input = host?.shadowRoot?.querySelector('input') ?? lab?.querySelector('input');
       return {
         renderer: lab?.getAttribute('data-renderer'),

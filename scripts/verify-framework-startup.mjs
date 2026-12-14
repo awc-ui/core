@@ -133,7 +133,7 @@ function installStartupProbe() {
     const hosts = [];
     const visit = root => {
       for (const element of root.querySelectorAll('*')) {
-        if (element.localName.startsWith('md-')) hosts.push(element);
+        if (element.localName.startsWith('awc-')) hosts.push(element);
         if (element.shadowRoot) visit(element.shadowRoot);
       }
     };
@@ -171,7 +171,7 @@ async function awaitHydration(page) {
 }
 
 async function clickThemeToggle(page) {
-  const selector = 'md-button[variant="tonal"]';
+  const selector = 'awc-button[variant="tonal"]';
   await page.click(selector);
   await page.waitForFunction(selector => document.documentElement.dataset.theme === 'dark' &&
     document.querySelector(selector).textContent.includes('Light Mode'), {}, selector);
@@ -184,7 +184,7 @@ async function verifyAngularForm(page) {
     name: '', country: '', terms: false, newsletter: false, score: 0,
   }, 'Angular reactive form must start with its configured values');
 
-  await page.type(`${form} md-text-field >>> input`, 'From input');
+  await page.type(`${form} awc-text-field >>> input`, 'From input');
   await page.waitForFunction(form => {
     const element = document.querySelector(form);
     return JSON.parse(element.querySelector('[data-model]').textContent).name === 'From input' &&
@@ -196,21 +196,21 @@ async function verifyAngularForm(page) {
     const element = document.querySelector(form);
     const { name, country, terms, newsletter, score } = JSON.parse(element.querySelector('[data-model]').textContent);
     return name === 'From model' && country === 'pt' && terms === true && newsletter === true && score === 5 &&
-      element.querySelector('md-text-field').shadowRoot.querySelector('input').value === name &&
-      element.querySelector('md-select').value === country &&
-      element.querySelector('md-checkbox').getAttribute('aria-checked') === 'true' &&
-      element.querySelector('md-switch').getAttribute('aria-checked') === 'true' &&
-      element.querySelector('md-rating').value === score;
+      element.querySelector('awc-text-field').shadowRoot.querySelector('input').value === name &&
+      element.querySelector('awc-select').value === country &&
+      element.querySelector('awc-checkbox').getAttribute('aria-checked') === 'true' &&
+      element.querySelector('awc-switch').getAttribute('aria-checked') === 'true' &&
+      element.querySelector('awc-rating').value === score;
   }, {}, form);
 
-  await page.click(`${form} md-checkbox`);
-  await page.click(`${form} md-switch`);
+  await page.click(`${form} awc-checkbox`);
+  await page.click(`${form} awc-switch`);
   await page.waitForFunction(form => {
     const element = document.querySelector(form);
     const { terms, newsletter } = JSON.parse(element.querySelector('[data-model]').textContent);
     return terms === false && newsletter === false &&
-      element.querySelector('md-checkbox').getAttribute('aria-checked') === 'false' &&
-      element.querySelector('md-switch').getAttribute('aria-checked') === 'false';
+      element.querySelector('awc-checkbox').getAttribute('aria-checked') === 'false' &&
+      element.querySelector('awc-switch').getAttribute('aria-checked') === 'false';
   }, {}, form);
 
   await page.$eval(form, element => element.reset());
@@ -219,11 +219,11 @@ async function verifyAngularForm(page) {
     const model = JSON.parse(element.querySelector('[data-model]').textContent);
     return Object.values(model).every(value => value === null) &&
       element.querySelector('[data-status]').textContent.trim() === 'INVALID' &&
-      element.querySelector('md-text-field').shadowRoot.querySelector('input').value === '';
+      element.querySelector('awc-text-field').shadowRoot.querySelector('input').value === '';
   }, {}, form);
 
   const clickButton = async text => {
-    for (const button of await page.$$('md-button')) {
+    for (const button of await page.$$('awc-button')) {
       if (await button.evaluate((element, text) => element.textContent.trim() === text, text)) {
         await button.click();
         return;
@@ -232,19 +232,19 @@ async function verifyAngularForm(page) {
     assert.fail(`Angular demo button not found: ${text}`);
   };
   await clickButton('Open Dialog');
-  await page.waitForFunction(() => document.querySelector('md-dialog').open === true);
+  await page.waitForFunction(() => document.querySelector('awc-dialog').open === true);
   await clickButton('Cancel');
-  await page.waitForFunction(() => document.querySelector('md-dialog').open === false &&
-    [...document.querySelectorAll('md-button')].some(button => button.textContent.trim() === 'Open Dialog'));
+  await page.waitForFunction(() => document.querySelector('awc-dialog').open === false &&
+    [...document.querySelectorAll('awc-button')].some(button => button.textContent.trim() === 'Open Dialog'));
   await page.click('#menu-anchor');
-  await page.waitForFunction(() => document.querySelector('md-menu[anchor="menu-anchor"]').open === true);
+  await page.waitForFunction(() => document.querySelector('awc-menu[anchor="menu-anchor"]').open === true);
   await page.click('#menu-anchor');
-  await page.waitForFunction(() => document.querySelector('md-menu[anchor="menu-anchor"]').open === false);
+  await page.waitForFunction(() => document.querySelector('awc-menu[anchor="menu-anchor"]').open === false);
   await clickButton('Open Bottom Sheet');
-  await page.waitForFunction(() => document.querySelector('md-bottom-sheet').open === true);
+  await page.waitForFunction(() => document.querySelector('awc-bottom-sheet').open === true);
   await page.keyboard.press('Escape');
-  await page.waitForFunction(() => document.querySelector('md-bottom-sheet').open === false &&
-    [...document.querySelectorAll('md-button')].some(button => button.textContent.trim() === 'Open Bottom Sheet'));
+  await page.waitForFunction(() => document.querySelector('awc-bottom-sheet').open === false &&
+    [...document.querySelectorAll('awc-button')].some(button => button.textContent.trim() === 'Open Bottom Sheet'));
 }
 
 async function verify(browser, name, root, profile = 'desktop') {
@@ -344,7 +344,7 @@ async function verify(browser, name, root, profile = 'desktop') {
       // Click the first visibly styled theme control without waiting for the
       // rest of the components or the held icon font to settle.
       await page.waitForFunction(() => {
-        const toggle = document.querySelector('md-button[variant="tonal"].hydrated');
+        const toggle = document.querySelector('awc-button[variant="tonal"].hydrated');
         const label = toggle?.shadowRoot?.querySelector('[part~="label"]');
         return performance.getEntriesByName('first-contentful-paint', 'paint').length > 0 &&
           toggle?.getAttribute('aria-disabled') === 'false' && toggle.textContent.includes('Dark Mode') &&
@@ -360,7 +360,7 @@ async function verify(browser, name, root, profile = 'desktop') {
       return;
     }
     if (name !== 'angular') {
-      await page.waitForFunction(() => document.querySelector('md-button') &&
+      await page.waitForFunction(() => document.querySelector('awc-button') &&
         performance.getEntriesByName('first-contentful-paint', 'paint').length > 0);
       assert(heldRuntime, `${name}: the production app must request its copied lazy loader`);
       const delayed = await page.evaluate(async () => {
@@ -403,7 +403,7 @@ async function verify(browser, name, root, profile = 'desktop') {
     if (slowAssets) {
       // Icons reserve their footprint even while their font request is pending.
       // Compare actual visible controls before and after the font arrives.
-      const rectangles = () => [...document.querySelectorAll('md-button,md-checkbox,md-text-field')]
+      const rectangles = () => [...document.querySelectorAll('awc-button,awc-checkbox,awc-text-field')]
         .filter(host => { const r = host.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; })
         .map(host => { const r = host.getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; });
       const beforeFont = await page.evaluate(rectangles);
@@ -425,7 +425,7 @@ async function verify(browser, name, root, profile = 'desktop') {
     }
     await page.waitForNetworkIdle({ idleTime: 250, timeout: 10_000 });
     await awaitHydration(page);
-    for (const selector of ['md-button', 'md-checkbox', 'md-text-field']) {
+    for (const selector of ['awc-button', 'awc-checkbox', 'awc-text-field']) {
       assert(await page.$eval(selector, host => host.shadowRoot && getComputedStyle(host).visibility === 'visible'),
         `${name}: ${selector} must render visibly`);
     }
@@ -443,8 +443,8 @@ async function verify(browser, name, root, profile = 'desktop') {
     if (name === 'angular') {
       await verifyAngularForm(page);
     } else {
-      await page.click('md-checkbox');
-      await page.waitForFunction(() => document.querySelector('md-checkbox').getAttribute('aria-checked') === 'true');
+      await page.click('awc-checkbox');
+      await page.waitForFunction(() => document.querySelector('awc-checkbox').getAttribute('aria-checked') === 'true');
     }
     await page.waitForNetworkIdle({ idleTime: 250, timeout: 10_000 });
     await awaitHydration(page);

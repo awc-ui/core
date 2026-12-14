@@ -10,19 +10,19 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdDialogCustomEvent } from "@awc-ui/core";
+import type { AwcDialogCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdDialog as MdDialogElement, defineCustomElement as defineMdDialog } from "@awc-ui/core/dist/components/md-dialog.js";
+import { AwcDialog as AwcDialogElement, defineCustomElement as defineAwcDialog } from "@awc-ui/core/dist/components/awc-dialog.js";
 
 export type MdDialogEvents = {
-    onMdOpen: EventName<MdDialogCustomEvent<void>>,
-    onMdClose: EventName<MdDialogCustomEvent<void>>,
-    onMdCancel: EventName<MdDialogCustomEvent<void>>
+    onMdOpen: EventName<AwcDialogCustomEvent<void>>,
+    onMdClose: EventName<AwcDialogCustomEvent<void>>,
+    onMdCancel: EventName<AwcDialogCustomEvent<void>>
 };
 
-export const MdDialog: StencilReactComponent<MdDialogElement, MdDialogEvents, Components.MdDialog> = /*@__PURE__*/ createComponent<MdDialogElement, MdDialogEvents, Components.MdDialog>({
-    tagName: 'md-dialog',
-    elementClass: MdDialogElement,
+export const MdDialog: StencilReactComponent<AwcDialogElement, MdDialogEvents, Components.AwcDialog> = /*@__PURE__*/ createComponent<AwcDialogElement, MdDialogEvents, Components.AwcDialog>({
+    tagName: 'awc-dialog',
+    elementClass: AwcDialogElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -30,5 +30,5 @@ export const MdDialog: StencilReactComponent<MdDialogElement, MdDialogEvents, Co
         onMdClose: 'mdClose',
         onMdCancel: 'mdCancel'
     } as MdDialogEvents,
-    defineCustomElement: defineMdDialog
+    defineCustomElement: defineAwcDialog
 });

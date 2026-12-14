@@ -25,7 +25,7 @@ class NativeButtonBehaviorTest {
             { event, _ -> calls += event }, inner, null, AWCURLRouter { calls += "navigate:${it.target}"; true }) { calls += "commit"; it }
         assertEquals(listOf("inner", "mdClick", "commit", "inner", "mdChange", "navigate:report"), calls)
         calls.clear()
-        AWCActionDispatcher(outer) { calls += "inner"; it.preventDefault() }.dispatch(AWCActionEvent("mdClick", "md-button", emptyMap()))
+        AWCActionDispatcher(outer) { calls += "inner"; it.preventDefault() }.dispatch(AWCActionEvent("mdClick", "awc-button", emptyMap()))
         assertEquals(listOf("inner", "outer"), calls)
     }
 

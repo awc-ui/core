@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdTableExpandToggle as MdTableExpandToggleElement, defineCustomElement as defineMdTableExpandToggle } from "@awc-ui/core/dist/components/md-table-expand-toggle.js";
+import { AwcTableExpandToggle as AwcTableExpandToggleElement, defineCustomElement as defineAwcTableExpandToggle } from "@awc-ui/core/dist/components/awc-table-expand-toggle.js";
 
 export type MdTableExpandToggleEvents = NonNullable<unknown>;
 
-export const MdTableExpandToggle: StencilReactComponent<MdTableExpandToggleElement, MdTableExpandToggleEvents, Components.MdTableExpandToggle> = /*@__PURE__*/ createComponent<MdTableExpandToggleElement, MdTableExpandToggleEvents, Components.MdTableExpandToggle>({
-    tagName: 'md-table-expand-toggle',
-    elementClass: MdTableExpandToggleElement,
+export const MdTableExpandToggle: StencilReactComponent<AwcTableExpandToggleElement, MdTableExpandToggleEvents, Components.AwcTableExpandToggle> = /*@__PURE__*/ createComponent<AwcTableExpandToggleElement, MdTableExpandToggleEvents, Components.AwcTableExpandToggle>({
+    tagName: 'awc-table-expand-toggle',
+    elementClass: AwcTableExpandToggleElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdTableExpandToggleEvents,
-    defineCustomElement: defineMdTableExpandToggle
+    defineCustomElement: defineAwcTableExpandToggle
 });

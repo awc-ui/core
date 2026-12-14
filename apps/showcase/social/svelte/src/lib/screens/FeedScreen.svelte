@@ -68,11 +68,11 @@ import { FEED_PAGE, feedItems, storyRail, suggestedPeople, type Person } from '@
   <div class="feed-layout">
     <div class="feed">
       <div class="discovery-tools">
-        <md-text-field label={copy.search} value={search} on:mdInput={onSearch}><span slot="leading-icon" class="material-symbols-outlined" aria-hidden="true">search</span></md-text-field>
-        <div class="discovery-tools__filters" role="group" aria-label={copy.eyebrow}><md-button variant={filter === 'all' ? 'tonal' : 'text'} size="sm" icon="auto_awesome" aria-pressed={filter === 'all'} on:mdClick={() => setFilter('all')}>{copy.all}</md-button>
-<md-button variant={filter === 'saved' ? 'tonal' : 'text'} size="sm" icon="bookmark" aria-pressed={filter === 'saved'} on:mdClick={() => setFilter('saved')}>{copy.second}</md-button>
-<md-button variant={filter === 'carousel' ? 'tonal' : 'text'} size="sm" icon="view_carousel" aria-pressed={filter === 'carousel'} on:mdClick={() => setFilter('carousel')}>{copy.third}</md-button></div>
-        <div class="discovery-tools__row"><p class="discovery-tools__count" role="status">{discoveryCount(items.length, $t.locale)}</p><md-button class="discovery-tools__reset" size="sm" variant="text" icon="restart_alt" disabled={!search && filter === 'all'} on:mdClick={() => {search = ''; setFilter('all');}}>{copy.clear}</md-button></div>
+        <awc-text-field label={copy.search} value={search} on:mdInput={onSearch}><span slot="leading-icon" class="material-symbols-outlined" aria-hidden="true">search</span></awc-text-field>
+        <div class="discovery-tools__filters" role="group" aria-label={copy.eyebrow}><awc-button variant={filter === 'all' ? 'tonal' : 'text'} size="sm" icon="auto_awesome" aria-pressed={filter === 'all'} on:mdClick={() => setFilter('all')}>{copy.all}</awc-button>
+<awc-button variant={filter === 'saved' ? 'tonal' : 'text'} size="sm" icon="bookmark" aria-pressed={filter === 'saved'} on:mdClick={() => setFilter('saved')}>{copy.second}</awc-button>
+<awc-button variant={filter === 'carousel' ? 'tonal' : 'text'} size="sm" icon="view_carousel" aria-pressed={filter === 'carousel'} on:mdClick={() => setFilter('carousel')}>{copy.third}</awc-button></div>
+        <div class="discovery-tools__row"><p class="discovery-tools__count" role="status">{discoveryCount(items.length, $t.locale)}</p><awc-button class="discovery-tools__reset" size="sm" variant="text" icon="restart_alt" disabled={!search && filter === 'all'} on:mdClick={() => {search = ''; setFilter('all');}}>{copy.clear}</awc-button></div>
       </div>
       {#if visible.length === 0}
         <EmptyState message={copy.empty} hint={copy.hint} />
@@ -90,9 +90,9 @@ import { FEED_PAGE, feedItems, storyRail, suggestedPeople, type Person } from '@
 
       {#if shown < items.length}
         <div class="feed__more">
-          <md-button on:mdClick={() => (shown = items.length)} variant="tonal" icon="expand_more">
+          <awc-button on:mdClick={() => (shown = items.length)} variant="tonal" icon="expand_more">
             {$t('social.action.viewAll')}
-          </md-button>
+          </awc-button>
         </div>
       {:else}
         <div class="feed__end" hidden={items.length === 0}>
@@ -109,7 +109,7 @@ import { FEED_PAGE, feedItems, storyRail, suggestedPeople, type Person } from '@
     <aside class="feed-aside">
       <Panel title={$t('social.panel.suggested')}>
         <svelte:fragment slot="actions"><Count value={suggestions.length} /></svelte:fragment>
-        <!-- PLAIN ROWS, NOT `md-list-item`. Four text slots and a trailing
+        <!-- PLAIN ROWS, NOT `awc-list-item`. Four text slots and a trailing
              action do not fit in a 340px aside: the handle rendered as a
              truncated small-caps overline and "Follows you" wrapped to three
              lines beside the button. -->

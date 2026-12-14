@@ -1,6 +1,6 @@
 import type { Entry } from '../index';
 
-/** md-menu demo strings — menu-item labels, group labels, badges, and the few
+/** awc-menu demo strings — menu-item labels, group labels, badges, and the few
  *  generic trigger/form labels shown to the end user. Shared verbs (save, delete,
  *  edit, settings) come from common.ts and are referenced by the story directly. */
 export const messages: Record<string, Entry> = {

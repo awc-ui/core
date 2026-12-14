@@ -8,7 +8,7 @@ tableOfContents:
 import ComponentDemo from "../../../components/ComponentDemo.astro";
 
 **The classic "bring your data" flow.** A linear
-[`md-stepper`](/components/stepper/) walks the user through Upload, Map
+[`awc-stepper`](/components/stepper/) walks the user through Upload, Map
 columns, Validate, and Import. Each step gates the built-in Continue button on
 its own condition — the upload must finish, every CSV column must be mapped —
 and the final step runs the import itself, locking navigation with `loading`
@@ -18,143 +18,143 @@ advances past an incomplete step, and the whole wizard resets on Finish.
 <ComponentDemo
   label="Live preview — upload, map the third column, then let the import run itself"
   html={`<div style="max-width: 680px; margin-inline: auto;">
-  <md-stepper next-disabled label="CSV import progress">
-    <md-step label="Upload" description="Choose your file">
+  <awc-stepper next-disabled label="CSV import progress">
+    <awc-step label="Upload" description="Choose your file">
       <div style="display: grid; gap: 14px; padding: 16px 4px 4px;">
         <span style="font: var(--md-sys-typescale-title-medium); color: var(--md-sys-color-on-surface);">Upload your CSV</span>
         <span data-upload-status style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">contacts.csv — 214 KB, ready to upload</span>
-        <md-progress-indicator data-upload-progress value="0" max="2148" label="Uploading contacts.csv"></md-progress-indicator>
-        <div><md-button data-upload variant="tonal">Upload contacts.csv</md-button></div>
+        <awc-progress-indicator data-upload-progress value="0" max="2148" label="Uploading contacts.csv"></awc-progress-indicator>
+        <div><awc-button data-upload variant="tonal">Upload contacts.csv</awc-button></div>
       </div>
-    </md-step>
-    <md-step label="Map columns" description="Match CSV to fields">
+    </awc-step>
+    <awc-step label="Map columns" description="Match CSV to fields">
       <div style="display: grid; gap: 16px; padding: 16px 4px 4px;">
         <span style="font: var(--md-sys-typescale-title-medium); color: var(--md-sys-color-on-surface);">Match each CSV column to a contact field</span>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;">
-          <md-select data-map label="name" value="full_name">
-            <md-select-option value="full_name">Full name</md-select-option>
-            <md-select-option value="email">Email</md-select-option>
-            <md-select-option value="company">Company</md-select-option>
-            <md-select-option value="phone">Phone</md-select-option>
-            <md-select-option value="skip">Do not import</md-select-option>
-          </md-select>
-          <md-select data-map label="email_address" value="email">
-            <md-select-option value="full_name">Full name</md-select-option>
-            <md-select-option value="email">Email</md-select-option>
-            <md-select-option value="company">Company</md-select-option>
-            <md-select-option value="phone">Phone</md-select-option>
-            <md-select-option value="skip">Do not import</md-select-option>
-          </md-select>
-          <md-select data-map label="company" placeholder="Choose a field" supporting-text="Unmapped">
-            <md-select-option value="full_name">Full name</md-select-option>
-            <md-select-option value="email">Email</md-select-option>
-            <md-select-option value="company">Company</md-select-option>
-            <md-select-option value="phone">Phone</md-select-option>
-            <md-select-option value="skip">Do not import</md-select-option>
-          </md-select>
+          <awc-select data-map label="name" value="full_name">
+            <awc-select-option value="full_name">Full name</awc-select-option>
+            <awc-select-option value="email">Email</awc-select-option>
+            <awc-select-option value="company">Company</awc-select-option>
+            <awc-select-option value="phone">Phone</awc-select-option>
+            <awc-select-option value="skip">Do not import</awc-select-option>
+          </awc-select>
+          <awc-select data-map label="email_address" value="email">
+            <awc-select-option value="full_name">Full name</awc-select-option>
+            <awc-select-option value="email">Email</awc-select-option>
+            <awc-select-option value="company">Company</awc-select-option>
+            <awc-select-option value="phone">Phone</awc-select-option>
+            <awc-select-option value="skip">Do not import</awc-select-option>
+          </awc-select>
+          <awc-select data-map label="company" placeholder="Choose a field" supporting-text="Unmapped">
+            <awc-select-option value="full_name">Full name</awc-select-option>
+            <awc-select-option value="email">Email</awc-select-option>
+            <awc-select-option value="company">Company</awc-select-option>
+            <awc-select-option value="phone">Phone</awc-select-option>
+            <awc-select-option value="skip">Do not import</awc-select-option>
+          </awc-select>
         </div>
-        <md-table-container>
-          <md-table column-template="1fr 1.4fr 1fr" label="CSV preview" density="compact">
-            <md-table-head>
-              <md-table-row rowgroup="head">
-                <md-table-cell head scope="col">name</md-table-cell>
-                <md-table-cell head scope="col">email_address</md-table-cell>
-                <md-table-cell head scope="col">company</md-table-cell>
-              </md-table-row>
-            </md-table-head>
-            <md-table-body>
-              <md-table-row>
-                <md-table-cell>Priya Raman</md-table-cell>
-                <md-table-cell>priya.raman@northwind.io</md-table-cell>
-                <md-table-cell>Northwind</md-table-cell>
-              </md-table-row>
-              <md-table-row>
-                <md-table-cell>Jonas Weber</md-table-cell>
-                <md-table-cell>j.weber@helios-labs.de</md-table-cell>
-                <md-table-cell>Helios Labs</md-table-cell>
-              </md-table-row>
-              <md-table-row>
-                <md-table-cell>Ana Petrescu</md-table-cell>
-                <md-table-cell>ana.petrescu@cluj.dev</md-table-cell>
-                <md-table-cell>—</md-table-cell>
-              </md-table-row>
-            </md-table-body>
-          </md-table>
-        </md-table-container>
+        <awc-table-container>
+          <awc-table column-template="1fr 1.4fr 1fr" label="CSV preview" density="compact">
+            <awc-table-head>
+              <awc-table-row rowgroup="head">
+                <awc-table-cell head scope="col">name</awc-table-cell>
+                <awc-table-cell head scope="col">email_address</awc-table-cell>
+                <awc-table-cell head scope="col">company</awc-table-cell>
+              </awc-table-row>
+            </awc-table-head>
+            <awc-table-body>
+              <awc-table-row>
+                <awc-table-cell>Priya Raman</awc-table-cell>
+                <awc-table-cell>priya.raman@northwind.io</awc-table-cell>
+                <awc-table-cell>Northwind</awc-table-cell>
+              </awc-table-row>
+              <awc-table-row>
+                <awc-table-cell>Jonas Weber</awc-table-cell>
+                <awc-table-cell>j.weber@helios-labs.de</awc-table-cell>
+                <awc-table-cell>Helios Labs</awc-table-cell>
+              </awc-table-row>
+              <awc-table-row>
+                <awc-table-cell>Ana Petrescu</awc-table-cell>
+                <awc-table-cell>ana.petrescu@cluj.dev</awc-table-cell>
+                <awc-table-cell>—</awc-table-cell>
+              </awc-table-row>
+            </awc-table-body>
+          </awc-table>
+        </awc-table-container>
         <span style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Showing the first 3 of 2,148 rows.</span>
       </div>
-    </md-step>
-    <md-step label="Validate" description="Review issues">
+    </awc-step>
+    <awc-step label="Validate" description="Review issues">
       <div style="display: grid; gap: 14px; padding: 16px 4px 4px;">
         <span style="font: var(--md-sys-typescale-title-medium); color: var(--md-sys-color-on-surface);">2 of 2,148 rows need attention</span>
         <div style="display: flex; align-items: center; gap: 12px;">
-          <span style="position: relative; display: inline-flex; width: 12px; height: 12px; flex: none;"><md-status-dot state="online"></md-status-dot></span>
+          <span style="position: relative; display: inline-flex; width: 12px; height: 12px; flex: none;"><awc-status-dot state="online"></awc-status-dot></span>
           <span style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);">2,146 rows passed every check and are ready to import.</span>
         </div>
         <div style="display: flex; align-items: center; gap: 12px;">
-          <span style="position: relative; display: inline-flex; width: 12px; height: 12px; flex: none;"><md-status-dot state="busy"></md-status-dot></span>
+          <span style="position: relative; display: inline-flex; width: 12px; height: 12px; flex: none;"><awc-status-dot state="busy"></awc-status-dot></span>
           <span style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);">Error — row 214: "jmoore@@acmemail" is not a valid email address. The row will be skipped.</span>
         </div>
         <div style="display: flex; align-items: center; gap: 12px;">
-          <span style="position: relative; display: inline-flex; width: 12px; height: 12px; flex: none;"><md-status-dot state="away"></md-status-dot></span>
+          <span style="position: relative; display: inline-flex; width: 12px; height: 12px; flex: none;"><awc-status-dot state="away"></awc-status-dot></span>
           <span style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);">Warning — row 1,027 duplicates row 312 (same email). The duplicate will be skipped.</span>
         </div>
       </div>
-    </md-step>
-    <md-step label="Import" description="Bring the data in">
+    </awc-step>
+    <awc-step label="Import" description="Bring the data in">
       <div style="display: grid; gap: 14px; padding: 16px 4px 4px;">
         <span style="font: var(--md-sys-typescale-title-medium); color: var(--md-sys-color-on-surface);">Importing into Contacts</span>
-        <md-progress-indicator data-import-progress value="0" max="2146" label="Importing contacts"></md-progress-indicator>
+        <awc-progress-indicator data-import-progress value="0" max="2146" label="Importing contacts"></awc-progress-indicator>
         <span data-import-status style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">The import starts automatically when you reach this step.</span>
       </div>
-    </md-step>
-  </md-stepper>
+    </awc-step>
+  </awc-stepper>
 </div>
-<md-snackbar data-result closeable auto-hide-duration="6000"></md-snackbar>`}
-  htmlForCode={`<md-stepper next-disabled label="CSV import progress">
-  <md-step label="Upload" description="Choose your file">
-    <md-progress-indicator value="0" max="2148" label="Uploading contacts.csv"></md-progress-indicator>
-    <md-button variant="tonal">Upload contacts.csv</md-button>
-  </md-step>
-  <md-step label="Map columns" description="Match CSV to fields">
-    <md-select label="email_address" value="email">
-      <md-select-option value="full_name">Full name</md-select-option>
-      <md-select-option value="email">Email</md-select-option>
-      <md-select-option value="company">Company</md-select-option>
-      <md-select-option value="skip">Do not import</md-select-option>
-    </md-select>
-    <md-table-container>
-      <md-table column-template="1fr 1.4fr 1fr" label="CSV preview" density="compact">
-        <md-table-head>
-          <md-table-row rowgroup="head">
-            <md-table-cell head scope="col">name</md-table-cell>
-            <md-table-cell head scope="col">email_address</md-table-cell>
-            <md-table-cell head scope="col">company</md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body>
-          <md-table-row>
-            <md-table-cell>Priya Raman</md-table-cell>
-            <md-table-cell>priya.raman@northwind.io</md-table-cell>
-            <md-table-cell>Northwind</md-table-cell>
-          </md-table-row>
-        </md-table-body>
-      </md-table>
-    </md-table-container>
-  </md-step>
-  <md-step label="Validate" description="Review issues">
+<awc-snackbar data-result closeable auto-hide-duration="6000"></awc-snackbar>`}
+  htmlForCode={`<awc-stepper next-disabled label="CSV import progress">
+  <awc-step label="Upload" description="Choose your file">
+    <awc-progress-indicator value="0" max="2148" label="Uploading contacts.csv"></awc-progress-indicator>
+    <awc-button variant="tonal">Upload contacts.csv</awc-button>
+  </awc-step>
+  <awc-step label="Map columns" description="Match CSV to fields">
+    <awc-select label="email_address" value="email">
+      <awc-select-option value="full_name">Full name</awc-select-option>
+      <awc-select-option value="email">Email</awc-select-option>
+      <awc-select-option value="company">Company</awc-select-option>
+      <awc-select-option value="skip">Do not import</awc-select-option>
+    </awc-select>
+    <awc-table-container>
+      <awc-table column-template="1fr 1.4fr 1fr" label="CSV preview" density="compact">
+        <awc-table-head>
+          <awc-table-row rowgroup="head">
+            <awc-table-cell head scope="col">name</awc-table-cell>
+            <awc-table-cell head scope="col">email_address</awc-table-cell>
+            <awc-table-cell head scope="col">company</awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body>
+          <awc-table-row>
+            <awc-table-cell>Priya Raman</awc-table-cell>
+            <awc-table-cell>priya.raman@northwind.io</awc-table-cell>
+            <awc-table-cell>Northwind</awc-table-cell>
+          </awc-table-row>
+        </awc-table-body>
+      </awc-table>
+    </awc-table-container>
+  </awc-step>
+  <awc-step label="Validate" description="Review issues">
     <span style="position: relative; display: inline-flex; width: 12px; height: 12px;">
-      <md-status-dot state="busy"></md-status-dot>
+      <awc-status-dot state="busy"></awc-status-dot>
     </span>
     Error — row 214: invalid email address. The row will be skipped.
-  </md-step>
-  <md-step label="Import" description="Bring the data in">
-    <md-progress-indicator value="0" max="2146" label="Importing contacts"></md-progress-indicator>
-  </md-step>
-</md-stepper>
-<md-snackbar closeable auto-hide-duration="6000"></md-snackbar>`}
+  </awc-step>
+  <awc-step label="Import" description="Bring the data in">
+    <awc-progress-indicator value="0" max="2146" label="Importing contacts"></awc-progress-indicator>
+  </awc-step>
+</awc-stepper>
+<awc-snackbar closeable auto-hide-duration="6000"></awc-snackbar>`}
   script={`
-    const stepper = root.querySelector('md-stepper');
+    const stepper = root.querySelector('awc-stepper');
     const uploadBtn = root.querySelector('[data-upload]');
     const uploadBar = root.querySelector('[data-upload-progress]');
     const uploadStatus = root.querySelector('[data-upload-status]');
@@ -401,47 +401,47 @@ const initialColumns = () => [
     MdTableBody, MdTableCell, MdTableContainer, MdTableHead, MdTableRow,
   ],
   template:
-    '<md-stepper label="CSV import progress" [nextDisabled]="nextDisabled" ' +
+    '<awc-stepper label="CSV import progress" [nextDisabled]="nextDisabled" ' +
     '  [loading]="importing" (mdStepChange)="onStepChange($event)" (mdComplete)="onFinish()">' +
-    '  <md-step label="Upload" description="Choose your file">' +
+    '  <awc-step label="Upload" description="Choose your file">' +
     '    <p>{{ uploadStatus }}</p>' +
-    '    <md-progress-indicator [value]="sent" [max]="total" label="Uploading contacts.csv"></md-progress-indicator>' +
-    '    <md-button variant="tonal" [disabled]="sent > 0" (mdClick)="startUpload()">{{ uploaded ? "Uploaded" : "Upload contacts.csv" }}</md-button>' +
-    '  </md-step>' +
-    '  <md-step label="Map columns" description="Match CSV to fields">' +
+    '    <awc-progress-indicator [value]="sent" [max]="total" label="Uploading contacts.csv"></awc-progress-indicator>' +
+    '    <awc-button variant="tonal" [disabled]="sent > 0" (mdClick)="startUpload()">{{ uploaded ? "Uploaded" : "Upload contacts.csv" }}</awc-button>' +
+    '  </awc-step>' +
+    '  <awc-step label="Map columns" description="Match CSV to fields">' +
     '    @for (col of columns; track col.label) {' +
-    '      <md-select [label]="col.label" [(ngModel)]="col.value" placeholder="Choose a field">' +
+    '      <awc-select [label]="col.label" [(ngModel)]="col.value" placeholder="Choose a field">' +
     '        @for (f of fields; track f.value) {' +
-    '          <md-select-option [value]="f.value">{{ f.label }}</md-select-option>' +
+    '          <awc-select-option [value]="f.value">{{ f.label }}</awc-select-option>' +
     '        }' +
-    '      </md-select>' +
+    '      </awc-select>' +
     '    }' +
-    '    <md-table-container>' +
-    '      <md-table columnTemplate="1fr 1.4fr 1fr" label="CSV preview" density="compact">' +
-    '        <md-table-head><md-table-row rowgroup="head">' +
-    '          <md-table-cell [head]="true" scope="col">name</md-table-cell>' +
-    '          <md-table-cell [head]="true" scope="col">email_address</md-table-cell>' +
-    '          <md-table-cell [head]="true" scope="col">company</md-table-cell>' +
-    '        </md-table-row></md-table-head>' +
-    '        <md-table-body><md-table-row>' +
-    '          <md-table-cell>Priya Raman</md-table-cell>' +
-    '          <md-table-cell>priya.raman@northwind.io</md-table-cell>' +
-    '          <md-table-cell>Northwind</md-table-cell>' +
-    '        </md-table-row></md-table-body>' +
-    '      </md-table>' +
-    '    </md-table-container>' +
-    '  </md-step>' +
-    '  <md-step label="Validate" description="Review issues">' +
-    '    <p><span class="dot"><md-status-dot state="online"></md-status-dot></span> 2,146 rows passed every check and are ready to import.</p>' +
-    '    <p><span class="dot"><md-status-dot state="busy"></md-status-dot></span> Error — row 214: the email address is invalid. The row will be skipped.</p>' +
-    '    <p><span class="dot"><md-status-dot state="away"></md-status-dot></span> Warning — row 1,027 duplicates row 312 (same email). The duplicate will be skipped.</p>' +
-    '  </md-step>' +
-    '  <md-step label="Import" description="Bring the data in">' +
-    '    <md-progress-indicator [value]="done" [max]="valid" label="Importing contacts"></md-progress-indicator>' +
+    '    <awc-table-container>' +
+    '      <awc-table columnTemplate="1fr 1.4fr 1fr" label="CSV preview" density="compact">' +
+    '        <awc-table-head><awc-table-row rowgroup="head">' +
+    '          <awc-table-cell [head]="true" scope="col">name</awc-table-cell>' +
+    '          <awc-table-cell [head]="true" scope="col">email_address</awc-table-cell>' +
+    '          <awc-table-cell [head]="true" scope="col">company</awc-table-cell>' +
+    '        </awc-table-row></awc-table-head>' +
+    '        <awc-table-body><awc-table-row>' +
+    '          <awc-table-cell>Priya Raman</awc-table-cell>' +
+    '          <awc-table-cell>priya.raman@northwind.io</awc-table-cell>' +
+    '          <awc-table-cell>Northwind</awc-table-cell>' +
+    '        </awc-table-row></awc-table-body>' +
+    '      </awc-table>' +
+    '    </awc-table-container>' +
+    '  </awc-step>' +
+    '  <awc-step label="Validate" description="Review issues">' +
+    '    <p><span class="dot"><awc-status-dot state="online"></awc-status-dot></span> 2,146 rows passed every check and are ready to import.</p>' +
+    '    <p><span class="dot"><awc-status-dot state="busy"></awc-status-dot></span> Error — row 214: the email address is invalid. The row will be skipped.</p>' +
+    '    <p><span class="dot"><awc-status-dot state="away"></awc-status-dot></span> Warning — row 1,027 duplicates row 312 (same email). The duplicate will be skipped.</p>' +
+    '  </awc-step>' +
+    '  <awc-step label="Import" description="Bring the data in">' +
+    '    <awc-progress-indicator [value]="done" [max]="valid" label="Importing contacts"></awc-progress-indicator>' +
     '    <p>{{ importStatus }}</p>' +
-    '  </md-step>' +
-    '</md-stepper>' +
-    '<md-snackbar [closeable]="true" [autoHideDuration]="6000" [message]="resultMsg"></md-snackbar>',
+    '  </awc-step>' +
+    '</awc-stepper>' +
+    '<awc-snackbar [closeable]="true" [autoHideDuration]="6000" [message]="resultMsg"></awc-snackbar>',
   styles: ['.dot { position: relative; display: inline-flex; width: 12px; height: 12px; }'],
 })
 export class CsvImportWizardComponent {
@@ -527,7 +527,7 @@ const FIELDS = [
   { value: 'skip', label: 'Do not import' },
 ];
 
-const stepper = ref();    // wrapper component — its $el is the md-stepper element
+const stepper = ref();    // wrapper component — its $el is the awc-stepper element
 const snackbar = ref();
 const active = ref(0);
 const sent = ref(0);
@@ -639,7 +639,7 @@ function onFinish() {   // Finish resets the whole flow
 .dot { position: relative; display: inline-flex; width: 12px; height: 12px; }
 </style>`}
   svelte={`<script lang="ts">
-  // The package registers the raw md-* elements. Client-only — in SvelteKit,
+  // The package registers the raw awc-* elements. Client-only — in SvelteKit,
   // guard with: import { browser } from '$app/environment'; if (browser) ...
   import { defineCustomElements } from '@awc-ui/svelte';
   if (typeof window !== 'undefined') defineCustomElements(window);
@@ -721,54 +721,54 @@ function onFinish() {   // Finish resets the whole flow
   }
 </script>
 
-<md-stepper bind:this={stepperEl} label="CSV import progress" next-disabled={nextDisabled}
+<awc-stepper bind:this={stepperEl} label="CSV import progress" next-disabled={nextDisabled}
   loading={importing} on:mdStepChange={onStepChange} on:mdComplete={onFinish}>
-  <md-step label="Upload" description="Choose your file">
+  <awc-step label="Upload" description="Choose your file">
     <p>{uploadStatus}</p>
-    <md-progress-indicator value={sent} max={TOTAL} label="Uploading contacts.csv"></md-progress-indicator>
-    <md-button variant="tonal" disabled={sent > 0} on:mdClick={startUpload}>
+    <awc-progress-indicator value={sent} max={TOTAL} label="Uploading contacts.csv"></awc-progress-indicator>
+    <awc-button variant="tonal" disabled={sent > 0} on:mdClick={startUpload}>
       {uploaded ? 'Uploaded' : 'Upload contacts.csv'}
-    </md-button>
-  </md-step>
-  <md-step label="Map columns" description="Match CSV to fields">
+    </awc-button>
+  </awc-step>
+  <awc-step label="Map columns" description="Match CSV to fields">
     {#each columns as col, i (col.label)}
-      <md-select label={col.label} value={col.value} placeholder="Choose a field"
+      <awc-select label={col.label} value={col.value} placeholder="Choose a field"
         on:mdChange={(e) => setColumn(i, e.detail)}>
         {#each FIELDS as f (f.value)}
-          <md-select-option value={f.value}>{f.label}</md-select-option>
+          <awc-select-option value={f.value}>{f.label}</awc-select-option>
         {/each}
-      </md-select>
+      </awc-select>
     {/each}
-    <md-table-container>
-      <md-table column-template="1fr 1.4fr 1fr" label="CSV preview" density="compact">
-        <md-table-head>
-          <md-table-row rowgroup="head">
-            <md-table-cell head scope="col">name</md-table-cell>
-            <md-table-cell head scope="col">email_address</md-table-cell>
-            <md-table-cell head scope="col">company</md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body>
-          <md-table-row>
-            <md-table-cell>Priya Raman</md-table-cell>
-            <md-table-cell>priya.raman@northwind.io</md-table-cell>
-            <md-table-cell>Northwind</md-table-cell>
-          </md-table-row>
-        </md-table-body>
-      </md-table>
-    </md-table-container>
-  </md-step>
-  <md-step label="Validate" description="Review issues">
-    <p><span class="dot"><md-status-dot state="online"></md-status-dot></span> 2,146 rows passed every check and are ready to import.</p>
-    <p><span class="dot"><md-status-dot state="busy"></md-status-dot></span> Error — row 214: the email address is invalid. The row will be skipped.</p>
-    <p><span class="dot"><md-status-dot state="away"></md-status-dot></span> Warning — row 1,027 duplicates row 312 (same email). The duplicate will be skipped.</p>
-  </md-step>
-  <md-step label="Import" description="Bring the data in">
-    <md-progress-indicator value={done} max={VALID} label="Importing contacts"></md-progress-indicator>
+    <awc-table-container>
+      <awc-table column-template="1fr 1.4fr 1fr" label="CSV preview" density="compact">
+        <awc-table-head>
+          <awc-table-row rowgroup="head">
+            <awc-table-cell head scope="col">name</awc-table-cell>
+            <awc-table-cell head scope="col">email_address</awc-table-cell>
+            <awc-table-cell head scope="col">company</awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body>
+          <awc-table-row>
+            <awc-table-cell>Priya Raman</awc-table-cell>
+            <awc-table-cell>priya.raman@northwind.io</awc-table-cell>
+            <awc-table-cell>Northwind</awc-table-cell>
+          </awc-table-row>
+        </awc-table-body>
+      </awc-table>
+    </awc-table-container>
+  </awc-step>
+  <awc-step label="Validate" description="Review issues">
+    <p><span class="dot"><awc-status-dot state="online"></awc-status-dot></span> 2,146 rows passed every check and are ready to import.</p>
+    <p><span class="dot"><awc-status-dot state="busy"></awc-status-dot></span> Error — row 214: the email address is invalid. The row will be skipped.</p>
+    <p><span class="dot"><awc-status-dot state="away"></awc-status-dot></span> Warning — row 1,027 duplicates row 312 (same email). The duplicate will be skipped.</p>
+  </awc-step>
+  <awc-step label="Import" description="Bring the data in">
+    <awc-progress-indicator value={done} max={VALID} label="Importing contacts"></awc-progress-indicator>
     <p>{importStatus}</p>
-  </md-step>
-</md-stepper>
-<md-snackbar bind:this={snackbarEl} closeable auto-hide-duration="6000"></md-snackbar>
+  </awc-step>
+</awc-stepper>
+<awc-snackbar bind:this={snackbarEl} closeable auto-hide-duration="6000"></awc-snackbar>
 
 <style>
   .dot { position: relative; display: inline-flex; width: 12px; height: 12px; }
@@ -779,12 +779,12 @@ function onFinish() {   // Finish resets the whole flow
 
 | Component | Role in this screen |
 |---|---|
-| [`md-stepper`](/components/stepper/) | The spine. `mode="linear"` (the default) keeps future step headers unreachable, `next-disabled` gates the built-in Continue per step, `loading` locks both nav buttons during the import, and `mdComplete` on Finish resets the flow via `reset()`. Content inside each `md-step` gives every step a full-width panel under the header row. |
-| [`md-progress-indicator`](/components/progress-indicator/) | Two determinate bars fed raw counts (`value="1432" max="2148"`) rather than pre-computed percentages — the fraction is clamped internally and published as `aria-valuenow` / `aria-valuemax`. |
-| [`md-select`](/components/select/) | One mapping control per CSV column. `mdChange` re-evaluates the Continue gate, `placeholder` + `supporting-text` flag the still-unmapped column, and options carry stable `value` identifiers separate from their labels. |
-| [`md-table`](/components/table/) | A compact (`density="compact"`) three-column preview of the first rows, with explicit tracks via `column-template` and proper `head scope="col"` header cells. |
-| [`md-status-dot`](/components/status-dot/) | Per-finding severity in the validation report — green for clean rows, red for the hard error, amber for the duplicate warning. Each dot sits in a `position: relative` wrapper span, as the dot positions itself absolutely. |
-| [`md-snackbar`](/components/snackbar/) | The import result: low-priority confirmation that auto-hides after 6 s and carries a close button. |
+| [`awc-stepper`](/components/stepper/) | The spine. `mode="linear"` (the default) keeps future step headers unreachable, `next-disabled` gates the built-in Continue per step, `loading` locks both nav buttons during the import, and `mdComplete` on Finish resets the flow via `reset()`. Content inside each `awc-step` gives every step a full-width panel under the header row. |
+| [`awc-progress-indicator`](/components/progress-indicator/) | Two determinate bars fed raw counts (`value="1432" max="2148"`) rather than pre-computed percentages — the fraction is clamped internally and published as `aria-valuenow` / `aria-valuemax`. |
+| [`awc-select`](/components/select/) | One mapping control per CSV column. `mdChange` re-evaluates the Continue gate, `placeholder` + `supporting-text` flag the still-unmapped column, and options carry stable `value` identifiers separate from their labels. |
+| [`awc-table`](/components/table/) | A compact (`density="compact"`) three-column preview of the first rows, with explicit tracks via `column-template` and proper `head scope="col"` header cells. |
+| [`awc-status-dot`](/components/status-dot/) | Per-finding severity in the validation report — green for clean rows, red for the hard error, amber for the duplicate warning. Each dot sits in a `position: relative` wrapper span, as the dot positions itself absolutely. |
+| [`awc-snackbar`](/components/snackbar/) | The import result: low-priority confirmation that auto-hides after 6 s and carries a close button. |
 
 ## The details that make it production-grade
 
@@ -816,7 +816,7 @@ function onFinish() {   // Finish resets the whole flow
   under its step with per-step Back / Continue — better when panels are short
   and the flow is embedded in a settings page.
 - **Server-confirmed stages:** set `auto-complete="false"` and mark each
-  `md-step` `completed` yourself only after the backend acknowledges it, so
+  `awc-step` `completed` yourself only after the backend acknowledges it, so
   steps never look done before they are.
 - **Revisitable mapping:** add `editable` to the Map columns step — users can
   step back to adjust a mapping without un-completing the validation step
@@ -826,7 +826,7 @@ function onFinish() {   // Finish resets the whole flow
 
 - Recipe: [Two-factor verification](/recipes/two-factor-verification/) —
   gating a flow on validation, with loading and error states.
-- Component manuals: [`md-stepper`](/components/stepper/) — the step
+- Component manuals: [`awc-stepper`](/components/stepper/) — the step
   advancement API, `mdBeforeChange` validation hook, and panel placement
-  rules; [`md-select`](/components/select/) — filtering, async loading, and
+  rules; [`awc-select`](/components/select/) — filtering, async loading, and
   form participation.

@@ -9,7 +9,7 @@
  * their own arrays disagree the first time one of them forgets the id
  * tie-break; two ports that call the same selector cannot.
  *
- * `md-table` SORTS NOTHING BY ITSELF. `sort-by` / `sort-order` are display
+ * `awc-table` SORTS NOTHING BY ITSELF. `sort-by` / `sort-order` are display
  * state and `mdSortChange` is a request — the manual is explicit, and the
  * three-state cycle (asc → desc → off) reports `order: 'none'` with an empty
  * column, which is what the reset branch below is for.
@@ -147,7 +147,7 @@ export function HouseholdHoldings({
     <div className="stack">
       <div className="row" ref={facetRef}>
         {facets.map((facet) => (
-          <md-chip
+          <awc-chip
             key={facet.assetClass}
             data-class={facet.assetClass}
             variant="filter"
@@ -164,8 +164,8 @@ export function HouseholdHoldings({
       {rows.length === 0 ? (
         <EmptyState message={t('wealth.empty.holdings')} hint />
       ) : (
-        <md-table-container variant="outlined" class="table-host">
-          <md-table
+        <awc-table-container variant="outlined" class="table-host">
+          <awc-table
             ref={tableRef}
             label={t('wealth.panel.holdings')}
             column-template={layout.columns}
@@ -178,96 +178,96 @@ export function HouseholdHoldings({
             sort-by={sort.column}
             sort-order={sort.order}
           >
-            <md-table-head>
-              {/* No `active` / `order` on the labels: md-table declares the sort
+            <awc-table-head>
+              {/* No `active` / `order` on the labels: awc-table declares the sort
                   above and pushes both down into every label on sync, so a
                   value written here could only ever disagree with it. */}
-              <md-table-row rowgroup="head">
+              <awc-table-row rowgroup="head">
                 {columns.map((column) => (
-                  <md-table-cell
+                  <awc-table-cell
                     key={column.label}
                     head
                     scope="col"
                     numeric={column.numeric || undefined}
                   >
                     {column.key ? (
-                      <md-table-sort-label
+                      <awc-table-sort-label
                         column={column.key}
                         default-order={NUMERIC_KEYS.includes(column.key) ? 'desc' : 'asc'}
                         icon-position={column.numeric ? 'start' : 'end'}
                       >
                         {column.label}
-                      </md-table-sort-label>
+                      </awc-table-sort-label>
                     ) : (
                       column.label
                     )}
-                  </md-table-cell>
+                  </awc-table-cell>
                 ))}
-              </md-table-row>
-            </md-table-head>
+              </awc-table-row>
+            </awc-table-head>
 
-            <md-table-body>
+            <awc-table-body>
               {rows.map((position) => (
-                <md-table-row key={position.id} value={position.id}>
-                  <md-table-cell>
+                <awc-table-row key={position.id} value={position.id}>
+                  <awc-table-cell>
                     <span className="strong">{position.ticker}</span>
-                  </md-table-cell>
-                  <md-table-cell>{position.instrumentName}</md-table-cell>
-                  <md-table-cell>
+                  </awc-table-cell>
+                  <awc-table-cell>{position.instrumentName}</awc-table-cell>
+                  <awc-table-cell>
                     <AssetClassChip assetClass={position.assetClass} />
-                  </md-table-cell>
-                  <md-table-cell>{position.currency}</md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell>{position.currency}</awc-table-cell>
+                  <awc-table-cell numeric>
                     <Num value={position.quantity} />
-                  </md-table-cell>
+                  </awc-table-cell>
                   {/* The LOCAL price, in the instrument's own currency — the
                       EUR twin is the market-value column beside it. */}
-                  <md-table-cell numeric>
+                  <awc-table-cell numeric>
                     <Money value={position.price} currency={position.currency} digits={2} />
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <Money value={position.marketValueEur} compact />
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <Signed value={position.unrealisedPl} compact />
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <Signed value={position.unrealisedPlPct} kind="percent" />
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <Percent value={position.weight} digits={1} />
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <Signed value={position.dayChangePct} kind="percent" />
-                  </md-table-cell>
-                </md-table-row>
+                  </awc-table-cell>
+                </awc-table-row>
               ))}
-            </md-table-body>
+            </awc-table-body>
 
             {totals ? (
-              <md-table-foot>
-                <md-table-row rowgroup="foot">
+              <awc-table-foot>
+                <awc-table-row rowgroup="foot">
                   {/* `head` + `scope="row"` makes this a rowheader, which is
                       what associates the two figures beside it with the word
                       "Total" — without it a screen reader reads them as bare
                       numbers in an unnamed row. `scope` without `head` is
                       inert. Same idiom the credit-risk facility table uses,
                       and what `verify-showcase-a11y.mjs` asserts. */}
-                  <md-table-cell head scope="row" colspan="6">{t('wealth.common.total')}</md-table-cell>
-                  <md-table-cell numeric>
+                  <awc-table-cell head scope="row" colspan="6">{t('wealth.common.total')}</awc-table-cell>
+                  <awc-table-cell numeric>
                     <Money value={totals.marketValue} compact />
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <Signed value={totals.unrealisedPl} compact />
-                  </md-table-cell>
-                  <md-table-cell />
-                  <md-table-cell />
-                  <md-table-cell />
-                </md-table-row>
-              </md-table-foot>
+                  </awc-table-cell>
+                  <awc-table-cell />
+                  <awc-table-cell />
+                  <awc-table-cell />
+                </awc-table-row>
+              </awc-table-foot>
             ) : null}
-          </md-table>
-        </md-table-container>
+          </awc-table>
+        </awc-table-container>
       )}
     </div>
   );

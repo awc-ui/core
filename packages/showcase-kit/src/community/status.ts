@@ -19,7 +19,7 @@ import type {
   Rsvp,
 } from './types';
 
-/** The tones `md-*` components accept for `color`. */
+/** The tones `awc-*` components accept for `color`. */
 export type Tone =
   | 'primary'
   | 'secondary'

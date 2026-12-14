@@ -24,9 +24,9 @@ public sealed class MdTimePickerTests : BunitContext
         var picker = Render<MdTimePicker>(p => p.Add(x => x.Value, "09:05"));
         picker.WaitForAssertion(() => Assert.Equal(new AwcUiStrings().Slow, picker.Find("[data-awc-catalog-status][role=status]").TextContent));
         var shell = picker.Find("awc-shell");
-        Assert.Equal("md-time-picker", shell.GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-time-picker", shell.GetAttribute("data-awc-kind"));
         Assert.False(shell.HasAttribute("data-awc-attach"));
-        Assert.NotNull(shell.QuerySelector("md-time-picker[data-awc-catalog-pending]"));
+        Assert.NotNull(shell.QuerySelector("awc-time-picker[data-awc-catalog-pending]"));
         Assert.Null(typeof(MdTimePicker).GetCustomAttribute<ExperimentalAttribute>());
     }
 

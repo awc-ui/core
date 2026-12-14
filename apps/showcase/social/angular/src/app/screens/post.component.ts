@@ -77,7 +77,7 @@ import { SnackbarComponent, type SnackbarMessage } from './snackbar.component';
                 <!-- awc-person-name, not a second link: this row is already
                      one link, and an anchor inside an anchor is invalid. -->
                 <a class="post-card__author" [routerLink]="appPath(route.person(author.handle))">
-                  <awc-avatar [person]="author" size="small" [ring]="true" />
+                  <awc-showcase-avatar [person]="author" size="small" [ring]="true" />
                   <span class="post-card__names">
                     <awc-person-name [person]="author" [showHandle]="true" />
                     @if (post.locationKey) {
@@ -92,12 +92,12 @@ import { SnackbarComponent, type SnackbarMessage } from './snackbar.component';
 
               <div class="row">
                 @for (id of post.topics; track id) {
-                  <md-chip
+                  <awc-chip
                     variant="assist"
                     appearance="outlined"
                     color="secondary"
                     [attr.label]="t('social.topic.' + id)"
-                  ></md-chip>
+                  ></awc-chip>
                 }
               </div>
 
@@ -140,7 +140,7 @@ import { SnackbarComponent, type SnackbarMessage } from './snackbar.component';
                   <p>{{ t('social.empty.commentsHint') }}</p>
                 </div>
               } @else {
-                <md-list
+                <awc-list
                   [attr.label]="t('social.panel.comments')"
                   interaction-mode="multi-action"
                   list-style="segmented"
@@ -151,14 +151,14 @@ import { SnackbarComponent, type SnackbarMessage } from './snackbar.component';
                        screen reader nothing. No overline: it cost a whole line,
                        so a reply stood taller than the comment it answered. -->
                   @for (comment of comments; track comment.id) {
-                    <md-list-item
+                    <awc-list-item
                       [attr.data-reply]="comment.replyToId ? '' : null"
                       [attr.headline]="personOf(comment).displayName"
                       [attr.supporting-text]="t(comment.bodyKey)"
                       lines="2"
                     >
                       <span slot="leading">
-                        <awc-avatar [person]="personOf(comment)" size="small" />
+                        <awc-showcase-avatar [person]="personOf(comment)" size="small" />
                       </span>
                       <span slot="trailing" class="comment-trailing">
                         @if (comment.replyToId) {
@@ -171,18 +171,18 @@ import { SnackbarComponent, type SnackbarMessage } from './snackbar.component';
                           <span class="visually-hidden">{{ t('social.count.likes') }}</span>
                         </span>
                       </span>
-                    </md-list-item>
+                    </awc-list-item>
                   }
 
                   @for (body of added; track $index) {
-                    <md-list-item
+                    <awc-list-item
                       data-mine=""
                       [attr.headline]="t('social.common.you')"
                       [attr.supporting-text]="body"
                       lines="2"
-                    ></md-list-item>
+                    ></awc-list-item>
                   }
-                </md-list>
+                </awc-list>
               }
 
               @if (!post.commentsDisabled) {
@@ -191,7 +191,7 @@ import { SnackbarComponent, type SnackbarMessage } from './snackbar.component';
                        a band at the top for its label to float into — 28px
                        against 8px below, measured — and on a single-line box
                        that band is simply empty. -->
-                  <md-text-field
+                  <awc-text-field
                     variant="outlined"
                     [attr.label]="t('social.action.comment')"
                     [attr.value]="draft"
@@ -199,22 +199,22 @@ import { SnackbarComponent, type SnackbarMessage } from './snackbar.component';
                     rows="1"
                     full-width
                     (mdInput)="draft = $any($event).detail ?? ''"
-                  ></md-text-field>
-                  <md-button
+                  ></awc-text-field>
+                  <awc-button
                     variant="filled"
                     icon="send"
                     [attr.soft-disabled]="draft.trim() === '' ? '' : null"
                     (mdClick)="submit()"
                   >
                     {{ t('social.action.post') }}
-                  </md-button>
+                  </awc-button>
                 </div>
               }
             </awc-panel>
           </div>
         </div>
 
-        <awc-snackbar [message]="message" [onClose]="close" />
+        <awc-showcase-snackbar [message]="message" [onClose]="close" />
       </awc-screen>
     }
   `,

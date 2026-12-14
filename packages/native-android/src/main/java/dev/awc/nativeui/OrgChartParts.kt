@@ -10,13 +10,13 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 
 /**
- * md-organization-chart's exported `::part()` targets (14), styled with the shared sparse part vocabulary (AWCTablePartStyle).
+ * awc-organization-chart's exported `::part()` targets (14), styled with the shared sparse part vocabulary (AWCTablePartStyle).
  * Part rules come from the outer tree, so they win over the hooks and the parts' own state rules. What each part shows:
  * viewport (background-color, border-radius, opacity, padding); tree, group, branch, branch-on-path (background-color,
  * border-radius, opacity); node, node-selected — a selected card takes both, node-selected last (background-color,
  * border-radius, opacity, padding); state-layer (background-color, opacity — it replaces the hover / pressed / selected
  * opacities); avatar, avatar-image (opacity); name, title (color, font-size, font-weight, letter-spacing, opacity); toggle,
- * the md-icon-button host (background-color, border-radius, opacity); empty (color, background-color, border-radius,
+ * the awc-icon-button host (background-color, border-radius, opacity); empty (color, background-color, border-radius,
  * opacity, padding, font-size, font-weight, letter-spacing).
  */
 enum class AWCOrgChartPart(val part: String) {
@@ -24,7 +24,7 @@ enum class AWCOrgChartPart(val part: String) {
     STATE_LAYER("state-layer"), AVATAR("avatar"), AVATAR_IMAGE("avatar-image"), NAME("name"), TITLE("title"), TOGGLE("toggle"), EMPTY("empty");
     companion object { fun of(part: String): AWCOrgChartPart? = entries.firstOrNull { it.part == part } }
 }
-/** md-organization-chart's name for the shared part vocabulary. */
+/** awc-organization-chart's name for the shared part vocabulary. */
 typealias AWCOrgChartPartAppearance = AWCTablePartStyle
 
 /** The resolved part declarations of one chart. */

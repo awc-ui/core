@@ -4,7 +4,7 @@ import CoreText
 
 // MARK: - Hooks
 
-/// md-navigation-rail-tab's public hooks (`--md-navigation-rail-tab-*`, the source stylesheet's documented list). Colours
+/// awc-navigation-rail-tab's public hooks (`--md-navigation-rail-tab-*`, the source stylesheet's documented list). Colours
 /// are `#RRGGBB(AA)`, lengths points, the indicator shape one corner radius (9999 = full), opacities 0…1, the caret
 /// duration milliseconds. `labelTypography` accepts a pixel-size CSS font shorthand; explicit typography wins the active and expanded defaults.
 public struct AWCNavigationRailTabAppearance: Equatable, Sendable {
@@ -62,7 +62,7 @@ public struct AWCNavigationRailTabAppearance: Equatable, Sendable {
     }
 }
 
-/// md-navigation-rail's nineteen hooks (`--md-navigation-rail-*`) plus the md-navigation-rail-tab hooks set on the rail,
+/// awc-navigation-rail's nineteen hooks (`--md-navigation-rail-*`) plus the awc-navigation-rail-tab hooks set on the rail,
 /// which every destination inherits. The container shape is the CSS border-radius corners (physical), the elevation the
 /// CSS box-shadow layers.
 public struct AWCNavigationRailAppearance: Equatable, Sendable {
@@ -85,7 +85,7 @@ public struct AWCNavigationRailAppearance: Equatable, Sendable {
         self.horizontalPaddingBlock = len(horizontalPaddingBlock); self.horizontalPaddingInline = len(horizontalPaddingInline); self.logoIconSize = len(logoIconSize)
         self.paddingBlock = len(paddingBlock); self.paddingInline = len(paddingInline); self.tab = tab
     }
-    /// Laboratory names: the rail hooks plus every md-navigation-rail-tab hook (inherited by the destinations).
+    /// Laboratory names: the rail hooks plus every awc-navigation-rail-tab hook (inherited by the destinations).
     public init(values: [String: AWCValue]) {
         let shape: AWCCornerShape? = { if case .object(let o)? = values["containerShape"] { return AWCCornerShape(values: o) }; return nil }()
         let elevation: [AWCBoxShadow]? = { if case .array(let a)? = values["containerElevation"] {
@@ -122,7 +122,7 @@ public struct AWCNavigationRailAppearance: Equatable, Sendable {
     }
 }
 
-/// md-navigation-rail's methods: `expand()`, `collapse()`, `toggle()` (each emits mdExpand / mdCollapse when the variant
+/// awc-navigation-rail's methods: `expand()`, `collapse()`, `toggle()` (each emits mdExpand / mdCollapse when the variant
 /// changes), `focusTab(index)` (moves keyboard focus and the roving tab stop, no selection) and the destinations'
 /// `clearSubmenuSelection()` by index.
 @MainActor @Observable public final class AWCNavigationRailController {
@@ -138,7 +138,7 @@ public struct AWCNavigationRailAppearance: Equatable, Sendable {
 }
 // MARK: - Parts
 
-/// md-navigation-rail's CSS parts (CEM order). Part rules come from the outer tree, so a native part appearance wins over
+/// awc-navigation-rail's CSS parts (CEM order). Part rules come from the outer tree, so a native part appearance wins over
 /// the hooks and every internal state rule (an opacity replaces the part's own state-driven opacity). Every part honours
 /// `backgroundColor`, `cornerShape` and `opacity` on its source box (the opacity also covers what the part contains);
 /// `color` inherits to the footer profile text (footer, footer-profile, footer-content) and inks the overflow trigger;
@@ -148,7 +148,7 @@ public enum AWCNavigationRailPart: String, CaseIterable, Sendable, Hashable {
     case scrim, container, logo, logoContracted = "logo-contracted", logoExpanded = "logo-expanded", toggle, header, fab, destinations
     case overflow, overflowTrigger = "overflow-trigger", footer, footerProfile = "footer-profile", footerLeading = "footer-leading", footerContent = "footer-content"
 }
-/// md-navigation-rail-tab's CSS parts (CEM order). indicator: `backgroundColor` (every destination, whatever its state),
+/// awc-navigation-rail-tab's CSS parts (CEM order). indicator: `backgroundColor` (every destination, whatever its state),
 /// `cornerShape` (also the state layer's), `width` / `height`, `opacity`; state-layer: `backgroundColor`, `opacity` (fixed
 /// in every state); icon-wrapper: `backgroundColor`, `cornerShape`, `opacity`, `color` (inherited by the icon); icon:
 /// `color`, `fontSize` (the glyph inside its unchanged box), `opacity`; label: `color`, `fontSize`, `lineHeight`,
@@ -157,7 +157,7 @@ public enum AWCNavigationRailPart: String, CaseIterable, Sendable, Hashable {
 public enum AWCNavigationRailTabPart: String, CaseIterable, Sendable, Hashable {
     case indicator, label, iconWrapper = "icon-wrapper", icon, stateLayer = "state-layer", caret, anchor
 }
-/// The shared sparse part vocabulary (md-accordion / md-list).
+/// The shared sparse part vocabulary (awc-accordion / awc-list).
 public typealias AWCNavigationRailPartAppearance = AWCAccordionPartAppearance
 private struct AWCNavigationRailPartsKey: EnvironmentKey { static let defaultValue: [AWCNavigationRailPart: AWCNavigationRailPartAppearance] = [:] }
 private struct AWCNavigationRailTabPartsKey: EnvironmentKey { static let defaultValue: [AWCNavigationRailTabPart: AWCNavigationRailPartAppearance] = [:] }
@@ -192,11 +192,11 @@ private struct AWCNavigationRailTabPartModifier: ViewModifier {
     }
 }
 public extension View {
-    /// `md-navigation-rail::part(<part>)` styling for the rails in this subtree.
+    /// `awc-navigation-rail::part(<part>)` styling for the rails in this subtree.
     func awcNavigationRailPartAppearance(_ value: AWCNavigationRailPartAppearance, part: AWCNavigationRailPart) -> some View {
         modifier(AWCNavigationRailPartModifier(part: part, value: value))
     }
-    /// `md-navigation-rail-tab::part(<part>)` styling for every destination in this subtree, or — with `id` — only for the
+    /// `awc-navigation-rail-tab::part(<part>)` styling for every destination in this subtree, or — with `id` — only for the
     /// destination whose node id matches (declared on it, so it wins over the subtree value).
     func awcNavigationRailTabPartAppearance(_ value: AWCNavigationRailPartAppearance, part: AWCNavigationRailTabPart, for id: String? = nil) -> some View {
         modifier(AWCNavigationRailTabPartModifier(part: part, value: value, id: id))
@@ -219,7 +219,7 @@ public extension EnvironmentValues {
     var awcNavigationRailViewport: CGSize? { get { self[AWCNavigationRailViewportKey.self] } set { self[AWCNavigationRailViewportKey.self] = newValue } }
 }
 extension EnvironmentValues {
-    /// A vertical navigation rail's fab-size, read by its slotted md-fab (the labelled FAB's icon inset).
+    /// A vertical navigation rail's fab-size, read by its slotted awc-fab (the labelled FAB's icon inset).
     var awcFabRailSize: Double? { get { self[AWCFabRailSizeKey.self] } set { self[AWCFabRailSizeKey.self] = newValue } }
 }
 private struct AWCNavigationRailAppearanceModifier: ViewModifier {
@@ -240,7 +240,7 @@ public extension View {
 
 // MARK: - Model
 
-/// One md-navigation-rail-tab as the rail sees it.
+/// One awc-navigation-rail-tab as the rail sees it.
 struct AWCRailTabSpec {
     let node: AWCNode
     var id: String { node.id }
@@ -257,8 +257,8 @@ struct AWCRailTabSpec {
     var href: String { p["href"]?.string ?? "" }
     var target: String { p["target"]?.string ?? "" }
     var slotIcon: AWCNode? { node.children.first { $0.slot == "icon" } }
-    var menu: AWCNode? { node.children.first { $0.slot == "submenu" && $0.tag == "md-menu" } }
-    var menuItems: [AWCNode] { menu?.children.filter { $0.tag == "md-menu-item" } ?? [] }
+    var menu: AWCNode? { node.children.first { $0.slot == "submenu" && $0.tag == "awc-menu" } }
+    var menuItems: [AWCNode] { menu?.children.filter { $0.tag == "awc-menu-item" } ?? [] }
     /// A link destination: an accepted `href` on an enabled destination (source `sanitizeHref`).
     var isLink: Bool { !disabled && !href.isEmpty && AWCURLRouter(baseURL: URL(string: "https://native.invalid/")) { _ in false }.request(href: href, nodeID: "") != nil }
     /// nil: no badge; "": the dot; text: the large badge (a number above 999 reads "999+").
@@ -394,7 +394,7 @@ struct AWCRailLayoutInput {
     var reveal: [Double] = []
     var submenuSelected: Set<Int> = []
     var proposedWidth = 0.0
-    /// A destination alone (md-navigation-rail-tab outside a rail).
+    /// A destination alone (awc-navigation-rail-tab outside a rail).
     var standalone = false
     /// The modal surface as rendered (its inset / size transition); nil: the layout's own (final) surface.
     var surface: CGRect? = nil
@@ -567,7 +567,7 @@ enum AWCRailLayout {
             ty += Double(tabs[k].frame.height) + m.tabGap
         }
         if i.standalone, let s = i.specs.first, !out.tabs.isEmpty {
-            // A destination alone is Web's lone md-navigation-rail-tab: inline-size 100% of its box (the pill and label centred),
+            // A destination alone is Web's lone awc-navigation-rail-tab: inline-size 100% of its box (the pill and label centred),
             // its own block size (min-block-size 56), at the box's origin; no rail around it.
             let w = max(cw, i.proposedWidth)
             var g = stacked(s, i.tabMetrics[0], active: i.activeIndex == 0, visibility: i.labelVisibility, width: w, height: nil,
@@ -757,7 +757,7 @@ struct AWCRailTabRendered {
     @ObservationIgnored var anchors: [String: AnyObject] = [:]
     init(node: AWCNode) {
         toggleTarget = AWCPopupTarget(id: node.id + "-toggle")
-        let tabs = node.children.filter { $0.tag == "md-navigation-rail-tab" }
+        let tabs = node.children.filter { $0.tag == "awc-navigation-rail-tab" }
         lastActiveProperty = node.properties["activeIndex"]
         var index = Int(node.properties["activeIndex"]?.number ?? -1)
         // Authors may mark a destination `active` instead of setting activeIndex (adopted before the first sync).
@@ -766,7 +766,7 @@ struct AWCRailTabRendered {
         lastVariantProperty = node.properties["variant"]
         variant = node.properties["variant"]?.string == "expanded" ? "expanded" : "standard"
         for t in tabs {
-            let items = t.children.first { $0.slot == "submenu" && $0.tag == "md-menu" }?.children.filter { $0.tag == "md-menu-item" } ?? []
+            let items = t.children.first { $0.slot == "submenu" && $0.tag == "awc-menu" }?.children.filter { $0.tag == "awc-menu-item" } ?? []
             if let j = items.firstIndex(where: { $0.properties["selected"]?.bool == true || $0.properties["aria-checked"]?.string == "true" }) { submenuSelection[t.id] = j }
         }
     }
@@ -817,10 +817,10 @@ struct AWCRailRoot: Layout {
     }
 }
 
-/// md-navigation-rail: the rail (standard 80 / expanded 220, modal overlay with scrim, or a horizontal bar) with its
+/// awc-navigation-rail: the rail (standard 80 / expanded 220, modal overlay with scrim, or a horizontal bar) with its
 /// logo, toggle, header, FAB, destinations (roving tab stop, arrows, Home/End, Enter/Space, Escape in a modal), overflow
 /// trigger and footer profile; the expand/collapse width transition with the destinations' FLIP, the destinations' CSS
-/// transitions (effects-fast 150 ms) and md-ripple, as the source.
+/// transitions (effects-fast 150 ms) and awc-ripple, as the source.
 struct AWCNativeNavigationRail: View {
     let node: AWCNode
     let properties: [String: AWCValue]
@@ -855,7 +855,7 @@ struct AWCNativeNavigationRail: View {
     var reduced: Bool { reducedOverride ?? systemReduceMotion }
     var rtl: Bool { direction == .rightToLeft }
     var standalone: Bool { properties["_standalone"]?.bool == true }
-    var specs: [AWCRailTabSpec] { node.children.filter { $0.tag == "md-navigation-rail-tab" }.map(AWCRailTabSpec.init) }
+    var specs: [AWCRailTabSpec] { node.children.filter { $0.tag == "awc-navigation-rail-tab" }.map(AWCRailTabSpec.init) }
     var horizontal: Bool { properties["orientation"]?.string == "horizontal" }
     var modal: Bool { properties["modal"]?.bool == true && !horizontal }
     var fullHeight: Bool { properties["fullHeight"]?.bool == true }
@@ -912,10 +912,10 @@ struct AWCNativeNavigationRail: View {
         let s = specs[index]
         guard !s.disabled else { return }
         if s.menu != nil { openSubmenu(index); return }
-        if standalone { emit("mdTabClick", s.id, "md-navigation-rail-tab", .object(["value": .string(s.value)])); follow(s); return }
+        if standalone { emit("mdTabClick", s.id, "awc-navigation-rail-tab", .object(["value": .string(s.value)])); follow(s); return }
         // aria-disabled (and overflowed) destinations stop the click at the rail.
         guard !skipped(s, index) else { return }
-        emit("mdTabClick", s.id, "md-navigation-rail-tab", .object(["value": .string(s.value)]))
+        emit("mdTabClick", s.id, "awc-navigation-rail-tab", .object(["value": .string(s.value)]))
         select(index, value: s.value)
         if s.isLink { follow(s) }
     }
@@ -923,7 +923,7 @@ struct AWCNativeNavigationRail: View {
         let changed = index != runtime.activeIndex
         setActive(index); runtime.roving = index
         for t in specs where t.id != specs[index].id { runtime.submenuSelection[t.id] = nil }
-        if changed { emit("mdTabChange", node.id, "md-navigation-rail", .object(["index": .number(Double(index)), "value": .string(value)])) }
+        if changed { emit("mdTabChange", node.id, "awc-navigation-rail", .object(["index": .number(Double(index)), "value": .string(value)])) }
     }
     func keyActivate(_ index: Int) {
         let specs = specs
@@ -961,7 +961,7 @@ struct AWCNativeNavigationRail: View {
         runtime.pendingFlip = !reduced && !horizontal
         runtime.roving = nil
         if !fromProperty { runtime.lastVariantProperty = .string(next); setProperty("variant", .string(next)) }
-        emit(next == "expanded" ? "mdExpand" : "mdCollapse", node.id, "md-navigation-rail", .null)
+        emit(next == "expanded" ? "mdExpand" : "mdCollapse", node.id, "awc-navigation-rail", .null)
     }
     func openSubmenu(_ index: Int) {
         let specs = specs
@@ -971,16 +971,16 @@ struct AWCNativeNavigationRail: View {
             AWCRailMenuItem(title: item.properties["headline"]?.string ?? item.authoredTextContent, icon: "", enabled: item.properties["disabled"]?.bool != true,
                             checked: runtime.submenuSelection[s.id] == j) { [runtime] in
                 runtime.submenuSelection[s.id] = j
-                if standalone { emit("mdTabClick", s.id, "md-navigation-rail-tab", .object(["value": .string(s.value)])); return }
+                if standalone { emit("mdTabClick", s.id, "awc-navigation-rail-tab", .object(["value": .string(s.value)])); return }
                 guard !skipped(s, index) else { return }
-                emit("mdTabClick", s.id, "md-navigation-rail-tab", .object(["value": .string(s.value)]))
+                emit("mdTabClick", s.id, "awc-navigation-rail-tab", .object(["value": .string(s.value)]))
                 select(index, value: s.value)
                 runtime.submenuSelection[s.id] = j
             }
         }
         present(items, anchor: s.id, above: false) { open in
             runtime.menuOpen = open ? s.id : nil
-            emit("mdSubmenuToggle", s.id, "md-navigation-rail-tab", .object(["open": .bool(open)]))
+            emit("mdSubmenuToggle", s.id, "awc-navigation-rail-tab", .object(["open": .bool(open)]))
         }
     }
     func openOverflow() {
@@ -1370,7 +1370,7 @@ extension AWCNativeNavigationRail {
         }
         .frame(width: size.width, height: size.height, alignment: .topLeading)
         .environment(\.layoutDirection, .leftToRight)
-        .awcInspect(nodeID: node.id, name: "md-navigation-rail") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-navigation-rail") { _ in
             ["variant": .string(runtime.variant), "activeIndex": .number(Double(runtime.activeIndex)), "width": .number(Double(f.host.width)),
              "host": .array([f.host.minX, f.host.minY, f.host.width, f.host.height].map { .number(Double($0)) }),
              "container": .array([f.surface.minX, f.surface.minY, f.surface.width, f.surface.height].map { .number(Double($0)) }),
@@ -1499,7 +1499,7 @@ extension AWCNativeNavigationRail {
         }
         if expandable {
             let open = runtime.variant == "expanded"
-            renderChild(AWCNode(id: node.id + "-toggle", tag: "md-icon-button",
+            renderChild(AWCNode(id: node.id + "-toggle", tag: "awc-icon-button",
                                 properties: ["icon": .string(open ? "menu_open" : "menu"), "aria-label": .string(toggleLabel), "aria-expanded": .string(open ? "true" : "false")], children: []),
                         { event in if event.name == "mdClick" { setVariant(nil) } })
                 .environment(\.awcPopupTarget, runtime.toggleTarget)
@@ -1511,7 +1511,7 @@ extension AWCNativeNavigationRail {
             // A column centred on the block axis (above its 4 bottom padding): a slotted icon button centres on the rail's
             // axis (vertical rails), other content centres (collapsed, a bar) or starts after the 8 expanded inset.
             let region = f.header ?? .zero, size = runtime.measured["header"] ?? .zero
-            let iconButton = header.tag == "md-icon-button" && !horizontal
+            let iconButton = header.tag == "awc-icon-button" && !horizontal
             let lead: CGFloat = iconButton ? CGFloat(m.containerWidth / 2 - m.paddingInline(expanded)) - size.width / 2 : 8
             VStack(alignment: expanded ? .leading : .center, spacing: 0) { ForEach(slot("header")) { renderChild($0, nil) } }
                 .modifier(AWCRailMeasure(key: "header", runtime: runtime))
@@ -1601,7 +1601,7 @@ extension AWCNativeNavigationRail {
         let frames: [CGRect] = [CGRect(origin: .zero, size: size), local(tf.indicator), local(tf.iconWrapper), local(tf.icon), tf.label.map(local) ?? .zero,
                                 tf.badge.map(local) ?? .zero, ring, tf.outgoing.map { local($0.rect) } ?? .zero]
         AWCRailPlacer(frames: frames, size: size) {
-            // The surface takes the pointer; md-ripple fills the destination (its corners: the pill when expanded).
+            // The surface takes the pointer; awc-ripple fills the destination (its corners: the pill when expanded).
             Color.clear.contentShape(Rectangle())
                 .modifier(AWCRippleSurface(disabled: st.disabled, hidden: false, cornerRadius: expanded ? CGFloat(tm.radius(CGRect(origin: .zero, size: size))) : 0,
                                            contentColor: awcTabsColor(host), controller: runtime.ripple(s.id), local: nil, inspectNodeID: s.id + "-ripple"))
@@ -1664,7 +1664,7 @@ extension AWCNativeNavigationRail {
                 popup: s.menu == nil ? nil : AWCNativePopupRelationship(kind: "menu", expanded: runtime.menuOpen == s.id, target: nil, focusActionLabel: ""),
                 inert: tf.hidden))
         }
-        .awcInspect(nodeID: s.id, name: "md-navigation-rail-tab") { _ in
+        .awcInspect(nodeID: s.id, name: "awc-navigation-rail-tab") { _ in
             ["active": .bool(st.active), "disabled": .bool(st.disabled), "ariaDisabled": .bool(st.ariaDisabled), "tabStop": .bool(st.tabStop), "overflowed": .bool(st.overflowed),
              "focused": .bool(st.focused), "focusVisible": .bool(st.focusVisible), "hover": .bool(st.hover), "pressed": .bool(st.pressed), "childSelected": .bool(st.childSelected),
              "role": .string(st.isLink ? "link" : "tab"), "color": awcTabsRGBA(host), "layerOpacity": .number(layer), "layerColor": awcTabsRGBA(awcTabsComponents(palette.stateLayer)),
@@ -1900,7 +1900,7 @@ extension AWCNativeView {
         let router = urlRouter ?? AWCURLRouter { request in openURL(request.url); return true }
         router.route(href: s.href, target: s.target.isEmpty ? "_self" : s.target, nodeID: s.id)
     }
-    /// md-navigation-rail: the dedicated renderer (its md-navigation-rail-tab children are managed by it).
+    /// awc-navigation-rail: the dedicated renderer (its awc-navigation-rail-tab children are managed by it).
     @ViewBuilder var nativeNavigationRail: some View {
         let properties = node.properties.merging(local) { _, l in l }
         AWCNativeNavigationRail(node: node, properties: properties, theme: theme, inheritedDensity: inheritedDensity,
@@ -1911,7 +1911,7 @@ extension AWCNativeView {
     @ViewBuilder var nativeNavigationRailTab: some View {
         let properties = node.properties.merging(local) { _, l in l }
         let tab = AWCNode(id: node.id, tag: node.tag, properties: properties, children: node.children)
-        let rail = AWCNode(id: node.id + "\u{0}rail", tag: "md-navigation-rail", properties: ["_standalone": .bool(true), "activeIndex": .number(properties["active"]?.bool == true ? 0 : -1),
+        let rail = AWCNode(id: node.id + "\u{0}rail", tag: "awc-navigation-rail", properties: ["_standalone": .bool(true), "activeIndex": .number(properties["active"]?.bool == true ? 0 : -1),
                                                                                               "labelVisibility": properties["labelVisibility"] ?? "all"], children: [tab])
         AWCNativeNavigationRail(node: rail, properties: rail.properties, theme: theme, inheritedDensity: inheritedDensity,
                                 emit: { emitTabs($0, $1, $2, $3) }, setProperty: { _, _ in }, follow: { followRailTab($0) },

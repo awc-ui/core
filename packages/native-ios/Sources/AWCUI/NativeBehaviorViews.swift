@@ -74,7 +74,7 @@ extension AWCNativeView {
     var nativeFormValueKey: String? { AWCFormControl.tags.contains(node.tag) ? AWCFormControl(tag: node.tag).valueKey : nil }
     var nativeFormControl: AWCFormControl { AWCFormControl(tag: node.tag, properties: local) }
     func applyFormValue(_ value: AWCValue) {
-        if node.tag == "md-slider", b("range") {
+        if node.tag == "awc-slider", b("range") {
             local["valueStart"] = value["valueStart"]; local["valueEnd"] = value["valueEnd"]
         } else if let key = nativeFormValueKey { local[key] = value }
     }
@@ -82,7 +82,7 @@ extension AWCNativeView {
         let form = resolvedForm
         if registeredForm !== form { registeredForm?.unregister(id: formRegistrationID); registeredForm = form }
         guard let form else { return }
-        if node.tag == "md-button" {
+        if node.tag == "awc-button" {
             if s("type") == "submit", s("href").isEmpty { form.registerSubmitter(id: formRegistrationID) { activateNativeButton(activation: .init(kind: .implicitSubmit)) } }
             else { form.unregisterSubmitter(id: formRegistrationID) }
             return
@@ -91,17 +91,17 @@ extension AWCNativeView {
         if initialFormProperties == nil { initialFormProperties = local }
         let control = nativeFormControl
         var rules = control.rules
-        // md-text-field validates with the input's own constraint validation (Chrome's flags and messages).
-        let fieldValidator: ((AWCValue) -> String?)? = ["md-text-field", "md-number-field", "md-otp-field"].contains(node.tag) ? { [fieldValidityBox] _ in let v = fieldValidityBox.evaluate(); return v.valid ? nil : v.validationMessage } : nil
+        // awc-text-field validates with the input's own constraint validation (Chrome's flags and messages).
+        let fieldValidator: ((AWCValue) -> String?)? = ["awc-text-field", "awc-number-field", "awc-otp-field"].contains(node.tag) ? { [fieldValidityBox] _ in let v = fieldValidityBox.evaluate(); return v.valid ? nil : v.validationMessage } : nil
         if fieldValidator != nil { rules = AWCFormRules() }
-        if node.tag == "md-text-field", s("type") == "number", fieldValidator == nil {
+        if node.tag == "awc-text-field", s("type") == "number", fieldValidator == nil {
             rules.stepBase = control.number("min") ?? node.properties["value"]?.number.flatMap { $0.isFinite ? $0 : nil } ?? 0
         }
         form.register(id: formRegistrationID, name: s("name"), value: control.value, rules: rules, disabled: b("disabled"), validator: fieldValidator,
                       onReset: { value in
                           applyFormValue(value)
-                          if node.tag == "md-checkbox" { local["indeterminate"] = initialFormProperties?["indeterminate"] ?? .bool(false) }
-                      }, control: control, initialValue: node.tag == "md-otp-field" ? .string("") : nil,
+                          if node.tag == "awc-checkbox" { local["indeterminate"] = initialFormProperties?["indeterminate"] ?? .bool(false) }
+                      }, control: control, initialValue: node.tag == "awc-otp-field" ? .string("") : nil,
                       onChange: { value in applyFormValue(value) })
     }
     var permitsNativeEnter: Bool {
@@ -143,7 +143,7 @@ public struct AWCButtonBehaviorDemo: View {
         var values: [String: AWCValue] = ["variant": "filled", "size": "sm", "type": "button", "toggle": false, "href": ""]
         values.merge(properties) { _, new in new }; values.merge(overrides) { _, new in new }
         // Demo roles stay independent of the main component's selected/toggle values.
-        return AWCNode(id: id, tag: "md-button", properties: values, children: [.text(title)] + children)
+        return AWCNode(id: id, tag: "awc-button", properties: values, children: [.text(title)] + children)
     }
     private var minimumActionWidth: CGFloat {
         let metrics = AWCNativeButtonMetrics(size: properties["size"]?.string ?? "sm", density: properties["density"]?.number ?? 0, variant: properties["variant"]?.string ?? "filled")
@@ -158,7 +158,7 @@ public struct AWCButtonBehaviorDemo: View {
             }) {
                 VStack(alignment: .leading, spacing: 14) {
                     Text("Native form & cancellation").font(.headline)
-                    AWCNativeView(node: AWCNode(id: "demo-name", tag: "md-text-field", properties: ["name": "name", "label": "Name", "value": "Ada", "required": true, "minLength": 2, "maxLength": 40]), onEvent: record)
+                    AWCNativeView(node: AWCNode(id: "demo-name", tag: "awc-text-field", properties: ["name": "name", "label": "Name", "value": "Ada", "required": true, "minLength": 2, "maxLength": 40]), onEvent: record)
                     Toggle("Cancel actions", isOn: $cancelActions)
                     Toggle("Cancel submit / reset events", isOn: $cancelFormEvents)
                     Text("Enter in Name submits this native form.").font(.caption).foregroundStyle(.secondary)

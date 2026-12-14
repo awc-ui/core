@@ -133,11 +133,11 @@ const { window, Event } = globalThis;
         </h3>
         <p>{{ t("Your composition, piece by piece.") }}</p>
       </div>
-      <md-icon-button
+      <awc-icon-button
         icon="add"
         :aria-label="t('Insert a layer')"
         @click="() => window.dispatchEvent(new Event('pictor:insert'))"
-      ></md-icon-button>
+      ></awc-icon-button>
     </div>
     <TextControl
       :live="true"
@@ -256,7 +256,7 @@ const { window, Event } = globalThis;
             aria-hidden="true"
             >{{ layerIcon(layer.kind) }}</span
           ><span class="tree__name" :title="layer.name">{{ layer.name }}</span
-          ><md-icon-button
+          ><awc-icon-button
             class="tree__toggle"
             size="x-small"
             :aria-label="`${layer.visible ? t('Hide') : t('Show')} ${layer.name}`"
@@ -271,8 +271,8 @@ const { window, Event } = globalThis;
               props: { icon: layer.visible ? 'visibility' : 'visibility_off' },
               on: {},
             }"
-          ></md-icon-button
-          ><md-icon-button
+          ></awc-icon-button
+          ><awc-icon-button
             class="tree__toggle"
             size="x-small"
             :aria-label="`${layer.locked ? t('Unlock') : t('Lock')} ${layer.name}`"
@@ -287,7 +287,7 @@ const { window, Event } = globalThis;
               props: { icon: layer.locked ? 'lock' : 'lock_open' },
               on: {},
             }"
-          ></md-icon-button></div
+          ></awc-icon-button></div
       ></template>
     </div>
     <template v-if="shown.length === 0"

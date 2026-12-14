@@ -290,22 +290,22 @@ const CONTRAST_PAIRS = [
         <!-- Plain wrapper, NOT .tg-toggle-group: that class is the segmented
              pill for the light/dark buttons (100px radius, its own border and
              surface), so wrapping a field in it drew a stray pill outline
-             bleeding out behind the select's own outlined border. md-select
+             bleeding out behind the select's own outlined border. awc-select
              brings its own label and outline; it needs no chrome around it. -->
         <div class="tg-density-field">
-          <md-select
+          <awc-select
             label="Density"
             variant="outlined"
             value="0"
             data-density-select
             style="min-width: 168px;"
           >
-            <md-select-option value="0">Default (0)</md-select-option>
-            <md-select-option value="-1">Compact (-1)</md-select-option>
-            <md-select-option value="-2">Compact (-2)</md-select-option>
-            <md-select-option value="-3">Dense (-3)</md-select-option>
-            <md-select-option value="-4">Ultra (-4)</md-select-option>
-          </md-select>
+            <awc-select-option value="0">Default (0)</awc-select-option>
+            <awc-select-option value="-1">Compact (-1)</awc-select-option>
+            <awc-select-option value="-2">Compact (-2)</awc-select-option>
+            <awc-select-option value="-3">Dense (-3)</awc-select-option>
+            <awc-select-option value="-4">Ultra (-4)</awc-select-option>
+          </awc-select>
         </div>
 
         <!-- MD3 contrast level. At standard (0) Material engineers AA-compliant
@@ -322,7 +322,7 @@ const CONTRAST_PAIRS = [
           <!-- Rich tooltip explaining what each contrast level actually does.
                Sits inside the pill so it's discoverable right where the user
                clicks, without dumping a paragraph into the toolbar layout. -->
-          <md-tooltip variant="rich" position="bottom" class="tg-contrast-help">
+          <awc-tooltip variant="rich" position="bottom" class="tg-contrast-help">
             <button
               type="button"
               class="tg-toggle-group__info"
@@ -354,7 +354,7 @@ const CONTRAST_PAIRS = [
               The whole theme (light + dark) and the contrast panel below update live as you change
               levels.
             </span>
-          </md-tooltip>
+          </awc-tooltip>
           {[
             { value: "-1", label: "Reduced" },
             { value: "0", label: "Standard" },
@@ -401,12 +401,12 @@ const CONTRAST_PAIRS = [
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Buttons</div>
             <div class="tg-preview__row">
-              <md-button variant="filled" size="md">Filled</md-button>
-              <md-button variant="tonal" size="md">Tonal</md-button>
-              <md-button variant="elevated" size="md">Elevated</md-button>
-              <md-button variant="outlined" size="md">Outlined</md-button>
-              <md-button variant="text" size="md">Text</md-button>
-              <md-button variant="filled" size="md" icon="add">With icon</md-button>
+              <awc-button variant="filled" size="md">Filled</awc-button>
+              <awc-button variant="tonal" size="md">Tonal</awc-button>
+              <awc-button variant="elevated" size="md">Elevated</awc-button>
+              <awc-button variant="outlined" size="md">Outlined</awc-button>
+              <awc-button variant="text" size="md">Text</awc-button>
+              <awc-button variant="filled" size="md" icon="add">With icon</awc-button>
             </div>
           </div>
 
@@ -414,14 +414,14 @@ const CONTRAST_PAIRS = [
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">FAB &amp; icon buttons</div>
             <div class="tg-preview__row">
-              <md-fab size="standard" icon="add" aria-label="Add"></md-fab>
-              <md-fab size="medium" icon="edit" aria-label="Edit"></md-fab>
-              <md-fab size="large" icon="favorite" variant="secondary-container" aria-label="Favorite"></md-fab>
-              <md-fab size="medium" icon="share" variant="tertiary-container" aria-label="Share"></md-fab>
-              <md-icon-button icon="favorite" aria-label="Favorite"></md-icon-button>
-              <md-icon-button icon="settings" variant="tonal" aria-label="Settings"></md-icon-button>
-              <md-icon-button icon="more_vert" variant="filled" aria-label="More"></md-icon-button>
-              <md-icon-button icon="bookmark" variant="outlined" aria-label="Bookmark"></md-icon-button>
+              <awc-fab size="standard" icon="add" aria-label="Add"></awc-fab>
+              <awc-fab size="medium" icon="edit" aria-label="Edit"></awc-fab>
+              <awc-fab size="large" icon="favorite" variant="secondary-container" aria-label="Favorite"></awc-fab>
+              <awc-fab size="medium" icon="share" variant="tertiary-container" aria-label="Share"></awc-fab>
+              <awc-icon-button icon="favorite" aria-label="Favorite"></awc-icon-button>
+              <awc-icon-button icon="settings" variant="tonal" aria-label="Settings"></awc-icon-button>
+              <awc-icon-button icon="more_vert" variant="filled" aria-label="More"></awc-icon-button>
+              <awc-icon-button icon="bookmark" variant="outlined" aria-label="Bookmark"></awc-icon-button>
             </div>
           </div>
 
@@ -429,16 +429,16 @@ const CONTRAST_PAIRS = [
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Selection &amp; chips</div>
             <div class="tg-preview__row">
-              <md-switch checked aria-label="Notifications enabled"></md-switch>
-              <md-switch aria-label="Notifications disabled"></md-switch>
-              <md-checkbox checked aria-label="Subscribe"></md-checkbox>
-              <md-checkbox indeterminate aria-label="Partial"></md-checkbox>
-              <md-checkbox aria-label="Unchecked"></md-checkbox>
-              <md-radio name="tg-radio" value="a" checked aria-label="Radio A"></md-radio>
-              <md-radio name="tg-radio" value="b" aria-label="Radio B"></md-radio>
-              <md-chip variant="filter" label="Filter" selected></md-chip>
-              <md-chip variant="suggestion" label="Suggestion"></md-chip>
-              <md-chip variant="assist" label="With icon" icon="check" selected></md-chip>
+              <awc-switch checked aria-label="Notifications enabled"></awc-switch>
+              <awc-switch aria-label="Notifications disabled"></awc-switch>
+              <awc-checkbox checked aria-label="Subscribe"></awc-checkbox>
+              <awc-checkbox indeterminate aria-label="Partial"></awc-checkbox>
+              <awc-checkbox aria-label="Unchecked"></awc-checkbox>
+              <awc-radio name="tg-radio" value="a" checked aria-label="Radio A"></awc-radio>
+              <awc-radio name="tg-radio" value="b" aria-label="Radio B"></awc-radio>
+              <awc-chip variant="filter" label="Filter" selected></awc-chip>
+              <awc-chip variant="suggestion" label="Suggestion"></awc-chip>
+              <awc-chip variant="assist" label="With icon" icon="check" selected></awc-chip>
             </div>
           </div>
 
@@ -446,46 +446,46 @@ const CONTRAST_PAIRS = [
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Sliders &amp; progress</div>
             <div class="tg-preview__row tg-preview__row--column">
-              <md-slider value="40" min="0" max="100" aria-label="Volume"></md-slider>
+              <awc-slider value="40" min="0" max="100" aria-label="Volume"></awc-slider>
               <!-- A meter is a state, not an activity: it reads the same
                    primary / secondary-container pair as the bar above, so the
                    two together show whether the fill roles agree. -->
-              <md-meter value="72" label="Storage used" show-label show-value></md-meter>
-              <md-meter variant="circular" value="72" size="48" label="Quota" show-value></md-meter>
-              <md-progress-indicator value="65" aria-label="Sync progress"></md-progress-indicator>
+              <awc-meter value="72" label="Storage used" show-label show-value></awc-meter>
+              <awc-meter variant="circular" value="72" size="48" label="Quota" show-value></awc-meter>
+              <awc-progress-indicator value="65" aria-label="Sync progress"></awc-progress-indicator>
               <!-- Wavy (M3 expressive) — determinate linear, indeterminate
                    linear, and circular. The wave rides the active indicator, so
                    it is the clearest read on whether the primary role landed. -->
-              <md-progress-indicator
+              <awc-progress-indicator
                 value="65"
                 wave
                 aria-label="Sync progress, wavy"
-              ></md-progress-indicator>
-              <md-progress-indicator
+              ></awc-progress-indicator>
+              <awc-progress-indicator
                 indeterminate
                 wave
                 aria-label="Loading, wavy"
-              ></md-progress-indicator>
+              ></awc-progress-indicator>
               <div class="tg-preview__row">
-                <md-loading-indicator aria-label="Loading"></md-loading-indicator>
-                <md-progress-indicator
+                <awc-loading-indicator aria-label="Loading"></awc-loading-indicator>
+                <awc-progress-indicator
                   variant="circular"
                   indeterminate
                   aria-label="Loading circular"
-                ></md-progress-indicator>
-                <md-progress-indicator
+                ></awc-progress-indicator>
+                <awc-progress-indicator
                   variant="circular"
                   value="70"
                   wave
                   aria-label="Sync progress, wavy circular"
-                ></md-progress-indicator>
-                <md-progress-indicator
+                ></awc-progress-indicator>
+                <awc-progress-indicator
                   variant="circular"
                   indeterminate
                   wave
                   four-color
                   aria-label="Loading, wavy four-color"
-                ></md-progress-indicator>
+                ></awc-progress-indicator>
               </div>
             </div>
           </div>
@@ -494,18 +494,18 @@ const CONTRAST_PAIRS = [
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Cards</div>
             <div class="tg-preview__row tg-preview__row--cards">
-              <md-card variant="filled" class="tg-preview__card">
+              <awc-card variant="filled" class="tg-preview__card">
                 <h3 class="tg-preview__card-title">Filled card</h3>
                 <p class="tg-preview__card-body">Surface container with text on it.</p>
-              </md-card>
-              <md-card variant="elevated" class="tg-preview__card">
+              </awc-card>
+              <awc-card variant="elevated" class="tg-preview__card">
                 <h3 class="tg-preview__card-title">Elevated card</h3>
                 <p class="tg-preview__card-body">Shadow-separated container.</p>
-              </md-card>
-              <md-card variant="outlined" class="tg-preview__card">
+              </awc-card>
+              <awc-card variant="outlined" class="tg-preview__card">
                 <h3 class="tg-preview__card-title">Outlined card</h3>
                 <p class="tg-preview__card-body">Border-defined container.</p>
-              </md-card>
+              </awc-card>
             </div>
           </div>
 
@@ -513,25 +513,25 @@ const CONTRAST_PAIRS = [
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Text fields</div>
             <div class="tg-preview__row tg-preview__row--text-fields">
-              <md-text-field variant="filled" label="Filled" value="AWC UI"></md-text-field>
-              <md-text-field variant="outlined" label="Outlined" value="AWC UI"></md-text-field>
-              <md-text-field
+              <awc-text-field variant="filled" label="Filled" value="AWC UI"></awc-text-field>
+              <awc-text-field variant="outlined" label="Outlined" value="AWC UI"></awc-text-field>
+              <awc-text-field
                 variant="outlined"
                 label="With supporting text"
                 value="hello@example.com"
                 supporting-text="We'll never share your email."
-              ></md-text-field>
+              ></awc-text-field>
               <!-- The other two text inputs: they resolve the same field roles
                    (container, label, outline, caret) plus their own — the
                    stepper buttons and the OTP cell outlines. -->
-              <md-number-field
+              <awc-number-field
                 variant="outlined"
                 label="Quantity"
                 value="5"
                 min="0"
                 max="99"
-              ></md-number-field>
-              <md-otp-field length="4" value="24" label="One-time code"></md-otp-field>
+              ></awc-number-field>
+              <awc-otp-field length="4" value="24" label="One-time code"></awc-otp-field>
             </div>
           </div>
 
@@ -539,95 +539,95 @@ const CONTRAST_PAIRS = [
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Badges &amp; segmented</div>
             <div class="tg-preview__row">
-              <!-- md-badge is an absolutely-positioned overlay; its anchor
+              <!-- awc-badge is an absolutely-positioned overlay; its anchor
                    element must be a sibling inside a `position: relative`
                    wrapper. Without the wrapper the badge escapes to the
                    nearest positioned ancestor (i.e. the viewport's
                    top-right corner). -->
               <span class="tg-preview__badge-anchor">
-                <md-icon-button icon="notifications" aria-label="Notifications"></md-icon-button>
-                <md-badge value="5"></md-badge>
+                <awc-icon-button icon="notifications" aria-label="Notifications"></awc-icon-button>
+                <awc-badge value="5"></awc-badge>
               </span>
               <span class="tg-preview__badge-anchor">
-                <md-icon-button icon="mail" aria-label="Inbox"></md-icon-button>
-                <md-badge value="99"></md-badge>
+                <awc-icon-button icon="mail" aria-label="Inbox"></awc-icon-button>
+                <awc-badge value="99"></awc-badge>
               </span>
-              <md-segmented-button-set>
-                <md-segmented-button label="Day" selected></md-segmented-button>
-                <md-segmented-button label="Week"></md-segmented-button>
-                <md-segmented-button label="Month"></md-segmented-button>
-                <md-segmented-button label="Year"></md-segmented-button>
-              </md-segmented-button-set>
+              <awc-segmented-button-set>
+                <awc-segmented-button label="Day" selected></awc-segmented-button>
+                <awc-segmented-button label="Week"></awc-segmented-button>
+                <awc-segmented-button label="Month"></awc-segmented-button>
+                <awc-segmented-button label="Year"></awc-segmented-button>
+              </awc-segmented-button-set>
             </div>
           </div>
 
           <!-- Tabs + navigation bar. -->
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Tabs &amp; navigation</div>
-            <md-tabs aria-label="Theme generator demo tabs">
-              <md-tab label="Overview" active></md-tab>
-              <md-tab label="Activity"></md-tab>
-              <md-tab label="Notifications"></md-tab>
-              <md-tab label="Settings"></md-tab>
-            </md-tabs>
+            <awc-tabs aria-label="Theme generator demo tabs">
+              <awc-tab label="Overview" active></awc-tab>
+              <awc-tab label="Activity"></awc-tab>
+              <awc-tab label="Notifications"></awc-tab>
+              <awc-tab label="Settings"></awc-tab>
+            </awc-tabs>
 
-            <md-navigation-bar class="tg-preview__navbar">
-              <md-navigation-tab label="Home" icon="home" active></md-navigation-tab>
-              <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-              <md-navigation-tab label="Library" icon="library_books"></md-navigation-tab>
-              <md-navigation-tab label="Profile" icon="person"></md-navigation-tab>
-            </md-navigation-bar>
+            <awc-navigation-bar class="tg-preview__navbar">
+              <awc-navigation-tab label="Home" icon="home" active></awc-navigation-tab>
+              <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+              <awc-navigation-tab label="Library" icon="library_books"></awc-navigation-tab>
+              <awc-navigation-tab label="Profile" icon="person"></awc-navigation-tab>
+            </awc-navigation-bar>
           </div>
 
           <!-- App bars. -->
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">App bars (small &amp; search)</div>
-            <md-app-bar headline="Inbox" variant="small">
-              <md-icon-button slot="leading" icon="menu" aria-label="Menu"></md-icon-button>
-              <md-icon-button slot="trailing" icon="search" aria-label="Search"></md-icon-button>
-              <md-icon-button slot="trailing" icon="more_vert" aria-label="More"></md-icon-button>
-            </md-app-bar>
-            <md-app-bar variant="search" search-placeholder="Search">
-              <md-icon-button slot="leading" icon="menu" aria-label="Menu"></md-icon-button>
-              <md-icon-button slot="search-trailing" icon="mic" aria-label="Voice"></md-icon-button>
-              <md-avatar slot="trailing" label="A"></md-avatar>
-            </md-app-bar>
+            <awc-app-bar headline="Inbox" variant="small">
+              <awc-icon-button slot="leading" icon="menu" aria-label="Menu"></awc-icon-button>
+              <awc-icon-button slot="trailing" icon="search" aria-label="Search"></awc-icon-button>
+              <awc-icon-button slot="trailing" icon="more_vert" aria-label="More"></awc-icon-button>
+            </awc-app-bar>
+            <awc-app-bar variant="search" search-placeholder="Search">
+              <awc-icon-button slot="leading" icon="menu" aria-label="Menu"></awc-icon-button>
+              <awc-icon-button slot="search-trailing" icon="mic" aria-label="Voice"></awc-icon-button>
+              <awc-avatar slot="trailing" label="A"></awc-avatar>
+            </awc-app-bar>
           </div>
 
           <!-- Toolbar (rich text style). -->
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Toolbar</div>
-            <md-toolbar aria-label="Formatting toolbar">
-              <md-icon-button icon="format_bold" aria-label="Bold"></md-icon-button>
-              <md-icon-button icon="format_italic" aria-label="Italic"></md-icon-button>
-              <md-icon-button icon="format_underlined" aria-label="Underline"></md-icon-button>
-              <md-divider vertical></md-divider>
-              <md-icon-button icon="format_align_left" aria-label="Align left"></md-icon-button>
-              <md-icon-button icon="format_align_center" aria-label="Align center"></md-icon-button>
-              <md-icon-button icon="format_align_right" aria-label="Align right"></md-icon-button>
-              <md-divider vertical></md-divider>
-              <md-icon-button icon="format_list_bulleted" aria-label="Bullet list"></md-icon-button>
-              <md-icon-button icon="format_list_numbered" aria-label="Numbered list"></md-icon-button>
-              <md-icon-button icon="link" aria-label="Insert link"></md-icon-button>
-            </md-toolbar>
+            <awc-toolbar aria-label="Formatting toolbar">
+              <awc-icon-button icon="format_bold" aria-label="Bold"></awc-icon-button>
+              <awc-icon-button icon="format_italic" aria-label="Italic"></awc-icon-button>
+              <awc-icon-button icon="format_underlined" aria-label="Underline"></awc-icon-button>
+              <awc-divider vertical></awc-divider>
+              <awc-icon-button icon="format_align_left" aria-label="Align left"></awc-icon-button>
+              <awc-icon-button icon="format_align_center" aria-label="Align center"></awc-icon-button>
+              <awc-icon-button icon="format_align_right" aria-label="Align right"></awc-icon-button>
+              <awc-divider vertical></awc-divider>
+              <awc-icon-button icon="format_list_bulleted" aria-label="Bullet list"></awc-icon-button>
+              <awc-icon-button icon="format_list_numbered" aria-label="Numbered list"></awc-icon-button>
+              <awc-icon-button icon="link" aria-label="Insert link"></awc-icon-button>
+            </awc-toolbar>
           </div>
 
           <!-- Button group + split button. -->
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Grouped &amp; split buttons</div>
             <div class="tg-preview__row">
-              <md-button-group variant="connected">
-                <md-button variant="outlined">Cut</md-button>
-                <md-button variant="outlined">Copy</md-button>
-                <md-button variant="outlined">Paste</md-button>
-              </md-button-group>
-              <!-- md-split-button is self-contained: it renders its own
+              <awc-button-group variant="connected">
+                <awc-button variant="outlined">Cut</awc-button>
+                <awc-button variant="outlined">Copy</awc-button>
+                <awc-button variant="outlined">Paste</awc-button>
+              </awc-button-group>
+              <!-- awc-split-button is self-contained: it renders its own
                    leading + trailing buttons from `label`, `icon`, and
-                   `trailingIcon` props. Passing nested <md-button> children
+                   `trailingIcon` props. Passing nested <awc-button> children
                    makes it render a button-inside-a-button. -->
-              <md-split-button variant="filled" label="Save" icon="save"></md-split-button>
-              <md-split-button variant="tonal" label="Export" icon="download"></md-split-button>
-              <md-split-button variant="outlined" label="Share" icon="share"></md-split-button>
+              <awc-split-button variant="filled" label="Save" icon="save"></awc-split-button>
+              <awc-split-button variant="tonal" label="Export" icon="download"></awc-split-button>
+              <awc-split-button variant="outlined" label="Share" icon="share"></awc-split-button>
             </div>
           </div>
 
@@ -635,33 +635,33 @@ const CONTRAST_PAIRS = [
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Select &amp; tooltip</div>
             <div class="tg-preview__row tg-preview__row--top">
-              <md-select label="Country" variant="filled" value="us" style="min-width: 220px;">
-                <md-select-option value="us">United States</md-select-option>
-                <md-select-option value="uk">United Kingdom</md-select-option>
-                <md-select-option value="de">Germany</md-select-option>
-                <md-select-option value="jp">Japan</md-select-option>
-              </md-select>
-              <md-select
+              <awc-select label="Country" variant="filled" value="us" style="min-width: 220px;">
+                <awc-select-option value="us">United States</awc-select-option>
+                <awc-select-option value="uk">United Kingdom</awc-select-option>
+                <awc-select-option value="de">Germany</awc-select-option>
+                <awc-select-option value="jp">Japan</awc-select-option>
+              </awc-select>
+              <awc-select
                 label="Priority"
                 variant="outlined"
                 value="medium"
                 style="min-width: 220px;"
                 supporting-text="How urgent is this?"
               >
-                <md-select-option value="low">Low</md-select-option>
-                <md-select-option value="medium">Medium</md-select-option>
-                <md-select-option value="high">High</md-select-option>
-              </md-select>
-              <md-tooltip text="Saves changes locally and to the server" position="top">
-                <md-button variant="tonal" icon="save">Hover for tooltip</md-button>
-              </md-tooltip>
+                <awc-select-option value="low">Low</awc-select-option>
+                <awc-select-option value="medium">Medium</awc-select-option>
+                <awc-select-option value="high">High</awc-select-option>
+              </awc-select>
+              <awc-tooltip text="Saves changes locally and to the server" position="top">
+                <awc-button variant="tonal" icon="save">Hover for tooltip</awc-button>
+              </awc-tooltip>
             </div>
           </div>
 
           <!-- Date picker (docked, inline). -->
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Date picker (docked)</div>
-            <md-date-picker variant="docked" label="Event date" value="2026-05-12"></md-date-picker>
+            <awc-date-picker variant="docked" label="Event date" value="2026-05-12"></awc-date-picker>
           </div>
 
           <!-- Navigation rail + list. -->
@@ -669,49 +669,49 @@ const CONTRAST_PAIRS = [
             <div class="tg-preview__group-label">Navigation rail &amp; list</div>
             <div class="tg-preview__rail-row">
               <div class="tg-preview__rail-wrap">
-                <md-navigation-rail has-fab>
-                  <md-fab slot="fab" icon="edit" aria-label="Compose"></md-fab>
-                  <md-navigation-rail-tab label="Inbox" icon="inbox" active badge badge-value="12"></md-navigation-rail-tab>
-                  <md-navigation-rail-tab label="Starred" icon="star"></md-navigation-rail-tab>
-                  <md-navigation-rail-tab label="Sent" icon="send"></md-navigation-rail-tab>
-                  <md-navigation-rail-tab label="Drafts" icon="drafts"></md-navigation-rail-tab>
-                  <md-navigation-rail-tab label="Archive" icon="archive"></md-navigation-rail-tab>
-                </md-navigation-rail>
+                <awc-navigation-rail has-fab>
+                  <awc-fab slot="fab" icon="edit" aria-label="Compose"></awc-fab>
+                  <awc-navigation-rail-tab label="Inbox" icon="inbox" active badge badge-value="12"></awc-navigation-rail-tab>
+                  <awc-navigation-rail-tab label="Starred" icon="star"></awc-navigation-rail-tab>
+                  <awc-navigation-rail-tab label="Sent" icon="send"></awc-navigation-rail-tab>
+                  <awc-navigation-rail-tab label="Drafts" icon="drafts"></awc-navigation-rail-tab>
+                  <awc-navigation-rail-tab label="Archive" icon="archive"></awc-navigation-rail-tab>
+                </awc-navigation-rail>
               </div>
               <div class="tg-preview__list-wrap">
-                <md-list class="tg-preview__list">
-                  <md-list-item
+                <awc-list class="tg-preview__list">
+                  <awc-list-item
                     headline="Welcome to AWC UI"
                     overline="Today"
                     supporting-text="Pick your brand colors to see the theme in action."
                     leading-icon="auto_awesome"
                     trailing-icon="chevron_right"
                     lines="2"
-                  ></md-list-item>
-                  <md-divider></md-divider>
-                  <md-list-item
+                  ></awc-list-item>
+                  <awc-divider></awc-divider>
+                  <awc-list-item
                     headline="Sync complete"
                     overline="Yesterday"
                     supporting-text="3 conversations synced from the cloud."
                     leading-icon="cloud_done"
                     trailing-icon="chevron_right"
                     lines="2"
-                  ></md-list-item>
-                  <md-divider></md-divider>
-                  <md-list-item
+                  ></awc-list-item>
+                  <awc-divider></awc-divider>
+                  <awc-list-item
                     headline="Inbox"
                     supporting-text="12 unread messages"
                     leading-icon="inbox"
                     trailing-icon="chevron_right"
-                  ></md-list-item>
-                  <md-divider></md-divider>
-                  <md-list-item
+                  ></awc-list-item>
+                  <awc-divider></awc-divider>
+                  <awc-list-item
                     headline="Drafts"
                     supporting-text="Last edited yesterday"
                     leading-icon="drafts"
                     trailing-icon="chevron_right"
-                  ></md-list-item>
-                </md-list>
+                  ></awc-list-item>
+                </awc-list>
               </div>
             </div>
           </div>
@@ -719,55 +719,55 @@ const CONTRAST_PAIRS = [
           <!-- Disclosure: accordion + stepper. -->
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Accordion &amp; stepper</div>
-            <md-accordion style="max-width: 460px;">
-              <md-accordion-item headline="Shipping" supporting-text="Arrives in 3-5 days" expanded>
+            <awc-accordion style="max-width: 460px;">
+              <awc-accordion-item headline="Shipping" supporting-text="Arrives in 3-5 days" expanded>
                 Standard delivery to the billing address.
-              </md-accordion-item>
-              <md-accordion-item headline="Payment" supporting-text="Visa ending 4242">
+              </awc-accordion-item>
+              <awc-accordion-item headline="Payment" supporting-text="Visa ending 4242">
                 Charged when the order ships.
-              </md-accordion-item>
-            </md-accordion>
-            <md-stepper style="margin-block-start: 16px;">
-              <md-step label="Cart" completed></md-step>
-              <md-step label="Address" active></md-step>
-              <md-step label="Payment"></md-step>
-            </md-stepper>
+              </awc-accordion-item>
+            </awc-accordion>
+            <awc-stepper style="margin-block-start: 16px;">
+              <awc-step label="Cart" completed></awc-step>
+              <awc-step label="Address" active></awc-step>
+              <awc-step label="Payment"></awc-step>
+            </awc-stepper>
           </div>
 
           <!-- Breadcrumbs + tab panels. -->
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Breadcrumbs &amp; tab panels</div>
-            <md-breadcrumbs>
-              <md-breadcrumb-item href="#" icon="home">Home</md-breadcrumb-item>
-              <md-breadcrumb-item href="#">Projects</md-breadcrumb-item>
-              <md-breadcrumb-item current>Alpha</md-breadcrumb-item>
-            </md-breadcrumbs>
-            <md-tabs id="tg-tabs" style="margin-block-start: 12px;">
-              <md-tab label="Overview" active></md-tab>
-              <md-tab label="Activity"></md-tab>
-            </md-tabs>
-            <md-tab-panels for="tg-tabs">
-              <md-tab-panel active>Overview content.</md-tab-panel>
-              <md-tab-panel>Activity content.</md-tab-panel>
-            </md-tab-panels>
+            <awc-breadcrumbs>
+              <awc-breadcrumb-item href="#" icon="home">Home</awc-breadcrumb-item>
+              <awc-breadcrumb-item href="#">Projects</awc-breadcrumb-item>
+              <awc-breadcrumb-item current>Alpha</awc-breadcrumb-item>
+            </awc-breadcrumbs>
+            <awc-tabs id="tg-tabs" style="margin-block-start: 12px;">
+              <awc-tab label="Overview" active></awc-tab>
+              <awc-tab label="Activity"></awc-tab>
+            </awc-tabs>
+            <awc-tab-panels for="tg-tabs">
+              <awc-tab-panel active>Overview content.</awc-tab-panel>
+              <awc-tab-panel>Activity content.</awc-tab-panel>
+            </awc-tab-panels>
           </div>
 
           <!-- Status, rating, skeleton, ripple. -->
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Status, rating, skeleton &amp; ripple</div>
             <div class="tg-preview__row tg-preview__row--top">
-              <md-rating value="3" label="Rating"></md-rating>
+              <awc-rating value="3" label="Rating"></awc-rating>
               <div class="tg-preview__row" style="gap: 12px;">
-                <md-status-dot status="success" label="Online"></md-status-dot>
-                <md-status-dot status="warning" label="Degraded"></md-status-dot>
-                <md-status-dot status="error" label="Offline"></md-status-dot>
+                <awc-status-dot status="success" label="Online"></awc-status-dot>
+                <awc-status-dot status="warning" label="Degraded"></awc-status-dot>
+                <awc-status-dot status="error" label="Offline"></awc-status-dot>
               </div>
-              <md-skeleton style="inline-size: 180px;"></md-skeleton>
-              <!-- md-ripple fills its nearest positioned ancestor. -->
+              <awc-skeleton style="inline-size: 180px;"></awc-skeleton>
+              <!-- awc-ripple fills its nearest positioned ancestor. -->
               <div style="position: relative; inline-size: 120px; block-size: 44px; border-radius: 12px;
                           background: var(--md-sys-color-surface-container-high); display: grid;
                           place-items: center; overflow: hidden; cursor: pointer;">
-                Ripple<md-ripple></md-ripple>
+                Ripple<awc-ripple></awc-ripple>
               </div>
             </div>
           </div>
@@ -776,20 +776,20 @@ const CONTRAST_PAIRS = [
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Search, autocomplete &amp; pickers</div>
             <div class="tg-preview__row tg-preview__row--top">
-              <md-search trigger="bar" label="Search" style="min-width: 260px;"></md-search>
-              <md-autocomplete label="Fruit" variant="outlined" style="min-width: 220px;">
-                <md-select-option value="apple">Apple</md-select-option>
-                <md-select-option value="banana">Banana</md-select-option>
-                <md-select-option value="cherry">Cherry</md-select-option>
-              </md-autocomplete>
-              <md-multi-select label="Tags" variant="outlined" style="min-width: 220px;">
-                <md-select-option value="new" selected>New</md-select-option>
-                <md-select-option value="urgent" selected>Urgent</md-select-option>
-                <md-select-option value="later">Later</md-select-option>
-              </md-multi-select>
+              <awc-search trigger="bar" label="Search" style="min-width: 260px;"></awc-search>
+              <awc-autocomplete label="Fruit" variant="outlined" style="min-width: 220px;">
+                <awc-select-option value="apple">Apple</awc-select-option>
+                <awc-select-option value="banana">Banana</awc-select-option>
+                <awc-select-option value="cherry">Cherry</awc-select-option>
+              </awc-autocomplete>
+              <awc-multi-select label="Tags" variant="outlined" style="min-width: 220px;">
+                <awc-select-option value="new" selected>New</awc-select-option>
+                <awc-select-option value="urgent" selected>Urgent</awc-select-option>
+                <awc-select-option value="later">Later</awc-select-option>
+              </awc-multi-select>
             </div>
             <div class="tg-preview__row tg-preview__row--top" style="margin-block-start: 12px;">
-              <md-color-picker value="#6750A4" label="Brand color"></md-color-picker>
+              <awc-color-picker value="#6750A4" label="Brand color"></awc-color-picker>
             </div>
           </div>
 
@@ -798,103 +798,103 @@ const CONTRAST_PAIRS = [
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Menus, sheets &amp; dialogs</div>
             <div class="tg-preview__row">
-              <md-button variant="outlined" id="tg-menu-anchor" aria-haspopup="menu"
-                onclick="document.getElementById('tg-menu').show?.()">Open menu</md-button>
-              <md-menu id="tg-menu" anchor="tg-menu-anchor">
-                <md-menu-item-group label="Edit">
-                  <md-menu-item headline="Cut" leading-icon="content_cut"></md-menu-item>
-                  <md-menu-item headline="Copy" leading-icon="content_copy"></md-menu-item>
-                </md-menu-item-group>
-                <md-sub-menu-item headline="Share">
-                  <md-menu slot="submenu">
-                    <md-menu-item headline="Email"></md-menu-item>
-                    <md-menu-item headline="Link"></md-menu-item>
-                  </md-menu>
-                </md-sub-menu-item>
-              </md-menu>
+              <awc-button variant="outlined" id="tg-menu-anchor" aria-haspopup="menu"
+                onclick="document.getElementById('tg-menu').show?.()">Open menu</awc-button>
+              <awc-menu id="tg-menu" anchor="tg-menu-anchor">
+                <awc-menu-item-group label="Edit">
+                  <awc-menu-item headline="Cut" leading-icon="content_cut"></awc-menu-item>
+                  <awc-menu-item headline="Copy" leading-icon="content_copy"></awc-menu-item>
+                </awc-menu-item-group>
+                <awc-sub-menu-item headline="Share">
+                  <awc-menu slot="submenu">
+                    <awc-menu-item headline="Email"></awc-menu-item>
+                    <awc-menu-item headline="Link"></awc-menu-item>
+                  </awc-menu>
+                </awc-sub-menu-item>
+              </awc-menu>
 
-              <md-button variant="outlined"
-                onclick="document.getElementById('tg-dialog').show?.()">Open dialog</md-button>
-              <md-button variant="outlined"
-                onclick="document.getElementById('tg-bottom-sheet').show?.()">Bottom sheet</md-button>
-              <md-button variant="outlined"
-                onclick="document.getElementById('tg-side-sheet').show?.()">Side sheet</md-button>
-              <md-button variant="outlined"
-                onclick="document.getElementById('tg-snackbar').show?.()">Snackbar</md-button>
-              <md-button variant="outlined"
-                onclick="document.getElementById('tg-time-picker').show?.()">Time picker</md-button>
+              <awc-button variant="outlined"
+                onclick="document.getElementById('tg-dialog').show?.()">Open dialog</awc-button>
+              <awc-button variant="outlined"
+                onclick="document.getElementById('tg-bottom-sheet').show?.()">Bottom sheet</awc-button>
+              <awc-button variant="outlined"
+                onclick="document.getElementById('tg-side-sheet').show?.()">Side sheet</awc-button>
+              <awc-button variant="outlined"
+                onclick="document.getElementById('tg-snackbar').show?.()">Snackbar</awc-button>
+              <awc-button variant="outlined"
+                onclick="document.getElementById('tg-time-picker').show?.()">Time picker</awc-button>
             </div>
 
-            <md-dialog id="tg-dialog" headline="Discard draft?">
+            <awc-dialog id="tg-dialog" headline="Discard draft?">
               <span slot="content">This cannot be undone.</span>
-              <md-button slot="actions" variant="text"
-                onclick="document.getElementById('tg-dialog').close?.()">Cancel</md-button>
-              <md-button slot="actions" variant="filled"
-                onclick="document.getElementById('tg-dialog').close?.()">Discard</md-button>
-            </md-dialog>
-            <md-bottom-sheet id="tg-bottom-sheet" headline="Share to">Sheet content.</md-bottom-sheet>
-            <md-side-sheet id="tg-side-sheet" headline="Filters">Sheet content.</md-side-sheet>
-            <md-snackbar id="tg-snackbar" action="Undo">Message archived</md-snackbar>
-            <md-time-picker id="tg-time-picker" hide-trigger></md-time-picker>
+              <awc-button slot="actions" variant="text"
+                onclick="document.getElementById('tg-dialog').close?.()">Cancel</awc-button>
+              <awc-button slot="actions" variant="filled"
+                onclick="document.getElementById('tg-dialog').close?.()">Discard</awc-button>
+            </awc-dialog>
+            <awc-bottom-sheet id="tg-bottom-sheet" headline="Share to">Sheet content.</awc-bottom-sheet>
+            <awc-side-sheet id="tg-side-sheet" headline="Filters">Sheet content.</awc-side-sheet>
+            <awc-snackbar id="tg-snackbar" action="Undo">Message archived</awc-snackbar>
+            <awc-time-picker id="tg-time-picker" hide-trigger></awc-time-picker>
           </div>
 
           <!-- FAB menu: anchors to a FAB by id and renders no trigger itself. -->
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">FAB menu</div>
             <div class="tg-preview__row" style="min-block-size: 160px; align-items: flex-end;">
-              <md-fab id="tg-fab-anchor" icon="add" aria-label="Create"></md-fab>
-              <md-fab-menu anchor="tg-fab-anchor" placement="up" menu-label="Create">
-                <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-                <md-fab-menu-item icon="image" label="Image"></md-fab-menu-item>
-              </md-fab-menu>
+              <awc-fab id="tg-fab-anchor" icon="add" aria-label="Create"></awc-fab>
+              <awc-fab-menu anchor="tg-fab-anchor" placement="up" menu-label="Create">
+                <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+                <awc-fab-menu-item icon="image" label="Image"></awc-fab-menu-item>
+              </awc-fab-menu>
             </div>
           </div>
 
           <!-- Composable table family. -->
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Table (composable)</div>
-            <md-table-container variant="outlined">
-              <md-table-toolbar slot="top" headline="Invoices"></md-table-toolbar>
-              <md-table>
-                <md-table-head>
-                  <md-table-row>
-                    <md-table-cell head scope="col">
-                      <md-table-sort-label sorted="asc">Client</md-table-sort-label>
-                    </md-table-cell>
-                    <md-table-cell head scope="col" numeric align="end">Amount</md-table-cell>
-                    <md-table-cell head scope="col"></md-table-cell>
-                  </md-table-row>
-                </md-table-head>
-                <md-table-body>
-                  <md-table-row expandable>
-                    <md-table-cell>Acme</md-table-cell>
-                    <md-table-cell numeric align="end">$1,200</md-table-cell>
-                    <md-table-cell><md-table-expand-toggle></md-table-expand-toggle></md-table-cell>
+            <awc-table-container variant="outlined">
+              <awc-table-toolbar slot="top" headline="Invoices"></awc-table-toolbar>
+              <awc-table>
+                <awc-table-head>
+                  <awc-table-row>
+                    <awc-table-cell head scope="col">
+                      <awc-table-sort-label sorted="asc">Client</awc-table-sort-label>
+                    </awc-table-cell>
+                    <awc-table-cell head scope="col" numeric align="end">Amount</awc-table-cell>
+                    <awc-table-cell head scope="col"></awc-table-cell>
+                  </awc-table-row>
+                </awc-table-head>
+                <awc-table-body>
+                  <awc-table-row expandable>
+                    <awc-table-cell>Acme</awc-table-cell>
+                    <awc-table-cell numeric align="end">$1,200</awc-table-cell>
+                    <awc-table-cell><awc-table-expand-toggle></awc-table-expand-toggle></awc-table-cell>
                     <div slot="expanded">Issued 3 March.</div>
-                  </md-table-row>
-                  <md-table-row>
-                    <md-table-cell>Globex</md-table-cell>
-                    <md-table-cell numeric align="end">$840</md-table-cell>
-                    <md-table-cell></md-table-cell>
-                  </md-table-row>
-                </md-table-body>
-                <md-table-foot>
-                  <md-table-row selectable="false">
-                    <md-table-cell>Total</md-table-cell>
-                    <md-table-cell numeric align="end">$2,040</md-table-cell>
-                    <md-table-cell></md-table-cell>
-                  </md-table-row>
-                </md-table-foot>
-              </md-table>
-              <md-table-pagination slot="bottom" count="2" rows-per-page="10"></md-table-pagination>
-            </md-table-container>
+                  </awc-table-row>
+                  <awc-table-row>
+                    <awc-table-cell>Globex</awc-table-cell>
+                    <awc-table-cell numeric align="end">$840</awc-table-cell>
+                    <awc-table-cell></awc-table-cell>
+                  </awc-table-row>
+                </awc-table-body>
+                <awc-table-foot>
+                  <awc-table-row selectable="false">
+                    <awc-table-cell>Total</awc-table-cell>
+                    <awc-table-cell numeric align="end">$2,040</awc-table-cell>
+                    <awc-table-cell></awc-table-cell>
+                  </awc-table-row>
+                </awc-table-foot>
+              </awc-table>
+              <awc-table-pagination slot="bottom" count="2" rows-per-page="10"></awc-table-pagination>
+            </awc-table-container>
           </div>
 
           <!-- Data-driven: the transfer list takes its items as a JS
                PROPERTY, wired in the script below. -->
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Transfer list</div>
-            <md-transfer-list id="tg-transfer"></md-transfer-list>
+            <awc-transfer-list id="tg-transfer"></awc-transfer-list>
           </div>
 
           <!-- Charts. Canvas-rendered, so they are told to repaint whenever the
@@ -902,23 +902,23 @@ const CONTRAST_PAIRS = [
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Charts</div>
             <div class="tg-preview__row tg-preview__row--top">
-              <md-bar-chart id="tg-bar" label="Revenue" style="inline-size: 300px; block-size: 200px;"></md-bar-chart>
-              <md-line-chart id="tg-line" label="Sessions" style="inline-size: 300px; block-size: 200px;"></md-line-chart>
-              <md-area-chart id="tg-area" label="Storage" style="inline-size: 300px; block-size: 200px;"></md-area-chart>
+              <awc-bar-chart id="tg-bar" label="Revenue" style="inline-size: 300px; block-size: 200px;"></awc-bar-chart>
+              <awc-line-chart id="tg-line" label="Sessions" style="inline-size: 300px; block-size: 200px;"></awc-line-chart>
+              <awc-area-chart id="tg-area" label="Storage" style="inline-size: 300px; block-size: 200px;"></awc-area-chart>
             </div>
             <div class="tg-preview__row tg-preview__row--top" style="margin-block-start: 12px;">
-              <md-pie-chart id="tg-pie" label="Traffic" style="inline-size: 260px; block-size: 200px;"></md-pie-chart>
+              <awc-pie-chart id="tg-pie" label="Traffic" style="inline-size: 260px; block-size: 200px;"></awc-pie-chart>
               <!-- inner-radius takes a PERCENTAGE STRING (or px), not a 0-1
                    fraction: "0.62" is read as 0.62 pixels and renders a solid
                    pie. Angles are degrees with 90 at 12 o'clock. -->
-              <md-pie-chart
+              <awc-pie-chart
                 id="tg-donut"
                 label="Donut"
                 inner-radius="45%"
                 outer-radius="82%"
                 style="inline-size: 260px; block-size: 200px;"
-              ></md-pie-chart>
-              <md-pie-chart
+              ></awc-pie-chart>
+              <awc-pie-chart
                 id="tg-semi"
                 label="Semi-circle"
                 inner-radius="45%"
@@ -926,7 +926,7 @@ const CONTRAST_PAIRS = [
                 start-angle="180"
                 end-angle="0"
                 style="inline-size: 260px; block-size: 200px;"
-              ></md-pie-chart>
+              ></awc-pie-chart>
             </div>
 
             <!-- Stacking, layout and dual series exercise the palette BEYOND
@@ -934,47 +934,47 @@ const CONTRAST_PAIRS = [
                  error, so a stacked chart is the fastest read on whether the
                  whole set works together rather than just the first swatch. -->
             <div class="tg-preview__row tg-preview__row--top" style="margin-block-start: 12px;">
-              <md-bar-chart
+              <awc-bar-chart
                 id="tg-bar-stacked"
                 label="Stacked"
                 stack="normal"
                 style="inline-size: 300px; block-size: 200px;"
-              ></md-bar-chart>
-              <md-bar-chart
+              ></awc-bar-chart>
+              <awc-bar-chart
                 id="tg-bar-h"
                 label="Horizontal"
                 layout="horizontal"
                 style="inline-size: 300px; block-size: 200px;"
-              ></md-bar-chart>
-              <md-area-chart
+              ></awc-bar-chart>
+              <awc-area-chart
                 id="tg-area-pct"
                 label="100% stacked"
                 stack="percent"
                 style="inline-size: 300px; block-size: 200px;"
-              ></md-area-chart>
+              ></awc-area-chart>
             </div>
 
             <div class="tg-preview__row tg-preview__row--top" style="margin-block-start: 12px;">
-              <md-line-chart
+              <awc-line-chart
                 id="tg-line-curve"
                 label="Curved + marks"
                 curve="monotone"
                 show-marks
                 style="inline-size: 300px; block-size: 200px;"
-              ></md-line-chart>
-              <md-sparkline id="tg-spark" style="inline-size: 160px; block-size: 48px;"></md-sparkline>
-              <md-sparkline
+              ></awc-line-chart>
+              <awc-sparkline id="tg-spark" style="inline-size: 160px; block-size: 48px;"></awc-sparkline>
+              <awc-sparkline
                 id="tg-spark-bar"
                 variant="bar"
                 style="inline-size: 160px; block-size: 48px;"
-              ></md-sparkline>
+              ></awc-sparkline>
             </div>
           </div>
 
           <!-- Organization chart. -->
           <div class="tg-preview__group">
             <div class="tg-preview__group-label">Organization chart</div>
-            <md-organization-chart id="tg-org"></md-organization-chart>
+            <awc-organization-chart id="tg-org"></awc-organization-chart>
           </div>
 
         </div>
@@ -1030,10 +1030,10 @@ const CONTRAST_PAIRS = [
               </div>
               <!-- Inline info trigger shown ONLY for failing pairs.
                    Wraps a small red error icon as the tooltip trigger;
-                   md-tooltip supplies the rich popover with subhead +
+                   awc-tooltip supplies the rich popover with subhead +
                    actionable recommendation copy. Hidden while the pair
                    passes so it doesn't take up layout space. -->
-              <md-tooltip
+              <awc-tooltip
                 variant="rich"
                 position="top"
                 class="tg-contrast__tooltip"
@@ -1050,7 +1050,7 @@ const CONTRAST_PAIRS = [
                 </button>
                 <span slot="subhead" data-contrast-tip-subhead></span>
                 <span slot="content" data-contrast-tip-content></span>
-              </md-tooltip>
+              </awc-tooltip>
               <span class="tg-contrast__status" data-contrast-status></span>
             </li>
           ))}
@@ -1228,7 +1228,7 @@ const CONTRAST_PAIRS = [
       //      `@awc-ui/tokens/tokens.css` — including the `[data-theme="dark"]`
       //      block that we'd otherwise have to fight via class selectors.
       //   2. CSS custom properties are inheriting, so children in light DOM
-      //      (every <md-button>, <md-chip>, etc.) inherit them, and each
+      //      (every <awc-button>, <awc-chip>, etc.) inherit them, and each
       //      component's shadow root reads them via the `:host` boundary.
       //   3. No selector mismatch / cache surprises — what we set is exactly
       //      what the elements see.
@@ -1244,7 +1244,7 @@ const CONTRAST_PAIRS = [
 
       // ─── CONTRAST RECOMMENDATIONS ──────────────────────────────────────
       // When a pair fails its threshold, surface a short headline plus a
-      // longer, actionable explanation. The structure matches md-tooltip's
+      // longer, actionable explanation. The structure matches awc-tooltip's
       // rich variant: subhead slot for the heading, content slot for the
       // body. Keyed on the foreground role so each recommendation can
       // pinpoint the source palette that's the weak link.
@@ -1723,7 +1723,7 @@ const CONTRAST_PAIRS = [
         });
       }
 
-      // md-select emits `mdChange` carrying the value in `detail` — it does not
+      // awc-select emits `mdChange` carrying the value in `detail` — it does not
       // fire a native `change`, so listening for that alone would silently do
       // nothing.
       const densitySelect = document.querySelector("[data-density-select]");
@@ -1758,7 +1758,7 @@ const CONTRAST_PAIRS = [
       }
 
       // setDensity() only touches the panel attribute; keep the toolbar's
-      // md-select showing the value the tour applied so the UI stays honest.
+      // awc-select showing the value the tour applied so the UI stays honest.
       function tourApplyDensity(value: string) {
         const sel = densitySelect as (HTMLElement & { value?: string }) | null;
         if (sel) sel.value = value;
@@ -1839,7 +1839,7 @@ const CONTRAST_PAIRS = [
             // The copied runtime self-registers its elements on import; wait
             // for an upgrade to land before seeding data.
             await import(/* @vite-ignore */ runtimeUrl);
-            await customElements.whenDefined("md-button");
+            await customElements.whenDefined("awc-button");
           }
           // BOTH paths must wire the demo data — an early return in the prod
           // branch once shipped a preview where every chart said "No data".
@@ -1863,7 +1863,7 @@ const CONTRAST_PAIRS = [
         obs.observe(previewSection);
       }
 
-      // The toolbar's "What does Contrast do?" tooltip is an `md-tooltip`
+      // The toolbar's "What does Contrast do?" tooltip is an `awc-tooltip`
       // that sits above the preview, so it can be interacted with before
       // the IntersectionObserver above ever fires. Kick the loader once
       // the browser is idle so toolbar custom elements upgrade ASAP after
@@ -2284,7 +2284,7 @@ const CONTRAST_PAIRS = [
       /* Same rich-tooltip width treatment as the contrast-panel tooltip:
          the supporting copy has bullet lists and inline code so the
          default ~280px popup truncates awkwardly. */
-      md-tooltip.tg-contrast-help::part(popup) {
+      awc-tooltip.tg-contrast-help::part(popup) {
         max-inline-size: min(440px, calc(100vw - 32px));
         inline-size: max-content;
       }
@@ -2482,7 +2482,7 @@ const CONTRAST_PAIRS = [
         overflow: hidden;
       }
 
-      /* Containing block for md-badge. The component is intentionally a
+      /* Containing block for awc-badge. The component is intentionally a
          positioned overlay (top:0 right:0 + translate) — without this
          wrapper it would anchor to the viewport rather than the
          icon button it decorates. */
@@ -2651,7 +2651,7 @@ const CONTRAST_PAIRS = [
       }
 
       /* Trigger for the rich-tooltip recommendation. Only rendered for
-         failing pairs (md-tooltip wrapper is `hidden` otherwise).
+         failing pairs (awc-tooltip wrapper is `hidden` otherwise).
          Styled as a small red error icon button — neutral chrome, brand
          the chrome with the error colour from tokens so it inherits the
          active theme when colours change. */
@@ -2659,11 +2659,11 @@ const CONTRAST_PAIRS = [
         align-self: center;
       }
 
-      /* md-tooltip sets `:host { display: inline-block }` inside its shadow
+      /* awc-tooltip sets `:host { display: inline-block }` inside its shadow
          DOM, which wins over the user-agent `[hidden] { display: none }`
          rule. We need an explicit override so the tooltip wrapper (and
          therefore its trigger icon) actually disappears for passing rows. */
-      md-tooltip.tg-contrast__tooltip[hidden] {
+      awc-tooltip.tg-contrast__tooltip[hidden] {
         display: none !important;
       }
 
@@ -2696,20 +2696,20 @@ const CONTRAST_PAIRS = [
         font-variation-settings: "FILL" 1;
       }
 
-      /* Style the rich tooltip body. Custom properties target md-tooltip's
+      /* Style the rich tooltip body. Custom properties target awc-tooltip's
          public theming API so the popover picks up readable copy on a
          neutral container regardless of the active MD3 palette. */
-      md-tooltip.tg-contrast__tooltip {
+      awc-tooltip.tg-contrast__tooltip {
         --md-tooltip-rich-container-color: var(--md-sys-color-surface-container-highest, #e6e0e9);
         --md-tooltip-rich-supporting-text-color: var(--md-sys-color-on-surface, #1d1b20);
         --md-tooltip-rich-subhead-color: var(--md-sys-color-on-surface, #1d1b20);
       }
 
-      /* Widen the rich popup. md-tooltip caps the inner surface at
+      /* Widen the rich popup. awc-tooltip caps the inner surface at
          max-inline-size: 320px inside its shadow DOM — too narrow for
          our multi-line recommendation copy with code chips and bullet
          lists. We reach through `::part(popup)` to relax that cap. */
-      md-tooltip.tg-contrast__tooltip::part(popup) {
+      awc-tooltip.tg-contrast__tooltip::part(popup) {
         max-inline-size: min(440px, calc(100vw - 32px));
         inline-size: max-content;
       }

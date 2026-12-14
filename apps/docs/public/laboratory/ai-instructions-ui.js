@@ -22,7 +22,7 @@ export function createAIInstructionsUI({ getState, notify }) {
     panel.setAttribute('aria-busy', 'true');
     if (!existing) {
       rendered = undefined;
-      if (refresh || !cache.has(tag)) panel.innerHTML = '<div class="coverage-loading" role="status"><md-progress-indicator variant="circular" indeterminate size="24" label="Loading AI instructions"></md-progress-indicator><span>Reading component instructions…</span></div>';
+      if (refresh || !cache.has(tag)) panel.innerHTML = '<div class="coverage-loading" role="status"><awc-progress-indicator variant="circular" indeterminate size="24" label="Loading AI instructions"></awc-progress-indicator><span>Reading component instructions…</span></div>';
     }
     try {
       let guide = refresh ? null : cache.get(tag);
@@ -40,10 +40,10 @@ export function createAIInstructionsUI({ getState, notify }) {
         return;
       }
       panel.innerHTML = `<div class="ai-instructions-heading"><div><h2>AI instructions</h2><p>The component guide for Web, iOS with SwiftUI, and Android with Jetpack Compose. Includes integration examples, supported APIs and platform limitations. Copy it into your coding assistant or save the Markdown file.</p></div></div>
-        <md-card class="ai-instructions-card" variant="outlined" full-width>
-          <div class="ai-instructions-toolbar"><strong>${escape(guide.filename)}</strong><div><md-button id="ai-copy" variant="text" size="xs" icon="content_copy">Copy</md-button><md-button id="ai-download" variant="text" size="xs" icon="download">Download .md</md-button><md-icon-button id="ai-refresh" icon="refresh" aria-label="Refresh AI instructions"></md-icon-button></div></div>
+        <awc-card class="ai-instructions-card" variant="outlined" full-width>
+          <div class="ai-instructions-toolbar"><strong>${escape(guide.filename)}</strong><div><awc-button id="ai-copy" variant="text" size="xs" icon="content_copy">Copy</awc-button><awc-button id="ai-download" variant="text" size="xs" icon="download">Download .md</awc-button><awc-icon-button id="ai-refresh" icon="refresh" aria-label="Refresh AI instructions"></awc-icon-button></div></div>
           <pre class="ai-instructions-code" tabindex="0" aria-label="${escape(tag)} Markdown instructions"></pre>
-        </md-card>`;
+        </awc-card>`;
       const view = rendered = { tag, guide, card: panel.querySelector('.ai-instructions-card'), filename: panel.querySelector('.ai-instructions-toolbar strong'), code: panel.querySelector('.ai-instructions-code') };
       void renderCode(view.code, guide.markdown, 'markdown');
       panel.querySelector('#ai-copy').addEventListener('mdClick', async () => {

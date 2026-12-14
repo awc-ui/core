@@ -87,7 +87,7 @@ const enterStudio = () => {
         </div>
         <div class="pictor-file-grid">
           <template v-for="file in files" :key="file.id"
-            ><md-card class="pictor-file-card" variant="outlined"
+            ><awc-card class="pictor-file-card" variant="outlined"
               ><Link
                 :href="route.file(file.id)"
                 class="pictor-file-preview"
@@ -116,9 +116,9 @@ const enterStudio = () => {
                 >
               </div>
               <div class="pictor-file-footer">
-                <md-chip
+                <awc-chip
                   v-awc="{ props: { label: t(file.stateKey) }, on: {} }"
-                ></md-chip></div></md-card
+                ></awc-chip></div></awc-card
           ></template>
         </div>
         <template v-if="!files.length"
@@ -132,9 +132,9 @@ const enterStudio = () => {
         ><template v-else></template>
       </section>
       <template #aside
-        ><md-button variant="tonal" icon="arrow_outward" @click="enterStudio">{{
+        ><awc-button variant="tonal" icon="arrow_outward" @click="enterStudio">{{
           t("Enter the studio")
-        }}</md-button></template
+        }}</awc-button></template
       ></Screen
     ></template
   >

@@ -1,8 +1,8 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// md-slider and md-rating in the Laboratory: their typed hooks (field order follows the native initializers —
+// awc-slider and awc-rating in the Laboratory: their typed hooks (field order follows the native initializers —
 // AWCSliderAppearance, AWCRatingAppearance), the retained property updates (every source property except the getLabel
-// closure) and md-rating's method focusRating().
+// closure) and awc-rating's method focusRating().
 const invalid = (code, message) => Object.assign(new Error(message), { code });
 const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value) && [Object.prototype, null].includes(Object.getPrototypeOf(value));
 const NUMBER = '[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:e[+-]?\\d+)?';
@@ -113,10 +113,10 @@ const DENSITY = E([0, -1, -2, -3, -4]);
 const SIZE = E(['xs', 'sm', 'md', 'lg', 'xl']);
 const S = 'string', N = 'number', B = 'boolean';
 export const SR_PROPERTY_TYPES = Object.freeze({
-  'md-slider': { min: N, max: N, value: N, step: N, disabled: B, name: S, nameStart: S, nameEnd: S, variant: E(['standard', 'centered']), range: B, stops: B,
+  'awc-slider': { min: N, max: N, value: N, step: N, disabled: B, name: S, nameStart: S, nameEnd: S, variant: E(['standard', 'centered']), range: B, stops: B,
     valueStart: N, valueEnd: N, size: SIZE, orientation: E(['horizontal', 'vertical']), fullHeight: B, valueIndicator: B, labeled: B,
     insetIcon: B, icon: S, sliderAriaLabel: S, ariaLabelStart: S, ariaLabelEnd: S, valueText: S, valueStartText: S, valueEndText: S, controlled: B, density: DENSITY },
-  'md-rating': { value: N, defaultValue: N, max: N, precision: E([1, 0.5]), size: SIZE, readonly: B, disabled: B, softDisabled: B, icon: S,
+  'awc-rating': { value: N, defaultValue: N, max: N, precision: E([1, 0.5]), size: SIZE, readonly: B, disabled: B, softDisabled: B, icon: S,
     emptyIcon: S, outlineEmpty: B, showValueLabel: B, ratingLabel: S, name: S, hover: E(['preview', 'off']), density: DENSITY },
 });
 /** Retained updates: every source property except the getLabel closure (native API: AWCRatingController.getLabel). */
@@ -135,7 +135,7 @@ export function validSrUpdate(tag, key, value) {
 }
 
 // ---- methods with results -------------------------------------------------------------------------------------------
-export const SR_METHODS = Object.freeze({ 'md-rating': ['focusRating'] });
+export const SR_METHODS = Object.freeze({ 'awc-rating': ['focusRating'] });
 export const nativeSrMethod = (tag, method) => Boolean(SR_METHODS[tag]?.includes(method));
 /** focusRating() takes no arguments. */
 export function srMethodArguments(tag, method, args) {

@@ -10,7 +10,7 @@ import { setHostReadiness } from "./readiness";
 import { clearStartupFailure, showStartupFailure } from "./startup-failure";
 import { submitFlush, type SubmitParticipant } from "./submit-flush";
 
-const tag = "md-radio";
+const tag = "awc-radio";
 const groupHosts = new WeakMap<HTMLElement, { shell: HTMLElement; close(): void }>();
 const forwarded = ["mdChange", "mdFocus", "mdBlur", "mdValidityChange", "awc-form-lifecycle"] as const;
 
@@ -92,6 +92,7 @@ function readSnapshot(message: SnapshotMessage, grouped: boolean): Snapshot {
 }
 
 function consumerClasses(value: string | undefined): string[] {
+  // The awc-radio host keeps Core's md-radio state classes.
   return value?.split(/\s+/).filter(name => name && name !== "hydrated" && !name.startsWith("md-radio")) ?? [];
 }
 

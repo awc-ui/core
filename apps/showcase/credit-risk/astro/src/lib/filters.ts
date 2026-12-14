@@ -52,11 +52,11 @@ export function enhanceWatchlistFilters(): void {
     severity: document.querySelector('[data-filter-severity]'),
     sector: document.querySelector('[data-filter-sector]'),
     clear: document.querySelector('[data-filter-clear]'),
-    body: document.querySelector('md-table-body'),
-    rows: Array.from(document.querySelectorAll('md-table-row[data-severity]')),
+    body: document.querySelector('awc-table-body'),
+    rows: Array.from(document.querySelectorAll('awc-table-row[data-severity]')),
     count: document.querySelector('[data-count]'),
     emptyTemplate: document.querySelector('template[data-empty]'),
-    table: document.querySelector('md-table-container'),
+    table: document.querySelector('awc-table-container'),
   };
 
   if (!el.severity || el.severity.hasAttribute('data-bound')) return;
@@ -112,7 +112,7 @@ export function enhanceWatchlistFilters(): void {
     sector = '';
     // The custom elements own their own visual state, so a reset has to be
     // pushed back into them — nothing re-renders here to do it for us.
-    el.severity?.querySelectorAll('md-segmented-button').forEach((segment) => {
+    el.severity?.querySelectorAll('awc-segmented-button').forEach((segment) => {
       (segment as unknown as { selected: boolean }).selected = false;
     });
     if (el.sector) (el.sector as unknown as { value: string }).value = '';

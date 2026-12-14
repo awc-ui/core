@@ -76,15 +76,15 @@ export function createToolbarLibrary(options: LibraryOptions, kind: ReconcileKin
       const key = member.getAttribute(childKeyAttribute);
       if (key === null) return;
       const detail = event.detail;
-      if (member.localName === "md-button") {
+      if (member.localName === "awc-button") {
         if (detail?.value !== key || detail.toggle !== false ||
             !(detail.originalEvent instanceof MouseEvent)) return;
-      } else if (member.localName !== "md-icon-button" || detail?.selected !== false) {
+      } else if (member.localName !== "awc-icon-button" || detail?.selected !== false) {
         return;
       }
 
       seen.add(event);
-      // A consumer can cancel md-button's event later in the same dispatch.
+      // A consumer can cancel awc-button's event later in the same dispatch.
       options.scope.queueMicrotask(() => {
         if (current() && host.isConnected && member.parentElement === host && !event.defaultPrevented) {
           sink.command("mdClick", { detail: {} }, key);

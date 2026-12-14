@@ -21,7 +21,7 @@ body:
       label: What happened
       description: What you saw, and what you expected instead.
       placeholder: |
-        I picked a second option in md-multi-select and the menu closed.
+        I picked a second option in awc-multi-select and the menu closed.
         I expected it to stay open until I click outside.
     validations:
       required: true
@@ -39,10 +39,10 @@ body:
         the next field too — the two together are far better than either alone.
       render: html
       placeholder: |
-        <md-multi-select label="Tags">
-          <md-select-option value="a">A</md-select-option>
-          <md-select-option value="b">B</md-select-option>
-        </md-multi-select>
+        <awc-multi-select label="Tags">
+          <awc-select-option value="a">A</awc-select-option>
+          <awc-select-option value="b">B</awc-select-option>
+        </awc-multi-select>
     validations:
       required: true
 

@@ -1,5 +1,5 @@
 <!--
-  What sits behind one holding — a `md-table-row`'s `expanded` slot.
+  What sits behind one holding — a `awc-table-row`'s `expanded` slot.
 
   The fixture books a position as a single lot, so this is that lot: what was
   paid, what it is worth in its own currency before the FX, when it was opened,

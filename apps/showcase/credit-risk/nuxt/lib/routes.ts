@@ -9,7 +9,7 @@
  *
  * Use `route.*` with `<NuxtLink>`: Nuxt prefixes `baseURL` itself, and passing
  * an already-prefixed path would double the segment. Use `withBase()` for raw
- * `href` attributes on custom elements (`md-breadcrumb-item`, `md-button`) and
+ * `href` attributes on custom elements (`awc-breadcrumb-item`, `awc-button`) and
  * for `navigateTo`, where nothing prefixes anything for us.
  *
  * `FRAMEWORKS` is re-exported from the kit rather than restated here, so the

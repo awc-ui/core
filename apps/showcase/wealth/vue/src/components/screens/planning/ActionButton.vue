@@ -1,5 +1,5 @@
 <!--
-  An `md-button` that reports its activation.
+  An `awc-button` that reports its activation.
 
   `mdClick` rather than a native `@click`: it is the event the component
   documents, it is cancelable, and it fires for Enter and Space as well as for
@@ -27,7 +27,7 @@ const listeners = { mdClick: () => emit('action') };
 </script>
 
 <template>
-  <md-button
+  <awc-button
     v-awc="{ on: listeners }"
     :variant="variant"
     :size="size"
@@ -35,5 +35,5 @@ const listeners = { mdClick: () => emit('action') };
     :disabled.attr="flag(disabled)"
   >
     <slot />
-  </md-button>
+  </awc-button>
 </template>

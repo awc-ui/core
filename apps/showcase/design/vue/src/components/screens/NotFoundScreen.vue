@@ -28,14 +28,14 @@ const { push } = useRouter();
   >
     <EmptyState :message="t('design.screen.notFound.subtitle')"></EmptyState>
     <div class="row">
-      <md-button
+      <awc-button
         class="notfound__home"
         variant="filled"
         icon="home"
         @click="() => push(route.projects())"
       >
         {{ t("design.nav.projects") }}
-      </md-button>
+      </awc-button>
     </div>
   </Screen>
 </template>

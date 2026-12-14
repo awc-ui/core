@@ -33,7 +33,7 @@ const barListeners = { mdLeadingClick: () => toggleRail() };
 </script>
 
 <template>
-  <md-app-bar
+  <awc-app-bar
     v-awc="{ on: barListeners }"
     class="shell__appbar"
     variant="small"
@@ -57,20 +57,20 @@ const barListeners = { mdLeadingClick: () => toggleRail() };
       `part="title"` span the prop does — so the brand keeps the app bar's own
       title typography and the chip simply sits next to it.
 
-      `md-tooltip` carries the full sentence, and the chip's own label already
+      `awc-tooltip` carries the full sentence, and the chip's own label already
       says the load-bearing part: the tooltip is elaboration, never the only
       place the disclaimer exists.
     -->
     <span slot="headline" class="shell__brand">
       {{ t('community.app.brand') }}
-      <md-tooltip :text="t('community.app.demoNotice')">
-        <md-chip
+      <awc-tooltip :text="t('community.app.demoNotice')">
+        <awc-chip
           :label="t('community.app.demo')"
           appearance="outlined"
           color="warning"
           icon="science"
-        ></md-chip>
-      </md-tooltip>
+        ></awc-chip>
+      </awc-tooltip>
     </span>
 
     <!-- WHO IS SIGNED IN, and nothing else. The three consoles put a reporting
@@ -84,12 +84,12 @@ const barListeners = { mdLeadingClick: () => toggleRail() };
       <span>{{ viewer.displayName }}</span>
       <span class="shell__handle">@{{ viewer.handle }}</span>
     </div>
-    <md-avatar
+    <awc-avatar
       slot="trailing"
       :src="viewer.avatar"
       :name="viewer.displayName"
       :label="t('community.app.viewer', { name: viewer.displayName })"
       size="small"
-    ></md-avatar>
-  </md-app-bar>
+    ></awc-avatar>
+  </awc-app-bar>
 </template>

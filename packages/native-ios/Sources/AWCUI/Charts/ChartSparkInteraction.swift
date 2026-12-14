@@ -1,6 +1,6 @@
 import Foundation
 
-// md-sparkline's interaction: the line engine (line / area) or the bar engine (bar) with only the hover card
+// awc-sparkline's interaction: the line engine (line / area) or the bar engine (bar) with only the hover card
 // (`show-tooltip`) and the point click — no keyboard, legend or zoom. A variant swap disposes the engine, so the
 // controller is rebuilt and its hover state starts fresh. Lockstep port of ChartSparkInteraction.kt.
 
@@ -16,7 +16,7 @@ final class AWCChartSparkInteraction {
     private(set) var variant = "line"
     private(set) var plot: AWCChartPlotInteraction? = nil
 
-    /// Any property change: md-sparkline applyEngine (a variant change swaps the engine first).
+    /// Any property change: awc-sparkline applyEngine (a variant change swaps the engine first).
     func applyEngine(variant: String) {
         let bar = variant == "bar"
         if plot == nil || bar != (plot is AWCChartBarInteraction) {

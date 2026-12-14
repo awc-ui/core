@@ -3,7 +3,7 @@ import { engines, scenario } from './scenario.mjs';
 import { delayServerTransport } from './transport-latency.mjs';
 
 const path = '/md-time-picker-experimental';
-const picker = page => page.locator('md-time-picker');
+const picker = page => page.locator('awc-time-picker');
 const trigger = page => picker(page).locator('[part="trigger"] input');
 const dialog = page => page.getByRole('dialog');
 const button = (page, name) => page.getByRole('button', { name, exact: true });
@@ -13,7 +13,7 @@ async function open(page) {
   await page.goto(path);
   await expect(page.getByTestId('runtime')).toHaveText('Server');
   await expect(trigger(page)).toHaveValue('09:05');
-  await expect(page.locator('awc-shell[data-awc-kind="md-time-picker"]')).toHaveAttribute('data-awc-ready', /capture-ready/);
+  await expect(page.locator('awc-shell[data-awc-kind="awc-time-picker"]')).toHaveAttribute('data-awc-ready', /capture-ready/);
 }
 
 function formValue(page) {
@@ -100,17 +100,17 @@ scenario('Experimental MdTimePicker keeps cancellation and native lifecycle chan
 
 scenario('Experimental MdTimePicker recovers from a failed Core module', engines, async ({ browser }) => {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
-  const entry = /\/core\/components\/md-time-picker(?:[.][^/.]+)?[.]js$/;
+  const entry = /\/core\/components\/awc-time-picker(?:[.][^/.]+)?[.]js$/;
   try {
     await page.route(entry, route => route.fulfill({ status: 404, contentType: 'text/javascript', body: '' }));
     await page.goto('/md-time-picker-experimental', { waitUntil: 'domcontentloaded' });
-    const wrapper = page.locator('awc-shell[data-awc-kind="md-time-picker"]');
+    const wrapper = page.locator('awc-shell[data-awc-kind="awc-time-picker"]');
     const failure = wrapper.locator('[data-awc-startup-failure]');
     await expect(failure).toBeVisible({ timeout: 30_000 });
     await page.unroute(entry);
     await failure.getByRole('button', { name: 'Retry' }).click();
     await expect(failure).toHaveCount(0);
     await expect(wrapper).toHaveAttribute('data-awc-ready', /\battached\b/, { timeout: 30_000 });
-    await expect(wrapper.locator('md-time-picker')).toHaveJSProperty('value', "09:05");
+    await expect(wrapper.locator('awc-time-picker')).toHaveJSProperty('value', "09:05");
   } finally { await page.close(); }
 });

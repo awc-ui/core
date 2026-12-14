@@ -8,11 +8,11 @@ import { t } from '../i18n';
  *  shadow roots, so interactions address the real internals directly. */
 type AcEl = HTMLElement & { value: string | string[]; inputValue: string; open: boolean };
 const getAc = async (canvasElement: HTMLElement): Promise<AcEl> => {
-  const ac = canvasElement.querySelector('md-autocomplete') as AcEl;
+  const ac = canvasElement.querySelector('awc-autocomplete') as AcEl;
   await waitFor(() => expect(ac.classList.contains('hydrated')).toBe(true));
   return ac;
 };
-const fieldOf = (ac: AcEl) => ac.shadowRoot!.querySelector('md-text-field') as HTMLElement;
+const fieldOf = (ac: AcEl) => ac.shadowRoot!.querySelector('awc-text-field') as HTMLElement;
 const inputOf = (ac: AcEl) =>
   fieldOf(ac).shadowRoot!.querySelector('input') as HTMLInputElement;
 const typeIn = (ac: AcEl, text: string) => {
@@ -25,7 +25,7 @@ const key = (target: Element, k: string) =>
   target.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, composed: true }));
 /** Find a rendered option row by its `headline` (options carry the label there). */
 const itemByHeadline = (ac: AcEl, headline: string) =>
-  [...ac.shadowRoot!.querySelectorAll('md-menu-item')].find(
+  [...ac.shadowRoot!.querySelectorAll('awc-menu-item')].find(
     (i) => (i as HTMLElement & { headline?: string }).headline === headline,
   ) as HTMLElement | undefined;
 
@@ -52,7 +52,7 @@ const tags = [
 
 const meta: Meta = {
   title: 'Text Inputs/Autocomplete',
-  component: 'md-autocomplete',
+  component: 'awc-autocomplete',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -63,7 +63,7 @@ const meta: Meta = {
           '`multiple` mode (picks render as chips), with optional free text (`free-solo`),',
           'async loading, a custom `filterer`, and WASM virtualization for large datasets.',
           '',
-          '**ARIA.** The real textbox — the `<input>` inside md-text-field\'s shadow root —',
+          '**ARIA.** The real textbox — the `<input>` inside awc-text-field\'s shadow root —',
           'reports `role="combobox"` with `aria-expanded` and `aria-autocomplete="list"`,',
           'and points at the listbox through **ARIA element reflection**',
           '(`ariaControlsElements`), because an `aria-controls` IDREF cannot cross the shadow',
@@ -131,7 +131,7 @@ type Story = StoryObj;
 export const Playground: Story = {
   render: (args) => html`
     <div style="max-inline-size: 360px;">
-      <md-autocomplete
+      <awc-autocomplete
         variant=${args.variant}
         density=${args.density}
         ?multiple=${args.multiple}
@@ -146,7 +146,7 @@ export const Playground: Story = {
         placeholder=${args.placeholder}
         placement=${args.placement}
         .options=${countries}
-      ></md-autocomplete>
+      ></awc-autocomplete>
     </div>
   `,
 };
@@ -154,7 +154,7 @@ export const Playground: Story = {
 export const SingleSelect: Story = {
   render: (_args, { globals }) => html`
     <div style="max-inline-size: 360px;">
-      <md-autocomplete label="${t(globals.locale, 'autocomplete.country')}" variant="outlined" .options=${countries}></md-autocomplete>
+      <awc-autocomplete label="${t(globals.locale, 'autocomplete.country')}" variant="outlined" .options=${countries}></awc-autocomplete>
     </div>
   `,
   /** The full keyboard combobox flow, scripted (see the Interactions panel). */
@@ -164,7 +164,7 @@ export const SingleSelect: Story = {
     await step('Typing filters the listbox live', async () => {
       typeIn(ac, 'unit');
       await waitFor(() =>
-        expect(ac.shadowRoot!.querySelectorAll('md-menu-item').length).toBe(2),
+        expect(ac.shadowRoot!.querySelectorAll('awc-menu-item').length).toBe(2),
       );
       expect(ac.open).toBe(true);
     });
@@ -187,9 +187,9 @@ export const SingleSelect: Story = {
     await step('Reopening shows the FULL list with the value marked selected', async () => {
       fieldOf(ac).click();
       await waitFor(() =>
-        expect(ac.shadowRoot!.querySelectorAll('md-menu-item').length).toBe(10),
+        expect(ac.shadowRoot!.querySelectorAll('awc-menu-item').length).toBe(10),
       );
-      const selected = ac.shadowRoot!.querySelectorAll('md-menu-item[aria-selected="true"]');
+      const selected = ac.shadowRoot!.querySelectorAll('awc-menu-item[aria-selected="true"]');
       expect(selected.length).toBe(1);
       key(fieldOf(ac), 'Escape');
       await waitFor(() => expect(ac.open).toBe(false));
@@ -208,7 +208,7 @@ export const SingleSelect: Story = {
       await (ac as unknown as { showMenu: () => Promise<void> }).showMenu();
       await waitFor(() => expect(ac.open).toBe(true));
       await waitFor(() =>
-        expect(ac.shadowRoot!.querySelectorAll('md-menu-item').length).toBe(10),
+        expect(ac.shadowRoot!.querySelectorAll('awc-menu-item').length).toBe(10),
       );
       await (ac as unknown as { closeMenu: () => Promise<void> }).closeMenu();
       await waitFor(() => expect(ac.open).toBe(false));
@@ -271,20 +271,20 @@ export const SingleSelect: Story = {
 export const MultiSelect: Story = {
   render: (_args, { globals }) => html`
     <div style="max-inline-size: 360px;">
-      <md-autocomplete label="${t(globals.locale, 'autocomplete.tags')}" variant="outlined" multiple .options=${tags} .value=${['design']}></md-autocomplete>
+      <awc-autocomplete label="${t(globals.locale, 'autocomplete.tags')}" variant="outlined" multiple .options=${tags} .value=${['design']}></awc-autocomplete>
     </div>
   `,
   /** Chip lifecycle, scripted: pick → chip appears → Backspace pops it. */
   play: async ({ canvasElement, step }) => {
     const ac = await getAc(canvasElement);
-    const chips = () => ac.shadowRoot!.querySelectorAll('md-chip').length;
+    const chips = () => ac.shadowRoot!.querySelectorAll('awc-chip').length;
 
     await step('Picking an option adds a chip', async () => {
       fieldOf(ac).click();
       await waitFor(() =>
-        expect(ac.shadowRoot!.querySelectorAll('md-menu-item').length).toBeGreaterThan(0),
+        expect(ac.shadowRoot!.querySelectorAll('awc-menu-item').length).toBeGreaterThan(0),
       );
-      const eng = [...ac.shadowRoot!.querySelectorAll('md-menu-item')].find(
+      const eng = [...ac.shadowRoot!.querySelectorAll('awc-menu-item')].find(
         (i) => (i as HTMLElement & { headline?: string }).headline === 'Engineering',
       ) as HTMLElement;
       eng.click();
@@ -300,7 +300,7 @@ export const MultiSelect: Story = {
     });
 
     await step("Removing a chip via its mdRemove event drops that value", async () => {
-      const chip = ac.shadowRoot!.querySelector('md-chip') as HTMLElement;
+      const chip = ac.shadowRoot!.querySelector('awc-chip') as HTMLElement;
       chip.dispatchEvent(new CustomEvent('mdRemove', { bubbles: true, composed: true }));
       await waitFor(() => expect(ac.value).toEqual([]));
       await waitFor(() => expect(chips()).toBe(0));
@@ -326,20 +326,20 @@ export const InlineChips: Story = {
   name: 'Inline chips (in-field, wrapping)',
   render: (_args, { globals }) => html`
     <div style="max-inline-size: 360px;">
-      <md-autocomplete
+      <awc-autocomplete
         label="${t(globals.locale, 'autocomplete.tags')}"
         variant="outlined"
         multiple
         chip-position="inline"
         .options=${tags}
         .value=${['design', 'eng', 'prd', 'ops']}
-      ></md-autocomplete>
+      ></awc-autocomplete>
     </div>
   `,
   /** Inline chips grow the field; picking adds one, Backspace pops the last. */
   play: async ({ canvasElement, step }) => {
     const ac = await getAc(canvasElement);
-    const chips = () => ac.shadowRoot!.querySelectorAll('md-chip').length;
+    const chips = () => ac.shadowRoot!.querySelectorAll('awc-chip').length;
 
     await step('Seeds four chips, rendered inline inside the field', async () => {
       await waitFor(() => expect(chips()).toBe(4)); // design, eng, prd, ops
@@ -351,7 +351,7 @@ export const InlineChips: Story = {
     await step('Picking a new option grows the chip set (4 → 5)', async () => {
       fieldOf(ac).click();
       await waitFor(() =>
-        expect(ac.shadowRoot!.querySelectorAll('md-menu-item').length).toBeGreaterThan(0),
+        expect(ac.shadowRoot!.querySelectorAll('awc-menu-item').length).toBeGreaterThan(0),
       );
       const before = chips();
       itemByHeadline(ac, 'People')!.click();
@@ -376,10 +376,10 @@ export const ChipPositions: Story = {
   name: 'Chip positions (top / left / right)',
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:32px; max-inline-size: 520px;">
-      <md-autocomplete label="Top" variant="outlined" multiple chip-position="top" .options=${tags} .value=${['design', 'eng']}></md-autocomplete>
-      <md-autocomplete label="Left" variant="outlined" multiple chip-position="left" .options=${tags} .value=${['design', 'eng']}></md-autocomplete>
-      <md-autocomplete label="Right" variant="outlined" multiple chip-position="right" .options=${tags} .value=${['design', 'eng']}></md-autocomplete>
-      <md-autocomplete label="Below (default)" variant="outlined" multiple chip-position="below" .options=${tags} .value=${['design', 'eng']}></md-autocomplete>
+      <awc-autocomplete label="Top" variant="outlined" multiple chip-position="top" .options=${tags} .value=${['design', 'eng']}></awc-autocomplete>
+      <awc-autocomplete label="Left" variant="outlined" multiple chip-position="left" .options=${tags} .value=${['design', 'eng']}></awc-autocomplete>
+      <awc-autocomplete label="Right" variant="outlined" multiple chip-position="right" .options=${tags} .value=${['design', 'eng']}></awc-autocomplete>
+      <awc-autocomplete label="Below (default)" variant="outlined" multiple chip-position="below" .options=${tags} .value=${['design', 'eng']}></awc-autocomplete>
     </div>
   `,
 };
@@ -387,8 +387,8 @@ export const ChipPositions: Story = {
 export const FreeSolo: Story = {
   render: (_args, { globals }) => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 360px;">
-      <md-autocomplete label="${t(globals.locale, 'autocomplete.email')}" variant="outlined" free-solo .options=${[]}></md-autocomplete>
-      <md-autocomplete label="Tags (free)" variant="outlined" multiple free-solo .options=${tags}></md-autocomplete>
+      <awc-autocomplete label="${t(globals.locale, 'autocomplete.email')}" variant="outlined" free-solo .options=${[]}></awc-autocomplete>
+      <awc-autocomplete label="Tags (free)" variant="outlined" multiple free-solo .options=${tags}></awc-autocomplete>
     </div>
   `,
   /** free-solo commits arbitrary typed text on Enter (the first, single field). */
@@ -421,7 +421,7 @@ export const FreeSolo: Story = {
     });
 
     await step('Multiple free-solo commits arbitrary typed text as a chip', async () => {
-      const multi = canvasElement.querySelectorAll('md-autocomplete')[1] as AcEl;
+      const multi = canvasElement.querySelectorAll('awc-autocomplete')[1] as AcEl;
       await waitFor(() => expect(multi.classList.contains('hydrated')).toBe(true));
       typeIn(multi, 'novel-tag'); // not one of the tag options
       key(fieldOf(multi), 'Enter');
@@ -433,7 +433,7 @@ export const FreeSolo: Story = {
     });
 
     await step('Reset to the fresh resting render (clean visual baseline)', async () => {
-      const multi = canvasElement.querySelectorAll('md-autocomplete')[1] as AcEl;
+      const multi = canvasElement.querySelectorAll('awc-autocomplete')[1] as AcEl;
       // Both fields committed content above; restore the empty resting render so
       // the visual snapshot matches a fresh mount (no text, no chip, no focus).
       ac.value = ''; // single free-solo: drop the committed "hi@example.com"
@@ -460,8 +460,8 @@ export const FreeSolo: Story = {
 export const Loading: Story = {
   render: (_args, { globals, viewMode }) => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 360px;">
-      <md-autocomplete label="${t(globals.locale, 'autocomplete.users')}" variant="outlined" loading .options=${[]}></md-autocomplete>
-      <md-autocomplete label="${t(globals.locale, 'autocomplete.tags')}" variant="outlined" loading multiple .options=${[]} ?open=${viewMode !== 'docs'}></md-autocomplete>
+      <awc-autocomplete label="${t(globals.locale, 'autocomplete.users')}" variant="outlined" loading .options=${[]}></awc-autocomplete>
+      <awc-autocomplete label="${t(globals.locale, 'autocomplete.tags')}" variant="outlined" loading multiple .options=${[]} ?open=${viewMode !== 'docs'}></awc-autocomplete>
     </div>
   `,
 };
@@ -469,9 +469,9 @@ export const Loading: Story = {
 export const States: Story = {
   render: (_args, { globals }) => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 360px;">
-      <md-autocomplete label="Enabled" variant="outlined" .options=${countries}></md-autocomplete>
-      <md-autocomplete label="Disabled" variant="outlined" disabled .options=${countries}></md-autocomplete>
-      <md-autocomplete label="Error" variant="outlined" error error-text="${t(globals.locale, 'autocomplete.selectCountryError')}" .options=${countries}></md-autocomplete>
+      <awc-autocomplete label="Enabled" variant="outlined" .options=${countries}></awc-autocomplete>
+      <awc-autocomplete label="Disabled" variant="outlined" disabled .options=${countries}></awc-autocomplete>
+      <awc-autocomplete label="Error" variant="outlined" error error-text="${t(globals.locale, 'autocomplete.selectCountryError')}" .options=${countries}></awc-autocomplete>
     </div>
   `,
 };
@@ -479,7 +479,7 @@ export const States: Story = {
 export const WithDescriptions: Story = {
   render: (_args, { globals }) => html`
     <div style="max-inline-size: 360px;">
-      <md-autocomplete label="${t(globals.locale, 'autocomplete.tags')}" variant="outlined" multiple .options=${tags}></md-autocomplete>
+      <awc-autocomplete label="${t(globals.locale, 'autocomplete.tags')}" variant="outlined" multiple .options=${tags}></awc-autocomplete>
     </div>
   `,
 };
@@ -487,17 +487,17 @@ export const WithDescriptions: Story = {
 /**
  * Above 200 options (`virtualize="auto"`), the dataset is byte-packed into the
  * WASM store and rendered as a windowed listbox — typing in the input filters
- * it with a debounced engine query. Same engine as `md-select`.
+ * it with a debounced engine query. Same engine as `awc-select`.
  */
 export const Virtualized10k: Story = {
   name: 'Virtualized (10,000 options)',
   render: (_args, { globals }) => html`
     <div style="max-inline-size: 360px;">
-      <md-autocomplete
+      <awc-autocomplete
         label="${t(globals.locale, 'autocomplete.city')}"
         variant="outlined"
         .options=${Array.from({ length: 10_000 }, (_, i) => ({ value: `c${i}`, label: `City ${i}` }))}
-      ></md-autocomplete>
+      ></awc-autocomplete>
     </div>
   `,
   /** Exercises the WASM-virtualized path: a windowed listbox, a debounced
@@ -510,7 +510,7 @@ export const Virtualized10k: Story = {
       await waitFor(() => expect(ac.open).toBe(true));
       await waitFor(
         () => {
-          const n = ac.shadowRoot!.querySelectorAll('md-menu-item').length;
+          const n = ac.shadowRoot!.querySelectorAll('awc-menu-item').length;
           expect(n).toBeGreaterThan(0);
           expect(n).toBeLessThan(200); // only the visible window + overscan render
         },
@@ -523,7 +523,7 @@ export const Virtualized10k: Story = {
       await waitFor(
         () =>
           expect(
-            [...ac.shadowRoot!.querySelectorAll('md-menu-item')].some(
+            [...ac.shadowRoot!.querySelectorAll('awc-menu-item')].some(
               (i) => (i as HTMLElement & { headline?: string }).headline === 'City 4242',
             ),
           ).toBe(true),
@@ -532,7 +532,7 @@ export const Virtualized10k: Story = {
     });
 
     await step('Picking a virtual row commits its value', async () => {
-      const row = [...ac.shadowRoot!.querySelectorAll('md-menu-item')].find(
+      const row = [...ac.shadowRoot!.querySelectorAll('awc-menu-item')].find(
         (i) => (i as HTMLElement & { headline?: string }).headline === 'City 4242',
       ) as HTMLElement;
       row.click();
@@ -564,7 +564,7 @@ export const VirtualizedLoadOptions: Story = {
   name: 'Virtualized — loadOptions (1M rows)',
   render: (_args, { globals }) => html`
     <div style="max-inline-size: 360px;">
-      <md-autocomplete
+      <awc-autocomplete
         label="${t(globals.locale, 'autocomplete.item')}"
         variant="outlined"
         multiple
@@ -574,11 +574,11 @@ export const VirtualizedLoadOptions: Story = {
           const ac = el as HTMLElement & {
             loadOptions?: (s: { count: number; getRow: (i: number) => { value: string; label: string } }) => Promise<void>;
           };
-          customElements.whenDefined('md-autocomplete').then(() =>
+          customElements.whenDefined('awc-autocomplete').then(() =>
             ac.loadOptions?.({ count: 1_000_000, getRow: (i) => ({ value: `v${i}`, label: `Item ${i.toLocaleString('en-US')}` }) }),
           );
         })}
-      ></md-autocomplete>
+      ></awc-autocomplete>
     </div>
   `,
 };
@@ -586,7 +586,7 @@ export const VirtualizedLoadOptions: Story = {
 export const MaxSelected: Story = {
   render: (_args, { globals }) => html`
     <div style="max-inline-size: 360px;">
-      <md-autocomplete label="${t(globals.locale, 'autocomplete.pickUpTo2')}" variant="outlined" multiple max-selected="2" .options=${tags} .value=${['design']}></md-autocomplete>
+      <awc-autocomplete label="${t(globals.locale, 'autocomplete.pickUpTo2')}" variant="outlined" multiple max-selected="2" .options=${tags} .value=${['design']}></awc-autocomplete>
     </div>
   `,
   /** `max-selected="2"`: the second pick fills the cap; a third is rejected. */
@@ -596,7 +596,7 @@ export const MaxSelected: Story = {
     await step('Second pick fills the cap (1 → 2)', async () => {
       fieldOf(ac).click();
       await waitFor(() =>
-        expect(ac.shadowRoot!.querySelectorAll('md-menu-item').length).toBeGreaterThan(0),
+        expect(ac.shadowRoot!.querySelectorAll('awc-menu-item').length).toBeGreaterThan(0),
       );
       itemByHeadline(ac, 'Engineering')!.click();
       await waitFor(() => expect(ac.value).toEqual(['design', 'eng']));
@@ -605,10 +605,10 @@ export const MaxSelected: Story = {
     await step('A third pick past the cap is rejected — no growth, no event (guard)', async () => {
       fieldOf(ac).click(); // the previous pick closed the menu; reopen
       await waitFor(() =>
-        expect(ac.shadowRoot!.querySelectorAll('md-menu-item').length).toBeGreaterThan(0),
+        expect(ac.shadowRoot!.querySelectorAll('awc-menu-item').length).toBeGreaterThan(0),
       );
       const marked = () =>
-        ac.shadowRoot!.querySelectorAll('md-menu-item[aria-selected="true"]').length;
+        ac.shadowRoot!.querySelectorAll('awc-menu-item[aria-selected="true"]').length;
       // Both capped selections — seeded `design` + picked `eng` — are marked in
       // the reopened list. Asserted inside waitFor because `value` commits
       // synchronously on the pick but each option reflects `selected →
@@ -645,7 +645,7 @@ export const ClearOnBlur: Story = {
   name: 'Clear on blur (strict single)',
   render: () => html`
     <div style="max-inline-size: 360px;">
-      <md-autocomplete label="Country" variant="outlined" clear-on-blur .options=${countries}></md-autocomplete>
+      <awc-autocomplete label="Country" variant="outlined" clear-on-blur .options=${countries}></awc-autocomplete>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
@@ -668,7 +668,7 @@ export const ClearOnBlur: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl" style="max-inline-size: 360px;">
-      <md-autocomplete
+      <awc-autocomplete
         label="الدولة"
         placeholder="ابدأ بالكتابة…"
         no-options-text="لا توجد خيارات"
@@ -680,7 +680,7 @@ export const RTL: Story = {
           { value: 'eg', label: 'مصر' },
           { value: 'ma', label: 'المغرب' },
         ]}
-      ></md-autocomplete>
+      ></awc-autocomplete>
     </div>
   `,
 };
@@ -689,7 +689,7 @@ export const RTL: Story = {
 export const Localization: Story = {
   render: () => html`
     <div style="display:flex; flex-direction:column; gap:24px; max-inline-size: 360px;">
-      <md-autocomplete
+      <awc-autocomplete
         label="Land" placeholder="Tippen zum Filtern…"
         no-options-text="Keine Optionen" no-results-text="Keine Treffer" loading-text="Wird geladen…"
         variant="outlined"
@@ -698,8 +698,8 @@ export const Localization: Story = {
           { value: 'at', label: 'Österreich' },
           { value: 'ch', label: 'Schweiz' },
         ]}
-      ></md-autocomplete>
-      <md-autocomplete
+      ></awc-autocomplete>
+      <awc-autocomplete
         label="都道府県" placeholder="入力して絞り込み…"
         no-options-text="選択肢がありません" no-results-text="一致なし"
         variant="outlined" multiple
@@ -710,7 +710,7 @@ export const Localization: Story = {
           { value: 'hokkaido', label: '北海道' },
         ]}
         .value=${['tokyo']}
-      ></md-autocomplete>
+      ></awc-autocomplete>
     </div>
   `,
 };
@@ -731,7 +731,7 @@ export const Accessibility: Story = {
     },
   },
   render: (_args, { globals }) => html`
-    <md-autocomplete label="${t(globals.locale, 'autocomplete.assignee')}" variant="outlined" multiple required .options=${tags} .value=${['eng']}></md-autocomplete>
+    <awc-autocomplete label="${t(globals.locale, 'autocomplete.assignee')}" variant="outlined" multiple required .options=${tags} .value=${['eng']}></awc-autocomplete>
     <details style="font: 13px/1.6 system-ui; opacity: 0.85; margin-top: 20px; max-inline-size: 560px;">
       <summary>Keyboard &amp; AT contract</summary>
       <ul style="line-height: 1.9;">
@@ -754,8 +754,8 @@ export const ComboboxSemantics: Story = {
     docs: {
       description: {
         story:
-          'The typing target is the `<input>` inside md-text-field\'s shadow root, while the ' +
-          'listbox lives in md-autocomplete\'s — different tree scopes, so an `aria-controls` ' +
+          'The typing target is the `<input>` inside awc-text-field\'s shadow root, while the ' +
+          'listbox lives in awc-autocomplete\'s — different tree scopes, so an `aria-controls` ' +
           'IDREF between them can never resolve. The role, the expanded state and the ' +
           'typing relationship are handed to the field as props (`input-role="combobox"`), ' +
           'and the listbox is referenced with **ARIA element reflection** ' +
@@ -770,11 +770,11 @@ export const ComboboxSemantics: Story = {
     },
   },
   render: (_args, { globals }) => html`
-    <md-autocomplete
+    <awc-autocomplete
       label="${t(globals.locale, 'autocomplete.country')}"
       variant="outlined"
       .options=${countries}
-    ></md-autocomplete>
+    ></awc-autocomplete>
   `,
   /** Asserts the combobox contract on the REAL textbox, including the
    *  cross-shadow listbox reference that plain IDREFs cannot express. */
@@ -842,8 +842,8 @@ export const FormParticipation: Story = {
       }}
       style="display:flex; flex-direction:column; gap:16px; max-inline-size: 360px;"
     >
-      <md-autocomplete name="tags" label="${t(globals.locale, 'autocomplete.tags')}" variant="outlined" multiple required .options=${tags}></md-autocomplete>
-      <md-button type="submit" variant="filled">${t(globals.locale, 'submit')}</md-button>
+      <awc-autocomplete name="tags" label="${t(globals.locale, 'autocomplete.tags')}" variant="outlined" multiple required .options=${tags}></awc-autocomplete>
+      <awc-button type="submit" variant="filled">${t(globals.locale, 'submit')}</awc-button>
     </form>
   `,
 };
@@ -858,7 +858,7 @@ export const DarkTheme: Story = {
   ],
   render: () => html`
     <div style="max-inline-size: 360px;">
-      <md-autocomplete label="Dark" variant="outlined" multiple .options=${tags} .value=${['design','eng']}></md-autocomplete>
+      <awc-autocomplete label="Dark" variant="outlined" multiple .options=${tags} .value=${['design','eng']}></awc-autocomplete>
     </div>
   `,
 };
@@ -870,8 +870,8 @@ export const CustomCSS: Story = {
       .wide { --md-autocomplete-min-width: 480px; }
     </style>
     <div style="display:flex; flex-direction:column; gap:16px;">
-      <md-autocomplete class="pill" variant="outlined" multiple label="Pill chips" .options=${tags} .value=${['design','eng']}></md-autocomplete>
-      <md-autocomplete class="wide" variant="outlined" label="Wide" .options=${countries}></md-autocomplete>
+      <awc-autocomplete class="pill" variant="outlined" multiple label="Pill chips" .options=${tags} .value=${['design','eng']}></awc-autocomplete>
+      <awc-autocomplete class="wide" variant="outlined" label="Wide" .options=${countries}></awc-autocomplete>
     </div>
   `,
 };

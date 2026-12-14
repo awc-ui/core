@@ -9,7 +9,7 @@ import UIKit
 
 // MARK: - Hooks
 
-/// The six public md-ripple hooks (`--md-ripple-*`), kept as the CSS value text the source reads so that every fallback
+/// The six public awc-ripple hooks (`--md-ripple-*`), kept as the CSS value text the source reads so that every fallback
 /// matches it: `opacity` follows JavaScript `Number()` (empty/invalid → 0.12, finite values clamped to 0…1), the two extents
 /// accept only concrete non-negative pixel values (`12`, `12px`; percentages, `calc()` and negatives → 0), `growDuration`
 /// accepts `ms`, `s` and unitless milliseconds (invalid → 450 ms), and an easing the browser would reject falls back to the
@@ -173,9 +173,9 @@ public extension EnvironmentValues {
     /// The native `--md-sys-ripple-enabled`: false suppresses new waves and hides a running one.
     var awcRippleEnabled: Bool { get { self[AWCRippleEnabledKey.self] } set { self[AWCRippleEnabledKey.self] = newValue } }
     var awcRippleController: AWCRippleController? { get { self[AWCRippleControllerKey.self] } set { self[AWCRippleControllerKey.self] = newValue } }
-    /// The host surface's corner radius an `md-ripple` node inherits for its clip (`border-radius: inherit`).
+    /// The host surface's corner radius an `awc-ripple` node inherits for its clip (`border-radius: inherit`).
     var awcRippleHostCornerRadius: CGFloat { get { self[AWCRippleHostRadiusKey.self] } set { self[AWCRippleHostRadiusKey.self] = newValue } }
-    /// The inherited content colour (`currentColor`) an `md-ripple` node paints when no colour hook is set.
+    /// The inherited content colour (`currentColor`) an `awc-ripple` node paints when no colour hook is set.
     var awcRippleContentColor: Color? { get { self[AWCRippleContentColorKey.self] } set { self[AWCRippleContentColorKey.self] = newValue } }
 }
 extension EnvironmentValues {
@@ -187,7 +187,7 @@ private struct AWCRippleAppearanceModifier: ViewModifier {
     func body(content: Content) -> some View { content.environment(\.awcRippleAppearance, inherited.merging(value)) }
 }
 public extension View {
-    /// Applies md-ripple hook values to descendant ripples (inherited like the custom properties; nearer values win).
+    /// Applies awc-ripple hook values to descendant ripples (inherited like the custom properties; nearer values win).
     func awcRippleAppearance(_ value: AWCRippleAppearance) -> some View { modifier(AWCRippleAppearanceModifier(value: value)) }
     /// Binds `trigger()` / `whenSettled()` to the ripples below.
     func awcRippleController(_ controller: AWCRippleController) -> some View { environment(\.awcRippleController, controller) }
@@ -195,7 +195,7 @@ public extension View {
 
 // MARK: - Controller and engine
 
-/// md-ripple's public methods. `trigger()` starts a centred, self-releasing wave unless disabled or suppressed;
+/// awc-ripple's public methods. `trigger()` starts a centred, self-releasing wave unless disabled or suppressed;
 /// `whenSettled()` waits for the current cycle with the source's bound (150 + 50 ms): it can return while a held or
 /// long-growing wave is still visible, and never settles a later wave.
 @MainActor @Observable public final class AWCRippleController {
@@ -205,7 +205,7 @@ public extension View {
     public func whenSettled() async { await engine?.whenSettled() }
 }
 
-/// Parity tests' clock for md-ripple waves (ms): a replay of a Web timeline stamps and renders waves on it; unset = the display's time.
+/// Parity tests' clock for awc-ripple waves (ms): a replay of a Web timeline stamps and renders waves on it; unset = the display's time.
 @MainActor @Observable final class AWCRippleTestClock {
     var now: Double
     init(now: Double) { self.now = now }
@@ -339,7 +339,7 @@ struct AWCRippleWaveLayer: View {
             .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .circular))
             .opacity(enabled ? 1 : 0)
             if let id = inspectNodeID {
-                wave.awcInspect(nodeID: id, name: "md-ripple") { _ in
+                wave.awcInspect(nodeID: id, name: "awc-ripple") { _ in
                     var m: [String: AWCValue] = ["renderTime": .number(AWCRippleEngine.now()), "cornerRadius": .number(Double(cornerRadius)), "containerOpacity": .number(enabled ? 1 : 0),
                                                  "waves": .number(cycle != nil && s != nil ? 1 : 0), "hidden": .bool(hidden)]
                     if let c = cycle, let s { m["waveX"] = .number(c.origin.x); m["waveY"] = .number(c.origin.y); m["waveDiameter"] = .number(2 * c.radius)
@@ -351,7 +351,7 @@ struct AWCRippleWaveLayer: View {
     }
 }
 
-/// The md-ripple composition: the host surface's own gestures keep working (the press is observed simultaneously);
+/// The awc-ripple composition: the host surface's own gestures keep working (the press is observed simultaneously);
 /// the wave originates at the physical press point, reaches the farthest corner of the host rectangle grown by the
 /// extents, grows with the hook duration/easing at constant opacity, and fades 150 ms with the standard curve once both
 /// the press is released and the growth is complete. A new press replaces the old wave; disabling, losing the window or
@@ -407,14 +407,14 @@ struct AWCRippleSurface: ViewModifier {
 }
 
 public extension View {
-    /// Decorates this surface with an md-ripple: pass the surface's corner radius (the clip inherits it), its content
+    /// Decorates this surface with an awc-ripple: pass the surface's corner radius (the clip inherits it), its content
     /// colour (`currentColor`), an optional controller for `trigger()`/`whenSettled()` and per-instance hooks.
     func awcRipple(disabled: Bool = false, cornerRadius: CGFloat = 0, contentColor: Color? = nil, controller: AWCRippleController? = nil, appearance: AWCRippleAppearance? = nil) -> some View {
         modifier(AWCRippleSurface(disabled: disabled, hidden: false, cornerRadius: cornerRadius, contentColor: contentColor, controller: controller, local: appearance))
     }
 }
 
-/// An `md-ripple` node: it fills the area its parent gives it, clips to the inherited host radius and paints the
+/// An `awc-ripple` node: it fills the area its parent gives it, clips to the inherited host radius and paints the
 /// inherited content colour; `disabled` and `hidden` follow the source. Bind methods with `awcRippleController(_:)`.
 struct AWCNativeRippleNode: View {
     let node: AWCNode
@@ -429,8 +429,8 @@ struct AWCNativeRippleNode: View {
     }
 }
 
-/// The Laboratory's md-ripple example: a token-styled button surface ("Tap to see the ripple": label-large text,
-/// 16 × 24 padding, 16 radius, on-surface on surface-container-highest) decorated with the md-ripple node — its
+/// The Laboratory's awc-ripple example: a token-styled button surface ("Tap to see the ripple": label-large text,
+/// 16 × 24 padding, 16 radius, on-surface on surface-container-highest) decorated with the awc-ripple node — its
 /// `disabled`/`hidden` properties, inspection and the bound controller. The Web recipe renders the same button.
 public struct AWCRippleExampleSurface: View {
     let node: AWCNode, label: String
@@ -439,7 +439,7 @@ public struct AWCRippleExampleSurface: View {
     @Environment(\.awcRippleController) private var controller
     @State private var focusHandle = AWCButtonFocusHandle()
     /// The recipe's button: one native button element and keyboard stop (the Web <button> has no action; keyboard
-    /// activation starts no wave, as md-ripple listens to pointer presses only).
+    /// activation starts no wave, as awc-ripple listens to pointer presses only).
     private var focusConfiguration: AWCNativeFocusConfiguration {
         .init(id: node.id + "-surface", label: label, policy: AWCButtonAccessibilityPolicy(properties: [:]), group: nil, cell: nil,
               handle: focusHandle, focusChanged: { _ in }, activate: {})

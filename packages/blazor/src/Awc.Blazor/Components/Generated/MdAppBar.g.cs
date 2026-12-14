@@ -2,7 +2,7 @@
 #nullable enable
 namespace Awc.Blazor.Components;
 
-/// <summary><c>md-app-bar</c> — Material Design 3 App Bar.</summary>
+/// <summary><c>awc-app-bar</c> — Material Design 3 App Bar.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// <para>The following Core members remain deferred:</para>
@@ -73,7 +73,7 @@ public sealed partial class MdAppBar : global::Awc.Blazor.Components.MdComponent
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-app-bar";
+    internal override string InteractiveOnlyTag => "awc-app-bar";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -109,7 +109,7 @@ public sealed partial class MdAppBar : global::Awc.Blazor.Components.MdComponent
     };
 }
 
-/// <summary>The values Core accepts for the property <c>titleAlignment</c> of <c>md-app-bar</c>.</summary>
+/// <summary>The values Core accepts for the property <c>titleAlignment</c> of <c>awc-app-bar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -122,7 +122,7 @@ public enum MdAppBarTitleAlignment
     Start,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-app-bar</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-app-bar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -138,7 +138,7 @@ public enum MdAppBarVariant
     Small,
 }
 
-/// <summary>The detail of the Core event <c>mdLeadingClick</c> of <c>md-app-bar</c>.</summary>
+/// <summary>The detail of the Core event <c>mdLeadingClick</c> of <c>awc-app-bar</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

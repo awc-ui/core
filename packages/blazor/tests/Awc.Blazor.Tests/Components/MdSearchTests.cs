@@ -32,9 +32,9 @@ public sealed class MdSearchTests : BunitContext
         Assert.Equal(typeof(MdInputBase<string>), field.Instance.GetType().BaseType);
         field.WaitForAssertion(() => Assert.Equal(new AwcUiStrings().Slow, field.Find("[data-awc-catalog-status][role=status]").TextContent));
         Assert.Null(typeof(MdSearch).GetCustomAttribute<ExperimentalAttribute>());
-        Assert.Equal("md-search", Assert.IsType<AwcCatalogPrerenderRequest>(Assert.Single(port.Requests)).Tag);
-        Assert.NotNull(field.Find("awc-shell > md-search[data-awc-catalog-pending]"));
-        Assert.Equal("md-search", field.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-search", Assert.IsType<AwcCatalogPrerenderRequest>(Assert.Single(port.Requests)).Tag);
+        Assert.NotNull(field.Find("awc-shell > awc-search[data-awc-catalog-pending]"));
+        Assert.Equal("awc-search", field.Find("awc-shell").GetAttribute("data-awc-kind"));
     }
 
     [Fact]
@@ -50,7 +50,7 @@ public sealed class MdSearchTests : BunitContext
             .Add(x => x.Disabled, true));
 
         field.WaitForAssertion(() => Assert.True(Sent(peer).Length >= 2));
-        Assert.Equal("md-search", field.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-search", field.Find("awc-shell").GetAttribute("data-awc-kind"));
         var snapshot = Assert.IsType<SnapshotMessage>(Sent(peer)[0]);
         Assert.Null(snapshot.Children);
         var properties = snapshot.Presentation.GetProperty("properties");

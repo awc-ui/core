@@ -168,7 +168,7 @@ export type Cadence = 'weekly' | 'monthly' | 'quarterly' | 'yearly';
 export interface Profile {
   id: string;
   name: string;
-  /** Two letters for `md-avatar`'s `initials`, derived at generation time. */
+  /** Two letters for `awc-avatar`'s `initials`, derived at generation time. */
   initials: string;
   plan: PlanTier;
   planKey: string;

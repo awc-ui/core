@@ -16,37 +16,37 @@ import stats from "../data/stats.json";
 // button-group near button) rather than strict visual order — the row
 // reads more like a label cloud than a scan-from-top list.
 const usedComponents = [
-  { tag: "md-card", label: "Card" },
-  { tag: "md-icon-button", label: "Icon button" },
-  { tag: "md-tooltip", label: "Tooltip" },
-  { tag: "md-text-field", label: "Text field" },
-  { tag: "md-segmented-button-set", label: "Segmented set" },
-  { tag: "md-segmented-button", label: "Segmented" },
-  { tag: "md-slider", label: "Slider" },
-  { tag: "md-divider", label: "Divider" },
-  { tag: "md-switch", label: "Switch" },
-  { tag: "md-checkbox", label: "Checkbox" },
-  { tag: "md-radio", label: "Radio" },
-  { tag: "md-chip", label: "Chip" },
-  { tag: "md-loading-indicator", label: "Loading" },
-  { tag: "md-progress-indicator", label: "Progress" },
-  { tag: "md-button", label: "Button" },
-  { tag: "md-button-group", label: "Button group" },
-  { tag: "md-menu", label: "Menu" },
-  { tag: "md-menu-item", label: "Menu item" },
-  { tag: "md-dialog", label: "Dialog" },
-  { tag: "md-date-picker", label: "Date picker" },
-  { tag: "md-time-picker", label: "Time picker" },
-  { tag: "md-number-field", label: "Number field" },
-  { tag: "md-otp-field", label: "OTP field" },
-  { tag: "md-list", label: "List" },
-  { tag: "md-list-item", label: "List item" },
-  { tag: "md-meter", label: "Meter" },
-  { tag: "md-rating", label: "Rating" },
-  { tag: "md-status-dot", label: "Status dot" },
-  { tag: "md-area-chart", label: "Area chart" },
-  { tag: "md-sparkline", label: "Sparkline" },
-  { tag: "md-pie-chart", label: "Pie chart" },
+  { tag: "awc-card", label: "Card" },
+  { tag: "awc-icon-button", label: "Icon button" },
+  { tag: "awc-tooltip", label: "Tooltip" },
+  { tag: "awc-text-field", label: "Text field" },
+  { tag: "awc-segmented-button-set", label: "Segmented set" },
+  { tag: "awc-segmented-button", label: "Segmented" },
+  { tag: "awc-slider", label: "Slider" },
+  { tag: "awc-divider", label: "Divider" },
+  { tag: "awc-switch", label: "Switch" },
+  { tag: "awc-checkbox", label: "Checkbox" },
+  { tag: "awc-radio", label: "Radio" },
+  { tag: "awc-chip", label: "Chip" },
+  { tag: "awc-loading-indicator", label: "Loading" },
+  { tag: "awc-progress-indicator", label: "Progress" },
+  { tag: "awc-button", label: "Button" },
+  { tag: "awc-button-group", label: "Button group" },
+  { tag: "awc-menu", label: "Menu" },
+  { tag: "awc-menu-item", label: "Menu item" },
+  { tag: "awc-dialog", label: "Dialog" },
+  { tag: "awc-date-picker", label: "Date picker" },
+  { tag: "awc-time-picker", label: "Time picker" },
+  { tag: "awc-number-field", label: "Number field" },
+  { tag: "awc-otp-field", label: "OTP field" },
+  { tag: "awc-list", label: "List" },
+  { tag: "awc-list-item", label: "List item" },
+  { tag: "awc-meter", label: "Meter" },
+  { tag: "awc-rating", label: "Rating" },
+  { tag: "awc-status-dot", label: "Status dot" },
+  { tag: "awc-area-chart", label: "Area chart" },
+  { tag: "awc-sparkline", label: "Sparkline" },
+  { tag: "awc-pie-chart", label: "Pie chart" },
 ];
 ---
 
@@ -71,7 +71,7 @@ const usedComponents = [
 
     <div class="awc-showcase__pills" data-awc-reveal-stagger>
       {usedComponents.map((c) => (
-        <a class="awc-showcase__pill" href={`/components/${c.tag.replace('md-', '')}/`}>
+        <a class="awc-showcase__pill" href={`/components/${c.tag.replace('awc-', '')}/`}>
           <span class="awc-showcase__pill-code">&lt;{c.tag}&gt;</span>
           <span class="awc-showcase__pill-label">{c.label}</span>
         </a>
@@ -81,7 +81,7 @@ const usedComponents = [
     <div class="awc-showcase__stage" data-awc-reveal data-live-section>
       <div class="awc-showcase__bento" data-awc-reveal-stagger>
       <div class="awc-showcase__card awc-showcase__cell awc-showcase__cell--settings">
-        <md-card variant="elevated" class="awc-showcase__demo-card">
+        <awc-card variant="elevated" class="awc-showcase__demo-card">
           <div class="awc-showcase__demo-header">
             <div class="awc-showcase__demo-avatar" aria-hidden="true">
               <span class="material-symbols-outlined">manage_accounts</span>
@@ -90,40 +90,40 @@ const usedComponents = [
               <span class="awc-showcase__demo-eyebrow">Profile preferences</span>
               <h3 class="awc-showcase__demo-title">Account settings</h3>
             </div>
-            <md-tooltip text="View account help" position="left">
-              <md-icon-button
+            <awc-tooltip text="View account help" position="left">
+              <awc-icon-button
                 variant="standard"
                 size="sm"
                 icon="help_outline"
                 aria-label="Help"
-              ></md-icon-button>
-            </md-tooltip>
+              ></awc-icon-button>
+            </awc-tooltip>
           </div>
 
           <div class="awc-showcase__demo-body">
-            <md-text-field
+            <awc-text-field
               variant="outlined"
               label="Display name"
               value="AWC Builder"
               leading-icon="person"
-            ></md-text-field>
+            ></awc-text-field>
 
-            <md-text-field
+            <awc-text-field
               variant="outlined"
               label="Email"
               value="builder@awc-ui.dev"
               leading-icon="mail"
-            ></md-text-field>
+            ></awc-text-field>
 
-            {/* "Language" select built from md-text-field (readonly,
+            {/* "Language" select built from awc-text-field (readonly,
                 with leading globe icon + trailing chevron) anchoring
-                an md-menu of choices. Demonstrates how composable
+                an awc-menu of choices. Demonstrates how composable
                 AWC primitives can replace a single packaged
                 component when richer trigger styling is needed. The
                 menu itself lives at section-level (below) so its
                 position: fixed surface doesn't get clipped by any
                 transformed ancestor like the scroll-reveal stage. */}
-            <md-text-field
+            <awc-text-field
               id="awc-language-trigger"
               variant="outlined"
               label="Language"
@@ -142,28 +142,28 @@ const usedComponents = [
                 class="material-symbols-outlined awc-showcase__demo-language-chevron"
                 aria-hidden="true"
               >arrow_drop_down</span>
-            </md-text-field>
+            </awc-text-field>
 
             <div class="awc-showcase__demo-field">
               <span class="awc-showcase__demo-field-label">Appearance</span>
-              <md-segmented-button-set aria-label="Theme">
-                <md-segmented-button
+              <awc-segmented-button-set aria-label="Theme">
+                <awc-segmented-button
                   value="auto"
                   label="Auto"
                   icon="auto_mode"
-                ></md-segmented-button>
-                <md-segmented-button
+                ></awc-segmented-button>
+                <awc-segmented-button
                   value="light"
                   label="Light"
                   icon="light_mode"
-                ></md-segmented-button>
-                <md-segmented-button
+                ></awc-segmented-button>
+                <awc-segmented-button
                   value="dark"
                   label="Dark"
                   icon="dark_mode"
                   selected
-                ></md-segmented-button>
-              </md-segmented-button-set>
+                ></awc-segmented-button>
+              </awc-segmented-button-set>
             </div>
 
             <div class="awc-showcase__demo-field" data-awc-sync-field>
@@ -176,7 +176,7 @@ const usedComponents = [
                   30 min
                 </span>
               </div>
-              <md-slider
+              <awc-slider
                 min="0"
                 max="60"
                 value="30"
@@ -185,17 +185,17 @@ const usedComponents = [
                 value-indicator
                 aria-label="Sync interval in minutes"
                 data-awc-sync-slider
-              ></md-slider>
+              ></awc-slider>
             </div>
 
-            <md-divider></md-divider>
+            <awc-divider></awc-divider>
 
             <div class="awc-showcase__demo-row">
               <span class="awc-showcase__demo-row-icon" aria-hidden="true">
                 <span class="material-symbols-outlined">notifications_active</span>
               </span>
               <span class="awc-showcase__demo-row-label">Email notifications</span>
-              <md-switch selected aria-label="Email notifications"></md-switch>
+              <awc-switch selected aria-label="Email notifications"></awc-switch>
             </div>
 
             <div class="awc-showcase__demo-row">
@@ -203,10 +203,10 @@ const usedComponents = [
                 <span class="material-symbols-outlined">verified_user</span>
               </span>
               <span class="awc-showcase__demo-row-label">Two-factor authentication</span>
-              <md-checkbox checked aria-label="Two-factor authentication"></md-checkbox>
+              <awc-checkbox checked aria-label="Two-factor authentication"></awc-checkbox>
             </div>
 
-            <md-divider></md-divider>
+            <awc-divider></awc-divider>
 
             <div class="awc-showcase__demo-field">
               <span class="awc-showcase__demo-field-label">Profile visibility</span>
@@ -216,30 +216,30 @@ const usedComponents = [
                 aria-label="Profile visibility"
               >
                 <label class="awc-showcase__demo-radio">
-                  <md-radio
+                  <awc-radio
                     name="awc-visibility"
                     value="public"
                     aria-label="Public"
-                  ></md-radio>
+                  ></awc-radio>
                   <span class="material-symbols-outlined" aria-hidden="true">public</span>
                   <span class="awc-showcase__demo-radio-label">Public</span>
                 </label>
                 <label class="awc-showcase__demo-radio">
-                  <md-radio
+                  <awc-radio
                     name="awc-visibility"
                     value="friends"
                     checked
                     aria-label="Friends only"
-                  ></md-radio>
+                  ></awc-radio>
                   <span class="material-symbols-outlined" aria-hidden="true">group</span>
                   <span class="awc-showcase__demo-radio-label">Friends</span>
                 </label>
                 <label class="awc-showcase__demo-radio">
-                  <md-radio
+                  <awc-radio
                     name="awc-visibility"
                     value="private"
                     aria-label="Private"
-                  ></md-radio>
+                  ></awc-radio>
                   <span class="material-symbols-outlined" aria-hidden="true">lock</span>
                   <span class="awc-showcase__demo-radio-label">Private</span>
                 </label>
@@ -249,34 +249,34 @@ const usedComponents = [
             <div class="awc-showcase__demo-field">
               <span class="awc-showcase__demo-field-label">Interests</span>
               <div class="awc-showcase__demo-chips" role="group" aria-label="Interests">
-                <md-chip variant="filter" selected>Design</md-chip>
-                <md-chip variant="filter" selected>Web</md-chip>
-                <md-chip variant="filter">Mobile</md-chip>
-                <md-chip variant="filter">A11y</md-chip>
+                <awc-chip variant="filter" selected>Design</awc-chip>
+                <awc-chip variant="filter" selected>Web</awc-chip>
+                <awc-chip variant="filter">Mobile</awc-chip>
+                <awc-chip variant="filter">A11y</awc-chip>
               </div>
             </div>
 
-            <md-divider></md-divider>
+            <awc-divider></awc-divider>
 
             <div class="awc-showcase__demo-field">
               <span class="awc-showcase__demo-field-label">Active sessions</span>
-              <md-list density="-2" label="Active sessions">
-                <md-list-item
+              <awc-list density="-2" label="Active sessions">
+                <awc-list-item
                   lines="2"
                   leading-icon="laptop_mac"
                   headline="MacBook Pro 16&quot;"
                   supporting-text="Bucharest &middot; active now"
                   trailing-supporting-text="This device"
-                ></md-list-item>
-                <md-list-item
+                ></awc-list-item>
+                <awc-list-item
                   type="button"
                   lines="2"
                   leading-icon="smartphone"
                   headline="iPhone 15"
                   supporting-text="Bucharest &middot; 2 hours ago"
                   trailing-icon="logout"
-                ></md-list-item>
-              </md-list>
+                ></awc-list-item>
+              </awc-list>
             </div>
 
             <div class="awc-showcase__demo-progress">
@@ -284,27 +284,27 @@ const usedComponents = [
                 <span class="awc-showcase__demo-field-label">Profile completeness</span>
                 <span class="awc-showcase__demo-field-value">75%</span>
               </div>
-              <md-progress-indicator
+              <awc-progress-indicator
                 variant="linear"
                 value="75"
                 wave
                 label="Profile completeness"
-              ></md-progress-indicator>
+              ></awc-progress-indicator>
             </div>
           </div>
 
           <div class="awc-showcase__demo-footer">
-            <md-button variant="text" data-awc-action="cancel">Cancel</md-button>
-            <md-button variant="filled" icon="check" data-awc-action="save">
+            <awc-button variant="text" data-awc-action="cancel">Cancel</awc-button>
+            <awc-button variant="filled" icon="check" data-awc-action="save">
               Save changes
-            </md-button>
+            </awc-button>
           </div>
-        </md-card>
+        </awc-card>
       </div>
 
       {/* ── Analytics panel — area chart + sparkline stat tiles ── */}
       <div class="awc-showcase__cell awc-showcase__cell--analytics">
-        <md-card variant="elevated" class="awc-showcase__demo-card awc-showcase__panel awc-showcase__panel--analytics">
+        <awc-card variant="elevated" class="awc-showcase__demo-card awc-showcase__panel awc-showcase__panel--analytics">
           <div class="awc-showcase__demo-header awc-showcase__panel-header">
             <div class="awc-showcase__demo-avatar awc-showcase__demo-avatar--tertiary" aria-hidden="true">
               <span class="material-symbols-outlined">monitoring</span>
@@ -313,54 +313,54 @@ const usedComponents = [
               <span class="awc-showcase__demo-eyebrow">Canvas chart engine</span>
               <h3 class="awc-showcase__demo-title">Analytics overview</h3>
             </div>
-            <md-chip appearance="filled" color="success" class="awc-showcase__trend-chip">
+            <awc-chip appearance="filled" color="success" class="awc-showcase__trend-chip">
               <span slot="leading-icon" class="material-symbols-outlined" aria-hidden="true">trending_up</span>
               +18.4% YoY
-            </md-chip>
+            </awc-chip>
           </div>
 
-          <md-area-chart
+          <awc-area-chart
             id="awc-demo-area"
             label="Quarterly revenue"
             curve="smooth"
             class="awc-showcase__area-chart"
-          ></md-area-chart>
+          ></awc-area-chart>
 
           <div class="awc-showcase__spark-strip">
             <div class="awc-showcase__spark-tile">
               <span class="awc-showcase__spark-label">Sessions</span>
               <span class="awc-showcase__spark-value">48.2k</span>
-              <md-sparkline
+              <awc-sparkline
                 id="awc-demo-spark-sessions"
                 variant="area"
                 color="primary"
                 height="30px"
                 aria-label="Sessions trend"
-              ></md-sparkline>
+              ></awc-sparkline>
             </div>
             <div class="awc-showcase__spark-tile">
               <span class="awc-showcase__spark-label">Conversion</span>
               <span class="awc-showcase__spark-value">4.6%</span>
-              <md-sparkline
+              <awc-sparkline
                 id="awc-demo-spark-conversion"
                 variant="line"
                 color="tertiary"
                 height="30px"
                 aria-label="Conversion trend"
-              ></md-sparkline>
+              ></awc-sparkline>
             </div>
             <div class="awc-showcase__spark-tile">
               <span class="awc-showcase__spark-label">CSAT</span>
               <span class="awc-showcase__spark-value">4.6 / 5</span>
-              <md-rating value="4.6" readonly density="-3" rating-label="Customer satisfaction"></md-rating>
+              <awc-rating value="4.6" readonly density="-3" rating-label="Customer satisfaction"></awc-rating>
             </div>
           </div>
-        </md-card>
+        </awc-card>
       </div>
 
       {/* ── Scheduling panel — pickers + the new number field ── */}
       <div class="awc-showcase__cell awc-showcase__cell--schedule">
-        <md-card variant="elevated" class="awc-showcase__demo-card awc-showcase__panel awc-showcase__panel--schedule">
+        <awc-card variant="elevated" class="awc-showcase__demo-card awc-showcase__panel awc-showcase__panel--schedule">
           <div class="awc-showcase__demo-header awc-showcase__panel-header">
             <div class="awc-showcase__demo-avatar" aria-hidden="true">
               <span class="material-symbols-outlined">event</span>
@@ -377,36 +377,36 @@ const usedComponents = [
                  card and overlapped the field. `modal-input` keeps the text
                  field but lifts the calendar into a dialog. (Plain `modal` is
                  the headless variant: dialog only, no field to click.) -->
-            <md-date-picker
+            <awc-date-picker
               variant="modal-input"
               label="Date"
               value="2026-09-14"
               field-variant="outlined"
-            ></md-date-picker>
-            <md-time-picker
+            ></awc-date-picker>
+            <awc-time-picker
               variant="input"
               label="Start time"
               value="09:30"
-            ></md-time-picker>
-            <md-number-field
+            ></awc-time-picker>
+            <awc-number-field
               variant="outlined"
               label="Participants"
               value="8"
               min="1"
               max="50"
-            ></md-number-field>
+            ></awc-number-field>
           </div>
 
           <div class="awc-showcase__panel-footer">
-            <md-button variant="text">Clear</md-button>
-            <md-button variant="tonal" icon="event_available">Schedule</md-button>
+            <awc-button variant="text">Clear</awc-button>
+            <awc-button variant="tonal" icon="event_available">Schedule</awc-button>
           </div>
-        </md-card>
+        </awc-card>
       </div>
 
       {/* ── Status panel — meters, wavy progress, live status ── */}
       <div class="awc-showcase__cell awc-showcase__cell--status">
-        <md-card variant="elevated" class="awc-showcase__demo-card awc-showcase__panel awc-showcase__panel--status">
+        <awc-card variant="elevated" class="awc-showcase__demo-card awc-showcase__panel awc-showcase__panel--status">
           <div class="awc-showcase__demo-header awc-showcase__panel-header">
             <div class="awc-showcase__demo-avatar awc-showcase__demo-avatar--secondary" aria-hidden="true">
               <span class="material-symbols-outlined">monitor_heart</span>
@@ -415,50 +415,50 @@ const usedComponents = [
               <span class="awc-showcase__demo-eyebrow">Meters &amp; progress</span>
               <h3 class="awc-showcase__demo-title">System status</h3>
             </div>
-            <md-status-dot state="online" live label="All systems operational"></md-status-dot>
+            <awc-status-dot state="online" live label="All systems operational"></awc-status-dot>
           </div>
 
           <div class="awc-showcase__panel-body awc-showcase__panel-body--loose">
-            <md-meter
+            <awc-meter
               value="82"
               label="Storage used"
               color="warning"
               show-label
               show-value
-            ></md-meter>
-            <md-meter
+            ></awc-meter>
+            <awc-meter
               value="34"
               label="API quota"
               color="success"
               show-label
               show-value
-            ></md-meter>
+            ></awc-meter>
 
             <div class="awc-showcase__demo-field">
               <div class="awc-showcase__demo-field-row">
                 <span class="awc-showcase__demo-field-label">Deploy rollout</span>
                 <span class="awc-showcase__demo-field-value">64%</span>
               </div>
-              <md-progress-indicator
+              <awc-progress-indicator
                 variant="linear"
                 value="64"
                 wave
                 label="Deploy rollout"
-              ></md-progress-indicator>
+              ></awc-progress-indicator>
             </div>
 
             <div class="awc-showcase__status-row">
-              <md-loading-indicator class="awc-showcase__status-loader"></md-loading-indicator>
+              <awc-loading-indicator class="awc-showcase__status-loader"></awc-loading-indicator>
               <span class="awc-showcase__status-caption">Ingesting events&hellip;</span>
-              <md-chip appearance="filled" color="success">Operational</md-chip>
+              <awc-chip appearance="filled" color="success">Operational</awc-chip>
             </div>
           </div>
-        </md-card>
+        </awc-card>
       </div>
 
       {/* ── Verification panel — the new OTP field ── */}
       <div class="awc-showcase__cell awc-showcase__cell--verify">
-        <md-card variant="elevated" class="awc-showcase__demo-card awc-showcase__panel awc-showcase__panel--verify">
+        <awc-card variant="elevated" class="awc-showcase__demo-card awc-showcase__panel awc-showcase__panel--verify">
           <div class="awc-showcase__demo-header awc-showcase__panel-header">
             <div class="awc-showcase__demo-avatar" aria-hidden="true">
               <span class="material-symbols-outlined">verified_user</span>
@@ -470,14 +470,14 @@ const usedComponents = [
           </div>
 
           <div class="awc-showcase__panel-body">
-            <md-otp-field
+            <awc-otp-field
               length="6"
               group-size="3"
               density="-2"
               value="284"
               label="One-time code"
               supporting-text="Sent to the device ending in 4821"
-            ></md-otp-field>
+            ></awc-otp-field>
 
             <div class="awc-showcase__demo-field">
               <div class="awc-showcase__demo-field-row">
@@ -488,29 +488,29 @@ const usedComponents = [
                   aria-live="off"
                 >0:42</span>
               </div>
-              <md-progress-indicator
+              <awc-progress-indicator
                 id="awc-verify-progress"
                 variant="linear"
                 value="100"
                 label="Time remaining before this code expires"
-              ></md-progress-indicator>
+              ></awc-progress-indicator>
             </div>
 
-            <md-divider></md-divider>
+            <awc-divider></awc-divider>
 
             <div class="awc-showcase__demo-field">
               <span class="awc-showcase__demo-field-label">Send the code via</span>
-              <md-button-group
+              <awc-button-group
                 variant="connected"
                 size="md"
                 full-width
                 required
                 aria-label="Send the code via"
               >
-                <md-button value="sms" icon="sms" selected>SMS</md-button>
-                <md-button value="app" icon="phonelink_lock">App</md-button>
-                <md-button value="email" icon="mail">Email</md-button>
-              </md-button-group>
+                <awc-button value="sms" icon="sms" selected>SMS</awc-button>
+                <awc-button value="app" icon="phonelink_lock">App</awc-button>
+                <awc-button value="email" icon="mail">Email</awc-button>
+              </awc-button-group>
             </div>
 
             <div class="awc-showcase__demo-row">
@@ -518,20 +518,20 @@ const usedComponents = [
                 <span class="material-symbols-outlined">devices</span>
               </span>
               <span class="awc-showcase__demo-row-label">Trust this device for 30 days</span>
-              <md-switch selected aria-label="Trust this device for 30 days"></md-switch>
+              <awc-switch selected aria-label="Trust this device for 30 days"></awc-switch>
             </div>
           </div>
 
           <div class="awc-showcase__panel-footer">
-            <md-button variant="text">Resend code</md-button>
-            <md-button variant="filled" icon="lock_open">Verify</md-button>
+            <awc-button variant="text">Resend code</awc-button>
+            <awc-button variant="filled" icon="lock_open">Verify</awc-button>
           </div>
-        </md-card>
+        </awc-card>
       </div>
 
       {/* ── Donut panel — pie chart with the centre slot ── */}
       <div class="awc-showcase__cell awc-showcase__cell--donut">
-        <md-card variant="elevated" class="awc-showcase__demo-card awc-showcase__panel awc-showcase__panel--donut">
+        <awc-card variant="elevated" class="awc-showcase__demo-card awc-showcase__panel awc-showcase__panel--donut">
           <div class="awc-showcase__demo-header awc-showcase__panel-header">
             <div class="awc-showcase__demo-avatar awc-showcase__demo-avatar--tertiary" aria-hidden="true">
               <span class="material-symbols-outlined">donut_small</span>
@@ -542,7 +542,7 @@ const usedComponents = [
             </div>
           </div>
 
-          <md-pie-chart
+          <awc-pie-chart
             id="awc-demo-pie"
             label="Traffic sources"
             inner-radius="58%"
@@ -554,8 +554,8 @@ const usedComponents = [
               <span class="awc-showcase__donut-value">48.2k</span>
               <span class="awc-showcase__donut-caption">sessions / week</span>
             </div>
-          </md-pie-chart>
-        </md-card>
+          </awc-pie-chart>
+        </awc-card>
       </div>
       </div>
 
@@ -577,43 +577,43 @@ const usedComponents = [
     </div>
   </div>
 
-  {/* Language menu — anchored to the readonly md-text-field that
+  {/* Language menu — anchored to the readonly awc-text-field that
       acts as its trigger. Lives at section-level for the same
-      reason as the dialogs below: md-menu uses `position: fixed`
+      reason as the dialogs below: awc-menu uses `position: fixed`
       and would otherwise be clipped to the transformed
       `.awc-showcase__stage` reveal-wrapper. */}
-  <md-menu
+  <awc-menu
     id="awc-language-menu"
     anchor="awc-language-trigger"
     placement="bottom-start"
     match-anchor-width
   >
-    <md-menu-item
+    <awc-menu-item
       headline="English (US)"
       data-awc-language="English (US)"
       selected
-    ></md-menu-item>
-    <md-menu-item
+    ></awc-menu-item>
+    <awc-menu-item
       headline="English (UK)"
       data-awc-language="English (UK)"
-    ></md-menu-item>
-    <md-menu-item
+    ></awc-menu-item>
+    <awc-menu-item
       headline="Deutsch"
       data-awc-language="Deutsch"
-    ></md-menu-item>
-    <md-menu-item
+    ></awc-menu-item>
+    <awc-menu-item
       headline="Français"
       data-awc-language="Français"
-    ></md-menu-item>
-    <md-menu-item
+    ></awc-menu-item>
+    <awc-menu-item
       headline="Español"
       data-awc-language="Español"
-    ></md-menu-item>
-    <md-menu-item
+    ></awc-menu-item>
+    <awc-menu-item
       headline="日本語"
       data-awc-language="日本語"
-    ></md-menu-item>
-  </md-menu>
+    ></awc-menu-item>
+  </awc-menu>
 
   {/* Confirmation dialogs — wired up to the demo footer's Cancel
       and Save changes buttons. They live OUTSIDE every
@@ -624,7 +624,7 @@ const usedComponents = [
       would clip the dialog's full-screen scrim to the reveal
       container's box. Anchored at section level (overflow:hidden
       but no transform) so the scrim escapes to the viewport. */}
-  <md-dialog
+  <awc-dialog
     id="awc-showcase-save-dialog"
     headline="Save changes?"
     icon="cloud_upload"
@@ -635,16 +635,16 @@ const usedComponents = [
     <strong>Settings → Account history</strong> within 30 days.
 
     <div slot="actions">
-      <md-button variant="text" data-awc-dialog-close>
+      <awc-button variant="text" data-awc-dialog-close>
         Not now
-      </md-button>
-      <md-button variant="filled" icon="check" data-awc-dialog-confirm="save">
+      </awc-button>
+      <awc-button variant="filled" icon="check" data-awc-dialog-confirm="save">
         Save
-      </md-button>
+      </awc-button>
     </div>
-  </md-dialog>
+  </awc-dialog>
 
-  <md-dialog
+  <awc-dialog
     id="awc-showcase-cancel-dialog"
     headline="Discard unsaved changes?"
     icon="restore_page"
@@ -655,19 +655,19 @@ const usedComponents = [
     can't be undone.
 
     <div slot="actions">
-      <md-button variant="text" data-awc-dialog-close>
+      <awc-button variant="text" data-awc-dialog-close>
         Keep editing
-      </md-button>
-      <md-button
+      </awc-button>
+      <awc-button
         variant="filled"
         icon="delete_sweep"
         data-awc-dialog-confirm="discard"
         class="awc-showcase__discard-btn"
       >
         Discard
-      </md-button>
+      </awc-button>
     </div>
-  </md-dialog>
+  </awc-dialog>
 </section>
 
 <script>
@@ -697,7 +697,7 @@ const usedComponents = [
       } else {
         const runtimeUrl = '/awc-runtime/md3/md3.esm.js';
         await import(/* @vite-ignore */ runtimeUrl);
-        await customElements.whenDefined("md-button");
+        await customElements.whenDefined("awc-button");
         return;
       }
       await mod.defineCustomElements(window);
@@ -727,7 +727,7 @@ const usedComponents = [
   }
 
   /* Wire the demo footer's Cancel / Save changes buttons to the
-     two confirmation dialogs. We use querySelector("md-dialog")
+     two confirmation dialogs. We use querySelector("awc-dialog")
      by id so we don't depend on Stencil custom-element types
      being defined yet. The dialog itself exposes `open` as a
      reflected boolean prop, so toggling the attribute is enough.
@@ -747,8 +747,8 @@ const usedComponents = [
     if ('open' in dlg) (dlg as any).open = false;
   };
 
-  /* Language picker — readonly md-text-field acts as the visible
-     trigger for an md-menu rendered at section level. Clicking
+  /* Language picker — readonly awc-text-field acts as the visible
+     trigger for an awc-menu rendered at section level. Clicking
      anywhere on the trigger toggles the menu; clicking a menu
      item updates the trigger's `value` and the menu auto-closes
      via its own MenuItem behaviour. Selection state is mirrored
@@ -818,7 +818,7 @@ const usedComponents = [
   }
 
   /* Live-bind the "Sync interval" slider to its right-aligned
-     value pill. md-slider emits `mdInput` continuously while
+     value pill. awc-slider emits `mdInput` continuously while
      dragging (and once on keyboard step), with detail `{ value }`.
      Special-case `0 min` → "Off" so the demo doesn't read as
      "0 min sync" (which would actually be invalid for a real app). */
@@ -860,7 +860,7 @@ const usedComponents = [
       '[data-awc-dialog-close], [data-awc-dialog-confirm]',
     ) as HTMLElement | null;
     if (!closeEl) return;
-    const dlg = closeEl.closest('md-dialog') as HTMLElement | null;
+    const dlg = closeEl.closest('awc-dialog') as HTMLElement | null;
     if (!dlg) return;
     closeDialog(dlg);
   });
@@ -873,7 +873,7 @@ const usedComponents = [
      (the lazy loader above defines them when the section scrolls in). */
   const QUARTERS = ['Q1 25', 'Q2 25', 'Q3 25', 'Q4 25', 'Q1 26', 'Q2 26'];
 
-  customElements.whenDefined('md-area-chart').then(() => {
+  customElements.whenDefined('awc-area-chart').then(() => {
     const area = document.getElementById('awc-demo-area') as any;
     if (!area) return;
     area.xAxis = { data: QUARTERS };
@@ -883,7 +883,7 @@ const usedComponents = [
     ];
   });
 
-  customElements.whenDefined('md-sparkline').then(() => {
+  customElements.whenDefined('awc-sparkline').then(() => {
     const sessions = document.getElementById('awc-demo-spark-sessions') as any;
     if (sessions) sessions.data = [31, 34, 33, 38, 41, 39, 44, 48];
     const conversion = document.getElementById('awc-demo-spark-conversion') as any;
@@ -895,7 +895,7 @@ const usedComponents = [
      and loops back to full so the card still demos on a long-lived page.
      Ticks only while the section is on screen — a background interval on a
      marketing page is pure waste. */
-  customElements.whenDefined('md-progress-indicator').then(() => {
+  customElements.whenDefined('awc-progress-indicator').then(() => {
     const readout = document.getElementById('awc-verify-countdown');
     const bar = document.getElementById('awc-verify-progress') as any;
     if (!readout || !bar) return;
@@ -940,7 +940,7 @@ const usedComponents = [
     );
   });
 
-  customElements.whenDefined('md-pie-chart').then(() => {
+  customElements.whenDefined('awc-pie-chart').then(() => {
     const pie = document.getElementById('awc-demo-pie') as any;
     if (!pie) return;
     pie.data = [
@@ -1224,23 +1224,23 @@ const usedComponents = [
   }
 
   /* Segmented buttons span the full row.
-     `md-segmented-button-set` uses `display: inline-grid` with
+     `awc-segmented-button-set` uses `display: inline-grid` with
      `grid-auto-columns: 1fr` so children share equal columns —
      overriding `display` with `block` would kill that, so we keep
      `grid` (with !important to beat the component's :host rule)
      and just stretch the host to 100% inline-size. */
-  .awc-showcase__demo-field md-segmented-button-set {
+  .awc-showcase__demo-field awc-segmented-button-set {
     display: grid !important;
     inline-size: 100%;
   }
 
   /* Slider sits flush with field labels above */
-  .awc-showcase__demo-field md-slider {
+  .awc-showcase__demo-field awc-slider {
     display: block;
     inline-size: 100%;
   }
 
-  /* Language picker (composite md-text-field + md-menu) — the
+  /* Language picker (composite awc-text-field + awc-menu) — the
      text-field acts as the visible select trigger. Cursor + flex
      defaults already make it look identical to a packaged select. */
   .awc-showcase__demo-language-trigger {
@@ -1255,7 +1255,7 @@ const usedComponents = [
     transition: transform var(--awc-dur-default) var(--awc-spring-effects);
   }
 
-  md-menu#awc-language-menu[open]
+  awc-menu#awc-language-menu[open]
     + *
     .awc-showcase__demo-language-chevron,
   .awc-showcase__demo-language-trigger[data-menu-open]
@@ -1264,7 +1264,7 @@ const usedComponents = [
   }
 
   /* Profile-visibility radio group — three side-by-side radio
-     tiles. Each tile contains an md-radio + a Material Symbols
+     tiles. Each tile contains an awc-radio + a Material Symbols
      icon + label so the choice reads as "Public 🌐 / Friends 👥 /
      Private 🔒". The label element makes the whole tile a click
      target for its inner radio for free. */
@@ -1353,7 +1353,7 @@ const usedComponents = [
     gap: 0.625rem;
   }
 
-  .awc-showcase__demo-progress md-progress-indicator {
+  .awc-showcase__demo-progress awc-progress-indicator {
     display: block;
     inline-size: 100%;
   }
@@ -1371,14 +1371,14 @@ const usedComponents = [
     padding-block-start: 2rem;
   }
 
-  .awc-showcase__demo-footer md-button {
+  .awc-showcase__demo-footer awc-button {
     --md-button-container-height: 40px;
     block-size: 40px;
   }
 
   /* Confirmation-dialog action rows — buttons right-aligned with
      the same gap the demo footer uses. */
-  md-dialog [slot="actions"] {
+  awc-dialog [slot="actions"] {
     display: flex;
     justify-content: flex-end;
     gap: 0.5rem;
@@ -1400,11 +1400,11 @@ const usedComponents = [
      divider line. We reach into the dialog's exposed shadow `part`
      to add 16dp of top padding — matching the content's 16dp bottom
      padding so the divider lands centered between symmetric gaps.
-     This stays in showcase CSS instead of `md-dialog.css` because
+     This stays in showcase CSS instead of `awc-dialog.css` because
      the consumer (us) is the one who flipped `divider` on; the core
      component shouldn't bake an opinion about consumer-toggled
      spacing trade-offs. */
-  .awc-showcase md-dialog[divider]::part(actions) {
+  .awc-showcase awc-dialog[divider]::part(actions) {
     padding-block-start: 16px;
   }
 
@@ -1538,7 +1538,7 @@ const usedComponents = [
       align-items: stretch;
     }
 
-    .awc-showcase__demo-footer md-button {
+    .awc-showcase__demo-footer awc-button {
       inline-size: 100%;
     }
 
@@ -1628,11 +1628,11 @@ const usedComponents = [
     margin-block-end: 1.25rem;
   }
 
-  /* md-status-dot is an anchored pip: its host is `position: absolute` so it
+  /* awc-status-dot is an anchored pip: its host is `position: absolute` so it
      can pin to the corner of an avatar. Here it is a standalone row item, so
      it has to be put back in flow — otherwise it leaves the flex row entirely
      and renders at its static position, past the header's trailing edge. */
-  .awc-showcase__panel-header md-status-dot {
+  .awc-showcase__panel-header awc-status-dot {
     position: relative;
     inset: auto;
     align-self: center;
@@ -1674,7 +1674,7 @@ const usedComponents = [
     inline-size: 100%;
   }
 
-  .awc-showcase__panel--schedule md-time-picker {
+  .awc-showcase__panel--schedule awc-time-picker {
     --md-time-picker-trigger-min-width: 100%;
   }
 

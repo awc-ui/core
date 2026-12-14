@@ -78,8 +78,8 @@ import kotlin.math.roundToInt
 
 // MARK: hooks
 
-/** md-tab's nine public hooks (`--md-tab-*`): colours `#RRGGBB(AA)`, the indicator height in dp, the indicator glide duration in
- *  ms (400 by default; `--md-tab-glide-x` / `-scale` are written inline by md-tabs, not hooks). Nearer values win. */
+/** awc-tab's nine public hooks (`--md-tab-*`): colours `#RRGGBB(AA)`, the indicator height in dp, the indicator glide duration in
+ *  ms (400 by default; `--md-tab-glide-x` / `-scale` are written inline by awc-tabs, not hooks). Nearer values win. */
 data class AWCTabAppearance(
     val containerColor: String? = null, val activeLabelColor: String? = null, val inactiveLabelColor: String? = null,
     val activeIconColor: String? = null, val inactiveIconColor: String? = null, val activeIndicatorColor: String? = null,
@@ -98,8 +98,8 @@ data class AWCTabAppearance(
     }
 }
 
-/** md-tabs' two hooks plus the nine md-tab hooks set on the tablist (inherited by every tab, as custom properties are);
- *  the inherited md-tab container and divider hooks are tabContainerColor / tabDividerColor (the Laboratory names). */
+/** awc-tabs' two hooks plus the nine awc-tab hooks set on the tablist (inherited by every tab, as custom properties are);
+ *  the inherited awc-tab container and divider hooks are tabContainerColor / tabDividerColor (the Laboratory names). */
 data class AWCTabsAppearance(
     val containerColor: String? = null, val dividerColor: String? = null, val tabContainerColor: String? = null,
     val activeLabelColor: String? = null, val inactiveLabelColor: String? = null, val activeIconColor: String? = null,
@@ -113,15 +113,15 @@ data class AWCTabsAppearance(
         activeIndicatorColor, activeIndicatorHeight, tabDividerColor, glideDuration)
     fun merging(o: AWCTabsAppearance) = AWCTabsAppearance(o.containerColor ?: containerColor, o.dividerColor ?: dividerColor, tab.merging(o.tab))
     companion object {
-        /** containerColor, dividerColor (md-tabs); tabContainerColor, activeLabelColor, inactiveLabelColor, activeIconColor,
-         *  inactiveIconColor, activeIndicatorColor, activeIndicatorHeight, tabDividerColor, glideDuration (md-tab, inherited). */
+        /** containerColor, dividerColor (awc-tabs); tabContainerColor, activeLabelColor, inactiveLabelColor, activeIconColor,
+         *  inactiveIconColor, activeIndicatorColor, activeIndicatorHeight, tabDividerColor, glideDuration (awc-tab, inherited). */
         fun fromValues(v: Map<String, Any?>) = AWCTabsAppearance(AWCTabAppearance.col(v["containerColor"]), AWCTabAppearance.col(v["dividerColor"]),
             AWCTabAppearance.fromValues(v + mapOf("containerColor" to v["tabContainerColor"], "dividerColor" to v["tabDividerColor"])))
     }
 }
 
 /**
- * `::part()` styling of md-tab: state-layer (background-color, opacity), icon / label (color), indicator / divider
+ * `::part()` styling of awc-tab: state-layer (background-color, opacity), icon / label (color), indicator / divider
  * (background-color). Part rules come from the outer tree, so they win over the hooks and every internal state rule (a fixed
  * state-layer opacity shows in every state, as in Chrome). `content` — the wrapper of icon, label and badge — takes a box
  * ([AWCPartBox]: background, border, radius, padding with the layout shift; gate-7 R6-17).
@@ -142,23 +142,23 @@ data class AWCTabsAppearance(
             v["iconColor"]?.toString(), v["labelColor"]?.toString(), v["indicatorColor"]?.toString(), v["dividerColor"]?.toString(), AWCPartBox.fromValue(v["content"]))
     }
 }
-/** `::part(container)` of md-tabs: the scrolling strip's background-color (painted over the host background). */
+/** `::part(container)` of awc-tabs: the scrolling strip's background-color (painted over the host background). */
 @Immutable data class AWCTabsPartAppearance(val containerColor: String? = null) {
     fun merging(o: AWCTabsPartAppearance) = AWCTabsPartAppearance(o.containerColor ?: containerColor)
     companion object { fun fromValues(v: Map<String, Any?>) = AWCTabsPartAppearance(v["containerColor"]?.toString()) }
 }
 internal val LocalAWCTabPartAppearance = staticCompositionLocalOf { AWCTabPartAppearance() }
 internal val LocalAWCTabsPartAppearance = staticCompositionLocalOf { AWCTabsPartAppearance() }
-/** Applies md-tab `::part()` styling to descendant tabs. */
+/** Applies awc-tab `::part()` styling to descendant tabs. */
 @Composable
 fun AWCTabPartAppearanceScope(appearance: AWCTabPartAppearance, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCTabPartAppearance provides LocalAWCTabPartAppearance.current.merging(appearance), content = content)
-/** Applies md-tabs `::part(container)` styling to descendant tab strips. */
+/** Applies awc-tabs `::part(container)` styling to descendant tab strips. */
 @Composable
 fun AWCTabsPartAppearanceScope(appearance: AWCTabsPartAppearance, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCTabsPartAppearance provides LocalAWCTabsPartAppearance.current.merging(appearance), content = content)
 
-/** md-tabs.selectTab(index): ignores an out-of-range index, then activates and emits like a click. */
+/** awc-tabs.selectTab(index): ignores an out-of-range index, then activates and emits like a click. */
 class AWCTabsController { internal var select: ((Int) -> Unit)? = null; fun selectTab(index: Int) { select?.invoke(index) } }
 
 internal val LocalAWCTabsAppearance = staticCompositionLocalOf { AWCTabsAppearance() }
@@ -180,8 +180,8 @@ fun AWCTabAppearanceScope(appearance: AWCTabAppearance, content: @Composable () 
 fun AWCTabsControllerScope(controller: AWCTabsController, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCTabsController provides controller, content = content)
 
-/** Shares each md-tabs' selection (and its tabs' names) with md-tab-panels; `last` is the md-tabs composed most recently
- *  (the nearest preceding md-tabs in document order when a region has no `for`). */
+/** Shares each awc-tabs' selection (and its tabs' names) with awc-tab-panels; `last` is the awc-tabs composed most recently
+ *  (the nearest preceding awc-tabs in document order when a region has no `for`). */
 class AWCTabsRegistry {
     val indices = mutableStateMapOf<String, Int>()
     val labels = mutableStateMapOf<String, List<String>>()
@@ -465,11 +465,11 @@ internal val LocalTabsStrip = staticCompositionLocalOf<TabsContext?> { null }
 private fun animatorsOff() = !android.animation.ValueAnimator.areAnimatorsEnabled()
 
 /**
- * md-tabs: the tablist. Selection (clamp, skip disabled, append-and-select, identity across mutations; emits for user
+ * awc-tabs: the tablist. Selection (clamp, skip disabled, append-and-select, identity across mutations; emits for user
  * activation, selectTab() and reconciliation, never for an activeTabIndex write), the roving tab stop, arrows in visual
  * order with Home/End and automatic activation, `equal`/`auto`/length widths, horizontal scroll with the nearest-edge
  * reveal and edge fades, the full or per-tab divider, the indicator glide (FLIP, held one frame, 400 ms emphasized
- * decelerate) with the outgoing fade, colour (200 ms) and state-layer (50 ms) transitions. Children are md-tab nodes.
+ * decelerate) with the outgoing fade, colour (200 ms) and state-layer (50 ms) transitions. Children are awc-tab nodes.
  */
 @Composable
 internal fun NativeTabs(p: Props, emit: EventSink, slot: Slot?) {
@@ -677,7 +677,7 @@ private fun tabsText(size: Double, lineHeight: Double, weight: Int, tracking: Do
     platformStyle = PlatformTextStyle(includeFontPadding = false), lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
     textMotion = TextMotion.Animated)
 
-/** md-tab: a strip child (its strip lays it out and owns selection), or a standalone tab with its own `active`. */
+/** awc-tab: a strip child (its strip lays it out and owns selection), or a standalone tab with its own `active`. */
 @Composable
 internal fun NativeTab(p: Props, emit: EventSink, slot: Slot?, child: TabChild?) {
     if (p.bool("hidden")) return
@@ -762,7 +762,7 @@ internal fun NativeTab(p: Props, emit: EventSink, slot: Slot?, child: TabChild?)
             role = Role.Tab; selected = active; contentDescription = child.name
             if (disabled) disabled() else onClick(child.name) { click(false); true }
         }
-        .inspectAWCNode(inspection, "", "md-tab", null)) {
+        .inspectAWCNode(inspection, "", "awc-tab", null)) {
         if (g != null) {
             // ::part(content) box (gate-7 R6-17): over the state layer and the divider, under the tab's content and the indicator (the
             // source's stacking order), clipped by the tab as the strip's scroll container clips it.
@@ -837,8 +837,8 @@ internal class PanelChild { var active by mutableStateOf(false); var label by mu
 internal val LocalTabPanels = staticCompositionLocalOf<Boolean> { false }
 
 /**
- * md-tab-panels: follows the md-tabs named by `for` (else the nearest preceding md-tabs in document order) through the
- * tabs registry, which md-tabs updates on every path. `stable` stacks every panel in one cell (the region keeps the
+ * awc-tab-panels: follows the awc-tabs named by `for` (else the nearest preceding awc-tabs in document order) through the
+ * tabs registry, which awc-tabs updates on every path. `stable` stacks every panel in one cell (the region keeps the
  * largest box; inactive panels keep their layout but are not drawn or exposed); `active` lays out the active panel only.
  */
 @Composable
@@ -861,7 +861,7 @@ internal fun NativeTabPanels(p: Props, emit: EventSink, slot: Slot?) {
     }
     if (probe != null) SideEffect { probe.panels[p.str("id")] = mapOf("index" to index, "for" to tabsID, "sizing" to if (activeOnly) "active" else "stable") }
 }
-/** md-tab-panel: role tabpanel named by its tab; an inactive panel keeps its box but is not drawn, hit or exposed. */
+/** awc-tab-panel: role tabpanel named by its tab; an inactive panel keeps its box but is not drawn, hit or exposed. */
 @Composable
 internal fun NativeTabPanel(p: Props, emit: EventSink, slot: Slot?, child: PanelChild?) {
     if (p.bool("hidden")) return

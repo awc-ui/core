@@ -9,10 +9,10 @@ const t = useT();
 </script>
 
 <template>
-  <md-status-dot
+  <awc-status-dot
     inline
     :state="goalDot[status]"
     size="small"
     :label="t(`wealth.goalStatus.${status}`)"
-  ></md-status-dot>
+  ></awc-status-dot>
 </template>

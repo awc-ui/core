@@ -20,9 +20,9 @@ export function NotFoundScreen() {
       subtitle={t('wealth.screen.notFound.subtitle')}
       aside={
         // `href` on the component, never a component inside an `<a>` (§7.3).
-        <md-button variant="tonal" size="sm" icon="dashboard" href={withBase(route.overview())}>
+        <awc-button variant="tonal" size="sm" icon="dashboard" href={withBase(route.overview())}>
           {t('wealth.nav.overview')}
-        </md-button>
+        </awc-button>
       }
     >
       <EmptyState message={t('wealth.empty.generic')} />

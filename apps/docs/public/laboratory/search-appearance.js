@@ -1,6 +1,6 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// md-search's sixty typed hooks, its typed parts and its retained property updates. Field order follows the native initializers
+// awc-search's sixty typed hooks, its typed parts and its retained property updates. Field order follows the native initializers
 // (Swift requires labelled arguments in order). Lengths are px (points on SwiftUI, dp on Android), durations ms, colours #RRGGBB
 // or #RRGGBBAA, the container elevation a list of shadow layers. The three easings are cubic-bezier control points.
 const sf = (name, label, suffix, kind) => appearanceField('search', name, label, suffix, kind);
@@ -140,7 +140,7 @@ export const SEARCH_UPDATE_PROPERTIES = Object.freeze(['variant', 'layout', 'tri
   'maxBlockSize', 'inputAriaLabel', 'initialFocus', 'announceResults', 'resultsLabel', 'noResultsLabel', 'loading', 'debounce', 'throttle', 'loadingLabel', 'density']);
 const BOOLEANS = new Set(['fullWidth', 'open', 'disabled', 'showClearButton', 'voiceSearch', 'escapeCloses', 'dismissOnOutsideClick', 'scrollShadow', 'announceResults', 'loading']);
 const text = value => typeof value === 'string' && new TextEncoder().encode(value).length <= 4096;
-/** True when `value` is a valid retained update of md-search `key` (the source property types). */
+/** True when `value` is a valid retained update of awc-search `key` (the source property types). */
 export function validSearchUpdate(key, value) {
   if (BOOLEANS.has(key)) return typeof value === 'boolean';
   switch (key) {

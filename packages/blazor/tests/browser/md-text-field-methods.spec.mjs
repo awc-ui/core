@@ -1,7 +1,7 @@
 import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
-const entry = url => /\/core\/components\/md-text-field(?:\.[^/.]+)?\.js$/.test(url.pathname);
+const entry = url => /\/core\/components\/awc-text-field(?:\.[^/.]+)?\.js$/.test(url.pathname);
 const route = '/md-text-field-methods';
 
 scenario('A public FocusAsync call waits for Core then focuses the actual editor', engines, async ({ browser }) => {
@@ -61,7 +61,7 @@ scenario('A focus call that times out never becomes a later focus when the asset
     await page.addInitScript(() => {
       window.awcLateFieldFocus = 0;
       document.addEventListener('focus', event => {
-        if (event.target.localName === 'md-text-field') window.awcLateFieldFocus++;
+        if (event.target.localName === 'awc-text-field') window.awcLateFieldFocus++;
       }, true);
     });
     const pending = new Promise(resolve => { release = resolve; });
@@ -75,7 +75,7 @@ scenario('A focus call that times out never becomes a later focus when the asset
     await expect(shell).toHaveAttribute('data-awc-ready', /\bfailed\b/);
 
     release();
-    await expect.poll(() => page.evaluate(() => Boolean(customElements.get('md-text-field')))).toBe(true);
+    await expect.poll(() => page.evaluate(() => Boolean(customElements.get('awc-text-field')))).toBe(true);
     await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     expect(await page.evaluate(() => window.awcLateFieldFocus)).toBe(0);
     await expect(page.getByTestId('method-result')).toHaveText('setFocus was not ready');

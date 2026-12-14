@@ -200,7 +200,7 @@ export function Signed({
  * A count, as a small chip.
  *
  * This is what goes in a KPI tile's `trailing` slot and beside a panel title —
- * NOT `md-badge`. A badge has to sit on a host it can overlap, and dropped into
+ * NOT `awc-badge`. A badge has to sit on a host it can overlap, and dropped into
  * a card's foot it anchors to the card's corner and is clipped in half. A chip
  * is a standalone element that takes its own space, which is what a count in a
  * row of facts actually is.
@@ -208,7 +208,7 @@ export function Signed({
 export function Count({ value, color = 'primary' }: { value: number; color?: string }) {
   const t = useT();
   return (
-    <md-chip
+    <awc-chip
       variant="assist"
       appearance="outlined"
       color={color}
@@ -389,7 +389,7 @@ export function KpiTile({
   /**
    * A small node at the end of the foot row — a chip, a dot, a count.
    *
-   * NOT a bare `md-badge`. A badge anchors absolutely against the nearest
+   * NOT a bare `awc-badge`. A badge anchors absolutely against the nearest
    * POSITIONED ancestor and translates itself past that ancestor's corner, so
    * dropped in here it lands on the card's top-right corner and is sliced in
    * half by the card's own `overflow: hidden`. A badge needs a host to sit on
@@ -399,7 +399,7 @@ export function KpiTile({
 }) {
   const { state } = useShowcase();
   return (
-    <md-card variant="filled" full-width>
+    <awc-card variant="filled" full-width>
       <div className="kpi">
         <p className="kpi__label">{label}</p>
         <p className="kpi__value">{value}</p>
@@ -425,7 +425,7 @@ export function KpiTile({
           </div>
         ) : null}
       </div>
-    </md-card>
+    </awc-card>
   );
 }
 /* ------------------------------------------------------------------ chips */
@@ -449,7 +449,7 @@ function StateChip({
   appearance?: 'filled' | 'outlined';
 }) {
   const t = useT();
-  return <md-chip variant="assist" appearance={appearance} color={color} icon={icon} label={t(labelKey)} />;
+  return <awc-chip variant="assist" appearance={appearance} color={color} icon={icon} label={t(labelKey)} />;
 }
 
 export function CategoryChip({ category }: { category: Category }) {
@@ -509,7 +509,7 @@ export function CadenceChip({ cadence }: { cadence: Cadence }) {
  * and putting it through the dictionary would invite someone to localise it.
  */
 export function CurrencyChip({ currency }: { currency: Currency }) {
-  return <md-chip variant="assist" appearance="outlined" color="secondary" label={currency} />;
+  return <awc-chip variant="assist" appearance="outlined" color="secondary" label={currency} />;
 }
 
 /* ------------------------------------------------------------------- dots */
@@ -524,15 +524,15 @@ export function CurrencyChip({ currency }: { currency: Currency }) {
  * text.
  */
 export function TxnStatusDot({ status }: { status: TransactionStatus }) {
-  return <md-status-dot shape="circle" state={txnStatusDot[status]} size="small" />;
+  return <awc-status-dot shape="circle" state={txnStatusDot[status]} size="small" />;
 }
 
 export function CardStateDot({ state }: { state: CardState }) {
-  return <md-status-dot shape="circle" state={cardStateDot[state]} size="small" />;
+  return <awc-status-dot shape="circle" state={cardStateDot[state]} size="small" />;
 }
 
 export function BudgetDot({ status }: { status: BudgetStatus }) {
-  return <md-status-dot shape="circle" state={budgetDot[status]} size="small" />;
+  return <awc-status-dot shape="circle" state={budgetDot[status]} size="small" />;
 }
 
 /* ------------------------------------------------------------- money bits */
@@ -579,7 +579,7 @@ export function Flow({
 /**
  * A fraction against a cap, as a labelled linear meter.
  *
- * `md-meter` is for a read-only value in a known range — a funded percentage, a
+ * `awc-meter` is for a read-only value in a known range — a funded percentage, a
  * weight, a coverage ratio. It is NOT a progress indicator: nothing here is
  * loading.
  */
@@ -599,7 +599,7 @@ export function RatioMeter({
 }) {
   const t = useT();
   return (
-    <md-meter
+    <awc-meter
       value={Math.max(0, Math.min(max, fraction)) * 100}
       min="0"
       max={max * 100}

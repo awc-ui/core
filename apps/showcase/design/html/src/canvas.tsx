@@ -6,10 +6,10 @@ import { getDocument, getTranslator } from './context';
 
 function LiveControl({ layer, presentation }: { layer: Layer; presentation: boolean }) {
   const activate = (e: Event) => { if (presentation) { const button = e.currentTarget as HTMLElement; const done = button.dataset.activated !== 'true'; button.dataset.activated = String(done); button.textContent = done ? p("You made it happen!") : layer.name; } };
-  if (layer.componentId === 'awc:button') return <md-button variant="filled" icon="arrow_forward" onClick={activate}>{layer.name}</md-button>;
-  if (layer.componentId === 'awc:text-field') return <md-text-field variant="outlined" label={layer.name} placeholder={p("Try typing here…")} />;
-  if (layer.componentId === 'awc:switch') return <div class="live-switch"><span>{layer.name}</span><md-switch aria-label={layer.name} icons /></div>;
-  return <md-card variant="filled"><span class="live-card__eyebrow">{p("MADE OF POSSIBILITIES")}</span><strong>{layer.name}</strong><p>{p("A real component. Ready for your next idea.")}</p><md-button variant="tonal" onClick={activate}>{p("Explore more")}</md-button></md-card>;
+  if (layer.componentId === 'awc:button') return <awc-button variant="filled" icon="arrow_forward" onClick={activate}>{layer.name}</awc-button>;
+  if (layer.componentId === 'awc:text-field') return <awc-text-field variant="outlined" label={layer.name} placeholder={p("Try typing here…")} />;
+  if (layer.componentId === 'awc:switch') return <div class="live-switch"><span>{layer.name}</span><awc-switch aria-label={layer.name} icons /></div>;
+  return <awc-card variant="filled"><span class="live-card__eyebrow">{p("MADE OF POSSIBILITIES")}</span><strong>{layer.name}</strong><p>{p("A real component. Ready for your next idea.")}</p><awc-button variant="tonal" onClick={activate}>{p("Explore more")}</awc-button></awc-card>;
 }
 export function LayerPaint({ layer, presentation = false }: { layer: Layer; presentation?: boolean }) {
   const t = getTranslator();

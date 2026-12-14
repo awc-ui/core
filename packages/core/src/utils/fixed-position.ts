@@ -2,7 +2,7 @@
  * Helpers for elements that position themselves with `position: fixed` and
  * measure everything in VIEWPORT coordinates.
  *
- * Two components do this — md-menu for its own surface, md-sub-menu-item for a
+ * Two components do this — awc-menu for its own surface, awc-sub-menu-item for a
  * submenu flyout — and both hit the same trap, so the walk lives here once.
  */
 
@@ -60,7 +60,7 @@ function isOpenPopover(element: Element): boolean {
  * on any of those becomes the containing block for its fixed descendants, and
  * the offsets are then interpreted relative to ITS padding box instead.
  *
- * That is not exotic: md-bottom-sheet keeps `transform: translateY(0)` while
+ * That is not exotic: awc-bottom-sheet keeps `transform: translateY(0)` while
  * open (translateY(0) still counts), and a menu on a select inside an open
  * sheet landed a full sheet-height below its field. Dialogs, side sheets and
  * any app-level animated wrapper do the same.

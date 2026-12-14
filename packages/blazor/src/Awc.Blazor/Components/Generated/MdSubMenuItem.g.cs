@@ -3,8 +3,8 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// **A menu row that opens a nested submenu.** Same anatomy as <c>md-menu-item</c>, plus
-/// a <c>submenu</c> slot that you fill with a second <c>md-menu</c>.
+/// **A menu row that opens a nested submenu.** Same anatomy as <c>awc-menu-item</c>, plus
+/// a <c>submenu</c> slot that you fill with a second <c>awc-menu</c>.
 /// </summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
@@ -63,7 +63,7 @@ public sealed partial class MdSubMenuItem : global::Microsoft.AspNetCore.Compone
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Microsoft.AspNetCore.Components.EventCallback<global::Awc.Blazor.Components.MdSubMenuItemClickEventArgs> OnMdClick { get; set; }
 }
 
-/// <summary>The detail of the Core event <c>mdClick</c> of <c>md-sub-menu-item</c>.</summary>
+/// <summary>The detail of the Core event <c>mdClick</c> of <c>awc-sub-menu-item</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

@@ -112,8 +112,8 @@ about correctness rather than direction.
 
 Before opening, check the
 [component list](https://awc-ui.dev/components/) — there are 56 components and
-some hide under a name you might not guess (`md-otp-field`,
-`md-transfer-list`, `md-organization-chart`).
+some hide under a name you might not guess (`awc-otp-field`,
+`awc-transfer-list`, `awc-organization-chart`).
 
 ---
 
@@ -145,7 +145,7 @@ you have already built core when their task needs it.
 
 | Path | What |
 |---|---|
-| `packages/core` | The components (`src/components/md-*/`) |
+| `packages/core` | The components (`src/components/awc-*/`) |
 | `packages/{react,angular,vue,svelte}` | Generated wrappers — **never hand-edit** `proxies.ts` / `components.ts` |
 | `packages/tokens` | The `--md-sys-*` design tokens |
 | `apps/docs` | Astro/Starlight docs site |
@@ -163,7 +163,7 @@ you have already built core when their task needs it.
 | Storybook | `pnpm storybook` |
 | Docs site + component refresh | `pnpm dev:docs` |
 | Contributor tooling checks | `pnpm verify:contributor` |
-| Scaffold an action component | `pnpm generate:component md-my-component` |
+| Scaffold an action component | `pnpm generate:component awc-my-component` |
 | Bundle budget | `pnpm --filter @awc-ui/core size` |
 
 **Run targeted tests while you iterate.** Stencil runs are slow, and an
@@ -212,8 +212,8 @@ agreed before you build.
 ### 1. Scaffold
 
 ```bash
-pnpm generate:component md-my-component --dry-run
-pnpm generate:component md-my-component
+pnpm generate:component awc-my-component --dry-run
+pnpm generate:component awc-my-component
 ```
 
 The generator creates an action-control scaffold, five co-located files, and
@@ -225,10 +225,10 @@ a generic button role to every new component.
 Five files, all required:
 
 ```
-md-my-component.tsx        implementation
-md-my-component.css        styles — MD3 tokens only
-md-my-component.spec.ts    unit tests
-md-my-component.e2e.ts     browser tests
+awc-my-component.tsx        implementation
+awc-my-component.css        styles — MD3 tokens only
+awc-my-component.spec.ts    unit tests
+awc-my-component.e2e.ts     browser tests
 readme.md                  API, do/don't, patterns
 ```
 
@@ -242,8 +242,8 @@ that file.
 import { Component, Host, h, Prop, Event, EventEmitter } from '@stencil/core';
 
 @Component({
-  tag: 'md-my-component',
-  styleUrl: 'md-my-component.css',
+  tag: 'awc-my-component',
+  styleUrl: 'awc-my-component.css',
   shadow: true,
 })
 export class MdMyComponent {
@@ -327,12 +327,12 @@ focus, and anything needing layout or a real browser.
 
 ```ts
 import { newSpecPage } from '@stencil/core/testing';
-import { MdMyComponent } from './md-my-component';
+import { MdMyComponent } from './awc-my-component';
 
 it('emits mdAction on click', async () => {
   const page = await newSpecPage({
     components: [MdMyComponent],
-    html: `<md-my-component>Hello</md-my-component>`,
+    html: `<awc-my-component>Hello</awc-my-component>`,
   });
   const spy = jest.fn();
   page.root!.addEventListener('mdAction', spy);
@@ -344,7 +344,7 @@ it('emits mdAction on click', async () => {
 
 Two traps that have cost real time here:
 
-- **Never register `md-ripple` in a spec** — the WAAPI mock crashes.
+- **Never register `awc-ripple` in a spec** — the WAAPI mock crashes.
 - **Async `@Method` close-chains need a second `waitForChanges()`.**
 
 For visual behavior, assert computed styles or bounding boxes in an e2e test.
@@ -366,15 +366,15 @@ pnpm verify:contributor               # setup, generator and build-graph checks
 pnpm lint:eslint
 pnpm lint:stylelint
 pnpm --filter @awc-ui/core lint
-pnpm --filter @awc-ui/core exec stencil test --spec md-my-component
-pnpm --filter @awc-ui/core exec stencil test --e2e md-my-component
+pnpm --filter @awc-ui/core exec stencil test --spec awc-my-component
+pnpm --filter @awc-ui/core exec stencil test --e2e awc-my-component
 pnpm generate:docs                    # new or renamed component: before the Core build
 pnpm --filter @awc-ui/core build
 pnpm --filter @awc-ui/core test:ssr
 pnpm --filter @awc-ui/core size
 ```
 
-Replace `md-my-component` with the affected component. Run browser tests after
+Replace `awc-my-component` with the affected component. Run browser tests after
 installing their browser prerequisites, and stop live core watchers before the
 build. `verify:contributor` is a quick tooling check, not the full release gate.
 For public API/package changes also run the consumer/package checks in CI;
@@ -468,10 +468,10 @@ pack. Do not rename their files or edit their nuspec metadata.
 Commit messages follow the same shape:
 
 ```
-feat: add md-my-component — a thing that does X
-fix: md-button — disabled state swallowed keyboard events
-docs: md-meter — document the circular variant
-test: md-checkbox — cover indeterminate keyboard toggle
+feat: add awc-my-component — a thing that does X
+fix: awc-button — disabled state swallowed keyboard events
+docs: awc-meter — document the circular variant
+test: awc-checkbox — cover indeterminate keyboard toggle
 ```
 
 > Backticks and `!` inside `git commit -m` get expanded by zsh and words vanish

@@ -10,17 +10,17 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdSegmentedButtonSetCustomEvent } from "@awc-ui/core";
+import type { AwcSegmentedButtonSetCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdSegmentedButtonSet as MdSegmentedButtonSetElement, defineCustomElement as defineMdSegmentedButtonSet } from "@awc-ui/core/dist/components/md-segmented-button-set.js";
+import { AwcSegmentedButtonSet as AwcSegmentedButtonSetElement, defineCustomElement as defineAwcSegmentedButtonSet } from "@awc-ui/core/dist/components/awc-segmented-button-set.js";
 
-export type MdSegmentedButtonSetEvents = { onMdChange: EventName<MdSegmentedButtonSetCustomEvent<string[]>> };
+export type MdSegmentedButtonSetEvents = { onMdChange: EventName<AwcSegmentedButtonSetCustomEvent<string[]>> };
 
-export const MdSegmentedButtonSet: StencilReactComponent<MdSegmentedButtonSetElement, MdSegmentedButtonSetEvents, Components.MdSegmentedButtonSet> = /*@__PURE__*/ createComponent<MdSegmentedButtonSetElement, MdSegmentedButtonSetEvents, Components.MdSegmentedButtonSet>({
-    tagName: 'md-segmented-button-set',
-    elementClass: MdSegmentedButtonSetElement,
+export const MdSegmentedButtonSet: StencilReactComponent<AwcSegmentedButtonSetElement, MdSegmentedButtonSetEvents, Components.AwcSegmentedButtonSet> = /*@__PURE__*/ createComponent<AwcSegmentedButtonSetElement, MdSegmentedButtonSetEvents, Components.AwcSegmentedButtonSet>({
+    tagName: 'awc-segmented-button-set',
+    elementClass: AwcSegmentedButtonSetElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: { onMdChange: 'mdChange' } as MdSegmentedButtonSetEvents,
-    defineCustomElement: defineMdSegmentedButtonSet
+    defineCustomElement: defineAwcSegmentedButtonSet
 });

@@ -2,11 +2,11 @@
 #nullable enable
 namespace Awc.Blazor.Prototype.Client.TabsLab;
 
-/// <summary>The prerender request of <c>MdTab</c> (<c>md-tab</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdTab</c> (<c>awc-tab</c>): its values when its prerender pass calls the port.</summary>
 public sealed record MdTabPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-tab</c>.</summary>
-    public override string Tag => "md-tab";
+    /// <summary>The Core tag, <c>awc-tab</c>.</summary>
+    public override string Tag => "awc-tab";
 
     /// <summary>The <see cref="global::Awc.Blazor.Prototype.Client.TabsLab.MdTab.Disabled"/> parameter.</summary>
     public bool Disabled { get; init; }

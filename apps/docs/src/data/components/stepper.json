@@ -1,5 +1,5 @@
 {
-  "tag": "md-stepper",
+  "tag": "awc-stepper",
   "title": "Stepper",
   "slug": "stepper",
   "category": "Navigation",
@@ -266,8 +266,8 @@
     }
   ],
   "dependencies": [
-    "md-step",
-    "md-button"
+    "awc-step",
+    "awc-button"
   ],
   "dataTypes": [],
   "callableProps": [],

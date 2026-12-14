@@ -14,13 +14,13 @@ export default defineConfig({
   reporter: [
     ['list'],
     ['monocart-reporter', {
-      name: 'md-button Coverage Report',
+      name: 'awc-button Coverage Report',
       outputFile: './coverage/report.html',
       coverage: {
         reports: ['v8', 'console-details'],
         entryFilter: (entry: any) => true,
         sourceFilter: (sourcePath: string) => {
-          return sourcePath.includes('md-button');
+          return sourcePath.includes('awc-button');
         },
       },
     }],

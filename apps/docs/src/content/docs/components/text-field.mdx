@@ -18,15 +18,15 @@ input masking via `formatter` / `parser`, debounced search, and the full
 constraint-validation API — form-associated via `ElementInternals`.
 
 <ComponentDemo
-  html={`<md-text-field variant="filled" label="Email" type="email" supporting-text="We'll never share it" style="min-width: 240px;"></md-text-field>
-<md-text-field variant="outlined" label="Email" type="email" supporting-text="We'll never share it" style="min-width: 240px;"></md-text-field>`}
+  html={`<awc-text-field variant="filled" label="Email" type="email" supporting-text="We'll never share it" style="min-width: 240px;"></awc-text-field>
+<awc-text-field variant="outlined" label="Email" type="email" supporting-text="We'll never share it" style="min-width: 240px;"></awc-text-field>`}
   label="Live preview"
   storyId="text-inputs-text-field--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-text-field" example="" />
+<ComponentSetup tag="awc-text-field" example="" />
 
 ## When to use
 
@@ -39,14 +39,14 @@ constraint-validation API — form-associated via `ElementInternals`.
 
 | Situation | Use instead |
 |---|---|
-| Entry with a suggestion list | [`md-autocomplete`](/components/autocomplete/) |
-| App-wide search with a results surface | [`md-search`](/components/search/) |
-| Choosing from a fixed set | [`md-select`](/components/select/) / [`md-multi-select`](/components/multi-select/) |
-| A date or a time | [`md-date-picker`](/components/date-picker/) / [`md-time-picker`](/components/time-picker/) |
-| A bounded numeric range the user should feel | [`md-slider`](/components/slider/) |
-| A colour | [`md-color-picker`](/components/color-picker/) |
+| Entry with a suggestion list | [`awc-autocomplete`](/components/autocomplete/) |
+| App-wide search with a results surface | [`awc-search`](/components/search/) |
+| Choosing from a fixed set | [`awc-select`](/components/select/) / [`awc-multi-select`](/components/multi-select/) |
+| A date or a time | [`awc-date-picker`](/components/date-picker/) / [`awc-time-picker`](/components/time-picker/) |
+| A bounded numeric range the user should feel | [`awc-slider`](/components/slider/) |
+| A colour | [`awc-color-picker`](/components/color-picker/) |
 | Rich text | Not in this library — integrate a third-party editor |
-| A yes / no | [`md-checkbox`](/components/checkbox/) / [`md-switch`](/components/switch/) |
+| A yes / no | [`awc-checkbox`](/components/checkbox/) / [`awc-switch`](/components/switch/) |
 
 ## Variants
 
@@ -61,8 +61,8 @@ both in the same form.
 :::
 
 <ComponentDemo
-  html={`<md-text-field variant="filled" label="Filled" value="Jane Doe" style="min-width: 240px;"></md-text-field>
-<md-text-field variant="outlined" label="Outlined" value="Jane Doe" style="min-width: 240px;"></md-text-field>`}
+  html={`<awc-text-field variant="filled" label="Filled" value="Jane Doe" style="min-width: 240px;"></awc-text-field>
+<awc-text-field variant="outlined" label="Outlined" value="Jane Doe" style="min-width: 240px;"></awc-text-field>`}
   label="Filled and outlined"
 />
 
@@ -72,14 +72,14 @@ Icons are **slots**, not props: `leading-icon` and `trailing-icon` take any
 glyph — a Material Symbol, an SVG, an emoji.
 
 <ComponentDemo
-  html={`<md-text-field variant="filled" label="Search" style="min-width: 240px;">
+  html={`<awc-text-field variant="filled" label="Search" style="min-width: 240px;">
   <span slot="leading-icon" class="material-symbols-outlined">search</span>
-</md-text-field>
+</awc-text-field>
 
-<md-text-field variant="outlined" label="Email" style="min-width: 240px;">
+<awc-text-field variant="outlined" label="Email" style="min-width: 240px;">
   <span slot="leading-icon" class="material-symbols-outlined">mail</span>
   <span slot="trailing-icon" class="material-symbols-outlined">cancel</span>
-</md-text-field>`}
+</awc-text-field>`}
   label="Leading and trailing icons"
 />
 
@@ -89,9 +89,9 @@ glyph — a Material Symbol, an SVG, an emoji.
 counter.
 
 <ComponentDemo
-  html={`<md-text-field variant="outlined" label="Amount" prefix-text="$" inputmode="decimal" style="min-width: 200px;"></md-text-field>
-<md-text-field variant="outlined" label="Weight" suffix-text="kg" type="number" style="min-width: 200px;"></md-text-field>
-<md-text-field variant="filled" label="Headline" max-length="60" value="Shipping update" style="min-width: 240px;"></md-text-field>`}
+  html={`<awc-text-field variant="outlined" label="Amount" prefix-text="$" inputmode="decimal" style="min-width: 200px;"></awc-text-field>
+<awc-text-field variant="outlined" label="Weight" suffix-text="kg" type="number" style="min-width: 200px;"></awc-text-field>
+<awc-text-field variant="filled" label="Headline" max-length="60" value="Shipping update" style="min-width: 240px;"></awc-text-field>`}
   label="Prefix, suffix, counter"
 />
 
@@ -114,10 +114,10 @@ message, so content below shifts when an error appears. Turn it on in dense
 forms.
 
 <ComponentDemo
-  html={`<md-text-field variant="outlined" label="Email" supporting-text="We'll never share it" style="min-width: 220px;"></md-text-field>
-<md-text-field variant="outlined" label="Email" value="not-an-email" error error-text="Enter a valid email address" style="min-width: 220px;"></md-text-field>
-<md-text-field variant="outlined" label="Read only" value="Locked value" readonly style="min-width: 220px;"></md-text-field>
-<md-text-field variant="outlined" label="Disabled" value="Unavailable" disabled style="min-width: 220px;"></md-text-field>`}
+  html={`<awc-text-field variant="outlined" label="Email" supporting-text="We'll never share it" style="min-width: 220px;"></awc-text-field>
+<awc-text-field variant="outlined" label="Email" value="not-an-email" error error-text="Enter a valid email address" style="min-width: 220px;"></awc-text-field>
+<awc-text-field variant="outlined" label="Read only" value="Locked value" readonly style="min-width: 220px;"></awc-text-field>
+<awc-text-field variant="outlined" label="Disabled" value="Unavailable" disabled style="min-width: 220px;"></awc-text-field>`}
   label="Supporting text, error, readonly, disabled"
 />
 
@@ -144,9 +144,9 @@ with no value — is normalised to `"internal"` on load, so it is a supported
 shorthand rather than a silent off.
 
 <ComponentDemo
-  html={`<md-text-field variant="outlined" label="Search" type="search" clearable="internal" value="query" style="min-width: 220px;"></md-text-field>
-<md-text-field variant="outlined" label="Password" type="password" password-toggle="internal" value="hunter2" style="min-width: 220px;"></md-text-field>
-<md-text-field variant="outlined" label="Notes" speech-to-text="internal" speech-lang="en-US" style="min-width: 220px;"></md-text-field>`}
+  html={`<awc-text-field variant="outlined" label="Search" type="search" clearable="internal" value="query" style="min-width: 220px;"></awc-text-field>
+<awc-text-field variant="outlined" label="Password" type="password" password-toggle="internal" value="hunter2" style="min-width: 220px;"></awc-text-field>
+<awc-text-field variant="outlined" label="Notes" speech-to-text="internal" speech-lang="en-US" style="min-width: 220px;"></awc-text-field>`}
   label="Clear, password toggle, speech-to-text"
 />
 
@@ -156,15 +156,15 @@ before advertising it.
 Every built-in glyph is a slot, and slotting your own replaces the default:
 
 <ComponentDemo
-  html={`<md-text-field variant="outlined" label="Custom clear glyph" clearable="internal" value="query" style="min-width: 220px;">
+  html={`<awc-text-field variant="outlined" label="Custom clear glyph" clearable="internal" value="query" style="min-width: 220px;">
   <span slot="clear-icon" class="material-symbols-outlined">backspace</span>
-</md-text-field>
-<md-text-field variant="outlined" label="Custom toggle glyph" type="password" password-toggle="internal" value="hunter2" style="min-width: 220px;">
+</awc-text-field>
+<awc-text-field variant="outlined" label="Custom toggle glyph" type="password" password-toggle="internal" value="hunter2" style="min-width: 220px;">
   <span slot="password-toggle-icon" class="material-symbols-outlined">key</span>
-</md-text-field>
-<md-text-field variant="outlined" label="Custom error glyph" value="not-an-email" error error-text="Enter a valid email address" style="min-width: 220px;">
+</awc-text-field>
+<awc-text-field variant="outlined" label="Custom error glyph" value="not-an-email" error error-text="Enter a valid email address" style="min-width: 220px;">
   <span slot="error-icon" class="material-symbols-outlined">report</span>
-</md-text-field>`}
+</awc-text-field>`}
   label="clear-icon, password-toggle-icon and error-icon slots"
 />
 
@@ -177,8 +177,8 @@ Internal props note under the [API Reference](#api-reference).
 `rows` height.
 
 <ComponentDemo
-  html={`<md-text-field variant="outlined" label="Notes" multiline="auto-grow" rows="2" max-length="500" style="min-width: 280px;"></md-text-field>
-<md-text-field variant="filled" label="Comment" multiline="fixed" rows="4" style="min-width: 280px;"></md-text-field>`}
+  html={`<awc-text-field variant="outlined" label="Notes" multiline="auto-grow" rows="2" max-length="500" style="min-width: 280px;"></awc-text-field>
+<awc-text-field variant="filled" label="Comment" multiline="fixed" rows="4" style="min-width: 280px;"></awc-text-field>`}
   label="Auto-grow and fixed textarea"
 />
 
@@ -188,10 +188,10 @@ Use `type`, `inputmode` and `autocomplete` accurately — `type="text"` for an
 email address is a real accessibility and UX cost.
 
 <ComponentDemo
-  html={`<md-text-field variant="outlined" label="Email" type="email" inputmode="email" autocomplete="email" style="min-width: 200px;"></md-text-field>
-<md-text-field variant="outlined" label="Phone" type="tel" inputmode="tel" autocomplete="tel" style="min-width: 200px;"></md-text-field>
-<md-text-field variant="outlined" label="Quantity" type="number" min="1" max="99" step="1" style="min-width: 200px;"></md-text-field>
-<md-text-field variant="outlined" label="Website" type="url" inputmode="url" style="min-width: 200px;"></md-text-field>`}
+  html={`<awc-text-field variant="outlined" label="Email" type="email" inputmode="email" autocomplete="email" style="min-width: 200px;"></awc-text-field>
+<awc-text-field variant="outlined" label="Phone" type="tel" inputmode="tel" autocomplete="tel" style="min-width: 200px;"></awc-text-field>
+<awc-text-field variant="outlined" label="Quantity" type="number" min="1" max="99" step="1" style="min-width: 200px;"></awc-text-field>
+<awc-text-field variant="outlined" label="Website" type="url" inputmode="url" style="min-width: 200px;"></awc-text-field>`}
   label="Email, tel, number, url"
 />
 
@@ -217,7 +217,7 @@ field.parser    = (shown) => shown.replace(/,/g, '');
 ```
 
 <ComponentDemo
-  html={`<md-text-field id="tf-fmt" variant="outlined" label="Amount" prefix-text="$" inputmode="decimal" value="1234567" style="min-width: 240px;"></md-text-field>
+  html={`<awc-text-field id="tf-fmt" variant="outlined" label="Amount" prefix-text="$" inputmode="decimal" value="1234567" style="min-width: 240px;"></awc-text-field>
 <output id="tf-fmt-log" style="display:block; margin-block-start:16px; min-block-size:3.2em; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Focus the field to edit the raw value, blur to see it re-formatted. The event detail is always the parsed value.</output>`}
   script={`
     var field = root.querySelector('#tf-fmt');
@@ -238,8 +238,8 @@ field.parser    = (shown) => shown.replace(/,/g, '');
   `}
   label="formatter / parser — the display is grouped, the value stays raw"
   storyId="text-inputs-text-field--formatters"
-  htmlCode={`<md-text-field id="amount" variant="outlined" label="Amount"
-               prefix-text="$" inputmode="decimal" value="1234567"></md-text-field>
+  htmlCode={`<awc-text-field id="amount" variant="outlined" label="Amount"
+               prefix-text="$" inputmode="decimal" value="1234567"></awc-text-field>
 
 <script type="module">
   const field = document.getElementById('amount');
@@ -273,7 +273,7 @@ export function AmountField() {
 @Component({
   selector: 'app-amount-field',
   template: \`
-    <md-text-field
+    <awc-text-field
       variant="outlined"
       label="Amount"
       prefix-text="$"
@@ -282,7 +282,7 @@ export function AmountField() {
       [formatter]="format"
       [parser]="parse"
       (mdChange)="onChange($event)"
-    ></md-text-field>
+    ></awc-text-field>
   \`,
 })
 export class AmountFieldComponent {
@@ -303,7 +303,7 @@ function onChange(e: CustomEvent<string>) {
 </script>
 
 <template>
-  <md-text-field
+  <awc-text-field
     variant="outlined"
     label="Amount"
     prefix-text="$"
@@ -323,7 +323,7 @@ function onChange(e: CustomEvent<string>) {
   }
 </script>
 
-<md-text-field
+<awc-text-field
   variant="outlined"
   label="Amount"
   prefix-text="$"
@@ -332,7 +332,7 @@ function onChange(e: CustomEvent<string>) {
   formatter={format}
   parser={parse}
   on:mdChange={onChange}
-></md-text-field>`}
+></awc-text-field>`}
 />
 
 `restrict` blocks disallowed characters as they are typed. It takes a regex
@@ -340,10 +340,10 @@ character class (`"[0-9]"`, `"[0-9+() -]"`) or one of five named presets —
 `numeric`, `integer`, `decimal`, `alpha`, `alphanumeric`.
 
 <ComponentDemo
-  html={`<md-text-field variant="outlined" label="Digits only" restrict="[0-9]" inputmode="numeric" style="min-width: 180px;"></md-text-field>
-<md-text-field variant="outlined" label="numeric" restrict="numeric" inputmode="numeric" style="min-width: 180px;"></md-text-field>
-<md-text-field variant="outlined" label="decimal" restrict="decimal" inputmode="decimal" style="min-width: 180px;"></md-text-field>
-<md-text-field variant="outlined" label="alphanumeric" restrict="alphanumeric" style="min-width: 180px;"></md-text-field>`}
+  html={`<awc-text-field variant="outlined" label="Digits only" restrict="[0-9]" inputmode="numeric" style="min-width: 180px;"></awc-text-field>
+<awc-text-field variant="outlined" label="numeric" restrict="numeric" inputmode="numeric" style="min-width: 180px;"></awc-text-field>
+<awc-text-field variant="outlined" label="decimal" restrict="decimal" inputmode="decimal" style="min-width: 180px;"></awc-text-field>
+<awc-text-field variant="outlined" label="alphanumeric" restrict="alphanumeric" style="min-width: 180px;"></awc-text-field>`}
   label="restrict blocks characters at input time"
 />
 
@@ -360,9 +360,9 @@ will fire one request per keystroke. Listen to `mdSearch` instead.
 :::
 
 <ComponentDemo
-  html={`<md-text-field variant="outlined" label="Search" type="search" clearable="internal" debounce="300" style="min-width: 260px;">
+  html={`<awc-text-field variant="outlined" label="Search" type="search" clearable="internal" debounce="300" style="min-width: 260px;">
   <span slot="leading-icon" class="material-symbols-outlined">search</span>
-</md-text-field>`}
+</awc-text-field>`}
   label="Debounced search field"
 />
 
@@ -379,12 +379,12 @@ will fire one request per keystroke. Listen to `mdSearch` instead.
 | `mdValidityChange` | no | `{ valid, validationMessage, flags }` | Validity changed — **not composed** |
 
 These are notifications, not hooks — `preventDefault()` on any of them is a
-no-op (unlike [`md-button`](/components/button/)'s `mdClick`). Cancel at the
+no-op (unlike [`awc-button`](/components/button/)'s `mdClick`). Cancel at the
 source instead: `restrict` to block characters, or `setCustomValidity()` to
 reject a value.
 
 :::caution[`mdValidityChange` is `composed: false` on purpose]
-So that composites like [`md-select`](/components/select/), which embed a text
+So that composites like [`awc-select`](/components/select/), which embed a text
 field, don't leak the inner control's validity. It still **bubbles**, so a
 light-DOM ancestor — a `<form>`, an app root — hears every control beneath it.
 What `composed: false` blocks is escaping the shadow root of a composite that
@@ -392,9 +392,9 @@ embeds the field: from outside one of those, bind on the field itself.
 :::
 
 <ComponentDemo
-  html={`<md-text-field id="tf-ev" variant="outlined" label="Search" type="search" clearable="internal" debounce="300" required style="min-width: 260px;">
+  html={`<awc-text-field id="tf-ev" variant="outlined" label="Search" type="search" clearable="internal" debounce="300" required style="min-width: 260px;">
   <span slot="leading-icon" class="material-symbols-outlined">search</span>
-</md-text-field>
+</awc-text-field>
 <output id="tf-ev-log" style="display:block; margin-block-start:16px; min-block-size:3.2em; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Type, then pause. mdInput fires per keystroke; mdSearch waits 300ms.</output>`}
   script={`
     var field = root.querySelector('#tf-ev');
@@ -430,8 +430,8 @@ embeds the field: from outside one of those, bind on the field itself.
     });
   `}
   label="mdInput fires per keystroke, mdSearch after the debounce"
-  htmlCode={`<md-text-field id="search" label="Search" type="search"
-               clearable="internal" debounce="300"></md-text-field>
+  htmlCode={`<awc-text-field id="search" label="Search" type="search"
+               clearable="internal" debounce="300"></awc-text-field>
 
 <script type="module">
   const field = document.getElementById('search');
@@ -464,12 +464,12 @@ export function SearchField() {
 @Component({
   selector: 'app-search-field',
   template: \`
-    <md-text-field label="Search" type="search"
+    <awc-text-field label="Search" type="search"
                    clearable="internal" debounce="300"
                    (mdInput)="onInput($event)"
                    (mdSearch)="onSearch($event)"
                    (mdClear)="onClear()"
-                   (mdValidityChange)="onValidity($event)"></md-text-field>
+                   (mdValidityChange)="onValidity($event)"></awc-text-field>
   \`,
 })
 export class SearchFieldComponent {
@@ -486,7 +486,7 @@ function onValidity(e: CustomEvent) { console.log(e.detail.valid, e.detail.valid
 </script>
 
 <template>
-  <md-text-field
+  <awc-text-field
     label="Search"
     type="search"
     clearable="internal"
@@ -504,7 +504,7 @@ function onValidity(e: CustomEvent) { console.log(e.detail.valid, e.detail.valid
   function onValidity(e: CustomEvent) { console.log(e.detail.valid, e.detail.validationMessage); }
 </script>
 
-<md-text-field
+<awc-text-field
   label="Search"
   type="search"
   clearable="internal"
@@ -513,12 +513,12 @@ function onValidity(e: CustomEvent) { console.log(e.detail.valid, e.detail.valid
   on:mdSearch={onSearch}
   on:mdClear={onClear}
   on:mdValidityChange={onValidity}
-></md-text-field>`}
+></awc-text-field>`}
 />
 
 ## Forms & validation
 
-`md-text-field` is **form-associated** via `ElementInternals`, so `name` puts
+`awc-text-field` is **form-associated** via `ElementInternals`, so `name` puts
 the value into `FormData` across the shadow boundary — no hidden `<input>`
 needed. `required`, `pattern`, `min-length`, `max-length`, `min`, `max` and
 `step` all feed native constraint validation, and `setCustomValidity()` covers
@@ -526,55 +526,55 @@ server-side errors.
 
 <ComponentDemo
   html={`<form id="tf-profile" style="display:flex;flex-direction:column;gap:16px;align-items:flex-start;" onsubmit="event.preventDefault(); this.querySelector('[data-out]').textContent = 'FormData -> ' + JSON.stringify(Object.fromEntries(new FormData(this)));">
-  <md-text-field variant="outlined" label="Email" type="email" name="email" required autocomplete="email" inputmode="email" supporting-text="We'll never share it" error-text="Enter a valid email address" reserve-supporting-space style="min-width:280px;"></md-text-field>
-  <md-text-field variant="outlined" label="Display name" name="name" required min-length="2" max-length="32" supporting-text="2 to 32 characters" reserve-supporting-space style="min-width:280px;"></md-text-field>
-  <md-button variant="filled" type="submit">Save</md-button>
+  <awc-text-field variant="outlined" label="Email" type="email" name="email" required autocomplete="email" inputmode="email" supporting-text="We'll never share it" error-text="Enter a valid email address" reserve-supporting-space style="min-width:280px;"></awc-text-field>
+  <awc-text-field variant="outlined" label="Display name" name="name" required min-length="2" max-length="32" supporting-text="2 to 32 characters" reserve-supporting-space style="min-width:280px;"></awc-text-field>
+  <awc-button variant="filled" type="submit">Save</awc-button>
   <output data-out style="display:block; white-space:pre-line; min-block-size:3.2em; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Press Save with an empty field — native constraint validation blocks the submit.</output>
 </form>`}
   htmlForCode={`<form id="profile">
-  <md-text-field
+  <awc-text-field
     label="Email" type="email" name="email" required
     autocomplete="email" inputmode="email"
     supporting-text="We'll never share it"
     error-text="Enter a valid email address"
     reserve-supporting-space
-  ></md-text-field>
+  ></awc-text-field>
 
-  <md-text-field
+  <awc-text-field
     label="Display name" name="name" required
     min-length="2" max-length="32"
     supporting-text="2 to 32 characters"
     reserve-supporting-space
-  ></md-text-field>
+  ></awc-text-field>
 
-  <md-button variant="filled" type="submit">Save</md-button>
+  <awc-button variant="filled" type="submit">Save</awc-button>
 </form>`}
   label="Form association — submit runs native validation"
 />
 
 <TechnologyTabs
   html={`<form id="profile">
-  <md-text-field
+  <awc-text-field
     label="Email" type="email" name="email" required
     autocomplete="email" inputmode="email"
     supporting-text="We'll never share it"
     error-text="Enter a valid email address"
     reserve-supporting-space
-  ></md-text-field>
+  ></awc-text-field>
 
-  <md-text-field
+  <awc-text-field
     label="Display name" name="name" required
     min-length="2" max-length="32"
     supporting-text="2 to 32 characters"
     reserve-supporting-space
-  ></md-text-field>
+  ></awc-text-field>
 
-  <md-button variant="filled" type="submit">Save</md-button>
+  <awc-button variant="filled" type="submit">Save</awc-button>
 </form>
 
 <script type="module">
   const form  = document.getElementById('profile');
-  const field = form.querySelector('md-text-field');
+  const field = form.querySelector('awc-text-field');
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -626,18 +626,18 @@ export function ProfileForm() {
   selector: 'app-profile-form',
   template: \`
     <form (submit)="onSubmit($event)">
-      <md-text-field label="Email" type="email" name="email" required
+      <awc-text-field label="Email" type="email" name="email" required
                      autocomplete="email"
                      supporting-text="We'll never share it"
                      error-text="Enter a valid email address"
-                     reserve-supporting-space></md-text-field>
+                     reserve-supporting-space></awc-text-field>
 
-      <md-text-field label="Display name" name="name" required
+      <awc-text-field label="Display name" name="name" required
                      min-length="2" max-length="32"
                      supporting-text="2 to 32 characters"
-                     reserve-supporting-space></md-text-field>
+                     reserve-supporting-space></awc-text-field>
 
-      <md-button variant="filled" type="submit">Save</md-button>
+      <awc-button variant="filled" type="submit">Save</awc-button>
     </form>
   \`,
 })
@@ -656,7 +656,7 @@ function onSubmit(e: Event) {
 
 <template>
   <form @submit="onSubmit">
-    <md-text-field
+    <awc-text-field
       label="Email"
       type="email"
       name="email"
@@ -667,7 +667,7 @@ function onSubmit(e: Event) {
       reserve-supporting-space
     />
 
-    <md-text-field
+    <awc-text-field
       label="Display name"
       name="name"
       required
@@ -677,7 +677,7 @@ function onSubmit(e: Event) {
       reserve-supporting-space
     />
 
-    <md-button variant="filled" type="submit">Save</md-button>
+    <awc-button variant="filled" type="submit">Save</awc-button>
   </form>
 </template>`}
   svelte={`<script lang="ts">
@@ -688,7 +688,7 @@ function onSubmit(e: Event) {
 </script>
 
 <form on:submit={onSubmit}>
-  <md-text-field
+  <awc-text-field
     label="Email"
     type="email"
     name="email"
@@ -697,9 +697,9 @@ function onSubmit(e: Event) {
     supporting-text="We'll never share it"
     error-text="Enter a valid email address"
     reserve-supporting-space
-  ></md-text-field>
+  ></awc-text-field>
 
-  <md-text-field
+  <awc-text-field
     label="Display name"
     name="name"
     required
@@ -707,9 +707,9 @@ function onSubmit(e: Event) {
     max-length="32"
     supporting-text="2 to 32 characters"
     reserve-supporting-space
-  ></md-text-field>
+  ></awc-text-field>
 
-  <md-button variant="filled" type="submit">Save</md-button>
+  <awc-button variant="filled" type="submit">Save</awc-button>
 </form>`}
 />
 
@@ -723,9 +723,9 @@ function onSubmit(e: Event) {
 :::note[Internal props]
 `input-role`, `input-expanded`, `input-aria-autocomplete`, `appear-focused` and
 `chips-wrap` (with the `chips` slot) exist so composites can drive an embedded
-field — [`md-select`](/components/select/),
-[`md-multi-select`](/components/multi-select/) and
-[`md-autocomplete`](/components/autocomplete/) set them for you. Setting them by
+field — [`awc-select`](/components/select/),
+[`awc-multi-select`](/components/multi-select/) and
+[`awc-autocomplete`](/components/autocomplete/) set them for you. Setting them by
 hand on a standalone field produces ARIA that promises a popup which does not
 exist.
 :::
@@ -751,11 +751,11 @@ disabled one is skipped, the error field announces its message, and the last has
 no visible label so it leans entirely on `aria-label`.
 
 <ComponentDemo
-  html={`<md-text-field variant="outlined" label="Editable" value="Ada Lovelace" style="min-width: 220px;"></md-text-field>
-<md-text-field variant="outlined" label="Read only — still focusable" value="AWC-4021" readonly style="min-width: 220px;"></md-text-field>
-<md-text-field variant="outlined" label="Disabled — skipped" value="Unavailable" disabled style="min-width: 220px;"></md-text-field>
-<md-text-field variant="outlined" label="Email" type="email" value="not-an-email" required error error-text="Enter a valid email address" style="min-width: 220px;"></md-text-field>
-<md-text-field variant="outlined" placeholder="Filter invoices" aria-label="Filter invoices" clearable="internal" value="4021" style="min-width: 220px;"></md-text-field>`}
+  html={`<awc-text-field variant="outlined" label="Editable" value="Ada Lovelace" style="min-width: 220px;"></awc-text-field>
+<awc-text-field variant="outlined" label="Read only — still focusable" value="AWC-4021" readonly style="min-width: 220px;"></awc-text-field>
+<awc-text-field variant="outlined" label="Disabled — skipped" value="Unavailable" disabled style="min-width: 220px;"></awc-text-field>
+<awc-text-field variant="outlined" label="Email" type="email" value="not-an-email" required error error-text="Enter a valid email address" style="min-width: 220px;"></awc-text-field>
+<awc-text-field variant="outlined" placeholder="Filter invoices" aria-label="Filter invoices" clearable="internal" value="4021" style="min-width: 220px;"></awc-text-field>`}
   label="Keyboard and screen-reader behaviour"
 />
 
@@ -772,7 +772,7 @@ state are handed over as **props** instead: `input-role="combobox"`,
 `aria-haspopup="dialog"` / `"listbox"` are mirrored from the host. A composite
 that also needs the popup reference attaches it by element reflection —
 `(await field.getInputElement()).ariaControlsElements = [listbox]` — which is
-what [`md-autocomplete`](/components/autocomplete/) does.
+what [`awc-autocomplete`](/components/autocomplete/) does.
 :::
 
 ## RTL, density & i18n
@@ -783,7 +783,7 @@ needs changing. See [RTL](/behaviour/rtl/).
 
 ```html
 <div dir="rtl">
-  <md-text-field label="بحث" clearable="internal"></md-text-field>
+  <awc-text-field label="بحث" clearable="internal"></awc-text-field>
 </div>
 ```
 
@@ -791,13 +791,13 @@ needs changing. See [RTL](/behaviour/rtl/).
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-    <md-text-field variant="outlined" label="Search" value="Hello world" clearable="internal" style="min-width:200px;"><span slot="leading-icon" class="material-symbols-outlined">search</span></md-text-field>
-    <md-text-field variant="outlined" label="Amount" prefix-text="$" suffix-text="USD" value="1200" inputmode="decimal" style="min-width:200px;"></md-text-field>
+    <awc-text-field variant="outlined" label="Search" value="Hello world" clearable="internal" style="min-width:200px;"><span slot="leading-icon" class="material-symbols-outlined">search</span></awc-text-field>
+    <awc-text-field variant="outlined" label="Amount" prefix-text="$" suffix-text="USD" value="1200" inputmode="decimal" style="min-width:200px;"></awc-text-field>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-    <md-text-field variant="outlined" label="بحث" value="مرحبا بالعالم" clearable="internal" style="min-width:200px;"><span slot="leading-icon" class="material-symbols-outlined">search</span></md-text-field>
-    <md-text-field variant="outlined" label="المبلغ" prefix-text="$" suffix-text="USD" value="1200" inputmode="decimal" style="min-width:200px;"></md-text-field>
+    <awc-text-field variant="outlined" label="بحث" value="مرحبا بالعالم" clearable="internal" style="min-width:200px;"><span slot="leading-icon" class="material-symbols-outlined">search</span></awc-text-field>
+    <awc-text-field variant="outlined" label="المبلغ" prefix-text="$" suffix-text="USD" value="1200" inputmode="decimal" style="min-width:200px;"></awc-text-field>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -817,28 +817,28 @@ and the label, input line box and every glyph taper with it.
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-    <md-text-field variant="filled" label="Email" density="0" value="ada@example.com" style="min-width:200px;"></md-text-field>
-    <md-text-field variant="outlined" label="Email" density="0" value="ada@example.com" style="min-width:200px;"></md-text-field>
+    <awc-text-field variant="filled" label="Email" density="0" value="ada@example.com" style="min-width:200px;"></awc-text-field>
+    <awc-text-field variant="outlined" label="Email" density="0" value="ada@example.com" style="min-width:200px;"></awc-text-field>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-    <md-text-field variant="filled" label="Email" density="-1" value="ada@example.com" style="min-width:200px;"></md-text-field>
-    <md-text-field variant="outlined" label="Email" density="-1" value="ada@example.com" style="min-width:200px;"></md-text-field>
+    <awc-text-field variant="filled" label="Email" density="-1" value="ada@example.com" style="min-width:200px;"></awc-text-field>
+    <awc-text-field variant="outlined" label="Email" density="-1" value="ada@example.com" style="min-width:200px;"></awc-text-field>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-    <md-text-field variant="filled" label="Email" density="-2" value="ada@example.com" style="min-width:200px;"></md-text-field>
-    <md-text-field variant="outlined" label="Email" density="-2" value="ada@example.com" style="min-width:200px;"></md-text-field>
+    <awc-text-field variant="filled" label="Email" density="-2" value="ada@example.com" style="min-width:200px;"></awc-text-field>
+    <awc-text-field variant="outlined" label="Email" density="-2" value="ada@example.com" style="min-width:200px;"></awc-text-field>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-    <md-text-field variant="filled" label="Email" density="-3" value="ada@example.com" style="min-width:200px;"></md-text-field>
-    <md-text-field variant="outlined" label="Email" density="-3" value="ada@example.com" style="min-width:200px;"></md-text-field>
+    <awc-text-field variant="filled" label="Email" density="-3" value="ada@example.com" style="min-width:200px;"></awc-text-field>
+    <awc-text-field variant="outlined" label="Email" density="-3" value="ada@example.com" style="min-width:200px;"></awc-text-field>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
   <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-    <md-text-field variant="filled" label="Email" density="-4" value="ada@example.com" style="min-width:200px;"></md-text-field>
-    <md-text-field variant="outlined" label="Email" density="-4" value="ada@example.com" style="min-width:200px;"></md-text-field>
+    <awc-text-field variant="filled" label="Email" density="-4" value="ada@example.com" style="min-width:200px;"></awc-text-field>
+    <awc-text-field variant="outlined" label="Email" density="-4" value="ada@example.com" style="min-width:200px;"></awc-text-field>
   </div>
 </div>`}
   label="Density 0 through -4 — height, padding, label and glyphs all taper"
@@ -868,10 +868,10 @@ rung on one element, reset the signal directly:
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
-  <md-text-field variant="outlined" label="البريد الإلكتروني" value="ada@example.com" style="min-width:200px;"><span slot="leading-icon" class="material-symbols-outlined">mail</span></md-text-field>
-  <md-text-field variant="outlined" label="كلمة المرور" type="password" password-toggle="internal" value="hunter2" style="min-width:200px;"></md-text-field>
-  <md-text-field variant="outlined" label="أكثر إحكاما" density="-4" value="مرحبا" style="min-width:200px;"></md-text-field>
-  <md-text-field variant="outlined" label="افتراضي" value="مرحبا" style="--md-sys-density-scale: 0; min-width:200px;"></md-text-field>
+  <awc-text-field variant="outlined" label="البريد الإلكتروني" value="ada@example.com" style="min-width:200px;"><span slot="leading-icon" class="material-symbols-outlined">mail</span></awc-text-field>
+  <awc-text-field variant="outlined" label="كلمة المرور" type="password" password-toggle="internal" value="hunter2" style="min-width:200px;"></awc-text-field>
+  <awc-text-field variant="outlined" label="أكثر إحكاما" density="-4" value="مرحبا" style="min-width:200px;"></awc-text-field>
+  <awc-text-field variant="outlined" label="افتراضي" value="مرحبا" style="--md-sys-density-scale: 0; min-width:200px;"></awc-text-field>
 </div>`}
   label="dir=rtl with data-density=-2: two fields inherit, one tightens to -4, one resets the signal to 0"
 />
@@ -906,8 +906,8 @@ inside `formatter` for locale-correct numbers and currency.
 | `--md-text-field-cursor` | Cursor over the field | `text` |
 
 <ComponentDemo
-  html={`<md-text-field variant="outlined" label="Squared off" value="Custom" style="--md-text-field-container-shape: 0px; --md-text-field-outline-color: var(--md-sys-color-primary); min-width: 220px;"></md-text-field>
-<md-text-field variant="filled" label="Pill" value="Custom" style="--md-text-field-filled-pill: 1; --md-text-field-container-shape: 28px; min-width: 220px;"></md-text-field>`}
+  html={`<awc-text-field variant="outlined" label="Squared off" value="Custom" style="--md-text-field-container-shape: 0px; --md-text-field-outline-color: var(--md-sys-color-primary); min-width: 220px;"></awc-text-field>
+<awc-text-field variant="filled" label="Pill" value="Custom" style="--md-text-field-filled-pill: 1; --md-text-field-container-shape: 28px; min-width: 220px;"></awc-text-field>`}
   label="Themed instances"
 />
 
@@ -915,9 +915,9 @@ Every default resolves through an `md-sys-color` role, so a field that sets no
 custom properties follows the theme on its own:
 
 <ComponentDemo
-  html={`<md-text-field label="Outlined" value="Ada Lovelace" style="min-width: 220px;"></md-text-field>
-<md-text-field variant="filled" label="Filled" value="Ada Lovelace" style="min-width: 220px;"></md-text-field>
-<md-text-field label="With error" value="not-an-email" error error-text="Enter a valid email" style="min-width: 220px;"></md-text-field>`}
+  html={`<awc-text-field label="Outlined" value="Ada Lovelace" style="min-width: 220px;"></awc-text-field>
+<awc-text-field variant="filled" label="Filled" value="Ada Lovelace" style="min-width: 220px;"></awc-text-field>
+<awc-text-field label="With error" value="not-an-email" error error-text="Enter a valid email" style="min-width: 220px;"></awc-text-field>`}
   label="Untouched defaults — follows the page theme"
 />
 
@@ -934,27 +934,27 @@ own light-DOM CSS.
   .parts-tf::part(supporting-text) { font-style: italic; }
   .parts-tf::part(counter) { font-weight: 700; }
 </style>
-<md-text-field class="parts-tf" label="Styled parts" value="Ada Lovelace" max-length="40" supporting-text="Styled supporting text" style="--md-text-field-label-color: var(--md-sys-color-primary); min-width: 260px;"></md-text-field>`}
+<awc-text-field class="parts-tf" label="Styled parts" value="Ada Lovelace" max-length="40" supporting-text="Styled supporting text" style="--md-text-field-label-color: var(--md-sys-color-primary); min-width: 260px;"></awc-text-field>`}
   label="CSS parts and custom-property overrides"
 />
 
 ```css
-md-text-field::part(container) { border-radius: 4px; }
-md-text-field::part(supporting-text) { font-style: italic; }
+awc-text-field::part(container) { border-radius: 4px; }
+awc-text-field::part(supporting-text) { font-style: italic; }
 ```
 
 
 ## Related
 
-[`md-autocomplete`](/components/autocomplete/) ·
-[`md-search`](/components/search/) ·
-[`md-select`](/components/select/) ·
-[`md-multi-select`](/components/multi-select/) ·
-[`md-date-picker`](/components/date-picker/) ·
-[`md-time-picker`](/components/time-picker/) ·
-[`md-color-picker`](/components/color-picker/) ·
-[`md-icon-button`](/components/icon-button/)
+[`awc-autocomplete`](/components/autocomplete/) ·
+[`awc-search`](/components/search/) ·
+[`awc-select`](/components/select/) ·
+[`awc-multi-select`](/components/multi-select/) ·
+[`awc-date-picker`](/components/date-picker/) ·
+[`awc-time-picker`](/components/time-picker/) ·
+[`awc-color-picker`](/components/color-picker/) ·
+[`awc-icon-button`](/components/icon-button/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-text-field" />
+<LLMContext tag="awc-text-field" />

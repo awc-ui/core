@@ -4,7 +4,7 @@
   Belongs to the overview screen and to nothing else: a household screen shows
   ONE household, so there is no second caller to generalise for.
 
-  THE TABLE SORTS NOTHING. `md-table`'s `sort-by` / `sort-order` are display
+  THE TABLE SORTS NOTHING. `awc-table`'s `sort-by` / `sort-order` are display
   state and `mdSortChange` is a REQUEST — the handler pushes it into component
   state and the rows are re-read through `getHouseholds()`, whose filter takes
   the same six sort keys the header offers. The comparator therefore lives in
@@ -13,7 +13,7 @@
   filters: `search` and `segment` go into the selector, never into a
   `.filter()` over its result.
 
-  COMPOSITION. `md-table-container` WRAPS `md-table` and carries the toolbar
+  COMPOSITION. `awc-table-container` WRAPS `awc-table` and carries the toolbar
   in its `top` slot, outside the scroll region, so the filters stay put while
   the rows scroll. There is no pagination: eight households fit, and a
   pagination bar reading "1–8 of 8" tells the reader nothing.
@@ -124,16 +124,16 @@
 </script>
 
 <div class="table-host">
-  <md-table-container variant="outlined">
-    <md-table-toolbar
+  <awc-table-container variant="outlined">
+    <awc-table-toolbar
       slot="top"
       headline={$t('wealth.panel.book')}
       supporting-text={$t('wealth.common.showing', { shown: rows.length, total })}
-    ></md-table-toolbar>
+    ></awc-table-toolbar>
 
     <!--
       THE FILTERS ARE A SECOND `top` CHILD, not the toolbar's `actions` slot,
-      and that was measured rather than guessed: `md-table-toolbar` lays its
+      and that was measured rather than guessed: `awc-table-toolbar` lays its
       band out as one non-wrapping row whose actions container is
       `flex: 0 0 auto` — sized for icon buttons. Two form fields are ~440px of
       intrinsic width, so at 420px the band overflowed and the fields were
@@ -152,7 +152,7 @@
       <!-- `clearable` spelled out rather than bare: it is a three-way enum,
            and the bare form only reads as "internal" when it arrives as an
            ATTRIBUTE — which it never does from a framework binding. -->
-      <md-text-field
+      <awc-text-field
         on:mdInput={onSearchInput}
         variant="outlined"
         type="search"
@@ -160,8 +160,8 @@
         label={$t('wealth.action.searchHouseholds')}
         density="-2"
         style="flex: 1 1 200px; max-inline-size: 300px"
-      ></md-text-field>
-      <md-select
+      ></awc-text-field>
+      <awc-select
         on:mdChange={onSegmentChange}
         variant="outlined"
         clearable
@@ -173,17 +173,17 @@
         style="flex: 0 1 200px; max-inline-size: 240px"
       >
         {#each segments as value (value)}
-          <md-select-option {value}>
+          <awc-select-option {value}>
             {$t(`wealth.segment.${value}`)}
-          </md-select-option>
+          </awc-select-option>
         {/each}
-      </md-select>
+      </awc-select>
     </div>
 
     <!-- `keep-height="false"`: the ratchet is measured once and never
          recomputed, so filtering down to two rows would leave the height of
          eight behind it. -->
-    <md-table
+    <awc-table
       on:mdSortChange={onSortChange}
       label={$t('wealth.panel.book')}
       column-template={layout.columns}
@@ -195,33 +195,33 @@
       empty={rows.length === 0 || undefined}
       row-count={rows.length}
     >
-      <md-table-head>
-        <!-- No `active` / `order` on the labels: `md-table` declares the sort
+      <awc-table-head>
+        <!-- No `active` / `order` on the labels: `awc-table` declares the sort
              above and pushes both down into every label itself, so anything
              written here could only ever disagree with it. -->
-        <md-table-row rowgroup="head">
+        <awc-table-row rowgroup="head">
           {#each columns as column (column.label)}
-            <md-table-cell head scope="col" numeric={column.numeric || undefined}>
+            <awc-table-cell head scope="col" numeric={column.numeric || undefined}>
               {#if column.key}
-                <md-table-sort-label
+                <awc-table-sort-label
                   column={column.key}
                   default-order={NUMERIC_KEYS.includes(column.key) ? 'desc' : 'asc'}
                   icon-position={column.numeric ? 'start' : 'end'}
                 >
                   {column.label}
-                </md-table-sort-label>
+                </awc-table-sort-label>
               {:else}
                 {column.label}
               {/if}
-            </md-table-cell>
+            </awc-table-cell>
           {/each}
-        </md-table-row>
-      </md-table-head>
+        </awc-table-row>
+      </awc-table-head>
 
-      <md-table-body>
+      <awc-table-body>
         {#each rows as household (household.id)}
-          <md-table-row value={household.id}>
-            <md-table-cell>
+          <awc-table-row value={household.id}>
+            <awc-table-cell>
               <NameCell>
                 <Dot slot="dot" kind="kyc" value={household.kycStatus} />
                 <!-- The name is the only searched field this table shows —
@@ -232,34 +232,34 @@
                   <Highlight text={household.name} query={search} />
                 </Drill>
               </NameCell>
-            </md-table-cell>
-            <md-table-cell>
+            </awc-table-cell>
+            <awc-table-cell>
               <Chip kind="segment" value={household.segment} />
-            </md-table-cell>
-            <md-table-cell>
+            </awc-table-cell>
+            <awc-table-cell>
               <Chip kind="mandate" value={household.mandate} />
-            </md-table-cell>
-            <md-table-cell>
+            </awc-table-cell>
+            <awc-table-cell>
               <Chip kind="strategy" value={household.strategy} />
-            </md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>
               <Money value={household.totalAum} compact />
-            </md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>
               <Signed value={household.ytdReturn} kind="percent" />
-            </md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>
               <Signed value={household.unrealisedPl} compact />
-            </md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>
               <Num value={household.memberCount} />
-            </md-table-cell>
-            <md-table-cell>
+            </awc-table-cell>
+            <awc-table-cell>
               <DateText value={household.nextReviewDate} />
-            </md-table-cell>
-          </md-table-row>
+            </awc-table-cell>
+          </awc-table-row>
         {/each}
-      </md-table-body>
+      </awc-table-body>
 
       <!--
         The empty state stays INSIDE the container rather than replacing it.
@@ -277,6 +277,6 @@
           />
         </div>
       {/if}
-    </md-table>
-  </md-table-container>
+    </awc-table>
+  </awc-table-container>
 </div>

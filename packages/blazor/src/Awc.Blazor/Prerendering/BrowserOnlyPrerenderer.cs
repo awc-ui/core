@@ -82,13 +82,13 @@ internal sealed partial class BrowserOnlyPrerenderer(IOptions<AwcBlazorOptions>?
         var leading = FieldIcon("leading-icon", field.LeadingIcon);
         var trailing = FieldIcon("trailing-icon", field.TrailingIcon);
         return $"""
-            <md-text-field variant="{variant}" density="{density}" data-awc-browser-pending=""{early}>
-              <div slot="awc-browser-placeholder" data-awc-browser-placeholder="md-text-field"
+            <awc-text-field variant="{variant}" density="{density}" data-awc-browser-pending=""{early}>
+              <div slot="awc-browser-placeholder" data-awc-browser-placeholder="awc-text-field"
                    aria-busy="true" data-awc-placeholder-variant="{variant}"{densityMarker}{floatingMarker}>
                 <span data-awc-placeholder-label="">{Encode(field.Label)}</span>
                 <span data-awc-placeholder-value="">{Encode(displayText)}</span>{supportMarkup}
               </div>{leading}{trailing}
-            </md-text-field>
+            </awc-text-field>
             """;
     }
 
@@ -107,11 +107,11 @@ internal sealed partial class BrowserOnlyPrerenderer(IOptions<AwcBlazorOptions>?
         var label = string.IsNullOrEmpty(checkbox.Label)
             ? "" : $"<label data-awc-checkbox-label=\"\">{Encode(checkbox.Label)}</label>";
         return $"""
-            <md-checkbox density="{density}" data-awc-browser-pending="">
-              <span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-checkbox" aria-busy="true">
+            <awc-checkbox density="{density}" data-awc-browser-pending="">
+              <span slot="awc-browser-placeholder" data-awc-browser-placeholder="awc-checkbox" aria-busy="true">
                 <span data-awc-placeholder-mark="{mark}" role="img" aria-label="{state}"></span>{supportMarkup}
               </span>
-            </md-checkbox>{label}
+            </awc-checkbox>{label}
             """;
     }
 
@@ -139,7 +139,7 @@ internal sealed partial class BrowserOnlyPrerenderer(IOptions<AwcBlazorOptions>?
                 continue;
             }
 
-            options.Append("<md-select-option");
+            options.Append("<awc-select-option");
             AppendOptionAttribute("data-awc-child-key", child.Key);
             AppendOptionAttribute("value", option.Value);
             AppendOptionAttribute("label", option.Label);
@@ -147,17 +147,17 @@ internal sealed partial class BrowserOnlyPrerenderer(IOptions<AwcBlazorOptions>?
             AppendOptionAttribute("icon-color", option.IconColor);
             AppendOptionAttribute("supporting-text", option.SupportingText);
             if (option.Disabled) options.Append(" disabled=\"\"");
-            options.Append("></md-select-option>");
+            options.Append("></awc-select-option>");
         }
 
         return $"""
-            <md-select variant="{variant}" density="{density}" data-awc-browser-pending=""{fullWidth}>
-              <span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-select"
+            <awc-select variant="{variant}" density="{density}" data-awc-browser-pending=""{fullWidth}>
+              <span slot="awc-browser-placeholder" data-awc-browser-placeholder="awc-select"
                     aria-busy="true" data-awc-placeholder-variant="{variant}"{densityMarker}{floating}>
                 <span data-awc-placeholder-label="">{Encode(select.Label)}</span>
                 <span data-awc-placeholder-value="">{Encode(display)}</span>{supportMarkup}
               </span>{options}
-            </md-select>
+            </awc-select>
             """;
 
         void AppendOptionAttribute(string name, string? value)

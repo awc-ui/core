@@ -53,9 +53,9 @@ async function waitFor(page, milestone, predicate) {
 
 function inspectFieldLayout() {
   const selectors = [
-    'md-date-picker[label="Meeting Date"]',
-    'md-select[label="Color"]',
-    'md-select[label="Size"]',
+    'awc-date-picker[label="Meeting Date"]',
+    'awc-select[label="Color"]',
+    'awc-select[label="Size"]',
   ];
   return selectors.map((selector) => {
     const shadow = document.querySelector(selector).shadowRoot;
@@ -66,13 +66,13 @@ function inspectFieldLayout() {
     const bounds = container.getBoundingClientRect();
     const labelBounds = label.getBoundingClientRect();
     const inputBounds = input.getBoundingClientRect();
-    const classes = selector.startsWith('md-date-picker')
-      ? ['md-date-picker__textfield', 'md-text-field', 'md-text-field--outlined', 'md-text-field--floating']
-      : ['md-select__field', 'md-text-field', selector.includes('Color') ? 'md-text-field--filled' : 'md-text-field--outlined'];
-    const child = shadow.querySelector(selector.startsWith('md-date-picker') ? '[part="calendar-button"]' : '[part="menu"]');
-    const childClasses = selector.startsWith('md-date-picker')
-      ? ['md-date-picker__calendar-button', 'md-icon-button', 'md-icon-button--standard']
-      : ['md-menu', 'md-menu--baseline'];
+    const classes = selector.startsWith('awc-date-picker')
+      ? ['md-date-picker__textfield', 'awc-text-field', 'md-text-field--outlined', 'md-text-field--floating']
+      : ['md-select__field', 'awc-text-field', selector.includes('Color') ? 'md-text-field--filled' : 'md-text-field--outlined'];
+    const child = shadow.querySelector(selector.startsWith('awc-date-picker') ? '[part="calendar-button"]' : '[part="menu"]');
+    const childClasses = selector.startsWith('awc-date-picker')
+      ? ['md-date-picker__calendar-button', 'awc-icon-button', 'md-icon-button--standard']
+      : ['awc-menu', 'md-menu--baseline'];
     return {
       label: label.textContent.trim(),
       value: input.value,
@@ -168,14 +168,14 @@ test('the preview paints without JavaScript and adopts the same nodes for intera
   assert.equal((await staticPage.goto(`${origin}/?client=off`, { timeout: 8_000 })).status(), 200);
   assert.deepEqual(await staticPage.evaluate(() => {
     const checkbox = document.querySelector('#hello-cb');
-    const loading = document.querySelector('md-button[loading]');
+    const loading = document.querySelector('awc-button[loading]');
     return {
-      defined: Boolean(customElements.get('md-checkbox')),
+      defined: Boolean(customElements.get('awc-checkbox')),
       checked: checkbox.getAttribute('aria-checked'),
       annotated: checkbox.hasAttribute('s-id'),
       visible: Boolean(checkbox.shadowRoot?.querySelector('[part="container"]')) &&
         checkbox.getBoundingClientRect().width > 0 && getComputedStyle(checkbox).visibility === 'visible',
-      spinner: Boolean(loading.shadowRoot?.querySelector('md-loading-indicator')?.shadowRoot),
+      spinner: Boolean(loading.shadowRoot?.querySelector('awc-loading-indicator')?.shadowRoot),
     };
   }), { defined: false, checked: 'false', annotated: true, visible: true, spinner: true });
   const renderedLayout = await staticPage.evaluate(inspectFieldLayout);
@@ -231,7 +231,7 @@ test('the preview paints without JavaScript and adopts the same nodes for intera
   assert.equal((await navigation).status(), 200);
   t.diagnostic('Captured the original shadow nodes and released the application module.');
 
-  await waitFor(page, 'the preview controls to adopt their server markup', () => ['#hello-cb', '#theme-toggle', '#menu-anchor', '#menu', 'md-date-picker']
+  await waitFor(page, 'the preview controls to adopt their server markup', () => ['#hello-cb', '#theme-toggle', '#menu-anchor', '#menu', 'awc-date-picker']
     .every((selector) => {
       const host = document.querySelector(selector);
       return host?.shadowRoot && !host.hasAttribute('s-id') && host.classList.contains('hydrated');
@@ -243,7 +243,7 @@ test('the preview paints without JavaScript and adopts the same nodes for intera
       !child.hasAttribute('c-id');
   }), 'the original server checkbox nodes must survive registration');
   await waitFor(page, 'the nested text fields, select menus, and date picker button to adopt their server markup', () =>
-    [...document.querySelectorAll('md-date-picker[label="Meeting Date"], md-select[label="Color"], md-select[label="Size"]')]
+    [...document.querySelectorAll('awc-date-picker[label="Meeting Date"], awc-select[label="Color"], awc-select[label="Size"]')]
       .every((host) => {
         const nodes = host.shadowRoot?.querySelectorAll('[part="field"], [part="calendar-button"], [part="menu"]');
         return nodes?.length === 2 && [...nodes].every((node) => node.shadowRoot && !node.hasAttribute('s-id'));
@@ -258,16 +258,16 @@ test('the preview paints without JavaScript and adopts the same nodes for intera
   await page.click('#menu-anchor');
   await waitFor(page, 'the menu to open and focus its first item', () => {
     const menu = document.querySelector('#menu');
-    return menu.open && document.activeElement === menu.querySelector('md-menu-item');
+    return menu.open && document.activeElement === menu.querySelector('awc-menu-item');
   });
   await page.keyboard.press('Escape');
   await waitFor(page, 'the menu to close on Escape', () => !document.querySelector('#menu').open);
   await waitFor(page, 'the date picker calendar button to adopt its server markup', () => {
-    const calendar = document.querySelector('md-date-picker').shadowRoot.querySelector('[part="calendar-button"]');
+    const calendar = document.querySelector('awc-date-picker').shadowRoot.querySelector('[part="calendar-button"]');
     return calendar?.shadowRoot && !calendar.hasAttribute('s-id');
   });
-  await page.click('md-date-picker >>> [part="calendar-button"]');
-  await waitFor(page, 'the first date picker click to open the calendar', () => document.querySelector('md-date-picker').shadowRoot
+  await page.click('awc-date-picker >>> [part="calendar-button"]');
+  await waitFor(page, 'the first date picker click to open the calendar', () => document.querySelector('awc-date-picker').shadowRoot
     .querySelector('[part="panel"]'));
   assert.deepEqual(errors, []);
   assert.deepEqual(adoptedLayout, renderedLayout, 'nested fields must retain their SSR layout and classes after adoption');

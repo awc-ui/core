@@ -13,15 +13,15 @@ test("DatePicker blocks invalid submissions and flushes corrected text before ca
   const binding = { generation: 0, revision: 0 };
   const initial = "2024-02-28";
   const { window } = new JSDOM(
-    `<form><awc-shell data-awc-kind="md-date-picker" data-awc-mode="shell" data-awc-ready="mounting"
-          data-awc-attach="yes" data-awc-id="${id}"><md-date-picker></md-date-picker></awc-shell></form>`,
+    `<form><awc-shell data-awc-kind="awc-date-picker" data-awc-mode="shell" data-awc-ready="mounting"
+          data-awc-attach="yes" data-awc-id="${id}"><awc-date-picker></awc-date-picker></awc-shell></form>`,
     { url: "https://example.test/", pretendToBeVisual: true },
   );
   t.after(() => window.close());
   const form = window.document.querySelector("form");
-  const host = form.querySelector("md-date-picker");
+  const host = form.querySelector("awc-date-picker");
   const root = host.attachShadow({ mode: "open" });
-  const field = window.document.createElement("md-text-field");
+  const field = window.document.createElement("awc-text-field");
   field.setAttribute("part", "field");
   root.append(field);
   const input = window.document.createElement("input");
@@ -54,7 +54,7 @@ test("DatePicker blocks invalid submissions and flushes corrected text before ca
       host.setAttribute("data-awc-motion-ready", "");
       apply();
     } },
-  }, { tag: "md-date-picker", ...metadata["md-date-picker"] });
+  }, { tag: "awc-date-picker", ...metadata["awc-date-picker"] });
   const send = (type, fields) => library.receive(id, channel, { type, stateVersion: ++stateVersion, ...fields });
   library.connect(id, channel, { async invokeMethodAsync(_method, json) {
     const message = JSON.parse(json);
@@ -103,10 +103,10 @@ test("DatePicker blocks invalid submissions and flushes corrected text before ca
 
 for (const recovered of [true, false]) test(`DatePicker native blur commits only a recovered draft (${recovered}) once after attachment`, async t => {
   const id = "a".repeat(32), channel = "b".repeat(32);
-  const { window } = new JSDOM(`<awc-shell data-awc-kind="md-date-picker" data-awc-mode="shell" data-awc-id="${id}"><md-date-picker data-awc-catalog-pending></md-date-picker></awc-shell>`, { url: "https://example.test/", pretendToBeVisual: true });
+  const { window } = new JSDOM(`<awc-shell data-awc-kind="awc-date-picker" data-awc-mode="shell" data-awc-id="${id}"><awc-date-picker data-awc-catalog-pending></awc-date-picker></awc-shell>`, { url: "https://example.test/", pretendToBeVisual: true });
   t.after(() => window.close());
-  const host = window.document.querySelector("md-date-picker");
-  const field = window.document.createElement("md-text-field"); field.setAttribute("part", "field");
+  const host = window.document.querySelector("awc-date-picker");
+  const field = window.document.createElement("awc-text-field"); field.setAttribute("part", "field");
   host.attachShadow({ mode: "open" }).append(field);
   const input = window.document.createElement("input");input.setAttribute("part", "input");input.defaultValue = "28.02.2024";
   field.attachShadow({ mode: "open" }).append(input);
@@ -131,7 +131,7 @@ for (const recovered of [true, false]) test(`DatePicker native blur commits only
   const library = createDatePickerLibrary({ scope: window,
     ownership: { claim() { return { host, markAttached() { attached = true;completeCatalogStartup(window, host); }, release() {} }; } },
     core: { async applyFirstSnapshot(_host, signal, apply) { await core;signal.throwIfAborted();host.setAttribute("data-awc-motion-ready", "");apply();field.value = input.value; } },
-  }, { tag: "md-date-picker", ...metadata["md-date-picker"] });
+  }, { tag: "awc-date-picker", ...metadata["awc-date-picker"] });
   library.connect(id, channel, { async invokeMethodAsync(_method, json) { const message = JSON.parse(json);if (message.type === "edit") edits.push(message);return null; } }, JSON.stringify({ type: "connected", stateVersion, environment: "Production", verbosity: "none" }), "server");
   const send = (type, fields) => library.receive(id, channel, { type, stateVersion: ++stateVersion, ...fields });
   send("snapshot", { generation: 0, revision: 0, presentation: {} });

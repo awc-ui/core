@@ -140,7 +140,7 @@ public sealed partial class MdSkeleton : global::Awc.Blazor.Components.MdCompone
     };
 }
 
-/// <summary>The values Core accepts for the property <c>animation</c> of <c>md-skeleton</c>.</summary>
+/// <summary>The values Core accepts for the property <c>animation</c> of <c>awc-skeleton</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -156,7 +156,7 @@ public enum MdSkeletonAnimation
     Wave,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-skeleton</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-skeleton</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

@@ -8,7 +8,7 @@ import UIKit
 // Tab order of a composite whose source order is not AWCUI's geometric key-view order.
 //
 // AWCUI's sequential focus (AppKit's window key-view loop; AWCKeyViewLoop on UIKit) visits focus views in rows from top to
-// bottom, leading to trailing — Chrome's DOM order for most components. A composite laid out in columns (md-transfer-list:
+// bottom, leading to trailing — Chrome's DOM order for most components. A composite laid out in columns (awc-transfer-list:
 // the source column, the movers, the target column) is visited column by column in Chrome. An AWCKeyViewGroup lists the
 // composite's regions in source order; its members (focus views whose centre lies in a region) are visited region by region
 // (inside a region: rows top to bottom, leading to trailing), entered at the first (Shift+Tab: last) member, and left from the

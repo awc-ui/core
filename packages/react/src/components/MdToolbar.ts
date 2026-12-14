@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdToolbar as MdToolbarElement, defineCustomElement as defineMdToolbar } from "@awc-ui/core/dist/components/md-toolbar.js";
+import { AwcToolbar as AwcToolbarElement, defineCustomElement as defineAwcToolbar } from "@awc-ui/core/dist/components/awc-toolbar.js";
 
 export type MdToolbarEvents = NonNullable<unknown>;
 
-export const MdToolbar: StencilReactComponent<MdToolbarElement, MdToolbarEvents, Components.MdToolbar> = /*@__PURE__*/ createComponent<MdToolbarElement, MdToolbarEvents, Components.MdToolbar>({
-    tagName: 'md-toolbar',
-    elementClass: MdToolbarElement,
+export const MdToolbar: StencilReactComponent<AwcToolbarElement, MdToolbarEvents, Components.AwcToolbar> = /*@__PURE__*/ createComponent<AwcToolbarElement, MdToolbarEvents, Components.AwcToolbar>({
+    tagName: 'awc-toolbar',
+    elementClass: AwcToolbarElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdToolbarEvents,
-    defineCustomElement: defineMdToolbar
+    defineCustomElement: defineAwcToolbar
 });

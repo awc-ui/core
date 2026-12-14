@@ -7,8 +7,8 @@ import {
 } from './ripple';
 
 /**
- * A host with a shadow root containing one or more fake `<md-ripple>`s.
- * Real `md-ripple` only reacts to `pointerdown`; these helpers exist so
+ * A host with a shadow root containing one or more fake `<awc-ripple>`s.
+ * Real `awc-ripple` only reacts to `pointerdown`; these helpers exist so
  * keyboard activation can drive it directly.
  */
 function makeHost(
@@ -16,7 +16,7 @@ function makeHost(
 ): HTMLElement {
   const host = document.createElement('div');
   const root = host.attachShadow({ mode: 'open' });
-  for (const { tag = 'md-ripple', el } of ripples) {
+  for (const { tag = 'awc-ripple', el } of ripples) {
     const node = document.createElement(tag) as RippleElement;
     Object.assign(node, el);
     root.appendChild(node);
@@ -42,12 +42,12 @@ describe('ripple utils', () => {
         ['leading', lead],
         ['trailing', trail],
       ] as const) {
-        const r = document.createElement('md-ripple') as RippleElement;
+        const r = document.createElement('awc-ripple') as RippleElement;
         r.className = cls;
         r.trigger = fn;
         root.appendChild(r);
       }
-      triggerRipple(host, 'md-ripple.trailing');
+      triggerRipple(host, 'awc-ripple.trailing');
       expect(trail).toHaveBeenCalledTimes(1);
       expect(lead).not.toHaveBeenCalled();
     });
@@ -58,7 +58,7 @@ describe('ripple utils', () => {
 
     it('is a no-op when no ripple matches the selector', () => {
       const host = makeHost([{ el: { trigger: jest.fn() } }]);
-      expect(() => triggerRipple(host, 'md-ripple.missing')).not.toThrow();
+      expect(() => triggerRipple(host, 'awc-ripple.missing')).not.toThrow();
     });
 
     it('is a no-op when the ripple has not upgraded yet', () => {
@@ -129,14 +129,14 @@ describe('ripple utils', () => {
       const wrong = jest.fn();
       const host = document.createElement('div');
       const root = host.attachShadow({ mode: 'open' });
-      const a = document.createElement('md-ripple') as RippleElement;
+      const a = document.createElement('awc-ripple') as RippleElement;
       a.className = 'leading';
       a.whenSettled = wrong;
-      const b = document.createElement('md-ripple') as RippleElement;
+      const b = document.createElement('awc-ripple') as RippleElement;
       b.className = 'trailing';
       b.whenSettled = () => Promise.resolve();
       root.append(a, b);
-      await waitForHostRipple(host, 'md-ripple.trailing');
+      await waitForHostRipple(host, 'awc-ripple.trailing');
       expect(wrong).not.toHaveBeenCalled();
     });
 

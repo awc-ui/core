@@ -100,15 +100,15 @@
         align-items: flex-start;
         min-height: 260px;
       }
-      .cards-row md-card {
+      .cards-row awc-card {
         inline-size: 200px;
       }
-      .cards-row md-card [slot='header'] {
+      .cards-row awc-card [slot='header'] {
         padding: 16px 16px 0;
         font-weight: 500;
         text-transform: capitalize;
       }
-      .cards-row md-card p {
+      .cards-row awc-card p {
         padding: 16px;
         margin: 0;
         font-size: 14px;
@@ -121,45 +121,45 @@
       <h1>AWC UI — Vanilla HTML Playground</h1>
       <p class="subtitle">
         All 34 Material Design 3 components rendered straight from
-        <code>&lt;md-*&gt;</code> custom elements (no framework wrapper).
+        <code>&lt;awc-*&gt;</code> custom elements (no framework wrapper).
       </p>
 
       <section class="theme-sample">
-        <md-button id="theme-toggle" variant="tonal">🌙 Dark Mode</md-button>
+        <awc-button id="theme-toggle" variant="tonal">🌙 Dark Mode</awc-button>
       </section>
 
       <section>
         <h2>Buttons</h2>
         <div class="row button-samples">
-          <md-button variant="filled">Filled</md-button>
-          <md-button variant="outlined">Outlined</md-button>
-          <md-button variant="text">Text</md-button>
-          <md-button variant="elevated">Elevated</md-button>
-          <md-button variant="tonal">Tonal</md-button>
-          <md-button variant="filled" icon="add">With Icon</md-button>
-          <md-button variant="filled" disabled>Disabled</md-button>
-          <md-button variant="filled" loading>Loading</md-button>
+          <awc-button variant="filled">Filled</awc-button>
+          <awc-button variant="outlined">Outlined</awc-button>
+          <awc-button variant="text">Text</awc-button>
+          <awc-button variant="elevated">Elevated</awc-button>
+          <awc-button variant="tonal">Tonal</awc-button>
+          <awc-button variant="filled" icon="add">With Icon</awc-button>
+          <awc-button variant="filled" disabled>Disabled</awc-button>
+          <awc-button variant="filled" loading>Loading</awc-button>
         </div>
       </section>
 
       <section>
         <h2>Icon Buttons</h2>
         <div class="row icon-samples">
-          <md-icon-button variant="standard" icon="favorite"></md-icon-button>
-          <md-icon-button variant="filled" icon="favorite"></md-icon-button>
-          <md-icon-button variant="outlined" icon="favorite"></md-icon-button>
-          <md-icon-button variant="tonal" icon="favorite"></md-icon-button>
+          <awc-icon-button variant="standard" icon="favorite"></awc-icon-button>
+          <awc-icon-button variant="filled" icon="favorite"></awc-icon-button>
+          <awc-icon-button variant="outlined" icon="favorite"></awc-icon-button>
+          <awc-icon-button variant="tonal" icon="favorite"></awc-icon-button>
         </div>
       </section>
 
       <section>
         <h2>FABs</h2>
         <div class="row row--end">
-          <div class="fab-sample fab-sample--small"><md-fab variant="primary" size="standard" icon="add"></md-fab></div>
-          <div class="fab-sample fab-sample--medium"><md-fab variant="primary" size="medium" icon="add"></md-fab></div>
-          <div class="fab-sample fab-sample--medium"><md-fab variant="secondary" size="medium" icon="favorite"></md-fab></div>
+          <div class="fab-sample fab-sample--small"><awc-fab variant="primary" size="standard" icon="add"></awc-fab></div>
+          <div class="fab-sample fab-sample--medium"><awc-fab variant="primary" size="medium" icon="add"></awc-fab></div>
+          <div class="fab-sample fab-sample--medium"><awc-fab variant="secondary" size="medium" icon="favorite"></awc-fab></div>
           <div class="fab-sample fab-sample--extended">
-            <md-fab variant="primary" icon="add" label="Create"></md-fab>
+            <awc-fab variant="primary" icon="add" label="Create"></awc-fab>
           </div>
         </div>
       </section>
@@ -168,25 +168,25 @@
         <h2>Text Fields</h2>
         <div class="row field-samples">
           <div class="field">
-            <md-text-field variant="filled" label="Filled"></md-text-field>
+            <awc-text-field variant="filled" label="Filled"></awc-text-field>
           </div>
           <div class="field">
-            <md-text-field variant="outlined" label="Outlined"></md-text-field>
+            <awc-text-field variant="outlined" label="Outlined"></awc-text-field>
           </div>
           <div class="field field--supporting">
-            <md-text-field
+            <awc-text-field
               variant="filled"
               label="Error"
               error
               error-text="Required"
-            ></md-text-field>
+            ></awc-text-field>
           </div>
           <div class="field">
-            <md-text-field
+            <awc-text-field
               variant="filled"
               label="Disabled"
               disabled
-            ></md-text-field>
+            ></awc-text-field>
           </div>
         </div>
       </section>
@@ -195,18 +195,18 @@
         <h2>Select</h2>
         <div class="row select-samples">
           <div class="field--small">
-            <md-select label="Color" variant="filled">
-              <md-select-option value="red">Red</md-select-option>
-              <md-select-option value="green">Green</md-select-option>
-              <md-select-option value="blue">Blue</md-select-option>
-            </md-select>
+            <awc-select label="Color" variant="filled">
+              <awc-select-option value="red">Red</awc-select-option>
+              <awc-select-option value="green">Green</awc-select-option>
+              <awc-select-option value="blue">Blue</awc-select-option>
+            </awc-select>
           </div>
           <div class="field--small">
-            <md-select label="Size" variant="outlined">
-              <md-select-option value="s">Small</md-select-option>
-              <md-select-option value="m">Medium</md-select-option>
-              <md-select-option value="l">Large</md-select-option>
-            </md-select>
+            <awc-select label="Size" variant="outlined">
+              <awc-select-option value="s">Small</awc-select-option>
+              <awc-select-option value="m">Medium</awc-select-option>
+              <awc-select-option value="l">Large</awc-select-option>
+            </awc-select>
           </div>
         </div>
       </section>
@@ -215,69 +215,69 @@
         <h2>Checkboxes &amp; Radio</h2>
         <div class="row choice-samples" style="gap: 24px">
           <span style="display: inline-flex; align-items: center; gap: 8px">
-            <md-checkbox id="hello-cb"></md-checkbox>
+            <awc-checkbox id="hello-cb"></awc-checkbox>
             <span id="cb-label">Checkbox (unchecked)</span>
           </span>
-          <md-radio name="r" value="a"></md-radio>
-          <md-radio name="r" value="b"></md-radio>
-          <md-radio name="r" value="c" disabled></md-radio>
+          <awc-radio name="r" value="a"></awc-radio>
+          <awc-radio name="r" value="b"></awc-radio>
+          <awc-radio name="r" value="c" disabled></awc-radio>
         </div>
       </section>
 
       <section>
         <h2>Switch</h2>
         <div class="row choice-samples" style="gap: 16px">
-          <md-switch id="sw1"></md-switch>
+          <awc-switch id="sw1"></awc-switch>
           <span id="sw1-label">Off</span>
-          <md-switch selected icons></md-switch>
-          <md-switch disabled></md-switch>
+          <awc-switch selected icons></awc-switch>
+          <awc-switch disabled></awc-switch>
         </div>
       </section>
 
       <section>
         <h2>Chips</h2>
         <div class="row" style="gap: 8px">
-          <md-chip variant="assist" label="Assist"></md-chip>
-          <md-chip variant="filter" label="Filter"></md-chip>
-          <md-chip variant="input" label="Input" removable></md-chip>
-          <md-chip variant="suggestion" label="Suggestion"></md-chip>
-          <md-chip variant="filter" label="Selected" selected></md-chip>
+          <awc-chip variant="assist" label="Assist"></awc-chip>
+          <awc-chip variant="filter" label="Filter"></awc-chip>
+          <awc-chip variant="input" label="Input" removable></awc-chip>
+          <awc-chip variant="suggestion" label="Suggestion"></awc-chip>
+          <awc-chip variant="filter" label="Selected" selected></awc-chip>
         </div>
       </section>
 
       <section>
         <h2>Dialog</h2>
-        <md-button id="dialog-open" variant="outlined">Open Dialog</md-button>
-        <md-dialog id="dialog" headline="Confirm Action">
+        <awc-button id="dialog-open" variant="outlined">Open Dialog</awc-button>
+        <awc-dialog id="dialog" headline="Confirm Action">
           <p>Are you sure you want to proceed with this action?</p>
           <div slot="actions">
-            <md-button id="dialog-cancel" variant="text">Cancel</md-button>
-            <md-button id="dialog-confirm" variant="filled">Confirm</md-button>
+            <awc-button id="dialog-cancel" variant="text">Cancel</awc-button>
+            <awc-button id="dialog-confirm" variant="filled">Confirm</awc-button>
           </div>
-        </md-dialog>
+        </awc-dialog>
       </section>
 
       <section>
         <h2>Snackbar</h2>
-        <md-button id="snackbar-open" variant="outlined">Show Snackbar</md-button>
-        <md-snackbar
+        <awc-button id="snackbar-open" variant="outlined">Show Snackbar</awc-button>
+        <awc-snackbar
           id="snackbar"
           message="File saved successfully"
           action="Undo"
           auto-hide-duration="3000"
-        ></md-snackbar>
+        ></awc-snackbar>
       </section>
 
       <section>
         <h2>Progress Indicators</h2>
         <div class="row" style="gap: 24px">
-          <md-progress-indicator variant="circular" value="75"></md-progress-indicator>
-          <md-progress-indicator variant="circular" indeterminate></md-progress-indicator>
+          <awc-progress-indicator variant="circular" value="75"></awc-progress-indicator>
+          <awc-progress-indicator variant="circular" indeterminate></awc-progress-indicator>
           <div class="field--small">
-            <md-progress-indicator variant="linear" value="60"></md-progress-indicator>
+            <awc-progress-indicator variant="linear" value="60"></awc-progress-indicator>
           </div>
           <div class="field--small">
-            <md-progress-indicator variant="linear" indeterminate></md-progress-indicator>
+            <awc-progress-indicator variant="linear" indeterminate></awc-progress-indicator>
           </div>
         </div>
       </section>
@@ -285,63 +285,63 @@
       <section>
         <h2>Cards</h2>
         <div class="row cards-row" style="gap: 16px">
-          <md-card variant="elevated">
+          <awc-card variant="elevated">
             <div slot="header">Elevated</div>
             <p>Card content</p>
-          </md-card>
-          <md-card variant="filled">
+          </awc-card>
+          <awc-card variant="filled">
             <div slot="header">Filled</div>
             <p>Card content</p>
-          </md-card>
-          <md-card variant="outlined">
+          </awc-card>
+          <awc-card variant="outlined">
             <div slot="header">Outlined</div>
             <p>Card content</p>
-          </md-card>
+          </awc-card>
         </div>
       </section>
 
       <section>
         <h2>Navigation Bar</h2>
         <div class="field--nav">
-          <md-navigation-bar>
-            <md-navigation-tab label="Home" icon="home" active></md-navigation-tab>
-            <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-            <md-navigation-tab label="Library" icon="library_music"></md-navigation-tab>
-            <md-navigation-tab
+          <awc-navigation-bar>
+            <awc-navigation-tab label="Home" icon="home" active></awc-navigation-tab>
+            <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+            <awc-navigation-tab label="Library" icon="library_music"></awc-navigation-tab>
+            <awc-navigation-tab
               label="Profile"
               icon="person"
               badge
               badge-value="3"
-            ></md-navigation-tab>
-          </md-navigation-bar>
+            ></awc-navigation-tab>
+          </awc-navigation-bar>
         </div>
       </section>
 
       <section>
         <h2>Tabs</h2>
         <div class="field--tabs">
-          <md-tabs active-tab-index="1">
-            <md-tab label="Overview" icon="dashboard"></md-tab>
-            <md-tab label="Details" icon="info" active></md-tab>
-            <md-tab label="Settings" icon="settings"></md-tab>
-          </md-tabs>
+          <awc-tabs active-tab-index="1">
+            <awc-tab label="Overview" icon="dashboard"></awc-tab>
+            <awc-tab label="Details" icon="info" active></awc-tab>
+            <awc-tab label="Settings" icon="settings"></awc-tab>
+          </awc-tabs>
         </div>
       </section>
 
       <section>
         <h2>App Bar — Top</h2>
         <div class="panel">
-          <md-app-bar title-alignment="center" headline="Inbox">
-            <md-icon-button slot="leading" icon="menu"></md-icon-button>
-            <md-icon-button slot="trailing" icon="search"></md-icon-button>
-          </md-app-bar>
+          <awc-app-bar title-alignment="center" headline="Inbox">
+            <awc-icon-button slot="leading" icon="menu"></awc-icon-button>
+            <awc-icon-button slot="trailing" icon="search"></awc-icon-button>
+          </awc-app-bar>
         </div>
       </section>
 
       <section>
         <h2>Date Picker</h2>
         <div class="field--medium">
-          <md-date-picker label="Meeting Date" value="2026-03-12"></md-date-picker>
+          <awc-date-picker label="Meeting Date" value="2026-03-12"></awc-date-picker>
         </div>
       </section>
 
@@ -349,31 +349,31 @@
         <h2>List, Menu &amp; Sub Menu Item</h2>
         <div class="row" style="gap: 20px; align-items: flex-start">
           <div class="field--list">
-            <md-list>
-              <md-list-item
+            <awc-list>
+              <awc-list-item
                 headline="Profile"
                 supporting-text="Manage account"
                 leading-icon="person"
-              ></md-list-item>
-              <md-divider></md-divider>
-              <md-list-item
+              ></awc-list-item>
+              <awc-divider></awc-divider>
+              <awc-list-item
                 headline="Notifications"
                 supporting-text="Push and email settings"
                 trailing-icon="chevron_right"
-              ></md-list-item>
-            </md-list>
+              ></awc-list-item>
+            </awc-list>
           </div>
           <div>
-            <md-button id="menu-anchor" variant="outlined">Open Menu</md-button>
-            <md-menu id="menu" anchor="menu-anchor" placement="bottom-start">
-              <md-menu-item headline="Edit" leading-icon="edit"></md-menu-item>
-              <md-sub-menu-item headline="More options" leading-icon="more_horiz">
-                <md-menu slot="submenu">
-                  <md-menu-item headline="Archive"></md-menu-item>
-                  <md-menu-item headline="Delete"></md-menu-item>
-                </md-menu>
-              </md-sub-menu-item>
-            </md-menu>
+            <awc-button id="menu-anchor" variant="outlined">Open Menu</awc-button>
+            <awc-menu id="menu" anchor="menu-anchor" placement="bottom-start">
+              <awc-menu-item headline="Edit" leading-icon="edit"></awc-menu-item>
+              <awc-sub-menu-item headline="More options" leading-icon="more_horiz">
+                <awc-menu slot="submenu">
+                  <awc-menu-item headline="Archive"></awc-menu-item>
+                  <awc-menu-item headline="Delete"></awc-menu-item>
+                </awc-menu>
+              </awc-sub-menu-item>
+            </awc-menu>
           </div>
         </div>
       </section>
@@ -382,40 +382,40 @@
         <h2>Badge &amp; Tooltip</h2>
         <div class="row" style="gap: 24px">
           <span class="badge-anchor">
-            <md-icon-button icon="mail"></md-icon-button>
-            <md-badge value="14" max="99"></md-badge>
+            <awc-icon-button icon="mail"></awc-icon-button>
+            <awc-badge value="14" max="99"></awc-badge>
           </span>
-          <md-tooltip
+          <awc-tooltip
             content="This is a rich tooltip"
             headline="Tooltip title"
             variant="rich"
           >
-            <md-button variant="tonal">Hover target</md-button>
-          </md-tooltip>
+            <awc-button variant="tonal">Hover target</awc-button>
+          </awc-tooltip>
         </div>
       </section>
 
       <section>
         <h2>Navigation Rail</h2>
         <div class="nav-stack">
-          <md-navigation-rail alignment="top" has-fab>
-            <md-fab slot="fab" icon="add" size="small"></md-fab>
-            <md-navigation-rail-tab
+          <awc-navigation-rail alignment="top" has-fab>
+            <awc-fab slot="fab" icon="add" size="small"></awc-fab>
+            <awc-navigation-rail-tab
               label="Home"
               icon="home"
               active
-            ></md-navigation-rail-tab>
-            <md-navigation-rail-tab
+            ></awc-navigation-rail-tab>
+            <awc-navigation-rail-tab
               label="Search"
               icon="search"
-            ></md-navigation-rail-tab>
-            <md-navigation-rail-tab
+            ></awc-navigation-rail-tab>
+            <awc-navigation-rail-tab
               label="Profile"
               icon="person"
               badge
               badge-value="2"
-            ></md-navigation-rail-tab>
-          </md-navigation-rail>
+            ></awc-navigation-rail-tab>
+          </awc-navigation-rail>
         </div>
       </section>
 
@@ -423,25 +423,25 @@
         <h2>App Bar — Bottom &amp; Bottom Sheet</h2>
         <div style="display: grid; gap: 16px">
           <div>
-            <md-button id="sheet-toggle" variant="outlined">
+            <awc-button id="sheet-toggle" variant="outlined">
               Open Bottom Sheet
-            </md-button>
+            </awc-button>
           </div>
-          <md-navigation-bar>
-            <md-navigation-tab label="Home" icon="home" active></md-navigation-tab>
-            <md-navigation-tab label="Search" icon="search"></md-navigation-tab>
-            <md-navigation-tab label="Favorites" icon="favorite"></md-navigation-tab>
-          </md-navigation-bar>
-          <md-bottom-sheet
+          <awc-navigation-bar>
+            <awc-navigation-tab label="Home" icon="home" active></awc-navigation-tab>
+            <awc-navigation-tab label="Search" icon="search"></awc-navigation-tab>
+            <awc-navigation-tab label="Favorites" icon="favorite"></awc-navigation-tab>
+          </awc-navigation-bar>
+          <awc-bottom-sheet
             id="bottom-sheet"
             variant="standard"
             headline="Quick actions"
           >
-            <md-list>
-              <md-list-item headline="Share" leading-icon="share"></md-list-item>
-              <md-list-item headline="Save" leading-icon="bookmark"></md-list-item>
-            </md-list>
-          </md-bottom-sheet>
+            <awc-list>
+              <awc-list-item headline="Share" leading-icon="share"></awc-list-item>
+              <awc-list-item headline="Save" leading-icon="bookmark"></awc-list-item>
+            </awc-list>
+          </awc-bottom-sheet>
         </div>
       </section>
     </div>

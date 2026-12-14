@@ -23,8 +23,8 @@
  *
  * So both halves go through one directive:
  *
- *     <md-table v-awc="{ on: { mdSortChange: onSortChange } }" />
- *     <md-bar-chart v-awc="{ props: { series, xAxis, valueFormatter } }" />
+ *     <awc-table v-awc="{ on: { mdSortChange: onSortChange } }" />
+ *     <awc-bar-chart v-awc="{ props: { series, xAxis, valueFormatter } }" />
  *
  * Props are re-assigned on every update, which is what a locale switch needs:
  * the formatters close over the translator, and a chart whose `valueFormatter`

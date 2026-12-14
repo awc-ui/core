@@ -65,7 +65,7 @@ export function createNumberFieldLibrary(options: LibraryOptions, kind: Reconcil
           const root = host.shadowRoot;
           return waitForReadoutHandoff(options.scope, signal, readAssetFailureMs(host.ownerDocument), () => {
             if (superseded()) return true;
-            const field = root?.querySelector<HTMLElement & { value: string }>('md-text-field[part="field"]');
+            const field = root?.querySelector<HTMLElement & { value: string }>('awc-text-field[part="field"]');
             const input = field?.shadowRoot?.querySelector<HTMLInputElement>("input,textarea");
             const draft = readCatalogDraft(options.scope, host);
             return host.hasAttribute("data-awc-motion-ready") && !!input &&

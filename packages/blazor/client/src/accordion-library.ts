@@ -13,7 +13,7 @@ import type { Reconciler, ReconcileKind } from "./reconcile";
 import { createAccordionItems, readAccordionItems, accordionItemsRendered, accordionItemAt, type AccordionItem } from "./accordion-items";
 import { clearStartupFailure, showStartupFailure } from "./startup-failure";
 
-const tag = "md-accordion";
+const tag = "awc-accordion";
 const toggleEvent = "mdToggle";
 
 interface AccordionHost extends HTMLElement {

@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdChartSeries as MdChartSeriesElement, defineCustomElement as defineMdChartSeries } from "@awc-ui/core/dist/components/md-chart-series.js";
+import { AwcChartSeries as AwcChartSeriesElement, defineCustomElement as defineAwcChartSeries } from "@awc-ui/core/dist/components/awc-chart-series.js";
 
 export type MdChartSeriesEvents = NonNullable<unknown>;
 
-export const MdChartSeries: StencilReactComponent<MdChartSeriesElement, MdChartSeriesEvents, Components.MdChartSeries> = /*@__PURE__*/ createComponent<MdChartSeriesElement, MdChartSeriesEvents, Components.MdChartSeries>({
-    tagName: 'md-chart-series',
-    elementClass: MdChartSeriesElement,
+export const MdChartSeries: StencilReactComponent<AwcChartSeriesElement, MdChartSeriesEvents, Components.AwcChartSeries> = /*@__PURE__*/ createComponent<AwcChartSeriesElement, MdChartSeriesEvents, Components.AwcChartSeries>({
+    tagName: 'awc-chart-series',
+    elementClass: AwcChartSeriesElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdChartSeriesEvents,
-    defineCustomElement: defineMdChartSeries
+    defineCustomElement: defineAwcChartSeries
 });

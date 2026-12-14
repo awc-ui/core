@@ -10,23 +10,23 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdTablePaginationCustomEvent } from "@awc-ui/core";
+import type { AwcTablePaginationCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdTablePagination as MdTablePaginationElement, defineCustomElement as defineMdTablePagination } from "@awc-ui/core/dist/components/md-table-pagination.js";
+import { AwcTablePagination as AwcTablePaginationElement, defineCustomElement as defineAwcTablePagination } from "@awc-ui/core/dist/components/awc-table-pagination.js";
 
 export type MdTablePaginationEvents = {
-    onMdPageChange: EventName<MdTablePaginationCustomEvent<{ page: number }>>,
-    onMdRowsPerPageChange: EventName<MdTablePaginationCustomEvent<{ rowsPerPage: number }>>
+    onMdPageChange: EventName<AwcTablePaginationCustomEvent<{ page: number }>>,
+    onMdRowsPerPageChange: EventName<AwcTablePaginationCustomEvent<{ rowsPerPage: number }>>
 };
 
-export const MdTablePagination: StencilReactComponent<MdTablePaginationElement, MdTablePaginationEvents, Components.MdTablePagination> = /*@__PURE__*/ createComponent<MdTablePaginationElement, MdTablePaginationEvents, Components.MdTablePagination>({
-    tagName: 'md-table-pagination',
-    elementClass: MdTablePaginationElement,
+export const MdTablePagination: StencilReactComponent<AwcTablePaginationElement, MdTablePaginationEvents, Components.AwcTablePagination> = /*@__PURE__*/ createComponent<AwcTablePaginationElement, MdTablePaginationEvents, Components.AwcTablePagination>({
+    tagName: 'awc-table-pagination',
+    elementClass: AwcTablePaginationElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
         onMdPageChange: 'mdPageChange',
         onMdRowsPerPageChange: 'mdRowsPerPageChange'
     } as MdTablePaginationEvents,
-    defineCustomElement: defineMdTablePagination
+    defineCustomElement: defineAwcTablePagination
 });

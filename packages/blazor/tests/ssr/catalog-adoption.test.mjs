@@ -12,14 +12,14 @@ const attr = (node, name) => node.attrs?.find(attribute => attribute.name === na
 const elements = root => [root, ...(root.childNodes ?? []).flatMap(elements), ...(root.content ? elements(root.content) : [])];
 const find = (root, tag) => elements(root).find(node => node.tagName === tag);
 const instance = 'a'.repeat(32);
-const radio = (key, selected) => ({ kind: 'catalog', props: { tag: 'md-radio', snapshot: {
+const radio = (key, selected) => ({ kind: 'catalog', props: { tag: 'awc-radio', snapshot: {
   presentation: { name: 'choice', selected }, value: null,
   children: [{ key, data: { instance, name: '', value: 'wire value differs from key', density: 0, required: false, disabled: false, softDisabled: false, valueMissingLabel: 'Required', attributes: { 'aria-label': 'Choice' } } }],
 } } });
 
 for (const selected of ['one', 'two\r\n"<&', null, 'unmatched']) test(`grouped radio SSR keeps opaque keys and exact selection ${JSON.stringify(selected)}`, async () => {
   for (const key of ['one', 'two\r\n"<&']) {
-    const host = find(parseFragment((await renderControl(radio(key, selected))).html), 'md-radio');
+    const host = find(parseFragment((await renderControl(radio(key, selected))).html), 'awc-radio');
     assert.ok(host.childNodes.some(node => node.tagName === 'template'));
     assert.equal(attr(host, 'data-awc-child-key'), key);
     assert.equal(JSON.parse(attr(host, 'data-awc-catalog-props')).checked, selected === key);
@@ -35,7 +35,7 @@ test('actual standalone radio registration includes its generated member name', 
   request.props.snapshot.presentation.name = 'receipt';
   request.props.snapshot.children[0].data.name = 'receipt';
   request.props.snapshot.children[0].data.value = '';
-  const host = find(parseFragment((await renderControl(request)).html), 'md-radio');
+  const host = find(parseFragment((await renderControl(request)).html), 'awc-radio');
   assert.ok(host.childNodes.some(node => node.tagName === 'template'));
   assert.equal(attr(host, 'name'), 'receipt');
   assert.equal(attr(host, 'aria-checked'), 'true');
@@ -73,18 +73,18 @@ const routes = [
   ['href-less explicit selection', 'https://example.test/reports', 'https://example.test/', [tab(''), tab('')], 1, 1],
 ];
 for (const [name, currentUri, baseUri, tabs, activeIndex, expected] of routes) test(`navigation SSR agrees with the actual browser matcher: ${name}`, async () => {
-  const request = catalog('md-navigation-bar', { activeIndex }, tabs.map((data, index) => ({ key: String(index), data })));
+  const request = catalog('awc-navigation-bar', { activeIndex }, tabs.map((data, index) => ({ key: String(index), data })));
   request.props.snapshot.presentation.navigation = { currentUri, baseUri };
   request.props.snapshot.presentation.attributes = { 'data-awc-navigation-location': 'https://evil.test/', 'data-awc-catalog-props': '{"activeIndex":88}' };
   const tree = validateCatalogRequest(request);
   assert.ok(tree);
   assert.equal(tree.props.activeIndex, expected);
-  const { window } = new JSDOM('<md-navigation-bar></md-navigation-bar>', { url: currentUri });
+  const { window } = new JSDOM('<awc-navigation-bar></awc-navigation-bar>', { url: currentUri });
   try {
     const base = window.document.createElement('base'); base.href = baseUri; window.document.head.append(base);
-    const host = window.document.querySelector('md-navigation-bar');
+    const host = window.document.querySelector('awc-navigation-bar');
     for (const [index, data] of tabs.entries()) {
-      const node = window.document.createElement('md-navigation-tab');
+      const node = window.document.createElement('awc-navigation-tab');
       node.setAttribute('href', data.href);
       if (data.disabled) node.setAttribute('disabled', '');
       if (data.softDisabled) node.setAttribute('soft-disabled', '');
@@ -93,8 +93,8 @@ for (const [name, currentUri, baseUri, tabs, activeIndex, expected] of routes) t
     }
     assert.equal(navigationRouteIndex(host, window.URL) ?? activeIndex, tree.props.activeIndex);
   } finally { window.close(); }
-  const host = find(parseFragment((await renderControl(request)).html), 'md-navigation-bar');
-  const projected = host.childNodes.filter(node => node.tagName === 'md-navigation-tab');
+  const host = find(parseFragment((await renderControl(request)).html), 'awc-navigation-bar');
+  const projected = host.childNodes.filter(node => node.tagName === 'awc-navigation-tab');
   assert.equal(projected.findIndex(node => attr(node, 'active') !== undefined), expected);
   assert.equal(attr(host, 'data-awc-navigation-location'), undefined);
   for (const [index, node] of projected.entries()) {
@@ -104,13 +104,13 @@ for (const [name, currentUri, baseUri, tabs, activeIndex, expected] of routes) t
 });
 
 test('navigation context is a closed wrapper-only field and required for linked SSR', () => {
-  const request = catalog('md-navigation-bar', {}, [{ key: 'one', data: tab('/home') }]);
+  const request = catalog('awc-navigation-bar', {}, [{ key: 'one', data: tab('/home') }]);
   assert.equal(validateCatalogRequest(request), null);
   for (const navigation of [null, {}, { currentUri: '/home', baseUri: 'https://example.test/' }, { currentUri: 'https://example.test/', baseUri: 'javascript:bad' }, { currentUri: 'https://example.test/', baseUri: 'https://example.test/', activeIndex: 1 }]) {
     request.props.snapshot.presentation.navigation = navigation;
     assert.equal(validateCatalogRequest(request), null);
   }
-  const other = catalog('md-card');
+  const other = catalog('awc-card');
   other.props.snapshot.presentation.navigation = { currentUri: 'https://example.test/', baseUri: 'https://example.test/' };
   assert.equal(validateCatalogRequest(other), null);
 });
@@ -118,11 +118,11 @@ test('navigation context is a closed wrapper-only field and required for linked 
 test('stepper projects only its fixed direct content carrier and retains author state', async () => {
   const data = { label: 'One', description: '', contentText: 'Step <content>', completed: true, error: true, errorText: 'Error', disabled: false, optional: false, editable: false, icon: '', completedIcon: 'check', errorIcon: 'error', accessibleName: null, hideActions: false, density: 0 };
   for (const contentText of [data.contentText, null, '', '  ']) {
-    const request = catalog('md-stepper', {}, [{ key: 'one', data: { ...data, contentText } }]);
+    const request = catalog('awc-stepper', {}, [{ key: 'one', data: { ...data, contentText } }]);
     request.props.snapshot.value = 'one';
     request.props.snapshot.presentation.attributes = { 'data-awc-stepper-panel': 'forged' };
-    const host = find(parseFragment((await renderControl(request)).html), 'md-stepper');
-    const step = find(host, 'md-step');
+    const host = find(parseFragment((await renderControl(request)).html), 'awc-stepper');
+    const step = find(host, 'awc-step');
     const panels = step.childNodes.filter(node => attr(node, 'data-awc-stepper-panel') !== undefined);
     assert.equal(panels.length, contentText?.trim() ? 1 : 0);
     if (panels.length) { assert.equal(panels[0].tagName, 'div'); assert.equal(attr(panels[0], 'data-awc-stepper-panel'), ''); }
@@ -133,10 +133,10 @@ test('stepper projects only its fixed direct content carrier and retains author 
 });
 
 test('Search uses only the fixed docked/bar adapter projection before hydration', async () => {
-  const request = catalog('md-search', { placeholder: 'Find a book' });
+  const request = catalog('awc-search', { placeholder: 'Find a book' });
   request.props.snapshot.value = 'book';
   request.props.snapshot.presentation.attributes = { layout: 'full-screen', trigger: 'icon', 'trigger-for': 'elsewhere', 'voice-search': '' };
-  const host = find(parseFragment((await renderControl(request)).html), 'md-search');
+  const host = find(parseFragment((await renderControl(request)).html), 'awc-search');
   assert.equal(attr(host, 'layout'), 'docked');
   assert.equal(attr(host, 'trigger'), 'bar');
   const props = JSON.parse(attr(host, 'data-awc-catalog-props'));
@@ -152,9 +152,9 @@ test('Search uses only the fixed docked/bar adapter projection before hydration'
 });
 
 test('MultiSelect fixes virtualization to the browser adapter policy', async () => {
-  const request = catalog('md-multi-select'); request.props.snapshot.value = [];
+  const request = catalog('awc-multi-select'); request.props.snapshot.value = [];
   request.props.snapshot.presentation.attributes = { virtualize: 'always' };
-  const host = find(parseFragment((await renderControl(request)).html), 'md-multi-select');
+  const host = find(parseFragment((await renderControl(request)).html), 'awc-multi-select');
   assert.equal(attr(host, 'virtualize'), 'never');
   assert.equal(JSON.parse(attr(host, 'data-awc-catalog-props')).virtualize, 'never');
   request.props.snapshot.presentation.properties.virtualize = 'never';

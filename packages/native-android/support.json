@@ -1,7 +1,7 @@
 {
   "platform": "android",
   "components": {
-    "md-accordion": {
+    "awc-accordion": {
       "properties": [
         "variant",
         "density",
@@ -59,7 +59,7 @@
         "drop-placeholder"
       ]
     },
-    "md-accordion-item": {
+    "awc-accordion-item": {
       "properties": [
         "headline",
         "supportingText",
@@ -138,7 +138,7 @@
         "chassis-handle-bar"
       ]
     },
-    "md-app-bar": {
+    "awc-app-bar": {
       "properties": [
         "variant",
         "titleAlignment",
@@ -236,7 +236,7 @@
         "state-layer"
       ]
     },
-    "md-area-chart": {
+    "awc-area-chart": {
       "properties": [
         "label",
         "subtitle",
@@ -312,7 +312,7 @@
         "Formatter and renderer closures (valueFormatter, tooltipRenderer) go through AWCChartFormatters + .awcChartFormatters (SwiftUI) / ChartFormatters + LocalAWCChartFormatters (Compose), keyed by node id; hooks through AWCChartAppearance; methods through AWCChartController (toDataURL returns the canvas layer as a PNG data URL; getInstance has no native counterpart \u2014 it returns the Web engine object).",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Chrome 153: paint scenes, hover / keyboard / pointer and state replays with events, entrance motion per frame, slots, RTL.",
         "Typed part appearances for the ::part() targets (AWCChartPart; the shared sparse vocabulary AWCPartStyle: colour, background, opacity, corner radius, padding, font size / weight, letter spacing; .awcChartPartAppearance / AWCChartPartAppearanceScope) for every chart of the subtree or one node ID; part rules win over the hooks, as outer ::part() rules do.",
-        "Direct default-slot md-chart-series children supply the ordered series model when present; absent children preserve the legacy series property."
+        "Direct default-slot awc-chart-series children supply the ordered series model when present; absent children preserve the legacy series property."
       ],
       "appearance": {
         "api": "AWCChartAppearanceScope(AWCChartAppearance)",
@@ -350,7 +350,7 @@
         "zoom-handle"
       ]
     },
-    "md-autocomplete": {
+    "awc-autocomplete": {
       "properties": [
         "valueMissingLabel",
         "reserveSupportingSpace",
@@ -414,11 +414,11 @@
         "dropdown-icon"
       ],
       "notes": [
-        "Dedicated native renderer (SwiftUI / Compose) composed of the library's own md-text-field (editable combobox), md-menu listbox, md-menu-item option rows, md-chip input chips and md-icon-button clear button: typing opens and filters without moving focus (only what was typed since the popup opened filters), ArrowDown / ArrowUp move focus into the list, keys typed on a row keep typing in the input, Enter picks, Escape closes and snaps the text back; multiple selection with chips below / top / left / right / inline (Backspace removes the last chip, the popup stays open); free solo; clear button, caret, loading spinner and loading bar; the polite \"{count} suggestions available\" status. Verified against the Mac Chrome 153 oracles (paint, interaction states, motion, events; full and reduced motion).",
+        "Dedicated native renderer (SwiftUI / Compose) composed of the library's own awc-text-field (editable combobox), awc-menu listbox, awc-menu-item option rows, awc-chip input chips and awc-icon-button clear button: typing opens and filters without moving focus (only what was typed since the popup opened filters), ArrowDown / ArrowUp move focus into the list, keys typed on a row keep typing in the input, Enter picks, Escape closes and snaps the text back; multiple selection with chips below / top / left / right / inline (Backspace removes the last chip, the popup stays open); free solo; clear button, caret, loading spinner and loading bar; the polite \"{count} suggestions available\" status. Verified against the Mac Chrome 153 oracles (paint, interaction states, motion, events; full and reduced motion).",
         "Methods through AWCAutocompleteController: focusInput, showMenu, closeMenu, loadOptions(options), getLabels(values), getValidity / checkValidity / reportValidity / setCustomValidity; filterer is the controller's closure property (native API only). Forms: name, required and reset through AWCFormScope.",
         "The suggestions present in the nearest AWCMenuScope (anchored below the field); outside a scope they render in flow.",
         "Not supported: virtualize and rowHeight belong to the source's WASM-virtualized list (above 200 options or virtualize=\"always\"); the native lists render every option and filter with filterMode (default substring). loadOptions() takes an array (an OptionRowSource is the virtual list's row source).",
-        "Supported: filterMode ('substring' default, 'prefix', 'fuzzy'; the WASM engine's rules on the lower-cased label: substring / prefix / ordered subsequence, option order kept, unknown value = substring; a custom filterer still takes precedence in md-autocomplete)."
+        "Supported: filterMode ('substring' default, 'prefix', 'fuzzy'; the WASM engine's rules on the lower-cased label: substring / prefix / ordered subsequence, option order kept, unknown value = substring; a custom filterer still takes precedence in awc-autocomplete)."
       ],
       "appearance": {
         "api": "AWCAutocompleteAppearanceScope(AWCAutocompleteAppearance)",
@@ -437,7 +437,7 @@
         ]
       }
     },
-    "md-avatar": {
+    "awc-avatar": {
       "properties": [
         "src",
         "alt",
@@ -502,7 +502,7 @@
         "icon"
       ]
     },
-    "md-badge": {
+    "awc-badge": {
       "properties": [
         "density",
         "icon",
@@ -539,7 +539,7 @@
         "icon"
       ]
     },
-    "md-bar-chart": {
+    "awc-bar-chart": {
       "properties": [
         "label",
         "subtitle",
@@ -612,7 +612,7 @@
         "Formatter and renderer closures (valueFormatter, tooltipRenderer) go through AWCChartFormatters + .awcChartFormatters (SwiftUI) / ChartFormatters + LocalAWCChartFormatters (Compose), keyed by node id; hooks through AWCChartAppearance; methods through AWCChartController (toDataURL returns the canvas layer as a PNG data URL; getInstance has no native counterpart \u2014 it returns the Web engine object).",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Chrome 153: paint scenes, hover / keyboard / pointer and state replays with events, entrance motion per frame, slots, RTL.",
         "Typed part appearances for the ::part() targets (AWCChartPart; the shared sparse vocabulary AWCPartStyle: colour, background, opacity, corner radius, padding, font size / weight, letter spacing; .awcChartPartAppearance / AWCChartPartAppearanceScope) for every chart of the subtree or one node ID; part rules win over the hooks, as outer ::part() rules do.",
-        "Direct default-slot md-chart-series children supply the ordered series model when present; absent children preserve the legacy series property."
+        "Direct default-slot awc-chart-series children supply the ordered series model when present; absent children preserve the legacy series property."
       ],
       "appearance": {
         "api": "AWCChartAppearanceScope(AWCChartAppearance)",
@@ -650,7 +650,7 @@
         "zoom-handle"
       ]
     },
-    "md-bottom-sheet": {
+    "awc-bottom-sheet": {
       "properties": [
         "open",
         "variant",
@@ -722,7 +722,7 @@
         "actions"
       ]
     },
-    "md-breadcrumb-item": {
+    "awc-breadcrumb-item": {
       "properties": [
         "href",
         "target",
@@ -746,7 +746,7 @@
       "notes": [
         "A link crumb (href, not current, not disabled) or a static span; mdSelect { href, label, current, itemIndex, itemTotal } is cancelable and, unless prevented, the link opens through the host URL router (target honoured; rel has no native browsing-context effect).",
         "collapsed, itemIndex and itemTotal are managed by the trail (as the source sets them); a crumb outside a trail renders as the first crumb and is the current page only when authored.",
-        "Hover, press and keyboard focus (12 % layer, 3-point secondary ring) with the md-ripple wave; labels truncate at 32 ch with an ellipsis and keep the full accessible name.",
+        "Hover, press and keyboard focus (12 % layer, 3-point secondary ring) with the awc-ripple wave; labels truncate at 32 ch with an ellipsis and keep the full accessible name.",
         "Typed ::part() targets (AWCBreadcrumbItemPartAppearance): separator (colour, font size), icon and label (colour), link (colour, underline in the link colour), static (colour, background, border) and state-layer (colour, fixed opacity)."
       ],
       "appearance": {
@@ -771,7 +771,7 @@
         "state-layer"
       ]
     },
-    "md-breadcrumbs": {
+    "awc-breadcrumbs": {
       "properties": [
         "label",
         "expandLabel",
@@ -792,7 +792,7 @@
         ""
       ],
       "notes": [
-        "Dedicated native renderer (SwiftUI / Compose): the wrapping list, separators, the collapse window with the overflow toggle, the current-page promotion and the staggered entrance computed from the authored md-breadcrumb-item children, as the source.",
+        "Dedicated native renderer (SwiftUI / Compose): the wrapping list, separators, the collapse window with the overflow toggle, the current-page promotion and the staggered entrance computed from the authored awc-breadcrumb-item children, as the source.",
         "expand() / collapse() through AWCBreadcrumbsController emit mdExpand { expanded, itemCount } (cancelable like the source event; the state does not depend on it). The toggle moves focus to the first revealed link.",
         "The twelve hooks through .awcBreadcrumbsAppearance(\u2026) / AWCBreadcrumbsAppearanceScope; density follows the md3 ladder including the rung-only spacing tokens.",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against the Mac Chrome 153 oracles (paint, interaction states and motion); the trail is a labelled navigation container.",
@@ -822,7 +822,7 @@
         "overflow"
       ]
     },
-    "md-button": {
+    "awc-button": {
       "properties": [
         "connectedLeft",
         "connectedRight",
@@ -954,7 +954,7 @@
         "loading"
       ]
     },
-    "md-button-group": {
+    "awc-button-group": {
       "properties": [
         "density",
         "fullWidth",
@@ -1013,7 +1013,7 @@
         }
       }
     },
-    "md-card": {
+    "awc-card": {
       "properties": [
         "variant",
         "interactive",
@@ -1067,7 +1067,7 @@
         "outline"
       ]
     },
-    "md-chart-series": {
+    "awc-chart-series": {
       "properties": [
         "label",
         "data",
@@ -1098,10 +1098,10 @@
       "methods": [],
       "slots": [],
       "notes": [
-        "Data-only direct default-slot child of md-line-chart, md-area-chart, and md-bar-chart. Authored child order replaces the parent series array while any such children exist; removing all children restores the legacy array. Missing data becomes an empty array; explicit false, zero, empty values, and null remain authored. seriesId maps to series.id and seriesHidden maps to series.hidden; node/host id and hidden are ignored as series metadata. No native layout, drawing, focus, or accessibility content is emitted."
+        "Data-only direct default-slot child of awc-line-chart, awc-area-chart, and awc-bar-chart. Authored child order replaces the parent series array while any such children exist; removing all children restores the legacy array. Missing data becomes an empty array; explicit false, zero, empty values, and null remain authored. seriesId maps to series.id and seriesHidden maps to series.hidden; node/host id and hidden are ignored as series metadata. No native layout, drawing, focus, or accessibility content is emitted."
       ]
     },
-    "md-checkbox": {
+    "awc-checkbox": {
       "properties": [
         "valueMissingLabel",
         "error",
@@ -1160,7 +1160,7 @@
         "supporting-text"
       ]
     },
-    "md-chip": {
+    "awc-chip": {
       "properties": [
         "variant",
         "icon",
@@ -1222,7 +1222,7 @@
         "trailing-icon"
       ]
     },
-    "md-color-picker": {
+    "awc-color-picker": {
       "properties": [
         "locale",
         "variant",
@@ -1254,7 +1254,7 @@
         "Dedicated native renderers (SwiftUI AWCNativeColorPicker, Compose NativeColorPicker): the saturation / value plate, the hue and alpha tracks, the hex and channel fields, the presets, the inline variant and the popover with the consumer's trigger in the trigger slot.",
         "The eleven source hooks through AWCColorPickerAppearance (.awcColorPickerAppearance(_:) / AWCColorPickerAppearanceScope): lengths in points / dp, #RRGGBB(AA) colours and the popover elevation as CSS box-shadow text.",
         "Methods through AWCColorPickerController: show() and close() act on a popover picker (show() not while disabled), emit mdOpenChange, and close() returns focus that was inside the popover to the trigger.",
-        "mdInput only when the formatted value changes and mdChange on commit; keyboard steps with RTL-mirrored arrows; Escape is claimed inside an md-dialog. macOS SwiftUI, the iOS simulator and the Android emulator are verified against the Chrome 153 oracles (paint and interaction)."
+        "mdInput only when the formatted value changes and mdChange on commit; keyboard steps with RTL-mirrored arrows; Escape is claimed inside an awc-dialog. macOS SwiftUI, the iOS simulator and the Android emulator are verified against the Chrome 153 oracles (paint and interaction)."
       ],
       "appearance": {
         "api": "AWCColorPickerAppearanceScope(AWCColorPickerAppearance)",
@@ -1295,7 +1295,7 @@
         "preview"
       ]
     },
-    "md-date-picker": {
+    "awc-date-picker": {
       "properties": [
         "valueMissingLabel",
         "reserveSupportingSpace",
@@ -1374,7 +1374,7 @@
         "actions"
       ],
       "notes": [
-        "Dedicated native renderers (SwiftUI AWCNativeDatePicker, Compose NativeDatePicker): the md-text-field trigger with the clear and calendar buttons, the modal dialog (calendar, year grid, text entry) in the AWCModalScope layer and the docked panel under the field with its month and year lists; Compose presents the dialog in its own modal layer.",
+        "Dedicated native renderers (SwiftUI AWCNativeDatePicker, Compose NativeDatePicker): the awc-text-field trigger with the clear and calendar buttons, the modal dialog (calendar, year grid, text entry) in the AWCModalScope layer and the docked panel under the field with its month and year lists; Compose presents the dialog in its own modal layer.",
         "The 40 source hooks through AWCDatePickerAppearance, a hook map (.awcDatePickerAppearance(_:) / AWCDatePickerAppearanceScope): CSS text as the stylesheet reads it; the duration hooks and selection-bloom-easing drive the keyframes.",
         "Methods through AWCDatePickerController: show(), close(), clear(), focusInput(), checkValidity(), reportValidity() (shows the message as the field's error text and focuses the field), getValidity() and setCustomValidity(). isDateDisabled is a predicate on the controller (a function cannot travel in the property bag).",
         "Events with the source details (mdOpen, mdClose, mdCancel, mdSelected, mdChange, mdInput, mdViewChange, mdMenuOpen, mdMenuSelect, mdModeChange, mdValidityChange; a date is its ISO day), the calendar / year / list keyboards, the dialog's focus trap. macOS SwiftUI, the iOS simulator and the Android emulator are verified against the Chrome 153 oracles (paint and interaction).",
@@ -1468,7 +1468,7 @@
         "year-menu-viewport"
       ]
     },
-    "md-dialog": {
+    "awc-dialog": {
       "properties": [
         "open",
         "headline",
@@ -1535,7 +1535,7 @@
         "close-button"
       ]
     },
-    "md-divider": {
+    "awc-divider": {
       "properties": [
         "inset",
         "insetEnd",
@@ -1561,7 +1561,7 @@
         "divider"
       ]
     },
-    "md-fab": {
+    "awc-fab": {
       "properties": [
         "density",
         "disabled",
@@ -1652,7 +1652,7 @@
         }
       }
     },
-    "md-fab-menu": {
+    "awc-fab-menu": {
       "properties": [
         "anchor",
         "density",
@@ -1675,7 +1675,7 @@
         ""
       ],
       "notes": [
-        "Native nonmodal FAB menu uses AWCFabMenuScope with separately authored ID anchors, actual native bounds, a retained item tree and scoped controller show/close/whenClosed lifecycle. Source input ordering, roving focus, typeahead and typed appearance are implemented; runtime acceptance is recorded separately in audits/md-fab-menu.md. AWCSlotText or AWCSearchableLabelScope supplies actual searchable names for arbitrary native label content. Native scoped appearance restores authored FAB colors on close rather than deleting immutable authored appearance as Web inline-style cleanup does."
+        "Native nonmodal FAB menu uses AWCFabMenuScope with separately authored ID anchors, actual native bounds, a retained item tree and scoped controller show/close/whenClosed lifecycle. Source input ordering, roving focus, typeahead and typed appearance are implemented; runtime acceptance is recorded separately in audits/awc-fab-menu.md. AWCSlotText or AWCSearchableLabelScope supplies actual searchable names for arbitrary native label content. Native scoped appearance restores authored FAB colors on close rather than deleting immutable authored appearance as Web inline-style cleanup does."
       ],
       "appearance": {
         "api": "AWCFabMenuAppearance / AWCFabMenuAppearanceScope",
@@ -1744,7 +1744,7 @@
         }
       }
     },
-    "md-fab-menu-item": {
+    "awc-fab-menu-item": {
       "properties": [
         "density",
         "disabled",
@@ -1798,7 +1798,7 @@
         }
       }
     },
-    "md-icon-button": {
+    "awc-icon-button": {
       "properties": [
         "buttonWidth",
         "connectedLeft",
@@ -1895,7 +1895,7 @@
         "selected-icon"
       ]
     },
-    "md-line-chart": {
+    "awc-line-chart": {
       "properties": [
         "label",
         "subtitle",
@@ -1973,7 +1973,7 @@
         "Formatter and renderer closures (valueFormatter, tooltipRenderer) go through AWCChartFormatters + .awcChartFormatters (SwiftUI) / ChartFormatters + LocalAWCChartFormatters (Compose), keyed by node id; hooks through AWCChartAppearance; methods through AWCChartController (toDataURL returns the canvas layer as a PNG data URL; getInstance has no native counterpart \u2014 it returns the Web engine object).",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Chrome 153: paint scenes, hover / keyboard / pointer and state replays with events, entrance motion per frame, slots, RTL.",
         "Typed part appearances for the ::part() targets (AWCChartPart; the shared sparse vocabulary AWCPartStyle: colour, background, opacity, corner radius, padding, font size / weight, letter spacing; .awcChartPartAppearance / AWCChartPartAppearanceScope) for every chart of the subtree or one node ID; part rules win over the hooks, as outer ::part() rules do.",
-        "Direct default-slot md-chart-series children supply the ordered series model when present; absent children preserve the legacy series property."
+        "Direct default-slot awc-chart-series children supply the ordered series model when present; absent children preserve the legacy series property."
       ],
       "appearance": {
         "api": "AWCChartAppearanceScope(AWCChartAppearance)",
@@ -2011,7 +2011,7 @@
         "zoom-handle"
       ]
     },
-    "md-list": {
+    "awc-list": {
       "properties": [
         "listStyle",
         "selectionMode",
@@ -2061,7 +2061,7 @@
         "drop-placeholder"
       ]
     },
-    "md-list-item": {
+    "awc-list-item": {
       "properties": [
         "type",
         "headline",
@@ -2120,8 +2120,8 @@
       "notes": [
         "Dedicated native list item: all twenty-eight properties (the list-managed ones \u2014 tabbable, rovingFocusVisible, selectionMode, interactionMode, containerRole, reorderable \u2014 follow the parent list as in the source), mdClick and mdExpand with the source payloads and order, the five methods through AWCListItemController, all eight slots, sixty-eight appearance hooks and twenty-seven typed part targets.",
         "All six item callbacks are emitted, including mdItemClick, mdItemSelect, mdRequestActivation and keyboard mdItemRequestReorder. The list still coordinates selection, activation and reorder directly; AWCActionScope observes these emissions but does not intercept that owner coordination.",
-        "Accessibility: a selection row is an option with its selected state (a radio button in a single-select listbox, a checkbox in a multi-select one), a menu row is a menu item (a button on Compose), the primary action is a button or link; the row's index is its set position. The headline and supporting text use the shared md-tooltip while clipped.",
-        "The headline-tooltip-popup and supporting-tooltip-popup parts are styled through the shared md-tooltip appearance, not the list item part API.",
+        "Accessibility: a selection row is an option with its selected state (a radio button in a single-select listbox, a checkbox in a multi-select one), a menu row is a menu item (a button on Compose), the primary action is a button or link; the row's index is its set position. The headline and supporting text use the shared awc-tooltip while clipped.",
+        "The headline-tooltip-popup and supporting-tooltip-popup parts are styled through the shared awc-tooltip appearance, not the list item part API.",
         "Part declarations: backgroundColor, opacity and cornerShape on every visual part (cornerShape clips the avatar and the image-wrap), color on the text and glyph parts; the headline also takes letterSpacing and the row its border. Layout declarations are the hooks' job (gate-7 r3-14: NativeListPartsIntegration / NativeListPartsTest against Chrome's ::part() rules).",
         "macOS SwiftUI/AppKit, iOS simulator (iPhone and iPad on iOS 26.3, iPhone on iOS 18.6; docs/native-parity/ios-harness.md) and Android emulator renderers are verified against the Chrome oracles; their accessibility trees are compared with Chrome's on all three platforms by tools/ax (docs/native-parity/accessibility.md). Spoken VoiceOver/TalkBack output is not automated."
       ],
@@ -2228,7 +2228,7 @@
         "expand-button-icon"
       ]
     },
-    "md-loading-indicator": {
+    "awc-loading-indicator": {
       "properties": [
         "density",
         "label",
@@ -2254,7 +2254,7 @@
         "shape"
       ]
     },
-    "md-menu": {
+    "awc-menu": {
       "properties": [
         "open",
         "anchor",
@@ -2322,7 +2322,7 @@
         "menu-viewport"
       ]
     },
-    "md-menu-item": {
+    "awc-menu-item": {
       "properties": [
         "headline",
         "supportingText",
@@ -2349,7 +2349,7 @@
         "trailing-icon"
       ],
       "notes": [
-        "Rendered by its md-menu: one- and two-line rows with the leading-icon and trailing-icon slots, trailing text, badge, divider and gap, checkbox and radio rows (check position, indeterminate, keep-open), option presentation and role override, density; hover, press and keyboard focus show the state layer, the md-ripple wave and the inset 3-point focus ring.",
+        "Rendered by its awc-menu: one- and two-line rows with the leading-icon and trailing-icon slots, trailing text, badge, divider and gap, checkbox and radio rows (check position, indeterminate, keep-open), option presentation and role override, density; hover, press and keyboard focus show the state layer, the awc-ripple wave and the inset 3-point focus ring.",
         "Activation emits mdClick and closes the menu tree after 150 ms unless keep-open; Space toggles checkbox and radio rows without closing; disabled rows stay focusable in the roving order (APG) but inert."
       ],
       "visualParts": [
@@ -2362,7 +2362,7 @@
         "trailing"
       ]
     },
-    "md-menu-item-group": {
+    "awc-menu-item-group": {
       "properties": [
         "label",
         "density"
@@ -2373,10 +2373,10 @@
         ""
       ],
       "notes": [
-        "A labelled group (role group) with its label row; the grouped layout of its md-menu draws it as a card; density as the source."
+        "A labelled group (role group) with its label row; the grouped layout of its awc-menu draws it as a card; density as the source."
       ]
     },
-    "md-meter": {
+    "awc-meter": {
       "properties": [
         "color",
         "density",
@@ -2419,7 +2419,7 @@
         "circular"
       ]
     },
-    "md-multi-select": {
+    "awc-multi-select": {
       "properties": [
         "valueMissingLabel",
         "reserveSupportingSpace",
@@ -2496,13 +2496,13 @@
         "menu-loader"
       ],
       "notes": [
-        "Dedicated native renderer (SwiftUI / Compose): chips (bottom / top / sides / inline with count or wrap overflow), the button trigger, select-all, max-selected, filterable search, clear and remove, on the md-menu listbox; verified against the Mac Chrome 153 oracles (paint 1222 checks; interaction states, full and reduced).",
+        "Dedicated native renderer (SwiftUI / Compose): chips (bottom / top / sides / inline with count or wrap overflow), the button trigger, select-all, max-selected, filterable search, clear and remove, on the awc-menu listbox; verified against the Mac Chrome 153 oracles (paint 1222 checks; interaction states, full and reduced).",
         "Not supported: virtualize (not virtualized: the native lists render every option (loadOptions / options replace the list)).",
-        "Supported: filterMode ('substring' default, 'prefix', 'fuzzy'; the WASM engine's rules on the lower-cased label: substring / prefix / ordered subsequence, option order kept, unknown value = substring; a custom filterer still takes precedence in md-autocomplete).",
+        "Supported: filterMode ('substring' default, 'prefix', 'fuzzy'; the WASM engine's rules on the lower-cased label: substring / prefix / ordered subsequence, option order kept, unknown value = substring; a custom filterer still takes precedence in awc-autocomplete).",
         "Not supported: rowHeight (virtualization row height (no virtualized list)).",
         "Supported: countFormatter (a function property: AWCMultiSelectController.countFormatter (Swift, a closure) / AWCMultiSelectController.countFormatter (Kotlin, a lambda); (count) -> text of the trigger's count, default '{count} selected'; nothing is shown for 0).",
         "Supported: searchingLabel (the accessible name of the in-menu search spinner, default 'Searching'). The Web spinner shows while its virtualized list debounces a query; the native lists are not virtualized, so the spinner part (search-spinner) is shown while the app sets the native-only boolean property `searching` (a remote search in progress).",
-        "Laboratory (gate 3): typed hooks (md-select's eight fields; md-multi-select's 38 hooks as a hook map), retained updates of every supported property, the controller methods (show, close, focusTrigger, reset, loadOptions, setQuery, getLabels, getValidity, checkValidity, reportValidity, setCustomValidity) with results, copyable examples; the SwiftUI and Compose live hosts render the menu in flow below the field."
+        "Laboratory (gate 3): typed hooks (awc-select's eight fields; awc-multi-select's 38 hooks as a hook map), retained updates of every supported property, the controller methods (show, close, focusTrigger, reset, loadOptions, setQuery, getLabels, getValidity, checkValidity, reportValidity, setCustomValidity) with results, copyable examples; the SwiftUI and Compose live hosts render the menu in flow below the field."
       ],
       "appearance": {
         "api": "AWCMultiSelectAppearanceScope(AWCMultiSelectAppearance)",
@@ -2548,7 +2548,7 @@
         ]
       }
     },
-    "md-navigation-bar": {
+    "awc-navigation-bar": {
       "properties": [
         "activeIndex",
         "labelBehavior",
@@ -2566,7 +2566,7 @@
         ""
       ],
       "notes": [
-        "Dedicated native renderer (SwiftUI / Compose): the full-width row of equal destinations (flex 1 1 0, min 64), surface-container, the density-tapered 64-point height, the top divider, corners and elevation hooks, computed from the authored md-navigation-tab children as the source.",
+        "Dedicated native renderer (SwiftUI / Compose): the full-width row of equal destinations (flex 1 1 0, min 64), surface-container, the density-tapered 64-point height, the top divider, corners and elevation hooks, computed from the authored awc-navigation-tab children as the source.",
         "Selection as the source: activeIndex is truncated and clamped to an activatable destination (forward, then backward; \u22121 when none); clicks, Enter/Space, the arrows (automatic activation unless manualActivation; mirrored in RTL; soft-disabled destinations reachable but never activated), Home/End, activeIndex writes and select(index) emit mdChange { index, previousIndex } when the selection changes.",
         "One tab stop (the active destination); focusTab(index) focuses without selecting. labelBehavior (always / selected / none) passes to destinations without their own value. Reduced motion removes the transitions (the ripple stays).",
         "The bar's 7 hooks and the 22 destination hooks (the stylesheet's documented list; the CEM lists 12 of them) through .awcNavigationBarAppearance(\u2026) / AWCNavigationBarAppearanceScope; select / focusTab through AWCNavigationBarController.",
@@ -2611,7 +2611,7 @@
         "container"
       ]
     },
-    "md-navigation-rail": {
+    "awc-navigation-rail": {
       "properties": [
         "variant",
         "modal",
@@ -2698,7 +2698,7 @@
         "footer-content"
       ]
     },
-    "md-navigation-rail-tab": {
+    "awc-navigation-rail-tab": {
       "properties": [
         "icon",
         "label",
@@ -2725,8 +2725,8 @@
         "submenu"
       ],
       "notes": [
-        "Rendered by its rail (geometry, state and motion) or, outside a rail, as a single destination with its own active state; activation emits mdTabClick { value } and follows href / target through the host URL router; a slotted md-menu opens as the destination's dropdown (mdSubmenuToggle) and its selection marks the destination child-selected.",
-        "The indicator pill, the icon (FILL 0 \u2192 1 when active, or the slotted icon), the label (with its labels-selected reveal), the badge (dot or large, 999+), the state layers, focus ring and md-ripple, all on the source transitions (effects-fast 150 ms; none under reduced motion).",
+        "Rendered by its rail (geometry, state and motion) or, outside a rail, as a single destination with its own active state; activation emits mdTabClick { value } and follows href / target through the host URL router; a slotted awc-menu opens as the destination's dropdown (mdSubmenuToggle) and its selection marks the destination child-selected.",
+        "The indicator pill, the icon (FILL 0 \u2192 1 when active, or the slotted icon), the label (with its labels-selected reveal), the badge (dot or large, 999+), the state layers, focus ring and awc-ripple, all on the source transitions (effects-fast 150 ms; none under reduced motion).",
         "The 18 destination hooks through .awcNavigationRailTabAppearance(\u2026) / AWCNavigationRailTabAppearanceScope; every exported part through the typed part appearances (per destination with for: / id); clearSubmenuSelection() through AWCNavigationRailController (by destination index).",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: paint and geometry of every configuration (variants, label visibility, density, slots, the modal overlay, the horizontal bar, overflow, badges, links, a dropdown destination, every hook and every exported part), the interaction states and motion (pointer, keyboard, the expand / collapse transition with the destinations' FLIP, reduced motion) and the events."
       ],
@@ -2763,7 +2763,7 @@
         "anchor"
       ]
     },
-    "md-navigation-tab": {
+    "awc-navigation-tab": {
       "properties": [
         "active",
         "disabled",
@@ -2793,7 +2793,7 @@
       "notes": [
         "Rendered by its bar (geometry, state and motion) or, outside a bar, as a single destination with its own active state; activation emits mdTabClick { index } and follows href / target through the host URL router unless prevented.",
         "The 56 \u00d7 32 indicator pill (scaleX 200 ms emphasized-decelerate, opacity 100 ms), the icon (activeIcon and the active-icon / icon slots), the label (600 active / 500 inactive, hidden but named in selected mode, absent in icon-only mode), dot and capped large badges (badgeMax), hard and soft disabled, density 0 to -4.",
-        "Hover / press / focus state layers (8 / 12 / 10 %), the focus ring around the indicator and the md-ripple wave; focusEl() through AWCNavigationTabController for a destination outside a bar.",
+        "Hover / press / focus state layers (8 / 12 / 10 %), the focus ring around the indicator and the awc-ripple wave; focusEl() through AWCNavigationTabController for a destination outside a bar.",
         "Typed ::part() targets (AWCNavigationTabPartAppearance): state-layer (colour, fixed opacity), icon, label, indicator and badge (fill, text) colours, and container / icon-container as boxes (AWCPartBox: background, border width / colour, corner radius and physical padding with the layout shift)."
       ],
       "appearance": {
@@ -2833,7 +2833,7 @@
         "icon-container"
       ]
     },
-    "md-number-field": {
+    "awc-number-field": {
       "properties": [
         "variant",
         "label",
@@ -2901,7 +2901,7 @@
         "field"
       ]
     },
-    "md-organization-chart": {
+    "awc-organization-chart": {
       "properties": [
         "nodes",
         "selectionMode",
@@ -2923,9 +2923,9 @@
       ],
       "notes": [
         "Dedicated native organization chart: all nine properties (nodes as an array, an object or a JSON string; selection none/single/multiple with selectedIds; collapsible; vertical and horizontal orientation; label, expandLabel, collapseLabel; density 0\u2026\u22124), mdSelectionChange { node, selectedIds } and mdNodeToggle { node, expanded } with the full node object, the empty slot (default \"No data\" status) and the fifteen --md-org-chart-* appearance hooks.",
-        "Layout is the source's CSS model: centred flex tree in a scrolling viewport (RTL starts at the right edge), pseudo-element connectors with 12px elbows, the selection trail up to the root (also from folded-away selections), Roboto card text measured exactly, md-avatar (accent ring) and md-icon-button togglers in md-tooltip hung on the card edge; RTL mirrors both orientations.",
+        "Layout is the source's CSS model: centred flex tree in a scrolling viewport (RTL starts at the right edge), pseudo-element connectors with 12px elbows, the selection trail up to the root (also from folded-away selections), Roboto card text measured exactly, awc-avatar (accent ring) and awc-icon-button togglers in awc-tooltip hung on the card edge; RTL mirrors both orientations.",
         "Interaction as in the source: roving tree-item tab stop (first root, then the last focused), WAI-ARIA tree keys (ArrowUp/Down, forward/backward with RTL swap in both orientations, Home/End, Enter/Space select or toggle), a press focuses the item and a click selects it, a toggler click folds and focuses its row; folding or new data hands focus to the visible owner.",
-        "Motion: border, selection ring, hover elevation and state layer transition 300 ms emphasized (pseudo-class changes start at once, state changes a frame later like the source's async render); md-org-chart-grow on every inserted group and on keyframe changes; a 100 ms z-index hold; reduced motion removes them (md-ripple still runs).",
+        "Motion: border, selection ring, hover elevation and state layer transition 300 ms emphasized (pseudo-class changes start at once, state changes a frame later like the source's async render); md-org-chart-grow on every inserted group and on keyframe changes; a 100 ms z-index hold; reduced motion removes them (awc-ripple still runs).",
         "Typed part appearances for the 14 ::part() targets (AWCOrgChartPart with the shared AWCPartStyle; .awcOrgChartPartAppearance / AWCOrgChartPartAppearanceScope): list boxes (viewport, tree, group, branch, branch-on-path) paint under the connectors and fade their subtree, cards (node, node-selected) take fill, radius, opacity and padding (the layout measures it), name / title their font and colour, the toggle host, the state layer and the avatar their own fields."
       ],
       "appearance": {
@@ -2965,7 +2965,7 @@
         "empty"
       ]
     },
-    "md-otp-field": {
+    "awc-otp-field": {
       "properties": [
         "length",
         "value",
@@ -3034,7 +3034,7 @@
         "supporting-text"
       ]
     },
-    "md-pie-chart": {
+    "awc-pie-chart": {
       "properties": [
         "label",
         "titleAlign",
@@ -3100,7 +3100,7 @@
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Chrome 153: paint scenes, hover / keyboard / pointer and state replays with events, entrance motion per frame, slots, RTL.",
         "The center slot is centred on the ring centre and capped at the hole, as in the source.",
         "Typed part appearances for the ::part() targets (AWCChartPart; the shared sparse vocabulary AWCPartStyle: colour, background, opacity, corner radius, padding, font size / weight, letter spacing; .awcChartPartAppearance / AWCChartPartAppearanceScope) for every chart of the subtree or one node ID; part rules win over the hooks, as outer ::part() rules do.",
-        "Direct default-slot md-pie-slice children override data; removing every eligible slice restores the unchanged legacy data array."
+        "Direct default-slot awc-pie-slice children override data; removing every eligible slice restores the unchanged legacy data array."
       ],
       "appearance": {
         "api": "AWCChartAppearanceScope(AWCChartAppearance)",
@@ -3128,7 +3128,7 @@
         "footer"
       ]
     },
-    "md-progress-indicator": {
+    "awc-progress-indicator": {
       "properties": [
         "complete",
         "density",
@@ -3177,7 +3177,7 @@
         "stop-indicator"
       ]
     },
-    "md-radio": {
+    "awc-radio": {
       "properties": [
         "valueMissingLabel",
         "checked",
@@ -3230,7 +3230,7 @@
         "inner-circle"
       ]
     },
-    "md-rating": {
+    "awc-rating": {
       "properties": [
         "value",
         "defaultValue",
@@ -3291,7 +3291,7 @@
         "value-label"
       ]
     },
-    "md-ripple": {
+    "awc-ripple": {
       "properties": [
         "disabled"
       ],
@@ -3302,7 +3302,7 @@
       ],
       "slots": [],
       "notes": [
-        "Dedicated native primitive: the surface decorator .awcRipple(\u2026) / Modifier.awcRipple(\u2026) (the composition md-ripple forms with its positioned parent) and the md-ripple node, with disabled, the six hooks (colour, opacity, both extents, grow duration and CSS easing text with the source's fallbacks) and the global --md-sys-ripple-enabled token.",
+        "Dedicated native primitive: the surface decorator .awcRipple(\u2026) / Modifier.awcRipple(\u2026) (the composition awc-ripple forms with its positioned parent) and the awc-ripple node, with disabled, the six hooks (colour, opacity, both extents, grow duration and CSS easing text with the source's fallbacks) and the global --md-sys-ripple-enabled token.",
         "Methods through AWCRippleController: trigger() starts a centred, self-releasing wave; whenSettled() keeps the source's 200 ms bound and never settles a later wave.",
         "Only a primary press inside the rounded host shape starts a wave; the host's own gestures keep working. The origin is physical in RTL; a new press replaces the wave; disabling, losing the window/scene and leaving the hierarchy remove it.",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against the Chrome oracles (paint, motion and behaviour); the ripple is hidden from assistive technologies."
@@ -3320,7 +3320,7 @@
       },
       "visualParts": []
     },
-    "md-search": {
+    "awc-search": {
       "properties": [
         "variant",
         "layout",
@@ -3381,7 +3381,7 @@
         "results"
       ],
       "notes": [
-        "Dedicated native search (SwiftUI on the md-text-field input, Compose BasicTextField): contained and divided variants, docked and full-screen layouts, bar and icon triggers, density 0\u2026\u22124, elevation 0\u20265, the leading morph (search \u2194 back), the clear \u2194 loading morph, voice search, debounced / throttled / trimmed / distinct mdSearch, result-row arrow navigation, the polite results announcement, every event, the five slots, sixty hooks and typed parts.",
+        "Dedicated native search (SwiftUI on the awc-text-field input, Compose BasicTextField): contained and divided variants, docked and full-screen layouts, bar and icon triggers, density 0\u2026\u22124, elevation 0\u20265, the leading morph (search \u2194 back), the clear \u2194 loading morph, voice search, debounced / throttled / trimmed / distinct mdSearch, result-row arrow navigation, the polite results announcement, every event, the five slots, sixty hooks and typed parts.",
         "The full-screen view is presented in the nearest AWCModalScope (the application's viewport): focus trap, Escape, inert content underneath. Without a scope it still covers the window from the search's own position.",
         "Methods through AWCSearchController: show(), close(), toggle(), whenClosed (completion or async), focusInput(), startVoice(), stopVoice(). Voice uses the platform recognizer (SFSpeechRecognizer with the app's usage descriptions; Android SpeechRecognizer with RECORD_AUDIO).",
         "triggerFor names an external trigger: the search then renders no trigger of its own and the application opens it through the open property or the controller (triggerElement, a DOM element reference, has no native counterpart).",
@@ -3475,7 +3475,7 @@
         "status"
       ]
     },
-    "md-segmented-button": {
+    "awc-segmented-button": {
       "properties": [
         "density",
         "disabled",
@@ -3539,7 +3539,7 @@
         }
       }
     },
-    "md-segmented-button-set": {
+    "awc-segmented-button-set": {
       "properties": [
         "density",
         "multiselect"
@@ -3565,7 +3565,7 @@
         }
       }
     },
-    "md-select": {
+    "awc-select": {
       "properties": [
         "valueMissingLabel",
         "reserveSupportingSpace",
@@ -3625,13 +3625,13 @@
         "dropdown-icon"
       ],
       "notes": [
-        "Dedicated native renderer (SwiftUI / Compose): an md-text-field (AWCFieldHooks) trigger with the caret, clear button, loader and the md-menu listbox (filterable search, empty / no-results text, loading bar), verified against the Mac Chrome 153 oracles (paint 1577 checks; interaction states and motion, full and reduced).",
+        "Dedicated native renderer (SwiftUI / Compose): an awc-text-field (AWCFieldHooks) trigger with the caret, clear button, loader and the awc-menu listbox (filterable search, empty / no-results text, loading bar), verified against the Mac Chrome 153 oracles (paint 1577 checks; interaction states and motion, full and reduced).",
         "Methods through AWCSelectController (show, close, focusTrigger, reset, loadOptions, setQuery, getLabels, getValidity, checkValidity, reportValidity, setCustomValidity); form participation through AWCFormScope.",
         "Not supported: virtualize (not virtualized: the native lists render every option (loadOptions / options replace the list)).",
-        "Supported: filterMode ('substring' default, 'prefix', 'fuzzy'; the WASM engine's rules on the lower-cased label: substring / prefix / ordered subsequence, option order kept, unknown value = substring; a custom filterer still takes precedence in md-autocomplete).",
+        "Supported: filterMode ('substring' default, 'prefix', 'fuzzy'; the WASM engine's rules on the lower-cased label: substring / prefix / ordered subsequence, option order kept, unknown value = substring; a custom filterer still takes precedence in awc-autocomplete).",
         "Not supported: rowHeight (virtualization row height (no virtualized list)).",
         "Supported: searchingLabel (the accessible name of the in-menu search spinner, default 'Searching'). The Web spinner shows while its virtualized list debounces a query; the native lists are not virtualized, so the spinner part (search-spinner) is shown while the app sets the native-only boolean property `searching` (a remote search in progress).",
-        "Laboratory (gate 3): typed hooks (md-select's eight fields; md-multi-select's 38 hooks as a hook map), retained updates of every supported property, the controller methods (show, close, focusTrigger, reset, loadOptions, setQuery, getLabels, getValidity, checkValidity, reportValidity, setCustomValidity) with results, copyable examples; the SwiftUI and Compose live hosts render the menu in flow below the field."
+        "Laboratory (gate 3): typed hooks (awc-select's eight fields; awc-multi-select's 38 hooks as a hook map), retained updates of every supported property, the controller methods (show, close, focusTrigger, reset, loadOptions, setQuery, getLabels, getValidity, checkValidity, reportValidity, setCustomValidity) with results, copyable examples; the SwiftUI and Compose live hosts render the menu in flow below the field."
       ],
       "appearance": {
         "api": "AWCSelectAppearanceScope(AWCSelectAppearance)",
@@ -3647,7 +3647,7 @@
         ]
       }
     },
-    "md-select-option": {
+    "awc-select-option": {
       "properties": [
         "value",
         "label",
@@ -3665,11 +3665,11 @@
         ""
       ],
       "notes": [
-        "Declares an option of its md-select (value, label, supporting text, icon, selected, disabled); outside a select it keeps the generic input.",
+        "Declares an option of its awc-select (value, label, supporting text, icon, selected, disabled); outside a select it keeps the generic input.",
         "Not supported: iconColor (per-option icon colour: --md-*-option-icon-color applies)."
       ]
     },
-    "md-side-sheet": {
+    "awc-side-sheet": {
       "properties": [
         "open",
         "variant",
@@ -3734,7 +3734,7 @@
         "actions"
       ]
     },
-    "md-skeleton": {
+    "awc-skeleton": {
       "properties": [
         "animation",
         "announce",
@@ -3775,7 +3775,7 @@
         "line-last"
       ]
     },
-    "md-slider": {
+    "awc-slider": {
       "properties": [
         "min",
         "max",
@@ -3864,7 +3864,7 @@
         "inset"
       ]
     },
-    "md-snackbar": {
+    "awc-snackbar": {
       "properties": [
         "action",
         "autoHide",
@@ -3915,7 +3915,7 @@
         "Dedicated native Snackbar supports all eleven source properties, three lifecycle events, two retained controller methods and three actual authored slots. AWCSnackbarScope supplies the viewport and peer order; native timers, hover/focus, Escape and retained Laboratory resize follow source behavior. Seven typed appearance hooks and five part targets are implemented. Original and supplemental geometry/paint, default-palette, motion and lifecycle gates pass; final Laboratory acceptance remains separate in the audit. CSS syntax, native accessibility and rasterization boundaries remain documented."
       ]
     },
-    "md-sparkline": {
+    "awc-sparkline": {
       "properties": [
         "data",
         "labels",
@@ -3954,7 +3954,7 @@
         "Formatter and renderer closures (valueFormatter, tooltipRenderer) go through AWCChartFormatters + .awcChartFormatters (SwiftUI) / ChartFormatters + LocalAWCChartFormatters (Compose), keyed by node id; hooks through AWCChartAppearance; methods through AWCChartController (toDataURL returns the canvas layer as a PNG data URL; getInstance has no native counterpart \u2014 it returns the Web engine object).",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Chrome 153: paint scenes, hover / keyboard / pointer and state replays with events, entrance motion per frame, slots, RTL.",
         "Typed part appearances for the ::part() targets (AWCChartPart; the shared sparse vocabulary AWCPartStyle: colour, background, opacity, corner radius, padding, font size / weight, letter spacing; .awcChartPartAppearance / AWCChartPartAppearanceScope) for every chart of the subtree or one node ID; part rules win over the hooks, as outer ::part() rules do.",
-        "Direct default-slot md-sparkline-point children override data and preserve gaps; removing every eligible point restores legacy data and labels."
+        "Direct default-slot awc-sparkline-point children override data and preserve gaps; removing every eligible point restores legacy data and labels."
       ],
       "appearance": {
         "api": "AWCChartAppearanceScope(AWCChartAppearance)",
@@ -3968,7 +3968,7 @@
         "canvas"
       ]
     },
-    "md-split-button": {
+    "awc-split-button": {
       "properties": [
         "controls",
         "density",
@@ -4035,7 +4035,7 @@
         }
       }
     },
-    "md-status-dot": {
+    "awc-status-dot": {
       "properties": [
         "density",
         "inline",
@@ -4066,7 +4066,7 @@
       },
       "visualParts": []
     },
-    "md-step": {
+    "awc-step": {
       "properties": [
         "label",
         "description",
@@ -4139,7 +4139,7 @@
         "actions"
       ]
     },
-    "md-stepper": {
+    "awc-stepper": {
       "properties": [
         "orientation",
         "indicator",
@@ -4221,7 +4221,7 @@
         "mobile-nav"
       ]
     },
-    "md-sub-menu-item": {
+    "awc-sub-menu-item": {
       "properties": [
         "headline",
         "supportingText",
@@ -4244,7 +4244,7 @@
         "submenu"
       ],
       "notes": [
-        "Opens its slotted md-menu as a flyout beside the row: hover intent with openDelay / closeDelay, ArrowRight, Enter and Space open it with focus on its first row, ArrowLeft and Escape return to the row; the caret rotates as the source and mirrors in RTL.",
+        "Opens its slotted awc-menu as a flyout beside the row: hover intent with openDelay / closeDelay, ArrowRight, Enter and Space open it with focus on its first row, ArrowLeft and Escape return to the row; the caret rotates as the source and mirrors in RTL.",
         "collapse() closes the flyout at once (no exit motion) through AWCMenuScopeState.menu(id).collapse(row:) / collapse(rowID)."
       ],
       "visualParts": [
@@ -4256,7 +4256,7 @@
         "badge"
       ]
     },
-    "md-switch": {
+    "awc-switch": {
       "properties": [
         "valueMissingLabel",
         "selected",
@@ -4317,7 +4317,7 @@
         "icon"
       ]
     },
-    "md-tab": {
+    "awc-tab": {
       "properties": [
         "label",
         "icon",
@@ -4338,9 +4338,9 @@
         "badge"
       ],
       "notes": [
-        "Rendered by its md-tabs (geometry, state and motion) or, outside a tablist, as a single tab with its own active state; activation outside a tablist emits mdTabClick only.",
+        "Rendered by its awc-tabs (geometry, state and motion) or, outside a tablist, as a single tab with its own active state; activation outside a tablist emits mdTabClick only.",
         "Stacked (icon above the label) or inline icons, the secondary variant, badges (a count or a dot, on the icon or inline), density 0 to -4 and label truncation as the source; slotted icon and badge content renders natively.",
-        "Hover, press and keyboard focus (8 % / 12 % state layer, inset 3-point focus ring) with the md-ripple wave; colours transition over 200 ms.",
+        "Hover, press and keyboard focus (8 % / 12 % state layer, inset 3-point focus ring) with the awc-ripple wave; colours transition over 200 ms.",
         "Typed ::part() targets (AWCTabPartAppearance): state-layer (colour, fixed opacity), icon, label, indicator and divider colours, and content as a box (AWCPartBox: background, border width / colour, corner radius and physical padding with the layout shift)."
       ],
       "appearance": {
@@ -4366,7 +4366,7 @@
         "content"
       ]
     },
-    "md-tab-panel": {
+    "awc-tab-panel": {
       "properties": [
         "active"
       ],
@@ -4380,7 +4380,7 @@
         "Natively the panel is not a keyboard Tab stop (focus moves to the controls inside it); Web gives the active panel tabindex 0."
       ]
     },
-    "md-tab-panels": {
+    "awc-tab-panels": {
       "properties": [
         "for",
         "sizing"
@@ -4391,11 +4391,11 @@
         ""
       ],
       "notes": [
-        "Shows the panel of the linked md-tabs' active tab: `for` names an md-tabs node ID within the same tree or AWCNativeScope; without it, the nearest preceding md-tabs sibling, as the source.",
+        "Shows the panel of the linked awc-tabs' active tab: `for` names an awc-tabs node ID within the same tree or AWCNativeScope; without it, the nearest preceding awc-tabs sibling, as the source.",
         "sizing stable keeps every panel laid out (the tallest one sizes the region) and shows only the active one; active lays out only the active panel."
       ]
     },
-    "md-table": {
+    "awc-table": {
       "properties": [
         "density",
         "columnTemplate",
@@ -4450,7 +4450,7 @@
         "loading"
       ],
       "notes": [
-        "Dedicated native md-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Every property, event, method and slot of the source.",
+        "Dedicated native awc-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Every property, event, method and slot of the source.",
         "Methods through AWCTableController (.awcTableController(_, for: id) / AWCTableControllerScope): getSelection returns { count, total, values, all, indeterminate }; pinColumn returns the effective side or nil/null; setColumnVisibility returns the effective visibility. Sorting follows the source contract: mdSortChange, the application reorders its rows.",
         "Typed hooks through AWCTableAppearance (or the raw --md-table-* declarations with .awcTableHooks / AWCTableHooksScope); they inherit down the family like CSS custom properties.",
         "rowOffset / rowCount drive the row index semantics on Android (CollectionInfo / CollectionItemInfo); SwiftUI has no row-index accessibility API (AUDIT exception, decision log).",
@@ -4494,7 +4494,7 @@
         "empty"
       ]
     },
-    "md-table-body": {
+    "awc-table-body": {
       "properties": [
         "presentational"
       ],
@@ -4504,12 +4504,12 @@
         ""
       ],
       "notes": [
-        "Dedicated native md-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). The body row group; presentational drops the rowgroup role, as in the source.",
+        "Dedicated native awc-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). The body row group; presentational drops the rowgroup role, as in the source.",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion)."
       ],
       "visualParts": []
     },
-    "md-table-cell": {
+    "awc-table-cell": {
       "properties": [
         "align",
         "numeric",
@@ -4531,7 +4531,7 @@
         ""
       ],
       "notes": [
-        "Dedicated native md-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Alignment, numeric, padding variants, head / scope, sticky pinning with the pin indicator, colSpan, ellipsis, meta variant, density.",
+        "Dedicated native awc-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Alignment, numeric, padding variants, head / scope, sticky pinning with the pin indicator, colSpan, ellipsis, meta variant, density.",
         "rowSpan is reflected for assistive technology only and does not span rows, as in the source (decision log). Hooks through AWCTableCellAppearance.",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion).",
         "Typed part appearances for the family's ::part() targets (AWCTablePart with the shared AWCPartStyle; .awcTablePartAppearance / AWCTablePartAppearanceScope) for every element of the tag or one node ID; part rules win over the hooks and state rules."
@@ -4556,7 +4556,7 @@
         "pin"
       ]
     },
-    "md-table-container": {
+    "awc-table-container": {
       "properties": [
         "variant",
         "shape",
@@ -4573,7 +4573,7 @@
         "bottom"
       ],
       "notes": [
-        "Dedicated native md-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Variants, shapes, vibrant, elevation, max / min height (scrollport with sticky header and footer), top / bottom slots.",
+        "Dedicated native awc-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Variants, shapes, vibrant, elevation, max / min height (scrollport with sticky header and footer), top / bottom slots.",
         "Hooks through AWCTableContainerAppearance. As in the source, the shape class and the variant surface rules win over --md-table-container-shape / -color (no visible effect; decision log).",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion).",
         "Typed part appearances for the family's ::part() targets (AWCTablePart with the shared AWCPartStyle; .awcTablePartAppearance / AWCTablePartAppearanceScope) for every element of the tag or one node ID; part rules win over the hooks and state rules."
@@ -4594,7 +4594,7 @@
         "bottom"
       ]
     },
-    "md-table-expand-toggle": {
+    "awc-table-expand-toggle": {
       "properties": [
         "buttonLabel",
         "icon"
@@ -4603,7 +4603,7 @@
       "methods": [],
       "slots": [],
       "notes": [
-        "Dedicated native md-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). The row's expand toggle (mirrored caret in right-to-left layouts); outside a row it does nothing, as in the source.",
+        "Dedicated native awc-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). The row's expand toggle (mirrored caret in right-to-left layouts); outside a row it does nothing, as in the source.",
         "Hooks through AWCTableExpandToggleAppearance.",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion)."
       ],
@@ -4615,7 +4615,7 @@
       },
       "visualParts": []
     },
-    "md-table-foot": {
+    "awc-table-foot": {
       "properties": [
         "presentational"
       ],
@@ -4625,12 +4625,12 @@
         ""
       ],
       "notes": [
-        "Dedicated native md-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). The foot row group (sticky footer from the table).",
+        "Dedicated native awc-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). The foot row group (sticky footer from the table).",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion)."
       ],
       "visualParts": []
     },
-    "md-table-head": {
+    "awc-table-head": {
       "properties": [],
       "events": [],
       "methods": [],
@@ -4638,12 +4638,12 @@
         ""
       ],
       "notes": [
-        "Dedicated native md-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). The head row group: sticky / frozen header, header row height and colours from the table.",
+        "Dedicated native awc-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). The head row group: sticky / frozen header, header row height and colours from the table.",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion)."
       ],
       "visualParts": []
     },
-    "md-table-pagination": {
+    "awc-table-pagination": {
       "properties": [
         "count",
         "page",
@@ -4673,7 +4673,7 @@
         "actions"
       ],
       "notes": [
-        "Dedicated native md-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Range text, rows-per-page select (including the All option), previous / next and first / last buttons, compact, disabled, density, the actions slot.",
+        "Dedicated native awc-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Range text, rows-per-page select (including the All option), previous / next and first / last buttons, compact, disabled, density, the actions slot.",
         "goToPage / setRowsPerPage through AWCTablePaginationController. Hooks through AWCTablePaginationAppearance; --md-table-pagination-padding-inline has no effect in the source and none natively (decision log).",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion).",
         "Typed part appearances for the family's ::part() targets (AWCTablePart with the shared AWCPartStyle; .awcTablePartAppearance / AWCTablePartAppearanceScope) for every element of the tag or one node ID; part rules win over the hooks and state rules."
@@ -4699,7 +4699,7 @@
         "last-button"
       ]
     },
-    "md-table-row": {
+    "awc-table-row": {
       "properties": [
         "rowgroup",
         "selected",
@@ -4724,7 +4724,7 @@
         "expanded"
       ],
       "notes": [
-        "Dedicated native md-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Selection (checkbox cell), clickable rows, expansion with the expanded slot, highlight, disabled, and the three events.",
+        "Dedicated native awc-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Selection (checkbox cell), clickable rows, expansion with the expanded slot, highlight, disabled, and the three events.",
         "toggle() through AWCTableController.toggleRow(rowID). Hooks through AWCTableRowAppearance.",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion).",
         "Typed part appearances for the family's ::part() targets (AWCTablePart with the shared AWCPartStyle; .awcTablePartAppearance / AWCTablePartAppearanceScope) for every element of the tag or one node ID; part rules win over the hooks and state rules."
@@ -4739,7 +4739,7 @@
         "expanded"
       ]
     },
-    "md-table-sort-label": {
+    "awc-table-sort-label": {
       "properties": [
         "column",
         "disabled",
@@ -4761,7 +4761,7 @@
         ""
       ],
       "notes": [
-        "Dedicated native md-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Sort label with direction arrow motion, hover / focus states and the sortedAscending / Descending announcements; inside a table it drives the table sort, alone it emits mdSortRequest.",
+        "Dedicated native awc-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Sort label with direction arrow motion, hover / focus states and the sortedAscending / Descending announcements; inside a table it drives the table sort, alone it emits mdSortRequest.",
         "Hooks through AWCTableSortLabelAppearance.",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion).",
         "Typed part appearances for the family's ::part() targets (AWCTablePart with the shared AWCPartStyle; .awcTablePartAppearance / AWCTablePartAppearanceScope) for every element of the tag or one node ID; part rules win over the hooks and state rules."
@@ -4781,7 +4781,7 @@
         "label"
       ]
     },
-    "md-table-toolbar": {
+    "awc-table-toolbar": {
       "properties": [
         "headline",
         "supportingText",
@@ -4802,7 +4802,7 @@
         "actions"
       ],
       "notes": [
-        "Dedicated native md-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Headline / supporting text (props and slots), leading / title-area / actions / selection-actions slots, the selection band with numSelected or autoBind to the container table.",
+        "Dedicated native awc-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Headline / supporting text (props and slots), leading / title-area / actions / selection-actions slots, the selection band with numSelected or autoBind to the container table.",
         "Hooks through AWCTableToolbarAppearance.",
         "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion).",
         "Typed part appearances for the family's ::part() targets (AWCTablePart with the shared AWCPartStyle; .awcTablePartAppearance / AWCTablePartAppearanceScope) for every element of the tag or one node ID; part rules win over the hooks and state rules."
@@ -4828,7 +4828,7 @@
         "actions"
       ]
     },
-    "md-tabs": {
+    "awc-tabs": {
       "properties": [
         "activeTabIndex",
         "variant",
@@ -4847,10 +4847,10 @@
         ""
       ],
       "notes": [
-        "Dedicated native renderer (SwiftUI / Compose): the primary / secondary tablist with equal, auto or fixed tab widths, the scrolling strip (the active tab revealed, edge fades, wheel), the full or per-tab divider and the indicator glide (FLIP from the outgoing indicator, held one frame, then 400 ms emphasized-decelerate), computed from the authored md-tab children as the source.",
+        "Dedicated native renderer (SwiftUI / Compose): the primary / secondary tablist with equal, auto or fixed tab widths, the scrolling strip (the active tab revealed, edge fades, wheel), the full or per-tab divider and the indicator glide (FLIP from the outgoing indicator, held one frame, then 400 ms emphasized-decelerate), computed from the authored awc-tab children as the source.",
         "Selection as the source: activeTabIndex is rounded and clamped past disabled tabs and its writes are silent; clicks, Enter/Space, the arrows (automatic activation, wrapping, mirrored in RTL), Home/End and selectTab(index) emit mdTabChange { index, previousIndex }; the active tab is followed by identity across reorders and removals.",
         "One tab stop (the active tab, else the first enabled one). The system Reduce Motion setting removes the glide and the state-layer fades (colours still transition), as prefers-reduced-motion does.",
-        "The two tab-bar hooks and the nine md-tab hooks (inherited by every tab) through .awcTabsAppearance(\u2026) / AWCTabsAppearanceScope; selectTab(index) through AWCTabsController.",
+        "The two tab-bar hooks and the nine awc-tab hooks (inherited by every tab) through .awcTabsAppearance(\u2026) / AWCTabsAppearanceScope; selectTab(index) through AWCTabsController.",
         "Verified against the Mac Chrome 153 oracles (paint, interaction states and motion); the tablist is the platform tab group whose tabs report their selection.",
         "Typed ::part(container) target (AWCTabsPartAppearance): the scrolling strip background."
       ],
@@ -4874,7 +4874,7 @@
         "container"
       ]
     },
-    "md-text-field": {
+    "awc-text-field": {
       "properties": [
         "reserveSupportingSpace",
         "variant",
@@ -4990,7 +4990,7 @@
         "counter"
       ]
     },
-    "md-time-picker": {
+    "awc-time-picker": {
       "properties": [
         "variant",
         "format",
@@ -5164,7 +5164,7 @@
         "confirm-button"
       ]
     },
-    "md-toolbar": {
+    "awc-toolbar": {
       "properties": [
         "variant",
         "color",
@@ -5213,7 +5213,7 @@
         "fab-container"
       ]
     },
-    "md-tooltip": {
+    "awc-tooltip": {
       "properties": [
         "text",
         "subhead",
@@ -5273,7 +5273,7 @@
         "text"
       ]
     },
-    "md-transfer-list": {
+    "awc-transfer-list": {
       "properties": [
         "items",
         "value",
@@ -5309,10 +5309,10 @@
       ],
       "slots": [],
       "notes": [
-        "Dedicated native transfer list: all 24 properties (items as an array or its JSON string, controlled value, titles, searchable with placeholders and icon, select-all with its label template, the four movers' icons and labels, the empty state's icon and text, the count template, density, disabled, single-step-only), both events (mdChange string[], mdMove {direction, moved, target}) and both methods (moveSelectedRight/moveSelectedLeft through AWCTransferListController), with the twenty --md-transfer-list-* hooks as a typed appearance API (item padding as the CSS padding shorthand's physical sides). The host attributes full-width/full-height are read as the fullWidth/fullHeight properties, as on md-card.",
+        "Dedicated native transfer list: all 24 properties (items as an array or its JSON string, controlled value, titles, searchable with placeholders and icon, select-all with its label template, the four movers' icons and labels, the empty state's icon and text, the count template, density, disabled, single-step-only), both events (mdChange string[], mdMove {direction, moved, target}) and both methods (moveSelectedRight/moveSelectedLeft through AWCTransferListController), with the twenty --md-transfer-list-* hooks as a typed appearance API (item padding as the CSS padding shorthand's physical sides). The host attributes full-width/full-height are read as the fullWidth/fullHeight properties, as on awc-card.",
         "Layout is the source's CSS grid: 1fr auto 1fr with the gap, a minmax(0, 1fr) row that is the host's block size, searchable columns at the definite 360px cap (or the height hook; 100% with full-height) overflowing a shorter row, the others stretched up to the cap, the movers stretched to the row; the stacked layout at a viewport of 640 or less with rotated movers; RTL mirrors the movers. The count pill uses Roboto advances with the 0.4px letter spacing.",
         "Interaction as in the source: a row click or Space/Enter toggles its check (checks per side in check order, dropped when a controlled value or items change takes the item away), select-all of the visible enabled rows, per-side search over label and description, movers on the visible enabled checked rows; a press focuses the row without the ring (Chrome's :focus-visible), keys show it; the row checkbox is inert (out of the focus order, presses go to the row); a disabled list keeps its scroll region focusable.",
-        "Motion: row backgrounds transition 100 ms ease in premultiplied Oklab (CSS colour interpolation), starting at the frame the change renders; the md-ripple wave paints under the row's checkbox; reduced motion removes the transition.",
+        "Motion: row backgrounds transition 100 ms ease in premultiplied Oklab (CSS colour interpolation), starting at the frame the change renders; the awc-ripple wave paints under the row's checkbox; reduced motion removes the transition.",
         "Typed ::part() targets (AWCTransferListPartAppearance, one AWCTransferListPartStyle per part): column and, per side, column-source / column-target (background, border colour, corner radius; a side's values over column's), header (background, the divider under it), header-title (background), count (background, text colour, corner radius), search (background of the field's padded box), list (background), item (background, which replaces the hover / checked / focus layers as a ::part() declaration does; corner radius of the row, its focus ring and ripple), empty (background, text and icon colour), empty-icon (colour, size, opacity), controls (background). Part values come from the outer tree, so they win over the hooks and every state rule. Verified against Chrome 153's ::part() cases (web-oracle/parts.json)."
       ],
       "appearance": {
@@ -5356,7 +5356,7 @@
         "controls"
       ]
     },
-    "md-pie-slice": {
+    "awc-pie-slice": {
       "properties": [
         "label",
         "value",
@@ -5376,7 +5376,7 @@
         "Nonvisual direct default-slot slice descriptor. sliceId/sliceHidden map to data.id/data.hidden; DOM/node id and hidden retain their host meaning. Direct nested slices replace childSlices recursively in authored order; removing them restores childSlices. Empty label and zero value are defaults."
       ]
     },
-    "md-sparkline-point": {
+    "awc-sparkline-point": {
       "properties": [
         "value",
         "label"

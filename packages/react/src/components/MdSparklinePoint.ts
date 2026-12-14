@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdSparklinePoint as MdSparklinePointElement, defineCustomElement as defineMdSparklinePoint } from "@awc-ui/core/dist/components/md-sparkline-point.js";
+import { AwcSparklinePoint as AwcSparklinePointElement, defineCustomElement as defineAwcSparklinePoint } from "@awc-ui/core/dist/components/awc-sparkline-point.js";
 
 export type MdSparklinePointEvents = NonNullable<unknown>;
 
-export const MdSparklinePoint: StencilReactComponent<MdSparklinePointElement, MdSparklinePointEvents, Components.MdSparklinePoint> = /*@__PURE__*/ createComponent<MdSparklinePointElement, MdSparklinePointEvents, Components.MdSparklinePoint>({
-    tagName: 'md-sparkline-point',
-    elementClass: MdSparklinePointElement,
+export const MdSparklinePoint: StencilReactComponent<AwcSparklinePointElement, MdSparklinePointEvents, Components.AwcSparklinePoint> = /*@__PURE__*/ createComponent<AwcSparklinePointElement, MdSparklinePointEvents, Components.AwcSparklinePoint>({
+    tagName: 'awc-sparkline-point',
+    elementClass: AwcSparklinePointElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdSparklinePointEvents,
-    defineCustomElement: defineMdSparklinePoint
+    defineCustomElement: defineAwcSparklinePoint
 });

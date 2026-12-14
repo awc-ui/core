@@ -82,26 +82,26 @@
 
   <div class="zone-label">Cards</div>
   <div class="zone" id="cardRow">
-    <md-card variant="elevated" drag-enabled style="width: 240px;">
+    <awc-card variant="elevated" drag-enabled style="width: 240px;">
       <div style="padding: 16px;">
         <h3 style="margin: 0 0 8px; font-size: 16px;">Alpha</h3>
         <p style="margin: 0; font-size: 14px; color: #666;">Drag to reorder or move.</p>
       </div>
-    </md-card>
+    </awc-card>
 
-    <md-card variant="filled" drag-enabled style="width: 240px;">
+    <awc-card variant="filled" drag-enabled style="width: 240px;">
       <div style="padding: 16px;">
         <h3 style="margin: 0 0 8px; font-size: 16px;">Bravo</h3>
         <p style="margin: 0; font-size: 14px; color: #666;">Drag to reorder or move.</p>
       </div>
-    </md-card>
+    </awc-card>
 
-    <md-card variant="outlined" drag-enabled style="width: 240px;">
+    <awc-card variant="outlined" drag-enabled style="width: 240px;">
       <div style="padding: 16px;">
         <h3 style="margin: 0 0 8px; font-size: 16px;">Charlie</h3>
         <p style="margin: 0; font-size: 14px; color: #666;">Drag to reorder or move.</p>
       </div>
-    </md-card>
+    </awc-card>
   </div>
 
   <div class="zone-label" style="margin-top: 24px;">Drop Zone</div>
@@ -121,13 +121,13 @@
       <div class="zone-label">Group 1: Fruit</div>
       <div role="radiogroup" aria-label="Fruit" id="fruitGroup" style="display: flex; flex-direction: column; gap: 4px;">
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <md-radio name="fruit" value="apple" checked></md-radio> Apple
+          <awc-radio name="fruit" value="apple" checked></awc-radio> Apple
         </label>
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <md-radio name="fruit" value="banana"></md-radio> Banana
+          <awc-radio name="fruit" value="banana"></awc-radio> Banana
         </label>
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <md-radio name="fruit" value="cherry"></md-radio> Cherry
+          <awc-radio name="fruit" value="cherry"></awc-radio> Cherry
         </label>
       </div>
     </div>
@@ -136,13 +136,13 @@
       <div class="zone-label">Group 2: Color (independent)</div>
       <div role="radiogroup" aria-label="Color" style="display: flex; flex-direction: column; gap: 4px;">
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <md-radio name="color" value="red"></md-radio> Red
+          <awc-radio name="color" value="red"></awc-radio> Red
         </label>
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <md-radio name="color" value="green" checked></md-radio> Green
+          <awc-radio name="color" value="green" checked></awc-radio> Green
         </label>
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <md-radio name="color" value="blue"></md-radio> Blue
+          <awc-radio name="color" value="blue"></awc-radio> Blue
         </label>
       </div>
     </div>
@@ -151,13 +151,13 @@
       <div class="zone-label">States</div>
       <div style="display: flex; flex-direction: column; gap: 4px;">
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <md-radio name="state" value="enabled"></md-radio> Enabled
+          <awc-radio name="state" value="enabled"></awc-radio> Enabled
         </label>
         <label style="display: flex; align-items: center; gap: 8px; cursor: not-allowed; opacity: 0.5;">
-          <md-radio name="state" value="disabled" disabled></md-radio> Disabled
+          <awc-radio name="state" value="disabled" disabled></awc-radio> Disabled
         </label>
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <md-radio name="state" value="checked" checked></md-radio> Pre-checked
+          <awc-radio name="state" value="checked" checked></awc-radio> Pre-checked
         </label>
       </div>
     </div>
@@ -165,7 +165,7 @@
 
   <div class="log" id="radioLog">Radio event log:</div>
   <script>
-    document.querySelectorAll('md-radio').forEach(r => {
+    document.querySelectorAll('awc-radio').forEach(r => {
       r.addEventListener('mdChange', (e) => {
         const rl = document.getElementById('radioLog');
         const { value, checked } = e.detail;
@@ -200,7 +200,7 @@
 
     function updateEmptyMsg() {
       emptyMsg.style.display =
-        dropZone.querySelector('md-card') || dropZone.contains(indicator) ? 'none' : '';
+        dropZone.querySelector('awc-card') || dropZone.contains(indicator) ? 'none' : '';
     }
 
     function getZoneAtPoint(x, y) {
@@ -212,7 +212,7 @@
     }
 
     function getInsertionRef(zone, x, draggedCard) {
-      const cards = [...zone.querySelectorAll('md-card')].filter(c => c !== draggedCard);
+      const cards = [...zone.querySelectorAll('awc-card')].filter(c => c !== draggedCard);
       for (const c of cards) {
         const r = c.getBoundingClientRect();
         if (x < r.left + r.width / 2) return c;
@@ -220,7 +220,7 @@
       return null;
     }
 
-    document.querySelectorAll('md-card[drag-enabled]').forEach((card) => {
+    document.querySelectorAll('awc-card[drag-enabled]').forEach((card) => {
       card.addEventListener('mdDragStart', () => {
         dropZone.classList.add('ready');
         addLog('Drag started');
@@ -263,25 +263,25 @@
   <h2>Snackbar Position Test</h2>
   <p class="subtitle">Click each button — the snackbar should appear at the labeled position.</p>
   <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 400px;">
-    <md-button variant="outlined" onclick="document.querySelector('#sn-tl').show()">top-start</md-button>
-    <md-button variant="outlined" onclick="document.querySelector('#sn-t').show()">top</md-button>
-    <md-button variant="outlined" onclick="document.querySelector('#sn-tr').show()">top-end</md-button>
-    <md-button variant="outlined" onclick="document.querySelector('#sn-l').show()">start</md-button>
-    <md-button variant="outlined" onclick="document.querySelector('#sn-c').show()">center</md-button>
-    <md-button variant="outlined" onclick="document.querySelector('#sn-r').show()">end</md-button>
-    <md-button variant="outlined" onclick="document.querySelector('#sn-bl').show()">bottom-start</md-button>
-    <md-button variant="filled"   onclick="document.querySelector('#sn-b').show()">bottom</md-button>
-    <md-button variant="outlined" onclick="document.querySelector('#sn-br').show()">bottom-end</md-button>
+    <awc-button variant="outlined" onclick="document.querySelector('#sn-tl').show()">top-start</awc-button>
+    <awc-button variant="outlined" onclick="document.querySelector('#sn-t').show()">top</awc-button>
+    <awc-button variant="outlined" onclick="document.querySelector('#sn-tr').show()">top-end</awc-button>
+    <awc-button variant="outlined" onclick="document.querySelector('#sn-l').show()">start</awc-button>
+    <awc-button variant="outlined" onclick="document.querySelector('#sn-c').show()">center</awc-button>
+    <awc-button variant="outlined" onclick="document.querySelector('#sn-r').show()">end</awc-button>
+    <awc-button variant="outlined" onclick="document.querySelector('#sn-bl').show()">bottom-start</awc-button>
+    <awc-button variant="filled"   onclick="document.querySelector('#sn-b').show()">bottom</awc-button>
+    <awc-button variant="outlined" onclick="document.querySelector('#sn-br').show()">bottom-end</awc-button>
   </div>
 
-  <md-snackbar id="sn-tl" position="top-start" message="Top-start" closeable></md-snackbar>
-  <md-snackbar id="sn-t"  position="top"       message="Top" closeable></md-snackbar>
-  <md-snackbar id="sn-tr" position="top-end"   message="Top-end" closeable></md-snackbar>
-  <md-snackbar id="sn-l"  position="start"     message="Start (left-center)" closeable></md-snackbar>
-  <md-snackbar id="sn-c"  position="center"    message="Center" closeable></md-snackbar>
-  <md-snackbar id="sn-r"  position="end"       message="End (right-center)" closeable></md-snackbar>
-  <md-snackbar id="sn-bl" position="bottom-start" message="Bottom-start" closeable></md-snackbar>
-  <md-snackbar id="sn-b"  position="bottom"    message="Bottom" closeable></md-snackbar>
-  <md-snackbar id="sn-br" position="bottom-end" message="Bottom-end" closeable></md-snackbar>
+  <awc-snackbar id="sn-tl" position="top-start" message="Top-start" closeable></awc-snackbar>
+  <awc-snackbar id="sn-t"  position="top"       message="Top" closeable></awc-snackbar>
+  <awc-snackbar id="sn-tr" position="top-end"   message="Top-end" closeable></awc-snackbar>
+  <awc-snackbar id="sn-l"  position="start"     message="Start (left-center)" closeable></awc-snackbar>
+  <awc-snackbar id="sn-c"  position="center"    message="Center" closeable></awc-snackbar>
+  <awc-snackbar id="sn-r"  position="end"       message="End (right-center)" closeable></awc-snackbar>
+  <awc-snackbar id="sn-bl" position="bottom-start" message="Bottom-start" closeable></awc-snackbar>
+  <awc-snackbar id="sn-b"  position="bottom"    message="Bottom" closeable></awc-snackbar>
+  <awc-snackbar id="sn-br" position="bottom-end" message="Bottom-end" closeable></awc-snackbar>
 </body>
 </html>

@@ -25,7 +25,7 @@ for (const [name, size] of [['offsetWidth', 200], ['offsetHeight', 160]]) {
   });
 }
 
-await environment.define(['md-dialog', 'md-side-sheet', 'md-menu', 'md-menu-item', 'md-fab', 'md-fab-menu', 'md-fab-menu-item', 'md-search']);
+await environment.define(['awc-dialog', 'awc-side-sheet', 'awc-menu', 'awc-menu-item', 'awc-fab', 'awc-fab-menu', 'awc-fab-menu-item', 'awc-search']);
 
 async function completes(promise, message) {
   let timer;
@@ -50,23 +50,29 @@ function escape(target = document.activeElement) {
 function focusedInside(element) {
   return document.activeElement === element || element.contains(document.activeElement);
 }
+function assertBodyScrollRestored() {
+  const { style } = document.body;
+  assert.equal(style.overflow, '');
+  assert.equal(style.overflowX, '');
+  assert.equal(style.overflowY, '');
+}
 function mount(t, tag) {
   const element = document.createElement(tag);
   element.headline = 'Test overlay';
-  if (tag === 'md-side-sheet') element.variant = 'modal';
-  if (tag === 'md-search') {
+  if (tag === 'awc-side-sheet') element.variant = 'modal';
+  if (tag === 'awc-search') {
     element.layout = 'full-screen';
     element.triggerFor = opener.id;
   }
-  if (tag === 'md-menu') {
+  if (tag === 'awc-menu') {
     element.anchor = opener.id;
-    const item = document.createElement('md-menu-item');
+    const item = document.createElement('awc-menu-item');
     item.headline = 'Create instance';
     element.append(item);
   } else {
     const button = document.createElement('button');
     button.textContent = 'Save';
-    if (tag === 'md-search') button.slot = 'results';
+    if (tag === 'awc-search') button.slot = 'results';
     element.append(button);
   }
   const events = [];
@@ -82,8 +88,8 @@ function mount(t, tag) {
 after(() => environment.close());
 
 for (const timing of ['after-connect', 'after-first-render']) {
-  test(`md-side-sheet: actions appended ${timing} create the footer and bottom divider`, async (t) => {
-    const sheet = document.createElement('md-side-sheet');
+  test(`awc-side-sheet: actions appended ${timing} create the footer and bottom divider`, async (t) => {
+    const sheet = document.createElement('awc-side-sheet');
     sheet.headline = 'Edit record';
     sheet.bottomDivider = true;
     document.body.append(sheet);
@@ -107,8 +113,8 @@ for (const timing of ['after-connect', 'after-first-render']) {
   });
 }
 
-test('md-side-sheet: direct slot reassignment updates actions and nested slots do not create a footer', async (t) => {
-  const sheet = document.createElement('md-side-sheet');
+test('awc-side-sheet: direct slot reassignment updates actions and nested slots do not create a footer', async (t) => {
+  const sheet = document.createElement('awc-side-sheet');
   sheet.headline = 'Record details';
   sheet.bottomDivider = true;
   const body = document.createElement('div');
@@ -134,8 +140,8 @@ test('md-side-sheet: direct slot reassignment updates actions and nested slots d
   await until(() => sheet.shadowRoot.querySelector('[part="actions"]'), 'the footer must return after its original slot was removed');
 });
 
-test('md-side-sheet: reconnect rescans actions and resumes observing later changes', async (t) => {
-  const sheet = document.createElement('md-side-sheet');
+test('awc-side-sheet: reconnect rescans actions and resumes observing later changes', async (t) => {
+  const sheet = document.createElement('awc-side-sheet');
   sheet.headline = 'Reconnect';
   document.body.append(sheet);
   t.after(() => sheet.remove());
@@ -151,8 +157,8 @@ test('md-side-sheet: reconnect rescans actions and resumes observing later chang
   await until(() => !sheet.shadowRoot.querySelector('[part="actions"]'), 'the observer must reconnect with the host');
 });
 
-test('md-side-sheet: late close/back replacements and newly enabled slots use native assignment', async (t) => {
-  const sheet = document.createElement('md-side-sheet');
+test('awc-side-sheet: late close/back replacements and newly enabled slots use native assignment', async (t) => {
+  const sheet = document.createElement('awc-side-sheet');
   sheet.variant = 'modal';
   sheet.headline = 'Localized record editor';
   sheet.closeable = false;
@@ -176,11 +182,11 @@ test('md-side-sheet: late close/back replacements and newly enabled slots use na
   close.remove();
   back.remove();
   await until(() => closeSlot.assignedElements().length === 0 && backSlot.assignedElements().length === 0);
-  assert.equal(closeSlot.querySelector('md-icon-button').icon, 'close', 'the built-in fallback remains available');
-  assert.equal(backSlot.querySelector('md-icon-button').icon, 'arrow_back');
+  assert.equal(closeSlot.querySelector('awc-icon-button').icon, 'close', 'the built-in fallback remains available');
+  assert.equal(backSlot.querySelector('awc-icon-button').icon, 'arrow_back');
 });
 
-for (const tag of ['md-dialog', 'md-side-sheet']) {
+for (const tag of ['awc-dialog', 'awc-side-sheet']) {
   test(`${tag}: append/show opens after its closed render, focuses inside and handles Escape`, async (t) => {
     const { element, events } = mount(t, tag);
     const showing = element.show();
@@ -188,23 +194,25 @@ for (const tag of ['md-dialog', 'md-side-sheet']) {
     await completes(showing, `${tag} show() did not resolve`);
     await until(() => focusedInside(element) && events.includes('open'));
     assert.deepEqual(events, ['open']);
-    assert.equal(document.body.style.overflow, 'hidden');
-    assert.ok(element.classList.contains(`${tag}--open`));
-    if (tag === 'md-dialog') assert.ok(element.classList.contains('md-dialog--animating'), 'first show must enter through the animation watcher');
+    // Dialog and sheet lock each axis separately. jsdom leaves the shorthand empty.
+    assert.equal(document.body.style.overflowX, 'hidden');
+    assert.equal(document.body.style.overflowY, 'hidden');
+    assert.ok(element.classList.contains(`${tag.replace('awc-', 'md-')}--open`));
+    if (tag === 'awc-dialog') assert.ok(element.classList.contains('md-dialog--animating'), 'first show must enter through the animation watcher');
 
     const closed = element.whenClosed();
     escape();
     await completes(closed, `${tag} Escape did not finish its open cycle`);
     assert.equal(element.open, false);
     assert.deepEqual(events, ['open', 'cancel', 'close']);
-    assert.equal(document.body.style.overflow, '');
+    assertBodyScrollRestored();
     assert.equal(document.activeElement, opener);
     assert.ok(element.isConnected, 'Core leaves removal to the caller after whenClosed()');
   });
 }
 
-test('md-search: immediate append/show focuses its input and close completion includes cleanup', async (t) => {
-  const { element, events } = mount(t, 'md-search');
+test('awc-search: immediate append/show focuses its input and close completion includes cleanup', async (t) => {
+  const { element, events } = mount(t, 'awc-search');
   const showing = element.show();
   assert.equal(element.open, false, 'CSR show must wait for the first closed render');
   await completes(showing, 'search show() did not resolve');
@@ -223,8 +231,8 @@ test('md-search: immediate append/show focuses its input and close completion in
   assert.ok(element.isConnected, 'whenClosed resolves before the caller removes search');
 });
 
-test('md-menu: immediate append/show positions against its anchor and restores focus after Escape', async (t) => {
-  const { element, events } = mount(t, 'md-menu');
+test('awc-menu: immediate append/show positions against its anchor and restores focus after Escape', async (t) => {
+  const { element, events } = mount(t, 'awc-menu');
   const showing = element.show();
   assert.equal(element.open, false);
   await completes(showing, 'menu show() did not resolve');
@@ -242,12 +250,12 @@ test('md-menu: immediate append/show positions against its anchor and restores f
   assert.equal(document.activeElement, opener);
 });
 
-for (const tag of ['md-dialog', 'md-side-sheet', 'md-menu']) {
+for (const tag of ['awc-dialog', 'awc-side-sheet', 'awc-menu']) {
   test(`${tag}: whenClosed waits for finite shell motion and ignores nested control animations`, async (t) => {
     const { element, events } = mount(t, tag);
     await element.show();
     await until(() => focusedInside(element));
-    const shell = element.shadowRoot.querySelector(tag === 'md-menu' ? '.md-menu__surface' : '[part="container"]');
+    const shell = element.shadowRoot.querySelector(tag === 'awc-menu' ? '.md-menu__surface' : '[part="container"]');
     assert.ok(shell);
     const shellMotion = deferred();
     const spinner = document.createElement('span');
@@ -276,12 +284,12 @@ for (const tag of ['md-dialog', 'md-side-sheet', 'md-menu']) {
     shellMotion.resolve();
     await completes(closed, `${tag} waited for a nested control animation`);
     assert.equal(element.open, false);
-    if (tag !== 'md-menu') assert.equal(document.activeElement, opener);
+    if (tag !== 'awc-menu') assert.equal(document.activeElement, opener);
   });
 }
 
 test('whenClosed also completes when a shell animation is canceled', async (t) => {
-  const { element } = mount(t, 'md-dialog');
+  const { element } = mount(t, 'awc-dialog');
   await element.show();
   await until(() => focusedInside(element));
   const motion = deferred();
@@ -297,7 +305,7 @@ test('whenClosed also completes when a shell animation is canceled', async (t) =
   await completes(closed, 'a canceled shell animation must not reject or strand whenClosed()');
 });
 
-for (const tag of ['md-dialog', 'md-side-sheet', 'md-menu', 'md-search']) {
+for (const tag of ['awc-dialog', 'awc-side-sheet', 'awc-menu', 'awc-search']) {
   test(`${tag}: closing before its initial load cancels a pending show`, async (t) => {
     const { element, events } = mount(t, tag);
     const showing = element.show();
@@ -307,7 +315,7 @@ for (const tag of ['md-dialog', 'md-side-sheet', 'md-menu', 'md-search']) {
     await delay(60);
     assert.equal(element.open, false);
     assert.deepEqual(events, [], 'a canceled initial show must not emit a late mdOpen');
-    assert.equal(document.body.style.overflow, '');
+    assertBodyScrollRestored();
     assert.equal(document.activeElement, opener);
   });
 
@@ -322,15 +330,15 @@ for (const tag of ['md-dialog', 'md-side-sheet', 'md-menu', 'md-search']) {
     assert.equal(element.open, false);
     assert.deepEqual(events, ['open', 'close']);
     assert.equal(document.activeElement, opener, 'a stale opening callback must not steal focus after dismissal');
-    assert.equal(document.body.style.overflow, '');
+    assertBodyScrollRestored();
   });
 }
 
-test('md-search: disconnect settles a pending exit, restores prior body styles, and prevents stale cleanup', async (t) => {
+test('awc-search: disconnect settles a pending exit, restores prior body styles, and prevents stale cleanup', async (t) => {
   const originalBodyStyle = document.body.style.cssText;
   document.body.style.setProperty('overflow', 'auto', 'important');
   document.body.style.setProperty('padding-inline-end', '11px', 'important');
-  const { element } = mount(t, 'md-search');
+  const { element } = mount(t, 'awc-search');
   t.after(() => { document.body.style.cssText = originalBodyStyle; });
   await element.show();
   await until(() => focusedInside(element));
@@ -369,7 +377,7 @@ test('md-search: disconnect settles a pending exit, restores prior body styles, 
 
 for (const slotted of [false, true]) {
   test(`persistent FAB menu preserves its ${slotted ? 'slotted' : 'property'} icon and current label across dismissal`, async (t) => {
-    const fab = document.createElement('md-fab');
+    const fab = document.createElement('awc-fab');
     fab.id = `overlay-fab-${slotted}`;
     fab.icon = 'add';
     fab.label = 'Create';
@@ -377,11 +385,11 @@ for (const slotted of [false, true]) {
     authoredIcon.slot = 'icon';
     authoredIcon.textContent = 'custom-add';
     if (slotted) fab.append(authoredIcon);
-    const menu = document.createElement('md-fab-menu');
+    const menu = document.createElement('awc-fab-menu');
     menu.anchor = fab.id;
     menu.placement = 'up';
     menu.menuLabel = 'Create resources';
-    const item = document.createElement('md-fab-menu-item');
+    const item = document.createElement('awc-fab-menu-item');
     item.icon = 'dns';
     item.textContent = 'Create instance';
     menu.append(item);

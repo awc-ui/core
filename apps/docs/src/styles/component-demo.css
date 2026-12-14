@@ -164,16 +164,16 @@
     /* The preview pane deliberately sits OFF the neutral surface ramp.
 
        It used to be raw surface-container-high — the same token
-       md-organization-chart gives its expand/collapse toggler
+       awc-organization-chart gives its expand/collapse toggler
        (--md-icon-button-container-color), so panel and affordance resolved
        to byte-identical colours (rgb(43,41,48) dark / rgb(236,230,240)
        light) and the toggler vanished into the pane.
 
        Moving to another RAMP TIER just relocates the problem: every tier is
        some component's own container, and surface-container-highest alone
-       collides with md-card, md-app-bar, md-text-field, md-switch,
-       md-avatar, md-skeleton, md-icon-button, md-button, md-list and
-       md-tabs. So the pane is mixed off-ramp instead — a primary-tinted
+       collides with awc-card, awc-app-bar, awc-text-field, awc-switch,
+       awc-avatar, awc-skeleton, awc-icon-button, awc-button, awc-list and
+       awc-tabs. So the pane is mixed off-ramp instead — a primary-tinted
        surface no component paints itself, which keeps a measurable delta
        against every neutral tier while still reading as the raised chassis
        that components on `surface` sit on. The radial wash adds depth.
@@ -210,7 +210,7 @@
      a scoped child selector to `> :where(.astro-cid)`, and the chart element is
      injected with `set:html`, so it never carries the scope class and the rule
      silently never matched. The visible symptom was a content-sized component
-     (md-organization-chart shrink-wraps its tree) growing past the card's right
+     (awc-organization-chart shrink-wraps its tree) growing past the card's right
      edge instead of panning inside its own `viewport` part: as a flex item with
      `min-inline-size: auto` it refuses to shrink below its max-content width.
      Charts with an intrinsic aspect-ratio hid the bug by already fitting. */

@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdTableFoot as MdTableFootElement, defineCustomElement as defineMdTableFoot } from "@awc-ui/core/dist/components/md-table-foot.js";
+import { AwcTableFoot as AwcTableFootElement, defineCustomElement as defineAwcTableFoot } from "@awc-ui/core/dist/components/awc-table-foot.js";
 
 export type MdTableFootEvents = NonNullable<unknown>;
 
-export const MdTableFoot: StencilReactComponent<MdTableFootElement, MdTableFootEvents, Components.MdTableFoot> = /*@__PURE__*/ createComponent<MdTableFootElement, MdTableFootEvents, Components.MdTableFoot>({
-    tagName: 'md-table-foot',
-    elementClass: MdTableFootElement,
+export const MdTableFoot: StencilReactComponent<AwcTableFootElement, MdTableFootEvents, Components.AwcTableFoot> = /*@__PURE__*/ createComponent<AwcTableFootElement, MdTableFootEvents, Components.AwcTableFoot>({
+    tagName: 'awc-table-foot',
+    elementClass: AwcTableFootElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdTableFootEvents,
-    defineCustomElement: defineMdTableFoot
+    defineCustomElement: defineAwcTableFoot
 });

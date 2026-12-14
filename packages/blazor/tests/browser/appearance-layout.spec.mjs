@@ -8,7 +8,7 @@ scenario('the lab keeps field width and binding while its icon-font notice recov
     baseURL: testInfo.project.use.baseURL, viewport: { width: 1280, height: 900 },
   });
   const page = await context.newPage();
-  const host = page.locator('.control-space > awc-shell > md-text-field');
+  const host = page.locator('.control-space > awc-shell > awc-text-field');
   const shell = host.locator('..');
   const notice = shell.locator('[data-awc-appearance]');
   const input = host.locator('input');
@@ -45,7 +45,7 @@ scenario('the lab keeps field width and binding while its icon-font notice recov
     await expect(shell).not.toHaveAttribute('data-awc-ready', /\battached\b/);
     const retained = await host.elementHandle();
     await page.evaluate(() => {
-      const field = document.querySelector('.control-space > awc-shell > md-text-field');
+      const field = document.querySelector('.control-space > awc-shell > awc-text-field');
       const rect = element => {
         const { x, y, width, height } = element.getBoundingClientRect();
         return { x, y, width, height };
@@ -54,7 +54,7 @@ scenario('the lab keeps field width and binding while its icon-font notice recov
         const marker = field.parentElement.querySelector('[data-awc-appearance]');
         return {
           time: performance.now(), host: rect(field), container: rect(field.closest('.control-space')),
-          retained: field === document.querySelector('.control-space > awc-shell > md-text-field'),
+          retained: field === document.querySelector('.control-space > awc-shell > awc-text-field'),
           attached: /\battached\b/.test(field.parentElement.getAttribute('data-awc-ready') ?? ''),
           phase: marker?.getAttribute('data-awc-appearance') ?? null,
           notice: marker ? rect(marker) : null,
@@ -149,7 +149,7 @@ scenario('the lab keeps field width and binding while its icon-font notice recov
     expect(await host.evaluate((current, previous) => current === previous, retained)).toBe(true);
     await capture('recovered');
     // Checkbox's library-owned label is another flex item, not part of its host.
-    const checkbox = page.locator('.control-space > awc-shell > md-checkbox');
+    const checkbox = page.locator('.control-space > awc-shell > awc-checkbox');
     const label = checkbox.locator('..').locator('[data-awc-checkbox-label]');
     await expect(label).toBeVisible();
     const checkboxBox = await checkbox.boundingBox();

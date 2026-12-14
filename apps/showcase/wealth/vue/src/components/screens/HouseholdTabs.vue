@@ -1,19 +1,19 @@
 <!--
   Four sibling views of ONE household: members, mandate, documents, activity.
 
-  THIS IS THE LEGITIMATE USE OF `md-tabs` (§7.3). The tabs do not navigate —
+  THIS IS THE LEGITIMATE USE OF `awc-tabs` (§7.3). The tabs do not navigate —
   every panel describes the same household from a different angle, the reader
   may move between them in any order, and the URL does not change. App
   destinations remain the rail and the bar, which the shell owns and this
   file never touches.
 
   PANELS ARE MOUNTED BEFORE THEY ARE ASKED FOR, but never up front.
-  `md-tab-panels` is explicit that nothing is lazily rendered — inactive panel
+  `awc-tab-panels` is explicit that nothing is lazily rendered — inactive panel
   content stays in the DOM — and it tells you to mount expensive content
   yourself. So the first panel is built with the screen, and the other three
   are built one at a time during idle periods once it has painted; see
   `opened` below for what that buys and why the idle wait is the whole point.
-  The panel ELEMENTS are always present, because `md-tab-panels` pairs panels
+  The panel ELEMENTS are always present, because `awc-tab-panels` pairs panels
   to tabs BY POSITION and a missing panel would shift every one after it.
 
   `sizing="active"` rather than the default `stable`: with `stable` the region
@@ -64,7 +64,7 @@ const active = ref(0);
 
 /*
  * Which panels have been BUILT. A panel in here has its children mounted and
- * keeps them; one outside it is an empty `md-tab-panel`.
+ * keeps them; one outside it is an empty `awc-tab-panel`.
  *
  * Panels used to render their children only while active, so leaving a tab
  * destroyed its contents and returning rebuilt them. Mounting on first
@@ -155,13 +155,13 @@ function whenIdle(work: () => void): () => void {
  * correct.
  *
  * BUILDING A PANEL WHILE IT IS HIDDEN IS SAFE FOR WHAT IS IN THESE THREE,
- * and that is a checked claim rather than a hopeful one: `md-accordion-item`
- * expands with `grid-template-rows: 0fr↔1fr`, and `md-rating` and
- * `md-tooltip` only measure from a pointer or a show — none of them reads a
- * box at build time. `md-list-item` is the one that does, for its truncation
+ * and that is a checked claim rather than a hopeful one: `awc-accordion-item`
+ * expands with `grid-template-rows: 0fr↔1fr`, and `awc-rating` and
+ * `awc-tooltip` only measure from a pointer or a show — none of them reads a
+ * box at build time. `awc-list-item` is the one that does, for its truncation
  * tooltip, and it re-runs that from its own ResizeObserver the moment the
  * panel gets a size; it toggles a tooltip's `disabled` and never layout.
- * `md-organization-chart`, the component that would have to be argued about,
+ * `awc-organization-chart`, the component that would have to be argued about,
  * is in panel 0 and is never warmed — it is built with the screen, in the
  * panel the reader is already looking at.
  *
@@ -216,27 +216,27 @@ function onReviewed(): void {
       English and more of them in a longer language. Every tab carries an icon
       — M3 forbids mixing icon+text tabs with text-only ones in the same set.
       `variant` and `active` are stamped onto the children by the strip, and
-      `md-tabs` has no `density` prop, so none of the three appears below.
+      `awc-tabs` has no `density` prop, so none of the three appears below.
     -->
-    <md-tabs
+    <awc-tabs
       v-awc="{ on: tabListeners }"
       id="household-tabs"
       :aria-label="t('wealth.nav.household')"
       :active-tab-index="active"
       tab-width="auto"
     >
-      <md-tab
+      <awc-tab
         v-for="tab in tabs"
         :key="tab.labelKey"
         :label="t(tab.labelKey)"
         :icon="tab.icon"
         inline-icon
         :badge="tab.badge"
-      ></md-tab>
-    </md-tabs>
+      ></awc-tab>
+    </awc-tabs>
 
-    <md-tab-panels for="household-tabs" sizing="active">
-      <md-tab-panel>
+    <awc-tab-panels for="household-tabs" sizing="active">
+      <awc-tab-panel>
         <HouseholdMembersPanel
           v-if="opened.has(0)"
           :household="household"
@@ -247,9 +247,9 @@ function onReviewed(): void {
           @select="selectedMembers = $event"
           @notify="emit('notify', $event)"
         />
-      </md-tab-panel>
+      </awc-tab-panel>
 
-      <md-tab-panel>
+      <awc-tab-panel>
         <HouseholdMandatePanel
           v-if="opened.has(1)"
           :household="household"
@@ -261,15 +261,15 @@ function onReviewed(): void {
           @score="reviewScore = $event"
           @reviewed="onReviewed"
         />
-      </md-tab-panel>
+      </awc-tab-panel>
 
-      <md-tab-panel>
+      <awc-tab-panel>
         <HouseholdDocumentsPanel v-if="opened.has(2)" :proposals="proposals" />
-      </md-tab-panel>
+      </awc-tab-panel>
 
-      <md-tab-panel>
+      <awc-tab-panel>
         <HouseholdActivityPanel v-if="opened.has(3)" :activity="activity" />
-      </md-tab-panel>
-    </md-tab-panels>
+      </awc-tab-panel>
+    </awc-tab-panels>
   </div>
 </template>

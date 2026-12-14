@@ -13,7 +13,7 @@
  * absolute URL — the same thing the docs site does.
  *
  * WHAT IT IS STILL FOR, NOW THAT THE SERVER PAINTS THE COMPONENTS.
- * `src/server.ts` gives every `md-*` element its declarative shadow root before
+ * `src/server.ts` gives every `awc-*` element its declarative shadow root before
  * the response leaves the process, so the page arrives painted rather than as a
  * column of unstyled tags. That is the FIRST FRAME. The runtime is what makes
  * the components INTERACTIVE — it adopts those shadow roots, draws the charts

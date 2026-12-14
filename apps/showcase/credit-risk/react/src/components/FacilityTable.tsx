@@ -25,12 +25,12 @@ export function FacilityTable({ counterpartyId }: { counterpartyId: string }) {
   }
 
   return (
-    <md-table-container variant="outlined">
-      <md-table
+    <awc-table-container variant="outlined">
+      <awc-table
         label={t('screen.facilities.title')}
         column-template={TABLES.facilities.columns}
         min-width={TABLES.facilities.minWidth}
-        // md-table ratchets its height by default (keep-height) so paging cannot make
+        // awc-table ratchets its height by default (keep-height) so paging cannot make
         // the page jump. That baseline is measured once and never recomputed, so a
         // density change strands the taller height and leaves dead space below the
         // rows — 176px at rung -4. Pagination already holds the row count steady
@@ -38,46 +38,46 @@ export function FacilityTable({ counterpartyId }: { counterpartyId: string }) {
         keep-height="false"
         striped
       >
-        <md-table-head>
-          <md-table-row rowgroup="head">
-            <md-table-cell head scope="col">
+        <awc-table-head>
+          <awc-table-row rowgroup="head">
+            <awc-table-cell head scope="col">
               {t('table.facility')}
-            </md-table-cell>
-            <md-table-cell head scope="col">
+            </awc-table-cell>
+            <awc-table-cell head scope="col">
               {t('table.type')}
-            </md-table-cell>
-            <md-table-cell head scope="col">
+            </awc-table-cell>
+            <awc-table-cell head scope="col">
               {t('table.currency')}
-            </md-table-cell>
-            <md-table-cell head scope="col" numeric>
+            </awc-table-cell>
+            <awc-table-cell head scope="col" numeric>
               {t('table.commitment')}
-            </md-table-cell>
-            <md-table-cell head scope="col" numeric>
+            </awc-table-cell>
+            <awc-table-cell head scope="col" numeric>
               {t('table.ead')}
-            </md-table-cell>
-            <md-table-cell head scope="col" numeric>
+            </awc-table-cell>
+            <awc-table-cell head scope="col" numeric>
               {t('table.utilisation')}
-            </md-table-cell>
-            <md-table-cell head scope="col" numeric>
+            </awc-table-cell>
+            <awc-table-cell head scope="col" numeric>
               {t('table.margin')}
-            </md-table-cell>
-            <md-table-cell head scope="col">
+            </awc-table-cell>
+            <awc-table-cell head scope="col">
               {t('table.maturity')}
-            </md-table-cell>
-            <md-table-cell head scope="col">
+            </awc-table-cell>
+            <awc-table-cell head scope="col">
               {t('table.status')}
-            </md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body>
+            </awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body>
           {rows.map((facility) => (
-            <md-table-row key={facility.id} value={facility.id}>
-              <md-table-cell>
+            <awc-table-row key={facility.id} value={facility.id}>
+              <awc-table-cell>
                 <Drill href={route.facility(facility.id)}>{facility.id}</Drill>
-              </md-table-cell>
-              <md-table-cell>{t(facility.typeKey)}</md-table-cell>
-              <md-table-cell>{facility.currency}</md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell>{t(facility.typeKey)}</awc-table-cell>
+              <awc-table-cell>{facility.currency}</awc-table-cell>
+              <awc-table-cell numeric>
                 <span className="num">
                   {t.formatCurrency(facility.commitment, {
                     currency: facility.currency,
@@ -92,20 +92,20 @@ export function FacilityTable({ counterpartyId }: { counterpartyId: string }) {
                     </span>
                   </>
                 )}
-              </md-table-cell>
-              <md-table-cell numeric>{t.formatCurrency(facility.ead, { notation: 'compact' })}</md-table-cell>
-              <md-table-cell numeric>
+              </awc-table-cell>
+              <awc-table-cell numeric>{t.formatCurrency(facility.ead, { notation: 'compact' })}</awc-table-cell>
+              <awc-table-cell numeric>
                 {t.formatPercent(facility.utilisation, { maximumFractionDigits: 0 })}
-              </md-table-cell>
-              <md-table-cell numeric>{t('unit.bps', { value: t.formatNumber(facility.marginBps) })}</md-table-cell>
-              <md-table-cell>{t.formatDate(facility.maturityDate, 'medium')}</md-table-cell>
-              <md-table-cell>
+              </awc-table-cell>
+              <awc-table-cell numeric>{t('unit.bps', { value: t.formatNumber(facility.marginBps) })}</awc-table-cell>
+              <awc-table-cell>{t.formatDate(facility.maturityDate, 'medium')}</awc-table-cell>
+              <awc-table-cell>
                 <FacilityStatusChip status={facility.status} />
-              </md-table-cell>
-            </md-table-row>
+              </awc-table-cell>
+            </awc-table-row>
           ))}
-        </md-table-body>
-      </md-table>
-    </md-table-container>
+        </awc-table-body>
+      </awc-table>
+    </awc-table-container>
   );
 }

@@ -1,4 +1,4 @@
-const fieldsByTag = { 'md-accordion-item': ['expanded'], 'md-list-item': ['selected', 'expanded'] };
+const fieldsByTag = { 'awc-accordion-item': ['expanded'], 'awc-list-item': ['selected', 'expanded'] };
 const rootIDs = (tag, platform) => new Set(['component', platform === 'ios' ? `example-${tag}` : `${tag}-preview`]);
 
 /** Persist actual leaf state; parent List/Accordion state is not a fabricated public property. */
@@ -29,7 +29,7 @@ export function updateContainmentState(state, events) {
   for (const event of events) {
     // The Laboratory's List Item recipe has one fixed single-select parent.
     // Its committed selection also tells us when selecting a peer cleared this row.
-    if (tag === 'md-list-item' && event.tag === 'md-list' && event.nodeID === 'demo-list-context' && event.name === 'mdSelect') {
+    if (tag === 'awc-list-item' && event.tag === 'awc-list' && event.nodeID === 'demo-list-context' && event.name === 'mdSelect') {
       if (event.propagationPath?.length && event.propagationPath[0] !== 'demo-list-context') continue;
       if (roots.has(event.detail?.item) && typeof event.detail?.selected === 'boolean') values.selected = event.detail.selected;
       else if (['demo-list-item-1', 'demo-list-item-2'].includes(event.detail?.item) && event.detail?.selected === true) values.selected = false;
@@ -37,8 +37,8 @@ export function updateContainmentState(state, events) {
     }
     if (event.tag !== tag || !roots.has(event.nodeID)) continue;
     if (event.propagationPath?.length && !roots.has(event.propagationPath[0])) continue;
-    if (tag === 'md-accordion-item' && event.name === 'mdItemToggle') values.expanded = event.detail?.expanded;
-    if (tag === 'md-list-item' && event.name === 'mdExpand' && (event.detail?.item === undefined || roots.has(event.detail.item))) values.expanded = event.detail?.expanded;
+    if (tag === 'awc-accordion-item' && event.name === 'mdItemToggle') values.expanded = event.detail?.expanded;
+    if (tag === 'awc-list-item' && event.name === 'mdExpand' && (event.detail?.item === undefined || roots.has(event.detail.item))) values.expanded = event.detail?.expanded;
   }
   return setContainmentState(state, values);
 }

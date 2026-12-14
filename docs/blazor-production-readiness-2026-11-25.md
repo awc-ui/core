@@ -38,7 +38,7 @@ P1 means a high-priority correctness/reliability/accessibility blocker for the p
 ### F01 — P1: input typed before Core upgrade is lost
 
 - **Source:** `server/wwwroot/awc/bridge.mjs:293` listens to Core's `mdInput`/`mdChange`, while `bootstrap.mjs:5`–`:13` waits for Core readiness. (Story 1.2 ported the prototype `bridge.mjs` to `packages/blazor/client/src/bridge.ts`; this is the `mdInput`/`mdChange` listener in `createEntry`.) Paths in this section are relative to `apps/test-blazor` unless specified otherwise.
-- **Reproduction:** hold the `md-text-field.entry*.js` response; enter `User typed before Core` in the already-visible native SSR input; release the bundle and allow Blazor to activate.
+- **Reproduction:** hold the `awc-text-field.entry*.js` response; enter `User typed before Core` in the already-visible native SSR input; release the bundle and allow Blazor to activate.
 - **Actual:** both the input and .NET model become `Hello from SSR`. Input after `awcReady` is preserved, which is a different interval.
 - **Required change:** capture and version native pre-upgrade edits before the relevant bundles execute. Transfer the draft, selection, and composition state through Core upgrade and Blazor attachment. Deduplicate native and Core notifications so one edit is not delivered twice. Define the policy for autofill and input that predates bridge installation.
 - **Acceptance:** keyboard input, paste, replacement, deletion, autofill, and composition during delayed registration/entry downloads; latest text and selection survive; one logical change is committed; a later explicit reset still wins. Test each startup boundary separately.

@@ -64,7 +64,7 @@ export interface SortSpec {
 /** Which dataset the export acts on. */
 export type ExportTarget = 'holdings' | 'instruments' | 'concentration';
 
-/** The `md-menu` / `md-search` methods used here. All of them are async. */
+/** The `awc-menu` / `awc-search` methods used here. All of them are async. */
 export type PopupElement = HTMLElement & {
   show?: (options?: unknown) => Promise<void>;
   close?: () => Promise<void>;
@@ -134,7 +134,7 @@ export interface SortState<K extends string> {
   order: 'asc' | 'desc';
 }
 
-/** The one `md-table` method used here. Async, like every `@Method`. */
+/** The one `awc-table` method used here. Async, like every `@Method`. */
 type SortableTable = HTMLElement & {
   setSort?: (column: string, order: 'asc' | 'desc' | 'none') => Promise<void>;
 };
@@ -182,7 +182,7 @@ export function usePaging<Row>(rows: ComputedRef<Row[]>, initialRowsPerPage: num
   return { page, rowsPerPage, safePage, offset, pageRows };
 }
 
-/** The seven translated labels `md-table-pagination` would otherwise ship in English. */
+/** The seven translated labels `awc-table-pagination` would otherwise ship in English. */
 export function paginationLabels(t: T): Record<string, string> {
   return {
     'label-rows-per-page': t('wealth.table.rowsPerPage'),

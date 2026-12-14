@@ -1,9 +1,9 @@
 {
-  "tag": "md-tab-panel",
+  "tag": "awc-tab-panel",
   "title": "Tab Panel",
   "slug": "tab-panel",
   "category": "Navigation",
-  "subComponentOf": "md-tab-panels",
+  "subComponentOf": "awc-tab-panels",
   "storyId": null,
   "props": [
     {

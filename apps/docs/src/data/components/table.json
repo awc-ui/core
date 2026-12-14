@@ -1,5 +1,5 @@
 {
-  "tag": "md-table",
+  "tag": "awc-table",
   "title": "Table",
   "slug": "table",
   "category": "Data Display",
@@ -422,8 +422,8 @@
     }
   ],
   "dependencies": [
-    "md-table-sort-label",
-    "md-progress-indicator"
+    "awc-table-sort-label",
+    "awc-progress-indicator"
   ],
   "dataTypes": [],
   "callableProps": [],

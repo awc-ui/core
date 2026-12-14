@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util';
 import { loadRegistry } from '../generator/diagnostics/registry.mjs';
 import { build } from '../generator/generate.mjs';
 import { loadInputs } from '../generator/inputs.mjs';
-import { pascal } from '../generator/types.mjs';
+import { componentName } from '../generator/types.mjs';
 import { usesOneHostedRun, verifyQualification } from './qualification-report.mjs';
 
 const status = {
@@ -21,14 +21,14 @@ const read = path => JSON.parse(readFileSync(path, 'utf8'));
 
 const pendingAdapter = 'The Razor adapter for this Core component has not been generated.';
 const kinds = [['property', 'props'], ['event', 'events'], ['method', 'methods'], ['slot', 'slots']];
-const baselineTags = new Set(['md-text-field', 'md-checkbox', 'md-select', 'md-select-option', 'md-button']);
+const baselineTags = new Set(['awc-text-field', 'awc-checkbox', 'awc-select', 'awc-select-option', 'awc-button']);
 const runtimeEvidence = new Map([
-  ['md-text-field:property:value', 'md-text-field-binding.spec.mjs'],
-  ['md-checkbox:property:checked', 'md-checkbox.spec.mjs'],
-  ['md-checkbox:property:indeterminate', 'md-checkbox.spec.mjs'],
-  ['md-select:property:value', 'md-select.spec.mjs'],
-  ['md-select-option:property:value', 'md-select.spec.mjs'],
-  ['md-button:event:mdClick', 'md-button.spec.mjs'],
+  ['awc-text-field:property:value', 'md-text-field-binding.spec.mjs'],
+  ['awc-checkbox:property:checked', 'awc-checkbox.spec.mjs'],
+  ['awc-checkbox:property:indeterminate', 'awc-checkbox.spec.mjs'],
+  ['awc-select:property:value', 'awc-select.spec.mjs'],
+  ['awc-select-option:property:value', 'awc-select.spec.mjs'],
+  ['awc-button:event:mdClick', 'awc-button.spec.mjs'],
 ]);
 
 function manifestMembers(declaration, kind) {
@@ -54,7 +54,7 @@ function mapMember(type, core, model, classification, isTested) {
       entry.ownership = property.class;
       entry.parameter = property.class === 'bound' ? 'Value' : property.parameter;
       if (property.deferredLiterals) entry.deferredLiterals = property.deferredLiterals;
-      if (property.class === 'collection' && model.tag === 'md-autocomplete') entry.parameter = 'Options';
+      if (property.class === 'collection' && model.tag === 'awc-autocomplete') entry.parameter = 'Options';
       if (entry.parameter === null && property.class !== 'bound') entry.status = status.internal;
     }
   } else if (type === 'event') {
@@ -103,7 +103,7 @@ export function buildCatalog({ root = packageRoot, results } = {}) {
   const catalog = [];
   for (const component of inputs.metadata.components) {
     const model = models.get(component.tag);
-    const dependent = component.tag === 'md-ripple' || model?.mode === 'registration-only';
+    const dependent = component.tag === 'awc-ripple' || model?.mode === 'registration-only';
     const componentStatus = dependent ? status.internal : model ? status.generated : status.deferred;
     const memberStatus = model ? status.generated : componentStatus;
     const declaration = declarations.get(component.tag);
@@ -130,7 +130,7 @@ export function buildCatalog({ root = packageRoot, results } = {}) {
       }
     }
 
-    const componentEntry = { tag: component.tag, component: pascal(component.tag), status: componentStatus, members };
+    const componentEntry = { tag: component.tag, component: componentName(component.tag), status: componentStatus, members };
     if (componentStatus === status.deferred) componentEntry.reason = pendingAdapter;
     if (model?.experimental) componentEntry.experimentalDiagnostic = model.experimental;
     if (model?.support) componentEntry.supportProfile = model.support;

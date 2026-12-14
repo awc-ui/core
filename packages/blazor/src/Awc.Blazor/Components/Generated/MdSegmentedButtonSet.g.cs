@@ -4,7 +4,7 @@ namespace Awc.Blazor.Components;
 
 /// <summary>
 /// **A choice between 2–5 exclusive options, all visible at once.** Wraps
-/// <c>md-segmented-button</c> children, owns the selection, and stamps each child with
+/// <c>awc-segmented-button</c> children, owns the selection, and stamps each child with
 /// its position so the fused container renders correct end caps.
 /// </summary>
 /// <remarks>

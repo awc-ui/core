@@ -18,14 +18,14 @@ const t = useT();
   <Screen :title="t('banking.screen.notFound.title')" :subtitle="t('banking.screen.notFound.body')">
     <template #aside>
       <!-- `href` on the component, never a component inside an `<a>` (§7.3). -->
-      <md-button
+      <awc-button
         variant="tonal"
         size="sm"
         icon="account_balance_wallet"
         :href="withBase(route.home())"
       >
         {{ t('banking.nav.home') }}
-      </md-button>
+      </awc-button>
     </template>
     <EmptyState :message="t('banking.screen.notFound.body')" />
   </Screen>

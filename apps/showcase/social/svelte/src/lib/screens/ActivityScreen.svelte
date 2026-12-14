@@ -42,9 +42,9 @@
   </svelte:fragment>
   <svelte:fragment slot="actions">
     {#if unread > 0}
-      <md-button on:mdClick={() => (allRead = true)} variant="text" size="sm" icon="done_all">
+      <awc-button on:mdClick={() => (allRead = true)} variant="text" size="sm" icon="done_all">
         {$t('social.action.markAllRead')}
-      </md-button>
+      </awc-button>
     {/if}
   </svelte:fragment>
   <svelte:fragment slot="skeleton"><PanelSkeleton height="560px" lines={10} /></svelte:fragment>
@@ -55,9 +55,9 @@
     {#each groups as group (group.bucket)}
       <Panel title={$t(group.labelKey)}>
         <svelte:fragment slot="actions"><Count value={group.rows.length} /></svelte:fragment>
-        <md-list label={$t(group.labelKey)} interaction-mode="multi-action" list-style="segmented">
+        <awc-list label={$t(group.labelKey)} interaction-mode="multi-action" list-style="segmented">
           {#each group.rows as row (row.activity.id)}
-            <md-list-item
+            <awc-list-item
               data-unread={!row.activity.read && !allRead ? '' : undefined}
               headline={$t(`social.activity.${row.activity.kind}`, { name: row.actor.displayName })}
               supporting-text={`@${row.actor.handle}`}
@@ -77,9 +77,9 @@
                   </Drill>
                 {/if}
               </span>
-            </md-list-item>
+            </awc-list-item>
           {/each}
-        </md-list>
+        </awc-list>
       </Panel>
     {/each}
   {/if}

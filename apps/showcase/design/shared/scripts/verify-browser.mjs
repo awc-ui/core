@@ -85,7 +85,7 @@ async function click(selector) {
   // Hydration is checked on the actual control, not an unrelated component.
   await page.waitForFunction(s => {
     const element = document.querySelector(s);
-    return element && (!element.tagName.startsWith('MD-') || element.classList.contains('hydrated'));
+    return element && (!element.tagName.startsWith('AWC-') || element.classList.contains('hydrated'));
   }, {}, selector);
   await page.click(selector);
 }
@@ -212,8 +212,8 @@ try {
 
   await check('template confirmation replaces the canvas with editable Pulse layers', async () => {
     await click('[data-template="pulse"]');
-    await page.waitForSelector('md-dialog.studio-dialog[open] .studio-dialog__actions', { visible: true });
-    await clickLabel('md-dialog.studio-dialog[open] .studio-dialog__actions md-button', 'Make it yours');
+    await page.waitForSelector('awc-dialog.studio-dialog[open] .studio-dialog__actions', { visible: true });
+    await clickLabel('awc-dialog.studio-dialog[open] .studio-dialog__actions awc-button', 'Make it yours');
     await ready();
     // Angular's router normalizes optional trailing slashes; every other port
     // retains the exact React route contract.
@@ -227,9 +227,9 @@ try {
     const before = await savedDocument();
     const text = before.layers.find(layer => layer.id === 'template-pulse-3');
     assert(text?.kind === 'text', 'Pulse must provide a visible text layer for the double-click check');
-    await click('[data-editor] .editor__toolbar md-icon-button[data-tool="select"]');
+    await click('[data-editor] .editor__toolbar awc-icon-button[data-tool="select"]');
     const inspectorOpen = await page.$eval('[data-editor]', editor => editor.getAttribute('data-right') === 'open');
-    if (inspectorOpen) await click('[data-editor] md-icon-button[aria-label="Toggle inspector"]');
+    if (inspectorOpen) await click('[data-editor] awc-icon-button[aria-label="Toggle inspector"]');
     await page.waitForFunction(() => document.querySelector('[data-editor]')?.getAttribute('data-right') === 'closed');
     await page.waitForSelector('[data-inspector]', { hidden: true });
 
@@ -262,7 +262,7 @@ try {
   await check('dragging Rectangle creates one selected layer, with one undo and redo', async () => {
     const before = await layers(); countBefore = before.length;
     const historyBefore = (await savedDocument()).history.index;
-    await click('[data-editor] .editor__toolbar md-icon-button[data-tool="rect"]');
+    await click('[data-editor] .editor__toolbar awc-icon-button[data-tool="rect"]');
     await page.waitForFunction(() => document.querySelector('[data-artboard]')?.getAttribute('data-tool') === 'rect');
     const board = await page.$('[data-artboard]');
     await board.scrollIntoView();
@@ -289,9 +289,9 @@ try {
 
   await check('typing an inspector position changes actual canvas geometry', async () => {
     await click(`.tree__row[data-layer="${drawn.id}"]`);
-    await page.waitForSelector('md-number-field[data-geometry="x"].hydrated', { visible: true });
-    await page.waitForFunction(() => document.querySelector('[data-geometry="x"]')?.shadowRoot?.querySelector('md-text-field')?.shadowRoot?.querySelector('input'));
-    const inputHandle = await page.evaluateHandle(() => document.querySelector('[data-geometry="x"]').shadowRoot.querySelector('md-text-field').shadowRoot.querySelector('input'));
+    await page.waitForSelector('awc-number-field[data-geometry="x"].hydrated', { visible: true });
+    await page.waitForFunction(() => document.querySelector('[data-geometry="x"]')?.shadowRoot?.querySelector('awc-text-field')?.shadowRoot?.querySelector('input'));
+    const inputHandle = await page.evaluateHandle(() => document.querySelector('[data-geometry="x"]').shadowRoot.querySelector('awc-text-field').shadowRoot.querySelector('input'));
     const input = inputHandle.asElement();
     assert(input, 'Number field must expose its real editable input');
     await input.click({ clickCount: 3 });

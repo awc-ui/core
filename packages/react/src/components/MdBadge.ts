@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdBadge as MdBadgeElement, defineCustomElement as defineMdBadge } from "@awc-ui/core/dist/components/md-badge.js";
+import { AwcBadge as AwcBadgeElement, defineCustomElement as defineAwcBadge } from "@awc-ui/core/dist/components/awc-badge.js";
 
 export type MdBadgeEvents = NonNullable<unknown>;
 
-export const MdBadge: StencilReactComponent<MdBadgeElement, MdBadgeEvents, Components.MdBadge> = /*@__PURE__*/ createComponent<MdBadgeElement, MdBadgeEvents, Components.MdBadge>({
-    tagName: 'md-badge',
-    elementClass: MdBadgeElement,
+export const MdBadge: StencilReactComponent<AwcBadgeElement, MdBadgeEvents, Components.AwcBadge> = /*@__PURE__*/ createComponent<AwcBadgeElement, MdBadgeEvents, Components.AwcBadge>({
+    tagName: 'awc-badge',
+    elementClass: AwcBadgeElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdBadgeEvents,
-    defineCustomElement: defineMdBadge
+    defineCustomElement: defineAwcBadge
 });

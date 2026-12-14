@@ -43,28 +43,28 @@ export function overviewScreen(t, locale) {
     counterparties.filter((cp) => cp.grade === grade.grade).reduce((sum, cp) => sum + cp.ead, 0),
   );
 
-  const aside = html`${html`<md-chip${attrs({
+  const aside = html`${html`<awc-chip${attrs({
       variant: 'assist',
       appearance: 'outlined',
       icon: 'account_balance',
       label: t('common.of', { count: totals.counterpartyCount, total: totals.facilityCount }),
       title: `${t('kpi.counterparties')} / ${t('kpi.facilities')}`,
-    })}></md-chip>`}
-    <!-- The badge is a SIBLING of the button, not slotted into it. md-badge
+    })}></awc-chip>`}
+    <!-- The badge is a SIBLING of the button, not slotted into it. awc-badge
          anchors absolutely and translates itself past its host corner;
-         md-button sets overflow: hidden with no accommodation for that, so a
+         awc-button sets overflow: hidden with no accommodation for that, so a
          slotted badge is sliced in half. With the badge outside, the button no
          longer contains the count, so it needs an explicit accessible name
          that does. -->
     <span class="badge-anchor">
-      <md-button${attrs({
+      <awc-button${attrs({
         variant: 'tonal',
         size: 'sm',
         icon: 'warning',
         href: localeHref(locale, route.watchlist()),
         'aria-label': `${t('kpi.watchlist')}, ${totals.watchlistCount}`,
-      })}>${t('kpi.watchlist')}</md-button>
-      <md-badge${attrs({ value: String(totals.watchlistCount) })}></md-badge>
+      })}>${t('kpi.watchlist')}</awc-button>
+      <awc-badge${attrs({ value: String(totals.watchlistCount) })}></awc-badge>
     </span>`;
 
   const children = html`<section class="kpi-grid">

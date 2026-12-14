@@ -1,6 +1,6 @@
 import Foundation
 
-// md-slider.css as a geometry + colour model (lockstep with SliderLayout.kt): every box the Web component paints
+// awc-slider.css as a geometry + colour model (lockstep with SliderLayout.kt): every box the Web component paints
 // (host, track and its clip, the inactive / active / second-inactive segments with their inside corners, stops,
 // thumbs and knobs, value indicators, the inset icon), in host-local points, resolved the way Blink lays them out
 // (calc() in float, offsets and sizes as LayoutUnits = 1/64 px truncated toward zero, text widths ceiled to 1/64).
@@ -275,7 +275,7 @@ enum AWCSliderLayout {
                 let bottom = pos(pct, -thumbInline / 2, railH)
                 box = AWCSliderRect(x: rtl ? railW - half - ml - thumbBlock : half + ml, y: railH - bottom - thumbInline, width: thumbBlock, height: thumbInline)
             }
-            // The pressing class follows pressingThumb alone; the knob morph is off while disabled (md-slider.css).
+            // The pressing class follows pressingThumb alone; the knob morph is off while disabled (awc-slider.css).
             let pressingClass = s.pressingThumb == which, pressing = pressingClass && !s.disabled
             // The press morph: 2 px wide, 1.05 × tall (short2 / standard easing both ways).
             var kw = !pressing ? box.width : !vertical ? 2 : thumbBlock * 1.05

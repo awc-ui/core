@@ -1,9 +1,9 @@
 {
-  "tag": "md-sub-menu-item",
+  "tag": "awc-sub-menu-item",
   "title": "Sub Menu Item",
   "slug": "sub-menu-item",
   "category": "Navigation",
-  "subComponentOf": "md-menu",
+  "subComponentOf": "awc-menu",
   "storyId": null,
   "props": [
     {
@@ -129,7 +129,7 @@
   ],
   "cssCustomProps": [],
   "dependencies": [
-    "md-ripple"
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

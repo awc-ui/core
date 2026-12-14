@@ -10,7 +10,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.sign
 
-// The interaction half of md-bar-chart, platform-neutral: bar-chart.ts (BarChartEngine hover / polar spotlight /
+// The interaction half of awc-bar-chart, platform-neutral: bar-chart.ts (BarChartEngine hover / polar spotlight /
 // dwell tooltip / bar click / legend self-toggle / hover re-resolve on render) plus the host (keyboard cursor and
 // bar activation, live region, zoom window, drag band, pan, event payloads).
 
@@ -45,7 +45,7 @@ class ChartBarInteraction : ChartPlotInteraction {
     var valueFormatter: (Double) -> String = { jsNumberString(it) }
     var formatters = ChartFormatters()
     var renderer: ((ChartTooltipContext) -> ChartTooltipContent)? = null
-    /** Opts a series with no reading at the hovered x into a tooltip row (the charts pass `valueFormatter`; md-sparkline passes none). */
+    /** Opts a series with no reading at the hovered x into a tooltip row (the charts pass `valueFormatter`; awc-sparkline passes none). */
     var missingFormatter: ((Double?) -> String)? = null
     var locale = ""
     var labelPoint = "%x%: %values%"

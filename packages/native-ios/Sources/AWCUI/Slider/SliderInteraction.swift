@@ -1,6 +1,6 @@
 import Foundation
 
-// md-slider's value model and interaction, platform-neutral: the component (md-slider.tsx: live vs committed
+// awc-slider's value model and interaction, platform-neutral: the component (awc-slider.tsx: live vs committed
 // values, controlled mode, range push and hand-over, the rail gestures for range / vertical, event details and
 // order) and the native <input type=range> it embeds for the single horizontal slider and for every keyboard
 // step (Blink: decimal step snapping, the page step, reading-direction arrows, the 16 px hidden thumb a press
@@ -24,7 +24,7 @@ private func awcDecString(_ d: Decimal) -> String {
     return s == "-0" ? "0" : s
 }
 
-/// md-slider's host properties as the component reads them (one render's worth).
+/// awc-slider's host properties as the component reads them (one render's worth).
 struct AWCSliderProps: Equatable {
     var min = 0.0, max = 100.0, step = 1.0, value = 50.0, valueStart = 0.0, valueEnd = 100.0
     var disabled = false, variant = "standard", range = false, stops = false, size = "xs", orientation = "horizontal"

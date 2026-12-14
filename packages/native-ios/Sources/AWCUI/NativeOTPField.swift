@@ -1,7 +1,7 @@
 import SwiftUI
 import QuartzCore
 
-// md-otp-field: one real native text input per character (SwiftUI on AppKit / UIKit inputs), the source's single
+// awc-otp-field: one real native text input per character (SwiftUI on AppKit / UIKit inputs), the source's single
 // sanitizing pipeline (strip whitespace → transform → validation-type filter → clamp) for typing, paste, autofill and
 // programmatic writes, the contiguous value model, per-cell Tab stops, completion / auto-submit, and form validity.
 
@@ -25,7 +25,7 @@ public struct AWCOTPFieldAppearance: Equatable, Sendable {
               focusColor: o.focusColor ?? focusColor, fontSize: o.fontSize ?? fontSize, outlineColor: o.outlineColor ?? outlineColor)
     }
 }
-/// Typed counterparts of md-otp-field's `::part()` rules (cells, cell, separator, supporting-text). Part values come from the
+/// Typed counterparts of awc-otp-field's `::part()` rules (cells, cell, separator, supporting-text). Part values come from the
 /// outer tree, so they win over the hooks and every internal rule (focus, error, hover, read-only, disabled), as `::part()`
 /// declarations do. Colours are #RRGGBB or #RRGGBBAA; lengths are px (points on SwiftUI).
 public struct AWCOTPFieldPartAppearance: Equatable, Sendable {
@@ -95,17 +95,17 @@ private struct AWCOTPFieldControllerModifier: ViewModifier {
     func body(content: Content) -> some View { var c = controllers; c[id ?? ""] = controller; return content.environment(\.awcOTPFieldControllers, c) }
 }
 public extension View {
-    /// md-otp-field hook values for descendant OTP fields, or for the one with node id `id`.
+    /// awc-otp-field hook values for descendant OTP fields, or for the one with node id `id`.
     func awcOTPFieldAppearance(_ value: AWCOTPFieldAppearance, for id: String? = nil) -> some View { modifier(AWCOTPFieldAppearanceModifier(value: value, id: id)) }
     /// Attaches `controller` to the OTP field with node id `id` (every descendant OTP field without an id).
     func awcOTPFieldController(_ controller: AWCOTPFieldController, for id: String? = nil) -> some View { modifier(AWCOTPFieldControllerModifier(controller: controller, id: id)) }
-    /// md-otp-field `::part()` values for descendant OTP fields, or for the one with node id `id`.
+    /// awc-otp-field `::part()` values for descendant OTP fields, or for the one with node id `id`.
     func awcOTPFieldPartAppearance(_ value: AWCOTPFieldPartAppearance, for id: String? = nil) -> some View { modifier(AWCOTPFieldPartAppearanceModifier(value: value, id: id)) }
 }
 
 // MARK: Methods
 
-/// Native counterparts of md-otp-field's methods: setFocus, clear, getValidity, setCustomValidity, checkValidity, reportValidity.
+/// Native counterparts of awc-otp-field's methods: setFocus, clear, getValidity, setCustomValidity, checkValidity, reportValidity.
 @MainActor public final class AWCOTPFieldController {
     weak var runtime: AWCOTPFieldRuntime?
     public init() {}
@@ -307,7 +307,7 @@ struct AWCNativeOTPField: View {
         return hasError && !alt.isEmpty ? alt : model.supportingText
     }
 
-    // Tokens and density-tapered metrics (md-otp-field.css §1).
+    // Tokens and density-tapered metrics (awc-otp-field.css §1).
     private func color(_ name: String, _ fallback: String) -> String { awcFieldColor(theme.tokens["--md-sys-color-" + name]) ?? fallback }
     private func length(_ name: String) -> Double? { theme.tokens[name].flatMap { Double($0.replacingOccurrences(of: "px", with: "").trimmingCharacters(in: .whitespaces)) } }
     private var cellWidth: Double { appearance.cellWidth ?? max(32, 48 + scale * 4) }
@@ -337,7 +337,7 @@ struct AWCNativeOTPField: View {
         // iOS: a touch never hovers (the host's pointer state keeps a touch's last location); only a hovering pointer does.
         return rt.hoverIndex == i
     }
-    /// The cell's border (colour, width) — resting / hover / focus / error / read-only / disabled (md-otp-field.css §3–6).
+    /// The cell's border (colour, width) — resting / hover / focus / error / read-only / disabled (awc-otp-field.css §3–6).
     private func border(_ i: Int, focusedOverride: Bool? = nil) -> (String, Double) {
         let (color, width) = stateBorder(i, focusedOverride: focusedOverride)
         return (parts.cellBorderColor ?? color, parts.cellBorderWidth ?? width)   // ::part(cell) wins over every state rule
@@ -713,7 +713,7 @@ struct AWCNativeOTPField: View {
         }
         .fixedSize()
         .allowsHitTesting(!disabled)
-        .awcInspect(nodeID: node.id, name: "md-otp-field") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-otp-field") { _ in
             ["value": .string(rt.value), "focused": .bool(rt.focusedIndex != nil), "focusedIndex": rt.focusedIndex.map { .number(Double($0)) } ?? .null,
              "validationMessage": .string(validationMessage), "valid": .bool(validity.valid), "error": .bool(hasError)]
         }

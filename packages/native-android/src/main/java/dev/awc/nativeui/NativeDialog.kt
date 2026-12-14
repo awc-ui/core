@@ -132,7 +132,7 @@ internal class NativeDialogState(id: String) {
 }
 
 /**
- * md-dialog: basic (centred alertdialog over a scrim) and fullscreen (dialog filling the viewport), hosted by the
+ * awc-dialog: basic (centred alertdialog over a scrim) and fullscreen (dialog filling the viewport), hosted by the
  * nearest [AWCModalScope] (or an implicit one). Events: mdOpen/mdClose on every open change; a user dismissal
  * (Escape, back, enabled scrim, close button, fallback Cancel) emits mdCancel then mdClose; the fallback OK and
  * `close()` emit mdClose only. All payloads are null.
@@ -244,7 +244,7 @@ private fun DialogShell(m: AWCDialogModel, s: NativeDialogState, session: AWCMod
             "focusVisible" to (s.cancel.isFocusVisible || s.ok.isFocusVisible || (s.closeFocused && s.closeVisible))) }
         SideEffect { inspector(id, values) }
     }
-    Box(Modifier.fillMaxSize().inspectAWCNode(inspection, "", "md-dialog")) {
+    Box(Modifier.fillMaxSize().inspectAWCNode(inspection, "", "awc-dialog")) {
         if (!fullscreen) {
             // forced-colors: the UA forces the scrim's background to Canvas keeping its alpha.
             val forcedScrim = awcForcedColors()?.let { f -> awcColor(f.canvasKeepingAlphaOf(part(AWCDialogPart.Scrim).background ?: appearance.scrimColor ?: "#00000052"), Color.Black) }
@@ -488,12 +488,12 @@ private fun DialogActions(m: AWCDialogModel, s: NativeDialogState, d: Double, sl
         DisposableEffect(Unit) { s.fallbackActions = true; onDispose { s.fallbackActions = false } }
         Box(Modifier.inspectAWCNode(inspection, "cancel-button", "cancel-button")) {
             AWCButtonFocusScope(s.cancel, { s.cancelFocused = it }) {
-                AWCComponent("md-button", mapOf("variant" to "text", "label" to m.label("cancel")), onEvent = { n, _ -> if (n == "mdClick") dismiss(true) })
+                AWCComponent("awc-button", mapOf("variant" to "text", "label" to m.label("cancel")), onEvent = { n, _ -> if (n == "mdClick") dismiss(true) })
             }
         }
         Box(Modifier.inspectAWCNode(inspection, "ok-button", "ok-button")) {
             AWCButtonFocusScope(s.ok, { s.okFocused = it }) {
-                AWCComponent("md-button", mapOf("variant" to "filled", "label" to m.label("ok")), onEvent = { n, _ -> if (n == "mdClick") dismiss(false) })
+                AWCComponent("awc-button", mapOf("variant" to "filled", "label" to m.label("ok")), onEvent = { n, _ -> if (n == "mdClick") dismiss(false) })
             }
         }
     }
@@ -563,10 +563,10 @@ private fun DialogCloseButton(label: String, s: NativeDialogState, p: AWCModalPa
 
 /**
  * The parity renderer presents in the nearest [AWCModalScope] (viewport, owner stack, focus trap, key routing). Outside
- * one, `md-dialog` keeps the previous presentation (platform dialog window, preview capture), so hosts that have not
+ * one, `awc-dialog` keeps the previous presentation (platform dialog window, preview capture), so hosts that have not
  * installed a modal scope are unchanged.
  */
 @Composable
 internal fun NativeDialog(p: Props, onEvent: EventSink, slot: Slot?) {
-    if (LocalAWCModalSession.current != null) NativeDialogRenderer(p, onEvent, slot) else OverlayComponent("md-dialog", p, onEvent, slot)
+    if (LocalAWCModalSession.current != null) NativeDialogRenderer(p, onEvent, slot) else OverlayComponent("awc-dialog", p, onEvent, slot)
 }

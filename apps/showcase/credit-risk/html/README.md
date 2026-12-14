@@ -58,7 +58,7 @@ the whole book for the client script to page and sort through without
 refetching anything or bundling the fixture.
 
 `pnpm verify:showcase-parity` at the repo root is what keeps that true — it
-diffs every screen's text and `md-*` census against React.
+diffs every screen's text and `awc-*` census against React.
 
 **JavaScript only adds behaviour.** The client bundle carries the dock and four
 progressive enhancements — sorting and paging, the watchlist filters, the

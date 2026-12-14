@@ -59,7 +59,7 @@ export function InvestScreen() {
   /* The ticket's instrument defaults to the largest holding — the one a reader
      is most likely to act on, and never an empty select. */
   const [instrumentId, setInstrumentId] = useState(holdings[0]?.instrument.id ?? '');
-  /* A number, for the same reason as the exchange amount: `md-number-field`
+  /* A number, for the same reason as the exchange amount: `awc-number-field`
      emits one already parsed, and `null` is empty rather than zero. */
   const [quantity, setQuantity] = useState<number | null>(1);
   const [placed, setPlaced] = useState(false);
@@ -163,24 +163,24 @@ export function InvestScreen() {
 
       <Panel title={t('banking.panel.tradeTicket')}>
         <div className="stack form-stack">
-          <md-select
+          <awc-select
             ref={pickerRef}
             label={t('banking.table.name')}
             value={instrumentId}
           >
             {holdings.map((h) => (
-              <md-select-option
+              <awc-select-option
                 key={h.instrument.id}
                 value={h.instrument.id}
                 label={`${h.instrument.ticker} — ${h.instrument.name}`}
               />
             ))}
-          </md-select>
+          </awc-select>
 
           {/* No `format-options` here: a quantity is a bare count of units,
               and a crypto holding is fractional to four places, so the field
               formats as a plain number rather than as money. */}
-          <md-number-field
+          <awc-number-field
             ref={quantityRef}
             label={t('banking.table.quantity')}
             value={quantity}
@@ -215,24 +215,24 @@ export function InvestScreen() {
           ) : null}
 
           <div className="row">
-            <md-tooltip text={reason ?? ''} disabled={reason === null || undefined}>
-              <md-button
+            <awc-tooltip text={reason ?? ''} disabled={reason === null || undefined}>
+              <awc-button
                 variant="filled"
                 icon="trending_up"
                 soft-disabled={reason !== null || placed || undefined}
                 onClick={() => setPlaced(true)}
               >
                 {t('banking.action.buy')}
-              </md-button>
-            </md-tooltip>
-            <md-button
+              </awc-button>
+            </awc-tooltip>
+            <awc-button
               variant="tonal"
               icon="trending_down"
               soft-disabled={reason !== null || placed || undefined}
               onClick={() => setPlaced(true)}
             >
               {t('banking.action.sell')}
-            </md-button>
+            </awc-button>
             {placed ? <span className="muted">{t('banking.msg.tradePlaced')}</span> : null}
           </div>
         </div>
@@ -256,13 +256,13 @@ export function InvestScreen() {
            * CSS: rendering both and hiding one would leave a 1040px table in
            * every phone's accessibility tree.
            */
-          <md-list
+          <awc-list
             label={t('banking.panel.holdings')}
             interaction-mode="navigation"
             list-style="segmented"
           >
             {holdings.map((h) => (
-              <md-list-item
+              <awc-list-item
                 key={h.instrument.id}
                 type="link"
                 href={withBase(route.instrument(h.instrument.id))}
@@ -274,72 +274,72 @@ export function InvestScreen() {
                 lines="3"
               >
                 <span slot="leading">
-                  <md-avatar initials={h.instrument.initials} size="small" />
+                  <awc-avatar initials={h.instrument.initials} size="small" />
                 </span>
                 <span slot="trailing" className="account-row__figures">
                   <Money value={h.marketValueEur} />
                   <Signed value={h.unrealisedPlPct} kind="percent" />
                 </span>
-              </md-list-item>
+              </awc-list-item>
             ))}
-          </md-list>
+          </awc-list>
         ) : (
-          <md-table-container variant="outlined" class="table-host">
-            <md-table
+          <awc-table-container variant="outlined" class="table-host">
+            <awc-table
               label={t('banking.panel.holdings')}
               column-template={layout.columns}
               min-width={layout.minWidth}
               keep-height="false"
               striped
             >
-              <md-table-head>
-                <md-table-row rowgroup="head">
-                  <md-table-cell head scope="col">{t('banking.table.ticker')}</md-table-cell>
-                  <md-table-cell head scope="col">{t('banking.table.name')}</md-table-cell>
-                  <md-table-cell head scope="col">{t('banking.table.kind')}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>{t('banking.table.quantity')}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>{t('banking.table.price')}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>{t('banking.table.value')}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>{t('banking.table.pl')}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>{t('banking.table.plPct')}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>{t('banking.table.allocation')}</md-table-cell>
-                </md-table-row>
-              </md-table-head>
-              <md-table-body>
+              <awc-table-head>
+                <awc-table-row rowgroup="head">
+                  <awc-table-cell head scope="col">{t('banking.table.ticker')}</awc-table-cell>
+                  <awc-table-cell head scope="col">{t('banking.table.name')}</awc-table-cell>
+                  <awc-table-cell head scope="col">{t('banking.table.kind')}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>{t('banking.table.quantity')}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>{t('banking.table.price')}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>{t('banking.table.value')}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>{t('banking.table.pl')}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>{t('banking.table.plPct')}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>{t('banking.table.allocation')}</awc-table-cell>
+                </awc-table-row>
+              </awc-table-head>
+              <awc-table-body>
                 {holdings.map((h) => (
-                  <md-table-row key={h.instrument.id} value={h.instrument.id}>
-                    <md-table-cell>
+                  <awc-table-row key={h.instrument.id} value={h.instrument.id}>
+                    <awc-table-cell>
                       <Drill href={withBase(route.instrument(h.instrument.id))}>
                         <span className="strong">{h.instrument.ticker}</span>
                       </Drill>
-                    </md-table-cell>
-                    <md-table-cell>{h.instrument.name}</md-table-cell>
-                    <md-table-cell>
+                    </awc-table-cell>
+                    <awc-table-cell>{h.instrument.name}</awc-table-cell>
+                    <awc-table-cell>
                       <InstrumentKindChip kind={h.instrument.kind} />
-                    </md-table-cell>
-                    <md-table-cell numeric>
+                    </awc-table-cell>
+                    <awc-table-cell numeric>
                       <Num value={h.quantity} digits={h.instrument.kind === 'crypto' ? 4 : 2} />
-                    </md-table-cell>
-                    <md-table-cell numeric>
+                    </awc-table-cell>
+                    <awc-table-cell numeric>
                       <Money value={h.instrument.priceEur} />
-                    </md-table-cell>
-                    <md-table-cell numeric>
+                    </awc-table-cell>
+                    <awc-table-cell numeric>
                       <Money value={h.marketValueEur} compact />
-                    </md-table-cell>
-                    <md-table-cell numeric>
+                    </awc-table-cell>
+                    <awc-table-cell numeric>
                       <Signed value={h.unrealisedPlEur} compact />
-                    </md-table-cell>
-                    <md-table-cell numeric>
+                    </awc-table-cell>
+                    <awc-table-cell numeric>
                       <Signed value={h.unrealisedPlPct} kind="percent" />
-                    </md-table-cell>
-                    <md-table-cell numeric>
+                    </awc-table-cell>
+                    <awc-table-cell numeric>
                       <Percent value={h.allocation} digits={1} />
-                    </md-table-cell>
-                  </md-table-row>
+                    </awc-table-cell>
+                  </awc-table-row>
                 ))}
-              </md-table-body>
-            </md-table>
-          </md-table-container>
+              </awc-table-body>
+            </awc-table>
+          </awc-table-container>
         )}
       </Panel>
 
@@ -348,13 +348,13 @@ export function InvestScreen() {
           {watchlist.length === 0 ? (
             <EmptyState message={t('banking.empty.watchlist')} />
           ) : (
-            <md-list
+            <awc-list
               label={t('banking.panel.watchlist')}
               interaction-mode="navigation"
               list-style="segmented"
             >
               {watchlist.map((instrument) => (
-                <md-list-item
+                <awc-list-item
                   key={instrument.id}
                   type="link"
                   href={withBase(route.instrument(instrument.id))}
@@ -364,15 +364,15 @@ export function InvestScreen() {
                   lines="3"
                 >
                   <span slot="leading">
-                    <md-avatar initials={instrument.initials} size="small" />
+                    <awc-avatar initials={instrument.initials} size="small" />
                   </span>
                   <span slot="trailing" className="account-row__figures">
                     <Money value={instrument.priceEur} />
                     <Signed value={instrument.dayChangePct} kind="percent" />
                   </span>
-                </md-list-item>
+                </awc-list-item>
               ))}
-            </md-list>
+            </awc-list>
           )}
         </Panel>
 
@@ -380,13 +380,13 @@ export function InvestScreen() {
           {trades.length === 0 ? (
             <EmptyState message={t('banking.empty.trades')} />
           ) : (
-            <md-list
+            <awc-list
               label={t('banking.panel.tradeHistory')}
               interaction-mode="multi-action"
               list-style="segmented"
             >
               {trades.map((trade) => (
-                <md-list-item
+                <awc-list-item
                   key={trade.id}
                   headline={trade.instrumentId}
                   overline={t.formatDate(trade.date, 'medium')}
@@ -398,9 +398,9 @@ export function InvestScreen() {
                     <TradeStatusChip status={trade.status} />
                     <Money value={trade.amountEur} />
                   </span>
-                </md-list-item>
+                </awc-list-item>
               ))}
-            </md-list>
+            </awc-list>
           )}
         </Panel>
       </div>

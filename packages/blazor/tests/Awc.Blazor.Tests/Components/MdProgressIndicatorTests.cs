@@ -29,7 +29,7 @@ public sealed class MdProgressIndicatorTests : BunitContext
         });
 
         var shell = indicator.Find("awc-shell");
-        Assert.Equal("md-progress-indicator", shell.GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-progress-indicator", shell.GetAttribute("data-awc-kind"));
         var attach = shell.GetAttribute("data-awc-attach");
         Assert.NotEmpty(attach!);
 

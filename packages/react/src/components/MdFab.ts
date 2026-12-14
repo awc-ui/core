@@ -10,17 +10,17 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdFabCustomEvent } from "@awc-ui/core";
+import type { AwcFabCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdFab as MdFabElement, defineCustomElement as defineMdFab } from "@awc-ui/core/dist/components/md-fab.js";
+import { AwcFab as AwcFabElement, defineCustomElement as defineAwcFab } from "@awc-ui/core/dist/components/awc-fab.js";
 
-export type MdFabEvents = { onMdClick: EventName<MdFabCustomEvent<MouseEvent>> };
+export type MdFabEvents = { onMdClick: EventName<AwcFabCustomEvent<MouseEvent>> };
 
-export const MdFab: StencilReactComponent<MdFabElement, MdFabEvents, Components.MdFab> = /*@__PURE__*/ createComponent<MdFabElement, MdFabEvents, Components.MdFab>({
-    tagName: 'md-fab',
-    elementClass: MdFabElement,
+export const MdFab: StencilReactComponent<AwcFabElement, MdFabEvents, Components.AwcFab> = /*@__PURE__*/ createComponent<AwcFabElement, MdFabEvents, Components.AwcFab>({
+    tagName: 'awc-fab',
+    elementClass: AwcFabElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: { onMdClick: 'mdClick' } as MdFabEvents,
-    defineCustomElement: defineMdFab
+    defineCustomElement: defineAwcFab
 });

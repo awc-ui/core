@@ -1,8 +1,8 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// md-number-field's five typed hooks and its retained property updates. Field order follows the native initializers
+// awc-number-field's five typed hooks and its retained property updates. Field order follows the native initializers
 // (Swift requires labelled arguments in order). Lengths are px (points on SwiftUI, dp on Android); colours #RRGGBB or
-// #RRGGBBAA. The md-text-field hooks pass through to the inner field (its own registry entry styles them).
+// #RRGGBBAA. The awc-text-field hooks pass through to the inner field (its own registry entry styles them).
 const nf = (name, label, suffix, kind) => appearanceField('number-field', name, label, suffix, kind);
 export const NUMBER_FIELD_APPEARANCE_FIELDS = Object.freeze([
   nf('width', 'Width', 'width', 'length'),
@@ -30,7 +30,7 @@ function formatOptions(value) {
   return keys.length <= 32 && keys.every(k => typeof k === 'string' && /^[a-zA-Z]{1,40}$/.test(k) && Object.hasOwn(Object.getOwnPropertyDescriptor(value, k), 'value')
     && (text(value[k]) || finite(value[k]) || typeof value[k] === 'boolean'));
 }
-/** True when `value` is a valid retained update of md-number-field `key` (the source property types). */
+/** True when `value` is a valid retained update of awc-number-field `key` (the source property types). */
 export function validNumberFieldUpdate(key, value) {
   if (BOOLEANS.has(key)) return typeof value === 'boolean';
   switch (key) {

@@ -4,36 +4,36 @@ import { html } from 'lit';
 import { t } from '../i18n';
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   play() helpers — testing-library can't cross shadow roots, and md-list rows
-   are slotted in the LIGHT DOM (direct children of md-list), so interactions
+   play() helpers — testing-library can't cross shadow roots, and awc-list rows
+   are slotted in the LIGHT DOM (direct children of awc-list), so interactions
    address the real elements directly. getMdList first awaits hydration: the
    roving tabindex and the reflected ARIA / selected state only exist once the
    `.hydrated` class lands.
    ═══════════════════════════════════════════════════════════════════════════ */
 const getMdList = async (canvasElement: HTMLElement): Promise<HTMLElement> => {
-  const list = canvasElement.querySelector('md-list') as HTMLElement;
+  const list = canvasElement.querySelector('awc-list') as HTMLElement;
   await waitFor(() => expect(list.classList.contains('hydrated')).toBe(true));
   return list;
 };
 /** Direct-child rows only — excludes interleaved dividers AND nested expanded-content rows. */
 const rowsOf = (list: HTMLElement): HTMLElement[] =>
-  Array.from(list.querySelectorAll(':scope > md-list-item'));
+  Array.from(list.querySelectorAll(':scope > awc-list-item'));
 const selectedRows = (list: HTMLElement): NodeListOf<HTMLElement> =>
-  list.querySelectorAll(':scope > md-list-item[aria-selected="true"]');
+  list.querySelectorAll(':scope > awc-list-item[aria-selected="true"]');
 const onlySelectedHeadline = (list: HTMLElement): string | null =>
   (
-    list.querySelector(':scope > md-list-item[aria-selected="true"]') as HTMLElement | null
+    list.querySelector(':scope > awc-list-item[aria-selected="true"]') as HTMLElement | null
   )?.getAttribute('headline') ?? null;
 /**
- * A row can only be *selected* once md-list has (a) hydrated it and
+ * A row can only be *selected* once awc-list has (a) hydrated it and
  * (b) propagated `selection-mode` down to it. That propagation runs in
- * md-list's `componentDidLoad` (AFTER the row's own hydration) and, in the
+ * awc-list's `componentDidLoad` (AFTER the row's own hydration) and, in the
  * same render, flips the row to `role="option"` while wiring its host
  * `onClick` handler. A *preselected* row already reports `aria-selected="true"`
  * from its `selected` attribute alone — before propagation — so the
  * "preselected" checks do NOT prove the rows are interactive yet. Clicking a
  * row before that interactive render lands is a silent no-op (no handler → no
- * `mdItemClick` → md-list never runs `activateItem`), so selection never flips
+ * `mdItemClick` → awc-list never runs `activateItem`), so selection never flips
  * and the row's `aria-selected` is stuck at `"false"`. Gate every selection
  * click on this readiness fingerprint so the click can never be dropped.
  */
@@ -44,7 +44,7 @@ const rowSelectionReady = async (row: HTMLElement): Promise<void> => {
   });
 };
 const tabbableRow = (list: HTMLElement): HTMLElement | null =>
-  list.querySelector(':scope > md-list-item[tabindex="0"]');
+  list.querySelector(':scope > awc-list-item[tabindex="0"]');
 const key = (target: Element, k: string) =>
   target.dispatchEvent(new KeyboardEvent('keydown', { key: k, bubbles: true, composed: true }));
 
@@ -84,7 +84,7 @@ const grid = (children: unknown) => html`
 
 const meta: Meta = {
   title: 'Containment/List',
-  component: 'md-list',
+  component: 'awc-list',
   tags: ['autodocs'],
   parameters: {
     /* List rows truncate (min-inline-size: 0), so under Storybook's global
@@ -162,7 +162,7 @@ type Story = StoryObj;
    ═══════════════════════════════════════════════════════════════════════════ */
 export const Playground: Story = {
   render: (args, { globals }) => html`
-    <md-list
+    <awc-list
       style="max-inline-size: 380px;"
       list-style=${args.listStyle}
       selection-mode=${args.selectionMode}
@@ -171,36 +171,36 @@ export const Playground: Story = {
       label=${args.label || t(globals.locale, 'list.playgroundList')}
       role-override=${args.roleOverride}
     >
-      <md-list-item
+      <awc-list-item
         type="button"
         headline=${t(globals.locale, 'list.inbox')}
         supporting-text=${t(globals.locale, 'list.inbox12New')}
         leading-icon="inbox"
         trailing-supporting-text="24"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline=${t(globals.locale, 'list.starred')}
         supporting-text=${t(globals.locale, 'list.markedImportant')}
         leading-icon="star"
         trailing-supporting-text="3"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline=${t(globals.locale, 'list.drafts')}
         supporting-text=${t(globals.locale, 'list.draftsResume')}
         leading-icon="drafts"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline=${t(globals.locale, 'list.sent')}
         supporting-text=${t(globals.locale, 'list.sentOutgoing')}
         leading-icon="send"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -213,22 +213,22 @@ export const ListStyles: Story = {
       <div>
         ${sectionLabel('Standard (default)')}
         ${caption('Shared rounded chassis, no gap. Interleave dividers for separators.')}
-        <md-list list-style="standard">
-          <md-list-item type="button" headline=${t(globals.locale, 'list.profile')} leading-icon="person"></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item type="button" headline=${t(globals.locale, 'list.privacy')} leading-icon="lock"></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item type="button" headline=${t(globals.locale, 'list.signOut')} leading-icon="logout"></md-list-item>
-        </md-list>
+        <awc-list list-style="standard">
+          <awc-list-item type="button" headline=${t(globals.locale, 'list.profile')} leading-icon="person"></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item type="button" headline=${t(globals.locale, 'list.privacy')} leading-icon="lock"></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item type="button" headline=${t(globals.locale, 'list.signOut')} leading-icon="logout"></awc-list-item>
+        </awc-list>
       </div>
       <div>
         ${sectionLabel('Segmented')}
         ${caption('Separated rounded tiles with a 2 px gap — each row reads as its own affordance.')}
-        <md-list list-style="segmented">
-          <md-list-item type="button" headline=${t(globals.locale, 'list.photos')} leading-icon="photo" trailing-supporting-text="128"></md-list-item>
-          <md-list-item type="button" headline=${t(globals.locale, 'list.videos')} leading-icon="videocam" trailing-supporting-text="42"></md-list-item>
-          <md-list-item type="button" headline=${t(globals.locale, 'list.music')} leading-icon="music_note" trailing-supporting-text="256"></md-list-item>
-        </md-list>
+        <awc-list list-style="segmented">
+          <awc-list-item type="button" headline=${t(globals.locale, 'list.photos')} leading-icon="photo" trailing-supporting-text="128"></awc-list-item>
+          <awc-list-item type="button" headline=${t(globals.locale, 'list.videos')} leading-icon="videocam" trailing-supporting-text="42"></awc-list-item>
+          <awc-list-item type="button" headline=${t(globals.locale, 'list.music')} leading-icon="music_note" trailing-supporting-text="256"></awc-list-item>
+        </awc-list>
       </div>
     `)}
   `,
@@ -240,55 +240,55 @@ export const ListStyles: Story = {
 export const OneLine: Story = {
   render: () => html`
     ${caption('Single headline row, 56 dp minimum height.')}
-    <md-list style="max-inline-size: 380px;">
-      <md-list-item type="button" headline="Plain label"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline="With leading icon" leading-icon="person"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline="With trailing icon" trailing-icon="chevron_right"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+    <awc-list style="max-inline-size: 380px;">
+      <awc-list-item type="button" headline="Plain label"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline="With leading icon" leading-icon="person"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline="With trailing icon" trailing-icon="chevron_right"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline="With trailing supporting text"
         leading-icon="notifications"
         trailing-supporting-text="99+"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
   `,
 };
 
 export const TwoLine: Story = {
   render: () => html`
     ${caption('Auto-promotes to 2-line (72 dp) when an overline OR supporting text is present.')}
-    <md-list style="max-inline-size: 400px;">
-      <md-list-item
+    <awc-list style="max-inline-size: 400px;">
+      <awc-list-item
         type="button"
         headline="Headline + supporting"
         supporting-text="Supporting text on the second line"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline="With leading icon"
         supporting-text="Auto-promotes to 2-line"
         leading-icon="inbox"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline="Overline-only also 2-line"
         overline="OVERLINE"
         leading-icon="label"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline="Full configuration"
         supporting-text="Headline + supporting + trailing meta"
         leading-icon="star"
         trailing-supporting-text="5 min ago"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -298,8 +298,8 @@ export const ThreeLine: Story = {
        see the comment there for the full rationale. */
     const syncCheckboxes = (e: Event) => {
       const list = e.currentTarget as HTMLElement;
-      list.querySelectorAll('md-list-item').forEach(item => {
-        const cb = item.querySelector('md-checkbox') as (HTMLElement & { checked: boolean }) | null;
+      list.querySelectorAll('awc-list-item').forEach(item => {
+        const cb = item.querySelector('awc-checkbox') as (HTMLElement & { checked: boolean }) | null;
         if (cb) cb.checked = (item as unknown as { selected: boolean }).selected;
       });
     };
@@ -310,38 +310,38 @@ export const ThreeLine: Story = {
 
     <!-- ─── 1. Icon leading — classic 3-line row ─────────────────────────── -->
     ${sectionLabel('1. Icon leading — overline + headline + supporting')}
-    <md-list style="max-inline-size: 480px; margin-block-end: 24px;">
-      <md-list-item
+    <awc-list style="max-inline-size: 480px; margin-block-end: 24px;">
+      <awc-list-item
         type="button"
         overline="CATEGORY"
         headline="Three-line row"
         supporting-text="Long supporting text describing the row in detail across multiple lines"
         leading-icon="article"
         trailing-icon="chevron_right"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         overline="NEWS"
         headline="Breaking: Major event"
         supporting-text="Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna."
         leading-icon="newspaper"
         trailing-supporting-text="2h ago"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         overline="UPDATE"
         headline="System notification"
         supporting-text="Your device was updated successfully and all features are now available."
         leading-icon="system_update"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
 
     <!-- ─── 2. Avatar leading — inbox / contacts pattern ──────────────────── -->
     ${sectionLabel('2. Avatar leading — inbox / contacts pattern')}
-    <md-list style="max-inline-size: 480px; margin-block-end: 24px;" label="Inbox">
-      <md-list-item
+    <awc-list style="max-inline-size: 480px; margin-block-end: 24px;" label="Inbox">
+      <awc-list-item
         type="button"
         overline="UNREAD"
         headline="Amelia Hart"
@@ -350,18 +350,18 @@ export const ThreeLine: Story = {
         leading-avatar-alt="Amelia Hart"
         trailing-supporting-text="9:14 AM"
         trailing-icon="circle"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         overline="STARRED"
         headline="Marcus Tan"
         supporting-text="Shipping reminder: please verify the EU customs declaration before Friday's release so we don't slip the launch window."
         leading-avatar-label="MT"
         trailing-supporting-text="Mon"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         overline="REPLIED"
         headline="Priya Iyer"
@@ -369,13 +369,13 @@ export const ThreeLine: Story = {
         leading-avatar="https://i.pravatar.cc/80?img=47"
         leading-avatar-alt="Priya Iyer"
         trailing-supporting-text="Fri"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
 
     <!-- ─── 3. Image leading — article / media row ────────────────────────── -->
     ${sectionLabel('3. Image leading (56px) — article / media row')}
-    <md-list style="max-inline-size: 480px; margin-block-end: 24px;">
-      <md-list-item
+    <awc-list style="max-inline-size: 480px; margin-block-end: 24px;">
+      <awc-list-item
         type="button"
         overline="ARTICLE · 6 MIN READ"
         headline="Building accessible web components"
@@ -383,9 +383,9 @@ export const ThreeLine: Story = {
         leading-image="https://picsum.photos/seed/article1/80/80"
         leading-image-alt="Decorative cover for an accessibility article"
         trailing-icon="bookmark_border"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         overline="GUIDE"
         headline="Designing for variable density"
@@ -393,13 +393,13 @@ export const ThreeLine: Story = {
         leading-image="https://picsum.photos/seed/article2/80/80"
         leading-image-alt=""
         trailing-icon="bookmark"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
 
     <!-- ─── 4. Video leading — bumped 12px top padding ────────────────────── -->
     ${sectionLabel('4. Video leading (100×56px) — top padding bumps to 12px')}
-    <md-list style="max-inline-size: 480px; margin-block-end: 24px;">
-      <md-list-item
+    <awc-list style="max-inline-size: 480px; margin-block-end: 24px;">
+      <awc-list-item
         type="button"
         overline="0:10 · TUTORIAL"
         headline="Setting up your workspace"
@@ -417,9 +417,9 @@ export const ThreeLine: Story = {
         >
           <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
         </video>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         overline="0:52 · DEMO"
         headline="What's new in version 4"
@@ -437,74 +437,74 @@ export const ThreeLine: Story = {
         >
           <source src="https://media.w3.org/2010/05/sintel/trailer.mp4" type="video/mp4">
         </video>
-      </md-list-item>
-    </md-list>
+      </awc-list-item>
+    </awc-list>
 
     <!-- ─── 5. Long supporting-text — clamps to 2 visible lines + ellipsis ── -->
     ${sectionLabel('5. Long supporting-text — clamps to 2 lines with ellipsis')}
-    <md-list style="max-inline-size: 480px; margin-block-end: 24px;">
-      <md-list-item
+    <awc-list style="max-inline-size: 480px; margin-block-end: 24px;">
+      <awc-list-item
         type="button"
         overline="POLICY"
         headline="Privacy &amp; data handling"
         supporting-text="We collect minimal data, store it encrypted at rest with AES-256, never share it with third parties without your explicit consent, and you can request a full export or deletion at any moment from the settings panel — this entire paragraph is here to demonstrate the 2-line clamp + ellipsis behavior in three-line rows."
         leading-icon="shield"
         trailing-icon="chevron_right"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         overline="LEGAL"
         headline="Terms of service"
         supporting-text="By continuing to use this product you agree to the latest terms — please skim before activation, the highlights are called out in the changelog."
         leading-icon="gavel"
         trailing-icon="chevron_right"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
 
     <!-- ─── 6. Multi-select 3-line — preferences / subscriptions ──────────── -->
     ${sectionLabel('6. Multi-select 3-line — preferences / subscriptions')}
-    <md-list
+    <awc-list
       style="max-inline-size: 480px; margin-block-end: 24px;"
       selection-mode="multi-select"
       label="Subscribe to alerts"
       @mdSelect=${syncCheckboxes}
     >
-      <md-list-item
+      <awc-list-item
         overline="EMAIL"
         headline="Weekly digest"
         supporting-text="A curated round-up of new features, community posts, and product changes, delivered every Monday morning."
         leading-icon="mail"
         selected
       >
-        <md-checkbox slot="trailing" checked style="pointer-events: none;" aria-hidden="true"></md-checkbox>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+        <awc-checkbox slot="trailing" checked style="pointer-events: none;" aria-hidden="true"></awc-checkbox>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         overline="PUSH"
         headline="Real-time alerts"
         supporting-text="Get notified the moment an item ships, a comment lands on your work, or a deadline shifts unexpectedly."
         leading-icon="notifications"
       >
-        <md-checkbox slot="trailing" style="pointer-events: none;" aria-hidden="true"></md-checkbox>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+        <awc-checkbox slot="trailing" style="pointer-events: none;" aria-hidden="true"></awc-checkbox>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         overline="SMS"
         headline="Critical only"
         supporting-text="Text messages are reserved for outages and security events — never marketing, never promotional content."
         leading-icon="sms"
         selected
       >
-        <md-checkbox slot="trailing" checked style="pointer-events: none;" aria-hidden="true"></md-checkbox>
-      </md-list-item>
-    </md-list>
+        <awc-checkbox slot="trailing" checked style="pointer-events: none;" aria-hidden="true"></awc-checkbox>
+      </awc-list-item>
+    </awc-list>
 
     <!-- ─── 7. Expandable 3-line — FAQ disclosure pattern ─────────────────── -->
     ${sectionLabel('7. Expandable 3-line — FAQ disclosure pattern')}
-    ${caption('Same `expandable` API as the dedicated **Expandable** story: caret is an auto-rendered `md-icon-button` (not a manual chevron). FAQ copy goes in `slot="expanded-content"`.')}
-    <md-list style="max-inline-size: 480px; margin-block-end: 24px;">
-      <md-list-item
+    ${caption('Same `expandable` API as the dedicated **Expandable** story: caret is an auto-rendered `awc-icon-button` (not a manual chevron). FAQ copy goes in `slot="expanded-content"`.')}
+    <awc-list style="max-inline-size: 480px; margin-block-end: 24px;">
+      <awc-list-item
         expandable
         overline="FAQ"
         headline="How do I reset my password?"
@@ -524,41 +524,41 @@ export const ThreeLine: Story = {
             Recovery email options live on the same screen under <em>Backup</em>.
           </p>
         </div>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         expandable
         overline="FAQ"
         headline="What happens to my data if I cancel?"
         supporting-text="Your data stays available for 30 days after cancellation, then it's permanently deleted from our servers."
         leading-icon="help"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
 
     <!-- ─── 8. lines="3" opt-in — headline + 2-line supporting, NO overline ─ -->
     ${sectionLabel('8. lines="3" opt-in — headline + multi-line supporting, no overline')}
     ${caption(
       'Without an overline the row defaults to 2-line. Setting `lines="3"` forces the 88px chassis + 12px insets so supporting-text gets room to breathe — useful for trip cards, summaries, or anything where the second line of body copy carries real meaning.',
     )}
-    <md-list style="max-inline-size: 480px;">
-      <md-list-item
+    <awc-list style="max-inline-size: 480px;">
+      <awc-list-item
         type="button"
         lines="3"
         headline="Trip to Reykjavík"
         supporting-text="6 nights · Northern lights tour, Blue Lagoon spa, ice cave expedition, and a private chef-tasted final dinner."
         leading-icon="flight"
         trailing-icon="chevron_right"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         lines="3"
         headline="Trip to Kyoto"
         supporting-text="9 nights · Temple route, Arashiyama bamboo grove, ryokan stays, kaiseki dinners, and the Philosopher's Path walk."
         leading-icon="temple_buddhist"
         trailing-icon="chevron_right"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
   `;
   },
 };
@@ -569,17 +569,17 @@ export const ThreeLine: Story = {
 export const WithIcons: Story = {
   render: (_args, { globals }) => html`
     ${caption('24 dp Material Symbols icons (auto-tightens to 20 dp inside the Expressive list styles).')}
-    <md-list style="max-inline-size: 380px;" label=${t(globals.locale, 'list.networkSettings')}>
-      <md-list-item type="button" headline=${t(globals.locale, 'list.wifi')} supporting-text=${t(globals.locale, 'list.homeNetwork')} leading-icon="wifi" trailing-icon="chevron_right"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline=${t(globals.locale, 'list.bluetooth')} supporting-text=${t(globals.locale, 'list.devicesConnected2')} leading-icon="bluetooth" trailing-icon="chevron_right"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline=${t(globals.locale, 'list.mobileData')} supporting-text=${t(globals.locale, 'list.on')} leading-icon="signal_cellular_4_bar" trailing-icon="chevron_right"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline=${t(globals.locale, 'list.vpn')} supporting-text=${t(globals.locale, 'list.disconnected')} leading-icon="vpn_lock" trailing-icon="chevron_right"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline=${t(globals.locale, 'list.airplaneMode')} leading-icon="flight"></md-list-item>
-    </md-list>
+    <awc-list style="max-inline-size: 380px;" label=${t(globals.locale, 'list.networkSettings')}>
+      <awc-list-item type="button" headline=${t(globals.locale, 'list.wifi')} supporting-text=${t(globals.locale, 'list.homeNetwork')} leading-icon="wifi" trailing-icon="chevron_right"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline=${t(globals.locale, 'list.bluetooth')} supporting-text=${t(globals.locale, 'list.devicesConnected2')} leading-icon="bluetooth" trailing-icon="chevron_right"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline=${t(globals.locale, 'list.mobileData')} supporting-text=${t(globals.locale, 'list.on')} leading-icon="signal_cellular_4_bar" trailing-icon="chevron_right"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline=${t(globals.locale, 'list.vpn')} supporting-text=${t(globals.locale, 'list.disconnected')} leading-icon="vpn_lock" trailing-icon="chevron_right"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline=${t(globals.locale, 'list.airplaneMode')} leading-icon="flight"></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -589,60 +589,60 @@ export const WithAvatars: Story = {
       <div>
         ${sectionLabel('Photo avatars')}
         ${caption('40 dp circular images via the `leading-avatar` prop.')}
-        <md-list>
-          <md-list-item
+        <awc-list>
+          <awc-list-item
             type="button"
             headline="Jane Cooper"
             supporting-text="Hey, are you free tonight?"
             leading-avatar="https://i.pravatar.cc/80?img=1"
             leading-avatar-alt="Jane Cooper"
             trailing-supporting-text="5m"
-          ></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item
+          ></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item
             type="button"
             headline="Wade Warren"
             supporting-text="Sounds good, see you then!"
             leading-avatar="https://i.pravatar.cc/80?img=3"
             leading-avatar-alt="Wade Warren"
             trailing-supporting-text="15m"
-          ></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item
+          ></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item
             type="button"
             headline="Esther Howard"
             supporting-text="Thanks for the update"
             leading-avatar="https://i.pravatar.cc/80?img=5"
             leading-avatar-alt="Esther Howard"
             trailing-supporting-text="1h"
-          ></md-list-item>
-        </md-list>
+          ></awc-list-item>
+        </awc-list>
       </div>
       <div>
         ${sectionLabel('Initials avatars')}
         ${caption('Text-only filled circles via `leading-avatar-label` — colors map to the primary-container palette.')}
-        <md-list>
-          <md-list-item
+        <awc-list>
+          <awc-list-item
             type="button"
             headline="Joaquim Reyes"
             supporting-text="Online"
             leading-avatar-label="JR"
-          ></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item
+          ></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item
             type="button"
             headline="Mae Lin"
             supporting-text="Away — back at 3pm"
             leading-avatar-label="ML"
-          ></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item
+          ></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item
             type="button"
             headline="Theo Bennett"
             supporting-text="Do not disturb"
             leading-avatar-label="TB"
-          ></md-list-item>
-        </md-list>
+          ></awc-list-item>
+        </awc-list>
       </div>
     `)}
   `,
@@ -651,34 +651,34 @@ export const WithAvatars: Story = {
 export const WithImages: Story = {
   render: () => html`
     ${caption('56 dp square thumbnails. Inside Expressive list styles they auto-round to 8 dp; outside a list they keep sharp corners.')}
-    <md-list style="max-inline-size: 440px;">
-      <md-list-item
+    <awc-list style="max-inline-size: 440px;">
+      <awc-list-item
         type="button"
         headline="Vacation Photos"
         supporting-text="12 new photos added"
         leading-image="https://picsum.photos/seed/a/112/112"
         leading-image-alt="Vacation thumbnail"
         trailing-icon="chevron_right"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline="Family Album"
         supporting-text="3 new photos added"
         leading-image="https://picsum.photos/seed/b/112/112"
         leading-image-alt="Family thumbnail"
         trailing-icon="chevron_right"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline="Work Portfolio"
         supporting-text="Updated yesterday"
         leading-image="https://picsum.photos/seed/c/112/112"
         leading-image-alt="Portfolio thumbnail"
         trailing-icon="chevron_right"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -687,8 +687,8 @@ export const WithVideo: Story = {
     ${caption(
       'Slot a `<video>` element with `slot="leading"` and it is sized per the M3 video token (100 × 56 dp). The clips below stream from the public W3Schools / W3C media test mirrors so they load reliably in any review environment.',
     )}
-    <md-list style="max-inline-size: 460px;">
-      <md-list-item type="button" headline="Onboarding clip" supporting-text="0:10 · Tutorial" trailing-icon="play_circle">
+    <awc-list style="max-inline-size: 460px;">
+      <awc-list-item type="button" headline="Onboarding clip" supporting-text="0:10 · Tutorial" trailing-icon="play_circle">
         <video
           slot="leading"
           muted
@@ -700,9 +700,9 @@ export const WithVideo: Story = {
         >
           <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
         </video>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline="Product demo" supporting-text="0:52 · Marketing" trailing-icon="play_circle">
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline="Product demo" supporting-text="0:52 · Marketing" trailing-icon="play_circle">
         <video
           slot="leading"
           muted
@@ -714,8 +714,8 @@ export const WithVideo: Story = {
         >
           <source src="https://media.w3.org/2010/05/sintel/trailer.mp4" type="video/mp4">
         </video>
-      </md-list-item>
-    </md-list>
+      </awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -725,23 +725,23 @@ export const WithVideo: Story = {
 export const ItemTypes: Story = {
   render: () => html`
     ${caption('`text` rows are non-interactive (no focus / ripple), `button` rows fire `mdClick`, `link` rows navigate via `href` / `target`.')}
-    <md-list style="max-inline-size: 440px;">
-      <md-list-item
+    <awc-list style="max-inline-size: 440px;">
+      <awc-list-item
         type="text"
         headline="Static text row"
         supporting-text="Not focusable — no ripple, no click event"
         leading-icon="text_fields"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline="Button row"
         supporting-text="Focusable, ripples on press, emits mdClick"
         leading-icon="touch_app"
         trailing-icon="chevron_right"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="link"
         href="https://m3.material.io/components/lists/specs"
         target="_blank"
@@ -749,8 +749,8 @@ export const ItemTypes: Story = {
         supporting-text="Navigates to href in target"
         leading-icon="open_in_new"
         trailing-icon="north_east"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -770,17 +770,17 @@ export const SingleActionList: Story = {
   },
   render: () => html`
     ${caption(
-      'Single-action: the whole row (icon + label) is one affordance. Set `interaction-mode="single-action"` on `md-list` (default).',
+      'Single-action: the whole row (icon + label) is one affordance. Set `interaction-mode="single-action"` on `awc-list` (default).',
     )}
-    <md-list style="max-inline-size: 380px;" interaction-mode="single-action" label="Single-action list">
-      <md-list-item type="button" headline="List item" leading-icon="star"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline="List item" leading-icon="star"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline="List item" leading-icon="star"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline="List item" leading-icon="star"></md-list-item>
-    </md-list>
+    <awc-list style="max-inline-size: 380px;" interaction-mode="single-action" label="Single-action list">
+      <awc-list-item type="button" headline="List item" leading-icon="star"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline="List item" leading-icon="star"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline="List item" leading-icon="star"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline="List item" leading-icon="star"></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -790,37 +790,37 @@ export const MultiActionList: Story = {
       description: {
         story:
           '**Multi-action list** — each row has a primary action (the row body) plus ' +
-          'secondary actions in `slot="trailing"` (`md-icon-button`). Trailing controls ' +
+          'secondary actions in `slot="trailing"` (`awc-icon-button`). Trailing controls ' +
           'keep their own focus stops and clicks do not activate the primary row action. ' +
-          'Set `interaction-mode="multi-action"` on `md-list`.',
+          'Set `interaction-mode="multi-action"` on `awc-list`.',
       },
     },
   },
   render: () => html`
     ${caption(
-      'Multi-action: primary tap = row body; secondary taps = trailing `md-icon-button` controls (bookmark, more). Clicks on trailing buttons do not fire the row `mdClick`.',
+      'Multi-action: primary tap = row body; secondary taps = trailing `awc-icon-button` controls (bookmark, more). Clicks on trailing buttons do not fire the row `mdClick`.',
     )}
-    <md-list style="max-inline-size: 420px;" interaction-mode="multi-action" label="Multi-action list">
-      <md-list-item type="button" headline="List item" leading-icon="star">
-        <md-icon-button slot="trailing" icon="bookmark_border" aria-label="Bookmark"></md-icon-button>
-        <md-icon-button slot="trailing" icon="more_vert" aria-label="More options"></md-icon-button>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline="List item" leading-icon="star">
-        <md-icon-button slot="trailing" icon="bookmark_border" aria-label="Bookmark"></md-icon-button>
-        <md-icon-button slot="trailing" icon="more_vert" aria-label="More options"></md-icon-button>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline="List item" leading-icon="star">
-        <md-icon-button slot="trailing" icon="bookmark_border" aria-label="Bookmark"></md-icon-button>
-        <md-icon-button slot="trailing" icon="more_vert" aria-label="More options"></md-icon-button>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline="List item" leading-icon="star">
-        <md-icon-button slot="trailing" icon="bookmark_border" aria-label="Bookmark"></md-icon-button>
-        <md-icon-button slot="trailing" icon="more_vert" aria-label="More options"></md-icon-button>
-      </md-list-item>
-    </md-list>
+    <awc-list style="max-inline-size: 420px;" interaction-mode="multi-action" label="Multi-action list">
+      <awc-list-item type="button" headline="List item" leading-icon="star">
+        <awc-icon-button slot="trailing" icon="bookmark_border" aria-label="Bookmark"></awc-icon-button>
+        <awc-icon-button slot="trailing" icon="more_vert" aria-label="More options"></awc-icon-button>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline="List item" leading-icon="star">
+        <awc-icon-button slot="trailing" icon="bookmark_border" aria-label="Bookmark"></awc-icon-button>
+        <awc-icon-button slot="trailing" icon="more_vert" aria-label="More options"></awc-icon-button>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline="List item" leading-icon="star">
+        <awc-icon-button slot="trailing" icon="bookmark_border" aria-label="Bookmark"></awc-icon-button>
+        <awc-icon-button slot="trailing" icon="more_vert" aria-label="More options"></awc-icon-button>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline="List item" leading-icon="star">
+        <awc-icon-button slot="trailing" icon="bookmark_border" aria-label="Bookmark"></awc-icon-button>
+        <awc-icon-button slot="trailing" icon="more_vert" aria-label="More options"></awc-icon-button>
+      </awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -830,35 +830,35 @@ export const MultiActionList: Story = {
 export const TrailingContent: Story = {
   render: (_args, { globals }) => html`
     ${caption('The trailing slot accepts metadata text, icons, switches, checkboxes, icon-buttons, or any arbitrary element.')}
-    <md-list style="max-inline-size: 460px;">
-      <md-list-item type="text" headline=${t(globals.locale, 'list.wifi')} supporting-text=${t(globals.locale, 'list.connectedToHomeNetwork')} leading-icon="wifi">
-        <md-switch slot="trailing" selected aria-label="Toggle Wi-Fi"></md-switch>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="text" headline=${t(globals.locale, 'list.bluetooth')} supporting-text=${t(globals.locale, 'list.off')} leading-icon="bluetooth">
-        <md-switch slot="trailing" aria-label="Toggle Bluetooth"></md-switch>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="text" headline=${t(globals.locale, 'list.subscribeToDigest')} supporting-text=${t(globals.locale, 'list.weeklySummaryEmail')} leading-icon="mail">
-        <md-checkbox slot="trailing" checked aria-label="Subscribe to digest"></md-checkbox>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="text" headline=${t(globals.locale, 'list.autoUpdateApps')} supporting-text=${t(globals.locale, 'list.overWifiOnly')} leading-icon="autorenew">
-        <md-checkbox slot="trailing" aria-label="Auto-update apps"></md-checkbox>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline=${t(globals.locale, 'list.accountSettings')} supporting-text=${t(globals.locale, 'list.lastEdited2Days')} leading-icon="manage_accounts">
-        <md-icon-button slot="trailing" icon="more_vert" aria-label="More options"></md-icon-button>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+    <awc-list style="max-inline-size: 460px;">
+      <awc-list-item type="text" headline=${t(globals.locale, 'list.wifi')} supporting-text=${t(globals.locale, 'list.connectedToHomeNetwork')} leading-icon="wifi">
+        <awc-switch slot="trailing" selected aria-label="Toggle Wi-Fi"></awc-switch>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="text" headline=${t(globals.locale, 'list.bluetooth')} supporting-text=${t(globals.locale, 'list.off')} leading-icon="bluetooth">
+        <awc-switch slot="trailing" aria-label="Toggle Bluetooth"></awc-switch>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="text" headline=${t(globals.locale, 'list.subscribeToDigest')} supporting-text=${t(globals.locale, 'list.weeklySummaryEmail')} leading-icon="mail">
+        <awc-checkbox slot="trailing" checked aria-label="Subscribe to digest"></awc-checkbox>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="text" headline=${t(globals.locale, 'list.autoUpdateApps')} supporting-text=${t(globals.locale, 'list.overWifiOnly')} leading-icon="autorenew">
+        <awc-checkbox slot="trailing" aria-label="Auto-update apps"></awc-checkbox>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline=${t(globals.locale, 'list.accountSettings')} supporting-text=${t(globals.locale, 'list.lastEdited2Days')} leading-icon="manage_accounts">
+        <awc-icon-button slot="trailing" icon="more_vert" aria-label="More options"></awc-icon-button>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline=${t(globals.locale, 'list.notifications')}
         supporting-text=${t(globals.locale, 'list.unread42')}
         leading-icon="notifications"
         trailing-supporting-text="42"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -868,33 +868,33 @@ export const TrailingContent: Story = {
 export const SlottedContent: Story = {
   render: () => html`
     ${caption('Slot custom leading SVGs / emoji / components, or override the entire headline / overline / supporting text with rich markup.')}
-    <md-list style="max-inline-size: 460px;">
-      <md-list-item type="button" headline="Custom SVG leading">
+    <awc-list style="max-inline-size: 460px;">
+      <awc-list-item type="button" headline="Custom SVG leading">
         <svg slot="leading" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
         </svg>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline="Emoji leading">
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline="Emoji leading">
         <span slot="leading" style="font-size: 24px;" aria-hidden="true">🚀</span>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline="Slotted trailing badge">
-        <md-badge slot="trailing" value="NEW"></md-badge>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button">
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline="Slotted trailing badge">
+        <awc-badge slot="trailing" value="NEW"></awc-badge>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button">
         <span slot="overline" style="color: var(--md-sys-color-tertiary); font-weight: 700;">PINNED</span>
         <span slot="headline"><strong>Project</strong> kick-off</span>
         <span slot="supporting-text">3 collaborators · due Friday</span>
         <span slot="trailing-supporting-text">Now</span>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="text">
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="text">
         <span slot="headline">Inline trailing controls</span>
-        <md-icon-button slot="trailing" icon="more_vert" aria-label="More options"></md-icon-button>
-      </md-list-item>
-    </md-list>
+        <awc-icon-button slot="trailing" icon="more_vert" aria-label="More options"></awc-icon-button>
+      </awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -915,7 +915,7 @@ export const SingleSelect: Story = {
       const team = rows[2];
       const before = onlySelectedHeadline(list); // 'Pro'
       // Row must be interactive (hydrated + role="option") before the click,
-      // else the click predates md-list wiring the row's handler and is dropped.
+      // else the click predates awc-list wiring the row's handler and is dropped.
       await rowSelectionReady(team);
       let detail: { index: number; value: string; selected: boolean; item: HTMLElement } | undefined;
       list.addEventListener('mdSelect', e => { detail = (e as CustomEvent).detail; }, { once: true });
@@ -947,31 +947,31 @@ export const SingleSelect: Story = {
   render: (_args, { globals }) => html`
     <style>
       /* M3 single-select list: trailing checkmark on the active row only.
-         Driven purely by [selected] attribute so it stays in sync with md-list's
+         Driven purely by [selected] attribute so it stays in sync with awc-list's
          own state — no manual JS wiring required in the story. */
       .ss-check { display: none; }
-      md-list-item[selected] .ss-check { display: inline-flex; }
+      awc-list-item[selected] .ss-check { display: inline-flex; }
     </style>
     ${caption(
       'Per the M3 spec a list has exactly one selection mode at a time. Single-select promotes the container to `role="listbox"` and rows to `role="option"`; exactly one row carries `aria-selected="true"` AND the M3 trailing checkmark affordance — tone alone is too subtle on light backgrounds.'
     )}
-    <md-list style="max-inline-size: 380px;" selection-mode="single-select" label=${t(globals.locale, 'list.subscriptionPlan')}>
-      <md-list-item headline=${t(globals.locale, 'list.free')} supporting-text=${t(globals.locale, 'list.upTo3Projects')}>
+    <awc-list style="max-inline-size: 380px;" selection-mode="single-select" label=${t(globals.locale, 'list.subscriptionPlan')}>
+      <awc-list-item headline=${t(globals.locale, 'list.free')} supporting-text=${t(globals.locale, 'list.upTo3Projects')}>
         <span slot="trailing" class="ss-check material-symbols-outlined" aria-hidden="true">check</span>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item headline=${t(globals.locale, 'list.pro')} supporting-text=${t(globals.locale, 'list.unlimitedProjects')} selected>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item headline=${t(globals.locale, 'list.pro')} supporting-text=${t(globals.locale, 'list.unlimitedProjects')} selected>
         <span slot="trailing" class="ss-check material-symbols-outlined" aria-hidden="true">check</span>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item headline=${t(globals.locale, 'list.team')} supporting-text=${t(globals.locale, 'list.collaborationSso')}>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item headline=${t(globals.locale, 'list.team')} supporting-text=${t(globals.locale, 'list.collaborationSso')}>
         <span slot="trailing" class="ss-check material-symbols-outlined" aria-hidden="true">check</span>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item headline=${t(globals.locale, 'list.enterprise')} supporting-text=${t(globals.locale, 'list.customContracts')}>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item headline=${t(globals.locale, 'list.enterprise')} supporting-text=${t(globals.locale, 'list.customContracts')}>
         <span slot="trailing" class="ss-check material-symbols-outlined" aria-hidden="true">check</span>
-      </md-list-item>
-    </md-list>
+      </awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -989,7 +989,7 @@ export const MultiSelect: Story = {
       const sms = rows[1];
       const before = selectedRows(list).length; // 2
       // Row must be interactive (hydrated + role="option") before the click,
-      // else the click predates md-list wiring the row's handler and is dropped.
+      // else the click predates awc-list wiring the row's handler and is dropped.
       await rowSelectionReady(sms);
       let detail: { index: number; value: string; selected: boolean } | undefined;
       list.addEventListener('mdSelect', e => { detail = (e as CustomEvent).detail; }, { once: true });
@@ -1017,45 +1017,45 @@ export const MultiSelect: Story = {
     });
   },
   render: (_args, { globals }) => {
-    /* The row is the single source of truth for selection — md-list flips
-       `[selected]` on click. The trailing `md-checkbox` is a presentational
+    /* The row is the single source of truth for selection — awc-list flips
+       `[selected]` on click. The trailing `awc-checkbox` is a presentational
        affordance only: `pointer-events: none` makes pointer events pass
        through to the row so we never get a double-toggle race, and the
        `mdSelect` handler below mirrors the row's new `selected` state onto
        the checkbox's `checked` prop. */
     const syncCheckboxes = (e: Event) => {
       const list = e.currentTarget as HTMLElement;
-      list.querySelectorAll('md-list-item').forEach(item => {
-        const cb = item.querySelector('md-checkbox') as (HTMLElement & { checked: boolean }) | null;
+      list.querySelectorAll('awc-list-item').forEach(item => {
+        const cb = item.querySelector('awc-checkbox') as (HTMLElement & { checked: boolean }) | null;
         if (cb) cb.checked = (item as unknown as { selected: boolean }).selected;
       });
     };
     return html`
       ${caption(
-        'Multi-select uses `selection-mode="multi-select"` (adds `aria-multiselectable="true"`). Per M3 each row carries a trailing `md-checkbox` affordance. The checkbox is kept presentational with `pointer-events: none` so the row click stays the only selection event — the `mdSelect` listener mirrors the state back onto each checkbox.',
+        'Multi-select uses `selection-mode="multi-select"` (adds `aria-multiselectable="true"`). Per M3 each row carries a trailing `awc-checkbox` affordance. The checkbox is kept presentational with `pointer-events: none` so the row click stays the only selection event — the `mdSelect` listener mirrors the state back onto each checkbox.',
       )}
-      <md-list
+      <awc-list
         style="max-inline-size: 380px;"
         selection-mode="multi-select"
         label=${t(globals.locale, 'list.notifications')}
         @mdSelect=${syncCheckboxes}
       >
-        <md-list-item headline=${t(globals.locale, 'list.email')} leading-icon="mail" selected>
-          <md-checkbox slot="trailing" checked style="pointer-events: none;" aria-hidden="true"></md-checkbox>
-        </md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item headline=${t(globals.locale, 'list.sms')} leading-icon="sms">
-          <md-checkbox slot="trailing" style="pointer-events: none;" aria-hidden="true"></md-checkbox>
-        </md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item headline=${t(globals.locale, 'list.push')} leading-icon="notifications" selected>
-          <md-checkbox slot="trailing" checked style="pointer-events: none;" aria-hidden="true"></md-checkbox>
-        </md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item headline=${t(globals.locale, 'list.inAppBanner')} leading-icon="campaign">
-          <md-checkbox slot="trailing" style="pointer-events: none;" aria-hidden="true"></md-checkbox>
-        </md-list-item>
-      </md-list>
+        <awc-list-item headline=${t(globals.locale, 'list.email')} leading-icon="mail" selected>
+          <awc-checkbox slot="trailing" checked style="pointer-events: none;" aria-hidden="true"></awc-checkbox>
+        </awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item headline=${t(globals.locale, 'list.sms')} leading-icon="sms">
+          <awc-checkbox slot="trailing" style="pointer-events: none;" aria-hidden="true"></awc-checkbox>
+        </awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item headline=${t(globals.locale, 'list.push')} leading-icon="notifications" selected>
+          <awc-checkbox slot="trailing" checked style="pointer-events: none;" aria-hidden="true"></awc-checkbox>
+        </awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item headline=${t(globals.locale, 'list.inAppBanner')} leading-icon="campaign">
+          <awc-checkbox slot="trailing" style="pointer-events: none;" aria-hidden="true"></awc-checkbox>
+        </awc-list-item>
+      </awc-list>
     `;
   },
 };
@@ -1073,7 +1073,7 @@ export const SegmentedSelection: Story = {
     await step('Clicking Videos moves the filled tile Photos → Videos and emits mdSelect', async () => {
       const videos = rows[1];
       const before = onlySelectedHeadline(list); // 'Photos'
-      // Segmented tiles are single-select rows: gate the click until md-list has
+      // Segmented tiles are single-select rows: gate the click until awc-list has
       // wired the row (hydrated + role="option"), else the click predates the
       // handler and is silently dropped.
       await rowSelectionReady(videos);
@@ -1117,17 +1117,17 @@ export const SegmentedSelection: Story = {
     ${caption(
       'On segmented lists the filled tile IS the selection affordance — the M3 Expressive pattern for filter / pivot rows. The chosen tile lifts in tone + shape, the others stay flat. No checkbox/checkmark is layered on top.'
     )}
-    <md-list
+    <awc-list
       style="max-inline-size: 380px;"
       list-style="segmented"
       selection-mode="single-select"
       label=${t(globals.locale, 'list.mediaLibrary')}
     >
-      <md-list-item headline=${t(globals.locale, 'list.photos')} leading-icon="photo" trailing-supporting-text="128" selected></md-list-item>
-      <md-list-item headline=${t(globals.locale, 'list.videos')} leading-icon="videocam" trailing-supporting-text="42"></md-list-item>
-      <md-list-item headline=${t(globals.locale, 'list.music')} leading-icon="music_note" trailing-supporting-text="256"></md-list-item>
-      <md-list-item headline=${t(globals.locale, 'list.documents')} leading-icon="description" trailing-supporting-text="89"></md-list-item>
-    </md-list>
+      <awc-list-item headline=${t(globals.locale, 'list.photos')} leading-icon="photo" trailing-supporting-text="128" selected></awc-list-item>
+      <awc-list-item headline=${t(globals.locale, 'list.videos')} leading-icon="videocam" trailing-supporting-text="42"></awc-list-item>
+      <awc-list-item headline=${t(globals.locale, 'list.music')} leading-icon="music_note" trailing-supporting-text="256"></awc-list-item>
+      <awc-list-item headline=${t(globals.locale, 'list.documents')} leading-icon="description" trailing-supporting-text="89"></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -1158,7 +1158,7 @@ export const ThumbnailSelection: Story = {
       const before = onlySelectedHeadline(list);              // 'Your Likes'
       const wasSelected = chill.getAttribute('aria-selected'); // 'false'
       // Thumbnail rows are plain type="text" that selection-mode auto-promotes:
-      // wait for md-list to make the row role="option" before clicking.
+      // wait for awc-list to make the row role="option" before clicking.
       await rowSelectionReady(chill);
       let detail: { index: number; value: string; selected: boolean; item: HTMLElement } | undefined;
       list.addEventListener('mdSelect', e => { detail = (e as CustomEvent).detail; }, { once: true });
@@ -1195,40 +1195,40 @@ export const ThumbnailSelection: Story = {
         'no trailing bookmark, checkbox, or second checkmark. The selected row lifts to secondary-container ' +
         'and the thumbnail shows a semi-transparent scrim with a white check in a dark circle. Click a row to change selection.',
     )}
-    <md-list
+    <awc-list
       style="inline-size: 420px; max-inline-size: 100%;"
       selection-mode="single-select"
       label="Your library"
     >
-      <md-list-item
+      <awc-list-item
         headline="Your Likes"
         supporting-text="Music · 8 songs"
         leading-image="https://picsum.photos/seed/likes/112/112"
         leading-image-alt="Your Likes playlist artwork"
         selected
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         headline="Chill Vibes"
         supporting-text="Music · 24 songs"
         leading-image="https://picsum.photos/seed/chill/112/112"
         leading-image-alt="Chill Vibes playlist artwork"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         headline="Deep Focus"
         supporting-text="Music · 42 songs"
         leading-image="https://picsum.photos/seed/focus/112/112"
         leading-image-alt="Deep Focus playlist artwork"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         headline="Road Trip"
         supporting-text="Music · 15 songs"
         leading-image="https://picsum.photos/seed/road/112/112"
         leading-image-alt="Road Trip playlist artwork"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -1238,55 +1238,55 @@ export const ThumbnailSelection: Story = {
 export const States: Story = {
   render: () => html`
     ${caption('Every documented item state — selected uses the `secondary-container` palette, disabled drops content to 38 % opacity and removes pointer events, soft-disabled keeps the same visuals but stays focusable.')}
-    <md-list style="max-inline-size: 420px;">
-      <md-list-item
+    <awc-list style="max-inline-size: 420px;">
+      <awc-list-item
         type="button"
         headline="Enabled"
         supporting-text="Default interactive row"
         leading-icon="check_circle"
         trailing-icon="chevron_right"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline="Selected"
         supporting-text="Secondary-container background"
         leading-icon="check_circle"
         selected
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline="Disabled"
         supporting-text="No pointer events, 38 % content opacity"
         leading-icon="block"
         disabled
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline="Soft-disabled"
         supporting-text="Focusable, aria-disabled, no activation"
         leading-icon="visibility_off"
         soft-disabled
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline="Selected + disabled"
         supporting-text="on-surface @ 12 % container"
         leading-icon="lock"
         selected
         disabled
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="text"
         headline="Non-interactive (type=&quot;text&quot;)"
         supporting-text="Display only — no focus, no ripple"
         leading-icon="info"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -1297,15 +1297,15 @@ export const States: Story = {
 export const ShapeMorph: Story = {
   render: () => html`
     ${caption('Hover, focus (Tab) and press each row — the container morphs to corner-large (16px) on every interactive state so a standard row in hover / focus / selected / pressed matches the segmented tile resting shape. The animation is wired with `border-radius` transitions on both the host and the row.')}
-    <md-list style="max-inline-size: 420px;" selection-mode="single-select" label="Shape morph demo">
-      <md-list-item headline="Hover me" supporting-text="Corner-large on hover" leading-icon="touch_app"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item headline="Focus me with Tab" supporting-text="Corner-large on focus" leading-icon="keyboard"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item headline="Press and hold" supporting-text="Corner-large on press" leading-icon="ads_click"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item headline="Selected resting state" supporting-text="Corner-large always" leading-icon="check_circle" selected></md-list-item>
-    </md-list>
+    <awc-list style="max-inline-size: 420px;" selection-mode="single-select" label="Shape morph demo">
+      <awc-list-item headline="Hover me" supporting-text="Corner-large on hover" leading-icon="touch_app"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item headline="Focus me with Tab" supporting-text="Corner-large on focus" leading-icon="keyboard"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item headline="Press and hold" supporting-text="Corner-large on press" leading-icon="ads_click"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item headline="Selected resting state" supporting-text="Corner-large always" leading-icon="check_circle" selected></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -1316,7 +1316,7 @@ export const Expandable: Story = {
   play: async ({ canvasElement, step }) => {
     const list = await getMdList(canvasElement);
     const parents = Array.from(
-      list.querySelectorAll(':scope > md-list-item[expandable]'),
+      list.querySelectorAll(':scope > awc-list-item[expandable]'),
     ) as HTMLElement[];
     const collapsed = parents[1]; // the second parent renders collapsed
     const panel = () =>
@@ -1357,11 +1357,11 @@ export const Expandable: Story = {
       const expandedParent = parents[0];
       await waitFor(() => expect(expandedParent.classList.contains('hydrated')).toBe(true));
       const children = Array.from(
-        expandedParent.querySelectorAll(':scope > md-list-item[slot="expanded-content"]'),
+        expandedParent.querySelectorAll(':scope > awc-list-item[slot="expanded-content"]'),
       ) as HTMLElement[];
       expect(children.length).toBeGreaterThan(0);
       const firstChild = children[0];
-      // The child bubbles `mdItemSelect`; md-list maps it to a top-level `mdSelect`
+      // The child bubbles `mdItemSelect`; awc-list maps it to a top-level `mdSelect`
       // carrying the resolved parent index, the parent's expanded state, and the child.
       let detail:
         | { index: number; childIndex?: number; expanded?: boolean; value: string; selected: boolean; item: HTMLElement }
@@ -1375,7 +1375,7 @@ export const Expandable: Story = {
         }),
       );
       await waitFor(() => expect(detail).toBeDefined());
-      expect(detail?.index).toBe(0);              // md-list resolved the expandable parent (items[0])
+      expect(detail?.index).toBe(0);              // awc-list resolved the expandable parent (items[0])
       expect(detail?.childIndex).toBe(0);         // threaded through from the child event
       expect(detail?.expanded).toBe(true);        // parent is currently expanded
       expect(detail?.value).toBe('Child selection');
@@ -1388,11 +1388,11 @@ export const Expandable: Story = {
       description: {
         story:
           '**Expansion list (MD3)** — set `expandable` on a row to turn it into a single-level ' +
-          'disclosure. The component auto-renders a trailing **`md-icon-button`** caret (`expand_more`); ' +
+          'disclosure. The component auto-renders a trailing **`awc-icon-button`** caret (`expand_more`); ' +
           'do **not** add `trailing-icon="expand_more"` or manual chevron markup. The caret owns ' +
           '`aria-expanded` / `aria-controls`, morphs to the icon-button pill/squircle when expanded, ' +
-          'and rotates 180°. Slot one level of flat `md-list-item` children into `expanded-content` ' +
-          '(not a nested `md-list` chassis). Child rows appear inline at the same level with connected ' +
+          'and rotates 180°. Slot one level of flat `awc-list-item` children into `expanded-content` ' +
+          '(not a nested `awc-list` chassis). Child rows appear inline at the same level with connected ' +
           'dividers. Toggle via the caret (Tab → Enter / Space) or by clicking the row body. The panel ' +
           'opens with `emphasized-decelerate` and retracts with `emphasized-accelerate`. Listen for ' +
           '`mdExpand` with `{ expanded, index?, value?, item? }`.',
@@ -1429,14 +1429,14 @@ export const Expandable: Story = {
     };
 
     const childRow = (selected = false) => html`
-      <md-list-item
+      <awc-list-item
         slot="expanded-content"
         type="button"
         headline="List item"
         leading-icon="star"
         ?selected=${selected}
-      ></md-list-item>
-      <md-divider slot="expanded-content" inset-start></md-divider>
+      ></awc-list-item>
+      <awc-divider slot="expanded-content" inset-start></awc-divider>
     `;
 
     return html`
@@ -1453,14 +1453,14 @@ export const Expandable: Story = {
           align-items: start;
         "
       >
-        <md-list
+        <awc-list
           list-style="standard"
           label="Expansion list"
           selection-mode="single-select"
           style="max-inline-size: 360px;"
           @mdSelect=${logSelect}
         >
-          <md-list-item
+          <awc-list-item
             expandable
             expanded
             headline="List item"
@@ -1471,15 +1471,15 @@ export const Expandable: Story = {
             ${childRow()}
             ${childRow(true)}
             ${childRow()}
-            <md-list-item
+            <awc-list-item
               slot="expanded-content"
               type="button"
               headline="List item"
               leading-icon="star"
-            ></md-list-item>
-          </md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item
+            ></awc-list-item>
+          </awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item
             expandable
             headline="List item"
             leading-icon="star"
@@ -1489,14 +1489,14 @@ export const Expandable: Story = {
             ${childRow()}
             ${childRow()}
             ${childRow()}
-            <md-list-item
+            <awc-list-item
               slot="expanded-content"
               type="button"
               headline="List item"
               leading-icon="star"
-            ></md-list-item>
-          </md-list-item>
-        </md-list>
+            ></awc-list-item>
+          </awc-list-item>
+        </awc-list>
 
         <div style="display: flex; flex-direction: column; gap: 16px;">
           ${sectionLabel('mdExpand event log')}
@@ -1588,7 +1588,7 @@ export const ExpandableSegmented: Story = {
         selectLog!.scrollTop = selectLog!.scrollHeight;
       });
 
-      list?.querySelectorAll('md-list-item[expandable]').forEach(item => {
+      list?.querySelectorAll('awc-list-item[expandable]').forEach(item => {
         item.addEventListener('mdExpand', (e: Event) => {
           const ce = e as CustomEvent<{
             expanded: boolean;
@@ -1608,14 +1608,14 @@ export const ExpandableSegmented: Story = {
     }, 0);
 
     const childRow = (headline: string, icon: string, selected = false) => html`
-      <md-list-item
+      <awc-list-item
         slot="expanded-content"
         type="button"
         headline=${headline}
         leading-icon=${icon}
         ?selected=${selected}
-      ></md-list-item>
-      <md-divider slot="expanded-content" inset-start></md-divider>
+      ></awc-list-item>
+      <awc-divider slot="expanded-content" inset-start></awc-divider>
     `;
 
     return html`
@@ -1632,47 +1632,47 @@ export const ExpandableSegmented: Story = {
           align-items: start;
         "
       >
-      <md-list
+      <awc-list
         id="expand-seg-list"
         list-style="segmented"
         label="Media library"
         selection-mode="single-select"
         style="max-inline-size: 360px;"
       >
-        <md-list-item expandable expanded headline="Albums" leading-icon="album" supporting-text="12 items">
+        <awc-list-item expandable expanded headline="Albums" leading-icon="album" supporting-text="12 items">
           ${childRow('Favorites', 'star', true)}
           ${childRow('Recently added', 'schedule')}
           ${childRow('Shared with me', 'group')}
-          <md-list-item
+          <awc-list-item
             slot="expanded-content"
             type="button"
             headline="Downloads"
             leading-icon="download"
-          ></md-list-item>
-        </md-list-item>
+          ></awc-list-item>
+        </awc-list-item>
 
-        <md-list-item expandable headline="Artists" leading-icon="person" supporting-text="48 artists">
+        <awc-list-item expandable headline="Artists" leading-icon="person" supporting-text="48 artists">
           ${childRow('Following', 'favorite')}
           ${childRow('On tour', 'mic')}
-          <md-list-item
+          <awc-list-item
             slot="expanded-content"
             type="button"
             headline="Suggested"
             leading-icon="auto_awesome"
-          ></md-list-item>
-        </md-list-item>
+          ></awc-list-item>
+        </awc-list-item>
 
-        <md-list-item expandable headline="Playlists" leading-icon="queue_music" supporting-text="6 playlists">
+        <awc-list-item expandable headline="Playlists" leading-icon="queue_music" supporting-text="6 playlists">
           ${childRow('Workout', 'fitness_center')}
           ${childRow('Focus', 'headphones')}
-          <md-list-item
+          <awc-list-item
             slot="expanded-content"
             type="button"
             headline="Road trip"
             leading-icon="directions_car"
-          ></md-list-item>
-        </md-list-item>
-      </md-list>
+          ></awc-list-item>
+        </awc-list-item>
+      </awc-list>
 
         <div style="display: flex; flex-direction: column; gap: 16px;">
           ${sectionLabel('mdExpand event log')}
@@ -1725,43 +1725,43 @@ export const Dividers: Story = {
     ${grid(html`
       <div>
         ${sectionLabel('Full width')}
-        <md-list>
-          <md-list-item type="button" headline="Item 1" leading-icon="star"></md-list-item>
-          <md-divider></md-divider>
-          <md-list-item type="button" headline="Item 2" leading-icon="star"></md-list-item>
-          <md-divider></md-divider>
-          <md-list-item type="button" headline="Item 3" leading-icon="star"></md-list-item>
-        </md-list>
+        <awc-list>
+          <awc-list-item type="button" headline="Item 1" leading-icon="star"></awc-list-item>
+          <awc-divider></awc-divider>
+          <awc-list-item type="button" headline="Item 2" leading-icon="star"></awc-list-item>
+          <awc-divider></awc-divider>
+          <awc-list-item type="button" headline="Item 3" leading-icon="star"></awc-list-item>
+        </awc-list>
       </div>
       <div>
         ${sectionLabel('Inset start')}
         ${caption('Lines start past the leading icon column — the most common pattern.')}
-        <md-list>
-          <md-list-item type="button" headline="Item 1" leading-icon="person"></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item type="button" headline="Item 2" leading-icon="person"></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item type="button" headline="Item 3" leading-icon="person"></md-list-item>
-        </md-list>
+        <awc-list>
+          <awc-list-item type="button" headline="Item 1" leading-icon="person"></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item type="button" headline="Item 2" leading-icon="person"></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item type="button" headline="Item 3" leading-icon="person"></awc-list-item>
+        </awc-list>
       </div>
       <div>
         ${sectionLabel('Inset both sides')}
-        <md-list>
-          <md-list-item type="button" headline="Item 1" leading-icon="check_circle"></md-list-item>
-          <md-divider inset></md-divider>
-          <md-list-item type="button" headline="Item 2" leading-icon="check_circle"></md-list-item>
-          <md-divider inset></md-divider>
-          <md-list-item type="button" headline="Item 3" leading-icon="check_circle"></md-list-item>
-        </md-list>
+        <awc-list>
+          <awc-list-item type="button" headline="Item 1" leading-icon="check_circle"></awc-list-item>
+          <awc-divider inset></awc-divider>
+          <awc-list-item type="button" headline="Item 2" leading-icon="check_circle"></awc-list-item>
+          <awc-divider inset></awc-divider>
+          <awc-list-item type="button" headline="Item 3" leading-icon="check_circle"></awc-list-item>
+        </awc-list>
       </div>
       <div>
         ${sectionLabel('No dividers')}
         ${caption('Segmented list-style relies on gaps and never needs dividers. See the dedicated **NoDividers** story below for six divider-less patterns.')}
-        <md-list list-style="segmented">
-          <md-list-item type="button" headline="Item 1" leading-icon="favorite"></md-list-item>
-          <md-list-item type="button" headline="Item 2" leading-icon="favorite"></md-list-item>
-          <md-list-item type="button" headline="Item 3" leading-icon="favorite"></md-list-item>
-        </md-list>
+        <awc-list list-style="segmented">
+          <awc-list-item type="button" headline="Item 1" leading-icon="favorite"></awc-list-item>
+          <awc-list-item type="button" headline="Item 2" leading-icon="favorite"></awc-list-item>
+          <awc-list-item type="button" headline="Item 3" leading-icon="favorite"></awc-list-item>
+        </awc-list>
       </div>
     `)}
   `,
@@ -1773,150 +1773,150 @@ export const Dividers: Story = {
 export const NoDividers: Story = {
   render: () => html`
     ${caption(
-      'Dividers are optional. When rows already separate themselves visually — segmented gaps, hover/selected shape morph, avatar/image leading content, dense standard chrome — interleaved `md-divider` elements add noise. The six tiles below cover every M3 pattern that intentionally omits dividers.',
+      'Dividers are optional. When rows already separate themselves visually — segmented gaps, hover/selected shape morph, avatar/image leading content, dense standard chrome — interleaved `awc-divider` elements add noise. The six tiles below cover every M3 pattern that intentionally omits dividers.',
     )}
     ${grid(html`
       <!-- 1 ─── Segmented quick actions: gaps separate, no chrome needed ──── -->
       <div>
         ${sectionLabel('1. Segmented action set')}
         ${caption('Each row is its own rounded tile. The 4px inter-tile gap is the separator — adding dividers would double the visual chrome.')}
-        <md-list list-style="segmented" label="Quick actions">
-          <md-list-item type="button" headline="Share" leading-icon="share" trailing-icon="chevron_right"></md-list-item>
-          <md-list-item type="button" headline="Duplicate" leading-icon="content_copy" trailing-icon="chevron_right"></md-list-item>
-          <md-list-item type="button" headline="Archive" leading-icon="archive" trailing-icon="chevron_right"></md-list-item>
-          <md-list-item type="button" headline="Delete" leading-icon="delete" trailing-icon="chevron_right"></md-list-item>
-        </md-list>
+        <awc-list list-style="segmented" label="Quick actions">
+          <awc-list-item type="button" headline="Share" leading-icon="share" trailing-icon="chevron_right"></awc-list-item>
+          <awc-list-item type="button" headline="Duplicate" leading-icon="content_copy" trailing-icon="chevron_right"></awc-list-item>
+          <awc-list-item type="button" headline="Archive" leading-icon="archive" trailing-icon="chevron_right"></awc-list-item>
+          <awc-list-item type="button" headline="Delete" leading-icon="delete" trailing-icon="chevron_right"></awc-list-item>
+        </awc-list>
       </div>
 
       <!-- 2 ─── Segmented single-select pills: tile fill IS the affordance ── -->
       <div>
         ${sectionLabel('2. Segmented single-select pills')}
         ${caption('Tile fill ≠ supplementary cue — for segmented selection the rounded tonal fill *is* the selection affordance. Dividers would fight the contrast.')}
-        <md-list
+        <awc-list
           list-style="segmented"
           selection-mode="single-select"
           label="Notification cadence"
         >
-          <md-list-item headline="Real-time" supporting-text="Push the moment it happens" leading-icon="bolt" selected></md-list-item>
-          <md-list-item headline="Daily digest" supporting-text="One email each morning" leading-icon="schedule"></md-list-item>
-          <md-list-item headline="Weekly digest" supporting-text="Mondays at 9am only" leading-icon="calendar_month"></md-list-item>
-          <md-list-item headline="Off" supporting-text="Never notify me" leading-icon="notifications_off"></md-list-item>
-        </md-list>
+          <awc-list-item headline="Real-time" supporting-text="Push the moment it happens" leading-icon="bolt" selected></awc-list-item>
+          <awc-list-item headline="Daily digest" supporting-text="One email each morning" leading-icon="schedule"></awc-list-item>
+          <awc-list-item headline="Weekly digest" supporting-text="Mondays at 9am only" leading-icon="calendar_month"></awc-list-item>
+          <awc-list-item headline="Off" supporting-text="Never notify me" leading-icon="notifications_off"></awc-list-item>
+        </awc-list>
       </div>
 
       <!-- 3 ─── Avatar inbox: tall rows + photo leading make dividers redundant -->
       <div>
         ${sectionLabel('3. Avatar inbox (standard)')}
         ${caption('80px three-line rows with photo avatars give every entry its own gravity — hover/focus shape morph is the only delimiter needed.')}
-        <md-list label="Recent threads">
-          <md-list-item
+        <awc-list label="Recent threads">
+          <awc-list-item
             type="button"
             overline="9:42 AM"
             headline="Camille Rivera"
             supporting-text="Pushed v2.4 to the staging branch — ready for QA whenever you are."
             leading-avatar="https://i.pravatar.cc/80?img=11"
             trailing-icon="chevron_right"
-          ></md-list-item>
-          <md-list-item
+          ></awc-list-item>
+          <awc-list-item
             type="button"
             overline="8:17 AM"
             headline="Devon Park"
             supporting-text="Asked about the rollback plan for tomorrow's release — needs a quick yes/no."
             leading-avatar="https://i.pravatar.cc/80?img=47"
             trailing-icon="chevron_right"
-          ></md-list-item>
-          <md-list-item
+          ></awc-list-item>
+          <awc-list-item
             type="button"
             overline="YESTERDAY"
             headline="Priya Mehta"
             supporting-text="Sent the updated onboarding deck — three slides changed, mostly in the metrics section."
             leading-avatar="https://i.pravatar.cc/80?img=5"
             trailing-icon="chevron_right"
-          ></md-list-item>
-          <md-list-item
+          ></awc-list-item>
+          <awc-list-item
             type="button"
             overline="TUE"
             headline="Eli Tanaka"
             supporting-text="Booked the design-system sync for Thursday 2pm — declined the Friday slot."
             leading-avatar="https://i.pravatar.cc/80?img=33"
             trailing-icon="chevron_right"
-          ></md-list-item>
-        </md-list>
+          ></awc-list-item>
+        </awc-list>
       </div>
 
       <!-- 4 ─── Settings switches: trailing control + supporting text ───────── -->
       <div>
         ${sectionLabel('4. Settings switches (standard)')}
-        ${caption('Two-line rows with leading icon + supporting text + trailing `md-switch`. The 64px row height + trailing controls already separate items visually.')}
-        <md-list label="Privacy settings">
-          <md-list-item
+        ${caption('Two-line rows with leading icon + supporting text + trailing `awc-switch`. The 64px row height + trailing controls already separate items visually.')}
+        <awc-list label="Privacy settings">
+          <awc-list-item
             headline="Personalised ads"
             supporting-text="Tailor ads using your activity across our apps"
             leading-icon="ads_click"
           >
-            <md-switch slot="trailing" selected aria-label="Personalised ads"></md-switch>
-          </md-list-item>
-          <md-list-item
+            <awc-switch slot="trailing" selected aria-label="Personalised ads"></awc-switch>
+          </awc-list-item>
+          <awc-list-item
             headline="Crash diagnostics"
             supporting-text="Send anonymised crash reports automatically"
             leading-icon="bug_report"
           >
-            <md-switch slot="trailing" selected aria-label="Crash diagnostics"></md-switch>
-          </md-list-item>
-          <md-list-item
+            <awc-switch slot="trailing" selected aria-label="Crash diagnostics"></awc-switch>
+          </awc-list-item>
+          <awc-list-item
             headline="Location history"
             supporting-text="Keep a private timeline of where you've been"
             leading-icon="my_location"
           >
-            <md-switch slot="trailing" aria-label="Location history"></md-switch>
-          </md-list-item>
-          <md-list-item
+            <awc-switch slot="trailing" aria-label="Location history"></awc-switch>
+          </awc-list-item>
+          <awc-list-item
             headline="Voice & audio activity"
             supporting-text="Improve speech recognition over time"
             leading-icon="mic"
           >
-            <md-switch slot="trailing" aria-label="Voice & audio activity"></md-switch>
-          </md-list-item>
-        </md-list>
+            <awc-switch slot="trailing" aria-label="Voice & audio activity"></awc-switch>
+          </awc-list-item>
+        </awc-list>
       </div>
 
       <!-- 5 ─── Image news feed: 3-line cards where the image IS the divider ── -->
       <div>
         ${sectionLabel('5. Image news feed (three-line)')}
         ${caption('56px leading images at 88px row height. The hard-edged image rectangle + content density carry the separation; a divider would just clutter the seam.')}
-        <md-list label="Today's stories">
-          <md-list-item
+        <awc-list label="Today's stories">
+          <awc-list-item
             type="button"
             overline="DESIGN · 4 MIN READ"
             headline="Why M3 dropped the universal divider rule"
             supporting-text="The 2024 M3 Expressive update treats dividers as a last resort, not a default — here's the reasoning."
             leading-image="https://picsum.photos/seed/news1/112/112"
             trailing-icon="bookmark_border"
-          ></md-list-item>
-          <md-list-item
+          ></awc-list-item>
+          <awc-list-item
             type="button"
             overline="ENGINEERING · 7 MIN READ"
             headline="Shape morphing without layout thrash"
             supporting-text="Animating border-radius is cheap, animating geometry is not — and the trick is knowing the difference."
             leading-image="https://picsum.photos/seed/news2/112/112"
             trailing-icon="bookmark_border"
-          ></md-list-item>
-          <md-list-item
+          ></awc-list-item>
+          <awc-list-item
             type="button"
             overline="ACCESSIBILITY · 3 MIN READ"
             headline="Roving tabindex, explained for the rest of us"
             supporting-text="One Tab stop per widget, arrow keys for the rest — the pattern every menu, tablist, and listbox needs."
             leading-image="https://picsum.photos/seed/news3/112/112"
             trailing-icon="bookmark_border"
-          ></md-list-item>
-        </md-list>
+          ></awc-list-item>
+        </awc-list>
       </div>
 
       <!-- 6 ─── Dense standard file list: compressed padding, monospace data column ── -->
       <div>
         ${sectionLabel('6. Dense standard (file manager)')}
         ${caption('`list-style="standard"` with compressed top/bottom padding via tokens — the row stripe itself is the divider. Desktop file managers and inboxes use this pattern.')}
-        <md-list
+        <awc-list
           style="
             --md-list-item-top-space: 4px;
             --md-list-item-bottom-space: 4px;
@@ -1926,15 +1926,15 @@ export const NoDividers: Story = {
           list-style="standard"
           label="Recent files"
         >
-          <md-list-item type="button" headline="annual-report.pdf" leading-icon="picture_as_pdf" trailing-supporting-text="2.4 MB"></md-list-item>
-          <md-list-item type="button" headline="design-system.figma" leading-icon="palette" trailing-supporting-text="14.8 MB"></md-list-item>
-          <md-list-item type="button" headline="budget-2026.xlsx" leading-icon="table_chart" trailing-supporting-text="384 KB"></md-list-item>
-          <md-list-item type="button" headline="meeting-notes.md" leading-icon="article" trailing-supporting-text="12 KB"></md-list-item>
-          <md-list-item type="button" headline="brand-guidelines.pdf" leading-icon="picture_as_pdf" trailing-supporting-text="6.1 MB"></md-list-item>
-          <md-list-item type="button" headline="logo-assets.zip" leading-icon="folder_zip" trailing-supporting-text="22 MB"></md-list-item>
-          <md-list-item type="button" headline="research-notes.docx" leading-icon="article" trailing-supporting-text="92 KB"></md-list-item>
-          <md-list-item type="button" headline="metrics-dashboard.csv" leading-icon="data_table" trailing-supporting-text="48 KB"></md-list-item>
-        </md-list>
+          <awc-list-item type="button" headline="annual-report.pdf" leading-icon="picture_as_pdf" trailing-supporting-text="2.4 MB"></awc-list-item>
+          <awc-list-item type="button" headline="design-system.figma" leading-icon="palette" trailing-supporting-text="14.8 MB"></awc-list-item>
+          <awc-list-item type="button" headline="budget-2026.xlsx" leading-icon="table_chart" trailing-supporting-text="384 KB"></awc-list-item>
+          <awc-list-item type="button" headline="meeting-notes.md" leading-icon="article" trailing-supporting-text="12 KB"></awc-list-item>
+          <awc-list-item type="button" headline="brand-guidelines.pdf" leading-icon="picture_as_pdf" trailing-supporting-text="6.1 MB"></awc-list-item>
+          <awc-list-item type="button" headline="logo-assets.zip" leading-icon="folder_zip" trailing-supporting-text="22 MB"></awc-list-item>
+          <awc-list-item type="button" headline="research-notes.docx" leading-icon="article" trailing-supporting-text="92 KB"></awc-list-item>
+          <awc-list-item type="button" headline="metrics-dashboard.csv" leading-icon="data_table" trailing-supporting-text="48 KB"></awc-list-item>
+        </awc-list>
       </div>
     `)}
   `,
@@ -1946,7 +1946,7 @@ export const NoDividers: Story = {
 export const DenseLayout: Story = {
   render: () => html`
     ${caption('Override `--md-list-item-top-space` / `--md-list-item-bottom-space` / `--md-list-item-leading-space` to compress a list for desktop chrome.')}
-    <md-list
+    <awc-list
       style="
         max-inline-size: 380px;
         --md-list-item-top-space: 4px;
@@ -1957,13 +1957,13 @@ export const DenseLayout: Story = {
       list-style="standard"
       label="Dense file list"
     >
-      <md-list-item type="button" headline="annual-report.pdf" leading-icon="picture_as_pdf" trailing-supporting-text="2.4 MB"></md-list-item>
-      <md-list-item type="button" headline="design-system.figma" leading-icon="palette" trailing-supporting-text="14.8 MB"></md-list-item>
-      <md-list-item type="button" headline="budget-2026.xlsx" leading-icon="table_chart" trailing-supporting-text="384 KB"></md-list-item>
-      <md-list-item type="button" headline="meeting-notes.md" leading-icon="article" trailing-supporting-text="12 KB"></md-list-item>
-      <md-list-item type="button" headline="brand-guidelines.pdf" leading-icon="picture_as_pdf" trailing-supporting-text="6.1 MB"></md-list-item>
-      <md-list-item type="button" headline="logo-assets.zip" leading-icon="folder_zip" trailing-supporting-text="22 MB"></md-list-item>
-    </md-list>
+      <awc-list-item type="button" headline="annual-report.pdf" leading-icon="picture_as_pdf" trailing-supporting-text="2.4 MB"></awc-list-item>
+      <awc-list-item type="button" headline="design-system.figma" leading-icon="palette" trailing-supporting-text="14.8 MB"></awc-list-item>
+      <awc-list-item type="button" headline="budget-2026.xlsx" leading-icon="table_chart" trailing-supporting-text="384 KB"></awc-list-item>
+      <awc-list-item type="button" headline="meeting-notes.md" leading-icon="article" trailing-supporting-text="12 KB"></awc-list-item>
+      <awc-list-item type="button" headline="brand-guidelines.pdf" leading-icon="picture_as_pdf" trailing-supporting-text="6.1 MB"></awc-list-item>
+      <awc-list-item type="button" headline="logo-assets.zip" leading-icon="folder_zip" trailing-supporting-text="22 MB"></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -1973,22 +1973,22 @@ export const DenseLayout: Story = {
 export const LongText: Story = {
   render: () => html`
     ${caption('Headlines and 1- / 2-line supporting text truncate with an ellipsis. 3-line rows wrap supporting text up to two lines.')}
-    <md-list style="max-inline-size: 360px;">
-      <md-list-item
+    <awc-list style="max-inline-size: 360px;">
+      <awc-list-item
         type="button"
         headline="An extremely long headline that the row truncates with an ellipsis when it exceeds the available inline space"
         supporting-text="A long single supporting line that also truncates"
         leading-icon="text_fields"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         overline="OVERLINE TRUNCATES ALSO"
         headline="3-line row with long supporting text"
         supporting-text="Three-line rows allow the supporting text to wrap to two lines before truncating with an ellipsis at the end — useful for chat previews, news feeds, and notifications."
         leading-icon="article"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -2001,40 +2001,40 @@ export const EdgeCases: Story = {
       <div>
         ${sectionLabel('Single item — all corners rounded')}
         ${caption('Standard lists detect `:only-of-type` and round all four corners.')}
-        <md-list>
-          <md-list-item
+        <awc-list>
+          <awc-list-item
             type="button"
             headline="The only item"
             supporting-text="Rounds all four corners"
             leading-icon="circle"
-          ></md-list-item>
-        </md-list>
+          ></awc-list-item>
+        </awc-list>
       </div>
       <div>
         ${sectionLabel('Empty list with placeholder')}
         ${caption('No children — slot in an empty-state row.')}
-        <md-list>
-          <md-list-item
+        <awc-list>
+          <awc-list-item
             type="text"
             headline=${t(globals.locale, 'list.noResults')}
             supporting-text=${t(globals.locale, 'list.tryDifferentSearch')}
             leading-icon="search_off"
-          ></md-list-item>
-        </md-list>
+          ></awc-list-item>
+        </awc-list>
       </div>
       <div>
         ${sectionLabel('Mixed text + interactive')}
         ${caption('Text rows act as section headers; interactive rows below them.')}
-        <md-list>
-          <md-list-item type="text" overline=${t(globals.locale, 'list.favorites')} headline=""></md-list-item>
-          <md-list-item type="button" headline=${t(globals.locale, 'home')} leading-icon="home"></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item type="button" headline=${t(globals.locale, 'list.work')} leading-icon="work"></md-list-item>
-          <md-list-item type="text" overline=${t(globals.locale, 'list.other')} headline=""></md-list-item>
-          <md-list-item type="button" headline=${t(globals.locale, 'list.gym')} leading-icon="fitness_center"></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item type="button" headline=${t(globals.locale, 'list.cafe')} leading-icon="local_cafe"></md-list-item>
-        </md-list>
+        <awc-list>
+          <awc-list-item type="text" overline=${t(globals.locale, 'list.favorites')} headline=""></awc-list-item>
+          <awc-list-item type="button" headline=${t(globals.locale, 'home')} leading-icon="home"></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item type="button" headline=${t(globals.locale, 'list.work')} leading-icon="work"></awc-list-item>
+          <awc-list-item type="text" overline=${t(globals.locale, 'list.other')} headline=""></awc-list-item>
+          <awc-list-item type="button" headline=${t(globals.locale, 'list.gym')} leading-icon="fitness_center"></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item type="button" headline=${t(globals.locale, 'list.cafe')} leading-icon="local_cafe"></awc-list-item>
+        </awc-list>
       </div>
     `)}
   `,
@@ -2050,7 +2050,7 @@ export const KeyboardNavigation: Story = {
 
     await step('Roving tabindex: exactly one row is tabbable (the preselected Canada)', async () => {
       await waitFor(() =>
-        expect(list.querySelectorAll(':scope > md-list-item[tabindex="0"]').length).toBe(1),
+        expect(list.querySelectorAll(':scope > awc-list-item[tabindex="0"]').length).toBe(1),
       );
       expect(tabbableRow(list)?.getAttribute('headline')).toBe('Canada');
     });
@@ -2116,23 +2116,23 @@ export const KeyboardNavigation: Story = {
   render: () => html`
     <div style="display: flex; flex-direction: column; gap: 12px; max-inline-size: 440px;">
       ${caption('Tab into the list, then use ↑ / ↓, Home / End, or type letters to jump. Enter / Space selects.')}
-      <md-list selection-mode="single-select" label="Countries">
-        <md-list-item headline="Argentina" leading-icon="flag"></md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item headline="Brazil" leading-icon="flag"></md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item headline="Canada" leading-icon="flag" selected></md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item headline="Denmark" leading-icon="flag"></md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item headline="Egypt" leading-icon="flag"></md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item headline="France" leading-icon="flag"></md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item headline="Germany" leading-icon="flag"></md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item headline="Hungary" leading-icon="flag"></md-list-item>
-      </md-list>
+      <awc-list selection-mode="single-select" label="Countries">
+        <awc-list-item headline="Argentina" leading-icon="flag"></awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item headline="Brazil" leading-icon="flag"></awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item headline="Canada" leading-icon="flag" selected></awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item headline="Denmark" leading-icon="flag"></awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item headline="Egypt" leading-icon="flag"></awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item headline="France" leading-icon="flag"></awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item headline="Germany" leading-icon="flag"></awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item headline="Hungary" leading-icon="flag"></awc-list-item>
+      </awc-list>
     </div>
   `,
 };
@@ -2152,10 +2152,10 @@ export const ProgrammaticAPI: Story = {
       root.dataset.programmaticApiWired = 'true';
 
       const getList = () =>
-        document.getElementById('api-list') as HTMLMdListElement | null;
+        document.getElementById('api-list') as HTMLAwcListElement | null;
 
-      const items = (list: HTMLMdListElement) =>
-        Array.from(list.querySelectorAll('md-list-item')) as HTMLMdListItemElement[];
+      const items = (list: HTMLAwcListElement) =>
+        Array.from(list.querySelectorAll('awc-list-item')) as HTMLAwcListItemElement[];
 
       const refreshApiOutput = async (activeIndex?: number) => {
         const list = getList();
@@ -2168,14 +2168,14 @@ export const ProgrammaticAPI: Story = {
       };
 
       const listItemIndex = (
-        list: HTMLMdListElement,
-        item: HTMLMdListItemElement | null,
+        list: HTMLAwcListElement,
+        item: HTMLAwcListItemElement | null,
       ): number | undefined => {
         if (!item) return undefined;
         return items(list).indexOf(item);
       };
 
-      const restoreListFocus = (item: HTMLMdListItemElement | null) => {
+      const restoreListFocus = (item: HTMLAwcListItemElement | null) => {
         requestAnimationFrame(() =>
           item?.focus({ focusVisible: true, preventScroll: true } as FocusOptions),
         );
@@ -2234,26 +2234,26 @@ export const ProgrammaticAPI: Story = {
     >
       ${caption('Imperatively drive roving focus and selection via `activatePrevious() / activateNext() / selectItem() / getSelectedIndices()`. Previous / Next move roving focus (focus ring); selected rows stay highlighted until toggled.')}
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <md-button data-api="previous" variant="outlined">Previous</md-button>
-        <md-button data-api="next" variant="outlined">Next</md-button>
-        <md-button data-api="select-first" variant="outlined">Select first</md-button>
-        <md-button data-api="read" variant="filled">Read selection</md-button>
+        <awc-button data-api="previous" variant="outlined">Previous</awc-button>
+        <awc-button data-api="next" variant="outlined">Next</awc-button>
+        <awc-button data-api="select-first" variant="outlined">Select first</awc-button>
+        <awc-button data-api="read" variant="filled">Read selection</awc-button>
       </div>
-      <md-list
+      <awc-list
         id="api-list"
         selection-mode="multi-select"
         label="Programmatic API demo"
       >
-        <md-list-item headline="Apple" leading-icon="eco"></md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item headline="Banana" leading-icon="eco" selected></md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item headline="Cherry" leading-icon="eco"></md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item headline="Date" leading-icon="eco" selected></md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item headline="Elderberry" leading-icon="eco"></md-list-item>
-      </md-list>
+        <awc-list-item headline="Apple" leading-icon="eco"></awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item headline="Banana" leading-icon="eco" selected></awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item headline="Cherry" leading-icon="eco"></awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item headline="Date" leading-icon="eco" selected></awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item headline="Elderberry" leading-icon="eco"></awc-list-item>
+      </awc-list>
       <pre
         id="api-out"
         style="
@@ -2271,7 +2271,7 @@ export const ProgrammaticAPI: Story = {
   },
   /** Drive the list purely through its imperative @Method API — no row clicks. */
   play: async ({ canvasElement, step }) => {
-    const list = (await getMdList(canvasElement)) as HTMLMdListElement;
+    const list = (await getMdList(canvasElement)) as HTMLAwcListElement;
     const rows = rowsOf(list); // [Apple, Banana, Cherry, Date, Elderberry]
 
     await step('getSelectedIndices() reports the two preseeded selections (Banana, Date)', async () => {
@@ -2296,7 +2296,7 @@ export const ProgrammaticAPI: Story = {
     await step('activateNext() advances the roving tab stop without touching selection', async () => {
       // Roving tabindex converges on the preselected anchor (Banana) — capture that single tab stop.
       await waitFor(() =>
-        expect(list.querySelectorAll(':scope > md-list-item[tabindex="0"]').length).toBe(1),
+        expect(list.querySelectorAll(':scope > awc-list-item[tabindex="0"]').length).toBe(1),
       );
       const tabBefore = tabbableRow(list); // Banana (index 1)
       expect(tabBefore).toBe(rows[1]);
@@ -2328,20 +2328,20 @@ export const ProgrammaticAPI: Story = {
 export const RoleOverride: Story = {
   render: (_args, { globals }) => html`
     ${caption('`role-override` lets you reuse the chassis inside a wider widget pattern — here a dropdown `menu`.')}
-    <md-list
+    <awc-list
       role-override="menu"
       list-style="standard"
       style="max-inline-size: 320px;"
       label=${t(globals.locale, 'list.editMenu')}
     >
-      <md-list-item type="button" headline=${t(globals.locale, 'list.cut')} leading-icon="content_cut" trailing-supporting-text="⌘X"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline=${t(globals.locale, 'list.copy')} leading-icon="content_copy" trailing-supporting-text="⌘C"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline=${t(globals.locale, 'list.paste')} leading-icon="content_paste" trailing-supporting-text="⌘V"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline=${t(globals.locale, 'delete')} leading-icon="delete" trailing-supporting-text="⌫" disabled></md-list-item>
-    </md-list>
+      <awc-list-item type="button" headline=${t(globals.locale, 'list.cut')} leading-icon="content_cut" trailing-supporting-text="⌘X"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline=${t(globals.locale, 'list.copy')} leading-icon="content_copy" trailing-supporting-text="⌘C"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline=${t(globals.locale, 'list.paste')} leading-icon="content_paste" trailing-supporting-text="⌘V"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline=${t(globals.locale, 'delete')} leading-icon="delete" trailing-supporting-text="⌫" disabled></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -2357,12 +2357,12 @@ export const CustomCSS: Story = {
         --md-list-container-shape: 24px;
         --md-list-padding-block: 8px;
       }
-      .branded-list md-list-item {
+      .branded-list awc-list-item {
         --md-list-item-container-color: transparent;
         --md-list-item-label-text-color: var(--md-sys-color-primary);
         --md-list-item-leading-icon-color: var(--md-sys-color-tertiary);
       }
-      .branded-list md-list-item.highlight-row {
+      .branded-list awc-list-item.highlight-row {
         --md-list-item-container-color: var(--md-sys-color-tertiary-container);
         --md-list-item-label-text-color: var(--md-sys-color-on-tertiary-container);
         --md-list-item-leading-icon-color: var(--md-sys-color-on-tertiary-container);
@@ -2370,7 +2370,7 @@ export const CustomCSS: Story = {
       .brand-segmented {
         --md-list-segmented-gap: 8px;
       }
-      .brand-segmented md-list-item {
+      .brand-segmented awc-list-item {
         --md-list-item-container-shape: 24px;
         --md-list-item-container-color: var(--md-sys-color-primary-container);
         --md-list-item-label-text-color: var(--md-sys-color-on-primary-container);
@@ -2381,22 +2381,22 @@ export const CustomCSS: Story = {
       <div>
         ${sectionLabel('Branded standard')}
         ${caption('Surface-container chassis, primary headlines, tertiary icons.')}
-        <md-list class="branded-list">
-          <md-list-item type="button" headline="Branded row 1" leading-icon="palette"></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item type="button" headline="Highlighted row" leading-icon="star" class="highlight-row"></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item type="button" headline="Branded row 3" leading-icon="brush"></md-list-item>
-        </md-list>
+        <awc-list class="branded-list">
+          <awc-list-item type="button" headline="Branded row 1" leading-icon="palette"></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item type="button" headline="Highlighted row" leading-icon="star" class="highlight-row"></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item type="button" headline="Branded row 3" leading-icon="brush"></awc-list-item>
+        </awc-list>
       </div>
       <div>
         ${sectionLabel('Branded segmented')}
         ${caption('Primary-container tiles, larger 8 px gap, 24 dp radius.')}
-        <md-list class="brand-segmented" list-style="segmented">
-          <md-list-item type="button" headline="Photos" leading-icon="photo"></md-list-item>
-          <md-list-item type="button" headline="Videos" leading-icon="videocam"></md-list-item>
-          <md-list-item type="button" headline="Music" leading-icon="music_note"></md-list-item>
-        </md-list>
+        <awc-list class="brand-segmented" list-style="segmented">
+          <awc-list-item type="button" headline="Photos" leading-icon="photo"></awc-list-item>
+          <awc-list-item type="button" headline="Videos" leading-icon="videocam"></awc-list-item>
+          <awc-list-item type="button" headline="Music" leading-icon="music_note"></awc-list-item>
+        </awc-list>
       </div>
     `)}
   `,
@@ -2412,24 +2412,24 @@ export const ShapeOverrides: Story = {
       <div>
         ${sectionLabel('Single-shape override')}
         ${caption('All active states morph to a 28 px radius.')}
-        <md-list
+        <awc-list
           selection-mode="single-select"
           label="Active shape states"
           style="
             --md-list-item-active-container-shape: 28px;
           "
         >
-          <md-list-item headline="Hover, focus, press, select" leading-icon="rounded_corner" selected></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item headline="All morph to 28 px" leading-icon="rounded_corner"></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item headline="Try hovering" leading-icon="rounded_corner"></md-list-item>
-        </md-list>
+          <awc-list-item headline="Hover, focus, press, select" leading-icon="rounded_corner" selected></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item headline="All morph to 28 px" leading-icon="rounded_corner"></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item headline="Try hovering" leading-icon="rounded_corner"></awc-list-item>
+        </awc-list>
       </div>
       <div>
         ${sectionLabel('Per-state overrides')}
         ${caption('Hover stays at 4 px, focus jumps to 12 px, pressed lifts to 24 px.')}
-        <md-list
+        <awc-list
           style="
             --md-list-item-hover-container-shape: 4px;
             --md-list-item-focus-container-shape: 12px;
@@ -2437,12 +2437,12 @@ export const ShapeOverrides: Story = {
             --md-list-item-selected-container-shape: 24px;
           "
         >
-          <md-list-item type="button" headline="Hover → 4 px" leading-icon="adjust"></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item type="button" headline="Focus (Tab) → 12 px" leading-icon="adjust"></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item type="button" headline="Press → 24 px" leading-icon="adjust"></md-list-item>
-        </md-list>
+          <awc-list-item type="button" headline="Hover → 4 px" leading-icon="adjust"></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item type="button" headline="Focus (Tab) → 12 px" leading-icon="adjust"></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item type="button" headline="Press → 24 px" leading-icon="adjust"></awc-list-item>
+        </awc-list>
       </div>
     `)}
   `,
@@ -2455,49 +2455,49 @@ export const CSSParts: Story = {
   render: () => html`
     ${caption('Every internal element exposes a `part` attribute — style them with the `::part()` pseudo-element.')}
     <style>
-      .parts-demo md-list-item::part(headline) {
+      .parts-demo awc-list-item::part(headline) {
         font-weight: 600;
         letter-spacing: 0.4px;
       }
-      .parts-demo md-list-item::part(supporting-text) {
+      .parts-demo awc-list-item::part(supporting-text) {
         font-style: italic;
       }
-      .parts-demo md-list-item::part(leading-icon) {
+      .parts-demo awc-list-item::part(leading-icon) {
         font-variation-settings: 'FILL' 1;
       }
-      .parts-demo md-list-item::part(trailing-supporting-text) {
+      .parts-demo awc-list-item::part(trailing-supporting-text) {
         color: var(--md-sys-color-primary);
         font-weight: 700;
       }
-      .parts-demo md-list-item::part(state-layer) {
+      .parts-demo awc-list-item::part(state-layer) {
         background: var(--md-sys-color-tertiary);
       }
     </style>
-    <md-list class="parts-demo" style="max-inline-size: 400px;">
-      <md-list-item
+    <awc-list class="parts-demo" style="max-inline-size: 400px;">
+      <awc-list-item
         type="button"
         headline="Bold headline"
         supporting-text="Italic supporting text"
         leading-icon="favorite"
         trailing-supporting-text="!"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline="Filled leading icon"
         supporting-text="Via FILL variation axis"
         leading-icon="star"
         trailing-supporting-text="5"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         headline="Themed trailing text"
         supporting-text="Styled via ::part(trailing-supporting-text)"
         leading-icon="palette"
         trailing-supporting-text="New"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -2633,7 +2633,7 @@ export const Localization: Story = {
       </style>
       <div class="list-l10n">
         <p style="color:#49454F; margin:0 0 16px; font-size:14px;">
-          The same <code>md-list</code> markup rendered with translated
+          The same <code>awc-list</code> markup rendered with translated
           <code>headline</code>, <code>supporting-text</code>, and
           <code>label</code> props. Each row carries its own
           <code>lang</code> and <code>dir</code> so layout mirrors in RTL
@@ -2647,21 +2647,21 @@ export const Localization: Story = {
                 <span class="name">${r.name}</span>
               </div>
               <div class="demo">
-                <md-list style="max-inline-size: 380px;" label=${r.listLabel}>
+                <awc-list style="max-inline-size: 380px;" label=${r.listLabel}>
                   ${r.items.map(
                     (item, i) => html`
-                      <md-list-item
+                      <awc-list-item
                         type="button"
                         headline=${item.headline}
                         supporting-text=${item.supporting}
                         leading-icon=${item.icon}
                         trailing-supporting-text=${item.trailing ?? ''}
                         trailing-icon=${r.dir === 'rtl' ? 'chevron_left' : 'chevron_right'}
-                      ></md-list-item>
-                      ${i < r.items.length - 1 ? html`<md-divider inset-start></md-divider>` : ''}
+                      ></awc-list-item>
+                      ${i < r.items.length - 1 ? html`<awc-divider inset-start></awc-divider>` : ''}
                     `,
                   )}
-                </md-list>
+                </awc-list>
               </div>
             </div>
           `)}
@@ -2681,50 +2681,50 @@ export const RTL: Story = {
       ${grid(html`
         <div>
           ${sectionLabel('Standard')}
-          <md-list style="max-inline-size: 360px;" label="قائمة">
-            <md-list-item
+          <awc-list style="max-inline-size: 360px;" label="قائمة">
+            <awc-list-item
               type="button"
               headline="البريد الوارد"
               supporting-text="٥ رسائل جديدة"
               leading-icon="inbox"
               trailing-supporting-text="٢٤"
-            ></md-list-item>
-            <md-divider inset-start></md-divider>
-            <md-list-item
+            ></awc-list-item>
+            <awc-divider inset-start></awc-divider>
+            <awc-list-item
               type="button"
               headline="المميز بنجمة"
               supporting-text="٣ عناصر"
               leading-icon="star"
               trailing-icon="chevron_left"
-            ></md-list-item>
-            <md-divider inset-start></md-divider>
-            <md-list-item
+            ></awc-list-item>
+            <awc-divider inset-start></awc-divider>
+            <awc-list-item
               type="button"
               headline="المرسلة"
               leading-icon="send"
-            ></md-list-item>
-          </md-list>
+            ></awc-list-item>
+          </awc-list>
         </div>
         <div>
           ${sectionLabel('Segmented + selected')}
-          <md-list list-style="segmented" selection-mode="single-select" label="مكتبة الوسائط">
-            <md-list-item
+          <awc-list list-style="segmented" selection-mode="single-select" label="مكتبة الوسائط">
+            <awc-list-item
               headline="الصور"
               leading-icon="photo"
               trailing-supporting-text="١٢٨"
               selected
-            ></md-list-item>
-            <md-list-item
+            ></awc-list-item>
+            <awc-list-item
               headline="الفيديو"
               leading-icon="videocam"
               trailing-supporting-text="٤٢"
-            ></md-list-item>
-            <md-list-item
+            ></awc-list-item>
+            <awc-list-item
               headline="الموسيقى"
               leading-icon="music_note"
               trailing-supporting-text="٢٥٦"
-            ></md-list-item>
-          </md-list>
+            ></awc-list-item>
+          </awc-list>
         </div>
       `)}
     </div>
@@ -2749,60 +2749,60 @@ export const DarkTheme: Story = {
     >
       <div>
         ${sectionLabel('Standard + single-select')}
-        <md-list selection-mode="single-select" label="Dark theme list">
-          <md-list-item
+        <awc-list selection-mode="single-select" label="Dark theme list">
+          <awc-list-item
             headline="Inbox"
             supporting-text="12 new"
             leading-icon="inbox"
             trailing-supporting-text="24"
-          ></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item
+          ></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item
             headline="Starred"
             supporting-text="Marked important"
             leading-icon="star"
             selected
-          ></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item
+          ></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item
             headline="Sent"
             supporting-text="Outgoing items"
             leading-icon="send"
-          ></md-list-item>
-        </md-list>
+          ></awc-list-item>
+        </awc-list>
       </div>
       <div>
         ${sectionLabel('Segmented')}
-        <md-list list-style="segmented">
-          <md-list-item
+        <awc-list list-style="segmented">
+          <awc-list-item
             type="button"
             headline="Photos"
             leading-icon="photo"
             trailing-supporting-text="128"
-          ></md-list-item>
-          <md-list-item
+          ></awc-list-item>
+          <awc-list-item
             type="button"
             headline="Videos"
             leading-icon="videocam"
             trailing-supporting-text="42"
-          ></md-list-item>
-          <md-list-item
+          ></awc-list-item>
+          <awc-list-item
             type="button"
             headline="Music"
             leading-icon="music_note"
             trailing-supporting-text="256"
-          ></md-list-item>
-        </md-list>
+          ></awc-list-item>
+        </awc-list>
       </div>
       <div>
         ${sectionLabel('Standard (dense)')}
-        <md-list list-style="standard">
-          <md-list-item type="button" headline="annual-report.pdf" leading-icon="picture_as_pdf"></md-list-item>
-          <md-divider></md-divider>
-          <md-list-item type="button" headline="design-system.figma" leading-icon="palette"></md-list-item>
-          <md-divider></md-divider>
-          <md-list-item type="button" headline="budget-2026.xlsx" leading-icon="table_chart"></md-list-item>
-        </md-list>
+        <awc-list list-style="standard">
+          <awc-list-item type="button" headline="annual-report.pdf" leading-icon="picture_as_pdf"></awc-list-item>
+          <awc-divider></awc-divider>
+          <awc-list-item type="button" headline="design-system.figma" leading-icon="palette"></awc-list-item>
+          <awc-divider></awc-divider>
+          <awc-list-item type="button" headline="budget-2026.xlsx" leading-icon="table_chart"></awc-list-item>
+        </awc-list>
       </div>
     </div>
   `,
@@ -2815,47 +2815,47 @@ export const SettingsRecipe: Story = {
   render: (_args, { globals }) => html`
     <div style="display: flex; flex-direction: column; gap: 24px; inline-size: 440px; max-inline-size: 100%;">
       ${sectionLabel('Settings')}
-      <md-list label=${t(globals.locale, 'list.system')}>
-        <md-list-item
+      <awc-list label=${t(globals.locale, 'list.system')}>
+        <awc-list-item
           type="button"
           headline=${t(globals.locale, 'list.wifi')}
           supporting-text=${t(globals.locale, 'list.homeNetwork')}
           leading-icon="wifi"
           trailing-icon="chevron_right"
-        ></md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item
+        ></awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item
           type="button"
           headline=${t(globals.locale, 'list.bluetooth')}
           supporting-text=${t(globals.locale, 'list.devicesConnected2')}
           leading-icon="bluetooth"
           trailing-icon="chevron_right"
-        ></md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item
+        ></awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item
           type="button"
           headline=${t(globals.locale, 'list.display')}
           supporting-text=${t(globals.locale, 'list.adaptiveBrightness')}
           leading-icon="display_settings"
           trailing-icon="chevron_right"
-        ></md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item
+        ></awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item
           type="button"
           headline=${t(globals.locale, 'list.sound')}
           supporting-text=${t(globals.locale, 'list.mediaVolume80')}
           leading-icon="volume_up"
           trailing-icon="chevron_right"
-        ></md-list-item>
-        <md-divider inset-start></md-divider>
-        <md-list-item
+        ></awc-list-item>
+        <awc-divider inset-start></awc-divider>
+        <awc-list-item
           type="button"
           headline=${t(globals.locale, 'list.battery')}
           supporting-text=${t(globals.locale, 'list.battery68')}
           leading-icon="battery_5_bar"
           trailing-icon="chevron_right"
-        ></md-list-item>
-      </md-list>
+        ></awc-list-item>
+      </awc-list>
     </div>
   `,
 };
@@ -2865,48 +2865,48 @@ export const SettingsRecipe: Story = {
    ═══════════════════════════════════════════════════════════════════════════ */
 export const InboxRecipe: Story = {
   render: () => html`
-    <md-list
+    <awc-list
       style="inline-size: 640px; max-inline-size: 100%;"
       list-style="segmented"
       selection-mode="single-select"
       label="Inbox"
     >
-      <md-list-item
+      <awc-list-item
         overline="UNREAD"
         headline="Alice Johnson"
         supporting-text="Hey, can we meet tomorrow at 10am?"
         leading-avatar="https://i.pravatar.cc/80?img=10"
         leading-avatar-alt="Alice Johnson"
         trailing-supporting-text="2m"
-      ></md-list-item>
-      <md-list-item
+      ></awc-list-item>
+      <awc-list-item
         headline="Bob Smith"
         supporting-text="The report is ready for review — please take a look"
         leading-avatar="https://i.pravatar.cc/80?img=12"
         leading-avatar-alt="Bob Smith"
         trailing-supporting-text="15m"
         selected
-      ></md-list-item>
-      <md-list-item
+      ></awc-list-item>
+      <awc-list-item
         headline="Charlie Brown"
         supporting-text="Great work on the presentation!"
         leading-avatar="https://i.pravatar.cc/80?img=14"
         leading-avatar-alt="Charlie Brown"
         trailing-supporting-text="1h"
-      ></md-list-item>
-      <md-list-item
+      ></awc-list-item>
+      <awc-list-item
         headline="Dana Lee"
         supporting-text="See you Friday for the team lunch"
         leading-avatar-label="DL"
         trailing-supporting-text="3h"
-      ></md-list-item>
-      <md-list-item
+      ></awc-list-item>
+      <awc-list-item
         headline="Evan Tran"
         supporting-text="Out of office until Monday — back on the 18th"
         leading-avatar-label="ET"
         trailing-supporting-text="Yesterday"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -2915,18 +2915,18 @@ export const InboxRecipe: Story = {
    ═══════════════════════════════════════════════════════════════════════════ */
 export const ContactsRecipe: Story = {
   render: () => html`
-    <md-list style="inline-size: 440px; max-inline-size: 100%;" label="Contacts">
-      <md-list-item type="text" overline="A"></md-list-item>
-      <md-list-item type="button" headline="Alice Johnson" supporting-text="Mobile · +1 (555) 010-2345" leading-avatar-label="AJ"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline="Aiden Brooks" supporting-text="Work · aiden@studio.io" leading-avatar-label="AB"></md-list-item>
-      <md-list-item type="text" overline="B"></md-list-item>
-      <md-list-item type="button" headline="Bea Chen" supporting-text="Mobile · +44 7700 900112" leading-avatar="https://i.pravatar.cc/80?img=22" leading-avatar-alt="Bea Chen"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="button" headline="Ben Walker" supporting-text="Work · ben@walker.com" leading-avatar-label="BW"></md-list-item>
-      <md-list-item type="text" overline="C"></md-list-item>
-      <md-list-item type="button" headline="Carla Reyes" supporting-text="Home · carla@reyes.fam" leading-avatar="https://i.pravatar.cc/80?img=24" leading-avatar-alt="Carla Reyes"></md-list-item>
-    </md-list>
+    <awc-list style="inline-size: 440px; max-inline-size: 100%;" label="Contacts">
+      <awc-list-item type="text" overline="A"></awc-list-item>
+      <awc-list-item type="button" headline="Alice Johnson" supporting-text="Mobile · +1 (555) 010-2345" leading-avatar-label="AJ"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline="Aiden Brooks" supporting-text="Work · aiden@studio.io" leading-avatar-label="AB"></awc-list-item>
+      <awc-list-item type="text" overline="B"></awc-list-item>
+      <awc-list-item type="button" headline="Bea Chen" supporting-text="Mobile · +44 7700 900112" leading-avatar="https://i.pravatar.cc/80?img=22" leading-avatar-alt="Bea Chen"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="button" headline="Ben Walker" supporting-text="Work · ben@walker.com" leading-avatar-label="BW"></awc-list-item>
+      <awc-list-item type="text" overline="C"></awc-list-item>
+      <awc-list-item type="button" headline="Carla Reyes" supporting-text="Home · carla@reyes.fam" leading-avatar="https://i.pravatar.cc/80?img=24" leading-avatar-alt="Carla Reyes"></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -2935,51 +2935,51 @@ export const ContactsRecipe: Story = {
    ═══════════════════════════════════════════════════════════════════════════ */
 export const FileManagerRecipe: Story = {
   render: () => html`
-    <md-list style="inline-size: 520px; max-inline-size: 100%;" list-style="standard" label="Documents">
-      <md-list-item
+    <awc-list style="inline-size: 520px; max-inline-size: 100%;" list-style="standard" label="Documents">
+      <awc-list-item
         type="button"
         headline="annual-report.pdf"
         supporting-text="2.4 MB · Modified yesterday"
         leading-icon="picture_as_pdf"
       >
-        <md-icon-button slot="trailing" icon="more_vert" aria-label="More options"></md-icon-button>
-      </md-list-item>
-      <md-divider></md-divider>
-      <md-list-item
+        <awc-icon-button slot="trailing" icon="more_vert" aria-label="More options"></awc-icon-button>
+      </awc-list-item>
+      <awc-divider></awc-divider>
+      <awc-list-item
         type="button"
         headline="design-system.figma"
         supporting-text="14.8 MB · Modified 2 days ago"
         leading-icon="palette"
       >
-        <md-icon-button slot="trailing" icon="more_vert" aria-label="More options"></md-icon-button>
-      </md-list-item>
-      <md-divider></md-divider>
-      <md-list-item
+        <awc-icon-button slot="trailing" icon="more_vert" aria-label="More options"></awc-icon-button>
+      </awc-list-item>
+      <awc-divider></awc-divider>
+      <awc-list-item
         type="button"
         headline="budget-2026.xlsx"
         supporting-text="384 KB · Modified last week"
         leading-icon="table_chart"
       >
-        <md-icon-button slot="trailing" icon="more_vert" aria-label="More options"></md-icon-button>
-      </md-list-item>
-      <md-divider></md-divider>
-      <md-list-item
+        <awc-icon-button slot="trailing" icon="more_vert" aria-label="More options"></awc-icon-button>
+      </awc-list-item>
+      <awc-divider></awc-divider>
+      <awc-list-item
         type="button"
         headline="vacation-photos/"
         supporting-text="12 items · Folder"
         leading-icon="folder"
         trailing-icon="chevron_right"
-      ></md-list-item>
-      <md-divider></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider></awc-divider>
+      <awc-list-item
         type="button"
         headline="archive.zip"
         supporting-text="220 MB · Modified last month"
         leading-icon="folder_zip"
       >
-        <md-icon-button slot="trailing" icon="more_vert" aria-label="More options"></md-icon-button>
-      </md-list-item>
-    </md-list>
+        <awc-icon-button slot="trailing" icon="more_vert" aria-label="More options"></awc-icon-button>
+      </awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -2988,27 +2988,27 @@ export const FileManagerRecipe: Story = {
    ═══════════════════════════════════════════════════════════════════════════ */
 export const NotificationPreferencesRecipe: Story = {
   render: (_args, { globals }) => html`
-    <md-list style="inline-size: 480px; max-inline-size: 100%;" label=${t(globals.locale, 'list.notificationPreferences')}>
-      <md-list-item type="text" headline=${t(globals.locale, 'list.email')} supporting-text=${t(globals.locale, 'list.dailyDigestActivity')} leading-icon="mail">
-        <md-switch slot="trailing" selected aria-label="Toggle email notifications"></md-switch>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="text" headline=${t(globals.locale, 'list.push')} supporting-text=${t(globals.locale, 'list.realTimeMobileAlerts')} leading-icon="notifications_active">
-        <md-switch slot="trailing" selected aria-label="Toggle push notifications"></md-switch>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="text" headline=${t(globals.locale, 'list.sms')} supporting-text=${t(globals.locale, 'list.criticalAlertsOnly')} leading-icon="sms">
-        <md-switch slot="trailing" aria-label="Toggle SMS notifications"></md-switch>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="text" headline=${t(globals.locale, 'list.doNotDisturb')} supporting-text=${t(globals.locale, 'list.silenceAll')} leading-icon="do_not_disturb_on">
-        <md-switch slot="trailing" selected icons aria-label="Toggle do not disturb"></md-switch>
-      </md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item type="text" headline=${t(globals.locale, 'list.autoUpdateApps')} supporting-text=${t(globals.locale, 'list.overWifiOnly')} leading-icon="autorenew">
-        <md-checkbox slot="trailing" checked aria-label="Auto-update apps"></md-checkbox>
-      </md-list-item>
-    </md-list>
+    <awc-list style="inline-size: 480px; max-inline-size: 100%;" label=${t(globals.locale, 'list.notificationPreferences')}>
+      <awc-list-item type="text" headline=${t(globals.locale, 'list.email')} supporting-text=${t(globals.locale, 'list.dailyDigestActivity')} leading-icon="mail">
+        <awc-switch slot="trailing" selected aria-label="Toggle email notifications"></awc-switch>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="text" headline=${t(globals.locale, 'list.push')} supporting-text=${t(globals.locale, 'list.realTimeMobileAlerts')} leading-icon="notifications_active">
+        <awc-switch slot="trailing" selected aria-label="Toggle push notifications"></awc-switch>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="text" headline=${t(globals.locale, 'list.sms')} supporting-text=${t(globals.locale, 'list.criticalAlertsOnly')} leading-icon="sms">
+        <awc-switch slot="trailing" aria-label="Toggle SMS notifications"></awc-switch>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="text" headline=${t(globals.locale, 'list.doNotDisturb')} supporting-text=${t(globals.locale, 'list.silenceAll')} leading-icon="do_not_disturb_on">
+        <awc-switch slot="trailing" selected icons aria-label="Toggle do not disturb"></awc-switch>
+      </awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item type="text" headline=${t(globals.locale, 'list.autoUpdateApps')} supporting-text=${t(globals.locale, 'list.overWifiOnly')} leading-icon="autorenew">
+        <awc-checkbox slot="trailing" checked aria-label="Auto-update apps"></awc-checkbox>
+      </awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -3017,8 +3017,8 @@ export const NotificationPreferencesRecipe: Story = {
    ═══════════════════════════════════════════════════════════════════════════ */
 export const MusicLibraryRecipe: Story = {
   render: () => html`
-    <md-list style="inline-size: 520px; max-inline-size: 100%;" label="Recently played">
-      <md-list-item
+    <awc-list style="inline-size: 520px; max-inline-size: 100%;" label="Recently played">
+      <awc-list-item
         type="button"
         overline="ALBUM"
         headline="Random Access Memories"
@@ -3026,9 +3026,9 @@ export const MusicLibraryRecipe: Story = {
         leading-image="https://picsum.photos/seed/m1/112/112"
         leading-image-alt="Random Access Memories cover"
         trailing-icon="play_arrow"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         overline="SINGLE"
         headline="Get Lucky"
@@ -3036,9 +3036,9 @@ export const MusicLibraryRecipe: Story = {
         leading-image="https://picsum.photos/seed/m2/112/112"
         leading-image-alt="Get Lucky cover"
         trailing-icon="play_arrow"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         overline="PLAYLIST"
         headline="Focus deep work"
@@ -3046,9 +3046,9 @@ export const MusicLibraryRecipe: Story = {
         leading-image="https://picsum.photos/seed/m3/112/112"
         leading-image-alt="Playlist cover"
         trailing-icon="play_arrow"
-      ></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item
+      ></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item
         type="button"
         overline="PODCAST"
         headline="The Daily — Wednesday"
@@ -3056,8 +3056,8 @@ export const MusicLibraryRecipe: Story = {
         leading-image="https://picsum.photos/seed/m4/112/112"
         leading-image-alt="The Daily artwork"
         trailing-icon="play_arrow"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
   `,
 };
 
@@ -3141,42 +3141,42 @@ export const Reorderable: Story = {
     }, 0);
     return html`
       ${caption('Grab a row\u2019s trailing drag handle (\u2807) and drag to reorder. The dragged row lifts with a level-4 shadow + 16 % state layer, keeps its resting width and rounded shape, and the list emits mdReorder { from, to, order } on drop. The status line below logs the latest event.')}
-      <md-list
+      <awc-list
         id="reorder-repro-list"
         style="inline-size: 520px; max-inline-size: 100%;"
         label="Reorder queue"
         reorderable
         interaction-mode="multi-action"
       >
-        <md-list-item
+        <awc-list-item
           type="button"
           headline="21st Century Strangers"
           supporting-text="For Now · NBR"
           leading-image="https://picsum.photos/seed/r1/112/112"
           leading-image-alt="21st Century Strangers cover"
-        ></md-list-item>
-        <md-list-item
+        ></awc-list-item>
+        <awc-list-item
           type="button"
           headline="Midnight City"
           supporting-text="M83 · Hurry Up, We're Dreaming"
           leading-image="https://picsum.photos/seed/r2/112/112"
           leading-image-alt="Midnight City cover"
-        ></md-list-item>
-        <md-list-item
+        ></awc-list-item>
+        <awc-list-item
           type="button"
           headline="Instant Crush"
           supporting-text="Daft Punk feat. Julian Casablancas"
           leading-image="https://picsum.photos/seed/r3/112/112"
           leading-image-alt="Instant Crush cover"
-        ></md-list-item>
-        <md-list-item
+        ></awc-list-item>
+        <awc-list-item
           type="button"
           headline="The Less I Know the Better"
           supporting-text="Tame Impala · Currents"
           leading-image="https://picsum.photos/seed/r4/112/112"
           leading-image-alt="The Less I Know the Better cover"
-        ></md-list-item>
-      </md-list>
+        ></awc-list-item>
+      </awc-list>
       <p
         id="reorder-status"
         style="margin-block-start: 16px; font-family: var(--md-sys-typescale-body-medium-font, system-ui); font-size: 13px; color: var(--md-sys-color-on-surface-variant, #49454f);"
@@ -3202,7 +3202,7 @@ export const Responsiveness: Story = {
           'built-in ellipsis when space is tight; hover truncated text to ' +
           'read the full string via the native browser tooltip. At 320px ' +
           'three-line items still keep trailing controls accessible. Pair ' +
-          'with <code>md-divider inset-start</code> for inset separators ' +
+          'with <code>awc-divider inset-start</code> for inset separators ' +
           'that scale with the list width.',
       },
     },
@@ -3239,31 +3239,31 @@ export const Responsiveness: Story = {
             <div>
               <div class="list-resp-vp__label">${vp.label}</div>
               <div class="list-resp-vp" style="inline-size: ${vp.width}; max-inline-size: 100%;">
-                <md-list label="Inbox">
-                  <md-list-item
+                <awc-list label="Inbox">
+                  <awc-list-item
                     type="button"
                     headline="Quarterly revenue report and forecast analysis for all regions"
                     supporting-text="Finance team · Updated 2 hours ago · Requires your review before end of day"
                     leading-icon="description"
                     trailing-icon="chevron_right"
-                  ></md-list-item>
-                  <md-divider inset-start></md-divider>
-                  <md-list-item
+                  ></awc-list-item>
+                  <awc-divider inset-start></awc-divider>
+                  <awc-list-item
                     type="button"
                     headline="Design system component audit — accessibility and RTL checklist"
                     supporting-text="Design · 14 comments · Assigned to you"
                     leading-icon="design_services"
                     trailing-icon="chevron_right"
-                  ></md-list-item>
-                  <md-divider inset-start></md-divider>
-                  <md-list-item
+                  ></awc-list-item>
+                  <awc-divider inset-start></awc-divider>
+                  <awc-list-item
                     type="button"
                     headline="Team offsite planning"
                     supporting-text="HR · March 15–17 · 3 days"
                     leading-icon="event"
                     trailing-icon="chevron_right"
-                  ></md-list-item>
-                </md-list>
+                  ></awc-list-item>
+                </awc-list>
               </div>
             </div>
           `,
@@ -3275,13 +3275,13 @@ export const Responsiveness: Story = {
         <p style="margin: 0 0 16px; font-size: 14px; color: var(--md-sys-color-on-surface-variant);">
           <code>max-inline-size: 480px</code> keeps line length comfortable on wide screens.
         </p>
-        <md-list style="max-inline-size: 480px; margin-inline: auto;" label="Settings">
-          <md-list-item type="text" headline="Notifications" supporting-text="Push, email, and SMS" leading-icon="notifications"></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item type="text" headline="Privacy" supporting-text="Data and permissions" leading-icon="lock"></md-list-item>
-          <md-divider inset-start></md-divider>
-          <md-list-item type="text" headline="Account" supporting-text="Profile and security" leading-icon="person"></md-list-item>
-        </md-list>
+        <awc-list style="max-inline-size: 480px; margin-inline: auto;" label="Settings">
+          <awc-list-item type="text" headline="Notifications" supporting-text="Push, email, and SMS" leading-icon="notifications"></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item type="text" headline="Privacy" supporting-text="Data and permissions" leading-icon="lock"></awc-list-item>
+          <awc-divider inset-start></awc-divider>
+          <awc-list-item type="text" headline="Account" supporting-text="Profile and security" leading-icon="person"></awc-list-item>
+        </awc-list>
       </section>
 
       <section>
@@ -3290,23 +3290,23 @@ export const Responsiveness: Story = {
           Drag the bottom-right corner to see text truncation in action.
         </p>
         <div class="list-resp-vp list-resp-live">
-          <md-list label="Messages">
-            <md-list-item
+          <awc-list label="Messages">
+            <awc-list-item
               type="button"
               headline="Re: Project timeline update and milestone deliverables for Q3"
               supporting-text="Alex Chen · Hey, can we sync on the revised schedule before Friday's standup?"
               leading-icon="mail"
               trailing-icon="chevron_right"
-            ></md-list-item>
-            <md-divider inset-start></md-divider>
-            <md-list-item
+            ></awc-list-item>
+            <awc-divider inset-start></awc-divider>
+            <awc-list-item
               type="button"
               headline="Invoice #4821"
               supporting-text="Accounting · Payment due in 5 days"
               leading-icon="receipt"
               trailing-icon="chevron_right"
-            ></md-list-item>
-          </md-list>
+            ></awc-list-item>
+          </awc-list>
         </div>
       </section>
     </div>
@@ -3320,12 +3320,12 @@ export const DynamicReconfiguration: Story = {
   name: 'Dynamic reconfiguration (watchers + observer)',
   play: async ({ canvasElement, step }) => {
     const list = await getMdList(canvasElement);
-    const el = list as HTMLMdListElement;
-    const divider = list.querySelector(':scope > md-divider') as HTMLElement;
+    const el = list as HTMLAwcListElement;
+    const divider = list.querySelector(':scope > awc-divider') as HTMLElement;
 
     await step('Baseline: a plain list is role="list" and interleaved dividers are hidden from AT', async () => {
       await waitFor(() => expect(list.getAttribute('role')).toBe('list'));
-      // A list/listbox may only own listitems/options, so md-list marks dividers aria-hidden.
+      // A list/listbox may only own listitems/options, so awc-list marks dividers aria-hidden.
       await waitFor(() => expect(divider.getAttribute('aria-hidden')).toBe('true'));
     });
 
@@ -3339,7 +3339,7 @@ export const DynamicReconfiguration: Story = {
     await step('role-override wins over selection mode and revives the divider separator semantics', async () => {
       el.roleOverride = 'menu';
       await waitFor(() => expect(list.getAttribute('role')).toBe('menu'));
-      // A menu permits separators → md-list stops hiding the divider (else-branch of syncDividers).
+      // A menu permits separators → awc-list stops hiding the divider (else-branch of syncDividers).
       await waitFor(() => expect(divider.hasAttribute('aria-hidden')).toBe(false));
     });
 
@@ -3363,11 +3363,11 @@ export const DynamicReconfiguration: Story = {
 
     await step('MutationObserver adopts a row appended at runtime — it inherits option semantics', async () => {
       const before = rowsOf(list).length;
-      const added = document.createElement('md-list-item');
+      const added = document.createElement('awc-list-item');
       added.setAttribute('headline', 'Appended row');
       list.appendChild(added);
       await waitFor(() => expect(rowsOf(list).length).toBe(before + 1));
-      // The new row only becomes role="option" once md-list's observer propagates
+      // The new row only becomes role="option" once awc-list's observer propagates
       // selection-mode down to it — so this proves the observer ran.
       await waitFor(() => expect(added.getAttribute('role')).toBe('option'));
     });
@@ -3378,12 +3378,12 @@ export const DynamicReconfiguration: Story = {
         'interaction-mode and reorderable, then appends a row — and the container re-syncs its ARIA role, ' +
         'divider semantics, per-row modes and roving focus with no re-authoring.',
     )}
-    <md-list id="dynamic-reconfig-list" style="max-inline-size: 380px;" label="Reconfigurable list">
-      <md-list-item headline="One" leading-icon="looks_one"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item headline="Two" leading-icon="looks_two"></md-list-item>
-      <md-divider inset-start></md-divider>
-      <md-list-item headline="Three" leading-icon="looks_3"></md-list-item>
-    </md-list>
+    <awc-list id="dynamic-reconfig-list" style="max-inline-size: 380px;" label="Reconfigurable list">
+      <awc-list-item headline="One" leading-icon="looks_one"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item headline="Two" leading-icon="looks_two"></awc-list-item>
+      <awc-divider inset-start></awc-divider>
+      <awc-list-item headline="Three" leading-icon="looks_3"></awc-list-item>
+    </awc-list>
   `,
 };

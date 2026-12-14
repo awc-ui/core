@@ -1,11 +1,11 @@
 /**
  * The placeholder shapes every screen shows while it settles.
  *
- * PLAIN DOM, NOT `md-skeleton`. Every shape here is a `<div class="skel">`
+ * PLAIN DOM, NOT `awc-skeleton`. Every shape here is a `<div class="skel">`
  * styled from tokens in `app.css`, and that is the single most important thing
  * about this file.
  *
- * The obvious version used `md-skeleton` and `md-card` — the library HAS a
+ * The obvious version used `awc-skeleton` and `awc-card` — the library HAS a
  * skeleton component, and §5.5 recommends it. But those are lazily-hydrated
  * custom elements exactly like the content they stand in for, so the placeholder
  * caught the same disease it was there to treat: measured on holdings, the
@@ -14,7 +14,7 @@
  * pops open. Divs have their size in the first paint, before a chunk has
  * loaded — which is the only property a placeholder actually needs.
  *
- * `md-skeleton` remains the right answer for a placeholder INSIDE an already-
+ * `awc-skeleton` remains the right answer for a placeholder INSIDE an already-
  * hydrated screen — a panel waiting on one fetch, a row streaming in. It is the
  * wrong answer for the placeholder that covers a screen's own first paint.
  *
@@ -48,8 +48,8 @@ export const SKELETON_MS = 550;
  * One placeholder bar with a corner of its own.
  *
  * A single `border-radius` for everything would be wrong in both directions:
- * measured off the real holdings filter bar, `md-search` is a 9999px pill, an
- * outlined text field is 4px, `md-chip` is 8px and `md-split-button` is 20px.
+ * measured off the real holdings filter bar, `awc-search` is a 9999px pill, an
+ * outlined text field is 4px, `awc-chip` is 8px and `awc-split-button` is 20px.
  *
  * `flex` is how a bar takes the SAME share of a `.row` its control does — the
  * fields in that bar are laid out by `flex: 1 1 260px` and friends, and a

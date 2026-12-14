@@ -23,7 +23,7 @@ overlay** (`utils/charts/engine`). The guidance below is house rules.
 :::
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="Live preview"
   storyId="charts-sparkline--playground"
   attrs={{ variant: 'line', color: 'primary' }}
@@ -33,7 +33,7 @@ overlay** (`utils/charts/engine`). The guidance below is house rules.
 
 ## Install
 
-<ComponentSetup tag="md-sparkline" example="" />
+<ComponentSetup tag="awc-sparkline" example="" />
 
 ## When to use
 
@@ -45,13 +45,13 @@ overlay** (`utils/charts/engine`). The guidance below is house rules.
 
 | Situation | Use instead |
 |---|---|
-| A chart users will read values from | [`md-line-chart`](/components/line-chart/) |
-| Comparing categories | [`md-bar-chart`](/components/bar-chart/) |
-| Parts of a whole | [`md-pie-chart`](/components/pie-chart/) |
-| Cumulative volume as the main story | [`md-area-chart`](/components/area-chart/) |
+| A chart users will read values from | [`awc-line-chart`](/components/line-chart/) |
+| Comparing categories | [`awc-bar-chart`](/components/bar-chart/) |
+| Parts of a whole | [`awc-pie-chart`](/components/pie-chart/) |
+| Cumulative volume as the main story | [`awc-area-chart`](/components/area-chart/) |
 | Anything needing axes, a legend, or a title | The full chart components |
-| A determinate progress bar | [`md-progress-indicator`](/components/progress-indicator/) |
-| A single value | Plain text, [`md-badge`](/components/badge/) |
+| A determinate progress bar | [`awc-progress-indicator`](/components/progress-indicator/) |
+| A single value | Plain text, [`awc-badge`](/components/badge/) |
 
 ### Decision cues
 
@@ -71,7 +71,7 @@ overlay** (`utils/charts/engine`). The guidance below is house rules.
 ## Variants
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="Line (default)"
   storyId="charts-sparkline--variants"
   attrs={{ variant: 'line' }}
@@ -80,7 +80,7 @@ overlay** (`utils/charts/engine`). The guidance below is house rules.
 />
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="Bar"
   attrs={{ variant: 'bar' }}
   fixture={{ data: [12, 14, 13, 18, 22, 20, 24, 28, 26, 32, 36, 40] }}
@@ -88,7 +88,7 @@ overlay** (`utils/charts/engine`). The guidance below is house rules.
 />
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="Area"
   attrs={{ variant: 'area' }}
   fixture={{ data: [12, 14, 13, 18, 22, 20, 24, 28, 26, 32, 36, 40] }}
@@ -104,7 +104,7 @@ reader will compare them.
 :::
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="Auto-scaled — the two shapes look equivalent"
   storyId="charts-sparkline--shared-scale"
   attrs={{ variant: 'bar', color: 'primary' }}
@@ -113,7 +113,7 @@ reader will compare them.
 />
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="Same series, min=0 max=100 — the real magnitude shows"
   attrs={{ variant: 'bar', color: 'primary', min: 0, max: 100 }}
   fixture={{ data: [8, 9, 7, 10, 9, 11, 10] }}
@@ -135,7 +135,7 @@ extremes *are* the edges, so a combined "extremes + edges" mode collapsed to two
 dots and read as nothing.)
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="show-marks=all — a dot on every sample"
   attrs={{ variant: 'line', 'show-marks': 'all' }}
   fixture={{ data: [12, 14, 13, 18, 22, 20, 24, 28, 26, 32, 36, 40] }}
@@ -143,7 +143,7 @@ dots and read as nothing.)
 />
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="show-marks=none"
   storyId="charts-sparkline--no-marks"
   attrs={{ variant: 'line', 'show-marks': 'none' }}
@@ -173,7 +173,7 @@ A `label` is worth adding: it is the only part of the band that reaches a screen
 reader, appended to the host's generated summary as *"Highlighted: …"*.
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="Two windows — indices 1–3 tinted explicitly, indices 6–8 in the series colour"
   storyId="charts-sparkline--reference-area"
   attrs={{ variant: 'line', min: 0, max: 100 }}
@@ -193,7 +193,7 @@ A sparkline has no axis, so it can only ever say "the shape went like this".
 **Always pair it with the actual number.**
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="KPI sparkline (area variant)"
   storyId="charts-sparkline--in-a-kpi-tile"
   attrs={{ variant: 'area', color: 'tertiary' }}
@@ -204,12 +204,12 @@ A sparkline has no axis, so it can only ever say "the shape went like this".
 The composition it belongs in — the number first, the shape underneath it:
 
 <ComponentDemo
-  html={`<md-card variant="outlined" style="max-inline-size:260px;padding:16px;display:grid;gap:6px;">
+  html={`<awc-card variant="outlined" style="max-inline-size:260px;padding:16px;display:grid;gap:6px;">
   <span style="font-size:.75rem;opacity:.7;">Visits this week</span>
   <strong style="font-size:1.75rem;line-height:1;">12,480</strong>
   <span style="font-size:.75rem;opacity:.7;">up 8% on last week</span>
-  <md-sparkline id="kpi-spark" variant="area" color="primary" height="32px"></md-sparkline>
-</md-card>`}
+  <awc-sparkline id="kpi-spark" variant="area" color="primary" height="32px"></awc-sparkline>
+</awc-card>`}
   label="KPI tile — the text carries the meaning, the sparkline carries the shape"
   script={`const spark = root.querySelector('#kpi-spark');
 spark.data = [40, 38, 42, 35, 52, 48, 55, 41, 60, 58, 65, 70];`}
@@ -221,7 +221,7 @@ Turn the tooltip off inside an already-clickable row — it competes with the ro
 target — and set `min` / `max` so every row shares one scale.
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="Table-cell sparkline: no tooltip, fixed scale"
   storyId="charts-sparkline--inside-a-table"
   attrs={{ variant: 'bar', min: 0, max: 100, 'show-tooltip': 'false' }}
@@ -232,7 +232,7 @@ target — and set `min` / `max` so every row shares one scale.
 ## Curve
 
 `curve` shapes the line between points, exactly as on
-[`md-line-chart`](/components/line-chart/): `smooth` (default), `linear`,
+[`awc-line-chart`](/components/line-chart/): `smooth` (default), `linear`,
 `monotone`, `step`, `step-before`, `step-middle`.
 
 At sparkline size the difference is small but not cosmetic — `smooth` overshoots
@@ -240,7 +240,7 @@ between samples, so a 7-point series can imply a peak it never reached. When the
 shape is a claim rather than decoration, use `linear` or `monotone`.
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="curve='smooth' (default) — the curve rides past the marked readings"
   attrs={{ variant: 'line', curve: 'smooth', 'show-marks': 'all', color: 'primary' }}
   fixture={{ data: [12, 34, 22, 48, 30, 56, 41] }}
@@ -248,7 +248,7 @@ shape is a claim rather than decoration, use `linear` or `monotone`.
 />
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="curve='linear' — honest about where the readings are"
   attrs={{ variant: 'line', curve: 'linear', 'show-marks': 'all', color: 'primary' }}
   fixture={{ data: [12, 34, 22, 48, 30, 56, 41] }}
@@ -274,7 +274,7 @@ heavy in a table cell.
 </div>
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="A heavier line with larger extremes"
   attrs={{ variant: 'line', 'line-width': 3, 'mark-size': 5, 'show-marks': 'extremes', color: 'tertiary' }}
   fixture={{ data: [8, 14, 11, 22, 18, 27, 24, 31] }}
@@ -282,7 +282,7 @@ heavy in a table cell.
 />
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="Rounded bars"
   attrs={{ variant: 'bar', 'bar-width': 8, 'corner-radius': 4, color: 'primary' }}
   fixture={{ data: [12, 19, 15, 24, 28, 22, 30] }}
@@ -297,7 +297,7 @@ or table: dozens of tiny charts all animating at once reads as noise, not
 delight.
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="no-animation — the shape is there on first paint, no grow-and-fade"
   attrs={{ variant: 'line', color: 'primary', 'no-animation': true }}
   fixture={{ data: [12, 14, 13, 18, 22, 20, 24, 28, 26, 32, 36, 40] }}
@@ -318,7 +318,7 @@ This is the sparkline the snippets below wire up. Click a point and the handler
 logs `dataIndex` and `value` — open your console to watch the payloads arrive.
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="Live preview — click a point, the payload lands in your console"
   storyId="charts-sparkline--playground"
   hideCode
@@ -339,7 +339,7 @@ logs `dataIndex` and `value` — open your console to watch the payloads arrive.
 />
 
 <TechnologyTabs
-  html={`<md-sparkline id="trend" variant="area" color="primary" height="32px"></md-sparkline>
+  html={`<awc-sparkline id="trend" variant="area" color="primary" height="32px"></awc-sparkline>
 
 <script type="module">
   const spark = document.getElementById('trend');
@@ -376,7 +376,7 @@ export function Trend() {
 @Component({
   selector: 'app-trend',
   template: \`
-    <md-sparkline
+    <awc-sparkline
       [data]="data"
       [labels]="labels"
       [valueFormatter]="valueFormatter"
@@ -384,7 +384,7 @@ export function Trend() {
       color="primary"
       height="32px"
       (mdSparkClick)="onClick($event)"
-    ></md-sparkline>
+    ></awc-sparkline>
   \`,
 })
 export class TrendComponent {
@@ -405,7 +405,7 @@ function onClick(e: CustomEvent) {
 </script>
 
 <template>
-  <md-sparkline
+  <awc-sparkline
     :data="data"
     :labels="labels"
     :valueFormatter="valueFormatter"
@@ -425,7 +425,7 @@ function onClick(e: CustomEvent) {
   }
 </script>
 
-<md-sparkline
+<awc-sparkline
   data={data}
   labels={labels}
   valueFormatter={valueFormatter}
@@ -490,7 +490,7 @@ custom properties. If you want any of those, you want a full chart.
 - Honour `prefers-reduced-motion` with `no-animation`.
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="Decorative use — aria-hidden suppresses the generated summary, so the surrounding text speaks once"
   attrs={{ variant: 'line', color: 'primary', 'show-tooltip': 'false', 'aria-hidden': 'true' }}
   fixture={{ data: [40, 38, 42, 35, 52, 48, 55, 41, 60, 58, 65, 70] }}
@@ -498,7 +498,7 @@ custom properties. If you want any of those, you want a full chart.
 />
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="Informative use — inspect the host: role=img, aria-label 'Sparkline, latest 36, range 12 to 36.'"
   attrs={{ variant: 'area', color: 'tertiary' }}
   fixture={{ data: [12, 18, 15, 24, 31, 27, 36] }}
@@ -517,9 +517,9 @@ pixels move. See [RTL](/behaviour/rtl/).
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;inline-size:100%;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
-  <md-sparkline id="sp-dir-ltr" dir="ltr" variant="bar" color="primary" min="0" height="64px"></md-sparkline>
+  <awc-sparkline id="sp-dir-ltr" dir="ltr" variant="bar" color="primary" min="0" height="64px"></awc-sparkline>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
-  <md-sparkline id="sp-dir-rtl" dir="rtl" variant="bar" color="primary" min="0" height="64px"></md-sparkline>
+  <awc-sparkline id="sp-dir-rtl" dir="rtl" variant="bar" color="primary" min="0" height="64px"></awc-sparkline>
 </div>`}
   label="Same array, dir=ltr vs dir=rtl — the rise climbs right, then left"
   script={`const ltr = root.querySelector('#sp-dir-ltr');
@@ -538,9 +538,9 @@ rtl.data = [4, 9, 14, 20, 27, 35, 44];`}
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;inline-size:100%;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <md-sparkline id="sp-den-0" variant="area" color="primary"></md-sparkline>
+  <awc-sparkline id="sp-den-0" variant="area" color="primary"></awc-sparkline>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <div data-density="-4"><md-sparkline id="sp-den-4" variant="area" color="primary"></md-sparkline></div>
+  <div data-density="-4"><awc-sparkline id="sp-den-4" variant="area" color="primary"></awc-sparkline></div>
 </div>`}
   label="Default box at density 0 and inside data-density=-4 — both stay 28px tall"
   script={`const den0 = root.querySelector('#sp-den-0');
@@ -563,7 +563,7 @@ In Storybook: [dark theme](/storybook/?path=/story/charts-sparkline--dark-theme)
 | `--md-sparkline-min-inline-size` | Minimum width before clipping | `32px` |
 
 <ChartDemo
-  tag="md-sparkline"
+  tag="awc-sparkline"
   label="Themed instance — block-size and min-inline-size set through the custom properties"
   attrs={{ variant: 'area', color: 'tertiary' }}
   fixture={{ data: [22, 26, 24, 31, 29, 38, 44, 41, 50] }}
@@ -571,7 +571,7 @@ In Storybook: [dark theme](/storybook/?path=/story/charts-sparkline--dark-theme)
 />
 
 ```css
-md-sparkline.tile-sparkline {
+awc-sparkline.tile-sparkline {
   --md-sparkline-block-size: 36px;
   --md-sparkline-min-inline-size: 48px;
 }
@@ -589,7 +589,7 @@ and there are no slots.
   }
 </style>
 <div style="padding:8px 4px;">
-  <md-sparkline id="sp-part" class="sp-parted" variant="line" color="primary" height="48px"></md-sparkline>
+  <awc-sparkline id="sp-part" class="sp-parted" variant="line" color="primary" height="48px"></awc-sparkline>
 </div>`}
   label="::part(canvas) — the drawing surface outlined, so you can see the box the engine gets"
   script={`const spark = root.querySelector('#sp-part');
@@ -597,7 +597,7 @@ spark.data = [22, 26, 24, 31, 29, 38, 44, 41, 50];`}
 />
 
 ```css
-md-sparkline::part(canvas) {
+awc-sparkline::part(canvas) {
   outline: 1px dashed rgba(124, 111, 214, 0.55);
   outline-offset: 3px;
 }
@@ -606,14 +606,14 @@ md-sparkline::part(canvas) {
 
 ## Related
 
-[`md-line-chart`](/components/line-chart/) ·
-[`md-bar-chart`](/components/bar-chart/) ·
-[`md-area-chart`](/components/area-chart/) ·
-[`md-pie-chart`](/components/pie-chart/) ·
-[`md-card`](/components/card/) ·
-[`md-table-cell`](/components/table/#md-table-cell) ·
-[`md-progress-indicator`](/components/progress-indicator/)
+[`awc-line-chart`](/components/line-chart/) ·
+[`awc-bar-chart`](/components/bar-chart/) ·
+[`awc-area-chart`](/components/area-chart/) ·
+[`awc-pie-chart`](/components/pie-chart/) ·
+[`awc-card`](/components/card/) ·
+[`awc-table-cell`](/components/table/#awc-table-cell) ·
+[`awc-progress-indicator`](/components/progress-indicator/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-sparkline" />
+<LLMContext tag="awc-sparkline" />

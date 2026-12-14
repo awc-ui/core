@@ -31,14 +31,14 @@
 }
 
 .inline-theme .inline-theme-focused > *,
-.inline-theme .inline-theme-focused md-card { min-inline-size: 0; }
+.inline-theme .inline-theme-focused awc-card { min-inline-size: 0; }
 .inline-theme .inline-theme-header > div { display: grid; gap: 5px; }
 .inline-theme .inline-theme-header p { max-inline-size: 58ch; margin: 0; color: var(--md-sys-color-on-surface-variant); font-size: 13px; }
 .inline-theme .inline-theme-eyebrow { color: var(--md-sys-color-on-surface-variant); font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
 .inline-theme .inline-theme-focused { gap: 16px; }
 .inline-theme .inline-theme-focused h3 { margin: 5px 0; font-size: 18px; }
-.inline-theme .inline-theme-focused md-card { display: grid; gap: 8px; padding: 18px; }
-.inline-theme .inline-theme-focused md-card p { margin: 0; color: var(--md-sys-color-on-surface-variant); font-size: 13px; }
+.inline-theme .inline-theme-focused awc-card { display: grid; gap: 8px; padding: 18px; }
+.inline-theme .inline-theme-focused awc-card p { margin: 0; color: var(--md-sys-color-on-surface-variant); font-size: 13px; }
 .inline-theme .inline-theme-overview-grid,
 .inline-theme .inline-theme-brand-grid,
 .inline-theme .inline-theme-custom-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .85fr); gap: 12px; align-items: stretch; }
@@ -52,7 +52,7 @@
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
-.inline-theme .inline-theme-mode-grid md-card { align-content: start; min-block-size: 200px; }
+.inline-theme .inline-theme-mode-grid awc-card { align-content: start; min-block-size: 200px; }
 .inline-theme .inline-theme-brand-export .inline-theme-export-toolbar > div { display: flex; flex-wrap: wrap; gap: 8px; }
 .inline-theme .inline-theme-brand-export code { white-space: pre-wrap; overflow-wrap: anywhere; }
 .inline-theme .inline-theme-brand-export { display: grid; align-content: start; gap: 8px; min-inline-size: 0; }
@@ -121,7 +121,7 @@
   min-inline-size: 0;
 }
 
-.inline-theme .inline-theme-seed md-color-picker {
+.inline-theme .inline-theme-seed awc-color-picker {
   --md-color-picker-width: min(296px, calc(100cqi - 60px));
 }
 
@@ -233,7 +233,7 @@
   border-radius: 12px;
 }
 
-.inline-theme .inline-theme-preview > md-card {
+.inline-theme .inline-theme-preview > awc-card {
   --md-card-min-width: 0;
   --md-card-padding: clamp(12px, 4cqi, 20px);
   --md-card-gap: 10px;
@@ -251,12 +251,12 @@
   flex: 0 0 auto;
 }
 
-.inline-theme .inline-theme-avatar md-avatar {
+.inline-theme .inline-theme-avatar awc-avatar {
   --md-avatar-container-color: var(--md-sys-color-primary-container);
   --md-avatar-label-color: var(--md-sys-color-on-primary-container);
 }
 
-.inline-theme .inline-theme-avatar md-status-dot {
+.inline-theme .inline-theme-avatar awc-status-dot {
   --md-status-dot-outline-color: var(--md-sys-color-surface-container-highest);
 }
 
@@ -290,13 +290,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-.inline-theme .inline-theme-release md-progress-indicator {
+.inline-theme .inline-theme-release awc-progress-indicator {
   grid-column: 1 / -1;
   inline-size: 100%;
   min-inline-size: 0;
 }
 
-.inline-theme .inline-theme-settings md-text-field {
+.inline-theme .inline-theme-settings awc-text-field {
   min-inline-size: 0;
   inline-size: 100%;
 }
@@ -332,8 +332,8 @@
   justify-content: flex-start;
 }
 
-.inline-theme .inline-theme-preference md-switch,
-.inline-theme .inline-theme-preference md-checkbox {
+.inline-theme .inline-theme-preference awc-switch,
+.inline-theme .inline-theme-preference awc-checkbox {
   flex: 0 0 auto;
 }
 
@@ -444,7 +444,7 @@
 }
 
 @container (max-width: 490px) {
-  .inline-theme .inline-theme-header > md-segmented-button-set {
+  .inline-theme .inline-theme-header > awc-segmented-button-set {
     max-inline-size: 100%;
     overflow-x: auto;
   }
@@ -468,7 +468,7 @@
     grid-column: 1 / -1;
   }
 
-  .inline-theme .inline-theme-seed[data-seed="tertiary"] md-color-picker::part(popover) {
+  .inline-theme .inline-theme-seed[data-seed="tertiary"] awc-color-picker::part(popover) {
     inset-inline-end: 0;
   }
 

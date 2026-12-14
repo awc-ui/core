@@ -54,7 +54,7 @@ internal fun chipColorHex(value:String?)=value?.takeIf { it.matches(ChipHex) }?.
 private fun chipLength(value:Double?)=value?.takeIf { it.isFinite() && it>=0 }
 
 /**
- * The twelve public md-chip hooks (`--md-chip-*`). Unset fields keep the variant / appearance /
+ * The twelve public awc-chip hooks (`--md-chip-*`). Unset fields keep the variant / appearance /
  * colour-role / density defaults; the disabled rules still override the content colours and the
  * elevation, as in the source. Colours are `#RRGGBB` or `#RRGGBBAA`; lengths are dp.
  */
@@ -116,7 +116,7 @@ internal val LocalAWCChipStretch=staticCompositionLocalOf { false }
 @Composable fun AWCChipReducedMotionScope(reduced:Boolean?,content:@Composable ()->Unit)=CompositionLocalProvider(LocalAWCChipReducedMotion provides reduced,content=content)
 @Composable fun AWCChipInspectionScope(onChip:(AWCChipInspection)->Unit,content:@Composable ()->Unit)=CompositionLocalProvider(LocalAWCChipInspector provides onChip,content=content)
 
-/** md-chip.tsx class / attribute logic. */
+/** awc-chip.tsx class / attribute logic. */
 internal data class ChipModel(val variant:String,val icon:String,val trailingIcon:String,val selected:Boolean,val selectable:Boolean?,val appearance:String,val color:String?,
                               val elevated:Boolean,val disabled:Boolean,val softDisabled:Boolean,val removable:Boolean?,val label:String,val contentAlign:String,val density:Double?,val hidden:Boolean) {
     val effectivelyDisabled get()=disabled || softDisabled
@@ -141,7 +141,7 @@ internal data class ChipModel(val variant:String,val icon:String,val trailingIco
 }
 internal data class ChipStates(val hover:Boolean=false,val focusVisible:Boolean=false,val active:Boolean=false)
 internal data class ChipResolved(val container:Color,val label:Color,val icon:Color,val outline:Color,val outlineVisible:Boolean,val stateLayer:Color,val elevation:List<NativeShadowLayer>)
-/** The source cascade (md-chip.css), rule by rule in specificity and source order. */
+/** The source cascade (awc-chip.css), rule by rule in specificity and source order. */
 internal class ChipStyle(val m:ChipModel,val a:AWCChipHookAppearance,val parts:AWCChipPartAppearance,val tokens:Map<String,String>) {
     fun token(name:String,fallback:String)=awcColor(tokens["--md-sys-color-$name"] ?: fallback,Color.Black)
     fun elevation(level:Int)=NativeShadowLayer.parse(tokens["--md-sys-elevation-$level"] ?: "none")
@@ -250,7 +250,7 @@ private fun chipPath(shape:AWCCornerShape,width:Float,height:Float,density:Float
         CornerRadius(r(radii[2].first),r(radii[2].second)),CornerRadius(r(radii[3].first),r(radii[3].second)))) }
 }
 
-/** md-chip: the source chip with its leading-icon, default and trailing-icon slots, native input, focus and removal. */
+/** awc-chip: the source chip with its leading-icon, default and trailing-icon slots, native input, focus and removal. */
 @Composable
 internal fun NativeChip(p:Props,onEvent:EventSink,slot:Slot?) {
     var selected by awcState(p["selected"]) { p.bool("selected") }
@@ -301,7 +301,7 @@ internal fun NativeChip(p:Props,onEvent:EventSink,slot:Slot?) {
         }
     }
     fun dispatch(name:String,detail:Map<String,AWCValue>):Boolean {
-        val event=AWCActionEvent(name,"md-chip",detail,targetID=target?.id ?: targetID)
+        val event=AWCActionEvent(name,"awc-chip",detail,targetID=target?.id ?: targetID)
         dispatchNativeAction(event,actions,target?.listeners?.invoke().orEmpty())
         emit(name,if(detail.isEmpty()) null else detail)
         return event.defaultPrevented
@@ -383,7 +383,7 @@ internal fun NativeChip(p:Props,onEvent:EventSink,slot:Slot?) {
         }
     },modifier=Modifier
         .onGloballyPositioned { root=it.positionInRoot();size=androidx.compose.ui.geometry.Size(it.size.width.toFloat(),it.size.height.toFloat()) }
-        .inspectAWCNode(inspection,"","md-chip")
+        .inspectAWCNode(inspection,"","awc-chip")
         .accordionShadow(shape,{ state.shadow.presented(state.frameMillis) },false)
         .drawWithContent {
             drawContent()

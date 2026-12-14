@@ -30,7 +30,7 @@ const listeners = { mdClick: () => emit('toggle', !props.following) };
 </script>
 
 <template>
-  <md-button
+  <awc-button
     v-if="action"
     v-awc="{ on: listeners }"
     :variant="action.variant"
@@ -38,5 +38,5 @@ const listeners = { mdClick: () => emit('toggle', !props.following) };
     :icon="action.icon ?? undefined"
   >
     {{ t(action.labelKey) }}
-  </md-button>
+  </awc-button>
 </template>

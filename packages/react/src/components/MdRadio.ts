@@ -10,20 +10,20 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdRadioCustomEvent } from "@awc-ui/core";
+import type { AwcRadioCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdRadio as MdRadioElement, defineCustomElement as defineMdRadio } from "@awc-ui/core/dist/components/md-radio.js";
+import { AwcRadio as AwcRadioElement, defineCustomElement as defineAwcRadio } from "@awc-ui/core/dist/components/awc-radio.js";
 
 export type MdRadioEvents = {
-    onMdChange: EventName<MdRadioCustomEvent<{ checked: boolean; value: string }>>,
-    onMdFocus: EventName<MdRadioCustomEvent<void>>,
-    onMdBlur: EventName<MdRadioCustomEvent<void>>,
-    onMdValidityChange: EventName<MdRadioCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdChange: EventName<AwcRadioCustomEvent<{ checked: boolean; value: string }>>,
+    onMdFocus: EventName<AwcRadioCustomEvent<void>>,
+    onMdBlur: EventName<AwcRadioCustomEvent<void>>,
+    onMdValidityChange: EventName<AwcRadioCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdRadio: StencilReactComponent<MdRadioElement, MdRadioEvents, Components.MdRadio> = /*@__PURE__*/ createComponent<MdRadioElement, MdRadioEvents, Components.MdRadio>({
-    tagName: 'md-radio',
-    elementClass: MdRadioElement,
+export const MdRadio: StencilReactComponent<AwcRadioElement, MdRadioEvents, Components.AwcRadio> = /*@__PURE__*/ createComponent<AwcRadioElement, MdRadioEvents, Components.AwcRadio>({
+    tagName: 'awc-radio',
+    elementClass: AwcRadioElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -32,5 +32,5 @@ export const MdRadio: StencilReactComponent<MdRadioElement, MdRadioEvents, Compo
         onMdBlur: 'mdBlur',
         onMdValidityChange: 'mdValidityChange'
     } as MdRadioEvents,
-    defineCustomElement: defineMdRadio
+    defineCustomElement: defineAwcRadio
 });

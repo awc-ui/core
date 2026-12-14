@@ -10,19 +10,19 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdListCustomEvent, MdListSelectDetail } from "@awc-ui/core";
+import type { AwcListCustomEvent, MdListSelectDetail } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdList as MdListElement, defineCustomElement as defineMdList } from "@awc-ui/core/dist/components/md-list.js";
+import { AwcList as AwcListElement, defineCustomElement as defineAwcList } from "@awc-ui/core/dist/components/awc-list.js";
 
 export type MdListEvents = {
-    onMdSelect: EventName<MdListCustomEvent<MdListSelectDetail>>,
-    onMdActivate: EventName<MdListCustomEvent<{ index: number; item: HTMLMdListItemElement }>>,
-    onMdReorder: EventName<MdListCustomEvent<{ from: number; to: number; order: number[] }>>
+    onMdSelect: EventName<AwcListCustomEvent<MdListSelectDetail>>,
+    onMdActivate: EventName<AwcListCustomEvent<{ index: number; item: HTMLAwcListItemElement }>>,
+    onMdReorder: EventName<AwcListCustomEvent<{ from: number; to: number; order: number[] }>>
 };
 
-export const MdList: StencilReactComponent<MdListElement, MdListEvents, Components.MdList> = /*@__PURE__*/ createComponent<MdListElement, MdListEvents, Components.MdList>({
-    tagName: 'md-list',
-    elementClass: MdListElement,
+export const MdList: StencilReactComponent<AwcListElement, MdListEvents, Components.AwcList> = /*@__PURE__*/ createComponent<AwcListElement, MdListEvents, Components.AwcList>({
+    tagName: 'awc-list',
+    elementClass: AwcListElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -30,5 +30,5 @@ export const MdList: StencilReactComponent<MdListElement, MdListEvents, Componen
         onMdActivate: 'mdActivate',
         onMdReorder: 'mdReorder'
     } as MdListEvents,
-    defineCustomElement: defineMdList
+    defineCustomElement: defineAwcList
 });

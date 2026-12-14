@@ -91,7 +91,7 @@ the mount is added on the way to the DOM and stripped on the way back from
 `location`, which is what `app.baseURL` used to do.
 
 Two things Vue Router would not have supplied anyway: the section nav and the
-breadcrumb trail are `md-button[href]` and `md-breadcrumb-item[href]` — custom
+breadcrumb trail are `awc-button[href]` and `awc-breadcrumb-item[href]` — custom
 elements containing real anchors — so they are routed by vetoing their `mdClick`
 / `mdSelect` events, not by a `<RouterLink>`.
 
@@ -147,7 +147,7 @@ you can leave from. Verified on all three, plus an unmatched path.
 ## The Vue-specific trap, and why `main.ts` loads the runtime
 
 **Vue decides per binding whether to write a DOM property or an HTML attribute
-on a custom element, and the test is `key in el`.** If `md-button` is already
+on a custom element, and the test is `key in el`.** If `awc-button` is already
 defined when Vue creates it, `variant` and `icon` are on the instance, so Vue
 writes properties and *no attribute is ever set*. If it is not yet defined, Vue
 writes attributes and Stencil reads them on upgrade. Both render identically —
@@ -163,8 +163,8 @@ the only one where it came down to a race** — between the app bundle and the
 component runtime, both starting from `<head>`.
 
 Measured: ten cold loads of identical bytes produced **two different parity
-fingerprints, five each** — `md-button[variant=tonal,icon=dashboard]` on one and
-a bare `md-button` on the other.
+fingerprints, five each** — `awc-button[variant=tonal,icon=dashboard]` on one and
+a bare `awc-button` on the other.
 
 Two changes fixed it, and both are load-bearing:
 
@@ -195,7 +195,7 @@ class or an `aria-*` attribute — never `getAttribute()` on a Stencil prop.
 fallback, so "the deep link works" means the files are really on disk — and
 drives **48 assertions** in a real browser: every route resolves on a cold load,
 the shipped HTML is an empty shell on every route and byte-identical across them,
-the `md-*` elements have shadow roots (so the runtime loaded from the right URL),
+the `awc-*` elements have shadow roots (so the runtime loaded from the right URL),
 Vue logs nothing, two cold loads produce the same parity fingerprint with its
 attributes intact, the section nav and the drill anchors and the back button all
 route without tearing down the document, the dock switches locale in place
@@ -203,7 +203,7 @@ without touching the path, the state query survives a hop, and the dock renders
 exactly once with all seven framework ids.
 
 At the repo root, `pnpm verify:showcase-parity` compares the sibling builds
-against each other on visible text, an ordered `md-*` fingerprint, the element
+against each other on visible text, an ordered `awc-*` fingerprint, the element
 census, live table rows, document height and block gaps.
 
 ## Layout

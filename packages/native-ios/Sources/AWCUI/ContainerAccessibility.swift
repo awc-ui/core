@@ -4,8 +4,8 @@ import AppKit
 import ObjectiveC
 #endif
 
-/// The accessibility role of a modal surface (md-dialog, md-bottom-sheet, the modal md-side-sheet), as the Web source declares
-/// it on the surface: `role="dialog"` / `role="alertdialog"` with `aria-modal="true"`, and `aria-describedby` for md-dialog.
+/// The accessibility role of a modal surface (awc-dialog, awc-bottom-sheet, the modal awc-side-sheet), as the Web source declares
+/// it on the surface: `role="dialog"` / `role="alertdialog"` with `aria-modal="true"`, and `aria-describedby` for awc-dialog.
 struct AWCModalSurfaceRole: Equatable {
     enum Kind: Equatable { case dialog, alertDialog }
     var kind: Kind, modal: Bool, description: String = ""

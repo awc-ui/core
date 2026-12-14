@@ -200,7 +200,7 @@ private enum class HeaderPart { Drag, Leading, Text, Trailing }
     child.targetID=target?.id ?: child.generatedTarget
     item.emit={ name,detail->
         if(candidate?.initializing==true) child.snapNext=true
-        accordionDispatch(name,"md-accordion-item",detail,child.generatedTarget,actions,target) { n,v->latestEmit.value(n,v) }
+        accordionDispatch(name,"awc-accordion-item",detail,child.generatedTarget,actions,target) { n,v->latestEmit.value(n,v) }
         false // Coordination already ran in the owner's bubble listener.
     }
     item.requestFocus={ keyboardFocus=true;runCatching { requester.requestFocus() } }
@@ -406,7 +406,7 @@ private enum class HeaderPart { Drag, Leading, Text, Trailing }
         .accordionShadow(currentShape,shadow,true)
         .then(if(dragging) Modifier.clip(currentShape) else Modifier)
         .awcCursor(if(dragging) AWCCursorStyle.Grabbing else null,stable=true)
-        .inspectAWCNode(ctx,"","md-accordion-item")
+        .inspectAWCNode(ctx,"","awc-accordion-item")
         // forced-colors: `:host { border: 1px solid CanvasText }`, inside the item's border box.
         .then(if(forcedPalette!=null) Modifier.border(1.dp,awcColor(forcedPalette.canvasText,Color.White),currentShape).awcBorderInset(1.dp) else Modifier)) {
       Layout(contents=listOf({

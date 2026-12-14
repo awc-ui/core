@@ -1,7 +1,7 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// md-select's eight typed hooks (AWCSelectAppearance; field order follows the native initializers, Swift requires labelled
-// arguments in order) and md-multi-select's thirty-eight hooks (AWCMultiSelectAppearance, a hook map: native snippets write
+// awc-select's eight typed hooks (AWCSelectAppearance; field order follows the native initializers, Swift requires labelled
+// arguments in order) and awc-multi-select's thirty-eight hooks (AWCMultiSelectAppearance, a hook map: native snippets write
 // `.init(["chip-height": "28px"])` / `AWCMultiSelectAppearance(mapOf("chip-height" to "28px"))`). Lengths are px (points on
 // SwiftUI, dp on Android), colours #RRGGBB or #RRGGBBAA; the multi-select's paddings are CSS padding shorthands and its
 // empty-state font a CSS font shorthand subset (`italic 500 15px/20px Roboto`: style, weight, size[/line height], family).
@@ -82,8 +82,8 @@ export const multiSelectAppearance = Object.freeze({
 });
 
 // ---- retained property updates ----
-// Every source property the natives support: md-select leaves out virtualize / rowHeight (not virtualized natively);
-// countFormatter (a closure) is native API only (AWCMultiSelectController.countFormatter), like md-autocomplete's filterer.
+// Every source property the natives support: awc-select leaves out virtualize / rowHeight (not virtualized natively);
+// countFormatter (a closure) is native API only (AWCMultiSelectController.countFormatter), like awc-autocomplete's filterer.
 export const SELECT_UPDATE_PROPERTIES = Object.freeze(['valueMissingLabel', 'reserveSupportingSpace', 'variant', 'label', 'placeholder', 'value', 'disabled',
   'required', 'error', 'errorText', 'supportingText', 'density', 'clearable', 'matchTriggerWidth', 'placement', 'maxHeight', 'options', 'filterable', 'name',
   'searchPlaceholder', 'filterMode', 'searchingLabel', 'filterLabel', 'noResultsText', 'noOptionsText', 'clearLabel', 'loadingText', 'clearIcon', 'dropdownIcon', 'loading', 'fullWidth', 'open']);
@@ -109,19 +109,19 @@ const RULES = {
   displayMode: enumOf(['chips', 'chips-inline', 'count', 'text']), chipOverflow: enumOf(['count', 'wrap']), chipPosition: enumOf(['bottom', 'top', 'left', 'right']),
   trigger: enumOf(['field', 'button']), filterMode: enumOf(['substring', 'prefix', 'fuzzy']), maxSelected: value => Number.isSafeInteger(value) && value >= 0 && value <= 1e6, options: validSelectOptions,
 };
-/** True when `value` is a valid retained update of `tag` (md-select / md-multi-select) property `key` (the source property types). */
+/** True when `value` is a valid retained update of `tag` (awc-select / awc-multi-select) property `key` (the source property types). */
 export function validSelectUpdate(tag, key, value) {
   if (BOOLEANS.has(key)) return typeof value === 'boolean';
   if (RULES[key]) return RULES[key](value);
-  if (key === 'maxHeight') return value === null || typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1e5 || tag === 'md-select' && text(value);
-  if (key === 'value' && tag === 'md-multi-select') return Array.isArray(value) && value.length <= 500 && value.every(v => typeof v === 'string' && utf8(v) <= 1024);
+  if (key === 'maxHeight') return value === null || typeof value === 'number' && Number.isFinite(value) && value >= 0 && value <= 1e5 || tag === 'awc-select' && text(value);
+  if (key === 'value' && tag === 'awc-multi-select') return Array.isArray(value) && value.length <= 500 && value.every(v => typeof v === 'string' && utf8(v) <= 1024);
   return text(value);
 }
 
 // ---- methods (AWCSelectController / AWCMultiSelectController) ----
 const SELECT_METHOD_NAMES = Object.freeze(['show', 'close', 'focusTrigger', 'reset', 'loadOptions', 'setQuery', 'getLabels', 'getValidity', 'checkValidity',
   'reportValidity', 'setCustomValidity']);
-export const SELECT_METHODS = Object.freeze({ 'md-select': SELECT_METHOD_NAMES, 'md-multi-select': SELECT_METHOD_NAMES });
+export const SELECT_METHODS = Object.freeze({ 'awc-select': SELECT_METHOD_NAMES, 'awc-multi-select': SELECT_METHOD_NAMES });
 export const nativeSelectMethod = (tag, method) => Boolean(SELECT_METHODS[tag]?.includes(method));
 /** Wire arguments: setCustomValidity(message) and setQuery(text) take one string (≤ 4096 UTF-8 bytes); loadOptions(options) a
  *  SelectOptionInit array (≤ 500 rows; the source's OptionRowSource is a browser object, natives take the array); getLabels(values)
@@ -153,7 +153,7 @@ export function selectMethodValue(envelope) {
   return { value: Object.fromEntries(entries) };
 }
 
-// ---- md-multi-select slots and typed part targets (story 9-65, S7-2-03) ----
+// ---- awc-multi-select slots and typed part targets (story 9-65, S7-2-03) ----
 // Typed targets replace ::part exceptions: SwiftUI .awcMultiSelectPartAppearance(AWCMultiSelectPartAppearance(...)), Compose
 // AWCMultiSelectPartAppearanceScope(AWCMultiSelectPartAppearance(...)). Slots: ViewBuilder parameters / composable slot lambdas.
 export const MULTI_SELECT_SLOTS = Object.freeze(['trigger-leading', 'trigger-trailing', 'menu-header', 'menu-loader']);

@@ -82,7 +82,7 @@ public sealed partial class MdBottomSheet : global::Awc.Blazor.Components.MdComp
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-bottom-sheet";
+    internal override string InteractiveOnlyTag => "awc-bottom-sheet";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -130,7 +130,7 @@ public sealed partial class MdBottomSheet : global::Awc.Blazor.Components.MdComp
     };
 }
 
-/// <summary>The values Core accepts for the property <c>contentAlign</c> of <c>md-bottom-sheet</c>.</summary>
+/// <summary>The values Core accepts for the property <c>contentAlign</c> of <c>awc-bottom-sheet</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -146,7 +146,7 @@ public enum MdBottomSheetContentAlign
     Start,
 }
 
-/// <summary>The values Core accepts for the property <c>headlineAlign</c> of <c>md-bottom-sheet</c>.</summary>
+/// <summary>The values Core accepts for the property <c>headlineAlign</c> of <c>awc-bottom-sheet</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -162,7 +162,7 @@ public enum MdBottomSheetHeadlineAlign
     Start,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-bottom-sheet</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-bottom-sheet</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

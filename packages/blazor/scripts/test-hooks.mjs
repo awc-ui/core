@@ -51,27 +51,27 @@ const libraryAttributes = new Set([
   'aria-checked', 'aria-disabled', 'aria-haspopup', 'tabindex', 'href',
   'data-awc-motion-ready', 'data-awc-browser-early', 'label', 'data-awc-browser-pending', 'data-awc-browser-placeholder', 'data-awc-placeholder-variant',
   'data-awc-placeholder-density', 'data-awc-placeholder-support', 'data-awc-placeholder-floating', 'value', 'aria-hidden',
-  'awc-shell[data-awc-draft-claim]', 'awc-shell[data-awc-draft-key] > md-text-field',
+  'awc-shell[data-awc-draft-claim]', 'awc-shell[data-awc-draft-key] > awc-text-field',
   'data-awc-checkbox-label', 'full-width', 'density', 'data-awc-placeholder-mark', 'aria-label', 'aria-labelledby',
-  ':scope > label[data-awc-checkbox-label]', ":scope > [data-awc-browser-placeholder='md-checkbox']",
-  ':scope > [data-awc-browser-placeholder="md-button"]', ':scope > [data-awc-button-text]',
+  ':scope > label[data-awc-checkbox-label]', ":scope > [data-awc-browser-placeholder='awc-checkbox']",
+  ':scope > [data-awc-browser-placeholder="awc-button"]', ':scope > [data-awc-button-text]',
   'data-awc-button-text', 'data-awc-placeholder-icon', '[part="anchor"]', 'download',
-  'awc-shell > md-text-field', 'md-text-field', ':scope > [data-awc-browser-placeholder="md-select"]', 'input[part~=input],textarea[part~=input]',
-  ':scope > md-text-field', 'form', 'data-awc-submit-pending', 'data-awc-submit-waiting', 'data-awc-submit-retry', 'data-awc-edit-unresolved',
+  'awc-shell > awc-text-field', 'awc-text-field', ':scope > [data-awc-browser-placeholder="awc-select"]', 'input[part~=input],textarea[part~=input]',
+  ':scope > awc-text-field', 'form', 'data-awc-submit-pending', 'data-awc-submit-waiting', 'data-awc-submit-retry', 'data-awc-edit-unresolved',
   'data-awc-edit-retry', 'data-awc-edit-too-large',
   'data-awc-app-bar-icon-pending', 'data-awc-radio-group-id', 'div[data-awc-radio-group-id]', 'data-awc-radio-failed', 'data-awc-radio-ready',
   'value-missing-label', 'checked', 'aria-sort', 'row-count', 'row-offset',
   'input[part="input"]', 'input[part="cell"]',
   'data-awc-accordion-headline', 'data-awc-accordion-panel',
-  ':is(input,textarea)[part~="input"]', 'md-text-field[part~="field"]', 'a[part~="anchor"]', '[part~="supporting-text"]', 'button[part~="leading"]', 'button[part="remove"]',
+  ':is(input,textarea)[part~="input"]', 'awc-text-field[part~="field"]', 'a[part~="anchor"]', '[part~="supporting-text"]', 'button[part~="leading"]', 'button[part="remove"]',
 ]);
 
 // Enhanced adoption reads shadow template attributes. Component handoff reads Core accessibility metadata.
 const libraryDomReads = new Map([
   ['hasAttribute', new Set(['shadowrootmode', 'shadowrootdelegatesfocus', 'inert', 'disabled', 'data-awc-overlay-covered', 'active', 'data-awc-date-draft', 'data-awc-catalog-readable'])],
   ['getAttribute', new Set(['inert', 'aria-current', 'shadowrootmode', 'sty-id', 'aria-orientation', 'aria-live', 'aria-valuenow', 'aria-valuemax', 'aria-controls', 'data-awc-number-draft', 'data-awc-date-draft', 'data-index', 'data-id'])],
-  ['querySelectorAll', new Set(['template[shadowrootmode="open"]', 'input[type="range"]', 'md-table-body > md-table-row', 'md-menu-item,md-menu-item-group,md-sub-menu-item,md-menu'])],
-  ['querySelector', new Set(['md-icon-button', '[part="next-button"]', '[part="prev-button"]', '[part="inner"]', '[part="overflow-button"]', '[aria-current="page"]', 'a[part="link"]', 'style[sty-id]', '[part="items"]', '[part="preview"]', '[part="popup"]', '[role="table"]', '[role="treegrid"]', '[role="tree"]', '[part="empty"]', '[part="canvas"] canvas', '.md-snackbar__announcement', '[part="actions"] md-button', '[part="close"] md-icon-button', '[part="message"]', ':scope > md-menu[slot="submenu"]', '[part="controls"]', '[part="subtitle"]', '[part="leading-icon"]', 'slot:not([name])', 'button[aria-expanded]', 'md-text-field[part="field"]'])],
+  ['querySelectorAll', new Set(['template[shadowrootmode="open"]', 'input[type="range"]', 'awc-table-body > awc-table-row', 'awc-menu-item,awc-menu-item-group,awc-sub-menu-item,awc-menu'])],
+  ['querySelector', new Set(['awc-icon-button', '[part="next-button"]', '[part="prev-button"]', '[part="inner"]', '[part="overflow-button"]', '[aria-current="page"]', 'a[part="link"]', 'style[sty-id]', '[part="items"]', '[part="preview"]', '[part="popup"]', '[role="table"]', '[role="treegrid"]', '[role="tree"]', '[part="empty"]', '[part="canvas"] canvas', '.md-snackbar__announcement', '[part="actions"] awc-button', '[part="close"] awc-icon-button', '[part="message"]', ':scope > awc-menu[slot="submenu"]', '[part="controls"]', '[part="subtitle"]', '[part="leading-icon"]', 'slot:not([name])', 'button[aria-expanded]', 'awc-text-field[part="field"]'])],
 ]);
 const adoptionInstanceTypes = new Set(['HTMLTemplateElement', 'Element', 'DOMException']);
 const adoptionScopeForwarders = new Set(['openTemplate', 'materialize']);

@@ -9,7 +9,7 @@ import { t } from "../i18n";
 type TimePickerEl = HTMLElement & { value: string; show: () => Promise<void> };
 const getPicker = async (
   root: HTMLElement,
-  selector = "md-time-picker",
+  selector = "awc-time-picker",
 ): Promise<TimePickerEl> => {
   const el = root.querySelector(selector) as TimePickerEl;
   await waitFor(() => expect(el.classList.contains("hydrated")).toBe(true));
@@ -56,7 +56,7 @@ type ChangeDetail = {
 
 const meta: Meta = {
   title: "Selection/Time Picker",
-  component: "md-time-picker",
+  component: "awc-time-picker",
   tags: ["autodocs"],
   parameters: {
     docs: {
@@ -134,7 +134,7 @@ const symbolsLink = html`
 export const Playground: Story = {
   render: (args) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       label=${args.label}
       headline=${args.headline}
       variant=${args.variant}
@@ -149,10 +149,10 @@ export const Playground: Story = {
       ok-label=${args.okLabel}
       ?disabled=${args.disabled}
       ?open=${args.open}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
   play: async ({ canvasElement }) => {
-    const el = canvasElement.querySelector("md-time-picker") as HTMLElement;
+    const el = canvasElement.querySelector("awc-time-picker") as HTMLElement;
     await waitFor(() => expect(el.classList.contains("hydrated")).toBe(true));
 
     // Coverage-gated: these flips are VISIBLE (the panel opens, the layout
@@ -181,26 +181,26 @@ export const AllVariants: Story = {
     <div
       style="display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start;"
     >
-      <md-time-picker
+      <awc-time-picker
         label="Dial (12h)"
         variant="dial"
         format="12h"
-      ></md-time-picker>
-      <md-time-picker
+      ></awc-time-picker>
+      <awc-time-picker
         label="Dial (24h)"
         variant="dial"
         format="24h"
-      ></md-time-picker>
-      <md-time-picker
+      ></awc-time-picker>
+      <awc-time-picker
         label="Input (12h)"
         variant="input"
         format="12h"
-      ></md-time-picker>
-      <md-time-picker
+      ></awc-time-picker>
+      <awc-time-picker
         label="Input (24h)"
         variant="input"
         format="24h"
-      ></md-time-picker>
+      ></awc-time-picker>
     </div>
   `,
 };
@@ -210,12 +210,12 @@ export const Format12Hour: Story = {
   name: "12-hour Clock",
   render: (_args, { globals }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       label=${t(globals.locale, "time-picker.meeting")}
       variant="input"
       format="12h"
       value="14:30"
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
 };
 
@@ -223,12 +223,12 @@ export const Format24Hour: Story = {
   name: "24-hour Clock",
   render: (_args, { globals }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       label=${t(globals.locale, "time-picker.departure")}
       variant="input"
       format="24h"
       value="22:05"
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
 };
 
@@ -237,12 +237,12 @@ export const InputOpen: Story = {
   name: "Input — Open (default)",
   render: (_args, { viewMode }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       variant="input"
       format="12h"
       value="14:30"
       ?open=${viewMode !== "docs"}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
   /** Open input dialog: the seeded value drives the display, the AM/PM
    *  radio group flips the committed hour, and typing + Enter commits a
@@ -315,12 +315,12 @@ export const Input24hOpen: Story = {
   name: "Input — 24-hour Open",
   render: (_args, { viewMode }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       variant="input"
       format="24h"
       value="14:30"
       ?open=${viewMode !== "docs"}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
 };
 
@@ -328,12 +328,12 @@ export const DialOpen: Story = {
   name: "Dial — Open (reachable via footer toggle)",
   render: (_args, { viewMode }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       variant="dial"
       format="12h"
       value="10:30"
       ?open=${viewMode !== "docs"}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
   /** Dial variant, open. The clock face itself is pointer-capture +
    *  bounding-rect geometry (`setPointerCapture` throws on a synthetic
@@ -341,7 +341,7 @@ export const DialOpen: Story = {
    *  instead we exercise the value-changing control that lives IN the
    *  dial dialog: the AM/PM period toggle. It rolls the draft across
    *  the 12h boundary (10:30 AM → 22:30), the payloads prove the
-   *  transition, and OK commits it through the composed md-button. */
+   *  transition, and OK commits it through the composed awc-button. */
   play: async ({ canvasElement, step }) => {
     const el = await getPicker(canvasElement);
 
@@ -389,7 +389,7 @@ export const DialOpen: Story = {
       async () => {
         const before = el.getAttribute("value"); // still "10:30" — the toggle is not committed yet
         const ok = confirmBtn(el);
-        // A pre-hydration click on the composed md-button is a silent no-op.
+        // A pre-hydration click on the composed awc-button is a silent no-op.
         await waitFor(() =>
           expect(ok.classList.contains("hydrated")).toBe(true),
         );
@@ -442,14 +442,14 @@ export const InputFormatsComparison: Story = {
           >
             1) 12-hour input — with AM/PM stack
           </p>
-          <md-time-picker
+          <awc-time-picker
             variant="input"
             format="12h"
             value="07:00"
             headline=${t(globals.locale, "time-picker.enter-time")}
             hide-trigger
             ?open=${viewMode !== "docs"}
-          ></md-time-picker>
+          ></awc-time-picker>
         </div>
         <div>
           <p
@@ -457,14 +457,14 @@ export const InputFormatsComparison: Story = {
           >
             2) 24-hour input — AM/PM hidden
           </p>
-          <md-time-picker
+          <awc-time-picker
             variant="input"
             format="24h"
             value="20:00"
             headline=${t(globals.locale, "time-picker.enter-time")}
             hide-trigger
             ?open=${viewMode !== "docs"}
-          ></md-time-picker>
+          ></awc-time-picker>
         </div>
       </div>
     </div>
@@ -484,12 +484,12 @@ export const Dial24HourOpen: Story = {
   },
   render: (_args, { viewMode }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       variant="dial"
       format="24h"
       value="22:05"
       ?open=${viewMode !== "docs"}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
 };
 
@@ -506,13 +506,13 @@ export const HorizontalPeriodToggle: Story = {
   },
   render: (_args, { viewMode }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       variant="dial"
       format="12h"
       value="14:30"
       period-layout="horizontal"
       ?open=${viewMode !== "docs"}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
 };
 
@@ -529,13 +529,13 @@ export const HorizontalDial: Story = {
   },
   render: (_args, { viewMode }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       variant="dial"
       format="12h"
       value="07:00"
       orientation="horizontal"
       ?open=${viewMode !== "docs"}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
 };
 
@@ -551,13 +551,13 @@ export const HorizontalDial24h: Story = {
   },
   render: (_args, { viewMode }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       variant="dial"
       format="24h"
       value="22:05"
       orientation="horizontal"
       ?open=${viewMode !== "docs"}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
 };
 
@@ -574,13 +574,13 @@ export const MinuteStep5: Story = {
   },
   render: (_args, { globals, viewMode }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       label=${t(globals.locale, "time-picker.appointment")}
       variant="dial"
       minute-step="5"
       value="09:15"
       ?open=${viewMode !== "docs"}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
 };
 
@@ -588,13 +588,13 @@ export const MinuteStep15: Story = {
   name: "Minute Step: 15 (Dial)",
   render: (_args, { globals, viewMode }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       label=${t(globals.locale, "time-picker.booking")}
       variant="dial"
       minute-step="15"
       value="13:00"
       ?open=${viewMode !== "docs"}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
 };
 
@@ -603,9 +603,9 @@ export const States: Story = {
   render: () => html`
     ${symbolsLink}
     <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-      <md-time-picker label="Enabled"></md-time-picker>
-      <md-time-picker label="Pre-filled" value="08:45"></md-time-picker>
-      <md-time-picker label="Disabled" disabled value="09:00"></md-time-picker>
+      <awc-time-picker label="Enabled"></awc-time-picker>
+      <awc-time-picker label="Pre-filled" value="08:45"></awc-time-picker>
+      <awc-time-picker label="Disabled" disabled value="09:00"></awc-time-picker>
     </div>
   `,
 };
@@ -626,7 +626,7 @@ export const ProgrammaticControl: Story = {
     >
       ${t(globals.locale, "time-picker.open-picker")}
     </button>
-    <md-time-picker
+    <awc-time-picker
       id="programmatic-tp"
       hide-trigger
       format="24h"
@@ -635,7 +635,7 @@ export const ProgrammaticControl: Story = {
         const out = document.querySelector("#programmatic-tp-out");
         if (out) out.textContent = `Chosen: ${e.detail.value}`;
       }}
-    ></md-time-picker>
+    ></awc-time-picker>
     <p
       id="programmatic-tp-out"
       style="margin-block-start:12px;font:14px Roboto,sans-serif;"
@@ -702,7 +702,7 @@ export const ProgrammaticControl: Story = {
 export const Localized: Story = {
   render: (_args, { viewMode }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       label="Heure"
       headline="Choisir une heure"
       variant="input"
@@ -712,7 +712,7 @@ export const Localized: Story = {
       ok-label="Confirmer"
       value="14:30"
       ?open=${viewMode !== "docs"}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
 };
 
@@ -722,12 +722,12 @@ export const RTL: Story = {
   render: (_args, { viewMode }) => html`
     ${symbolsLink}
     <div dir="rtl" style="padding:24px;">
-      <md-time-picker
+      <awc-time-picker
         label="الوقت"
         variant="input"
         value="14:30"
         ?open=${viewMode !== "docs"}
-      ></md-time-picker>
+      ></awc-time-picker>
     </div>
   `,
 };
@@ -744,13 +744,13 @@ export const DarkTheme: Story = {
   ],
   render: (_args, { globals, viewMode }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       label=${t(globals.locale, "time-picker.pick-time")}
       variant="input"
       value="20:15"
       format="24h"
       ?open=${viewMode !== "docs"}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
 };
 
@@ -832,39 +832,39 @@ export const CustomCSS: Story = {
     <div
       style="display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));max-inline-size:840px;"
     >
-      <md-time-picker
+      <awc-time-picker
         class="brand"
         label="Brand teal (colour)"
         value="09:15"
-      ></md-time-picker>
-      <md-time-picker
+      ></awc-time-picker>
+      <awc-time-picker
         class="destructive"
         label="Destructive (colour)"
         value="22:00"
-      ></md-time-picker>
-      <md-time-picker
+      ></awc-time-picker>
+      <awc-time-picker
         class="sharp"
         variant="dial"
         label="Sharp (shape)"
         value="14:30"
-      ></md-time-picker>
-      <md-time-picker
+      ></awc-time-picker>
+      <awc-time-picker
         class="compact"
         variant="dial"
         label="Compact (dimensions)"
         value="07:30"
-      ></md-time-picker>
-      <md-time-picker
+      ></awc-time-picker>
+      <awc-time-picker
         class="touch"
         variant="dial"
         label="Touch (dimensions)"
         value="11:45"
-      ></md-time-picker>
-      <md-time-picker
+      ></awc-time-picker>
+      <awc-time-picker
         class="snappy"
         label="Snappy (motion)"
         value="18:00"
-      ></md-time-picker>
+      ></awc-time-picker>
     </div>
   `,
 };
@@ -884,13 +884,13 @@ export const CSSParts: Story = {
         font-weight: 700;
       }
     </style>
-    <md-time-picker
+    <awc-time-picker
       class="uppercase"
       label="Custom parts"
       variant="input"
       value="08:00"
       ?open=${viewMode !== "docs"}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
 };
 
@@ -935,11 +935,11 @@ export const AccessibilityDemo: Story = {
         </li>
       </ul>
     </div>
-    <md-time-picker
+    <awc-time-picker
       label="Accessible time"
       variant="input"
       value="09:30"
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
 };
 
@@ -948,12 +948,12 @@ export const ValueNormalizationAndValidity: Story = {
   name: "Value normalization + validity API",
   render: () => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       id="validity-tp"
       name="mtg"
       label="Constrained time"
       value="12:00"
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
   /** The picker stays CLOSED here (default). We drive its public
    *  constraint-validation surface — the same API a host <form> uses —
@@ -1064,12 +1064,12 @@ export const PeriodKeyboardNav: Story = {
   name: "AM/PM keyboard (radiogroup)",
   render: (_args, { viewMode }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       variant="input"
       format="12h"
       value="14:30"
       ?open=${viewMode !== "docs"}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
   /** The AM/PM toggle is a WAI-ARIA radiogroup: arrows flip the period,
    *  Home selects AM, End selects PM, Space re-confirms without flipping.
@@ -1154,12 +1154,12 @@ export const InputArrowBump: Story = {
   name: "HH/MM arrow-key spinner",
   render: (_args, { viewMode }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       variant="input"
       format="12h"
       value="09:15"
       ?open=${viewMode !== "docs"}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
   /** The HH/MM inputs are WAI-ARIA spinbuttons: ArrowUp/ArrowDown
    *  increment/decrement the focused field (dial hand + draft follow).
@@ -1226,12 +1226,12 @@ export const ModeToggleAndDismiss: Story = {
   name: "Mode toggle + dismissal paths",
   render: (_args, { viewMode }) => html`
     ${symbolsLink}
-    <md-time-picker
+    <awc-time-picker
       variant="dial"
       format="12h"
       value="08:00"
       ?open=${viewMode !== "docs"}
-    ></md-time-picker>
+    ></awc-time-picker>
   `,
   /** Exercises the four control-flow paths that never committed a value:
    *  the footer mode toggle (mdModeChange), programmatic hide(), the
@@ -1249,7 +1249,7 @@ export const ModeToggleAndDismiss: Story = {
       async () => {
         await waitFor(() => expect(dialFace(el)).not.toBeNull());
         const btn = toggleModeBtn(el);
-        // A pre-hydration click on the composed md-icon-button is a no-op.
+        // A pre-hydration click on the composed awc-icon-button is a no-op.
         await waitFor(() =>
           expect(btn.classList.contains("hydrated")).toBe(true),
         );

@@ -85,7 +85,7 @@ public sealed partial class MdNavigationRail : global::Awc.Blazor.Components.MdC
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-navigation-rail";
+    internal override string InteractiveOnlyTag => "awc-navigation-rail";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -128,7 +128,7 @@ public sealed partial class MdNavigationRail : global::Awc.Blazor.Components.MdC
     };
 }
 
-/// <summary>The values Core accepts for the property <c>alignment</c> of <c>md-navigation-rail</c>.</summary>
+/// <summary>The values Core accepts for the property <c>alignment</c> of <c>awc-navigation-rail</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -144,7 +144,7 @@ public enum MdNavigationRailAlignment
     Top,
 }
 
-/// <summary>The values Core accepts for the property <c>labelVisibility</c> of <c>md-navigation-rail</c>.</summary>
+/// <summary>The values Core accepts for the property <c>labelVisibility</c> of <c>awc-navigation-rail</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -160,7 +160,7 @@ public enum MdNavigationRailLabelVisibility
     Selected,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-navigation-rail</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-navigation-rail</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -173,7 +173,7 @@ public enum MdNavigationRailVariant
     Standard,
 }
 
-/// <summary>The detail of the Core event <c>mdTabChange</c> of <c>md-navigation-rail</c>.</summary>
+/// <summary>The detail of the Core event <c>mdTabChange</c> of <c>awc-navigation-rail</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

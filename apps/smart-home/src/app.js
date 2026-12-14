@@ -62,7 +62,7 @@ function addActivity(text, glyph = "check_circle") {
       .slice(0, 3)
       .map(
         (a) =>
-          `<md-list-item headline="${h(a.text)}" supporting-text="${h(a.time)}" leading-icon="${a.icon}"></md-list-item>`,
+          `<awc-list-item headline="${h(a.text)}" supporting-text="${h(a.time)}" leading-icon="${a.icon}"></awc-list-item>`,
       )
       .join("");
 }
@@ -72,7 +72,7 @@ async function ready(root = document) {
       ...new Set(
         $$("*", root)
           .map((el) => el.localName)
-          .filter((tag) => tag.startsWith("md-")),
+          .filter((tag) => tag.startsWith("awc-")),
       ),
     ].map((tag) => customElements.whenDefined(tag)),
   );
@@ -105,7 +105,7 @@ function route(next) {
 function shell() {
   $(".skip-link").textContent = t("Skip to home controls");
   $("#app").innerHTML =
-    `<div class="app-layout"><md-navigation-rail class="home-nav" id="nav" data-theme="dark" variant="expanded" expandable full-height label="${h("Home navigation")}" toggle-label="${h("Expand or collapse navigation")}"><span slot="logo" class="brand-symbol">${icon("home_app_logo")}</span><div slot="logo-expanded" class="brand"><span class="brand-symbol">${icon("home_app_logo")}</span><strong>habitat<span class="brand-period">.</span></strong></div>${nav.map(([id, label, glyph]) => `<md-navigation-rail-tab value="${id}" label="${h(label)}" icon="${glyph}"></md-navigation-rail-tab>`).join("")}<md-avatar slot="footer-leading" initials="AM" size="32" name="Alex Morgan"></md-avatar><div slot="footer-content" class="account-content"><div class="account-copy"><strong>Alex Morgan</strong><span>${h("Home owner")}</span></div><md-tooltip text="${h("Make it yours")}"><md-icon-button icon="tune" aria-label="${h("Make it yours")}" data-action="settings"></md-icon-button></md-tooltip></div></md-navigation-rail><div class="workspace"><md-app-bar class="home-appbar"><div slot="headline" class="home-location">${icon("nest_multi_room")}<span>${h("Maple House")}</span><span class="demo-label"><md-status-dot inline size="small" state="neutral"></md-status-dot>${h("Demo home")}</span></div><md-tooltip slot="trailing" text="${h("Make it yours")}"><md-icon-button icon="tune" aria-label="${h("Make it yours")}" data-action="settings"></md-icon-button></md-tooltip><md-avatar slot="trailing" initials="AM" name="Alex Morgan" size="36"></md-avatar></md-app-bar><main id="main" tabindex="-1"></main><footer class="app-footer"><span><md-status-dot inline size="small" state="neutral"></md-status-dot>${h("Demo devices. Changes stay in this tab.")}</span><span>Habitat · AWC UI</span></footer></div><md-navigation-bar id="mobile-nav" aria-label="${h("Home navigation")}">${nav.map(([id, label, glyph]) => `<md-navigation-tab value="${id}" label="${h(label)}" icon="${glyph}"></md-navigation-tab>`).join("")}</md-navigation-bar></div>`;
+    `<div class="app-layout"><awc-navigation-rail class="home-nav" id="nav" data-theme="dark" variant="expanded" expandable full-height label="${h("Home navigation")}" toggle-label="${h("Expand or collapse navigation")}"><span slot="logo" class="brand-symbol">${icon("home_app_logo")}</span><div slot="logo-expanded" class="brand"><span class="brand-symbol">${icon("home_app_logo")}</span><strong>habitat<span class="brand-period">.</span></strong></div>${nav.map(([id, label, glyph]) => `<awc-navigation-rail-tab value="${id}" label="${h(label)}" icon="${glyph}"></awc-navigation-rail-tab>`).join("")}<awc-avatar slot="footer-leading" initials="AM" size="32" name="Alex Morgan"></awc-avatar><div slot="footer-content" class="account-content"><div class="account-copy"><strong>Alex Morgan</strong><span>${h("Home owner")}</span></div><awc-tooltip text="${h("Make it yours")}"><awc-icon-button icon="tune" aria-label="${h("Make it yours")}" data-action="settings"></awc-icon-button></awc-tooltip></div></awc-navigation-rail><div class="workspace"><awc-app-bar class="home-appbar"><div slot="headline" class="home-location">${icon("nest_multi_room")}<span>${h("Maple House")}</span><span class="demo-label"><awc-status-dot inline size="small" state="neutral"></awc-status-dot>${h("Demo home")}</span></div><awc-tooltip slot="trailing" text="${h("Make it yours")}"><awc-icon-button icon="tune" aria-label="${h("Make it yours")}" data-action="settings"></awc-icon-button></awc-tooltip><awc-avatar slot="trailing" initials="AM" name="Alex Morgan" size="36"></awc-avatar></awc-app-bar><main id="main" tabindex="-1"></main><footer class="app-footer"><span><awc-status-dot inline size="small" state="neutral"></awc-status-dot>${h("Demo devices. Changes stay in this tab.")}</span><span>Habitat · AWC UI</span></footer></div><awc-navigation-bar id="mobile-nav" aria-label="${h("Home navigation")}">${nav.map(([id, label, glyph]) => `<awc-navigation-tab value="${id}" label="${h(label)}" icon="${glyph}"></awc-navigation-tab>`).join("")}</awc-navigation-bar></div>`;
   $("#nav").addEventListener("mdTabChange", (e) => route(e.detail.value));
   $("#mobile-nav").addEventListener("mdChange", (e) => {
     if (e.target.id === "mobile-nav" && nav[e.detail.index])
@@ -124,7 +124,7 @@ function responsive() {
 async function chart() {
   const e = $("#energy-chart");
   if (e) {
-    await customElements.whenDefined("md-bar-chart");
+    await customElements.whenDefined("awc-bar-chart");
     if (!e.isConnected) return;
     const data = energy[state.period];
     e.xAxis = { data: data.labels.map(t) };
@@ -135,7 +135,7 @@ async function chart() {
   }
   const spark = $("#energy-spark");
   if (spark) {
-    await customElements.whenDefined("md-sparkline");
+    await customElements.whenDefined("awc-sparkline");
     spark.data = [...energy.day.data];
     spark.color = "primary";
   }
@@ -175,7 +175,7 @@ function refreshDevices() {
     );
     $$(`[data-device-status="${d.id}"]`).forEach(
       (el) =>
-        (el.innerHTML = `<md-status-dot inline size="small" state="${!d.online ? "neutral" : isActive(d) ? "online" : "neutral"}"></md-status-dot>${deviceStatus(d)}`),
+        (el.innerHTML = `<awc-status-dot inline size="small" state="${!d.online ? "neutral" : isActive(d) ? "online" : "neutral"}"></awc-status-dot>${deviceStatus(d)}`),
     );
     $$(`[data-power="${d.id}"]`).forEach((el) => (el.selected = d.on));
     $$(`[data-level="${d.id}"]`).forEach((el) => {
@@ -223,14 +223,14 @@ function syncClimate() {
     (el) => (el.disabled = !state.climateOn),
   );
   if ($("#climate-power")) $("#climate-power").selected = state.climateOn;
-  $$("#climate-mode md-segmented-button").forEach((el) => {
+  $$("#climate-mode awc-segmented-button").forEach((el) => {
     el.selected = el.value === state.climate;
     el.disabled = !state.climateOn;
   });
 }
 async function closeRoutineDialog() {
   const dialog = $("#routine-dialog");
-  const picker = dialog?.querySelector("md-time-picker");
+  const picker = dialog?.querySelector("awc-time-picker");
   if (picker?.open) await picker.hide();
   await dialog?.close();
 }
@@ -243,7 +243,7 @@ async function openDevice(id) {
   await sheet.show();
 }
 function settingsMarkup() {
-  return `<md-side-sheet id="settings-sheet" headline="${h("Make it yours")}" variant="modal" top-divider bottom-divider closeable><div class="sheet-content settings-content"><section><h3 data-i18n="Primary color">${h("Primary color")}</h3><md-color-picker id="primary-picker" variant="inline" format="hex" value="${appearance.primary || DEFAULT_PRIMARY}" presets="#365CE6,#006874,#795548,#8B4ABD,#0B7A55,#B3261E" aria-label="${h("Primary color")}" show-inputs="false"></md-color-picker></section><md-divider></md-divider><md-select id="appearance-language" label="${h("Language")}" data-label="Language" value="${appearance.language}"><md-select-option value="en" label="English"></md-select-option><md-select-option value="ar" label="العربية"></md-select-option></md-select><md-select id="appearance-density" label="${h("Density")}" data-label="Density" value="${appearance.density}">${DENSITIES.map(([v, l]) => `<md-select-option value="${v}" label="${h(l)}" data-label="${l}"></md-select-option>`).join("")}</md-select><div class="row between"><span data-i18n="Dark theme">${h("Dark theme")}</span><md-switch id="appearance-dark" aria-label="${h("Dark theme")}" ${appearance.theme === "dark" ? "selected" : ""}></md-switch></div><div class="row between"><span data-i18n="Right-to-left layout">${h("Right-to-left layout")}</span><md-switch id="appearance-rtl" aria-label="${h("Right-to-left layout")}" ${appearance.direction === "rtl" ? "selected" : ""}></md-switch></div></div><md-button slot="actions" variant="text" data-action="reset-appearance" data-i18n="Reset defaults">${h("Reset defaults")}</md-button><md-button slot="actions" variant="filled" data-action="close-settings" data-i18n="Done">${h("Done")}</md-button></md-side-sheet>`;
+  return `<awc-side-sheet id="settings-sheet" headline="${h("Make it yours")}" variant="modal" top-divider bottom-divider closeable><div class="sheet-content settings-content"><section><h3 data-i18n="Primary color">${h("Primary color")}</h3><awc-color-picker id="primary-picker" variant="inline" format="hex" value="${appearance.primary || DEFAULT_PRIMARY}" presets="#365CE6,#006874,#795548,#8B4ABD,#0B7A55,#B3261E" aria-label="${h("Primary color")}" show-inputs="false"></awc-color-picker></section><awc-divider></awc-divider><awc-select id="appearance-language" label="${h("Language")}" data-label="Language" value="${appearance.language}"><awc-select-option value="en" label="English"></awc-select-option><awc-select-option value="ar" label="العربية"></awc-select-option></awc-select><awc-select id="appearance-density" label="${h("Density")}" data-label="Density" value="${appearance.density}">${DENSITIES.map(([v, l]) => `<awc-select-option value="${v}" label="${h(l)}" data-label="${l}"></awc-select-option>`).join("")}</awc-select><div class="row between"><span data-i18n="Dark theme">${h("Dark theme")}</span><awc-switch id="appearance-dark" aria-label="${h("Dark theme")}" ${appearance.theme === "dark" ? "selected" : ""}></awc-switch></div><div class="row between"><span data-i18n="Right-to-left layout">${h("Right-to-left layout")}</span><awc-switch id="appearance-rtl" aria-label="${h("Right-to-left layout")}" ${appearance.direction === "rtl" ? "selected" : ""}></awc-switch></div></div><awc-button slot="actions" variant="text" data-action="reset-appearance" data-i18n="Reset defaults">${h("Reset defaults")}</awc-button><awc-button slot="actions" variant="filled" data-action="close-settings" data-i18n="Done">${h("Done")}</awc-button></awc-side-sheet>`;
 }
 function changeAppearance(patch, save = true) {
   Object.assign(appearance, normalizeAppearance({ ...appearance, ...patch }));
@@ -396,7 +396,7 @@ document.addEventListener("mdClick", async (e) => {
     $("#routine-form").addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = event.currentTarget;
-      const submit = $('md-button[type="submit"]', form);
+      const submit = $('awc-button[type="submit"]', form);
       if (submit.loading) return;
       const data = Object.fromEntries(new FormData(form));
       if (
@@ -433,13 +433,13 @@ matchMedia("(max-width:1200px)").addEventListener("change", responsive);
 applyAppearance(appearance);
 await Promise.all(
   [
-    "md-navigation-rail",
-    "md-navigation-bar",
-    "md-switch",
-    "md-slider",
-    "md-meter",
-    "md-button",
-    "md-snackbar",
+    "awc-navigation-rail",
+    "awc-navigation-bar",
+    "awc-switch",
+    "awc-slider",
+    "awc-meter",
+    "awc-button",
+    "awc-snackbar",
   ].map((tag) => customElements.whenDefined(tag)),
 );
 shell();

@@ -8,7 +8,7 @@ export function enhanceBalanceHistory(root = document) {
   picker.addEventListener('mdSelectionChange', (event) => {
     const payload = periods[event.detail?.values?.[0]];
     if (!payload) return;
-    const chart = panel.querySelector('md-area-chart');
+    const chart = panel.querySelector('awc-area-chart');
     if (chart) {
       chart.series = payload.series;
       chart.xAxis = payload.xAxis;

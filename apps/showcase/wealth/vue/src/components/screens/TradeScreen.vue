@@ -68,9 +68,9 @@ const focusTicket: { value: (() => void) | null } = { value: null };
     :subtitle="t('wealth.screen.trade.subtitle', { working: totals.workingOrderCount })"
   >
     <template #actions>
-      <md-button variant="text" size="sm" icon="edit_note" @click="focusTicket.value?.()">
+      <awc-button variant="text" size="sm" icon="edit_note" @click="focusTicket.value?.()">
         {{ t('wealth.action.newOrder') }}
-      </md-button>
+      </awc-button>
     </template>
 
     <section class="kpi-grid">

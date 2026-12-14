@@ -67,7 +67,7 @@
        reader in, and `none` is the absence of an answer rather than one. -->
   <span class="event-row__action row">
     {#each RSVP_CHOICES as choice (choice)}
-      <md-icon-button
+      <awc-icon-button
         icon={rsvpIcon[choice]}
         data-rsvp={choice}
         data-on={rsvp === choice ? '' : undefined}
@@ -75,7 +75,7 @@
         aria-label={$t(`community.rsvp.${choice}`)}
         aria-pressed={rsvp === choice}
         on:mdClick={() => answer(choice)}
-      ></md-icon-button>
+      ></awc-icon-button>
     {/each}
   </span>
 </div>

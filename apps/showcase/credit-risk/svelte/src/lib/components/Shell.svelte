@@ -37,7 +37,7 @@
   const isCurrent = (path: string, at: string) => (path === '/' ? at === '/' : at.startsWith(path));
 
   /**
-   * `href` on `md-button` and `md-breadcrumb-item` is a REAL anchor, which is
+   * `href` on `awc-button` and `awc-breadcrumb-item` is a REAL anchor, which is
    * why both work with JavaScript off and honour ⌘-click. Left alone it also
    * means every nav click is a full page reload in a client-routed app,
    * tearing down and rebuilding the document and re-registering every
@@ -80,7 +80,7 @@
          you are already on. -->
     <nav class="shell__nav" aria-label={$t('nav.label')} on:mdClick={intercept}>
       {#each sections as section (section.path)}
-        <md-button
+        <awc-button
           variant={isCurrent(section.path, here) ? 'tonal' : 'text'}
           size="sm"
           icon={section.icon}
@@ -88,7 +88,7 @@
           aria-current={isCurrent(section.path, here) ? 'page' : undefined}
         >
           {section.label}
-        </md-button>
+        </awc-button>
       {/each}
     </nav>
 
@@ -114,7 +114,7 @@
       <!-- mdSelect is cancelable and bubbles from the item to the strip, so one
            listener on the strip is enough. The trail still works with JS off
            because the items carry real hrefs. -->
-      <md-breadcrumbs
+      <awc-breadcrumbs
         label={$t('nav.breadcrumb')}
         max-items="4"
         items-before-collapse="1"
@@ -122,11 +122,11 @@
         on:mdSelect={intercept}
       >
         {#each crumbs as crumb, index (`${crumb.label}-${index}`)}
-          <md-breadcrumb-item href={crumb.href ? withBase(crumb.href) : undefined}>
+          <awc-breadcrumb-item href={crumb.href ? withBase(crumb.href) : undefined}>
             {crumb.label}
-          </md-breadcrumb-item>
+          </awc-breadcrumb-item>
         {/each}
-      </md-breadcrumbs>
+      </awc-breadcrumbs>
     {/if}
   </div>
 

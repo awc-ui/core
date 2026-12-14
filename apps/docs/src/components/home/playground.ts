@@ -30,7 +30,7 @@ export function initPlayground(page: HTMLElement) {
   const status = get('.sample-message');
   const output = get('output');
   const initial: Sample = {
-    tag: 'md-button', html: preview.innerHTML, properties: {}, mode: '',
+    tag: 'awc-button', html: preview.innerHTML, properties: {}, mode: '',
     source: Object.fromEntries(panels.map(panel => [
       panel.dataset.language!, panel.querySelector('.source')!.innerHTML,
     ])),

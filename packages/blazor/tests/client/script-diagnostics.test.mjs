@@ -57,19 +57,19 @@ function harness() {
 
 test("Diagnostics in S: before connect the console writes error and warning and keeps every entry; connect sends them once; then its verbosity applies", async () => {
   const { delivery, lines, connect } = harness();
-  delivery.report(ERROR, ["edit", "md-text-field", 40000, 31744], { controlId: A });
+  delivery.report(ERROR, ["edit", "awc-text-field", 40000, 31744], { controlId: A });
   delivery.report(WARNING, ["1.0.0", "1.1.0"]);
   delivery.report(DEBUG, [3], { controlId: A });
   delivery.report(INFORMATION, ["edit.value"]);
   assert.deepEqual(lines, [
-    ["error", formatDiagnostic(ERROR, ["edit", "md-text-field", "40000", "31744"])],
+    ["error", formatDiagnostic(ERROR, ["edit", "awc-text-field", "40000", "31744"])],
     ["warn", formatDiagnostic(WARNING, ["1.0.0", "1.1.0"])],
   ]);
-  assert.match(lines[0][1], /^AWC2002: A control-channel edit message of md-text-field was not sent: its 40000 bytes exceed the 31744-byte limit of the Blazor Server transport/);
+  assert.match(lines[0][1], /^AWC2002: A control-channel edit message of awc-text-field was not sent: its 40000 bytes exceed the 31744-byte limit of the Blazor Server transport/);
 
   const endpoint = connect(A, "error");
   assert.deepEqual(endpoint.calls, [
-    diagnostic(ERROR, ["edit", "md-text-field", "40000", "31744"]),
+    diagnostic(ERROR, ["edit", "awc-text-field", "40000", "31744"]),
     diagnostic(WARNING, ["1.0.0", "1.1.0"], true),
     diagnostic(DEBUG, ["3"]),
     diagnostic(INFORMATION, ["edit.value"], true),
@@ -78,7 +78,7 @@ test("Diagnostics in S: before connect the console writes error and warning and 
   delivery.report(WARNING, ["2.0.0", "2.1.0"]);
   delivery.report(DEBUG, [4], { controlId: A });
   assert.equal(lines.length, 2, "below the connected verbosity the console writes nothing");
-  delivery.report(ERROR, ["command", "md-text-field", 50000, 31744], { controlId: A });
+  delivery.report(ERROR, ["command", "awc-text-field", 50000, 31744], { controlId: A });
   assert.equal(lines.length, 3);
   assert.equal(lines[2][0], "error");
   assert.equal(endpoint.calls.length, 7, "the console verbosity never filters what .NET receives");

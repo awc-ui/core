@@ -8,5 +8,5 @@ const objectProps = computed(() => ({ nodes: props.nodes }));
 </script>
 
 <template>
-  <md-organization-chart v-awc="{ props: objectProps }"></md-organization-chart>
+  <awc-organization-chart v-awc="{ props: objectProps }"></awc-organization-chart>
 </template>

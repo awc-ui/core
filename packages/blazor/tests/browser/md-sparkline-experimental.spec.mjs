@@ -2,8 +2,8 @@ import { test, expect } from '@playwright/test';
 import { allEngineOptions } from './scenario.mjs';
 
 const path = '/md-sparkline-experimental';
-const shell = page => page.locator('awc-shell[data-awc-kind=md-sparkline]');
-const host = page => shell(page).locator(':scope > md-sparkline');
+const shell = page => page.locator('awc-shell[data-awc-kind=awc-sparkline]');
+const host = page => shell(page).locator(':scope > awc-sparkline');
 const events = page => page.getByTestId('spark-events');
 const method = page => page.getByTestId('spark-method');
 

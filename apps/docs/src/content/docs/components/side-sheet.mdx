@@ -18,15 +18,15 @@ optional dividers, an actions row, a back affordance for nested flows, and its
 own density rung.
 
 <ComponentDemo
-  html={`<md-button id="ss-hero-btn" variant="filled" icon="filter_list">Show filters</md-button>
+  html={`<awc-button id="ss-hero-btn" variant="filled" icon="filter_list">Show filters</awc-button>
 
-<md-side-sheet id="ss-hero" variant="modal" side="end" headline="Filters" top-divider bottom-divider>
-  <label style="display:flex; align-items:center; gap:8px; padding-block:4px;"><md-checkbox checked></md-checkbox> In stock</label>
-  <label style="display:flex; align-items:center; gap:8px; padding-block:4px;"><md-checkbox></md-checkbox> On sale</label>
-  <label style="display:flex; align-items:center; gap:8px; padding-block:4px;"><md-checkbox></md-checkbox> Free delivery</label>
-  <md-button slot="actions" variant="text" data-ss-hero-close>Reset</md-button>
-  <md-button slot="actions" variant="filled" data-ss-hero-close>Apply</md-button>
-</md-side-sheet>`}
+<awc-side-sheet id="ss-hero" variant="modal" side="end" headline="Filters" top-divider bottom-divider>
+  <label style="display:flex; align-items:center; gap:8px; padding-block:4px;"><awc-checkbox checked></awc-checkbox> In stock</label>
+  <label style="display:flex; align-items:center; gap:8px; padding-block:4px;"><awc-checkbox></awc-checkbox> On sale</label>
+  <label style="display:flex; align-items:center; gap:8px; padding-block:4px;"><awc-checkbox></awc-checkbox> Free delivery</label>
+  <awc-button slot="actions" variant="text" data-ss-hero-close>Reset</awc-button>
+  <awc-button slot="actions" variant="filled" data-ss-hero-close>Apply</awc-button>
+</awc-side-sheet>`}
   script={`
     var sheet = root.querySelector('#ss-hero');
     var btn = root.querySelector('#ss-hero-btn');
@@ -38,21 +38,21 @@ own density rung.
       b.addEventListener('mdClick', function () { sheet.close(); });
     });
   `}
-  htmlForCode={`<md-button id="ss-hero-btn" variant="filled" icon="filter_list">Show filters</md-button>
+  htmlForCode={`<awc-button id="ss-hero-btn" variant="filled" icon="filter_list">Show filters</awc-button>
 
-<md-side-sheet id="ss-hero" variant="modal" side="end" headline="Filters" top-divider bottom-divider>
-  <label><md-checkbox checked></md-checkbox> In stock</label>
-  <label><md-checkbox></md-checkbox> On sale</label>
-  <md-button slot="actions" variant="text">Reset</md-button>
-  <md-button slot="actions" variant="filled">Apply</md-button>
-</md-side-sheet>`}
+<awc-side-sheet id="ss-hero" variant="modal" side="end" headline="Filters" top-divider bottom-divider>
+  <label><awc-checkbox checked></awc-checkbox> In stock</label>
+  <label><awc-checkbox></awc-checkbox> On sale</label>
+  <awc-button slot="actions" variant="text">Reset</awc-button>
+  <awc-button slot="actions" variant="filled">Apply</awc-button>
+</awc-side-sheet>`}
   label="Live preview"
   storyId="containment-side-sheet--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-side-sheet" example="" />
+<ComponentSetup tag="awc-side-sheet" example="" />
 
 ## When to use
 
@@ -66,12 +66,12 @@ own density rung.
 
 | Situation | Use instead |
 |---|---|
-| Mobile supplementary content | [`md-bottom-sheet`](/components/bottom-sheet/) |
-| A blocking decision | [`md-dialog`](/components/dialog/) |
-| Brief feedback | [`md-snackbar`](/components/snackbar/) |
-| App-level destination navigation | [`md-navigation-rail`](/components/navigation-rail/) / [`md-navigation-bar`](/components/navigation-bar/) |
-| A short action list | [`md-menu`](/components/menu/) |
-| Primary content the task depends on | A page, or a [`md-card`](/components/card/) in the main column |
+| Mobile supplementary content | [`awc-bottom-sheet`](/components/bottom-sheet/) |
+| A blocking decision | [`awc-dialog`](/components/dialog/) |
+| Brief feedback | [`awc-snackbar`](/components/snackbar/) |
+| App-level destination navigation | [`awc-navigation-rail`](/components/navigation-rail/) / [`awc-navigation-bar`](/components/navigation-bar/) |
+| A short action list | [`awc-menu`](/components/menu/) |
+| Primary content the task depends on | A page, or a [`awc-card`](/components/card/) in the main column |
 
 ## Variants
 
@@ -102,11 +102,11 @@ button instead.
   <div style="flex: 1; padding: 8px; color: var(--md-sys-color-on-surface-variant);">
     <p style="margin: 0;">The default: a standard sheet on the inline-end edge, sharing the layout box with your content.</p>
   </div>
-  <md-side-sheet variant="standard" side="end" headline="Filters" open style="flex: 0 0 auto; --md-side-sheet-width: 240px; --md-side-sheet-max-width: 240px;">
-    <label style="display:flex; align-items:center; gap:8px; padding-block:4px;"><md-checkbox checked></md-checkbox> In stock</label>
-    <label style="display:flex; align-items:center; gap:8px; padding-block:4px;"><md-checkbox></md-checkbox> On sale</label>
-    <md-button slot="actions" variant="filled">Apply</md-button>
-  </md-side-sheet>
+  <awc-side-sheet variant="standard" side="end" headline="Filters" open style="flex: 0 0 auto; --md-side-sheet-width: 240px; --md-side-sheet-max-width: 240px;">
+    <label style="display:flex; align-items:center; gap:8px; padding-block:4px;"><awc-checkbox checked></awc-checkbox> In stock</label>
+    <label style="display:flex; align-items:center; gap:8px; padding-block:4px;"><awc-checkbox></awc-checkbox> On sale</label>
+    <awc-button slot="actions" variant="filled">Apply</awc-button>
+  </awc-side-sheet>
 </div>`}
   label="The standard sheet — inline, no scrim"
   storyId="containment-side-sheet--standard"
@@ -114,9 +114,9 @@ button instead.
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 16px; align-items: stretch; min-block-size: 200px;">
-  <md-side-sheet variant="standard" side="start" headline="Navigation" open style="flex: 0 0 auto; --md-side-sheet-width: 220px; --md-side-sheet-max-width: 220px;">
+  <awc-side-sheet variant="standard" side="start" headline="Navigation" open style="flex: 0 0 auto; --md-side-sheet-width: 220px; --md-side-sheet-max-width: 220px;">
     <p style="margin: 0; font-size: 14px;">Anchored to the inline-start edge.</p>
-  </md-side-sheet>
+  </awc-side-sheet>
   <div style="flex: 1; padding: 8px; color: var(--md-sys-color-on-surface-variant);">
     <p style="margin: 0;">Main content sits beside it — a standard sheet never covers the page.</p>
   </div>
@@ -130,50 +130,50 @@ button instead.
   <div style="flex: 1; padding: 8px; color: var(--md-sys-color-on-surface-variant);">
     <p style="margin: 0;">A wide sheet suits editing forms and detail views that would feel cramped at the default width.</p>
   </div>
-  <md-side-sheet variant="standard" headline="Edit product" open style="flex: 0 0 auto; --md-side-sheet-width: 380px; --md-side-sheet-max-width: 380px;">
+  <awc-side-sheet variant="standard" headline="Edit product" open style="flex: 0 0 auto; --md-side-sheet-width: 380px; --md-side-sheet-max-width: 380px;">
     <div style="display: grid; gap: 16px;">
-      <md-text-field label="Name" variant="outlined" style="inline-size: 100%;"></md-text-field>
-      <md-text-field label="SKU" variant="outlined" style="inline-size: 100%;"></md-text-field>
+      <awc-text-field label="Name" variant="outlined" style="inline-size: 100%;"></awc-text-field>
+      <awc-text-field label="SKU" variant="outlined" style="inline-size: 100%;"></awc-text-field>
     </div>
-    <md-button slot="actions" variant="text">Cancel</md-button>
-    <md-button slot="actions" variant="filled">Save</md-button>
-  </md-side-sheet>
+    <awc-button slot="actions" variant="text">Cancel</awc-button>
+    <awc-button slot="actions" variant="filled">Save</awc-button>
+  </awc-side-sheet>
 </div>`}
   label="A wide sheet — widen it with --md-side-sheet-width"
   storyId="containment-side-sheet--wide-sheet"
 />
 
 <ComponentDemo
-  html={`<md-button id="ss-modal-open" variant="filled" icon="info">Open modal sheet (end)</md-button>
-<md-button id="ss-modal-start-open" variant="tonal" icon="menu">Open modal sheet (start)</md-button>
-<md-button id="ss-modal-back-open" variant="outlined" icon="tune">Open detached, with back arrow</md-button>
+  html={`<awc-button id="ss-modal-open" variant="filled" icon="info">Open modal sheet (end)</awc-button>
+<awc-button id="ss-modal-start-open" variant="tonal" icon="menu">Open modal sheet (start)</awc-button>
+<awc-button id="ss-modal-back-open" variant="outlined" icon="tune">Open detached, with back arrow</awc-button>
 
-<md-side-sheet id="ss-modal" variant="modal" side="end" headline="Order details" top-divider bottom-divider>
+<awc-side-sheet id="ss-modal" variant="modal" side="end" headline="Order details" top-divider bottom-divider>
   <p style="margin:0 0 12px;">Order <strong>#48211</strong> · 3 items</p>
   <p style="margin:0; color:var(--md-sys-color-on-surface-variant);">
     A modal sheet takes over the side task: it traps focus, dims the page behind
     a scrim, and closes on Escape or a scrim click.
   </p>
-  <md-button slot="actions" variant="text" data-ss-close="ss-modal">Cancel</md-button>
-  <md-button slot="actions" variant="filled" data-ss-close="ss-modal">Track order</md-button>
-</md-side-sheet>
+  <awc-button slot="actions" variant="text" data-ss-close="ss-modal">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" data-ss-close="ss-modal">Track order</awc-button>
+</awc-side-sheet>
 
-<md-side-sheet id="ss-modal-start" variant="modal" side="start" headline="Navigation">
+<awc-side-sheet id="ss-modal-start" variant="modal" side="start" headline="Navigation">
   <p style="margin:0; color:var(--md-sys-color-on-surface-variant);">
     side is logical, so this panel lands on the leading edge and follows text
     direction automatically.
   </p>
-  <md-button slot="actions" variant="text" data-ss-close="ss-modal-start">Close</md-button>
-</md-side-sheet>
+  <awc-button slot="actions" variant="text" data-ss-close="ss-modal-start">Close</awc-button>
+</awc-side-sheet>
 
-<md-side-sheet id="ss-modal-back" variant="modal" side="end" headline="Advanced filters" show-back detached>
+<awc-side-sheet id="ss-modal-back" variant="modal" side="end" headline="Advanced filters" show-back detached>
   <p style="margin:0; color:var(--md-sys-color-on-surface-variant);">
     show-back only emits mdBack — it does not navigate. You swap the panel
     content yourself. This one is also detached, so it floats inset from the
     edge with all four corners rounded.
   </p>
-  <md-button slot="actions" variant="text" data-ss-close="ss-modal-back">Close</md-button>
-</md-side-sheet>`}
+  <awc-button slot="actions" variant="text" data-ss-close="ss-modal-back">Close</awc-button>
+</awc-side-sheet>`}
   script={`
     var pairs = [
       ['ss-modal-open', 'ss-modal'],
@@ -199,17 +199,17 @@ button instead.
       e.target.showBack = false;
     });
   `}
-  htmlForCode={`<md-button id="ss-modal-open" variant="filled" icon="info">Open modal sheet</md-button>
+  htmlForCode={`<awc-button id="ss-modal-open" variant="filled" icon="info">Open modal sheet</awc-button>
 
-<md-side-sheet id="ss-modal" variant="modal" side="end" headline="Order details" top-divider bottom-divider>
+<awc-side-sheet id="ss-modal" variant="modal" side="end" headline="Order details" top-divider bottom-divider>
   <p>Order #48211 · 3 items</p>
-  <md-button slot="actions" variant="text">Cancel</md-button>
-  <md-button slot="actions" variant="filled">Track order</md-button>
-</md-side-sheet>
+  <awc-button slot="actions" variant="text">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled">Track order</awc-button>
+</awc-side-sheet>
 
-<md-side-sheet id="ss-modal-back" variant="modal" side="end" headline="Advanced filters" show-back detached>
+<awc-side-sheet id="ss-modal-back" variant="modal" side="end" headline="Advanced filters" show-back detached>
   <p>Detached floats inset from the edge, with all four corners rounded.</p>
-</md-side-sheet>`}
+</awc-side-sheet>`}
   label="Modal variants — end, start, and a detached sheet with a back arrow"
   storyId="containment-side-sheet--modal"
 />
@@ -231,27 +231,27 @@ divider only render when something is actually slotted into `actions`.
 <ComponentDemo
   html={`<div style="inline-size:100%; block-size:340px; display:flex; border:1px solid var(--md-sys-color-outline-variant); border-radius:12px; overflow:hidden; background:var(--md-sys-color-surface);">
   <div style="flex:1 1 auto; min-inline-size:0; padding:20px;">
-    <md-button id="ss-slots-toggle" variant="tonal" icon="tune">Toggle panel</md-button>
+    <awc-button id="ss-slots-toggle" variant="tonal" icon="tune">Toggle panel</awc-button>
     <p style="margin-block-start:16px; color:var(--md-sys-color-on-surface-variant);">
       This standard sheet uses a slotted headline, dividers on both edges, a
       long scrolling body and a two-button actions row.
     </p>
   </div>
 
-  <md-side-sheet id="ss-slots" variant="standard" side="start" top-divider bottom-divider aria-label="Settings panel" style="flex:0 0 auto; --md-side-sheet-width:280px; --md-side-sheet-max-width:280px;">
+  <awc-side-sheet id="ss-slots" variant="standard" side="start" top-divider bottom-divider aria-label="Settings panel" style="flex:0 0 auto; --md-side-sheet-width:280px; --md-side-sheet-max-width:280px;">
     <span slot="headline" style="display:flex; align-items:center; gap:8px; font-weight:600;">
       <span class="material-symbols-outlined" aria-hidden="true">settings</span>
       Settings
     </span>
-    <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px;">Notifications <md-switch selected></md-switch></label>
-    <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px;">Auto-sync <md-switch></md-switch></label>
-    <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px;">Offline mode <md-switch></md-switch></label>
-    <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px;">Analytics <md-switch selected></md-switch></label>
-    <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px;">Advanced features <md-switch></md-switch></label>
-    <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px;">Crash reports <md-switch selected></md-switch></label>
-    <md-button slot="actions" variant="text">Cancel</md-button>
-    <md-button slot="actions" variant="filled">Save</md-button>
-  </md-side-sheet>
+    <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px;">Notifications <awc-switch selected></awc-switch></label>
+    <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px;">Auto-sync <awc-switch></awc-switch></label>
+    <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px;">Offline mode <awc-switch></awc-switch></label>
+    <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px;">Analytics <awc-switch selected></awc-switch></label>
+    <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px;">Advanced features <awc-switch></awc-switch></label>
+    <label style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:8px;">Crash reports <awc-switch selected></awc-switch></label>
+    <awc-button slot="actions" variant="text">Cancel</awc-button>
+    <awc-button slot="actions" variant="filled">Save</awc-button>
+  </awc-side-sheet>
 </div>`}
   script={`
     var sheet = root.querySelector('#ss-slots');
@@ -263,32 +263,32 @@ divider only render when something is actually slotted into `actions`.
     });
     sheet.addEventListener('mdClose', function () { toggle.focus({ preventScroll: true }); });
   `}
-  htmlForCode={`<md-side-sheet variant="standard" side="start" top-divider bottom-divider aria-label="Settings panel" open>
+  htmlForCode={`<awc-side-sheet variant="standard" side="start" top-divider bottom-divider aria-label="Settings panel" open>
   <span slot="headline">
     <span class="material-symbols-outlined" aria-hidden="true">settings</span>
     Settings
   </span>
 
-  <label>Notifications <md-switch selected></md-switch></label>
-  <label>Auto-sync <md-switch></md-switch></label>
+  <label>Notifications <awc-switch selected></awc-switch></label>
+  <label>Auto-sync <awc-switch></awc-switch></label>
 
-  <md-button slot="actions" variant="text">Cancel</md-button>
-  <md-button slot="actions" variant="filled">Save</md-button>
-</md-side-sheet>`}
+  <awc-button slot="actions" variant="text">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled">Save</awc-button>
+</awc-side-sheet>`}
   label="Slotted headline, dividers, scrolling body, actions row"
   storyId="containment-side-sheet--with-actions"
 />
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 16px; align-items: stretch; block-size: 260px;">
-  <md-side-sheet variant="standard" headline="Dividers" top-divider bottom-divider open style="flex: 0 0 auto; --md-side-sheet-width: 240px; --md-side-sheet-max-width: 240px;">
+  <awc-side-sheet variant="standard" headline="Dividers" top-divider bottom-divider open style="flex: 0 0 auto; --md-side-sheet-width: 240px; --md-side-sheet-max-width: 240px;">
     <p style="margin: 0; font-size: 14px;">Rules under the header and above the actions.</p>
-    <md-button slot="actions" variant="text">Reset</md-button>
-  </md-side-sheet>
-  <md-side-sheet variant="standard" headline="No dividers" open style="flex: 0 0 auto; --md-side-sheet-width: 240px; --md-side-sheet-max-width: 240px;">
+    <awc-button slot="actions" variant="text">Reset</awc-button>
+  </awc-side-sheet>
+  <awc-side-sheet variant="standard" headline="No dividers" open style="flex: 0 0 auto; --md-side-sheet-width: 240px; --md-side-sheet-max-width: 240px;">
     <p style="margin: 0; font-size: 14px;">The same panel with both dividers off — the default.</p>
-    <md-button slot="actions" variant="text">Reset</md-button>
-  </md-side-sheet>
+    <awc-button slot="actions" variant="text">Reset</awc-button>
+  </awc-side-sheet>
 </div>`}
   label="With and without dividers"
   storyId="containment-side-sheet--with-dividers"
@@ -296,13 +296,13 @@ divider only render when something is actually slotted into `actions`.
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 16px; align-items: stretch; min-block-size: 180px;">
-  <md-side-sheet variant="standard" open aria-label="Slotted headline" style="flex: 0 0 auto; --md-side-sheet-width: 260px; --md-side-sheet-max-width: 260px;">
+  <awc-side-sheet variant="standard" open aria-label="Slotted headline" style="flex: 0 0 auto; --md-side-sheet-width: 260px; --md-side-sheet-max-width: 260px;">
     <span slot="headline" style="display: inline-flex; align-items: center; gap: 8px;">
       <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 20px;">tune</span>
       Slotted headline
     </span>
     <p style="margin: 0; font-size: 14px;">Markup in the headline slot replaces the plain <code>headline</code> prop.</p>
-  </md-side-sheet>
+  </awc-side-sheet>
   <div style="flex: 1; padding: 8px; color: var(--md-sys-color-on-surface-variant);">
     <p style="margin: 0;">Use the slot when the headline needs an icon, a count or a truncating title; use the prop for plain text. A slotted headline does not name the panel — aria-labelledby is wired from the headline prop only — so pair it with aria-label.</p>
   </div>
@@ -313,14 +313,14 @@ divider only render when something is actually slotted into `actions`.
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 16px; align-items: stretch; block-size: 240px;">
-  <md-side-sheet variant="standard" headline="Scrolling body" top-divider bottom-divider open style="flex: 0 0 auto; --md-side-sheet-width: 280px; --md-side-sheet-max-width: 280px;">
+  <awc-side-sheet variant="standard" headline="Scrolling body" top-divider bottom-divider open style="flex: 0 0 auto; --md-side-sheet-width: 280px; --md-side-sheet-max-width: 280px;">
     <p style="margin: 0; font-size: 14px;">Only the body scrolls — the header and the actions row stay pinned.</p>
     <p style="margin: 12px 0 0; font-size: 14px;">Keep adding copy and this region grows a scrollbar of its own.</p>
     <p style="margin: 12px 0 0; font-size: 14px;">Another paragraph, so the scroll is unmistakable.</p>
     <p style="margin: 12px 0 0; font-size: 14px;">And one more for good measure.</p>
     <p style="margin: 12px 0 0; font-size: 14px;">The dividers mark where the scroll region begins and ends.</p>
-    <md-button slot="actions" variant="filled">Apply</md-button>
-  </md-side-sheet>
+    <awc-button slot="actions" variant="filled">Apply</awc-button>
+  </awc-side-sheet>
   <div style="flex: 1; padding: 8px; color: var(--md-sys-color-on-surface-variant);">
     <p style="margin: 0;">Scroll inside the panel — the header, the dividers and the actions row do not move.</p>
   </div>
@@ -332,7 +332,7 @@ divider only render when something is actually slotted into `actions`.
 ## Behaviour worth knowing
 
 - **`closeable` defaults to `true`** here — unlike
-  [`md-bottom-sheet`](/components/bottom-sheet/), where it defaults to `false`.
+  [`awc-bottom-sheet`](/components/bottom-sheet/), where it defaults to `false`.
 - `mdBack` is emitted by the back affordance only; **it does not navigate.** You
   swap the panel's content, update `headline`, and clear `showBack` yourself.
 - Only a **modal** sheet listens on the document. A standard sheet ignores
@@ -345,26 +345,26 @@ divider only render when something is actually slotted into `actions`.
   `mdClose` if you drive one from a button.
 
 <ComponentDemo
-  html={`<md-button id="ss-nd-btn" variant="filled">Non-dismissible modal</md-button>
-<md-button id="ss-ncb-btn" variant="outlined">No close button</md-button>
-<md-button id="ss-det-btn" variant="outlined">Detached with actions</md-button>
+  html={`<awc-button id="ss-nd-btn" variant="filled">Non-dismissible modal</awc-button>
+<awc-button id="ss-ncb-btn" variant="outlined">No close button</awc-button>
+<awc-button id="ss-det-btn" variant="outlined">Detached with actions</awc-button>
 
-<md-side-sheet id="ss-nd" variant="modal" headline="Confirm export" scrim-dismissible="false">
+<awc-side-sheet id="ss-nd" variant="modal" headline="Confirm export" scrim-dismissible="false">
   <p style="margin: 0; font-size: 14px;">The scrim will not dismiss this sheet, and Escape is ignored — finish the choice below.</p>
-  <md-button slot="actions" variant="text" data-ss2-close="ss-nd">Cancel</md-button>
-  <md-button slot="actions" variant="filled" data-ss2-close="ss-nd">Export</md-button>
-</md-side-sheet>
+  <awc-button slot="actions" variant="text" data-ss2-close="ss-nd">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled" data-ss2-close="ss-nd">Export</awc-button>
+</awc-side-sheet>
 
-<md-side-sheet id="ss-ncb" variant="modal" headline="Reading pane" closeable="false">
+<awc-side-sheet id="ss-ncb" variant="modal" headline="Reading pane" closeable="false">
   <p style="margin: 0; font-size: 14px;">No close glyph in the header — dismissal is the scrim, Escape, or your own control.</p>
-  <md-button slot="actions" variant="text" data-ss2-close="ss-ncb">Done</md-button>
-</md-side-sheet>
+  <awc-button slot="actions" variant="text" data-ss2-close="ss-ncb">Done</awc-button>
+</awc-side-sheet>
 
-<md-side-sheet id="ss-det" variant="modal" detached headline="Order details" top-divider bottom-divider>
+<awc-side-sheet id="ss-det" variant="modal" detached headline="Order details" top-divider bottom-divider>
   <p style="margin: 0; font-size: 14px;">A detached sheet floats inset from the edges with all four corners rounded.</p>
-  <md-button slot="actions" variant="text" data-ss2-close="ss-det">Close</md-button>
-  <md-button slot="actions" variant="filled" data-ss2-close="ss-det">Track</md-button>
-</md-side-sheet>`}
+  <awc-button slot="actions" variant="text" data-ss2-close="ss-det">Close</awc-button>
+  <awc-button slot="actions" variant="filled" data-ss2-close="ss-det">Track</awc-button>
+</awc-side-sheet>`}
   script={`
     var pairs = [['ss-nd-btn', 'ss-nd'], ['ss-ncb-btn', 'ss-ncb'], ['ss-det-btn', 'ss-det']];
 
@@ -381,20 +381,20 @@ divider only render when something is actually slotted into `actions`.
       });
     });
   `}
-  htmlForCode={`<md-side-sheet variant="modal" headline="Confirm export" scrim-dismissible="false">
+  htmlForCode={`<awc-side-sheet variant="modal" headline="Confirm export" scrim-dismissible="false">
   <p>Neither the scrim nor Escape dismisses this sheet.</p>
-  <md-button slot="actions" variant="text">Cancel</md-button>
-  <md-button slot="actions" variant="filled">Export</md-button>
-</md-side-sheet>
+  <awc-button slot="actions" variant="text">Cancel</awc-button>
+  <awc-button slot="actions" variant="filled">Export</awc-button>
+</awc-side-sheet>
 
-<md-side-sheet variant="modal" headline="Reading pane" closeable="false">
+<awc-side-sheet variant="modal" headline="Reading pane" closeable="false">
   <p>No close glyph in the header.</p>
-</md-side-sheet>
+</awc-side-sheet>
 
-<md-side-sheet variant="modal" detached headline="Order details" top-divider bottom-divider>
+<awc-side-sheet variant="modal" detached headline="Order details" top-divider bottom-divider>
   <p>Floats inset from every edge.</p>
-  <md-button slot="actions" variant="filled">Track</md-button>
-</md-side-sheet>`}
+  <awc-button slot="actions" variant="filled">Track</awc-button>
+</awc-side-sheet>`}
   label="Non-dismissible, no close button, and detached with actions"
   storyId="containment-side-sheet--non-dismissible-modal"
 />
@@ -415,18 +415,18 @@ the selection, and a summary written back into the page on `mdClose`.
 
 <ComponentDemo
   html={`<div style="display:flex; flex-wrap:wrap; align-items:center; gap:16px; min-block-size:56px;">
-  <md-button id="ss-wp-btn" variant="filled" icon="filter_list">Filter results</md-button>
+  <awc-button id="ss-wp-btn" variant="filled" icon="filter_list">Filter results</awc-button>
   <span id="ss-wp-out" style="font-family:ui-monospace,monospace; font-size:.8125rem; color:var(--md-sys-color-on-surface-variant);">No filters applied.</span>
 </div>
 
-<md-side-sheet id="ss-wp" variant="modal" side="end" headline="Filter results" top-divider bottom-divider>
-  <label style="display:flex; align-items:center; gap:8px; padding-block:6px;"><md-checkbox data-ss-filter="In stock" checked></md-checkbox> In stock</label>
-  <label style="display:flex; align-items:center; gap:8px; padding-block:6px;"><md-checkbox data-ss-filter="On sale"></md-checkbox> On sale</label>
-  <label style="display:flex; align-items:center; gap:8px; padding-block:6px;"><md-checkbox data-ss-filter="Free delivery"></md-checkbox> Free delivery</label>
-  <label style="display:flex; align-items:center; gap:8px; padding-block:6px;"><md-checkbox data-ss-filter="Rated 4+"></md-checkbox> Rated 4+</label>
-  <md-button slot="actions" variant="text" id="ss-wp-reset">Reset</md-button>
-  <md-button slot="actions" variant="filled" id="ss-wp-apply">Apply</md-button>
-</md-side-sheet>`}
+<awc-side-sheet id="ss-wp" variant="modal" side="end" headline="Filter results" top-divider bottom-divider>
+  <label style="display:flex; align-items:center; gap:8px; padding-block:6px;"><awc-checkbox data-ss-filter="In stock" checked></awc-checkbox> In stock</label>
+  <label style="display:flex; align-items:center; gap:8px; padding-block:6px;"><awc-checkbox data-ss-filter="On sale"></awc-checkbox> On sale</label>
+  <label style="display:flex; align-items:center; gap:8px; padding-block:6px;"><awc-checkbox data-ss-filter="Free delivery"></awc-checkbox> Free delivery</label>
+  <label style="display:flex; align-items:center; gap:8px; padding-block:6px;"><awc-checkbox data-ss-filter="Rated 4+"></awc-checkbox> Rated 4+</label>
+  <awc-button slot="actions" variant="text" id="ss-wp-reset">Reset</awc-button>
+  <awc-button slot="actions" variant="filled" id="ss-wp-apply">Apply</awc-button>
+</awc-side-sheet>`}
   script={`
     var sheet = root.querySelector('#ss-wp');
     var btn = root.querySelector('#ss-wp-btn');
@@ -451,23 +451,23 @@ the selection, and a summary written back into the page on `mdClose`.
 
     sheet.addEventListener('mdClose', function () { btn.focus({ preventScroll: true }); });
   `}
-  htmlForCode={`<md-button id="filter-btn" variant="filled" icon="filter_list">Filter results</md-button>
+  htmlForCode={`<awc-button id="filter-btn" variant="filled" icon="filter_list">Filter results</awc-button>
 
-<md-side-sheet id="filters" variant="modal" side="end" headline="Filter results" top-divider bottom-divider>
-  <label><md-checkbox data-filter="In stock" checked></md-checkbox> In stock</label>
-  <label><md-checkbox data-filter="On sale"></md-checkbox> On sale</label>
-  <md-button slot="actions" variant="text" id="filter-reset">Reset</md-button>
-  <md-button slot="actions" variant="filled" id="filter-apply">Apply</md-button>
-</md-side-sheet>`}
-  htmlCode={`<md-button id="filter-btn" variant="filled" icon="filter_list">Filter results</md-button>
+<awc-side-sheet id="filters" variant="modal" side="end" headline="Filter results" top-divider bottom-divider>
+  <label><awc-checkbox data-filter="In stock" checked></awc-checkbox> In stock</label>
+  <label><awc-checkbox data-filter="On sale"></awc-checkbox> On sale</label>
+  <awc-button slot="actions" variant="text" id="filter-reset">Reset</awc-button>
+  <awc-button slot="actions" variant="filled" id="filter-apply">Apply</awc-button>
+</awc-side-sheet>`}
+  htmlCode={`<awc-button id="filter-btn" variant="filled" icon="filter_list">Filter results</awc-button>
 <span id="filter-summary">No filters applied.</span>
 
-<md-side-sheet id="filters" variant="modal" side="end" headline="Filter results" top-divider bottom-divider>
-  <label><md-checkbox data-filter="In stock" checked></md-checkbox> In stock</label>
-  <label><md-checkbox data-filter="On sale"></md-checkbox> On sale</label>
-  <md-button slot="actions" variant="text" id="filter-reset">Reset</md-button>
-  <md-button slot="actions" variant="filled" id="filter-apply">Apply</md-button>
-</md-side-sheet>
+<awc-side-sheet id="filters" variant="modal" side="end" headline="Filter results" top-divider bottom-divider>
+  <label><awc-checkbox data-filter="In stock" checked></awc-checkbox> In stock</label>
+  <label><awc-checkbox data-filter="On sale"></awc-checkbox> On sale</label>
+  <awc-button slot="actions" variant="text" id="filter-reset">Reset</awc-button>
+  <awc-button slot="actions" variant="filled" id="filter-apply">Apply</awc-button>
+</awc-side-sheet>
 
 \x3Cscript type="module">
   const panel = document.getElementById('filters');
@@ -544,12 +544,12 @@ export function FilterPanel() {
 @Component({
   selector: 'app-filter-panel',
   template: \`
-    <md-button variant="filled" icon="filter_list" (mdClick)="open = true">
+    <awc-button variant="filled" icon="filter_list" (mdClick)="open = true">
       Filter results
-    </md-button>
+    </awc-button>
     <span>{{ applied.length ? applied.join(', ') : 'No filters applied.' }}</span>
 
-    <md-side-sheet
+    <awc-side-sheet
       variant="modal"
       side="end"
       headline="Filter results"
@@ -559,16 +559,16 @@ export function FilterPanel() {
       (mdClose)="open = false"
     >
       <label *ngFor="let name of filters">
-        <md-checkbox
+        <awc-checkbox
           [checked]="draft.includes(name)"
           (mdChange)="toggle(name)"
-        ></md-checkbox>
+        ></awc-checkbox>
         {{ name }}
       </label>
 
-      <md-button slot="actions" variant="text" (mdClick)="draft = []">Reset</md-button>
-      <md-button slot="actions" variant="filled" (mdClick)="apply()">Apply</md-button>
-    </md-side-sheet>
+      <awc-button slot="actions" variant="text" (mdClick)="draft = []">Reset</awc-button>
+      <awc-button slot="actions" variant="filled" (mdClick)="apply()">Apply</awc-button>
+    </awc-side-sheet>
   \`,
 })
 export class FilterPanelComponent {
@@ -609,13 +609,13 @@ function apply() {
 \x3C/script>
 
 <template>
-  <md-button variant="filled" icon="filter_list" @mdClick="open = true">
+  <awc-button variant="filled" icon="filter_list" @mdClick="open = true">
     Filter results
-  </md-button>
+  </awc-button>
   <span>{{ applied.length ? applied.join(', ') : 'No filters applied.' }}</span>
 
   <!-- :prop on a custom element is a property binding, so no ref is needed. -->
-  <md-side-sheet
+  <awc-side-sheet
     variant="modal"
     side="end"
     headline="Filter results"
@@ -625,13 +625,13 @@ function apply() {
     @mdClose="open = false"
   >
     <label v-for="name in filters" :key="name">
-      <md-checkbox :checked="draft.includes(name)" @mdChange="toggle(name)" />
+      <awc-checkbox :checked="draft.includes(name)" @mdChange="toggle(name)" />
       {{ name }}
     </label>
 
-    <md-button slot="actions" variant="text" @mdClick="draft = []">Reset</md-button>
-    <md-button slot="actions" variant="filled" @mdClick="apply">Apply</md-button>
-  </md-side-sheet>
+    <awc-button slot="actions" variant="text" @mdClick="draft = []">Reset</awc-button>
+    <awc-button slot="actions" variant="filled" @mdClick="apply">Apply</awc-button>
+  </awc-side-sheet>
 </template>`}
   svelte={`\x3Cscript lang="ts">
   const filters = ['In stock', 'On sale'];
@@ -649,12 +649,12 @@ function apply() {
   }
 \x3C/script>
 
-<md-button variant="filled" icon="filter_list" on:mdClick={() => (open = true)}>
+<awc-button variant="filled" icon="filter_list" on:mdClick={() => (open = true)}>
   Filter results
-</md-button>
+</awc-button>
 <span>{applied.length ? applied.join(', ') : 'No filters applied.'}</span>
 
-<md-side-sheet
+<awc-side-sheet
   variant="modal"
   side="end"
   headline="Filter results"
@@ -665,14 +665,14 @@ function apply() {
 >
   {#each filters as name}
     <label>
-      <md-checkbox checked={draft.includes(name)} on:mdChange={() => toggle(name)}></md-checkbox>
+      <awc-checkbox checked={draft.includes(name)} on:mdChange={() => toggle(name)}></awc-checkbox>
       {name}
     </label>
   {/each}
 
-  <md-button slot="actions" variant="text" on:mdClick={() => (draft = [])}>Reset</md-button>
-  <md-button slot="actions" variant="filled" on:mdClick={apply}>Apply</md-button>
-</md-side-sheet>`}
+  <awc-button slot="actions" variant="text" on:mdClick={() => (draft = [])}>Reset</awc-button>
+  <awc-button slot="actions" variant="filled" on:mdClick={apply}>Apply</awc-button>
+</awc-side-sheet>`}
   label="A filter panel, wired end to end"
   storyId="containment-side-sheet--filter-panel"
 />
@@ -701,13 +701,13 @@ call. Treat them as the same event and you will handle every dismissal twice.
 | Swap the panel to its parent view | `mdBack` |
 
 <ComponentDemo
-  html={`<md-button id="ss-ev-open" variant="filled">Open the panel</md-button>
-<md-button id="ss-ev-clear" variant="outlined">Clear log</md-button>
+  html={`<awc-button id="ss-ev-open" variant="filled">Open the panel</awc-button>
+<awc-button id="ss-ev-clear" variant="outlined">Clear log</awc-button>
 
-<md-side-sheet id="ss-ev" variant="modal" side="end" headline="Advanced filters" show-back top-divider bottom-divider>
+<awc-side-sheet id="ss-ev" variant="modal" side="end" headline="Advanced filters" show-back top-divider bottom-divider>
   <p style="margin:0; font-size:14px;">The close glyph, Escape and the scrim each take a different route out. The back arrow stays put — it only reports the press, and the log shows what you would act on.</p>
-  <md-button slot="actions" variant="filled" id="ss-ev-done">Done</md-button>
-</md-side-sheet>
+  <awc-button slot="actions" variant="filled" id="ss-ev-done">Done</awc-button>
+</awc-side-sheet>
 
 <output id="ss-ev-log" style="display:block; margin-block-start:16px; padding:12px 14px; min-block-size:6em; white-space:pre; font-family:ui-monospace,monospace; font-size:.8125rem; line-height:1.6; color:var(--md-sys-color-on-surface-variant); background:var(--md-sys-color-surface-container-low); border-radius:12px;">Open the panel, then try each way out.</output>`}
   script={`
@@ -744,9 +744,9 @@ call. Treat them as the same event and you will handle every dismissal twice.
       open.focus({ preventScroll: true });
     });
   `}
-  htmlCode={`<md-button id="open-panel" variant="filled">Open the panel</md-button>
+  htmlCode={`<awc-button id="open-panel" variant="filled">Open the panel</awc-button>
 
-<md-side-sheet id="panel" variant="modal" headline="Advanced filters" show-back></md-side-sheet>
+<awc-side-sheet id="panel" variant="modal" headline="Advanced filters" show-back></awc-side-sheet>
 
 \x3Cscript type="module">
   const panel = document.getElementById('panel');
@@ -798,9 +798,9 @@ export function FiltersPanel() {
 @Component({
   selector: 'app-filters-panel',
   template: \`
-    <md-button variant="filled" (mdClick)="open = true">Open the panel</md-button>
+    <awc-button variant="filled" (mdClick)="open = true">Open the panel</awc-button>
 
-    <md-side-sheet
+    <awc-side-sheet
       variant="modal"
       [open]="open"
       [headline]="headline"
@@ -809,7 +809,7 @@ export function FiltersPanel() {
       (mdBack)="onBack()"
       (mdCancel)="log('dismissed, not applied')"
       (mdClose)="onClose()"
-    ></md-side-sheet>
+    ></awc-side-sheet>
   \`,
 })
 export class FiltersPanelComponent {
@@ -850,10 +850,10 @@ function onClose() {
 \x3C/script>
 
 <template>
-  <md-button variant="filled" @mdClick="open = true">Open the panel</md-button>
+  <awc-button variant="filled" @mdClick="open = true">Open the panel</awc-button>
 
   <!-- :prop on a custom element is a property binding, so no ref is needed. -->
-  <md-side-sheet
+  <awc-side-sheet
     variant="modal"
     :open="open"
     :headline="headline"
@@ -881,9 +881,9 @@ function onClose() {
   }
 \x3C/script>
 
-<md-button variant="filled" on:mdClick={() => (open = true)}>Open the panel</md-button>
+<awc-button variant="filled" on:mdClick={() => (open = true)}>Open the panel</awc-button>
 
-<md-side-sheet
+<awc-side-sheet
   variant="modal"
   {open}
   {headline}
@@ -892,7 +892,7 @@ function onClose() {
   on:mdBack={onBack}
   on:mdCancel={() => console.log('dismissed, not applied')}
   on:mdClose={onClose}
-></md-side-sheet>`}
+></awc-side-sheet>`}
   label="Every event, logged as it fires"
   storyId="containment-side-sheet--modal-with-back"
 />
@@ -908,9 +908,9 @@ back arrow only *tells* you it was pressed, so re-rendering the panel's body is
 yours to do. Here is that step, per technology.
 
 <TechnologyTabs
-  html={`<md-button id="open-panel" variant="filled">Filters</md-button>
+  html={`<awc-button id="open-panel" variant="filled">Filters</awc-button>
 
-<md-side-sheet id="panel" variant="modal" headline="Filters"></md-side-sheet>
+<awc-side-sheet id="panel" variant="modal" headline="Filters"></awc-side-sheet>
 
 \x3Cscript type="module">
   const panel = document.getElementById('panel');
@@ -976,9 +976,9 @@ type View = 'root' | 'brand';
 @Component({
   selector: 'app-nested-filters',
   template: \`
-    <md-button variant="filled" (mdClick)="openAt('root')">Filters</md-button>
+    <awc-button variant="filled" (mdClick)="openAt('root')">Filters</awc-button>
 
-    <md-side-sheet
+    <awc-side-sheet
       variant="modal"
       [open]="open"
       [headline]="view === 'root' ? 'Filters' : 'Brand'"
@@ -988,7 +988,7 @@ type View = 'root' | 'brand';
     >
       <button *ngIf="view === 'root'" (click)="view = 'brand'">Brand</button>
       <p *ngIf="view === 'brand'">Acme · Globex · Initech</p>
-    </md-side-sheet>
+    </awc-side-sheet>
   \`,
 })
 export class NestedFiltersComponent {
@@ -1013,9 +1013,9 @@ function openPanel() {
 \x3C/script>
 
 <template>
-  <md-button variant="filled" @mdClick="openPanel">Filters</md-button>
+  <awc-button variant="filled" @mdClick="openPanel">Filters</awc-button>
 
-  <md-side-sheet
+  <awc-side-sheet
     variant="modal"
     :open="open"
     :headline="view === 'root' ? 'Filters' : 'Brand'"
@@ -1025,7 +1025,7 @@ function openPanel() {
   >
     <button v-if="view === 'root'" @click="view = 'brand'">Brand</button>
     <p v-else>Acme · Globex · Initech</p>
-  </md-side-sheet>
+  </awc-side-sheet>
 </template>`}
   svelte={`\x3Cscript lang="ts">
   let open = false;
@@ -1037,9 +1037,9 @@ function openPanel() {
   }
 \x3C/script>
 
-<md-button variant="filled" on:mdClick={openPanel}>Filters</md-button>
+<awc-button variant="filled" on:mdClick={openPanel}>Filters</awc-button>
 
-<md-side-sheet
+<awc-side-sheet
   variant="modal"
   {open}
   headline={view === 'root' ? 'Filters' : 'Brand'}
@@ -1052,7 +1052,7 @@ function openPanel() {
   {:else}
     <p>Acme · Globex · Initech</p>
   {/if}
-</md-side-sheet>`}
+</awc-side-sheet>`}
 />
 
 ## API Reference
@@ -1095,10 +1095,10 @@ you press `Escape`, and focus lands back on the button that opened it.
   html={`<div style="display:grid; grid-template-columns:auto 1fr; gap:14px 16px; align-items:center;">
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">standard</span>
   <div style="display:flex; gap:16px; align-items:stretch; min-block-size:150px;">
-    <md-side-sheet variant="standard" headline="Related links" open aria-label="Related links" style="flex:0 0 auto; --md-side-sheet-width:240px; --md-side-sheet-max-width:240px;">
+    <awc-side-sheet variant="standard" headline="Related links" open aria-label="Related links" style="flex:0 0 auto; --md-side-sheet-width:240px; --md-side-sheet-max-width:240px;">
       <p style="margin:0; font-size:14px;">Not trapped — Tab moves on into the page.</p>
-      <md-button slot="actions" variant="text">Dismiss</md-button>
-    </md-side-sheet>
+      <awc-button slot="actions" variant="text">Dismiss</awc-button>
+    </awc-side-sheet>
     <div style="flex:1; padding:8px; color:var(--md-sys-color-on-surface-variant);">
       <p style="margin:0;">role=region, no scrim, Escape ignored.</p>
     </div>
@@ -1106,17 +1106,17 @@ you press `Escape`, and focus lands back on the button that opened it.
 
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">modal</span>
   <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; min-block-size:56px;">
-    <md-button id="ss-a11y-btn" variant="filled">Open the modal panel</md-button>
+    <awc-button id="ss-a11y-btn" variant="filled">Open the modal panel</awc-button>
     <span style="color:var(--md-sys-color-on-surface-variant); font-size:.875rem;">role=dialog, aria-modal, focus trapped, Escape closes.</span>
   </div>
 </div>
 
-<md-side-sheet id="ss-a11y" variant="modal" side="end" headline="Trapped focus" top-divider bottom-divider>
+<awc-side-sheet id="ss-a11y" variant="modal" side="end" headline="Trapped focus" top-divider bottom-divider>
   <p style="margin:0 0 12px; font-size:14px;">Tab repeatedly — focus cycles between these controls and never leaves the panel.</p>
-  <md-text-field label="Search" variant="outlined" style="inline-size:100%;"></md-text-field>
-  <md-button slot="actions" variant="text" id="ss-a11y-close">Close</md-button>
-  <md-button slot="actions" variant="filled">Apply</md-button>
-</md-side-sheet>`}
+  <awc-text-field label="Search" variant="outlined" style="inline-size:100%;"></awc-text-field>
+  <awc-button slot="actions" variant="text" id="ss-a11y-close">Close</awc-button>
+  <awc-button slot="actions" variant="filled">Apply</awc-button>
+</awc-side-sheet>`}
   script={`
     var sheet = root.querySelector('#ss-a11y');
     var btn = root.querySelector('#ss-a11y-btn');
@@ -1124,14 +1124,14 @@ you press `Escape`, and focus lands back on the button that opened it.
     btn.addEventListener('mdClick', function () { sheet.show(); });
     root.querySelector('#ss-a11y-close').addEventListener('mdClick', function () { sheet.close(); });
   `}
-  htmlForCode={`<md-side-sheet variant="standard" headline="Related links" aria-label="Related links" open>
+  htmlForCode={`<awc-side-sheet variant="standard" headline="Related links" aria-label="Related links" open>
   <p>Not trapped — Tab moves on into the page.</p>
-</md-side-sheet>
+</awc-side-sheet>
 
-<md-side-sheet variant="modal" headline="Trapped focus" top-divider bottom-divider>
-  <md-text-field label="Search" variant="outlined"></md-text-field>
-  <md-button slot="actions" variant="filled">Apply</md-button>
-</md-side-sheet>`}
+<awc-side-sheet variant="modal" headline="Trapped focus" top-divider bottom-divider>
+  <awc-text-field label="Search" variant="outlined"></awc-text-field>
+  <awc-button slot="actions" variant="filled">Apply</awc-button>
+</awc-side-sheet>`}
   label="Keyboard and screen-reader behaviour — standard vs modal"
   storyId="containment-side-sheet--accessibility"
 />
@@ -1146,7 +1146,7 @@ above listen for `mdClose` and call `focus()` on the trigger.
 same markup lands on the correct edge under `dir="rtl"` with no extra work:
 
 ```html
-<md-side-sheet variant="standard" side="end" headline="Filters"></md-side-sheet>
+<awc-side-sheet variant="standard" side="end" headline="Filters"></awc-side-sheet>
 ```
 
 <ComponentDemo
@@ -1154,17 +1154,17 @@ same markup lands on the correct edge under `dir="rtl"` with no extra work:
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="display:flex; gap:16px; align-items:stretch; min-block-size:150px; border:1px dashed var(--md-sys-color-outline-variant); border-radius:12px; padding:8px;">
     <div style="flex:1; padding:8px; color:var(--md-sys-color-on-surface-variant);"><p style="margin:0;">Main content.</p></div>
-    <md-side-sheet variant="standard" side="end" headline="Filters" open style="flex:0 0 auto; --md-side-sheet-width:220px; --md-side-sheet-max-width:220px;">
+    <awc-side-sheet variant="standard" side="end" headline="Filters" open style="flex:0 0 auto; --md-side-sheet-width:220px; --md-side-sheet-max-width:220px;">
       <p style="margin:0; font-size:14px;">Trailing edge is the right.</p>
-    </md-side-sheet>
+    </awc-side-sheet>
   </div>
 
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex; gap:16px; align-items:stretch; min-block-size:150px; border:1px dashed var(--md-sys-color-outline-variant); border-radius:12px; padding:8px;">
     <div style="flex:1; padding:8px; color:var(--md-sys-color-on-surface-variant);"><p style="margin:0;">المحتوى الرئيسي.</p></div>
-    <md-side-sheet variant="standard" side="end" headline="عوامل التصفية" open style="flex:0 0 auto; --md-side-sheet-width:220px; --md-side-sheet-max-width:220px;">
+    <awc-side-sheet variant="standard" side="end" headline="عوامل التصفية" open style="flex:0 0 auto; --md-side-sheet-width:220px; --md-side-sheet-max-width:220px;">
       <p style="margin:0; font-size:14px;">الحافة النهائية هي اليسار.</p>
-    </md-side-sheet>
+    </awc-side-sheet>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -1183,16 +1183,16 @@ is translated into Arabic or Hebrew. Both rows below are `dir="rtl"`:
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">do</span>
   <div dir="rtl" style="display:flex; gap:16px; align-items:stretch; min-block-size:150px; border:1px dashed var(--md-sys-color-outline-variant); border-radius:12px; padding:8px;">
     <div style="flex:1; padding:8px; color:var(--md-sys-color-on-surface-variant);"><p style="margin:0; font-size:14px;">side=end — supplementary content on the trailing edge, wherever that is.</p></div>
-    <md-side-sheet variant="standard" side="end" headline="عوامل التصفية" open style="flex:0 0 auto; --md-side-sheet-width:210px; --md-side-sheet-max-width:210px;">
+    <awc-side-sheet variant="standard" side="end" headline="عوامل التصفية" open style="flex:0 0 auto; --md-side-sheet-width:210px; --md-side-sheet-max-width:210px;">
       <p style="margin:0; font-size:14px;">تتبع اتجاه النص.</p>
-    </md-side-sheet>
+    </awc-side-sheet>
   </div>
 
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">don't</span>
   <div dir="rtl" style="display:flex; gap:16px; align-items:stretch; min-block-size:150px; border:1px dashed var(--md-sys-color-error); border-radius:12px; padding:8px;">
-    <md-side-sheet variant="standard" side="start" headline="عوامل التصفية" open style="flex:0 0 auto; --md-side-sheet-width:210px; --md-side-sheet-max-width:210px;">
+    <awc-side-sheet variant="standard" side="start" headline="عوامل التصفية" open style="flex:0 0 auto; --md-side-sheet-width:210px; --md-side-sheet-max-width:210px;">
       <p style="margin:0; font-size:14px;">هنا لأن التصميم قال يسار.</p>
-    </md-side-sheet>
+    </awc-side-sheet>
     <div style="flex:1; padding:8px; color:var(--md-sys-color-on-surface-variant);"><p style="margin:0; font-size:14px;">side=start picked to mean the left — under RTL it is now the right, and the panel has swapped sides.</p></div>
   </div>
 </div>`}
@@ -1209,40 +1209,40 @@ row below is the untouched default — not a rule of its own.
 <ComponentDemo
   html={`<div style="display:grid; grid-template-columns:auto 1fr; gap:14px 16px; align-items:center;">
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">0</span>
-  <md-side-sheet variant="standard" headline="Filters" density="0" open style="--md-side-sheet-width:260px; --md-side-sheet-max-width:260px;">
+  <awc-side-sheet variant="standard" headline="Filters" density="0" open style="--md-side-sheet-width:260px; --md-side-sheet-max-width:260px;">
     <p style="margin:0; font-size:13px;">Default padding.</p>
-    <md-button slot="actions" variant="text">Reset</md-button>
-  </md-side-sheet>
+    <awc-button slot="actions" variant="text">Reset</awc-button>
+  </awc-side-sheet>
 
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">-1</span>
-  <md-side-sheet variant="standard" headline="Filters" density="-1" open style="--md-side-sheet-width:260px; --md-side-sheet-max-width:260px;">
+  <awc-side-sheet variant="standard" headline="Filters" density="-1" open style="--md-side-sheet-width:260px; --md-side-sheet-max-width:260px;">
     <p style="margin:0; font-size:13px;">One rung tighter.</p>
-    <md-button slot="actions" variant="text">Reset</md-button>
-  </md-side-sheet>
+    <awc-button slot="actions" variant="text">Reset</awc-button>
+  </awc-side-sheet>
 
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">-2</span>
-  <md-side-sheet variant="standard" headline="Filters" density="-2" open style="--md-side-sheet-width:260px; --md-side-sheet-max-width:260px;">
+  <awc-side-sheet variant="standard" headline="Filters" density="-2" open style="--md-side-sheet-width:260px; --md-side-sheet-max-width:260px;">
     <p style="margin:0; font-size:13px;">Admin density.</p>
-    <md-button slot="actions" variant="text">Reset</md-button>
-  </md-side-sheet>
+    <awc-button slot="actions" variant="text">Reset</awc-button>
+  </awc-side-sheet>
 
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">-3</span>
-  <md-side-sheet variant="standard" headline="Filters" density="-3" open style="--md-side-sheet-width:260px; --md-side-sheet-max-width:260px;">
+  <awc-side-sheet variant="standard" headline="Filters" density="-3" open style="--md-side-sheet-width:260px; --md-side-sheet-max-width:260px;">
     <p style="margin:0; font-size:13px;">Dense dashboards.</p>
-    <md-button slot="actions" variant="text">Reset</md-button>
-  </md-side-sheet>
+    <awc-button slot="actions" variant="text">Reset</awc-button>
+  </awc-side-sheet>
 
   <span style="inline-size:3.5rem; opacity:.65; font-size:.75rem; font-family:ui-monospace,monospace;">-4</span>
-  <md-side-sheet variant="standard" headline="Filters" density="-4" open style="--md-side-sheet-width:260px; --md-side-sheet-max-width:260px;">
+  <awc-side-sheet variant="standard" headline="Filters" density="-4" open style="--md-side-sheet-width:260px; --md-side-sheet-max-width:260px;">
     <p style="margin:0; font-size:13px;">The floor.</p>
-    <md-button slot="actions" variant="text">Reset</md-button>
-  </md-side-sheet>
+    <awc-button slot="actions" variant="text">Reset</awc-button>
+  </awc-side-sheet>
 </div>`}
   label="Density 0 through -4 — header, padding and actions all taper"
 />
 
 :::caution[`density="0"` is not an opt-out]
-`md-side-sheet.css` defines `:host([density='-1'])` through
+`awc-side-sheet.css` defines `:host([density='-1'])` through
 `:host([density='-4'])` and nothing else — the token layer leaves the `0` rung
 out on purpose, so `density="0"` means "inherit whatever the ancestor says". A
 panel marked `density="0"` inside `data-density="-2"` still renders at `-2`. To
@@ -1276,18 +1276,18 @@ the third panel below resets with `style="--md-sys-density-scale: 0"`.
   <div style="flex:1; min-inline-size:6rem; padding:8px; color:var(--md-sys-color-on-surface-variant);">
     <p style="margin:0; font-size:14px;">dir=rtl, data-density=-2 on the wrapper.</p>
   </div>
-  <md-side-sheet variant="standard" side="end" headline="موروث" open style="flex:0 0 auto; --md-side-sheet-width:190px; --md-side-sheet-max-width:190px;">
+  <awc-side-sheet variant="standard" side="end" headline="موروث" open style="flex:0 0 auto; --md-side-sheet-width:190px; --md-side-sheet-max-width:190px;">
     <p style="margin:0; font-size:13px;">يرث الدرجة ‎-2‎ من الأصل.</p>
-    <md-button slot="actions" variant="text">إعادة</md-button>
-  </md-side-sheet>
-  <md-side-sheet variant="standard" side="end" headline="مضغوط" density="-4" open style="flex:0 0 auto; --md-side-sheet-width:190px; --md-side-sheet-max-width:190px;">
+    <awc-button slot="actions" variant="text">إعادة</awc-button>
+  </awc-side-sheet>
+  <awc-side-sheet variant="standard" side="end" headline="مضغوط" density="-4" open style="flex:0 0 auto; --md-side-sheet-width:190px; --md-side-sheet-max-width:190px;">
     <p style="margin:0; font-size:13px;">‎density="-4"‎ يضغط أكثر من الأصل.</p>
-    <md-button slot="actions" variant="text">إعادة</md-button>
-  </md-side-sheet>
-  <md-side-sheet variant="standard" side="end" headline="عادي" open style="flex:0 0 auto; --md-sys-density-scale:0; --md-side-sheet-width:190px; --md-side-sheet-max-width:190px;">
+    <awc-button slot="actions" variant="text">إعادة</awc-button>
+  </awc-side-sheet>
+  <awc-side-sheet variant="standard" side="end" headline="عادي" open style="flex:0 0 auto; --md-sys-density-scale:0; --md-side-sheet-width:190px; --md-side-sheet-max-width:190px;">
     <p style="margin:0; font-size:13px;">‎--md-sys-density-scale: 0‎ يعيد الضبط.</p>
-    <md-button slot="actions" variant="text">إعادة</md-button>
-  </md-side-sheet>
+    <awc-button slot="actions" variant="text">إعادة</awc-button>
+  </awc-side-sheet>
 </div>`}
   label="dir=rtl with data-density=-2 — one panel inherits, one tightens to -4, one resets via --md-sys-density-scale"
 />
@@ -1300,16 +1300,16 @@ truncating line. Check each locale at your narrowest rung.
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 16px; align-items: stretch; min-block-size: 200px;">
-  <md-side-sheet variant="standard" headline="Filter" open style="flex: 0 0 auto; --md-side-sheet-width: 240px; --md-side-sheet-max-width: 240px;">
+  <awc-side-sheet variant="standard" headline="Filter" open style="flex: 0 0 auto; --md-side-sheet-width: 240px; --md-side-sheet-max-width: 240px;">
     <p style="margin: 0; font-size: 14px;">Längere Übersetzungen können in einem schmalen Panel umbrechen — prüfen Sie die Breite pro Sprache.</p>
-    <md-button slot="actions" variant="text">Zurücksetzen</md-button>
-    <md-button slot="actions" variant="filled">Anwenden</md-button>
-  </md-side-sheet>
-  <md-side-sheet variant="standard" headline="フィルター" open style="flex: 0 0 auto; --md-side-sheet-width: 240px; --md-side-sheet-max-width: 240px;">
+    <awc-button slot="actions" variant="text">Zurücksetzen</awc-button>
+    <awc-button slot="actions" variant="filled">Anwenden</awc-button>
+  </awc-side-sheet>
+  <awc-side-sheet variant="standard" headline="フィルター" open style="flex: 0 0 auto; --md-side-sheet-width: 240px; --md-side-sheet-max-width: 240px;">
     <p style="margin: 0; font-size: 14px;">見出し、本文、操作ラベルをすべて翻訳します。</p>
-    <md-button slot="actions" variant="text">リセット</md-button>
-    <md-button slot="actions" variant="filled">適用</md-button>
-  </md-side-sheet>
+    <awc-button slot="actions" variant="text">リセット</awc-button>
+    <awc-button slot="actions" variant="filled">適用</awc-button>
+  </awc-side-sheet>
 </div>`}
   label="Translated panels — German and Japanese"
   storyId="containment-side-sheet--localization"
@@ -1340,13 +1340,13 @@ width is fixed-ish, so check that longer translations do not wrap awkwardly.
 <ComponentDemo
   html={`<div style="inline-size:100%; block-size:300px; display:flex; border:1px solid var(--md-sys-color-outline-variant); border-radius:12px; overflow:hidden; background:var(--md-sys-color-surface);">
   <div style="flex:1 1 auto; min-inline-size:0; padding:20px;">
-    <md-button id="ss-theme-toggle" variant="tonal">Toggle themed panel</md-button>
+    <awc-button id="ss-theme-toggle" variant="tonal">Toggle themed panel</awc-button>
   </div>
 
-  <md-side-sheet id="ss-theme" variant="standard" side="end" headline="Themed" top-divider
+  <awc-side-sheet id="ss-theme" variant="standard" side="end" headline="Themed" top-divider
     style="flex:0 0 auto; --md-side-sheet-container-color: var(--md-sys-color-surface-container-highest); --md-side-sheet-headline-color: var(--md-sys-color-primary); --md-side-sheet-width: 240px; --md-side-sheet-max-width: 240px; --md-side-sheet-divider-color: var(--md-sys-color-primary);">
     <p style="margin:0; color:var(--md-sys-color-on-surface-variant);">Narrower panel, primary-tinted headline and divider.</p>
-  </md-side-sheet>
+  </awc-side-sheet>
 </div>`}
   script={`
     var sheet = root.querySelector('#ss-theme');
@@ -1358,7 +1358,7 @@ width is fixed-ish, so check that longer translations do not wrap awkwardly.
     });
     sheet.addEventListener('mdClose', function () { toggle.focus({ preventScroll: true }); });
   `}
-  htmlForCode={`<md-side-sheet
+  htmlForCode={`<awc-side-sheet
   variant="standard"
   side="end"
   headline="Themed"
@@ -1373,7 +1373,7 @@ width is fixed-ish, so check that longer translations do not wrap awkwardly.
   "
 >
   <p>Narrower panel, primary-tinted headline and divider.</p>
-</md-side-sheet>`}
+</awc-side-sheet>`}
   label="Themed instances"
   storyId="containment-side-sheet--customization"
 />
@@ -1387,10 +1387,10 @@ separated on light can lose its edge.
   <div style="flex: 1; padding: 8px; color: var(--md-sys-color-on-surface-variant);">
     <p style="margin: 0;">Pinned to the dark palette regardless of the theme you are reading in.</p>
   </div>
-  <md-side-sheet variant="standard" headline="Filters" open style="flex: 0 0 auto; --md-side-sheet-width: 240px; --md-side-sheet-max-width: 240px;">
+  <awc-side-sheet variant="standard" headline="Filters" open style="flex: 0 0 auto; --md-side-sheet-width: 240px; --md-side-sheet-max-width: 240px;">
     <p style="margin: 0; font-size: 14px;">Surface, divider and text roles all resolve from the dark palette.</p>
-    <md-button slot="actions" variant="filled">Apply</md-button>
-  </md-side-sheet>
+    <awc-button slot="actions" variant="filled">Apply</awc-button>
+  </awc-side-sheet>
 </div>`}
   label="Pinned to the dark theme"
   storyId="containment-side-sheet--dark-theme"
@@ -1411,22 +1411,22 @@ headline treatment, a wider gap between actions.
   <div style="flex: 1; padding: 8px; color: var(--md-sys-color-on-surface-variant);">
     <p style="margin: 0;">Main content — the panel beside it is styled through its parts.</p>
   </div>
-  <md-side-sheet class="ss-parts" variant="standard" headline="Styled with ::part()" open style="flex: 0 0 auto; --md-side-sheet-width: 260px; --md-side-sheet-max-width: 260px;">
+  <awc-side-sheet class="ss-parts" variant="standard" headline="Styled with ::part()" open style="flex: 0 0 auto; --md-side-sheet-width: 260px; --md-side-sheet-max-width: 260px;">
     <p style="margin: 0; font-size: 14px;">An accent edge on the container, an italic headline and a wider action gap.</p>
-    <md-button slot="actions" variant="text">Cancel</md-button>
-    <md-button slot="actions" variant="filled">Apply</md-button>
-  </md-side-sheet>
+    <awc-button slot="actions" variant="text">Cancel</awc-button>
+    <awc-button slot="actions" variant="filled">Apply</awc-button>
+  </awc-side-sheet>
 </div>`}
   label="CSS parts and custom-property overrides"
   storyId="containment-side-sheet--css-parts"
 />
 
 ```css
-md-side-sheet::part(container) {
+awc-side-sheet::part(container) {
   border-inline-start: 3px solid var(--md-sys-color-primary);
 }
 
-md-side-sheet::part(content) {
+awc-side-sheet::part(content) {
   padding-inline: 24px;
 }
 ```
@@ -1434,14 +1434,14 @@ md-side-sheet::part(content) {
 
 ## Related
 
-[`md-bottom-sheet`](/components/bottom-sheet/) ·
-[`md-dialog`](/components/dialog/) ·
-[`md-navigation-rail`](/components/navigation-rail/) ·
-[`md-navigation-bar`](/components/navigation-bar/) ·
-[`md-menu`](/components/menu/) ·
-[`md-card`](/components/card/) ·
-[`md-icon-button`](/components/icon-button/)
+[`awc-bottom-sheet`](/components/bottom-sheet/) ·
+[`awc-dialog`](/components/dialog/) ·
+[`awc-navigation-rail`](/components/navigation-rail/) ·
+[`awc-navigation-bar`](/components/navigation-bar/) ·
+[`awc-menu`](/components/menu/) ·
+[`awc-card`](/components/card/) ·
+[`awc-icon-button`](/components/icon-button/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-side-sheet" />
+<LLMContext tag="awc-side-sheet" />

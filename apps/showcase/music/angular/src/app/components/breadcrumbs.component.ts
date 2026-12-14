@@ -18,18 +18,18 @@ import { BASE_PATH, type CrumbSpec } from '../lib/routes';
  * pre-translated string.
  *
  * The last crumb is the page you are already on, so it is never a link —
- * md-breadcrumbs promotes it to `current` and gives it `aria-current="page"`
+ * awc-breadcrumbs promotes it to `current` and gives it `aria-current="page"`
  * itself. `crumbsFor` already returns a null href for every deep trail's tail;
  * the overview's single crumb is the one case that would otherwise link to
  * itself, which is what the `$last` guard covers.
  */
 @Component({
-  selector: 'awc-breadcrumbs',
+  selector: 'awc-showcase-breadcrumbs',
   standalone: true,
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <md-breadcrumbs
+    <awc-breadcrumbs
       [attr.label]="t('music.nav.breadcrumb')"
       max-items="4"
       items-before-collapse="1"
@@ -37,11 +37,11 @@ import { BASE_PATH, type CrumbSpec } from '../lib/routes';
       (mdSelect)="intercept($event)"
     >
       @for (crumb of crumbs; track $index) {
-        <md-breadcrumb-item [attr.href]="crumb.href && !$last ? withBase(crumb.href) : null">
+        <awc-breadcrumb-item [attr.href]="crumb.href && !$last ? withBase(crumb.href) : null">
           {{ crumb.labelKey ? t(crumb.labelKey) : crumb.label }}
-        </md-breadcrumb-item>
+        </awc-breadcrumb-item>
       }
-    </md-breadcrumbs>
+    </awc-breadcrumbs>
   `,
 })
 export class BreadcrumbsComponent extends ShowcaseComponent {

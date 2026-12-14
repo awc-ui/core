@@ -1,27 +1,27 @@
 @if(layer.componentId?.startsWith('awc:')) {
 <div class="layer__live" [attr.data-live]="presentation?'':null">
-  @switch(layer.componentId){@case('awc:button'){<md-button
+  @switch(layer.componentId){@case('awc:button'){<awc-button
     variant="filled"
     [icon]="activated?'check':'arrow_forward'"
     (click)="activate()"
-    >{{activated?studio.t('You made it happen!'):layer.name}}</md-button
-  >}@case('awc:text-field'){<md-text-field
+    >{{activated?studio.t('You made it happen!'):layer.name}}</awc-button
+  >}@case('awc:text-field'){<awc-text-field
     variant="outlined"
     [label]="layer.name"
     [placeholder]="studio.t('Try typing here…')"
   />}@case('awc:switch'){
   <div class="live-switch">
     <span>{{layer.name}}</span
-    ><md-switch [attr.aria-label]="layer.name" icons />
+    ><awc-switch [attr.aria-label]="layer.name" icons />
   </div>
-  }@default{<md-card variant="filled"
+  }@default{<awc-card variant="filled"
     ><span class="live-card__eyebrow"
       >{{ studio.t('MADE OF POSSIBILITIES') }}</span
     ><strong>{{layer.name}}</strong>
     <p>{{ studio.t('A real component. Ready for your next idea.') }}</p>
-    <md-button variant="tonal" (click)="activate()"
-      >{{activated?studio.t('Nice work!'):studio.t('Explore more')}}</md-button
-    ></md-card
+    <awc-button variant="tonal" (click)="activate()"
+      >{{activated?studio.t('Nice work!'):studio.t('Explore more')}}</awc-button
+    ></awc-card
   >}}
 </div>
 } @else if(layer.art){

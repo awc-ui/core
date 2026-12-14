@@ -34,7 +34,7 @@ public sealed partial class MdSubMenuItem : IMenuRegistration, IDisposable
     [Parameter] public bool CancelClick { get; set; }
 
     string IMenuRegistration.Instance => _registration.Instance;
-    string IMenuRegistration.Tag => "md-sub-menu-item";
+    string IMenuRegistration.Tag => "awc-sub-menu-item";
     IReadOnlyList<IMenuRegistration> IMenuRegistration.Children => _children.DeclaredChildren;
 
     /// <inheritdoc />

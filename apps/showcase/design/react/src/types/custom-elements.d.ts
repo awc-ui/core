@@ -1,7 +1,7 @@
 /**
  * JSX typings for the raw custom elements.
  *
- * This app renders `md-*` tags directly rather than importing `@awc-ui/react`.
+ * This app renders `awc-*` tags directly rather than importing `@awc-ui/react`.
  * The wrappers are lovely, but every one of them imports `@awc-ui/core`, which
  * drags Stencil's lazy loader into the bundle — and a bundled loader resolves
  * its entry chunks relative to its own location, so it would look for them
@@ -9,7 +9,7 @@
  * why the components arrive from a static `<script type="module">` instead;
  * `scripts/sync-runtime.mjs` has the full post-mortem.
  *
- * The tags are listed one by one rather than behind a `` `md-${string}` ``
+ * The tags are listed one by one rather than behind a `` `awc-${string}` ``
  * pattern index signature: TypeScript resolves an intrinsic element by exact
  * property lookup and ignores pattern signatures here, so the pattern compiles
  * but every tag still errors. A bare `[tag: string]: any` would work and would
@@ -36,100 +36,100 @@ declare global {
   namespace JSX {
     interface IntrinsicElements {
       /* surfaces + indicators */
-      'md-card': CE;
-      'md-chip': CE;
+      'awc-card': CE;
+      'awc-chip': CE;
       'md-icon': CE;
-      'md-button': CE;
-      'md-icon-button': CE;
-      'md-badge': CE;
-      'md-divider': CE;
-      'md-status-dot': CE;
-      'md-meter': CE;
-      'md-avatar': CE;
-      'md-progress-indicator': CE;
-      'md-tooltip': CE;
-      'md-skeleton': CE;
+      'awc-button': CE;
+      'awc-icon-button': CE;
+      'awc-badge': CE;
+      'awc-divider': CE;
+      'awc-status-dot': CE;
+      'awc-meter': CE;
+      'awc-avatar': CE;
+      'awc-progress-indicator': CE;
+      'awc-tooltip': CE;
+      'awc-skeleton': CE;
 
       /* actions */
-      'md-fab': CE;
-      'md-fab-menu': CE;
-      'md-fab-menu-item': CE;
-      'md-button-group': CE;
-      'md-segmented-button-set': CE;
-      'md-segmented-button': CE;
-      'md-split-button': CE;
+      'awc-fab': CE;
+      'awc-fab-menu': CE;
+      'awc-fab-menu-item': CE;
+      'awc-button-group': CE;
+      'awc-segmented-button-set': CE;
+      'awc-segmented-button': CE;
+      'awc-split-button': CE;
 
       /* charts */
-      'md-sparkline': CE;
-      'md-bar-chart': CE;
-      'md-line-chart': CE;
-      'md-area-chart': CE;
-      'md-pie-chart': CE;
+      'awc-sparkline': CE;
+      'awc-bar-chart': CE;
+      'awc-line-chart': CE;
+      'awc-area-chart': CE;
+      'awc-pie-chart': CE;
 
       /* navigation */
-      'md-app-bar': CE;
-      'md-toolbar': CE;
-      'md-navigation-rail': CE;
-      'md-navigation-rail-tab': CE;
-      'md-navigation-bar': CE;
-      'md-navigation-tab': CE;
-      'md-tabs': CE;
-      'md-tab': CE;
-      'md-tab-panels': CE;
-      'md-tab-panel': CE;
-      'md-breadcrumbs': CE;
-      'md-breadcrumb-item': CE;
-      'md-menu': CE;
-      'md-menu-item': CE;
-      'md-menu-item-group': CE;
-      /* A row that opens a nested menu; the nested `md-menu` goes in its
+      'awc-app-bar': CE;
+      'awc-toolbar': CE;
+      'awc-navigation-rail': CE;
+      'awc-navigation-rail-tab': CE;
+      'awc-navigation-bar': CE;
+      'awc-navigation-tab': CE;
+      'awc-tabs': CE;
+      'awc-tab': CE;
+      'awc-tab-panels': CE;
+      'awc-tab-panel': CE;
+      'awc-breadcrumbs': CE;
+      'awc-breadcrumb-item': CE;
+      'awc-menu': CE;
+      'awc-menu-item': CE;
+      'awc-menu-item-group': CE;
+      /* A row that opens a nested menu; the nested `awc-menu` goes in its
          `submenu` slot. Used by the holdings screen's overflow menu. */
-      'md-sub-menu-item': CE;
-      'md-stepper': CE;
-      'md-step': CE;
+      'awc-sub-menu-item': CE;
+      'awc-stepper': CE;
+      'awc-step': CE;
 
       /* containment */
-      'md-dialog': CE;
-      'md-side-sheet': CE;
-      'md-bottom-sheet': CE;
-      'md-snackbar': CE;
-      'md-accordion': CE;
-      'md-accordion-item': CE;
-      'md-list': CE;
-      'md-list-item': CE;
+      'awc-dialog': CE;
+      'awc-side-sheet': CE;
+      'awc-bottom-sheet': CE;
+      'awc-snackbar': CE;
+      'awc-accordion': CE;
+      'awc-accordion-item': CE;
+      'awc-list': CE;
+      'awc-list-item': CE;
 
       /* tables */
-      'md-table-container': CE;
-      'md-table': CE;
-      'md-table-head': CE;
-      'md-table-body': CE;
-      'md-table-foot': CE;
-      'md-table-row': CE;
-      'md-table-cell': CE;
-      'md-table-sort-label': CE;
-      'md-table-toolbar': CE;
-      'md-table-pagination': CE;
-      'md-table-expand-toggle': CE;
-      'md-organization-chart': CE;
+      'awc-table-container': CE;
+      'awc-table': CE;
+      'awc-table-head': CE;
+      'awc-table-body': CE;
+      'awc-table-foot': CE;
+      'awc-table-row': CE;
+      'awc-table-cell': CE;
+      'awc-table-sort-label': CE;
+      'awc-table-toolbar': CE;
+      'awc-table-pagination': CE;
+      'awc-table-expand-toggle': CE;
+      'awc-organization-chart': CE;
 
       /* inputs */
-      'md-text-field': CE;
-      'md-color-picker': CE;
-      'md-number-field': CE;
-      'md-select': CE;
-      'md-select-option': CE;
-      'md-multi-select': CE;
-      'md-autocomplete': CE;
-      'md-checkbox': CE;
-      'md-radio': CE;
-      'md-switch': CE;
-      'md-slider': CE;
-      'md-search': CE;
-      'md-rating': CE;
-      'md-otp-field': CE;
-      'md-transfer-list': CE;
-      'md-date-picker': CE;
-      'md-time-picker': CE;
+      'awc-text-field': CE;
+      'awc-color-picker': CE;
+      'awc-number-field': CE;
+      'awc-select': CE;
+      'awc-select-option': CE;
+      'awc-multi-select': CE;
+      'awc-autocomplete': CE;
+      'awc-checkbox': CE;
+      'awc-radio': CE;
+      'awc-switch': CE;
+      'awc-slider': CE;
+      'awc-search': CE;
+      'awc-rating': CE;
+      'awc-otp-field': CE;
+      'awc-transfer-list': CE;
+      'awc-date-picker': CE;
+      'awc-time-picker': CE;
 
       /* the showcase kit's own control bar */
       'awc-showcase-dock': CE;

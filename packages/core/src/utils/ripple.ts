@@ -1,12 +1,12 @@
 /**
- * Programmatically trigger a centered ripple wave on an `<md-ripple>` element
+ * Programmatically trigger a centered ripple wave on an `<awc-ripple>` element
  * inside a component's shadow root. Used to give visual feedback for keyboard
- * activations (Enter / Space), since `md-ripple` only listens to `pointerdown`.
+ * activations (Enter / Space), since `awc-ripple` only listens to `pointerdown`.
  *
  * Pass a CSS selector to scope to a specific ripple when a component renders
  * more than one (e.g. split-button leading vs. trailing).
  */
-/** Matches `md-ripple` release fade — also used by `md-menu-item` before `menu.close()`. */
+/** Matches `awc-ripple` release fade — also used by `awc-menu-item` before `menu.close()`. */
 export const RIPPLE_RELEASE_FADE_MS = 150;
 
 /** Upper bound for grow + fade when awaiting ripple completion. */
@@ -17,18 +17,18 @@ export interface RippleElement extends HTMLElement {
   whenSettled?: () => Promise<void>;
 }
 
-export function triggerRipple(host: HTMLElement, selector: string = 'md-ripple'): void {
+export function triggerRipple(host: HTMLElement, selector: string = 'awc-ripple'): void {
   const ripple = host.shadowRoot?.querySelector(selector) as RippleElement | null;
   ripple?.trigger?.();
 }
 
 /**
- * Wait until the host's `<md-ripple>` wave has finished (grow + release fade).
+ * Wait until the host's `<awc-ripple>` wave has finished (grow + release fade).
  * Falls back to {@link RIPPLE_RELEASE_FADE_MS} when no ripple is present.
  */
 export async function waitForHostRipple(
   host: HTMLElement,
-  selector: string = 'md-ripple',
+  selector: string = 'awc-ripple',
 ): Promise<void> {
   const started =
     typeof performance !== 'undefined' ? performance.now() : Date.now();
@@ -39,7 +39,7 @@ export async function waitForHostRipple(
     await new Promise<void>((resolve) => setTimeout(resolve, RIPPLE_RELEASE_FADE_MS));
     return;
   }
-  /* Match md-menu-item: at least one release-fade beat even if the wave settled instantly. */
+  /* Match awc-menu-item: at least one release-fade beat even if the wave settled instantly. */
   const elapsed =
     (typeof performance !== 'undefined' ? performance.now() : Date.now()) - started;
   if (elapsed < RIPPLE_RELEASE_FADE_MS) {

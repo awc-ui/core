@@ -3,7 +3,7 @@ import { engines, scenario } from './scenario.mjs';
 import { delayTabsWasmStartup } from './tabs-startup-regression.mjs';
 
 const origin = process.env.AWC_BLAZOR_URL ?? 'http://127.0.0.1:5189';
-const shell = 'awc-shell[data-awc-kind="md-tabs"]';
+const shell = 'awc-shell[data-awc-kind="awc-tabs"]';
 const attached = `${shell}[data-awc-ready~="attached"]`;
 const framework = /\/_framework\/blazor\.web(?:\.[^/]+)?\.js(?:\?.*)?$/;
 // Match the MdSelect ownership harness's .NET startup ceiling. Tabs adoption
@@ -53,12 +53,12 @@ for (const [mode, runtime, warm, slowStartup = false] of [
       });
       try {
         await page.goto(`/tabs-acceptance/${mode}`, { waitUntil: 'commit' });
-        await expect(page.locator(`${shell} > md-tabs > md-tab`)).toHaveCount(6);
+        await expect(page.locator(`${shell} > awc-tabs > awc-tab`)).toHaveCount(6);
         await expect(page.locator('#tabs-runtime')).toHaveText('Static');
         const initial = await page.evaluate(selector => {
-          const hosts = Array.from(document.querySelectorAll(`${selector} > md-tabs`));
+          const hosts = Array.from(document.querySelectorAll(`${selector} > awc-tabs`));
           window.tabsQualification = hosts.map(host => ({
-            host, children: Array.from(host.querySelectorAll(':scope > md-tab')),
+            host, children: Array.from(host.querySelectorAll(':scope > awc-tab')),
           }));
           return window.tabsQualification.map(({ children }) => children.map(node => node.dataset.awcChildKey));
         }, shell);
@@ -74,19 +74,19 @@ for (const [mode, runtime, warm, slowStartup = false] of [
         expect(delayed.deliveries).toHaveLength(1);
         expect(delayed.deliveries.every(delivery => delivery.heldMs > 5_000)).toBe(true);
       }
-      const declared = page.locator('md-tabs#declarative-tabs');
-      const ordered = page.locator('md-tabs#ordered-tabs');
+      const declared = page.locator('awc-tabs#declarative-tabs');
+      const ordered = page.locator('awc-tabs#ordered-tabs');
 
       async function assertTabs(host, keys) {
         await expect.poll(() => host.evaluate(element => {
           const slot = element.shadowRoot?.querySelector('slot');
           return {
-            keys: slot?.assignedElements().filter(tab => tab.localName === 'md-tab')
+            keys: slot?.assignedElements().filter(tab => tab.localName === 'awc-tab')
               .map(tab => tab.dataset.awcChildKey),
             internalCount: element.tabCount,
           };
         })).toEqual({ keys, internalCount: keys.length });
-        await expect(host.locator(':scope > md-tab')).toHaveCount(keys.length);
+        await expect(host.locator(':scope > awc-tab')).toHaveCount(keys.length);
       }
 
       await assertTabs(declared, expectedInitial[0]);

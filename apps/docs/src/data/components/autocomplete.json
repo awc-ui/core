@@ -1,5 +1,5 @@
 {
-  "tag": "md-autocomplete",
+  "tag": "awc-autocomplete",
   "title": "Autocomplete",
   "slug": "autocomplete",
   "category": "Text Inputs",
@@ -408,7 +408,7 @@
     },
     {
       "name": "field",
-      "description": "Inner md-text-field"
+      "description": "Inner awc-text-field"
     },
     {
       "name": "loading-spinner",
@@ -424,7 +424,7 @@
     },
     {
       "name": "menu",
-      "description": "Popup md-menu"
+      "description": "Popup awc-menu"
     },
     {
       "name": "loading",
@@ -490,13 +490,13 @@
     }
   ],
   "dependencies": [
-    "md-select-option",
-    "md-chip",
-    "md-icon-button",
-    "md-text-field",
-    "md-menu-item",
-    "md-menu",
-    "md-progress-indicator"
+    "awc-select-option",
+    "awc-chip",
+    "awc-icon-button",
+    "awc-text-field",
+    "awc-menu-item",
+    "awc-menu",
+    "awc-progress-indicator"
   ],
   "dataTypes": [
     {

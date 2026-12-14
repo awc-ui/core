@@ -177,7 +177,7 @@ struct AWCAccordionBlockStack: Layout {
     }
 }
 
-/// md-accordion's own exported part (`::part(drop-placeholder)`).
+/// awc-accordion's own exported part (`::part(drop-placeholder)`).
 public enum AWCAccordionPart: String, CaseIterable, Sendable, Hashable { case dropPlaceholder = "drop-placeholder" }
 private struct AWCAccordionGroupPartsKey: EnvironmentKey { static let defaultValue: [AWCAccordionPart: AWCAccordionPartAppearance] = [:] }
 private struct AWCAccordionGroupPartTargetsKey: EnvironmentKey { static let defaultValue: [String: [AWCAccordionPart: AWCAccordionPartAppearance]] = [:] }
@@ -200,7 +200,7 @@ private struct AWCAccordionGroupPartModifier: ViewModifier {
     }
 }
 public extension View {
-    /// `md-accordion::part(drop-placeholder)`: fill (backgroundColor), dashed outline (borderColor, borderWidth), cornerShape, opacity.
+    /// `awc-accordion::part(drop-placeholder)`: fill (backgroundColor), dashed outline (borderColor, borderWidth), cornerShape, opacity.
     func awcAccordionPartAppearance(_ value: AWCAccordionPartAppearance, part: AWCAccordionPart, for id: String? = nil) -> some View {
         modifier(AWCAccordionGroupPartModifier(part: part, value: value, id: id))
     }

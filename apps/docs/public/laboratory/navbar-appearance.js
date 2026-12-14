@@ -1,6 +1,6 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// md-navigation-bar / md-navigation-tab typed hooks: the seven bar hooks (--md-navigation-bar-*) and md-navigation-tab's
+// awc-navigation-bar / awc-navigation-tab typed hooks: the seven bar hooks (--md-navigation-bar-*) and awc-navigation-tab's
 // documented hooks (--md-navigation-tab-*, the stylesheet's public list), which the bar passes down to every destination.
 // Field order follows the native initializers (Swift requires labelled arguments in order). Lengths in px (points on
 // SwiftUI, dp on Android); the indicator shape is one corner radius (9999 = full); labelFont is the CSS font shorthand

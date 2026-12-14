@@ -315,7 +315,7 @@ class PrerenderHost(HTMLParser):
             self.input_value = attrs.get("value")
         elif self.in_host and attrs.get("data-awc-browser-placeholder") == self.tag:
             self.readout = attrs
-        elif self.in_host and tag == "md-select-option":
+        elif self.in_host and tag == "awc-select-option":
             self.option_keys.append(attrs.get("data-awc-child-key"))
 
     def handle_endtag(self, tag):
@@ -332,10 +332,10 @@ def assert_render(origin, base_path, output, log, ready, failure_id="AWC3002:"):
         with http.open(origin + base_path + consumer.ROUTE, timeout=5) as response:
             consumer.require(response.status == 200, "The published page did not return HTTP 200")
             html = response.read().decode("utf-8")
-        field = PrerenderHost(html, "md-text-field")
-        checkbox = PrerenderHost(html, "md-checkbox")
-        select = PrerenderHost(html, "md-select")
-        button = PrerenderHost(html, "md-button")
+        field = PrerenderHost(html, "awc-text-field")
+        checkbox = PrerenderHost(html, "awc-checkbox")
+        select = PrerenderHost(html, "awc-select")
+        button = PrerenderHost(html, "awc-button")
         if ready and field.shadow and checkbox.shadow and select.shadow and button.shadow:
             consumer.require(field.styled and field.host.get("variant") == "outlined"
                              and field.host.get("value") == field.input_value == "Initial",

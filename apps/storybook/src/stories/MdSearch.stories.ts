@@ -5,14 +5,14 @@ import { t } from '../i18n';
 
 // ────────────────────────────────────────────────────────────────────────
 // play() shadow-piercing helpers — testing-library can't cross shadow roots,
-// so play() interactions address md-search's real internals directly.
+// so play() interactions address awc-search's real internals directly.
 // ────────────────────────────────────────────────────────────────────────
 
 type SearchEl = HTMLElement & { value: string; open: boolean; loading: boolean };
 
-/** Resolve the story's `<md-search>` once it has hydrated. */
+/** Resolve the story's `<awc-search>` once it has hydrated. */
 const getSearch = async (canvasElement: HTMLElement): Promise<SearchEl> => {
-  const search = canvasElement.querySelector('md-search') as SearchEl;
+  const search = canvasElement.querySelector('awc-search') as SearchEl;
   await waitFor(() => expect(search.classList.contains('hydrated')).toBe(true));
   return search;
 };
@@ -23,9 +23,9 @@ const clearBtnOf = (s: SearchEl) =>
 const panelOf = (s: SearchEl) =>
   s.shadowRoot!.querySelector('[part="panel"]') as HTMLElement;
 const loadingIndicatorOf = (s: SearchEl) =>
-  s.shadowRoot!.querySelector('md-loading-indicator');
+  s.shadowRoot!.querySelector('awc-loading-indicator');
 /** Slotted result rows live in the host's light DOM (`slot="results"`). */
-const slottedResults = (s: SearchEl) => s.querySelectorAll('md-list-item');
+const slottedResults = (s: SearchEl) => s.querySelectorAll('awc-list-item');
 /** Drive the input like a real keystroke — opens the view, fires mdInput/mdSearch. */
 const typeIn = (s: SearchEl, text: string) => {
   const input = inputOf(s);
@@ -33,7 +33,7 @@ const typeIn = (s: SearchEl, text: string) => {
   input.value = text;
   input.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
 };
-/** Dispatch a keydown that bubbles to md-search's window-level Escape/arrow listener. */
+/** Dispatch a keydown that bubbles to awc-search's window-level Escape/arrow listener. */
 const pressKey = (target: Element, k: string) =>
   target.dispatchEvent(
     new KeyboardEvent('keydown', { key: k, bubbles: true, composed: true }),
@@ -44,13 +44,13 @@ const pressKey = (target: Element, k: string) =>
 // ────────────────────────────────────────────────────────────────────────
 
 /**
- * Fill the parent `md-search` input with a recent query — the affordance
+ * Fill the parent `awc-search` input with a recent query — the affordance
  * behind the trailing "arrow upward" button on each recent-search row. Stops
  * propagation so tapping the button doesn't also trigger the row's own click.
  */
 const fillQuery = (e: Event, query: string) => {
   e.stopPropagation();
-  const search = (e.currentTarget as HTMLElement).closest('md-search') as
+  const search = (e.currentTarget as HTMLElement).closest('awc-search') as
     | (HTMLElement & { value?: string; focusInput?: () => void })
     | null;
   if (!search) return;
@@ -66,14 +66,14 @@ const transparentListStyle =
   '--md-list-container-color: transparent; --md-list-item-container-color: transparent;';
 
 /**
- * Recent / suggestion results rendered as richer **two-line** `md-list-item`s:
+ * Recent / suggestion results rendered as richer **two-line** `awc-list-item`s:
  * a leading history icon, the query as the primary line, a secondary supporting
  * line, and a trailing "arrow upward" icon-button that fills the query back into
  * the search input. Accepts plain strings (a generic supporting line is used)
  * or `{ query, supporting }` objects.
  */
 const sampleResults = (items: RecentEntry[]) => html`
-  <md-list slot="results" style=${transparentListStyle}>
+  <awc-list slot="results" style=${transparentListStyle}>
     ${items.map((entry) => {
       const query = typeof entry === 'string' ? entry : entry.query;
       const supporting =
@@ -81,22 +81,22 @@ const sampleResults = (items: RecentEntry[]) => html`
           ? 'Recent search'
           : entry.supporting ?? 'Recent search';
       return html`
-        <md-list-item
+        <awc-list-item
           lines="2"
           headline=${query}
           supporting-text=${supporting}
           leading-icon="history"
         >
-          <md-icon-button
+          <awc-icon-button
             slot="trailing"
             icon="arrow_upward"
             aria-label=${`Use “${query}”`}
             @click=${(e: Event) => fillQuery(e, query)}
-          ></md-icon-button>
-        </md-list-item>
+          ></awc-icon-button>
+        </awc-list-item>
       `;
     })}
-  </md-list>
+  </awc-list>
 `;
 
 /**
@@ -106,12 +106,12 @@ const sampleResults = (items: RecentEntry[]) => html`
  * the part / custom-property being shown rather than the row chrome.
  */
 const plainResults = (labels: string[]) => html`
-  <md-list slot="results" style=${transparentListStyle}>
+  <awc-list slot="results" style=${transparentListStyle}>
     ${labels.map(
       (label) =>
-        html`<md-list-item type="button" headline=${label}></md-list-item>`,
+        html`<awc-list-item type="button" headline=${label}></awc-list-item>`,
     )}
-  </md-list>
+  </awc-list>
 `;
 
 /** Eli email rows — long enough to demo scroll + edge shadows in docked stories. */
@@ -175,14 +175,14 @@ const eliEmailRows = [
 ];
 
 const eliEmailList = () => html`
-  <md-list
+  <awc-list
     list-style="standard"
     style="--md-list-container-color: transparent;
            --md-list-item-container-color: transparent;"
   >
     ${eliEmailRows.map(
       (row) => html`
-        <md-list-item
+        <awc-list-item
           type="button"
           overline=${row.overline}
           headline=${row.headline}
@@ -190,10 +190,10 @@ const eliEmailList = () => html`
           trailing-supporting-text=${row.time}
           trailing-icon="star"
           leading-avatar-label=${row.label}
-        ></md-list-item>
+        ></awc-list-item>
       `,
     )}
-  </md-list>
+  </awc-list>
 `;
 
 const dockedFrame = (children: unknown) => html`
@@ -208,7 +208,7 @@ const dockedFrame = (children: unknown) => html`
 
 const meta: Meta = {
   title: 'Text Inputs/Search',
-  component: 'md-search',
+  component: 'awc-search',
   tags: ['autodocs'],
   parameters: {
     layout: 'fullscreen',
@@ -312,7 +312,7 @@ type Story = StoryObj;
 export const Playground: Story = {
   render: (args) =>
     dockedFrame(html`
-      <md-search
+      <awc-search
         variant=${args.variant}
         layout=${args.layout}
         value=${args.value}
@@ -331,7 +331,7 @@ export const Playground: Story = {
           'USB-C cable',
           'Mechanical keyboard',
         ])}
-      </md-search>
+      </awc-search>
     `),
   /** Typing emits the immediate + debounced query events and opens the results. */
   play: async ({ canvasElement, step }) => {
@@ -491,13 +491,13 @@ export const ExpressiveExpansion: Story = {
           same at any container width.
         </p>
         ${dockedFrame(html`
-          <md-search variant="contained" layout="docked" placeholder=${t(globals.locale, 'search')}>
+          <awc-search variant="contained" layout="docked" placeholder=${t(globals.locale, 'search')}>
             ${sampleResults([
               'Recent: shoes',
               'Recent: laptop bag',
               'Trending: mechanical keyboard',
             ])}
-          </md-search>
+          </awc-search>
         `)}
       </section>
 
@@ -510,7 +510,7 @@ export const ExpressiveExpansion: Story = {
           when you want a more measured expansion without the bounce.
         </p>
         ${dockedFrame(html`
-          <md-search
+          <awc-search
             variant="contained"
             layout="docked"
             placeholder=${t(globals.locale, 'search')}
@@ -524,7 +524,7 @@ export const ExpressiveExpansion: Story = {
               'Bluetooth speaker',
               'USB-C cable',
             ])}
-          </md-search>
+          </awc-search>
         `)}
       </section>
 
@@ -538,7 +538,7 @@ export const ExpressiveExpansion: Story = {
           focus produces no width change — the bar stays put.
         </p>
         ${dockedFrame(html`
-          <md-search
+          <awc-search
             variant="contained"
             layout="docked"
             placeholder=${t(globals.locale, 'search')}
@@ -546,7 +546,7 @@ export const ExpressiveExpansion: Story = {
                    --md-search-expand-focused-inset: 12px;"
           >
             ${sampleResults(['Recent: shoes'])}
-          </md-search>
+          </awc-search>
         `)}
       </section>
     </div>
@@ -555,7 +555,7 @@ export const ExpressiveExpansion: Story = {
     docs: {
       description: {
         story:
-          'Expressive expansion (docked / inline bars only): the bar rests with 24px side margins (`--md-search-expand-inset`) and on focus the margins shrink to the new `--md-search-expand-focused-inset` (12px), so it grows symmetrically left + right over 400 ms with a springy back-out settle. Pure CSS, no Web Animations API. Tunable via `--md-search-expand-inset`, `--md-search-expand-focused-inset`, `--md-search-expand-duration`, and `--md-search-expand-easing` (set the two insets equal to disable). The full-screen layout does not margin-expand — it slides up from translateY(30px) with an opacity fade (matching md-dialog fullscreen), with no scrim or dimmer.',
+          'Expressive expansion (docked / inline bars only): the bar rests with 24px side margins (`--md-search-expand-inset`) and on focus the margins shrink to the new `--md-search-expand-focused-inset` (12px), so it grows symmetrically left + right over 400 ms with a springy back-out settle. Pure CSS, no Web Animations API. Tunable via `--md-search-expand-inset`, `--md-search-expand-focused-inset`, `--md-search-expand-duration`, and `--md-search-expand-easing` (set the two insets equal to disable). The full-screen layout does not margin-expand — it slides up from translateY(30px) with an opacity fade (matching awc-dialog fullscreen), with no scrim or dimmer.',
       },
     },
   },
@@ -617,7 +617,7 @@ export const FullWidth: Story = {
         padding-block: 16px;
         overflow: hidden;
       }
-      .fw-card-body md-search {
+      .fw-card-body awc-search {
         --md-search-container-min-inline-size: 0;
       }
     </style>
@@ -635,9 +635,9 @@ export const FullWidth: Story = {
           <p>Default expand insets; bar and drawer inset from the card edges.</p>
         </div>
         <div class="fw-card-body">
-          <md-search variant="contained" layout="docked" placeholder=${t(globals.locale, 'search')} ?open=${viewMode !== 'docs'}>
+          <awc-search variant="contained" layout="docked" placeholder=${t(globals.locale, 'search')} ?open=${viewMode !== 'docs'}>
             ${plainResults(['Result one', 'Result two'])}
-          </md-search>
+          </awc-search>
         </div>
       </div>
 
@@ -647,7 +647,7 @@ export const FullWidth: Story = {
           <p><code>full-width</code> — zeroes both insets; bar + drawer flush.</p>
         </div>
         <div class="fw-card-body">
-          <md-search
+          <awc-search
             variant="contained"
             layout="docked"
             full-width
@@ -655,7 +655,7 @@ export const FullWidth: Story = {
             ?open=${viewMode !== 'docs'}
           >
             ${plainResults(['Edge to edge', 'No gutters'])}
-          </md-search>
+          </awc-search>
         </div>
       </div>
 
@@ -668,7 +668,7 @@ export const FullWidth: Story = {
           </p>
         </div>
         <div class="fw-card-body">
-          <md-search
+          <awc-search
             variant="contained"
             layout="docked"
             placeholder=${t(globals.locale, 'search')}
@@ -676,7 +676,7 @@ export const FullWidth: Story = {
             style="--md-search-expand-inset: 0; --md-search-expand-focused-inset: 0;"
           >
             ${plainResults(['CSS equivalent', 'Same layout'])}
-          </md-search>
+          </awc-search>
         </div>
       </div>
     </div>
@@ -702,12 +702,12 @@ const fullScreenResultsBay = () => html`
     >
       Results
     </p>
-    <md-list
+    <awc-list
       list-style="standard"
       style="--md-list-container-color: transparent;
              --md-list-item-container-color: transparent;"
     >
-      <md-list-item
+      <awc-list-item
         type="button"
         overline="Eli, me"
         headline="Adopt a pup?"
@@ -715,8 +715,8 @@ const fullScreenResultsBay = () => html`
         trailing-supporting-text="8:22 AM"
         trailing-icon="star"
         leading-avatar-label="E"
-      ></md-list-item>
-      <md-list-item
+      ></awc-list-item>
+      <awc-list-item
         type="button"
         overline="Zel, me"
         headline="Re: Brunch this weekend?"
@@ -724,8 +724,8 @@ const fullScreenResultsBay = () => html`
         trailing-supporting-text="8:22 AM"
         trailing-icon="star"
         leading-avatar-label="Z"
-      ></md-list-item>
-      <md-list-item
+      ></awc-list-item>
+      <awc-list-item
         type="button"
         overline="Ivy, me"
         headline="Re: Brunch this weekend?"
@@ -733,8 +733,8 @@ const fullScreenResultsBay = () => html`
         trailing-supporting-text="8:22 AM"
         trailing-icon="star"
         leading-avatar-label="I"
-      ></md-list-item>
-    </md-list>
+      ></awc-list-item>
+    </awc-list>
   </div>
 `;
 
@@ -749,14 +749,14 @@ const fullScreenIconTriggerStage = (variant: 'contained' | 'divided') => html`
            justify-content: center; min-block-size: 100dvh; min-block-size: 100vh;
            background: var(--md-sys-color-surface);"
   >
-    <md-search
+    <awc-search
       variant=${variant}
       layout="full-screen"
       placeholder="Search"
       style="--md-search-container-min-inline-size: 0;"
     >
       ${fullScreenResultsBay()}
-    </md-search>
+    </awc-search>
   </div>
 `;
 
@@ -774,7 +774,7 @@ export const ContainedFullScreen: Story = {
     docs: {
       description: {
         story:
-          'Expressive contained search in full-screen layout: a search icon button opens the view (no resting bar). The host then covers the viewport and the bar + panel slide up from translateY(30px) with an opacity fade — the same medium2 / standard motion as md-dialog fullscreen (no scrim). Click the search icon to open. Follows the toolbar Theme selection.',
+          'Expressive contained search in full-screen layout: a search icon button opens the view (no resting bar). The host then covers the viewport and the bar + panel slide up from translateY(30px) with an opacity fade — the same medium2 / standard motion as awc-dialog fullscreen (no scrim). Click the search icon to open. Follows the toolbar Theme selection.',
       },
     },
   },
@@ -789,7 +789,7 @@ export const DividedFullScreen: Story = {
     docs: {
       description: {
         story:
-          'Baseline divided search in full-screen layout: a search icon button opens a flat edge-bleed app bar with a hairline divider and results area. The full-screen view slides up from translateY(30px) with an opacity fade — matching md-dialog fullscreen motion (no scrim). Click the search icon to open. Follows the toolbar Theme selection.',
+          'Baseline divided search in full-screen layout: a search icon button opens a flat edge-bleed app bar with a hairline divider and results area. The full-screen view slides up from translateY(30px) with an opacity fade — matching awc-dialog fullscreen motion (no scrim). Click the search icon to open. Follows the toolbar Theme selection.',
       },
     },
   },
@@ -813,7 +813,7 @@ export const DividedDocked: Story = {
       style="min-height: 100vh; padding: 24px;
              background: var(--md-sys-color-surface); box-sizing: border-box;"
     >
-      <md-search
+      <awc-search
         variant="divided"
         layout="docked"
         value="Eli"
@@ -832,7 +832,7 @@ export const DividedDocked: Story = {
           </p>
           ${eliEmailList()}
         </div>
-      </md-search>
+      </awc-search>
     </div>
   `,
 };
@@ -854,7 +854,7 @@ export const ContainedDocked: Story = {
       style="min-height: 100vh; padding: 24px;
              background: var(--md-sys-color-surface); box-sizing: border-box;"
     >
-      <md-search
+      <awc-search
         variant="contained"
         layout="docked"
         value="Eli"
@@ -878,51 +878,51 @@ export const ContainedDocked: Story = {
           </p>
           ${eliEmailList()}
         </div>
-      </md-search>
+      </awc-search>
     </div>
   `,
 };
 
 // ────────────────────────────────────────────────────────────────────────
-// Results — actual md-list integration
+// Results — actual awc-list integration
 // ────────────────────────────────────────────────────────────────────────
 
 export const WithResults: Story = {
   render: (_args, { globals }) =>
     dockedFrame(html`
-      <md-search
+      <awc-search
         variant="contained"
         layout="docked"
         value="cat"
         placeholder=${t(globals.locale, 'search.searchAnimals')}
       >
-        <md-list slot="results" style=${transparentListStyle}>
-          <md-list-item
+        <awc-list slot="results" style=${transparentListStyle}>
+          <awc-list-item
             type="button"
             headline="Cat"
             supporting-text="Felis catus"
             leading-icon="pets"
-          ></md-list-item>
-          <md-list-item
+          ></awc-list-item>
+          <awc-list-item
             type="button"
             headline="Catamaran"
             supporting-text="Twin-hull boat"
             leading-icon="directions_boat"
-          ></md-list-item>
-          <md-list-item
+          ></awc-list-item>
+          <awc-list-item
             type="button"
             headline="Catalogue"
             supporting-text="Indexed list"
             leading-icon="menu_book"
-          ></md-list-item>
-          <md-list-item
+          ></awc-list-item>
+          <awc-list-item
             type="button"
             headline="Cathedral"
             supporting-text="Bishop's seat"
             leading-icon="church"
-          ></md-list-item>
-        </md-list>
-      </md-search>
+          ></awc-list-item>
+        </awc-list>
+      </awc-search>
     `),
   /** A matching query renders result rows + a clear affordance; clearing empties the bar. */
   play: async ({ canvasElement, step }) => {
@@ -967,7 +967,7 @@ export const States: Story = {
           Enabled (resting)
         </h4>
         ${dockedFrame(html`
-          <md-search variant="contained" layout="docked" placeholder=${t(globals.locale, 'search')}></md-search>
+          <awc-search variant="contained" layout="docked" placeholder=${t(globals.locale, 'search')}></awc-search>
         `)}
       </section>
 
@@ -976,12 +976,12 @@ export const States: Story = {
           With value
         </h4>
         ${dockedFrame(html`
-          <md-search
+          <awc-search
             variant="contained"
             layout="docked"
             placeholder=${t(globals.locale, 'search')}
             value="Wireless headphones"
-          ></md-search>
+          ></awc-search>
         `)}
       </section>
 
@@ -990,12 +990,12 @@ export const States: Story = {
           Disabled
         </h4>
         ${dockedFrame(html`
-          <md-search
+          <awc-search
             variant="contained"
             layout="docked"
             placeholder=${t(globals.locale, 'search')}
             disabled
-          ></md-search>
+          ></awc-search>
         `)}
       </section>
 
@@ -1004,14 +1004,14 @@ export const States: Story = {
           Open (docked, with results visible)
         </h4>
         ${dockedFrame(html`
-          <md-search
+          <awc-search
             variant="contained"
             layout="docked"
             placeholder=${t(globals.locale, 'search')}
             ?open=${viewMode !== 'docs'}
           >
             ${sampleResults(['Suggestion one', 'Suggestion two', 'Suggestion three'])}
-          </md-search>
+          </awc-search>
         `)}
       </section>
     </div>
@@ -1070,7 +1070,7 @@ export const AsyncResults: Story = {
                  border: 1px solid var(--md-sys-color-outline-variant);
                  overflow: hidden;"
         >
-          <md-search
+          <awc-search
             id="async-search"
             variant="contained"
             layout="docked"
@@ -1085,7 +1085,7 @@ export const AsyncResults: Story = {
               'USB-C cable',
               'Mechanical keyboard',
             ])}
-          </md-search>
+          </awc-search>
         </div>
         <!-- Status sits in normal flow BELOW the frame, so the absolutely
              positioned panel can never overlap or leak it at the edge. -->
@@ -1125,14 +1125,14 @@ function bootstrapAsyncSearch() {
     icon: string,
     interactive = true,
   ) => {
-    const item = document.createElement('md-list-item');
+    const item = document.createElement('awc-list-item');
     if (interactive) item.setAttribute('type', 'button');
     item.setAttribute('lines', '2');
     item.setAttribute('headline', headline);
     item.setAttribute('supporting-text', supporting);
     item.setAttribute('leading-icon', icon);
     if (interactive) {
-      const btn = document.createElement('md-icon-button');
+      const btn = document.createElement('awc-icon-button');
       btn.setAttribute('slot', 'trailing');
       btn.setAttribute('icon', 'arrow_upward');
       btn.setAttribute('aria-label', `Use “${headline}”`);
@@ -1149,7 +1149,7 @@ function bootstrapAsyncSearch() {
   // Swap the slotted results list for a freshly built one.
   const renderList = (build: (list: HTMLElement) => void) => {
     search.querySelectorAll('[slot="results"]').forEach((n) => n.remove());
-    const list = document.createElement('md-list');
+    const list = document.createElement('awc-list');
     list.setAttribute('slot', 'results');
     list.setAttribute('style', transparentListStyle);
     build(list);
@@ -1244,7 +1244,7 @@ export const VoiceSearch: Story = {
         firing <code>mdVoice</code> as recognition progresses.
       </p>
       ${dockedFrame(html`
-        <md-search
+        <awc-search
           variant="contained"
           layout="docked"
           voice-search
@@ -1254,7 +1254,7 @@ export const VoiceSearch: Story = {
             { query: 'weather today', supporting: t(globals.locale, 'search.spokenQuery') },
             { query: 'coffee near me', supporting: t(globals.locale, 'search.spokenQuery') },
           ])}
-        </md-search>
+        </awc-search>
       `)}
     </div>
   `,
@@ -1286,18 +1286,18 @@ export const LoadingToggle: Story = {
           cross-fade with the clear-✕.
         </p>
         ${dockedFrame(html`
-          <md-search
+          <awc-search
             id="loading-search"
             variant="contained"
             layout="docked"
             value="headphones"
             placeholder="Search"
             show-clear-button
-          ></md-search>
+          ></awc-search>
         `)}
-        <md-button id="loading-toggle" variant="filled">
+        <awc-button id="loading-toggle" variant="filled">
           Toggle loading
-        </md-button>
+        </awc-button>
       </div>
     `;
   },
@@ -1313,7 +1313,7 @@ export const LoadingToggle: Story = {
     await step('At rest the bar shows no busy indicator', async () => {
       expect(search.loading).toBe(false);
       expect(search.hasAttribute('loading')).toBe(false);
-      expect(loadingIndicatorOf(search)).toBeNull(); // no md-loading-indicator mounted
+      expect(loadingIndicatorOf(search)).toBeNull(); // no awc-loading-indicator mounted
     });
 
     await step('Toggling loading mounts the M3 busy indicator', async () => {
@@ -1370,16 +1370,16 @@ export const Accessibility: Story = {
         <li>The leading icon swaps to a labelled close button when full-screen + open.</li>
       </ul>
       ${dockedFrame(html`
-        <md-search
+        <awc-search
           variant="contained"
           layout="docked"
           placeholder="Use Tab + Shift+Tab to traverse"
           input-aria-label="Search the knowledge base"
         >
-          <md-icon-button slot="trailing" icon="mic" aria-label="Voice search"></md-icon-button>
-          <md-icon-button slot="trailing" icon="tune" aria-label="Open filters"></md-icon-button>
+          <awc-icon-button slot="trailing" icon="mic" aria-label="Voice search"></awc-icon-button>
+          <awc-icon-button slot="trailing" icon="tune" aria-label="Open filters"></awc-icon-button>
           ${sampleResults(['Keyboard accessible', 'Screen-reader friendly', 'Focus trap demo'])}
-        </md-search>
+        </awc-search>
       `)}
     </div>
   `,
@@ -1411,13 +1411,13 @@ export const Localization: Story = {
               ${lang.toUpperCase()} · ${dir.toUpperCase()}
             </h4>
             ${dockedFrame(html`
-              <md-search
+              <awc-search
                 variant="contained"
                 layout="docked"
                 placeholder=${placeholder}
               >
                 ${sampleResults(items)}
-              </md-search>
+              </awc-search>
             `)}
           </section>
         `,
@@ -1434,17 +1434,17 @@ export const RTL: Story = {
   render: () => html`
     <div dir="rtl" lang="ar">
       ${dockedFrame(html`
-        <md-search
+        <awc-search
           variant="contained"
           layout="docked"
           placeholder="بحث"
         >
-          <md-icon-button slot="trailing" icon="mic" aria-label="بحث صوتي"></md-icon-button>
+          <awc-icon-button slot="trailing" icon="mic" aria-label="بحث صوتي"></awc-icon-button>
           ${sampleResults([
             { query: 'نتيجة أولى', supporting: 'بحث سابق' },
             { query: 'نتيجة ثانية', supporting: 'بحث سابق' },
           ])}
-        </md-search>
+        </awc-search>
       `)}
     </div>
   `,
@@ -1462,9 +1462,9 @@ export const DarkTheme: Story = {
              padding: 32px; border-radius: 16px;"
     >
       ${dockedFrame(html`
-        <md-search variant="contained" layout="docked" placeholder="Dark theme search">
+        <awc-search variant="contained" layout="docked" placeholder="Dark theme search">
           ${sampleResults(['Recent: keyboard', 'Recent: monitor'])}
-        </md-search>
+        </awc-search>
       `)}
     </div>
   `,
@@ -1536,7 +1536,7 @@ export const CustomCSS: Story = {
       }
       /* Let each demo bar shrink to fit its card instead of forcing the
          360px host minimum (which overflows narrow grid columns). */
-      .demo md-search {
+      .demo awc-search {
         --md-search-container-min-inline-size: 0;
       }
       .demo-row {
@@ -1564,14 +1564,14 @@ export const CustomCSS: Story = {
             <h4>Container color</h4>
             <code>--md-search-container-color</code>
             ${dockedFrame(html`
-              <md-search
+              <awc-search
                 variant="contained"
                 layout="docked"
                 placeholder="Tinted container"
                 style="--md-search-container-color: #e3f2fd;"
               >
                 ${plainResults(['Item A', 'Item B'])}
-              </md-search>
+              </awc-search>
             `)}
           </div>
 
@@ -1579,14 +1579,14 @@ export const CustomCSS: Story = {
             <h4>Input + placeholder color</h4>
             <code>--md-search-input-color · --md-search-placeholder-color</code>
             ${dockedFrame(html`
-              <md-search
+              <awc-search
                 variant="contained"
                 layout="docked"
                 placeholder="Coloured text"
                 value="Indigo input"
                 style="--md-search-input-color: #311b92;
                        --md-search-placeholder-color: #7e57c2;"
-              ></md-search>
+              ></awc-search>
             `)}
           </div>
 
@@ -1594,7 +1594,7 @@ export const CustomCSS: Story = {
             <h4>Leading vs trailing icon color</h4>
             <code>--md-search-leading-icon-color · --md-search-trailing-icon-color</code>
             ${dockedFrame(html`
-              <md-search
+              <awc-search
                 variant="contained"
                 layout="docked"
                 placeholder="Two-tone icons"
@@ -1602,8 +1602,8 @@ export const CustomCSS: Story = {
                 style="--md-search-leading-icon-color: #00796b;
                        --md-search-trailing-icon-color: #c2185b;"
               >
-                <md-icon-button slot="trailing" icon="mic" aria-label="Voice"></md-icon-button>
-              </md-search>
+                <awc-icon-button slot="trailing" icon="mic" aria-label="Voice"></awc-icon-button>
+              </awc-search>
             `)}
           </div>
 
@@ -1611,13 +1611,13 @@ export const CustomCSS: Story = {
             <h4>State-layer color</h4>
             <code>--md-search-state-layer-color (hover / press wash)</code>
             ${dockedFrame(html`
-              <md-search
+              <awc-search
                 variant="contained"
                 layout="docked"
                 placeholder="Hover / press me"
                 style="--md-search-state-layer-color: #6a1b9a;
                        --md-search-hover-state-layer-opacity: 0.16;"
-              ></md-search>
+              ></awc-search>
             `)}
           </div>
 
@@ -1625,13 +1625,13 @@ export const CustomCSS: Story = {
             <h4>Focus-indicator color</h4>
             <code>--md-search-focus-indicator-color (Tab to focus)</code>
             ${dockedFrame(html`
-              <md-search
+              <awc-search
                 variant="contained"
                 layout="docked"
                 placeholder="Keyboard-focus me"
                 style="--md-search-focus-indicator-color: #e65100;
                        --md-search-focus-indicator-thickness: 3px;"
-              ></md-search>
+              ></awc-search>
             `)}
           </div>
 
@@ -1639,12 +1639,12 @@ export const CustomCSS: Story = {
             <h4>Loading-indicator color</h4>
             <code>--md-search-loading-color</code>
             ${dockedFrame(html`
-              <md-search
+              <awc-search
                 variant="contained"
                 layout="docked"
                 placeholder="Custom loading tint"
                 style="--md-search-loading-color: #d81b60;"
-              ></md-search>
+              ></awc-search>
             `)}
           </div>
         </div>
@@ -1658,9 +1658,9 @@ export const CustomCSS: Story = {
             <h4>Pill (default full shape)</h4>
             <code>--md-search-container-shape: 9999px</code>
             ${dockedFrame(html`
-              <md-search variant="contained" layout="docked" placeholder="Pill">
+              <awc-search variant="contained" layout="docked" placeholder="Pill">
                 ${plainResults(['Default pill'])}
-              </md-search>
+              </awc-search>
             `)}
           </div>
 
@@ -1668,9 +1668,9 @@ export const CustomCSS: Story = {
             <h4>Rounded corners</h4>
             <code>--md-search-container-shape: 12px</code>
             ${dockedFrame(html`
-              <md-search class="rounded" variant="contained" layout="docked" placeholder="Rounded">
+              <awc-search class="rounded" variant="contained" layout="docked" placeholder="Rounded">
                 ${plainResults(['Rounded 12px'])}
-              </md-search>
+              </awc-search>
             `)}
           </div>
 
@@ -1678,9 +1678,9 @@ export const CustomCSS: Story = {
             <h4>Sharp / square</h4>
             <code>--md-search-container-shape: 0</code>
             ${dockedFrame(html`
-              <md-search class="sharp" variant="contained" layout="docked" placeholder="Sharp">
+              <awc-search class="sharp" variant="contained" layout="docked" placeholder="Sharp">
                 ${plainResults(['Square corners'])}
-              </md-search>
+              </awc-search>
             `)}
           </div>
 
@@ -1688,7 +1688,7 @@ export const CustomCSS: Story = {
             <h4>Taller container + larger icons</h4>
             <code>--md-search-container-height · --md-search-icon-size</code>
             ${dockedFrame(html`
-              <md-search
+              <awc-search
                 variant="contained"
                 layout="docked"
                 placeholder="64px tall"
@@ -1696,7 +1696,7 @@ export const CustomCSS: Story = {
                        --md-search-icon-size: 28px;"
               >
                 ${plainResults(['Roomy bar'])}
-              </md-search>
+              </awc-search>
             `)}
           </div>
 
@@ -1704,14 +1704,14 @@ export const CustomCSS: Story = {
             <h4>Avatar size (trailing avatar)</h4>
             <code>--md-search-avatar-size</code>
             ${dockedFrame(html`
-              <md-search
+              <awc-search
                 variant="contained"
                 layout="docked"
                 placeholder="Profile search"
                 style="--md-search-avatar-size: 32px;"
               >
-                <md-avatar slot="trailing" initials="A" label="Account"></md-avatar>
-              </md-search>
+                <awc-avatar slot="trailing" initials="A" label="Account"></awc-avatar>
+              </awc-search>
             `)}
           </div>
         </div>
@@ -1725,7 +1725,7 @@ export const CustomCSS: Story = {
             <h4>Leading / trailing edge padding</h4>
             <code>--md-search-leading-padding-inline · --md-search-trailing-padding-inline</code>
             ${dockedFrame(html`
-              <md-search
+              <awc-search
                 variant="contained"
                 layout="docked"
                 placeholder="Wider gutters"
@@ -1733,8 +1733,8 @@ export const CustomCSS: Story = {
                 style="--md-search-leading-padding-inline: 16px;
                        --md-search-trailing-padding-inline: 16px;"
               >
-                <md-icon-button slot="trailing" icon="mic" aria-label="Voice"></md-icon-button>
-              </md-search>
+                <awc-icon-button slot="trailing" icon="mic" aria-label="Voice"></awc-icon-button>
+              </awc-search>
             `)}
           </div>
 
@@ -1742,14 +1742,14 @@ export const CustomCSS: Story = {
             <h4>Icon ↔ label gaps</h4>
             <code>--md-search-leading-icon-label-gap · --md-search-trailing-icon-label-gap</code>
             ${dockedFrame(html`
-              <md-search
+              <awc-search
                 variant="contained"
                 layout="docked"
                 placeholder="Tighter label gap"
                 value="cat"
                 style="--md-search-leading-icon-label-gap: 0px;
                        --md-search-trailing-icon-label-gap: 0px;"
-              ></md-search>
+              ></awc-search>
             `)}
           </div>
 
@@ -1757,7 +1757,7 @@ export const CustomCSS: Story = {
             <h4>Container inline padding</h4>
             <code>--md-search-container-padding-inline(-focused)</code>
             ${dockedFrame(html`
-              <md-search
+              <awc-search
                 variant="contained"
                 layout="docked"
                 placeholder="Extra bar padding"
@@ -1765,7 +1765,7 @@ export const CustomCSS: Story = {
                        --md-search-container-padding-inline-focused: 12px;"
               >
                 ${plainResults(['Padded bar'])}
-              </md-search>
+              </awc-search>
             `)}
           </div>
         </div>
@@ -1785,12 +1785,12 @@ export const CustomCSS: Story = {
               <div class="demo">
                 <h4>elevation=${level}</h4>
                 ${dockedFrame(html`
-                  <md-search
+                  <awc-search
                     variant="contained"
                     layout="docked"
                     placeholder="Level ${level}"
                     elevation=${level}
-                  ></md-search>
+                  ></awc-search>
                 `)}
               </div>
             `,
@@ -1799,12 +1799,12 @@ export const CustomCSS: Story = {
             <h4>Custom shadow</h4>
             <code>--md-search-container-elevation</code>
             ${dockedFrame(html`
-              <md-search
+              <awc-search
                 variant="contained"
                 layout="docked"
                 placeholder="Custom glow"
                 style="--md-search-container-elevation: 0 4px 24px rgba(216, 27, 96, 0.4);"
-              ></md-search>
+              ></awc-search>
             `)}
           </div>
         </div>
@@ -1818,11 +1818,11 @@ export const CustomCSS: Story = {
             <h4>Warm brand palette</h4>
             <code>.brand</code>
             ${dockedFrame(html`
-              <md-search class="brand" variant="contained" layout="docked"
+              <awc-search class="brand" variant="contained" layout="docked"
                 placeholder="Search the catalogue" value="cat">
-                <md-icon-button slot="trailing" icon="mic" aria-label="Voice"></md-icon-button>
+                <awc-icon-button slot="trailing" icon="mic" aria-label="Voice"></awc-icon-button>
                 ${plainResults(['Brand item 1', 'Brand item 2'])}
-              </md-search>
+              </awc-search>
             `)}
           </div>
 
@@ -1830,10 +1830,10 @@ export const CustomCSS: Story = {
             <h4>Token-driven (theme-aware)</h4>
             <code>.ocean — uses --md-sys-color-primary-container</code>
             ${dockedFrame(html`
-              <md-search class="ocean" variant="contained" layout="docked"
+              <awc-search class="ocean" variant="contained" layout="docked"
                 placeholder="Primary container">
                 ${plainResults(['Stays correct in dark mode'])}
-              </md-search>
+              </awc-search>
             `)}
           </div>
 
@@ -1841,10 +1841,10 @@ export const CustomCSS: Story = {
             <h4>Dense / compact</h4>
             <code>.dense — 44px height, 20px icons</code>
             ${dockedFrame(html`
-              <md-search class="dense" variant="contained" layout="docked"
+              <awc-search class="dense" variant="contained" layout="docked"
                 placeholder="Compact search">
                 ${plainResults(['Tighter row 1', 'Tighter row 2'])}
-              </md-search>
+              </awc-search>
             `)}
           </div>
 
@@ -1852,10 +1852,10 @@ export const CustomCSS: Story = {
             <h4>Sharp square variant</h4>
             <code>.sharp — corner-none</code>
             ${dockedFrame(html`
-              <md-search class="sharp" variant="divided" layout="docked"
+              <awc-search class="sharp" variant="divided" layout="docked"
                 placeholder="Square search">
                 ${plainResults(['Squared off'])}
-              </md-search>
+              </awc-search>
             `)}
           </div>
 
@@ -1863,11 +1863,11 @@ export const CustomCSS: Story = {
             <h4>Gradient bar</h4>
             <code>::part(bar) { background: linear-gradient(…) }</code>
             ${dockedFrame(html`
-              <md-search class="gradient" variant="contained" layout="docked"
+              <awc-search class="gradient" variant="contained" layout="docked"
                 placeholder="Gradient search" value="cat">
-                <md-icon-button slot="trailing" icon="mic" aria-label="Voice"></md-icon-button>
+                <awc-icon-button slot="trailing" icon="mic" aria-label="Voice"></awc-icon-button>
                 ${plainResults(['Sunset gradient', 'Painted on ::part(bar)'])}
-              </md-search>
+              </awc-search>
             `)}
           </div>
         </div>
@@ -1928,7 +1928,7 @@ export const CSSParts: Story = {
       }
       /* Let each demo bar shrink to fit its card instead of forcing the
          360px host minimum (which overflows narrow grid columns). */
-      .demo md-search {
+      .demo awc-search {
         --md-search-container-min-inline-size: 0;
       }
       .demo-row {
@@ -1953,8 +1953,8 @@ export const CSSParts: Story = {
           <h4>Uppercase input</h4>
           <code>::part(input)</code>
           ${dockedFrame(html`
-            <md-search class="uppercase-input" variant="contained" layout="docked"
-              placeholder="Type something" value="hello"></md-search>
+            <awc-search class="uppercase-input" variant="contained" layout="docked"
+              placeholder="Type something" value="hello"></awc-search>
           `)}
         </div>
 
@@ -1962,10 +1962,10 @@ export const CSSParts: Story = {
           <h4>Tertiary-coloured icons</h4>
           <code>::part(leading) · ::part(trailing) · ::part(clear-button)</code>
           ${dockedFrame(html`
-            <md-search class="colored-icons" variant="contained" layout="docked"
+            <awc-search class="colored-icons" variant="contained" layout="docked"
               placeholder="Search" value="something">
-              <md-icon-button slot="trailing" icon="mic" aria-label="Voice"></md-icon-button>
-            </md-search>
+              <awc-icon-button slot="trailing" icon="mic" aria-label="Voice"></awc-icon-button>
+            </awc-search>
           `)}
         </div>
 
@@ -1973,8 +1973,8 @@ export const CSSParts: Story = {
           <h4>Gold state-layer</h4>
           <code>::part(state-layer)</code>
           ${dockedFrame(html`
-            <md-search class="glow" variant="contained" layout="docked"
-              placeholder="Hover or press me"></md-search>
+            <awc-search class="glow" variant="contained" layout="docked"
+              placeholder="Hover or press me"></awc-search>
           `)}
         </div>
 
@@ -1982,8 +1982,8 @@ export const CSSParts: Story = {
           <h4>Outlined bar</h4>
           <code>::part(bar)</code>
           ${dockedFrame(html`
-            <md-search class="bordered-bar" variant="contained" layout="docked"
-              placeholder="Outlined container"></md-search>
+            <awc-search class="bordered-bar" variant="contained" layout="docked"
+              placeholder="Outlined container"></awc-search>
           `)}
         </div>
 
@@ -1991,10 +1991,10 @@ export const CSSParts: Story = {
           <h4>Thicker tinted divider</h4>
           <code>::part(divider)</code>
           ${dockedFrame(html`
-            <md-search class="thick-divider" variant="divided" layout="docked"
+            <awc-search class="thick-divider" variant="divided" layout="docked"
               placeholder="Search" ?open=${viewMode !== 'docs'}>
               ${plainResults(['Divider above me', 'Second row'])}
-            </md-search>
+            </awc-search>
           `)}
         </div>
 
@@ -2002,10 +2002,10 @@ export const CSSParts: Story = {
           <h4>Square panel corners</h4>
           <code>::part(panel)</code>
           ${dockedFrame(html`
-            <md-search class="square" variant="contained" layout="docked"
+            <awc-search class="square" variant="contained" layout="docked"
               placeholder="Search" ?open=${viewMode !== 'docs'}>
               ${plainResults(['Square corners', 'Sharp design'])}
-            </md-search>
+            </awc-search>
           `)}
         </div>
 
@@ -2013,11 +2013,11 @@ export const CSSParts: Story = {
           <h4>Tinted results viewport</h4>
           <code>::part(results-viewport)</code>
           ${dockedFrame(html`
-            <md-search class="scroll-tint" variant="contained" layout="docked"
+            <awc-search class="scroll-tint" variant="contained" layout="docked"
               placeholder="Scroll the results" ?open=${viewMode !== 'docs'}
               style="--md-search-panel-max-block-size: 220px;">
               <div slot="results">${eliEmailList()}</div>
-            </md-search>
+            </awc-search>
           `)}
         </div>
       </div>
@@ -2034,7 +2034,7 @@ export const Icons: Story = {
     docs: {
       description: {
         story:
-          'Every way to change the search icons: the prop-based `leading-icon` Material Symbols shorthand, the `open-leading-icon` glyph shown when the bar is open, fully slotted leading icons (SVG / emoji), trailing slot actions (`md-icon-button`, `md-avatar`), and icon color / size via the `--md-search-*-icon-color` and `--md-search-icon-size` custom properties.',
+          'Every way to change the search icons: the prop-based `leading-icon` Material Symbols shorthand, the `open-leading-icon` glyph shown when the bar is open, fully slotted leading icons (SVG / emoji), trailing slot actions (`awc-icon-button`, `awc-avatar`), and icon color / size via the `--md-search-*-icon-color` and `--md-search-icon-size` custom properties.',
       },
     },
   },
@@ -2082,7 +2082,7 @@ export const Icons: Story = {
         }
         /* Let each demo bar shrink to fit its card instead of forcing the
            360px host minimum (which overflows narrow grid columns). */
-        .demo md-search {
+        .demo awc-search {
           --md-search-container-min-inline-size: 0;
         }
       </style>
@@ -2096,12 +2096,12 @@ export const Icons: Story = {
               <h4>Custom leading glyph</h4>
               <code>leading-icon="travel_explore"</code>
               ${restingFrame(html`
-                <md-search
+                <awc-search
                   variant="contained"
                   layout="docked"
                   leading-icon="travel_explore"
                   placeholder="Explore"
-                ></md-search>
+                ></awc-search>
               `)}
             </div>
 
@@ -2109,7 +2109,7 @@ export const Icons: Story = {
               <h4>Custom open (back) glyph — shown open</h4>
               <code>open-leading-icon="close"</code>
               ${openFrame(html`
-                <md-search
+                <awc-search
                   variant="contained"
                   layout="docked"
                   leading-icon="search"
@@ -2121,7 +2121,7 @@ export const Icons: Story = {
                          --md-search-panel-max-block-size: 160px;"
                 >
                   ${plainResults(['Click ✕ to dismiss', 'Custom open glyph'])}
-                </md-search>
+                </awc-search>
               `)}
             </div>
 
@@ -2129,7 +2129,7 @@ export const Icons: Story = {
               <h4>Divided default back glyph — shown open</h4>
               <code>divided → arrow_back (when open)</code>
               ${openFrame(html`
-                <md-search
+                <awc-search
                   variant="divided"
                   layout="docked"
                   placeholder="Baseline back arrow"
@@ -2139,7 +2139,7 @@ export const Icons: Story = {
                          --md-search-panel-max-block-size: 160px;"
                 >
                   ${plainResults(['arrow_back glyph', 'Spec-canonical'])}
-                </md-search>
+                </awc-search>
               `)}
             </div>
           </div>
@@ -2157,7 +2157,7 @@ export const Icons: Story = {
               <h4>Inline SVG</h4>
               <code>&lt;svg slot="leading"&gt;</code>
               ${restingFrame(html`
-                <md-search variant="contained" layout="docked" placeholder="SVG leading">
+                <awc-search variant="contained" layout="docked" placeholder="SVG leading">
                   <svg
                     slot="leading"
                     viewBox="0 0 24 24"
@@ -2170,7 +2170,7 @@ export const Icons: Story = {
                       d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"
                     />
                   </svg>
-                </md-search>
+                </awc-search>
               `)}
             </div>
 
@@ -2178,9 +2178,9 @@ export const Icons: Story = {
               <h4>Emoji</h4>
               <code>&lt;span slot="leading"&gt;🔎&lt;/span&gt;</code>
               ${restingFrame(html`
-                <md-search variant="contained" layout="docked" placeholder="Emoji leading">
+                <awc-search variant="contained" layout="docked" placeholder="Emoji leading">
                   <span slot="leading" style="font-size: 22px; line-height: 1;">🔎</span>
-                </md-search>
+                </awc-search>
               `)}
             </div>
           </div>
@@ -2192,22 +2192,22 @@ export const Icons: Story = {
           <div class="demo-row">
             <div class="demo">
               <h4>Icon buttons</h4>
-              <code>md-icon-button slot="trailing"</code>
+              <code>awc-icon-button slot="trailing"</code>
               ${restingFrame(html`
-                <md-search variant="contained" layout="docked" placeholder="Voice + filters">
-                  <md-icon-button slot="trailing" icon="mic" aria-label="Voice search"></md-icon-button>
-                  <md-icon-button slot="trailing" icon="tune" aria-label="Filters"></md-icon-button>
-                </md-search>
+                <awc-search variant="contained" layout="docked" placeholder="Voice + filters">
+                  <awc-icon-button slot="trailing" icon="mic" aria-label="Voice search"></awc-icon-button>
+                  <awc-icon-button slot="trailing" icon="tune" aria-label="Filters"></awc-icon-button>
+                </awc-search>
               `)}
             </div>
 
             <div class="demo">
               <h4>Avatar</h4>
-              <code>md-avatar slot="trailing"</code>
+              <code>awc-avatar slot="trailing"</code>
               ${restingFrame(html`
-                <md-search variant="contained" layout="docked" placeholder="Profile search">
-                  <md-avatar slot="trailing" initials="JD" label="Jane Doe"></md-avatar>
-                </md-search>
+                <awc-search variant="contained" layout="docked" placeholder="Profile search">
+                  <awc-avatar slot="trailing" initials="JD" label="Jane Doe"></awc-avatar>
+                </awc-search>
               `)}
             </div>
 
@@ -2215,10 +2215,10 @@ export const Icons: Story = {
               <h4>Icon button + avatar</h4>
               <code>combined trailing cluster</code>
               ${restingFrame(html`
-                <md-search variant="contained" layout="docked" placeholder="Search">
-                  <md-icon-button slot="trailing" icon="mic" aria-label="Voice search"></md-icon-button>
-                  <md-avatar slot="trailing" initials="B" label="Profile"></md-avatar>
-                </md-search>
+                <awc-search variant="contained" layout="docked" placeholder="Search">
+                  <awc-icon-button slot="trailing" icon="mic" aria-label="Voice search"></awc-icon-button>
+                  <awc-avatar slot="trailing" initials="B" label="Profile"></awc-avatar>
+                </awc-search>
               `)}
             </div>
           </div>
@@ -2232,7 +2232,7 @@ export const Icons: Story = {
               <h4>Tinted leading + trailing</h4>
               <code>--md-search-leading-icon-color · --md-search-trailing-icon-color</code>
               ${restingFrame(html`
-                <md-search
+                <awc-search
                   variant="contained"
                   layout="docked"
                   placeholder="Two-tone icons"
@@ -2240,8 +2240,8 @@ export const Icons: Story = {
                   style="--md-search-leading-icon-color: #1565c0;
                          --md-search-trailing-icon-color: #ad1457;"
                 >
-                  <md-icon-button slot="trailing" icon="mic" aria-label="Voice"></md-icon-button>
-                </md-search>
+                  <awc-icon-button slot="trailing" icon="mic" aria-label="Voice"></awc-icon-button>
+                </awc-search>
               `)}
             </div>
 
@@ -2249,14 +2249,14 @@ export const Icons: Story = {
               <h4>Larger icons</h4>
               <code>--md-search-icon-size: 30px</code>
               ${restingFrame(html`
-                <md-search
+                <awc-search
                   variant="contained"
                   layout="docked"
                   placeholder="Bigger glyphs"
                   value="cat"
                   style="--md-search-icon-size: 30px;
                          --md-search-container-height: 64px;"
-                ></md-search>
+                ></awc-search>
               `)}
             </div>
           </div>
@@ -2284,11 +2284,11 @@ export const Responsiveness: Story = {
         border-radius: 12px;
         background: var(--md-sys-color-surface);
       }
-      .resp-frame md-search {
+      .resp-frame awc-search {
         --md-search-container-min-inline-size: 0;
       }
       @container (max-width: 480px) {
-        .resp-frame md-search {
+        .resp-frame awc-search {
           --md-search-container-padding-inline: 16px;
         }
       }
@@ -2301,10 +2301,10 @@ export const Responsiveness: Story = {
         bottom-right corner of the frame to resize.
       </p>
       <div class="resp-frame">
-        <md-search variant="contained" layout="docked" placeholder="Resize me">
-          <md-icon-button slot="trailing" icon="mic" aria-label="Voice search"></md-icon-button>
+        <awc-search variant="contained" layout="docked" placeholder="Resize me">
+          <awc-icon-button slot="trailing" icon="mic" aria-label="Voice search"></awc-icon-button>
           ${sampleResults(['Auto-fits', 'Container queries', 'Logical properties'])}
-        </md-search>
+        </awc-search>
       </div>
     </div>
   `,
@@ -2318,7 +2318,7 @@ export const IconTrigger: Story = {
   name: 'Icon trigger (open via button)',
   render: (_args, { globals }) =>
     dockedFrame(html`
-      <md-search
+      <awc-search
         variant="contained"
         layout="docked"
         trigger="icon"
@@ -2326,7 +2326,7 @@ export const IconTrigger: Story = {
         .dismissOnOutsideClick=${false}
       >
         ${sampleResults(['Recent one', 'Recent two'])}
-      </md-search>
+      </awc-search>
     `),
   /** The compact icon trigger opens the bar via click OR Space/Enter activation. */
   play: async ({ canvasElement, step }) => {
@@ -2383,7 +2383,7 @@ export const ExternalTrigger: Story = {
       description: {
         story:
           'The built-in trigger and the `trigger` slot both have to sit INSIDE ' +
-          '`md-search`. When the opener belongs somewhere else on the page — an ' +
+          '`awc-search`. When the opener belongs somewhere else on the page — an ' +
           'app-bar icon, a menu item, a shortcut hint — point `trigger-for` at it ' +
           '(a document selector) or assign the element to `.triggerElement`. ' +
           'The component wires it instead of rendering it: activation toggles the ' +
@@ -2397,20 +2397,20 @@ export const ExternalTrigger: Story = {
   render: (_args, { globals }) =>
     dockedFrame(html`
       <div style="display: flex; justify-content: flex-end; margin-block-end: 12px;">
-        <md-icon-button
+        <awc-icon-button
           id="md-search-external-trigger"
           icon="search"
           aria-label=${t(globals.locale, 'search')}
-        ></md-icon-button>
+        ></awc-icon-button>
       </div>
-      <md-search
+      <awc-search
         variant="contained"
         layout="docked"
         trigger-for="#md-search-external-trigger"
         placeholder=${t(globals.locale, 'search')}
       >
         ${sampleResults(['Recent one', 'Recent two'])}
-      </md-search>
+      </awc-search>
     `),
   /** The outside opener drives the view and owns the focus round trip. */
   play: async ({ canvasElement, step }) => {
@@ -2458,18 +2458,18 @@ export const TrailingActionClick: Story = {
   name: 'Bar + trailing action (click to emit)',
   render: (_args, { globals }) =>
     dockedFrame(html`
-      <md-search
+      <awc-search
         variant="contained"
         layout="docked"
         placeholder=${t(globals.locale, 'search')}
       >
-        <md-icon-button
+        <awc-icon-button
           slot="trailing"
           icon="tune"
           aria-label="Open filters"
-        ></md-icon-button>
+        ></awc-icon-button>
         ${sampleResults(['Suggestion one', 'Suggestion two'])}
-      </md-search>
+      </awc-search>
     `),
   /** Clicking the bar opens + focuses; a slotted trailing action emits without toggling. */
   play: async ({ canvasElement, step }) => {
@@ -2489,7 +2489,7 @@ export const TrailingActionClick: Story = {
 
     await step('Clicking a slotted trailing action emits mdTrailingIconClick', async () => {
       const trailingBtn = search.querySelector(
-        'md-icon-button[slot="trailing"]',
+        'awc-icon-button[slot="trailing"]',
       ) as HTMLElement;
       let detail: { value: string; open: boolean } | undefined;
       search.addEventListener(

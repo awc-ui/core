@@ -1,9 +1,9 @@
 {
-  "tag": "md-table-container",
+  "tag": "awc-table-container",
   "title": "Table Container",
   "slug": "table-container",
   "category": "Data Display",
-  "subComponentOf": "md-table",
+  "subComponentOf": "awc-table",
   "storyId": null,
   "props": [
     {
@@ -112,9 +112,9 @@
     }
   ],
   "dependencies": [
-    "md-table",
-    "md-table-toolbar",
-    "md-table-pagination"
+    "awc-table",
+    "awc-table-toolbar",
+    "awc-table-pagination"
   ],
   "dataTypes": [],
   "callableProps": [],

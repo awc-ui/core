@@ -98,10 +98,10 @@ const escapeXml = (text: unknown) => String(text ?? '').replace(/[&<>"']/g, c =>
 export function componentMarkup(layer: Layer): string {
   const label = escapeXml(layer.name);
   switch (layer.componentId) {
-    case 'awc:button': return `<md-button variant="filled" icon="arrow_forward">${label}</md-button>`;
-    case 'awc:text-field': return `<md-text-field variant="outlined" label="${label}" placeholder="Try typing here…"></md-text-field>`;
-    case 'awc:switch': return `<md-switch aria-label="${label}" icons></md-switch>`;
-    case 'awc:card': return `<md-card variant="filled">\n  <h3>${label}</h3>\n  <p>A real component. Ready for your next idea.</p>\n  <md-button variant="tonal">Explore more</md-button>\n</md-card>`;
+    case 'awc:button': return `<awc-button variant="filled" icon="arrow_forward">${label}</awc-button>`;
+    case 'awc:text-field': return `<awc-text-field variant="outlined" label="${label}" placeholder="Try typing here…"></awc-text-field>`;
+    case 'awc:switch': return `<awc-switch aria-label="${label}" icons></awc-switch>`;
+    case 'awc:card': return `<awc-card variant="filled">\n  <h3>${label}</h3>\n  <p>A real component. Ready for your next idea.</p>\n  <awc-button variant="tonal">Explore more</awc-button>\n</awc-card>`;
     default: return '';
   }
 }

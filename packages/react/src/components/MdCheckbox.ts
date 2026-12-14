@@ -10,23 +10,23 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdCheckboxCustomEvent } from "@awc-ui/core";
+import type { AwcCheckboxCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdCheckbox as MdCheckboxElement, defineCustomElement as defineMdCheckbox } from "@awc-ui/core/dist/components/md-checkbox.js";
+import { AwcCheckbox as AwcCheckboxElement, defineCustomElement as defineAwcCheckbox } from "@awc-ui/core/dist/components/awc-checkbox.js";
 
 export type MdCheckboxEvents = {
-    onMdChange: EventName<MdCheckboxCustomEvent<{ checked: boolean; indeterminate: boolean }>>,
-    onMdValidityChange: EventName<MdCheckboxCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdChange: EventName<AwcCheckboxCustomEvent<{ checked: boolean; indeterminate: boolean }>>,
+    onMdValidityChange: EventName<AwcCheckboxCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdCheckbox: StencilReactComponent<MdCheckboxElement, MdCheckboxEvents, Components.MdCheckbox> = /*@__PURE__*/ createComponent<MdCheckboxElement, MdCheckboxEvents, Components.MdCheckbox>({
-    tagName: 'md-checkbox',
-    elementClass: MdCheckboxElement,
+export const MdCheckbox: StencilReactComponent<AwcCheckboxElement, MdCheckboxEvents, Components.AwcCheckbox> = /*@__PURE__*/ createComponent<AwcCheckboxElement, MdCheckboxEvents, Components.AwcCheckbox>({
+    tagName: 'awc-checkbox',
+    elementClass: AwcCheckboxElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
         onMdChange: 'mdChange',
         onMdValidityChange: 'mdValidityChange'
     } as MdCheckboxEvents,
-    defineCustomElement: defineMdCheckbox
+    defineCustomElement: defineAwcCheckbox
 });

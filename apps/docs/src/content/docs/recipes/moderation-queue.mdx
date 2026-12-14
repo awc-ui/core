@@ -8,16 +8,16 @@ tableOfContents:
 import ComponentDemo from "../../../components/ComponentDemo.astro";
 
 **One report, one decision, next report.** A moderation queue built as a
-single [`md-card`](/components/card/) that reloads with the next item after
-every verdict: the reporter's [`md-avatar`](/components/avatar/) and metadata,
-the flagged content, report reasons as [`md-chip`](/components/chip/)s, the
-classifier's confidence as an [`md-meter`](/components/meter/) whose color role
+single [`awc-card`](/components/card/) that reloads with the next item after
+every verdict: the reporter's [`awc-avatar`](/components/avatar/) and metadata,
+the flagged content, report reasons as [`awc-chip`](/components/chip/)s, the
+classifier's confidence as an [`awc-meter`](/components/meter/) whose color role
 tracks severity, and a verdict row where
-[`md-segmented-button-set`](/components/segmented-button/) picks the outcome.
+[`awc-segmented-button-set`](/components/segmented-button/) picks the outcome.
 Choosing **Remove** swaps the plain submit button for an
-[`md-split-button`](/components/split-button/) whose menu carries the harsher
+[`awc-split-button`](/components/split-button/) whose menu carries the harsher
 variants — every action is confirmed by an
-[`md-snackbar`](/components/snackbar/), and an [`md-badge`](/components/badge/)
+[`awc-snackbar`](/components/snackbar/), and an [`awc-badge`](/components/badge/)
 counts down the queue.
 
 <ComponentDemo
@@ -25,11 +25,11 @@ counts down the queue.
   html={`<div style="display: grid; gap: 16px; max-width: 640px; margin-inline: auto;">
   <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px;">
     <span style="font: var(--md-sys-typescale-headline-small); color: var(--md-sys-color-on-surface);">Moderation queue</span>
-    <span style="position: relative; display: inline-block; padding-inline-end: 10px; font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant);">Pending<md-badge data-queue-count value="4"></md-badge></span>
+    <span style="position: relative; display: inline-block; padding-inline-end: 10px; font: var(--md-sys-typescale-label-large); color: var(--md-sys-color-on-surface-variant);">Pending<awc-badge data-queue-count value="4"></awc-badge></span>
   </div>
-  <md-card variant="outlined" full-width data-report-card>
+  <awc-card variant="outlined" full-width data-report-card>
     <div style="display: flex; align-items: center; gap: 12px;">
-      <md-avatar data-reporter-avatar initials="PD"></md-avatar>
+      <awc-avatar data-reporter-avatar initials="PD"></awc-avatar>
       <div style="display: grid; gap: 2px;">
         <span data-reporter style="font: var(--md-sys-typescale-title-medium); color: var(--md-sys-color-on-surface);">Priya Desai</span>
         <span data-meta style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Reported @glowdeals · 12 min ago · Report #4821</span>
@@ -37,38 +37,38 @@ counts down the queue.
     </div>
     <blockquote data-excerpt style="margin: 0; padding: 12px 16px; border: none; background: var(--md-sys-color-surface-container); border-radius: 8px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);"></blockquote>
     <div role="group" aria-label="Report reasons" data-reasons style="display: flex; gap: 8px; flex-wrap: wrap;"></div>
-    <md-meter data-confidence label="Model confidence" value="0" show-label show-value></md-meter>
-    <md-divider></md-divider>
+    <awc-meter data-confidence label="Model confidence" value="0" show-label show-value></awc-meter>
+    <awc-divider></awc-divider>
     <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;">
-      <md-segmented-button-set aria-label="Verdict" data-verdict>
-        <md-segmented-button value="approve" label="Approve"></md-segmented-button>
-        <md-segmented-button value="escalate" label="Escalate"></md-segmented-button>
-        <md-segmented-button value="remove" label="Remove"></md-segmented-button>
-      </md-segmented-button-set>
-      <md-button data-submit variant="filled" disabled>Submit verdict</md-button>
-      <md-split-button id="mq-remove-split" data-split variant="filled" label="Remove post"
+      <awc-segmented-button-set aria-label="Verdict" data-verdict>
+        <awc-segmented-button value="approve" label="Approve"></awc-segmented-button>
+        <awc-segmented-button value="escalate" label="Escalate"></awc-segmented-button>
+        <awc-segmented-button value="remove" label="Remove"></awc-segmented-button>
+      </awc-segmented-button-set>
+      <awc-button data-submit variant="filled" disabled>Submit verdict</awc-button>
+      <awc-split-button id="mq-remove-split" data-split variant="filled" label="Remove post"
         menu-label="More removal options" controls="mq-remove-menu"
-        style="display: none;"></md-split-button>
-      <md-menu id="mq-remove-menu" anchor="mq-remove-split" placement="bottom-end">
-        <md-menu-item headline="Remove and warn author" data-remove-warn></md-menu-item>
-        <md-menu-item headline="Remove and ban author" data-remove-ban></md-menu-item>
-      </md-menu>
+        style="display: none;"></awc-split-button>
+      <awc-menu id="mq-remove-menu" anchor="mq-remove-split" placement="bottom-end">
+        <awc-menu-item headline="Remove and warn author" data-remove-warn></awc-menu-item>
+        <awc-menu-item headline="Remove and ban author" data-remove-ban></awc-menu-item>
+      </awc-menu>
     </div>
-  </md-card>
+  </awc-card>
   <div data-empty style="display: none; padding: 32px 16px; text-align: center; border: 1px dashed var(--md-sys-color-outline-variant); border-radius: 12px;">
     <div style="font: var(--md-sys-typescale-title-medium); color: var(--md-sys-color-on-surface);">Queue clear</div>
     <div style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">All pending reports have been reviewed. New reports land here as they arrive.</div>
   </div>
-  <md-snackbar data-toast></md-snackbar>
+  <awc-snackbar data-toast></awc-snackbar>
 </div>`}
   htmlForCode={`<div style="display: flex; align-items: center; justify-content: space-between;">
   <span>Moderation queue</span>
-  <span style="position: relative;">Pending<md-badge value="4"></md-badge></span>
+  <span style="position: relative;">Pending<awc-badge value="4"></awc-badge></span>
 </div>
 
-<md-card variant="outlined" full-width>
+<awc-card variant="outlined" full-width>
   <div style="display: flex; align-items: center; gap: 12px;">
-    <md-avatar initials="PD"></md-avatar>
+    <awc-avatar initials="PD"></awc-avatar>
     <div>
       <span>Priya Desai</span>
       <span>Reported @glowdeals · 12 min ago · Report #4821</span>
@@ -76,26 +76,26 @@ counts down the queue.
   </div>
   <blockquote>"FINAL HOURS!! Send a $50 gift card code to claim your prize before midnight."</blockquote>
   <div role="group" aria-label="Report reasons">
-    <md-chip variant="assist" label="Scam or fraud" color="error"></md-chip>
-    <md-chip variant="assist" label="Spam" color="warning"></md-chip>
+    <awc-chip variant="assist" label="Scam or fraud" color="error"></awc-chip>
+    <awc-chip variant="assist" label="Spam" color="warning"></awc-chip>
   </div>
-  <md-meter label="Model confidence — high" value="94" color="error" show-label show-value></md-meter>
-  <md-divider></md-divider>
-  <md-segmented-button-set aria-label="Verdict">
-    <md-segmented-button value="approve" label="Approve"></md-segmented-button>
-    <md-segmented-button value="escalate" label="Escalate"></md-segmented-button>
-    <md-segmented-button value="remove" label="Remove"></md-segmented-button>
-  </md-segmented-button-set>
-  <md-button variant="filled" disabled>Submit verdict</md-button>
-  <md-split-button id="remove-split" variant="filled" label="Remove post"
-    menu-label="More removal options" controls="remove-menu"></md-split-button>
-  <md-menu id="remove-menu" anchor="remove-split" placement="bottom-end">
-    <md-menu-item headline="Remove and warn author"></md-menu-item>
-    <md-menu-item headline="Remove and ban author"></md-menu-item>
-  </md-menu>
-</md-card>
+  <awc-meter label="Model confidence — high" value="94" color="error" show-label show-value></awc-meter>
+  <awc-divider></awc-divider>
+  <awc-segmented-button-set aria-label="Verdict">
+    <awc-segmented-button value="approve" label="Approve"></awc-segmented-button>
+    <awc-segmented-button value="escalate" label="Escalate"></awc-segmented-button>
+    <awc-segmented-button value="remove" label="Remove"></awc-segmented-button>
+  </awc-segmented-button-set>
+  <awc-button variant="filled" disabled>Submit verdict</awc-button>
+  <awc-split-button id="remove-split" variant="filled" label="Remove post"
+    menu-label="More removal options" controls="remove-menu"></awc-split-button>
+  <awc-menu id="remove-menu" anchor="remove-split" placement="bottom-end">
+    <awc-menu-item headline="Remove and warn author"></awc-menu-item>
+    <awc-menu-item headline="Remove and ban author"></awc-menu-item>
+  </awc-menu>
+</awc-card>
 
-<md-snackbar></md-snackbar>`}
+<awc-snackbar></awc-snackbar>`}
   script={`
     const card = root.querySelector('[data-report-card]');
     const avatar = root.querySelector('[data-reporter-avatar]');
@@ -144,7 +144,7 @@ counts down the queue.
       excerptEl.textContent = '\\u201c' + r.excerpt + '\\u201d';
       reasonsEl.textContent = '';
       r.reasons.forEach((pair) => {
-        const chip = document.createElement('md-chip');
+        const chip = document.createElement('awc-chip');
         chip.variant = 'assist';
         chip.label = pair[0];
         chip.color = pair[1];
@@ -156,7 +156,7 @@ counts down the queue.
       meter.label = 'Model confidence \\u2014 ' +
         (band === 'error' ? 'high' : band === 'warning' ? 'medium' : 'low');
       // Reset the verdict controls for the fresh item.
-      verdictSet.querySelectorAll('md-segmented-button').forEach((seg) => { seg.selected = false; });
+      verdictSet.querySelectorAll('awc-segmented-button').forEach((seg) => { seg.selected = false; });
       submitBtn.disabled = true;
       submitBtn.style.display = '';
       split.style.display = 'none';
@@ -186,7 +186,7 @@ counts down the queue.
 
     submitBtn.addEventListener('mdClick', () => {
       const r = reports[index];
-      const selected = verdictSet.querySelector('md-segmented-button[selected]');
+      const selected = verdictSet.querySelector('awc-segmented-button[selected]');
       if (!selected) return;
       if (selected.value === 'approve') {
         advance('Report #' + r.id + ' dismissed \\u2014 post stays up');
@@ -342,40 +342,40 @@ import {
   template:
     '<div class="queue">' +
     '<div class="head"><span>Moderation queue</span>' +
-    '<span class="pending">Pending<md-badge [value]="remaining"></md-badge></span></div>' +
+    '<span class="pending">Pending<awc-badge [value]="remaining"></awc-badge></span></div>' +
     '@if (!done) {' +
-    '<md-card variant="outlined" full-width>' +
-    '<div class="reporter"><md-avatar [initials]="reporterInitials"></md-avatar>' +
+    '<awc-card variant="outlined" full-width>' +
+    '<div class="reporter"><awc-avatar [initials]="reporterInitials"></awc-avatar>' +
     '<div><span>{{ report.reporter }}</span>' +
     '<span>Reported {{ report.handle }} · {{ report.age }} ago · Report #{{ report.id }}</span></div></div>' +
     '<blockquote>“{{ report.excerpt }}”</blockquote>' +
     '<div role="group" aria-label="Report reasons" class="reasons">' +
     '@for (pair of report.reasons; track pair[0]) {' +
-    '<md-chip variant="assist" [label]="pair[0]" [color]="pair[1]"></md-chip>' +
+    '<awc-chip variant="assist" [label]="pair[0]" [color]="pair[1]"></awc-chip>' +
     '}</div>' +
-    '<md-meter [value]="report.confidence" [color]="band" [label]="meterLabel" show-label show-value></md-meter>' +
-    '<md-divider></md-divider>' +
+    '<awc-meter [value]="report.confidence" [color]="band" [label]="meterLabel" show-label show-value></awc-meter>' +
+    '<awc-divider></awc-divider>' +
     '<div class="actions">' +
-    '<md-segmented-button-set aria-label="Verdict" (mdChange)="onVerdict($event)">' +
-    '<md-segmented-button value="approve" label="Approve" [selected]="isApprove"></md-segmented-button>' +
-    '<md-segmented-button value="escalate" label="Escalate" [selected]="isEscalate"></md-segmented-button>' +
-    '<md-segmented-button value="remove" label="Remove" [selected]="isRemove"></md-segmented-button>' +
-    '</md-segmented-button-set>' +
+    '<awc-segmented-button-set aria-label="Verdict" (mdChange)="onVerdict($event)">' +
+    '<awc-segmented-button value="approve" label="Approve" [selected]="isApprove"></awc-segmented-button>' +
+    '<awc-segmented-button value="escalate" label="Escalate" [selected]="isEscalate"></awc-segmented-button>' +
+    '<awc-segmented-button value="remove" label="Remove" [selected]="isRemove"></awc-segmented-button>' +
+    '</awc-segmented-button-set>' +
     '@if (!isRemove) {' +
-    '<md-button variant="filled" [disabled]="!verdict" (mdClick)="submit()">Submit verdict</md-button>' +
+    '<awc-button variant="filled" [disabled]="!verdict" (mdClick)="submit()">Submit verdict</awc-button>' +
     '} @else {' +
-    '<md-split-button id="remove-split" variant="filled" label="Remove post" ' +
+    '<awc-split-button id="remove-split" variant="filled" label="Remove post" ' +
     'menu-label="More removal options" controls="remove-menu" [trailingChecked]="menuOpen" ' +
-    '(mdLeadingClick)="removePost()" (mdTrailingClick)="onChevron($event)"></md-split-button>' +
+    '(mdLeadingClick)="removePost()" (mdTrailingClick)="onChevron($event)"></awc-split-button>' +
     '}' +
-    '<md-menu id="remove-menu" anchor="remove-split" placement="bottom-end" [open]="menuOpen" (mdClose)="menuOpen = false">' +
-    '<md-menu-item headline="Remove and warn author" (mdClick)="removeAndWarn()"></md-menu-item>' +
-    '<md-menu-item headline="Remove and ban author" (mdClick)="removeAndBan()"></md-menu-item>' +
-    '</md-menu></div></md-card>' +
+    '<awc-menu id="remove-menu" anchor="remove-split" placement="bottom-end" [open]="menuOpen" (mdClose)="menuOpen = false">' +
+    '<awc-menu-item headline="Remove and warn author" (mdClick)="removeAndWarn()"></awc-menu-item>' +
+    '<awc-menu-item headline="Remove and ban author" (mdClick)="removeAndBan()"></awc-menu-item>' +
+    '</awc-menu></div></awc-card>' +
     '} @else {' +
     '<div class="empty"><div>Queue clear</div><div>All pending reports have been reviewed.</div></div>' +
     '}' +
-    '<md-snackbar [open]="toastOpen" [message]="toastMessage" (mdClose)="toastOpen = false"></md-snackbar>' +
+    '<awc-snackbar [open]="toastOpen" [message]="toastMessage" (mdClose)="toastOpen = false"></awc-snackbar>' +
     '</div>',
   styles: [
     '.queue { display: grid; gap: 16px; max-width: 640px; margin-inline: auto; }' +
@@ -555,7 +555,7 @@ function submit() {
 .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
 </style>`}
   svelte={`<script>
-  // Registers every md-* element once on the client.
+  // Registers every awc-* element once on the client.
   // In SvelteKit, run this behind an if (browser) guard from '$app/environment'.
   import { defineCustomElements } from '@awc-ui/svelte';
   if (typeof window !== 'undefined') defineCustomElements(window);
@@ -607,12 +607,12 @@ function submit() {
 <div class="queue">
   <div class="head">
     <span>Moderation queue</span>
-    <span class="pending">Pending<md-badge value={remaining}></md-badge></span>
+    <span class="pending">Pending<awc-badge value={remaining}></awc-badge></span>
   </div>
   {#if !done}
-    <md-card variant="outlined" full-width>
+    <awc-card variant="outlined" full-width>
       <div class="reporter">
-        <md-avatar initials={initialsOf(report.reporter)}></md-avatar>
+        <awc-avatar initials={initialsOf(report.reporter)}></awc-avatar>
         <div>
           <span>{report.reporter}</span>
           <span>Reported {report.handle} · {report.age} ago · Report #{report.id}</span>
@@ -621,41 +621,41 @@ function submit() {
       <blockquote>“{report.excerpt}”</blockquote>
       <div role="group" aria-label="Report reasons" class="reasons">
         {#each report.reasons as pair (pair[0])}
-          <md-chip variant="assist" label={pair[0]} color={pair[1]}></md-chip>
+          <awc-chip variant="assist" label={pair[0]} color={pair[1]}></awc-chip>
         {/each}
       </div>
-      <md-meter value={report.confidence} color={band} label={meterLabel} show-label show-value></md-meter>
-      <md-divider></md-divider>
+      <awc-meter value={report.confidence} color={band} label={meterLabel} show-label show-value></awc-meter>
+      <awc-divider></awc-divider>
       <div class="actions">
-        <md-segmented-button-set aria-label="Verdict" on:mdChange={onVerdict}>
-          <md-segmented-button value="approve" label="Approve" selected={verdict === 'approve'}></md-segmented-button>
-          <md-segmented-button value="escalate" label="Escalate" selected={verdict === 'escalate'}></md-segmented-button>
-          <md-segmented-button value="remove" label="Remove" selected={verdict === 'remove'}></md-segmented-button>
-        </md-segmented-button-set>
+        <awc-segmented-button-set aria-label="Verdict" on:mdChange={onVerdict}>
+          <awc-segmented-button value="approve" label="Approve" selected={verdict === 'approve'}></awc-segmented-button>
+          <awc-segmented-button value="escalate" label="Escalate" selected={verdict === 'escalate'}></awc-segmented-button>
+          <awc-segmented-button value="remove" label="Remove" selected={verdict === 'remove'}></awc-segmented-button>
+        </awc-segmented-button-set>
         {#if verdict !== 'remove'}
-          <md-button variant="filled" disabled={!verdict} on:mdClick={submit}>Submit verdict</md-button>
+          <awc-button variant="filled" disabled={!verdict} on:mdClick={submit}>Submit verdict</awc-button>
         {:else}
-          <md-split-button id="remove-split" variant="filled" label="Remove post"
+          <awc-split-button id="remove-split" variant="filled" label="Remove post"
             menu-label="More removal options" controls="remove-menu" trailing-checked={menuOpen}
             on:mdLeadingClick={() => advance('Post removed — report #' + report.id + ' closed')}
-            on:mdTrailingClick={(e) => (menuOpen = e.detail.checked)}></md-split-button>
+            on:mdTrailingClick={(e) => (menuOpen = e.detail.checked)}></awc-split-button>
         {/if}
-        <md-menu id="remove-menu" anchor="remove-split" placement="bottom-end"
+        <awc-menu id="remove-menu" anchor="remove-split" placement="bottom-end"
           open={menuOpen} on:mdClose={() => (menuOpen = false)}>
-          <md-menu-item headline="Remove and warn author"
-            on:mdClick={() => advance('Post removed, warning sent — report #' + report.id + ' closed')}></md-menu-item>
-          <md-menu-item headline="Remove and ban author"
-            on:mdClick={() => advance('Post removed, author banned — report #' + report.id + ' closed')}></md-menu-item>
-        </md-menu>
+          <awc-menu-item headline="Remove and warn author"
+            on:mdClick={() => advance('Post removed, warning sent — report #' + report.id + ' closed')}></awc-menu-item>
+          <awc-menu-item headline="Remove and ban author"
+            on:mdClick={() => advance('Post removed, author banned — report #' + report.id + ' closed')}></awc-menu-item>
+        </awc-menu>
       </div>
-    </md-card>
+    </awc-card>
   {:else}
     <div class="empty">
       <div>Queue clear</div>
       <div>All pending reports have been reviewed.</div>
     </div>
   {/if}
-  <md-snackbar open={toastOpen} message={toastMessage} on:mdClose={() => (toastOpen = false)}></md-snackbar>
+  <awc-snackbar open={toastOpen} message={toastMessage} on:mdClose={() => (toastOpen = false)}></awc-snackbar>
 </div>
 
 <style>
@@ -672,14 +672,14 @@ function submit() {
 
 | Component | Role in this screen |
 |---|---|
-| [`md-card`](/components/card/) | The report container — one subject (the flagged post) per card, per M3. It stays a plain, non-`interactive` container because its children are the controls. |
-| [`md-avatar`](/components/avatar/) | Reporter identity. `initials` only, with `label`/`name` left empty — the name is adjacent text, so the avatar stays decorative and isn't announced twice. |
-| [`md-chip`](/components/chip/) | Report reasons as an assist-chip set inside a `role="group"`. `color` takes a theme role name (`error`, `warning`, `info`), so severity comes from the theme, not hard-coded hex. |
-| [`md-meter`](/components/meter/) | The classifier's confidence — a state, not an activity, which is exactly the meter/progress split. The script swaps `color` at the 50/85 thresholds and writes the band into `label` so color is never the only signal. |
-| [`md-segmented-button-set`](/components/segmented-button/) | The verdict: three exclusive options, all visible. The set owns selection and reports it through `mdChange`; the initial state has nothing selected, so the submit button starts disabled. |
-| [`md-split-button`](/components/split-button/) | The removal path: the leading segment is the default ("Remove post"), the trailing chevron opens an [`md-menu`](/components/menu/) of genuine variations (warn, ban). `controls` wires `aria-controls` to the menu's id. |
-| [`md-snackbar`](/components/snackbar/) | Per-verdict confirmation. One element, re-`show()`n with a new `message` — never two at once. |
-| [`md-badge`](/components/badge/) | The pending count, anchored to a `position: relative` wrapper and counting down as verdicts land. |
+| [`awc-card`](/components/card/) | The report container — one subject (the flagged post) per card, per M3. It stays a plain, non-`interactive` container because its children are the controls. |
+| [`awc-avatar`](/components/avatar/) | Reporter identity. `initials` only, with `label`/`name` left empty — the name is adjacent text, so the avatar stays decorative and isn't announced twice. |
+| [`awc-chip`](/components/chip/) | Report reasons as an assist-chip set inside a `role="group"`. `color` takes a theme role name (`error`, `warning`, `info`), so severity comes from the theme, not hard-coded hex. |
+| [`awc-meter`](/components/meter/) | The classifier's confidence — a state, not an activity, which is exactly the meter/progress split. The script swaps `color` at the 50/85 thresholds and writes the band into `label` so color is never the only signal. |
+| [`awc-segmented-button-set`](/components/segmented-button/) | The verdict: three exclusive options, all visible. The set owns selection and reports it through `mdChange`; the initial state has nothing selected, so the submit button starts disabled. |
+| [`awc-split-button`](/components/split-button/) | The removal path: the leading segment is the default ("Remove post"), the trailing chevron opens an [`awc-menu`](/components/menu/) of genuine variations (warn, ban). `controls` wires `aria-controls` to the menu's id. |
+| [`awc-snackbar`](/components/snackbar/) | Per-verdict confirmation. One element, re-`show()`n with a new `message` — never two at once. |
+| [`awc-badge`](/components/badge/) | The pending count, anchored to a `position: relative` wrapper and counting down as verdicts land. |
 
 ## The details that make it production-grade
 
@@ -715,7 +715,7 @@ function submit() {
 - **Keyboard-first review:** the segmented set is already three tab stops with
   arrow-key selection; add a `keydown` shortcut layer (A/E/R) on the card for
   high-volume queues.
-- **Circular confidence:** in a denser layout, `md-meter variant="circular"
+- **Circular confidence:** in a denser layout, `awc-meter variant="circular"
   size="56" show-value` turns the reading into a compact ring beside the
   excerpt instead of a full-width bar.
 
@@ -724,8 +724,8 @@ function submit() {
 - Recipe: [Two-factor verification](/recipes/two-factor-verification/) —
   another single-decision screen with verification states and snackbar-style
   feedback patterns.
-- Component manuals: [`md-split-button`](/components/split-button/) for the
-  menu-sync contract, [`md-meter`](/components/meter/) for formatting and
+- Component manuals: [`awc-split-button`](/components/split-button/) for the
+  menu-sync contract, [`awc-meter`](/components/meter/) for formatting and
   threshold-color guidance, and
-  [`md-segmented-button`](/components/segmented-button/) for the selection
+  [`awc-segmented-button`](/components/segmented-button/) for the selection
   model.

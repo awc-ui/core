@@ -1,7 +1,7 @@
 <!--
   The mandate the growth assumption comes from. A standalone accordion item —
-  the SFC's single root IS the `md-accordion-item`, so in the DOM it is a
-  direct child of the screen's `md-accordion`, exactly as in the React source.
+  the SFC's single root IS the `awc-accordion-item`, so in the DOM it is a
+  direct child of the screen's `awc-accordion`, exactly as in the React source.
 -->
 <script setup lang="ts">
 import { computed } from 'vue';
@@ -24,7 +24,7 @@ const portfolio = computed(() => getPortfolioFor(props.householdId));
 </script>
 
 <template>
-  <md-accordion-item v-if="household" :headline="t('wealth.panel.mandate')" icon="account_balance">
+  <awc-accordion-item v-if="household" :headline="t('wealth.panel.mandate')" icon="account_balance">
     <div class="row">
       <RiskProfileChip :profile="household.riskProfile" />
       <StrategyChip :strategy="household.strategy" />
@@ -44,5 +44,5 @@ const portfolio = computed(() => getPortfolioFor(props.householdId));
         <DateText :value="household.nextReviewDate" />
       </Fact>
     </dl>
-  </md-accordion-item>
+  </awc-accordion-item>
 </template>

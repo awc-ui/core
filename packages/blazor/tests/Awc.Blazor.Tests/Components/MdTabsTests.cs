@@ -42,7 +42,7 @@ public sealed class MdTabsTests : BunitContext
         Assert.Equal("alpha", child.GetProperty("key").GetString());
         Assert.Equal("Alpha body", child.GetProperty("data").GetProperty("panelText").GetString());
         Assert.Single(result.FindAll("awc-shell"));
-        Assert.Empty(result.FindAll("md-tab"));
+        Assert.Empty(result.FindAll("awc-tab"));
         Assert.Null(typeof(MdTabs).GetCustomAttribute<ExperimentalAttribute>());
         Assert.Null(typeof(MdTab).GetCustomAttribute<ExperimentalAttribute>());
     }

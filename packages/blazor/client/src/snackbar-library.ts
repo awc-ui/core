@@ -63,8 +63,8 @@ export function createSnackbarLibrary(options: LibraryOptions, kind: ReconcileKi
     const snackbar = host as unknown as SnackbarHost;
     const root = host.shadowRoot;
     const announcement = root?.querySelector(".md-snackbar__announcement");
-    const action = root?.querySelector('[part="actions"] md-button');
-    const close = root?.querySelector('[part="close"] md-icon-button');
+    const action = root?.querySelector('[part="actions"] awc-button');
+    const close = root?.querySelector('[part="close"] awc-icon-button');
     return !snackbar.open && typeof snackbar.whenClosed === "function" &&
       announcement?.getAttribute("aria-live") === snackbar.politeness &&
       announcement.getAttribute("role") === (snackbar.politeness === "assertive" ? "alert" : "status") &&

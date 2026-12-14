@@ -10,19 +10,19 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdSwitchCustomEvent } from "@awc-ui/core";
+import type { AwcSwitchCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdSwitch as MdSwitchElement, defineCustomElement as defineMdSwitch } from "@awc-ui/core/dist/components/md-switch.js";
+import { AwcSwitch as AwcSwitchElement, defineCustomElement as defineAwcSwitch } from "@awc-ui/core/dist/components/awc-switch.js";
 
 export type MdSwitchEvents = {
-    onMdInput: EventName<MdSwitchCustomEvent<{ selected: boolean }>>,
-    onMdChange: EventName<MdSwitchCustomEvent<{ selected: boolean }>>,
-    onMdValidityChange: EventName<MdSwitchCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdInput: EventName<AwcSwitchCustomEvent<{ selected: boolean }>>,
+    onMdChange: EventName<AwcSwitchCustomEvent<{ selected: boolean }>>,
+    onMdValidityChange: EventName<AwcSwitchCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdSwitch: StencilReactComponent<MdSwitchElement, MdSwitchEvents, Components.MdSwitch> = /*@__PURE__*/ createComponent<MdSwitchElement, MdSwitchEvents, Components.MdSwitch>({
-    tagName: 'md-switch',
-    elementClass: MdSwitchElement,
+export const MdSwitch: StencilReactComponent<AwcSwitchElement, MdSwitchEvents, Components.AwcSwitch> = /*@__PURE__*/ createComponent<AwcSwitchElement, MdSwitchEvents, Components.AwcSwitch>({
+    tagName: 'awc-switch',
+    elementClass: AwcSwitchElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -30,5 +30,5 @@ export const MdSwitch: StencilReactComponent<MdSwitchElement, MdSwitchEvents, Co
         onMdChange: 'mdChange',
         onMdValidityChange: 'mdValidityChange'
     } as MdSwitchEvents,
-    defineCustomElement: defineMdSwitch
+    defineCustomElement: defineAwcSwitch
 });

@@ -62,7 +62,7 @@ import {
       [title]="t('banking.screen.analytics.title')"
       [subtitle]="t('banking.screen.analytics.subtitle')"
     >
-      <md-chip aside awcCount [value]="totals.monthTransactionCount"></md-chip>
+      <awc-chip aside awcCount [value]="totals.monthTransactionCount"></awc-chip>
 
       <section class="kpi-grid">
         <awc-kpi-tile
@@ -92,7 +92,7 @@ import {
           [hasFoot]="true" [label]="t('banking.kpi.subscriptions')">
           <span value><span awcMoney [value]="totals.subscriptionMonthlyEur"></span></span>
           <span hint>{{ t('banking.common.perMonth') }}</span>
-          <md-chip trailing awcCount [value]="totals.activeSubscriptionCount"></md-chip>
+          <awc-chip trailing awcCount [value]="totals.activeSubscriptionCount"></awc-chip>
         </awc-kpi-tile>
       </section>
 
@@ -109,7 +109,7 @@ import {
             gives values, and every figure is listed below.
           -->
           <awc-chart
-            tag="md-pie-chart"
+            tag="awc-pie-chart"
             chartClass="chart-md"
             [data]="ringData"
             [valueFormatter]="formatCompact"
@@ -132,7 +132,7 @@ import {
                different quantities, and a net bar hides a month where both
                doubled. -->
           <awc-chart
-            tag="md-bar-chart"
+            tag="awc-bar-chart"
             chartClass="chart-md"
             [series]="flowSeriesProp"
             [xAxis]="flowAxis"
@@ -146,32 +146,32 @@ import {
 
       <awc-panel [title]="t('banking.panel.budgets')" [subtitle]="t('banking.common.thisMonth')">
         @if (totals.budgetOverCount > 0) {
-          <md-chip
+          <awc-chip
             actions
             variant="assist"
             appearance="outlined"
             color="error"
             [attr.label]="String(totals.budgetOverCount)"
             icon="warning"
-          ></md-chip>
+          ></awc-chip>
         }
 
         <div class="grid-2">
           @for (budget of budgets; track budget.category) {
-            <md-card variant="outlined" full-width class="surface-card">
+            <awc-card variant="outlined" full-width class="surface-card">
               <div class="budget-row">
                 <div class="budget-row__head">
-                  <md-chip
+                  <awc-chip
                     awcChip
                     [labelKey]="budget.categoryKey"
                     [color]="categoryColour(budget.category)"
                     [icon]="categoryGlyph(budget.category)"
-                  ></md-chip>
-                  <md-chip
+                  ></awc-chip>
+                  <awc-chip
                     awcChip
                     [labelKey]="budget.statusKey"
                     [color]="budgetColour(budget.status)"
-                  ></md-chip>
+                  ></awc-chip>
                 </div>
                 <awc-budget-meter [fraction]="budget.usedPct" [status]="budget.status" />
                 <div class="budget-row__foot">
@@ -184,9 +184,9 @@ import {
                 <!-- The trend separates "over for the first time in a year"
                      from "over every month", which the number cannot say.
                      [color], not [attr.color]: an attribute on the wrapper
-                     stays on the wrapper and never reaches the md-sparkline
+                     stays on the wrapper and never reaches the awc-sparkline
                      inside it. -->
-                <awc-sparkline
+                <awc-showcase-sparkline
                   [data]="budget.trend"
                   [labels]="monthLabels"
                   [valueFormatter]="formatCompact"
@@ -196,7 +196,7 @@ import {
                   height="34px"
                 />
               </div>
-            </md-card>
+            </awc-card>
           }
         </div>
 
@@ -204,29 +204,29 @@ import {
           <div class="row">
             <span class="muted">{{ t('banking.action.setBudget') }}</span>
             @for (row of uncapped; track row.category) {
-              <md-chip
+              <awc-chip
                 awcChip
                 [labelKey]="row.categoryKey"
                 [color]="categoryColour(row.category)"
                 [icon]="categoryGlyph(row.category)"
-              ></md-chip>
+              ></awc-chip>
             }
           </div>
         }
       </awc-panel>
 
       <awc-panel [title]="t('banking.panel.byMerchant')">
-        <md-chip actions awcCount [value]="merchants.length"></md-chip>
+        <awc-chip actions awcCount [value]="merchants.length"></awc-chip>
         @if (merchants.length === 0) {
           <awc-empty-state [message]="t('banking.empty.transactions')" />
         } @else {
-          <md-list
+          <awc-list
             [attr.label]="t('banking.panel.byMerchant')"
             interaction-mode="multi-action"
             list-style="segmented"
           >
             @for (merchant of merchants; track merchant.merchantId) {
-              <md-list-item
+              <awc-list-item
                 [attr.headline]="merchant.name"
                 [attr.overline]="t(merchant.categoryKey)"
                 [attr.supporting-text]="
@@ -235,12 +235,12 @@ import {
                 lines="3"
               >
                 <span slot="leading">
-                  <md-avatar [attr.initials]="merchant.initials" size="small"></md-avatar>
+                  <awc-avatar [attr.initials]="merchant.initials" size="small"></awc-avatar>
                 </span>
                 <span slot="trailing"><span awcMoney [value]="merchant.amountEur"></span></span>
-              </md-list-item>
+              </awc-list-item>
             }
-          </md-list>
+          </awc-list>
         }
       </awc-panel>
     </awc-screen>

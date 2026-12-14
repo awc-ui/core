@@ -4,7 +4,7 @@ import { ValueAccessor } from './ssr-value-accessor';
 
 /** Angular reset() writes null; a multi-select's empty value must remain an array. */
 @Directive({
-  selector: 'md-multi-select',
+  selector: 'awc-multi-select',
   host: { '(mdChange)': 'handleChangeEvent($event.target.value)' },
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: MultiSelectValueAccessor, multi: true }],
   standalone: true,

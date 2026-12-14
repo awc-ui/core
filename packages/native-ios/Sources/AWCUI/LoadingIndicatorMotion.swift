@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Exact corresponding vertices and rounded offsets from md-loading-indicator.css.
+/// Exact corresponding vertices and rounded offsets from awc-loading-indicator.css.
 /// The final frame repeats the first polygon after three full rotations.
 struct AWCNativeLoadingMotion {
     static let duration=4.55

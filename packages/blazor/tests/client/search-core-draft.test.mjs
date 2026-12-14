@@ -37,14 +37,14 @@ test("Core-first recovered Search admits its pending debounced query once, then 
     './client/src/search-library.ts', './client/src/catalog-startup.ts',
   ]);
   const { applyWithoutInteractionMotion } = await import('../../../core/interaction-motion.mjs');
-  const coreUrl = new URL('../../../core/dist/components/md-search.js', import.meta.url);
+  const coreUrl = new URL('../../../core/dist/components/awc-search.js', import.meta.url);
   await import(coreUrl.href);
-  t.diagnostic(`Core md-search.js SHA-256 ${createHash('sha256').update(readFileSync(coreUrl)).digest('hex')}`);
+  t.diagnostic(`Core awc-search.js SHA-256 ${createHash('sha256').update(readFileSync(coreUrl)).digest('hex')}`);
   const shell = window.document.createElement('awc-shell');
-  shell.setAttribute('data-awc-kind', 'md-search');
+  shell.setAttribute('data-awc-kind', 'awc-search');
   shell.setAttribute('data-awc-mode', 'shell');
   shell.setAttribute('data-awc-id', id);
-  const host = window.document.createElement('md-search');
+  const host = window.document.createElement('awc-search');
   host.value = 'Initial';
   host.debounce = 400;
   host.layout = 'docked';
@@ -74,7 +74,7 @@ test("Core-first recovered Search admits its pending debounced query once, then 
       signal.throwIfAborted();
       assert.equal(applyWithoutInteractionMotion(host, apply), true);
     } },
-  }, { tag: 'md-search', properties: {}, falsy: {}, reserved: { classes: [], attributes: [], declarations: [] } });
+  }, { tag: 'awc-search', properties: {}, falsy: {}, reserved: { classes: [], attributes: [], declarations: [] } });
   library.connect(id, channel, { async invokeMethodAsync(_method, json) { messages.push({ ...JSON.parse(json), attached }); return null; } },
     JSON.stringify({ type: 'connected', stateVersion: 1, environment: 'Production', verbosity: 'none' }), 'server');
   library.receive(id, channel, { type: 'snapshot', stateVersion: 2, generation: 0, revision: 0, presentation: {} });

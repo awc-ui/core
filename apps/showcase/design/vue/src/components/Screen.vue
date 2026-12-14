@@ -25,14 +25,14 @@ const navigate = (
 </script>
 <template>
   <div class="shell__trail">
-    <md-breadcrumbs
+    <awc-breadcrumbs
       v-if="crumbs.length"
       :label="t('design.nav.breadcrumb')"
       max-items="4"
       items-before-collapse="1"
       items-after-collapse="2"
       v-awc="{ on: { mdSelect: navigate } }"
-      ><md-breadcrumb-item
+      ><awc-breadcrumb-item
         v-for="(crumb, index) in crumbs"
         :key="index"
         :href="
@@ -42,8 +42,8 @@ const navigate = (
         "
         >{{
           crumb.labelKey ? t(crumb.labelKey) : crumb.label
-        }}</md-breadcrumb-item
-      ></md-breadcrumbs
+        }}</awc-breadcrumb-item
+      ></awc-breadcrumbs
     >
   </div>
   <div class="screen-head">
@@ -56,12 +56,12 @@ const navigate = (
     </div>
   </div>
   <div v-if="$slots.actions" class="screen-toolbar">
-    <md-toolbar
+    <awc-toolbar
       variant="floating"
       color="vibrant"
       :aria-label="t('design.nav.toolbar')"
       ><slot name="actions"
-    /></md-toolbar>
+    /></awc-toolbar>
   </div>
   <div class="screen-stage">
     <div class="screen-body"><slot /></div>

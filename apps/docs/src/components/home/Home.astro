@@ -31,7 +31,7 @@ const resources = [
 
 <link rel="stylesheet" href="/page-loader.css" />
 <dialog id="awc-page-loader" aria-label="AWC UI">
-  <md-loading-indicator label="Loading AWC UI" role="progressbar" aria-label="Loading AWC UI"></md-loading-indicator>
+  <awc-loading-indicator label="Loading AWC UI" role="progressbar" aria-label="Loading AWC UI"></awc-loading-indicator>
 </dialog>
 <script is:inline async src="/page-loader.js"></script>
 
@@ -42,18 +42,18 @@ const resources = [
     <div class="intro">
       <section class="wrap hero-row" aria-labelledby="_top">
         <div class="intro-text">
-          <md-button variant="text" class="ai-invite" href="#ai">
+          <awc-button variant="text" class="ai-invite" href="#ai">
             <span slot="leading-icon"><Icon name="auto_awesome" size={17}/></span>Build any UI with AI<span slot="trailing-icon"><Icon name="chevron_right" size={14}/></span>
-          </md-button>
+          </awc-button>
           <h1 id="_top" data-page-title>One System.<br/><span>Every platform.</span></h1>
           <p>Describe your screen and let your AI assistant build it with Material Design 3. Use AWC UI across six web technologies, including Blazor, plus SwiftUI and Jetpack Compose.</p>
           <div class="hero-actions">
-            <md-button variant="filled" size="md" class="action primary" href={laboratory}>
+            <awc-button variant="filled" size="md" class="action primary" href={laboratory}>
               <span slot="leading-icon"><Icon name="science" size={20}/></span>Open Laboratory<span slot="trailing-icon"><Icon name="arrow_forward" size={18}/></span>
-            </md-button>
-            <md-button variant="outlined" type="button" class="install" aria-label="Copy npm install command" data-copy="npm i @awc-ui/core">
+            </awc-button>
+            <awc-button variant="outlined" type="button" class="install" aria-label="Copy npm install command" data-copy="npm i @awc-ui/core">
               <span slot="leading-icon"><Icon name="terminal"/></span>npm i @awc-ui/core<span slot="trailing-icon"><Icon name="content_copy" size={17}/><Icon name="check" size={17}/></span>
-            </md-button>
+            </awc-button>
           </div>
           <div class="core-benefits">
             <span><Icon name="verified" size={17}/>MIT licensed</span>
@@ -75,12 +75,12 @@ const resources = [
           <div class="section-tag"><Icon name="dashboard"/> Showcase</div>
           <h2 id="showcase-title">Built with AWC UI</h2>
         </div>
-        <md-button variant="text" class="text-link" href={showcases}>View all apps<span slot="trailing-icon"><Icon name="arrow_forward"/></span></md-button>
+        <awc-button variant="text" class="text-link" href={showcases}>View all apps<span slot="trailing-icon"><Icon name="arrow_forward"/></span></awc-button>
       </div>
       <ShowcaseRail />
       <div class="wrap resources">
-        <a href={theme}><md-card variant="outlined" full-width full-height><Icon name="layers" size={25}/><div><h3>Theme editor</h3><p>Choose a seed color and test it on live components.</p></div><Icon name="arrow_forward"/></md-card></a>
-        <a href={ai}><md-card variant="outlined" full-width full-height><Icon name="auto_awesome" size={25}/><div><h3>Build with AI</h3><p>Connect your coding assistant to AWC UI with one command.</p></div><Icon name="arrow_forward"/></md-card></a>
+        <a href={theme}><awc-card variant="outlined" full-width full-height><Icon name="layers" size={25}/><div><h3>Theme editor</h3><p>Choose a seed color and test it on live components.</p></div><Icon name="arrow_forward"/></awc-card></a>
+        <a href={ai}><awc-card variant="outlined" full-width full-height><Icon name="auto_awesome" size={25}/><div><h3>Build with AI</h3><p>Connect your coding assistant to AWC UI with one command.</p></div><Icon name="arrow_forward"/></awc-card></a>
       </div>
     </section>
     <Roadmap />

@@ -44,7 +44,7 @@ build's structure and idioms.
 - **Per-screen CSS** (`trade.css`, `planning.css`, `snackbar.css`) lives in
   `src/lib/screens/` and is imported from the owning screen's script block.
 
-## Idioms (the two things Svelte needs for raw `md-*` tags)
+## Idioms (the two things Svelte needs for raw `awc-*` tags)
 
 - Object/function props (`series`, `nodes`, `items`, `valueFormatter`, …) go
   through the `objectProps` action in `src/lib/elements.ts`.

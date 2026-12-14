@@ -4,7 +4,7 @@ namespace Awc.Blazor.Components;
 
 /// <summary>
 /// **A FAB that fans out into 2–6 related actions.** Anchors to an existing
-/// <c>md-fab</c> by <c>id</c>, morphs that FAB's icon to <c>close</c> while open, and manages
+/// <c>awc-fab</c> by <c>id</c>, morphs that FAB's icon to <c>close</c> while open, and manages
 /// the popup's ARIA wiring, roving focus, and dismissal.
 /// </summary>
 /// <remarks>
@@ -71,7 +71,7 @@ public sealed partial class MdFabMenu : global::Awc.Blazor.Components.MdComponen
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-fab-menu";
+    internal override string InteractiveOnlyTag => "awc-fab-menu";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -106,7 +106,7 @@ public sealed partial class MdFabMenu : global::Awc.Blazor.Components.MdComponen
     };
 }
 
-/// <summary>The values Core accepts for the property <c>placement</c> of <c>md-fab-menu</c>.</summary>
+/// <summary>The values Core accepts for the property <c>placement</c> of <c>awc-fab-menu</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -122,7 +122,7 @@ public enum MdFabMenuPlacement
     Up,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-fab-menu</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-fab-menu</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

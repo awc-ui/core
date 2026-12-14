@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The six public md-split-button appearance hooks. Lengths are native points.
+/// The six public awc-split-button appearance hooks. Lengths are native points.
 public struct AWCSplitButtonAppearance: Equatable, Sendable {
     public let containerColor: String?, labelColor: String?, iconColor: String?, outlineColor: String?
     public let cornerRadius: Double?, iconSize: Double?

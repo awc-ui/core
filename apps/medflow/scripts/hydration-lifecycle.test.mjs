@@ -57,12 +57,12 @@ function fixture(t) {
       this.engine = null;
     }
   }
-  customElements.define("md-chart-probe", ChartProbe);
+  customElements.define("awc-chart-probe", ChartProbe);
   const region = document.getElementById("main");
   region.innerHTML =
-    '<section id="panel"><md-chart-probe></md-chart-probe><input value="Retained note"></section><aside inert>Already inactive</aside>';
+    '<section id="panel"><awc-chart-probe></awc-chart-probe><input value="Retained note"></section><aside inert>Already inactive</aside>';
   const panel = region.firstElementChild;
-  const chart = panel.querySelector("md-chart-probe");
+  const chart = panel.querySelector("awc-chart-probe");
   const aside = region.lastElementChild;
   return { region, panel, chart, aside };
 }

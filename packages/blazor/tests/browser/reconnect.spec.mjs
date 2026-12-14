@@ -84,7 +84,7 @@ scenario('FR-46 a retained Server circuit resumes ordinary edits after the WebSo
     const shell = page.locator('awc-shell[data-awc-ready~="attached"]');
     await expect(shell).toHaveCount(1);
     const controlId = await shell.getAttribute('data-awc-id');
-    const input = shell.locator('md-text-field input');
+    const input = shell.locator('awc-text-field input');
     const model = page.getByTestId('text-model');
     const commits = page.getByTestId('commit-count');
     await input.fill('Before disconnect');
@@ -118,7 +118,7 @@ scenario('FR-46 an expired Server circuit requires confirmation before restoring
     await installReconnectIndicator(page);
     await page.goto(proxy.origin + '/md-text-field-retry/server?behavior=pending');
     const shell = page.locator('awc-shell[data-awc-ready~="attached"]');
-    const input = shell.locator('md-text-field input');
+    const input = shell.locator('awc-text-field input');
     const attempts = page.getByTestId('acceptance-attempts');
     const model = page.getByTestId('value');
     await expect(shell).toHaveCount(1);
@@ -176,7 +176,7 @@ scenario('FR-46 a retained circuit reconciles an admitted edit without restartin
     await installReconnectIndicator(page);
     await page.goto(proxy.origin + '/md-text-field-retry/server?behavior=pending');
     const shell = page.locator('awc-shell[data-awc-ready~="attached"]');
-    const input = shell.locator('md-text-field input');
+    const input = shell.locator('awc-text-field input');
     const attempts = page.getByTestId('acceptance-attempts');
     const model = page.getByTestId('value');
     await expect(shell).toHaveCount(1);
@@ -222,7 +222,7 @@ scenario('FR-46 a retained circuit preserves fresh edits while a notification co
     await installReconnectIndicator(page);
     await page.goto(proxy.origin + '/md-text-field-retry/server?behavior=pending');
     const shell = page.locator('awc-shell[data-awc-ready~="attached"]');
-    const input = shell.locator('md-text-field input');
+    const input = shell.locator('awc-text-field input');
     const attempts = page.getByTestId('acceptance-attempts');
     const model = page.getByTestId('value');
     await expect(shell).toHaveCount(1);
@@ -293,7 +293,7 @@ scenario('FR-46 a retained circuit preserves fresh edits while a notification co
     try {
       if (page && !page.isClosed()) await testInfo.attach('retained-notification-acknowledgement.json', {
         body: JSON.stringify(await page.evaluate(() => {
-          const host = document.querySelector('md-text-field');
+          const host = document.querySelector('awc-text-field');
           const input = host?.shadowRoot?.querySelector('input');
           const hold = window.__awcLatency?.notificationAcknowledgementHolds.get('mdSearch');
           return {
@@ -322,7 +322,7 @@ async function observeInputNotifications(page) {
     const ids = new WeakMap();
     let next = 0;
     for (const name of ['mdInput', 'mdSearch']) document.addEventListener(name, event => {
-      if (event.composedPath()[0]?.localName !== 'md-text-field') return;
+      if (event.composedPath()[0]?.localName !== 'awc-text-field') return;
       if (!ids.has(event)) ids.set(event, ++next);
       events.push({ id: ids.get(event), name, detail: event.detail, at: performance.now() });
     }, true);
@@ -360,7 +360,7 @@ scenario('FR-46 default display resumes accepted edits with a lost input notific
     const circuitStates = await observeCircuitConnections(page);
     await page.goto(proxy.origin + '/md-text-field-binding/server/prerender-on?provider=browser');
     const shell = page.locator('awc-shell[data-awc-ready~="attached"]');
-    const input = shell.locator('md-text-field input');
+    const input = shell.locator('awc-text-field input');
     const model = page.getByTestId('text-model');
     const commits = page.getByTestId('commit-count');
     await expect(shell).toHaveCount(1);
@@ -430,7 +430,7 @@ scenario('FR-46 default display resumes accepted edits with a lost input notific
     try {
       if (page && !page.isClosed()) await testInfo.attach('accepted-edit-notification-reconnect.json', {
         body: JSON.stringify({ webSocketConnections: proxy.connections(), ...await page.evaluate(() => {
-          const host = document.querySelector('md-text-field');
+          const host = document.querySelector('awc-text-field');
           const input = host?.shadowRoot?.querySelector('input');
           const hold = window.__awcLatency?.notificationAcknowledgementHolds.get('mdInput');
           return {
@@ -478,7 +478,7 @@ scenario('FR-46 default display preserves a pending edit with a lost notificatio
     const circuitStates = await observeCircuitConnections(page);
     await page.goto(proxy.origin + '/md-text-field-retry/server?behavior=pending');
     const shell = page.locator('awc-shell[data-awc-ready~="attached"]');
-    const input = shell.locator('md-text-field input');
+    const input = shell.locator('awc-text-field input');
     const attempts = page.getByTestId('acceptance-attempts');
     const model = page.getByTestId('value');
     await expect(shell).toHaveCount(1);
@@ -554,7 +554,7 @@ scenario('FR-46 default display preserves a pending edit with a lost notificatio
     try {
       if (page && !page.isClosed()) await testInfo.attach('default-display-pending-notification.json', {
         body: JSON.stringify(await page.evaluate(() => {
-          const host = document.querySelector('md-text-field');
+          const host = document.querySelector('awc-text-field');
           const input = host?.shadowRoot?.querySelector('input');
           const hold = window.__awcLatency?.notificationAcknowledgementHolds.get('mdSearch');
           return {
@@ -592,7 +592,7 @@ scenario('FR-46 default display reconciles a lost accepted edit completion befor
     const circuitStates = await observeCircuitConnections(page);
     await page.goto(proxy.origin + '/md-text-field-binding/server/prerender-on?provider=browser');
     const shell = page.locator('awc-shell[data-awc-ready~="attached"]');
-    const input = shell.locator('md-text-field input');
+    const input = shell.locator('awc-text-field input');
     const model = page.getByTestId('text-model');
     const commits = page.getByTestId('commit-count');
     await expect(shell).toHaveCount(1);
@@ -665,7 +665,7 @@ scenario('FR-46 default display reconciles a lost accepted edit completion befor
     try {
       if (page && !page.isClosed()) await testInfo.attach('accepted-edit-completion-reconnect.json', {
         body: JSON.stringify({ webSocketConnections: proxy.connections(), ...await page.evaluate(() => {
-          const host = document.querySelector('md-text-field');
+          const host = document.querySelector('awc-text-field');
           const input = host?.shadowRoot?.querySelector('input');
           const hold = window.__awcLatency?.acknowledgementHolds.get('Before disconnect');
           return {

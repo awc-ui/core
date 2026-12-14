@@ -11,7 +11,7 @@ describe('flip util', () => {
   beforeEach(() => {
     container = document.createElement('div');
     for (let i = 0; i < 3; i++) {
-      const row = document.createElement('md-table-row');
+      const row = document.createElement('awc-table-row');
       row.dataset.idx = String(i);
       container.appendChild(row);
     }
@@ -36,7 +36,7 @@ describe('flip util', () => {
     const mutate = jest.fn(() => container.appendChild(container.firstElementChild!));
     flipRows(container, mutate);
     expect(mutate).toHaveBeenCalledTimes(1);
-    container.querySelectorAll('md-table-row').forEach((el) => {
+    container.querySelectorAll('awc-table-row').forEach((el) => {
       expect((el as HTMLElement).style.transition).toBe('');
       expect((el as HTMLElement).style.transform).toBe('');
     });
@@ -65,7 +65,7 @@ describe('flip util', () => {
 
   it('animates movers with transform-only inline styles (mocked rects)', () => {
     setReducedMotion(false);
-    const rows = Array.from(container.querySelectorAll('md-table-row')) as HTMLElement[];
+    const rows = Array.from(container.querySelectorAll('awc-table-row')) as HTMLElement[];
     // First pass: rows at y = 0 / 52 / 104.
     let phase = 0;
     rows.forEach((el, i) => {
@@ -98,7 +98,7 @@ describe('flip util', () => {
   // ── Cleanup paths (audit: previously unasserted) ────────────────────────
 
   const mockSwap = () => {
-    const rows = Array.from(container.querySelectorAll('md-table-row')) as HTMLElement[];
+    const rows = Array.from(container.querySelectorAll('awc-table-row')) as HTMLElement[];
     let phase = 0;
     rows.forEach((el, i) => {
       jest.spyOn(el, 'getBoundingClientRect').mockImplementation(

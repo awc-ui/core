@@ -53,16 +53,16 @@ try {
   const { document } = new JSDOM(result.html).window;
   const shadow = tag => document.querySelector(`${tag} > template`).content;
   const selection = tag => JSON.parse(document.querySelector(tag).getAttribute('data-awc-initial-values'));
-  assert.deepEqual([...document.querySelectorAll('md-tab')].map(tab => tab.getAttribute('aria-selected')), ['false', 'true']);
-  assert.deepEqual([...shadow('md-slider').querySelectorAll('input')].map(input => input.getAttribute('aria-valuenow')), ['10', '65']);
-  assert.equal(document.querySelector('md-checkbox').getAttribute('aria-checked'), 'true');
-  assert.match(shadow('md-checkbox').textContent, /Needs attention/);
-  assert.deepEqual(selection('md-multi-select'), firstValues);
-  assert.deepEqual(selection('md-autocomplete'), secondValues);
-  const chipLabels = tag => [...shadow(tag).querySelectorAll('md-chip')].map(chip =>
+  assert.deepEqual([...document.querySelectorAll('awc-tab')].map(tab => tab.getAttribute('aria-selected')), ['false', 'true']);
+  assert.deepEqual([...shadow('awc-slider').querySelectorAll('input')].map(input => input.getAttribute('aria-valuenow')), ['10', '65']);
+  assert.equal(document.querySelector('awc-checkbox').getAttribute('aria-checked'), 'true');
+  assert.match(shadow('awc-checkbox').textContent, /Needs attention/);
+  assert.deepEqual(selection('awc-multi-select'), firstValues);
+  assert.deepEqual(selection('awc-autocomplete'), secondValues);
+  const chipLabels = tag => [...shadow(tag).querySelectorAll('awc-chip')].map(chip =>
     chip.querySelector('template').content.querySelector('[part="label"]').textContent.trim());
-  assert.deepEqual(chipLabels('md-multi-select'), ['Disabled choice', 'Available']);
-  assert.deepEqual(chipLabels('md-autocomplete'), ['Available', 'Disabled choice']);
+  assert.deepEqual(chipLabels('awc-multi-select'), ['Disabled choice', 'Available']);
+  assert.deepEqual(chipLabels('awc-autocomplete'), ['Available', 'Disabled choice']);
   console.log('Vue SSR: actual Stencil attribute aliases, scalar form state, and structured selections survived server rendering.');
 } finally {
   await rm(out, { recursive: true, force: true });

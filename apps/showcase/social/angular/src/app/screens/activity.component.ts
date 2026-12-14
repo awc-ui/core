@@ -61,9 +61,9 @@ import {
         <awc-count aside [value]="unread" />
       }
       @if (unread > 0) {
-        <md-button actions variant="text" size="sm" icon="done_all" (mdClick)="allRead = true">
+        <awc-button actions variant="text" size="sm" icon="done_all" (mdClick)="allRead = true">
           {{ t('social.action.markAllRead') }}
-        </md-button>
+        </awc-button>
       }
       <awc-panel-skeleton skeleton height="560px" [lines]="10" />
 
@@ -73,13 +73,13 @@ import {
         @for (group of groups; track group.bucket) {
           <awc-panel [title]="t(group.labelKey)">
             <awc-count actions [value]="group.rows.length" />
-            <md-list
+            <awc-list
               [attr.label]="t(group.labelKey)"
               interaction-mode="multi-action"
               list-style="segmented"
             >
               @for (row of group.rows; track row.activity.id) {
-                <md-list-item
+                <awc-list-item
                   [attr.data-unread]="!row.activity.read && !allRead ? '' : null"
                   [attr.headline]="
                     t('social.activity.' + row.activity.kind, { name: row.actor.displayName })
@@ -88,7 +88,7 @@ import {
                   lines="2"
                 >
                   <span slot="leading" class="activity-leading">
-                    <awc-avatar [person]="row.actor" size="small" />
+                    <awc-showcase-avatar [person]="row.actor" size="small" />
                     <awc-activity-icon [kind]="row.activity.kind" />
                   </span>
                   <span slot="trailing" class="activity-trailing">
@@ -101,9 +101,9 @@ import {
                       </a>
                     }
                   </span>
-                </md-list-item>
+                </awc-list-item>
               }
-            </md-list>
+            </awc-list>
           </awc-panel>
         }
       }

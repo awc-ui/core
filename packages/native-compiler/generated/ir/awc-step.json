@@ -1,0 +1,642 @@
+{
+  "tag": "awc-step",
+  "className": "MdStep",
+  "properties": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value",
+      "optional": false,
+      "description": "Stable step key when the parent controls its active step by key."
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "label",
+      "optional": false,
+      "description": "Step caption (\"Account info\", \"Shipping\", …)."
+    },
+    {
+      "name": "description",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "description",
+      "optional": false,
+      "description": "Supporting text beneath the label."
+    },
+    {
+      "name": "completed",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "completed",
+      "optional": false,
+      "description": "Whether this step is completed (shows a check / fills its connector)."
+    },
+    {
+      "name": "active",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "active",
+      "optional": false,
+      "description": "Whether this step is the active one. Usually managed by the parent."
+    },
+    {
+      "name": "error",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "error",
+      "optional": false,
+      "description": "Whether this step is in an error state."
+    },
+    {
+      "name": "errorText",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "error-text",
+      "optional": false,
+      "description": "Error message shown beneath the label (overrides `description` on error)."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": "Manually disable the step (parent's `mode=\"linear\"` also gates reachability)."
+    },
+    {
+      "name": "optional",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "optional",
+      "optional": false,
+      "description": "Mark the step optional — shows an \"Optional\" caption and may be skipped."
+    },
+    {
+      "name": "editable",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "editable",
+      "optional": false,
+      "description": "Editable: a completed step shows an edit (pencil) affordance, and — with\n`auto-complete` on — revisiting it preserves downstream completion\n(review/edit in place). Revisiting a non-editable step restarts progress\nfrom there."
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "icon",
+      "optional": false,
+      "description": "Override the indicator glyph (Material Symbols name), e.g. \"lock\"."
+    },
+    {
+      "name": "completedIcon",
+      "type": "string",
+      "default": "'check'",
+      "defaultValue": "check",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "completed-icon",
+      "optional": false,
+      "description": "Glyph shown when completed (Material Symbols name)."
+    },
+    {
+      "name": "errorIcon",
+      "type": "string",
+      "default": "'priority_high'",
+      "defaultValue": "priority_high",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "error-icon",
+      "optional": false,
+      "description": "Glyph shown when in error (Material Symbols name)."
+    },
+    {
+      "name": "accessibleName",
+      "type": "string",
+      "default": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "accessible-name",
+      "optional": true,
+      "description": "Full override for the announced accessible name (i18n escape hatch)."
+    },
+    {
+      "name": "hideActions",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "hide-actions",
+      "optional": false,
+      "description": "Hide the built-in Back / Continue actions in the vertical content panel."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "hasSlottedContent",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "enteringGlyph",
+      "type": "'completed' | 'error'",
+      "initializer": ""
+    },
+    {
+      "name": "pulsingError",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "animatePanel",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdStepClick",
+      "detail": "{ index: number }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": false
+    },
+    {
+      "name": "mdStepNext",
+      "detail": "{ index: number }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": false
+    },
+    {
+      "name": "mdStepBack",
+      "detail": "{ index: number }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": false
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": ""
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "bubble"
+    },
+    {
+      "name": "dot"
+    },
+    {
+      "name": "connector connector-leading"
+    },
+    {
+      "name": "inner"
+    },
+    {
+      "name": "indicator"
+    },
+    {
+      "name": "state-layer"
+    },
+    {
+      "name": "text"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "optional"
+    },
+    {
+      "name": "description"
+    },
+    {
+      "name": "connector connector-trailing"
+    },
+    {
+      "name": "content"
+    },
+    {
+      "name": "actions"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-step-indicator-size",
+      "description": "Bubble diameter (32px; 28px compact)"
+    },
+    {
+      "name": "--md-step-indicator-ring",
+      "description": "Hover / ripple ring thickness around the"
+    },
+    {
+      "name": "--md-step-indicator-color",
+      "description": "Pending bubble background"
+    },
+    {
+      "name": "--md-step-indicator-text",
+      "description": "Pending bubble text"
+    },
+    {
+      "name": "--md-step-active-color",
+      "description": "Active bubble background"
+    },
+    {
+      "name": "--md-step-active-text",
+      "description": "Active bubble text"
+    },
+    {
+      "name": "--md-step-active-halo-color",
+      "description": "Soft halo around the active bubble"
+    },
+    {
+      "name": "--md-step-completed-color",
+      "description": "Completed bubble background"
+    },
+    {
+      "name": "--md-step-completed-text",
+      "description": "Completed bubble text"
+    },
+    {
+      "name": "--md-step-error-color",
+      "description": "Error bubble background"
+    },
+    {
+      "name": "--md-step-error-text",
+      "description": "Error bubble text"
+    },
+    {
+      "name": "--md-step-connector-color",
+      "description": "Inactive connector track"
+    },
+    {
+      "name": "--md-step-connector-filled-color",
+      "description": "Filled connector"
+    },
+    {
+      "name": "--md-step-connector-thickness",
+      "description": "Connector thickness (4px)"
+    },
+    {
+      "name": "--md-step-connector-duration",
+      "description": "Connector fill duration"
+    },
+    {
+      "name": "--md-step-label-color",
+      "description": "Resting label colour"
+    },
+    {
+      "name": "--md-step-label-active-color",
+      "description": "Active label colour"
+    },
+    {
+      "name": "--md-step-description-color",
+      "description": "Supporting / optional caption colour"
+    },
+    {
+      "name": "--md-step-state-layer-color",
+      "description": "Hover / focus / press overlay"
+    },
+    {
+      "name": "--md-step-expand-duration",
+      "description": "Vertical panel expand duration"
+    },
+    {
+      "name": "--md-step-collapse-duration",
+      "description": "Vertical panel collapse duration"
+    },
+    {
+      "name": "--md-step-idx"
+    },
+    {
+      "name": "--md-step-panel-padding-block-start"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-step': true,\n          'md-step--prerendered': this.prerendered,\n          [`md-step--${this.orientation}`]: true,\n          [`md-step--indicator-${this.indicatorKind}`]: true,\n          'md-step--active': this.active,\n          'md-step--completed': this.completed,\n          'md-step--error': this.error,\n          'md-step--optional': this.optional,\n          'md-step--editable': this.editable,\n          'md-step--disabled': disabled,\n          'md-step--readonly': readonly,\n          'md-step--first': isFirst,\n          'md-step--last': isLast,\n          'md-step--panel-step': panelStep,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "panelStep ? undefined : 'listitem'"
+      },
+      {
+        "name": "aria-current",
+        "value": "this.active ? 'step' : undefined"
+      },
+      {
+        "name": "aria-disabled",
+        "value": "disabled ? 'true' : undefined"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "panelStep ? <div class=\"md-step__header\" role=\"listitem\">{headerNodes}</div> : headerNodes"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "renderPanel && (\n          <div\n            id=\"md-step-panel\"\n            class={{\n              'md-step__content': true,\n              'md-step__content--open': this.active,\n              'md-step__content--lazy': lazy,\n              'md-step__content--entering': lazy && this.active && this.animatePanel,\n            }}\n            part=\"content\"\n            onAnimationEnd={this.onPanelAnimationDone}\n            on-animationcancel={this.onPanelAnimationDone}\n            role=\"region\"\n            aria-label={this.label || this.composeA11yLabel()}\n          >\n            <div class=\"md-step__content-sizer\">\n              <div class=\"md-step__content-inner\">\n                <slot></slot>\n                {navActions && isVertical && (\n                  <div class=\"md-step__actions\" part=\"actions\">\n                    <awc-button variant=\"text\" size=\"sm\" disabled={isFirst || loading} onClick={this.emitBack}>\n                      {this.attr('data-back-label', 'Back')}\n                    </awc-button>\n                    <awc-button\n                      variant=\"filled\"\n                      size=\"sm\"\n                      loading={loading}\n                      disabled={nextDisabled || loading}\n                      onClick={this.emitNext}\n                    >\n                      {isLast ? this.attr('data-finish-label', 'Finish') : this.attr('data-next-label', 'Continue')}\n                    </awc-button>\n                  </div>\n                )}\n              </div>\n            </div>\n          </div>\n        )"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_OBSERVER",
+      "severity": "warning",
+      "message": "DOM mutation observation has no direct native counterpart.",
+      "line": 136
+    },
+    {
+      "code": "DOM_MUTATION",
+      "severity": "warning",
+      "message": "classList depends on browser semantics and requires a native adapter.",
+      "line": 517
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 55
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-step/awc-step.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "4937c62bbcd4ffc8da2c027d41bffef4b9ee75d163e9143efbc71c04bef5fa6d"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Step",
+  "category": "Navigation",
+  "parent": "awc-stepper",
+  "description": "One step inside an awc-stepper. An indicator (number, dot, check, pencil or error glyph), a label, an optional supporting line, and — where the layout calls for it — the step's own content panel.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-step.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-step/awc-step.tsx",
+    "css": "packages/core/src/components/awc-step/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "label",
+        "description",
+        "completed",
+        "active",
+        "error",
+        "errorText",
+        "disabled",
+        "optional",
+        "editable",
+        "icon",
+        "completedIcon",
+        "errorIcon",
+        "accessibleName",
+        "hideActions",
+        "density"
+      ],
+      "events": [
+        "mdStepClick",
+        "mdStepNext",
+        "mdStepBack"
+      ],
+      "methods": [],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [
+        "value"
+      ],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Rendered by its stepper: the header control (a button named like the source, disabled when unreachable, expanded / collapsed with a panel), its panel and actions are the stepper's own layout, so the authored order is the keyboard order. A step's own style hooks apply to that step.",
+        "Standalone (no stepper) it renders like the source with its data-* defaults (first, horizontal, shared panel) and its own active.",
+        "Parts: typed part appearances (.awcStepPartAppearance(_:part:) / AWCStepPartAppearanceScope) — bubble / dot colour and corner radius (winning over the state colours), label / optional / description colour and text metrics (font size / weight / line height, letter spacing), connector colour, state-layer colour, content background and padding (outside the grid track), actions gap (Mac Chrome ::part cases, web-paint-extra2).",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Chrome 153: paint (142 cases + per-step hooks and step density), the state / motion replays per frame (20 runs, plain and reduced motion) with the md* events, the announcements and the keyframe animations each step starts."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "bubble",
+        "dot",
+        "state-layer",
+        "label",
+        "optional",
+        "description",
+        "connector",
+        "connector-trailing",
+        "content",
+        "actions"
+      ],
+      "appearance": {
+        "api": ".awcStepperAppearance(AWCStepperAppearance)",
+        "fields": [
+          "indicatorSize",
+          "indicatorRing",
+          "indicatorColor",
+          "indicatorText",
+          "activeColor",
+          "activeText",
+          "activeHaloColor",
+          "completedColor",
+          "completedText",
+          "errorColor",
+          "errorText",
+          "connectorColor",
+          "connectorFilledColor",
+          "connectorThickness",
+          "labelColor",
+          "labelActiveColor",
+          "descriptionColor",
+          "stateLayerColor",
+          "panelPaddingBlockStart",
+          "connectorDuration",
+          "expandDuration",
+          "collapseDuration"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "label",
+        "description",
+        "completed",
+        "active",
+        "error",
+        "errorText",
+        "disabled",
+        "optional",
+        "editable",
+        "icon",
+        "completedIcon",
+        "errorIcon",
+        "accessibleName",
+        "hideActions",
+        "density"
+      ],
+      "events": [
+        "mdStepClick",
+        "mdStepNext",
+        "mdStepBack"
+      ],
+      "methods": [],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [
+        "value"
+      ],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Rendered by its stepper: the header control (a button named like the source, disabled when unreachable, expanded / collapsed with a panel), its panel and actions are the stepper's own layout, so the authored order is the keyboard order. A step's own style hooks apply to that step.",
+        "Standalone (no stepper) it renders like the source with its data-* defaults (first, horizontal, shared panel) and its own active.",
+        "Parts: typed part appearances (.awcStepPartAppearance(_:part:) / AWCStepPartAppearanceScope) — bubble / dot colour and corner radius (winning over the state colours), label / optional / description colour and text metrics (font size / weight / line height, letter spacing), connector colour, state-layer colour, content background and padding (outside the grid track), actions gap (Mac Chrome ::part cases, web-paint-extra2).",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Chrome 153: paint (142 cases + per-step hooks and step density), the state / motion replays per frame (20 runs, plain and reduced motion) with the md* events, the announcements and the keyframe animations each step starts."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "bubble",
+        "dot",
+        "state-layer",
+        "label",
+        "optional",
+        "description",
+        "connector",
+        "connector-trailing",
+        "content",
+        "actions"
+      ],
+      "appearance": {
+        "api": "AWCStepperAppearanceScope(AWCStepperAppearance)",
+        "fields": [
+          "indicatorSize",
+          "indicatorRing",
+          "indicatorColor",
+          "indicatorText",
+          "activeColor",
+          "activeText",
+          "activeHaloColor",
+          "completedColor",
+          "completedText",
+          "errorColor",
+          "errorText",
+          "connectorColor",
+          "connectorFilledColor",
+          "connectorThickness",
+          "labelColor",
+          "labelActiveColor",
+          "descriptionColor",
+          "stateLayerColor",
+          "panelPaddingBlockStart",
+          "connectorDuration",
+          "expandDuration",
+          "collapseDuration"
+        ]
+      }
+    }
+  }
+}

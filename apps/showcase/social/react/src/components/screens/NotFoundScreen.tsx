@@ -22,13 +22,13 @@ export function NotFoundScreen() {
           matched nothing, so there is no parent to name — and a lone underlined
           hyperlink under an empty state reads as a stray. */}
       <div className="row">
-        <md-button
+        <awc-button
           variant="tonal"
           icon="arrow_back"
           onClick={() => router.push(route.feed())}
         >
           {t('social.nav.feed')}
-        </md-button>
+        </awc-button>
       </div>
     </Screen>
   );

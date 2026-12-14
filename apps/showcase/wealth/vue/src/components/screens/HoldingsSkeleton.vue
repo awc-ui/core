@@ -15,7 +15,7 @@
 
     .kpi-grid      four tiles          152px
     .stack         the filter bar      108px  (field row + filter-chip row)
-    md-tabs        two tabs             48px
+    awc-tabs        two tabs             48px
     the table                          840px
     .grid-3        three panels        268px
     the panel      concentration       498px
@@ -52,7 +52,7 @@ defineProps<{ label: string }>();
   <!--
     THE FILTER BAR, AS FIVE FIELDS AND A CHIP ROW — not two solid slabs. The
     `.stack` is 56 + 12 + 40 = 108, the real bar's own two rows measured on it:
-    the field row is 56 because `md-search` is 56, and the chip row is the
+    the field row is 56 because `awc-search` is 56, and the chip row is the
     reservation `HoldingsFilters` holds so that picking a filter never pushes
     the table down.
   -->
@@ -67,7 +67,7 @@ defineProps<{ label: string }>();
 
     <!--
       THE CHIP ROW IS A RESERVATION, and the pills say what it reserves. Three
-      of them rather than a bar: the row holds `md-chip variant="input"` tokens
+      of them rather than a bar: the row holds `awc-chip variant="input"` tokens
       at 32px with an 8px corner, so three short pills read as "your filters
       will appear here" where a 662px slab read as content about to land.
     -->

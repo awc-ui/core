@@ -23,7 +23,7 @@
 <!-- The component closes itself on the timeout and on the dismiss button; this
      listens so the screen's own state follows, or the next identical message
      would set `open` to a value it already has and never re-open. -->
-<md-snackbar
+<awc-snackbar
   on:mdClose={() => dispatch('close')}
   class="app-snackbar"
   position="bottom"
@@ -32,4 +32,4 @@
   open={message !== null || undefined}
   message={text}
   dismiss-label={$t('social.action.close')}
-></md-snackbar>
+></awc-snackbar>

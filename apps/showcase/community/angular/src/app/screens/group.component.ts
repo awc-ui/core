@@ -80,11 +80,11 @@ import { ShowcaseComponent } from '../lib/screen.base';
                   {{ membersWord }}
                 </span>
                 @if (action) {
-                  <md-button
+                  <awc-button
                     [attr.variant]="action.variant"
                     [attr.icon]="action.icon"
                     (mdClick)="press()"
-                    >{{ t(action.labelKey) }}</md-button
+                    >{{ t(action.labelKey) }}</awc-button
                   >
                 }
               </div>
@@ -129,7 +129,7 @@ import { ShowcaseComponent } from '../lib/screen.base';
                 <div class="rail-block">
                   @for (person of summary.contributors; track person.id) {
                     <a class="rail-row" [routerLink]="appPath(route.person(person.handle))">
-                      <awc-avatar [person]="person" size="small"></awc-avatar>
+                      <awc-showcase-avatar [person]="person" size="small"></awc-showcase-avatar>
                       <span class="rail-row__text">
                         <span class="rail-row__name">{{ person.displayName }}</span>
                       </span>
@@ -141,7 +141,7 @@ import { ShowcaseComponent } from '../lib/screen.base';
           </aside>
         </div>
 
-        <awc-snackbar [message]="message" [onClose]="close"></awc-snackbar>
+        <awc-showcase-snackbar [message]="message" [onClose]="close"></awc-showcase-snackbar>
       </awc-screen>
     }
   `,

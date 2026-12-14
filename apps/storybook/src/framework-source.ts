@@ -10,7 +10,7 @@
 export type Framework = 'html' | 'react' | 'vue' | 'angular' | 'svelte';
 
 const pascal = (tag: string) =>
-  tag.replace(/(^|-)([a-z0-9])/g, (_m, _d, c: string) => c.toUpperCase());
+  tag.replace(/^awc-/, 'md-').replace(/(^|-)([a-z0-9])/g, (_m, _d, c: string) => c.toUpperCase());
 const camel = (s: string) => s.replace(/-([a-z])/g, (_m, c: string) => c.toUpperCase());
 
 const isCustom = (tag: string) => tag.includes('-');
@@ -120,7 +120,7 @@ export function toFramework(htmlSource: string, fw: Framework): string {
       .join('\n');
     if (!body) return htmlSource;
 
-    const customTags = [...new Set([...htmlSource.matchAll(/<(md-[a-z0-9-]+)/g)].map((m) => m[1]))];
+    const customTags = [...new Set([...htmlSource.matchAll(/<(awc-[a-z0-9-]+)/g)].map((m) => m[1]))];
     const header = customTags.length ? IMPORT[fw](customTags) : '';
 
     if (fw === 'react') return `${header}export default () => (\n${body.replace(/^/gm, '  ')}\n);`;

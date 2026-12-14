@@ -20,29 +20,29 @@
 </script>
 
 <div class="post-actions">
-  <md-icon-button
+  <awc-icon-button
     on:mdClick={() => dispatch('like')}
     class="post-actions__like"
     icon={liked ? 'favorite' : 'favorite_border'}
     color={liked ? 'error' : undefined}
     data-on={liked ? '' : undefined}
     aria-label={$t(liked ? 'social.action.unlike' : 'social.action.like')}
-  ></md-icon-button>
-  <md-icon-button
+  ></awc-icon-button>
+  <awc-icon-button
     on:mdClick={() => dispatch('comment')}
     icon="mode_comment"
     aria-label={$t('social.action.comment')}
-  ></md-icon-button>
-  <md-icon-button
+  ></awc-icon-button>
+  <awc-icon-button
     on:mdClick={() => dispatch('share')}
     icon="send"
     aria-label={$t('social.action.share')}
-  ></md-icon-button>
+  ></awc-icon-button>
   <span class="post-actions__spacer"></span>
-  <md-icon-button
+  <awc-icon-button
     on:mdClick={() => dispatch('save')}
     icon={saved ? 'bookmark' : 'bookmark_border'}
     data-on={saved ? '' : undefined}
     aria-label={$t(saved ? 'social.action.unsave' : 'social.action.save')}
-  ></md-icon-button>
+  ></awc-icon-button>
 </div>

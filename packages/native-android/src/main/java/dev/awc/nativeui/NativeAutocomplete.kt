@@ -37,12 +37,12 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-// md-autocomplete: an editable md-text-field (combobox) with an md-menu listbox of option rows that never takes focus while
-// the user types, composed from the library's own renderers as the source composes its primitives (md-text-field, md-menu,
-// md-menu-item, md-chip, md-icon-button). The option model, caret, chip flow and slot fallback are md-select's /
-// md-multi-select's (NativeSelect.kt, NativeMultiSelect.kt).
+// awc-autocomplete: an editable awc-text-field (combobox) with an awc-menu listbox of option rows that never takes focus while
+// the user types, composed from the library's own renderers as the source composes its primitives (awc-text-field, awc-menu,
+// awc-menu-item, awc-chip, awc-icon-button). The option model, caret, chip flow and slot fallback are awc-select's /
+// awc-multi-select's (NativeSelect.kt, NativeMultiSelect.kt).
 
-/** The eleven md-autocomplete hooks (`--md-autocomplete-*`); lengths in dp (= CSS px), colours `#RRGGBB[AA]`. */
+/** The eleven awc-autocomplete hooks (`--md-autocomplete-*`); lengths in dp (= CSS px), colours `#RRGGBB[AA]`. */
 data class AWCAutocompleteAppearance(val width:Double?=null,val minWidth:Double?=null,val chipGap:Double?=null,val chipRadius:Double?=null,
                                      val caretColor:String?=null,val caretSize:Double?=null,val clearColor:String?=null,val optionIconColor:String?=null,
                                      val optionIconSize:Double?=null,val loadingColor:String?=null,val spinnerSize:Double?=null) {
@@ -95,7 +95,7 @@ internal fun awcAutocompleteValue(v:AWCValue,multiple:Boolean):List<String> = wh
     v is List<*>->emptyList()
     else->emptyList() }
 
-/** md-autocomplete methods: `focusInput`, `showMenu`, `closeMenu`, `loadOptions`, `getLabels`, the validity API and `filterer`. */
+/** awc-autocomplete methods: `focusInput`, `showMenu`, `closeMenu`, `loadOptions`, `getLabels`, the validity API and `filterer`. */
 class AWCAutocompleteController {
     internal var runtime:AWCAutocompleteRuntime?=null
     val isConnected get()=runtime!=null
@@ -149,7 +149,7 @@ internal class AWCAutocompleteRuntime {
     fun label(v:String)=optionsNow.firstOrNull { it.value==v }?.label ?: labelCache[v] ?: v
 }
 
-/** md-autocomplete (see the file comment). The menu presents in the nearest [AWCMenuScope]. */
+/** awc-autocomplete (see the file comment). The menu presents in the nearest [AWCMenuScope]. */
 @Composable internal fun NativeAutocomplete(p:Props,onEvent:EventSink,controlEvent:EventSink,slot:Slot?,formField:AWCFormField?,form:AWCFormState?) {
     val generated=remember { "autocomplete-"+java.util.UUID.randomUUID().toString().take(8) }
     val id=p.str("id").ifEmpty { generated }
@@ -209,7 +209,7 @@ internal class AWCAutocompleteRuntime {
         if(limit>0) results=results.take(limit)
         results
     }
-    // Row ids follow the option's position in the full list (md-menu keeps per-row state by id; a filtered index would hand one
+    // Row ids follow the option's position in the full list (awc-menu keeps per-row state by id; a filtered index would hand one
     // option's checked / focus state to another when the query changes).
     val rowIds=run { val used=HashSet<Int>(); filtered.mapIndexed { k,o-> val i=options.indices.firstOrNull { it !in used && options[it]==o } ?: (options.size+k); used.add(i); "$id::opt$i" } }
     val status=if(busy) p.str("loadingText","Loading…") else if(open) p.str("statusTemplate","{count} suggestions available").replace("{count}",filtered.size.toString()) else ""
@@ -287,7 +287,7 @@ internal class AWCAutocompleteRuntime {
             }
         }
     }
-    /** md-autocomplete `handleFieldKeyDown`. */
+    /** awc-autocomplete `handleFieldKeyDown`. */
     fun fieldKey(k:String):Boolean {
         if(inert) return false
         return when(k) {
@@ -319,7 +319,7 @@ internal class AWCAutocompleteRuntime {
     LaunchedEffect(open,reduced) { val t=if(open) 1f else 0f;if(reduced) caretTurn.snapTo(t) else caretTurn.animateTo(t,tween(200,easing=CubicBezierEasing(.2f,0f,0f,1f))) }
     val chipAppearance=AWCChipHookAppearance(containerShape=awcUniformCorners(a.chipRadius ?: 8.0))
     @Composable fun Chip(v:String,k:Int) {
-        AWCComponent("md-chip",mapOf("id" to "$id::chip$k","variant" to "input","selectable" to false,"label" to label(v),"disabled" to inert,"removable" to !inert),
+        AWCComponent("awc-chip",mapOf("id" to "$id::chip$k","variant" to "input","selectable" to false,"label" to label(v),"disabled" to inert,"removable" to !inert),
             onEvent={ n,_-> if(n=="mdRemove") removeChip(v) },modifier=Modifier.inspectAWCNode(inspection,"chip-$k","chip"))
     }
     val chipsGroup=if(p.str("label").isEmpty()) "Selected" else "${p.str("label")} — selected"
@@ -337,7 +337,7 @@ internal class AWCAutocompleteRuntime {
                 // `visibility: hidden` while there is nothing to clear: the box keeps the trailing cluster's width.
                 if(clearShown) { val color=a.clearColor ?: tint
                     AWCIconButtonAppearanceScope(AWCIconButtonAppearance(iconColor=color,stateLayerColor=color,iconSize=18.0,width=28.0,height=28.0)) {
-                        AWCComponent("md-icon-button",mapOf("variant" to "standard","size" to "xs","icon" to p.str("clearIcon","close"),"aria-label" to "Clear value","toggle" to false,
+                        AWCComponent("awc-icon-button",mapOf("variant" to "standard","size" to "xs","icon" to p.str("clearIcon","close"),"aria-label" to "Clear value","toggle" to false,
                             // Chrome: inside the disabled field the clear button is a disabled Tab stop (aria-disabled).
                             "softDisabled" to disabled),
                             onEvent={ n,_-> if(n=="mdClick") clearAll() }) } }
@@ -346,7 +346,7 @@ internal class AWCAutocompleteRuntime {
             if(busy) Box(Modifier.size(24.dp).inspectAWCNode(inspection,"loading-spinner","loading-spinner"),contentAlignment=Alignment.Center) {
                 val size=a.spinnerSize ?: 22.0
                 AWCLoadingIndicatorAppearanceScope(AWCLoadingIndicatorAppearance(size=size,shapeSize=size)) {
-                    SelectSlotOr(slot,"loader") { AWCComponent("md-loading-indicator",mapOf("label" to p.str("loadingText","Loading…"))) } }
+                    SelectSlotOr(slot,"loader") { AWCComponent("awc-loading-indicator",mapOf("label" to p.str("loadingText","Loading…"))) } }
             } else Box(Modifier.size(24.dp).inspectAWCNode(inspection,"caret","caret").clearAndSetSemantics { }
                 .clickable(interactionSource=remember { MutableInteractionSource() },indication=null) { if(!inert) { open=!open;syncMenuNow(open,false) } }
                 .rotate(180f*turn),contentAlignment=Alignment.Center) {
@@ -414,16 +414,16 @@ internal class AWCAutocompleteRuntime {
         }
         val emptyText=if(busy) "" else if(options.isEmpty()) p.str("noOptionsText","No options") else if(filtered.isEmpty()) p.str("noResultsText","No results") else ""
         CompositionLocalProvider(LocalNativeMenuCollector provides inspection?.collector) {
-        AWCComponent("md-menu",buildMap { put("id",menuID);put("anchor",anchorID);put("placement",p.str("placement","bottom-start"));put("matchAnchorWidth",p.bool("matchTriggerWidth",true))
+        AWCComponent("awc-menu",buildMap { put("id",menuID);put("anchor",anchorID);put("placement",p.str("placement","bottom-start"));put("matchAnchorWidth",p.bool("matchTriggerWidth",true))
                 put("persistent",p.bool("disableCloseOnSelect"));put("emptyText",emptyText);put("autoFocus",false);put("listbox",true);put("listLabel",p.str("label").ifEmpty { "Options" })
                 p["maxHeight"]?.let { put("maxHeight",it) };if(density!=null) put("density",density) },
             onEvent={ n,_-> when(n) { "mdOpen"->{ if(!open) open=true;if(rt.lastEmit!="open") { rt.lastEmit="open";emit("mdOpen",null) };if(rt.pendingListFocus!=null) rt.listFocusToken++ }
                 "mdClose"->menuClosed() } }) { s->
             when(s) {
-                // Positional rows (no key): md-menu orders its rows by first composition, so a kept row of a re-filtered list
+                // Positional rows (no key): awc-menu orders its rows by first composition, so a kept row of a re-filtered list
                 // would otherwise sort before the rows added around it.
                 ""-> if(!busy) filtered.forEachIndexed { k,o-> val rid=rowIds[k]; run {
-                    AWCComponent("md-menu-item",mapOf("id" to rid,"presentation" to "option","type" to (if(multiple) "checkbox" else "radio"),"checkPosition" to "start","keepOpen" to true,
+                    AWCComponent("awc-menu-item",mapOf("id" to rid,"presentation" to "option","type" to (if(multiple) "checkbox" else "radio"),"checkPosition" to "start","keepOpen" to true,
                         "disabled" to o.disabled,"selected" to (o.value in value),"headline" to o.label,"supportingText" to o.supportingText),
                         onEvent={ n,_-> if(n=="mdClick") pick(o) }) { rs->
                         if(rs=="leading-icon" && o.icon.isNotEmpty()) CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides
@@ -435,7 +435,7 @@ internal class AWCAutocompleteRuntime {
                         .semantics(mergeDescendants=true) { contentDescription=p.str("loadingText","Loading…") }) {
                     Box(Modifier.fillMaxWidth().inspectAWCNode(inspection,"loading-progress","loading-progress")) {
                         CompositionLocalProvider(androidx.compose.material3.LocalContentColor provides awcColor(a.loadingColor ?: tint,Color.Black)) {
-                            AWCComponent("md-progress-indicator",mapOf("variant" to "linear","indeterminate" to true,"wave" to true,"label" to p.str("loadingText","Loading…"))) } } }
+                            AWCComponent("awc-progress-indicator",mapOf("variant" to "linear","indeterminate" to true,"wave" to true,"label" to p.str("loadingText","Loading…"))) } } }
             }
         }
         }

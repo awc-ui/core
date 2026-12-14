@@ -92,7 +92,7 @@ function installProbe(frameTargets) {
   const seen = new WeakSet();
   const phase = () => window.motionProbe.phase;
   function describe(target) {
-    const owner = target.localName?.startsWith('md-') ? target : target.getRootNode().host;
+    const owner = target.localName?.startsWith('awc-') ? target : target.getRootNode().host;
     return {
       owner: owner?.localName,
       id: owner?.id || undefined,
@@ -232,7 +232,7 @@ async function fixturePage(t, html, { reduced = false, preUpgrade = false } = {}
     <style>
       body { margin: 32px; font: 16px Arial, sans-serif; }
       section { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; min-height: 80px; }
-      md-list { width: 260px; } md-table-toolbar { width: 360px; } md-slider { width: 220px; }
+      awc-list { width: 260px; } awc-table-toolbar { width: 360px; } awc-slider { width: 220px; }
     </style>
     <main id="fixture">${html}</main>`);
   const page = await browser.newPage();
@@ -306,14 +306,14 @@ async function waitForEffect(page, { id, name, target }) {
 }
 
 const allowedInitialAnimations = new Map([
-  ['md-breadcrumb-item', /^(?:md-breadcrumb-enter|md-breadcrumb-enter-rtl)$/],
-  ['md-step', /^md-step-enter$/],
-  ['md-organization-chart', /^md-org-chart-grow(?:-h)?$/],
-  ['md-loading-indicator', /^md-loading-(?:morph|pulse)$/],
-  ['md-progress-indicator', /^md-(?:wave-travel|circular-(?:rotate|dash|dash-track)|linear-(?:primary|secondary)-(?:translate|scale))$/],
-  ['md-skeleton', /^md-skeleton-(?:bloom|pulse|wave)$/],
-  ['md-status-dot', /^md-status-dot-pulse$/],
-  ['md-text-field', /^md-tf-autofill-(?:start|cancel)$/],
+  ['awc-breadcrumb-item', /^(?:md-breadcrumb-enter|md-breadcrumb-enter-rtl)$/],
+  ['awc-step', /^md-step-enter$/],
+  ['awc-organization-chart', /^md-org-chart-grow(?:-h)?$/],
+  ['awc-loading-indicator', /^md-loading-(?:morph|pulse)$/],
+  ['awc-progress-indicator', /^md-(?:wave-travel|circular-(?:rotate|dash|dash-track)|linear-(?:primary|secondary)-(?:translate|scale))$/],
+  ['awc-skeleton', /^md-skeleton-(?:bloom|pulse|wave)$/],
+  ['awc-status-dot', /^md-status-dot-pulse$/],
+  ['awc-text-field', /^md-tf-autofill-(?:start|cancel)$/],
 ]);
 
 function assertQuietInitial(records) {
@@ -375,7 +375,7 @@ test('catalog fixtures cover every Stencil element', async () => {
   const sources = await Promise.all(paths.filter((path) => path.endsWith('.tsx')).map((path) =>
     readFile(new URL(path, componentRoot), 'utf8')));
   const tags = sources.flatMap((source) => Array.from(
-    source.matchAll(/@Component\(\{\s*tag:\s*['"](md-[a-z0-9-]+)['"]/g), ([, tag]) => tag));
+    source.matchAll(/@Component\(\{\s*tag:\s*['"](awc-[a-z0-9-]+)['"]/g), ([, tag]) => tag));
   assert.ok(tags.length > 0, 'Stencil components must be discoverable');
   assert.deepEqual(catalogTags, tags.sort());
 });
@@ -386,13 +386,13 @@ for (const entry of Object.keys(entries)) {
     await boot(page, entry, catalogTags);
     await waitForHosts(page, catalogTags);
     const descriptors = await page.evaluate(() =>
-      [...document.querySelectorAll('md-chart-series, md-pie-slice, md-sparkline-point')].map((element) => ({
+      [...document.querySelectorAll('awc-chart-series, awc-pie-slice, awc-sparkline-point')].map((element) => ({
         tag: element.localName, display: getComputedStyle(element).display,
       })));
     assert.deepEqual(descriptors, [
-      { tag: 'md-chart-series', display: 'none' },
-      { tag: 'md-pie-slice', display: 'none' },
-      { tag: 'md-sparkline-point', display: 'none' },
+      { tag: 'awc-chart-series', display: 'none' },
+      { tag: 'awc-pie-slice', display: 'none' },
+      { tag: 'awc-sparkline-point', display: 'none' },
     ], 'data-only chart descriptors must remain nonvisual');
     await observeInitialFrames(page);
     await assertAuthoredState(page);
@@ -651,9 +651,9 @@ test('reduced motion keeps the initial selected state and ambient content', asyn
 });
 
 test('elements inserted after registration have a quiet initial state', async (t) => {
-  const page = await fixturePage(t, '<md-button>Already on page</md-button>');
+  const page = await fixturePage(t, '<awc-button>Already on page</awc-button>');
   await boot(page, 'custom elements', interactionTags);
-  await waitForHosts(page, ['md-button']);
+  await waitForHosts(page, ['awc-button']);
   await page.evaluate(() => {
     window.motionProbe.events.length = 0;
     window.motionProbe.animations.length = 0;
@@ -667,14 +667,14 @@ test('elements inserted after registration have a quiet initial state', async (t
 
 test('a late tabs owner quietly adopts ready destinations forwarded through a wrapper', async (t) => {
   const page = await fixturePage(t, `<div id="forwarding-wrapper">
-    <md-tab label="Overview"></md-tab><md-tab id="forwarded-selected" label="Activity"></md-tab>
+    <awc-tab label="Overview"></awc-tab><awc-tab id="forwarded-selected" label="Activity"></awc-tab>
   </div>`);
   await page.$eval('#forwarding-wrapper', wrapper => {
-    wrapper.attachShadow({ mode: 'open' }).innerHTML = '<md-tabs active-tab-index="1"><slot></slot></md-tabs>';
+    wrapper.attachShadow({ mode: 'open' }).innerHTML = '<awc-tabs active-tab-index="1"><slot></slot></awc-tabs>';
   });
-  await boot(page, 'custom elements', ['md-tab']);
+  await boot(page, 'custom elements', ['awc-tab']);
   await page.waitForFunction(ready => document.querySelector('#forwarded-selected').hasAttribute(ready), {}, readyAttribute);
-  await boot(page, 'custom elements', ['md-tabs']);
+  await boot(page, 'custom elements', ['awc-tabs']);
   await observeInitialFrames(page);
 
   assert.equal(await page.$eval('#forwarded-selected', tab =>
@@ -684,12 +684,12 @@ test('a late tabs owner quietly adopts ready destinations forwarded through a wr
 });
 
 test('an early trusted click animates its target while a sibling stays quiet', async (t) => {
-  const html = `<md-card>
-    <md-checkbox id="early-check" aria-label="Apply changes"></md-checkbox>
-    <md-checkbox id="early-sibling" aria-label="Also notify"></md-checkbox>
-  </md-card>`;
+  const html = `<awc-card>
+    <awc-checkbox id="early-check" aria-label="Apply changes"></awc-checkbox>
+    <awc-checkbox id="early-sibling" aria-label="Also notify"></awc-checkbox>
+  </awc-card>`;
   const page = await fixturePage(t, html);
-  const selectors = ['md-card', '#early-check', '#early-sibling'];
+  const selectors = ['awc-card', '#early-check', '#early-sibling'];
   await page.evaluate(installFrameGate, selectors);
   await boot(page, 'custom elements', fixtureTags(html));
   await waitForHeldFrames(page);
@@ -711,12 +711,12 @@ test('an early trusted click animates its target while a sibling stays quiet', a
 test('an early native click can animate a separate checkbox after a nested dispatch', async (t) => {
   const html = `
     <button id="apply-external" type="button">Apply changes</button>
-    <md-card>
-      <md-checkbox id="early-check" aria-label="Apply changes"></md-checkbox>
-      <md-checkbox id="early-sibling" aria-label="Also notify"></md-checkbox>
-    </md-card>`;
+    <awc-card>
+      <awc-checkbox id="early-check" aria-label="Apply changes"></awc-checkbox>
+      <awc-checkbox id="early-sibling" aria-label="Also notify"></awc-checkbox>
+    </awc-card>`;
   const page = await fixturePage(t, html);
-  await page.evaluate(installFrameGate, ['md-card', '#early-check', '#early-sibling']);
+  await page.evaluate(installFrameGate, ['awc-card', '#early-check', '#early-sibling']);
   await boot(page, 'custom elements', fixtureTags(html));
   await waitForHeldFrames(page);
   const before = await page.evaluate((ready) => {
@@ -795,7 +795,7 @@ async function movePendingFromIframe(page, tag, attributes, { content = '', defi
 test('a pending host becomes motion-ready after adoption and destruction of its original document', async (t) => {
   const page = await fixturePage(t, '<iframe title="Original document"></iframe>');
   // Keep native click handlers in the surviving definition realm.
-  await movePendingFromIframe(page, 'md-button', { toggle: '' }, { content: 'Move to another document' });
+  await movePendingFromIframe(page, 'awc-button', { toggle: '' }, { content: 'Move to another document' });
   await page.waitForFunction((ready) => document.querySelector('#moving')?.hasAttribute(ready),
     { timeout: 5_000 }, readyAttribute);
   await page.click('#moving');
@@ -804,7 +804,7 @@ test('a pending host becomes motion-ready after adoption and destruction of its 
 
 test('a pending adopted picker can show after its defining document is destroyed', { timeout: 15_000 }, async (t) => {
   const page = await fixturePage(t, '<iframe title="Original document"></iframe>');
-  await movePendingFromIframe(page, 'md-color-picker', { variant: 'popover', value: '#426617' }, {
+  await movePendingFromIframe(page, 'awc-color-picker', { variant: 'popover', value: '#426617' }, {
     content: '<button type="button" slot="trigger">Accent colour</button>',
     defineInFrame: true,
   });
@@ -816,10 +816,10 @@ test('a pending slot owner preserves consumer-authored transitions', async (t) =
       #consumer { opacity: 1; transition: opacity 3s linear; }
       #consumer.fading { opacity: 0; }
     </style>
-    <md-card><button id="consumer" type="button">Details</button></md-card>
+    <awc-card><button id="consumer" type="button">Details</button></awc-card>
   `);
-  await page.evaluate(installFrameGate, ['md-card']);
-  await boot(page, 'custom elements', ['md-card']);
+  await page.evaluate(installFrameGate, ['awc-card']);
+  await boot(page, 'custom elements', ['awc-card']);
   await waitForHeldFrames(page);
   const before = await page.$eval('#consumer', (consumer, ready) => {
     // Native slot distribution can cancel an already-running transition.
@@ -827,7 +827,7 @@ test('a pending slot owner preserves consumer-authored transitions', async (t) =
     const style = getComputedStyle(consumer);
     const before = {
       slotted: Boolean(consumer.assignedSlot),
-      ownerPending: !consumer.closest('md-card').hasAttribute(ready),
+      ownerPending: !consumer.closest('awc-card').hasAttribute(ready),
       property: style.transitionProperty,
       opacity: style.opacity,
     };
@@ -844,7 +844,7 @@ test('a pending slot owner preserves consumer-authored transitions', async (t) =
 test('the external native search trigger opens with feedback on its first click', async (t) => {
   const page = await fixturePage(t, externalSearchFixture);
   await page.evaluate(installFrameGate, ['#external-search']);
-  await boot(page, 'custom elements', ['md-search']);
+  await boot(page, 'custom elements', ['awc-search']);
   await waitForHeldFrames(page);
   const before = await page.evaluate((ready) => {
     window.motionProbe.phase = 'interaction';
@@ -913,10 +913,10 @@ async function assertOpenPicker(page, { panel, initialMode }) {
 
 test('a lazy step opens quietly at mount and clears later entry motion on finish or reattach', async (t) => {
   const html = `
-    <md-stepper id="lazy-stepper" orientation="vertical" mode="non-linear" active="0" lazy style="--md-step-expand-duration: 650ms">
-      <md-step id="lazy-one" label="Details"><p>Enter the details.</p></md-step>
-      <md-step id="lazy-two" label="Review"><p>Review the details.</p></md-step>
-    </md-stepper>`;
+    <awc-stepper id="lazy-stepper" orientation="vertical" mode="non-linear" active="0" lazy style="--md-step-expand-duration: 650ms">
+      <awc-step id="lazy-one" label="Details"><p>Enter the details.</p></awc-step>
+      <awc-step id="lazy-two" label="Review"><p>Review the details.</p></awc-step>
+    </awc-stepper>`;
   const page = await fixturePage(t, html);
   const tags = fixtureTags(html);
   const content = '[part="content"]';
@@ -980,9 +980,9 @@ test('programmatic changes animate after the initial state', async (t) => {
 
 test('an authored chart introduction still paints', async (t) => {
   const page = await fixturePage(t, '');
-  await boot(page, 'custom elements', ['md-sparkline']);
+  await boot(page, 'custom elements', ['awc-sparkline']);
   const samples = await page.evaluate(async () => {
-    const chart = document.createElement('md-sparkline');
+    const chart = document.createElement('awc-sparkline');
     chart.style.width = '240px';
     chart.height = '80px';
     chart.data = [5, 9, 6, 11];

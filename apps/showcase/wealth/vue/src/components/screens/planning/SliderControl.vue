@@ -42,7 +42,7 @@ const listeners = { mdInput: handle, mdChange: handle };
       <span class="plan-control__value"><slot name="display" /></span>
     </div>
     <div class="plan-control__rail">
-      <md-slider
+      <awc-slider
         v-awc="{ on: listeners }"
         controlled
         size="sm"
@@ -53,7 +53,7 @@ const listeners = { mdInput: handle, mdChange: handle };
         :step="step"
         :stops.attr="flag(stops)"
         :value-text="valueText"
-      ></md-slider>
+      ></awc-slider>
     </div>
   </div>
 </template>

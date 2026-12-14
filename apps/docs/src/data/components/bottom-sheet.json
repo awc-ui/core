@@ -1,5 +1,5 @@
 {
-  "tag": "md-bottom-sheet",
+  "tag": "awc-bottom-sheet",
   "title": "Bottom Sheet",
   "slug": "bottom-sheet",
   "category": "Containment",
@@ -270,7 +270,7 @@
     }
   ],
   "dependencies": [
-    "md-icon-button"
+    "awc-icon-button"
   ],
   "dataTypes": [],
   "callableProps": [],

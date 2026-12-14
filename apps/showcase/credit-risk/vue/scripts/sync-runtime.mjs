@@ -18,11 +18,11 @@
  *      height.
  *   2. `@awc-ui/core/dist/components/index.js` looks like the fix (it is the
  *      `dist-custom-elements` output) but exports only utilities; it defines
- *      no elements. Importing all 79 `md-*.js` modules by hand rots instantly
+ *      no elements. Importing all 79 `awc-*.js` modules by hand rots instantly
  *      and drags every component into this app's bundle.
  *   3. `@awc-ui/vue` wrappers pull `@awc-ui/core` into the module graph, so
  *      they land back in case 1 or case 2. This app therefore writes plain
- *      `md-*` tags in its templates and sets object props and camelCase event
+ *      `awc-*` tags in its templates and sets object props and camelCase event
  *      listeners on the instances directly — see the `v-awc` directive in
  *      `src/lib/awc.ts`.
  *

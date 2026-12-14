@@ -49,7 +49,7 @@ public sealed partial class MdPieChart : global::Awc.Blazor.Components.MdCompone
     /// <summary>Border radius applied to each slice (reserved).</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public double CornerRadius { get; set; } = 4;
 
-    /// <summary>Fallback when no direct default-slot md-pie-slice children are present.</summary>
+    /// <summary>Fallback when no direct default-slot awc-pie-slice children are present.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::System.Collections.Generic.IReadOnlyList<global::Awc.Blazor.Components.MdPieDatum> Data { get; set; } = [];
 
     /// <summary>
@@ -70,16 +70,16 @@ public sealed partial class MdPieChart : global::Awc.Blazor.Components.MdCompone
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Gradient { get; set; }
 
-    /// <summary>Maps the Core property <c>heightProp</c> of <c>md-pie-chart</c>.</summary>
+    /// <summary>Maps the Core property <c>heightProp</c> of <c>awc-pie-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string? Height { get; set; }
 
     /// <summary>Hover highlight scope: slice / series / none.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdPieChartHighlight Highlight { get; set; } = global::Awc.Blazor.Components.MdPieChartHighlight.Slice;
 
-    /// <summary>Maps the Core property <c>label</c> of <c>md-pie-chart</c>.</summary>
+    /// <summary>Maps the Core property <c>label</c> of <c>awc-pie-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string Label { get; set; } = "";
 
-    /// <summary>Maps the Core property <c>legend</c> of <c>md-pie-chart</c>.</summary>
+    /// <summary>Maps the Core property <c>legend</c> of <c>awc-pie-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdPieChartLegend Legend { get; set; } = global::Awc.Blazor.Components.MdPieChartLegend.Right;
 
     /// <summary>Show the loading overlay instead of the chart.</summary>
@@ -118,10 +118,10 @@ public sealed partial class MdPieChart : global::Awc.Blazor.Components.MdCompone
     /// <summary>Title alignment over the chart: <c>start</c> (left), <c>center</c>, or <c>end</c> (right).</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdPieChartTitleAlign TitleAlign { get; set; } = global::Awc.Blazor.Components.MdPieChartTitleAlign.Start;
 
-    /// <summary>Maps the Core property <c>tooltip</c> of <c>md-pie-chart</c>.</summary>
+    /// <summary>Maps the Core property <c>tooltip</c> of <c>awc-pie-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdPieChartTooltip Tooltip { get; set; } = global::Awc.Blazor.Components.MdPieChartTooltip.Item;
 
-    /// <summary>Raised for the Core event <c>mdSliceClick</c> of <c>md-pie-chart</c>.</summary>
+    /// <summary>Raised for the Core event <c>mdSliceClick</c> of <c>awc-pie-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Microsoft.AspNetCore.Components.EventCallback<global::Awc.Blazor.Components.MdPieChartSliceClickEventArgs> OnMdSliceClick { get; set; }
 
     private static readonly string[] ImmutableParameterNames = [];
@@ -140,7 +140,7 @@ public sealed partial class MdPieChart : global::Awc.Blazor.Components.MdCompone
     public global::System.Threading.Tasks.Task ResizeAsync(global::System.Threading.CancellationToken cancellationToken = default) =>
         CallVoidMethodAsync("resize", NoMethodArgs, cancellationToken);
 
-    internal override string InteractiveOnlyTag => "md-pie-chart";
+    internal override string InteractiveOnlyTag => "awc-pie-chart";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -225,7 +225,7 @@ public sealed partial class MdPieChart : global::Awc.Blazor.Components.MdCompone
     };
 }
 
-/// <summary>The values Core accepts for the property <c>animation</c> of <c>md-pie-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>animation</c> of <c>awc-pie-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -250,7 +250,7 @@ public enum MdPieChartAnimation
     Stagger,
 }
 
-/// <summary>The values Core accepts for the property <c>highlight</c> of <c>md-pie-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>highlight</c> of <c>awc-pie-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -266,7 +266,7 @@ public enum MdPieChartHighlight
     Slice,
 }
 
-/// <summary>The values Core accepts for the property <c>legend</c> of <c>md-pie-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>legend</c> of <c>awc-pie-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -300,7 +300,7 @@ public enum MdPieChartLegend
     TopStart,
 }
 
-/// <summary>The values Core accepts for the property <c>titleAlign</c> of <c>md-pie-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>titleAlign</c> of <c>awc-pie-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -316,7 +316,7 @@ public enum MdPieChartTitleAlign
     Start,
 }
 
-/// <summary>The values Core accepts for the property <c>tooltip</c> of <c>md-pie-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>tooltip</c> of <c>awc-pie-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -332,7 +332,7 @@ public enum MdPieChartTooltip
     None,
 }
 
-/// <summary>The detail of the Core event <c>mdSliceClick</c> of <c>md-pie-chart</c>.</summary>
+/// <summary>The detail of the Core event <c>mdSliceClick</c> of <c>awc-pie-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

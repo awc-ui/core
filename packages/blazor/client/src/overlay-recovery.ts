@@ -1,7 +1,7 @@
 import { persistStartupDrafts, type DraftStorageScope } from "./draft-storage";
 import { showStartupFailure } from "./startup-failure";
 
-const modalHosts = 'awc-shell[data-awc-mode="shell"] > :is(md-dialog,md-bottom-sheet,md-side-sheet)';
+const modalHosts = 'awc-shell[data-awc-mode="shell"] > :is(awc-dialog,awc-bottom-sheet,awc-side-sheet)';
 
 interface ModalHost extends HTMLElement {
   open?: boolean;
@@ -27,7 +27,7 @@ export function showOverlayFailure(host: HTMLElement, scope: DraftStorageScope &
     const modal = Array.from(document.querySelectorAll<ModalHost>(modalHosts)).find(candidate =>
       candidate !== host && candidate.open && !candidate.closest("[inert]") &&
       !candidate.hasAttribute("data-awc-overlay-covered") &&
-      (candidate.localName !== "md-side-sheet" || candidate.variant === "modal"));
+      (candidate.localName !== "awc-side-sheet" || candidate.variant === "modal"));
     if (modal) {
       if (notice.parentElement !== modal) modal.append(notice);
     } else if (notice.previousElementSibling !== host) {

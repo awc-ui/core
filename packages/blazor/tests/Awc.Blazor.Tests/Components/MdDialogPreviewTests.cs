@@ -25,7 +25,7 @@ public sealed class MdDialogPreviewTests : BunitContext
             .Add(x => x.OnClosed, () => delivery.Add("closed")));
         dialog.WaitForAssertion(() => Assert.Single(Snapshots(peer)));
         Assert.Null(dialog.Instance.CreatePrerenderRequest());
-        Assert.Empty(dialog.FindAll("md-dialog"));
+        Assert.Empty(dialog.FindAll("awc-dialog"));
 
         var endpoint = Endpoint(peer);
         var baseline = Revision(peer);

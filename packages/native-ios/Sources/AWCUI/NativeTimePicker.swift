@@ -7,9 +7,9 @@ import AppKit
 import UIKit
 #endif
 
-// md-time-picker (packages/core/src/components/md-time-picker): a read-only md-text-field trigger and a modal dialog with
+// awc-time-picker (packages/core/src/components/awc-time-picker): a read-only awc-text-field trigger and a modal dialog with
 // the HH / MM tiles, the AM / PM group, the dial (dial variant) and the footer (mode toggle, Cancel, OK). The dialog is
-// presented by the nearest AWCModalScope (viewport, scrim, Escape / Tab routing), as md-dialog is.
+// presented by the nearest AWCModalScope (viewport, scrim, Escape / Tab routing), as awc-dialog is.
 
 /// Resolved geometry: hooks, the density scale (type and tiles) and the spacing-token rung (insets and gaps).
 struct AWCTimePickerMetrics {
@@ -39,7 +39,7 @@ struct AWCTimePickerMetrics {
         footerGap = n("footer-gap") ?? gapSm; actionsGap = n("actions-gap") ?? gapSm
         dialogWidth = horizontal ? (twelve ? n("dialog-horizontal-width-12h") ?? 572 : n("dialog-horizontal-width-24h") ?? 608) : n("dialog-min-width") ?? 328
         dialogShape = n("dialog-shape") ?? 28; inputShape = n("input-shape") ?? 8; periodShape = n("period-shape") ?? 8
-        // `trigger-icon-size` is applied to the slotted glyph, but md-text-field's own leading-icon size wins in Chrome (the
+        // `trigger-icon-size` is applied to the slotted glyph, but awc-text-field's own leading-icon size wins in Chrome (the
         // hook has no visible effect there; Gate-1 finding): the field's icon size is used.
         triggerWidth = n("trigger-min-width") ?? 240; triggerIcon = max(18, 24 + d)
         enter = n("dialog-enter-duration") ?? 500; modeSwap = n("mode-swap-duration") ?? 450; easing = a.easing ?? [0.05, 0.7, 0.1, 1]
@@ -70,7 +70,7 @@ struct AWCNativeTimePicker: View {
     /// Pointer geometry from an embedding host (`:hover` of the period buttons), in the "awc-native-preview" space.
     @Environment(\.awcNativePointerState) private var pointer
     /// The picker's environment: the dialog renders in the modal scope's overlay, outside this view (density, theme, hooks,
-    /// direction and the inspection scope are re-applied there, as md-dialog does).
+    /// direction and the inspection scope are re-applied there, as awc-dialog does).
     @Environment(\.self) private var environment
 
     init(node: AWCNode, theme: AWCTheme, props: [String: AWCValue], setProperty: @escaping (String, AWCValue) -> Void,
@@ -134,7 +134,7 @@ struct AWCNativeTimePicker: View {
         return "\(AWCTimeMath.displayHour(h, twelve: true)):\(String(format: "%02d", m)) \(h >= 12 ? labels.pm : labels.am)"
     }
 
-    // MARK: Behaviour (md-time-picker.tsx)
+    // MARK: Behaviour (awc-time-picker.tsx)
     private func load() {
         guard !rt.loaded else { return }
         rt.loaded = true
@@ -396,7 +396,7 @@ struct AWCNativeTimePicker: View {
                 Color.clear.frame(width: 0, height: 0)
                     .preference(key: AWCModalEntries.self, value: rt.isOpen && session != nil ? [modalEntry(m)] : [])
             }
-            // Without an AWCModalScope the dialog is a platform sheet (as md-dialog's fallback).
+            // Without an AWCModalScope the dialog is a platform sheet (as awc-dialog's fallback).
             .sheet(isPresented: Binding(get: { rt.isOpen && session == nil }, set: { if !$0 && rt.isOpen { cancel() } })) {
                 dialog(m).padding(m.insetXl)
             }
@@ -411,7 +411,7 @@ struct AWCNativeTimePicker: View {
     }
 
     // MARK: Trigger
-    /// The source's trigger: a read-only outlined md-text-field with the `schedule` glyph in its leading slot; click and
+    /// The source's trigger: a read-only outlined awc-text-field with the `schedule` glyph in its leading slot; click and
     /// Enter / Space (its keydown) open the dialog. The picker's trigger hooks are piped onto the field's own hooks.
     @ViewBuilder private func trigger(_ m: AWCTimePickerMetrics) -> some View {
         if b("hideTrigger") {
@@ -425,7 +425,7 @@ struct AWCNativeTimePicker: View {
                                          "errorText": .string(errorText), "reserveSupportingSpace": .bool(b("reserveSupportingSpace")), "disabled": .bool(disabled),
                                          "required": .bool(b("required")), "appearFocused": .bool(rt.isOpen),
                                          "aria-label": .string(display.isEmpty ? labels.label : "\(labels.label), \(display)")]
-            let field = AWCNode(id: node.id + "-trigger", tag: "md-text-field", properties: p, children: [.symbol("schedule", slot: "leading-icon")])
+            let field = AWCNode(id: node.id + "-trigger", tag: "awc-text-field", properties: p, children: [.symbol("schedule", slot: "leading-icon")])
             let a = appearance
             child(field, nil)
                 .awcTextFieldAppearance(AWCTextFieldAppearance(activeIndicatorColor: a.color("trigger-focus-color"), containerShape: a.number("trigger-shape"),
@@ -442,7 +442,7 @@ struct AWCNativeTimePicker: View {
                 .accessibilityElement(children: .contain)
                 // The field's own parts report as the picker's `trigger` part (the source's ::part(trigger)).
                 .environment(\.awcInspectionAlias, AWCInspectionAlias(childID: node.id + "-trigger", parentID: node.id, part: "trigger"))
-                .awcInspect(nodeID: node.id, name: "md-time-picker") { _ in ["open": .bool(rt.isOpen), "mode": .string(rt.mode.rawValue), "validationMessage": .string(validity().message)] }
+                .awcInspect(nodeID: node.id, name: "awc-time-picker") { _ in ["open": .bool(rt.isOpen), "mode": .string(rt.mode.rawValue), "validationMessage": .string(validity().message)] }
         }
     }
 
@@ -572,7 +572,7 @@ struct AWCNativeTimePicker: View {
         // type="text" inputmode="numeric" role="spinbutton": the vertical arrows reach `command` (bumpFocusedInput).
         c.centered = true; c.rtl = false; c.enabled = !disabled; c.type = "text"; c.inputMode = "numeric"; c.autocomplete = "off"; c.spellcheck = false
         c.accessibilityLabel = label; c.invalid = error; c.role = "spinbutton"
-        // md-text-field reports the vertical arrows only when asked (n3, 2026-10-31: `navigationKeys`).
+        // awc-text-field reports the vertical arrows only when asked (n3, 2026-10-31: `navigationKeys`).
         c.navigationKeys = true
         c.accessibilityValue = error ? nil : text
         return c
@@ -734,20 +734,20 @@ struct AWCNativeTimePicker: View {
         if h <= 12 { return (Double(h == 12 ? 0 : h) * 30, 0.8) }
         return (Double(h - 12) * 30, 0.52)
     }
-    // Footer: the mode toggle (md-icon-button) and the Cancel / OK text buttons (md-button).
+    // Footer: the mode toggle (awc-icon-button) and the Cancel / OK text buttons (awc-button).
     @ViewBuilder private func footer(_ m: AWCTimePickerMetrics, isInput: Bool) -> some View {
         HStack(spacing: m.footerGap) {
-            child(AWCNode(id: node.id + "-toggle-mode", tag: "md-icon-button",
+            child(AWCNode(id: node.id + "-toggle-mode", tag: "awc-icon-button",
                           properties: ["variant": "standard", "size": "sm", "icon": .string(isInput ? "schedule" : "keyboard"),
                                        "aria-label": .string(isInput ? labels.toggleDial : labels.toggleInput)]),
                   { e in if e.name == "mdClick" { toggleMode() } })
                 .awcInspect(nodeID: node.id, part: "toggle-mode", name: "toggle-mode") { _ in ["label": .string(isInput ? labels.toggleDial : labels.toggleInput)] }
             Spacer(minLength: 0)
             HStack(spacing: m.actionsGap) {
-                child(AWCNode(id: node.id + "-cancel", tag: "md-button", properties: ["variant": "text", "size": "sm"], children: [.text(labels.cancel)]),
+                child(AWCNode(id: node.id + "-cancel", tag: "awc-button", properties: ["variant": "text", "size": "sm"], children: [.text(labels.cancel)]),
                       { e in if e.name == "mdClick" { cancel() } })
                     .awcInspect(nodeID: node.id, part: "cancel-button", name: "cancel-button") { _ in [:] }
-                child(AWCNode(id: node.id + "-confirm", tag: "md-button", properties: ["variant": "text", "size": "sm"], children: [.text(labels.ok)]),
+                child(AWCNode(id: node.id + "-confirm", tag: "awc-button", properties: ["variant": "text", "size": "sm"], children: [.text(labels.ok)]),
                       { e in if e.name == "mdClick" { confirm() } })
                     .awcInspect(nodeID: node.id, part: "confirm-button", name: "confirm-button") { _ in [:] }
             }

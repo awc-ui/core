@@ -7,11 +7,11 @@ async function withForm(browser, testInfo, kind, mode, renderer, warm, inspect) 
   try {
     const page = await context.newPage();
     if (warm) {
-      await page.goto(`/md-${kind}/wasm/prerender-on`);
+      await page.goto(`/awc-${kind}/wasm/prerender-on`);
       await expect(page.getByTestId('runtime')).toHaveText('WebAssembly', { timeout: 120_000 });
     }
     const channel = await observeControlChannel(page, 100);
-    await page.goto(`/md-${kind}/${mode}/prerender-on`);
+    await page.goto(`/awc-${kind}/${mode}/prerender-on`);
     await expect(page.getByTestId('runtime')).toHaveText(renderer, { timeout: 120_000 });
     await expect(page.locator('form awc-shell').first()).toHaveAttribute('data-awc-ready', /\battached\b/);
     await page.evaluate(() => {
@@ -47,7 +47,7 @@ for (const [mode, renderer, warm = false] of [
   const profile = warm ? 'auto warm' : mode;
   scenario(`MdCheckbox reconciles native reset and restore as a single checked/mixed pair in ${profile}`, engines,
     async ({ browser }, testInfo) => withForm(browser, testInfo, 'checkbox', mode, renderer, warm, async (page, channel) => {
-      const host = page.locator('form md-checkbox');
+      const host = page.locator('form awc-checkbox');
       const checked = page.getByTestId('accepted');
       const mixed = page.getByTestId('mixed');
       const commands = page.getByTestId('commands');
@@ -84,7 +84,7 @@ for (const [mode, renderer, warm = false] of [
 
   scenario(`MdSelect reconciles native reset and restore while preserving ordered options in ${profile}`, engines,
     async ({ browser }, testInfo) => withForm(browser, testInfo, 'select', mode, renderer, warm, async (page, channel) => {
-      const host = page.getByTestId('ordered-select').locator('md-select');
+      const host = page.getByTestId('ordered-select').locator('awc-select');
       const trigger = host.locator('input').first();
       const model = page.getByTestId('ordered-model');
       const events = page.getByTestId('ordered-events');
@@ -102,11 +102,11 @@ for (const [mode, renderer, warm = false] of [
 
       await page.getByRole('button', { name: 'Toggle current option' }).click();
       await expect(trigger).toHaveValue('Western region');
-      const ordered = ':scope > md-select-option';
+      const ordered = ':scope > awc-select-option';
       await host.evaluate((element, selector) => { window.discreteOptions = [...element.querySelectorAll(selector)]; }, ordered);
       await expect(host.locator(ordered)).toHaveCount(2);
       await trigger.press('ArrowDown');
-      await host.locator('md-menu-item').filter({ hasText: 'Eastern region' }).click();
+      await host.locator('awc-menu-item').filter({ hasText: 'Eastern region' }).click();
       await expect(model).toHaveText('High');
       await expect(events).toHaveText('1');
 

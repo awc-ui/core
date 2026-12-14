@@ -9,11 +9,11 @@ const anchorSelector = '[data-awc-qualification-anchor]';
 const expectedRuntime = mode === 'Auto' ? (autoVisit === 'cold' ? 'Server' : 'WebAssembly') : mode;
 const pageUrl = new URL(url);
 const base = new URL('./', pageUrl);
-const field = 'awc-shell > md-text-field';
+const field = 'awc-shell > awc-text-field';
 const icons = `${field} > [data-awc-slot]`;
-const select = 'awc-shell > md-select';
-const selectReadout = `${select} > [data-awc-browser-placeholder="md-select"]`;
-const selectOptions = `${select} > md-select-option`;
+const select = 'awc-shell > awc-select';
+const selectReadout = `${select} > [data-awc-browser-placeholder="awc-select"]`;
+const selectOptions = `${select} > awc-select-option`;
 const framework = resource => /\/_framework\/blazor\.web(?:\.[^/.]+)?\.js$/.test(resource.pathname);
 const css = ['core/md3/md3', 'awc-fonts', 'core/md3/pre-upgrade', 'awc-blazor'];
 const escape = part => part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -71,14 +71,14 @@ async function exerciseControls(page, initialValue) {
   await page.getByRole('button', { name: 'Continue order' }).click();
   await expect(page.locator('#continue-count')).toHaveText('1');
 
-  const activeSelect = page.locator('awc-shell[data-awc-ready~="attached"] > md-select');
-  const selectTrigger = activeSelect.locator('md-text-field[part="field"] input');
+  const activeSelect = page.locator('awc-shell[data-awc-ready~="attached"] > awc-select');
+  const selectTrigger = activeSelect.locator('awc-text-field[part="field"] input');
   await expect(selectTrigger).toHaveValue('Southern region', { timeout: 20_000 });
   await selectTrigger.press('ArrowDown');
-  await activeSelect.locator('md-menu-item').filter({ hasText: 'Northern region' }).click();
+  await activeSelect.locator('awc-menu-item').filter({ hasText: 'Northern region' }).click();
   await expect(page.locator('#bound-region')).toHaveText('north');
 
-  const editor = page.locator('awc-shell[data-awc-ready~="attached"] > md-text-field input');
+  const editor = page.locator('awc-shell[data-awc-ready~="attached"] > awc-text-field input');
   await expect(editor).toHaveValue(initialValue);
   await expect(page.locator('#bound-value')).toHaveText(initialValue);
   await editor.fill('SSR under a path base');
@@ -113,11 +113,11 @@ async function exerciseEnhancedSsr(page, evidence) {
   await expect(page.locator('form awc-shell[data-awc-ready~="attached"]')).toHaveCount(4);
   await verifyAnchor();
 
-  const tags = ['md-text-field', 'md-checkbox', 'md-select', 'md-button'];
+  const tags = ['awc-text-field', 'awc-checkbox', 'awc-select', 'awc-button'];
   await page.evaluate(tags => {
     const sample = { active: true, frames: [], incoming: new Map(), stopObserving: undefined };
     window.awcSsrEnhancedFrames = sample;
-    const previous = new Set(document.querySelectorAll('form awc-shell > md-text-field, form awc-shell > md-checkbox, form awc-shell > md-select, form awc-shell > md-button'));
+    const previous = new Set(document.querySelectorAll('form awc-shell > awc-text-field, form awc-shell > awc-checkbox, form awc-shell > awc-select, form awc-shell > awc-button'));
     function remember(shell, host) {
       if (!(shell instanceof Element) || !shell.matches('awc-shell[data-awc-restore]:not([data-awc-attach])') || !host || previous.has(host)) return;
       if (tags.includes(host.localName) && shell.getAttribute('data-awc-kind') === host.localName && !sample.incoming.has(host.localName)) {
@@ -299,7 +299,7 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
       .getByRole('img', { name: 'Unchecked' })).toBeVisible();
     await expect(staticPage.getByRole('checkbox')).toHaveCount(0);
     evidence.checkboxFirstPaint = await pendingGroup.evaluate(readout => {
-      const host = readout.closest('md-checkbox');
+      const host = readout.closest('awc-checkbox');
       const sibling = host.nextElementSibling;
       return {
         shadow: Boolean(host.shadowRoot),
@@ -313,10 +313,10 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
       shadow: true, pending: true, adjacentLabel: true, submissionValue: 'opt-in',
     });
     await expect(staticPage.locator(selectReadout)).toContainText('Southern region');
-    await expect(staticPage.locator(`${select} md-text-field[part="field"]`)).toBeHidden();
+    await expect(staticPage.locator(`${select} awc-text-field[part="field"]`)).toBeHidden();
     assert.deepEqual(await staticPage.locator(selectOptions).evaluateAll(nodes =>
       nodes.map(node => node.getAttribute('data-awc-child-key'))), ['region-north', 'region-south']);
-    await expect(staticPage.locator('awc-shell > md-button > [data-awc-browser-placeholder="md-button"]'))
+    await expect(staticPage.locator('awc-shell > awc-button > [data-awc-browser-placeholder="awc-button"]'))
       .toHaveText('Continue order');
     await expect(staticPage.getByRole('button', { name: 'Continue order' })).toHaveCount(0);
     await staticContext.close();
@@ -333,10 +333,10 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
         const module = await import(url);
         if (!customElements.get(tag)) module.defineCustomElement();
       }
-    }, ['md-checkbox', 'md-select', 'md-button'].map(tag => [tag,
+    }, ['awc-checkbox', 'awc-select', 'awc-button'].map(tag => [tag,
       new URL(`_content/Awc.Blazor/v/${evidence.paint.version}/core/components/${tag}.js`, base).href]));
-    const earlyCheckbox = earlyPage.locator('awc-shell > md-checkbox').first();
-    const earlyReminder = earlyPage.locator('awc-shell > md-checkbox').nth(1);
+    const earlyCheckbox = earlyPage.locator('awc-shell > awc-checkbox').first();
+    const earlyReminder = earlyPage.locator('awc-shell > awc-checkbox').nth(1);
     await expect.poll(() => earlyCheckbox.evaluate(host => [host.checked, host.indeterminate, host.value]))
       .toEqual([true, true, 'opt-in']);
     await expect.poll(() => earlyReminder.evaluate(host => [host.checked, host.indeterminate, host.value]))
@@ -350,8 +350,8 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     await earlyPage.locator(selectReadout).click();
     await earlySelect.dispatchEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true });
     assert.deepEqual(await earlySelect.evaluate(host => [host.value, host.open]), ['south', false]);
-    await expect(earlyPage.locator(`${select} md-text-field[part="field"]`)).toBeHidden();
-    const earlyButton = earlyPage.locator('awc-shell > md-button');
+    await expect(earlyPage.locator(`${select} awc-text-field[part="field"]`)).toBeHidden();
+    const earlyButton = earlyPage.locator('awc-shell > awc-button');
     await earlyButton.evaluate(host => host.addEventListener('mdClick', () => {
       host.setAttribute('data-probe-unexpected-click', '');
     }));
@@ -391,15 +391,15 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
       await expect(editor).toHaveValue('Initial');
       await expect.poll(() => page.evaluate(() => !!window[Symbol.for('awc.blazor.ownership')])).toBe(true);
       assert.deepEqual(await page.evaluate(() =>
-        ['md-text-field', 'md-checkbox', 'md-select', 'md-button'].filter(tag => customElements.get(tag))), []);
+        ['awc-text-field', 'awc-checkbox', 'awc-select', 'awc-button'].filter(tag => customElements.get(tag))), []);
       await expect(page.getByRole('checkbox')).toHaveCount(0);
       await expect(page.getByRole('group', { name: 'Send updates', exact: true })
         .getByRole('img', { name: 'Mixed' })).toBeVisible();
-      await expect(page.locator(`${select} md-text-field[part="field"]`)).toBeHidden();
+      await expect(page.locator(`${select} awc-text-field[part="field"]`)).toBeHidden();
       await expect(page.getByRole('button', { name: 'Continue order' })).toHaveCount(0);
       await page.locator('label[data-awc-checkbox-label]').first().click();
       await page.locator(selectReadout).click();
-      await page.locator('awc-shell > md-button > [data-awc-browser-placeholder="md-button"]').click();
+      await page.locator('awc-shell > awc-button > [data-awc-browser-placeholder="awc-button"]').click();
       await expect(page.locator(selectReadout)).toContainText('Southern region');
       await expect(page.locator('#continue-count')).toHaveText('0');
       await editor.fill(earlyDraft + '!');
@@ -414,8 +414,8 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
       startBlazor();
     }
     await checkRuntime(page, evidence);
-    await expect(page.locator('awc-shell[data-awc-kind="md-select"][data-awc-ready~="attached"]')).toHaveCount(1);
-    await expect(page.locator('awc-shell[data-awc-kind="md-text-field"][data-awc-ready~="attached"]')).toHaveCount(1);
+    await expect(page.locator('awc-shell[data-awc-kind="awc-select"][data-awc-ready~="attached"]')).toHaveCount(1);
+    await expect(page.locator('awc-shell[data-awc-kind="awc-text-field"][data-awc-ready~="attached"]')).toHaveCount(1);
     evidence.selectRetainedOptions = await originalOptions.evaluate(nodes =>
       nodes.map(node => node.getAttribute('data-awc-child-key')));
     assert.deepEqual(evidence.selectRetainedOptions, ['region-north', 'region-south']);
@@ -443,10 +443,10 @@ for (const [name, engine] of Object.entries({ chromium, firefox, webkit })) {
     fetched(evidence.interactive, asset(versioned + 'fonts/material-symbols-outlined', 'woff2'));
     fetched(evidence.interactive, asset(versioned + 'awc-early', 'js'));
     fetched(evidence.interactive, asset(versioned + 'awc-bridge', 'js'));
-    fetched(evidence.interactive, asset(versioned + 'core/components/md-text-field', 'js'));
-    fetched(evidence.interactive, asset(versioned + 'core/components/md-checkbox', 'js'));
-    fetched(evidence.interactive, asset(versioned + 'core/components/md-select', 'js'));
-    fetched(evidence.interactive, asset(versioned + 'core/components/md-button', 'js'));
+    fetched(evidence.interactive, asset(versioned + 'core/components/awc-text-field', 'js'));
+    fetched(evidence.interactive, asset(versioned + 'core/components/awc-checkbox', 'js'));
+    fetched(evidence.interactive, asset(versioned + 'core/components/awc-select', 'js'));
+    fetched(evidence.interactive, asset(versioned + 'core/components/awc-button', 'js'));
     fetched(evidence.interactive, asset(library + 'AWCUI.Blazor', 'lib.module.js'));
     fetched(evidence.interactive, asset(base.pathname + '_framework/blazor.web', 'js'));
     if (expectedRuntime === 'Server') {

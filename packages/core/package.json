@@ -51,18 +51,18 @@
     "./dist/components/index.js",
     "./dist/components-csr/index.js",
     "./dist/md3/**",
-    "./dist/components/md-*.js",
-    "./dist/components-csr/md-*.js"
+    "./dist/components/awc-*.js",
+    "./dist/components-csr/awc-*.js"
   ],
   "size-limit": [
     {
-      "name": "custom element md-button (SSR-capable default, min+br)",
-      "path": "dist/components/md-button.js",
+      "name": "custom element awc-button (SSR-capable default, min+br)",
+      "path": "dist/components/awc-button.js",
       "limit": "19.3 kB"
     },
     {
-      "name": "custom element md-button (CSR build, min+br)",
-      "path": "dist/components-csr/md-button.js",
+      "name": "custom element awc-button (CSR build, min+br)",
+      "path": "dist/components-csr/awc-button.js",
       "limit": "16 kB"
     }
   ],
@@ -194,6 +194,7 @@
     "test:ssr": "node scripts/ssr-smoke.mjs && node --test scripts/ssr-attributes.test.mjs",
     "test:aria-references": "node --test scripts/aria-references.test.mjs",
     "test:definition-version": "node --test scripts/definition-marker.test.mjs",
+    "test:tag-prefix": "node --test scripts/tag-prefix.test.mjs",
     "test:charts:prerender": "node --test src/utils/charts/engine/prerender.browser.test.mjs src/utils/charts/engine/prerender-core.browser.test.mjs",
     "test:motion": "node --test scripts/initial-motion.test.mjs scripts/shadow-style-optimizer.test.mjs",
     "test:browser-placeholder": "node --test scripts/browser-placeholder.test.mjs",

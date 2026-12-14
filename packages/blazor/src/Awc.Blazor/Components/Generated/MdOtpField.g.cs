@@ -2,7 +2,7 @@
 #nullable enable
 namespace Awc.Blazor.Components;
 
-/// <summary><c>md-otp-field</c> — Material Design 3 one-time-code field.</summary>
+/// <summary><c>awc-otp-field</c> — Material Design 3 one-time-code field.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// <para>The following Core members remain deferred:</para>
@@ -83,7 +83,7 @@ public sealed partial class MdOtpField : global::Awc.Blazor.Components.MdInputBa
     public global::System.Threading.Tasks.Task FocusAsync(global::System.Threading.CancellationToken cancellationToken = default) =>
         CallVoidMethodAsync("setFocus", NoMethodArgs, cancellationToken);
 
-    internal override string InteractiveOnlyTag => "md-otp-field";
+    internal override string InteractiveOnlyTag => "awc-otp-field";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json, bool error, string errorText)
     {
@@ -122,7 +122,7 @@ public sealed partial class MdOtpField : global::Awc.Blazor.Components.MdInputBa
     };
 }
 
-/// <summary>The values Core accepts for the property <c>transform</c> of <c>md-otp-field</c>.</summary>
+/// <summary>The values Core accepts for the property <c>transform</c> of <c>awc-otp-field</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -135,7 +135,7 @@ public enum MdOtpFieldTransform
     Uppercase,
 }
 
-/// <summary>The values Core accepts for the property <c>validationType</c> of <c>md-otp-field</c>.</summary>
+/// <summary>The values Core accepts for the property <c>validationType</c> of <c>awc-otp-field</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -154,7 +154,7 @@ public enum MdOtpFieldValidationType
     Numeric,
 }
 
-/// <summary>The detail of the Core event <c>mdChange</c> of <c>md-otp-field</c>.</summary>
+/// <summary>The detail of the Core event <c>mdChange</c> of <c>awc-otp-field</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -164,7 +164,7 @@ public sealed class MdOtpFieldChangeEventArgs : global::System.EventArgs
     public required string Value { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdComplete</c> of <c>md-otp-field</c>.</summary>
+/// <summary>The detail of the Core event <c>mdComplete</c> of <c>awc-otp-field</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

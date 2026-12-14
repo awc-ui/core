@@ -82,7 +82,7 @@ for (const { mode, route, runtime } of modes) {
         await testInfo.attach(`identity-${mode}-${variant}-${browserName}.json`,{body:JSON.stringify(result,null,2),contentType:'application/json'});
         assert.equal(result.runtime,runtime);
         for(const pass of [result.pre,result.active]) {
-          assert.ok(pass.every(c=>c.kind==='md-text-field'&&c.mode==='shell'));
+          assert.ok(pass.every(c=>c.kind==='awc-text-field'&&c.mode==='shell'));
           assert.ok(pass.every(c=>/^[0-9a-f]{32}$/.test(c.id)));assert.equal(new Set(pass.map(c=>c.id)).size,pass.length);
         }
         const closed=result.logs.find(e=>Object.hasOwn(e.Arguments,'flagged')).Arguments;

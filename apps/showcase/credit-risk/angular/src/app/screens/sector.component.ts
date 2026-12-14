@@ -41,7 +41,7 @@ const CONCENTRATION_CAP = 0.2;
       [crumbs]="crumbs"
     >
       <ng-container aside>
-        <md-chip
+        <awc-chip
           variant="assist"
           appearance="filled"
           [attr.color]="share > cap ? 'error' : 'secondary'"
@@ -49,7 +49,7 @@ const CONCENTRATION_CAP = 0.2;
           [attr.label]="
             t('table.share') + ' ' + t.formatPercent(share, { maximumFractionDigits: 1 })
           "
-        ></md-chip>
+        ></awc-chip>
       </ng-container>
 
       <section class="grid-2">
@@ -108,7 +108,7 @@ const CONCENTRATION_CAP = 0.2;
              and slope is the whole point of a trend chart. -->
         <awc-panel>
           <awc-chart
-            tag="md-line-chart"
+            tag="awc-line-chart"
             [series]="trendSeries"
             [xAxis]="quarterAxis"
             [yAxes]="dualAxes"

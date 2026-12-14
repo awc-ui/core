@@ -23,7 +23,7 @@ export function createServer(catalog) {
   server.registerTool('get_component', {
     description: 'Read a Core component manual, structured API (properties, events, slots, CSS parts/tokens), or both. Use an exact tag returned by search_components.',
     annotations,
-    inputSchema: z.object({ tag: z.string().regex(/^md-[a-z0-9-]+$/).max(100), format: z.enum(['manual', 'api', 'both']).default('both') }),
+    inputSchema: z.object({ tag: z.string().regex(/^awc-[a-z0-9-]+$/).max(100), format: z.enum(['manual', 'api', 'both']).default('both') }),
   }, tool(({ tag, format }) => {
     const component = getComponent(catalog, tag);
     return { coreVersion: catalog.coreVersion, tag, source: component.source, ...(format !== 'api' ? { manual: component.manual } : {}), ...(format !== 'manual' ? { api: component.api } : {}) };

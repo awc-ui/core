@@ -1,13 +1,13 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('md-button', () => {
+test.describe('awc-button', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
-    await page.waitForSelector('md-button');
+    await page.waitForSelector('awc-button');
   });
 
   test('renders with default filled variant', async ({ page }) => {
-    const button = page.locator('md-button[variant="filled"]').first();
+    const button = page.locator('awc-button[variant="filled"]').first();
     await expect(button).toBeVisible();
     await expect(button).toHaveClass(/md-button--filled/);
   });
@@ -17,7 +17,7 @@ test.describe('md-button', () => {
 
     for (const variant of variants) {
       test(`renders ${variant} variant with correct class`, async ({ page }) => {
-        const button = page.locator(`md-button[variant="${variant}"]`).first();
+        const button = page.locator(`awc-button[variant="${variant}"]`).first();
         await expect(button).toBeVisible();
         await expect(button).toHaveClass(new RegExp(`md-button--${variant}`));
       });
@@ -25,7 +25,7 @@ test.describe('md-button', () => {
   });
 
   test('fires mdClick event on click', async ({ page }) => {
-    const button = page.locator('md-button[variant="filled"]').first();
+    const button = page.locator('awc-button[variant="filled"]').first();
 
     const clicked = await button.evaluate((el) => {
       return new Promise<boolean>((resolve) => {
@@ -38,7 +38,7 @@ test.describe('md-button', () => {
   });
 
   test('disabled button has aria-disabled and does not fire mdClick', async ({ page }) => {
-    const button = page.locator('md-button[disabled]').first();
+    const button = page.locator('awc-button[disabled]').first();
     await expect(button).toBeVisible();
     await expect(button).toHaveAttribute('aria-disabled', 'true');
 
@@ -53,7 +53,7 @@ test.describe('md-button', () => {
   });
 
   test('loading button shows spinner in shadow DOM', async ({ page }) => {
-    const button = page.locator('md-button[loading]').first();
+    const button = page.locator('awc-button[loading]').first();
     await expect(button).toBeVisible();
     await expect(button).toHaveAttribute('aria-disabled', 'true');
 
@@ -64,7 +64,7 @@ test.describe('md-button', () => {
   });
 
   test('button with icon renders icon element in shadow DOM', async ({ page }) => {
-    const button = page.locator('md-button[icon="add"]').first();
+    const button = page.locator('awc-button[icon="add"]').first();
     await expect(button).toBeVisible();
 
     const iconText = await button.evaluate(
@@ -74,7 +74,7 @@ test.describe('md-button', () => {
   });
 
   test('keyboard Enter fires mdClick event', async ({ page }) => {
-    const button = page.locator('md-button[variant="filled"]').first();
+    const button = page.locator('awc-button[variant="filled"]').first();
 
     await button.evaluate((el) => {
       (window as any).__mdClickFired = false;
@@ -91,7 +91,7 @@ test.describe('md-button', () => {
   });
 
   test('keyboard Enter does NOT fire mdClick on disabled button', async ({ page }) => {
-    const button = page.locator('md-button[disabled]').first();
+    const button = page.locator('awc-button[disabled]').first();
 
     await button.evaluate((el) => {
       (window as any).__mdClickFiredDisabled = false;
@@ -108,18 +108,18 @@ test.describe('md-button', () => {
   });
 
   test('button has role="button" and tabindex="0"', async ({ page }) => {
-    const button = page.locator('md-button[variant="filled"]').first();
+    const button = page.locator('awc-button[variant="filled"]').first();
     await expect(button).toHaveAttribute('role', 'button');
     await expect(button).toHaveAttribute('tabindex', '0');
   });
 
   test('disabled button has tabindex="-1"', async ({ page }) => {
-    const button = page.locator('md-button[disabled]').first();
+    const button = page.locator('awc-button[disabled]').first();
     await expect(button).toHaveAttribute('tabindex', '-1');
   });
 
   test('button label is rendered via slot', async ({ page }) => {
-    const button = page.locator('md-button[variant="filled"]').first();
+    const button = page.locator('awc-button[variant="filled"]').first();
     const text = await button.textContent();
     expect(text?.trim()).toBe('Filled');
   });

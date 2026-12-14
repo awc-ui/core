@@ -1,12 +1,12 @@
 <pictor-screen
   [title]="studio.t('Your creative workspace')"
   [subtitle]="studio.t('A little structure. Infinite possibility.')"
-  ><md-button
+  ><awc-button
     aside
     variant="tonal"
     icon="arrow_outward"
     (click)="studio.go(route.editor())"
-    >{{ studio.t('Resume designing') }}</md-button
+    >{{ studio.t('Resume designing') }}</awc-button
   >
   <section
     class="pictor-hero"
@@ -27,16 +27,16 @@
         refine and export in one beautifully connected studio.') }}
       </p>
       <div class="pictor-hero__actions">
-        <md-button
+        <awc-button
           variant="filled"
           icon="draw"
           (click)="studio.go(route.editor())"
-          >{{ studio.t('Enter the studio') }}</md-button
-        ><md-button
+          >{{ studio.t('Enter the studio') }}</awc-button
+        ><awc-button
           variant="text"
           icon="auto_awesome"
           (click)="scrollTemplates()"
-          >{{ studio.t('Start with a spark') }}</md-button
+          >{{ studio.t('Start with a spark') }}</awc-button
         >
       </div>
       <div class="pictor-hero__facts">
@@ -147,7 +147,7 @@
       />
     </div>
     <div class="pictor-filterbar">
-      <md-button-group
+      <awc-button-group
         class="pictor-file-filters"
         variant="standard"
         size="sm"
@@ -157,14 +157,14 @@
         (mdSelectionChange)="filter=$any($event).detail.values[0] ?? 'all'"
       >
         @for(option of filterOptions; track option.value) {
-        <md-button
+        <awc-button
           variant="tonal"
           [value]="option.value"
           [selected]="filter===option.value"
           [icon]="option.icon"
-          >{{studio.t(option.label)}}</md-button
+          >{{studio.t(option.label)}}</awc-button
         >
-        } </md-button-group
+        } </awc-button-group
       ><pictor-text
         [live]="true"
         [label]="studio.t('Search files')"
@@ -181,7 +181,7 @@
     @if(files.length){
     <div class="pictor-file-grid" [attr.data-view]="view">
       @for(file of files;track file.id){<pictor-file-card [file]="file"
-        ><md-icon-button
+        ><awc-icon-button
           [icon]="favorites.includes(file.id)?'star':'star_outline'"
           [attr.aria-label]="studio.t(favorites.includes(file.id)?'Unstar {name}':'Star {name}',{name:file.name})"
           (click)="favorite(file.id)" /></pictor-file-card
@@ -197,8 +197,8 @@
         {{ studio.t('Try another search or star a design to collect it here.')
         }}
       </p>
-      <md-button variant="text" (click)="reset()"
-        >{{ studio.t('Show all files') }}</md-button
+      <awc-button variant="text" (click)="reset()"
+        >{{ studio.t('Show all files') }}</awc-button
       >
     </div>
     }
@@ -217,10 +217,10 @@
       studio.t.formatNumber(selected.layers.length)}) }}
     </p>
     <div actions>
-      <md-button variant="text" (click)="template=null"
-        >{{ studio.t('Keep exploring') }}</md-button
-      ><md-button variant="filled" icon="auto_awesome" (click)="applyTemplate()"
-        >{{ studio.t('Make it yours') }}</md-button
+      <awc-button variant="text" (click)="template=null"
+        >{{ studio.t('Keep exploring') }}</awc-button
+      ><awc-button variant="filled" icon="auto_awesome" (click)="applyTemplate()"
+        >{{ studio.t('Make it yours') }}</awc-button
       >
     </div></pictor-dialog
   >}

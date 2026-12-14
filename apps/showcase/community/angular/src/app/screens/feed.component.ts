@@ -65,49 +65,49 @@ import { ShowcaseComponent } from '../lib/screen.base';
       <div class="columns">
         <div class="columns__main">
           <div class="discovery-tools">
-            <md-text-field [label]="copy.search" [value]="search" (mdInput)="onSearch($event)"
+            <awc-text-field [label]="copy.search" [value]="search" (mdInput)="onSearch($event)"
               ><span slot="leading-icon" class="material-symbols-outlined" aria-hidden="true"
                 >search</span
-              ></md-text-field
+              ></awc-text-field
             >
             <div class="discovery-tools__filters" role="group" [attr.aria-label]="copy.eyebrow">
-              <md-button
+              <awc-button
                 [variant]="filter === 'all' ? 'tonal' : 'text'"
                 size="sm"
                 icon="auto_awesome"
                 [attr.aria-pressed]="filter === 'all'"
                 (mdClick)="setFilter('all')"
-                >{{ copy.all }}</md-button
+                >{{ copy.all }}</awc-button
               >
-              <md-button
+              <awc-button
                 [variant]="filter === 'friends' ? 'tonal' : 'text'"
                 size="sm"
                 icon="people"
                 [attr.aria-pressed]="filter === 'friends'"
                 (mdClick)="setFilter('friends')"
-                >{{ copy.second }}</md-button
+                >{{ copy.second }}</awc-button
               >
-              <md-button
+              <awc-button
                 [variant]="filter === 'groups' ? 'tonal' : 'text'"
                 size="sm"
                 icon="groups"
                 [attr.aria-pressed]="filter === 'groups'"
                 (mdClick)="setFilter('groups')"
-                >{{ copy.third }}</md-button
+                >{{ copy.third }}</awc-button
               >
             </div>
             <div class="discovery-tools__row">
               <p class="discovery-tools__count" role="status">
                 {{ discoveryCount(items.length, t.locale) }}
               </p>
-              <md-button
+              <awc-button
                 class="discovery-tools__reset"
                 size="sm"
                 variant="text"
                 icon="restart_alt"
                 [disabled]="!search && filter === 'all'"
                 (mdClick)="search = ''; setFilter('all')"
-                >{{ copy.clear }}</md-button
+                >{{ copy.clear }}</awc-button
               >
             </div>
           </div>
@@ -125,9 +125,9 @@ import { ShowcaseComponent } from '../lib/screen.base';
 
           @if (shown < items.length) {
             <div class="feed__more">
-              <md-button variant="tonal" icon="expand_more" (mdClick)="shown = items.length">{{
+              <awc-button variant="tonal" icon="expand_more" (mdClick)="shown = items.length">{{
                 t('community.action.viewAll')
-              }}</md-button>
+              }}</awc-button>
             </div>
           } @else {
             <div class="feed__end" [hidden]="items.length === 0">
@@ -143,7 +143,7 @@ import { ShowcaseComponent } from '../lib/screen.base';
         </aside>
       </div>
 
-      <awc-snackbar [message]="message" [onClose]="close"></awc-snackbar>
+      <awc-showcase-snackbar [message]="message" [onClose]="close"></awc-showcase-snackbar>
     </awc-screen>
   `,
 })

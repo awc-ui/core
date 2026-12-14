@@ -51,9 +51,9 @@ export function snippetProperties(state) {
   const edited = state.editedTag === state.selected.tag ? state.editedProps || {} : {};
   const declared = new Map((state.selected.properties || []).map(property => [property.name, property]));
   return Object.fromEntries(Object.entries(state.props || {}).filter(([name, value]) => {
-    if (state.selected.tag === 'md-button' && name === 'aria-expanded') return typeof value === 'boolean';
-    if (['md-icon-button', 'md-fab', 'md-fab-menu-item', 'md-segmented-button', 'md-split-button'].includes(state.selected.tag) && name === 'aria-label') return typeof value === 'string';
-    if (state.selected.tag === 'md-segmented-button' && state.segmentedContext?.mode === 'set' && SEGMENTED_PARENT_PROPERTIES.includes(name)) return false;
+    if (state.selected.tag === 'awc-button' && name === 'aria-expanded') return typeof value === 'boolean';
+    if (['awc-icon-button', 'awc-fab', 'awc-fab-menu-item', 'awc-segmented-button', 'awc-split-button'].includes(state.selected.tag) && name === 'aria-label') return typeof value === 'string';
+    if (state.selected.tag === 'awc-segmented-button' && state.segmentedContext?.mode === 'set' && SEGMENTED_PARENT_PROPERTIES.includes(name)) return false;
     if (!declared.has(name) || value === undefined) return false;
     if (Object.hasOwn(fixture, name) || Object.hasOwn(edited, name)) return true;
     const property = declared.get(name);
@@ -121,7 +121,7 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
         } else if (current.getAttribute(name) !== value) current.setAttribute(name, value);
       }
       managedAttributes.set(current, next);
-      if (current.localName === 'md-text-field' && next.has('value') && current.value !== next.get('value')) current.value = next.get('value');
+      if (current.localName === 'awc-text-field' && next.has('value') && current.value !== next.get('value')) current.value = next.get('value');
       // Highlight spans do not change source geometry. Keep them when the code
       // is unchanged, and keep the live snippet mounted for updateSnippet().
       if (current.id === 'usage-snippet' || current.id === 'blazor-usage-support') return;
@@ -149,7 +149,7 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
       const matches = pairs(parent, template);
       matches.forEach(([existing, next], index) => {
         if (existing && next.nodeType === 1) inspect(existing, next);
-        else if (!existing && next.nodeType === 1 && (next.localName.startsWith('md-') || [...next.querySelectorAll('*')].some(node => node.localName.startsWith('md-')))) {
+        else if (!existing && next.nodeType === 1 && (next.localName.startsWith('awc-') || [...next.querySelectorAll('*')].some(node => node.localName.startsWith('awc-')))) {
           // Hydrate at the final parent and position. Moving a hydrated custom
           // element can tear down its observers in disconnectedCallback.
           const node = next.cloneNode(true); remember(node);
@@ -197,7 +197,7 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
     for (const tooltip of document.querySelectorAll('[data-doc-tooltip]')) tooltip.position = position;
   });
 
-  // md-tooltip owns positioning, hover/focus timers, aria-description and Escape.
+  // awc-tooltip owns positioning, hover/focus timers, aria-description and Escape.
   // Its lifecycle events do not bubble: capture coordinates one open help popup.
   listen(document, 'mdOpen', event => {
     const tooltip = event.target;
@@ -222,8 +222,8 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
     const state = getState(), key = String(++sequence);
     const doc = memberDocumentation(state.selected, kind, member, platform);
     const values = doc.options?.length ? doc.options.map(value => JSON.stringify(value)).join(' · ') : '';
-    return `<md-tooltip class="documentation-tooltip" data-doc-tooltip="${key}" variant="rich" position="${tooltipPosition()}" show-delay="350" hide-delay="300">
-      <md-icon-button class="doc-info" data-doc-info="${key}" icon="info" size="xs" aria-label="About ${escape(member.name || 'the default slot')}"></md-icon-button>
+    return `<awc-tooltip class="documentation-tooltip" data-doc-tooltip="${key}" variant="rich" position="${tooltipPosition()}" show-delay="350" hide-delay="300">
+      <awc-icon-button class="doc-info" data-doc-info="${key}" icon="info" size="xs" aria-label="About ${escape(member.name || 'the default slot')}"></awc-icon-button>
       <strong slot="subhead" class="doc-tooltip-title">${escape(doc.name || 'Default slot')}</strong>
       <div slot="content" class="doc-tooltip-content" tabindex="0" aria-label="${escape(doc.name || 'Default slot')} documentation">
         <p>${prose(doc.description)}</p>
@@ -233,15 +233,15 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
         ${doc.returnType && doc.returnType !== 'inferred' ? `<p>Returns <code>${escape(doc.returnType)}</code></p>` : ''}
         ${doc.usage ? `<p>${prose(doc.usage)}</p>` : ''}<p class="doc-support">${escape(doc.support?.description || '')}</p>
       </div>
-    </md-tooltip>`;
+    </awc-tooltip>`;
   }
   function categoryInfo(title) {
     const key = String(++sequence);
-    return `<md-tooltip class="documentation-tooltip usage-category-tooltip" data-doc-tooltip="${key}" data-category-info="${escape(title)}" variant="rich" position="${tooltipPosition()}" show-delay="350" hide-delay="300">
-      <md-icon-button class="doc-info" data-doc-info="${key}" icon="info" size="xs" aria-label="About ${escape(title)}"></md-icon-button>
+    return `<awc-tooltip class="documentation-tooltip usage-category-tooltip" data-doc-tooltip="${key}" data-category-info="${escape(title)}" variant="rich" position="${tooltipPosition()}" show-delay="350" hide-delay="300">
+      <awc-icon-button class="doc-info" data-doc-info="${key}" icon="info" size="xs" aria-label="About ${escape(title)}"></awc-icon-button>
       <strong slot="subhead" class="doc-tooltip-title">${escape(title)}</strong>
       <div slot="content" class="doc-tooltip-content" tabindex="0" aria-label="${escape(title)} explanation"><p>${prose(snippetLanguage === 'blazor' ? blazorCategoryDescriptions[title] || categoryDescriptions[title] : categoryDescriptions[title])}</p></div>
-    </md-tooltip>`;
+    </awc-tooltip>`;
   }
   function filterProperties() {
     const query = (document.querySelector('#props-search')?.value || '').trim().toLowerCase();
@@ -262,7 +262,7 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
     template.innerHTML = recipe.html;
     const target = template.content.querySelector(state.selected.tag);
     if (target) applyOverrides(target, false);
-    const options = { html: template.innerHTML, sourceHtml: recipe.html, slots: state.docSlotValues, chartSeriesMode: 'declarative', chartDataMode: 'declarative', ...componentAppearanceOptions(state), ...(state.selected.tag === 'md-meter' ? { themeTokens: state.meterThemeTokens } : {}), ...(state.selected.tag === 'md-segmented-button' ? { segmentedContext: state.segmentedContext } : {}), ...(state.selected.tag === 'md-button-group' ? { buttonGroupSelection: state.buttonGroupSelection } : {}), ...(Object.hasOwn(state.docSlotValues || {}, '') ? { text: state.docSlotValues[''] } : {}) };
+    const options = { html: template.innerHTML, sourceHtml: recipe.html, slots: state.docSlotValues, chartSeriesMode: 'declarative', chartDataMode: 'declarative', ...componentAppearanceOptions(state), ...(state.selected.tag === 'awc-meter' ? { themeTokens: state.meterThemeTokens } : {}), ...(state.selected.tag === 'awc-segmented-button' ? { segmentedContext: state.segmentedContext } : {}), ...(state.selected.tag === 'awc-button-group' ? { buttonGroupSelection: state.buttonGroupSelection } : {}), ...(Object.hasOwn(state.docSlotValues || {}, '') ? { text: state.docSlotValues[''] } : {}) };
     if (language === 'blazor') {
       const profile = componentAppearance(state.selected.tag);
       const local = profile ? webAppearanceValues(state.selected, state[profile.key]) : {};
@@ -345,7 +345,7 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
     const state = getState();
     const recipe = state.chartRecipe || recipeFor(state.selected.tag);
     if (recipe.text === undefined) return '';
-    return `<div class="prop-control text" data-search="text label content default slot string"><div class="prop-heading"><label class="prop-label" for="component-text"><code>${escape(recipe.textLabel || 'Text')}</code></label>${infoButton('slot', { name: '' })}<span class="prop-type">content</span></div><md-text-field id="component-text" aria-label="Text" aria-describedby="component-text-note" variant="outlined" density="-3" value="${escape(slotValue(''))}"></md-text-field><p class="prop-note" id="component-text-note">${escape(recipe.textDescription || 'Visible content. Updates the preview and usage examples.')}</p></div>`;
+    return `<div class="prop-control text" data-search="text label content default slot string"><div class="prop-heading"><label class="prop-label" for="component-text"><code>${escape(recipe.textLabel || 'Text')}</code></label>${infoButton('slot', { name: '' })}<span class="prop-type">content</span></div><awc-text-field id="component-text" aria-label="Text" aria-describedby="component-text-note" variant="outlined" density="-3" value="${escape(slotValue(''))}"></awc-text-field><p class="prop-note" id="component-text-note">${escape(recipe.textDescription || 'Visible content. Updates the preview and usage examples.')}</p></div>`;
   }
   function bindTextControl() {
     buttonConfigurationUI.bind();
@@ -363,7 +363,7 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
     buttonConfigurationUI.apply(target);
     groupConfigurationUI.apply(target);
     meterConfigurationUI.apply(target);
-    if (state.selected.tag === 'md-segmented-button') applySegmentedContext(target, state.segmentedContext);
+    if (state.selected.tag === 'awc-segmented-button') applySegmentedContext(target, state.segmentedContext);
     if (includeAppearance) appearanceUI.apply(target);
     for (const [name, value] of Object.entries(state.docSlotValues || {})) {
       if (!editableTextSlot(state.selected, name)) continue;
@@ -386,7 +386,7 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
   function slotEditor(slot, index) {
     const state = getState(), component = state.selected;
     if (!editableTextSlot(component, slot.name)) return '<p class="prop-note">Use the composition above for this slot. Its icons, controls or child components remain interactive in the preview.</p>';
-    return `<div class="usage-try-it"><p>Try plain text in the Web preview and usage code. Clear the field to render empty content.</p><md-text-field id="slot-${index}" data-slot-index="${index}" label="${escape(slot.name || 'Default')} slot text" aria-label="${escape(slot.name || 'Default')} slot text" placeholder="Use fixture content" value="${escape(slotValue(slot.name))}" density="-2" variant="outlined"></md-text-field></div>`;
+    return `<div class="usage-try-it"><p>Try plain text in the Web preview and usage code. Clear the field to render empty content.</p><awc-text-field id="slot-${index}" data-slot-index="${index}" label="${escape(slot.name || 'Default')} slot text" aria-label="${escape(slot.name || 'Default')} slot text" placeholder="Use fixture content" value="${escape(slotValue(slot.name))}" density="-2" variant="outlined"></awc-text-field></div>`;
   }
   function memberRow(kind, member, content = '') {
     const state = getState(), doc = memberDocumentation(state.selected, kind, member, documentationPlatform());
@@ -394,14 +394,14 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
       <p>${prose(doc.description)}</p>${content}</article>`;
   }
   function codeCard({ id, title, description, language, code, payload }) {
-    return `<md-card id="${id}" class="usage-code-card" variant="filled" full-width density="-3"${payload ? ` data-usage-payload="${escape(payload)}"` : ''}><div class="usage-code-card-heading"><h4 id="${id}-title">${escape(title)}</h4><div class="usage-code-card-actions"><span class="usage-code-language">${escape(codeLanguageLabels[language] || language)}</span><md-icon-button icon="content_copy" size="xs" data-copy-api-code="${id}-code" aria-label="Copy ${escape(title)}"></md-icon-button></div></div><p class="usage-code-description">${prose(description)}</p><pre id="${id}-code" class="usage-code-body" data-code-language="${language}" tabindex="0" aria-labelledby="${id}-title">${escape(code)}</pre></md-card>`;
+    return `<awc-card id="${id}" class="usage-code-card" variant="filled" full-width density="-3"${payload ? ` data-usage-payload="${escape(payload)}"` : ''}><div class="usage-code-card-heading"><h4 id="${id}-title">${escape(title)}</h4><div class="usage-code-card-actions"><span class="usage-code-language">${escape(codeLanguageLabels[language] || language)}</span><awc-icon-button icon="content_copy" size="xs" data-copy-api-code="${id}-code" aria-label="Copy ${escape(title)}"></awc-icon-button></div></div><p class="usage-code-description">${prose(description)}</p><pre id="${id}-code" class="usage-code-body" data-code-language="${language}" tabindex="0" aria-labelledby="${id}-title">${escape(code)}</pre></awc-card>`;
   }
   function nativeIntegration() {
     if (!['swift', 'android'].includes(snippetLanguage)) return '';
     return `<div class="native-integration-examples">${[
       ['state', 'Native content & state', nativeUsageExample(getState().selected, snippetLanguage)],
       ['theme', 'Native theme colors', nativeThemeExample(getState().selected, snippetLanguage)],
-    ].filter(([, , example]) => example.code).map(([key, title, example]) => `<md-accordion-item id="usage-native-${key}" data-usage-disclosure headline="${title}" heading-level="3" density="-3">${codeCard({ id: `usage-native-${key}-example`, ...example })}${example.notes?.length ? `<ul class="usage-api-notes">${example.notes.map(note => `<li>${prose(note)}</li>`).join('')}</ul>` : ''}</md-accordion-item>`).join('')}</div>`;
+    ].filter(([, , example]) => example.code).map(([key, title, example]) => `<awc-accordion-item id="usage-native-${key}" data-usage-disclosure headline="${title}" heading-level="3" density="-3">${codeCard({ id: `usage-native-${key}-example`, ...example })}${example.notes?.length ? `<ul class="usage-api-notes">${example.notes.map(note => `<li>${prose(note)}</li>`).join('')}</ul>` : ''}</awc-accordion-item>`).join('')}</div>`;
   }
   function memberExample(kind, member, index) {
     const example = snippetLanguage === 'blazor' ? blazorApiExample(getState().selected, kind, member) : apiExample(getState().selected, kind, member, snippetLanguage);
@@ -414,7 +414,7 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
   function eventPayload(event, index) {
     if (snippetLanguage === 'blazor') {
       const payload = blazorEventType(getState().selected, event);
-      return payload ? `<div class="event-payload"><p class="payload-heading">Event data · <code>${escape(payload.type)}</code></p><p>The typed C# value received by the Razor callback.</p><md-accordion-item id="usage-type-${index}" data-usage-disclosure class="usage-type-disclosure" headline="Type definition" heading-level="4" density="-3">${codeCard({ id: `usage-payload-${index}`, title: 'Type definition', description: `The C# callback contract for \`${event.name}\`.`, language: 'csharp', code: payload.code, payload: event.name })}</md-accordion-item></div>` : '';
+      return payload ? `<div class="event-payload"><p class="payload-heading">Event data · <code>${escape(payload.type)}</code></p><p>The typed C# value received by the Razor callback.</p><awc-accordion-item id="usage-type-${index}" data-usage-disclosure class="usage-type-disclosure" headline="Type definition" heading-level="4" density="-3">${codeCard({ id: `usage-payload-${index}`, title: 'Type definition', description: `The C# callback contract for \`${event.name}\`.`, language: 'csharp', code: payload.code, payload: event.name })}</awc-accordion-item></div>` : '';
     }
     if (documentationPlatform() !== 'web') return '';
     const state = getState(), doc = memberDocumentation(state.selected, 'event', event, 'web');
@@ -422,7 +422,7 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
     const fields = payload.fields.length ? `<dl class="payload-fields">${payload.fields.map(field => `<div class="payload-field"><dt><code>${escape(field.name)}</code>${field.optional ? '<span class="payload-field-optional">Optional</span>' : ''}<code class="payload-field-type">${escape(field.type)}</code></dt><dd>${prose(field.description)}</dd></div>`).join('')}</dl>` : '';
     const typeLabel = payload.fields.length ? doc.payloadType?.name || 'object' : payload.type.length < 80 && !/[\n{};]/.test(payload.type) ? payload.type : 'declared type';
     return `<div class="event-payload"><p class="payload-heading">Event data${payload.empty ? '' : ` · <code>${escape(typeLabel)}</code>`}</p><p>${escape(payload.description)}</p>${fields}
-      ${payload.empty ? '' : `<md-accordion-item id="usage-type-${index}" data-usage-disclosure class="usage-type-disclosure" headline="Type definition" heading-level="4" density="-3">${codeCard({ id: `usage-payload-${index}`, title: 'Type definition', description: `The TypeScript contract for \`${event.name}\` event detail.`, language: 'typescript', code: payload.definition, payload: event.name })}</md-accordion-item>`}
+      ${payload.empty ? '' : `<awc-accordion-item id="usage-type-${index}" data-usage-disclosure class="usage-type-disclosure" headline="Type definition" heading-level="4" density="-3">${codeCard({ id: `usage-payload-${index}`, title: 'Type definition', description: `The TypeScript contract for \`${event.name}\` event detail.`, language: 'typescript', code: payload.definition, payload: event.name })}</awc-accordion-item>`}
       </div>`;
   }
   function renderCssVariables(styles) {
@@ -435,7 +435,7 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
       : 'No public CSS variables declared.';
     stylesUI.render(styles);
   }
-  const frameworkTabs = () => `<md-tabs id="usage-language-tabs" variant="secondary" tab-width="auto" active-tab-index="${snippetLanguages.findIndex(language => language.id === snippetLanguage)}" aria-label="Code language">${snippetLanguages.map(language => `<md-tab id="usage-language-${language.id}" label="${escape(language.label)}" data-snippet-language="${language.id}" inline-icon>${usageBrandIcon(language.id)}</md-tab>`).join('')}</md-tabs>`;
+  const frameworkTabs = () => `<awc-tabs id="usage-language-tabs" variant="secondary" tab-width="auto" active-tab-index="${snippetLanguages.findIndex(language => language.id === snippetLanguage)}" aria-label="Code language">${snippetLanguages.map(language => `<awc-tab id="usage-language-${language.id}" label="${escape(language.label)}" data-snippet-language="${language.id}" inline-icon>${usageBrandIcon(language.id)}</awc-tab>`).join('')}</awc-tabs>`;
   function renderUsage({ frameworkOnly = false } = {}) {
     cancelPreparation();
     const state = getState(), component = state.selected, web = state.platform === 'web';
@@ -454,24 +454,24 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
       const id = `usage-section-${title.toLowerCase().replace(/[^a-z]+/g, '-')}`;
       const empty = title === 'Methods' ? 'This component has no public methods. Configure it through properties and respond through events.' : `This component does not declare public ${title.toLowerCase()}.`;
       const content = rows.length ? body : `<p class="usage-empty">${escape(empty)}</p>`;
-      const count = `<md-chip class="usage-section-count" variant="input" selectable="false" removable="false" appearance="filled" density="-4" inert aria-hidden="true" tabindex="-1">${rows.length}</md-chip>`;
-      if (!Object.hasOwn(categoryDescriptions, title)) return `<md-card id="${id}" class="usage-section" data-usage-section="${escape(title)}" variant="outlined" full-width density="-3"><div class="usage-section-heading"><div class="usage-section-label"><h3 class="usage-section-title">${escape(title)}<span class="sr-only">, ${rows.length} declarations</span></h3>${count}</div>${action}</div>${content}</md-card>`;
+      const count = `<awc-chip class="usage-section-count" variant="input" selectable="false" removable="false" appearance="filled" density="-4" inert aria-hidden="true" tabindex="-1">${rows.length}</awc-chip>`;
+      if (!Object.hasOwn(categoryDescriptions, title)) return `<awc-card id="${id}" class="usage-section" data-usage-section="${escape(title)}" variant="outlined" full-width density="-3"><div class="usage-section-heading"><div class="usage-section-label"><h3 class="usage-section-title">${escape(title)}<span class="sr-only">, ${rows.length} declarations</span></h3>${count}</div>${action}</div>${content}</awc-card>`;
       const summary = rows.length ? categorySummaries[title] : `No public ${title.toLowerCase()} for this component.`;
       // Interactive help stays outside the accordion's own header button.
-      return `<section class="usage-accordion-section"><md-accordion-item id="${id}" class="usage-section usage-accordion" data-usage-section="${escape(title)}" headline="${escape(title)}" heading-level="3" region-role="group" density="-3"${expandedSections.has(title) ? ' expanded' : ''}><span slot="headline" class="sr-only">${escape(title)}, ${rows.length} declarations. ${escape(summary)}</span><div class="usage-accordion-body">${action ? `<div class="usage-accordion-action">${action}</div>` : ''}${content}</div></md-accordion-item><div class="usage-accordion-tools"><div class="usage-accordion-copy"><div class="usage-accordion-title-row"><span class="usage-accordion-label" aria-hidden="true">${escape(title)}</span>${categoryInfo(title)}</div><p class="usage-accordion-summary" aria-hidden="true">${escape(summary)}</p></div>${count}</div></section>`;
+      return `<section class="usage-accordion-section"><awc-accordion-item id="${id}" class="usage-section usage-accordion" data-usage-section="${escape(title)}" headline="${escape(title)}" heading-level="3" region-role="group" density="-3"${expandedSections.has(title) ? ' expanded' : ''}><span slot="headline" class="sr-only">${escape(title)}, ${rows.length} declarations. ${escape(summary)}</span><div class="usage-accordion-body">${action ? `<div class="usage-accordion-action">${action}</div>` : ''}${content}</div></awc-accordion-item><div class="usage-accordion-tools"><div class="usage-accordion-copy"><div class="usage-accordion-title-row"><span class="usage-accordion-label" aria-hidden="true">${escape(title)}</span>${categoryInfo(title)}</div><p class="usage-accordion-summary" aria-hidden="true">${escape(summary)}</p></div>${count}</div></section>`;
     };
     const events = component.events || [], slots = component.slots || [], methods = component.methods || [], styles = component.cssProperties || [], parts = component.cssParts || [];
     const markup = `<div class="usage-intro"><h2>Usage</h2><p>Choose your framework to see how to render this component, handle events, add content and customize its appearance.</p></div>
-      <section class="usage-example" aria-label="Live usage example"><div class="usage-code-heading">${frameworkTabs()}</div><md-card class="usage-snippet-card" variant="outlined" full-width><div class="usage-snippet-actions"><md-button type="button" id="copy-usage" variant="text" size="xs" icon="content_copy" aria-label="Copy usage code">Copy</md-button></div><pre id="usage-snippet" class="usage-code" tabindex="0" aria-label="Usage code"></pre></md-card><div id="blazor-usage-support"></div></section>
+      <section class="usage-example" aria-label="Live usage example"><div class="usage-code-heading">${frameworkTabs()}</div><awc-card class="usage-snippet-card" variant="outlined" full-width><div class="usage-snippet-actions"><awc-button type="button" id="copy-usage" variant="text" size="xs" icon="content_copy" aria-label="Copy usage code">Copy</awc-button></div><pre id="usage-snippet" class="usage-code" tabindex="0" aria-label="Usage code"></pre></awc-card><div id="blazor-usage-support"></div></section>
       ${nativeIntegration()}
-      <div class="api-reference"><div class="usage-api-toolbar"><div><h3>API examples</h3><p>Practical recipes for each API. Changing the framework updates every example.</p></div><md-select id="api-framework" label="Framework" aria-label="API examples framework" value="${snippetLanguage}" variant="outlined" density="-2">${snippetLanguages.map(language => `<md-select-option value="${language.id}">${language.id === 'swift' ? 'SwiftUI / iOS' : escape(language.label)}</md-select-option>`).join('')}</md-select></div>
-      ${section('Events', events, events.map((event, index) => memberRow('event', event, memberExample('event', event, index) + eventPayload(event, index))).join(''), events.length ? '<md-button type="button" id="watch-usage-events" class="usage-action" variant="tonal" size="xs" density="0" icon="bolt">Watch live events</md-button>' : '')}
+      <div class="api-reference"><div class="usage-api-toolbar"><div><h3>API examples</h3><p>Practical recipes for each API. Changing the framework updates every example.</p></div><awc-select id="api-framework" label="Framework" aria-label="API examples framework" value="${snippetLanguage}" variant="outlined" density="-2">${snippetLanguages.map(language => `<awc-select-option value="${language.id}">${language.id === 'swift' ? 'SwiftUI / iOS' : escape(language.label)}</awc-select-option>`).join('')}</awc-select></div>
+      ${section('Events', events, events.map((event, index) => memberRow('event', event, memberExample('event', event, index) + eventPayload(event, index))).join(''), events.length ? '<awc-button type="button" id="watch-usage-events" class="usage-action" variant="tonal" size="xs" density="0" icon="bolt">Watch live events</awc-button>' : '')}
       ${section('Slots', slots, slots.map((slot, index) => memberRow('slot', slot, memberExample('slot', slot, index) + slotEditor(slot, index))).join(''))}
       ${section('Methods', methods, methods.map((method, index) => {
         const doc = memberDocumentation(component, 'method', method, documentationPlatform());
         const available = web || typeof invokeNativeMethod === 'function' && nativeMethodSupported(component.tag, method.name, component.support?.[state.platform]);
         const signature = method.signature || `${method.name}(${method.params || (method.parameters || []).map(p => `${p.name}: ${p.type?.text || p.type || 'unknown'}`).join(', ')})`;
-        return memberRow('method', method, `<code class="usage-signature">${escape(signature)}</code>${doc.returnType && doc.returnType !== 'inferred' ? `<p>Returns <code>${escape(doc.returnType)}</code></p>` : ''}${memberExample('method', method, index)}<div class="usage-try-it"><p>${available ? `Try this method in the ${web ? 'Web' : 'native'} preview. Supply arguments as a JSON array.` : 'Switch the preview to Web to try this source method.'}</p><md-text-field id="method-${index}" data-method-args="${index}" data-method-name="${escape(method.name)}" label="Arguments (JSON array)" value="${escape(methodArguments.get(method.name) ?? JSON.stringify(methodExampleArguments(component, method) ?? []))}" density="-2" variant="outlined" ${available ? '' : 'disabled'}></md-text-field><md-button type="button" class="usage-action" variant="tonal" size="xs" data-run-method="${index}" ${available ? '' : 'disabled'}>Run ${escape(method.name)}</md-button><output class="usage-result" id="method-result-${index}" aria-live="polite"></output></div>`);
+        return memberRow('method', method, `<code class="usage-signature">${escape(signature)}</code>${doc.returnType && doc.returnType !== 'inferred' ? `<p>Returns <code>${escape(doc.returnType)}</code></p>` : ''}${memberExample('method', method, index)}<div class="usage-try-it"><p>${available ? `Try this method in the ${web ? 'Web' : 'native'} preview. Supply arguments as a JSON array.` : 'Switch the preview to Web to try this source method.'}</p><awc-text-field id="method-${index}" data-method-args="${index}" data-method-name="${escape(method.name)}" label="Arguments (JSON array)" value="${escape(methodArguments.get(method.name) ?? JSON.stringify(methodExampleArguments(component, method) ?? []))}" density="-2" variant="outlined" ${available ? '' : 'disabled'}></awc-text-field><awc-button type="button" class="usage-action" variant="tonal" size="xs" data-run-method="${index}" ${available ? '' : 'disabled'}>Run ${escape(method.name)}</awc-button><output class="usage-result" id="method-result-${index}" aria-live="polite"></output></div>`);
       }).join(''))}
       ${section('CSS parts', parts, parts.map((part, index) => memberRow('cssPart', part, memberExample('cssPart', part, index))).join(''))}
       ${(component.dataTypes?.length || component.callableProps?.length) ? section('Data & callback types', [...(component.dataTypes || []), ...(component.callableProps || [])], [...(component.dataTypes || []).map(type => ['dataType', type]), ...(component.callableProps || []).map(type => ['callableProp', type])].map(([kind, type], index) => memberRow(kind, type, codeCard({ id: `usage-data-type-${index}`, title: type.name, description: snippetLanguage === 'blazor' ? 'Underlying Web component contract. The Razor examples show the supported C# parameters and callbacks.' : kind === 'callableProp' ? 'The function signature accepted by this callback property.' : 'The TypeScript declaration used by this component.', language: 'typescript', code: type.body || type.type?.text || type.type || '' }))).join('')) : ''}</div>`;
@@ -504,8 +504,8 @@ export function createDocumentationUI({ getState, watchEvents, notify, afterInte
         const restore = input => { if (generation === renderGeneration && typeof input?.setSelectionRange === 'function' && focus.start != null) input.setSelectionRange(focus.start, focus.end); };
         const restoreFocus = () => {
           if (generation !== renderGeneration || !next.isConnected) return;
-          if (next.matches('md-accordion-item')) next.focusHeader();
-          else if (next.matches('md-select')) next.focusTrigger();
+          if (next.matches('awc-accordion-item')) next.focusHeader();
+          else if (next.matches('awc-select')) next.focusTrigger();
           else next.focus({ preventScroll: true });
           if (typeof next.getInputElement === 'function') next.getInputElement().then(restore); else restore(next);
         };

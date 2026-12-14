@@ -20,7 +20,7 @@ function Bars({ rows, height = 16 }: { rows: number; height?: number }) {
   return (
     <>
       {Array.from({ length: rows }, (_, i) => (
-        <md-skeleton key={i} variant="text" style-height={String(height)} />
+        <awc-skeleton key={i} variant="text" style-height={String(height)} />
       ))}
     </>
   );
@@ -38,7 +38,7 @@ export function ScreenSkeleton() {
         <Bars rows={1} height={24} />
         <div className="grid grid--tiles">
           {Array.from({ length: 6 }, (_, i) => (
-            <md-skeleton key={i} variant="rect" />
+            <awc-skeleton key={i} variant="rect" />
           ))}
         </div>
       </SkeletonPanel>
@@ -61,7 +61,7 @@ export function EditorSkeleton() {
         <Bars rows={8} />
       </div>
       <div className="editor__canvas skel-panel">
-        <md-skeleton variant="rect" />
+        <awc-skeleton variant="rect" />
       </div>
       <div className="editor__inspector skel-panel">
         <Bars rows={6} />

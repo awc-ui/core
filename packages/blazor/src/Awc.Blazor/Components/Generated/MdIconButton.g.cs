@@ -158,7 +158,7 @@ public sealed partial class MdIconButton : global::Awc.Blazor.Components.MdCompo
     };
 }
 
-/// <summary>The values Core accepts for the property <c>buttonWidth</c> of <c>md-icon-button</c>.</summary>
+/// <summary>The values Core accepts for the property <c>buttonWidth</c> of <c>awc-icon-button</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -174,7 +174,7 @@ public enum MdIconButtonButtonWidth
     Wide,
 }
 
-/// <summary>The values Core accepts for the property <c>shape</c> of <c>md-icon-button</c>.</summary>
+/// <summary>The values Core accepts for the property <c>shape</c> of <c>awc-icon-button</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -187,7 +187,7 @@ public enum MdIconButtonShape
     Square,
 }
 
-/// <summary>The values Core accepts for the property <c>size</c> of <c>md-icon-button</c>.</summary>
+/// <summary>The values Core accepts for the property <c>size</c> of <c>awc-icon-button</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -209,7 +209,7 @@ public enum MdIconButtonSize
     Xs,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-icon-button</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-icon-button</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -228,7 +228,7 @@ public enum MdIconButtonVariant
     Tonal,
 }
 
-/// <summary>The detail of the Core event <c>mdClick</c> of <c>md-icon-button</c>.</summary>
+/// <summary>The detail of the Core event <c>mdClick</c> of <c>awc-icon-button</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

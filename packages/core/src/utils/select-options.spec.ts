@@ -8,9 +8,9 @@ import {
   type SelectOptionInit,
 } from './select-options';
 
-/** Build a light-DOM `<md-select-option>` the way a consumer's template would. */
+/** Build a light-DOM `<awc-select-option>` the way a consumer's template would. */
 function option(attrs: Record<string, string>, text = ''): HTMLElement {
-  const el = document.createElement('md-select-option');
+  const el = document.createElement('awc-select-option');
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
   if (text) el.textContent = text;
   return el;
@@ -96,18 +96,18 @@ describe('select-options', () => {
 
   describe('collectOptions', () => {
     it('returns an empty list when there is neither slot nor prop', () => {
-      expect(collectOptions(document.createElement('md-select'))).toEqual([]);
+      expect(collectOptions(document.createElement('awc-select'))).toEqual([]);
     });
 
     it('reads the options prop when nothing is slotted', () => {
-      const host = document.createElement('md-select');
+      const host = document.createElement('awc-select');
       expect(collectOptions(host, [{ value: 'a', label: 'A' }])).toEqual([
         expect.objectContaining({ value: 'a', label: 'A' }),
       ]);
     });
 
     it('reads slotted children from their attributes', () => {
-      const host = document.createElement('md-select');
+      const host = document.createElement('awc-select');
       host.appendChild(
         option({ value: 'a', icon: 'star', 'icon-color': 'red', 'supporting-text': 'hi' }, 'Alpha'),
       );
@@ -125,13 +125,13 @@ describe('select-options', () => {
     });
 
     it('falls back to textContent for the label, trimmed', () => {
-      const host = document.createElement('md-select');
+      const host = document.createElement('awc-select');
       host.appendChild(option({ value: 'a' }, '\n  Alpha  \n'));
       expect(collectOptions(host)[0].label).toBe('Alpha');
     });
 
     it('reads boolean attributes with no value', () => {
-      const host = document.createElement('md-select');
+      const host = document.createElement('awc-select');
       host.appendChild(option({ value: 'a', disabled: '', selected: '' }, 'A'));
       expect(collectOptions(host)[0]).toEqual(
         expect.objectContaining({ disabled: true, selected: true }),
@@ -139,7 +139,7 @@ describe('select-options', () => {
     });
 
     it('prefers properties over attributes when both are set', () => {
-      const host = document.createElement('md-select');
+      const host = document.createElement('awc-select');
       const el = option({ value: 'attr', label: 'FromAttr' }, 'FromText');
       Object.assign(el, { value: 'prop', label: 'FromProp', disabled: true });
       host.appendChild(el);
@@ -149,7 +149,7 @@ describe('select-options', () => {
     });
 
     it('lets slotted children win over the prop, with no silent duplication', () => {
-      const host = document.createElement('md-select');
+      const host = document.createElement('awc-select');
       host.appendChild(option({ value: 'slotted' }, 'Slotted'));
       const out = collectOptions(host, [{ value: 'prop', label: 'Prop' }]);
       expect(out).toHaveLength(1);
@@ -157,12 +157,12 @@ describe('select-options', () => {
     });
 
     it('ignores non-option children and does not descend into them', () => {
-      const host = document.createElement('md-select');
+      const host = document.createElement('awc-select');
       const wrapper = document.createElement('div');
       wrapper.appendChild(option({ value: 'nested' }, 'Nested'));
       host.appendChild(wrapper);
       host.appendChild(document.createElement('span'));
-      // Only DIRECT md-select-option children count, so this reads as "none
+      // Only DIRECT awc-select-option children count, so this reads as "none
       // slotted" and the prop is used.
       expect(collectOptions(host, [{ value: 'p' }])).toEqual([
         expect.objectContaining({ value: 'p' }),
@@ -170,13 +170,13 @@ describe('select-options', () => {
     });
 
     it('supplies an empty value when an option declares none', () => {
-      const host = document.createElement('md-select');
+      const host = document.createElement('awc-select');
       host.appendChild(option({}, 'No value'));
       expect(collectOptions(host)[0].value).toBe('');
     });
 
     it('leaves absent optional fields undefined rather than empty strings', () => {
-      const host = document.createElement('md-select');
+      const host = document.createElement('awc-select');
       host.appendChild(option({ value: 'a' }, 'A'));
       const [o] = collectOptions(host);
       expect(o.icon).toBeUndefined();

@@ -9,7 +9,7 @@ const text = computed(() => (message.value ? t.value(message.value.key, message.
 </script>
 
 <template>
-  <md-snackbar
+  <awc-snackbar
     class="app-snackbar"
     :open="message !== null || undefined"
     :message="text"

@@ -27,7 +27,7 @@ public sealed class MdStatusDotTests : BunitContext
     {
         var dot = Render<MdStatusDot>();
         var shell = dot.Find("awc-shell");
-        Assert.Equal("md-status-dot", shell.GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-status-dot", shell.GetAttribute("data-awc-kind"));
         Assert.Equal("shell", shell.GetAttribute("data-awc-mode"));
         var attachId = shell.GetAttribute("data-awc-attach");
         Assert.NotEmpty(attachId!);

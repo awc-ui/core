@@ -1,9 +1,9 @@
 {
-  "tag": "md-table-sort-label",
+  "tag": "awc-table-sort-label",
   "title": "Table Sort Label",
   "slug": "table-sort-label",
   "category": "Data Display",
-  "subComponentOf": "md-table",
+  "subComponentOf": "awc-table",
   "storyId": null,
   "props": [
     {
@@ -141,8 +141,8 @@
     }
   ],
   "dependencies": [
-    "md-table-cell",
-    "md-table"
+    "awc-table-cell",
+    "awc-table"
   ],
   "dataTypes": [],
   "callableProps": [],

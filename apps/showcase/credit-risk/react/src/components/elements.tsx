@@ -132,17 +132,17 @@ function useChart(props: ChartProps) {
 
 export function BarChart(props: ChartProps) {
   const { setRef, attributes } = useChart(props);
-  return <md-bar-chart ref={setRef} {...attributes} />;
+  return <awc-bar-chart ref={setRef} {...attributes} />;
 }
 
 export function LineChart(props: ChartProps) {
   const { setRef, attributes } = useChart(props);
-  return <md-line-chart ref={setRef} {...attributes} />;
+  return <awc-line-chart ref={setRef} {...attributes} />;
 }
 
 export function AreaChart(props: ChartProps) {
   const { setRef, attributes } = useChart(props);
-  return <md-area-chart ref={setRef} {...attributes} />;
+  return <awc-area-chart ref={setRef} {...attributes} />;
 }
 
 /* --------------------------------------------------------------- sparkline */
@@ -165,7 +165,7 @@ export function Sparkline({
     JSON.stringify(labels),
     locale,
   ]);
-  return <md-sparkline ref={ref} {...attributes} />;
+  return <awc-sparkline ref={ref} {...attributes} />;
 }
 
 /* -------------------------------------------------------------- org  chart */
@@ -186,5 +186,5 @@ export function OrganizationChart({
   [attribute: string]: unknown;
 }) {
   const ref = useElementProps({ nodes }, [JSON.stringify(nodes)]);
-  return <md-organization-chart ref={ref} {...attributes} />;
+  return <awc-organization-chart ref={ref} {...attributes} />;
 }

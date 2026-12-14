@@ -59,7 +59,7 @@ struct AWCNativeActionControl<Style: ButtonStyle, Label: View>: View {
         nativePressed = true
         nativePressCompletion?.cancel()
         nativePressCompletion = Task { @MainActor in
-            // Match md-button's Enter/Space pulse, independently of keyUp.
+            // Match awc-button's Enter/Space pulse, independently of keyUp.
             try? await Task.sleep(for: .milliseconds(150))
             guard !Task.isCancelled else { return }
             nativePressed = false; nativePressCompletion = nil

@@ -110,18 +110,18 @@ small {
   font-feature-settings: "liga";
   -webkit-font-smoothing: antialiased;
 }
-md-card {
+awc-card {
   --md-card-container-shape: var(--md-sys-shape-corner-large);
   --md-card-gap: 0;
   --md-card-padding: var(--metro-space-3);
   min-inline-size: 0;
 }
-md-button,
-md-icon-button,
-md-chip {
+awc-button,
+awc-icon-button,
+awc-chip {
   font-family: inherit;
 }
-md-tooltip {
+awc-tooltip {
   display: inline-flex;
 }
 .subtle {
@@ -235,7 +235,7 @@ md-tooltip {
   color: var(--md-sys-color-on-surface-variant);
   padding: 0.2rem 0.7rem 0.8rem;
 }
-.sidebar md-navigation-rail {
+.sidebar awc-navigation-rail {
   inline-size: 100%;
   min-inline-size: 0;
   max-inline-size: 100%;
@@ -248,15 +248,15 @@ md-tooltip {
   --md-navigation-rail-padding-inline: 0px;
   --md-navigation-rail-container-shape: var(--md-sys-shape-corner-none);
 }
-.sidebar md-navigation-rail::part(container) {
+.sidebar awc-navigation-rail::part(container) {
   padding: 0;
   inline-size: 100%;
   min-inline-size: 0;
 }
-.sidebar md-navigation-rail::part(destinations) {
+.sidebar awc-navigation-rail::part(destinations) {
   gap: 0.4rem;
 }
-.sidebar md-navigation-rail-tab {
+.sidebar awc-navigation-rail-tab {
   --md-navigation-rail-tab-indicator-shape: var(--md-sys-shape-corner-medium);
   --md-navigation-rail-tab-active-label-color: var(--md-sys-color-primary);
   --md-navigation-rail-tab-active-icon-color: var(--md-sys-color-primary);
@@ -267,7 +267,7 @@ md-tooltip {
   min-inline-size: 0;
 }
 /* The AWC footer slot owns bottom anchoring; the app only matches its inset. */
-.sidebar md-navigation-rail::part(footer) {
+.sidebar awc-navigation-rail::part(footer) {
   padding-inline: 0;
 }
 .system-note {
@@ -294,7 +294,7 @@ md-tooltip {
   gap: 0.6rem;
   padding-block: 1.4rem 1rem;
 }
-.profile md-avatar {
+.profile awc-avatar {
   --md-avatar-size: 2.25rem;
 }
 .profile strong {
@@ -305,10 +305,10 @@ md-tooltip {
   font-size: 0.7rem;
   color: var(--md-sys-color-on-surface-variant);
 }
-.profile md-tooltip {
+.profile awc-tooltip {
   margin-inline-start: auto;
 }
-.profile md-icon-button {
+.profile awc-icon-button {
   --md-icon-button-container-width: 2rem;
 }
 .powered {
@@ -415,7 +415,7 @@ main {
   gap: 0.5rem;
   flex-wrap: wrap;
 }
-.line-filters md-chip {
+.line-filters awc-chip {
   --md-chip-container-shape: var(--md-sys-shape-corner-full);
   font-size: 0.8125rem;
 }
@@ -475,7 +475,7 @@ main {
 .metric-foot .material-symbols-outlined {
   font-size: 0.9rem;
 }
-.metric-foot md-sparkline {
+.metric-foot awc-sparkline {
   inline-size: 5rem;
   max-inline-size: 38%;
 }
@@ -679,7 +679,7 @@ main {
 .incident-bottom .status {
   font-size: 0.68rem;
 }
-.incident-bottom md-button {
+.incident-bottom awc-button {
   --md-button-height: 1.5rem;
   --md-button-min-height: 1.5rem;
   font-size: 0.7rem;
@@ -731,7 +731,7 @@ main {
   display: flex;
   gap: 0.4rem;
 }
-.flow-card md-line-chart {
+.flow-card awc-line-chart {
   margin-block-start: 1rem;
 }
 .section-heading {
@@ -744,10 +744,10 @@ main {
   --md-table-container-shape: var(--md-sys-shape-corner-large);
   background: var(--md-sys-color-surface);
 }
-.station-table md-table-cell {
+.station-table awc-table-cell {
   font-size: 0.8125rem;
 }
-.station-table md-table-cell[head] {
+.station-table awc-table-cell[head] {
   font-size: 0.75rem;
   color: var(--md-sys-color-on-surface-variant);
 }
@@ -788,7 +788,7 @@ main {
   align-items: center;
   gap: 0.7rem;
 }
-.occupancy md-meter {
+.occupancy awc-meter {
   min-inline-size: 3.5rem;
   flex: 1;
 }
@@ -802,10 +802,10 @@ main {
   gap: 1rem;
   margin-block-end: 1.3rem;
 }
-.station-filters md-text-field {
+.station-filters awc-text-field {
   inline-size: min(100%, 22rem);
 }
-.station-filters md-select {
+.station-filters awc-select {
   inline-size: 13rem;
 }
 .station-filters > span {
@@ -871,7 +871,7 @@ main {
 .sheet-occupancy > div {
   flex: 1;
 }
-.sheet-occupancy md-meter {
+.sheet-occupancy awc-meter {
   flex-shrink: 0;
 }
 .sheet-occupancy p {
@@ -1038,7 +1038,7 @@ main {
   .metric {
     --md-card-padding: 1rem;
   }
-  .metric-foot md-sparkline {
+  .metric-foot awc-sparkline {
     display: none;
   }
   .brand {
@@ -1071,7 +1071,7 @@ main {
   .metrics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .metric-foot md-sparkline {
+  .metric-foot awc-sparkline {
     display: block;
   }
   .incidents-card {
@@ -1117,7 +1117,7 @@ main {
   .heading-actions .connection-state {
     display: none;
   }
-  .heading-actions md-button {
+  .heading-actions awc-button {
     font-size: 0.75rem;
   }
   main {
@@ -1145,7 +1145,7 @@ main {
   .line-filters {
     gap: 0.4rem;
   }
-  .line-filters md-chip {
+  .line-filters awc-chip {
     font-size: 0.7rem;
   }
   .map-card {
@@ -1175,10 +1175,10 @@ main {
   .station-filters {
     flex-wrap: wrap;
   }
-  .station-filters md-text-field {
+  .station-filters awc-text-field {
     inline-size: 100%;
   }
-  .station-filters md-select {
+  .station-filters awc-select {
     flex: 1;
   }
   .station-filters > span {
@@ -1190,7 +1190,7 @@ main {
   .period-control {
     gap: 0.2rem;
   }
-  .period-control md-chip {
+  .period-control awc-chip {
     font-size: 0.7rem;
   }
   .flow-card {
@@ -1369,10 +1369,10 @@ main {
   flex-direction: column;
   gap: 1.15rem;
 }
-.auth-form md-text-field {
+.auth-form awc-text-field {
   inline-size: 100%;
 }
-.auth-form md-button {
+.auth-form awc-button {
   --md-button-container-shape: var(--md-sys-shape-corner-medium);
   font-size: 0.9rem;
 }
@@ -1426,7 +1426,7 @@ main {
   color: var(--md-sys-color-on-surface-variant);
   cursor: pointer;
 }
-.auth-consent md-checkbox {
+.auth-consent awc-checkbox {
   flex-shrink: 0;
 }
 .auth-otp {
@@ -1456,7 +1456,7 @@ main {
   border-radius: var(--md-sys-shape-corner-small);
   overflow-wrap: anywhere;
 }
-.verify-account md-icon-button {
+.verify-account awc-icon-button {
   --md-icon-button-container-width: 1.75rem;
 }
 .demo-code {
@@ -1487,7 +1487,7 @@ main {
   flex-direction: column;
   gap: 0.15rem;
 }
-.mfa-secondary md-button {
+.mfa-secondary awc-button {
   font-size: 0.8rem;
 }
 .form-error {
@@ -1583,7 +1583,7 @@ main {
 }
 .metric-label,
 .station-name strong,
-.station-table md-table-cell,
+.station-table awc-table-cell,
 .status,
 .incident-title strong {
   font-size: 0.875rem;
@@ -1726,7 +1726,7 @@ main {
   .auth-form-wrap h1 {
     font-size: 1.75rem;
   }
-  .auth-form md-button {
+  .auth-form awc-button {
     --md-button-min-height: 2.75rem;
   }
   .auth-form {
@@ -1815,19 +1815,19 @@ main {
   block-size: 3rem;
   margin-block-end: 0.75rem;
 }
-.sidebar md-navigation-rail,
-.sidebar md-navigation-rail::part(container) {
+.sidebar awc-navigation-rail,
+.sidebar awc-navigation-rail::part(container) {
   transition: none;
   padding-inline: 0;
 }
-.sidebar md-navigation-rail-tab {
+.sidebar awc-navigation-rail-tab {
   inline-size: 100%;
   min-inline-size: 0;
   max-inline-size: 100%;
   padding-inline: 1.75rem 0.75rem;
   overflow: hidden;
 }
-.sidebar md-navigation-rail-tab::part(label) {
+.sidebar awc-navigation-rail-tab::part(label) {
   flex: 0 0 auto;
   max-inline-size: none;
   white-space: nowrap;
@@ -1838,7 +1838,7 @@ main {
 .sidebar .system-note,
 .sidebar .profile > div,
 .sidebar .powered,
-.sidebar md-navigation-rail-tab::part(label) {
+.sidebar awc-navigation-rail-tab::part(label) {
   opacity: 1;
   transition: opacity 100ms ease 100ms;
 }
@@ -1848,7 +1848,7 @@ main {
 .nav-collapsed .sidebar .system-note,
 .nav-collapsed .sidebar .profile > div,
 .nav-collapsed .sidebar .powered,
-.nav-collapsed .sidebar md-navigation-rail-tab::part(label) {
+.nav-collapsed .sidebar awc-navigation-rail-tab::part(label) {
   opacity: 0;
   transition-delay: 0ms;
   pointer-events: none;
@@ -1871,7 +1871,7 @@ main {
 .sidebar .profile:dir(rtl) {
   --profile-signout-x: calc(5rem - var(--metro-nav-expanded-width));
 }
-.sidebar .profile md-avatar {
+.sidebar .profile awc-avatar {
   grid-area: 1 / 1;
   justify-self: center;
 }
@@ -1887,7 +1887,7 @@ main {
   text-overflow: ellipsis;
 }
 /* The powered footer reserves the lower row for sign-out when collapsed. */
-.sidebar .profile md-tooltip {
+.sidebar .profile awc-tooltip {
   position: absolute;
   inset-inline-start: 1.5rem;
   inset-block-start: 0.75rem;
@@ -1900,7 +1900,7 @@ main {
   transform: translate(var(--profile-signout-x), 0);
   transition: transform 200ms ease;
 }
-.nav-collapsed .sidebar .profile md-tooltip {
+.nav-collapsed .sidebar .profile awc-tooltip {
   transform: translate(0, 3rem);
 }
 @media (max-height: 780px) {
@@ -1937,9 +1937,9 @@ main {
   .sidebar .nav-caption,
   .sidebar .system-note,
   .sidebar .profile > div,
-  .sidebar .profile md-tooltip,
+  .sidebar .profile awc-tooltip,
   .sidebar .powered,
-  .sidebar md-navigation-rail-tab::part(label) {
+  .sidebar awc-navigation-rail-tab::part(label) {
     transition: none;
   }
 }

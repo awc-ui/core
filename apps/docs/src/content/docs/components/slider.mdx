@@ -16,14 +16,14 @@ single or two-thumb range, discrete steps with tick marks, value indicators, and
 an optional inset icon that travels with the handle.
 
 <ComponentDemo
-  html={`<md-slider aria-label="Volume" value="60" value-indicator value-text="60 percent" style="inline-size: 320px;"></md-slider>`}
+  html={`<awc-slider aria-label="Volume" value="60" value-indicator value-text="60 percent" style="inline-size: 320px;"></awc-slider>`}
   label="Live preview"
   storyId="selection-slider--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-slider" example="" />
+<ComponentSetup tag="awc-slider" example="" />
 
 ## When to use
 
@@ -36,12 +36,12 @@ an optional inset icon that travels with the handle.
 
 | Situation | Use instead |
 |---|---|
-| A precise number the user knows | [`md-text-field`](/components/text-field/) with `type="number"` |
-| An unbounded value | [`md-text-field`](/components/text-field/) |
-| A small set of discrete choices | [`md-segmented-button`](/components/segmented-button/) / [`md-radio`](/components/radio/) |
-| On / off | [`md-switch`](/components/switch/) |
-| A subjective score out of N | [`md-rating`](/components/rating/) |
-| Fine-grained input on touch | [`md-text-field`](/components/text-field/) alongside the slider |
+| A precise number the user knows | [`awc-text-field`](/components/text-field/) with `type="number"` |
+| An unbounded value | [`awc-text-field`](/components/text-field/) |
+| A small set of discrete choices | [`awc-segmented-button`](/components/segmented-button/) / [`awc-radio`](/components/radio/) |
+| On / off | [`awc-switch`](/components/switch/) |
+| A subjective score out of N | [`awc-rating`](/components/rating/) |
+| Fine-grained input on touch | [`awc-text-field`](/components/text-field/) alongside the slider |
 
 ## Sizes
 
@@ -51,11 +51,11 @@ need a thick track.
 :::
 
 <ComponentDemo
-  html={`<md-slider aria-label="Extra small" size="xs" value="50" style="inline-size: 300px;"></md-slider>
-<md-slider aria-label="Small" size="sm" value="50" style="inline-size: 300px;"></md-slider>
-<md-slider aria-label="Medium" size="md" value="50" style="inline-size: 300px;"></md-slider>
-<md-slider aria-label="Large" size="lg" value="50" style="inline-size: 300px;"></md-slider>
-<md-slider aria-label="Extra large" size="xl" value="50" style="inline-size: 300px;"></md-slider>`}
+  html={`<awc-slider aria-label="Extra small" size="xs" value="50" style="inline-size: 300px;"></awc-slider>
+<awc-slider aria-label="Small" size="sm" value="50" style="inline-size: 300px;"></awc-slider>
+<awc-slider aria-label="Medium" size="md" value="50" style="inline-size: 300px;"></awc-slider>
+<awc-slider aria-label="Large" size="lg" value="50" style="inline-size: 300px;"></awc-slider>
+<awc-slider aria-label="Extra large" size="xl" value="50" style="inline-size: 300px;"></awc-slider>`}
   label="Five sizes — xs, sm, md, lg, xl"
 />
 
@@ -69,9 +69,9 @@ Plain `value` is the **single-thumb** prop and does nothing for a range.
 :::
 
 <ComponentDemo
-  html={`<md-slider aria-label="Standard" value="40" size="md" style="inline-size: 300px;"></md-slider>
-<md-slider aria-label="Balance" variant="centered" min="-50" max="50" value="0" size="md" style="inline-size: 300px;"></md-slider>
-<md-slider range min="0" max="1000" step="10" value-start="200" value-end="800" label-start="Minimum price" label-end="Maximum price" value-start-text="$200" value-end-text="$800" size="md" style="inline-size: 300px;"></md-slider>`}
+  html={`<awc-slider aria-label="Standard" value="40" size="md" style="inline-size: 300px;"></awc-slider>
+<awc-slider aria-label="Balance" variant="centered" min="-50" max="50" value="0" size="md" style="inline-size: 300px;"></awc-slider>
+<awc-slider range min="0" max="1000" step="10" value-start="200" value-end="800" label-start="Minimum price" label-end="Maximum price" value-start-text="$200" value-end-text="$800" size="md" style="inline-size: 300px;"></awc-slider>`}
   label="Standard, centered, range"
 />
 
@@ -81,9 +81,9 @@ Plain `value` is the **single-thumb** prop and does nothing for a range.
 persistent value label.
 
 <ComponentDemo
-  html={`<md-slider aria-label="Rating" min="1" max="5" step="1" stops value="3" size="md" style="inline-size: 300px;"></md-slider>
-<md-slider aria-label="Rating with label" min="1" max="5" step="1" stops labeled value="3" size="md" style="inline-size: 300px;"></md-slider>
-<md-slider range min="0" max="10" step="1" stops value-start="2" value-end="8" label-start="From" label-end="To" size="md" style="inline-size: 300px;"></md-slider>`}
+  html={`<awc-slider aria-label="Rating" min="1" max="5" step="1" stops value="3" size="md" style="inline-size: 300px;"></awc-slider>
+<awc-slider aria-label="Rating with label" min="1" max="5" step="1" stops labeled value="3" size="md" style="inline-size: 300px;"></awc-slider>
+<awc-slider range min="0" max="10" step="1" stops value-start="2" value-end="8" label-start="From" label-end="To" size="md" style="inline-size: 300px;"></awc-slider>`}
   label="Discrete steps with tick marks"
 />
 
@@ -98,8 +98,8 @@ it. `labeled` renders the same bubble. Pair either with `value-text` so screen
 readers hear units rather than a bare number.
 
 <ComponentDemo
-  html={`<md-slider aria-label="Volume" value="60" value-indicator value-text="60 percent" size="md" style="inline-size: 300px;"></md-slider>
-<md-slider range min="0" max="1000" step="10" value-start="200" value-end="800" value-indicator label-start="Minimum price" label-end="Maximum price" value-start-text="$200" value-end-text="$800" size="md" style="inline-size: 300px;"></md-slider>`}
+  html={`<awc-slider aria-label="Volume" value="60" value-indicator value-text="60 percent" size="md" style="inline-size: 300px;"></awc-slider>
+<awc-slider range min="0" max="1000" step="10" value-start="200" value-end="800" value-indicator label-start="Minimum price" label-end="Maximum price" value-start-text="$200" value-end-text="$800" size="md" style="inline-size: 300px;"></awc-slider>`}
   label="Persistent value bubble, single and range"
 />
 
@@ -114,10 +114,10 @@ Single-value sliders on a **thick** track only. Don't combine it with `range` or
 :::
 
 <ComponentDemo
-  html={`<md-slider aria-label="Volume" size="lg" inset-icon icon="volume_up" value="60" style="inline-size: 320px;"></md-slider>
-<md-slider aria-label="Brightness" size="xl" inset-icon value="40" style="inline-size: 320px;">
+  html={`<awc-slider aria-label="Volume" size="lg" inset-icon icon="volume_up" value="60" style="inline-size: 320px;"></awc-slider>
+<awc-slider aria-label="Brightness" size="xl" inset-icon value="40" style="inline-size: 320px;">
   <svg slot="inset-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0-5v3m0 14v3M4.2 4.2l2.1 2.1m11.4 11.4l2.1 2.1M2 12h3m14 0h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
-</md-slider>`}
+</awc-slider>`}
   label="Inset icon, prop and slot"
 />
 
@@ -131,11 +131,11 @@ M3 is explicit: a vertical range slider imposes too much cognitive load.
 :::
 
 <ComponentDemo
-  html={`<md-slider aria-label="Brightness" orientation="vertical" value="60" size="md" style="inline-size: 64px;"></md-slider>
-<md-slider aria-label="Bass" orientation="vertical" min="0" max="10" step="1" stops value="4" size="md" style="inline-size: 64px;"></md-slider>
-<md-slider aria-label="Treble" orientation="vertical" value="30" value-indicator size="lg" inset-icon icon="graphic_eq" style="inline-size: 64px;"></md-slider>
+  html={`<awc-slider aria-label="Brightness" orientation="vertical" value="60" size="md" style="inline-size: 64px;"></awc-slider>
+<awc-slider aria-label="Bass" orientation="vertical" min="0" max="10" step="1" stops value="4" size="md" style="inline-size: 64px;"></awc-slider>
+<awc-slider aria-label="Treble" orientation="vertical" value="30" value-indicator size="lg" inset-icon icon="graphic_eq" style="inline-size: 64px;"></awc-slider>
 <div style="block-size: 240px; inline-size: 72px; display: flex; justify-content: center;">
-  <md-slider aria-label="Full height" orientation="vertical" full-height value="45" size="md"></md-slider>
+  <awc-slider aria-label="Full height" orientation="vertical" full-height value="45" size="md"></awc-slider>
 </div>`}
   label="Vertical sliders, the last one full-height in a 240px box"
 />
@@ -147,9 +147,9 @@ the slider out of form submission entirely.
 
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:24px;inline-size:100%;max-inline-size:340px;">
-  <md-slider aria-label="Enabled" value="40" size="md"></md-slider>
-  <md-slider aria-label="Disabled" value="40" size="md" disabled></md-slider>
-  <md-slider range value-start="20" value-end="70" step="10" stops size="md" label-start="Minimum" label-end="Maximum" disabled></md-slider>
+  <awc-slider aria-label="Enabled" value="40" size="md"></awc-slider>
+  <awc-slider aria-label="Disabled" value="40" size="md" disabled></awc-slider>
+  <awc-slider range value-start="20" value-end="70" step="10" stops size="md" label-start="Minimum" label-end="Maximum" disabled></awc-slider>
 </div>`}
   label="Enabled versus disabled, single and range"
 />
@@ -174,11 +174,11 @@ actually set the value.
   html={`<div style="display: grid; gap: 28px; inline-size: 100%; max-inline-size: 420px;">
   <div>
     <div style="font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant); margin-block-end: 8px;">Uncontrolled — the thumb moves itself</div>
-    <md-slider id="sl-unctl" value="40" labeled aria-label="Uncontrolled"></md-slider>
+    <awc-slider id="sl-unctl" value="40" labeled aria-label="Uncontrolled"></awc-slider>
   </div>
   <div>
     <div style="font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant); margin-block-end: 8px;">Controlled — the handler caps it at 70</div>
-    <md-slider id="sl-ctl" controlled value="40" labeled aria-label="Controlled, capped at 70"></md-slider>
+    <awc-slider id="sl-ctl" controlled value="40" labeled aria-label="Controlled, capped at 70"></awc-slider>
   </div>
   <output id="sl-ctl-out" style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Drag the second slider past 70.</output>
 </div>`}
@@ -193,7 +193,7 @@ actually set the value.
   `}
   label="Controlled vs uncontrolled — drag the second one past 70"
   storyId="selection-slider--controlled-mode"
-  htmlCode={`<md-slider id="zoom" controlled labeled aria-label="Zoom" value="40"></md-slider>
+  htmlCode={`<awc-slider id="zoom" controlled labeled aria-label="Zoom" value="40"></awc-slider>
 
 <script type="module">
   const zoom = document.getElementById('zoom');
@@ -225,13 +225,13 @@ export function CappedZoom() {
 @Component({
   selector: 'app-capped-zoom',
   template: \`
-    <md-slider
+    <awc-slider
       controlled
       labeled
       aria-label="Zoom"
       [value]="value"
       (mdInput)="onInput($event)"
-    ></md-slider>
+    ></awc-slider>
   \`,
 })
 export class CappedZoomComponent {
@@ -252,7 +252,7 @@ function onInput(e: CustomEvent) {
 </script>
 
 <template>
-  <md-slider
+  <awc-slider
     controlled
     labeled
     aria-label="Zoom"
@@ -268,13 +268,13 @@ function onInput(e: CustomEvent) {
   }
 </script>
 
-<md-slider
+<awc-slider
   controlled
   labeled
   aria-label="Zoom"
   value={value}
   on:mdInput={onInput}
-></md-slider>`}
+></awc-slider>`}
 />
 
 ## Range thumb overlap
@@ -287,11 +287,11 @@ stays well-ordered no matter how the user drags.
   html={`<div style="display: grid; gap: 28px; inline-size: 100%; max-inline-size: 420px;">
   <div>
     <div style="font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant); margin-block-end: 8px;">Both thumbs at 50 — drag either way to separate</div>
-    <md-slider range value-start="50" value-end="50" value-indicator label-start="Minimum" label-end="Maximum"></md-slider>
+    <awc-slider range value-start="50" value-end="50" value-indicator label-start="Minimum" label-end="Maximum"></awc-slider>
   </div>
   <div>
     <div style="font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant); margin-block-end: 8px;">Close together — they meet but never swap</div>
-    <md-slider range value-start="48" value-end="52" value-indicator label-start="Minimum" label-end="Maximum"></md-slider>
+    <awc-slider range value-start="48" value-end="52" value-indicator label-start="Minimum" label-end="Maximum"></awc-slider>
   </div>
 </div>`}
   label="Overlapping thumbs keep valueStart ≤ valueEnd"
@@ -299,17 +299,17 @@ stays well-ordered no matter how the user drags.
 
 ## Forms
 
-`md-slider` is form-associated: give it a `name` and its value goes into
+`awc-slider` is form-associated: give it a `name` and its value goes into
 `FormData` on submit, exactly as a native `<input type="range">` does. No hidden
 input, no `mdChange` plumbing of your own.
 
 <ComponentDemo
   html={`<form id="slider-form" style="display: grid; gap: 20px; inline-size: 100%; max-inline-size: 420px;">
-  <md-slider name="volume" value="60" labeled aria-label="Volume"></md-slider>
-  <md-slider name="price" range value-start="20" value-end="80" labeled label-start="Minimum price" label-end="Maximum price"></md-slider>
+  <awc-slider name="volume" value="60" labeled aria-label="Volume"></awc-slider>
+  <awc-slider name="price" range value-start="20" value-end="80" labeled label-start="Minimum price" label-end="Maximum price"></awc-slider>
   <div style="display: flex; gap: 12px;">
-    <md-button type="submit" variant="filled">Submit</md-button>
-    <md-button type="reset" variant="outlined">Reset</md-button>
+    <awc-button type="submit" variant="filled">Submit</awc-button>
+    <awc-button type="reset" variant="outlined">Reset</awc-button>
   </div>
   <output id="slider-out" style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Submit to see the FormData entries.</output>
 </form>`}
@@ -327,12 +327,12 @@ input, no `mdChange` plumbing of your own.
   `}
   label="Submit and reset a form containing sliders"
   htmlCode={`<form id="prefs">
-  <md-slider name="volume" value="60" labeled aria-label="Volume"></md-slider>
-  <md-slider name="price" range value-start="20" value-end="80" labeled
-             label-start="Minimum price" label-end="Maximum price"></md-slider>
+  <awc-slider name="volume" value="60" labeled aria-label="Volume"></awc-slider>
+  <awc-slider name="price" range value-start="20" value-end="80" labeled
+             label-start="Minimum price" label-end="Maximum price"></awc-slider>
 
-  <md-button type="submit" variant="filled">Submit</md-button>
-  <md-button type="reset" variant="outlined">Reset</md-button>
+  <awc-button type="submit" variant="filled">Submit</awc-button>
+  <awc-button type="reset" variant="outlined">Reset</awc-button>
 </form>
 
 <script type="module">
@@ -376,12 +376,12 @@ export function PreferencesForm() {
   selector: 'app-preferences-form',
   template: \`
     <form #prefs (submit)="onSubmit($event, prefs)">
-      <md-slider name="volume" value="60" labeled aria-label="Volume"></md-slider>
-      <md-slider name="price" range value-start="20" value-end="80" labeled
-                 label-start="Minimum price" label-end="Maximum price"></md-slider>
+      <awc-slider name="volume" value="60" labeled aria-label="Volume"></awc-slider>
+      <awc-slider name="price" range value-start="20" value-end="80" labeled
+                 label-start="Minimum price" label-end="Maximum price"></awc-slider>
 
-      <md-button type="submit" variant="filled">Submit</md-button>
-      <md-button type="reset" variant="outlined">Reset</md-button>
+      <awc-button type="submit" variant="filled">Submit</awc-button>
+      <awc-button type="reset" variant="outlined">Reset</awc-button>
     </form>
   \`,
 })
@@ -402,8 +402,8 @@ function onSubmit(e: Event) {
 
 <template>
   <form @submit="onSubmit">
-    <md-slider name="volume" value="60" labeled aria-label="Volume" />
-    <md-slider
+    <awc-slider name="volume" value="60" labeled aria-label="Volume" />
+    <awc-slider
       name="price"
       range
       value-start="20"
@@ -412,8 +412,8 @@ function onSubmit(e: Event) {
       label-start="Minimum price"
       label-end="Maximum price"
     />
-    <md-button type="submit" variant="filled">Submit</md-button>
-    <md-button type="reset" variant="outlined">Reset</md-button>
+    <awc-button type="submit" variant="filled">Submit</awc-button>
+    <awc-button type="reset" variant="outlined">Reset</awc-button>
   </form>
 </template>`}
   svelte={`<script lang="ts">
@@ -425,12 +425,12 @@ function onSubmit(e: Event) {
 </script>
 
 <form on:submit={onSubmit}>
-  <md-slider name="volume" value="60" labeled aria-label="Volume"></md-slider>
-  <md-slider name="price" range value-start="20" value-end="80" labeled
-             label-start="Minimum price" label-end="Maximum price"></md-slider>
+  <awc-slider name="volume" value="60" labeled aria-label="Volume"></awc-slider>
+  <awc-slider name="price" range value-start="20" value-end="80" labeled
+             label-start="Minimum price" label-end="Maximum price"></awc-slider>
 
-  <md-button type="submit" variant="filled">Submit</md-button>
-  <md-button type="reset" variant="outlined">Reset</md-button>
+  <awc-button type="submit" variant="filled">Submit</awc-button>
+  <awc-button type="reset" variant="outlined">Reset</awc-button>
 </form>`}
 />
 
@@ -439,9 +439,9 @@ submits a `FormData` with one entry per thumb:
 
 | Markup | `FormData` entries |
 |---|---|
-| `<md-slider name="volume">` | `volume = 60` |
-| `<md-slider range name="price">` | `price = 20`, `price = 80` — read with `formData.getAll('price')` |
-| `<md-slider range name-start="from" name-end="to">` | `from = 20`, `to = 80` |
+| `<awc-slider name="volume">` | `volume = 60` |
+| `<awc-slider range name="price">` | `price = 20`, `price = 80` — read with `formData.getAll('price')` |
+| `<awc-slider range name-start="from" name-end="to">` | `from = 20`, `to = 80` |
 
 Three behaviours come with it, all matching a native input:
 
@@ -504,7 +504,7 @@ both correct, and take the moved thumb from `mdDragStart` / `mdFocus`
 
 <ComponentDemo
   html={`<div style="display:grid;gap:20px;inline-size:100%;max-inline-size:420px;">
-  <md-slider id="sl-ev" value="60" value-indicator value-text="60 percent" aria-label="Volume" size="md"></md-slider>
+  <awc-slider id="sl-ev" value="60" value-indicator value-text="60 percent" aria-label="Volume" size="md"></awc-slider>
   <output id="sl-ev-log" style="display:block;min-block-size:5.2em;white-space:pre-line;font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Drag the thumb, or tab to it and press an arrow key.</output>
 </div>`}
   script={`
@@ -526,8 +526,8 @@ both correct, and take the moved thumb from `mdDragStart` / `mdFocus`
     s.addEventListener('mdBlur', function (e) { push('mdBlur       thumb=' + e.detail.thumb); });
   `}
   label="Every event as it fires — mdInput streams, mdChange commits"
-  htmlCode={`<md-slider id="volume" aria-label="Volume" value="60"
-           value-indicator value-text="60 percent"></md-slider>
+  htmlCode={`<awc-slider id="volume" aria-label="Volume" value="60"
+           value-indicator value-text="60 percent"></awc-slider>
 
 <script type="module">
   const s = document.getElementById('volume');
@@ -556,7 +556,7 @@ export function VolumeSlider() {
 @Component({
   selector: 'app-volume-slider',
   template: \`
-    <md-slider
+    <awc-slider
       aria-label="Volume"
       value="60"
       value-indicator
@@ -564,7 +564,7 @@ export function VolumeSlider() {
       (mdInput)="onInput($event)"
       (mdChange)="onChange($event)"
       (mdDragEnd)="onDragEnd($event)"
-    ></md-slider>
+    ></awc-slider>
   \`,
 })
 export class VolumeSliderComponent {
@@ -579,7 +579,7 @@ function onDragEnd(e: CustomEvent) { console.log('drag done', e.detail.thumb); }
 </script>
 
 <template>
-  <md-slider
+  <awc-slider
     aria-label="Volume"
     value="60"
     value-indicator
@@ -595,7 +595,7 @@ function onDragEnd(e: CustomEvent) { console.log('drag done', e.detail.thumb); }
   function onDragEnd(e: CustomEvent) { console.log('drag done', e.detail.thumb); }
 </script>
 
-<md-slider
+<awc-slider
   aria-label="Volume"
   value="60"
   value-indicator
@@ -603,7 +603,7 @@ function onDragEnd(e: CustomEvent) { console.log('drag done', e.detail.thumb); }
   on:mdInput={onInput}
   on:mdChange={onChange}
   on:mdDragEnd={onDragEnd}
-></md-slider>`}
+></awc-slider>`}
 />
 
 ## API Reference
@@ -639,8 +639,8 @@ The single-thumb name is the host attribute **`aria-label`**; range thumbs use
 
 <ComponentDemo
   html={`<div style="display: grid; gap: 28px; inline-size: 100%; max-inline-size: 420px;">
-  <md-slider id="sl-kbd" value="40" step="5" stops labeled aria-label="Volume" value-text="40 percent"></md-slider>
-  <md-slider range value-start="20" value-end="80" step="10" stops labeled label-start="Minimum price" label-end="Maximum price"></md-slider>
+  <awc-slider id="sl-kbd" value="40" step="5" stops labeled aria-label="Volume" value-text="40 percent"></awc-slider>
+  <awc-slider range value-start="20" value-end="80" step="10" stops labeled label-start="Minimum price" label-end="Maximum price"></awc-slider>
   <output id="sl-kbd-out" style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Tab to a thumb, then use the arrow keys.</output>
 </div>`}
   script={`
@@ -660,7 +660,7 @@ below; only `dir` changes. See [RTL](/behaviour/rtl/).
 
 ```html
 <div dir="rtl">
-  <md-slider value="35" labeled aria-label="مستوى الصوت"></md-slider>
+  <awc-slider value="35" labeled aria-label="مستوى الصوت"></awc-slider>
 </div>
 ```
 
@@ -668,13 +668,13 @@ below; only `dir` changes. See [RTL](/behaviour/rtl/).
   html={`<div style="display:grid;inline-size:100%;grid-template-columns:auto minmax(0,1fr);gap:36px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="display:grid;gap:28px;">
-    <md-slider value="35" labeled aria-label="Volume"></md-slider>
-    <md-slider range value-start="20" value-end="70" stops step="10" label-start="Minimum" label-end="Maximum"></md-slider>
+    <awc-slider value="35" labeled aria-label="Volume"></awc-slider>
+    <awc-slider range value-start="20" value-end="70" stops step="10" label-start="Minimum" label-end="Maximum"></awc-slider>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:grid;gap:28px;">
-    <md-slider value="35" labeled aria-label="مستوى الصوت"></md-slider>
-    <md-slider range value-start="20" value-end="70" stops step="10" label-start="الحد الأدنى" label-end="الحد الأقصى"></md-slider>
+    <awc-slider value="35" labeled aria-label="مستوى الصوت"></awc-slider>
+    <awc-slider range value-start="20" value-end="70" stops step="10" label-start="الحد الأدنى" label-end="الحد الأقصى"></awc-slider>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -682,7 +682,7 @@ below; only `dir` changes. See [RTL](/behaviour/rtl/).
 
 ### The track mirrors; the inset glyph does not
 
-There is no `mirror-icon` on `md-slider`. The track, the fill and the thumb
+There is no `mirror-icon` on `awc-slider`. The track, the fill and the thumb
 travel all flip on their own because the geometry is written with logical
 properties — but the **glyph** you put in the track is just a glyph. A
 direction-neutral one (`volume_up`, `graphic_eq`) is fine everywhere; a
@@ -692,13 +692,13 @@ directional one has to be swapped in your own i18n layer.
   html={`<div style="display:grid;inline-size:100%;grid-template-columns:auto minmax(0,1fr);gap:28px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
   <div dir="rtl" style="display:grid;gap:24px;">
-    <md-slider size="lg" inset-icon icon="volume_up" value="60" aria-label="مستوى الصوت"></md-slider>
-    <md-slider size="lg" inset-icon icon="arrow_back" value="40" aria-label="التقدم"></md-slider>
+    <awc-slider size="lg" inset-icon icon="volume_up" value="60" aria-label="مستوى الصوت"></awc-slider>
+    <awc-slider size="lg" inset-icon icon="arrow_back" value="40" aria-label="التقدم"></awc-slider>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
   <div dir="rtl" style="display:grid;gap:24px;">
-    <md-slider size="lg" inset-icon icon="volume_up" value="60" aria-label="مستوى الصوت"></md-slider>
-    <md-slider size="lg" inset-icon icon="arrow_forward" value="40" aria-label="التقدم"></md-slider>
+    <awc-slider size="lg" inset-icon icon="volume_up" value="60" aria-label="مستوى الصوت"></awc-slider>
+    <awc-slider size="lg" inset-icon icon="arrow_forward" value="40" aria-label="التقدم"></awc-slider>
   </div>
 </div>`}
   label="Under rtl — a neutral glyph travels fine, a directional one must be swapped"
@@ -712,15 +712,15 @@ same slider, so the taper of the track and the thumb is visible in one place:
 <ComponentDemo
   html={`<div style="display:grid;inline-size:100%;grid-template-columns:auto minmax(0,1fr);gap:24px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <md-slider density="0" size="md" value="40" step="10" stops aria-label="Density 0"></md-slider>
+  <awc-slider density="0" size="md" value="40" step="10" stops aria-label="Density 0"></awc-slider>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <md-slider density="-1" size="md" value="40" step="10" stops aria-label="Density -1"></md-slider>
+  <awc-slider density="-1" size="md" value="40" step="10" stops aria-label="Density -1"></awc-slider>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <md-slider density="-2" size="md" value="40" step="10" stops aria-label="Density -2"></md-slider>
+  <awc-slider density="-2" size="md" value="40" step="10" stops aria-label="Density -2"></awc-slider>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <md-slider density="-3" size="md" value="40" step="10" stops aria-label="Density -3"></md-slider>
+  <awc-slider density="-3" size="md" value="40" step="10" stops aria-label="Density -3"></awc-slider>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <md-slider density="-4" size="md" value="40" step="10" stops aria-label="Density -4"></md-slider>
+  <awc-slider density="-4" size="md" value="40" step="10" stops aria-label="Density -4"></awc-slider>
 </div>`}
   label="Density 0 through -4 — track thickness and thumb both taper"
 />
@@ -739,9 +739,9 @@ a single slider can still override the inherited rung:
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2" style="display:grid;gap:28px;inline-size:100%;max-inline-size:380px;">
-  <md-slider value="35" labeled aria-label="مستوى الصوت"></md-slider>
-  <md-slider range value-start="20" value-end="70" stops step="10" label-start="الحد الأدنى" label-end="الحد الأقصى"></md-slider>
-  <md-slider density="-4" size="md" value="60" aria-label="مكثف"></md-slider>
+  <awc-slider value="35" labeled aria-label="مستوى الصوت"></awc-slider>
+  <awc-slider range value-start="20" value-end="70" stops step="10" label-start="الحد الأدنى" label-end="الحد الأقصى"></awc-slider>
+  <awc-slider density="-4" size="md" value="60" aria-label="مكثف"></awc-slider>
 </div>`}
   label="dir=rtl with data-density=-2, and one slider forced down to -4"
 />
@@ -750,7 +750,7 @@ a single slider can still override the inherited rung:
 Rung `0` is the *absence* of an override — there is deliberately no
 `[density="0"]` rule, because `density` reflects and would otherwise pin every
 slider on the page to the default. `--md-sys-density-scale` is inherited, so
-`<md-slider density="0">` inside `data-density="-2"` still renders at `-2`. To
+`<awc-slider density="0">` inside `data-density="-2"` still renders at `-2`. To
 break out of an inherited rung, set `--md-sys-density-scale: 0` on the slider
 (or on a wrapper) yourself.
 :::
@@ -786,7 +786,7 @@ so "1200" reads as "١٢٠٠" or "1 200" where it should.
 | `--md-slider-inset-icon-active-color` | Inset glyph over the filled track | `--md-slider-tick-filled-color` |
 
 <ComponentDemo
-  html={`<md-slider aria-label="Themed" value="65" size="md" value-indicator style="inline-size: 320px; --md-slider-active-color: var(--md-sys-color-tertiary); --md-slider-thumb-color: var(--md-sys-color-tertiary); --md-slider-track-shape: 2px;"></md-slider>`}
+  html={`<awc-slider aria-label="Themed" value="65" size="md" value-indicator style="inline-size: 320px; --md-slider-active-color: var(--md-sys-color-tertiary); --md-slider-thumb-color: var(--md-sys-color-tertiary); --md-slider-track-shape: 2px;"></awc-slider>`}
   label="Themed instance"
 />
 
@@ -795,9 +795,9 @@ custom properties follows the theme on its own:
 
 <ComponentDemo
   html={`<div style="display:flex;flex-direction:column;gap:20px;inline-size:100%;max-inline-size:340px;">
-  <md-slider value="40" aria-label="Untouched defaults"></md-slider>
-  <md-slider value="60" step="10" stops aria-label="With ticks"></md-slider>
-  <md-slider range value-start="20" value-end="70" label-start="Minimum" label-end="Maximum"></md-slider>
+  <awc-slider value="40" aria-label="Untouched defaults"></awc-slider>
+  <awc-slider value="60" step="10" stops aria-label="With ticks"></awc-slider>
+  <awc-slider range value-start="20" value-end="70" label-start="Minimum" label-end="Maximum"></awc-slider>
 </div>`}
   label="Untouched defaults — follows the page theme"
 />
@@ -813,7 +813,7 @@ everything else — geometry, gradients, typography of the bubble.
   .parts-slider::part(value-indicator) { font-variant-numeric: tabular-nums; font-weight: 700; }
 </style>
 <div style="display:flex;flex-direction:column;gap:20px;inline-size:100%;max-inline-size:340px;">
-  <md-slider class="parts-slider" value="55" value-indicator aria-label="Styled parts"></md-slider>
+  <awc-slider class="parts-slider" value="55" value-indicator aria-label="Styled parts"></awc-slider>
 </div>`}
   label="thumb-knob, track-active, track-inactive and value-indicator"
 />
@@ -838,12 +838,12 @@ slider that ignores the palette entirely:
   .sl-ocean::part(value-indicator) { background: #023e8a; color: #caf0f8; border-radius: 8px; font-weight: 600; }
 </style>
 <div style="display:flex;flex-direction:column;gap:24px;inline-size:100%;max-inline-size:340px;">
-  <md-slider class="sl-round" value="60" aria-label="Round thumb"></md-slider>
-  <md-slider class="sl-round" range value-start="25" value-end="75" label-start="Minimum" label-end="Maximum"></md-slider>
+  <awc-slider class="sl-round" value="60" aria-label="Round thumb"></awc-slider>
+  <awc-slider class="sl-round" range value-start="25" value-end="75" label-start="Minimum" label-end="Maximum"></awc-slider>
   <!-- the value bubble is persistent and sits ABOVE the track, outside the
        host's box: reserve the room on a wrapper, not on the slider itself -->
   <div style="padding-block-start: 32px;">
-    <md-slider class="sl-ocean" value="45" value-indicator aria-label="Ocean theme"></md-slider>
+    <awc-slider class="sl-ocean" value="45" value-indicator aria-label="Ocean theme"></awc-slider>
   </div>
 </div>`}
   label="Round elevated knob, and a fully themed slider"
@@ -855,7 +855,7 @@ exported but ships `display: none`, so styling it paints nothing — put hover /
 focus / press feedback on `::part(thumb-knob)` instead.
 
 ```css
-md-slider::part(thumb-knob) {
+awc-slider::part(thumb-knob) {
   border-radius: 4px;
 }
 ```
@@ -863,13 +863,13 @@ md-slider::part(thumb-knob) {
 
 ## Related
 
-[`md-text-field`](/components/text-field/) ·
-[`md-rating`](/components/rating/) ·
-[`md-switch`](/components/switch/) ·
-[`md-segmented-button`](/components/segmented-button/) ·
-[`md-progress-indicator`](/components/progress-indicator/) ·
-[`md-color-picker`](/components/color-picker/)
+[`awc-text-field`](/components/text-field/) ·
+[`awc-rating`](/components/rating/) ·
+[`awc-switch`](/components/switch/) ·
+[`awc-segmented-button`](/components/segmented-button/) ·
+[`awc-progress-indicator`](/components/progress-indicator/) ·
+[`awc-color-picker`](/components/color-picker/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-slider" />
+<LLMContext tag="awc-slider" />

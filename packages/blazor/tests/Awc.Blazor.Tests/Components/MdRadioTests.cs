@@ -29,7 +29,7 @@ public sealed class MdRadioTests : BunitContext
         group.WaitForAssertion(() => Assert.Single(Snapshots(peer)));
         var shell = Assert.Single(group.FindAll("awc-shell[data-awc-kind=div]"));
         Assert.Empty(shell.ChildNodes); // The shared browser ownership store retains/mounts the group.
-        Assert.Empty(group.FindAll("md-radio"));
+        Assert.Empty(group.FindAll("awc-radio"));
         var connection = Assert.Single(peer.Calls, call => call.Identifier == "connect");
         Assert.Equal(shell.GetAttribute("data-awc-id"), connection.Args[0]);
         Assert.Equal(shell.GetAttribute("data-awc-attach"), connection.Args[5]);
@@ -61,7 +61,7 @@ public sealed class MdRadioTests : BunitContext
         var original = prerender.Render<MdRadioGroup>(p => p.Add(x => x.Name, "stable-choice")
             .Add(x => x.Value, "right").Add(x => x.ChildContent, Children("left", "right"))
             .SetAssignedRenderMode(RenderMode.InteractiveServer));
-        original.WaitForAssertion(() => Assert.Equal(2, original.FindAll("md-radio").Count));
+        original.WaitForAssertion(() => Assert.Equal(2, original.FindAll("awc-radio").Count));
         var shell = original.Find("awc-shell");
         var id = shell.GetAttribute("data-awc-id");
         Assert.StartsWith("server:", shell.GetAttribute("data-awc-restore"));
@@ -236,8 +236,8 @@ public sealed class MdRadioTests : BunitContext
     {
         var peer = StartServer();
         var radio = Render<MdRadio>(p => p.Add(x => x.Name, "standalone").Add(x => x.Value, true));
-        Assert.Single(radio.FindAll("awc-shell[data-awc-kind=md-radio]"));
-        Assert.Empty(radio.FindAll("md-radio"));
+        Assert.Single(radio.FindAll("awc-shell[data-awc-kind=awc-radio]"));
+        Assert.Empty(radio.FindAll("awc-radio"));
         radio.WaitForAssertion(() => Assert.Single(Snapshots(peer)));
         Assert.Equal("radio", Snapshots(peer).Single().Presentation.GetProperty("selected").GetString());
         Assert.DoesNotContain(peer.Calls, call => call.Identifier == "createRadioGroup");

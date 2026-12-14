@@ -40,13 +40,13 @@
   ]}
 >
   <svelte:fragment slot="aside">
-    <md-chip
+    <awc-chip
       variant="assist"
       appearance="filled"
       color={share > CONCENTRATION_CAP ? 'error' : 'secondary'}
       icon="donut_large"
       label="{$t('table.share')} {$t.formatPercent(share, { maximumFractionDigits: 1 })}"
-    ></md-chip>
+    ></awc-chip>
   </svelte:fragment>
 
   <section class="grid-2">
@@ -95,7 +95,7 @@
          point of a trend chart. -->
     <Panel>
       <Chart
-        tag="md-line-chart"
+        tag="awc-line-chart"
         series={[
           { label: $t('kpi.expectedLoss'), data: quarters.map((q) => q.expectedLoss) },
           { label: $t('kpi.rwa'), data: quarters.map((q) => q.rwa), yAxisIndex: 1 },

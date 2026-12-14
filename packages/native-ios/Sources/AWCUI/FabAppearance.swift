@@ -1,7 +1,7 @@
 import SwiftUI
 import Observation
 
-/// The five public md-fab appearance hooks, resolved in native points.
+/// The five public awc-fab appearance hooks, resolved in native points.
 public struct AWCFabAppearance: Equatable, Sendable {
     public let containerColor: String?
     public let iconColor: String?

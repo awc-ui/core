@@ -5,8 +5,8 @@ import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 
 const modes = ['Server', 'WebAssembly', 'Auto'];
-const shell = 'awc-shell[data-awc-kind="md-text-field"]';
-const field = `${shell} md-text-field`;
+const shell = 'awc-shell[data-awc-kind="awc-text-field"]';
+const field = `${shell} awc-text-field`;
 const frameworkScript = /\/_framework\/blazor\.web(?:\.[^/.]+)?\.js$/;
 const timeout = 15_000;
 const runtimeTimeout = 120_000;
@@ -165,7 +165,7 @@ async function checkBinding(page, url, evidence, expect, expectedRuntime) {
   evidence.runtime = await runtime.getAttribute('data-renderer');
   assert.equal(evidence.runtime, expectedRuntime);
 
-  const attached = page.locator(`${shell}[data-awc-ready~="attached"] md-text-field`);
+  const attached = page.locator(`${shell}[data-awc-ready~="attached"] awc-text-field`);
   await attached.waitFor({ state: 'attached', timeout: runtimeTimeout });
   const input = attached.locator('input');
   await expect(input).toBeVisible();
@@ -191,7 +191,7 @@ async function checkBinding(page, url, evidence, expect, expectedRuntime) {
   requireResponse(evidence, frameworkScript, baseURI);
   requireResponse(evidence, fingerprintedAsset(packageBase, 'AWCUI.Blazor.lib.module.js', '.lib.module.js'), baseURI);
   requireResponse(evidence, fingerprintedAsset(prefix, 'awc-bridge.js'), baseURI);
-  requireResponse(evidence, fingerprintedAsset(prefix, 'core/components/md-text-field.js'), baseURI);
+  requireResponse(evidence, fingerprintedAsset(prefix, 'core/components/awc-text-field.js'), baseURI);
 }
 
 async function readTheme(page) {
@@ -199,7 +199,7 @@ async function readTheme(page) {
     const components = [...scope.querySelectorAll('awc-shell')].map(shell => shell.firstElementChild);
     const [text, checkbox, select, button] = components;
     const color = (element, property) => getComputedStyle(element)[property];
-    const field = select.shadowRoot.querySelector('md-text-field[part="field"]');
+    const field = select.shadowRoot.querySelector('awc-text-field[part="field"]');
     return {
       colors: [
         color(text.shadowRoot.querySelector('[part="label"]'), 'color'),
@@ -220,9 +220,9 @@ async function checkMutableForm(page, evidence, expect) {
   const checkbox = form.getByRole('checkbox', { name: 'Confirm profile terms', exact: true });
   await expect(input).toHaveValue('Packed profile');
   await expect(checkbox).toBeChecked();
-  const select = form.locator('md-select');
+  const select = form.locator('awc-select');
   await expect(select).toHaveJSProperty('label', 'Shipping region');
-  const selectTrigger = select.locator('md-text-field[part="field"] input');
+  const selectTrigger = select.locator('awc-text-field[part="field"] input');
   await expect(selectTrigger).toHaveAccessibleName('Shipping region');
   await expect(selectTrigger).toHaveValue('Eastern region');
 
@@ -269,12 +269,12 @@ async function checkMutableForm(page, evidence, expect) {
   await expect(checkbox).not.toBeChecked();
   await expect(selectTrigger).toHaveValue('');
 
-  const controls = form.locator('awc-shell > :is(md-text-field, md-checkbox, md-select)');
+  const controls = form.locator('awc-shell > :is(awc-text-field, awc-checkbox, awc-select)');
   const validity = () => controls.evaluateAll(hosts => Promise.all(hosts.map(async host => {
     const { valid, flags } = await host.getValidity();
     return { kind: host.localName, required: host.required, valid, valueMissing: Boolean(flags.valueMissing) };
   })));
-  const expected = required => ['md-text-field', 'md-checkbox', 'md-select'].map(kind => ({
+  const expected = required => ['awc-text-field', 'awc-checkbox', 'awc-select'].map(kind => ({
     kind, required, valid: !required, valueMissing: required,
   }));
   await expect.poll(validity).toEqual(expected(false));
@@ -323,7 +323,7 @@ async function checkPackedForm(page, url, evidence, expect, expectedRuntime, enh
         inline: shadow.querySelectorAll('style').length,
       }];
     })));
-    assert.deepEqual(Object.keys(evidence.csp.controlStyles).sort(), ['md-button', 'md-checkbox', 'md-select', 'md-text-field']);
+    assert.deepEqual(Object.keys(evidence.csp.controlStyles).sort(), ['awc-button', 'awc-checkbox', 'awc-select', 'awc-text-field']);
     for (const [tag, style] of Object.entries(evidence.csp.controlStyles)) {
       assert.ok(style.constructable > 0 && style.inline === 0, `${tag} did not apply its constructable stylesheet`);
     }
@@ -332,8 +332,8 @@ async function checkPackedForm(page, url, evidence, expect, expectedRuntime, enh
   const descriptions = () => page.locator('form awc-shell').evaluateAll(shells => shells.map(shell => {
     const host = shell.firstElementChild;
     const editor = field => field.shadowRoot.querySelector('[part~="input"]');
-    const target = host.localName === 'md-text-field' ? editor(host)
-      : host.localName === 'md-select' ? editor(host.shadowRoot.querySelector('[part~="field"]'))
+    const target = host.localName === 'awc-text-field' ? editor(host)
+      : host.localName === 'awc-select' ? editor(host.shadowRoot.querySelector('[part~="field"]'))
       : host;
     return Array.from(target.ariaDescribedByElements ?? [], node => node.id).filter(id => id.startsWith('profile-help'));
   }));
@@ -347,9 +347,9 @@ async function checkPackedForm(page, url, evidence, expect, expectedRuntime, enh
   await input.fill('Packed profile');
   await input.press('Tab');
   await page.locator('form label[data-awc-checkbox-label]').click();
-  const select = page.locator('form md-select');
-  await select.locator('md-text-field[part="field"] input').press('ArrowDown');
-  await select.locator('md-menu-item').filter({ hasText: 'Eastern region' }).click();
+  const select = page.locator('form awc-select');
+  await select.locator('awc-text-field[part="field"] input').press('ArrowDown');
+  await select.locator('awc-menu-item').filter({ hasText: 'Eastern region' }).click();
   const expected = 'Packed profile | True | East';
   await expect(page.locator('#profile-draft')).toHaveText(expected);
   await page.getByRole('button', { name: 'Save profile', exact: true }).click();
@@ -406,11 +406,11 @@ async function checkCulture(page, url, evidence, expect, expectedRuntime, cultur
   await input.fill(title);
   await input.press('Tab');
   await expect(page.locator('#current-title')).toHaveText(title);
-  const select = page.locator('#packed-culture md-select');
-  const trigger = select.locator('md-text-field[part="field"] input');
+  const select = page.locator('#packed-culture awc-select');
+  const trigger = select.locator('awc-text-field[part="field"] input');
   await expect(trigger).toHaveValue('Initial amount');
   await trigger.press('ArrowDown');
-  await select.locator('md-menu-item').filter({ hasText: 'Updated amount' }).click();
+  await select.locator('awc-menu-item').filter({ hasText: 'Updated amount' }).click();
   await expect(trigger).toHaveValue('Updated amount');
   await expect(page.locator('#current-amount')).toHaveText('2.75');
   const separator = culture === 'ar-SA' ? '٫' : ',';
@@ -536,15 +536,15 @@ async function checkCspFirstPaint(page, url, evidence, expect) {
   await checkCspDocument(page, response, evidence);
   evidence.head = await documentAssets(page);
   const expected = {
-    'md-text-field': 'Initial profile',
-    'md-checkbox': 'Accept terms',
-    'md-select': 'Western region',
-    'md-button': 'Save profile',
+    'awc-text-field': 'Initial profile',
+    'awc-checkbox': 'Accept terms',
+    'awc-select': 'Western region',
+    'awc-button': 'Save profile',
   };
   for (const [tag, text] of Object.entries(expected)) {
     const host = page.locator(`form awc-shell > ${tag}`);
     const placeholder = host.locator(`[data-awc-browser-placeholder="${tag}"]`);
-    if (tag === 'md-checkbox') {
+    if (tag === 'awc-checkbox') {
       await expect(host.locator('..').getByText(text, { exact: true })).toBeVisible();
       await expect(placeholder.getByRole('img', { name: 'Unchecked' })).toBeVisible();
     } else {

@@ -75,7 +75,7 @@ private fun navColor(v: Any?): String? = v?.toString()?.trim()?.takeIf { awcRipp
 private fun navNumber(v: Any?, unit: String = "px"): Double? = ((v as? Number)?.toDouble() ?: v?.toString()?.trim()?.removeSuffix(unit)?.trim()?.toDoubleOrNull())?.takeIf { it.isFinite() }
 private fun navText(v: Any?): String? = v?.toString()?.trim()?.takeIf { it.isNotEmpty() }
 
-/** md-navigation-tab's public hooks (`--md-navigation-tab-*`, the source stylesheet's documented list): colours `#RRGGBB(AA)`,
+/** awc-navigation-tab's public hooks (`--md-navigation-tab-*`, the source stylesheet's documented list): colours `#RRGGBB(AA)`,
  *  lengths dp, the indicator shape one corner radius (9999 = full), opacities 0…1; `labelFont` is the CSS `font` shorthand
  *  (inactive weight and line height), `slottedIconFont` the family of text slotted as an icon. Nearer values win. */
 data class AWCNavigationTabAppearance(
@@ -120,7 +120,7 @@ data class AWCNavigationTabAppearance(
     }
 }
 
-/** md-navigation-bar's seven hooks plus every md-navigation-tab hook set on the bar (inherited by the tabs). The container
+/** awc-navigation-bar's seven hooks plus every awc-navigation-tab hook set on the bar (inherited by the tabs). The container
  *  shape is the CSS border-radius corners, the elevation the CSS box-shadow layers. */
 data class AWCNavigationBarAppearance(
     val containerColor: String? = null, val containerHeight: Double? = null, val containerShape: AWCCornerShape? = null, val containerElevation: List<AWCBoxShadow>? = null,
@@ -143,7 +143,7 @@ data class AWCNavigationBarAppearance(
     fun merging(o: AWCNavigationBarAppearance) = AWCNavigationBarAppearance(AWCNavigationBarAppearance(o.containerColor ?: containerColor, o.containerHeight ?: containerHeight,
         o.containerShape ?: containerShape, o.containerElevation ?: containerElevation, o.dividerColor ?: dividerColor, o.dividerWidth ?: dividerWidth, o.zIndex ?: zIndex), tab.merging(o.tab))
     companion object {
-        /** Laboratory names: the bar hooks plus every md-navigation-tab hook. */
+        /** Laboratory names: the bar hooks plus every awc-navigation-tab hook. */
         fun fromValues(v: Map<String, Any?>) = AWCNavigationBarAppearance(AWCNavigationBarAppearance(navColor(v["containerColor"]), navNumber(v["containerHeight"])?.takeIf { it >= 0 },
             AWCCornerShape.fromValues(v["containerShape"]), AWCBoxShadow.list(v["containerElevation"]), navColor(v["dividerColor"]), navNumber(v["dividerWidth"])?.takeIf { it >= 0 },
             navNumber(v["zIndex"], "")?.let { Math.floor(it) }), AWCNavigationTabAppearance.fromValues(v))
@@ -173,7 +173,7 @@ data class AWCNavigationBarAppearance(
     }
 }
 
-/** md-navigation-bar's methods: `select(index)` clamps to an activatable destination and emits mdChange when the selection
+/** awc-navigation-bar's methods: `select(index)` clamps to an activatable destination and emits mdChange when the selection
  *  changes; `focusTab(index)` moves keyboard focus to a destination (not a hard-disabled one) without selecting it. */
 class AWCNavigationBarController {
     internal var selectHandler: ((Int) -> Unit)? = null
@@ -182,7 +182,7 @@ class AWCNavigationBarController {
     fun focusTab(index: Int) { focusHandler?.invoke(index) }
 }
 
-/** md-navigation-tab's `focusEl()` for a destination outside a bar (inside a bar use the bar's `focusTab(index)`). */
+/** awc-navigation-tab's `focusEl()` for a destination outside a bar (inside a bar use the bar's `focusTab(index)`). */
 class AWCNavigationTabController {
     internal var focusHandler: (() -> Unit)? = null
     /** Focuses the destination unless it is hard-disabled. */
@@ -193,7 +193,7 @@ internal val LocalAWCNavigationTabController = staticCompositionLocalOf<AWCNavig
 fun AWCNavigationTabControllerScope(controller: AWCNavigationTabController, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCNavigationTabController provides controller, content = content)
 /**
- * `::part()` styling of md-navigation-tab: state-layer (background-color, opacity), icon / label (color), indicator
+ * `::part()` styling of awc-navigation-tab: state-layer (background-color, opacity), icon / label (color), indicator
  * (background-color), badge (background-color, color). Part rules come from the outer tree and win over the hooks and every
  * internal state rule. `container` (indicator, icon and label) and `icon-container` take boxes ([AWCPartBox]: background, border,
  * radius, padding with the layout shift; gate-7 R6-17).
@@ -217,18 +217,18 @@ fun AWCNavigationTabControllerScope(controller: AWCNavigationTabController, cont
             AWCPartBox.fromValue(v["container"]), AWCPartBox.fromValue(v["iconContainer"]))
     }
 }
-/** `::part(container)` of md-navigation-bar: the bar's background-color. */
+/** `::part(container)` of awc-navigation-bar: the bar's background-color. */
 @Immutable data class AWCNavigationBarPartAppearance(val containerColor: String? = null) {
     fun merging(o: AWCNavigationBarPartAppearance) = AWCNavigationBarPartAppearance(o.containerColor ?: containerColor)
     companion object { fun fromValues(v: Map<String, Any?>) = AWCNavigationBarPartAppearance(v["containerColor"]?.toString()) }
 }
 internal val LocalAWCNavigationTabPartAppearance = staticCompositionLocalOf { AWCNavigationTabPartAppearance() }
 internal val LocalAWCNavigationBarPartAppearance = staticCompositionLocalOf { AWCNavigationBarPartAppearance() }
-/** Applies md-navigation-tab `::part()` styling to descendant destinations. */
+/** Applies awc-navigation-tab `::part()` styling to descendant destinations. */
 @Composable
 fun AWCNavigationTabPartAppearanceScope(appearance: AWCNavigationTabPartAppearance, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCNavigationTabPartAppearance provides LocalAWCNavigationTabPartAppearance.current.merging(appearance), content = content)
-/** Applies md-navigation-bar `::part(container)` styling to descendant bars. */
+/** Applies awc-navigation-bar `::part(container)` styling to descendant bars. */
 @Composable
 fun AWCNavigationBarPartAppearanceScope(appearance: AWCNavigationBarPartAppearance, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCNavigationBarPartAppearance provides LocalAWCNavigationBarPartAppearance.current.merging(appearance), content = content)
@@ -466,10 +466,10 @@ private fun navigationAnimatorsOff() = !android.animation.ValueAnimator.areAnima
 // MARK: bar
 
 /**
- * md-navigation-bar: full-width row of equal destinations (flex 1 1 0, min 64 dp), surface-container, density-tapered height;
+ * awc-navigation-bar: full-width row of equal destinations (flex 1 1 0, min 64 dp), surface-container, density-tapered height;
  * selection (clamped to activatable destinations; programmatic writes and select() announce), the roving tab stop, arrows in
  * visual order (soft-disabled reachable, automatic or manual activation), Home/End, label-behaviour inheritance, mdTabClick /
- * mdChange and link following. Children are md-navigation-tab nodes.
+ * mdChange and link following. Children are awc-navigation-tab nodes.
  */
 @Composable
 internal fun NativeNavigationBar(p: Props, emit: EventSink, slot: Slot?) {
@@ -592,7 +592,7 @@ private fun navigationText(size: Double, lineHeight: Double, weight: Int, color:
     fontWeight = FontWeight(weight), fontSize = size.sp, lineHeight = lineHeight.sp, letterSpacing = 0.5.sp,
     platformStyle = PlatformTextStyle(includeFontPadding = false), lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None))
 
-/** md-navigation-tab: a bar child (the bar lays it out and owns selection) or a standalone destination with its own `active`. */
+/** awc-navigation-tab: a bar child (the bar lays it out and owns selection) or a standalone destination with its own `active`. */
 @Composable
 internal fun NativeNavigationTab(p: Props, emit: EventSink, slot: Slot?, child: NavigationChild?, authored: Set<String> = p.keys) {
     if (p.bool("hidden")) return
@@ -680,7 +680,7 @@ internal fun NativeNavigationTab(p: Props, emit: EventSink, slot: Slot?, child: 
             role = Role.Tab; selected = active; contentDescription = name
             if (inert) disabled() else onClick(name) { click(false); true }
         }
-        .inspectAWCNode(inspection, "", "md-navigation-tab", null)) {
+        .inspectAWCNode(inspection, "", "awc-navigation-tab", null)) {
         // The default slot's text replaces the label (collected, then drawn with the label styling).
         Layout(content = { CompositionLocalProvider(LocalAWCSlotTextRegistry provides child.labelSlot) { slot?.invoke("") } }, modifier = Modifier.size(0.dp)) { ms, _ ->
             ms.forEach { it.measure(Constraints()) }; layout(0, 0) {} }

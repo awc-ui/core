@@ -1,8 +1,8 @@
 import CoreText
 import SwiftUI
 
-// md-organization-chart: data, appearance hooks, metrics and the CSS layout model (the flex tree and the pseudo-element
-// connectors of md-organization-chart.css), shared by the SwiftUI renderer and its tests. Geometry is in CSS px (points).
+// awc-organization-chart: data, appearance hooks, metrics and the CSS layout model (the flex tree and the pseudo-element
+// connectors of awc-organization-chart.css), shared by the SwiftUI renderer and its tests. Geometry is in CSS px (points).
 
 /// One `OrgChartNode` of the source: `id`, `name` required; `children: []` is a leaf.
 public struct AWCOrgChartNode: Identifiable, Equatable, Sendable {
@@ -76,13 +76,13 @@ public extension EnvironmentValues {
     var awcOrgChartAppearance: AWCOrgChartAppearance { get { self[AWCOrgChartAppearanceKey.self] } set { self[AWCOrgChartAppearanceKey.self] = newValue } }
 }
 public extension View {
-    /// md-organization-chart hooks for this subtree; nested scopes merge field by field (inner wins).
+    /// awc-organization-chart hooks for this subtree; nested scopes merge field by field (inner wins).
     func awcOrgChartAppearance(_ appearance: AWCOrgChartAppearance) -> some View {
         transformEnvironment(\.awcOrgChartAppearance) { $0 = $0.merging(appearance) }
     }
 }
 
-/// Source metrics at a density rung (md-organization-chart.css), with the hooks applied.
+/// Source metrics at a density rung (awc-organization-chart.css), with the hooks applied.
 struct AWCOrgChartMetrics: Equatable {
     let toggle, levelGap, siblingGap, outline, minWidth, maxWidth, line, radius, duration: Double
     let gap, padBlock, padInline, avatar, nameSize, nameLine, titleSize, titleLine: Double
@@ -160,7 +160,7 @@ struct AWCOrgChartLayout {
     var path: Set<String> = []
 }
 
-/// The source state model (md-organization-chart.tsx) and the layout of its visible tree.
+/// The source state model (awc-organization-chart.tsx) and the layout of its visible tree.
 struct AWCOrgChartModel {
     let roots: [AWCOrgChartNode]
     let collapsed: Set<String>

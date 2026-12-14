@@ -79,8 +79,8 @@ export const RSC_HEADERS = ['rsc', 'next-router-prefetch', 'next-router-state-tr
 
 /**
  * The cheap test for "is this worth handing to Stencil?". Every screen in this
- * app renders `md-*` elements; a 404, a redirect or an RSC payload does not.
+ * app renders `awc-*` elements; a 404, a redirect or an RSC payload does not.
  */
 export function needsShadowRoots(html) {
-  return html.includes('<md-');
+  return html.includes('<awc-');
 }

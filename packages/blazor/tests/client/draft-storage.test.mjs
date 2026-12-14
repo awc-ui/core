@@ -19,11 +19,11 @@ async function fixture(t, url = "https://example.test/app/order/1") {
   const add = (options = {}) => {
     const { ordinal = 0, scope = isolation, controlId = "zz", type = "text", autocomplete = "", value = "Initial", parent = window.document.body } = options;
     const shell = window.document.createElement("awc-shell");
-    shell.setAttribute("data-awc-kind", "md-text-field");
+    shell.setAttribute("data-awc-kind", "awc-text-field");
     shell.setAttribute("data-awc-draft-claim", `${claim}.${ordinal}`);
     if (scope) shell.setAttribute("data-awc-draft-key", scope);
     shell.setAttribute("data-awc-id", controlId);
-    const host = window.document.createElement("md-text-field");
+    const host = window.document.createElement("awc-text-field");
     const editor = window.document.createElement("input");
     editor.setAttribute("part", "input");
     editor.type = type;

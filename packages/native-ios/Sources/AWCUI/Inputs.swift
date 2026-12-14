@@ -9,8 +9,8 @@ extension AWCNativeView {
     var inputField: some View {
         VStack(alignment: .leading, spacing: 6) {
             if !label.isEmpty { Text(label + (b("required") ? " *" : "")).font(.caption).foregroundStyle(foreground) }
-            if node.tag == "md-number-field" { numberField }
-            else if node.tag == "md-otp-field" { otpField }
+            if node.tag == "awc-number-field" { numberField }
+            else if node.tag == "awc-otp-field" { otpField }
             else {
                 HStack(spacing: 8) {
                     if !s("prefixText").isEmpty { Text(s("prefixText")).foregroundStyle(.secondary) }
@@ -119,7 +119,7 @@ extension AWCNativeView {
         VStack(alignment: .leading, spacing: 6) {
             if !b("hideTrigger") {
                 Button { showOverlay(true) } label: {
-                    HStack { Label(label.isEmpty ? (node.tag == "md-time-picker" ? "Choose time" : "Choose date") : label, systemImage: node.tag == "md-time-picker" ? "clock" : "calendar"); Spacer(); Text(s("value", "Select")).monospacedDigit() }.padding(14).background(surface, in: RoundedRectangle(cornerRadius: 10))
+                    HStack { Label(label.isEmpty ? (node.tag == "awc-time-picker" ? "Choose time" : "Choose date") : label, systemImage: node.tag == "awc-time-picker" ? "clock" : "calendar"); Spacer(); Text(s("value", "Select")).monospacedDigit() }.padding(14).background(surface, in: RoundedRectangle(cornerRadius: 10))
                 }.buttonStyle(.plain)
             }
             if b("clearable") && !s("value").isEmpty { Button(s("clearLabel", "Clear")) { set("value", ""); emit("mdChange", ["value": "", "date": .null]) } }
@@ -128,9 +128,9 @@ extension AWCNativeView {
             VStack(alignment: .leading, spacing: 20) {
                 Text(s("headline", label)).font(.title2.bold())
                 if previewEnabled {
-                    AWCPreviewTemporalPicker(selection: temporalBinding, bounds: dateBounds, timeOnly: node.tag == "md-time-picker")
+                    AWCPreviewTemporalPicker(selection: temporalBinding, bounds: dateBounds, timeOnly: node.tag == "awc-time-picker")
                 } else {
-                    DatePicker(label.isEmpty ? "Value" : label, selection: temporalBinding, in: dateBounds, displayedComponents: node.tag == "md-time-picker" ? .hourAndMinute : .date)
+                    DatePicker(label.isEmpty ? "Value" : label, selection: temporalBinding, in: dateBounds, displayedComponents: node.tag == "awc-time-picker" ? .hourAndMinute : .date)
                         .datePickerStyle(.graphical)
                 }
                 HStack {
@@ -142,7 +142,7 @@ extension AWCNativeView {
         }
     }
     var temporalFormatter: DateFormatter {
-        let format = DateFormatter(); format.locale = Locale(identifier: "en_US_POSIX"); format.dateFormat = node.tag == "md-time-picker" ? "HH:mm" : "yyyy-MM-dd"; return format
+        let format = DateFormatter(); format.locale = Locale(identifier: "en_US_POSIX"); format.dateFormat = node.tag == "awc-time-picker" ? "HH:mm" : "yyyy-MM-dd"; return format
     }
     var dateBounds: ClosedRange<Date> {
         let low = temporalFormatter.date(from: s("min")) ?? .distantPast
@@ -152,15 +152,15 @@ extension AWCNativeView {
     var temporalBinding: Binding<Date> {
         Binding(get: { min(max(temporalFormatter.date(from: s("value")) ?? Date(), dateBounds.lowerBound), dateBounds.upperBound) }, set: { date in
             set("value", .string(temporalFormatter.string(from: date)))
-            emit("mdInput", node.tag == "md-time-picker" ? temporalDetail : ["value": p("value")])
-            if node.tag == "md-date-picker" { emit("mdSelected", temporalDetail) }
+            emit("mdInput", node.tag == "awc-time-picker" ? temporalDetail : ["value": p("value")])
+            if node.tag == "awc-date-picker" { emit("mdSelected", temporalDetail) }
             if b("commitOnSelect") { emit("mdChange", temporalDetail); showOverlay(false) }
             if b("required") { validate(true) }
         })
     }
     var temporalDetail: AWCValue {
         guard let date = temporalFormatter.date(from: s("value")) else { return ["value": p("value"), "date": .null] }
-        if node.tag == "md-date-picker" { return ["value": p("value"), "date": .string(ISO8601DateFormatter().string(from: date))] }
+        if node.tag == "awc-date-picker" { return ["value": p("value"), "date": .string(ISO8601DateFormatter().string(from: date))] }
         let parts = Calendar.current.dateComponents([.hour, .minute], from: date)
         let today = Calendar.current.date(bySettingHour: parts.hour ?? 0, minute: parts.minute ?? 0, second: 0, of: Date()) ?? date
         let iso = ISO8601DateFormatter().string(from: today)

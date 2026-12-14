@@ -63,7 +63,7 @@ export function WorkbenchCommands() {
       previousFocus.current = null;
       // A chosen command may open another dialog in this same render. Let it
       // own focus; otherwise return to the still-connected palette trigger.
-      if (target?.isConnected && !document.querySelector('md-dialog[open]')) target.focus({ preventScroll: true });
+      if (target?.isConnected && !document.querySelector('awc-dialog[open]')) target.focus({ preventScroll: true });
       return;
     }
     setQuery(''); setActive(0);
@@ -98,7 +98,7 @@ export function WorkbenchCommands() {
   useEffect(() => { if (open) scrollCommandIntoView(resultsList.current, selected); }, [open, selected, query]);
 
   return <>
-    {open ? <md-dialog locale={p.locale} ref={dialog} class="pictor-command-dialog" open={open || undefined} headline={p("Go anywhere. Make something.")} icon="search">
+    {open ? <awc-dialog locale={p.locale} ref={dialog} class="pictor-command-dialog" open={open || undefined} headline={p("Go anywhere. Make something.")} icon="search">
       <div className="pictor-command-search">
         <input ref={input} value={query} onChange={(event) => { setQuery(event.target.value); setActive(0); }}
           aria-label={p("Search commands, projects, files and assets")} placeholder={p("Search commands, files, projects…")}
@@ -121,7 +121,7 @@ export function WorkbenchCommands() {
         {!results.length && <p className="pictor-command-empty">{p("No matches. Try “canvas”, “export”, or a project name.")}</p>}
       </div>
       <div slot="actions" className="pictor-command-hints"><span><kbd>↑</kbd> <kbd>↓</kbd>  {p("to navigate")}</span><span><kbd>Enter</kbd>  {p("to open")}</span><span><kbd>Esc</kbd>  {p("to close")}</span></div>
-    </md-dialog> : null}
-    <md-snackbar ref={snackbar} open={!!message || undefined} message={p(message)} duration={4500} />
+    </awc-dialog> : null}
+    <awc-snackbar ref={snackbar} open={!!message || undefined} message={p(message)} duration={4500} />
   </>;
 }

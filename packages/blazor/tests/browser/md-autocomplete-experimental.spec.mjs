@@ -3,8 +3,8 @@ import { engines, scenario } from './scenario.mjs';
 import { delayServerTransport } from './transport-latency.mjs';
 
 const path = '/md-autocomplete-experimental';
-const shellSelector = 'awc-shell[data-awc-kind="md-autocomplete"]';
-const entry = url => /\/core\/components\/md-autocomplete(?:\.[^/.]+)?\.js$/.test(url.pathname);
+const shellSelector = 'awc-shell[data-awc-kind="awc-autocomplete"]';
+const entry = url => /\/core\/components\/awc-autocomplete(?:\.[^/.]+)?\.js$/.test(url.pathname);
 const field = (page, name = 'Destination') => page.getByRole('combobox', { name, exact: true });
 const press = (page, name) => page.getByRole('button', { name, exact: true }).click();
 
@@ -94,15 +94,15 @@ scenario('Experimental MdAutocomplete keeps filtered rows during the normal clos
     await expect(page.getByRole('option', { name: /San Jose/ })).toBeVisible();
     await expect(page.getByRole('option')).toHaveCount(1);
 
-    await page.locator('md-autocomplete').evaluate(host => {
-      const menu = host.shadowRoot.querySelector('md-menu');
+    await page.locator('awc-autocomplete').evaluate(host => {
+      const menu = host.shadowRoot.querySelector('awc-menu');
       const surface = menu.shadowRoot.querySelector('[part="surface"]');
       const samples = [];
       window.autocompleteClosingRows = samples;
       const observe = () => {
         if (menu.classList.contains('md-menu--closing')) {
           const opacity = Number(getComputedStyle(surface).opacity);
-          if (opacity > 0) samples.push(menu.querySelectorAll('md-menu-item').length);
+          if (opacity > 0) samples.push(menu.querySelectorAll('awc-menu-item').length);
         } else if (samples.length) {
           window.autocompleteClosingDone = true;
           return;
@@ -180,7 +180,7 @@ scenario('Experimental MdAutocomplete uses the option value as a label and recon
     await expect(page.getByTestId('selection-changes')).toHaveText('1');
     await press(page, 'Browser reset');
     await expect(input).toHaveValue('Lima');
-    await expect(page.locator('md-autocomplete')).toHaveJSProperty('value', 'Lima');
+    await expect(page.locator('awc-autocomplete')).toHaveJSProperty('value', 'Lima');
     await expect(page.getByTestId('selection-changes')).toHaveText('1');
     await press(page, 'Save destination');
     await expect(page.getByTestId('submitted-city')).toHaveText('Lima');
@@ -199,7 +199,7 @@ scenario('Experimental MdAutocomplete submits the in-flight selection through de
     const before = transport.measure();
     await option.evaluate(element => {
       element.click();
-      document.querySelector('md-autocomplete').closest('form').requestSubmit();
+      document.querySelector('awc-autocomplete').closest('form').requestSubmit();
     });
     await expect(page.getByTestId('bound-city')).toHaveText('sea');
     await expect(page.getByTestId('submitted-city')).toHaveText('sea');
@@ -217,8 +217,8 @@ scenario('Experimental MdAutocomplete displays the latest selection on the first
   try {
     await page.addInitScript(() => {
       const sample = () => {
-        const host = document.querySelector('md-autocomplete');
-        const field = host?.shadowRoot?.querySelector('md-text-field');
+        const host = document.querySelector('awc-autocomplete');
+        const field = host?.shadowRoot?.querySelector('awc-text-field');
         const input = field?.shadowRoot?.querySelector('input');
         if (!input || input.closest('[inert]') || host.inert || getComputedStyle(input).visibility !== 'visible' ||
             !input.getBoundingClientRect().width) {
@@ -246,7 +246,7 @@ scenario('Experimental MdAutocomplete displays the latest selection on the first
     expect(await page.evaluate(() => window.autocompleteFirstFrame)).toBeUndefined();
     release.resolve();
     await expect(field(page, 'Arrival city')).toHaveValue('Boston Logan');
-    const width = await page.locator('md-autocomplete').evaluate(host => Math.round(host.getBoundingClientRect().width));
+    const width = await page.locator('awc-autocomplete').evaluate(host => Math.round(host.getBoundingClientRect().width));
     await expect.poll(() => page.evaluate(() => window.autocompleteFirstFrame)).toEqual({
       value: 'Boston Logan', role: 'combobox', width, transitioning: false,
     });

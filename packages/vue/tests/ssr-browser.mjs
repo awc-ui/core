@@ -24,7 +24,7 @@ const options = [
   { value: 'disabled', label: 'Disabled choice', disabled: true },
 ];
 const values = ['not-listed', 'disabled', 'available'];
-const tags = ['md-tab', 'md-tabs', 'md-checkbox', 'md-multi-select', 'md-text-field'];
+const tags = ['awc-tab', 'awc-tabs', 'awc-checkbox', 'awc-multi-select', 'awc-text-field'];
 const enabled = { id: 'field', name: 'who', value: 'expected', disabled: false };
 const disabled = { id: 'disabled-field', name: 'excluded', value: 'omit', disabled: true };
 const checkbox = { id: 'checkbox', name: 'agree', value: 'yes', disabled: false };
@@ -84,13 +84,13 @@ try {
       export function mountRawElements() {
         const rawControl = ({ disabled, ...props }) => ({ ...props, '.disabled': disabled });
         createSSRApp({ render: () => h('main', [
-          h('md-tabs', { 'active-tab-index': 1 }, [h('md-tab', { label: 'Overview' }), h('md-tab', { label: 'Activity' })]),
+          h('awc-tabs', { 'active-tab-index': 1 }, [h('awc-tab', { label: 'Overview' }), h('awc-tab', { label: 'Activity' })]),
           h('form', { id: 'form' }, [
-            h('md-checkbox', { ...rawControl(checkbox), checked: true }),
-            h('md-text-field', rawControl(enabled)),
-            h('md-text-field', rawControl(disabled)),
+            h('awc-checkbox', { ...rawControl(checkbox), checked: true }),
+            h('awc-text-field', rawControl(enabled)),
+            h('awc-text-field', rawControl(disabled)),
           ]),
-          h('md-multi-select', { id: 'multi', '.value': [] }),
+          h('awc-multi-select', { id: 'multi', '.value': [] }),
         ]) }).mount('#app');
       }
     ` },
@@ -137,7 +137,7 @@ try {
     await page.goto(origin);
     assert.deepEqual(await page.evaluate(() => {
       const multi = document.querySelector('#multi');
-      const nodes = [...document.querySelectorAll('main md-tabs, main md-tab, #checkbox, #multi, #field, #disabled-field')];
+      const nodes = [...document.querySelectorAll('main awc-tabs, main awc-tab, #checkbox, #multi, #field, #disabled-field')];
       window.ssrProbe = { nodes, shadows: nodes.map(node => node.shadowRoot), motions: [] };
       for (const root of window.ssrProbe.shadows) {
         root.addEventListener('animationstart', event => window.ssrProbe.motions.push(event.animationName), true);
@@ -145,7 +145,7 @@ try {
       }
       return {
         seed: JSON.parse(multi.getAttribute('data-awc-initial-values')),
-        tabs: [...document.querySelectorAll('md-tab')].map(tab => tab.getAttribute('aria-selected')),
+        tabs: [...document.querySelectorAll('awc-tab')].map(tab => tab.getAttribute('aria-selected')),
         visible: getComputedStyle(multi).visibility,
         hostDisabled: ['field', 'checkbox', 'disabled-field'].map(id => document.getElementById(id).hasAttribute('disabled')),
         inputDisabled: ['field', 'disabled-field'].map(id => document.getElementById(id).shadowRoot.querySelector('input').disabled),
@@ -162,7 +162,7 @@ try {
         mountRawElements();
         const multi = document.querySelector('#multi');
         beforeDefinition = {
-          registered: customElements.get('md-multi-select') !== undefined,
+          registered: customElements.get('awc-multi-select') !== undefined,
           assigned: Object.hasOwn(multi, 'value'),
           value: Array.from(multi.value),
         };

@@ -8,7 +8,7 @@ import {compile,repositoryRoot,staleIRFiles} from '../src/compiler.mjs';
 import {emitSwiftComponent,emitKotlinComponent,kotlinValue,swiftValue,swiftTokens,kotlinTokens} from '../src/emit.mjs';
 
 const fixture=`import {Component,Prop,State,Event,EventEmitter} from '@stencil/core';
-@Component({tag:'md-fixture',shadow:true}) export class Fixture {
+@Component({tag:'awc-fixture',shadow:true}) export class Fixture {
  @Prop({reflect:true,attribute:'is-disabled'}) disabled:boolean=false;
  @Prop() variant:'filled'|'outlined'='filled';
  @Prop() scale:0|-1|-2=-1;
@@ -22,7 +22,7 @@ const fixture=`import {Component,Prop,State,Event,EventEmitter} from '@stencil/c
 
 test('AST extracts source API, negative defaults, enums and actual JSX without running source',()=>{
  const c=analyzeSource(fixture,'fixture.tsx');
- assert.equal(c.tag,'md-fixture');assert.equal(c.properties.length,6);
+ assert.equal(c.tag,'awc-fixture');assert.equal(c.properties.length,6);
  assert.equal(c.properties[0].attribute,'is-disabled');assert.equal(c.properties[0].reflect,true);
  assert.deepEqual(c.properties[1].options,['filled','outlined']);assert.equal(c.properties[2].defaultValue,-1);
  assert.deepEqual(c.properties[4].defaultValue,[{label:'One'}]);
@@ -41,9 +41,9 @@ test('native enum/default lowering preserves prop contract and delegates to nati
  const c=analyzeSource(fixture,'fixture.tsx');
  const swift=emitSwiftComponent(c),kotlin=emitKotlinComponent(c);
  assert.match(swift,/enum AWCFixtureVariant: String/);assert.match(swift,/case `outlined` = "outlined"/);
- assert.match(swift,/AWCNativeView\(tag: "md-fixture"/);
+ assert.match(swift,/AWCNativeView\(tag: "awc-fixture"/);
  assert.match(kotlin,/enum class AWCFixtureVariant/);assert.match(kotlin,/scale`: Double = -1.0/);
- assert.match(kotlin,/AWCComponent\(tag = "md-fixture"/);
+ assert.match(kotlin,/AWCComponent\(tag = "awc-fixture"/);
  assert.match(swift,/dynamic`: String\? = nil/);assert.match(kotlin,/dynamic`: String\? = null/);
 });
 
@@ -59,8 +59,9 @@ test('a renamed/removed component is reported as stale without selecting unrelat
  const root=await mkdtemp(join(tmpdir(),'awc-native-stale-'));
  try{
   const dir=join(root,'packages/native-compiler/generated/ir');await mkdir(dir,{recursive:true});
-  for(const name of ['md-old.json','md-button.json','notes.json'])await writeFile(join(dir,name),'{}');
-  assert.deepEqual(await staleIRFiles(root,new Set(['md-button'])),['packages/native-compiler/generated/ir/md-old.json']);
+  for(const name of ['md-button.json','awc-old.json','awc-button.json','notes.json'])await writeFile(join(dir,name),'{}');
+  // Legacy md-* IR from pre-awc builds is stale too, even for a tag that still exists as awc-*.
+  assert.deepEqual(await staleIRFiles(root,new Set(['awc-button'])),['packages/native-compiler/generated/ir/awc-old.json','packages/native-compiler/generated/ir/md-button.json']);
  }finally{await rm(root,{recursive:true,force:true});}
 });
 
@@ -92,7 +93,7 @@ test('strict gate does not misrepresent generated wrappers as complete source pa
  const result=await compile({write:false,strict:true});
  assert.equal(result.ok,false);assert.ok(result.incomplete.length>0);
  assert.equal(result.catalog.summary.sourceParityVerified,false);
- const button=result.components.find(c=>c.tag==='md-button');
+ const button=result.components.find(c=>c.tag==='awc-button');
  assert.ok(button.diagnostics.some(d=>d.code==='HTML_FORM'));
  assert.ok(button.events.some(e=>e.name==='mdClick'&&e.cancelable));
 });
@@ -100,7 +101,7 @@ test('strict gate does not misrepresent generated wrappers as complete source pa
 
 test('native appearance metadata distinguishes visual equivalents from CSS selector support', async () => {
  const {catalog} = await compile({write:false});
- const button = catalog.components.find(component => component.tag === 'md-button');
+ const button = catalog.components.find(component => component.tag === 'awc-button');
  for (const platform of ['ios', 'android']) {
   const support = button.support[platform];
   assert.equal(support.appearance.fields.length, 29);

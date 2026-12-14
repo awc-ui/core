@@ -1,5 +1,5 @@
 <!--
-  An `md-select` bound to state. `mdChange`'s detail is the new value, a string.
+  An `awc-select` bound to state. `mdChange`'s detail is the new value, a string.
 
   The event goes through `v-awc` (camelCase md* events fail silently as `@`
   bindings — lib/awc.ts), and `full-width` through `flag()` so `false` omits
@@ -20,7 +20,7 @@ const listeners = {
 </script>
 
 <template>
-  <md-select
+  <awc-select
     v-awc="{ on: listeners }"
     variant="outlined"
     :label="label"
@@ -28,5 +28,5 @@ const listeners = {
     :full-width.attr="flag(fullWidth)"
   >
     <slot />
-  </md-select>
+  </awc-select>
 </template>

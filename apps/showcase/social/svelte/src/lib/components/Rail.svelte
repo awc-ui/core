@@ -22,7 +22,7 @@
   THE FAB is the one on the screen, and the rail is where M3 puts it: at the
   top, above the destinations, in `slot="fab"` — the only slot it belongs in.
   The rail drives its `extended` state from its own expansion, so `extended` is
-  never set here. It routes to the exchange screen, a real destination with a real ticket: `mdClick` on `md-fab` is
+  never set here. It routes to the exchange screen, a real destination with a real ticket: `mdClick` on `awc-fab` is
   dispatched cancelable but the component never reads `defaultPrevented` —
   there is no veto hook — so this listens and routes rather than pretending to
   intercept.
@@ -44,7 +44,7 @@
       .composedPath()
       .find(
         (node): node is HTMLElement & { value?: string } =>
-          node instanceof HTMLElement && node.tagName === 'MD-NAVIGATION-RAIL-TAB',
+          node instanceof HTMLElement && node.tagName === 'AWC-NAVIGATION-RAIL-TAB',
       );
     /*
      * The PROPERTY first, the attribute only as a fallback.
@@ -65,7 +65,7 @@
   }
 </script>
 
-<md-navigation-rail
+<awc-navigation-rail
   class="shell__rail"
   label={$t('social.nav.label')}
   variant={$railExpanded ? 'expanded' : 'standard'}
@@ -73,15 +73,15 @@
   label-visibility="all"
   on:click={onClick}
 >
-  <md-fab
+  <awc-fab
     slot="fab"
     icon="add_a_photo"
     label={$t('social.screen.create.title')}
     on:mdClick={() => navigate(route.create())}
-  ></md-fab>
+  ></awc-fab>
 
   {#each DESTINATIONS as destination (destination.value)}
-    <md-navigation-rail-tab
+    <awc-navigation-rail-tab
       icon={destination.icon}
       label={$t(destination.labelKey)}
       value={destination.value}
@@ -89,6 +89,6 @@
       badge-value={destination.value === 'activity' && totals.unreadActivityCount > 0
         ? String(totals.unreadActivityCount)
         : undefined}
-    ></md-navigation-rail-tab>
+    ></awc-navigation-rail-tab>
   {/each}
-</md-navigation-rail>
+</awc-navigation-rail>

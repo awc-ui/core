@@ -33,7 +33,7 @@
          a single-page application. The Nuxt build in the same pair writes
          `content="ssr"` plus a per-request `awc-rendered-at`, which is what
          `scripts/verify-ssr.mjs` reads. Nothing in `.shell` sees either, so the
-         visible text, the md-* fingerprint and every measured gap are
+         visible text, the awc-* fingerprint and every measured gap are
          untouched. -->
     <meta name="awc-render-mode" content="spa" />
 
@@ -77,11 +77,11 @@
 
          Vue chooses per binding whether to write a DOM property or an HTML
          attribute on a custom element, and the test is `key in el`. If
-         `md-button` is already DEFINED when Vue creates it, `variant` and `icon`
+         `awc-button` is already DEFINED when Vue creates it, `variant` and `icon`
          are on the instance, so Vue writes properties and no attribute is ever
          set; if it is not yet defined, Vue writes attributes and Stencil reads
          them on upgrade. Both produce the same rendering — but only the second
-         leaves `<md-button variant="tonal" icon="dashboard">` in the DOM, and
+         leaves `<awc-button variant="tonal" icon="dashboard">` in the DOM, and
          that is what `scripts/verify-showcase-parity.mjs` fingerprints this
          build on, against siblings that always have it.
 

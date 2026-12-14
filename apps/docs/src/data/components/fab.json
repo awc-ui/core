@@ -1,5 +1,5 @@
 {
-  "tag": "md-fab",
+  "tag": "awc-fab",
   "title": "FAB",
   "slug": "fab",
   "category": "Actions",
@@ -142,8 +142,8 @@
     }
   ],
   "dependencies": [
-    "md-navigation-rail",
-    "md-ripple"
+    "awc-navigation-rail",
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

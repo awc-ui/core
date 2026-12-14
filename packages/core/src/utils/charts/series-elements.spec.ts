@@ -2,8 +2,8 @@ import { CHART_SERIES_CHANGE, CHART_SERIES_FIELDS, observeChartSeries, readChart
 
 describe('declarative chart series resolution', () => {
   let host: HTMLElement;
-  beforeEach(() => { host = document.createElement('md-line-chart'); });
-  const child = (props: Record<string, unknown> = {}) => Object.assign(document.createElement('md-chart-series'), props);
+  beforeEach(() => { host = document.createElement('awc-line-chart'); });
+  const child = (props: Record<string, unknown> = {}) => Object.assign(document.createElement('awc-chart-series'), props);
 
   it('preserves every public series field, including false, zero, empty and null values', () => {
     const values = {

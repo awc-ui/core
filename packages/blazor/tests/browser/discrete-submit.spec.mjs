@@ -30,12 +30,12 @@ for (const { controls, gate, saved } of cases) {
       await page.goto('/discrete-submit-lab?controls=' + controls, { waitUntil: 'commit' });
       const form = page.locator('#discrete-submit-lab');
       await expect(form.locator('awc-shell[data-awc-ready~="attached"]')).toHaveCount(controls === 'mixed' ? 3 : 1);
-      id = await form.locator('awc-shell[data-awc-kind="md-' + gate + '"]').getAttribute('data-awc-id');
+      id = await form.locator('awc-shell[data-awc-kind="awc-' + gate + '"]').getAttribute('data-awc-id');
 
       if (controls === 'mixed') await form.getByRole('textbox', { name: 'Name' }).fill('Latest');
       if (controls !== 'checkbox') {
-        const select = form.locator('md-select');
-        await select.locator('md-text-field[part="field"] input').press('ArrowDown');
+        const select = form.locator('awc-select');
+        await select.locator('awc-text-field[part="field"] input').press('ArrowDown');
         await select.getByRole('option', { name: 'Eastern region' }).click();
       }
       if (controls !== 'select') await form.getByRole('checkbox', { name: 'Confirm' }).press('Space');

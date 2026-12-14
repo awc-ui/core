@@ -115,7 +115,7 @@ struct AWCNativeSnackbarSurface:View {
             .padding(.top,metrics.messageTop).padding(.bottom,metrics.messageBottom)
             .frame(maxWidth:.infinity,alignment:.leading)
             .modifier(AWCNativeSnackbarPartDecoration(value:part(.message)))
-            .awcInspect(nodeID:node.id,part:"message",name:"md-snackbar ::part(message)"){_ in
+            .awcInspect(nodeID:node.id,part:"message",name:"awc-snackbar ::part(message)"){_ in
                 ["padding":[.number(metrics.messageTop),0,.number(metrics.messageBottom),0],"typography":text(messageText).inspection,"direction":.string(rtl ? "rtl":"ltr")]
             }.accessibilityHidden(!hasMessage).padding(.leading,part(.message).marginInlineStart ?? 0).environment(\.layoutDirection,rtl ? .rightToLeft:.leftToRight)
     }
@@ -123,29 +123,29 @@ struct AWCNativeSnackbarSurface:View {
         Group{
             if slots[.action] != nil || !children("action").isEmpty{authored(.action,"action")}
             else{
-                AWCNativeView(node:.init(id:node.id+"-action",tag:"md-button",properties:["variant":"text","size":"sm","density":.number(density)],children:[.text(properties["action"]?.string ?? "")])){event in
+                AWCNativeView(node:.init(id:node.id+"-action",tag:"awc-button",properties:["variant":"text","size":"sm","density":.number(density)],children:[.text(properties["action"]?.string ?? "")])){event in
                     if event.name=="mdClick"{controller.activateAction()}
                 }.environment(\.awcButtonAppearance,.init(labelColor:appearance.actionColor ?? color("inverse-primary","#D0BCFF"),iconColor:appearance.actionColor ?? color("inverse-primary","#D0BCFF"),stateLayerColor:appearance.actionColor ?? color("inverse-primary","#D0BCFF"),width:actionWidth))
             }
         }.environment(\.layoutDirection,rtl ? .rightToLeft:.leftToRight)
-            .foregroundStyle(Color(awcHex:actionColor)).modifier(AWCNativeSnackbarPartDecoration(value:part(.actions))).awcInspect(nodeID:node.id,part:"actions",name:"md-snackbar ::part(actions)").padding(.leading,part(.actions).marginInlineStart ?? 0).environment(\.layoutDirection,rtl ? .rightToLeft:.leftToRight)
+            .foregroundStyle(Color(awcHex:actionColor)).modifier(AWCNativeSnackbarPartDecoration(value:part(.actions))).awcInspect(nodeID:node.id,part:"actions",name:"awc-snackbar ::part(actions)").padding(.leading,part(.actions).marginInlineStart ?? 0).environment(\.layoutDirection,rtl ? .rightToLeft:.leftToRight)
     }
     private var close:some View{
         Group{
             if slots[.close] != nil || !children("close").isEmpty{authored(.close,"close")}
             else{
-                AWCNativeView(node:.init(id:node.id+"-close",tag:"md-icon-button",properties:["variant":"standard","icon":"close","ariaLabel":properties["dismissLabel"] ?? "Dismiss","density":.number(density)])){event in
+                AWCNativeView(node:.init(id:node.id+"-close",tag:"awc-icon-button",properties:["variant":"standard","icon":"close","ariaLabel":properties["dismissLabel"] ?? "Dismiss","density":.number(density)])){event in
                     if event.name=="mdClick"{controller.requestRippleDismiss()}
                 }.environment(\.awcIconButtonAppearance,.init(iconColor:"#00000000",stateLayerColor:closeColor,iconSize:max(18,24+density),width:max(32,40+4*density),height:max(32,40+4*density)))
                     .overlay{
                         AWCMaterialSymbol("close",size:max(18,24+density)).foregroundStyle(Color(awcHex:part(.closeIcon).color ?? appearance.closeColor ?? color("inverse-on-surface","#F4EFF4")))
                             .modifier(AWCNativeSnackbarPartDecoration(value:part(.closeIcon)))
-                            .awcInspect(nodeID:node.id,part:"close-icon",parentPart:"close",name:"md-snackbar ::part(close-icon)")
+                            .awcInspect(nodeID:node.id,part:"close-icon",parentPart:"close",name:"awc-snackbar ::part(close-icon)")
                             .padding(.leading,part(.closeIcon).marginInlineStart ?? 0)
                             .environment(\.layoutDirection,rtl ? .rightToLeft:.leftToRight).allowsHitTesting(false)
                     }
             }
-        }.environment(\.layoutDirection,rtl ? .rightToLeft:.leftToRight).foregroundStyle(Color(awcHex:closeColor)).modifier(AWCNativeSnackbarPartDecoration(value:part(.close))).awcInspect(nodeID:node.id,part:"close",name:"md-snackbar ::part(close)").padding(.leading,part(.close).marginInlineStart ?? 0).environment(\.layoutDirection,rtl ? .rightToLeft:.leftToRight)
+        }.environment(\.layoutDirection,rtl ? .rightToLeft:.leftToRight).foregroundStyle(Color(awcHex:closeColor)).modifier(AWCNativeSnackbarPartDecoration(value:part(.close))).awcInspect(nodeID:node.id,part:"close",name:"awc-snackbar ::part(close)").padding(.leading,part(.close).marginInlineStart ?? 0).environment(\.layoutDirection,rtl ? .rightToLeft:.leftToRight)
     }
     private var surfacePart:AWCSnackbarPartAppearance{forcedColors ? part(.surface).merging(.init(borderWidth:1)):part(.surface)}
     private func surface(_ viewport:CGSize)->some View{
@@ -160,7 +160,7 @@ struct AWCNativeSnackbarSurface:View {
                 shape.fill(Color(awcHex:part(.surface).backgroundColor ?? appearance.containerColor ?? color("inverse-surface","#313033")))
             }
             .overlay{if forcedColors{shape.strokeBorder(Color.primary,lineWidth:1)}else if let width=part(.surface).borderWidth,width>0{shape.strokeBorder(Color(awcHex:part(.surface).borderColor ?? messageColor),lineWidth:width)}}
-            .awcInspect(nodeID:node.id,part:"surface",name:"md-snackbar ::part(surface)"){_ in
+            .awcInspect(nodeID:node.id,part:"surface",name:"awc-snackbar ::part(surface)"){_ in
                 ["padding":[.number(m.stacked ? m.insetSmall:0),.number(rtl ? m.start:m.end),.number(m.stacked ? m.insetSmall:0),.number(rtl ? m.end:m.start)],"gap":["row":.number(m.stacked ? 6:0),"column":.number(m.stacked ? m.columnGap:0)],"display":.string(m.stacked ? "SwiftUI grid layout":"SwiftUI flex layout"),"direction":.string(rtl ? "rtl":"ltr")]
             }
             .background{GeometryReader{geometry in

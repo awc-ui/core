@@ -9,7 +9,7 @@ import type { Entry } from '../index';
  *  PEOPLE rows — names, roles, teams, locations, levels, managers, ratings; the
  *  crypto symbols + prices; currency codes/names USD/US Dollar/…; the invoice
  *  line items; the blueprint machine names + status chips; the "Employee NN"
- *  server rows), numeric/date values (Intl-formatted), the md-table `label` /
+ *  server rows), numeric/date values (Intl-formatted), the awc-table `label` /
  *  `summary` / `caption`-as-aria and every `aria-label` / `button-label`
  *  accessible-name attribute (kept per the project convention), technical enum
  *  / prop-value demo labels (`pin-mode="stack"`, `loading-mode="…"`,

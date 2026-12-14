@@ -76,7 +76,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
    * are the harness's, not ours.
    *
    * Both are `<meta>` on purpose. Nothing in `.shell` sees them, so the visible
-   * text, the `md-*` fingerprint, the row counts and every measured gap are
+   * text, the `awc-*` fingerprint, the row counts and every measured gap are
    * untouched; they sit beside `awc-reporting-date`, which is already read the
    * same way.
    */

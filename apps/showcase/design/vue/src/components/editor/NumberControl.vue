@@ -19,7 +19,7 @@ const change = (event: CustomEvent) => {
 };
 </script>
 <template>
-  <md-number-field
+  <awc-number-field
     :locale="t.locale === 'ar' ? 'ar-u-nu-arab' : t.locale"
     :increment-label="t('Increment')"
     :decrement-label="t('Decrement')"

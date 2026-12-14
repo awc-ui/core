@@ -10,23 +10,23 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdNavigationRailTabCustomEvent } from "@awc-ui/core";
+import type { AwcNavigationRailTabCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdNavigationRailTab as MdNavigationRailTabElement, defineCustomElement as defineMdNavigationRailTab } from "@awc-ui/core/dist/components/md-navigation-rail-tab.js";
+import { AwcNavigationRailTab as AwcNavigationRailTabElement, defineCustomElement as defineAwcNavigationRailTab } from "@awc-ui/core/dist/components/awc-navigation-rail-tab.js";
 
 export type MdNavigationRailTabEvents = {
-    onMdTabClick: EventName<MdNavigationRailTabCustomEvent<{ value: string }>>,
-    onMdSubmenuToggle: EventName<MdNavigationRailTabCustomEvent<{ open: boolean }>>
+    onMdTabClick: EventName<AwcNavigationRailTabCustomEvent<{ value: string }>>,
+    onMdSubmenuToggle: EventName<AwcNavigationRailTabCustomEvent<{ open: boolean }>>
 };
 
-export const MdNavigationRailTab: StencilReactComponent<MdNavigationRailTabElement, MdNavigationRailTabEvents, Components.MdNavigationRailTab> = /*@__PURE__*/ createComponent<MdNavigationRailTabElement, MdNavigationRailTabEvents, Components.MdNavigationRailTab>({
-    tagName: 'md-navigation-rail-tab',
-    elementClass: MdNavigationRailTabElement,
+export const MdNavigationRailTab: StencilReactComponent<AwcNavigationRailTabElement, MdNavigationRailTabEvents, Components.AwcNavigationRailTab> = /*@__PURE__*/ createComponent<AwcNavigationRailTabElement, MdNavigationRailTabEvents, Components.AwcNavigationRailTab>({
+    tagName: 'awc-navigation-rail-tab',
+    elementClass: AwcNavigationRailTabElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
         onMdTabClick: 'mdTabClick',
         onMdSubmenuToggle: 'mdSubmenuToggle'
     } as MdNavigationRailTabEvents,
-    defineCustomElement: defineMdNavigationRailTab
+    defineCustomElement: defineAwcNavigationRailTab
 });

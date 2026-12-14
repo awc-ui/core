@@ -14,8 +14,8 @@ async function contract() {
   const types = ts.createSourceFile('types.ts', await read('packages/core/src/utils/charts/types.ts'), ts.ScriptTarget.Latest, true);
   const series = types.statements.find(node => ts.isInterfaceDeclaration(node) && node.name.text === 'MdChartSeries');
   const names = series.members.map(member => alias(member.name.getText(types))).sort();
-  const source = await read('packages/core/src/components/md-chart-series/md-chart-series.tsx');
-  return {names, component:analyzeSource(source,'packages/core/src/components/md-chart-series/md-chart-series.tsx')};
+  const source = await read('packages/core/src/components/awc-chart-series/awc-chart-series.tsx');
+  return {names, component:analyzeSource(source,'packages/core/src/components/awc-chart-series/awc-chart-series.tsx')};
 }
 
 test('declarative series exposes every array field while preserving standard DOM id/hidden and inherited defaults', async () => {
@@ -31,26 +31,27 @@ test('declarative series exposes every array field while preserving standard DOM
 test('source CEM, documentation, retained native catalog and both adapters agree on all24 descriptor properties', async () => {
   const {names} = await contract();
   const manifest = await json('packages/core/custom-elements.json');
-  const declaration = manifest.modules.flatMap(m=>m.declarations??[]).find(d=>d.tagName==='md-chart-series');
+  const declaration = manifest.modules.flatMap(m=>m.declarations??[]).find(d=>d.tagName==='awc-chart-series');
   assert.deepEqual(declaration.members.filter(m=>m.kind==='field').map(m=>m.name).sort(),names);
   const docs = await json('apps/docs/src/data/components/chart-series.json');
-  assert.deepEqual(docs.props.map(p=>p.name).sort(),names); assert.equal(docs.subComponentOf,'md-line-chart');
+  assert.deepEqual(docs.props.map(p=>p.name).sort(),names); assert.equal(docs.subComponentOf,'awc-line-chart');
   const catalog = await json('packages/native-compiler/generated/catalog.json');
-  const component = catalog.components.find(c=>c.tag==='md-chart-series');
+  const component = catalog.components.find(c=>c.tag==='awc-chart-series');
   assert.deepEqual(component.properties.map(p=>p.name).sort(),names);
   for(const platform of ['ios','android']) {
     assert.deepEqual([...component.support[platform].properties].sort(),names);
     assert.deepEqual(component.support[platform].unsupportedProperties,[]);
   }
-  const ir = await json('packages/native-compiler/generated/ir/md-chart-series.json');
+  const ir = await json('packages/native-compiler/generated/ir/awc-chart-series.json');
   assert.deepEqual(ir.properties,component.properties);
 });
 
 test('generated declarations keep legacy array types separate from the new component namespace', async () => {
   const source = await read('packages/core/src/components.d.ts');
   assert.match(source,/MdChartSeries as MdChartSeriesData/);
-  assert.match(source,/interface MdChartSeries\s*\{/);
-  assert.match(source,/"md-chart-series": HTMLMdChartSeriesElement/);
+  // Stencil names the element interface from the tag (awc-chart-series -> AwcChartSeries).
+  assert.match(source,/interface AwcChartSeries\s*\{/);
+  assert.match(source,/"awc-chart-series": HTMLAwcChartSeriesElement/);
   assert.equal((source.match(/"series": MdChartSeriesData\[\]/g)??[]).length,2);
   assert.match(await read('packages/core/src/index.ts'),/\bMdChartSeries,/);
   assert.match(await read('packages/react/src/components.ts'),/export \* from ['"]\.\/components\/MdChartSeries\.js['"]/);

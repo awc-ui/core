@@ -7,10 +7,10 @@ const pendingActions = new WeakMap();
 // finish synchronously, in which case no artificial loading duration is added.
 export async function runAction(host, label, work) {
   if (host && pendingActions.has(host)) return { started: false };
-  const button = host?.matches?.("md-button,md-icon-button")
+  const button = host?.matches?.("awc-button,awc-icon-button")
     ? host
-    : host?.querySelector?.('md-button[type="submit"]');
-  const iconButton = button?.localName === "md-icon-button";
+    : host?.querySelector?.('awc-button[type="submit"]');
+  const iconButton = button?.localName === "awc-icon-button";
   const priorBusy = host?.getAttribute?.("aria-busy");
   const priorLoading = button?.loading;
   const priorSoftDisabled = button?.softDisabled;
@@ -30,7 +30,7 @@ export async function runAction(host, label, work) {
   if (button) {
     // The library's loader slot owns the spinner's layout and hides its artwork
     // from assistive tech. The button's translated name describes the action.
-    indicator = document.createElement("md-progress-indicator");
+    indicator = document.createElement("awc-progress-indicator");
     if (!iconButton) indicator.setAttribute("slot", "loader");
     indicator.setAttribute("variant", "circular");
     indicator.setAttribute("indeterminate", "");
@@ -71,9 +71,9 @@ export async function waitForComponents(
   { timeoutMs = 15000, registry = customElements } = {},
 ) {
   const elements = [...root.querySelectorAll("*")].filter((el) =>
-    el.localName.startsWith("md-"),
+    el.localName.startsWith("awc-"),
   );
-  if (root.localName?.startsWith("md-")) elements.unshift(root);
+  if (root.localName?.startsWith("awc-")) elements.unshift(root);
   let timeout;
   try {
     await Promise.race([
@@ -102,17 +102,17 @@ export async function waitForComponents(
 
 export function skeletonMarkup(route = "overview") {
   const auth = ["login", "signup", "mfa", "recovery"].includes(route);
-  const heading = `<md-skeleton variant="text" width="45%" height="2rem" aria-label="${esc(t("Loading workspace content…"))}"></md-skeleton><md-skeleton variant="text" width="65%" announce="false"></md-skeleton>`;
+  const heading = `<awc-skeleton variant="text" width="45%" height="2rem" aria-label="${esc(t("Loading workspace content…"))}"></awc-skeleton><awc-skeleton variant="text" width="65%" announce="false"></awc-skeleton>`;
   if (auth)
-    return `<div class="loading-auth">${heading}${Array.from({ length: route === "signup" ? 4 : 2 }, () => '<md-skeleton variant="rounded" full-width height="3.5rem" announce="false"></md-skeleton>').join("")}<md-skeleton variant="rounded" full-width height="3rem" announce="false"></md-skeleton></div>`;
+    return `<div class="loading-auth">${heading}${Array.from({ length: route === "signup" ? 4 : 2 }, () => '<awc-skeleton variant="rounded" full-width height="3.5rem" announce="false"></awc-skeleton>').join("")}<awc-skeleton variant="rounded" full-width height="3rem" announce="false"></awc-skeleton></div>`;
   const rows = Array.from(
     { length: 5 },
     () =>
-      '<div class="loading-row"><md-skeleton variant="circular" width="2.5rem" height="2.5rem" announce="false"></md-skeleton><md-skeleton variant="text" lines="2" full-width announce="false"></md-skeleton></div>',
+      '<div class="loading-row"><awc-skeleton variant="circular" width="2.5rem" height="2.5rem" announce="false"></awc-skeleton><awc-skeleton variant="text" lines="2" full-width announce="false"></awc-skeleton></div>',
   ).join("");
   if (route === "overview")
-    return `${heading}<div class="loading-metrics">${Array.from({ length: 4 }, () => '<md-card variant="outlined"><md-skeleton variant="text" width="60%" announce="false"></md-skeleton><md-skeleton variant="text" width="40%" height="2rem" announce="false"></md-skeleton><md-skeleton variant="text" full-width announce="false"></md-skeleton></md-card>').join("")}</div><div class="loading-panels"><md-card variant="outlined"><md-skeleton variant="text" width="45%" announce="false"></md-skeleton><md-skeleton variant="rounded" full-width height="12rem" announce="false"></md-skeleton></md-card><md-card variant="outlined">${rows.slice(0, rows.indexOf("</div>") + 6).repeat(4)}</md-card></div>`;
-  return `${heading}<md-card variant="outlined">${rows}</md-card>`;
+    return `${heading}<div class="loading-metrics">${Array.from({ length: 4 }, () => '<awc-card variant="outlined"><awc-skeleton variant="text" width="60%" announce="false"></awc-skeleton><awc-skeleton variant="text" width="40%" height="2rem" announce="false"></awc-skeleton><awc-skeleton variant="text" full-width announce="false"></awc-skeleton></awc-card>').join("")}</div><div class="loading-panels"><awc-card variant="outlined"><awc-skeleton variant="text" width="45%" announce="false"></awc-skeleton><awc-skeleton variant="rounded" full-width height="12rem" announce="false"></awc-skeleton></awc-card><awc-card variant="outlined">${rows.slice(0, rows.indexOf("</div>") + 6).repeat(4)}</awc-card></div>`;
+  return `${heading}<awc-card variant="outlined">${rows}</awc-card>`;
 }
 
 const activeHydrations = new WeakMap();

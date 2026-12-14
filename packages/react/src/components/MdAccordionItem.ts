@@ -10,19 +10,19 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdAccordionItemCustomEvent } from "@awc-ui/core";
+import type { AwcAccordionItemCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdAccordionItem as MdAccordionItemElement, defineCustomElement as defineMdAccordionItem } from "@awc-ui/core/dist/components/md-accordion-item.js";
+import { AwcAccordionItem as AwcAccordionItemElement, defineCustomElement as defineAwcAccordionItem } from "@awc-ui/core/dist/components/awc-accordion-item.js";
 
 export type MdAccordionItemEvents = {
-    onMdItemToggle: EventName<MdAccordionItemCustomEvent<{ expanded: boolean; index: number }>>,
-    onMdItemRequestFocus: EventName<MdAccordionItemCustomEvent<{ direction: 'next' | 'prev' | 'first' | 'last'; from: number; }>>,
-    onMdItemRequestReorder: EventName<MdAccordionItemCustomEvent<{ direction: 'up' | 'down'; from: number; }>>
+    onMdItemToggle: EventName<AwcAccordionItemCustomEvent<{ expanded: boolean; index: number }>>,
+    onMdItemRequestFocus: EventName<AwcAccordionItemCustomEvent<{ direction: 'next' | 'prev' | 'first' | 'last'; from: number; }>>,
+    onMdItemRequestReorder: EventName<AwcAccordionItemCustomEvent<{ direction: 'up' | 'down'; from: number; }>>
 };
 
-export const MdAccordionItem: StencilReactComponent<MdAccordionItemElement, MdAccordionItemEvents, Components.MdAccordionItem> = /*@__PURE__*/ createComponent<MdAccordionItemElement, MdAccordionItemEvents, Components.MdAccordionItem>({
-    tagName: 'md-accordion-item',
-    elementClass: MdAccordionItemElement,
+export const MdAccordionItem: StencilReactComponent<AwcAccordionItemElement, MdAccordionItemEvents, Components.AwcAccordionItem> = /*@__PURE__*/ createComponent<AwcAccordionItemElement, MdAccordionItemEvents, Components.AwcAccordionItem>({
+    tagName: 'awc-accordion-item',
+    elementClass: AwcAccordionItemElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -30,5 +30,5 @@ export const MdAccordionItem: StencilReactComponent<MdAccordionItemElement, MdAc
         onMdItemRequestFocus: 'mdItemRequestFocus',
         onMdItemRequestReorder: 'mdItemRequestReorder'
     } as MdAccordionItemEvents,
-    defineCustomElement: defineMdAccordionItem
+    defineCustomElement: defineAwcAccordionItem
 });

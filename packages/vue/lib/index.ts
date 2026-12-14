@@ -4,7 +4,7 @@ import { defineCustomElements } from '@awc-ui/core/loader';
 /**
  * AwcUiVue compatibility plugin for lazy-loader registration.
  * Imported component wrappers register themselves and do not require this plugin.
- * Precompiled SFCs with raw md-* tags must also configure isCustomElement in
+ * Precompiled SFCs with raw awc-* tags must also configure isCustomElement in
  * the build-time Vue compiler; this runtime setting cannot affect Vite/Nuxt builds.
  *
  * Install in your Vue 3 app:
@@ -25,14 +25,14 @@ export const AwcUiVue = {
     // undefined — guard so it doesn't throw ReferenceError. Registration is a
     // client-only step; for SSR markup use `@awc-ui/core/hydrate`. NB: under Nuxt
     // also set `isCustomElement` in the build's vue compiler options
-    // (`vue.compilerOptions.isCustomElement`) so the server compiler accepts `md-*`.
+    // (`vue.compilerOptions.isCustomElement`) so the server compiler accepts `awc-*`.
     if (typeof window !== 'undefined') {
       defineCustomElements(window);
     }
 
     app.config.compilerOptions = app.config.compilerOptions || {};
     app.config.compilerOptions.isCustomElement = (tag: string) =>
-      tag.startsWith('md-');
+      tag.startsWith('awc-');
   },
 };
 

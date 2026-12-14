@@ -95,8 +95,8 @@ const load = async (url, wait = 2500) => {
 
 /*
  * READING AND DRIVING THE DOCK. The bar is made of `@awc-ui/core` components,
- * so its framework and language pickers are `md-select`s: the reachable rows
- * are `md-menu-item`s rendered in md-select's OWN shadow root, one per option,
+ * so its framework and language pickers are `awc-select`s: the reachable rows
+ * are `awc-menu-item`s rendered in awc-select's OWN shadow root, one per option,
  * with the id `<trigger>-opt-<value>` — and the picker has to be driven by
  * opening the menu and clicking a row, which is also what a reader does.
  */
@@ -108,7 +108,7 @@ const readDockPicker = (page, id) =>
     if (!select?.shadowRoot) return null;
     return {
       value: select.value,
-      options: [...select.shadowRoot.querySelectorAll('[role="listbox"] md-menu-item')].map(
+      options: [...select.shadowRoot.querySelectorAll('[role="listbox"] awc-menu-item')].map(
         (row) => ({
           value: row.id.slice(row.id.indexOf('-opt-') + '-opt-'.length),
           label: row.shadowRoot?.querySelector('[part="headline"]')?.textContent?.trim() ?? '',
@@ -128,13 +128,13 @@ const readDockPicker = (page, id) =>
  */
 const pickInDock = async (page, id, value) => {
   // Collapsed on a first visit. The panel keeps its controls in the DOM while
-  // hidden, so this asks the disclosure — an md-icon-button — rather than
+  // hidden, so this asks the disclosure — an awc-icon-button — rather than
   // inferring from a missing element.
   const present = await page.evaluate(() => {
     const root = document.querySelector('awc-showcase-dock')?.shadowRoot;
     if (!root) return false;
     if (root.getElementById('awc-dock-panel')?.hidden) {
-      root.querySelector('md-icon-button.toggle')?.click();
+      root.querySelector('awc-icon-button.toggle')?.click();
     }
     return true;
   });
@@ -149,7 +149,7 @@ const pickInDock = async (page, id, value) => {
   }, id);
   if (!opened) return false;
 
-  // A closed md-menu stays in the DOM but `inert`, and Stencil clears that on
+  // A closed awc-menu stays in the DOM but `inert`, and Stencil clears that on
   // its own schedule — so wait for the menu to actually be open rather than for
   // a fixed number of milliseconds.
   await page
@@ -158,7 +158,7 @@ const pickInDock = async (page, id, value) => {
         document
           .querySelector('awc-showcase-dock')
           ?.shadowRoot?.getElementById(pickerId)
-          ?.shadowRoot?.querySelector('md-menu')?.inert === false,
+          ?.shadowRoot?.querySelector('awc-menu')?.inert === false,
       { timeout: 5000 },
       id,
     )
@@ -167,7 +167,7 @@ const pickInDock = async (page, id, value) => {
   return page.evaluate(
     (pickerId, wanted) => {
       const select = document.querySelector('awc-showcase-dock')?.shadowRoot?.getElementById(pickerId);
-      const row = [...(select?.shadowRoot?.querySelectorAll('md-menu-item') ?? [])].find((item) =>
+      const row = [...(select?.shadowRoot?.querySelectorAll('awc-menu-item') ?? [])].find((item) =>
         item.id.endsWith('-opt-' + wanted),
       );
       if (!row) return false;
@@ -191,8 +191,8 @@ const pickInDock = async (page, id, value) => {
     return {
       hasRoot: !!root,
       rootChildren: root ? root.childNodes.length : -1,
-      elements: document.querySelectorAll('md-card,md-chip,md-table,md-button,md-meter,md-app-bar,md-navigation-rail').length,
-      rows: document.querySelectorAll('md-table-row').length,
+      elements: document.querySelectorAll('awc-card,awc-chip,awc-table,awc-button,awc-meter,awc-app-bar,awc-navigation-rail').length,
+      rows: document.querySelectorAll('awc-table-row').length,
       shell: !!document.querySelector('.shell'),
       text: document.body.textContent.replace(/\s+/g, ' ').trim(),
       mode: document.querySelector('meta[name="awc-render-mode"]')?.content,
@@ -205,7 +205,7 @@ const pickInDock = async (page, id, value) => {
 
   ok('the mount point is in the document', probe.hasRoot);
   ok('and it is empty — nothing rendered this page', probe.rootChildren === 0, `${probe.rootChildren} child node(s)`);
-  ok('no component markup arrived', probe.elements === 0 && probe.rows === 0, `${probe.elements} md-* element(s), ${probe.rows} row(s)`);
+  ok('no component markup arrived', probe.elements === 0 && probe.rows === 0, `${probe.elements} awc-* element(s), ${probe.rows} row(s)`);
   ok('no screen arrived either', !probe.shell && probe.text === '', probe.text.slice(0, 40) || '(empty body)');
   ok('the render mode says spa', probe.mode === 'spa', String(probe.mode));
   ok('the preboot script is inline in the head', probe.preboot);
@@ -268,20 +268,20 @@ const pickInDock = async (page, id, value) => {
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle0', timeout: 90000 });
   // The app bar is chrome, so it exists on every screen — stubs included.
   await page.waitForFunction(
-    () => document.querySelector('md-app-bar')?.classList.contains('hydrated'),
+    () => document.querySelector('awc-app-bar')?.classList.contains('hydrated'),
     { timeout: 60000 },
   );
   await new Promise((r) => setTimeout(r, 2500));
 
   const probe = await page.evaluate(`(() => {
-    const els = [...document.querySelectorAll('md-card,md-chip,md-table,md-bar-chart,md-line-chart,md-area-chart,md-pie-chart,md-sparkline,md-button,md-status-dot,md-meter,md-app-bar,md-navigation-rail,md-fab')];
+    const els = [...document.querySelectorAll('awc-card,awc-chip,awc-table,awc-bar-chart,awc-line-chart,awc-area-chart,awc-pie-chart,awc-sparkline,awc-button,awc-status-dot,awc-meter,awc-app-bar,awc-navigation-rail,awc-fab')];
     const isPainted = (c) => {
       if (!c.width || !c.height) return false;
       const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
       for (let i = 3; i < d.length; i += 400) if (d[i] !== 0) return true;
       return false;
     };
-    const charts = [...document.querySelectorAll('md-bar-chart,md-line-chart,md-area-chart,md-sparkline')];
+    const charts = [...document.querySelectorAll('awc-bar-chart,awc-line-chart,awc-area-chart,awc-sparkline')];
     return {
       total: els.length,
       hydrated: els.filter((e) => e.classList.contains('hydrated')).length,
@@ -294,7 +294,7 @@ const pickInDock = async (page, id, value) => {
     };
   })()`);
 
-  ok('every sampled md-* element has a shadow root', probe.total > 0 && probe.shadowed === probe.total, `${probe.shadowed}/${probe.total}`);
+  ok('every sampled awc-* element has a shadow root', probe.total > 0 && probe.shadowed === probe.total, `${probe.shadowed}/${probe.total}`);
   ok('every component upgraded', probe.hydrated === probe.total, `${probe.hydrated}/${probe.total}`);
   ok('nothing renders at zero height', probe.zeroHeight.length === 0, probe.zeroHeight.join(',') || 'none');
   ok('every chart painted its plot', probe.painted === probe.charts, `${probe.painted}/${probe.charts}`);
@@ -321,7 +321,7 @@ const readStamp = (page) =>
   // would otherwise be a full page load, and the reason RailComponent vetoes
   // the native click.
   await page.evaluate(() => {
-    const tab = document.querySelector('md-navigation-rail-tab[value="holdings"]');
+    const tab = document.querySelector('awc-navigation-rail-tab[value="holdings"]');
     (tab.shadowRoot?.querySelector('a, button') ?? tab).click();
   });
   await new Promise((r) => setTimeout(r, 1500));
@@ -330,7 +330,7 @@ const readStamp = (page) =>
   let where = await page.evaluate(() => ({
     path: location.pathname,
     heading: document.querySelector('.screen-head h1')?.textContent?.trim() ?? '(none)',
-    activeIndex: document.querySelector('md-navigation-rail')?.getAttribute('active-index'),
+    activeIndex: document.querySelector('awc-navigation-rail')?.getAttribute('active-index'),
   }));
   ok('the rail routes without a reload', probe.stamp === 'alive', probe.stamp);
   ok('exactly one document load so far', probe.navigations === 1, `${probe.navigations}`);
@@ -343,7 +343,7 @@ const readStamp = (page) =>
   // table. SCREENS PHASE: the drill assertions pass once OverviewBookTable is
   // ported.
   await page.evaluate(() => {
-    const tab = document.querySelector('md-navigation-rail-tab[value="overview"]');
+    const tab = document.querySelector('awc-navigation-rail-tab[value="overview"]');
     (tab.shadowRoot?.querySelector('a, button') ?? tab).click();
   });
   await new Promise((r) => setTimeout(r, 1500));
@@ -355,7 +355,7 @@ const readStamp = (page) =>
   });
   await new Promise((r) => setTimeout(r, 1500));
   probe = await readStamp(page);
-  let drillWhere = await page.evaluate(() => ({ path: location.pathname, crumbs: document.querySelectorAll('md-breadcrumb-item').length }));
+  let drillWhere = await page.evaluate(() => ({ path: location.pathname, crumbs: document.querySelectorAll('awc-breadcrumb-item').length }));
   ok('a drill anchor routes without a reload', drilled && probe.stamp === 'alive' && probe.navigations === 1, drilled ? `${probe.stamp}, ${probe.navigations} navigation(s)` : '(no a.drill on the overview — screens not ported yet)');
   ok('it drilled into a household', /\/households\/[^/]+$/.test(drillWhere.path), drillWhere.path);
   ok('and the trail appeared', drillWhere.crumbs > 1, `${drillWhere.crumbs} crumb(s)`);
@@ -410,11 +410,11 @@ const readStamp = (page) =>
 {
   console.log('\n[7] the table sorts and pages through the selector');
   const page = await load(`${BASE}${route.holdings()}`);
-  const READ_IDS = `[...document.querySelectorAll('md-table-body md-table-row')].map((row) => row.value ?? row.getAttribute('value'))`;
+  const READ_IDS = `[...document.querySelectorAll('awc-table-body awc-table-row')].map((row) => row.value ?? row.getAttribute('value'))`;
 
   const sorted = await page.evaluate(`(async () => {
     const before = ${READ_IDS};
-    document.querySelector('md-table')?.dispatchEvent(
+    document.querySelector('awc-table')?.dispatchEvent(
       new CustomEvent('mdSortChange', { detail: { column: 'ticker', order: 'asc' }, bubbles: true }),
     );
     await new Promise((r) => setTimeout(r, 400));
@@ -423,7 +423,7 @@ const readStamp = (page) =>
 
   const paged = await page.evaluate(`(async () => {
     const before = ${READ_IDS};
-    document.querySelector('md-table-pagination')?.dispatchEvent(
+    document.querySelector('awc-table-pagination')?.dispatchEvent(
       new CustomEvent('mdPageChange', { detail: { page: 1 }, bubbles: true }),
     );
     await new Promise((r) => setTimeout(r, 400));

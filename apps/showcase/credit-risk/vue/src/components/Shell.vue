@@ -40,7 +40,7 @@ const isCurrent = (path: string) =>
   path === '/' ? here.value === '/' : here.value.startsWith(path);
 
 /**
- * `href` on `md-button` and `md-breadcrumb-item` is a REAL anchor, which is why
+ * `href` on `awc-button` and `awc-breadcrumb-item` is a REAL anchor, which is why
  * both work with JavaScript off and honour ⌘-click. Left alone it also means
  * every nav click is a full page reload in a client-routed app, tearing down and
  * rebuilding the document and re-registering every component. These handlers
@@ -87,7 +87,7 @@ const trailListeners = { mdSelect: intercept };
            identical buttons give no feedback at all when one of them is the page
            you are already on. -->
       <nav v-awc="{ on: navListeners }" class="shell__nav" :aria-label="t('nav.label')">
-        <md-button
+        <awc-button
           v-for="section in sections"
           :key="section.path"
           :variant="isCurrent(section.path) ? 'tonal' : 'text'"
@@ -97,7 +97,7 @@ const trailListeners = { mdSelect: intercept };
           :aria-current="isCurrent(section.path) ? 'page' : undefined"
         >
           {{ section.label }}
-        </md-button>
+        </awc-button>
       </nav>
 
       <div class="shell__meta">
@@ -118,7 +118,7 @@ const trailListeners = { mdSelect: intercept };
          goes is what was moving the heading and every panel under it by 52px on
          each navigation. Its height is reserved in the shared stylesheet. -->
     <div class="shell__trail">
-      <md-breadcrumbs
+      <awc-breadcrumbs
         v-if="crumbs && crumbs.length > 1"
         v-awc="{ on: trailListeners }"
         :label="t('nav.breadcrumb')"
@@ -126,14 +126,14 @@ const trailListeners = { mdSelect: intercept };
         items-before-collapse="1"
         items-after-collapse="2"
       >
-        <md-breadcrumb-item
+        <awc-breadcrumb-item
           v-for="(crumb, index) in crumbs"
           :key="`${crumb.label}-${index}`"
           :href="crumb.href ? withBase(crumb.href) : undefined"
         >
           {{ crumb.label }}
-        </md-breadcrumb-item>
-      </md-breadcrumbs>
+        </awc-breadcrumb-item>
+      </awc-breadcrumbs>
     </div>
 
     <div class="screen-head">

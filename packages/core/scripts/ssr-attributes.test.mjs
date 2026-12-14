@@ -7,7 +7,7 @@ import { encodeSsrAttributes, escapeSsrAttribute } from '@awc-ui/core/ssr/attrib
 test('escapes each HTML attribute delimiter and preserves primitive values', () => {
   assert.equal(escapeSsrAttribute('&"\'<>'), '&amp;&quot;&#39;&lt;&gt;');
   const raw = 'A "quoted" & <value> \'again\'';
-  const encoded = encodeSsrAttributes('md-text-field', {
+  const encoded = encodeSsrAttributes('awc-text-field', {
     label: raw, maxLength: 0, disabled: false, colorFromName: false,
     'aria-hidden': false, 'data-enabled': false, hidden: false,
     value: null, supportingText: undefined, 'bad name': 'invalid',
@@ -30,7 +30,7 @@ test('framework aliases and styles retain their order and apply one HTML escape 
   const style = { '--label': '"A&B"' };
   const formatter = value => value;
   const complex = { label: 'unchanged' };
-  const encoded = encodeSsrAttributes('md-text-field', {
+  const encoded = encodeSsrAttributes('awc-text-field', {
     className: 'wrapper', style, maxLength: 12, formatter, complex,
   }, { maxLength: 'max-length', formatter: undefined }, {
     fallbackAttributes: { className: 'class', maxLength: 'maxlength' },
@@ -48,8 +48,8 @@ test('framework aliases and styles retain their order and apply one HTML escape 
 test('only Core array readers receive JSON arrays and string selection markers', () => {
   const options = [{ value: 'a', label: '<tag> & "quoted"' }];
   const pairs = [
-    ['md-autocomplete', 'options'], ['md-multi-select', 'options'],
-    ['md-select', 'options'], ['md-organization-chart', 'nodes'], ['md-transfer-list', 'items'],
+    ['awc-autocomplete', 'options'], ['awc-multi-select', 'options'],
+    ['awc-select', 'options'], ['awc-organization-chart', 'nodes'], ['awc-transfer-list', 'items'],
   ];
   for (const [tag, name] of pairs) {
     const result = encodeSsrAttributes(tag, { [name]: options }, {});
@@ -57,7 +57,7 @@ test('only Core array readers receive JSON arrays and string selection markers',
     assert.equal(result.properties[name], options);
   }
 
-  for (const tag of ['md-autocomplete', 'md-multi-select']) {
+  for (const tag of ['awc-autocomplete', 'awc-multi-select']) {
     const selection = ['a', '<b>'];
     const result = encodeSsrAttributes(tag, { value: selection }, { value: 'value' });
     assert.equal(result.attributes, ' data-awc-initial-values="[&quot;a&quot;,&quot;&lt;b&gt;&quot;]"');
@@ -66,14 +66,14 @@ test('only Core array readers receive JSON arrays and string selection markers',
     assert.equal(encodeSsrAttributes(tag, { value: ['a', 1] }, {}).attributes, '');
   }
 
-  const result = encodeSsrAttributes('md-text-field', { options, value: ['a'] }, {});
+  const result = encodeSsrAttributes('awc-text-field', { options, value: ['a'] }, {});
   assert.equal(result.attributes, '');
   assert.equal(result.properties.options, options);
   assert.deepEqual(result.properties.value, ['a']);
 });
 
 test('a Node renderer can pass encoded arrays and original properties to the Core hydrate bundle', async () => {
-  const tag = 'md-multi-select';
+  const tag = 'awc-multi-select';
   const label = 'Apple "<fruit>" & fresh';
   const { attributes, properties } = encodeSsrAttributes(tag, {
     options: [{ value: 'a', label }], value: ['a'], disabled: false,
@@ -91,7 +91,7 @@ test('a Node renderer can pass encoded arrays and original properties to the Cor
     const host = dom.window.document.querySelector(tag);
     assert.equal(host.hasAttribute('disabled'), false);
     assert.deepEqual(JSON.parse(host.getAttribute('data-awc-initial-values')), ['a']);
-    const chip = host.querySelector('template').content.querySelector('md-chip');
+    const chip = host.querySelector('template').content.querySelector('awc-chip');
     assert.equal(chip.getAttribute('aria-label'), label);
     assert.equal(chip.querySelector('template').content.querySelector('[part="label"]').textContent.trim(), label);
   } finally {
@@ -104,10 +104,10 @@ test('chart descriptors keep structured data and typed labels across HTML serial
   const data = [11, null, 33];
   const childSlices = [{ label: 'Nested "<&>', value: 7 }];
   for (const [tag, name, attribute, value] of [
-    ['md-chart-series', 'data', 'data', data],
-    ['md-chart-series', 'pointColors', 'point-colors', ['red', 'blue']],
-    ['md-pie-slice', 'childSlices', 'child-slices', childSlices],
-    ['md-pie-slice', 'childSlices', 'child-slices', null],
+    ['awc-chart-series', 'data', 'data', data],
+    ['awc-chart-series', 'pointColors', 'point-colors', ['red', 'blue']],
+    ['awc-pie-slice', 'childSlices', 'child-slices', childSlices],
+    ['awc-pie-slice', 'childSlices', 'child-slices', null],
   ]) {
     const result = encodeSsrAttributes(tag, { [name]: value }, { [name]: attribute });
     const dom = new JSDOM(`<${tag}${result.attributes}></${tag}>`);
@@ -122,10 +122,10 @@ test('chart descriptors keep structured data and typed labels across HTML serial
     [null, 'null', null], [date, 'date', date.toISOString()],
     [0, 'number', 0], ['0', 'string', '0'], [literal, 'string', literal],
   ]) {
-    const result = encodeSsrAttributes('md-sparkline-point', { label, value: null }, { label: 'label', value: 'value' });
-    const dom = new JSDOM(`<md-sparkline-point${result.attributes}></md-sparkline-point>`);
+    const result = encodeSsrAttributes('awc-sparkline-point', { label, value: null }, { label: 'label', value: 'value' });
+    const dom = new JSDOM(`<awc-sparkline-point${result.attributes}></awc-sparkline-point>`);
     try {
-      const point = dom.window.document.querySelector('md-sparkline-point');
+      const point = dom.window.document.querySelector('awc-sparkline-point');
       assert.deepEqual(JSON.parse(point.getAttribute('label')), { $awcPointLabel: kind, value: expected });
       assert.equal(point.getAttribute('value'), 'null');
       assert.equal(result.properties.label, label);

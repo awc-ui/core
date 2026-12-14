@@ -100,7 +100,7 @@ function bootScripts() {
  * wrong — that is exactly why it survived: the replacement render is correct,
  * so no screenshot, no text assertion and no element count could see it. What
  * it cost was the claim. Measured with the runtime request blocked, so only
- * Angular's own hydration is observed, `md-badge` came back carrying one
+ * Angular's own hydration is observed, `awc-badge` came back carrying one
  * attribute — `value`, the one Angular's own template sets — with `class`,
  * `role`, `aria-label`, `variant`, `density` and `s-id` gone and no shadow root
  * at all. `s-id` is the marker Stencil writes on every host it server-rendered

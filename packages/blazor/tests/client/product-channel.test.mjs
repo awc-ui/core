@@ -75,13 +75,13 @@ function setup(t) {
     set label(text) { this.renderedLabel.textContent = text; }
     get label() { return this.renderedLabel.textContent; }
   }
-  window.customElements.define("md-text-field", TextField);
+  window.customElements.define("awc-text-field", TextField);
 
   function shell(id, locator, child) {
     const shell = window.document.createElement("awc-shell");
     shell.setAttribute("data-awc-id", id);
     shell.setAttribute("data-awc-attach", locator);
-    shell.setAttribute("data-awc-kind", "md-text-field");
+    shell.setAttribute("data-awc-kind", "awc-text-field");
     shell.setAttribute("data-awc-mode", "shell");
     if (child) shell.append(child);
     window.document.body.append(shell);
@@ -133,7 +133,7 @@ test("the built product honors the scalar fixture and duplicate isolation before
     protocol, runtime: "webAssembly", controlIds: [controlIds[0], controlIds[0]],
   })), TypeError);
 
-  const host = p.window.document.createElement("md-text-field");
+  const host = p.window.document.createElement("awc-text-field");
   const owner = p.shell(controlId, attachId, host);
   const other = p.shell(controlId, otherAttachId);
   const messages = [];

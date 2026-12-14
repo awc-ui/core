@@ -6,11 +6,11 @@ import { gateBlazor } from './startup-gates.mjs';
 // gates release unchanged responses; no replacement CSS, fonts or fixture DOM.
 const tokens = url => /\/core\/md3\/md3(?:\.[^/.]+)?\.css$/.test(url.pathname);
 const iconFont = url => /\/fonts\/material-symbols-outlined(?:\.[^/.]+)?\.woff2$/.test(url.pathname);
-const chip = [{ host: 'awc-shell[data-awc-kind="md-chip"] > md-chip', part: '[part="label"]', text: 'Archived' }];
+const chip = [{ host: 'awc-shell[data-awc-kind="awc-chip"] > awc-chip', part: '[part="label"]', text: 'Archived' }];
 const bars = [
-  { host: '[data-testid="small-bar"] md-app-bar', part: '[part="title"]', text: 'Project overview' },
-  { host: '[data-testid="medium-bar"] md-app-bar', part: '[part="expanded-headline"]', text: 'Editorial calendar' },
-  { host: '[data-testid="large-bar"] md-app-bar', part: '[part="expanded-headline"]', text: 'Publication history' },
+  { host: '[data-testid="small-bar"] awc-app-bar', part: '[part="title"]', text: 'Project overview' },
+  { host: '[data-testid="medium-bar"] awc-app-bar', part: '[part="expanded-headline"]', text: 'Editorial calendar' },
+  { host: '[data-testid="large-bar"] awc-app-bar', part: '[part="expanded-headline"]', text: 'Publication history' },
 ];
 
 async function holdAsset(page, match) {
@@ -80,7 +80,7 @@ function observeAppearance(samples) {
     const hosts = samples.map(sample => document.querySelector(sample.host));
     if (!state.identities && hosts.every((host, index) => host?.shadowRoot?.querySelector(samples[index].part))) {
       state.identities = hosts.map(host => ({ host, root: host.shadowRoot,
-        nested: deep(host, 'md-icon-button').map(node => ({ node, root: node.shadowRoot })),
+        nested: deep(host, 'awc-icon-button').map(node => ({ node, root: node.shadowRoot })),
         keyed: deep(host, '[data-awc-child-key]'),
       }));
     }
@@ -88,7 +88,7 @@ function observeAppearance(samples) {
       const rows = hosts.map((host, index) => {
         const saved = state.identities[index];
         const content = host?.shadowRoot?.querySelector(samples[index].part);
-        const nested = host ? deep(host, 'md-icon-button') : [];
+        const nested = host ? deep(host, 'awc-icon-button') : [];
         const keyed = host ? deep(host, '[data-awc-child-key]') : [];
         if (host) for (const node of [host, ...deep(host, '*')]) {
           if (node.shadowRoot) watch(node.shadowRoot);
@@ -243,11 +243,11 @@ scenario('Catalog prerender AppBar keeps SSR titles and text-only readiness whil
     await page.evaluate(() => window.awcStartBlazor());
     const medium = page.getByTestId('medium-bar').locator('awc-shell');
     await expect(medium).toHaveAttribute('data-awc-ready', /\battached\b/);
-    await expect(medium.locator('md-app-bar')).toHaveJSProperty('inert', false);
+    await expect(medium.locator('awc-app-bar')).toHaveJSProperty('inert', false);
     for (const variant of ['small', 'large']) {
       const shell = page.getByTestId(`${variant}-bar`).locator('awc-shell');
       await expect(shell).not.toHaveAttribute('data-awc-ready', /\battached\b/);
-      await expect(shell.locator('md-app-bar')).toHaveJSProperty('inert', true);
+      await expect(shell.locator('awc-app-bar')).toHaveJSProperty('inert', true);
     }
     await phase(page, 'text-only-attached-font-held');
     await expect(page.getByTestId('app-bar-activations')).toHaveText('0');

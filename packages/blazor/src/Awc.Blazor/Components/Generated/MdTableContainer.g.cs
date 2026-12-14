@@ -52,7 +52,7 @@ public sealed partial class MdTableContainer : global::Awc.Blazor.Components.MdC
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-table-container";
+    internal override string InteractiveOnlyTag => "awc-table-container";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -88,7 +88,7 @@ public sealed partial class MdTableContainer : global::Awc.Blazor.Components.MdC
     };
 }
 
-/// <summary>The values Core accepts for the property <c>shape</c> of <c>md-table-container</c>.</summary>
+/// <summary>The values Core accepts for the property <c>shape</c> of <c>awc-table-container</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -110,7 +110,7 @@ public enum MdTableContainerShape
     Small,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-table-container</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-table-container</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

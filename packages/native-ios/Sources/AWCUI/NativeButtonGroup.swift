@@ -183,12 +183,12 @@ struct AWCNativeButtonGroupView: View {
         state.motionStarted != nil ? delta(id,now:now) : parentContext?.motionDelta(id) ?? 0
     }
     private func extras(_ child: AWCNode, delta: CGFloat) -> CGFloat {
-        if child.tag == "md-button" {
+        if child.tag == "awc-button" {
             let local = child.properties["density"]?.number ?? 0
             let metrics = AWCNativeButtonMetrics(size:child.properties["size"]?.string ?? size,density:[-1.0,-2,-3,-4].contains(local) ? local : density,variant:child.properties["variant"]?.string ?? "filled",tokens:tokens,appearance:buttonAppearance,motionDelta:delta)
             return 2 * (metrics.horizontalPadding + metrics.outlineWidth)
         }
-        if child.tag == "md-icon-button" {
+        if child.tag == "awc-icon-button" {
             let metrics = AWCNativeIconButtonMetrics(size:child.properties["size"]?.string ?? size,buttonWidth:child.properties["buttonWidth"]?.string ?? "default",density:density,variant:child.properties["variant"]?.string ?? "standard",appearance:iconAppearance,tokens:tokens)
             return 2 * metrics.outlineWidth
         }
@@ -199,7 +199,7 @@ struct AWCNativeButtonGroupView: View {
             AWCNativeButtonGroupLayout(appearance:appearance,fullWidth:fullWidth,gap:gap,rtl:direction == .rightToLeft,stretchesHeight:parentContext != nil) {
                 ForEach(node.children) { authored in
                     let child = transformed(authored)
-                    let direct = ["md-button","md-icon-button"].contains(child.tag)
+                    let direct = ["awc-button","awc-icon-button"].contains(child.tag)
                     AWCNativeView(node:child,onEvent:onEvent)
                         .environment(\.awcNativeGroupGeometry, direct ? .init(size:size,shape:node.properties["shape"]?.string ?? "round",connected:connected,
                             left:child.properties["connectedLeft"]?.bool == true,right:child.properties["connectedRight"]?.bool == true,density:density,fullWidth:fullWidth,
@@ -216,7 +216,7 @@ struct AWCNativeButtonGroupView: View {
         .accessibilityElement(children:.contain)
         .accessibilityLabel(node.properties["aria-label"]?.string ?? "")
         .preference(key:AWCGroupSelectionPreference.self,value:[node.id:state.selection])
-        .awcInspect(nodeID:node.id,name:"md-button-group") { _ in
+        .awcInspect(nodeID:node.id,name:"awc-button-group") { _ in
             ["padding":[0,0,0,0],"margin":[0,0,0,0],"border":[0,0,0,0],"gap":["row":0,"column":.number(Double(gap))],"display":"SwiftUI Layout","direction":.string(direction == .rightToLeft ? "rtl" : "ltr")]
         }
         .task(id:state.motionStarted) {

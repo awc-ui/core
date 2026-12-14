@@ -55,11 +55,11 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-// Dedicated Compose renderer for md-stepper / md-step — lockstep with Swift's NativeStepper.swift. StepperModel owns the
+// Dedicated Compose renderer for awc-stepper / awc-step — lockstep with Swift's NativeStepper.swift. StepperModel owns the
 // behaviour (active index and its watcher, linear reachability, auto-complete, navigation, the cancelable mdBeforeChange,
 // announcements); StepperLayout gives every box and colour as Chrome lays them out and runs the CSS transitions through
 // StepperMotion. The chrome (bubbles, dots, halos, state layers, connectors, labels, focus ring, mobile progress) is drawn
-// from the layout; each md-step emits its header control, its panel content and (vertical) its Back / Continue row as the
+// from the layout; each awc-step emits its header control, its panel content and (vertical) its Back / Continue row as the
 // stepper's own layout children, so the authored order is the keyboard order (header, its panel, the next header…); the
 // `content` slot and the built-in nav (native md-buttons) follow. The stepper measures the panels and buttons and feeds
 // their sizes into the layout before it places anything (no frame of lag).
@@ -110,7 +110,7 @@ class AWCStepperAppearance private constructor(val css: Map<String, String>) {
     }
 }
 
-/** md-stepper's methods: next(), prev(), goTo(index), reset() (the source's navigation rules and events). */
+/** awc-stepper's methods: next(), prev(), goTo(index), reset() (the source's navigation rules and events). */
 @Stable
 class AWCStepperController {
     internal var actions: ((String, Int?) -> Unit)? = null
@@ -126,7 +126,7 @@ internal val LocalAWCStepperController = staticCompositionLocalOf<AWCStepperCont
 internal val LocalAWCStepperReducedMotion = staticCompositionLocalOf<Boolean?> { null }
 internal val LocalAWCStepperSettled = staticCompositionLocalOf { false }
 
-/** Applies md-stepper / md-step hook values to descendant steppers (inherited; nearer values win). */
+/** Applies awc-stepper / awc-step hook values to descendant steppers (inherited; nearer values win). */
 @Composable fun AWCStepperAppearanceScope(appearance: AWCStepperAppearance, content: @Composable () -> Unit) {
     val inherited = LocalAWCStepperAppearance.current
     CompositionLocalProvider(LocalAWCStepperAppearance provides inherited.merging(appearance), content = content)
@@ -143,7 +143,7 @@ internal val LocalAWCStepperSettled = staticCompositionLocalOf { false }
 
 // MARK: - Runtime
 
-/** One md-step of a stepper: its published properties and event sink, and what the stepper measured of it. */
+/** One awc-step of a stepper: its published properties and event sink, and what the stepper measured of it. */
 internal class StepChild {
     var props by mutableStateOf<Props>(emptyMap())
     var emit: EventSink = { _, _ -> }
@@ -225,10 +225,10 @@ private fun stepperHooks(appearance: AWCStepperAppearance, style: String): Stepp
 
 // MARK: - Views
 
-/** md-stepper: its md-step children are the steps, its `content`-slot children the shared panel. */
+/** awc-stepper: its awc-step children are the steps, its `content`-slot children the shared panel. */
 @Composable internal fun NativeStepper(p: Props, onEvent: EventSink, content: Slot?) = StepperHost(p, onEvent, content, null)
 
-/** A standalone md-step renders like the source with no stepper around it (data-* defaults: first, horizontal, shared). */
+/** A standalone awc-step renders like the source with no stepper around it (data-* defaults: first, horizontal, shared). */
 @Composable internal fun NativeStepStandalone(p: Props, onEvent: EventSink, @Suppress("UNUSED_PARAMETER") content: Slot?) = StepperHost(emptyMap(), onEvent, null, p)
 
 @Composable
@@ -258,7 +258,7 @@ private fun StepperHost(p: Props, onEvent: EventSink, content: Slot?, standalone
     fun dispatch(name: String, detail: Map<String, Any>?, cancelable: Boolean): Boolean {
         val isStep = name == "mdStepClick" || name == "mdStepNext" || name == "mdStepBack"
         if (isStep) { val i = detail?.get("index") as? Int ?: 0; (if (standalone) solo else rt.order.getOrNull(i))?.emit?.invoke(name, detail); return true }
-        val ev = AWCActionEvent(name, "md-stepper", detail ?: emptyMap(), cancelable = cancelable, rawDetail = detail)
+        val ev = AWCActionEvent(name, "awc-stepper", detail ?: emptyMap(), cancelable = cancelable, rawDetail = detail)
         dispatchNativeAction(ev, action, target?.listeners?.invoke().orEmpty())
         emitNow(name, detail)
         return !ev.defaultPrevented
@@ -310,7 +310,7 @@ private fun StepperHost(p: Props, onEvent: EventSink, content: Slot?, standalone
                     loading = m.p.loading, density = rt.paint.buttonDensity) { rt.perform { m.next(); m.focus = StepperModel.Focus.Nav(1) } }
             }
         }, modifier = Modifier
-            .inspectAWCNode(LocalAWCInspection.current, "", if (standalone) "md-step" else "md-stepper", AWCInspectionMetrics(display = "Compose Layout", direction = if (rtl) "rtl" else "ltr"))
+            .inspectAWCNode(LocalAWCInspection.current, "", if (standalone) "awc-step" else "awc-stepper", AWCInspectionMetrics(display = "Compose Layout", direction = if (rtl) "rtl" else "ltr"))
             .semantics { isTraversalGroup = true; if (label.isNotEmpty()) contentDescription = label }
             .drawBehind { rt.frame; rt.version; rt.paintGen; drawStepperChrome(rt.paint, m, fonts) }
         ) { measurables, constraints ->
@@ -402,7 +402,7 @@ private class StepperClip(val l: Float, val t: Float, val r: Float, val b: Float
     override fun hashCode() = listOf(l, t, r, b).hashCode()
 }
 
-/** md-step inside a stepper: its header control, its panel content and (vertical) its Back / Continue row. */
+/** awc-step inside a stepper: its header control, its panel content and (vertical) its Back / Continue row. */
 @Composable
 internal fun NativeStepParts(p: Props, onEvent: EventSink, content: Slot?, child: StepChild) {
     val ctx = LocalStepperContext.current ?: return
@@ -442,7 +442,7 @@ internal fun NativeStepParts(p: Props, onEvent: EventSink, content: Slot?, child
 }
 
 /**
- * The header control at the inner box: pointer (hover / press / click), the md-ripple on the indicator, keyboard focus
+ * The header control at the inner box: pointer (hover / press / click), the awc-ripple on the indicator, keyboard focus
  * (Enter / Space activation with a centred wave; the focus ring only for keyboard focus), and the step's semantics — a
  * button named by the composed label, disabled when unreachable, expanded / collapsed when it owns a panel. Readonly: text.
  */
@@ -475,7 +475,7 @@ private fun StepHeader(child: StepChild, ctx: StepperContext, standalone: Boolea
         .onPreviewKeyEvent { e ->
             if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
             if (e.key == Key.Enter || e.key == Key.NumPadEnter || e.key == Key.Spacebar) {
-                if (live) child.ripple.trigger()         // md-step: keyboard activation runs a centred wave
+                if (live) child.ripple.trigger()         // awc-step: keyboard activation runs a centred wave
                 rt.perform { m.focusVisible = i; m.activateHeader(i) }; true
             } else { if (m.focusVisible != i) rt.perform { m.focusVisible = i }; false }
         }
@@ -531,14 +531,14 @@ private fun StepCaption(child: StepChild, ctx: StepperContext) {
     Box(Modifier.layoutId(StepCaptionId(child)).then(if (text.isEmpty()) Modifier else Modifier.clearAndSetSemantics { this.text = AnnotatedString(text) }))
 }
 
-/** A built-in md-button (size sm). Its own events stay internal: the source stops their composed mdClick. */
+/** A built-in awc-button (size sm). Its own events stay internal: the source stops their composed mdClick. */
 @Composable
 private fun StepperButton(id: Any?, label: String, filled: Boolean, enabled: Boolean, loading: Boolean, density: Double, onClick: () -> Unit) {
     val click by rememberUpdatedState(onClick)
     val isolated = remember { AWCActionDispatcher(null) { } }
     Box(if (id != null) Modifier.layoutId(id) else Modifier) {
         CompositionLocalProvider(LocalAWCAction provides isolated, LocalAWCActionTarget provides null) {
-            AWCComponent("md-button", mapOf("label" to label, "variant" to if (filled) "filled" else "text", "size" to "sm", "disabled" to !enabled,
+            AWCComponent("awc-button", mapOf("label" to label, "variant" to if (filled) "filled" else "text", "size" to "sm", "disabled" to !enabled,
                 "loading" to loading, "density" to density), onEvent = { name, _ -> if (name == "mdClick" && enabled) click() })
         }
     }
@@ -578,7 +578,7 @@ private fun DrawScope.drawStepperChrome(p: StepperPaint, m: StepperModel, fonts:
         drawIntoCanvas { it.nativeCanvas.drawText(t, (x * d).toFloat(), (baseline * d).toFloat(), text) }
     }
     val horizontal = m.p.orientation == "horizontal"
-    // ::part(list / content / nav / mobile-nav) and md-step ::part(content) backgrounds, under everything else.
+    // ::part(list / content / nav / mobile-nav) and awc-step ::part(content) backgrounds, under everything else.
     fun bg(rc: SRect?, c: SRGBA?) { if (rc != null && c != null && !rc.isEmpty) { val rr = r(rc); drawRect(stepperColorOf(c), rr.topLeft, rr.size) } }
     // A wrapper part's box (story 5-3): the background under the border, both following the radius (outer radius at the border edge).
     fun box(b: StepBox?, rc: SRect) {

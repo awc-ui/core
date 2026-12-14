@@ -20,7 +20,7 @@ import { StudioService, BASE } from "./lib/studio.service";
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `<div class="shell__trail">
       @if (crumbs.length) {
-        <md-breadcrumbs
+        <awc-breadcrumbs
           [label]="studio.t('design.nav.breadcrumb')"
           [maxItems]="4"
           [itemsBeforeCollapse]="1"
@@ -28,14 +28,14 @@ import { StudioService, BASE } from "./lib/studio.service";
           (mdSelect)="navigate($event)"
         >
           @for (crumb of crumbs; track $index) {
-            <md-breadcrumb-item
+            <awc-breadcrumb-item
               [href]="crumb.href ? base + crumb.href : undefined"
               >{{
                 crumb.labelKey ? studio.t(crumb.labelKey) : crumb.label
-              }}</md-breadcrumb-item
+              }}</awc-breadcrumb-item
             >
           }
-        </md-breadcrumbs>
+        </awc-breadcrumbs>
       }
     </div>
     <header class="screen-head">
@@ -76,7 +76,7 @@ export class ScreenComponent {
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `@if (panel) {
-      <md-tabs
+      <awc-tabs
         class="studio-panel-tabs"
         [attr.aria-label]="studio.t(label)"
         variant="secondary"
@@ -85,29 +85,29 @@ export class ScreenComponent {
         (mdTabChange)="tabChange($event)"
       >
         @for (option of options; track option.value) {
-          <md-tab
+          <awc-tab
             [label]="studio.t(option.label)"
             [active]="value === option.value"
             [density]="0"
           />
         }
-      </md-tabs>
+      </awc-tabs>
     } @else {
-      <md-segmented-button-set
+      <awc-segmented-button-set
         class="studio-segments"
         [attr.aria-label]="studio.t(label)"
         [density]="-2"
         (mdChange)="segmentChange($event)"
       >
         @for (option of options; track option.value) {
-          <md-segmented-button
+          <awc-segmented-button
             [value]="option.value"
             [label]="studio.t(option.label)"
             [icon]="option.icon"
             [selected]="value === option.value"
           />
         }
-      </md-segmented-button-set>
+      </awc-segmented-button-set>
     }`,
 })
 export class TabsComponent {
@@ -137,7 +137,7 @@ export class TabsComponent {
   selector: "pictor-text",
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: `<md-text-field
+  template: `<awc-text-field
     [value]="value"
     [label]="studio.t(label)"
     [placeholder]="studio.t(placeholder)"
@@ -166,7 +166,7 @@ export class TextComponent {
   selector: "pictor-select",
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: `<md-select
+  template: `<awc-select
     [searchPlaceholder]="studio.t('Search…')"
     [filterLabel]="studio.t('Filter options')"
     [noResultsText]="studio.t('No results')"
@@ -181,12 +181,12 @@ export class TextComponent {
     (mdChange)="changed.emit($any($event).detail)"
   >
     @for (option of options; track option.value) {
-      <md-select-option
+      <awc-select-option
         [value]="option.value"
         [label]="studio.t(option.label)"
       />
     }
-  </md-select>`,
+  </awc-select>`,
 })
 export class SelectComponent {
   studio = inject(StudioService);
@@ -206,7 +206,7 @@ export class SelectComponent {
         >{{ draft ?? value }}{{ min === 0 && max === 100 ? "%" : "" }}</strong
       >
     </div>
-    <md-slider
+    <awc-slider
       [min]="min"
       [max]="max"
       [step]="step"
@@ -236,7 +236,7 @@ export class RangeComponent {
   selector: "pictor-dialog",
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: `<md-dialog
+  template: `<awc-dialog
     #dialog
     [class]="dialogClass"
     [open]="true"
@@ -249,7 +249,7 @@ export class RangeComponent {
     ><div class="studio-dialog__content"><ng-content /></div>
     <div slot="actions" class="studio-dialog__actions">
       <ng-content select="[actions]" /></div
-  ></md-dialog>`,
+  ></awc-dialog>`,
 })
 export class DialogComponent implements AfterViewInit, OnDestroy {
   studio = inject(StudioService);
@@ -285,7 +285,7 @@ export class DialogComponent implements AfterViewInit, OnDestroy {
     clearTimeout(this.timer);
     const target = this.previous;
     requestAnimationFrame(() => {
-      if (target?.isConnected && !document.querySelector("md-dialog[open]"))
+      if (target?.isConnected && !document.querySelector("awc-dialog[open]"))
         target.focus({ preventScroll: true });
     });
   }

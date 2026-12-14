@@ -1,6 +1,6 @@
 import Foundation
 
-// The interaction half of md-pie-chart: pie-chart.ts (hover rim tween, tooltip, press ripple, click-to-pick with its
+// The interaction half of awc-pie-chart: pie-chart.ts (hover rim tween, tooltip, press ripple, click-to-pick with its
 // slide, legend self-toggle, drill arming, the hover reset when the slices change) plus the host (keyboard cursor
 // over the drawn slices, activation, live region, cursor re-sync). Lockstep port of ChartPieInteraction.kt.
 
@@ -13,7 +13,7 @@ private let DRILL_CROSSFADE = 0.5
 /// Slice labels hold back until the entrance reaches this point, then fade in over 180 ms.
 let AWC_CHART_PIE_LABEL_ARRIVES_AT = 0.8
 
-/// md-pie-chart `datumKeys` over the depth-first flattening.
+/// awc-pie-chart `datumKeys` over the depth-first flattening.
 func awcChartPieDatumKeys(_ flat: [AWCValue]) -> [String] {
     var seen: [String: Int] = [:]
     return flat.enumerated().map { i, d in
@@ -70,7 +70,7 @@ final class AWCChartPieInteraction {
     var rtl = false
     var reducedMotion = false
     var onEvent: (AWCChartEvent) -> Void = { _ in }
-    /// md-pie-chart buildSpec from the current props, theme and `legendHidden`.
+    /// awc-pie-chart buildSpec from the current props, theme and `legendHidden`.
     var buildSpec: () -> AWCChartPieSpec? = { nil }
     /// pie-layout computePieLayout for the current size.
     var layout: (AWCChartPieSpec) -> AWCChartScene? = { _ in nil }
@@ -132,7 +132,7 @@ final class AWCChartPieInteraction {
 
     // ── spec lifecycle ──
 
-    /// Any property change (and the first mount): md-pie-chart applyEngine → engine.setSpec.
+    /// Any property change (and the first mount): awc-pie-chart applyEngine → engine.setSpec.
     func applyEngine() {
         guard let next = buildSpec() else { return }
         let changed: Bool
@@ -164,7 +164,7 @@ final class AWCChartPieInteraction {
         onRender()
     }
 
-    /// md-pie-chart drill(): arm a drill out of (`down`) / back into (`up`) the wedge at `index`; the next data swap plays it.
+    /// awc-pie-chart drill(): arm a drill out of (`down`) / back into (`up`) the wedge at `index`; the next data swap plays it.
     func drill(_ index: Int, direction: String = "down") { pendingDrill = scene.map { (index, direction == "up", $0) } }
 
     /// The drill in flight at `now`, or nil (then draw `drawnScene()`).

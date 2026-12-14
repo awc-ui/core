@@ -10,17 +10,17 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdNavigationBarCustomEvent } from "@awc-ui/core";
+import type { AwcNavigationBarCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdNavigationBar as MdNavigationBarElement, defineCustomElement as defineMdNavigationBar } from "@awc-ui/core/dist/components/md-navigation-bar.js";
+import { AwcNavigationBar as AwcNavigationBarElement, defineCustomElement as defineAwcNavigationBar } from "@awc-ui/core/dist/components/awc-navigation-bar.js";
 
-export type MdNavigationBarEvents = { onMdChange: EventName<MdNavigationBarCustomEvent<{ index: number; previousIndex: number }>> };
+export type MdNavigationBarEvents = { onMdChange: EventName<AwcNavigationBarCustomEvent<{ index: number; previousIndex: number }>> };
 
-export const MdNavigationBar: StencilReactComponent<MdNavigationBarElement, MdNavigationBarEvents, Components.MdNavigationBar> = /*@__PURE__*/ createComponent<MdNavigationBarElement, MdNavigationBarEvents, Components.MdNavigationBar>({
-    tagName: 'md-navigation-bar',
-    elementClass: MdNavigationBarElement,
+export const MdNavigationBar: StencilReactComponent<AwcNavigationBarElement, MdNavigationBarEvents, Components.AwcNavigationBar> = /*@__PURE__*/ createComponent<AwcNavigationBarElement, MdNavigationBarEvents, Components.AwcNavigationBar>({
+    tagName: 'awc-navigation-bar',
+    elementClass: AwcNavigationBarElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: { onMdChange: 'mdChange' } as MdNavigationBarEvents,
-    defineCustomElement: defineMdNavigationBar
+    defineCustomElement: defineAwcNavigationBar
 });

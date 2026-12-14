@@ -72,13 +72,13 @@ const browser = await puppeteer.launch({ headless: 'shell' });
 
   const probe = await page.evaluate(() => ({
     brand: document.title.includes('Kestrel'),
-    appBar: !!document.querySelector('md-app-bar.shell__appbar'),
-    railTabs: document.querySelectorAll('md-navigation-rail-tab').length,
-    barTabs: document.querySelectorAll('md-navigation-bar md-navigation-tab').length,
+    appBar: !!document.querySelector('awc-app-bar.shell__appbar'),
+    railTabs: document.querySelectorAll('awc-navigation-rail-tab').length,
+    barTabs: document.querySelectorAll('awc-navigation-bar awc-navigation-tab').length,
     heading: (document.querySelector('.screen-head h1')?.textContent ?? '').trim().length > 0,
     // Every destination href is absolute and carries the mount prefix; a bare
     // path would resolve against the wrong base three directories down.
-    hrefsPrefixed: [...document.querySelectorAll('md-navigation-rail-tab')].every((tab) =>
+    hrefsPrefixed: [...document.querySelectorAll('awc-navigation-rail-tab')].every((tab) =>
       (tab.getAttribute('href') || '').startsWith('/showcase/wealth/html/'),
     ),
     dock: !!document.querySelector('awc-showcase-dock[locale-route="en"]'),
@@ -106,7 +106,7 @@ const browser = await puppeteer.launch({ headless: 'shell' });
 
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle0', timeout: 90000 });
   await page.waitForFunction(
-    () => document.querySelector('md-navigation-rail')?.classList.contains('hydrated'),
+    () => document.querySelector('awc-navigation-rail')?.classList.contains('hydrated'),
     { timeout: 60000 },
   );
   await new Promise((r) => setTimeout(r, 2000));
@@ -116,31 +116,31 @@ const browser = await puppeteer.launch({ headless: 'shell' });
     // carries a hydrated class; its own check is the one below.
     const els = [
       ...document.querySelectorAll(
-        'md-app-bar,md-navigation-rail,md-navigation-rail-tab,md-navigation-bar,md-fab,md-chip,md-avatar,md-tooltip,md-breadcrumbs',
+        'awc-app-bar,awc-navigation-rail,awc-navigation-rail-tab,awc-navigation-bar,awc-fab,awc-chip,awc-avatar,awc-tooltip,awc-breadcrumbs',
       ),
     ];
     return {
       total: els.length,
       hydrated: els.filter((e) => e.classList.contains('hydrated')).length,
       zeroHeight: [
-        document.querySelector('md-app-bar'),
-        document.querySelector('md-navigation-rail'),
+        document.querySelector('awc-app-bar'),
+        document.querySelector('awc-navigation-rail'),
         document.querySelector('awc-showcase-dock'),
       ]
         .filter((e) => e && e.getBoundingClientRect().height === 0)
         .map((e) => e.tagName.toLowerCase()),
-      // The dock's controls are md-* components created by TAG NAME, without
+      // The dock's controls are awc-* components created by TAG NAME, without
       // importing the library — a runtime that never registered leaves a bar
       // full of zero-size unknown elements behind a height the CSS reserves.
       dock: (() => {
         const dockRoot = document.querySelector('awc-showcase-dock')?.shadowRoot;
         if (!dockRoot) return null;
         const controls = [
-          ...dockRoot.querySelectorAll('md-select,md-segmented-button-set,md-switch,md-button,md-icon-button'),
+          ...dockRoot.querySelectorAll('awc-select,awc-segmented-button-set,awc-switch,awc-button,awc-icon-button'),
         ];
         return { total: controls.length, upgraded: controls.filter((el) => el.shadowRoot).length };
       })(),
-      railVariant: document.querySelector('md-navigation-rail')?.getAttribute('variant'),
+      railVariant: document.querySelector('awc-navigation-rail')?.getAttribute('variant'),
     };
   });
 
@@ -160,7 +160,7 @@ const browser = await puppeteer.launch({ headless: 'shell' });
       .querySelector('.shell__appbar')
       ?.dispatchEvent(new CustomEvent('mdLeadingClick', { bubbles: true }));
     await new Promise((r) => setTimeout(r, 200));
-    return document.querySelector('md-navigation-rail')?.getAttribute('variant');
+    return document.querySelector('awc-navigation-rail')?.getAttribute('variant');
   });
   ok(
     'the app bar toggle expands the rail',
@@ -180,7 +180,7 @@ const browser = await puppeteer.launch({ headless: 'shell' });
     localeRoute: document.documentElement.hasAttribute('data-locale-route'),
     arabic: /[؀-ۿ]/.test(document.body.textContent),
     // In-locale drilling: every rail href stays inside the /ar/ tree.
-    hrefsInLocale: [...document.querySelectorAll('md-navigation-rail-tab')].every((tab) =>
+    hrefsInLocale: [...document.querySelectorAll('awc-navigation-rail-tab')].every((tab) =>
       (tab.getAttribute('href') || '').startsWith('/showcase/wealth/html/ar/'),
     ),
     alternates: document.querySelectorAll('link[rel="alternate"][hreflang]').length,

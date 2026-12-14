@@ -259,13 +259,13 @@ test("Oversize: on Server a message over the limit is not sent, and MessageTooLa
   assert.equal(MESSAGE_LIMIT_BYTES, 31744);
   const { delivery, lines, connect } = harness();
   const { endpoint } = connect(A);
-  const field = delivery.sink(A, "md-text-field");
+  const field = delivery.sink(A, "awc-text-field");
   const big = "x".repeat(MESSAGE_LIMIT_BYTES);
   const edit = { type: "edit", controlId: A, bindingGeneration: 0, baseRevision: 0, sequence: 1, value: big };
   field.edit(big);
   assert.equal(endpoint.calls.length, 1);
   assert.deepEqual(body(endpoint.calls[0]),
-    { type: "diagnostic", id: diagnostics.messageTooLarge.id, args: ["edit", "md-text-field", String(messageSize(serialize(edit))), "31744"] });
+    { type: "diagnostic", id: diagnostics.messageTooLarge.id, args: ["edit", "awc-text-field", String(messageSize(serialize(edit))), "31744"] });
   assert.equal(lines.length, 1, "written to the console at level error");
   assert.equal(lines[0][0], "error");
 
@@ -455,7 +455,7 @@ test("ordered edits preserve each action and act as barriers for other controls"
   const { delivery, connect } = harness();
   const { endpoint: text } = connect(A);
   const { endpoint: checkbox } = connect(B);
-  const toggle = delivery.sink(B, "md-checkbox");
+  const toggle = delivery.sink(B, "awc-checkbox");
   delivery.edit(A, "first");
   toggle.edit(1, { coalesce: false });
   toggle.edit(0, { coalesce: false });
@@ -829,12 +829,12 @@ test("Reply not applied: a reply outside the catalog or a throwing onMessage is 
   let fail = false;
   const { delivery, connect } = harness({ onMessage() { if (fail) throw new Error("handler failed"); } });
   const { endpoint } = connect(A);
-  const field = delivery.sink(A, "md-text-field");
+  const field = delivery.sink(A, "awc-text-field");
   field.edit("a1");
   field.edit("a2");
   endpoint.calls[0].resolve(outcome(2, 0)); // sequence 0 is outside the catalog
   await flush();
-  assert.deepEqual(reportsOf(endpoint), [{ type: "diagnostic", id: diagnostics.replyNotApplied.id, args: ["edit", "md-text-field"] }]);
+  assert.deepEqual(reportsOf(endpoint), [{ type: "diagnostic", id: diagnostics.replyNotApplied.id, args: ["edit", "awc-text-field"] }]);
   assert.equal(label(sendsOf(endpoint)[1]), "a2", "the slot was released");
   assert.equal(delivery.pendingEdit(A), undefined, "and the control was not stopped");
 
@@ -845,7 +845,7 @@ test("Reply not applied: a reply outside the catalog or a throwing onMessage is 
   sendsOf(endpoint)[2].resolve(outcome(2, 2));
   assert.equal(await command, "delivered", ".NET ran it");
   await flush();
-  assert.deepEqual(reportsOf(endpoint).map((report) => report.args), [["edit", "md-text-field"], ["command", "md-text-field"]]);
+  assert.deepEqual(reportsOf(endpoint).map((report) => report.args), [["edit", "awc-text-field"], ["command", "awc-text-field"]]);
   fail = false;
   field.edit("a3");
   assert.equal(label(sendsOf(endpoint).at(-1)), "a3");
@@ -1077,8 +1077,8 @@ test("Component adapters share runtime FIFO and cannot close a sibling channel",
   text.module.connect(A, A, textEndpoint, connected(), "server");
   checkbox.module.connect(B, B, checkboxEndpoint, connected(), "server");
 
-  text.sink(A, "md-text-field").edit("pending");
-  const command = checkbox.sink(B, "md-checkbox").command("mdChange", null);
+  text.sink(A, "awc-text-field").edit("pending");
+  const command = checkbox.sink(B, "awc-checkbox").command("mdChange", null);
   checkbox.module.disconnect(A, A);
   await flush();
   assert.deepEqual(textEndpoint.calls.map(label), ["pending"]);

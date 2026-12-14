@@ -1,0 +1,394 @@
+{
+  "tag": "awc-skeleton",
+  "className": "MdSkeleton",
+  "properties": [
+    {
+      "name": "variant",
+      "type": "'text' | 'rectangular' | 'rounded' | 'circular'",
+      "default": "'text'",
+      "defaultValue": "text",
+      "options": [
+        "text",
+        "rectangular",
+        "rounded",
+        "circular"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "variant",
+      "optional": false,
+      "description": "Shape of the skeleton placeholder.\n- `text` — single short rectangle the height of a body line. With\n  `lines > 1` the last line gets a tapered width so it reads as a\n  \"last line of a paragraph\".\n- `rectangular` — fills the inline + block sizes you give it; no\n  border-radius unless you set `--md-skeleton-radius`.\n- `rounded` — same as `rectangular` but with the MD3 medium corner\n  radius (or your override). Good for cards / images.\n- `circular` — perfect circle (1:1 aspect). Use for avatar / icon\n  placeholders; set `--md-skeleton-size` or `width`+`height`."
+    },
+    {
+      "name": "animation",
+      "type": "'pulse' | 'wave' | 'none'",
+      "default": "'pulse'",
+      "defaultValue": "pulse",
+      "options": [
+        "pulse",
+        "wave",
+        "none"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "animation",
+      "optional": false,
+      "description": "Animation style:\n- `pulse` (default) — gentle opacity fade in and out.\n- `wave` — shimmer gradient sweeps across the surface.\n- `none` — static block; useful in `prefers-reduced-motion` opt-outs\n  or when the skeleton is purely decorative."
+    },
+    {
+      "name": "lines",
+      "type": "number",
+      "default": "1",
+      "defaultValue": 1,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "lines",
+      "optional": false,
+      "description": "Number of text rows to render. Only meaningful for `variant=\"text\"`.\nThe last row is tapered to ~60 % width so it reads as the final\nline of a paragraph."
+    },
+    {
+      "name": "width",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "width",
+      "optional": false,
+      "description": "Inline size (CSS length). Overrides any `--md-skeleton-width`.\nExamples: `\"100%\"`, `\"240px\"`, `\"60ch\"`."
+    },
+    {
+      "name": "height",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "height",
+      "optional": false,
+      "description": "Block size (CSS length). Defaults are `1em` for text, `120px` for\nrectangular/rounded, and `40px` for circular."
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "full-width",
+      "optional": false,
+      "description": "Stretch to fill the parent's inline size, overriding `width` /\n`--md-skeleton-width`. (The skeleton is already 100%-wide by default; this\nmakes it explicit and wins over a fixed width — handy in responsive grids.)"
+    },
+    {
+      "name": "fullHeight",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "full-height",
+      "optional": false,
+      "description": "Stretch to fill the parent's block size — the placeholder fills its\ncontainer's height (which must be definite, e.g. a flex/grid cell). Best\nwith the shape variants (`rectangular` / `rounded` / `circular`); pairs with\n`full-width` for a fully responsive block."
+    },
+    {
+      "name": "ariaLabelProp",
+      "type": "string",
+      "default": "'Loading'",
+      "defaultValue": "Loading",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "aria-label",
+      "optional": false,
+      "description": "Accessible label. Defaults to \"Loading…\". Pass a more specific\nlabel when the skeleton represents a recognisable region\n(\"Loading article\") for better screen-reader context."
+    },
+    {
+      "name": "announce",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "announce",
+      "optional": false,
+      "description": "Whether to expose the skeleton to assistive tech at all. Set to\n`false` when the surrounding region already announces its own\nbusy state — duplicate announcements get noisy."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "prefersReducedMotion",
+      "type": "boolean",
+      "initializer": "false"
+    }
+  ],
+  "events": [],
+  "methods": [],
+  "slots": [],
+  "cssParts": [
+    {
+      "name": "shape",
+      "description": "The rectangular / rounded / circular block."
+    },
+    {
+      "name": "line",
+      "description": "Every text line."
+    },
+    {
+      "name": "line-last",
+      "description": "The final tapered line in a multi-line block."
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-skeleton-color",
+      "description": "Base placeholder colour"
+    },
+    {
+      "name": "--md-skeleton-highlight",
+      "description": "Wave-shimmer highlight colour"
+    },
+    {
+      "name": "--md-skeleton-radius",
+      "description": "Border-radius for rectangular variant"
+    },
+    {
+      "name": "--md-skeleton-rounded-radius",
+      "description": "Radius for `variant=\"rounded\"`"
+    },
+    {
+      "name": "--md-skeleton-width",
+      "description": "Default inline-size (text/rect)"
+    },
+    {
+      "name": "--md-skeleton-height",
+      "description": "Default block-size (text/rect)"
+    },
+    {
+      "name": "--md-skeleton-size",
+      "description": "Default size for circular variant"
+    },
+    {
+      "name": "--md-skeleton-line-gap",
+      "description": "Gap between text rows (lines > 1)"
+    },
+    {
+      "name": "--md-skeleton-pulse-duration",
+      "description": "Pulse animation duration"
+    },
+    {
+      "name": "--md-skeleton-wave-duration",
+      "description": "Wave animation duration"
+    },
+    {
+      "name": "--md-skeleton-bloom-duration",
+      "description": "Initial mount \"bloom\" duration"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-skeleton': true,\n          'md-skeleton--prerendered': this.prerendered,\n          [`md-skeleton--${this.variant}`]: true,\n          [`md-skeleton--anim-${effectiveAnimation}`]: true,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "this.announce ? 'status' : undefined"
+      },
+      {
+        "name": "aria-busy",
+        "value": "this.announce ? 'true' : undefined"
+      },
+      {
+        "name": "aria-live",
+        "value": "this.announce ? 'polite' : undefined"
+      },
+      {
+        "name": "aria-label",
+        "value": "this.announce ? this.ariaLabelProp : undefined"
+      },
+      {
+        "name": "aria-hidden",
+        "value": "this.announce ? undefined : 'true'"
+      },
+      {
+        "name": "style",
+        "value": "inlineStyle"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.variant === 'text' ? (\n          this.renderTextLines()\n        ) : (\n          <span\n            class=\"md-skeleton__shape\"\n            part=\"shape\"\n            aria-hidden=\"true\"\n          ></span>\n        )"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_MUTATION",
+      "severity": "warning",
+      "message": "classList depends on browser semantics and requires a native adapter.",
+      "line": 105
+    },
+    {
+      "code": "DOM_GLOBAL",
+      "severity": "warning",
+      "message": "Window access requires a native adapter.",
+      "line": 180
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-skeleton/awc-skeleton.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "d6091af2e18c90adf48002fd2c730754ebdbb9ffe667c3b085d4efc754cd2c21"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Skeleton",
+  "category": "Communication",
+  "parent": null,
+  "description": "A content-shaped loading placeholder. Text lines, rectangles, rounded blocks, or circles, with pulse or wave animation — used to reserve layout while data loads.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-skeleton.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-skeleton/awc-skeleton.tsx",
+    "css": "packages/core/src/components/awc-skeleton/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "variant",
+        "animation",
+        "lines",
+        "width",
+        "height",
+        "fullWidth",
+        "fullHeight",
+        "ariaLabelProp",
+        "announce",
+        "density"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native Skeleton renderer implements all ten source properties, eleven sparse appearance hooks and three measured part identities. Text taper, density, full/relative dimensions, affine CSS-length subset, physical elliptical corners, RGB/RGBA, independent bloom, pulse, clipped RTL shimmer and reduced motion follow captured Web behavior.",
+        "AWCSkeletonSizingContext distinguishes definite and indefinite height and uses real Roboto zero-glyph metrics. AWCSkeletonPartAppearance scopes Shape, Line and LineLast overrides. Native busy responder and polite announcements preserve loading/decorative intent; explicit awcSkeletonForcedColors selects semantic paint without equating native increased contrast to browser forced colors.",
+        "Actual SwiftUI/AppKit oracle passes3714 checks against212 Web theme configurations and135 source-timed configurations, including real geometry, palette/alpha, corner pixels, semantics and retained lifecycle. All three preview products build;20 actual live-host checks cover property/style/length/animation behavior. iOS SDK/device and OS screen-reader delivery remain unavailable. Affine used lengths and row allocations have explicit finite-resource bounds; see audits/awc-skeleton.md."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "shape",
+        "line",
+        "line-last"
+      ],
+      "appearance": {
+        "api": "AWCSkeletonAppearance / View.awcSkeletonAppearance",
+        "fields": [
+          "color",
+          "highlight",
+          "radius",
+          "roundedRadius",
+          "width",
+          "height",
+          "size",
+          "lineGap",
+          "pulseDuration",
+          "waveDuration",
+          "bloomDuration"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "animation",
+        "announce",
+        "ariaLabelProp",
+        "density",
+        "fullHeight",
+        "fullWidth",
+        "height",
+        "lines",
+        "variant",
+        "width"
+      ],
+      "events": [],
+      "methods": [],
+      "slots": [],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native Skeleton implements all ten source properties and eleven typed appearance hooks. Affine native lengths retain parent-relative and font-relative sizing; AWCSkeletonSizingContext supplies definite containing-block height and actual font context. AWCSkeletonPartAppearanceScope targets actual shape, line and final-line paint. Entrance, pulse and RTL-aware clipped shimmer use the source timing curves. Announced native semantics provide a polite accessible name and explicit busy metadata; decorative output is hidden. Native coordinate limits, unsupported CSS grammar, platform accessibility differences and actual runtime verification remain explicit in the component audit."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "shape",
+        "line",
+        "line-last"
+      ],
+      "appearance": {
+        "api": "AWCSkeletonAppearance / AWCSkeletonAppearanceScope / AWCSkeletonLength / AWCCornerShape",
+        "fields": [
+          "color",
+          "highlight",
+          "radius",
+          "roundedRadius",
+          "width",
+          "height",
+          "size",
+          "lineGap",
+          "pulseDuration",
+          "waveDuration",
+          "bloomDuration"
+        ]
+      }
+    }
+  }
+}

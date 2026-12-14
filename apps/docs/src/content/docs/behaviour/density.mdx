@@ -22,28 +22,28 @@ That is the whole API. **52 of the 56 components** read the signal.
 <ComponentDemo
   html={`<div data-density="0" style="display:flex;gap:12px;align-items:center;margin-block-end:16px;">
   <span style="width:5rem;opacity:.7;font-size:.8rem;">default</span>
-  <md-button variant="filled">Save</md-button>
-  <md-text-field label="Name" variant="outlined"></md-text-field>
+  <awc-button variant="filled">Save</awc-button>
+  <awc-text-field label="Name" variant="outlined"></awc-text-field>
 </div>
 <div data-density="-1" style="display:flex;gap:12px;align-items:center;margin-block-end:16px;">
   <span style="width:5rem;opacity:.7;font-size:.8rem;">-1</span>
-  <md-button variant="filled">Save</md-button>
-  <md-text-field label="Name" variant="outlined"></md-text-field>
+  <awc-button variant="filled">Save</awc-button>
+  <awc-text-field label="Name" variant="outlined"></awc-text-field>
 </div>
 <div data-density="-2" style="display:flex;gap:12px;align-items:center;margin-block-end:16px;">
   <span style="width:5rem;opacity:.7;font-size:.8rem;">-2</span>
-  <md-button variant="filled">Save</md-button>
-  <md-text-field label="Name" variant="outlined"></md-text-field>
+  <awc-button variant="filled">Save</awc-button>
+  <awc-text-field label="Name" variant="outlined"></awc-text-field>
 </div>
 <div data-density="-3" style="display:flex;gap:12px;align-items:center;margin-block-end:16px;">
   <span style="width:5rem;opacity:.7;font-size:.8rem;">-3</span>
-  <md-button variant="filled">Save</md-button>
-  <md-text-field label="Name" variant="outlined"></md-text-field>
+  <awc-button variant="filled">Save</awc-button>
+  <awc-text-field label="Name" variant="outlined"></awc-text-field>
 </div>
 <div data-density="-4" style="display:flex;gap:12px;align-items:center;">
   <span style="width:5rem;opacity:.7;font-size:.8rem;">-4</span>
-  <md-button variant="filled">Save</md-button>
-  <md-text-field label="Name" variant="outlined"></md-text-field>
+  <awc-button variant="filled">Save</awc-button>
+  <awc-text-field label="Name" variant="outlined"></awc-text-field>
 </div>`}
   label="Every rung, 0 to −4"
 />
@@ -89,8 +89,8 @@ any specificity — so a local rung wins automatically:
 <html data-density="-2">
   <!-- everything here is -2 -->
 
-  <md-table density="-4"></md-table>  <!-- this one is -4 -->
-  <md-button density="0">Comfortable</md-button> <!-- back to default -->
+  <awc-table density="-4"></awc-table>  <!-- this one is -4 -->
+  <awc-button density="0">Comfortable</awc-button> <!-- back to default -->
 </html>
 ```
 
@@ -168,7 +168,7 @@ At your chosen rung, walk one real screen and check:
 
 - **Touch targets.** Anything below `-2` on a touch surface needs the media
   query in [Accessibility](#accessibility) below.
-- **Labels in `md-text-field`, `md-select`, `md-chip`.** The floating label has
+- **Labels in `awc-text-field`, `awc-select`, `awc-chip`.** The floating label has
   the least room to give; it clips first.
 - **Icon-only buttons.** They shrink with the row, and there is no label to
   compensate.
@@ -189,7 +189,7 @@ comfortable app with one dense region:
 
   <section data-density="-3">
     <!-- just the data table is dense -->
-    <md-table></md-table>
+    <awc-table></awc-table>
   </section>
 </html>
 ```
@@ -216,7 +216,7 @@ mouse-and-keyboard surfaces, or raise the rung on touch:
 Density never changes font sizes below legible limits, but do check at your
 target rung that:
 
-- labels are not clipped in `md-text-field`, `md-select` and `md-chip`
+- labels are not clipped in `awc-text-field`, `awc-select` and `awc-chip`
 - icon-only buttons keep a usable hit area
 - table rows remain scannable
 

@@ -26,7 +26,7 @@ export const snippetLanguages = Object.freeze([
  */
 export function recipePropertyValues(component, recipe = recipeFor(component?.tag ?? component?.tagName ?? '')) {
   const tag = component?.tag ?? component?.tagName;
-  if (typeof tag !== 'string' || !/^md-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tag)) throw new TypeError('A valid component tag is required.');
+  if (typeof tag !== 'string' || !/^awc-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tag)) throw new TypeError('A valid component tag is required.');
   const properties = component.properties ?? component.props ?? (component.members ?? []).filter(member => member.kind === 'field' && !['private', 'protected'].includes(member.privacy));
   const fields = properties.map(property => typeof property === 'string' ? { name: property } : property).filter(property => typeof property?.name === 'string');
   const attrs = recipeTree(tag, recipe?.html).selected.attrs;
@@ -67,16 +67,16 @@ export function recipePropertyValues(component, recipe = recipeFor(component?.ta
 /** Host accessibility attributes are separate from generated component properties. */
 export function recipeContextAttributes(component, recipe = recipeFor(component?.tag ?? component?.tagName ?? '')) {
   const tag = component?.tag ?? component?.tagName;
-  if (!['md-icon-button', 'md-fab', 'md-fab-menu-item', 'md-segmented-button', 'md-split-button'].includes(tag)) return {};
+  if (!['awc-icon-button', 'awc-fab', 'awc-fab-menu-item', 'awc-segmented-button', 'awc-split-button'].includes(tag)) return {};
   const attrs = recipeTree(tag, recipe?.html).selected.attrs;
   return typeof attrs['aria-label'] === 'string' ? { 'aria-label': attrs['aria-label'] } : {};
 }
 
 /** Actual selectable descendants, in the same source order the group uses. */
 export function recipeButtonGroupChildren(component, recipe = recipeFor(component?.tag ?? component?.tagName ?? '')) {
-  if ((component?.tag ?? component?.tagName) !== 'md-button-group') return [];
-  return walk(recipeTree('md-button-group', recipe.html).selected.children)
-    .filter(node => ['md-button', 'md-icon-button'].includes(node.tag)).map((node, index) => ({
+  if ((component?.tag ?? component?.tagName) !== 'awc-button-group') return [];
+  return walk(recipeTree('awc-button-group', recipe.html).selected.children)
+    .filter(node => ['awc-button', 'awc-icon-button'].includes(node.tag)).map((node, index) => ({
       index, tag: node.tag, value: String(nodeProperties(node).value ?? ''),
       label: node.attrs['aria-label'] || walk(node.children).filter(child => child.text !== undefined).map(child => child.text).join('').trim() || node.attrs.icon || `Button ${index + 1}`,
       selected: nodeProperties(node).selected === true,
@@ -94,8 +94,8 @@ export function usageSnippet(component, properties = {}, platform = 'web', optio
   if (!snippetLanguages.some(language => language.id === platform)) throw new TypeError(`Unknown snippet platform: ${platform}`);
   const declared = Array.isArray(component.properties) ? new Set(component.properties.map(property => typeof property === 'string' ? property : property.name)) : null;
   const filtered = Object.fromEntries(Object.entries(properties ?? {}).filter(([key, value]) => value !== undefined && (!declared || declared.has(key)
-    || tag === 'md-button' && key === 'aria-expanded' && typeof value === 'boolean'
-    || ['md-icon-button', 'md-fab', 'md-fab-menu-item', 'md-segmented-button', 'md-split-button'].includes(tag) && key === 'aria-label' && typeof value === 'string')));
+    || tag === 'awc-button' && key === 'aria-expanded' && typeof value === 'boolean'
+    || ['awc-icon-button', 'awc-fab', 'awc-fab-menu-item', 'awc-segmented-button', 'awc-split-button'].includes(tag) && key === 'aria-label' && typeof value === 'string')));
   const values = jsonValue(filtered);
   const events = [...new Set((component.events ?? []).map(event => typeof event === 'string' ? event : event.name).filter(name => typeof name === 'string' && name.length))];
   const native = platform === 'swift' || platform === 'android';
@@ -103,11 +103,11 @@ export function usageSnippet(component, properties = {}, platform = 'web', optio
   // Native edits start from the authored composition. A Web-only slot edit in
   // `html` must not erase children that the native adapter still needs.
   const tree = recipeTree(tag, native && typeof sourceHtml === 'string' ? sourceHtml : html, nativeSlots ? undefined : text);
-  if (tag === 'md-segmented-button' && options.segmentedContext !== undefined) {
+  if (tag === 'awc-segmented-button' && options.segmentedContext !== undefined) {
     const context = normalizeSegmentedContext(options.segmentedContext);
     if (context.mode === 'standalone') tree.nodes = [tree.selected];
     else {
-      const set = walk(tree.nodes).find(node => node.tag === 'md-segmented-button-set');
+      const set = walk(tree.nodes).find(node => node.tag === 'awc-segmented-button-set');
       const children = set && walk(set.children).filter(node => node.tag === tag);
       if (!set || children.length !== context.selection.length) throw new TypeError('Segmented context must match the authored set composition.');
       set.attrs.multiselect = String(context.multiselect); set.attrs.density = String(context.density);
@@ -118,17 +118,17 @@ export function usageSnippet(component, properties = {}, platform = 'web', optio
   }
   // ARIA context belongs to the host attribute on Web. An expando assigned by
   // Object.assign would not rotate the icon or expose the expanded state.
-  if (tag === 'md-button' && typeof values['aria-expanded'] === 'boolean') {
+  if (tag === 'awc-button' && typeof values['aria-expanded'] === 'boolean') {
     tree.selected.attrs['aria-expanded'] = String(values['aria-expanded']);
     if (!native) delete values['aria-expanded'];
   }
-  if (['md-icon-button', 'md-fab', 'md-fab-menu-item', 'md-segmented-button', 'md-split-button'].includes(tag) && typeof values['aria-label'] === 'string') {
+  if (['awc-icon-button', 'awc-fab', 'awc-fab-menu-item', 'awc-segmented-button', 'awc-split-button'].includes(tag) && typeof values['aria-label'] === 'string') {
     tree.selected.attrs['aria-label'] = values['aria-label'];
     if (!native) delete values['aria-label'];
   }
-  if (tag === 'md-button-group' && buttonGroupSelection !== undefined) {
+  if (tag === 'awc-button-group' && buttonGroupSelection !== undefined) {
     const selections = normalizeButtonGroupSelection(buttonGroupSelection);
-    const children = walk(tree.selected.children).filter(node => ['md-button', 'md-icon-button'].includes(node.tag));
+    const children = walk(tree.selected.children).filter(node => ['awc-button', 'awc-icon-button'].includes(node.tag));
     if (children.length !== selections.length) throw new TypeError('Group selection must match its authored children.');
     children.forEach((child, index) => { child.attrs.selected = String(selections[index]); });
   }
@@ -140,18 +140,18 @@ export function usageSnippet(component, properties = {}, platform = 'web', optio
         const properties = Object.fromEntries(Object.entries(series).map(([key, value]) => [fields.get(key), value]));
         if (!Object.hasOwn(properties, 'data')) properties.data = [];
         const attrs = Object.fromEntries(Object.entries(properties).filter(([, value]) => ['string', 'number', 'boolean'].includes(typeof value)).map(([key, value]) => [key.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`), String(value)]));
-        return { tag: 'md-chart-series', attrs, properties, children: [] };
+        return { tag: 'awc-chart-series', attrs, properties, children: [] };
       });
-      tree.selected.children = [...tree.selected.children.filter(child => child.tag !== 'md-chart-series' || child.attrs?.slot), ...children];
+      tree.selected.children = [...tree.selected.children.filter(child => child.tag !== 'awc-chart-series' || child.attrs?.slot), ...children];
       delete values.series;
     }
   }
   if (options.chartDataMode === 'declarative') applyChartDataChildren(tag, values, tree.selected);
   if (nativeSlots) applyNativeSlotText(tree, component, slots, platform, values);
   if (componentContentSlots(tag).length && slots) applyButtonSlotEdits(tree, component, slots, platform, values);
-  const cardRecipe = tag === 'md-card' && (tree.selected.attrs.class || '').split(/\s+/).includes('card-content');
+  const cardRecipe = tag === 'awc-card' && (tree.selected.attrs.class || '').split(/\s+/).includes('card-content');
   if (cardRecipe) applyCardRecipeStyles(tree.selected);
-  const profile = componentAppearance(tag) || componentAppearance('md-button');
+  const profile = componentAppearance(tag) || componentAppearance('awc-button');
   const appearance = { profile,
     tooltipLifecycle: native && nativeTooltipLifecycleSupported(component, platform),
     snackbarLifecycle: native && nativeSnackbarLifecycleSupported(component, platform),
@@ -183,7 +183,7 @@ export function usageSnippet(component, properties = {}, platform = 'web', optio
     const style = [css(appearance.local, appearance.defaults), tree.selected.attrs.style].filter(Boolean).join('; ');
     if (style) tree.selected.attrs.style = style;
   }
-  // Fields that are ::part() declarations, not custom properties (md-button's fixed state-layer opacity): a stylesheet rule
+  // Fields that are ::part() declarations, not custom properties (awc-button's fixed state-layer opacity): a stylesheet rule
   // for the styled element (and, for subtree defaults, every matching component inside the wrapper).
   const partDefaults = webAppearanceRules(component, appearance.defaults), partLocal = webAppearanceRules(component, appearance.local);
   if (partLocal.length) tree.selected.attrs.class = [tree.selected.attrs.class, 'awc-appearance'].filter(Boolean).join(' ');
@@ -193,7 +193,7 @@ export function usageSnippet(component, properties = {}, platform = 'web', optio
   }
   const partStyles = [partRulesCSS(`.awc-appearance-defaults ${tag}`, partDefaults), partRulesCSS(`${tag}.awc-appearance`, partLocal)].filter(Boolean).join('\n');
   const markup = tree.nodes.map(node => renderHTML(node)).join('');
-  if (platform === 'html') return webSnippet(tag, values, events, partStyles ? `<style>\n${indent(partStyles)}\n</style>\n${markup}` : markup, recipeActions(tree), focusEvent, focusMethod, tree.selected.children.filter(node => node.tag === 'md-chart-series' && !node.attrs.slot), chartDataSetup(tag, tree.selected));
+  if (platform === 'html') return webSnippet(tag, values, events, partStyles ? `<style>\n${indent(partStyles)}\n</style>\n${markup}` : markup, recipeActions(tree), focusEvent, focusMethod, tree.selected.children.filter(node => node.tag === 'awc-chart-series' && !node.attrs.slot), chartDataSetup(tag, tree.selected));
   return frameworkSnippet(tag, values, events, tree, platform, focusEvent, focusMethod, partStyles);
 }
 
@@ -212,16 +212,16 @@ function pieSliceNode(slice) {
   // An authored empty/null child array is meaningful. Nonempty trees use
   // nested descriptors so each descendant also has separate properties.
   if (children.length) delete properties.childSlices;
-  return descriptorNode('md-pie-slice', properties, children);
+  return descriptorNode('awc-pie-slice', properties, children);
 }
 function applyChartDataChildren(tag, values, selected) {
   if (!Array.isArray(values.data)) return;
   let descriptorTag, children;
-  if (tag === 'md-pie-chart' && values.data.every(pieSliceSupported)) {
-    descriptorTag = 'md-pie-slice';
+  if (tag === 'awc-pie-chart' && values.data.every(pieSliceSupported)) {
+    descriptorTag = 'awc-pie-slice';
     children = values.data.map(pieSliceNode);
-  } else if (tag === 'md-sparkline' && values.data.every(value => value === null || typeof value === 'number')) {
-    descriptorTag = 'md-sparkline-point';
+  } else if (tag === 'awc-sparkline' && values.data.every(value => value === null || typeof value === 'number')) {
+    descriptorTag = 'awc-sparkline-point';
     // Keep an oversized/empty/unsupported label array on the parent. Its
     // existing indexing semantics must not be changed by a copied example.
     const labels = Array.isArray(values.labels) && values.labels.length > 0 && values.labels.length <= values.data.length
@@ -236,7 +236,7 @@ function applyChartDataChildren(tag, values, selected) {
   delete selected.attrs.data;
 }
 function chartDataSetup(tag, selected) {
-  const descriptorTag = { 'md-pie-chart': 'md-pie-slice', 'md-sparkline': 'md-sparkline-point' }[tag];
+  const descriptorTag = { 'awc-pie-chart': 'awc-pie-slice', 'awc-sparkline': 'awc-sparkline-point' }[tag];
   if (!descriptorTag) return '';
   const lines = [];
   const visit = (parent, expression) => {
@@ -279,8 +279,8 @@ function decodeText(value) {
 
 const voidTags = new Set('area base br col embed hr img input link meta param source track wbr'.split(' '));
 const camel = name => name.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
-const pascal = tag => tag.split('-').map(part => part[0].toUpperCase() + part.slice(1)).join('');
-const custom = node => node.tag?.startsWith('md-');
+const pascal = tag => tag.replace(/^awc-/, 'md-').split('-').map(part => part[0].toUpperCase() + part.slice(1)).join('');
+const custom = node => node.tag?.startsWith('awc-');
 const walk = nodes => nodes.flatMap(node => [node, ...walk(node.children ?? [])]);
 const appearanceEntries = (value, profile) => profile.fields.filter(field => Object.hasOwn(value, field.name)).map(field => [field.name, value[field.name]]);
 const appearanceValue = (profile, name, value, platform) => profile.nativeValue?.(name, value, platform) ?? (typeof value === 'string' ? nativeString(value, platform) : numberLiteral(value));
@@ -323,7 +323,7 @@ function applyButtonSlotEdits(tree, component, slots, platform, properties) {
     // These explicit edits replace the chosen slot, including its composition,
     // while leaving the label and the other named slots intact.
     tree.selected.children = tree.selected.children.filter(child => (child.attrs?.slot || '') !== name
-      || component.tag === 'md-icon-button' && name === '' && child.tag === 'md-badge');
+      || component.tag === 'awc-icon-button' && name === '' && child.tag === 'awc-badge');
     tree.selected.children.push(node);
   }
 }
@@ -425,11 +425,11 @@ function recipeActionHandler(typed = true, classMethod = false) {
 // A DOM cancelable flag alone does not establish a cancelable component action.
 // These source implementations explicitly inspect the emitted event's flag.
 const cancellationActions = {
-  'md-button:mdClick': 'Veto this activation before its side effects.',
-  'md-switch:mdInput': 'Prevent the internal toggle before state changes.',
-  'md-breadcrumb-item:mdSelect': 'Prevent the default link navigation.',
-  'md-chip:mdRemove': 'Keep the chip from removing itself.',
-  'md-stepper:mdBeforeChange': 'Veto the step change before it commits.',
+  'awc-button:mdClick': 'Veto this activation before its side effects.',
+  'awc-switch:mdInput': 'Prevent the internal toggle before state changes.',
+  'awc-breadcrumb-item:mdSelect': 'Prevent the default link navigation.',
+  'awc-chip:mdRemove': 'Keep the chip from removing itself.',
+  'awc-stepper:mdBeforeChange': 'Veto the step change before it commits.',
 };
 function focusedEventHandler(tag, event) {
   if (!event || !/^[A-Za-z][A-Za-z0-9]*$/.test(event.name || '')) return null;
@@ -544,7 +544,7 @@ function jsLiteral(value, pretty = false) {
 }
 function indent(value, spaces = 2) { return value.split('\n').map(line => ' '.repeat(spaces) + line).join('\n'); }
 function webSnippet(tag, properties, events, html, actions = [], focusEvent, focusMethod, seriesNodes = [], chartSetup = '') {
-  const seriesSetup = seriesNodes.length ? `\nawait customElements.whenDefined("md-chart-series");\n${seriesNodes.map((node, index) => `Object.assign(component.querySelectorAll(':scope > md-chart-series:not([slot]), :scope > md-chart-series[slot=""]')[${index}], ${jsLiteral(node.properties, true)});`).join('\n')}\n` : '';
+  const seriesSetup = seriesNodes.length ? `\nawait customElements.whenDefined("awc-chart-series");\n${seriesNodes.map((node, index) => `Object.assign(component.querySelectorAll(':scope > awc-chart-series:not([slot]), :scope > awc-chart-series[slot=""]')[${index}], ${jsLiteral(node.properties, true)});`).join('\n')}\n` : '';
   const method = focusedMethodHandler(focusMethod);
   const markup = (typeof html === 'string' && html.trim() ? html.trim() : `<${tag}></${tag}>`) + (method ? `\n<button id="run-api" type="button">Run ${method.name}</button>` : '');
   const focused = focusedEventHandler(tag, focusEvent);
@@ -586,7 +586,7 @@ function swiftValue(value) {
   const entries = Object.entries(value);
   return `.object(${entries.length ? `[${entries.map(([key, item]) => `${nativeString(key, 'swift')}: ${swiftValue(item)}`).join(', ')}]` : '[:]'})`;
 }
-const modalRecipeTypes = { 'md-dialog': 'Dialog', 'md-bottom-sheet': 'BottomSheet', 'md-side-sheet': 'SideSheet' };
+const modalRecipeTypes = { 'awc-dialog': 'Dialog', 'awc-bottom-sheet': 'BottomSheet', 'awc-side-sheet': 'SideSheet' };
 function prepareModalRecipe(tag, tree) {
   const type = modalRecipeTypes[tag], id = tree.selected.attrs.id;
   if (!type || !id || !recipeActions(tree).some(node => node.attrs['data-awc-target'] === id)) return null;
@@ -597,11 +597,11 @@ function prepareModalRecipe(tag, tree) {
   }
   tree.selected.modalRegistry = true;
   tree.nodes = [tree.selected];
-  return { type, id, closeIDs, label: tag.slice(3).replaceAll('-', ' ') };
+  return { type, id, closeIDs, label: tag.slice(4).replaceAll('-', ' ') };
 }
 function applyCardRecipeStyles(card) {
   for (const node of card.children) {
-    if (node.tag === 'md-button' && node.attrs['full-width'] === undefined) node.attrs['full-width'] = null;
+    if (node.tag === 'awc-button' && node.attrs['full-width'] === undefined) node.attrs['full-width'] = null;
     const kind = (node.attrs?.class || '').split(/\s+/).includes('card-symbol') ? 'symbol' : node.tag === 'h3' ? 'heading' : node.tag === 'p' ? 'body' : null;
     if (!kind) continue;
     const styles = { symbol: { size: 30, line: 36, weight: 400, color: 'primary', fixedLineBox: true }, heading: { size: 21, line: 28, weight: 500 }, body: { size: 12, line: 20, weight: 400, color: 'on-surface-variant' } };
@@ -630,7 +630,7 @@ function nativeNodes(nodes, slot = null, parentTag = null) {
     if (node.symbol !== undefined) return [{ symbol: node.symbol, slot: assignedSlot }];
     // A direct authored span is meaningful even when its text is blank. Keep
     // that presence separate from indentation-only raw text nodes.
-    if ((['md-icon-button', 'md-fab'].includes(parentTag) || ['md-segmented-button', 'md-fab-menu-item', 'md-badge'].includes(parentTag) && assignedSlot === 'icon') && node.tag === 'span' && !walk(node.children).some(custom)) {
+    if ((['awc-icon-button', 'awc-fab'].includes(parentTag) || ['awc-segmented-button', 'awc-fab-menu-item', 'awc-badge'].includes(parentTag) && assignedSlot === 'icon') && node.tag === 'span' && !walk(node.children).some(custom)) {
       return [{ text: walk(node.children).filter(child => child.text !== undefined).map(child => child.text).join(''), slotText: true, slot: assignedSlot }];
     }
     if (node.text !== undefined) return node.explicitText || node.text.trim() ? [{ text: node.text, slot: assignedSlot }] : [];
@@ -656,24 +656,24 @@ function swiftNode(node, values) {
   if (node.symbol !== undefined) return `.symbol(${nativeString(node.symbol, 'swift')}${node.slot ? `, slot: ${nativeString(node.slot, 'swift')}` : ''})`;
   if (node.text !== undefined) return `.${node.slotText ? 'slotText' : 'text'}(${nativeString(node.text, 'swift')}${node.slot ? `, slot: ${nativeString(node.slot, 'swift')}` : ''})`;
   const properties = { ...nodeProperties(node), ...(node.selected ? values : {}) };
-  const dictionary = node.tag === 'md-chart-series' && !Object.values(properties).includes(null) ? `${nativeSeriesProperties(properties, 'swift')}.values` : swiftValue(properties).slice(8, -1);
+  const dictionary = node.tag === 'awc-chart-series' && !Object.values(properties).includes(null) ? `${nativeSeriesProperties(properties, 'swift')}.values` : swiftValue(properties).slice(8, -1);
   const children = node.children.map(child => swiftNode(child, values)).join(', ');
   return `AWCNode(${node.attrs.id ? `id: ${nativeString(node.attrs.id, 'swift')}, ` : ''}tag: ${nativeString(node.tag, 'swift')}, properties: ${dictionary}, children: [${children}]${node.slot ? `, slot: ${nativeString(node.slot, 'swift')}` : ''})`;
 }
-/** md-menu recipes: the anchored menu presents in an AWCMenuScope; its trigger toggles it through the scope's handle (open = !open). */
-const MENU_RECIPE_TAGS = new Set(['md-menu', 'md-menu-item', 'md-menu-item-group', 'md-sub-menu-item']);
+/** awc-menu recipes: the anchored menu presents in an AWCMenuScope; its trigger toggles it through the scope's handle (open = !open). */
+const MENU_RECIPE_TAGS = new Set(['awc-menu', 'awc-menu-item', 'awc-menu-item-group', 'awc-sub-menu-item']);
 function anchoredMenuRecipe(roots) {
-  const menu = roots.find(node => node.tag === 'md-menu' && node.attrs?.anchor);
+  const menu = roots.find(node => node.tag === 'awc-menu' && node.attrs?.anchor);
   const trigger = menu && roots.find(node => node.attrs?.id === menu.attrs.anchor);
   return menu && trigger ? { menu, trigger, id: menu.attrs.id || 'demo-menu' } : null;
 }
 function swiftSnippet(tag, values, tree, appearance) {
-  const targetedSegment = (tag === 'md-segmented-button' && walk(tree.nodes).some(node => node.tag === 'md-segmented-button-set') || tag === 'md-fab-menu-item' && walk(tree.nodes).some(node => node.tag === 'md-fab-menu')) && Object.keys(appearance.local).length;
-  if (targetedSegment && !tree.selected.attrs.id) tree.selected.attrs.id = tag === 'md-segmented-button' ? 'segment-day' : 'menu-item-document';
+  const targetedSegment = (tag === 'awc-segmented-button' && walk(tree.nodes).some(node => node.tag === 'awc-segmented-button-set') || tag === 'awc-fab-menu-item' && walk(tree.nodes).some(node => node.tag === 'awc-fab-menu')) && Object.keys(appearance.local).length;
+  if (targetedSegment && !tree.selected.attrs.id) tree.selected.attrs.id = tag === 'awc-segmented-button' ? 'segment-day' : 'menu-item-document';
   const roots = nativeNodes(tree.nodes);
   const menuContext = walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-fab-menu-context'));
-  const badgeContext = tag === 'md-badge' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-badge-context'));
-  const statusDotContext = tag === 'md-status-dot' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-status-dot-context'));
+  const badgeContext = tag === 'awc-badge' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-badge-context'));
+  const statusDotContext = tag === 'awc-status-dot' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-status-dot-context'));
   const simple = roots.length === 1 && roots[0].selected;
   const selected = simple ? roots[0] : null;
   values = simple ? { ...nodeProperties(selected), ...values } : values;
@@ -690,21 +690,21 @@ function swiftSnippet(tag, values, tree, appearance) {
   if (anchored) body = `AWCMenuScope(state: menus) {\n    VStack(spacing: 12) {\n        AWCNativeView(node: ${swiftNode(anchored.trigger, values)}) { event in\n            if event.name == "mdClick" {\n                let menu = menus.menu(${nativeString(anchored.id, 'swift')})\n                if menu.isOpen { menu.close() } else { menu.show() }\n            }\n        }\n        AWCNativeView(node: ${swiftNode(anchored.menu, values)}, onEvent: { event in\n            print(event.name, event.detail.json)\n        })\n    }\n    .padding(.top, 12)\n}\n.frame(width: 360, height: 480)`;
   if (menuContext) body = `AWCFabMenuScope {\n    ZStack(alignment: .bottom) {\n${indent(roots.map(node => `AWCNativeView(node: ${swiftNode(node, values)}, onEvent: { event in print(event.name, event.detail.json) })`).join('\n'), 8)}\n    }\n    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)\n}\n.frame(width: 360, height: 246)`;
   if (badgeContext) {
-    const parent = roots.find(node => node.tag === 'md-icon-button');
+    const parent = roots.find(node => node.tag === 'awc-icon-button');
     body = `AWCNativeView(node: ${swiftNode(parent, values)})\n.awcIconButtonAppearance(.init(width: 48, height: 48))`;
   }
   if (statusDotContext) {
-    const dot = roots.find(node => node.selected), parent = roots.find(node => node.tag === 'md-icon-button');
+    const dot = roots.find(node => node.selected), parent = roots.find(node => node.tag === 'awc-icon-button');
     body = nativeStatusDotContext(`AWCNativeView(node: ${swiftNode(dot, values)})`, 'swift', { inline: values.inline === true, parent: `AWCNativeView(node: ${swiftNode(parent, values)})` });
   }
-  if (tag === 'md-divider' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-divider-context'))) body += '\n.frame(width: 300, height: 96)';
-  if (['md-meter', 'md-progress-indicator'].includes(tag) && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, tag === 'md-meter' ? 'data-awc-meter-context' : 'data-awc-progress-context'))) body += '\n.frame(width: 300)';
-  if (tag === 'md-skeleton' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-skeleton-context'))) body += '\n.frame(width: 260, height: 160, alignment: .topLeading)\n.awcSkeletonSizingContext(.init(parentHeight: 160))';
+  if (tag === 'awc-divider' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-divider-context'))) body += '\n.frame(width: 300, height: 96)';
+  if (['awc-meter', 'awc-progress-indicator'].includes(tag) && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, tag === 'awc-meter' ? 'data-awc-meter-context' : 'data-awc-progress-context'))) body += '\n.frame(width: 300)';
+  if (tag === 'awc-skeleton' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-skeleton-context'))) body += '\n.frame(width: 260, height: 160, alignment: .topLeading)\n.awcSkeletonSizingContext(.init(parentHeight: 160))';
   for (const [scope, value] of [['This component', appearance.local], ['Theme defaults for this subtree', appearance.defaults]]) {
     if (Object.keys(value).length) body += `\n// ${scope}\n.${appearance.profile.swiftModifier}(.init(${appearance.profile.hookPrefix ? hookMapNative(appearance.profile, value, 'swift') : appearanceEntries(value, appearance.profile).map(([key, item]) => `${key}: ${appearanceValue(appearance.profile, key, item, 'swift')}`).join(', ')})${scope === 'This component' && targetedSegment ? `, nodeID: ${nativeString(tree.selected.attrs.id, 'swift')}` : ''})`;
   }
   // A floating panel is placed in the nearest viewport (CSS position: fixed): give it a definite area.
-  if (tag === 'md-accordion' && values.floating === true) body += '\n.frame(maxWidth: .infinity, minHeight: 320, alignment: .topLeading)\n.awcAccordionViewport()';
+  if (tag === 'awc-accordion' && values.floating === true) body += '\n.frame(maxWidth: .infinity, minHeight: 320, alignment: .topLeading)\n.awcAccordionViewport()';
   if (Object.keys(appearance.themeTokens).length) body += `\n.awcTheme(.generated(tokens: [${Object.entries(appearance.themeTokens).map(([key, value]) => `${nativeString(key, 'swift')}: ${nativeString(value, 'swift')}`).join(', ')}]))`;
   if (appearance.snackbarLifecycle) body = nativeSnackbarContext(`VStack {\n    Button("Show snackbar") { Task { await snackbarController.show() } }\n    Button("Close snackbar") { Task { await snackbarController.hide() } }\n    Spacer()\n}\n${body}\n.awcSnackbarController(snackbarController)`, 'swift');
   if (appearance.modalRecipe) {
@@ -712,7 +712,7 @@ function swiftSnippet(tag, values, tree, appearance) {
     body = `VStack {\n    Button(${nativeString(`Open ${m.label}`, 'swift')}) { modalController.show() }\n    Button(${nativeString(`Close ${m.label}`, 'swift')}) { modalController.close() }\n${indent(body, 4)}\n    .awc${m.type}Controller(modalController, for: ${nativeString(m.id, 'swift')})\n}`;
   }
   // Dialogs and sheets present inside an AWCModalScope placed at the content root.
-  if (['md-dialog', 'md-bottom-sheet', 'md-side-sheet'].includes(tag)) body = `AWCModalScope {\n${indent(body, 4)}\n}`;
+  if (['awc-dialog', 'awc-bottom-sheet', 'awc-side-sheet'].includes(tag)) body = `AWCModalScope {\n${indent(body, 4)}\n}`;
   if (appearance.tooltipLifecycle) body = nativeTooltipContext(body, 'swift');
   const state = appearance.modalRecipe ? `    @State private var modalController = AWC${appearance.modalRecipe.type}Controller()\n\n` : appearance.snackbarLifecycle ? '    @State private var snackbarController = AWCSnackbarController()\n\n' : anchored ? '    @State private var menus = AWCMenuScopeState()\n\n' : '';
   const setupNote = appearance.snackbarLifecycle ? '        // The scope owns the overlay viewport; controller calls target this mounted Snackbar.\n' : note;
@@ -730,10 +730,10 @@ function kotlinValue(value) {
 function kotlinNode(node, values, targetedAppearance, menuContext = false, parentTag) {
   if (node.cardStyle) return cardText(node, 'android');
   if (node.symbol !== undefined) return `AWCMaterialSymbol(${nativeString(node.symbol, 'kotlin')})`;
-  if (node.text !== undefined) return `${parentTag === 'md-tooltip' && ['content', 'subhead'].includes(node.slot) || parentTag === 'md-segmented-button' || parentTag === 'md-fab-menu-item' && !node.slot ? 'AWCSlotText' : 'Text'}(${nativeString(node.text, 'kotlin')})`;
+  if (node.text !== undefined) return `${parentTag === 'awc-tooltip' && ['content', 'subhead'].includes(node.slot) || parentTag === 'awc-segmented-button' || parentTag === 'awc-fab-menu-item' && !node.slot ? 'AWCSlotText' : 'Text'}(${nativeString(node.text, 'kotlin')})`;
   const properties = { ...nodeProperties(node), ...(node.selected ? values : {}) };
   if (menuContext && node.attrs?.id) properties.id = node.attrs.id;
-  if (node.tag === 'md-chart-series' && !Object.values(properties).includes(null)) return `AWCChartSeries(properties = ${nativeSeriesProperties(properties, 'kotlin')})`;
+  if (node.tag === 'awc-chart-series' && !Object.values(properties).includes(null)) return `AWCChartSeries(properties = ${nativeSeriesProperties(properties, 'kotlin')})`;
   const entries = Object.entries(properties);
   const dictionary = entries.length ? `mapOf<String, AWCValue>(\n${entries.map(([key, value]) => `        ${nativeString(key, 'kotlin')} to ${kotlinValue(value)}`).join(',\n')}\n    )` : 'emptyMap()';
   const groups = new Map();
@@ -759,12 +759,12 @@ function kotlinNode(node, values, targetedAppearance, menuContext = false, paren
 function kotlinSnippet(tag, values, tree, appearance) {
   const roots = nativeNodes(tree.nodes);
   const hasText = walk(roots).some(node => node.text !== undefined);
-  const chartSeriesImports = walk(roots).some(node => node.tag === 'md-chart-series') ? 'import dev.awc.nativeui.generated.AWCChartSeries\nimport dev.awc.nativeui.generated.AWCChartSeriesProperties\n' : '';
+  const chartSeriesImports = walk(roots).some(node => node.tag === 'awc-chart-series') ? 'import dev.awc.nativeui.generated.AWCChartSeries\nimport dev.awc.nativeui.generated.AWCChartSeriesProperties\n' : '';
   const hasSymbol = walk(roots).some(node => node.symbol !== undefined);
-  const targetedSegment = (tag === 'md-segmented-button' && walk(tree.nodes).some(node => node.tag === 'md-segmented-button-set') || tag === 'md-fab-menu-item' && walk(tree.nodes).some(node => node.tag === 'md-fab-menu')) && Object.keys(appearance.local).length;
+  const targetedSegment = (tag === 'awc-segmented-button' && walk(tree.nodes).some(node => node.tag === 'awc-segmented-button-set') || tag === 'awc-fab-menu-item' && walk(tree.nodes).some(node => node.tag === 'awc-fab-menu')) && Object.keys(appearance.local).length;
   const menuContext = walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-fab-menu-context'));
-  const badgeContext = tag === 'md-badge' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-badge-context'));
-  const statusDotContext = tag === 'md-status-dot' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-status-dot-context'));
+  const badgeContext = tag === 'awc-badge' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-badge-context'));
+  const statusDotContext = tag === 'awc-status-dot' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-status-dot-context'));
   let body = roots.map(node => kotlinNode(node, values, targetedSegment ? appearance : null, menuContext)).join('\n');
   if (menuContext) body = `AWCFabMenuScope(modifier = Modifier.requiredSize(360.dp, 246.dp)) {\n    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {\n${indent(body, 8)}\n    }\n}`;
   else if (roots.length > 1) body = `Column {\n${indent(body, 4)}\n}`;
@@ -775,37 +775,37 @@ function kotlinSnippet(tag, values, tree, appearance) {
     body = `val menus = rememberAWCMenuScopeState()\nAWCMenuScope(menus, Modifier.requiredSize(360.dp, 480.dp)) {\n    Column(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {\n${indent(trigger + '\n' + kotlinNode(anchored.menu, values, null, true), 8)}\n    }\n}`;
   }
   if (badgeContext) {
-    const parent = roots.find(node => node.tag === 'md-icon-button');
+    const parent = roots.find(node => node.tag === 'awc-icon-button');
     body = `AWCIconButtonAppearanceScope(AWCIconButtonAppearance(width = 48.0, height = 48.0)) {\n${indent(kotlinNode(parent, values), 4)}\n}`;
   }
   if (statusDotContext) {
-    const dot = roots.find(node => node.selected), parent = roots.find(node => node.tag === 'md-icon-button');
+    const dot = roots.find(node => node.selected), parent = roots.find(node => node.tag === 'awc-icon-button');
     body = nativeStatusDotContext(kotlinNode(dot, values), 'android', { inline: values.inline === true, parent: kotlinNode(parent, values) });
   }
-  const dividerContext = tag === 'md-divider' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-divider-context'));
+  const dividerContext = tag === 'awc-divider' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-divider-context'));
   if (dividerContext) body = `Box(modifier = Modifier.requiredSize(300.dp, 96.dp), contentAlignment = Alignment.Center) {\n${indent(body, 4)}\n}`;
-  const meterContext = ['md-meter', 'md-progress-indicator'].includes(tag) && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, tag === 'md-meter' ? 'data-awc-meter-context' : 'data-awc-progress-context'));
+  const meterContext = ['awc-meter', 'awc-progress-indicator'].includes(tag) && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, tag === 'awc-meter' ? 'data-awc-meter-context' : 'data-awc-progress-context'));
   if (meterContext) body = `Box(modifier = Modifier.requiredWidth(300.dp), contentAlignment = Alignment.Center) {\n${indent(body, 4)}\n}`;
-  const skeletonContext = tag === 'md-skeleton' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-skeleton-context'));
+  const skeletonContext = tag === 'awc-skeleton' && walk(tree.nodes).some(node => Object.hasOwn(node.attrs || {}, 'data-awc-skeleton-context'));
   if (skeletonContext) body = `AWCSkeletonSizingContextScope(AWCSkeletonSizingContext(parentHeight = 160.0)) {\n    Box(modifier = Modifier.requiredSize(260.dp, 160.dp), contentAlignment = Alignment.TopStart) {\n${indent(body, 8)}\n    }\n}`;
   const styled = Object.keys(appearance.local).length || Object.keys(appearance.defaults).length;
   const appearanceType = appearance.profile.nativeType;
   for (const [scope, value] of [['This component', appearance.local], ['Theme defaults for this subtree', appearance.defaults]]) {
     if (Object.keys(value).length && !(targetedSegment && scope === 'This component')) body = `// ${scope}\n${appearanceType}Scope(appearance = ${appearanceType}(${appearance.profile.hookPrefix ? hookMapNative(appearance.profile, value, 'kotlin') : appearanceEntries(value, appearance.profile).map(([key, item]) => `${key} = ${appearanceValue(appearance.profile, key, item, 'kotlin')}`).join(', ')})) {\n${indent(body, 4)}\n}`;
   }
-  const accordionViewport = tag === 'md-accordion' && values.floating === true;
+  const accordionViewport = tag === 'awc-accordion' && values.floating === true;
   if (accordionViewport) body = `AWCAccordionViewport(modifier = Modifier.fillMaxWidth().heightIn(min = 320.dp)) {\n${indent(body, 4)}\n}`;
   if (appearance.snackbarLifecycle) body = nativeSnackbarContext(`Column {\n    Button(onClick = { snackbarController.show() }) { Text("Show snackbar") }\n    Button(onClick = { snackbarController.hide() }) { Text("Close snackbar") }\n}\nAWCSnackbarControllerScope(snackbarController) {\n${indent(body, 4)}\n}`, 'android');
   if (appearance.modalRecipe) {
     const m = appearance.modalRecipe;
     body = `Column {\n    Button(onClick = { modalController.show() }) { Text(${nativeString(`Open ${m.label}`, 'kotlin')}) }\n    Button(onClick = { modalController.close() }) { Text(${nativeString(`Close ${m.label}`, 'kotlin')}) }\n    AWC${m.type}ControllerScope(modalController) {\n${indent(body, 8)}\n    }\n}`;
   }
-  const modalScope = ['md-dialog', 'md-bottom-sheet', 'md-side-sheet'].includes(tag);
+  const modalScope = ['awc-dialog', 'awc-bottom-sheet', 'awc-side-sheet'].includes(tag);
   if (modalScope) body = `AWCModalScope(Modifier.fillMaxSize()) {\n${indent(body, 4)}\n}`;
   if (appearance.tooltipLifecycle) body = nativeTooltipContext(body, 'android');
   const tooltipImports = appearance.tooltipLifecycle ? 'import dev.awc.nativeui.AWCTooltipScope\nimport androidx.compose.foundation.layout.fillMaxSize\n' : '';
   const snackbarImports = appearance.snackbarLifecycle ? ['dev.awc.nativeui.AWCSnackbarScope', 'dev.awc.nativeui.AWCSnackbarControllerScope', 'dev.awc.nativeui.rememberAWCSnackbarController', 'androidx.compose.material3.Button', 'androidx.compose.material3.Text', 'androidx.compose.foundation.layout.Column'].map(name => `import ${name}\n`).join('') : '';
   const themeArguments = Object.keys(appearance.themeTokens).length ? `(tokenOverrides = mapOf(${Object.entries(appearance.themeTokens).map(([key, value]) => `${nativeString(key, 'kotlin')} to ${nativeString(value, 'kotlin')}`).join(', ')}))` : '';
   const menuImports = anchored ? ['dev.awc.nativeui.AWCMenuScope', 'dev.awc.nativeui.rememberAWCMenuScopeState', 'androidx.compose.foundation.layout.Arrangement', 'androidx.compose.foundation.layout.fillMaxWidth', 'androidx.compose.foundation.layout.padding', 'androidx.compose.foundation.layout.requiredSize', 'androidx.compose.ui.Alignment', 'androidx.compose.ui.Modifier', 'androidx.compose.ui.unit.dp'].map(name => `import ${name}\n`).join('') : '';
-  return `import androidx.compose.runtime.Composable\n${appearance.cardRecipe ? cardTextImports.map(name => `import ${name}\n`).join('') : ''}${appearance.modalRecipe ? `import androidx.compose.runtime.remember\nimport androidx.compose.material3.Button\nimport androidx.compose.foundation.layout.Column\nimport dev.awc.nativeui.AWC${appearance.modalRecipe.type}Controller\nimport dev.awc.nativeui.AWC${appearance.modalRecipe.type}ControllerScope\nimport dev.awc.nativeui.AWCSlotsScope\nimport dev.awc.nativeui.AWCSlotRegistry\n` : ''}${chartSeriesImports}${menuImports}${modalScope ? 'import dev.awc.nativeui.AWCModalScope\nimport androidx.compose.ui.Modifier\nimport androidx.compose.foundation.layout.fillMaxSize\n' : ''}${snackbarImports}${tooltipImports}${statusDotContext ? statusDotContextImports.map(name => `import ${name}\n`).join('') : ''}${badgeContext ? 'import dev.awc.nativeui.AWCIconButtonAppearance\nimport dev.awc.nativeui.AWCIconButtonAppearanceScope\n' : ''}${menuContext ? 'import dev.awc.nativeui.AWCFabMenuScope\nimport androidx.compose.foundation.layout.fillMaxSize\n' : ''}${['md-tooltip', 'md-fab-menu-item', 'md-segmented-button', 'md-segmented-button-set'].includes(tag) && hasText ? 'import dev.awc.nativeui.AWCSlotText\n' : ''}${meterContext ? 'import androidx.compose.foundation.layout.requiredWidth\n' : ''}${accordionViewport ? 'import dev.awc.nativeui.AWCAccordionViewport\nimport androidx.compose.ui.Modifier\nimport androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.heightIn\nimport androidx.compose.ui.unit.dp\n' : ''}${skeletonContext ? 'import dev.awc.nativeui.AWCSkeletonSizingContext\nimport dev.awc.nativeui.AWCSkeletonSizingContextScope\n' : ''}${dividerContext || menuContext || meterContext || skeletonContext || appearance.snackbarLifecycle || appearance.tooltipLifecycle ? 'import androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.requiredSize\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.Alignment\nimport androidx.compose.ui.unit.dp\n' : ''}${hasText || appearance.modalRecipe ? 'import androidx.compose.material3.Text\n' : ''}${hasSymbol ? 'import dev.awc.nativeui.AWCMaterialSymbol\n' : ''}${roots.length > 1 ? 'import androidx.compose.foundation.layout.Column\n' : ''}import dev.awc.nativeui.AWCComponent\nimport dev.awc.nativeui.AWCTheme\nimport dev.awc.nativeui.AWCValue\n${styled ? `import dev.awc.nativeui.${appearanceType}\nimport dev.awc.nativeui.${appearanceType}Scope\n${(appearance.profile.nativeImports || []).map(name => `import dev.awc.nativeui.${name}\n`).join('')}` : ''}\n${nativeInstallNotes.android}\n// Children are composed in matching native content slots. HTML layout CSS and\n// recipe setup callbacks require native layout/state in the host app.\n@Composable\nfun ComponentExample() {\n${appearance.modalRecipe ? `    val modalController = remember { AWC${appearance.modalRecipe.type}Controller() }\n` : ''}${appearance.snackbarLifecycle ? '    val snackbarController = rememberAWCSnackbarController()\n' : ''}    AWCTheme${themeArguments} {\n${indent(body, 8)}\n    }\n}`;
+  return `import androidx.compose.runtime.Composable\n${appearance.cardRecipe ? cardTextImports.map(name => `import ${name}\n`).join('') : ''}${appearance.modalRecipe ? `import androidx.compose.runtime.remember\nimport androidx.compose.material3.Button\nimport androidx.compose.foundation.layout.Column\nimport dev.awc.nativeui.AWC${appearance.modalRecipe.type}Controller\nimport dev.awc.nativeui.AWC${appearance.modalRecipe.type}ControllerScope\nimport dev.awc.nativeui.AWCSlotsScope\nimport dev.awc.nativeui.AWCSlotRegistry\n` : ''}${chartSeriesImports}${menuImports}${modalScope ? 'import dev.awc.nativeui.AWCModalScope\nimport androidx.compose.ui.Modifier\nimport androidx.compose.foundation.layout.fillMaxSize\n' : ''}${snackbarImports}${tooltipImports}${statusDotContext ? statusDotContextImports.map(name => `import ${name}\n`).join('') : ''}${badgeContext ? 'import dev.awc.nativeui.AWCIconButtonAppearance\nimport dev.awc.nativeui.AWCIconButtonAppearanceScope\n' : ''}${menuContext ? 'import dev.awc.nativeui.AWCFabMenuScope\nimport androidx.compose.foundation.layout.fillMaxSize\n' : ''}${['awc-tooltip', 'awc-fab-menu-item', 'awc-segmented-button', 'awc-segmented-button-set'].includes(tag) && hasText ? 'import dev.awc.nativeui.AWCSlotText\n' : ''}${meterContext ? 'import androidx.compose.foundation.layout.requiredWidth\n' : ''}${accordionViewport ? 'import dev.awc.nativeui.AWCAccordionViewport\nimport androidx.compose.ui.Modifier\nimport androidx.compose.foundation.layout.fillMaxWidth\nimport androidx.compose.foundation.layout.heightIn\nimport androidx.compose.ui.unit.dp\n' : ''}${skeletonContext ? 'import dev.awc.nativeui.AWCSkeletonSizingContext\nimport dev.awc.nativeui.AWCSkeletonSizingContextScope\n' : ''}${dividerContext || menuContext || meterContext || skeletonContext || appearance.snackbarLifecycle || appearance.tooltipLifecycle ? 'import androidx.compose.foundation.layout.Box\nimport androidx.compose.foundation.layout.requiredSize\nimport androidx.compose.ui.Modifier\nimport androidx.compose.ui.Alignment\nimport androidx.compose.ui.unit.dp\n' : ''}${hasText || appearance.modalRecipe ? 'import androidx.compose.material3.Text\n' : ''}${hasSymbol ? 'import dev.awc.nativeui.AWCMaterialSymbol\n' : ''}${roots.length > 1 ? 'import androidx.compose.foundation.layout.Column\n' : ''}import dev.awc.nativeui.AWCComponent\nimport dev.awc.nativeui.AWCTheme\nimport dev.awc.nativeui.AWCValue\n${styled ? `import dev.awc.nativeui.${appearanceType}\nimport dev.awc.nativeui.${appearanceType}Scope\n${(appearance.profile.nativeImports || []).map(name => `import dev.awc.nativeui.${name}\n`).join('')}` : ''}\n${nativeInstallNotes.android}\n// Children are composed in matching native content slots. HTML layout CSS and\n// recipe setup callbacks require native layout/state in the host app.\n@Composable\nfun ComponentExample() {\n${appearance.modalRecipe ? `    val modalController = remember { AWC${appearance.modalRecipe.type}Controller() }\n` : ''}${appearance.snackbarLifecycle ? '    val snackbarController = rememberAWCSnackbarController()\n' : ''}    AWCTheme${themeArguments} {\n${indent(body, 8)}\n    }\n}`;
 }

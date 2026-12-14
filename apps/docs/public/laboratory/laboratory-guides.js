@@ -74,31 +74,31 @@ function codeBlock(block, key) {
   return `<div class="laboratory-guide-code">
     <div class="laboratory-guide-code-toolbar">
       <code>${icon(['sh','bash','shell'].includes(block.language) ? 'terminal' : 'code')}${escape(name)}</code>
-      <md-button variant="text" size="sm" icon="content_copy" data-guide-copy="${key}" aria-label="Copy ${escape(name)}">Copy</md-button>
+      <awc-button variant="text" size="sm" icon="content_copy" data-guide-copy="${key}" aria-label="Copy ${escape(name)}">Copy</awc-button>
     </div>
     <pre data-guide-code="${key}" tabindex="0" aria-label="${escape(name)} source code"></pre>
   </div>`;
 }
 
 function segments(id, label, options, selected) {
-  return `<md-segmented-button-set id="${id}" aria-label="${label}" density="-2">
-    ${options.map(([value, name]) => `<md-segmented-button value="${value}" label="${name}" no-checkmark${selected === value ? ' selected' : ''}></md-segmented-button>`).join('')}
-  </md-segmented-button-set>`;
+  return `<awc-segmented-button-set id="${id}" aria-label="${label}" density="-2">
+    ${options.map(([value, name]) => `<awc-segmented-button value="${value}" label="${name}" no-checkmark${selected === value ? ' selected' : ''}></awc-segmented-button>`).join('')}
+  </awc-segmented-button-set>`;
 }
 
 function sampleButton() {
   return `<div class="handbook-interaction">
-    <md-button data-try-create variant="filled" size="sm">Create</md-button>
+    <awc-button data-try-create variant="filled" size="sm">Create</awc-button>
     <output aria-live="polite">Ready</output>
-    <md-icon-button data-reset-create icon="restart_alt" aria-label="Reset example" title="Reset example"></md-icon-button>
+    <awc-icon-button data-reset-create icon="restart_alt" aria-label="Reset example" title="Reset example"></awc-icon-button>
   </div>`;
 }
 
 function demoCard(label, body, controls = '') {
-  return `<md-card variant="outlined" full-width class="handbook-demo">
+  return `<awc-card variant="outlined" full-width class="handbook-demo">
     <div class="handbook-demo-bar"><span>${icon('visibility')}${escape(label)}</span>${controls}</div>
     <div class="handbook-demo-body">${body}</div>
-  </md-card>`;
+  </awc-card>`;
 }
 
 function topicDemo(id) {
@@ -108,20 +108,20 @@ function topicDemo(id) {
     case 'guides-forms':
       return demoCard('Create an account', formsDemoMarkup());
     case 'guides-accessibility':
-      return demoCard('Try it with Tab and Enter', `<div class="handbook-interaction"><md-button variant="tonal" icon="save" data-try-save>Save changes</md-button><output aria-live="polite">Unsaved</output></div>`);
+      return demoCard('Try it with Tab and Enter', `<div class="handbook-interaction"><awc-button variant="tonal" icon="save" data-try-save>Save changes</awc-button><output aria-live="polite">Unsaved</output></div>`);
     case 'guides-iconography':
-      return demoCard('Your SVG in an AWC button slot', `<div class="handbook-interaction"><md-button variant="filled" data-try-add><svg slot="leading-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z"></path></svg>Continue</md-button><output aria-live="polite">0 clicks</output></div>`);
+      return demoCard('Your SVG in an AWC button slot', `<div class="handbook-interaction"><awc-button variant="filled" data-try-add><svg slot="leading-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z"></path></svg>Continue</awc-button><output aria-live="polite">0 clicks</output></div>`);
     case 'behaviour-density':
-      return demoCard('Compare spacing', `<div class="handbook-interaction" data-density-sample><md-text-field label="Project name" value="Atlas"></md-text-field><md-button variant="filled" data-try-save>Save</md-button><output aria-live="polite"></output></div>`,
+      return demoCard('Compare spacing', `<div class="handbook-interaction" data-density-sample><awc-text-field label="Project name" value="Atlas"></awc-text-field><awc-button variant="filled" data-try-save>Save</awc-button><output aria-live="polite"></output></div>`,
         segments('handbook-spacing', 'Density', [['0','0'],['-2','−2'],['-4','−4']], '0'));
     case 'behaviour-rtl':
-      return demoCard('Compare reading directions', `<div class="handbook-interaction" data-direction-sample dir="rtl"><md-button variant="filled" trailing-icon="arrow_forward" mirror-icon lang="ar">التالي</md-button><md-icon-button icon="search" aria-label="بحث"></md-icon-button></div>`,
+      return demoCard('Compare reading directions', `<div class="handbook-interaction" data-direction-sample dir="rtl"><awc-button variant="filled" trailing-icon="arrow_forward" mirror-icon lang="ar">التالي</awc-button><awc-icon-button icon="search" aria-label="بحث"></awc-icon-button></div>`,
         segments('handbook-direction', 'Text direction', [['ltr','LTR'],['rtl','RTL']], 'rtl'));
     case 'behaviour-shape-morph':
     case 'behaviour-ripple': {
       const attr = id === 'behaviour-ripple' ? 'ripple' : 'shape-morph';
       const name = attr === 'ripple' ? 'Ripple' : 'Morph';
-      return demoCard('Press and hold to compare', `<div class="handbook-interaction"><md-button variant="filled" ${attr}="on">${name} on</md-button><md-button variant="filled" ${attr}="off">${name} off</md-button></div>`);
+      return demoCard('Press and hold to compare', `<div class="handbook-interaction"><awc-button variant="filled" ${attr}="on">${name} on</awc-button><awc-button variant="filled" ${attr}="off">${name} off</awc-button></div>`);
     }
     default: return '';
   }
@@ -159,7 +159,7 @@ export function guideLink(href, currentHref = 'http://localhost/') {
   if (guide) return { href: laboratoryRouteUrl(currentHref, guide.section, guide.id), section: guide.section, guide: guide.id };
   if (local && route === '/components') return { href: laboratoryRouteUrl(currentHref, 'components'), section: 'components' };
   if (local && /^\/components\/[^/]+$/.test(route)) {
-    const tag = `md-${route.split('/').pop()}`;
+    const tag = `awc-${route.split('/').pop()}`;
     const url = new URL(laboratoryRouteUrl(currentHref, 'components'), 'http://localhost');
     url.hash = tag;
     return { href: `${url.pathname}${url.search}${url.hash}`, section: 'components', tag };
@@ -251,7 +251,7 @@ export function createLaboratoryGuides({ document: doc, window: win, content = g
     const destination = guideLink(link.href, win.location.href);
     if (!destination) return '';
     const attributes = destination.external ? ' target="_blank" rel="noopener noreferrer"' : ` data-laboratory-route="${escape(destination.section)}"${destination.guide ? ` data-guide-route="${escape(destination.guide)}"` : ''}${destination.tag ? ` data-component-route="${escape(destination.tag)}"` : ''}`;
-    return `<md-button variant="text" size="sm" href="${escape(destination.href)}"${attributes}>${inline(link.label)}${destination.external ? '<span class="material-symbols-outlined" slot="trailing-icon" aria-hidden="true">open_in_new</span>' : ''}</md-button>`;
+    return `<awc-button variant="text" size="sm" href="${escape(destination.href)}"${attributes}>${inline(link.label)}${destination.external ? '<span class="material-symbols-outlined" slot="trailing-icon" aria-hidden="true">open_in_new</span>' : ''}</awc-button>`;
   }
 
   const existingApps = new Set();
@@ -263,7 +263,7 @@ export function createLaboratoryGuides({ document: doc, window: win, content = g
     },
   });
   function topicCount(count) {
-    return `<md-chip class="count-chip nav-group-count" variant="input" selectable="false" removable="false" density="-4" inert aria-hidden="true">${count}</md-chip>`;
+    return `<awc-chip class="count-chip nav-group-count" variant="input" selectable="false" removable="false" density="-4" inert aria-hidden="true">${count}</awc-chip>`;
   }
 
   function renderTopicList() {
@@ -283,19 +283,19 @@ export function createLaboratoryGuides({ document: doc, window: win, content = g
         const url = new URL(laboratoryRouteUrl(win.location.href, topic.section, topic.id), win.location.href);
         if (topic.id === INSTALL) url.searchParams.set('technology', technology);
         const title = escape(topic.title);
-        return `<md-navigation-rail-tab label="${title}" title="${title}" value="${escape(topic.id)}"
+        return `<awc-navigation-rail-tab label="${title}" title="${title}" value="${escape(topic.id)}"
           href="${escape(url.pathname + url.search + url.hash)}" data-laboratory-route="${topic.section}" data-guide-route="${escape(topic.id)}"
-          icon="${topicIcons[topic.id] || (topic.id.startsWith('recipes-') ? 'code' : topic.id.startsWith('showcase-') ? 'web' : 'article')}" density="-2"${topic.id === current.guide ? ' active' : ''}>${topicBrand(topic)}</md-navigation-rail-tab>`;
+          icon="${topicIcons[topic.id] || (topic.id.startsWith('recipes-') ? 'code' : topic.id.startsWith('showcase-') ? 'web' : 'article')}" density="-2"${topic.id === current.guide ? ' active' : ''}>${topicBrand(topic)}</awc-navigation-rail-tab>`;
       }).join('');
       return `<h3 data-section-header><span>${escape(group.title)}</span>${topicCount(group.entries.length)}</h3>${tabs}`;
     }).join('');
-    target.innerHTML = `<md-navigation-rail id="laboratory-topic-navigation" variant="expanded" density="-2"
-      label="Topics" active-index="${active}">${destinations}</md-navigation-rail>`;
+    target.innerHTML = `<awc-navigation-rail id="laboratory-topic-navigation" variant="expanded" density="-2"
+      label="Topics" active-index="${active}">${destinations}</awc-navigation-rail>`;
   }
 
   function picker(id, label, entries, value) {
-    return `<md-select id="${id}" label="${label}" density="-2" value="${escape(value)}">${entries.map(item =>
-      `<md-select-option value="${escape(item.id)}">${escape(item.label || item.title)}</md-select-option>`).join('')}</md-select>`;
+    return `<awc-select id="${id}" label="${label}" density="-2" value="${escape(value)}">${entries.map(item =>
+      `<awc-select-option value="${escape(item.id)}">${escape(item.label || item.title)}</awc-select-option>`).join('')}</awc-select>`;
   }
 
   function renderHandbook(guide) {
@@ -305,7 +305,7 @@ export function createLaboratoryGuides({ document: doc, window: win, content = g
     workspace.innerHTML = `<div class="shell handbook">
       <aside class="sidebar handbook-sidebar" aria-label="${section.label} navigation">
         <div class="sidebar-heading"><span>${section.label.toUpperCase()}</span>${topicCount(topics.length)}</div>
-        <md-text-field id="laboratory-guide-search" variant="outlined" density="-3" placeholder="Find a topic…" aria-label="Search ${section.label}" clearable="internal"></md-text-field>
+        <awc-text-field id="laboratory-guide-search" variant="outlined" density="-3" placeholder="Find a topic…" aria-label="Search ${section.label}" clearable="internal"></awc-text-field>
         <div id="laboratory-guide-index"></div>
       </aside>
       <article id="laboratory-guide-reader" class="handbook-reader" aria-labelledby="laboratory-guide-title">
@@ -338,7 +338,7 @@ export function createLaboratoryGuides({ document: doc, window: win, content = g
       panel.querySelector('[data-prompt-check]').textContent = item.check;
       panel.querySelector('pre').textContent = item.prompt;
     };
-    bindGuideSelect(panel.querySelector('md-select'), choices.map(choice => choice.id), show);
+    bindGuideSelect(panel.querySelector('awc-select'), choices.map(choice => choice.id), show);
     show(choices[0].id);
   }
 
@@ -363,12 +363,12 @@ export function createLaboratoryGuides({ document: doc, window: win, content = g
       let tabs = reader.querySelector('#installation-tabs');
       if (!tabs) {
         reader.innerHTML = `${heading}
-          <md-card variant="outlined" full-width class="handbook-setup">
-            <md-tabs id="installation-tabs" variant="secondary" tab-width="auto" aria-label="Technology" active-tab-index="${activeIndex}">
-              ${installationTechnologies.map(item => `<md-tab id="install-${item.id}" label="${escape(item.label)}" inline-icon aria-controls="installation-panel">${usageBrandIcon(item.id === 'swiftui' ? 'swift' : item.id)}</md-tab>`).join('')}
-            </md-tabs>
+          <awc-card variant="outlined" full-width class="handbook-setup">
+            <awc-tabs id="installation-tabs" variant="secondary" tab-width="auto" aria-label="Technology" active-tab-index="${activeIndex}">
+              ${installationTechnologies.map(item => `<awc-tab id="install-${item.id}" label="${escape(item.label)}" inline-icon aria-controls="installation-panel">${usageBrandIcon(item.id === 'swiftui' ? 'swift' : item.id)}</awc-tab>`).join('')}
+            </awc-tabs>
             <div id="installation-panel" role="tabpanel"></div>
-          </md-card>`;
+          </awc-card>`;
         tabs = reader.querySelector('#installation-tabs');
         tabs.addEventListener('mdTabChange', event => {
           const next = installationTechnologies[event.detail?.index];
@@ -383,8 +383,8 @@ export function createLaboratoryGuides({ document: doc, window: win, content = g
       const panel = reader.querySelector('#installation-panel');
       panel.setAttribute('aria-labelledby', `install-${technology}`);
       panel.innerHTML = `
-          <md-stepper id="laboratory-guide-steps" mode="non-linear" density="-2" auto-complete="false" active="${selected}" finish-label="Start over" label="Installation progress">
-            ${steps.map(step=>`<md-step label="${escape(step.label)}" editable></md-step>`).join('')}
+          <awc-stepper id="laboratory-guide-steps" mode="non-linear" density="-2" auto-complete="false" active="${selected}" finish-label="Start over" label="Installation progress">
+            ${steps.map(step=>`<awc-step label="${escape(step.label)}" editable></awc-step>`).join('')}
             <div slot="content" class="handbook-steps">
               ${steps.map((step,i)=>`<section data-guide-step="${i}"${i!==selected ? ' hidden' : ''}>
                 <div class="handbook-step-heading"><h2>${escape(step.title)}</h2>${i===0 ? projectToggle : ''}</div>
@@ -394,8 +394,8 @@ export function createLaboratoryGuides({ document: doc, window: win, content = g
                 ${i===steps.length-1 ? `<div class="handbook-result"><strong>Expected interaction</strong>${sampleButton()}</div>` : ''}
               </section>`).join('')}
             </div>
-          </md-stepper>`;
-      const stepper = reader.querySelector('md-stepper');
+          </awc-stepper>`;
+      const stepper = reader.querySelector('awc-stepper');
       stepper.variant = win.matchMedia('(max-width: 600px)').matches ? 'mobile' : 'default';
       stepper.addEventListener('mdStepChange', event => {
         const index = event.detail?.index;
@@ -422,9 +422,9 @@ export function createLaboratoryGuides({ document: doc, window: win, content = g
       const links = (guide.links || []).filter(link => (current.section === 'guides' &&
         (/^https:/.test(link.href) || link.href.startsWith('/components/'))));
       const related = links.map(link => linkMarkup({ ...link, label: link.href.endsWith('/issues/new/choose') ? 'Open an issue on GitHub' : link.label })).join('');
-      const resources = !related ? '' : `<md-accordion class="handbook-resources"><md-accordion-item headline="Resources"><div>${related}</div></md-accordion-item></md-accordion>`;
+      const resources = !related ? '' : `<awc-accordion class="handbook-resources"><awc-accordion-item headline="Resources"><div>${related}</div></awc-accordion-item></awc-accordion>`;
       const setups = guide.id === 'getting-started-index' ? `<div class="handbook-platforms">${installationTechnologies.map(item =>
-        `<md-button variant="outlined" size="sm" data-install="${item.id}">${usageBrandIcon(item.id==='swiftui'?'swift':item.id).replace('slot="icon"','slot="leading-icon"')}${item.label}</md-button>`).join('')}</div>` : '';
+        `<awc-button variant="outlined" size="sm" data-install="${item.id}">${usageBrandIcon(item.id==='swiftui'?'swift':item.id).replace('slot="icon"','slot="leading-icon"')}${item.label}</awc-button>`).join('')}</div>` : '';
       const requirement = guide.prerequisites ? `<p class="handbook-requirement">${icon('info')}<span>${inline(guide.prerequisites)}</span></p>` : '';
       reader.innerHTML = `${heading}${requirement}${setups}${showPalette ? '<div data-inline-theme tabindex="-1"></div>' : topicDemo(guide.id)}
         <div class="handbook-article">${steps.map((step,i)=>`<section>
@@ -444,16 +444,16 @@ export function createLaboratoryGuides({ document: doc, window: win, content = g
   function bindExamples(reader) {
     bindFormsDemo(reader);
     reader.querySelector('#handbook-spacing')?.addEventListener('mdChange', event => {
-      for (const field of reader.querySelectorAll('[data-density-sample] > md-text-field, [data-density-sample] > md-button')) field.density = Number(event.detail[0]);
+      for (const field of reader.querySelectorAll('[data-density-sample] > awc-text-field, [data-density-sample] > awc-button')) field.density = Number(event.detail[0]);
     });
     reader.querySelector('#handbook-direction')?.addEventListener('mdChange', event => {
       const sample = reader.querySelector('[data-direction-sample]');
       const rtl = event.detail[0] === 'rtl';
       sample.dir = rtl ? 'rtl' : 'ltr';
-      const next = sample.querySelector('md-button');
+      const next = sample.querySelector('awc-button');
       next.lang = rtl ? 'ar' : 'en';
       next.textContent = rtl ? 'التالي' : 'Next';
-      sample.querySelector('md-icon-button').setAttribute('aria-label',rtl ? 'بحث' : 'Search');
+      sample.querySelector('awc-icon-button').setAttribute('aria-label',rtl ? 'بحث' : 'Search');
     });
     reader.querySelector('[data-try-save]')?.addEventListener('mdClick', () => {
       reader.querySelector('output').textContent = 'Saved';
@@ -502,7 +502,7 @@ export function createLaboratoryGuides({ document: doc, window: win, content = g
           href: id => laboratoryRouteUrl(win.location.href, 'examples', id),
         });
       } else if (previous === section && workspace.querySelector('.handbook') && !search) {
-        const tabs = [...workspace.querySelectorAll('#laboratory-topic-navigation md-navigation-rail-tab')];
+        const tabs = [...workspace.querySelectorAll('#laboratory-topic-navigation awc-navigation-rail-tab')];
         const rail = workspace.querySelector('#laboratory-topic-navigation');
         if (rail) {
           const active = tabs.findIndex(tab => tab.dataset.guideRoute === guide);
@@ -530,10 +530,10 @@ export function createLaboratoryGuides({ document: doc, window: win, content = g
   }
 
   navigation.addEventListener('mdClick', event => {
-    openSection(event.target.closest('md-button'));
+    openSection(event.target.closest('awc-button'));
   });
   workspace.addEventListener('mdClick', async event => {
-    const button = event.target.closest('md-button');
+    const button = event.target.closest('awc-button');
     if (!button) return;
     if (button.dataset.install) navigate('start', INSTALL, { technology: button.dataset.install });
     else if (button.hasAttribute('data-try-create')) button.parentElement.querySelector('output').textContent = 'Created!';
@@ -577,14 +577,14 @@ export function createLaboratoryGuides({ document: doc, window: win, content = g
     if (new URL(oldURL).hash !== url.hash) win.dispatchEvent(new win.HashChangeEvent('hashchange', { oldURL, newURL: url.href }));
   }
   win.addEventListener('popstate', () => { const route = readLaboratoryRoute(win.location.href); navigate(route.section, route.guide, { history: 'none', technology: readInstallationTechnology(win.location.href) }); });
-  win.addEventListener('hashchange', () => { if (readLaboratoryRoute(win.location.href).section === 'components' && /^#md-[a-z0-9-]+$/.test(win.location.hash) && current.section !== 'components') navigate('components', '', { history: 'replace' }); });
+  win.addEventListener('hashchange', () => { if (readLaboratoryRoute(win.location.href).section === 'components' && /^#awc-[a-z0-9-]+$/.test(win.location.hash) && current.section !== 'components') navigate('components', '', { history: 'replace' }); });
   // The existing '/' component search shortcut should not steal focus while a guide is open.
-  doc.addEventListener('keydown', event => { if (current.section !== 'components' && event.key === '/' && !event.composedPath().some(element => ['INPUT','TEXTAREA','MD-TEXT-FIELD'].includes(element?.tagName))) { event.stopPropagation(); event.preventDefault(); const searchField = workspace.querySelector('#laboratory-guide-search'); if (searchField?.getClientRects().length) searchField.setFocus?.(); } }, true);
+  doc.addEventListener('keydown', event => { if (current.section !== 'components' && event.key === '/' && !event.composedPath().some(element => ['INPUT','TEXTAREA','AWC-TEXT-FIELD'].includes(element?.tagName))) { event.stopPropagation(); event.preventDefault(); const searchField = workspace.querySelector('#laboratory-guide-search'); if (searchField?.getClientRects().length) searchField.setFocus?.(); } }, true);
   const initial = readLaboratoryRoute(win.location.href);
   navigate(initial.section, initial.guide, { history: 'none', focus: false });
   return { navigate, getRoute: () => ({ ...current }) };
 }
 
 if (typeof document !== 'undefined') {
-  Promise.all(['md-button', 'md-card', 'md-stepper', 'md-select'].map(tag => customElements.whenDefined(tag))).then(() => createLaboratoryGuides({ document, window }));
+  Promise.all(['awc-button', 'awc-card', 'awc-stepper', 'awc-select'].map(tag => customElements.whenDefined(tag))).then(() => createLaboratoryGuides({ document, window }));
 }

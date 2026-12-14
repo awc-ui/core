@@ -21,7 +21,7 @@ struct AWCTableGridRow: Equatable {
     var expandedFraction: Double
 }
 
-/// The single grid every row subgrids into (md-table.css `.md-table__grid`): shared column tracks from the template,
+/// The single grid every row subgrids into (awc-table.css `.md-table__grid`): shared column tracks from the template,
 /// rows as full-width boxes (cells + optional expanded zone + border), pinned cells and sticky head / foot rows
 /// following the enclosing scroll offsets.
 struct AWCTableGridLayout: Layout {
@@ -35,13 +35,13 @@ struct AWCTableGridLayout: Layout {
     var viewport: CGSize? = nil
     /// The scrollport's width when the grid sits in a horizontal scroller (the grid fills at least that width).
     var fill: Double? = nil
-    /// Frozen header with sort labels / pins (md-table.tsx syncHeaderContentFloors): each head cell's content floors its track.
+    /// Frozen header with sort labels / pins (awc-table.tsx syncHeaderContentFloors): each head cell's content floors its track.
     var floorRow: Int? = nil
     var floorSkip: Set<Int> = []
     var floorExtra: [Int: Double] = [:]
     var onResolve: ((AWCTableResolvedGrid) -> Void)? = nil
 
-    /// What the subviews measure (until they change): a horizontal scroller (md-table-container) sizes its content at the
+    /// What the subviews measure (until they change): a horizontal scroller (awc-table-container) sizes its content at the
     /// viewport width and at the content's own width in every layout pass, so a single-width cache missed on nearly every call
     /// and re-measured every cell twice per pass (tb-contract: the container's frames took 40–50 ms during a sort).
     struct Cache {

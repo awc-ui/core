@@ -4,7 +4,7 @@ import { engines, scenario } from './scenario.mjs';
 async function openLab(page) {
   await page.goto('/md-chip-experimental');
   await expect(page.getByTestId('runtime')).toHaveText('Server', { timeout: 120_000 });
-  await expect(page.locator('awc-shell[data-awc-kind="md-chip"][data-awc-ready~="attached"]'))
+  await expect(page.locator('awc-shell[data-awc-kind="awc-chip"][data-awc-ready~="attached"]'))
     .toHaveCount(4, { timeout: 120_000 });
 }
 
@@ -49,7 +49,7 @@ scenario('Experimental MdChip keeps keyed recipients until Razor approves remova
     await expect(page.getByTestId('commands')).toHaveText('request Ada, request Ada');
     await recipients.getByRole('button', { name: 'Approve removal' }).click();
     await expect(ada).toHaveCount(0);
-    await expect(recipients.locator('md-chip')).toHaveCount(1);
+    await expect(recipients.locator('awc-chip')).toHaveCount(1);
     await expect(page.getByTestId('recipients')).toHaveText('Grace');
     await expect(recipients.getByRole('button', { name: 'Reverse recipients' })).toBeFocused();
     expect(await original.evaluate(element => element.isConnected)).toBe(false);
@@ -136,7 +136,7 @@ scenario('MdChip lab aligns selected and idle chips at a narrow viewport', engin
     await pinned.click();
     await expect(pinned).toHaveAttribute('aria-pressed', 'true');
     const layout = await filters.evaluate(section => {
-      const [first, second] = [...section.querySelectorAll('md-chip')].map(chip => chip.getBoundingClientRect());
+      const [first, second] = [...section.querySelectorAll('awc-chip')].map(chip => chip.getBoundingClientRect());
       return {
         aligned: Math.abs(first.top - second.top) < 1,
         separated: second.left - first.right >= 8,

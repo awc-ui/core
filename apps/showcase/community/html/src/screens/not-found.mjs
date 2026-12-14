@@ -28,11 +28,11 @@ export function notFoundScreen(t, locale) {
            here: on this build a navigation is a page load, so the thing that
            navigates should be the thing browsers navigate with. -->
       <div class="row">
-        <md-button${attrs({
+        <awc-button${attrs({
           variant: 'tonal',
           icon: 'arrow_back',
           href: localeHref(locale, route.feed()),
-        })}>${t('community.nav.feed')}</md-button>
+        })}>${t('community.nav.feed')}</awc-button>
       </div>`,
   });
 }

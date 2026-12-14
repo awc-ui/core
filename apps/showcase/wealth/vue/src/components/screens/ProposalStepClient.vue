@@ -76,7 +76,7 @@ const timeListeners = {
 /*
  * ONE delegated listener for the radio group: the radios' `mdChange` bubbles
  * and is composed, and a composed event retargets to the shadow HOST — so
- * `event.target` is the `md-radio` itself.
+ * `event.target` is the `awc-radio` itself.
  */
 const typeListeners = {
   mdChange(event: Event) {
@@ -87,7 +87,7 @@ const typeListeners = {
 </script>
 
 <template>
-  <md-step
+  <awc-step
     :label="c('wealth.proposal.step.client')"
     :description="c('wealth.proposal.step.clientHint')"
     editable
@@ -99,7 +99,7 @@ const typeListeners = {
         <!-- No `value` binding at all: the field owns its text, and writing
              state back into it on every keystroke would reformat under the
              caret. -->
-        <md-text-field
+        <awc-text-field
           v-awc="{ on: titleListeners }"
           variant="outlined"
           name="proposalTitle"
@@ -110,9 +110,9 @@ const typeListeners = {
           reserve-supporting-space
           :max-length="80"
           required
-        ></md-text-field>
+        ></awc-text-field>
 
-        <md-select
+        <awc-select
           v-awc="{ on: householdListeners }"
           variant="outlined"
           name="householdId"
@@ -126,21 +126,21 @@ const typeListeners = {
           full-width
           required
         >
-          <md-select-option
+          <awc-select-option
             v-for="option in households"
             :key="option.id"
             :value="option.id"
             :label="option.name"
             :supporting-text="c(option.segmentKey)"
-          ></md-select-option>
-        </md-select>
+          ></awc-select-option>
+        </awc-select>
       </div>
 
       <div class="grid-2">
         <!-- Re-keyed on the household: the option list AND the default signer
              both move, and a remount is what lets the new default reach the
              element as an initial value rather than as a write. -->
-        <md-select
+        <awc-select
           :key="`client-${householdId}`"
           v-awc="{ on: clientListeners }"
           variant="outlined"
@@ -156,16 +156,16 @@ const typeListeners = {
           full-width
           required
         >
-          <md-select-option
+          <awc-select-option
             v-for="member in clients"
             :key="member.id"
             :value="member.id"
             :label="member.name"
             :supporting-text="c(member.roleKey)"
-          ></md-select-option>
-        </md-select>
+          ></awc-select-option>
+        </awc-select>
 
-        <md-select
+        <awc-select
           :key="`goal-${householdId}`"
           v-awc="{ on: goalListeners }"
           variant="outlined"
@@ -179,19 +179,19 @@ const typeListeners = {
           clearable
           full-width
         >
-          <md-select-option
+          <awc-select-option
             v-for="goal in goals"
             :key="goal.id"
             :value="goal.id"
             :label="c(goal.typeKey)"
             :supporting-text="c('wealth.goal.monthsRemaining', { count: goal.monthsRemaining })"
-          ></md-select-option>
-        </md-select>
+          ></awc-select-option>
+        </awc-select>
       </div>
 
       <!--
         Five mutually exclusive options, all visible — §5.3 puts that on
-        `md-radio`, not on a select. `md-radio` has no slot, so each one is
+        `awc-radio`, not on a select. `awc-radio` has no slot, so each one is
         wrapped in a native `<label>` (which names it and enlarges the hit
         target), and the GROUP's name comes from a wrapper, because the
         component cannot supply it.
@@ -207,20 +207,20 @@ const typeListeners = {
         </p>
         <div class="row">
           <label v-for="option in PROPOSAL_TYPES" :key="option" class="row" style="cursor: pointer">
-            <md-radio
+            <awc-radio
               name="proposalType"
               :value="option"
               :checked="option === type"
               required
               :value-missing-label="c('wealth.proposal.error.step1')"
-            ></md-radio>
+            ></awc-radio>
             <span>{{ c(`wealth.proposalType.${option}`) }}</span>
           </label>
         </div>
       </div>
 
       <div class="grid-2">
-        <md-date-picker
+        <awc-date-picker
           :key="`date-${householdId}`"
           v-awc="{ on: dateListeners }"
           name="reviewDate"
@@ -236,12 +236,12 @@ const typeListeners = {
           clearable
           required
           v-bind="datePickerLabels(c)"
-        ></md-date-picker>
+        ></awc-date-picker>
 
         <!-- Its own `error` / `error-text` / `reserve-supporting-space`, the
              same three the date picker beside it uses, so a message appears in
              the line the hint already occupied and nothing moves. -->
-        <md-time-picker
+        <awc-time-picker
           v-awc="{ on: timeListeners }"
           name="reviewTime"
           :label="c('wealth.proposal.field.reviewTime')"
@@ -257,8 +257,8 @@ const typeListeners = {
           responsive
           required
           v-bind="timePickerLabels(c)"
-        ></md-time-picker>
+        ></awc-time-picker>
       </div>
     </div>
-  </md-step>
+  </awc-step>
 </template>

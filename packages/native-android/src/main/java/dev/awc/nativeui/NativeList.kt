@@ -49,7 +49,7 @@ import kotlin.math.roundToInt
 
 // MARK: Rows, registry and the list runtime
 
-/** One md-list-item as its owner sees it (identity survives recomposition). */
+/** One awc-list-item as its owner sees it (identity survives recomposition). */
 @Stable internal class NativeListRow {
     var props by mutableStateOf<Props>(emptyMap())
     var y=Float.NaN;var h=0f
@@ -94,7 +94,7 @@ import kotlin.math.roundToInt
     }
     val placed get()=order.isNotEmpty() && order.none { it.y.isNaN() }
 }
-/** Roving focus, selection and disclosure owned by one md-list. */
+/** Roving focus, selection and disclosure owned by one awc-list. */
 @Stable internal class NativeListOwner {
     val registry=NativeListRegistry()
     var props by mutableStateOf<Props>(emptyMap())
@@ -212,12 +212,12 @@ import kotlin.math.roundToInt
         if(selectionMode=="single-select") { siblings.forEach { if(it!==child) it.selected=false };child.selected=true } else child.selected=!child.selected
         send("mdSelect",mapOf("index" to index,"childIndex" to siblings.indexOf(child).coerceAtLeast(0),"expanded" to parent.expanded,"value" to child.label,
             "selected" to child.selected,"item" to child.id))
-        // The parent row re-emits the child's selection as mdItemSelect (source: md-list-item handleChildItemClick).
+        // The parent row re-emits the child's selection as mdItemSelect (source: awc-list-item handleChildItemClick).
         parent.itemEvent("mdItemSelect",mapOf("index" to siblings.indexOf(child).coerceAtLeast(0),"value" to child.label,"selected" to child.selected,"item" to child.id))
     }
     fun move(key:String,from:NativeListRow):Boolean {
         val rows=focusableRows;if(rows.isEmpty()) return false
-        // md-list handleKeyDown: from a row that is not a stop (an expandable-only row's caret) ArrowDown goes to the first stop
+        // awc-list handleKeyDown: from a row that is not a stop (an expandable-only row's caret) ArrowDown goes to the first stop
         // and ArrowUp to the last.
         val at=rows.indexOf(from)
         val target=when(key) { "ArrowDown"->rows[(at+1)%rows.size];"ArrowUp"->rows[if(at>0) at-1 else rows.size-1];"Home"->rows[0];"End"->rows[rows.size-1];else->return false }
@@ -266,7 +266,7 @@ internal val LocalNativeListItemResolved=staticCompositionLocalOf<AWCListItemApp
     Box(modifier.size((a.leadingVideoWidth ?: 100.0).dp,(a.leadingVideoHeight ?: 56.0).dp).clip(AWCCornerShape.uniform(a.leadingVideoShape ?: 8.0)),content=content)
 }
 
-// MARK: md-list
+// MARK: awc-list
 
 internal data class NativeListModel(val p:Props) {
     val listStyle=if(p.str("listStyle")=="segmented") "segmented" else "standard"
@@ -346,7 +346,7 @@ internal data class NativeListModel(val p:Props) {
 }
 private fun Modifier.background(color:Color,shape:Shape)=drawBehind { if(color.alpha>0f) drawOutline(shape.createOutline(size,layoutDirection,this),color) }
 
-// MARK: md-list-item
+// MARK: awc-list-item
 
 private val ListRoboto=FontFamily(Font(R.font.awc_roboto_regular,FontWeight.Normal),Font(R.font.awc_roboto_medium,FontWeight.Medium),Font(R.font.awc_roboto_bold,FontWeight.Bold))
 internal fun listTextStyle(size:Double,lineHeight:Double,weight:Int,tracking:Double,color:Color,family:String?=null):TextStyle {
@@ -360,8 +360,8 @@ internal fun listTextStyle(size:Double,lineHeight:Double,weight:Int,tracking:Dou
 }
 /** Clipped headline / supporting text (the source's scroll vs client size check on each text span). */
 @Stable internal class NativeListTruncation { var headline by mutableStateOf(false);var supporting by mutableStateOf(false) }
-/** The source wraps the headline and supporting text in a stable md-tooltip enabled only while the text is clipped;
- *  the shared md-tooltip renderer supplies the popup, delays and description (inside an AWCTooltipScope). */
+/** The source wraps the headline and supporting text in a stable awc-tooltip enabled only while the text is clipped;
+ *  the shared awc-tooltip renderer supplies the popup, delays and description (inside an AWCTooltipScope). */
 @Composable private fun ListTruncationTooltip(text:String,enabled:Boolean,content:@Composable ()->Unit) {
     if(LocalNativeTooltipRegistry.current==null) { content();return }
     CompositionLocalProvider(LocalAWCSlots provides null,LocalAWCInspection provides null,LocalAWCTooltipController provides null) {
@@ -562,7 +562,7 @@ private data class ListTargets(val corners:List<Double>,val layer:Double,val act
     val layerColor=statusDotColor(parts[AWCListItemPart.StateLayer]?.backgroundColor ?: style.stateLayerColor)
     val rowFocused=row.focused
     val itemSemantics=Modifier.semantics(mergeDescendants=style.focusable) {
-        // md-list-item.tsx roles: a selection row is an `option` with aria-selected (a radio button in a single-select
+        // awc-list-item.tsx roles: a selection row is an `option` with aria-selected (a radio button in a single-select
         // listbox, a checkbox in a multi-select one); a button/link row in a menu is a `menuitem` (a button here);
         // otherwise the primary action is a button. The row's index in its set is the collection item index.
         if(style.inSelection && style.participates) {
@@ -578,9 +578,9 @@ private data class ListTargets(val corners:List<Double>,val layer:Double,val act
     }
     val focusWithin=remember { NativeListFocusWithin() }
     /** Source handleFocus: focus entering a row hosted directly by a list (not an expanded-content child) asks for roving activation. */
-    // md-list answers by making a roving row its active row (mdActivate first); the row's own focus has activated it already.
+    // awc-list answers by making a roving row its active row (mdActivate first); the row's own focus has activated it already.
     fun requestActivation(caret:Boolean=false) { if(owner!=null && panelScope==null && style.interactive) { if(caret && style.rovingFocusable) owner?.activate(row);emitItem("mdRequestActivation",null) } }
-    /** md-list-item handleKeyDown (the host's handler, for the row and for its caret) and md-list's roving keys. */
+    /** awc-list-item handleKeyDown (the host's handler, for the row and for its caret) and awc-list's roving keys. */
     fun hostKey(e:androidx.compose.ui.input.key.KeyEvent,caret:Boolean):Boolean {
             noteInput(e.nativeKeyEvent.eventTime,key=true)
             val key=when(e.key) { Key.DirectionDown->"ArrowDown";Key.DirectionUp->"ArrowUp";Key.MoveHome->"Home";Key.MoveEnd->"End";Key.DirectionRight->"ArrowRight";Key.DirectionLeft->"ArrowLeft"
@@ -593,7 +593,7 @@ private data class ListTargets(val corners:List<Double>,val layer:Double,val act
             }
             if(e.isAltPressed || e.isCtrlPressed || e.isMetaPressed) return false
             return when {
-                // The caret: md-icon-button activates, then the host's handler clicks the host (Chrome: mdExpand, mdExpand, mdClick).
+                // The caret: awc-icon-button activates, then the host's handler clicks the host (Chrome: mdExpand, mdExpand, mdClick).
                 caret && (key=="Enter" || key==" ")->{ if(style.interactive && !style.disabledClass) { toggleExpanded();keyboardActivate() };true }
                 key=="Enter" || key==" "->{ keyboardActivate();true }
                 model.expandable && !style.disabledClass && key=="ArrowRight" && !expanded->{ toggleExpanded();true }
@@ -640,7 +640,7 @@ private data class ListTargets(val corners:List<Double>,val layer:Double,val act
         .zIndex(if(ring || dragged || tracks.lift.presented(tracks.frame)>0) 1f else 0f)
         .graphicsLayer { translationY=(if(panelScope==null && owner!=null) owner.displayOffset(row) else 0f)+(if(dragged) owner!!.dragDelta else tracks.shift.presented(tracks.frame).toFloat()) }
         .accordionShadow(liftShape,{ val t=tracks.lift.presented(tracks.frame);if(t<=0) emptyList() else elevation.map { NativeShadowLayer(it.x*t,it.y*t,it.blur*t,it.spread*t,it.color.copy(alpha=it.color.alpha*t.toFloat()),it.inset) } },false)
-        .then(if(inspect!=null && (listInspect!=null || panelInspect!=null)) Modifier.inspectAWCNode(inspect,"","md-list-item") else Modifier)
+        .then(if(inspect!=null && (listInspect!=null || panelInspect!=null)) Modifier.inspectAWCNode(inspect,"","awc-list-item") else Modifier)
         .drawBehind {
             val t=tracks.frame;val shape=shapeOf(t)
             val outline=shape.createOutline(size,layoutDirection,this)
@@ -708,7 +708,7 @@ private data class ListTargets(val corners:List<Double>,val layer:Double,val act
                 if(up!=null) latestClick.value()
             } }
             .then(parts[AWCListItemPart.Row]?.backgroundColor?.let { Modifier.background(statusDotColor(it),RectangleShape) } ?: Modifier)
-            // Source paint order: the row's in-flow content, then the positioned md-ripple and state layer, then the
+            // Source paint order: the row's in-flow content, then the positioned awc-ripple and state layer, then the
             // positioned image-wrap and caret host above them (the layer leaves the image and the open caret uncovered).
             .drawWithContent { drawContent()
                 // ::part(state-layer) opacity replaces the state opacity (the element exists on interactive rows).
@@ -717,11 +717,11 @@ private data class ListTargets(val corners:List<Double>,val layer:Double,val act
                     val holes=Path().apply { geometry.image?.let { addRoundRect(RoundRect(it,CornerRadius((style.imageShape*density).toFloat()))) }
                         if(model.expandable && expanded) geometry.caret?.let { addOval(it) } }
                     clipPath(holes,ClipOp.Difference) { drawRect(layerColor.copy(alpha=layerColor.alpha*o.toFloat())) } } } }
-            // md-ripple paints currentColor (the row's label colour).
+            // awc-ripple paints currentColor (the row's label colour).
             .then(nativeSourceRipple(interactions,statusDotColor(style.labelColor),style.interactive && !style.disabledClass && !dragged))
             .then(parts[AWCListItemPart.Row]?.let { pr-> if(pr.borderColor!=null && (pr.borderWidth ?: 0.0)>0) Modifier.drawBehind {
                 val w=(pr.borderWidth!!*density).toFloat();drawRect(statusDotColor(pr.borderColor),Offset(w/2,w/2),Size(size.width-w,size.height-w),style=Stroke(w)) } else null } ?: Modifier)
-            // md-list-item.css row cursor: interactive pointer; text rows outside selection/expansion default; [soft-disabled]
+            // awc-list-item.css row cursor: interactive pointer; text rows outside selection/expansion default; [soft-disabled]
             // default; otherwise the row inherits the host (`--disabled` default).
             .awcCursor(awcCursorCascade(AWCCursorRule(style.interactive,3,1,AWCCursorStyle.Pointer),
                 AWCCursorRule(model.type=="text" && !style.participates && !model.expandable,5,2,AWCCursorStyle.Default),
@@ -800,7 +800,7 @@ private fun NativeListRowGeometry.place(c:LayoutCoordinates):androidx.compose.ui
     }
 }
 
-/** md-list-item `::part()` paint declarations (md-list.md "Parts"): `backgroundColor` fills the part's box in its corner shape,
+/** awc-list-item `::part()` paint declarations (awc-list.md "Parts"): `backgroundColor` fills the part's box in its corner shape,
  *  `cornerShape` also clips the parts the source clips, `opacity` fades the part with its content (`fades=false` where the
  *  part's own opacity track applies it). Text and glyph parts take `color` where they draw. */
 internal fun Modifier.listPartPaint(v:AWCAccordionPartAppearance?,clips:Boolean=false,fades:Boolean=true):Modifier {
@@ -830,13 +830,13 @@ internal fun listImageUndecodable(source:String):Boolean=source.startsWith("data
 }
 @Composable private fun Avatar(s:NativeListItemStyle,model:NativeListItemModel,a:AWCListItemAppearance,parts:Map<AWCListItemPart,AWCAccordionPartAppearance>,inspect:AWCInspectionContext?) {
     val size=a.leadingAvatarSize ?: 40.0;val pa=parts[AWCListItemPart.Avatar]
-    // ::part(avatar) is md-avatar's host: its background and corner shape (which clips, overflow hidden) win over the avatar tokens.
+    // ::part(avatar) is awc-avatar's host: its background and corner shape (which clips, overflow hidden) win over the avatar tokens.
     val shape:androidx.compose.ui.graphics.Shape=pa?.cornerShape ?: AWCCornerShape.uniform(minOf(a.leadingAvatarShape ?: 9999.0,size/2))
     val label=statusDotColor(a.leadingAvatarLabelColor ?: s.color("on-primary-container","#21005D"))
     val initials=if(model.leadingAvatarLabel.isNotEmpty()) model.leadingAvatarLabel.take(2).uppercase() else {
         val words=model.leadingAvatarName.split(" ").filter { it.isNotEmpty() }
         if(words.size>1) (words.first().take(1)+words.last().take(1)).uppercase() else (words.firstOrNull()?.take(1) ?: "").uppercase() }
-    // md-avatar's modes: the image, else (none or a failed one) the initials, else the person icon. A decoded image has no
+    // awc-avatar's modes: the image, else (none or a failed one) the initials, else the person icon. A decoded image has no
     // container fill (md-avatar--mode-image).
     val undecodable=remember(model.leadingAvatar) { listImageUndecodable(model.leadingAvatar) }
     val showsImage=model.leadingAvatar.isNotEmpty() && !undecodable
@@ -943,12 +943,12 @@ internal fun listImageUndecodable(source:String):Boolean=source.startsWith("data
                 val c=e.changes.firstOrNull() ?: continue;if(c.type!=androidx.compose.ui.input.pointer.PointerType.Mouse && e.type!=PointerEventType.Exit) continue
                 val p=c.position;val inside=e.type!=PointerEventType.Exit && p.x>=0 && p.y>=0 && p.x<box.width && p.y<box.height;if(hover!=inside) hover=inside } } }
             .drawBehind { if(open) drawCircle(fill)
-                // md-icon-button's own state layer (ink): pressed 0.10, focus-visible 0.12, hover 0.08.
+                // awc-icon-button's own state layer (ink): pressed 0.10, focus-visible 0.12, hover 0.08.
                 // ::part(expand-button-state-layer): its opacity replaces the state opacity.
                 val psl=parts[AWCListItemPart.ExpandButtonStateLayer]
                 val layer=psl?.opacity?.toFloat() ?: if(s.disabledClass) 0f else if(pressing) .1f else if(focused && keyFocus) .12f else if(hover) .08f else 0f
                 if(layer>0) { val c=psl?.backgroundColor?.let(::statusDotColor) ?: inkColor;drawCircle(c.copy(alpha=c.alpha*layer)) }
-                // md-icon-button :focus-visible: a 3px secondary outline offset by 2px.
+                // awc-icon-button :focus-visible: a 3px secondary outline offset by 2px.
                 if(focused && keyFocus) {
                     drawCircle(ringColor,radius=this.size.minDimension/2+3.5.dp.toPx(),style=androidx.compose.ui.graphics.drawscope.Stroke(3.dp.toPx())) } }
             .pointerInput(s.disabledClass) { awaitEachGesture { val d=awaitFirstDown();d.consume();pressing=true

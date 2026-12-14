@@ -23,7 +23,7 @@ public sealed class MdDividerTests : BunitContext
 
         var divider = Render<MdDivider>();
         var shell = divider.Find("awc-shell");
-        Assert.Equal("md-divider", shell.GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-divider", shell.GetAttribute("data-awc-kind"));
         var attachId = shell.GetAttribute("data-awc-attach");
         Assert.NotEmpty(attachId!);
 

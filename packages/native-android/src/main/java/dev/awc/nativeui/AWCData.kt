@@ -19,8 +19,8 @@ import kotlin.math.*
 private data class ChartSeries(val label: String, val values: List<Float?>, val color: Color)
 @Composable internal fun ChartComponent(tag: String, p: Props, emit: EventSink) {
     val palette = listOf(MaterialTheme.colorScheme.primary, MaterialTheme.colorScheme.tertiary, MaterialTheme.colorScheme.secondary, Color(0xffe09424), Color(0xff2d9973))
-    val pie = tag == "md-pie-chart"
-    val spark = tag == "md-sparkline"
+    val pie = tag == "awc-pie-chart"
+    val spark = tag == "awc-sparkline"
     val series = if(pie || spark) listOf(ChartSeries(p.label(), p.list("data").map { item -> if(item is Number) item.toFloat() else awcMap(item).num("value", Float.NaN).takeIf { it.isFinite() } }, palette[0])) else p.list("series").mapIndexed { index, item ->
         val series = awcMap(item)
         ChartSeries(series.str("label", series.str("id", "Series ${index + 1}")), series.list("data").map { point -> when(point) { is Number -> point.toFloat(); is List<*> -> (point.lastOrNull() as? Number)?.toFloat(); is Map<*, *> -> (point["y"] as? Number)?.toFloat(); else -> null } }, awcColor(series.str("color"), palette[index % palette.size]))
@@ -43,7 +43,7 @@ private data class ChartSeries(val label: String, val values: List<Float?>, val 
         if(values.isEmpty()) { Text(p.str("labelEmpty", "No data")); return@Column }
         Canvas(Modifier.fillMaxWidth().height(p.num("heightProp", if(spark) 72f else 200f).coerceIn(48f, 600f).dp).semantics { contentDescription = p.str("summary", summaries) }.pointerInput(series, tag) {
             detectTapGestures { point ->
-                var index = if(tag == "md-bar-chart" || (spark && p.str("variant") == "bar")) (point.x / size.width * count).toInt() else (point.x / size.width * (count - 1)).roundToInt()
+                var index = if(tag == "awc-bar-chart" || (spark && p.str("variant") == "bar")) (point.x / size.width * count).toInt() else (point.x / size.width * (count - 1)).roundToInt()
                 index = index.coerceIn(0, (count - 1).coerceAtLeast(0))
                 var seriesIndex = visible.indices.minByOrNull { i -> val v = visible[i].values.getOrNull(index) ?: minimum; abs(point.y - (size.height - 4f - (v - minimum) / span * (size.height - 8f))) } ?: 0
                 if(pie) {
@@ -59,7 +59,7 @@ private data class ChartSeries(val label: String, val values: List<Float?>, val 
                 val y = visible.getOrNull(seriesIndex)?.values?.getOrNull(index)
                 val pointLabel = if(pie) awcMap(p.list("data").getOrNull(index)).str("label", "${index + 1}") else axis.getOrNull(index) ?: "${index + 1}"
                 selected = "$pointLabel: $y"
-                emit(when { pie -> "mdSliceClick"; spark -> "mdSparkClick"; tag == "md-bar-chart" -> "mdBarClick"; tag == "md-area-chart" -> "mdAreaClick"; else -> "mdMarkerClick" }, mapOf("dataIndex" to index, "seriesIndex" to seriesIndex, "value" to y, "label" to pointLabel))
+                emit(when { pie -> "mdSliceClick"; spark -> "mdSparkClick"; tag == "awc-bar-chart" -> "mdBarClick"; tag == "awc-area-chart" -> "mdAreaClick"; else -> "mdMarkerClick" }, mapOf("dataIndex" to index, "seriesIndex" to seriesIndex, "value" to y, "label" to pointLabel))
             }
         }) {
             val bottom = size.height - 4f
@@ -72,7 +72,7 @@ private data class ChartSeries(val label: String, val values: List<Float?>, val 
                 var angle = p.num("startAngle", 0f)
                 values.forEachIndexed { index, value -> val sweep = value.coerceAtLeast(0f) / total * (p.num("endAngle", 360f) - p.num("startAngle", 0f)).coerceIn(1f, 360f); drawArc(palette[index % palette.size], angle, sweep, useCenter = p.num("innerRadius") <= 0f, topLeft = topLeft, size = Size(diameter, diameter), style = if(p.num("innerRadius") > 0f) Stroke(diameter * .2f) else androidx.compose.ui.graphics.drawscope.Fill); angle += sweep }
             } else visible.forEachIndexed { seriesIndex, s ->
-                val bar = tag == "md-bar-chart" || (spark && p.str("variant") == "bar")
+                val bar = tag == "awc-bar-chart" || (spark && p.str("variant") == "bar")
                 if(bar) s.values.forEachIndexed { index, value -> if(value != null) {
                     val group = size.width / count.coerceAtLeast(1)
                     val width = group * .8f / visible.size.coerceAtLeast(1)
@@ -82,7 +82,7 @@ private data class ChartSeries(val label: String, val values: List<Float?>, val 
                 } }
                 else {
                     val path = Path(); var started = false
-                    val area = tag == "md-area-chart" || p.bool("area") || (spark && p.str("variant") == "area")
+                    val area = tag == "awc-area-chart" || p.bool("area") || (spark && p.str("variant") == "area")
                     s.values.forEachIndexed { index, value ->
                         if(value == null) { if(!p.bool("connectNulls")) started = false }
                         else { val x = if(count <= 1) size.width / 2 else index * size.width / (count - 1); if(!started) { path.moveTo(x, y(value)); started = true } else path.lineTo(x, y(value)); if(p.bool("showMarks")) drawCircle(s.color, p.num("markSize", 4f), Offset(x, y(value))) }
@@ -155,7 +155,7 @@ private data class ChartSeries(val label: String, val values: List<Float?>, val 
                 emit("mdSelectionChange", mapOf("node" to node, "selectedIds" to selected.toList()))
             }.semantics { this.selected = id in selected; stateDescription = if(open) "Expanded" else "Collapsed" }) {
                 Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    AWCComponent("md-avatar", mapOf("name" to node.str("name"), "initials" to node["avatarInitials"]))
+                    AWCComponent("awc-avatar", mapOf("name" to node.str("name"), "initials" to node["avatarInitials"]))
                     Column(Modifier.padding(start = 12.dp).weight(1f)) { Text(node.str("name"), style = MaterialTheme.typography.titleSmall); if(node.str("title").isNotBlank()) Text(node.str("title"), style = MaterialTheme.typography.bodySmall) }
                     if(children.isNotEmpty() && p.bool("collapsible", true)) IconButton(onClick = { expanded[id] = !open; emit("mdNodeToggle", mapOf("node" to node, "expanded" to !open)) }) { Glyph(if(open) "expand_less" else "expand_more", p.str(if(open) "collapseLabel" else "expandLabel", if(open) "Collapse" else "Expand")) }
                 }

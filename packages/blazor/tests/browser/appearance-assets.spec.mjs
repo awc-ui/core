@@ -18,8 +18,8 @@ for (const delayedStyles of [false, true]) {
   scenario(`the WebAssembly lab keeps the TextField width from first display through attachment${delayedStyles ? ' with delayed application stylesheet' : ''}`, engines,
     async ({ browser }, testInfo) => {
       const page = await browser.newPage({ baseURL: testInfo.project.use.baseURL, viewport: { width: 820, height: 900 } });
-      const directField = '.control-space > awc-shell > md-text-field';
-      const shell = page.locator('.control-space > awc-shell[data-awc-kind="md-text-field"]');
+      const directField = '.control-space > awc-shell > awc-text-field';
+      const shell = page.locator('.control-space > awc-shell[data-awc-kind="awc-text-field"]');
       let enableBlazor;
       let enableStyles;
       let held = false;
@@ -119,7 +119,7 @@ for (const delayedStyles of [false, true]) {
         expect(samples[0].attached).toBe(false);
         expect(samples.at(-1).width).toBeCloseTo(450, 0);
         expect(Math.max(...samples.map(frame => frame.width)) - Math.min(...samples.map(frame => frame.width))).toBeLessThan(1);
-        const input = shell.locator('md-text-field input');
+        const input = shell.locator('awc-text-field input');
         await expect(input).toHaveValue('Hello from SSR');
         await input.fill('Same width after activation');
         await expect(page.getByTestId('text-model')).toHaveText('Same width after activation');
@@ -147,7 +147,7 @@ scenario('held stylesheet exposes measured initial recovery frames', engines, as
       let continued = true;
       function frame(time) {
         const shell = document.querySelector('#md-text-field-binding-lab awc-shell');
-        const host = shell?.querySelector('md-text-field');
+        const host = shell?.querySelector('awc-text-field');
         if (host && host.getClientRects().length && getComputedStyle(host).visibility === 'visible') {
           const marker = shell.querySelector('[data-awc-appearance]');
           const editor = host.shadowRoot?.querySelector('input,textarea');
@@ -173,7 +173,7 @@ scenario('held stylesheet exposes measured initial recovery frames', engines, as
     await expect(notice.getByRole('status')).toBeVisible();
     await expect.poll(() => page.evaluate(() => window.awcAppearanceFrames.some(frame => frame.phase === 'slow' && !frame.styled))).toBe(true);
     await expect(page.getByTestId('text-model')).toHaveText('Initial display name');
-    const host = shell.locator('md-text-field');
+    const host = shell.locator('awc-text-field');
     const retained = await host.elementHandle();
 
     unblock();
@@ -201,7 +201,7 @@ scenario('a stylesheet that stalls after attachment retries without remounting o
   const page = await context.newPage();
   const shell = page.locator('#md-text-field-binding-lab awc-shell');
   const notice = shell.locator('[data-awc-appearance]');
-  const input = shell.locator('md-text-field input');
+  const input = shell.locator('awc-text-field input');
   let fail;
   let requests = 0;
   let retrying = false;
@@ -257,7 +257,7 @@ scenario('optional icon font waits for glyph demand and retries without remounti
   const page = await context.newPage();
   const shell = page.getByTestId('first-field').locator('awc-shell');
   const notice = shell.locator('[data-awc-appearance]');
-  const input = shell.locator('md-text-field input');
+  const input = shell.locator('awc-text-field input');
   let fail;
   let requests = 0;
   try {

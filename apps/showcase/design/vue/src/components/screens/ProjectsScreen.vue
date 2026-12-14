@@ -159,12 +159,12 @@ const { document } = globalThis;
           }}
         </p>
         <div class="pictor-hero__actions">
-          <md-button
+          <awc-button
             variant="filled"
             icon="draw"
             @click="() => router.push(route.editor())"
-            >{{ t("Enter the studio") }}</md-button
-          ><md-button
+            >{{ t("Enter the studio") }}</awc-button
+          ><awc-button
             variant="text"
             icon="auto_awesome"
             @click="
@@ -173,7 +173,7 @@ const { document } = globalThis;
                   .getElementById('pictor-templates')
                   ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
             "
-            >{{ t("Start with a spark") }}</md-button
+            >{{ t("Start with a spark") }}</awc-button
           >
         </div>
         <div class="pictor-hero__facts">
@@ -293,7 +293,7 @@ const { document } = globalThis;
         ></ChoiceTabs>
       </div>
       <div class="pictor-filterbar">
-        <md-button-group
+        <awc-button-group
           variant="connected"
           selection-mode="single-select"
           required
@@ -307,26 +307,26 @@ const { document } = globalThis;
             },
           }"
         >
-          <md-button
+          <awc-button
             value="all"
             variant="tonal"
             v-awc="{ props: { selected: filter === 'all' }, on: {} }"
-            >{{ t("All files") }}</md-button
+            >{{ t("All files") }}</awc-button
           >
-          <md-button
+          <awc-button
             value="favorites"
             icon="star"
             variant="tonal"
             v-awc="{ props: { selected: filter === 'favorites' }, on: {} }"
-            >{{ t("Starred") }}</md-button
+            >{{ t("Starred") }}</awc-button
           >
-          <md-button
+          <awc-button
             value="shared"
             icon="group"
             variant="tonal"
             v-awc="{ props: { selected: filter === 'shared' }, on: {} }"
-            >{{ t("Shared") }}</md-button
-          > </md-button-group
+            >{{ t("Shared") }}</awc-button
+          > </awc-button-group
         ><TextControl
           :live="true"
           :label="t('Search files')"
@@ -348,7 +348,7 @@ const { document } = globalThis;
       <template v-if="files.length"
         ><div class="pictor-file-grid" :data-view="view">
           <template v-for="file in files" :key="file.id"
-            ><md-card class="pictor-file-card" variant="outlined"
+            ><awc-card class="pictor-file-card" variant="outlined"
               ><Link
                 :href="route.file(file.id)"
                 class="pictor-file-preview"
@@ -375,7 +375,7 @@ const { document } = globalThis;
                     · {{ doc.layersForFile(file.id).length }}
                     {{ t("layers") }}</span
                   ></Link
-                ><md-icon-button
+                ><awc-icon-button
                   :aria-label="`${favorites.includes(file.id) ? t('Unstar') : t('Star')} ${file.name}`"
                   @click="() => toggleFavorite(file.id)"
                   v-awc="{
@@ -386,19 +386,19 @@ const { document } = globalThis;
                     },
                     on: {},
                   }"
-                ></md-icon-button>
+                ></awc-icon-button>
               </div>
               <div class="pictor-file-footer">
-                <md-chip
+                <awc-chip
                   v-awc="{ props: { label: t(file.stateKey) }, on: {} }"
-                ></md-chip
+                ></awc-chip
                 ><span
                   ><span class="material-symbols-outlined" aria-hidden="true"
                     >group</span
                   >
                   {{ file.editorHandles.length }}</span
                 >
-              </div></md-card
+              </div></awc-card
             ></template
           >
         </div></template
@@ -411,7 +411,7 @@ const { document } = globalThis;
           <p>
             {{ t("Try another search or star a design to collect it here.") }}
           </p>
-          <md-button
+          <awc-button
             variant="text"
             @click="
               () => {
@@ -419,7 +419,7 @@ const { document } = globalThis;
                 setFilter('all');
               }
             "
-            >{{ t("Show all files") }}</md-button
+            >{{ t("Show all files") }}</awc-button
           >
         </div></template
       >
@@ -448,10 +448,10 @@ const { document } = globalThis;
         </p></template
       ><template v-else></template>
       <template #actions
-        ><md-button variant="text" @click="() => setTemplate(null)">{{
+        ><awc-button variant="text" @click="() => setTemplate(null)">{{
           t("Keep exploring")
-        }}</md-button
-        ><md-button
+        }}</awc-button
+        ><awc-button
           variant="filled"
           icon="auto_awesome"
           @click="
@@ -463,16 +463,16 @@ const { document } = globalThis;
               }
             }
           "
-          >{{ t("Make it yours") }}</md-button
+          >{{ t("Make it yours") }}</awc-button
         ></template
       ></StudioDialog
     >
     <template #aside
-      ><md-button
+      ><awc-button
         variant="tonal"
         icon="arrow_outward"
         @click="() => router.push(route.editor())"
-        >{{ t("Resume designing") }}</md-button
+        >{{ t("Resume designing") }}</awc-button
       ></template
     ></Screen
   >

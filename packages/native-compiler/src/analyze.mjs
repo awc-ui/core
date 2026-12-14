@@ -85,7 +85,7 @@ export function analyzeSource(source, fileName, manifest = {}) {
   const cls = file.statements.find(s => ts.isClassDeclaration(s) && decorator(s, 'Component'));
   if (!cls) throw new Error(`${fileName}: no @Component class`);
   const config = options(cls, 'Component');
-  if (!/^md-[a-z0-9-]+$/.test(config.tag)) throw new Error(`${fileName}: invalid component tag`);
+  if (!/^awc-[a-z0-9-]+$/.test(config.tag)) throw new Error(`${fileName}: invalid component tag`);
   const diagnostics = [];
   const seen = new Set();
   const diagnose = (code, message, node, severity = 'warning') => {

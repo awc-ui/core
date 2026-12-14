@@ -1,5 +1,5 @@
 const cases = [...document.querySelectorAll('[data-case]')];
-const hosts = cases.map(row => row.querySelector('md-checkbox'));
+const hosts = cases.map(row => row.querySelector('awc-checkbox'));
 const state = window.run = { samples: [], effects: [], shifts: [], violations: [], changes: 0 };
 const frame = () => new Promise(resolve => requestAnimationFrame(resolve));
 const pending = 'data-awc-browser-pending';
@@ -74,7 +74,7 @@ async function reveal() {
   }
   await frame(); await frame(); await frame();
   state.finished = true;
-  state.sameHosts = hosts.every((host, index) => host === cases[index].querySelector('md-checkbox'));
+  state.sameHosts = hosts.every((host, index) => host === cases[index].querySelector('awc-checkbox'));
 }
 
 state.attach = async () => {
@@ -82,7 +82,7 @@ state.attach = async () => {
   await reveal();
 };
 state.upgrade = async () => {
-  await import('/dist/components/md-checkbox.js');
+  await import('/dist/components/awc-checkbox.js');
   while (hosts.some(host => !host.classList.contains('hydrated') || !host.hasAttribute('data-awc-motion-ready'))) await frame();
   stages.motion = await import('/interaction-motion.mjs');
   state.upgraded = true;

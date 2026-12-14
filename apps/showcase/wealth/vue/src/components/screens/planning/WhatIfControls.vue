@@ -3,7 +3,7 @@
 
   A component rather than a template chunk because the SAME stack renders in
   exactly ONE of two mounted places — inline in the projection panel on wide
-  layouts, inside the `md-bottom-sheet` on compact ones (see `useCompact` in
+  layouts, inside the `awc-bottom-sheet` on compact ones (see `useCompact` in
   parts.ts for why never both). The screen owns every value and handler; this
   file is layout.
 -->

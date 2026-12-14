@@ -53,7 +53,7 @@ const tile = (
   const shape = opts.shape ?? 'circle';
   return html`
     <span style="position: relative; display: inline-flex;">
-      <md-avatar size="${size}" shape="${shape}"></md-avatar>
+      <awc-avatar size="${size}" shape="${shape}"></awc-avatar>
       ${children}
     </span>
   `;
@@ -64,7 +64,7 @@ const tile = (
    ═══════════════════════════════════════════════════════════════════════════ */
 const meta: Meta = {
   title: 'Communication/Status Dot',
-  component: 'md-status-dot',
+  component: 'awc-status-dot',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -74,7 +74,7 @@ const meta: Meta = {
           'Material Design 3 **presence indicator** — a small absolutely-positioned ' +
           'dot that anchors to any `position: relative` parent (avatar, chip, ' +
           'list-item, profile button) to surface user state. It complements ' +
-          '`md-badge` (which handles top-corner unread counts) — `md-status-dot` ' +
+          '`awc-badge` (which handles top-corner unread counts) — `awc-status-dot` ' +
           'is the bottom-corner "are you online?" pip.<br><br>' +
           'Six semantic states (`online · away · busy · offline · invisible · ' +
           'neutral`), three sizes (`small · medium · large`), motion-safe ' +
@@ -122,12 +122,12 @@ export const Playground: Story = {
   render: (args) => html`
     ${tile(
       html`
-        <md-status-dot
+        <awc-status-dot
           state=${args.state}
           size=${args.size}
           ?live=${args.live}
           label=${args.label}
-        ></md-status-dot>
+        ></awc-status-dot>
       `,
     )}
   `,
@@ -140,12 +140,12 @@ export const States: Story = {
   render: () => html`
     ${caption('Six semantic states. Each tile below is a generic 40×40 placeholder — the dot anchors at its bottom-end corner via logical insets.')}
     ${row(html`
-      ${tile(html`<md-status-dot state="online"></md-status-dot>`)}
-      ${tile(html`<md-status-dot state="away"></md-status-dot>`)}
-      ${tile(html`<md-status-dot state="busy"></md-status-dot>`)}
-      ${tile(html`<md-status-dot state="offline"></md-status-dot>`)}
-      ${tile(html`<md-status-dot state="invisible"></md-status-dot>`)}
-      ${tile(html`<md-status-dot state="neutral"></md-status-dot>`)}
+      ${tile(html`<awc-status-dot state="online"></awc-status-dot>`)}
+      ${tile(html`<awc-status-dot state="away"></awc-status-dot>`)}
+      ${tile(html`<awc-status-dot state="busy"></awc-status-dot>`)}
+      ${tile(html`<awc-status-dot state="offline"></awc-status-dot>`)}
+      ${tile(html`<awc-status-dot state="invisible"></awc-status-dot>`)}
+      ${tile(html`<awc-status-dot state="neutral"></awc-status-dot>`)}
     `)}
     <div style="display: flex; gap: 8px; flex-wrap: wrap; padding-block-start: 12px; font: 500 12px/16px var(--md-sys-typescale-label-medium-font-family, system-ui); color: var(--md-sys-color-on-surface-variant);">
       <span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px 2px 6px; border-radius: 999px; background: var(--md-sys-color-surface-container);">
@@ -177,9 +177,9 @@ export const Sizes: Story = {
   render: () => html`
     ${caption('Three diameter presets — 8 / 12 / 16 px. The placeholder tile size is scaled to match the canonical avatar presets (24 / 40 / 56 px) so you can see the relative proportions.')}
     ${row(html`
-      ${tile(html`<md-status-dot state="online" size="small"></md-status-dot>`, { size: 'small' })}
-      ${tile(html`<md-status-dot state="online" size="medium"></md-status-dot>`, { size: 'medium' })}
-      ${tile(html`<md-status-dot state="online" size="large"></md-status-dot>`, { size: 'large' })}
+      ${tile(html`<awc-status-dot state="online" size="small"></awc-status-dot>`, { size: 'small' })}
+      ${tile(html`<awc-status-dot state="online" size="medium"></awc-status-dot>`, { size: 'medium' })}
+      ${tile(html`<awc-status-dot state="online" size="large"></awc-status-dot>`, { size: 'large' })}
     `)}
   `,
 };
@@ -191,22 +191,22 @@ export const ShapeAwareAnchor: Story = {
   render: () => html`
     ${caption('The default anchor (-2 px / -3 px depending on size) hugs a circular tile. For rounded or square tiles, nudge the offset outward via `--md-status-dot-inset-end` and `--md-status-dot-inset-block-end` so the pip kisses the corner instead of overlapping the radius.')}
     ${row(html`
-      ${tile(html`<md-status-dot state="online"></md-status-dot>`, { shape: 'circle' })}
+      ${tile(html`<awc-status-dot state="online"></awc-status-dot>`, { shape: 'circle' })}
       ${tile(
         html`
-          <md-status-dot
+          <awc-status-dot
             state="online"
             style="--md-status-dot-inset-end: -3px; --md-status-dot-inset-block-end: -3px;"
-          ></md-status-dot>
+          ></awc-status-dot>
         `,
         { shape: 'rounded' },
       )}
       ${tile(
         html`
-          <md-status-dot
+          <awc-status-dot
             state="online"
             style="--md-status-dot-inset-end: -4px; --md-status-dot-inset-block-end: -4px; border-radius: 4px;"
-          ></md-status-dot>
+          ></awc-status-dot>
         `,
         { shape: 'square' },
       )}
@@ -221,10 +221,10 @@ export const Live: Story = {
   render: () => html`
     ${caption('Add the `live` boolean prop to pulse the dot outward in its own colour — green pulses green, busy pulses red, away pulses amber. Wrapped in `@media (prefers-reduced-motion: no-preference)`, so users with the OS reduced-motion preference enabled see a static dot.')}
     ${row(html`
-      ${tile(html`<md-status-dot state="online" live></md-status-dot>`)}
-      ${tile(html`<md-status-dot state="busy" live></md-status-dot>`)}
-      ${tile(html`<md-status-dot state="away" live></md-status-dot>`)}
-      ${tile(html`<md-status-dot state="online" size="large" live></md-status-dot>`, { size: 'large' })}
+      ${tile(html`<awc-status-dot state="online" live></awc-status-dot>`)}
+      ${tile(html`<awc-status-dot state="busy" live></awc-status-dot>`)}
+      ${tile(html`<awc-status-dot state="away" live></awc-status-dot>`)}
+      ${tile(html`<awc-status-dot state="online" size="large" live></awc-status-dot>`, { size: 'large' })}
     `)}
   `,
 };
@@ -243,19 +243,19 @@ export const Standalone: Story = {
         ${sectionLabel('In a status legend')}
         <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; font: 400 14px/20px var(--md-sys-typescale-body-medium-font-family, system-ui); color: var(--md-sys-color-on-surface);">
           <li style="display: inline-flex; align-items: center; gap: 10px;">
-            <md-status-dot state="online"  style="position: static;"></md-status-dot>
+            <awc-status-dot state="online"  style="position: static;"></awc-status-dot>
             ${t(globals.locale, 'statusDot.availableNow')}
           </li>
           <li style="display: inline-flex; align-items: center; gap: 10px;">
-            <md-status-dot state="away"    style="position: static;"></md-status-dot>
+            <awc-status-dot state="away"    style="position: static;"></awc-status-dot>
             ${t(globals.locale, 'statusDot.awayFromDesk')}
           </li>
           <li style="display: inline-flex; align-items: center; gap: 10px;">
-            <md-status-dot state="busy"    style="position: static;"></md-status-dot>
+            <awc-status-dot state="busy"    style="position: static;"></awc-status-dot>
             ${t(globals.locale, 'statusDot.doNotDisturb')}
           </li>
           <li style="display: inline-flex; align-items: center; gap: 10px;">
-            <md-status-dot state="offline" style="position: static;"></md-status-dot>
+            <awc-status-dot state="offline" style="position: static;"></awc-status-dot>
             ${t(globals.locale, 'statusDot.signedOut')}
           </li>
         </ul>
@@ -264,7 +264,7 @@ export const Standalone: Story = {
       <div>
         ${sectionLabel('Inline next to a heading')}
         <div style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: var(--md-sys-color-surface-container);">
-          <md-status-dot state="online" live size="small" style="position: static;"></md-status-dot>
+          <awc-status-dot state="online" live size="small" style="position: static;"></awc-status-dot>
           <span style="font: 500 13px/16px var(--md-sys-typescale-label-large-font-family, system-ui); color: var(--md-sys-color-on-surface);">
             ${t(globals.locale, 'statusDot.liveNow')}
           </span>
@@ -298,7 +298,7 @@ export const Standalone: Story = {
                 "
                 aria-label=${`${t(globals.locale, 'statusDot.setStatusTo')} ${opt.label}`}
               >
-                <md-status-dot state=${opt.state} style="position: static;"></md-status-dot>
+                <awc-status-dot state=${opt.state} style="position: static;"></awc-status-dot>
                 ${opt.label}
               </button>
             `,
@@ -341,9 +341,9 @@ export const Accessibility: Story = {
         ${sectionLabel('1 · Decorative by default')}
         ${caption('When anchored to another labelled element (avatar, list-item, button), the dot is decorative — leave `label` empty and the parent\'s label carries the spoken status.')}
         <div class="a11y-card">
-          ${tile(html`<md-status-dot state="online"></md-status-dot>`)}
+          ${tile(html`<awc-status-dot state="online"></awc-status-dot>`)}
           <p class="a11y-card__notes">
-            <strong>md-status-dot:</strong> role="presentation" · aria-hidden="true"<br>
+            <strong>awc-status-dot:</strong> role="presentation" · aria-hidden="true"<br>
             <strong>SR output:</strong> <em>(silent — parent element carries the label)</em>
           </p>
         </div>
@@ -353,13 +353,13 @@ export const Accessibility: Story = {
         ${sectionLabel('2 · Standalone static — role="img"')}
         ${caption('When the dot is the only thing carrying the status (no avatar, no list-item label), set `label`. A static dot becomes a labelled image — announced when encountered, but it does NOT spam a live region on every render.')}
         <div class="a11y-card">
-          <md-status-dot
+          <awc-status-dot
             state="busy"
             label="In a meeting until 3pm"
             style="position: static;"
-          ></md-status-dot>
+          ></awc-status-dot>
           <p class="a11y-card__notes">
-            <strong>md-status-dot:</strong> role="img" · aria-label="In a meeting until 3pm"<br>
+            <strong>awc-status-dot:</strong> role="img" · aria-label="In a meeting until 3pm"<br>
             <strong>SR output:</strong> <em>"In a meeting until 3pm, image"</em>
           </p>
         </div>
@@ -369,9 +369,9 @@ export const Accessibility: Story = {
         ${sectionLabel('3 · Live status — role="status" (announces changes)')}
         ${caption('Add `live` to a labelled dot to upgrade it to an `aria-live="polite"` region — presence *changes* (online → busy) are then read out as they happen. Use this only when the dot is what reflects a changing state.')}
         <div class="a11y-card">
-          ${tile(html`<md-status-dot state="online" live label="Online"></md-status-dot>`)}
+          ${tile(html`<awc-status-dot state="online" live label="Online"></awc-status-dot>`)}
           <p class="a11y-card__notes">
-            <strong>md-status-dot:</strong> role="status" · aria-label="Online"<br>
+            <strong>awc-status-dot:</strong> role="status" · aria-label="Online"<br>
             <strong>On change to "Busy":</strong> <em>SR announces "Busy" (polite)</em>
           </p>
         </div>
@@ -381,7 +381,7 @@ export const Accessibility: Story = {
         ${sectionLabel('4 · Colour is never the only cue (WCAG 1.4.1)')}
         ${caption('State is conveyed by colour alone, and forced-colors collapses every state to one system colour — so colour-blind and high-contrast users would lose the distinction. Always pair the dot with a `label` (or visible text), giving a second, non-colour channel.')}
         <div class="a11y-card">
-          ${tile(html`<md-status-dot state="online" live label="Online and live"></md-status-dot>`)}
+          ${tile(html`<awc-status-dot state="online" live label="Online and live"></awc-status-dot>`)}
           <p class="a11y-card__notes">
             <strong>Channel 1 — colour:</strong> green<br>
             <strong>Channel 2 — motion:</strong> pulsing (live)<br>
@@ -418,10 +418,10 @@ export const RTL: Story = {
     ${caption('Anchor offsets use `inset-inline-end` and `inset-block-end`, so wrapping the parent in `dir="rtl"` flips the dot to the bottom-left automatically — no media queries, no rewrites.')}
     <div dir="rtl">
       ${row(html`
-        ${tile(html`<md-status-dot state="online"></md-status-dot>`)}
-        ${tile(html`<md-status-dot state="away"></md-status-dot>`)}
-        ${tile(html`<md-status-dot state="busy"></md-status-dot>`)}
-        ${tile(html`<md-status-dot state="offline"></md-status-dot>`)}
+        ${tile(html`<awc-status-dot state="online"></awc-status-dot>`)}
+        ${tile(html`<awc-status-dot state="away"></awc-status-dot>`)}
+        ${tile(html`<awc-status-dot state="busy"></awc-status-dot>`)}
+        ${tile(html`<awc-status-dot state="offline"></awc-status-dot>`)}
       `)}
     </div>
   `,
@@ -434,11 +434,11 @@ export const DarkTheme: Story = {
   render: () => html`
     ${caption('All state colours and the surface-toned halo flip with `[data-theme="dark"]`. The dot stays cleanly detached from any tile under both themes because the halo is always `var(--md-sys-color-surface)`.')}
     ${row(html`
-      ${tile(html`<md-status-dot state="online"></md-status-dot>`)}
-      ${tile(html`<md-status-dot state="away"></md-status-dot>`)}
-      ${tile(html`<md-status-dot state="busy"></md-status-dot>`)}
-      ${tile(html`<md-status-dot state="offline"></md-status-dot>`)}
-      ${tile(html`<md-status-dot state="invisible"></md-status-dot>`)}
+      ${tile(html`<awc-status-dot state="online"></awc-status-dot>`)}
+      ${tile(html`<awc-status-dot state="away"></awc-status-dot>`)}
+      ${tile(html`<awc-status-dot state="busy"></awc-status-dot>`)}
+      ${tile(html`<awc-status-dot state="offline"></awc-status-dot>`)}
+      ${tile(html`<awc-status-dot state="invisible"></awc-status-dot>`)}
     `)}
   `,
   decorators: [
@@ -470,16 +470,16 @@ export const CustomCSS: Story = {
         ${sectionLabel('Brand-tinted')}
         ${caption('Override `--md-status-dot-color` (and optionally `--md-status-dot-pulse-color`) per-instance to brand the dot to a custom palette without touching shadow DOM.')}
         ${row(html`
-          ${tile(html`<md-status-dot class="brand" state="online" live></md-status-dot>`)}
-          ${tile(html`<md-status-dot class="danger" state="online" live></md-status-dot>`)}
+          ${tile(html`<awc-status-dot class="brand" state="online" live></awc-status-dot>`)}
+          ${tile(html`<awc-status-dot class="danger" state="online" live></awc-status-dot>`)}
         `)}
       </div>
 
       <div>
         ${sectionLabel('Custom diameter / shape')}
         ${row(html`
-          ${tile(html`<md-status-dot class="xl" state="online"></md-status-dot>`, { size: 'large' })}
-          ${tile(html`<md-status-dot class="square" state="online"></md-status-dot>`)}
+          ${tile(html`<awc-status-dot class="xl" state="online"></awc-status-dot>`, { size: 'large' })}
+          ${tile(html`<awc-status-dot class="square" state="online"></awc-status-dot>`)}
         `)}
       </div>
 
@@ -487,8 +487,8 @@ export const CustomCSS: Story = {
         ${sectionLabel('Custom pulse cadence')}
         ${caption('Override `--md-status-dot-pulse-duration` to make the live indicator slower or snappier than the 1.6 s default.')}
         ${row(html`
-          ${tile(html`<md-status-dot state="online" live></md-status-dot>`)}
-          ${tile(html`<md-status-dot class="pulse-fast" state="online" live></md-status-dot>`)}
+          ${tile(html`<awc-status-dot state="online" live></awc-status-dot>`)}
+          ${tile(html`<awc-status-dot class="pulse-fast" state="online" live></awc-status-dot>`)}
         `)}
       </div>
     `)}

@@ -98,7 +98,7 @@ fun chartPopScale(elapsedMs: Double): Double {
     return 1.0
 }
 
-/** md-line-chart / md-area-chart keyboard cursor (reading-direction arrows, Home/End, Escape). Returns null when the key is not handled. */
+/** awc-line-chart / awc-area-chart keyboard cursor (reading-direction arrows, Home/End, Escape). Returns null when the key is not handled. */
 fun chartKeyboardNext(key: String, current: Int, last: Int, rtl: Boolean): Int? {
     val forward = if (rtl) "ArrowLeft" else "ArrowRight"; val back = if (rtl) "ArrowRight" else "ArrowLeft"
     return when (key) {

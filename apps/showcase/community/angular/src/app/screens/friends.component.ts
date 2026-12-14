@@ -72,7 +72,7 @@ import { ShowcaseComponent } from '../lib/screen.base';
             @for (person of requests; track person.id) {
               <div class="person-row" [attr.data-person]="person.id">
                 <a [routerLink]="path(person)"
-                  ><awc-avatar [person]="person" size="medium"></awc-avatar
+                  ><awc-showcase-avatar [person]="person" size="medium"></awc-showcase-avatar
                 ></a>
                 <span class="person-row__text">
                   <a class="person-row__name" [routerLink]="path(person)">{{
@@ -81,12 +81,12 @@ import { ShowcaseComponent } from '../lib/screen.base';
                   <span class="person-row__meta">{{ mutual(person) }}</span>
                   @if (state(person) === 'incoming') {
                     <span class="request-actions">
-                      <md-button variant="filled" size="sm" (mdClick)="accept(person)">{{
+                      <awc-button variant="filled" size="sm" (mdClick)="accept(person)">{{
                         t('community.action.accept')
-                      }}</md-button>
-                      <md-button variant="outlined" size="sm" (mdClick)="decline(person)">{{
+                      }}</awc-button>
+                      <awc-button variant="outlined" size="sm" (mdClick)="decline(person)">{{
                         t('community.action.decline')
-                      }}</md-button>
+                      }}</awc-button>
                     </span>
                   } @else {
                     <span class="person-row__meta">{{
@@ -107,7 +107,7 @@ import { ShowcaseComponent } from '../lib/screen.base';
             @for (person of outgoing; track person.id) {
               <div class="person-row" [attr.data-person]="person.id">
                 <a [routerLink]="path(person)"
-                  ><awc-avatar [person]="person" size="medium"></awc-avatar
+                  ><awc-showcase-avatar [person]="person" size="medium"></awc-showcase-avatar
                 ></a>
                 <span class="person-row__text">
                   <a class="person-row__name" [routerLink]="path(person)">{{
@@ -134,7 +134,7 @@ import { ShowcaseComponent } from '../lib/screen.base';
           @for (person of suggestions; track person.id) {
             <div class="person-row" [attr.data-person]="person.id">
               <a [routerLink]="path(person)"
-                ><awc-avatar [person]="person" size="medium"></awc-avatar
+                ><awc-showcase-avatar [person]="person" size="medium"></awc-showcase-avatar
               ></a>
               <span class="person-row__text">
                 <a class="person-row__name" [routerLink]="path(person)">{{
@@ -166,7 +166,7 @@ import { ShowcaseComponent } from '../lib/screen.base';
             @for (person of friends; track person.id) {
               <div class="person-row" [attr.data-person]="person.id">
                 <a [routerLink]="path(person)"
-                  ><awc-avatar [person]="person" size="medium"></awc-avatar
+                  ><awc-showcase-avatar [person]="person" size="medium"></awc-showcase-avatar
                 ></a>
                 <span class="person-row__text">
                   <a class="person-row__name" [routerLink]="path(person)">{{
@@ -187,7 +187,7 @@ import { ShowcaseComponent } from '../lib/screen.base';
         }
       </awc-panel>
 
-      <awc-snackbar [message]="message" [onClose]="close"></awc-snackbar>
+      <awc-showcase-snackbar [message]="message" [onClose]="close"></awc-showcase-snackbar>
     </awc-screen>
   `,
 })

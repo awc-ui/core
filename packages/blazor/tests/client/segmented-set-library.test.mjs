@@ -5,7 +5,7 @@ import { JSDOM } from "jsdom";
 import { loadModules } from "./support/bundle.mjs";
 
 const { createSegmentedSetLibrary } = await loadModules(["./client/src/segmented-set-library.ts"]);
-const tag = "md-segmented-button-set";
+const tag = "awc-segmented-button-set";
 const control = "a".repeat(32);
 const channel = "b".repeat(32);
 const connected = JSON.stringify({ type: "connected", stateVersion: 1, environment: "Production", verbosity: "none" });
@@ -20,7 +20,7 @@ test("Segmented selection waits for a versioned value and retains a newer draft 
     url: "https://example.test/", pretendToBeVisual: true,
   });
   t.after(() => window.close());
-  window.customElements.define("md-segmented-button", class extends window.HTMLElement {
+  window.customElements.define("awc-segmented-button", class extends window.HTMLElement {
     connectedCallback() {
       this.setAttribute("data-awc-motion-ready", "");
       this.setAttribute("tabindex", "0");

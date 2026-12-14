@@ -33,7 +33,7 @@
 /* The selected objective. Keyed on a DATA ATTRIBUTE and scoped to the grid,
    because this card must not carry a React-managed `class` — see the note in
    planning-parts.tsx for what happened when it did. */
-.plan-goals md-card[data-selected] {
+.plan-goals awc-card[data-selected] {
   box-shadow: 0 0 0 2px var(--md-sys-color-primary);
 }
 
@@ -81,7 +81,7 @@
 }
 
 /*
- * The slider's thumb draws OUTSIDE the track box at 0% and 100% (md-slider's
+ * The slider's thumb draws OUTSIDE the track box at 0% and 100% (awc-slider's
  * readme is explicit about it), so the rail needs room on both sides or the
  * handle is visually clipped at the ends.
  */

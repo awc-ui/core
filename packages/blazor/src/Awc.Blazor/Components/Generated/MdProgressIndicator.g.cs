@@ -131,7 +131,7 @@ public sealed partial class MdProgressIndicator : global::Awc.Blazor.Components.
     };
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-progress-indicator</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-progress-indicator</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

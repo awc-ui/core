@@ -40,8 +40,8 @@ test('production runtime warms initial dependencies from the app, preserves base
     const outDir = join(scratch, name);
     await build({ root: app, configFile: false, base, logLevel: 'silent',
       plugins: [awcLazyRuntime({
-        initialEntries: ['md-loading-indicator.entry.js'],
-        initialTags: ['md-button', 'md-ripple', 'md-checkbox', 'md-text-field', 'md-select', 'md-loading-indicator'],
+        initialEntries: ['awc-loading-indicator.entry.js'],
+        initialTags: ['awc-button', 'awc-ripple', 'awc-checkbox', 'awc-text-field', 'awc-select', 'awc-loading-indicator'],
       })],
       build: { outDir, emptyOutDir: true, sourcemap } });
     const html = await readFile(join(outDir, 'index.html'), 'utf8');
@@ -53,7 +53,7 @@ test('production runtime warms initial dependencies from the app, preserves base
     assert.match(entry, /modulepreload/, 'App kickoff warms dependencies');
     assert.match(entry, /awc-esm\/loader\.js/, 'Loader is warmed');
     assert.match(entry, /awc-esm\/index-[^/]+\.js/, 'Runtime is warmed alongside the loader');
-    assert.match(entry, /awc-esm\/md-loading-indicator\.entry\.js/, 'Initial nested spinner entry is warmed');
+    assert.match(entry, /awc-esm\/awc-loading-indicator\.entry\.js/, 'Initial nested spinner entry is warmed');
     assert.match(entry, /awc-esm\/md-loading-indicator-[^/]+\.js/, 'Spinner implementation avoids a second waterfall');
     const mount = base === './' ? '/arbitrary/nested/' : base;
     const scriptUrl = new URL(entryUrl, `https://example.test${mount}`);
@@ -79,7 +79,7 @@ test('production runtime warms initial dependencies from the app, preserves base
     const emitted = await readdir(join(outDir, 'awc-esm'));
     assert.deepEqual(emitted.filter(file => file.endsWith('.js')).sort(), originalNames.filter(file => file.endsWith('.js')).sort(),
       'Every computed lazy-import target keeps its original filename');
-    const button = emitted.find(name => /^md-button.*\.entry\.js$/.test(name));
+    const button = emitted.find(name => /^awc-button.*\.entry\.js$/.test(name));
     const before = await readFile(join(repo, 'packages/core/dist/esm', button), 'utf8');
     const after = await readFile(join(outDir, 'awc-esm', button), 'utf8');
     assert(after.length < before.length * 0.8, 'Runtime modules receive production minification');

@@ -73,20 +73,20 @@ internal class SelectionScope(val tag: String, props: Props, val focus: ButtonFo
         groupAction?.invoke(detail,activation) ?: emit("mdSelectionChange",detail)
     }
     fun toggle(id: Any): Boolean {
-        if(tag == "md-button-group") focus.focused(id)
+        if(tag == "awc-button-group") focus.focused(id)
         val previous = values.filterKeys { states[it] == true }.values.toList()
         val current = states[id] == true
-        val multi = when(tag) { "md-segmented-button-set" -> props.bool("multiselect"); else -> props.str("selectionMode", if(tag == "md-button-group") "single-select" else "none") == "multi-select" }
-        val required = props.bool("required") || (tag == "md-segmented-button-set" && !multi) || (tag == "md-list" && !multi)
+        val multi = when(tag) { "awc-segmented-button-set" -> props.bool("multiselect"); else -> props.str("selectionMode", if(tag == "awc-button-group") "single-select" else "none") == "multi-select" }
+        val required = props.bool("required") || (tag == "awc-segmented-button-set" && !multi) || (tag == "awc-list" && !multi)
         if(current && required && states.values.count { it } <= 1) return true
         if(!multi && !current) states.keys.toList().forEach { states[it] = false }
         states[id] = !current
         val next = values.filterKeys { states[it] == true }.values.toList()
         val index = indices.indexOf(id)
         when(tag) {
-            "md-button-group" -> emit("mdSelectionChange", mapOf("values" to next, "added" to (next - previous.toSet()), "removed" to (previous - next.toSet())))
-            "md-segmented-button-set" -> emit("mdChange", next)
-            "md-list" -> emit("mdSelect", mapOf("index" to index, "selected" to !current, "value" to values[id]))
+            "awc-button-group" -> emit("mdSelectionChange", mapOf("values" to next, "added" to (next - previous.toSet()), "removed" to (previous - next.toSet())))
+            "awc-segmented-button-set" -> emit("mdChange", next)
+            "awc-list" -> emit("mdSelect", mapOf("index" to index, "selected" to !current, "value" to values[id]))
         }
         return states[id] == true
     }
@@ -99,13 +99,13 @@ internal val LocalButtonGroupAncestors = compositionLocalOf<List<SelectionScope>
     val ancestors=LocalButtonGroupAncestors.current
     val focus = remember(tag) { ButtonFocusGroup(p.str("selectionMode", "single-select") == "single-select") }
     SideEffect { focus.updateSelectionMode(p.str("selectionMode", "single-select") == "single-select") }
-    val scope = remember(tag,if(tag=="md-button-group") ancestors.lastOrNull() else null) { SelectionScope(tag, p, focus, if(tag=="md-button-group") ancestors.lastOrNull() else null) { name, value -> latest(name, value) } }
+    val scope = remember(tag,if(tag=="awc-button-group") ancestors.lastOrNull() else null) { SelectionScope(tag, p, focus, if(tag=="awc-button-group") ancestors.lastOrNull() else null) { name, value -> latest(name, value) } }
     SideEffect { scope.updateProps(p) }
-    CompositionLocalProvider(LocalSelection provides scope,LocalButtonGroupAncestors provides if(tag=="md-button-group") ancestors+scope else ancestors) {
+    CompositionLocalProvider(LocalSelection provides scope,LocalButtonGroupAncestors provides if(tag=="awc-button-group") ancestors+scope else ancestors) {
         when(tag) {
-            "md-button-group" -> NativeButtonGroup(scope,slot)
-            "md-segmented-button-set" -> FlowRow(modifier = (if(p.bool("fullWidth")) Modifier.fillMaxWidth() else Modifier).then(if(tag == "md-button-group") Modifier.selectableGroup().semantics { collectionInfo = CollectionInfo(1, scope.focus.count) } else Modifier), horizontalArrangement = Arrangement.spacedBy(if (tag == "md-button-group" && p.str("variant") == "connected") 2.dp else 4.dp)) { slot?.invoke("") }
-            else -> Column(verticalArrangement = Arrangement.spacedBy(if(p.str("listStyle") == "segmented") 8.dp else 4.dp)) { if(tag == "md-list" && p.label().isNotEmpty()) Text(p.label(), style = MaterialTheme.typography.labelLarge); slot?.invoke("") }
+            "awc-button-group" -> NativeButtonGroup(scope,slot)
+            "awc-segmented-button-set" -> FlowRow(modifier = (if(p.bool("fullWidth")) Modifier.fillMaxWidth() else Modifier).then(if(tag == "awc-button-group") Modifier.selectableGroup().semantics { collectionInfo = CollectionInfo(1, scope.focus.count) } else Modifier), horizontalArrangement = Arrangement.spacedBy(if (tag == "awc-button-group" && p.str("variant") == "connected") 2.dp else 4.dp)) { slot?.invoke("") }
+            else -> Column(verticalArrangement = Arrangement.spacedBy(if(p.str("listStyle") == "segmented") 8.dp else 4.dp)) { if(tag == "awc-list" && p.label().isNotEmpty()) Text(p.label(), style = MaterialTheme.typography.labelLarge); slot?.invoke("") }
         }
     }
 }

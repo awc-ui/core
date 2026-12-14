@@ -43,7 +43,7 @@ function fixture(t) {
     },
     add(id, shellAttributes = 'data-awc-restore="server:5000"') {
       const template = window.document.createElement("template");
-      template.innerHTML = `<awc-shell ${shellAttributes}><md-text-field></md-text-field></awc-shell>`;
+      template.innerHTML = `<awc-shell ${shellAttributes}><awc-text-field></awc-text-field></awc-shell>`;
       const shell = template.content.firstElementChild;
       const host = shell.firstElementChild;
       hosts.set(id, host);
@@ -195,25 +195,25 @@ test("the product entry clears hostless alerts on registration before its first 
   const id = "a".repeat(32);
   const attach = "b".repeat(32);
   const shell = document.createElement("awc-shell");
-  shell.setAttribute("data-awc-kind", "md-text-field");
+  shell.setAttribute("data-awc-kind", "awc-text-field");
   shell.setAttribute("data-awc-mode", "shell");
   shell.setAttribute("data-awc-id", id);
   shell.setAttribute("data-awc-attach", attach);
   shell.setAttribute("data-awc-ready", "other-status");
   document.querySelector("main").append(shell);
   const hostless = [
-    ["md-chip", "d".repeat(32), "e".repeat(32)],
-    ["md-badge", "f".repeat(32), "1".repeat(32)],
-    ["md-avatar", "2".repeat(32), "3".repeat(32)],
-    ["md-divider", "4".repeat(32), "5".repeat(32)],
-    ["md-loading-indicator", "6".repeat(32), "7".repeat(32)],
-    ["md-meter", "c".repeat(32), "d".repeat(32)],
-    ["md-progress-indicator", "8".repeat(32), "9".repeat(32)],
-    ["md-skeleton", "e".repeat(32), "f".repeat(32)],
-    ["md-status-dot", "a1".repeat(16), "b1".repeat(16)],
-    ["md-autocomplete", "a2".repeat(16), "b2".repeat(16)],
-    ["md-search", "a3".repeat(16), "b3".repeat(16)],
-    ["md-otp-field", "a4".repeat(16), "b4".repeat(16)],
+    ["awc-chip", "d".repeat(32), "e".repeat(32)],
+    ["awc-badge", "f".repeat(32), "1".repeat(32)],
+    ["awc-avatar", "2".repeat(32), "3".repeat(32)],
+    ["awc-divider", "4".repeat(32), "5".repeat(32)],
+    ["awc-loading-indicator", "6".repeat(32), "7".repeat(32)],
+    ["awc-meter", "c".repeat(32), "d".repeat(32)],
+    ["awc-progress-indicator", "8".repeat(32), "9".repeat(32)],
+    ["awc-skeleton", "e".repeat(32), "f".repeat(32)],
+    ["awc-status-dot", "a1".repeat(16), "b1".repeat(16)],
+    ["awc-autocomplete", "a2".repeat(16), "b2".repeat(16)],
+    ["awc-search", "a3".repeat(16), "b3".repeat(16)],
+    ["awc-otp-field", "a4".repeat(16), "b4".repeat(16)],
   ].map(([kind, controlId, attachId]) => {
     const element = shell.cloneNode();
     element.setAttribute("data-awc-kind", kind);
@@ -236,7 +236,7 @@ test("the product entry clears hostless alerts on registration before its first 
   assert.match(firstNotice.textContent, /may discard unsaved input/);
   assert.equal(firstNotice.querySelector("button").disabled, false);
   assert.deepEqual([...shell.childNodes], [firstNotice]);
-  assert.equal(store.claimShell(id, "md-text-field", () => {}), undefined);
+  assert.equal(store.claimShell(id, "awc-text-field", () => {}), undefined);
   assert.throws(() => store.validateShell(id, attach), /unavailable/);
 
   document.querySelector("aside").append(shell);
@@ -263,12 +263,12 @@ test("the product entry clears hostless alerts on registration before its first 
 
   const config = document.querySelector('meta[name="awc-config"]');
   config.content = JSON.stringify({ assetSlowMs: 1, assetFailureMs: 5000 });
-  window.customElements.define("md-text-field", class extends window.HTMLElement {});
+  window.customElements.define("awc-text-field", class extends window.HTMLElement {});
   const connected = JSON.stringify({ type: "connected", stateVersion: 1, environment: "Development", verbosity: "none" });
   const connection = "c".repeat(32);
   assert.equal(product.connect(id, connection, { invokeMethodAsync: async () => null }, connected, "server", attach), "connected");
   assert.equal(shell.children.length, 1);
-  assert.equal(shell.firstElementChild.localName, "md-text-field");
+  assert.equal(shell.firstElementChild.localName, "awc-text-field");
   product.receive(id, connection, JSON.stringify({
     type: "snapshot", stateVersion: 2, generation: 1, revision: 0,
     presentation: { properties: { label: "Field" } },
@@ -292,11 +292,11 @@ for (const invalid of [false, true]) test(`catalog watchdog late registration re
   const page = fixture(t);
   const id = 'a'.repeat(32), channel = 'b'.repeat(32);
   const shell = page.window.document.createElement('awc-shell');
-  shell.setAttribute('data-awc-kind', 'md-search');
+  shell.setAttribute('data-awc-kind', 'awc-search');
   shell.setAttribute('data-awc-mode', 'shell');
   shell.setAttribute('data-awc-id', id);
   shell.setAttribute('data-awc-restore', 'server:5000');
-  const host = page.window.document.createElement('md-search');
+  const host = page.window.document.createElement('awc-search');
   host.setAttribute('data-awc-catalog-pending', '');
   host.setAttribute('inert', 'awc-catalog');
   host.attachShadow({ mode: 'open' }).innerHTML = '<input part="input" type="search" aria-label="Search" value="Initial">';
@@ -341,7 +341,7 @@ for (const invalid of [false, true]) test(`catalog watchdog late registration re
       host.setAttribute('data-awc-motion-ready', '');
       apply();
     } },
-  }, { tag: 'md-search', properties: {}, falsy: {}, reserved: { classes: [], attributes: [], declarations: [] } });
+  }, { tag: 'awc-search', properties: {}, falsy: {}, reserved: { classes: [], attributes: [], declarations: [] } });
   library.connect(id, channel, { async invokeMethodAsync(_method, json) { messages.push(JSON.parse(json)); return null; } },
     JSON.stringify({ type: 'connected', stateVersion: 1, environment: 'Production', verbosity: 'none' }), 'server');
   t.after(() => library.disconnect(id, channel));

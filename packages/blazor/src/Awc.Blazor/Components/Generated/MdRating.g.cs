@@ -2,7 +2,7 @@
 #nullable enable
 namespace Awc.Blazor.Components;
 
-/// <summary><c>md-rating</c> — Material Design 3 Expressive Rating control.</summary>
+/// <summary><c>awc-rating</c> — Material Design 3 Expressive Rating control.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// <para>The following Core members remain deferred:</para>
@@ -93,7 +93,7 @@ public sealed partial class MdRating<TValue> : global::Awc.Blazor.Components.MdI
     public global::System.Threading.Tasks.Task FocusAsync(global::System.Threading.CancellationToken cancellationToken = default) =>
         CallVoidMethodAsync("focusRating", NoMethodArgs, cancellationToken);
 
-    internal override string InteractiveOnlyTag => "md-rating";
+    internal override string InteractiveOnlyTag => "awc-rating";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json, bool error, string errorText)
     {
@@ -137,7 +137,7 @@ public sealed partial class MdRating<TValue> : global::Awc.Blazor.Components.MdI
     };
 }
 
-/// <summary>The values Core accepts for the property <c>hover</c> of <c>md-rating</c>.</summary>
+/// <summary>The values Core accepts for the property <c>hover</c> of <c>awc-rating</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -150,7 +150,7 @@ public enum MdRatingHover
     Preview,
 }
 
-/// <summary>The values Core accepts for the property <c>size</c> of <c>md-rating</c>.</summary>
+/// <summary>The values Core accepts for the property <c>size</c> of <c>awc-rating</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -172,7 +172,7 @@ public enum MdRatingSize
     Xs,
 }
 
-/// <summary>The detail of the Core event <c>mdHover</c> of <c>md-rating</c>.</summary>
+/// <summary>The detail of the Core event <c>mdHover</c> of <c>awc-rating</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

@@ -9,7 +9,7 @@ import type { T } from '../lib/showcase.service';
  * build has no `useCopy` re-export because Angular screens read the translator
  * off `ShowcaseComponent` like everywhere else.
  *
- * `md-date-picker` and `md-time-picker` each ship English defaults for
+ * `awc-date-picker` and `awc-time-picker` each ship English defaults for
  * twenty-odd props, and leaving any of them unset ships English into a
  * translated page (§9.2). Bundling them keeps the template's attribute list in
  * one place and means the set cannot rot out of sync between two pickers.
@@ -22,7 +22,7 @@ import type { T } from '../lib/showcase.service';
  * itself.
  */
 
-/** Every localizable prop of `md-date-picker`, resolved. */
+/** Every localizable prop of `awc-date-picker`, resolved. */
 export function datePickerLabels(c: T): Record<string, string> {
   return {
     headline: c('wealth.proposal.date.headline'),
@@ -49,7 +49,7 @@ export function datePickerLabels(c: T): Record<string, string> {
   };
 }
 
-/** The same for `md-time-picker`. `{min}` / `{max}` stay in the range messages. */
+/** The same for `awc-time-picker`. `{min}` / `{max}` stay in the range messages. */
 export function timePickerLabels(c: T): Record<string, string> {
   return {
     'headline-input-label': c('wealth.proposal.time.headlineInput'),

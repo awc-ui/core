@@ -48,8 +48,8 @@ const search = defineModel<string>('search', { required: true });
 const t = useT();
 
 /*
- * `md-search` carries `{ value }` on every one of its events — unlike
- * `md-text-field`, whose detail is the bare string. `mdSearch` rather than
+ * `awc-search` carries `{ value }` on every one of its events — unlike
+ * `awc-text-field`, whose detail is the bare string. `mdSearch` rather than
  * `mdInput`: it is debounced and distinct-until-changed, which is what a filter
  * over hundreds of rows wants, and clearing flushes it immediately.
  */
@@ -87,7 +87,7 @@ const statusListeners = pick<TransactionStatus>('status', status);
     <!-- `trigger="bar"` and `full-width`: the default trigger is an icon that
          opens the field, which in a filter panel is a lone magnifying glass and
          reads as broken. -->
-    <md-search
+    <awc-search
       v-awc="{ on: searchListeners }"
       layout="docked"
       trigger="bar"
@@ -97,12 +97,12 @@ const statusListeners = pick<TransactionStatus>('status', status);
       :label="t('banking.action.search')"
       :placeholder="t('banking.table.merchant')"
       :value="search"
-    ></md-search>
+    ></awc-search>
 
     <div class="facet">
       <p class="facet__label">{{ t('banking.facet.month') }}</p>
       <div v-awc="{ on: monthListeners }" class="facet-row">
-        <md-chip
+        <awc-chip
           v-for="value in props.months"
           :key="value"
           :data-month="value"
@@ -110,21 +110,21 @@ const statusListeners = pick<TransactionStatus>('status', status);
           appearance="outlined"
           :selected="month === value || undefined"
           :label="t.formatDate(`${value}-01`, 'monthYear')"
-        ></md-chip>
-        <md-chip
+        ></awc-chip>
+        <awc-chip
           :data-month="props.allMonths"
           variant="filter"
           appearance="outlined"
           :selected="month === props.allMonths || undefined"
           :label="t('banking.common.all')"
-        ></md-chip>
+        ></awc-chip>
       </div>
     </div>
 
     <div class="facet">
       <p class="facet__label">{{ t('banking.facet.account') }}</p>
       <div v-awc="{ on: accountListeners }" class="facet-row">
-        <md-chip
+        <awc-chip
           v-for="account in props.accounts"
           :key="account.id"
           :data-account="account.id"
@@ -132,14 +132,14 @@ const statusListeners = pick<TransactionStatus>('status', status);
           appearance="outlined"
           :selected="accountId === account.id || undefined"
           :label="account.nickname"
-        ></md-chip>
+        ></awc-chip>
       </div>
     </div>
 
     <div class="facet">
       <p class="facet__label">{{ t('banking.facet.category') }}</p>
       <div v-awc="{ on: categoryListeners }" class="facet-row">
-        <md-chip
+        <awc-chip
           v-for="row in props.categories"
           :key="row.category"
           :data-category="row.category"
@@ -147,14 +147,14 @@ const statusListeners = pick<TransactionStatus>('status', status);
           appearance="outlined"
           :selected="category === row.category || undefined"
           :label="t(row.categoryKey)"
-        ></md-chip>
+        ></awc-chip>
       </div>
     </div>
 
     <div class="facet">
       <p class="facet__label">{{ t('banking.facet.status') }}</p>
       <div v-awc="{ on: statusListeners }" class="facet-row">
-        <md-chip
+        <awc-chip
           v-for="value in props.statuses"
           :key="value"
           :data-status="value"
@@ -162,7 +162,7 @@ const statusListeners = pick<TransactionStatus>('status', status);
           appearance="outlined"
           :selected="status === value || undefined"
           :label="t(`banking.txnStatus.${value}`)"
-        ></md-chip>
+        ></awc-chip>
       </div>
     </div>
 
@@ -171,7 +171,7 @@ const statusListeners = pick<TransactionStatus>('status', status);
          of reach together. -->
     <div class="row row--between facet-foot">
       <span class="muted">{{ t('banking.common.showing', { shown: props.shown, total: props.total }) }}</span>
-      <md-button
+      <awc-button
         v-if="props.filtered"
         variant="text"
         size="sm"
@@ -179,7 +179,7 @@ const statusListeners = pick<TransactionStatus>('status', status);
         @click="emit('clear')"
       >
         {{ t('banking.action.clearFilters') }}
-      </md-button>
+      </awc-button>
     </div>
   </div>
 </template>

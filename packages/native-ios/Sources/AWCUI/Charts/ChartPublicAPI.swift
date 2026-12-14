@@ -5,7 +5,7 @@ import AppKit
 import UIKit
 #endif
 
-// Public native API of md-line-chart, md-area-chart, md-bar-chart, md-pie-chart and md-sparkline: typed hook appearances
+// Public native API of awc-line-chart, awc-area-chart, awc-bar-chart, awc-pie-chart and awc-sparkline: typed hook appearances
 // (the `--md-<chart>-*` custom properties, inherited like CSS — nearer values win, the host's own inline `style` wins over
 // all) and the method controller. AWCHookText, awcEffectiveTokens and AWCHookAppearanceModifier are shared helpers.
 

@@ -84,7 +84,7 @@ import "@awc-ui/core/define";
 ```
 
 ```html
-<md-button variant="filled" icon="add">Add item</md-button>
+<awc-button variant="filled" icon="add">Add item</awc-button>
 ```
 
 `define` imports `tokens.css`, so it is a **bundler-only** entry. Two cases need
@@ -104,7 +104,7 @@ instead (the tokens then need one explicit CSS import):
 
 ```js
 import "@awc-ui/core/css/tokens.css";
-import { defineCustomElement } from "@awc-ui/core/components/md-button";
+import { defineCustomElement } from "@awc-ui/core/components/awc-button";
 defineCustomElement();
 ```
 
@@ -181,12 +181,12 @@ integration renders a single-line text field before Core and its event capture
 are ready.
 
 ```html
-<md-text-field data-awc-browser-pending>
-  <div slot="awc-browser-placeholder" data-awc-browser-placeholder="md-text-field" aria-busy="true">
+<awc-text-field data-awc-browser-pending>
+  <div slot="awc-browser-placeholder" data-awc-browser-placeholder="awc-text-field" aria-busy="true">
     <span data-awc-placeholder-label>Name</span>
     <span data-awc-placeholder-value>Ada Lovelace</span>
   </div>
-</md-text-field>
+</awc-text-field>
 ```
 
 Render the label and value as encoded text or text nodes. Omit a secret value

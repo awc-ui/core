@@ -10,17 +10,17 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdProgressIndicatorCustomEvent } from "@awc-ui/core";
+import type { AwcProgressIndicatorCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdProgressIndicator as MdProgressIndicatorElement, defineCustomElement as defineMdProgressIndicator } from "@awc-ui/core/dist/components/md-progress-indicator.js";
+import { AwcProgressIndicator as AwcProgressIndicatorElement, defineCustomElement as defineAwcProgressIndicator } from "@awc-ui/core/dist/components/awc-progress-indicator.js";
 
-export type MdProgressIndicatorEvents = { onMdComplete: EventName<MdProgressIndicatorCustomEvent<void>> };
+export type MdProgressIndicatorEvents = { onMdComplete: EventName<AwcProgressIndicatorCustomEvent<void>> };
 
-export const MdProgressIndicator: StencilReactComponent<MdProgressIndicatorElement, MdProgressIndicatorEvents, Components.MdProgressIndicator> = /*@__PURE__*/ createComponent<MdProgressIndicatorElement, MdProgressIndicatorEvents, Components.MdProgressIndicator>({
-    tagName: 'md-progress-indicator',
-    elementClass: MdProgressIndicatorElement,
+export const MdProgressIndicator: StencilReactComponent<AwcProgressIndicatorElement, MdProgressIndicatorEvents, Components.AwcProgressIndicator> = /*@__PURE__*/ createComponent<AwcProgressIndicatorElement, MdProgressIndicatorEvents, Components.AwcProgressIndicator>({
+    tagName: 'awc-progress-indicator',
+    elementClass: AwcProgressIndicatorElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: { onMdComplete: 'mdComplete' } as MdProgressIndicatorEvents,
-    defineCustomElement: defineMdProgressIndicator
+    defineCustomElement: defineAwcProgressIndicator
 });

@@ -62,7 +62,7 @@ import {
       [title]="t('banking.screen.invest.title')"
       [subtitle]="t('banking.screen.invest.subtitle')"
     >
-      <md-chip aside awcCount [value]="totals.holdingCount"></md-chip>
+      <awc-chip aside awcCount [value]="totals.holdingCount"></awc-chip>
 
       <section class="kpi-grid">
         <awc-kpi-tile
@@ -83,7 +83,7 @@ import {
           [hasFoot]="true" [label]="t('banking.panel.holdings')">
           <span value><span awcNum [value]="holdings.length"></span></span>
           <span hint>{{ t('banking.kpi.watchlist') }}</span>
-          <md-chip trailing awcCount [value]="totals.watchlistCount"></md-chip>
+          <awc-chip trailing awcCount [value]="totals.watchlistCount"></awc-chip>
         </awc-kpi-tile>
       </section>
 
@@ -94,7 +94,7 @@ import {
         >
           @if (curve.length > 0) {
             <awc-chart
-              tag="md-area-chart"
+              tag="awc-area-chart"
               chartClass="chart-md"
               [series]="curveSeries"
               [xAxis]="curveAxis"
@@ -108,7 +108,7 @@ import {
 
         <awc-panel [title]="t('banking.panel.allocation')">
           <awc-chart
-            tag="md-pie-chart"
+            tag="awc-pie-chart"
             chartClass="chart-md"
             [data]="ringData"
             [valueFormatter]="formatCompact"
@@ -129,22 +129,22 @@ import {
 
       <awc-panel [title]="t('banking.panel.tradeTicket')">
         <div class="stack form-stack">
-          <md-select
+          <awc-select
             [attr.label]="t('banking.table.name')"
             [attr.value]="instrumentId()"
             (mdChange)="onPick($event)"
           >
             @for (h of holdings; track h.instrument.id) {
-              <md-select-option
+              <awc-select-option
                 [attr.value]="h.instrument.id"
                 [attr.label]="h.instrument.ticker + ' — ' + h.instrument.name"
-              ></md-select-option>
+              ></awc-select-option>
             }
-          </md-select>
+          </awc-select>
 
           <!-- No format-options: a quantity is a bare count of units, and a
                crypto holding is fractional to four places. -->
-          <md-number-field
+          <awc-number-field
             [attr.label]="t('banking.table.quantity')"
             [attr.value]="quantity()"
             [attr.min]="0"
@@ -154,7 +154,7 @@ import {
             [attr.locale]="showcase.state().locale"
             (mdInput)="onQuantityInput($event)"
             (mdChange)="onQuantityChange($event)"
-          ></md-number-field>
+          ></awc-number-field>
 
           @if (estimate(); as e) {
             <div class="stack">
@@ -174,27 +174,27 @@ import {
           }
 
           <div class="row">
-            <md-tooltip
+            <awc-tooltip
               [attr.text]="reason() ?? ''"
               [attr.disabled]="reason() === null ? '' : null"
             >
-              <md-button
+              <awc-button
                 variant="filled"
                 icon="trending_up"
                 [attr.soft-disabled]="reason() !== null || placed() ? '' : null"
                 (click)="placed.set(true)"
               >
                 {{ t('banking.action.buy') }}
-              </md-button>
-            </md-tooltip>
-            <md-button
+              </awc-button>
+            </awc-tooltip>
+            <awc-button
               variant="tonal"
               icon="trending_down"
               [attr.soft-disabled]="reason() !== null || placed() ? '' : null"
               (click)="placed.set(true)"
             >
               {{ t('banking.action.sell') }}
-            </md-button>
+            </awc-button>
             @if (placed()) {
               <span class="muted">{{ t('banking.msg.tradePlaced') }}</span>
             }
@@ -203,7 +203,7 @@ import {
       </awc-panel>
 
       <awc-panel [title]="t('banking.panel.holdings')">
-        <md-chip actions awcCount [value]="holdings.length"></md-chip>
+        <awc-chip actions awcCount [value]="holdings.length"></awc-chip>
         @if (holdings.length === 0) {
           <awc-empty-state [message]="t('banking.empty.holdings')" />
         } @else if (phone()) {
@@ -214,13 +214,13 @@ import {
             portfolio — and value, P/L and weight are exactly the columns that
             end up off-screen.
           -->
-          <md-list
+          <awc-list
             [attr.label]="t('banking.panel.holdings')"
             interaction-mode="navigation"
             list-style="segmented"
           >
             @for (h of holdings; track h.instrument.id) {
-              <md-list-item
+              <awc-list-item
                 type="link"
                 [attr.href]="withBase(route.instrument(h.instrument.id))"
                 [attr.headline]="h.instrument.name"
@@ -233,89 +233,89 @@ import {
                 lines="3"
               >
                 <span slot="leading">
-                  <md-avatar [attr.initials]="h.instrument.initials" size="small"></md-avatar>
+                  <awc-avatar [attr.initials]="h.instrument.initials" size="small"></awc-avatar>
                 </span>
                 <span slot="trailing" class="account-row__figures">
                   <span awcMoney [value]="h.marketValueEur"></span>
                   <bdi awcSigned [value]="h.unrealisedPlPct" kind="percent"></bdi>
                 </span>
-              </md-list-item>
+              </awc-list-item>
             }
-          </md-list>
+          </awc-list>
         } @else {
-          <md-table-container variant="outlined" class="table-host">
-            <md-table
+          <awc-table-container variant="outlined" class="table-host">
+            <awc-table
               [attr.label]="t('banking.panel.holdings')"
               [attr.column-template]="layout.columns"
               [attr.min-width]="layout.minWidth"
               keep-height="false"
               striped
             >
-              <md-table-head>
-                <md-table-row rowgroup="head">
-                  <md-table-cell head scope="col">{{ t('banking.table.ticker') }}</md-table-cell>
-                  <md-table-cell head scope="col">{{ t('banking.table.name') }}</md-table-cell>
-                  <md-table-cell head scope="col">{{ t('banking.table.kind') }}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>{{ t('banking.table.quantity') }}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>{{ t('banking.table.price') }}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>{{ t('banking.table.value') }}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>{{ t('banking.table.pl') }}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>{{ t('banking.table.plPct') }}</md-table-cell>
-                  <md-table-cell head scope="col" numeric>{{ t('banking.table.allocation') }}</md-table-cell>
-                </md-table-row>
-              </md-table-head>
-              <md-table-body>
+              <awc-table-head>
+                <awc-table-row rowgroup="head">
+                  <awc-table-cell head scope="col">{{ t('banking.table.ticker') }}</awc-table-cell>
+                  <awc-table-cell head scope="col">{{ t('banking.table.name') }}</awc-table-cell>
+                  <awc-table-cell head scope="col">{{ t('banking.table.kind') }}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>{{ t('banking.table.quantity') }}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>{{ t('banking.table.price') }}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>{{ t('banking.table.value') }}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>{{ t('banking.table.pl') }}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>{{ t('banking.table.plPct') }}</awc-table-cell>
+                  <awc-table-cell head scope="col" numeric>{{ t('banking.table.allocation') }}</awc-table-cell>
+                </awc-table-row>
+              </awc-table-head>
+              <awc-table-body>
                 @for (h of holdings; track h.instrument.id) {
-                  <md-table-row [attr.value]="h.instrument.id">
-                    <md-table-cell>
+                  <awc-table-row [attr.value]="h.instrument.id">
+                    <awc-table-cell>
                       <!-- routerLink, not an href with a click handler: the
                            router owns in-app navigation here and keeps the
                            drill from reloading the document. -->
                       <a class="drill" [routerLink]="appPath(route.instrument(h.instrument.id))">
                         <span class="strong">{{ h.instrument.ticker }}</span>
                       </a>
-                    </md-table-cell>
-                    <md-table-cell>{{ h.instrument.name }}</md-table-cell>
-                    <md-table-cell>
-                      <md-chip
+                    </awc-table-cell>
+                    <awc-table-cell>{{ h.instrument.name }}</awc-table-cell>
+                    <awc-table-cell>
+                      <awc-chip
                         awcChip
                         [labelKey]="h.instrument.kindKey"
                         [color]="kindColour(h.instrument.kind)"
-                      ></md-chip>
-                    </md-table-cell>
-                    <md-table-cell numeric>
+                      ></awc-chip>
+                    </awc-table-cell>
+                    <awc-table-cell numeric>
                       <span
                         awcNum
                         [value]="h.quantity"
                         [digits]="h.instrument.kind === 'crypto' ? 4 : 2"
                       ></span>
-                    </md-table-cell>
-                    <md-table-cell numeric><span awcMoney [value]="h.instrument.priceEur"></span></md-table-cell>
-                    <md-table-cell numeric><span awcMoney [value]="h.marketValueEur" [compact]="true"></span></md-table-cell>
-                    <md-table-cell numeric><bdi awcSigned [value]="h.unrealisedPlEur" [compact]="true"></bdi></md-table-cell>
-                    <md-table-cell numeric><bdi awcSigned [value]="h.unrealisedPlPct" kind="percent"></bdi></md-table-cell>
-                    <md-table-cell numeric><span awcPercent [value]="h.allocation" [digits]="1"></span></md-table-cell>
-                  </md-table-row>
+                    </awc-table-cell>
+                    <awc-table-cell numeric><span awcMoney [value]="h.instrument.priceEur"></span></awc-table-cell>
+                    <awc-table-cell numeric><span awcMoney [value]="h.marketValueEur" [compact]="true"></span></awc-table-cell>
+                    <awc-table-cell numeric><bdi awcSigned [value]="h.unrealisedPlEur" [compact]="true"></bdi></awc-table-cell>
+                    <awc-table-cell numeric><bdi awcSigned [value]="h.unrealisedPlPct" kind="percent"></bdi></awc-table-cell>
+                    <awc-table-cell numeric><span awcPercent [value]="h.allocation" [digits]="1"></span></awc-table-cell>
+                  </awc-table-row>
                 }
-              </md-table-body>
-            </md-table>
-          </md-table-container>
+              </awc-table-body>
+            </awc-table>
+          </awc-table-container>
         }
       </awc-panel>
 
       <div class="grid-2">
         <awc-panel [title]="t('banking.panel.watchlist')">
-          <md-chip actions awcCount [value]="watchlist.length"></md-chip>
+          <awc-chip actions awcCount [value]="watchlist.length"></awc-chip>
           @if (watchlist.length === 0) {
             <awc-empty-state [message]="t('banking.empty.watchlist')" />
           } @else {
-            <md-list
+            <awc-list
               [attr.label]="t('banking.panel.watchlist')"
               interaction-mode="navigation"
               list-style="segmented"
             >
               @for (instrument of watchlist; track instrument.id) {
-                <md-list-item
+                <awc-list-item
                   type="link"
                   [attr.href]="withBase(route.instrument(instrument.id))"
                   [attr.headline]="instrument.name"
@@ -324,43 +324,43 @@ import {
                   lines="3"
                 >
                   <span slot="leading">
-                    <md-avatar [attr.initials]="instrument.initials" size="small"></md-avatar>
+                    <awc-avatar [attr.initials]="instrument.initials" size="small"></awc-avatar>
                   </span>
                   <span slot="trailing" class="account-row__figures">
                     <span awcMoney [value]="instrument.priceEur"></span>
                     <bdi awcSigned [value]="instrument.dayChangePct" kind="percent"></bdi>
                   </span>
-                </md-list-item>
+                </awc-list-item>
               }
-            </md-list>
+            </awc-list>
           }
         </awc-panel>
 
         <awc-panel [title]="t('banking.panel.tradeHistory')">
-          <md-chip actions awcCount [value]="trades.length"></md-chip>
+          <awc-chip actions awcCount [value]="trades.length"></awc-chip>
           @if (trades.length === 0) {
             <awc-empty-state [message]="t('banking.empty.trades')" />
           } @else {
-            <md-list
+            <awc-list
               [attr.label]="t('banking.panel.tradeHistory')"
               interaction-mode="multi-action"
               list-style="segmented"
             >
               @for (trade of trades; track trade.id) {
-                <md-list-item
+                <awc-list-item
                   [attr.headline]="trade.instrumentId"
                   [attr.overline]="t.formatDate(trade.date, 'medium')"
                   [attr.supporting-text]="t(trade.sideKey) + ' · ' + t(trade.statusKey)"
                   lines="3"
                 >
                   <span slot="trailing" class="row">
-                    <md-chip awcChip [labelKey]="trade.sideKey" [color]="sideColour(trade.side)"></md-chip>
-                    <md-chip awcChip [labelKey]="trade.statusKey" [color]="statusColour(trade.status)"></md-chip>
+                    <awc-chip awcChip [labelKey]="trade.sideKey" [color]="sideColour(trade.side)"></awc-chip>
+                    <awc-chip awcChip [labelKey]="trade.statusKey" [color]="statusColour(trade.status)"></awc-chip>
                     <span awcMoney [value]="trade.amountEur"></span>
                   </span>
-                </md-list-item>
+                </awc-list-item>
               }
-            </md-list>
+            </awc-list>
           }
         </awc-panel>
       </div>

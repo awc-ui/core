@@ -15,13 +15,13 @@ export interface OrgNode {
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <md-organization-chart
+    <awc-organization-chart
       [nodes]="nodes"
       [attr.label]="t('screen.groups.title')"
       [attr.expand-label]="t('action.expand')"
       [attr.collapse-label]="t('action.collapse')"
       orientation="vertical"
-    ></md-organization-chart>
+    ></awc-organization-chart>
   `,
 })
 export class OrgChartComponent extends ShowcaseComponent {

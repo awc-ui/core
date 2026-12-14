@@ -2,7 +2,7 @@ import SwiftUI
 import Observation
 import QuartzCore
 
-/// Scroll context an md-table-container (or a frozen md-table body) supplies to its grid.
+/// Scroll context an awc-table-container (or a frozen awc-table body) supplies to its grid.
 struct AWCTableScrollContext: Equatable {
     var offset: CGPoint = .zero          // logical (inline-start = 0)
     var viewport: CGSize? = nil
@@ -36,7 +36,7 @@ final class AWCTableGeometryBox {
     var lastHeight: CGFloat = 0
 }
 
-/// md-table (md-table.tsx / md-table.css): shared column tracks, row groups, selection / sort coordination,
+/// awc-table (awc-table.tsx / awc-table.css): shared column tracks, row groups, selection / sort coordination,
 /// expandable rows, loading (overlay / skeleton) and empty states.
 struct AWCNativeTable: View {
     let node: AWCNode
@@ -74,7 +74,7 @@ struct AWCNativeTable: View {
     /// Host-supplied pointer (Laboratory live previews, tests) in the "awc-native-preview" space.
     @Environment(\.awcNativePointerState) private var pointer
 
-    var p: [String: AWCValue] { (AWCComponentCatalog.defaults["md-table"] ?? [:]).merging(node.properties) { _, n in n } }
+    var p: [String: AWCValue] { (AWCComponentCatalog.defaults["awc-table"] ?? [:]).merging(node.properties) { _, n in n } }
     func s(_ k: String, _ f: String = "") -> String { p[k]?.string ?? f }
     func b(_ k: String, _ f: Bool = false) -> Bool { p[k]?.bool ?? f }
     func n(_ k: String, _ f: Double = 0) -> Double { p[k]?.number ?? f }
@@ -154,7 +154,7 @@ struct AWCNativeTable: View {
 
     // MARK: Behaviour
 
-    func emit(_ name: String, _ detail: AWCValue = .null, tag: String = "md-table", id: String? = nil) {
+    func emit(_ name: String, _ detail: AWCValue = .null, tag: String = "awc-table", id: String? = nil) {
         if name == "mdSelectionChange" { runtime.announcedCount = Int(detail["count"].number ?? 0) }
         onEvent(AWCEvent(name: name, tag: tag, nodeID: id ?? node.id, detail: detail))
     }
@@ -164,7 +164,7 @@ struct AWCNativeTable: View {
     func selectionState(_ rows: [AWCTableRowEntry]) -> AWCTableSelectionState { AWCTableSelectionState.compute(selectableRows(rows)) }
     /// Row selection change (checkbox, toggle or select-all), emitted as the source does.
     /// A row's `selected` changed (checkbox, keyboard, host property): the source's row watcher emits mdRowSelectionChange
-    /// and md-table handles it during that dispatch — single mode first deselects the others (their events reach the
+    /// and awc-table handles it during that dispatch — single mode first deselects the others (their events reach the
     /// application first), then the recomputed mdSelectionChange — so the application sees the row's own event last.
     func setSelected(_ row: AWCTableRowEntry, _ value: Bool, _ rows: [AWCTableRowEntry], alreadyApplied: Bool = false) {
         guard alreadyApplied || runtime.isSelected(row) != value else { return }
@@ -172,11 +172,11 @@ struct AWCNativeTable: View {
         if selectionMode == "single" && value {
             for other in rows where other.group == .body && other.id != row.id && runtime.isSelected(other) {
                 runtime.selected[other.id] = false
-                emit("mdRowSelectionChange", ["selected": false, "value": .string(other.identity)], tag: "md-table-row", id: other.id)
+                emit("mdRowSelectionChange", ["selected": false, "value": .string(other.identity)], tag: "awc-table-row", id: other.id)
             }
         }
         emit("mdSelectionChange", selectionState(rows).detail)
-        emit("mdRowSelectionChange", ["selected": .bool(value), "value": .string(row.identity)], tag: "md-table-row", id: row.id)
+        emit("mdRowSelectionChange", ["selected": .bool(value), "value": .string(row.identity)], tag: "awc-table-row", id: row.id)
     }
     /// Host property changes the source's row watchers report (selected / expanded set by the application).
     func authored(_ changes: [AWCTableRuntime.AuthoredChange], _ rows: [AWCTableRowEntry]) {
@@ -185,21 +185,21 @@ struct AWCNativeTable: View {
         for c in changes { if let v = c.selected { runtime.selected[c.row.id] = !v } }
         for c in changes {
             if let v = c.selected { setSelected(c.row, v, rows, alreadyApplied: true) }
-            if let v = c.expanded { runtime.expandOpening = v; emit("mdRowExpandedChange", ["expanded": .bool(v)], tag: "md-table-row", id: c.row.id) }
+            if let v = c.expanded { runtime.expandOpening = v; emit("mdRowExpandedChange", ["expanded": .bool(v)], tag: "awc-table-row", id: c.row.id) }
         }
     }
     /// `selection` switched to single with several rows selected: the first stays, the rest are deselected.
     func trimSingle(_ rows: [AWCTableRowEntry]) {
         let selected = rows.filter { $0.group == .body && runtime.isSelected($0) }
         guard selected.count > 1 else { return }
-        for r in selected.dropFirst() { runtime.selected[r.id] = false; emit("mdRowSelectionChange", ["selected": false, "value": .string(r.identity)], tag: "md-table-row", id: r.id) }
+        for r in selected.dropFirst() { runtime.selected[r.id] = false; emit("mdRowSelectionChange", ["selected": false, "value": .string(r.identity)], tag: "awc-table-row", id: r.id) }
         emit("mdSelectionChange", selectionState(rows).detail)
     }
     func selectAll(_ value: Bool, _ rows: [AWCTableRowEntry]) {
         if value && selectionMode != "multiple" { return }
         for row in rows where row.group == .body && (!value || (!row.bool("disabled") && row.bool("selectable", true))) && runtime.isSelected(row) != value {
             runtime.selected[row.id] = value
-            emit("mdRowSelectionChange", ["selected": .bool(value), "value": .string(row.identity)], tag: "md-table-row", id: row.id)
+            emit("mdRowSelectionChange", ["selected": .bool(value), "value": .string(row.identity)], tag: "awc-table-row", id: row.id)
         }
         emit("mdSelectionChange", selectionState(rows).detail)
     }
@@ -215,7 +215,7 @@ struct AWCNativeTable: View {
         arm()
         emit("mdSortChange", ["column": .string(column), "order": .string(order)])
     }
-    /// FLIP bracket (md-table.tsx armMotion): the consumer's synchronous reorder glides the rows.
+    /// FLIP bracket (awc-table.tsx armMotion): the consumer's synchronous reorder glides the rows.
     func arm() { if s("motion") != "none" { runtime.armedUntil = CACurrentMediaTime() + 0.6 } }
     func pinColumn(_ column: Int, _ side: String, _ rows: [AWCTableRowEntry]) -> String? {
         guard var layout = runtime.pinLayout ?? AWCTablePinLayout.make(template: s("columnTemplate"), rows: rows) else { return nil }
@@ -253,7 +253,7 @@ struct AWCNativeTable: View {
         let value = !runtime.isExpanded(row)
         runtime.expandOpening = value
         runtime.expanded[id] = value
-        emit("mdRowExpandedChange", ["expanded": .bool(value)], tag: "md-table-row", id: id)
+        emit("mdRowExpandedChange", ["expanded": .bool(value)], tag: "awc-table-row", id: id)
     }
 
     // MARK: Body
@@ -279,7 +279,7 @@ struct AWCNativeTable: View {
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { if !b("frozenHeader") { geometry.lastHeight = $0 } }
         .frame(minHeight: b("keepHeight", true) && !b("frozenHeader") ? heightFloor : nil, alignment: .top)
         .onAppear {
-            // md-table.tsx componentDidLoad: two animation frames after the first layout, min-block-size = that height.
+            // awc-table.tsx componentDidLoad: two animation frames after the first layout, min-block-size = that height.
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.034) { if heightFloor == nil, b("keepHeight", true), geometry.lastHeight > 1 { heightFloor = geometry.lastHeight.rounded() } }
         }
         .font(AWCNativeFonts.label(size: m.fontSize, weight: 400))
@@ -296,7 +296,7 @@ struct AWCNativeTable: View {
         .modifier(AWCTableAXRoot(kind: env.axMode == .presentational ? .group : .table,
                                  label: env.axMode == .presentational ? "" : ([s("label"), s("caption")].first { !$0.isEmpty } ?? "Data table"), identifier: node.id,
                                  hint: s("summary"), ariaRowCount: ariaRowCount(rows), columnCount: geometry.grid.widths.count))
-        .awcInspect(nodeID: node.id, name: "md-table") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-table") { _ in
             let st = selectionState(rows)
             return ["role": .string(rows.contains { $0.bool("expandable") } ? "treegrid" : "table"), "sortBy": .string(sortBy), "sortOrder": .string(sortOrder),
                     "selectionCount": .number(Double(st.count)), "total": .number(Double(st.total)), "all": .bool(st.all), "indeterminate": .bool(st.indeterminate),
@@ -360,10 +360,10 @@ struct AWCNativeTable: View {
         .background(alignment: .top) { gridPartBackground(rows, env) }
         .opacity(b("frozenHeader") ? 1 : (part(.grid).opacity ?? 1))
         .awcCheckboxAppearance(env.metrics.compact ? .init(touchTargetSize: 32) : .init())
-        // Expanded zone: opens on the spatial spring (500 ms), closes on the exit curve (200 ms) — md-table-row.css.
+        // Expanded zone: opens on the spatial spring (500 ms), closes on the exit curve (200 ms) — awc-table-row.css.
         // (Only for the same rows: a reorder or a page change is the FLIP's, not an expansion.)
         .animation(reduced ? nil : expandAnimation(shown.map(\.id), gridRows.map(\.expandedFraction)), value: zip(shown.map(\.id), gridRows.map(\.expandedFraction)).map { "\($0)=\($1)" })
-        // FLIP (md-table.tsx armMotion → captureFlip): rows jump to the new order, then each glides from its old box.
+        // FLIP (awc-table.tsx armMotion → captureFlip): rows jump to the new order, then each glides from its old box.
         .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("awc-native-preview")) } action: { geometry.frame = $0 }
         .onContinuousHover(coordinateSpace: .local) { phase in
             switch phase {
@@ -414,14 +414,14 @@ struct AWCNativeTable: View {
     func headerFloors(_ shown: [AWCTableRowEntry]) -> (row: Int, skip: Set<Int>, extra: [Int: Double])? {
         guard b("frozenHeader"), let i = shown.firstIndex(where: { $0.group == .head }) else { return nil }
         let cells = shown[i].cells
-        let hasLabels = cells.contains { c in c.children.contains { $0.tag == "md-table-sort-label" } }
+        let hasLabels = cells.contains { c in c.children.contains { $0.tag == "awc-table-sort-label" } }
         let hasPins = shown.contains { r in r.cells.contains { ["start", "end"].contains($0.properties["sticky"]?.string ?? "") } } || runtime.pinLayout != nil
         guard hasLabels || hasPins else { return nil }
         // The source measures the children's border boxes: a sort label overhangs its margin box by 4px per side.
         var skip: Set<Int> = [], extra: [Int: Double] = [:]
         for p in placements(shown[i]) {
             if p.cell.properties["padding"]?.string == "checkbox" { skip.insert(p.column) }
-            if p.cell.children.contains(where: { $0.tag == "md-table-sort-label" }) { extra[p.column] = 8 }
+            if p.cell.children.contains(where: { $0.tag == "awc-table-sort-label" }) { extra[p.column] = 8 }
         }
         return (i, skip, extra)
     }
@@ -481,7 +481,7 @@ struct AWCNativeTable: View {
                                activate: { rowClick(shown[r]) }, index: r, selected: runtime.isSelected(shown[r]), expanded: runtime.isExpanded(shown[r]),
                                ariaRowIndex: ariaRowIndex(shown[r], shown))
                 .modifier(AWCTableFlipEffect(flip: runtime.flips[shown[r].id], probe: nil, motion: nil))
-                .awcInspect(nodeID: shown[r].id, name: "md-table-row") { size in
+                .awcInspect(nodeID: shown[r].id, name: "awc-table-row") { size in
                     ["group": .string(shown[r].group.rawValue), "selected": .bool(runtime.isSelected(shown[r])), "expanded": .bool(runtime.isExpanded(shown[r])),
                      "hovered": .bool(hover == shown[r].id), "height": .number(Double(size.height))]
                 }
@@ -501,7 +501,7 @@ struct AWCNativeTable: View {
         }
     }
 
-    /// aria-rowindex (md-table.tsx syncRows, with row-count set): 1-based, header rows first, body rows offset by row-offset,
+    /// aria-rowindex (awc-table.tsx syncRows, with row-count set): 1-based, header rows first, body rows offset by row-offset,
     /// foot rows after the whole data set.
     func ariaRowIndex(_ row: AWCTableRowEntry, _ shown: [AWCTableRowEntry]) -> Int? {
         let count = Int(node.properties["rowCount"]?.number ?? 0); guard count > 0 else { return nil }
@@ -513,7 +513,7 @@ struct AWCNativeTable: View {
         let count = Int(node.properties["rowCount"]?.number ?? 0)
         return count > 0 ? count + rows.filter { $0.group != .body }.count : nil
     }
-    /// The select-all checkbox as shown (single mode: disabled and cleared, md-table.tsx syncSelectionUI).
+    /// The select-all checkbox as shown (single mode: disabled and cleared, awc-table.tsx syncSelectionUI).
     func selectAllBox(_ st: AWCTableSelectionState) -> [Bool] {
         selectionMode == "single" ? [false, false, true] : selectionMode == "none" ? [false, false, false] : [st.all, st.indeterminate, false]
     }
@@ -536,7 +536,7 @@ struct AWCNativeTable: View {
     func rowClick(_ row: AWCTableRowEntry) {
         guard row.bool("clickable"), !row.bool("disabled") else { return }
         if rowFocus.handles[row.id]?.isFocused != true { _ = rowFocus.handles[row.id]?.requestPointerFocus?() }
-        emit("mdRowClick", ["value": .string(row.identity), "row": .string(row.id)], tag: "md-table-row", id: row.id)
+        emit("mdRowClick", ["value": .string(row.identity), "row": .string(row.id)], tag: "awc-table-row", id: row.id)
     }
 
     // MARK: Frozen header

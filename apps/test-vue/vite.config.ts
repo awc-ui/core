@@ -8,11 +8,11 @@ import { awcLazyRuntime } from '../../scripts/vite-awc-runtime.mjs';
 // the rationale; `strictPort: true` here for the same reason.
 export default defineConfig({
   plugins: [
-    awcLazyRuntime({ initialTags: ['md-button', 'md-checkbox', 'md-text-field', 'md-select', 'md-loading-indicator'] }),
+    awcLazyRuntime({ initialTags: ['awc-button', 'awc-checkbox', 'awc-text-field', 'awc-select', 'awc-loading-indicator'] }),
     vue({
       template: {
         compilerOptions: {
-          isCustomElement: (tag) => tag.startsWith('md-'),
+          isCustomElement: (tag) => tag.startsWith('awc-'),
         },
       },
     }),

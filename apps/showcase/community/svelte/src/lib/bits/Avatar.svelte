@@ -5,11 +5,11 @@
   export let size: 'small' | 'medium' | 'large' = 'small';
 </script>
 
-<md-avatar
+<awc-avatar
   src={person.avatar}
   name={person.displayName}
   initials={person.initials}
   {size}
   label={person.displayName}
   alt={$t('community.alt.arcs')}
-></md-avatar>
+></awc-avatar>

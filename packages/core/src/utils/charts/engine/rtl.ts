@@ -138,7 +138,7 @@ export function mirrorScene(scene: RenderScene): RenderScene {
 /**
  * Is this host laid out right-to-left? Reads the COMPUTED direction, so it
  * follows `dir` on any ancestor (or the document) rather than only an attribute
- * on the chart itself — the same test md-slider, md-tabs and md-tooltip use.
+ * on the chart itself — the same test awc-slider, awc-tabs and awc-tooltip use.
  */
 export function isRtl(el: Element | null | undefined): boolean {
   if (!el) return false;

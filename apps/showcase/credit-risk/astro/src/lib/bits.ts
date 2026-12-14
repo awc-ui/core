@@ -5,11 +5,11 @@
  * The React build has a `bits.tsx` full of one-line components (RatingChip,
  * CovenantChip, WatchDot) because a React component is a function call and
  * costs nothing to declare. An Astro component is a separate `.astro` file with
- * its own frontmatter, and eight of them that each render a single `<md-chip>`
+ * its own frontmatter, and eight of them that each render a single `<awc-chip>`
  * with a different colour lookup would be more ceremony than the thing they
  * wrap. So each one here returns the props, and the call site spreads them:
  *
- *     <md-chip {...ratingChip(t, cp.ratingLabel, band, cp.grade)} />
+ *     <awc-chip {...ratingChip(t, cp.ratingLabel, band, cp.grade)} />
  *
  * Same single source for the colour mapping, one file instead of eight, and the
  * element stays visible in the markup — which on a page whose whole point is
@@ -76,7 +76,7 @@ export function severityChip(t: T, severity: SignalSeverity) {
 }
 
 /**
- * `inline` on every dot. Without it `md-status-dot` is a block, and a dot set
+ * `inline` on every dot. Without it `awc-status-dot` is a block, and a dot set
  * beside a word sits on its own baseline a few pixels low — which is exactly
  * the misalignment this app was reported for once already.
  *

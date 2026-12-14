@@ -121,7 +121,7 @@ markup, and a prerendered file passes just as happily as a live server.
 finished document through `renderToString` from `@awc-ui/core/hydrate` — the
 same framework-agnostic primitive Astro's middleware and Nuxt's Nitro hook use —
 so the response already contains `<template shadowrootmode="open">` for every
-`md-*` element. Fetched with `fetch`, which runs no JavaScript, the page is
+`awc-*` element. Fetched with `fetch`, which runs no JavaScript, the page is
 styled and readable.
 
 **It was rendered for that request.** The same hook stamps
@@ -174,10 +174,10 @@ inlined into the server bundle and then re-bundled by adapter-node.
 
 **Three a11y warnings are silenced, and only on the library's elements.**
 Svelte's linter reasons about the tag it can see and cannot see into a shadow
-root, so it is wrong about `scope` on `<md-table-cell head>` (which forwards it
-onto a real `<th>`) and about a click handler on `<md-button>` (which renders a
+root, so it is wrong about `scope` on `<awc-table-cell head>` (which forwards it
+onto a real `<th>`) and about a click handler on `<awc-button>` (which renders a
 real `<button>`). `svelte.config.js` suppresses those codes only when the frame
-shows an `md-*` or `awc-*` tag, so the same warning on a real `<td>` or a real
+shows an `awc-*` or `awc-*` tag, so the same warning on a real `<td>` or a real
 `<div on:click>` still fails the build.
 
 **`server.mjs` exists for the front door.** `paths.base` means SvelteKit answers

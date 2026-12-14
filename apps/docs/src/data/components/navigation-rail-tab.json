@@ -1,9 +1,9 @@
 {
-  "tag": "md-navigation-rail-tab",
+  "tag": "awc-navigation-rail-tab",
   "title": "Navigation Rail Tab",
   "slug": "navigation-rail-tab",
   "category": "Navigation",
-  "subComponentOf": "md-navigation-rail",
+  "subComponentOf": "awc-navigation-rail",
   "storyId": null,
   "props": [
     {
@@ -234,8 +234,8 @@
     }
   ],
   "dependencies": [
-    "md-navigation-rail",
-    "md-ripple"
+    "awc-navigation-rail",
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

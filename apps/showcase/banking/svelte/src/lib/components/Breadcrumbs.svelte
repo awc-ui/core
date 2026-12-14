@@ -28,7 +28,7 @@
   }
 </script>
 
-<md-breadcrumbs
+<awc-breadcrumbs
   label={$t('banking.nav.breadcrumb')}
   max-items="4"
   items-before-collapse="1"
@@ -37,16 +37,16 @@
 >
   {#each crumbs as crumb, index (`${crumb.labelKey ?? crumb.label}-${index}`)}
     <!-- The last crumb is the page you are already on, so it is never a link —
-         md-breadcrumbs promotes it to `current` and gives it
+         awc-breadcrumbs promotes it to `current` and gives it
          `aria-current="page"` itself. `crumbsFor` already returns a null href
          for every deep trail's tail; the overview's single crumb is the one
          case that would otherwise link to itself. -->
-    <md-breadcrumb-item
+    <awc-breadcrumb-item
       href={crumb.href && index < crumbs.length - 1 ? withBase(crumb.href) : undefined}
     >
       <!-- A crumb is either a translated label or a proper noun. The kit
            returns exactly one of the two and never a pre-translated string. -->
       {crumb.labelKey ? $t(crumb.labelKey) : crumb.label}
-    </md-breadcrumb-item>
+    </awc-breadcrumb-item>
   {/each}
-</md-breadcrumbs>
+</awc-breadcrumbs>

@@ -46,9 +46,9 @@ import { appPath, route } from '../lib/routes';
                 <span class="person-row__meta">{{ duration }}</span>
               </div>
               <div class="row">
-                <md-button class="release-head__play" variant="filled" icon="play_arrow" (click)="playAll()">
+                <awc-button class="release-head__play" variant="filled" icon="play_arrow" (click)="playAll()">
                   {{ t('music.action.playAll') }}
-                </md-button>
+                </awc-button>
               </div>
             </div>
           </div>

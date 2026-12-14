@@ -1,7 +1,7 @@
 import SwiftUI
 import QuartzCore
 
-// md-organization-chart renderer: the source's centred connector tree (vertical/horizontal, RTL) in its scrolling
+// awc-organization-chart renderer: the source's centred connector tree (vertical/horizontal, RTL) in its scrolling
 // viewport, avatar cards, hung togglers, the selection trail, density, the fifteen hooks, state layers, hover elevation,
 // ripple, focus ring, the 300 ms emphasized transitions (as explicit tracks, sampled per frame), the unfold motion, the
 // roving tree-item focus and the WAI-ARIA tree keyboard model. Geometry comes from AWCOrgChartModel (OrgChartModel.swift).
@@ -202,8 +202,8 @@ struct AWCOrgChartProbe { let nodeID: String; let snapshot: (Double) -> AWCOrgCh
     static func now() -> Double { CACurrentMediaTime() * 1000 }
 }
 
-/// md-organization-chart, rendered from its properties. `renderChild` draws nested source components (md-avatar,
-/// md-icon-button, md-tooltip) through the production dispatch; `dispatch` emits the source events.
+/// awc-organization-chart, rendered from its properties. `renderChild` draws nested source components (awc-avatar,
+/// awc-icon-button, awc-tooltip) through the production dispatch; `dispatch` emits the source events.
 struct AWCNativeOrgChart: View {
     let nodeID: String
     let properties: [String: AWCValue]
@@ -378,7 +378,7 @@ struct AWCNativeOrgChart: View {
                 switch phase { case .active(let p): state.hoverPoint = p; case .ended: state.hoverPoint = nil }
             }
             // A press focuses the card's tree item (browsers move focus on mousedown); a release on the same card clicks it.
-            // Presses on a toggler belong to its md-icon-button.
+            // Presses on a toggler belong to its awc-icon-button.
             .simultaneousGesture(DragGesture(minimumDistance: 0, coordinateSpace: .local)
                 .onChanged { v in
                     guard state.pressPoint == nil else { return }
@@ -562,7 +562,7 @@ struct AWCNativeOrgChart: View {
                 AWCNativeBoxShadow(corners: .init(topLeft: corner, topRight: corner, bottomRight: corner, bottomLeft: corner), layers: shadow, placement: .outer)
             }
             // Paint order of the source card: background and border, the in-flow text, the positioned state layer and
-            // md-ripple, then md-avatar (its host is `position: relative`, later in the DOM) above them.
+            // awc-ripple, then awc-avatar (its host is `position: relative`, later in the DOM) above them.
             RoundedRectangle(cornerRadius: radius, style: .circular).fill(ns.backgroundColor.map { AWCTableColor.color($0, "#00000000") } ?? color(appearance.nodeColor, "surface-container-low", "#F7F2FA"))
             RoundedRectangle(cornerRadius: radius, style: .circular)
                 .strokeBorder(Color(.sRGB, red: border[0], green: border[1], blue: border[2], opacity: border[3]), lineWidth: v.borderWidth)
@@ -589,16 +589,16 @@ struct AWCNativeOrgChart: View {
         .accessibilityHidden(true)
     }
 
-    /// The avatar: md-avatar (medium, circle, primary-container), ringed by the node's accent (`box-shadow: 0 0 0 2px`).
+    /// The avatar: awc-avatar (medium, circle, primary-container), ringed by the node's accent (`box-shadow: 0 0 0 2px`).
     @ViewBuilder private func avatar(_ n: AWCOrgChartNode, accent: String?) -> some View {
         let m = metrics
-        renderChild(AWCNode(id: "org-avatar-" + n.id, tag: "md-avatar", properties: [
+        renderChild(AWCNode(id: "org-avatar-" + n.id, tag: "awc-avatar", properties: [
             "src": n.avatar.map(AWCValue.string) ?? .null, "initials": n.avatarInitials.map(AWCValue.string) ?? .null,
             "name": .string(n.name), "size": "medium", "shape": "circle", "colorFromName": false, "density": .number(density)]), nil)
             .awcAvatarAppearance(.init(containerColor: token("primary-container", "#EADDFF"), labelColor: token("on-primary-container", "#21005D")))
             .frame(width: m.avatar, height: m.avatar)
             .overlay { if let accent { Circle().stroke(Color(awcHex: accent), lineWidth: 2).padding(-1) } }
-            // ::part(avatar-image) is md-avatar's image part; ::part(avatar) fades the avatar with its accent ring.
+            // ::part(avatar-image) is awc-avatar's image part; ::part(avatar) fades the avatar with its accent ring.
             .awcAvatarPartAppearance(.init(imageOpacity: parts[.avatarImage].opacity), for: "org-avatar-" + n.id)
             .opacity(parts[.avatar].opacity ?? 1)
             .environment(\.layoutDirection, rtl ? .rightToLeft : .leftToRight)
@@ -633,21 +633,21 @@ struct AWCNativeOrgChart: View {
     }
 
     // MARK: toggler
-    /// md-tooltip (position bottom, the expand/collapse label) around an md-icon-button (xs, tonal, round, aria-hidden,
+    /// awc-tooltip (position bottom, the expand/collapse label) around an awc-icon-button (xs, tonal, round, aria-hidden,
     /// out of the tab order).
     @ViewBuilder private func toggle(_ item: AWCOrgChartLayout.Item, model: AWCOrgChartModel, layout: AWCOrgChartLayout, now: Double) -> some View {
         let n = item.node, m = metrics, expanded = model.isExpanded(n), t = item.toggle!
         let (opacity, transform) = motion(group: item.groupID, layout: layout, now: now)
-        let button = AWCNode(id: "org-toggle-" + n.id, tag: "md-icon-button", properties: [
+        let button = AWCNode(id: "org-toggle-" + n.id, tag: "awc-icon-button", properties: [
             "icon": .string(expanded ? "expand_less" : "expand_more"), "size": "xs", "variant": "tonal", "shape": "round",
             "aria-hidden": "true", "groupTabindex": -1, "density": .number(density)])
-        renderChild(AWCNode(id: "org-toggle-tip-" + n.id, tag: "md-tooltip", properties: [
+        renderChild(AWCNode(id: "org-toggle-tip-" + n.id, tag: "awc-tooltip", properties: [
             "text": .string(expanded ? s("collapseLabel", "Collapse") : s("expandLabel", "Expand")), "position": "bottom"], children: [button]), { event in
                 if event.name == "mdClick" && event.nodeID == button.id { state.pointerCommitAt = self.now(); toggleFold(n, model: model, focus: true) }
             })
             .awcIconButtonAppearance(.init(containerColor: token("surface-container-high", "#ECE6F0"), iconSize: m.toggle * 0.66, width: m.toggle, height: m.toggle))
             .frame(width: m.toggle, height: m.toggle)
-            // ::part(toggle) is the md-icon-button host (inside the card: it fades with the card's ::part(node) opacity too).
+            // ::part(toggle) is the awc-icon-button host (inside the card: it fades with the card's ::part(node) opacity too).
             .background { parts[.toggle].backgroundView }
             .opacity(opacity * (parts[.toggle].opacity ?? 1) * (parts.node(selected: model.isSelected(n)).opacity ?? 1) * fade(n.id, layout))
             .transformEffect(CGAffineTransform(translationX: t.minX, y: t.minY).concatenating(transform))
@@ -759,7 +759,7 @@ enum AWCOrgChartMotion {
     static func emphasized(_ x: Double) -> Double { AWCNativeButtonTiming.cubic(min(1, max(0, x)), x1: 0.2, y1: 0, x2: 0, y2: 1) }
 }
 
-/// Selectable cards carry an md-ripple in the selected colour.
+/// Selectable cards carry an awc-ripple in the selected colour.
 private struct AWCOrgChartRippleIf: ViewModifier {
     let enabled: Bool, radius: Double, color: String
     func body(content: Content) -> some View {
@@ -768,7 +768,7 @@ private struct AWCOrgChartRippleIf: ViewModifier {
 }
 
 extension AWCNativeView {
-    /// Production dispatch of md-organization-chart (AWCNativeView): the dedicated renderer above.
+    /// Production dispatch of awc-organization-chart (AWCNativeView): the dedicated renderer above.
     @ViewBuilder var nativeOrgChart: some View {
         let empties = node.children(inSlot: "empty")
         AWCNativeOrgChart(nodeID: node.id, properties: local, theme: theme,

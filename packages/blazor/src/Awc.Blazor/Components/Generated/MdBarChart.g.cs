@@ -3,7 +3,7 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// md-bar-chart — Material Design 3 Expressive bar chart, rendered
+/// awc-bar-chart — Material Design 3 Expressive bar chart, rendered
 /// by the in-house engine (Canvas2D + a DOM text overlay). No
 /// ECharts.
 /// </summary>
@@ -72,16 +72,16 @@ public sealed partial class MdBarChart : global::Awc.Blazor.Components.MdCompone
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public int Density { get; set; }
 
-    /// <summary>Maps the Core property <c>heightProp</c> of <c>md-bar-chart</c>.</summary>
+    /// <summary>Maps the Core property <c>heightProp</c> of <c>awc-bar-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string? Height { get; set; }
 
-    /// <summary>Maps the Core property <c>label</c> of <c>md-bar-chart</c>.</summary>
+    /// <summary>Maps the Core property <c>label</c> of <c>awc-bar-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string Label { get; set; } = "";
 
     /// <summary>Bar layout — <c>'horizontal'</c> swaps categories onto the y axis.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdBarChartLayout Layout { get; set; } = global::Awc.Blazor.Components.MdBarChartLayout.Vertical;
 
-    /// <summary>Maps the Core property <c>legend</c> of <c>md-bar-chart</c>.</summary>
+    /// <summary>Maps the Core property <c>legend</c> of <c>awc-bar-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdBarChartLegend Legend { get; set; } = global::Awc.Blazor.Components.MdBarChartLegend.TopEnd;
 
     /// <summary>
@@ -107,7 +107,7 @@ public sealed partial class MdBarChart : global::Awc.Blazor.Components.MdCompone
     /// <summary>Disable all animation (shorthand for <c>animation="none"</c>).</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool NoAnimation { get; set; }
 
-    /// <summary>Data fallback when no direct, unslotted <c>md-chart-series</c> children are present.</summary>
+    /// <summary>Data fallback when no direct, unslotted <c>awc-chart-series</c> children are present.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::System.Collections.Generic.IReadOnlyList<global::Awc.Blazor.Components.MdChartSeries> Series { get; set; } = [];
 
     /// <summary>Show numeric data labels on each bar.</summary>
@@ -132,10 +132,10 @@ public sealed partial class MdBarChart : global::Awc.Blazor.Components.MdCompone
     /// <summary>Title alignment over the plot: <c>start</c> (left), <c>center</c>, or <c>end</c> (right).</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdBarChartTitleAlign TitleAlign { get; set; } = global::Awc.Blazor.Components.MdBarChartTitleAlign.Start;
 
-    /// <summary>Maps the Core property <c>tooltip</c> of <c>md-bar-chart</c>.</summary>
+    /// <summary>Maps the Core property <c>tooltip</c> of <c>awc-bar-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdBarChartTooltip Tooltip { get; set; } = global::Awc.Blazor.Components.MdBarChartTooltip.Axis;
 
-    /// <summary>Raised for the Core event <c>mdBarClick</c> of <c>md-bar-chart</c>.</summary>
+    /// <summary>Raised for the Core event <c>mdBarClick</c> of <c>awc-bar-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Microsoft.AspNetCore.Components.EventCallback<global::Awc.Blazor.Components.MdBarChartBarClickEventArgs> OnMdBarClick { get; set; }
 
     /// <summary>Fires when the zoom window changes (drag, slider, or <c>setZoom</c>/<c>resetZoom</c>).</summary>
@@ -171,7 +171,7 @@ public sealed partial class MdBarChart : global::Awc.Blazor.Components.MdCompone
     public global::System.Threading.Tasks.Task SetZoomAsync(int startIndex, int endIndex, global::System.Threading.CancellationToken cancellationToken = default) =>
         CallVoidMethodAsync("setZoom", global::Awc.Blazor.Internal.Components.ChartDataWire.ZoomArguments(startIndex, endIndex), cancellationToken);
 
-    internal override string InteractiveOnlyTag => "md-bar-chart";
+    internal override string InteractiveOnlyTag => "awc-bar-chart";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -265,7 +265,7 @@ public sealed partial class MdBarChart : global::Awc.Blazor.Components.MdCompone
     };
 }
 
-/// <summary>The values Core accepts for the property <c>animation</c> of <c>md-bar-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>animation</c> of <c>awc-bar-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -290,7 +290,7 @@ public enum MdBarChartAnimation
     Stagger,
 }
 
-/// <summary>The values Core accepts for the property <c>layout</c> of <c>md-bar-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>layout</c> of <c>awc-bar-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -303,7 +303,7 @@ public enum MdBarChartLayout
     Vertical,
 }
 
-/// <summary>The values Core accepts for the property <c>legend</c> of <c>md-bar-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>legend</c> of <c>awc-bar-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -337,7 +337,7 @@ public enum MdBarChartLegend
     TopStart,
 }
 
-/// <summary>The values Core accepts for the property <c>stack</c> of <c>md-bar-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>stack</c> of <c>awc-bar-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -359,7 +359,7 @@ public enum MdBarChartStack
     Wiggle,
 }
 
-/// <summary>The values Core accepts for the property <c>titleAlign</c> of <c>md-bar-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>titleAlign</c> of <c>awc-bar-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -375,7 +375,7 @@ public enum MdBarChartTitleAlign
     Start,
 }
 
-/// <summary>The values Core accepts for the property <c>tooltip</c> of <c>md-bar-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>tooltip</c> of <c>awc-bar-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -391,7 +391,7 @@ public enum MdBarChartTooltip
     None,
 }
 
-/// <summary>The detail of the Core event <c>mdBarClick</c> of <c>md-bar-chart</c>.</summary>
+/// <summary>The detail of the Core event <c>mdBarClick</c> of <c>awc-bar-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -407,7 +407,7 @@ public sealed class MdBarChartBarClickEventArgs : global::System.EventArgs
     public required double? Value { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdZoom</c> of <c>md-bar-chart</c>.</summary>
+/// <summary>The detail of the Core event <c>mdZoom</c> of <c>awc-bar-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

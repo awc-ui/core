@@ -13,7 +13,7 @@ import type { Reconciler, ReconcileKind } from "./reconcile";
 import { createStepperSteps, restoreStepperPanelFocus, readSteps, stepsRendered, stepAt, type StepRegistration } from "./stepper-steps";
 import { clearStartupFailure, showStartupFailure } from "./startup-failure";
 
-const tag = "md-stepper";
+const tag = "awc-stepper";
 const changeEvent = "mdStepChange";
 const completeEvent = "mdComplete";
 

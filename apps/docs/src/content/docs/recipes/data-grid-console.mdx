@@ -1,6 +1,6 @@
 ---
 title: Bulk-action data grid console
-description: "An admin records screen: a filterable, sortable, paginated md-table with row selection, a bulk deactivate with snackbar undo, and a split-button export."
+description: "An admin records screen: a filterable, sortable, paginated awc-table with row selection, a bulk deactivate with snackbar undo, and a split-button export."
 tableOfContents:
   maxHeadingLevel: 2
 ---
@@ -8,8 +8,8 @@ tableOfContents:
 import ComponentDemo from "../../../components/ComponentDemo.astro";
 
 **The classic admin console, wired end to end.** A member directory on
-[`md-table`](/components/table/) — toolbar, sort labels, checkbox selection and
-pagination — filtered live by an [`md-search`](/components/search/) bar and a
+[`awc-table`](/components/table/) — toolbar, sort labels, checkbox selection and
+pagination — filtered live by an [`awc-search`](/components/search/) bar and a
 set of status filter chips. Selecting rows flips the toolbar into selection
 mode with a bulk **Deactivate** action; the snackbar that follows carries a
 real, working **Undo**. The table never touches the data: every reorder,
@@ -19,148 +19,148 @@ your own store or API.
 <ComponentDemo
   label="Live preview — filter, sort, select rows, then Deactivate and Undo"
   html={`<div style="display: grid; gap: 16px; max-width: 760px; margin-inline: auto;">
-  <md-search layout="docked" trigger="bar" full-width debounce="200"
+  <awc-search layout="docked" trigger="bar" full-width debounce="200"
              placeholder="Search name or role" input-aria-label="Search members">
     <div slot="results" data-match-count
          style="padding: 12px 16px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">
       12 of 12 members match
     </div>
-  </md-search>
+  </awc-search>
   <div role="group" aria-label="Filter by status" style="display: flex; gap: 8px; flex-wrap: wrap;">
-    <md-chip variant="filter" label="Active"></md-chip>
-    <md-chip variant="filter" label="Invited"></md-chip>
-    <md-chip variant="filter" label="Suspended"></md-chip>
+    <awc-chip variant="filter" label="Active"></awc-chip>
+    <awc-chip variant="filter" label="Invited"></awc-chip>
+    <awc-chip variant="filter" label="Suspended"></awc-chip>
   </div>
-  <md-table-container variant="outlined">
-    <md-table-toolbar slot="top" headline="Workspace members" supporting-text="Fabrikam GmbH · 12 seats" auto-bind>
-      <md-split-button slot="actions" id="export-split" variant="tonal" icon="download"
-                       label="Export CSV" menu-label="More export options" controls="export-menu"></md-split-button>
-      <md-button slot="selection-actions" variant="filled" icon="person_off" data-bulk>Deactivate</md-button>
-    </md-table-toolbar>
-    <md-table selection="multiple" striped label="Workspace members"
+  <awc-table-container variant="outlined">
+    <awc-table-toolbar slot="top" headline="Workspace members" supporting-text="Fabrikam GmbH · 12 seats" auto-bind>
+      <awc-split-button slot="actions" id="export-split" variant="tonal" icon="download"
+                       label="Export CSV" menu-label="More export options" controls="export-menu"></awc-split-button>
+      <awc-button slot="selection-actions" variant="filled" icon="person_off" data-bulk>Deactivate</awc-button>
+    </awc-table-toolbar>
+    <awc-table selection="multiple" striped label="Workspace members"
               column-template="auto 1.6fr 1fr 1.2fr 110px" min-width="620px"
               sort-by="last-active" sort-order="desc" row-count="12">
-      <md-table-head>
-        <md-table-row rowgroup="head">
-          <md-table-cell head padding="checkbox"><md-checkbox aria-label="Select all members"></md-checkbox></md-table-cell>
-          <md-table-cell head scope="col"><md-table-sort-label column="name">Member</md-table-sort-label></md-table-cell>
-          <md-table-cell head scope="col">Role</md-table-cell>
-          <md-table-cell head scope="col">Status</md-table-cell>
-          <md-table-cell head scope="col" numeric><md-table-sort-label column="last-active" default-order="desc">Last active</md-table-sort-label></md-table-cell>
-        </md-table-row>
-      </md-table-head>
-      <md-table-body>
-        <md-table-row value="u-01">
-          <md-table-cell padding="checkbox"><md-checkbox aria-label="Select Ada Okafor"></md-checkbox></md-table-cell>
-          <md-table-cell>Ada Okafor</md-table-cell>
-          <md-table-cell>Owner</md-table-cell>
-          <md-table-cell><span style="display: inline-flex; align-items: center; gap: 8px;"><md-status-dot size="small" state="online" inline></md-status-dot>Active</span></md-table-cell>
-          <md-table-cell numeric>1h ago</md-table-cell>
-        </md-table-row>
-        <md-table-row value="u-09">
-          <md-table-cell padding="checkbox"><md-checkbox aria-label="Select Mei-Ling Chen"></md-checkbox></md-table-cell>
-          <md-table-cell>Mei-Ling Chen</md-table-cell>
-          <md-table-cell>Admin</md-table-cell>
-          <md-table-cell><span style="display: inline-flex; align-items: center; gap: 8px;"><md-status-dot size="small" state="online" inline></md-status-dot>Active</span></md-table-cell>
-          <md-table-cell numeric>2h ago</md-table-cell>
-        </md-table-row>
-        <md-table-row value="u-02">
-          <md-table-cell padding="checkbox"><md-checkbox aria-label="Select Marius Ionescu"></md-checkbox></md-table-cell>
-          <md-table-cell>Marius Ionescu</md-table-cell>
-          <md-table-cell>Admin</md-table-cell>
-          <md-table-cell><span style="display: inline-flex; align-items: center; gap: 8px;"><md-status-dot size="small" state="online" inline></md-status-dot>Active</span></md-table-cell>
-          <md-table-cell numeric>3h ago</md-table-cell>
-        </md-table-row>
-        <md-table-row value="u-03">
-          <md-table-cell padding="checkbox"><md-checkbox aria-label="Select Priya Raghavan"></md-checkbox></md-table-cell>
-          <md-table-cell>Priya Raghavan</md-table-cell>
-          <md-table-cell>Editor</md-table-cell>
-          <md-table-cell><span style="display: inline-flex; align-items: center; gap: 8px;"><md-status-dot size="small" state="online" inline></md-status-dot>Active</span></md-table-cell>
-          <md-table-cell numeric>5h ago</md-table-cell>
-        </md-table-row>
-        <md-table-row value="u-07">
-          <md-table-cell padding="checkbox"><md-checkbox aria-label="Select Sofia Petrescu"></md-checkbox></md-table-cell>
-          <md-table-cell>Sofia Petrescu</md-table-cell>
-          <md-table-cell>Analyst</md-table-cell>
-          <md-table-cell><span style="display: inline-flex; align-items: center; gap: 8px;"><md-status-dot size="small" state="online" inline></md-status-dot>Active</span></md-table-cell>
-          <md-table-cell numeric>8h ago</md-table-cell>
-        </md-table-row>
-      </md-table-body>
+      <awc-table-head>
+        <awc-table-row rowgroup="head">
+          <awc-table-cell head padding="checkbox"><awc-checkbox aria-label="Select all members"></awc-checkbox></awc-table-cell>
+          <awc-table-cell head scope="col"><awc-table-sort-label column="name">Member</awc-table-sort-label></awc-table-cell>
+          <awc-table-cell head scope="col">Role</awc-table-cell>
+          <awc-table-cell head scope="col">Status</awc-table-cell>
+          <awc-table-cell head scope="col" numeric><awc-table-sort-label column="last-active" default-order="desc">Last active</awc-table-sort-label></awc-table-cell>
+        </awc-table-row>
+      </awc-table-head>
+      <awc-table-body>
+        <awc-table-row value="u-01">
+          <awc-table-cell padding="checkbox"><awc-checkbox aria-label="Select Ada Okafor"></awc-checkbox></awc-table-cell>
+          <awc-table-cell>Ada Okafor</awc-table-cell>
+          <awc-table-cell>Owner</awc-table-cell>
+          <awc-table-cell><span style="display: inline-flex; align-items: center; gap: 8px;"><awc-status-dot size="small" state="online" inline></awc-status-dot>Active</span></awc-table-cell>
+          <awc-table-cell numeric>1h ago</awc-table-cell>
+        </awc-table-row>
+        <awc-table-row value="u-09">
+          <awc-table-cell padding="checkbox"><awc-checkbox aria-label="Select Mei-Ling Chen"></awc-checkbox></awc-table-cell>
+          <awc-table-cell>Mei-Ling Chen</awc-table-cell>
+          <awc-table-cell>Admin</awc-table-cell>
+          <awc-table-cell><span style="display: inline-flex; align-items: center; gap: 8px;"><awc-status-dot size="small" state="online" inline></awc-status-dot>Active</span></awc-table-cell>
+          <awc-table-cell numeric>2h ago</awc-table-cell>
+        </awc-table-row>
+        <awc-table-row value="u-02">
+          <awc-table-cell padding="checkbox"><awc-checkbox aria-label="Select Marius Ionescu"></awc-checkbox></awc-table-cell>
+          <awc-table-cell>Marius Ionescu</awc-table-cell>
+          <awc-table-cell>Admin</awc-table-cell>
+          <awc-table-cell><span style="display: inline-flex; align-items: center; gap: 8px;"><awc-status-dot size="small" state="online" inline></awc-status-dot>Active</span></awc-table-cell>
+          <awc-table-cell numeric>3h ago</awc-table-cell>
+        </awc-table-row>
+        <awc-table-row value="u-03">
+          <awc-table-cell padding="checkbox"><awc-checkbox aria-label="Select Priya Raghavan"></awc-checkbox></awc-table-cell>
+          <awc-table-cell>Priya Raghavan</awc-table-cell>
+          <awc-table-cell>Editor</awc-table-cell>
+          <awc-table-cell><span style="display: inline-flex; align-items: center; gap: 8px;"><awc-status-dot size="small" state="online" inline></awc-status-dot>Active</span></awc-table-cell>
+          <awc-table-cell numeric>5h ago</awc-table-cell>
+        </awc-table-row>
+        <awc-table-row value="u-07">
+          <awc-table-cell padding="checkbox"><awc-checkbox aria-label="Select Sofia Petrescu"></awc-checkbox></awc-table-cell>
+          <awc-table-cell>Sofia Petrescu</awc-table-cell>
+          <awc-table-cell>Analyst</awc-table-cell>
+          <awc-table-cell><span style="display: inline-flex; align-items: center; gap: 8px;"><awc-status-dot size="small" state="online" inline></awc-status-dot>Active</span></awc-table-cell>
+          <awc-table-cell numeric>8h ago</awc-table-cell>
+        </awc-table-row>
+      </awc-table-body>
       <div slot="empty">No members match the current filters.</div>
-    </md-table>
-    <md-table-pagination slot="bottom" count="12" rows-per-page="5" rows-per-page-options="5,10,all"></md-table-pagination>
-  </md-table-container>
-  <md-menu id="export-menu" anchor="export-split" placement="bottom-end">
-    <md-menu-item headline="Export filtered rows" data-export="filtered"></md-menu-item>
-    <md-menu-item headline="Export selected rows" data-export="selected"></md-menu-item>
-    <md-menu-item headline="Export all members" data-export="all"></md-menu-item>
-  </md-menu>
-  <md-snackbar action="Undo"></md-snackbar>
+    </awc-table>
+    <awc-table-pagination slot="bottom" count="12" rows-per-page="5" rows-per-page-options="5,10,all"></awc-table-pagination>
+  </awc-table-container>
+  <awc-menu id="export-menu" anchor="export-split" placement="bottom-end">
+    <awc-menu-item headline="Export filtered rows" data-export="filtered"></awc-menu-item>
+    <awc-menu-item headline="Export selected rows" data-export="selected"></awc-menu-item>
+    <awc-menu-item headline="Export all members" data-export="all"></awc-menu-item>
+  </awc-menu>
+  <awc-snackbar action="Undo"></awc-snackbar>
 </div>`}
-  htmlForCode={`<md-search layout="docked" trigger="bar" full-width debounce="200"
+  htmlForCode={`<awc-search layout="docked" trigger="bar" full-width debounce="200"
            placeholder="Search name or role" input-aria-label="Search members">
   <div slot="results">12 of 12 members match</div>
-</md-search>
+</awc-search>
 
 <div role="group" aria-label="Filter by status">
-  <md-chip variant="filter" label="Active"></md-chip>
-  <md-chip variant="filter" label="Invited"></md-chip>
-  <md-chip variant="filter" label="Suspended"></md-chip>
+  <awc-chip variant="filter" label="Active"></awc-chip>
+  <awc-chip variant="filter" label="Invited"></awc-chip>
+  <awc-chip variant="filter" label="Suspended"></awc-chip>
 </div>
 
-<md-table-container variant="outlined">
-  <md-table-toolbar slot="top" headline="Workspace members" supporting-text="Fabrikam GmbH · 12 seats" auto-bind>
-    <md-split-button slot="actions" id="export-split" variant="tonal" icon="download"
-                     label="Export CSV" menu-label="More export options" controls="export-menu"></md-split-button>
-    <md-button slot="selection-actions" variant="filled" icon="person_off">Deactivate</md-button>
-  </md-table-toolbar>
+<awc-table-container variant="outlined">
+  <awc-table-toolbar slot="top" headline="Workspace members" supporting-text="Fabrikam GmbH · 12 seats" auto-bind>
+    <awc-split-button slot="actions" id="export-split" variant="tonal" icon="download"
+                     label="Export CSV" menu-label="More export options" controls="export-menu"></awc-split-button>
+    <awc-button slot="selection-actions" variant="filled" icon="person_off">Deactivate</awc-button>
+  </awc-table-toolbar>
 
-  <md-table selection="multiple" striped label="Workspace members"
+  <awc-table selection="multiple" striped label="Workspace members"
             column-template="auto 1.6fr 1fr 1.2fr 110px" min-width="620px"
             sort-by="last-active" sort-order="desc" row-count="12">
-    <md-table-head>
-      <md-table-row rowgroup="head">
-        <md-table-cell head padding="checkbox"><md-checkbox aria-label="Select all members"></md-checkbox></md-table-cell>
-        <md-table-cell head scope="col"><md-table-sort-label column="name">Member</md-table-sort-label></md-table-cell>
-        <md-table-cell head scope="col">Role</md-table-cell>
-        <md-table-cell head scope="col">Status</md-table-cell>
-        <md-table-cell head scope="col" numeric><md-table-sort-label column="last-active" default-order="desc">Last active</md-table-sort-label></md-table-cell>
-      </md-table-row>
-    </md-table-head>
-    <md-table-body>
-      <md-table-row value="u-01">
-        <md-table-cell padding="checkbox"><md-checkbox aria-label="Select Ada Okafor"></md-checkbox></md-table-cell>
-        <md-table-cell>Ada Okafor</md-table-cell>
-        <md-table-cell>Owner</md-table-cell>
-        <md-table-cell><span style="display: inline-flex; align-items: center; gap: 8px;"><md-status-dot size="small" state="online" inline></md-status-dot>Active</span></md-table-cell>
-        <md-table-cell numeric>1h ago</md-table-cell>
-      </md-table-row>
-      <!-- one md-table-row per record; render them from your data -->
-    </md-table-body>
+    <awc-table-head>
+      <awc-table-row rowgroup="head">
+        <awc-table-cell head padding="checkbox"><awc-checkbox aria-label="Select all members"></awc-checkbox></awc-table-cell>
+        <awc-table-cell head scope="col"><awc-table-sort-label column="name">Member</awc-table-sort-label></awc-table-cell>
+        <awc-table-cell head scope="col">Role</awc-table-cell>
+        <awc-table-cell head scope="col">Status</awc-table-cell>
+        <awc-table-cell head scope="col" numeric><awc-table-sort-label column="last-active" default-order="desc">Last active</awc-table-sort-label></awc-table-cell>
+      </awc-table-row>
+    </awc-table-head>
+    <awc-table-body>
+      <awc-table-row value="u-01">
+        <awc-table-cell padding="checkbox"><awc-checkbox aria-label="Select Ada Okafor"></awc-checkbox></awc-table-cell>
+        <awc-table-cell>Ada Okafor</awc-table-cell>
+        <awc-table-cell>Owner</awc-table-cell>
+        <awc-table-cell><span style="display: inline-flex; align-items: center; gap: 8px;"><awc-status-dot size="small" state="online" inline></awc-status-dot>Active</span></awc-table-cell>
+        <awc-table-cell numeric>1h ago</awc-table-cell>
+      </awc-table-row>
+      <!-- one awc-table-row per record; render them from your data -->
+    </awc-table-body>
     <div slot="empty">No members match the current filters.</div>
-  </md-table>
+  </awc-table>
 
-  <md-table-pagination slot="bottom" count="12" rows-per-page="5" rows-per-page-options="5,10,all"></md-table-pagination>
-</md-table-container>
+  <awc-table-pagination slot="bottom" count="12" rows-per-page="5" rows-per-page-options="5,10,all"></awc-table-pagination>
+</awc-table-container>
 
-<md-menu id="export-menu" anchor="export-split" placement="bottom-end">
-  <md-menu-item headline="Export filtered rows"></md-menu-item>
-  <md-menu-item headline="Export selected rows"></md-menu-item>
-  <md-menu-item headline="Export all members"></md-menu-item>
-</md-menu>
+<awc-menu id="export-menu" anchor="export-split" placement="bottom-end">
+  <awc-menu-item headline="Export filtered rows"></awc-menu-item>
+  <awc-menu-item headline="Export selected rows"></awc-menu-item>
+  <awc-menu-item headline="Export all members"></awc-menu-item>
+</awc-menu>
 
-<md-snackbar action="Undo"></md-snackbar>`}
+<awc-snackbar action="Undo"></awc-snackbar>`}
   script={`
-    const table = root.querySelector('md-table');
-    const body = root.querySelector('md-table-body');
-    const pager = root.querySelector('md-table-pagination');
-    const search = root.querySelector('md-search');
+    const table = root.querySelector('awc-table');
+    const body = root.querySelector('awc-table-body');
+    const pager = root.querySelector('awc-table-pagination');
+    const search = root.querySelector('awc-search');
     const readout = root.querySelector('[data-match-count]');
-    const chips = Array.from(root.querySelectorAll('md-chip[variant="filter"]'));
+    const chips = Array.from(root.querySelectorAll('awc-chip[variant="filter"]'));
     const bulkBtn = root.querySelector('[data-bulk]');
-    const split = root.querySelector('md-split-button');
-    const menu = root.querySelector('md-menu');
-    const snack = root.querySelector('md-snackbar');
+    const split = root.querySelector('awc-split-button');
+    const menu = root.querySelector('awc-menu');
+    const snack = root.querySelector('awc-snackbar');
 
     const STATE = { Active: 'online', Invited: 'away', Suspended: 'offline' };
     const members = [
@@ -206,14 +206,14 @@ your own store or API.
     }
 
     function rowHtml(m) {
-      return '<md-table-row value="' + m.id + '">' +
-        '<md-table-cell padding="checkbox"><md-checkbox aria-label="Select ' + m.name + '"></md-checkbox></md-table-cell>' +
-        '<md-table-cell>' + m.name + '</md-table-cell>' +
-        '<md-table-cell>' + m.role + '</md-table-cell>' +
-        '<md-table-cell><span style="display: inline-flex; align-items: center; gap: 8px;">' +
-        '<md-status-dot inline size="small" state="' + STATE[m.status] + '"></md-status-dot>' + m.status + '</span></md-table-cell>' +
-        '<md-table-cell numeric>' + ago(m.hoursAgo) + '</md-table-cell>' +
-        '</md-table-row>';
+      return '<awc-table-row value="' + m.id + '">' +
+        '<awc-table-cell padding="checkbox"><awc-checkbox aria-label="Select ' + m.name + '"></awc-checkbox></awc-table-cell>' +
+        '<awc-table-cell>' + m.name + '</awc-table-cell>' +
+        '<awc-table-cell>' + m.role + '</awc-table-cell>' +
+        '<awc-table-cell><span style="display: inline-flex; align-items: center; gap: 8px;">' +
+        '<awc-status-dot inline size="small" state="' + STATE[m.status] + '"></awc-status-dot>' + m.status + '</span></awc-table-cell>' +
+        '<awc-table-cell numeric>' + ago(m.hoursAgo) + '</awc-table-cell>' +
+        '</awc-table-row>';
     }
 
     function render() {
@@ -303,7 +303,7 @@ your own store or API.
     });
     // mdClose does not bubble — listen on the menu itself to unstick the chevron.
     menu.addEventListener('mdClose', () => { split.trailingChecked = false; });
-    menu.querySelectorAll('md-menu-item').forEach((item) => {
+    menu.querySelectorAll('awc-menu-item').forEach((item) => {
       item.addEventListener('mdClick', async () => {
         const kind = item.dataset.export;
         if (kind === 'selected') toast((await table.getSelection()).count, 'selected rows');
@@ -475,84 +475,84 @@ export function MemberConsole() {
   );
 }`}
   angular={`<!-- members-console.component.html -->
-<md-search layout="docked" trigger="bar" full-width debounce="200"
+<awc-search layout="docked" trigger="bar" full-width debounce="200"
   placeholder="Search name or role" input-aria-label="Search members"
   (mdSearch)="onSearch($any($event).detail.value)">
   <div slot="results">{{ rows.length }} of {{ members.length }} members match</div>
-</md-search>
+</awc-search>
 
 <div role="group" aria-label="Filter by status">
   @for (s of allStatuses; track s) {
-    <md-chip variant="filter" [label]="s"
-      (mdSelect)="toggleStatus(s, $any($event).detail.selected)"></md-chip>
+    <awc-chip variant="filter" [label]="s"
+      (mdSelect)="toggleStatus(s, $any($event).detail.selected)"></awc-chip>
   }
 </div>
 
-<md-table-container variant="outlined">
-  <md-table-toolbar slot="top" headline="Workspace members"
+<awc-table-container variant="outlined">
+  <awc-table-toolbar slot="top" headline="Workspace members"
     [supportingText]="'Fabrikam GmbH · ' + members.length + ' seats'" auto-bind>
-    <md-split-button slot="actions" id="export-split" variant="tonal" icon="download"
+    <awc-split-button slot="actions" id="export-split" variant="tonal" icon="download"
       label="Export CSV" menu-label="More export options" controls="export-menu"
       [trailingChecked]="menuOpen"
       (mdLeadingClick)="exportToast(rows.length, 'filtered rows')"
-      (mdTrailingClick)="menuOpen = $any($event).detail.checked"></md-split-button>
-    <md-button slot="selection-actions" variant="filled" icon="person_off"
-      (mdClick)="deactivate()">Deactivate</md-button>
-  </md-table-toolbar>
+      (mdTrailingClick)="menuOpen = $any($event).detail.checked"></awc-split-button>
+    <awc-button slot="selection-actions" variant="filled" icon="person_off"
+      (mdClick)="deactivate()">Deactivate</awc-button>
+  </awc-table-toolbar>
 
-  <md-table #grid selection="multiple" striped label="Workspace members"
+  <awc-table #grid selection="multiple" striped label="Workspace members"
     column-template="auto 1.6fr 1fr 1.2fr 110px" min-width="620px"
     [sortBy]="sort.column" [sortOrder]="sort.order"
     [rowOffset]="shownPage * perPage" [rowCount]="rows.length" [empty]="rows.length === 0"
     (mdSortChange)="sort = $any($event).detail"
     (mdSelectionChange)="selected = $any($event).detail.values">
-    <md-table-head>
-      <md-table-row rowgroup="head">
-        <md-table-cell head padding="checkbox"><md-checkbox aria-label="Select all members"></md-checkbox></md-table-cell>
-        <md-table-cell head scope="col"><md-table-sort-label column="name">Member</md-table-sort-label></md-table-cell>
-        <md-table-cell head scope="col">Role</md-table-cell>
-        <md-table-cell head scope="col">Status</md-table-cell>
-        <md-table-cell head scope="col" numeric>
-          <md-table-sort-label column="last-active" default-order="desc">Last active</md-table-sort-label>
-        </md-table-cell>
-      </md-table-row>
-    </md-table-head>
-    <md-table-body>
+    <awc-table-head>
+      <awc-table-row rowgroup="head">
+        <awc-table-cell head padding="checkbox"><awc-checkbox aria-label="Select all members"></awc-checkbox></awc-table-cell>
+        <awc-table-cell head scope="col"><awc-table-sort-label column="name">Member</awc-table-sort-label></awc-table-cell>
+        <awc-table-cell head scope="col">Role</awc-table-cell>
+        <awc-table-cell head scope="col">Status</awc-table-cell>
+        <awc-table-cell head scope="col" numeric>
+          <awc-table-sort-label column="last-active" default-order="desc">Last active</awc-table-sort-label>
+        </awc-table-cell>
+      </awc-table-row>
+    </awc-table-head>
+    <awc-table-body>
       @for (m of pageRows; track m.id) {
-        <md-table-row [value]="m.id">
-          <md-table-cell padding="checkbox"><md-checkbox [attr.aria-label]="'Select ' + m.name"></md-checkbox></md-table-cell>
-          <md-table-cell>{{ m.name }}</md-table-cell>
-          <md-table-cell>{{ m.role }}</md-table-cell>
-          <md-table-cell>
+        <awc-table-row [value]="m.id">
+          <awc-table-cell padding="checkbox"><awc-checkbox [attr.aria-label]="'Select ' + m.name"></awc-checkbox></awc-table-cell>
+          <awc-table-cell>{{ m.name }}</awc-table-cell>
+          <awc-table-cell>{{ m.role }}</awc-table-cell>
+          <awc-table-cell>
             <span style="display: inline-flex; align-items: center; gap: 8px;">
-              <md-status-dot size="small" [state]="dot[m.status]" inline></md-status-dot>{{ m.status }}
+              <awc-status-dot size="small" [state]="dot[m.status]" inline></awc-status-dot>{{ m.status }}
             </span>
-          </md-table-cell>
-          <md-table-cell numeric>{{ ago(m.hoursAgo) }}</md-table-cell>
-        </md-table-row>
+          </awc-table-cell>
+          <awc-table-cell numeric>{{ ago(m.hoursAgo) }}</awc-table-cell>
+        </awc-table-row>
       }
-    </md-table-body>
+    </awc-table-body>
     <div slot="empty">No members match the current filters.</div>
-  </md-table>
+  </awc-table>
 
-  <md-table-pagination slot="bottom" [count]="rows.length" [page]="shownPage"
+  <awc-table-pagination slot="bottom" [count]="rows.length" [page]="shownPage"
     [rowsPerPage]="perPage" rows-per-page-options="5,10,all"
     (mdPageChange)="page = $any($event).detail.page"
-    (mdRowsPerPageChange)="perPage = $any($event).detail.rowsPerPage; page = 0"></md-table-pagination>
-</md-table-container>
+    (mdRowsPerPageChange)="perPage = $any($event).detail.rowsPerPage; page = 0"></awc-table-pagination>
+</awc-table-container>
 
-<md-menu id="export-menu" anchor="export-split" placement="bottom-end"
+<awc-menu id="export-menu" anchor="export-split" placement="bottom-end"
   [open]="menuOpen" (mdClose)="menuOpen = false">
-  <md-menu-item headline="Export filtered rows" (mdClick)="exportToast(rows.length, 'filtered rows')"></md-menu-item>
-  <md-menu-item headline="Export selected rows" (mdClick)="exportToast(selected.length, 'selected rows')"></md-menu-item>
-  <md-menu-item headline="Export all members" (mdClick)="exportToast(members.length, 'members')"></md-menu-item>
-</md-menu>
+  <awc-menu-item headline="Export filtered rows" (mdClick)="exportToast(rows.length, 'filtered rows')"></awc-menu-item>
+  <awc-menu-item headline="Export selected rows" (mdClick)="exportToast(selected.length, 'selected rows')"></awc-menu-item>
+  <awc-menu-item headline="Export all members" (mdClick)="exportToast(members.length, 'members')"></awc-menu-item>
+</awc-menu>
 
 <!-- The action button never closes the snackbar itself: hide with a reason,
      then branch on that reason in mdClose. -->
-<md-snackbar #snack [message]="snackMessage" [action]="snackAction"
+<awc-snackbar #snack [message]="snackMessage" [action]="snackAction"
   (mdAction)="$any(snack).hide('action')"
-  (mdClose)="onSnackClose($any($event).detail.reason)"></md-snackbar>
+  (mdClose)="onSnackClose($any($event).detail.reason)"></awc-snackbar>
 
 // members-console.component.ts
 import { Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, ViewChild } from '@angular/core';
@@ -833,7 +833,7 @@ function exportToast(n: number, scope: string) {
 </template>`}
   svelte={`<script>
   import { onMount } from 'svelte';
-  // Registers every md-* element on the client. In SvelteKit, onMount already
+  // Registers every awc-* element on the client. In SvelteKit, onMount already
   // guarantees the browser — a plain SPA can call this at module level instead.
   import { defineCustomElements } from '@awc-ui/svelte';
 
@@ -914,100 +914,100 @@ function exportToast(n: number, scope: string) {
   }
 </script>
 
-<md-search layout="docked" trigger="bar" full-width debounce="200"
+<awc-search layout="docked" trigger="bar" full-width debounce="200"
   placeholder="Search name or role" input-aria-label="Search members"
   on:mdSearch={(e) => withMotion(() => (query = e.detail.value))}>
   <div slot="results">{rows.length} of {members.length} members match</div>
-</md-search>
+</awc-search>
 
 <div role="group" aria-label="Filter by status">
   {#each ['Active', 'Invited', 'Suspended'] as s}
-    <md-chip variant="filter" label={s}
+    <awc-chip variant="filter" label={s}
       on:mdSelect={(e) => withMotion(() => {
         statuses = e.detail.selected ? [...statuses, s] : statuses.filter((x) => x !== s);
-      })}></md-chip>
+      })}></awc-chip>
   {/each}
 </div>
 
-<md-table-container variant="outlined">
-  <md-table-toolbar slot="top" headline="Workspace members"
+<awc-table-container variant="outlined">
+  <awc-table-toolbar slot="top" headline="Workspace members"
     supporting-text={'Fabrikam GmbH · ' + members.length + ' seats'} auto-bind>
-    <md-split-button bind:this={splitEl} slot="actions" id="export-split" variant="tonal"
+    <awc-split-button bind:this={splitEl} slot="actions" id="export-split" variant="tonal"
       icon="download" label="Export CSV" menu-label="More export options" controls="export-menu"
       on:mdLeadingClick={() => exportToast(rows.length, 'filtered rows')}
-      on:mdTrailingClick={(e) => (e.detail.checked ? menuEl.show() : menuEl.close())}></md-split-button>
-    <md-button slot="selection-actions" variant="filled" icon="person_off"
-      on:mdClick={deactivate}>Deactivate</md-button>
-  </md-table-toolbar>
+      on:mdTrailingClick={(e) => (e.detail.checked ? menuEl.show() : menuEl.close())}></awc-split-button>
+    <awc-button slot="selection-actions" variant="filled" icon="person_off"
+      on:mdClick={deactivate}>Deactivate</awc-button>
+  </awc-table-toolbar>
 
-  <md-table bind:this={gridEl} selection="multiple" striped label="Workspace members"
+  <awc-table bind:this={gridEl} selection="multiple" striped label="Workspace members"
     column-template="auto 1.6fr 1fr 1.2fr 110px" min-width="620px"
     sort-by={sort.column} sort-order={sort.order}
     row-offset={shownPage * perPage} row-count={rows.length} empty={rows.length === 0}
     on:mdSortChange={(e) => (sort = e.detail)}
     on:mdSelectionChange={(e) => (selected = e.detail.values)}>
-    <md-table-head>
-      <md-table-row rowgroup="head">
-        <md-table-cell head padding="checkbox"><md-checkbox aria-label="Select all members"></md-checkbox></md-table-cell>
-        <md-table-cell head scope="col"><md-table-sort-label column="name">Member</md-table-sort-label></md-table-cell>
-        <md-table-cell head scope="col">Role</md-table-cell>
-        <md-table-cell head scope="col">Status</md-table-cell>
-        <md-table-cell head scope="col" numeric>
-          <md-table-sort-label column="last-active" default-order="desc">Last active</md-table-sort-label>
-        </md-table-cell>
-      </md-table-row>
-    </md-table-head>
-    <md-table-body>
+    <awc-table-head>
+      <awc-table-row rowgroup="head">
+        <awc-table-cell head padding="checkbox"><awc-checkbox aria-label="Select all members"></awc-checkbox></awc-table-cell>
+        <awc-table-cell head scope="col"><awc-table-sort-label column="name">Member</awc-table-sort-label></awc-table-cell>
+        <awc-table-cell head scope="col">Role</awc-table-cell>
+        <awc-table-cell head scope="col">Status</awc-table-cell>
+        <awc-table-cell head scope="col" numeric>
+          <awc-table-sort-label column="last-active" default-order="desc">Last active</awc-table-sort-label>
+        </awc-table-cell>
+      </awc-table-row>
+    </awc-table-head>
+    <awc-table-body>
       {#each pageRows as m (m.id)}
-        <md-table-row value={m.id}>
-          <md-table-cell padding="checkbox"><md-checkbox aria-label={'Select ' + m.name}></md-checkbox></md-table-cell>
-          <md-table-cell>{m.name}</md-table-cell>
-          <md-table-cell>{m.role}</md-table-cell>
-          <md-table-cell>
+        <awc-table-row value={m.id}>
+          <awc-table-cell padding="checkbox"><awc-checkbox aria-label={'Select ' + m.name}></awc-checkbox></awc-table-cell>
+          <awc-table-cell>{m.name}</awc-table-cell>
+          <awc-table-cell>{m.role}</awc-table-cell>
+          <awc-table-cell>
             <span style="display: inline-flex; align-items: center; gap: 8px;">
-              <md-status-dot size="small" state={DOT[m.status]} inline></md-status-dot>{m.status}
+              <awc-status-dot size="small" state={DOT[m.status]} inline></awc-status-dot>{m.status}
             </span>
-          </md-table-cell>
-          <md-table-cell numeric>{ago(m.hoursAgo)}</md-table-cell>
-        </md-table-row>
+          </awc-table-cell>
+          <awc-table-cell numeric>{ago(m.hoursAgo)}</awc-table-cell>
+        </awc-table-row>
       {/each}
-    </md-table-body>
+    </awc-table-body>
     <div slot="empty">No members match the current filters.</div>
-  </md-table>
+  </awc-table>
 
-  <md-table-pagination slot="bottom" count={rows.length} page={shownPage}
+  <awc-table-pagination slot="bottom" count={rows.length} page={shownPage}
     rows-per-page={perPage} rows-per-page-options="5,10,all"
     on:mdPageChange={(e) => (page = e.detail.page)}
-    on:mdRowsPerPageChange={(e) => { perPage = e.detail.rowsPerPage; page = 0; }}></md-table-pagination>
-</md-table-container>
+    on:mdRowsPerPageChange={(e) => { perPage = e.detail.rowsPerPage; page = 0; }}></awc-table-pagination>
+</awc-table-container>
 
-<md-menu bind:this={menuEl} id="export-menu" anchor="export-split" placement="bottom-end"
+<awc-menu bind:this={menuEl} id="export-menu" anchor="export-split" placement="bottom-end"
   on:mdClose={() => (splitEl.trailingChecked = false)}>
-  <md-menu-item headline="Export filtered rows" on:mdClick={() => exportToast(rows.length, 'filtered rows')}></md-menu-item>
-  <md-menu-item headline="Export selected rows" on:mdClick={() => exportToast(selected.length, 'selected rows')}></md-menu-item>
-  <md-menu-item headline="Export all members" on:mdClick={() => exportToast(members.length, 'members')}></md-menu-item>
-</md-menu>
+  <awc-menu-item headline="Export filtered rows" on:mdClick={() => exportToast(rows.length, 'filtered rows')}></awc-menu-item>
+  <awc-menu-item headline="Export selected rows" on:mdClick={() => exportToast(selected.length, 'selected rows')}></awc-menu-item>
+  <awc-menu-item headline="Export all members" on:mdClick={() => exportToast(members.length, 'members')}></awc-menu-item>
+</awc-menu>
 
 <!-- The action button never closes the snackbar itself: hide with a reason,
      then branch on that reason in mdClose. -->
-<md-snackbar bind:this={snackEl} message={snackMessage} action={snackAction}
+<awc-snackbar bind:this={snackEl} message={snackMessage} action={snackAction}
   on:mdAction={() => snackEl.hide('action')}
-  on:mdClose={(e) => onSnackClose(e.detail.reason)}></md-snackbar>`}
+  on:mdClose={(e) => onSnackClose(e.detail.reason)}></awc-snackbar>`}
 />
 
 ## How it's built
 
 | Component | Role in this screen |
 |---|---|
-| [`md-table`](/components/table/) | The grid. `selection="multiple"` auto-wires every slotted checkbox; `sort-by`/`sort-order` display the state while `mdSortChange` hands you the reorder; `row-offset`/`row-count` keep AT positions truthful across pages. |
-| [`md-table-container`](/components/table/) + toolbar + pagination | The container supplies the outlined surface and the `top`/`bottom` bands, and arms the row FLIP motion around page changes. The toolbar's `auto-bind` tracks the selection count with zero glue code; the pagination reports intent and clamps its own `page` when filters shrink the dataset. |
-| [`md-table-sort-label`](/components/table/) | Sortable headers for Member and Last active — `default-order="desc"` makes the first click on the date column newest-first. |
-| [`md-search`](/components/search/) | The query source. `mdSearch` is debounced, trimmed and distinct-until-changed, so it is the only event the filter listens to; the docked panel shows a live match count. |
-| [`md-chip`](/components/chip/) | `variant="filter"` status tokens — `mdSelect` toggles each status in and out of the filter set. |
-| [`md-checkbox`](/components/checkbox/) | Row and select-all checkboxes. The table pushes `checked`/`indeterminate` into them itself — the script never touches them. |
-| [`md-status-dot`](/components/status-dot/) | Per-row presence: Active/Invited/Suspended map to `online`/`away`/`offline`. The dot stays decorative because the cell text carries the words. |
-| [`md-split-button`](/components/split-button/) | Export: the leading segment runs the default (filtered rows), the trailing chevron opens an [`md-menu`](/components/menu/) of scoped variants. |
-| [`md-snackbar`](/components/snackbar/) | Feedback for both flows — bulk deactivate gets an `action="Undo"`, exports a plain confirmation. |
+| [`awc-table`](/components/table/) | The grid. `selection="multiple"` auto-wires every slotted checkbox; `sort-by`/`sort-order` display the state while `mdSortChange` hands you the reorder; `row-offset`/`row-count` keep AT positions truthful across pages. |
+| [`awc-table-container`](/components/table/) + toolbar + pagination | The container supplies the outlined surface and the `top`/`bottom` bands, and arms the row FLIP motion around page changes. The toolbar's `auto-bind` tracks the selection count with zero glue code; the pagination reports intent and clamps its own `page` when filters shrink the dataset. |
+| [`awc-table-sort-label`](/components/table/) | Sortable headers for Member and Last active — `default-order="desc"` makes the first click on the date column newest-first. |
+| [`awc-search`](/components/search/) | The query source. `mdSearch` is debounced, trimmed and distinct-until-changed, so it is the only event the filter listens to; the docked panel shows a live match count. |
+| [`awc-chip`](/components/chip/) | `variant="filter"` status tokens — `mdSelect` toggles each status in and out of the filter set. |
+| [`awc-checkbox`](/components/checkbox/) | Row and select-all checkboxes. The table pushes `checked`/`indeterminate` into them itself — the script never touches them. |
+| [`awc-status-dot`](/components/status-dot/) | Per-row presence: Active/Invited/Suspended map to `online`/`away`/`offline`. The dot stays decorative because the cell text carries the words. |
+| [`awc-split-button`](/components/split-button/) | Export: the leading segment runs the default (filtered rows), the trailing chevron opens an [`awc-menu`](/components/menu/) of scoped variants. |
+| [`awc-snackbar`](/components/snackbar/) | Feedback for both flows — bulk deactivate gets an `action="Undo"`, exports a plain confirmation. |
 
 ## The details that make it production-grade
 
@@ -1050,13 +1050,13 @@ function exportToast(n: number, scope: string) {
   `count` from the response — the pager clamps `page` if the dataset shrank.
 - **Destructive bulk actions:** retheme the toolbar's selection band via
   `--md-table-toolbar-selection-bg: var(--md-sys-color-error-container)` and
-  keep the snackbar Undo — or swap it for an `md-dialog` confirmation when the
+  keep the snackbar Undo — or swap it for an `awc-dialog` confirmation when the
   action is irreversible.
 
 ## Related
 
 - Recipe: [Two-factor verification](/recipes/two-factor-verification/) — the
   same snackbar-and-state discipline applied to an auth flow.
-- Component manuals: [`md-table`](/components/table/) — the full composite API,
-  keyboard map and anti-patterns — and [`md-snackbar`](/components/snackbar/)
+- Component manuals: [`awc-table`](/components/table/) — the full composite API,
+  keyboard map and anti-patterns — and [`awc-snackbar`](/components/snackbar/)
   for the undo contract.

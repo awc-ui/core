@@ -29,7 +29,7 @@
   // not rendered there rather than left toggling nothing.
 </script>
 
-<md-app-bar
+<awc-app-bar
   class="shell__appbar"
   variant="small"
   subtitle={$t('music.app.title')}
@@ -51,20 +51,20 @@
     span the prop does — so the brand keeps the app bar's own title typography
     and the chip simply sits next to it.
 
-    `md-tooltip` carries the full sentence, and the chip's own label already
+    `awc-tooltip` carries the full sentence, and the chip's own label already
     says the load-bearing part: the tooltip is elaboration, never the only
     place the disclaimer exists (a tooltip DESCRIBES, it does not name).
   -->
   <span slot="headline" class="shell__brand">
     {$t('music.app.brand')}
-    <md-tooltip text={$t('music.app.demoNotice')}>
-      <md-chip
+    <awc-tooltip text={$t('music.app.demoNotice')}>
+      <awc-chip
         label={$t('music.app.demo')}
         appearance="outlined"
         color="warning"
         icon="science"
-      ></md-chip>
-    </md-tooltip>
+      ></awc-chip>
+    </awc-tooltip>
   </span>
 
   <!-- WHO IS SIGNED IN, and nothing else. The three consoles put a reporting
@@ -77,11 +77,11 @@
     <span>{viewer.displayName}</span>
     <span class="shell__handle">@{viewer.handle}</span>
   </div>
-  <md-avatar
+  <awc-avatar
     slot="trailing"
     src={viewer.art.src}
     name={viewer.displayName}
     label={$t('music.app.viewer', { name: viewer.displayName })}
     size="small"
-  ></md-avatar>
-</md-app-bar>
+  ></awc-avatar>
+</awc-app-bar>

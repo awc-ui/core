@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The md-list-item CSS parts (CEM order). Part rules come from the outer tree, so a
+/// The awc-list-item CSS parts (CEM order). Part rules come from the outer tree, so a
 /// native part appearance wins over the hooks and every internal state rule.
 public enum AWCListItemPart: String, CaseIterable, Sendable, Hashable {
     case row, stateLayer = "state-layer", primary, leading, content, headline, overline
@@ -67,26 +67,26 @@ private struct AWCListItemPartAppearanceModifier: ViewModifier {
     }
 }
 public extension View {
-    /// md-list hooks for descendant lists, or for the list with `id`.
+    /// awc-list hooks for descendant lists, or for the list with `id`.
     func awcListAppearance(_ value: AWCListAppearance, for id: String? = nil) -> some View { modifier(AWCListAppearanceModifier(value: value, id: id)) }
-    /// md-list-item hooks. Without `id` the values are inherited by every descendant row (like
+    /// awc-list-item hooks. Without `id` the values are inherited by every descendant row (like
     /// setting them on the list); with `id` they are declared on that row and win over the list's
     /// per-position shape rules.
     func awcListItemAppearance(_ value: AWCListItemAppearance, for id: String? = nil) -> some View { modifier(AWCListItemAppearanceModifier(value: value, id: id)) }
-    /// `md-list-item::part(<part>)` styling for descendant rows.
+    /// `awc-list-item::part(<part>)` styling for descendant rows.
     func awcListItemPartAppearance(_ value: AWCListPartAppearance, part: AWCListItemPart) -> some View { modifier(AWCListItemPartAppearanceModifier(value: value, part: part)) }
-    /// `md-list::part(drop-placeholder)` styling.
+    /// `awc-list::part(drop-placeholder)` styling.
     func awcListPlaceholderPartAppearance(_ value: AWCListPartAppearance) -> some View { environment(\.awcListPlaceholderPart, value) }
     /// Forces reduced (or full) motion for descendant lists, overriding the system setting.
     func awcListReducedMotion(_ reduced: Bool?) -> some View { environment(\.awcListReducedMotion, reduced) }
 }
 
-/// What a hosting md-list (or a parent row's expanded panel) tells one row; the source
+/// What a hosting awc-list (or a parent row's expanded panel) tells one row; the source
 /// pushes the same values down as data attributes and internal properties.
 struct AWCListItemContext {
     var listStyle = "standard", selectionMode = "none", interactionMode = "single-action", containerRole = "list"
     var reorderable = false
-    /// Inside an md-list (`:host-context(md-list)` expressive sizing); panel rows inherit it.
+    /// Inside an awc-list (`:host-context(awc-list)` expressive sizing); panel rows inherit it.
     var hostList = false
     var first = false, last = false
     var index = 0, childIndex: Int? = nil, count = 0
@@ -99,7 +99,7 @@ struct AWCListItemContext {
 
 // MARK: Methods
 
-/// Native counterparts of md-list's methods (`activateNext`, `activatePrevious`, `selectItem`,
+/// Native counterparts of awc-list's methods (`activateNext`, `activatePrevious`, `selectItem`,
 /// `getSelectedIndices`). A controller addresses one list (by node id, see `awcListController`).
 public final class AWCListController {
     weak var runtime: AWCListRuntime?
@@ -118,7 +118,7 @@ final class AWCListItemHandle {
     var focus: (Bool) -> Bool = { _ in false }
     var setExpanded: (Bool?) -> Void = { _ in }
 }
-/// Native counterparts of md-list-item's methods (`setFocus`, `focusItem`, `toggle`, `expand`, `collapse`).
+/// Native counterparts of awc-list-item's methods (`setFocus`, `focusItem`, `toggle`, `expand`, `collapse`).
 public final class AWCListItemController {
     weak var handle: AWCListItemHandle?
     public init() {}
@@ -148,8 +148,8 @@ private struct AWCListItemControllerModifier: ViewModifier {
     func body(content: Content) -> some View { var c = inherited; c[id] = controller; return content.environment(\.awcListItemControllers, c) }
 }
 public extension View {
-    /// Attach a controller to the md-list with node id `id` rendered inside this view.
+    /// Attach a controller to the awc-list with node id `id` rendered inside this view.
     func awcListController(_ controller: AWCListController, for id: String) -> some View { modifier(AWCListControllerModifier(id: id, controller: controller)) }
-    /// Attach a controller to the md-list-item with node id `id` rendered inside this view.
+    /// Attach a controller to the awc-list-item with node id `id` rendered inside this view.
     func awcListItemController(_ controller: AWCListItemController, for id: String) -> some View { modifier(AWCListItemControllerModifier(id: id, controller: controller)) }
 }

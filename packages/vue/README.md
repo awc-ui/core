@@ -45,7 +45,7 @@ compiler configuration.
 
 ## Raw custom elements in Vue
 
-For raw `md-*` tags in precompiled `.vue` files, configure the build-time
+For raw `awc-*` tags in precompiled `.vue` files, configure the build-time
 compiler. With Vite:
 
 ```ts
@@ -56,7 +56,7 @@ import vue from '@vitejs/plugin-vue';
 export default defineConfig({
   plugins: [vue({
     template: {
-      compilerOptions: { isCustomElement: (tag) => tag.startsWith('md-') },
+      compilerOptions: { isCustomElement: (tag) => tag.startsWith('awc-') },
     },
   })],
 });
@@ -67,12 +67,12 @@ Register the raw elements used by the application with static imports:
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import '@awc-ui/core/components/md-select';
+import '@awc-ui/core/components/awc-select';
 const country = ref('');
 </script>
 
 <template>
-  <md-select :value.prop="country" @mdChange="country = $event.detail" />
+  <awc-select :value.prop="country" @mdChange="country = $event.detail" />
 </template>
 ```
 

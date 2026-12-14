@@ -62,7 +62,7 @@ internal data class LoadingIndicatorMetrics(val size:Double,val shapeWidth:Doubl
         contentDescription=p.str("label","Loading")
         progressBarRangeInfo=ProgressBarRangeInfo.Indeterminate
         liveRegion=LiveRegionMode.Polite
-    }.inspectAWCNode(inspection,"","md-loading-indicator",AWCInspectionMetrics(
+    }.inspectAWCNode(inspection,"","awc-loading-indicator",AWCInspectionMetrics(
         padding=AWCInspectionInsets(),margin=AWCInspectionInsets(),border=AWCInspectionInsets(),
         display="Compose Layout",direction=if(rtl) "rtl" else "ltr"),allowZeroSize=true)
         .drawWithContent {

@@ -84,7 +84,7 @@ const facts: [string, string][] = [
   {/* No panel title: the chart carries its own header, which is also its
       accessible name. */}
   <Panel>
-    <md-line-chart
+    <awc-line-chart
       {...props({
         series: [
           { label: t('kpi.expectedLoss'), data: quarters.map((q) => q.expectedLoss) },
@@ -111,7 +111,7 @@ const facts: [string, string][] = [
       summary={t('chart.summary.line', {
         label: `${t('kpi.expectedLoss')} · ${t('kpi.rwa')}`,
         count: 2,
-      })}></md-line-chart>
+      })}></awc-line-chart>
   </Panel>
 </section>
 

@@ -39,7 +39,7 @@
                  −12 when in band       88px per list row with a 2px seam
                                         between them, and the panel head loses
                                         12px when there is no drift chip in it.
-    the tabs     497 + 88 × members     `md-tab-panels sizing="active"` takes
+    the tabs     497 + 88 × members     `awc-tab-panels sizing="active"` takes
                                         its height from the open panel, and the
                                         open one is the members list.
 
@@ -84,7 +84,7 @@ defineProps<{
   <!-- Allocation: the bar chart, the rebalance cards, and the blotter. -->
   <PanelSkeleton :height="`${681 + 90 * orders - (drifted ? 0 : 12)}px`" />
 
-  <!-- A real `md-table` inside a `.table-host`, so it gets the table shape. -->
+  <!-- A real `awc-table` inside a `.table-host`, so it gets the table shape. -->
   <TableSkeleton :height="`${173 + 53 * positions}px`" />
 
   <!-- Objectives: one `.goal-row` per goal in a `.grid-3`. -->

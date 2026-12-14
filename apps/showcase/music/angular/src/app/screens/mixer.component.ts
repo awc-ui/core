@@ -71,7 +71,7 @@ import { SnackbarService } from '../lib/snackbar.service';
               <!-- A REAL vertical slider, via the component's own prop.
                    Rotating a horizontal one leaves its hit area and arrow keys
                    horizontal. -->
-              <md-slider
+              <awc-slider
                 class="strip__fader"
                 orientation="vertical"
                 full-height=""
@@ -81,24 +81,24 @@ import { SnackbarService } from '../lib/snackbar.service';
                 [attr.value]="percent(track.volume)"
                 [attr.aria-label]="levelLabel(track)"
                 (mdInput)="player.setTrackVolume(track.id, sliderValue($event) / 100)"
-              ></md-slider>
+              ></awc-slider>
             </div>
 
-            <!-- Horizontal, because "md-meter" has no vertical orientation: a
+            <!-- Horizontal, because "awc-meter" has no vertical orientation: a
                  linear one squeezed into a ten-pixel column reads as a smudge.
                  Static, since nothing plays. -->
-            <md-meter
+            <awc-meter
               class="strip__meter"
               [attr.value]="percent(track.level)"
               [attr.min]="0"
               [attr.max]="100"
               [attr.color]="track.level > 0.85 ? 'error' : 'primary'"
               [attr.label]="levelLabel(track)"
-            ></md-meter>
+            ></awc-meter>
 
             <awc-volume-readout [volume]="track.volume" />
 
-            <md-slider
+            <awc-slider
               class="strip__pan"
               [attr.min]="-100"
               [attr.max]="100"
@@ -106,11 +106,11 @@ import { SnackbarService } from '../lib/snackbar.service';
               [attr.value]="percent(track.pan)"
               [attr.aria-label]="panLabel(track)"
               (mdInput)="player.setTrackPan(track.id, sliderValue($event) / 100)"
-            ></md-slider>
+            ></awc-slider>
             <awc-pan-readout [pan]="track.pan" />
 
             <div class="strip__buttons">
-              <md-icon-button
+              <awc-icon-button
                 class="strip__mute"
                 [attr.icon]="muteGlyph(track)"
                 size="sm"
@@ -119,8 +119,8 @@ import { SnackbarService } from '../lib/snackbar.service';
                 [attr.aria-pressed]="track.muted"
                 [attr.aria-label]="muteLabel(track)"
                 (click)="mute(track)"
-              ></md-icon-button>
-              <md-icon-button
+              ></awc-icon-button>
+              <awc-icon-button
                 class="strip__solo"
                 icon="headphones"
                 size="sm"
@@ -129,7 +129,7 @@ import { SnackbarService } from '../lib/snackbar.service';
                 [attr.aria-pressed]="track.soloed"
                 [attr.aria-label]="soloLabel(track)"
                 (click)="solo(track)"
-              ></md-icon-button>
+              ></awc-icon-button>
             </div>
 
             <span class="visually-hidden">{{ audibleWord(track) }} — {{ t(kindKey(track)) }}</span>
@@ -176,7 +176,7 @@ export class MixerScreen {
     this.snackbar.say(was ? 'music.msg.unsoloed' : 'music.msg.soloed', { name: track.name });
   }
 
-  /* `md-slider`'s detail is an OBJECT — see the note in the transport. */
+  /* `awc-slider`'s detail is an OBJECT — see the note in the transport. */
   sliderValue(event: Event): number {
     const raw = (event as CustomEvent<{ value: number }>).detail?.value;
     return Number.isFinite(raw) ? Number(raw) : 0;

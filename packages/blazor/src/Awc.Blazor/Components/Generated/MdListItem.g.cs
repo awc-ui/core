@@ -5,7 +5,7 @@ namespace Awc.Blazor.Components;
 /// <summary>
 /// **One row of a list.** Up to three text lines, a leading visual, trailing content.
 /// The leading visual is an icon, avatar, or image; an optional panel expands
-/// detail in place. Normally a direct child of <c>md-list</c>, which supplies selection,
+/// detail in place. Normally a direct child of <c>awc-list</c>, which supplies selection,
 /// roving focus and reordering.
 /// </summary>
 /// <remarks>
@@ -94,7 +94,7 @@ public sealed partial class MdListItem : global::Microsoft.AspNetCore.Components
     /// <item><description><c>button</c>: focusable, ripples, fires <c>mdClick</c> on activation.</description></item>
     /// <item><description><c>link</c>: same as <c>button</c> but also navigates to <c>href</c> in <c>target</c>.</description></item>
     /// </list>
-    /// <para>When the row sits inside an <c>md-list</c> with <c>selection-mode</c> set, the
+    /// <para>When the row sits inside an <c>awc-list</c> with <c>selection-mode</c> set, the
     /// row becomes focusable + clickable regardless of <c>type</c> so users can
     /// pick from a list of plain rows without authoring extra props.</para>
     /// </summary>
@@ -130,7 +130,7 @@ public sealed partial class MdListItem : global::Microsoft.AspNetCore.Components
     };
 }
 
-/// <summary>The values Core accepts for the property <c>type</c> of <c>md-list-item</c>.</summary>
+/// <summary>The values Core accepts for the property <c>type</c> of <c>awc-list-item</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -146,7 +146,7 @@ public enum MdListItemType
     Text,
 }
 
-/// <summary>The detail of the Core event <c>mdClick</c> of <c>md-list-item</c>.</summary>
+/// <summary>The detail of the Core event <c>mdClick</c> of <c>awc-list-item</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

@@ -406,7 +406,7 @@ export function createActionLibrary(
   const connections = new Map<string, Connection>();
   const delivery = createChannelDelivery({
     console: output,
-    canRecoverCommands: () => tag === "md-app-bar",
+    canRecoverCommands: () => tag === "awc-app-bar",
     onMessage(message, controlId) {
       const connection = connections.get(controlId);
       if (!connection) return;
@@ -420,7 +420,7 @@ export function createActionLibrary(
       }
       if (message.type !== "snapshot") return;
       let presentation = checkPresentation(message.presentation, kind);
-      if (tag === "md-progress-indicator") {
+      if (tag === "awc-progress-indicator") {
         // Core's completion watcher reads the other inputs during the setter.
         const complete = presentation.properties.get("complete");
         if (complete !== undefined) {
@@ -431,7 +431,7 @@ export function createActionLibrary(
         }
       }
       let meterFormat: MeterFormatOptions | undefined;
-      if (tag === "md-meter") {
+      if (tag === "awc-meter") {
         const properties = new Map(presentation.properties);
         meterFormat = readMeterFormatOptions(properties.get("formatOptions"));
         properties.delete("formatOptions");
@@ -467,20 +467,20 @@ export function createActionLibrary(
   }
 
   function applyPresentation(connection: Connection, { presentation, meterFormat, applyProjection }: ActionSnapshot): void {
-    if (tag === "md-card") applyCardContent(connection.host, presentation.slots.get(""));
+    if (tag === "awc-card") applyCardContent(connection.host, presentation.slots.get(""));
     // Core can emit synchronously during property writes, before handoff completes.
     connection.appliedPresentation = presentation;
     // Core uses undefined to derive these booleans from other properties.
-    const optionalFlags = tag === "md-chip" ? ["removable", "selectable"] as const
-      : tag === "md-fab" ? ["extended"] as const : [];
+    const optionalFlags = tag === "awc-chip" ? ["removable", "selectable"] as const
+      : tag === "awc-fab" ? ["extended"] as const : [];
     const resets = optionalFlags.filter(name => presentation.properties.get(name) === null);
-    const localSelection = tag === "md-chip" && presentation.properties.get("selected") === null;
+    const localSelection = tag === "awc-chip" && presentation.properties.get("selected") === null;
     if (!resets.length && !localSelection) {
       connection.reconciler!.applyChecked(presentation);
       applyProjection?.(connection.host);
-      if (tag === "md-app-bar" && !connection.attaching) updateAppBarFont(connection);
+      if (tag === "awc-app-bar" && !connection.attaching) updateAppBarFont(connection);
 
-      if (tag === "md-skeleton" && connection.host.announce) {
+      if (tag === "awc-skeleton" && connection.host.announce) {
         const label = presentation.properties.get("ariaLabelProp");
         // When Core removes aria-label in decorative mode, Stencil clears its
         // backing property. The reconciler may still have the same wire label.
@@ -594,7 +594,7 @@ export function createActionLibrary(
     connection.methods?.release();
     connection.lifetime.abort();
     connection.appBarFontWait?.abort();
-    if (tag === "md-app-bar") connection.host.removeAttribute("data-awc-app-bar-icon-pending");
+    if (tag === "awc-app-bar") connection.host.removeAttribute("data-awc-app-bar-icon-pending");
     connection.removeEvents?.();
     connection.removeStartupGuard?.();
     connection.reconciler?.release();

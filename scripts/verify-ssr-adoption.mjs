@@ -14,7 +14,7 @@
  *   - `document.body.innerText` DOES NOT TRAVERSE SHADOW ROOTS, so every
  *     text-length and text-content assertion in the repo was blind to content
  *     duplicated inside a shadow root.
- *   - the light DOM was identical in the broken build — 174 `md-*` elements,
+ *   - the light DOM was identical in the broken build — 174 `awc-*` elements,
  *     same as the working ones — so element counts saw nothing either.
  *   - the page still rendered, still had a working dock, and still passed its
  *     own browser harness, because none of those look INSIDE the shadow roots.
@@ -181,7 +181,7 @@ async function inspectFrameworkOnly(browser, url) {
     await page.goto(url, { waitUntil: 'networkidle2', timeout: 60_000 });
     await sleep(2000);
     return await page.evaluate(() => {
-      const md = [...document.querySelectorAll('*')].filter((e) => e.tagName.startsWith('MD-'));
+      const md = [...document.querySelectorAll('*')].filter((e) => e.tagName.startsWith('AWC-'));
       return {
         sId: document.querySelectorAll('[s-id]').length,
         mdElements: md.length,

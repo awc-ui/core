@@ -8,7 +8,7 @@ import '@awc-ui/core/define';
  *  shadow roots, so interactions address the real internals directly. */
 type SwitchEl = HTMLElement & { selected: boolean };
 const getSwitch = async (canvasElement: HTMLElement): Promise<SwitchEl> => {
-  const sw = canvasElement.querySelector('md-switch') as SwitchEl;
+  const sw = canvasElement.querySelector('awc-switch') as SwitchEl;
   await waitFor(() => expect(sw.classList.contains('hydrated')).toBe(true));
   return sw;
 };
@@ -17,7 +17,7 @@ const key = (target: Element, k: string) =>
 
 const meta: Meta = {
   title: 'Selection/Switch',
-  component: 'md-switch',
+  component: 'awc-switch',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -56,13 +56,13 @@ type Story = StoryObj;
 
 export const Playground: Story = {
   render: (args) => html`
-    <md-switch
+    <awc-switch
       aria-label="Toggle switch"
       ?selected=${args.selected}
       ?disabled=${args.disabled}
       ?icons=${args.icons}
       ?show-only-selected-icon=${args.showOnlySelectedIcon}
-    ></md-switch>
+    ></awc-switch>
   `,
   /** The click + Space toggle flow, scripted (see the Interactions panel). */
   play: async ({ canvasElement, step }) => {
@@ -79,7 +79,7 @@ export const Playground: Story = {
       sw.click();
       await waitFor(() => expect(sw.selected).toBe(true));
       await waitFor(() => expect(sw.getAttribute('aria-checked')).toBe('true'));
-      // The class comes from the RENDER (md-switch.tsx sets it in the class
+      // The class comes from the RENDER (awc-switch.tsx sets it in the class
       // object), so it lands a tick after the property and the attribute — both
       // of which are written synchronously by the click handler. Asserting it
       // bare passed locally and failed roughly one CI run in ten.
@@ -158,18 +158,18 @@ export const Configurations: Story = {
     <div style="display: flex; flex-direction: column; gap: 24px; padding: 24px;">
       <div style="display: flex; align-items: center; gap: 16px;">
         <span style="width: 200px; color: var(--md-sys-color-on-surface, #1C1B1F);">Without icons</span>
-        <md-switch aria-label="Without icons, off"></md-switch>
-        <md-switch selected aria-label="Without icons, on"></md-switch>
+        <awc-switch aria-label="Without icons, off"></awc-switch>
+        <awc-switch selected aria-label="Without icons, on"></awc-switch>
       </div>
       <div style="display: flex; align-items: center; gap: 16px;">
         <span style="width: 200px; color: var(--md-sys-color-on-surface, #1C1B1F);">Icon on selected</span>
-        <md-switch show-only-selected-icon aria-label="Icon on selected, off"></md-switch>
-        <md-switch selected show-only-selected-icon aria-label="Icon on selected, on"></md-switch>
+        <awc-switch show-only-selected-icon aria-label="Icon on selected, off"></awc-switch>
+        <awc-switch selected show-only-selected-icon aria-label="Icon on selected, on"></awc-switch>
       </div>
       <div style="display: flex; align-items: center; gap: 16px;">
         <span style="width: 200px; color: var(--md-sys-color-on-surface, #1C1B1F);">Icons on both</span>
-        <md-switch icons aria-label="Icons on both, off"></md-switch>
-        <md-switch selected icons aria-label="Icons on both, on"></md-switch>
+        <awc-switch icons aria-label="Icons on both, off"></awc-switch>
+        <awc-switch selected icons aria-label="Icons on both, on"></awc-switch>
       </div>
     </div>
   `,
@@ -182,28 +182,28 @@ export const States: Story = {
     <div style="display: flex; flex-direction: column; gap: 24px; padding: 24px;">
       <div style="display: flex; align-items: center; gap: 16px;">
         <span style="width: 120px; color: var(--md-sys-color-on-surface, #1C1B1F);">Enabled</span>
-        <md-switch aria-label="Enabled, off"></md-switch>
-        <md-switch selected aria-label="Enabled, on"></md-switch>
+        <awc-switch aria-label="Enabled, off"></awc-switch>
+        <awc-switch selected aria-label="Enabled, on"></awc-switch>
       </div>
       <div style="display: flex; align-items: center; gap: 16px;">
         <span style="width: 120px; color: var(--md-sys-color-on-surface, #1C1B1F);">Disabled</span>
-        <md-switch disabled aria-label="Disabled, off"></md-switch>
-        <md-switch selected disabled aria-label="Disabled, on"></md-switch>
+        <awc-switch disabled aria-label="Disabled, off"></awc-switch>
+        <awc-switch selected disabled aria-label="Disabled, on"></awc-switch>
       </div>
       <div style="display: flex; align-items: center; gap: 16px;">
         <span style="width: 120px; color: var(--md-sys-color-on-surface, #1C1B1F);">Soft-disabled</span>
-        <md-switch soft-disabled aria-label="Soft-disabled, off"></md-switch>
-        <md-switch selected soft-disabled aria-label="Soft-disabled, on"></md-switch>
+        <awc-switch soft-disabled aria-label="Soft-disabled, off"></awc-switch>
+        <awc-switch selected soft-disabled aria-label="Soft-disabled, on"></awc-switch>
       </div>
     </div>
   `,
   /** Disabled + soft-disabled both make interaction inert; only hard-disabled
    *  also leaves the tab order (tabindex=-1). */
   play: async ({ canvasElement, step }) => {
-    const all = [...canvasElement.querySelectorAll('md-switch')] as SwitchEl[];
+    const all = [...canvasElement.querySelectorAll('awc-switch')] as SwitchEl[];
     await Promise.all(all.map((sw) => waitFor(() => expect(sw.classList.contains('hydrated')).toBe(true))));
-    const disabledOff = canvasElement.querySelector('md-switch[disabled]:not([selected])') as SwitchEl;
-    const softDisabledOff = canvasElement.querySelector('md-switch[soft-disabled]:not([selected])') as SwitchEl;
+    const disabledOff = canvasElement.querySelector('awc-switch[disabled]:not([selected])') as SwitchEl;
+    const softDisabledOff = canvasElement.querySelector('awc-switch[soft-disabled]:not([selected])') as SwitchEl;
 
     await step('Hard-disabled switch is aria-disabled and out of the tab order', async () => {
       expect(disabledOff.getAttribute('aria-disabled')).toBe('true'); // aria-disabled true branch
@@ -229,7 +229,7 @@ export const States: Story = {
     });
 
     await step('Hard-disabled + selected renders aria-checked true and cannot be toggled off', async () => {
-      const disabledOn = canvasElement.querySelector('md-switch[disabled][selected]') as SwitchEl;
+      const disabledOn = canvasElement.querySelector('awc-switch[disabled][selected]') as SwitchEl;
       expect(disabledOn.getAttribute('aria-checked')).toBe('true'); // selected render branch
       expect(disabledOn.getAttribute('aria-disabled')).toBe('true');
       expect(disabledOn.getAttribute('tabindex')).toBe('-1');
@@ -248,15 +248,15 @@ export const WithLabels: Story = {
   render: (_args, { globals }) => html`
     <div style="display: flex; flex-direction: column; gap: 16px; padding: 24px;">
       <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-switch aria-label="Wi-Fi"></md-switch>
+        <awc-switch aria-label="Wi-Fi"></awc-switch>
         Wi-Fi
       </label>
       <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-switch selected icons aria-label="Bluetooth"></md-switch>
+        <awc-switch selected icons aria-label="Bluetooth"></awc-switch>
         Bluetooth
       </label>
       <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-switch disabled aria-label="${t(globals.locale, 'switch.airplaneMode')}"></md-switch>
+        <awc-switch disabled aria-label="${t(globals.locale, 'switch.airplaneMode')}"></awc-switch>
         ${t(globals.locale, 'switch.airplaneMode')}
       </label>
     </div>
@@ -269,11 +269,11 @@ export const RTL: Story = {
   render: () => html`
     <div dir="rtl" style="display: flex; flex-direction: column; gap: 16px; padding: 24px;">
       <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-switch aria-label="واي فاي"></md-switch>
+        <awc-switch aria-label="واي فاي"></awc-switch>
         واي فاي
       </label>
       <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-switch selected icons aria-label="بلوتوث"></md-switch>
+        <awc-switch selected icons aria-label="بلوتوث"></awc-switch>
         بلوتوث
       </label>
     </div>
@@ -287,18 +287,18 @@ export const DarkTheme: Story = {
     <div style="display: flex; flex-direction: column; gap: 24px; padding: 24px;">
       <div style="display: flex; align-items: center; gap: 16px;">
         <span style="width: 200px; color: var(--md-sys-color-on-surface);">Without icons</span>
-        <md-switch aria-label="Without icons, off"></md-switch>
-        <md-switch selected aria-label="Without icons, on"></md-switch>
+        <awc-switch aria-label="Without icons, off"></awc-switch>
+        <awc-switch selected aria-label="Without icons, on"></awc-switch>
       </div>
       <div style="display: flex; align-items: center; gap: 16px;">
         <span style="width: 200px; color: var(--md-sys-color-on-surface);">With icons</span>
-        <md-switch icons aria-label="With icons, off"></md-switch>
-        <md-switch selected icons aria-label="With icons, on"></md-switch>
+        <awc-switch icons aria-label="With icons, off"></awc-switch>
+        <awc-switch selected icons aria-label="With icons, on"></awc-switch>
       </div>
       <div style="display: flex; align-items: center; gap: 16px;">
         <span style="width: 200px; color: var(--md-sys-color-on-surface);">Disabled</span>
-        <md-switch disabled aria-label="Disabled, off"></md-switch>
-        <md-switch selected disabled aria-label="Disabled, on"></md-switch>
+        <awc-switch disabled aria-label="Disabled, off"></awc-switch>
+        <awc-switch selected disabled aria-label="Disabled, on"></awc-switch>
       </div>
     </div>
   `,
@@ -329,11 +329,11 @@ export const CustomCSS: Story = {
     </style>
     <div style="display: flex; flex-direction: column; gap: 16px; padding: 24px;">
       <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-switch selected class="danger-switch" icons aria-label="Danger (error colors)"></md-switch>
+        <awc-switch selected class="danger-switch" icons aria-label="Danger (error colors)"></awc-switch>
         Danger (error colors)
       </label>
       <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-switch selected class="brand-switch" icons aria-label="Brand (teal)"></md-switch>
+        <awc-switch selected class="brand-switch" icons aria-label="Brand (teal)"></awc-switch>
         Brand (teal)
       </label>
     </div>
@@ -354,11 +354,11 @@ export const CSSParts: Story = {
     </style>
     <div style="display: flex; flex-direction: column; gap: 16px; padding: 24px;">
       <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-switch class="shadow-handle" aria-label="Handle with shadow"></md-switch>
+        <awc-switch class="shadow-handle" aria-label="Handle with shadow"></awc-switch>
         Handle with shadow
       </label>
       <label style="display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-        <md-switch class="thick-track" aria-label="Thick track border"></md-switch>
+        <awc-switch class="thick-track" aria-label="Thick track border"></awc-switch>
         Thick track border
       </label>
     </div>
@@ -380,7 +380,7 @@ export const ControlledMode: Story = {
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <strong style="color: var(--md-sys-color-on-surface, #1C1B1F);">Uncontrolled — toggles freely</strong>
           <div style="${labelStyle}">
-            <md-switch
+            <awc-switch
               aria-label="${t(globals.locale, 'switch.notifications')}"
               icons
               @mdInput=${(e: CustomEvent<{ selected: boolean }>) => {
@@ -391,7 +391,7 @@ export const ControlledMode: Story = {
                 const log = document.getElementById('event-log');
                 if (log) log.textContent += 'mdChange → ' + JSON.stringify(e.detail) + '\n';
               }}
-            ></md-switch>
+            ></awc-switch>
             ${t(globals.locale, 'switch.notifications')}
           </div>
         </div>
@@ -400,7 +400,7 @@ export const ControlledMode: Story = {
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <strong style="color: var(--md-sys-color-on-surface, #1C1B1F);">Controlled — toggle blocked by preventDefault()</strong>
           <div style="${labelStyle}">
-            <md-switch
+            <awc-switch
               aria-label="${t(globals.locale, 'switch.lockedSetting')}"
               icons
               @mdInput=${(e: CustomEvent<{ selected: boolean }>) => {
@@ -408,7 +408,7 @@ export const ControlledMode: Story = {
                 const log = document.getElementById('event-log');
                 if (log) log.textContent += 'mdInput  → PREVENTED (selected stays ' + !(e.detail.selected) + ')\n';
               }}
-            ></md-switch>
+            ></awc-switch>
             ${t(globals.locale, 'switch.lockedSetting')}
           </div>
         </div>
@@ -417,7 +417,7 @@ export const ControlledMode: Story = {
         <div style="display: flex; flex-direction: column; gap: 8px;">
           <strong style="color: var(--md-sys-color-on-surface, #1C1B1F);">Controlled — confirm before toggling on</strong>
           <div style="${labelStyle}">
-            <md-switch
+            <awc-switch
               id="confirm-switch"
               aria-label="${t(globals.locale, 'switch.dangerousSetting')}"
               icons
@@ -435,7 +435,7 @@ export const ControlledMode: Story = {
                 const log = document.getElementById('event-log');
                 if (log) log.textContent += 'mdChange → ' + JSON.stringify(e.detail) + '\n';
               }}
-            ></md-switch>
+            ></awc-switch>
             ${t(globals.locale, 'switch.dangerousSetting')}
           </div>
         </div>
@@ -457,7 +457,7 @@ export const ControlledMode: Story = {
   /** Controlled semantics: mdInput proposes, preventDefault() vetoes, and the
    *  switch only flips when the parent sets `selected` itself. */
   play: async ({ canvasElement, step }) => {
-    const switches = [...canvasElement.querySelectorAll('md-switch')] as SwitchEl[];
+    const switches = [...canvasElement.querySelectorAll('awc-switch')] as SwitchEl[];
     const [free, locked] = switches;
     await waitFor(() => expect(free.classList.contains('hydrated')).toBe(true));
     await waitFor(() => expect(locked.classList.contains('hydrated')).toBe(true));
@@ -507,7 +507,7 @@ export const FormParticipation: Story = {
     docs: {
       description: {
         story:
-          'md-switch is form-associated: selected switches submit `value` under `name` (off = absent), ' +
+          'awc-switch is form-associated: selected switches submit `value` under `name` (off = absent), ' +
           'and **Reset** restores initial state. Wrapping `<label>`s name each switch and toggle on text-click.',
       },
     },
@@ -525,12 +525,12 @@ export const FormParticipation: Story = {
           if (out) out.textContent = 'Submitted: ' + (JSON.stringify(Object.fromEntries(data)) || '{}');
         }}
       >
-        <label style=${labelStyle}><md-switch name="email" value="on" selected aria-label="${t(globals.locale, 'switch.emailNotifications')}"></md-switch> ${t(globals.locale, 'switch.emailNotifications')}</label>
-        <label style=${labelStyle}><md-switch name="sms" value="on" aria-label="${t(globals.locale, 'switch.smsNotifications')}"></md-switch> ${t(globals.locale, 'switch.smsNotifications')}</label>
-        <label style=${labelStyle}><md-switch name="marketing" value="yes" aria-label="${t(globals.locale, 'switch.marketingEmails')}"></md-switch> ${t(globals.locale, 'switch.marketingEmails')}</label>
+        <label style=${labelStyle}><awc-switch name="email" value="on" selected aria-label="${t(globals.locale, 'switch.emailNotifications')}"></awc-switch> ${t(globals.locale, 'switch.emailNotifications')}</label>
+        <label style=${labelStyle}><awc-switch name="sms" value="on" aria-label="${t(globals.locale, 'switch.smsNotifications')}"></awc-switch> ${t(globals.locale, 'switch.smsNotifications')}</label>
+        <label style=${labelStyle}><awc-switch name="marketing" value="yes" aria-label="${t(globals.locale, 'switch.marketingEmails')}"></awc-switch> ${t(globals.locale, 'switch.marketingEmails')}</label>
         <div style="display: flex; gap: 8px;">
-          <md-button type="submit" variant="filled" size="sm">${t(globals.locale, 'submit')}</md-button>
-          <md-button type="reset" variant="text" size="sm">${t(globals.locale, 'switch.reset')}</md-button>
+          <awc-button type="submit" variant="filled" size="sm">${t(globals.locale, 'submit')}</awc-button>
+          <awc-button type="reset" variant="text" size="sm">${t(globals.locale, 'switch.reset')}</awc-button>
         </div>
         <div id="form-out" style="font-family: monospace; font-size: 12px; padding: 12px; background: var(--md-sys-color-surface-container, #F2ECF4); border-radius: 8px; color: var(--md-sys-color-on-surface, #1C1B1F);">Submitted: —</div>
       </form>
@@ -539,18 +539,18 @@ export const FormParticipation: Story = {
   /** Submit payload reflects live on/off state: selected switches contribute
    *  `value` under `name`, off switches are absent, and Reset restores it all. */
   play: async ({ canvasElement, step }) => {
-    const switches = [...canvasElement.querySelectorAll('md-switch')] as SwitchEl[];
+    const switches = [...canvasElement.querySelectorAll('awc-switch')] as SwitchEl[];
     await Promise.all(
       switches.map((sw) => waitFor(() => expect(sw.classList.contains('hydrated')).toBe(true))),
     );
     const [email, sms] = switches;
-    const submitBtn = canvasElement.querySelector('md-button[type="submit"]') as HTMLElement;
-    const resetBtn = canvasElement.querySelector('md-button[type="reset"]') as HTMLElement;
+    const submitBtn = canvasElement.querySelector('awc-button[type="submit"]') as HTMLElement;
+    const resetBtn = canvasElement.querySelector('awc-button[type="reset"]') as HTMLElement;
     await waitFor(() => expect(submitBtn.classList.contains('hydrated')).toBe(true));
     await waitFor(() => expect(resetBtn.classList.contains('hydrated')).toBe(true));
     const out = canvasElement.querySelector('#form-out') as HTMLElement;
 
-    /** Submit via the real submit button (routes through md-button →
+    /** Submit via the real submit button (routes through awc-button →
      *  internals.form.requestSubmit) and parse the serialized FormData. */
     const submitAndRead = async (): Promise<Record<string, string>> => {
       out.textContent = 'Submitted: —'; // clear the prior result so the wait is meaningful
@@ -645,18 +645,18 @@ export const Density: Story = {
       <div style="display: flex; flex-direction: column; gap: 24px; padding: 24px;">
         <div style=${row}>
           <span style=${label}>Compact</span>
-          <md-switch aria-label="Compact, off" style="--md-switch-track-width: 40px; --md-switch-track-height: 24px;"></md-switch>
-          <md-switch selected icons aria-label="Compact, on" style="--md-switch-track-width: 40px; --md-switch-track-height: 24px;"></md-switch>
+          <awc-switch aria-label="Compact, off" style="--md-switch-track-width: 40px; --md-switch-track-height: 24px;"></awc-switch>
+          <awc-switch selected icons aria-label="Compact, on" style="--md-switch-track-width: 40px; --md-switch-track-height: 24px;"></awc-switch>
         </div>
         <div style=${row}>
           <span style=${label}>Default</span>
-          <md-switch aria-label="Default, off"></md-switch>
-          <md-switch selected icons aria-label="Default, on"></md-switch>
+          <awc-switch aria-label="Default, off"></awc-switch>
+          <awc-switch selected icons aria-label="Default, on"></awc-switch>
         </div>
         <div style=${row}>
           <span style=${label}>Large</span>
-          <md-switch aria-label="Large, off" style="--md-switch-track-width: 68px; --md-switch-track-height: 40px;"></md-switch>
-          <md-switch selected icons aria-label="Large, on" style="--md-switch-track-width: 68px; --md-switch-track-height: 40px;"></md-switch>
+          <awc-switch aria-label="Large, off" style="--md-switch-track-width: 68px; --md-switch-track-height: 40px;"></awc-switch>
+          <awc-switch selected icons aria-label="Large, on" style="--md-switch-track-width: 68px; --md-switch-track-height: 40px;"></awc-switch>
         </div>
       </div>
     `;
@@ -682,25 +682,25 @@ export const CustomIcons: Story = {
       <div style="display: flex; flex-direction: column; gap: 24px; padding: 24px;">
         <div style=${row}>
           <span style=${label}>Default (check / close)</span>
-          <md-switch icons aria-label="Default icons, off"></md-switch>
-          <md-switch selected icons aria-label="Default icons, on"></md-switch>
+          <awc-switch icons aria-label="Default icons, off"></awc-switch>
+          <awc-switch selected icons aria-label="Default icons, on"></awc-switch>
         </div>
         <div style=${row}>
           <span style=${label}>Glyph overrides (bolt / power_off)</span>
-          <md-switch icons selected-icon="bolt" unselected-icon="power_off" aria-label="Glyph overrides, off"></md-switch>
-          <md-switch selected icons selected-icon="bolt" unselected-icon="power_off" aria-label="Glyph overrides, on"></md-switch>
+          <awc-switch icons selected-icon="bolt" unselected-icon="power_off" aria-label="Glyph overrides, off"></awc-switch>
+          <awc-switch selected icons selected-icon="bolt" unselected-icon="power_off" aria-label="Glyph overrides, on"></awc-switch>
         </div>
         <div style=${row}>
           <span style=${label}>Theme (dark_mode / light_mode)</span>
-          <md-switch icons selected-icon="dark_mode" unselected-icon="light_mode" aria-label="Theme icons, off"></md-switch>
-          <md-switch selected icons selected-icon="dark_mode" unselected-icon="light_mode" aria-label="Theme icons, on"></md-switch>
+          <awc-switch icons selected-icon="dark_mode" unselected-icon="light_mode" aria-label="Theme icons, off"></awc-switch>
+          <awc-switch selected icons selected-icon="dark_mode" unselected-icon="light_mode" aria-label="Theme icons, on"></awc-switch>
         </div>
         <div style=${row}>
           <span style=${label}>Slotted SVG</span>
-          <md-switch icons aria-label="Slotted SVG icons">
+          <awc-switch icons aria-label="Slotted SVG icons">
             <svg slot="selected-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
             <svg slot="unselected-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>
-          </md-switch>
+          </awc-switch>
         </div>
       </div>
     `;
@@ -725,11 +725,11 @@ export const Localization: Story = {
     const label = 'display: flex; align-items: center; gap: 12px; color: var(--md-sys-color-on-surface, #1C1B1F);';
     return html`
       <div style="display: flex; flex-direction: column; gap: 24px; padding: 24px; max-width: 360px;">
-        <label style=${label}><md-switch name="wifi" selected aria-label="Wi-Fi (English)"></md-switch> Wi-Fi <span style="color: var(--md-sys-color-on-surface-variant, #49454F);">(English)</span></label>
-        <label style=${label}><md-switch name="wifi" selected aria-label="WLAN (Deutsch)"></md-switch> WLAN <span style="color: var(--md-sys-color-on-surface-variant, #49454F);">(Deutsch)</span></label>
-        <label style=${label}><md-switch name="wifi" selected aria-label="Wi-Fi (日本語)"></md-switch> Wi-Fi <span style="color: var(--md-sys-color-on-surface-variant, #49454F);">(日本語)</span></label>
+        <label style=${label}><awc-switch name="wifi" selected aria-label="Wi-Fi (English)"></awc-switch> Wi-Fi <span style="color: var(--md-sys-color-on-surface-variant, #49454F);">(English)</span></label>
+        <label style=${label}><awc-switch name="wifi" selected aria-label="WLAN (Deutsch)"></awc-switch> WLAN <span style="color: var(--md-sys-color-on-surface-variant, #49454F);">(Deutsch)</span></label>
+        <label style=${label}><awc-switch name="wifi" selected aria-label="Wi-Fi (日本語)"></awc-switch> Wi-Fi <span style="color: var(--md-sys-color-on-surface-variant, #49454F);">(日本語)</span></label>
         <div dir="rtl" style="border-top: 1px solid var(--md-sys-color-outline-variant, #CAC4D0); padding-top: 16px;">
-          <label style=${label}><md-switch name="wifi" selected aria-label="واي فاي (العربية)"></md-switch> واي فاي <span style="color: var(--md-sys-color-on-surface-variant, #49454F);">(العربية — RTL)</span></label>
+          <label style=${label}><awc-switch name="wifi" selected aria-label="واي فاي (العربية)"></awc-switch> واي فاي <span style="color: var(--md-sys-color-on-surface-variant, #49454F);">(العربية — RTL)</span></label>
         </div>
       </div>
     `;
@@ -749,7 +749,7 @@ export const Required: Story = {
     },
   },
   render: () => html`
-    <md-switch required aria-label="Accept terms"></md-switch>
+    <awc-switch required aria-label="Accept terms"></awc-switch>
   `,
   play: async ({ canvasElement, step }) => {
     const sw = await getSwitch(canvasElement);

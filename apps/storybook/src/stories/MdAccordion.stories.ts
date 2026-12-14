@@ -12,11 +12,11 @@ type AccordionEl = HTMLElement;
 type ItemEl = HTMLElement;
 
 const itemsOf = (acc: AccordionEl): ItemEl[] =>
-  Array.from(acc.querySelectorAll('md-accordion-item')) as ItemEl[];
+  Array.from(acc.querySelectorAll('awc-accordion-item')) as ItemEl[];
 
 const getAccordion = async (
   canvasElement: HTMLElement,
-  selector = 'md-accordion',
+  selector = 'awc-accordion',
 ): Promise<AccordionEl> => {
   const acc = canvasElement.querySelector(selector) as AccordionEl;
   await waitFor(() => expect(acc?.classList.contains('hydrated')).toBe(true));
@@ -47,7 +47,7 @@ const key = (target: Element, k: string) =>
 
 const meta: Meta = {
   title: 'Containment/Accordion',
-  component: 'md-accordion',
+  component: 'awc-accordion',
   tags: ['autodocs'],
   parameters: {
     docs: { source: { language: 'html' } },
@@ -127,7 +127,7 @@ const labelStyle =
 export const Playground: Story = {
   render: (args, { globals }) => html`
     <div style="width: 480px;">
-      <md-accordion
+      <awc-accordion
         variant=${args.variant}
         density=${args.density}
         elevation=${args.elevation}
@@ -140,16 +140,16 @@ export const Playground: Story = {
         ?keep-one-expanded=${args.keepOneExpanded}
         default-expanded="0"
       >
-        <md-accordion-item headline=${t(globals.locale, 'accordion.account')} supporting-text=${t(globals.locale, 'accordion.emailPassword')}>
+        <awc-accordion-item headline=${t(globals.locale, 'accordion.account')} supporting-text=${t(globals.locale, 'accordion.emailPassword')}>
           <p>${t(globals.locale, 'accordion.accountBody')}</p>
-        </md-accordion-item>
-        <md-accordion-item headline=${t(globals.locale, 'accordion.notifications')}>
+        </awc-accordion-item>
+        <awc-accordion-item headline=${t(globals.locale, 'accordion.notifications')}>
           <p>${t(globals.locale, 'accordion.notificationsBody')}</p>
-        </md-accordion-item>
-        <md-accordion-item headline=${t(globals.locale, 'accordion.billing')}>
+        </awc-accordion-item>
+        <awc-accordion-item headline=${t(globals.locale, 'accordion.billing')}>
           <p>${t(globals.locale, 'accordion.billingBody')}</p>
-        </md-accordion-item>
-      </md-accordion>
+        </awc-accordion-item>
+      </awc-accordion>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
@@ -296,25 +296,25 @@ export const Variants: Story = {
     <div style="display: grid; gap: 32px; max-width: 520px;">
       <div>
         <div style="${labelStyle}">Filled (tiles with gaps)</div>
-        <md-accordion default-expanded="0">
-          <md-accordion-item headline="Section 1">Body 1</md-accordion-item>
-          <md-accordion-item headline="Section 2">Body 2</md-accordion-item>
-          <md-accordion-item headline="Section 3">Body 3</md-accordion-item>
-        </md-accordion>
+        <awc-accordion default-expanded="0">
+          <awc-accordion-item headline="Section 1">Body 1</awc-accordion-item>
+          <awc-accordion-item headline="Section 2">Body 2</awc-accordion-item>
+          <awc-accordion-item headline="Section 3">Body 3</awc-accordion-item>
+        </awc-accordion>
       </div>
       <div>
         <div style="${labelStyle}">Outlined (shared chassis)</div>
-        <md-accordion variant="outlined" default-expanded="1">
-          <md-accordion-item headline="Terms" supporting-text="Updated 12 May 2026">
+        <awc-accordion variant="outlined" default-expanded="1">
+          <awc-accordion-item headline="Terms" supporting-text="Updated 12 May 2026">
             <p>Lorem ipsum dolor sit amet…</p>
-          </md-accordion-item>
-          <md-accordion-item headline="Privacy">
+          </awc-accordion-item>
+          <awc-accordion-item headline="Privacy">
             <p>We respect your privacy. Here's how…</p>
-          </md-accordion-item>
-          <md-accordion-item headline="Cookies">
+          </awc-accordion-item>
+          <awc-accordion-item headline="Cookies">
             <p>This site uses cookies for…</p>
-          </md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+        </awc-accordion>
       </div>
     </div>
   `,
@@ -326,24 +326,24 @@ export const Density: Story = {
     <div style="display: grid; gap: 24px; max-width: 520px;">
       <div>
         <div style="${labelStyle}">Default (56px header)</div>
-        <md-accordion>
-          <md-accordion-item headline="Default density">Lorem ipsum.</md-accordion-item>
-          <md-accordion-item headline="Default density">Lorem ipsum.</md-accordion-item>
-        </md-accordion>
+        <awc-accordion>
+          <awc-accordion-item headline="Default density">Lorem ipsum.</awc-accordion-item>
+          <awc-accordion-item headline="Default density">Lorem ipsum.</awc-accordion-item>
+        </awc-accordion>
       </div>
       <div>
         <div style="${labelStyle}">Density -1 (48px)</div>
-        <md-accordion density="-1">
-          <md-accordion-item headline="Compact">Lorem ipsum.</md-accordion-item>
-          <md-accordion-item headline="Compact">Lorem ipsum.</md-accordion-item>
-        </md-accordion>
+        <awc-accordion density="-1">
+          <awc-accordion-item headline="Compact">Lorem ipsum.</awc-accordion-item>
+          <awc-accordion-item headline="Compact">Lorem ipsum.</awc-accordion-item>
+        </awc-accordion>
       </div>
       <div>
         <div style="${labelStyle}">Density -2 (40px)</div>
-        <md-accordion density="-2">
-          <md-accordion-item headline="Dense">Lorem ipsum.</md-accordion-item>
-          <md-accordion-item headline="Dense">Lorem ipsum.</md-accordion-item>
-        </md-accordion>
+        <awc-accordion density="-2">
+          <awc-accordion-item headline="Dense">Lorem ipsum.</awc-accordion-item>
+          <awc-accordion-item headline="Dense">Lorem ipsum.</awc-accordion-item>
+        </awc-accordion>
       </div>
     </div>
   `,
@@ -362,14 +362,14 @@ export const Elevation: Story = {
                 <div style="font: 500 12px/16px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant, #49454F); padding-bottom: 6px;">
                   elevation = ${n}
                 </div>
-                <md-accordion elevation=${n} default-expanded="0">
-                  <md-accordion-item headline="Account" supporting-text="Email & password" icon="person">
+                <awc-accordion elevation=${n} default-expanded="0">
+                  <awc-accordion-item headline="Account" supporting-text="Email & password" icon="person">
                     <p style="margin: 0;">Update your email address, change your password, manage two-factor authentication.</p>
-                  </md-accordion-item>
-                  <md-accordion-item headline="Notifications" icon="notifications">
+                  </awc-accordion-item>
+                  <awc-accordion-item headline="Notifications" icon="notifications">
                     <p style="margin: 0;">Email digest, in-app banners, mobile push.</p>
-                  </md-accordion-item>
-                </md-accordion>
+                  </awc-accordion-item>
+                </awc-accordion>
               </div>
             `,
           )}
@@ -385,11 +385,11 @@ export const Elevation: Story = {
                 <div style="font: 500 12px/16px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant, #49454F); padding-bottom: 6px;">
                   elevation = ${n}
                 </div>
-                <md-accordion variant="outlined" elevation=${n} default-expanded="1">
-                  <md-accordion-item headline="Terms">Lorem ipsum…</md-accordion-item>
-                  <md-accordion-item headline="Privacy">We respect your privacy…</md-accordion-item>
-                  <md-accordion-item headline="Cookies">This site uses cookies…</md-accordion-item>
-                </md-accordion>
+                <awc-accordion variant="outlined" elevation=${n} default-expanded="1">
+                  <awc-accordion-item headline="Terms">Lorem ipsum…</awc-accordion-item>
+                  <awc-accordion-item headline="Privacy">We respect your privacy…</awc-accordion-item>
+                  <awc-accordion-item headline="Cookies">This site uses cookies…</awc-accordion-item>
+                </awc-accordion>
               </div>
             `,
           )}
@@ -407,7 +407,7 @@ export const Transitions: Story = {
       description: {
         story:
           'Five motion presets ship out of the box, controlled via the `transition` ' +
-          'prop on `<md-accordion>`. The prop is reflected as an attribute, so child ' +
+          'prop on `<awc-accordion>`. The prop is reflected as an attribute, so child ' +
           'items pick it up automatically through `:host-context(...)` — no per-item ' +
           'wiring required.\n\n' +
           '- **expressive** (default) — full MD3 Expressive choreography: asymmetric ' +
@@ -459,8 +459,8 @@ export const Transitions: Story = {
     ];
 
     const toggleAll = () => {
-      document.querySelectorAll<HTMLElement>('.tx-demo md-accordion').forEach((acc) => {
-        const first = acc.querySelector('md-accordion-item') as
+      document.querySelectorAll<HTMLElement>('.tx-demo awc-accordion').forEach((acc) => {
+        const first = acc.querySelector('awc-accordion-item') as
           | (HTMLElement & { expanded?: boolean })
           | null;
         if (first) first.expanded = !first.expanded;
@@ -549,20 +549,20 @@ export const Transitions: Story = {
                   <span class="tx-card__chip">transition="${p.id}"</span>
                 </div>
                 <p class="tx-card__blurb">${p.blurb}</p>
-                <md-accordion transition=${p.id} default-expanded="0" elevation="1">
-                  <md-accordion-item headline="Account" supporting-text="Email & password" icon="person">
+                <awc-accordion transition=${p.id} default-expanded="0" elevation="1">
+                  <awc-accordion-item headline="Account" supporting-text="Email & password" icon="person">
                     <p style="margin:0;">
                       Update your email address, change your password, manage two-factor
                       authentication.
                     </p>
-                  </md-accordion-item>
-                  <md-accordion-item headline="Notifications" icon="notifications">
+                  </awc-accordion-item>
+                  <awc-accordion-item headline="Notifications" icon="notifications">
                     <p style="margin:0;">Email digest, in-app banners, mobile push.</p>
-                  </md-accordion-item>
-                  <md-accordion-item headline="Billing" icon="credit_card">
+                  </awc-accordion-item>
+                  <awc-accordion-item headline="Billing" icon="credit_card">
                     <p style="margin:0;">Plan, invoices, payment method on file.</p>
-                  </md-accordion-item>
-                </md-accordion>
+                  </awc-accordion-item>
+                </awc-accordion>
               </div>
             `,
           )}
@@ -600,24 +600,24 @@ export const TransitionsCustomDurations: Story = {
     <div style="display: grid; gap: 24px; max-inline-size: 520px; padding: 16px;">
       <section>
         <div style="${labelStyle}">Default duration · transition="standard"</div>
-        <md-accordion transition="standard" default-expanded="0">
-          <md-accordion-item headline="Default 300ms / 200ms" icon="schedule">Lorem ipsum.</md-accordion-item>
-          <md-accordion-item headline="Default 300ms / 200ms" icon="schedule">Lorem ipsum.</md-accordion-item>
-        </md-accordion>
+        <awc-accordion transition="standard" default-expanded="0">
+          <awc-accordion-item headline="Default 300ms / 200ms" icon="schedule">Lorem ipsum.</awc-accordion-item>
+          <awc-accordion-item headline="Default 300ms / 200ms" icon="schedule">Lorem ipsum.</awc-accordion-item>
+        </awc-accordion>
       </section>
       <section>
         <div style="${labelStyle}">Slow · 800ms / 600ms</div>
-        <md-accordion transition="standard" class="slow" default-expanded="0">
-          <md-accordion-item headline="Slow expand/collapse" icon="timer">Watch the easing stretch.</md-accordion-item>
-          <md-accordion-item headline="Slow expand/collapse" icon="timer">Watch the easing stretch.</md-accordion-item>
-        </md-accordion>
+        <awc-accordion transition="standard" class="slow" default-expanded="0">
+          <awc-accordion-item headline="Slow expand/collapse" icon="timer">Watch the easing stretch.</awc-accordion-item>
+          <awc-accordion-item headline="Slow expand/collapse" icon="timer">Watch the easing stretch.</awc-accordion-item>
+        </awc-accordion>
       </section>
       <section>
         <div style="${labelStyle}">Fast · 120ms / 100ms</div>
-        <md-accordion transition="standard" class="fast" default-expanded="0">
-          <md-accordion-item headline="Snappy" icon="bolt">Almost instant — but still eased.</md-accordion-item>
-          <md-accordion-item headline="Snappy" icon="bolt">Almost instant — but still eased.</md-accordion-item>
-        </md-accordion>
+        <awc-accordion transition="standard" class="fast" default-expanded="0">
+          <awc-accordion-item headline="Snappy" icon="bolt">Almost instant — but still eased.</awc-accordion-item>
+          <awc-accordion-item headline="Snappy" icon="bolt">Almost instant — but still eased.</awc-accordion-item>
+        </awc-accordion>
       </section>
     </div>
   `,
@@ -627,20 +627,20 @@ export const TransitionsCustomDurations: Story = {
 export const WithIcons: Story = {
   render: (_args, { globals }) => html`
     <div style="width: 480px;">
-      <md-accordion>
-        <md-accordion-item headline=${t(globals.locale, 'accordion.profile')} icon="person">
+      <awc-accordion>
+        <awc-accordion-item headline=${t(globals.locale, 'accordion.profile')} icon="person">
           ${t(globals.locale, 'accordion.profileBody')}
-        </md-accordion-item>
-        <md-accordion-item headline=${t(globals.locale, 'accordion.security')} icon="lock">
+        </awc-accordion-item>
+        <awc-accordion-item headline=${t(globals.locale, 'accordion.security')} icon="lock">
           ${t(globals.locale, 'accordion.securityBody')}
-        </md-accordion-item>
-        <md-accordion-item headline=${t(globals.locale, 'accordion.notifications')} icon="notifications">
+        </awc-accordion-item>
+        <awc-accordion-item headline=${t(globals.locale, 'accordion.notifications')} icon="notifications">
           ${t(globals.locale, 'accordion.notificationsBodyShort')}
-        </md-accordion-item>
-        <md-accordion-item headline=${t(globals.locale, 'accordion.integrations')} icon="extension">
+        </awc-accordion-item>
+        <awc-accordion-item headline=${t(globals.locale, 'accordion.integrations')} icon="extension">
           Slack, GitHub, Linear.
-        </md-accordion-item>
-      </md-accordion>
+        </awc-accordion-item>
+      </awc-accordion>
     </div>
   `,
 };
@@ -666,7 +666,7 @@ export const Reorderable: Story = {
         Drag the grip on the leading edge — or focus a header and press
         <kbd>Alt+&uarr;</kbd>&thinsp;/&thinsp;<kbd>Alt+&darr;</kbd>.
       </div>
-      <md-accordion
+      <awc-accordion
         reorderable
         elevation="1"
         @mdReorder=${(e: CustomEvent) => {
@@ -678,22 +678,22 @@ export const Reorderable: Story = {
           log.prepend(line);
         }}
       >
-        <md-accordion-item headline="Account" supporting-text="Email & password" icon="person">
+        <awc-accordion-item headline="Account" supporting-text="Email & password" icon="person">
           <p style="margin:0;">Update your email address, change your password, manage two-factor authentication.</p>
-        </md-accordion-item>
-        <md-accordion-item headline="Notifications" icon="notifications">
+        </awc-accordion-item>
+        <awc-accordion-item headline="Notifications" icon="notifications">
           <p style="margin:0;">Email digest, in-app banners, mobile push.</p>
-        </md-accordion-item>
-        <md-accordion-item headline="Billing" icon="credit_card">
+        </awc-accordion-item>
+        <awc-accordion-item headline="Billing" icon="credit_card">
           <p style="margin:0;">Plan, invoices, payment method on file.</p>
-        </md-accordion-item>
-        <md-accordion-item headline="Integrations" icon="extension">
+        </awc-accordion-item>
+        <awc-accordion-item headline="Integrations" icon="extension">
           <p style="margin:0;">Slack, GitHub, Linear.</p>
-        </md-accordion-item>
-        <md-accordion-item headline="Locked feature" icon="lock" disabled>
+        </awc-accordion-item>
+        <awc-accordion-item headline="Locked feature" icon="lock" disabled>
           <p style="margin:0;">Disabled items can't be moved.</p>
-        </md-accordion-item>
-      </md-accordion>
+        </awc-accordion-item>
+      </awc-accordion>
       <div class="log" aria-live="polite">mdReorder events appear here…</div>
     </div>
   `,
@@ -938,7 +938,7 @@ export const Floating: Story = {
         follows the pointer anywhere on screen.
       </span>
 
-      <md-accordion
+      <awc-accordion
         floating
         initial-x="48"
         initial-y="80"
@@ -958,37 +958,37 @@ export const Floating: Story = {
           log.prepend(line);
         }}
       >
-        <md-accordion-item headline="Layout" supporting-text="Position & size" icon="dashboard">
+        <awc-accordion-item headline="Layout" supporting-text="Position & size" icon="dashboard">
           <p style="margin:0;">X, Y, width, height, rotation.</p>
-        </md-accordion-item>
-        <md-accordion-item headline="Appearance" icon="palette">
+        </awc-accordion-item>
+        <awc-accordion-item headline="Appearance" icon="palette">
           <p style="margin:0;">Fill, stroke, opacity, blend mode.</p>
-        </md-accordion-item>
-        <md-accordion-item headline="Effects" icon="auto_awesome">
+        </awc-accordion-item>
+        <awc-accordion-item headline="Effects" icon="auto_awesome">
           <p style="margin:0;">Shadow, blur, glow.</p>
-        </md-accordion-item>
-        <md-accordion-item headline="Typography" icon="text_fields">
+        </awc-accordion-item>
+        <awc-accordion-item headline="Typography" icon="text_fields">
           <p style="margin:0;">Font, weight, size, leading, tracking.</p>
-        </md-accordion-item>
-      </md-accordion>
+        </awc-accordion-item>
+      </awc-accordion>
 
       <!-- A second panel — independently draggable -->
-      <md-accordion
+      <awc-accordion
         floating
         variant="outlined"
         initial-x="440"
         initial-y="260"
       >
-        <md-accordion-item headline="Background" icon="image">
+        <awc-accordion-item headline="Background" icon="image">
           Move and resize the background layer.
-        </md-accordion-item>
-        <md-accordion-item headline="Foreground" icon="layers">
+        </awc-accordion-item>
+        <awc-accordion-item headline="Foreground" icon="layers">
           Subject and props.
-        </md-accordion-item>
-        <md-accordion-item headline="UI Overlay" icon="grid_view">
+        </awc-accordion-item>
+        <awc-accordion-item headline="UI Overlay" icon="grid_view">
           Buttons, labels, HUD.
-        </md-accordion-item>
-      </md-accordion>
+        </awc-accordion-item>
+      </awc-accordion>
 
       <div class="log" aria-live="polite">Drag events appear here…</div>
     </div>
@@ -1100,17 +1100,17 @@ export const FloatingReorderable: Story = {
   },
   render: () => html`
     <div style="position: relative; block-size: 540px; background: var(--md-sys-color-surface-container-lowest, #FFFBFE); border-radius: 12px; padding: 24px;">
-      <md-accordion
+      <awc-accordion
         floating
         reorderable
         initial-x="80"
         initial-y="64"
       >
-        <md-accordion-item headline="Account" icon="person">Update profile.</md-accordion-item>
-        <md-accordion-item headline="Notifications" icon="notifications">Email, push.</md-accordion-item>
-        <md-accordion-item headline="Billing" icon="credit_card">Plan & invoices.</md-accordion-item>
-        <md-accordion-item headline="Integrations" icon="extension">Slack, GitHub.</md-accordion-item>
-      </md-accordion>
+        <awc-accordion-item headline="Account" icon="person">Update profile.</awc-accordion-item>
+        <awc-accordion-item headline="Notifications" icon="notifications">Email, push.</awc-accordion-item>
+        <awc-accordion-item headline="Billing" icon="credit_card">Plan & invoices.</awc-accordion-item>
+        <awc-accordion-item headline="Integrations" icon="extension">Slack, GitHub.</awc-accordion-item>
+      </awc-accordion>
     </div>
   `,
 };
@@ -1126,11 +1126,11 @@ export const ControlledAndUncontrolled: Story = {
           '### Uncontrolled (component owns the state)\n\n' +
           'Set <code>default-expanded</code> on the parent (or <code>expanded</code> on individual items) at mount time and let the accordion manage which items are open from then on. <code>mdToggle</code> is informational — you don\'t need to listen to it for the UI to work.\n\n' +
           '```html\n' +
-          '<md-accordion default-expanded="0,2">\n' +
-          '  <md-accordion-item headline="Account">…</md-accordion-item>\n' +
-          '  <md-accordion-item headline="Billing">…</md-accordion-item>\n' +
-          '  <md-accordion-item headline="Privacy">…</md-accordion-item>\n' +
-          '</md-accordion>\n' +
+          '<awc-accordion default-expanded="0,2">\n' +
+          '  <awc-accordion-item headline="Account">…</awc-accordion-item>\n' +
+          '  <awc-accordion-item headline="Billing">…</awc-accordion-item>\n' +
+          '  <awc-accordion-item headline="Privacy">…</awc-accordion-item>\n' +
+          '</awc-accordion>\n' +
           '```\n\n' +
           '### Controlled (your app owns the state)\n\n' +
           'Drive the open/closed set from your own state container (Redux, Pinia, signals, useState — whatever you use). Listen to <code>mdToggle</code>, update your state, then push the new <code>expanded</code> values back onto the items. Other parts of the UI (toolbars, keyboard shortcuts, server pushes) can drive the accordion just as well.\n\n' +
@@ -1142,7 +1142,7 @@ export const ControlledAndUncontrolled: Story = {
           '  syncDom();\n' +
           '});\n' +
           'function syncDom() {\n' +
-          '  accordion.querySelectorAll("md-accordion-item").forEach((it, i) => {\n' +
+          '  accordion.querySelectorAll("awc-accordion-item").forEach((it, i) => {\n' +
           '    it.expanded = openSet.has(i);\n' +
           '  });\n' +
           '}\n' +
@@ -1279,12 +1279,12 @@ export const ControlledAndUncontrolled: Story = {
               From then on the accordion manages itself; the field below
               just reports what <code>mdToggle</code> emits.
             </p>
-            <md-accordion class="cu-card__accordion" default-expanded="0,2">
-              <md-accordion-item headline="Account"   icon="person">Profile, password, 2FA.</md-accordion-item>
-              <md-accordion-item headline="Billing"   icon="credit_card">Plan &amp; invoices.</md-accordion-item>
-              <md-accordion-item headline="Privacy"   icon="lock">Data &amp; cookies.</md-accordion-item>
-              <md-accordion-item headline="Advanced"  icon="tune">Experimental flags.</md-accordion-item>
-            </md-accordion>
+            <awc-accordion class="cu-card__accordion" default-expanded="0,2">
+              <awc-accordion-item headline="Account"   icon="person">Profile, password, 2FA.</awc-accordion-item>
+              <awc-accordion-item headline="Billing"   icon="credit_card">Plan &amp; invoices.</awc-accordion-item>
+              <awc-accordion-item headline="Privacy"   icon="lock">Data &amp; cookies.</awc-accordion-item>
+              <awc-accordion-item headline="Advanced"  icon="tune">Experimental flags.</awc-accordion-item>
+            </awc-accordion>
             <div class="cu-card__state" aria-live="polite">
               expandedIndices: <strong class="cu-card__indices">[0, 2]</strong>
             </div>
@@ -1302,17 +1302,17 @@ export const ControlledAndUncontrolled: Story = {
               renders what's in the set, regardless of whether the change
               came from a click, a button, or any other surface.
             </p>
-            <md-accordion class="cu-card__accordion">
-              <md-accordion-item headline="Account"   icon="person">Profile, password, 2FA.</md-accordion-item>
-              <md-accordion-item headline="Billing"   icon="credit_card">Plan &amp; invoices.</md-accordion-item>
-              <md-accordion-item headline="Privacy"   icon="lock">Data &amp; cookies.</md-accordion-item>
-              <md-accordion-item headline="Advanced"  icon="tune">Experimental flags.</md-accordion-item>
-            </md-accordion>
+            <awc-accordion class="cu-card__accordion">
+              <awc-accordion-item headline="Account"   icon="person">Profile, password, 2FA.</awc-accordion-item>
+              <awc-accordion-item headline="Billing"   icon="credit_card">Plan &amp; invoices.</awc-accordion-item>
+              <awc-accordion-item headline="Privacy"   icon="lock">Data &amp; cookies.</awc-accordion-item>
+              <awc-accordion-item headline="Advanced"  icon="tune">Experimental flags.</awc-accordion-item>
+            </awc-accordion>
             <div class="cu-card__controls">
-              <md-button class="cu-card__btn-expand"   variant="filled"   size="sm" icon="unfold_more">Expand all</md-button>
-              <md-button class="cu-card__btn-collapse" variant="outlined" size="sm" icon="unfold_less">Collapse all</md-button>
-              <md-button class="cu-card__btn-random"   variant="tonal"    size="sm" icon="casino">Open random</md-button>
-              <md-button class="cu-card__btn-only-1"   variant="text"     size="sm" icon="filter_1">Only item 1</md-button>
+              <awc-button class="cu-card__btn-expand"   variant="filled"   size="sm" icon="unfold_more">Expand all</awc-button>
+              <awc-button class="cu-card__btn-collapse" variant="outlined" size="sm" icon="unfold_less">Collapse all</awc-button>
+              <awc-button class="cu-card__btn-random"   variant="tonal"    size="sm" icon="casino">Open random</awc-button>
+              <awc-button class="cu-card__btn-only-1"   variant="text"     size="sm" icon="filter_1">Only item 1</awc-button>
             </div>
             <div class="cu-card__state" aria-live="polite">
               app state: <strong class="cu-card__indices">[]</strong>
@@ -1348,7 +1348,7 @@ export const ControlledAndUncontrolled: Story = {
               </tr>
               <tr>
                 <td><strong>Reading state</strong></td>
-                <td>Inspect <code>md-accordion-item.expanded</code> on each item, or listen to <code>mdToggle</code>.</td>
+                <td>Inspect <code>awc-accordion-item.expanded</code> on each item, or listen to <code>mdToggle</code>.</td>
                 <td>Read your store directly.</td>
               </tr>
               <tr>
@@ -1373,11 +1373,11 @@ export const Exclusive: Story = {
   render: (_args, { globals }) => html`
     <div style="width: 480px;">
       <div style="${labelStyle}">Only one item can be open at a time.</div>
-      <md-accordion exclusive default-expanded="0">
-        <md-accordion-item headline=${t(globals.locale, 'accordion.step1')}>Form…</md-accordion-item>
-        <md-accordion-item headline=${t(globals.locale, 'accordion.step2')}>Form…</md-accordion-item>
-        <md-accordion-item headline=${t(globals.locale, 'accordion.step3')}>Summary…</md-accordion-item>
-      </md-accordion>
+      <awc-accordion exclusive default-expanded="0">
+        <awc-accordion-item headline=${t(globals.locale, 'accordion.step1')}>Form…</awc-accordion-item>
+        <awc-accordion-item headline=${t(globals.locale, 'accordion.step2')}>Form…</awc-accordion-item>
+        <awc-accordion-item headline=${t(globals.locale, 'accordion.step3')}>Summary…</awc-accordion-item>
+      </awc-accordion>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
@@ -1441,20 +1441,20 @@ export const HeadingLevel: Story = {
       <section>
         <h1 style="margin:0 0 12px; font: 500 22px/28px Roboto, sans-serif;">${t(globals.locale, 'settings')}</h1>
         <div style="${labelStyle}">heading-level = 2 (children of an &lt;h1&gt; page title)</div>
-        <md-accordion heading-level="2" default-expanded="0">
-          <md-accordion-item headline=${t(globals.locale, 'accordion.account')} icon="person">${t(globals.locale, 'accordion.emailPassword2fa')}</md-accordion-item>
-          <md-accordion-item headline=${t(globals.locale, 'accordion.notifications')} icon="notifications">${t(globals.locale, 'accordion.emailDigestPush')}</md-accordion-item>
-        </md-accordion>
+        <awc-accordion heading-level="2" default-expanded="0">
+          <awc-accordion-item headline=${t(globals.locale, 'accordion.account')} icon="person">${t(globals.locale, 'accordion.emailPassword2fa')}</awc-accordion-item>
+          <awc-accordion-item headline=${t(globals.locale, 'accordion.notifications')} icon="notifications">${t(globals.locale, 'accordion.emailDigestPush')}</awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section>
         <h2 style="margin:0 0 12px; font: 500 18px/24px Roboto, sans-serif;">${t(globals.locale, 'accordion.billing')}</h2>
         <h3 style="margin:0 0 12px; font: 500 16px/22px Roboto, sans-serif;">${t(globals.locale, 'accordion.subscriptionDetails')}</h3>
         <div style="${labelStyle}">heading-level = 4 (nested inside &lt;h2&gt;/&lt;h3&gt;)</div>
-        <md-accordion heading-level="4" default-expanded="0">
-          <md-accordion-item headline=${t(globals.locale, 'accordion.currentPlan')} icon="workspace_premium">Pro · billed monthly.</md-accordion-item>
-          <md-accordion-item headline=${t(globals.locale, 'accordion.paymentMethod')} icon="credit_card">Visa ending in 4242.</md-accordion-item>
-        </md-accordion>
+        <awc-accordion heading-level="4" default-expanded="0">
+          <awc-accordion-item headline=${t(globals.locale, 'accordion.currentPlan')} icon="workspace_premium">Pro · billed monthly.</awc-accordion-item>
+          <awc-accordion-item headline=${t(globals.locale, 'accordion.paymentMethod')} icon="credit_card">Visa ending in 4242.</awc-accordion-item>
+        </awc-accordion>
       </section>
     </div>
   `,
@@ -1478,19 +1478,19 @@ export const KeepOneExpanded: Story = {
     <div style="display: grid; gap: 32px; max-width: 520px;">
       <div>
         <div style="${labelStyle}">keep-one-expanded only — multiple can be open, but at least one must remain</div>
-        <md-accordion keep-one-expanded default-expanded="0">
-          <md-accordion-item headline=${t(globals.locale, 'accordion.account')} icon="person">${t(globals.locale, 'accordion.keepOneAccountBody')}</md-accordion-item>
-          <md-accordion-item headline=${t(globals.locale, 'accordion.notifications')} icon="notifications">${t(globals.locale, 'accordion.emailDigestPush')}</md-accordion-item>
-          <md-accordion-item headline=${t(globals.locale, 'accordion.billing')} icon="credit_card">${t(globals.locale, 'accordion.planInvoices')}</md-accordion-item>
-        </md-accordion>
+        <awc-accordion keep-one-expanded default-expanded="0">
+          <awc-accordion-item headline=${t(globals.locale, 'accordion.account')} icon="person">${t(globals.locale, 'accordion.keepOneAccountBody')}</awc-accordion-item>
+          <awc-accordion-item headline=${t(globals.locale, 'accordion.notifications')} icon="notifications">${t(globals.locale, 'accordion.emailDigestPush')}</awc-accordion-item>
+          <awc-accordion-item headline=${t(globals.locale, 'accordion.billing')} icon="credit_card">${t(globals.locale, 'accordion.planInvoices')}</awc-accordion-item>
+        </awc-accordion>
       </div>
       <div>
         <div style="${labelStyle}">exclusive + keep-one-expanded — exactly one panel is always open</div>
-        <md-accordion exclusive keep-one-expanded default-expanded="1">
-          <md-accordion-item headline=${t(globals.locale, 'accordion.personalInfo')} icon="badge">${t(globals.locale, 'accordion.personalInfoBody')}</md-accordion-item>
-          <md-accordion-item headline=${t(globals.locale, 'accordion.shipping')} icon="local_shipping">${t(globals.locale, 'accordion.shippingBody')}</md-accordion-item>
-          <md-accordion-item headline=${t(globals.locale, 'accordion.review')} icon="check_circle">${t(globals.locale, 'accordion.orderSummary')}</md-accordion-item>
-        </md-accordion>
+        <awc-accordion exclusive keep-one-expanded default-expanded="1">
+          <awc-accordion-item headline=${t(globals.locale, 'accordion.personalInfo')} icon="badge">${t(globals.locale, 'accordion.personalInfoBody')}</awc-accordion-item>
+          <awc-accordion-item headline=${t(globals.locale, 'accordion.shipping')} icon="local_shipping">${t(globals.locale, 'accordion.shippingBody')}</awc-accordion-item>
+          <awc-accordion-item headline=${t(globals.locale, 'accordion.review')} icon="check_circle">${t(globals.locale, 'accordion.orderSummary')}</awc-accordion-item>
+        </awc-accordion>
       </div>
     </div>
   `,
@@ -1576,34 +1576,34 @@ export const RegionRolePolicy: Story = {
     <div style="display: grid; gap: 28px; max-width: 520px;">
       <div>
         <div style="${labelStyle}">auto · 4 items → panels = role="region"</div>
-        <md-accordion region="auto" default-expanded="0">
-          <md-accordion-item headline="Step 1">Body</md-accordion-item>
-          <md-accordion-item headline="Step 2">Body</md-accordion-item>
-          <md-accordion-item headline="Step 3">Body</md-accordion-item>
-          <md-accordion-item headline="Step 4">Body</md-accordion-item>
-        </md-accordion>
+        <awc-accordion region="auto" default-expanded="0">
+          <awc-accordion-item headline="Step 1">Body</awc-accordion-item>
+          <awc-accordion-item headline="Step 2">Body</awc-accordion-item>
+          <awc-accordion-item headline="Step 3">Body</awc-accordion-item>
+          <awc-accordion-item headline="Step 4">Body</awc-accordion-item>
+        </awc-accordion>
       </div>
       <div>
         <div style="${labelStyle}">auto · 9 items → panels = role="group" (over threshold of 6)</div>
-        <md-accordion region="auto" default-expanded="0">
+        <awc-accordion region="auto" default-expanded="0">
           ${Array.from({ length: 9 }).map(
-            (_, i) => html`<md-accordion-item headline="FAQ ${i + 1}">Answer ${i + 1}</md-accordion-item>`,
+            (_, i) => html`<awc-accordion-item headline="FAQ ${i + 1}">Answer ${i + 1}</awc-accordion-item>`,
           )}
-        </md-accordion>
+        </awc-accordion>
       </div>
       <div>
         <div style="${labelStyle}">always · forces role="region" even with many items</div>
-        <md-accordion region="always" default-expanded="0">
-          <md-accordion-item headline="Section A">Body A</md-accordion-item>
-          <md-accordion-item headline="Section B">Body B</md-accordion-item>
-        </md-accordion>
+        <awc-accordion region="always" default-expanded="0">
+          <awc-accordion-item headline="Section A">Body A</awc-accordion-item>
+          <awc-accordion-item headline="Section B">Body B</awc-accordion-item>
+        </awc-accordion>
       </div>
       <div>
         <div style="${labelStyle}">never · drops the region role entirely</div>
-        <md-accordion region="never" default-expanded="0">
-          <md-accordion-item headline="Section A">Body A</md-accordion-item>
-          <md-accordion-item headline="Section B">Body B</md-accordion-item>
-        </md-accordion>
+        <awc-accordion region="never" default-expanded="0">
+          <awc-accordion-item headline="Section A">Body A</awc-accordion-item>
+          <awc-accordion-item headline="Section B">Body B</awc-accordion-item>
+        </awc-accordion>
       </div>
     </div>
   `,
@@ -1625,11 +1625,11 @@ export const PropReactions: Story = {
   },
   render: () => html`
     <div style="width: 480px;">
-      <md-accordion class="reactive" default-expanded="0">
-        <md-accordion-item headline="Alpha" icon="looks_one">Body A</md-accordion-item>
-        <md-accordion-item headline="Beta" icon="looks_two">Body B</md-accordion-item>
-        <md-accordion-item headline="Gamma" icon="looks_3">Body C</md-accordion-item>
-      </md-accordion>
+      <awc-accordion class="reactive" default-expanded="0">
+        <awc-accordion-item headline="Alpha" icon="looks_one">Body A</awc-accordion-item>
+        <awc-accordion-item headline="Beta" icon="looks_two">Body B</awc-accordion-item>
+        <awc-accordion-item headline="Gamma" icon="looks_3">Body C</awc-accordion-item>
+      </awc-accordion>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
@@ -1711,18 +1711,18 @@ export const InitialStateEdgeCases: Story = {
     <div style="display: grid; gap: 24px; max-width: 480px;">
       <div>
         <div style="${labelStyle}">exclusive + default-expanded="0,2" → first wins (only 0 open)</div>
-        <md-accordion class="excl-multi" exclusive default-expanded="0,2">
-          <md-accordion-item headline="First">Body A</md-accordion-item>
-          <md-accordion-item headline="Second">Body B</md-accordion-item>
-          <md-accordion-item headline="Third">Body C</md-accordion-item>
-        </md-accordion>
+        <awc-accordion class="excl-multi" exclusive default-expanded="0,2">
+          <awc-accordion-item headline="First">Body A</awc-accordion-item>
+          <awc-accordion-item headline="Second">Body B</awc-accordion-item>
+          <awc-accordion-item headline="Third">Body C</awc-accordion-item>
+        </awc-accordion>
       </div>
       <div>
         <div style="${labelStyle}">keep-one-expanded, no default → first item force-opened</div>
-        <md-accordion class="k1-nodefault" keep-one-expanded>
-          <md-accordion-item headline="One">Body 1</md-accordion-item>
-          <md-accordion-item headline="Two">Body 2</md-accordion-item>
-        </md-accordion>
+        <awc-accordion class="k1-nodefault" keep-one-expanded>
+          <awc-accordion-item headline="One">Body 1</awc-accordion-item>
+          <awc-accordion-item headline="Two">Body 2</awc-accordion-item>
+        </awc-accordion>
       </div>
     </div>
   `,
@@ -1754,13 +1754,13 @@ export const InitialStateEdgeCases: Story = {
 export const Disabled: Story = {
   render: (_args, { globals }) => html`
     <div style="width: 480px;">
-      <md-accordion>
-        <md-accordion-item headline=${t(globals.locale, 'accordion.available')}>${t(globals.locale, 'accordion.clickToExpand')}</md-accordion-item>
-        <md-accordion-item headline=${t(globals.locale, 'accordion.comingSoon')} supporting-text=${t(globals.locale, 'accordion.availableInV2')} disabled icon="lock">
+      <awc-accordion>
+        <awc-accordion-item headline=${t(globals.locale, 'accordion.available')}>${t(globals.locale, 'accordion.clickToExpand')}</awc-accordion-item>
+        <awc-accordion-item headline=${t(globals.locale, 'accordion.comingSoon')} supporting-text=${t(globals.locale, 'accordion.availableInV2')} disabled icon="lock">
           ${t(globals.locale, 'accordion.cantSeeMe')}
-        </md-accordion-item>
-        <md-accordion-item headline=${t(globals.locale, 'accordion.available')}>${t(globals.locale, 'accordion.clickToExpand')}</md-accordion-item>
-      </md-accordion>
+        </awc-accordion-item>
+        <awc-accordion-item headline=${t(globals.locale, 'accordion.available')}>${t(globals.locale, 'accordion.clickToExpand')}</awc-accordion-item>
+      </awc-accordion>
     </div>
   `,
 };
@@ -1812,17 +1812,17 @@ export const RTL: Story = {
       <section>
         <h3>Basic · Arabic (RTL)</h3>
         <div dir="rtl">
-          <md-accordion default-expanded="0">
-            <md-accordion-item headline="الحساب" supporting-text="البريد و كلمة السر" icon="person">
+          <awc-accordion default-expanded="0">
+            <awc-accordion-item headline="الحساب" supporting-text="البريد و كلمة السر" icon="person">
               <p style="margin:0;">حدّث عنوان البريد الإلكتروني وكلمة السر، وفعّل التحقق بخطوتين.</p>
-            </md-accordion-item>
-            <md-accordion-item headline="الإشعارات" icon="notifications">
+            </awc-accordion-item>
+            <awc-accordion-item headline="الإشعارات" icon="notifications">
               <p style="margin:0;">ملخص يومي عبر البريد، إشعارات داخل التطبيق، تنبيهات الجوال.</p>
-            </md-accordion-item>
-            <md-accordion-item headline="الفواتير" icon="credit_card">
+            </awc-accordion-item>
+            <awc-accordion-item headline="الفواتير" icon="credit_card">
               <p style="margin:0;">الخطة، الفواتير، وسيلة الدفع المسجّلة.</p>
-            </md-accordion-item>
-          </md-accordion>
+            </awc-accordion-item>
+          </awc-accordion>
         </div>
       </section>
 
@@ -1830,17 +1830,17 @@ export const RTL: Story = {
       <section>
         <h3>Basic · English (LTR)</h3>
         <div dir="ltr">
-          <md-accordion default-expanded="0">
-            <md-accordion-item headline="Account" supporting-text="Email & password" icon="person">
+          <awc-accordion default-expanded="0">
+            <awc-accordion-item headline="Account" supporting-text="Email & password" icon="person">
               <p style="margin:0;">Update your email address, change your password, manage two-factor authentication.</p>
-            </md-accordion-item>
-            <md-accordion-item headline="Notifications" icon="notifications">
+            </awc-accordion-item>
+            <awc-accordion-item headline="Notifications" icon="notifications">
               <p style="margin:0;">Email digest, in-app banners, mobile push.</p>
-            </md-accordion-item>
-            <md-accordion-item headline="Billing" icon="credit_card">
+            </awc-accordion-item>
+            <awc-accordion-item headline="Billing" icon="credit_card">
               <p style="margin:0;">Plan, invoices, payment method on file.</p>
-            </md-accordion-item>
-          </md-accordion>
+            </awc-accordion-item>
+          </awc-accordion>
         </div>
       </section>
 
@@ -1848,17 +1848,17 @@ export const RTL: Story = {
       <section>
         <h3>Outlined · Hebrew (RTL)</h3>
         <div dir="rtl">
-          <md-accordion variant="outlined" default-expanded="1">
-            <md-accordion-item headline="תנאי שימוש" supporting-text="עודכן ב-12 במאי 2026">
+          <awc-accordion variant="outlined" default-expanded="1">
+            <awc-accordion-item headline="תנאי שימוש" supporting-text="עודכן ב-12 במאי 2026">
               <p style="margin:0;">קרא בעיון לפני אישור — תנאי השימוש מסבירים את זכויותיך וחובותיך.</p>
-            </md-accordion-item>
-            <md-accordion-item headline="פרטיות">
+            </awc-accordion-item>
+            <awc-accordion-item headline="פרטיות">
               <p style="margin:0;">אנו מכבדים את פרטיותך. כך אנו אוספים, מאחסנים ומגנים על המידע שלך.</p>
-            </md-accordion-item>
-            <md-accordion-item headline="עוגיות">
+            </awc-accordion-item>
+            <awc-accordion-item headline="עוגיות">
               <p style="margin:0;">האתר משתמש בעוגיות כדי לשפר את חוויית הגלישה.</p>
-            </md-accordion-item>
-          </md-accordion>
+            </awc-accordion-item>
+          </awc-accordion>
         </div>
       </section>
 
@@ -1870,12 +1870,12 @@ export const RTL: Story = {
           dragging or use <kbd>Alt+&uarr;</kbd>/<kbd>Alt+&darr;</kbd>.
         </p>
         <div dir="rtl">
-          <md-accordion reorderable elevation="1">
-            <md-accordion-item headline="ملف شخصي" icon="person">الاسم الظاهر، الصورة، السيرة.</md-accordion-item>
-            <md-accordion-item headline="الأمان" icon="lock">كلمة السر، الجلسات، الأجهزة.</md-accordion-item>
-            <md-accordion-item headline="الإشعارات" icon="notifications">البريد، التنبيهات، داخل التطبيق.</md-accordion-item>
-            <md-accordion-item headline="التكاملات" icon="extension">Slack وGitHub وLinear.</md-accordion-item>
-          </md-accordion>
+          <awc-accordion reorderable elevation="1">
+            <awc-accordion-item headline="ملف شخصي" icon="person">الاسم الظاهر، الصورة، السيرة.</awc-accordion-item>
+            <awc-accordion-item headline="الأمان" icon="lock">كلمة السر، الجلسات، الأجهزة.</awc-accordion-item>
+            <awc-accordion-item headline="الإشعارات" icon="notifications">البريد، التنبيهات، داخل التطبيق.</awc-accordion-item>
+            <awc-accordion-item headline="التكاملات" icon="extension">Slack وGitHub وLinear.</awc-accordion-item>
+          </awc-accordion>
         </div>
       </section>
 
@@ -1883,19 +1883,19 @@ export const RTL: Story = {
       <section>
         <h3>Long content · wraps right-to-left</h3>
         <div dir="rtl">
-          <md-accordion default-expanded="0">
-            <md-accordion-item headline="عن المنتج" icon="info">
+          <awc-accordion default-expanded="0">
+            <awc-accordion-item headline="عن المنتج" icon="info">
               <p style="margin:0;">
                 مكتبة AWC UI هي مجموعة من مكوّنات الويب المبنية على Stencil.js
                 وفق توجيهات Material Design 3 المُعبِّرة. تدعم RTL بالكامل، تستخدم
                 خصائص CSS المنطقية، وتلتزم بإرشادات WAI-ARIA APG لكلّ سلوك تفاعلي.
                 هذا النص يُظهر التفاف النص الطويل ومحاذاته إلى اليمين تلقائياً.
               </p>
-            </md-accordion-item>
-            <md-accordion-item headline="البدء السريع" icon="rocket_launch">
+            </awc-accordion-item>
+            <awc-accordion-item headline="البدء السريع" icon="rocket_launch">
               <p style="margin:0;">ثبّت الحزمة ثم استورد المكوّنات المطلوبة فقط لتقليل حجم الحزمة النهائية.</p>
-            </md-accordion-item>
-          </md-accordion>
+            </awc-accordion-item>
+          </awc-accordion>
         </div>
       </section>
 
@@ -1911,20 +1911,20 @@ export const RTL: Story = {
           .rtl-arrow [dir="rtl"] svg.directional { transform: scaleX(-1); }
         </style>
         <div class="rtl-arrow" dir="rtl">
-          <md-accordion variant="outlined" default-expanded="0">
-            <md-accordion-item headline="إرسال">
+          <awc-accordion variant="outlined" default-expanded="0">
+            <awc-accordion-item headline="إرسال">
               <svg slot="leading-icon" class="directional" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
                 <path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/>
               </svg>
               <p style="margin:0;">السهم في الأيقونة المُمرَّرة عبر الـ slot يَنعكس مع اتجاه الصفحة.</p>
-            </md-accordion-item>
-            <md-accordion-item headline="استلام">
+            </awc-accordion-item>
+            <awc-accordion-item headline="استلام">
               <svg slot="leading-icon" class="directional" viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
                 <path d="M19 13H5v-2h14v2zm-7-9l-5 5h3v4h4V9h3l-5-5z" transform="rotate(-90 12 12)"/>
               </svg>
               <p style="margin:0;">يُمكن للأيقونة الافتراضية أن تُترك دون انعكاس عند عدم الحاجة.</p>
-            </md-accordion-item>
-          </md-accordion>
+            </awc-accordion-item>
+          </awc-accordion>
         </div>
       </section>
     </div>
@@ -1960,11 +1960,11 @@ export const RTLFloating: Story = {
       border-radius: 12px;
       padding: 24px;
     ">
-      <md-accordion floating reorderable initial-x="120" initial-y="80">
-        <md-accordion-item headline="التخطيط" icon="dashboard">الموضع، الحجم، الدوران.</md-accordion-item>
-        <md-accordion-item headline="المظهر" icon="palette">التعبئة، الحدود، الشفافية.</md-accordion-item>
-        <md-accordion-item headline="التأثيرات" icon="auto_awesome">الظل، التمويه، التوهج.</md-accordion-item>
-      </md-accordion>
+      <awc-accordion floating reorderable initial-x="120" initial-y="80">
+        <awc-accordion-item headline="التخطيط" icon="dashboard">الموضع، الحجم، الدوران.</awc-accordion-item>
+        <awc-accordion-item headline="المظهر" icon="palette">التعبئة، الحدود، الشفافية.</awc-accordion-item>
+        <awc-accordion-item headline="التأثيرات" icon="auto_awesome">الظل، التمويه، التوهج.</awc-accordion-item>
+      </awc-accordion>
     </div>
   `,
 };
@@ -2200,12 +2200,12 @@ const L10N_PACKS: Record<LocaleId, LocalePack> = {
 };
 
 function buildLocalisedAccordion(pack: LocalePack): HTMLElement {
-  const accordion = document.createElement('md-accordion');
+  const accordion = document.createElement('awc-accordion');
   accordion.setAttribute('variant', 'filled');
   accordion.setAttribute('elevation', '1');
   accordion.setAttribute('default-expanded', '0');
   pack.items.forEach((item) => {
-    const node = document.createElement('md-accordion-item');
+    const node = document.createElement('awc-accordion-item');
     node.setAttribute('headline', item.headline);
     node.setAttribute('supporting-text', item.supporting);
     node.setAttribute('icon', item.icon);
@@ -2239,8 +2239,8 @@ function bootstrapLocaleSwitcher(root: HTMLElement) {
     mount.innerHTML = '';
     mount.appendChild(buildLocalisedAccordion(pack));
 
-    // The locale buttons are <md-button toggle> instances. We swap the
-    // variant (filled = selected, outlined = resting) and let md-button
+    // The locale buttons are <awc-button toggle> instances. We swap the
+    // variant (filled = selected, outlined = resting) and let awc-button
     // manage `aria-pressed` itself via its toggle/selected API. We also
     // mirror the toggle state into the `selected` property because it
     // is mutable+reflected on the host.
@@ -2270,7 +2270,7 @@ function bootstrapControlledUncontrolled(root: HTMLElement) {
 
   // Uncontrolled card — just mirror mdToggle's expandedIndices into a label.
   const uncontrolled = root.querySelector('.cu-card--uncontrolled');
-  const uncontrolledAcc = uncontrolled?.querySelector<HTMLMdAccordionElement>(
+  const uncontrolledAcc = uncontrolled?.querySelector<HTMLAwcAccordionElement>(
     '.cu-card__accordion',
   );
   const uncontrolledLabel = uncontrolled?.querySelector('.cu-card__indices');
@@ -2283,7 +2283,7 @@ function bootstrapControlledUncontrolled(root: HTMLElement) {
 
   // Controlled card — external Set<number> is the single source of truth.
   const controlled = root.querySelector('.cu-card--controlled');
-  const controlledAcc = controlled?.querySelector<HTMLMdAccordionElement>(
+  const controlledAcc = controlled?.querySelector<HTMLAwcAccordionElement>(
     '.cu-card__accordion',
   );
   const controlledLabel = controlled?.querySelector('.cu-card__indices');
@@ -2312,8 +2312,8 @@ function bootstrapControlledUncontrolled(root: HTMLElement) {
     try {
       const target = new Set(openSet);
       const items =
-        controlledAcc.querySelectorAll<HTMLMdAccordionItemElement>(
-          'md-accordion-item',
+        controlledAcc.querySelectorAll<HTMLAwcAccordionItemElement>(
+          'awc-accordion-item',
         );
       items.forEach((it, i) => {
         const shouldBeOpen = target.has(i);
@@ -2337,7 +2337,7 @@ function bootstrapControlledUncontrolled(root: HTMLElement) {
 
   // External controls mutate the state, then push it back to the DOM.
   const totalItems = () =>
-    controlledAcc.querySelectorAll('md-accordion-item').length;
+    controlledAcc.querySelectorAll('awc-accordion-item').length;
 
   controlled
     ?.querySelector('.cu-card__btn-expand')
@@ -2473,12 +2473,12 @@ export const Localization: Story = {
           margin-inline-end: 8px;
         }
         /* Tiny lang-code chip that rides inside the button as a slotted
-           leading-icon. The button itself is the library md-button — we
+           leading-icon. The button itself is the library awc-button — we
            only style this content fragment. The chip uses currentColor
            so it inverts cleanly when the button flips between filled
            (selected) and outlined (resting) variants.
 
-           md-button ships a ::slotted([slot="leading-icon"]) rule that
+           awc-button ships a ::slotted([slot="leading-icon"]) rule that
            forces a square icon box (width/height: --_icon-size, ~20px
            at size="md"). That sizing assumes a square Material Symbols
            glyph — our chip is text ("EN", "العربية" lang code, etc.) and
@@ -2595,7 +2595,7 @@ export const Localization: Story = {
               <span class="l10n-switcher__label">Locale</span>
               ${(Object.keys(L10N_PACKS) as LocaleId[]).map(
                 (id) => html`
-                  <md-button
+                  <awc-button
                     toggle
                     variant="outlined"
                     size="md"
@@ -2608,7 +2608,7 @@ export const Localization: Story = {
                       aria-hidden="true"
                     >${L10N_PACKS[id].flag}</span>
                     ${L10N_PACKS[id].label}
-                  </md-button>
+                  </awc-button>
                 `,
               )}
             </div>
@@ -2639,20 +2639,20 @@ export const Localization: Story = {
                     <span class="l10n-gallery__name">${pack.label}</span>
                     <span class="l10n-gallery__meta">${pack.lang} · ${pack.dir}</span>
                   </div>
-                  <md-accordion variant="outlined" default-expanded="0">
+                  <awc-accordion variant="outlined" default-expanded="0">
                     ${pack.items.slice(0, 3).map(
                       (item, idx) => html`
-                        <md-accordion-item
+                        <awc-accordion-item
                           headline=${item.headline}
                           supporting-text=${item.supporting}
                           icon=${item.icon}
                           ?expanded=${idx === 0}
                         >
                           <p style="margin: 0;">${item.body}</p>
-                        </md-accordion-item>
+                        </awc-accordion-item>
                       `,
                     )}
-                  </md-accordion>
+                  </awc-accordion>
                 </div>
               `;
             })}
@@ -2709,8 +2709,8 @@ export const Localization: Story = {
                   <div class="l10n-intl__tag" dir="ltr">
                     <span>Intl.* · ${pack.lang}</span>
                   </div>
-                  <md-accordion variant="filled" default-expanded="0">
-                    <md-accordion-item
+                  <awc-accordion variant="filled" default-expanded="0">
+                    <awc-accordion-item
                       headline=${pack.items[1].headline}
                       supporting-text=${pluralLabel}
                       icon="notifications"
@@ -2727,8 +2727,8 @@ export const Localization: Story = {
                         <dt>Relative</dt>
                         <dd>${relative}</dd>
                       </dl>
-                    </md-accordion-item>
-                  </md-accordion>
+                    </awc-accordion-item>
+                  </awc-accordion>
                 </div>
               `;
             })}
@@ -2745,8 +2745,8 @@ export const Localization: Story = {
             applies its own typography and ARIA wiring; you control the inline composition.
           </p>
           <div lang="en" dir="ltr" style="max-inline-size: 640px;">
-            <md-accordion variant="outlined" default-expanded="0">
-              <md-accordion-item supporting-text="Localized via i18next + Intl">
+            <awc-accordion variant="outlined" default-expanded="0">
+              <awc-accordion-item supporting-text="Localized via i18next + Intl">
                 <span slot="headline">
                   <strong>${new Intl.NumberFormat('en', { style: 'currency', currency: 'USD' }).format(1240.5)}</strong>
                   · <em>${new Intl.DateTimeFormat('en', { month: 'long', day: 'numeric', year: 'numeric' }).format(sampleDate)}</em>
@@ -2756,8 +2756,8 @@ export const Localization: Story = {
                   <code>&lt;em&gt;</code> emphasis around interpolated values. The icon prop and
                   the chevron continue to render normally — only the text node is replaced.
                 </p>
-              </md-accordion-item>
-              <md-accordion-item icon="receipt_long">
+              </awc-accordion-item>
+              <awc-accordion-item icon="receipt_long">
                 <span slot="headline">
                   Invoice
                   <span lang="ja" style="font-weight: 600;">明細</span>
@@ -2769,8 +2769,8 @@ export const Localization: Story = {
                   <code>lang</code> / <code>dir</code> attribute — the browser handles the
                   bidi resolution and font selection on a per-segment basis.
                 </p>
-              </md-accordion-item>
-            </md-accordion>
+              </awc-accordion-item>
+            </awc-accordion>
           </div>
         </section>
 
@@ -2813,17 +2813,17 @@ export const Localization: Story = {
 /* ─── Dark Theme ──────────────────────────────────────────── */
 export const DarkTheme: Story = {
   render: (_args, { globals }) => html`
-    <md-accordion variant="outlined" default-expanded="0">
-      <md-accordion-item headline=${t(globals.locale, 'accordion.whatsNew')} icon="auto_awesome">
+    <awc-accordion variant="outlined" default-expanded="0">
+      <awc-accordion-item headline=${t(globals.locale, 'accordion.whatsNew')} icon="auto_awesome">
         ${t(globals.locale, 'accordion.darkModeBody')}
-      </md-accordion-item>
-      <md-accordion-item headline=${t(globals.locale, 'accordion.knownIssues')} icon="warning">
+      </awc-accordion-item>
+      <awc-accordion-item headline=${t(globals.locale, 'accordion.knownIssues')} icon="warning">
         ${t(globals.locale, 'accordion.knownIssuesBody')}
-      </md-accordion-item>
-      <md-accordion-item headline=${t(globals.locale, 'accordion.roadmap')} icon="map">
+      </awc-accordion-item>
+      <awc-accordion-item headline=${t(globals.locale, 'accordion.roadmap')} icon="map">
         ${t(globals.locale, 'accordion.roadmapBody')}
-      </md-accordion-item>
-    </md-accordion>
+      </awc-accordion-item>
+    </awc-accordion>
   `,
   decorators: [
     (story) => html`
@@ -2851,21 +2851,21 @@ export const CustomCSS: Story = {
   },
   render: () => html`
     <style>
-      .accent md-accordion-item {
+      .accent awc-accordion-item {
         --md-accordion-item-container-color: color-mix(in srgb, var(--md-sys-color-primary, #6750A4) 8%, var(--md-sys-color-surface, #FFFBFE));
         --md-accordion-item-headline-color: var(--md-sys-color-primary, #6750A4);
         --md-accordion-item-icon-color: var(--md-sys-color-primary, #6750A4);
       }
     </style>
     <div class="accent" style="width: 480px;">
-      <md-accordion default-expanded="0">
-        <md-accordion-item headline="Premium feature" icon="bolt">
+      <awc-accordion default-expanded="0">
+        <awc-accordion-item headline="Premium feature" icon="bolt">
           This item uses primary-tinted surface, headline and icon colours.
-        </md-accordion-item>
-        <md-accordion-item headline="Locked feature" icon="workspace_premium">
+        </awc-accordion-item>
+        <awc-accordion-item headline="Locked feature" icon="workspace_premium">
           Available on the Pro plan.
-        </md-accordion-item>
-      </md-accordion>
+        </awc-accordion-item>
+      </awc-accordion>
     </div>
   `,
 };
@@ -2956,7 +2956,7 @@ export const CustomColors: Story = {
       }
 
       /* 3. Inline per-instance override */
-      .inline md-accordion-item:first-child {
+      .inline awc-accordion-item:first-child {
         --md-accordion-item-container-color: #FCE4EC;
         --md-accordion-item-headline-color: #880E4F;
         --md-accordion-item-icon-color: #AD1457;
@@ -2967,15 +2967,15 @@ export const CustomColors: Story = {
       <section>
         <h3>1 · Brand theme on the host</h3>
         <p style="margin:0 0 12px; font: 400 12px/16px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant);">
-          Single class on the &lt;md-accordion&gt; element sets every token at once.
+          Single class on the &lt;awc-accordion&gt; element sets every token at once.
         </p>
-        <md-accordion class="brand" variant="outlined" default-expanded="0">
-          <md-accordion-item headline="Hero" supporting-text="Cape sold separately" icon="bolt">
+        <awc-accordion class="brand" variant="outlined" default-expanded="0">
+          <awc-accordion-item headline="Hero" supporting-text="Cape sold separately" icon="bolt">
             Override every public surface in one place.
-          </md-accordion-item>
-          <md-accordion-item headline="Sidekick" icon="favorite">Backup hero.</md-accordion-item>
-          <md-accordion-item headline="Villain" icon="block">Plot device.</md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+          <awc-accordion-item headline="Sidekick" icon="favorite">Backup hero.</awc-accordion-item>
+          <awc-accordion-item headline="Villain" icon="block">Plot device.</awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section>
@@ -2983,20 +2983,20 @@ export const CustomColors: Story = {
         <p style="margin:0 0 12px; font: 400 12px/16px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant);">
           Apply a class to individual items — useful for log timelines, audits, alerts.
         </p>
-        <md-accordion class="status">
-          <md-accordion-item class="ok" headline="Build succeeded" supporting-text="exit 0" icon="check_circle">
+        <awc-accordion class="status">
+          <awc-accordion-item class="ok" headline="Build succeeded" supporting-text="exit 0" icon="check_circle">
             <p style="margin:0;">All 124 tests passed in 38.4s.</p>
-          </md-accordion-item>
-          <md-accordion-item class="info" headline="Build started" supporting-text="ci · webhook" icon="play_circle">
+          </awc-accordion-item>
+          <awc-accordion-item class="info" headline="Build started" supporting-text="ci · webhook" icon="play_circle">
             <p style="margin:0;">Triggered by push to main · sha 9c3f0a.</p>
-          </md-accordion-item>
-          <md-accordion-item class="warn" headline="Flaky test" supporting-text="2 of 3 retries passed" icon="warning">
+          </awc-accordion-item>
+          <awc-accordion-item class="warn" headline="Flaky test" supporting-text="2 of 3 retries passed" icon="warning">
             <p style="margin:0;">tests/accordion.e2e.ts:84 — investigating.</p>
-          </md-accordion-item>
-          <md-accordion-item class="danger" headline="Build failed" supporting-text="exit 1" icon="error">
-            <p style="margin:0;">Type error in <code>md-accordion.tsx</code>:299.</p>
-          </md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+          <awc-accordion-item class="danger" headline="Build failed" supporting-text="exit 1" icon="error">
+            <p style="margin:0;">Type error in <code>awc-accordion.tsx</code>:299.</p>
+          </awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section>
@@ -3004,11 +3004,11 @@ export const CustomColors: Story = {
         <p style="margin:0 0 12px; font: 400 12px/16px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant);">
           Inline <code>style="--md-accordion-item-…"</code> still wins.
         </p>
-        <md-accordion class="inline" default-expanded="0">
-          <md-accordion-item headline="Pink highlight" icon="palette">
-            First item is tinted via <code>md-accordion-item:first-child</code>.
-          </md-accordion-item>
-          <md-accordion-item
+        <awc-accordion class="inline" default-expanded="0">
+          <awc-accordion-item headline="Pink highlight" icon="palette">
+            First item is tinted via <code>awc-accordion-item:first-child</code>.
+          </awc-accordion-item>
+          <awc-accordion-item
             headline="Per-instance inline"
             icon="format_color_fill"
             style="
@@ -3018,9 +3018,9 @@ export const CustomColors: Story = {
             "
           >
             Second item uses an inline <code>style</code> attribute.
-          </md-accordion-item>
-          <md-accordion-item headline="Default" icon="settings">Untouched defaults for comparison.</md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+          <awc-accordion-item headline="Default" icon="settings">Untouched defaults for comparison.</awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section>
@@ -3028,14 +3028,14 @@ export const CustomColors: Story = {
         <p style="margin:0 0 12px; font: 400 12px/16px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant);">
           Use <code>--md-accordion-outline-color</code> to tint the chassis border.
         </p>
-        <md-accordion
+        <awc-accordion
           variant="outlined"
           style="--md-accordion-outline-color: #6A1B9A; --md-accordion-item-headline-color-expanded: #6A1B9A;"
           default-expanded="0"
         >
-          <md-accordion-item headline="Purple outline">Outline tint propagates to the chassis border.</md-accordion-item>
-          <md-accordion-item headline="Header keeps default highlight">…unless you also override the expanded tokens.</md-accordion-item>
-        </md-accordion>
+          <awc-accordion-item headline="Purple outline">Outline tint propagates to the chassis border.</awc-accordion-item>
+          <awc-accordion-item headline="Header keeps default highlight">…unless you also override the expanded tokens.</awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section>
@@ -3043,7 +3043,7 @@ export const CustomColors: Story = {
         <p style="margin:0 0 12px; font: 400 12px/16px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant);">
           Hover any header to see the override. The expanded state-layer also has its own token.
         </p>
-        <md-accordion
+        <awc-accordion
           style="
             --md-accordion-item-state-layer-color: #00897B;
             --md-accordion-item-state-layer-color-expanded: #FFFFFF;
@@ -3053,9 +3053,9 @@ export const CustomColors: Story = {
           "
           default-expanded="1"
         >
-          <md-accordion-item headline="Teal hover ripple">Hover to see the teal state-layer.</md-accordion-item>
-          <md-accordion-item headline="Expanded uses white-on-teal">Open the item to see the inverted overlay.</md-accordion-item>
-        </md-accordion>
+          <awc-accordion-item headline="Teal hover ripple">Hover to see the teal state-layer.</awc-accordion-item>
+          <awc-accordion-item headline="Expanded uses white-on-teal">Open the item to see the inverted overlay.</awc-accordion-item>
+        </awc-accordion>
       </section>
     </div>
   `,
@@ -3104,20 +3104,20 @@ export const CustomSizes: Story = {
           <code>--md-accordion-item-header-padding</code> (16px 24px) and
           <code>--md-accordion-item-header-min-height</code> (64px).
         </p>
-        <md-accordion
+        <awc-accordion
           style="
             --md-accordion-item-header-padding: 24px 32px;
             --md-accordion-item-header-min-height: 80px;
           "
           default-expanded="0"
         >
-          <md-accordion-item headline="Roomy header" icon="open_in_full" supporting-text="80px min-height, 24×32 padding">
+          <awc-accordion-item headline="Roomy header" icon="open_in_full" supporting-text="80px min-height, 24×32 padding">
             Pair with larger headings to keep the rhythm consistent.
-          </md-accordion-item>
-          <md-accordion-item headline="Roomy header" icon="open_in_full">
+          </awc-accordion-item>
+          <awc-accordion-item headline="Roomy header" icon="open_in_full">
             Same recipe applied across the accordion.
-          </md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section>
@@ -3126,14 +3126,14 @@ export const CustomSizes: Story = {
           <code>--md-accordion-item-content-padding</code> (20px 24px) drives the
           inner panel padding — top and bottom are equal by default.
         </p>
-        <md-accordion
+        <awc-accordion
           style="--md-accordion-item-content-padding: 32px 40px;"
           default-expanded="0"
         >
-          <md-accordion-item headline="Generous content" icon="article">
+          <awc-accordion-item headline="Generous content" icon="article">
             <p style="margin:0;">Use this when the panel hosts forms, cards, or long-form copy that benefits from breathing room.</p>
-          </md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section>
@@ -3142,25 +3142,25 @@ export const CustomSizes: Story = {
           <code>--md-accordion-gap</code> (8px) — useful when the accordion lives
           in a denser layout, or when you want airier separation between tiles.
         </p>
-        <md-accordion
+        <awc-accordion
           style="--md-accordion-gap: 16px;"
           default-expanded="0"
         >
-          <md-accordion-item headline="Tile · 16px gap">First.</md-accordion-item>
-          <md-accordion-item headline="Tile · 16px gap">Second.</md-accordion-item>
-          <md-accordion-item headline="Tile · 16px gap">Third.</md-accordion-item>
-        </md-accordion>
+          <awc-accordion-item headline="Tile · 16px gap">First.</awc-accordion-item>
+          <awc-accordion-item headline="Tile · 16px gap">Second.</awc-accordion-item>
+          <awc-accordion-item headline="Tile · 16px gap">Third.</awc-accordion-item>
+        </awc-accordion>
 
         <div style="height: 24px;"></div>
 
-        <md-accordion
+        <awc-accordion
           style="--md-accordion-gap: 2px;"
           default-expanded="0"
         >
-          <md-accordion-item headline="Tile · 2px gap">First.</md-accordion-item>
-          <md-accordion-item headline="Tile · 2px gap">Second.</md-accordion-item>
-          <md-accordion-item headline="Tile · 2px gap">Third.</md-accordion-item>
-        </md-accordion>
+          <awc-accordion-item headline="Tile · 2px gap">First.</awc-accordion-item>
+          <awc-accordion-item headline="Tile · 2px gap">Second.</awc-accordion-item>
+          <awc-accordion-item headline="Tile · 2px gap">Third.</awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section>
@@ -3169,29 +3169,29 @@ export const CustomSizes: Story = {
           Set per-instance via <code>--md-accordion-item-container-shape</code>
           (resting) and <code>--md-accordion-item-container-shape-expanded</code>.
         </p>
-        <md-accordion
+        <awc-accordion
           style="
             --md-accordion-item-container-shape: 4px;
             --md-accordion-item-container-shape-expanded: 4px;
           "
           default-expanded="0"
         >
-          <md-accordion-item headline="Sharp corners (4px)" icon="square">Compact, slab-y feel.</md-accordion-item>
-          <md-accordion-item headline="Sharp corners (4px)" icon="square">Same as above.</md-accordion-item>
-        </md-accordion>
+          <awc-accordion-item headline="Sharp corners (4px)" icon="square">Compact, slab-y feel.</awc-accordion-item>
+          <awc-accordion-item headline="Sharp corners (4px)" icon="square">Same as above.</awc-accordion-item>
+        </awc-accordion>
 
         <div style="height: 24px;"></div>
 
-        <md-accordion
+        <awc-accordion
           style="
             --md-accordion-item-container-shape: 28px;
             --md-accordion-item-container-shape-expanded: 28px;
           "
           default-expanded="0"
         >
-          <md-accordion-item headline="Pill corners (28px)" icon="circle">Soft, modern feel.</md-accordion-item>
-          <md-accordion-item headline="Pill corners (28px)" icon="circle">Same as above.</md-accordion-item>
-        </md-accordion>
+          <awc-accordion-item headline="Pill corners (28px)" icon="circle">Soft, modern feel.</awc-accordion-item>
+          <awc-accordion-item headline="Pill corners (28px)" icon="circle">Same as above.</awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section>
@@ -3200,20 +3200,20 @@ export const CustomSizes: Story = {
           Use the <code>density</code> prop (0 / -1 / -2) for the common compact and
           dense layouts. Underneath it tweaks the min-height + paddings.
         </p>
-        <md-accordion>
-          <md-accordion-item headline="Default · 56-64px">…</md-accordion-item>
-          <md-accordion-item headline="Default · 56-64px">…</md-accordion-item>
-        </md-accordion>
+        <awc-accordion>
+          <awc-accordion-item headline="Default · 56-64px">…</awc-accordion-item>
+          <awc-accordion-item headline="Default · 56-64px">…</awc-accordion-item>
+        </awc-accordion>
         <div style="height: 16px;"></div>
-        <md-accordion density="-1">
-          <md-accordion-item headline="Compact · 48px">…</md-accordion-item>
-          <md-accordion-item headline="Compact · 48px">…</md-accordion-item>
-        </md-accordion>
+        <awc-accordion density="-1">
+          <awc-accordion-item headline="Compact · 48px">…</awc-accordion-item>
+          <awc-accordion-item headline="Compact · 48px">…</awc-accordion-item>
+        </awc-accordion>
         <div style="height: 16px;"></div>
-        <md-accordion density="-2">
-          <md-accordion-item headline="Dense · 40px">…</md-accordion-item>
-          <md-accordion-item headline="Dense · 40px">…</md-accordion-item>
-        </md-accordion>
+        <awc-accordion density="-2">
+          <awc-accordion-item headline="Dense · 40px">…</awc-accordion-item>
+          <awc-accordion-item headline="Dense · 40px">…</awc-accordion-item>
+        </awc-accordion>
       </section>
     </div>
   `,
@@ -3256,13 +3256,13 @@ export const CustomCaret: Story = {
       }
 
       /* 1. Recolor via tokens only */
-      .caret-color md-accordion-item {
+      .caret-color awc-accordion-item {
         --md-accordion-item-icon-color: #00ACC1;
         --md-accordion-item-icon-color-expanded: #006064;
       }
 
       /* 2. Style the chevron part */
-      .caret-part md-accordion-item::part(trailing-icon) {
+      .caret-part awc-accordion-item::part(trailing-icon) {
         background: color-mix(in srgb, var(--md-sys-color-primary, #6750A4) 12%, transparent);
         border-radius: 50%;
         inline-size: 32px;
@@ -3272,22 +3272,22 @@ export const CustomCaret: Story = {
           background-color 200ms ease,
           transform 350ms cubic-bezier(0.38, 1.21, 0.22, 1.00);
       }
-      .caret-part md-accordion-item[expanded]::part(trailing-icon) {
+      .caret-part awc-accordion-item[expanded]::part(trailing-icon) {
         background: var(--md-sys-color-primary, #6750A4);
         color: var(--md-sys-color-on-primary, #FFFFFF);
       }
 
       /* 3. Plus/minus swap via two slotted glyphs gated by [expanded] */
-      .caret-pm md-accordion-item::part(trailing-icon) {
+      .caret-pm awc-accordion-item::part(trailing-icon) {
         /* The default chevron is hidden when we slot custom content, but we
            also need to neutralise the host's expand-rotation that targets
            the trailing wrapper — otherwise our + sign would spin. */
         transform: none !important;
       }
-      .caret-pm md-accordion-item .glyph--collapsed { display: inline-flex; }
-      .caret-pm md-accordion-item .glyph--expanded { display: none; }
-      .caret-pm md-accordion-item[expanded] .glyph--collapsed { display: none; }
-      .caret-pm md-accordion-item[expanded] .glyph--expanded { display: inline-flex; }
+      .caret-pm awc-accordion-item .glyph--collapsed { display: inline-flex; }
+      .caret-pm awc-accordion-item .glyph--expanded { display: none; }
+      .caret-pm awc-accordion-item[expanded] .glyph--collapsed { display: none; }
+      .caret-pm awc-accordion-item[expanded] .glyph--expanded { display: inline-flex; }
       .caret-pm .glyph {
         align-items: center;
         justify-content: center;
@@ -3297,13 +3297,13 @@ export const CustomCaret: Story = {
       }
 
       /* 4. Slotted SVG caret — animated outline arrow */
-      .caret-svg md-accordion-item::part(trailing-icon) {
+      .caret-svg awc-accordion-item::part(trailing-icon) {
         transform: none !important;
       }
       .caret-svg svg.caret {
         transition: transform 350ms cubic-bezier(0.38, 1.21, 0.22, 1.00);
       }
-      .caret-svg md-accordion-item[expanded] svg.caret {
+      .caret-svg awc-accordion-item[expanded] svg.caret {
         transform: rotate(90deg);
       }
     </style>
@@ -3312,10 +3312,10 @@ export const CustomCaret: Story = {
       <section class="caret-color">
         <h3>1 · Recolor only</h3>
         <p>Override <code>--md-accordion-item-icon-color</code> and the expanded variant.</p>
-        <md-accordion default-expanded="0">
-          <md-accordion-item headline="Cyan chevron" icon="info">Resting and expanded colours both swapped.</md-accordion-item>
-          <md-accordion-item headline="Cyan chevron" icon="info">Same recipe.</md-accordion-item>
-        </md-accordion>
+        <awc-accordion default-expanded="0">
+          <awc-accordion-item headline="Cyan chevron" icon="info">Resting and expanded colours both swapped.</awc-accordion-item>
+          <awc-accordion-item headline="Cyan chevron" icon="info">Same recipe.</awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section class="caret-part">
@@ -3324,12 +3324,12 @@ export const CustomCaret: Story = {
           Round the chevron and tint it via <code>::part(trailing-icon)</code>.
           Open an item to see the expanded styling kick in.
         </p>
-        <md-accordion default-expanded="0">
-          <md-accordion-item headline="Pill-shaped caret" icon="expand_more">
+        <awc-accordion default-expanded="0">
+          <awc-accordion-item headline="Pill-shaped caret" icon="expand_more">
             Background and color flip when expanded.
-          </md-accordion-item>
-          <md-accordion-item headline="Pill-shaped caret" icon="expand_more">Same recipe.</md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+          <awc-accordion-item headline="Pill-shaped caret" icon="expand_more">Same recipe.</awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section class="caret-pm">
@@ -3339,18 +3339,18 @@ export const CustomCaret: Story = {
           based on the host's <code>[expanded]</code> attribute. The default
           rotation is neutralised so the + / − doesn't spin.
         </p>
-        <md-accordion variant="outlined" default-expanded="0">
-          <md-accordion-item headline="Show details">
+        <awc-accordion variant="outlined" default-expanded="0">
+          <awc-accordion-item headline="Show details">
             <span slot="trailing-icon" class="glyph glyph--collapsed">add</span>
             <span slot="trailing-icon" class="glyph glyph--expanded">remove</span>
             <p style="margin:0;">Classic FAQ-style toggle. Click the header to swap glyphs.</p>
-          </md-accordion-item>
-          <md-accordion-item headline="Show details">
+          </awc-accordion-item>
+          <awc-accordion-item headline="Show details">
             <span slot="trailing-icon" class="glyph glyph--collapsed">add</span>
             <span slot="trailing-icon" class="glyph glyph--expanded">remove</span>
             <p style="margin:0;">Same recipe.</p>
-          </md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section class="caret-svg">
@@ -3359,20 +3359,20 @@ export const CustomCaret: Story = {
           Replace the chevron with any SVG. Animate it through your own CSS by
           driving off the host's <code>[expanded]</code> attribute.
         </p>
-        <md-accordion default-expanded="0">
-          <md-accordion-item headline="Outline arrow" icon="navigation">
+        <awc-accordion default-expanded="0">
+          <awc-accordion-item headline="Outline arrow" icon="navigation">
             <svg slot="trailing-icon" class="caret" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M9 6l6 6-6 6"/>
             </svg>
             Right-arrow rotates 90° on expand.
-          </md-accordion-item>
-          <md-accordion-item headline="Outline arrow" icon="navigation">
+          </awc-accordion-item>
+          <awc-accordion-item headline="Outline arrow" icon="navigation">
             <svg slot="trailing-icon" class="caret" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M9 6l6 6-6 6"/>
             </svg>
             Same recipe.
-          </md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+        </awc-accordion>
       </section>
     </div>
   `,
@@ -3416,30 +3416,30 @@ export const CustomDragHandles: Story = {
       }
 
       /* 1. Tinted reorder handle */
-      .handle-tinted md-accordion-item::part(drag-handle) {
+      .handle-tinted awc-accordion-item::part(drag-handle) {
         color: var(--md-sys-color-tertiary, #7D5260);
         opacity: 1;
       }
-      .handle-tinted md-accordion-item::part(drag-handle):hover {
+      .handle-tinted awc-accordion-item::part(drag-handle):hover {
         color: var(--md-sys-color-on-tertiary-container, #31111D);
         background: var(--md-sys-color-tertiary-container, #FFD8E4);
         border-radius: 8px;
       }
 
       /* 2. Recolored chassis pill via the public token */
-      .chassis-tinted md-accordion {
+      .chassis-tinted awc-accordion {
         --md-accordion-item-chassis-handle-color: #00897B;
         --md-accordion-item-chassis-handle-bg-hover:
           color-mix(in srgb, #00897B 18%, transparent);
       }
 
       /* 3. Larger pill + wider hit area via the two parts */
-      .chassis-large md-accordion-item::part(chassis-handle) {
+      .chassis-large awc-accordion-item::part(chassis-handle) {
         inline-size: 88px;
         block-size: 22px;
         inset-block-start: 6px;
       }
-      .chassis-large md-accordion-item::part(chassis-handle-bar) {
+      .chassis-large awc-accordion-item::part(chassis-handle-bar) {
         inline-size: 56px;
         block-size: 6px;
         background-color: var(--md-sys-color-primary, #6750A4);
@@ -3467,7 +3467,7 @@ export const CustomDragHandles: Story = {
         viewport's top-left. Drag math is delta-based, so absolute vs.
         fixed positioning is transparent to the gesture itself.
       */
-      .canvas md-accordion[floating] {
+      .canvas awc-accordion[floating] {
         position: absolute !important;
       }
     </style>
@@ -3476,11 +3476,11 @@ export const CustomDragHandles: Story = {
       <section>
         <h3>1 · Reorder handle · default</h3>
         <p>Reference look — Material Symbols <code>drag_indicator</code> grip on the leading edge.</p>
-        <md-accordion reorderable>
-          <md-accordion-item headline="Item A">Drag the grip.</md-accordion-item>
-          <md-accordion-item headline="Item B">Drag the grip.</md-accordion-item>
-          <md-accordion-item headline="Item C">Drag the grip.</md-accordion-item>
-        </md-accordion>
+        <awc-accordion reorderable>
+          <awc-accordion-item headline="Item A">Drag the grip.</awc-accordion-item>
+          <awc-accordion-item headline="Item B">Drag the grip.</awc-accordion-item>
+          <awc-accordion-item headline="Item C">Drag the grip.</awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section class="handle-tinted">
@@ -3489,11 +3489,11 @@ export const CustomDragHandles: Story = {
           <code>::part(drag-handle)</code> with tertiary palette and a soft
           pill background on hover.
         </p>
-        <md-accordion reorderable>
-          <md-accordion-item headline="Item A">Hover to see the pill.</md-accordion-item>
-          <md-accordion-item headline="Item B">Hover to see the pill.</md-accordion-item>
-          <md-accordion-item headline="Item C">Hover to see the pill.</md-accordion-item>
-        </md-accordion>
+        <awc-accordion reorderable>
+          <awc-accordion-item headline="Item A">Hover to see the pill.</awc-accordion-item>
+          <awc-accordion-item headline="Item B">Hover to see the pill.</awc-accordion-item>
+          <awc-accordion-item headline="Item C">Hover to see the pill.</awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section class="chassis-tinted">
@@ -3504,10 +3504,10 @@ export const CustomDragHandles: Story = {
           pill — it widens & brightens automatically.
         </p>
         <div class="canvas">
-          <md-accordion floating initial-x="32" initial-y="32" default-expanded="0">
-            <md-accordion-item headline="Inspector" icon="info">Drag the slim teal grip.</md-accordion-item>
-            <md-accordion-item headline="Appearance" icon="palette">…</md-accordion-item>
-          </md-accordion>
+          <awc-accordion floating initial-x="32" initial-y="32" default-expanded="0">
+            <awc-accordion-item headline="Inspector" icon="info">Drag the slim teal grip.</awc-accordion-item>
+            <awc-accordion-item headline="Appearance" icon="palette">…</awc-accordion-item>
+          </awc-accordion>
         </div>
       </section>
 
@@ -3520,10 +3520,10 @@ export const CustomDragHandles: Story = {
           to 56×6 in the primary tone.
         </p>
         <div class="canvas">
-          <md-accordion floating initial-x="32" initial-y="32" default-expanded="0">
-            <md-accordion-item headline="Layers" icon="layers">Bigger pill, primary tone.</md-accordion-item>
-            <md-accordion-item headline="Filters" icon="tune">…</md-accordion-item>
-          </md-accordion>
+          <awc-accordion floating initial-x="32" initial-y="32" default-expanded="0">
+            <awc-accordion-item headline="Layers" icon="layers">Bigger pill, primary tone.</awc-accordion-item>
+            <awc-accordion-item headline="Filters" icon="tune">…</awc-accordion-item>
+          </awc-accordion>
         </div>
       </section>
     </div>
@@ -3583,7 +3583,7 @@ export const Width: Story = {
         border-radius: 12px;
         overflow: hidden;
       }
-      .float-canvas md-accordion[floating] {
+      .float-canvas awc-accordion[floating] {
         position: absolute !important;
       }
     </style>
@@ -3593,32 +3593,32 @@ export const Width: Story = {
         <h3>1 · Default · fills the parent (100%)</h3>
         <p>No width set anywhere — the accordion fills whatever block container hosts it.</p>
         <div style="border: 1px dashed var(--md-sys-color-outline-variant, #CAC4D0); border-radius: 8px; padding: 12px;">
-          <md-accordion default-expanded="0">
-            <md-accordion-item headline="Account" icon="person">100% of parent.</md-accordion-item>
-            <md-accordion-item headline="Notifications" icon="notifications">100% of parent.</md-accordion-item>
-          </md-accordion>
+          <awc-accordion default-expanded="0">
+            <awc-accordion-item headline="Account" icon="person">100% of parent.</awc-accordion-item>
+            <awc-accordion-item headline="Notifications" icon="notifications">100% of parent.</awc-accordion-item>
+          </awc-accordion>
         </div>
       </section>
 
       <section>
         <h3>2 · Full · spans the full container width</h3>
         <p>Container is 100% of its column — the accordion follows.</p>
-        <md-accordion default-expanded="0" elevation="1">
-          <md-accordion-item headline="Hero · full width" icon="panorama_wide_angle">
+        <awc-accordion default-expanded="0" elevation="1">
+          <awc-accordion-item headline="Hero · full width" icon="panorama_wide_angle">
             Great for full-bleed settings pages or marketing layouts.
-          </md-accordion-item>
-          <md-accordion-item headline="Sub-section">…</md-accordion-item>
-          <md-accordion-item headline="Sub-section">…</md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+          <awc-accordion-item headline="Sub-section">…</awc-accordion-item>
+          <awc-accordion-item headline="Sub-section">…</awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section>
         <h3>3 · Explicit · 360px</h3>
         <p>Set <code>inline-size</code> on the host (or a wrapper).</p>
-        <md-accordion style="inline-size: 360px;" default-expanded="0">
-          <md-accordion-item headline="Inspector" icon="info">360px wide.</md-accordion-item>
-          <md-accordion-item headline="Appearance" icon="palette">360px wide.</md-accordion-item>
-        </md-accordion>
+        <awc-accordion style="inline-size: 360px;" default-expanded="0">
+          <awc-accordion-item headline="Inspector" icon="info">360px wide.</awc-accordion-item>
+          <awc-accordion-item headline="Appearance" icon="palette">360px wide.</awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section>
@@ -3627,12 +3627,12 @@ export const Width: Story = {
           Most common pattern in real apps: fill the parent, but never get wider
           than a comfortable reading width.
         </p>
-        <md-accordion style="inline-size: min(100%, 480px);" default-expanded="0">
-          <md-accordion-item headline="Capped at 480px" icon="straighten">
+        <awc-accordion style="inline-size: min(100%, 480px);" default-expanded="0">
+          <awc-accordion-item headline="Capped at 480px" icon="straighten">
             Fluid below 480px, capped above it.
-          </md-accordion-item>
-          <md-accordion-item headline="Capped at 480px" icon="straighten">…</md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+          <awc-accordion-item headline="Capped at 480px" icon="straighten">…</awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section>
@@ -3642,12 +3642,12 @@ export const Width: Story = {
           <code>margin-inline: auto</code> on a wrapper.
         </p>
         <div style="max-inline-size: 720px; margin-inline: auto;">
-          <md-accordion variant="outlined" default-expanded="0">
-            <md-accordion-item headline="Centered · 720px max" icon="center_focus_strong">
+          <awc-accordion variant="outlined" default-expanded="0">
+            <awc-accordion-item headline="Centered · 720px max" icon="center_focus_strong">
               The accordion takes the full available width up to 720px.
-            </md-accordion-item>
-            <md-accordion-item headline="Centered · 720px max" icon="center_focus_strong">…</md-accordion-item>
-          </md-accordion>
+            </awc-accordion-item>
+            <awc-accordion-item headline="Centered · 720px max" icon="center_focus_strong">…</awc-accordion-item>
+          </awc-accordion>
         </div>
       </section>
 
@@ -3659,17 +3659,17 @@ export const Width: Story = {
           to 360px, capped at <code>calc(100vw - 16px)</code>.
         </p>
         <div class="float-canvas">
-          <md-accordion
+          <awc-accordion
             floating
             initial-x="24"
             initial-y="24"
             style="--md-accordion-floating-width: 280px;"
             default-expanded="0"
           >
-            <md-accordion-item headline="280px floating">Narrow palette.</md-accordion-item>
-            <md-accordion-item headline="…">…</md-accordion-item>
-          </md-accordion>
-          <md-accordion
+            <awc-accordion-item headline="280px floating">Narrow palette.</awc-accordion-item>
+            <awc-accordion-item headline="…">…</awc-accordion-item>
+          </awc-accordion>
+          <awc-accordion
             floating
             variant="outlined"
             initial-x="340"
@@ -3677,9 +3677,9 @@ export const Width: Story = {
             style="--md-accordion-floating-width: 440px;"
             default-expanded="0"
           >
-            <md-accordion-item headline="440px floating">Wider workspace.</md-accordion-item>
-            <md-accordion-item headline="…">…</md-accordion-item>
-          </md-accordion>
+            <awc-accordion-item headline="440px floating">Wider workspace.</awc-accordion-item>
+            <awc-accordion-item headline="…">…</awc-accordion-item>
+          </awc-accordion>
         </div>
       </section>
     </div>
@@ -3720,14 +3720,14 @@ export const Height: Story = {
       <section>
         <h3>1 · Default · height grows with content</h3>
         <p>No height set — every panel can expand freely.</p>
-        <md-accordion style="inline-size: 520px;" default-expanded="0">
-          <md-accordion-item headline="Account" icon="person">
+        <awc-accordion style="inline-size: 520px;" default-expanded="0">
+          <awc-accordion-item headline="Account" icon="person">
             <p style="margin:0;">Settings, password, two-factor.</p>
-          </md-accordion-item>
-          <md-accordion-item headline="Notifications" icon="notifications">
+          </awc-accordion-item>
+          <awc-accordion-item headline="Notifications" icon="notifications">
             <p style="margin:0;">Email digest, push, in-app.</p>
-          </md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section>
@@ -3748,15 +3748,15 @@ export const Height: Story = {
           border-radius: 12px;
           padding: 12px;
         ">
-          <md-accordion default-expanded="0">
+          <awc-accordion default-expanded="0">
             ${Array.from({ length: 14 }).map(
               (_, i) => html`
-                <md-accordion-item headline="Section ${i + 1}" supporting-text="Lorem ipsum dolor">
+                <awc-accordion-item headline="Section ${i + 1}" supporting-text="Lorem ipsum dolor">
                   <p style="margin:0;">Body of section ${i + 1}. Try scrolling the container.</p>
-                </md-accordion-item>
+                </awc-accordion-item>
               `,
             )}
-          </md-accordion>
+          </awc-accordion>
         </div>
       </section>
 
@@ -3768,8 +3768,8 @@ export const Height: Story = {
           The accordion's expand animation still plays — only the inner content
           scrolls.
         </p>
-        <md-accordion style="inline-size: 520px;" default-expanded="0">
-          <md-accordion-item headline="Activity log" icon="receipt_long" supporting-text="Last 24h">
+        <awc-accordion style="inline-size: 520px;" default-expanded="0">
+          <awc-accordion-item headline="Activity log" icon="receipt_long" supporting-text="Last 24h">
             <div tabindex="0" role="region" aria-label="Activity log" style="max-block-size: 220px; overflow: auto; padding-inline-end: 4px;">
               ${Array.from({ length: 18 }).map(
                 (_, i) => html`
@@ -3787,11 +3787,11 @@ export const Height: Story = {
                 `,
               )}
             </div>
-          </md-accordion-item>
-          <md-accordion-item headline="Summary" icon="summarize">
+          </awc-accordion-item>
+          <awc-accordion-item headline="Summary" icon="summarize">
             <p style="margin:0;">No-scroll panel for short content.</p>
-          </md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+        </awc-accordion>
       </section>
 
       <section>
@@ -3814,15 +3814,15 @@ export const Height: Story = {
             aria-label="Sidebar groups"
             style="overflow: auto; padding: 12px; background: var(--md-sys-color-surface-container-lowest, #FFFBFE);"
           >
-            <md-accordion variant="outlined" default-expanded="0">
+            <awc-accordion variant="outlined" default-expanded="0">
               ${Array.from({ length: 9 }).map(
                 (_, i) => html`
-                  <md-accordion-item headline="Group ${i + 1}" icon="folder">
+                  <awc-accordion-item headline="Group ${i + 1}" icon="folder">
                     <p style="margin:0;">Items ${i * 3 + 1}–${i * 3 + 3}</p>
-                  </md-accordion-item>
+                  </awc-accordion-item>
                 `,
               )}
-            </md-accordion>
+            </awc-accordion>
           </div>
           <div style="padding: 24px; font: 400 14px/22px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant, #49454F);">
             Main content area — the sidebar to the left hosts a vertically-scrolling accordion.
@@ -3929,17 +3929,17 @@ export const Accessibility: Story = {
           (APG variant). The currently-open header advertises
           <code>aria-disabled="true"</code> and ignores Enter / Space / click.
         </p>
-        <md-accordion exclusive keep-one-expanded heading-level="3" default-expanded="0" region="auto">
-          <md-accordion-item headline="Personal info" supporting-text="Required" icon="badge">
+        <awc-accordion exclusive keep-one-expanded heading-level="3" default-expanded="0" region="auto">
+          <awc-accordion-item headline="Personal info" supporting-text="Required" icon="badge">
             <p style="margin:0;">First name, last name, date of birth.</p>
-          </md-accordion-item>
-          <md-accordion-item headline="Shipping address" icon="local_shipping">
+          </awc-accordion-item>
+          <awc-accordion-item headline="Shipping address" icon="local_shipping">
             <p style="margin:0;">Street, city, postcode, country.</p>
-          </md-accordion-item>
-          <md-accordion-item headline="Review" icon="check_circle">
+          </awc-accordion-item>
+          <awc-accordion-item headline="Review" icon="check_circle">
             <p style="margin:0;">Order summary, total, place order.</p>
-          </md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+        </awc-accordion>
 
         <h3>2 · Reorderable · keyboard-driven</h3>
         <p>
@@ -3947,12 +3947,12 @@ export const Accessibility: Story = {
           to reorder without ever leaving the keyboard. Visible drag handle remains
           for pointer users.
         </p>
-        <md-accordion reorderable elevation="1" heading-level="3">
-          <md-accordion-item headline="Apples" icon="circle">…</md-accordion-item>
-          <md-accordion-item headline="Bananas" icon="circle">…</md-accordion-item>
-          <md-accordion-item headline="Cherries" icon="circle">…</md-accordion-item>
-          <md-accordion-item headline="Locked · Disabled" icon="lock" disabled>Can't be moved.</md-accordion-item>
-        </md-accordion>
+        <awc-accordion reorderable elevation="1" heading-level="3">
+          <awc-accordion-item headline="Apples" icon="circle">…</awc-accordion-item>
+          <awc-accordion-item headline="Bananas" icon="circle">…</awc-accordion-item>
+          <awc-accordion-item headline="Cherries" icon="circle">…</awc-accordion-item>
+          <awc-accordion-item headline="Locked · Disabled" icon="lock" disabled>Can't be moved.</awc-accordion-item>
+        </awc-accordion>
 
         <h3>3 · Region-role policy</h3>
         <p>
@@ -3960,15 +3960,15 @@ export const Accessibility: Story = {
           <code>region</code> (landmark) to <code>group</code> (non-landmark) to
           avoid landmark-region proliferation.
         </p>
-        <md-accordion region="auto" region-threshold="6">
+        <awc-accordion region="auto" region-threshold="6">
           ${Array.from({ length: 9 }).map(
             (_, i) => html`
-              <md-accordion-item headline="FAQ ${i + 1}">
+              <awc-accordion-item headline="FAQ ${i + 1}">
                 Answer ${i + 1}. Inspect this panel — its role is <code>group</code>, not <code>region</code>.
-              </md-accordion-item>
+              </awc-accordion-item>
             `,
           )}
-        </md-accordion>
+        </awc-accordion>
 
         <h3>4 · Heading level</h3>
         <p>
@@ -3978,10 +3978,10 @@ export const Accessibility: Story = {
           <code>heading-level</code> to the value that matches your information
           architecture.
         </p>
-        <md-accordion heading-level="2" default-expanded="0">
-          <md-accordion-item headline="Native h2 wrapper">Inspect — the heading is an &lt;h2&gt;.</md-accordion-item>
-          <md-accordion-item headline="Native h2 wrapper">Inspect — the heading is an &lt;h2&gt;.</md-accordion-item>
-        </md-accordion>
+        <awc-accordion heading-level="2" default-expanded="0">
+          <awc-accordion-item headline="Native h2 wrapper">Inspect — the heading is an &lt;h2&gt;.</awc-accordion-item>
+          <awc-accordion-item headline="Native h2 wrapper">Inspect — the heading is an &lt;h2&gt;.</awc-accordion-item>
+        </awc-accordion>
 
         <h3>5 · Disabled item</h3>
         <p>
@@ -3989,13 +3989,13 @@ export const Accessibility: Story = {
           tab order via <code>tabindex="-1"</code>, and ignore all activation
           gestures. Drag handles (if any) also hide.
         </p>
-        <md-accordion default-expanded="0">
-          <md-accordion-item headline="Available" icon="check_circle">Click to expand.</md-accordion-item>
-          <md-accordion-item headline="Coming soon" icon="lock" disabled supporting-text="v2.0">
+        <awc-accordion default-expanded="0">
+          <awc-accordion-item headline="Available" icon="check_circle">Click to expand.</awc-accordion-item>
+          <awc-accordion-item headline="Coming soon" icon="lock" disabled supporting-text="v2.0">
             You can't see me.
-          </md-accordion-item>
-          <md-accordion-item headline="Available" icon="check_circle">Click to expand.</md-accordion-item>
-        </md-accordion>
+          </awc-accordion-item>
+          <awc-accordion-item headline="Available" icon="check_circle">Click to expand.</awc-accordion-item>
+        </awc-accordion>
       </div>
 
       <!-- Reference column -->
@@ -4117,7 +4117,7 @@ export const Responsiveness: Story = {
         /* Container-query example: hide supporting text on narrow widths
            via the exposed 'supporting-text' shadow part. */
         @container (max-width: 480px) {
-          .acc-resp-cq md-accordion-item::part(supporting-text) {
+          .acc-resp-cq awc-accordion-item::part(supporting-text) {
             display: none;
           }
         }
@@ -4141,18 +4141,18 @@ export const Responsiveness: Story = {
               <div>
                 <div class="acc-resp-vp__label">${vp.label}</div>
                 <div class="acc-resp-vp" style="inline-size: ${vp.width}; max-inline-size: 100%;">
-                  <md-accordion variant="filled">
+                  <awc-accordion variant="filled">
                     ${items.map(
                       (it) => html`
-                        <md-accordion-item
+                        <awc-accordion-item
                           headline=${it.headline}
                           supporting-text=${it.supportingText}
                         >
                           <p style="margin: 0 0 12px;">${it.body}</p>
-                        </md-accordion-item>
+                        </awc-accordion-item>
                       `,
                     )}
-                  </md-accordion>
+                  </awc-accordion>
                 </div>
               </div>
             `,
@@ -4177,18 +4177,18 @@ export const Responsiveness: Story = {
               <div>
                 <div class="acc-resp-vp__label">${vp.label}</div>
                 <div class="acc-resp-vp acc-resp-cq" style="inline-size: ${vp.width}; max-inline-size: 100%;">
-                  <md-accordion variant="outlined">
+                  <awc-accordion variant="outlined">
                     ${items.map(
                       (it) => html`
-                        <md-accordion-item
+                        <awc-accordion-item
                           headline=${it.headline}
                           supporting-text=${it.supportingText}
                         >
                           <p style="margin: 0;">${it.body}</p>
-                        </md-accordion-item>
+                        </awc-accordion-item>
                       `,
                     )}
-                  </md-accordion>
+                  </awc-accordion>
                 </div>
               </div>
             `,
@@ -4203,18 +4203,18 @@ export const Responsiveness: Story = {
             accordion narrows.
           </p>
           <div class="acc-resp-vp acc-resp-live">
-            <md-accordion variant="filled">
+            <awc-accordion variant="filled">
               ${items.map(
                 (it) => html`
-                  <md-accordion-item
+                  <awc-accordion-item
                     headline=${it.headline}
                     supporting-text=${it.supportingText}
                   >
                     <p style="margin: 0 0 12px;">${it.body}</p>
-                  </md-accordion-item>
+                  </awc-accordion-item>
                 `,
               )}
-            </md-accordion>
+            </awc-accordion>
           </div>
         </section>
       </div>

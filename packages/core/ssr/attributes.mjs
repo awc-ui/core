@@ -7,20 +7,20 @@ const entities = {
 };
 
 const jsonArrayAttributes = {
-  'md-autocomplete': 'options',
-  'md-multi-select': 'options',
-  'md-organization-chart': 'nodes',
-  'md-select': 'options',
-  'md-transfer-list': 'items',
+  'awc-autocomplete': 'options',
+  'awc-multi-select': 'options',
+  'awc-organization-chart': 'nodes',
+  'awc-select': 'options',
+  'awc-transfer-list': 'items',
 };
 
 // These nonvisual descriptors must survive parent SSR serialization as attributes.
 const chartDescriptorJsonAttributes = {
-  'md-chart-series': {
+  'awc-chart-series': {
     data: 'data', range: 'range', pointSymbols: 'point-symbols',
     pointColors: 'point-colors', pointWidths: 'point-widths',
   },
-  'md-pie-slice': { childSlices: 'child-slices' },
+  'awc-pie-slice': { childSlices: 'child-slices' },
 };
 
 // Enveloping strings too avoids confusing literal HTML labels with typed labels.
@@ -39,7 +39,7 @@ export function escapeSsrAttribute(value) {
 
 function arrayAttributeFor(tagName, attribute, values) {
   if (jsonArrayAttributes[tagName] === attribute) return attribute;
-  if (attribute === 'value' && (tagName === 'md-autocomplete' || tagName === 'md-multi-select') &&
+  if (attribute === 'value' && (tagName === 'awc-autocomplete' || tagName === 'awc-multi-select') &&
       values.every(value => typeof value === 'string')) {
     return 'data-awc-initial-values';
   }
@@ -55,16 +55,16 @@ export function encodeSsrAttributes(tagName, props, declaredAttributes, { fallba
     const declared = Object.prototype.hasOwnProperty.call(declaredAttributes, name);
     // Stencil needs the original value even when there is no HTML attribute.
     if (declared) properties[name] = value;
-    if (tagName === 'md-sparkline-point' && name === 'label' && value !== undefined) {
+    if (tagName === 'awc-sparkline-point' && name === 'label' && value !== undefined) {
       attributes += ` label="${escapeSsrAttribute(JSON.stringify(sparklineLabelAttribute(value)))}"`;
       continue;
     }
-    if (tagName === 'md-sparkline-point' && name === 'value' && value === null) {
+    if (tagName === 'awc-sparkline-point' && name === 'value' && value === null) {
       attributes += ' value="null"';
       continue;
     }
     const descriptorAttribute = chartDescriptorJsonAttributes[tagName]?.[name];
-    if (descriptorAttribute && (typeof value === 'object' && value !== null || tagName === 'md-pie-slice' && value === null)) {
+    if (descriptorAttribute && (typeof value === 'object' && value !== null || tagName === 'awc-pie-slice' && value === null)) {
       properties[name] = value;
       attributes += ` ${descriptorAttribute}="${escapeSsrAttribute(JSON.stringify(value))}"`;
       continue;

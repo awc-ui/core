@@ -45,7 +45,7 @@ export interface Crumb {
              is the page you are already on. -->
         <nav class="shell__nav" [attr.aria-label]="t('nav.label')" (mdClick)="intercept($event)">
           @for (section of sections; track section.path) {
-            <md-button
+            <awc-button
               [attr.variant]="isCurrent(section.path) ? 'tonal' : 'text'"
               size="sm"
               [attr.icon]="section.icon"
@@ -53,7 +53,7 @@ export interface Crumb {
               [attr.aria-current]="isCurrent(section.path) ? 'page' : null"
             >
               {{ section.label }}
-            </md-button>
+            </awc-button>
           }
         </nav>
 
@@ -80,7 +80,7 @@ export interface Crumb {
           <!-- mdSelect is cancelable and bubbles from the item to the strip, so
                one listener on the strip is enough. The trail still works with
                JavaScript off because the items carry real hrefs. -->
-          <md-breadcrumbs
+          <awc-breadcrumbs
             [attr.label]="t('nav.breadcrumb')"
             max-items="4"
             items-before-collapse="1"
@@ -88,11 +88,11 @@ export interface Crumb {
             (mdSelect)="intercept($event)"
           >
             @for (crumb of crumbs; track $index) {
-              <md-breadcrumb-item [attr.href]="crumb.href ? withBase(crumb.href) : null">
+              <awc-breadcrumb-item [attr.href]="crumb.href ? withBase(crumb.href) : null">
                 {{ crumb.label }}
-              </md-breadcrumb-item>
+              </awc-breadcrumb-item>
             }
-          </md-breadcrumbs>
+          </awc-breadcrumbs>
         }
       </div>
 
@@ -143,7 +143,7 @@ export class ShellComponent extends ShowcaseComponent {
   }
 
   /**
-   * `href` on `md-button` and `md-breadcrumb-item` is a REAL anchor, which is why
+   * `href` on `awc-button` and `awc-breadcrumb-item` is a REAL anchor, which is why
    * both work with JavaScript off and honour ⌘-click. Left alone it also means
    * every nav click is a full page reload in a client-routed app, tearing down
    * and rebuilding the document and re-registering every component. This vetoes

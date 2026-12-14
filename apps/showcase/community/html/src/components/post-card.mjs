@@ -102,7 +102,7 @@ function attachment(t, locale, item, { nested = false } = {}) {
     /* NOT AN ANCHOR — nothing here navigates off the app, so a live href would
        put a real outbound request behind a fictional article; and a non-anchor
        can sit inside the post's own link target without nesting anchors. */
-    return html`<md-tooltip${attrs({ text: t('community.hint.linkNotReal') })}>
+    return html`<awc-tooltip${attrs({ text: t('community.hint.linkNotReal') })}>
       <div class="link-card">
         ${media(t, post.link.image, { className: 'link-card__image' })}
         <div class="link-card__text">
@@ -111,7 +111,7 @@ function attachment(t, locale, item, { nested = false } = {}) {
           <p class="link-card__about">${t(post.link.descriptionKey)}</p>
         </div>
       </div>
-    </md-tooltip>`;
+    </awc-tooltip>`;
   }
 
   if (item.shared) {
@@ -164,18 +164,18 @@ export function postCard(t, locale, item, { showComments = false } = {}) {
 
       <div class="post-actions">
         ${reactButton(t, { mine: post.viewerReaction })}
-        <md-button${attrs({
+        <awc-button${attrs({
           class: 'post-actions__comment',
           variant: 'text',
           icon: 'mode_comment',
           'aria-expanded': String(showComments),
-        })}>${t('community.action.comment')}</md-button>
-        <md-button${attrs({
+        })}>${t('community.action.comment')}</awc-button>
+        <awc-button${attrs({
           class: 'post-actions__share',
           variant: 'text',
           icon: 'share',
           'data-msg': t('community.msg.linkCopied'),
-        })}>${t('community.action.share')}</md-button>
+        })}>${t('community.action.share')}</awc-button>
       </div>
 
       <!--

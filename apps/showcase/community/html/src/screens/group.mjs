@@ -63,7 +63,7 @@ export function groupScreen(t, locale, slug) {
                   compact: true,
                 })} ${t('community.count.members').toLocaleLowerCase(t.locale)}</span>
                 ${action
-                  ? html`<md-button${attrs({
+                  ? html`<awc-button${attrs({
                       class: 'group-join',
                       variant: action.variant,
                       icon: action.icon,
@@ -79,7 +79,7 @@ export function groupScreen(t, locale, slug) {
                         name: group.name,
                       }),
                       'data-msg-left': t('community.msg.left', { name: group.name }),
-                    })}>${t(action.labelKey)}</md-button>`
+                    })}>${t(action.labelKey)}</awc-button>`
                   : null}
               </div>
               <p>${t(group.descriptionKey)}</p>

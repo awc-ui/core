@@ -10,8 +10,8 @@
   content: ""; height: 1em; width: 3px; border-radius: 2px;
   background: linear-gradient(var(--primary), var(--md-sys-color-tertiary));
 }
-.reference-heading md-select { width: min(100%, 240px); }
-.reference-heading md-text-field { margin-inline-start: auto; width: min(100%, 215px); }
+.reference-heading awc-select { width: min(100%, 240px); }
+.reference-heading awc-text-field { margin-inline-start: auto; width: min(100%, 215px); }
 .reference-heading > code { font-size: 13px; color: var(--muted); }
 .reference-tables { margin-top: 24px; }
 .reference-section + .reference-section { margin-top: 32px; }
@@ -43,10 +43,10 @@
 }
 .reference-js { color: var(--primary); white-space: nowrap; font-size: 12px; font-weight: 500; }
 @container (max-width: 660px) {
-  .reference-heading md-text-field { width: 100%; }
+  .reference-heading awc-text-field { width: 100%; }
 }
 @container (max-width: 440px) {
-  .reference-heading md-select { width: 100%; }
+  .reference-heading awc-select { width: 100%; }
   .reference-scroll :is(td,th) { padding: 9px 10px; }
 }
 @media (max-width: 640px) { #api-reference-panel { padding: 18px 14px; } }

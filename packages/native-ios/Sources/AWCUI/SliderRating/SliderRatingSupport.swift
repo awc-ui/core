@@ -1,7 +1,7 @@
 import Foundation
 import CoreText
 
-// md-slider / md-rating support: CSS colour parsing with the canvas `fillStyle` normalisation (named colours, hsl()/hwb(),
+// awc-slider / awc-rating support: CSS colour parsing with the canvas `fillStyle` normalisation (named colours, hsl()/hwb(),
 // modern rgb() syntax → 8-bit sRGB), JS number formatting / parseFloat / Math.round, the stylesheet cubic-bezier easing,
 // token reads, the Roboto text metrics and the typed hook text. Copied from the chart port (n5: Charts/ChartColor.swift,
 // ChartAnimate.swift, ChartModel.swift, ChartScale.swift, NativeChart.swift, N5/N5PublicAPI.swift) under slider/rating
@@ -10,7 +10,7 @@ import CoreText
 typealias AWCSRRGBA = (Double, Double, Double, Double)
 
 #if os(iOS)
-/// Pointer input here is a finger: md-slider and md-rating follow Chrome's touch contract (no hover; the range input jumps to
+/// Pointer input here is a finger: awc-slider and awc-rating follow Chrome's touch contract (no hover; the range input jumps to
 /// the touch point and is not focused; a rating tap focuses without a ring and keeps the item's hover look, as Chrome's
 /// emulated :hover after a tap). iPadOS pointer devices take the same path.
 let awcSRTouchInput = true

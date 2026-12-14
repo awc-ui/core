@@ -36,7 +36,7 @@ public sealed class MdRatingTests : BunitContext
 
         field.WaitForAssertion(() => Assert.Single(Sent(peer).OfType<ValueMessage>()));
         Assert.Null(typeof(MdRating<double?>).GetCustomAttribute<ExperimentalAttribute>());
-        Assert.Equal("md-rating", field.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-rating", field.Find("awc-shell").GetAttribute("data-awc-kind"));
         Assert.Equal(JsonValueKind.Null, Sent(peer).OfType<ValueMessage>().Single().Value.ValueKind);
         var props = Assert.Single(Sent(peer).OfType<SnapshotMessage>()).Presentation.GetProperty("properties");
         Assert.False(props.TryGetProperty("value", out _));

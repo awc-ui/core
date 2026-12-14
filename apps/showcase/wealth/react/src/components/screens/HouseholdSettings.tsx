@@ -11,16 +11,16 @@
  * not write your own trap, and there is none here.
  *
  * WHY SWITCHES AND NOT CHECKBOXES. Every one of them takes effect the moment it
- * is flipped; there is no Apply. That is the §5.3 rule for `md-switch` — an
+ * is flipped; there is no Apply. That is the §5.3 rule for `awc-switch` — an
  * instant on/off setting — and it is why the only other control in the panel is
  * a reset rather than a save.
  *
  * THREE THINGS THE MANUALS SAY THAT THIS FILE DEPENDS ON:
  *
- *   - `md-switch` has NO default slot. The label is not slotted content: it is
+ *   - `awc-switch` has NO default slot. The label is not slotted content: it is
  *     the list row's headline, and the switch itself carries `aria-label` with
  *     the same words, because a bare switch has no accessible name at all.
- *   - `md-switch` emits `mdChange` AFTER it has already flipped itself, and it
+ *   - `awc-switch` emits `mdChange` AFTER it has already flipped itself, and it
  *     emits nothing when `selected` is assigned from script. So the flip cannot
  *     re-enter this handler, and a controlled `selected` is safe.
  *   - Slotted `[slot="actions"]` elements are NOT wired by the sheet. Only its
@@ -39,7 +39,7 @@
  *
  * The switch listener is delegated to the list rather than attached per
  * control: `mdChange` bubbles and is composed, and the retargeted
- * `event.target` is the `md-switch` host itself, so a `data-` attribute says
+ * `event.target` is the `awc-switch` host itself, so a `data-` attribute says
  * which one moved. Four refs and four effects for four switches is the version
  * of this that rots.
  */
@@ -114,7 +114,7 @@ export function HouseholdSettingsSheet({
   });
 
   return (
-    <md-side-sheet
+    <awc-side-sheet
       ref={sheetRef}
       open={open}
       variant="modal"
@@ -135,28 +135,28 @@ export function HouseholdSettingsSheet({
         `interaction-mode="multi-action"` is the M3 shape for a settings row:
         the row is a label, the trailing control is the action.
       */}
-      <md-list
+      <awc-list
         ref={listRef}
         class="table-host"
         label={t('wealth.action.filter')}
         interaction-mode="multi-action"
       >
         {TOGGLES.map((toggle) => (
-          <md-list-item
+          <awc-list-item
             key={toggle.key}
             headline={t(toggle.labelKey)}
             leading-icon={toggle.icon}
             lines="1"
           >
-            <md-switch
+            <awc-switch
               slot="trailing"
               data-key={toggle.key}
               selected={view[toggle.key]}
               aria-label={t(toggle.labelKey)}
             />
-          </md-list-item>
+          </awc-list-item>
         ))}
-      </md-list>
-    </md-side-sheet>
+      </awc-list>
+    </awc-side-sheet>
   );
 }

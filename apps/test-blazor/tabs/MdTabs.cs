@@ -53,6 +53,7 @@ public sealed partial class MdTabs : IAsyncDisposable
     [Inject] private IServiceProvider Services { get; set; } = default!;
 
     [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public int ActiveTabIndex { get; set; }
     [Parameter] public EventCallback<int> ActiveTabIndexChanged { get; set; }
     [Parameter] public EventCallback<int> OnStructureChanged { get; set; }
 
@@ -92,7 +93,7 @@ public sealed partial class MdTabs : IAsyncDisposable
     private IReadOnlyList<KeyedChild<MdTabData>> ResolveChildren() =>
         OrderedChildKeys.Resolve(Tabs ?? _children.DeclaredChildren, CollectionKey).Children;
 
-    private IReadOnlyList<AwcPrerenderChild> PrerenderTabs() =>
+    private partial IReadOnlyList<AwcPrerenderChild> PrerenderTabs() =>
         [.. ResolveChildren().Select(tab => new AwcPrerenderChild(tab.Key, new MdTabPrerenderRequest
         {
             Label = tab.Data.Label,

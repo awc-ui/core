@@ -22,7 +22,7 @@ export function mountEncore(root, { framework='html', renderShell=false } = {}) 
     const doc=document.documentElement;
     doc.dataset.theme=state.theme==='system'?(dark.matches?'dark':'light'):state.theme;
     doc.dataset.accent=state.accent;doc.dataset.density=state.compact?'compact':'comfortable';doc.dir=state.direction;
-    $$('[data-pref]').forEach(el=>{const key=el.dataset.pref;if(el.tagName==='MD-SWITCH')el.selected=key==='direction'?state.direction==='rtl':state[key];else el.value=state[key];});
+    $$('[data-pref]').forEach(el=>{const key=el.dataset.pref;if(el.tagName==='AWC-SWITCH')el.selected=key==='direction'?state.direction==='rtl':state[key];else el.value=state[key];});
   }
   function route() { const [path,search='']=location.hash.replace(/^#\/?/,'').split('?');const [page='discover',id]=path.split('/');return {page:page||'discover',id,step:Math.max(0,Math.min(2,Number(new URLSearchParams(search).get('step'))||0))}; }
   const go=path=>{location.hash=`#/${path}`;};
@@ -40,7 +40,7 @@ export function mountEncore(root, { framework='html', renderShell=false } = {}) 
     $$('.desktop-nav [data-nav]').forEach((el,i)=>{el.variant=i===nav?'tonal':'text';if(i===nav)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');});
     $('.mobile-nav').activeIndex=nav;
     try {
-      if(needsOrders&&!loaded) main.innerHTML=loadError ? empty('cloud_off','Your tickets couldn’t be loaded.',loadError,'<md-button data-action="retry-orders" variant="filled">Try again</md-button>') : '<div class="loading-orders" role="status" aria-label="Loading tickets"><md-skeleton variant="rounded" height="5rem" full-width></md-skeleton><md-skeleton variant="rounded" height="26rem" full-width></md-skeleton></div>';
+      if(needsOrders&&!loaded) main.innerHTML=loadError ? empty('cloud_off','Your tickets couldn’t be loaded.',loadError,'<awc-button data-action="retry-orders" variant="filled">Try again</awc-button>') : '<div class="loading-orders" role="status" aria-label="Loading tickets"><awc-skeleton variant="rounded" height="5rem" full-width></awc-skeleton><awc-skeleton variant="rounded" height="26rem" full-width></awc-skeleton></div>';
       else if(r.page==='discover'||r.page==='saved') main.innerHTML=listingMarkup(state,filters,orders,r.page==='saved');
       else if(r.page==='event') { const event=eventById(r.id);if(!event)throw new Error('This show could not be found.');if(draft?.eventId!==event.id){draft=newDraft(event);persist();}main.innerHTML=detailMarkup(event,state,draft,orders); }
       else if(r.page==='checkout') {
@@ -49,7 +49,7 @@ export function mountEncore(root, { framework='html', renderShell=false } = {}) 
       } else if(r.page==='tickets') main.innerHTML=walletMarkup(orders,segment);
       else if(r.page==='ticket') { const order=orders.find(o=>o.id===r.id);if(!order)throw new Error('This booking could not be found in this browser.');main.innerHTML=ticketMarkup(order,order.id===justBooked); }
       else main.innerHTML=empty('explore','This page has left the stage.','Find another great night on Discover.');
-    } catch(error) { main.innerHTML=empty('confirmation_number','Let’s take another look.',error.message,draft?`<md-button href="#/event/${h(draft.eventId)}" variant="filled">Update tickets</md-button>`:undefined); }
+    } catch(error) { main.innerHTML=empty('confirmation_number','Let’s take another look.',error.message,draft?`<awc-button href="#/event/${h(draft.eventId)}" variant="filled">Update tickets</awc-button>`:undefined); }
     hydrateImages();responsive();if(r.page==='event'&&loaded)updateQuote();
     document.title=`${({discover:'Live a little',saved:'Saved shows',event:eventById(r.id)?.title,checkout:'Checkout',tickets:'My tickets',ticket:'Your booking'})[r.page]||'Discover'} · Encore`;
     if(focus){window.scrollTo({top:0,behavior:'instant'});main.focus({preventScroll:true});}
@@ -109,16 +109,16 @@ export function mountEncore(root, { framework='html', renderShell=false } = {}) 
     const el=event.target;
     if(el.matches('[data-quantity]')){draft.quantities[el.dataset.quantity]=event.detail.value??0;updateQuote();}
     else if(el.matches('[data-attendee]')){draft[el.dataset.attendee]=event.detail;persist();}
-    else if(el.id==='show-search'){filters.query=event.detail.value||'';updateResults();const found=filterEvents({...filters}).slice(0,5);$('#search-results').innerHTML=filters.query?`<md-list label="Matching shows">${found.map(e=>`<md-list-item type="link" href="#/event/${e.id}" headline="${h(e.title)}" supporting-text="${h(e.venue)}, ${h(e.city)}" trailing-icon="north_east"></md-list-item>`).join('')}</md-list>${found.length?'':'<p class="search-empty">No matches. Try another search.</p>'}`:'<p class="search-empty">Search by artist, show, venue, or city.</p>';}
+    else if(el.id==='show-search'){filters.query=event.detail.value||'';updateResults();const found=filterEvents({...filters}).slice(0,5);$('#search-results').innerHTML=filters.query?`<awc-list label="Matching shows">${found.map(e=>`<awc-list-item type="link" href="#/event/${e.id}" headline="${h(e.title)}" supporting-text="${h(e.venue)}, ${h(e.city)}" trailing-icon="north_east"></awc-list-item>`).join('')}</awc-list>${found.length?'':'<p class="search-empty">No matches. Try another search.</p>'}`:'<p class="search-empty">Search by artist, show, venue, or city.</p>';}
   }
   function change(event) {
     const el=event.target;
     if(el.id==='framework'){if(!busy){persist();switchFramework(event.detail);}return;}
-    if(el.dataset.pref){const key=el.dataset.pref;state[key]=el.tagName==='MD-SWITCH'?(key==='direction'?(event.detail.selected?'rtl':'ltr'):event.detail.selected):event.detail;persist();applyAppearance();}
+    if(el.dataset.pref){const key=el.dataset.pref;state[key]=el.tagName==='AWC-SWITCH'?(key==='direction'?(event.detail.selected?'rtl':'ltr'):event.detail.selected):event.detail;persist();applyAppearance();}
     else if(el.dataset.filter){filters[el.dataset.filter]=event.detail;updateResults();}
     else if(el.id==='performance'){draft.sessionId=event.detail;refreshAvailability();}
     else if(el.id==='ticket-segments'){segment=event.detail[0]||'confirmed';render();}
-    else if(el.tagName==='MD-RADIO'&&event.detail.checked){draft.payment=event.detail.value;persist();}
+    else if(el.tagName==='AWC-RADIO'&&event.detail.checked){draft.payment=event.detail.value;persist();}
     else if(el.matches('[data-quantity]'))input(event);
   }
   frameworkSelect.value=framework;applyAppearance();

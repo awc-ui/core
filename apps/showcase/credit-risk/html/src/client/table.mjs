@@ -1,7 +1,7 @@
 /**
  * Sorting and paging for the counterparty table.
  *
- * `md-table` sorts nothing and `md-table-pagination` pages nothing — both are
+ * `awc-table` sorts nothing and `awc-table-pagination` pages nothing — both are
  * display state plus a REQUEST. The host decides what the new order or slice is
  * and re-renders. The React build answers by re-reading `getCounterparties()`;
  * this build answers from the `<template data-rows>` beside the table, which
@@ -48,14 +48,14 @@ function sorted(rows, { column, order }) {
 }
 
 export function enhancePagedTables(root = document) {
-  for (const table of root.querySelectorAll('md-table[data-paged]')) {
+  for (const table of root.querySelectorAll('awc-table[data-paged]')) {
     if (table.hasAttribute('data-paged-bound')) continue;
     table.setAttribute('data-paged-bound', '');
 
-    const container = table.closest('md-table-container');
-    const pagination = container?.querySelector('md-table-pagination');
+    const container = table.closest('awc-table-container');
+    const pagination = container?.querySelector('awc-table-pagination');
     const template = container?.parentElement?.querySelector('template[data-rows]');
-    const body = table.querySelector('md-table-body');
+    const body = table.querySelector('awc-table-body');
     if (!container || !template || !body) continue;
 
     const all = [...template.content.children];
@@ -104,7 +104,7 @@ export function enhancePagedTables(root = document) {
       // sentinels are plausible (-1, 0, the total). Anything that is not a
       // usable page size means the whole book.
       rowsPerPage = !next || next < 1 || next > total ? total : next;
-      // No `page = 0` here: md-table-pagination has already reset the page and
+      // No `page = 0` here: awc-table-pagination has already reset the page and
       // emitted mdPageChange, which the handler above consumes. Resetting again
       // is the component's documented anti-pattern.
       render();

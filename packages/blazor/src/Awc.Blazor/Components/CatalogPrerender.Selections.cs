@@ -16,7 +16,7 @@ public sealed partial class MdAccordion
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         var parameters = ReadParameters();
-        return CatalogPrerender.Create("md-accordion", BuildPresentation(parameters),
+        return CatalogPrerender.Create("awc-accordion", BuildPresentation(parameters),
             SelectionConverter.Instance.Write(parameters.Value),
             [.. CollectItems().Select(child => child.ToSnapshotChild())]);
     }
@@ -35,7 +35,7 @@ public sealed partial class MdStepper
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         var parameters = ReadParameters();
-        return CatalogPrerender.Create("md-stepper", BuildPresentation(parameters),
+        return CatalogPrerender.Create("awc-stepper", BuildPresentation(parameters),
             StepKeyConverter.Instance.Write(parameters.Value),
             [.. CollectSteps().Select(child => child.ToSnapshotChild())]);
     }
@@ -54,7 +54,7 @@ public sealed partial class MdSegmentedButtonSet
     internal override AwcCatalogPrerenderRequest CreateCatalogPrerenderRequest()
     {
         var parameters = ReadParameters();
-        return CatalogPrerender.Create("md-segmented-button-set", BuildPresentation(parameters),
+        return CatalogPrerender.Create("awc-segmented-button-set", BuildPresentation(parameters),
             SelectionConverter.Instance.Write(parameters.Value),
             [.. CollectSegments().Select(child => child.ToSnapshotChild())]);
     }
@@ -75,7 +75,7 @@ public sealed partial class MdMultiSelect
         var parameters = ReadParameters();
         var options = CollectOptions();
         var validation = GetSelectionValidationMessage(parameters.Value, options, Disabled, Required);
-        return CatalogPrerender.Create("md-multi-select", BuildPresentation(parameters, validation),
+        return CatalogPrerender.Create("awc-multi-select", BuildPresentation(parameters, validation),
             SelectionConverter.Instance.Write(parameters.Value),
             [.. options.Select(child => child.ToSnapshotChild())]);
     }

@@ -75,12 +75,12 @@
           });
         }}
       />
-      <md-button variant="text" icon="mode_comment" aria-expanded={open} on:mdClick={() => (open = !open)}>
+      <awc-button variant="text" icon="mode_comment" aria-expanded={open} on:mdClick={() => (open = !open)}>
         {$t('community.action.comment')}
-      </md-button>
-      <md-button variant="text" icon="share" on:mdClick={() => say('community.msg.linkCopied')}>
+      </awc-button>
+      <awc-button variant="text" icon="share" on:mdClick={() => say('community.msg.linkCopied')}>
         {$t('community.action.share')}
-      </md-button>
+      </awc-button>
     </div>
 
     {#if open}

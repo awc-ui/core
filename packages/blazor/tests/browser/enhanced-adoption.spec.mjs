@@ -29,22 +29,22 @@ const attachId = 'd'.repeat(32);
 const compat = JSON.stringify({ library: expectedPackageVersion, core: expectedPackageVersion, protocol });
 
 function shell(id, contents, extra = '') {
-  return `<awc-shell data-awc-id="${id}" data-awc-mode="shell" data-awc-kind="md-text-field" ${extra}>${contents}</awc-shell>`;
+  return `<awc-shell data-awc-id="${id}" data-awc-mode="shell" data-awc-kind="awc-text-field" ${extra}>${contents}</awc-shell>`;
 }
 
 function pageHtml(destination) {
   const kept = destination
-    ? '<md-text-field id="kept" class="consumer"><template shadowrootmode="open"><input value="incoming SSR"></template></md-text-field>'
-    : '<md-text-field id="kept" class="consumer hydrated" data-awc-motion-ready><template shadowrootmode="open"><input value="original editor"></template></md-text-field>';
+    ? '<awc-text-field id="kept" class="consumer"><template shadowrootmode="open"><input value="incoming SSR"></template></awc-text-field>'
+    : '<awc-text-field id="kept" class="consumer hydrated" data-awc-motion-ready><template shadowrootmode="open"><input value="original editor"></template></awc-text-field>';
   const inserted = destination
-    ? shell(newId, '<md-text-field id="inserted"><template shadowrootmode="open" shadowrootdelegatesfocus><input value="fresh SSR"><div><template shadowrootmode="open"><span>nested SSR</span></template></div></template></md-text-field>')
+    ? shell(newId, '<awc-text-field id="inserted"><template shadowrootmode="open" shadowrootdelegatesfocus><input value="fresh SSR"><div><template shadowrootmode="open"><span>nested SSR</span></template></div></template></awc-text-field>')
     : '';
   const handover = destination
     ? `<aside>${shell(movingId, '', `data-awc-attach="${attachId}"`)}</aside>`
-    : `<section>${shell(movingId, '<md-text-field id="moving" class="hydrated" data-awc-motion-ready><template shadowrootmode="open"><input value="preserved draft"></template></md-text-field>')}</section>`;
+    : `<section>${shell(movingId, '<awc-text-field id="moving" class="hydrated" data-awc-motion-ready><template shadowrootmode="open"><input value="preserved draft"></template></awc-text-field>')}</section>`;
   return `<!doctype html><html><head>
     <base href="/"><meta name="awc-compat" content='${compat}'>
-    <style>awc-shell {display: contents} md-text-field {display: block}</style>
+    <style>awc-shell {display: contents} awc-text-field {display: block}</style>
     <script src="${prefix}/ownership.js"></script>
   </head><body>
     <main data-destination="${destination}">
@@ -97,7 +97,7 @@ scenario('Enhanced navigation re-adopts new SSR and preserves live MdTextField e
           },
         });
       }
-      const lease = spec.store.claimShell(movingId, 'md-text-field', () => { spec.removals++; });
+      const lease = spec.store.claimShell(movingId, 'awc-text-field', () => { spec.removals++; });
       lease.markAttached();
       const input = moving.shadowRoot.querySelector('input');
       input.addEventListener('input', () => { spec.inputs++; });

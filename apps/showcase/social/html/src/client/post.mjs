@@ -2,7 +2,7 @@
  * The post screen's comment composer.
  *
  * THE FIELD REPORTS THROUGH `mdInput`, WHOSE DETAIL IS THE BARE STRING — not
- * the native `input` event, and not the `{ value }` shape `md-search` uses.
+ * the native `input` event, and not the `{ value }` shape `awc-search` uses.
  * Binding the native one is silent: the draft stays empty, the Post button
  * stays soft-disabled, and nothing throws. That exact mistake cost this repo a
  * round of debugging in the React port and is why `scripts/verify-browser.mjs`
@@ -43,7 +43,7 @@ export function enhancePost(root = document) {
     let list = panel?.querySelector('.comment-list');
     if (!list) {
       const empty = panel?.querySelector('.comment-empty');
-      list = document.createElement('md-list');
+      list = document.createElement('awc-list');
       list.className = 'comment-list';
       list.setAttribute('interaction-mode', 'multi-action');
       list.setAttribute('list-style', 'segmented');

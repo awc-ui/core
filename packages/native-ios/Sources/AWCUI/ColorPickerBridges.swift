@@ -5,7 +5,7 @@ import AppKit
 import UIKit
 #endif
 
-// md-color-picker platform surfaces: the focus / keyboard / accessibility bridge of the plate, the tracks and the presets
+// awc-color-picker platform surfaces: the focus / keyboard / accessibility bridge of the plate, the tracks and the presets
 // (Web: tabindex=0 div role=application / role=slider, button role=option), and the outside-press observer of the
 // popover (`dismiss-on-outside-click`: a mousedown outside the host closes it).
 

@@ -1,9 +1,9 @@
 {
-  "tag": "md-table-body",
+  "tag": "awc-table-body",
   "title": "Table Body",
   "slug": "table-body",
   "category": "Data Display",
-  "subComponentOf": "md-table",
+  "subComponentOf": "awc-table",
   "storyId": null,
   "props": [
     {

@@ -1,10 +1,10 @@
 import XCTest
 @testable import AWCUI
 
-/// Story 9-64 (S7-2-01, S7-2-02): filterMode, searchingLabel and countFormatter of md-select, md-multi-select, md-autocomplete.
+/// Story 9-64 (S7-2-01, S7-2-02): filterMode, searchingLabel and countFormatter of awc-select, awc-multi-select, awc-autocomplete.
 /// Rules from the Web source: utils/wasm-option-store.ts `FilterMode` ('substring' default | 'prefix' | 'fuzzy') and
 /// wasm/engine.ts `setQuery` (lower-cased LABEL; substring / prefix / subsequence; option order kept; unknown mode = substring);
-/// md-select.tsx `searchingLabel` = 'Searching' (label of the in-menu search spinner); md-multi-select.tsx `countText()`.
+/// awc-select.tsx `searchingLabel` = 'Searching' (label of the in-menu search spinner); awc-multi-select.tsx `countText()`.
 final class NativeSelectFamilyFilterTests: XCTestCase {
     private let options: [AWCSelectOptionData] = [
         .init(value: "ap", label: "Apple", supportingText: "red fruit"),
@@ -47,7 +47,7 @@ final class NativeSelectFamilyFilterTests: XCTestCase {
         XCTAssertEqual(AWCAutocompleteModel.filter(options, query: "rpl", mode: "fuzzy").map(\.label), [])
     }
     func testCustomFiltererTakesPrecedenceOverFilterMode() async throws {
-        // md-autocomplete: `filterer ? filterer(...) : defaultFilter(...)` - the mode only reaches the default filter.
+        // awc-autocomplete: `filterer ? filterer(...) : defaultFilter(...)` - the mode only reaches the default filter.
         let filterer: ([AWCAutocompleteOption], String, [String]) -> [AWCAutocompleteOption] = { opts, _, _ in opts.filter { $0.data.label == "Grape" } }
         let viaFilterer = filterer(options.map(AWCAutocompleteOption.init), "ap", []).map(\.data.label)
         XCTAssertEqual(viaFilterer, ["Grape"])

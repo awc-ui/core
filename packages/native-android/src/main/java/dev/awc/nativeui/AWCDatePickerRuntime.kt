@@ -2,7 +2,7 @@ package dev.awc.nativeui
 
 import androidx.compose.runtime.*
 
-/** md-date-picker's live state (a port of AWCUI's AWCDatePickerRuntime): the open panel, the views, the staging and roving
+/** awc-date-picker's live state (a port of AWCUI's AWCDatePickerRuntime): the open panel, the views, the staging and roving
  *  days, the menus, the year list, validity, focus handles and the keyframe runs with their presented values (for the
  *  interaction suites). */
 @Stable
@@ -43,7 +43,7 @@ class AWCDatePickerRuntime internal constructor() {
     internal var seenValue: String? = null
     internal var openedFromInside = false
     internal var closeSerial by mutableIntStateOf(0)
-    /** Focus handles of the picker's own md-button / md-icon-button parts, by part id. */
+    /** Focus handles of the picker's own awc-button / awc-icon-button parts, by part id. */
     internal val buttons = mutableMapOf<String, AWCButtonFocusState>()
     internal fun button(id: String) = buttons.getOrPut(id) { AWCButtonFocusState() }
     /** A focus request once its target has rendered (the source waits two frames), retried for ~1 s; a newer one supersedes. */

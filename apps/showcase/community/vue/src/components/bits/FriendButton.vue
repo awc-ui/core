@@ -36,7 +36,7 @@ const next = computed<Friendship>(() =>
 </script>
 
 <template>
-  <md-button
+  <awc-button
     v-if="action"
     :variant="action.variant"
     :size="props.size"
@@ -45,5 +45,5 @@ const next = computed<Friendship>(() =>
     @click="emit('act', next)"
   >
     {{ t(action.labelKey) }}
-  </md-button>
+  </awc-button>
 </template>

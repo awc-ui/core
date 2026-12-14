@@ -98,9 +98,9 @@ const settled = () => new Promise((r) => setTimeout(r, 2500));
  * DRIVING THE DOCK, which is no longer built from native controls.
  *
  * The bar is made of `@awc-ui/core` components now, so its language picker is
- * an `md-select`, not an `HTMLSelectElement`: assigning `.value` and firing a
+ * an `awc-select`, not an `HTMLSelectElement`: assigning `.value` and firing a
  * native `change` does nothing at all. The dock hangs its state write off
- * `mdChange`, which md-select emits only from its own `selectValue()` — so the
+ * `mdChange`, which awc-select emits only from its own `selectValue()` — so the
  * picker has to be driven by opening the menu and clicking a row, which is also
  * what a reader does.
  */
@@ -116,14 +116,14 @@ const settled = () => new Promise((r) => setTimeout(r, 2500));
  */
 const pickInDock = async (page, id, value) => {
   // Collapsed on a first visit. The panel keeps its controls in the DOM while
-  // hidden, so this asks the disclosure — an md-icon-button now, not the
+  // hidden, so this asks the disclosure — an awc-icon-button now, not the
   // `querySelector('button')` that used to find it — rather than inferring from
   // a missing element, and it drives a control a reader could have clicked.
   const present = await page.evaluate(() => {
     const root = document.querySelector('awc-showcase-dock')?.shadowRoot;
     if (!root) return false;
     if (root.getElementById('awc-dock-panel')?.hidden) {
-      root.querySelector('md-icon-button.toggle')?.click();
+      root.querySelector('awc-icon-button.toggle')?.click();
     }
     return true;
   });
@@ -138,7 +138,7 @@ const pickInDock = async (page, id, value) => {
   }, id);
   if (!opened) return false;
 
-  // A closed md-menu stays in the DOM but `inert`, and Stencil clears that on
+  // A closed awc-menu stays in the DOM but `inert`, and Stencil clears that on
   // its own schedule — so wait for the menu to actually be open rather than for
   // a fixed number of milliseconds.
   await page
@@ -147,7 +147,7 @@ const pickInDock = async (page, id, value) => {
         document
           .querySelector('awc-showcase-dock')
           ?.shadowRoot?.getElementById(pickerId)
-          ?.shadowRoot?.querySelector('md-menu')?.inert === false,
+          ?.shadowRoot?.querySelector('awc-menu')?.inert === false,
       { timeout: 5000 },
       id,
     )
@@ -156,7 +156,7 @@ const pickInDock = async (page, id, value) => {
   return page.evaluate(
     (pickerId, wanted) => {
       const select = document.querySelector('awc-showcase-dock')?.shadowRoot?.getElementById(pickerId);
-      const row = [...(select?.shadowRoot?.querySelectorAll('md-menu-item') ?? [])].find((item) =>
+      const row = [...(select?.shadowRoot?.querySelectorAll('awc-menu-item') ?? [])].find((item) =>
         item.id.endsWith('-opt-' + wanted),
       );
       if (!row) return false;
@@ -174,9 +174,9 @@ const pickInDock = async (page, id, value) => {
   await page.setJavaScriptEnabled(false);
   await page.goto(`${BASE}/`, { waitUntil: 'domcontentloaded', timeout: 60000 });
   const probe = await page.evaluate(() => {
-    const els = [...document.querySelectorAll('md-card,md-table,md-chip,md-button')];
+    const els = [...document.querySelectorAll('awc-card,awc-table,awc-chip,awc-button')];
     return {
-      rows: document.querySelectorAll('md-table-body md-table-row').length,
+      rows: document.querySelectorAll('awc-table-body awc-table-row').length,
       figures: /€|EUR/.test(document.body.textContent),
       named: document.body.textContent.includes('Aurelia'),
       total: els.length,
@@ -208,20 +208,20 @@ const pickInDock = async (page, id, value) => {
 
   await page.goto(`${BASE}/`, { waitUntil: 'networkidle0', timeout: 90000 });
   await page.waitForFunction(
-    () => document.querySelector('md-table-container')?.classList.contains('hydrated'),
+    () => document.querySelector('awc-table-container')?.classList.contains('hydrated'),
     { timeout: 60000 },
   );
   await settled();
 
   const probe = await page.evaluate(`(() => {
-    const els = [...document.querySelectorAll('md-card,md-chip,md-table,md-bar-chart,md-area-chart,md-sparkline,md-button,md-status-dot,md-meter')];
+    const els = [...document.querySelectorAll('awc-card,awc-chip,awc-table,awc-bar-chart,awc-area-chart,awc-sparkline,awc-button,awc-status-dot,awc-meter')];
     const isPainted = (c) => {
       if (!c.width || !c.height) return false;
       const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
       for (let i = 3; i < d.length; i += 400) if (d[i] !== 0) return true;
       return false;
     };
-    const charts = [...document.querySelectorAll('md-bar-chart,md-line-chart,md-area-chart,md-sparkline')];
+    const charts = [...document.querySelectorAll('awc-bar-chart,awc-line-chart,awc-area-chart,awc-sparkline')];
     return {
       total: els.length,
       hydrated: els.filter((e) => e.classList.contains('hydrated')).length,
@@ -230,7 +230,7 @@ const pickInDock = async (page, id, value) => {
         .map((e) => e.tagName.toLowerCase()),
       charts: charts.length,
       painted: charts.filter((ch) => [...(ch.shadowRoot?.querySelectorAll('canvas') ?? [])].some(isPainted)).length,
-      // The dock's controls are md-* components now, so a shadow root on its
+      // The dock's controls are awc-* components now, so a shadow root on its
       // own no longer says they work. It creates them by TAG NAME, without
       // importing the library, so a runtime that never registered leaves a bar
       // full of zero-size unknown elements — and the bar reserves its height in
@@ -238,7 +238,7 @@ const pickInDock = async (page, id, value) => {
       dock: (() => {
         const dockRoot = document.querySelector('awc-showcase-dock')?.shadowRoot;
         if (!dockRoot) return null;
-        const controls = [...dockRoot.querySelectorAll('md-select,md-segmented-button-set,md-switch,md-button,md-icon-button')];
+        const controls = [...dockRoot.querySelectorAll('awc-select,awc-segmented-button-set,awc-switch,awc-button,awc-icon-button')];
         return { total: controls.length, upgraded: controls.filter((el) => el.shadowRoot).length };
       })(),
     };
@@ -311,11 +311,11 @@ const pickInDock = async (page, id, value) => {
    * a perfectly working table as `cp-21 → null`, which looks like a pass and
    * proves nothing.
    */
-  const READ_IDS = `[...document.querySelectorAll('md-table-body md-table-row')].map((row) => row.value ?? row.getAttribute('value'))`;
+  const READ_IDS = `[...document.querySelectorAll('awc-table-body awc-table-row')].map((row) => row.value ?? row.getAttribute('value'))`;
 
   const sorted = await page.evaluate(`(async () => {
     const before = ${READ_IDS};
-    document.querySelector('md-table').dispatchEvent(
+    document.querySelector('awc-table').dispatchEvent(
       new CustomEvent('mdSortChange', { detail: { column: 'legalName', order: 'asc' }, bubbles: true }),
     );
     await new Promise((r) => setTimeout(r, 400));
@@ -324,7 +324,7 @@ const pickInDock = async (page, id, value) => {
 
   const paged = await page.evaluate(`(async () => {
     const before = ${READ_IDS};
-    document.querySelector('md-table-pagination').dispatchEvent(
+    document.querySelector('awc-table-pagination').dispatchEvent(
       new CustomEvent('mdPageChange', { detail: { page: 1 }, bubbles: true }),
     );
     await new Promise((r) => setTimeout(r, 400));

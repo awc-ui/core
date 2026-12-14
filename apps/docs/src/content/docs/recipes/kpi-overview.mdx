@@ -8,14 +8,14 @@ tableOfContents:
 import ComponentDemo from "../../../components/ComponentDemo.astro";
 
 **The first screen of a dashboard.** Four stat tiles built on
-[`md-card`](/components/card/) — each pairing a headline number with an
-[`md-sparkline`](/components/sparkline/) micro-trend and an
-[`md-status-dot`](/components/status-dot/) health marker — above an
-[`md-area-chart`](/components/area-chart/) and an
-[`md-bar-chart`](/components/bar-chart/). One
-[`md-segmented-button-set`](/components/segmented-button-set/) switches the
+[`awc-card`](/components/card/) — each pairing a headline number with an
+[`awc-sparkline`](/components/sparkline/) micro-trend and an
+[`awc-status-dot`](/components/status-dot/) health marker — above an
+[`awc-area-chart`](/components/area-chart/) and an
+[`awc-bar-chart`](/components/bar-chart/). One
+[`awc-segmented-button-set`](/components/segmented-button-set/) switches the
 whole block between 7-, 30- and 90-day windows. On first load, every tile
-shows [`md-skeleton`](/components/skeleton/) placeholders and the charts sit
+shows [`awc-skeleton`](/components/skeleton/) placeholders and the charts sit
 in their `loading` state until the data lands.
 
 <ComponentDemo
@@ -26,103 +26,103 @@ in their `loading` state until the data lands.
       <span style="font: var(--md-sys-typescale-title-large); color: var(--md-sys-color-on-surface);">Product analytics</span>
       <span data-period style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Aug 14 – Aug 20, 2026</span>
     </div>
-    <md-segmented-button-set aria-label="Date range" density="-1">
-      <md-segmented-button value="7d" label="7 days" selected></md-segmented-button>
-      <md-segmented-button value="30d" label="30 days"></md-segmented-button>
-      <md-segmented-button value="90d" label="90 days"></md-segmented-button>
-    </md-segmented-button-set>
+    <awc-segmented-button-set aria-label="Date range" density="-1">
+      <awc-segmented-button value="7d" label="7 days" selected></awc-segmented-button>
+      <awc-segmented-button value="30d" label="30 days"></awc-segmented-button>
+      <awc-segmented-button value="90d" label="90 days"></awc-segmented-button>
+    </awc-segmented-button-set>
   </div>
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
-    <md-tooltip text="Unique users with at least one session in the period">
-      <md-card variant="outlined" full-width data-kpi>
+    <awc-tooltip text="Unique users with at least one session in the period">
+      <awc-card variant="outlined" full-width data-kpi>
         <span style="font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">Active users</span>
-        <md-skeleton data-skel variant="text" width="90px" height="1.6em"></md-skeleton>
-        <md-skeleton data-skel variant="rectangular" height="28px" full-width announce="false"></md-skeleton>
+        <awc-skeleton data-skel variant="text" width="90px" height="1.6em"></awc-skeleton>
+        <awc-skeleton data-skel variant="rectangular" height="28px" full-width announce="false"></awc-skeleton>
         <div data-content hidden>
           <span data-value style="font: var(--md-sys-typescale-headline-small); color: var(--md-sys-color-on-surface);"></span>
           <span style="display: inline-flex; align-items: center; gap: 8px; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">
-            <md-status-dot inline></md-status-dot>
+            <awc-status-dot inline></awc-status-dot>
             <span data-delta></span>
           </span>
-          <md-sparkline show-tooltip="false" height="28px" color="primary"></md-sparkline>
+          <awc-sparkline show-tooltip="false" height="28px" color="primary"></awc-sparkline>
         </div>
-      </md-card>
-    </md-tooltip>
-    <md-tooltip text="Booked revenue across all plans, before refunds">
-      <md-card variant="outlined" full-width data-kpi>
+      </awc-card>
+    </awc-tooltip>
+    <awc-tooltip text="Booked revenue across all plans, before refunds">
+      <awc-card variant="outlined" full-width data-kpi>
         <span style="font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">Revenue</span>
-        <md-skeleton data-skel variant="text" width="90px" height="1.6em" announce="false"></md-skeleton>
-        <md-skeleton data-skel variant="rectangular" height="28px" full-width announce="false"></md-skeleton>
+        <awc-skeleton data-skel variant="text" width="90px" height="1.6em" announce="false"></awc-skeleton>
+        <awc-skeleton data-skel variant="rectangular" height="28px" full-width announce="false"></awc-skeleton>
         <div data-content hidden>
           <span data-value style="font: var(--md-sys-typescale-headline-small); color: var(--md-sys-color-on-surface);"></span>
           <span style="display: inline-flex; align-items: center; gap: 8px; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">
-            <md-status-dot inline></md-status-dot>
+            <awc-status-dot inline></awc-status-dot>
             <span data-delta></span>
           </span>
-          <md-sparkline variant="area" show-tooltip="false" height="28px" color="success"></md-sparkline>
+          <awc-sparkline variant="area" show-tooltip="false" height="28px" color="success"></awc-sparkline>
         </div>
-      </md-card>
-    </md-tooltip>
-    <md-tooltip text="Share of visitors who started a paid plan">
-      <md-card variant="outlined" full-width data-kpi>
+      </awc-card>
+    </awc-tooltip>
+    <awc-tooltip text="Share of visitors who started a paid plan">
+      <awc-card variant="outlined" full-width data-kpi>
         <span style="font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">Conversion</span>
-        <md-skeleton data-skel variant="text" width="90px" height="1.6em" announce="false"></md-skeleton>
-        <md-skeleton data-skel variant="rectangular" height="28px" full-width announce="false"></md-skeleton>
+        <awc-skeleton data-skel variant="text" width="90px" height="1.6em" announce="false"></awc-skeleton>
+        <awc-skeleton data-skel variant="rectangular" height="28px" full-width announce="false"></awc-skeleton>
         <div data-content hidden>
           <span data-value style="font: var(--md-sys-typescale-headline-small); color: var(--md-sys-color-on-surface);"></span>
           <span style="display: inline-flex; align-items: center; gap: 8px; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">
-            <md-status-dot inline></md-status-dot>
+            <awc-status-dot inline></awc-status-dot>
             <span data-delta></span>
           </span>
-          <md-sparkline show-tooltip="false" height="28px" color="warning"></md-sparkline>
+          <awc-sparkline show-tooltip="false" height="28px" color="warning"></awc-sparkline>
         </div>
-      </md-card>
-    </md-tooltip>
-    <md-tooltip text="Support tickets opened in the period — lower is better">
-      <md-card variant="outlined" full-width data-kpi>
+      </awc-card>
+    </awc-tooltip>
+    <awc-tooltip text="Support tickets opened in the period — lower is better">
+      <awc-card variant="outlined" full-width data-kpi>
         <span style="font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">Support tickets</span>
-        <md-skeleton data-skel variant="text" width="90px" height="1.6em" announce="false"></md-skeleton>
-        <md-skeleton data-skel variant="rectangular" height="28px" full-width announce="false"></md-skeleton>
+        <awc-skeleton data-skel variant="text" width="90px" height="1.6em" announce="false"></awc-skeleton>
+        <awc-skeleton data-skel variant="rectangular" height="28px" full-width announce="false"></awc-skeleton>
         <div data-content hidden>
           <span data-value style="font: var(--md-sys-typescale-headline-small); color: var(--md-sys-color-on-surface);"></span>
           <span style="display: inline-flex; align-items: center; gap: 8px; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">
-            <md-status-dot inline></md-status-dot>
+            <awc-status-dot inline></awc-status-dot>
             <span data-delta></span>
           </span>
-          <md-sparkline variant="bar" show-tooltip="false" height="28px" color="info"></md-sparkline>
+          <awc-sparkline variant="bar" show-tooltip="false" height="28px" color="info"></awc-sparkline>
         </div>
-      </md-card>
-    </md-tooltip>
+      </awc-card>
+    </awc-tooltip>
   </div>
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px;">
-    <md-area-chart data-users label="Active users" subtitle="Daily" height="280px"
-      loading loading-label="Loading active users"></md-area-chart>
-    <md-bar-chart data-revenue label="Revenue" subtitle="USD, by period" stack="normal" height="280px"
-      loading loading-label="Loading revenue"></md-bar-chart>
+    <awc-area-chart data-users label="Active users" subtitle="Daily" height="280px"
+      loading loading-label="Loading active users"></awc-area-chart>
+    <awc-bar-chart data-revenue label="Revenue" subtitle="USD, by period" stack="normal" height="280px"
+      loading loading-label="Loading revenue"></awc-bar-chart>
   </div>
 </div>`}
-  htmlForCode={`<md-segmented-button-set aria-label="Date range" density="-1">
-  <md-segmented-button value="7d" label="7 days" selected></md-segmented-button>
-  <md-segmented-button value="30d" label="30 days"></md-segmented-button>
-  <md-segmented-button value="90d" label="90 days"></md-segmented-button>
-</md-segmented-button-set>
+  htmlForCode={`<awc-segmented-button-set aria-label="Date range" density="-1">
+  <awc-segmented-button value="7d" label="7 days" selected></awc-segmented-button>
+  <awc-segmented-button value="30d" label="30 days"></awc-segmented-button>
+  <awc-segmented-button value="90d" label="90 days"></awc-segmented-button>
+</awc-segmented-button-set>
 
-<md-tooltip text="Unique users with at least one session in the period">
-  <md-card variant="outlined" full-width>
+<awc-tooltip text="Unique users with at least one session in the period">
+  <awc-card variant="outlined" full-width>
     <span>Active users</span>
     <span>24,318</span>
-    <md-status-dot state="online" label="Trending up" inline></md-status-dot>
+    <awc-status-dot state="online" label="Trending up" inline></awc-status-dot>
     <span>+12.4% vs prior period</span>
-    <md-sparkline show-tooltip="false" height="28px" color="primary"></md-sparkline>
-  </md-card>
-</md-tooltip>
+    <awc-sparkline show-tooltip="false" height="28px" color="primary"></awc-sparkline>
+  </awc-card>
+</awc-tooltip>
 
-<md-area-chart label="Active users" subtitle="Daily" height="280px"
-  loading loading-label="Loading active users"></md-area-chart>
-<md-bar-chart label="Revenue" subtitle="USD, by period" stack="normal" height="280px"
-  loading loading-label="Loading revenue"></md-bar-chart>`}
+<awc-area-chart label="Active users" subtitle="Daily" height="280px"
+  loading loading-label="Loading active users"></awc-area-chart>
+<awc-bar-chart label="Revenue" subtitle="USD, by period" stack="normal" height="280px"
+  loading loading-label="Loading revenue"></awc-bar-chart>`}
   script={`
-    const rangeSet = root.querySelector('md-segmented-button-set');
+    const rangeSet = root.querySelector('awc-segmented-button-set');
     const periodEl = root.querySelector('[data-period]');
     const cards = Array.from(root.querySelectorAll('[data-kpi]'));
     const areaChart = root.querySelector('[data-users]');
@@ -214,10 +214,10 @@ in their `loading` state until the data lands.
         card.querySelector('[data-delta]').textContent = k.delta;
         // label + state together: with a label the dot is role="img",
         // so the trend exists as words, not colour alone.
-        const dot = card.querySelector('md-status-dot');
+        const dot = card.querySelector('awc-status-dot');
         dot.state = k.state;
         dot.label = k.trend;
-        const spark = card.querySelector('md-sparkline');
+        const spark = card.querySelector('awc-sparkline');
         spark.data = k.spark;
         spark.labels = d.labels;
       });
@@ -252,7 +252,7 @@ in their `loading` state until the data lands.
       apply('7d');
       areaChart.loading = false;
       barChart.loading = false;
-      // md-area-chart does not replay its entrance when loading clears.
+      // awc-area-chart does not replay its entrance when loading clears.
       areaChart.replay();
     }, 900);
 
@@ -357,7 +357,7 @@ export default function KpiOverview() {
   }, []);
 
   useEffect(() => {
-    // md-area-chart does not replay its entrance when loading clears.
+    // awc-area-chart does not replay its entrance when loading clears.
     if (!loading && areaRef.current) areaRef.current.replay();
   }, [loading]);
 
@@ -464,33 +464,33 @@ const DATA: any = {
     '<div class="kpi-block">' +
     '  <header>' +
     '    <div><h2>Product analytics</h2><span>{{ d.period }}</span></div>' +
-    '    <md-segmented-button-set aria-label="Date range" [density]="-1" (mdChange)="onRange($event)">' +
+    '    <awc-segmented-button-set aria-label="Date range" [density]="-1" (mdChange)="onRange($event)">' +
     '      @for (s of segments; track s.value) {' +
-    '        <md-segmented-button [value]="s.value" [label]="s.label" [selected]="range === s.value"></md-segmented-button>' +
+    '        <awc-segmented-button [value]="s.value" [label]="s.label" [selected]="range === s.value"></awc-segmented-button>' +
     '      }' +
-    '    </md-segmented-button-set>' +
+    '    </awc-segmented-button-set>' +
     '  </header>' +
     '  <div class="tiles">' +
     '    @for (t of tiles; track t.name; let i = $index) {' +
-    '      <md-tooltip [text]="t.tip">' +
-    '        <md-card variant="outlined" [fullWidth]="true">' +
+    '      <awc-tooltip [text]="t.tip">' +
+    '        <awc-card variant="outlined" [fullWidth]="true">' +
     '          <span>{{ t.name }}</span>' +
     '          @if (loading) {' +
-    '            <md-skeleton variant="text" width="90px" height="1.6em" [announce]="i === 0"></md-skeleton>' +
-    '            <md-skeleton variant="rectangular" height="28px" [fullWidth]="true" [announce]="false"></md-skeleton>' +
+    '            <awc-skeleton variant="text" width="90px" height="1.6em" [announce]="i === 0"></awc-skeleton>' +
+    '            <awc-skeleton variant="rectangular" height="28px" [fullWidth]="true" [announce]="false"></awc-skeleton>' +
     '          } @else {' +
     '            <span>{{ d.kpis[i].value }}</span>' +
     '            <!-- state + label together: the trend reads as words, not colour alone -->' +
-    '            <span class="delta"><md-status-dot [state]="d.kpis[i].state" [label]="d.kpis[i].trend"></md-status-dot> {{ d.kpis[i].delta }}</span>' +
-    '            <md-sparkline [variant]="t.variant" [data]="d.kpis[i].spark" [labels]="d.labels" [showTooltip]="false" heightProp="28px" [color]="t.color"></md-sparkline>' +
+    '            <span class="delta"><awc-status-dot [state]="d.kpis[i].state" [label]="d.kpis[i].trend"></awc-status-dot> {{ d.kpis[i].delta }}</span>' +
+    '            <awc-sparkline [variant]="t.variant" [data]="d.kpis[i].spark" [labels]="d.labels" [showTooltip]="false" heightProp="28px" [color]="t.color"></awc-sparkline>' +
     '          }' +
-    '        </md-card>' +
-    '      </md-tooltip>' +
+    '        </awc-card>' +
+    '      </awc-tooltip>' +
     '    }' +
     '  </div>' +
     '  <div class="charts">' +
-    '    <md-area-chart #area label="Active users" [subtitle]="d.subtitle" heightProp="280px" [loading]="loading" loadingLabel="Loading active users" [xAxis]="axis" [series]="areaSeries" [valueFormatter]="fmtNum"></md-area-chart>' +
-    '    <md-bar-chart label="Revenue" [subtitle]="barSubtitle" stack="normal" heightProp="280px" [loading]="loading" loadingLabel="Loading revenue" [xAxis]="axis" [series]="barSeries" [valueFormatter]="fmtUsd"></md-bar-chart>' +
+    '    <awc-area-chart #area label="Active users" [subtitle]="d.subtitle" heightProp="280px" [loading]="loading" loadingLabel="Loading active users" [xAxis]="axis" [series]="areaSeries" [valueFormatter]="fmtNum"></awc-area-chart>' +
+    '    <awc-bar-chart label="Revenue" [subtitle]="barSubtitle" stack="normal" heightProp="280px" [loading]="loading" loadingLabel="Loading revenue" [xAxis]="axis" [series]="barSeries" [valueFormatter]="fmtUsd"></awc-bar-chart>' +
     '  </div>' +
     '</div>'
 })
@@ -520,7 +520,7 @@ export class KpiOverviewComponent implements OnInit {
     // Simulated first fetch: skeletons in the tiles, loading overlays on the charts.
     setTimeout(() => {
       this.loading = false;
-      // md-area-chart does not replay its entrance when loading clears.
+      // awc-area-chart does not replay its entrance when loading clears.
       setTimeout(() => this.area?.nativeElement.replay());
     }, 900);
   }
@@ -627,7 +627,7 @@ onMounted(() => {
   setTimeout(async () => {
     loading.value = false;
     await nextTick();
-    // md-area-chart does not replay its entrance when loading clears.
+    // awc-area-chart does not replay its entrance when loading clears.
     area.value?.$el.replay();
   }, 900);
 });
@@ -678,7 +678,7 @@ onMounted(() => {
   </div>
 </template>`}
   svelte={`<script>
-  // The Svelte package ships the raw md-* elements — register them once on the client.
+  // The Svelte package ships the raw awc-* elements — register them once on the client.
   import { defineCustomElements } from '@awc-ui/svelte';
   if (typeof window !== 'undefined') defineCustomElements(window); // SvelteKit: if (browser) ...
 
@@ -778,9 +778,9 @@ onMounted(() => {
     const t = setTimeout(async () => {
       loading = false;
       await tick(); // the tiles swap skeletons for content — sparkline refs exist now
-      await customElements.whenDefined('md-area-chart');
+      await customElements.whenDefined('awc-area-chart');
       applyCharts(range);
-      // md-area-chart does not replay its entrance when loading clears.
+      // awc-area-chart does not replay its entrance when loading clears.
       areaEl.replay();
     }, 900);
     return () => clearTimeout(t);
@@ -793,36 +793,36 @@ onMounted(() => {
       <h2>Product analytics</h2>
       <span>{d.period}</span>
     </div>
-    <md-segmented-button-set aria-label="Date range" density="-1" on:mdChange={onRange}>
-      <md-segmented-button value="7d" label="7 days" selected={range === '7d'}></md-segmented-button>
-      <md-segmented-button value="30d" label="30 days" selected={range === '30d'}></md-segmented-button>
-      <md-segmented-button value="90d" label="90 days" selected={range === '90d'}></md-segmented-button>
-    </md-segmented-button-set>
+    <awc-segmented-button-set aria-label="Date range" density="-1" on:mdChange={onRange}>
+      <awc-segmented-button value="7d" label="7 days" selected={range === '7d'}></awc-segmented-button>
+      <awc-segmented-button value="30d" label="30 days" selected={range === '30d'}></awc-segmented-button>
+      <awc-segmented-button value="90d" label="90 days" selected={range === '90d'}></awc-segmented-button>
+    </awc-segmented-button-set>
   </header>
   <div class="tiles">
     {#each TILES as t, i (t.name)}
-      <md-tooltip text={t.tip}>
-        <md-card variant="outlined" full-width>
+      <awc-tooltip text={t.tip}>
+        <awc-card variant="outlined" full-width>
           <span>{t.name}</span>
           {#if loading}
-            <md-skeleton variant="text" width="90px" height="1.6em" announce={i === 0}></md-skeleton>
-            <md-skeleton variant="rectangular" height="28px" full-width announce={false}></md-skeleton>
+            <awc-skeleton variant="text" width="90px" height="1.6em" announce={i === 0}></awc-skeleton>
+            <awc-skeleton variant="rectangular" height="28px" full-width announce={false}></awc-skeleton>
           {:else}
             <span>{d.kpis[i].value}</span>
             <span class="delta">
               <!-- state + label together: the trend reads as words, not colour alone -->
-              <md-status-dot state={d.kpis[i].state} label={d.kpis[i].trend}></md-status-dot>
+              <awc-status-dot state={d.kpis[i].state} label={d.kpis[i].trend}></awc-status-dot>
               {d.kpis[i].delta}
             </span>
-            <md-sparkline bind:this={sparkEls[i]} variant={t.variant} show-tooltip="false" height="28px" color={t.color}></md-sparkline>
+            <awc-sparkline bind:this={sparkEls[i]} variant={t.variant} show-tooltip="false" height="28px" color={t.color}></awc-sparkline>
           {/if}
-        </md-card>
-      </md-tooltip>
+        </awc-card>
+      </awc-tooltip>
     {/each}
   </div>
   <div class="charts">
-    <md-area-chart bind:this={areaEl} label="Active users" subtitle={d.subtitle} height="280px" loading={loading} loading-label="Loading active users"></md-area-chart>
-    <md-bar-chart bind:this={barEl} label="Revenue" subtitle={d.subtitle + ' · USD'} stack="normal" height="280px" loading={loading} loading-label="Loading revenue"></md-bar-chart>
+    <awc-area-chart bind:this={areaEl} label="Active users" subtitle={d.subtitle} height="280px" loading={loading} loading-label="Loading active users"></awc-area-chart>
+    <awc-bar-chart bind:this={barEl} label="Revenue" subtitle={d.subtitle + ' · USD'} stack="normal" height="280px" loading={loading} loading-label="Loading revenue"></awc-bar-chart>
   </div>
 </div>`}
 />
@@ -831,19 +831,19 @@ onMounted(() => {
 
 | Component | Role in this screen |
 |---|---|
-| [`md-card`](/components/card/) | One `outlined` tile per KPI. `full-width` lets the responsive grid own the sizing; the card's own `gap` spacing stacks label, number, trend and sparkline. |
-| [`md-sparkline`](/components/sparkline/) | The micro-trend beside each number — deliberately chrome-free, with `show-tooltip="false"` because the tile itself already owns hover (the `md-tooltip`). |
-| [`md-status-dot`](/components/status-dot/) | The trend marker. `state` carries the colour, `label` carries the words ("Trending up", "Needs attention"), so the read never depends on colour alone. |
-| [`md-segmented-button-set`](/components/segmented-button-set/) | Owns the 7d/30d/90d choice: single-select `radiogroup`, `mdChange` with the selected `value`, arrow-key navigation between segments. |
-| [`md-segmented-button`](/components/segmented-button/) | One per range, each with a unique `value`; `selected` on "7 days" expresses the initial state. |
-| [`md-area-chart`](/components/area-chart/) | New vs. returning users, stacked (`stack="normal"` is its default) so the band total reads as total actives. |
-| [`md-bar-chart`](/components/bar-chart/) | Revenue split into subscriptions and usage, `stack="normal"` for composition per period. |
-| [`md-skeleton`](/components/skeleton/) | Reserves the number and sparkline boxes during the first load, so the tiles never jump when data lands. |
-| [`md-tooltip`](/components/tooltip/) | Wraps each tile and describes what the metric actually counts — the kind of definition that otherwise lives in a wiki nobody opens. |
+| [`awc-card`](/components/card/) | One `outlined` tile per KPI. `full-width` lets the responsive grid own the sizing; the card's own `gap` spacing stacks label, number, trend and sparkline. |
+| [`awc-sparkline`](/components/sparkline/) | The micro-trend beside each number — deliberately chrome-free, with `show-tooltip="false"` because the tile itself already owns hover (the `awc-tooltip`). |
+| [`awc-status-dot`](/components/status-dot/) | The trend marker. `state` carries the colour, `label` carries the words ("Trending up", "Needs attention"), so the read never depends on colour alone. |
+| [`awc-segmented-button-set`](/components/segmented-button-set/) | Owns the 7d/30d/90d choice: single-select `radiogroup`, `mdChange` with the selected `value`, arrow-key navigation between segments. |
+| [`awc-segmented-button`](/components/segmented-button/) | One per range, each with a unique `value`; `selected` on "7 days" expresses the initial state. |
+| [`awc-area-chart`](/components/area-chart/) | New vs. returning users, stacked (`stack="normal"` is its default) so the band total reads as total actives. |
+| [`awc-bar-chart`](/components/bar-chart/) | Revenue split into subscriptions and usage, `stack="normal"` for composition per period. |
+| [`awc-skeleton`](/components/skeleton/) | Reserves the number and sparkline boxes during the first load, so the tiles never jump when data lands. |
+| [`awc-tooltip`](/components/tooltip/) | Wraps each tile and describes what the metric actually counts — the kind of definition that otherwise lives in a wiki nobody opens. |
 
 ## The details that make it production-grade
 
-- **The trend is words, not just colour.** Each `md-status-dot` gets `label`
+- **The trend is words, not just colour.** Each `awc-status-dot` gets `label`
   set alongside `state`, which turns it into `role="img"` with an
   `aria-label` — and under forced-colors, where every state collapses to one
   system colour, the delta text and label still carry the meaning (WCAG 1.4.1).
@@ -859,7 +859,7 @@ onMounted(() => {
   chart's legend persists when `series` is reassigned on `mdChange` — the
   engine keys hidden series by label across re-feeds.
 - **Sparklines defer to the tile tooltip.** `show-tooltip="false"` keeps the
-  sparkline's hover readout from fighting the `md-tooltip` wrapped around the
+  sparkline's hover readout from fighting the `awc-tooltip` wrapped around the
   card, per the sparkline manual's rule for trends inside interactive tiles —
   and each one sits next to its actual number, never alone.
 
@@ -879,6 +879,6 @@ onMounted(() => {
 
 - Recipe: [Two-factor verification](/recipes/two-factor-verification/) — the
   same demo pattern applied to an auth flow.
-- Component manuals: [`md-sparkline`](/components/sparkline/) and
-  [`md-area-chart`](/components/area-chart/) — full API, the data-prop
+- Component manuals: [`awc-sparkline`](/components/sparkline/) and
+  [`awc-area-chart`](/components/area-chart/) — full API, the data-prop
   contracts, and the anti-patterns list for each.

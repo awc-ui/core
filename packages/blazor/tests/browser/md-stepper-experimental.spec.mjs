@@ -2,9 +2,9 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const path = '/md-stepper-experimental';
-const host = page => page.locator('md-stepper');
-const shell = page => page.locator('awc-shell[data-awc-kind="md-stepper"]');
-const step = (page, key) => host(page).locator(`md-step[value="${key}"]`);
+const host = page => page.locator('awc-stepper');
+const shell = page => page.locator('awc-shell[data-awc-kind="awc-stepper"]');
+const step = (page, key) => host(page).locator(`awc-step[value="${key}"]`);
 const current = (page, key) => expect(step(page, key)).toHaveAttribute('aria-current', 'step');
 const header = (page, key, name) => step(page, key).getByRole('button', { name });
 const model = page => page.getByTestId('active-step');
@@ -64,7 +64,7 @@ scenario('Experimental Stepper preserves keyed identity, text and progress acros
     await button(page, 'Enable Continue').click();
     await button(page, 'Continue').click();
     await expect(model(page)).toHaveText('shipping');
-    const order = () => host(page).locator(':scope > md-step').evaluateAll(steps => steps.map(item => item.getAttribute('value')));
+    const order = () => host(page).locator(':scope > awc-step').evaluateAll(steps => steps.map(item => item.getAttribute('value')));
     await step(page, 'shipping').evaluate(element => { window.__shippingStep = element; });
 
     await button(page, 'Update shipping text').click();
@@ -100,7 +100,7 @@ scenario('Experimental Stepper preserves keyed identity, text and progress acros
 scenario('Experimental Stepper gives a visible retry when the Core module fails', engines, async ({ browser }, testInfo) => {
   const page = await browser.newPage({ baseURL: testInfo.project.use.baseURL, reducedMotion: 'reduce' });
   try {
-    const entry = url => /\/core\/components\/md-stepper(?:\.[^/.]+)?\.js$/.test(url.pathname);
+    const entry = url => /\/core\/components\/awc-stepper(?:\.[^/.]+)?\.js$/.test(url.pathname);
     await page.route(entry, route => route.fulfill({ status: 404, body: 'Unavailable' }));
     await page.goto(path);
     const retry = page.getByRole('button', { name: /retry/i });
@@ -142,10 +142,10 @@ scenario('Mixed Stepper panels keep headers in order without viewport overflow',
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
     try {
       await page.goto('/md-stepper-experimental');
-      const stepper = page.locator('md-stepper');
-      await expect(stepper.locator('md-step')).toHaveCount(4);
-      await expect(page.locator('awc-shell[data-awc-kind="md-stepper"]')).toHaveAttribute('data-awc-ready', /\battached\b/);
-      const geometry = await stepper.locator('md-step').evaluateAll(steps => ({
+      const stepper = page.locator('awc-stepper');
+      await expect(stepper.locator('awc-step')).toHaveCount(4);
+      await expect(page.locator('awc-shell[data-awc-kind="awc-stepper"]')).toHaveAttribute('data-awc-ready', /\battached\b/);
+      const geometry = await stepper.locator('awc-step').evaluateAll(steps => ({
         width: document.documentElement.scrollWidth,
         centers: steps.map(step => {
           const label = step.shadowRoot.querySelector('[part="label"]').getBoundingClientRect();

@@ -7,13 +7,13 @@ import { loadModules } from "./support/bundle.mjs";
 const { createProgressIndicatorLibrary, metadata } = await loadModules([
   "./client/src/action-library.ts", "./client/src/generated/metadata.ts",
 ]);
-const tag = "md-progress-indicator";
+const tag = "awc-progress-indicator";
 const control = "a".repeat(32);
 const connection = "b".repeat(32);
 
 test("Progress completion uses the whole snapshot and forwards Core events during handoff", async t => {
-  const { window } = new JSDOM(`<awc-shell><md-progress-indicator role="progressbar"
-    aria-label="Progress"></md-progress-indicator></awc-shell>`, { pretendToBeVisual: true });
+  const { window } = new JSDOM(`<awc-shell><awc-progress-indicator role="progressbar"
+    aria-label="Progress"></awc-progress-indicator></awc-shell>`, { pretendToBeVisual: true });
   t.after(() => window.close());
   const completionInputs = [];
   window.customElements.define(tag, class extends window.HTMLElement {

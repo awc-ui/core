@@ -72,7 +72,7 @@ const { html, label, storyId, hideCode, htmlForCode, script, htmlCode, react, an
   Astro.props;
 
 // Stable-enough unique id so a demo's wiring script can scope every query to
-// its own preview. Two demos on a page can then both use `md-table` selectors
+// its own preview. Two demos on a page can then both use `awc-table` selectors
 // without reaching into each other.
 const demoUid = `awc-demo-${Math.random().toString(36).slice(2, 10)}`;
 
@@ -378,7 +378,7 @@ ${script}
       } else {
         const runtimeUrl = "/awc-runtime/md3/md3.esm.js";
         await import(/* @vite-ignore */ runtimeUrl);
-        await customElements.whenDefined("md-button");
+        await customElements.whenDefined("awc-button");
         return;
       }
       await mod.defineCustomElements(window);

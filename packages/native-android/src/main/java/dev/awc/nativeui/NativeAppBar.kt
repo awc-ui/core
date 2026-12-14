@@ -54,11 +54,11 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-// md-app-bar: dedicated Compose renderer (small, medium, large and search bars).
-// Contract: docs/native-parity/md-app-bar-source-review.md; geometry, colours and motion from md-app-bar.css / md-app-bar.tsx
+// awc-app-bar: dedicated Compose renderer (small, medium, large and search bars).
+// Contract: docs/native-parity/md-app-bar-source-review.md; geometry, colours and motion from awc-app-bar.css / awc-app-bar.tsx
 // (the SwiftUI renderer NativeAppBar.swift implements the same model).
 
-/** The 38 md-app-bar CSS custom properties (hooks) as CSS text ("72px", "#FFF3E0", "0 0 24px 24px", a box-shadow list). */
+/** The 38 awc-app-bar CSS custom properties (hooks) as CSS text ("72px", "#FFF3E0", "0 0 24px 24px", a box-shadow list). */
 @Immutable data class AWCAppBarAppearance(
     val containerColor:String?=null, val containerColorScrolled:String?=null, val containerShape:String?=null, val headlineColor:String?=null,
     val subtitleColor:String?=null, val leadingIconColor:String?=null, val trailingIconColor:String?=null, val containerElevation:String?=null,
@@ -178,7 +178,7 @@ import kotlin.math.roundToInt
 }
 
 internal val LocalAWCAppBarAppearance=staticCompositionLocalOf { AWCAppBarAppearance() }
-/** md-app-bar hooks for every app bar in [content] (inner scopes override outer ones per hook). */
+/** awc-app-bar hooks for every app bar in [content] (inner scopes override outer ones per hook). */
 @Composable fun AWCAppBarAppearanceScope(appearance:AWCAppBarAppearance,content:@Composable ()->Unit)=
     CompositionLocalProvider(LocalAWCAppBarAppearance provides LocalAWCAppBarAppearance.current.merging(appearance),content=content)
 internal val LocalAWCAppBarReducedMotion=staticCompositionLocalOf<Boolean?> { null }
@@ -186,7 +186,7 @@ internal val LocalAWCAppBarReducedMotion=staticCompositionLocalOf<Boolean?> { nu
 @Composable fun AWCAppBarReducedMotionScope(reduced:Boolean?,content:@Composable ()->Unit)=
     CompositionLocalProvider(LocalAWCAppBarReducedMotion provides reduced,content=content)
 
-/** md-app-bar's CSS parts (CEM order; icon and state-layer are the fallback leading icon button's exported parts). Part rules
+/** awc-app-bar's CSS parts (CEM order; icon and state-layer are the fallback leading icon button's exported parts). Part rules
  *  come from the outer tree, so a native part appearance wins over the hooks and every internal state rule (an opacity
  *  replaces the part's own). Boxes (row, leading, trailing, expanded, search-host, search-field, search-trailing,
  *  leading-icon): `backgroundColor`, `cornerShape`, `opacity`; text (title, subtitle, expanded-headline): `color`, `fontSize`,
@@ -200,10 +200,10 @@ enum class AWCAppBarPart(val source:String) {
     Row("row"),Leading("leading"),Trailing("trailing"),Expanded("expanded"),Icon("icon"),StateLayer("state-layer");
     companion object { fun fromSource(name:String)=entries.firstOrNull { it.source==name } }
 }
-/** The shared sparse part vocabulary (md-accordion / md-list). */
+/** The shared sparse part vocabulary (awc-accordion / awc-list). */
 typealias AWCAppBarPartAppearance=AWCAccordionPartAppearance
 internal val LocalAWCAppBarParts=staticCompositionLocalOf { emptyMap<AWCAppBarPart,AWCAccordionPartAppearance>() }
-/** `md-app-bar::part(<part>)` styling for the app bars in [content] (inner scopes merge over outer ones per field). */
+/** `awc-app-bar::part(<part>)` styling for the app bars in [content] (inner scopes merge over outer ones per field). */
 @Composable fun AWCAppBarPartAppearanceScope(part:AWCAppBarPart,appearance:AWCAccordionPartAppearance,content:@Composable ()->Unit) {
     val inherited=LocalAWCAppBarParts.current
     CompositionLocalProvider(LocalAWCAppBarParts provides inherited+(part to (inherited[part] ?: AWCAccordionPartAppearance()).merged(appearance)),content=content)
@@ -221,12 +221,12 @@ internal fun TextStyle.appBarPart(v:AWCAccordionPartAppearance?):TextStyle=if(v=
     lineHeight=v.lineHeight?.sp ?: lineHeight,fontWeight=v.fontWeight?.let { FontWeight(it.toInt()) } ?: fontWeight,letterSpacing=v.letterSpacing?.sp ?: letterSpacing,
     color=appBarPartColor(v.color) ?: color)
 
-/** Development diagnostics of md-app-bar: the source's console warnings, in order (also logged). */
+/** Development diagnostics of awc-app-bar: the source's console warnings, in order (also logged). */
 object AWCAppBarDiagnostics {
     private val list=mutableListOf<String>()
     val warnings:List<String> get()=list.toList()
     fun clear() { list.clear() }
-    internal fun warn(message:String) { list+=message;android.util.Log.w("md-app-bar",message) }
+    internal fun warn(message:String) { list+=message;android.util.Log.w("awc-app-bar",message) }
 }
 
 /** Live values of the app bars in an [AWCAppBarInspectionScope] by source id (tests and the Laboratory). */
@@ -237,7 +237,7 @@ internal val LocalAWCAppBarInspection=staticCompositionLocalOf<AWCAppBarInspecti
 @Composable fun AWCAppBarInspectionScope(inspection:AWCAppBarInspection,content:@Composable ()->Unit)=
     CompositionLocalProvider(LocalAWCAppBarInspection provides inspection,content=content)
 
-/** md-app-bar properties (source defaults). */
+/** awc-app-bar properties (source defaults). */
 internal data class NativeAppBarModel(val variant:String,val centered:Boolean,val placeholder:String,val value:String,val ariaLabel:String,val searchDisabled:Boolean,
                                       val headline:String,val subtitle:String,val scrolled:Boolean,val leadingIcon:String,val leadingIconLabel:String,val hidden:Boolean) {
     val flexible get()=variant=="medium" || variant=="large"
@@ -427,7 +427,7 @@ private val AppBarStandard=listOf(.2,0.0,0.0,1.0)
     var shownTrailing by remember { mutableIntStateOf(0) }
     LaunchedEffect(shownTrailing) {
         val over=if(shownTrailing>3) shownTrailing else 0
-        if(over>0 && over!=rt.warned) AWCAppBarDiagnostics.warn("[md-app-bar] The trailing slot supports at most 3 action icons; $shownTrailing were provided. Icons beyond the limit are hidden.")
+        if(over>0 && over!=rt.warned) AWCAppBarDiagnostics.warn("[awc-app-bar] The trailing slot supports at most 3 action icons; $shownTrailing were provided. Icons beyond the limit are hidden.")
         rt.warned=over
     }
     val emit:(String,AWCValue)->Unit={ n,v-> onEvent(n,v) }
@@ -536,7 +536,7 @@ internal object NativeAppBarTextWidth {
                 Box(Modifier.appBarPartBox(parts[AWCAppBarPart.LeadingIcon]).inspectAWCNode(inspection,"leading-icon","leading-icon")) {
                     AWCIconButtonAppearanceScope(AWCIconButtonAppearance(iconColor=parts[AWCAppBarPart.Icon]?.color ?: c.leadingIcon,stateLayerColor=if(sl==null) c.leadingIcon else "#00000000",
                         iconSize=g.iconSize,width=g.iconButton,height=g.iconButton)) {
-                        AWCComponent("md-icon-button",mapOf("icon" to m.leadingIcon,"variant" to "standard","size" to "md","buttonWidth" to "narrow")+
+                        AWCComponent("awc-icon-button",mapOf("icon" to m.leadingIcon,"variant" to "standard","size" to "md","buttonWidth" to "narrow")+
                             (if(m.leadingIconLabel.isEmpty()) emptyMap() else mapOf("aria-label" to m.leadingIconLabel)),onEvent={ n,_-> if(n=="mdClick") onEvent("mdLeadingClick",null) })
                     }
                     appBarPartColor(sl?.backgroundColor)?.let { bg-> val a=(sl?.opacity ?: 0.0).toFloat()
@@ -689,7 +689,7 @@ internal object NativeAppBarTextWidth {
                 "focused" to rt.focused,"focusRing" to ring,"opacity" to (if(disabled) .38 else 1.0),"hovered" to rt.hovered,"pressed" to rt.pressed,
                 "value" to field.text,"selection" to field.selection.start,"placeholderCentered" to m.centered) }
         }
-        // md-ripple (grow short2 100 ms, standard; no inline extent) in the pill's current colour; none while disabled.
+        // awc-ripple (grow short2 100 ms, standard; no inline extent) in the pill's current colour; none while disabled.
         .awcRipple(disabled=disabled,cornerRadius=min(radii.min(),g.searchHeight/2).dp,contentColor=ink,
             appearance=AWCRippleAppearance(extendInline=0.0,growDuration=100.0,growEasing="cubic-bezier(0.2, 0, 0, 1)"))
         .drawWithContent {

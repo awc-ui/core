@@ -5,14 +5,14 @@ import AppKit
 import UIKit
 #endif
 
-// md-autocomplete: an editable md-text-field (combobox) with an md-menu listbox of option rows that never takes focus while
-// the user types, composed from the library's own renderers as the source composes its primitives (md-text-field, md-menu,
-// md-menu-item, md-chip, md-icon-button). The option model, caret, chip flow and scope frames are md-select's /
-// md-multi-select's (SelectSupport.swift, NativeSelect.swift, NativeMultiSelect.swift).
+// awc-autocomplete: an editable awc-text-field (combobox) with an awc-menu listbox of option rows that never takes focus while
+// the user types, composed from the library's own renderers as the source composes its primitives (awc-text-field, awc-menu,
+// awc-menu-item, awc-chip, awc-icon-button). The option model, caret, chip flow and scope frames are awc-select's /
+// awc-multi-select's (SelectSupport.swift, NativeSelect.swift, NativeMultiSelect.swift).
 
 // MARK: Hooks
 
-/// The eleven md-autocomplete hooks (`--md-autocomplete-*`); lengths are points (= CSS px), colours `#RRGGBB[AA]`.
+/// The eleven awc-autocomplete hooks (`--md-autocomplete-*`); lengths are points (= CSS px), colours `#RRGGBB[AA]`.
 public struct AWCAutocompleteAppearance: Equatable, Sendable {
     public var width: Double?, minWidth: Double?, chipGap: Double?, chipRadius: Double?, caretColor: String?, caretSize: Double?
     public var clearColor: String?, optionIconColor: String?, optionIconSize: Double?, loadingColor: String?, spinnerSize: Double?
@@ -65,7 +65,7 @@ private struct AWCAutocompleteAppearanceModifier: ViewModifier {
     }
 }
 public extension View {
-    /// md-autocomplete hooks for the autocomplete with node id `id`, or for every descendant autocomplete when nil.
+    /// awc-autocomplete hooks for the autocomplete with node id `id`, or for every descendant autocomplete when nil.
     func awcAutocompleteAppearance(_ appearance: AWCAutocompleteAppearance, for id: String? = nil) -> some View {
         modifier(AWCAutocompleteAppearanceModifier(value: appearance, id: id))
     }
@@ -83,7 +83,7 @@ public struct AWCAutocompleteOption: Equatable, Sendable {
     var data: AWCSelectOptionData { .init(value: value, label: label, disabled: disabled, icon: icon, iconColor: iconColor, supportingText: supportingText) }
 }
 
-/// md-autocomplete methods: `focusInput`, `showMenu`, `closeMenu`, `loadOptions`, `getLabels` and the validity API, plus the
+/// awc-autocomplete methods: `focusInput`, `showMenu`, `closeMenu`, `loadOptions`, `getLabels` and the validity API, plus the
 /// `filterer` function property. Attach with `.awcAutocompleteController(_:for:)`.
 @MainActor public final class AWCAutocompleteController {
     weak var runtime: AWCAutocompleteRuntime?
@@ -121,13 +121,13 @@ private struct AWCAutocompleteControllerModifier: ViewModifier {
     func body(content: Content) -> some View { var c = inherited; c[id] = controller; return content.environment(\.awcAutocompleteControllers, c) }
 }
 public extension View {
-    /// Attach a method controller to the md-autocomplete with node id `id`, or to descendant autocompletes when nil.
+    /// Attach a method controller to the awc-autocomplete with node id `id`, or to descendant autocompletes when nil.
     func awcAutocompleteController(_ controller: AWCAutocompleteController, for id: String? = nil) -> some View {
         modifier(AWCAutocompleteControllerModifier(id: id ?? "", controller: controller))
     }
 }
 
-/// Runtime state of one md-autocomplete (the typing gate, event dedupe, pending list focus, validity presentation). Handlers
+/// Runtime state of one awc-autocomplete (the typing gate, event dedupe, pending list focus, validity presentation). Handlers
 /// read the `…Now` mirrors: a menu event handler can hold a copy of the view from before its last update.
 @MainActor @Observable final class AWCAutocompleteRuntime {
     var loaded: [AWCSelectOptionData]?
@@ -166,7 +166,7 @@ public extension View {
     func label(_ v: String) -> String { optionsNow.first { $0.value == v }?.label ?? labelCache[v] ?? v }
 }
 
-/// Option source and filtering (md-autocomplete's `refreshOptions`, `normalize`, `filteredOptions`, `defaultFilter`).
+/// Option source and filtering (awc-autocomplete's `refreshOptions`, `normalize`, `filteredOptions`, `defaultFilter`).
 enum AWCAutocompleteModel {
     /// `normalize`: label defaults to the value; `description` is a legacy alias of `supportingText`.
     static func option(init v: AWCValue) -> AWCSelectOptionData? {
@@ -293,7 +293,7 @@ struct AWCNativeAutocomplete: View {
                     .frame(width: 1, height: 1, alignment: .topLeading).clipped().allowsHitTesting(false)
             }
         }
-        .awcInspect(nodeID: node.id, name: "md-autocomplete") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-autocomplete") { _ in
             ["value": local["value"].map { $0 == .null ? .string("") : $0 } ?? .string(""), "inputValue": .string(inputValue), "open": .bool(open),
              "focused": .bool(rt.focused), "status": .string(status), "valid": .bool(validity.valid), "validationMessage": .string(validationMessage)]
         }
@@ -340,7 +340,7 @@ struct AWCNativeAutocomplete: View {
         AWCChipHookAppearance(containerShape: .points(appearance.chipRadius ?? 8))
     }
     private func chip(_ v: String, _ k: Int) -> some View {
-        let n = AWCNode(id: "\(node.id)::chip\(k)", tag: "md-chip", properties: ["variant": "input", "selectable": false, "label": .string(label(v)),
+        let n = AWCNode(id: "\(node.id)::chip\(k)", tag: "awc-chip", properties: ["variant": "input", "selectable": false, "label": .string(label(v)),
                                                                               "disabled": .bool(inert), "removable": .bool(!inert)])
         return child(n, { e in if e.name == "mdRemove" { removeChip(v) } })
             .awcInspect(nodeID: node.id, part: "chip-\(k)", name: "chip")
@@ -390,7 +390,7 @@ struct AWCNativeAutocomplete: View {
         p["aria-haspopup"] = "listbox"
         p["inputRole"] = "combobox"; p["inputExpanded"] = .bool(open); p["inputAriaAutocomplete"] = "list"
         p["chipsWrap"] = .bool(inlineChips)
-        let inner = AWCNode(id: node.id, tag: "md-text-field", properties: p)
+        let inner = AWCNode(id: node.id, tag: "awc-text-field", properties: p)
         let inlineNode = AWCNode(id: node.id + "::inline", tag: "#awc-autocomplete-inline", properties: [:])
         var hooks = AWCFieldHooks()
         hooks.controller = field
@@ -441,14 +441,14 @@ struct AWCNativeAutocomplete: View {
         let size = appearance.spinnerSize ?? 22
         return Group {
             if let slot = node.children(inSlot: "loader").first { child(slot, { _ in }) }
-            else { child(AWCNode(id: node.id + "::loader", tag: "md-loading-indicator", properties: ["label": .string(s("loadingText", "Loading…"))]), { _ in }) }
+            else { child(AWCNode(id: node.id + "::loader", tag: "awc-loading-indicator", properties: ["label": .string(s("loadingText", "Loading…"))]), { _ in }) }
         }
         .awcLoadingIndicatorAppearance(.init(size: size, shapeSize: size))
     }
-    /// The 28 × 28 md-icon-button (18 glyph) before the caret; `visibility: hidden` while there is nothing to clear.
+    /// The 28 × 28 awc-icon-button (18 glyph) before the caret; `visibility: hidden` while there is nothing to clear.
     private var clearButton: some View {
         let color = appearance.clearColor ?? tint
-        let n = AWCNode(id: node.id + "::clear", tag: "md-icon-button", properties: ["variant": "standard", "size": "xs", "icon": .string(s("clearIcon", "close")),
+        let n = AWCNode(id: node.id + "::clear", tag: "awc-icon-button", properties: ["variant": "standard", "size": "xs", "icon": .string(s("clearIcon", "close")),
                                                                                      "aria-label": "Clear value", "toggle": false,
                                                                                      // The clear action is disabled and leaves the Tab order while the field is inert.
                                                                                      "disabled": .bool(inert)])
@@ -469,7 +469,7 @@ struct AWCNativeAutocomplete: View {
         if options.isEmpty { return s("noOptionsText", "No options") }
         return filtered.isEmpty ? s("noResultsText", "No results") : ""
     }
-    /// Row ids follow the option's position in the full option list, not in the filtered list: md-menu keeps per-row state
+    /// Row ids follow the option's position in the full option list, not in the filtered list: awc-menu keeps per-row state
     /// (checked, focus) by id, so a filtered-index id would hand one option's state to another when the query changes.
     private func rowID(_ i: Int) -> String { "\(node.id)::opt\(i)" }
     private var indexedRows: [(Int, AWCSelectOptionData)] {
@@ -489,7 +489,7 @@ struct AWCNativeAutocomplete: View {
             p["optionValue"] = .string(o.value)
             let icon = o.icon.isEmpty ? [] : [AWCNode(id: "\(rowID(i))::icon", tag: "#symbol", properties: ["name": .string(o.icon),
                                                       "color": .string(awcFieldColor(o.iconColor) ?? iconColor), "size": .number(a.optionIconSize ?? 20)], slot: "leading-icon")]
-            return AWCNode(id: rowID(i), tag: "md-menu-item", properties: p, children: icon)
+            return AWCNode(id: rowID(i), tag: "awc-menu-item", properties: p, children: icon)
         }
     }
     private var menu: some View {
@@ -498,10 +498,10 @@ struct AWCNativeAutocomplete: View {
                                      "emptyText": .string(emptyText), "autoFocus": false, "listbox": true, "listLabel": .string(s("label").nonEmpty ?? "Options")]
         if let mh = local["maxHeight"], mh != .null { p["maxHeight"] = mh }
         if let d = local["density"]?.number { p["density"] = .number(d) }
-        // md-menu re-reads `open` on every model change: mirror its controller's own state, so a property change while it is
+        // awc-menu re-reads `open` on every model change: mirror its controller's own state, so a property change while it is
         // open (emptyText becoming "No results", the list label) never reads as a host-driven close.
         p["open"] = .bool(registry?.controllers[menuID]?.isOpen ?? open)
-        let menuNode = AWCNode(id: menuID, tag: "md-menu", properties: p, children: rows)
+        let menuNode = AWCNode(id: menuID, tag: "awc-menu", properties: p, children: rows)
         let byID = Dictionary(indexedRows.map { (rowID($0.0), $0.1) }, uniquingKeysWith: { a, _ in a })
         return AWCNativeView(node: menuNode) { e in
             switch e.name {
@@ -515,7 +515,7 @@ struct AWCNativeAutocomplete: View {
     }
     @ViewBuilder private var header: some View {
         if busy {
-            child(AWCNode(id: node.id + "::progress", tag: "md-progress-indicator", properties: ["variant": "linear", "indeterminate": true, "wave": true,
+            child(AWCNode(id: node.id + "::progress", tag: "awc-progress-indicator", properties: ["variant": "linear", "indeterminate": true, "wave": true,
                                                                                                "label": .string(s("loadingText", "Loading…"))]), { _ in })
                 .frame(maxWidth: .infinity)
                 .awcInspect(nodeID: node.id, part: "loading-progress", name: "loading-progress")
@@ -618,7 +618,7 @@ struct AWCNativeAutocomplete: View {
         rt.labelCache[o.value] = o.label
         if multiple {
             let cur = rt.valueNow, exists = cur.contains(o.value), max = Int(local["maxSelected"]?.number ?? 0)
-            // md-menu-item toggled itself before mdClick: a blocked pick re-renders it unselected from the value.
+            // awc-menu-item toggled itself before mdClick: a blocked pick re-renders it unselected from the value.
             if !exists && max > 0 && cur.count >= max { return }
             commit(exists ? cur.filter { $0 != o.value } : cur + [o.value])
             setInput(""); emit("mdInput", .string("")); rt.typedSinceOpen = false
@@ -672,12 +672,12 @@ struct AWCNativeAutocomplete: View {
         if !rt.inputNow.isEmpty && rt.inputNow != committed { setInput(committed); emit("mdInput", .string(committed)) }
     }
     /// A press in the field (not on the trailing cluster): opens a closed popup; a press while open is a click outside the
-    /// menu, which closes it (md-menu's document listener).
+    /// menu, which closes it (awc-menu's document listener).
     private func fieldPressed() {
         guard !rt.disabledNow else { return }
         setOpen(!rt.openNow)
     }
-    /// md-autocomplete `handleFieldKeyDown`.
+    /// awc-autocomplete `handleFieldKeyDown`.
     private func fieldKey(_ key: String, _ composing: Bool) -> Bool {
         guard !rt.disabledNow, !composing else { return false }
         switch key {
@@ -765,7 +765,7 @@ struct AWCAutocompleteSideLayout: Layout {
     }
 }
 
-// MARK: Field press (the source's onClick on its md-text-field)
+// MARK: Field press (the source's onClick on its awc-text-field)
 
 /// Reports a pointer press inside `frame` (scope coordinates), outside `exclude`, without taking it: the editable input keeps
 /// its own caret placement and selection. AppKit: a local mouse-down monitor (an NSTextField tracks the rest of the click in a
@@ -830,6 +830,6 @@ extension AWCNativeView {
     }
 }
 
-/// Chrome starts the caret's 200 ms transition in the first style update after md-autocomplete's open write (its mdOpen
+/// Chrome starts the caret's 200 ms transition in the first style update after awc-autocomplete's open write (its mdOpen
 /// event is dispatched before that frame; oracle: caret start 16.6 to 33.3 ms after mdOpen in all 16 opens): one display frame.
 let AWCAutocompleteCaretLead = 1000.0 / 60

@@ -3,7 +3,7 @@ import { engines, scenario } from './scenario.mjs';
 import { delayServerTransport } from './transport-latency.mjs';
 
 const path = '/md-transfer-list-experimental';
-const shell = page => page.locator('awc-shell[data-awc-kind="md-transfer-list"]');
+const shell = page => page.locator('awc-shell[data-awc-kind="awc-transfer-list"]');
 const listbox = (page, name) => page.getByRole('listbox', { name, exact: true });
 const option = (page, side, name) => listbox(page, side).getByRole('option', { name, exact: true });
 const button = (page, name) => page.getByRole('button', { name, exact: true });
@@ -43,7 +43,7 @@ scenario('Experimental MdTransferList flushes a keyboard-selected move into Edit
       await expect(moveRight).toBeEnabled();
       await moveRight.evaluate(mover => {
         mover.click();
-        document.querySelector('awc-shell[data-awc-kind="md-transfer-list"]').closest('form').requestSubmit();
+        document.querySelector('awc-shell[data-awc-kind="awc-transfer-list"]').closest('form').requestSubmit();
       });
       await expect(saved(page)).toHaveText('beta, delta, alpha');
       await expect(model(page)).toHaveText('beta, delta, alpha');
@@ -95,17 +95,17 @@ scenario('Experimental MdTransferList keeps checks keyed during reorder and reta
 
 scenario('Experimental MdTransferList recovers from a failed Core module', engines, async ({ browser }) => {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
-  const entry = /\/core\/components\/md-transfer-list(?:[.][^/.]+)?[.]js$/;
+  const entry = /\/core\/components\/awc-transfer-list(?:[.][^/.]+)?[.]js$/;
   try {
     await page.route(entry, route => route.fulfill({ status: 404, contentType: 'text/javascript', body: '' }));
     await page.goto('/md-transfer-list-experimental', { waitUntil: 'domcontentloaded' });
-    const wrapper = page.locator('awc-shell[data-awc-kind="md-transfer-list"]');
+    const wrapper = page.locator('awc-shell[data-awc-kind="awc-transfer-list"]');
     const failure = wrapper.locator('[data-awc-startup-failure]');
     await expect(failure).toBeVisible({ timeout: 30_000 });
     await page.unroute(entry);
     await failure.getByRole('button', { name: 'Retry' }).click();
     await expect(failure).toHaveCount(0);
     await expect(wrapper).toHaveAttribute('data-awc-ready', /\battached\b/, { timeout: 30_000 });
-    await expect(wrapper.locator('md-transfer-list')).toHaveJSProperty('value', ['beta']);
+    await expect(wrapper.locator('awc-transfer-list')).toHaveJSProperty('value', ['beta']);
   } finally { await page.close(); }
 });

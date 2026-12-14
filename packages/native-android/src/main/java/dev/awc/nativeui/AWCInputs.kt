@@ -19,30 +19,30 @@ import kotlin.math.roundToInt
 @Composable internal fun InputComponent(tag: String, p: Props, emit: EventSink, slot: Slot?, form: AWCFormState? = null) {
     val enabled = p.enabled()
     when(tag) {
-        "md-checkbox", "md-radio", "md-switch" -> {
-            val key = if(tag == "md-switch") "selected" else "checked"
+        "awc-checkbox", "awc-radio", "awc-switch" -> {
+            val key = if(tag == "awc-switch") "selected" else "checked"
             var checked by awcState(p[key]) { p.bool(key) }
             var indeterminate by awcState(listOf(p["indeterminate"], p["_awcFormReset"])) { p.bool("indeterminate") }
             val change: (Boolean) -> Unit = { value ->
                 checked = value; indeterminate = false
                 val detail = when(tag) {
-                    "md-switch" -> eventDetail("selected" to checked)
-                    "md-radio" -> eventDetail("checked" to checked, "value" to p["value"])
+                    "awc-switch" -> eventDetail("selected" to checked)
+                    "awc-radio" -> eventDetail("checked" to checked, "value" to p["value"])
                     else -> eventDetail("checked" to checked, "indeterminate" to false)
                 }
-                if(tag == "md-switch") emit("mdInput", detail)
+                if(tag == "awc-switch") emit("mdInput", detail)
                 emit("mdChange", detail)
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 when(tag) {
-                    "md-checkbox" -> TriStateCheckbox(state = if(indeterminate) androidx.compose.ui.state.ToggleableState.Indeterminate else if(checked) androidx.compose.ui.state.ToggleableState.On else androidx.compose.ui.state.ToggleableState.Off, onClick = { change(!checked) }, enabled = enabled)
-                    "md-radio" -> RadioButton(checked, onClick = { change(true) }, enabled = enabled)
+                    "awc-checkbox" -> TriStateCheckbox(state = if(indeterminate) androidx.compose.ui.state.ToggleableState.Indeterminate else if(checked) androidx.compose.ui.state.ToggleableState.On else androidx.compose.ui.state.ToggleableState.Off, onClick = { change(!checked) }, enabled = enabled)
+                    "awc-radio" -> RadioButton(checked, onClick = { change(true) }, enabled = enabled)
                     else -> Switch(checked, change, enabled = enabled)
                 }
                 Column(Modifier.padding(start = 8.dp)) { slot?.invoke(""); if(p.str("supportingText").isNotBlank()) Text(p.str("supportingText"), style = MaterialTheme.typography.bodySmall); if(p.bool("error")) Text(p.str("errorText"), color = MaterialTheme.colorScheme.error) }
             }
         }
-        "md-slider" -> {
+        "awc-slider" -> {
             val min = p.num("min"); val max = p.num("max", 100f).coerceAtLeast(min + .001f)
             val steps = ((max - min) / p.num("step", 1f).coerceAtLeast(.001f)).roundToInt().minus(1).coerceIn(0, 1000)
             if(p.bool("range")) {
@@ -56,7 +56,7 @@ import kotlin.math.roundToInt
                 }
             }
         }
-        "md-rating" -> {
+        "awc-rating" -> {
             val max = p.int("max", 5).coerceIn(1, 20)
             var value by awcState(p["value"]) { p.num("value", p.num("defaultValue")) }
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -68,8 +68,8 @@ import kotlin.math.roundToInt
                 if(p.bool("showValueLabel")) Text(value.toString())
             }
         }
-        "md-select", "md-multi-select", "md-autocomplete" -> SelectInput(tag, p, emit, slot)
-        "md-select-option" -> ListItem(headlineContent = { Text(p.label(p.str("value"))) }, supportingContent = { if(p.str("supportingText").isNotBlank()) Text(p.str("supportingText")) }, trailingContent = { if(p.bool("selected")) Glyph("check") }, modifier = Modifier.clickable(enabled = enabled) { emit("mdSelectOptionChange", mapOf("value" to p["value"], "selected" to true)) })
+        "awc-select", "awc-multi-select", "awc-autocomplete" -> SelectInput(tag, p, emit, slot)
+        "awc-select-option" -> ListItem(headlineContent = { Text(p.label(p.str("value"))) }, supportingContent = { if(p.str("supportingText").isNotBlank()) Text(p.str("supportingText")) }, trailingContent = { if(p.bool("selected")) Glyph("check") }, modifier = Modifier.clickable(enabled = enabled) { emit("mdSelectOptionChange", mapOf("value" to p["value"], "selected" to true)) })
         else -> TextInput(tag, p, emit, slot, form)
     }
 }
@@ -78,9 +78,9 @@ import kotlin.math.roundToInt
     var value by awcState(p["value"]) { p.str("value") }
     var visible by remember { mutableStateOf(false) }
     var focused by remember { mutableStateOf(false) }
-    val number = tag == "md-number-field"
-    val otp = tag == "md-otp-field"
-    val search = tag == "md-search"
+    val number = tag == "awc-number-field"
+    val otp = tag == "awc-otp-field"
+    val search = tag == "awc-search"
     val password = p.str("type") == "password" || (otp && p.bool("mask"))
     val enabled = p.enabled()
     fun commit(reason: String = "input-change") {
@@ -103,7 +103,7 @@ import kotlin.math.roundToInt
         if(number && next.isNotEmpty() && !next.matches(Regex("[-+]?[0-9]*[.]?[0-9]*"))) return
         value = next
         emit("mdInput", if(number) mapOf("value" to value.toDoubleOrNull(), "formattedValue" to value, "reason" to "input-change") else if(search) mapOf("value" to value) else value)
-        if(tag == "md-text-field") emit("mdSearch", value)
+        if(tag == "awc-text-field") emit("mdSearch", value)
         if(search) emit("mdSearch", mapOf("value" to value))
         if(otp) { emit("mdChange", value); if(value.length == p.int("length", 6)) emit("mdComplete", mapOf("value" to value)) }
     }
@@ -140,12 +140,12 @@ import kotlin.math.roundToInt
 }
 
 @Composable private fun SelectInput(tag: String, p: Props, emit: EventSink, slot: Slot?) {
-    val multiple = tag == "md-multi-select" || p.bool("multiple")
+    val multiple = tag == "awc-multi-select" || p.bool("multiple")
     val options = p.choices()
     var selected by awcState(p["value"]) { if(multiple) p.list("value").map { it.toString() } else listOf(p.str("value")).filter { it.isNotEmpty() } }
     var query by awcState(p["inputValue"]) { p.str("inputValue") }
     var open by awcState(p["open"]) { p.bool("open") }
-    val filter = p.bool("filterable") || tag == "md-autocomplete"
+    val filter = p.bool("filterable") || tag == "awc-autocomplete"
     val current = options.filter { it.value in selected }.joinToString { it.label }
     fun setOpen(next: Boolean) { if(open != next) { open = next; emit(if(next) "mdOpen" else "mdClose", null) } }
     fun change(next: List<String>) { selected = next; emit("mdChange", if(multiple) next else next.firstOrNull().orEmpty()) }
@@ -168,7 +168,7 @@ import kotlin.math.roundToInt
                         if(!multiple && option.value in selected) Glyph("check")
                     }
                 }
-                if(tag == "md-autocomplete" && p.bool("freeSolo") && query.isNotBlank() && options.none { it.value == query }) TextButton(onClick = { change(if(multiple) selected + query else listOf(query)); setOpen(false) }) { Text("Use “$query”") }
+                if(tag == "awc-autocomplete" && p.bool("freeSolo") && query.isNotBlank() && options.none { it.value == query }) TextButton(onClick = { change(if(multiple) selected + query else listOf(query)); setOpen(false) }) { Text("Use “$query”") }
                 slot?.invoke("")
             }
         }

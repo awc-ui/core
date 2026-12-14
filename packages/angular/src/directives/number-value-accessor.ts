@@ -5,7 +5,7 @@ import { ValueAccessor } from './ssr-value-accessor';
 
 @Directive({
   /* tslint:disable-next-line:directive-selector */
-  selector: 'md-rating, md-slider, md-number-field',
+  selector: 'awc-rating, awc-slider, awc-number-field',
   host: {
     '(mdChange)': 'handleChangeEvent($event.target.value)'
   },

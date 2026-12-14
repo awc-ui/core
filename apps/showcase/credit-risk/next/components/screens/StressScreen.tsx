@@ -66,16 +66,16 @@ export function StressScreen() {
       title={t('screen.stress.title')}
       subtitle={t('screen.stress.subtitle')}
       aside={
-        <md-segmented-button-set ref={selectorRef} aria-label={t('table.scenario')}>
+        <awc-segmented-button-set ref={selectorRef} aria-label={t('table.scenario')}>
           {scenarios.map((s) => (
-            <md-segmented-button
+            <awc-segmented-button
               key={s.id}
               value={s.id}
               label={t(s.nameKey)}
               selected={s.id === 'adverse' || undefined}
             />
           ))}
-        </md-segmented-button-set>
+        </awc-segmented-button-set>
       }
     >
       <Panel title={t(scenario.nameKey)} subtitle={describe(scenario.id)}>
@@ -185,60 +185,60 @@ export function StressScreen() {
         title={t('table.sector')}
         subtitle={`${t(scenario.nameKey)} · ${t('scenario.vsBaseline')}`}
       >
-        <md-table-container variant="outlined">
-          <md-table
+        <awc-table-container variant="outlined">
+          <awc-table
             label={t('screen.stress.title')}
             column-template={TABLES.stress.columns}
             min-width={TABLES.stress.minWidth}
             striped
           >
-            <md-table-head>
-              <md-table-row rowgroup="head">
-                <md-table-cell head scope="col">
+            <awc-table-head>
+              <awc-table-row rowgroup="head">
+                <awc-table-cell head scope="col">
                   {t('table.sector')}
-                </md-table-cell>
-                <md-table-cell head scope="col" numeric>
+                </awc-table-cell>
+                <awc-table-cell head scope="col" numeric>
                   {t('table.ead')}
-                </md-table-cell>
-                <md-table-cell head scope="col" numeric>
+                </awc-table-cell>
+                <awc-table-cell head scope="col" numeric>
                   {t('table.pd')}
-                </md-table-cell>
-                <md-table-cell head scope="col" numeric>
+                </awc-table-cell>
+                <awc-table-cell head scope="col" numeric>
                   {t('table.lgd')}
-                </md-table-cell>
-                <md-table-cell head scope="col" numeric>
+                </awc-table-cell>
+                <awc-table-cell head scope="col" numeric>
                   {t('table.expectedLoss')}
-                </md-table-cell>
-                <md-table-cell head scope="col" numeric>
+                </awc-table-cell>
+                <awc-table-cell head scope="col" numeric>
                   {t('table.elDelta')}
-                </md-table-cell>
-                <md-table-cell head scope="col" numeric>
+                </awc-table-cell>
+                <awc-table-cell head scope="col" numeric>
                   {t('table.rwa')}
-                </md-table-cell>
-                <md-table-cell head scope="col" numeric>
+                </awc-table-cell>
+                <awc-table-cell head scope="col" numeric>
                   {t('table.rwaDelta')}
-                </md-table-cell>
-              </md-table-row>
-            </md-table-head>
-            <md-table-body>
+                </awc-table-cell>
+              </awc-table-row>
+            </awc-table-head>
+            <awc-table-body>
               {scenario.bySector.map((row) => (
-                <md-table-row key={row.sectorId} value={row.sectorId}>
-                  <md-table-cell>
+                <awc-table-row key={row.sectorId} value={row.sectorId}>
+                  <awc-table-cell>
                     <Drill href={route.sector(row.sectorId)}>{t(`sector.${row.sectorId}`)}</Drill>
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     {t.formatCurrency(row.ead, { notation: 'compact' })}
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     {t.formatPercent(row.weightedAvgPd, { maximumFractionDigits: 2 })}
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     {t.formatPercent(row.weightedAvgLgd, { maximumFractionDigits: 1 })}
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     {t.formatCurrency(row.expectedLoss, { notation: 'compact' })}
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <span
                       style={{
                         color: row.expectedLossDelta > 0 ? 'var(--md-sys-color-error)' : undefined,
@@ -248,11 +248,11 @@ export function StressScreen() {
                         ? t('common.na')
                         : t.formatCurrency(row.expectedLossDelta, { notation: 'compact' })}
                     </span>
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     {t.formatCurrency(row.rwa, { notation: 'compact' })}
-                  </md-table-cell>
-                  <md-table-cell numeric>
+                  </awc-table-cell>
+                  <awc-table-cell numeric>
                     <span
                       style={{
                         color: row.rwaDelta > 0 ? 'var(--md-sys-color-warning)' : undefined,
@@ -262,12 +262,12 @@ export function StressScreen() {
                         ? t('common.na')
                         : t.formatCurrency(row.rwaDelta, { notation: 'compact' })}
                     </span>
-                  </md-table-cell>
-                </md-table-row>
+                  </awc-table-cell>
+                </awc-table-row>
               ))}
-            </md-table-body>
-          </md-table>
-        </md-table-container>
+            </awc-table-body>
+          </awc-table>
+        </awc-table-container>
       </Panel>
     </Screen>
   );

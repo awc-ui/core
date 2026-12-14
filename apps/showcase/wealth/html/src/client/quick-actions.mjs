@@ -12,7 +12,7 @@
  *
  * The FAB and the menu wire themselves together by `anchor` id — opening,
  * `aria-expanded` and the icon morph are all the components' own. What the
- * page cannot know is where a menu item should GO: `md-fab-menu-item` has no
+ * page cannot know is where a menu item should GO: `awc-fab-menu-item` has no
  * `value` prop, so the build stamped each target on `data-path`, already
  * localized, and a click is a full page load — which is this build's routing.
  * The menu closes itself and returns focus to the FAB; calling `close()` from
@@ -36,10 +36,10 @@ export function enhanceQuickActions(root = document) {
 
       // Fresh clones each mount, so the listener binds each time and dies with
       // the elements — nothing to unbind on unmount.
-      const menu = mounted.find((node) => node.tagName === 'MD-FAB-MENU');
+      const menu = mounted.find((node) => node.tagName === 'AWC-FAB-MENU');
       menu?.addEventListener('mdClick', (event) => {
         // mdClick carries no detail — the pressed row is the (composed,
-        // retargeted) event.target, the md-fab-menu-item host.
+        // retargeted) event.target, the awc-fab-menu-item host.
         const path = event.target?.dataset?.path;
         if (path) window.location.assign(path);
       });

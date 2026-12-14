@@ -28,7 +28,7 @@ export const reportDirectories = [
 export function reportDirectoryDescriptor(directory) {
   const fixed = reportDirectories.find(item => item.directory === directory);
   if (fixed) return fixed;
-  const scoped = /^(packages\/core\/coverage-e2e|apps\/test-react\/coverage-native)\/scopes\/(all|md-[a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(directory || '');
+  const scoped = /^(packages\/core\/coverage-e2e|apps\/test-react\/coverage-native)\/scopes\/(all|awc-[a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(directory || '');
   return scoped ? { ...reportDirectories.find(item => item.directory === scoped[1]), directory, scopeId: scoped[2] } : null;
 }
 
@@ -52,7 +52,7 @@ export const scopedReportDirectories = ['packages/core/coverage-e2e/scopes', 'ap
 
 /** Only durable runner-owned scope paths can be read or linked as evidence. */
 export function scopedReportDescriptor(relative) {
-  const match = /^(packages\/core\/coverage-e2e|apps\/test-react\/coverage-native)\/scopes\/(all|md-[a-z0-9]+(?:-[a-z0-9]+)*)\/(run\.json|run-evidence\.json|results\.json|lcov\.info|coverage-final\.json|coverage-summary\.json)$/.exec(relative || '');
+  const match = /^(packages\/core\/coverage-e2e|apps\/test-react\/coverage-native)\/scopes\/(all|awc-[a-z0-9]+(?:-[a-z0-9]+)*)\/(run\.json|run-evidence\.json|results\.json|lcov\.info|coverage-final\.json|coverage-summary\.json)$/.exec(relative || '');
   if (!match) return null;
   const [, directory, scopeId, name] = match;
   const core = directory.startsWith('packages/');
@@ -102,7 +102,7 @@ export function reportSourcePath(value, base = 'packages/core') {
 
 function componentSource(value, tags) {
   const file = reportSourcePath(value);
-  const tag = /^packages\/core\/src\/components\/(md-[a-z0-9-]+)\/.+\.tsx?$/.exec(file || '')?.[1];
+  const tag = /^packages\/core\/src\/components\/(awc-[a-z0-9-]+)\/.+\.tsx?$/.exec(file || '')?.[1];
   return tag && tags.has(tag) && !/\.(?:spec|e2e|d)\.tsx?$/.test(file)
     && !/(?:^|\/)(?:test-utils|test-fixtures|__tests__|__fixtures__)\//.test(file) ? { file, tag } : null;
 }

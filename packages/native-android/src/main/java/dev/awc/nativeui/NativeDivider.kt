@@ -55,11 +55,11 @@ internal fun NativeDivider(properties: Map<String, AWCValue>) {
         modifier = Modifier.semantics {
             contentDescription = "Separator"
             stateDescription = if (m.vertical) "Vertical" else "Horizontal"
-        }.inspectAWCNode(inspection, "", "md-divider",
+        }.inspectAWCNode(inspection, "", "awc-divider",
             AWCInspectionMetrics(padding = AWCInspectionInsets(), margin = AWCInspectionInsets(),
                 border = AWCInspectionInsets(), display = "Compose Layout", direction = direction)),
         content = {
-            Box(Modifier.background(color).inspectAWCNode(inspection, "divider", "md-divider ::part(divider)",
+            Box(Modifier.background(color).inspectAWCNode(inspection, "divider", "awc-divider ::part(divider)",
                 AWCInspectionMetrics(margin = margin, display = "Compose Box", direction = direction)))
         }
     ) { measurables, constraints ->

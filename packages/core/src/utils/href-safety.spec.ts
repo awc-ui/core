@@ -1,10 +1,10 @@
 import { newSpecPage } from '@stencil/core/testing';
-import { MdButton } from '../components/md-button/md-button';
-import { MdIconButton } from '../components/md-icon-button/md-icon-button';
-import { MdNavigationTab } from '../components/md-navigation-tab/md-navigation-tab';
-import { MdListItem } from '../components/md-list-item/md-list-item';
-import { MdNavigationRailTab } from '../components/md-navigation-rail-tab/md-navigation-rail-tab';
-import { MdBreadcrumbItem } from '../components/md-breadcrumb-item/md-breadcrumb-item';
+import { MdButton } from '../components/awc-button/awc-button';
+import { MdIconButton } from '../components/awc-icon-button/awc-icon-button';
+import { MdNavigationTab } from '../components/awc-navigation-tab/awc-navigation-tab';
+import { MdListItem } from '../components/awc-list-item/awc-list-item';
+import { MdNavigationRailTab } from '../components/awc-navigation-rail-tab/awc-navigation-rail-tab';
+import { MdBreadcrumbItem } from '../components/awc-breadcrumb-item/awc-breadcrumb-item';
 
 /**
  * Cross-component contract for the `href` prop.
@@ -35,27 +35,27 @@ async function renderWithOpenSpy(tag: string, component: unknown, attrs: string)
   return { page, openSpy };
 }
 
-/* Components that still navigate imperatively. md-button left this group when
+/* Components that still navigate imperatively. awc-button left this group when
    it started rendering a real <a> — see the anchor contract below. The other
    two have the same defect and should follow; until they do, their security
    contract is still the window.open one. */
 const NAVIGATING_COMPONENTS: Array<[string, unknown]> = [
-  ['md-icon-button', MdIconButton],
+  ['awc-icon-button', MdIconButton],
 ];
 
 describe('href safety contract', () => {
-  /* md-button renders a REAL <a> rather than calling window.open, so its half
+  /* awc-button renders a REAL <a> rather than calling window.open, so its half
      of this contract is asserted on the rendered anchor. The security
      properties are identical and must both hold: an unsafe URL produces no
      link at all, and a link opening a new browsing context severs the opener.
      Asserting on markup rather than a spy is also stronger here — it is what
      the browser actually acts on for middle-click and cmd-click, which never
      reach a JS handler. */
-  describe('md-button renders a real anchor', () => {
+  describe('awc-button renders a real anchor', () => {
     async function renderButton(attrs: string) {
       const page = await newSpecPage({
         components: [MdButton as never],
-        html: `<md-button ${attrs}>Go</md-button>`,
+        html: `<awc-button ${attrs}>Go</awc-button>`,
       });
       return page.root?.shadowRoot?.querySelector('a.md-button__anchor') ?? null;
     }
@@ -115,10 +115,10 @@ describe('href safety contract', () => {
   });
 
   describe('components that render an anchor', () => {
-    it.each(['_blank', 'preview'])('md-navigation-tab severs the opener for %s', async target => {
+    it.each(['_blank', 'preview'])('awc-navigation-tab severs the opener for %s', async target => {
       const page = await newSpecPage({
         components: [MdNavigationTab],
-        html: `<md-navigation-tab href="${SAFE}" target="${target}">Destination</md-navigation-tab>`,
+        html: `<awc-navigation-tab href="${SAFE}" target="${target}">Destination</awc-navigation-tab>`,
       });
       const anchor = page.root?.shadowRoot?.querySelector('a');
       expect(anchor?.getAttribute('href')).toBe(SAFE);
@@ -126,18 +126,18 @@ describe('href safety contract', () => {
       expect(anchor?.getAttribute('rel')).toBe('noopener noreferrer');
     });
 
-    it('md-navigation-tab renders no anchor for an unsafe href', async () => {
+    it('awc-navigation-tab renders no anchor for an unsafe href', async () => {
       const page = await newSpecPage({
         components: [MdNavigationTab],
-        html: `<md-navigation-tab href="${HOSTILE}">Destination</md-navigation-tab>`,
+        html: `<awc-navigation-tab href="${HOSTILE}">Destination</awc-navigation-tab>`,
       });
       expect(page.root?.shadowRoot?.querySelector('a')).toBeNull();
     });
 
-    it('md-list-item drops a hostile href and keeps the row inert', async () => {
+    it('awc-list-item drops a hostile href and keeps the row inert', async () => {
       const page = await newSpecPage({
         components: [MdListItem],
-        html: `<md-list-item type="link" href="${HOSTILE}">Row</md-list-item>`,
+        html: `<awc-list-item type="link" href="${HOSTILE}">Row</awc-list-item>`,
       });
 
       const anchor = page.root?.shadowRoot?.querySelector('a');
@@ -145,10 +145,10 @@ describe('href safety contract', () => {
       expect(anchor?.getAttribute('href')).toBeNull();
     });
 
-    it('md-list-item severs the opener on a targeted safe href', async () => {
+    it('awc-list-item severs the opener on a targeted safe href', async () => {
       const page = await newSpecPage({
         components: [MdListItem],
-        html: `<md-list-item type="link" href="${SAFE}" target="_blank">Row</md-list-item>`,
+        html: `<awc-list-item type="link" href="${SAFE}" target="_blank">Row</awc-list-item>`,
       });
 
       const anchor = page.root?.shadowRoot?.querySelector('a');
@@ -156,20 +156,20 @@ describe('href safety contract', () => {
       expect(anchor?.getAttribute('rel')).toBe('noopener noreferrer');
     });
 
-    it('md-navigation-rail-tab drops a hostile href and stops claiming to be a link', async () => {
+    it('awc-navigation-rail-tab drops a hostile href and stops claiming to be a link', async () => {
       const page = await newSpecPage({
         components: [MdNavigationRailTab],
-        html: `<md-navigation-rail-tab href="${HOSTILE}" label="Home"></md-navigation-rail-tab>`,
+        html: `<awc-navigation-rail-tab href="${HOSTILE}" label="Home"></awc-navigation-rail-tab>`,
       });
 
       expect(page.root?.shadowRoot?.querySelector('a')).toBeNull();
       expect(page.root?.getAttribute('role')).not.toBe('link');
     });
 
-    it('md-navigation-rail-tab keeps a safe href with opener severing', async () => {
+    it('awc-navigation-rail-tab keeps a safe href with opener severing', async () => {
       const page = await newSpecPage({
         components: [MdNavigationRailTab],
-        html: `<md-navigation-rail-tab href="${SAFE}" target="_blank" label="Home"></md-navigation-rail-tab>`,
+        html: `<awc-navigation-rail-tab href="${SAFE}" target="_blank" label="Home"></awc-navigation-rail-tab>`,
       });
 
       const anchor = page.root?.shadowRoot?.querySelector('a');
@@ -177,20 +177,20 @@ describe('href safety contract', () => {
       expect(anchor?.getAttribute('rel')).toBe('noopener noreferrer');
     });
 
-    it('md-breadcrumb-item drops a hostile href', async () => {
+    it('awc-breadcrumb-item drops a hostile href', async () => {
       const page = await newSpecPage({
         components: [MdBreadcrumbItem],
-        html: `<md-breadcrumb-item href="${HOSTILE}">Crumb</md-breadcrumb-item>`,
+        html: `<awc-breadcrumb-item href="${HOSTILE}">Crumb</awc-breadcrumb-item>`,
       });
 
       const anchor = page.root?.shadowRoot?.querySelector('a');
       expect(anchor?.getAttribute('href')).toBeNull();
     });
 
-    it('md-breadcrumb-item defaults rel on a targeted link but lets the consumer override', async () => {
+    it('awc-breadcrumb-item defaults rel on a targeted link but lets the consumer override', async () => {
       const withDefault = await newSpecPage({
         components: [MdBreadcrumbItem],
-        html: `<md-breadcrumb-item href="${SAFE}" target="_blank">Crumb</md-breadcrumb-item>`,
+        html: `<awc-breadcrumb-item href="${SAFE}" target="_blank">Crumb</awc-breadcrumb-item>`,
       });
       expect(withDefault.root?.shadowRoot?.querySelector('a')?.getAttribute('rel')).toBe(
         'noopener noreferrer',
@@ -198,7 +198,7 @@ describe('href safety contract', () => {
 
       const withOverride = await newSpecPage({
         components: [MdBreadcrumbItem],
-        html: `<md-breadcrumb-item href="${SAFE}" target="_blank" rel="nofollow">Crumb</md-breadcrumb-item>`,
+        html: `<awc-breadcrumb-item href="${SAFE}" target="_blank" rel="nofollow">Crumb</awc-breadcrumb-item>`,
       });
       expect(withOverride.root?.shadowRoot?.querySelector('a')?.getAttribute('rel')).toBe(
         'nofollow',

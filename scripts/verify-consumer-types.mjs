@@ -26,7 +26,7 @@ try {
   for(const name of Object.keys(typesPkg.dependencies??{})) await cp(dirname(typesRequire.resolve(`${name}/package.json`)),join(scratch,'node_modules',name),{recursive:true});
 
   const installed=join(scratch,'node_modules/@awc-ui/core');
-  const tags=(await readdir(join(installed,'dist/components'))).filter(n=>/^md-.*\.d\.ts$/.test(n)).map(n=>n.slice(0,-5));
+  const tags=(await readdir(join(installed,'dist/components'))).filter(n=>/^awc-.*\.d\.ts$/.test(n)).map(n=>n.slice(0,-5));
   const imports=[
     "import type { Components, NodeInput } from '@awc-ui/core';",
     "import { defineCustomElements } from '@awc-ui/core/loader';",
@@ -38,10 +38,10 @@ try {
     "// @ts-expect-error hydration roots must be DOM parent nodes",
     "preserveSsrClasses(123);",
     "import '@awc-ui/core/define';",
-    "const variant: Components.MdButton['variant'] = 'filled';",
+    "const variant: Components.AwcButton['variant'] = 'filled';",
     "const nodes: NodeInput = [{ id: 'root', name: 'Root' }];",
     "// @ts-expect-error invalid button variants must remain rejected",
-    "const invalidVariant: Components.MdButton['variant'] = 'invalid';",
+    "const invalidVariant: Components.AwcButton['variant'] = 'invalid';",
     "// @ts-expect-error organization chart nodes require an id",
     "const invalidNodes: NodeInput = [{ name: 'Missing ID' }];",
   ];
@@ -62,7 +62,7 @@ try {
     console.log(`${name}: ${tags.length} components × 4 import paths, public types, loader, SSR and negative assertions passed`);
   }
   const cjs=join(scratch,'consumer.cts');
-  await writeFile(cjs,"import core = require('@awc-ui/core');\nimport loader = require('@awc-ui/core/loader');\nimport hydrate = require('@awc-ui/core/hydrate');\nconst variant: core.Components.MdButton['variant'] = 'filled';\n");
+  await writeFile(cjs,"import core = require('@awc-ui/core');\nimport loader = require('@awc-ui/core/loader');\nimport hydrate = require('@awc-ui/core/hydrate');\nconst variant: core.Components.AwcButton['variant'] = 'filled';\n");
   const program=ts.createProgram([cjs],{module:ts.ModuleKind.NodeNext,moduleResolution:ts.ModuleResolutionKind.NodeNext,target:ts.ScriptTarget.ES2022,noEmit:true,strict:true,skipLibCheck:false,types:['node'],typeRoots:[join(scratch,'node_modules/@types')]});
   const diagnostics=ts.getPreEmitDiagnostics(program);
   if(diagnostics.length)throw new Error(ts.formatDiagnosticsWithColorAndContext(diagnostics,{getCanonicalFileName:f=>f,getCurrentDirectory:()=>scratch,getNewLine:()=> '\n'}));

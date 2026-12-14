@@ -9,11 +9,11 @@ test('init previews without writes, copies hidden config, and refuses overwrites
   const dir=await mkdtemp(join(tmpdir(),'awc-init-'));
   try {
     const template=join(dir,'package/bin/templates/html');await mkdir(template,{recursive:true});
-    await writeFile(join(template,'index.html'),'<md-button>OK</md-button>');await writeFile(join(template,'_gitignore'),'node_modules\n');
+    await writeFile(join(template,'index.html'),'<awc-button>OK</awc-button>');await writeFile(join(template,'_gitignore'),'node_modules\n');
     const opts={packageRoot:join(dir,'package'),cwd:dir,directory:'app',framework:'html'};
     const preview=await initProject({...opts,dryRun:true});assert.equal(preview.files.length,2);assert(!(await readdir(dir)).includes('app'));
     await initProject(opts);assert.equal(await readFile(join(dir,'app/.gitignore'),'utf8'),'node_modules\n');
-    await assert.rejects(initProject(opts),/not empty/);assert.equal(await readFile(join(dir,'app/index.html'),'utf8'),'<md-button>OK</md-button>');
+    await assert.rejects(initProject(opts),/not empty/);assert.equal(await readFile(join(dir,'app/index.html'),'utf8'),'<awc-button>OK</awc-button>');
   } finally {await rm(dir,{recursive:true,force:true});}
 });
 test('doctor catches missing installation and detects SSR before its underlying framework',async()=>{

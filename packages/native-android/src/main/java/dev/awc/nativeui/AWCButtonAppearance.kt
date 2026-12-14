@@ -7,7 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 
 /**
- * Shared native md-button appearance. Colors are #RRGGBB or #RRGGBBAA; dimensions are dp
+ * Shared native awc-button appearance. Colors are #RRGGBB or #RRGGBBAA; dimensions are dp
  * (typography is sp). Null or invalid fields inherit the surrounding scope.
  * Numeric fields use Double for the same JSON-shaped API as generated props.
  */

@@ -122,7 +122,7 @@ const config: StorybookConfig = {
     // output. Ignore the dist root during file-watch to avoid HMR fetching a half-
     // written loader, but allow Vite to re-fetch component entry chunks once the
     // *.entry.js files settle — otherwise Storybook keeps serving a stale pre-
-    // bundled md-list-item (with old ResizeObserver / md-tooltip truncation code)
+    // bundled awc-list-item (with old ResizeObserver / awc-tooltip truncation code)
     // long after Stencil has rebuilt.
     config.server ??= {};
     config.server.watch ??= {};

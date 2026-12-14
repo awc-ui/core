@@ -66,12 +66,12 @@
 
 <Screen title={$t('banking.screen.home.title')} subtitle={$t('banking.screen.home.subtitle')}>
   <svelte:fragment slot="aside">
-    <md-button variant="tonal" size="sm" icon="currency_exchange" href={withBase(route.exchange())}>
+    <awc-button variant="tonal" size="sm" icon="currency_exchange" href={withBase(route.exchange())}>
       {$t('banking.action.exchange')}
-    </md-button>
-    <md-button variant="text" size="sm" icon="receipt_long" href={withBase(route.transactions())}>
+    </awc-button>
+    <awc-button variant="text" size="sm" icon="receipt_long" href={withBase(route.transactions())}>
       {$t('banking.action.statement')}
-    </md-button>
+    </awc-button>
   </svelte:fragment>
 
   <section class="kpi-grid">
@@ -102,9 +102,9 @@
     >
       <svelte:fragment slot="actions"><Count value={totals.accountCount} /></svelte:fragment>
 
-      <md-list label={$t('banking.panel.accounts')} interaction-mode="navigation" list-style="segmented">
+      <awc-list label={$t('banking.panel.accounts')} interaction-mode="navigation" list-style="segmented">
         {#each summaries as { account, transactionCount } (account.id)}
-          <md-list-item
+          <awc-list-item
             type="link"
             href={withBase(route.account(account.id))}
             headline={account.nickname}
@@ -121,9 +121,9 @@
                 <span class="muted"><Money value={account.balanceEur} compact /></span>
               {/if}
             </span>
-          </md-list-item>
+          </awc-list-item>
         {/each}
-      </md-list>
+      </awc-list>
 
       <!-- The vault's progress, under the list it belongs to rather than as a
            sixth row — the same account, shown a second way. -->
@@ -147,12 +147,12 @@
       title={$t('banking.panel.balanceTrend')}
       subtitle={$t('banking.common.showing', { shown: history.points.length, total: curve.length })}
     >
-      <svelte:fragment slot="actions"><md-button-group variant="connected" selection-mode="single-select" required aria-label={copy.period} size="sm" on:mdSelectionChange={changeWindow}>
-        {#each BALANCE_WINDOWS as value}<md-button value={String(value)} selected={window === value} aria-pressed={window === value}>{$t.formatNumber(value)} {copy.months}</md-button>{/each}
-      </md-button-group></svelte:fragment>
+      <svelte:fragment slot="actions"><awc-button-group variant="connected" selection-mode="single-select" required aria-label={copy.period} size="sm" on:mdSelectionChange={changeWindow}>
+        {#each BALANCE_WINDOWS as value}<awc-button value={String(value)} selected={window === value} aria-pressed={window === value}>{$t.formatNumber(value)} {copy.months}</awc-button>{/each}
+      </awc-button-group></svelte:fragment>
       <div class="overview-window" aria-live="polite"><span class="muted">{copy.change}</span><strong><Signed value={history.change} /></strong></div>
       <Chart
-        tag="md-area-chart"
+        tag="awc-area-chart"
         class="chart-md"
         series={[{ id: 'balance', label: $t('banking.kpi.balance'), data: history.points.map((p) => p.balanceEur) }]}
         xAxis={{ data: history.points.map((p) => $t.formatDate(`${p.month}-01`, 'monthYear')), scale: 'category' }}
@@ -167,9 +167,9 @@
   <div class="grid-2">
     <Panel title={$t('banking.panel.spending')} subtitle={$t('banking.common.thisMonth')}>
       <svelte:fragment slot="actions">
-        <md-button variant="text" size="sm" href={withBase(route.analytics())}>
+        <awc-button variant="text" size="sm" href={withBase(route.analytics())}>
           {$t('banking.action.viewAll')}
-        </md-button>
+        </awc-button>
       </svelte:fragment>
 
       <dl class="dl">
@@ -202,41 +202,41 @@
 
     <Panel title={$t('banking.panel.upcoming')} subtitle={$t('banking.kpi.subscriptions')}>
       <svelte:fragment slot="actions"><Count value={totals.activeSubscriptionCount} /></svelte:fragment>
-      <md-list label={$t('banking.panel.upcoming')} interaction-mode="multi-action" list-style="segmented">
+      <awc-list label={$t('banking.panel.upcoming')} interaction-mode="multi-action" list-style="segmented">
         {#each charges as charge (charge.subscriptionId)}
-          <md-list-item headline={charge.name} overline={$t(charge.cadenceKey)} lines="2">
-            <span slot="leading"><md-avatar initials={charge.initials} size="small"></md-avatar></span>
+          <awc-list-item headline={charge.name} overline={$t(charge.cadenceKey)} lines="2">
+            <span slot="leading"><awc-avatar initials={charge.initials} size="small"></awc-avatar></span>
             <span slot="trailing" class="account-row__figures">
               <Money value={charge.amountEur} />
               <span class="muted"><DateText value={charge.nextChargeDate} /></span>
             </span>
-          </md-list-item>
+          </awc-list-item>
         {/each}
-      </md-list>
+      </awc-list>
     </Panel>
   </div>
 
   <div class="grid-2">
     <Panel title={$t('banking.panel.recent')}>
       <svelte:fragment slot="actions">
-        <md-button variant="text" size="sm" href={withBase(route.transactions())}>
+        <awc-button variant="text" size="sm" href={withBase(route.transactions())}>
           {$t('banking.action.viewAll')}
-        </md-button>
+        </awc-button>
       </svelte:fragment>
-      <md-list label={$t('banking.panel.recent')} interaction-mode="multi-action" list-style="segmented">
+      <awc-list label={$t('banking.panel.recent')} interaction-mode="multi-action" list-style="segmented">
         {#each recent as txn (txn.id)}<StatementRow {txn} />{/each}
-      </md-list>
+      </awc-list>
     </Panel>
 
     <Panel title={$t('banking.panel.cards')}>
       <svelte:fragment slot="actions">
-        <md-button variant="text" size="sm" href={withBase(route.cards())}>
+        <awc-button variant="text" size="sm" href={withBase(route.cards())}>
           {$t('banking.action.viewAll')}
-        </md-button>
+        </awc-button>
       </svelte:fragment>
-      <md-list label={$t('banking.panel.cards')} interaction-mode="navigation" list-style="segmented">
+      <awc-list label={$t('banking.panel.cards')} interaction-mode="navigation" list-style="segmented">
         {#each cards as card (card.id)}
-          <md-list-item
+          <awc-list-item
             type="link"
             href={withBase(route.cards())}
             headline={card.label}
@@ -250,9 +250,9 @@
             <span slot="trailing">
               <StateChip labelKey={card.stateKey} color={cardStateColor[card.state]} />
             </span>
-          </md-list-item>
+          </awc-list-item>
         {/each}
-      </md-list>
+      </awc-list>
     </Panel>
   </div>
 </Screen>

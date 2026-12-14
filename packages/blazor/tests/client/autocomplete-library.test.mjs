@@ -5,7 +5,7 @@ import { JSDOM } from "jsdom";
 import { loadModules } from "./support/bundle.mjs";
 
 const { createAutocompleteLibrary } = await loadModules(["./client/src/autocomplete-library.ts"]);
-const tag = "md-autocomplete";
+const tag = "awc-autocomplete";
 const control = "a".repeat(32);
 const channel = "b".repeat(32);
 const kind = {
@@ -46,7 +46,7 @@ function fixture(t, receiveMessage = () => null) {
     async setCustomValidity(message) { calls.push(["setCustomValidity", message]); }
   });
   const host = window.document.querySelector(tag);
-  const field = window.document.createElement("md-text-field");
+  const field = window.document.createElement("awc-text-field");
   field.setAttribute("part", "field");
   host.attachShadow({ mode: "open" }).append(field);
   const editor = field.attachShadow({ mode: "open" });

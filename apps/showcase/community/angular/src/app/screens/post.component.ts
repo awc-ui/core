@@ -45,7 +45,7 @@ import { ShowcaseComponent } from '../lib/screen.base';
           <aside class="columns__rail"><awc-right-rail></awc-right-rail></aside>
         </div>
 
-        <awc-snackbar [message]="message" [onClose]="close"></awc-snackbar>
+        <awc-showcase-snackbar [message]="message" [onClose]="close"></awc-showcase-snackbar>
       </awc-screen>
     }
   `,

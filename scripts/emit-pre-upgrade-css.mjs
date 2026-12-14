@@ -4,7 +4,7 @@
  *
  * WHAT THIS SOLVES. The lazy `dist` output defines every tag at bootstrap and
  * only then fetches each component's chunk, so there is a window in which an
- * `md-*` element exists with NONE of its shadow CSS — no size, no display. A
+ * `awc-*` element exists with NONE of its shadow CSS — no size, no display. A
  * component that occupies layout (a rail, a bar, a toolbar) is a 0-size inline
  * box for that window, and everything around it jumps when its chunk lands.
  * Consumers were closing this by hand-copying each component's private `--_*`
@@ -65,7 +65,7 @@ const OUT = join(ROOT, 'packages/core/dist/md3/pre-upgrade.css');
  * `--md-*` property. The generator reads the component's own CSS; nothing
  * here states a number.
  */
-const GENERATED = ['md-navigation-rail'];
+const GENERATED = ['awc-navigation-rail'];
 
 /** Size properties worth flooring, and the `min-*` form each is emitted as. */
 const SIZE_PROPS = {
@@ -163,14 +163,14 @@ function generateRule(tag) {
  */
 const CURATED = [
   {
-    tag: 'md-toolbar',
+    tag: 'awc-toolbar',
     why:
       'the height token is declared on the bare :host but CONSUMED in the variant ' +
       'blocks. Both variants share the height; they differ in WIDTH, so the display ' +
       'split below is what varies. An author-written variant attribute is in the ' +
       'light DOM pre-upgrade; the docked default is not, so bare-tag means docked.',
-    selector: "md-toolbar:not(.hydrated):not([variant='floating'])",
-    sourceFile: 'md-toolbar/md-toolbar.css',
+    selector: "awc-toolbar:not(.hydrated):not([variant='floating'])",
+    sourceFile: 'awc-toolbar/awc-toolbar.css',
     sourceMustContain:
       '--_height: var(--md-toolbar-container-height, max(48px, calc(64px + var(--md-sys-density-scale, 0) * 4px)))',
     decls: [
@@ -179,12 +179,12 @@ const CURATED = [
     ],
   },
   {
-    tag: 'md-toolbar',
+    tag: 'awc-toolbar',
     why:
       'the floating variant is an inline pill — same height floor, but ' +
       'inline-block so an un-upgraded pill does not stretch across its row',
-    selector: "md-toolbar[variant='floating']:not(.hydrated)",
-    sourceFile: 'md-toolbar/md-toolbar.css',
+    selector: "awc-toolbar[variant='floating']:not(.hydrated)",
+    sourceFile: 'awc-toolbar/awc-toolbar.css',
     sourceMustContain:
       '--_height: var(--md-toolbar-container-height, max(48px, calc(64px + var(--md-sys-density-scale, 0) * 4px)))',
     decls: [
@@ -193,9 +193,9 @@ const CURATED = [
     ],
   },
   {
-    tag: 'md-app-bar',
+    tag: 'awc-app-bar',
     why: 'host height is the sum of inner rows; --_row-height lives on .md-app-bar__row',
-    sourceFile: 'md-app-bar/md-app-bar.css',
+    sourceFile: 'awc-app-bar/awc-app-bar.css',
     sourceMustContain:
       '--_row-height: var(--md-app-bar-row-height, max(48px, calc(64px + var(--md-sys-density-scale, 0) * 4px)))',
     decls: [
@@ -204,9 +204,9 @@ const CURATED = [
     ],
   },
   {
-    tag: 'md-navigation-bar',
+    tag: 'awc-navigation-bar',
     why: 'height lives on the inner .md-navigation-bar__container; the token is public on :host',
-    sourceFile: 'md-navigation-bar/md-navigation-bar.css',
+    sourceFile: 'awc-navigation-bar/awc-navigation-bar.css',
     sourceMustContain:
       'min-block-size: max(48px, calc(var(--_container-height) + var(--md-sys-density-scale, 0) * 4px))',
     decls: [
@@ -215,9 +215,9 @@ const CURATED = [
     ],
   },
   {
-    tag: 'md-fab',
-    why: 'md-fab publishes no container-size property; expression mirrors :host(.md-fab--standard)',
-    sourceFile: 'md-fab/md-fab.css',
+    tag: 'awc-fab',
+    why: 'awc-fab publishes no container-size property; expression mirrors :host(.md-fab--standard)',
+    sourceFile: 'awc-fab/awc-fab.css',
     sourceMustContain: 'max(40px, calc(56px + var(--md-sys-density-scale, 0) * 4px))',
     decls: [
       'display: inline-block',

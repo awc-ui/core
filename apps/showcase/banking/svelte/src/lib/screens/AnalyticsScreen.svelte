@@ -87,7 +87,7 @@
         the data table carries the full set, and every figure is listed below.
       -->
       <Chart
-        tag="md-pie-chart"
+        tag="awc-pie-chart"
         class="chart-md"
         data={ring.map((slice) => ({ id: slice.id, label: $t(slice.labelKey), value: slice.value }))}
         valueFormatter={(v) => $t.formatCurrency(v ?? 0, { notation: 'compact' })}
@@ -108,7 +108,7 @@
            different quantities, and a net bar hides a month where both
            doubled. -->
       <Chart
-        tag="md-bar-chart"
+        tag="awc-bar-chart"
         class="chart-md"
         series={[
           { id: 'in', label: $t('banking.kpi.income'), data: flow.map((p) => p.inEur) },
@@ -126,19 +126,19 @@
   <Panel title={$t('banking.panel.budgets')} subtitle={$t('banking.common.thisMonth')}>
     <svelte:fragment slot="actions">
       {#if totals.budgetOverCount > 0}
-        <md-chip
+        <awc-chip
           variant="assist"
           appearance="outlined"
           color="error"
           label={String(totals.budgetOverCount)}
           icon="warning"
-        ></md-chip>
+        ></awc-chip>
       {/if}
     </svelte:fragment>
 
     <div class="grid-2">
       {#each budgets as budget (budget.category)}
-        <md-card variant="outlined" full-width class="surface-card">
+        <awc-card variant="outlined" full-width class="surface-card">
           <div class="budget-row">
             <div class="budget-row__head">
               <StateChip
@@ -165,7 +165,7 @@
               height="34px"
             />
           </div>
-        </md-card>
+        </awc-card>
       {/each}
     </div>
 
@@ -188,19 +188,19 @@
     {#if merchants.length === 0}
       <EmptyState message={$t('banking.empty.transactions')} />
     {:else}
-      <md-list label={$t('banking.panel.byMerchant')} interaction-mode="multi-action" list-style="segmented">
+      <awc-list label={$t('banking.panel.byMerchant')} interaction-mode="multi-action" list-style="segmented">
         {#each merchants as merchant (merchant.merchantId)}
-          <md-list-item
+          <awc-list-item
             headline={merchant.name}
             overline={$t(merchant.categoryKey)}
             supporting-text={$t('banking.common.visits', { count: merchant.transactionCount })}
             lines="3"
           >
-            <span slot="leading"><md-avatar initials={merchant.initials} size="small"></md-avatar></span>
+            <span slot="leading"><awc-avatar initials={merchant.initials} size="small"></awc-avatar></span>
             <span slot="trailing"><Money value={merchant.amountEur} /></span>
-          </md-list-item>
+          </awc-list-item>
         {/each}
-      </md-list>
+      </awc-list>
     {/if}
   </Panel>
 </Screen>

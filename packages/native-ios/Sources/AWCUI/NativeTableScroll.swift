@@ -5,7 +5,7 @@ import AppKit
 import UIKit
 #endif
 
-/// Programmatic access to an md-table scrollport (the container's or a frozen table body): scroll to logical
+/// Programmatic access to an awc-table scrollport (the container's or a frozen table body): scroll to logical
 /// offsets (inline-start = 0, so RTL is handled here) like setting `scrollLeft` / `scrollTop`.
 public final class AWCTableScrollController {
     #if canImport(AppKit)
@@ -59,7 +59,7 @@ public final class AWCTableScrollController {
 }
 #if canImport(AppKit)
 public extension AWCTableScrollController {
-    /// md-table-container scrolls 40 px on ArrowLeft / ArrowRight that the focused control does not use (the browser's default
+    /// awc-table-container scrolls 40 px on ArrowLeft / ArrowRight that the focused control does not use (the browser's default
     /// action), through an NSApplication local event monitor. A host that delivers key events straight to a window
     /// (`NSWindow.sendEvent`, which bypasses those monitors: offscreen previews, test harnesses) calls this first and skips
     /// its own delivery when it returns true (the focused control's key route took the arrow).
@@ -83,7 +83,7 @@ extension EnvironmentValues {
     var awcTableScrollController: AWCTableScrollController? { get { self[AWCTableScrollControllerKey.self] } set { self[AWCTableScrollControllerKey.self] = newValue } }
 }
 public extension View {
-    /// Attaches a controller to the md-table scrollport(s) inside this view.
+    /// Attaches a controller to the awc-table scrollport(s) inside this view.
     func awcTableScrollController(_ controller: AWCTableScrollController?) -> some View { environment(\.awcTableScrollController, controller) }
 }
 
@@ -91,7 +91,7 @@ public extension View {
 #if canImport(AppKit)
 struct AWCTableScrollBridge: NSViewRepresentable {
     let controller: AWCTableScrollController?
-    /// md-table-container's scrollport: ArrowLeft / ArrowRight that the focused control does not use scroll it (the browser's
+    /// awc-table-container's scrollport: ArrowLeft / ArrowRight that the focused control does not use scroll it (the browser's
     /// default action on a scroll container), 40 px per press.
     var arrowScroll = false
     /// The scroll view's logical direction when it differs from the layout direction here (a frozen body: a physical
@@ -210,26 +210,26 @@ struct AWCTableScrollBridge: UIViewRepresentable {
 
 extension AWCNativeView {
     static let tableWrapper: [String: AWCValue] = [AWCTableAX.presentationalKey: .bool(true)]
-    /// md-table family routing (each tag renders its dedicated native view; sub-tags shown alone get a table around them).
+    /// awc-table family routing (each tag renders its dedicated native view; sub-tags shown alone get a table around them).
     @ViewBuilder var nativeTableFamily: some View {
         switch node.tag {
-        case "md-table": AWCNativeTable(node: node, theme: theme, onEvent: onEvent)
-        case "md-table-container": AWCNativeTableContainer(node: node, theme: theme, onEvent: onEvent)
-        case "md-table-toolbar": AWCNativeTableToolbar(node: node, theme: theme, onEvent: onEvent)
-        case "md-table-pagination": AWCNativeTablePagination(node: node, theme: theme, onEvent: onEvent)
-        case "md-table-sort-label": AWCTableSortLabelView(node: node, env: nil, onEvent: onEvent)
-        case "md-table-expand-toggle": AWCTableStandaloneExpandToggle(node: node, onEvent: onEvent)
+        case "awc-table": AWCNativeTable(node: node, theme: theme, onEvent: onEvent)
+        case "awc-table-container": AWCNativeTableContainer(node: node, theme: theme, onEvent: onEvent)
+        case "awc-table-toolbar": AWCNativeTableToolbar(node: node, theme: theme, onEvent: onEvent)
+        case "awc-table-pagination": AWCNativeTablePagination(node: node, theme: theme, onEvent: onEvent)
+        case "awc-table-sort-label": AWCTableSortLabelView(node: node, env: nil, onEvent: onEvent)
+        case "awc-table-expand-toggle": AWCTableStandaloneExpandToggle(node: node, onEvent: onEvent)
         // The wrappers are presentational (no table semantics around a lone part, as on the Web).
-        case "md-table-head", "md-table-body", "md-table-foot":
-            AWCNativeTable(node: AWCNode(id: node.id + "-table", tag: "md-table", properties: Self.tableWrapper, children: [node]), theme: theme, onEvent: onEvent)
-        case "md-table-row":
-            AWCNativeTable(node: AWCNode(id: node.id + "-table", tag: "md-table", properties: Self.tableWrapper, children: [AWCNode(id: node.id + "-body", tag: "md-table-body", properties: Self.tableWrapper, children: [node])]), theme: theme, onEvent: onEvent)
-        default: // md-table-cell
-            AWCNativeTable(node: AWCNode(id: node.id + "-table", tag: "md-table", properties: Self.tableWrapper, children: [AWCNode(id: node.id + "-body", tag: "md-table-body", properties: Self.tableWrapper, children: [AWCNode(id: node.id + "-row", tag: "md-table-row", properties: Self.tableWrapper, children: [node])])]), theme: theme, onEvent: onEvent)
+        case "awc-table-head", "awc-table-body", "awc-table-foot":
+            AWCNativeTable(node: AWCNode(id: node.id + "-table", tag: "awc-table", properties: Self.tableWrapper, children: [node]), theme: theme, onEvent: onEvent)
+        case "awc-table-row":
+            AWCNativeTable(node: AWCNode(id: node.id + "-table", tag: "awc-table", properties: Self.tableWrapper, children: [AWCNode(id: node.id + "-body", tag: "awc-table-body", properties: Self.tableWrapper, children: [node])]), theme: theme, onEvent: onEvent)
+        default: // awc-table-cell
+            AWCNativeTable(node: AWCNode(id: node.id + "-table", tag: "awc-table", properties: Self.tableWrapper, children: [AWCNode(id: node.id + "-body", tag: "awc-table-body", properties: Self.tableWrapper, children: [AWCNode(id: node.id + "-row", tag: "awc-table-row", properties: Self.tableWrapper, children: [node])])]), theme: theme, onEvent: onEvent)
         }
     }
 }
-/// An expand toggle outside a row keeps its own state (the source binds to `closest('md-table-row')`).
+/// An expand toggle outside a row keeps its own state (the source binds to `closest('awc-table-row')`).
 struct AWCTableStandaloneExpandToggle: View {
     let node: AWCNode
     let onEvent: (AWCEvent) -> Void

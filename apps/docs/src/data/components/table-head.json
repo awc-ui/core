@@ -1,9 +1,9 @@
 {
-  "tag": "md-table-head",
+  "tag": "awc-table-head",
   "title": "Table Head",
   "slug": "table-head",
   "category": "Data Display",
-  "subComponentOf": "md-table",
+  "subComponentOf": "awc-table",
   "storyId": null,
   "props": [],
   "events": [],
@@ -17,7 +17,7 @@
   "cssParts": [],
   "cssCustomProps": [],
   "dependencies": [
-    "md-table"
+    "awc-table"
   ],
   "dataTypes": [],
   "callableProps": [],

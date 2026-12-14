@@ -1,0 +1,1147 @@
+{
+  "tag": "awc-accordion-item",
+  "className": "MdAccordionItem",
+  "properties": [
+    {
+      "name": "value",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value",
+      "optional": false,
+      "description": "Stable item key when the parent accordion controls expansion by value."
+    },
+    {
+      "name": "headline",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "headline",
+      "optional": false,
+      "description": "Header text (or use the `headline` slot)."
+    },
+    {
+      "name": "supportingText",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "supporting-text",
+      "optional": false,
+      "description": "Optional small caption below the headline."
+    },
+    {
+      "name": "icon",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "icon",
+      "optional": false,
+      "description": "Optional leading-icon (Material Symbols shorthand)."
+    },
+    {
+      "name": "expanded",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "expanded",
+      "optional": false,
+      "description": "Whether the item is expanded. Two-way bindable."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": "Disable interaction."
+    },
+    {
+      "name": "headingLevel",
+      "type": "1 | 2 | 3 | 4 | 5 | 6",
+      "default": "3",
+      "defaultValue": 3,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "heading-level",
+      "optional": false,
+      "description": "ARIA heading level (`aria-level`) for the item's heading wrapper.\nRenders a native `<h1>`–`<h6>` so the implicit semantics match the\npage's information architecture. Per WAI-ARIA APG: \"an element with\nrole heading that has a value set for aria-level that is\nappropriate for the information architecture of the page\".\n\nSet per-item, or let the parent `<awc-accordion heading-level>`\npropagate the same value to every item."
+    },
+    {
+      "name": "collapsible",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "collapsible",
+      "optional": false,
+      "description": "Whether the item can be collapsed when it is expanded. Set to\n`false` to implement the APG variant where the accordion does not\npermit a panel to be collapsed — the open button then advertises\n`aria-disabled=\"true\"`, and Enter / Space / click no longer toggle\nit. Typically managed by the parent's `keep-one-expanded` mode."
+    },
+    {
+      "name": "regionRole",
+      "type": "| 'region'\n    | 'group'\n    | 'none'",
+      "default": "'region'",
+      "defaultValue": "region",
+      "options": [
+        "region",
+        "group",
+        "none"
+      ],
+      "mutable": true,
+      "reflect": false,
+      "attribute": "region-role",
+      "optional": false,
+      "description": "Role applied to the accordion panel. APG recommends `region` for\nstructural clarity, but warns against using it when more than ~6\npanels can be open at once (landmark proliferation). The parent\n`<awc-accordion region>` orchestrates this automatically.\n\n- `region` (default) — full landmark semantics.\n- `group` — semantically a group but not a landmark.\n- `none` — drop the role entirely (still labelled via aria-labelledby)."
+    },
+    {
+      "name": "contentMaxHeight",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "content-max-height",
+      "optional": false,
+      "description": "Cap the panel body's block-size (e.g. `\"220px\"`, `\"40vh\"`). When set,\nthe content region becomes a scroll container instead of growing to\nfit — and, crucially, it is made keyboard-focusable (`tabindex=\"0\"`)\nso keyboard-only users can scroll it. A scrollable region whose\ncontent isn't itself focusable is otherwise unreachable without a\npointer (WCAG 2.1.1 — axe `scrollable-region-focusable`). Its\naccessible name comes from the enclosing labelled panel region.\n\nPrefer this over hand-rolling a slotted `overflow:auto` wrapper: an\nauthored scroll `<div>` lives in light DOM the component can't make\nfocusable, so it would trip the same axe rule. Leave empty (default)\nfor a panel that grows to fit its content."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "hasSlottedHeadline",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSlottedTrailingIcon",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "hasSlottedLeadingIcon",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdItemToggle",
+      "detail": "{ expanded: boolean; index: number }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdItemRequestFocus",
+      "detail": "{\n    direction: 'next' | 'prev' | 'first' | 'last';\n    from: number;\n  }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdItemRequestReorder",
+      "detail": "{\n    direction: 'up' | 'down';\n    from: number;\n  }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [
+    {
+      "name": "toggle",
+      "parameters": [],
+      "returnType": "Promise<void>"
+    },
+    {
+      "name": "focusHeader",
+      "parameters": [],
+      "returnType": "Promise<void>"
+    }
+  ],
+  "slots": [
+    {
+      "name": ""
+    },
+    {
+      "name": "leading-icon",
+      "description": "Custom leading icon."
+    },
+    {
+      "name": "headline",
+      "description": "Replace the headline text with custom markup."
+    },
+    {
+      "name": "trailing-icon",
+      "description": "Custom trailing icon (chevron)."
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "chassis-handle",
+      "description": "Hit area for the chassis-drag affordance on the"
+    },
+    {
+      "name": "chassis-handle-bar"
+    },
+    {
+      "name": "heading",
+      "description": "The h3 that wraps the header button."
+    },
+    {
+      "name": "header",
+      "description": "The clickable header button."
+    },
+    {
+      "name": "state-layer",
+      "description": "Hover/focus/press overlay."
+    },
+    {
+      "name": "drag-handle",
+      "description": "Drag grip shown only when the parent"
+    },
+    {
+      "name": "leading-icon",
+      "description": "Leading icon container."
+    },
+    {
+      "name": "headline",
+      "description": "Headline text."
+    },
+    {
+      "name": "supporting-text",
+      "description": "Supporting caption."
+    },
+    {
+      "name": "trailing-icon",
+      "description": "Trailing chevron container."
+    },
+    {
+      "name": "panel",
+      "description": "The region containing the content."
+    },
+    {
+      "name": "content",
+      "description": "Inner content wrapper (padding lives here)."
+    },
+    {
+      "name": "content-inner"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-accordion-item-container-color",
+      "description": "Item background"
+    },
+    {
+      "name": "--md-accordion-item-container-shape",
+      "description": "Border-radius (filled variant)"
+    },
+    {
+      "name": "--md-accordion-item-header-color",
+      "description": "Header bg in resting state"
+    },
+    {
+      "name": "--md-accordion-item-header-color-expanded",
+      "description": "Header bg when expanded."
+    },
+    {
+      "name": "--md-accordion-item-headline-color",
+      "description": "Headline text colour"
+    },
+    {
+      "name": "--md-accordion-item-headline-color-expanded",
+      "description": "Color when expanded"
+    },
+    {
+      "name": "--md-accordion-item-supporting-color",
+      "description": "Supporting-text colour"
+    },
+    {
+      "name": "--md-accordion-item-icon-color",
+      "description": "Leading & trailing icon colour"
+    },
+    {
+      "name": "--md-accordion-item-icon-color-expanded",
+      "description": "Icon color when expanded"
+    },
+    {
+      "name": "--md-accordion-item-state-layer-color",
+      "description": "Hover/focus/press overlay"
+    },
+    {
+      "name": "--md-accordion-item-header-padding",
+      "description": "Inline padding for header"
+    },
+    {
+      "name": "--md-accordion-item-content-padding",
+      "description": "Inline padding for content area"
+    },
+    {
+      "name": "--md-accordion-item-header-min-height",
+      "description": "Minimum block-size of header"
+    },
+    {
+      "name": "--md-accordion-item-expand-duration",
+      "description": "Open animation duration"
+    },
+    {
+      "name": "--md-accordion-item-collapse-duration",
+      "description": "Close animation duration"
+    },
+    {
+      "name": "--md-accordion-item-elevation",
+      "description": "Box-shadow override."
+    },
+    {
+      "name": "--md-accordion-item-elevation-expanded",
+      "description": "Shadow when the item is"
+    },
+    {
+      "name": "--md-accordion-item-chassis-handle-color",
+      "description": "Glyph colour of the small"
+    },
+    {
+      "name": "--md-accordion-item-chassis-handle-bg-hover",
+      "description": "Tint shown behind the grip"
+    },
+    {
+      "name": "--md-accordion-item-container-color-dragging",
+      "description": "Opaque fill applied to a"
+    },
+    {
+      "name": "--md-accordion-item-container-shape-dragging",
+      "description": "Border-radius applied to a"
+    },
+    {
+      "name": "--md-accordion-item-container-shape-expanded"
+    },
+    {
+      "name": "--md-accordion-item-state-layer-color-expanded"
+    },
+    {
+      "name": "--md-accordion-item-container-color-expanded"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-accordion-item': true,\n          'md-accordion-item--expanded': this.expanded,\n          'md-accordion-item--disabled': this.disabled,\n        }"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "span",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-accordion-item__chassis-handle"
+          },
+          {
+            "name": "part",
+            "value": "chassis-handle"
+          },
+          {
+            "name": "data-accordion-chassis-drag",
+            "value": "true"
+          },
+          {
+            "name": "role",
+            "value": "presentation"
+          },
+          {
+            "name": "aria-hidden",
+            "value": "true"
+          },
+          {
+            "name": "onClick",
+            "value": "this.handleDragHandleClick"
+          },
+          {
+            "name": "onKeyDown",
+            "value": "this.handleDragHandleKeyDown"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "span",
+            "attributes": [
+              {
+                "name": "class",
+                "value": "md-accordion-item__chassis-handle-bar"
+              },
+              {
+                "name": "part",
+                "value": "chassis-handle-bar"
+              }
+            ],
+            "children": []
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "HeadingTag",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-accordion-item__heading"
+          },
+          {
+            "name": "part",
+            "value": "heading"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "button",
+            "attributes": [
+              {
+                "name": "id",
+                "value": "this.headerId"
+              },
+              {
+                "name": "class",
+                "value": "md-accordion-item__header"
+              },
+              {
+                "name": "part",
+                "value": "header"
+              },
+              {
+                "name": "type",
+                "value": "button"
+              },
+              {
+                "name": "aria-expanded",
+                "value": "String(this.expanded)"
+              },
+              {
+                "name": "aria-controls",
+                "value": "this.contentId"
+              },
+              {
+                "name": "aria-disabled",
+                "value": "this.ariaDisabledHeader ? 'true' : undefined"
+              },
+              {
+                "name": "disabled",
+                "value": "this.disabled"
+              },
+              {
+                "name": "onClick",
+                "value": "this.handleHeaderClick"
+              },
+              {
+                "name": "onKeyDown",
+                "value": "this.handleHeaderKeyDown"
+              },
+              {
+                "name": "ref",
+                "value": "(el) => (this.headerEl = el)"
+              }
+            ],
+            "children": [
+              {
+                "kind": "text",
+                "value": ""
+              },
+              {
+                "kind": "element",
+                "tag": "awc-ripple",
+                "attributes": [
+                  {
+                    "name": "disabled",
+                    "value": "this.disabled"
+                  }
+                ],
+                "children": []
+              },
+              {
+                "kind": "text",
+                "value": ""
+              },
+              {
+                "kind": "element",
+                "tag": "span",
+                "attributes": [
+                  {
+                    "name": "class",
+                    "value": "md-accordion-item__state-layer"
+                  },
+                  {
+                    "name": "part",
+                    "value": "state-layer"
+                  },
+                  {
+                    "name": "aria-hidden",
+                    "value": "true"
+                  }
+                ],
+                "children": []
+              },
+              {
+                "kind": "text",
+                "value": ""
+              },
+              {
+                "kind": "element",
+                "tag": "span",
+                "attributes": [
+                  {
+                    "name": "class",
+                    "value": "md-accordion-item__drag-handle"
+                  },
+                  {
+                    "name": "part",
+                    "value": "drag-handle"
+                  },
+                  {
+                    "name": "data-accordion-drag-handle",
+                    "value": "true"
+                  },
+                  {
+                    "name": "aria-hidden",
+                    "value": "true"
+                  },
+                  {
+                    "name": "onClick",
+                    "value": "this.handleDragHandleClick"
+                  },
+                  {
+                    "name": "onKeyDown",
+                    "value": "this.handleDragHandleKeyDown"
+                  }
+                ],
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": ""
+                  },
+                  {
+                    "kind": "element",
+                    "tag": "span",
+                    "attributes": [
+                      {
+                        "name": "class",
+                        "value": "material-symbols-outlined md-accordion-item__drag-handle-icon"
+                      }
+                    ],
+                    "children": [
+                      {
+                        "kind": "text",
+                        "value": "drag_indicator"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "value": ""
+              },
+              {
+                "kind": "expression",
+                "source": "hasLeading && (\n              <span class=\"md-accordion-item__leading\" part=\"leading-icon\" aria-hidden=\"true\">\n                <slot name=\"leading-icon\">\n                  {this.icon && (\n                    <span class=\"material-symbols-outlined md-accordion-item__icon\">\n                      {this.icon}\n                    </span>\n                  )}\n                </slot>\n              </span>\n            )"
+              },
+              {
+                "kind": "text",
+                "value": ""
+              },
+              {
+                "kind": "element",
+                "tag": "span",
+                "attributes": [
+                  {
+                    "name": "class",
+                    "value": "md-accordion-item__text"
+                  }
+                ],
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": ""
+                  },
+                  {
+                    "kind": "element",
+                    "tag": "span",
+                    "attributes": [
+                      {
+                        "name": "class",
+                        "value": "md-accordion-item__headline"
+                      },
+                      {
+                        "name": "part",
+                        "value": "headline"
+                      }
+                    ],
+                    "children": [
+                      {
+                        "kind": "text",
+                        "value": ""
+                      },
+                      {
+                        "kind": "element",
+                        "tag": "slot",
+                        "attributes": [
+                          {
+                            "name": "name",
+                            "value": "headline"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "kind": "expression",
+                            "source": "this.headline"
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "text",
+                        "value": ""
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "value": ""
+                  },
+                  {
+                    "kind": "expression",
+                    "source": "(this.supportingText || this.hasSlottedHeadline) && this.supportingText && (\n                <span class=\"md-accordion-item__supporting\" part=\"supporting-text\">\n                  {this.supportingText}\n                </span>\n              )"
+                  },
+                  {
+                    "kind": "text",
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "value": ""
+              },
+              {
+                "kind": "element",
+                "tag": "span",
+                "attributes": [
+                  {
+                    "name": "class",
+                    "value": "md-accordion-item__trailing"
+                  },
+                  {
+                    "name": "part",
+                    "value": "trailing-icon"
+                  },
+                  {
+                    "name": "aria-hidden",
+                    "value": "true"
+                  }
+                ],
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": ""
+                  },
+                  {
+                    "kind": "element",
+                    "tag": "slot",
+                    "attributes": [
+                      {
+                        "name": "name",
+                        "value": "trailing-icon"
+                      }
+                    ],
+                    "children": [
+                      {
+                        "kind": "text",
+                        "value": ""
+                      },
+                      {
+                        "kind": "element",
+                        "tag": "svg",
+                        "attributes": [
+                          {
+                            "name": "class",
+                            "value": "md-accordion-item__chevron"
+                          },
+                          {
+                            "name": "viewBox",
+                            "value": "0 0 24 24"
+                          },
+                          {
+                            "name": "width",
+                            "value": "24"
+                          },
+                          {
+                            "name": "height",
+                            "value": "24"
+                          },
+                          {
+                            "name": "fill",
+                            "value": "currentColor"
+                          },
+                          {
+                            "name": "aria-hidden",
+                            "value": "true"
+                          }
+                        ],
+                        "children": [
+                          {
+                            "kind": "text",
+                            "value": ""
+                          },
+                          {
+                            "kind": "element",
+                            "tag": "path",
+                            "attributes": [
+                              {
+                                "name": "d",
+                                "value": "M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"
+                              }
+                            ],
+                            "children": []
+                          },
+                          {
+                            "kind": "text",
+                            "value": ""
+                          }
+                        ]
+                      },
+                      {
+                        "kind": "text",
+                        "value": ""
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "value": ""
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "div",
+        "attributes": [
+          {
+            "name": "id",
+            "value": "this.contentId"
+          },
+          {
+            "name": "class",
+            "value": "md-accordion-item__panel"
+          },
+          {
+            "name": "part",
+            "value": "panel"
+          },
+          {
+            "name": "role",
+            "value": "this.regionRole === 'none' ? undefined : this.regionRole"
+          },
+          {
+            "name": "aria-labelledby",
+            "value": "this.headerId"
+          },
+          {
+            "name": "aria-hidden",
+            "value": "this.expanded ? 'false' : 'true'"
+          },
+          {
+            "name": "inert",
+            "value": "!this.expanded"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "div",
+            "attributes": [
+              {
+                "name": "class",
+                "value": "md-accordion-item__content"
+              },
+              {
+                "name": "part",
+                "value": "content"
+              }
+            ],
+            "children": [
+              {
+                "kind": "text",
+                "value": ""
+              },
+              {
+                "kind": "element",
+                "tag": "div",
+                "attributes": [
+                  {
+                    "name": "class",
+                    "value": "{\n                'md-accordion-item__content-inner': true,\n                'md-accordion-item__content-inner--scroll': scrollable,\n              }"
+                  },
+                  {
+                    "name": "part",
+                    "value": "content-inner"
+                  },
+                  {
+                    "name": "tabindex",
+                    "value": "scrollable ? '0' : undefined"
+                  },
+                  {
+                    "name": "style",
+                    "value": "scrollable ? { maxBlockSize: this.contentMaxHeight } : undefined"
+                  }
+                ],
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": ""
+                  },
+                  {
+                    "kind": "element",
+                    "tag": "slot",
+                    "attributes": [],
+                    "children": []
+                  },
+                  {
+                    "kind": "text",
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "value": ""
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 169
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 169
+    },
+    {
+      "code": "SLOT_INTROSPECTION",
+      "severity": "warning",
+      "message": "assignedElements depends on browser semantics and requires a native adapter.",
+      "line": 174
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 18
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-accordion-item/awc-accordion-item.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "8ec1e8ba11b94bba9fdcca80873e89c6a0d689a8e559990bd07ee2c243d9b433"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Accordion Item",
+  "category": "Containment",
+  "parent": "awc-accordion",
+  "description": "One collapsible section: a header button and the panel it controls. The header carries a headline, optional supporting text and leading/trailing icons; the panel holds your slotted content and is inert while collapsed.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-accordion-item.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-accordion-item/awc-accordion-item.tsx",
+    "css": "packages/core/src/components/awc-accordion-item/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "headline",
+        "supportingText",
+        "icon",
+        "expanded",
+        "disabled",
+        "headingLevel",
+        "collapsible",
+        "regionRole",
+        "contentMaxHeight",
+        "density"
+      ],
+      "events": [
+        "mdItemToggle",
+        "mdItemRequestFocus",
+        "mdItemRequestReorder"
+      ],
+      "methods": [
+        "toggle",
+        "focusHeader"
+      ],
+      "slots": [
+        "",
+        "leading-icon",
+        "headline",
+        "trailing-icon"
+      ],
+      "unsupportedProperties": [
+        "value"
+      ],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native item: all ten properties, three events, toggle() and focusHeader() through .awcAccordionItemController(_:for:), four slots, twenty-four appearance hooks and thirteen typed part targets. mdItemRequestFocus and mdItemRequestReorder bubble to the owning accordion, which performs the source navigation and keyboard reorder.",
+        "An item that is not a direct child of an accordion is never owned and keeps its own disclosure state and events, like the source element.",
+        "chassis-handle and chassis-handle-bar render on the first item of a floating accordion, are styled through chassisHandleColor and chassisHandleBackgroundHover, and take typed part declarations (background, corner shape, width, height, opacity), which win in every state as an outer ::part declaration does.",
+        "macOS SwiftUI/AppKit, iOS simulator (iPhone and iPad on iOS 26.3, iPhone on iOS 18.6; docs/native-parity/ios-harness.md) and Android emulator renderers are verified against the Chrome oracles; their accessibility trees are compared with Chrome's on all three platforms by tools/ax (docs/native-parity/accessibility.md). Spoken VoiceOver/TalkBack output is not automated."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "heading",
+        "header",
+        "state-layer",
+        "drag-handle",
+        "leading-icon",
+        "headline",
+        "supporting-text",
+        "trailing-icon",
+        "panel",
+        "content",
+        "content-inner",
+        "chassis-handle",
+        "chassis-handle-bar"
+      ],
+      "appearance": {
+        "api": ".awcAccordionItemAppearance(AWCAccordionItemAppearance)",
+        "fields": [
+          "containerColor",
+          "containerColorExpanded",
+          "containerColorDragging",
+          "containerShape",
+          "containerShapeExpanded",
+          "containerShapeDragging",
+          "headerColor",
+          "headerColorExpanded",
+          "headlineColor",
+          "headlineColorExpanded",
+          "supportingColor",
+          "iconColor",
+          "iconColorExpanded",
+          "stateLayerColor",
+          "stateLayerColorExpanded",
+          "headerPadding",
+          "contentPadding",
+          "headerMinHeight",
+          "expandDuration",
+          "collapseDuration",
+          "elevation",
+          "elevationExpanded",
+          "chassisHandleColor",
+          "chassisHandleBackgroundHover"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "headline",
+        "supportingText",
+        "icon",
+        "expanded",
+        "disabled",
+        "headingLevel",
+        "collapsible",
+        "regionRole",
+        "contentMaxHeight",
+        "density"
+      ],
+      "events": [
+        "mdItemToggle",
+        "mdItemRequestFocus",
+        "mdItemRequestReorder"
+      ],
+      "methods": [
+        "toggle",
+        "focusHeader"
+      ],
+      "slots": [
+        "",
+        "leading-icon",
+        "headline",
+        "trailing-icon"
+      ],
+      "unsupportedProperties": [
+        "value"
+      ],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native item: all ten properties, three events, toggle() and focusHeader() through AWCAccordionItemControllerScope, four slots, twenty-four appearance hooks and thirteen typed part targets. mdItemRequestFocus and mdItemRequestReorder bubble to the owning accordion, which performs the source navigation and keyboard reorder.",
+        "An item that is not a direct child of an accordion is never owned and keeps its own disclosure state and events, like the source element.",
+        "chassis-handle and chassis-handle-bar render on the first item of a floating accordion, are styled through chassisHandleColor and chassisHandleBackgroundHover, and take typed part declarations (background, corner shape, width, height, opacity), which win in every state as an outer ::part declaration does.",
+        "macOS SwiftUI/AppKit, iOS simulator (iPhone and iPad on iOS 26.3, iPhone on iOS 18.6; docs/native-parity/ios-harness.md) and Android emulator renderers are verified against the Chrome oracles; their accessibility trees are compared with Chrome's on all three platforms by tools/ax (docs/native-parity/accessibility.md). Spoken VoiceOver/TalkBack output is not automated."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "heading",
+        "header",
+        "state-layer",
+        "drag-handle",
+        "leading-icon",
+        "headline",
+        "supporting-text",
+        "trailing-icon",
+        "panel",
+        "content",
+        "content-inner",
+        "chassis-handle",
+        "chassis-handle-bar"
+      ],
+      "appearance": {
+        "api": "AWCAccordionItemAppearanceScope(AWCAccordionItemAppearance)",
+        "fields": [
+          "containerColor",
+          "containerColorExpanded",
+          "containerColorDragging",
+          "containerShape",
+          "containerShapeExpanded",
+          "containerShapeDragging",
+          "headerColor",
+          "headerColorExpanded",
+          "headlineColor",
+          "headlineColorExpanded",
+          "supportingColor",
+          "iconColor",
+          "iconColorExpanded",
+          "stateLayerColor",
+          "stateLayerColorExpanded",
+          "headerPadding",
+          "contentPadding",
+          "headerMinHeight",
+          "expandDuration",
+          "collapseDuration",
+          "elevation",
+          "elevationExpanded",
+          "chassisHandleColor",
+          "chassisHandleBackgroundHover"
+        ]
+      }
+    }
+  }
+}

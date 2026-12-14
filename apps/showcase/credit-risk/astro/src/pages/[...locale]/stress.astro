@@ -22,17 +22,17 @@ const scenarios = getStressScenarios();
     subtitle={t('screen.stress.subtitle')}
   >
     <Fragment slot="aside">
-      <md-segmented-button-set data-scenario-selector aria-label={t('table.scenario')}>
+      <awc-segmented-button-set data-scenario-selector aria-label={t('table.scenario')}>
         {
           scenarios.map((s) => (
-            <md-segmented-button
+            <awc-segmented-button
               value={s.id}
               label={t(s.nameKey)}
               selected={s.id === 'adverse' || undefined}
             />
           ))
         }
-      </md-segmented-button-set>
+      </awc-segmented-button-set>
     </Fragment>
 
     <StressScreen locale={locale} />

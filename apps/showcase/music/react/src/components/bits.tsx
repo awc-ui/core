@@ -227,7 +227,7 @@ export function TrackRow({
         {/*
           * `toggle` + `selected` + `selectedIcon`, WHICH IS WHAT THE COMPONENT
           * IS FOR — and this was `color="primary"` first, an attribute
-          * `md-icon-button` does not have. An unknown attribute is not an
+          * `awc-icon-button` does not have. An unknown attribute is not an
           * error: it sat in the markup doing nothing, so a liked track swapped
           * its glyph and stayed exactly the same grey as an unliked one. The
           * component's own toggle mode paints the selected state, which is the
@@ -243,7 +243,7 @@ export function TrackRow({
           * called "Like" tells a screen-reader user nothing about which one
           * they are on.
           */}
-        <md-icon-button
+        <awc-icon-button
           class="track-row__like"
           toggle
           selected={liked || undefined}
@@ -253,7 +253,7 @@ export function TrackRow({
           aria-label={`${t(liked ? 'music.action.unlike' : 'music.action.like')}: ${track.title}`}
           onClick={() => player.toggleLike(track)}
         />
-        <md-icon-button
+        <awc-icon-button
           class="track-row__play"
           icon={current && player.transport.state === 'playing' ? 'pause' : 'play_arrow'}
           size="sm"

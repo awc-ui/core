@@ -69,12 +69,12 @@ export function postScreen(t, locale, postId) {
 
               <div class="row">
                 ${post.topics.map(
-                  (id) => html`<md-chip${attrs({
+                  (id) => html`<awc-chip${attrs({
                     variant: 'assist',
                     appearance: 'outlined',
                     color: 'secondary',
                     label: t(`social.topic.${id}`),
-                  })}></md-chip>`,
+                  })}></awc-chip>`,
                 )}
               </div>
 
@@ -112,7 +112,7 @@ export function postScreen(t, locale, postId) {
                       <p>${t('social.empty.comments')}</p>
                       <p>${t('social.empty.commentsHint')}</p>
                     </div>`
-                  : html`<md-list${attrs({
+                  : html`<awc-list${attrs({
                       class: 'comment-list',
                       label: t('social.panel.comments'),
                       'interaction-mode': 'multi-action',
@@ -120,9 +120,9 @@ export function postScreen(t, locale, postId) {
                     })}>
                       ${comments.map((comment) => {
                         const person = getPersonById(comment.authorId);
-                        return html`<md-list-item${attrs({
+                        return html`<awc-list-item${attrs({
                           /* A reply is indented from a data attribute rather
-                             than a nested list: md-list inside md-list gives a
+                             than a nested list: awc-list inside awc-list gives a
                              screen reader a second list to escape, and the
                              thread is only ever one level deep — the fixture
                              asserts it. */
@@ -167,9 +167,9 @@ export function postScreen(t, locale, postId) {
                               <span class="visually-hidden">${t('social.count.likes')}</span>
                             </span>
                           </span>
-                        </md-list-item>`;
+                        </awc-list-item>`;
                       })}
-                    </md-list>`}
+                    </awc-list>`}
 
               ${post.commentsDisabled
                 ? null
@@ -186,14 +186,14 @@ export function postScreen(t, locale, postId) {
                          sat near the bottom of a 60px control under a broad
                          strip of nothing. An outlined field carries its label in
                          the border notch and pads symmetrically. -->
-                    <md-text-field${attrs({
+                    <awc-text-field${attrs({
                       class: 'comment-draft',
                       variant: 'outlined',
                       label: t('social.action.comment'),
                       multiline: 'auto-grow',
                       rows: '1',
                       'full-width': true,
-                    })}></md-text-field>
+                    })}></awc-text-field>
                     <!-- THE ROW A NEW COMMENT BECOMES, written once and kept
                          in a template.
 
@@ -212,16 +212,16 @@ export function postScreen(t, locale, postId) {
                          so the parity census does not see a row here that the
                          four SPA builds do not have. -->
                     <template class="comment-mine">
-                      <md-list-item${attrs({
+                      <awc-list-item${attrs({
                         'data-mine': true,
                         headline: t('social.common.you'),
                         'supporting-text': '',
                         lines: '2',
                       })}>
                         <span slot="trailing">${when(t, REPORTING_INSTANT)}</span>
-                      </md-list-item>
+                      </awc-list-item>
                     </template>
-                    <md-button${attrs({
+                    <awc-button${attrs({
                       class: 'comment-post',
                       variant: 'filled',
                       icon: 'send',
@@ -230,7 +230,7 @@ export function postScreen(t, locale, postId) {
                       'soft-disabled': true,
                       'data-you': t('social.common.you'),
                       'data-msg': t('social.msg.posted'),
-                    })}>${t('social.action.post')}</md-button>
+                    })}>${t('social.action.post')}</awc-button>
                   </div>`}`,
           })}
         </div>

@@ -27,7 +27,7 @@ public sealed class MdSkeletonTests : BunitContext
     {
         var skeleton = Render<MdSkeleton>();
         var shell = skeleton.Find("awc-shell");
-        Assert.Equal("md-skeleton", shell.GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-skeleton", shell.GetAttribute("data-awc-kind"));
         Assert.Equal("shell", shell.GetAttribute("data-awc-mode"));
         var attachId = shell.GetAttribute("data-awc-attach");
         Assert.NotEmpty(attachId!);

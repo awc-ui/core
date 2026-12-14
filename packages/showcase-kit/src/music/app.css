@@ -22,7 +22,7 @@
  * an M3 token — there is no literal hex in this file.
  *
  * WHAT IS NOT HERE: anything a component already does. If a card needs a
- * surface, it is an `md-card`; if a figure needs a colour, it comes from
+ * surface, it is an `awc-card`; if a figure needs a colour, it comes from
  * `status.ts`. These rules lay things out and nothing more.
  *
  * THE SHELL AND LAYOUT SECTIONS ARE THE SAME SHAPE AS THE OTHER FOUR
@@ -183,7 +183,7 @@ a {
 }
 
 /*
- * The FAB band needs no reservation any more. `md-navigation-rail` now seeds
+ * The FAB band needs no reservation any more. `awc-navigation-rail` now seeds
  * `hasFab` from the light DOM in `componentWillLoad`, so the band is open from
  * the rail's very first painted frame — the repair the 40-line comment that
  * used to sit here asked for by name. The two `::part()` rules it justified
@@ -241,7 +241,7 @@ a {
   /* This box is anchored by its BOTTOM edge, so a 0-height first frame put the
      bar's top at the very bottom of the viewport and the surface climbed into
      place. The height floor that prevented it used to be hand-copied here; the
-     slotted `md-navigation-bar` now floors itself via the library's
+     slotted `awc-navigation-bar` now floors itself via the library's
      pre-upgrade sheet, and this wrapper takes its height from that. */
 }
 
@@ -292,7 +292,7 @@ a {
 .shell__appbar {
   --md-app-bar-container-color: var(--md-sys-color-surface-container-low);
   border-block-end: 1px solid var(--md-sys-color-outline-variant);
-  /* The library's pre-upgrade sheet floors `md-app-bar` at its own row height;
+  /* The library's pre-upgrade sheet floors `awc-app-bar` at its own row height;
      what it cannot know about is the 1px border THIS app draws two lines up,
      which `border-box` counts inside the box. This rule exists for that pixel:
      without it the floor is one short of the settled 65px and the frame nudges
@@ -420,7 +420,7 @@ a {
  * ─────────────────────────────────────────────────────────────────────────
  * PLACEHOLDER PRIMITIVES — plain DOM, and that is the entire point.
  *
- * The placeholder used to be built out of `md-skeleton` and `md-card`. Those
+ * The placeholder used to be built out of `awc-skeleton` and `awc-card`. Those
  * are lazily-hydrated custom elements exactly like the content they stand in
  * for, so the placeholder had the same disease as the thing it was treating:
  * measured on holdings, it was 172px for three frames, 228px for one, and only
@@ -477,7 +477,7 @@ a {
 
 /*
  * A card-shaped placeholder surface: the outlined card's own tokens, without
- * the component. `md-card` publishes these, so the two cannot drift apart
+ * the component. `awc-card` publishes these, so the two cannot drift apart
  * without the tokens changing for both.
  */
 .skel-card {
@@ -601,7 +601,7 @@ a {
 /*
  * The screen's own action strip.
  *
- * `md-toolbar variant="floating"` is an inline pill, which is why it can live
+ * `awc-toolbar variant="floating"` is an inline pill, which is why it can live
  * here at all — the docked variant is `position: sticky` against the BOTTOM
  * edge, where the navigation bar and the dock already are. Aligned to the end
  * so the actions sit opposite the heading rather than under it.
@@ -610,7 +610,7 @@ a {
   display: flex;
   justify-content: flex-end;
   /* The 64px height floor that stopped this row collapsing pre-upgrade used to
-     be hand-copied here; the floating `md-toolbar` inside it now floors itself
+     be hand-copied here; the floating `awc-toolbar` inside it now floors itself
      via the library's pre-upgrade sheet, and this row takes its height from
      that. */
 }
@@ -618,7 +618,7 @@ a {
 /*
  * NO OUTER MARGIN ON THE PILL.
  *
- * `md-toolbar` gives its floating variant `margin-inline: 16px` — right for a
+ * `awc-toolbar` gives its floating variant `margin-inline: 16px` — right for a
  * toolbar floating free over a canvas, where that margin is what keeps it off
  * the viewport edge. This one is not floating over anything: it sits in a
  * screen row that `.shell__main` has already inset by 24px, so the margin was
@@ -628,7 +628,7 @@ a {
  * Zeroed here and not in the component: the component's default is correct for
  * its own case, and this app is the one placing it in an already-inset row.
  */
-.screen-toolbar md-toolbar {
+.screen-toolbar awc-toolbar {
   margin-inline: 0;
 }
 
@@ -639,9 +639,9 @@ a {
 }
 
 /*
- * A PLACEHOLDER'S PANEL, matching an outlined `md-card`'s box.
+ * A PLACEHOLDER'S PANEL, matching an outlined `awc-card`'s box.
  *
- * The skeletons cannot use `md-card`: it is a lazily-hydrated custom element
+ * The skeletons cannot use `awc-card`: it is a lazily-hydrated custom element
  * exactly like the content it stands in for, so a placeholder built from one
  * catches the disease it exists to treat — see the header of `skeletons.tsx`.
  * But a bare div has no border, no radius and no surface, so the placeholder
@@ -657,7 +657,7 @@ a {
   border-radius: var(--md-sys-shape-corner-medium);
   background: var(--md-sys-color-surface);
   /*
-   * `md-card` PADS ITS OWN HOST BY 16px, on top of `.panel__inner`'s 16. Both
+   * `awc-card` PADS ITS OWN HOST BY 16px, on top of `.panel__inner`'s 16. Both
    * are needed or the placeholder is exactly 32px shorter than the panel it
    * covers — per panel, which compounds down a four-panel screen into a reveal
    * that visibly jumps.
@@ -1011,18 +1011,18 @@ a {
 /*
  * The pickers fill their grid cell like every other field.
  *
- * `md-date-picker` and `md-time-picker` shrink-wrap their trigger field —
+ * `awc-date-picker` and `awc-time-picker` shrink-wrap their trigger field —
  * they publish no width prop and no width custom property — so in a two-column
  * form the date sat at 360px beside 698px neighbours and the row looked broken.
  * Their own trigger stretches once the host does.
  */
-.form-stack md-date-picker,
-.form-stack md-time-picker {
+.form-stack awc-date-picker,
+.form-stack awc-time-picker {
   inline-size: 100%;
-  /* Lift `md-date-picker`'s 360px trigger ceiling inside the form, so the pair
+  /* Lift `awc-date-picker`'s 360px trigger ceiling inside the form, so the pair
      matches each other AND the rows above them — through the component's own
      public property now, rather than overriding its host from outside. The
-     component keeps its default everywhere else. (Harmless on md-time-picker,
+     component keeps its default everywhere else. (Harmless on awc-time-picker,
      which reads no such property.) */
   --md-date-picker-trigger-max-width: none;
 }
@@ -1067,7 +1067,7 @@ a {
  * This used to carry `--md-badge-offset-x: 8%` / `-y: -35%` — numbers found by
  * eye, correct for one avatar at one size and silently wrong at any other,
  * because a translate percentage is relative to the BADGE, not to the host it
- * is meant to hug. `md-badge` and `md-status-dot` now both take
+ * is meant to hug. `awc-badge` and `awc-status-dot` now both take
  * `shape="circle"`, which anchors them with percentages of the HOST and is
  * therefore right at every size. The call sites say what the host is; nothing
  * here has to know its diameter.
@@ -1076,8 +1076,8 @@ a {
 /*
  * A card that sits on the SAME surface the charts do.
  *
- * `md-card variant="outlined"` paints `--md-sys-color-surface` (#1C1B1F in
- * the dark scheme); `md-line-chart` and `md-pie-chart` paint
+ * `awc-card variant="outlined"` paints `--md-sys-color-surface` (#1C1B1F in
+ * the dark scheme); `awc-line-chart` and `awc-pie-chart` paint
  * `surface-container-low` (#1D1B20). One shade apart, which is invisible in
  * isolation and obvious when a fact card sits directly beneath a chart on the
  * same panel.
@@ -1159,11 +1159,11 @@ a {
 /*
  * A validation message for a control that cannot carry its own.
  *
- * `md-text-field`, `md-select`, `md-number-field`, `md-otp-field`,
- * `md-date-picker` and `md-time-picker` all hold their message inside
+ * `awc-text-field`, `awc-select`, `awc-number-field`, `awc-otp-field`,
+ * `awc-date-picker` and `awc-time-picker` all hold their message inside
  * themselves, where it belongs and where the supporting-text line is already
- * reserved. `md-slider`, `md-rating`, `md-switch`, `md-transfer-list` and a
- * group of `md-checkbox`es have no such slot, so those messages are the app's
+ * reserved. `awc-slider`, `awc-rating`, `awc-switch`, `awc-transfer-list` and a
+ * group of `awc-checkbox`es have no such slot, so those messages are the app's
  * to draw — and they occupy the SAME line the hint was using, never an extra
  * one, or the control below moves every time validation fails.
  *
@@ -1216,7 +1216,7 @@ a {
  * tabbing to a chip scrolls it into view.
  */
 /**
- * `md-search` CANNOT FIT A 360px PHONE at its defaults, and this is the fix.
+ * `awc-search` CANNOT FIT A 360px PHONE at its defaults, and this is the fix.
  *
  * The component sets `min-inline-size: var(--md-search-container-min-inline-size, 360px)`.
  * On the most common small phone width that minimum is the entire viewport, so
@@ -1231,7 +1231,7 @@ a {
  * vertical's to change.
  */
 @media (max-width: 719px) {
-  md-search {
+  awc-search {
     --md-search-container-min-inline-size: 0;
   }
 }
@@ -1391,8 +1391,8 @@ a {
  * headings and their values hard against the right of a 1080px panel with a
  * river of empty space to their left.
  *
- * Right-alignment of numbers belongs to `md-table` — which does it properly,
- * per column, via `md-table-cell numeric`. `tabular-nums` on `.dl dd` above is
+ * Right-alignment of numbers belongs to `awc-table` — which does it properly,
+ * per column, via `awc-table-cell numeric`. `tabular-nums` on `.dl dd` above is
  * the part that was actually earning its keep and it stays.
  */
 
@@ -1886,7 +1886,7 @@ a {
  * with a `FILL` axis, and the Outlined face this app loads renders BOTH
  * `favorite` and the legacy `favorite_border` as outlines — so swapping the
  * ligature name changes nothing at all. Two attempts went past before that was
- * the answer: `color="primary"`, an attribute `md-icon-button` does not have,
+ * the answer: `color="primary"`, an attribute `awc-icon-button` does not have,
  * and then `selected-icon`, which changed the tint but not the shape. The heart
  * turned purple and stayed hollow, which reads as a hover rather than a state.
  *
@@ -2561,7 +2561,7 @@ a {
 /*
  * A VERTICAL FADER, and there is NO CSS HERE THAT MAKES IT ONE.
  *
- * `md-slider` has `orientation="vertical"` and `full-height`, with its own
+ * `awc-slider` has `orientation="vertical"` and `full-height`, with its own
  * pointer handling for the block axis — so the strip asks the component for a
  * vertical slider rather than rotating a horizontal one. Rotating it with a
  * transform, or turning the axis with `writing-mode`, both produce a control
@@ -2611,7 +2611,7 @@ a {
  * strip is the only one at full opacity, so its glyphs are already the
  * brightest thing on the screen and a tint on top of that is invisible. A
  * filled background is the difference between "this button is available" and
- * "this button is on", and it is the same treatment `md-icon-button` gives its
+ * "this button is on", and it is the same treatment `awc-icon-button` gives its
  * own `variant="filled"`.
  */
 .strip__mute[data-on],
@@ -2689,7 +2689,7 @@ a {
 }
 
 /*
- * A bare `<input>`, not `md-text-field`.
+ * A bare `<input>`, not `awc-text-field`.
  *
  * The field has to fit a 56px lane row and sit exactly where the label was, and
  * a text field carries its own label slot, supporting text and 56px of minimum
@@ -2827,7 +2827,7 @@ a {
 :dir(rtl) .listening-room h2 { letter-spacing: normal; line-height: 1.4; }
 .listening-room__copy > p { margin-block: 18px 24px; max-inline-size: 43ch; line-height: 1.7; color: var(--md-sys-color-on-surface-variant); }
 .listening-room__modes { max-inline-size: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
-.listening-room__modes md-button { flex: 0 1 auto; }
+.listening-room__modes awc-button { flex: 0 1 auto; }
 .listening-room__session { margin-block: 24px; min-block-size: 100px; }
 .listening-room__session h3 { margin: 0 0 6px; font: var(--md-sys-typescale-title-large-font); }
 .listening-room__session p { margin: 0 0 12px; line-height: 1.55; color: var(--md-sys-color-on-surface-variant); }

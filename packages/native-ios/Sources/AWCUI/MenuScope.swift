@@ -7,7 +7,7 @@ import UIKit
 import UIKit.UIGestureRecognizerSubclass
 #endif
 
-/// Anchors, open surfaces and dismissal for the md-menu family. Anchored menus present in the nearest
+/// Anchors, open surfaces and dismissal for the awc-menu family. Anchored menus present in the nearest
 /// `AWCMenuScope` (the top layer: above content, positioned in the scope's viewport); outside one they render in flow.
 @Observable final class AWCMenuRegistry {
     let space = "awc-menu-\(UUID().uuidString)"
@@ -22,7 +22,7 @@ import UIKit.UIGestureRecognizerSubclass
     /// Focus actions of mounted anchors (the anchor element of `anchor="<id>"`).
     @ObservationIgnored var anchorFocus: [String: () -> Bool] = [:]
     @ObservationIgnored var anchorOwners: [String: UUID] = [:]
-    /// Composite click listeners (md-select's onClick on its field), keyed by owner; `downPoint` is the press of the click.
+    /// Composite click listeners (awc-select's onClick on its field), keyed by owner; `downPoint` is the press of the click.
     @ObservationIgnored var clickObservers: [String: AWCMenuClickObserver] = [:]
     @ObservationIgnored var downPoint: CGPoint?
     /// Accessible names of mounted anchors and submenu rows (a menu is named after its anchor).
@@ -92,11 +92,11 @@ private struct AWCMenuRegistryKey: EnvironmentKey { static let defaultValue: AWC
 private struct AWCMenuControllerKey: EnvironmentKey { static let defaultValue: AWCMenuController? = nil }
 extension EnvironmentValues {
     var awcMenuRegistry: AWCMenuRegistry? { get { self[AWCMenuRegistryKey.self] } set { self[AWCMenuRegistryKey.self] = newValue } }
-    /// The md-menu that owns the rows below (closest menu).
+    /// The awc-menu that owns the rows below (closest menu).
     var awcMenuController: AWCMenuController? { get { self[AWCMenuControllerKey.self] } set { self[AWCMenuControllerKey.self] = newValue } }
 }
 
-/// The menus presented in one `AWCMenuScope`: md-menu methods by source id (Laboratory, tests and app code).
+/// The menus presented in one `AWCMenuScope`: awc-menu methods by source id (Laboratory, tests and app code).
 @MainActor public final class AWCMenuScopeState {
     let registry = AWCMenuRegistry()
     public init() {}
@@ -106,8 +106,8 @@ extension EnvironmentValues {
     @_spi(AWCPreview) public var previewScrollViewports: [CGRect] { registry.scrollViewports }
     @_spi(AWCPreview) @discardableResult public func previewScroll(at point:CGPoint,deltaY:Double)->Bool { registry.scroll(at:point,deltaY:deltaY) }
 }
-/// md-menu's imperative API for the menu node `id` (`show`, `close`, `reposition`, `whenClosed`, `getScrollViewport`)
-/// and md-sub-menu-item `collapse()`. Calls on a menu that is not mounted return false / nil.
+/// awc-menu's imperative API for the menu node `id` (`show`, `close`, `reposition`, `whenClosed`, `getScrollViewport`)
+/// and awc-sub-menu-item `collapse()`. Calls on a menu that is not mounted return false / nil.
 @MainActor public struct AWCMenuHandle {
     let registry: AWCMenuRegistry
     public let id: String
@@ -125,12 +125,12 @@ extension EnvironmentValues {
         guard let c, c.isOpen else { return nil }
         return (c.scrollTop, c.contentHeight, c.viewportHeight)
     }
-    /// md-sub-menu-item `collapse()` on the submenu row `row` of this menu (its flyout closes without the exit).
+    /// awc-sub-menu-item `collapse()` on the submenu row `row` of this menu (its flyout closes without the exit).
     @discardableResult public func collapse(row: String) -> Bool { guard let r = c?.rows[row] else { return false }; r.collapse(); return true }
     public var rows: [String] { c?.rowOrder ?? [] }
 }
 
-/// Hosts anchored md-menu surfaces above `content` within this view's bounds (the menu viewport).
+/// Hosts anchored awc-menu surfaces above `content` within this view's bounds (the menu viewport).
 public struct AWCMenuScope<Content: View>: View {
     @State private var registry = AWCMenuRegistry()
     private let content: Content
@@ -159,7 +159,7 @@ public struct AWCMenuScope<Content: View>: View {
     }
 }
 
-/// Reports a view's frame as an md-menu anchor (`anchor="<id>"`) to the nearest `AWCMenuScope`.
+/// Reports a view's frame as an awc-menu anchor (`anchor="<id>"`) to the nearest `AWCMenuScope`.
 public extension View {
     /// `focus` moves focus to the anchor when a menu restores focus (Escape, Tab, activation).
     /// `label` names the menus anchored here (their accessible name, as the Web names a menu after its anchor).

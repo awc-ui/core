@@ -10,22 +10,22 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdListItemCustomEvent, MdListItemExpandDetail } from "@awc-ui/core";
+import type { AwcListItemCustomEvent, MdListItemExpandDetail } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdListItem as MdListItemElement, defineCustomElement as defineMdListItem } from "@awc-ui/core/dist/components/md-list-item.js";
+import { AwcListItem as AwcListItemElement, defineCustomElement as defineAwcListItem } from "@awc-ui/core/dist/components/awc-list-item.js";
 
 export type MdListItemEvents = {
-    onMdClick: EventName<MdListItemCustomEvent<{ item: HTMLElement }>>,
-    onMdItemClick: EventName<MdListItemCustomEvent<{ index: number; selected: boolean }>>,
-    onMdItemSelect: EventName<MdListItemCustomEvent<{ index: number; value: string; selected: boolean; item: HTMLMdListItemElement; }>>,
-    onMdRequestActivation: EventName<MdListItemCustomEvent<void>>,
-    onMdItemRequestReorder: EventName<MdListItemCustomEvent<{ direction: 'up' | 'down'; from: number; }>>,
-    onMdExpand: EventName<MdListItemCustomEvent<MdListItemExpandDetail>>
+    onMdClick: EventName<AwcListItemCustomEvent<{ item: HTMLElement }>>,
+    onMdItemClick: EventName<AwcListItemCustomEvent<{ index: number; selected: boolean }>>,
+    onMdItemSelect: EventName<AwcListItemCustomEvent<{ index: number; value: string; selected: boolean; item: HTMLAwcListItemElement; }>>,
+    onMdRequestActivation: EventName<AwcListItemCustomEvent<void>>,
+    onMdItemRequestReorder: EventName<AwcListItemCustomEvent<{ direction: 'up' | 'down'; from: number; }>>,
+    onMdExpand: EventName<AwcListItemCustomEvent<MdListItemExpandDetail>>
 };
 
-export const MdListItem: StencilReactComponent<MdListItemElement, MdListItemEvents, Components.MdListItem> = /*@__PURE__*/ createComponent<MdListItemElement, MdListItemEvents, Components.MdListItem>({
-    tagName: 'md-list-item',
-    elementClass: MdListItemElement,
+export const MdListItem: StencilReactComponent<AwcListItemElement, MdListItemEvents, Components.AwcListItem> = /*@__PURE__*/ createComponent<AwcListItemElement, MdListItemEvents, Components.AwcListItem>({
+    tagName: 'awc-list-item',
+    elementClass: AwcListItemElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -36,5 +36,5 @@ export const MdListItem: StencilReactComponent<MdListItemElement, MdListItemEven
         onMdItemRequestReorder: 'mdItemRequestReorder',
         onMdExpand: 'mdExpand'
     } as MdListItemEvents,
-    defineCustomElement: defineMdListItem
+    defineCustomElement: defineAwcListItem
 });

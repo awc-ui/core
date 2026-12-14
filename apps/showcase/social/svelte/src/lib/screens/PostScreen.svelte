@@ -47,8 +47,8 @@
   $: saved = post ? isSaved($saves, post) : false;
   $: counts = post ? engagement(post, liked, saved) : null;
 
-  /* `md-text-field` reports through `mdInput` and its detail IS the bare
-     string — unlike `md-search`, which carries `{ value }`. */
+  /* `awc-text-field` reports through `mdInput` and its detail IS the bare
+     string — unlike `awc-search`, which carries `{ value }`. */
   function onDraft(event: CustomEvent<string>) {
     draft = String(event.detail ?? '');
   }
@@ -94,12 +94,12 @@
 
           <div class="row">
             {#each post.topics as id (id)}
-              <md-chip
+              <awc-chip
                 variant="assist"
                 appearance="outlined"
                 color="secondary"
                 label={$t(`social.topic.${id}`)}
-              ></md-chip>
+              ></awc-chip>
             {/each}
           </div>
 
@@ -144,7 +144,7 @@
               <p>{$t('social.empty.commentsHint')}</p>
             </div>
           {:else}
-            <md-list
+            <awc-list
               label={$t('social.panel.comments')}
               interaction-mode="multi-action"
               list-style="segmented"
@@ -155,7 +155,7 @@
                    reader nothing. No overline: it cost a whole line, so a reply
                    stood taller than the comment it answered. -->
               {#each comments as comment (comment.id)}
-                <md-list-item
+                <awc-list-item
                   data-reply={comment.replyToId ? '' : undefined}
                   headline={getPersonById(comment.authorId)?.displayName}
                   supporting-text={$t(comment.bodyKey)}
@@ -175,18 +175,18 @@
                       <span class="visually-hidden">{$t('social.count.likes')}</span>
                     </span>
                   </span>
-                </md-list-item>
+                </awc-list-item>
               {/each}
 
               {#each added as body, index (index)}
-                <md-list-item
+                <awc-list-item
                   data-mine=""
                   headline={$t('social.common.you')}
                   supporting-text={body}
                   lines="2"
-                ></md-list-item>
+                ></awc-list-item>
               {/each}
-            </md-list>
+            </awc-list>
           {/if}
 
           {#if !post.commentsDisabled}
@@ -195,7 +195,7 @@
                    band at the top for its label to float into — 28px against
                    8px below, measured — and on a single-line box that band is
                    simply empty. -->
-              <md-text-field
+              <awc-text-field
                 on:mdInput={onDraft}
                 variant="outlined"
                 label={$t('social.action.comment')}
@@ -203,15 +203,15 @@
                 multiline="auto-grow"
                 rows={1}
                 full-width
-              ></md-text-field>
-              <md-button
+              ></awc-text-field>
+              <awc-button
                 on:mdClick={submit}
                 variant="filled"
                 icon="send"
                 soft-disabled={draft.trim() === '' || undefined}
               >
                 {$t('social.action.post')}
-              </md-button>
+              </awc-button>
             </div>
           {/if}
         </Panel>

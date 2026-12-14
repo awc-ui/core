@@ -3,7 +3,7 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// <c>md-status-dot</c> — a small absolutely-positioned indicator that pairs
+/// <c>awc-status-dot</c> — a small absolutely-positioned indicator that pairs
 /// with an avatar (or any other tile) to surface presence / state.
 /// </summary>
 /// <remarks>
@@ -72,9 +72,9 @@ public sealed partial class MdStatusDot : global::Awc.Blazor.Components.MdCompon
     /// <summary>
     /// <para>Diameter preset:</para>
     /// <list type="bullet">
-    /// <item><description><c>small</c>  — 8 px (pairs with <c>md-avatar size="small"</c>)</description></item>
-    /// <item><description><c>medium</c> — 12 px (pairs with <c>md-avatar size="medium"</c> — default)</description></item>
-    /// <item><description><c>large</c>  — 16 px (pairs with <c>md-avatar size="large"</c>)</description></item>
+    /// <item><description><c>small</c>  — 8 px (pairs with <c>awc-avatar size="small"</c>)</description></item>
+    /// <item><description><c>medium</c> — 12 px (pairs with <c>awc-avatar size="medium"</c> — default)</description></item>
+    /// <item><description><c>large</c>  — 16 px (pairs with <c>awc-avatar size="large"</c>)</description></item>
     /// </list>
     /// <para>Custom diameters are exposed via the <c>--md-status-dot-size</c> CSS
     /// custom property on the host.</para>
@@ -147,7 +147,7 @@ public sealed partial class MdStatusDot : global::Awc.Blazor.Components.MdCompon
     };
 }
 
-/// <summary>The values Core accepts for the property <c>shape</c> of <c>md-status-dot</c>.</summary>
+/// <summary>The values Core accepts for the property <c>shape</c> of <c>awc-status-dot</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -160,7 +160,7 @@ public enum MdStatusDotShape
     Rect,
 }
 
-/// <summary>The values Core accepts for the property <c>size</c> of <c>md-status-dot</c>.</summary>
+/// <summary>The values Core accepts for the property <c>size</c> of <c>awc-status-dot</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -176,7 +176,7 @@ public enum MdStatusDotSize
     Small,
 }
 
-/// <summary>The values Core accepts for the property <c>state</c> of <c>md-status-dot</c>.</summary>
+/// <summary>The values Core accepts for the property <c>state</c> of <c>awc-status-dot</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

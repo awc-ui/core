@@ -1,7 +1,7 @@
 import SwiftUI
 
-// md-menu family: source model, hooks, metrics and placement (md-menu.tsx / md-menu.css, md-menu-item.css,
-// md-sub-menu-item.css, md-menu-item-group.css). Pure data so the geometry is testable headless.
+// awc-menu family: source model, hooks, metrics and placement (awc-menu.tsx / awc-menu.css, awc-menu-item.css,
+// awc-sub-menu-item.css, awc-menu-item-group.css). Pure data so the geometry is testable headless.
 
 /// CSS length with the units the source hooks accept here: px, bare numbers (px), vh, vw and %.
 struct AWCMenuLength: Equatable {
@@ -22,7 +22,7 @@ struct AWCMenuLength: Equatable {
     }
 }
 
-/// The md-menu and md-menu-item CSS custom properties (hooks). Values are CSS lengths; colors are hex.
+/// The awc-menu and awc-menu-item CSS custom properties (hooks). Values are CSS lengths; colors are hex.
 public struct AWCMenuAppearance: Equatable, Sendable {
     public var minWidth: String?, maxWidth: String?, maxBlockSize: String?, viewportMargin: String?
     public var groupGap: String?, sectionGap: String?, groupShape: String?, groupContainerShape: String?
@@ -78,7 +78,7 @@ extension EnvironmentValues {
     var awcMenuReducedMotion: Bool? { get { self[AWCMenuReducedMotionKey.self] } set { self[AWCMenuReducedMotionKey.self] = newValue } }
 }
 public extension View {
-    /// md-menu / md-menu-item hooks for every menu in this subtree (inner scopes override outer ones per hook).
+    /// awc-menu / awc-menu-item hooks for every menu in this subtree (inner scopes override outer ones per hook).
     func awcMenuAppearance(_ appearance: AWCMenuAppearance) -> some View { modifier(AWCMenuAppearanceModifier(appearance: appearance)) }
     /// Test and preview override of the reduced-motion preference for menus.
     func awcMenuReducedMotion(_ reduced: Bool?) -> some View { environment(\.awcMenuReducedMotion, reduced) }
@@ -89,7 +89,7 @@ private struct AWCMenuAppearanceModifier: ViewModifier {
     func body(content: Content) -> some View { content.environment(\.awcMenuAppearance, outer.merging(appearance)) }
 }
 
-/// md-menu properties (source defaults).
+/// awc-menu properties (source defaults).
 struct AWCMenuModel: Equatable {
     var open = false, anchor = "", placement = "bottom-start", quick = false, variant = "baseline", layout = "standard"
     var useGap = false, emptyText = "", matchAnchorWidth = false, responsive = false, persistent = false, autoFocus = true
@@ -110,7 +110,7 @@ struct AWCMenuModel: Equatable {
     var groupedGapCards: Bool { grouped && useGap }
 }
 
-/// md-menu-item / md-sub-menu-item properties.
+/// awc-menu-item / awc-sub-menu-item properties.
 struct AWCMenuItemModel: Equatable {
     var sub = false, headline = "", supportingText = "", trailingText = "", disabled = false, selected = false, indeterminate = false
     var keepOpen = false, divider = false, gap = false, badge = "", type = "button", checkPosition = "end", presentation = "menuitem"
@@ -118,7 +118,7 @@ struct AWCMenuItemModel: Equatable {
     init(tag: String, _ p: [String: AWCValue]) {
         func b(_ k: String) -> Bool { p[k]?.bool ?? false }
         func s(_ k: String) -> String { p[k]?.string ?? "" }
-        sub = tag == "md-sub-menu-item"; headline = s("headline"); supportingText = s("supportingText"); trailingText = sub ? "" : s("trailingText")
+        sub = tag == "awc-sub-menu-item"; headline = s("headline"); supportingText = s("supportingText"); trailingText = sub ? "" : s("trailingText")
         disabled = b("disabled"); selected = !sub && b("selected"); indeterminate = !sub && b("indeterminate"); keepOpen = b("keepOpen")
         divider = b("divider"); gap = b("gap"); badge = s("badge")
         let t = s("type"); type = sub ? "button" : (["checkbox", "radio"].contains(t) ? t : "button")
@@ -152,7 +152,7 @@ struct AWCMenuSpacing {
     }
 }
 
-/// Row metrics of md-menu-item / md-sub-menu-item for a density scale, variant and hooks.
+/// Row metrics of awc-menu-item / awc-sub-menu-item for a density scale, variant and hooks.
 struct AWCMenuRowMetrics: Equatable {
     let height: Double, paddingInline: Double, gap: Double, iconSize: Double, checkSize: Double
     let headlineSize: Double, headlineLine: Double, supportingSize: Double, supportingLine: Double
@@ -179,15 +179,15 @@ struct AWCMenuRowCorners: Equatable {
                    : AWCCornerShape(topLeft: c(ss), topRight: c(se), bottomRight: c(ee), bottomLeft: c(es))
     }
     var values: [Double] { [ss, se, es, ee] }
-    /// md-menu.css `::slotted` rules (direct menu children; they win over the row's own `:host` rules) and
-    /// md-menu-item.css / md-sub-menu-item.css `:host` rules (rows inside groups).
+    /// awc-menu.css `::slotted` rules (direct menu children; they win over the row's own `:host` rules) and
+    /// awc-menu-item.css / awc-sub-menu-item.css `:host` rules (rows inside groups).
     static func resolve(variant: String, first: Bool, last: Bool, afterGap: Bool, gap: Bool, directChild: Bool,
                         hover: Bool, active: Bool, selected: Bool, sub: Bool) -> Self {
         guard variant != "baseline" else { return .all(0) }
         let small = 8.0, large = 16.0, xs = 4.0, medium = 12.0
         var r = Self.all(small); if first { r.ss = large; r.se = large }; if last { r.es = large; r.ee = large }
         if directChild {
-            // Source order inside md-menu.css: hover (0,1,1) < active/selected (0,1,1) < first:hover (0,2,1) < last:hover < first:last:hover.
+            // Source order inside awc-menu.css: hover (0,1,1) < active/selected (0,1,1) < first:hover (0,2,1) < last:hover < first:last:hover.
             if hover { r = .all(xs) }
             if active || (selected && !sub) { r = .all(medium) }
             if hover && first && last { r = .all(large) }
@@ -209,7 +209,7 @@ struct AWCMenuRowCorners: Equatable {
     }
 }
 
-/// Colors of the three menu variants (md-menu.css surfaces, md-menu-item.css / md-sub-menu-item.css rows).
+/// Colors of the three menu variants (awc-menu.css surfaces, awc-menu-item.css / awc-sub-menu-item.css rows).
 struct AWCMenuPalette {
     let tokens: [String: String]
     func c(_ name: String, _ fallback: String) -> String { tokens["--md-sys-color-" + name] ?? fallback }
@@ -244,7 +244,7 @@ struct AWCMenuPalette {
     static let groupShadow: [AWCBoxShadow] = [.init(y: 1, blur: 2, color: "#00000026"), .init(y: 2, blur: 6, color: "#0000001A")]
 }
 
-/// md-menu `positionMenu()`: placement, flips, viewport clamp, responsive sheet and the scroll cap.
+/// awc-menu `positionMenu()`: placement, flips, viewport clamp, responsive sheet and the scroll cap.
 struct AWCMenuSurfacePlacement: Equatable {
     var origin: CGPoint, width: Double, cap: Double, vertical: String, horizontal: String, responsive: Bool
     /// `chrome` is the surface height outside the scroll viewport (padding + header), `content` the viewport's natural height.
@@ -291,7 +291,7 @@ struct AWCMenuSurfacePlacement: Equatable {
     var unitAnchor: UnitPoint { .init(x: horizontal == "start" ? 0 : 1, y: vertical == "bottom" ? 0 : 1) }
 }
 
-/// md-sub-menu-item `autoPositionSubmenu()`: inline-end of the row, flipped to inline-start when only that fits; clamped.
+/// awc-sub-menu-item `autoPositionSubmenu()`: inline-end of the row, flipped to inline-start when only that fits; clamped.
 func awcSubmenuOrigin(row: CGRect, size: CGSize, viewport: CGSize, rtl: Bool) -> CGPoint {
     let w = Double(size.width > 0 ? size.width : 200), h = Double(size.height > 0 ? size.height : 200), vw = Double(viewport.width), vh = Double(viewport.height), m = 8.0
     let endLeft = rtl ? Double(row.minX) - w : Double(row.maxX), startLeft = rtl ? Double(row.maxX) : Double(row.minX) - w

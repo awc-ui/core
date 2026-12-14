@@ -74,7 +74,7 @@ import kotlin.math.roundToInt
 // MARK: hooks, controller, probe
 
 /**
- * The twelve public hooks of md-breadcrumbs (`--md-breadcrumbs-*`) and md-breadcrumb-item (`--md-breadcrumb-item-*`).
+ * The twelve public hooks of awc-breadcrumbs (`--md-breadcrumbs-*`) and awc-breadcrumb-item (`--md-breadcrumb-item-*`).
  * Lengths are dp, the stagger milliseconds, colours `#RRGGBB(AA)`; [itemPadding] is the CSS padding shorthand (one to four
  * values). Unset hooks keep the density-derived defaults of the source; nearer scopes win.
  */
@@ -121,13 +121,13 @@ internal val LocalAWCBreadcrumbsAppearance = staticCompositionLocalOf { AWCBread
 internal val LocalAWCBreadcrumbsController = staticCompositionLocalOf<AWCBreadcrumbsController?> { null }
 /** Overrides the system animator setting for trails (null follows the system). */
 val LocalAWCBreadcrumbsReducedMotion = staticCompositionLocalOf<Boolean?> { null }
-/** Applies md-breadcrumbs / md-breadcrumb-item hook values to descendant trails (nearer values win). */
+/** Applies awc-breadcrumbs / awc-breadcrumb-item hook values to descendant trails (nearer values win). */
 @Composable
 fun AWCBreadcrumbsAppearanceScope(appearance: AWCBreadcrumbsAppearance, content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalAWCBreadcrumbsAppearance provides LocalAWCBreadcrumbsAppearance.current.merging(appearance.normalized()), content = content)
 }
 /**
- * `::part()` styling of md-breadcrumb-item: separator (color, font-size), icon / label (color), link (color,
+ * `::part()` styling of awc-breadcrumb-item: separator (color, font-size), icon / label (color), link (color,
  * `text-decoration: underline`), static (color, background-color, border width and colour) and state-layer (background-color,
  * opacity). Part rules come from the outer tree, so they win over the hooks and every internal state rule: a link colour holds on
  * hover, a static colour / background replaces the current-page and disabled ones, and a state-layer opacity shows in every state
@@ -166,7 +166,7 @@ fun AWCBreadcrumbsAppearanceScope(appearance: AWCBreadcrumbsAppearance, content:
     }
 }
 /**
- * `::part()` styling of md-breadcrumbs: list (background-color and the CSS padding shorthand, physical edges), separator (the
+ * `::part()` styling of awc-breadcrumbs: list (background-color and the CSS padding shorthand, physical edges), separator (the
  * overflow item's separator: color, font-size) and overflow-button (background-color in every state, replacing the hover / focus
  * tint, and the colour of its dots) and overflow (the overflow item's box: background, border, radius and padding with the layout
  * shift, [AWCPartBox]; gate-7 R6-17).
@@ -199,16 +199,16 @@ fun AWCBreadcrumbsAppearanceScope(appearance: AWCBreadcrumbsAppearance, content:
 }
 internal val LocalAWCBreadcrumbItemPartAppearance = staticCompositionLocalOf { AWCBreadcrumbItemPartAppearance() }
 internal val LocalAWCBreadcrumbsPartAppearance = staticCompositionLocalOf { AWCBreadcrumbsPartAppearance() }
-/** Applies md-breadcrumb-item `::part()` styling to descendant crumbs. */
+/** Applies awc-breadcrumb-item `::part()` styling to descendant crumbs. */
 @Composable
 fun AWCBreadcrumbItemPartAppearanceScope(appearance: AWCBreadcrumbItemPartAppearance, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCBreadcrumbItemPartAppearance provides LocalAWCBreadcrumbItemPartAppearance.current.merging(appearance), content = content)
-/** Applies md-breadcrumbs `::part()` styling to descendant trails. */
+/** Applies awc-breadcrumbs `::part()` styling to descendant trails. */
 @Composable
 fun AWCBreadcrumbsPartAppearanceScope(appearance: AWCBreadcrumbsPartAppearance, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCBreadcrumbsPartAppearance provides LocalAWCBreadcrumbsPartAppearance.current.merging(appearance), content = content)
 
-/** md-breadcrumbs' methods: expand() and collapse() set the trail state and emit mdExpand (even with maxItems 0, as the source). */
+/** awc-breadcrumbs' methods: expand() and collapse() set the trail state and emit mdExpand (even with maxItems 0, as the source). */
 class AWCBreadcrumbsController {
     internal var setExpanded: ((Boolean) -> Unit)? = null
     val isConnected: Boolean get() = setExpanded != null
@@ -275,7 +275,7 @@ internal class BreadcrumbPalette(private val tokens: Map<String, String>, a: AWC
     val focusRing = t("secondary", 0xFF625B71)
     val toggle = t("on-surface-variant", 0xFF49454F)
 }
-/** One md-breadcrumb-item of a trail: its published properties and the values the trail assigns (authored order). */
+/** One awc-breadcrumb-item of a trail: its published properties and the values the trail assigns (authored order). */
 internal class BreadcrumbChild {
     var props by mutableStateOf<Props>(emptyMap())
     var index by mutableIntStateOf(-1)
@@ -410,8 +410,8 @@ private fun Modifier.breadcrumbUnderline(active: Boolean, color: Color, font: In
 // MARK: trail
 
 /**
- * md-breadcrumbs: a navigation landmark holding the wrapping list (`flex-wrap: wrap; align-items: center; gap: 0 <gap>`)
- * of its md-breadcrumb-item children, the separators and the overflow toggle. The trail computes the source model in its
+ * awc-breadcrumbs: a navigation landmark holding the wrapping list (`flex-wrap: wrap; align-items: center; gap: 0 <gap>`)
+ * of its awc-breadcrumb-item children, the separators and the overflow toggle. The trail computes the source model in its
  * layout pass from the authored order: item index/total, the current crumb (the last unless an author marks another), and
  * the collapse window (`maxItems > 0 && count > maxItems && !expanded`, before ≥ 0, after ≥ 1).
  */
@@ -435,7 +435,7 @@ internal fun NativeBreadcrumbs(p: Props, emit: EventSink, slot: Slot?) {
         if (trail.expanded == next) return
         trail.expanded = next
         val detail = mapOf<String, AWCValue>("expanded" to next, "itemCount" to trail.order.size)
-        val event = AWCActionEvent("mdExpand", "md-breadcrumbs", detail)   // cancelable like the source event, and ignored
+        val event = AWCActionEvent("mdExpand", "awc-breadcrumbs", detail)   // cancelable like the source event, and ignored
         dispatchNativeAction(event, action, actionTarget?.listeners?.invoke().orEmpty())
         emitNow("mdExpand", detail)
     }
@@ -512,7 +512,7 @@ internal fun NativeBreadcrumbs(p: Props, emit: EventSink, slot: Slot?) {
     }
 }
 
-/** md-breadcrumb-item. Inside a trail it renders as the trail assigns; alone it is the first crumb of a trail of one. */
+/** awc-breadcrumb-item. Inside a trail it renders as the trail assigns; alone it is the first crumb of a trail of one. */
 @Composable
 internal fun NativeBreadcrumbItem(p: Props, emit: EventSink, slot: Slot?, child: BreadcrumbChild?) {
     val context = LocalBreadcrumbsTrail.current
@@ -534,7 +534,7 @@ internal fun NativeBreadcrumbItem(p: Props, emit: EventSink, slot: Slot?, child:
 /**
  * One crumb: the leading separator (index > 0) and its surface — a link (href, not current, not disabled) with hover
  * (hover colour, 2 dp inline nudge, 8 % layer), keyboard focus (12 % layer, 3 dp secondary ring offset 2), press (12 %
- * layer) and the md-ripple wave, or a static span (current page pill: secondary-container, weight 600, FILL 1 icon).
+ * layer) and the awc-ripple wave, or a static span (current page pill: secondary-container, weight 600, FILL 1 icon).
  * Labels truncate at 32 ch with an ellipsis and keep the full accessible name.
  */
 @Composable
@@ -580,7 +580,7 @@ private fun BreadcrumbCrumb(p: Props, emit: EventSink, slot: Slot?, child: Bread
     fun select(source: String) {
         if (!isLink) return
         val detail = mapOf<String, AWCValue>("href" to href, "label" to label, "current" to current, "itemIndex" to index, "itemTotal" to total)
-        val event = AWCActionEvent("mdSelect", "md-breadcrumb-item", detail, targetID = actionID, activation = AWCActivationMetadata(source))
+        val event = AWCActionEvent("mdSelect", "awc-breadcrumb-item", detail, targetID = actionID, activation = AWCActivationMetadata(source))
         dispatchNativeAction(event, action, actionTarget?.listeners?.invoke().orEmpty())
         emitNow("mdSelect", detail)
         if (!event.defaultPrevented) AWCNavigationRequest.from(href, p.str("target", "_self"))?.let { router.open(it) }

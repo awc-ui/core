@@ -6,7 +6,7 @@
  * ICON through status.ts, the LABEL through the dictionary key beside it.
  * Nothing here contains English.
  *
- * EVERY BINDING ONTO AN md-* ELEMENT IS [attr.x], NEVER [x].
+ * EVERY BINDING ONTO AN awc-* ELEMENT IS [attr.x], NEVER [x].
  *
  * A lazily-hydrated custom element does not have the property yet when Angular
  * first binds, so a plain [icon] sets a field on a plain HTMLElement and the
@@ -151,13 +151,13 @@ export class TimeTextComponent {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <md-chip
+    <awc-chip
       variant="assist"
       [attr.appearance]="appearance"
       [attr.color]="color"
       [attr.icon]="icon"
       [attr.label]="t(labelKey)"
-    ></md-chip>
+    ></awc-chip>
   `,
 })
 export class StateChipComponent {
@@ -246,20 +246,20 @@ export class RsvpChipComponent {
 /* ----------------------------------------------------------------- people */
 
 @Component({
-  selector: 'awc-avatar',
+  selector: 'awc-showcase-avatar',
   standalone: true,
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <md-avatar
+    <awc-avatar
       [attr.src]="person.avatar"
       [attr.name]="person.displayName"
       [attr.initials]="person.initials"
       [attr.size]="size"
       [attr.label]="person.displayName"
       [attr.alt]="alt"
-    ></md-avatar>
+    ></awc-avatar>
   `,
 })
 export class AvatarComponent {
@@ -279,11 +279,11 @@ export class AvatarComponent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (person.verified) {
-      <md-tooltip [attr.text]="label">
+      <awc-tooltip [attr.text]="label">
         <span class="verified material-symbols-outlined" role="img" [attr.aria-label]="label"
           >verified</span
         >
-      </md-tooltip>
+      </awc-tooltip>
     }
   `,
 })
@@ -333,11 +333,11 @@ export class MediaComponent {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <md-tooltip [attr.text]="label">
+    <awc-tooltip [attr.text]="label">
       <span class="material-symbols-outlined" role="img" [attr.aria-label]="label">{{
         glyph
       }}</span>
-    </md-tooltip>
+    </awc-tooltip>
   `,
 })
 export class AudienceMarkComponent {
@@ -362,13 +362,13 @@ export class AudienceMarkComponent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (action) {
-      <md-button
+      <awc-button
         [attr.variant]="action.variant"
         [attr.size]="size"
         [attr.icon]="action.icon"
         [attr.data-person]="person.id"
         (mdClick)="act.emit(next)"
-        >{{ label }}</md-button
+        >{{ label }}</awc-button
       >
     }
   `,
@@ -469,7 +469,7 @@ export class ReactionSummaryComponent {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <span class="react">
-      <md-button
+      <awc-button
         class="react__main"
         variant="text"
         [attr.icon]="mainIcon"
@@ -477,7 +477,7 @@ export class ReactionSummaryComponent {
         [attr.data-on]="mine ? '' : null"
         [attr.aria-label]="mainLabel"
         (mdClick)="pick.emit(mine ? null : 'like')"
-        >{{ mainText }}</md-button
+        >{{ mainText }}</awc-button
       >
 
       <span
@@ -502,13 +502,13 @@ export class ReactionSummaryComponent {
         }
       </span>
 
-      <md-icon-button
+      <awc-icon-button
         class="react__toggle"
         icon="add_reaction"
         [attr.aria-label]="pickLabel"
         [attr.aria-expanded]="open"
         (mdClick)="open = !open"
-      ></md-icon-button>
+      ></awc-icon-button>
     </span>
   `,
 })

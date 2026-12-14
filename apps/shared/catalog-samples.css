@@ -23,7 +23,7 @@
   grid-template-columns: repeat(auto-fit, min(120px, 100%));
 }
 
-.catalog-button-samples > md-button {
+.catalog-button-samples > awc-button {
   --md-button-width: 100%;
 }
 

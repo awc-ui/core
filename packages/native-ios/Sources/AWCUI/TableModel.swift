@@ -1,6 +1,6 @@
 import SwiftUI
 
-// MARK: Column template (md-table `column-template` / `columns` / derived count)
+// MARK: Column template (awc-table `column-template` / `columns` / derived count)
 
 /// Minimum sizing function of one grid track (CSS Grid `minmax()` first argument).
 enum AWCTableTrackMin: Equatable { case px(Double), percent(Double), auto, minContent, maxContent }
@@ -12,8 +12,8 @@ struct AWCTableTrack: Equatable {
     var flex: Double { if case .fr(let f) = max { return f }; return 0 }
 }
 
-/// `grid-template-columns` subset used by md-table: px / % / fr / auto / min- and max-content,
-/// `minmax(a, b)`, `max(Npx, a)` floors (md-table.tsx floorTrack), `fit-content(Npx)` and `repeat(n, …)`.
+/// `grid-template-columns` subset used by awc-table: px / % / fr / auto / min- and max-content,
+/// `minmax(a, b)`, `max(Npx, a)` floors (awc-table.tsx floorTrack), `fit-content(Npx)` and `repeat(n, …)`.
 enum AWCTableTemplate {
     static func parse(_ raw: String) -> [AWCTableTrack]? {
         let tokens = split(raw.trimmingCharacters(in: .whitespacesAndNewlines))
@@ -76,7 +76,7 @@ enum AWCTableTemplate {
             return length(t).map { .px($0) }
         }
     }
-    /// md-table floorTrack: `minmax(max(N, a), b)`; keyword minimums become N; fit-content tracks are not floored.
+    /// awc-table floorTrack: `minmax(max(N, a), b)`; keyword minimums become N; fit-content tracks are not floored.
     static func floored(_ t: AWCTableTrack, _ need: Double) -> AWCTableTrack {
         if case .fitContent = t.max { return t }
         switch t.min {
@@ -112,7 +112,7 @@ enum AWCTableTemplate {
 /// One grid item's contribution: the columns it spans and its min-/max-content outer widths.
 struct AWCTableContribution: Equatable { var start: Int, span: Int, minContent: Double, maxContent: Double }
 
-/// CSS Grid track sizing (css-grid-1 §11) for one axis with a definite container width, as md-table uses it:
+/// CSS Grid track sizing (css-grid-1 §11) for one axis with a definite container width, as awc-table uses it:
 /// the grid is `min-inline-size: var(--_min-width, max-content)` inside a 100%-wide host.
 enum AWCTableColumnSolver {
     /// Returns resolved track widths and the grid width (≥ available; overflow scrolls).
@@ -193,7 +193,7 @@ enum AWCTableColumnSolver {
         for item in items where item.span == 1 && tracks.indices.contains(item.start) {
             let i = item.start, t = tracks[i]
             switch t.min {
-            case .auto: base[i] = Swift.max(base[i], 0)     // md-table-cell: min-inline-size: 0 → minimum contribution 0
+            case .auto: base[i] = Swift.max(base[i], 0)     // awc-table-cell: min-inline-size: 0 → minimum contribution 0
             case .minContent: base[i] = Swift.max(base[i], item.minContent)
             case .maxContent: base[i] = Swift.max(base[i], item.maxContent)
             default: break
@@ -222,7 +222,7 @@ enum AWCTableColumnSolver {
 
 // MARK: Density, metrics and tokens
 
-/// md-table's density-dependent metrics (md-table.css / md-table-row.css / md-table-cell.css).
+/// awc-table's density-dependent metrics (awc-table.css / awc-table-row.css / awc-table-cell.css).
 struct AWCTableMetrics: Equatable {
     var rowHeight: Double, headHeight: Double, padInline: Double, padBlock: Double
     var fontSize: Double, lineHeight: Double, scale: Double, compact: Bool, comfortable: Bool
@@ -252,7 +252,7 @@ struct AWCTableMetrics: Equatable {
     }
 }
 
-/// Public `--md-table-*` hooks (CSS custom properties of md-table).
+/// Public `--md-table-*` hooks (CSS custom properties of awc-table).
 struct AWCTableHooks: Equatable {
     var bodyMaxHeight: Double? = nil, cellPaddingBlock: Double? = nil, cellPaddingInline: Double? = nil, columnsTemplate: String? = nil
     var dividerColor: String? = nil, emptyMinHeight: Double? = nil, footBackground: String? = nil, headBackground: String? = nil
@@ -261,7 +261,7 @@ struct AWCTableHooks: Equatable {
     var rowSelectedColor: String? = nil, stripeColor: String? = nil
     /// Reads `style="--md-table-…: …"` declarations (the oracle authors hooks inline).
     init() {}
-    /// md-table's hooks from the family's custom properties (inherited and authored).
+    /// awc-table's hooks from the family's custom properties (inherited and authored).
     init(vars v: AWCTableVars) {
         bodyMaxHeight = v.length("--md-table-body-max-h"); cellPaddingBlock = v.length("--md-table-cell-padding-block")
         cellPaddingInline = v.length("--md-table-cell-padding-inline"); columnsTemplate = v["--md-table-columns-template"]
@@ -319,7 +319,7 @@ struct AWCTableHooks: Equatable {
 // MARK: Behaviour models (selection, sort, pagination) — pure, shared with tests
 
 enum AWCTableSort {
-    /// md-table handleSortRequest: first activation starts at the label's default order; then
+    /// awc-table handleSortRequest: first activation starts at the label's default order; then
     /// first → second → none → first.
     static func next(currentColumn: String, currentOrder: String, column: String, defaultOrder: String) -> (column: String, order: String) {
         let first = defaultOrder == "desc" ? "desc" : "asc", second = first == "asc" ? "desc" : "asc"
@@ -339,7 +339,7 @@ struct AWCTableSelectableRow: Equatable { var id: String, value: String, selecte
 struct AWCTableSelectionState: Equatable {
     var count: Int, total: Int, values: [String], all: Bool, indeterminate: Bool
     var detail: AWCValue { ["count": .number(Double(count)), "total": .number(Double(total)), "values": .array(values.map { .string($0) }), "all": .bool(all), "indeterminate": .bool(indeterminate)] }
-    /// md-table recomputeSelection: values are row values or the row's index among body rows (T1).
+    /// awc-table recomputeSelection: values are row values or the row's index among body rows (T1).
     static func compute(_ rows: [AWCTableSelectableRow]) -> AWCTableSelectionState {
         let selectable = rows.filter { !$0.disabled && $0.selectable }
         let selected = selectable.filter(\.selected)
@@ -350,7 +350,7 @@ struct AWCTableSelectionState: Equatable {
     }
 }
 
-/// md-table-pagination arithmetic (md-table-pagination.tsx).
+/// awc-table-pagination arithmetic (awc-table-pagination.tsx).
 struct AWCTablePaginationModel: Equatable {
     var count: Int, page: Int, rowsPerPage: Int
     /// `rows-per-page-options`: comma list; `all` = count (or -1 with no count) labelled `label-all`;
@@ -377,7 +377,7 @@ struct AWCTablePaginationModel: Equatable {
     }
 }
 
-/// `label-selected` on md-table-toolbar: the first `%count%` replaced by the en-US grouped count (`toLocaleString`).
+/// `label-selected` on awc-table-toolbar: the first `%count%` replaced by the en-US grouped count (`toLocaleString`).
 func awcTableSelectedLabel(_ template: String, count: Int) -> String {
     guard let r = template.range(of: "%count%") else { return template }
     let f = NumberFormatter(); f.locale = Locale(identifier: "en_US"); f.numberStyle = .decimal

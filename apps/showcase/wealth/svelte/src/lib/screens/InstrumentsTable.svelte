@@ -80,17 +80,17 @@
   }
 </script>
 
-<md-table-container variant="outlined" max-height="70vh" class="table-host">
-  <md-table-toolbar
+<awc-table-container variant="outlined" max-height="70vh" class="table-host">
+  <awc-table-toolbar
     slot="top"
     headline={$t('wealth.panel.universe')}
     supporting-text={$t('wealth.common.showing', {
       shown: pageRows.length,
       total: rows.length,
     })}
-  ></md-table-toolbar>
+  ></awc-table-toolbar>
 
-  <md-table
+  <awc-table
     bind:this={tableEl}
     label={$t('wealth.panel.universe')}
     column-template={layout.columns}
@@ -111,38 +111,38 @@
 
     <HoldingsHead {columns} />
 
-    <md-table-body>
+    <awc-table-body>
       {#each pageRows as instrument (instrument.id)}
-        <md-table-row value={instrument.id}>
-          <md-table-cell>
+        <awc-table-row value={instrument.id}>
+          <awc-table-cell>
             <span class="strong">
               <Highlight text={instrument.ticker} {query} />
             </span>
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             <Highlight text={instrument.name} {query} />
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             <Chips kind="instrumentType" value={instrument.type} />
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             <Chips kind="assetClass" value={instrument.assetClass} />
-          </md-table-cell>
-          <md-table-cell>{$t(instrument.sectorKey)}</md-table-cell>
-          <md-table-cell>{$t(instrument.regionKey)}</md-table-cell>
-          <md-table-cell>{instrument.currency}</md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell>{$t(instrument.sectorKey)}</awc-table-cell>
+          <awc-table-cell>{$t(instrument.regionKey)}</awc-table-cell>
+          <awc-table-cell>{instrument.currency}</awc-table-cell>
+          <awc-table-cell numeric>
             <Money value={instrument.price} currency={instrument.currency} digits={2} />
-          </md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell numeric>
             <Signed value={instrument.dayChangePct} kind="percent" />
-          </md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell numeric>
             <Signed value={instrument.twelveMonthReturn} kind="percent" />
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             <!--
-              `aria-hidden`, and deliberately. md-sparkline names itself with
+              `aria-hidden`, and deliberately. awc-sparkline names itself with
               a generated English sentence, and twenty-five of those would be
               read out in a table whose previous three columns already carry
               the price, the day's move and the twelve-month return in
@@ -162,13 +162,13 @@
                 height="28px"
               />
             </div>
-          </md-table-cell>
-        </md-table-row>
+          </awc-table-cell>
+        </awc-table-row>
       {/each}
-    </md-table-body>
-  </md-table>
+    </awc-table-body>
+  </awc-table>
 
-  <md-table-pagination
+  <awc-table-pagination
     slot="bottom"
     count={rows.length}
     page={safePage}
@@ -178,5 +178,5 @@
     {...paginationLabels($t)}
     on:mdPageChange={onPageChange}
     on:mdRowsPerPageChange={onRowsPerPageChange}
-  ></md-table-pagination>
-</md-table-container>
+  ></awc-table-pagination>
+</awc-table-container>

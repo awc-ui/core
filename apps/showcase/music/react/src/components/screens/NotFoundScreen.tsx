@@ -24,14 +24,14 @@ export function NotFoundScreen() {
     <Screen title={t('music.screen.notFound.title')} subtitle={t('music.screen.notFound.subtitle')}>
       <EmptyState message={t('music.screen.notFound.subtitle')} />
       <div className="row">
-        <md-button
+        <awc-button
           class="notfound__home"
           variant="filled"
           icon="home"
           onClick={() => push(route.home())}
         >
           {t('music.nav.home')}
-        </md-button>
+        </awc-button>
       </div>
     </Screen>
   );

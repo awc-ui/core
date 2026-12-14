@@ -5,7 +5,7 @@ test('radio preview uses one direct Core group and preserves native keyboard and
   await page.goto('/md-radio-experimental');
   const group = page.getByRole('radiogroup', { name: 'Shipping method' });
   await expect(group).toHaveAttribute('data-awc-radio-ready', '');
-  const radios = group.locator(':scope > md-radio');
+  const radios = group.locator(':scope > awc-radio');
   await expect(radios).toHaveCount(5);
   await expect(page.locator('md-radio-group')).toHaveCount(0);
   await expect(group.locator('awc-shell')).toHaveCount(0);
@@ -96,7 +96,7 @@ test('EditForm saves the selected key once when actual Server radio delivery is 
   await page.evaluate(() => {
     window.radioSubmitProbe.arm();
     const form = document.querySelector('#radio-edit-form');
-    form.querySelector('md-radio[value=express]').click();
+    form.querySelector('awc-radio[value=express]').click();
   });
   // Separate transport flushes so SignalR cannot batch the submit with the held radio frame.
   await expect.poll(() => page.evaluate(() => window.radioSubmitProbe.count())).toBe(1);
@@ -121,7 +121,7 @@ test('a held Server command cannot select a replacement with the same member key
   await expect(group).toHaveAttribute('data-awc-radio-ready', '');
   await page.evaluate(() => {
     window.radioSubmitProbe.arm();
-    document.querySelector('#radio-edit-form md-radio[value=express]').click();
+    document.querySelector('#radio-edit-form awc-radio[value=express]').click();
   });
   await expect.poll(() => page.evaluate(() => window.radioSubmitProbe.count())).toBe(1);
   await page.getByRole('button', { name: 'Replace express' }).click();
@@ -137,7 +137,7 @@ test('a held Server command cannot select a replacement with the same member key
 
 for (const retryFrom of ['group', 'standalone']) {
   test(`a radio Core 404 exposes scoped Retry and cleans up on removal (retry from ${retryFrom})`, allEngineOptions, async ({ page }) => {
-    const moduleUrl = url => /\/core\/components\/md-radio(?:\.[^/.]+)?\.js$/.test(url.pathname);
+    const moduleUrl = url => /\/core\/components\/awc-radio(?:\.[^/.]+)?\.js$/.test(url.pathname);
     const rejectModule = route => route.fulfill({ status: 404, contentType: 'text/javascript', body: '' });
     await page.route(moduleUrl, rejectModule);
     await Promise.all([
@@ -146,9 +146,9 @@ for (const retryFrom of ['group', 'standalone']) {
     ]);
 
     const shipping = page.locator('#radio-form [data-awc-radio-group-id]');
-    const standalone = page.locator('#radio-form awc-shell[data-awc-kind=md-radio] > md-radio');
+    const standalone = page.locator('#radio-form awc-shell[data-awc-kind=awc-radio] > awc-radio');
     const groupFailure = page.locator('#radio-form awc-shell[data-awc-kind=div] + [data-awc-startup-failure]');
-    const standaloneFailure = page.locator('#radio-form awc-shell[data-awc-kind=md-radio] > [data-awc-startup-failure]');
+    const standaloneFailure = page.locator('#radio-form awc-shell[data-awc-kind=awc-radio] > [data-awc-startup-failure]');
     const deliveryFailure = page.locator('#radio-edit-form [data-awc-startup-failure]');
     for (const failure of [groupFailure, standaloneFailure, deliveryFailure]) {
       await expect(failure).toHaveAttribute('role', 'alert');
@@ -161,7 +161,7 @@ for (const retryFrom of ['group', 'standalone']) {
 
     // A render outside the failed radios can still run, and does not add another notice.
     await page.getByRole('button', { name: 'Replace express' }).click();
-    await expect(page.locator('#radio-edit-form md-radio[aria-label="Replacement express delivery"]')).toHaveCount(1);
+    await expect(page.locator('#radio-edit-form awc-radio[aria-label="Replacement express delivery"]')).toHaveCount(1);
     const failures = page.locator('[data-awc-startup-failure]');
     await expect(failures).toHaveCount(3);
 
@@ -197,7 +197,7 @@ for (const retryFrom of ['group', 'standalone']) {
 // Check the actual circle and every line of visible label text, including clipping
 // ancestors. Accessible names and document scrollWidth cannot detect this bug.
 async function expectRadioLabelGeometry(page, names) {
-  const radios = page.locator('.radio-lab md-radio');
+  const radios = page.locator('.radio-lab awc-radio');
   await expect(radios).toHaveCount(names.length);
   for (const name of names) {
     const radio = page.getByRole('radio', { name, exact: true });
@@ -262,7 +262,7 @@ for (const width of [402, 1280]) {
     for (const group of [shipping, delivery]) {
       await expect(group).toHaveAttribute('data-awc-radio-ready', '');
       expect(await group.evaluate(node => getComputedStyle(node).display)).not.toBe('contents');
-      await expect(group.locator(':scope > :not(md-radio)')).toHaveCount(0);
+      await expect(group.locator(':scope > :not(awc-radio)')).toHaveCount(0);
     }
     await expect(page.getByRole('radio')).toHaveCount(8);
     await page.evaluate(() => document.fonts.ready.then(() => null));
@@ -306,7 +306,7 @@ for (const width of [402, 1280]) {
     await expect(page.getByTestId('changes')).toHaveText('2');
 
     await page.getByRole('button', { name: 'Reverse radios' }).click();
-    await expect.poll(() => shipping.locator(':scope > md-radio').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))))
+    await expect.poll(() => shipping.locator(':scope > awc-radio').evaluateAll(nodes => nodes.map(node => node.getAttribute('aria-label'))))
       .toEqual(['c', 'b', 'soft', 'hard', 'a']);
     await expectRadioLabelGeometry(page, names);
     await (await label(radio('c'))).click();

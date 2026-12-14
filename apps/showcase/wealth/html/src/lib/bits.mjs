@@ -128,18 +128,18 @@ export function signed(t, value, { kind = 'money', currency = 'EUR', compact = f
  * A count, as a small chip.
  *
  * This is what goes in a KPI tile's `trailing` slot and beside a panel title —
- * NOT `md-badge`. A badge has to sit on a host it can overlap, and dropped into
+ * NOT `awc-badge`. A badge has to sit on a host it can overlap, and dropped into
  * a card's foot it anchors to the card's corner and is clipped in half. A chip
  * is a standalone element that takes its own space, which is what a count in a
  * row of facts actually is.
  */
 export function count(t, value, { color = 'primary' } = {}) {
-  return html`<md-chip${attrs({
+  return html`<awc-chip${attrs({
     variant: 'assist',
     appearance: 'outlined',
     color,
     label: t.formatNumber(value, { maximumFractionDigits: 0 }),
-  })}></md-chip>`;
+  })}></awc-chip>`;
 }
 
 /** A plain number: a quantity, a count, a basis-point figure. */
@@ -243,13 +243,13 @@ export function highlight(text, query) {
  *   `trendLabels` — tooltip x labels, month ends, already formatted
  *   `trendFormat` — 'currency' | 'percent' | 'number', resolved by the client
  *   `trailing`    — a small node at the end of the foot row: a chip, a dot, a
- *                   `count()`. NOT a bare `md-badge` — a badge anchors against
+ *                   `count()`. NOT a bare `awc-badge` — a badge anchors against
  *                   the nearest positioned ancestor and is clipped by the
  *                   card's own overflow.
  */
 export function kpiTile(t, { label, value, hint, trend, trendLabels, trendFormat = 'currency', color = 'primary', trailing }) {
   const hasTrend = Array.isArray(trend) && trend.length > 1;
-  return html`<md-card variant="filled" full-width>
+  return html`<awc-card variant="filled" full-width>
     <div class="kpi">
       <p class="kpi__label">${label}</p>
       <p class="kpi__value">${value}</p>
@@ -273,7 +273,7 @@ export function kpiTile(t, { label, value, hint, trend, trendLabels, trendFormat
         ? html`<div class="kpi__foot"><span>${hint}</span>${trailing}</div>`
         : null}
     </div>
-  </md-card>`;
+  </awc-card>`;
 }
 
 /* ------------------------------------------------------------------ chips */
@@ -286,14 +286,14 @@ export function kpiTile(t, { label, value, hint, trend, trendLabels, trendFormat
  * `variant="filter"` and owns its own state.
  */
 function stateChip(t, { labelKey, color, appearance = 'filled', icon, title }) {
-  return html`<md-chip${attrs({
+  return html`<awc-chip${attrs({
     variant: 'assist',
     appearance,
     color,
     icon,
     label: t(labelKey),
     title,
-  })}></md-chip>`;
+  })}></awc-chip>`;
 }
 
 export function strategyChip(t, strategy) {
@@ -347,12 +347,12 @@ export function clientRoleChip(t, role) {
  * and takes the neutral surface treatment.
  */
 export function assetClassChip(t, assetClass) {
-  return html`<md-chip${attrs({
+  return html`<awc-chip${attrs({
     variant: 'assist',
     appearance: 'filled',
     color: assetClassRole[assetClass],
     label: t(`wealth.assetClass.${assetClass}`),
-  })}></md-chip>`;
+  })}></awc-chip>`;
 }
 
 export function instrumentTypeChip(t, type) {
@@ -417,7 +417,7 @@ export function activityCategoryChip(t, category) {
 /**
  * Every dot below carries a `label`.
  *
- * `md-status-dot`'s colour is the only thing it renders, so an unlabelled one
+ * `awc-status-dot`'s colour is the only thing it renders, so an unlabelled one
  * leaves colour as the sole carrier of meaning — which is exactly the failure
  * the `label` prop exists to prevent. The only case for dropping it is a dot
  * sitting immediately beside a chip that already says the same word, where
@@ -427,35 +427,35 @@ export function activityCategoryChip(t, category) {
  * already imported under those names.
  */
 export function kycStatusDot(t, status) {
-  return html`<md-status-dot inline${attrs({
+  return html`<awc-status-dot inline${attrs({
     state: kycDot[status],
     size: 'small',
     label: t(`wealth.kycStatus.${status}`),
-  })}></md-status-dot>`;
+  })}></awc-status-dot>`;
 }
 
 export function allocationStatusDot(t, status) {
-  return html`<md-status-dot inline${attrs({
+  return html`<awc-status-dot inline${attrs({
     state: allocationDot[status],
     size: 'small',
     label: t(`wealth.allocationStatus.${status}`),
-  })}></md-status-dot>`;
+  })}></awc-status-dot>`;
 }
 
 export function goalStatusDot(t, status) {
-  return html`<md-status-dot inline${attrs({
+  return html`<awc-status-dot inline${attrs({
     state: goalDot[status],
     size: 'small',
     label: t(`wealth.goalStatus.${status}`),
-  })}></md-status-dot>`;
+  })}></awc-status-dot>`;
 }
 
 export function orderStatusDot(t, status) {
-  return html`<md-status-dot inline${attrs({
+  return html`<awc-status-dot inline${attrs({
     state: orderDot[status],
     size: 'small',
     label: t(`wealth.orderStatus.${status}`),
-  })}></md-status-dot>`;
+  })}></awc-status-dot>`;
 }
 
 /* ----------------------------------------------------------------- meters */
@@ -463,12 +463,12 @@ export function orderStatusDot(t, status) {
 /**
  * A fraction against a cap, as a labelled linear meter.
  *
- * `md-meter` is for a read-only value in a known range — a funded percentage,
+ * `awc-meter` is for a read-only value in a known range — a funded percentage,
  * a weight, a coverage ratio. It is NOT a progress indicator: nothing here is
  * loading. The bar is clamped into 0…`max`; the text keeps the real value.
  */
 export function ratioMeter(t, { label, fraction, color, max = 1, thickness = 10 }) {
-  return html`<md-meter${attrs({
+  return html`<awc-meter${attrs({
     value: Math.max(0, Math.min(max, fraction)) * 100,
     min: '0',
     max: max * 100,
@@ -478,7 +478,7 @@ export function ratioMeter(t, { label, fraction, color, max = 1, thickness = 10 
     'show-label': true,
     'show-value': true,
     'value-text': t.formatPercent(fraction, { maximumFractionDigits: 1 }),
-  })}></md-meter>`;
+  })}></awc-meter>`;
 }
 
 /**
@@ -488,7 +488,7 @@ export function ratioMeter(t, { label, fraction, color, max = 1, thickness = 10 
  * reads "112%" beside a full bar rather than silently looking merely complete.
  */
 export function fundedMeter(t, { fraction, status }) {
-  return html`<md-meter${attrs({
+  return html`<awc-meter${attrs({
     value: Math.max(0, Math.min(1, fraction)) * 100,
     min: '0',
     max: '100',
@@ -498,13 +498,13 @@ export function fundedMeter(t, { fraction, status }) {
     'show-label': true,
     'show-value': true,
     'value-text': t.formatPercent(fraction, { maximumFractionDigits: 0 }),
-  })}></md-meter>`;
+  })}></awc-meter>`;
 }
 
 /**
  * Allocation drift, as a meter.
  *
- * `drift` is a SIGNED fraction and can be negative — underweight. `md-meter`
+ * `drift` is a SIGNED fraction and can be negative — underweight. `awc-meter`
  * has no negative range, so the bar shows the DISTANCE from target scaled into
  * 0…10 percentage points and the direction is carried by the colour, the
  * status chip and the signed text beside it. Reading the bar alone never says
@@ -512,7 +512,7 @@ export function fundedMeter(t, { fraction, status }) {
  */
 export function driftMeter(t, drift) {
   const distance = Math.abs(drift);
-  return html`<md-meter${attrs({
+  return html`<awc-meter${attrs({
     value: Math.min(10, distance * 100),
     min: '0',
     max: '10',
@@ -522,5 +522,5 @@ export function driftMeter(t, drift) {
     'show-label': true,
     'show-value': true,
     'value-text': t.formatPercent(drift, { maximumFractionDigits: 1, signDisplay: 'exceptZero' }),
-  })}></md-meter>`;
+  })}></awc-meter>`;
 }

@@ -53,7 +53,7 @@ export function Snackbar({
   useCustomEvent<CustomEvent<{ reason: string }>>(ref, 'mdClose', onClose);
 
   return (
-    <md-snackbar
+    <awc-snackbar
       ref={ref}
       class="app-snackbar"
       position="bottom"

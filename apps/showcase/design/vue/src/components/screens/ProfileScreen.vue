@@ -97,7 +97,7 @@ const { window, Event, setTimeout } = globalThis;
     <div class="pictor-profile" data-profile>
       <section class="pictor-profile-identity" :aria-label="t('Your profile')">
         <div class="pictor-profile-identity__person">
-          <md-avatar
+          <awc-avatar
             size="large"
             v-awc="{
               props: {
@@ -107,7 +107,7 @@ const { window, Event, setTimeout } = globalThis;
               },
               on: {},
             }"
-          ></md-avatar>
+          ></awc-avatar>
           <div>
             <span class="pictor-profile-eyebrow">{{
               t("YOUR CORNER OF PICTOR")
@@ -152,7 +152,7 @@ const { window, Event, setTimeout } = globalThis;
         >
       </section>
       <template v-if="currentFile"
-        ><md-card class="pictor-profile-resume" variant="outlined"
+        ><awc-card class="pictor-profile-resume" variant="outlined"
           ><Link
             class="pictor-profile-resume__preview"
             :href="route.editor()"
@@ -186,13 +186,13 @@ const { window, Event, setTimeout } = globalThis;
                 >{{ doc.history.index }} {{ t("reversible edits") }}</span
               >
             </div>
-            <md-button
+            <awc-button
               variant="filled"
               icon="arrow_forward"
               @click="() => router.push(route.editor())"
-              >{{ t("Continue designing") }}</md-button
+              >{{ t("Continue designing") }}</awc-button
             >
-          </div></md-card
+          </div></awc-card
         ></template
       ><template v-else></template>
       <div class="pictor-profile-workspace">
@@ -236,9 +236,9 @@ const { window, Event, setTimeout } = globalThis;
                     {{ t("layers") }}</span
                   >
                 </div>
-                <md-chip
+                <awc-chip
                   v-awc="{ props: { label: t(file.stateKey) }, on: {} }"
-                ></md-chip
+                ></awc-chip
                 ><span
                   class="material-symbols-outlined pictor-profile-file__arrow"
                   aria-hidden="true"
@@ -254,7 +254,7 @@ const { window, Event, setTimeout } = globalThis;
               >
               <h3>{{ t("No designs in this view") }}</h3>
               <p>{{ t("Try another name or return to your recent files.") }}</p>
-              <md-button
+              <awc-button
                 variant="text"
                 @click="
                   () => {
@@ -262,13 +262,13 @@ const { window, Event, setTimeout } = globalThis;
                     setView('recent');
                   }
                 "
-                >{{ t("Show recent files") }}</md-button
+                >{{ t("Show recent files") }}</awc-button
               >
             </div></template
           ><template v-else></template>
         </section>
         <aside class="pictor-profile-sidebar">
-          <md-card class="pictor-profile-activity" variant="outlined"
+          <awc-card class="pictor-profile-activity" variant="outlined"
             ><div class="pictor-profile-section-head">
               <h2>{{ t("A little progress") }}</h2>
               <span class="material-symbols-outlined" aria-hidden="true"
@@ -304,15 +304,15 @@ const { window, Event, setTimeout } = globalThis;
                   >draw</span
                 >
                 <p>{{ t("Every good idea starts with a first move.") }}</p>
-                <md-button
+                <awc-button
                   variant="text"
                   @click="() => router.push(route.editor())"
-                  >{{ t("Make your first edit") }}</md-button
+                  >{{ t("Make your first edit") }}</awc-button
                 >
               </div></template
-            ></md-card
+            ></awc-card
           >
-          <md-card class="pictor-profile-saved" variant="filled"
+          <awc-card class="pictor-profile-saved" variant="filled"
             ><span class="material-symbols-outlined" aria-hidden="true"
               ><template v-if="doc.saveStatus === 'unavailable'"
                 >cloud_off</template
@@ -334,7 +334,7 @@ const { window, Event, setTimeout } = globalThis;
                 )
               }}</template>
             </p>
-            <md-button
+            <awc-button
               variant="text"
               @click="
                 () => {
@@ -356,8 +356,8 @@ const { window, Event, setTimeout } = globalThis;
               ><template v-if="doc.saveStatus === 'unavailable'">{{
                 t("Export a copy")
               }}</template
-              ><template v-else>{{ t("Save workspace") }}</template></md-button
-            ></md-card
+              ><template v-else>{{ t("Save workspace") }}</template></awc-button
+            ></awc-card
           >
           <Link class="pictor-profile-library-link" :href="route.assets()"
             ><span class="material-symbols-outlined" aria-hidden="true"
@@ -375,11 +375,11 @@ const { window, Event, setTimeout } = globalThis;
       </div>
     </div>
     <template #aside
-      ><md-button
+      ><awc-button
         variant="tonal"
         icon="arrow_outward"
         @click="() => router.push(route.editor())"
-        >{{ t("Open the studio") }}</md-button
+        >{{ t("Open the studio") }}</awc-button
       ></template
     ></Screen
   >

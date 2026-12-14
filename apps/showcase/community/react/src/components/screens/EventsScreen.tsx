@@ -106,7 +106,7 @@ export function EventRow({
       */}
       <span className="event-row__action row">
         {RSVP_CHOICES.map((choice) => (
-          <md-icon-button
+          <awc-icon-button
             key={choice}
             icon={rsvpIcon[choice]}
             data-rsvp={choice}

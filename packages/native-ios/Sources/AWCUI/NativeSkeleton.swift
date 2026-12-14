@@ -53,7 +53,7 @@ struct AWCNativeSkeleton:View {
                         }.frame(width:geometry.size.width,height:geometry.size.height)
                     }.clipShape(AWCNativeCornerShape(corners:corners))
                 }
-            }.opacity(motion.pulse).awcInspect(nodeID:nodeID,part:id,name:"md-skeleton ::part(\(name))")
+            }.opacity(motion.pulse).awcInspect(nodeID:nodeID,part:id,name:"awc-skeleton ::part(\(name))")
             .accessibilityHidden(true)
     }
     private func rendered(_ m:AWCNativeSkeletonMetrics,clock:AWCNativeSkeletonClock)->some View {
@@ -64,7 +64,7 @@ struct AWCNativeSkeleton:View {
             .accessibilityHidden(true)
             .background{if m.announce{AWCNativeSkeletonStatusBridge(id:nodeID,label:m.label).accessibilityHidden(false)}}
             .accessibilityElement(children:.contain)
-            .awcInspect(nodeID:nodeID,name:"md-skeleton"){size in
+            .awcInspect(nodeID:nodeID,name:"awc-skeleton"){size in
                 let plan=AWCNativeSkeletonLayout(metrics:m,context:context,parts:parts,rtl:direction == .rightToLeft).plan(Double(size.width))
                 let gap=plan.rows.count>1 ? plan.rows[1].minY-plan.rows[0].maxY:0
                 return ["padding":[0,0,0,0],"border":[0,0,0,0],"gap":["row":.number(gap),"column":0],"display":"SwiftUI loading placeholder","direction":.string(direction == .rightToLeft ? "rtl":"ltr")]

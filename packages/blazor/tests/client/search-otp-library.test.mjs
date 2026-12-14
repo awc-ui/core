@@ -76,7 +76,7 @@ async function until(window, condition) {
 }
 
 test("Search keeps capture and methods off until the latest native value and label render", async t => {
-  const f = fixture(t, "md-search", createSearchLibrary, { inputAriaLabel: "consumer" });
+  const f = fixture(t, "awc-search", createSearchLibrary, { inputAriaLabel: "consumer" });
   Object.assign(f.host, {
     layout: "full-screen",
     trigger: "icon",
@@ -128,7 +128,7 @@ test("Search keeps capture and methods off until the latest native value and lab
 });
 
 test("Search binds the mdInput value and preserves native query and action details", async t => {
-  const f = fixture(t, "md-search", createSearchLibrary, {});
+  const f = fixture(t, "awc-search", createSearchLibrary, {});
   f.root.innerHTML = '<input part="input" type="search" aria-label="Search">';
   f.snapshot();
   f.value("");
@@ -155,7 +155,7 @@ test("Search binds the mdInput value and preserves native query and action detai
 });
 
 test("OTP stays inert until every cell reflects the latest normalized snapshot", async t => {
-  const f = fixture(t, "md-otp-field", createOtpFieldLibrary, { length: "consumer", transform: "consumer", mask: "consumer" });
+  const f = fixture(t, "awc-otp-field", createOtpFieldLibrary, { length: "consumer", transform: "consumer", mask: "consumer" });
   f.host.length = 4;
   let value = "";
   Object.defineProperty(f.host, "value", {
@@ -189,7 +189,7 @@ test("OTP stays inert until every cell reflects the latest normalized snapshot",
 });
 
 test("OTP paste binds before guarded AutoSubmit and preserves separate completion and change", async t => {
-  const f = fixture(t, "md-otp-field", createOtpFieldLibrary, { length: "consumer", autoSubmit: "consumer" });
+  const f = fixture(t, "awc-otp-field", createOtpFieldLibrary, { length: "consumer", autoSubmit: "consumer" });
   submitFlushFeature.install({ window: f.window });
   f.root.innerHTML = '<input part="cell"><input part="cell">';
   f.host.value = "";
@@ -245,10 +245,10 @@ test("OTP paste binds before guarded AutoSubmit and preserves separate completio
 });
 
 for (const revision of [0, 1, "late"]) test(`Search recovers one query notification after attachment, revision=${revision}`, async t => {
-  const { catalogStartupFeature, completeCatalogStartup } = await loadModules(['./client/src/catalog-startup.ts']);const { window } = new JSDOM(`<awc-shell data-awc-kind="md-search" data-awc-mode="shell" data-awc-id="${controlId}"><md-search data-awc-catalog-pending></md-search></awc-shell>`, { url: 'https://example.test/', pretendToBeVisual: true });t.after(() => window.close());
-  const host = window.document.querySelector('md-search');host.attachShadow({ mode: 'open' }).innerHTML = '<input part="input" type="search" aria-label="Search" value="Initial">';const input = host.shadowRoot.firstElementChild;input.value = '  harbor  ';catalogStartupFeature.install({ window });let value = '', attached = false, stateVersion = 1;const messages = [];let releaseCore;const coreReady = new Promise(resolve => {releaseCore = resolve;});
+  const { catalogStartupFeature, completeCatalogStartup } = await loadModules(['./client/src/catalog-startup.ts']);const { window } = new JSDOM(`<awc-shell data-awc-kind="awc-search" data-awc-mode="shell" data-awc-id="${controlId}"><awc-search data-awc-catalog-pending></awc-search></awc-shell>`, { url: 'https://example.test/', pretendToBeVisual: true });t.after(() => window.close());
+  const host = window.document.querySelector('awc-search');host.attachShadow({ mode: 'open' }).innerHTML = '<input part="input" type="search" aria-label="Search" value="Initial">';const input = host.shadowRoot.firstElementChild;input.value = '  harbor  ';catalogStartupFeature.install({ window });let value = '', attached = false, stateVersion = 1;const messages = [];let releaseCore;const coreReady = new Promise(resolve => {releaseCore = resolve;});
   Object.defineProperty(host, 'value', { get: () => value, set(next) {value = next;input.value = next;} });
-  const library = createSearchLibrary({ scope: window, ownership: { claim() {return {host, markAttached() {attached = true;completeCatalogStartup(window, host);}, release() {}};} }, core: { async applyFirstSnapshot(_host, _signal, apply) {await coreReady;host.setAttribute('data-awc-motion-ready', '');apply();} } }, {tag: 'md-search', properties: {}, falsy: {}, reserved: {classes: [], attributes: [], declarations: []}});
+  const library = createSearchLibrary({ scope: window, ownership: { claim() {return {host, markAttached() {attached = true;completeCatalogStartup(window, host);}, release() {}};} }, core: { async applyFirstSnapshot(_host, _signal, apply) {await coreReady;host.setAttribute('data-awc-motion-ready', '');apply();} } }, {tag: 'awc-search', properties: {}, falsy: {}, reserved: {classes: [], attributes: [], declarations: []}});
   library.connect(controlId, channelId, {async invokeMethodAsync(_method, json) {const m = JSON.parse(json);messages.push({...m, attached});return null;}}, connected, 'server');t.after(() => library.disconnect(controlId, channelId));const send = (type, fields) => library.receive(controlId, channelId, {type, stateVersion: ++stateVersion, ...fields});host.dispatchEvent(new window.CustomEvent('mdSubmit', {detail: {value:'  harbor  '}}));send('snapshot', {generation: 0, revision: revision === 'late' ? 0 : revision, presentation: {}});send('value', {generation: 0, revision: revision === 'late' ? 0 : revision, directive: 'apply', value: 'Initial'});if (revision === 'late') send('value', {generation: 0, revision: 1, directive: 'apply', value: 'New authority'});releaseCore();
   await until(window, () => attached);await setImmediate();assert.equal(messages.some(m => m.type === 'command'), false);assert.deepEqual(messages.filter(m => m.type === 'notification').map(m => [m.name, m.payload?.detail, m.attached]), revision ? [] : [['mdSearch', {value:'harbor'}, true]]);assert.deepEqual(messages.filter(m => m.type === 'edit').map(m => m.value), revision ? [] : ['  harbor  ']);send('snapshot', {generation: 0, revision: revision === 'late' ? 1 : revision, presentation: {}});await setImmediate();assert.equal(messages.filter(m => m.type === 'notification').length, revision ? 0 : 1);
   if (revision === 0) {

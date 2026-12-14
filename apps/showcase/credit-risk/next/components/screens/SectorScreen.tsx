@@ -58,7 +58,7 @@ export function SectorScreen({ sectorId }: { sectorId: string }) {
         { label: t(sector.nameKey) },
       ]}
       aside={
-        <md-chip
+        <awc-chip
           variant="assist"
           appearance="filled"
           color={share > CONCENTRATION_CAP ? 'error' : 'secondary'}

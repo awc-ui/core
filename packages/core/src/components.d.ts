@@ -5,70 +5,70 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { MdAccordionDragDetail } from "./components/md-accordion/md-accordion";
+import { MdAccordionDragDetail } from "./components/awc-accordion/awc-accordion";
 import { BarChartEngine, LineChartEngine, MdChartAnimation, MdChartAxis, MdChartAxisClickDetail, MdChartBarLayout, MdChartClickDetail, MdChartColorRole, MdChartCurve, MdChartDataPoint, MdChartDatum, MdChartHoverDetail, MdChartLegendPosition, MdChartLineStyle, MdChartMarkLine, MdChartRangeDatum, MdChartSeries as MdChartSeriesData, MdChartStackMode, MdChartSymbol, MdChartTitleAlign, MdChartTooltipRenderer, MdChartTooltipTrigger, MdChartXYSeries, PieChartEngine } from "./utils/charts";
-import { MdAutocompleteOption } from "./components/md-autocomplete/md-autocomplete";
+import { MdAutocompleteOption } from "./components/awc-autocomplete/awc-autocomplete";
 import { OptionRowSource, SelectOptionData, SelectOptionInit } from "./utils/select-options";
 import { FilterMode } from "./utils/wasm-option-store";
-import { MdAvatarShape, MdAvatarSize } from "./components/md-avatar/md-avatar";
-import { MdBreadcrumbSelectDetail } from "./components/md-breadcrumb-item/md-breadcrumb-item";
-import { MdBreadcrumbsExpandDetail } from "./components/md-breadcrumbs/md-breadcrumbs";
-import { MdButtonChangeDetail, MdButtonClickDetail } from "./components/md-button/md-button";
-import { MdButtonGroupChangeDetail } from "./components/md-button-group/md-button-group";
-import { MdCardDragDetail } from "./components/md-card/md-card";
-import { ColorFormat, ColorPickerVariant } from "./components/md-color-picker/md-color-picker";
-import { MdDatePickerChangeDetail, MdDatePickerMenuOpenDetail, MdDatePickerMenuSelectDetail, MdDatePickerModeChangeDetail, MdDatePickerSelectedDetail, MdDatePickerViewChangeDetail } from "./components/md-date-picker/md-date-picker";
-import { MdListInteractionMode, MdListSelectDetail, MdListSelectionMode, MdListStyle } from "./components/md-list/md-list";
-import { MdListItemExpandDetail, MdListItemType } from "./components/md-list-item/md-list-item";
+import { MdAvatarShape, MdAvatarSize } from "./components/awc-avatar/awc-avatar";
+import { MdBreadcrumbSelectDetail } from "./components/awc-breadcrumb-item/awc-breadcrumb-item";
+import { MdBreadcrumbsExpandDetail } from "./components/awc-breadcrumbs/awc-breadcrumbs";
+import { MdButtonChangeDetail, MdButtonClickDetail } from "./components/awc-button/awc-button";
+import { MdButtonGroupChangeDetail } from "./components/awc-button-group/awc-button-group";
+import { MdCardDragDetail } from "./components/awc-card/awc-card";
+import { ColorFormat, ColorPickerVariant } from "./components/awc-color-picker/awc-color-picker";
+import { MdDatePickerChangeDetail, MdDatePickerMenuOpenDetail, MdDatePickerMenuSelectDetail, MdDatePickerModeChangeDetail, MdDatePickerSelectedDetail, MdDatePickerViewChangeDetail } from "./components/awc-date-picker/awc-date-picker";
+import { MdListInteractionMode, MdListSelectDetail, MdListSelectionMode, MdListStyle } from "./components/awc-list/awc-list";
+import { MdListItemExpandDetail, MdListItemType } from "./components/awc-list-item/awc-list-item";
 import { MenuElement, VirtualMenuProvider } from "./utils/types";
-import { MdNavigationBarLabelBehavior } from "./components/md-navigation-bar/md-navigation-bar";
-import { MdNavigationTabLabelBehavior } from "./components/md-navigation-tab/md-navigation-tab";
-import { MdNumberFieldChangeDetail } from "./components/md-number-field/md-number-field";
-import { NodeInput, OrgChartSelectionChangeDetail, OrgChartToggleDetail } from "./components/md-organization-chart/md-organization-chart";
-import { MdOtpFieldCompleteDetail, MdOtpFieldInvalidDetail, MdOtpFieldValidityDetail } from "./components/md-otp-field/md-otp-field";
-import { MdPieDatum } from "./components/md-pie-chart/md-pie-chart.types";
-import { MdSearchLeadingIconClickDetail, MdSearchTrailingIconClickDetail } from "./components/md-search/md-search";
-import { MdSliderDragDetail, MdSliderThumbDetail, MdSliderValueDetail } from "./components/md-slider/md-slider";
-import { MdSparklineReferenceArea } from "./components/md-sparkline/md-sparkline";
+import { MdNavigationBarLabelBehavior } from "./components/awc-navigation-bar/awc-navigation-bar";
+import { MdNavigationTabLabelBehavior } from "./components/awc-navigation-tab/awc-navigation-tab";
+import { MdNumberFieldChangeDetail } from "./components/awc-number-field/awc-number-field";
+import { NodeInput, OrgChartSelectionChangeDetail, OrgChartToggleDetail } from "./components/awc-organization-chart/awc-organization-chart";
+import { MdOtpFieldCompleteDetail, MdOtpFieldInvalidDetail, MdOtpFieldValidityDetail } from "./components/awc-otp-field/awc-otp-field";
+import { MdPieDatum } from "./components/awc-pie-chart/awc-pie-chart.types";
+import { MdSearchLeadingIconClickDetail, MdSearchTrailingIconClickDetail } from "./components/awc-search/awc-search";
+import { MdSliderDragDetail, MdSliderThumbDetail, MdSliderValueDetail } from "./components/awc-slider/awc-slider";
+import { MdSparklineReferenceArea } from "./components/awc-sparkline/awc-sparkline";
 import { MdChartAxisValue } from "./utils/charts/types";
-import { MdStatusDotSize, MdStatusDotState } from "./components/md-status-dot/md-status-dot";
-import { MdTableSelectionState, MdTableSortOrder, MdTableSortState } from "./components/md-table/md-table";
-import { MdTimePickerChangeDetail, MdTimePickerFormat, MdTimePickerMode, MdTimePickerModeChangeDetail, MdTimePickerOrientation, MdTimePickerPeriodLayout } from "./components/md-time-picker/md-time-picker";
-import { Placement } from "./components/md-tooltip/md-tooltip";
-import { MdTransferListItem } from "./components/md-transfer-list/md-transfer-list";
-export { MdAccordionDragDetail } from "./components/md-accordion/md-accordion";
+import { MdStatusDotSize, MdStatusDotState } from "./components/awc-status-dot/awc-status-dot";
+import { MdTableSelectionState, MdTableSortOrder, MdTableSortState } from "./components/awc-table/awc-table";
+import { MdTimePickerChangeDetail, MdTimePickerFormat, MdTimePickerMode, MdTimePickerModeChangeDetail, MdTimePickerOrientation, MdTimePickerPeriodLayout } from "./components/awc-time-picker/awc-time-picker";
+import { Placement } from "./components/awc-tooltip/awc-tooltip";
+import { MdTransferListItem } from "./components/awc-transfer-list/awc-transfer-list";
+export { MdAccordionDragDetail } from "./components/awc-accordion/awc-accordion";
 export { BarChartEngine, LineChartEngine, MdChartAnimation, MdChartAxis, MdChartAxisClickDetail, MdChartBarLayout, MdChartClickDetail, MdChartColorRole, MdChartCurve, MdChartDataPoint, MdChartDatum, MdChartHoverDetail, MdChartLegendPosition, MdChartLineStyle, MdChartMarkLine, MdChartRangeDatum, MdChartSeries as MdChartSeriesData, MdChartStackMode, MdChartSymbol, MdChartTitleAlign, MdChartTooltipRenderer, MdChartTooltipTrigger, MdChartXYSeries, PieChartEngine } from "./utils/charts";
-export { MdAutocompleteOption } from "./components/md-autocomplete/md-autocomplete";
+export { MdAutocompleteOption } from "./components/awc-autocomplete/awc-autocomplete";
 export { OptionRowSource, SelectOptionData, SelectOptionInit } from "./utils/select-options";
 export { FilterMode } from "./utils/wasm-option-store";
-export { MdAvatarShape, MdAvatarSize } from "./components/md-avatar/md-avatar";
-export { MdBreadcrumbSelectDetail } from "./components/md-breadcrumb-item/md-breadcrumb-item";
-export { MdBreadcrumbsExpandDetail } from "./components/md-breadcrumbs/md-breadcrumbs";
-export { MdButtonChangeDetail, MdButtonClickDetail } from "./components/md-button/md-button";
-export { MdButtonGroupChangeDetail } from "./components/md-button-group/md-button-group";
-export { MdCardDragDetail } from "./components/md-card/md-card";
-export { ColorFormat, ColorPickerVariant } from "./components/md-color-picker/md-color-picker";
-export { MdDatePickerChangeDetail, MdDatePickerMenuOpenDetail, MdDatePickerMenuSelectDetail, MdDatePickerModeChangeDetail, MdDatePickerSelectedDetail, MdDatePickerViewChangeDetail } from "./components/md-date-picker/md-date-picker";
-export { MdListInteractionMode, MdListSelectDetail, MdListSelectionMode, MdListStyle } from "./components/md-list/md-list";
-export { MdListItemExpandDetail, MdListItemType } from "./components/md-list-item/md-list-item";
+export { MdAvatarShape, MdAvatarSize } from "./components/awc-avatar/awc-avatar";
+export { MdBreadcrumbSelectDetail } from "./components/awc-breadcrumb-item/awc-breadcrumb-item";
+export { MdBreadcrumbsExpandDetail } from "./components/awc-breadcrumbs/awc-breadcrumbs";
+export { MdButtonChangeDetail, MdButtonClickDetail } from "./components/awc-button/awc-button";
+export { MdButtonGroupChangeDetail } from "./components/awc-button-group/awc-button-group";
+export { MdCardDragDetail } from "./components/awc-card/awc-card";
+export { ColorFormat, ColorPickerVariant } from "./components/awc-color-picker/awc-color-picker";
+export { MdDatePickerChangeDetail, MdDatePickerMenuOpenDetail, MdDatePickerMenuSelectDetail, MdDatePickerModeChangeDetail, MdDatePickerSelectedDetail, MdDatePickerViewChangeDetail } from "./components/awc-date-picker/awc-date-picker";
+export { MdListInteractionMode, MdListSelectDetail, MdListSelectionMode, MdListStyle } from "./components/awc-list/awc-list";
+export { MdListItemExpandDetail, MdListItemType } from "./components/awc-list-item/awc-list-item";
 export { MenuElement, VirtualMenuProvider } from "./utils/types";
-export { MdNavigationBarLabelBehavior } from "./components/md-navigation-bar/md-navigation-bar";
-export { MdNavigationTabLabelBehavior } from "./components/md-navigation-tab/md-navigation-tab";
-export { MdNumberFieldChangeDetail } from "./components/md-number-field/md-number-field";
-export { NodeInput, OrgChartSelectionChangeDetail, OrgChartToggleDetail } from "./components/md-organization-chart/md-organization-chart";
-export { MdOtpFieldCompleteDetail, MdOtpFieldInvalidDetail, MdOtpFieldValidityDetail } from "./components/md-otp-field/md-otp-field";
-export { MdPieDatum } from "./components/md-pie-chart/md-pie-chart.types";
-export { MdSearchLeadingIconClickDetail, MdSearchTrailingIconClickDetail } from "./components/md-search/md-search";
-export { MdSliderDragDetail, MdSliderThumbDetail, MdSliderValueDetail } from "./components/md-slider/md-slider";
-export { MdSparklineReferenceArea } from "./components/md-sparkline/md-sparkline";
+export { MdNavigationBarLabelBehavior } from "./components/awc-navigation-bar/awc-navigation-bar";
+export { MdNavigationTabLabelBehavior } from "./components/awc-navigation-tab/awc-navigation-tab";
+export { MdNumberFieldChangeDetail } from "./components/awc-number-field/awc-number-field";
+export { NodeInput, OrgChartSelectionChangeDetail, OrgChartToggleDetail } from "./components/awc-organization-chart/awc-organization-chart";
+export { MdOtpFieldCompleteDetail, MdOtpFieldInvalidDetail, MdOtpFieldValidityDetail } from "./components/awc-otp-field/awc-otp-field";
+export { MdPieDatum } from "./components/awc-pie-chart/awc-pie-chart.types";
+export { MdSearchLeadingIconClickDetail, MdSearchTrailingIconClickDetail } from "./components/awc-search/awc-search";
+export { MdSliderDragDetail, MdSliderThumbDetail, MdSliderValueDetail } from "./components/awc-slider/awc-slider";
+export { MdSparklineReferenceArea } from "./components/awc-sparkline/awc-sparkline";
 export { MdChartAxisValue } from "./utils/charts/types";
-export { MdStatusDotSize, MdStatusDotState } from "./components/md-status-dot/md-status-dot";
-export { MdTableSelectionState, MdTableSortOrder, MdTableSortState } from "./components/md-table/md-table";
-export { MdTimePickerChangeDetail, MdTimePickerFormat, MdTimePickerMode, MdTimePickerModeChangeDetail, MdTimePickerOrientation, MdTimePickerPeriodLayout } from "./components/md-time-picker/md-time-picker";
-export { Placement } from "./components/md-tooltip/md-tooltip";
-export { MdTransferListItem } from "./components/md-transfer-list/md-transfer-list";
+export { MdStatusDotSize, MdStatusDotState } from "./components/awc-status-dot/awc-status-dot";
+export { MdTableSelectionState, MdTableSortOrder, MdTableSortState } from "./components/awc-table/awc-table";
+export { MdTimePickerChangeDetail, MdTimePickerFormat, MdTimePickerMode, MdTimePickerModeChangeDetail, MdTimePickerOrientation, MdTimePickerPeriodLayout } from "./components/awc-time-picker/awc-time-picker";
+export { Placement } from "./components/awc-tooltip/awc-tooltip";
+export { MdTransferListItem } from "./components/awc-transfer-list/awc-transfer-list";
 export namespace Components {
-    interface MdAccordion {
+    interface AwcAccordion {
         /**
           * When a floating accordion starts being dragged, bring it to the front by bumping `z-index`. Disable if you manage stacking yourself.
           * @default true
@@ -135,7 +135,7 @@ export namespace Components {
          */
         "reorderable": boolean;
         /**
-          * Motion preset applied when items expand and collapse. The prop is reflected so the item CSS can pick it up via `:host-context(md-accordion[transition="…"])`.  - `expressive` (default) — full MD3 Expressive choreography:    asymmetric easing (decelerate-on-open, accelerate-on-close),    spring-spatial chevron rotation, container shape & elevation    morph, leading-icon FILL-axis swap. Use for hero surfaces,    settings shells, anything that wants to feel premium. - `standard` — MD3 standard easing (symmetric `emphasized`) with    no spring overshoot. Container morph still happens. The    "neutral" preset — good default for dense product UI. - `fade` — content fades in/out alongside the height animation    using shorter `standard` easing. Chevron rotates without a    spring. Best for content-heavy panels (forms, long copy)    where the motion should be unobtrusive. - `collapse` — pure height collapse with simple `ease-in-out`    timing — no spring, no morph, no fade. The classic    "browser disclosure" look. - `none` — disables every transition (instant snap). Useful for    automated tests, screenshot harnesses, or environments where    motion is undesirable.
+          * Motion preset applied when items expand and collapse. The prop is reflected so the item CSS can pick it up via `:host-context(awc-accordion[transition="…"])`.  - `expressive` (default) — full MD3 Expressive choreography:    asymmetric easing (decelerate-on-open, accelerate-on-close),    spring-spatial chevron rotation, container shape & elevation    morph, leading-icon FILL-axis swap. Use for hero surfaces,    settings shells, anything that wants to feel premium. - `standard` — MD3 standard easing (symmetric `emphasized`) with    no spring overshoot. Container morph still happens. The    "neutral" preset — good default for dense product UI. - `fade` — content fades in/out alongside the height animation    using shorter `standard` easing. Chevron rotates without a    spring. Best for content-heavy panels (forms, long copy)    where the motion should be unobtrusive. - `collapse` — pure height collapse with simple `ease-in-out`    timing — no spring, no morph, no fade. The classic    "browser disclosure" look. - `none` — disables every transition (instant snap). Useful for    automated tests, screenshot harnesses, or environments where    motion is undesirable.
           * @default 'expressive'
          */
         "transition": 'expressive' | 'standard' | 'fade' | 'collapse' | 'none';
@@ -150,7 +150,7 @@ export namespace Components {
          */
         "variant": 'filled' | 'outlined';
     }
-    interface MdAccordionItem {
+    interface AwcAccordionItem {
         /**
           * Whether the item can be collapsed when it is expanded. Set to `false` to implement the APG variant where the accordion does not permit a panel to be collapsed — the open button then advertises `aria-disabled="true"`, and Enter / Space / click no longer toggle it. Typically managed by the parent's `keep-one-expanded` mode.
           * @default true
@@ -181,7 +181,7 @@ export namespace Components {
          */
         "focusHeader": () => Promise<void>;
         /**
-          * ARIA heading level (`aria-level`) for the item's heading wrapper. Renders a native `<h1>`–`<h6>` so the implicit semantics match the page's information architecture. Per WAI-ARIA APG: "an element with role heading that has a value set for aria-level that is appropriate for the information architecture of the page".  Set per-item, or let the parent `<md-accordion heading-level>` propagate the same value to every item.
+          * ARIA heading level (`aria-level`) for the item's heading wrapper. Renders a native `<h1>`–`<h6>` so the implicit semantics match the page's information architecture. Per WAI-ARIA APG: "an element with role heading that has a value set for aria-level that is appropriate for the information architecture of the page".  Set per-item, or let the parent `<awc-accordion heading-level>` propagate the same value to every item.
           * @default 3
          */
         "headingLevel": 1 | 2 | 3 | 4 | 5 | 6;
@@ -196,7 +196,7 @@ export namespace Components {
          */
         "icon": string;
         /**
-          * Role applied to the accordion panel. APG recommends `region` for structural clarity, but warns against using it when more than ~6 panels can be open at once (landmark proliferation). The parent `<md-accordion region>` orchestrates this automatically.  - `region` (default) — full landmark semantics. - `group` — semantically a group but not a landmark. - `none` — drop the role entirely (still labelled via aria-labelledby).
+          * Role applied to the accordion panel. APG recommends `region` for structural clarity, but warns against using it when more than ~6 panels can be open at once (landmark proliferation). The parent `<awc-accordion region>` orchestrates this automatically.  - `region` (default) — full landmark semantics. - `group` — semantically a group but not a landmark. - `none` — drop the role entirely (still labelled via aria-labelledby).
           * @default 'region'
          */
         "regionRole": | 'region'
@@ -218,16 +218,16 @@ export namespace Components {
         "value": string;
     }
     /**
-     * `md-app-bar` — Material Design 3 App Bar.
+     * `awc-app-bar` — Material Design 3 App Bar.
      * Implements the current (M3 Expressive) app-bars specification:
      *   https://m3.material.io/components/app-bars/specs
      * Size variants: `small` (64px), `medium` (112/136px expanded), `large`
      * (120/152px expanded), and `search` (inline search field in the 64px row).
      * Flexible `medium` / `large` bars always render the expanded headline block.
      * Title alignment (`title-alignment`) is configuration, not a variant.
-     * Selecting the search field should open an `md-search` view via `mdSearchActivate`.
+     * Selecting the search field should open an `awc-search` view via `mdSearchActivate`.
      */
-    interface MdAppBar {
+    interface AwcAppBar {
         /**
           * Density scale: 0 (default 64px row), -1 (60px), -2 (56px), -3 (52px), -4 (48px). Tightens the action row, icon targets, search field, and expanded heights.
           * @default 0
@@ -290,16 +290,16 @@ export namespace Components {
         "variant": 'small' | 'medium' | 'large' | 'search';
     }
     /**
-     * md-area-chart — Material Design 3 area / streamgraph chart,
+     * awc-area-chart — Material Design 3 area / streamgraph chart,
      * rendered by the in-house engine (Canvas2D + a DOM text
      * overlay). No ECharts.
-     * Differences from `md-line-chart`:
+     * Differences from `awc-line-chart`:
      *   • the line is always filled with a gradient
      *   • stacking defaults to `'normal'` (areas stack additively)
      *   • supports the `silhouette` streamgraph baseline
      *   • markers are off by default
      */
-    interface MdAreaChart {
+    interface AwcAreaChart {
         /**
           * Entry-animation variant: `expressive` (default), `grow`, `fade`, `draw`, or `none`.
           * @default 'expressive'
@@ -419,7 +419,7 @@ export namespace Components {
         "resetZoom": () => Promise<void>;
         "resize": () => Promise<void>;
         /**
-          * Data fallback when no direct, unslotted `md-chart-series` children are present.
+          * Data fallback when no direct, unslotted `awc-chart-series` children are present.
           * @default []
          */
         "series": MdChartSeriesData[];
@@ -475,7 +475,7 @@ export namespace Components {
          */
         "tooltip": MdChartTooltipTrigger;
         /**
-          * Replace the tooltip's content. See `md-line-chart`'s `tooltipRenderer`.
+          * Replace the tooltip's content. See `awc-line-chart`'s `tooltipRenderer`.
          */
         "tooltipRenderer"?: MdChartTooltipRenderer;
         "valueFormatter"?: (value: number | null | undefined) => string;
@@ -487,15 +487,15 @@ export namespace Components {
         "zoom": 'none' | 'inside' | 'slider' | 'both';
     }
     /**
-     * `md-autocomplete` — Material Design 3 combobox: a text field that filters
+     * `awc-autocomplete` — Material Design 3 combobox: a text field that filters
      * a dropdown listbox **as you type in the input** (no separate search row),
      * with single or multiple (chips) selection.
-     * Built from the same primitives as `md-select` / `md-multi-select`:
+     * Built from the same primitives as `awc-select` / `awc-multi-select`:
      *   - the shared option model (`options` array of `{ value, label,
      *     supportingText?, icon?, iconColor?, disabled? }` or slotted
-     *     `<md-select-option>` children),
-     *   - `md-text-field` for the trigger (typing filters live),
-     *   - `md-menu` as a WAI-ARIA listbox popup (options carry `aria-selected`),
+     *     `<awc-select-option>` children),
+     *   - `awc-text-field` for the trigger (typing filters live),
+     *   - `awc-menu` as a WAI-ARIA listbox popup (options carry `aria-selected`),
      *   - `VirtualSelectController` for WASM-virtualized huge datasets
      *     (`virtualize`, `loadOptions()`, `filter-mode`) — the same engine as
      *     the selects, so tens of thousands of rows filter smoothly.
@@ -503,19 +503,19 @@ export namespace Components {
      * focus-moves-into-popup combobox variant — option focus is announced
      * directly); Enter selects; Escape closes back to the input; Backspace on an
      * empty multi input removes the last chip.
-     * ARIA: the real textbox — the `<input>` inside md-text-field's shadow root —
+     * ARIA: the real textbox — the `<input>` inside awc-text-field's shadow root —
      * is promoted to `role="combobox"` with `aria-expanded` / `aria-autocomplete`
      * (handed over via `input-role`, since only that component renders the input),
      * and points at this component's listbox through ARIA element reflection. An
-     * IDREF could not: it would have to resolve inside md-text-field's tree, where
+     * IDREF could not: it would have to resolve inside awc-text-field's tree, where
      * the listbox is not. See `syncComboboxRefs`.
      * Extras kept from the surface this API mirrors: `free-solo` (commit arbitrary text),
      * `max-selected`, `clearable`, `disable-close-on-select`, `clear-on-blur`,
      * a custom `filterer` and `limit-results` (client-side path only).
      */
-    interface MdAutocomplete {
+    interface AwcAutocomplete {
         /**
-          * Constraint-validation API, matching md-text-field and the native contract. Validity was already published to the form here, but with no public method a consumer could not ASK this control whether it was valid.
+          * Constraint-validation API, matching awc-text-field and the native contract. Validity was already published to the form here, but with no public method a consumer could not ASK this control whether it was valid.
          */
         "checkValidity": () => Promise<boolean>;
         /**
@@ -562,7 +562,7 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
-          * Caret glyph; rotates 180° when open (matches md-select). Slot `dropdown-icon` overrides it.
+          * Caret glyph; rotates 180° when open (matches awc-select). Slot `dropdown-icon` overrides it.
           * @default 'arrow_drop_down'
          */
         "dropdownIcon": string;
@@ -602,7 +602,7 @@ export namespace Components {
          */
         "getLabels": (values: string[]) => Promise<Record<string, string>>;
         /**
-          * Current validity: boolean, message and flags. Mirrors md-text-field.
+          * Current validity: boolean, message and flags. Mirrors awc-text-field.
          */
         "getValidity": () => Promise<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>;
         /**
@@ -674,7 +674,7 @@ export namespace Components {
          */
         "open": boolean;
         /**
-          * Programmatic options (shared select model; `description` is accepted as a legacy alias for `supportingText`). Slotted `<md-select-option>` children take precedence when present.  Accepts either the array (property) or a **JSON string** (attribute), the same contract `md-organization-chart.nodes` uses — so a plain-HTML page can declare its dataset inline instead of reaching for a script:      <md-autocomplete options='[{"value":"a","label":"Apple"}]'></md-autocomplete>  Malformed JSON degrades to an empty list rather than throwing: a broken attribute must not take the whole field down.
+          * Programmatic options (shared select model; `description` is accepted as a legacy alias for `supportingText`). Slotted `<awc-select-option>` children take precedence when present.  Accepts either the array (property) or a **JSON string** (attribute), the same contract `awc-organization-chart.nodes` uses — so a plain-HTML page can declare its dataset inline instead of reaching for a script:      <awc-autocomplete options='[{"value":"a","label":"Apple"}]'></awc-autocomplete>  Malformed JSON degrades to an empty list rather than throwing: a broken attribute must not take the whole field down.
           * @default []
          */
         "options": MdAutocompleteOption[] | string;
@@ -695,7 +695,7 @@ export namespace Components {
          */
         "required": boolean;
         /**
-          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded md-text-field. See that component for why it is opt-in.
+          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded awc-text-field. See that component for why it is opt-in.
           * @default false
          */
         "reserveSupportingSpace": boolean;
@@ -739,13 +739,13 @@ export namespace Components {
          */
         "variant": 'filled' | 'outlined';
         /**
-          * Virtualization strategy (same engine as `md-select`):   - `'auto'` (default): virtualize above 200 rows.   - `'always'`: always virtualize the `options` / `loadOptions` dataset.   - `'never'`: plain DOM rendering.
+          * Virtualization strategy (same engine as `awc-select`):   - `'auto'` (default): virtualize above 200 rows.   - `'always'`: always virtualize the `options` / `loadOptions` dataset.   - `'never'`: plain DOM rendering.
           * @default 'auto'
          */
         "virtualize": 'auto' | 'always' | 'never';
     }
     /**
-     * `md-avatar` — a presentational identity tile that resolves the first
+     * `awc-avatar` — a presentational identity tile that resolves the first
      * available source from a clear fallback chain:
      *   1. `src` (image)  → `<img>` is rendered.
      *      On error/empty, automatically falls through to step 2.
@@ -756,7 +756,7 @@ export namespace Components {
      *   4. default slot   → caller-provided fallback (icon, emoji, SVG).
      *   5. person icon    → material-symbols fallback (always available).
      */
-    interface MdAvatar {
+    interface AwcAvatar {
         /**
           * Alternative text for the image. When empty, the image is exposed to AT as decorative (`aria-hidden`); the host carries the accessible label instead (see `label`).
           * @default ''
@@ -813,7 +813,7 @@ export namespace Components {
          */
         "src": string;
     }
-    interface MdBadge {
+    interface AwcBadge {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -830,7 +830,7 @@ export namespace Components {
          */
         "max": number;
         /**
-          * The SHAPE of the thing the badge is anchored to.  The badge pins to its containing block's top-inline-end CORNER and translates itself onto it, which is right for a `rect` host — a button, a tab, a tile. On a `circle` it is wrong for the same reason it is wrong for `md-status-dot`: a circle's bounding-box corner lies outside the visible shape, so the badge floats clear of the avatar with nothing behind it.  `circle` anchors it to the 45° point on the rim instead — the top-trailing arc, where a count badge on an avatar belongs. Percentage insets, so it is correct at every avatar size without being told the size, and it needs no hand-tuned offsets at the call site.  `rect` stays the default: changing it would move every badge already sitting on a button or a tab.
+          * The SHAPE of the thing the badge is anchored to.  The badge pins to its containing block's top-inline-end CORNER and translates itself onto it, which is right for a `rect` host — a button, a tab, a tile. On a `circle` it is wrong for the same reason it is wrong for `awc-status-dot`: a circle's bounding-box corner lies outside the visible shape, so the badge floats clear of the avatar with nothing behind it.  `circle` anchors it to the 45° point on the rim instead — the top-trailing arc, where a count badge on an avatar belongs. Percentage insets, so it is correct at every avatar size without being told the size, and it needs no hand-tuned offsets at the call site.  `rect` stays the default: changing it would move every badge already sitting on a button or a tab.
           * @default 'rect'
          */
         "shape": 'rect' | 'circle';
@@ -846,7 +846,7 @@ export namespace Components {
         "variant": 'small' | 'large';
     }
     /**
-     * md-bar-chart — Material Design 3 Expressive bar chart, rendered
+     * awc-bar-chart — Material Design 3 Expressive bar chart, rendered
      * by the in-house engine (Canvas2D + a DOM text overlay). No
      * ECharts.
      *   • vertical (default) and horizontal layouts
@@ -856,7 +856,7 @@ export namespace Components {
      *   • legend toggle, hover tooltip, click events
      *   • role="figure" + screen-reader-only data table
      */
-    interface MdBarChart {
+    interface AwcBarChart {
         /**
           * Entry-animation variant: `expressive` (default), `grow`, `fade`, `draw`, or `none`.
           * @default 'expressive'
@@ -991,7 +991,7 @@ export namespace Components {
         "resetZoom": () => Promise<void>;
         "resize": () => Promise<void>;
         /**
-          * Data fallback when no direct, unslotted `md-chart-series` children are present.
+          * Data fallback when no direct, unslotted `awc-chart-series` children are present.
           * @default []
          */
         "series": MdChartSeriesData[];
@@ -1029,7 +1029,7 @@ export namespace Components {
          */
         "tooltip": MdChartTooltipTrigger;
         /**
-          * Replace the tooltip's content. See `md-line-chart`'s `tooltipRenderer`.
+          * Replace the tooltip's content. See `awc-line-chart`'s `tooltipRenderer`.
          */
         "tooltipRenderer"?: MdChartTooltipRenderer;
         "valueFormatter"?: (value: number | null | undefined) => string;
@@ -1046,7 +1046,7 @@ export namespace Components {
          */
         "yAxis2": MdChartAxis | undefined;
         /**
-          * Interactive zoom over the CATEGORY range — the same "zoom is a view" model as `md-line-chart`:   • `inside` — drag horizontally across the plot to zoom into that span of     bars; double-click the plot to reset.   • `slider` — a range slider under the plot; drag its thumbs to resize the     window, or the grip between them to pan it.   • `both` — both gestures.  `series` / `xAxis` are never mutated: the engine is simply fed the sliced window, and hover / click / keyboard indices are rebased so consumers still see ABSOLUTE data indices. Ignored on a `polar` chart (a ring has no span to zoom). For a *value*-range zoom, set `yAxis.min` / `yAxis.max`.
+          * Interactive zoom over the CATEGORY range — the same "zoom is a view" model as `awc-line-chart`:   • `inside` — drag horizontally across the plot to zoom into that span of     bars; double-click the plot to reset.   • `slider` — a range slider under the plot; drag its thumbs to resize the     window, or the grip between them to pan it.   • `both` — both gestures.  `series` / `xAxis` are never mutated: the engine is simply fed the sliced window, and hover / click / keyboard indices are rebased so consumers still see ABSOLUTE data indices. Ignored on a `polar` chart (a ring has no span to zoom). For a *value*-range zoom, set `yAxis.min` / `yAxis.max`.
           * @default 'none'
          */
         "zoom": 'none' | 'inside' | 'slider' | 'both';
@@ -1068,7 +1068,7 @@ export namespace Components {
      * full-width on mobile and a centred 640px panel on desktop; consumers
      * can opt out via `--md-bottom-sheet-width` / `--md-bottom-sheet-max-width`.
      */
-    interface MdBottomSheet {
+    interface AwcBottomSheet {
         /**
           * Show divider between content and actions
           * @default false
@@ -1141,14 +1141,14 @@ export namespace Components {
          */
         "whenClosed": () => Promise<void>;
     }
-    interface MdBreadcrumbItem {
+    interface AwcBreadcrumbItem {
         /**
-          * Marks this item as part of the collapsed middle section. Usually set by the parent `md-breadcrumbs` when `max-items` is exceeded. Declared as a public prop (instead of just a `data-*` attribute) so Stencil re-renders the item when the parent toggles its visibility.
+          * Marks this item as part of the collapsed middle section. Usually set by the parent `awc-breadcrumbs` when `max-items` is exceeded. Declared as a public prop (instead of just a `data-*` attribute) so Stencil re-renders the item when the parent toggles its visibility.
           * @default false
          */
         "collapsed": boolean;
         /**
-          * When `true`, mark this item as the current page. Usually the parent `md-breadcrumbs` auto-sets this on the last child, but explicit override is supported.
+          * When `true`, mark this item as the current page. Usually the parent `awc-breadcrumbs` auto-sets this on the last child, but explicit override is supported.
           * @default false
          */
         "current": boolean;
@@ -1173,7 +1173,7 @@ export namespace Components {
          */
         "icon": string;
         /**
-          * Position in the trail (0-indexed). Set automatically by the parent `md-breadcrumbs`. Exposed as a reactive prop so children re-render the leading separator when their position changes.
+          * Position in the trail (0-indexed). Set automatically by the parent `awc-breadcrumbs`. Exposed as a reactive prop so children re-render the leading separator when their position changes.
           * @default 0
          */
         "itemIndex": number;
@@ -1193,7 +1193,7 @@ export namespace Components {
          */
         "target": string;
     }
-    interface MdBreadcrumbs {
+    interface AwcBreadcrumbs {
         /**
           * Programmatically re-collapse the trail to the configured before/after window. Has no effect when collapsing is disabled or when the trail is already collapsed. Emits `mdExpand` when the state changes.
          */
@@ -1238,7 +1238,7 @@ export namespace Components {
          */
         "separator": string;
     }
-    interface MdButton {
+    interface AwcButton {
         /**
           * @default false
          */
@@ -1287,7 +1287,7 @@ export namespace Components {
          */
         "ripple": boolean;
         /**
-          * Override the default `role="button"`. Used by composite widgets such as `md-date-picker` day cells (`role="gridcell"`). Leave empty for `button`.
+          * Override the default `role="button"`. Used by composite widgets such as `awc-date-picker` day cells (`role="gridcell"`). Leave empty for `button`.
           * @default ''
          */
         "roleOverride": string;
@@ -1314,7 +1314,7 @@ export namespace Components {
          */
         "softDisabled": boolean;
         /**
-          * When true, suppresses the default 180° trailing-icon rotation while `aria-expanded="true"`. Use when the consumer swaps the glyph (e.g. docked `md-date-picker` month/year triggers use `chevron_right`).
+          * When true, suppresses the default 180° trailing-icon rotation while `aria-expanded="true"`. Use when the consumer swaps the glyph (e.g. docked `awc-date-picker` month/year triggers use `chevron_right`).
           * @default false
          */
         "suppressExpandIconFlip": boolean;
@@ -1345,7 +1345,7 @@ export namespace Components {
          */
         "variant": 'filled' | 'outlined' | 'text' | 'elevated' | 'tonal';
     }
-    interface MdButtonGroup {
+    interface AwcButtonGroup {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -1382,7 +1382,7 @@ export namespace Components {
          */
         "variant": 'standard' | 'connected';
     }
-    interface MdCard {
+    interface AwcCard {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -1409,7 +1409,7 @@ export namespace Components {
          */
         "fullWidth": boolean;
         /**
-          * Makes the card interactive (clickable, with ripple and state layers).  When the card's own content has no focusable controls the host exposes `role="button"` + `tabindex` and is keyboard-activatable. If the content *does* include its own focusable controls (buttons, links, form fields, interactive `md-*` components) the host does not claim `role="button"` — that would be a `nested-interactive` a11y violation — and instead stays a plain container that is still mouse-clickable (emits `mdClick`) while the inner controls remain the keyboard tab stops.
+          * Makes the card interactive (clickable, with ripple and state layers).  When the card's own content has no focusable controls the host exposes `role="button"` + `tabindex` and is keyboard-activatable. If the content *does* include its own focusable controls (buttons, links, form fields, interactive `awc-*` components) the host does not claim `role="button"` — that would be a `nested-interactive` a11y violation — and instead stays a plain container that is still mouse-clickable (emits `mdClick`) while the inner controls remain the keyboard tab stops.
           * @default false
          */
         "interactive": boolean;
@@ -1430,11 +1430,11 @@ export namespace Components {
         "variant": 'elevated' | 'filled' | 'outlined';
     }
     /**
-     * Declarative series data for md-line-chart, md-area-chart and md-bar-chart.
+     * Declarative series data for awc-line-chart, awc-area-chart and awc-bar-chart.
      * Direct, unslotted children replace the parent's series array in DOM order.
      * This is a nonvisual descriptor; assign arrays and maps as JavaScript properties.
      */
-    interface MdChartSeries {
+    interface AwcChartSeries {
         /**
           * MD color role or CSS color for this series.
          */
@@ -1456,7 +1456,7 @@ export namespace Components {
          */
         "dashAfter"?: number;
         /**
-          * Y values (number/null); md-line-chart also accepts {x,y} points and [x,y] tuples. Reassign to update.
+          * Y values (number/null); awc-line-chart also accepts {x,y} points and [x,y] tuples. Reassign to update.
           * @default []
          */
         "data": MdChartDatum[];
@@ -1534,16 +1534,16 @@ export namespace Components {
         "yAxisIndex"?: number;
     }
     /**
-     * `md-checkbox` — Material Design 3 checkbox (with tri-state / indeterminate).
+     * `awc-checkbox` — Material Design 3 checkbox (with tri-state / indeterminate).
      * Form-associated: inside a `<form>` it submits its `value` under `name` when
      * checked, and restores on form reset. It is a *labelable* element — wrap it in
      * a `<label>` (clicks on the label text toggle it AND give it its accessible
      * name natively), or pass `aria-label` / `aria-labelledby` on the host. A bare,
      * unlabeled checkbox has no accessible name (axe `aria-toggle-field-name`).
      */
-    interface MdCheckbox {
+    interface AwcCheckbox {
         /**
-          * Constraint-validation API, matching md-text-field and the native contract.
+          * Constraint-validation API, matching awc-text-field and the native contract.
          */
         "checkValidity": () => Promise<boolean>;
         /**
@@ -1567,12 +1567,12 @@ export namespace Components {
          */
         "error": boolean;
         /**
-          * Supporting / error message shown beneath the control.  A checkbox previously had nowhere to put a message, so a failed `required` could only surface as the browser's own validation balloon — visually unrelated to the field, and gone the moment you click away. This gives it the same inline supporting line md-text-field has.  The host is a fixed-size touch target, so the line is positioned OUT of that box rather than laid out inside it; see the CSS for why that cannot simply be a flex child.
+          * Supporting / error message shown beneath the control.  A checkbox previously had nowhere to put a message, so a failed `required` could only surface as the browser's own validation balloon — visually unrelated to the field, and gone the moment you click away. This gives it the same inline supporting line awc-text-field has.  The host is a fixed-size touch target, so the line is positioned OUT of that box rather than laid out inside it; see the CSS for why that cannot simply be a flex child.
           * @default ''
          */
         "errorText": string;
         /**
-          * Current validity: boolean, message and flags. Mirrors md-text-field.
+          * Current validity: boolean, message and flags. Mirrors awc-text-field.
          */
         "getValidity": () => Promise<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>;
         /**
@@ -1614,12 +1614,12 @@ export namespace Components {
          */
         "value": string;
         /**
-          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching md-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
+          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching awc-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
           * @default 'Please check this box if you want to proceed.'
          */
         "valueMissingLabel": string;
     }
-    interface MdChip {
+    interface AwcChip {
         /**
           * Surface style of the chip. Distinct from `variant`, which selects the M3 chip TYPE (assist / filter / input / suggestion); a chip has both.  - `outlined` (default) — transparent container with a 1px outline. - `filled` — tonal container, no outline. - `elevated` — tonal container with elevation and no outline.
           * @default 'outlined'
@@ -1696,7 +1696,7 @@ export namespace Components {
          */
         "variant": 'assist' | 'filter' | 'input' | 'suggestion';
     }
-    interface MdColorPicker {
+    interface AwcColorPicker {
         /**
           * Show the alpha slider + alpha hex field.
           * @default false
@@ -1776,7 +1776,7 @@ export namespace Components {
         "variant": ColorPickerVariant;
     }
     /**
-     * `md-date-picker` — a Material Design 3 date picker.
+     * `awc-date-picker` — a Material Design 3 date picker.
      * Variants:
      * - `modal-input` *(default)* — outlined text field + modal calendar dialog.
      * - `modal` — bare modal dialog surfaced via `show()` / `open`.
@@ -1784,7 +1784,7 @@ export namespace Components {
      * The modal dialog can flip to a typed-entry view (date input) via the
      * header toggle, satisfying the MD3 "modal date input" pattern.
      */
-    interface MdDatePicker {
+    interface AwcDatePicker {
         /**
           * Material Symbols name for the trailing calendar toggle on the field. Ignored when a `calendar-icon` slot is provided.
           * @default 'calendar_today'
@@ -1796,7 +1796,7 @@ export namespace Components {
          */
         "cancelLabel": string;
         /**
-          * Constraint-validation API, matching md-text-field and the native contract.
+          * Constraint-validation API, matching awc-text-field and the native contract.
          */
         "checkValidity": () => Promise<boolean>;
         /**
@@ -1853,7 +1853,7 @@ export namespace Components {
         "commitOnSelect": boolean;
         /**
           * Character between day, month, and year in the text field (display and parsing). Leave empty to use the locale default (e.g. `/` for `en-US`, `.` for `de-DE`). The `value` prop and `mdChange` / `mdSelected` events always use ISO `YYYY-MM-DD` regardless of this setting.
-          * @example ```html <md-date-picker date-separator="/" value="2025-06-15"></md-date-picker> <!-- displays 06/15/2025 in en-US --> <md-date-picker date-separator="." locale="de-DE"></md-date-picker> <!-- displays and parses DD.MM.YYYY --> ```
+          * @example ```html <awc-date-picker date-separator="/" value="2025-06-15"></awc-date-picker> <!-- displays 06/15/2025 in en-US --> <awc-date-picker date-separator="." locale="de-DE"></awc-date-picker> <!-- displays and parses DD.MM.YYYY --> ```
           * @default ''
          */
         "dateSeparator": string;
@@ -1883,7 +1883,7 @@ export namespace Components {
          */
         "errorText": string;
         /**
-          * Visual variant of the trigger `md-text-field` (`modal-input` and `docked`). Use `filled` with `--md-date-picker-field-container-color` for branded fills.
+          * Visual variant of the trigger `awc-text-field` (`modal-input` and `docked`). Use `filled` with `--md-date-picker-field-container-color` for branded fills.
           * @default 'outlined'
          */
         "fieldVariant": 'outlined' | 'filled';
@@ -1897,7 +1897,7 @@ export namespace Components {
          */
         "focusInput": () => Promise<void>;
         /**
-          * Current validity: boolean, message and flags. Mirrors md-text-field.
+          * Current validity: boolean, message and flags. Mirrors awc-text-field.
          */
         "getValidity": () => Promise<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>;
         /**
@@ -1991,7 +1991,7 @@ export namespace Components {
          */
         "required": boolean;
         /**
-          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded md-text-field. See that component for why it is opt-in.
+          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded awc-text-field. See that component for why it is opt-in.
           * @default false
          */
         "reserveSupportingSpace": boolean;
@@ -2035,7 +2035,7 @@ export namespace Components {
          */
         "value": string;
         /**
-          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching md-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
+          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching awc-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
           * @default 'Please choose a date.'
          */
         "valueMissingLabel": string;
@@ -2050,7 +2050,7 @@ export namespace Components {
          */
         "yearGridLabel": string;
     }
-    interface MdDialog {
+    interface AwcDialog {
         /**
           * Label for the default cancel action button (slot fallback). Leave empty to derive from `locale`.
           * @default ''
@@ -2124,7 +2124,7 @@ export namespace Components {
          */
         "whenClosed": () => Promise<void>;
     }
-    interface MdDivider {
+    interface AwcDivider {
         /**
           * Middle-inset: 16px margin on both sides
           * @default false
@@ -2146,7 +2146,7 @@ export namespace Components {
          */
         "vertical": boolean;
     }
-    interface MdFab {
+    interface AwcFab {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -2157,7 +2157,7 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
-          * Whether the FAB shows its label (extended) or collapses to an icon-only circle. Leave unset for the default behaviour (extended whenever a `label` is provided). Set explicitly — e.g. by `<md-navigation-rail>` on collapse — to morph between extended and icon-only: the label width/opacity springs closed and the container shrinks to a 56px circle, while the label stays available as the accessible name.
+          * Whether the FAB shows its label (extended) or collapses to an icon-only circle. Leave unset for the default behaviour (extended whenever a `label` is provided). Set explicitly — e.g. by `<awc-navigation-rail>` on collapse — to morph between extended and icon-only: the label width/opacity springs closed and the container shrinks to a 56px circle, while the label stays available as the accessible name.
          */
         "extended"?: boolean;
         /**
@@ -2177,7 +2177,7 @@ export namespace Components {
          */
         "ripple": boolean;
         /**
-          * Temporary presentation icon used by md-fab-menu during its morph. Does not change the authored `icon` property or slotted icon. Pass null to reveal the latest authored icon again. Normally managed by md-fab-menu.
+          * Temporary presentation icon used by awc-fab-menu during its morph. Does not change the authored `icon` property or slotted icon. Pass null to reveal the latest authored icon again. Normally managed by awc-fab-menu.
          */
         "setMenuIcon": (icon: string | null) => Promise<void>;
         /**
@@ -2193,7 +2193,7 @@ export namespace Components {
          */
         "variant": 'surface' | 'primary-container' | 'secondary-container' | 'tertiary-container' | 'primary' | 'secondary' | 'tertiary';
     }
-    interface MdFabMenu {
+    interface AwcFabMenu {
         /**
           * ID of the anchor FAB element to position relative to.
           * @default ''
@@ -2242,7 +2242,7 @@ export namespace Components {
          */
         "whenClosed": () => Promise<void>;
     }
-    interface MdFabMenuItem {
+    interface AwcFabMenuItem {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -2264,7 +2264,7 @@ export namespace Components {
          */
         "label": string;
         /**
-          * When `true`, paints the keyboard-focus ring even if the item does not hold DOM focus (e.g. arrow-key navigation drove `focusItem()`). Set by `md-fab-menu` during programmatic roving — not on initial open.
+          * When `true`, paints the keyboard-focus ring even if the item does not hold DOM focus (e.g. arrow-key navigation drove `focusItem()`). Set by `awc-fab-menu` during programmatic roving — not on initial open.
           * @default false
          */
         "rovingFocusVisible": boolean;
@@ -2274,7 +2274,7 @@ export namespace Components {
          */
         "softDisabled": boolean;
     }
-    interface MdIconButton {
+    interface AwcIconButton {
         /**
           * M3 Expressive width (narrow, default, wide)
           * @default 'default'
@@ -2368,7 +2368,7 @@ export namespace Components {
         "variant": 'standard' | 'filled' | 'outlined' | 'tonal';
     }
     /**
-     * md-line-chart — Material Design 3 line chart rendered by the
+     * awc-line-chart — Material Design 3 line chart rendered by the
      * in-house chart engine (Canvas2D + a DOM text overlay). No
      * ECharts.
      * Pattern parity with MUI X Charts:
@@ -2387,7 +2387,7 @@ export namespace Components {
      *   • a11y: role="figure" + screen-reader-only data table
      *   • fully responsive via ResizeObserver
      */
-    interface MdLineChart {
+    interface AwcLineChart {
         /**
           * Entry-animation variant: `expressive` (default), `grow`, `fade`, `draw`, or `none`.
           * @default 'expressive'
@@ -2521,7 +2521,7 @@ export namespace Components {
         "resetZoom": () => Promise<void>;
         "resize": () => Promise<void>;
         /**
-          * Series array. Each entry is one line. Empty → empty state.  `data` is either a bare list of y values, positioned by index against `xAxis.data`, or a list of points carrying their own x — `{ x: '2021-11-13', y: 0.12 }` / `['2021-11-13', 0.12]`. Points are what irregular data needs: uneven sampling, or several series measured on completely different dates. Set `xAxis.scale = 'time'` (or `'value'`) so the gaps render proportionally; series carrying their own x need no `xAxis.data` at all. Direct, unslotted `md-chart-series` children take precedence; this array remains the fallback when no such children exist.
+          * Series array. Each entry is one line. Empty → empty state.  `data` is either a bare list of y values, positioned by index against `xAxis.data`, or a list of points carrying their own x — `{ x: '2021-11-13', y: 0.12 }` / `['2021-11-13', 0.12]`. Points are what irregular data needs: uneven sampling, or several series measured on completely different dates. Set `xAxis.scale = 'time'` (or `'value'`) so the gaps render proportionally; series carrying their own x need no `xAxis.data` at all. Direct, unslotted `awc-chart-series` children take precedence; this array remains the fallback when no such children exist.
           * @default []
          */
         "series": MdChartXYSeries[];
@@ -2602,17 +2602,17 @@ export namespace Components {
          */
         "yAxis": MdChartAxis | undefined;
         /**
-          * Interactive zoom over the x range.   • `inside` — drag horizontally across the plot to zoom into that span;     double-click anywhere in the plot to reset.   • `slider` — an `md-slider` in range mode under the plot: drag either     thumb to resize the window, click the track to jump the nearest thumb,     drag the window itself to pan. Thumbs are focusable and take     Arrow/Home/End/PageUp/PageDown.   • `both` — both of the above.  Zoom is a *view* over the data: `series`/`xAxis` are untouched, and `mdHover`/`mdMarkerClick` keep reporting absolute indices into your data.
+          * Interactive zoom over the x range.   • `inside` — drag horizontally across the plot to zoom into that span;     double-click anywhere in the plot to reset.   • `slider` — an `awc-slider` in range mode under the plot: drag either     thumb to resize the window, click the track to jump the nearest thumb,     drag the window itself to pan. Thumbs are focusable and take     Arrow/Home/End/PageUp/PageDown.   • `both` — both of the above.  Zoom is a *view* over the data: `series`/`xAxis` are untouched, and `mdHover`/`mdMarkerClick` keep reporting absolute indices into your data.
           * @default 'none'
          */
         "zoom": 'none' | 'inside' | 'slider' | 'both';
     }
-    interface MdList {
-        "activateNext": () => Promise<HTMLMdListItemElement | null>;
+    interface AwcList {
+        "activateNext": () => Promise<HTMLAwcListItemElement | null>;
         /**
           * Move roving focus to the previous focusable item, wrapping at the start. Returns the newly active item, or `null` when no items are focusable.
          */
-        "activatePrevious": () => Promise<HTMLMdListItemElement | null>;
+        "activatePrevious": () => Promise<HTMLAwcListItemElement | null>;
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -2623,7 +2623,7 @@ export namespace Components {
          */
         "getSelectedIndices": () => Promise<number[]>;
         /**
-          * Row interaction pattern for the whole list. A list uses exactly one interaction mode at a time (per the M3 Lists spec).  - `single-action` (default): each row is one tappable area — leading   icon + label activate together. Use `type="button"` (or selection   mode) on items. - `multi-action`: rows expose a primary action (the row body) plus   optional secondary actions in `slot="trailing"` (e.g. `md-icon-button`).   Clicks on trailing controls do not activate the primary row action;   each secondary control keeps its own focus stop and keyboard behavior.
+          * Row interaction pattern for the whole list. A list uses exactly one interaction mode at a time (per the M3 Lists spec).  - `single-action` (default): each row is one tappable area — leading   icon + label activate together. Use `type="button"` (or selection   mode) on items. - `multi-action`: rows expose a primary action (the row body) plus   optional secondary actions in `slot="trailing"` (e.g. `awc-icon-button`).   Clicks on trailing controls do not activate the primary row action;   each secondary control keeps its own focus stop and keyboard behavior.
           * @default 'single-action'
          */
         "interactionMode": MdListInteractionMode;
@@ -2638,7 +2638,7 @@ export namespace Components {
          */
         "labelledby": string;
         /**
-          * Visual style of the list.  - `standard` (default, M3 Expressive): rows share a single rounded   chassis with **no gap** between them. The first row rounds its   top corners, the last rounds its bottom corners, and middle rows   are square so the stack reads as one continuous shape — the M3   "connected" pattern. Best for settings panels, option groups,   and iOS-style sectioned tables. To add hairline separators   between rows, interleave `<md-divider>` elements. - `segmented` (M3 Expressive): rows are individually rounded "tiles"   separated by a small gap. Each tile rounds all four corners. Best   for action sets, quick-action menus, and card-like sections where   each row should read as its own affordance.
+          * Visual style of the list.  - `standard` (default, M3 Expressive): rows share a single rounded   chassis with **no gap** between them. The first row rounds its   top corners, the last rounds its bottom corners, and middle rows   are square so the stack reads as one continuous shape — the M3   "connected" pattern. Best for settings panels, option groups,   and iOS-style sectioned tables. To add hairline separators   between rows, interleave `<awc-divider>` elements. - `segmented` (M3 Expressive): rows are individually rounded "tiles"   separated by a small gap. Each tile rounds all four corners. Best   for action sets, quick-action menus, and card-like sections where   each row should read as its own affordance.
           * @default 'standard'
          */
         "listStyle": MdListStyle;
@@ -2662,13 +2662,13 @@ export namespace Components {
          */
         "selectionMode": MdListSelectionMode;
     }
-    interface MdListItem {
+    interface AwcListItem {
         /**
           * Collapse the row. No-op when `expandable` is false.
          */
         "collapse": () => Promise<void>;
         /**
-          * The resolved ARIA role of the parent `md-list` container, propagated imperatively by that parent — authors should not touch this. It lets a row adapt its own role to its container: when the container is a `menu` / `menubar` (via `role-override`) an interactive row exposes `role="menuitem"` on the HOST itself (the host IS the widget, like `option`) and skips the inner primary widget, because a `menu` owns its direct light-DOM children (the hosts) and must own `menuitem`s — a `listitem` / `role="none"` host is a disallowed menu child (axe `aria-required-children`). Empty for a plain `list` / `listbox`, where the default `listitem` / `option` roles apply.
+          * The resolved ARIA role of the parent `awc-list` container, propagated imperatively by that parent — authors should not touch this. It lets a row adapt its own role to its container: when the container is a `menu` / `menubar` (via `role-override`) an interactive row exposes `role="menuitem"` on the HOST itself (the host IS the widget, like `option`) and skips the inner primary widget, because a `menu` owns its direct light-DOM children (the hosts) and must own `menuitem`s — a `listitem` / `role="none"` host is a disallowed menu child (axe `aria-required-children`). Empty for a plain `list` / `listbox`, where the default `listitem` / `option` roles apply.
           * @default ''
          */
         "containerRole": string;
@@ -2687,7 +2687,7 @@ export namespace Components {
          */
         "expand": () => Promise<void>;
         /**
-          * Turns the row into a single-level collapsible disclosure. When `true`:   - a trailing **`md-icon-button`** caret renders after any author-supplied     trailing content. It is the disclosure control: it carries     `aria-expanded` + `aria-controls`, gets the icon-button pill/squircle     shape morph when selected (expanded), and its `expand_more` glyph     rotates 180° (points up) when expanded.   - the `expanded-content` slot reveals one level of flat `md-list-item`     child rows (not a nested `md-list` chassis) inline below the parent     with an MD3 expressive open (emphasized-decelerate) / retract     (emphasized-accelerate) height + opacity animation.   - clicking the row body also toggles the panel as a convenience; the     caret button additionally toggles on Enter / Space when focused.   - ArrowRight expands, ArrowLeft collapses (when the row itself is     focusable, e.g. `type="button"` / reorderable rows).
+          * Turns the row into a single-level collapsible disclosure. When `true`:   - a trailing **`awc-icon-button`** caret renders after any author-supplied     trailing content. It is the disclosure control: it carries     `aria-expanded` + `aria-controls`, gets the icon-button pill/squircle     shape morph when selected (expanded), and its `expand_more` glyph     rotates 180° (points up) when expanded.   - the `expanded-content` slot reveals one level of flat `awc-list-item`     child rows (not a nested `awc-list` chassis) inline below the parent     with an MD3 expressive open (emphasized-decelerate) / retract     (emphasized-accelerate) height + opacity animation.   - clicking the row body also toggles the panel as a convenience; the     caret button additionally toggles on Enter / Space when focused.   - ArrowRight expands, ArrowLeft collapses (when the row itself is     focusable, e.g. `type="button"` / reorderable rows).
           * @default false
          */
         "expandable": boolean;
@@ -2711,12 +2711,12 @@ export namespace Components {
          */
         "href": string;
         /**
-          * Interaction mode propagated from parent `md-list`. Set imperatively by the parent — authors should not need to touch this directly.  - `single-action`: the whole row is one primary action. - `multi-action`: trailing slot may host secondary controls (icon   buttons, switches) that keep their own focus/click semantics.
+          * Interaction mode propagated from parent `awc-list`. Set imperatively by the parent — authors should not need to touch this directly.  - `single-action`: the whole row is one primary action. - `multi-action`: trailing slot may host secondary controls (icon   buttons, switches) that keep their own focus/click semantics.
           * @default 'single-action'
          */
         "interactionMode": 'single-action' | 'multi-action';
         /**
-          * Avatar image URL — forwarded to an internal `md-avatar` rendered in the leading slot. Falls back to `leadingAvatarName` / `leadingAvatarLabel` if the image fails to load.
+          * Avatar image URL — forwarded to an internal `awc-avatar` rendered in the leading slot. Falls back to `leadingAvatarName` / `leadingAvatarLabel` if the image fails to load.
           * @default ''
          */
         "leadingAvatar": string;
@@ -2726,12 +2726,12 @@ export namespace Components {
          */
         "leadingAvatarAlt": string;
         /**
-          * Explicit initials shown by the internal `md-avatar`. Overrides the `leadingAvatarName` parsing. Used for "C", "JD" style labels.
+          * Explicit initials shown by the internal `awc-avatar`. Overrides the `leadingAvatarName` parsing. Used for "C", "JD" style labels.
           * @default ''
          */
         "leadingAvatarLabel": string;
         /**
-          * Full name forwarded to the internal `md-avatar` so it can auto-derive initials when no image is available (`"Ada Lovelace"` → `"AL"`). When both this and `leadingAvatarLabel` are empty the avatar falls back to a `person` icon.
+          * Full name forwarded to the internal `awc-avatar` so it can auto-derive initials when no image is available (`"Ada Lovelace"` → `"AL"`). When both this and `leadingAvatarLabel` are empty the avatar falls back to a `person` icon.
           * @default ''
          */
         "leadingAvatarName": string;
@@ -2761,27 +2761,27 @@ export namespace Components {
          */
         "overline": string;
         /**
-          * Whether this row can be reordered via drag-and-drop. Set imperatively by the parent `md-list[reorderable]` — authors should not need to touch this directly. When `true` the row renders a trailing drag handle (grab it to drag) and supports `Alt + ArrowUp / ArrowDown` to move when focused. Disabled rows ignore it.
+          * Whether this row can be reordered via drag-and-drop. Set imperatively by the parent `awc-list[reorderable]` — authors should not need to touch this directly. When `true` the row renders a trailing drag handle (grab it to drag) and supports `Alt + ArrowUp / ArrowDown` to move when focused. Disabled rows ignore it.
           * @default false
          */
         "reorderable": boolean;
         /**
-          * When `true`, paints the keyboard-focus ring even if the row does not hold DOM focus (e.g. toolbar buttons drove `activateNext()`). Set imperatively by `md-list` during programmatic / arrow-key navigation — not on initial load.
+          * When `true`, paints the keyboard-focus ring even if the row does not hold DOM focus (e.g. toolbar buttons drove `activateNext()`). Set imperatively by `awc-list` during programmatic / arrow-key navigation — not on initial load.
           * @default false
          */
         "rovingFocusVisible": boolean;
         /**
-          * Selected state. Toggled by `md-list` when `selection-mode` is on.
+          * Selected state. Toggled by `awc-list` when `selection-mode` is on.
           * @default false
          */
         "selected": boolean;
         /**
-          * Selection mode propagated from parent `md-list`. Set imperatively by the parent — authors should not need to touch this directly. When non-`none`, the item becomes focusable + clickable regardless of `type` and renders with `role="option"` + `aria-selected`.
+          * Selection mode propagated from parent `awc-list`. Set imperatively by the parent — authors should not need to touch this directly. When non-`none`, the item becomes focusable + clickable regardless of `type` and renders with `role="option"` + `aria-selected`.
           * @default 'none'
          */
         "selectionMode": 'none' | 'single-select' | 'multi-select';
         /**
-          * Reliable imperative focus used by the parent `md-list`'s roving tabindex / `activateNext` / `activatePrevious`. It does NOT depend on the async Stencil render having flushed the roving `tabindex` onto the target: it ensures the target is focusable *now* (adding a tabindex if the render hasn't written one yet), then focuses it. This fixes the case where `md-list` calls `.focus()` right after toggling `tabbable` — before the re-render — which otherwise left focus on `<body>`.
+          * Reliable imperative focus used by the parent `awc-list`'s roving tabindex / `activateNext` / `activatePrevious`. It does NOT depend on the async Stencil render having flushed the roving `tabindex` onto the target: it ensures the target is focusable *now* (adding a tabindex if the render hasn't written one yet), then focuses it. This fixes the case where `awc-list` calls `.focus()` right after toggling `tabbable` — before the re-render — which otherwise left focus on `<body>`.
          */
         "setFocus": (options?: FocusOptions) => Promise<void>;
         /**
@@ -2795,7 +2795,7 @@ export namespace Components {
          */
         "supportingText": string;
         /**
-          * Whether this item is the currently tabbable one in its parent list. Managed by `md-list`'s roving tabindex. Standalone items leave this as `true` and become focusable when `type !== 'text'`.
+          * Whether this item is the currently tabbable one in its parent list. Managed by `awc-list`'s roving tabindex. Standalone items leave this as `true` and become focusable when `type !== 'text'`.
           * @default true
          */
         "tabbable": boolean;
@@ -2819,12 +2819,12 @@ export namespace Components {
          */
         "trailingSupportingText": string;
         /**
-          * Behavior of the row.  - `text` (default): non-interactive content row. No focus, no ripple,   no click event. Use for static labels and section headers. - `button`: focusable, ripples, fires `mdClick` on activation. - `link`: same as `button` but also navigates to `href` in `target`.  When the row sits inside an `md-list` with `selection-mode` set, the row becomes focusable + clickable regardless of `type` so users can pick from a list of plain rows without authoring extra props.
+          * Behavior of the row.  - `text` (default): non-interactive content row. No focus, no ripple,   no click event. Use for static labels and section headers. - `button`: focusable, ripples, fires `mdClick` on activation. - `link`: same as `button` but also navigates to `href` in `target`.  When the row sits inside an `awc-list` with `selection-mode` set, the row becomes focusable + clickable regardless of `type` so users can pick from a list of plain rows without authoring extra props.
           * @default 'text'
          */
         "type": MdListItemType;
     }
-    interface MdLoadingIndicator {
+    interface AwcLoadingIndicator {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -2841,7 +2841,7 @@ export namespace Components {
          */
         "variant": 'uncontained' | 'contained';
     }
-    interface MdMenu {
+    interface AwcMenu {
         /**
           * ID of the anchor element to position relative to.
           * @default ''
@@ -2877,7 +2877,7 @@ export namespace Components {
         "layout": 'standard' | 'grouped';
         "listLabel"?: string;
         /**
-          * Present the popup as a WAI-ARIA listbox (surface `role="presentation"`, anchor `aria-haspopup="listbox"`) rather than a menu. `md-select` sets this for both its virtual and non-virtual lists so the popup is a listbox of options regardless of size. (The virtual path additionally registers a provider, which adds the aria-activedescendant focus model.)
+          * Present the popup as a WAI-ARIA listbox (surface `role="presentation"`, anchor `aria-haspopup="listbox"`) rather than a menu. `awc-select` sets this for both its virtual and non-virtual lists so the popup is a listbox of options regardless of size. (The virtual path additionally registers a provider, which adds the aria-activedescendant focus model.)
           * @default false
          */
         "listbox": boolean;
@@ -2896,7 +2896,7 @@ export namespace Components {
          */
         "open": boolean;
         /**
-          * When set, the menu does NOT auto-dismiss in response to interaction elsewhere on the page. By default a menu closes when:   1. The user clicks outside the menu and its anchor.   2. Another non-persistent menu opens (single-open coordination —      opening menu B closes menu A so two top-level menus never      overlap each other on screen).  `persistent` opts out of both auto-dismiss paths. The menu then only closes via `close()`, the anchor's toggle, item activation, or Escape. Useful for modal-style pickers, multi-step menus, and any context where the consumer manages dismissal explicitly.  Submenus (an `<md-menu>` rendered inside a parent menu's `submenu` slot) are never affected by sibling-menu dismissal even without this flag — ancestors and descendants are always preserved.
+          * When set, the menu does NOT auto-dismiss in response to interaction elsewhere on the page. By default a menu closes when:   1. The user clicks outside the menu and its anchor.   2. Another non-persistent menu opens (single-open coordination —      opening menu B closes menu A so two top-level menus never      overlap each other on screen).  `persistent` opts out of both auto-dismiss paths. The menu then only closes via `close()`, the anchor's toggle, item activation, or Escape. Useful for modal-style pickers, multi-step menus, and any context where the consumer manages dismissal explicitly.  Submenus (an `<awc-menu>` rendered inside a parent menu's `submenu` slot) are never affected by sibling-menu dismissal even without this flag — ancestors and descendants are always preserved.
           * @default false
          */
         "persistent": boolean;
@@ -2911,7 +2911,7 @@ export namespace Components {
          */
         "quick": boolean;
         /**
-          * Recompute the menu's position against its anchor immediately. While open, md-menu already tracks scroll, resize, its own surface size AND the anchor moving (a per-frame rect watch — covers transform-animated ancestors like a sliding bottom sheet, and sibling reflow shifting the trigger), so this is rarely needed; call it when the next frame is too late — e.g. to avoid a one-frame lag right after a synchronous layout change.
+          * Recompute the menu's position against its anchor immediately. While open, awc-menu already tracks scroll, resize, its own surface size AND the anchor moving (a per-frame rect watch — covers transform-animated ancestors like a sliding bottom sheet, and sibling reflow shifting the trigger), so this is rarely needed; call it when the next frame is too late — e.g. to avoid a one-frame lag right after a synchronous layout change.
          */
         "reposition": () => Promise<void>;
         /**
@@ -2946,7 +2946,7 @@ export namespace Components {
          */
         "whenClosed": () => Promise<void>;
     }
-    interface MdMenuItem {
+    interface AwcMenuItem {
         /**
           * Small badge label (e.g. "New") displayed before the trailing area.
           * @default ''
@@ -2993,7 +2993,7 @@ export namespace Components {
          */
         "keepOpen": boolean;
         /**
-          * ARIA presentation. `'menuitem'` (default) exposes the item with the menu role family (`menuitem` / `menuitemradio` / `menuitemcheckbox`, state via `aria-checked`). `'option'` exposes it as a listbox option (`role="option"`, state via `aria-selected`) — used by `md-select` so the popup is a proper WAI-ARIA combobox/listbox rather than a menu.
+          * ARIA presentation. `'menuitem'` (default) exposes the item with the menu role family (`menuitem` / `menuitemradio` / `menuitemcheckbox`, state via `aria-checked`). `'option'` exposes it as a listbox option (`role="option"`, state via `aria-selected`) — used by `awc-select` so the popup is a proper WAI-ARIA combobox/listbox rather than a menu.
           * @default 'menuitem'
          */
         "presentation": 'menuitem' | 'option';
@@ -3023,7 +3023,7 @@ export namespace Components {
          */
         "type": 'button' | 'checkbox' | 'radio';
     }
-    interface MdMenuItemGroup {
+    interface AwcMenuItemGroup {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -3036,7 +3036,7 @@ export namespace Components {
         "label": string;
     }
     /**
-     * md-meter — a read-only graphical display of a numeric value within a known
+     * awc-meter — a read-only graphical display of a numeric value within a known
      * range (storage used, quota, password strength, battery level).
      * The semantics live on the HOST: `role="meter"` with the full ARIA value
      * contract, a purely presentational track + indicator inside the shadow root
@@ -3054,9 +3054,9 @@ export namespace Components {
      * middle and the label beneath. The ARIA lives on the host either way, so the
      * shape is presentational and swapping it changes nothing for a screen reader.
      */
-    interface MdMeter {
+    interface AwcMeter {
         /**
-          * Colour role applied to the fill and track. Any role name the THEME defines is accepted, not just the listed ones — the meter resolves `<name>` to the `--md-sys-color-<name>` / `-<name>-container` pair at runtime, so `color="brand"` works as soon as a theme ships those tokens.  The default (`primary`) keeps md-progress-indicator's neutral look: primary fill on a secondary-container track. Every other role paints `<role>` fill on a `<role>-container` track.
+          * Colour role applied to the fill and track. Any role name the THEME defines is accepted, not just the listed ones — the meter resolves `<name>` to the `--md-sys-color-<name>` / `-<name>-container` pair at runtime, so `color="brand"` works as soon as a theme ships those tokens.  The default (`primary`) keeps awc-progress-indicator's neutral look: primary fill on a secondary-container track. Every other role paints `<role>` fill on a `<role>-container` track.
           * @default 'primary'
          */
         "color": | 'primary'
@@ -3107,7 +3107,7 @@ export namespace Components {
          */
         "showValue": boolean;
         /**
-          * Ring diameter in dp — circular only, ignored by the bar. Clamped to 24…240 like md-progress-indicator, and tapered by density through the `--md-meter-size` hook.
+          * Ring diameter in dp — circular only, ignored by the bar. Clamped to 24…240 like awc-progress-indicator, and tapered by density through the `--md-meter-size` hook.
           * @default 48
          */
         "size": number;
@@ -3133,18 +3133,18 @@ export namespace Components {
         "variant": 'linear' | 'circular';
     }
     /**
-     * `md-multi-select` — Material Design 3 multi-value dropdown.
-     * Shares its internals with `md-select`: an `md-text-field` trigger and an
-     * `md-menu` option surface. Options come from slotted `<md-select-option>`
+     * `awc-multi-select` — Material Design 3 multi-value dropdown.
+     * Shares its internals with `awc-select`: an `awc-text-field` trigger and an
+     * `awc-menu` option surface. Options come from slotted `<awc-select-option>`
      * children (primary API) or the programmatic `options` array. Each becomes a
-     * `type="checkbox"` `md-menu-item` so several can be selected at once, and the
+     * `type="checkbox"` `awc-menu-item` so several can be selected at once, and the
      * menu uses `keep-open` so multiple toggles don't dismiss it.
      * Selected values render in the trigger as removable chips (`display-mode="chips"`),
      * a "{n} selected" count, or comma-joined text.
      */
-    interface MdMultiSelect {
+    interface AwcMultiSelect {
         /**
-          * Constraint-validation API, matching md-text-field and the native contract. Validity was already published to the form here, but with no public method a consumer could not ASK this control whether it was valid.
+          * Constraint-validation API, matching awc-text-field and the native contract. Validity was already published to the form here, but with no public method a consumer could not ASK this control whether it was valid.
          */
         "checkValidity": () => Promise<boolean>;
         /**
@@ -3234,7 +3234,7 @@ export namespace Components {
          */
         "getLabels": (values: string[]) => Promise<Record<string, string>>;
         /**
-          * Current validity: boolean, message and flags. Mirrors md-text-field.
+          * Current validity: boolean, message and flags. Mirrors awc-text-field.
          */
         "getValidity": () => Promise<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>;
         /**
@@ -3257,12 +3257,12 @@ export namespace Components {
          */
         "loadingText": string;
         /**
-          * Match the dropdown width to the trigger. When `false` the menu sizes to content. Maps to `md-menu`'s `match-anchor-width`. Default `true`.
+          * Match the dropdown width to the trigger. When `false` the menu sizes to content. Maps to `awc-menu`'s `match-anchor-width`. Default `true`.
           * @default true
          */
         "matchTriggerWidth": boolean;
         /**
-          * Max height of the dropdown menu (px), forwarded to `md-menu`. Virtualized lists fall back to 320 when unset (they need a bounded scroll viewport).
+          * Max height of the dropdown menu (px), forwarded to `awc-menu`. Virtualized lists fall back to 320 when unset (they need a bounded scroll viewport).
          */
         "maxHeight"?: number;
         /**
@@ -3291,7 +3291,7 @@ export namespace Components {
          */
         "open": boolean;
         /**
-          * Programmatic options. Slotted `md-select-option` children take precedence.  Accepts the array (property) or a **JSON string** (attribute), so a plain-HTML page can declare its data inline instead of reaching for a script. Malformed JSON degrades to an empty list with a console warning.
+          * Programmatic options. Slotted `awc-select-option` children take precedence.  Accepts the array (property) or a **JSON string** (attribute), so a plain-HTML page can declare its data inline instead of reaching for a script. Malformed JSON degrades to an empty list with a console warning.
           * @default []
          */
         "options": SelectOptionInit[] | string;
@@ -3301,7 +3301,7 @@ export namespace Components {
          */
         "placeholder": string;
         /**
-          * Menu placement relative to the trigger — forwarded to `md-menu`.
+          * Menu placement relative to the trigger — forwarded to `awc-menu`.
           * @default 'bottom-start'
          */
         "placement": 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
@@ -3312,7 +3312,7 @@ export namespace Components {
          */
         "required": boolean;
         /**
-          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded md-text-field. See that component for why it is opt-in.
+          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded awc-text-field. See that component for why it is opt-in.
           * @default false
          */
         "reserveSupportingSpace": boolean;
@@ -3364,7 +3364,7 @@ export namespace Components {
          */
         "supportingText": string;
         /**
-          * Trigger style: `'field'` (default) is the readonly md-text-field; `'button'` is a compact button (leading icon + label) that only opens the drawer — the selection shows as removable chips beside it (pair with `chip-position` `left`/`right`). The button always shows chips regardless of `display-mode`.
+          * Trigger style: `'field'` (default) is the readonly awc-text-field; `'button'` is a compact button (leading icon + label) that only opens the drawer — the selection shows as removable chips beside it (pair with `chip-position` `left`/`right`). The button always shows chips regardless of `display-mode`.
           * @default 'field'
          */
         "trigger": 'field' | 'button';
@@ -3389,7 +3389,7 @@ export namespace Components {
          */
         "valueMissingLabel": string;
         /**
-          * Visual variant — forwarded to the inner `md-text-field`.
+          * Visual variant — forwarded to the inner `awc-text-field`.
           * @default 'outlined'
          */
         "variant": 'filled' | 'outlined';
@@ -3400,9 +3400,9 @@ export namespace Components {
         "virtualize": 'auto' | 'always' | 'never';
     }
     /**
-     * `md-navigation-bar` — Material Design 3 navigation bar.
+     * `awc-navigation-bar` — Material Design 3 navigation bar.
      * A bottom-anchored row of 3–5 top-level destinations, optimized for
-     * compact-width screens (mobile). Each destination is an `<md-navigation-tab>`
+     * compact-width screens (mobile). Each destination is an `<awc-navigation-tab>`
      * child; the bar orchestrates selection, label visibility, keyboard
      * navigation (roving tabindex + arrow keys), and emits change events.
      * References:
@@ -3411,7 +3411,7 @@ export namespace Components {
      *   - {@link https://m3.material.io/components/navigation-bar/guidelines Guidelines}
      *   - {@link https://m3.material.io/components/navigation-bar/accessibility Accessibility}
      */
-    interface MdNavigationBar {
+    interface AwcNavigationBar {
         /**
           * Index of the currently selected destination. Two-way: external writes drive selection, internal selection writes back. In a bar with href destinations, -1 indicates no current destination.
           * @default 0
@@ -3452,7 +3452,7 @@ export namespace Components {
      *   - https://m3.material.io/components/navigation-rail/guidelines
      *   - https://m3.material.io/components/navigation-rail/accessibility
      */
-    interface MdNavigationRail {
+    interface AwcNavigationRail {
         /**
           * Index of the currently active destination. -1 means no destination is active. Two-way bound: updates when the user selects a destination and can be set externally to programmatically change the active destination.
           * @default -1
@@ -3546,7 +3546,7 @@ export namespace Components {
     }
     /**
      * Material Design 3 — Navigation Rail Destination (Tab)
-     * A single destination within a `<md-navigation-rail>`. Renders the MD3
+     * A single destination within a `<awc-navigation-rail>`. Renders the MD3
      * active-indicator pill (56×32) around the icon, with an optional label
      * underneath (or inline when the parent rail is expanded). Supports badges,
      * disabled state, link mode (`href`) and slotted custom icons.
@@ -3555,9 +3555,9 @@ export namespace Components {
      *   - https://m3.material.io/components/navigation-rail/guidelines
      *   - https://m3.material.io/components/navigation-rail/accessibility
      */
-    interface MdNavigationRailTab {
+    interface AwcNavigationRailTab {
         /**
-          * Active / selected state. Reflected. Managed by `<md-navigation-rail>`.
+          * Active / selected state. Reflected. Managed by `<awc-navigation-rail>`.
           * @default false
          */
         "active": boolean;
@@ -3606,7 +3606,7 @@ export namespace Components {
          */
         "label": string;
         /**
-          * Controls label visibility. Usually set automatically by the parent `<md-navigation-rail>` based on its `label-visibility` prop.
+          * Controls label visibility. Usually set automatically by the parent `<awc-navigation-rail>` based on its `label-visibility` prop.
           * @default 'all'
          */
         "labelVisibility": 'all' | 'selected' | 'none';
@@ -3622,7 +3622,7 @@ export namespace Components {
         "value": string;
     }
     /**
-     * `md-navigation-tab` — a single destination inside `md-navigation-bar`.
+     * `awc-navigation-tab` — a single destination inside `awc-navigation-bar`.
      * Renders an icon, an optional label, and an optional badge. Selecting
      * the tab swaps the icon to a filled variant (per M3 spec) and reveals
      * an "active indicator" pill behind the icon.
@@ -3630,7 +3630,7 @@ export namespace Components {
      *   - {@link https://m3.material.io/components/navigation-bar/specs Specs}
      *   - {@link https://m3.material.io/components/navigation-bar/accessibility Accessibility}
      */
-    interface MdNavigationTab {
+    interface AwcNavigationTab {
         /**
           * Whether this destination is currently selected.
           * @default false
@@ -3686,7 +3686,7 @@ export namespace Components {
          */
         "label": string;
         /**
-          * Label visibility for this tab. Inherits from the parent `md-navigation-bar`'s `label-behavior` when not set.  Not reflected as an attribute — the parent bar uses `getAttribute('label-behavior')` to detect *explicit* author overrides, so reflecting the default would defeat that signal.
+          * Label visibility for this tab. Inherits from the parent `awc-navigation-bar`'s `label-behavior` when not set.  Not reflected as an attribute — the parent bar uses `getAttribute('label-behavior')` to detect *explicit* author overrides, so reflecting the default would defeat that signal.
           * @default 'always'
          */
         "labelBehavior": MdNavigationTabLabelBehavior;
@@ -3702,7 +3702,7 @@ export namespace Components {
         "target": string;
     }
     /**
-     * `md-number-field` — Material Design 3 number input: an `md-text-field`
+     * `awc-number-field` — Material Design 3 number input: an `awc-text-field`
      * with locale-aware `Intl.NumberFormat` display, arrow-key / stepper-button /
      * wheel stepping, and native form participation.
      * Behavior contract:
@@ -3725,7 +3725,7 @@ export namespace Components {
      * scope: a niche gesture built on pointer lock, whose behaviour is unreliable
      * in Safari. `allow-wheel-scrub` covers the "nudge without typing" case.
      */
-    interface MdNumberField {
+    interface AwcNumberField {
         /**
           * Let TYPED text exceed `min`/`max` unclamped (blur does not clamp). Step-based interactions (keys, buttons, wheel) always clamp.
           * @default false
@@ -3737,7 +3737,7 @@ export namespace Components {
          */
         "allowWheelScrub": boolean;
         /**
-          * Constraint-validation API, matching md-text-field and the native contract.
+          * Constraint-validation API, matching awc-text-field and the native contract.
          */
         "checkValidity": () => Promise<boolean>;
         /**
@@ -3774,7 +3774,7 @@ export namespace Components {
          */
         "formatOptions"?: Intl.NumberFormatOptions | string;
         /**
-          * Current validity: boolean, message and flags. Mirrors md-text-field.
+          * Current validity: boolean, message and flags. Mirrors awc-text-field.
          */
         "getValidity": () => Promise<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>;
         /**
@@ -3827,7 +3827,7 @@ export namespace Components {
          */
         "required": boolean;
         /**
-          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded md-text-field.
+          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded awc-text-field.
           * @default false
          */
         "reserveSupportingSpace": boolean;
@@ -3897,7 +3897,7 @@ export namespace Components {
         "variant": 'filled' | 'outlined';
     }
     /**
-     * `md-organization-chart` — Material Design 3 Expressive organization chart.
+     * `awc-organization-chart` — Material Design 3 Expressive organization chart.
      * Visualises hierarchical org data as a top-down tree of avatar cards joined
      * by connector lines. Data-driven (`nodes`), with collapsible subtrees,
      * optional single/multiple selection, and the full WAI-ARIA **tree** pattern
@@ -3907,16 +3907,16 @@ export namespace Components {
      * swaps the horizontal arrow keys); every affordance label is a prop for
      * localisation.
      * ```html
-     * <md-organization-chart selection-mode="single"></md-organization-chart>
+     * <awc-organization-chart selection-mode="single"></awc-organization-chart>
      * <script>
-     *   document.querySelector('md-organization-chart').nodes = [{
+     *   document.querySelector('awc-organization-chart').nodes = [{
      *     id: 'ceo', name: 'Amy Elsner', title: 'Founder & CEO',
      *     children: [{ id: 'prod', name: 'Asiya Javayant', title: 'Product Lead' }],
      *   }];
      * </script>
      * ```
      */
-    interface MdOrganizationChart {
+    interface AwcOrganizationChart {
         /**
           * Toggler accessible label when a node is expanded (localisable).
           * @default 'Collapse'
@@ -3964,7 +3964,7 @@ export namespace Components {
         "selectionMode": 'none' | 'single' | 'multiple';
     }
     /**
-     * `md-otp-field` — Material Design 3 one-time-code field.
+     * `awc-otp-field` — Material Design 3 one-time-code field.
      * Renders `length` real `<input>` cells in its own shadow root (it OWNS its
      * inputs, so every cell carries full ARIA), pipes all entry — typing, paste,
      * SMS autofill — through one sanitizing pipeline (strip whitespace →
@@ -3978,7 +3978,7 @@ export namespace Components {
      * from plain HTML and survives SSR — an element attribute cannot carry a
      * function.
      */
-    interface MdOtpField {
+    interface AwcOtpField {
         /**
           * Submit the owning form (`requestSubmit()`) when the code becomes complete.
           * @default false
@@ -3990,7 +3990,7 @@ export namespace Components {
          */
         "cellLabelTemplate": string;
         /**
-          * Constraint-validation API, matching md-text-field and the native contract.
+          * Constraint-validation API, matching awc-text-field and the native contract.
          */
         "checkValidity": () => Promise<boolean>;
         /**
@@ -4018,7 +4018,7 @@ export namespace Components {
          */
         "errorText": string;
         /**
-          * Current validity: boolean, message and flags. Mirrors md-text-field.
+          * Current validity: boolean, message and flags. Mirrors awc-text-field.
          */
         "getValidity": () => Promise<MdOtpFieldValidityDetail>;
         /**
@@ -4099,7 +4099,7 @@ export namespace Components {
          */
         "validationType": 'numeric' | 'alpha' | 'alphanumeric' | 'none';
         /**
-          * The current code. Mutable, deliberately NOT reflected — entered codes must never appear as a DOM attribute (value privacy, like md-text-field). Programmatic writes run through the same sanitizing pipeline as typing.
+          * The current code. Mutable, deliberately NOT reflected — entered codes must never appear as a DOM attribute (value privacy, like awc-text-field). Programmatic writes run through the same sanitizing pipeline as typing.
           * @default ''
          */
         "value": string;
@@ -4109,7 +4109,7 @@ export namespace Components {
          */
         "valueMissingLabel": string;
     }
-    interface MdPieChart {
+    interface AwcPieChart {
         /**
           * Entry-animation variant: `expressive` (default), `grow`, `fade`, `draw`, or `none`.
           * @default 'expressive'
@@ -4125,7 +4125,7 @@ export namespace Components {
          */
         "cornerRadius": number;
         /**
-          * Fallback when no direct default-slot md-pie-slice children are present.
+          * Fallback when no direct default-slot awc-pie-slice children are present.
           * @default []
          */
         "data": MdPieDatum[];
@@ -4268,7 +4268,7 @@ export namespace Components {
          */
         "tooltip": MdChartTooltipTrigger;
         /**
-          * Replace the tooltip's content. See `md-line-chart`'s `tooltipRenderer`.
+          * Replace the tooltip's content. See `awc-line-chart`'s `tooltipRenderer`.
          */
         "tooltipRenderer"?: MdChartTooltipRenderer;
         "valueFormatter"?: (value: number) => string;
@@ -4276,9 +4276,9 @@ export namespace Components {
     /**
      * Nonvisual pie datum. Direct default-slot slices override the parent's data array.
      */
-    interface MdPieSlice {
+    interface AwcPieSlice {
         /**
-          * Child-data fallback when there are no direct default-slot md-pie-slice children. Reassign to update.
+          * Child-data fallback when there are no direct default-slot awc-pie-slice children. Reassign to update.
          */
         "childSlices"?: MdPieDatum[];
         /**
@@ -4312,7 +4312,7 @@ export namespace Components {
          */
         "value": number;
     }
-    interface MdProgressIndicator {
+    interface AwcProgressIndicator {
         /**
           * Set to `true` to trigger the completion ("closing TV") animation. After it plays, the indicator self-hides (`visibility:hidden`) and emits `mdComplete` — EXCEPT the flat (non-wavy) circular variant, which instead rests showing its empty track ring (the active indicator erases away and the track fades in). No-op on indeterminate indicators.
           * @default false
@@ -4384,9 +4384,9 @@ export namespace Components {
          */
         "waveSpeed": number;
     }
-    interface MdRadio {
+    interface AwcRadio {
         /**
-          * Constraint-validation API, matching md-text-field and the native contract.
+          * Constraint-validation API, matching awc-text-field and the native contract.
          */
         "checkValidity": () => Promise<boolean>;
         /**
@@ -4405,7 +4405,7 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
-          * Current validity: boolean, message and flags. Mirrors md-text-field.
+          * Current validity: boolean, message and flags. Mirrors awc-text-field.
          */
         "getValidity": () => Promise<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>;
         /**
@@ -4447,13 +4447,13 @@ export namespace Components {
          */
         "value": string;
         /**
-          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching md-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
+          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching awc-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
           * @default 'Please select one of these options.'
          */
         "valueMissingLabel": string;
     }
     /**
-     * `md-rating` — Material Design 3 Expressive Rating control.
+     * `awc-rating` — Material Design 3 Expressive Rating control.
      * A star-rating input: configurable max, half-step precision, custom icons
      * (Material Symbols glyphs OR slotted SVG/HTML), per-value icons
      * (filled / empty), hover preview, read-only and disabled modes,
@@ -4463,7 +4463,7 @@ export namespace Components {
      * underlying ARIA pattern is a slider so screen readers announce the
      * value as a continuous range.
      */
-    interface MdRating {
+    interface AwcRating {
         /**
           * Default value used when the consumer clears the rating (re-clicking the current value).
           * @default 0
@@ -4553,7 +4553,7 @@ export namespace Components {
          */
         "value": number;
     }
-    interface MdRipple {
+    interface AwcRipple {
         /**
           * @default false
          */
@@ -4580,7 +4580,7 @@ export namespace Components {
      * the work, and the input keeps a stable identity throughout the open/close
      * lifecycle.
      */
-    interface MdSearch {
+    interface AwcSearch {
         /**
           * Announce the number of available suggestions / results to assistive technology via a polite live region whenever the slotted results change while the panel is open (M3 "autosuggest" requirement). Set to `false` if you manage your own live region in the results slot.
           * @default true
@@ -4640,7 +4640,7 @@ export namespace Components {
          */
         "inputAriaLabel": string;
         /**
-          * How the focused panel appears. `full-screen` fills the viewport edge-to-edge with an opaque results surface and a focus trap (no scrim — open/close uses the same translateY + opacity motion as md-dialog fullscreen); `docked` anchors a popup beneath the bar (min 360px / max 720px wide; results drawer shrinks to content up to max ⅔ vh).
+          * How the focused panel appears. `full-screen` fills the viewport edge-to-edge with an opaque results surface and a focus trap (no scrim — open/close uses the same translateY + opacity motion as awc-dialog fullscreen); `docked` anchors a popup beneath the bar (min 360px / max 720px wide; results drawer shrinks to content up to max ⅔ vh).
           * @default 'full-screen'
          */
         "layout": 'full-screen' | 'docked';
@@ -4684,7 +4684,7 @@ export namespace Components {
          */
         "placeholder": string;
         /**
-          * Template for the results announcement. `{count}` is replaced with the number of detected result items (counts `md-list-item`, `[role="option"]`, or `<li>` descendants of the results slot, falling back to the number of slotted elements).
+          * Template for the results announcement. `{count}` is replaced with the number of detected result items (counts `awc-list-item`, `[role="option"]`, or `<li>` descendants of the results slot, falling back to the number of slotted elements).
           * @default '{count} results available'
          */
         "resultsLabel": string;
@@ -4757,7 +4757,7 @@ export namespace Components {
          */
         "whenClosed": () => Promise<void>;
     }
-    interface MdSegmentedButton {
+    interface AwcSegmentedButton {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -4793,22 +4793,22 @@ export namespace Components {
          */
         "ripple": boolean;
         /**
-          * Density value from parent set (managed by md-segmented-button-set)
+          * Density value from parent set (managed by awc-segmented-button-set)
           * @default 0
          */
         "segmentDensity": number;
         /**
-          * Position index within the set (managed by md-segmented-button-set)
+          * Position index within the set (managed by awc-segmented-button-set)
           * @default 0
          */
         "segmentIndex": number;
         /**
-          * Whether the parent set is in multiselect mode (managed by md-segmented-button-set)
+          * Whether the parent set is in multiselect mode (managed by awc-segmented-button-set)
           * @default false
          */
         "segmentMultiselect": boolean;
         /**
-          * Total number of segments in the set (managed by md-segmented-button-set)
+          * Total number of segments in the set (managed by awc-segmented-button-set)
           * @default 1
          */
         "segmentTotal": number;
@@ -4828,7 +4828,7 @@ export namespace Components {
          */
         "value": string;
     }
-    interface MdSegmentedButtonSet {
+    interface AwcSegmentedButtonSet {
         /**
           * Density: 0 = 40px, -1 = 36px, -2 = 32px, -3 = 28px, -4 = 24px
           * @default 0
@@ -4846,23 +4846,23 @@ export namespace Components {
         "value": string[] | null;
     }
     /**
-     * `md-select` — Material Design 3 single-select dropdown.
+     * `awc-select` — Material Design 3 single-select dropdown.
      * Composes the library's own primitives instead of re-implementing them:
-     *   - `md-text-field` is the trigger surface, so the picker inherits the
+     *   - `awc-text-field` is the trigger surface, so the picker inherits the
      *     full filled/outlined visuals, density scale, floating label, error
      *     state, supporting text, and focus ring of every other input. It is
      *     `readonly` (not editable) and `appear-focused` while the menu is open
      *     so the field + menu read as one connected control.
-     *   - `md-menu` is the option surface, so the picker inherits open/close
+     *   - `awc-menu` is the option surface, so the picker inherits open/close
      *     motion, viewport-aware positioning, single-open coordination, roving
      *     tabindex, type-ahead, and Escape/Home/End — for free.
-     * Options are authored either declaratively as slotted `<md-select-option>`
+     * Options are authored either declaratively as slotted `<awc-select-option>`
      * children (primary API) or via the programmatic `options` array. Each
-     * becomes a `type="radio"` `md-menu-item` so only one is ever selected.
+     * becomes a `type="radio"` `awc-menu-item` so only one is ever selected.
      */
-    interface MdSelect {
+    interface AwcSelect {
         /**
-          * Constraint-validation API, matching md-text-field and the native contract.
+          * Constraint-validation API, matching awc-text-field and the native contract.
          */
         "checkValidity": () => Promise<boolean>;
         /**
@@ -4938,7 +4938,7 @@ export namespace Components {
          */
         "getLabels": (values: string[]) => Promise<Record<string, string>>;
         /**
-          * Current validity: boolean, message and flags. Mirrors md-text-field.
+          * Current validity: boolean, message and flags. Mirrors awc-text-field.
          */
         "getValidity": () => Promise<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>;
         /**
@@ -4961,12 +4961,12 @@ export namespace Components {
          */
         "loadingText": string;
         /**
-          * Match the dropdown width to the trigger width. When `false` the menu sizes to its content (down to its own min-width). Maps to `md-menu`'s `match-anchor-width`. Default `true` — the expected select behaviour.
+          * Match the dropdown width to the trigger width. When `false` the menu sizes to its content (down to its own min-width). Maps to `awc-menu`'s `match-anchor-width`. Default `true` — the expected select behaviour.
           * @default true
          */
         "matchTriggerWidth": boolean;
         /**
-          * Cap the dropdown height. When the options exceed it the list scrolls vertically with top/bottom edge shadows. A number is pixels; any CSS length is passed through (e.g. `'50vh'`). Forwarded to `md-menu`'s `max-height`.
+          * Cap the dropdown height. When the options exceed it the list scrolls vertically with top/bottom edge shadows. A number is pixels; any CSS length is passed through (e.g. `'50vh'`). Forwarded to `awc-menu`'s `max-height`.
          */
         "maxHeight"?: number | string;
         /**
@@ -4990,7 +4990,7 @@ export namespace Components {
          */
         "open": boolean;
         /**
-          * Programmatic options. Slotted `md-select-option` children take precedence.  Accepts the array (property) or a **JSON string** (attribute), so a plain-HTML page can declare its data inline instead of reaching for a script. Malformed JSON degrades to an empty list with a console warning.
+          * Programmatic options. Slotted `awc-select-option` children take precedence.  Accepts the array (property) or a **JSON string** (attribute), so a plain-HTML page can declare its data inline instead of reaching for a script. Malformed JSON degrades to an empty list with a console warning.
           * @default []
          */
         "options": SelectOptionInit[] | string;
@@ -5000,7 +5000,7 @@ export namespace Components {
          */
         "placeholder": string;
         /**
-          * Menu placement relative to the trigger — forwarded to `md-menu`.
+          * Menu placement relative to the trigger — forwarded to `awc-menu`.
           * @default 'bottom-start'
          */
         "placement": 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
@@ -5014,7 +5014,7 @@ export namespace Components {
          */
         "required": boolean;
         /**
-          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded md-text-field. See that component for why it is opt-in.
+          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded awc-text-field. See that component for why it is opt-in.
           * @default false
          */
         "reserveSupportingSpace": boolean;
@@ -5059,12 +5059,12 @@ export namespace Components {
          */
         "value": string;
         /**
-          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching md-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
+          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching awc-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
           * @default 'Please select an item in the list.'
          */
         "valueMissingLabel": string;
         /**
-          * Visual variant — forwarded to the inner `md-text-field`.
+          * Visual variant — forwarded to the inner `awc-text-field`.
           * @default 'outlined'
          */
         "variant": 'filled' | 'outlined';
@@ -5075,22 +5075,22 @@ export namespace Components {
         "virtualize": 'auto' | 'always' | 'never';
     }
     /**
-     * `md-select-option` — declarative option for `md-select` / `md-multi-select`.
+     * `awc-select-option` — declarative option for `awc-select` / `awc-multi-select`.
      * This element is a **data carrier**: it renders nothing visible (the host
      * is `display: none`). The parent picker reads its `value`, label (the
      * `label` prop or slotted text), `disabled`, `icon`, and `supporting-text`
-     * and projects them into the `md-menu` dropdown as `md-menu-item`s.
+     * and projects them into the `awc-menu` dropdown as `awc-menu-item`s.
      * Authoring:
      * ```html
-     * <md-select label="Colour">
-     *   <md-select-option value="red" icon="circle">Red</md-select-option>
-     *   <md-select-option value="green" disabled>Green</md-select-option>
-     * </md-select>
+     * <awc-select label="Colour">
+     *   <awc-select-option value="red" icon="circle">Red</awc-select-option>
+     *   <awc-select-option value="green" disabled>Green</awc-select-option>
+     * </awc-select>
      * ```
      * Whenever an option is added, removed, or has its data changed, it emits a
      * bubbling `mdSelectOptionChange` event so the parent re-reads its option set.
      */
-    interface MdSelectOption {
+    interface AwcSelectOption {
         /**
           * Disabled options stay visible in the menu but cannot be selected.
           * @default false
@@ -5130,7 +5130,7 @@ export namespace Components {
     /**
      * MD3 Side sheet — anchored panel for secondary content and actions.
      */
-    interface MdSideSheet {
+    interface AwcSideSheet {
         /**
           * Show divider between content and actions
           * @default false
@@ -5198,7 +5198,7 @@ export namespace Components {
          */
         "whenClosed": () => Promise<void>;
     }
-    interface MdSkeleton {
+    interface AwcSkeleton {
         /**
           * Animation style: - `pulse` (default) — gentle opacity fade in and out. - `wave` — shimmer gradient sweeps across the surface. - `none` — static block; useful in `prefers-reduced-motion` opt-outs   or when the skeleton is purely decorative.
           * @default 'pulse'
@@ -5257,7 +5257,7 @@ export namespace Components {
      * Listen to events and set the props yourself.  During drag the slider uses internal live
      * state for smooth visuals; on commit it snaps to the prop values.
      */
-    interface MdSlider {
+    interface AwcSlider {
         /**
           * Accessible label for the range-end thumb (becomes the thumb input's `aria-label`).
           * @default ''
@@ -5397,7 +5397,7 @@ export namespace Components {
          */
         "variant": 'standard' | 'centered';
     }
-    interface MdSnackbar {
+    interface AwcSnackbar {
         /**
           * Action button label (leave empty for no action)
           * @default ''
@@ -5469,14 +5469,14 @@ export namespace Components {
         "whenClosed": () => Promise<void>;
     }
     /**
-     * md-sparkline — compact inline chart, rendered by the in-house
+     * awc-sparkline — compact inline chart, rendered by the in-house
      * engine (Canvas2D). No ECharts.
      * Sparklines are presentational: no axes, no legend, no title, no
      * tooltip by default (opt in with `show-tooltip`). Line / area drive
      * LineChartEngine in `compact` mode; the bar variant drives
      * BarChartEngine. `show-marks` maps to selective extremes/edges dots.
      */
-    interface MdSparkline {
+    interface AwcSparkline {
         /**
           * Fixed bar WIDTH in px (bar variant), centred in each slot. Default: auto.
          */
@@ -5497,7 +5497,7 @@ export namespace Components {
          */
         "curve": MdChartCurve;
         /**
-          * Numeric fallback when no direct default-slot md-sparkline-point children exist. Pass `null` for gaps.
+          * Numeric fallback when no direct default-slot awc-sparkline-point children exist. Pass `null` for gaps.
           * @default []
          */
         "data": MdChartDataPoint[];
@@ -5563,7 +5563,7 @@ export namespace Components {
     /**
      * Nonvisual indexed sparkline point. Missing values retain their position as gaps.
      */
-    interface MdSparklinePoint {
+    interface AwcSparklinePoint {
         /**
           * Optional tooltip/category label; missing labels inherit the parent's label at this index.
          */
@@ -5574,7 +5574,7 @@ export namespace Components {
          */
         "value": number | null;
     }
-    interface MdSplitButton {
+    interface AwcSplitButton {
         /**
           * `id` of the element the trailing button controls (the menu/listbox it opens). Wires `aria-controls` so assistive tech links trigger → popup.
           * @default ''
@@ -5647,13 +5647,13 @@ export namespace Components {
         "variant": 'elevated' | 'filled' | 'tonal' | 'outlined';
     }
     /**
-     * `md-status-dot` — a small absolutely-positioned indicator that pairs
+     * `awc-status-dot` — a small absolutely-positioned indicator that pairs
      * with an avatar (or any other tile) to surface presence / state.
      * Designed to drop straight into a `position: relative` parent:
      * ```html
      * <span style="position: relative; display: inline-flex;">
-     *   <md-avatar name="Ada Lovelace" label="Ada Lovelace, online"></md-avatar>
-     *   <md-status-dot state="online"></md-status-dot>
+     *   <awc-avatar name="Ada Lovelace" label="Ada Lovelace, online"></awc-avatar>
+     *   <awc-status-dot state="online"></awc-status-dot>
      * </span>
      * ```
      * Anchors at the bottom-inline-end corner via logical-property insets, so
@@ -5677,7 +5677,7 @@ export namespace Components {
      * is gated behind `prefers-reduced-motion: no-preference`, so users who
      * have reduced-motion enabled at the OS level see a static dot.
      */
-    interface MdStatusDot {
+    interface AwcStatusDot {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -5689,7 +5689,7 @@ export namespace Components {
          */
         "inline": boolean;
         /**
-          * Optional accessible label.  - When **empty** (default), the dot is exposed to AT as decorative   (`role="presentation"` + `aria-hidden="true"`) so the parent   element (typically an `md-avatar` or a list-item) can carry the   spoken status without doubling. - When **set** and `live` is **off**, the dot becomes `role="img"` with   the value as its `aria-label` — a static, labelled status image. - When **set** and `live` is **on**, the dot becomes a `role="status"`   live region so presence *changes* are announced as they occur. Use this   for standalone dots that aren't paired with another labelled element.
+          * Optional accessible label.  - When **empty** (default), the dot is exposed to AT as decorative   (`role="presentation"` + `aria-hidden="true"`) so the parent   element (typically an `awc-avatar` or a list-item) can carry the   spoken status without doubling. - When **set** and `live` is **off**, the dot becomes `role="img"` with   the value as its `aria-label` — a static, labelled status image. - When **set** and `live` is **on**, the dot becomes a `role="status"`   live region so presence *changes* are announced as they occur. Use this   for standalone dots that aren't paired with another labelled element.
           * @default ''
          */
         "label": string;
@@ -5704,7 +5704,7 @@ export namespace Components {
          */
         "shape": 'rect' | 'circle';
         /**
-          * Diameter preset: - `small`  — 8 px (pairs with `md-avatar size="small"`) - `medium` — 12 px (pairs with `md-avatar size="medium"` — default) - `large`  — 16 px (pairs with `md-avatar size="large"`)  Custom diameters are exposed via the `--md-status-dot-size` CSS custom property on the host.
+          * Diameter preset: - `small`  — 8 px (pairs with `awc-avatar size="small"`) - `medium` — 12 px (pairs with `awc-avatar size="medium"` — default) - `large`  — 16 px (pairs with `awc-avatar size="large"`)  Custom diameters are exposed via the `--md-status-dot-size` CSS custom property on the host.
           * @default 'medium'
          */
         "size": MdStatusDotSize;
@@ -5715,18 +5715,18 @@ export namespace Components {
         "state": MdStatusDotState;
     }
     /**
-     * `md-step` — one step inside an `<md-stepper>`.
+     * `awc-step` — one step inside an `<awc-stepper>`.
      * Layout, position and i18n are pushed down from the parent stepper via
      * `data-*` attributes, so a step is almost always authored declaratively:
      * ```html
-     * <md-stepper active="1">
-     *   <md-step label="Account" completed></md-step>
-     *   <md-step label="Shipping" description="Address & method"></md-step>
-     *   <md-step label="Payment" optional></md-step>
-     * </md-stepper>
+     * <awc-stepper active="1">
+     *   <awc-step label="Account" completed></awc-step>
+     *   <awc-step label="Shipping" description="Address & method"></awc-step>
+     *   <awc-step label="Payment" optional></awc-step>
+     * </awc-stepper>
      * ```
      */
-    interface MdStep {
+    interface AwcStep {
         /**
           * Full override for the announced accessible name (i18n escape hatch).
          */
@@ -5808,8 +5808,8 @@ export namespace Components {
         "value": string;
     }
     /**
-     * `md-stepper` — Material Design 3 stepper. Orchestrates a set of slotted
-     * `md-step` children: it owns the active index and navigation, and pushes
+     * `awc-stepper` — Material Design 3 stepper. Orchestrates a set of slotted
+     * `awc-step` children: it owns the active index and navigation, and pushes
      * layout / i18n down to each step.
      * **Controlled, with optional auto-progress.** The stepper owns `active`
      * (updated on click / `next` / `prev` / `goTo`, emitting `mdStepChange`). With
@@ -5817,14 +5817,14 @@ export namespace Components {
      * so the progress line + checks "just work" — no manual wiring. Set
      * `auto-complete="false"` to own `completed` yourself.
      * ```html
-     * <md-stepper active="0">
-     *   <md-step label="Account"><p>…</p></md-step>
-     *   <md-step label="Shipping" optional><p>…</p></md-step>
-     *   <md-step label="Payment" editable><p>…</p></md-step>
-     * </md-stepper>
+     * <awc-stepper active="0">
+     *   <awc-step label="Account"><p>…</p></awc-step>
+     *   <awc-step label="Shipping" optional><p>…</p></awc-step>
+     *   <awc-step label="Payment" editable><p>…</p></awc-step>
+     * </awc-stepper>
      * ```
      */
-    interface MdStepper {
+    interface AwcStepper {
         /**
           * Index of the active step. Two-way bindable. Out-of-range values clamp.
           * @default 0
@@ -5957,7 +5957,7 @@ export namespace Components {
          */
         "variant": 'default' | 'mobile';
     }
-    interface MdSubMenuItem {
+    interface AwcSubMenuItem {
         /**
           * Small badge label (e.g. "New") displayed before the trailing arrow.
           * @default ''
@@ -6009,15 +6009,15 @@ export namespace Components {
         "supportingText": string;
     }
     /**
-     * `md-switch` — Material Design 3 switch (on/off toggle).
+     * `awc-switch` — Material Design 3 switch (on/off toggle).
      * Form-associated: inside a `<form>` it submits its `value` under `name` when
      * selected, and restores on form reset. It is a *labelable* element — wrap it in
      * a `<label>` (clicks on the label text toggle it and name it), or pass
      * `aria-label` / `aria-labelledby` on the host.
      */
-    interface MdSwitch {
+    interface AwcSwitch {
         /**
-          * Constraint-validation API, matching md-text-field and the native contract.
+          * Constraint-validation API, matching awc-text-field and the native contract.
          */
         "checkValidity": () => Promise<boolean>;
         /**
@@ -6031,7 +6031,7 @@ export namespace Components {
          */
         "disabled": boolean;
         /**
-          * Current validity: boolean, message and flags. Mirrors md-text-field.
+          * Current validity: boolean, message and flags. Mirrors awc-text-field.
          */
         "getValidity": () => Promise<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>;
         /**
@@ -6092,12 +6092,12 @@ export namespace Components {
          */
         "value": string;
         /**
-          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching md-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
+          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching awc-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
           * @default 'Please turn this on if you want to proceed.'
          */
         "valueMissingLabel": string;
     }
-    interface MdTab {
+    interface AwcTab {
         /**
           * Whether this tab is the active / selected tab
           * @default false
@@ -6138,27 +6138,27 @@ export namespace Components {
          */
         "label": string;
         /**
-          * Visual variant — set automatically by parent `md-tabs`
+          * Visual variant — set automatically by parent `awc-tabs`
           * @default 'primary'
          */
         "variant": 'primary' | 'secondary';
     }
     /**
-     * A single tab panel. Place inside `md-tab-panels`, one per tab, in tab
+     * A single tab panel. Place inside `awc-tab-panels`, one per tab, in tab
      * order. The parent manages `active`, `inert`, and the tabs↔panel ARIA
      * wiring; inactive panels stay in layout (hidden) so the region's size
      * never jumps between tabs.
      */
-    interface MdTabPanel {
+    interface AwcTabPanel {
         /**
-          * Managed by md-tab-panels — reflects the associated tab's selection.
+          * Managed by awc-tab-panels — reflects the associated tab's selection.
           * @default false
          */
         "active": boolean;
     }
     /**
-     * Panel region for `md-tabs`: place directly AFTER the tablist (or point
-     * `for` at its id) with one `md-tab-panel` per tab, in tab order.
+     * Panel region for `awc-tabs`: place directly AFTER the tablist (or point
+     * `for` at its id) with one `awc-tab-panel` per tab, in tab order.
      * - Shows the panel matching the tabs' `activeTabIndex`, following
      *   `mdTabChange` automatically.
      * - `sizing="stable"` (default): all panels stack in one grid cell and
@@ -6168,9 +6168,9 @@ export namespace Components {
      * - Wires the APG ARIA contract both ways: each tab gets `aria-controls`,
      *   each panel gets `aria-labelledby`, ids auto-assigned where missing.
      */
-    interface MdTabPanels {
+    interface AwcTabPanels {
         /**
-          * id of the `md-tabs` to follow. Empty = nearest preceding md-tabs sibling.
+          * id of the `awc-tabs` to follow. Empty = nearest preceding awc-tabs sibling.
           * @default ''
          */
         "for": string;
@@ -6184,25 +6184,25 @@ export namespace Components {
      * Material Design 3 — Table
      * The core composable table primitive for hand-authored tables.
      * Layout architecture: the shadow `.md-table__grid` owns the column tracks
-     * (`grid-template-columns`), and every slotted `md-table-row` is a REAL grid
+     * (`grid-template-columns`), and every slotted `awc-table-row` is a REAL grid
      * item spanning all tracks that lays its cells on the shared tracks via
      * `grid-template-columns: subgrid`. Rows being real boxes is what makes row
      * hover, stripes, dividers, sticky headers and focus rings actually work —
      * and a wrong cell count skews one row, never the whole table.
      * Coordination is push-based (the house pattern): the table stamps context
      * onto its rows (`rowgroup`, stripe parity, stickiness) and pushes sort state
-     * into `md-table-sort-label`s — no MutationObservers, no `:host-context()`.
+     * into `awc-table-sort-label`s — no MutationObservers, no `:host-context()`.
      * High-level features:
      *   - Density: `compact` | `standard` | `comfortable`
-     *   - Sticky header / footer (pair with `md-table-container` for the scroll box)
+     *   - Sticky header / footer (pair with `awc-table-container` for the scroll box)
      *   - Sticky first / last column via cell `sticky="start" | "end"`
-     *   - Sortable columns via `<md-table-sort-label>` (3-state asc → desc → none)
+     *   - Sortable columns via `<awc-table-sort-label>` (3-state asc → desc → none)
      *   - Selection coordination — emits `mdSelectionChange`; `selectAll()` /
      *     `deselectAll()` / `toggleSelectAll()` for the select-all checkbox
      *   - Horizontal scroll when the content is wider than the container
      *   - Loading + empty-state slots, striped rows, configurable dividers
      */
-    interface MdTable {
+    interface AwcTable {
         /**
           * Snapshot the current row boxes and FLIP-animate whatever the next SYNCHRONOUS DOM mutation does to them. Call it right before you reorder / show-hide rows outside the table's own events (custom filters, async refetch completion, …); sort and pagination are bracketed automatically.
          */
@@ -6244,7 +6244,7 @@ export namespace Components {
          */
         "empty": boolean;
         /**
-          * Frozen-header architecture: the header is rendered OUTSIDE the vertical scroll area, so the scrollbar spans only the body and runs UNDER the head Pair with `md-table-container[max-height]` to cap the body — max-height controls the SIZE, this prop controls the ARCHITECTURE. Without it, a max-height container scrolls the whole table (use `sticky-header` there for the classic in-flow pinned header).
+          * Frozen-header architecture: the header is rendered OUTSIDE the vertical scroll area, so the scrollbar spans only the body and runs UNDER the head Pair with `awc-table-container[max-height]` to cap the body — max-height controls the SIZE, this prop controls the ARCHITECTURE. Without it, a max-height container scrolls the whole table (use `sticky-header` there for the classic in-flow pinned header).
           * @default false
          */
         "frozenHeader": boolean;
@@ -6288,7 +6288,7 @@ export namespace Components {
          */
         "minWidth": string;
         /**
-          * Built-in expressive motion. With `expressive` (the default) the table FLIP-animates its rows around sort and page changes: it snapshots the row boxes when the triggering event fires (`mdSortRequest`, or a pagination event heard by the surrounding `md-table-container`), lets the consumer's synchronous handler mutate the rows, then glides survivors to their new positions and fades + rises entrants. Async mutations settle as a clean no-op. `prefers-reduced-motion` always wins; set `none` to opt out — e.g. when driving your own `flipRows` wiring around the same events.
+          * Built-in expressive motion. With `expressive` (the default) the table FLIP-animates its rows around sort and page changes: it snapshots the row boxes when the triggering event fires (`mdSortRequest`, or a pagination event heard by the surrounding `awc-table-container`), lets the consumer's synchronous handler mutate the rows, then glides survivors to their new positions and fades + rises entrants. Async mutations settle as a clean no-op. `prefers-reduced-motion` always wins; set `none` to opt out — e.g. when driving your own `flipRows` wiring around the same events.
           * @default 'expressive'
          */
         "motion": 'expressive' | 'none';
@@ -6344,7 +6344,7 @@ export namespace Components {
          */
         "setSort": (column: string, order: MdTableSortOrder) => Promise<void>;
         /**
-          * Currently active sort column id. Read by `<md-table-sort-label column="…">` to render its arrow. Empty = no sort.
+          * Currently active sort column id. Read by `<awc-table-sort-label column="…">` to render its arrow. Empty = no sort.
           * @default ''
          */
         "sortBy": string;
@@ -6383,7 +6383,7 @@ export namespace Components {
      * Pure presentational rowgroup. Children flow into the parent grid via
      * `display: contents`.
      */
-    interface MdTableBody {
+    interface AwcTableBody {
         /**
           * @default false
          */
@@ -6402,9 +6402,9 @@ export namespace Components {
      *   - `colspan` / `rowspan` (grid spans)
      * The cell is a dumb surface: row state (selected / disabled / header
      * context) arrives as inherited CSS custom properties cast by
-     * `<md-table-row>` — no observers, no DOM queries.
+     * `<awc-table-row>` — no observers, no DOM queries.
      */
-    interface MdTableCell {
+    interface AwcTableCell {
         /**
           * Text alignment within the cell.
           * @default 'start'
@@ -6446,7 +6446,7 @@ export namespace Components {
          */
         "padding": 'default' | 'none' | 'checkbox';
         /**
-          * Custom pin-indicator icon: a Material Symbols ligature (e.g. "anchor", "keep"). Empty = the built-in 45° push-pin SVG. Usually set ONCE on md-table via its `pin-icon` prop, which casts the value to every pinned header cell; setting it here directly overrides the cast.
+          * Custom pin-indicator icon: a Material Symbols ligature (e.g. "anchor", "keep"). Empty = the built-in 45° push-pin SVG. Usually set ONCE on awc-table via its `pin-icon` prop, which casts the value to every pinned header cell; setting it here directly overrides the cast.
           * @default ''
          */
         "pinIcon": string;
@@ -6473,19 +6473,19 @@ export namespace Components {
     }
     /**
      * Material Design 3 — Table Container
-     * The outer surface that wraps a `<md-table>`, optional `<md-table-toolbar>`
-     * and `<md-table-pagination>`. Provides elevation, shape, and the scroll
+     * The outer surface that wraps a `<awc-table>`, optional `<awc-table-toolbar>`
+     * and `<awc-table-pagination>`. Provides elevation, shape, and the scroll
      * context (with optional max-height) for sticky headers / columns.
      * Compose freely:
      * ```html
-     * <md-table-container variant="elevated" max-height="480px">
-     *   <md-table-toolbar slot="top" headline="Users"></md-table-toolbar>
-     *   <md-table>…</md-table>
-     *   <md-table-pagination slot="bottom"></md-table-pagination>
-     * </md-table-container>
+     * <awc-table-container variant="elevated" max-height="480px">
+     *   <awc-table-toolbar slot="top" headline="Users"></awc-table-toolbar>
+     *   <awc-table>…</awc-table>
+     *   <awc-table-pagination slot="bottom"></awc-table-pagination>
+     * </awc-table-container>
      * ```
      */
-    interface MdTableContainer {
+    interface AwcTableContainer {
         /**
           * Explicit MD3 elevation level (0–5), overriding the variant's default shadow. Handy to raise/flatten the surface without changing `variant` (e.g. `variant="outlined" elevation="2"`). Also settable via `--md-table-container-elevation`.
          */
@@ -6511,14 +6511,14 @@ export namespace Components {
          */
         "variant": 'elevated' | 'outlined' | 'filled' | 'flat';
         /**
-          * Vibrant tonality: tints the whole table with primary/tertiary container tones (coloured header, primary hover, tertiary selection, primary-tinted surface). Cascades to the contained md-table via CSS custom properties.
+          * Vibrant tonality: tints the whole table with primary/tertiary container tones (coloured header, primary hover, tertiary selection, primary-tinted surface). Cascades to the contained awc-table via CSS custom properties.
           * @default false
          */
         "vibrant": boolean;
     }
     /**
      * Material Design 3 — Table Expand Toggle.
-     * The STANDARD expand caret for an expandable `<md-table-row>`: one consistent
+     * The STANDARD expand caret for an expandable `<awc-table-row>`: one consistent
      * size (xs / 32px — fits every density incl. compact rows, matching the 32px
      * checkbox precedent), a chevron that rotates 90° on the spatial spring when
      * the row opens, wired click→row.toggle() and aria-expanded out of the box.
@@ -6526,14 +6526,14 @@ export namespace Components {
      * rows are subgrid containers where any extra child would consume a column
      * track):
      * ```html
-     * <md-table-row expandable>
-     *   <md-table-cell padding="checkbox"><md-table-expand-toggle></md-table-expand-toggle></md-table-cell>
-     *   <md-table-cell>…</md-table-cell>
+     * <awc-table-row expandable>
+     *   <awc-table-cell padding="checkbox"><awc-table-expand-toggle></awc-table-expand-toggle></awc-table-cell>
+     *   <awc-table-cell>…</awc-table-cell>
      *   <div slot="expanded">Details…</div>
-     * </md-table-row>
+     * </awc-table-row>
      * ```
      */
-    interface MdTableExpandToggle {
+    interface AwcTableExpandToggle {
         /**
           * Accessible label of the toggle button.
           * @default 'Expand row'
@@ -6550,7 +6550,7 @@ export namespace Components {
      * Pure presentational rowgroup for footer rows (totals, summaries).
      * Children flow into the parent grid via `display: contents`.
      */
-    interface MdTableFoot {
+    interface AwcTableFoot {
         /**
           * @default false
          */
@@ -6560,21 +6560,21 @@ export namespace Components {
      * Material Design 3 — Table Head (`<thead>`).
      * Pure presentational rowgroup used to mark a region of column-header rows.
      * Applies the head background (sticky-friendly) and ensures children flow
-     * into the parent `<md-table>`'s CSS Grid via `display: contents`.
+     * into the parent `<awc-table>`'s CSS Grid via `display: contents`.
      */
-    interface MdTableHead {
+    interface AwcTableHead {
     }
     /**
      * Material Design 3 — Table Pagination.
-     * Drop into a `<md-table-container slot="bottom">` for a complete data table.
+     * Drop into a `<awc-table-container slot="bottom">` for a complete data table.
      * Mirrors the MUI `<TablePagination>` API surface. Built from house
-     * primitives: `md-icon-button` navigation and an `md-select` rows-per-page
+     * primitives: `awc-icon-button` navigation and an `awc-select` rows-per-page
      * picker (proper dismissal, keyboard support and theming for free).
      * Emits:
      *   - `mdPageChange` — when the page changes
      *   - `mdRowsPerPageChange` — when the rows-per-page selector changes
      */
-    interface MdTablePagination {
+    interface AwcTablePagination {
         /**
           * Compact pagination layout (good for embedding inside cards).
           * @default false
@@ -6661,12 +6661,12 @@ export namespace Components {
     }
     /**
      * Material Design 3 — Table Row.
-     * A row inside a `<md-table>` that contains `<md-table-cell>` children.
+     * A row inside a `<awc-table>` that contains `<awc-table-cell>` children.
      * The host is a REAL grid box that spans the table's tracks and lays its
      * cells on them via `grid-template-columns: subgrid` — so row hover,
      * stripes, dividers, selection tint, sticky rows and focus rings all work
      * on the row itself, and a wrong cell count skews one row, never the table.
-     * The parent `<md-table>` stamps context (`rowgroup`, stripe parity,
+     * The parent `<awc-table>` stamps context (`rowgroup`, stripe parity,
      * stickiness) onto the row; the row casts typography/color context down to
      * its cells with `::slotted()` custom properties — no observers.
      * Behaviors:
@@ -6676,7 +6676,7 @@ export namespace Components {
      * - `expandable` — toggles an "expanded details" zone (use the `expanded` slot),
      *   spring-animated via the grid-rows height pattern
      */
-    interface MdTableRow {
+    interface AwcTableRow {
         /**
           * When true, treat the entire row as a button (Enter/Space activates `mdRowClick`).
           * @default false
@@ -6703,12 +6703,12 @@ export namespace Components {
          */
         "highlight": boolean;
         /**
-          * Which rowgroup this row belongs to. Stamped automatically by the parent `<md-table>` (head / body / foot) — set it manually only when using rows outside a table.
+          * Which rowgroup this row belongs to. Stamped automatically by the parent `<awc-table>` (head / body / foot) — set it manually only when using rows outside a table.
           * @default 'body'
          */
         "rowgroup": 'head' | 'body' | 'foot';
         /**
-          * Whether this row counts as selectable (used by `<md-table>` selection coordination).
+          * Whether this row counts as selectable (used by `<awc-table>` selection coordination).
           * @default true
          */
         "selectable": boolean;
@@ -6730,10 +6730,10 @@ export namespace Components {
     /**
      * Material Design 3 — Table Sort Label.
      * A clickable header label with a sort indicator that reflects the current
-     * sort state. Place inside a `<md-table-cell head>`.
+     * sort state. Place inside a `<awc-table-cell head>`.
      * Wiring:
      *   1. Set `column="<id>"`
-     *   2. The parent `<md-table>` listens for `mdSortRequest` (auto-bubbled),
+     *   2. The parent `<awc-table>` listens for `mdSortRequest` (auto-bubbled),
      *      updates its `sort-by` / `sort-order`, and PUSHES the resulting
      *      `active` / `order` back into every sort label — no observers.
      * The arrow is hidden at rest and fades in at 60% opacity on hover or keyboard
@@ -6742,14 +6742,14 @@ export namespace Components {
      * active colour, and rotates 180° to point down for descending. The rotation
      * runs on the spatial spring, the colour/opacity on the effects spring.
      */
-    interface MdTableSortLabel {
+    interface AwcTableSortLabel {
         /**
-          * Whether this column is the active sort. Pushed by the parent `<md-table>`.
+          * Whether this column is the active sort. Pushed by the parent `<awc-table>`.
           * @default false
          */
         "active": boolean;
         /**
-          * Column id — matched against the `<md-table>`'s `sort-by` value. Required.
+          * Column id — matched against the `<awc-table>`'s `sort-by` value. Required.
           * @default ''
          */
         "column": string;
@@ -6784,7 +6784,7 @@ export namespace Components {
          */
         "inactiveIcon": 'always' | 'hover';
         /**
-          * Active sort direction. Pushed by the parent `<md-table>`.
+          * Active sort direction. Pushed by the parent `<awc-table>`.
           * @default 'none'
          */
         "order": 'asc' | 'desc' | 'none';
@@ -6801,21 +6801,21 @@ export namespace Components {
     }
     /**
      * Material Design 3 — Table Toolbar.
-     * The header bar above a `<md-table>` (typically dropped into a
-     * `<md-table-container slot="top">`). Shows a title + supporting text and
+     * The header bar above a `<awc-table>` (typically dropped into a
+     * `<awc-table-container slot="top">`). Shows a title + supporting text and
      * a row of action items. Switches into a "selection" mode when one or more
      * rows are selected (matching the MUI / MD3 data-table pattern).
      * Two modes:
      *   - Default — shows the headline + supporting text + actions
      *   - Selection — shows "%count% selected" + selection-actions (when
      *     `num-selected > 0`)
-     * The toolbar can listen to its closest `<md-table>`'s `mdSelectionChange`
+     * The toolbar can listen to its closest `<awc-table>`'s `mdSelectionChange`
      * event automatically (via `auto-bind`) — set `auto-bind` on the toolbar
      * and selection state will track the table without any glue code.
      */
-    interface MdTableToolbar {
+    interface AwcTableToolbar {
         /**
-          * Auto-bind to the closest `<md-table>`'s `mdSelectionChange` event so `numSelected` updates with no glue code.
+          * Auto-bind to the closest `<awc-table>`'s `mdSelectionChange` event so `numSelected` updates with no glue code.
           * @default false
          */
         "autoBind": boolean;
@@ -6850,7 +6850,7 @@ export namespace Components {
          */
         "supportingText": string;
     }
-    interface MdTabs {
+    interface AwcTabs {
         /**
           * Index of the currently active tab
           * @default 0
@@ -6862,7 +6862,7 @@ export namespace Components {
          */
         "ariaLabelProp": string;
         /**
-          * How far the bottom rule under the strip runs.  - `full` — one rule across the whole container, drawn by md-tabs itself   and running past the last tab to the container's edge. **The default.** - `auto` — each tab draws its own 1px segment, so the rule is exactly as   wide as the tabs collectively are.  `full` IS THE DEFAULT because `auto` only looks right in the one case where the strip happens to fill its container — `tab-width="equal"`. In a wide panel at `tab-width="auto"`, a few content-sized tabs leave the rule stopping partway across and the panel below appears to hang off the end of it, which reads as a bug rather than a choice. `auto` remains available for a strip that genuinely should be bounded by its tabs.  In `full` mode the per-tab segments are suppressed by setting `--md-tab-divider-color: transparent` on the host — custom properties inherit through the slotted tabs' shadow roots, so there is no second source of truth about which mode is active.
+          * How far the bottom rule under the strip runs.  - `full` — one rule across the whole container, drawn by awc-tabs itself   and running past the last tab to the container's edge. **The default.** - `auto` — each tab draws its own 1px segment, so the rule is exactly as   wide as the tabs collectively are.  `full` IS THE DEFAULT because `auto` only looks right in the one case where the strip happens to fill its container — `tab-width="equal"`. In a wide panel at `tab-width="auto"`, a few content-sized tabs leave the rule stopping partway across and the panel below appears to hang off the end of it, which reads as a bug rather than a choice. `auto` remains available for a strip that genuinely should be bounded by its tabs.  In `full` mode the per-tab segments are suppressed by setting `--md-tab-divider-color: transparent` on the host — custom properties inherit through the slotted tabs' shadow roots, so there is no second source of truth about which mode is active.
           * @default 'full'
          */
         "divider": 'auto' | 'full';
@@ -6886,9 +6886,9 @@ export namespace Components {
          */
         "width": string;
     }
-    interface MdTextField {
+    interface AwcTextField {
         /**
-          * Force the field to render in its focused visual state regardless of the underlying input's actual focus. Use when the field acts as an *anchor* for a popover, dialog, or menu, and the OS focus has moved into that surface — for example the `md-time-picker` keeps its trigger field in the focused look while the picker modal is open, so the trigger and the modal read as one connected control.  Visual-only: affects the notched-outline width / colour, the floating label position, and the leading-icon colour through md-text-field's existing `.md-text-field--focused` rules. Does NOT alter formatter / blur-format behaviour (those keep tracking real focus events), so `formatOn="blur"` still flips between formatted and raw on real focus/blur even while `appear-focused` is on.
+          * Force the field to render in its focused visual state regardless of the underlying input's actual focus. Use when the field acts as an *anchor* for a popover, dialog, or menu, and the OS focus has moved into that surface — for example the `awc-time-picker` keeps its trigger field in the focused look while the picker modal is open, so the trigger and the modal read as one connected control.  Visual-only: affects the notched-outline width / colour, the floating label position, and the leading-icon colour through awc-text-field's existing `.md-text-field--focused` rules. Does NOT alter formatter / blur-format behaviour (those keep tracking real focus events), so `formatOn="blur"` still flips between formatted and raw on real focus/blur even while `appear-focused` is on.
           * @default false
          */
         "appearFocused": boolean;
@@ -6906,7 +6906,7 @@ export namespace Components {
          */
         "checkValidity": () => Promise<boolean>;
         /**
-          * When leading `chips` are slotted, allow them to WRAP onto multiple rows so the field grows to fit them. Default `false`: chips stay on a single line and the field keeps its normal height (the consumer, e.g. md-multi-select, is responsible for handling overflow — clipping or a "+N" counter).
+          * When leading `chips` are slotted, allow them to WRAP onto multiple rows so the field grows to fit them. Default `false`: chips stay on a single line and the field keeps its normal height (the consumer, e.g. awc-multi-select, is responsible for handling overflow — clipping or a "+N" counter).
           * @default false
          */
         "chipsWrap": boolean;
@@ -6956,7 +6956,7 @@ export namespace Components {
          */
         "formatter"?: (value: string) => string;
         /**
-          * The real `<input>` / `<textarea>` this field renders.  A composite that owns a popup (md-autocomplete, the date/time pickers) needs the actual textbox to wire combobox ARIA onto — its role, its expanded state, and the element references that point at a listbox living in the PARENT's shadow root. Handing it over explicitly replaces the shadow-piercing `querySelector('.md-text-field__input')` those components were doing against a private class name.  Returns null before the first render.
+          * The real `<input>` / `<textarea>` this field renders.  A composite that owns a popup (awc-autocomplete, the date/time pickers) needs the actual textbox to wire combobox ARIA onto — its role, its expanded state, and the element references that point at a listbox living in the PARENT's shadow root. Handing it over explicitly replaces the shadow-piercing `querySelector('.md-text-field__input')` those components were doing against a private class name.  Returns null before the first render.
          */
         "getInputElement": () => Promise<HTMLInputElement | HTMLTextAreaElement | null>;
         /**
@@ -6983,7 +6983,7 @@ export namespace Components {
          */
         "inputMode": string;
         /**
-          * Promote the inner input to a WAI-ARIA **combobox**, for a composite that owns the popup (md-autocomplete). The role has to live on the real textbox — the one AT reads when it has focus — and this field renders it, so the owner cannot put it there itself.  Whitelisted to `combobox`: it is the only role an owner has a legitimate reason to place on a text input, and an open-ended role prop here would let a consumer lie about the control.
+          * Promote the inner input to a WAI-ARIA **combobox**, for a composite that owns the popup (awc-autocomplete). The role has to live on the real textbox — the one AT reads when it has focus — and this field renders it, so the owner cannot put it there itself.  Whitelisted to `combobox`: it is the only role an owner has a legitimate reason to place on a text input, and an open-ended role prop here would let a consumer lie about the control.
           * @default ''
          */
         "inputRole": '' | 'combobox';
@@ -7110,7 +7110,7 @@ export namespace Components {
          */
         "variant": 'filled' | 'outlined';
     }
-    interface MdTimePicker {
+    interface AwcTimePicker {
         /**
           * Localized AM label (12-hour mode).
           * @default 'AM'
@@ -7263,7 +7263,7 @@ export namespace Components {
          */
         "rangeUnderflowLabel": string;
         /**
-          * Like `checkValidity()` but also surfaces the browser's validation UI anchored on the trigger field (matches md-text-field).
+          * Like `checkValidity()` but also surfaces the browser's validation UI anchored on the trigger field (matches awc-text-field).
          */
         "reportValidity": () => Promise<boolean>;
         /**
@@ -7272,7 +7272,7 @@ export namespace Components {
          */
         "required": boolean;
         /**
-          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded md-text-field. See that component for why it is opt-in.
+          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded awc-text-field. See that component for why it is opt-in.
           * @default false
          */
         "reserveSupportingSpace": boolean;
@@ -7317,14 +7317,14 @@ export namespace Components {
      * The toolbar host has no built-in actions — all behavior comes from slotted controls.
      * On the web, the default is `role="toolbar"` implementing the WAI-ARIA toolbar pattern
      * with an ADAPTIVE roving tabindex:
-     *  - **Activator buttons** (`md-icon-button`, `md-button`, native `button`/`a[href]`,
+     *  - **Activator buttons** (`awc-icon-button`, `awc-button`, native `button`/`a[href]`,
      *    `role=button`/`menuitem`/`link`) form a single roving group — one Tab stop, and
      *    ArrowLeft/Right (or Up/Down when floating+vertical), Home, End move focus between them.
      *  - **Everything else** is left as its OWN Tab stop with its native behavior — text-entry /
-     *    value controls (input, textarea, contenteditable, md-text-field, md-select, `select`,
-     *    range/spinbutton), ALL toggles (`md-switch`/`md-checkbox`/`md-chip`, native
-     *    checkbox/radio, role=checkbox/radio), and self-managing composites (md-button-group,
-     *    md-menu, role=group/radiogroup/listbox/menu). Arrows are never stolen from them, and
+     *    value controls (input, textarea, contenteditable, awc-text-field, awc-select, `select`,
+     *    range/spinbutton), ALL toggles (`awc-switch`/`awc-checkbox`/`awc-chip`, native
+     *    checkbox/radio, role=checkbox/radio), and self-managing composites (awc-button-group,
+     *    awc-menu, role=group/radiogroup/listbox/menu). Arrows are never stolen from them, and
      *    they never become roving dead-ends.
      * A soft-disabled (`aria-disabled`) group member stays arrow-reachable (APG: disabled
      * items remain focusable for discoverability). The default Tab stop prefers an enabled
@@ -7334,7 +7334,7 @@ export namespace Components {
      * toolbars that contain text fields. Use `generic` for a non-semantic container (no role,
      * no roving).
      */
-    interface MdToolbar {
+    interface AwcToolbar {
         /**
           * Alignment of items within the container
           * @default 'start'
@@ -7351,7 +7351,7 @@ export namespace Components {
          */
         "ariaLabelledby": string;
         /**
-          * Toolbar color scheme (bar chrome). Also applies the MD3 expressive **toolbar-only** token map to slotted `md-icon-button` — does not change standalone icon buttons elsewhere.
+          * Toolbar color scheme (bar chrome). Also applies the MD3 expressive **toolbar-only** token map to slotted `awc-icon-button` — does not change standalone icon buttons elsewhere.
           * @default 'standard'
          */
         "color": 'standard' | 'vibrant';
@@ -7380,7 +7380,7 @@ export namespace Components {
          */
         "variant": 'docked' | 'floating';
     }
-    interface MdTooltip {
+    interface AwcTooltip {
         /**
           * ID of an existing trigger in the same document or shadow root. Takes precedence over the default slot.
           * @default ''
@@ -7456,11 +7456,11 @@ export namespace Components {
         "variant": 'plain' | 'rich';
     }
     /**
-     * `md-transfer-list` — Material Design 3 dual-list selector.
+     * `awc-transfer-list` — Material Design 3 dual-list selector.
      * Reference parity: https://mui.com/material-ui/react-transfer-list/.
      * Two columns ("source" and "target") with header chips that show the
      * "{n} / {total} selected" count, a search field per side, paired
-     * `md-checkbox` rows, and four `md-icon-button` movers in the centre
+     * `awc-checkbox` rows, and four `awc-icon-button` movers in the centre
      * column. Selection inside each side is independent of which side a
      * card lives in; the move buttons only act on items that are both
      * selected AND visible (i.e. matching the search filter).
@@ -7468,7 +7468,7 @@ export namespace Components {
      * use the `secondary-container` tone for emphasis when the title slot
      * is populated, and movements run on the `motion-emphasized` curve.
      */
-    interface MdTransferList {
+    interface AwcTransferList {
         /**
           * Template for the header count pill (localisable). `{checked}` and `{total}` are replaced with the live numbers.
           * @default '{checked}/{total} selected'
@@ -7594,260 +7594,260 @@ export namespace Components {
         "value": string[];
     }
 }
-export interface MdAccordionCustomEvent<T> extends CustomEvent<T> {
+export interface AwcAccordionCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdAccordionElement;
+    target: HTMLAwcAccordionElement;
 }
-export interface MdAccordionItemCustomEvent<T> extends CustomEvent<T> {
+export interface AwcAccordionItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdAccordionItemElement;
+    target: HTMLAwcAccordionItemElement;
 }
-export interface MdAppBarCustomEvent<T> extends CustomEvent<T> {
+export interface AwcAppBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdAppBarElement;
+    target: HTMLAwcAppBarElement;
 }
-export interface MdAreaChartCustomEvent<T> extends CustomEvent<T> {
+export interface AwcAreaChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdAreaChartElement;
+    target: HTMLAwcAreaChartElement;
 }
-export interface MdAutocompleteCustomEvent<T> extends CustomEvent<T> {
+export interface AwcAutocompleteCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdAutocompleteElement;
+    target: HTMLAwcAutocompleteElement;
 }
-export interface MdAvatarCustomEvent<T> extends CustomEvent<T> {
+export interface AwcAvatarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdAvatarElement;
+    target: HTMLAwcAvatarElement;
 }
-export interface MdBarChartCustomEvent<T> extends CustomEvent<T> {
+export interface AwcBarChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdBarChartElement;
+    target: HTMLAwcBarChartElement;
 }
-export interface MdBottomSheetCustomEvent<T> extends CustomEvent<T> {
+export interface AwcBottomSheetCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdBottomSheetElement;
+    target: HTMLAwcBottomSheetElement;
 }
-export interface MdBreadcrumbItemCustomEvent<T> extends CustomEvent<T> {
+export interface AwcBreadcrumbItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdBreadcrumbItemElement;
+    target: HTMLAwcBreadcrumbItemElement;
 }
-export interface MdBreadcrumbsCustomEvent<T> extends CustomEvent<T> {
+export interface AwcBreadcrumbsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdBreadcrumbsElement;
+    target: HTMLAwcBreadcrumbsElement;
 }
-export interface MdButtonCustomEvent<T> extends CustomEvent<T> {
+export interface AwcButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdButtonElement;
+    target: HTMLAwcButtonElement;
 }
-export interface MdButtonGroupCustomEvent<T> extends CustomEvent<T> {
+export interface AwcButtonGroupCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdButtonGroupElement;
+    target: HTMLAwcButtonGroupElement;
 }
-export interface MdCardCustomEvent<T> extends CustomEvent<T> {
+export interface AwcCardCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdCardElement;
+    target: HTMLAwcCardElement;
 }
-export interface MdCheckboxCustomEvent<T> extends CustomEvent<T> {
+export interface AwcCheckboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdCheckboxElement;
+    target: HTMLAwcCheckboxElement;
 }
-export interface MdChipCustomEvent<T> extends CustomEvent<T> {
+export interface AwcChipCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdChipElement;
+    target: HTMLAwcChipElement;
 }
-export interface MdColorPickerCustomEvent<T> extends CustomEvent<T> {
+export interface AwcColorPickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdColorPickerElement;
+    target: HTMLAwcColorPickerElement;
 }
-export interface MdDatePickerCustomEvent<T> extends CustomEvent<T> {
+export interface AwcDatePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdDatePickerElement;
+    target: HTMLAwcDatePickerElement;
 }
-export interface MdDialogCustomEvent<T> extends CustomEvent<T> {
+export interface AwcDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdDialogElement;
+    target: HTMLAwcDialogElement;
 }
-export interface MdFabCustomEvent<T> extends CustomEvent<T> {
+export interface AwcFabCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdFabElement;
+    target: HTMLAwcFabElement;
 }
-export interface MdFabMenuCustomEvent<T> extends CustomEvent<T> {
+export interface AwcFabMenuCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdFabMenuElement;
+    target: HTMLAwcFabMenuElement;
 }
-export interface MdFabMenuItemCustomEvent<T> extends CustomEvent<T> {
+export interface AwcFabMenuItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdFabMenuItemElement;
+    target: HTMLAwcFabMenuItemElement;
 }
-export interface MdIconButtonCustomEvent<T> extends CustomEvent<T> {
+export interface AwcIconButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdIconButtonElement;
+    target: HTMLAwcIconButtonElement;
 }
-export interface MdLineChartCustomEvent<T> extends CustomEvent<T> {
+export interface AwcLineChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdLineChartElement;
+    target: HTMLAwcLineChartElement;
 }
-export interface MdListCustomEvent<T> extends CustomEvent<T> {
+export interface AwcListCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdListElement;
+    target: HTMLAwcListElement;
 }
-export interface MdListItemCustomEvent<T> extends CustomEvent<T> {
+export interface AwcListItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdListItemElement;
+    target: HTMLAwcListItemElement;
 }
-export interface MdMenuCustomEvent<T> extends CustomEvent<T> {
+export interface AwcMenuCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdMenuElement;
+    target: HTMLAwcMenuElement;
 }
-export interface MdMenuItemCustomEvent<T> extends CustomEvent<T> {
+export interface AwcMenuItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdMenuItemElement;
+    target: HTMLAwcMenuItemElement;
 }
-export interface MdMultiSelectCustomEvent<T> extends CustomEvent<T> {
+export interface AwcMultiSelectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdMultiSelectElement;
+    target: HTMLAwcMultiSelectElement;
 }
-export interface MdNavigationBarCustomEvent<T> extends CustomEvent<T> {
+export interface AwcNavigationBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdNavigationBarElement;
+    target: HTMLAwcNavigationBarElement;
 }
-export interface MdNavigationRailCustomEvent<T> extends CustomEvent<T> {
+export interface AwcNavigationRailCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdNavigationRailElement;
+    target: HTMLAwcNavigationRailElement;
 }
-export interface MdNavigationRailTabCustomEvent<T> extends CustomEvent<T> {
+export interface AwcNavigationRailTabCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdNavigationRailTabElement;
+    target: HTMLAwcNavigationRailTabElement;
 }
-export interface MdNavigationTabCustomEvent<T> extends CustomEvent<T> {
+export interface AwcNavigationTabCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdNavigationTabElement;
+    target: HTMLAwcNavigationTabElement;
 }
-export interface MdNumberFieldCustomEvent<T> extends CustomEvent<T> {
+export interface AwcNumberFieldCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdNumberFieldElement;
+    target: HTMLAwcNumberFieldElement;
 }
-export interface MdOrganizationChartCustomEvent<T> extends CustomEvent<T> {
+export interface AwcOrganizationChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdOrganizationChartElement;
+    target: HTMLAwcOrganizationChartElement;
 }
-export interface MdOtpFieldCustomEvent<T> extends CustomEvent<T> {
+export interface AwcOtpFieldCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdOtpFieldElement;
+    target: HTMLAwcOtpFieldElement;
 }
-export interface MdPieChartCustomEvent<T> extends CustomEvent<T> {
+export interface AwcPieChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdPieChartElement;
+    target: HTMLAwcPieChartElement;
 }
-export interface MdProgressIndicatorCustomEvent<T> extends CustomEvent<T> {
+export interface AwcProgressIndicatorCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdProgressIndicatorElement;
+    target: HTMLAwcProgressIndicatorElement;
 }
-export interface MdRadioCustomEvent<T> extends CustomEvent<T> {
+export interface AwcRadioCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdRadioElement;
+    target: HTMLAwcRadioElement;
 }
-export interface MdRatingCustomEvent<T> extends CustomEvent<T> {
+export interface AwcRatingCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdRatingElement;
+    target: HTMLAwcRatingElement;
 }
-export interface MdSearchCustomEvent<T> extends CustomEvent<T> {
+export interface AwcSearchCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdSearchElement;
+    target: HTMLAwcSearchElement;
 }
-export interface MdSegmentedButtonCustomEvent<T> extends CustomEvent<T> {
+export interface AwcSegmentedButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdSegmentedButtonElement;
+    target: HTMLAwcSegmentedButtonElement;
 }
-export interface MdSegmentedButtonSetCustomEvent<T> extends CustomEvent<T> {
+export interface AwcSegmentedButtonSetCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdSegmentedButtonSetElement;
+    target: HTMLAwcSegmentedButtonSetElement;
 }
-export interface MdSelectCustomEvent<T> extends CustomEvent<T> {
+export interface AwcSelectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdSelectElement;
+    target: HTMLAwcSelectElement;
 }
-export interface MdSelectOptionCustomEvent<T> extends CustomEvent<T> {
+export interface AwcSelectOptionCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdSelectOptionElement;
+    target: HTMLAwcSelectOptionElement;
 }
-export interface MdSideSheetCustomEvent<T> extends CustomEvent<T> {
+export interface AwcSideSheetCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdSideSheetElement;
+    target: HTMLAwcSideSheetElement;
 }
-export interface MdSliderCustomEvent<T> extends CustomEvent<T> {
+export interface AwcSliderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdSliderElement;
+    target: HTMLAwcSliderElement;
 }
-export interface MdSnackbarCustomEvent<T> extends CustomEvent<T> {
+export interface AwcSnackbarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdSnackbarElement;
+    target: HTMLAwcSnackbarElement;
 }
-export interface MdSparklineCustomEvent<T> extends CustomEvent<T> {
+export interface AwcSparklineCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdSparklineElement;
+    target: HTMLAwcSparklineElement;
 }
-export interface MdSplitButtonCustomEvent<T> extends CustomEvent<T> {
+export interface AwcSplitButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdSplitButtonElement;
+    target: HTMLAwcSplitButtonElement;
 }
-export interface MdStepCustomEvent<T> extends CustomEvent<T> {
+export interface AwcStepCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdStepElement;
+    target: HTMLAwcStepElement;
 }
-export interface MdStepperCustomEvent<T> extends CustomEvent<T> {
+export interface AwcStepperCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdStepperElement;
+    target: HTMLAwcStepperElement;
 }
-export interface MdSubMenuItemCustomEvent<T> extends CustomEvent<T> {
+export interface AwcSubMenuItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdSubMenuItemElement;
+    target: HTMLAwcSubMenuItemElement;
 }
-export interface MdSwitchCustomEvent<T> extends CustomEvent<T> {
+export interface AwcSwitchCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdSwitchElement;
+    target: HTMLAwcSwitchElement;
 }
-export interface MdTabCustomEvent<T> extends CustomEvent<T> {
+export interface AwcTabCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdTabElement;
+    target: HTMLAwcTabElement;
 }
-export interface MdTableCustomEvent<T> extends CustomEvent<T> {
+export interface AwcTableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdTableElement;
+    target: HTMLAwcTableElement;
 }
-export interface MdTablePaginationCustomEvent<T> extends CustomEvent<T> {
+export interface AwcTablePaginationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdTablePaginationElement;
+    target: HTMLAwcTablePaginationElement;
 }
-export interface MdTableRowCustomEvent<T> extends CustomEvent<T> {
+export interface AwcTableRowCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdTableRowElement;
+    target: HTMLAwcTableRowElement;
 }
-export interface MdTableSortLabelCustomEvent<T> extends CustomEvent<T> {
+export interface AwcTableSortLabelCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdTableSortLabelElement;
+    target: HTMLAwcTableSortLabelElement;
 }
-export interface MdTabsCustomEvent<T> extends CustomEvent<T> {
+export interface AwcTabsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdTabsElement;
+    target: HTMLAwcTabsElement;
 }
-export interface MdTextFieldCustomEvent<T> extends CustomEvent<T> {
+export interface AwcTextFieldCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdTextFieldElement;
+    target: HTMLAwcTextFieldElement;
 }
-export interface MdTimePickerCustomEvent<T> extends CustomEvent<T> {
+export interface AwcTimePickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdTimePickerElement;
+    target: HTMLAwcTimePickerElement;
 }
-export interface MdTooltipCustomEvent<T> extends CustomEvent<T> {
+export interface AwcTooltipCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdTooltipElement;
+    target: HTMLAwcTooltipElement;
 }
-export interface MdTransferListCustomEvent<T> extends CustomEvent<T> {
+export interface AwcTransferListCustomEvent<T> extends CustomEvent<T> {
     detail: T;
-    target: HTMLMdTransferListElement;
+    target: HTMLAwcTransferListElement;
 }
 declare global {
-    interface HTMLMdAccordionElementEventMap {
+    interface HTMLAwcAccordionElementEventMap {
         "mdToggle": {
     index: number;
     expanded: boolean;
@@ -7862,21 +7862,21 @@ declare global {
         "mdDragMove": MdAccordionDragDetail;
         "mdDragEnd": MdAccordionDragDetail;
     }
-    interface HTMLMdAccordionElement extends Components.MdAccordion, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdAccordionElementEventMap>(type: K, listener: (this: HTMLMdAccordionElement, ev: MdAccordionCustomEvent<HTMLMdAccordionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcAccordionElement extends Components.AwcAccordion, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcAccordionElementEventMap>(type: K, listener: (this: HTMLAwcAccordionElement, ev: AwcAccordionCustomEvent<HTMLAwcAccordionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdAccordionElementEventMap>(type: K, listener: (this: HTMLMdAccordionElement, ev: MdAccordionCustomEvent<HTMLMdAccordionElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcAccordionElementEventMap>(type: K, listener: (this: HTMLAwcAccordionElement, ev: AwcAccordionCustomEvent<HTMLAwcAccordionElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdAccordionElement: {
-        prototype: HTMLMdAccordionElement;
-        new (): HTMLMdAccordionElement;
+    var HTMLAwcAccordionElement: {
+        prototype: HTMLAwcAccordionElement;
+        new (): HTMLAwcAccordionElement;
     };
-    interface HTMLMdAccordionItemElementEventMap {
+    interface HTMLAwcAccordionItemElementEventMap {
         "mdItemToggle": { expanded: boolean; index: number };
         "mdItemRequestFocus": {
     direction: 'next' | 'prev' | 'first' | 'last';
@@ -7887,50 +7887,50 @@ declare global {
     from: number;
   };
     }
-    interface HTMLMdAccordionItemElement extends Components.MdAccordionItem, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdAccordionItemElementEventMap>(type: K, listener: (this: HTMLMdAccordionItemElement, ev: MdAccordionItemCustomEvent<HTMLMdAccordionItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcAccordionItemElement extends Components.AwcAccordionItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcAccordionItemElementEventMap>(type: K, listener: (this: HTMLAwcAccordionItemElement, ev: AwcAccordionItemCustomEvent<HTMLAwcAccordionItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdAccordionItemElementEventMap>(type: K, listener: (this: HTMLMdAccordionItemElement, ev: MdAccordionItemCustomEvent<HTMLMdAccordionItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcAccordionItemElementEventMap>(type: K, listener: (this: HTMLAwcAccordionItemElement, ev: AwcAccordionItemCustomEvent<HTMLAwcAccordionItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdAccordionItemElement: {
-        prototype: HTMLMdAccordionItemElement;
-        new (): HTMLMdAccordionItemElement;
+    var HTMLAwcAccordionItemElement: {
+        prototype: HTMLAwcAccordionItemElement;
+        new (): HTMLAwcAccordionItemElement;
     };
-    interface HTMLMdAppBarElementEventMap {
+    interface HTMLAwcAppBarElementEventMap {
         "mdLeadingClick": MouseEvent;
         "mdSearchActivate": { value: string };
         "mdSearchInput": { value: string };
     }
     /**
-     * `md-app-bar` — Material Design 3 App Bar.
+     * `awc-app-bar` — Material Design 3 App Bar.
      * Implements the current (M3 Expressive) app-bars specification:
      *   https://m3.material.io/components/app-bars/specs
      * Size variants: `small` (64px), `medium` (112/136px expanded), `large`
      * (120/152px expanded), and `search` (inline search field in the 64px row).
      * Flexible `medium` / `large` bars always render the expanded headline block.
      * Title alignment (`title-alignment`) is configuration, not a variant.
-     * Selecting the search field should open an `md-search` view via `mdSearchActivate`.
+     * Selecting the search field should open an `awc-search` view via `mdSearchActivate`.
      */
-    interface HTMLMdAppBarElement extends Components.MdAppBar, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdAppBarElementEventMap>(type: K, listener: (this: HTMLMdAppBarElement, ev: MdAppBarCustomEvent<HTMLMdAppBarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcAppBarElement extends Components.AwcAppBar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcAppBarElementEventMap>(type: K, listener: (this: HTMLAwcAppBarElement, ev: AwcAppBarCustomEvent<HTMLAwcAppBarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdAppBarElementEventMap>(type: K, listener: (this: HTMLMdAppBarElement, ev: MdAppBarCustomEvent<HTMLMdAppBarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcAppBarElementEventMap>(type: K, listener: (this: HTMLAwcAppBarElement, ev: AwcAppBarCustomEvent<HTMLAwcAppBarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdAppBarElement: {
-        prototype: HTMLMdAppBarElement;
-        new (): HTMLMdAppBarElement;
+    var HTMLAwcAppBarElement: {
+        prototype: HTMLAwcAppBarElement;
+        new (): HTMLAwcAppBarElement;
     };
-    interface HTMLMdAreaChartElementEventMap {
+    interface HTMLAwcAreaChartElementEventMap {
         "mdMarkerClick": MdChartClickDetail<MdChartSeriesData>;
         "mdLineClick": MdChartClickDetail<MdChartSeriesData>;
         "mdAreaClick": MdChartClickDetail<MdChartSeriesData>;
@@ -7941,30 +7941,30 @@ declare global {
         "mdZoom": { startIndex: number; endIndex: number; reset: boolean };
     }
     /**
-     * md-area-chart — Material Design 3 area / streamgraph chart,
+     * awc-area-chart — Material Design 3 area / streamgraph chart,
      * rendered by the in-house engine (Canvas2D + a DOM text
      * overlay). No ECharts.
-     * Differences from `md-line-chart`:
+     * Differences from `awc-line-chart`:
      *   • the line is always filled with a gradient
      *   • stacking defaults to `'normal'` (areas stack additively)
      *   • supports the `silhouette` streamgraph baseline
      *   • markers are off by default
      */
-    interface HTMLMdAreaChartElement extends Components.MdAreaChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdAreaChartElementEventMap>(type: K, listener: (this: HTMLMdAreaChartElement, ev: MdAreaChartCustomEvent<HTMLMdAreaChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcAreaChartElement extends Components.AwcAreaChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcAreaChartElementEventMap>(type: K, listener: (this: HTMLAwcAreaChartElement, ev: AwcAreaChartCustomEvent<HTMLAwcAreaChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdAreaChartElementEventMap>(type: K, listener: (this: HTMLMdAreaChartElement, ev: MdAreaChartCustomEvent<HTMLMdAreaChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcAreaChartElementEventMap>(type: K, listener: (this: HTMLAwcAreaChartElement, ev: AwcAreaChartCustomEvent<HTMLAwcAreaChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdAreaChartElement: {
-        prototype: HTMLMdAreaChartElement;
-        new (): HTMLMdAreaChartElement;
+    var HTMLAwcAreaChartElement: {
+        prototype: HTMLAwcAreaChartElement;
+        new (): HTMLAwcAreaChartElement;
     };
-    interface HTMLMdAutocompleteElementEventMap {
+    interface HTMLAwcAutocompleteElementEventMap {
         "mdChange": string | string[];
         "mdInput": string;
         "mdOpen": void;
@@ -7977,15 +7977,15 @@ declare global {
   };
     }
     /**
-     * `md-autocomplete` — Material Design 3 combobox: a text field that filters
+     * `awc-autocomplete` — Material Design 3 combobox: a text field that filters
      * a dropdown listbox **as you type in the input** (no separate search row),
      * with single or multiple (chips) selection.
-     * Built from the same primitives as `md-select` / `md-multi-select`:
+     * Built from the same primitives as `awc-select` / `awc-multi-select`:
      *   - the shared option model (`options` array of `{ value, label,
      *     supportingText?, icon?, iconColor?, disabled? }` or slotted
-     *     `<md-select-option>` children),
-     *   - `md-text-field` for the trigger (typing filters live),
-     *   - `md-menu` as a WAI-ARIA listbox popup (options carry `aria-selected`),
+     *     `<awc-select-option>` children),
+     *   - `awc-text-field` for the trigger (typing filters live),
+     *   - `awc-menu` as a WAI-ARIA listbox popup (options carry `aria-selected`),
      *   - `VirtualSelectController` for WASM-virtualized huge datasets
      *     (`virtualize`, `loadOptions()`, `filter-mode`) — the same engine as
      *     the selects, so tens of thousands of rows filter smoothly.
@@ -7993,36 +7993,36 @@ declare global {
      * focus-moves-into-popup combobox variant — option focus is announced
      * directly); Enter selects; Escape closes back to the input; Backspace on an
      * empty multi input removes the last chip.
-     * ARIA: the real textbox — the `<input>` inside md-text-field's shadow root —
+     * ARIA: the real textbox — the `<input>` inside awc-text-field's shadow root —
      * is promoted to `role="combobox"` with `aria-expanded` / `aria-autocomplete`
      * (handed over via `input-role`, since only that component renders the input),
      * and points at this component's listbox through ARIA element reflection. An
-     * IDREF could not: it would have to resolve inside md-text-field's tree, where
+     * IDREF could not: it would have to resolve inside awc-text-field's tree, where
      * the listbox is not. See `syncComboboxRefs`.
      * Extras kept from the surface this API mirrors: `free-solo` (commit arbitrary text),
      * `max-selected`, `clearable`, `disable-close-on-select`, `clear-on-blur`,
      * a custom `filterer` and `limit-results` (client-side path only).
      */
-    interface HTMLMdAutocompleteElement extends Components.MdAutocomplete, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdAutocompleteElementEventMap>(type: K, listener: (this: HTMLMdAutocompleteElement, ev: MdAutocompleteCustomEvent<HTMLMdAutocompleteElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcAutocompleteElement extends Components.AwcAutocomplete, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcAutocompleteElementEventMap>(type: K, listener: (this: HTMLAwcAutocompleteElement, ev: AwcAutocompleteCustomEvent<HTMLAwcAutocompleteElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdAutocompleteElementEventMap>(type: K, listener: (this: HTMLMdAutocompleteElement, ev: MdAutocompleteCustomEvent<HTMLMdAutocompleteElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcAutocompleteElementEventMap>(type: K, listener: (this: HTMLAwcAutocompleteElement, ev: AwcAutocompleteCustomEvent<HTMLAwcAutocompleteElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdAutocompleteElement: {
-        prototype: HTMLMdAutocompleteElement;
-        new (): HTMLMdAutocompleteElement;
+    var HTMLAwcAutocompleteElement: {
+        prototype: HTMLAwcAutocompleteElement;
+        new (): HTMLAwcAutocompleteElement;
     };
-    interface HTMLMdAvatarElementEventMap {
+    interface HTMLAwcAvatarElementEventMap {
         "mdLoad": { src: string };
         "mdError": { src: string };
     }
     /**
-     * `md-avatar` — a presentational identity tile that resolves the first
+     * `awc-avatar` — a presentational identity tile that resolves the first
      * available source from a clear fallback chain:
      *   1. `src` (image)  → `<img>` is rendered.
      *      On error/empty, automatically falls through to step 2.
@@ -8033,27 +8033,27 @@ declare global {
      *   4. default slot   → caller-provided fallback (icon, emoji, SVG).
      *   5. person icon    → material-symbols fallback (always available).
      */
-    interface HTMLMdAvatarElement extends Components.MdAvatar, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdAvatarElementEventMap>(type: K, listener: (this: HTMLMdAvatarElement, ev: MdAvatarCustomEvent<HTMLMdAvatarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcAvatarElement extends Components.AwcAvatar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcAvatarElementEventMap>(type: K, listener: (this: HTMLAwcAvatarElement, ev: AwcAvatarCustomEvent<HTMLAwcAvatarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdAvatarElementEventMap>(type: K, listener: (this: HTMLMdAvatarElement, ev: MdAvatarCustomEvent<HTMLMdAvatarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcAvatarElementEventMap>(type: K, listener: (this: HTMLAwcAvatarElement, ev: AwcAvatarCustomEvent<HTMLAwcAvatarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdAvatarElement: {
-        prototype: HTMLMdAvatarElement;
-        new (): HTMLMdAvatarElement;
+    var HTMLAwcAvatarElement: {
+        prototype: HTMLAwcAvatarElement;
+        new (): HTMLAwcAvatarElement;
     };
-    interface HTMLMdBadgeElement extends Components.MdBadge, HTMLStencilElement {
+    interface HTMLAwcBadgeElement extends Components.AwcBadge, HTMLStencilElement {
     }
-    var HTMLMdBadgeElement: {
-        prototype: HTMLMdBadgeElement;
-        new (): HTMLMdBadgeElement;
+    var HTMLAwcBadgeElement: {
+        prototype: HTMLAwcBadgeElement;
+        new (): HTMLAwcBadgeElement;
     };
-    interface HTMLMdBarChartElementEventMap {
+    interface HTMLAwcBarChartElementEventMap {
         "mdBarClick": MdChartClickDetail<MdChartSeriesData>;
         "mdLegendClick": { seriesIndex: number; seriesId?: string; selected: boolean };
         "mdHover": MdChartHoverDetail;
@@ -8061,7 +8061,7 @@ declare global {
         "mdZoom": { startIndex: number; endIndex: number; reset: boolean };
     }
     /**
-     * md-bar-chart — Material Design 3 Expressive bar chart, rendered
+     * awc-bar-chart — Material Design 3 Expressive bar chart, rendered
      * by the in-house engine (Canvas2D + a DOM text overlay). No
      * ECharts.
      *   • vertical (default) and horizontal layouts
@@ -8071,21 +8071,21 @@ declare global {
      *   • legend toggle, hover tooltip, click events
      *   • role="figure" + screen-reader-only data table
      */
-    interface HTMLMdBarChartElement extends Components.MdBarChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdBarChartElementEventMap>(type: K, listener: (this: HTMLMdBarChartElement, ev: MdBarChartCustomEvent<HTMLMdBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcBarChartElement extends Components.AwcBarChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcBarChartElementEventMap>(type: K, listener: (this: HTMLAwcBarChartElement, ev: AwcBarChartCustomEvent<HTMLAwcBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdBarChartElementEventMap>(type: K, listener: (this: HTMLMdBarChartElement, ev: MdBarChartCustomEvent<HTMLMdBarChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcBarChartElementEventMap>(type: K, listener: (this: HTMLAwcBarChartElement, ev: AwcBarChartCustomEvent<HTMLAwcBarChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdBarChartElement: {
-        prototype: HTMLMdBarChartElement;
-        new (): HTMLMdBarChartElement;
+    var HTMLAwcBarChartElement: {
+        prototype: HTMLAwcBarChartElement;
+        new (): HTMLAwcBarChartElement;
     };
-    interface HTMLMdBottomSheetElementEventMap {
+    interface HTMLAwcBottomSheetElementEventMap {
         "mdOpen": void;
         "mdClose": void;
         "mdCancel": void;
@@ -8107,121 +8107,121 @@ declare global {
      * full-width on mobile and a centred 640px panel on desktop; consumers
      * can opt out via `--md-bottom-sheet-width` / `--md-bottom-sheet-max-width`.
      */
-    interface HTMLMdBottomSheetElement extends Components.MdBottomSheet, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdBottomSheetElementEventMap>(type: K, listener: (this: HTMLMdBottomSheetElement, ev: MdBottomSheetCustomEvent<HTMLMdBottomSheetElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcBottomSheetElement extends Components.AwcBottomSheet, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcBottomSheetElementEventMap>(type: K, listener: (this: HTMLAwcBottomSheetElement, ev: AwcBottomSheetCustomEvent<HTMLAwcBottomSheetElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdBottomSheetElementEventMap>(type: K, listener: (this: HTMLMdBottomSheetElement, ev: MdBottomSheetCustomEvent<HTMLMdBottomSheetElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcBottomSheetElementEventMap>(type: K, listener: (this: HTMLAwcBottomSheetElement, ev: AwcBottomSheetCustomEvent<HTMLAwcBottomSheetElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdBottomSheetElement: {
-        prototype: HTMLMdBottomSheetElement;
-        new (): HTMLMdBottomSheetElement;
+    var HTMLAwcBottomSheetElement: {
+        prototype: HTMLAwcBottomSheetElement;
+        new (): HTMLAwcBottomSheetElement;
     };
-    interface HTMLMdBreadcrumbItemElementEventMap {
+    interface HTMLAwcBreadcrumbItemElementEventMap {
         "mdSelect": MdBreadcrumbSelectDetail;
     }
-    interface HTMLMdBreadcrumbItemElement extends Components.MdBreadcrumbItem, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdBreadcrumbItemElementEventMap>(type: K, listener: (this: HTMLMdBreadcrumbItemElement, ev: MdBreadcrumbItemCustomEvent<HTMLMdBreadcrumbItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcBreadcrumbItemElement extends Components.AwcBreadcrumbItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcBreadcrumbItemElementEventMap>(type: K, listener: (this: HTMLAwcBreadcrumbItemElement, ev: AwcBreadcrumbItemCustomEvent<HTMLAwcBreadcrumbItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdBreadcrumbItemElementEventMap>(type: K, listener: (this: HTMLMdBreadcrumbItemElement, ev: MdBreadcrumbItemCustomEvent<HTMLMdBreadcrumbItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcBreadcrumbItemElementEventMap>(type: K, listener: (this: HTMLAwcBreadcrumbItemElement, ev: AwcBreadcrumbItemCustomEvent<HTMLAwcBreadcrumbItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdBreadcrumbItemElement: {
-        prototype: HTMLMdBreadcrumbItemElement;
-        new (): HTMLMdBreadcrumbItemElement;
+    var HTMLAwcBreadcrumbItemElement: {
+        prototype: HTMLAwcBreadcrumbItemElement;
+        new (): HTMLAwcBreadcrumbItemElement;
     };
-    interface HTMLMdBreadcrumbsElementEventMap {
+    interface HTMLAwcBreadcrumbsElementEventMap {
         "mdExpand": MdBreadcrumbsExpandDetail;
     }
-    interface HTMLMdBreadcrumbsElement extends Components.MdBreadcrumbs, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdBreadcrumbsElementEventMap>(type: K, listener: (this: HTMLMdBreadcrumbsElement, ev: MdBreadcrumbsCustomEvent<HTMLMdBreadcrumbsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcBreadcrumbsElement extends Components.AwcBreadcrumbs, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcBreadcrumbsElementEventMap>(type: K, listener: (this: HTMLAwcBreadcrumbsElement, ev: AwcBreadcrumbsCustomEvent<HTMLAwcBreadcrumbsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdBreadcrumbsElementEventMap>(type: K, listener: (this: HTMLMdBreadcrumbsElement, ev: MdBreadcrumbsCustomEvent<HTMLMdBreadcrumbsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcBreadcrumbsElementEventMap>(type: K, listener: (this: HTMLAwcBreadcrumbsElement, ev: AwcBreadcrumbsCustomEvent<HTMLAwcBreadcrumbsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdBreadcrumbsElement: {
-        prototype: HTMLMdBreadcrumbsElement;
-        new (): HTMLMdBreadcrumbsElement;
+    var HTMLAwcBreadcrumbsElement: {
+        prototype: HTMLAwcBreadcrumbsElement;
+        new (): HTMLAwcBreadcrumbsElement;
     };
-    interface HTMLMdButtonElementEventMap {
+    interface HTMLAwcButtonElementEventMap {
         "mdClick": MdButtonClickDetail;
         "mdChange": MdButtonChangeDetail;
     }
-    interface HTMLMdButtonElement extends Components.MdButton, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdButtonElementEventMap>(type: K, listener: (this: HTMLMdButtonElement, ev: MdButtonCustomEvent<HTMLMdButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcButtonElement extends Components.AwcButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcButtonElementEventMap>(type: K, listener: (this: HTMLAwcButtonElement, ev: AwcButtonCustomEvent<HTMLAwcButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdButtonElementEventMap>(type: K, listener: (this: HTMLMdButtonElement, ev: MdButtonCustomEvent<HTMLMdButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcButtonElementEventMap>(type: K, listener: (this: HTMLAwcButtonElement, ev: AwcButtonCustomEvent<HTMLAwcButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdButtonElement: {
-        prototype: HTMLMdButtonElement;
-        new (): HTMLMdButtonElement;
+    var HTMLAwcButtonElement: {
+        prototype: HTMLAwcButtonElement;
+        new (): HTMLAwcButtonElement;
     };
-    interface HTMLMdButtonGroupElementEventMap {
+    interface HTMLAwcButtonGroupElementEventMap {
         "mdSelectionChange": MdButtonGroupChangeDetail;
     }
-    interface HTMLMdButtonGroupElement extends Components.MdButtonGroup, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdButtonGroupElementEventMap>(type: K, listener: (this: HTMLMdButtonGroupElement, ev: MdButtonGroupCustomEvent<HTMLMdButtonGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcButtonGroupElement extends Components.AwcButtonGroup, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcButtonGroupElementEventMap>(type: K, listener: (this: HTMLAwcButtonGroupElement, ev: AwcButtonGroupCustomEvent<HTMLAwcButtonGroupElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdButtonGroupElementEventMap>(type: K, listener: (this: HTMLMdButtonGroupElement, ev: MdButtonGroupCustomEvent<HTMLMdButtonGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcButtonGroupElementEventMap>(type: K, listener: (this: HTMLAwcButtonGroupElement, ev: AwcButtonGroupCustomEvent<HTMLAwcButtonGroupElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdButtonGroupElement: {
-        prototype: HTMLMdButtonGroupElement;
-        new (): HTMLMdButtonGroupElement;
+    var HTMLAwcButtonGroupElement: {
+        prototype: HTMLAwcButtonGroupElement;
+        new (): HTMLAwcButtonGroupElement;
     };
-    interface HTMLMdCardElementEventMap {
+    interface HTMLAwcCardElementEventMap {
         "mdClick": MouseEvent;
         "mdDragStart": MdCardDragDetail;
         "mdDragMove": MdCardDragDetail;
         "mdDragEnd": MdCardDragDetail;
     }
-    interface HTMLMdCardElement extends Components.MdCard, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdCardElementEventMap>(type: K, listener: (this: HTMLMdCardElement, ev: MdCardCustomEvent<HTMLMdCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcCardElement extends Components.AwcCard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcCardElementEventMap>(type: K, listener: (this: HTMLAwcCardElement, ev: AwcCardCustomEvent<HTMLAwcCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdCardElementEventMap>(type: K, listener: (this: HTMLMdCardElement, ev: MdCardCustomEvent<HTMLMdCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcCardElementEventMap>(type: K, listener: (this: HTMLAwcCardElement, ev: AwcCardCustomEvent<HTMLAwcCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdCardElement: {
-        prototype: HTMLMdCardElement;
-        new (): HTMLMdCardElement;
+    var HTMLAwcCardElement: {
+        prototype: HTMLAwcCardElement;
+        new (): HTMLAwcCardElement;
     };
     /**
-     * Declarative series data for md-line-chart, md-area-chart and md-bar-chart.
+     * Declarative series data for awc-line-chart, awc-area-chart and awc-bar-chart.
      * Direct, unslotted children replace the parent's series array in DOM order.
      * This is a nonvisual descriptor; assign arrays and maps as JavaScript properties.
      */
-    interface HTMLMdChartSeriesElement extends Components.MdChartSeries, HTMLStencilElement {
+    interface HTMLAwcChartSeriesElement extends Components.AwcChartSeries, HTMLStencilElement {
     }
-    var HTMLMdChartSeriesElement: {
-        prototype: HTMLMdChartSeriesElement;
-        new (): HTMLMdChartSeriesElement;
+    var HTMLAwcChartSeriesElement: {
+        prototype: HTMLAwcChartSeriesElement;
+        new (): HTMLAwcChartSeriesElement;
     };
-    interface HTMLMdCheckboxElementEventMap {
+    interface HTMLAwcCheckboxElementEventMap {
         "mdChange": { checked: boolean; indeterminate: boolean };
         "mdValidityChange": {
     valid: boolean;
@@ -8230,66 +8230,66 @@ declare global {
   };
     }
     /**
-     * `md-checkbox` — Material Design 3 checkbox (with tri-state / indeterminate).
+     * `awc-checkbox` — Material Design 3 checkbox (with tri-state / indeterminate).
      * Form-associated: inside a `<form>` it submits its `value` under `name` when
      * checked, and restores on form reset. It is a *labelable* element — wrap it in
      * a `<label>` (clicks on the label text toggle it AND give it its accessible
      * name natively), or pass `aria-label` / `aria-labelledby` on the host. A bare,
      * unlabeled checkbox has no accessible name (axe `aria-toggle-field-name`).
      */
-    interface HTMLMdCheckboxElement extends Components.MdCheckbox, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdCheckboxElementEventMap>(type: K, listener: (this: HTMLMdCheckboxElement, ev: MdCheckboxCustomEvent<HTMLMdCheckboxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcCheckboxElement extends Components.AwcCheckbox, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcCheckboxElementEventMap>(type: K, listener: (this: HTMLAwcCheckboxElement, ev: AwcCheckboxCustomEvent<HTMLAwcCheckboxElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdCheckboxElementEventMap>(type: K, listener: (this: HTMLMdCheckboxElement, ev: MdCheckboxCustomEvent<HTMLMdCheckboxElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcCheckboxElementEventMap>(type: K, listener: (this: HTMLAwcCheckboxElement, ev: AwcCheckboxCustomEvent<HTMLAwcCheckboxElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdCheckboxElement: {
-        prototype: HTMLMdCheckboxElement;
-        new (): HTMLMdCheckboxElement;
+    var HTMLAwcCheckboxElement: {
+        prototype: HTMLAwcCheckboxElement;
+        new (): HTMLAwcCheckboxElement;
     };
-    interface HTMLMdChipElementEventMap {
+    interface HTMLAwcChipElementEventMap {
         "mdClick": void;
         "mdSelect": { selected: boolean };
         "mdRemove": void;
     }
-    interface HTMLMdChipElement extends Components.MdChip, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdChipElementEventMap>(type: K, listener: (this: HTMLMdChipElement, ev: MdChipCustomEvent<HTMLMdChipElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcChipElement extends Components.AwcChip, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcChipElementEventMap>(type: K, listener: (this: HTMLAwcChipElement, ev: AwcChipCustomEvent<HTMLAwcChipElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdChipElementEventMap>(type: K, listener: (this: HTMLMdChipElement, ev: MdChipCustomEvent<HTMLMdChipElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcChipElementEventMap>(type: K, listener: (this: HTMLAwcChipElement, ev: AwcChipCustomEvent<HTMLAwcChipElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdChipElement: {
-        prototype: HTMLMdChipElement;
-        new (): HTMLMdChipElement;
+    var HTMLAwcChipElement: {
+        prototype: HTMLAwcChipElement;
+        new (): HTMLAwcChipElement;
     };
-    interface HTMLMdColorPickerElementEventMap {
+    interface HTMLAwcColorPickerElementEventMap {
         "mdInput": { value: string };
         "mdChange": { value: string };
         "mdOpenChange": { open: boolean };
     }
-    interface HTMLMdColorPickerElement extends Components.MdColorPicker, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdColorPickerElementEventMap>(type: K, listener: (this: HTMLMdColorPickerElement, ev: MdColorPickerCustomEvent<HTMLMdColorPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcColorPickerElement extends Components.AwcColorPicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcColorPickerElementEventMap>(type: K, listener: (this: HTMLAwcColorPickerElement, ev: AwcColorPickerCustomEvent<HTMLAwcColorPickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdColorPickerElementEventMap>(type: K, listener: (this: HTMLMdColorPickerElement, ev: MdColorPickerCustomEvent<HTMLMdColorPickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcColorPickerElementEventMap>(type: K, listener: (this: HTMLAwcColorPickerElement, ev: AwcColorPickerCustomEvent<HTMLAwcColorPickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdColorPickerElement: {
-        prototype: HTMLMdColorPickerElement;
-        new (): HTMLMdColorPickerElement;
+    var HTMLAwcColorPickerElement: {
+        prototype: HTMLAwcColorPickerElement;
+        new (): HTMLAwcColorPickerElement;
     };
-    interface HTMLMdDatePickerElementEventMap {
+    interface HTMLAwcDatePickerElementEventMap {
         "mdChange": MdDatePickerChangeDetail;
         "mdSelected": MdDatePickerSelectedDetail;
         "mdInput": { value: string };
@@ -8307,7 +8307,7 @@ declare global {
   };
     }
     /**
-     * `md-date-picker` — a Material Design 3 date picker.
+     * `awc-date-picker` — a Material Design 3 date picker.
      * Variants:
      * - `modal-input` *(default)* — outlined text field + modal calendar dialog.
      * - `modal` — bare modal dialog surfaced via `show()` / `open`.
@@ -8315,115 +8315,115 @@ declare global {
      * The modal dialog can flip to a typed-entry view (date input) via the
      * header toggle, satisfying the MD3 "modal date input" pattern.
      */
-    interface HTMLMdDatePickerElement extends Components.MdDatePicker, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdDatePickerElementEventMap>(type: K, listener: (this: HTMLMdDatePickerElement, ev: MdDatePickerCustomEvent<HTMLMdDatePickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcDatePickerElement extends Components.AwcDatePicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcDatePickerElementEventMap>(type: K, listener: (this: HTMLAwcDatePickerElement, ev: AwcDatePickerCustomEvent<HTMLAwcDatePickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdDatePickerElementEventMap>(type: K, listener: (this: HTMLMdDatePickerElement, ev: MdDatePickerCustomEvent<HTMLMdDatePickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcDatePickerElementEventMap>(type: K, listener: (this: HTMLAwcDatePickerElement, ev: AwcDatePickerCustomEvent<HTMLAwcDatePickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdDatePickerElement: {
-        prototype: HTMLMdDatePickerElement;
-        new (): HTMLMdDatePickerElement;
+    var HTMLAwcDatePickerElement: {
+        prototype: HTMLAwcDatePickerElement;
+        new (): HTMLAwcDatePickerElement;
     };
-    interface HTMLMdDialogElementEventMap {
+    interface HTMLAwcDialogElementEventMap {
         "mdOpen": void;
         "mdClose": void;
         "mdCancel": void;
     }
-    interface HTMLMdDialogElement extends Components.MdDialog, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdDialogElementEventMap>(type: K, listener: (this: HTMLMdDialogElement, ev: MdDialogCustomEvent<HTMLMdDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcDialogElement extends Components.AwcDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcDialogElementEventMap>(type: K, listener: (this: HTMLAwcDialogElement, ev: AwcDialogCustomEvent<HTMLAwcDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdDialogElementEventMap>(type: K, listener: (this: HTMLMdDialogElement, ev: MdDialogCustomEvent<HTMLMdDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcDialogElementEventMap>(type: K, listener: (this: HTMLAwcDialogElement, ev: AwcDialogCustomEvent<HTMLAwcDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdDialogElement: {
-        prototype: HTMLMdDialogElement;
-        new (): HTMLMdDialogElement;
+    var HTMLAwcDialogElement: {
+        prototype: HTMLAwcDialogElement;
+        new (): HTMLAwcDialogElement;
     };
-    interface HTMLMdDividerElement extends Components.MdDivider, HTMLStencilElement {
+    interface HTMLAwcDividerElement extends Components.AwcDivider, HTMLStencilElement {
     }
-    var HTMLMdDividerElement: {
-        prototype: HTMLMdDividerElement;
-        new (): HTMLMdDividerElement;
+    var HTMLAwcDividerElement: {
+        prototype: HTMLAwcDividerElement;
+        new (): HTMLAwcDividerElement;
     };
-    interface HTMLMdFabElementEventMap {
+    interface HTMLAwcFabElementEventMap {
         "mdClick": MouseEvent;
     }
-    interface HTMLMdFabElement extends Components.MdFab, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdFabElementEventMap>(type: K, listener: (this: HTMLMdFabElement, ev: MdFabCustomEvent<HTMLMdFabElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcFabElement extends Components.AwcFab, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcFabElementEventMap>(type: K, listener: (this: HTMLAwcFabElement, ev: AwcFabCustomEvent<HTMLAwcFabElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdFabElementEventMap>(type: K, listener: (this: HTMLMdFabElement, ev: MdFabCustomEvent<HTMLMdFabElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcFabElementEventMap>(type: K, listener: (this: HTMLAwcFabElement, ev: AwcFabCustomEvent<HTMLAwcFabElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdFabElement: {
-        prototype: HTMLMdFabElement;
-        new (): HTMLMdFabElement;
+    var HTMLAwcFabElement: {
+        prototype: HTMLAwcFabElement;
+        new (): HTMLAwcFabElement;
     };
-    interface HTMLMdFabMenuElementEventMap {
+    interface HTMLAwcFabMenuElementEventMap {
         "mdOpen": void;
         "mdClose": void;
     }
-    interface HTMLMdFabMenuElement extends Components.MdFabMenu, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdFabMenuElementEventMap>(type: K, listener: (this: HTMLMdFabMenuElement, ev: MdFabMenuCustomEvent<HTMLMdFabMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcFabMenuElement extends Components.AwcFabMenu, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcFabMenuElementEventMap>(type: K, listener: (this: HTMLAwcFabMenuElement, ev: AwcFabMenuCustomEvent<HTMLAwcFabMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdFabMenuElementEventMap>(type: K, listener: (this: HTMLMdFabMenuElement, ev: MdFabMenuCustomEvent<HTMLMdFabMenuElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcFabMenuElementEventMap>(type: K, listener: (this: HTMLAwcFabMenuElement, ev: AwcFabMenuCustomEvent<HTMLAwcFabMenuElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdFabMenuElement: {
-        prototype: HTMLMdFabMenuElement;
-        new (): HTMLMdFabMenuElement;
+    var HTMLAwcFabMenuElement: {
+        prototype: HTMLAwcFabMenuElement;
+        new (): HTMLAwcFabMenuElement;
     };
-    interface HTMLMdFabMenuItemElementEventMap {
+    interface HTMLAwcFabMenuItemElementEventMap {
         "mdClick": void;
     }
-    interface HTMLMdFabMenuItemElement extends Components.MdFabMenuItem, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdFabMenuItemElementEventMap>(type: K, listener: (this: HTMLMdFabMenuItemElement, ev: MdFabMenuItemCustomEvent<HTMLMdFabMenuItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcFabMenuItemElement extends Components.AwcFabMenuItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcFabMenuItemElementEventMap>(type: K, listener: (this: HTMLAwcFabMenuItemElement, ev: AwcFabMenuItemCustomEvent<HTMLAwcFabMenuItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdFabMenuItemElementEventMap>(type: K, listener: (this: HTMLMdFabMenuItemElement, ev: MdFabMenuItemCustomEvent<HTMLMdFabMenuItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcFabMenuItemElementEventMap>(type: K, listener: (this: HTMLAwcFabMenuItemElement, ev: AwcFabMenuItemCustomEvent<HTMLAwcFabMenuItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdFabMenuItemElement: {
-        prototype: HTMLMdFabMenuItemElement;
-        new (): HTMLMdFabMenuItemElement;
+    var HTMLAwcFabMenuItemElement: {
+        prototype: HTMLAwcFabMenuItemElement;
+        new (): HTMLAwcFabMenuItemElement;
     };
-    interface HTMLMdIconButtonElementEventMap {
+    interface HTMLAwcIconButtonElementEventMap {
         "mdClick": { selected: boolean };
     }
-    interface HTMLMdIconButtonElement extends Components.MdIconButton, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdIconButtonElementEventMap>(type: K, listener: (this: HTMLMdIconButtonElement, ev: MdIconButtonCustomEvent<HTMLMdIconButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcIconButtonElement extends Components.AwcIconButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcIconButtonElementEventMap>(type: K, listener: (this: HTMLAwcIconButtonElement, ev: AwcIconButtonCustomEvent<HTMLAwcIconButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdIconButtonElementEventMap>(type: K, listener: (this: HTMLMdIconButtonElement, ev: MdIconButtonCustomEvent<HTMLMdIconButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcIconButtonElementEventMap>(type: K, listener: (this: HTMLAwcIconButtonElement, ev: AwcIconButtonCustomEvent<HTMLAwcIconButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdIconButtonElement: {
-        prototype: HTMLMdIconButtonElement;
-        new (): HTMLMdIconButtonElement;
+    var HTMLAwcIconButtonElement: {
+        prototype: HTMLAwcIconButtonElement;
+        new (): HTMLAwcIconButtonElement;
     };
-    interface HTMLMdLineChartElementEventMap {
+    interface HTMLAwcLineChartElementEventMap {
         "mdMarkerClick": MdChartClickDetail<MdChartXYSeries>;
         "mdLineClick": MdChartClickDetail<MdChartXYSeries>;
         "mdAreaClick": MdChartClickDetail<MdChartXYSeries>;
@@ -8434,7 +8434,7 @@ declare global {
         "mdZoom": { startIndex: number; endIndex: number; reset: boolean };
     }
     /**
-     * md-line-chart — Material Design 3 line chart rendered by the
+     * awc-line-chart — Material Design 3 line chart rendered by the
      * in-house chart engine (Canvas2D + a DOM text overlay). No
      * ECharts.
      * Pattern parity with MUI X Charts:
@@ -8453,47 +8453,47 @@ declare global {
      *   • a11y: role="figure" + screen-reader-only data table
      *   • fully responsive via ResizeObserver
      */
-    interface HTMLMdLineChartElement extends Components.MdLineChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdLineChartElementEventMap>(type: K, listener: (this: HTMLMdLineChartElement, ev: MdLineChartCustomEvent<HTMLMdLineChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcLineChartElement extends Components.AwcLineChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcLineChartElementEventMap>(type: K, listener: (this: HTMLAwcLineChartElement, ev: AwcLineChartCustomEvent<HTMLAwcLineChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdLineChartElementEventMap>(type: K, listener: (this: HTMLMdLineChartElement, ev: MdLineChartCustomEvent<HTMLMdLineChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcLineChartElementEventMap>(type: K, listener: (this: HTMLAwcLineChartElement, ev: AwcLineChartCustomEvent<HTMLAwcLineChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdLineChartElement: {
-        prototype: HTMLMdLineChartElement;
-        new (): HTMLMdLineChartElement;
+    var HTMLAwcLineChartElement: {
+        prototype: HTMLAwcLineChartElement;
+        new (): HTMLAwcLineChartElement;
     };
-    interface HTMLMdListElementEventMap {
+    interface HTMLAwcListElementEventMap {
         "mdSelect": MdListSelectDetail;
-        "mdActivate": { index: number; item: HTMLMdListItemElement };
+        "mdActivate": { index: number; item: HTMLAwcListItemElement };
         "mdReorder": { from: number; to: number; order: number[] };
     }
-    interface HTMLMdListElement extends Components.MdList, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdListElementEventMap>(type: K, listener: (this: HTMLMdListElement, ev: MdListCustomEvent<HTMLMdListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcListElement extends Components.AwcList, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcListElementEventMap>(type: K, listener: (this: HTMLAwcListElement, ev: AwcListCustomEvent<HTMLAwcListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdListElementEventMap>(type: K, listener: (this: HTMLMdListElement, ev: MdListCustomEvent<HTMLMdListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcListElementEventMap>(type: K, listener: (this: HTMLAwcListElement, ev: AwcListCustomEvent<HTMLAwcListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdListElement: {
-        prototype: HTMLMdListElement;
-        new (): HTMLMdListElement;
+    var HTMLAwcListElement: {
+        prototype: HTMLAwcListElement;
+        new (): HTMLAwcListElement;
     };
-    interface HTMLMdListItemElementEventMap {
+    interface HTMLAwcListItemElementEventMap {
         "mdClick": { item: HTMLElement };
         "mdItemClick": { index: number; selected: boolean };
         "mdItemSelect": {
     index: number;
     value: string;
     selected: boolean;
-    item: HTMLMdListItemElement;
+    item: HTMLAwcListItemElement;
   };
         "mdRequestActivation": void;
         "mdItemRequestReorder": {
@@ -8502,69 +8502,69 @@ declare global {
   };
         "mdExpand": MdListItemExpandDetail;
     }
-    interface HTMLMdListItemElement extends Components.MdListItem, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdListItemElementEventMap>(type: K, listener: (this: HTMLMdListItemElement, ev: MdListItemCustomEvent<HTMLMdListItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcListItemElement extends Components.AwcListItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcListItemElementEventMap>(type: K, listener: (this: HTMLAwcListItemElement, ev: AwcListItemCustomEvent<HTMLAwcListItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdListItemElementEventMap>(type: K, listener: (this: HTMLMdListItemElement, ev: MdListItemCustomEvent<HTMLMdListItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcListItemElementEventMap>(type: K, listener: (this: HTMLAwcListItemElement, ev: AwcListItemCustomEvent<HTMLAwcListItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdListItemElement: {
-        prototype: HTMLMdListItemElement;
-        new (): HTMLMdListItemElement;
+    var HTMLAwcListItemElement: {
+        prototype: HTMLAwcListItemElement;
+        new (): HTMLAwcListItemElement;
     };
-    interface HTMLMdLoadingIndicatorElement extends Components.MdLoadingIndicator, HTMLStencilElement {
+    interface HTMLAwcLoadingIndicatorElement extends Components.AwcLoadingIndicator, HTMLStencilElement {
     }
-    var HTMLMdLoadingIndicatorElement: {
-        prototype: HTMLMdLoadingIndicatorElement;
-        new (): HTMLMdLoadingIndicatorElement;
+    var HTMLAwcLoadingIndicatorElement: {
+        prototype: HTMLAwcLoadingIndicatorElement;
+        new (): HTMLAwcLoadingIndicatorElement;
     };
-    interface HTMLMdMenuElementEventMap {
+    interface HTMLAwcMenuElementEventMap {
         "mdOpen": void;
         "mdClose": void;
     }
-    interface HTMLMdMenuElement extends Components.MdMenu, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdMenuElementEventMap>(type: K, listener: (this: HTMLMdMenuElement, ev: MdMenuCustomEvent<HTMLMdMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcMenuElement extends Components.AwcMenu, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcMenuElementEventMap>(type: K, listener: (this: HTMLAwcMenuElement, ev: AwcMenuCustomEvent<HTMLAwcMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdMenuElementEventMap>(type: K, listener: (this: HTMLMdMenuElement, ev: MdMenuCustomEvent<HTMLMdMenuElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcMenuElementEventMap>(type: K, listener: (this: HTMLAwcMenuElement, ev: AwcMenuCustomEvent<HTMLAwcMenuElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdMenuElement: {
-        prototype: HTMLMdMenuElement;
-        new (): HTMLMdMenuElement;
+    var HTMLAwcMenuElement: {
+        prototype: HTMLAwcMenuElement;
+        new (): HTMLAwcMenuElement;
     };
-    interface HTMLMdMenuItemElementEventMap {
+    interface HTMLAwcMenuItemElementEventMap {
         "mdClick": void;
     }
-    interface HTMLMdMenuItemElement extends Components.MdMenuItem, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdMenuItemElementEventMap>(type: K, listener: (this: HTMLMdMenuItemElement, ev: MdMenuItemCustomEvent<HTMLMdMenuItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcMenuItemElement extends Components.AwcMenuItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcMenuItemElementEventMap>(type: K, listener: (this: HTMLAwcMenuItemElement, ev: AwcMenuItemCustomEvent<HTMLAwcMenuItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdMenuItemElementEventMap>(type: K, listener: (this: HTMLMdMenuItemElement, ev: MdMenuItemCustomEvent<HTMLMdMenuItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcMenuItemElementEventMap>(type: K, listener: (this: HTMLAwcMenuItemElement, ev: AwcMenuItemCustomEvent<HTMLAwcMenuItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdMenuItemElement: {
-        prototype: HTMLMdMenuItemElement;
-        new (): HTMLMdMenuItemElement;
+    var HTMLAwcMenuItemElement: {
+        prototype: HTMLAwcMenuItemElement;
+        new (): HTMLAwcMenuItemElement;
     };
-    interface HTMLMdMenuItemGroupElement extends Components.MdMenuItemGroup, HTMLStencilElement {
+    interface HTMLAwcMenuItemGroupElement extends Components.AwcMenuItemGroup, HTMLStencilElement {
     }
-    var HTMLMdMenuItemGroupElement: {
-        prototype: HTMLMdMenuItemGroupElement;
-        new (): HTMLMdMenuItemGroupElement;
+    var HTMLAwcMenuItemGroupElement: {
+        prototype: HTMLAwcMenuItemGroupElement;
+        new (): HTMLAwcMenuItemGroupElement;
     };
     /**
-     * md-meter — a read-only graphical display of a numeric value within a known
+     * awc-meter — a read-only graphical display of a numeric value within a known
      * range (storage used, quota, password strength, battery level).
      * The semantics live on the HOST: `role="meter"` with the full ARIA value
      * contract, a purely presentational track + indicator inside the shadow root
@@ -8582,13 +8582,13 @@ declare global {
      * middle and the label beneath. The ARIA lives on the host either way, so the
      * shape is presentational and swapping it changes nothing for a screen reader.
      */
-    interface HTMLMdMeterElement extends Components.MdMeter, HTMLStencilElement {
+    interface HTMLAwcMeterElement extends Components.AwcMeter, HTMLStencilElement {
     }
-    var HTMLMdMeterElement: {
-        prototype: HTMLMdMeterElement;
-        new (): HTMLMdMeterElement;
+    var HTMLAwcMeterElement: {
+        prototype: HTMLAwcMeterElement;
+        new (): HTMLAwcMeterElement;
     };
-    interface HTMLMdMultiSelectElementEventMap {
+    interface HTMLAwcMultiSelectElementEventMap {
         "mdChange": string[];
         "mdOpen": void;
         "mdClose": void;
@@ -8601,36 +8601,36 @@ declare global {
   };
     }
     /**
-     * `md-multi-select` — Material Design 3 multi-value dropdown.
-     * Shares its internals with `md-select`: an `md-text-field` trigger and an
-     * `md-menu` option surface. Options come from slotted `<md-select-option>`
+     * `awc-multi-select` — Material Design 3 multi-value dropdown.
+     * Shares its internals with `awc-select`: an `awc-text-field` trigger and an
+     * `awc-menu` option surface. Options come from slotted `<awc-select-option>`
      * children (primary API) or the programmatic `options` array. Each becomes a
-     * `type="checkbox"` `md-menu-item` so several can be selected at once, and the
+     * `type="checkbox"` `awc-menu-item` so several can be selected at once, and the
      * menu uses `keep-open` so multiple toggles don't dismiss it.
      * Selected values render in the trigger as removable chips (`display-mode="chips"`),
      * a "{n} selected" count, or comma-joined text.
      */
-    interface HTMLMdMultiSelectElement extends Components.MdMultiSelect, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdMultiSelectElementEventMap>(type: K, listener: (this: HTMLMdMultiSelectElement, ev: MdMultiSelectCustomEvent<HTMLMdMultiSelectElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcMultiSelectElement extends Components.AwcMultiSelect, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcMultiSelectElementEventMap>(type: K, listener: (this: HTMLAwcMultiSelectElement, ev: AwcMultiSelectCustomEvent<HTMLAwcMultiSelectElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdMultiSelectElementEventMap>(type: K, listener: (this: HTMLMdMultiSelectElement, ev: MdMultiSelectCustomEvent<HTMLMdMultiSelectElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcMultiSelectElementEventMap>(type: K, listener: (this: HTMLAwcMultiSelectElement, ev: AwcMultiSelectCustomEvent<HTMLAwcMultiSelectElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdMultiSelectElement: {
-        prototype: HTMLMdMultiSelectElement;
-        new (): HTMLMdMultiSelectElement;
+    var HTMLAwcMultiSelectElement: {
+        prototype: HTMLAwcMultiSelectElement;
+        new (): HTMLAwcMultiSelectElement;
     };
-    interface HTMLMdNavigationBarElementEventMap {
+    interface HTMLAwcNavigationBarElementEventMap {
         "mdChange": { index: number; previousIndex: number };
     }
     /**
-     * `md-navigation-bar` — Material Design 3 navigation bar.
+     * `awc-navigation-bar` — Material Design 3 navigation bar.
      * A bottom-anchored row of 3–5 top-level destinations, optimized for
-     * compact-width screens (mobile). Each destination is an `<md-navigation-tab>`
+     * compact-width screens (mobile). Each destination is an `<awc-navigation-tab>`
      * child; the bar orchestrates selection, label visibility, keyboard
      * navigation (roving tabindex + arrow keys), and emits change events.
      * References:
@@ -8639,21 +8639,21 @@ declare global {
      *   - {@link https://m3.material.io/components/navigation-bar/guidelines Guidelines}
      *   - {@link https://m3.material.io/components/navigation-bar/accessibility Accessibility}
      */
-    interface HTMLMdNavigationBarElement extends Components.MdNavigationBar, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdNavigationBarElementEventMap>(type: K, listener: (this: HTMLMdNavigationBarElement, ev: MdNavigationBarCustomEvent<HTMLMdNavigationBarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcNavigationBarElement extends Components.AwcNavigationBar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcNavigationBarElementEventMap>(type: K, listener: (this: HTMLAwcNavigationBarElement, ev: AwcNavigationBarCustomEvent<HTMLAwcNavigationBarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdNavigationBarElementEventMap>(type: K, listener: (this: HTMLMdNavigationBarElement, ev: MdNavigationBarCustomEvent<HTMLMdNavigationBarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcNavigationBarElementEventMap>(type: K, listener: (this: HTMLAwcNavigationBarElement, ev: AwcNavigationBarCustomEvent<HTMLAwcNavigationBarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdNavigationBarElement: {
-        prototype: HTMLMdNavigationBarElement;
-        new (): HTMLMdNavigationBarElement;
+    var HTMLAwcNavigationBarElement: {
+        prototype: HTMLAwcNavigationBarElement;
+        new (): HTMLAwcNavigationBarElement;
     };
-    interface HTMLMdNavigationRailElementEventMap {
+    interface HTMLAwcNavigationRailElementEventMap {
         "mdTabChange": { index: number; value: string };
         "mdExpand": void;
         "mdCollapse": void;
@@ -8669,27 +8669,27 @@ declare global {
      *   - https://m3.material.io/components/navigation-rail/guidelines
      *   - https://m3.material.io/components/navigation-rail/accessibility
      */
-    interface HTMLMdNavigationRailElement extends Components.MdNavigationRail, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdNavigationRailElementEventMap>(type: K, listener: (this: HTMLMdNavigationRailElement, ev: MdNavigationRailCustomEvent<HTMLMdNavigationRailElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcNavigationRailElement extends Components.AwcNavigationRail, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcNavigationRailElementEventMap>(type: K, listener: (this: HTMLAwcNavigationRailElement, ev: AwcNavigationRailCustomEvent<HTMLAwcNavigationRailElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdNavigationRailElementEventMap>(type: K, listener: (this: HTMLMdNavigationRailElement, ev: MdNavigationRailCustomEvent<HTMLMdNavigationRailElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcNavigationRailElementEventMap>(type: K, listener: (this: HTMLAwcNavigationRailElement, ev: AwcNavigationRailCustomEvent<HTMLAwcNavigationRailElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdNavigationRailElement: {
-        prototype: HTMLMdNavigationRailElement;
-        new (): HTMLMdNavigationRailElement;
+    var HTMLAwcNavigationRailElement: {
+        prototype: HTMLAwcNavigationRailElement;
+        new (): HTMLAwcNavigationRailElement;
     };
-    interface HTMLMdNavigationRailTabElementEventMap {
+    interface HTMLAwcNavigationRailTabElementEventMap {
         "mdTabClick": { value: string };
         "mdSubmenuToggle": { open: boolean };
     }
     /**
      * Material Design 3 — Navigation Rail Destination (Tab)
-     * A single destination within a `<md-navigation-rail>`. Renders the MD3
+     * A single destination within a `<awc-navigation-rail>`. Renders the MD3
      * active-indicator pill (56×32) around the icon, with an optional label
      * underneath (or inline when the parent rail is expanded). Supports badges,
      * disabled state, link mode (`href`) and slotted custom icons.
@@ -8698,25 +8698,25 @@ declare global {
      *   - https://m3.material.io/components/navigation-rail/guidelines
      *   - https://m3.material.io/components/navigation-rail/accessibility
      */
-    interface HTMLMdNavigationRailTabElement extends Components.MdNavigationRailTab, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdNavigationRailTabElementEventMap>(type: K, listener: (this: HTMLMdNavigationRailTabElement, ev: MdNavigationRailTabCustomEvent<HTMLMdNavigationRailTabElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcNavigationRailTabElement extends Components.AwcNavigationRailTab, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcNavigationRailTabElementEventMap>(type: K, listener: (this: HTMLAwcNavigationRailTabElement, ev: AwcNavigationRailTabCustomEvent<HTMLAwcNavigationRailTabElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdNavigationRailTabElementEventMap>(type: K, listener: (this: HTMLMdNavigationRailTabElement, ev: MdNavigationRailTabCustomEvent<HTMLMdNavigationRailTabElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcNavigationRailTabElementEventMap>(type: K, listener: (this: HTMLAwcNavigationRailTabElement, ev: AwcNavigationRailTabCustomEvent<HTMLAwcNavigationRailTabElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdNavigationRailTabElement: {
-        prototype: HTMLMdNavigationRailTabElement;
-        new (): HTMLMdNavigationRailTabElement;
+    var HTMLAwcNavigationRailTabElement: {
+        prototype: HTMLAwcNavigationRailTabElement;
+        new (): HTMLAwcNavigationRailTabElement;
     };
-    interface HTMLMdNavigationTabElementEventMap {
+    interface HTMLAwcNavigationTabElementEventMap {
         "mdTabClick": { index: number };
     }
     /**
-     * `md-navigation-tab` — a single destination inside `md-navigation-bar`.
+     * `awc-navigation-tab` — a single destination inside `awc-navigation-bar`.
      * Renders an icon, an optional label, and an optional badge. Selecting
      * the tab swaps the icon to a filled variant (per M3 spec) and reveals
      * an "active indicator" pill behind the icon.
@@ -8724,21 +8724,21 @@ declare global {
      *   - {@link https://m3.material.io/components/navigation-bar/specs Specs}
      *   - {@link https://m3.material.io/components/navigation-bar/accessibility Accessibility}
      */
-    interface HTMLMdNavigationTabElement extends Components.MdNavigationTab, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdNavigationTabElementEventMap>(type: K, listener: (this: HTMLMdNavigationTabElement, ev: MdNavigationTabCustomEvent<HTMLMdNavigationTabElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcNavigationTabElement extends Components.AwcNavigationTab, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcNavigationTabElementEventMap>(type: K, listener: (this: HTMLAwcNavigationTabElement, ev: AwcNavigationTabCustomEvent<HTMLAwcNavigationTabElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdNavigationTabElementEventMap>(type: K, listener: (this: HTMLMdNavigationTabElement, ev: MdNavigationTabCustomEvent<HTMLMdNavigationTabElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcNavigationTabElementEventMap>(type: K, listener: (this: HTMLAwcNavigationTabElement, ev: AwcNavigationTabCustomEvent<HTMLAwcNavigationTabElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdNavigationTabElement: {
-        prototype: HTMLMdNavigationTabElement;
-        new (): HTMLMdNavigationTabElement;
+    var HTMLAwcNavigationTabElement: {
+        prototype: HTMLAwcNavigationTabElement;
+        new (): HTMLAwcNavigationTabElement;
     };
-    interface HTMLMdNumberFieldElementEventMap {
+    interface HTMLAwcNumberFieldElementEventMap {
         "mdInput": MdNumberFieldChangeDetail;
         "mdChange": MdNumberFieldChangeDetail;
         "mdValidityChange": {
@@ -8748,7 +8748,7 @@ declare global {
   };
     }
     /**
-     * `md-number-field` — Material Design 3 number input: an `md-text-field`
+     * `awc-number-field` — Material Design 3 number input: an `awc-text-field`
      * with locale-aware `Intl.NumberFormat` display, arrow-key / stepper-button /
      * wheel stepping, and native form participation.
      * Behavior contract:
@@ -8771,26 +8771,26 @@ declare global {
      * scope: a niche gesture built on pointer lock, whose behaviour is unreliable
      * in Safari. `allow-wheel-scrub` covers the "nudge without typing" case.
      */
-    interface HTMLMdNumberFieldElement extends Components.MdNumberField, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdNumberFieldElementEventMap>(type: K, listener: (this: HTMLMdNumberFieldElement, ev: MdNumberFieldCustomEvent<HTMLMdNumberFieldElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcNumberFieldElement extends Components.AwcNumberField, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcNumberFieldElementEventMap>(type: K, listener: (this: HTMLAwcNumberFieldElement, ev: AwcNumberFieldCustomEvent<HTMLAwcNumberFieldElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdNumberFieldElementEventMap>(type: K, listener: (this: HTMLMdNumberFieldElement, ev: MdNumberFieldCustomEvent<HTMLMdNumberFieldElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcNumberFieldElementEventMap>(type: K, listener: (this: HTMLAwcNumberFieldElement, ev: AwcNumberFieldCustomEvent<HTMLAwcNumberFieldElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdNumberFieldElement: {
-        prototype: HTMLMdNumberFieldElement;
-        new (): HTMLMdNumberFieldElement;
+    var HTMLAwcNumberFieldElement: {
+        prototype: HTMLAwcNumberFieldElement;
+        new (): HTMLAwcNumberFieldElement;
     };
-    interface HTMLMdOrganizationChartElementEventMap {
+    interface HTMLAwcOrganizationChartElementEventMap {
         "mdSelectionChange": OrgChartSelectionChangeDetail;
         "mdNodeToggle": OrgChartToggleDetail;
     }
     /**
-     * `md-organization-chart` — Material Design 3 Expressive organization chart.
+     * `awc-organization-chart` — Material Design 3 Expressive organization chart.
      * Visualises hierarchical org data as a top-down tree of avatar cards joined
      * by connector lines. Data-driven (`nodes`), with collapsible subtrees,
      * optional single/multiple selection, and the full WAI-ARIA **tree** pattern
@@ -8800,30 +8800,30 @@ declare global {
      * swaps the horizontal arrow keys); every affordance label is a prop for
      * localisation.
      * ```html
-     * <md-organization-chart selection-mode="single"></md-organization-chart>
+     * <awc-organization-chart selection-mode="single"></awc-organization-chart>
      * <script>
-     *   document.querySelector('md-organization-chart').nodes = [{
+     *   document.querySelector('awc-organization-chart').nodes = [{
      *     id: 'ceo', name: 'Amy Elsner', title: 'Founder & CEO',
      *     children: [{ id: 'prod', name: 'Asiya Javayant', title: 'Product Lead' }],
      *   }];
      * </script>
      * ```
      */
-    interface HTMLMdOrganizationChartElement extends Components.MdOrganizationChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdOrganizationChartElementEventMap>(type: K, listener: (this: HTMLMdOrganizationChartElement, ev: MdOrganizationChartCustomEvent<HTMLMdOrganizationChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcOrganizationChartElement extends Components.AwcOrganizationChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcOrganizationChartElementEventMap>(type: K, listener: (this: HTMLAwcOrganizationChartElement, ev: AwcOrganizationChartCustomEvent<HTMLAwcOrganizationChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdOrganizationChartElementEventMap>(type: K, listener: (this: HTMLMdOrganizationChartElement, ev: MdOrganizationChartCustomEvent<HTMLMdOrganizationChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcOrganizationChartElementEventMap>(type: K, listener: (this: HTMLAwcOrganizationChartElement, ev: AwcOrganizationChartCustomEvent<HTMLAwcOrganizationChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdOrganizationChartElement: {
-        prototype: HTMLMdOrganizationChartElement;
-        new (): HTMLMdOrganizationChartElement;
+    var HTMLAwcOrganizationChartElement: {
+        prototype: HTMLAwcOrganizationChartElement;
+        new (): HTMLAwcOrganizationChartElement;
     };
-    interface HTMLMdOtpFieldElementEventMap {
+    interface HTMLAwcOtpFieldElementEventMap {
         "mdInput": string;
         "mdChange": string;
         "mdComplete": MdOtpFieldCompleteDetail;
@@ -8831,7 +8831,7 @@ declare global {
         "mdValidityChange": MdOtpFieldValidityDetail;
     }
     /**
-     * `md-otp-field` — Material Design 3 one-time-code field.
+     * `awc-otp-field` — Material Design 3 one-time-code field.
      * Renders `length` real `<input>` cells in its own shadow root (it OWNS its
      * inputs, so every cell carries full ARIA), pipes all entry — typing, paste,
      * SMS autofill — through one sanitizing pipeline (strip whitespace →
@@ -8845,66 +8845,66 @@ declare global {
      * from plain HTML and survives SSR — an element attribute cannot carry a
      * function.
      */
-    interface HTMLMdOtpFieldElement extends Components.MdOtpField, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdOtpFieldElementEventMap>(type: K, listener: (this: HTMLMdOtpFieldElement, ev: MdOtpFieldCustomEvent<HTMLMdOtpFieldElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcOtpFieldElement extends Components.AwcOtpField, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcOtpFieldElementEventMap>(type: K, listener: (this: HTMLAwcOtpFieldElement, ev: AwcOtpFieldCustomEvent<HTMLAwcOtpFieldElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdOtpFieldElementEventMap>(type: K, listener: (this: HTMLMdOtpFieldElement, ev: MdOtpFieldCustomEvent<HTMLMdOtpFieldElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcOtpFieldElementEventMap>(type: K, listener: (this: HTMLAwcOtpFieldElement, ev: AwcOtpFieldCustomEvent<HTMLAwcOtpFieldElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdOtpFieldElement: {
-        prototype: HTMLMdOtpFieldElement;
-        new (): HTMLMdOtpFieldElement;
+    var HTMLAwcOtpFieldElement: {
+        prototype: HTMLAwcOtpFieldElement;
+        new (): HTMLAwcOtpFieldElement;
     };
-    interface HTMLMdPieChartElementEventMap {
+    interface HTMLAwcPieChartElementEventMap {
         "mdSliceClick": MdChartClickDetail<MdPieDatum>;
         "mdLegendClick": { dataIndex: number; selected: boolean };
         "mdReady": void;
     }
-    interface HTMLMdPieChartElement extends Components.MdPieChart, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdPieChartElementEventMap>(type: K, listener: (this: HTMLMdPieChartElement, ev: MdPieChartCustomEvent<HTMLMdPieChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcPieChartElement extends Components.AwcPieChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcPieChartElementEventMap>(type: K, listener: (this: HTMLAwcPieChartElement, ev: AwcPieChartCustomEvent<HTMLAwcPieChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdPieChartElementEventMap>(type: K, listener: (this: HTMLMdPieChartElement, ev: MdPieChartCustomEvent<HTMLMdPieChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcPieChartElementEventMap>(type: K, listener: (this: HTMLAwcPieChartElement, ev: AwcPieChartCustomEvent<HTMLAwcPieChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdPieChartElement: {
-        prototype: HTMLMdPieChartElement;
-        new (): HTMLMdPieChartElement;
+    var HTMLAwcPieChartElement: {
+        prototype: HTMLAwcPieChartElement;
+        new (): HTMLAwcPieChartElement;
     };
     /**
      * Nonvisual pie datum. Direct default-slot slices override the parent's data array.
      */
-    interface HTMLMdPieSliceElement extends Components.MdPieSlice, HTMLStencilElement {
+    interface HTMLAwcPieSliceElement extends Components.AwcPieSlice, HTMLStencilElement {
     }
-    var HTMLMdPieSliceElement: {
-        prototype: HTMLMdPieSliceElement;
-        new (): HTMLMdPieSliceElement;
+    var HTMLAwcPieSliceElement: {
+        prototype: HTMLAwcPieSliceElement;
+        new (): HTMLAwcPieSliceElement;
     };
-    interface HTMLMdProgressIndicatorElementEventMap {
+    interface HTMLAwcProgressIndicatorElementEventMap {
         "mdComplete": void;
     }
-    interface HTMLMdProgressIndicatorElement extends Components.MdProgressIndicator, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdProgressIndicatorElementEventMap>(type: K, listener: (this: HTMLMdProgressIndicatorElement, ev: MdProgressIndicatorCustomEvent<HTMLMdProgressIndicatorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcProgressIndicatorElement extends Components.AwcProgressIndicator, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcProgressIndicatorElementEventMap>(type: K, listener: (this: HTMLAwcProgressIndicatorElement, ev: AwcProgressIndicatorCustomEvent<HTMLAwcProgressIndicatorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdProgressIndicatorElementEventMap>(type: K, listener: (this: HTMLMdProgressIndicatorElement, ev: MdProgressIndicatorCustomEvent<HTMLMdProgressIndicatorElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcProgressIndicatorElementEventMap>(type: K, listener: (this: HTMLAwcProgressIndicatorElement, ev: AwcProgressIndicatorCustomEvent<HTMLAwcProgressIndicatorElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdProgressIndicatorElement: {
-        prototype: HTMLMdProgressIndicatorElement;
-        new (): HTMLMdProgressIndicatorElement;
+    var HTMLAwcProgressIndicatorElement: {
+        prototype: HTMLAwcProgressIndicatorElement;
+        new (): HTMLAwcProgressIndicatorElement;
     };
-    interface HTMLMdRadioElementEventMap {
+    interface HTMLAwcRadioElementEventMap {
         "mdChange": { checked: boolean; value: string };
         "mdFocus": void;
         "mdBlur": void;
@@ -8914,26 +8914,26 @@ declare global {
     flags: Record<string, boolean>;
   };
     }
-    interface HTMLMdRadioElement extends Components.MdRadio, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdRadioElementEventMap>(type: K, listener: (this: HTMLMdRadioElement, ev: MdRadioCustomEvent<HTMLMdRadioElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcRadioElement extends Components.AwcRadio, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcRadioElementEventMap>(type: K, listener: (this: HTMLAwcRadioElement, ev: AwcRadioCustomEvent<HTMLAwcRadioElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdRadioElementEventMap>(type: K, listener: (this: HTMLMdRadioElement, ev: MdRadioCustomEvent<HTMLMdRadioElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcRadioElementEventMap>(type: K, listener: (this: HTMLAwcRadioElement, ev: AwcRadioCustomEvent<HTMLAwcRadioElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdRadioElement: {
-        prototype: HTMLMdRadioElement;
-        new (): HTMLMdRadioElement;
+    var HTMLAwcRadioElement: {
+        prototype: HTMLAwcRadioElement;
+        new (): HTMLAwcRadioElement;
     };
-    interface HTMLMdRatingElementEventMap {
+    interface HTMLAwcRatingElementEventMap {
         "mdHover": number | null;
         "mdChange": number;
     }
     /**
-     * `md-rating` — Material Design 3 Expressive Rating control.
+     * `awc-rating` — Material Design 3 Expressive Rating control.
      * A star-rating input: configurable max, half-step precision, custom icons
      * (Material Symbols glyphs OR slotted SVG/HTML), per-value icons
      * (filled / empty), hover preview, read-only and disabled modes,
@@ -8943,27 +8943,27 @@ declare global {
      * underlying ARIA pattern is a slider so screen readers announce the
      * value as a continuous range.
      */
-    interface HTMLMdRatingElement extends Components.MdRating, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdRatingElementEventMap>(type: K, listener: (this: HTMLMdRatingElement, ev: MdRatingCustomEvent<HTMLMdRatingElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcRatingElement extends Components.AwcRating, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcRatingElementEventMap>(type: K, listener: (this: HTMLAwcRatingElement, ev: AwcRatingCustomEvent<HTMLAwcRatingElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdRatingElementEventMap>(type: K, listener: (this: HTMLMdRatingElement, ev: MdRatingCustomEvent<HTMLMdRatingElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcRatingElementEventMap>(type: K, listener: (this: HTMLAwcRatingElement, ev: AwcRatingCustomEvent<HTMLAwcRatingElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdRatingElement: {
-        prototype: HTMLMdRatingElement;
-        new (): HTMLMdRatingElement;
+    var HTMLAwcRatingElement: {
+        prototype: HTMLAwcRatingElement;
+        new (): HTMLAwcRatingElement;
     };
-    interface HTMLMdRippleElement extends Components.MdRipple, HTMLStencilElement {
+    interface HTMLAwcRippleElement extends Components.AwcRipple, HTMLStencilElement {
     }
-    var HTMLMdRippleElement: {
-        prototype: HTMLMdRippleElement;
-        new (): HTMLMdRippleElement;
+    var HTMLAwcRippleElement: {
+        prototype: HTMLAwcRippleElement;
+        new (): HTMLAwcRippleElement;
     };
-    interface HTMLMdSearchElementEventMap {
+    interface HTMLAwcSearchElementEventMap {
         "mdInput": { value: string };
         "mdSearch": { value: string };
         "mdSubmit": { value: string };
@@ -8988,55 +8988,55 @@ declare global {
      * the work, and the input keeps a stable identity throughout the open/close
      * lifecycle.
      */
-    interface HTMLMdSearchElement extends Components.MdSearch, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdSearchElementEventMap>(type: K, listener: (this: HTMLMdSearchElement, ev: MdSearchCustomEvent<HTMLMdSearchElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcSearchElement extends Components.AwcSearch, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcSearchElementEventMap>(type: K, listener: (this: HTMLAwcSearchElement, ev: AwcSearchCustomEvent<HTMLAwcSearchElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdSearchElementEventMap>(type: K, listener: (this: HTMLMdSearchElement, ev: MdSearchCustomEvent<HTMLMdSearchElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcSearchElementEventMap>(type: K, listener: (this: HTMLAwcSearchElement, ev: AwcSearchCustomEvent<HTMLAwcSearchElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdSearchElement: {
-        prototype: HTMLMdSearchElement;
-        new (): HTMLMdSearchElement;
+    var HTMLAwcSearchElement: {
+        prototype: HTMLAwcSearchElement;
+        new (): HTMLAwcSearchElement;
     };
-    interface HTMLMdSegmentedButtonElementEventMap {
+    interface HTMLAwcSegmentedButtonElementEventMap {
         "mdSegmentClick": { value: string; selected: boolean };
     }
-    interface HTMLMdSegmentedButtonElement extends Components.MdSegmentedButton, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdSegmentedButtonElementEventMap>(type: K, listener: (this: HTMLMdSegmentedButtonElement, ev: MdSegmentedButtonCustomEvent<HTMLMdSegmentedButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcSegmentedButtonElement extends Components.AwcSegmentedButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcSegmentedButtonElementEventMap>(type: K, listener: (this: HTMLAwcSegmentedButtonElement, ev: AwcSegmentedButtonCustomEvent<HTMLAwcSegmentedButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdSegmentedButtonElementEventMap>(type: K, listener: (this: HTMLMdSegmentedButtonElement, ev: MdSegmentedButtonCustomEvent<HTMLMdSegmentedButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcSegmentedButtonElementEventMap>(type: K, listener: (this: HTMLAwcSegmentedButtonElement, ev: AwcSegmentedButtonCustomEvent<HTMLAwcSegmentedButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdSegmentedButtonElement: {
-        prototype: HTMLMdSegmentedButtonElement;
-        new (): HTMLMdSegmentedButtonElement;
+    var HTMLAwcSegmentedButtonElement: {
+        prototype: HTMLAwcSegmentedButtonElement;
+        new (): HTMLAwcSegmentedButtonElement;
     };
-    interface HTMLMdSegmentedButtonSetElementEventMap {
+    interface HTMLAwcSegmentedButtonSetElementEventMap {
         "mdChange": string[];
     }
-    interface HTMLMdSegmentedButtonSetElement extends Components.MdSegmentedButtonSet, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdSegmentedButtonSetElementEventMap>(type: K, listener: (this: HTMLMdSegmentedButtonSetElement, ev: MdSegmentedButtonSetCustomEvent<HTMLMdSegmentedButtonSetElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcSegmentedButtonSetElement extends Components.AwcSegmentedButtonSet, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcSegmentedButtonSetElementEventMap>(type: K, listener: (this: HTMLAwcSegmentedButtonSetElement, ev: AwcSegmentedButtonSetCustomEvent<HTMLAwcSegmentedButtonSetElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdSegmentedButtonSetElementEventMap>(type: K, listener: (this: HTMLMdSegmentedButtonSetElement, ev: MdSegmentedButtonSetCustomEvent<HTMLMdSegmentedButtonSetElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcSegmentedButtonSetElementEventMap>(type: K, listener: (this: HTMLAwcSegmentedButtonSetElement, ev: AwcSegmentedButtonSetCustomEvent<HTMLAwcSegmentedButtonSetElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdSegmentedButtonSetElement: {
-        prototype: HTMLMdSegmentedButtonSetElement;
-        new (): HTMLMdSegmentedButtonSetElement;
+    var HTMLAwcSegmentedButtonSetElement: {
+        prototype: HTMLAwcSegmentedButtonSetElement;
+        new (): HTMLAwcSegmentedButtonSetElement;
     };
-    interface HTMLMdSelectElementEventMap {
+    interface HTMLAwcSelectElementEventMap {
         "mdChange": string;
         "mdOpen": void;
         "mdClose": void;
@@ -9047,68 +9047,68 @@ declare global {
   };
     }
     /**
-     * `md-select` — Material Design 3 single-select dropdown.
+     * `awc-select` — Material Design 3 single-select dropdown.
      * Composes the library's own primitives instead of re-implementing them:
-     *   - `md-text-field` is the trigger surface, so the picker inherits the
+     *   - `awc-text-field` is the trigger surface, so the picker inherits the
      *     full filled/outlined visuals, density scale, floating label, error
      *     state, supporting text, and focus ring of every other input. It is
      *     `readonly` (not editable) and `appear-focused` while the menu is open
      *     so the field + menu read as one connected control.
-     *   - `md-menu` is the option surface, so the picker inherits open/close
+     *   - `awc-menu` is the option surface, so the picker inherits open/close
      *     motion, viewport-aware positioning, single-open coordination, roving
      *     tabindex, type-ahead, and Escape/Home/End — for free.
-     * Options are authored either declaratively as slotted `<md-select-option>`
+     * Options are authored either declaratively as slotted `<awc-select-option>`
      * children (primary API) or via the programmatic `options` array. Each
-     * becomes a `type="radio"` `md-menu-item` so only one is ever selected.
+     * becomes a `type="radio"` `awc-menu-item` so only one is ever selected.
      */
-    interface HTMLMdSelectElement extends Components.MdSelect, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdSelectElementEventMap>(type: K, listener: (this: HTMLMdSelectElement, ev: MdSelectCustomEvent<HTMLMdSelectElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcSelectElement extends Components.AwcSelect, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcSelectElementEventMap>(type: K, listener: (this: HTMLAwcSelectElement, ev: AwcSelectCustomEvent<HTMLAwcSelectElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdSelectElementEventMap>(type: K, listener: (this: HTMLMdSelectElement, ev: MdSelectCustomEvent<HTMLMdSelectElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcSelectElementEventMap>(type: K, listener: (this: HTMLAwcSelectElement, ev: AwcSelectCustomEvent<HTMLAwcSelectElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdSelectElement: {
-        prototype: HTMLMdSelectElement;
-        new (): HTMLMdSelectElement;
+    var HTMLAwcSelectElement: {
+        prototype: HTMLAwcSelectElement;
+        new (): HTMLAwcSelectElement;
     };
-    interface HTMLMdSelectOptionElementEventMap {
+    interface HTMLAwcSelectOptionElementEventMap {
         "mdSelectOptionChange": void;
     }
     /**
-     * `md-select-option` — declarative option for `md-select` / `md-multi-select`.
+     * `awc-select-option` — declarative option for `awc-select` / `awc-multi-select`.
      * This element is a **data carrier**: it renders nothing visible (the host
      * is `display: none`). The parent picker reads its `value`, label (the
      * `label` prop or slotted text), `disabled`, `icon`, and `supporting-text`
-     * and projects them into the `md-menu` dropdown as `md-menu-item`s.
+     * and projects them into the `awc-menu` dropdown as `awc-menu-item`s.
      * Authoring:
      * ```html
-     * <md-select label="Colour">
-     *   <md-select-option value="red" icon="circle">Red</md-select-option>
-     *   <md-select-option value="green" disabled>Green</md-select-option>
-     * </md-select>
+     * <awc-select label="Colour">
+     *   <awc-select-option value="red" icon="circle">Red</awc-select-option>
+     *   <awc-select-option value="green" disabled>Green</awc-select-option>
+     * </awc-select>
      * ```
      * Whenever an option is added, removed, or has its data changed, it emits a
      * bubbling `mdSelectOptionChange` event so the parent re-reads its option set.
      */
-    interface HTMLMdSelectOptionElement extends Components.MdSelectOption, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdSelectOptionElementEventMap>(type: K, listener: (this: HTMLMdSelectOptionElement, ev: MdSelectOptionCustomEvent<HTMLMdSelectOptionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcSelectOptionElement extends Components.AwcSelectOption, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcSelectOptionElementEventMap>(type: K, listener: (this: HTMLAwcSelectOptionElement, ev: AwcSelectOptionCustomEvent<HTMLAwcSelectOptionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdSelectOptionElementEventMap>(type: K, listener: (this: HTMLMdSelectOptionElement, ev: MdSelectOptionCustomEvent<HTMLMdSelectOptionElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcSelectOptionElementEventMap>(type: K, listener: (this: HTMLAwcSelectOptionElement, ev: AwcSelectOptionCustomEvent<HTMLAwcSelectOptionElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdSelectOptionElement: {
-        prototype: HTMLMdSelectOptionElement;
-        new (): HTMLMdSelectOptionElement;
+    var HTMLAwcSelectOptionElement: {
+        prototype: HTMLAwcSelectOptionElement;
+        new (): HTMLAwcSelectOptionElement;
     };
-    interface HTMLMdSideSheetElementEventMap {
+    interface HTMLAwcSideSheetElementEventMap {
         "mdOpen": void;
         "mdClose": void;
         "mdCancel": void;
@@ -9117,27 +9117,27 @@ declare global {
     /**
      * MD3 Side sheet — anchored panel for secondary content and actions.
      */
-    interface HTMLMdSideSheetElement extends Components.MdSideSheet, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdSideSheetElementEventMap>(type: K, listener: (this: HTMLMdSideSheetElement, ev: MdSideSheetCustomEvent<HTMLMdSideSheetElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcSideSheetElement extends Components.AwcSideSheet, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcSideSheetElementEventMap>(type: K, listener: (this: HTMLAwcSideSheetElement, ev: AwcSideSheetCustomEvent<HTMLAwcSideSheetElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdSideSheetElementEventMap>(type: K, listener: (this: HTMLMdSideSheetElement, ev: MdSideSheetCustomEvent<HTMLMdSideSheetElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcSideSheetElementEventMap>(type: K, listener: (this: HTMLAwcSideSheetElement, ev: AwcSideSheetCustomEvent<HTMLAwcSideSheetElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdSideSheetElement: {
-        prototype: HTMLMdSideSheetElement;
-        new (): HTMLMdSideSheetElement;
+    var HTMLAwcSideSheetElement: {
+        prototype: HTMLAwcSideSheetElement;
+        new (): HTMLAwcSideSheetElement;
     };
-    interface HTMLMdSkeletonElement extends Components.MdSkeleton, HTMLStencilElement {
+    interface HTMLAwcSkeletonElement extends Components.AwcSkeleton, HTMLStencilElement {
     }
-    var HTMLMdSkeletonElement: {
-        prototype: HTMLMdSkeletonElement;
-        new (): HTMLMdSkeletonElement;
+    var HTMLAwcSkeletonElement: {
+        prototype: HTMLAwcSkeletonElement;
+        new (): HTMLAwcSkeletonElement;
     };
-    interface HTMLMdSliderElementEventMap {
+    interface HTMLAwcSliderElementEventMap {
         "mdInput": MdSliderValueDetail;
         "mdChange": MdSliderValueDetail;
         "mdFocus": MdSliderThumbDetail;
@@ -9152,100 +9152,100 @@ declare global {
      * Listen to events and set the props yourself.  During drag the slider uses internal live
      * state for smooth visuals; on commit it snaps to the prop values.
      */
-    interface HTMLMdSliderElement extends Components.MdSlider, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdSliderElementEventMap>(type: K, listener: (this: HTMLMdSliderElement, ev: MdSliderCustomEvent<HTMLMdSliderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcSliderElement extends Components.AwcSlider, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcSliderElementEventMap>(type: K, listener: (this: HTMLAwcSliderElement, ev: AwcSliderCustomEvent<HTMLAwcSliderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdSliderElementEventMap>(type: K, listener: (this: HTMLMdSliderElement, ev: MdSliderCustomEvent<HTMLMdSliderElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcSliderElementEventMap>(type: K, listener: (this: HTMLAwcSliderElement, ev: AwcSliderCustomEvent<HTMLAwcSliderElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdSliderElement: {
-        prototype: HTMLMdSliderElement;
-        new (): HTMLMdSliderElement;
+    var HTMLAwcSliderElement: {
+        prototype: HTMLAwcSliderElement;
+        new (): HTMLAwcSliderElement;
     };
-    interface HTMLMdSnackbarElementEventMap {
+    interface HTMLAwcSnackbarElementEventMap {
         "mdOpen": void;
         "mdClose": { reason: 'auto' | 'action' | 'close' };
         "mdAction": void;
     }
-    interface HTMLMdSnackbarElement extends Components.MdSnackbar, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdSnackbarElementEventMap>(type: K, listener: (this: HTMLMdSnackbarElement, ev: MdSnackbarCustomEvent<HTMLMdSnackbarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcSnackbarElement extends Components.AwcSnackbar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcSnackbarElementEventMap>(type: K, listener: (this: HTMLAwcSnackbarElement, ev: AwcSnackbarCustomEvent<HTMLAwcSnackbarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdSnackbarElementEventMap>(type: K, listener: (this: HTMLMdSnackbarElement, ev: MdSnackbarCustomEvent<HTMLMdSnackbarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcSnackbarElementEventMap>(type: K, listener: (this: HTMLAwcSnackbarElement, ev: AwcSnackbarCustomEvent<HTMLAwcSnackbarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdSnackbarElement: {
-        prototype: HTMLMdSnackbarElement;
-        new (): HTMLMdSnackbarElement;
+    var HTMLAwcSnackbarElement: {
+        prototype: HTMLAwcSnackbarElement;
+        new (): HTMLAwcSnackbarElement;
     };
-    interface HTMLMdSparklineElementEventMap {
+    interface HTMLAwcSparklineElementEventMap {
         "mdSparkClick": { dataIndex: number; value: number | null };
         "mdReady": void;
     }
     /**
-     * md-sparkline — compact inline chart, rendered by the in-house
+     * awc-sparkline — compact inline chart, rendered by the in-house
      * engine (Canvas2D). No ECharts.
      * Sparklines are presentational: no axes, no legend, no title, no
      * tooltip by default (opt in with `show-tooltip`). Line / area drive
      * LineChartEngine in `compact` mode; the bar variant drives
      * BarChartEngine. `show-marks` maps to selective extremes/edges dots.
      */
-    interface HTMLMdSparklineElement extends Components.MdSparkline, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdSparklineElementEventMap>(type: K, listener: (this: HTMLMdSparklineElement, ev: MdSparklineCustomEvent<HTMLMdSparklineElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcSparklineElement extends Components.AwcSparkline, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcSparklineElementEventMap>(type: K, listener: (this: HTMLAwcSparklineElement, ev: AwcSparklineCustomEvent<HTMLAwcSparklineElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdSparklineElementEventMap>(type: K, listener: (this: HTMLMdSparklineElement, ev: MdSparklineCustomEvent<HTMLMdSparklineElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcSparklineElementEventMap>(type: K, listener: (this: HTMLAwcSparklineElement, ev: AwcSparklineCustomEvent<HTMLAwcSparklineElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdSparklineElement: {
-        prototype: HTMLMdSparklineElement;
-        new (): HTMLMdSparklineElement;
+    var HTMLAwcSparklineElement: {
+        prototype: HTMLAwcSparklineElement;
+        new (): HTMLAwcSparklineElement;
     };
     /**
      * Nonvisual indexed sparkline point. Missing values retain their position as gaps.
      */
-    interface HTMLMdSparklinePointElement extends Components.MdSparklinePoint, HTMLStencilElement {
+    interface HTMLAwcSparklinePointElement extends Components.AwcSparklinePoint, HTMLStencilElement {
     }
-    var HTMLMdSparklinePointElement: {
-        prototype: HTMLMdSparklinePointElement;
-        new (): HTMLMdSparklinePointElement;
+    var HTMLAwcSparklinePointElement: {
+        prototype: HTMLAwcSparklinePointElement;
+        new (): HTMLAwcSparklinePointElement;
     };
-    interface HTMLMdSplitButtonElementEventMap {
+    interface HTMLAwcSplitButtonElementEventMap {
         "mdLeadingClick": void;
         "mdTrailingClick": { checked: boolean };
     }
-    interface HTMLMdSplitButtonElement extends Components.MdSplitButton, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdSplitButtonElementEventMap>(type: K, listener: (this: HTMLMdSplitButtonElement, ev: MdSplitButtonCustomEvent<HTMLMdSplitButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcSplitButtonElement extends Components.AwcSplitButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcSplitButtonElementEventMap>(type: K, listener: (this: HTMLAwcSplitButtonElement, ev: AwcSplitButtonCustomEvent<HTMLAwcSplitButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdSplitButtonElementEventMap>(type: K, listener: (this: HTMLMdSplitButtonElement, ev: MdSplitButtonCustomEvent<HTMLMdSplitButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcSplitButtonElementEventMap>(type: K, listener: (this: HTMLAwcSplitButtonElement, ev: AwcSplitButtonCustomEvent<HTMLAwcSplitButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdSplitButtonElement: {
-        prototype: HTMLMdSplitButtonElement;
-        new (): HTMLMdSplitButtonElement;
+    var HTMLAwcSplitButtonElement: {
+        prototype: HTMLAwcSplitButtonElement;
+        new (): HTMLAwcSplitButtonElement;
     };
     /**
-     * `md-status-dot` — a small absolutely-positioned indicator that pairs
+     * `awc-status-dot` — a small absolutely-positioned indicator that pairs
      * with an avatar (or any other tile) to surface presence / state.
      * Designed to drop straight into a `position: relative` parent:
      * ```html
      * <span style="position: relative; display: inline-flex;">
-     *   <md-avatar name="Ada Lovelace" label="Ada Lovelace, online"></md-avatar>
-     *   <md-status-dot state="online"></md-status-dot>
+     *   <awc-avatar name="Ada Lovelace" label="Ada Lovelace, online"></awc-avatar>
+     *   <awc-status-dot state="online"></awc-status-dot>
      * </span>
      * ```
      * Anchors at the bottom-inline-end corner via logical-property insets, so
@@ -9269,51 +9269,51 @@ declare global {
      * is gated behind `prefers-reduced-motion: no-preference`, so users who
      * have reduced-motion enabled at the OS level see a static dot.
      */
-    interface HTMLMdStatusDotElement extends Components.MdStatusDot, HTMLStencilElement {
+    interface HTMLAwcStatusDotElement extends Components.AwcStatusDot, HTMLStencilElement {
     }
-    var HTMLMdStatusDotElement: {
-        prototype: HTMLMdStatusDotElement;
-        new (): HTMLMdStatusDotElement;
+    var HTMLAwcStatusDotElement: {
+        prototype: HTMLAwcStatusDotElement;
+        new (): HTMLAwcStatusDotElement;
     };
-    interface HTMLMdStepElementEventMap {
+    interface HTMLAwcStepElementEventMap {
         "mdStepClick": { index: number };
         "mdStepNext": { index: number };
         "mdStepBack": { index: number };
     }
     /**
-     * `md-step` — one step inside an `<md-stepper>`.
+     * `awc-step` — one step inside an `<awc-stepper>`.
      * Layout, position and i18n are pushed down from the parent stepper via
      * `data-*` attributes, so a step is almost always authored declaratively:
      * ```html
-     * <md-stepper active="1">
-     *   <md-step label="Account" completed></md-step>
-     *   <md-step label="Shipping" description="Address & method"></md-step>
-     *   <md-step label="Payment" optional></md-step>
-     * </md-stepper>
+     * <awc-stepper active="1">
+     *   <awc-step label="Account" completed></awc-step>
+     *   <awc-step label="Shipping" description="Address & method"></awc-step>
+     *   <awc-step label="Payment" optional></awc-step>
+     * </awc-stepper>
      * ```
      */
-    interface HTMLMdStepElement extends Components.MdStep, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdStepElementEventMap>(type: K, listener: (this: HTMLMdStepElement, ev: MdStepCustomEvent<HTMLMdStepElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcStepElement extends Components.AwcStep, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcStepElementEventMap>(type: K, listener: (this: HTMLAwcStepElement, ev: AwcStepCustomEvent<HTMLAwcStepElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdStepElementEventMap>(type: K, listener: (this: HTMLMdStepElement, ev: MdStepCustomEvent<HTMLMdStepElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcStepElementEventMap>(type: K, listener: (this: HTMLAwcStepElement, ev: AwcStepCustomEvent<HTMLAwcStepElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdStepElement: {
-        prototype: HTMLMdStepElement;
-        new (): HTMLMdStepElement;
+    var HTMLAwcStepElement: {
+        prototype: HTMLAwcStepElement;
+        new (): HTMLAwcStepElement;
     };
-    interface HTMLMdStepperElementEventMap {
+    interface HTMLAwcStepperElementEventMap {
         "mdBeforeChange": { index: number; previous: number };
         "mdStepChange": { index: number; previous: number };
         "mdComplete": void;
     }
     /**
-     * `md-stepper` — Material Design 3 stepper. Orchestrates a set of slotted
-     * `md-step` children: it owns the active index and navigation, and pushes
+     * `awc-stepper` — Material Design 3 stepper. Orchestrates a set of slotted
+     * `awc-step` children: it owns the active index and navigation, and pushes
      * layout / i18n down to each step.
      * **Controlled, with optional auto-progress.** The stepper owns `active`
      * (updated on click / `next` / `prev` / `goTo`, emitting `mdStepChange`). With
@@ -9321,45 +9321,45 @@ declare global {
      * so the progress line + checks "just work" — no manual wiring. Set
      * `auto-complete="false"` to own `completed` yourself.
      * ```html
-     * <md-stepper active="0">
-     *   <md-step label="Account"><p>…</p></md-step>
-     *   <md-step label="Shipping" optional><p>…</p></md-step>
-     *   <md-step label="Payment" editable><p>…</p></md-step>
-     * </md-stepper>
+     * <awc-stepper active="0">
+     *   <awc-step label="Account"><p>…</p></awc-step>
+     *   <awc-step label="Shipping" optional><p>…</p></awc-step>
+     *   <awc-step label="Payment" editable><p>…</p></awc-step>
+     * </awc-stepper>
      * ```
      */
-    interface HTMLMdStepperElement extends Components.MdStepper, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdStepperElementEventMap>(type: K, listener: (this: HTMLMdStepperElement, ev: MdStepperCustomEvent<HTMLMdStepperElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcStepperElement extends Components.AwcStepper, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcStepperElementEventMap>(type: K, listener: (this: HTMLAwcStepperElement, ev: AwcStepperCustomEvent<HTMLAwcStepperElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdStepperElementEventMap>(type: K, listener: (this: HTMLMdStepperElement, ev: MdStepperCustomEvent<HTMLMdStepperElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcStepperElementEventMap>(type: K, listener: (this: HTMLAwcStepperElement, ev: AwcStepperCustomEvent<HTMLAwcStepperElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdStepperElement: {
-        prototype: HTMLMdStepperElement;
-        new (): HTMLMdStepperElement;
+    var HTMLAwcStepperElement: {
+        prototype: HTMLAwcStepperElement;
+        new (): HTMLAwcStepperElement;
     };
-    interface HTMLMdSubMenuItemElementEventMap {
+    interface HTMLAwcSubMenuItemElementEventMap {
         "mdClick": void;
     }
-    interface HTMLMdSubMenuItemElement extends Components.MdSubMenuItem, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdSubMenuItemElementEventMap>(type: K, listener: (this: HTMLMdSubMenuItemElement, ev: MdSubMenuItemCustomEvent<HTMLMdSubMenuItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcSubMenuItemElement extends Components.AwcSubMenuItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcSubMenuItemElementEventMap>(type: K, listener: (this: HTMLAwcSubMenuItemElement, ev: AwcSubMenuItemCustomEvent<HTMLAwcSubMenuItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdSubMenuItemElementEventMap>(type: K, listener: (this: HTMLMdSubMenuItemElement, ev: MdSubMenuItemCustomEvent<HTMLMdSubMenuItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcSubMenuItemElementEventMap>(type: K, listener: (this: HTMLAwcSubMenuItemElement, ev: AwcSubMenuItemCustomEvent<HTMLAwcSubMenuItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdSubMenuItemElement: {
-        prototype: HTMLMdSubMenuItemElement;
-        new (): HTMLMdSubMenuItemElement;
+    var HTMLAwcSubMenuItemElement: {
+        prototype: HTMLAwcSubMenuItemElement;
+        new (): HTMLAwcSubMenuItemElement;
     };
-    interface HTMLMdSwitchElementEventMap {
+    interface HTMLAwcSwitchElementEventMap {
         "mdInput": { selected: boolean };
         "mdChange": { selected: boolean };
         "mdValidityChange": {
@@ -9369,58 +9369,58 @@ declare global {
   };
     }
     /**
-     * `md-switch` — Material Design 3 switch (on/off toggle).
+     * `awc-switch` — Material Design 3 switch (on/off toggle).
      * Form-associated: inside a `<form>` it submits its `value` under `name` when
      * selected, and restores on form reset. It is a *labelable* element — wrap it in
      * a `<label>` (clicks on the label text toggle it and name it), or pass
      * `aria-label` / `aria-labelledby` on the host.
      */
-    interface HTMLMdSwitchElement extends Components.MdSwitch, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdSwitchElementEventMap>(type: K, listener: (this: HTMLMdSwitchElement, ev: MdSwitchCustomEvent<HTMLMdSwitchElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcSwitchElement extends Components.AwcSwitch, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcSwitchElementEventMap>(type: K, listener: (this: HTMLAwcSwitchElement, ev: AwcSwitchCustomEvent<HTMLAwcSwitchElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdSwitchElementEventMap>(type: K, listener: (this: HTMLMdSwitchElement, ev: MdSwitchCustomEvent<HTMLMdSwitchElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcSwitchElementEventMap>(type: K, listener: (this: HTMLAwcSwitchElement, ev: AwcSwitchCustomEvent<HTMLAwcSwitchElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdSwitchElement: {
-        prototype: HTMLMdSwitchElement;
-        new (): HTMLMdSwitchElement;
+    var HTMLAwcSwitchElement: {
+        prototype: HTMLAwcSwitchElement;
+        new (): HTMLAwcSwitchElement;
     };
-    interface HTMLMdTabElementEventMap {
+    interface HTMLAwcTabElementEventMap {
         "mdTabClick": void;
     }
-    interface HTMLMdTabElement extends Components.MdTab, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdTabElementEventMap>(type: K, listener: (this: HTMLMdTabElement, ev: MdTabCustomEvent<HTMLMdTabElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcTabElement extends Components.AwcTab, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcTabElementEventMap>(type: K, listener: (this: HTMLAwcTabElement, ev: AwcTabCustomEvent<HTMLAwcTabElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdTabElementEventMap>(type: K, listener: (this: HTMLMdTabElement, ev: MdTabCustomEvent<HTMLMdTabElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcTabElementEventMap>(type: K, listener: (this: HTMLAwcTabElement, ev: AwcTabCustomEvent<HTMLAwcTabElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdTabElement: {
-        prototype: HTMLMdTabElement;
-        new (): HTMLMdTabElement;
+    var HTMLAwcTabElement: {
+        prototype: HTMLAwcTabElement;
+        new (): HTMLAwcTabElement;
     };
     /**
-     * A single tab panel. Place inside `md-tab-panels`, one per tab, in tab
+     * A single tab panel. Place inside `awc-tab-panels`, one per tab, in tab
      * order. The parent manages `active`, `inert`, and the tabs↔panel ARIA
      * wiring; inactive panels stay in layout (hidden) so the region's size
      * never jumps between tabs.
      */
-    interface HTMLMdTabPanelElement extends Components.MdTabPanel, HTMLStencilElement {
+    interface HTMLAwcTabPanelElement extends Components.AwcTabPanel, HTMLStencilElement {
     }
-    var HTMLMdTabPanelElement: {
-        prototype: HTMLMdTabPanelElement;
-        new (): HTMLMdTabPanelElement;
+    var HTMLAwcTabPanelElement: {
+        prototype: HTMLAwcTabPanelElement;
+        new (): HTMLAwcTabPanelElement;
     };
     /**
-     * Panel region for `md-tabs`: place directly AFTER the tablist (or point
-     * `for` at its id) with one `md-tab-panel` per tab, in tab order.
+     * Panel region for `awc-tabs`: place directly AFTER the tablist (or point
+     * `for` at its id) with one `awc-tab-panel` per tab, in tab order.
      * - Shows the panel matching the tabs' `activeTabIndex`, following
      *   `mdTabChange` automatically.
      * - `sizing="stable"` (default): all panels stack in one grid cell and
@@ -9430,13 +9430,13 @@ declare global {
      * - Wires the APG ARIA contract both ways: each tab gets `aria-controls`,
      *   each panel gets `aria-labelledby`, ids auto-assigned where missing.
      */
-    interface HTMLMdTabPanelsElement extends Components.MdTabPanels, HTMLStencilElement {
+    interface HTMLAwcTabPanelsElement extends Components.AwcTabPanels, HTMLStencilElement {
     }
-    var HTMLMdTabPanelsElement: {
-        prototype: HTMLMdTabPanelsElement;
-        new (): HTMLMdTabPanelsElement;
+    var HTMLAwcTabPanelsElement: {
+        prototype: HTMLAwcTabPanelsElement;
+        new (): HTMLAwcTabPanelsElement;
     };
-    interface HTMLMdTableElementEventMap {
+    interface HTMLAwcTableElementEventMap {
         "mdSortChange": MdTableSortState;
         "mdSelectionChange": MdTableSelectionState;
         "mdPinChange": { column: number; side: 'start' | 'end' | null };
@@ -9447,48 +9447,48 @@ declare global {
      * Material Design 3 — Table
      * The core composable table primitive for hand-authored tables.
      * Layout architecture: the shadow `.md-table__grid` owns the column tracks
-     * (`grid-template-columns`), and every slotted `md-table-row` is a REAL grid
+     * (`grid-template-columns`), and every slotted `awc-table-row` is a REAL grid
      * item spanning all tracks that lays its cells on the shared tracks via
      * `grid-template-columns: subgrid`. Rows being real boxes is what makes row
      * hover, stripes, dividers, sticky headers and focus rings actually work —
      * and a wrong cell count skews one row, never the whole table.
      * Coordination is push-based (the house pattern): the table stamps context
      * onto its rows (`rowgroup`, stripe parity, stickiness) and pushes sort state
-     * into `md-table-sort-label`s — no MutationObservers, no `:host-context()`.
+     * into `awc-table-sort-label`s — no MutationObservers, no `:host-context()`.
      * High-level features:
      *   - Density: `compact` | `standard` | `comfortable`
-     *   - Sticky header / footer (pair with `md-table-container` for the scroll box)
+     *   - Sticky header / footer (pair with `awc-table-container` for the scroll box)
      *   - Sticky first / last column via cell `sticky="start" | "end"`
-     *   - Sortable columns via `<md-table-sort-label>` (3-state asc → desc → none)
+     *   - Sortable columns via `<awc-table-sort-label>` (3-state asc → desc → none)
      *   - Selection coordination — emits `mdSelectionChange`; `selectAll()` /
      *     `deselectAll()` / `toggleSelectAll()` for the select-all checkbox
      *   - Horizontal scroll when the content is wider than the container
      *   - Loading + empty-state slots, striped rows, configurable dividers
      */
-    interface HTMLMdTableElement extends Components.MdTable, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdTableElementEventMap>(type: K, listener: (this: HTMLMdTableElement, ev: MdTableCustomEvent<HTMLMdTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcTableElement extends Components.AwcTable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcTableElementEventMap>(type: K, listener: (this: HTMLAwcTableElement, ev: AwcTableCustomEvent<HTMLAwcTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdTableElementEventMap>(type: K, listener: (this: HTMLMdTableElement, ev: MdTableCustomEvent<HTMLMdTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcTableElementEventMap>(type: K, listener: (this: HTMLAwcTableElement, ev: AwcTableCustomEvent<HTMLAwcTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdTableElement: {
-        prototype: HTMLMdTableElement;
-        new (): HTMLMdTableElement;
+    var HTMLAwcTableElement: {
+        prototype: HTMLAwcTableElement;
+        new (): HTMLAwcTableElement;
     };
     /**
      * Material Design 3 — Table Body (`<tbody>`).
      * Pure presentational rowgroup. Children flow into the parent grid via
      * `display: contents`.
      */
-    interface HTMLMdTableBodyElement extends Components.MdTableBody, HTMLStencilElement {
+    interface HTMLAwcTableBodyElement extends Components.AwcTableBody, HTMLStencilElement {
     }
-    var HTMLMdTableBodyElement: {
-        prototype: HTMLMdTableBodyElement;
-        new (): HTMLMdTableBodyElement;
+    var HTMLAwcTableBodyElement: {
+        prototype: HTMLAwcTableBodyElement;
+        new (): HTMLAwcTableBodyElement;
     };
     /**
      * Material Design 3 — Table Cell.
@@ -9503,37 +9503,37 @@ declare global {
      *   - `colspan` / `rowspan` (grid spans)
      * The cell is a dumb surface: row state (selected / disabled / header
      * context) arrives as inherited CSS custom properties cast by
-     * `<md-table-row>` — no observers, no DOM queries.
+     * `<awc-table-row>` — no observers, no DOM queries.
      */
-    interface HTMLMdTableCellElement extends Components.MdTableCell, HTMLStencilElement {
+    interface HTMLAwcTableCellElement extends Components.AwcTableCell, HTMLStencilElement {
     }
-    var HTMLMdTableCellElement: {
-        prototype: HTMLMdTableCellElement;
-        new (): HTMLMdTableCellElement;
+    var HTMLAwcTableCellElement: {
+        prototype: HTMLAwcTableCellElement;
+        new (): HTMLAwcTableCellElement;
     };
     /**
      * Material Design 3 — Table Container
-     * The outer surface that wraps a `<md-table>`, optional `<md-table-toolbar>`
-     * and `<md-table-pagination>`. Provides elevation, shape, and the scroll
+     * The outer surface that wraps a `<awc-table>`, optional `<awc-table-toolbar>`
+     * and `<awc-table-pagination>`. Provides elevation, shape, and the scroll
      * context (with optional max-height) for sticky headers / columns.
      * Compose freely:
      * ```html
-     * <md-table-container variant="elevated" max-height="480px">
-     *   <md-table-toolbar slot="top" headline="Users"></md-table-toolbar>
-     *   <md-table>…</md-table>
-     *   <md-table-pagination slot="bottom"></md-table-pagination>
-     * </md-table-container>
+     * <awc-table-container variant="elevated" max-height="480px">
+     *   <awc-table-toolbar slot="top" headline="Users"></awc-table-toolbar>
+     *   <awc-table>…</awc-table>
+     *   <awc-table-pagination slot="bottom"></awc-table-pagination>
+     * </awc-table-container>
      * ```
      */
-    interface HTMLMdTableContainerElement extends Components.MdTableContainer, HTMLStencilElement {
+    interface HTMLAwcTableContainerElement extends Components.AwcTableContainer, HTMLStencilElement {
     }
-    var HTMLMdTableContainerElement: {
-        prototype: HTMLMdTableContainerElement;
-        new (): HTMLMdTableContainerElement;
+    var HTMLAwcTableContainerElement: {
+        prototype: HTMLAwcTableContainerElement;
+        new (): HTMLAwcTableContainerElement;
     };
     /**
      * Material Design 3 — Table Expand Toggle.
-     * The STANDARD expand caret for an expandable `<md-table-row>`: one consistent
+     * The STANDARD expand caret for an expandable `<awc-table-row>`: one consistent
      * size (xs / 32px — fits every density incl. compact rows, matching the 32px
      * checkbox precedent), a chevron that rotates 90° on the spatial spring when
      * the row opens, wired click→row.toggle() and aria-expanded out of the box.
@@ -9541,83 +9541,83 @@ declare global {
      * rows are subgrid containers where any extra child would consume a column
      * track):
      * ```html
-     * <md-table-row expandable>
-     *   <md-table-cell padding="checkbox"><md-table-expand-toggle></md-table-expand-toggle></md-table-cell>
-     *   <md-table-cell>…</md-table-cell>
+     * <awc-table-row expandable>
+     *   <awc-table-cell padding="checkbox"><awc-table-expand-toggle></awc-table-expand-toggle></awc-table-cell>
+     *   <awc-table-cell>…</awc-table-cell>
      *   <div slot="expanded">Details…</div>
-     * </md-table-row>
+     * </awc-table-row>
      * ```
      */
-    interface HTMLMdTableExpandToggleElement extends Components.MdTableExpandToggle, HTMLStencilElement {
+    interface HTMLAwcTableExpandToggleElement extends Components.AwcTableExpandToggle, HTMLStencilElement {
     }
-    var HTMLMdTableExpandToggleElement: {
-        prototype: HTMLMdTableExpandToggleElement;
-        new (): HTMLMdTableExpandToggleElement;
+    var HTMLAwcTableExpandToggleElement: {
+        prototype: HTMLAwcTableExpandToggleElement;
+        new (): HTMLAwcTableExpandToggleElement;
     };
     /**
      * Material Design 3 — Table Foot (`<tfoot>`).
      * Pure presentational rowgroup for footer rows (totals, summaries).
      * Children flow into the parent grid via `display: contents`.
      */
-    interface HTMLMdTableFootElement extends Components.MdTableFoot, HTMLStencilElement {
+    interface HTMLAwcTableFootElement extends Components.AwcTableFoot, HTMLStencilElement {
     }
-    var HTMLMdTableFootElement: {
-        prototype: HTMLMdTableFootElement;
-        new (): HTMLMdTableFootElement;
+    var HTMLAwcTableFootElement: {
+        prototype: HTMLAwcTableFootElement;
+        new (): HTMLAwcTableFootElement;
     };
     /**
      * Material Design 3 — Table Head (`<thead>`).
      * Pure presentational rowgroup used to mark a region of column-header rows.
      * Applies the head background (sticky-friendly) and ensures children flow
-     * into the parent `<md-table>`'s CSS Grid via `display: contents`.
+     * into the parent `<awc-table>`'s CSS Grid via `display: contents`.
      */
-    interface HTMLMdTableHeadElement extends Components.MdTableHead, HTMLStencilElement {
+    interface HTMLAwcTableHeadElement extends Components.AwcTableHead, HTMLStencilElement {
     }
-    var HTMLMdTableHeadElement: {
-        prototype: HTMLMdTableHeadElement;
-        new (): HTMLMdTableHeadElement;
+    var HTMLAwcTableHeadElement: {
+        prototype: HTMLAwcTableHeadElement;
+        new (): HTMLAwcTableHeadElement;
     };
-    interface HTMLMdTablePaginationElementEventMap {
+    interface HTMLAwcTablePaginationElementEventMap {
         "mdPageChange": { page: number };
         "mdRowsPerPageChange": { rowsPerPage: number };
     }
     /**
      * Material Design 3 — Table Pagination.
-     * Drop into a `<md-table-container slot="bottom">` for a complete data table.
+     * Drop into a `<awc-table-container slot="bottom">` for a complete data table.
      * Mirrors the MUI `<TablePagination>` API surface. Built from house
-     * primitives: `md-icon-button` navigation and an `md-select` rows-per-page
+     * primitives: `awc-icon-button` navigation and an `awc-select` rows-per-page
      * picker (proper dismissal, keyboard support and theming for free).
      * Emits:
      *   - `mdPageChange` — when the page changes
      *   - `mdRowsPerPageChange` — when the rows-per-page selector changes
      */
-    interface HTMLMdTablePaginationElement extends Components.MdTablePagination, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdTablePaginationElementEventMap>(type: K, listener: (this: HTMLMdTablePaginationElement, ev: MdTablePaginationCustomEvent<HTMLMdTablePaginationElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcTablePaginationElement extends Components.AwcTablePagination, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcTablePaginationElementEventMap>(type: K, listener: (this: HTMLAwcTablePaginationElement, ev: AwcTablePaginationCustomEvent<HTMLAwcTablePaginationElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdTablePaginationElementEventMap>(type: K, listener: (this: HTMLMdTablePaginationElement, ev: MdTablePaginationCustomEvent<HTMLMdTablePaginationElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcTablePaginationElementEventMap>(type: K, listener: (this: HTMLAwcTablePaginationElement, ev: AwcTablePaginationCustomEvent<HTMLAwcTablePaginationElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdTablePaginationElement: {
-        prototype: HTMLMdTablePaginationElement;
-        new (): HTMLMdTablePaginationElement;
+    var HTMLAwcTablePaginationElement: {
+        prototype: HTMLAwcTablePaginationElement;
+        new (): HTMLAwcTablePaginationElement;
     };
-    interface HTMLMdTableRowElementEventMap {
+    interface HTMLAwcTableRowElementEventMap {
         "mdRowClick": { value: string; row: HTMLElement };
         "mdRowSelectionChange": { selected: boolean; value: string };
         "mdRowExpandedChange": { expanded: boolean };
     }
     /**
      * Material Design 3 — Table Row.
-     * A row inside a `<md-table>` that contains `<md-table-cell>` children.
+     * A row inside a `<awc-table>` that contains `<awc-table-cell>` children.
      * The host is a REAL grid box that spans the table's tracks and lays its
      * cells on them via `grid-template-columns: subgrid` — so row hover,
      * stripes, dividers, selection tint, sticky rows and focus rings all work
      * on the row itself, and a wrong cell count skews one row, never the table.
-     * The parent `<md-table>` stamps context (`rowgroup`, stripe parity,
+     * The parent `<awc-table>` stamps context (`rowgroup`, stripe parity,
      * stickiness) onto the row; the row casts typography/color context down to
      * its cells with `::slotted()` custom properties — no observers.
      * Behaviors:
@@ -9627,30 +9627,30 @@ declare global {
      * - `expandable` — toggles an "expanded details" zone (use the `expanded` slot),
      *   spring-animated via the grid-rows height pattern
      */
-    interface HTMLMdTableRowElement extends Components.MdTableRow, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdTableRowElementEventMap>(type: K, listener: (this: HTMLMdTableRowElement, ev: MdTableRowCustomEvent<HTMLMdTableRowElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcTableRowElement extends Components.AwcTableRow, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcTableRowElementEventMap>(type: K, listener: (this: HTMLAwcTableRowElement, ev: AwcTableRowCustomEvent<HTMLAwcTableRowElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdTableRowElementEventMap>(type: K, listener: (this: HTMLMdTableRowElement, ev: MdTableRowCustomEvent<HTMLMdTableRowElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcTableRowElementEventMap>(type: K, listener: (this: HTMLAwcTableRowElement, ev: AwcTableRowCustomEvent<HTMLAwcTableRowElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdTableRowElement: {
-        prototype: HTMLMdTableRowElement;
-        new (): HTMLMdTableRowElement;
+    var HTMLAwcTableRowElement: {
+        prototype: HTMLAwcTableRowElement;
+        new (): HTMLAwcTableRowElement;
     };
-    interface HTMLMdTableSortLabelElementEventMap {
+    interface HTMLAwcTableSortLabelElementEventMap {
         "mdSortRequest": { column: string; defaultOrder: 'asc' | 'desc' };
     }
     /**
      * Material Design 3 — Table Sort Label.
      * A clickable header label with a sort indicator that reflects the current
-     * sort state. Place inside a `<md-table-cell head>`.
+     * sort state. Place inside a `<awc-table-cell head>`.
      * Wiring:
      *   1. Set `column="<id>"`
-     *   2. The parent `<md-table>` listens for `mdSortRequest` (auto-bubbled),
+     *   2. The parent `<awc-table>` listens for `mdSortRequest` (auto-bubbled),
      *      updates its `sort-by` / `sort-order`, and PUSHES the resulting
      *      `active` / `order` back into every sort label — no observers.
      * The arrow is hidden at rest and fades in at 60% opacity on hover or keyboard
@@ -9659,58 +9659,58 @@ declare global {
      * active colour, and rotates 180° to point down for descending. The rotation
      * runs on the spatial spring, the colour/opacity on the effects spring.
      */
-    interface HTMLMdTableSortLabelElement extends Components.MdTableSortLabel, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdTableSortLabelElementEventMap>(type: K, listener: (this: HTMLMdTableSortLabelElement, ev: MdTableSortLabelCustomEvent<HTMLMdTableSortLabelElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcTableSortLabelElement extends Components.AwcTableSortLabel, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcTableSortLabelElementEventMap>(type: K, listener: (this: HTMLAwcTableSortLabelElement, ev: AwcTableSortLabelCustomEvent<HTMLAwcTableSortLabelElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdTableSortLabelElementEventMap>(type: K, listener: (this: HTMLMdTableSortLabelElement, ev: MdTableSortLabelCustomEvent<HTMLMdTableSortLabelElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcTableSortLabelElementEventMap>(type: K, listener: (this: HTMLAwcTableSortLabelElement, ev: AwcTableSortLabelCustomEvent<HTMLAwcTableSortLabelElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdTableSortLabelElement: {
-        prototype: HTMLMdTableSortLabelElement;
-        new (): HTMLMdTableSortLabelElement;
+    var HTMLAwcTableSortLabelElement: {
+        prototype: HTMLAwcTableSortLabelElement;
+        new (): HTMLAwcTableSortLabelElement;
     };
     /**
      * Material Design 3 — Table Toolbar.
-     * The header bar above a `<md-table>` (typically dropped into a
-     * `<md-table-container slot="top">`). Shows a title + supporting text and
+     * The header bar above a `<awc-table>` (typically dropped into a
+     * `<awc-table-container slot="top">`). Shows a title + supporting text and
      * a row of action items. Switches into a "selection" mode when one or more
      * rows are selected (matching the MUI / MD3 data-table pattern).
      * Two modes:
      *   - Default — shows the headline + supporting text + actions
      *   - Selection — shows "%count% selected" + selection-actions (when
      *     `num-selected > 0`)
-     * The toolbar can listen to its closest `<md-table>`'s `mdSelectionChange`
+     * The toolbar can listen to its closest `<awc-table>`'s `mdSelectionChange`
      * event automatically (via `auto-bind`) — set `auto-bind` on the toolbar
      * and selection state will track the table without any glue code.
      */
-    interface HTMLMdTableToolbarElement extends Components.MdTableToolbar, HTMLStencilElement {
+    interface HTMLAwcTableToolbarElement extends Components.AwcTableToolbar, HTMLStencilElement {
     }
-    var HTMLMdTableToolbarElement: {
-        prototype: HTMLMdTableToolbarElement;
-        new (): HTMLMdTableToolbarElement;
+    var HTMLAwcTableToolbarElement: {
+        prototype: HTMLAwcTableToolbarElement;
+        new (): HTMLAwcTableToolbarElement;
     };
-    interface HTMLMdTabsElementEventMap {
+    interface HTMLAwcTabsElementEventMap {
         "mdTabChange": { index: number; previousIndex: number };
     }
-    interface HTMLMdTabsElement extends Components.MdTabs, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdTabsElementEventMap>(type: K, listener: (this: HTMLMdTabsElement, ev: MdTabsCustomEvent<HTMLMdTabsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcTabsElement extends Components.AwcTabs, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcTabsElementEventMap>(type: K, listener: (this: HTMLAwcTabsElement, ev: AwcTabsCustomEvent<HTMLAwcTabsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdTabsElementEventMap>(type: K, listener: (this: HTMLMdTabsElement, ev: MdTabsCustomEvent<HTMLMdTabsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcTabsElementEventMap>(type: K, listener: (this: HTMLAwcTabsElement, ev: AwcTabsCustomEvent<HTMLAwcTabsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdTabsElement: {
-        prototype: HTMLMdTabsElement;
-        new (): HTMLMdTabsElement;
+    var HTMLAwcTabsElement: {
+        prototype: HTMLAwcTabsElement;
+        new (): HTMLAwcTabsElement;
     };
-    interface HTMLMdTextFieldElementEventMap {
+    interface HTMLAwcTextFieldElementEventMap {
         "mdInput": string;
         "mdChange": string;
         "mdSearch": string;
@@ -9723,21 +9723,21 @@ declare global {
     flags: Record<string, boolean>;
   };
     }
-    interface HTMLMdTextFieldElement extends Components.MdTextField, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdTextFieldElementEventMap>(type: K, listener: (this: HTMLMdTextFieldElement, ev: MdTextFieldCustomEvent<HTMLMdTextFieldElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcTextFieldElement extends Components.AwcTextField, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcTextFieldElementEventMap>(type: K, listener: (this: HTMLAwcTextFieldElement, ev: AwcTextFieldCustomEvent<HTMLAwcTextFieldElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdTextFieldElementEventMap>(type: K, listener: (this: HTMLMdTextFieldElement, ev: MdTextFieldCustomEvent<HTMLMdTextFieldElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcTextFieldElementEventMap>(type: K, listener: (this: HTMLAwcTextFieldElement, ev: AwcTextFieldCustomEvent<HTMLAwcTextFieldElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdTextFieldElement: {
-        prototype: HTMLMdTextFieldElement;
-        new (): HTMLMdTextFieldElement;
+    var HTMLAwcTextFieldElement: {
+        prototype: HTMLAwcTextFieldElement;
+        new (): HTMLAwcTextFieldElement;
     };
-    interface HTMLMdTimePickerElementEventMap {
+    interface HTMLAwcTimePickerElementEventMap {
         "mdChange": MdTimePickerChangeDetail;
         "mdInput": MdTimePickerChangeDetail;
         "mdOpen": void;
@@ -9750,32 +9750,32 @@ declare global {
     flags: Record<string, boolean>;
   };
     }
-    interface HTMLMdTimePickerElement extends Components.MdTimePicker, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdTimePickerElementEventMap>(type: K, listener: (this: HTMLMdTimePickerElement, ev: MdTimePickerCustomEvent<HTMLMdTimePickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcTimePickerElement extends Components.AwcTimePicker, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcTimePickerElementEventMap>(type: K, listener: (this: HTMLAwcTimePickerElement, ev: AwcTimePickerCustomEvent<HTMLAwcTimePickerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdTimePickerElementEventMap>(type: K, listener: (this: HTMLMdTimePickerElement, ev: MdTimePickerCustomEvent<HTMLMdTimePickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcTimePickerElementEventMap>(type: K, listener: (this: HTMLAwcTimePickerElement, ev: AwcTimePickerCustomEvent<HTMLAwcTimePickerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdTimePickerElement: {
-        prototype: HTMLMdTimePickerElement;
-        new (): HTMLMdTimePickerElement;
+    var HTMLAwcTimePickerElement: {
+        prototype: HTMLAwcTimePickerElement;
+        new (): HTMLAwcTimePickerElement;
     };
     /**
      * The toolbar host has no built-in actions — all behavior comes from slotted controls.
      * On the web, the default is `role="toolbar"` implementing the WAI-ARIA toolbar pattern
      * with an ADAPTIVE roving tabindex:
-     *  - **Activator buttons** (`md-icon-button`, `md-button`, native `button`/`a[href]`,
+     *  - **Activator buttons** (`awc-icon-button`, `awc-button`, native `button`/`a[href]`,
      *    `role=button`/`menuitem`/`link`) form a single roving group — one Tab stop, and
      *    ArrowLeft/Right (or Up/Down when floating+vertical), Home, End move focus between them.
      *  - **Everything else** is left as its OWN Tab stop with its native behavior — text-entry /
-     *    value controls (input, textarea, contenteditable, md-text-field, md-select, `select`,
-     *    range/spinbutton), ALL toggles (`md-switch`/`md-checkbox`/`md-chip`, native
-     *    checkbox/radio, role=checkbox/radio), and self-managing composites (md-button-group,
-     *    md-menu, role=group/radiogroup/listbox/menu). Arrows are never stolen from them, and
+     *    value controls (input, textarea, contenteditable, awc-text-field, awc-select, `select`,
+     *    range/spinbutton), ALL toggles (`awc-switch`/`awc-checkbox`/`awc-chip`, native
+     *    checkbox/radio, role=checkbox/radio), and self-managing composites (awc-button-group,
+     *    awc-menu, role=group/radiogroup/listbox/menu). Arrows are never stolen from them, and
      *    they never become roving dead-ends.
      * A soft-disabled (`aria-disabled`) group member stays arrow-reachable (APG: disabled
      * items remain focusable for discoverability). The default Tab stop prefers an enabled
@@ -9785,31 +9785,31 @@ declare global {
      * toolbars that contain text fields. Use `generic` for a non-semantic container (no role,
      * no roving).
      */
-    interface HTMLMdToolbarElement extends Components.MdToolbar, HTMLStencilElement {
+    interface HTMLAwcToolbarElement extends Components.AwcToolbar, HTMLStencilElement {
     }
-    var HTMLMdToolbarElement: {
-        prototype: HTMLMdToolbarElement;
-        new (): HTMLMdToolbarElement;
+    var HTMLAwcToolbarElement: {
+        prototype: HTMLAwcToolbarElement;
+        new (): HTMLAwcToolbarElement;
     };
-    interface HTMLMdTooltipElementEventMap {
+    interface HTMLAwcTooltipElementEventMap {
         "mdOpen": void;
         "mdClose": void;
     }
-    interface HTMLMdTooltipElement extends Components.MdTooltip, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdTooltipElementEventMap>(type: K, listener: (this: HTMLMdTooltipElement, ev: MdTooltipCustomEvent<HTMLMdTooltipElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcTooltipElement extends Components.AwcTooltip, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcTooltipElementEventMap>(type: K, listener: (this: HTMLAwcTooltipElement, ev: AwcTooltipCustomEvent<HTMLAwcTooltipElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdTooltipElementEventMap>(type: K, listener: (this: HTMLMdTooltipElement, ev: MdTooltipCustomEvent<HTMLMdTooltipElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcTooltipElementEventMap>(type: K, listener: (this: HTMLAwcTooltipElement, ev: AwcTooltipCustomEvent<HTMLAwcTooltipElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdTooltipElement: {
-        prototype: HTMLMdTooltipElement;
-        new (): HTMLMdTooltipElement;
+    var HTMLAwcTooltipElement: {
+        prototype: HTMLAwcTooltipElement;
+        new (): HTMLAwcTooltipElement;
     };
-    interface HTMLMdTransferListElementEventMap {
+    interface HTMLAwcTransferListElementEventMap {
         "mdChange": string[];
         "mdMove": {
     direction: 'left' | 'right';
@@ -9818,11 +9818,11 @@ declare global {
   };
     }
     /**
-     * `md-transfer-list` — Material Design 3 dual-list selector.
+     * `awc-transfer-list` — Material Design 3 dual-list selector.
      * Reference parity: https://mui.com/material-ui/react-transfer-list/.
      * Two columns ("source" and "target") with header chips that show the
      * "{n} / {total} selected" count, a search field per side, paired
-     * `md-checkbox` rows, and four `md-icon-button` movers in the centre
+     * `awc-checkbox` rows, and four `awc-icon-button` movers in the centre
      * column. Selection inside each side is independent of which side a
      * card lives in; the move buttons only act on items that are both
      * selected AND visible (i.e. matching the search filter).
@@ -9830,109 +9830,109 @@ declare global {
      * use the `secondary-container` tone for emphasis when the title slot
      * is populated, and movements run on the `motion-emphasized` curve.
      */
-    interface HTMLMdTransferListElement extends Components.MdTransferList, HTMLStencilElement {
-        addEventListener<K extends keyof HTMLMdTransferListElementEventMap>(type: K, listener: (this: HTMLMdTransferListElement, ev: MdTransferListCustomEvent<HTMLMdTransferListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+    interface HTMLAwcTransferListElement extends Components.AwcTransferList, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLAwcTransferListElementEventMap>(type: K, listener: (this: HTMLAwcTransferListElement, ev: AwcTransferListCustomEvent<HTMLAwcTransferListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
         addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
-        removeEventListener<K extends keyof HTMLMdTransferListElementEventMap>(type: K, listener: (this: HTMLMdTransferListElement, ev: MdTransferListCustomEvent<HTMLMdTransferListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLAwcTransferListElementEventMap>(type: K, listener: (this: HTMLAwcTransferListElement, ev: AwcTransferListCustomEvent<HTMLAwcTransferListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
         removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
-    var HTMLMdTransferListElement: {
-        prototype: HTMLMdTransferListElement;
-        new (): HTMLMdTransferListElement;
+    var HTMLAwcTransferListElement: {
+        prototype: HTMLAwcTransferListElement;
+        new (): HTMLAwcTransferListElement;
     };
     interface HTMLElementTagNameMap {
-        "md-accordion": HTMLMdAccordionElement;
-        "md-accordion-item": HTMLMdAccordionItemElement;
-        "md-app-bar": HTMLMdAppBarElement;
-        "md-area-chart": HTMLMdAreaChartElement;
-        "md-autocomplete": HTMLMdAutocompleteElement;
-        "md-avatar": HTMLMdAvatarElement;
-        "md-badge": HTMLMdBadgeElement;
-        "md-bar-chart": HTMLMdBarChartElement;
-        "md-bottom-sheet": HTMLMdBottomSheetElement;
-        "md-breadcrumb-item": HTMLMdBreadcrumbItemElement;
-        "md-breadcrumbs": HTMLMdBreadcrumbsElement;
-        "md-button": HTMLMdButtonElement;
-        "md-button-group": HTMLMdButtonGroupElement;
-        "md-card": HTMLMdCardElement;
-        "md-chart-series": HTMLMdChartSeriesElement;
-        "md-checkbox": HTMLMdCheckboxElement;
-        "md-chip": HTMLMdChipElement;
-        "md-color-picker": HTMLMdColorPickerElement;
-        "md-date-picker": HTMLMdDatePickerElement;
-        "md-dialog": HTMLMdDialogElement;
-        "md-divider": HTMLMdDividerElement;
-        "md-fab": HTMLMdFabElement;
-        "md-fab-menu": HTMLMdFabMenuElement;
-        "md-fab-menu-item": HTMLMdFabMenuItemElement;
-        "md-icon-button": HTMLMdIconButtonElement;
-        "md-line-chart": HTMLMdLineChartElement;
-        "md-list": HTMLMdListElement;
-        "md-list-item": HTMLMdListItemElement;
-        "md-loading-indicator": HTMLMdLoadingIndicatorElement;
-        "md-menu": HTMLMdMenuElement;
-        "md-menu-item": HTMLMdMenuItemElement;
-        "md-menu-item-group": HTMLMdMenuItemGroupElement;
-        "md-meter": HTMLMdMeterElement;
-        "md-multi-select": HTMLMdMultiSelectElement;
-        "md-navigation-bar": HTMLMdNavigationBarElement;
-        "md-navigation-rail": HTMLMdNavigationRailElement;
-        "md-navigation-rail-tab": HTMLMdNavigationRailTabElement;
-        "md-navigation-tab": HTMLMdNavigationTabElement;
-        "md-number-field": HTMLMdNumberFieldElement;
-        "md-organization-chart": HTMLMdOrganizationChartElement;
-        "md-otp-field": HTMLMdOtpFieldElement;
-        "md-pie-chart": HTMLMdPieChartElement;
-        "md-pie-slice": HTMLMdPieSliceElement;
-        "md-progress-indicator": HTMLMdProgressIndicatorElement;
-        "md-radio": HTMLMdRadioElement;
-        "md-rating": HTMLMdRatingElement;
-        "md-ripple": HTMLMdRippleElement;
-        "md-search": HTMLMdSearchElement;
-        "md-segmented-button": HTMLMdSegmentedButtonElement;
-        "md-segmented-button-set": HTMLMdSegmentedButtonSetElement;
-        "md-select": HTMLMdSelectElement;
-        "md-select-option": HTMLMdSelectOptionElement;
-        "md-side-sheet": HTMLMdSideSheetElement;
-        "md-skeleton": HTMLMdSkeletonElement;
-        "md-slider": HTMLMdSliderElement;
-        "md-snackbar": HTMLMdSnackbarElement;
-        "md-sparkline": HTMLMdSparklineElement;
-        "md-sparkline-point": HTMLMdSparklinePointElement;
-        "md-split-button": HTMLMdSplitButtonElement;
-        "md-status-dot": HTMLMdStatusDotElement;
-        "md-step": HTMLMdStepElement;
-        "md-stepper": HTMLMdStepperElement;
-        "md-sub-menu-item": HTMLMdSubMenuItemElement;
-        "md-switch": HTMLMdSwitchElement;
-        "md-tab": HTMLMdTabElement;
-        "md-tab-panel": HTMLMdTabPanelElement;
-        "md-tab-panels": HTMLMdTabPanelsElement;
-        "md-table": HTMLMdTableElement;
-        "md-table-body": HTMLMdTableBodyElement;
-        "md-table-cell": HTMLMdTableCellElement;
-        "md-table-container": HTMLMdTableContainerElement;
-        "md-table-expand-toggle": HTMLMdTableExpandToggleElement;
-        "md-table-foot": HTMLMdTableFootElement;
-        "md-table-head": HTMLMdTableHeadElement;
-        "md-table-pagination": HTMLMdTablePaginationElement;
-        "md-table-row": HTMLMdTableRowElement;
-        "md-table-sort-label": HTMLMdTableSortLabelElement;
-        "md-table-toolbar": HTMLMdTableToolbarElement;
-        "md-tabs": HTMLMdTabsElement;
-        "md-text-field": HTMLMdTextFieldElement;
-        "md-time-picker": HTMLMdTimePickerElement;
-        "md-toolbar": HTMLMdToolbarElement;
-        "md-tooltip": HTMLMdTooltipElement;
-        "md-transfer-list": HTMLMdTransferListElement;
+        "awc-accordion": HTMLAwcAccordionElement;
+        "awc-accordion-item": HTMLAwcAccordionItemElement;
+        "awc-app-bar": HTMLAwcAppBarElement;
+        "awc-area-chart": HTMLAwcAreaChartElement;
+        "awc-autocomplete": HTMLAwcAutocompleteElement;
+        "awc-avatar": HTMLAwcAvatarElement;
+        "awc-badge": HTMLAwcBadgeElement;
+        "awc-bar-chart": HTMLAwcBarChartElement;
+        "awc-bottom-sheet": HTMLAwcBottomSheetElement;
+        "awc-breadcrumb-item": HTMLAwcBreadcrumbItemElement;
+        "awc-breadcrumbs": HTMLAwcBreadcrumbsElement;
+        "awc-button": HTMLAwcButtonElement;
+        "awc-button-group": HTMLAwcButtonGroupElement;
+        "awc-card": HTMLAwcCardElement;
+        "awc-chart-series": HTMLAwcChartSeriesElement;
+        "awc-checkbox": HTMLAwcCheckboxElement;
+        "awc-chip": HTMLAwcChipElement;
+        "awc-color-picker": HTMLAwcColorPickerElement;
+        "awc-date-picker": HTMLAwcDatePickerElement;
+        "awc-dialog": HTMLAwcDialogElement;
+        "awc-divider": HTMLAwcDividerElement;
+        "awc-fab": HTMLAwcFabElement;
+        "awc-fab-menu": HTMLAwcFabMenuElement;
+        "awc-fab-menu-item": HTMLAwcFabMenuItemElement;
+        "awc-icon-button": HTMLAwcIconButtonElement;
+        "awc-line-chart": HTMLAwcLineChartElement;
+        "awc-list": HTMLAwcListElement;
+        "awc-list-item": HTMLAwcListItemElement;
+        "awc-loading-indicator": HTMLAwcLoadingIndicatorElement;
+        "awc-menu": HTMLAwcMenuElement;
+        "awc-menu-item": HTMLAwcMenuItemElement;
+        "awc-menu-item-group": HTMLAwcMenuItemGroupElement;
+        "awc-meter": HTMLAwcMeterElement;
+        "awc-multi-select": HTMLAwcMultiSelectElement;
+        "awc-navigation-bar": HTMLAwcNavigationBarElement;
+        "awc-navigation-rail": HTMLAwcNavigationRailElement;
+        "awc-navigation-rail-tab": HTMLAwcNavigationRailTabElement;
+        "awc-navigation-tab": HTMLAwcNavigationTabElement;
+        "awc-number-field": HTMLAwcNumberFieldElement;
+        "awc-organization-chart": HTMLAwcOrganizationChartElement;
+        "awc-otp-field": HTMLAwcOtpFieldElement;
+        "awc-pie-chart": HTMLAwcPieChartElement;
+        "awc-pie-slice": HTMLAwcPieSliceElement;
+        "awc-progress-indicator": HTMLAwcProgressIndicatorElement;
+        "awc-radio": HTMLAwcRadioElement;
+        "awc-rating": HTMLAwcRatingElement;
+        "awc-ripple": HTMLAwcRippleElement;
+        "awc-search": HTMLAwcSearchElement;
+        "awc-segmented-button": HTMLAwcSegmentedButtonElement;
+        "awc-segmented-button-set": HTMLAwcSegmentedButtonSetElement;
+        "awc-select": HTMLAwcSelectElement;
+        "awc-select-option": HTMLAwcSelectOptionElement;
+        "awc-side-sheet": HTMLAwcSideSheetElement;
+        "awc-skeleton": HTMLAwcSkeletonElement;
+        "awc-slider": HTMLAwcSliderElement;
+        "awc-snackbar": HTMLAwcSnackbarElement;
+        "awc-sparkline": HTMLAwcSparklineElement;
+        "awc-sparkline-point": HTMLAwcSparklinePointElement;
+        "awc-split-button": HTMLAwcSplitButtonElement;
+        "awc-status-dot": HTMLAwcStatusDotElement;
+        "awc-step": HTMLAwcStepElement;
+        "awc-stepper": HTMLAwcStepperElement;
+        "awc-sub-menu-item": HTMLAwcSubMenuItemElement;
+        "awc-switch": HTMLAwcSwitchElement;
+        "awc-tab": HTMLAwcTabElement;
+        "awc-tab-panel": HTMLAwcTabPanelElement;
+        "awc-tab-panels": HTMLAwcTabPanelsElement;
+        "awc-table": HTMLAwcTableElement;
+        "awc-table-body": HTMLAwcTableBodyElement;
+        "awc-table-cell": HTMLAwcTableCellElement;
+        "awc-table-container": HTMLAwcTableContainerElement;
+        "awc-table-expand-toggle": HTMLAwcTableExpandToggleElement;
+        "awc-table-foot": HTMLAwcTableFootElement;
+        "awc-table-head": HTMLAwcTableHeadElement;
+        "awc-table-pagination": HTMLAwcTablePaginationElement;
+        "awc-table-row": HTMLAwcTableRowElement;
+        "awc-table-sort-label": HTMLAwcTableSortLabelElement;
+        "awc-table-toolbar": HTMLAwcTableToolbarElement;
+        "awc-tabs": HTMLAwcTabsElement;
+        "awc-text-field": HTMLAwcTextFieldElement;
+        "awc-time-picker": HTMLAwcTimePickerElement;
+        "awc-toolbar": HTMLAwcToolbarElement;
+        "awc-tooltip": HTMLAwcTooltipElement;
+        "awc-transfer-list": HTMLAwcTransferListElement;
     }
 }
 declare namespace LocalJSX {
-    interface MdAccordion {
+    interface AwcAccordion {
         /**
           * When a floating accordion starts being dragged, bring it to the front by bumping `z-index`. Disable if you manage stacking yourself.
           * @default true
@@ -9986,19 +9986,19 @@ declare namespace LocalJSX {
         /**
           * Emitted when a floating panel is released.
          */
-        "onMdDragEnd"?: (event: MdAccordionCustomEvent<MdAccordionDragDetail>) => void;
+        "onMdDragEnd"?: (event: AwcAccordionCustomEvent<MdAccordionDragDetail>) => void;
         /**
           * Emitted continuously while a floating panel is being dragged.
          */
-        "onMdDragMove"?: (event: MdAccordionCustomEvent<MdAccordionDragDetail>) => void;
+        "onMdDragMove"?: (event: AwcAccordionCustomEvent<MdAccordionDragDetail>) => void;
         /**
           * Emitted once a floating panel starts being dragged.
          */
-        "onMdDragStart"?: (event: MdAccordionCustomEvent<MdAccordionDragDetail>) => void;
+        "onMdDragStart"?: (event: AwcAccordionCustomEvent<MdAccordionDragDetail>) => void;
         /**
           * Emitted when items are reordered via drag-and-drop or keyboard (Alt+ArrowUp / Alt+ArrowDown). `order` is the new index sequence relative to the original order, e.g. moving the item that was at index 0 to index 2 yields `order: [1, 2, 0]`.
          */
-        "onMdReorder"?: (event: MdAccordionCustomEvent<{
+        "onMdReorder"?: (event: AwcAccordionCustomEvent<{
     from: number;
     to: number;
     order: number[];
@@ -10006,7 +10006,7 @@ declare namespace LocalJSX {
         /**
           * Emitted when an item expands or collapses. Detail carries the full set of expanded indices.
          */
-        "onMdToggle"?: (event: MdAccordionCustomEvent<{
+        "onMdToggle"?: (event: AwcAccordionCustomEvent<{
     index: number;
     expanded: boolean;
     expandedIndices: number[];
@@ -10027,7 +10027,7 @@ declare namespace LocalJSX {
          */
         "reorderable"?: boolean;
         /**
-          * Motion preset applied when items expand and collapse. The prop is reflected so the item CSS can pick it up via `:host-context(md-accordion[transition="…"])`.  - `expressive` (default) — full MD3 Expressive choreography:    asymmetric easing (decelerate-on-open, accelerate-on-close),    spring-spatial chevron rotation, container shape & elevation    morph, leading-icon FILL-axis swap. Use for hero surfaces,    settings shells, anything that wants to feel premium. - `standard` — MD3 standard easing (symmetric `emphasized`) with    no spring overshoot. Container morph still happens. The    "neutral" preset — good default for dense product UI. - `fade` — content fades in/out alongside the height animation    using shorter `standard` easing. Chevron rotates without a    spring. Best for content-heavy panels (forms, long copy)    where the motion should be unobtrusive. - `collapse` — pure height collapse with simple `ease-in-out`    timing — no spring, no morph, no fade. The classic    "browser disclosure" look. - `none` — disables every transition (instant snap). Useful for    automated tests, screenshot harnesses, or environments where    motion is undesirable.
+          * Motion preset applied when items expand and collapse. The prop is reflected so the item CSS can pick it up via `:host-context(awc-accordion[transition="…"])`.  - `expressive` (default) — full MD3 Expressive choreography:    asymmetric easing (decelerate-on-open, accelerate-on-close),    spring-spatial chevron rotation, container shape & elevation    morph, leading-icon FILL-axis swap. Use for hero surfaces,    settings shells, anything that wants to feel premium. - `standard` — MD3 standard easing (symmetric `emphasized`) with    no spring overshoot. Container morph still happens. The    "neutral" preset — good default for dense product UI. - `fade` — content fades in/out alongside the height animation    using shorter `standard` easing. Chevron rotates without a    spring. Best for content-heavy panels (forms, long copy)    where the motion should be unobtrusive. - `collapse` — pure height collapse with simple `ease-in-out`    timing — no spring, no morph, no fade. The classic    "browser disclosure" look. - `none` — disables every transition (instant snap). Useful for    automated tests, screenshot harnesses, or environments where    motion is undesirable.
           * @default 'expressive'
          */
         "transition"?: 'expressive' | 'standard' | 'fade' | 'collapse' | 'none';
@@ -10042,7 +10042,7 @@ declare namespace LocalJSX {
          */
         "variant"?: 'filled' | 'outlined';
     }
-    interface MdAccordionItem {
+    interface AwcAccordionItem {
         /**
           * Whether the item can be collapsed when it is expanded. Set to `false` to implement the APG variant where the accordion does not permit a panel to be collapsed — the open button then advertises `aria-disabled="true"`, and Enter / Space / click no longer toggle it. Typically managed by the parent's `keep-one-expanded` mode.
           * @default true
@@ -10069,7 +10069,7 @@ declare namespace LocalJSX {
          */
         "expanded"?: boolean;
         /**
-          * ARIA heading level (`aria-level`) for the item's heading wrapper. Renders a native `<h1>`–`<h6>` so the implicit semantics match the page's information architecture. Per WAI-ARIA APG: "an element with role heading that has a value set for aria-level that is appropriate for the information architecture of the page".  Set per-item, or let the parent `<md-accordion heading-level>` propagate the same value to every item.
+          * ARIA heading level (`aria-level`) for the item's heading wrapper. Renders a native `<h1>`–`<h6>` so the implicit semantics match the page's information architecture. Per WAI-ARIA APG: "an element with role heading that has a value set for aria-level that is appropriate for the information architecture of the page".  Set per-item, or let the parent `<awc-accordion heading-level>` propagate the same value to every item.
           * @default 3
          */
         "headingLevel"?: 1 | 2 | 3 | 4 | 5 | 6;
@@ -10086,23 +10086,23 @@ declare namespace LocalJSX {
         /**
           * Internal event the parent listens to for arrow-key roving focus. Bubbles + composed so the parent receives it through the shadow.
          */
-        "onMdItemRequestFocus"?: (event: MdAccordionItemCustomEvent<{
+        "onMdItemRequestFocus"?: (event: AwcAccordionItemCustomEvent<{
     direction: 'next' | 'prev' | 'first' | 'last';
     from: number;
   }>) => void;
         /**
           * Internal event the parent listens to for Alt+Arrow keyboard reordering. Bubbles + composed so the parent receives it through the shadow.
          */
-        "onMdItemRequestReorder"?: (event: MdAccordionItemCustomEvent<{
+        "onMdItemRequestReorder"?: (event: AwcAccordionItemCustomEvent<{
     direction: 'up' | 'down';
     from: number;
   }>) => void;
         /**
-          * Emitted whenever the item toggles. The parent `md-accordion` uses this to coordinate exclusive mode.
+          * Emitted whenever the item toggles. The parent `awc-accordion` uses this to coordinate exclusive mode.
          */
-        "onMdItemToggle"?: (event: MdAccordionItemCustomEvent<{ expanded: boolean; index: number }>) => void;
+        "onMdItemToggle"?: (event: AwcAccordionItemCustomEvent<{ expanded: boolean; index: number }>) => void;
         /**
-          * Role applied to the accordion panel. APG recommends `region` for structural clarity, but warns against using it when more than ~6 panels can be open at once (landmark proliferation). The parent `<md-accordion region>` orchestrates this automatically.  - `region` (default) — full landmark semantics. - `group` — semantically a group but not a landmark. - `none` — drop the role entirely (still labelled via aria-labelledby).
+          * Role applied to the accordion panel. APG recommends `region` for structural clarity, but warns against using it when more than ~6 panels can be open at once (landmark proliferation). The parent `<awc-accordion region>` orchestrates this automatically.  - `region` (default) — full landmark semantics. - `group` — semantically a group but not a landmark. - `none` — drop the role entirely (still labelled via aria-labelledby).
           * @default 'region'
          */
         "regionRole"?: | 'region'
@@ -10120,16 +10120,16 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * `md-app-bar` — Material Design 3 App Bar.
+     * `awc-app-bar` — Material Design 3 App Bar.
      * Implements the current (M3 Expressive) app-bars specification:
      *   https://m3.material.io/components/app-bars/specs
      * Size variants: `small` (64px), `medium` (112/136px expanded), `large`
      * (120/152px expanded), and `search` (inline search field in the 64px row).
      * Flexible `medium` / `large` bars always render the expanded headline block.
      * Title alignment (`title-alignment`) is configuration, not a variant.
-     * Selecting the search field should open an `md-search` view via `mdSearchActivate`.
+     * Selecting the search field should open an `awc-search` view via `mdSearchActivate`.
      */
-    interface MdAppBar {
+    interface AwcAppBar {
         /**
           * Density scale: 0 (default 64px row), -1 (60px), -2 (56px), -3 (52px), -4 (48px). Tightens the action row, icon targets, search field, and expanded heights.
           * @default 0
@@ -10153,15 +10153,15 @@ declare namespace LocalJSX {
         /**
           * Emitted when the prop-based leading icon button is activated.
          */
-        "onMdLeadingClick"?: (event: MdAppBarCustomEvent<MouseEvent>) => void;
+        "onMdLeadingClick"?: (event: AwcAppBarCustomEvent<MouseEvent>) => void;
         /**
-          * Search variant only: emitted when the inline search field is selected (click, focus, Enter, or Space). Wire this to `md-search.show()` to open the full-screen search view per the MD3 spec.
+          * Search variant only: emitted when the inline search field is selected (click, focus, Enter, or Space). Wire this to `awc-search.show()` to open the full-screen search view per the MD3 spec.
          */
-        "onMdSearchActivate"?: (event: MdAppBarCustomEvent<{ value: string }>) => void;
+        "onMdSearchActivate"?: (event: AwcAppBarCustomEvent<{ value: string }>) => void;
         /**
           * Search variant only: emitted on every inline search field input change.
          */
-        "onMdSearchInput"?: (event: MdAppBarCustomEvent<{ value: string }>) => void;
+        "onMdSearchInput"?: (event: AwcAppBarCustomEvent<{ value: string }>) => void;
         /**
           * When true, applies the scrolled container surface colour per M3 app bar common-colors (`surface` → `surface-container`). Wire from your scroll listener; the component does not observe scroll position itself.
           * @default false
@@ -10204,16 +10204,16 @@ declare namespace LocalJSX {
         "variant"?: 'small' | 'medium' | 'large' | 'search';
     }
     /**
-     * md-area-chart — Material Design 3 area / streamgraph chart,
+     * awc-area-chart — Material Design 3 area / streamgraph chart,
      * rendered by the in-house engine (Canvas2D + a DOM text
      * overlay). No ECharts.
-     * Differences from `md-line-chart`:
+     * Differences from `awc-line-chart`:
      *   • the line is always filled with a gradient
      *   • stacking defaults to `'normal'` (areas stack additively)
      *   • supports the `silhouette` streamgraph baseline
      *   • markers are off by default
      */
-    interface MdAreaChart {
+    interface AwcAreaChart {
         /**
           * Entry-animation variant: `expressive` (default), `grow`, `fade`, `draw`, or `none`.
           * @default 'expressive'
@@ -10321,25 +10321,25 @@ declare namespace LocalJSX {
         /**
           * Fires when a series' filled area is clicked — the band between its line and its base (its own band when stacked), excluding its line and points.
          */
-        "onMdAreaClick"?: (event: MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>) => void;
+        "onMdAreaClick"?: (event: AwcAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>) => void;
         /**
           * Fires when the plot background is clicked (inside the plot, but not on a mark, line or area): the nearest x plus every visible series' value there.
          */
-        "onMdAxisClick"?: (event: MdAreaChartCustomEvent<MdChartAxisClickDetail>) => void;
-        "onMdHover"?: (event: MdAreaChartCustomEvent<MdChartHoverDetail>) => void;
-        "onMdLegendClick"?: (event: MdAreaChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>) => void;
+        "onMdAxisClick"?: (event: AwcAreaChartCustomEvent<MdChartAxisClickDetail>) => void;
+        "onMdHover"?: (event: AwcAreaChartCustomEvent<MdChartHoverDetail>) => void;
+        "onMdLegendClick"?: (event: AwcAreaChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>) => void;
         /**
           * Fires when a series' drawn line is clicked *between* its data points (a click on a point emits `mdMarkerClick` instead).
          */
-        "onMdLineClick"?: (event: MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>) => void;
-        "onMdMarkerClick"?: (event: MdAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>) => void;
-        "onMdReady"?: (event: MdAreaChartCustomEvent<void>) => void;
+        "onMdLineClick"?: (event: AwcAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>) => void;
+        "onMdMarkerClick"?: (event: AwcAreaChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>) => void;
+        "onMdReady"?: (event: AwcAreaChartCustomEvent<void>) => void;
         /**
           * Fires when the zoom window changes (drag, slider or `setZoom`/`resetZoom`).
          */
-        "onMdZoom"?: (event: MdAreaChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>) => void;
+        "onMdZoom"?: (event: AwcAreaChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>) => void;
         /**
-          * Data fallback when no direct, unslotted `md-chart-series` children are present.
+          * Data fallback when no direct, unslotted `awc-chart-series` children are present.
           * @default []
          */
         "series"?: MdChartSeriesData[];
@@ -10390,7 +10390,7 @@ declare namespace LocalJSX {
          */
         "tooltip"?: MdChartTooltipTrigger;
         /**
-          * Replace the tooltip's content. See `md-line-chart`'s `tooltipRenderer`.
+          * Replace the tooltip's content. See `awc-line-chart`'s `tooltipRenderer`.
          */
         "tooltipRenderer"?: MdChartTooltipRenderer;
         "valueFormatter"?: (value: number | null | undefined) => string;
@@ -10402,15 +10402,15 @@ declare namespace LocalJSX {
         "zoom"?: 'none' | 'inside' | 'slider' | 'both';
     }
     /**
-     * `md-autocomplete` — Material Design 3 combobox: a text field that filters
+     * `awc-autocomplete` — Material Design 3 combobox: a text field that filters
      * a dropdown listbox **as you type in the input** (no separate search row),
      * with single or multiple (chips) selection.
-     * Built from the same primitives as `md-select` / `md-multi-select`:
+     * Built from the same primitives as `awc-select` / `awc-multi-select`:
      *   - the shared option model (`options` array of `{ value, label,
      *     supportingText?, icon?, iconColor?, disabled? }` or slotted
-     *     `<md-select-option>` children),
-     *   - `md-text-field` for the trigger (typing filters live),
-     *   - `md-menu` as a WAI-ARIA listbox popup (options carry `aria-selected`),
+     *     `<awc-select-option>` children),
+     *   - `awc-text-field` for the trigger (typing filters live),
+     *   - `awc-menu` as a WAI-ARIA listbox popup (options carry `aria-selected`),
      *   - `VirtualSelectController` for WASM-virtualized huge datasets
      *     (`virtualize`, `loadOptions()`, `filter-mode`) — the same engine as
      *     the selects, so tens of thousands of rows filter smoothly.
@@ -10418,17 +10418,17 @@ declare namespace LocalJSX {
      * focus-moves-into-popup combobox variant — option focus is announced
      * directly); Enter selects; Escape closes back to the input; Backspace on an
      * empty multi input removes the last chip.
-     * ARIA: the real textbox — the `<input>` inside md-text-field's shadow root —
+     * ARIA: the real textbox — the `<input>` inside awc-text-field's shadow root —
      * is promoted to `role="combobox"` with `aria-expanded` / `aria-autocomplete`
      * (handed over via `input-role`, since only that component renders the input),
      * and points at this component's listbox through ARIA element reflection. An
-     * IDREF could not: it would have to resolve inside md-text-field's tree, where
+     * IDREF could not: it would have to resolve inside awc-text-field's tree, where
      * the listbox is not. See `syncComboboxRefs`.
      * Extras kept from the surface this API mirrors: `free-solo` (commit arbitrary text),
      * `max-selected`, `clearable`, `disable-close-on-select`, `clear-on-blur`,
      * a custom `filterer` and `limit-results` (client-side path only).
      */
-    interface MdAutocomplete {
+    interface AwcAutocomplete {
         /**
           * Where the selection chips live (`multiple` only): around the field (`'below'` default, `'top'`, `'left'`, `'right'`) or `'inline'` inside it, before the input, wrapping onto new rows as the selection grows (the field grows with them).
           * @default 'below'
@@ -10469,7 +10469,7 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
-          * Caret glyph; rotates 180° when open (matches md-select). Slot `dropdown-icon` overrides it.
+          * Caret glyph; rotates 180° when open (matches awc-select). Slot `dropdown-icon` overrides it.
           * @default 'arrow_drop_down'
          */
         "dropdownIcon"?: string;
@@ -10566,27 +10566,27 @@ declare namespace LocalJSX {
         /**
           * Fires whenever the committed selection changes.
          */
-        "onMdChange"?: (event: MdAutocompleteCustomEvent<string | string[]>) => void;
+        "onMdChange"?: (event: AwcAutocompleteCustomEvent<string | string[]>) => void;
         /**
           * Fires when the user clears the value.
          */
-        "onMdClear"?: (event: MdAutocompleteCustomEvent<void>) => void;
+        "onMdClear"?: (event: AwcAutocompleteCustomEvent<void>) => void;
         /**
           * Fires when the menu closes.
          */
-        "onMdClose"?: (event: MdAutocompleteCustomEvent<void>) => void;
+        "onMdClose"?: (event: AwcAutocompleteCustomEvent<void>) => void;
         /**
           * Fires whenever the live input string changes.
          */
-        "onMdInput"?: (event: MdAutocompleteCustomEvent<string>) => void;
+        "onMdInput"?: (event: AwcAutocompleteCustomEvent<string>) => void;
         /**
           * Fires when the menu opens.
          */
-        "onMdOpen"?: (event: MdAutocompleteCustomEvent<void>) => void;
+        "onMdOpen"?: (event: AwcAutocompleteCustomEvent<void>) => void;
         /**
-          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like md-select embed an md-text-field, and a composed event escapes that inner shadow root, so a listener on md-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
+          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like awc-select embed an awc-text-field, and a composed event escapes that inner shadow root, so a listener on awc-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
          */
-        "onMdValidityChange"?: (event: MdAutocompleteCustomEvent<{
+        "onMdValidityChange"?: (event: AwcAutocompleteCustomEvent<{
     valid: boolean;
     validationMessage: string;
     flags: Record<string, boolean>;
@@ -10597,7 +10597,7 @@ declare namespace LocalJSX {
          */
         "open"?: boolean;
         /**
-          * Programmatic options (shared select model; `description` is accepted as a legacy alias for `supportingText`). Slotted `<md-select-option>` children take precedence when present.  Accepts either the array (property) or a **JSON string** (attribute), the same contract `md-organization-chart.nodes` uses — so a plain-HTML page can declare its dataset inline instead of reaching for a script:      <md-autocomplete options='[{"value":"a","label":"Apple"}]'></md-autocomplete>  Malformed JSON degrades to an empty list rather than throwing: a broken attribute must not take the whole field down.
+          * Programmatic options (shared select model; `description` is accepted as a legacy alias for `supportingText`). Slotted `<awc-select-option>` children take precedence when present.  Accepts either the array (property) or a **JSON string** (attribute), the same contract `awc-organization-chart.nodes` uses — so a plain-HTML page can declare its dataset inline instead of reaching for a script:      <awc-autocomplete options='[{"value":"a","label":"Apple"}]'></awc-autocomplete>  Malformed JSON degrades to an empty list rather than throwing: a broken attribute must not take the whole field down.
           * @default []
          */
         "options"?: MdAutocompleteOption[] | string;
@@ -10617,7 +10617,7 @@ declare namespace LocalJSX {
          */
         "required"?: boolean;
         /**
-          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded md-text-field. See that component for why it is opt-in.
+          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded awc-text-field. See that component for why it is opt-in.
           * @default false
          */
         "reserveSupportingSpace"?: boolean;
@@ -10656,13 +10656,13 @@ declare namespace LocalJSX {
          */
         "variant"?: 'filled' | 'outlined';
         /**
-          * Virtualization strategy (same engine as `md-select`):   - `'auto'` (default): virtualize above 200 rows.   - `'always'`: always virtualize the `options` / `loadOptions` dataset.   - `'never'`: plain DOM rendering.
+          * Virtualization strategy (same engine as `awc-select`):   - `'auto'` (default): virtualize above 200 rows.   - `'always'`: always virtualize the `options` / `loadOptions` dataset.   - `'never'`: plain DOM rendering.
           * @default 'auto'
          */
         "virtualize"?: 'auto' | 'always' | 'never';
     }
     /**
-     * `md-avatar` — a presentational identity tile that resolves the first
+     * `awc-avatar` — a presentational identity tile that resolves the first
      * available source from a clear fallback chain:
      *   1. `src` (image)  → `<img>` is rendered.
      *      On error/empty, automatically falls through to step 2.
@@ -10673,7 +10673,7 @@ declare namespace LocalJSX {
      *   4. default slot   → caller-provided fallback (icon, emoji, SVG).
      *   5. person icon    → material-symbols fallback (always available).
      */
-    interface MdAvatar {
+    interface AwcAvatar {
         /**
           * Alternative text for the image. When empty, the image is exposed to AT as decorative (`aria-hidden`); the host carries the accessible label instead (see `label`).
           * @default ''
@@ -10717,11 +10717,11 @@ declare namespace LocalJSX {
         /**
           * Image failed to load — component fell back to initials/icon.
          */
-        "onMdError"?: (event: MdAvatarCustomEvent<{ src: string }>) => void;
+        "onMdError"?: (event: AwcAvatarCustomEvent<{ src: string }>) => void;
         /**
           * Image successfully loaded.
          */
-        "onMdLoad"?: (event: MdAvatarCustomEvent<{ src: string }>) => void;
+        "onMdLoad"?: (event: AwcAvatarCustomEvent<{ src: string }>) => void;
         /**
           * Container shape. - `circle`  — fully rounded (`50%`)             [default] - `rounded` — `--md-sys-shape-corner-medium` (12px) - `square`  — sharp corners (`0`)
           * @default 'circle'
@@ -10738,7 +10738,7 @@ declare namespace LocalJSX {
          */
         "src"?: string;
     }
-    interface MdBadge {
+    interface AwcBadge {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -10755,7 +10755,7 @@ declare namespace LocalJSX {
          */
         "max"?: number;
         /**
-          * The SHAPE of the thing the badge is anchored to.  The badge pins to its containing block's top-inline-end CORNER and translates itself onto it, which is right for a `rect` host — a button, a tab, a tile. On a `circle` it is wrong for the same reason it is wrong for `md-status-dot`: a circle's bounding-box corner lies outside the visible shape, so the badge floats clear of the avatar with nothing behind it.  `circle` anchors it to the 45° point on the rim instead — the top-trailing arc, where a count badge on an avatar belongs. Percentage insets, so it is correct at every avatar size without being told the size, and it needs no hand-tuned offsets at the call site.  `rect` stays the default: changing it would move every badge already sitting on a button or a tab.
+          * The SHAPE of the thing the badge is anchored to.  The badge pins to its containing block's top-inline-end CORNER and translates itself onto it, which is right for a `rect` host — a button, a tab, a tile. On a `circle` it is wrong for the same reason it is wrong for `awc-status-dot`: a circle's bounding-box corner lies outside the visible shape, so the badge floats clear of the avatar with nothing behind it.  `circle` anchors it to the 45° point on the rim instead — the top-trailing arc, where a count badge on an avatar belongs. Percentage insets, so it is correct at every avatar size without being told the size, and it needs no hand-tuned offsets at the call site.  `rect` stays the default: changing it would move every badge already sitting on a button or a tab.
           * @default 'rect'
          */
         "shape"?: 'rect' | 'circle';
@@ -10771,7 +10771,7 @@ declare namespace LocalJSX {
         "variant"?: 'small' | 'large';
     }
     /**
-     * md-bar-chart — Material Design 3 Expressive bar chart, rendered
+     * awc-bar-chart — Material Design 3 Expressive bar chart, rendered
      * by the in-house engine (Canvas2D + a DOM text overlay). No
      * ECharts.
      *   • vertical (default) and horizontal layouts
@@ -10781,7 +10781,7 @@ declare namespace LocalJSX {
      *   • legend toggle, hover tooltip, click events
      *   • role="figure" + screen-reader-only data table
      */
-    interface MdBarChart {
+    interface AwcBarChart {
         /**
           * Entry-animation variant: `expressive` (default), `grow`, `fade`, `draw`, or `none`.
           * @default 'expressive'
@@ -10884,14 +10884,14 @@ declare namespace LocalJSX {
           * @default false
          */
         "noAnimation"?: boolean;
-        "onMdBarClick"?: (event: MdBarChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>) => void;
-        "onMdHover"?: (event: MdBarChartCustomEvent<MdChartHoverDetail>) => void;
-        "onMdLegendClick"?: (event: MdBarChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>) => void;
-        "onMdReady"?: (event: MdBarChartCustomEvent<void>) => void;
+        "onMdBarClick"?: (event: AwcBarChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>) => void;
+        "onMdHover"?: (event: AwcBarChartCustomEvent<MdChartHoverDetail>) => void;
+        "onMdLegendClick"?: (event: AwcBarChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>) => void;
+        "onMdReady"?: (event: AwcBarChartCustomEvent<void>) => void;
         /**
           * Fires when the zoom window changes (drag, slider, or `setZoom`/`resetZoom`).
          */
-        "onMdZoom"?: (event: MdBarChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>) => void;
+        "onMdZoom"?: (event: AwcBarChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>) => void;
         /**
           * Wrap the bars around a circle: one concentric RING per category, with the value axis running as an ANGLE instead of a length. A radial (polar) bar chart.  Stacking, legend hiding and percentage normalisation all work unchanged — only the step from a value to geometry differs, and the value axis deliberately spans less than the full circle, since a ring that closes on itself has no readable start or end. The quarter it gives up is where the category names go; `polar-sweep` changes how much that is.
           * @default false
@@ -10906,7 +10906,7 @@ declare namespace LocalJSX {
          */
         "polarSweep"?: number;
         /**
-          * Data fallback when no direct, unslotted `md-chart-series` children are present.
+          * Data fallback when no direct, unslotted `awc-chart-series` children are present.
           * @default []
          */
         "series"?: MdChartSeriesData[];
@@ -10939,7 +10939,7 @@ declare namespace LocalJSX {
          */
         "tooltip"?: MdChartTooltipTrigger;
         /**
-          * Replace the tooltip's content. See `md-line-chart`'s `tooltipRenderer`.
+          * Replace the tooltip's content. See `awc-line-chart`'s `tooltipRenderer`.
          */
         "tooltipRenderer"?: MdChartTooltipRenderer;
         "valueFormatter"?: (value: number | null | undefined) => string;
@@ -10956,7 +10956,7 @@ declare namespace LocalJSX {
          */
         "yAxis2"?: MdChartAxis | undefined;
         /**
-          * Interactive zoom over the CATEGORY range — the same "zoom is a view" model as `md-line-chart`:   • `inside` — drag horizontally across the plot to zoom into that span of     bars; double-click the plot to reset.   • `slider` — a range slider under the plot; drag its thumbs to resize the     window, or the grip between them to pan it.   • `both` — both gestures.  `series` / `xAxis` are never mutated: the engine is simply fed the sliced window, and hover / click / keyboard indices are rebased so consumers still see ABSOLUTE data indices. Ignored on a `polar` chart (a ring has no span to zoom). For a *value*-range zoom, set `yAxis.min` / `yAxis.max`.
+          * Interactive zoom over the CATEGORY range — the same "zoom is a view" model as `awc-line-chart`:   • `inside` — drag horizontally across the plot to zoom into that span of     bars; double-click the plot to reset.   • `slider` — a range slider under the plot; drag its thumbs to resize the     window, or the grip between them to pan it.   • `both` — both gestures.  `series` / `xAxis` are never mutated: the engine is simply fed the sliced window, and hover / click / keyboard indices are rebased so consumers still see ABSOLUTE data indices. Ignored on a `polar` chart (a ring has no span to zoom). For a *value*-range zoom, set `yAxis.min` / `yAxis.max`.
           * @default 'none'
          */
         "zoom"?: 'none' | 'inside' | 'slider' | 'both';
@@ -10978,7 +10978,7 @@ declare namespace LocalJSX {
      * full-width on mobile and a centred 640px panel on desktop; consumers
      * can opt out via `--md-bottom-sheet-width` / `--md-bottom-sheet-max-width`.
      */
-    interface MdBottomSheet {
+    interface AwcBottomSheet {
         /**
           * Show divider between content and actions
           * @default false
@@ -11012,15 +11012,15 @@ declare namespace LocalJSX {
         /**
           * Emits when dismissed via scrim click, Escape, drag, or close button
          */
-        "onMdCancel"?: (event: MdBottomSheetCustomEvent<void>) => void;
+        "onMdCancel"?: (event: AwcBottomSheetCustomEvent<void>) => void;
         /**
           * Emits when the sheet closes
          */
-        "onMdClose"?: (event: MdBottomSheetCustomEvent<void>) => void;
+        "onMdClose"?: (event: AwcBottomSheetCustomEvent<void>) => void;
         /**
           * Emits when the sheet opens
          */
-        "onMdOpen"?: (event: MdBottomSheetCustomEvent<void>) => void;
+        "onMdOpen"?: (event: AwcBottomSheetCustomEvent<void>) => void;
         /**
           * Whether the sheet is visible
           * @default false
@@ -11057,14 +11057,14 @@ declare namespace LocalJSX {
          */
         "variant"?: 'standard' | 'detached';
     }
-    interface MdBreadcrumbItem {
+    interface AwcBreadcrumbItem {
         /**
-          * Marks this item as part of the collapsed middle section. Usually set by the parent `md-breadcrumbs` when `max-items` is exceeded. Declared as a public prop (instead of just a `data-*` attribute) so Stencil re-renders the item when the parent toggles its visibility.
+          * Marks this item as part of the collapsed middle section. Usually set by the parent `awc-breadcrumbs` when `max-items` is exceeded. Declared as a public prop (instead of just a `data-*` attribute) so Stencil re-renders the item when the parent toggles its visibility.
           * @default false
          */
         "collapsed"?: boolean;
         /**
-          * When `true`, mark this item as the current page. Usually the parent `md-breadcrumbs` auto-sets this on the last child, but explicit override is supported.
+          * When `true`, mark this item as the current page. Usually the parent `awc-breadcrumbs` auto-sets this on the last child, but explicit override is supported.
           * @default false
          */
         "current"?: boolean;
@@ -11089,7 +11089,7 @@ declare namespace LocalJSX {
          */
         "icon"?: string;
         /**
-          * Position in the trail (0-indexed). Set automatically by the parent `md-breadcrumbs`. Exposed as a reactive prop so children re-render the leading separator when their position changes.
+          * Position in the trail (0-indexed). Set automatically by the parent `awc-breadcrumbs`. Exposed as a reactive prop so children re-render the leading separator when their position changes.
           * @default 0
          */
         "itemIndex"?: number;
@@ -11099,9 +11099,9 @@ declare namespace LocalJSX {
          */
         "itemTotal"?: number;
         /**
-          * Fires when the user activates a navigable crumb — i.e. when an item with a non-empty `href` (and not marked `current` / `disabled`) is clicked or activated with `Enter` while focused. The event is **cancelable**: call `event.preventDefault()` from the listener to stop the browser's default navigation. This is the recommended hook for SPA routing — let the breadcrumb render a real `<a>` (so right-click / middle-click / "Open in new tab" still work), then intercept `mdSelect` to push the route through your client-side router instead of a full page reload.  The event bubbles, so consumers can attach a single listener on the parent `<md-breadcrumbs>` for delegation. The event is composed, so listeners outside the shadow tree (the typical case) receive it.  ```ts document.querySelector('md-breadcrumbs')!   .addEventListener('mdSelect', (e) => {     const { href, label, itemIndex } = (e as CustomEvent).detail;     e.preventDefault();              // stop the <a> from navigating     myRouter.push(href);             // SPA navigation   }); ```
+          * Fires when the user activates a navigable crumb — i.e. when an item with a non-empty `href` (and not marked `current` / `disabled`) is clicked or activated with `Enter` while focused. The event is **cancelable**: call `event.preventDefault()` from the listener to stop the browser's default navigation. This is the recommended hook for SPA routing — let the breadcrumb render a real `<a>` (so right-click / middle-click / "Open in new tab" still work), then intercept `mdSelect` to push the route through your client-side router instead of a full page reload.  The event bubbles, so consumers can attach a single listener on the parent `<awc-breadcrumbs>` for delegation. The event is composed, so listeners outside the shadow tree (the typical case) receive it.  ```ts document.querySelector('awc-breadcrumbs')!   .addEventListener('mdSelect', (e) => {     const { href, label, itemIndex } = (e as CustomEvent).detail;     e.preventDefault();              // stop the <a> from navigating     myRouter.push(href);             // SPA navigation   }); ```
          */
-        "onMdSelect"?: (event: MdBreadcrumbItemCustomEvent<MdBreadcrumbSelectDetail>) => void;
+        "onMdSelect"?: (event: AwcBreadcrumbItemCustomEvent<MdBreadcrumbSelectDetail>) => void;
         /**
           * Anchor `rel` attribute.
           * @default ''
@@ -11113,7 +11113,7 @@ declare namespace LocalJSX {
          */
         "target"?: string;
     }
-    interface MdBreadcrumbs {
+    interface AwcBreadcrumbs {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -11147,14 +11147,14 @@ declare namespace LocalJSX {
         /**
           * Fires when the user reveals the full breadcrumb trail by activating the overflow ("…") toggle, or when consumers programmatically call `expand()` / `collapse()`. Not cancelable — the visibility change has already happened. Use it for analytics or to react to a user who wants to see the full path.  Bubbles + composed, so consumers outside the shadow tree (the typical case) receive it.
          */
-        "onMdExpand"?: (event: MdBreadcrumbsCustomEvent<MdBreadcrumbsExpandDetail>) => void;
+        "onMdExpand"?: (event: AwcBreadcrumbsCustomEvent<MdBreadcrumbsExpandDetail>) => void;
         /**
           * Separator glyph placed between items. Use any single character or short string (e.g. `/`, `›`, `→`, `»`). For SVG / icon separators, override `::part(separator)` from the light DOM with a CSS `background-image` — see readme.
           * @default '/'
          */
         "separator"?: string;
     }
-    interface MdButton {
+    interface AwcButton {
         /**
           * @default false
          */
@@ -11209,17 +11209,17 @@ declare namespace LocalJSX {
         /**
           * Fires when toggle mode flips the `selected` state in response to a user activation. Not cancelable — the state change has already happened. Pair with `mdClick` (cancelable) when you need a veto.  Bubbles and is composed.
          */
-        "onMdChange"?: (event: MdButtonCustomEvent<MdButtonChangeDetail>) => void;
+        "onMdChange"?: (event: AwcButtonCustomEvent<MdButtonChangeDetail>) => void;
         /**
-          * Fires every time the user activates the button (mouse click, touch, or `Enter`/`Space` while focused). The event is **cancelable** and the detail payload describes what *would* happen: the post-click toggle state, the navigation `href`, and so on.  Calling `event.preventDefault()` from a listener suppresses the default side effects (toggle flip + `href` navigation) but lets the underlying DOM click bubble. This is the hook to use for SPA routing, "are you sure?" prompts, async confirmation, etc.  The event bubbles and is composed, so listeners outside the shadow tree (the typical case) receive it.  ```ts document.querySelector('md-button')!.addEventListener('mdClick', (e) => {   const { href, selected } = (e as CustomEvent).detail;   if (!confirm('Continue?')) e.preventDefault(); }); ```
+          * Fires every time the user activates the button (mouse click, touch, or `Enter`/`Space` while focused). The event is **cancelable** and the detail payload describes what *would* happen: the post-click toggle state, the navigation `href`, and so on.  Calling `event.preventDefault()` from a listener suppresses the default side effects (toggle flip + `href` navigation) but lets the underlying DOM click bubble. This is the hook to use for SPA routing, "are you sure?" prompts, async confirmation, etc.  The event bubbles and is composed, so listeners outside the shadow tree (the typical case) receive it.  ```ts document.querySelector('awc-button')!.addEventListener('mdClick', (e) => {   const { href, selected } = (e as CustomEvent).detail;   if (!confirm('Continue?')) e.preventDefault(); }); ```
          */
-        "onMdClick"?: (event: MdButtonCustomEvent<MdButtonClickDetail>) => void;
+        "onMdClick"?: (event: AwcButtonCustomEvent<MdButtonClickDetail>) => void;
         /**
           * @default true
          */
         "ripple"?: boolean;
         /**
-          * Override the default `role="button"`. Used by composite widgets such as `md-date-picker` day cells (`role="gridcell"`). Leave empty for `button`.
+          * Override the default `role="button"`. Used by composite widgets such as `awc-date-picker` day cells (`role="gridcell"`). Leave empty for `button`.
           * @default ''
          */
         "roleOverride"?: string;
@@ -11246,7 +11246,7 @@ declare namespace LocalJSX {
          */
         "softDisabled"?: boolean;
         /**
-          * When true, suppresses the default 180° trailing-icon rotation while `aria-expanded="true"`. Use when the consumer swaps the glyph (e.g. docked `md-date-picker` month/year triggers use `chevron_right`).
+          * When true, suppresses the default 180° trailing-icon rotation while `aria-expanded="true"`. Use when the consumer swaps the glyph (e.g. docked `awc-date-picker` month/year triggers use `chevron_right`).
           * @default false
          */
         "suppressExpandIconFlip"?: boolean;
@@ -11277,7 +11277,7 @@ declare namespace LocalJSX {
          */
         "variant"?: 'filled' | 'outlined' | 'text' | 'elevated' | 'tonal';
     }
-    interface MdButtonGroup {
+    interface AwcButtonGroup {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -11292,7 +11292,7 @@ declare namespace LocalJSX {
           * Fires for each admitted child activation, including when a required selection is kept. The detail object describes both the new selection snapshot (`values`) and the diff from the previous selection (`added`, `removed`), plus the underlying `originalEvent`.  Distinct from each child button's own `mdChange` (which fires per individual button toggle); the group's `mdSelectionChange` fires once per user activation and reports the *group-level* state.  Bubbles and is composed so listeners outside the shadow tree receive it.
           * @example ```ts group.addEventListener('mdSelectionChange', (e: CustomEvent<MdButtonGroupChangeDetail>) => {   console.log('now selected:', e.detail.values);   console.log('just added:', e.detail.added);   console.log('just removed:', e.detail.removed); }); ```
          */
-        "onMdSelectionChange"?: (event: MdButtonGroupCustomEvent<MdButtonGroupChangeDetail>) => void;
+        "onMdSelectionChange"?: (event: AwcButtonGroupCustomEvent<MdButtonGroupChangeDetail>) => void;
         /**
           * When true, at least one button must remain selected
           * @default false
@@ -11319,7 +11319,7 @@ declare namespace LocalJSX {
          */
         "variant"?: 'standard' | 'connected';
     }
-    interface MdCard {
+    interface AwcCard {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -11346,26 +11346,26 @@ declare namespace LocalJSX {
          */
         "fullWidth"?: boolean;
         /**
-          * Makes the card interactive (clickable, with ripple and state layers).  When the card's own content has no focusable controls the host exposes `role="button"` + `tabindex` and is keyboard-activatable. If the content *does* include its own focusable controls (buttons, links, form fields, interactive `md-*` components) the host does not claim `role="button"` — that would be a `nested-interactive` a11y violation — and instead stays a plain container that is still mouse-clickable (emits `mdClick`) while the inner controls remain the keyboard tab stops.
+          * Makes the card interactive (clickable, with ripple and state layers).  When the card's own content has no focusable controls the host exposes `role="button"` + `tabindex` and is keyboard-activatable. If the content *does* include its own focusable controls (buttons, links, form fields, interactive `awc-*` components) the host does not claim `role="button"` — that would be a `nested-interactive` a11y violation — and instead stays a plain container that is still mouse-clickable (emits `mdClick`) while the inner controls remain the keyboard tab stops.
           * @default false
          */
         "interactive"?: boolean;
         /**
           * Emits when an interactive card is clicked or activated via keyboard
          */
-        "onMdClick"?: (event: MdCardCustomEvent<MouseEvent>) => void;
+        "onMdClick"?: (event: AwcCardCustomEvent<MouseEvent>) => void;
         /**
           * Emits when a draggable card is released after dragging
          */
-        "onMdDragEnd"?: (event: MdCardCustomEvent<MdCardDragDetail>) => void;
+        "onMdDragEnd"?: (event: AwcCardCustomEvent<MdCardDragDetail>) => void;
         /**
           * Emits continuously as a dragged card moves — use for drop-zone detection or position tracking
          */
-        "onMdDragMove"?: (event: MdCardCustomEvent<MdCardDragDetail>) => void;
+        "onMdDragMove"?: (event: AwcCardCustomEvent<MdCardDragDetail>) => void;
         /**
           * Emits once when a draggable card starts being dragged (after crossing the movement threshold)
          */
-        "onMdDragStart"?: (event: MdCardCustomEvent<MdCardDragDetail>) => void;
+        "onMdDragStart"?: (event: AwcCardCustomEvent<MdCardDragDetail>) => void;
         /**
           * Whether the ripple effect is enabled when interactive
           * @default true
@@ -11383,11 +11383,11 @@ declare namespace LocalJSX {
         "variant"?: 'elevated' | 'filled' | 'outlined';
     }
     /**
-     * Declarative series data for md-line-chart, md-area-chart and md-bar-chart.
+     * Declarative series data for awc-line-chart, awc-area-chart and awc-bar-chart.
      * Direct, unslotted children replace the parent's series array in DOM order.
      * This is a nonvisual descriptor; assign arrays and maps as JavaScript properties.
      */
-    interface MdChartSeries {
+    interface AwcChartSeries {
         /**
           * MD color role or CSS color for this series.
          */
@@ -11409,7 +11409,7 @@ declare namespace LocalJSX {
          */
         "dashAfter"?: number;
         /**
-          * Y values (number/null); md-line-chart also accepts {x,y} points and [x,y] tuples. Reassign to update.
+          * Y values (number/null); awc-line-chart also accepts {x,y} points and [x,y] tuples. Reassign to update.
           * @default []
          */
         "data"?: MdChartDatum[];
@@ -11487,14 +11487,14 @@ declare namespace LocalJSX {
         "yAxisIndex"?: number;
     }
     /**
-     * `md-checkbox` — Material Design 3 checkbox (with tri-state / indeterminate).
+     * `awc-checkbox` — Material Design 3 checkbox (with tri-state / indeterminate).
      * Form-associated: inside a `<form>` it submits its `value` under `name` when
      * checked, and restores on form reset. It is a *labelable* element — wrap it in
      * a `<label>` (clicks on the label text toggle it AND give it its accessible
      * name natively), or pass `aria-label` / `aria-labelledby` on the host. A bare,
      * unlabeled checkbox has no accessible name (axe `aria-toggle-field-name`).
      */
-    interface MdCheckbox {
+    interface AwcCheckbox {
         /**
           * Whether the checkbox is checked
           * @default false
@@ -11516,7 +11516,7 @@ declare namespace LocalJSX {
          */
         "error"?: boolean;
         /**
-          * Supporting / error message shown beneath the control.  A checkbox previously had nowhere to put a message, so a failed `required` could only surface as the browser's own validation balloon — visually unrelated to the field, and gone the moment you click away. This gives it the same inline supporting line md-text-field has.  The host is a fixed-size touch target, so the line is positioned OUT of that box rather than laid out inside it; see the CSS for why that cannot simply be a flex child.
+          * Supporting / error message shown beneath the control.  A checkbox previously had nowhere to put a message, so a failed `required` could only surface as the browser's own validation balloon — visually unrelated to the field, and gone the moment you click away. This gives it the same inline supporting line awc-text-field has.  The host is a fixed-size touch target, so the line is positioned OUT of that box rather than laid out inside it; see the CSS for why that cannot simply be a flex child.
           * @default ''
          */
         "errorText"?: string;
@@ -11537,11 +11537,11 @@ declare namespace LocalJSX {
         /**
           * Emits when checked or indeterminate state changes
          */
-        "onMdChange"?: (event: MdCheckboxCustomEvent<{ checked: boolean; indeterminate: boolean }>) => void;
+        "onMdChange"?: (event: AwcCheckboxCustomEvent<{ checked: boolean; indeterminate: boolean }>) => void;
         /**
-          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like md-select embed an md-text-field, and a composed event escapes that inner shadow root, so a listener on md-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
+          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like awc-select embed an awc-text-field, and a composed event escapes that inner shadow root, so a listener on awc-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
          */
-        "onMdValidityChange"?: (event: MdCheckboxCustomEvent<{
+        "onMdValidityChange"?: (event: AwcCheckboxCustomEvent<{
     valid: boolean;
     validationMessage: string;
     flags: Record<string, boolean>;
@@ -11567,12 +11567,12 @@ declare namespace LocalJSX {
          */
         "value"?: string;
         /**
-          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching md-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
+          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching awc-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
           * @default 'Please check this box if you want to proceed.'
          */
         "valueMissingLabel"?: string;
     }
-    interface MdChip {
+    interface AwcChip {
         /**
           * Surface style of the chip. Distinct from `variant`, which selects the M3 chip TYPE (assist / filter / input / suggestion); a chip has both.  - `outlined` (default) — transparent container with a 1px outline. - `filled` — tonal container, no outline. - `elevated` — tonal container with elevation and no outline.
           * @default 'outlined'
@@ -11623,15 +11623,15 @@ declare namespace LocalJSX {
         /**
           * Emits when the chip is clicked or activated via keyboard
          */
-        "onMdClick"?: (event: MdChipCustomEvent<void>) => void;
+        "onMdClick"?: (event: AwcChipCustomEvent<void>) => void;
         /**
           * Fires when the trailing remove ("✕") button is activated on a removable chip (by click, Enter, Space, Delete, or Backspace).  The event is **cancelable**: by default, after `mdRemove` is dispatched the chip removes itself from the DOM. Call `event.preventDefault()` in a handler to keep the chip mounted (e.g. when your state layer owns the list and will re-render with the chip gone).
          */
-        "onMdRemove"?: (event: MdChipCustomEvent<void>) => void;
+        "onMdRemove"?: (event: AwcChipCustomEvent<void>) => void;
         /**
           * Emits when the selected state changes (filter/input)
          */
-        "onMdSelect"?: (event: MdChipCustomEvent<{ selected: boolean }>) => void;
+        "onMdSelect"?: (event: AwcChipCustomEvent<{ selected: boolean }>) => void;
         /**
           * When `true`, the chip renders a trailing remove ("✕") button and responds to Delete / Backspace from the chip itself. Works on every variant.  `variant="input"` is removable by default (per MD3 spec) — setting `removable="false"` explicitly opts out of that behavior.
          */
@@ -11661,7 +11661,7 @@ declare namespace LocalJSX {
          */
         "variant"?: 'assist' | 'filter' | 'input' | 'suggestion';
     }
-    interface MdColorPicker {
+    interface AwcColorPicker {
         /**
           * Show the alpha slider + alpha hex field.
           * @default false
@@ -11704,15 +11704,15 @@ declare namespace LocalJSX {
         /**
           * Emitted when the user commits a value (release pointer, blur input, Enter, or click a preset).
          */
-        "onMdChange"?: (event: MdColorPickerCustomEvent<{ value: string }>) => void;
+        "onMdChange"?: (event: AwcColorPickerCustomEvent<{ value: string }>) => void;
         /**
           * Emitted on every change while the user drags / types.
          */
-        "onMdInput"?: (event: MdColorPickerCustomEvent<{ value: string }>) => void;
+        "onMdInput"?: (event: AwcColorPickerCustomEvent<{ value: string }>) => void;
         /**
           * Emitted when the popover opens or closes.
          */
-        "onMdOpenChange"?: (event: MdColorPickerCustomEvent<{ open: boolean }>) => void;
+        "onMdOpenChange"?: (event: AwcColorPickerCustomEvent<{ open: boolean }>) => void;
         /**
           * Whether the popover is open. Only meaningful when variant=`popover`.
           * @default false
@@ -11745,7 +11745,7 @@ declare namespace LocalJSX {
         "variant"?: ColorPickerVariant;
     }
     /**
-     * `md-date-picker` — a Material Design 3 date picker.
+     * `awc-date-picker` — a Material Design 3 date picker.
      * Variants:
      * - `modal-input` *(default)* — outlined text field + modal calendar dialog.
      * - `modal` — bare modal dialog surfaced via `show()` / `open`.
@@ -11753,7 +11753,7 @@ declare namespace LocalJSX {
      * The modal dialog can flip to a typed-entry view (date input) via the
      * header toggle, satisfying the MD3 "modal date input" pattern.
      */
-    interface MdDatePicker {
+    interface AwcDatePicker {
         /**
           * Material Symbols name for the trailing calendar toggle on the field. Ignored when a `calendar-icon` slot is provided.
           * @default 'calendar_today'
@@ -11806,7 +11806,7 @@ declare namespace LocalJSX {
         "commitOnSelect"?: boolean;
         /**
           * Character between day, month, and year in the text field (display and parsing). Leave empty to use the locale default (e.g. `/` for `en-US`, `.` for `de-DE`). The `value` prop and `mdChange` / `mdSelected` events always use ISO `YYYY-MM-DD` regardless of this setting.
-          * @example ```html <md-date-picker date-separator="/" value="2025-06-15"></md-date-picker> <!-- displays 06/15/2025 in en-US --> <md-date-picker date-separator="." locale="de-DE"></md-date-picker> <!-- displays and parses DD.MM.YYYY --> ```
+          * @example ```html <awc-date-picker date-separator="/" value="2025-06-15"></awc-date-picker> <!-- displays 06/15/2025 in en-US --> <awc-date-picker date-separator="." locale="de-DE"></awc-date-picker> <!-- displays and parses DD.MM.YYYY --> ```
           * @default ''
          */
         "dateSeparator"?: string;
@@ -11836,7 +11836,7 @@ declare namespace LocalJSX {
          */
         "errorText"?: string;
         /**
-          * Visual variant of the trigger `md-text-field` (`modal-input` and `docked`). Use `filled` with `--md-date-picker-field-container-color` for branded fills.
+          * Visual variant of the trigger `awc-text-field` (`modal-input` and `docked`). Use `filled` with `--md-date-picker-field-container-color` for branded fills.
           * @default 'outlined'
          */
         "fieldVariant"?: 'outlined' | 'filled';
@@ -11906,43 +11906,43 @@ declare namespace LocalJSX {
         /**
           * Emitted when the user dismisses without committing (scrim, Cancel, Esc).
          */
-        "onMdCancel"?: (event: MdDatePickerCustomEvent<void>) => void;
+        "onMdCancel"?: (event: AwcDatePickerCustomEvent<void>) => void;
         /**
           * Emitted when the user commits a selection.
          */
-        "onMdChange"?: (event: MdDatePickerCustomEvent<MdDatePickerChangeDetail>) => void;
+        "onMdChange"?: (event: AwcDatePickerCustomEvent<MdDatePickerChangeDetail>) => void;
         /**
           * Emitted when the picker closes for any reason.
          */
-        "onMdClose"?: (event: MdDatePickerCustomEvent<void>) => void;
+        "onMdClose"?: (event: AwcDatePickerCustomEvent<void>) => void;
         /**
           * Emitted on every keystroke in a text-entry field.
          */
-        "onMdInput"?: (event: MdDatePickerCustomEvent<{ value: string }>) => void;
+        "onMdInput"?: (event: AwcDatePickerCustomEvent<{ value: string }>) => void;
         /**
           * Emitted when the user opens the month or year selection menu / grid.
          */
-        "onMdMenuOpen"?: (event: MdDatePickerCustomEvent<MdDatePickerMenuOpenDetail>) => void;
+        "onMdMenuOpen"?: (event: AwcDatePickerCustomEvent<MdDatePickerMenuOpenDetail>) => void;
         /**
           * Emitted when the user picks a month or year from a selection menu / grid.
          */
-        "onMdMenuSelect"?: (event: MdDatePickerCustomEvent<MdDatePickerMenuSelectDetail>) => void;
+        "onMdMenuSelect"?: (event: AwcDatePickerCustomEvent<MdDatePickerMenuSelectDetail>) => void;
         /**
           * Emitted when the user toggles between calendar and typed-entry views.
          */
-        "onMdModeChange"?: (event: MdDatePickerCustomEvent<MdDatePickerModeChangeDetail>) => void;
+        "onMdModeChange"?: (event: AwcDatePickerCustomEvent<MdDatePickerModeChangeDetail>) => void;
         /**
           * Emitted when the picker opens.
          */
-        "onMdOpen"?: (event: MdDatePickerCustomEvent<void>) => void;
+        "onMdOpen"?: (event: AwcDatePickerCustomEvent<void>) => void;
         /**
           * Emitted when the user selects a day in the calendar (click or keyboard).
          */
-        "onMdSelected"?: (event: MdDatePickerCustomEvent<MdDatePickerSelectedDetail>) => void;
+        "onMdSelected"?: (event: AwcDatePickerCustomEvent<MdDatePickerSelectedDetail>) => void;
         /**
-          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like md-select embed an md-text-field, and a composed event escapes that inner shadow root, so a listener on md-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
+          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like awc-select embed an awc-text-field, and a composed event escapes that inner shadow root, so a listener on awc-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
          */
-        "onMdValidityChange"?: (event: MdDatePickerCustomEvent<{
+        "onMdValidityChange"?: (event: AwcDatePickerCustomEvent<{
     valid: boolean;
     validationMessage: string;
     flags: Record<string, boolean>;
@@ -11950,7 +11950,7 @@ declare namespace LocalJSX {
         /**
           * Emitted when the displayed calendar month/year changes from user navigation.
          */
-        "onMdViewChange"?: (event: MdDatePickerCustomEvent<MdDatePickerViewChangeDetail>) => void;
+        "onMdViewChange"?: (event: AwcDatePickerCustomEvent<MdDatePickerViewChangeDetail>) => void;
         /**
           * Whether the modal / docked panel is open. Two-way bindable.
           * @default false
@@ -11987,7 +11987,7 @@ declare namespace LocalJSX {
          */
         "required"?: boolean;
         /**
-          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded md-text-field. See that component for why it is opt-in.
+          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded awc-text-field. See that component for why it is opt-in.
           * @default false
          */
         "reserveSupportingSpace"?: boolean;
@@ -12022,7 +12022,7 @@ declare namespace LocalJSX {
          */
         "value"?: string;
         /**
-          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching md-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
+          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching awc-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
           * @default 'Please choose a date.'
          */
         "valueMissingLabel"?: string;
@@ -12037,7 +12037,7 @@ declare namespace LocalJSX {
          */
         "yearGridLabel"?: string;
     }
-    interface MdDialog {
+    interface AwcDialog {
         /**
           * Label for the default cancel action button (slot fallback). Leave empty to derive from `locale`.
           * @default ''
@@ -12091,15 +12091,15 @@ declare namespace LocalJSX {
         /**
           * Cancelable request to dismiss via Escape, the scrim, or a built-in Cancel or Close button.
          */
-        "onMdCancel"?: (event: MdDialogCustomEvent<void>) => void;
+        "onMdCancel"?: (event: AwcDialogCustomEvent<void>) => void;
         /**
           * Emits when the dialog closes
          */
-        "onMdClose"?: (event: MdDialogCustomEvent<void>) => void;
+        "onMdClose"?: (event: AwcDialogCustomEvent<void>) => void;
         /**
           * Emits when the dialog opens
          */
-        "onMdOpen"?: (event: MdDialogCustomEvent<void>) => void;
+        "onMdOpen"?: (event: AwcDialogCustomEvent<void>) => void;
         /**
           * Whether the dialog is open
           * @default false
@@ -12111,7 +12111,7 @@ declare namespace LocalJSX {
          */
         "scrimDismissible"?: boolean;
     }
-    interface MdDivider {
+    interface AwcDivider {
         /**
           * Middle-inset: 16px margin on both sides
           * @default false
@@ -12133,7 +12133,7 @@ declare namespace LocalJSX {
          */
         "vertical"?: boolean;
     }
-    interface MdFab {
+    interface AwcFab {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -12144,7 +12144,7 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
-          * Whether the FAB shows its label (extended) or collapses to an icon-only circle. Leave unset for the default behaviour (extended whenever a `label` is provided). Set explicitly — e.g. by `<md-navigation-rail>` on collapse — to morph between extended and icon-only: the label width/opacity springs closed and the container shrinks to a 56px circle, while the label stays available as the accessible name.
+          * Whether the FAB shows its label (extended) or collapses to an icon-only circle. Leave unset for the default behaviour (extended whenever a `label` is provided). Set explicitly — e.g. by `<awc-navigation-rail>` on collapse — to morph between extended and icon-only: the label width/opacity springs closed and the container shrinks to a 56px circle, while the label stays available as the accessible name.
          */
         "extended"?: boolean;
         /**
@@ -12160,9 +12160,9 @@ declare namespace LocalJSX {
          */
         "lowered"?: boolean;
         /**
-          * Fires when the user activates the FAB (mouse click, touch, or `Enter`/`Space` while focused). Not emitted when `disabled` or `soft-disabled`. Bubbles and is composed so a delegated listener on a parent element works.  ```ts document.querySelector('md-fab')!.addEventListener('mdClick', (e) => {   const mouseEvent = (e as CustomEvent<MouseEvent>).detail;   console.log('FAB clicked at', mouseEvent.clientX, mouseEvent.clientY); }); ```
+          * Fires when the user activates the FAB (mouse click, touch, or `Enter`/`Space` while focused). Not emitted when `disabled` or `soft-disabled`. Bubbles and is composed so a delegated listener on a parent element works.  ```ts document.querySelector('awc-fab')!.addEventListener('mdClick', (e) => {   const mouseEvent = (e as CustomEvent<MouseEvent>).detail;   console.log('FAB clicked at', mouseEvent.clientX, mouseEvent.clientY); }); ```
          */
-        "onMdClick"?: (event: MdFabCustomEvent<MouseEvent>) => void;
+        "onMdClick"?: (event: AwcFabCustomEvent<MouseEvent>) => void;
         /**
           * @default true
          */
@@ -12180,7 +12180,7 @@ declare namespace LocalJSX {
          */
         "variant"?: 'surface' | 'primary-container' | 'secondary-container' | 'tertiary-container' | 'primary' | 'secondary' | 'tertiary';
     }
-    interface MdFabMenu {
+    interface AwcFabMenu {
         /**
           * ID of the anchor FAB element to position relative to.
           * @default ''
@@ -12199,11 +12199,11 @@ declare namespace LocalJSX {
         /**
           * Fires when the menu closes.
          */
-        "onMdClose"?: (event: MdFabMenuCustomEvent<void>) => void;
+        "onMdClose"?: (event: AwcFabMenuCustomEvent<void>) => void;
         /**
           * Fires when the menu opens.
          */
-        "onMdOpen"?: (event: MdFabMenuCustomEvent<void>) => void;
+        "onMdOpen"?: (event: AwcFabMenuCustomEvent<void>) => void;
         /**
           * Whether the menu is open.
           * @default false
@@ -12225,7 +12225,7 @@ declare namespace LocalJSX {
          */
         "variant"?: 'primary' | 'secondary' | 'tertiary';
     }
-    interface MdFabMenuItem {
+    interface AwcFabMenuItem {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -12249,9 +12249,9 @@ declare namespace LocalJSX {
         /**
           * Fires when the item is activated.
          */
-        "onMdClick"?: (event: MdFabMenuItemCustomEvent<void>) => void;
+        "onMdClick"?: (event: AwcFabMenuItemCustomEvent<void>) => void;
         /**
-          * When `true`, paints the keyboard-focus ring even if the item does not hold DOM focus (e.g. arrow-key navigation drove `focusItem()`). Set by `md-fab-menu` during programmatic roving — not on initial open.
+          * When `true`, paints the keyboard-focus ring even if the item does not hold DOM focus (e.g. arrow-key navigation drove `focusItem()`). Set by `awc-fab-menu` during programmatic roving — not on initial open.
           * @default false
          */
         "rovingFocusVisible"?: boolean;
@@ -12261,7 +12261,7 @@ declare namespace LocalJSX {
          */
         "softDisabled"?: boolean;
     }
-    interface MdIconButton {
+    interface AwcIconButton {
         /**
           * M3 Expressive width (narrow, default, wide)
           * @default 'default'
@@ -12302,7 +12302,7 @@ declare namespace LocalJSX {
         /**
           * Fires on pointer or keyboard activation. Detail includes toggle `selected` state.
          */
-        "onMdClick"?: (event: MdIconButtonCustomEvent<{ selected: boolean }>) => void;
+        "onMdClick"?: (event: AwcIconButtonCustomEvent<{ selected: boolean }>) => void;
         /**
           * Whether to show the ripple effect
           * @default true
@@ -12359,7 +12359,7 @@ declare namespace LocalJSX {
         "variant"?: 'standard' | 'filled' | 'outlined' | 'tonal';
     }
     /**
-     * md-line-chart — Material Design 3 line chart rendered by the
+     * awc-line-chart — Material Design 3 line chart rendered by the
      * in-house chart engine (Canvas2D + a DOM text overlay). No
      * ECharts.
      * Pattern parity with MUI X Charts:
@@ -12378,7 +12378,7 @@ declare namespace LocalJSX {
      *   • a11y: role="figure" + screen-reader-only data table
      *   • fully responsive via ResizeObserver
      */
-    interface MdLineChart {
+    interface AwcLineChart {
         /**
           * Entry-animation variant: `expressive` (default), `grow`, `fade`, `draw`, or `none`.
           * @default 'expressive'
@@ -12497,37 +12497,37 @@ declare namespace LocalJSX {
         /**
           * Fires when a series' filled area is clicked (`area` charts only) — the region between that series' line and its baseline, excluding its line and points. `dataIndex` is the point the click is nearest along x.
          */
-        "onMdAreaClick"?: (event: MdLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>) => void;
+        "onMdAreaClick"?: (event: AwcLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>) => void;
         /**
           * Fires when the plot background is clicked (inside the plot, but not on a mark, line or area): the nearest x position plus every visible series' value there.
          */
-        "onMdAxisClick"?: (event: MdLineChartCustomEvent<MdChartAxisClickDetail>) => void;
+        "onMdAxisClick"?: (event: AwcLineChartCustomEvent<MdChartAxisClickDetail>) => void;
         /**
           * Fires (throttled to rAF) as the pointer crosses the plot.
          */
-        "onMdHover"?: (event: MdLineChartCustomEvent<MdChartHoverDetail>) => void;
+        "onMdHover"?: (event: AwcLineChartCustomEvent<MdChartHoverDetail>) => void;
         /**
           * Fires when a legend entry is clicked.
          */
-        "onMdLegendClick"?: (event: MdLineChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>) => void;
+        "onMdLegendClick"?: (event: AwcLineChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>) => void;
         /**
           * Fires when a series' drawn line is clicked *between* its data points (a click on a point emits `mdMarkerClick` instead). `dataIndex` is the point the click is nearest along x.
          */
-        "onMdLineClick"?: (event: MdLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>) => void;
+        "onMdLineClick"?: (event: AwcLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>) => void;
         /**
           * Fires on marker click. `dataIndex` addresses the clicked series' own `data` array (its point index, for series that carry their own x).
          */
-        "onMdMarkerClick"?: (event: MdLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>) => void;
+        "onMdMarkerClick"?: (event: AwcLineChartCustomEvent<MdChartClickDetail<MdChartXYSeries>>) => void;
         /**
           * Fires after the chart finishes its initial render.
          */
-        "onMdReady"?: (event: MdLineChartCustomEvent<void>) => void;
+        "onMdReady"?: (event: AwcLineChartCustomEvent<void>) => void;
         /**
           * Fires when the zoom window changes (drag, slider or `setZoom`/`resetZoom`).
          */
-        "onMdZoom"?: (event: MdLineChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>) => void;
+        "onMdZoom"?: (event: AwcLineChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>) => void;
         /**
-          * Series array. Each entry is one line. Empty → empty state.  `data` is either a bare list of y values, positioned by index against `xAxis.data`, or a list of points carrying their own x — `{ x: '2021-11-13', y: 0.12 }` / `['2021-11-13', 0.12]`. Points are what irregular data needs: uneven sampling, or several series measured on completely different dates. Set `xAxis.scale = 'time'` (or `'value'`) so the gaps render proportionally; series carrying their own x need no `xAxis.data` at all. Direct, unslotted `md-chart-series` children take precedence; this array remains the fallback when no such children exist.
+          * Series array. Each entry is one line. Empty → empty state.  `data` is either a bare list of y values, positioned by index against `xAxis.data`, or a list of points carrying their own x — `{ x: '2021-11-13', y: 0.12 }` / `['2021-11-13', 0.12]`. Points are what irregular data needs: uneven sampling, or several series measured on completely different dates. Set `xAxis.scale = 'time'` (or `'value'`) so the gaps render proportionally; series carrying their own x need no `xAxis.data` at all. Direct, unslotted `awc-chart-series` children take precedence; this array remains the fallback when no such children exist.
           * @default []
          */
         "series"?: MdChartXYSeries[];
@@ -12600,19 +12600,19 @@ declare namespace LocalJSX {
          */
         "yAxis"?: MdChartAxis | undefined;
         /**
-          * Interactive zoom over the x range.   • `inside` — drag horizontally across the plot to zoom into that span;     double-click anywhere in the plot to reset.   • `slider` — an `md-slider` in range mode under the plot: drag either     thumb to resize the window, click the track to jump the nearest thumb,     drag the window itself to pan. Thumbs are focusable and take     Arrow/Home/End/PageUp/PageDown.   • `both` — both of the above.  Zoom is a *view* over the data: `series`/`xAxis` are untouched, and `mdHover`/`mdMarkerClick` keep reporting absolute indices into your data.
+          * Interactive zoom over the x range.   • `inside` — drag horizontally across the plot to zoom into that span;     double-click anywhere in the plot to reset.   • `slider` — an `awc-slider` in range mode under the plot: drag either     thumb to resize the window, click the track to jump the nearest thumb,     drag the window itself to pan. Thumbs are focusable and take     Arrow/Home/End/PageUp/PageDown.   • `both` — both of the above.  Zoom is a *view* over the data: `series`/`xAxis` are untouched, and `mdHover`/`mdMarkerClick` keep reporting absolute indices into your data.
           * @default 'none'
          */
         "zoom"?: 'none' | 'inside' | 'slider' | 'both';
     }
-    interface MdList {
+    interface AwcList {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
          */
         "density"?: 0 | -1 | -2 | -3 | -4;
         /**
-          * Row interaction pattern for the whole list. A list uses exactly one interaction mode at a time (per the M3 Lists spec).  - `single-action` (default): each row is one tappable area — leading   icon + label activate together. Use `type="button"` (or selection   mode) on items. - `multi-action`: rows expose a primary action (the row body) plus   optional secondary actions in `slot="trailing"` (e.g. `md-icon-button`).   Clicks on trailing controls do not activate the primary row action;   each secondary control keeps its own focus stop and keyboard behavior.
+          * Row interaction pattern for the whole list. A list uses exactly one interaction mode at a time (per the M3 Lists spec).  - `single-action` (default): each row is one tappable area — leading   icon + label activate together. Use `type="button"` (or selection   mode) on items. - `multi-action`: rows expose a primary action (the row body) plus   optional secondary actions in `slot="trailing"` (e.g. `awc-icon-button`).   Clicks on trailing controls do not activate the primary row action;   each secondary control keeps its own focus stop and keyboard behavior.
           * @default 'single-action'
          */
         "interactionMode"?: MdListInteractionMode;
@@ -12627,22 +12627,22 @@ declare namespace LocalJSX {
          */
         "labelledby"?: string;
         /**
-          * Visual style of the list.  - `standard` (default, M3 Expressive): rows share a single rounded   chassis with **no gap** between them. The first row rounds its   top corners, the last rounds its bottom corners, and middle rows   are square so the stack reads as one continuous shape — the M3   "connected" pattern. Best for settings panels, option groups,   and iOS-style sectioned tables. To add hairline separators   between rows, interleave `<md-divider>` elements. - `segmented` (M3 Expressive): rows are individually rounded "tiles"   separated by a small gap. Each tile rounds all four corners. Best   for action sets, quick-action menus, and card-like sections where   each row should read as its own affordance.
+          * Visual style of the list.  - `standard` (default, M3 Expressive): rows share a single rounded   chassis with **no gap** between them. The first row rounds its   top corners, the last rounds its bottom corners, and middle rows   are square so the stack reads as one continuous shape — the M3   "connected" pattern. Best for settings panels, option groups,   and iOS-style sectioned tables. To add hairline separators   between rows, interleave `<awc-divider>` elements. - `segmented` (M3 Expressive): rows are individually rounded "tiles"   separated by a small gap. Each tile rounds all four corners. Best   for action sets, quick-action menus, and card-like sections where   each row should read as its own affordance.
           * @default 'standard'
          */
         "listStyle"?: MdListStyle;
         /**
           * Emitted whenever roving focus lands on a different row.
          */
-        "onMdActivate"?: (event: MdListCustomEvent<{ index: number; item: HTMLMdListItemElement }>) => void;
+        "onMdActivate"?: (event: AwcListCustomEvent<{ index: number; item: HTMLAwcListItemElement }>) => void;
         /**
           * Emitted after a drag (or keyboard) reorder completes.  - `from` / `to`: the moved row's old and new positions (item indices,   ignoring non-item children like dividers). - `order`: the new order expressed as the original (as-authored) indices,   so `order[newPosition] === originalPosition`. Use it to reorder a   backing data array in one pass.
          */
-        "onMdReorder"?: (event: MdListCustomEvent<{ from: number; to: number; order: number[] }>) => void;
+        "onMdReorder"?: (event: AwcListCustomEvent<{ from: number; to: number; order: number[] }>) => void;
         /**
           * Emitted when selection changes via user input (click / Enter / Space).
          */
-        "onMdSelect"?: (event: MdListCustomEvent<MdListSelectDetail>) => void;
+        "onMdSelect"?: (event: AwcListCustomEvent<MdListSelectDetail>) => void;
         /**
           * Enable drag-to-reorder. Each row renders a trailing drag handle (grab it to drag the row to a new position); rows can also be moved with `Alt + ArrowUp / ArrowDown` while focused. On drop the list reorders its children in the DOM and emits {@link mdReorder}. Disabled rows can't be picked up. Works alongside `single-action` / `multi-action` and selection modes.
           * @default false
@@ -12659,9 +12659,9 @@ declare namespace LocalJSX {
          */
         "selectionMode"?: MdListSelectionMode;
     }
-    interface MdListItem {
+    interface AwcListItem {
         /**
-          * The resolved ARIA role of the parent `md-list` container, propagated imperatively by that parent — authors should not touch this. It lets a row adapt its own role to its container: when the container is a `menu` / `menubar` (via `role-override`) an interactive row exposes `role="menuitem"` on the HOST itself (the host IS the widget, like `option`) and skips the inner primary widget, because a `menu` owns its direct light-DOM children (the hosts) and must own `menuitem`s — a `listitem` / `role="none"` host is a disallowed menu child (axe `aria-required-children`). Empty for a plain `list` / `listbox`, where the default `listitem` / `option` roles apply.
+          * The resolved ARIA role of the parent `awc-list` container, propagated imperatively by that parent — authors should not touch this. It lets a row adapt its own role to its container: when the container is a `menu` / `menubar` (via `role-override`) an interactive row exposes `role="menuitem"` on the HOST itself (the host IS the widget, like `option`) and skips the inner primary widget, because a `menu` owns its direct light-DOM children (the hosts) and must own `menuitem`s — a `listitem` / `role="none"` host is a disallowed menu child (axe `aria-required-children`). Empty for a plain `list` / `listbox`, where the default `listitem` / `option` roles apply.
           * @default ''
          */
         "containerRole"?: string;
@@ -12676,7 +12676,7 @@ declare namespace LocalJSX {
          */
         "disabled"?: boolean;
         /**
-          * Turns the row into a single-level collapsible disclosure. When `true`:   - a trailing **`md-icon-button`** caret renders after any author-supplied     trailing content. It is the disclosure control: it carries     `aria-expanded` + `aria-controls`, gets the icon-button pill/squircle     shape morph when selected (expanded), and its `expand_more` glyph     rotates 180° (points up) when expanded.   - the `expanded-content` slot reveals one level of flat `md-list-item`     child rows (not a nested `md-list` chassis) inline below the parent     with an MD3 expressive open (emphasized-decelerate) / retract     (emphasized-accelerate) height + opacity animation.   - clicking the row body also toggles the panel as a convenience; the     caret button additionally toggles on Enter / Space when focused.   - ArrowRight expands, ArrowLeft collapses (when the row itself is     focusable, e.g. `type="button"` / reorderable rows).
+          * Turns the row into a single-level collapsible disclosure. When `true`:   - a trailing **`awc-icon-button`** caret renders after any author-supplied     trailing content. It is the disclosure control: it carries     `aria-expanded` + `aria-controls`, gets the icon-button pill/squircle     shape morph when selected (expanded), and its `expand_more` glyph     rotates 180° (points up) when expanded.   - the `expanded-content` slot reveals one level of flat `awc-list-item`     child rows (not a nested `awc-list` chassis) inline below the parent     with an MD3 expressive open (emphasized-decelerate) / retract     (emphasized-accelerate) height + opacity animation.   - clicking the row body also toggles the panel as a convenience; the     caret button additionally toggles on Enter / Space when focused.   - ArrowRight expands, ArrowLeft collapses (when the row itself is     focusable, e.g. `type="button"` / reorderable rows).
           * @default false
          */
         "expandable"?: boolean;
@@ -12696,12 +12696,12 @@ declare namespace LocalJSX {
          */
         "href"?: string;
         /**
-          * Interaction mode propagated from parent `md-list`. Set imperatively by the parent — authors should not need to touch this directly.  - `single-action`: the whole row is one primary action. - `multi-action`: trailing slot may host secondary controls (icon   buttons, switches) that keep their own focus/click semantics.
+          * Interaction mode propagated from parent `awc-list`. Set imperatively by the parent — authors should not need to touch this directly.  - `single-action`: the whole row is one primary action. - `multi-action`: trailing slot may host secondary controls (icon   buttons, switches) that keep their own focus/click semantics.
           * @default 'single-action'
          */
         "interactionMode"?: 'single-action' | 'multi-action';
         /**
-          * Avatar image URL — forwarded to an internal `md-avatar` rendered in the leading slot. Falls back to `leadingAvatarName` / `leadingAvatarLabel` if the image fails to load.
+          * Avatar image URL — forwarded to an internal `awc-avatar` rendered in the leading slot. Falls back to `leadingAvatarName` / `leadingAvatarLabel` if the image fails to load.
           * @default ''
          */
         "leadingAvatar"?: string;
@@ -12711,12 +12711,12 @@ declare namespace LocalJSX {
          */
         "leadingAvatarAlt"?: string;
         /**
-          * Explicit initials shown by the internal `md-avatar`. Overrides the `leadingAvatarName` parsing. Used for "C", "JD" style labels.
+          * Explicit initials shown by the internal `awc-avatar`. Overrides the `leadingAvatarName` parsing. Used for "C", "JD" style labels.
           * @default ''
          */
         "leadingAvatarLabel"?: string;
         /**
-          * Full name forwarded to the internal `md-avatar` so it can auto-derive initials when no image is available (`"Ada Lovelace"` → `"AL"`). When both this and `leadingAvatarLabel` are empty the avatar falls back to a `person` icon.
+          * Full name forwarded to the internal `awc-avatar` so it can auto-derive initials when no image is available (`"Ada Lovelace"` → `"AL"`). When both this and `leadingAvatarLabel` are empty the avatar falls back to a `person` icon.
           * @default ''
          */
         "leadingAvatarName"?: string;
@@ -12743,57 +12743,57 @@ declare namespace LocalJSX {
         /**
           * Fired when an interactive row is activated (click, Enter, or Space).
          */
-        "onMdClick"?: (event: MdListItemCustomEvent<{ item: HTMLElement }>) => void;
+        "onMdClick"?: (event: AwcListItemCustomEvent<{ item: HTMLElement }>) => void;
         /**
           * Fires whenever the expanded state of an expandable row changes.
          */
-        "onMdExpand"?: (event: MdListItemCustomEvent<MdListItemExpandDetail>) => void;
+        "onMdExpand"?: (event: AwcListItemCustomEvent<MdListItemExpandDetail>) => void;
         /**
-          * Bubbles to parent `md-list` so it can manage selection state.
+          * Bubbles to parent `awc-list` so it can manage selection state.
          */
-        "onMdItemClick"?: (event: MdListItemCustomEvent<{ index: number; selected: boolean }>) => void;
+        "onMdItemClick"?: (event: AwcListItemCustomEvent<{ index: number; selected: boolean }>) => void;
         /**
-          * Internal event the parent `md-list` listens to for keyboard reordering (`Alt + ArrowUp / ArrowDown`). Bubbles + composed so it crosses the shadow boundary up to the list.
+          * Internal event the parent `awc-list` listens to for keyboard reordering (`Alt + ArrowUp / ArrowDown`). Bubbles + composed so it crosses the shadow boundary up to the list.
          */
-        "onMdItemRequestReorder"?: (event: MdListItemCustomEvent<{
+        "onMdItemRequestReorder"?: (event: AwcListItemCustomEvent<{
     direction: 'up' | 'down';
     from: number;
   }>) => void;
         /**
-          * Bubbles to parent `md-list` when an `expanded-content` child row is selected. The list re-emits `mdSelect` with the parent's list index, `childIndex`, `expanded`, and the child in `item`.
+          * Bubbles to parent `awc-list` when an `expanded-content` child row is selected. The list re-emits `mdSelect` with the parent's list index, `childIndex`, `expanded`, and the child in `item`.
          */
-        "onMdItemSelect"?: (event: MdListItemCustomEvent<{
+        "onMdItemSelect"?: (event: AwcListItemCustomEvent<{
     index: number;
     value: string;
     selected: boolean;
-    item: HTMLMdListItemElement;
+    item: HTMLAwcListItemElement;
   }>) => void;
         /**
-          * Asks the parent `md-list` to give this row roving focus.
+          * Asks the parent `awc-list` to give this row roving focus.
          */
-        "onMdRequestActivation"?: (event: MdListItemCustomEvent<void>) => void;
+        "onMdRequestActivation"?: (event: AwcListItemCustomEvent<void>) => void;
         /**
           * Overline text shown above the headline. Overridden by `slot="overline"`.
           * @default ''
          */
         "overline"?: string;
         /**
-          * Whether this row can be reordered via drag-and-drop. Set imperatively by the parent `md-list[reorderable]` — authors should not need to touch this directly. When `true` the row renders a trailing drag handle (grab it to drag) and supports `Alt + ArrowUp / ArrowDown` to move when focused. Disabled rows ignore it.
+          * Whether this row can be reordered via drag-and-drop. Set imperatively by the parent `awc-list[reorderable]` — authors should not need to touch this directly. When `true` the row renders a trailing drag handle (grab it to drag) and supports `Alt + ArrowUp / ArrowDown` to move when focused. Disabled rows ignore it.
           * @default false
          */
         "reorderable"?: boolean;
         /**
-          * When `true`, paints the keyboard-focus ring even if the row does not hold DOM focus (e.g. toolbar buttons drove `activateNext()`). Set imperatively by `md-list` during programmatic / arrow-key navigation — not on initial load.
+          * When `true`, paints the keyboard-focus ring even if the row does not hold DOM focus (e.g. toolbar buttons drove `activateNext()`). Set imperatively by `awc-list` during programmatic / arrow-key navigation — not on initial load.
           * @default false
          */
         "rovingFocusVisible"?: boolean;
         /**
-          * Selected state. Toggled by `md-list` when `selection-mode` is on.
+          * Selected state. Toggled by `awc-list` when `selection-mode` is on.
           * @default false
          */
         "selected"?: boolean;
         /**
-          * Selection mode propagated from parent `md-list`. Set imperatively by the parent — authors should not need to touch this directly. When non-`none`, the item becomes focusable + clickable regardless of `type` and renders with `role="option"` + `aria-selected`.
+          * Selection mode propagated from parent `awc-list`. Set imperatively by the parent — authors should not need to touch this directly. When non-`none`, the item becomes focusable + clickable regardless of `type` and renders with `role="option"` + `aria-selected`.
           * @default 'none'
          */
         "selectionMode"?: 'none' | 'single-select' | 'multi-select';
@@ -12808,7 +12808,7 @@ declare namespace LocalJSX {
          */
         "supportingText"?: string;
         /**
-          * Whether this item is the currently tabbable one in its parent list. Managed by `md-list`'s roving tabindex. Standalone items leave this as `true` and become focusable when `type !== 'text'`.
+          * Whether this item is the currently tabbable one in its parent list. Managed by `awc-list`'s roving tabindex. Standalone items leave this as `true` and become focusable when `type !== 'text'`.
           * @default true
          */
         "tabbable"?: boolean;
@@ -12828,12 +12828,12 @@ declare namespace LocalJSX {
          */
         "trailingSupportingText"?: string;
         /**
-          * Behavior of the row.  - `text` (default): non-interactive content row. No focus, no ripple,   no click event. Use for static labels and section headers. - `button`: focusable, ripples, fires `mdClick` on activation. - `link`: same as `button` but also navigates to `href` in `target`.  When the row sits inside an `md-list` with `selection-mode` set, the row becomes focusable + clickable regardless of `type` so users can pick from a list of plain rows without authoring extra props.
+          * Behavior of the row.  - `text` (default): non-interactive content row. No focus, no ripple,   no click event. Use for static labels and section headers. - `button`: focusable, ripples, fires `mdClick` on activation. - `link`: same as `button` but also navigates to `href` in `target`.  When the row sits inside an `awc-list` with `selection-mode` set, the row becomes focusable + clickable regardless of `type` so users can pick from a list of plain rows without authoring extra props.
           * @default 'text'
          */
         "type"?: MdListItemType;
     }
-    interface MdLoadingIndicator {
+    interface AwcLoadingIndicator {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -12850,7 +12850,7 @@ declare namespace LocalJSX {
          */
         "variant"?: 'uncontained' | 'contained';
     }
-    interface MdMenu {
+    interface AwcMenu {
         /**
           * ID of the anchor element to position relative to.
           * @default ''
@@ -12878,7 +12878,7 @@ declare namespace LocalJSX {
         "layout"?: 'standard' | 'grouped';
         "listLabel"?: string;
         /**
-          * Present the popup as a WAI-ARIA listbox (surface `role="presentation"`, anchor `aria-haspopup="listbox"`) rather than a menu. `md-select` sets this for both its virtual and non-virtual lists so the popup is a listbox of options regardless of size. (The virtual path additionally registers a provider, which adds the aria-activedescendant focus model.)
+          * Present the popup as a WAI-ARIA listbox (surface `role="presentation"`, anchor `aria-haspopup="listbox"`) rather than a menu. `awc-select` sets this for both its virtual and non-virtual lists so the popup is a listbox of options regardless of size. (The virtual path additionally registers a provider, which adds the aria-activedescendant focus model.)
           * @default false
          */
         "listbox"?: boolean;
@@ -12894,18 +12894,18 @@ declare namespace LocalJSX {
         /**
           * Fires when the menu closes. Scoped like `mdOpen` — see its note.
          */
-        "onMdClose"?: (event: MdMenuCustomEvent<void>) => void;
+        "onMdClose"?: (event: AwcMenuCustomEvent<void>) => void;
         /**
-          * Fires when the menu opens. Scoped to the menu element: `bubbles: false` stops it climbing the light-DOM tree, and `composed: false` stops it escaping the shadow root of a host that embeds this menu (md-select, md-multi-select, md-date-picker …). Without `composed: false` a `composed` event still surfaces at the embedding host as an `AT_TARGET` event — so a consumer's `mdOpen` listener on the wrapper would fire for both the wrapper's own event and this inner one (duplicate open/close). Wrappers listen via `onMdOpen` on the menu element itself, which still fires regardless.
+          * Fires when the menu opens. Scoped to the menu element: `bubbles: false` stops it climbing the light-DOM tree, and `composed: false` stops it escaping the shadow root of a host that embeds this menu (awc-select, awc-multi-select, awc-date-picker …). Without `composed: false` a `composed` event still surfaces at the embedding host as an `AT_TARGET` event — so a consumer's `mdOpen` listener on the wrapper would fire for both the wrapper's own event and this inner one (duplicate open/close). Wrappers listen via `onMdOpen` on the menu element itself, which still fires regardless.
          */
-        "onMdOpen"?: (event: MdMenuCustomEvent<void>) => void;
+        "onMdOpen"?: (event: AwcMenuCustomEvent<void>) => void;
         /**
           * Whether the menu is open.
           * @default false
          */
         "open"?: boolean;
         /**
-          * When set, the menu does NOT auto-dismiss in response to interaction elsewhere on the page. By default a menu closes when:   1. The user clicks outside the menu and its anchor.   2. Another non-persistent menu opens (single-open coordination —      opening menu B closes menu A so two top-level menus never      overlap each other on screen).  `persistent` opts out of both auto-dismiss paths. The menu then only closes via `close()`, the anchor's toggle, item activation, or Escape. Useful for modal-style pickers, multi-step menus, and any context where the consumer manages dismissal explicitly.  Submenus (an `<md-menu>` rendered inside a parent menu's `submenu` slot) are never affected by sibling-menu dismissal even without this flag — ancestors and descendants are always preserved.
+          * When set, the menu does NOT auto-dismiss in response to interaction elsewhere on the page. By default a menu closes when:   1. The user clicks outside the menu and its anchor.   2. Another non-persistent menu opens (single-open coordination —      opening menu B closes menu A so two top-level menus never      overlap each other on screen).  `persistent` opts out of both auto-dismiss paths. The menu then only closes via `close()`, the anchor's toggle, item activation, or Escape. Useful for modal-style pickers, multi-step menus, and any context where the consumer manages dismissal explicitly.  Submenus (an `<awc-menu>` rendered inside a parent menu's `submenu` slot) are never affected by sibling-menu dismissal even without this flag — ancestors and descendants are always preserved.
           * @default false
          */
         "persistent"?: boolean;
@@ -12935,7 +12935,7 @@ declare namespace LocalJSX {
          */
         "variant"?: 'baseline' | 'standard' | 'vibrant';
     }
-    interface MdMenuItem {
+    interface AwcMenuItem {
         /**
           * Small badge label (e.g. "New") displayed before the trailing area.
           * @default ''
@@ -12984,9 +12984,9 @@ declare namespace LocalJSX {
         /**
           * Fires when the item is activated.
          */
-        "onMdClick"?: (event: MdMenuItemCustomEvent<void>) => void;
+        "onMdClick"?: (event: AwcMenuItemCustomEvent<void>) => void;
         /**
-          * ARIA presentation. `'menuitem'` (default) exposes the item with the menu role family (`menuitem` / `menuitemradio` / `menuitemcheckbox`, state via `aria-checked`). `'option'` exposes it as a listbox option (`role="option"`, state via `aria-selected`) — used by `md-select` so the popup is a proper WAI-ARIA combobox/listbox rather than a menu.
+          * ARIA presentation. `'menuitem'` (default) exposes the item with the menu role family (`menuitem` / `menuitemradio` / `menuitemcheckbox`, state via `aria-checked`). `'option'` exposes it as a listbox option (`role="option"`, state via `aria-selected`) — used by `awc-select` so the popup is a proper WAI-ARIA combobox/listbox rather than a menu.
           * @default 'menuitem'
          */
         "presentation"?: 'menuitem' | 'option';
@@ -13016,7 +13016,7 @@ declare namespace LocalJSX {
          */
         "type"?: 'button' | 'checkbox' | 'radio';
     }
-    interface MdMenuItemGroup {
+    interface AwcMenuItemGroup {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -13029,7 +13029,7 @@ declare namespace LocalJSX {
         "label"?: string;
     }
     /**
-     * md-meter — a read-only graphical display of a numeric value within a known
+     * awc-meter — a read-only graphical display of a numeric value within a known
      * range (storage used, quota, password strength, battery level).
      * The semantics live on the HOST: `role="meter"` with the full ARIA value
      * contract, a purely presentational track + indicator inside the shadow root
@@ -13047,9 +13047,9 @@ declare namespace LocalJSX {
      * middle and the label beneath. The ARIA lives on the host either way, so the
      * shape is presentational and swapping it changes nothing for a screen reader.
      */
-    interface MdMeter {
+    interface AwcMeter {
         /**
-          * Colour role applied to the fill and track. Any role name the THEME defines is accepted, not just the listed ones — the meter resolves `<name>` to the `--md-sys-color-<name>` / `-<name>-container` pair at runtime, so `color="brand"` works as soon as a theme ships those tokens.  The default (`primary`) keeps md-progress-indicator's neutral look: primary fill on a secondary-container track. Every other role paints `<role>` fill on a `<role>-container` track.
+          * Colour role applied to the fill and track. Any role name the THEME defines is accepted, not just the listed ones — the meter resolves `<name>` to the `--md-sys-color-<name>` / `-<name>-container` pair at runtime, so `color="brand"` works as soon as a theme ships those tokens.  The default (`primary`) keeps awc-progress-indicator's neutral look: primary fill on a secondary-container track. Every other role paints `<role>` fill on a `<role>-container` track.
           * @default 'primary'
          */
         "color"?: | 'primary'
@@ -13100,7 +13100,7 @@ declare namespace LocalJSX {
          */
         "showValue"?: boolean;
         /**
-          * Ring diameter in dp — circular only, ignored by the bar. Clamped to 24…240 like md-progress-indicator, and tapered by density through the `--md-meter-size` hook.
+          * Ring diameter in dp — circular only, ignored by the bar. Clamped to 24…240 like awc-progress-indicator, and tapered by density through the `--md-meter-size` hook.
           * @default 48
          */
         "size"?: number;
@@ -13126,16 +13126,16 @@ declare namespace LocalJSX {
         "variant"?: 'linear' | 'circular';
     }
     /**
-     * `md-multi-select` — Material Design 3 multi-value dropdown.
-     * Shares its internals with `md-select`: an `md-text-field` trigger and an
-     * `md-menu` option surface. Options come from slotted `<md-select-option>`
+     * `awc-multi-select` — Material Design 3 multi-value dropdown.
+     * Shares its internals with `awc-select`: an `awc-text-field` trigger and an
+     * `awc-menu` option surface. Options come from slotted `<awc-select-option>`
      * children (primary API) or the programmatic `options` array. Each becomes a
-     * `type="checkbox"` `md-menu-item` so several can be selected at once, and the
+     * `type="checkbox"` `awc-menu-item` so several can be selected at once, and the
      * menu uses `keep-open` so multiple toggles don't dismiss it.
      * Selected values render in the trigger as removable chips (`display-mode="chips"`),
      * a "{n} selected" count, or comma-joined text.
      */
-    interface MdMultiSelect {
+    interface AwcMultiSelect {
         /**
           * For `display-mode="chips-inline"`, how the in-field chips handle running out of room:   - `'count'` (default): chips stay on ONE line; the field keeps its normal     height and the chips that don't fit collapse into a trailing `+N` counter     chip (click it — or the field — to open the menu and manage the full set).   - `'wrap'`: chips wrap onto new rows and the field grows to fit them.
           * @default 'count'
@@ -13230,12 +13230,12 @@ declare namespace LocalJSX {
          */
         "loadingText"?: string;
         /**
-          * Match the dropdown width to the trigger. When `false` the menu sizes to content. Maps to `md-menu`'s `match-anchor-width`. Default `true`.
+          * Match the dropdown width to the trigger. When `false` the menu sizes to content. Maps to `awc-menu`'s `match-anchor-width`. Default `true`.
           * @default true
          */
         "matchTriggerWidth"?: boolean;
         /**
-          * Max height of the dropdown menu (px), forwarded to `md-menu`. Virtualized lists fall back to 320 when unset (they need a bounded scroll viewport).
+          * Max height of the dropdown menu (px), forwarded to `awc-menu`. Virtualized lists fall back to 320 when unset (they need a bounded scroll viewport).
          */
         "maxHeight"?: number;
         /**
@@ -13261,27 +13261,27 @@ declare namespace LocalJSX {
         /**
           * Emits the full selected-value array whenever the selection changes.
          */
-        "onMdChange"?: (event: MdMultiSelectCustomEvent<string[]>) => void;
+        "onMdChange"?: (event: AwcMultiSelectCustomEvent<string[]>) => void;
         /**
           * Emits when the clear button empties the selection.
          */
-        "onMdClear"?: (event: MdMultiSelectCustomEvent<void>) => void;
+        "onMdClear"?: (event: AwcMultiSelectCustomEvent<void>) => void;
         /**
           * Emits when the menu closes.
          */
-        "onMdClose"?: (event: MdMultiSelectCustomEvent<void>) => void;
+        "onMdClose"?: (event: AwcMultiSelectCustomEvent<void>) => void;
         /**
           * Emits when the menu opens.
          */
-        "onMdOpen"?: (event: MdMultiSelectCustomEvent<void>) => void;
+        "onMdOpen"?: (event: AwcMultiSelectCustomEvent<void>) => void;
         /**
           * Emits the removed value when a chip is dismissed.
          */
-        "onMdRemove"?: (event: MdMultiSelectCustomEvent<string>) => void;
+        "onMdRemove"?: (event: AwcMultiSelectCustomEvent<string>) => void;
         /**
-          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like md-select embed an md-text-field, and a composed event escapes that inner shadow root, so a listener on md-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
+          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like awc-select embed an awc-text-field, and a composed event escapes that inner shadow root, so a listener on awc-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
          */
-        "onMdValidityChange"?: (event: MdMultiSelectCustomEvent<{
+        "onMdValidityChange"?: (event: AwcMultiSelectCustomEvent<{
     valid: boolean;
     validationMessage: string;
     flags: Record<string, boolean>;
@@ -13292,7 +13292,7 @@ declare namespace LocalJSX {
          */
         "open"?: boolean;
         /**
-          * Programmatic options. Slotted `md-select-option` children take precedence.  Accepts the array (property) or a **JSON string** (attribute), so a plain-HTML page can declare its data inline instead of reaching for a script. Malformed JSON degrades to an empty list with a console warning.
+          * Programmatic options. Slotted `awc-select-option` children take precedence.  Accepts the array (property) or a **JSON string** (attribute), so a plain-HTML page can declare its data inline instead of reaching for a script. Malformed JSON degrades to an empty list with a console warning.
           * @default []
          */
         "options"?: SelectOptionInit[] | string;
@@ -13302,7 +13302,7 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
-          * Menu placement relative to the trigger — forwarded to `md-menu`.
+          * Menu placement relative to the trigger — forwarded to `awc-menu`.
           * @default 'bottom-start'
          */
         "placement"?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
@@ -13312,7 +13312,7 @@ declare namespace LocalJSX {
          */
         "required"?: boolean;
         /**
-          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded md-text-field. See that component for why it is opt-in.
+          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded awc-text-field. See that component for why it is opt-in.
           * @default false
          */
         "reserveSupportingSpace"?: boolean;
@@ -13351,7 +13351,7 @@ declare namespace LocalJSX {
          */
         "supportingText"?: string;
         /**
-          * Trigger style: `'field'` (default) is the readonly md-text-field; `'button'` is a compact button (leading icon + label) that only opens the drawer — the selection shows as removable chips beside it (pair with `chip-position` `left`/`right`). The button always shows chips regardless of `display-mode`.
+          * Trigger style: `'field'` (default) is the readonly awc-text-field; `'button'` is a compact button (leading icon + label) that only opens the drawer — the selection shows as removable chips beside it (pair with `chip-position` `left`/`right`). The button always shows chips regardless of `display-mode`.
           * @default 'field'
          */
         "trigger"?: 'field' | 'button';
@@ -13376,7 +13376,7 @@ declare namespace LocalJSX {
          */
         "valueMissingLabel"?: string;
         /**
-          * Visual variant — forwarded to the inner `md-text-field`.
+          * Visual variant — forwarded to the inner `awc-text-field`.
           * @default 'outlined'
          */
         "variant"?: 'filled' | 'outlined';
@@ -13387,9 +13387,9 @@ declare namespace LocalJSX {
         "virtualize"?: 'auto' | 'always' | 'never';
     }
     /**
-     * `md-navigation-bar` — Material Design 3 navigation bar.
+     * `awc-navigation-bar` — Material Design 3 navigation bar.
      * A bottom-anchored row of 3–5 top-level destinations, optimized for
-     * compact-width screens (mobile). Each destination is an `<md-navigation-tab>`
+     * compact-width screens (mobile). Each destination is an `<awc-navigation-tab>`
      * child; the bar orchestrates selection, label visibility, keyboard
      * navigation (roving tabindex + arrow keys), and emits change events.
      * References:
@@ -13398,7 +13398,7 @@ declare namespace LocalJSX {
      *   - {@link https://m3.material.io/components/navigation-bar/guidelines Guidelines}
      *   - {@link https://m3.material.io/components/navigation-bar/accessibility Accessibility}
      */
-    interface MdNavigationBar {
+    interface AwcNavigationBar {
         /**
           * Index of the currently selected destination. Two-way: external writes drive selection, internal selection writes back. In a bar with href destinations, -1 indicates no current destination.
           * @default 0
@@ -13422,7 +13422,7 @@ declare namespace LocalJSX {
         /**
           * Emitted when the selected destination changes (user click, keyboard activation, or programmatic `activeIndex` / `select()` update). Detail includes both the new and previous indices so listeners can short-circuit no-op reselects.
          */
-        "onMdChange"?: (event: MdNavigationBarCustomEvent<{ index: number; previousIndex: number }>) => void;
+        "onMdChange"?: (event: AwcNavigationBarCustomEvent<{ index: number; previousIndex: number }>) => void;
     }
     /**
      * Material Design 3 — Navigation Rail
@@ -13435,7 +13435,7 @@ declare namespace LocalJSX {
      *   - https://m3.material.io/components/navigation-rail/guidelines
      *   - https://m3.material.io/components/navigation-rail/accessibility
      */
-    interface MdNavigationRail {
+    interface AwcNavigationRail {
         /**
           * Index of the currently active destination. -1 means no destination is active. Two-way bound: updates when the user selects a destination and can be set externally to programmatically change the active destination.
           * @default -1
@@ -13488,15 +13488,15 @@ declare namespace LocalJSX {
         /**
           * Emitted when the rail transitions from expanded → collapsed.
          */
-        "onMdCollapse"?: (event: MdNavigationRailCustomEvent<void>) => void;
+        "onMdCollapse"?: (event: AwcNavigationRailCustomEvent<void>) => void;
         /**
           * Emitted when the rail transitions from collapsed → expanded.
          */
-        "onMdExpand"?: (event: MdNavigationRailCustomEvent<void>) => void;
+        "onMdExpand"?: (event: AwcNavigationRailCustomEvent<void>) => void;
         /**
           * Emitted when the user selects a destination.
          */
-        "onMdTabChange"?: (event: MdNavigationRailCustomEvent<{ index: number; value: string }>) => void;
+        "onMdTabChange"?: (event: AwcNavigationRailCustomEvent<{ index: number; value: string }>) => void;
         /**
           * Layout axis.  - `vertical` (default) — the MD3 rail: a fixed-width column on the leading   edge. - `horizontal` — the same parts laid out as a top-of-page bar: logo   leading, destinations in a row, FAB and footer trailing. For wide layouts   where a side rail would spend width the content wants.  The expand/collapse affordance is vertical-only — a bar has nowhere to grow — so `expandable` is ignored while horizontal.
           * @default 'vertical'
@@ -13525,7 +13525,7 @@ declare namespace LocalJSX {
     }
     /**
      * Material Design 3 — Navigation Rail Destination (Tab)
-     * A single destination within a `<md-navigation-rail>`. Renders the MD3
+     * A single destination within a `<awc-navigation-rail>`. Renders the MD3
      * active-indicator pill (56×32) around the icon, with an optional label
      * underneath (or inline when the parent rail is expanded). Supports badges,
      * disabled state, link mode (`href`) and slotted custom icons.
@@ -13534,9 +13534,9 @@ declare namespace LocalJSX {
      *   - https://m3.material.io/components/navigation-rail/guidelines
      *   - https://m3.material.io/components/navigation-rail/accessibility
      */
-    interface MdNavigationRailTab {
+    interface AwcNavigationRailTab {
         /**
-          * Active / selected state. Reflected. Managed by `<md-navigation-rail>`.
+          * Active / selected state. Reflected. Managed by `<awc-navigation-rail>`.
           * @default false
          */
         "active"?: boolean;
@@ -13581,18 +13581,18 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * Controls label visibility. Usually set automatically by the parent `<md-navigation-rail>` based on its `label-visibility` prop.
+          * Controls label visibility. Usually set automatically by the parent `<awc-navigation-rail>` based on its `label-visibility` prop.
           * @default 'all'
          */
         "labelVisibility"?: 'all' | 'selected' | 'none';
         /**
-          * Fired when this destination's slotted dropdown opens or closes. `md-menu`'s own `mdOpen` / `mdClose` are deliberately non-bubbling and non-composed, so the rail has no way to hear them — this is the signal it listens for (it lifts its stacking context so the fixed-position menu is not trapped).
+          * Fired when this destination's slotted dropdown opens or closes. `awc-menu`'s own `mdOpen` / `mdClose` are deliberately non-bubbling and non-composed, so the rail has no way to hear them — this is the signal it listens for (it lifts its stacking context so the fixed-position menu is not trapped).
          */
-        "onMdSubmenuToggle"?: (event: MdNavigationRailTabCustomEvent<{ open: boolean }>) => void;
+        "onMdSubmenuToggle"?: (event: AwcNavigationRailTabCustomEvent<{ open: boolean }>) => void;
         /**
           * Fired when the user activates the destination (click / Enter / Space).
          */
-        "onMdTabClick"?: (event: MdNavigationRailTabCustomEvent<{ value: string }>) => void;
+        "onMdTabClick"?: (event: AwcNavigationRailTabCustomEvent<{ value: string }>) => void;
         /**
           * Optional target for the link (when `href` is set).
           * @default ''
@@ -13605,7 +13605,7 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * `md-navigation-tab` — a single destination inside `md-navigation-bar`.
+     * `awc-navigation-tab` — a single destination inside `awc-navigation-bar`.
      * Renders an icon, an optional label, and an optional badge. Selecting
      * the tab swaps the icon to a filled variant (per M3 spec) and reveals
      * an "active indicator" pill behind the icon.
@@ -13613,7 +13613,7 @@ declare namespace LocalJSX {
      *   - {@link https://m3.material.io/components/navigation-bar/specs Specs}
      *   - {@link https://m3.material.io/components/navigation-bar/accessibility Accessibility}
      */
-    interface MdNavigationTab {
+    interface AwcNavigationTab {
         /**
           * Whether this destination is currently selected.
           * @default false
@@ -13665,14 +13665,14 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * Label visibility for this tab. Inherits from the parent `md-navigation-bar`'s `label-behavior` when not set.  Not reflected as an attribute — the parent bar uses `getAttribute('label-behavior')` to detect *explicit* author overrides, so reflecting the default would defeat that signal.
+          * Label visibility for this tab. Inherits from the parent `awc-navigation-bar`'s `label-behavior` when not set.  Not reflected as an attribute — the parent bar uses `getAttribute('label-behavior')` to detect *explicit* author overrides, so reflecting the default would defeat that signal.
           * @default 'always'
          */
         "labelBehavior"?: MdNavigationTabLabelBehavior;
         /**
-          * Fired when the tab is activated by an ordinary click, Enter or Space while enabled. Modified link clicks keep native browser behavior. The parent `md-navigation-bar` listens for this to drive selection; external code may also listen to detect per-tab activation (including a re-click of the already-active tab, which does not emit `mdChange` on the bar).
+          * Fired when the tab is activated by an ordinary click, Enter or Space while enabled. Modified link clicks keep native browser behavior. The parent `awc-navigation-bar` listens for this to drive selection; external code may also listen to detect per-tab activation (including a re-click of the already-active tab, which does not emit `mdChange` on the bar).
          */
-        "onMdTabClick"?: (event: MdNavigationTabCustomEvent<{ index: number }>) => void;
+        "onMdTabClick"?: (event: AwcNavigationTabCustomEvent<{ index: number }>) => void;
         /**
           * Soft-disable the destination: it cannot be activated or selected and is announced as `aria-disabled`, but — unlike `disabled` — it stays keyboard-reachable (the bar's arrow-key tour still lands on it) so screen-reader users can discover a temporarily-unavailable destination.
           * @default false
@@ -13685,7 +13685,7 @@ declare namespace LocalJSX {
         "target"?: string;
     }
     /**
-     * `md-number-field` — Material Design 3 number input: an `md-text-field`
+     * `awc-number-field` — Material Design 3 number input: an `awc-text-field`
      * with locale-aware `Intl.NumberFormat` display, arrow-key / stepper-button /
      * wheel stepping, and native form participation.
      * Behavior contract:
@@ -13708,7 +13708,7 @@ declare namespace LocalJSX {
      * scope: a niche gesture built on pointer lock, whose behaviour is unreliable
      * in Safari. `allow-wheel-scrub` covers the "nudge without typing" case.
      */
-    interface MdNumberField {
+    interface AwcNumberField {
         /**
           * Let TYPED text exceed `min`/`max` unclamped (blur does not clamp). Step-based interactions (keys, buttons, wheel) always clamp.
           * @default false
@@ -13788,15 +13788,15 @@ declare namespace LocalJSX {
         /**
           * Fires at commit points: blur/Enter reformat, stepping, wheel.
          */
-        "onMdChange"?: (event: MdNumberFieldCustomEvent<MdNumberFieldChangeDetail>) => void;
+        "onMdChange"?: (event: AwcNumberFieldCustomEvent<MdNumberFieldChangeDetail>) => void;
         /**
           * Fires on every value change (typing included).
          */
-        "onMdInput"?: (event: MdNumberFieldCustomEvent<MdNumberFieldChangeDetail>) => void;
+        "onMdInput"?: (event: AwcNumberFieldCustomEvent<MdNumberFieldChangeDetail>) => void;
         /**
           * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites embedding a field would otherwise hear two events for one logical control; `bubbles: true` still lets a `<form>` or app root hear every control.
          */
-        "onMdValidityChange"?: (event: MdNumberFieldCustomEvent<{
+        "onMdValidityChange"?: (event: AwcNumberFieldCustomEvent<{
     valid: boolean;
     validationMessage: string;
     flags: Record<string, boolean>;
@@ -13817,7 +13817,7 @@ declare namespace LocalJSX {
          */
         "required"?: boolean;
         /**
-          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded md-text-field.
+          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded awc-text-field.
           * @default false
          */
         "reserveSupportingSpace"?: boolean;
@@ -13863,7 +13863,7 @@ declare namespace LocalJSX {
         "variant"?: 'filled' | 'outlined';
     }
     /**
-     * `md-organization-chart` — Material Design 3 Expressive organization chart.
+     * `awc-organization-chart` — Material Design 3 Expressive organization chart.
      * Visualises hierarchical org data as a top-down tree of avatar cards joined
      * by connector lines. Data-driven (`nodes`), with collapsible subtrees,
      * optional single/multiple selection, and the full WAI-ARIA **tree** pattern
@@ -13873,16 +13873,16 @@ declare namespace LocalJSX {
      * swaps the horizontal arrow keys); every affordance label is a prop for
      * localisation.
      * ```html
-     * <md-organization-chart selection-mode="single"></md-organization-chart>
+     * <awc-organization-chart selection-mode="single"></awc-organization-chart>
      * <script>
-     *   document.querySelector('md-organization-chart').nodes = [{
+     *   document.querySelector('awc-organization-chart').nodes = [{
      *     id: 'ceo', name: 'Amy Elsner', title: 'Founder & CEO',
      *     children: [{ id: 'prod', name: 'Asiya Javayant', title: 'Product Lead' }],
      *   }];
      * </script>
      * ```
      */
-    interface MdOrganizationChart {
+    interface AwcOrganizationChart {
         /**
           * Toggler accessible label when a node is expanded (localisable).
           * @default 'Collapse'
@@ -13916,11 +13916,11 @@ declare namespace LocalJSX {
         /**
           * Fired when a node is expanded or collapsed.
          */
-        "onMdNodeToggle"?: (event: MdOrganizationChartCustomEvent<OrgChartToggleDetail>) => void;
+        "onMdNodeToggle"?: (event: AwcOrganizationChartCustomEvent<OrgChartToggleDetail>) => void;
         /**
           * Fired when the selection changes.
          */
-        "onMdSelectionChange"?: (event: MdOrganizationChartCustomEvent<OrgChartSelectionChangeDetail>) => void;
+        "onMdSelectionChange"?: (event: AwcOrganizationChartCustomEvent<OrgChartSelectionChangeDetail>) => void;
         /**
           * Layout direction of the tree:   - `'vertical'`   — top-down (default).   - `'horizontal'` — left-to-right; RTL mirrors it right-to-left.  Only the visual layout changes — the tree's ARIA semantics and keyboard model (Arrow Left/Right = collapse/expand, Up/Down = move) are unchanged.
           * @default 'vertical'
@@ -13938,7 +13938,7 @@ declare namespace LocalJSX {
         "selectionMode"?: 'none' | 'single' | 'multiple';
     }
     /**
-     * `md-otp-field` — Material Design 3 one-time-code field.
+     * `awc-otp-field` — Material Design 3 one-time-code field.
      * Renders `length` real `<input>` cells in its own shadow root (it OWNS its
      * inputs, so every cell carries full ARIA), pipes all entry — typing, paste,
      * SMS autofill — through one sanitizing pipeline (strip whitespace →
@@ -13952,7 +13952,7 @@ declare namespace LocalJSX {
      * from plain HTML and survives SSR — an element attribute cannot carry a
      * function.
      */
-    interface MdOtpField {
+    interface AwcOtpField {
         /**
           * Submit the owning form (`requestSubmit()`) when the code becomes complete.
           * @default false
@@ -14025,23 +14025,23 @@ declare namespace LocalJSX {
         /**
           * Commit event: fires when the code becomes complete and when focus leaves the whole group.
          */
-        "onMdChange"?: (event: MdOtpFieldCustomEvent<string>) => void;
+        "onMdChange"?: (event: AwcOtpFieldCustomEvent<string>) => void;
         /**
           * Fires when every cell is filled. A complete paste re-fires it even if the value is unchanged.
          */
-        "onMdComplete"?: (event: MdOtpFieldCustomEvent<MdOtpFieldCompleteDetail>) => void;
+        "onMdComplete"?: (event: AwcOtpFieldCustomEvent<MdOtpFieldCompleteDetail>) => void;
         /**
           * Fires on every value change from user input (typing, clearing, paste, autofill).
          */
-        "onMdInput"?: (event: MdOtpFieldCustomEvent<string>) => void;
+        "onMdInput"?: (event: AwcOtpFieldCustomEvent<string>) => void;
         /**
           * Fires when typed/pasted characters are rejected by the `validationType` charset.
          */
-        "onMdInvalidInput"?: (event: MdOtpFieldCustomEvent<MdOtpFieldInvalidDetail>) => void;
+        "onMdInvalidInput"?: (event: AwcOtpFieldCustomEvent<MdOtpFieldInvalidDetail>) => void;
         /**
           * Fires when this control's validity CHANGES — never on mount, never for a re-publish landing on the same state. `composed: false` by the library convention: each control reports only for itself; `bubbles: true` still reaches `<form>`-level listeners in the same DOM tree.
          */
-        "onMdValidityChange"?: (event: MdOtpFieldCustomEvent<MdOtpFieldValidityDetail>) => void;
+        "onMdValidityChange"?: (event: AwcOtpFieldCustomEvent<MdOtpFieldValidityDetail>) => void;
         /**
           * Value not user-changeable; cells stay focusable and arrow-navigable.
           * @default false
@@ -14073,7 +14073,7 @@ declare namespace LocalJSX {
          */
         "validationType"?: 'numeric' | 'alpha' | 'alphanumeric' | 'none';
         /**
-          * The current code. Mutable, deliberately NOT reflected — entered codes must never appear as a DOM attribute (value privacy, like md-text-field). Programmatic writes run through the same sanitizing pipeline as typing.
+          * The current code. Mutable, deliberately NOT reflected — entered codes must never appear as a DOM attribute (value privacy, like awc-text-field). Programmatic writes run through the same sanitizing pipeline as typing.
           * @default ''
          */
         "value"?: string;
@@ -14083,7 +14083,7 @@ declare namespace LocalJSX {
          */
         "valueMissingLabel"?: string;
     }
-    interface MdPieChart {
+    interface AwcPieChart {
         /**
           * Entry-animation variant: `expressive` (default), `grow`, `fade`, `draw`, or `none`.
           * @default 'expressive'
@@ -14099,7 +14099,7 @@ declare namespace LocalJSX {
          */
         "cornerRadius"?: number;
         /**
-          * Fallback when no direct default-slot md-pie-slice children are present.
+          * Fallback when no direct default-slot awc-pie-slice children are present.
           * @default []
          */
         "data"?: MdPieDatum[];
@@ -14180,9 +14180,9 @@ declare namespace LocalJSX {
           * @default false
          */
         "noAnimation"?: boolean;
-        "onMdLegendClick"?: (event: MdPieChartCustomEvent<{ dataIndex: number; selected: boolean }>) => void;
-        "onMdReady"?: (event: MdPieChartCustomEvent<void>) => void;
-        "onMdSliceClick"?: (event: MdPieChartCustomEvent<MdChartClickDetail<MdPieDatum>>) => void;
+        "onMdLegendClick"?: (event: AwcPieChartCustomEvent<{ dataIndex: number; selected: boolean }>) => void;
+        "onMdReady"?: (event: AwcPieChartCustomEvent<void>) => void;
+        "onMdSliceClick"?: (event: AwcPieChartCustomEvent<MdChartClickDetail<MdPieDatum>>) => void;
         /**
           * Outer radius. Defaults to `"75%"`.
           * @default '75%'
@@ -14230,7 +14230,7 @@ declare namespace LocalJSX {
          */
         "tooltip"?: MdChartTooltipTrigger;
         /**
-          * Replace the tooltip's content. See `md-line-chart`'s `tooltipRenderer`.
+          * Replace the tooltip's content. See `awc-line-chart`'s `tooltipRenderer`.
          */
         "tooltipRenderer"?: MdChartTooltipRenderer;
         "valueFormatter"?: (value: number) => string;
@@ -14238,9 +14238,9 @@ declare namespace LocalJSX {
     /**
      * Nonvisual pie datum. Direct default-slot slices override the parent's data array.
      */
-    interface MdPieSlice {
+    interface AwcPieSlice {
         /**
-          * Child-data fallback when there are no direct default-slot md-pie-slice children. Reassign to update.
+          * Child-data fallback when there are no direct default-slot awc-pie-slice children. Reassign to update.
          */
         "childSlices"?: MdPieDatum[];
         /**
@@ -14274,7 +14274,7 @@ declare namespace LocalJSX {
          */
         "value"?: number;
     }
-    interface MdProgressIndicator {
+    interface AwcProgressIndicator {
         /**
           * Set to `true` to trigger the completion ("closing TV") animation. After it plays, the indicator self-hides (`visibility:hidden`) and emits `mdComplete` — EXCEPT the flat (non-wavy) circular variant, which instead rests showing its empty track ring (the active indicator erases away and the track fades in). No-op on indeterminate indicators.
           * @default false
@@ -14308,7 +14308,7 @@ declare namespace LocalJSX {
         /**
           * Fired when the completion animation finishes (and the indicator has hidden itself, or — for flat circular — settled on its empty track ring).
          */
-        "onMdComplete"?: (event: MdProgressIndicatorCustomEvent<void>) => void;
+        "onMdComplete"?: (event: AwcProgressIndicatorCustomEvent<void>) => void;
         /**
           * Circular indicator outer size in dp. `0` = auto (non-wavy 40px, wavy 48px per the M3 expressive spec). Clamped to the M3 range 24–240px.
           * @default 0
@@ -14350,7 +14350,7 @@ declare namespace LocalJSX {
          */
         "waveSpeed"?: number;
     }
-    interface MdRadio {
+    interface AwcRadio {
         /**
           * Whether the radio button is selected
           * @default false
@@ -14378,19 +14378,19 @@ declare namespace LocalJSX {
         /**
           * Emits when the radio loses focus
          */
-        "onMdBlur"?: (event: MdRadioCustomEvent<void>) => void;
+        "onMdBlur"?: (event: AwcRadioCustomEvent<void>) => void;
         /**
           * Emits when the checked state changes via user interaction
          */
-        "onMdChange"?: (event: MdRadioCustomEvent<{ checked: boolean; value: string }>) => void;
+        "onMdChange"?: (event: AwcRadioCustomEvent<{ checked: boolean; value: string }>) => void;
         /**
           * Emits when the radio receives focus
          */
-        "onMdFocus"?: (event: MdRadioCustomEvent<void>) => void;
+        "onMdFocus"?: (event: AwcRadioCustomEvent<void>) => void;
         /**
-          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like md-select embed an md-text-field, and a composed event escapes that inner shadow root, so a listener on md-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
+          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like awc-select embed an awc-text-field, and a composed event escapes that inner shadow root, so a listener on awc-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
          */
-        "onMdValidityChange"?: (event: MdRadioCustomEvent<{
+        "onMdValidityChange"?: (event: AwcRadioCustomEvent<{
     valid: boolean;
     validationMessage: string;
     flags: Record<string, boolean>;
@@ -14411,13 +14411,13 @@ declare namespace LocalJSX {
          */
         "value"?: string;
         /**
-          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching md-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
+          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching awc-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
           * @default 'Please select one of these options.'
          */
         "valueMissingLabel"?: string;
     }
     /**
-     * `md-rating` — Material Design 3 Expressive Rating control.
+     * `awc-rating` — Material Design 3 Expressive Rating control.
      * A star-rating input: configurable max, half-step precision, custom icons
      * (Material Symbols glyphs OR slotted SVG/HTML), per-value icons
      * (filled / empty), hover preview, read-only and disabled modes,
@@ -14427,7 +14427,7 @@ declare namespace LocalJSX {
      * underlying ARIA pattern is a slider so screen readers announce the
      * value as a continuous range.
      */
-    interface MdRating {
+    interface AwcRating {
         /**
           * Default value used when the consumer clears the rating (re-clicking the current value).
           * @default 0
@@ -14479,11 +14479,11 @@ declare namespace LocalJSX {
         /**
           * Fires whenever the value changes via interaction.
          */
-        "onMdChange"?: (event: MdRatingCustomEvent<number>) => void;
+        "onMdChange"?: (event: AwcRatingCustomEvent<number>) => void;
         /**
           * Fires while the user is hovering (or `null` when the cursor leaves).
          */
-        "onMdHover"?: (event: MdRatingCustomEvent<number | null>) => void;
+        "onMdHover"?: (event: AwcRatingCustomEvent<number | null>) => void;
         /**
           * Use the *filled* glyph for empty items as well, drawn with the outline-only color treatment — a solid silhouette outline behind the fill.
           * @default true
@@ -14525,7 +14525,7 @@ declare namespace LocalJSX {
          */
         "value"?: number;
     }
-    interface MdRipple {
+    interface AwcRipple {
         /**
           * @default false
          */
@@ -14544,7 +14544,7 @@ declare namespace LocalJSX {
      * the work, and the input keeps a stable identity throughout the open/close
      * lifecycle.
      */
-    interface MdSearch {
+    interface AwcSearch {
         /**
           * Announce the number of available suggestions / results to assistive technology via a polite live region whenever the slotted results change while the panel is open (M3 "autosuggest" requirement). Set to `false` if you manage your own live region in the results slot.
           * @default true
@@ -14596,7 +14596,7 @@ declare namespace LocalJSX {
          */
         "inputAriaLabel"?: string;
         /**
-          * How the focused panel appears. `full-screen` fills the viewport edge-to-edge with an opaque results surface and a focus trap (no scrim — open/close uses the same translateY + opacity motion as md-dialog fullscreen); `docked` anchors a popup beneath the bar (min 360px / max 720px wide; results drawer shrinks to content up to max ⅔ vh).
+          * How the focused panel appears. `full-screen` fills the viewport edge-to-edge with an opaque results surface and a focus trap (no scrim — open/close uses the same translateY + opacity motion as awc-dialog fullscreen); `docked` anchors a popup beneath the bar (min 360px / max 720px wide; results drawer shrinks to content up to max ⅔ vh).
           * @default 'full-screen'
          */
         "layout"?: 'full-screen' | 'docked';
@@ -14628,43 +14628,43 @@ declare namespace LocalJSX {
         /**
           * Fires when the input loses focus with a different value than on focus.
          */
-        "onMdChange"?: (event: MdSearchCustomEvent<{ value: string }>) => void;
+        "onMdChange"?: (event: AwcSearchCustomEvent<{ value: string }>) => void;
         /**
           * Fires when the user clicks the clear (×) button.
          */
-        "onMdClear"?: (event: MdSearchCustomEvent<void>) => void;
+        "onMdClear"?: (event: AwcSearchCustomEvent<void>) => void;
         /**
           * Fires when the panel closes.
          */
-        "onMdClose"?: (event: MdSearchCustomEvent<void>) => void;
+        "onMdClose"?: (event: AwcSearchCustomEvent<void>) => void;
         /**
           * Fires on every input change (immediate, every keystroke).
          */
-        "onMdInput"?: (event: MdSearchCustomEvent<{ value: string }>) => void;
+        "onMdInput"?: (event: AwcSearchCustomEvent<{ value: string }>) => void;
         /**
           * Fires when the interactive leading affordance is clicked — the morphing back / dismiss button while the bar is open, or a custom slotted `leading` icon. The default back button still dismisses the panel as before; this event is additive. The closed resting search glyph is intentionally NOT a click target (a click there focuses the input), so it does not emit.
          */
-        "onMdLeadingIconClick"?: (event: MdSearchCustomEvent<MdSearchLeadingIconClickDetail>) => void;
+        "onMdLeadingIconClick"?: (event: AwcSearchCustomEvent<MdSearchLeadingIconClickDetail>) => void;
         /**
           * Fires when the panel opens.
          */
-        "onMdOpen"?: (event: MdSearchCustomEvent<void>) => void;
+        "onMdOpen"?: (event: AwcSearchCustomEvent<void>) => void;
         /**
           * Debounced, de-duplicated query event — the one to wire an async results fetch to. Honours `debounce` / `throttle` and applies a distinct-until-changed guard on the trimmed query (so re-typing the same term, or only adding surrounding whitespace, won't re-trigger a fetch). Pressing Enter or clearing the field flushes it immediately.
          */
-        "onMdSearch"?: (event: MdSearchCustomEvent<{ value: string }>) => void;
+        "onMdSearch"?: (event: AwcSearchCustomEvent<{ value: string }>) => void;
         /**
           * Fires when the user presses Enter to submit a query.
          */
-        "onMdSubmit"?: (event: MdSearchCustomEvent<{ value: string }>) => void;
+        "onMdSubmit"?: (event: AwcSearchCustomEvent<{ value: string }>) => void;
         /**
           * Fires when a slotted `trailing` affordance is clicked. The built-in clear (×) and voice (mic) buttons own their dedicated `mdClear` / `mdVoice` events and do NOT trigger this. Only emitted when slotted trailing content is actually present and was the click target.
          */
-        "onMdTrailingIconClick"?: (event: MdSearchCustomEvent<MdSearchTrailingIconClickDetail>) => void;
+        "onMdTrailingIconClick"?: (event: AwcSearchCustomEvent<MdSearchTrailingIconClickDetail>) => void;
         /**
           * Fires while voice search is active as the transcript streams in. `value` is the current (interim or final) transcript; `final` is `true` on the recognised final result. The component already mirrors the transcript into the input and fires `mdInput` / `mdSearch`, so listen to this only if you need voice-specific UI (e.g. a transcript preview).
          */
-        "onMdVoice"?: (event: MdSearchCustomEvent<{ value: string; final: boolean }>) => void;
+        "onMdVoice"?: (event: AwcSearchCustomEvent<{ value: string; final: boolean }>) => void;
         /**
           * Whether the focused panel is open.
           * @default false
@@ -14680,7 +14680,7 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
-          * Template for the results announcement. `{count}` is replaced with the number of detected result items (counts `md-list-item`, `[role="option"]`, or `<li>` descendants of the results slot, falling back to the number of slotted elements).
+          * Template for the results announcement. `{count}` is replaced with the number of detected result items (counts `awc-list-item`, `[role="option"]`, or `<li>` descendants of the results slot, falling back to the number of slotted elements).
           * @default '{count} results available'
          */
         "resultsLabel"?: string;
@@ -14733,7 +14733,7 @@ declare namespace LocalJSX {
          */
         "voiceSearch"?: boolean;
     }
-    interface MdSegmentedButton {
+    interface AwcSegmentedButton {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -14766,29 +14766,29 @@ declare namespace LocalJSX {
         /**
           * Internal event — caught by the set
          */
-        "onMdSegmentClick"?: (event: MdSegmentedButtonCustomEvent<{ value: string; selected: boolean }>) => void;
+        "onMdSegmentClick"?: (event: AwcSegmentedButtonCustomEvent<{ value: string; selected: boolean }>) => void;
         /**
           * Enable/disable ripple
           * @default true
          */
         "ripple"?: boolean;
         /**
-          * Density value from parent set (managed by md-segmented-button-set)
+          * Density value from parent set (managed by awc-segmented-button-set)
           * @default 0
          */
         "segmentDensity"?: number;
         /**
-          * Position index within the set (managed by md-segmented-button-set)
+          * Position index within the set (managed by awc-segmented-button-set)
           * @default 0
          */
         "segmentIndex"?: number;
         /**
-          * Whether the parent set is in multiselect mode (managed by md-segmented-button-set)
+          * Whether the parent set is in multiselect mode (managed by awc-segmented-button-set)
           * @default false
          */
         "segmentMultiselect"?: boolean;
         /**
-          * Total number of segments in the set (managed by md-segmented-button-set)
+          * Total number of segments in the set (managed by awc-segmented-button-set)
           * @default 1
          */
         "segmentTotal"?: number;
@@ -14808,7 +14808,7 @@ declare namespace LocalJSX {
          */
         "value"?: string;
     }
-    interface MdSegmentedButtonSet {
+    interface AwcSegmentedButtonSet {
         /**
           * Density: 0 = 40px, -1 = 36px, -2 = 32px, -3 = 28px, -4 = 24px
           * @default 0
@@ -14822,7 +14822,7 @@ declare namespace LocalJSX {
         /**
           * Reports the selection after each segment activation.
          */
-        "onMdChange"?: (event: MdSegmentedButtonSetCustomEvent<string[]>) => void;
+        "onMdChange"?: (event: AwcSegmentedButtonSetCustomEvent<string[]>) => void;
         /**
           * Property-only selection model for direct segments with unique, nonempty values. In null mode the children own the initial selection. Setting the model back to null keeps the currently rendered selection.
           * @default null
@@ -14830,21 +14830,21 @@ declare namespace LocalJSX {
         "value"?: string[] | null;
     }
     /**
-     * `md-select` — Material Design 3 single-select dropdown.
+     * `awc-select` — Material Design 3 single-select dropdown.
      * Composes the library's own primitives instead of re-implementing them:
-     *   - `md-text-field` is the trigger surface, so the picker inherits the
+     *   - `awc-text-field` is the trigger surface, so the picker inherits the
      *     full filled/outlined visuals, density scale, floating label, error
      *     state, supporting text, and focus ring of every other input. It is
      *     `readonly` (not editable) and `appear-focused` while the menu is open
      *     so the field + menu read as one connected control.
-     *   - `md-menu` is the option surface, so the picker inherits open/close
+     *   - `awc-menu` is the option surface, so the picker inherits open/close
      *     motion, viewport-aware positioning, single-open coordination, roving
      *     tabindex, type-ahead, and Escape/Home/End — for free.
-     * Options are authored either declaratively as slotted `<md-select-option>`
+     * Options are authored either declaratively as slotted `<awc-select-option>`
      * children (primary API) or via the programmatic `options` array. Each
-     * becomes a `type="radio"` `md-menu-item` so only one is ever selected.
+     * becomes a `type="radio"` `awc-menu-item` so only one is ever selected.
      */
-    interface MdSelect {
+    interface AwcSelect {
         /**
           * Icon (Material Symbols name) for the clear button (`clearable`).
           * @default 'close'
@@ -14925,12 +14925,12 @@ declare namespace LocalJSX {
          */
         "loadingText"?: string;
         /**
-          * Match the dropdown width to the trigger width. When `false` the menu sizes to its content (down to its own min-width). Maps to `md-menu`'s `match-anchor-width`. Default `true` — the expected select behaviour.
+          * Match the dropdown width to the trigger width. When `false` the menu sizes to its content (down to its own min-width). Maps to `awc-menu`'s `match-anchor-width`. Default `true` — the expected select behaviour.
           * @default true
          */
         "matchTriggerWidth"?: boolean;
         /**
-          * Cap the dropdown height. When the options exceed it the list scrolls vertically with top/bottom edge shadows. A number is pixels; any CSS length is passed through (e.g. `'50vh'`). Forwarded to `md-menu`'s `max-height`.
+          * Cap the dropdown height. When the options exceed it the list scrolls vertically with top/bottom edge shadows. A number is pixels; any CSS length is passed through (e.g. `'50vh'`). Forwarded to `awc-menu`'s `max-height`.
          */
         "maxHeight"?: number | string;
         /**
@@ -14951,19 +14951,19 @@ declare namespace LocalJSX {
         /**
           * Emits the newly selected value whenever the selection changes.
          */
-        "onMdChange"?: (event: MdSelectCustomEvent<string>) => void;
+        "onMdChange"?: (event: AwcSelectCustomEvent<string>) => void;
         /**
           * Emits when the dropdown closes.
          */
-        "onMdClose"?: (event: MdSelectCustomEvent<void>) => void;
+        "onMdClose"?: (event: AwcSelectCustomEvent<void>) => void;
         /**
           * Emits when the dropdown opens.
          */
-        "onMdOpen"?: (event: MdSelectCustomEvent<void>) => void;
+        "onMdOpen"?: (event: AwcSelectCustomEvent<void>) => void;
         /**
-          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like md-select embed an md-text-field, and a composed event escapes that inner shadow root, so a listener on md-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
+          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like awc-select embed an awc-text-field, and a composed event escapes that inner shadow root, so a listener on awc-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
          */
-        "onMdValidityChange"?: (event: MdSelectCustomEvent<{
+        "onMdValidityChange"?: (event: AwcSelectCustomEvent<{
     valid: boolean;
     validationMessage: string;
     flags: Record<string, boolean>;
@@ -14974,7 +14974,7 @@ declare namespace LocalJSX {
          */
         "open"?: boolean;
         /**
-          * Programmatic options. Slotted `md-select-option` children take precedence.  Accepts the array (property) or a **JSON string** (attribute), so a plain-HTML page can declare its data inline instead of reaching for a script. Malformed JSON degrades to an empty list with a console warning.
+          * Programmatic options. Slotted `awc-select-option` children take precedence.  Accepts the array (property) or a **JSON string** (attribute), so a plain-HTML page can declare its data inline instead of reaching for a script. Malformed JSON degrades to an empty list with a console warning.
           * @default []
          */
         "options"?: SelectOptionInit[] | string;
@@ -14984,7 +14984,7 @@ declare namespace LocalJSX {
          */
         "placeholder"?: string;
         /**
-          * Menu placement relative to the trigger — forwarded to `md-menu`.
+          * Menu placement relative to the trigger — forwarded to `awc-menu`.
           * @default 'bottom-start'
          */
         "placement"?: 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
@@ -14994,7 +14994,7 @@ declare namespace LocalJSX {
          */
         "required"?: boolean;
         /**
-          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded md-text-field. See that component for why it is opt-in.
+          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded awc-text-field. See that component for why it is opt-in.
           * @default false
          */
         "reserveSupportingSpace"?: boolean;
@@ -15023,12 +15023,12 @@ declare namespace LocalJSX {
          */
         "value"?: string;
         /**
-          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching md-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
+          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching awc-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
           * @default 'Please select an item in the list.'
          */
         "valueMissingLabel"?: string;
         /**
-          * Visual variant — forwarded to the inner `md-text-field`.
+          * Visual variant — forwarded to the inner `awc-text-field`.
           * @default 'outlined'
          */
         "variant"?: 'filled' | 'outlined';
@@ -15039,22 +15039,22 @@ declare namespace LocalJSX {
         "virtualize"?: 'auto' | 'always' | 'never';
     }
     /**
-     * `md-select-option` — declarative option for `md-select` / `md-multi-select`.
+     * `awc-select-option` — declarative option for `awc-select` / `awc-multi-select`.
      * This element is a **data carrier**: it renders nothing visible (the host
      * is `display: none`). The parent picker reads its `value`, label (the
      * `label` prop or slotted text), `disabled`, `icon`, and `supporting-text`
-     * and projects them into the `md-menu` dropdown as `md-menu-item`s.
+     * and projects them into the `awc-menu` dropdown as `awc-menu-item`s.
      * Authoring:
      * ```html
-     * <md-select label="Colour">
-     *   <md-select-option value="red" icon="circle">Red</md-select-option>
-     *   <md-select-option value="green" disabled>Green</md-select-option>
-     * </md-select>
+     * <awc-select label="Colour">
+     *   <awc-select-option value="red" icon="circle">Red</awc-select-option>
+     *   <awc-select-option value="green" disabled>Green</awc-select-option>
+     * </awc-select>
      * ```
      * Whenever an option is added, removed, or has its data changed, it emits a
      * bubbling `mdSelectOptionChange` event so the parent re-reads its option set.
      */
-    interface MdSelectOption {
+    interface AwcSelectOption {
         /**
           * Disabled options stay visible in the menu but cannot be selected.
           * @default false
@@ -15078,7 +15078,7 @@ declare namespace LocalJSX {
         /**
           * Fired when the option mounts, unmounts, or its data changes so the parent picker can re-read its option set.
          */
-        "onMdSelectOptionChange"?: (event: MdSelectOptionCustomEvent<void>) => void;
+        "onMdSelectOptionChange"?: (event: AwcSelectOptionCustomEvent<void>) => void;
         /**
           * Initial-selected hint (used by the picker only when its value is unset).
           * @default false
@@ -15098,7 +15098,7 @@ declare namespace LocalJSX {
     /**
      * MD3 Side sheet — anchored panel for secondary content and actions.
      */
-    interface MdSideSheet {
+    interface AwcSideSheet {
         /**
           * Show divider between content and actions
           * @default false
@@ -15127,19 +15127,19 @@ declare namespace LocalJSX {
         /**
           * Emits when the back button is pressed (modal only)
          */
-        "onMdBack"?: (event: MdSideSheetCustomEvent<void>) => void;
+        "onMdBack"?: (event: AwcSideSheetCustomEvent<void>) => void;
         /**
           * Emits when dismissed via scrim click or Escape
          */
-        "onMdCancel"?: (event: MdSideSheetCustomEvent<void>) => void;
+        "onMdCancel"?: (event: AwcSideSheetCustomEvent<void>) => void;
         /**
           * Emits when the sheet closes
          */
-        "onMdClose"?: (event: MdSideSheetCustomEvent<void>) => void;
+        "onMdClose"?: (event: AwcSideSheetCustomEvent<void>) => void;
         /**
           * Emits when the sheet opens
          */
-        "onMdOpen"?: (event: MdSideSheetCustomEvent<void>) => void;
+        "onMdOpen"?: (event: AwcSideSheetCustomEvent<void>) => void;
         /**
           * Whether the sheet is visible
           * @default false
@@ -15176,7 +15176,7 @@ declare namespace LocalJSX {
          */
         "variant"?: 'standard' | 'modal';
     }
-    interface MdSkeleton {
+    interface AwcSkeleton {
         /**
           * Animation style: - `pulse` (default) — gentle opacity fade in and out. - `wave` — shimmer gradient sweeps across the surface. - `none` — static block; useful in `prefers-reduced-motion` opt-outs   or when the skeleton is purely decorative.
           * @default 'pulse'
@@ -15235,7 +15235,7 @@ declare namespace LocalJSX {
      * Listen to events and set the props yourself.  During drag the slider uses internal live
      * state for smooth visuals; on commit it snaps to the prop values.
      */
-    interface MdSlider {
+    interface AwcSlider {
         /**
           * Accessible label for the range-end thumb (becomes the thumb input's `aria-label`).
           * @default ''
@@ -15317,27 +15317,27 @@ declare namespace LocalJSX {
         /**
           * Fires when a slider thumb loses focus.
          */
-        "onMdBlur"?: (event: MdSliderCustomEvent<MdSliderThumbDetail>) => void;
+        "onMdBlur"?: (event: AwcSliderCustomEvent<MdSliderThumbDetail>) => void;
         /**
           * Fires once when the user commits a value (pointer up, keyboard release, change event).
          */
-        "onMdChange"?: (event: MdSliderCustomEvent<MdSliderValueDetail>) => void;
+        "onMdChange"?: (event: AwcSliderCustomEvent<MdSliderValueDetail>) => void;
         /**
           * Fires when a drag/keyboard interaction ends.
          */
-        "onMdDragEnd"?: (event: MdSliderCustomEvent<MdSliderDragDetail>) => void;
+        "onMdDragEnd"?: (event: AwcSliderCustomEvent<MdSliderDragDetail>) => void;
         /**
           * Fires when a drag/keyboard interaction begins.
          */
-        "onMdDragStart"?: (event: MdSliderCustomEvent<MdSliderDragDetail>) => void;
+        "onMdDragStart"?: (event: AwcSliderCustomEvent<MdSliderDragDetail>) => void;
         /**
           * Fires when a slider thumb receives focus.
          */
-        "onMdFocus"?: (event: MdSliderCustomEvent<MdSliderThumbDetail>) => void;
+        "onMdFocus"?: (event: AwcSliderCustomEvent<MdSliderThumbDetail>) => void;
         /**
           * Fires continuously while the user drags or presses arrow keys.
          */
-        "onMdInput"?: (event: MdSliderCustomEvent<MdSliderValueDetail>) => void;
+        "onMdInput"?: (event: AwcSliderCustomEvent<MdSliderValueDetail>) => void;
         /**
           * @default 'horizontal'
          */
@@ -15403,7 +15403,7 @@ declare namespace LocalJSX {
          */
         "variant"?: 'standard' | 'centered';
     }
-    interface MdSnackbar {
+    interface AwcSnackbar {
         /**
           * Action button label (leave empty for no action)
           * @default ''
@@ -15442,15 +15442,15 @@ declare namespace LocalJSX {
         /**
           * Emits when the action button is clicked
          */
-        "onMdAction"?: (event: MdSnackbarCustomEvent<void>) => void;
+        "onMdAction"?: (event: AwcSnackbarCustomEvent<void>) => void;
         /**
           * Emits when the snackbar is dismissed, with reason
          */
-        "onMdClose"?: (event: MdSnackbarCustomEvent<{ reason: 'auto' | 'action' | 'close' }>) => void;
+        "onMdClose"?: (event: AwcSnackbarCustomEvent<{ reason: 'auto' | 'action' | 'close' }>) => void;
         /**
           * Emits when the snackbar becomes visible
          */
-        "onMdOpen"?: (event: MdSnackbarCustomEvent<void>) => void;
+        "onMdOpen"?: (event: AwcSnackbarCustomEvent<void>) => void;
         /**
           * Whether the snackbar is visible
           * @default false
@@ -15475,14 +15475,14 @@ declare namespace LocalJSX {
         "stacked"?: boolean;
     }
     /**
-     * md-sparkline — compact inline chart, rendered by the in-house
+     * awc-sparkline — compact inline chart, rendered by the in-house
      * engine (Canvas2D). No ECharts.
      * Sparklines are presentational: no axes, no legend, no title, no
      * tooltip by default (opt in with `show-tooltip`). Line / area drive
      * LineChartEngine in `compact` mode; the bar variant drives
      * BarChartEngine. `show-marks` maps to selective extremes/edges dots.
      */
-    interface MdSparkline {
+    interface AwcSparkline {
         /**
           * Fixed bar WIDTH in px (bar variant), centred in each slot. Default: auto.
          */
@@ -15503,7 +15503,7 @@ declare namespace LocalJSX {
          */
         "curve"?: MdChartCurve;
         /**
-          * Numeric fallback when no direct default-slot md-sparkline-point children exist. Pass `null` for gaps.
+          * Numeric fallback when no direct default-slot awc-sparkline-point children exist. Pass `null` for gaps.
           * @default []
          */
         "data"?: MdChartDataPoint[];
@@ -15536,8 +15536,8 @@ declare namespace LocalJSX {
           * @default false
          */
         "noAnimation"?: boolean;
-        "onMdReady"?: (event: MdSparklineCustomEvent<void>) => void;
-        "onMdSparkClick"?: (event: MdSparklineCustomEvent<{ dataIndex: number; value: number | null }>) => void;
+        "onMdReady"?: (event: AwcSparklineCustomEvent<void>) => void;
+        "onMdSparkClick"?: (event: AwcSparklineCustomEvent<{ dataIndex: number; value: number | null }>) => void;
         /**
           * Highlight a vertical range (e.g. weekend, anomaly window).
          */
@@ -15565,7 +15565,7 @@ declare namespace LocalJSX {
     /**
      * Nonvisual indexed sparkline point. Missing values retain their position as gaps.
      */
-    interface MdSparklinePoint {
+    interface AwcSparklinePoint {
         /**
           * Optional tooltip/category label; missing labels inherit the parent's label at this index.
          */
@@ -15576,7 +15576,7 @@ declare namespace LocalJSX {
          */
         "value"?: number | null;
     }
-    interface MdSplitButton {
+    interface AwcSplitButton {
         /**
           * `id` of the element the trailing button controls (the menu/listbox it opens). Wires `aria-controls` so assistive tech links trigger → popup.
           * @default ''
@@ -15620,11 +15620,11 @@ declare namespace LocalJSX {
         /**
           * Fired when the leading button is activated
          */
-        "onMdLeadingClick"?: (event: MdSplitButtonCustomEvent<void>) => void;
+        "onMdLeadingClick"?: (event: AwcSplitButtonCustomEvent<void>) => void;
         /**
           * Fired when the trailing button is toggled
          */
-        "onMdTrailingClick"?: (event: MdSplitButtonCustomEvent<{ checked: boolean }>) => void;
+        "onMdTrailingClick"?: (event: AwcSplitButtonCustomEvent<{ checked: boolean }>) => void;
         /**
           * Enable/disable ripple
           * @default true
@@ -15657,13 +15657,13 @@ declare namespace LocalJSX {
         "variant"?: 'elevated' | 'filled' | 'tonal' | 'outlined';
     }
     /**
-     * `md-status-dot` — a small absolutely-positioned indicator that pairs
+     * `awc-status-dot` — a small absolutely-positioned indicator that pairs
      * with an avatar (or any other tile) to surface presence / state.
      * Designed to drop straight into a `position: relative` parent:
      * ```html
      * <span style="position: relative; display: inline-flex;">
-     *   <md-avatar name="Ada Lovelace" label="Ada Lovelace, online"></md-avatar>
-     *   <md-status-dot state="online"></md-status-dot>
+     *   <awc-avatar name="Ada Lovelace" label="Ada Lovelace, online"></awc-avatar>
+     *   <awc-status-dot state="online"></awc-status-dot>
      * </span>
      * ```
      * Anchors at the bottom-inline-end corner via logical-property insets, so
@@ -15687,7 +15687,7 @@ declare namespace LocalJSX {
      * is gated behind `prefers-reduced-motion: no-preference`, so users who
      * have reduced-motion enabled at the OS level see a static dot.
      */
-    interface MdStatusDot {
+    interface AwcStatusDot {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -15699,7 +15699,7 @@ declare namespace LocalJSX {
          */
         "inline"?: boolean;
         /**
-          * Optional accessible label.  - When **empty** (default), the dot is exposed to AT as decorative   (`role="presentation"` + `aria-hidden="true"`) so the parent   element (typically an `md-avatar` or a list-item) can carry the   spoken status without doubling. - When **set** and `live` is **off**, the dot becomes `role="img"` with   the value as its `aria-label` — a static, labelled status image. - When **set** and `live` is **on**, the dot becomes a `role="status"`   live region so presence *changes* are announced as they occur. Use this   for standalone dots that aren't paired with another labelled element.
+          * Optional accessible label.  - When **empty** (default), the dot is exposed to AT as decorative   (`role="presentation"` + `aria-hidden="true"`) so the parent   element (typically an `awc-avatar` or a list-item) can carry the   spoken status without doubling. - When **set** and `live` is **off**, the dot becomes `role="img"` with   the value as its `aria-label` — a static, labelled status image. - When **set** and `live` is **on**, the dot becomes a `role="status"`   live region so presence *changes* are announced as they occur. Use this   for standalone dots that aren't paired with another labelled element.
           * @default ''
          */
         "label"?: string;
@@ -15714,7 +15714,7 @@ declare namespace LocalJSX {
          */
         "shape"?: 'rect' | 'circle';
         /**
-          * Diameter preset: - `small`  — 8 px (pairs with `md-avatar size="small"`) - `medium` — 12 px (pairs with `md-avatar size="medium"` — default) - `large`  — 16 px (pairs with `md-avatar size="large"`)  Custom diameters are exposed via the `--md-status-dot-size` CSS custom property on the host.
+          * Diameter preset: - `small`  — 8 px (pairs with `awc-avatar size="small"`) - `medium` — 12 px (pairs with `awc-avatar size="medium"` — default) - `large`  — 16 px (pairs with `awc-avatar size="large"`)  Custom diameters are exposed via the `--md-status-dot-size` CSS custom property on the host.
           * @default 'medium'
          */
         "size"?: MdStatusDotSize;
@@ -15725,18 +15725,18 @@ declare namespace LocalJSX {
         "state"?: MdStatusDotState;
     }
     /**
-     * `md-step` — one step inside an `<md-stepper>`.
+     * `awc-step` — one step inside an `<awc-stepper>`.
      * Layout, position and i18n are pushed down from the parent stepper via
      * `data-*` attributes, so a step is almost always authored declaratively:
      * ```html
-     * <md-stepper active="1">
-     *   <md-step label="Account" completed></md-step>
-     *   <md-step label="Shipping" description="Address & method"></md-step>
-     *   <md-step label="Payment" optional></md-step>
-     * </md-stepper>
+     * <awc-stepper active="1">
+     *   <awc-step label="Account" completed></awc-step>
+     *   <awc-step label="Shipping" description="Address & method"></awc-step>
+     *   <awc-step label="Payment" optional></awc-step>
+     * </awc-stepper>
      * ```
      */
-    interface MdStep {
+    interface AwcStep {
         /**
           * Full override for the announced accessible name (i18n escape hatch).
          */
@@ -15807,17 +15807,17 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * Back pressed in this step's content panel. Consumed by `md-stepper`.
+          * Back pressed in this step's content panel. Consumed by `awc-stepper`.
          */
-        "onMdStepBack"?: (event: MdStepCustomEvent<{ index: number }>) => void;
+        "onMdStepBack"?: (event: AwcStepCustomEvent<{ index: number }>) => void;
         /**
-          * Bubbled to the parent stepper, which decides whether the move is allowed. Internal coordination event — consumed (and stopped) by `md-stepper`.
+          * Bubbled to the parent stepper, which decides whether the move is allowed. Internal coordination event — consumed (and stopped) by `awc-stepper`.
          */
-        "onMdStepClick"?: (event: MdStepCustomEvent<{ index: number }>) => void;
+        "onMdStepClick"?: (event: AwcStepCustomEvent<{ index: number }>) => void;
         /**
-          * Continue pressed in this step's content panel. Consumed by `md-stepper`.
+          * Continue pressed in this step's content panel. Consumed by `awc-stepper`.
          */
-        "onMdStepNext"?: (event: MdStepCustomEvent<{ index: number }>) => void;
+        "onMdStepNext"?: (event: AwcStepCustomEvent<{ index: number }>) => void;
         /**
           * Mark the step optional — shows an "Optional" caption and may be skipped.
           * @default false
@@ -15830,8 +15830,8 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
-     * `md-stepper` — Material Design 3 stepper. Orchestrates a set of slotted
-     * `md-step` children: it owns the active index and navigation, and pushes
+     * `awc-stepper` — Material Design 3 stepper. Orchestrates a set of slotted
+     * `awc-step` children: it owns the active index and navigation, and pushes
      * layout / i18n down to each step.
      * **Controlled, with optional auto-progress.** The stepper owns `active`
      * (updated on click / `next` / `prev` / `goTo`, emitting `mdStepChange`). With
@@ -15839,14 +15839,14 @@ declare namespace LocalJSX {
      * so the progress line + checks "just work" — no manual wiring. Set
      * `auto-complete="false"` to own `completed` yourself.
      * ```html
-     * <md-stepper active="0">
-     *   <md-step label="Account"><p>…</p></md-step>
-     *   <md-step label="Shipping" optional><p>…</p></md-step>
-     *   <md-step label="Payment" editable><p>…</p></md-step>
-     * </md-stepper>
+     * <awc-stepper active="0">
+     *   <awc-step label="Account"><p>…</p></awc-step>
+     *   <awc-step label="Shipping" optional><p>…</p></awc-step>
+     *   <awc-step label="Payment" editable><p>…</p></awc-step>
+     * </awc-stepper>
      * ```
      */
-    interface MdStepper {
+    interface AwcStepper {
         /**
           * Index of the active step. Two-way bindable. Out-of-range values clamp.
           * @default 0
@@ -15940,15 +15940,15 @@ declare namespace LocalJSX {
         /**
           * Fires BEFORE a user-driven step change commits (step click, built-in nav, or `next()`/`prev()`/`goTo()`). Cancelable: call `event.preventDefault()` to veto the transition (e.g. block Continue until the current step validates). `detail.index` is the requested step, `detail.previous` the current one. Does not fire for a direct `active` property assignment — set `active` yourself to commit authoritatively (e.g. after async validation).
          */
-        "onMdBeforeChange"?: (event: MdStepperCustomEvent<{ index: number; previous: number }>) => void;
+        "onMdBeforeChange"?: (event: AwcStepperCustomEvent<{ index: number; previous: number }>) => void;
         /**
           * Continue pressed on the last step (the flow is finished).
          */
-        "onMdComplete"?: (event: MdStepperCustomEvent<void>) => void;
+        "onMdComplete"?: (event: AwcStepperCustomEvent<void>) => void;
         /**
           * Active step changed (after it commits).
          */
-        "onMdStepChange"?: (event: MdStepperCustomEvent<{ index: number; previous: number }>) => void;
+        "onMdStepChange"?: (event: AwcStepperCustomEvent<{ index: number; previous: number }>) => void;
         /**
           * Caption + announced word for optional steps.
           * @default 'Optional'
@@ -15975,7 +15975,7 @@ declare namespace LocalJSX {
          */
         "variant"?: 'default' | 'mobile';
     }
-    interface MdSubMenuItem {
+    interface AwcSubMenuItem {
         /**
           * Small badge label (e.g. "New") displayed before the trailing arrow.
           * @default ''
@@ -16014,7 +16014,7 @@ declare namespace LocalJSX {
         /**
           * Fires when the item row itself is clicked (not the submenu).
          */
-        "onMdClick"?: (event: MdSubMenuItemCustomEvent<void>) => void;
+        "onMdClick"?: (event: AwcSubMenuItemCustomEvent<void>) => void;
         /**
           * Hover intent — milliseconds the pointer must rest on the row before the flyout opens. Keeps a pointer that is merely passing over the row on its way elsewhere from opening it. `0` opens on contact. The KEYBOARD never waits: ArrowRight / Enter / Space open immediately whatever this is set to.
           * @default 100
@@ -16027,13 +16027,13 @@ declare namespace LocalJSX {
         "supportingText"?: string;
     }
     /**
-     * `md-switch` — Material Design 3 switch (on/off toggle).
+     * `awc-switch` — Material Design 3 switch (on/off toggle).
      * Form-associated: inside a `<form>` it submits its `value` under `name` when
      * selected, and restores on form reset. It is a *labelable* element — wrap it in
      * a `<label>` (clicks on the label text toggle it and name it), or pass
      * `aria-label` / `aria-labelledby` on the host.
      */
-    interface MdSwitch {
+    interface AwcSwitch {
         /**
           * Local density rung. Drives the same `--md-sys-density-scale` signal that a global `data-density` ancestor sets, so a local value simply overrides the inherited one. 0 = default, -4 = ultra-compact.
           * @default 0
@@ -16061,15 +16061,15 @@ declare namespace LocalJSX {
         /**
           * Fires **after** the internal state has committed. Use for side effects like saving preferences, analytics, or syncing with other components. Not cancelable — the toggle has already happened.  ```ts switch.addEventListener('mdChange', (e) => {   console.log('Switch is now', e.detail.selected ? 'ON' : 'OFF'); }); ```
          */
-        "onMdChange"?: (event: MdSwitchCustomEvent<{ selected: boolean }>) => void;
+        "onMdChange"?: (event: AwcSwitchCustomEvent<{ selected: boolean }>) => void;
         /**
           * Fires **before** the state changes. Call `event.preventDefault()` to block the internal toggle and manage state externally (controlled mode).  ```ts switch.addEventListener('mdInput', (e) => {   e.preventDefault();          // prevent internal toggle   myState.value = e.detail.selected; // update your own state }); ```
          */
-        "onMdInput"?: (event: MdSwitchCustomEvent<{ selected: boolean }>) => void;
+        "onMdInput"?: (event: AwcSwitchCustomEvent<{ selected: boolean }>) => void;
         /**
-          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like md-select embed an md-text-field, and a composed event escapes that inner shadow root, so a listener on md-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
+          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like awc-select embed an awc-text-field, and a composed event escapes that inner shadow root, so a listener on awc-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
          */
-        "onMdValidityChange"?: (event: MdSwitchCustomEvent<{
+        "onMdValidityChange"?: (event: AwcSwitchCustomEvent<{
     valid: boolean;
     validationMessage: string;
     flags: Record<string, boolean>;
@@ -16110,12 +16110,12 @@ declare namespace LocalJSX {
          */
         "value"?: string;
         /**
-          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching md-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
+          * Localized constraint-validation message shown when `required` is unmet.  A prop rather than a hardcoded string, matching awc-time-picker's `value-missing-label`: components stay i18n-engine-agnostic and the consumer localizes through its own dictionary. Native inputs get their message from the browser's locale for free; a form-associated custom element supplies its own, so leaving this hardcoded would ship an English-only form to every locale.
           * @default 'Please turn this on if you want to proceed.'
          */
         "valueMissingLabel"?: string;
     }
-    interface MdTab {
+    interface AwcTab {
         /**
           * Whether this tab is the active / selected tab
           * @default false
@@ -16158,29 +16158,29 @@ declare namespace LocalJSX {
         /**
           * Emits when the tab is activated by click or keyboard
          */
-        "onMdTabClick"?: (event: MdTabCustomEvent<void>) => void;
+        "onMdTabClick"?: (event: AwcTabCustomEvent<void>) => void;
         /**
-          * Visual variant — set automatically by parent `md-tabs`
+          * Visual variant — set automatically by parent `awc-tabs`
           * @default 'primary'
          */
         "variant"?: 'primary' | 'secondary';
     }
     /**
-     * A single tab panel. Place inside `md-tab-panels`, one per tab, in tab
+     * A single tab panel. Place inside `awc-tab-panels`, one per tab, in tab
      * order. The parent manages `active`, `inert`, and the tabs↔panel ARIA
      * wiring; inactive panels stay in layout (hidden) so the region's size
      * never jumps between tabs.
      */
-    interface MdTabPanel {
+    interface AwcTabPanel {
         /**
-          * Managed by md-tab-panels — reflects the associated tab's selection.
+          * Managed by awc-tab-panels — reflects the associated tab's selection.
           * @default false
          */
         "active"?: boolean;
     }
     /**
-     * Panel region for `md-tabs`: place directly AFTER the tablist (or point
-     * `for` at its id) with one `md-tab-panel` per tab, in tab order.
+     * Panel region for `awc-tabs`: place directly AFTER the tablist (or point
+     * `for` at its id) with one `awc-tab-panel` per tab, in tab order.
      * - Shows the panel matching the tabs' `activeTabIndex`, following
      *   `mdTabChange` automatically.
      * - `sizing="stable"` (default): all panels stack in one grid cell and
@@ -16190,9 +16190,9 @@ declare namespace LocalJSX {
      * - Wires the APG ARIA contract both ways: each tab gets `aria-controls`,
      *   each panel gets `aria-labelledby`, ids auto-assigned where missing.
      */
-    interface MdTabPanels {
+    interface AwcTabPanels {
         /**
-          * id of the `md-tabs` to follow. Empty = nearest preceding md-tabs sibling.
+          * id of the `awc-tabs` to follow. Empty = nearest preceding awc-tabs sibling.
           * @default ''
          */
         "for"?: string;
@@ -16206,25 +16206,25 @@ declare namespace LocalJSX {
      * Material Design 3 — Table
      * The core composable table primitive for hand-authored tables.
      * Layout architecture: the shadow `.md-table__grid` owns the column tracks
-     * (`grid-template-columns`), and every slotted `md-table-row` is a REAL grid
+     * (`grid-template-columns`), and every slotted `awc-table-row` is a REAL grid
      * item spanning all tracks that lays its cells on the shared tracks via
      * `grid-template-columns: subgrid`. Rows being real boxes is what makes row
      * hover, stripes, dividers, sticky headers and focus rings actually work —
      * and a wrong cell count skews one row, never the whole table.
      * Coordination is push-based (the house pattern): the table stamps context
      * onto its rows (`rowgroup`, stripe parity, stickiness) and pushes sort state
-     * into `md-table-sort-label`s — no MutationObservers, no `:host-context()`.
+     * into `awc-table-sort-label`s — no MutationObservers, no `:host-context()`.
      * High-level features:
      *   - Density: `compact` | `standard` | `comfortable`
-     *   - Sticky header / footer (pair with `md-table-container` for the scroll box)
+     *   - Sticky header / footer (pair with `awc-table-container` for the scroll box)
      *   - Sticky first / last column via cell `sticky="start" | "end"`
-     *   - Sortable columns via `<md-table-sort-label>` (3-state asc → desc → none)
+     *   - Sortable columns via `<awc-table-sort-label>` (3-state asc → desc → none)
      *   - Selection coordination — emits `mdSelectionChange`; `selectAll()` /
      *     `deselectAll()` / `toggleSelectAll()` for the select-all checkbox
      *   - Horizontal scroll when the content is wider than the container
      *   - Loading + empty-state slots, striped rows, configurable dividers
      */
-    interface MdTable {
+    interface AwcTable {
         /**
           * Optional caption rendered above the table head.
           * @default ''
@@ -16258,7 +16258,7 @@ declare namespace LocalJSX {
          */
         "empty"?: boolean;
         /**
-          * Frozen-header architecture: the header is rendered OUTSIDE the vertical scroll area, so the scrollbar spans only the body and runs UNDER the head Pair with `md-table-container[max-height]` to cap the body — max-height controls the SIZE, this prop controls the ARCHITECTURE. Without it, a max-height container scrolls the whole table (use `sticky-header` there for the classic in-flow pinned header).
+          * Frozen-header architecture: the header is rendered OUTSIDE the vertical scroll area, so the scrollbar spans only the body and runs UNDER the head Pair with `awc-table-container[max-height]` to cap the body — max-height controls the SIZE, this prop controls the ARCHITECTURE. Without it, a max-height container scrolls the whole table (use `sticky-header` there for the classic in-flow pinned header).
           * @default false
          */
         "frozenHeader"?: boolean;
@@ -16298,7 +16298,7 @@ declare namespace LocalJSX {
          */
         "minWidth"?: string;
         /**
-          * Built-in expressive motion. With `expressive` (the default) the table FLIP-animates its rows around sort and page changes: it snapshots the row boxes when the triggering event fires (`mdSortRequest`, or a pagination event heard by the surrounding `md-table-container`), lets the consumer's synchronous handler mutate the rows, then glides survivors to their new positions and fades + rises entrants. Async mutations settle as a clean no-op. `prefers-reduced-motion` always wins; set `none` to opt out — e.g. when driving your own `flipRows` wiring around the same events.
+          * Built-in expressive motion. With `expressive` (the default) the table FLIP-animates its rows around sort and page changes: it snapshots the row boxes when the triggering event fires (`mdSortRequest`, or a pagination event heard by the surrounding `awc-table-container`), lets the consumer's synchronous handler mutate the rows, then glides survivors to their new positions and fades + rises entrants. Async mutations settle as a clean no-op. `prefers-reduced-motion` always wins; set `none` to opt out — e.g. when driving your own `flipRows` wiring around the same events.
           * @default 'expressive'
          */
         "motion"?: 'expressive' | 'none';
@@ -16310,23 +16310,23 @@ declare namespace LocalJSX {
         /**
           * Emits when a column is hidden/shown via `setColumnVisibility`.
          */
-        "onMdColumnVisibilityChange"?: (event: MdTableCustomEvent<{ column: number; visible: boolean; hidden: number[] }>) => void;
+        "onMdColumnVisibilityChange"?: (event: AwcTableCustomEvent<{ column: number; visible: boolean; hidden: number[] }>) => void;
         /**
           * Emits when a column is pinned/unpinned via `pinColumn`.
          */
-        "onMdPinChange"?: (event: MdTableCustomEvent<{ column: number; side: 'start' | 'end' | null }>) => void;
+        "onMdPinChange"?: (event: AwcTableCustomEvent<{ column: number; side: 'start' | 'end' | null }>) => void;
         /**
           * rAF-throttled scroll position of the frozen body scroller.
          */
-        "onMdScroll"?: (event: MdTableCustomEvent<{ scrollLeft: number; scrollTop: number }>) => void;
+        "onMdScroll"?: (event: AwcTableCustomEvent<{ scrollLeft: number; scrollTop: number }>) => void;
         /**
           * Emitted whenever the row selection state changes.
          */
-        "onMdSelectionChange"?: (event: MdTableCustomEvent<MdTableSelectionState>) => void;
+        "onMdSelectionChange"?: (event: AwcTableCustomEvent<MdTableSelectionState>) => void;
         /**
-          * Emitted when sort changes (after a `md-table-sort-label` is clicked).
+          * Emitted when sort changes (after a `awc-table-sort-label` is clicked).
          */
-        "onMdSortChange"?: (event: MdTableCustomEvent<MdTableSortState>) => void;
+        "onMdSortChange"?: (event: AwcTableCustomEvent<MdTableSortState>) => void;
         /**
           * Table-wide custom pin-indicator icon (Material Symbols ligature, e.g. "anchor"). Cast to every pinned header cell so consumers set it once; a cell's own `pin-icon` attribute wins over the cast. Empty = built-in push-pin SVG.
           * @default ''
@@ -16358,7 +16358,7 @@ declare namespace LocalJSX {
          */
         "selection"?: 'none' | 'single' | 'multiple';
         /**
-          * Currently active sort column id. Read by `<md-table-sort-label column="…">` to render its arrow. Empty = no sort.
+          * Currently active sort column id. Read by `<awc-table-sort-label column="…">` to render its arrow. Empty = no sort.
           * @default ''
          */
         "sortBy"?: string;
@@ -16393,7 +16393,7 @@ declare namespace LocalJSX {
      * Pure presentational rowgroup. Children flow into the parent grid via
      * `display: contents`.
      */
-    interface MdTableBody {
+    interface AwcTableBody {
         /**
           * @default false
          */
@@ -16412,9 +16412,9 @@ declare namespace LocalJSX {
      *   - `colspan` / `rowspan` (grid spans)
      * The cell is a dumb surface: row state (selected / disabled / header
      * context) arrives as inherited CSS custom properties cast by
-     * `<md-table-row>` — no observers, no DOM queries.
+     * `<awc-table-row>` — no observers, no DOM queries.
      */
-    interface MdTableCell {
+    interface AwcTableCell {
         /**
           * Text alignment within the cell.
           * @default 'start'
@@ -16456,7 +16456,7 @@ declare namespace LocalJSX {
          */
         "padding"?: 'default' | 'none' | 'checkbox';
         /**
-          * Custom pin-indicator icon: a Material Symbols ligature (e.g. "anchor", "keep"). Empty = the built-in 45° push-pin SVG. Usually set ONCE on md-table via its `pin-icon` prop, which casts the value to every pinned header cell; setting it here directly overrides the cast.
+          * Custom pin-indicator icon: a Material Symbols ligature (e.g. "anchor", "keep"). Empty = the built-in 45° push-pin SVG. Usually set ONCE on awc-table via its `pin-icon` prop, which casts the value to every pinned header cell; setting it here directly overrides the cast.
           * @default ''
          */
         "pinIcon"?: string;
@@ -16483,19 +16483,19 @@ declare namespace LocalJSX {
     }
     /**
      * Material Design 3 — Table Container
-     * The outer surface that wraps a `<md-table>`, optional `<md-table-toolbar>`
-     * and `<md-table-pagination>`. Provides elevation, shape, and the scroll
+     * The outer surface that wraps a `<awc-table>`, optional `<awc-table-toolbar>`
+     * and `<awc-table-pagination>`. Provides elevation, shape, and the scroll
      * context (with optional max-height) for sticky headers / columns.
      * Compose freely:
      * ```html
-     * <md-table-container variant="elevated" max-height="480px">
-     *   <md-table-toolbar slot="top" headline="Users"></md-table-toolbar>
-     *   <md-table>…</md-table>
-     *   <md-table-pagination slot="bottom"></md-table-pagination>
-     * </md-table-container>
+     * <awc-table-container variant="elevated" max-height="480px">
+     *   <awc-table-toolbar slot="top" headline="Users"></awc-table-toolbar>
+     *   <awc-table>…</awc-table>
+     *   <awc-table-pagination slot="bottom"></awc-table-pagination>
+     * </awc-table-container>
      * ```
      */
-    interface MdTableContainer {
+    interface AwcTableContainer {
         /**
           * Explicit MD3 elevation level (0–5), overriding the variant's default shadow. Handy to raise/flatten the surface without changing `variant` (e.g. `variant="outlined" elevation="2"`). Also settable via `--md-table-container-elevation`.
          */
@@ -16521,14 +16521,14 @@ declare namespace LocalJSX {
          */
         "variant"?: 'elevated' | 'outlined' | 'filled' | 'flat';
         /**
-          * Vibrant tonality: tints the whole table with primary/tertiary container tones (coloured header, primary hover, tertiary selection, primary-tinted surface). Cascades to the contained md-table via CSS custom properties.
+          * Vibrant tonality: tints the whole table with primary/tertiary container tones (coloured header, primary hover, tertiary selection, primary-tinted surface). Cascades to the contained awc-table via CSS custom properties.
           * @default false
          */
         "vibrant"?: boolean;
     }
     /**
      * Material Design 3 — Table Expand Toggle.
-     * The STANDARD expand caret for an expandable `<md-table-row>`: one consistent
+     * The STANDARD expand caret for an expandable `<awc-table-row>`: one consistent
      * size (xs / 32px — fits every density incl. compact rows, matching the 32px
      * checkbox precedent), a chevron that rotates 90° on the spatial spring when
      * the row opens, wired click→row.toggle() and aria-expanded out of the box.
@@ -16536,14 +16536,14 @@ declare namespace LocalJSX {
      * rows are subgrid containers where any extra child would consume a column
      * track):
      * ```html
-     * <md-table-row expandable>
-     *   <md-table-cell padding="checkbox"><md-table-expand-toggle></md-table-expand-toggle></md-table-cell>
-     *   <md-table-cell>…</md-table-cell>
+     * <awc-table-row expandable>
+     *   <awc-table-cell padding="checkbox"><awc-table-expand-toggle></awc-table-expand-toggle></awc-table-cell>
+     *   <awc-table-cell>…</awc-table-cell>
      *   <div slot="expanded">Details…</div>
-     * </md-table-row>
+     * </awc-table-row>
      * ```
      */
-    interface MdTableExpandToggle {
+    interface AwcTableExpandToggle {
         /**
           * Accessible label of the toggle button.
           * @default 'Expand row'
@@ -16560,7 +16560,7 @@ declare namespace LocalJSX {
      * Pure presentational rowgroup for footer rows (totals, summaries).
      * Children flow into the parent grid via `display: contents`.
      */
-    interface MdTableFoot {
+    interface AwcTableFoot {
         /**
           * @default false
          */
@@ -16570,21 +16570,21 @@ declare namespace LocalJSX {
      * Material Design 3 — Table Head (`<thead>`).
      * Pure presentational rowgroup used to mark a region of column-header rows.
      * Applies the head background (sticky-friendly) and ensures children flow
-     * into the parent `<md-table>`'s CSS Grid via `display: contents`.
+     * into the parent `<awc-table>`'s CSS Grid via `display: contents`.
      */
-    interface MdTableHead {
+    interface AwcTableHead {
     }
     /**
      * Material Design 3 — Table Pagination.
-     * Drop into a `<md-table-container slot="bottom">` for a complete data table.
+     * Drop into a `<awc-table-container slot="bottom">` for a complete data table.
      * Mirrors the MUI `<TablePagination>` API surface. Built from house
-     * primitives: `md-icon-button` navigation and an `md-select` rows-per-page
+     * primitives: `awc-icon-button` navigation and an `awc-select` rows-per-page
      * picker (proper dismissal, keyboard support and theming for free).
      * Emits:
      *   - `mdPageChange` — when the page changes
      *   - `mdRowsPerPageChange` — when the rows-per-page selector changes
      */
-    interface MdTablePagination {
+    interface AwcTablePagination {
         /**
           * Compact pagination layout (good for embedding inside cards).
           * @default false
@@ -16643,11 +16643,11 @@ declare namespace LocalJSX {
         /**
           * Fired when the user changes the page.
          */
-        "onMdPageChange"?: (event: MdTablePaginationCustomEvent<{ page: number }>) => void;
+        "onMdPageChange"?: (event: AwcTablePaginationCustomEvent<{ page: number }>) => void;
         /**
           * Fired when the user changes rows-per-page.
          */
-        "onMdRowsPerPageChange"?: (event: MdTablePaginationCustomEvent<{ rowsPerPage: number }>) => void;
+        "onMdRowsPerPageChange"?: (event: AwcTablePaginationCustomEvent<{ rowsPerPage: number }>) => void;
         /**
           * Current zero-based page.
           * @default 0
@@ -16671,12 +16671,12 @@ declare namespace LocalJSX {
     }
     /**
      * Material Design 3 — Table Row.
-     * A row inside a `<md-table>` that contains `<md-table-cell>` children.
+     * A row inside a `<awc-table>` that contains `<awc-table-cell>` children.
      * The host is a REAL grid box that spans the table's tracks and lays its
      * cells on them via `grid-template-columns: subgrid` — so row hover,
      * stripes, dividers, selection tint, sticky rows and focus rings all work
      * on the row itself, and a wrong cell count skews one row, never the table.
-     * The parent `<md-table>` stamps context (`rowgroup`, stripe parity,
+     * The parent `<awc-table>` stamps context (`rowgroup`, stripe parity,
      * stickiness) onto the row; the row casts typography/color context down to
      * its cells with `::slotted()` custom properties — no observers.
      * Behaviors:
@@ -16686,7 +16686,7 @@ declare namespace LocalJSX {
      * - `expandable` — toggles an "expanded details" zone (use the `expanded` slot),
      *   spring-animated via the grid-rows height pattern
      */
-    interface MdTableRow {
+    interface AwcTableRow {
         /**
           * When true, treat the entire row as a button (Enter/Space activates `mdRowClick`).
           * @default false
@@ -16715,22 +16715,22 @@ declare namespace LocalJSX {
         /**
           * Fired when the user clicks (or Enter/Space-activates) the row.
          */
-        "onMdRowClick"?: (event: MdTableRowCustomEvent<{ value: string; row: HTMLElement }>) => void;
+        "onMdRowClick"?: (event: AwcTableRowCustomEvent<{ value: string; row: HTMLElement }>) => void;
         /**
           * Fired when the row's expanded state changes.
          */
-        "onMdRowExpandedChange"?: (event: MdTableRowCustomEvent<{ expanded: boolean }>) => void;
+        "onMdRowExpandedChange"?: (event: AwcTableRowCustomEvent<{ expanded: boolean }>) => void;
         /**
-          * Fired when the `selected` state changes (used by `<md-table>` for selection coordination).
+          * Fired when the `selected` state changes (used by `<awc-table>` for selection coordination).
          */
-        "onMdRowSelectionChange"?: (event: MdTableRowCustomEvent<{ selected: boolean; value: string }>) => void;
+        "onMdRowSelectionChange"?: (event: AwcTableRowCustomEvent<{ selected: boolean; value: string }>) => void;
         /**
-          * Which rowgroup this row belongs to. Stamped automatically by the parent `<md-table>` (head / body / foot) — set it manually only when using rows outside a table.
+          * Which rowgroup this row belongs to. Stamped automatically by the parent `<awc-table>` (head / body / foot) — set it manually only when using rows outside a table.
           * @default 'body'
          */
         "rowgroup"?: 'head' | 'body' | 'foot';
         /**
-          * Whether this row counts as selectable (used by `<md-table>` selection coordination).
+          * Whether this row counts as selectable (used by `<awc-table>` selection coordination).
           * @default true
          */
         "selectable"?: boolean;
@@ -16748,10 +16748,10 @@ declare namespace LocalJSX {
     /**
      * Material Design 3 — Table Sort Label.
      * A clickable header label with a sort indicator that reflects the current
-     * sort state. Place inside a `<md-table-cell head>`.
+     * sort state. Place inside a `<awc-table-cell head>`.
      * Wiring:
      *   1. Set `column="<id>"`
-     *   2. The parent `<md-table>` listens for `mdSortRequest` (auto-bubbled),
+     *   2. The parent `<awc-table>` listens for `mdSortRequest` (auto-bubbled),
      *      updates its `sort-by` / `sort-order`, and PUSHES the resulting
      *      `active` / `order` back into every sort label — no observers.
      * The arrow is hidden at rest and fades in at 60% opacity on hover or keyboard
@@ -16760,14 +16760,14 @@ declare namespace LocalJSX {
      * active colour, and rotates 180° to point down for descending. The rotation
      * runs on the spatial spring, the colour/opacity on the effects spring.
      */
-    interface MdTableSortLabel {
+    interface AwcTableSortLabel {
         /**
-          * Whether this column is the active sort. Pushed by the parent `<md-table>`.
+          * Whether this column is the active sort. Pushed by the parent `<awc-table>`.
           * @default false
          */
         "active"?: boolean;
         /**
-          * Column id — matched against the `<md-table>`'s `sort-by` value. Required.
+          * Column id — matched against the `<awc-table>`'s `sort-by` value. Required.
           * @default ''
          */
         "column"?: string;
@@ -16804,9 +16804,9 @@ declare namespace LocalJSX {
         /**
           * Fired when the user requests to sort by this column.
          */
-        "onMdSortRequest"?: (event: MdTableSortLabelCustomEvent<{ column: string; defaultOrder: 'asc' | 'desc' }>) => void;
+        "onMdSortRequest"?: (event: AwcTableSortLabelCustomEvent<{ column: string; defaultOrder: 'asc' | 'desc' }>) => void;
         /**
-          * Active sort direction. Pushed by the parent `<md-table>`.
+          * Active sort direction. Pushed by the parent `<awc-table>`.
           * @default 'none'
          */
         "order"?: 'asc' | 'desc' | 'none';
@@ -16823,21 +16823,21 @@ declare namespace LocalJSX {
     }
     /**
      * Material Design 3 — Table Toolbar.
-     * The header bar above a `<md-table>` (typically dropped into a
-     * `<md-table-container slot="top">`). Shows a title + supporting text and
+     * The header bar above a `<awc-table>` (typically dropped into a
+     * `<awc-table-container slot="top">`). Shows a title + supporting text and
      * a row of action items. Switches into a "selection" mode when one or more
      * rows are selected (matching the MUI / MD3 data-table pattern).
      * Two modes:
      *   - Default — shows the headline + supporting text + actions
      *   - Selection — shows "%count% selected" + selection-actions (when
      *     `num-selected > 0`)
-     * The toolbar can listen to its closest `<md-table>`'s `mdSelectionChange`
+     * The toolbar can listen to its closest `<awc-table>`'s `mdSelectionChange`
      * event automatically (via `auto-bind`) — set `auto-bind` on the toolbar
      * and selection state will track the table without any glue code.
      */
-    interface MdTableToolbar {
+    interface AwcTableToolbar {
         /**
-          * Auto-bind to the closest `<md-table>`'s `mdSelectionChange` event so `numSelected` updates with no glue code.
+          * Auto-bind to the closest `<awc-table>`'s `mdSelectionChange` event so `numSelected` updates with no glue code.
           * @default false
          */
         "autoBind"?: boolean;
@@ -16872,7 +16872,7 @@ declare namespace LocalJSX {
          */
         "supportingText"?: string;
     }
-    interface MdTabs {
+    interface AwcTabs {
         /**
           * Index of the currently active tab
           * @default 0
@@ -16884,14 +16884,14 @@ declare namespace LocalJSX {
          */
         "ariaLabelProp"?: string;
         /**
-          * How far the bottom rule under the strip runs.  - `full` — one rule across the whole container, drawn by md-tabs itself   and running past the last tab to the container's edge. **The default.** - `auto` — each tab draws its own 1px segment, so the rule is exactly as   wide as the tabs collectively are.  `full` IS THE DEFAULT because `auto` only looks right in the one case where the strip happens to fill its container — `tab-width="equal"`. In a wide panel at `tab-width="auto"`, a few content-sized tabs leave the rule stopping partway across and the panel below appears to hang off the end of it, which reads as a bug rather than a choice. `auto` remains available for a strip that genuinely should be bounded by its tabs.  In `full` mode the per-tab segments are suppressed by setting `--md-tab-divider-color: transparent` on the host — custom properties inherit through the slotted tabs' shadow roots, so there is no second source of truth about which mode is active.
+          * How far the bottom rule under the strip runs.  - `full` — one rule across the whole container, drawn by awc-tabs itself   and running past the last tab to the container's edge. **The default.** - `auto` — each tab draws its own 1px segment, so the rule is exactly as   wide as the tabs collectively are.  `full` IS THE DEFAULT because `auto` only looks right in the one case where the strip happens to fill its container — `tab-width="equal"`. In a wide panel at `tab-width="auto"`, a few content-sized tabs leave the rule stopping partway across and the panel below appears to hang off the end of it, which reads as a bug rather than a choice. `auto` remains available for a strip that genuinely should be bounded by its tabs.  In `full` mode the per-tab segments are suppressed by setting `--md-tab-divider-color: transparent` on the host — custom properties inherit through the slotted tabs' shadow roots, so there is no second source of truth about which mode is active.
           * @default 'full'
          */
         "divider"?: 'auto' | 'full';
         /**
           * Emits when the active tab changes
          */
-        "onMdTabChange"?: (event: MdTabsCustomEvent<{ index: number; previousIndex: number }>) => void;
+        "onMdTabChange"?: (event: AwcTabsCustomEvent<{ index: number; previousIndex: number }>) => void;
         /**
           * How tabs size along the strip. All modes are layout-stable under dynamic content (labels/badges can change without reshuffling the strip); long labels ellipsize instead of forcing a tab wider. - `equal` (default) — tabs share the parent's FULL width equally;   tracks change only when the PARENT resizes. - `auto` — each tab takes its content width (the strip scrolls), so   tracks follow content by design. - any CSS length (e.g. `"140px"`, `"10rem"`) — every tab gets exactly   that width regardless of parent or content.
           * @default 'equal'
@@ -16908,9 +16908,9 @@ declare namespace LocalJSX {
          */
         "width"?: string;
     }
-    interface MdTextField {
+    interface AwcTextField {
         /**
-          * Force the field to render in its focused visual state regardless of the underlying input's actual focus. Use when the field acts as an *anchor* for a popover, dialog, or menu, and the OS focus has moved into that surface — for example the `md-time-picker` keeps its trigger field in the focused look while the picker modal is open, so the trigger and the modal read as one connected control.  Visual-only: affects the notched-outline width / colour, the floating label position, and the leading-icon colour through md-text-field's existing `.md-text-field--focused` rules. Does NOT alter formatter / blur-format behaviour (those keep tracking real focus events), so `formatOn="blur"` still flips between formatted and raw on real focus/blur even while `appear-focused` is on.
+          * Force the field to render in its focused visual state regardless of the underlying input's actual focus. Use when the field acts as an *anchor* for a popover, dialog, or menu, and the OS focus has moved into that surface — for example the `awc-time-picker` keeps its trigger field in the focused look while the picker modal is open, so the trigger and the modal read as one connected control.  Visual-only: affects the notched-outline width / colour, the floating label position, and the leading-icon colour through awc-text-field's existing `.md-text-field--focused` rules. Does NOT alter formatter / blur-format behaviour (those keep tracking real focus events), so `formatOn="blur"` still flips between formatted and raw on real focus/blur even while `appear-focused` is on.
           * @default false
          */
         "appearFocused"?: boolean;
@@ -16924,7 +16924,7 @@ declare namespace LocalJSX {
          */
         "autocomplete"?: string;
         /**
-          * When leading `chips` are slotted, allow them to WRAP onto multiple rows so the field grows to fit them. Default `false`: chips stay on a single line and the field keeps its normal height (the consumer, e.g. md-multi-select, is responsible for handling overflow — clipping or a "+N" counter).
+          * When leading `chips` are slotted, allow them to WRAP onto multiple rows so the field grows to fit them. Default `false`: chips stay on a single line and the field keeps its normal height (the consumer, e.g. awc-multi-select, is responsible for handling overflow — clipping or a "+N" counter).
           * @default false
          */
         "chipsWrap"?: boolean;
@@ -16997,7 +16997,7 @@ declare namespace LocalJSX {
          */
         "inputMode"?: string;
         /**
-          * Promote the inner input to a WAI-ARIA **combobox**, for a composite that owns the popup (md-autocomplete). The role has to live on the real textbox — the one AT reads when it has focus — and this field renders it, so the owner cannot put it there itself.  Whitelisted to `combobox`: it is the only role an owner has a legitimate reason to place on a text input, and an open-ended role prop here would let a consumer lie about the control.
+          * Promote the inner input to a WAI-ARIA **combobox**, for a composite that owns the popup (awc-autocomplete). The role has to live on the real textbox — the one AT reads when it has focus — and this field renders it, so the owner cannot put it there itself.  Whitelisted to `combobox`: it is the only role an owner has a legitimate reason to place on a text input, and an open-ended role prop here would let a consumer lie about the control.
           * @default ''
          */
         "inputRole"?: '' | 'combobox';
@@ -17019,19 +17019,19 @@ declare namespace LocalJSX {
           * @default ''
          */
         "name"?: string;
-        "onMdChange"?: (event: MdTextFieldCustomEvent<string>) => void;
-        "onMdClear"?: (event: MdTextFieldCustomEvent<void>) => void;
-        "onMdInput"?: (event: MdTextFieldCustomEvent<string>) => void;
-        "onMdPasswordToggle"?: (event: MdTextFieldCustomEvent<{ visible: boolean }>) => void;
+        "onMdChange"?: (event: AwcTextFieldCustomEvent<string>) => void;
+        "onMdClear"?: (event: AwcTextFieldCustomEvent<void>) => void;
+        "onMdInput"?: (event: AwcTextFieldCustomEvent<string>) => void;
+        "onMdPasswordToggle"?: (event: AwcTextFieldCustomEvent<{ visible: boolean }>) => void;
         /**
           * Emitted with debounce/throttle control. Useful for search-as-you-type, API calls, or filtering.
          */
-        "onMdSearch"?: (event: MdTextFieldCustomEvent<string>) => void;
-        "onMdSpeechResult"?: (event: MdTextFieldCustomEvent<{ transcript: string; listening: boolean }>) => void;
+        "onMdSearch"?: (event: AwcTextFieldCustomEvent<string>) => void;
+        "onMdSpeechResult"?: (event: AwcTextFieldCustomEvent<{ transcript: string; listening: boolean }>) => void;
         /**
-          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like md-select embed an md-text-field, and a composed event escapes that inner shadow root, so a listener on md-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
+          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like awc-select embed an awc-text-field, and a composed event escapes that inner shadow root, so a listener on awc-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
          */
-        "onMdValidityChange"?: (event: MdTextFieldCustomEvent<{
+        "onMdValidityChange"?: (event: AwcTextFieldCustomEvent<{
     valid: boolean;
     validationMessage: string;
     flags: Record<string, boolean>;
@@ -17128,7 +17128,7 @@ declare namespace LocalJSX {
          */
         "variant"?: 'filled' | 'outlined';
     }
-    interface MdTimePicker {
+    interface AwcTimePicker {
         /**
           * Localized AM label (12-hour mode).
           * @default 'AM'
@@ -17235,31 +17235,31 @@ declare namespace LocalJSX {
         /**
           * Emitted when the picker is cancelled or dismissed without committing.
          */
-        "onMdCancel"?: (event: MdTimePickerCustomEvent<void>) => void;
+        "onMdCancel"?: (event: AwcTimePickerCustomEvent<void>) => void;
         /**
           * Emitted when the user confirms the chosen time (OK button, or Enter inside the HH/MM fields while the buffers are valid). This is the canonical "the user has committed a value" event — use it for form integration, persistence, and analytics.  The detail bundle includes both the human-friendly `value` and three industry-standard ISO / Date representations so downstream code never has to re-format the time itself.
          */
-        "onMdChange"?: (event: MdTimePickerCustomEvent<MdTimePickerChangeDetail>) => void;
+        "onMdChange"?: (event: AwcTimePickerCustomEvent<MdTimePickerChangeDetail>) => void;
         /**
           * Emitted when the picker closes (whether confirmed, cancelled, or dismissed).
          */
-        "onMdClose"?: (event: MdTimePickerCustomEvent<void>) => void;
+        "onMdClose"?: (event: AwcTimePickerCustomEvent<void>) => void;
         /**
-          * Emitted on every intermediate change while the dialog is open — dial drag, dial-mode keyboard typing, AM/PM toggle, and input-variant keystrokes that produce a valid HH:MM.  Mirrors the HTML `input` event semantics ("fires for every user-driven mutation") and matches the pattern used by `md-date-picker` / `md-text-field`. Use `mdInput` for live previews and `mdChange` for the final commit. The detail shape is identical to `mdChange` so a previewer can read the same fields regardless of which event arrived.
+          * Emitted on every intermediate change while the dialog is open — dial drag, dial-mode keyboard typing, AM/PM toggle, and input-variant keystrokes that produce a valid HH:MM.  Mirrors the HTML `input` event semantics ("fires for every user-driven mutation") and matches the pattern used by `awc-date-picker` / `awc-text-field`. Use `mdInput` for live previews and `mdChange` for the final commit. The detail shape is identical to `mdChange` so a previewer can read the same fields regardless of which event arrived.
          */
-        "onMdInput"?: (event: MdTimePickerCustomEvent<MdTimePickerChangeDetail>) => void;
+        "onMdInput"?: (event: AwcTimePickerCustomEvent<MdTimePickerChangeDetail>) => void;
         /**
           * Emitted when the user switches between the dial and input variants via the dialog's keyboard / clock toggle. Lets analytics or sibling UI react to the variant change (e.g. announce the new mode to screen readers, or resize a hosting dialog wrapper).
          */
-        "onMdModeChange"?: (event: MdTimePickerCustomEvent<MdTimePickerModeChangeDetail>) => void;
+        "onMdModeChange"?: (event: AwcTimePickerCustomEvent<MdTimePickerModeChangeDetail>) => void;
         /**
           * Emitted when the picker opens.
          */
-        "onMdOpen"?: (event: MdTimePickerCustomEvent<void>) => void;
+        "onMdOpen"?: (event: AwcTimePickerCustomEvent<void>) => void;
         /**
-          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like md-select embed an md-text-field, and a composed event escapes that inner shadow root, so a listener on md-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
+          * Fires when this control's validity CHANGES — never on every keystroke, and never for a re-publish that lands on the same state.  `composed: false` is deliberate. Composites like awc-select embed an awc-text-field, and a composed event escapes that inner shadow root, so a listener on awc-select would receive the inner field's event as well as the host's — two events, different payloads, for one logical control. Keeping it uncomposed means each component reports only for itself, while `bubbles: true` still lets a <form> or app root hear every control.
          */
-        "onMdValidityChange"?: (event: MdTimePickerCustomEvent<{
+        "onMdValidityChange"?: (event: AwcTimePickerCustomEvent<{
     valid: boolean;
     validationMessage: string;
     flags: Record<string, boolean>;
@@ -17310,7 +17310,7 @@ declare namespace LocalJSX {
          */
         "required"?: boolean;
         /**
-          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded md-text-field. See that component for why it is opt-in.
+          * Always occupy the supporting-text line, even when there is no message, so a validation error does not push the content below it down. Forwarded to the embedded awc-text-field. See that component for why it is opt-in.
           * @default false
          */
         "reserveSupportingSpace"?: boolean;
@@ -17354,14 +17354,14 @@ declare namespace LocalJSX {
      * The toolbar host has no built-in actions — all behavior comes from slotted controls.
      * On the web, the default is `role="toolbar"` implementing the WAI-ARIA toolbar pattern
      * with an ADAPTIVE roving tabindex:
-     *  - **Activator buttons** (`md-icon-button`, `md-button`, native `button`/`a[href]`,
+     *  - **Activator buttons** (`awc-icon-button`, `awc-button`, native `button`/`a[href]`,
      *    `role=button`/`menuitem`/`link`) form a single roving group — one Tab stop, and
      *    ArrowLeft/Right (or Up/Down when floating+vertical), Home, End move focus between them.
      *  - **Everything else** is left as its OWN Tab stop with its native behavior — text-entry /
-     *    value controls (input, textarea, contenteditable, md-text-field, md-select, `select`,
-     *    range/spinbutton), ALL toggles (`md-switch`/`md-checkbox`/`md-chip`, native
-     *    checkbox/radio, role=checkbox/radio), and self-managing composites (md-button-group,
-     *    md-menu, role=group/radiogroup/listbox/menu). Arrows are never stolen from them, and
+     *    value controls (input, textarea, contenteditable, awc-text-field, awc-select, `select`,
+     *    range/spinbutton), ALL toggles (`awc-switch`/`awc-checkbox`/`awc-chip`, native
+     *    checkbox/radio, role=checkbox/radio), and self-managing composites (awc-button-group,
+     *    awc-menu, role=group/radiogroup/listbox/menu). Arrows are never stolen from them, and
      *    they never become roving dead-ends.
      * A soft-disabled (`aria-disabled`) group member stays arrow-reachable (APG: disabled
      * items remain focusable for discoverability). The default Tab stop prefers an enabled
@@ -17371,7 +17371,7 @@ declare namespace LocalJSX {
      * toolbars that contain text fields. Use `generic` for a non-semantic container (no role,
      * no roving).
      */
-    interface MdToolbar {
+    interface AwcToolbar {
         /**
           * Alignment of items within the container
           * @default 'start'
@@ -17388,7 +17388,7 @@ declare namespace LocalJSX {
          */
         "ariaLabelledby"?: string;
         /**
-          * Toolbar color scheme (bar chrome). Also applies the MD3 expressive **toolbar-only** token map to slotted `md-icon-button` — does not change standalone icon buttons elsewhere.
+          * Toolbar color scheme (bar chrome). Also applies the MD3 expressive **toolbar-only** token map to slotted `awc-icon-button` — does not change standalone icon buttons elsewhere.
           * @default 'standard'
          */
         "color"?: 'standard' | 'vibrant';
@@ -17413,7 +17413,7 @@ declare namespace LocalJSX {
          */
         "variant"?: 'docked' | 'floating';
     }
-    interface MdTooltip {
+    interface AwcTooltip {
         /**
           * ID of an existing trigger in the same document or shadow root. Takes precedence over the default slot.
           * @default ''
@@ -17452,11 +17452,11 @@ declare namespace LocalJSX {
         /**
           * Emits when the tooltip is dismissed (does not bubble or cross shadow boundaries).
          */
-        "onMdClose"?: (event: MdTooltipCustomEvent<void>) => void;
+        "onMdClose"?: (event: AwcTooltipCustomEvent<void>) => void;
         /**
-          * Emits when the tooltip becomes visible. `bubbles:false` + `composed:false` keep it from crossing the shadow boundary and retargeting onto an embedding host (the repo's documented composed-event-leak class — see md-date-picker's swallow guards).
+          * Emits when the tooltip becomes visible. `bubbles:false` + `composed:false` keep it from crossing the shadow boundary and retargeting onto an embedding host (the repo's documented composed-event-leak class — see awc-date-picker's swallow guards).
          */
-        "onMdOpen"?: (event: MdTooltipCustomEvent<void>) => void;
+        "onMdOpen"?: (event: AwcTooltipCustomEvent<void>) => void;
         /**
           * Programmatic open state
           * @default false
@@ -17489,11 +17489,11 @@ declare namespace LocalJSX {
         "variant"?: 'plain' | 'rich';
     }
     /**
-     * `md-transfer-list` — Material Design 3 dual-list selector.
+     * `awc-transfer-list` — Material Design 3 dual-list selector.
      * Reference parity: https://mui.com/material-ui/react-transfer-list/.
      * Two columns ("source" and "target") with header chips that show the
      * "{n} / {total} selected" count, a search field per side, paired
-     * `md-checkbox` rows, and four `md-icon-button` movers in the centre
+     * `awc-checkbox` rows, and four `awc-icon-button` movers in the centre
      * column. Selection inside each side is independent of which side a
      * card lives in; the move buttons only act on items that are both
      * selected AND visible (i.e. matching the search filter).
@@ -17501,7 +17501,7 @@ declare namespace LocalJSX {
      * use the `secondary-container` tone for emphasis when the title slot
      * is populated, and movements run on the `motion-emphasized` curve.
      */
-    interface MdTransferList {
+    interface AwcTransferList {
         /**
           * Template for the header count pill (localisable). `{checked}` and `{total}` are replaced with the live numbers.
           * @default '{checked}/{total} selected'
@@ -17575,11 +17575,11 @@ declare namespace LocalJSX {
         /**
           * Fires on every change to the target value.
          */
-        "onMdChange"?: (event: MdTransferListCustomEvent<string[]>) => void;
+        "onMdChange"?: (event: AwcTransferListCustomEvent<string[]>) => void;
         /**
           * Fires after items are moved. detail describes the operation.
          */
-        "onMdMove"?: (event: MdTransferListCustomEvent<{
+        "onMdMove"?: (event: AwcTransferListCustomEvent<{
     direction: 'left' | 'right';
     moved: string[];
     target: string[];
@@ -17631,7 +17631,7 @@ declare namespace LocalJSX {
         "value"?: string[];
     }
 
-    interface MdAccordionAttributes {
+    interface AwcAccordionAttributes {
         "variant": 'filled' | 'outlined';
         "density": 0 | -1 | -2 | -3 | -4;
         "elevation": 0 | 1 | 2 | 3 | 4 | 5;
@@ -17648,7 +17648,7 @@ declare namespace LocalJSX {
         "transition": 'expressive' | 'standard' | 'fade' | 'collapse' | 'none';
         "defaultExpanded": string;
     }
-    interface MdAccordionItemAttributes {
+    interface AwcAccordionItemAttributes {
         "value": string;
         "headline": string;
         "supportingText": string;
@@ -17663,7 +17663,7 @@ declare namespace LocalJSX {
         "contentMaxHeight": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdAppBarAttributes {
+    interface AwcAppBarAttributes {
         "variant": 'small' | 'medium' | 'large' | 'search';
         "titleAlignment": 'start' | 'center';
         "searchPlaceholder": string;
@@ -17677,7 +17677,7 @@ declare namespace LocalJSX {
         "leadingIcon": string;
         "leadingIconLabel": string;
     }
-    interface MdAreaChartAttributes {
+    interface AwcAreaChartAttributes {
         "label": string;
         "subtitle": string | undefined;
         "titleAlign": MdChartTitleAlign;
@@ -17712,7 +17712,7 @@ declare namespace LocalJSX {
         "labelPoint": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdAutocompleteAttributes {
+    interface AwcAutocompleteAttributes {
         "valueMissingLabel": string;
         "reserveSupportingSpace": boolean;
         "variant": 'filled' | 'outlined';
@@ -17756,7 +17756,7 @@ declare namespace LocalJSX {
         "maxHeight": number;
         "name": string;
     }
-    interface MdAvatarAttributes {
+    interface AwcAvatarAttributes {
         "src": string;
         "alt": string;
         "name": string;
@@ -17769,7 +17769,7 @@ declare namespace LocalJSX {
         "crossorigin": '' | 'anonymous' | 'use-credentials';
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdBadgeAttributes {
+    interface AwcBadgeAttributes {
         "variant": 'small' | 'large';
         "value": string;
         "max": number;
@@ -17777,7 +17777,7 @@ declare namespace LocalJSX {
         "shape": 'rect' | 'circle';
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdBarChartAttributes {
+    interface AwcBarChartAttributes {
         "label": string;
         "subtitle": string | undefined;
         "titleAlign": MdChartTitleAlign;
@@ -17811,7 +17811,7 @@ declare namespace LocalJSX {
         "loadingLabel": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdBottomSheetAttributes {
+    interface AwcBottomSheetAttributes {
         "open": boolean;
         "variant": 'standard' | 'detached';
         "headline": string;
@@ -17826,7 +17826,7 @@ declare namespace LocalJSX {
         "contentAlign": 'start' | 'center' | 'end';
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdBreadcrumbItemAttributes {
+    interface AwcBreadcrumbItemAttributes {
         "href": string;
         "target": string;
         "rel": string;
@@ -17838,7 +17838,7 @@ declare namespace LocalJSX {
         "itemTotal": number;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdBreadcrumbsAttributes {
+    interface AwcBreadcrumbsAttributes {
         "label": string;
         "expandLabel": string;
         "separator": string;
@@ -17847,7 +17847,7 @@ declare namespace LocalJSX {
         "itemsAfterCollapse": number;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdButtonAttributes {
+    interface AwcButtonAttributes {
         "type": 'button' | 'submit' | 'reset';
         "variant": 'filled' | 'outlined' | 'text' | 'elevated' | 'tonal';
         "size": 'xs' | 'sm' | 'md' | 'lg' | 'xl';
@@ -17873,7 +17873,7 @@ declare namespace LocalJSX {
         "roleOverride": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdButtonGroupAttributes {
+    interface AwcButtonGroupAttributes {
         "variant": 'standard' | 'connected';
         "size": 'xs' | 'sm' | 'md' | 'lg' | 'xl';
         "shape": 'round' | 'square';
@@ -17882,7 +17882,7 @@ declare namespace LocalJSX {
         "fullWidth": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdCardAttributes {
+    interface AwcCardAttributes {
         "variant": 'elevated' | 'filled' | 'outlined';
         "interactive": boolean;
         "dragEnabled": boolean;
@@ -17893,7 +17893,7 @@ declare namespace LocalJSX {
         "fullHeight": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdChartSeriesAttributes {
+    interface AwcChartSeriesAttributes {
         "label": string;
         "data": string;
         "stroke": boolean;
@@ -17919,7 +17919,7 @@ declare namespace LocalJSX {
         "lineWidth": number;
         "markSize": number;
     }
-    interface MdCheckboxAttributes {
+    interface AwcCheckboxAttributes {
         "valueMissingLabel": string;
         "error": boolean;
         "errorText": string;
@@ -17933,7 +17933,7 @@ declare namespace LocalJSX {
         "value": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdChipAttributes {
+    interface AwcChipAttributes {
         "variant": 'assist' | 'filter' | 'input' | 'suggestion';
         "icon": string;
         "trailingIcon": string;
@@ -17956,7 +17956,7 @@ declare namespace LocalJSX {
         "contentAlign": 'start' | 'center' | 'end';
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdColorPickerAttributes {
+    interface AwcColorPickerAttributes {
         "locale": string;
         "variant": ColorPickerVariant;
         "value": string;
@@ -17971,7 +17971,7 @@ declare namespace LocalJSX {
         "dismissOnOutsideClick": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdDatePickerAttributes {
+    interface AwcDatePickerAttributes {
         "valueMissingLabel": string;
         "reserveSupportingSpace": boolean;
         "variant": 'modal' | 'modal-input' | 'docked';
@@ -18018,7 +18018,7 @@ declare namespace LocalJSX {
         "name": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdDialogAttributes {
+    interface AwcDialogAttributes {
         "open": boolean;
         "headline": string;
         "icon": string;
@@ -18032,13 +18032,13 @@ declare namespace LocalJSX {
         "headerDivider": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdDividerAttributes {
+    interface AwcDividerAttributes {
         "inset": boolean;
         "insetStart": boolean;
         "insetEnd": boolean;
         "vertical": boolean;
     }
-    interface MdFabAttributes {
+    interface AwcFabAttributes {
         "variant": 'surface' | 'primary-container' | 'secondary-container' | 'tertiary-container' | 'primary' | 'secondary' | 'tertiary';
         "size": 'standard' | 'medium' | 'large';
         "disabled": boolean;
@@ -18050,7 +18050,7 @@ declare namespace LocalJSX {
         "extended": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdFabMenuAttributes {
+    interface AwcFabMenuAttributes {
         "open": boolean;
         "anchor": string;
         "variant": 'primary' | 'secondary' | 'tertiary';
@@ -18059,7 +18059,7 @@ declare namespace LocalJSX {
         "menuLabel": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdFabMenuItemAttributes {
+    interface AwcFabMenuItemAttributes {
         "icon": string;
         "label": string;
         "disabled": boolean;
@@ -18067,7 +18067,7 @@ declare namespace LocalJSX {
         "rovingFocusVisible": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdIconButtonAttributes {
+    interface AwcIconButtonAttributes {
         "variant": 'standard' | 'filled' | 'outlined' | 'tonal';
         "size": 'xs' | 'sm' | 'md' | 'lg' | 'xl';
         "shape": 'round' | 'square';
@@ -18088,7 +18088,7 @@ declare namespace LocalJSX {
         "groupTabindex": number | null;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdLineChartAttributes {
+    interface AwcLineChartAttributes {
         "label": string;
         "subtitle": string | undefined;
         "titleAlign": MdChartTitleAlign;
@@ -18123,7 +18123,7 @@ declare namespace LocalJSX {
         "loadingLabel": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdListAttributes {
+    interface AwcListAttributes {
         "listStyle": MdListStyle;
         "selectionMode": MdListSelectionMode;
         "interactionMode": MdListInteractionMode;
@@ -18133,7 +18133,7 @@ declare namespace LocalJSX {
         "roleOverride": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdListItemAttributes {
+    interface AwcListItemAttributes {
         "type": MdListItemType;
         "headline": string;
         "overline": string;
@@ -18163,12 +18163,12 @@ declare namespace LocalJSX {
         "reorderable": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdLoadingIndicatorAttributes {
+    interface AwcLoadingIndicatorAttributes {
         "variant": 'uncontained' | 'contained';
         "label": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdMenuAttributes {
+    interface AwcMenuAttributes {
         "open": boolean;
         "anchor": string;
         "placement": 'bottom-start' | 'bottom-end' | 'top-start' | 'top-end';
@@ -18186,7 +18186,7 @@ declare namespace LocalJSX {
         "listbox": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdMenuItemAttributes {
+    interface AwcMenuItemAttributes {
         "headline": string;
         "supportingText": string;
         "trailingText": string;
@@ -18203,11 +18203,11 @@ declare namespace LocalJSX {
         "roleOverride": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdMenuItemGroupAttributes {
+    interface AwcMenuItemGroupAttributes {
         "label": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdMeterAttributes {
+    interface AwcMeterAttributes {
         "value": number;
         "min": number;
         "max": number;
@@ -18229,7 +18229,7 @@ declare namespace LocalJSX {
         "thickness": number;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdMultiSelectAttributes {
+    interface AwcMultiSelectAttributes {
         "valueMissingLabel": string;
         "reserveSupportingSpace": boolean;
         "variant": 'filled' | 'outlined';
@@ -18273,13 +18273,13 @@ declare namespace LocalJSX {
         "name": string;
         "open": boolean;
     }
-    interface MdNavigationBarAttributes {
+    interface AwcNavigationBarAttributes {
         "activeIndex": number;
         "labelBehavior": MdNavigationBarLabelBehavior;
         "manualActivation": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdNavigationRailAttributes {
+    interface AwcNavigationRailAttributes {
         "variant": 'standard' | 'expanded';
         "modal": boolean;
         "fullHeight": boolean;
@@ -18296,7 +18296,7 @@ declare namespace LocalJSX {
         "overflowLabel": string;
         "overflowIcon": string;
     }
-    interface MdNavigationRailTabAttributes {
+    interface AwcNavigationRailTabAttributes {
         "icon": string;
         "label": string;
         "active": boolean;
@@ -18310,7 +18310,7 @@ declare namespace LocalJSX {
         "expanded": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdNavigationTabAttributes {
+    interface AwcNavigationTabAttributes {
         "active": boolean;
         "disabled": boolean;
         "softDisabled": boolean;
@@ -18325,7 +18325,7 @@ declare namespace LocalJSX {
         "labelBehavior": MdNavigationTabLabelBehavior;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdNumberFieldAttributes {
+    interface AwcNumberFieldAttributes {
         "variant": 'filled' | 'outlined';
         "label": string;
         "placeholder": string;
@@ -18354,7 +18354,7 @@ declare namespace LocalJSX {
         "valueMissingLabel": string;
         "reserveSupportingSpace": boolean;
     }
-    interface MdOrganizationChartAttributes {
+    interface AwcOrganizationChartAttributes {
         "nodes": NodeInput;
         "selectionMode": 'none' | 'single' | 'multiple';
         "collapsible": boolean;
@@ -18364,7 +18364,7 @@ declare namespace LocalJSX {
         "collapseLabel": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdOtpFieldAttributes {
+    interface AwcOtpFieldAttributes {
         "length": number;
         "value": string;
         "validationType": 'numeric' | 'alpha' | 'alphanumeric' | 'none';
@@ -18387,7 +18387,7 @@ declare namespace LocalJSX {
         "density": 0 | -1 | -2 | -3 | -4;
         "reserveSupportingSpace": boolean;
     }
-    interface MdPieChartAttributes {
+    interface AwcPieChartAttributes {
         "label": string;
         "titleAlign": MdChartTitleAlign;
         "innerRadius": string;
@@ -18417,7 +18417,7 @@ declare namespace LocalJSX {
         "animationDuration": number;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdPieSliceAttributes {
+    interface AwcPieSliceAttributes {
         "label": string;
         "value": number;
         "color": string;
@@ -18427,7 +18427,7 @@ declare namespace LocalJSX {
         "sliceHidden": boolean;
         "childSlices": string;
     }
-    interface MdProgressIndicatorAttributes {
+    interface AwcProgressIndicatorAttributes {
         "variant": 'circular' | 'linear';
         "value": number;
         "max": number;
@@ -18443,7 +18443,7 @@ declare namespace LocalJSX {
         "complete": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdRadioAttributes {
+    interface AwcRadioAttributes {
         "valueMissingLabel": string;
         "checked": boolean;
         "disabled": boolean;
@@ -18453,7 +18453,7 @@ declare namespace LocalJSX {
         "value": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdRatingAttributes {
+    interface AwcRatingAttributes {
         "value": number;
         "defaultValue": number;
         "max": number;
@@ -18471,10 +18471,10 @@ declare namespace LocalJSX {
         "hover": 'preview' | 'off';
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdRippleAttributes {
+    interface AwcRippleAttributes {
         "disabled": boolean;
     }
-    interface MdSearchAttributes {
+    interface AwcSearchAttributes {
         "variant": 'contained' | 'divided';
         "layout": 'full-screen' | 'docked';
         "trigger": 'bar' | 'icon';
@@ -18505,7 +18505,7 @@ declare namespace LocalJSX {
         "loadingLabel": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdSegmentedButtonAttributes {
+    interface AwcSegmentedButtonAttributes {
         "value": string;
         "selected": boolean;
         "disabled": boolean;
@@ -18521,12 +18521,12 @@ declare namespace LocalJSX {
         "groupTabindex": number | null;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdSegmentedButtonSetAttributes {
+    interface AwcSegmentedButtonSetAttributes {
         "multiselect": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
         "value": string;
     }
-    interface MdSelectAttributes {
+    interface AwcSelectAttributes {
         "valueMissingLabel": string;
         "reserveSupportingSpace": boolean;
         "variant": 'filled' | 'outlined';
@@ -18562,7 +18562,7 @@ declare namespace LocalJSX {
         "fullWidth": boolean;
         "open": boolean;
     }
-    interface MdSelectOptionAttributes {
+    interface AwcSelectOptionAttributes {
         "value": string;
         "label": string;
         "disabled": boolean;
@@ -18571,7 +18571,7 @@ declare namespace LocalJSX {
         "iconColor": string;
         "supportingText": string;
     }
-    interface MdSideSheetAttributes {
+    interface AwcSideSheetAttributes {
         "open": boolean;
         "variant": 'standard' | 'modal';
         "side": 'start' | 'end';
@@ -18585,7 +18585,7 @@ declare namespace LocalJSX {
         "sheetAriaLabel": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdSkeletonAttributes {
+    interface AwcSkeletonAttributes {
         "variant": 'text' | 'rectangular' | 'rounded' | 'circular';
         "animation": 'pulse' | 'wave' | 'none';
         "lines": number;
@@ -18597,7 +18597,7 @@ declare namespace LocalJSX {
         "announce": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdSliderAttributes {
+    interface AwcSliderAttributes {
         "min": number;
         "max": number;
         "value": number;
@@ -18627,7 +18627,7 @@ declare namespace LocalJSX {
         "controlled": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdSnackbarAttributes {
+    interface AwcSnackbarAttributes {
         "open": boolean;
         "message": string;
         "action": string;
@@ -18642,7 +18642,7 @@ declare namespace LocalJSX {
         "dismissLabel": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdSparklineAttributes {
+    interface AwcSparklineAttributes {
         "variant": 'line' | 'bar' | 'area';
         "color": MdChartColorRole | string;
         "curve": MdChartCurve;
@@ -18657,11 +18657,11 @@ declare namespace LocalJSX {
         "markSize": number;
         "barWidth": number;
     }
-    interface MdSparklinePointAttributes {
+    interface AwcSparklinePointAttributes {
         "value": number | null;
         "label": string;
     }
-    interface MdSplitButtonAttributes {
+    interface AwcSplitButtonAttributes {
         "variant": 'elevated' | 'filled' | 'tonal' | 'outlined';
         "size": 'xs' | 'sm' | 'md' | 'lg' | 'xl';
         "disabled": boolean;
@@ -18677,7 +18677,7 @@ declare namespace LocalJSX {
         "ripple": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdStatusDotAttributes {
+    interface AwcStatusDotAttributes {
         "state": MdStatusDotState;
         "size": MdStatusDotSize;
         "inline": boolean;
@@ -18686,7 +18686,7 @@ declare namespace LocalJSX {
         "label": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdStepAttributes {
+    interface AwcStepAttributes {
         "value": string;
         "label": string;
         "description": string;
@@ -18704,7 +18704,7 @@ declare namespace LocalJSX {
         "hideActions": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdStepperAttributes {
+    interface AwcStepperAttributes {
         "orientation": 'horizontal' | 'vertical';
         "indicator": 'numbered' | 'dot';
         "variant": 'default' | 'mobile';
@@ -18729,7 +18729,7 @@ declare namespace LocalJSX {
         "finishLabel": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdSubMenuItemAttributes {
+    interface AwcSubMenuItemAttributes {
         "headline": string;
         "supportingText": string;
         "disabled": boolean;
@@ -18740,7 +18740,7 @@ declare namespace LocalJSX {
         "closeDelay": number;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdSwitchAttributes {
+    interface AwcSwitchAttributes {
         "valueMissingLabel": string;
         "selected": boolean;
         "disabled": boolean;
@@ -18754,7 +18754,7 @@ declare namespace LocalJSX {
         "unselectedIcon": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdTabAttributes {
+    interface AwcTabAttributes {
         "label": string;
         "icon": string;
         "active": boolean;
@@ -18765,14 +18765,14 @@ declare namespace LocalJSX {
         "controls": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdTabPanelAttributes {
+    interface AwcTabPanelAttributes {
         "active": boolean;
     }
-    interface MdTabPanelsAttributes {
+    interface AwcTabPanelsAttributes {
         "for": string;
         "sizing": 'stable' | 'active';
     }
-    interface MdTableAttributes {
+    interface AwcTableAttributes {
         "density": string;
         "columnTemplate": string;
         "columns": number;
@@ -18801,10 +18801,10 @@ declare namespace LocalJSX {
         "rowOffset": number;
         "rowCount": number;
     }
-    interface MdTableBodyAttributes {
+    interface AwcTableBodyAttributes {
         "presentational": boolean;
     }
-    interface MdTableCellAttributes {
+    interface AwcTableCellAttributes {
         "align": 'start' | 'center' | 'end' | 'justify';
         "numeric": boolean;
         "padding": 'default' | 'none' | 'checkbox';
@@ -18819,7 +18819,7 @@ declare namespace LocalJSX {
         "pinIcon": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdTableContainerAttributes {
+    interface AwcTableContainerAttributes {
         "variant": 'elevated' | 'outlined' | 'filled' | 'flat';
         "shape": 'extra-large' | 'large' | 'medium' | 'small' | 'none';
         "maxHeight": string;
@@ -18827,14 +18827,14 @@ declare namespace LocalJSX {
         "vibrant": boolean;
         "elevation": 0 | 1 | 2 | 3 | 4 | 5;
     }
-    interface MdTableExpandToggleAttributes {
+    interface AwcTableExpandToggleAttributes {
         "buttonLabel": string;
         "icon": string;
     }
-    interface MdTableFootAttributes {
+    interface AwcTableFootAttributes {
         "presentational": boolean;
     }
-    interface MdTablePaginationAttributes {
+    interface AwcTablePaginationAttributes {
         "count": number;
         "page": number;
         "rowsPerPage": number;
@@ -18851,7 +18851,7 @@ declare namespace LocalJSX {
         "disabled": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdTableRowAttributes {
+    interface AwcTableRowAttributes {
         "rowgroup": 'head' | 'body' | 'foot';
         "selected": boolean;
         "disabled": boolean;
@@ -18862,7 +18862,7 @@ declare namespace LocalJSX {
         "expanded": boolean;
         "highlight": boolean;
     }
-    interface MdTableSortLabelAttributes {
+    interface AwcTableSortLabelAttributes {
         "column": string;
         "disabled": boolean;
         "defaultOrder": 'asc' | 'desc';
@@ -18875,7 +18875,7 @@ declare namespace LocalJSX {
         "sortedDescendingLabel": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdTableToolbarAttributes {
+    interface AwcTableToolbarAttributes {
         "headline": string;
         "supportingText": string;
         "numSelected": number;
@@ -18884,7 +18884,7 @@ declare namespace LocalJSX {
         "compact": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdTabsAttributes {
+    interface AwcTabsAttributes {
         "activeTabIndex": number;
         "variant": 'primary' | 'secondary';
         "divider": 'auto' | 'full';
@@ -18892,7 +18892,7 @@ declare namespace LocalJSX {
         "tabWidth": string;
         "width": string;
     }
-    interface MdTextFieldAttributes {
+    interface AwcTextFieldAttributes {
         "reserveSupportingSpace": boolean;
         "variant": 'filled' | 'outlined';
         "label": string;
@@ -18939,7 +18939,7 @@ declare namespace LocalJSX {
         "inputExpanded": boolean;
         "inputAriaAutocomplete": '' | 'none' | 'inline' | 'list' | 'both';
     }
-    interface MdTimePickerAttributes {
+    interface AwcTimePickerAttributes {
         "variant": MdTimePickerMode;
         "format": MdTimePickerFormat;
         "value": string;
@@ -18977,7 +18977,7 @@ declare namespace LocalJSX {
         "responsive": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdToolbarAttributes {
+    interface AwcToolbarAttributes {
         "variant": 'docked' | 'floating';
         "color": 'standard' | 'vibrant';
         "layout": 'horizontal' | 'vertical';
@@ -18987,7 +18987,7 @@ declare namespace LocalJSX {
         "ariaLabelledby": string;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdTooltipAttributes {
+    interface AwcTooltipAttributes {
         "anchor": string;
         "text": string;
         "subhead": string;
@@ -19002,7 +19002,7 @@ declare namespace LocalJSX {
         "disabled": boolean;
         "density": 0 | -1 | -2 | -3 | -4;
     }
-    interface MdTransferListAttributes {
+    interface AwcTransferListAttributes {
         "items": MdTransferListItem[] | string;
         "sourceTitle": string;
         "targetTitle": string;
@@ -19028,130 +19028,130 @@ declare namespace LocalJSX {
     }
 
     interface IntrinsicElements {
-        "md-accordion": Omit<MdAccordion, keyof MdAccordionAttributes> & { [K in keyof MdAccordion & keyof MdAccordionAttributes]?: MdAccordion[K] } & { [K in keyof MdAccordion & keyof MdAccordionAttributes as `attr:${K}`]?: MdAccordionAttributes[K] } & { [K in keyof MdAccordion & keyof MdAccordionAttributes as `prop:${K}`]?: MdAccordion[K] };
-        "md-accordion-item": Omit<MdAccordionItem, keyof MdAccordionItemAttributes> & { [K in keyof MdAccordionItem & keyof MdAccordionItemAttributes]?: MdAccordionItem[K] } & { [K in keyof MdAccordionItem & keyof MdAccordionItemAttributes as `attr:${K}`]?: MdAccordionItemAttributes[K] } & { [K in keyof MdAccordionItem & keyof MdAccordionItemAttributes as `prop:${K}`]?: MdAccordionItem[K] };
-        "md-app-bar": Omit<MdAppBar, keyof MdAppBarAttributes> & { [K in keyof MdAppBar & keyof MdAppBarAttributes]?: MdAppBar[K] } & { [K in keyof MdAppBar & keyof MdAppBarAttributes as `attr:${K}`]?: MdAppBarAttributes[K] } & { [K in keyof MdAppBar & keyof MdAppBarAttributes as `prop:${K}`]?: MdAppBar[K] };
-        "md-area-chart": Omit<MdAreaChart, keyof MdAreaChartAttributes> & { [K in keyof MdAreaChart & keyof MdAreaChartAttributes]?: MdAreaChart[K] } & { [K in keyof MdAreaChart & keyof MdAreaChartAttributes as `attr:${K}`]?: MdAreaChartAttributes[K] } & { [K in keyof MdAreaChart & keyof MdAreaChartAttributes as `prop:${K}`]?: MdAreaChart[K] };
-        "md-autocomplete": Omit<MdAutocomplete, keyof MdAutocompleteAttributes> & { [K in keyof MdAutocomplete & keyof MdAutocompleteAttributes]?: MdAutocomplete[K] } & { [K in keyof MdAutocomplete & keyof MdAutocompleteAttributes as `attr:${K}`]?: MdAutocompleteAttributes[K] } & { [K in keyof MdAutocomplete & keyof MdAutocompleteAttributes as `prop:${K}`]?: MdAutocomplete[K] };
-        "md-avatar": Omit<MdAvatar, keyof MdAvatarAttributes> & { [K in keyof MdAvatar & keyof MdAvatarAttributes]?: MdAvatar[K] } & { [K in keyof MdAvatar & keyof MdAvatarAttributes as `attr:${K}`]?: MdAvatarAttributes[K] } & { [K in keyof MdAvatar & keyof MdAvatarAttributes as `prop:${K}`]?: MdAvatar[K] };
-        "md-badge": Omit<MdBadge, keyof MdBadgeAttributes> & { [K in keyof MdBadge & keyof MdBadgeAttributes]?: MdBadge[K] } & { [K in keyof MdBadge & keyof MdBadgeAttributes as `attr:${K}`]?: MdBadgeAttributes[K] } & { [K in keyof MdBadge & keyof MdBadgeAttributes as `prop:${K}`]?: MdBadge[K] };
-        "md-bar-chart": Omit<MdBarChart, keyof MdBarChartAttributes> & { [K in keyof MdBarChart & keyof MdBarChartAttributes]?: MdBarChart[K] } & { [K in keyof MdBarChart & keyof MdBarChartAttributes as `attr:${K}`]?: MdBarChartAttributes[K] } & { [K in keyof MdBarChart & keyof MdBarChartAttributes as `prop:${K}`]?: MdBarChart[K] };
-        "md-bottom-sheet": Omit<MdBottomSheet, keyof MdBottomSheetAttributes> & { [K in keyof MdBottomSheet & keyof MdBottomSheetAttributes]?: MdBottomSheet[K] } & { [K in keyof MdBottomSheet & keyof MdBottomSheetAttributes as `attr:${K}`]?: MdBottomSheetAttributes[K] } & { [K in keyof MdBottomSheet & keyof MdBottomSheetAttributes as `prop:${K}`]?: MdBottomSheet[K] };
-        "md-breadcrumb-item": Omit<MdBreadcrumbItem, keyof MdBreadcrumbItemAttributes> & { [K in keyof MdBreadcrumbItem & keyof MdBreadcrumbItemAttributes]?: MdBreadcrumbItem[K] } & { [K in keyof MdBreadcrumbItem & keyof MdBreadcrumbItemAttributes as `attr:${K}`]?: MdBreadcrumbItemAttributes[K] } & { [K in keyof MdBreadcrumbItem & keyof MdBreadcrumbItemAttributes as `prop:${K}`]?: MdBreadcrumbItem[K] };
-        "md-breadcrumbs": Omit<MdBreadcrumbs, keyof MdBreadcrumbsAttributes> & { [K in keyof MdBreadcrumbs & keyof MdBreadcrumbsAttributes]?: MdBreadcrumbs[K] } & { [K in keyof MdBreadcrumbs & keyof MdBreadcrumbsAttributes as `attr:${K}`]?: MdBreadcrumbsAttributes[K] } & { [K in keyof MdBreadcrumbs & keyof MdBreadcrumbsAttributes as `prop:${K}`]?: MdBreadcrumbs[K] };
-        "md-button": Omit<MdButton, keyof MdButtonAttributes> & { [K in keyof MdButton & keyof MdButtonAttributes]?: MdButton[K] } & { [K in keyof MdButton & keyof MdButtonAttributes as `attr:${K}`]?: MdButtonAttributes[K] } & { [K in keyof MdButton & keyof MdButtonAttributes as `prop:${K}`]?: MdButton[K] };
-        "md-button-group": Omit<MdButtonGroup, keyof MdButtonGroupAttributes> & { [K in keyof MdButtonGroup & keyof MdButtonGroupAttributes]?: MdButtonGroup[K] } & { [K in keyof MdButtonGroup & keyof MdButtonGroupAttributes as `attr:${K}`]?: MdButtonGroupAttributes[K] } & { [K in keyof MdButtonGroup & keyof MdButtonGroupAttributes as `prop:${K}`]?: MdButtonGroup[K] };
-        "md-card": Omit<MdCard, keyof MdCardAttributes> & { [K in keyof MdCard & keyof MdCardAttributes]?: MdCard[K] } & { [K in keyof MdCard & keyof MdCardAttributes as `attr:${K}`]?: MdCardAttributes[K] } & { [K in keyof MdCard & keyof MdCardAttributes as `prop:${K}`]?: MdCard[K] };
-        "md-chart-series": Omit<MdChartSeries, keyof MdChartSeriesAttributes> & { [K in keyof MdChartSeries & keyof MdChartSeriesAttributes]?: MdChartSeries[K] } & { [K in keyof MdChartSeries & keyof MdChartSeriesAttributes as `attr:${K}`]?: MdChartSeriesAttributes[K] } & { [K in keyof MdChartSeries & keyof MdChartSeriesAttributes as `prop:${K}`]?: MdChartSeries[K] };
-        "md-checkbox": Omit<MdCheckbox, keyof MdCheckboxAttributes> & { [K in keyof MdCheckbox & keyof MdCheckboxAttributes]?: MdCheckbox[K] } & { [K in keyof MdCheckbox & keyof MdCheckboxAttributes as `attr:${K}`]?: MdCheckboxAttributes[K] } & { [K in keyof MdCheckbox & keyof MdCheckboxAttributes as `prop:${K}`]?: MdCheckbox[K] };
-        "md-chip": Omit<MdChip, keyof MdChipAttributes> & { [K in keyof MdChip & keyof MdChipAttributes]?: MdChip[K] } & { [K in keyof MdChip & keyof MdChipAttributes as `attr:${K}`]?: MdChipAttributes[K] } & { [K in keyof MdChip & keyof MdChipAttributes as `prop:${K}`]?: MdChip[K] };
-        "md-color-picker": Omit<MdColorPicker, keyof MdColorPickerAttributes> & { [K in keyof MdColorPicker & keyof MdColorPickerAttributes]?: MdColorPicker[K] } & { [K in keyof MdColorPicker & keyof MdColorPickerAttributes as `attr:${K}`]?: MdColorPickerAttributes[K] } & { [K in keyof MdColorPicker & keyof MdColorPickerAttributes as `prop:${K}`]?: MdColorPicker[K] };
-        "md-date-picker": Omit<MdDatePicker, keyof MdDatePickerAttributes> & { [K in keyof MdDatePicker & keyof MdDatePickerAttributes]?: MdDatePicker[K] } & { [K in keyof MdDatePicker & keyof MdDatePickerAttributes as `attr:${K}`]?: MdDatePickerAttributes[K] } & { [K in keyof MdDatePicker & keyof MdDatePickerAttributes as `prop:${K}`]?: MdDatePicker[K] };
-        "md-dialog": Omit<MdDialog, keyof MdDialogAttributes> & { [K in keyof MdDialog & keyof MdDialogAttributes]?: MdDialog[K] } & { [K in keyof MdDialog & keyof MdDialogAttributes as `attr:${K}`]?: MdDialogAttributes[K] } & { [K in keyof MdDialog & keyof MdDialogAttributes as `prop:${K}`]?: MdDialog[K] };
-        "md-divider": Omit<MdDivider, keyof MdDividerAttributes> & { [K in keyof MdDivider & keyof MdDividerAttributes]?: MdDivider[K] } & { [K in keyof MdDivider & keyof MdDividerAttributes as `attr:${K}`]?: MdDividerAttributes[K] } & { [K in keyof MdDivider & keyof MdDividerAttributes as `prop:${K}`]?: MdDivider[K] };
-        "md-fab": Omit<MdFab, keyof MdFabAttributes> & { [K in keyof MdFab & keyof MdFabAttributes]?: MdFab[K] } & { [K in keyof MdFab & keyof MdFabAttributes as `attr:${K}`]?: MdFabAttributes[K] } & { [K in keyof MdFab & keyof MdFabAttributes as `prop:${K}`]?: MdFab[K] };
-        "md-fab-menu": Omit<MdFabMenu, keyof MdFabMenuAttributes> & { [K in keyof MdFabMenu & keyof MdFabMenuAttributes]?: MdFabMenu[K] } & { [K in keyof MdFabMenu & keyof MdFabMenuAttributes as `attr:${K}`]?: MdFabMenuAttributes[K] } & { [K in keyof MdFabMenu & keyof MdFabMenuAttributes as `prop:${K}`]?: MdFabMenu[K] };
-        "md-fab-menu-item": Omit<MdFabMenuItem, keyof MdFabMenuItemAttributes> & { [K in keyof MdFabMenuItem & keyof MdFabMenuItemAttributes]?: MdFabMenuItem[K] } & { [K in keyof MdFabMenuItem & keyof MdFabMenuItemAttributes as `attr:${K}`]?: MdFabMenuItemAttributes[K] } & { [K in keyof MdFabMenuItem & keyof MdFabMenuItemAttributes as `prop:${K}`]?: MdFabMenuItem[K] };
-        "md-icon-button": Omit<MdIconButton, keyof MdIconButtonAttributes> & { [K in keyof MdIconButton & keyof MdIconButtonAttributes]?: MdIconButton[K] } & { [K in keyof MdIconButton & keyof MdIconButtonAttributes as `attr:${K}`]?: MdIconButtonAttributes[K] } & { [K in keyof MdIconButton & keyof MdIconButtonAttributes as `prop:${K}`]?: MdIconButton[K] };
-        "md-line-chart": Omit<MdLineChart, keyof MdLineChartAttributes> & { [K in keyof MdLineChart & keyof MdLineChartAttributes]?: MdLineChart[K] } & { [K in keyof MdLineChart & keyof MdLineChartAttributes as `attr:${K}`]?: MdLineChartAttributes[K] } & { [K in keyof MdLineChart & keyof MdLineChartAttributes as `prop:${K}`]?: MdLineChart[K] };
-        "md-list": Omit<MdList, keyof MdListAttributes> & { [K in keyof MdList & keyof MdListAttributes]?: MdList[K] } & { [K in keyof MdList & keyof MdListAttributes as `attr:${K}`]?: MdListAttributes[K] } & { [K in keyof MdList & keyof MdListAttributes as `prop:${K}`]?: MdList[K] };
-        "md-list-item": Omit<MdListItem, keyof MdListItemAttributes> & { [K in keyof MdListItem & keyof MdListItemAttributes]?: MdListItem[K] } & { [K in keyof MdListItem & keyof MdListItemAttributes as `attr:${K}`]?: MdListItemAttributes[K] } & { [K in keyof MdListItem & keyof MdListItemAttributes as `prop:${K}`]?: MdListItem[K] };
-        "md-loading-indicator": Omit<MdLoadingIndicator, keyof MdLoadingIndicatorAttributes> & { [K in keyof MdLoadingIndicator & keyof MdLoadingIndicatorAttributes]?: MdLoadingIndicator[K] } & { [K in keyof MdLoadingIndicator & keyof MdLoadingIndicatorAttributes as `attr:${K}`]?: MdLoadingIndicatorAttributes[K] } & { [K in keyof MdLoadingIndicator & keyof MdLoadingIndicatorAttributes as `prop:${K}`]?: MdLoadingIndicator[K] };
-        "md-menu": Omit<MdMenu, keyof MdMenuAttributes> & { [K in keyof MdMenu & keyof MdMenuAttributes]?: MdMenu[K] } & { [K in keyof MdMenu & keyof MdMenuAttributes as `attr:${K}`]?: MdMenuAttributes[K] } & { [K in keyof MdMenu & keyof MdMenuAttributes as `prop:${K}`]?: MdMenu[K] };
-        "md-menu-item": Omit<MdMenuItem, keyof MdMenuItemAttributes> & { [K in keyof MdMenuItem & keyof MdMenuItemAttributes]?: MdMenuItem[K] } & { [K in keyof MdMenuItem & keyof MdMenuItemAttributes as `attr:${K}`]?: MdMenuItemAttributes[K] } & { [K in keyof MdMenuItem & keyof MdMenuItemAttributes as `prop:${K}`]?: MdMenuItem[K] };
-        "md-menu-item-group": Omit<MdMenuItemGroup, keyof MdMenuItemGroupAttributes> & { [K in keyof MdMenuItemGroup & keyof MdMenuItemGroupAttributes]?: MdMenuItemGroup[K] } & { [K in keyof MdMenuItemGroup & keyof MdMenuItemGroupAttributes as `attr:${K}`]?: MdMenuItemGroupAttributes[K] } & { [K in keyof MdMenuItemGroup & keyof MdMenuItemGroupAttributes as `prop:${K}`]?: MdMenuItemGroup[K] };
-        "md-meter": Omit<MdMeter, keyof MdMeterAttributes> & { [K in keyof MdMeter & keyof MdMeterAttributes]?: MdMeter[K] } & { [K in keyof MdMeter & keyof MdMeterAttributes as `attr:${K}`]?: MdMeterAttributes[K] } & { [K in keyof MdMeter & keyof MdMeterAttributes as `prop:${K}`]?: MdMeter[K] };
-        "md-multi-select": Omit<MdMultiSelect, keyof MdMultiSelectAttributes> & { [K in keyof MdMultiSelect & keyof MdMultiSelectAttributes]?: MdMultiSelect[K] } & { [K in keyof MdMultiSelect & keyof MdMultiSelectAttributes as `attr:${K}`]?: MdMultiSelectAttributes[K] } & { [K in keyof MdMultiSelect & keyof MdMultiSelectAttributes as `prop:${K}`]?: MdMultiSelect[K] };
-        "md-navigation-bar": Omit<MdNavigationBar, keyof MdNavigationBarAttributes> & { [K in keyof MdNavigationBar & keyof MdNavigationBarAttributes]?: MdNavigationBar[K] } & { [K in keyof MdNavigationBar & keyof MdNavigationBarAttributes as `attr:${K}`]?: MdNavigationBarAttributes[K] } & { [K in keyof MdNavigationBar & keyof MdNavigationBarAttributes as `prop:${K}`]?: MdNavigationBar[K] };
-        "md-navigation-rail": Omit<MdNavigationRail, keyof MdNavigationRailAttributes> & { [K in keyof MdNavigationRail & keyof MdNavigationRailAttributes]?: MdNavigationRail[K] } & { [K in keyof MdNavigationRail & keyof MdNavigationRailAttributes as `attr:${K}`]?: MdNavigationRailAttributes[K] } & { [K in keyof MdNavigationRail & keyof MdNavigationRailAttributes as `prop:${K}`]?: MdNavigationRail[K] };
-        "md-navigation-rail-tab": Omit<MdNavigationRailTab, keyof MdNavigationRailTabAttributes> & { [K in keyof MdNavigationRailTab & keyof MdNavigationRailTabAttributes]?: MdNavigationRailTab[K] } & { [K in keyof MdNavigationRailTab & keyof MdNavigationRailTabAttributes as `attr:${K}`]?: MdNavigationRailTabAttributes[K] } & { [K in keyof MdNavigationRailTab & keyof MdNavigationRailTabAttributes as `prop:${K}`]?: MdNavigationRailTab[K] };
-        "md-navigation-tab": Omit<MdNavigationTab, keyof MdNavigationTabAttributes> & { [K in keyof MdNavigationTab & keyof MdNavigationTabAttributes]?: MdNavigationTab[K] } & { [K in keyof MdNavigationTab & keyof MdNavigationTabAttributes as `attr:${K}`]?: MdNavigationTabAttributes[K] } & { [K in keyof MdNavigationTab & keyof MdNavigationTabAttributes as `prop:${K}`]?: MdNavigationTab[K] };
-        "md-number-field": Omit<MdNumberField, keyof MdNumberFieldAttributes> & { [K in keyof MdNumberField & keyof MdNumberFieldAttributes]?: MdNumberField[K] } & { [K in keyof MdNumberField & keyof MdNumberFieldAttributes as `attr:${K}`]?: MdNumberFieldAttributes[K] } & { [K in keyof MdNumberField & keyof MdNumberFieldAttributes as `prop:${K}`]?: MdNumberField[K] };
-        "md-organization-chart": Omit<MdOrganizationChart, keyof MdOrganizationChartAttributes> & { [K in keyof MdOrganizationChart & keyof MdOrganizationChartAttributes]?: MdOrganizationChart[K] } & { [K in keyof MdOrganizationChart & keyof MdOrganizationChartAttributes as `attr:${K}`]?: MdOrganizationChartAttributes[K] } & { [K in keyof MdOrganizationChart & keyof MdOrganizationChartAttributes as `prop:${K}`]?: MdOrganizationChart[K] };
-        "md-otp-field": Omit<MdOtpField, keyof MdOtpFieldAttributes> & { [K in keyof MdOtpField & keyof MdOtpFieldAttributes]?: MdOtpField[K] } & { [K in keyof MdOtpField & keyof MdOtpFieldAttributes as `attr:${K}`]?: MdOtpFieldAttributes[K] } & { [K in keyof MdOtpField & keyof MdOtpFieldAttributes as `prop:${K}`]?: MdOtpField[K] };
-        "md-pie-chart": Omit<MdPieChart, keyof MdPieChartAttributes> & { [K in keyof MdPieChart & keyof MdPieChartAttributes]?: MdPieChart[K] } & { [K in keyof MdPieChart & keyof MdPieChartAttributes as `attr:${K}`]?: MdPieChartAttributes[K] } & { [K in keyof MdPieChart & keyof MdPieChartAttributes as `prop:${K}`]?: MdPieChart[K] };
-        "md-pie-slice": Omit<MdPieSlice, keyof MdPieSliceAttributes> & { [K in keyof MdPieSlice & keyof MdPieSliceAttributes]?: MdPieSlice[K] } & { [K in keyof MdPieSlice & keyof MdPieSliceAttributes as `attr:${K}`]?: MdPieSliceAttributes[K] } & { [K in keyof MdPieSlice & keyof MdPieSliceAttributes as `prop:${K}`]?: MdPieSlice[K] };
-        "md-progress-indicator": Omit<MdProgressIndicator, keyof MdProgressIndicatorAttributes> & { [K in keyof MdProgressIndicator & keyof MdProgressIndicatorAttributes]?: MdProgressIndicator[K] } & { [K in keyof MdProgressIndicator & keyof MdProgressIndicatorAttributes as `attr:${K}`]?: MdProgressIndicatorAttributes[K] } & { [K in keyof MdProgressIndicator & keyof MdProgressIndicatorAttributes as `prop:${K}`]?: MdProgressIndicator[K] };
-        "md-radio": Omit<MdRadio, keyof MdRadioAttributes> & { [K in keyof MdRadio & keyof MdRadioAttributes]?: MdRadio[K] } & { [K in keyof MdRadio & keyof MdRadioAttributes as `attr:${K}`]?: MdRadioAttributes[K] } & { [K in keyof MdRadio & keyof MdRadioAttributes as `prop:${K}`]?: MdRadio[K] };
-        "md-rating": Omit<MdRating, keyof MdRatingAttributes> & { [K in keyof MdRating & keyof MdRatingAttributes]?: MdRating[K] } & { [K in keyof MdRating & keyof MdRatingAttributes as `attr:${K}`]?: MdRatingAttributes[K] } & { [K in keyof MdRating & keyof MdRatingAttributes as `prop:${K}`]?: MdRating[K] };
-        "md-ripple": Omit<MdRipple, keyof MdRippleAttributes> & { [K in keyof MdRipple & keyof MdRippleAttributes]?: MdRipple[K] } & { [K in keyof MdRipple & keyof MdRippleAttributes as `attr:${K}`]?: MdRippleAttributes[K] } & { [K in keyof MdRipple & keyof MdRippleAttributes as `prop:${K}`]?: MdRipple[K] };
-        "md-search": Omit<MdSearch, keyof MdSearchAttributes> & { [K in keyof MdSearch & keyof MdSearchAttributes]?: MdSearch[K] } & { [K in keyof MdSearch & keyof MdSearchAttributes as `attr:${K}`]?: MdSearchAttributes[K] } & { [K in keyof MdSearch & keyof MdSearchAttributes as `prop:${K}`]?: MdSearch[K] };
-        "md-segmented-button": Omit<MdSegmentedButton, keyof MdSegmentedButtonAttributes> & { [K in keyof MdSegmentedButton & keyof MdSegmentedButtonAttributes]?: MdSegmentedButton[K] } & { [K in keyof MdSegmentedButton & keyof MdSegmentedButtonAttributes as `attr:${K}`]?: MdSegmentedButtonAttributes[K] } & { [K in keyof MdSegmentedButton & keyof MdSegmentedButtonAttributes as `prop:${K}`]?: MdSegmentedButton[K] };
-        "md-segmented-button-set": Omit<MdSegmentedButtonSet, keyof MdSegmentedButtonSetAttributes> & { [K in keyof MdSegmentedButtonSet & keyof MdSegmentedButtonSetAttributes]?: MdSegmentedButtonSet[K] } & { [K in keyof MdSegmentedButtonSet & keyof MdSegmentedButtonSetAttributes as `attr:${K}`]?: MdSegmentedButtonSetAttributes[K] } & { [K in keyof MdSegmentedButtonSet & keyof MdSegmentedButtonSetAttributes as `prop:${K}`]?: MdSegmentedButtonSet[K] };
-        "md-select": Omit<MdSelect, keyof MdSelectAttributes> & { [K in keyof MdSelect & keyof MdSelectAttributes]?: MdSelect[K] } & { [K in keyof MdSelect & keyof MdSelectAttributes as `attr:${K}`]?: MdSelectAttributes[K] } & { [K in keyof MdSelect & keyof MdSelectAttributes as `prop:${K}`]?: MdSelect[K] };
-        "md-select-option": Omit<MdSelectOption, keyof MdSelectOptionAttributes> & { [K in keyof MdSelectOption & keyof MdSelectOptionAttributes]?: MdSelectOption[K] } & { [K in keyof MdSelectOption & keyof MdSelectOptionAttributes as `attr:${K}`]?: MdSelectOptionAttributes[K] } & { [K in keyof MdSelectOption & keyof MdSelectOptionAttributes as `prop:${K}`]?: MdSelectOption[K] };
-        "md-side-sheet": Omit<MdSideSheet, keyof MdSideSheetAttributes> & { [K in keyof MdSideSheet & keyof MdSideSheetAttributes]?: MdSideSheet[K] } & { [K in keyof MdSideSheet & keyof MdSideSheetAttributes as `attr:${K}`]?: MdSideSheetAttributes[K] } & { [K in keyof MdSideSheet & keyof MdSideSheetAttributes as `prop:${K}`]?: MdSideSheet[K] };
-        "md-skeleton": Omit<MdSkeleton, keyof MdSkeletonAttributes> & { [K in keyof MdSkeleton & keyof MdSkeletonAttributes]?: MdSkeleton[K] } & { [K in keyof MdSkeleton & keyof MdSkeletonAttributes as `attr:${K}`]?: MdSkeletonAttributes[K] } & { [K in keyof MdSkeleton & keyof MdSkeletonAttributes as `prop:${K}`]?: MdSkeleton[K] };
-        "md-slider": Omit<MdSlider, keyof MdSliderAttributes> & { [K in keyof MdSlider & keyof MdSliderAttributes]?: MdSlider[K] } & { [K in keyof MdSlider & keyof MdSliderAttributes as `attr:${K}`]?: MdSliderAttributes[K] } & { [K in keyof MdSlider & keyof MdSliderAttributes as `prop:${K}`]?: MdSlider[K] };
-        "md-snackbar": Omit<MdSnackbar, keyof MdSnackbarAttributes> & { [K in keyof MdSnackbar & keyof MdSnackbarAttributes]?: MdSnackbar[K] } & { [K in keyof MdSnackbar & keyof MdSnackbarAttributes as `attr:${K}`]?: MdSnackbarAttributes[K] } & { [K in keyof MdSnackbar & keyof MdSnackbarAttributes as `prop:${K}`]?: MdSnackbar[K] };
-        "md-sparkline": Omit<MdSparkline, keyof MdSparklineAttributes> & { [K in keyof MdSparkline & keyof MdSparklineAttributes]?: MdSparkline[K] } & { [K in keyof MdSparkline & keyof MdSparklineAttributes as `attr:${K}`]?: MdSparklineAttributes[K] } & { [K in keyof MdSparkline & keyof MdSparklineAttributes as `prop:${K}`]?: MdSparkline[K] };
-        "md-sparkline-point": Omit<MdSparklinePoint, keyof MdSparklinePointAttributes> & { [K in keyof MdSparklinePoint & keyof MdSparklinePointAttributes]?: MdSparklinePoint[K] } & { [K in keyof MdSparklinePoint & keyof MdSparklinePointAttributes as `attr:${K}`]?: MdSparklinePointAttributes[K] } & { [K in keyof MdSparklinePoint & keyof MdSparklinePointAttributes as `prop:${K}`]?: MdSparklinePoint[K] };
-        "md-split-button": Omit<MdSplitButton, keyof MdSplitButtonAttributes> & { [K in keyof MdSplitButton & keyof MdSplitButtonAttributes]?: MdSplitButton[K] } & { [K in keyof MdSplitButton & keyof MdSplitButtonAttributes as `attr:${K}`]?: MdSplitButtonAttributes[K] } & { [K in keyof MdSplitButton & keyof MdSplitButtonAttributes as `prop:${K}`]?: MdSplitButton[K] };
-        "md-status-dot": Omit<MdStatusDot, keyof MdStatusDotAttributes> & { [K in keyof MdStatusDot & keyof MdStatusDotAttributes]?: MdStatusDot[K] } & { [K in keyof MdStatusDot & keyof MdStatusDotAttributes as `attr:${K}`]?: MdStatusDotAttributes[K] } & { [K in keyof MdStatusDot & keyof MdStatusDotAttributes as `prop:${K}`]?: MdStatusDot[K] };
-        "md-step": Omit<MdStep, keyof MdStepAttributes> & { [K in keyof MdStep & keyof MdStepAttributes]?: MdStep[K] } & { [K in keyof MdStep & keyof MdStepAttributes as `attr:${K}`]?: MdStepAttributes[K] } & { [K in keyof MdStep & keyof MdStepAttributes as `prop:${K}`]?: MdStep[K] };
-        "md-stepper": Omit<MdStepper, keyof MdStepperAttributes> & { [K in keyof MdStepper & keyof MdStepperAttributes]?: MdStepper[K] } & { [K in keyof MdStepper & keyof MdStepperAttributes as `attr:${K}`]?: MdStepperAttributes[K] } & { [K in keyof MdStepper & keyof MdStepperAttributes as `prop:${K}`]?: MdStepper[K] };
-        "md-sub-menu-item": Omit<MdSubMenuItem, keyof MdSubMenuItemAttributes> & { [K in keyof MdSubMenuItem & keyof MdSubMenuItemAttributes]?: MdSubMenuItem[K] } & { [K in keyof MdSubMenuItem & keyof MdSubMenuItemAttributes as `attr:${K}`]?: MdSubMenuItemAttributes[K] } & { [K in keyof MdSubMenuItem & keyof MdSubMenuItemAttributes as `prop:${K}`]?: MdSubMenuItem[K] };
-        "md-switch": Omit<MdSwitch, keyof MdSwitchAttributes> & { [K in keyof MdSwitch & keyof MdSwitchAttributes]?: MdSwitch[K] } & { [K in keyof MdSwitch & keyof MdSwitchAttributes as `attr:${K}`]?: MdSwitchAttributes[K] } & { [K in keyof MdSwitch & keyof MdSwitchAttributes as `prop:${K}`]?: MdSwitch[K] };
-        "md-tab": Omit<MdTab, keyof MdTabAttributes> & { [K in keyof MdTab & keyof MdTabAttributes]?: MdTab[K] } & { [K in keyof MdTab & keyof MdTabAttributes as `attr:${K}`]?: MdTabAttributes[K] } & { [K in keyof MdTab & keyof MdTabAttributes as `prop:${K}`]?: MdTab[K] };
-        "md-tab-panel": Omit<MdTabPanel, keyof MdTabPanelAttributes> & { [K in keyof MdTabPanel & keyof MdTabPanelAttributes]?: MdTabPanel[K] } & { [K in keyof MdTabPanel & keyof MdTabPanelAttributes as `attr:${K}`]?: MdTabPanelAttributes[K] } & { [K in keyof MdTabPanel & keyof MdTabPanelAttributes as `prop:${K}`]?: MdTabPanel[K] };
-        "md-tab-panels": Omit<MdTabPanels, keyof MdTabPanelsAttributes> & { [K in keyof MdTabPanels & keyof MdTabPanelsAttributes]?: MdTabPanels[K] } & { [K in keyof MdTabPanels & keyof MdTabPanelsAttributes as `attr:${K}`]?: MdTabPanelsAttributes[K] } & { [K in keyof MdTabPanels & keyof MdTabPanelsAttributes as `prop:${K}`]?: MdTabPanels[K] };
-        "md-table": Omit<MdTable, keyof MdTableAttributes> & { [K in keyof MdTable & keyof MdTableAttributes]?: MdTable[K] } & { [K in keyof MdTable & keyof MdTableAttributes as `attr:${K}`]?: MdTableAttributes[K] } & { [K in keyof MdTable & keyof MdTableAttributes as `prop:${K}`]?: MdTable[K] };
-        "md-table-body": Omit<MdTableBody, keyof MdTableBodyAttributes> & { [K in keyof MdTableBody & keyof MdTableBodyAttributes]?: MdTableBody[K] } & { [K in keyof MdTableBody & keyof MdTableBodyAttributes as `attr:${K}`]?: MdTableBodyAttributes[K] } & { [K in keyof MdTableBody & keyof MdTableBodyAttributes as `prop:${K}`]?: MdTableBody[K] };
-        "md-table-cell": Omit<MdTableCell, keyof MdTableCellAttributes> & { [K in keyof MdTableCell & keyof MdTableCellAttributes]?: MdTableCell[K] } & { [K in keyof MdTableCell & keyof MdTableCellAttributes as `attr:${K}`]?: MdTableCellAttributes[K] } & { [K in keyof MdTableCell & keyof MdTableCellAttributes as `prop:${K}`]?: MdTableCell[K] };
-        "md-table-container": Omit<MdTableContainer, keyof MdTableContainerAttributes> & { [K in keyof MdTableContainer & keyof MdTableContainerAttributes]?: MdTableContainer[K] } & { [K in keyof MdTableContainer & keyof MdTableContainerAttributes as `attr:${K}`]?: MdTableContainerAttributes[K] } & { [K in keyof MdTableContainer & keyof MdTableContainerAttributes as `prop:${K}`]?: MdTableContainer[K] };
-        "md-table-expand-toggle": Omit<MdTableExpandToggle, keyof MdTableExpandToggleAttributes> & { [K in keyof MdTableExpandToggle & keyof MdTableExpandToggleAttributes]?: MdTableExpandToggle[K] } & { [K in keyof MdTableExpandToggle & keyof MdTableExpandToggleAttributes as `attr:${K}`]?: MdTableExpandToggleAttributes[K] } & { [K in keyof MdTableExpandToggle & keyof MdTableExpandToggleAttributes as `prop:${K}`]?: MdTableExpandToggle[K] };
-        "md-table-foot": Omit<MdTableFoot, keyof MdTableFootAttributes> & { [K in keyof MdTableFoot & keyof MdTableFootAttributes]?: MdTableFoot[K] } & { [K in keyof MdTableFoot & keyof MdTableFootAttributes as `attr:${K}`]?: MdTableFootAttributes[K] } & { [K in keyof MdTableFoot & keyof MdTableFootAttributes as `prop:${K}`]?: MdTableFoot[K] };
-        "md-table-head": MdTableHead;
-        "md-table-pagination": Omit<MdTablePagination, keyof MdTablePaginationAttributes> & { [K in keyof MdTablePagination & keyof MdTablePaginationAttributes]?: MdTablePagination[K] } & { [K in keyof MdTablePagination & keyof MdTablePaginationAttributes as `attr:${K}`]?: MdTablePaginationAttributes[K] } & { [K in keyof MdTablePagination & keyof MdTablePaginationAttributes as `prop:${K}`]?: MdTablePagination[K] };
-        "md-table-row": Omit<MdTableRow, keyof MdTableRowAttributes> & { [K in keyof MdTableRow & keyof MdTableRowAttributes]?: MdTableRow[K] } & { [K in keyof MdTableRow & keyof MdTableRowAttributes as `attr:${K}`]?: MdTableRowAttributes[K] } & { [K in keyof MdTableRow & keyof MdTableRowAttributes as `prop:${K}`]?: MdTableRow[K] };
-        "md-table-sort-label": Omit<MdTableSortLabel, keyof MdTableSortLabelAttributes> & { [K in keyof MdTableSortLabel & keyof MdTableSortLabelAttributes]?: MdTableSortLabel[K] } & { [K in keyof MdTableSortLabel & keyof MdTableSortLabelAttributes as `attr:${K}`]?: MdTableSortLabelAttributes[K] } & { [K in keyof MdTableSortLabel & keyof MdTableSortLabelAttributes as `prop:${K}`]?: MdTableSortLabel[K] };
-        "md-table-toolbar": Omit<MdTableToolbar, keyof MdTableToolbarAttributes> & { [K in keyof MdTableToolbar & keyof MdTableToolbarAttributes]?: MdTableToolbar[K] } & { [K in keyof MdTableToolbar & keyof MdTableToolbarAttributes as `attr:${K}`]?: MdTableToolbarAttributes[K] } & { [K in keyof MdTableToolbar & keyof MdTableToolbarAttributes as `prop:${K}`]?: MdTableToolbar[K] };
-        "md-tabs": Omit<MdTabs, keyof MdTabsAttributes> & { [K in keyof MdTabs & keyof MdTabsAttributes]?: MdTabs[K] } & { [K in keyof MdTabs & keyof MdTabsAttributes as `attr:${K}`]?: MdTabsAttributes[K] } & { [K in keyof MdTabs & keyof MdTabsAttributes as `prop:${K}`]?: MdTabs[K] };
-        "md-text-field": Omit<MdTextField, keyof MdTextFieldAttributes> & { [K in keyof MdTextField & keyof MdTextFieldAttributes]?: MdTextField[K] } & { [K in keyof MdTextField & keyof MdTextFieldAttributes as `attr:${K}`]?: MdTextFieldAttributes[K] } & { [K in keyof MdTextField & keyof MdTextFieldAttributes as `prop:${K}`]?: MdTextField[K] };
-        "md-time-picker": Omit<MdTimePicker, keyof MdTimePickerAttributes> & { [K in keyof MdTimePicker & keyof MdTimePickerAttributes]?: MdTimePicker[K] } & { [K in keyof MdTimePicker & keyof MdTimePickerAttributes as `attr:${K}`]?: MdTimePickerAttributes[K] } & { [K in keyof MdTimePicker & keyof MdTimePickerAttributes as `prop:${K}`]?: MdTimePicker[K] };
-        "md-toolbar": Omit<MdToolbar, keyof MdToolbarAttributes> & { [K in keyof MdToolbar & keyof MdToolbarAttributes]?: MdToolbar[K] } & { [K in keyof MdToolbar & keyof MdToolbarAttributes as `attr:${K}`]?: MdToolbarAttributes[K] } & { [K in keyof MdToolbar & keyof MdToolbarAttributes as `prop:${K}`]?: MdToolbar[K] };
-        "md-tooltip": Omit<MdTooltip, keyof MdTooltipAttributes> & { [K in keyof MdTooltip & keyof MdTooltipAttributes]?: MdTooltip[K] } & { [K in keyof MdTooltip & keyof MdTooltipAttributes as `attr:${K}`]?: MdTooltipAttributes[K] } & { [K in keyof MdTooltip & keyof MdTooltipAttributes as `prop:${K}`]?: MdTooltip[K] };
-        "md-transfer-list": Omit<MdTransferList, keyof MdTransferListAttributes> & { [K in keyof MdTransferList & keyof MdTransferListAttributes]?: MdTransferList[K] } & { [K in keyof MdTransferList & keyof MdTransferListAttributes as `attr:${K}`]?: MdTransferListAttributes[K] } & { [K in keyof MdTransferList & keyof MdTransferListAttributes as `prop:${K}`]?: MdTransferList[K] };
+        "awc-accordion": Omit<AwcAccordion, keyof AwcAccordionAttributes> & { [K in keyof AwcAccordion & keyof AwcAccordionAttributes]?: AwcAccordion[K] } & { [K in keyof AwcAccordion & keyof AwcAccordionAttributes as `attr:${K}`]?: AwcAccordionAttributes[K] } & { [K in keyof AwcAccordion & keyof AwcAccordionAttributes as `prop:${K}`]?: AwcAccordion[K] };
+        "awc-accordion-item": Omit<AwcAccordionItem, keyof AwcAccordionItemAttributes> & { [K in keyof AwcAccordionItem & keyof AwcAccordionItemAttributes]?: AwcAccordionItem[K] } & { [K in keyof AwcAccordionItem & keyof AwcAccordionItemAttributes as `attr:${K}`]?: AwcAccordionItemAttributes[K] } & { [K in keyof AwcAccordionItem & keyof AwcAccordionItemAttributes as `prop:${K}`]?: AwcAccordionItem[K] };
+        "awc-app-bar": Omit<AwcAppBar, keyof AwcAppBarAttributes> & { [K in keyof AwcAppBar & keyof AwcAppBarAttributes]?: AwcAppBar[K] } & { [K in keyof AwcAppBar & keyof AwcAppBarAttributes as `attr:${K}`]?: AwcAppBarAttributes[K] } & { [K in keyof AwcAppBar & keyof AwcAppBarAttributes as `prop:${K}`]?: AwcAppBar[K] };
+        "awc-area-chart": Omit<AwcAreaChart, keyof AwcAreaChartAttributes> & { [K in keyof AwcAreaChart & keyof AwcAreaChartAttributes]?: AwcAreaChart[K] } & { [K in keyof AwcAreaChart & keyof AwcAreaChartAttributes as `attr:${K}`]?: AwcAreaChartAttributes[K] } & { [K in keyof AwcAreaChart & keyof AwcAreaChartAttributes as `prop:${K}`]?: AwcAreaChart[K] };
+        "awc-autocomplete": Omit<AwcAutocomplete, keyof AwcAutocompleteAttributes> & { [K in keyof AwcAutocomplete & keyof AwcAutocompleteAttributes]?: AwcAutocomplete[K] } & { [K in keyof AwcAutocomplete & keyof AwcAutocompleteAttributes as `attr:${K}`]?: AwcAutocompleteAttributes[K] } & { [K in keyof AwcAutocomplete & keyof AwcAutocompleteAttributes as `prop:${K}`]?: AwcAutocomplete[K] };
+        "awc-avatar": Omit<AwcAvatar, keyof AwcAvatarAttributes> & { [K in keyof AwcAvatar & keyof AwcAvatarAttributes]?: AwcAvatar[K] } & { [K in keyof AwcAvatar & keyof AwcAvatarAttributes as `attr:${K}`]?: AwcAvatarAttributes[K] } & { [K in keyof AwcAvatar & keyof AwcAvatarAttributes as `prop:${K}`]?: AwcAvatar[K] };
+        "awc-badge": Omit<AwcBadge, keyof AwcBadgeAttributes> & { [K in keyof AwcBadge & keyof AwcBadgeAttributes]?: AwcBadge[K] } & { [K in keyof AwcBadge & keyof AwcBadgeAttributes as `attr:${K}`]?: AwcBadgeAttributes[K] } & { [K in keyof AwcBadge & keyof AwcBadgeAttributes as `prop:${K}`]?: AwcBadge[K] };
+        "awc-bar-chart": Omit<AwcBarChart, keyof AwcBarChartAttributes> & { [K in keyof AwcBarChart & keyof AwcBarChartAttributes]?: AwcBarChart[K] } & { [K in keyof AwcBarChart & keyof AwcBarChartAttributes as `attr:${K}`]?: AwcBarChartAttributes[K] } & { [K in keyof AwcBarChart & keyof AwcBarChartAttributes as `prop:${K}`]?: AwcBarChart[K] };
+        "awc-bottom-sheet": Omit<AwcBottomSheet, keyof AwcBottomSheetAttributes> & { [K in keyof AwcBottomSheet & keyof AwcBottomSheetAttributes]?: AwcBottomSheet[K] } & { [K in keyof AwcBottomSheet & keyof AwcBottomSheetAttributes as `attr:${K}`]?: AwcBottomSheetAttributes[K] } & { [K in keyof AwcBottomSheet & keyof AwcBottomSheetAttributes as `prop:${K}`]?: AwcBottomSheet[K] };
+        "awc-breadcrumb-item": Omit<AwcBreadcrumbItem, keyof AwcBreadcrumbItemAttributes> & { [K in keyof AwcBreadcrumbItem & keyof AwcBreadcrumbItemAttributes]?: AwcBreadcrumbItem[K] } & { [K in keyof AwcBreadcrumbItem & keyof AwcBreadcrumbItemAttributes as `attr:${K}`]?: AwcBreadcrumbItemAttributes[K] } & { [K in keyof AwcBreadcrumbItem & keyof AwcBreadcrumbItemAttributes as `prop:${K}`]?: AwcBreadcrumbItem[K] };
+        "awc-breadcrumbs": Omit<AwcBreadcrumbs, keyof AwcBreadcrumbsAttributes> & { [K in keyof AwcBreadcrumbs & keyof AwcBreadcrumbsAttributes]?: AwcBreadcrumbs[K] } & { [K in keyof AwcBreadcrumbs & keyof AwcBreadcrumbsAttributes as `attr:${K}`]?: AwcBreadcrumbsAttributes[K] } & { [K in keyof AwcBreadcrumbs & keyof AwcBreadcrumbsAttributes as `prop:${K}`]?: AwcBreadcrumbs[K] };
+        "awc-button": Omit<AwcButton, keyof AwcButtonAttributes> & { [K in keyof AwcButton & keyof AwcButtonAttributes]?: AwcButton[K] } & { [K in keyof AwcButton & keyof AwcButtonAttributes as `attr:${K}`]?: AwcButtonAttributes[K] } & { [K in keyof AwcButton & keyof AwcButtonAttributes as `prop:${K}`]?: AwcButton[K] };
+        "awc-button-group": Omit<AwcButtonGroup, keyof AwcButtonGroupAttributes> & { [K in keyof AwcButtonGroup & keyof AwcButtonGroupAttributes]?: AwcButtonGroup[K] } & { [K in keyof AwcButtonGroup & keyof AwcButtonGroupAttributes as `attr:${K}`]?: AwcButtonGroupAttributes[K] } & { [K in keyof AwcButtonGroup & keyof AwcButtonGroupAttributes as `prop:${K}`]?: AwcButtonGroup[K] };
+        "awc-card": Omit<AwcCard, keyof AwcCardAttributes> & { [K in keyof AwcCard & keyof AwcCardAttributes]?: AwcCard[K] } & { [K in keyof AwcCard & keyof AwcCardAttributes as `attr:${K}`]?: AwcCardAttributes[K] } & { [K in keyof AwcCard & keyof AwcCardAttributes as `prop:${K}`]?: AwcCard[K] };
+        "awc-chart-series": Omit<AwcChartSeries, keyof AwcChartSeriesAttributes> & { [K in keyof AwcChartSeries & keyof AwcChartSeriesAttributes]?: AwcChartSeries[K] } & { [K in keyof AwcChartSeries & keyof AwcChartSeriesAttributes as `attr:${K}`]?: AwcChartSeriesAttributes[K] } & { [K in keyof AwcChartSeries & keyof AwcChartSeriesAttributes as `prop:${K}`]?: AwcChartSeries[K] };
+        "awc-checkbox": Omit<AwcCheckbox, keyof AwcCheckboxAttributes> & { [K in keyof AwcCheckbox & keyof AwcCheckboxAttributes]?: AwcCheckbox[K] } & { [K in keyof AwcCheckbox & keyof AwcCheckboxAttributes as `attr:${K}`]?: AwcCheckboxAttributes[K] } & { [K in keyof AwcCheckbox & keyof AwcCheckboxAttributes as `prop:${K}`]?: AwcCheckbox[K] };
+        "awc-chip": Omit<AwcChip, keyof AwcChipAttributes> & { [K in keyof AwcChip & keyof AwcChipAttributes]?: AwcChip[K] } & { [K in keyof AwcChip & keyof AwcChipAttributes as `attr:${K}`]?: AwcChipAttributes[K] } & { [K in keyof AwcChip & keyof AwcChipAttributes as `prop:${K}`]?: AwcChip[K] };
+        "awc-color-picker": Omit<AwcColorPicker, keyof AwcColorPickerAttributes> & { [K in keyof AwcColorPicker & keyof AwcColorPickerAttributes]?: AwcColorPicker[K] } & { [K in keyof AwcColorPicker & keyof AwcColorPickerAttributes as `attr:${K}`]?: AwcColorPickerAttributes[K] } & { [K in keyof AwcColorPicker & keyof AwcColorPickerAttributes as `prop:${K}`]?: AwcColorPicker[K] };
+        "awc-date-picker": Omit<AwcDatePicker, keyof AwcDatePickerAttributes> & { [K in keyof AwcDatePicker & keyof AwcDatePickerAttributes]?: AwcDatePicker[K] } & { [K in keyof AwcDatePicker & keyof AwcDatePickerAttributes as `attr:${K}`]?: AwcDatePickerAttributes[K] } & { [K in keyof AwcDatePicker & keyof AwcDatePickerAttributes as `prop:${K}`]?: AwcDatePicker[K] };
+        "awc-dialog": Omit<AwcDialog, keyof AwcDialogAttributes> & { [K in keyof AwcDialog & keyof AwcDialogAttributes]?: AwcDialog[K] } & { [K in keyof AwcDialog & keyof AwcDialogAttributes as `attr:${K}`]?: AwcDialogAttributes[K] } & { [K in keyof AwcDialog & keyof AwcDialogAttributes as `prop:${K}`]?: AwcDialog[K] };
+        "awc-divider": Omit<AwcDivider, keyof AwcDividerAttributes> & { [K in keyof AwcDivider & keyof AwcDividerAttributes]?: AwcDivider[K] } & { [K in keyof AwcDivider & keyof AwcDividerAttributes as `attr:${K}`]?: AwcDividerAttributes[K] } & { [K in keyof AwcDivider & keyof AwcDividerAttributes as `prop:${K}`]?: AwcDivider[K] };
+        "awc-fab": Omit<AwcFab, keyof AwcFabAttributes> & { [K in keyof AwcFab & keyof AwcFabAttributes]?: AwcFab[K] } & { [K in keyof AwcFab & keyof AwcFabAttributes as `attr:${K}`]?: AwcFabAttributes[K] } & { [K in keyof AwcFab & keyof AwcFabAttributes as `prop:${K}`]?: AwcFab[K] };
+        "awc-fab-menu": Omit<AwcFabMenu, keyof AwcFabMenuAttributes> & { [K in keyof AwcFabMenu & keyof AwcFabMenuAttributes]?: AwcFabMenu[K] } & { [K in keyof AwcFabMenu & keyof AwcFabMenuAttributes as `attr:${K}`]?: AwcFabMenuAttributes[K] } & { [K in keyof AwcFabMenu & keyof AwcFabMenuAttributes as `prop:${K}`]?: AwcFabMenu[K] };
+        "awc-fab-menu-item": Omit<AwcFabMenuItem, keyof AwcFabMenuItemAttributes> & { [K in keyof AwcFabMenuItem & keyof AwcFabMenuItemAttributes]?: AwcFabMenuItem[K] } & { [K in keyof AwcFabMenuItem & keyof AwcFabMenuItemAttributes as `attr:${K}`]?: AwcFabMenuItemAttributes[K] } & { [K in keyof AwcFabMenuItem & keyof AwcFabMenuItemAttributes as `prop:${K}`]?: AwcFabMenuItem[K] };
+        "awc-icon-button": Omit<AwcIconButton, keyof AwcIconButtonAttributes> & { [K in keyof AwcIconButton & keyof AwcIconButtonAttributes]?: AwcIconButton[K] } & { [K in keyof AwcIconButton & keyof AwcIconButtonAttributes as `attr:${K}`]?: AwcIconButtonAttributes[K] } & { [K in keyof AwcIconButton & keyof AwcIconButtonAttributes as `prop:${K}`]?: AwcIconButton[K] };
+        "awc-line-chart": Omit<AwcLineChart, keyof AwcLineChartAttributes> & { [K in keyof AwcLineChart & keyof AwcLineChartAttributes]?: AwcLineChart[K] } & { [K in keyof AwcLineChart & keyof AwcLineChartAttributes as `attr:${K}`]?: AwcLineChartAttributes[K] } & { [K in keyof AwcLineChart & keyof AwcLineChartAttributes as `prop:${K}`]?: AwcLineChart[K] };
+        "awc-list": Omit<AwcList, keyof AwcListAttributes> & { [K in keyof AwcList & keyof AwcListAttributes]?: AwcList[K] } & { [K in keyof AwcList & keyof AwcListAttributes as `attr:${K}`]?: AwcListAttributes[K] } & { [K in keyof AwcList & keyof AwcListAttributes as `prop:${K}`]?: AwcList[K] };
+        "awc-list-item": Omit<AwcListItem, keyof AwcListItemAttributes> & { [K in keyof AwcListItem & keyof AwcListItemAttributes]?: AwcListItem[K] } & { [K in keyof AwcListItem & keyof AwcListItemAttributes as `attr:${K}`]?: AwcListItemAttributes[K] } & { [K in keyof AwcListItem & keyof AwcListItemAttributes as `prop:${K}`]?: AwcListItem[K] };
+        "awc-loading-indicator": Omit<AwcLoadingIndicator, keyof AwcLoadingIndicatorAttributes> & { [K in keyof AwcLoadingIndicator & keyof AwcLoadingIndicatorAttributes]?: AwcLoadingIndicator[K] } & { [K in keyof AwcLoadingIndicator & keyof AwcLoadingIndicatorAttributes as `attr:${K}`]?: AwcLoadingIndicatorAttributes[K] } & { [K in keyof AwcLoadingIndicator & keyof AwcLoadingIndicatorAttributes as `prop:${K}`]?: AwcLoadingIndicator[K] };
+        "awc-menu": Omit<AwcMenu, keyof AwcMenuAttributes> & { [K in keyof AwcMenu & keyof AwcMenuAttributes]?: AwcMenu[K] } & { [K in keyof AwcMenu & keyof AwcMenuAttributes as `attr:${K}`]?: AwcMenuAttributes[K] } & { [K in keyof AwcMenu & keyof AwcMenuAttributes as `prop:${K}`]?: AwcMenu[K] };
+        "awc-menu-item": Omit<AwcMenuItem, keyof AwcMenuItemAttributes> & { [K in keyof AwcMenuItem & keyof AwcMenuItemAttributes]?: AwcMenuItem[K] } & { [K in keyof AwcMenuItem & keyof AwcMenuItemAttributes as `attr:${K}`]?: AwcMenuItemAttributes[K] } & { [K in keyof AwcMenuItem & keyof AwcMenuItemAttributes as `prop:${K}`]?: AwcMenuItem[K] };
+        "awc-menu-item-group": Omit<AwcMenuItemGroup, keyof AwcMenuItemGroupAttributes> & { [K in keyof AwcMenuItemGroup & keyof AwcMenuItemGroupAttributes]?: AwcMenuItemGroup[K] } & { [K in keyof AwcMenuItemGroup & keyof AwcMenuItemGroupAttributes as `attr:${K}`]?: AwcMenuItemGroupAttributes[K] } & { [K in keyof AwcMenuItemGroup & keyof AwcMenuItemGroupAttributes as `prop:${K}`]?: AwcMenuItemGroup[K] };
+        "awc-meter": Omit<AwcMeter, keyof AwcMeterAttributes> & { [K in keyof AwcMeter & keyof AwcMeterAttributes]?: AwcMeter[K] } & { [K in keyof AwcMeter & keyof AwcMeterAttributes as `attr:${K}`]?: AwcMeterAttributes[K] } & { [K in keyof AwcMeter & keyof AwcMeterAttributes as `prop:${K}`]?: AwcMeter[K] };
+        "awc-multi-select": Omit<AwcMultiSelect, keyof AwcMultiSelectAttributes> & { [K in keyof AwcMultiSelect & keyof AwcMultiSelectAttributes]?: AwcMultiSelect[K] } & { [K in keyof AwcMultiSelect & keyof AwcMultiSelectAttributes as `attr:${K}`]?: AwcMultiSelectAttributes[K] } & { [K in keyof AwcMultiSelect & keyof AwcMultiSelectAttributes as `prop:${K}`]?: AwcMultiSelect[K] };
+        "awc-navigation-bar": Omit<AwcNavigationBar, keyof AwcNavigationBarAttributes> & { [K in keyof AwcNavigationBar & keyof AwcNavigationBarAttributes]?: AwcNavigationBar[K] } & { [K in keyof AwcNavigationBar & keyof AwcNavigationBarAttributes as `attr:${K}`]?: AwcNavigationBarAttributes[K] } & { [K in keyof AwcNavigationBar & keyof AwcNavigationBarAttributes as `prop:${K}`]?: AwcNavigationBar[K] };
+        "awc-navigation-rail": Omit<AwcNavigationRail, keyof AwcNavigationRailAttributes> & { [K in keyof AwcNavigationRail & keyof AwcNavigationRailAttributes]?: AwcNavigationRail[K] } & { [K in keyof AwcNavigationRail & keyof AwcNavigationRailAttributes as `attr:${K}`]?: AwcNavigationRailAttributes[K] } & { [K in keyof AwcNavigationRail & keyof AwcNavigationRailAttributes as `prop:${K}`]?: AwcNavigationRail[K] };
+        "awc-navigation-rail-tab": Omit<AwcNavigationRailTab, keyof AwcNavigationRailTabAttributes> & { [K in keyof AwcNavigationRailTab & keyof AwcNavigationRailTabAttributes]?: AwcNavigationRailTab[K] } & { [K in keyof AwcNavigationRailTab & keyof AwcNavigationRailTabAttributes as `attr:${K}`]?: AwcNavigationRailTabAttributes[K] } & { [K in keyof AwcNavigationRailTab & keyof AwcNavigationRailTabAttributes as `prop:${K}`]?: AwcNavigationRailTab[K] };
+        "awc-navigation-tab": Omit<AwcNavigationTab, keyof AwcNavigationTabAttributes> & { [K in keyof AwcNavigationTab & keyof AwcNavigationTabAttributes]?: AwcNavigationTab[K] } & { [K in keyof AwcNavigationTab & keyof AwcNavigationTabAttributes as `attr:${K}`]?: AwcNavigationTabAttributes[K] } & { [K in keyof AwcNavigationTab & keyof AwcNavigationTabAttributes as `prop:${K}`]?: AwcNavigationTab[K] };
+        "awc-number-field": Omit<AwcNumberField, keyof AwcNumberFieldAttributes> & { [K in keyof AwcNumberField & keyof AwcNumberFieldAttributes]?: AwcNumberField[K] } & { [K in keyof AwcNumberField & keyof AwcNumberFieldAttributes as `attr:${K}`]?: AwcNumberFieldAttributes[K] } & { [K in keyof AwcNumberField & keyof AwcNumberFieldAttributes as `prop:${K}`]?: AwcNumberField[K] };
+        "awc-organization-chart": Omit<AwcOrganizationChart, keyof AwcOrganizationChartAttributes> & { [K in keyof AwcOrganizationChart & keyof AwcOrganizationChartAttributes]?: AwcOrganizationChart[K] } & { [K in keyof AwcOrganizationChart & keyof AwcOrganizationChartAttributes as `attr:${K}`]?: AwcOrganizationChartAttributes[K] } & { [K in keyof AwcOrganizationChart & keyof AwcOrganizationChartAttributes as `prop:${K}`]?: AwcOrganizationChart[K] };
+        "awc-otp-field": Omit<AwcOtpField, keyof AwcOtpFieldAttributes> & { [K in keyof AwcOtpField & keyof AwcOtpFieldAttributes]?: AwcOtpField[K] } & { [K in keyof AwcOtpField & keyof AwcOtpFieldAttributes as `attr:${K}`]?: AwcOtpFieldAttributes[K] } & { [K in keyof AwcOtpField & keyof AwcOtpFieldAttributes as `prop:${K}`]?: AwcOtpField[K] };
+        "awc-pie-chart": Omit<AwcPieChart, keyof AwcPieChartAttributes> & { [K in keyof AwcPieChart & keyof AwcPieChartAttributes]?: AwcPieChart[K] } & { [K in keyof AwcPieChart & keyof AwcPieChartAttributes as `attr:${K}`]?: AwcPieChartAttributes[K] } & { [K in keyof AwcPieChart & keyof AwcPieChartAttributes as `prop:${K}`]?: AwcPieChart[K] };
+        "awc-pie-slice": Omit<AwcPieSlice, keyof AwcPieSliceAttributes> & { [K in keyof AwcPieSlice & keyof AwcPieSliceAttributes]?: AwcPieSlice[K] } & { [K in keyof AwcPieSlice & keyof AwcPieSliceAttributes as `attr:${K}`]?: AwcPieSliceAttributes[K] } & { [K in keyof AwcPieSlice & keyof AwcPieSliceAttributes as `prop:${K}`]?: AwcPieSlice[K] };
+        "awc-progress-indicator": Omit<AwcProgressIndicator, keyof AwcProgressIndicatorAttributes> & { [K in keyof AwcProgressIndicator & keyof AwcProgressIndicatorAttributes]?: AwcProgressIndicator[K] } & { [K in keyof AwcProgressIndicator & keyof AwcProgressIndicatorAttributes as `attr:${K}`]?: AwcProgressIndicatorAttributes[K] } & { [K in keyof AwcProgressIndicator & keyof AwcProgressIndicatorAttributes as `prop:${K}`]?: AwcProgressIndicator[K] };
+        "awc-radio": Omit<AwcRadio, keyof AwcRadioAttributes> & { [K in keyof AwcRadio & keyof AwcRadioAttributes]?: AwcRadio[K] } & { [K in keyof AwcRadio & keyof AwcRadioAttributes as `attr:${K}`]?: AwcRadioAttributes[K] } & { [K in keyof AwcRadio & keyof AwcRadioAttributes as `prop:${K}`]?: AwcRadio[K] };
+        "awc-rating": Omit<AwcRating, keyof AwcRatingAttributes> & { [K in keyof AwcRating & keyof AwcRatingAttributes]?: AwcRating[K] } & { [K in keyof AwcRating & keyof AwcRatingAttributes as `attr:${K}`]?: AwcRatingAttributes[K] } & { [K in keyof AwcRating & keyof AwcRatingAttributes as `prop:${K}`]?: AwcRating[K] };
+        "awc-ripple": Omit<AwcRipple, keyof AwcRippleAttributes> & { [K in keyof AwcRipple & keyof AwcRippleAttributes]?: AwcRipple[K] } & { [K in keyof AwcRipple & keyof AwcRippleAttributes as `attr:${K}`]?: AwcRippleAttributes[K] } & { [K in keyof AwcRipple & keyof AwcRippleAttributes as `prop:${K}`]?: AwcRipple[K] };
+        "awc-search": Omit<AwcSearch, keyof AwcSearchAttributes> & { [K in keyof AwcSearch & keyof AwcSearchAttributes]?: AwcSearch[K] } & { [K in keyof AwcSearch & keyof AwcSearchAttributes as `attr:${K}`]?: AwcSearchAttributes[K] } & { [K in keyof AwcSearch & keyof AwcSearchAttributes as `prop:${K}`]?: AwcSearch[K] };
+        "awc-segmented-button": Omit<AwcSegmentedButton, keyof AwcSegmentedButtonAttributes> & { [K in keyof AwcSegmentedButton & keyof AwcSegmentedButtonAttributes]?: AwcSegmentedButton[K] } & { [K in keyof AwcSegmentedButton & keyof AwcSegmentedButtonAttributes as `attr:${K}`]?: AwcSegmentedButtonAttributes[K] } & { [K in keyof AwcSegmentedButton & keyof AwcSegmentedButtonAttributes as `prop:${K}`]?: AwcSegmentedButton[K] };
+        "awc-segmented-button-set": Omit<AwcSegmentedButtonSet, keyof AwcSegmentedButtonSetAttributes> & { [K in keyof AwcSegmentedButtonSet & keyof AwcSegmentedButtonSetAttributes]?: AwcSegmentedButtonSet[K] } & { [K in keyof AwcSegmentedButtonSet & keyof AwcSegmentedButtonSetAttributes as `attr:${K}`]?: AwcSegmentedButtonSetAttributes[K] } & { [K in keyof AwcSegmentedButtonSet & keyof AwcSegmentedButtonSetAttributes as `prop:${K}`]?: AwcSegmentedButtonSet[K] };
+        "awc-select": Omit<AwcSelect, keyof AwcSelectAttributes> & { [K in keyof AwcSelect & keyof AwcSelectAttributes]?: AwcSelect[K] } & { [K in keyof AwcSelect & keyof AwcSelectAttributes as `attr:${K}`]?: AwcSelectAttributes[K] } & { [K in keyof AwcSelect & keyof AwcSelectAttributes as `prop:${K}`]?: AwcSelect[K] };
+        "awc-select-option": Omit<AwcSelectOption, keyof AwcSelectOptionAttributes> & { [K in keyof AwcSelectOption & keyof AwcSelectOptionAttributes]?: AwcSelectOption[K] } & { [K in keyof AwcSelectOption & keyof AwcSelectOptionAttributes as `attr:${K}`]?: AwcSelectOptionAttributes[K] } & { [K in keyof AwcSelectOption & keyof AwcSelectOptionAttributes as `prop:${K}`]?: AwcSelectOption[K] };
+        "awc-side-sheet": Omit<AwcSideSheet, keyof AwcSideSheetAttributes> & { [K in keyof AwcSideSheet & keyof AwcSideSheetAttributes]?: AwcSideSheet[K] } & { [K in keyof AwcSideSheet & keyof AwcSideSheetAttributes as `attr:${K}`]?: AwcSideSheetAttributes[K] } & { [K in keyof AwcSideSheet & keyof AwcSideSheetAttributes as `prop:${K}`]?: AwcSideSheet[K] };
+        "awc-skeleton": Omit<AwcSkeleton, keyof AwcSkeletonAttributes> & { [K in keyof AwcSkeleton & keyof AwcSkeletonAttributes]?: AwcSkeleton[K] } & { [K in keyof AwcSkeleton & keyof AwcSkeletonAttributes as `attr:${K}`]?: AwcSkeletonAttributes[K] } & { [K in keyof AwcSkeleton & keyof AwcSkeletonAttributes as `prop:${K}`]?: AwcSkeleton[K] };
+        "awc-slider": Omit<AwcSlider, keyof AwcSliderAttributes> & { [K in keyof AwcSlider & keyof AwcSliderAttributes]?: AwcSlider[K] } & { [K in keyof AwcSlider & keyof AwcSliderAttributes as `attr:${K}`]?: AwcSliderAttributes[K] } & { [K in keyof AwcSlider & keyof AwcSliderAttributes as `prop:${K}`]?: AwcSlider[K] };
+        "awc-snackbar": Omit<AwcSnackbar, keyof AwcSnackbarAttributes> & { [K in keyof AwcSnackbar & keyof AwcSnackbarAttributes]?: AwcSnackbar[K] } & { [K in keyof AwcSnackbar & keyof AwcSnackbarAttributes as `attr:${K}`]?: AwcSnackbarAttributes[K] } & { [K in keyof AwcSnackbar & keyof AwcSnackbarAttributes as `prop:${K}`]?: AwcSnackbar[K] };
+        "awc-sparkline": Omit<AwcSparkline, keyof AwcSparklineAttributes> & { [K in keyof AwcSparkline & keyof AwcSparklineAttributes]?: AwcSparkline[K] } & { [K in keyof AwcSparkline & keyof AwcSparklineAttributes as `attr:${K}`]?: AwcSparklineAttributes[K] } & { [K in keyof AwcSparkline & keyof AwcSparklineAttributes as `prop:${K}`]?: AwcSparkline[K] };
+        "awc-sparkline-point": Omit<AwcSparklinePoint, keyof AwcSparklinePointAttributes> & { [K in keyof AwcSparklinePoint & keyof AwcSparklinePointAttributes]?: AwcSparklinePoint[K] } & { [K in keyof AwcSparklinePoint & keyof AwcSparklinePointAttributes as `attr:${K}`]?: AwcSparklinePointAttributes[K] } & { [K in keyof AwcSparklinePoint & keyof AwcSparklinePointAttributes as `prop:${K}`]?: AwcSparklinePoint[K] };
+        "awc-split-button": Omit<AwcSplitButton, keyof AwcSplitButtonAttributes> & { [K in keyof AwcSplitButton & keyof AwcSplitButtonAttributes]?: AwcSplitButton[K] } & { [K in keyof AwcSplitButton & keyof AwcSplitButtonAttributes as `attr:${K}`]?: AwcSplitButtonAttributes[K] } & { [K in keyof AwcSplitButton & keyof AwcSplitButtonAttributes as `prop:${K}`]?: AwcSplitButton[K] };
+        "awc-status-dot": Omit<AwcStatusDot, keyof AwcStatusDotAttributes> & { [K in keyof AwcStatusDot & keyof AwcStatusDotAttributes]?: AwcStatusDot[K] } & { [K in keyof AwcStatusDot & keyof AwcStatusDotAttributes as `attr:${K}`]?: AwcStatusDotAttributes[K] } & { [K in keyof AwcStatusDot & keyof AwcStatusDotAttributes as `prop:${K}`]?: AwcStatusDot[K] };
+        "awc-step": Omit<AwcStep, keyof AwcStepAttributes> & { [K in keyof AwcStep & keyof AwcStepAttributes]?: AwcStep[K] } & { [K in keyof AwcStep & keyof AwcStepAttributes as `attr:${K}`]?: AwcStepAttributes[K] } & { [K in keyof AwcStep & keyof AwcStepAttributes as `prop:${K}`]?: AwcStep[K] };
+        "awc-stepper": Omit<AwcStepper, keyof AwcStepperAttributes> & { [K in keyof AwcStepper & keyof AwcStepperAttributes]?: AwcStepper[K] } & { [K in keyof AwcStepper & keyof AwcStepperAttributes as `attr:${K}`]?: AwcStepperAttributes[K] } & { [K in keyof AwcStepper & keyof AwcStepperAttributes as `prop:${K}`]?: AwcStepper[K] };
+        "awc-sub-menu-item": Omit<AwcSubMenuItem, keyof AwcSubMenuItemAttributes> & { [K in keyof AwcSubMenuItem & keyof AwcSubMenuItemAttributes]?: AwcSubMenuItem[K] } & { [K in keyof AwcSubMenuItem & keyof AwcSubMenuItemAttributes as `attr:${K}`]?: AwcSubMenuItemAttributes[K] } & { [K in keyof AwcSubMenuItem & keyof AwcSubMenuItemAttributes as `prop:${K}`]?: AwcSubMenuItem[K] };
+        "awc-switch": Omit<AwcSwitch, keyof AwcSwitchAttributes> & { [K in keyof AwcSwitch & keyof AwcSwitchAttributes]?: AwcSwitch[K] } & { [K in keyof AwcSwitch & keyof AwcSwitchAttributes as `attr:${K}`]?: AwcSwitchAttributes[K] } & { [K in keyof AwcSwitch & keyof AwcSwitchAttributes as `prop:${K}`]?: AwcSwitch[K] };
+        "awc-tab": Omit<AwcTab, keyof AwcTabAttributes> & { [K in keyof AwcTab & keyof AwcTabAttributes]?: AwcTab[K] } & { [K in keyof AwcTab & keyof AwcTabAttributes as `attr:${K}`]?: AwcTabAttributes[K] } & { [K in keyof AwcTab & keyof AwcTabAttributes as `prop:${K}`]?: AwcTab[K] };
+        "awc-tab-panel": Omit<AwcTabPanel, keyof AwcTabPanelAttributes> & { [K in keyof AwcTabPanel & keyof AwcTabPanelAttributes]?: AwcTabPanel[K] } & { [K in keyof AwcTabPanel & keyof AwcTabPanelAttributes as `attr:${K}`]?: AwcTabPanelAttributes[K] } & { [K in keyof AwcTabPanel & keyof AwcTabPanelAttributes as `prop:${K}`]?: AwcTabPanel[K] };
+        "awc-tab-panels": Omit<AwcTabPanels, keyof AwcTabPanelsAttributes> & { [K in keyof AwcTabPanels & keyof AwcTabPanelsAttributes]?: AwcTabPanels[K] } & { [K in keyof AwcTabPanels & keyof AwcTabPanelsAttributes as `attr:${K}`]?: AwcTabPanelsAttributes[K] } & { [K in keyof AwcTabPanels & keyof AwcTabPanelsAttributes as `prop:${K}`]?: AwcTabPanels[K] };
+        "awc-table": Omit<AwcTable, keyof AwcTableAttributes> & { [K in keyof AwcTable & keyof AwcTableAttributes]?: AwcTable[K] } & { [K in keyof AwcTable & keyof AwcTableAttributes as `attr:${K}`]?: AwcTableAttributes[K] } & { [K in keyof AwcTable & keyof AwcTableAttributes as `prop:${K}`]?: AwcTable[K] };
+        "awc-table-body": Omit<AwcTableBody, keyof AwcTableBodyAttributes> & { [K in keyof AwcTableBody & keyof AwcTableBodyAttributes]?: AwcTableBody[K] } & { [K in keyof AwcTableBody & keyof AwcTableBodyAttributes as `attr:${K}`]?: AwcTableBodyAttributes[K] } & { [K in keyof AwcTableBody & keyof AwcTableBodyAttributes as `prop:${K}`]?: AwcTableBody[K] };
+        "awc-table-cell": Omit<AwcTableCell, keyof AwcTableCellAttributes> & { [K in keyof AwcTableCell & keyof AwcTableCellAttributes]?: AwcTableCell[K] } & { [K in keyof AwcTableCell & keyof AwcTableCellAttributes as `attr:${K}`]?: AwcTableCellAttributes[K] } & { [K in keyof AwcTableCell & keyof AwcTableCellAttributes as `prop:${K}`]?: AwcTableCell[K] };
+        "awc-table-container": Omit<AwcTableContainer, keyof AwcTableContainerAttributes> & { [K in keyof AwcTableContainer & keyof AwcTableContainerAttributes]?: AwcTableContainer[K] } & { [K in keyof AwcTableContainer & keyof AwcTableContainerAttributes as `attr:${K}`]?: AwcTableContainerAttributes[K] } & { [K in keyof AwcTableContainer & keyof AwcTableContainerAttributes as `prop:${K}`]?: AwcTableContainer[K] };
+        "awc-table-expand-toggle": Omit<AwcTableExpandToggle, keyof AwcTableExpandToggleAttributes> & { [K in keyof AwcTableExpandToggle & keyof AwcTableExpandToggleAttributes]?: AwcTableExpandToggle[K] } & { [K in keyof AwcTableExpandToggle & keyof AwcTableExpandToggleAttributes as `attr:${K}`]?: AwcTableExpandToggleAttributes[K] } & { [K in keyof AwcTableExpandToggle & keyof AwcTableExpandToggleAttributes as `prop:${K}`]?: AwcTableExpandToggle[K] };
+        "awc-table-foot": Omit<AwcTableFoot, keyof AwcTableFootAttributes> & { [K in keyof AwcTableFoot & keyof AwcTableFootAttributes]?: AwcTableFoot[K] } & { [K in keyof AwcTableFoot & keyof AwcTableFootAttributes as `attr:${K}`]?: AwcTableFootAttributes[K] } & { [K in keyof AwcTableFoot & keyof AwcTableFootAttributes as `prop:${K}`]?: AwcTableFoot[K] };
+        "awc-table-head": AwcTableHead;
+        "awc-table-pagination": Omit<AwcTablePagination, keyof AwcTablePaginationAttributes> & { [K in keyof AwcTablePagination & keyof AwcTablePaginationAttributes]?: AwcTablePagination[K] } & { [K in keyof AwcTablePagination & keyof AwcTablePaginationAttributes as `attr:${K}`]?: AwcTablePaginationAttributes[K] } & { [K in keyof AwcTablePagination & keyof AwcTablePaginationAttributes as `prop:${K}`]?: AwcTablePagination[K] };
+        "awc-table-row": Omit<AwcTableRow, keyof AwcTableRowAttributes> & { [K in keyof AwcTableRow & keyof AwcTableRowAttributes]?: AwcTableRow[K] } & { [K in keyof AwcTableRow & keyof AwcTableRowAttributes as `attr:${K}`]?: AwcTableRowAttributes[K] } & { [K in keyof AwcTableRow & keyof AwcTableRowAttributes as `prop:${K}`]?: AwcTableRow[K] };
+        "awc-table-sort-label": Omit<AwcTableSortLabel, keyof AwcTableSortLabelAttributes> & { [K in keyof AwcTableSortLabel & keyof AwcTableSortLabelAttributes]?: AwcTableSortLabel[K] } & { [K in keyof AwcTableSortLabel & keyof AwcTableSortLabelAttributes as `attr:${K}`]?: AwcTableSortLabelAttributes[K] } & { [K in keyof AwcTableSortLabel & keyof AwcTableSortLabelAttributes as `prop:${K}`]?: AwcTableSortLabel[K] };
+        "awc-table-toolbar": Omit<AwcTableToolbar, keyof AwcTableToolbarAttributes> & { [K in keyof AwcTableToolbar & keyof AwcTableToolbarAttributes]?: AwcTableToolbar[K] } & { [K in keyof AwcTableToolbar & keyof AwcTableToolbarAttributes as `attr:${K}`]?: AwcTableToolbarAttributes[K] } & { [K in keyof AwcTableToolbar & keyof AwcTableToolbarAttributes as `prop:${K}`]?: AwcTableToolbar[K] };
+        "awc-tabs": Omit<AwcTabs, keyof AwcTabsAttributes> & { [K in keyof AwcTabs & keyof AwcTabsAttributes]?: AwcTabs[K] } & { [K in keyof AwcTabs & keyof AwcTabsAttributes as `attr:${K}`]?: AwcTabsAttributes[K] } & { [K in keyof AwcTabs & keyof AwcTabsAttributes as `prop:${K}`]?: AwcTabs[K] };
+        "awc-text-field": Omit<AwcTextField, keyof AwcTextFieldAttributes> & { [K in keyof AwcTextField & keyof AwcTextFieldAttributes]?: AwcTextField[K] } & { [K in keyof AwcTextField & keyof AwcTextFieldAttributes as `attr:${K}`]?: AwcTextFieldAttributes[K] } & { [K in keyof AwcTextField & keyof AwcTextFieldAttributes as `prop:${K}`]?: AwcTextField[K] };
+        "awc-time-picker": Omit<AwcTimePicker, keyof AwcTimePickerAttributes> & { [K in keyof AwcTimePicker & keyof AwcTimePickerAttributes]?: AwcTimePicker[K] } & { [K in keyof AwcTimePicker & keyof AwcTimePickerAttributes as `attr:${K}`]?: AwcTimePickerAttributes[K] } & { [K in keyof AwcTimePicker & keyof AwcTimePickerAttributes as `prop:${K}`]?: AwcTimePicker[K] };
+        "awc-toolbar": Omit<AwcToolbar, keyof AwcToolbarAttributes> & { [K in keyof AwcToolbar & keyof AwcToolbarAttributes]?: AwcToolbar[K] } & { [K in keyof AwcToolbar & keyof AwcToolbarAttributes as `attr:${K}`]?: AwcToolbarAttributes[K] } & { [K in keyof AwcToolbar & keyof AwcToolbarAttributes as `prop:${K}`]?: AwcToolbar[K] };
+        "awc-tooltip": Omit<AwcTooltip, keyof AwcTooltipAttributes> & { [K in keyof AwcTooltip & keyof AwcTooltipAttributes]?: AwcTooltip[K] } & { [K in keyof AwcTooltip & keyof AwcTooltipAttributes as `attr:${K}`]?: AwcTooltipAttributes[K] } & { [K in keyof AwcTooltip & keyof AwcTooltipAttributes as `prop:${K}`]?: AwcTooltip[K] };
+        "awc-transfer-list": Omit<AwcTransferList, keyof AwcTransferListAttributes> & { [K in keyof AwcTransferList & keyof AwcTransferListAttributes]?: AwcTransferList[K] } & { [K in keyof AwcTransferList & keyof AwcTransferListAttributes as `attr:${K}`]?: AwcTransferListAttributes[K] } & { [K in keyof AwcTransferList & keyof AwcTransferListAttributes as `prop:${K}`]?: AwcTransferList[K] };
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "md-accordion": LocalJSX.IntrinsicElements["md-accordion"] & JSXBase.HTMLAttributes<HTMLMdAccordionElement>;
-            "md-accordion-item": LocalJSX.IntrinsicElements["md-accordion-item"] & JSXBase.HTMLAttributes<HTMLMdAccordionItemElement>;
+            "awc-accordion": LocalJSX.IntrinsicElements["awc-accordion"] & JSXBase.HTMLAttributes<HTMLAwcAccordionElement>;
+            "awc-accordion-item": LocalJSX.IntrinsicElements["awc-accordion-item"] & JSXBase.HTMLAttributes<HTMLAwcAccordionItemElement>;
             /**
-             * `md-app-bar` — Material Design 3 App Bar.
+             * `awc-app-bar` — Material Design 3 App Bar.
              * Implements the current (M3 Expressive) app-bars specification:
              *   https://m3.material.io/components/app-bars/specs
              * Size variants: `small` (64px), `medium` (112/136px expanded), `large`
              * (120/152px expanded), and `search` (inline search field in the 64px row).
              * Flexible `medium` / `large` bars always render the expanded headline block.
              * Title alignment (`title-alignment`) is configuration, not a variant.
-             * Selecting the search field should open an `md-search` view via `mdSearchActivate`.
+             * Selecting the search field should open an `awc-search` view via `mdSearchActivate`.
              */
-            "md-app-bar": LocalJSX.IntrinsicElements["md-app-bar"] & JSXBase.HTMLAttributes<HTMLMdAppBarElement>;
+            "awc-app-bar": LocalJSX.IntrinsicElements["awc-app-bar"] & JSXBase.HTMLAttributes<HTMLAwcAppBarElement>;
             /**
-             * md-area-chart — Material Design 3 area / streamgraph chart,
+             * awc-area-chart — Material Design 3 area / streamgraph chart,
              * rendered by the in-house engine (Canvas2D + a DOM text
              * overlay). No ECharts.
-             * Differences from `md-line-chart`:
+             * Differences from `awc-line-chart`:
              *   • the line is always filled with a gradient
              *   • stacking defaults to `'normal'` (areas stack additively)
              *   • supports the `silhouette` streamgraph baseline
              *   • markers are off by default
              */
-            "md-area-chart": LocalJSX.IntrinsicElements["md-area-chart"] & JSXBase.HTMLAttributes<HTMLMdAreaChartElement>;
+            "awc-area-chart": LocalJSX.IntrinsicElements["awc-area-chart"] & JSXBase.HTMLAttributes<HTMLAwcAreaChartElement>;
             /**
-             * `md-autocomplete` — Material Design 3 combobox: a text field that filters
+             * `awc-autocomplete` — Material Design 3 combobox: a text field that filters
              * a dropdown listbox **as you type in the input** (no separate search row),
              * with single or multiple (chips) selection.
-             * Built from the same primitives as `md-select` / `md-multi-select`:
+             * Built from the same primitives as `awc-select` / `awc-multi-select`:
              *   - the shared option model (`options` array of `{ value, label,
              *     supportingText?, icon?, iconColor?, disabled? }` or slotted
-             *     `<md-select-option>` children),
-             *   - `md-text-field` for the trigger (typing filters live),
-             *   - `md-menu` as a WAI-ARIA listbox popup (options carry `aria-selected`),
+             *     `<awc-select-option>` children),
+             *   - `awc-text-field` for the trigger (typing filters live),
+             *   - `awc-menu` as a WAI-ARIA listbox popup (options carry `aria-selected`),
              *   - `VirtualSelectController` for WASM-virtualized huge datasets
              *     (`virtualize`, `loadOptions()`, `filter-mode`) — the same engine as
              *     the selects, so tens of thousands of rows filter smoothly.
@@ -19159,19 +19159,19 @@ declare module "@stencil/core" {
              * focus-moves-into-popup combobox variant — option focus is announced
              * directly); Enter selects; Escape closes back to the input; Backspace on an
              * empty multi input removes the last chip.
-             * ARIA: the real textbox — the `<input>` inside md-text-field's shadow root —
+             * ARIA: the real textbox — the `<input>` inside awc-text-field's shadow root —
              * is promoted to `role="combobox"` with `aria-expanded` / `aria-autocomplete`
              * (handed over via `input-role`, since only that component renders the input),
              * and points at this component's listbox through ARIA element reflection. An
-             * IDREF could not: it would have to resolve inside md-text-field's tree, where
+             * IDREF could not: it would have to resolve inside awc-text-field's tree, where
              * the listbox is not. See `syncComboboxRefs`.
              * Extras kept from the surface this API mirrors: `free-solo` (commit arbitrary text),
              * `max-selected`, `clearable`, `disable-close-on-select`, `clear-on-blur`,
              * a custom `filterer` and `limit-results` (client-side path only).
              */
-            "md-autocomplete": LocalJSX.IntrinsicElements["md-autocomplete"] & JSXBase.HTMLAttributes<HTMLMdAutocompleteElement>;
+            "awc-autocomplete": LocalJSX.IntrinsicElements["awc-autocomplete"] & JSXBase.HTMLAttributes<HTMLAwcAutocompleteElement>;
             /**
-             * `md-avatar` — a presentational identity tile that resolves the first
+             * `awc-avatar` — a presentational identity tile that resolves the first
              * available source from a clear fallback chain:
              *   1. `src` (image)  → `<img>` is rendered.
              *      On error/empty, automatically falls through to step 2.
@@ -19182,10 +19182,10 @@ declare module "@stencil/core" {
              *   4. default slot   → caller-provided fallback (icon, emoji, SVG).
              *   5. person icon    → material-symbols fallback (always available).
              */
-            "md-avatar": LocalJSX.IntrinsicElements["md-avatar"] & JSXBase.HTMLAttributes<HTMLMdAvatarElement>;
-            "md-badge": LocalJSX.IntrinsicElements["md-badge"] & JSXBase.HTMLAttributes<HTMLMdBadgeElement>;
+            "awc-avatar": LocalJSX.IntrinsicElements["awc-avatar"] & JSXBase.HTMLAttributes<HTMLAwcAvatarElement>;
+            "awc-badge": LocalJSX.IntrinsicElements["awc-badge"] & JSXBase.HTMLAttributes<HTMLAwcBadgeElement>;
             /**
-             * md-bar-chart — Material Design 3 Expressive bar chart, rendered
+             * awc-bar-chart — Material Design 3 Expressive bar chart, rendered
              * by the in-house engine (Canvas2D + a DOM text overlay). No
              * ECharts.
              *   • vertical (default) and horizontal layouts
@@ -19195,7 +19195,7 @@ declare module "@stencil/core" {
              *   • legend toggle, hover tooltip, click events
              *   • role="figure" + screen-reader-only data table
              */
-            "md-bar-chart": LocalJSX.IntrinsicElements["md-bar-chart"] & JSXBase.HTMLAttributes<HTMLMdBarChartElement>;
+            "awc-bar-chart": LocalJSX.IntrinsicElements["awc-bar-chart"] & JSXBase.HTMLAttributes<HTMLAwcBarChartElement>;
             /**
              * MD3 Bottom sheet — secondary content anchored to the bottom of the screen.
              * Two variants per the M3 spec
@@ -19213,31 +19213,31 @@ declare module "@stencil/core" {
              * full-width on mobile and a centred 640px panel on desktop; consumers
              * can opt out via `--md-bottom-sheet-width` / `--md-bottom-sheet-max-width`.
              */
-            "md-bottom-sheet": LocalJSX.IntrinsicElements["md-bottom-sheet"] & JSXBase.HTMLAttributes<HTMLMdBottomSheetElement>;
-            "md-breadcrumb-item": LocalJSX.IntrinsicElements["md-breadcrumb-item"] & JSXBase.HTMLAttributes<HTMLMdBreadcrumbItemElement>;
-            "md-breadcrumbs": LocalJSX.IntrinsicElements["md-breadcrumbs"] & JSXBase.HTMLAttributes<HTMLMdBreadcrumbsElement>;
-            "md-button": LocalJSX.IntrinsicElements["md-button"] & JSXBase.HTMLAttributes<HTMLMdButtonElement>;
-            "md-button-group": LocalJSX.IntrinsicElements["md-button-group"] & JSXBase.HTMLAttributes<HTMLMdButtonGroupElement>;
-            "md-card": LocalJSX.IntrinsicElements["md-card"] & JSXBase.HTMLAttributes<HTMLMdCardElement>;
+            "awc-bottom-sheet": LocalJSX.IntrinsicElements["awc-bottom-sheet"] & JSXBase.HTMLAttributes<HTMLAwcBottomSheetElement>;
+            "awc-breadcrumb-item": LocalJSX.IntrinsicElements["awc-breadcrumb-item"] & JSXBase.HTMLAttributes<HTMLAwcBreadcrumbItemElement>;
+            "awc-breadcrumbs": LocalJSX.IntrinsicElements["awc-breadcrumbs"] & JSXBase.HTMLAttributes<HTMLAwcBreadcrumbsElement>;
+            "awc-button": LocalJSX.IntrinsicElements["awc-button"] & JSXBase.HTMLAttributes<HTMLAwcButtonElement>;
+            "awc-button-group": LocalJSX.IntrinsicElements["awc-button-group"] & JSXBase.HTMLAttributes<HTMLAwcButtonGroupElement>;
+            "awc-card": LocalJSX.IntrinsicElements["awc-card"] & JSXBase.HTMLAttributes<HTMLAwcCardElement>;
             /**
-             * Declarative series data for md-line-chart, md-area-chart and md-bar-chart.
+             * Declarative series data for awc-line-chart, awc-area-chart and awc-bar-chart.
              * Direct, unslotted children replace the parent's series array in DOM order.
              * This is a nonvisual descriptor; assign arrays and maps as JavaScript properties.
              */
-            "md-chart-series": LocalJSX.IntrinsicElements["md-chart-series"] & JSXBase.HTMLAttributes<HTMLMdChartSeriesElement>;
+            "awc-chart-series": LocalJSX.IntrinsicElements["awc-chart-series"] & JSXBase.HTMLAttributes<HTMLAwcChartSeriesElement>;
             /**
-             * `md-checkbox` — Material Design 3 checkbox (with tri-state / indeterminate).
+             * `awc-checkbox` — Material Design 3 checkbox (with tri-state / indeterminate).
              * Form-associated: inside a `<form>` it submits its `value` under `name` when
              * checked, and restores on form reset. It is a *labelable* element — wrap it in
              * a `<label>` (clicks on the label text toggle it AND give it its accessible
              * name natively), or pass `aria-label` / `aria-labelledby` on the host. A bare,
              * unlabeled checkbox has no accessible name (axe `aria-toggle-field-name`).
              */
-            "md-checkbox": LocalJSX.IntrinsicElements["md-checkbox"] & JSXBase.HTMLAttributes<HTMLMdCheckboxElement>;
-            "md-chip": LocalJSX.IntrinsicElements["md-chip"] & JSXBase.HTMLAttributes<HTMLMdChipElement>;
-            "md-color-picker": LocalJSX.IntrinsicElements["md-color-picker"] & JSXBase.HTMLAttributes<HTMLMdColorPickerElement>;
+            "awc-checkbox": LocalJSX.IntrinsicElements["awc-checkbox"] & JSXBase.HTMLAttributes<HTMLAwcCheckboxElement>;
+            "awc-chip": LocalJSX.IntrinsicElements["awc-chip"] & JSXBase.HTMLAttributes<HTMLAwcChipElement>;
+            "awc-color-picker": LocalJSX.IntrinsicElements["awc-color-picker"] & JSXBase.HTMLAttributes<HTMLAwcColorPickerElement>;
             /**
-             * `md-date-picker` — a Material Design 3 date picker.
+             * `awc-date-picker` — a Material Design 3 date picker.
              * Variants:
              * - `modal-input` *(default)* — outlined text field + modal calendar dialog.
              * - `modal` — bare modal dialog surfaced via `show()` / `open`.
@@ -19245,15 +19245,15 @@ declare module "@stencil/core" {
              * The modal dialog can flip to a typed-entry view (date input) via the
              * header toggle, satisfying the MD3 "modal date input" pattern.
              */
-            "md-date-picker": LocalJSX.IntrinsicElements["md-date-picker"] & JSXBase.HTMLAttributes<HTMLMdDatePickerElement>;
-            "md-dialog": LocalJSX.IntrinsicElements["md-dialog"] & JSXBase.HTMLAttributes<HTMLMdDialogElement>;
-            "md-divider": LocalJSX.IntrinsicElements["md-divider"] & JSXBase.HTMLAttributes<HTMLMdDividerElement>;
-            "md-fab": LocalJSX.IntrinsicElements["md-fab"] & JSXBase.HTMLAttributes<HTMLMdFabElement>;
-            "md-fab-menu": LocalJSX.IntrinsicElements["md-fab-menu"] & JSXBase.HTMLAttributes<HTMLMdFabMenuElement>;
-            "md-fab-menu-item": LocalJSX.IntrinsicElements["md-fab-menu-item"] & JSXBase.HTMLAttributes<HTMLMdFabMenuItemElement>;
-            "md-icon-button": LocalJSX.IntrinsicElements["md-icon-button"] & JSXBase.HTMLAttributes<HTMLMdIconButtonElement>;
+            "awc-date-picker": LocalJSX.IntrinsicElements["awc-date-picker"] & JSXBase.HTMLAttributes<HTMLAwcDatePickerElement>;
+            "awc-dialog": LocalJSX.IntrinsicElements["awc-dialog"] & JSXBase.HTMLAttributes<HTMLAwcDialogElement>;
+            "awc-divider": LocalJSX.IntrinsicElements["awc-divider"] & JSXBase.HTMLAttributes<HTMLAwcDividerElement>;
+            "awc-fab": LocalJSX.IntrinsicElements["awc-fab"] & JSXBase.HTMLAttributes<HTMLAwcFabElement>;
+            "awc-fab-menu": LocalJSX.IntrinsicElements["awc-fab-menu"] & JSXBase.HTMLAttributes<HTMLAwcFabMenuElement>;
+            "awc-fab-menu-item": LocalJSX.IntrinsicElements["awc-fab-menu-item"] & JSXBase.HTMLAttributes<HTMLAwcFabMenuItemElement>;
+            "awc-icon-button": LocalJSX.IntrinsicElements["awc-icon-button"] & JSXBase.HTMLAttributes<HTMLAwcIconButtonElement>;
             /**
-             * md-line-chart — Material Design 3 line chart rendered by the
+             * awc-line-chart — Material Design 3 line chart rendered by the
              * in-house chart engine (Canvas2D + a DOM text overlay). No
              * ECharts.
              * Pattern parity with MUI X Charts:
@@ -19272,15 +19272,15 @@ declare module "@stencil/core" {
              *   • a11y: role="figure" + screen-reader-only data table
              *   • fully responsive via ResizeObserver
              */
-            "md-line-chart": LocalJSX.IntrinsicElements["md-line-chart"] & JSXBase.HTMLAttributes<HTMLMdLineChartElement>;
-            "md-list": LocalJSX.IntrinsicElements["md-list"] & JSXBase.HTMLAttributes<HTMLMdListElement>;
-            "md-list-item": LocalJSX.IntrinsicElements["md-list-item"] & JSXBase.HTMLAttributes<HTMLMdListItemElement>;
-            "md-loading-indicator": LocalJSX.IntrinsicElements["md-loading-indicator"] & JSXBase.HTMLAttributes<HTMLMdLoadingIndicatorElement>;
-            "md-menu": LocalJSX.IntrinsicElements["md-menu"] & JSXBase.HTMLAttributes<HTMLMdMenuElement>;
-            "md-menu-item": LocalJSX.IntrinsicElements["md-menu-item"] & JSXBase.HTMLAttributes<HTMLMdMenuItemElement>;
-            "md-menu-item-group": LocalJSX.IntrinsicElements["md-menu-item-group"] & JSXBase.HTMLAttributes<HTMLMdMenuItemGroupElement>;
+            "awc-line-chart": LocalJSX.IntrinsicElements["awc-line-chart"] & JSXBase.HTMLAttributes<HTMLAwcLineChartElement>;
+            "awc-list": LocalJSX.IntrinsicElements["awc-list"] & JSXBase.HTMLAttributes<HTMLAwcListElement>;
+            "awc-list-item": LocalJSX.IntrinsicElements["awc-list-item"] & JSXBase.HTMLAttributes<HTMLAwcListItemElement>;
+            "awc-loading-indicator": LocalJSX.IntrinsicElements["awc-loading-indicator"] & JSXBase.HTMLAttributes<HTMLAwcLoadingIndicatorElement>;
+            "awc-menu": LocalJSX.IntrinsicElements["awc-menu"] & JSXBase.HTMLAttributes<HTMLAwcMenuElement>;
+            "awc-menu-item": LocalJSX.IntrinsicElements["awc-menu-item"] & JSXBase.HTMLAttributes<HTMLAwcMenuItemElement>;
+            "awc-menu-item-group": LocalJSX.IntrinsicElements["awc-menu-item-group"] & JSXBase.HTMLAttributes<HTMLAwcMenuItemGroupElement>;
             /**
-             * md-meter — a read-only graphical display of a numeric value within a known
+             * awc-meter — a read-only graphical display of a numeric value within a known
              * range (storage used, quota, password strength, battery level).
              * The semantics live on the HOST: `role="meter"` with the full ARIA value
              * contract, a purely presentational track + indicator inside the shadow root
@@ -19298,22 +19298,22 @@ declare module "@stencil/core" {
              * middle and the label beneath. The ARIA lives on the host either way, so the
              * shape is presentational and swapping it changes nothing for a screen reader.
              */
-            "md-meter": LocalJSX.IntrinsicElements["md-meter"] & JSXBase.HTMLAttributes<HTMLMdMeterElement>;
+            "awc-meter": LocalJSX.IntrinsicElements["awc-meter"] & JSXBase.HTMLAttributes<HTMLAwcMeterElement>;
             /**
-             * `md-multi-select` — Material Design 3 multi-value dropdown.
-             * Shares its internals with `md-select`: an `md-text-field` trigger and an
-             * `md-menu` option surface. Options come from slotted `<md-select-option>`
+             * `awc-multi-select` — Material Design 3 multi-value dropdown.
+             * Shares its internals with `awc-select`: an `awc-text-field` trigger and an
+             * `awc-menu` option surface. Options come from slotted `<awc-select-option>`
              * children (primary API) or the programmatic `options` array. Each becomes a
-             * `type="checkbox"` `md-menu-item` so several can be selected at once, and the
+             * `type="checkbox"` `awc-menu-item` so several can be selected at once, and the
              * menu uses `keep-open` so multiple toggles don't dismiss it.
              * Selected values render in the trigger as removable chips (`display-mode="chips"`),
              * a "{n} selected" count, or comma-joined text.
              */
-            "md-multi-select": LocalJSX.IntrinsicElements["md-multi-select"] & JSXBase.HTMLAttributes<HTMLMdMultiSelectElement>;
+            "awc-multi-select": LocalJSX.IntrinsicElements["awc-multi-select"] & JSXBase.HTMLAttributes<HTMLAwcMultiSelectElement>;
             /**
-             * `md-navigation-bar` — Material Design 3 navigation bar.
+             * `awc-navigation-bar` — Material Design 3 navigation bar.
              * A bottom-anchored row of 3–5 top-level destinations, optimized for
-             * compact-width screens (mobile). Each destination is an `<md-navigation-tab>`
+             * compact-width screens (mobile). Each destination is an `<awc-navigation-tab>`
              * child; the bar orchestrates selection, label visibility, keyboard
              * navigation (roving tabindex + arrow keys), and emits change events.
              * References:
@@ -19322,7 +19322,7 @@ declare module "@stencil/core" {
              *   - {@link https://m3.material.io/components/navigation-bar/guidelines Guidelines}
              *   - {@link https://m3.material.io/components/navigation-bar/accessibility Accessibility}
              */
-            "md-navigation-bar": LocalJSX.IntrinsicElements["md-navigation-bar"] & JSXBase.HTMLAttributes<HTMLMdNavigationBarElement>;
+            "awc-navigation-bar": LocalJSX.IntrinsicElements["awc-navigation-bar"] & JSXBase.HTMLAttributes<HTMLAwcNavigationBarElement>;
             /**
              * Material Design 3 — Navigation Rail
              * A vertical navigation surface for the left or right edge of medium / large
@@ -19334,10 +19334,10 @@ declare module "@stencil/core" {
              *   - https://m3.material.io/components/navigation-rail/guidelines
              *   - https://m3.material.io/components/navigation-rail/accessibility
              */
-            "md-navigation-rail": LocalJSX.IntrinsicElements["md-navigation-rail"] & JSXBase.HTMLAttributes<HTMLMdNavigationRailElement>;
+            "awc-navigation-rail": LocalJSX.IntrinsicElements["awc-navigation-rail"] & JSXBase.HTMLAttributes<HTMLAwcNavigationRailElement>;
             /**
              * Material Design 3 — Navigation Rail Destination (Tab)
-             * A single destination within a `<md-navigation-rail>`. Renders the MD3
+             * A single destination within a `<awc-navigation-rail>`. Renders the MD3
              * active-indicator pill (56×32) around the icon, with an optional label
              * underneath (or inline when the parent rail is expanded). Supports badges,
              * disabled state, link mode (`href`) and slotted custom icons.
@@ -19346,9 +19346,9 @@ declare module "@stencil/core" {
              *   - https://m3.material.io/components/navigation-rail/guidelines
              *   - https://m3.material.io/components/navigation-rail/accessibility
              */
-            "md-navigation-rail-tab": LocalJSX.IntrinsicElements["md-navigation-rail-tab"] & JSXBase.HTMLAttributes<HTMLMdNavigationRailTabElement>;
+            "awc-navigation-rail-tab": LocalJSX.IntrinsicElements["awc-navigation-rail-tab"] & JSXBase.HTMLAttributes<HTMLAwcNavigationRailTabElement>;
             /**
-             * `md-navigation-tab` — a single destination inside `md-navigation-bar`.
+             * `awc-navigation-tab` — a single destination inside `awc-navigation-bar`.
              * Renders an icon, an optional label, and an optional badge. Selecting
              * the tab swaps the icon to a filled variant (per M3 spec) and reveals
              * an "active indicator" pill behind the icon.
@@ -19356,9 +19356,9 @@ declare module "@stencil/core" {
              *   - {@link https://m3.material.io/components/navigation-bar/specs Specs}
              *   - {@link https://m3.material.io/components/navigation-bar/accessibility Accessibility}
              */
-            "md-navigation-tab": LocalJSX.IntrinsicElements["md-navigation-tab"] & JSXBase.HTMLAttributes<HTMLMdNavigationTabElement>;
+            "awc-navigation-tab": LocalJSX.IntrinsicElements["awc-navigation-tab"] & JSXBase.HTMLAttributes<HTMLAwcNavigationTabElement>;
             /**
-             * `md-number-field` — Material Design 3 number input: an `md-text-field`
+             * `awc-number-field` — Material Design 3 number input: an `awc-text-field`
              * with locale-aware `Intl.NumberFormat` display, arrow-key / stepper-button /
              * wheel stepping, and native form participation.
              * Behavior contract:
@@ -19381,9 +19381,9 @@ declare module "@stencil/core" {
              * scope: a niche gesture built on pointer lock, whose behaviour is unreliable
              * in Safari. `allow-wheel-scrub` covers the "nudge without typing" case.
              */
-            "md-number-field": LocalJSX.IntrinsicElements["md-number-field"] & JSXBase.HTMLAttributes<HTMLMdNumberFieldElement>;
+            "awc-number-field": LocalJSX.IntrinsicElements["awc-number-field"] & JSXBase.HTMLAttributes<HTMLAwcNumberFieldElement>;
             /**
-             * `md-organization-chart` — Material Design 3 Expressive organization chart.
+             * `awc-organization-chart` — Material Design 3 Expressive organization chart.
              * Visualises hierarchical org data as a top-down tree of avatar cards joined
              * by connector lines. Data-driven (`nodes`), with collapsible subtrees,
              * optional single/multiple selection, and the full WAI-ARIA **tree** pattern
@@ -19393,18 +19393,18 @@ declare module "@stencil/core" {
              * swaps the horizontal arrow keys); every affordance label is a prop for
              * localisation.
              * ```html
-             * <md-organization-chart selection-mode="single"></md-organization-chart>
+             * <awc-organization-chart selection-mode="single"></awc-organization-chart>
              * <script>
-             *   document.querySelector('md-organization-chart').nodes = [{
+             *   document.querySelector('awc-organization-chart').nodes = [{
              *     id: 'ceo', name: 'Amy Elsner', title: 'Founder & CEO',
              *     children: [{ id: 'prod', name: 'Asiya Javayant', title: 'Product Lead' }],
              *   }];
              * </script>
              * ```
              */
-            "md-organization-chart": LocalJSX.IntrinsicElements["md-organization-chart"] & JSXBase.HTMLAttributes<HTMLMdOrganizationChartElement>;
+            "awc-organization-chart": LocalJSX.IntrinsicElements["awc-organization-chart"] & JSXBase.HTMLAttributes<HTMLAwcOrganizationChartElement>;
             /**
-             * `md-otp-field` — Material Design 3 one-time-code field.
+             * `awc-otp-field` — Material Design 3 one-time-code field.
              * Renders `length` real `<input>` cells in its own shadow root (it OWNS its
              * inputs, so every cell carries full ARIA), pipes all entry — typing, paste,
              * SMS autofill — through one sanitizing pipeline (strip whitespace →
@@ -19418,16 +19418,16 @@ declare module "@stencil/core" {
              * from plain HTML and survives SSR — an element attribute cannot carry a
              * function.
              */
-            "md-otp-field": LocalJSX.IntrinsicElements["md-otp-field"] & JSXBase.HTMLAttributes<HTMLMdOtpFieldElement>;
-            "md-pie-chart": LocalJSX.IntrinsicElements["md-pie-chart"] & JSXBase.HTMLAttributes<HTMLMdPieChartElement>;
+            "awc-otp-field": LocalJSX.IntrinsicElements["awc-otp-field"] & JSXBase.HTMLAttributes<HTMLAwcOtpFieldElement>;
+            "awc-pie-chart": LocalJSX.IntrinsicElements["awc-pie-chart"] & JSXBase.HTMLAttributes<HTMLAwcPieChartElement>;
             /**
              * Nonvisual pie datum. Direct default-slot slices override the parent's data array.
              */
-            "md-pie-slice": LocalJSX.IntrinsicElements["md-pie-slice"] & JSXBase.HTMLAttributes<HTMLMdPieSliceElement>;
-            "md-progress-indicator": LocalJSX.IntrinsicElements["md-progress-indicator"] & JSXBase.HTMLAttributes<HTMLMdProgressIndicatorElement>;
-            "md-radio": LocalJSX.IntrinsicElements["md-radio"] & JSXBase.HTMLAttributes<HTMLMdRadioElement>;
+            "awc-pie-slice": LocalJSX.IntrinsicElements["awc-pie-slice"] & JSXBase.HTMLAttributes<HTMLAwcPieSliceElement>;
+            "awc-progress-indicator": LocalJSX.IntrinsicElements["awc-progress-indicator"] & JSXBase.HTMLAttributes<HTMLAwcProgressIndicatorElement>;
+            "awc-radio": LocalJSX.IntrinsicElements["awc-radio"] & JSXBase.HTMLAttributes<HTMLAwcRadioElement>;
             /**
-             * `md-rating` — Material Design 3 Expressive Rating control.
+             * `awc-rating` — Material Design 3 Expressive Rating control.
              * A star-rating input: configurable max, half-step precision, custom icons
              * (Material Symbols glyphs OR slotted SVG/HTML), per-value icons
              * (filled / empty), hover preview, read-only and disabled modes,
@@ -19437,8 +19437,8 @@ declare module "@stencil/core" {
              * underlying ARIA pattern is a slider so screen readers announce the
              * value as a continuous range.
              */
-            "md-rating": LocalJSX.IntrinsicElements["md-rating"] & JSXBase.HTMLAttributes<HTMLMdRatingElement>;
-            "md-ripple": LocalJSX.IntrinsicElements["md-ripple"] & JSXBase.HTMLAttributes<HTMLMdRippleElement>;
+            "awc-rating": LocalJSX.IntrinsicElements["awc-rating"] & JSXBase.HTMLAttributes<HTMLAwcRatingElement>;
+            "awc-ripple": LocalJSX.IntrinsicElements["awc-ripple"] & JSXBase.HTMLAttributes<HTMLAwcRippleElement>;
             /**
              * Material Design 3 Search.
              * Implements the M3 Search specification
@@ -19452,47 +19452,47 @@ declare module "@stencil/core" {
              * the work, and the input keeps a stable identity throughout the open/close
              * lifecycle.
              */
-            "md-search": LocalJSX.IntrinsicElements["md-search"] & JSXBase.HTMLAttributes<HTMLMdSearchElement>;
-            "md-segmented-button": LocalJSX.IntrinsicElements["md-segmented-button"] & JSXBase.HTMLAttributes<HTMLMdSegmentedButtonElement>;
-            "md-segmented-button-set": LocalJSX.IntrinsicElements["md-segmented-button-set"] & JSXBase.HTMLAttributes<HTMLMdSegmentedButtonSetElement>;
+            "awc-search": LocalJSX.IntrinsicElements["awc-search"] & JSXBase.HTMLAttributes<HTMLAwcSearchElement>;
+            "awc-segmented-button": LocalJSX.IntrinsicElements["awc-segmented-button"] & JSXBase.HTMLAttributes<HTMLAwcSegmentedButtonElement>;
+            "awc-segmented-button-set": LocalJSX.IntrinsicElements["awc-segmented-button-set"] & JSXBase.HTMLAttributes<HTMLAwcSegmentedButtonSetElement>;
             /**
-             * `md-select` — Material Design 3 single-select dropdown.
+             * `awc-select` — Material Design 3 single-select dropdown.
              * Composes the library's own primitives instead of re-implementing them:
-             *   - `md-text-field` is the trigger surface, so the picker inherits the
+             *   - `awc-text-field` is the trigger surface, so the picker inherits the
              *     full filled/outlined visuals, density scale, floating label, error
              *     state, supporting text, and focus ring of every other input. It is
              *     `readonly` (not editable) and `appear-focused` while the menu is open
              *     so the field + menu read as one connected control.
-             *   - `md-menu` is the option surface, so the picker inherits open/close
+             *   - `awc-menu` is the option surface, so the picker inherits open/close
              *     motion, viewport-aware positioning, single-open coordination, roving
              *     tabindex, type-ahead, and Escape/Home/End — for free.
-             * Options are authored either declaratively as slotted `<md-select-option>`
+             * Options are authored either declaratively as slotted `<awc-select-option>`
              * children (primary API) or via the programmatic `options` array. Each
-             * becomes a `type="radio"` `md-menu-item` so only one is ever selected.
+             * becomes a `type="radio"` `awc-menu-item` so only one is ever selected.
              */
-            "md-select": LocalJSX.IntrinsicElements["md-select"] & JSXBase.HTMLAttributes<HTMLMdSelectElement>;
+            "awc-select": LocalJSX.IntrinsicElements["awc-select"] & JSXBase.HTMLAttributes<HTMLAwcSelectElement>;
             /**
-             * `md-select-option` — declarative option for `md-select` / `md-multi-select`.
+             * `awc-select-option` — declarative option for `awc-select` / `awc-multi-select`.
              * This element is a **data carrier**: it renders nothing visible (the host
              * is `display: none`). The parent picker reads its `value`, label (the
              * `label` prop or slotted text), `disabled`, `icon`, and `supporting-text`
-             * and projects them into the `md-menu` dropdown as `md-menu-item`s.
+             * and projects them into the `awc-menu` dropdown as `awc-menu-item`s.
              * Authoring:
              * ```html
-             * <md-select label="Colour">
-             *   <md-select-option value="red" icon="circle">Red</md-select-option>
-             *   <md-select-option value="green" disabled>Green</md-select-option>
-             * </md-select>
+             * <awc-select label="Colour">
+             *   <awc-select-option value="red" icon="circle">Red</awc-select-option>
+             *   <awc-select-option value="green" disabled>Green</awc-select-option>
+             * </awc-select>
              * ```
              * Whenever an option is added, removed, or has its data changed, it emits a
              * bubbling `mdSelectOptionChange` event so the parent re-reads its option set.
              */
-            "md-select-option": LocalJSX.IntrinsicElements["md-select-option"] & JSXBase.HTMLAttributes<HTMLMdSelectOptionElement>;
+            "awc-select-option": LocalJSX.IntrinsicElements["awc-select-option"] & JSXBase.HTMLAttributes<HTMLAwcSelectOptionElement>;
             /**
              * MD3 Side sheet — anchored panel for secondary content and actions.
              */
-            "md-side-sheet": LocalJSX.IntrinsicElements["md-side-sheet"] & JSXBase.HTMLAttributes<HTMLMdSideSheetElement>;
-            "md-skeleton": LocalJSX.IntrinsicElements["md-skeleton"] & JSXBase.HTMLAttributes<HTMLMdSkeletonElement>;
+            "awc-side-sheet": LocalJSX.IntrinsicElements["awc-side-sheet"] & JSXBase.HTMLAttributes<HTMLAwcSideSheetElement>;
+            "awc-skeleton": LocalJSX.IntrinsicElements["awc-skeleton"] & JSXBase.HTMLAttributes<HTMLAwcSkeletonElement>;
             /**
              * MD3 Expressive slider: standard (from edge), centered (from midpoint), or range (dual thumb).
              * **Uncontrolled (default)** — the slider manages its own value. Listen to `mdChange` to observe commits.
@@ -19500,30 +19500,30 @@ declare module "@stencil/core" {
              * Listen to events and set the props yourself.  During drag the slider uses internal live
              * state for smooth visuals; on commit it snaps to the prop values.
              */
-            "md-slider": LocalJSX.IntrinsicElements["md-slider"] & JSXBase.HTMLAttributes<HTMLMdSliderElement>;
-            "md-snackbar": LocalJSX.IntrinsicElements["md-snackbar"] & JSXBase.HTMLAttributes<HTMLMdSnackbarElement>;
+            "awc-slider": LocalJSX.IntrinsicElements["awc-slider"] & JSXBase.HTMLAttributes<HTMLAwcSliderElement>;
+            "awc-snackbar": LocalJSX.IntrinsicElements["awc-snackbar"] & JSXBase.HTMLAttributes<HTMLAwcSnackbarElement>;
             /**
-             * md-sparkline — compact inline chart, rendered by the in-house
+             * awc-sparkline — compact inline chart, rendered by the in-house
              * engine (Canvas2D). No ECharts.
              * Sparklines are presentational: no axes, no legend, no title, no
              * tooltip by default (opt in with `show-tooltip`). Line / area drive
              * LineChartEngine in `compact` mode; the bar variant drives
              * BarChartEngine. `show-marks` maps to selective extremes/edges dots.
              */
-            "md-sparkline": LocalJSX.IntrinsicElements["md-sparkline"] & JSXBase.HTMLAttributes<HTMLMdSparklineElement>;
+            "awc-sparkline": LocalJSX.IntrinsicElements["awc-sparkline"] & JSXBase.HTMLAttributes<HTMLAwcSparklineElement>;
             /**
              * Nonvisual indexed sparkline point. Missing values retain their position as gaps.
              */
-            "md-sparkline-point": LocalJSX.IntrinsicElements["md-sparkline-point"] & JSXBase.HTMLAttributes<HTMLMdSparklinePointElement>;
-            "md-split-button": LocalJSX.IntrinsicElements["md-split-button"] & JSXBase.HTMLAttributes<HTMLMdSplitButtonElement>;
+            "awc-sparkline-point": LocalJSX.IntrinsicElements["awc-sparkline-point"] & JSXBase.HTMLAttributes<HTMLAwcSparklinePointElement>;
+            "awc-split-button": LocalJSX.IntrinsicElements["awc-split-button"] & JSXBase.HTMLAttributes<HTMLAwcSplitButtonElement>;
             /**
-             * `md-status-dot` — a small absolutely-positioned indicator that pairs
+             * `awc-status-dot` — a small absolutely-positioned indicator that pairs
              * with an avatar (or any other tile) to surface presence / state.
              * Designed to drop straight into a `position: relative` parent:
              * ```html
              * <span style="position: relative; display: inline-flex;">
-             *   <md-avatar name="Ada Lovelace" label="Ada Lovelace, online"></md-avatar>
-             *   <md-status-dot state="online"></md-status-dot>
+             *   <awc-avatar name="Ada Lovelace" label="Ada Lovelace, online"></awc-avatar>
+             *   <awc-status-dot state="online"></awc-status-dot>
              * </span>
              * ```
              * Anchors at the bottom-inline-end corner via logical-property insets, so
@@ -19547,23 +19547,23 @@ declare module "@stencil/core" {
              * is gated behind `prefers-reduced-motion: no-preference`, so users who
              * have reduced-motion enabled at the OS level see a static dot.
              */
-            "md-status-dot": LocalJSX.IntrinsicElements["md-status-dot"] & JSXBase.HTMLAttributes<HTMLMdStatusDotElement>;
+            "awc-status-dot": LocalJSX.IntrinsicElements["awc-status-dot"] & JSXBase.HTMLAttributes<HTMLAwcStatusDotElement>;
             /**
-             * `md-step` — one step inside an `<md-stepper>`.
+             * `awc-step` — one step inside an `<awc-stepper>`.
              * Layout, position and i18n are pushed down from the parent stepper via
              * `data-*` attributes, so a step is almost always authored declaratively:
              * ```html
-             * <md-stepper active="1">
-             *   <md-step label="Account" completed></md-step>
-             *   <md-step label="Shipping" description="Address & method"></md-step>
-             *   <md-step label="Payment" optional></md-step>
-             * </md-stepper>
+             * <awc-stepper active="1">
+             *   <awc-step label="Account" completed></awc-step>
+             *   <awc-step label="Shipping" description="Address & method"></awc-step>
+             *   <awc-step label="Payment" optional></awc-step>
+             * </awc-stepper>
              * ```
              */
-            "md-step": LocalJSX.IntrinsicElements["md-step"] & JSXBase.HTMLAttributes<HTMLMdStepElement>;
+            "awc-step": LocalJSX.IntrinsicElements["awc-step"] & JSXBase.HTMLAttributes<HTMLAwcStepElement>;
             /**
-             * `md-stepper` — Material Design 3 stepper. Orchestrates a set of slotted
-             * `md-step` children: it owns the active index and navigation, and pushes
+             * `awc-stepper` — Material Design 3 stepper. Orchestrates a set of slotted
+             * `awc-step` children: it owns the active index and navigation, and pushes
              * layout / i18n down to each step.
              * **Controlled, with optional auto-progress.** The stepper owns `active`
              * (updated on click / `next` / `prev` / `goTo`, emitting `mdStepChange`). With
@@ -19571,34 +19571,34 @@ declare module "@stencil/core" {
              * so the progress line + checks "just work" — no manual wiring. Set
              * `auto-complete="false"` to own `completed` yourself.
              * ```html
-             * <md-stepper active="0">
-             *   <md-step label="Account"><p>…</p></md-step>
-             *   <md-step label="Shipping" optional><p>…</p></md-step>
-             *   <md-step label="Payment" editable><p>…</p></md-step>
-             * </md-stepper>
+             * <awc-stepper active="0">
+             *   <awc-step label="Account"><p>…</p></awc-step>
+             *   <awc-step label="Shipping" optional><p>…</p></awc-step>
+             *   <awc-step label="Payment" editable><p>…</p></awc-step>
+             * </awc-stepper>
              * ```
              */
-            "md-stepper": LocalJSX.IntrinsicElements["md-stepper"] & JSXBase.HTMLAttributes<HTMLMdStepperElement>;
-            "md-sub-menu-item": LocalJSX.IntrinsicElements["md-sub-menu-item"] & JSXBase.HTMLAttributes<HTMLMdSubMenuItemElement>;
+            "awc-stepper": LocalJSX.IntrinsicElements["awc-stepper"] & JSXBase.HTMLAttributes<HTMLAwcStepperElement>;
+            "awc-sub-menu-item": LocalJSX.IntrinsicElements["awc-sub-menu-item"] & JSXBase.HTMLAttributes<HTMLAwcSubMenuItemElement>;
             /**
-             * `md-switch` — Material Design 3 switch (on/off toggle).
+             * `awc-switch` — Material Design 3 switch (on/off toggle).
              * Form-associated: inside a `<form>` it submits its `value` under `name` when
              * selected, and restores on form reset. It is a *labelable* element — wrap it in
              * a `<label>` (clicks on the label text toggle it and name it), or pass
              * `aria-label` / `aria-labelledby` on the host.
              */
-            "md-switch": LocalJSX.IntrinsicElements["md-switch"] & JSXBase.HTMLAttributes<HTMLMdSwitchElement>;
-            "md-tab": LocalJSX.IntrinsicElements["md-tab"] & JSXBase.HTMLAttributes<HTMLMdTabElement>;
+            "awc-switch": LocalJSX.IntrinsicElements["awc-switch"] & JSXBase.HTMLAttributes<HTMLAwcSwitchElement>;
+            "awc-tab": LocalJSX.IntrinsicElements["awc-tab"] & JSXBase.HTMLAttributes<HTMLAwcTabElement>;
             /**
-             * A single tab panel. Place inside `md-tab-panels`, one per tab, in tab
+             * A single tab panel. Place inside `awc-tab-panels`, one per tab, in tab
              * order. The parent manages `active`, `inert`, and the tabs↔panel ARIA
              * wiring; inactive panels stay in layout (hidden) so the region's size
              * never jumps between tabs.
              */
-            "md-tab-panel": LocalJSX.IntrinsicElements["md-tab-panel"] & JSXBase.HTMLAttributes<HTMLMdTabPanelElement>;
+            "awc-tab-panel": LocalJSX.IntrinsicElements["awc-tab-panel"] & JSXBase.HTMLAttributes<HTMLAwcTabPanelElement>;
             /**
-             * Panel region for `md-tabs`: place directly AFTER the tablist (or point
-             * `for` at its id) with one `md-tab-panel` per tab, in tab order.
+             * Panel region for `awc-tabs`: place directly AFTER the tablist (or point
+             * `for` at its id) with one `awc-tab-panel` per tab, in tab order.
              * - Shows the panel matching the tabs' `activeTabIndex`, following
              *   `mdTabChange` automatically.
              * - `sizing="stable"` (default): all panels stack in one grid cell and
@@ -19608,36 +19608,36 @@ declare module "@stencil/core" {
              * - Wires the APG ARIA contract both ways: each tab gets `aria-controls`,
              *   each panel gets `aria-labelledby`, ids auto-assigned where missing.
              */
-            "md-tab-panels": LocalJSX.IntrinsicElements["md-tab-panels"] & JSXBase.HTMLAttributes<HTMLMdTabPanelsElement>;
+            "awc-tab-panels": LocalJSX.IntrinsicElements["awc-tab-panels"] & JSXBase.HTMLAttributes<HTMLAwcTabPanelsElement>;
             /**
              * Material Design 3 — Table
              * The core composable table primitive for hand-authored tables.
              * Layout architecture: the shadow `.md-table__grid` owns the column tracks
-             * (`grid-template-columns`), and every slotted `md-table-row` is a REAL grid
+             * (`grid-template-columns`), and every slotted `awc-table-row` is a REAL grid
              * item spanning all tracks that lays its cells on the shared tracks via
              * `grid-template-columns: subgrid`. Rows being real boxes is what makes row
              * hover, stripes, dividers, sticky headers and focus rings actually work —
              * and a wrong cell count skews one row, never the whole table.
              * Coordination is push-based (the house pattern): the table stamps context
              * onto its rows (`rowgroup`, stripe parity, stickiness) and pushes sort state
-             * into `md-table-sort-label`s — no MutationObservers, no `:host-context()`.
+             * into `awc-table-sort-label`s — no MutationObservers, no `:host-context()`.
              * High-level features:
              *   - Density: `compact` | `standard` | `comfortable`
-             *   - Sticky header / footer (pair with `md-table-container` for the scroll box)
+             *   - Sticky header / footer (pair with `awc-table-container` for the scroll box)
              *   - Sticky first / last column via cell `sticky="start" | "end"`
-             *   - Sortable columns via `<md-table-sort-label>` (3-state asc → desc → none)
+             *   - Sortable columns via `<awc-table-sort-label>` (3-state asc → desc → none)
              *   - Selection coordination — emits `mdSelectionChange`; `selectAll()` /
              *     `deselectAll()` / `toggleSelectAll()` for the select-all checkbox
              *   - Horizontal scroll when the content is wider than the container
              *   - Loading + empty-state slots, striped rows, configurable dividers
              */
-            "md-table": LocalJSX.IntrinsicElements["md-table"] & JSXBase.HTMLAttributes<HTMLMdTableElement>;
+            "awc-table": LocalJSX.IntrinsicElements["awc-table"] & JSXBase.HTMLAttributes<HTMLAwcTableElement>;
             /**
              * Material Design 3 — Table Body (`<tbody>`).
              * Pure presentational rowgroup. Children flow into the parent grid via
              * `display: contents`.
              */
-            "md-table-body": LocalJSX.IntrinsicElements["md-table-body"] & JSXBase.HTMLAttributes<HTMLMdTableBodyElement>;
+            "awc-table-body": LocalJSX.IntrinsicElements["awc-table-body"] & JSXBase.HTMLAttributes<HTMLAwcTableBodyElement>;
             /**
              * Material Design 3 — Table Cell.
              * The visual surface for a single grid cell. Renders as either a `cell`
@@ -19651,27 +19651,27 @@ declare module "@stencil/core" {
              *   - `colspan` / `rowspan` (grid spans)
              * The cell is a dumb surface: row state (selected / disabled / header
              * context) arrives as inherited CSS custom properties cast by
-             * `<md-table-row>` — no observers, no DOM queries.
+             * `<awc-table-row>` — no observers, no DOM queries.
              */
-            "md-table-cell": LocalJSX.IntrinsicElements["md-table-cell"] & JSXBase.HTMLAttributes<HTMLMdTableCellElement>;
+            "awc-table-cell": LocalJSX.IntrinsicElements["awc-table-cell"] & JSXBase.HTMLAttributes<HTMLAwcTableCellElement>;
             /**
              * Material Design 3 — Table Container
-             * The outer surface that wraps a `<md-table>`, optional `<md-table-toolbar>`
-             * and `<md-table-pagination>`. Provides elevation, shape, and the scroll
+             * The outer surface that wraps a `<awc-table>`, optional `<awc-table-toolbar>`
+             * and `<awc-table-pagination>`. Provides elevation, shape, and the scroll
              * context (with optional max-height) for sticky headers / columns.
              * Compose freely:
              * ```html
-             * <md-table-container variant="elevated" max-height="480px">
-             *   <md-table-toolbar slot="top" headline="Users"></md-table-toolbar>
-             *   <md-table>…</md-table>
-             *   <md-table-pagination slot="bottom"></md-table-pagination>
-             * </md-table-container>
+             * <awc-table-container variant="elevated" max-height="480px">
+             *   <awc-table-toolbar slot="top" headline="Users"></awc-table-toolbar>
+             *   <awc-table>…</awc-table>
+             *   <awc-table-pagination slot="bottom"></awc-table-pagination>
+             * </awc-table-container>
              * ```
              */
-            "md-table-container": LocalJSX.IntrinsicElements["md-table-container"] & JSXBase.HTMLAttributes<HTMLMdTableContainerElement>;
+            "awc-table-container": LocalJSX.IntrinsicElements["awc-table-container"] & JSXBase.HTMLAttributes<HTMLAwcTableContainerElement>;
             /**
              * Material Design 3 — Table Expand Toggle.
-             * The STANDARD expand caret for an expandable `<md-table-row>`: one consistent
+             * The STANDARD expand caret for an expandable `<awc-table-row>`: one consistent
              * size (xs / 32px — fits every density incl. compact rows, matching the 32px
              * checkbox precedent), a chevron that rotates 90° on the spatial spring when
              * the row opens, wired click→row.toggle() and aria-expanded out of the box.
@@ -19679,46 +19679,46 @@ declare module "@stencil/core" {
              * rows are subgrid containers where any extra child would consume a column
              * track):
              * ```html
-             * <md-table-row expandable>
-             *   <md-table-cell padding="checkbox"><md-table-expand-toggle></md-table-expand-toggle></md-table-cell>
-             *   <md-table-cell>…</md-table-cell>
+             * <awc-table-row expandable>
+             *   <awc-table-cell padding="checkbox"><awc-table-expand-toggle></awc-table-expand-toggle></awc-table-cell>
+             *   <awc-table-cell>…</awc-table-cell>
              *   <div slot="expanded">Details…</div>
-             * </md-table-row>
+             * </awc-table-row>
              * ```
              */
-            "md-table-expand-toggle": LocalJSX.IntrinsicElements["md-table-expand-toggle"] & JSXBase.HTMLAttributes<HTMLMdTableExpandToggleElement>;
+            "awc-table-expand-toggle": LocalJSX.IntrinsicElements["awc-table-expand-toggle"] & JSXBase.HTMLAttributes<HTMLAwcTableExpandToggleElement>;
             /**
              * Material Design 3 — Table Foot (`<tfoot>`).
              * Pure presentational rowgroup for footer rows (totals, summaries).
              * Children flow into the parent grid via `display: contents`.
              */
-            "md-table-foot": LocalJSX.IntrinsicElements["md-table-foot"] & JSXBase.HTMLAttributes<HTMLMdTableFootElement>;
+            "awc-table-foot": LocalJSX.IntrinsicElements["awc-table-foot"] & JSXBase.HTMLAttributes<HTMLAwcTableFootElement>;
             /**
              * Material Design 3 — Table Head (`<thead>`).
              * Pure presentational rowgroup used to mark a region of column-header rows.
              * Applies the head background (sticky-friendly) and ensures children flow
-             * into the parent `<md-table>`'s CSS Grid via `display: contents`.
+             * into the parent `<awc-table>`'s CSS Grid via `display: contents`.
              */
-            "md-table-head": LocalJSX.IntrinsicElements["md-table-head"] & JSXBase.HTMLAttributes<HTMLMdTableHeadElement>;
+            "awc-table-head": LocalJSX.IntrinsicElements["awc-table-head"] & JSXBase.HTMLAttributes<HTMLAwcTableHeadElement>;
             /**
              * Material Design 3 — Table Pagination.
-             * Drop into a `<md-table-container slot="bottom">` for a complete data table.
+             * Drop into a `<awc-table-container slot="bottom">` for a complete data table.
              * Mirrors the MUI `<TablePagination>` API surface. Built from house
-             * primitives: `md-icon-button` navigation and an `md-select` rows-per-page
+             * primitives: `awc-icon-button` navigation and an `awc-select` rows-per-page
              * picker (proper dismissal, keyboard support and theming for free).
              * Emits:
              *   - `mdPageChange` — when the page changes
              *   - `mdRowsPerPageChange` — when the rows-per-page selector changes
              */
-            "md-table-pagination": LocalJSX.IntrinsicElements["md-table-pagination"] & JSXBase.HTMLAttributes<HTMLMdTablePaginationElement>;
+            "awc-table-pagination": LocalJSX.IntrinsicElements["awc-table-pagination"] & JSXBase.HTMLAttributes<HTMLAwcTablePaginationElement>;
             /**
              * Material Design 3 — Table Row.
-             * A row inside a `<md-table>` that contains `<md-table-cell>` children.
+             * A row inside a `<awc-table>` that contains `<awc-table-cell>` children.
              * The host is a REAL grid box that spans the table's tracks and lays its
              * cells on them via `grid-template-columns: subgrid` — so row hover,
              * stripes, dividers, selection tint, sticky rows and focus rings all work
              * on the row itself, and a wrong cell count skews one row, never the table.
-             * The parent `<md-table>` stamps context (`rowgroup`, stripe parity,
+             * The parent `<awc-table>` stamps context (`rowgroup`, stripe parity,
              * stickiness) onto the row; the row casts typography/color context down to
              * its cells with `::slotted()` custom properties — no observers.
              * Behaviors:
@@ -19728,14 +19728,14 @@ declare module "@stencil/core" {
              * - `expandable` — toggles an "expanded details" zone (use the `expanded` slot),
              *   spring-animated via the grid-rows height pattern
              */
-            "md-table-row": LocalJSX.IntrinsicElements["md-table-row"] & JSXBase.HTMLAttributes<HTMLMdTableRowElement>;
+            "awc-table-row": LocalJSX.IntrinsicElements["awc-table-row"] & JSXBase.HTMLAttributes<HTMLAwcTableRowElement>;
             /**
              * Material Design 3 — Table Sort Label.
              * A clickable header label with a sort indicator that reflects the current
-             * sort state. Place inside a `<md-table-cell head>`.
+             * sort state. Place inside a `<awc-table-cell head>`.
              * Wiring:
              *   1. Set `column="<id>"`
-             *   2. The parent `<md-table>` listens for `mdSortRequest` (auto-bubbled),
+             *   2. The parent `<awc-table>` listens for `mdSortRequest` (auto-bubbled),
              *      updates its `sort-by` / `sort-order`, and PUSHES the resulting
              *      `active` / `order` back into every sort label — no observers.
              * The arrow is hidden at rest and fades in at 60% opacity on hover or keyboard
@@ -19744,37 +19744,37 @@ declare module "@stencil/core" {
              * active colour, and rotates 180° to point down for descending. The rotation
              * runs on the spatial spring, the colour/opacity on the effects spring.
              */
-            "md-table-sort-label": LocalJSX.IntrinsicElements["md-table-sort-label"] & JSXBase.HTMLAttributes<HTMLMdTableSortLabelElement>;
+            "awc-table-sort-label": LocalJSX.IntrinsicElements["awc-table-sort-label"] & JSXBase.HTMLAttributes<HTMLAwcTableSortLabelElement>;
             /**
              * Material Design 3 — Table Toolbar.
-             * The header bar above a `<md-table>` (typically dropped into a
-             * `<md-table-container slot="top">`). Shows a title + supporting text and
+             * The header bar above a `<awc-table>` (typically dropped into a
+             * `<awc-table-container slot="top">`). Shows a title + supporting text and
              * a row of action items. Switches into a "selection" mode when one or more
              * rows are selected (matching the MUI / MD3 data-table pattern).
              * Two modes:
              *   - Default — shows the headline + supporting text + actions
              *   - Selection — shows "%count% selected" + selection-actions (when
              *     `num-selected > 0`)
-             * The toolbar can listen to its closest `<md-table>`'s `mdSelectionChange`
+             * The toolbar can listen to its closest `<awc-table>`'s `mdSelectionChange`
              * event automatically (via `auto-bind`) — set `auto-bind` on the toolbar
              * and selection state will track the table without any glue code.
              */
-            "md-table-toolbar": LocalJSX.IntrinsicElements["md-table-toolbar"] & JSXBase.HTMLAttributes<HTMLMdTableToolbarElement>;
-            "md-tabs": LocalJSX.IntrinsicElements["md-tabs"] & JSXBase.HTMLAttributes<HTMLMdTabsElement>;
-            "md-text-field": LocalJSX.IntrinsicElements["md-text-field"] & JSXBase.HTMLAttributes<HTMLMdTextFieldElement>;
-            "md-time-picker": LocalJSX.IntrinsicElements["md-time-picker"] & JSXBase.HTMLAttributes<HTMLMdTimePickerElement>;
+            "awc-table-toolbar": LocalJSX.IntrinsicElements["awc-table-toolbar"] & JSXBase.HTMLAttributes<HTMLAwcTableToolbarElement>;
+            "awc-tabs": LocalJSX.IntrinsicElements["awc-tabs"] & JSXBase.HTMLAttributes<HTMLAwcTabsElement>;
+            "awc-text-field": LocalJSX.IntrinsicElements["awc-text-field"] & JSXBase.HTMLAttributes<HTMLAwcTextFieldElement>;
+            "awc-time-picker": LocalJSX.IntrinsicElements["awc-time-picker"] & JSXBase.HTMLAttributes<HTMLAwcTimePickerElement>;
             /**
              * The toolbar host has no built-in actions — all behavior comes from slotted controls.
              * On the web, the default is `role="toolbar"` implementing the WAI-ARIA toolbar pattern
              * with an ADAPTIVE roving tabindex:
-             *  - **Activator buttons** (`md-icon-button`, `md-button`, native `button`/`a[href]`,
+             *  - **Activator buttons** (`awc-icon-button`, `awc-button`, native `button`/`a[href]`,
              *    `role=button`/`menuitem`/`link`) form a single roving group — one Tab stop, and
              *    ArrowLeft/Right (or Up/Down when floating+vertical), Home, End move focus between them.
              *  - **Everything else** is left as its OWN Tab stop with its native behavior — text-entry /
-             *    value controls (input, textarea, contenteditable, md-text-field, md-select, `select`,
-             *    range/spinbutton), ALL toggles (`md-switch`/`md-checkbox`/`md-chip`, native
-             *    checkbox/radio, role=checkbox/radio), and self-managing composites (md-button-group,
-             *    md-menu, role=group/radiogroup/listbox/menu). Arrows are never stolen from them, and
+             *    value controls (input, textarea, contenteditable, awc-text-field, awc-select, `select`,
+             *    range/spinbutton), ALL toggles (`awc-switch`/`awc-checkbox`/`awc-chip`, native
+             *    checkbox/radio, role=checkbox/radio), and self-managing composites (awc-button-group,
+             *    awc-menu, role=group/radiogroup/listbox/menu). Arrows are never stolen from them, and
              *    they never become roving dead-ends.
              * A soft-disabled (`aria-disabled`) group member stays arrow-reachable (APG: disabled
              * items remain focusable for discoverability). The default Tab stop prefers an enabled
@@ -19784,14 +19784,14 @@ declare module "@stencil/core" {
              * toolbars that contain text fields. Use `generic` for a non-semantic container (no role,
              * no roving).
              */
-            "md-toolbar": LocalJSX.IntrinsicElements["md-toolbar"] & JSXBase.HTMLAttributes<HTMLMdToolbarElement>;
-            "md-tooltip": LocalJSX.IntrinsicElements["md-tooltip"] & JSXBase.HTMLAttributes<HTMLMdTooltipElement>;
+            "awc-toolbar": LocalJSX.IntrinsicElements["awc-toolbar"] & JSXBase.HTMLAttributes<HTMLAwcToolbarElement>;
+            "awc-tooltip": LocalJSX.IntrinsicElements["awc-tooltip"] & JSXBase.HTMLAttributes<HTMLAwcTooltipElement>;
             /**
-             * `md-transfer-list` — Material Design 3 dual-list selector.
+             * `awc-transfer-list` — Material Design 3 dual-list selector.
              * Reference parity: https://mui.com/material-ui/react-transfer-list/.
              * Two columns ("source" and "target") with header chips that show the
              * "{n} / {total} selected" count, a search field per side, paired
-             * `md-checkbox` rows, and four `md-icon-button` movers in the centre
+             * `awc-checkbox` rows, and four `awc-icon-button` movers in the centre
              * column. Selection inside each side is independent of which side a
              * card lives in; the move buttons only act on items that are both
              * selected AND visible (i.e. matching the search filter).
@@ -19799,7 +19799,7 @@ declare module "@stencil/core" {
              * use the `secondary-container` tone for emphasis when the title slot
              * is populated, and movements run on the `motion-emphasized` curve.
              */
-            "md-transfer-list": LocalJSX.IntrinsicElements["md-transfer-list"] & JSXBase.HTMLAttributes<HTMLMdTransferListElement>;
+            "awc-transfer-list": LocalJSX.IntrinsicElements["awc-transfer-list"] & JSXBase.HTMLAttributes<HTMLAwcTransferListElement>;
         }
     }
 }

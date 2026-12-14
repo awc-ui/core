@@ -32,7 +32,7 @@ class NativeButtonGroupContractTest {
         assertEquals(0.0,AWCButtonGroupAppearance.fromValues(mapOf("width" to 0)).width!!,0.0)
     }
     @Test fun rawClickUsesPreviousEventSnapshotAndPreservesDuplicateValues() {
-        val events=mutableListOf<AWCValue>();val scope=SelectionScope("md-button-group",mapOf("selectionMode" to "multi-select"),emit={_,v->events+=v})
+        val events=mutableListOf<AWCValue>();val scope=SelectionScope("awc-button-group",mapOf("selectionMode" to "multi-select"),emit={_,v->events+=v})
         scope.register("a","",true);scope.register("b","",true);scope.register("c","next",false);scope.seedPreviousValues()
         scope.states["a"]=false;scope.states["b"]=false;scope.states["c"]=true
         scope.reconcileButtonClick("c")
@@ -41,7 +41,7 @@ class NativeButtonGroupContractTest {
         assertEquals(mapOf("values" to listOf("next"),"added" to emptyList<String>(),"removed" to emptyList<String>()),events.last())
     }
     @Test fun requiredReconcilesEvenWithoutAChildToggleAndReorderKeepsActualStates() {
-        val scope=SelectionScope("md-button-group",mapOf("required" to true),emit={_,_->})
+        val scope=SelectionScope("awc-button-group",mapOf("required" to true),emit={_,_->})
         scope.register("a","a",true);scope.register("b","b",false);scope.seedPreviousValues()
         scope.reconcileButtonClick("b")
         assertEquals(listOf("b"),scope.selectedValues())
@@ -50,8 +50,8 @@ class NativeButtonGroupContractTest {
     }
     @Test fun ancestorMembershipSharesSelectionButReconciliationUsesEachGroupsDescendants() {
         val events=mutableListOf<String>()
-        val outer=SelectionScope("md-button-group",emptyMap(),emit={_,v->events+="outer:${(v as Map<*,*>)["values"]}"})
-        val inner=SelectionScope("md-button-group",emptyMap(),parentButtonGroup=outer,emit={_,v->events+="inner:${(v as Map<*,*>)["values"]}"})
+        val outer=SelectionScope("awc-button-group",emptyMap(),emit={_,v->events+="outer:${(v as Map<*,*>)["values"]}"})
+        val inner=SelectionScope("awc-button-group",emptyMap(),parentButtonGroup=outer,emit={_,v->events+="inner:${(v as Map<*,*>)["values"]}"})
         outer.register("a","A",true);outer.register("b","B",true);outer.register("c","C",false)
         inner.register("b","B",true);inner.register("c","C",false)
         outer.seedPreviousValues();inner.seedPreviousValues();inner.states["c"]=true
@@ -67,8 +67,8 @@ class NativeButtonGroupContractTest {
         state.bind(first) { listOf(true) };assertEquals(listOf(true),state.snapshot())
         state.bind(second) { listOf(false) };state.unbind(first);assertEquals(listOf(false),state.snapshot())
         state.unbind(second);assertTrue(state.snapshot().isEmpty())
-        val outer=SelectionScope("md-button-group",mapOf("size" to "lg"),emit={_,_->})
-        val inner=SelectionScope("md-button-group",mapOf("size" to "xs"),parentButtonGroup=outer,emit={_,_->})
+        val outer=SelectionScope("awc-button-group",mapOf("size" to "lg"),emit={_,_->})
+        val inner=SelectionScope("awc-button-group",mapOf("size" to "xs"),parentButtonGroup=outer,emit={_,_->})
         assertTrue(outer.syncRevision>inner.syncRevision)
         inner.updateProps(mapOf("size" to "md"));assertTrue(inner.syncRevision>outer.syncRevision)
         outer.updateProps(mapOf("size" to "sm"));assertTrue(outer.syncRevision>inner.syncRevision)

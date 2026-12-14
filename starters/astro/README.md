@@ -17,7 +17,7 @@ chart, a small table, and a dark-mode switch.
   components become visible when their styles are ready.
 - **SSR / SSG** — `src/middleware.ts` post-processes every rendered page with
   `@awc-ui/core/hydrate` (`renderToString`) to inject Declarative Shadow DOM
-  for each `<md-*>` element at build time, so the first paint is styled.
+  for each `<awc-*>` element at build time, so the first paint is styled.
 - **Client registration** — the `<script>` in `index.astro` imports the
   used `@awc-ui/core/components/*` entries so Astro bundles their dependencies
   and the build-time DSD becomes interactive.

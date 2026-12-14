@@ -14,7 +14,7 @@ scenario('MdTextField commits a large Server paste through the bounded Edit stre
     await expect(lab).toHaveAttribute('data-renderer', 'Server');
     const shell = lab.locator('awc-shell');
     await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/);
-    const input = shell.locator('md-text-field input');
+    const input = shell.locator('awc-text-field input');
     await input.fill(large);
     await expect(page.getByTestId('commit-count')).toHaveText('1');
     expect(await page.getByTestId('text-model').evaluate((model, expected) => model.textContent === expected, large)).toBe(true);
@@ -42,7 +42,7 @@ scenario('FR-19 an oversized Server draft holds the form until the user can corr
     const form = page.locator('#submit-flush-lab');
     const input = form.getByRole('textbox', { name: 'Name', exact: true });
     const requests = page.getByTestId('submit-count');
-    await expect(form.locator('awc-shell[data-awc-kind="md-text-field"]').first()).toHaveAttribute('data-awc-ready', /\battached\b/);
+    await expect(form.locator('awc-shell[data-awc-kind="awc-text-field"]').first()).toHaveAttribute('data-awc-ready', /\battached\b/);
     await input.fill(oversized);
     await expect(form.locator(unsafeEditNotice)).toBeVisible();
     await form.evaluate(element => element.requestSubmit());
@@ -82,7 +82,7 @@ for (const failure of ['before admission', 'after commitment']) {
         };
       }, failure);
 
-      const input = shell.locator('md-text-field input');
+      const input = shell.locator('awc-text-field input');
       const commits = page.getByTestId('commit-count');
       await input.fill(large);
       const retry = shell.getByRole('button', { name: 'Retry' });
@@ -105,7 +105,7 @@ scenario('FR-19 submit releases once after a streamed Server draft commits', eng
     const page = await context.newPage();
     await page.goto('/submit-flush-lab?ordinary=true');
     const form = page.locator('#submit-flush-lab');
-    await expect(form.locator('awc-shell[data-awc-kind="md-text-field"]').first()).toHaveAttribute('data-awc-ready', /\battached\b/);
+    await expect(form.locator('awc-shell[data-awc-kind="awc-text-field"]').first()).toHaveAttribute('data-awc-ready', /\battached\b/);
     await form.getByRole('textbox', { name: 'Name', exact: true }).fill(large);
     await form.evaluate(element => element.requestSubmit());
     await expect(page.getByTestId('submit-count')).toHaveText('1');

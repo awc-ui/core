@@ -20,14 +20,14 @@ import { ShowcaseComponent } from '../lib/screen.base';
  * verticals next door use, and for the same reason: fourteen files of six lines
  * each is fourteen import statements at every call site.
  *
- * EVERY ATTRIBUTE ON AN `md-*` ELEMENT IS AN `[attr.x]` BINDING. A plain
+ * EVERY ATTRIBUTE ON AN `awc-*` ELEMENT IS AN `[attr.x]` BINDING. A plain
  * `[x]="…"` sets a PROPERTY, which a lazily-upgraded custom element does not
  * have yet at first paint — the value is dropped and never reappears. The
  * exceptions are the object-valued props (`series`, `data`), which have no
  * attribute form at all; this vertical has none of those.
  *
  * AND EVERY WRAPPER FORWARDS WHAT IT IS GIVEN. An attribute written on
- * `<awc-avatar>` stays on THAT host and never reaches the `md-avatar` inside
+ * `<awc-showcase-avatar>` stays on THAT host and never reaches the `awc-avatar` inside
  * it — the banking port lost a donut's `inner-radius`, a chart's accessible
  * name and four size classes to exactly this. Anything a caller needs to set is
  * an `@Input` here.
@@ -87,13 +87,13 @@ export class WhenComponent extends ShowcaseComponent {
   standalone: true,
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: `<md-chip
+  template: `<awc-chip
     variant="assist"
     [attr.appearance]="appearance"
     [attr.color]="color"
     [attr.icon]="icon"
     [attr.label]="t(labelKey)"
-  ></md-chip>`,
+  ></awc-chip>`,
 })
 export class StateChipComponent extends ShowcaseComponent {
   @Input({ required: true }) labelKey!: string;
@@ -109,13 +109,13 @@ export class StateChipComponent extends ShowcaseComponent {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   // `selected ? '' : null` — a boolean attribute is read by PRESENCE, and
   // `selected="false"` reads as true. `null` removes it.
-  template: `<md-chip
+  template: `<awc-chip
     variant="filter"
     appearance="outlined"
     [attr.data-topic]="id"
     [attr.selected]="selected ? '' : null"
     [attr.label]="t('social.topic.' + id)"
-  ></md-chip>`,
+  ></awc-chip>`,
 })
 export class TopicChipComponent extends ShowcaseComponent {
   @Input({ required: true }) id!: string;
@@ -144,25 +144,25 @@ export class AccountKindChipComponent {
 /**
  * An avatar, with the story ring when there is a story behind it.
  *
- * THE RING IS A CLASS, NOT A BORDER PROP. `md-avatar` has no ring of its own,
+ * THE RING IS A CLASS, NOT A BORDER PROP. `awc-avatar` has no ring of its own,
  * and giving it one with a `style` attribute would be refused outright by the
  * deployed Content-Security-Policy (`style-src-attr 'none'`).
  */
 @Component({
-  selector: 'awc-avatar',
+  selector: 'awc-showcase-avatar',
   standalone: true,
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <span class="avatar" [attr.data-ring]="state">
-      <md-avatar
+      <awc-avatar
         [attr.src]="person.avatar"
         [attr.name]="person.displayName"
         [attr.initials]="person.initials"
         [attr.size]="size"
         [attr.label]="person.displayName"
         [attr.alt]="t('social.alt.arcs')"
-      ></md-avatar>
+      ></awc-avatar>
       @if (state !== 'none') {
         <span class="visually-hidden">{{
           t(state === 'unseen' ? 'social.hint.storyUnseen' : 'social.hint.storySeen')
@@ -188,11 +188,11 @@ export class AvatarComponent extends ShowcaseComponent {
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `@if (person.verified) {
-    <md-tooltip [attr.text]="t('social.verified')">
+    <awc-tooltip [attr.text]="t('social.verified')">
       <span class="verified material-symbols-outlined" role="img" [attr.aria-label]="t('social.verified')"
         >verified</span
       >
-    </md-tooltip>
+    </awc-tooltip>
   }`,
 })
 export class VerifiedComponent extends ShowcaseComponent {
@@ -237,14 +237,14 @@ export class PersonNameComponent {
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `@if (action; as a) {
-    <md-button
+    <awc-button
       [attr.variant]="a.variant"
       [attr.size]="size"
       [attr.icon]="a.icon"
       (mdClick)="toggle.emit(!following)"
     >
       {{ t(a.labelKey) }}
-    </md-button>
+    </awc-button>
   }`,
 })
 export class FollowButtonComponent extends ShowcaseComponent {
@@ -328,20 +328,20 @@ export class MediaComponent extends ShowcaseComponent {
       }
 
       @if (post.media.length > 1) {
-        <md-icon-button
+        <awc-icon-button
           class="post-media__nav post-media__nav--prev"
           icon="chevron_left"
           [attr.aria-label]="t('social.action.previous')"
           [attr.soft-disabled]="index === 0 ? '' : null"
           (mdClick)="index = index - 1"
-        ></md-icon-button>
-        <md-icon-button
+        ></awc-icon-button>
+        <awc-icon-button
           class="post-media__nav post-media__nav--next"
           icon="chevron_right"
           [attr.aria-label]="t('social.action.next')"
           [attr.soft-disabled]="index === post.media.length - 1 ? '' : null"
           (mdClick)="index = index + 1"
-        ></md-icon-button>
+        ></awc-icon-button>
         <div class="post-media__dots" role="status">
           <span class="visually-hidden">{{
             t('social.postKind.carouselCount', { index: index + 1, total: post.media.length })
@@ -393,31 +393,31 @@ export class PostMediaComponent extends ShowcaseComponent {
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
     <div class="post-actions">
-      <md-icon-button
+      <awc-icon-button
         class="post-actions__like"
         [attr.icon]="liked ? 'favorite' : 'favorite_border'"
         [attr.color]="liked ? 'error' : null"
         [attr.data-on]="liked ? '' : null"
         [attr.aria-label]="t(liked ? 'social.action.unlike' : 'social.action.like')"
         (mdClick)="like.emit()"
-      ></md-icon-button>
-      <md-icon-button
+      ></awc-icon-button>
+      <awc-icon-button
         icon="mode_comment"
         [attr.aria-label]="t('social.action.comment')"
         (mdClick)="comment.emit()"
-      ></md-icon-button>
-      <md-icon-button
+      ></awc-icon-button>
+      <awc-icon-button
         icon="send"
         [attr.aria-label]="t('social.action.share')"
         (mdClick)="share.emit()"
-      ></md-icon-button>
+      ></awc-icon-button>
       <span class="post-actions__spacer"></span>
-      <md-icon-button
+      <awc-icon-button
         [attr.icon]="saved ? 'bookmark' : 'bookmark_border'"
         [attr.data-on]="saved ? '' : null"
         [attr.aria-label]="t(saved ? 'social.action.unsave' : 'social.action.save')"
         (mdClick)="save.emit()"
-      ></md-icon-button>
+      ></awc-icon-button>
     </div>
   `,
 })

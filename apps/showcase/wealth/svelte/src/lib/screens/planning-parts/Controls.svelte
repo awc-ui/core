@@ -2,7 +2,7 @@
   The what-if control stack: the two sliders and the reset row.
 
   One component because the SAME stack renders in exactly one of two homes —
-  inline in the projection panel above 900px, inside the `md-bottom-sheet`
+  inline in the projection panel above 900px, inside the `awc-bottom-sheet`
   below it — and duplicating the markup at both call sites is how the two
   copies drift. Only one instance is ever mounted at a time (the screen's
   `{#if}` sees to that); two mounted at once would be two identically-labelled
@@ -89,7 +89,7 @@
       borrowing it is the least-wrong option until `wealth.action.reset`
       exists. Flagged in the handover.
     -->
-    <md-button
+    <awc-button
       variant="text"
       size="sm"
       icon="restart_alt"
@@ -97,6 +97,6 @@
       on:mdClick={onReset}
     >
       {$t('action.reset')}
-    </md-button>
+    </awc-button>
   </div>
 </div>

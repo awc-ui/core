@@ -10,23 +10,23 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdRatingCustomEvent } from "@awc-ui/core";
+import type { AwcRatingCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdRating as MdRatingElement, defineCustomElement as defineMdRating } from "@awc-ui/core/dist/components/md-rating.js";
+import { AwcRating as AwcRatingElement, defineCustomElement as defineAwcRating } from "@awc-ui/core/dist/components/awc-rating.js";
 
 export type MdRatingEvents = {
-    onMdHover: EventName<MdRatingCustomEvent<number | null>>,
-    onMdChange: EventName<MdRatingCustomEvent<number>>
+    onMdHover: EventName<AwcRatingCustomEvent<number | null>>,
+    onMdChange: EventName<AwcRatingCustomEvent<number>>
 };
 
-export const MdRating: StencilReactComponent<MdRatingElement, MdRatingEvents, Components.MdRating> = /*@__PURE__*/ createComponent<MdRatingElement, MdRatingEvents, Components.MdRating>({
-    tagName: 'md-rating',
-    elementClass: MdRatingElement,
+export const MdRating: StencilReactComponent<AwcRatingElement, MdRatingEvents, Components.AwcRating> = /*@__PURE__*/ createComponent<AwcRatingElement, MdRatingEvents, Components.AwcRating>({
+    tagName: 'awc-rating',
+    elementClass: AwcRatingElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
         onMdHover: 'mdHover',
         onMdChange: 'mdChange'
     } as MdRatingEvents,
-    defineCustomElement: defineMdRating
+    defineCustomElement: defineAwcRating
 });

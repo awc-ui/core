@@ -16,7 +16,7 @@ public struct AWCButtonAccessibilityDemo: View {
         props.merge(["size": "xs", "type": "button", "href": "", "loading": false, "disabled": false, "softDisabled": false,
                      "selected": false, "toggle": false, "groupTabindex": .null, "roleOverride": ""]) { _, value in value }
         props.merge(values) { _, value in value }
-        return .init(id: id, tag: "md-button", properties: props, children: [.text(title)])
+        return .init(id: id, tag: "awc-button", properties: props, children: [.text(title)])
     }
     private func observed(_ event: AWCEvent) {
         if event.name == "mdClick" { actions += 1; lastAction = event.nodeID }
@@ -28,7 +28,7 @@ public struct AWCButtonAccessibilityDemo: View {
             Text("Tab: before → one group entry → after. Left/Right wrap; Home/End move within the group. Enter/Space activate.")
                 .font(.caption).fixedSize(horizontal: false, vertical: true)
             AWCNativeView(node: button("focus-before", "Before"), onEvent: observed)
-            AWCNativeView(node: .init(id: "focus-group", tag: "md-button-group", properties: ["dir": .string(rightToLeft ? "rtl" : "ltr")], children: [
+            AWCNativeView(node: .init(id: "focus-group", tag: "awc-button-group", properties: ["dir": .string(rightToLeft ? "rtl" : "ltr")], children: [
                 button("focus-a", "A"), button("focus-disabled", "D", ["disabled": true]),
                 button("focus-soft", "S", ["softDisabled": true]), button("focus-loading", "L", ["loading": true]),
                 button("focus-last", "Z", ["selected": true])

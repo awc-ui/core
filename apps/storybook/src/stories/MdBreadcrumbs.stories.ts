@@ -16,15 +16,15 @@ const getBreadcrumbs = async (
   canvasElement: HTMLElement,
   index = 0,
 ): Promise<HTMLElement> => {
-  const bc = canvasElement.querySelectorAll('md-breadcrumbs')[index] as HTMLElement;
+  const bc = canvasElement.querySelectorAll('awc-breadcrumbs')[index] as HTMLElement;
   await waitFor(() => expect(bc.classList.contains('hydrated')).toBe(true));
   return bc;
 };
 const itemsOf = (bc: HTMLElement) =>
-  Array.from(bc.querySelectorAll('md-breadcrumb-item')) as HTMLElement[];
+  Array.from(bc.querySelectorAll('awc-breadcrumb-item')) as HTMLElement[];
 /** Crumbs the trail is actually showing (folded middle items reflect `collapsed`). */
 const visibleItemsOf = (bc: HTMLElement) =>
-  bc.querySelectorAll('md-breadcrumb-item:not([collapsed])');
+  bc.querySelectorAll('awc-breadcrumb-item:not([collapsed])');
 /** The rendered `<a>` for a navigable crumb — null for current/disabled ones. */
 const linkOf = (item: HTMLElement) =>
   item.shadowRoot!.querySelector('a.md-breadcrumb-item__link') as HTMLAnchorElement | null;
@@ -33,7 +33,7 @@ const overflowBtnOf = (bc: HTMLElement) =>
 
 const meta: Meta = {
   title: 'Navigation/Breadcrumbs',
-  component: 'md-breadcrumbs',
+  component: 'awc-breadcrumbs',
   tags: ['autodocs'],
   parameters: { docs: { source: { language: 'html' } } },
   argTypes: {
@@ -61,17 +61,17 @@ const labelStyle =
 /* ─── Playground ──────────────────────────────────────────── */
 export const Playground: Story = {
   render: (args, { globals }) => html`
-    <md-breadcrumbs
+    <awc-breadcrumbs
       label=${args.label}
       expand-label=${args['expand-label']}
       separator=${args.separator}
       max-items=${args['max-items']}
     >
-      <md-breadcrumb-item href="/">${t(globals.locale, 'home')}</md-breadcrumb-item>
-      <md-breadcrumb-item href="/library">${t(globals.locale, 'breadcrumbs.library')}</md-breadcrumb-item>
-      <md-breadcrumb-item href="/library/data">${t(globals.locale, 'breadcrumbs.data')}</md-breadcrumb-item>
-      <md-breadcrumb-item>${t(globals.locale, 'breadcrumbs.breadcrumbs')}</md-breadcrumb-item>
-    </md-breadcrumbs>
+      <awc-breadcrumb-item href="/">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+      <awc-breadcrumb-item href="/library">${t(globals.locale, 'breadcrumbs.library')}</awc-breadcrumb-item>
+      <awc-breadcrumb-item href="/library/data">${t(globals.locale, 'breadcrumbs.data')}</awc-breadcrumb-item>
+      <awc-breadcrumb-item>${t(globals.locale, 'breadcrumbs.breadcrumbs')}</awc-breadcrumb-item>
+    </awc-breadcrumbs>
   `,
   /** Activating a crumb fires cancelable `mdSelect` with its href/label/position;
    *  the auto-promoted leaf is inert. */
@@ -128,35 +128,35 @@ export const Separators: Story = {
     <div style="display: grid; gap: 16px;">
       <div>
         <div style="${labelStyle}">Default ("/")</div>
-        <md-breadcrumbs>
-          <md-breadcrumb-item href="/">${t(globals.locale, 'home')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a">${t(globals.locale, 'breadcrumbs.docs')}</md-breadcrumb-item>
-          <md-breadcrumb-item>${t(globals.locale, 'breadcrumbs.reference')}</md-breadcrumb-item>
-        </md-breadcrumbs>
+        <awc-breadcrumbs>
+          <awc-breadcrumb-item href="/">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a">${t(globals.locale, 'breadcrumbs.docs')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item>${t(globals.locale, 'breadcrumbs.reference')}</awc-breadcrumb-item>
+        </awc-breadcrumbs>
       </div>
       <div>
         <div style="${labelStyle}">Chevron ("›")</div>
-        <md-breadcrumbs separator="›">
-          <md-breadcrumb-item href="/">${t(globals.locale, 'home')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a">${t(globals.locale, 'breadcrumbs.docs')}</md-breadcrumb-item>
-          <md-breadcrumb-item>${t(globals.locale, 'breadcrumbs.reference')}</md-breadcrumb-item>
-        </md-breadcrumbs>
+        <awc-breadcrumbs separator="›">
+          <awc-breadcrumb-item href="/">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a">${t(globals.locale, 'breadcrumbs.docs')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item>${t(globals.locale, 'breadcrumbs.reference')}</awc-breadcrumb-item>
+        </awc-breadcrumbs>
       </div>
       <div>
         <div style="${labelStyle}">Arrow ("→")</div>
-        <md-breadcrumbs separator="→">
-          <md-breadcrumb-item href="/">${t(globals.locale, 'home')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a">${t(globals.locale, 'breadcrumbs.docs')}</md-breadcrumb-item>
-          <md-breadcrumb-item>${t(globals.locale, 'breadcrumbs.reference')}</md-breadcrumb-item>
-        </md-breadcrumbs>
+        <awc-breadcrumbs separator="→">
+          <awc-breadcrumb-item href="/">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a">${t(globals.locale, 'breadcrumbs.docs')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item>${t(globals.locale, 'breadcrumbs.reference')}</awc-breadcrumb-item>
+        </awc-breadcrumbs>
       </div>
       <div>
         <div style="${labelStyle}">Dot ("·")</div>
-        <md-breadcrumbs separator="·">
-          <md-breadcrumb-item href="/">${t(globals.locale, 'home')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a">${t(globals.locale, 'breadcrumbs.docs')}</md-breadcrumb-item>
-          <md-breadcrumb-item>${t(globals.locale, 'breadcrumbs.reference')}</md-breadcrumb-item>
-        </md-breadcrumbs>
+        <awc-breadcrumbs separator="·">
+          <awc-breadcrumb-item href="/">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a">${t(globals.locale, 'breadcrumbs.docs')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item>${t(globals.locale, 'breadcrumbs.reference')}</awc-breadcrumb-item>
+        </awc-breadcrumbs>
       </div>
     </div>
   `,
@@ -165,11 +165,11 @@ export const Separators: Story = {
 /* ─── With Icons ──────────────────────────────────────────── */
 export const WithIcons: Story = {
   render: (_args, { globals }) => html`
-    <md-breadcrumbs>
-      <md-breadcrumb-item href="/" icon="home">${t(globals.locale, 'home')}</md-breadcrumb-item>
-      <md-breadcrumb-item href="/settings" icon="settings">${t(globals.locale, 'settings')}</md-breadcrumb-item>
-      <md-breadcrumb-item icon="person">${t(globals.locale, 'breadcrumbs.account')}</md-breadcrumb-item>
-    </md-breadcrumbs>
+    <awc-breadcrumbs>
+      <awc-breadcrumb-item href="/" icon="home">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+      <awc-breadcrumb-item href="/settings" icon="settings">${t(globals.locale, 'settings')}</awc-breadcrumb-item>
+      <awc-breadcrumb-item icon="person">${t(globals.locale, 'breadcrumbs.account')}</awc-breadcrumb-item>
+    </awc-breadcrumbs>
   `,
 };
 
@@ -179,25 +179,25 @@ export const Collapsed: Story = {
     <div style="display: grid; gap: 16px;">
       <div>
         <div style="${labelStyle}">max-items="4" (1 before, 2 after)</div>
-        <md-breadcrumbs max-items="4" items-before-collapse="1" items-after-collapse="2">
-          <md-breadcrumb-item href="/">${t(globals.locale, 'home')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a">${t(globals.locale, 'breadcrumbs.catalog')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a/b">${t(globals.locale, 'breadcrumbs.outdoors')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a/b/c">${t(globals.locale, 'breadcrumbs.tents')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a/b/c/d">3-Person</md-breadcrumb-item>
-          <md-breadcrumb-item>"Alpine 3"</md-breadcrumb-item>
-        </md-breadcrumbs>
+        <awc-breadcrumbs max-items="4" items-before-collapse="1" items-after-collapse="2">
+          <awc-breadcrumb-item href="/">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a">${t(globals.locale, 'breadcrumbs.catalog')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a/b">${t(globals.locale, 'breadcrumbs.outdoors')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a/b/c">${t(globals.locale, 'breadcrumbs.tents')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a/b/c/d">3-Person</awc-breadcrumb-item>
+          <awc-breadcrumb-item>"Alpine 3"</awc-breadcrumb-item>
+        </awc-breadcrumbs>
       </div>
       <div>
         <div style="${labelStyle}">max-items="3" (1 before, 1 after)</div>
-        <md-breadcrumbs max-items="3" items-after-collapse="1">
-          <md-breadcrumb-item href="/">${t(globals.locale, 'home')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a">${t(globals.locale, 'breadcrumbs.library')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a/b">${t(globals.locale, 'breadcrumbs.data')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a/b/c">${t(globals.locale, 'breadcrumbs.analytics')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a/b/c/d">${t(globals.locale, 'breadcrumbs.reports')}</md-breadcrumb-item>
-          <md-breadcrumb-item>April 2026</md-breadcrumb-item>
-        </md-breadcrumbs>
+        <awc-breadcrumbs max-items="3" items-after-collapse="1">
+          <awc-breadcrumb-item href="/">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a">${t(globals.locale, 'breadcrumbs.library')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a/b">${t(globals.locale, 'breadcrumbs.data')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a/b/c">${t(globals.locale, 'breadcrumbs.analytics')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a/b/c/d">${t(globals.locale, 'breadcrumbs.reports')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item>April 2026</awc-breadcrumb-item>
+        </awc-breadcrumbs>
       </div>
     </div>
   `,
@@ -301,12 +301,12 @@ export const CustomSeparator: Story = {
   },
   render: (_args, { globals }) => html`
     <style>
-      .glyph md-breadcrumbs::part(separator) {
+      .glyph awc-breadcrumbs::part(separator) {
         font-size: 14px;
         margin-inline: 4px;
         color: var(--md-sys-color-primary, #6750a4);
       }
-      .svg-glyph md-breadcrumbs::part(separator) {
+      .svg-glyph awc-breadcrumbs::part(separator) {
         /* Hide the prop-based string and replace it with an inline SVG via
            a CSS background-image on a fixed-size pseudo-element. The
            identical visual repeats at every position automatically. */
@@ -325,24 +325,24 @@ export const CustomSeparator: Story = {
       <section>
         <h4 style="margin: 0 0 8px;">Glyph via prop</h4>
         <div class="glyph">
-          <md-breadcrumbs separator="›">
-            <md-breadcrumb-item href="/">${t(globals.locale, 'home')}</md-breadcrumb-item>
-            <md-breadcrumb-item href="/library">${t(globals.locale, 'breadcrumbs.library')}</md-breadcrumb-item>
-            <md-breadcrumb-item href="/library/data">${t(globals.locale, 'breadcrumbs.data')}</md-breadcrumb-item>
-            <md-breadcrumb-item>${t(globals.locale, 'breadcrumbs.analytics')}</md-breadcrumb-item>
-          </md-breadcrumbs>
+          <awc-breadcrumbs separator="›">
+            <awc-breadcrumb-item href="/">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+            <awc-breadcrumb-item href="/library">${t(globals.locale, 'breadcrumbs.library')}</awc-breadcrumb-item>
+            <awc-breadcrumb-item href="/library/data">${t(globals.locale, 'breadcrumbs.data')}</awc-breadcrumb-item>
+            <awc-breadcrumb-item>${t(globals.locale, 'breadcrumbs.analytics')}</awc-breadcrumb-item>
+          </awc-breadcrumbs>
         </div>
       </section>
 
       <section>
         <h4 style="margin: 0 0 8px;">SVG via <code>::part(separator)</code></h4>
         <div class="svg-glyph">
-          <md-breadcrumbs>
-            <md-breadcrumb-item href="/">${t(globals.locale, 'home')}</md-breadcrumb-item>
-            <md-breadcrumb-item href="/library">${t(globals.locale, 'breadcrumbs.library')}</md-breadcrumb-item>
-            <md-breadcrumb-item href="/library/data">${t(globals.locale, 'breadcrumbs.data')}</md-breadcrumb-item>
-            <md-breadcrumb-item>${t(globals.locale, 'breadcrumbs.analytics')}</md-breadcrumb-item>
-          </md-breadcrumbs>
+          <awc-breadcrumbs>
+            <awc-breadcrumb-item href="/">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+            <awc-breadcrumb-item href="/library">${t(globals.locale, 'breadcrumbs.library')}</awc-breadcrumb-item>
+            <awc-breadcrumb-item href="/library/data">${t(globals.locale, 'breadcrumbs.data')}</awc-breadcrumb-item>
+            <awc-breadcrumb-item>${t(globals.locale, 'breadcrumbs.analytics')}</awc-breadcrumb-item>
+          </awc-breadcrumbs>
         </div>
       </section>
     </div>
@@ -352,12 +352,12 @@ export const CustomSeparator: Story = {
 /* ─── Disabled ────────────────────────────────────────────── */
 export const Disabled: Story = {
   render: (_args, { globals }) => html`
-    <md-breadcrumbs>
-      <md-breadcrumb-item href="/">${t(globals.locale, 'home')}</md-breadcrumb-item>
-      <md-breadcrumb-item href="/admin" disabled>${t(globals.locale, 'breadcrumbs.admin-locked')}</md-breadcrumb-item>
-      <md-breadcrumb-item href="/admin/users">${t(globals.locale, 'breadcrumbs.users')}</md-breadcrumb-item>
-      <md-breadcrumb-item>"Jane Doe"</md-breadcrumb-item>
-    </md-breadcrumbs>
+    <awc-breadcrumbs>
+      <awc-breadcrumb-item href="/">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+      <awc-breadcrumb-item href="/admin" disabled>${t(globals.locale, 'breadcrumbs.admin-locked')}</awc-breadcrumb-item>
+      <awc-breadcrumb-item href="/admin/users">${t(globals.locale, 'breadcrumbs.users')}</awc-breadcrumb-item>
+      <awc-breadcrumb-item>"Jane Doe"</awc-breadcrumb-item>
+    </awc-breadcrumbs>
   `,
 };
 
@@ -365,12 +365,12 @@ export const Disabled: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl">
-      <md-breadcrumbs separator="›">
-        <md-breadcrumb-item href="/">الرئيسية</md-breadcrumb-item>
-        <md-breadcrumb-item href="/library">المكتبة</md-breadcrumb-item>
-        <md-breadcrumb-item href="/library/data">البيانات</md-breadcrumb-item>
-        <md-breadcrumb-item>تحليلات</md-breadcrumb-item>
-      </md-breadcrumbs>
+      <awc-breadcrumbs separator="›">
+        <awc-breadcrumb-item href="/">الرئيسية</awc-breadcrumb-item>
+        <awc-breadcrumb-item href="/library">المكتبة</awc-breadcrumb-item>
+        <awc-breadcrumb-item href="/library/data">البيانات</awc-breadcrumb-item>
+        <awc-breadcrumb-item>تحليلات</awc-breadcrumb-item>
+      </awc-breadcrumbs>
     </div>
   `,
 };
@@ -378,12 +378,12 @@ export const RTL: Story = {
 /* ─── Dark Theme ──────────────────────────────────────────── */
 export const DarkTheme: Story = {
   render: (_args, { globals }) => html`
-    <md-breadcrumbs>
-      <md-breadcrumb-item href="/" icon="home">${t(globals.locale, 'home')}</md-breadcrumb-item>
-      <md-breadcrumb-item href="/d">${t(globals.locale, 'breadcrumbs.docs')}</md-breadcrumb-item>
-      <md-breadcrumb-item href="/d/c">${t(globals.locale, 'breadcrumbs.components')}</md-breadcrumb-item>
-      <md-breadcrumb-item>${t(globals.locale, 'breadcrumbs.breadcrumbs')}</md-breadcrumb-item>
-    </md-breadcrumbs>
+    <awc-breadcrumbs>
+      <awc-breadcrumb-item href="/" icon="home">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+      <awc-breadcrumb-item href="/d">${t(globals.locale, 'breadcrumbs.docs')}</awc-breadcrumb-item>
+      <awc-breadcrumb-item href="/d/c">${t(globals.locale, 'breadcrumbs.components')}</awc-breadcrumb-item>
+      <awc-breadcrumb-item>${t(globals.locale, 'breadcrumbs.breadcrumbs')}</awc-breadcrumb-item>
+    </awc-breadcrumbs>
   `,
   decorators: [
     (story) => html`
@@ -408,11 +408,11 @@ export const CustomCSS: Story = {
         --md-breadcrumb-item-current-color: #004d40;
       }
     </style>
-    <md-breadcrumbs class="brand">
-      <md-breadcrumb-item href="/">${t(globals.locale, 'breadcrumbs.workspace')}</md-breadcrumb-item>
-      <md-breadcrumb-item href="/projects">${t(globals.locale, 'breadcrumbs.projects')}</md-breadcrumb-item>
-      <md-breadcrumb-item>AWC redesign</md-breadcrumb-item>
-    </md-breadcrumbs>
+    <awc-breadcrumbs class="brand">
+      <awc-breadcrumb-item href="/">${t(globals.locale, 'breadcrumbs.workspace')}</awc-breadcrumb-item>
+      <awc-breadcrumb-item href="/projects">${t(globals.locale, 'breadcrumbs.projects')}</awc-breadcrumb-item>
+      <awc-breadcrumb-item>AWC redesign</awc-breadcrumb-item>
+    </awc-breadcrumbs>
   `,
 };
 
@@ -508,12 +508,12 @@ export const Accessibility: Story = {
           page so screen-reader users can distinguish multiple
           navigation regions.
         </p>
-        <md-breadcrumbs label="Page navigation: Library › Data › Reports">
-          <md-breadcrumb-item href="/" icon="home">${t(globals.locale, 'home')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/library">${t(globals.locale, 'breadcrumbs.library')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/library/data">${t(globals.locale, 'breadcrumbs.data')}</md-breadcrumb-item>
-          <md-breadcrumb-item>${t(globals.locale, 'breadcrumbs.reports')}</md-breadcrumb-item>
-        </md-breadcrumbs>
+        <awc-breadcrumbs label="Page navigation: Library › Data › Reports">
+          <awc-breadcrumb-item href="/" icon="home">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/library">${t(globals.locale, 'breadcrumbs.library')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/library/data">${t(globals.locale, 'breadcrumbs.data')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item>${t(globals.locale, 'breadcrumbs.reports')}</awc-breadcrumb-item>
+        </awc-breadcrumbs>
         <div class="bc-a11y__attrs">
           <code>role="navigation"</code><span>Identifies the trail as a landmark to AT.</span>
           <code>aria-label</code><span>Disambiguates this nav from other landmarks on the page.</span>
@@ -529,23 +529,23 @@ export const Accessibility: Story = {
           <code>aria-current="page"</code>. Screen readers announce
           "current page" so users know they are already there.
         </p>
-        <md-breadcrumbs>
-          <md-breadcrumb-item href="/">${t(globals.locale, 'home')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/users">${t(globals.locale, 'breadcrumbs.users')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/users/jane">Jane Doe</md-breadcrumb-item>
-          <md-breadcrumb-item>${t(globals.locale, 'breadcrumbs.profile')}</md-breadcrumb-item>
-        </md-breadcrumbs>
+        <awc-breadcrumbs>
+          <awc-breadcrumb-item href="/">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/users">${t(globals.locale, 'breadcrumbs.users')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/users/jane">Jane Doe</awc-breadcrumb-item>
+          <awc-breadcrumb-item>${t(globals.locale, 'breadcrumbs.profile')}</awc-breadcrumb-item>
+        </awc-breadcrumbs>
         <p style="margin-block-start: 12px;">
           You can also explicitly mark a non-leaf item as current with
           the <code>current</code> attribute — the parent will respect
           your override and skip the auto-promotion:
         </p>
-        <md-breadcrumbs>
-          <md-breadcrumb-item href="/">${t(globals.locale, 'home')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/users" current>${t(globals.locale, 'breadcrumbs.users')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/users/jane">Jane Doe</md-breadcrumb-item>
-          <md-breadcrumb-item href="/users/jane/profile">${t(globals.locale, 'breadcrumbs.profile')}</md-breadcrumb-item>
-        </md-breadcrumbs>
+        <awc-breadcrumbs>
+          <awc-breadcrumb-item href="/">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/users" current>${t(globals.locale, 'breadcrumbs.users')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/users/jane">Jane Doe</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/users/jane/profile">${t(globals.locale, 'breadcrumbs.profile')}</awc-breadcrumb-item>
+        </awc-breadcrumbs>
       </section>
 
       <section>
@@ -558,12 +558,12 @@ export const Accessibility: Story = {
           subtrees in admin tools — and pair it with descriptive label
           copy so the reason is obvious.
         </p>
-        <md-breadcrumbs>
-          <md-breadcrumb-item href="/">${t(globals.locale, 'home')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/admin" disabled>${t(globals.locale, 'breadcrumbs.admin-locked')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/admin/users">${t(globals.locale, 'breadcrumbs.users')}</md-breadcrumb-item>
-          <md-breadcrumb-item>"Jane Doe"</md-breadcrumb-item>
-        </md-breadcrumbs>
+        <awc-breadcrumbs>
+          <awc-breadcrumb-item href="/">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/admin" disabled>${t(globals.locale, 'breadcrumbs.admin-locked')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/admin/users">${t(globals.locale, 'breadcrumbs.users')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item>"Jane Doe"</awc-breadcrumb-item>
+        </awc-breadcrumbs>
       </section>
 
       <section>
@@ -591,14 +591,14 @@ export const Accessibility: Story = {
           to <code>true</code>; the change is announced as
           "expanded, button" in most screen readers.
         </p>
-        <md-breadcrumbs max-items="4" items-before-collapse="1" items-after-collapse="2">
-          <md-breadcrumb-item href="/">${t(globals.locale, 'home')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a">${t(globals.locale, 'breadcrumbs.catalog')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a/b">${t(globals.locale, 'breadcrumbs.outdoors')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a/b/c">${t(globals.locale, 'breadcrumbs.tents')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/a/b/c/d">3-Person</md-breadcrumb-item>
-          <md-breadcrumb-item>"Alpine 3"</md-breadcrumb-item>
-        </md-breadcrumbs>
+        <awc-breadcrumbs max-items="4" items-before-collapse="1" items-after-collapse="2">
+          <awc-breadcrumb-item href="/">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a">${t(globals.locale, 'breadcrumbs.catalog')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a/b">${t(globals.locale, 'breadcrumbs.outdoors')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a/b/c">${t(globals.locale, 'breadcrumbs.tents')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/a/b/c/d">3-Person</awc-breadcrumb-item>
+          <awc-breadcrumb-item>"Alpine 3"</awc-breadcrumb-item>
+        </awc-breadcrumbs>
       </section>
 
       <section>
@@ -609,11 +609,11 @@ export const Accessibility: Story = {
           announce them. The structural list and current-page semantics
           give AT all the context it needs.
         </p>
-        <md-breadcrumbs separator="›">
-          <md-breadcrumb-item href="/">${t(globals.locale, 'home')}</md-breadcrumb-item>
-          <md-breadcrumb-item href="/library">${t(globals.locale, 'breadcrumbs.library')}</md-breadcrumb-item>
-          <md-breadcrumb-item>${t(globals.locale, 'breadcrumbs.reports')}</md-breadcrumb-item>
-        </md-breadcrumbs>
+        <awc-breadcrumbs separator="›">
+          <awc-breadcrumb-item href="/">${t(globals.locale, 'home')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item href="/library">${t(globals.locale, 'breadcrumbs.library')}</awc-breadcrumb-item>
+          <awc-breadcrumb-item>${t(globals.locale, 'breadcrumbs.reports')}</awc-breadcrumb-item>
+        </awc-breadcrumbs>
       </section>
     </div>
   `,
@@ -805,7 +805,7 @@ export const Localization: Story = {
                 <span class="bc-l10n__locale">${p.label}</span>
                 <span class="bc-l10n__tag">${p.lang} · ${p.dir.toUpperCase()}</span>
               </div>
-              <md-breadcrumbs
+              <awc-breadcrumbs
                 label=${p.ariaLabel}
                 expand-label=${p.expandLabel}
                 separator=${p.separator}
@@ -815,12 +815,12 @@ export const Localization: Story = {
               >
                 ${p.crumbs.map(
                   (c, i) => html`
-                    <md-breadcrumb-item href=${i === p.crumbs.length - 1 ? '' : `/seg/${i}`}>
+                    <awc-breadcrumb-item href=${i === p.crumbs.length - 1 ? '' : `/seg/${i}`}>
                       ${c}
-                    </md-breadcrumb-item>
+                    </awc-breadcrumb-item>
                   `,
                 )}
-              </md-breadcrumbs>
+              </awc-breadcrumbs>
               <div class="bc-l10n__caption">${p.caption}</div>
             </div>
           `;
@@ -905,16 +905,16 @@ export const Responsiveness: Story = {
               <div class="bc-resp-frame">
                 <div class="bc-resp-label">${vp.label}</div>
                 <div class="bc-resp-vp" style="inline-size: ${vp.width}; max-inline-size: 100%;">
-                  <md-breadcrumbs label="Account navigation">
+                  <awc-breadcrumbs label="Account navigation">
                     ${trail.map(
                       (item) => html`
-                        <md-breadcrumb-item
+                        <awc-breadcrumb-item
                           href=${item.href}
                           ?aria-current=${item.current}
-                        >${item.label}</md-breadcrumb-item>
+                        >${item.label}</awc-breadcrumb-item>
                       `,
                     )}
-                  </md-breadcrumbs>
+                  </awc-breadcrumbs>
                 </div>
               </div>
             `,
@@ -935,16 +935,16 @@ export const Responsiveness: Story = {
                   ${mx === 0 ? 'max-items="0" (no cap, width-driven)' : `max-items="${mx}"`}
                 </div>
                 <div class="bc-resp-vp" style="inline-size: 720px; max-inline-size: 100%;">
-                  <md-breadcrumbs label="Account navigation" max-items=${mx}>
+                  <awc-breadcrumbs label="Account navigation" max-items=${mx}>
                     ${trail.map(
                       (item) => html`
-                        <md-breadcrumb-item
+                        <awc-breadcrumb-item
                           href=${item.href}
                           ?aria-current=${item.current}
-                        >${item.label}</md-breadcrumb-item>
+                        >${item.label}</awc-breadcrumb-item>
                       `,
                     )}
-                  </md-breadcrumbs>
+                  </awc-breadcrumbs>
                 </div>
               </div>
             `,
@@ -958,16 +958,16 @@ export const Responsiveness: Story = {
             collapse kick in (and out) as the available width changes.
           </p>
           <div class="bc-resp-vp bc-resp-live">
-            <md-breadcrumbs label="Account navigation">
+            <awc-breadcrumbs label="Account navigation">
               ${trail.map(
                 (item) => html`
-                  <md-breadcrumb-item
+                  <awc-breadcrumb-item
                     href=${item.href}
                     ?aria-current=${item.current}
-                  >${item.label}</md-breadcrumb-item>
+                  >${item.label}</awc-breadcrumb-item>
                 `,
               )}
-            </md-breadcrumbs>
+            </awc-breadcrumbs>
           </div>
         </section>
       </div>

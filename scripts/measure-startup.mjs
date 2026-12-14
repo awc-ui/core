@@ -129,7 +129,7 @@ try {
           const hosts = [];
           const visit = root => {
             for (const el of root.querySelectorAll('*')) {
-              if (el.localName.startsWith('md-')) hosts.push(el);
+              if (el.localName.startsWith('awc-')) hosts.push(el);
               if (el.shadowRoot) visit(el.shadowRoot);
             }
           };
@@ -145,9 +145,9 @@ try {
           const hosts = state.hosts();
           if (hosts.length !== expectedHosts || !hosts.every(el => el.classList.contains('hydrated') && el.shadowRoot)) return false;
           const heading = document.querySelector('h1');
-          const theme = document.querySelector('md-button[variant="tonal"]');
-          const checkbox = document.querySelector('md-checkbox');
-          const field = document.querySelector('md-text-field');
+          const theme = document.querySelector('awc-button[variant="tonal"]');
+          const checkbox = document.querySelector('awc-checkbox');
+          const field = document.querySelector('awc-text-field');
           return heading?.textContent.trim() === expectedHeading && visible(heading) &&
             getComputedStyle(heading).fontSize === '32px' &&
             theme?.textContent.includes('Dark Mode') && theme.getAttribute('aria-disabled') === 'false' &&
@@ -157,7 +157,7 @@ try {
         };
         const ready = () => {
           if (!state.themeReadyMs) {
-            const theme = document.querySelector('md-button[variant="tonal"]');
+            const theme = document.querySelector('awc-button[variant="tonal"]');
             const label = theme?.shadowRoot?.querySelector('[part~="label"]');
             if (theme?.classList.contains('hydrated') && theme.getAttribute('aria-disabled') === 'false' &&
               theme.textContent.includes('Dark Mode') && visible(label)) state.themeReadyMs = performance.now();

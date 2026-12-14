@@ -43,92 +43,92 @@ export function facilityScreen(t, locale, facilityId) {
   const local = { currency: facility.currency };
 
   const aside = html`${facilityStatusChip(t, facility.status)}
-    <md-chip${attrs({
+    <awc-chip${attrs({
       variant: 'assist',
       appearance: 'outlined',
       icon: facility.secured ? 'lock' : 'lock_open',
       label: facility.secured ? t('common.secured') : t('common.unsecured'),
-    })}></md-chip>`;
+    })}></awc-chip>`;
 
-  const collateralTable = html`<md-table-container variant="outlined">
-    <md-table${attrs({
+  const collateralTable = html`<awc-table-container variant="outlined">
+    <awc-table${attrs({
       label: t('screen.collateral.title'),
       'column-template': TABLES.collateral.columns,
       'min-width': TABLES.collateral.minWidth,
       striped: true,
     })}>
-      <md-table-head>
-        <md-table-row rowgroup="head">
-          <md-table-cell head scope="col">${t('table.collateral')}</md-table-cell>
-          <md-table-cell head scope="col">${t('table.currency')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('table.valuation')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${`${t('table.valuation')} (${BASE_CURRENCY})`}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('table.haircut')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('table.netValue')}</md-table-cell>
-          <md-table-cell head scope="col">${t('table.lastValuation')}</md-table-cell>
-          <md-table-cell head scope="col">${t('table.basis')}</md-table-cell>
-        </md-table-row>
-      </md-table-head>
-      <md-table-body>
+      <awc-table-head>
+        <awc-table-row rowgroup="head">
+          <awc-table-cell head scope="col">${t('table.collateral')}</awc-table-cell>
+          <awc-table-cell head scope="col">${t('table.currency')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('table.valuation')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${`${t('table.valuation')} (${BASE_CURRENCY})`}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('table.haircut')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('table.netValue')}</awc-table-cell>
+          <awc-table-cell head scope="col">${t('table.lastValuation')}</awc-table-cell>
+          <awc-table-cell head scope="col">${t('table.basis')}</awc-table-cell>
+        </awc-table-row>
+      </awc-table-head>
+      <awc-table-body>
         ${collateral.map(
-          (item) => html`<md-table-row${attrs({ value: item.id })}>
-            <md-table-cell>${t(item.typeKey)}</md-table-cell>
-            <md-table-cell>${item.currency}</md-table-cell>
-            <md-table-cell numeric>${t.formatCurrency(item.valuation, { currency: item.currency, notation: 'compact' })}</md-table-cell>
-            <md-table-cell numeric>${t.formatCurrency(item.valuationEur, { notation: 'compact' })}</md-table-cell>
-            <md-table-cell numeric>${t.formatPercent(item.haircutPct, { maximumFractionDigits: 0 })}</md-table-cell>
-            <md-table-cell numeric>${t.formatCurrency(item.netValue, { notation: 'compact' })}</md-table-cell>
-            <md-table-cell>${t.formatDate(item.lastValuationDate, 'medium')}</md-table-cell>
-            <md-table-cell>${t(item.valuationBasisKey)}</md-table-cell>
-          </md-table-row>`,
+          (item) => html`<awc-table-row${attrs({ value: item.id })}>
+            <awc-table-cell>${t(item.typeKey)}</awc-table-cell>
+            <awc-table-cell>${item.currency}</awc-table-cell>
+            <awc-table-cell numeric>${t.formatCurrency(item.valuation, { currency: item.currency, notation: 'compact' })}</awc-table-cell>
+            <awc-table-cell numeric>${t.formatCurrency(item.valuationEur, { notation: 'compact' })}</awc-table-cell>
+            <awc-table-cell numeric>${t.formatPercent(item.haircutPct, { maximumFractionDigits: 0 })}</awc-table-cell>
+            <awc-table-cell numeric>${t.formatCurrency(item.netValue, { notation: 'compact' })}</awc-table-cell>
+            <awc-table-cell>${t.formatDate(item.lastValuationDate, 'medium')}</awc-table-cell>
+            <awc-table-cell>${t(item.valuationBasisKey)}</awc-table-cell>
+          </awc-table-row>`,
         )}
-      </md-table-body>
-      <md-table-foot>
-        <md-table-row rowgroup="foot">
+      </awc-table-body>
+      <awc-table-foot>
+        <awc-table-row rowgroup="foot">
           <!-- head + scope="row" makes this a rowheader, which is what
                associates the net-collateral figure with the word Total.
                scope without head is inert. -->
-          <md-table-cell head scope="row">${t('common.total')}</md-table-cell>
-          <md-table-cell></md-table-cell>
-          <md-table-cell></md-table-cell>
-          <md-table-cell></md-table-cell>
-          <md-table-cell></md-table-cell>
-          <md-table-cell numeric>${t.formatCurrency(netCollateral, { notation: 'compact' })}</md-table-cell>
-          <md-table-cell></md-table-cell>
-          <md-table-cell></md-table-cell>
-        </md-table-row>
-      </md-table-foot>
-    </md-table>
-  </md-table-container>`;
+          <awc-table-cell head scope="row">${t('common.total')}</awc-table-cell>
+          <awc-table-cell></awc-table-cell>
+          <awc-table-cell></awc-table-cell>
+          <awc-table-cell></awc-table-cell>
+          <awc-table-cell></awc-table-cell>
+          <awc-table-cell numeric>${t.formatCurrency(netCollateral, { notation: 'compact' })}</awc-table-cell>
+          <awc-table-cell></awc-table-cell>
+          <awc-table-cell></awc-table-cell>
+        </awc-table-row>
+      </awc-table-foot>
+    </awc-table>
+  </awc-table-container>`;
 
-  const scheduleTable = html`<md-table-container variant="outlined">
-    <md-table${attrs({
+  const scheduleTable = html`<awc-table-container variant="outlined">
+    <awc-table${attrs({
       label: t('table.tenor'),
       'column-template': TABLES.schedule.columns,
       'min-width': TABLES.schedule.minWidth,
       striped: true,
     })}>
-      <md-table-head>
-        <md-table-row rowgroup="head">
-          <md-table-cell head scope="col">${t('table.quarter')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('table.commitment')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('table.drawn')}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('table.undrawn')}</md-table-cell>
+      <awc-table-head>
+        <awc-table-row rowgroup="head">
+          <awc-table-cell head scope="col">${t('table.quarter')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('table.commitment')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('table.drawn')}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('table.undrawn')}</awc-table-cell>
           <!-- No dictionary key for "movement in the drawn balance"; the delta
                sign is composed onto the translated noun the same way
                table.elDelta composes it in the dictionary itself. -->
-          <md-table-cell head scope="col" numeric>${`Δ ${t('table.drawn')}`}</md-table-cell>
-          <md-table-cell head scope="col" numeric>${t('table.utilisation')}</md-table-cell>
-        </md-table-row>
-      </md-table-head>
-      <md-table-body>
+          <awc-table-cell head scope="col" numeric>${`Δ ${t('table.drawn')}`}</awc-table-cell>
+          <awc-table-cell head scope="col" numeric>${t('table.utilisation')}</awc-table-cell>
+        </awc-table-row>
+      </awc-table-head>
+      <awc-table-body>
         ${schedule.map(
-          (row, index) => html`<md-table-row${attrs({ value: row.quarter })}>
-            <md-table-cell>${row.quarter}</md-table-cell>
-            <md-table-cell numeric>${t.formatCurrency(row.commitment, { ...local, notation: 'compact' })}</md-table-cell>
-            <md-table-cell numeric>${t.formatCurrency(row.drawn, { ...local, notation: 'compact' })}</md-table-cell>
-            <md-table-cell numeric>${t.formatCurrency(row.undrawn, { ...local, notation: 'compact' })}</md-table-cell>
-            <md-table-cell numeric>
+          (row, index) => html`<awc-table-row${attrs({ value: row.quarter })}>
+            <awc-table-cell>${row.quarter}</awc-table-cell>
+            <awc-table-cell numeric>${t.formatCurrency(row.commitment, { ...local, notation: 'compact' })}</awc-table-cell>
+            <awc-table-cell numeric>${t.formatCurrency(row.drawn, { ...local, notation: 'compact' })}</awc-table-cell>
+            <awc-table-cell numeric>${t.formatCurrency(row.undrawn, { ...local, notation: 'compact' })}</awc-table-cell>
+            <awc-table-cell numeric>
               <span${attrs({
                 style: style({
                   color:
@@ -148,13 +148,13 @@ export function facilityScreen(t, locale, facilityId) {
                   ? t('common.na')
                   : t.formatCurrency(row.movement, { ...local, notation: 'compact' })
               }</span>
-            </md-table-cell>
-            <md-table-cell numeric>${t.formatPercent(row.utilisation, { maximumFractionDigits: 0 })}</md-table-cell>
-          </md-table-row>`,
+            </awc-table-cell>
+            <awc-table-cell numeric>${t.formatPercent(row.utilisation, { maximumFractionDigits: 0 })}</awc-table-cell>
+          </awc-table-row>`,
         )}
-      </md-table-body>
-    </md-table>
-  </md-table-container>`;
+      </awc-table-body>
+    </awc-table>
+  </awc-table-container>`;
 
   const children = html`<section class="grid-2">
       ${panel({
@@ -196,12 +196,12 @@ export function facilityScreen(t, locale, facilityId) {
       subtitle: t('screen.collateral.subtitle'),
       actions:
         collateral.length > 0
-          ? html`<md-chip${attrs({
+          ? html`<awc-chip${attrs({
               variant: 'assist',
               appearance: 'filled',
               color: coverage >= 1 ? 'success' : coverage >= 0.5 ? 'warning' : 'error',
               label: `${t('kpi.collateralCoverage')} ${t.formatPercent(coverage, { maximumFractionDigits: 0 })}`,
-            })}></md-chip>`
+            })}></awc-chip>`
           : null,
       children: collateral.length === 0 ? emptyState(t, t('empty.collateral')) : collateralTable,
     })}

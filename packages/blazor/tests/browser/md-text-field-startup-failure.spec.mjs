@@ -2,7 +2,7 @@ import { gateBlazor } from './startup-gates.mjs';
 import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
-const coreEntry = url => /\/core\/components\/md-text-field(?:\.[^/.]+)?\.js$/.test(url.pathname);
+const coreEntry = url => /\/core\/components\/awc-text-field(?:\.[^/.]+)?\.js$/.test(url.pathname);
 
 for (const prerender of ['on', 'off']) {
   for (const failure of ['missing entry', 'unready definition']) {
@@ -18,7 +18,7 @@ for (const prerender of ['on', 'off']) {
           } else {
             await route.fulfill({
               contentType: 'text/javascript',
-              body: 'export function defineCustomElement() { customElements.define("md-text-field", class extends HTMLElement {}); }',
+              body: 'export function defineCustomElement() { customElements.define("awc-text-field", class extends HTMLElement {}); }',
             });
           }
         });
@@ -39,7 +39,7 @@ for (const prerender of ['on', 'off']) {
         await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/, { timeout: 30_000 });
         await expect(shell).not.toHaveAttribute('data-awc-ready', /\bfailed\b/);
         await expect(status).toHaveCount(0);
-        await shell.locator('md-text-field input').fill('Recovered edit');
+        await shell.locator('awc-text-field input').fill('Recovered edit');
         await expect(page.getByTestId('text-model')).toHaveText('Recovered edit');
       } finally {
         await context.close();
@@ -57,7 +57,7 @@ scenario('a Browser-only field failure leaves its sibling ready and bound', engi
       const key = Symbol.for('@awc-ui/core/interaction-motion/v1');
       const define = Object.defineProperty;
       Object.defineProperty = function (target, property, descriptor) {
-        if (property === key && target.localName === 'md-text-field') {
+        if (property === key && target.localName === 'awc-text-field') {
           const capability = descriptor.value;
           const run = capability.run;
           return define(target, property, {
@@ -89,12 +89,12 @@ scenario('a Browser-only field failure leaves its sibling ready and bound', engi
     await expect(second).toHaveAttribute('data-awc-ready', /\bcore-upgraded\b/);
     await expect(second).toHaveAttribute('data-awc-ready', /\bcapture-ready\b/);
     await expect(second).toHaveAttribute('data-awc-ready', /(?:^|\s)attached(?:\s|$)/);
-    await second.locator('md-text-field input').fill('Healthy edit while the other field waits');
+    await second.locator('awc-text-field input').fill('Healthy edit while the other field waits');
     await expect(page.getByTestId('second-model')).toHaveText('Healthy edit while the other field waits');
     await expect(first).toHaveAttribute('data-awc-ready', /\bfailed\b/, { timeout: 30_000 });
     await expect(first.getByRole('alert')).toBeVisible();
     await expect(second.getByRole('alert')).toHaveCount(0);
-    await second.locator('md-text-field input').fill('Healthy edit after failure');
+    await second.locator('awc-text-field input').fill('Healthy edit after failure');
     await expect(page.getByTestId('second-model')).toHaveText('Healthy edit after failure');
     await expect(page.getByTestId('first-model')).toHaveText('First value');
   } finally {
@@ -142,7 +142,7 @@ for (const prerender of ['on', 'off']) {
         }
         await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/, { timeout: 30_000 });
         await expect(status).toHaveCount(0);
-        const input = shell.locator('md-text-field input');
+        const input = shell.locator('awc-text-field input');
         await expect(input).toBeEditable();
         if (late) await expect(input).toHaveValue('Written from .NET 1');
         await input.fill('Edit after Library startup recovery');
@@ -178,9 +178,9 @@ for (const timing of ['input', 'blur']) {
       await page.goto(`/md-text-field-readiness?DraftChangeOnBlur=${timing === 'blur'}`, { waitUntil: 'commit' });
       await page.evaluate(async () => {
         const { library } = JSON.parse(document.querySelector('meta[name="awc-compat"]').content);
-        const asset = new URL(`_content/Awc.Blazor/v/${library}/core/components/md-text-field.js`, document.baseURI);
+        const asset = new URL(`_content/Awc.Blazor/v/${library}/core/components/awc-text-field.js`, document.baseURI);
         const { defineCustomElement } = await import(asset.href);
-        if (!customElements.get('md-text-field')) defineCustomElement();
+        if (!customElements.get('awc-text-field')) defineCustomElement();
       });
       await expect(first).toHaveAttribute('data-awc-ready', /\bcapture-ready\b/);
       await expect(first.locator('input')).toBeEditable();
@@ -266,9 +266,9 @@ scenario('Compatibility reload does not mix assets and preserves the draft under
     await page.goto(original, { waitUntil: 'commit' });
     await page.evaluate(async () => {
       const { library } = JSON.parse(document.querySelector('meta[name="awc-compat"]').content);
-      const asset = new URL(`_content/Awc.Blazor/v/${library}/core/components/md-text-field.js`, document.baseURI);
+      const asset = new URL(`_content/Awc.Blazor/v/${library}/core/components/awc-text-field.js`, document.baseURI);
       const { defineCustomElement } = await import(asset.href);
-      if (!customElements.get('md-text-field')) defineCustomElement();
+      if (!customElements.get('awc-text-field')) defineCustomElement();
     });
     await expect(first).toHaveAttribute('data-awc-ready', /\bcapture-ready\b/);
     await first.locator('input').fill('Draft for the original address');

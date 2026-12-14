@@ -83,7 +83,7 @@ import { SnackbarComponent, type SnackbarMessage } from './snackbar.component';
           </awc-post-grid>
         </awc-panel>
 
-        <awc-snackbar [message]="message" [onClose]="close" />
+        <awc-showcase-snackbar [message]="message" [onClose]="close" />
       </awc-screen>
     }
   `,

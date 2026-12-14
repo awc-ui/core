@@ -63,7 +63,7 @@ const quartersOf = (locale = 'en-US', years = [2024, 2025]) =>
 const tickAxis = tickAxisOf();
 
 /**
- * Localizes the strings md-line-chart renders ITSELF — the empty state, the
+ * Localizes the strings awc-line-chart renders ITSELF — the empty state, the
  * zoom slider's thumbs and the screen-reader table's chrome — across every
  * story in this file, from the Locale toolbar global.
  *
@@ -80,7 +80,7 @@ const withChartStrings: Decorator = (story, context) => {
   const locale = (context.globals.locale as string) || 'en-US';
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {
-      document.getElementById('storybook-root')?.querySelectorAll('md-line-chart').forEach((node) => {
+      document.getElementById('storybook-root')?.querySelectorAll('awc-line-chart').forEach((node) => {
         const c = node as HTMLElement & { tableLabels?: Record<string, string> };
         const fill = (attr: string, key: string) => {
           if (!c.hasAttribute(attr)) c.setAttribute(attr, t(locale, key));
@@ -101,7 +101,7 @@ const withChartStrings: Decorator = (story, context) => {
 
 const meta: Meta = {
   title: 'Charts/Line Chart',
-  component: 'md-line-chart',
+  component: 'awc-line-chart',
   tags: ['autodocs'],
   decorators: [withChartStrings],
   // Charts size fluidly to their container width (aspect-ratio driven); the
@@ -169,10 +169,10 @@ type LineChartEl = HTMLElement & {
   toDataURL: () => Promise<string>;
   getInstance: () => Promise<unknown | null>;
 };
-/** First `md-line-chart` in the canvas — hydrated + with a live engine. */
+/** First `awc-line-chart` in the canvas — hydrated + with a live engine. */
 const getChart = async (
   canvasElement: HTMLElement,
-  selector = 'md-line-chart',
+  selector = 'awc-line-chart',
 ): Promise<LineChartEl> => {
   const el = canvasElement.querySelector(selector) as LineChartEl;
   await waitFor(() => expect(el.classList.contains('hydrated')).toBe(true));
@@ -183,7 +183,7 @@ const getChart = async (
 export const Playground: Story = {
   render: (args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-line-chart
+      <awc-line-chart
         label=${t(globals.locale, 'line-chart.revenue')}
         .series=${seriesRevenue}
         .xAxis=${{ data: monthsOf(globals.locale) }}
@@ -204,7 +204,7 @@ export const Playground: Story = {
         .lineWidth=${args.lineWidth}
         .markSize=${args.markSize}
         ?connect-nulls=${args.connectNulls}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   /** Exercises the public @Method surface, the @Watch reaction, and the
@@ -280,10 +280,10 @@ export const Playground: Story = {
 export const Basic: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 640px;">
-      <md-line-chart
+      <awc-line-chart
         .series=${[{ label: t(globals.locale, 'line-chart.axis.visitors'), data: [120, 200, 150, 80, 70, 110, 130] }]}
         .xAxis=${{ data: weekdaysOf(globals.locale) }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -292,7 +292,7 @@ export const Basic: Story = {
 export const MultiSeries: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-line-chart
+      <awc-line-chart
         label=${t(globals.locale, 'line-chart.sales-by-region')}
         .series=${[
           { label: t(globals.locale, 'line-chart.region.emea'), data: [400, 320, 510, 480, 600, 690] },
@@ -300,7 +300,7 @@ export const MultiSeries: Story = {
           { label: t(globals.locale, 'line-chart.region.apac'), data: [180, 240, 290, 320, 410, 470] },
         ]}
         .xAxis=${{ data: [1, 2, 3, 4, 1, 2].map((q) => t(globals.locale, 'line-chart.quarter').replace('%n%', String(q))) }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -313,13 +313,13 @@ export const CurveTypes: Story = {
         (curve) => html`
           <div>
             <p style="margin: 0 0 4px; font-size: 12px; opacity: 0.7;">${curve}</p>
-            <md-line-chart
+            <awc-line-chart
               curve=${curve}
               show-marks
               .series=${[{ label: t(globals.locale, 'line-chart.series.value'), data: [5, 12, 8, 18, 14, 22, 28] }]}
               .xAxis=${{ data: lettersOf(globals.locale, 7) }}
               style="--md-line-chart-aspect-ratio: 2 / 1;"
-            ></md-line-chart>
+            ></awc-line-chart>
           </div>
         `,
       )}
@@ -332,7 +332,7 @@ export const CurveTypes: Story = {
 export const Stacked: Story = {
   render: (_args, { globals }) => html`
     <div style="display: grid; gap: 24px; max-width: 720px;">
-      <md-line-chart
+      <awc-line-chart
         label=${t(globals.locale, 'line-chart.stacked-normal')}
         area
         stack="normal"
@@ -342,9 +342,9 @@ export const Stacked: Story = {
           { label: t(globals.locale, 'line-chart.series.paid'), data: [8, 12, 14, 22, 30, 28, 36] },
         ]}
         .xAxis=${{ data: monthsOf(globals.locale).slice(0, 7) }}
-      ></md-line-chart>
+      ></awc-line-chart>
 
-      <md-line-chart
+      <awc-line-chart
         label=${t(globals.locale, 'line-chart.stacked-pct')}
         area
         stack="percentage"
@@ -354,7 +354,7 @@ export const Stacked: Story = {
           { label: t(globals.locale, 'line-chart.series.tablet'), data: [15, 15, 17, 15, 13, 16] },
         ]}
         .xAxis=${{ data: ['2020', '2021', '2022', '2023', '2024', '2025'] }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -363,13 +363,13 @@ export const Stacked: Story = {
 export const ConnectNulls: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-line-chart
+      <awc-line-chart
         connect-nulls
         show-marks
         label=${t(globals.locale, 'line-chart.connect-nulls')}
         .series=${[{ label: t(globals.locale, 'line-chart.series.value'), data: [10, 18, null, null, 22, 28, null, 36] }]}
         .xAxis=${{ data: lettersOf(globals.locale, 8) }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -378,7 +378,7 @@ export const ConnectNulls: Story = {
 /**
  * **Interactive zoom** (`zoom="inside" | "slider" | "both"`). Drag horizontally
  * across the plot to zoom into that span, double-click to reset, or work the
- * `md-slider` underneath: drag either thumb to resize the window, click the
+ * `awc-slider` underneath: drag either thumb to resize the window, click the
  * track to jump the nearest thumb, drag the window itself to pan. Both thumbs
  * are focusable and take Arrow, Home/End and PageUp/PageDown.
  *
@@ -391,12 +391,12 @@ export const ConnectNulls: Story = {
 export const WithZoom: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-line-chart
+      <awc-line-chart
         zoom="both"
         label=${t(globals.locale, 'line-chart.zoom-hint')}
         .series=${[{ label: t(globals.locale, 'line-chart.series.value'), data: dailyTicks }]}
         .xAxis=${{ data: tickAxisOf(globals.locale) }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -409,12 +409,12 @@ export const LegendPositions: Story = {
         (legend) => html`
           <div>
             <p style="margin: 0 0 4px; font-size: 12px; opacity: 0.7;">${legend}</p>
-            <md-line-chart
+            <awc-line-chart
               legend=${legend}
               .series=${seriesRevenue}
               .xAxis=${{ data: monthsOf(globals.locale) }}
               style="--md-line-chart-aspect-ratio: 16 / 8;"
-            ></md-line-chart>
+            ></awc-line-chart>
           </div>
         `,
       )}
@@ -426,7 +426,7 @@ export const LegendPositions: Story = {
 export const CustomColors: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-line-chart
+      <awc-line-chart
         label=${t(globals.locale, 'line-chart.color-overrides')}
         .series=${[
           { label: t(globals.locale, 'line-chart.series.brand'), data: [10, 22, 28, 35, 41, 52], color: '#FF5722' },
@@ -434,7 +434,7 @@ export const CustomColors: Story = {
           { label: t(globals.locale, 'line-chart.series.subtle'), data: [8, 12, 14, 22, 30, 36], color: 'secondary' },
         ]}
         .xAxis=${{ data: monthsOf(globals.locale).slice(0, 6) }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -443,13 +443,13 @@ export const CustomColors: Story = {
 export const ValueFormatter: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-line-chart
+      <awc-line-chart
         label=${t(globals.locale, 'line-chart.locale-formatters')}
         .series=${[{ label: t(globals.locale, 'line-chart.revenue'), data: [1200, 1850, 2400, 3100, 2900, 3800] }]}
         .xAxis=${{ data: monthsOf(globals.locale).slice(0, 6) }}
         .yAxis=${{ valueFormatter: (v: number) => `$${(v / 1000).toFixed(1)}k` }}
         .valueFormatter=${(v: number) => '$' + v.toLocaleString()}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -476,7 +476,7 @@ export const ValueFormatter: Story = {
 export const RTL: Story = {
   render: (_args, { globals }) => html`
     <div dir="rtl" style="display: grid; gap: 24px; max-width: 760px;">
-      <md-line-chart
+      <awc-line-chart
         label="مبيعات حسب المنطقة"
         subtitle="المحور الرأسي على اليمين، والزمن من اليمين إلى اليسار"
         legend="top-end"
@@ -488,9 +488,9 @@ export const RTL: Story = {
         ]}
         .xAxis=${{ data: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو'] }}
         .yAxis=${{ label: 'المبيعات' }}
-      ></md-line-chart>
+      ></awc-line-chart>
 
-      <md-line-chart
+      <awc-line-chart
         label=${t(globals.locale, 'line-chart.rtl-zoom')}
         subtitle=${t(globals.locale, 'line-chart.rtl-zoom-sub')}
         area
@@ -500,7 +500,7 @@ export const RTL: Story = {
         .series=${seriesRevenue}
         .xAxis=${{ data: monthsOf(globals.locale) }}
         .yAxis=${{ label: t(globals.locale, 'line-chart.axis.usd-m') }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -512,11 +512,11 @@ export const DarkTheme: Story = {
       data-theme="dark"
       style="background: var(--md-sys-color-surface); padding: 16px; border-radius: 16px; max-width: 720px;"
     >
-      <md-line-chart
+      <awc-line-chart
         label=${t(globals.locale, 'line-chart.revenue')}
         .series=${seriesRevenue}
         .xAxis=${{ data: monthsOf(globals.locale) }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -540,7 +540,7 @@ export const ApplicationUsers: Story = {
     const kFormat = (v: number | null) => (v == null ? '' : v === 0 ? '0' : `${v / 1000}k`);
     return html`
       <div style="background: var(--md-sys-color-surface); padding: 28px 36px; min-block-size: 560px;">
-        <md-line-chart
+        <awc-line-chart
           curve="smooth"
           legend="bottom"
           grid="both"
@@ -567,7 +567,7 @@ export const ApplicationUsers: Story = {
               ${t(globals.locale, 'line-chart.all-traffic')}
             </div>
           </div>
-        </md-line-chart>
+        </awc-line-chart>
       </div>
     `;
   },
@@ -589,25 +589,25 @@ export const CustomCSS: Story = {
       }
     </style>
     <div style="display: grid; gap: 24px; max-width: 720px;">
-      <md-line-chart
+      <awc-line-chart
         label=${t(globals.locale, 'line-chart.css.tinted')}
         .series=${seriesRevenue}
         .xAxis=${{ data: monthsOf(globals.locale) }}
-      ></md-line-chart>
+      ></awc-line-chart>
 
-      <md-line-chart
+      <awc-line-chart
         class="flush"
         label=${t(globals.locale, 'line-chart.css.flush')}
         .series=${seriesRevenue}
         .xAxis=${{ data: monthsOf(globals.locale) }}
-      ></md-line-chart>
+      ></awc-line-chart>
 
-      <md-line-chart
+      <awc-line-chart
         class="tight"
         label=${t(globals.locale, 'line-chart.css.aspect')}
         .series=${[{ label: t(globals.locale, 'line-chart.series.value'), data: dailyTicks }]}
         .xAxis=${{ data: tickAxisOf(globals.locale), hideTicks: true }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -623,12 +623,12 @@ export const CustomGridColors: Story = {
     <div
       style="max-width: 640px; --md-chart-axis-color: #7c6fd6; --md-chart-grid-color: rgba(124, 111, 214, 0.22);"
     >
-      <md-line-chart
+      <awc-line-chart
         label=${t(globals.locale, 'line-chart.custom-grid')}
         grid="both"
         .series=${[{ label: t(globals.locale, 'line-chart.axis.signups'), data: [12, 19, 15, 24, 28, 22, 30], color: '#7c6fd6' }]}
         .xAxis=${{ data: weekdaysOf(globals.locale) }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -638,18 +638,18 @@ export const EmptyState: Story = {
   render: (_args, { globals }) => html`
     <div style="display: grid; gap: 24px; max-width: 480px;">
       <!-- Default empty state — no slot, just the built-in message. -->
-      <md-line-chart label=${t(globals.locale, 'line-chart.no-data')}></md-line-chart>
+      <awc-line-chart label=${t(globals.locale, 'line-chart.no-data')}></awc-line-chart>
 
       <!-- Custom message WITH an icon. The empty state is a column flex
            container, so a slotted icon and text stack and centre on their own;
            the icon is sized by --md-line-chart-empty-icon-size. -->
-      <md-line-chart label=${t(globals.locale, 'line-chart.no-data')}>
+      <awc-line-chart label=${t(globals.locale, 'line-chart.no-data')}>
         <span slot="empty" class="material-symbols-outlined" aria-hidden="true">query_stats</span>
         <div slot="empty">
           <p style="margin: 0; font-weight: 500;">${t(globals.locale, 'line-chart.empty-title')}</p>
           <p style="margin: 4px 0 0;">${t(globals.locale, 'line-chart.empty-body')}</p>
         </div>
-      </md-line-chart>
+      </awc-line-chart>
     </div>
   `,
   play: chartPlay({ empty: true }),
@@ -658,7 +658,7 @@ export const EmptyState: Story = {
 export const AreaColorFormats: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 720px;">
-      <md-line-chart
+      <awc-line-chart
         area
         label=${t(globals.locale, 'line-chart.area-formats')}
         .series=${[
@@ -667,7 +667,7 @@ export const AreaColorFormats: Story = {
           { label: t(globals.locale, 'line-chart.series.named-colour'), data: [8, 12, 14, 22, 30, 36], color: 'teal' },
         ]}
         .xAxis=${{ data: monthsOf(globals.locale).slice(0, 6) }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   /** area=true routes every series colour through hexToRgba(): the rgb()
@@ -711,29 +711,29 @@ export const AnimationVariants: Story = {
               >
                 animation="${v}"
               </figcaption>
-              <md-line-chart
+              <awc-line-chart
                 style="height:220px;"
                 animation=${v}
                 curve="smooth"
                 grid="both"
                 .series=${[{ label: t(globals.locale, 'line-chart.axis.users'), data: animData, color: 'primary' }]}
                 .xAxis=${{ data: animMonthsOf(globals.locale) }}
-              ></md-line-chart>
+              ></awc-line-chart>
             </figure>
           `,
         )}
       </div>
-      <md-button
+      <awc-button
         variant="filled"
         trailing-icon="replay"
         style="margin-block-start:20px;"
         @click=${() =>
           document
-            .querySelectorAll('#anim-variants md-line-chart')
+            .querySelectorAll('#anim-variants awc-line-chart')
             .forEach((c) => (c as HTMLElement & { replay: () => Promise<void> }).replay())}
       >
         Replay all
-      </md-button>
+      </awc-button>
     </div>
   `,
   play: chartPlay(),
@@ -756,7 +756,7 @@ export const SequentialDraw: Story = {
     ];
     return html`
       <div style="max-width: 860px;">
-        <md-line-chart
+        <awc-line-chart
           id="stagger-demo"
           style="height:360px;"
           animation="stagger"
@@ -768,15 +768,15 @@ export const SequentialDraw: Story = {
           .series=${series}
           .xAxis=${{ data: [0, 1, 2, 3, 4, 5, 6, 7], scale: 'value', label: t(globals.locale, 'line-chart.axis.quarter') }}
           .yAxis=${{ label: t(globals.locale, 'line-chart.axis.units-k'), min: 0 }}
-        ></md-line-chart>
-        <md-button
+        ></awc-line-chart>
+        <awc-button
           variant="filled"
           trailing-icon="replay"
           style="margin-block-start:16px;"
           @click=${() => (document.getElementById('stagger-demo') as HTMLElement & { replay: () => Promise<void> })?.replay()}
         >
           Replay
-        </md-button>
+        </awc-button>
       </div>
     `;
   },
@@ -792,7 +792,7 @@ export const SequentialDraw: Story = {
 export const MarkerSymbols: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 820px;">
-      <md-line-chart
+      <awc-line-chart
         label=${t(globals.locale, 'line-chart.monthly-temp')}
         show-marks
         curve="smooth"
@@ -805,7 +805,7 @@ export const MarkerSymbols: Story = {
         ]}
         .xAxis=${{ data: monthsOf(globals.locale) }}
         .yAxis=${{ label: '°C' }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -820,7 +820,7 @@ export const MarkerSymbols: Story = {
 export const EmojiMarkers: Story = {
   render: (_args, { globals }) => html`
     <div style="max-width: 860px;">
-      <md-line-chart
+      <awc-line-chart
         label=${t(globals.locale, 'line-chart.monthly-temp')}
         show-marks
         curve="smooth"
@@ -832,7 +832,7 @@ export const EmojiMarkers: Story = {
         ]}
         .xAxis=${{ data: monthsOf(globals.locale) }}
         .yAxis=${{ label: '°C' }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -875,7 +875,7 @@ export const MassiveDataset: Story = {
     const xs = Array.from({ length: N }, (_, i) => i);
     return html`
       <div style="display: grid; gap: 24px; max-width: 900px;">
-        <md-line-chart
+        <awc-line-chart
           label=${t(globals.locale, 'line-chart.massive-smooth')}
           curve="linear"
           no-animation
@@ -883,9 +883,9 @@ export const MassiveDataset: Story = {
           grid="horizontal"
           .series=${[{ label: t(globals.locale, 'line-chart.series.signal'), color: 'primary', data: smooth }]}
           .xAxis=${{ data: xs }}
-        ></md-line-chart>
+        ></awc-line-chart>
 
-        <md-line-chart
+        <awc-line-chart
           label=${t(globals.locale, 'line-chart.massive-noisy')}
           curve="linear"
           no-animation
@@ -893,7 +893,7 @@ export const MassiveDataset: Story = {
           grid="horizontal"
           .series=${[{ label: t(globals.locale, 'line-chart.series.signal'), color: 'primary', data: noisy }]}
           .xAxis=${{ data: xs }}
-        ></md-line-chart>
+        ></awc-line-chart>
       </div>
     `;
   },
@@ -909,7 +909,7 @@ export const LogScale: Story = {
   parameters: { visual: { skip: true } },
   render: (_args, { globals }) => html`
     <div style="max-width: 860px;">
-      <md-line-chart
+      <awc-line-chart
         label=${t(globals.locale, 'line-chart.log-scale')}
         curve="smooth"
         show-marks
@@ -919,7 +919,7 @@ export const LogScale: Story = {
         .series=${[{ label: t(globals.locale, 'line-chart.series.internet-users'), color: 'tertiary', data: [16, 361, 1018, 2000, 3200, 4700, 5300] }]}
         .xAxis=${{ data: [1995, 2000, 2005, 2010, 2015, 2020, 2023], scale: 'value', label: t(globals.locale, 'line-chart.axis.year'), valueFormatter: (v: number) => `${v}` }}
         .yAxis=${{ scale: 'log', label: t(globals.locale, 'line-chart.axis.internet-millions') }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1026,7 +1026,7 @@ const makeRaceRender = (withSeriesLabels: boolean) => (_args: unknown, { globals
       </style>
       <div style="max-width: 940px;">
         <div style="display:flex; align-items:center; gap:16px; margin-bottom:12px;">
-          <md-icon-button
+          <awc-icon-button
             class="race-play"
             variant="filled"
             shape="round"
@@ -1036,8 +1036,8 @@ const makeRaceRender = (withSeriesLabels: boolean) => (_args: unknown, { globals
               btnEl = el as typeof btnEl;
             })}
             @click=${toggle}
-          ></md-icon-button>
-          <md-slider
+          ></awc-icon-button>
+          <awc-slider
             min="0"
             max=${F1_ROUNDS}
             step="0.01"
@@ -1059,9 +1059,9 @@ const makeRaceRender = (withSeriesLabels: boolean) => (_args: unknown, { globals
               progress = (e as CustomEvent<{ value: number }>).detail.value;
               apply();
             }}
-          ></md-slider>
+          ></awc-slider>
         </div>
-        <md-line-chart
+        <awc-line-chart
           ${ref((el) => {
             chartEl = el as typeof chartEl;
             if (el) requestAnimationFrame(apply);
@@ -1073,7 +1073,7 @@ const makeRaceRender = (withSeriesLabels: boolean) => (_args: unknown, { globals
           legend="bottom"
           grid="horizontal"
           .yAxis=${{ label: t(globals.locale, 'line-chart.axis.points'), min: 0, max: 220 }}
-        ></md-line-chart>
+        ></awc-line-chart>
       </div>
     `;
 };
@@ -1107,7 +1107,7 @@ export const DataLabels: Story = {
   parameters: { visual: { skip: true } },
   render: (_args, { globals }) => html`
     <div style="max-width: 900px;">
-      <md-line-chart
+      <awc-line-chart
         label=${t(globals.locale, 'line-chart.monthly-temp')}
         show-labels
         show-marks
@@ -1121,7 +1121,7 @@ export const DataLabels: Story = {
         ]}
         .xAxis=${{ data: monthsOf(globals.locale) }}
         .yAxis=${{ label: t(globals.locale, 'line-chart.axis.temp-c') }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1137,7 +1137,7 @@ export const InvertedSpline: Story = {
   parameters: { visual: { skip: true } },
   render: (_args, { globals }) => html`
     <div style="max-width: 820px;">
-      <md-line-chart
+      <awc-line-chart
         label=${t(globals.locale, 'line-chart.altitude-temp')}
         inverted
         curve="smooth"
@@ -1148,7 +1148,7 @@ export const InvertedSpline: Story = {
         .series=${[{ label: t(globals.locale, 'line-chart.axis.temperature'), color: 'primary', data: [15, -50, -55, -50, -47, -22, -2, -28, -56, -76] }]}
         .xAxis=${{ data: [0, 10, 20, 25, 30, 40, 50, 60, 70, 80], scale: 'value', label: t(globals.locale, 'line-chart.axis.altitude'), valueFormatter: (v: number) => `${v} km` }}
         .yAxis=${{ label: t(globals.locale, 'line-chart.axis.temperature') }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1176,7 +1176,7 @@ export const MultiAxis: Story = {
   parameters: { visual: { skip: true }, layout: 'fullscreen' },
   render: (_args, { globals }) => html`
     <div style="max-width: 1000px; padding: 16px;">
-      <md-line-chart
+      <awc-line-chart
         style="height: 460px;"
         label=${t(globals.locale, 'line-chart.us-inflation')}
         curve="smooth"
@@ -1196,7 +1196,7 @@ export const MultiAxis: Story = {
           { scale: 'value', position: 'right', label: t(globals.locale, 'line-chart.axis.foreign'), valueFormatter: (v: number) => `${Math.round(v / 1e9)}G` },
           { scale: 'value', min: 0, position: 'right', label: t(globals.locale, 'line-chart.axis.domestic'), valueFormatter: (v: number) => `${(v / 1e12).toFixed(0)}T` },
         ]}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1224,7 +1224,7 @@ export const WeatherForecast: Story = {
     const temps = [11.8, 12.7, 12.7, 11.2, 10.5, 9.9, 8.9, 8.5, 7.8, 7.1, 6.3];
     return html`
       <div style="max-width: 940px;">
-        <md-line-chart
+        <awc-line-chart
           style="height: 440px;"
           label=${t(globals.locale, 'line-chart.reykjavik')}
           subtitle=${t(globals.locale, 'line-chart.prognosis')}
@@ -1237,7 +1237,7 @@ export const WeatherForecast: Story = {
           .xAxis=${{ data: labels.map((_, i) => i), scale: 'category', valueFormatter: (v: number) => labels[v] ?? '' }}
           .yAxis=${{ label: t(globals.locale, 'line-chart.axis.temp-c'), min: 4, max: 14, valueFormatter: (v: number) => String(v) }}
           .markLines=${[{ value: 4, label: t(globals.locale, 'line-chart.current-time'), color: 'secondary', dash: 'dashed' }]}
-        ></md-line-chart>
+        ></awc-line-chart>
       </div>
     `;
   },
@@ -1324,7 +1324,7 @@ export const IrregularTimeData: Story = {
   parameters: { visual: { skip: true } },
   render: (_args, { globals }) => html`
     <div style="max-width: 960px;">
-      <md-line-chart
+      <awc-line-chart
         style="height: 460px;"
         label=${t(globals.locale, 'line-chart.snow-depth')}
         subtitle=${t(globals.locale, 'line-chart.three-winters')}
@@ -1344,7 +1344,7 @@ export const IrregularTimeData: Story = {
         }}
         .yAxis=${{ label: t(globals.locale, 'line-chart.axis.snow-m'), min: 0 }}
         .valueFormatter=${(v: number | null) => (v == null ? '—' : `${v} m`)}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1410,7 +1410,7 @@ export const AxisBands: Story = {
   parameters: { visual: { skip: true } },
   render: (_args, { globals }) => html`
     <div style="max-width: 960px;">
-      <md-line-chart
+      <awc-line-chart
         style="height: 460px;"
         label=${t(globals.locale, 'line-chart.wind-day')}
         subtitle=${t(globals.locale, 'line-chart.wind-sub')}
@@ -1436,7 +1436,7 @@ export const AxisBands: Story = {
           valueFormatter: (v: number) => String(v),
         }}
         .valueFormatter=${(v: number | null) => (v == null ? '—' : `${v} m/s`)}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1490,7 +1490,7 @@ export const AxisBreaks: Story = {
     <div style="display: grid; gap: 24px; max-width: 900px;">
       <div>
         <p style="margin: 0 0 4px; font-size: 12px; opacity: 0.7;">breaks: 'auto'</p>
-        <md-line-chart
+        <awc-line-chart
           style="height: 320px;"
           label=${t(globals.locale, 'line-chart.deployment')}
           subtitle=${t(globals.locale, 'line-chart.deployment-sub')}
@@ -1505,13 +1505,13 @@ export const AxisBreaks: Story = {
             valueFormatter: (v: number) =>
               v >= 1e9 ? `${(v / 1e9).toFixed(0)}B` : v >= 1e6 ? `${(v / 1e6).toFixed(0)}M` : String(v),
           }}
-        ></md-line-chart>
+        ></awc-line-chart>
       </div>
       <div>
         <p style="margin: 0 0 4px; font-size: 12px; opacity: 0.7;">
           no break — the pilot line is pinned to the axis
         </p>
-        <md-line-chart
+        <awc-line-chart
           style="height: 320px;"
           curve="linear"
           show-marks
@@ -1522,7 +1522,7 @@ export const AxisBreaks: Story = {
             label: t(globals.locale, 'line-chart.axis.devices'),
             valueFormatter: (v: number) => (v >= 1e9 ? `${(v / 1e9).toFixed(0)}B` : String(v)),
           }}
-        ></md-line-chart>
+        ></awc-line-chart>
       </div>
     </div>
   `,
@@ -1663,7 +1663,7 @@ export const CustomTooltip: Story = {
   parameters: { visual: { skip: true } },
   render: (_args, { globals }) => html`
     <div style="max-width: 960px;">
-      <md-line-chart
+      <awc-line-chart
         style="height: 460px;"
         label=${t(globals.locale, 'line-chart.arr')}
         subtitle=${t(globals.locale, 'line-chart.arr-sub')}
@@ -1687,7 +1687,7 @@ export const CustomTooltip: Story = {
                 maximumFractionDigits: 1,
               }).format(v * 1e6)}
         .tooltipRenderer=${deltaTooltip([arrSubscriptions, arrServices])}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1743,7 +1743,7 @@ export const PartialData: Story = {
   parameters: { visual: { skip: true } },
   render: (_args, { globals }) => html`
     <div style="max-width: 960px;">
-      <md-line-chart
+      <awc-line-chart
         style="height: 460px;"
         label=${t(globals.locale, 'line-chart.tide')}
         subtitle=${t(globals.locale, 'line-chart.tide-sub')}
@@ -1764,7 +1764,7 @@ export const PartialData: Story = {
             : v === undefined
               ? t(globals.locale, 'line-chart.not-in-service')
               : `${v.toLocaleString(globals.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m`}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1836,7 +1836,7 @@ export const ClickHandlers: Story = {
   parameters: { visual: { skip: true } },
   render: (_args, { globals }) => html`
     <div style="max-width: 960px;">
-      <md-line-chart
+      <awc-line-chart
         style="height: 400px;"
         label=${t(globals.locale, 'line-chart.monthly-revenue')}
         subtitle=${t(globals.locale, 'line-chart.click-hint')}
@@ -1861,7 +1861,7 @@ export const ClickHandlers: Story = {
             `${'mdAxisClick'.padEnd(14)} ${String(e.detail.axisValue)} → ` +
               e.detail.seriesValues.map((s) => `${s.label} ${s.value ?? '—'}`).join(', '),
           )}
-      ></md-line-chart>
+      ></awc-line-chart>
 
       <pre
         id="line-chart-click-log"
@@ -1909,7 +1909,7 @@ export const DashedGrid: Story = {
   parameters: { visual: { skip: true } },
   render: (_args, { globals }) => html`
     <div style="display: grid; gap: 24px; max-width: 900px;">
-      <md-line-chart
+      <awc-line-chart
         style="height: 320px;"
         label=${t(globals.locale, 'line-chart.dotted-grid')}
         curve="monotone"
@@ -1919,9 +1919,9 @@ export const DashedGrid: Story = {
         .series=${[seriesRevenue[0]]}
         .xAxis=${{ data: monthsOf(globals.locale), gridDash: 'dotted' }}
         .yAxis=${{ gridDash: 'dotted' }}
-      ></md-line-chart>
+      ></awc-line-chart>
 
-      <md-line-chart
+      <awc-line-chart
         style="height: 320px;"
         label=${t(globals.locale, 'line-chart.dashed-all')}
         curve="monotone"
@@ -1932,7 +1932,7 @@ export const DashedGrid: Story = {
         .series=${[{ ...seriesRevenue[1], dash: 'dashed' }]}
         .xAxis=${{ data: monthsOf(globals.locale), dash: 'dashed', gridDash: 'dashed' }}
         .yAxis=${{ dash: 'dashed', gridDash: 'dashed' }}
-      ></md-line-chart>
+      ></awc-line-chart>
     </div>
   `,
   play: chartPlay(),
@@ -1958,7 +1958,7 @@ function loadInto(chart: LoadableChart | null | undefined): void {
 
 /** Re-run the fake fetch for every chart in the story. */
 function reloadAll(from: HTMLElement): void {
-  from.closest('.chart-loading-demo')?.querySelectorAll('md-line-chart').forEach((c) => loadInto(c as LoadableChart));
+  from.closest('.chart-loading-demo')?.querySelectorAll('awc-line-chart').forEach((c) => loadInto(c as LoadableChart));
 }
 
 /**
@@ -1984,8 +1984,8 @@ function reloadAll(from: HTMLElement): void {
  * | flavour | how |
  * |---|---|
  * | circular (default) | nothing to do; `loading-label` sets the text |
- * | linear | `<md-progress-indicator slot="loading" variant="linear" indeterminate>` |
- * | skeleton | any markup in `slot="loading"` — here `md-skeleton` shaped like the chart |
+ * | linear | `<awc-progress-indicator slot="loading" variant="linear" indeterminate>` |
+ * | skeleton | any markup in `slot="loading"` — here `awc-skeleton` shaped like the chart |
  *
  * A slotted loader replaces the whole default block, so it owns its own text.
  * Keep it inside the plot's footprint: the overlay is a centred flex column
@@ -2015,13 +2015,13 @@ export const AsyncLoading: Story = {
       }
     </style>
     <div class="chart-loading-demo" style="max-width: 900px; display: grid; gap: 24px; justify-items: start;">
-      <md-button variant="tonal" trailing-icon="refresh" @click=${(e: Event) => reloadAll(e.target as HTMLElement)}>
+      <awc-button variant="tonal" trailing-icon="refresh" @click=${(e: Event) => reloadAll(e.target as HTMLElement)}>
         Reload all
-      </md-button>
+      </awc-button>
 
       <figure style="inline-size: 100%;">
         <figcaption>Default — circular indicator + <code>loading-label</code></figcaption>
-        <md-line-chart
+        <awc-line-chart
           style="height: 300px; width: 100%;"
           label=${t(globals.locale, 'line-chart.monthly-revenue')}
           curve="monotone"
@@ -2034,12 +2034,12 @@ export const AsyncLoading: Story = {
           .yAxis=${{ label: t(globals.locale, 'line-chart.axis.revenue-eur') }}
           .valueFormatter=${(v: number | null) => (v == null ? '—' : `€${v}M`)}
           ${ref((el) => loadInto(el as LoadableChart))}
-        ></md-line-chart>
+        ></awc-line-chart>
       </figure>
 
       <figure style="inline-size: 100%;">
         <figcaption>Linear — an indeterminate bar, for when a spinner is too heavy for the space</figcaption>
-        <md-line-chart
+        <awc-line-chart
           style="height: 300px; width: 100%;"
           label=${t(globals.locale, 'line-chart.monthly-revenue')}
           curve="monotone"
@@ -2053,20 +2053,20 @@ export const AsyncLoading: Story = {
           ${ref((el) => loadInto(el as LoadableChart))}
         >
           <div slot="loading" style="inline-size: min(320px, 70%); display: grid; gap: 12px; justify-items: center;">
-            <md-progress-indicator
+            <awc-progress-indicator
               variant="linear"
               indeterminate
               label="Fetching revenue"
               style="inline-size: 100%;"
-            ></md-progress-indicator>
+            ></awc-progress-indicator>
             <span>Fetching revenue…</span>
           </div>
-        </md-line-chart>
+        </awc-line-chart>
       </figure>
 
       <figure style="inline-size: 100%;">
         <figcaption>Skeleton — holds the chart's shape, so the layout doesn't jump when data lands</figcaption>
-        <md-line-chart
+        <awc-line-chart
           style="height: 300px; width: 100%;"
           label=${t(globals.locale, 'line-chart.monthly-revenue')}
           curve="monotone"
@@ -2080,16 +2080,16 @@ export const AsyncLoading: Story = {
           ${ref((el) => loadInto(el as LoadableChart))}
         >
           <div slot="loading" class="chart-skeleton">
-            <md-skeleton variant="text" width="180px" aria-label="Loading chart title"></md-skeleton>
-            <md-skeleton
+            <awc-skeleton variant="text" width="180px" aria-label="Loading chart title"></awc-skeleton>
+            <awc-skeleton
               variant="rounded"
               animation="wave"
               full-width
               full-height
               aria-label="Loading chart data"
-            ></md-skeleton>
+            ></awc-skeleton>
           </div>
-        </md-line-chart>
+        </awc-line-chart>
       </figure>
     </div>
   `,
@@ -2107,7 +2107,7 @@ export const AsyncLoading: Story = {
  * already formats its own values is unaffected.
  *
  * ```ts
- * <md-line-chart locale="de-DE">   // 1.234,5 instead of 1,234.5
+ * <awc-line-chart locale="de-DE">   // 1.234,5 instead of 1,234.5
  * ```
  *
  * **2. Strings the chart renders itself** — all overridable, all plain text:
@@ -2149,7 +2149,7 @@ export const Localized: Story = {
 
     return html`
       <div style="display: grid; gap: 24px; max-width: 860px;">
-        <md-line-chart
+        <awc-line-chart
           style="height: 340px;"
           locale=${locale}
           label=${t(locale, 'line-chart.revenue')}
@@ -2166,14 +2166,14 @@ export const Localized: Story = {
             x: t(locale, 'line-chart.a11y.month'),
             truncated: t(locale, 'line-chart.a11y.truncated'),
           }}
-        ></md-line-chart>
+        ></awc-line-chart>
 
-        <md-line-chart
+        <awc-line-chart
           style="height: 200px;"
           locale=${locale}
           label-empty=${t(locale, 'line-chart.no-data')}
           .series=${[]}
-        ></md-line-chart>
+        ></awc-line-chart>
       </div>
     `;
   },

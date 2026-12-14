@@ -2,14 +2,14 @@
 #nullable enable
 namespace Awc.Blazor.Prerendering;
 
-/// <summary>The prerender request of <c>MdIconButton</c> (<c>md-icon-button</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdIconButton</c> (<c>awc-icon-button</c>): its values when its prerender pass calls the port.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
 public sealed record MdIconButtonPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-icon-button</c>.</summary>
-    public override string Tag => "md-icon-button";
+    /// <summary>The Core tag, <c>awc-icon-button</c>.</summary>
+    public override string Tag => "awc-icon-button";
 
     /// <summary>The <see cref="global::Awc.Blazor.Components.MdIconButton.ButtonWidth"/> parameter.</summary>
     public global::Awc.Blazor.Components.MdIconButtonButtonWidth ButtonWidth { get; init; } = global::Awc.Blazor.Components.MdIconButtonButtonWidth.Default;

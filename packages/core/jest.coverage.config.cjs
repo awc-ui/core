@@ -30,7 +30,7 @@ module.exports = {
   /**
    * Only real spec files. The Stencil preset ships a loose testRegex that also
    * matched `charts/engine/hit-test.ts` (a SOURCE file) and
-   * `md-accordion/test-utils/axe-spec.ts` (a helper), reporting both as suites
+   * `awc-accordion/test-utils/axe-spec.ts` (a helper), reporting both as suites
    * that "must contain at least one test" — two phantom failures in every run.
    */
   testRegex: '\\.spec\\.(ts|tsx)$',
@@ -46,7 +46,7 @@ module.exports = {
   workerIdleMemoryLimit: '500MB',
   /**
    * Several suites wait on real animation durations (panel close 250ms, bloom
-   * 500ms). Alone md-date-picker takes 96s; sharing two workers it takes 184s,
+   * 500ms). Alone awc-date-picker takes 96s; sharing two workers it takes 184s,
    * and at jest's 5s default the slowest of those waits starts timing out from
    * contention alone. Raised so a timeout means "hung", not "busy machine".
    */

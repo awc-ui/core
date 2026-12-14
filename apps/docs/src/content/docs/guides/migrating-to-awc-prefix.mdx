@@ -1,0 +1,219 @@
+---
+title: Migrating to awc-* tags
+description: Core's custom elements are now awc-* instead of md-*. Every tag, selector and tag-based import changes at once, with no aliases.
+sidebar:
+  order: 5
+---
+
+Every public Core element is renamed from `md-*` to `awc-*` with the same
+suffix: `<md-button>` is now `<awc-button>`. This is a **breaking change with
+no compatibility layer**. Core registers no `md-*` aliases, ships no opt-in
+flag and no deprecation period. Markup, CSS selectors, DOM queries and
+tag-based imports that still say `md-*` stop matching as soon as you upgrade,
+so migrate them all in the same change as the version bump.
+
+Leaving the `md-*` namespace also means Core no longer competes for names
+with other Material libraries. An element such as Material Web's
+`md-text-field` can now be registered on the same page.
+
+## What changes
+
+- **Tag names.** All 84 elements in the table below.
+- **CSS and DOM selectors.** `awc-button`, `awc-button:not(.hydrated)`,
+  `querySelector('awc-select')`, `element.localName === 'awc-tab'`,
+  `tagName === 'AWC-TAB'`.
+- **Tag-based entry points.** `@awc-ui/core/components/md-button.js` is now
+  `@awc-ui/core/components/awc-button.js` (same for `components-csr/`). The
+  class each entry exports is named after the tag, so it is now `AwcButton`.
+- **Generated TypeScript names derived from the tag.** `HTMLMdButtonElement` is
+  now `HTMLAwcButtonElement`, `MdButtonCustomEvent` is `AwcButtonCustomEvent`,
+  `Components.MdButton` is `Components.AwcButton` and `JSX.MdButton` is
+  `JSX.AwcButton`. Keys of `HTMLElementTagNameMap` and `JSX.IntrinsicElements`
+  are the new tags.
+- **Stencil scoped classes.** `sc-md-*` is now `sc-awc-*`.
+
+## What does not change
+
+- **Wrapper component names.** React, Angular, Vue and Blazor keep `MdButton`,
+  `MdTextField` and the rest. The Angular selector they render is the new tag
+  (`<awc-button>`).
+- **Events.** `mdInput`, `mdChange`, `mdClick`, … and their kebab-case listener
+  spellings such as Vue's `@md-select` keep their names.
+- **CSS custom properties and tokens.** `--md-sys-*` and component hooks such as
+  `--md-button-container-color` are unchanged.
+- **Internal host classes.** Core still adds `md-button`, `md-button--filled`,
+  … to the host. Selectors like `.md-button--filled` keep working, but prefer
+  attributes or `::part()` in new code.
+- **Payload types.** Hand-written types such as `MdButtonClickDetail` and
+  `MdChartSeries` keep their names.
+
+## Examples
+
+### Markup
+
+```html
+<!-- Before -->
+<md-text-field label="Email" name="email"></md-text-field>
+<md-button type="submit" variant="filled">Send</md-button>
+
+<!-- After -->
+<awc-text-field label="Email" name="email"></awc-text-field>
+<awc-button type="submit" variant="filled">Send</awc-button>
+```
+
+### Selectors and DOM queries
+
+```css
+/* Before */
+md-button:not(.hydrated) { visibility: hidden; }
+md-card md-list-item { padding-inline: 8px; }
+
+/* After */
+awc-button:not(.hydrated) { visibility: hidden; }
+awc-card awc-list-item { padding-inline: 8px; }
+```
+
+```ts
+// Before
+const field = document.querySelector<HTMLMdTextFieldElement>('md-text-field');
+if (el.tagName === 'MD-BUTTON') { /* … */ }
+
+// After
+const field = document.querySelector<HTMLAwcTextFieldElement>('awc-text-field');
+if (el.tagName === 'AWC-BUTTON') { /* … */ }
+```
+
+### Imports
+
+```ts
+// Before
+import { defineCustomElement } from '@awc-ui/core/components/md-button.js';
+import type { MdButtonCustomEvent, MdButtonClickDetail } from '@awc-ui/core';
+
+// After
+import { defineCustomElement } from '@awc-ui/core/components/awc-button.js';
+import type { AwcButtonCustomEvent, MdButtonClickDetail } from '@awc-ui/core';
+```
+
+Wrapper imports are unchanged:
+
+```tsx
+import { MdButton } from '@awc-ui/react'; // renders <awc-button>
+```
+
+### Framework compiler options
+
+```ts
+// Vue / Nuxt: before
+isCustomElement: (tag) => tag.startsWith('md-'),
+// after
+isCustomElement: (tag) => tag.startsWith('awc-'),
+```
+
+If your app has its own components whose names start with `awc-`, list
+the Core tags explicitly instead of matching the prefix. Otherwise Vue
+treats your components as custom elements.
+
+Angular applications that use the `awc` component selector prefix must not
+declare a local selector equal to a Core tag (`awc-avatar`, `awc-app-bar`,
+`awc-breadcrumbs`, `awc-snackbar`, `awc-sparkline`, …). Rename those local
+components before upgrading.
+
+## Finding what to change
+
+Search your sources for the `md-` prefix followed by one of the suffixes
+below. A plain `md-` search also finds tokens (`--md-sys-*`), internal classes
+(`.md-button--filled`) and kebab-case event names. Those stay as they are.
+
+```bash
+grep -rnE '(^|[^-.@a-z])md-(button|text-field|select|…)([^a-z-]|$)' src/
+```
+
+## All 84 renamed tags
+
+| Before | After |
+|---|---|
+| `md-accordion` | `awc-accordion` |
+| `md-accordion-item` | `awc-accordion-item` |
+| `md-app-bar` | `awc-app-bar` |
+| `md-area-chart` | `awc-area-chart` |
+| `md-autocomplete` | `awc-autocomplete` |
+| `md-avatar` | `awc-avatar` |
+| `md-badge` | `awc-badge` |
+| `md-bar-chart` | `awc-bar-chart` |
+| `md-bottom-sheet` | `awc-bottom-sheet` |
+| `md-breadcrumb-item` | `awc-breadcrumb-item` |
+| `md-breadcrumbs` | `awc-breadcrumbs` |
+| `md-button` | `awc-button` |
+| `md-button-group` | `awc-button-group` |
+| `md-card` | `awc-card` |
+| `md-chart-series` | `awc-chart-series` |
+| `md-checkbox` | `awc-checkbox` |
+| `md-chip` | `awc-chip` |
+| `md-color-picker` | `awc-color-picker` |
+| `md-date-picker` | `awc-date-picker` |
+| `md-dialog` | `awc-dialog` |
+| `md-divider` | `awc-divider` |
+| `md-fab` | `awc-fab` |
+| `md-fab-menu` | `awc-fab-menu` |
+| `md-fab-menu-item` | `awc-fab-menu-item` |
+| `md-icon-button` | `awc-icon-button` |
+| `md-line-chart` | `awc-line-chart` |
+| `md-list` | `awc-list` |
+| `md-list-item` | `awc-list-item` |
+| `md-loading-indicator` | `awc-loading-indicator` |
+| `md-menu` | `awc-menu` |
+| `md-menu-item` | `awc-menu-item` |
+| `md-menu-item-group` | `awc-menu-item-group` |
+| `md-meter` | `awc-meter` |
+| `md-multi-select` | `awc-multi-select` |
+| `md-navigation-bar` | `awc-navigation-bar` |
+| `md-navigation-rail` | `awc-navigation-rail` |
+| `md-navigation-rail-tab` | `awc-navigation-rail-tab` |
+| `md-navigation-tab` | `awc-navigation-tab` |
+| `md-number-field` | `awc-number-field` |
+| `md-organization-chart` | `awc-organization-chart` |
+| `md-otp-field` | `awc-otp-field` |
+| `md-pie-chart` | `awc-pie-chart` |
+| `md-pie-slice` | `awc-pie-slice` |
+| `md-progress-indicator` | `awc-progress-indicator` |
+| `md-radio` | `awc-radio` |
+| `md-rating` | `awc-rating` |
+| `md-ripple` | `awc-ripple` |
+| `md-search` | `awc-search` |
+| `md-segmented-button` | `awc-segmented-button` |
+| `md-segmented-button-set` | `awc-segmented-button-set` |
+| `md-select` | `awc-select` |
+| `md-select-option` | `awc-select-option` |
+| `md-side-sheet` | `awc-side-sheet` |
+| `md-skeleton` | `awc-skeleton` |
+| `md-slider` | `awc-slider` |
+| `md-snackbar` | `awc-snackbar` |
+| `md-sparkline` | `awc-sparkline` |
+| `md-sparkline-point` | `awc-sparkline-point` |
+| `md-split-button` | `awc-split-button` |
+| `md-status-dot` | `awc-status-dot` |
+| `md-step` | `awc-step` |
+| `md-stepper` | `awc-stepper` |
+| `md-sub-menu-item` | `awc-sub-menu-item` |
+| `md-switch` | `awc-switch` |
+| `md-tab` | `awc-tab` |
+| `md-tab-panel` | `awc-tab-panel` |
+| `md-tab-panels` | `awc-tab-panels` |
+| `md-table` | `awc-table` |
+| `md-table-body` | `awc-table-body` |
+| `md-table-cell` | `awc-table-cell` |
+| `md-table-container` | `awc-table-container` |
+| `md-table-expand-toggle` | `awc-table-expand-toggle` |
+| `md-table-foot` | `awc-table-foot` |
+| `md-table-head` | `awc-table-head` |
+| `md-table-pagination` | `awc-table-pagination` |
+| `md-table-row` | `awc-table-row` |
+| `md-table-sort-label` | `awc-table-sort-label` |
+| `md-table-toolbar` | `awc-table-toolbar` |
+| `md-tabs` | `awc-tabs` |
+| `md-text-field` | `awc-text-field` |
+| `md-time-picker` | `awc-time-picker` |
+| `md-toolbar` | `awc-toolbar` |
+| `md-tooltip` | `awc-tooltip` |
+| `md-transfer-list` | `awc-transfer-list` |

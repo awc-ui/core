@@ -1,5 +1,5 @@
 {
-  "tag": "md-organization-chart",
+  "tag": "awc-organization-chart",
   "title": "Organization Chart",
   "slug": "organization-chart",
   "category": "Data Display",
@@ -103,7 +103,7 @@
     },
     {
       "name": "avatar",
-      "description": "The md-avatar"
+      "description": "The awc-avatar"
     },
     {
       "name": "name",
@@ -140,10 +140,10 @@
   ],
   "cssCustomProps": [],
   "dependencies": [
-    "md-ripple",
-    "md-avatar",
-    "md-tooltip",
-    "md-icon-button"
+    "awc-ripple",
+    "awc-avatar",
+    "awc-tooltip",
+    "awc-icon-button"
   ],
   "dataTypes": [],
   "callableProps": [],

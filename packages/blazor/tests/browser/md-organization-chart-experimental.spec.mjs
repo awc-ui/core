@@ -3,7 +3,7 @@ import { engines, scenario } from './scenario.mjs';
 import { encodeSsrAttributes } from '../../../core/ssr/attributes.mjs';
 
 const path = '/md-organization-chart-experimental';
-const host = page => page.locator('awc-shell[data-awc-kind="md-organization-chart"] > md-organization-chart');
+const host = page => page.locator('awc-shell[data-awc-kind="awc-organization-chart"] > awc-organization-chart');
 const node = (page, id) => host(page).locator('[role="treeitem"][data-id="' + id + '"]');
 const button = (page, text) => page.getByRole('button', { name: text, exact: true });
 
@@ -15,7 +15,7 @@ function withChart(title, run) {
     try {
       await page.goto(path);
       await expect(page.getByTestId('runtime')).toHaveText('Server');
-      await expect(page.locator('awc-shell[data-awc-kind="md-organization-chart"]')).toHaveAttribute('data-awc-ready', /attached/);
+      await expect(page.locator('awc-shell[data-awc-kind="awc-organization-chart"]')).toHaveAttribute('data-awc-ready', /attached/);
       await run(page);
       expect(faults).toEqual([]);
     } finally { await page.close(); }
@@ -102,14 +102,14 @@ withChart('An ordered update retains nodes and repairs focus after removal and c
 
 withChart('Core reads escaped SSR JSON node attributes without creating markup', async page => {
   const name = '<button id="native-injected">Quoted & named</button>';
-  const { attributes } = encodeSsrAttributes('md-organization-chart', {
+  const { attributes } = encodeSsrAttributes('awc-organization-chart', {
     label: 'Core SSR encoding',
     nodes: [{ id: 'ssr-root', name, children: [{ id: 'ssr-child', name: 'Native child' }] }],
   }, { label: 'label', nodes: 'nodes' });
   await page.evaluate(attributes => {
     const container = document.createElement('div');
     container.id = 'ssr-chart-probe';
-    container.innerHTML = '<md-organization-chart' + attributes + '></md-organization-chart>';
+    container.innerHTML = '<awc-organization-chart' + attributes + '></awc-organization-chart>';
     document.body.append(container);
   }, attributes);
   const tree = page.getByRole('tree', { name: 'Core SSR encoding' });
@@ -120,7 +120,7 @@ withChart('Core reads escaped SSR JSON node attributes without creating markup',
 
 scenario('Organization chart exposes Retry after its Core module fails', engines, async ({ browser }, testInfo) => {
   const page = await browser.newPage({ baseURL: testInfo.project.use.baseURL, reducedMotion: 'reduce' });
-  const entry = /\/core\/components\/md-organization-chart(?:[.][^/.]+)?[.]js$/;
+  const entry = /\/core\/components\/awc-organization-chart(?:[.][^/.]+)?[.]js$/;
   try {
     let rejected = 0;
     await page.route(entry, route => {
@@ -128,7 +128,7 @@ scenario('Organization chart exposes Retry after its Core module fails', engines
       return route.fulfill({ status: 404, contentType: 'text/javascript', body: '' });
     });
     await page.goto(path);
-    const shell = page.locator('awc-shell[data-awc-kind="md-organization-chart"]');
+    const shell = page.locator('awc-shell[data-awc-kind="awc-organization-chart"]');
     const notice = shell.getByRole('alert');
     await expect(notice).toContainText('Could not load');
     expect(rejected).toBeGreaterThan(0);

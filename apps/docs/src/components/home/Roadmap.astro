@@ -22,7 +22,7 @@ const next = [
         <div class="section-tag"><Icon name="route"/>Roadmap</div>
         <h2 id="roadmap-title">What’s next for AWC UI</h2>
       </div>
-      <md-button variant="text" class="text-link" href="https://github.com/awc-ui/core/issues">Discuss on GitHub<span slot="trailing-icon"><Icon name="north_east"/></span></md-button>
+      <awc-button variant="text" class="text-link" href="https://github.com/awc-ui/core/issues">Discuss on GitHub<span slot="trailing-icon"><Icon name="north_east"/></span></awc-button>
     </div>
     <div class="milestones">
       <div class="building">
@@ -30,18 +30,18 @@ const next = [
         <ul>
           {active.map(({title, icon}) =>
             <li><span class="tile-icon"><Icon name={icon} size={22}/></span>{title}
-              <md-badge class="tier" value="Paid"></md-badge><md-status-dot inline state="online" size="small" aria-hidden="true"></md-status-dot>
+              <awc-badge class="tier" value="Paid"></awc-badge><awc-status-dot inline state="online" size="small" aria-hidden="true"></awc-status-dot>
             </li>
           )}
         </ul>
-        <md-button variant="text" class="text-link" href="#waitlist">Grid-Pro waitlist<span slot="trailing-icon"><Icon name="arrow_forward"/></span></md-button>
+        <awc-button variant="text" class="text-link" href="#waitlist">Grid-Pro waitlist<span slot="trailing-icon"><Icon name="arrow_forward"/></span></awc-button>
       </div>
       <div class="upcoming">
         <h3>Next</h3>
         <ul>
           {next.map(({title, icon, paid}) =>
-            <li><Icon name={icon}/><span>{title}{icon === 'code' && <small>md-* → awc-*</small>}</span>
-              <md-badge class:list={['tier', { free: !paid }]} value={paid ? 'Paid' : 'Free'}></md-badge>
+            <li><Icon name={icon}/><span>{title}{icon === 'code' && <small>awc-* → awc-*</small>}</span>
+              <awc-badge class:list={['tier', { free: !paid }]} value={paid ? 'Paid' : 'Free'}></awc-badge>
             </li>
           )}
         </ul>

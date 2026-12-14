@@ -46,7 +46,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 
-// Dedicated Compose renderer for md-rating: RatingInteraction (hover preview, click / reset, keyboard, the readonly /
+// Dedicated Compose renderer for awc-rating: RatingInteraction (hover preview, click / reset, keyboard, the readonly /
 // disabled / soft-disabled gates) drives the value and events; RatingLayout gives the row, item boxes, the clipped
 // glyph layers, the value label and the focus ring as Chrome lays them out; SliderMotion runs the hover pop and
 // state-layer transitions; a press starts the glyph-clipped ripple (420 ms).
@@ -143,7 +143,7 @@ private fun ratingKey(e: KeyEvent): String? = when (e.key) {
         }
         .focusRequester(focusRequester)
         .focusable(r.focusable)
-        .inspectAWCNode(LocalAWCInspection.current, "", "md-rating", AWCInspectionMetrics(display = "Compose Box", direction = if (r.rtl) "rtl" else "ltr"))
+        .inspectAWCNode(LocalAWCInspection.current, "", "awc-rating", AWCInspectionMetrics(display = "Compose Box", direction = if (r.rtl) "rtl" else "ltr"))
         // One node, as the Web host (role=slider; readonly role=img): the glyph ligatures ("star") stay out of its name.
         // The block captures the values it exposes (a memoized lambda reading `r` would keep stale semantics).
         .clearAndSetSemantics {

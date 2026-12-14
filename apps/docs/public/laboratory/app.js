@@ -60,7 +60,7 @@ function normalizeProperty(prop) {
 }
 function componentReference(tag) {
   if (!documentationRequests.has(tag)) {
-    const request = getJSON(`/laboratory/repo/apps/docs/src/data/components/${tag.replace(/^md-/, '')}.json`)
+    const request = getJSON(`/laboratory/repo/apps/docs/src/data/components/${tag.replace(/^awc-/, '')}.json`)
       .catch(error => { documentationRequests.delete(tag); throw error; });
     documentationRequests.set(tag, request);
   }
@@ -135,7 +135,7 @@ async function init() {
       if (state.snippetLanguage !== 'html') url.searchParams.set('technology', framework === 'swift' ? 'swiftui' : framework);
       history.replaceState(history.state, '', url);
     }
-    selectComponent(hasComponentPage(hashTag) ? hashTag : 'md-button');
+    selectComponent(hasComponentPage(hashTag) ? hashTag : 'awc-button');
     bindEvents();
     if (url.searchParams.get('tab') === 'coverage') selectStudioSection('coverage');
   } catch (error) {
@@ -150,11 +150,11 @@ function bindEvents() {
   $('#reset').addEventListener('click', () => { selectComponent(state.pageId); toast('Component reset'); });
   $('#studio-doc-tabs').addEventListener('mdTabChange', event => { if (event.target === $('#studio-doc-tabs')) selectStudioSection(docSections[event.detail.index]); });
   $('#properties-tabs').addEventListener('mdTabChange', event => { if (event.target === $('#properties-tabs')) selectPropertiesSection(['properties', 'css'][event.detail.index]); });
-  document.addEventListener('keydown', event => { if (event.key === '/' && !event.composedPath().some(element => ['INPUT', 'TEXTAREA', 'SELECT', 'MD-TEXT-FIELD', 'MD-SELECT'].includes(element?.tagName))) { event.preventDefault(); $('#search').setFocus(); } });
+  document.addEventListener('keydown', event => { if (event.key === '/' && !event.composedPath().some(element => ['INPUT', 'TEXTAREA', 'SELECT', 'AWC-TEXT-FIELD', 'AWC-SELECT'].includes(element?.tagName))) { event.preventDefault(); $('#search').setFocus(); } });
 }
 async function toast(message) {
   const generation = state.toastGeneration = (state.toastGeneration || 0) + 1;
-  await customElements.whenDefined('md-snackbar');
+  await customElements.whenDefined('awc-snackbar');
   if (generation !== state.toastGeneration) return;
   const snackbar = $('#toast');
   // show() only changes open; close first so repeated messages restart the
@@ -186,7 +186,7 @@ function selectComponent(pageId) {
   state.chartRecipe = page ? chartRecipe(page) : undefined;
   state.selected = component; state.events = []; state.props = {}; state.editedTag = tag; state.editedProps = {};
   state.buttonGroupChildren = recipeButtonGroupChildren(component); state.buttonGroupSelection = state.buttonGroupChildren.map(child => child.selected);
-  state.segmentedContext = tag === 'md-segmented-button' ? defaultSegmentedContext() : undefined;
+  state.segmentedContext = tag === 'awc-segmented-button' ? defaultSegmentedContext() : undefined;
   state.segmentedStandaloneProperties = undefined; state.segmentedSetSelection = undefined;
   state.meterThemeTokens = {};
   state.docSlotValues = {}; state.docCssValues = {}; state.buttonAppearance = {}; state.propertiesScroll = {}; $('#props-search').value = ''; $('#properties-panel').scrollTop = 0;
@@ -235,7 +235,7 @@ function renderPreview() {
         for (const [name, value] of Object.entries(state.editedProps || {})) { state.target[name] = value; if (value === undefined) delete state.props[name]; else state.props[name] = value; }
       }
       state.previewCleanup = recipe.setup?.(canvas); documentationUI.applyOverrides();
-      for (const name of new Set(['click', ...(tag === 'md-segmented-button' ? ['mdChange'] : []), ...(state.selected.events || []).map(event => event.name), ...(recipe.events || [])])) canvas.addEventListener(name, recordEvent);
+      for (const name of new Set(['click', ...(tag === 'awc-segmented-button' ? ['mdChange'] : []), ...(state.selected.events || []).map(event => event.name), ...(recipe.events || [])])) canvas.addEventListener(name, recordEvent);
       canvas.addEventListener('click', event => { if (event.composedPath().some(element => element?.tagName === 'A')) event.preventDefault(); });
     },
     onVisible: doc => {
@@ -284,25 +284,25 @@ function renderProperties() {
     const value = state.props[prop.name], id = `prop-${prop.name}`, type = prop.type || '';
     if (prop.name === 'series' && CHART_SERIES_TAGS.includes(state.selected.tag)) return renderChartSeriesEditor(state.selected.tag, value);
     if (prop.name === 'data' && CHART_DATA_TAGS.includes(state.selected.tag)) return renderChartDataEditor(state.selected.tag, state.props);
-    if (prop.name === 'labels' && state.selected.tag === 'md-sparkline' && (!Array.isArray(value) || value.length <= (state.props.data?.length || 0))) return '';
-    const parentOwned = state.selected.tag === 'md-segmented-button' && state.segmentedContext?.mode === 'set' && SEGMENTED_PARENT_PROPERTIES.includes(prop.name);
+    if (prop.name === 'labels' && state.selected.tag === 'awc-sparkline' && (!Array.isArray(value) || value.length <= (state.props.data?.length || 0))) return '';
+    const parentOwned = state.selected.tag === 'awc-segmented-button' && state.segmentedContext?.mode === 'set' && SEGMENTED_PARENT_PROPERTIES.includes(prop.name);
     const editor = parentOwned ? { kind: 'readonly', note: 'Managed by the containing set. Use Preview composition to change the set, or choose Standalone to edit this property.' } : propertyEditor(state.selected, prop, value); editors.set(prop.name, editor);
     const doc = memberDocumentation(state.selected, 'property', prop, state.platform);
     const unsupported = doc.support.status === 'unsupported';
     const attrs = `id="${id}" data-prop="${escape(prop.name)}" aria-label="${escape(prop.name)}" aria-describedby="${id}-error${editor.note || unsupported ? ` ${id}-note` : ''}" ${unsupported ? 'disabled' : ''}`;
     const label = editor.kind === 'readonly' ? `<span class="prop-label"><code>${escape(prop.name)}</code></span>` : `<label class="prop-label" for="${id}"><code>${escape(prop.name)}</code></label>`;
-    const header = `<div class="prop-heading">${label}${documentationUI.infoButton('property', prop)}${editor.kind === 'boolean' ? `<md-switch ${attrs} density="-3" ${value ? 'selected' : ''}></md-switch>` : `<span class="prop-type" title="${escape(type)}">${escape(type)}</span>`}</div>`;
+    const header = `<div class="prop-heading">${label}${documentationUI.infoButton('property', prop)}${editor.kind === 'boolean' ? `<awc-switch ${attrs} density="-3" ${value ? 'selected' : ''}></awc-switch>` : `<span class="prop-type" title="${escape(type)}">${escape(type)}</span>`}</div>`;
     let input;
     if (editor.kind === 'boolean') input = '';
     else if (editor.kind === 'readonly') input = `<code class="prop-signature" id="${id}">${escape(parentOwned ? String(value) : type)}</code>`;
     else if (editor.kind === 'literal') {
       const isSet = editor.choices.some(option => Object.is(option, value));
-      input = `<md-select ${attrs} variant="outlined" density="-3" data-literal="true" value="${escape(isSet ? encodeLiteralChoice(value) : '')}">${editor.optional || !isSet ? `<md-select-option value="" ${editor.optional ? '' : 'disabled'}>Unset</md-select-option>` : ''}${editor.choices.map(option => `<md-select-option value="${escape(encodeLiteralChoice(option))}">${escape(literalChoiceLabel(option, editor.choices))}</md-select-option>`).join('')}</md-select>`;
+      input = `<awc-select ${attrs} variant="outlined" density="-3" data-literal="true" value="${escape(isSet ? encodeLiteralChoice(value) : '')}">${editor.optional || !isSet ? `<awc-select-option value="" ${editor.optional ? '' : 'disabled'}>Unset</awc-select-option>` : ''}${editor.choices.map(option => `<awc-select-option value="${escape(encodeLiteralChoice(option))}">${escape(literalChoiceLabel(option, editor.choices))}</awc-select-option>`).join('')}</awc-select>`;
     }
-    else if (editor.kind === 'json') input = `<md-text-field ${attrs} variant="outlined" density="-3" multiline="fixed" rows="4" data-json="true" value="${escape(value === undefined ? '' : JSON.stringify(value, null, 2))}" placeholder="JSON value"></md-text-field>`;
-    else input = `<md-text-field ${attrs} variant="outlined" density="-3" type="${editor.kind === 'number' ? 'number' : 'text'}" value="${escape(value ?? '')}" placeholder="${escape(prop.default ?? '')}"></md-text-field>`;
+    else if (editor.kind === 'json') input = `<awc-text-field ${attrs} variant="outlined" density="-3" multiline="fixed" rows="4" data-json="true" value="${escape(value === undefined ? '' : JSON.stringify(value, null, 2))}" placeholder="JSON value"></awc-text-field>`;
+    else input = `<awc-text-field ${attrs} variant="outlined" density="-3" type="${editor.kind === 'number' ? 'number' : 'text'}" value="${escape(value ?? '')}" placeholder="${escape(prop.default ?? '')}"></awc-text-field>`;
     const note = unsupported ? 'Not available in this native adapter. Try it in the Web reference.' : editor.note;
-    const unset = editor.optional && ['text', 'boolean'].includes(editor.kind) ? `<md-button variant="text" size="xs" class="prop-unset" data-unset-prop="${escape(prop.name)}" aria-label="Unset ${escape(prop.name)}" ${unsupported ? 'disabled' : ''}>${value === undefined ? 'Unset · using default' : 'Unset'}</md-button>` : '';
+    const unset = editor.optional && ['text', 'boolean'].includes(editor.kind) ? `<awc-button variant="text" size="xs" class="prop-unset" data-unset-prop="${escape(prop.name)}" aria-label="Unset ${escape(prop.name)}" ${unsupported ? 'disabled' : ''}>${value === undefined ? 'Unset · using default' : 'Unset'}</awc-button>` : '';
     return `<div class="prop-control ${editor.kind}" data-search="${escape(`${prop.name} ${type} ${doc.description}`.toLowerCase())}">${header}${input}${note ? `<p class="prop-note" id="${id}-note">${escape(note)}</p>` : ''}${unset}<span class="prop-error" id="${id}-error" role="status" hidden></span></div>`;
   }).join('') || '<p class="prop-note">This structural component has no public properties. Explore it through its parent composition.</p>') + documentationUI.configurationControls();
   documentationUI.bindTextControl();
@@ -310,7 +310,7 @@ function renderProperties() {
     if (value === undefined) delete state.props[name]; else state.props[name] = value;
     if (state.editedTag !== state.selected.tag) { state.editedTag = state.selected.tag; state.editedProps = {}; }
     state.editedProps[name] = value;
-    if (state.selected.tag === 'md-segmented-button' && state.segmentedContext?.mode === 'set' && name === 'selected') {
+    if (state.selected.tag === 'awc-segmented-button' && state.segmentedContext?.mode === 'set' && name === 'selected') {
       state.segmentedContext = { ...state.segmentedContext, selection: [value === true, ...state.segmentedContext.selection.slice(1)] };
       documentationUI.syncSegmentedSelection();
     }
@@ -322,10 +322,10 @@ function renderProperties() {
   };
   $('#props-controls').querySelectorAll('[data-unset-prop]').forEach(button => button.addEventListener('click', () => {
     const name = button.dataset.unsetProp, input = document.getElementById(`prop-${name}`);
-    if (input.tagName === 'MD-SWITCH') input.selected = false; else input.value = '';
+    if (input.tagName === 'AWC-SWITCH') input.selected = false; else input.value = '';
     applyValue(name, undefined);
   }));
-  $('#props-controls').querySelectorAll('[data-prop]').forEach(input => input.addEventListener(['MD-SWITCH', 'MD-SELECT'].includes(input.tagName) ? 'mdChange' : 'mdInput', event => {
+  $('#props-controls').querySelectorAll('[data-prop]').forEach(input => input.addEventListener(['AWC-SWITCH', 'AWC-SELECT'].includes(input.tagName) ? 'mdChange' : 'mdInput', event => {
     if (event.target !== input) return;
     let value;
     const error = document.getElementById(`${input.id}-error`);
@@ -350,7 +350,7 @@ function renderProperties() {
   const replacement = focusedId && document.getElementById(focusedId);
   if (replacement && !replacement.disabled) {
     if (draft && (replacement.dataset.prop || replacement.dataset.seriesField || replacement.dataset.chartDataField)) {
-      if (replacement.tagName === 'MD-SWITCH') replacement.selected = draft.checked; else replacement.value = draft.value;
+      if (replacement.tagName === 'AWC-SWITCH') replacement.selected = draft.checked; else replacement.value = draft.value;
       if (draft.invalid === 'true') { replacement.setAttribute('aria-invalid', 'true'); const error = document.getElementById(`${focusedId}-error`); error.textContent = draft.error; error.hidden = false; }
     }
     if (replacement.setFocus) void replacement.setFocus().then(async () => { const inner = await replacement.getInputElement?.(); if (selection && inner?.setSelectionRange) inner.setSelectionRange(...selection); });
@@ -363,7 +363,7 @@ function selectPropertiesSection(section) {
   const panel = $('#properties-panel');
   state.propertiesScroll[state.propertiesSection] = panel.scrollTop;
   state.propertiesSection = section;
-  for (const tooltip of $('.props-panel').querySelectorAll('md-tooltip[open]')) tooltip.open = false;
+  for (const tooltip of $('.props-panel').querySelectorAll('awc-tooltip[open]')) tooltip.open = false;
   $('#properties-tabs').activeTabIndex = section === 'css' ? 1 : 0;
   $('#properties-tabpanel').hidden = section !== 'properties';
   $('#css-variables-tabpanel').hidden = section !== 'css';
@@ -373,22 +373,22 @@ function syncReferenceState() {
   if (!state.target) return;
   const navigationChanges = [...setNavigationState(state, state.target), ...setInputState(state, state.target)];
   setContainmentState(state, { selected: state.target.selected, expanded: state.target.expanded });
-  if (state.selected?.tag === 'md-split-button') updateSplitButtonChecked(state, state.target.trailingChecked);
-  if (state.selected?.tag === 'md-fab-menu') setFabMenuOpen(state, state.target.open);
-  if (state.selected?.tag === 'md-button-group' && updateButtonGroupSelection(state, [...state.target.querySelectorAll('md-button,md-icon-button')].map(child => child.selected === true))) documentationUI.syncGroupSelection();
-  if (state.selected?.tag === 'md-segmented-button' && state.segmentedContext?.mode === 'set') {
-    const set = state.target.closest('md-segmented-button-set');
-    if (set && updateSegmentedSelection(state, [...set.querySelectorAll('md-segmented-button')].map(child => child.selected === true))) documentationUI.syncSegmentedSelection();
+  if (state.selected?.tag === 'awc-split-button') updateSplitButtonChecked(state, state.target.trailingChecked);
+  if (state.selected?.tag === 'awc-fab-menu') setFabMenuOpen(state, state.target.open);
+  if (state.selected?.tag === 'awc-button-group' && updateButtonGroupSelection(state, [...state.target.querySelectorAll('awc-button,awc-icon-button')].map(child => child.selected === true))) documentationUI.syncGroupSelection();
+  if (state.selected?.tag === 'awc-segmented-button' && state.segmentedContext?.mode === 'set') {
+    const set = state.target.closest('awc-segmented-button-set');
+    if (set && updateSegmentedSelection(state, [...set.querySelectorAll('awc-segmented-button')].map(child => child.selected === true))) documentationUI.syncSegmentedSelection();
   }
-  for (const name of ['value', 'checked', 'selected', 'trailingChecked', 'expanded', 'open', 'activeTabIndex', 'activeIndex', ...navigationChanges, ...(state.selected?.tag === 'md-table' ? ['sortBy', 'sortOrder', 'rowOffset', 'rowCount'] : []), ...(state.selected?.tag === 'md-organization-chart' ? ['selectedIds'] : [])]) {
+  for (const name of ['value', 'checked', 'selected', 'trailingChecked', 'expanded', 'open', 'activeTabIndex', 'activeIndex', ...navigationChanges, ...(state.selected?.tag === 'awc-table' ? ['sortBy', 'sortOrder', 'rowOffset', 'rowCount'] : []), ...(state.selected?.tag === 'awc-organization-chart' ? ['selectedIds'] : [])]) {
     const input = document.getElementById(`prop-${name}`);
     if (!input || input === document.activeElement || state.target[name] === undefined) continue;
     const value = state.target[name];
     state.props[name] = value;
-    if (['md-table', 'md-organization-chart'].includes(state.selected?.tag)) state.editedProps[name] = structuredClone(value);
+    if (['awc-table', 'awc-organization-chart'].includes(state.selected?.tag)) state.editedProps[name] = structuredClone(value);
     if (name === 'selected') setButtonSelection(state, value);
     if (input.dataset.literal) input.value = encodeLiteralChoice(value);
-    else if (input.tagName === 'MD-SWITCH') input.selected = Boolean(value);
+    else if (input.tagName === 'AWC-SWITCH') input.selected = Boolean(value);
     else if (input.dataset.json) input.value = JSON.stringify(value, null, 2);
     else input.value = value ?? '';
   }
@@ -429,7 +429,7 @@ function selectStudioSection(section) {
 }
 function renderEvents() {
   const root = $('#inspector-content');
-  root.innerHTML = `<div class="event-toolbar"><span>Component events · latest 100</span><md-button id="clear-events" variant="text" size="xs">Clear</md-button></div>${state.events.length ? `<div class="event-log">${state.events.map(event => `<div class="event-row"><time>${event.time}</time><div><code>${escape(event.name)}</code><small class="event-origin">${escape(event.origin || 'Web reference')}</small></div><pre>${escape(JSON.stringify(event.detail))}</pre></div>`).join('')}</div>` : '<p class="empty-state">Interact with the Web preview to see emitted events.</p>'}`;
+  root.innerHTML = `<div class="event-toolbar"><span>Component events · latest 100</span><awc-button id="clear-events" variant="text" size="xs">Clear</awc-button></div>${state.events.length ? `<div class="event-log">${state.events.map(event => `<div class="event-row"><time>${event.time}</time><div><code>${escape(event.name)}</code><small class="event-origin">${escape(event.origin || 'Web reference')}</small></div><pre>${escape(JSON.stringify(event.detail))}</pre></div>`).join('')}</div>` : '<p class="empty-state">Interact with the Web preview to see emitted events.</p>'}`;
   $('#clear-events').addEventListener('mdClick', () => { state.events = []; text('#event-count', '0'); renderEvents(); });
 }
 void init();

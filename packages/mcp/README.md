@@ -105,7 +105,7 @@ unreleased changes. Use the published package for a released Core version.
 | Tool | Purpose |
 | --- | --- |
 | `search_components` | Search tags, summaries and manual text; ranked results with `limit`, `offset` and `nextOffset`. Empty query lists components. |
-| `get_component` | Read `manual`, structured `api`, or `both` for an exact `md-*` tag. |
+| `get_component` | Read `manual`, structured `api`, or `both` for an exact `awc-*` tag. |
 | `list_guides` | Discover framework, SSR, build, token and accessibility guide IDs. |
 | `get_guide` | Read a guide by its advertised ID. |
 

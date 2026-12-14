@@ -2,8 +2,8 @@
   One placeholder bar with a corner of its own.
 
   A single `border-radius` for everything would be wrong in both directions:
-  measured off the real holdings filter bar, `md-search` is a 9999px pill, an
-  outlined text field is 4px, `md-chip` is 8px and `md-split-button` is 20px.
+  measured off the real holdings filter bar, `awc-search` is a 9999px pill, an
+  outlined text field is 4px, `awc-chip` is 8px and `awc-split-button` is 20px.
 
   `flex` is how a bar takes the SAME share of a `.row` its control does — the
   fields in that bar are laid out by `flex: 1 1 260px` and friends, and a

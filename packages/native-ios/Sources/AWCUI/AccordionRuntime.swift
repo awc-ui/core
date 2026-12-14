@@ -72,14 +72,14 @@ extension AWCNativeAccordionItemState {
     init(node: AWCNode) {
         self.node = node; state = .init(configuration: .init(properties: node.properties))
         state.emit = { [weak self] name, detail in self?.emitParent(name, detail) }
-        for child in node.children(inSlot: nil) where child.tag == "md-accordion-item" { items[child.id] = makeItem(child) }
+        for child in node.children(inSlot: nil) where child.tag == "awc-accordion-item" { items[child.id] = makeItem(child) }
         state.prepareForFirstRender(directItems(node))
     }
     private func makeItem(_ node: AWCNode) -> AWCNativeAccordionItemState {
         let item = AWCNativeAccordionItemState(node: node)
         item.emit = { [weak self, weak item] name, detail in
             guard let self, let item else { return false }
-            let event = AWCEvent(name: name, tag: "md-accordion-item", nodeID: item.id, detail: detail)
+            let event = AWCEvent(name: name, tag: "awc-accordion-item", nodeID: item.id, detail: detail)
             guard ready else { return false }
             observe(AWCEventDispatcher.dispatch(event, through: childDispatcher, cancelable: true, targetListeners: listeners).observedEvent)
             return false // Coordination already ran at the owning bubble scope.
@@ -87,10 +87,10 @@ extension AWCNativeAccordionItemState {
         return item
     }
     private func directItems(_ node: AWCNode) -> [AWCNativeAccordionItemState] {
-        node.children(inSlot: nil).filter { $0.tag == "md-accordion-item" }.compactMap { items[$0.id] }
+        node.children(inSlot: nil).filter { $0.tag == "awc-accordion-item" }.compactMap { items[$0.id] }
     }
     private func emitParent(_ name: String, _ detail: AWCValue) {
-        let event = AWCEvent(name: name, tag: "md-accordion", nodeID: node.id, detail: detail)
+        let event = AWCEvent(name: name, tag: "awc-accordion", nodeID: node.id, detail: detail)
         guard ready else { return }
         observe(AWCEventDispatcher.dispatch(event, through: dispatcher, cancelable: true, targetListeners: listeners).observedEvent)
     }
@@ -111,14 +111,14 @@ extension AWCNativeAccordionItemState {
     func update(_ next: AWCNode) {
         let previous = node
         let oldByID = Dictionary(previous.children.map { ($0.id, $0) }, uniquingKeysWith: { _, next in next })
-        let direct = next.children(inSlot: nil).filter { $0.tag == "md-accordion-item" }
+        let direct = next.children(inSlot: nil).filter { $0.tag == "awc-accordion-item" }
         for child in direct where items[child.id] == nil { items[child.id] = makeItem(child) }
         node = next
         state.update(.init(properties: next.properties))
         for child in direct {
             if let old = oldByID[child.id] { items[child.id]?.applyProperties(child.properties, previous: old.properties) }
         }
-        let oldIDs = previous.children(inSlot: nil).filter { $0.tag == "md-accordion-item" }.map(\.id)
+        let oldIDs = previous.children(inSlot: nil).filter { $0.tag == "awc-accordion-item" }.map(\.id)
         if oldIDs != direct.map(\.id) { state.synchronize(directItems(next)) }
         items = items.filter { entry in direct.contains { $0.id == entry.key } }
     }
@@ -127,7 +127,7 @@ extension AWCNativeAccordionItemState {
         let byID = Dictionary(children.map { ($0.id, $0) }, uniquingKeysWith: { _, next in next })
         var index = 0
         return children.map { child in
-            guard child.tag == "md-accordion-item", state.items.indices.contains(index) else { return child }
+            guard child.tag == "awc-accordion-item", state.items.indices.contains(index) else { return child }
             defer { index += 1 }; return byID[state.items[index].id] ?? child
         }
     }

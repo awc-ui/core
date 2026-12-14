@@ -211,7 +211,7 @@ test("Generate: the Razor controls, prerender requests and metadata match a fres
   assert.deepEqual(generate({ root, check: true }), { problems: [], stale: [], written: [], removed: [] });
 });
 
-for (const tag of ["md-area-chart", "md-bar-chart"]) {
+for (const [tag, wrapper] of [["awc-area-chart", "MdAreaChart"], ["awc-bar-chart", "MdBarChart"]]) {
   test(`${tag} accepts only the reviewed category-series alias and preserves legacy output`, () => {
     const metadata = JSON.parse(readFileSync(join(realRoot, METADATA_FILE), "utf8"));
     const series = metadata.components.find((each) => each.tag === tag).props.find((each) => each.name === "series");
@@ -223,7 +223,7 @@ for (const tag of ["md-area-chart", "md-bar-chart"]) {
       components: { [`${target}.json`]: { mode: "shell", base: "MdComponentBase", prerender: false } },
       registry,
     });
-    const path = `${GENERATED_DIRECTORY}/${pascal(tag)}.g.cs`;
+    const path = `${GENERATED_DIRECTORY}/${wrapper}.g.cs`;
     const cs = output(buildSeries(), path);
     assert.match(cs, /public global::System.Collections.Generic.IReadOnlyList<global::Awc.Blazor.Components.MdChartSeries> Series \{ get; set; \} = \[\];/);
     assert.ok(cs.includes('json.WriteString("series", global::Awc.Blazor.Internal.Components.ChartDataWire.WriteCategorySeries(Series));'));
@@ -237,7 +237,7 @@ for (const tag of ["md-area-chart", "md-bar-chart"]) {
     ]) {
       assertReports(buildSeries(changes), "AWC4001", `${tag}.${changes.name ?? "series"}`, /outside the mapping rules/);
     }
-    assertReports(buildSeries({}, "md-line-chart"), "AWC4001", "md-line-chart.series", /outside the mapping rules/);
+    assertReports(buildSeries({}, "awc-line-chart"), "AWC4001", "awc-line-chart.series", /outside the mapping rules/);
   });
 }
 
@@ -247,12 +247,12 @@ test("the binding seed is valid against the metadata and covers Angular's access
   const result = buildFromDocuments({ metadata, binding, helpers: { components: [] }, components: {}, registry });
   assert.deepEqual(result.problems.map((problem) => problem.text), []);
   assert.deepEqual(Object.keys(binding.bindings).sort(), [
-    "md-accordion", "md-autocomplete", "md-checkbox", "md-color-picker", "md-date-picker", "md-multi-select", "md-number-field", "md-otp-field",
-    "md-radio", "md-rating", "md-search", "md-segmented-button-set", "md-select", "md-slider", "md-stepper", "md-switch", "md-tabs", "md-text-field", "md-time-picker", "md-transfer-list",
+    "awc-accordion", "awc-autocomplete", "awc-checkbox", "awc-color-picker", "awc-date-picker", "awc-multi-select", "awc-number-field", "awc-otp-field",
+    "awc-radio", "awc-rating", "awc-search", "awc-segmented-button-set", "awc-select", "awc-slider", "awc-stepper", "awc-switch", "awc-tabs", "awc-text-field", "awc-time-picker", "awc-transfer-list",
   ]);
-  assert.deepEqual(binding.bindings["md-switch"], { property: "selected", event: "mdChange", source: "angular switch-value-accessor.ts" });
-  assert.deepEqual(binding.bindings["md-radio"].property, "checked");
-  assert.deepEqual(binding.bindings["md-text-field"], { property: "value", event: "mdInput", source: "stencil.config.ts valueAccessorConfigs type text" });
+  assert.deepEqual(binding.bindings["awc-switch"], { property: "selected", event: "mdChange", source: "angular switch-value-accessor.ts" });
+  assert.deepEqual(binding.bindings["awc-radio"].property, "checked");
+  assert.deepEqual(binding.bindings["awc-text-field"], { property: "value", event: "mdInput", source: "stencil.config.ts valueAccessorConfigs type text" });
 });
 
 test("the committed MdTextField.g.cs carries the do-not-edit header, the base clause, and the immutable list", () => {
@@ -269,7 +269,7 @@ test("the committed MdTextField.g.cs carries the do-not-edit header, the base cl
 test("MdAvatar projects every supported property and both image notifications", () => {
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   assert.deepEqual(result.problems, []);
-  const avatar = result.kinds.find(({ tag }) => tag === "md-avatar");
+  const avatar = result.kinds.find(({ tag }) => tag === "awc-avatar");
   assert.equal(avatar.support, "server-prerender");
   assert.equal(avatar.experimental, undefined);
   assert.deepEqual(avatar.reserved.declarations, ["--_avatar-size-from-prop"]);
@@ -292,7 +292,7 @@ test("MdAvatar projects every supported property and both image notifications", 
 test("MdBadge projects the six Core properties and defers the icon slot", () => {
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   assert.deepEqual(result.problems, []);
-  const badge = result.kinds.find(({ tag }) => tag === "md-badge");
+  const badge = result.kinds.find(({ tag }) => tag === "awc-badge");
   assert.equal(badge.support, "server-prerender");
   assert.equal(badge.experimental, undefined);
   assert.deepEqual(badge.presentation.properties.map(({ core }) => core), [
@@ -313,7 +313,7 @@ test("MdBadge projects the six Core properties and defers the icon slot", () => 
 test("MdDivider projects four Core booleans and reserves Core separator semantics", () => {
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   assert.deepEqual(result.problems, []);
-  const divider = result.kinds.find(({ tag }) => tag === "md-divider");
+  const divider = result.kinds.find(({ tag }) => tag === "awc-divider");
   assert.equal(divider.support, "server-prerender");
   assert.equal(divider.experimental, undefined);
   assert.deepEqual(divider.presentation.properties.map(({ core, mapped }) => [core, mapped.kind]), [
@@ -329,7 +329,7 @@ test("MdDivider projects four Core booleans and reserves Core separator semantic
 test("MdLoadingIndicator projects Core properties and reserves indeterminate progressbar semantics", () => {
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   assert.deepEqual(result.problems, []);
-  const indicator = result.kinds.find(({ tag }) => tag === "md-loading-indicator");
+  const indicator = result.kinds.find(({ tag }) => tag === "awc-loading-indicator");
   assert.equal(indicator.support, "server-prerender");
   assert.equal(indicator.experimental, undefined);
   assert.deepEqual(indicator.presentation.properties.map(({ core }) => core), ["density", "label", "variant"]);
@@ -348,7 +348,7 @@ test("MdLoadingIndicator projects Core properties and reserves indeterminate pro
 test("MdProgressIndicator emits the full interactive property set and parameterless completion", () => {
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   assert.deepEqual(result.problems, []);
-  const progress = result.kinds.find(({ tag }) => tag === "md-progress-indicator");
+  const progress = result.kinds.find(({ tag }) => tag === "awc-progress-indicator");
   assert.equal(progress.support, "server-prerender");
   assert.equal(progress.experimental, undefined);
   assert.deepEqual(progress.presentation.properties.map(({ core }) => core), [
@@ -367,7 +367,7 @@ test("MdProgressIndicator emits the full interactive property set and parameterl
 test("MdChip defaults to native selection and emits the managed selection proposal contract", () => {
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   assert.deepEqual(result.problems, []);
-  const chip = result.kinds.find(({ tag }) => tag === "md-chip");
+  const chip = result.kinds.find(({ tag }) => tag === "awc-chip");
   assert.equal(chip.support, "server-prerender");
   assert.equal(chip.experimental, undefined);
   assert.equal(chip.events.find(event => event.core === "mdRemove").cancel, "always");
@@ -382,7 +382,7 @@ test("MdFab emits all Core properties, a supported wrapper and a typed empty act
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   const cs = output(result, FAB);
   const ts = output(result, METADATA_TABLE);
-  const fab = result.kinds.find(({ tag }) => tag === "md-fab");
+  const fab = result.kinds.find(({ tag }) => tag === "awc-fab");
   assert.equal(fab.support, "server-prerender");
   assert.equal(fab.experimental, undefined);
   assert.doesNotMatch(cs, /Experimental/);
@@ -399,20 +399,20 @@ test("MdFab emits all Core properties, a supported wrapper and a typed empty act
   assert.match(cs, /else json.WriteNull\("extended"\);/);
   assert.deepEqual(fab.deferred.map(({ kind, core }) => [kind, core]), [["slot", "icon"], ["method", "setMenuIcon"]]);
   assert.ok(fab.deferred.every(({ reason }) => reason.length > 0));
-  assert.match(ts, /"md-fab": \{\n    mode: "shell",\n    binding: null,/);
+  assert.match(ts, /"awc-fab": \{\n    mode: "shell",\n    binding: null,/);
   assert.doesNotMatch(ts, /AWC1110/);
   assert.match(ts, /mdClick: \{ class: "command", bubbles: true, composed: true, cancel: "snapshot" \}/);
   for (const attr of ["aria-label", "aria-labelledby", "aria-disabled", "role", "tabindex"]) {
     assert.ok(fab.reserved.attributes.includes(attr), attr);
   }
   assert.deepEqual(fab.reserved.declarations, ["--_fab-label-w"]);
-  assert.ok(result.kinds.every(({ tag }) => tag !== "md-ripple"));
+  assert.ok(result.kinds.every(({ tag }) => tag !== "awc-ripple"));
 });
 
 test("MdButtonGroup emits the typed selection command and leaves accessible names to consumers", () => {
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   const cs = output(result, BUTTON_GROUP);
-  const group = result.kinds.find(({ tag }) => tag === "md-button-group");
+  const group = result.kinds.find(({ tag }) => tag === "awc-button-group");
   assert.equal(group.support, "server-prerender");
   assert.equal(group.experimental, undefined);
   assert.doesNotMatch(cs, /Experimental/);
@@ -442,7 +442,7 @@ test("experimental is an optional single diagnostic ID and is preserved verbatim
 
 test("segmented selection has one array binding and a registration-only member with parent-owned selection", () => {
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
-  const parent = result.kinds.find(({ tag }) => tag === "md-segmented-button-set");
+  const parent = result.kinds.find(({ tag }) => tag === "awc-segmented-button-set");
   assert.deepEqual(parent.binding, { property: "value", event: "mdChange", wire: "string-array" });
   assert.equal(parent.support, "server-prerender");
   assert.equal(parent.experimental, undefined);
@@ -457,9 +457,9 @@ test("segmented selection has one array binding and a registration-only member w
   assert.doesNotMatch(parentCs, /EventCallback|public string\[\]/);
   assert.match(output(result, SEGMENTED_SET_REQUEST), /public string\[\]\? Value/);
 
-  const child = result.kinds.find(({ tag }) => tag === "md-segmented-button");
+  const child = result.kinds.find(({ tag }) => tag === "awc-segmented-button");
   assert.deepEqual([child.mode, child.parent, child.discovery, child.binding, child.support],
-    ["registration-only", "md-segmented-button-set", "direct", null, "server-prerender"]);
+    ["registration-only", "awc-segmented-button-set", "direct", null, "server-prerender"]);
   const parentOwned = ["segmentDensity", "segmentIndex", "segmentMultiselect", "segmentTotal", "selected"];
   assert.deepEqual(child.properties.filter(({ parameter }) => parameter === null), parentOwned.map(core =>
     ({ core, class: "parent-owned", parameter: null })));
@@ -476,7 +476,7 @@ test("segmented selection has one array binding and a registration-only member w
 });
 
 test("the segmented child reserves AriaLabel and requires an ownership class for mutable Selected", () => {
-  const tag = "md-segmented-button";
+  const tag = "awc-segmented-button";
   const buildWithChild = (mutate) => {
     const inputs = loadInputs({ root: realRoot });
     mutate(inputs.metadata.components.find(component => component.tag === tag), inputs.overrides.components.get(tag));
@@ -487,7 +487,7 @@ test("the segmented child reserves AriaLabel and requires an ownership class for
   }), "AWC4006", "MdSegmentedButton.AriaLabel", /wrapper's accessible name/);
   assertReports(buildWithChild((_, override) => {
     override.properties.delete("selected");
-  }), "AWC4002", "md-segmented-button.selected");
+  }), "AWC4002", "awc-segmented-button.selected");
 });
 
 test("binding maps only a plain string array, with optional null or undefined", () => {
@@ -591,11 +591,11 @@ test("each emitted tag's reserved declarations match Core's inline host style wr
     const imperative = [...source.matchAll(/this\.el\.style\.(?:setProperty|removeProperty)\(['"]([A-Za-z0-9_-]+)['"]/g)]
       .map(([, name]) => name);
   // Non-frozen tables use the Core host for their height ratchet.
-    if (kind.tag === "md-table" && /const target = this\.frozenHeader[^;]+: this\.el;\s*const h [^;]+;\s*if \(h > 1\) target\.style\.minBlockSize/.test(source)) {
+    if (kind.tag === "awc-table" && /const target = this\.frozenHeader[^;]+: this\.el;\s*const h [^;]+;\s*if \(h > 1\) target\.style\.minBlockSize/.test(source)) {
       imperative.push("min-block-size");
     }
     // MdMeter composes its host styles across getters. Keep the existing audit scope for other wrappers.
-    const expected = [...new Set([...hostDeclarationsInSource(source, kind.tag === "md-meter"), ...imperative])].sort();
+    const expected = [...new Set([...hostDeclarationsInSource(source, kind.tag === "awc-meter"), ...imperative])].sort();
     assert.deepEqual([...kind.reserved.declarations].sort(), expected, kind.tag);
   }
   assert.deepEqual(hostDeclarationsInSource("<Host class={{ a: true }} style={x ? { '--a-b': `${y}px`, \"--c\": 1 } : undefined}><div style={{ '--not-host': 1 }}></div></Host>"), ["--a-b", "--c"]);
@@ -603,7 +603,9 @@ test("each emitted tag's reserved declarations match Core's inline host style wr
 
 test("each emitted tag's reserved classes match exactly what Core's reserved(token, tag) reserves", () => {
   for (const kind of emittedKinds()) {
-    for (const token of ["hydrated", kind.tag, `${kind.tag}--x`, "sc-md-x", "sc-x", "md-other", "x"]) {
+    const derived = kind.tag.replace(/^awc-/, "md-");
+    const host = { "awc-tooltip": "md-tooltip-wrapper", "awc-organization-chart": "md-org-chart" }[kind.tag] ?? derived;
+    for (const token of ["hydrated", kind.tag, derived, host, `${host}--x`, `${kind.tag}--x`, "sc-awc-x", "sc-md-x", "sc-x", "md-other", "x"]) {
       assert.equal(prefixMatch(kind.reserved.classes, token), coreReserved(token, kind.tag), `${kind.tag}: ${token}`);
     }
   }
@@ -618,13 +620,13 @@ test("hostDeclarations is emitted as reserved declarations; a non-array, a non-p
   assertTool(run((docs) => { fixture(docs).hostDeclarations = ["--x", "--x"]; }), /hostDeclarations\[1\]: "--x" is listed twice/);
 });
 
-test("the committed table lists md-text-field's reserved classes and attributes, equal to the metadata-derived sets", () => {
+test("the committed table lists awc-text-field's reserved classes and attributes, equal to the metadata-derived sets", () => {
   const metadata = JSON.parse(readFileSync(join(realRoot, METADATA_FILE), "utf8"));
-  const textField = metadata.components.find((each) => each.tag === "md-text-field");
+  const textField = metadata.components.find((each) => each.tag === "awc-text-field");
   const propAttributes = textField.props.map((each) => each.attribute).filter((name) => typeof name === "string");
   assert.ok(textField.props.some((each) => each.attribute === null), "formatter and parser have no attribute");
   const expected = {
-    classes: ["hydrated", "md-text-field", "md-text-field--*", "sc-md-*"],
+    classes: ["hydrated", "md-text-field", "md-text-field--*", "sc-awc-*"],
     attributes: [...new Set(propAttributes), "s-id", "c-id", "slot", "data-awc-*", "on*"],
     declarations: ["--md-text-field-focus-border-width", "--md-text-field-focus-inset"],
   };
@@ -642,7 +644,7 @@ test("reserved attributes are each prop attribute in metadata order, lowercased 
     component(docs).props.push(prop("caption", { attribute: null }), prop("tone", { attribute: "Tone" }), prop("slotName", { attribute: "slot" }));
   });
   assert.ok(output(result, METADATA_TABLE).includes(reservedLines({
-    classes: ["hydrated", "md-fixture", "md-fixture--*", "sc-md-*"],
+    classes: ["hydrated", "md-fixture", "md-fixture--*", "sc-awc-*"],
     attributes: ["label", "value", "tone", "slot", "s-id", "c-id", "data-awc-*", "on*"],
   })));
   assert.ok(output(run(), METADATA_TABLE).includes('      attributes: ["s-id", "c-id", "slot", "data-awc-*", "on*"],\n'));
@@ -1116,7 +1118,7 @@ test("Generate: the committed record has the bound value, then each Core-member 
   const record = readFileSync(join(realRoot, TEXT_FIELD_REQUEST), "utf8");
   assert.ok(record.startsWith(`// <auto-generated> Do not edit. Regenerate with \`${COMMAND}\`. </auto-generated>\n#nullable enable\nnamespace Awc.Blazor.Prerendering;\n`));
   assert.ok(record.includes("\npublic sealed record MdTextFieldPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest\n{\n"));
-  assert.ok(record.includes('    public override string Tag => "md-text-field";\n'));
+  assert.ok(record.includes('    public override string Tag => "awc-text-field";\n'));
   // Each member's summary identifies the parameter it copies.
   for (const line of [
     '    /// <summary>The bound <c>Value</c> as <c>MdTextField</c> shows it.</summary>\n    public string Value ',
@@ -1280,7 +1282,7 @@ test("Build, stale: a hand edit, an extra *.g.cs, or changed inputs fail --check
   assert.equal(cli(root, "--check").status, 0);
 
   // Inputs changed without regenerating.
-  const override = join(root, "generator/overrides/components/md-text-field.json");
+  const override = join(root, "generator/overrides/components/awc-text-field.json");
   writeFileSync(override, readFileSync(override, "utf8").replace('"parameter": "LeadingIcon"', '"parameter": "StartIcon"'));
   const changed = cli(root, "--check");
   assert.equal(changed.status, 1);
@@ -1305,7 +1307,7 @@ test("dotfiles and editor temp files under overrides/ are ignored; any other str
   const root = tempRoot(t);
   const overrides = join(root, "generator/overrides");
   for (const name of [".DS_Store", "binding.json~"]) writeFileSync(join(overrides, name), "x");
-  for (const name of [".DS_Store", ".md-text-field.json.swp", "md-text-field.json~", "#md-text-field.json#", "md-text-field.json.tmp"]) {
+  for (const name of [".DS_Store", ".md-text-field.json.swp", "awc-text-field.json~", "#awc-text-field.json#", "awc-text-field.json.tmp"]) {
     writeFileSync(join(overrides, "components", name), "x");
   }
   assert.equal(cli(root).status, 0, cli(root).stderr);
@@ -1330,7 +1332,7 @@ test("an unregistered diagnostic ID elsewhere in the sources does not block comp
 
 test("CLI: problems print every message and exit 1 writing nothing; an unknown argument exits 2; missing metadata names the Core build", (t) => {
   const root = tempRoot(t);
-  const override = join(root, "generator/overrides/components/md-text-field.json");
+  const override = join(root, "generator/overrides/components/awc-text-field.json");
   const document = JSON.parse(readFileSync(override, "utf8"));
   document.mode = "razor";
   delete document.events.mdChange;
@@ -1350,7 +1352,7 @@ test("CLI: problems print every message and exit 1 writing nothing; an unknown a
   writeFileSync(override, "{ not json");
   const broken = cli(root, "--check");
   assert.equal(broken.status, 1);
-  assert.match(broken.stderr, /md-text-field\.json: cannot be read as JSON/);
+  assert.match(broken.stderr, /awc-text-field\.json: cannot be read as JSON/);
 
   const bare = tempRoot(t, { metadata: false });
   const missing = cli(bare, "--check");
@@ -1382,7 +1384,7 @@ test("a Core property can use a distinct public Razor name while retaining its w
 test("MdMeter projects all passive Core properties with a scoped scalar options writer", () => {
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   assert.deepEqual(result.problems, []);
-  const meter = result.kinds.find(({ tag }) => tag === "md-meter");
+  const meter = result.kinds.find(({ tag }) => tag === "awc-meter");
   assert.equal(meter.support, "server-prerender");
   assert.equal(meter.experimental, undefined);
   assert.equal(meter.mode, "shell");
@@ -1405,7 +1407,7 @@ test("MdMeter projects all passive Core properties with a scoped scalar options 
 test("MdSkeleton projects Core properties into the typed Server shell", () => {
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   assert.deepEqual(result.problems, []);
-  const skeleton = result.kinds.find(({ tag }) => tag === "md-skeleton");
+  const skeleton = result.kinds.find(({ tag }) => tag === "awc-skeleton");
   assert.equal(skeleton.support, "server-prerender");
   assert.equal(skeleton.experimental, undefined);
   assert.equal(skeleton.mode, "shell");
@@ -1428,7 +1430,7 @@ test("MdSkeleton projects Core properties into the typed Server shell", () => {
 test("MdStatusDot projects all Core properties into the typed Server shell", () => {
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   assert.deepEqual(result.problems, []);
-  const dot = result.kinds.find(({ tag }) => tag === "md-status-dot");
+  const dot = result.kinds.find(({ tag }) => tag === "awc-status-dot");
   assert.equal(dot.support, "server-prerender");
   assert.equal(dot.experimental, undefined);
   assert.equal(dot.mode, "shell");
@@ -1451,13 +1453,13 @@ test("MdStatusDot projects all Core properties into the typed Server shell", () 
 test("MdAutocomplete emits a string commit binding and no prerender request", () => {
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   assert.deepEqual(result.problems, []);
-  const kind = result.kinds.find(({ tag }) => tag === "md-autocomplete");
+  const kind = result.kinds.find(({ tag }) => tag === "awc-autocomplete");
   assert.deepEqual(kind.binding, { property: "value", event: "mdChange", wire: "string" });
   assert.equal(kind.request, null);
   const cs = output(result, `${GENERATED_DIRECTORY}/MdAutocomplete.g.cs`);
   assert.doesNotMatch(cs, /Experimental/);
   assert.match(cs, /class MdAutocomplete : global::Awc.Blazor.Components.MdInputBase<string>/);
-  assert.match(cs, /InteractiveOnlyTag => "md-autocomplete"/);
+  assert.match(cs, /InteractiveOnlyTag => "awc-autocomplete"/);
   assert.doesNotMatch(cs, /CreatePrerenderRequest|PrerenderValue/);
   assert.equal(result.outputs.some(([path]) => path.endsWith("MdAutocompletePrerenderRequest.g.cs")), false);
   assert.deepEqual(kind.events.map(({ core, class: route, frequency }) => [core, route, frequency]), [
@@ -1485,8 +1487,8 @@ test("MdAutocomplete emits a string commit binding and no prerender request", ()
 test("the Search and OTP previews bind immediate edits and emit no prerender request", () => {
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   for (const [tag, name] of [
-    ["md-search", "MdSearch"],
-    ["md-otp-field", "MdOtpField"],
+    ["awc-search", "MdSearch"],
+    ["awc-otp-field", "MdOtpField"],
   ]) {
     const kind = result.kinds.find(each => each.tag === tag);
     assert.equal(kind.binding.event, "mdInput");
@@ -1501,11 +1503,11 @@ test("the Search and OTP previews bind immediate edits and emit no prerender req
 test("MdAppBar emits a Server Shell with the three qualified display literals", () => {
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   const cs = output(result, `${GENERATED_DIRECTORY}/MdAppBar.g.cs`);
-  const bar = result.kinds.find(({ tag }) => tag === "md-app-bar");
+  const bar = result.kinds.find(({ tag }) => tag === "awc-app-bar");
   assert.equal(bar.support, "server-prerender");
   assert.equal(bar.experimental, undefined);
   assert.equal(bar.mode, "shell");
-  assert.match(cs, /InteractiveOnlyTag => "md-app-bar"/);
+  assert.match(cs, /InteractiveOnlyTag => "awc-app-bar"/);
   assert.doesNotMatch(cs, /CreatePrerenderRequest|\bSearch\b/);
   const variant = bar.properties.find(property => property.core === "variant");
   assert.deepEqual(variant.mapped.members.map(member => member.literal), ["large", "medium", "small"]);
@@ -1516,7 +1518,7 @@ test("MdAppBar emits a Server Shell with the three qualified display literals", 
 
 
 test("MdSparkline emits only typed data, reviewed methods, and a nullable click value", () => {
-  const sparkline = emittedKinds().find(kind => kind.tag === "md-sparkline");
+  const sparkline = emittedKinds().find(kind => kind.tag === "awc-sparkline");
   assert.equal(sparkline.support, "server-prerender");
   assert.equal(sparkline.experimental, undefined);
   assert.deepEqual(sparkline.methods.map(method => [method.core, method.result]), [
@@ -1535,7 +1537,7 @@ test("the promoted catalog declares its support boundary and preserves all Core 
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   assert.deepEqual(result.problems, []);
   assert.equal(result.kinds.length, 80);
-  const baseline = ["md-button", "md-checkbox", "md-select", "md-select-option", "md-text-field"];
+  const baseline = ["awc-button", "awc-checkbox", "awc-select", "awc-select-option", "awc-text-field"];
   for (const kind of result.kinds) {
     const cs = output(result, `${GENERATED_DIRECTORY}/${kind.name}.g.cs`);
     assert.equal(kind.experimental, undefined, kind.name);
@@ -1610,11 +1612,11 @@ test("SSR projection inventory preserves exact Core attributes and ownership", (
       assert.equal(kind.properties[property.name].attribute, property.attribute, `${component.tag}.${property.name}`);
     }
   }
-  assert.equal(catalog["md-avatar"].properties.colorFromName.attribute, "color-from-name");
-  assert.equal(catalog["md-switch"].binding.property, "selected");
-  assert.equal(catalog["md-table-cell"].mode, "registration-only");
-  assert.equal(catalog["md-text-field"].properties.value.class, "bound");
-  assert.ok(catalog["md-text-field"].reserved.attributes.includes("data-awc-*"));
+  assert.equal(catalog["awc-avatar"].properties.colorFromName.attribute, "color-from-name");
+  assert.equal(catalog["awc-switch"].binding.property, "selected");
+  assert.equal(catalog["awc-table-cell"].mode, "registration-only");
+  assert.equal(catalog["awc-text-field"].properties.value.class, "bound");
+  assert.ok(catalog["awc-text-field"].reserved.attributes.includes("data-awc-*"));
 });
 
 
@@ -1622,7 +1624,7 @@ test("SSR enums use qualified literals and preserve intentional falsy mappings",
   const result = build({ inputs: loadInputs({ root: realRoot }), registry });
   const catalog = JSON.parse(output(result, SSR_METADATA_TABLE));
   const { propertyValue } = await import("../../src/Awc.Blazor.Ssr/node/catalog-renderer.mjs");
-  const variant = catalog["md-app-bar"].properties.variant;
+  const variant = catalog["awc-app-bar"].properties.variant;
   for (const value of ["small", "medium", "large"]) assert.equal(propertyValue(variant, value), true);
   assert.equal(propertyValue(variant, "search"), false, "deferred AppBar search variant must not enter SSR");
   for (const kind of result.kinds) for (const enumeration of kind.enums) {

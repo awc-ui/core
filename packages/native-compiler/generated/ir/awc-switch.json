@@ -1,0 +1,677 @@
+{
+  "tag": "awc-switch",
+  "className": "MdSwitch",
+  "properties": [
+    {
+      "name": "valueMissingLabel",
+      "type": "string",
+      "default": "'Please turn this on if you want to proceed.'",
+      "defaultValue": "Please turn this on if you want to proceed.",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value-missing-label",
+      "optional": false,
+      "description": "Localized constraint-validation message shown when `required` is unmet.\n\nA prop rather than a hardcoded string, matching awc-time-picker's\n`value-missing-label`: components stay i18n-engine-agnostic and the\nconsumer localizes through its own dictionary. Native inputs get their\nmessage from the browser's locale for free; a form-associated custom\nelement supplies its own, so leaving this hardcoded would ship an\nEnglish-only form to every locale."
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "selected",
+      "optional": false,
+      "description": "Whether the switch is on (selected)"
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": "Prevents interaction and removes from tab order"
+    },
+    {
+      "name": "softDisabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "soft-disabled",
+      "optional": false,
+      "description": "Visually disabled but remains focusable for discoverability"
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "required",
+      "optional": false,
+      "description": "Mark the control required for form validation / assistive tech."
+    },
+    {
+      "name": "name",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "name",
+      "optional": false,
+      "description": "Name submitted with the owning `<form>`."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "'on'",
+      "defaultValue": "on",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value",
+      "optional": false,
+      "description": "Value submitted when the switch is selected."
+    },
+    {
+      "name": "icons",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "icons",
+      "optional": false,
+      "description": "Show icons on both selected and unselected states (check / close)"
+    },
+    {
+      "name": "showOnlySelectedIcon",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "show-only-selected-icon",
+      "optional": false,
+      "description": "Show icon only when selected"
+    },
+    {
+      "name": "selectedIcon",
+      "type": "string",
+      "default": "'check'",
+      "defaultValue": "check",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "selected-icon",
+      "optional": false,
+      "description": "Material Symbols glyph shown on the handle when selected (override the\ndefault check). Ignored when the `selected-icon` slot is filled."
+    },
+    {
+      "name": "unselectedIcon",
+      "type": "string",
+      "default": "'close'",
+      "defaultValue": "close",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "unselected-icon",
+      "optional": false,
+      "description": "Material Symbols glyph shown on the handle when unselected (override the\ndefault close). Ignored when the `unselected-icon` slot is filled."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "validationMessage",
+      "type": "inferred",
+      "initializer": "''"
+    },
+    {
+      "name": "pressed",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "formDisabled",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "programmaticFocus",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdInput",
+      "detail": "{ selected: boolean }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdChange",
+      "detail": "{ selected: boolean }",
+      "cancelable": false,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdValidityChange",
+      "detail": "{\n    valid: boolean;\n    validationMessage: string;\n    flags: Record<string, boolean>;\n  }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": false
+    }
+  ],
+  "methods": [
+    {
+      "name": "setFocus",
+      "parameters": [],
+      "returnType": "inferred"
+    },
+    {
+      "name": "getValidity",
+      "parameters": [],
+      "returnType": "Promise<{\n    valid: boolean;\n    validationMessage: string;\n    flags: Record<string, boolean>;\n  }>"
+    },
+    {
+      "name": "checkValidity",
+      "parameters": [],
+      "returnType": "Promise<boolean>"
+    },
+    {
+      "name": "reportValidity",
+      "parameters": [],
+      "returnType": "Promise<boolean>"
+    },
+    {
+      "name": "setCustomValidity",
+      "parameters": [
+        {
+          "name": "message",
+          "type": "string"
+        }
+      ],
+      "returnType": "inferred"
+    }
+  ],
+  "slots": [
+    {
+      "name": "selected-icon"
+    },
+    {
+      "name": "unselected-icon"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "track",
+      "description": "Track container"
+    },
+    {
+      "name": "state-layer",
+      "description": "State-layer overlay (centered on handle)"
+    },
+    {
+      "name": "handle",
+      "description": "Handle / thumb"
+    },
+    {
+      "name": "icon",
+      "description": "Check or close icon"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-switch-track-width",
+      "description": "Track width (52px)"
+    },
+    {
+      "name": "--md-switch-track-height",
+      "description": "Track height (32px) — density knob"
+    },
+    {
+      "name": "--md-switch-handle-size",
+      "description": "Selected handle diameter (derived"
+    },
+    {
+      "name": "--md-switch-track-color",
+      "description": "Unselected track fill"
+    },
+    {
+      "name": "--md-switch-track-outline-color",
+      "description": "Unselected track outline"
+    },
+    {
+      "name": "--md-switch-handle-color",
+      "description": "Unselected handle fill"
+    },
+    {
+      "name": "--md-switch-selected-track-color",
+      "description": "Selected track fill"
+    },
+    {
+      "name": "--md-switch-selected-handle-color",
+      "description": "Selected handle fill"
+    },
+    {
+      "name": "--md-switch-icon-color",
+      "description": "Unselected icon color"
+    },
+    {
+      "name": "--md-switch-selected-icon-color",
+      "description": "Selected icon color"
+    },
+    {
+      "name": "--md-switch-state-layer-color",
+      "description": "Hover / focus / press overlay"
+    },
+    {
+      "name": "--md-switch-focus-ring-color",
+      "description": "Focus-ring color"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "role",
+        "value": "switch"
+      },
+      {
+        "name": "aria-invalid",
+        "value": "this.validationMessage ? 'true' : undefined"
+      },
+      {
+        "name": "aria-checked",
+        "value": "String(this.selected)"
+      },
+      {
+        "name": "aria-disabled",
+        "value": "disabled ? 'true' : null"
+      },
+      {
+        "name": "aria-required",
+        "value": "this.required ? 'true' : null"
+      },
+      {
+        "name": "tabindex",
+        "value": "hardDisabled ? '-1' : '0'"
+      },
+      {
+        "name": "class",
+        "value": "{\n          'md-switch': true,\n          'md-switch--selected': this.selected,\n          'md-switch--disabled': disabled,\n          'md-switch--pressed': this.pressed,\n          'md-switch--with-icon': showIcon,\n          'md-switch--focus-ring': this.programmaticFocus,\n          'md-switch--has-support': !!this.validationMessage,\n        }"
+      },
+      {
+        "name": "onClick",
+        "value": "this.toggle"
+      },
+      {
+        "name": "onKeyDown",
+        "value": "this.handleKeyDown"
+      },
+      {
+        "name": "onPointerDown",
+        "value": "this.handlePointerDown"
+      },
+      {
+        "name": "onPointerUp",
+        "value": "this.handlePointerUp"
+      },
+      {
+        "name": "onPointerLeave",
+        "value": "this.handlePointerUp"
+      },
+      {
+        "name": "onPointerCancel",
+        "value": "this.handlePointerUp"
+      },
+      {
+        "name": "onBlur",
+        "value": "this.handleBlur"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "span",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-switch__target"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "div",
+            "attributes": [
+              {
+                "name": "class",
+                "value": "md-switch__track"
+              },
+              {
+                "name": "part",
+                "value": "track"
+              }
+            ],
+            "children": [
+              {
+                "kind": "text",
+                "value": ""
+              },
+              {
+                "kind": "element",
+                "tag": "div",
+                "attributes": [
+                  {
+                    "name": "class",
+                    "value": "md-switch__handle-container"
+                  }
+                ],
+                "children": [
+                  {
+                    "kind": "text",
+                    "value": ""
+                  },
+                  {
+                    "kind": "element",
+                    "tag": "span",
+                    "attributes": [
+                      {
+                        "name": "class",
+                        "value": "md-switch__state-layer"
+                      },
+                      {
+                        "name": "part",
+                        "value": "state-layer"
+                      },
+                      {
+                        "name": "aria-hidden",
+                        "value": "true"
+                      }
+                    ],
+                    "children": []
+                  },
+                  {
+                    "kind": "text",
+                    "value": ""
+                  },
+                  {
+                    "kind": "element",
+                    "tag": "span",
+                    "attributes": [
+                      {
+                        "name": "class",
+                        "value": "md-switch__handle"
+                      },
+                      {
+                        "name": "part",
+                        "value": "handle"
+                      }
+                    ],
+                    "children": [
+                      {
+                        "kind": "text",
+                        "value": ""
+                      },
+                      {
+                        "kind": "expression",
+                        "source": "showIcon && (this.selected ? (\n                  <slot name=\"selected-icon\">\n                    <span class=\"md-switch__icon material-symbols-outlined\" part=\"icon\" aria-hidden=\"true\">\n                      {this.selectedIcon}\n                    </span>\n                  </slot>\n                ) : (\n                  <slot name=\"unselected-icon\">\n                    <span class=\"md-switch__icon material-symbols-outlined\" part=\"icon\" aria-hidden=\"true\">\n                      {this.unselectedIcon}\n                    </span>\n                  </slot>\n                ))"
+                      },
+                      {
+                        "kind": "text",
+                        "value": ""
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "text",
+                    "value": ""
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "value": ""
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.validationMessage && (\n          <span\n            id={`${this.uid}-support`}\n            ref={(el) => { this.supportEl = el; }}\n            class=\"md-switch__support\"\n            role=\"alert\"\n          >\n            {this.validationMessage}\n          </span>\n        )"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "HTML_FORM",
+      "severity": "warning",
+      "message": "HTML form association requires explicit native form state.",
+      "line": 94
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 33
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-switch/awc-switch.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": true,
+    "sha256": "38b206f55f84beb00b96d64fe619d191dee52b713a9e3be00e3088fdf6bbbf9e"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Switch",
+  "category": "Selection",
+  "parent": null,
+  "description": "An immediate on/off setting. Track-and-handle toggle with optional state icons, form-associated via ElementInternals, and a cancelable before-change event for controlled usage.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-switch.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-switch/awc-switch.tsx",
+    "css": "packages/core/src/components/awc-switch/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "valueMissingLabel",
+        "selected",
+        "disabled",
+        "softDisabled",
+        "required",
+        "name",
+        "value",
+        "icons",
+        "showOnlySelectedIcon",
+        "selectedIcon",
+        "unselectedIcon",
+        "density"
+      ],
+      "events": [
+        "mdInput",
+        "mdChange",
+        "mdValidityChange"
+      ],
+      "methods": [
+        "setFocus",
+        "getValidity",
+        "checkValidity",
+        "reportValidity",
+        "setCustomValidity"
+      ],
+      "slots": [
+        "selected-icon",
+        "unselected-icon"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native switch: all twelve properties (icons, showOnlySelectedIcon and custom selectedIcon/unselectedIcon glyphs, density 0…−4), the cancelable mdInput before mdChange, mdValidityChange, the selected-icon/unselected-icon slots, twelve appearance hooks and four typed part targets.",
+        "Methods through AWCSelectionControlController: setFocus() shows the programmatic focus ring; getValidity/checkValidity/reportValidity/setCustomValidity follow the source's constraint validation (valueMissingLabel, custom message first); reportValidity() presents the message inline and focuses the switch.",
+        "Pointer press/leave/release, Space on key-down (repeats ignored), Enter inert, soft disabled focusable but inert; the native form registers the value and resets without events.",
+        "macOS SwiftUI/AppKit and Android emulator renderers are verified against the Chrome oracles; iOS runs through the simulator harness; VoiceOver/TalkBack execution remains unverified."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "track",
+        "state-layer",
+        "handle",
+        "icon"
+      ],
+      "appearance": {
+        "api": ".awcSwitchAppearance(AWCSwitchAppearance)",
+        "fields": [
+          "trackWidth",
+          "trackHeight",
+          "handleSize",
+          "trackColor",
+          "trackOutlineColor",
+          "handleColor",
+          "selectedTrackColor",
+          "selectedHandleColor",
+          "iconColor",
+          "selectedIconColor",
+          "stateLayerColor",
+          "focusRingColor"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "valueMissingLabel",
+        "selected",
+        "disabled",
+        "softDisabled",
+        "required",
+        "name",
+        "value",
+        "icons",
+        "showOnlySelectedIcon",
+        "selectedIcon",
+        "unselectedIcon",
+        "density"
+      ],
+      "events": [
+        "mdInput",
+        "mdChange",
+        "mdValidityChange"
+      ],
+      "methods": [
+        "setFocus",
+        "getValidity",
+        "checkValidity",
+        "reportValidity",
+        "setCustomValidity"
+      ],
+      "slots": [
+        "selected-icon",
+        "unselected-icon"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native switch: all twelve properties (icons, showOnlySelectedIcon and custom selectedIcon/unselectedIcon glyphs, density 0…−4), the cancelable mdInput before mdChange, mdValidityChange, the selected-icon/unselected-icon slots, twelve appearance hooks and four typed part targets.",
+        "Methods through AWCSelectionControlController: setFocus() shows the programmatic focus ring; getValidity/checkValidity/reportValidity/setCustomValidity follow the source's constraint validation (valueMissingLabel, custom message first); reportValidity() presents the message inline and focuses the switch.",
+        "Pointer press/leave/release, Space on key-down (repeats ignored), Enter inert, soft disabled focusable but inert; the native form registers the value and resets without events.",
+        "macOS SwiftUI/AppKit and Android emulator renderers are verified against the Chrome oracles; iOS runs through the simulator harness; VoiceOver/TalkBack execution remains unverified."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "track",
+        "state-layer",
+        "handle",
+        "icon"
+      ],
+      "appearance": {
+        "api": "AWCSwitchAppearanceScope(AWCSwitchAppearance)",
+        "fields": [
+          "trackWidth",
+          "trackHeight",
+          "handleSize",
+          "trackColor",
+          "trackOutlineColor",
+          "handleColor",
+          "selectedTrackColor",
+          "selectedHandleColor",
+          "iconColor",
+          "selectedIconColor",
+          "stateLayerColor",
+          "focusRingColor"
+        ]
+      }
+    }
+  }
+}

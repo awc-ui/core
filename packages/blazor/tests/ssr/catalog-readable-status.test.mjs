@@ -4,14 +4,14 @@ import { parseFragment } from 'parse5';
 import { renderControl } from '../../src/Awc.Blazor.Ssr/node/renderer.mjs';
 import { validateCatalogRequest } from '../../src/Awc.Blazor.Ssr/node/catalog-renderer.mjs';
 
-const readable = ['md-avatar', 'md-badge', 'md-divider', 'md-loading-indicator', 'md-meter', 'md-progress-indicator',
-  'md-skeleton', 'md-status-dot', 'md-area-chart', 'md-bar-chart', 'md-line-chart', 'md-pie-chart', 'md-sparkline',
-  'md-organization-chart', 'md-table', 'md-table-container'];
+const readable = ['awc-avatar', 'awc-badge', 'awc-divider', 'awc-loading-indicator', 'awc-meter', 'awc-progress-indicator',
+  'awc-skeleton', 'awc-status-dot', 'awc-area-chart', 'awc-bar-chart', 'awc-line-chart', 'awc-pie-chart', 'awc-sparkline',
+  'awc-organization-chart', 'awc-table', 'awc-table-container'];
 const table = { label: 'Inventory', caption: '', summary: '', minWidth: '', columnTemplate: '', columns: 1, striped: false, noDividers: false };
 const request = (tag, properties = {}, attributes = {}) => ({ kind: 'catalog', props: { tag, snapshot: {
-  presentation: { properties, attributes }, value: tag === 'md-slider' ? 0 : null,
-  children: tag === 'md-organization-chart' ? [{ key: 'nodes', data: { nodes: [] } }]
-    : tag === 'md-table-container' ? [{ key: 'table', data: table }] : [],
+  presentation: { properties, attributes }, value: tag === 'awc-slider' ? 0 : null,
+  children: tag === 'awc-organization-chart' ? [{ key: 'nodes', data: { nodes: [] } }]
+    : tag === 'awc-table-container' ? [{ key: 'table', data: table }] : [],
 } } });
 const elements = root => [root, ...(root.childNodes ?? []).flatMap(elements), ...(root.content ? elements(root.content) : [])];
 const attr = (node, name) => node.attrs?.find(attribute => attribute.name === name)?.value;
@@ -26,7 +26,7 @@ test('only reviewed presentation/data families receive the private readable mark
     assert.equal(authored.attributes.inert, '', tag);
     assert.equal(authored.attributes['data-awc-catalog-readable'], '', tag);
   }
-  for (const tag of ['md-card', 'md-chip', 'md-slider', 'md-button-group', 'md-fab', 'md-menu']) {
+  for (const tag of ['awc-card', 'awc-chip', 'awc-slider', 'awc-button-group', 'awc-fab', 'awc-menu']) {
     const tree = validateCatalogRequest(request(tag, {}, { 'data-awc-catalog-readable': '' }));
     assert.ok(tree, tag);
     assert.equal(tree.attributes['data-awc-catalog-readable'], undefined, tag);
@@ -35,7 +35,7 @@ test('only reviewed presentation/data families receive the private readable mark
 });
 
 test('optional private loading text is bounded, closed and escaped without extra English guidance', async () => {
-  const input = request('md-meter');
+  const input = request('awc-meter');
   const slow = 'Încă se încarcă <script id="attack">alert(1)</script> & \"date\"';
   input.props.loadingText = slow;
   assert.ok(validateCatalogRequest(input));

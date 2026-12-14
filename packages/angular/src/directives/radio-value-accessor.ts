@@ -23,7 +23,7 @@ export class RadioValueAccessorRegistry {
  * with its generic accessor, which writes the model over the option's value.
  */
 @Directive({
-  selector: 'md-radio',
+  selector: 'awc-radio',
   host: { '(mdChange)': 'handleRadioChange($event)' },
   providers: [{ provide: NG_VALUE_ACCESSOR, useExisting: RadioValueAccessor, multi: true }],
   standalone: true,

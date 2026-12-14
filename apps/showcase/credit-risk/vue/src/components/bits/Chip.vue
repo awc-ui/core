@@ -3,7 +3,7 @@
 
   The React build has a `bits.tsx` full of one-line components because a React
   component is a function call and costs nothing to declare. A Vue SFC is a
-  separate file, and four of them that each render a single `<md-chip>` with a
+  separate file, and four of them that each render a single `<awc-chip>` with a
   different colour lookup would be more ceremony than the thing they wrap.
 
   Every kind resolves BOTH halves of a domain value through the kit: the colour
@@ -66,5 +66,5 @@ const title = computed(() =>
 </script>
 
 <template>
-  <md-chip variant="assist" :appearance="appearance" :color="color" :label="label" :title="title"></md-chip>
+  <awc-chip variant="assist" :appearance="appearance" :color="color" :label="label" :title="title"></awc-chip>
 </template>

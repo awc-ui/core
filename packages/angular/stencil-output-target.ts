@@ -1,10 +1,28 @@
 const jsonArrayAttributes: Record<string, string[]> = {
-  "md-autocomplete": ["options"],
-  "md-multi-select": ["options"],
-  "md-organization-chart": ["nodes"],
-  "md-select": ["options"],
-  "md-transfer-list": ["items"],
+  "awc-autocomplete": ["options"],
+  "awc-multi-select": ["options"],
+  "awc-organization-chart": ["nodes"],
+  "awc-select": ["options"],
+  "awc-transfer-list": ["items"],
 };
+
+/**
+ * Core tags are awc-*, so the output target names each proxy AwcX. The
+ * published wrapper names stay MdX: rename only the wrapper's own export (and
+ * Angular's directive list entry). Core references — `defineAwcX`,
+ * `Components.AwcX`, `JSX.AwcX`, `AwcXCustomEvent` — keep Core's names.
+ * Same rule as scripts/lib/public-wrapper-names.mjs.
+ */
+export function keepPublicWrapperNames(source: string): string {
+  const names = new Set(
+    [...source.matchAll(/^export (?:const|class) Awc(\w+)\b|^\s*d\.Awc(\w+),?$/gm)].map((match) => match[1] ?? match[2]),
+  );
+  if (!names.size) return source;
+  const list = [...names].sort((a, b) => b.length - a.length).join("|");
+  return source
+    .replace(new RegExp(`\\bd\\.Awc(${list})\\b`, "g"), "d.Md$1")
+    .replace(new RegExp(`(?<![\\w.])Awc(${list})(?!\\w)(?!\\s+as\\b)`, "g"), "Md$1");
+}
 
 /** Preserve server form values while upstream regenerates Angular accessors. */
 export function withAngularSsrAccessors<
@@ -21,7 +39,7 @@ export function withAngularSsrAccessors<
         for (const { name, attribute } of properties) {
           if (
             name === "value" &&
-            ["md-autocomplete", "md-multi-select"].includes(tagName)
+            ["awc-autocomplete", "awc-multi-select"].includes(tagName)
           ) {
             serialized[name] = [attribute ?? null, "values"];
           } else if (typeof attribute === "string") {
@@ -81,7 +99,10 @@ export function withAngularSsrAccessors<
                   "this.el = r.nativeElement;",
                   "this.el = r.nativeElement;\n    initializeSsrInputs(this);",
                 );
+              source = keepPublicWrapperNames(source);
               proxiesRedirected = true;
+            } else if (/[/\\]directives[/\\]index\.ts$/.test(path)) {
+              source = keepPublicWrapperNames(source);
             }
             if (
               /[/\\](text|select|boolean|number)-value-accessor\.ts$/.test(path)

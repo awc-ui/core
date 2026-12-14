@@ -1,10 +1,10 @@
 const fieldsByTag = {
-  'md-app-bar': { searchValue: value => typeof value === 'string' },
-  'md-menu': { open: value => typeof value === 'boolean' },
-  'md-navigation-bar': { activeIndex: Number.isInteger },
-  'md-navigation-rail': { activeIndex: Number.isInteger, variant: value => ['standard', 'expanded'].includes(value) },
-  'md-stepper': { active: Number.isInteger },
-  'md-tabs': { activeTabIndex: Number.isInteger },
+  'awc-app-bar': { searchValue: value => typeof value === 'string' },
+  'awc-menu': { open: value => typeof value === 'boolean' },
+  'awc-navigation-bar': { activeIndex: Number.isInteger },
+  'awc-navigation-rail': { activeIndex: Number.isInteger, variant: value => ['standard', 'expanded'].includes(value) },
+  'awc-stepper': { active: Number.isInteger },
+  'awc-tabs': { activeTabIndex: Number.isInteger },
 };
 
 /** Keep committed public state when a platform or style change recreates a preview. */
@@ -32,18 +32,18 @@ export function updateNavigationState(state, events) {
   const tag = state.selected?.tag;
   if (!['ios', 'android'].includes(state.platform) || !fieldsByTag[tag] || state.nativeScenario) return [];
   const roots = new Set(['component', `example-${tag}`, `${tag}-preview`,
-    ...(tag === 'md-menu' ? ['demo-menu'] : []), ...(tag === 'md-tabs' ? ['reference-tabs'] : [])]);
+    ...(tag === 'awc-menu' ? ['demo-menu'] : []), ...(tag === 'awc-tabs' ? ['reference-tabs'] : [])]);
   const values = {};
   for (const event of events) {
     if (event.tag !== tag || !roots.has(event.nodeID)) continue;
     if (event.propagationPath?.length && !roots.has(event.propagationPath[0])) continue;
-    if (tag === 'md-app-bar' && event.name === 'mdSearchInput') values.searchValue = event.detail?.value;
-    if (tag === 'md-menu' && ['mdOpen', 'mdClose'].includes(event.name)) values.open = event.name === 'mdOpen';
-    if (tag === 'md-navigation-bar' && event.name === 'mdChange') values.activeIndex = event.detail?.index;
+    if (tag === 'awc-app-bar' && event.name === 'mdSearchInput') values.searchValue = event.detail?.value;
+    if (tag === 'awc-menu' && ['mdOpen', 'mdClose'].includes(event.name)) values.open = event.name === 'mdOpen';
+    if (tag === 'awc-navigation-bar' && event.name === 'mdChange') values.activeIndex = event.detail?.index;
     // -1 means no enabled tab; preserve the requested index for later re-enabling.
-    if (tag === 'md-tabs' && event.name === 'mdTabChange' && event.detail?.index >= 0) values.activeTabIndex = event.detail.index;
-    if (tag === 'md-stepper' && event.name === 'mdStepChange') values.active = event.detail?.index;
-    if (tag === 'md-navigation-rail') {
+    if (tag === 'awc-tabs' && event.name === 'mdTabChange' && event.detail?.index >= 0) values.activeTabIndex = event.detail.index;
+    if (tag === 'awc-stepper' && event.name === 'mdStepChange') values.active = event.detail?.index;
+    if (tag === 'awc-navigation-rail') {
       if (event.name === 'mdTabChange') values.activeIndex = event.detail?.index;
       if (event.name === 'mdExpand') values.variant = 'expanded';
       if (event.name === 'mdCollapse') values.variant = 'standard';

@@ -97,18 +97,18 @@ export function homeScreen(t, locale) {
     here: path,
     title: t('banking.screen.home.title'),
     subtitle: t('banking.screen.home.subtitle'),
-    aside: html`<md-button${attrs({
+    aside: html`<awc-button${attrs({
       variant: 'tonal',
       size: 'sm',
       icon: 'currency_exchange',
       href: localeHref(locale, route.exchange()),
-    })}>${t('banking.action.exchange')}</md-button>
-      <md-button${attrs({
+    })}>${t('banking.action.exchange')}</awc-button>
+      <awc-button${attrs({
         variant: 'text',
         size: 'sm',
         icon: 'receipt_long',
         href: localeHref(locale, route.transactions()),
-      })}>${t('banking.action.statement')}</md-button>`,
+      })}>${t('banking.action.statement')}</awc-button>`,
     children: html`<section class="kpi-grid">
         ${headlines().map((h) =>
           kpiTile(t, {
@@ -138,13 +138,13 @@ export function homeScreen(t, locale) {
           title: t('banking.panel.accounts'),
           subtitle: t('banking.app.baseCurrency', { currency: BASE_CURRENCY }),
           actions: count(t, totals.accountCount),
-          children: html`<md-list${attrs({
+          children: html`<awc-list${attrs({
             label: t('banking.panel.accounts'),
             'interaction-mode': 'navigation',
             'list-style': 'segmented',
           })}>
               ${summaries.map(
-                ({ account, transactionCount }) => html`<md-list-item${attrs({
+                ({ account, transactionCount }) => html`<awc-list-item${attrs({
                   type: 'link',
                   href: localeHref(locale, route.account(account.id)),
                   headline: account.nickname,
@@ -165,9 +165,9 @@ export function homeScreen(t, locale) {
                           >`
                     }
                   </span>
-                </md-list-item>`,
+                </awc-list-item>`,
               )}
-            </md-list>
+            </awc-list>
 
             <!-- The vault's progress, under the list it belongs to rather than
                  as a sixth row — the same account, shown a second way. -->
@@ -192,7 +192,7 @@ export function homeScreen(t, locale) {
         ${panel({
           title: t('banking.panel.balanceTrend'),
           attributes: { 'data-balance-history': true, 'data-periods': JSON.stringify(periods) },
-          actions: html`<md-button-group
+          actions: html`<awc-button-group
             variant="connected"
             selection-mode="single-select"
             required
@@ -200,8 +200,8 @@ export function homeScreen(t, locale) {
             aria-label="${historyCopy.period}"
             data-history-picker
           >
-            ${BALANCE_WINDOWS.map((value) => html`<md-button${attrs({ value, selected: value === 12, 'aria-pressed': value === 12 })}>${t.formatNumber(value)} ${historyCopy.months}</md-button>`)}
-          </md-button-group>`,
+            ${BALANCE_WINDOWS.map((value) => html`<awc-button${attrs({ value, selected: value === 12, 'aria-pressed': value === 12 })}>${t.formatNumber(value)} ${historyCopy.months}</awc-button>`)}
+          </awc-button-group>`,
           subtitle: t('banking.common.showing', { shown: curve.length, total: curve.length }),
           children: html`<div class="overview-window" aria-live="polite">
               <span class="muted">${historyCopy.change}</span
@@ -234,11 +234,11 @@ export function homeScreen(t, locale) {
         ${panel({
           title: t('banking.panel.spending'),
           subtitle: t('banking.common.thisMonth'),
-          actions: html`<md-button${attrs({
+          actions: html`<awc-button${attrs({
             variant: 'text',
             size: 'sm',
             href: localeHref(locale, route.analytics()),
-          })}>${t('banking.action.viewAll')}</md-button>`,
+          })}>${t('banking.action.viewAll')}</awc-button>`,
           children: html`<dl class="dl">
               <div>
                 <dt>${t('banking.kpi.spentThisMonth')}</dt>
@@ -273,58 +273,58 @@ export function homeScreen(t, locale) {
           title: t('banking.panel.upcoming'),
           subtitle: t('banking.kpi.subscriptions'),
           actions: count(t, totals.activeSubscriptionCount),
-          children: html`<md-list${attrs({
+          children: html`<awc-list${attrs({
             label: t('banking.panel.upcoming'),
             'interaction-mode': 'multi-action',
             'list-style': 'segmented',
           })}>
             ${charges.map(
-              (charge) => html`<md-list-item${attrs({
+              (charge) => html`<awc-list-item${attrs({
                 headline: charge.name,
                 overline: t(charge.cadenceKey),
                 lines: '2',
               })}>
                 <span slot="leading">
-                  <md-avatar${attrs({ initials: charge.initials, size: 'small' })}></md-avatar>
+                  <awc-avatar${attrs({ initials: charge.initials, size: 'small' })}></awc-avatar>
                 </span>
                 <span slot="trailing" class="account-row__figures">
                   ${money(t, charge.amountEur)}
                   <span class="muted">${dateText(t, charge.nextChargeDate)}</span>
                 </span>
-              </md-list-item>`,
+              </awc-list-item>`,
             )}
-          </md-list>`,
+          </awc-list>`,
         })}
       </div>
 
       <div class="grid-2">
         ${panel({
           title: t('banking.panel.recent'),
-          actions: html`<md-button${attrs({
+          actions: html`<awc-button${attrs({
             variant: 'text',
             size: 'sm',
             href: localeHref(locale, route.transactions()),
-          })}>${t('banking.action.viewAll')}</md-button>`,
-          children: html`<md-list${attrs({
+          })}>${t('banking.action.viewAll')}</awc-button>`,
+          children: html`<awc-list${attrs({
             label: t('banking.panel.recent'),
             'interaction-mode': 'multi-action',
             'list-style': 'segmented',
-          })}>${recent.map((txn) => statementRow(t, txn))}</md-list>`,
+          })}>${recent.map((txn) => statementRow(t, txn))}</awc-list>`,
         })}
         ${panel({
           title: t('banking.panel.cards'),
-          actions: html`<md-button${attrs({
+          actions: html`<awc-button${attrs({
             variant: 'text',
             size: 'sm',
             href: localeHref(locale, route.cards()),
-          })}>${t('banking.action.viewAll')}</md-button>`,
-          children: html`<md-list${attrs({
+          })}>${t('banking.action.viewAll')}</awc-button>`,
+          children: html`<awc-list${attrs({
             label: t('banking.panel.cards'),
             'interaction-mode': 'navigation',
             'list-style': 'segmented',
           })}>
             ${cards.map(
-              (card) => html`<md-list-item${attrs({
+              (card) => html`<awc-list-item${attrs({
                 type: 'link',
                 href: localeHref(locale, route.cards()),
                 headline: card.label,
@@ -336,9 +336,9 @@ export function homeScreen(t, locale) {
                 <!-- No status dot: it anchors absolutely with nothing to anchor
                      to, and the chip beside it already says the same word. -->
                 <span slot="trailing">${cardStateChip(t, card.state)}</span>
-              </md-list-item>`,
+              </awc-list-item>`,
             )}
-          </md-list>`,
+          </awc-list>`,
         })}
       </div>`,
   });

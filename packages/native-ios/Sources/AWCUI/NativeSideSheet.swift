@@ -6,7 +6,7 @@ import QuartzCore
 /// detached sheets only (flush sheets are square in both variants).
 public typealias AWCSideSheetShape = AWCBottomSheetShape
 
-/// The nine public md-side-sheet hooks (`--md-side-sheet-*`). Colours are #RRGGBB[AA]; `width`/`maxWidth` are lengths
+/// The nine public awc-side-sheet hooks (`--md-side-sheet-*`). Colours are #RRGGBB[AA]; `width`/`maxWidth` are lengths
 /// whose fractions resolve against the containing block (the viewport for modal sheets, the parent for standard ones).
 public struct AWCSideSheetAppearance: Equatable, Sendable {
     public let containerColor: String?, containerShape: AWCSideSheetShape?, headlineColor: String?, contentColor: String?
@@ -35,7 +35,7 @@ public struct AWCSideSheetAppearance: Equatable, Sendable {
     }
 }
 
-/// The nine md-side-sheet parts (`::part(...)`; the back wrapper has none).
+/// The nine awc-side-sheet parts (`::part(...)`; the back wrapper has none).
 public enum AWCSideSheetPart: String, CaseIterable, Sendable {
     case scrim, container, header, headline, close, dividerTop = "divider-top", dividerBottom = "divider-bottom", content, actions
 }
@@ -86,13 +86,13 @@ private struct AWCSideSheetControllerModifier: ViewModifier {
     func body(content: Content) -> some View { var c = controllers; c[id] = controller; return content.environment(\.awcSideSheetControllers, c) }
 }
 public extension View {
-    /// Apply md-side-sheet hooks to every side sheet below, or only to `id`.
+    /// Apply awc-side-sheet hooks to every side sheet below, or only to `id`.
     func awcSideSheetAppearance(_ value: AWCSideSheetAppearance, for id: String? = nil) -> some View { modifier(AWCSideSheetAppearanceModifier(value: value, id: id)) }
-    /// Style one md-side-sheet part (`::part(name)`), for every side sheet below or only `id`.
+    /// Style one awc-side-sheet part (`::part(name)`), for every side sheet below or only `id`.
     func awcSideSheetPartAppearance(_ value: AWCModalPartAppearance, part: AWCSideSheetPart, for id: String? = nil) -> some View {
         modifier(AWCSideSheetPartModifier(value: value, key: id.map { $0 + "|" + part.rawValue } ?? part.rawValue))
     }
-    /// Attach a controller to the md-side-sheet `id` rendered below.
+    /// Attach a controller to the awc-side-sheet `id` rendered below.
     func awcSideSheetController(_ controller: AWCSideSheetController, for id: String) -> some View { modifier(AWCSideSheetControllerModifier(controller: controller, id: id)) }
 }
 
@@ -167,7 +167,7 @@ struct AWCSideSheetHost: Layout {
     func running(_ now: Double) -> Bool { opacity.isRunning(now) || fraction.isRunning(now) }
 }
 
-/// md-side-sheet: `standard` is an inline region in the authored layout (no modal resources, no focus move or trap;
+/// awc-side-sheet: `standard` is an inline region in the authored layout (no modal resources, no focus move or trap;
 /// hidden when closed); `modal` is a fixed overlay in the nearest `AWCModalScope` that slides from its logical side.
 /// Events: mdOpen/mdClose on every open change; the fallback close emits mdCancel then mdClose in both variants; modal
 /// Escape and scrim emit mdCancel then mdClose only when `scrimDismissible` (a protected Escape is consumed, a
@@ -450,7 +450,7 @@ struct AWCNativeSideSheet: View {
                 Group {
                     if let back = slots.back { back.fixedSize() }
                     else {
-                        AWCNativeView(node: AWCNode(id: id + ".back-button", tag: "md-icon-button",
+                        AWCNativeView(node: AWCNode(id: id + ".back-button", tag: "awc-icon-button",
                                                     properties: ["icon": "arrow_back", "variant": "standard", "aria-label": "Back"])) { event in
                             if event.name == "mdClick" { backClicked() }
                         }
@@ -479,7 +479,7 @@ struct AWCNativeSideSheet: View {
                 Group {
                     if let close = slots.close { close.fixedSize() }
                     else {
-                        AWCNativeView(node: AWCNode(id: id + ".close-button", tag: "md-icon-button",
+                        AWCNativeView(node: AWCNode(id: id + ".close-button", tag: "awc-icon-button",
                                                     properties: ["icon": "close", "variant": "standard", "aria-label": "Close side sheet"])) { event in
                             if event.name == "mdClick" { closeClicked() }
                         }

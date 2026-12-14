@@ -145,7 +145,7 @@ struct AWCElevationShadow: View, Animatable {
     }
 }
 
-// 6-6: the md-menu surface shadow. On iOS a live blurred Canvas under the animated open makes the render server miss the vsync
+// 6-6: the awc-menu surface shadow. On iOS a live blurred Canvas under the animated open makes the render server miss the vsync
 // after the first open frame (KNOWN-CAUSES row 33); the same AWCNativeBoxShadow is rendered once per size into a cached bitmap.
 #if os(iOS)
 typealias AWCMenuSurfaceBoxShadow = AWCRasterBoxShadow

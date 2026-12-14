@@ -31,7 +31,7 @@ public sealed partial class MdMenuItemGroup : IMenuRegistration, IDisposable
     [Parameter] public RenderFragment? ChildContent { get; set; }
 
     string IMenuRegistration.Instance => _registration.Instance;
-    string IMenuRegistration.Tag => "md-menu-item-group";
+    string IMenuRegistration.Tag => "awc-menu-item-group";
     IReadOnlyList<IMenuRegistration> IMenuRegistration.Children => _children.DeclaredChildren;
 
     /// <inheritdoc />

@@ -13,9 +13,9 @@ const releaseLabel = `@awc-ui/core v${version} on npm${tag ? ` (${tag} tag)` : '
 ---
 
 <div class:list={['awc-release-links', { 'awc-release-links--hero': variant === 'hero' }]}>
-  <md-icon-button data-open-theme variant="tonal" aria-label="Open theme settings" title="Open theme settings" aria-haspopup="dialog" aria-controls="theme-sheet">
+  <awc-icon-button data-open-theme variant="tonal" aria-label="Open theme settings" title="Open theme settings" aria-haspopup="dialog" aria-controls="theme-sheet">
     <span style="display:grid"><HomeIcon name="palette" size={21}/></span>
-  </md-icon-button>
+  </awc-icon-button>
   <a class="awc-release-links__npm" href={tag ? `${npmUrl}/v/${version}` : npmUrl} aria-label={releaseLabel} title={releaseLabel}>
     <Icon name="npm" size="1.125rem" />
     <span class="awc-release-links__label">npm</span>

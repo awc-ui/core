@@ -71,42 +71,42 @@ function setFilter(value: DiscoveryFilter) {
     <div class="columns">
       <div class="columns__main">
         <div class="discovery-tools">
-          <md-text-field v-awc="{ on: { mdInput: onSearch } }" :label="copy.search" :value="search"
+          <awc-text-field v-awc="{ on: { mdInput: onSearch } }" :label="copy.search" :value="search"
             ><span slot="leading-icon" class="material-symbols-outlined" aria-hidden="true"
               >search</span
-            ></md-text-field
+            ></awc-text-field
           >
           <div class="discovery-tools__filters" role="group" :aria-label="copy.eyebrow">
-            <md-button
+            <awc-button
               :variant="filter === 'all' ? 'tonal' : 'text'"
               size="sm"
               icon="auto_awesome"
               :aria-pressed="filter === 'all'"
               @click="setFilter('all')"
-              >{{ copy.all }}</md-button
+              >{{ copy.all }}</awc-button
             >
-            <md-button
+            <awc-button
               :variant="filter === 'friends' ? 'tonal' : 'text'"
               size="sm"
               icon="people"
               :aria-pressed="filter === 'friends'"
               @click="setFilter('friends')"
-              >{{ copy.second }}</md-button
+              >{{ copy.second }}</awc-button
             >
-            <md-button
+            <awc-button
               :variant="filter === 'groups' ? 'tonal' : 'text'"
               size="sm"
               icon="groups"
               :aria-pressed="filter === 'groups'"
               @click="setFilter('groups')"
-              >{{ copy.third }}</md-button
+              >{{ copy.third }}</awc-button
             >
           </div>
           <div class="discovery-tools__row">
             <p class="discovery-tools__count" role="status">
               {{ discoveryCount(items.length, t.locale) }}
             </p>
-            <md-button
+            <awc-button
               class="discovery-tools__reset"
               size="sm"
               variant="text"
@@ -116,7 +116,7 @@ function setFilter(value: DiscoveryFilter) {
                 search = '';
                 setFilter('all');
               "
-              >{{ copy.clear }}</md-button
+              >{{ copy.clear }}</awc-button
             >
           </div>
         </div>
@@ -134,9 +134,9 @@ function setFilter(value: DiscoveryFilter) {
         />
 
         <div v-if="shown < items.length" class="feed__more">
-          <md-button variant="tonal" icon="expand_more" @click="shown = items.length">
+          <awc-button variant="tonal" icon="expand_more" @click="shown = items.length">
             {{ t('community.action.viewAll') }}
-          </md-button>
+          </awc-button>
         </div>
         <div v-else class="feed__end" :hidden="items.length === 0">
           <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>

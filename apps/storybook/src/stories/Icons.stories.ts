@@ -17,7 +17,7 @@ const meta: Meta = {
       description: {
         component:
           'The complete Material Symbols set the components ship with. Use a name in any ' +
-          '`icon=""` prop (e.g. `<md-button icon="save">`) or as `<span class="material-symbols-outlined">name</span>`.',
+          '`icon=""` prop (e.g. `<awc-button icon="save">`) or as `<span class="material-symbols-outlined">name</span>`.',
       },
     },
   },
@@ -160,16 +160,16 @@ export const WithComponents: Story = {
   name: 'Icons in Components',
   render: (_args, { globals }) => html`
     <div style="display:flex;flex-direction:column;gap:16px;padding:24px;align-items:flex-start;">
-      <md-button variant="filled" icon="add">${t(globals.locale, 'icons.addItem')}</md-button>
-      <md-button variant="outlined" icon="download">${t(globals.locale, 'icons.download')}</md-button>
-      <md-button variant="tonal" icon="share" trailing-icon="arrow_forward">${t(globals.locale, 'icons.share')}</md-button>
+      <awc-button variant="filled" icon="add">${t(globals.locale, 'icons.addItem')}</awc-button>
+      <awc-button variant="outlined" icon="download">${t(globals.locale, 'icons.download')}</awc-button>
+      <awc-button variant="tonal" icon="share" trailing-icon="arrow_forward">${t(globals.locale, 'icons.share')}</awc-button>
       <div style="display:flex;gap:8px;">
-        <md-icon-button icon="favorite" aria-label="${t(globals.locale, 'icons.favorite')}"></md-icon-button>
-        <md-icon-button icon="bookmark" aria-label="${t(globals.locale, 'icons.bookmark')}"></md-icon-button>
-        <md-icon-button icon="more_vert" aria-label="${t(globals.locale, 'icons.moreOptions')}"></md-icon-button>
-        <md-icon-button icon="notifications" aria-label="${t(globals.locale, 'icons.notifications')}"></md-icon-button>
+        <awc-icon-button icon="favorite" aria-label="${t(globals.locale, 'icons.favorite')}"></awc-icon-button>
+        <awc-icon-button icon="bookmark" aria-label="${t(globals.locale, 'icons.bookmark')}"></awc-icon-button>
+        <awc-icon-button icon="more_vert" aria-label="${t(globals.locale, 'icons.moreOptions')}"></awc-icon-button>
+        <awc-icon-button icon="notifications" aria-label="${t(globals.locale, 'icons.notifications')}"></awc-icon-button>
       </div>
-      <md-fab icon="edit" variant="primary" aria-label="${t(globals.locale, 'edit')}"></md-fab>
+      <awc-fab icon="edit" variant="primary" aria-label="${t(globals.locale, 'edit')}"></awc-fab>
     </div>
   `,
 };

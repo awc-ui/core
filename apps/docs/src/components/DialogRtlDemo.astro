@@ -4,10 +4,10 @@
 // Live preview for the "RTL Support" section of the dialog docs page.
 // Mirrors the structure of `DialogDemo.astro` (trigger button + portaled
 // dialog + per-technology code tab) but every example renders inside a
-// `dir="rtl"` wrapper AND each `<md-dialog>` instance carries
+// `dir="rtl"` wrapper AND each `<awc-dialog>` instance carries
 // `dir="rtl"` on its host element.
 //
-// Why both? `<md-dialog>` is portaled to `document.body` by
+// Why both? `<awc-dialog>` is portaled to `document.body` by
 // `DialogDemo.astro`'s wiring script (so `position: fixed` escapes
 // ancestor stacking contexts). The portal move re-parents the dialog
 // out from under the `<div dir="rtl">` wrapper — without `dir="rtl"`
@@ -26,66 +26,66 @@ import ComponentDemo from "./ComponentDemo.astro";
 // Code-tab markup: idiomatic ids (no `demo-` prefix), no demo-only
 // `data-dialog-*` hooks. This is what a real app would write.
 const codeHtml = `<div dir="rtl">
-  <md-button id="open-rtl-confirm" variant="filled">إعادة تعيين الإعدادات</md-button>
-  <md-button id="open-rtl-form" variant="outlined">إضافة جهة اتصال</md-button>
-  <md-button id="open-rtl-fullscreen" variant="tonal">تعديل الملف الشخصي</md-button>
+  <awc-button id="open-rtl-confirm" variant="filled">إعادة تعيين الإعدادات</awc-button>
+  <awc-button id="open-rtl-form" variant="outlined">إضافة جهة اتصال</awc-button>
+  <awc-button id="open-rtl-fullscreen" variant="tonal">تعديل الملف الشخصي</awc-button>
 </div>
 
-<md-dialog id="rtl-confirm-dialog" dir="rtl" headline="إعادة تعيين الإعدادات؟" icon="settings_backup_restore">
+<awc-dialog id="rtl-confirm-dialog" dir="rtl" headline="إعادة تعيين الإعدادات؟" icon="settings_backup_restore">
   <span>سيتم استرجاع كل التفضيلات إلى الإعدادات الافتراضية. يمكنك إعادة تطبيق التغييرات لاحقًا من سجل النشاط.</span>
-  <md-button slot="actions" variant="text">إلغاء</md-button>
-  <md-button slot="actions" variant="filled">إعادة تعيين</md-button>
-</md-dialog>
+  <awc-button slot="actions" variant="text">إلغاء</awc-button>
+  <awc-button slot="actions" variant="filled">إعادة تعيين</awc-button>
+</awc-dialog>
 
-<md-dialog id="rtl-form-dialog" dir="rtl" headline="إضافة جهة اتصال">
-  <md-text-field variant="outlined" label="الاسم الكامل" required></md-text-field>
-  <md-text-field variant="outlined" label="البريد الإلكتروني" type="email"></md-text-field>
-  <md-text-field variant="outlined" label="الشركة"></md-text-field>
-  <md-button slot="actions" variant="text">إلغاء</md-button>
-  <md-button slot="actions" variant="filled">حفظ جهة الاتصال</md-button>
-</md-dialog>
+<awc-dialog id="rtl-form-dialog" dir="rtl" headline="إضافة جهة اتصال">
+  <awc-text-field variant="outlined" label="الاسم الكامل" required></awc-text-field>
+  <awc-text-field variant="outlined" label="البريد الإلكتروني" type="email"></awc-text-field>
+  <awc-text-field variant="outlined" label="الشركة"></awc-text-field>
+  <awc-button slot="actions" variant="text">إلغاء</awc-button>
+  <awc-button slot="actions" variant="filled">حفظ جهة الاتصال</awc-button>
+</awc-dialog>
 
-<md-dialog id="rtl-fullscreen-dialog" dir="rtl" headline="تعديل الملف الشخصي" fullscreen header-divider>
-  <md-button slot="header-action" variant="filled" size="sm">حفظ</md-button>
-  <md-text-field variant="outlined" label="اسم العرض" value="AWC Dev"></md-text-field>
-  <md-text-field variant="outlined" label="البريد الإلكتروني" type="email" value="dev@awc-ui.dev"></md-text-field>
-  <md-text-field variant="outlined" label="السيرة الذاتية" value="نبني مكونات MD3 في العلن."></md-text-field>
-</md-dialog>`;
+<awc-dialog id="rtl-fullscreen-dialog" dir="rtl" headline="تعديل الملف الشخصي" fullscreen header-divider>
+  <awc-button slot="header-action" variant="filled" size="sm">حفظ</awc-button>
+  <awc-text-field variant="outlined" label="اسم العرض" value="AWC Dev"></awc-text-field>
+  <awc-text-field variant="outlined" label="البريد الإلكتروني" type="email" value="dev@awc-ui.dev"></awc-text-field>
+  <awc-text-field variant="outlined" label="السيرة الذاتية" value="نبني مكونات MD3 في العلن."></awc-text-field>
+</awc-dialog>`;
 
 // Live-preview markup: ids prefixed `demo-rtl-` to avoid colliding
 // with Starlight heading slugs and with the main DialogDemo's
 // `demo-*` ids. Every dialog carries `dir="rtl"` so it stays RTL
 // after the wiring script portals it to <body>.
 const html = `<div dir="rtl" style="display: flex; flex-wrap: wrap; gap: 12px;">
-  <md-button data-dialog-open="demo-rtl-confirm-dialog" variant="filled">إعادة تعيين الإعدادات</md-button>
-  <md-button data-dialog-open="demo-rtl-form-dialog" variant="outlined">إضافة جهة اتصال</md-button>
-  <md-button data-dialog-open="demo-rtl-fullscreen-dialog" variant="tonal">تعديل الملف الشخصي</md-button>
+  <awc-button data-dialog-open="demo-rtl-confirm-dialog" variant="filled">إعادة تعيين الإعدادات</awc-button>
+  <awc-button data-dialog-open="demo-rtl-form-dialog" variant="outlined">إضافة جهة اتصال</awc-button>
+  <awc-button data-dialog-open="demo-rtl-fullscreen-dialog" variant="tonal">تعديل الملف الشخصي</awc-button>
 </div>
 
-<md-dialog id="demo-rtl-confirm-dialog" dir="rtl" headline="إعادة تعيين الإعدادات؟" icon="settings_backup_restore" data-dialog-instance>
+<awc-dialog id="demo-rtl-confirm-dialog" dir="rtl" headline="إعادة تعيين الإعدادات؟" icon="settings_backup_restore" data-dialog-instance>
   <span>سيتم استرجاع كل التفضيلات إلى الإعدادات الافتراضية. يمكنك إعادة تطبيق التغييرات لاحقًا من سجل النشاط.</span>
-  <md-button slot="actions" variant="text" data-dialog-close="demo-rtl-confirm-dialog">إلغاء</md-button>
-  <md-button slot="actions" variant="filled" data-dialog-close="demo-rtl-confirm-dialog">إعادة تعيين</md-button>
-</md-dialog>
+  <awc-button slot="actions" variant="text" data-dialog-close="demo-rtl-confirm-dialog">إلغاء</awc-button>
+  <awc-button slot="actions" variant="filled" data-dialog-close="demo-rtl-confirm-dialog">إعادة تعيين</awc-button>
+</awc-dialog>
 
-<md-dialog id="demo-rtl-form-dialog" dir="rtl" headline="إضافة جهة اتصال" data-dialog-instance>
+<awc-dialog id="demo-rtl-form-dialog" dir="rtl" headline="إضافة جهة اتصال" data-dialog-instance>
   <div class="dialog-demo__form">
-    <md-text-field variant="outlined" label="الاسم الكامل" required></md-text-field>
-    <md-text-field variant="outlined" label="البريد الإلكتروني" type="email"></md-text-field>
-    <md-text-field variant="outlined" label="الشركة"></md-text-field>
+    <awc-text-field variant="outlined" label="الاسم الكامل" required></awc-text-field>
+    <awc-text-field variant="outlined" label="البريد الإلكتروني" type="email"></awc-text-field>
+    <awc-text-field variant="outlined" label="الشركة"></awc-text-field>
   </div>
-  <md-button slot="actions" variant="text" data-dialog-close="demo-rtl-form-dialog">إلغاء</md-button>
-  <md-button slot="actions" variant="filled" data-dialog-close="demo-rtl-form-dialog">حفظ جهة الاتصال</md-button>
-</md-dialog>
+  <awc-button slot="actions" variant="text" data-dialog-close="demo-rtl-form-dialog">إلغاء</awc-button>
+  <awc-button slot="actions" variant="filled" data-dialog-close="demo-rtl-form-dialog">حفظ جهة الاتصال</awc-button>
+</awc-dialog>
 
-<md-dialog id="demo-rtl-fullscreen-dialog" dir="rtl" headline="تعديل الملف الشخصي" fullscreen header-divider data-dialog-instance>
-  <md-button slot="header-action" variant="filled" size="sm" data-dialog-close="demo-rtl-fullscreen-dialog">حفظ</md-button>
+<awc-dialog id="demo-rtl-fullscreen-dialog" dir="rtl" headline="تعديل الملف الشخصي" fullscreen header-divider data-dialog-instance>
+  <awc-button slot="header-action" variant="filled" size="sm" data-dialog-close="demo-rtl-fullscreen-dialog">حفظ</awc-button>
   <div class="dialog-demo__form">
-    <md-text-field variant="outlined" label="اسم العرض" value="AWC Dev"></md-text-field>
-    <md-text-field variant="outlined" label="البريد الإلكتروني" type="email" value="dev@awc-ui.dev"></md-text-field>
-    <md-text-field variant="outlined" label="السيرة الذاتية" value="نبني مكونات MD3 في العلن."></md-text-field>
+    <awc-text-field variant="outlined" label="اسم العرض" value="AWC Dev"></awc-text-field>
+    <awc-text-field variant="outlined" label="البريد الإلكتروني" type="email" value="dev@awc-ui.dev"></awc-text-field>
+    <awc-text-field variant="outlined" label="السيرة الذاتية" value="نبني مكونات MD3 في العلن."></awc-text-field>
   </div>
-</md-dialog>`;
+</awc-dialog>`;
 ---
 
 <ComponentDemo
@@ -111,7 +111,7 @@ const html = `<div dir="rtl" style="display: flex; flex-wrap: wrap; gap: 12px;">
 
   function portalDialogs(): void {
     document
-      .querySelectorAll<HTMLElement>("md-dialog[data-dialog-instance]")
+      .querySelectorAll<HTMLElement>("awc-dialog[data-dialog-instance]")
       .forEach((dialog) => {
         if (dialog.dataset.dialogPortaled === "true") return;
         if (dialog.parentElement === document.body) {
@@ -125,7 +125,7 @@ const html = `<div dir="rtl" style="display: flex; flex-wrap: wrap; gap: 12px;">
 
   function teardownPortaledDialogs(): void {
     document
-      .querySelectorAll<HTMLElement>("md-dialog[data-dialog-portaled]")
+      .querySelectorAll<HTMLElement>("awc-dialog[data-dialog-portaled]")
       .forEach((dialog) => {
         dialog.remove();
       });
@@ -133,7 +133,7 @@ const html = `<div dir="rtl" style="display: flex; flex-wrap: wrap; gap: 12px;">
 
   function findDialog(id: string): DialogEl | null {
     return document.querySelector<HTMLElement>(
-      `md-dialog#${CSS.escape(id)}`,
+      `awc-dialog#${CSS.escape(id)}`,
     ) as DialogEl | null;
   }
 

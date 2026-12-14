@@ -23,7 +23,7 @@ public struct AWCMultiSelectFont: Equatable, Sendable {
     }
 }
 
-/// The md-multi-select hooks; lengths are points (= CSS px), colours `#RRGGBB[AA]`. Paddings are CSS shorthands resolved to
+/// The awc-multi-select hooks; lengths are points (= CSS px), colours `#RRGGBB[AA]`. Paddings are CSS shorthands resolved to
 /// (top, end, bottom, start).
 public struct AWCMultiSelectAppearance: Equatable, Sendable {
     public var width: Double?, minWidth: Double?, triggerWidth: Double?, frameGap: Double?
@@ -124,13 +124,13 @@ private struct AWCMultiSelectAppearanceModifier: ViewModifier {
     }
 }
 public extension View {
-    /// md-multi-select hooks for every multi-select below (or only the one with source `id`).
+    /// awc-multi-select hooks for every multi-select below (or only the one with source `id`).
     func awcMultiSelectAppearance(_ appearance: AWCMultiSelectAppearance, for id: String? = nil) -> some View { modifier(AWCMultiSelectAppearanceModifier(value: appearance, id: id)) }
 }
 
 // MARK: Controller
 
-/// md-multi-select methods. Attach with `.awcMultiSelectController(_:for:)`.
+/// awc-multi-select methods. Attach with `.awcMultiSelectController(_:for:)`.
 @MainActor public final class AWCMultiSelectController {
     weak var runtime: AWCMultiSelectRuntime?
     public init() {}
@@ -201,8 +201,8 @@ public extension View {
 
 // MARK: Renderer
 
-/// md-multi-select: a read-only md-text-field (or a compact md-button) trigger, the selection as md-chip tokens beside it
-/// (or inside the field), and an md-menu listbox of checkbox option rows with the optional search field and "Select all"
+/// awc-multi-select: a read-only awc-text-field (or a compact awc-button) trigger, the selection as awc-chip tokens beside it
+/// (or inside the field), and an awc-menu listbox of checkbox option rows with the optional search field and "Select all"
 /// row pinned in its header — composed from the library's own renderers as the source composes its primitives. The menu
 /// presents in the nearest `AWCMenuScope`.
 struct AWCNativeMultiSelect: View {
@@ -297,7 +297,7 @@ struct AWCNativeMultiSelect: View {
                     .frame(width: 1, height: 1, alignment: .topLeading).clipped().allowsHitTesting(false)
             }
         }
-        .awcInspect(nodeID: node.id, name: "md-multi-select") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-multi-select") { _ in
             ["value": .array(value.map { .string($0) }), "open": .bool(open), "focused": .bool(rt.focused), "valid": .bool(validity.valid), "validationMessage": .string(validationMessage)]
         }
         .onAppear { connect() }
@@ -340,7 +340,7 @@ struct AWCNativeMultiSelect: View {
             }
         }
         .coordinateSpace(name: "awc-multi-frame-\(node.id)")
-        // The inner md-text-field has a `chips` part of its own under the same id, and the last one in view order is the one
+        // The inner awc-text-field has a `chips` part of its own under the same id, and the last one in view order is the one
         // inspected: with the chips before the trigger (top / left) this box is reported again after it.
         .overlay {
             if showChips, position == "top" || position == "left", chipsBox.width > 0 {
@@ -358,7 +358,7 @@ struct AWCNativeMultiSelect: View {
                                      outlineColor: a.chipOutline ?? token("--md-sys-color-outline-variant", "#CAC4D0"))
     }
     private func chipNode(_ o: AWCSelectOptionData, _ k: Int, prefix: String) -> some View {
-        let n = AWCNode(id: "\(node.id)::\(prefix)\(k)", tag: "md-chip", properties: ["variant": "input", "selectable": false, "label": .string(o.label),
+        let n = AWCNode(id: "\(node.id)::\(prefix)\(k)", tag: "awc-chip", properties: ["variant": "input", "selectable": false, "label": .string(o.label),
                                                                                       "disabled": .bool(isDisabled), "removable": .bool(!isDisabled)])
         return child(n, { e in if e.name == "mdRemove" { removeValue(o.value) } })
     }
@@ -386,7 +386,7 @@ struct AWCNativeMultiSelect: View {
     @ViewBuilder private var trigger: some View {
         if buttonTrigger { buttonTriggerView } else { fieldTrigger }
     }
-    /// Chrome's max-content width of a density −3 md-text-field (a size-20 input): the left / right chip positions.
+    /// Chrome's max-content width of a density −3 awc-text-field (a size-20 input): the left / right chip positions.
     private static let fieldMaxContent = 213.0
     private var fieldTrigger: some View {
         let a = appearance
@@ -401,7 +401,7 @@ struct AWCNativeMultiSelect: View {
         if sideways { p["density"] = -3 } else if let d = local["density"]?.number { p["density"] = .number(d) }
         p["appearFocused"] = .bool(open)
         p["chipsWrap"] = .bool(inline && chipOverflow == "wrap")
-        let inner = AWCNode(id: node.id, tag: "md-text-field", properties: p)
+        let inner = AWCNode(id: node.id, tag: "awc-text-field", properties: p)
         let inlineNode = AWCNode(id: node.id + "::inline", tag: "#awc-multi-inline", properties: [:])
         var hooks = AWCFieldHooks()
         hooks.controller = field
@@ -424,10 +424,10 @@ struct AWCNativeMultiSelect: View {
                                              press: { pressFocus() }, click: { toggleOpen() }, release: { releaseFocus() }) }
             .awcInspect(nodeID: node.id, part: "field", name: "field")
     }
-    /// The compact button trigger (md-button outlined xs with the trigger icon); the selection shows as chips beside it.
+    /// The compact button trigger (awc-button outlined xs with the trigger icon); the selection shows as chips beside it.
     private var buttonTriggerView: some View {
         let label = s("triggerLabel").nonEmpty ?? s("label")
-        let n = AWCNode(id: anchorID, tag: "md-button", properties: ["variant": "outlined", "size": "xs", "icon": .string(s("triggerIcon", "add")),
+        let n = AWCNode(id: anchorID, tag: "awc-button", properties: ["variant": "outlined", "size": "xs", "icon": .string(s("triggerIcon", "add")),
                                                                   "loading": .bool(b("loading")), "disabled": .bool(isDisabled), "aria-haspopup": "listbox", "fullWidth": true],
                         children: [AWCNode(id: anchorID + "~t", tag: "#text", properties: ["text": .string(label)])])
         let message = (b("error") || !validationMessage.isEmpty) && !(s("errorText").nonEmpty ?? validationMessage).isEmpty ? (s("errorText").nonEmpty ?? validationMessage) : s("supportingText")
@@ -475,7 +475,7 @@ struct AWCNativeMultiSelect: View {
         let size = appearance.spinnerSize ?? 22
         return Group {
             if let slot = node.children(inSlot: "loader").first { child(slot, { _ in }) }
-            else { child(AWCNode(id: node.id + "::loader", tag: "md-loading-indicator", properties: ["label": .string(s("loadingText", "Loading…"))]), { _ in }) }
+            else { child(AWCNode(id: node.id + "::loader", tag: "awc-loading-indicator", properties: ["label": .string(s("loadingText", "Loading…"))]), { _ in }) }
         }
         .awcLoadingIndicatorAppearance(.init(size: size, shapeSize: size))
     }
@@ -605,7 +605,7 @@ struct AWCNativeMultiSelect: View {
                                          "optionValue": .string(o.value)]
             let icon = o.icon.isEmpty ? [] : [AWCNode(id: "\(node.id)::opt\(i)::icon", tag: "#symbol", properties: ["name": .string(o.icon), "color": .string(awcFieldColor(o.iconColor) ?? iconColor),
                                                                                                                   "size": .number(a.optionIconSize ?? 20)], slot: "leading-icon")]
-            return AWCNode(id: "\(node.id)::opt\(i)", tag: "md-menu-item", properties: p, children: icon)
+            return AWCNode(id: "\(node.id)::opt\(i)", tag: "awc-menu-item", properties: p, children: icon)
         }
     }
     private var menu: some View {
@@ -620,7 +620,7 @@ struct AWCNativeMultiSelect: View {
         // (emptyText, headerRows, …) is not read as a host close (AWCNativeMenu.sync: `open` absent = false). Outside a scope the
         // menu renders in flow and follows the host's `open`.
         p["open"] = .bool(registry.map { $0.controllers[menuID]?.isOpen ?? false } ?? open)
-        let menuNode = AWCNode(id: menuID, tag: "md-menu", properties: p, children: rows)
+        let menuNode = AWCNode(id: menuID, tag: "awc-menu", properties: p, children: rows)
         let byID = Dictionary(listOptions.enumerated().map { ("\(node.id)::opt\($0.offset)", $0.element.value) }, uniquingKeysWith: { a, _ in a })
         return AWCNativeView(node: menuNode) { e in
             switch e.name {
@@ -665,7 +665,7 @@ struct AWCNativeMultiSelect: View {
             if b("showSelectAll") && !b("loading") && !options.isEmpty {
                 let all = !eligible.isEmpty && eligible.allSatisfy { value.contains($0) }
                 let some = !all && eligible.contains { value.contains($0) }
-                let n = AWCNode(id: node.id + "::selectAll", tag: "md-menu-item", properties: ["type": "checkbox", "checkPosition": "start", "roleOverride": "checkbox", "keepOpen": true,
+                let n = AWCNode(id: node.id + "::selectAll", tag: "awc-menu-item", properties: ["type": "checkbox", "checkPosition": "start", "roleOverride": "checkbox", "keepOpen": true,
                                                                                              "headline": .string(s("selectAllLabel", "Select all")), "selected": .bool(all),
                                                                                              "indeterminate": .bool(some), "disabled": .bool(isDisabled)])
                 VStack(spacing: 0) {
@@ -680,7 +680,7 @@ struct AWCNativeMultiSelect: View {
                 Group {
                     if let slot = node.children(inSlot: "menu-loader").first { child(slot, { _ in }).frame(maxWidth: .infinity) }
                     else {
-                        child(AWCNode(id: node.id + "::progress", tag: "md-progress-indicator", properties: ["variant": "linear", "indeterminate": true, "wave": true, "label": .string(s("loadingText", "Loading…"))]), { _ in })
+                        child(AWCNode(id: node.id + "::progress", tag: "awc-progress-indicator", properties: ["variant": "linear", "indeterminate": true, "wave": true, "label": .string(s("loadingText", "Loading…"))]), { _ in })
                             .frame(maxWidth: .infinity)
                             .awcInspect(nodeID: node.id, part: "loading-progress", name: "loading-progress")
                     }
@@ -740,7 +740,7 @@ struct AWCNativeMultiSelect: View {
         _ = field.setFocus()
         #endif
     }
-    /// iOS: the UIKit responder follows after the md-menu open motion (6-6 031/032, KNOWN-CAUSES row 28: a cold
+    /// iOS: the UIKit responder follows after the awc-menu open motion (6-6 031/032, KNOWN-CAUSES row 28: a cold
     /// becomeFirstResponder inside the 150 ms open left the surface without frames). Reduce Motion: next main turn.
     /// Skipped when the first responder changed meanwhile (another field, or the close already focused the field).
     private func releaseFocus() {
@@ -810,7 +810,7 @@ struct AWCNativeMultiSelect: View {
         let cur = rt.valueNow, all = !e.isEmpty && e.allSatisfy { cur.contains($0) }
         commit(all ? [] : Array(e.prefix(max > 0 ? max : e.count)))
     }
-    /// md-multi-select `handleKeyDown` for keys in the trigger (keys inside the menu belong to the menu).
+    /// awc-multi-select `handleKeyDown` for keys in the trigger (keys inside the menu belong to the menu).
     private func fieldKey(_ key: String, _ composing: Bool) -> Bool {
         guard !isDisabled, !composing else { return false }
         if !open && ["ArrowDown", "ArrowUp", "Enter", " "].contains(key) { rt.openedByKey = true; set("open", true); syncMenu(true); return true }
@@ -890,7 +890,7 @@ struct AWCMultiSearchField: View {
     }
 }
 
-/// Focuses the native focus view whose accessibility identifier is `id` (an md-chip's remove button: `<chip id>.remove`) in the
+/// Focuses the native focus view whose accessibility identifier is `id` (an awc-chip's remove button: `<chip id>.remove`) in the
 /// key window (AppKit) or the app's windows (UIKit: the `AWCKeyView` with that identifier becomes first responder).
 @MainActor func awcFocusNativeView(_ id: String) {
     #if canImport(AppKit)
@@ -906,7 +906,7 @@ struct AWCMultiSearchField: View {
     #endif
 }
 
-/// md-multi-select's polite live region: a polite announcement (macOS AXAnnouncementRequested below high priority, iOS an
+/// awc-multi-select's polite live region: a polite announcement (macOS AXAnnouncementRequested below high priority, iOS an
 /// announcement at the default priority).
 @MainActor func awcMultiSelectAnnounce(_ text: String) {
     #if os(macOS)

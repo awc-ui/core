@@ -3,7 +3,7 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// md-area-chart — Material Design 3 area / streamgraph chart,
+/// awc-area-chart — Material Design 3 area / streamgraph chart,
 /// rendered by the in-house engine (Canvas2D + a DOM text
 /// overlay). No ECharts.
 /// </summary>
@@ -51,10 +51,10 @@ public sealed partial class MdAreaChart : global::Awc.Blazor.Components.MdCompon
     /// <summary>Entry-animation variant: <c>expressive</c> (default), <c>grow</c>, <c>fade</c>, <c>draw</c>, or <c>none</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdAreaChartAnimation Animation { get; set; } = global::Awc.Blazor.Components.MdAreaChartAnimation.Expressive;
 
-    /// <summary>Maps the Core property <c>connectNulls</c> of <c>md-area-chart</c>.</summary>
+    /// <summary>Maps the Core property <c>connectNulls</c> of <c>awc-area-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool ConnectNulls { get; set; }
 
-    /// <summary>Maps the Core property <c>curve</c> of <c>md-area-chart</c>.</summary>
+    /// <summary>Maps the Core property <c>curve</c> of <c>awc-area-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdAreaChartCurve Curve { get; set; } = global::Awc.Blazor.Components.MdAreaChartCurve.Smooth;
 
     /// <summary>
@@ -71,7 +71,7 @@ public sealed partial class MdAreaChart : global::Awc.Blazor.Components.MdCompon
     /// <summary>Gridlines: horizontal (y ticks), vertical (x ticks), both, or none.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdAreaChartGrid Grid { get; set; } = global::Awc.Blazor.Components.MdAreaChartGrid.Horizontal;
 
-    /// <summary>Maps the Core property <c>heightProp</c> of <c>md-area-chart</c>.</summary>
+    /// <summary>Maps the Core property <c>heightProp</c> of <c>awc-area-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string? Height { get; set; }
 
     /// <summary>
@@ -82,10 +82,10 @@ public sealed partial class MdAreaChart : global::Awc.Blazor.Components.MdCompon
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool Inverted { get; set; }
 
-    /// <summary>Maps the Core property <c>label</c> of <c>md-area-chart</c>.</summary>
+    /// <summary>Maps the Core property <c>label</c> of <c>awc-area-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public string Label { get; set; } = "";
 
-    /// <summary>Maps the Core property <c>legend</c> of <c>md-area-chart</c>.</summary>
+    /// <summary>Maps the Core property <c>legend</c> of <c>awc-area-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdAreaChartLegend Legend { get; set; } = global::Awc.Blazor.Components.MdAreaChartLegend.TopEnd;
 
     /// <summary>Show the loading overlay instead of the plot.</summary>
@@ -104,7 +104,7 @@ public sealed partial class MdAreaChart : global::Awc.Blazor.Components.MdCompon
     /// <summary>Disable all animation (shorthand for <c>animation="none"</c>).</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool NoAnimation { get; set; }
 
-    /// <summary>Data fallback when no direct, unslotted <c>md-chart-series</c> children are present.</summary>
+    /// <summary>Data fallback when no direct, unslotted <c>awc-chart-series</c> children are present.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::System.Collections.Generic.IReadOnlyList<global::Awc.Blazor.Components.MdChartSeries> Series { get; set; } = [];
 
     /// <summary>Print each point's value as a data label beside its marker.</summary>
@@ -118,7 +118,7 @@ public sealed partial class MdAreaChart : global::Awc.Blazor.Components.MdCompon
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool ShowLine { get; set; } = true;
 
-    /// <summary>Maps the Core property <c>showMarks</c> of <c>md-area-chart</c>.</summary>
+    /// <summary>Maps the Core property <c>showMarks</c> of <c>awc-area-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public bool ShowMarks { get; set; }
 
     /// <summary>Default stacking is <c>'normal'</c> (additive).</summary>
@@ -138,7 +138,7 @@ public sealed partial class MdAreaChart : global::Awc.Blazor.Components.MdCompon
     /// <summary>Title alignment over the plot: <c>start</c> (left), <c>center</c>, or <c>end</c> (right).</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdAreaChartTitleAlign TitleAlign { get; set; } = global::Awc.Blazor.Components.MdAreaChartTitleAlign.Start;
 
-    /// <summary>Maps the Core property <c>tooltip</c> of <c>md-area-chart</c>.</summary>
+    /// <summary>Maps the Core property <c>tooltip</c> of <c>awc-area-chart</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdAreaChartTooltip Tooltip { get; set; } = global::Awc.Blazor.Components.MdAreaChartTooltip.Axis;
 
     /// <summary>
@@ -180,7 +180,7 @@ public sealed partial class MdAreaChart : global::Awc.Blazor.Components.MdCompon
     public global::System.Threading.Tasks.Task SetZoomAsync(int startIndex, int endIndex, global::System.Threading.CancellationToken cancellationToken = default) =>
         CallVoidMethodAsync("setZoom", global::Awc.Blazor.Internal.Components.ChartDataWire.ZoomArguments(startIndex, endIndex), cancellationToken);
 
-    internal override string InteractiveOnlyTag => "md-area-chart";
+    internal override string InteractiveOnlyTag => "awc-area-chart";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -292,7 +292,7 @@ public sealed partial class MdAreaChart : global::Awc.Blazor.Components.MdCompon
     };
 }
 
-/// <summary>The values Core accepts for the property <c>animation</c> of <c>md-area-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>animation</c> of <c>awc-area-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -317,7 +317,7 @@ public enum MdAreaChartAnimation
     Stagger,
 }
 
-/// <summary>The values Core accepts for the property <c>curve</c> of <c>md-area-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>curve</c> of <c>awc-area-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -342,7 +342,7 @@ public enum MdAreaChartCurve
     StepMiddle,
 }
 
-/// <summary>The values Core accepts for the property <c>grid</c> of <c>md-area-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>grid</c> of <c>awc-area-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -361,7 +361,7 @@ public enum MdAreaChartGrid
     Vertical,
 }
 
-/// <summary>The values Core accepts for the property <c>legend</c> of <c>md-area-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>legend</c> of <c>awc-area-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -395,7 +395,7 @@ public enum MdAreaChartLegend
     TopStart,
 }
 
-/// <summary>The values Core accepts for the property <c>stack</c> of <c>md-area-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>stack</c> of <c>awc-area-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -417,7 +417,7 @@ public enum MdAreaChartStack
     Wiggle,
 }
 
-/// <summary>The values Core accepts for the property <c>titleAlign</c> of <c>md-area-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>titleAlign</c> of <c>awc-area-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -433,7 +433,7 @@ public enum MdAreaChartTitleAlign
     Start,
 }
 
-/// <summary>The values Core accepts for the property <c>tooltip</c> of <c>md-area-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>tooltip</c> of <c>awc-area-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -449,7 +449,7 @@ public enum MdAreaChartTooltip
     None,
 }
 
-/// <summary>The detail of the Core event <c>mdAxisClick</c> of <c>md-area-chart</c>.</summary>
+/// <summary>The detail of the Core event <c>mdAxisClick</c> of <c>awc-area-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -459,7 +459,7 @@ public sealed class MdAreaChartAxisClickEventArgs : global::System.EventArgs
     public required double DataIndex { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdZoom</c> of <c>md-area-chart</c>.</summary>
+/// <summary>The detail of the Core event <c>mdZoom</c> of <c>awc-area-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

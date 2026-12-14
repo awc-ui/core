@@ -4,10 +4,10 @@ import QuartzCore
 import AppKit
 #endif
 
-// md-app-bar: dedicated SwiftUI renderer (small, medium, large and search bars).
-// Contract: docs/native-parity/md-app-bar-source-review.md; geometry, colors and motion from md-app-bar.css / md-app-bar.tsx.
+// awc-app-bar: dedicated SwiftUI renderer (small, medium, large and search bars).
+// Contract: docs/native-parity/md-app-bar-source-review.md; geometry, colors and motion from awc-app-bar.css / awc-app-bar.tsx.
 
-/// The 38 md-app-bar CSS custom properties (hooks), as CSS text (`"72px"`, `"#FFF3E0"`, `"0 0 24px 24px"`, a box-shadow list).
+/// The 38 awc-app-bar CSS custom properties (hooks), as CSS text (`"72px"`, `"#FFF3E0"`, `"0 0 24px 24px"`, a box-shadow list).
 /// Lengths are px; colors are #RRGGBB[AA]; shapes are a physical border-radius shorthand; elevation is a box-shadow list or `none`.
 public struct AWCAppBarAppearance: Equatable, Sendable {
     public var containerColor: String?, containerColorScrolled: String?, containerShape: String?, headlineColor: String?, subtitleColor: String?, leadingIconColor: String?
@@ -78,7 +78,7 @@ public extension AWCAppBarAppearance {
 }
 // MARK: parts
 
-/// md-app-bar's CSS parts (CEM order; icon and state-layer are the fallback leading icon button's exported parts). Part rules
+/// awc-app-bar's CSS parts (CEM order; icon and state-layer are the fallback leading icon button's exported parts). Part rules
 /// come from the outer tree, so a native part appearance wins over the hooks and every internal state rule (an opacity
 /// replaces the part's own). Boxes (row, leading, trailing, expanded, search-host, search-field, search-trailing,
 /// leading-icon): `backgroundColor`, `cornerShape`, `opacity`; text (title, subtitle, expanded-headline): `color`,
@@ -91,7 +91,7 @@ public enum AWCAppBarPart: String, CaseIterable, Sendable, Hashable {
     case searchStateLayer = "search-state-layer", searchField = "search-field", searchContent = "search-content", searchInput = "search-input"
     case searchTrailing = "search-trailing", row, leading, trailing, expanded, icon, stateLayer = "state-layer"
 }
-/// The shared sparse part vocabulary (md-accordion / md-list).
+/// The shared sparse part vocabulary (awc-accordion / awc-list).
 public typealias AWCAppBarPartAppearance = AWCAccordionPartAppearance
 private struct AWCAppBarPartsKey: EnvironmentKey { static let defaultValue: [AWCAppBarPart: AWCAppBarPartAppearance] = [:] }
 extension EnvironmentValues {
@@ -105,7 +105,7 @@ private struct AWCAppBarPartModifier: ViewModifier {
     }
 }
 public extension View {
-    /// `md-app-bar::part(<part>)` styling for the app bars in this subtree.
+    /// `awc-app-bar::part(<part>)` styling for the app bars in this subtree.
     func awcAppBarPartAppearance(_ value: AWCAppBarPartAppearance, part: AWCAppBarPart) -> some View { modifier(AWCAppBarPartModifier(part: part, value: value)) }
 }
 /// A part's own box: its background in its corner shape (physical corners) behind its content, and its opacity over both.
@@ -128,10 +128,10 @@ public extension View {
     /// `prefers-reduced-motion` for the app bars in this subtree (nil: the system setting).
     func awcAppBarReducedMotion(_ reduced: Bool?) -> some View { environment(\.awcAppBarReducedMotion, reduced) }
 }
-/// Development diagnostics of md-app-bar (the source's console warnings), counted for tests.
+/// Development diagnostics of awc-app-bar (the source's console warnings), counted for tests.
 @MainActor enum AWCAppBarDiagnostics { static var warnings: [String] = [] }
 public extension View {
-    /// md-app-bar hooks for every app bar in this subtree (inner scopes override outer ones per hook).
+    /// awc-app-bar hooks for every app bar in this subtree (inner scopes override outer ones per hook).
     func awcAppBarAppearance(_ appearance: AWCAppBarAppearance) -> some View { modifier(AWCAppBarAppearanceModifier(appearance: appearance)) }
 }
 private struct AWCAppBarAppearanceModifier: ViewModifier {
@@ -140,7 +140,7 @@ private struct AWCAppBarAppearanceModifier: ViewModifier {
     func body(content: Content) -> some View { content.environment(\.awcAppBarAppearance, outer.merging(appearance)) }
 }
 
-/// md-app-bar properties (source defaults).
+/// awc-app-bar properties (source defaults).
 struct AWCAppBarModel: Equatable {
     var variant = "small", centered = false, placeholder = "Search", value = "", ariaLabel = "", searchDisabled = false
     var headline = "", subtitle = "", scrolled = false, density = 0.0, leadingIcon = "", leadingIconLabel = "", hidden = false
@@ -276,7 +276,7 @@ struct AWCAppBarPalette {
     /// The caret (selection start, UTF-16) as of the last edit or selection change while focused; it survives the blur.
     var caret = 0
     var fieldFrame: CGRect = .zero
-    /// The pill's md-ripple (pressed from the pill's own gesture, or from the host pointer state in embedding hosts).
+    /// The pill's awc-ripple (pressed from the pill's own gesture, or from the host pointer state in embedding hosts).
     @ObservationIgnored let ripple = AWCRippleEngine()
     var primed = false
     var warnedCount = 0
@@ -359,7 +359,7 @@ struct AWCNativeAppBar: View {
         let shown = slot("trailing").filter { $0.properties["hidden"]?.bool != true }.count
         let over = shown > 3 ? shown : 0
         if over > 0 && over != rt.warnedCount {
-            let message = "[md-app-bar] The trailing slot supports at most 3 action icons; \(shown) were provided. Icons beyond the limit are hidden."
+            let message = "[awc-app-bar] The trailing slot supports at most 3 action icons; \(shown) were provided. Icons beyond the limit are hidden."
             AWCAppBarDiagnostics.warnings.append(message); print(message)
         }
         rt.warnedCount = over
@@ -388,7 +388,7 @@ struct AWCNativeAppBar: View {
             .environment(\.layoutDirection, .leftToRight)
         }
         .onGeometryChange(for: Double.self) { Double($0.size.width) } action: { width = $0 }
-        .awcInspect(nodeID: node.id, name: "md-app-bar") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-app-bar") { _ in
             var x: [String: AWCValue] = ["variant": .string(m.variant), "scrolled": .bool(m.scrolled), "fill": .string(fill), "role": "banner", "warned": .number(Double(rt.warnedCount))]
             // renderTime, while a transition runs: the frame these values were computed for (inspection reaches a reader frames
             // later). A settled bar reports none: its inspection changes only when the bar does.
@@ -409,7 +409,7 @@ struct AWCNativeAppBar: View {
                 }
             } else if !m.leadingIcon.isEmpty {
                 let sl = pp(.stateLayer)
-                AWCNativeView(node: AWCNode(id: node.id + "-leading-icon", tag: "md-icon-button",
+                AWCNativeView(node: AWCNode(id: node.id + "-leading-icon", tag: "awc-icon-button",
                                             properties: ["icon": .string(m.leadingIcon), "variant": "standard", "size": "md", "buttonWidth": "narrow",
                                                          "aria-label": m.leadingIconLabel.isEmpty ? .null : .string(m.leadingIconLabel)])) { e in
                     if e.name == "mdClick" { emit("mdLeadingClick", .null) }
@@ -626,7 +626,7 @@ struct AWCNativeAppBar: View {
                     .stroke(Color(awcHex: c.focusRing), lineWidth: 3).padding(-o).environment(\.layoutDirection, .leftToRight)
             }
         }
-        // md-ripple (grow short2 100 ms, standard; no inline extent) in the pill's current colour; none while disabled.
+        // awc-ripple (grow short2 100 ms, standard; no inline extent) in the pill's current colour; none while disabled.
         .overlay {
             AWCRippleWaveLayer(engine: rt.ripple, color: Color(awcHex: c.input), cornerRadius: rippleRadius, enabled: rippleOn, hidden: false, testTime: nil, inspectNodeID: nil)
                 .allowsHitTesting(false)

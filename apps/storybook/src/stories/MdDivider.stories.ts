@@ -3,7 +3,7 @@ import { html } from 'lit';
 
 const meta: Meta = {
   title: 'Containment/Divider',
-  component: 'md-divider',
+  component: 'awc-divider',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -34,12 +34,12 @@ export const Playground: Story = {
   render: (args) => html`
     <div style="width: 360px; background: var(--md-sys-color-surface, #FFFBFE); border-radius: 12px; overflow: hidden; box-shadow: var(--md-sys-elevation-1, 0 1px 2px rgba(0,0,0,0.3));">
       <div style="${listItemStyle}">Item above the divider</div>
-      <md-divider
+      <awc-divider
         ?inset=${args.inset}
         ?inset-start=${args['inset-start']}
         ?inset-end=${args['inset-end']}
         ?vertical=${args.vertical}
-      ></md-divider>
+      ></awc-divider>
       <div style="${listItemStyle}">Item below the divider</div>
     </div>
   `,
@@ -53,7 +53,7 @@ export const AllVariants: Story = {
         <div style="${labelStyle}">Full-width (default)</div>
         <div style="background: var(--md-sys-color-surface, #FFFBFE); border-radius: 12px; overflow: hidden; box-shadow: var(--md-sys-elevation-1, 0 1px 2px rgba(0,0,0,0.3));">
           <div style="${listItemStyle}">Above</div>
-          <md-divider></md-divider>
+          <awc-divider></awc-divider>
           <div style="${listItemStyle}">Below</div>
         </div>
       </div>
@@ -61,7 +61,7 @@ export const AllVariants: Story = {
         <div style="${labelStyle}">Inset start (16px leading, 0px trailing)</div>
         <div style="background: var(--md-sys-color-surface, #FFFBFE); border-radius: 12px; overflow: hidden; box-shadow: var(--md-sys-elevation-1, 0 1px 2px rgba(0,0,0,0.3));">
           <div style="${listItemStyle}">Above</div>
-          <md-divider inset-start></md-divider>
+          <awc-divider inset-start></awc-divider>
           <div style="${listItemStyle}">Below</div>
         </div>
       </div>
@@ -69,7 +69,7 @@ export const AllVariants: Story = {
         <div style="${labelStyle}">Middle-inset (16px both sides)</div>
         <div style="background: var(--md-sys-color-surface, #FFFBFE); border-radius: 12px; overflow: hidden; box-shadow: var(--md-sys-elevation-1, 0 1px 2px rgba(0,0,0,0.3));">
           <div style="${listItemStyle}">Above</div>
-          <md-divider inset></md-divider>
+          <awc-divider inset></awc-divider>
           <div style="${listItemStyle}">Below</div>
         </div>
       </div>
@@ -77,7 +77,7 @@ export const AllVariants: Story = {
         <div style="${labelStyle}">Inset end (0px leading, 16px trailing)</div>
         <div style="background: var(--md-sys-color-surface, #FFFBFE); border-radius: 12px; overflow: hidden; box-shadow: var(--md-sys-elevation-1, 0 1px 2px rgba(0,0,0,0.3));">
           <div style="${listItemStyle}">Above</div>
-          <md-divider inset-end></md-divider>
+          <awc-divider inset-end></awc-divider>
           <div style="${listItemStyle}">Below</div>
         </div>
       </div>
@@ -93,9 +93,9 @@ export const Vertical: Story = {
         <div style="${labelStyle}">Vertical divider (stretches to container height)</div>
         <div style="display: flex; align-items: stretch; height: 56px; gap: 16px; padding: 0 16px; background: var(--md-sys-color-surface, #FFFBFE); border-radius: 12px; box-shadow: var(--md-sys-elevation-1, 0 1px 2px rgba(0,0,0,0.3));">
           <span style="font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F); display: flex; align-items: center;">Section A</span>
-          <md-divider vertical></md-divider>
+          <awc-divider vertical></awc-divider>
           <span style="font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F); display: flex; align-items: center;">Section B</span>
-          <md-divider vertical></md-divider>
+          <awc-divider vertical></awc-divider>
           <span style="font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F); display: flex; align-items: center;">Section C</span>
         </div>
       </div>
@@ -103,7 +103,7 @@ export const Vertical: Story = {
         <div style="${labelStyle}">Vertical with inset</div>
         <div style="display: flex; align-items: stretch; height: 56px; gap: 16px; padding: 0 16px; background: var(--md-sys-color-surface, #FFFBFE); border-radius: 12px; box-shadow: var(--md-sys-elevation-1, 0 1px 2px rgba(0,0,0,0.3));">
           <span style="font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F); display: flex; align-items: center;">Left</span>
-          <md-divider vertical inset></md-divider>
+          <awc-divider vertical inset></awc-divider>
           <span style="font: 400 14px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface, #1C1B1F); display: flex; align-items: center;">Right</span>
         </div>
       </div>
@@ -123,7 +123,7 @@ export const InAList: Story = {
         <span style="font-family: 'Material Symbols Outlined'; font-size: 24px; color: var(--md-sys-color-on-surface-variant, #49454F);">send</span>
         <span>Sent</span>
       </div>
-      <md-divider inset-start style="--md-divider-inset-start: 56px;"></md-divider>
+      <awc-divider inset-start style="--md-divider-inset-start: 56px;"></awc-divider>
       <div style="${listItemStyle}; display: flex; align-items: center; gap: 16px;">
         <span style="font-family: 'Material Symbols Outlined'; font-size: 24px; color: var(--md-sys-color-on-surface-variant, #49454F);">drafts</span>
         <span>Drafts</span>
@@ -132,7 +132,7 @@ export const InAList: Story = {
         <span style="font-family: 'Material Symbols Outlined'; font-size: 24px; color: var(--md-sys-color-on-surface-variant, #49454F);">delete</span>
         <span>Trash</span>
       </div>
-      <md-divider></md-divider>
+      <awc-divider></awc-divider>
       <div style="${listItemStyle}; display: flex; align-items: center; gap: 16px;">
         <span style="font-family: 'Material Symbols Outlined'; font-size: 24px; color: var(--md-sys-color-on-surface-variant, #49454F);">settings</span>
         <span>Settings</span>
@@ -151,9 +151,9 @@ export const RTL: Story = {
   render: () => html`
     <div dir="rtl" style="width: 360px; background: var(--md-sys-color-surface, #FFFBFE); border-radius: 12px; overflow: hidden; box-shadow: var(--md-sys-elevation-1, 0 1px 2px rgba(0,0,0,0.3));">
       <div style="${listItemStyle}">عنصر أول</div>
-      <md-divider inset-start></md-divider>
+      <awc-divider inset-start></awc-divider>
       <div style="${listItemStyle}">عنصر ثاني</div>
-      <md-divider inset-start></md-divider>
+      <awc-divider inset-start></awc-divider>
       <div style="${listItemStyle}">عنصر ثالث</div>
     </div>
     <div style="margin-top: 12px; padding: 12px 16px; background: var(--md-sys-color-surface-variant, #E7E0EC); border-radius: 8px; font: 400 13px/18px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant, #49454F);">
@@ -167,9 +167,9 @@ export const DarkTheme: Story = {
   render: () => html`
     <div style="width: 360px; background: var(--md-sys-color-surface, #FFFBFE); border-radius: 12px; overflow: hidden; box-shadow: var(--md-sys-elevation-1, 0 1px 2px rgba(0,0,0,0.3));">
       <div style="${listItemStyle}">Item one</div>
-      <md-divider></md-divider>
+      <awc-divider></awc-divider>
       <div style="${listItemStyle}">Item two</div>
-      <md-divider inset></md-divider>
+      <awc-divider inset></awc-divider>
       <div style="${listItemStyle}">Item three</div>
     </div>
   `,
@@ -195,7 +195,7 @@ export const CustomCSS: Story = {
         <div style="${labelStyle}">Thick + primary color</div>
         <div style="background: var(--md-sys-color-surface, #FFFBFE); border-radius: 12px; overflow: hidden; box-shadow: var(--md-sys-elevation-1, 0 1px 2px rgba(0,0,0,0.3));">
           <div style="${listItemStyle}">Above</div>
-          <md-divider class="thick-divider"></md-divider>
+          <awc-divider class="thick-divider"></awc-divider>
           <div style="${listItemStyle}">Below</div>
         </div>
       </div>
@@ -203,7 +203,7 @@ export const CustomCSS: Story = {
         <div style="${labelStyle}">Subtle (very light)</div>
         <div style="background: var(--md-sys-color-surface, #FFFBFE); border-radius: 12px; overflow: hidden; box-shadow: var(--md-sys-elevation-1, 0 1px 2px rgba(0,0,0,0.3));">
           <div style="${listItemStyle}">Above</div>
-          <md-divider class="subtle-divider"></md-divider>
+          <awc-divider class="subtle-divider"></awc-divider>
           <div style="${listItemStyle}">Below</div>
         </div>
       </div>
@@ -211,7 +211,7 @@ export const CustomCSS: Story = {
         <div style="${labelStyle}">Wide inset start (72px)</div>
         <div style="background: var(--md-sys-color-surface, #FFFBFE); border-radius: 12px; overflow: hidden; box-shadow: var(--md-sys-elevation-1, 0 1px 2px rgba(0,0,0,0.3));">
           <div style="${listItemStyle}">Above</div>
-          <md-divider inset-start class="wide-inset"></md-divider>
+          <awc-divider inset-start class="wide-inset"></awc-divider>
           <div style="${listItemStyle}">Below</div>
         </div>
       </div>
@@ -277,11 +277,11 @@ export const Responsiveness: Story = {
               <div class="div-resp-vp__label">${vp.label}</div>
               <div class="div-resp-vp" style="inline-size: ${vp.width}; max-inline-size: 100%;">
                 <div style="${listItemStyle}">Inbox</div>
-                <md-divider inset-start style="--md-divider-inset-start: 56px;"></md-divider>
+                <awc-divider inset-start style="--md-divider-inset-start: 56px;"></awc-divider>
                 <div style="${listItemStyle}">Sent</div>
-                <md-divider inset-start style="--md-divider-inset-start: 56px;"></md-divider>
+                <awc-divider inset-start style="--md-divider-inset-start: 56px;"></awc-divider>
                 <div style="${listItemStyle}">Drafts</div>
-                <md-divider></md-divider>
+                <awc-divider></awc-divider>
                 <div style="${listItemStyle}">Settings</div>
               </div>
             </div>
@@ -304,11 +304,11 @@ export const Responsiveness: Story = {
               <div class="div-resp-vp" style="inline-size: ${vp.width}; max-inline-size: 100%; padding: 8px 12px;">
                 <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; block-size: 40px;">
                   <span style="font: 500 13px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface);">View</span>
-                  <md-divider vertical style="block-size: 24px; align-self: center;"></md-divider>
+                  <awc-divider vertical style="block-size: 24px; align-self: center;"></awc-divider>
                   <span style="font: 400 13px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant);">List</span>
-                  <md-divider vertical style="block-size: 24px; align-self: center;"></md-divider>
+                  <awc-divider vertical style="block-size: 24px; align-self: center;"></awc-divider>
                   <span style="font: 400 13px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant);">Grid</span>
-                  <md-divider vertical style="block-size: 24px; align-self: center;"></md-divider>
+                  <awc-divider vertical style="block-size: 24px; align-self: center;"></awc-divider>
                   <span style="font: 400 13px/20px Roboto, sans-serif; color: var(--md-sys-color-on-surface-variant);">Board</span>
                 </div>
               </div>
@@ -324,9 +324,9 @@ export const Responsiveness: Story = {
         </p>
         <div class="div-resp-vp div-resp-live">
           <div style="${listItemStyle}">Item one</div>
-          <md-divider inset-start style="--md-divider-inset-start: 56px;"></md-divider>
+          <awc-divider inset-start style="--md-divider-inset-start: 56px;"></awc-divider>
           <div style="${listItemStyle}">Item two</div>
-          <md-divider></md-divider>
+          <awc-divider></awc-divider>
           <div style="${listItemStyle}">Item three</div>
         </div>
       </section>

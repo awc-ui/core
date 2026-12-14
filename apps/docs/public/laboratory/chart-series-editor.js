@@ -1,6 +1,6 @@
-// One control per public md-chart-series prop. The editor adapts these fields to
+// One control per public awc-chart-series prop. The editor adapts these fields to
 // the published series[] API so the same state works with npm 1.1.0 and native.
-export const CHART_SERIES_TAGS = Object.freeze(['md-area-chart', 'md-bar-chart', 'md-line-chart']);
+export const CHART_SERIES_TAGS = Object.freeze(['awc-area-chart', 'awc-bar-chart', 'awc-line-chart']);
 const field = (name, kind, note = '', extra = {}) => Object.freeze({ name, key: name, kind, note, ...extra });
 export const CHART_SERIES_FIELDS = Object.freeze([
   field('label', 'text', 'Name in the legend and tooltip.'),
@@ -85,25 +85,25 @@ function renderField(spec, value, index) {
   let control;
   if (spec.kind === 'choice' || spec.kind === 'boolean') {
     const choices = spec.kind === 'boolean' ? [['true', 'On'], ['false', 'Off']] : spec.choices.map(item => [item, item]);
-    control = `<md-select ${attrs} variant="outlined" density="-3" value="${escape(value === undefined ? '' : String(value))}"><md-select-option value="">Default</md-select-option>${choices.map(([key, label]) => `<md-select-option value="${key}">${label}</md-select-option>`).join('')}</md-select>`;
+    control = `<awc-select ${attrs} variant="outlined" density="-3" value="${escape(value === undefined ? '' : String(value))}"><awc-select-option value="">Default</awc-select-option>${choices.map(([key, label]) => `<awc-select-option value="${key}">${label}</awc-select-option>`).join('')}</awc-select>`;
   } else {
     const structured = ['array', 'object'].includes(spec.kind);
     const shown = value === undefined ? '' : structured ? JSON.stringify(value, null, 2) : value;
-    control = `<md-text-field ${attrs} variant="outlined" density="-3" ${structured ? 'multiline="fixed" rows="3"' : `type="${spec.kind === 'number' ? 'number' : 'text'}"`} value="${escape(shown)}" placeholder="${structured ? spec.kind === 'array' ? '[18, 28, 42]' : '{&quot;0&quot;: &quot;primary&quot;}' : 'Default'}"></md-text-field>`;
+    control = `<awc-text-field ${attrs} variant="outlined" density="-3" ${structured ? 'multiline="fixed" rows="3"' : `type="${spec.kind === 'number' ? 'number' : 'text'}"`} value="${escape(shown)}" placeholder="${structured ? spec.kind === 'array' ? '[18, 28, 42]' : '{&quot;0&quot;: &quot;primary&quot;}' : 'Default'}"></awc-text-field>`;
   }
-  return `<div class="chart-series-field"><div class="prop-heading"><label class="prop-label" for="${id}"><code>${spec.name}</code></label>${!spec.required && spec.kind === 'text' ? `<md-button variant="text" size="xs" data-series-unset="${spec.name}" data-series-index="${index}" aria-label="Unset Series ${index + 1} ${spec.name}">Unset</md-button>` : ''}</div>${control}<p class="prop-note" id="${id}-note">${escape(spec.note)}</p><span class="prop-error" role="status" id="${id}-error" hidden></span></div>`;
+  return `<div class="chart-series-field"><div class="prop-heading"><label class="prop-label" for="${id}"><code>${spec.name}</code></label>${!spec.required && spec.kind === 'text' ? `<awc-button variant="text" size="xs" data-series-unset="${spec.name}" data-series-index="${index}" aria-label="Unset Series ${index + 1} ${spec.name}">Unset</awc-button>` : ''}</div>${control}<p class="prop-note" id="${id}-note">${escape(spec.note)}</p><span class="prop-error" role="status" id="${id}-error" hidden></span></div>`;
 }
 
 export function renderChartSeriesEditor(tag, series) {
   if (!CHART_SERIES_TAGS.includes(tag)) return '';
   const list = Array.isArray(series) ? series : [];
   const search = `series ${CHART_SERIES_FIELDS.map(item => `${item.name} ${item.key} ${item.note}`).join(' ')}`.toLowerCase();
-  return `<section class="prop-control chart-series-editor" data-search="${escape(search)}" aria-label="Chart series"><div class="chart-series-toolbar"><strong>Series <span class="chart-series-count">${list.length}</span></strong><md-button variant="tonal" size="xs" data-series-action="add">Add series</md-button></div><p class="prop-note">Configure each series separately. Changes update the chart and usage code.</p>${list.length ? list.map((item, index) => `<section class="chart-series-card" aria-label="Series ${index + 1}"><header><h4>Series ${index + 1}</h4><div class="chart-series-actions"><md-button variant="text" size="xs" data-series-action="up" data-series-index="${index}" aria-label="Move series ${index + 1} up" ${index === 0 ? 'disabled' : ''}>↑</md-button><md-button variant="text" size="xs" data-series-action="down" data-series-index="${index}" aria-label="Move series ${index + 1} down" ${index === list.length - 1 ? 'disabled' : ''}>↓</md-button><md-button variant="text" size="xs" data-series-action="remove" data-series-index="${index}" aria-label="Remove series ${index + 1}">Remove</md-button></div></header>${record(item) ? CHART_SERIES_FIELDS.slice(0, 4).map(spec => renderField(spec, item[spec.key], index)).join('') + `<details data-series-details="${index}"><summary>More series properties</summary>${CHART_SERIES_FIELDS.slice(4).map(spec => renderField(spec, item[spec.key], index)).join('')}</details>` : '<p class="prop-note">This entry is not a series object. Remove it to add a new series.</p>'}</section>`).join('') : '<p class="prop-note chart-series-empty">No series yet. Add a series to start plotting data.</p>'}</section>`;
+  return `<section class="prop-control chart-series-editor" data-search="${escape(search)}" aria-label="Chart series"><div class="chart-series-toolbar"><strong>Series <span class="chart-series-count">${list.length}</span></strong><awc-button variant="tonal" size="xs" data-series-action="add">Add series</awc-button></div><p class="prop-note">Configure each series separately. Changes update the chart and usage code.</p>${list.length ? list.map((item, index) => `<section class="chart-series-card" aria-label="Series ${index + 1}"><header><h4>Series ${index + 1}</h4><div class="chart-series-actions"><awc-button variant="text" size="xs" data-series-action="up" data-series-index="${index}" aria-label="Move series ${index + 1} up" ${index === 0 ? 'disabled' : ''}>↑</awc-button><awc-button variant="text" size="xs" data-series-action="down" data-series-index="${index}" aria-label="Move series ${index + 1} down" ${index === list.length - 1 ? 'disabled' : ''}>↓</awc-button><awc-button variant="text" size="xs" data-series-action="remove" data-series-index="${index}" aria-label="Remove series ${index + 1}">Remove</awc-button></div></header>${record(item) ? CHART_SERIES_FIELDS.slice(0, 4).map(spec => renderField(spec, item[spec.key], index)).join('') + `<details data-series-details="${index}"><summary>More series properties</summary>${CHART_SERIES_FIELDS.slice(4).map(spec => renderField(spec, item[spec.key], index)).join('')}</details>` : '<p class="prop-note">This entry is not a series object. Remove it to add a new series.</p>'}</section>`).join('') : '<p class="prop-note chart-series-empty">No series yet. Add a series to start plotting data.</p>'}</section>`;
 }
 
 export function bindChartSeriesEditor(root, { getSeries, onChange, onStructureChange, searchInput }) {
   const update = (input, value) => onChange(updateChartSeriesField(getSeries(), Number(input.dataset.seriesIndex), input.dataset.seriesField || input.dataset.seriesUnset, value));
-  root.querySelectorAll('[data-series-field]').forEach(input => input.addEventListener(input.tagName === 'MD-SELECT' ? 'mdChange' : 'mdInput', event => {
+  root.querySelectorAll('[data-series-field]').forEach(input => input.addEventListener(input.tagName === 'AWC-SELECT' ? 'mdChange' : 'mdInput', event => {
     if (event.target !== input) return;
     const error = root.querySelector(`#${input.id}-error`);
     try {

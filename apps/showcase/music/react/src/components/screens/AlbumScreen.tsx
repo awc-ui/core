@@ -57,14 +57,14 @@ export function AlbumScreen({ slug }: { slug: string }) {
                 <span className="person-row__meta">{clock(albumDuration(album))}</span>
               </div>
               <div className="row">
-                <md-button
+                <awc-button
                   class="release-head__play"
                   variant="filled"
                   icon="play_arrow"
                   onClick={() => tracks[0] && player.play(tracks[0])}
                 >
                   {t('music.action.playAll')}
-                </md-button>
+                </awc-button>
               </div>
             </div>
           </div>

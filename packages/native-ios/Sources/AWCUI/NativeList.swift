@@ -8,7 +8,7 @@ import UIKit
 
 // MARK: List model and runtime
 
-/// md-list's property logic (md-list.tsx).
+/// awc-list's property logic (awc-list.tsx).
 struct AWCListModel: Equatable {
     var listStyle = "standard", selectionMode = "none", interactionMode = "single-action", reorderable = false
     var label = "", labelledby = "", roleOverride = "", density: Double? = nil
@@ -25,7 +25,7 @@ struct AWCListModel: Equatable {
     }
 }
 
-/// Roving focus, selection and disclosure state owned by one md-list (the source keeps
+/// Roving focus, selection and disclosure state owned by one awc-list (the source keeps
 /// it on the rows' reflected properties; native keeps one observable owner).
 @Observable final class AWCListRuntime {
     var selection: Set<String> = []
@@ -139,7 +139,7 @@ struct AWCListModel: Equatable {
     func seed(_ items: [AWCNode], mode: String) {
         guard !seeded else { return }; seeded = true
         selection = Set(items.filter { $0.properties["selected"]?.bool == true && $0.properties["expandable"]?.bool != true }.map(\.id))
-        for item in items { for child in item.children(inSlot: "expanded-content") where child.tag == "md-list-item" && child.properties["selected"]?.bool == true { selection.insert(child.id) } }
+        for item in items { for child in item.children(inSlot: "expanded-content") where child.tag == "awc-list-item" && child.properties["selected"]?.bool == true { selection.insert(child.id) } }
     }
     func isSelected(_ id: String, fallback: Bool) -> Bool { seeded ? selection.contains(id) : fallback }
     var focusableIDs: [String] { rows.filter(\.focusable).map(\.id) }
@@ -188,7 +188,7 @@ struct AWCListModel: Equatable {
     }
     func move(_ key: String, from id: String) -> Bool {
         let ids = focusableIDs; guard !ids.isEmpty else { return false }
-        // md-list handleKeyDown: from a row that is not a stop (an expandable-only row's caret) ArrowDown goes to the first stop
+        // awc-list handleKeyDown: from a row that is not a stop (an expandable-only row's caret) ArrowDown goes to the first stop
         // and ArrowUp to the last.
         let at = ids.firstIndex(of: id) ?? -1
         let target: String
@@ -313,10 +313,10 @@ struct AWCNativeListView: View {
         let model = model, a = appearance
         let scale = AWCNativeDensity.resolve(model.density, inherited: inheritedDensity)
         let rung = (model.density ?? 0) <= -2 ? model.density! : (inheritedRung ?? spacingRung)
-        let authoredItems = node.children.filter { $0.tag == "md-list-item" }
+        let authoredItems = node.children.filter { $0.tag == "awc-list-item" }
         let items = runtime.ordered(authoredItems)
         // Rows re-slot among themselves; interleaved dividers keep their positions.
-        let display: [AWCNode] = { var k = 0; return node.children.filter { $0.tag != "#text" }.map { c in if c.tag == "md-list-item" { defer { k += 1 }; return items[k] }; return c } }()
+        let display: [AWCNode] = { var k = 0; return node.children.filter { $0.tag != "#text" }.map { c in if c.tag == "awc-list-item" { defer { k += 1 }; return items[k] }; return c } }()
         let segmented = model.listStyle == "segmented"
         let padBlock = a.paddingBlock ?? (segmented ? 0 : (rung <= -3 ? 4 : 8)), padInline = a.paddingInline ?? 0
         let shape = AWCNativeCornerShape(corners: a.containerShape ?? .points(0))
@@ -324,7 +324,7 @@ struct AWCNativeListView: View {
         VStack(spacing: segmented ? (a.segmentedGap ?? 2) : 0) {
             if node.children.allSatisfy({ $0.tag == "#text" }) { Color.clear.frame(height: 0) }
             ForEach(display) { child in
-                if child.tag == "md-list-item" {
+                if child.tag == "awc-list-item" {
                     let index = items.firstIndex { $0.id == child.id } ?? 0
                     AWCNativeListItemView(node: child, theme: theme, ctx: context(index: index, count: items.count, model: model, rung: rung), runtime: runtime,
                                           emitItem: emitItem, renderChild: renderChild)
@@ -345,7 +345,7 @@ struct AWCNativeListView: View {
         .onChange(of: authoredItems.map(\.id)) { _, _ in runtime.order = nil }
         .environment(\.awcNativeDensity, scale)
         .environment(\.awcListSpacingRung, rung)
-        .awcInspect(nodeID: node.id, name: "md-list") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-list") { _ in
             ["role": .string(model.role(expandableRows: items.contains { $0.properties["expandable"]?.bool == true })), "name": .string(accessibleName),
              "activeID": .string(runtime.activeID ?? ""), "selection": .array(runtime.selection.sorted().map { .string($0) }),
              "padding": .array([.number(padBlock), .number(padInline), .number(padBlock), .number(padInline)]), "paddingBlockInline": .array([.number(padBlock), .number(padInline)]),
@@ -357,7 +357,7 @@ struct AWCNativeListView: View {
     private func configure(_ items: [AWCNode], model: AWCListModel) {
         runtime.emitList = emitList; runtime.emitItem = emitItem; runtime.selectionMode = model.selectionMode
         controllers[node.id]?.runtime = runtime
-        runtime.reorderable = model.reorderable; runtime.authored = node.children.filter { $0.tag == "md-list-item" }.map(\.id)
+        runtime.reorderable = model.reorderable; runtime.authored = node.children.filter { $0.tag == "awc-list-item" }.map(\.id)
         runtime.seed(items, mode: model.selectionMode)
         let inSelection = model.selectionMode != "none"
         runtime.rows = items.map { item in
@@ -365,7 +365,7 @@ struct AWCNativeListView: View {
             let participates = inSelection && !m.expandable
             let interactive = !m.disabled && (m.type != "text" || inSelection || m.expandable)
             let expandableOnly = m.expandable && !participates && m.type == "text"
-            // md-list isItemFocusable: in a selection list every enabled row is a roving stop, expandable rows included.
+            // awc-list isItemFocusable: in a selection list every enabled row is a roving stop, expandable rows included.
             let focusable = !m.hidden && !m.disabled && (inSelection || model.reorderable || m.type != "text")
             _ = (interactive, expandableOnly)
             return (item.id, AWCListRuntime.label(item), focusable, m.expandable, item)
@@ -382,17 +382,17 @@ struct AWCNativeListView: View {
 }
 
 extension AWCNativeView {
-    /// md-list: the dedicated renderer; md-list-item children render through it.
+    /// awc-list: the dedicated renderer; awc-list-item children render through it.
     var nativeList: some View {
         AWCNativeListView(node: node, theme: theme, emitList: { name, detail in emit(name, detail) },
                           emitItem: { id, name, detail in emitItem(id, name, detail) }, renderChild: { child($0) })
     }
-    /// A standalone md-list-item (no hosting list: 24px icons, `listitem`, no roving).
+    /// A standalone awc-list-item (no hosting list: 24px icons, `listitem`, no roving).
     var nativeListItem: some View {
         AWCNativeListItemView(node: node, theme: theme, ctx: nil, runtime: nil, emitItem: { id, name, detail in emitItem(id, name, detail) }, renderChild: { child($0) })
     }
     func emitItem(_ id: String, _ name: String, _ detail: AWCValue) {
-        let event = AWCEvent(name: name, tag: "md-list-item", nodeID: id, detail: detail)
+        let event = AWCEvent(name: name, tag: "awc-list-item", nodeID: id, detail: detail)
         onEvent(AWCEventDispatcher.dispatch(event, through: eventDispatcher, targetListeners: eventTargetListeners).observedEvent)
     }
 }

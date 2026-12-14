@@ -40,7 +40,7 @@ const icon = (name) =>
   name +
   "</span>";
 const btn = (label, action, variant = "outlined", glyph = "") =>
-  '<md-button variant="' +
+  '<awc-button variant="' +
   variant +
   '" data-action="' +
   action +
@@ -49,15 +49,15 @@ const btn = (label, action, variant = "outlined", glyph = "") =>
   (/^arrow_(forward|back|outward)$/.test(glyph) ? " mirror-icon" : "") +
   ">" +
   label +
-  "</md-button>";
+  "</awc-button>";
 const status = (label, live = false) =>
   '<span class="status" data-status="' +
   esc(label) +
-  '"><md-status-dot inline size="small"' +
+  '"><awc-status-dot inline size="small"' +
   (live ? " live" : "") +
   ' state="' +
   statusDot(label) +
-  '"></md-status-dot>' +
+  '"></awc-status-dot>' +
   esc(label) +
   "</span>";
 const brand = () =>
@@ -136,7 +136,7 @@ async function ready(root = document) {
       ...new Set(
         $$("*", root)
           .map((el) => el.localName)
-          .filter((tag) => tag.startsWith("md-")),
+          .filter((tag) => tag.startsWith("awc-")),
       ),
     ].map((tag) => customElements.whenDefined(tag)),
   );
@@ -151,31 +151,31 @@ function shell() {
     : "DO";
   app.innerHTML = `
     <div class="app-shell">
-      <md-navigation-rail id="nav" variant="${state.navExpanded ? "expanded" : "standard"}"
+      <awc-navigation-rail id="nav" variant="${state.navExpanded ? "expanded" : "standard"}"
         expandable toggle-label="Expand or collapse navigation" full-height
         label="Main navigation" active-index="${activeIndex}">
         <span slot="logo" class="nav-logo-mark" aria-label="Sentinel">${icon("monitor_heart")}</span>
         <div slot="logo-expanded" class="rail-brand"><span class="nav-logo-mark">${icon("monitor_heart")}</span><span>Sentinel</span></div>
-        ${navItems.map(([value, glyph, label]) => `<md-navigation-rail-tab value="${value}" icon="${glyph}" label="${label}"${value === "alarms" && activeAlarms().length ? ` badge-value="${activeAlarms().length}"` : ""}></md-navigation-rail-tab>`).join("")}
-        <md-avatar slot="footer-leading" initials="${esc(initials)}" name="${esc(accountName)}" size="32"></md-avatar>
-        <div slot="footer-content" class="rail-account"><div class="rail-account-copy"><div class="user-name" ${state.session ? 'translate="no"' : ""}>${esc(accountName)}</div><div class="user-role">${accountState}</div></div><md-tooltip text="Make it yours"><md-icon-button icon="tune" aria-label="Make it yours" data-action="appearance"></md-icon-button></md-tooltip></div>
-      </md-navigation-rail>
+        ${navItems.map(([value, glyph, label]) => `<awc-navigation-rail-tab value="${value}" icon="${glyph}" label="${label}"${value === "alarms" && activeAlarms().length ? ` badge-value="${activeAlarms().length}"` : ""}></awc-navigation-rail-tab>`).join("")}
+        <awc-avatar slot="footer-leading" initials="${esc(initials)}" name="${esc(accountName)}" size="32"></awc-avatar>
+        <div slot="footer-content" class="rail-account"><div class="rail-account-copy"><div class="user-name" ${state.session ? 'translate="no"' : ""}>${esc(accountName)}</div><div class="user-role">${accountState}</div></div><awc-tooltip text="Make it yours"><awc-icon-button icon="tune" aria-label="Make it yours" data-action="appearance"></awc-icon-button></awc-tooltip></div>
+      </awc-navigation-rail>
       <div class="workspace">
-        <md-app-bar class="topbar">
-          <md-breadcrumbs id="breadcrumbs" slot="headline" label="Plant location" separator="/"
+        <awc-app-bar class="topbar">
+          <awc-breadcrumbs id="breadcrumbs" slot="headline" label="Plant location" separator="/"
             items-before-collapse="0" items-after-collapse="1" expand-label="Show plant breadcrumb">
-            <md-breadcrumb-item href="#/overview" icon="domain">North water treatment</md-breadcrumb-item>
-            <md-breadcrumb-item>${current[2]}</md-breadcrumb-item>
-          </md-breadcrumbs>
+            <awc-breadcrumb-item href="#/overview" icon="domain">North water treatment</awc-breadcrumb-item>
+            <awc-breadcrumb-item>${current[2]}</awc-breadcrumb-item>
+          </awc-breadcrumbs>
           <span slot="trailing" class="toolbar-live">${status(state.live ? "Running" : "Paused", state.live)} <span class="muted">Simulation</span></span>
-          <md-tooltip slot="trailing" class="toolbar-personalize" text="Make it yours"><md-icon-button icon="tune" aria-label="Make it yours" data-action="appearance"></md-icon-button></md-tooltip>
-          <md-button slot="trailing" variant="outlined" icon="verified_user" data-action="${state.session ? "security" : "login"}">${state.session ? "Account" : "Sign in"}</md-button>
-        </md-app-bar>
+          <awc-tooltip slot="trailing" class="toolbar-personalize" text="Make it yours"><awc-icon-button icon="tune" aria-label="Make it yours" data-action="appearance"></awc-icon-button></awc-tooltip>
+          <awc-button slot="trailing" variant="outlined" icon="verified_user" data-action="${state.session ? "security" : "login"}">${state.session ? "Account" : "Sign in"}</awc-button>
+        </awc-app-bar>
         <main id="main" tabindex="-1"></main>
       </div>
-      <md-navigation-bar id="mobile-nav" aria-label="Main navigation" active-index="${activeIndex}" manual-activation>
-        ${navItems.map(([value, glyph, label]) => `<md-navigation-tab icon="${glyph}" active-icon="${glyph}" label="${label}"${value === "alarms" && activeAlarms().length ? ` badge-value="${activeAlarms().length}"` : ""}></md-navigation-tab>`).join("")}
-      </md-navigation-bar>
+      <awc-navigation-bar id="mobile-nav" aria-label="Main navigation" active-index="${activeIndex}" manual-activation>
+        ${navItems.map(([value, glyph, label]) => `<awc-navigation-tab icon="${glyph}" active-icon="${glyph}" label="${label}"${value === "alarms" && activeAlarms().length ? ` badge-value="${activeAlarms().length}"` : ""}></awc-navigation-tab>`).join("")}
+      </awc-navigation-bar>
     </div>`;
   localize(app, appearance.language);
   $("#nav").addEventListener("mdTabChange", (e) => {
@@ -219,11 +219,11 @@ function heading(title, text, actions = "") {
   );
 }
 function footer() {
-  return '<footer class="page-footer"><span>Simulated telemetry · North water treatment · UTC <span id="sample-time">14:36:00</span></span><md-button variant="text" size="xs" data-action="components" icon="widgets">Built with AWC UI</md-button></footer>';
+  return '<footer class="page-footer"><span>Simulated telemetry · North water treatment · UTC <span id="sample-time">14:36:00</span></span><awc-button variant="text" size="xs" data-action="components" icon="widgets">Built with AWC UI</awc-button></footer>';
 }
 function metric(label, value, unit, copy, glyph, spark) {
   return (
-    '<md-card class="metric" variant="outlined"><div class="metric-label">' +
+    '<awc-card class="metric" variant="outlined"><div class="metric-label">' +
     label +
     icon(glyph) +
     '</div><div class="metric-value">' +
@@ -236,36 +236,36 @@ function metric(label, value, unit, copy, glyph, spark) {
     copy +
     "</span>" +
     (spark
-      ? '<md-sparkline data-spark="' +
+      ? '<awc-sparkline data-spark="' +
         spark +
-        '" height="30px" show-marks="none" show-tooltip="false" aria-hidden="true"></md-sparkline>'
+        '" height="30px" show-marks="none" show-tooltip="false" aria-hidden="true"></awc-sparkline>'
       : "") +
-    "</div></md-card>"
+    "</div></awc-card>"
   );
 }
 function rangeControl(id = "range") {
   return (
-    '<md-segmented-button-set id="' +
+    '<awc-segmented-button-set id="' +
     id +
     '" aria-label="Trend time range">' +
     ["1h", "6h", "24h"]
       .map(
         (r) =>
-          '<md-segmented-button value="' +
+          '<awc-segmented-button value="' +
           r +
           '" label="' +
           r +
           '" ' +
           (state.range === r ? "selected" : "") +
-          " no-checkmark></md-segmented-button>",
+          " no-checkmark></awc-segmented-button>",
       )
       .join("") +
-    "</md-segmented-button-set>"
+    "</awc-segmented-button-set>"
   );
 }
 function trendPanel(large = false) {
   return (
-    '<md-card variant="outlined" class="panel"><div class="panel-heading"><div><h2>' +
+    '<awc-card variant="outlined" class="panel"><div class="panel-heading"><div><h2>' +
     (large ? "Process historian" : "Flow performance") +
     "</h2><p>" +
     (large
@@ -275,38 +275,38 @@ function trendPanel(large = false) {
     rangeControl() +
     '</div><div class="chart-meta"><div><strong id="chart-latest">1,248</strong> <span id="chart-unit">m³/h</span></div><span class="row small">' +
     status(state.live ? "Running" : "Paused") +
-    '<span>Simulated samples</span></span></div><md-line-chart id="trend-chart" height="' +
+    '<span>Simulated samples</span></span></div><awc-line-chart id="trend-chart" height="' +
     (large ? "390px" : "235px") +
     '" summary="Simulated process history" ' +
     (large ? 'zoom="both"' : "") +
-    '></md-line-chart><span id="chart-loading-status" class="visually-hidden" role="status"></span></md-card>'
+    '></awc-line-chart><span id="chart-loading-status" class="visually-hidden" role="status"></span></awc-card>'
   );
 }
 function alarmPreview() {
   const alarms = activeAlarms();
   return `
-    <md-card class="panel" variant="outlined">
+    <awc-card class="panel" variant="outlined">
       <div class="panel-heading">
-        <div class="row"><h2>Needs attention</h2><span class="badge-anchor"><md-badge value="${alarms.length}" max="99"></md-badge></span></div>
-        <md-button variant="text" size="xs" data-action="alarms" trailing-icon="arrow_forward" mirror-icon>View all</md-button>
+        <div class="row"><h2>Needs attention</h2><span class="badge-anchor"><awc-badge value="${alarms.length}" max="99"></awc-badge></span></div>
+        <awc-button variant="text" size="xs" data-action="alarms" trailing-icon="arrow_forward" mirror-icon>View all</awc-button>
       </div>
       ${
         alarms.length
-          ? `<md-list class="alarm-preview-list" label="Alarms needing attention" interaction-mode="multi-action">
+          ? `<awc-list class="alarm-preview-list" label="Alarms needing attention" interaction-mode="multi-action">
         ${alarms
           .slice(0, 3)
           .map(
             (a) => `
-          <md-list-item headline="${esc(a.title)}" overline="${a.asset} · ${a.time} UTC"
+          <awc-list-item headline="${esc(a.title)}" overline="${a.asset} · ${a.time} UTC"
             supporting-text="${a.severity}" leading-icon="${a.severity === "Critical" ? "priority_high" : a.severity === "Info" ? "info" : "warning"}">
-            <md-tooltip slot="trailing" text="Acknowledge ${a.asset} alarm"><md-icon-button icon="done_all" aria-label="Acknowledge ${esc(a.title)} on ${a.asset}" data-action="ack:${a.id}"></md-icon-button></md-tooltip>
-          </md-list-item>`,
+            <awc-tooltip slot="trailing" text="Acknowledge ${a.asset} alarm"><awc-icon-button icon="done_all" aria-label="Acknowledge ${esc(a.title)} on ${a.asset}" data-action="ack:${a.id}"></awc-icon-button></awc-tooltip>
+          </awc-list-item>`,
           )
           .join("")}
-      </md-list>`
+      </awc-list>`
           : `<div class="table-empty">${icon("check_circle")}<h3>All caught up</h3><p class="muted small">All demo alarms are acknowledged.</p></div>`
       }
-    </md-card>`;
+    </awc-card>`;
 }
 function process() {
   return `
@@ -317,7 +317,7 @@ function process() {
         .map(
           (a, i) => `
         <li>
-          <md-card class="process-equipment" variant="filled" interactive full-height
+          <awc-card class="process-equipment" variant="filled" interactive full-height
             data-action="asset:${a.id}" aria-label="Inspect ${esc(a.name)} (${a.id}), ${a.area}, ${a.status}">
             <div class="process-card-heading">
               <div><p class="process-caption">Stage ${i + 1}</p><h3>${a.area}</h3></div>
@@ -328,9 +328,9 @@ function process() {
               <p class="process-caption">${a.signal}</p>
               <p class="process-value"><span data-value="${a.id}">${number(sampleValue(a, state.tick))}</span> <span class="process-unit">${a.unit}</span></p>
             </div>
-            <md-divider></md-divider>
+            <awc-divider></awc-divider>
             <div class="process-card-footer">${status(a.status)}<span class="process-inspect">Inspect ${icon("arrow_forward")}</span></div>
-          </md-card>
+          </awc-card>
         </li>`,
         )
         .join("")}
@@ -401,7 +401,7 @@ function overview() {
 }
 function assetTable(full) {
   return (
-    '<md-table-container variant="outlined" shape="medium"><md-table-toolbar slot="top" class="asset-toolbar" headline="' +
+    '<awc-table-container variant="outlined" shape="medium"><awc-table-toolbar slot="top" class="asset-toolbar" headline="' +
     (full ? "Equipment registry" : "Asset health") +
     '" supporting-text="' +
     (full
@@ -409,28 +409,28 @@ function assetTable(full) {
       : "Current state across the treatment train") +
     '">' +
     (full
-      ? '<div slot="actions" class="asset-filters"><md-text-field id="asset-search" name="asset-query" label="Filter assets" value="' +
+      ? '<div slot="actions" class="asset-filters"><awc-text-field id="asset-search" name="asset-query" label="Filter assets" value="' +
         esc(state.query) +
-        '" variant="outlined"></md-text-field><md-select id="area-select" label="Process area" value="' +
+        '" variant="outlined"></awc-text-field><awc-select id="area-select" label="Process area" value="' +
         state.area +
-        '" name="area"><md-select-option value="all" label="All areas"></md-select-option>' +
+        '" name="area"><awc-select-option value="all" label="All areas"></awc-select-option>' +
         ["Intake", "Filtration", "Storage", "Distribution"]
           .map(
             (a) =>
-              '<md-select-option value="' +
+              '<awc-select-option value="' +
               a +
               '" label="' +
               a +
-              '"></md-select-option>',
+              '"></awc-select-option>',
           )
           .join("") +
-        "</md-select></div>"
-      : '<md-button slot="actions" variant="text" icon="arrow_forward" mirror-icon data-action="assets">All assets</md-button>') +
-    '</md-table-toolbar><md-table id="asset-table" label="Equipment health" min-width="760px" column-template="minmax(195px,1.6fr) minmax(115px,1fr) minmax(115px,1fr) minmax(110px,1fr) minmax(120px,1fr) 85px" sort-by="' +
+        "</awc-select></div>"
+      : '<awc-button slot="actions" variant="text" icon="arrow_forward" mirror-icon data-action="assets">All assets</awc-button>') +
+    '</awc-table-toolbar><awc-table id="asset-table" label="Equipment health" min-width="760px" column-template="minmax(195px,1.6fr) minmax(115px,1fr) minmax(115px,1fr) minmax(110px,1fr) minmax(120px,1fr) 85px" sort-by="' +
     state.sortBy +
     '" sort-order="' +
     state.order +
-    '"><md-table-head><md-table-row rowgroup="head">' +
+    '"><awc-table-head><awc-table-row rowgroup="head">' +
     [
       ["name", "Equipment"],
       ["area", "Area"],
@@ -438,24 +438,24 @@ function assetTable(full) {
     ]
       .map(
         ([key, label]) =>
-          '<md-table-cell head scope="col"><md-table-sort-label column="' +
+          '<awc-table-cell head scope="col"><awc-table-sort-label column="' +
           key +
           '">' +
           label +
-          "</md-table-sort-label></md-table-cell>",
+          "</awc-table-sort-label></awc-table-cell>",
       )
       .join("") +
-    '<md-table-cell head scope="col">Reading</md-table-cell><md-table-cell head scope="col"><md-table-sort-label column="health">Health</md-table-sort-label></md-table-cell><md-table-cell head scope="col">Details</md-table-cell></md-table-row></md-table-head><md-table-body id="asset-rows"></md-table-body><div slot="empty" class="table-empty">' +
+    '<awc-table-cell head scope="col">Reading</awc-table-cell><awc-table-cell head scope="col"><awc-table-sort-label column="health">Health</awc-table-sort-label></awc-table-cell><awc-table-cell head scope="col">Details</awc-table-cell></awc-table-row></awc-table-head><awc-table-body id="asset-rows"></awc-table-body><div slot="empty" class="table-empty">' +
     icon("search_off") +
-    '<h3>No matching assets</h3><p class="small muted">Try another name, tag, or process area.</p></div></md-table>' +
+    '<h3>No matching assets</h3><p class="small muted">Try another name, tag, or process area.</p></div></awc-table>' +
     (full
-      ? '<md-table-pagination id="asset-pagination" slot="bottom" count="6" page="' +
+      ? '<awc-table-pagination id="asset-pagination" slot="bottom" count="6" page="' +
         state.page +
         '" rows-per-page="' +
         state.rowsPerPage +
-        '" rows-per-page-options="5,10,25"></md-table-pagination>'
+        '" rows-per-page-options="5,10,25"></awc-table-pagination>'
       : "") +
-    "</md-table-container>"
+    "</awc-table-container>"
   );
 }
 function renderRows() {
@@ -474,25 +474,25 @@ function renderRows() {
   $("#asset-rows").innerHTML = pageRows
     .map(
       (a) =>
-        '<md-table-row value="' +
+        '<awc-table-row value="' +
         a.id +
-        '"><md-table-cell><div class="asset-name">' +
+        '"><awc-table-cell><div class="asset-name">' +
         icon(a.icon) +
         "<div><strong>" +
         a.name +
         "</strong><small>" +
         a.id +
-        "</small></div></div></md-table-cell><md-table-cell>" +
+        "</small></div></div></awc-table-cell><awc-table-cell>" +
         a.area +
-        "</md-table-cell><md-table-cell>" +
+        "</awc-table-cell><awc-table-cell>" +
         status(a.status) +
-        '</md-table-cell><md-table-cell><span class="table-reading"><span data-value="' +
+        '</awc-table-cell><awc-table-cell><span class="table-reading"><span data-value="' +
         a.id +
         '">' +
         number(sampleValue(a, state.tick)) +
         "</span> <small>" +
         a.unit +
-        '</small></span></md-table-cell><md-table-cell><md-meter label="' +
+        '</small></span></awc-table-cell><awc-table-cell><awc-meter label="' +
         a.name +
         ' health" value="' +
         a.health +
@@ -500,13 +500,13 @@ function renderRows() {
         statusColor(a.status) +
         '" show-value value-text="' +
         (a.status === "Offline" ? "No data" : a.health + "%") +
-        '"></md-meter></md-table-cell><md-table-cell><md-tooltip text="Inspect ' +
+        '"></awc-meter></awc-table-cell><awc-table-cell><awc-tooltip text="Inspect ' +
         a.id +
-        '"><md-icon-button icon="arrow_outward" class="directional-icon-button" aria-label="Inspect ' +
+        '"><awc-icon-button icon="arrow_outward" class="directional-icon-button" aria-label="Inspect ' +
         a.name +
         '" data-action="asset:' +
         a.id +
-        '"></md-icon-button></md-tooltip></md-table-cell></md-table-row>',
+        '"></awc-icon-button></awc-tooltip></awc-table-cell></awc-table-row>',
     )
     .join("");
   localize($("#asset-rows"), appearance.language);
@@ -655,13 +655,13 @@ function alarmsView() {
     ["Critical", "Warning", "Info"]
       .map(
         (s) =>
-          '<md-card class="panel" variant="outlined"><div class="row between"><span class="small muted">' +
+          '<awc-card class="panel" variant="outlined"><div class="row between"><span class="small muted">' +
           s +
           "</span>" +
           status(s) +
           '</div><div class="metric-value">' +
           activeAlarms().filter((a) => a.severity === s).length +
-          '</div><span class="subtle">Unacknowledged</span></md-card>',
+          '</div><span class="subtle">Unacknowledged</span></awc-card>',
       )
       .join("") +
     "</div>" +
@@ -669,7 +669,7 @@ function alarmsView() {
     ["All", "Critical", "Warning", "Info"]
       .map(
         (s) =>
-          '<md-chip variant="filter" label="' +
+          '<awc-chip variant="filter" label="' +
           s +
           '" data-severity="' +
           s +
@@ -677,17 +677,17 @@ function alarmsView() {
           statusColor(s) +
           '" ' +
           (state.severity === s ? "selected" : "") +
-          "></md-chip>",
+          "></awc-chip>",
       )
       .join("") +
-    '<md-select name="alarm-state" id="alarm-state" label="Acknowledgment" value="' +
+    '<awc-select name="alarm-state" id="alarm-state" label="Acknowledgment" value="' +
     state.alarmState +
-    '"><md-select-option value="active" label="Unacknowledged"></md-select-option><md-select-option value="acknowledged" label="Acknowledged"></md-select-option><md-select-option value="all" label="All events"></md-select-option></md-select></div>' +
+    '"><awc-select-option value="active" label="Unacknowledged"></awc-select-option><awc-select-option value="acknowledged" label="Acknowledged"></awc-select-option><awc-select-option value="all" label="All events"></awc-select-option></awc-select></div>' +
     '<div class="alarm-list">' +
     visible
       .map(
         (a) =>
-          '<md-card variant="outlined" class="alarm-card"><span class="alarm-symbol ' +
+          '<awc-card variant="outlined" class="alarm-card"><span class="alarm-symbol ' +
           (a.severity === "Warning" ? "warning" : "") +
           '">' +
           icon(
@@ -722,16 +722,16 @@ function alarmsView() {
           (a.acknowledged
             ? status("Acknowledged")
             : btn("Acknowledge", "ack:" + a.id, "outlined")) +
-          "</div></md-card>",
+          "</div></awc-card>",
       )
       .join("") +
     (visible.length
       ? ""
-      : '<md-card variant="outlined" class="table-empty">' +
+      : '<awc-card variant="outlined" class="table-empty">' +
         icon("task_alt") +
         "<h2>No " +
         (state.alarmState === "acknowledged" ? "acknowledged" : "matching") +
-        ' alarms</h2><p class="small muted">Choose another severity or acknowledgment filter.</p></md-card>') +
+        ' alarms</h2><p class="small muted">Choose another severity or acknowledgment filter.</p></awc-card>') +
     "</div>" +
     footer()
   );
@@ -741,13 +741,13 @@ function trendsView() {
     heading(
       "Process trends",
       "Compare process signals over the selected time window.",
-      '<md-select id="metric-select" name="metric" label="Process signal" value="' +
+      '<awc-select id="metric-select" name="metric" label="Process signal" value="' +
         state.metric +
-        '"><md-select-option value="flow" label="Intake flow"></md-select-option><md-select-option value="pressure" label="Filter pressure"></md-select-option><md-select-option value="power" label="Power demand"></md-select-option></md-select>' +
+        '"><awc-select-option value="flow" label="Intake flow"></awc-select-option><awc-select-option value="pressure" label="Filter pressure"></awc-select-option><awc-select-option value="power" label="Power demand"></awc-select-option></awc-select>' +
         btn("Download CSV", "export-trend", "filled", "download"),
     ) +
     trendPanel(true) +
-    '<md-card variant="filled" class="notice" style="margin-block-start:1.25rem">All observations are simulated. Drag on the plot or use its range slider to zoom; double-click the plot to reset. Download CSV to inspect every observation as text.</md-card>' +
+    '<awc-card variant="filled" class="notice" style="margin-block-start:1.25rem">All observations are simulated. Drag on the plot or use its range slider to zoom; double-click the plot to reset. Download CSV to inspect every observation as text.</awc-card>' +
     footer()
   );
 }
@@ -760,40 +760,40 @@ function settingsView() {
     ) +
     `
     <div class="settings-grid">
-      <md-card variant="outlined" class="panel">
+      <awc-card variant="outlined" class="panel">
         <h2>Appearance & monitoring</h2>
-        <md-list class="settings-list" label="Appearance and monitoring preferences" interaction-mode="multi-action">
-          <md-list-item headline="Dark theme" supporting-text="Apply the theme across every component." leading-icon="contrast">
-            <md-switch slot="trailing" id="theme-switch" name="dark" aria-label="Dark theme" ${document.documentElement.dataset.theme === "dark" ? "selected" : ""} icons></md-switch>
-          </md-list-item>
+        <awc-list class="settings-list" label="Appearance and monitoring preferences" interaction-mode="multi-action">
+          <awc-list-item headline="Dark theme" supporting-text="Apply the theme across every component." leading-icon="contrast">
+            <awc-switch slot="trailing" id="theme-switch" name="dark" aria-label="Dark theme" ${document.documentElement.dataset.theme === "dark" ? "selected" : ""} icons></awc-switch>
+          </awc-list-item>
 
-          <md-list-item headline="Simulated live updates" supporting-text="Refresh sample values every four seconds." leading-icon="sensors">
-            <md-switch slot="trailing" id="live-switch" name="live" aria-label="Simulated live updates" ${state.live ? "selected" : ""}></md-switch>
-          </md-list-item>
-        </md-list>
+          <awc-list-item headline="Simulated live updates" supporting-text="Refresh sample values every four seconds." leading-icon="sensors">
+            <awc-switch slot="trailing" id="live-switch" name="live" aria-label="Simulated live updates" ${state.live ? "selected" : ""}></awc-switch>
+          </awc-list-item>
+        </awc-list>
         ${btn("Make it yours", "appearance", "tonal", "tune")}
-      </md-card>
-      <md-card variant="outlined" class="panel">
+      </awc-card>
+      <awc-card variant="outlined" class="panel">
         <h2>Account & security</h2>
-        <md-list class="settings-list" label="Account and security">
-          <md-list-item ${state.session ? 'translate="no"' : ""} headline="${esc(accountName)}" supporting-text="${esc(state.session?.email || "Sign in to explore the verification flow.")}">
-            <md-avatar slot="leading" initials="${esc(state.session ? state.session.name.slice(0, 2).toUpperCase() : "DO")}" size="40"></md-avatar>
-          </md-list-item>
-          <md-list-item headline="Multi-factor authentication" supporting-text="${state.session ? "Demo verification completed." : "Six-digit code with a recovery-code alternative."}" leading-icon="verified_user" trailing-icon="${state.session ? "check_circle" : "lock"}"></md-list-item>
-        </md-list>
-        <md-divider></md-divider>
+        <awc-list class="settings-list" label="Account and security">
+          <awc-list-item ${state.session ? 'translate="no"' : ""} headline="${esc(accountName)}" supporting-text="${esc(state.session?.email || "Sign in to explore the verification flow.")}">
+            <awc-avatar slot="leading" initials="${esc(state.session ? state.session.name.slice(0, 2).toUpperCase() : "DO")}" size="40"></awc-avatar>
+          </awc-list-item>
+          <awc-list-item headline="Multi-factor authentication" supporting-text="${state.session ? "Demo verification completed." : "Six-digit code with a recovery-code alternative."}" leading-icon="verified_user" trailing-icon="${state.session ? "check_circle" : "lock"}"></awc-list-item>
+        </awc-list>
+        <awc-divider></awc-divider>
         <div class="row wrap settings-actions">${state.session ? btn("Sign out", "logout", "outlined", "logout") : btn("Sign in", "login", "filled", "login") + btn("Create an account", "signup", "outlined")}</div>
-      </md-card>
-      <md-card variant="outlined" class="panel">
+      </awc-card>
+      <awc-card variant="outlined" class="panel">
         <h2>Demo environment</h2><p class="muted small settings-copy">North water treatment is a fictional plant. Values and alarms are simulated; acknowledgments affect this page only. Reloading restores the original alarm set.</p>
         ${btn("Reset demo alarms", "reset-alarms", "outlined", "restart_alt")}
-      </md-card>
-      <md-card variant="outlined" class="panel">
+      </awc-card>
+      <awc-card variant="outlined" class="panel">
         <h2>Powered by AWC UI</h2><p class="muted small settings-copy">Explore the components behind the workspace, from data visualization to form validation and modal interactions.</p>
         ${btn("Explore components", "components", "tonal", "widgets")}
-      </md-card>
+      </awc-card>
     </div>
-    <md-card variant="filled" class="notice settings-disclosure">Authentication is a UI demonstration. It does not create a real account or protect plant data. Passwords and verification codes are never saved; demo profile details remain in this tab until you sign out or close it.</md-card>
+    <awc-card variant="filled" class="notice settings-disclosure">Authentication is a UI demonstration. It does not create a real account or protect plant data. Passwords and verification codes are never saved; demo profile details remain in this tab until you sign out or close it.</awc-card>
     ${footer()}`
   );
 }
@@ -801,7 +801,7 @@ async function showAsset(id) {
   const a = assets.find((x) => x.id === id);
   if (!a) return;
   $("#overlays").innerHTML =
-    '<md-side-sheet id="asset-sheet" variant="modal" headline="' +
+    '<awc-side-sheet id="asset-sheet" variant="modal" headline="' +
     a.name +
     '" closeable><div class="sheet-content"><div class="row between"><span class="mono">' +
     a.id +
@@ -817,10 +817,10 @@ async function showAsset(id) {
     a.unit +
     "</span></div></div>" +
     (a.value === null
-      ? '<md-card variant="filled" class="notice">' +
+      ? '<awc-card variant="filled" class="notice">' +
         icon("wifi_off") +
-        "No current telemetry. This signal is offline.</md-card>"
-      : '<md-sparkline data-spark="' +
+        "No current telemetry. This signal is offline.</awc-card>"
+      : '<awc-sparkline data-spark="' +
         a.id +
         '" height="110px" color="' +
         statusColor(a.status) +
@@ -828,10 +828,10 @@ async function showAsset(id) {
         a.min +
         '" max="' +
         a.max +
-        '" show-marks="extremes"></md-sparkline>') +
-    '<md-card variant="filled" class="notice">' +
+        '" show-marks="extremes"></awc-sparkline>') +
+    '<awc-card variant="filled" class="notice">' +
     esc(a.note) +
-    '</md-card><div><h3>Equipment details</h3><dl class="details"><dt>Process area</dt><dd>' +
+    '</awc-card><div><h3>Equipment details</h3><dl class="details"><dt>Process area</dt><dd>' +
     a.area +
     '</dd><dt>Signal tag</dt><dd class="mono">' +
     a.tag +
@@ -841,13 +841,13 @@ async function showAsset(id) {
     a.address +
     "</dd><dt>Data quality</dt><dd>" +
     (a.value === null ? "Bad · offline" : "Good · simulated") +
-    '</dd></dl></div><div><h3>Equipment health</h3><md-meter label="Equipment health" value="' +
+    '</dd></dl></div><div><h3>Equipment health</h3><awc-meter label="Equipment health" value="' +
     a.health +
     '" show-value color="' +
     statusColor(a.status) +
     '" value-text="' +
     (a.value === null ? "No data" : a.health + "%") +
-    '"></md-meter></div><p class="subtle">Read-only monitoring · simulated equipment</p></div><md-button slot="actions" variant="outlined" data-action="sheet-alarms">Open alarm queue</md-button></md-side-sheet>';
+    '"></awc-meter></div><p class="subtle">Read-only monitoring · simulated equipment</p></div><awc-button slot="actions" variant="outlined" data-action="sheet-alarms">Open alarm queue</awc-button></awc-side-sheet>';
   const sheet = $("#asset-sheet");
   const body = $(".sheet-content", sheet);
   const content = body.innerHTML;
@@ -880,13 +880,13 @@ async function showAcknowledge(id) {
   if (!a || a.acknowledged) return;
   state.ackId = id;
   $("#overlays").innerHTML =
-    '<md-dialog id="ack-dialog" headline="Acknowledge ' +
+    '<awc-dialog id="ack-dialog" headline="Acknowledge ' +
     a.asset +
     ' alarm?" icon="notifications_active"><div class="stack"><p><strong>' +
     a.title +
     '</strong></p><p class="muted small">' +
     a.detail +
-    '. Acknowledgment records your review in this demo. The equipment condition remains unchanged.</p><md-text-field id="ack-note" name="note" label="Operator note (optional)" variant="outlined" multiline="fixed" rows="3" max-length="500"></md-text-field></div><md-button slot="actions" variant="text" data-action="close-ack">Cancel</md-button><md-button slot="actions" variant="filled" data-action="confirm-ack">Acknowledge alarm</md-button></md-dialog>';
+    '. Acknowledgment records your review in this demo. The equipment condition remains unchanged.</p><awc-text-field id="ack-note" name="note" label="Operator note (optional)" variant="outlined" multiline="fixed" rows="3" max-length="500"></awc-text-field></div><awc-button slot="actions" variant="text" data-action="close-ack">Cancel</awc-button><awc-button slot="actions" variant="filled" data-action="confirm-ack">Acknowledge alarm</awc-button></awc-dialog>';
   await ready($("#overlays"));
   await $("#ack-dialog").show();
 }
@@ -894,37 +894,37 @@ async function showComponents() {
   const groups = [
     [
       "Navigation",
-      "md-navigation-rail · md-navigation-rail-tab · md-navigation-bar · md-navigation-tab · md-app-bar · md-breadcrumbs · md-breadcrumb-item",
+      "awc-navigation-rail · awc-navigation-rail-tab · awc-navigation-bar · awc-navigation-tab · awc-app-bar · awc-breadcrumbs · awc-breadcrumb-item",
       "Responsive destinations, active states, and workspace context.",
     ],
     [
       "Operational data",
-      "md-table-container · md-table · md-table-head · md-table-body · md-table-row · md-table-cell · md-table-sort-label · md-table-pagination · md-table-toolbar",
+      "awc-table-container · awc-table · awc-table-head · awc-table-body · awc-table-row · awc-table-cell · awc-table-sort-label · awc-table-pagination · awc-table-toolbar",
       "Composable tables with sorting, filtering, and pagination.",
     ],
     [
       "Charts & health",
-      "md-line-chart · md-sparkline · md-meter · md-status-dot · md-badge · md-skeleton",
+      "awc-line-chart · awc-sparkline · awc-meter · awc-status-dot · awc-badge · awc-skeleton",
       "Time series with zoom, compact trends, and semantic health indicators.",
     ],
     [
       "Forms & identity",
-      "md-text-field · md-otp-field · md-checkbox · md-select · md-select-option · md-stepper · md-step",
+      "awc-text-field · awc-otp-field · awc-checkbox · awc-select · awc-select-option · awc-stepper · awc-step",
       "Form validation, password visibility, code entry, and selection.",
     ],
     [
       "Controls & feedback",
-      "md-button · md-icon-button · md-color-picker · md-chip · md-switch · md-segmented-button-set · md-segmented-button",
+      "awc-button · awc-icon-button · awc-color-picker · awc-chip · awc-switch · awc-segmented-button-set · awc-segmented-button",
       "Actions, severity filters, theme and density controls, and time ranges.",
     ],
     [
       "Surfaces",
-      "md-card · md-dialog · md-side-sheet · md-snackbar · md-tooltip · md-avatar · md-list · md-list-item · md-divider",
+      "awc-card · awc-dialog · awc-side-sheet · awc-snackbar · awc-tooltip · awc-avatar · awc-list · awc-list-item · awc-divider",
       "Structured content, focused tasks, inspection, feedback, and identity.",
     ],
   ];
   $("#overlays").innerHTML =
-    '<md-side-sheet id="component-sheet" variant="modal" headline="The AWC UI toolkit" closeable><div class="sheet-content"><p class="muted">Real AWC web components power the interactions throughout this workspace. Open Make it yours to change the primary color, density, or layout direction across the workspace.</p>' +
+    '<awc-side-sheet id="component-sheet" variant="modal" headline="The AWC UI toolkit" closeable><div class="sheet-content"><p class="muted">Real AWC web components power the interactions throughout this workspace. Open Make it yours to change the primary color, density, or layout direction across the workspace.</p>' +
     groups
       .map(
         ([title, tags, desc]) =>
@@ -936,8 +936,8 @@ async function showComponents() {
           desc +
           "</span></div></div>",
       )
-      .join("<md-divider></md-divider>") +
-    "</div></md-side-sheet>";
+      .join("<awc-divider></awc-divider>") +
+    "</div></awc-side-sheet>";
   await ready($("#overlays"));
   await $("#component-sheet").show();
 }
@@ -1003,30 +1003,30 @@ function setTheme(dark) {
   updateAppearance({ theme: dark ? "dark" : "light" });
 }
 function appearanceMarkup() {
-  return `<md-side-sheet id="appearance-sheet" variant="modal" headline="Make it yours" aria-label="Make it yours" top-divider bottom-divider>
+  return `<awc-side-sheet id="appearance-sheet" variant="modal" headline="Make it yours" aria-label="Make it yours" top-divider bottom-divider>
     <div class="appearance-content">
       <p class="muted">Choose your colors and the layout that works for you. Changes apply across the app and are saved on this device.</p>
       <section class="appearance-section" aria-labelledby="primary-heading">
         <h3 id="primary-heading">Primary color</h3>
         <p class="muted small">Pick a color. Matching light and dark tones keep your workspace readable.</p>
-        <md-color-picker id="primary-picker" variant="inline" format="hex" value="${appearance.primary || DEFAULT_PRIMARY}" presets="#006B56,#6750A4,#166BD9,#B3261E,#A85512,#006874" aria-label="Primary color" show-inputs="false"></md-color-picker>
+        <awc-color-picker id="primary-picker" variant="inline" format="hex" value="${appearance.primary || DEFAULT_PRIMARY}" presets="#006B56,#6750A4,#166BD9,#B3261E,#A85512,#006874" aria-label="Primary color" show-inputs="false"></awc-color-picker>
       </section>
-      <md-divider></md-divider>
-      <md-select id="appearance-language" label="Language" value="${appearance.language}" supporting-text="Choose the app language. Arabic starts in right-to-left layout.">
-        <md-select-option value="en" label="English" lang="en"></md-select-option>
-        <md-select-option value="ar" label="العربية" lang="ar"></md-select-option>
-      </md-select>
-      <md-select id="appearance-density" label="Density" value="${appearance.density}" supporting-text="Adjust the spacing of library components.">
-        ${DENSITIES.map(([value, label]) => `<md-select-option value="${value}" label="${label}"></md-select-option>`).join("")}
-      </md-select>
-      <md-list class="settings-list" label="Theme and direction" interaction-mode="multi-action">
-        <md-list-item headline="Dark theme" leading-icon="contrast"><md-switch slot="trailing" id="appearance-dark" aria-label="Dark theme" ${appearance.theme === "dark" ? "selected" : ""} icons></md-switch></md-list-item>
-        <md-list-item headline="Right-to-left layout" supporting-text="Mirror the workspace direction." leading-icon="format_textdirection_r_to_l"><md-switch slot="trailing" id="appearance-rtl" aria-label="Right-to-left layout" ${appearance.direction === "rtl" ? "selected" : ""}></md-switch></md-list-item>
-      </md-list>
+      <awc-divider></awc-divider>
+      <awc-select id="appearance-language" label="Language" value="${appearance.language}" supporting-text="Choose the app language. Arabic starts in right-to-left layout.">
+        <awc-select-option value="en" label="English" lang="en"></awc-select-option>
+        <awc-select-option value="ar" label="العربية" lang="ar"></awc-select-option>
+      </awc-select>
+      <awc-select id="appearance-density" label="Density" value="${appearance.density}" supporting-text="Adjust the spacing of library components.">
+        ${DENSITIES.map(([value, label]) => `<awc-select-option value="${value}" label="${label}"></awc-select-option>`).join("")}
+      </awc-select>
+      <awc-list class="settings-list" label="Theme and direction" interaction-mode="multi-action">
+        <awc-list-item headline="Dark theme" leading-icon="contrast"><awc-switch slot="trailing" id="appearance-dark" aria-label="Dark theme" ${appearance.theme === "dark" ? "selected" : ""} icons></awc-switch></awc-list-item>
+        <awc-list-item headline="Right-to-left layout" supporting-text="Mirror the workspace direction." leading-icon="format_textdirection_r_to_l"><awc-switch slot="trailing" id="appearance-rtl" aria-label="Right-to-left layout" ${appearance.direction === "rtl" ? "selected" : ""}></awc-switch></awc-list-item>
+      </awc-list>
     </div>
-    <md-button slot="actions" variant="text" icon="restart_alt" data-action="reset-appearance">Reset defaults</md-button>
-    <md-button slot="actions" variant="filled" data-action="close-appearance">Done</md-button>
-  </md-side-sheet>`;
+    <awc-button slot="actions" variant="text" icon="restart_alt" data-action="reset-appearance">Reset defaults</awc-button>
+    <awc-button slot="actions" variant="filled" data-action="close-appearance">Done</awc-button>
+  </awc-side-sheet>`;
 }
 async function showAppearance() {
   $("#overlays").innerHTML = appearanceMarkup();
@@ -1227,7 +1227,7 @@ document.addEventListener("mdClick", async (e) => {
   }
   if (action === "reset-alarms") {
     $("#overlays").innerHTML =
-      '<md-dialog id="reset-dialog" headline="Reset demo alarms?" icon="restart_alt"><p>This restores the four sample alarms and removes acknowledgment notes from this page.</p><md-button slot="actions" variant="text" data-action="cancel-reset">Cancel</md-button><md-button slot="actions" variant="filled" data-action="confirm-reset">Reset demo alarms</md-button></md-dialog>';
+      '<awc-dialog id="reset-dialog" headline="Reset demo alarms?" icon="restart_alt"><p>This restores the four sample alarms and removes acknowledgment notes from this page.</p><awc-button slot="actions" variant="text" data-action="cancel-reset">Cancel</awc-button><awc-button slot="actions" variant="filled" data-action="confirm-reset">Reset demo alarms</awc-button></awc-dialog>';
     await ready($("#overlays"));
     await $("#reset-dialog").show();
   }
@@ -1251,7 +1251,7 @@ document.addEventListener("mdClick", async (e) => {
     $("#overlays").innerHTML = recoveryMarkup();
     await ready($("#overlays"));
     await $("#recovery-dialog").show();
-    const recoveryField = $("#recovery-form md-otp-field");
+    const recoveryField = $("#recovery-form awc-otp-field");
     recoveryField.addEventListener("mdInput", () => {
       recoveryField.error = false;
       recoveryField.errorText = "";
@@ -1259,13 +1259,13 @@ document.addEventListener("mdClick", async (e) => {
     $("#recovery-form").addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = event.currentTarget;
-      if (form.querySelector('md-button[type="submit"]')?.loading) return;
+      if (form.querySelector('awc-button[type="submit"]')?.loading) return;
       const code = new FormData(form).get("recovery");
       const pending = state.pending;
       const dialog = $("#recovery-dialog");
       await runAction(
         "verification",
-        $('md-button[type="submit"]', form),
+        $('awc-button[type="submit"]', form),
         t("Verifying recovery code…", appearance.language),
         async () => {
           const result = checkChallenge(pending, code, true);
@@ -1391,15 +1391,15 @@ setInterval(() => {
 }, 4000);
 await Promise.all(
   [
-    "md-navigation-rail",
-    "md-navigation-bar",
-    "md-breadcrumbs",
-    "md-line-chart",
-    "md-text-field",
-    "md-otp-field",
-    "md-button",
-    "md-snackbar",
-    "md-skeleton",
+    "awc-navigation-rail",
+    "awc-navigation-bar",
+    "awc-breadcrumbs",
+    "awc-line-chart",
+    "awc-text-field",
+    "awc-otp-field",
+    "awc-button",
+    "awc-snackbar",
+    "awc-skeleton",
   ].map((tag) => customElements.whenDefined(tag)),
 );
 await render();

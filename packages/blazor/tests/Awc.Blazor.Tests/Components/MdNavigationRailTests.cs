@@ -24,9 +24,9 @@ public sealed class MdNavigationRailTests : BunitContext
         var rail = Render<MdNavigationRail>(p => p.Add(x => x.Label, "Workspace")
             .Add(x => x.Variant, MdNavigationRailVariant.Expanded)
             .Add(x => x.ChildContent, Tabs(("home", "/home"), ("reports", "/reports?view=latest#details"))));
-        Assert.Equal("md-navigation-rail", rail.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-navigation-rail", rail.Find("awc-shell").GetAttribute("data-awc-kind"));
         Assert.Null(rail.Instance.CreatePrerenderRequest());
-        Assert.Empty(rail.FindAll("md-navigation-rail, md-navigation-rail-tab"));
+        Assert.Empty(rail.FindAll("awc-navigation-rail, awc-navigation-rail-tab"));
         rail.WaitForAssertion(() => Assert.Equal("home", Active(peer)));
         Assert.Equal("expanded", Snapshots(peer).Last().Presentation.GetProperty("properties").GetProperty("variant").GetString());
 

@@ -54,7 +54,7 @@ function inspect() {
   const hosts = [];
   const walk = root => {
     for (const el of root.querySelectorAll('*')) {
-      if (el.localName.startsWith('md-')) hosts.push(el);
+      if (el.localName.startsWith('awc-')) hosts.push(el);
       if (el.shadowRoot) walk(el.shadowRoot);
     }
   };
@@ -66,7 +66,7 @@ function inspect() {
   };
   return {
     shadows: hosts.filter(el => el.shadowRoot).length,
-    visibleButtons: hosts.filter(el => el.localName === 'md-button' && el.shadowRoot && visible(el)).length,
+    visibleButtons: hosts.filter(el => el.localName === 'awc-button' && el.shadowRoot && visible(el)).length,
     heading: document.querySelector('h1')?.textContent.trim(),
     unclaimed: hosts.filter(el => el.shadowRoot?.querySelector('[c-id]')).map(el => el.localName),
   };
@@ -74,7 +74,7 @@ function inspect() {
 
 function installProbe() {
   const visible = el => el?.checkVisibility({ opacityProperty: true, visibilityProperty: true });
-  const selectors = ['h1', 'md-button', 'md-checkbox', 'md-switch', 'md-tab', 'md-navigation-tab'];
+  const selectors = ['h1', 'awc-button', 'awc-checkbox', 'awc-switch', 'awc-tab', 'awc-navigation-tab'];
   const samples = selectors.flatMap(selector => [...document.querySelectorAll(selector)].map((el, index) => {
     const rect = el.getBoundingClientRect();
     if (!visible(el) || rect.bottom <= 0 || rect.top >= innerHeight) return null;
@@ -84,16 +84,16 @@ function installProbe() {
   const roots = new Set();
   const seenAnimations = new WeakSet();
   // These components intentionally animate loading/data/decorative state.
-  const ambient = /^md-(?:(?:area|bar|line|pie|organization)-chart|sparkline|loading-indicator|progress-indicator|skeleton|status-dot|meter)$/;
+  const ambient = /^awc-(?:(?:area|bar|line|pie|organization)-chart|sparkline|loading-indicator|progress-indicator|skeleton|status-dot|meter)$/;
   const recordMotion = (target, name) => {
-    const owner = target?.localName?.startsWith('md-') ? target : target?.getRootNode().host;
+    const owner = target?.localName?.startsWith('awc-') ? target : target?.getRootNode().host;
     // These keyframes only signal browser autofill to the component; they
     // change a private custom property, with no visual interpolation.
-    if (owner?.localName === 'md-text-field' && /^md-tf-autofill-(start|cancel)$/.test(name)) return;
+    if (owner?.localName === 'awc-text-field' && /^md-tf-autofill-(start|cancel)$/.test(name)) return;
     // Match Core's existing contract for explicit entrance effects.
-    if (owner?.localName === 'md-breadcrumb-item' && /^md-breadcrumb-enter(?:-rtl)?$/.test(name)) return;
-    if (owner?.localName === 'md-step' && name === 'md-step-enter') return;
-    if (!probe.stopped && owner?.localName.startsWith('md-') && !ambient.test(owner.localName)) {
+    if (owner?.localName === 'awc-breadcrumb-item' && /^md-breadcrumb-enter(?:-rtl)?$/.test(name)) return;
+    if (owner?.localName === 'awc-step' && name === 'md-step-enter') return;
+    if (!probe.stopped && owner?.localName.startsWith('awc-') && !ambient.test(owner.localName)) {
       probe.motion.push(`${owner.localName}: ${name}`);
     }
   };
@@ -127,7 +127,7 @@ function installProbe() {
     }
     for (const sample of samples) {
       const el = document.querySelectorAll(sample.selector)[sample.index];
-      if (!visible(el) || (sample.selector.startsWith('md-') && !el.shadowRoot)) {
+      if (!visible(el) || (sample.selector.startsWith('awc-') && !el.shadowRoot)) {
         const style = el && getComputedStyle(el);
         probe.failures.push(`${sample.selector}[${sample.index}] disappeared (${style?.visibility}, ${style?.opacity}, ${el?.shadowRoot ? 'shadow' : 'no shadow'})`);
         continue;
@@ -203,17 +203,17 @@ async function verify(browser, url, viewport, runtimeFirst = false) {
     await page.evaluate(installProbe);
     phase = runtimeFirst ? 'framework' : 'runtime'; release();
     if (runtimeFirst) {
-      await page.waitForFunction(() => [...document.querySelectorAll('md-card')].length > 0 &&
-        [...document.querySelectorAll('md-card')].every(host => host.hasAttribute('data-awc-motion-ready')));
+      await page.waitForFunction(() => [...document.querySelectorAll('awc-card')].length > 0 &&
+        [...document.querySelectorAll('awc-card')].every(host => host.hasAttribute('data-awc-motion-ready')));
     } else {
       await sleep(500); // Deliberately prolong framework hydration without Stencil.
     }
     phase = 'live'; release();
     await navigation;
-    await page.waitForFunction(() => customElements.get('md-button'));
+    await page.waitForFunction(() => customElements.get('awc-button'));
     await page.evaluate(async () => {
       await Promise.all([...document.querySelectorAll('*')]
-        .filter(el => el.localName.startsWith('md-'))
+        .filter(el => el.localName.startsWith('awc-'))
         .map(el => el.componentOnReady?.()));
       await new Promise(resolve => setTimeout(resolve, 250));
       window.__awcSSRStartup.stopped = true;
@@ -233,7 +233,7 @@ async function verify(browser, url, viewport, runtimeFirst = false) {
     // A genuine user click on the first navigation control must still navigate.
     const destination = await page.evaluate(() => {
       const current = location.pathname.replace(/\/$/, '');
-      const host = [...document.querySelectorAll('nav md-button')].find(el => {
+      const host = [...document.querySelectorAll('nav awc-button')].find(el => {
         const href = el.getAttribute('href');
         return href && new URL(href, location.href).pathname.replace(/\/$/, '') !== current;
       });

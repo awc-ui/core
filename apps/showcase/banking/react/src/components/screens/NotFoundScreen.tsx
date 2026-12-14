@@ -20,9 +20,9 @@ export function NotFoundScreen() {
       subtitle={t('banking.screen.notFound.body')}
       aside={
         // `href` on the component, never a component inside an `<a>` (§7.3).
-        <md-button variant="tonal" size="sm" icon="account_balance_wallet" href={withBase(route.home())}>
+        <awc-button variant="tonal" size="sm" icon="account_balance_wallet" href={withBase(route.home())}>
           {t('banking.nav.home')}
-        </md-button>
+        </awc-button>
       }
     >
       <EmptyState message={t('banking.screen.notFound.body')} />

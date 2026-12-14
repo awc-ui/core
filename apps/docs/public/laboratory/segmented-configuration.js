@@ -4,14 +4,14 @@ export function createSegmentedConfigurationUI({ getState, onChange }) {
   const root = () => document.querySelector('#props-controls');
   function markup() {
     const state = getState();
-    if (state.selected?.tag !== 'md-segmented-button') return '';
+    if (state.selected?.tag !== 'awc-segmented-button') return '';
     const context = state.segmentedContext || defaultSegmentedContext();
     return `<div class="prop-control" data-search="preview composition standalone set multiselect density children selection"><h4>Preview composition</h4>
-      <md-select id="segment-preview-mode" label="Composition" aria-label="Segment composition" value="${context.mode}" density="-3" variant="outlined"><md-select-option value="set">Inside a set</md-select-option><md-select-option value="standalone">Standalone segment</md-select-option></md-select>
+      <awc-select id="segment-preview-mode" label="Composition" aria-label="Segment composition" value="${context.mode}" density="-3" variant="outlined"><awc-select-option value="set">Inside a set</awc-select-option><awc-select-option value="standalone">Standalone segment</awc-select-option></awc-select>
       <p class="prop-note">${context.mode === 'set' ? 'The set owns index, total, parent density and multiselect. Its selection follows the authored child order.' : 'All segment properties are editable. Activation proposes selection; it does not automatically commit it.'}</p>
-      ${context.mode === 'set' ? `<md-switch id="segment-set-multiselect" aria-label="Set multiselect" supporting-text="Set multiselect"${context.multiselect ? ' selected' : ''}></md-switch>
-      <md-select id="segment-set-density" label="Set density" aria-label="Set density" value="${context.density}" density="-3" variant="outlined">${[0,-1,-2,-3,-4].map(value => `<md-select-option value="${value}">${value}</md-select-option>`).join('')}</md-select>
-      <h4>Child selection</h4>${SEGMENTED_CHILDREN.map((child, index) => `<md-switch data-segment-child="${index}" aria-label="${child.label} selected" supporting-text="${child.label}"${context.selection[index] ? ' selected' : ''}></md-switch>`).join('')}` : ''}</div>`;
+      ${context.mode === 'set' ? `<awc-switch id="segment-set-multiselect" aria-label="Set multiselect" supporting-text="Set multiselect"${context.multiselect ? ' selected' : ''}></awc-switch>
+      <awc-select id="segment-set-density" label="Set density" aria-label="Set density" value="${context.density}" density="-3" variant="outlined">${[0,-1,-2,-3,-4].map(value => `<awc-select-option value="${value}">${value}</awc-select-option>`).join('')}</awc-select>
+      <h4>Child selection</h4>${SEGMENTED_CHILDREN.map((child, index) => `<awc-switch data-segment-child="${index}" aria-label="${child.label} selected" supporting-text="${child.label}"${context.selection[index] ? ' selected' : ''}></awc-switch>`).join('')}` : ''}</div>`;
   }
   function bind() {
     const change = (patch, mode = false) => {

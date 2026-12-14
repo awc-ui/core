@@ -8,7 +8,7 @@
  * The blob is imported DYNAMICALLY inside instantiateEngine() rather than at
  * module top level: the engine only ever instantiates above the virtualization
  * threshold (200+ options), but a static import made every consumer of
- * md-select/md-autocomplete/md-multi-select/md-table-pagination ship the
+ * awc-select/awc-autocomplete/awc-multi-select/awc-table-pagination ship the
  * ~11 kB base64 string (5.6 kB gz) eagerly. As a dynamic import the bundler
  * emits it as its own async chunk, fetched only if virtualization engages.
  */

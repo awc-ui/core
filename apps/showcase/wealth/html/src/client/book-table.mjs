@@ -1,7 +1,7 @@
 /**
  * Sorting, search and the segment facet for the overview's book table.
  *
- * `md-table` sorts nothing and filters nothing — `mdSortChange` is a REQUEST.
+ * `awc-table` sorts nothing and filters nothing — `mdSortChange` is a REQUEST.
  * The React build answers it by re-reading `getHouseholds()`; this build
  * answers from the live rows themselves: all eight are in the document (there
  * is no pagination — eight households fit), so there is no `<template>` of
@@ -90,15 +90,15 @@ function updateCount(toolbar, shown) {
 }
 
 export function enhanceBookTable(root = document) {
-  const table = root.querySelector('md-table[data-book]');
+  const table = root.querySelector('awc-table[data-book]');
   if (!table || table.hasAttribute('data-bound')) return;
   table.setAttribute('data-bound', '');
 
-  const container = table.closest('md-table-container');
-  const toolbar = container?.querySelector('md-table-toolbar');
+  const container = table.closest('awc-table-container');
+  const toolbar = container?.querySelector('awc-table-toolbar');
   const searchEl = container?.querySelector('[data-filter-search]');
   const segmentEl = container?.querySelector('[data-filter-segment]');
-  const body = table.querySelector('md-table-body');
+  const body = table.querySelector('awc-table-body');
   const emptyTemplate = container?.parentElement?.querySelector('template[data-empty]');
   if (!body) return;
 

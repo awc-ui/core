@@ -301,7 +301,7 @@ export function jsonDocsFixture({ rootDir, cwd }) {
         docsTags: [{ name: 'deprecated', text: 'Use select instead.' }],
         deprecation: 'Use select instead.',
       },
-      // Verbatim from Stencil 4.44.0's JsonDocs for md-number-field: the
+      // Verbatim from Stencil 4.44.0's JsonDocs for awc-number-field: the
       // parameter `type` is "number", so only the signature shows `times?`.
       {
         name: 'stepUp',

@@ -154,23 +154,23 @@ async function inspectBrowser(url) {
     await page.goto(url, { waitUntil: 'networkidle0' });
     await page.waitForFunction(() => {
       const visit = (root) => [...root.querySelectorAll('*')].every((element) => {
-        if (element.tagName.startsWith('MD-') && (!customElements.get(element.localName) || !element.shadowRoot)) return false;
+        if (element.tagName.startsWith('AWC-') && (!customElements.get(element.localName) || !element.shadowRoot)) return false;
         return !element.shadowRoot || (element.shadowRoot.querySelectorAll('[c-id]').length === 0 && visit(element.shadowRoot));
       });
-      const chart = document.querySelector('md-line-chart');
+      const chart = document.querySelector('awc-line-chart');
       return visit(document) && chart?.series?.[0]?.data?.length === 8 && !!chart.shadowRoot?.querySelector('canvas');
     }, { timeout: 30_000 });
     const before = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
-    await page.click('md-switch');
+    await page.click('awc-switch');
     await page.waitForFunction((value) => document.documentElement.getAttribute('data-theme') !== value, {}, before);
     assert.deepEqual(failures, [], 'starter reported browser errors');
   } catch (error) {
     const state = await page.evaluate(() => ({
       unresolved: [...document.querySelectorAll('*')]
-        .filter(element => element.tagName.startsWith('MD-') && !element.shadowRoot)
+        .filter(element => element.tagName.startsWith('AWC-') && !element.shadowRoot)
         .map(element => element.localName),
-      points: document.querySelector('md-line-chart')?.series?.[0]?.data?.length ?? 0,
-      canvas: !!document.querySelector('md-line-chart')?.shadowRoot?.querySelector('canvas'),
+      points: document.querySelector('awc-line-chart')?.series?.[0]?.data?.length ?? 0,
+      canvas: !!document.querySelector('awc-line-chart')?.shadowRoot?.querySelector('canvas'),
     })).catch(() => null);
     console.error('[verify-starters] Browser initialization failed:', { url, failures, state });
     throw error;

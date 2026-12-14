@@ -8,7 +8,7 @@ import android.icu.util.GregorianCalendar
 import android.icu.util.TimeZone
 import android.icu.util.ULocale
 
-// md-date-picker model: a port of the source's date-utils.ts (the same as AWCUI's DatePickerModel.swift). Days are civil
+// awc-date-picker model: a port of the source's date-utils.ts (the same as AWCUI's DatePickerModel.swift). Days are civil
 // dates (no time zone); locale data comes from Android's ICU (CLDR), the source Chrome's Intl reads.
 
 /** A calendar day (proleptic Gregorian, no time zone); month 1…12. */
@@ -110,7 +110,7 @@ class AWCDateLocale(identifier: String) {
     }
 }
 
-/** md-date-picker's calendar arithmetic (date-utils.ts). */
+/** awc-date-picker's calendar arithmetic (date-utils.ts). */
 object AWCDatePickerModel {
     fun monthMatrix(year: Int, month: Int, firstDayOfWeek: Int): List<AWCDayCell> {
         val first = AWCDay(year, month, 1); val lead = (first.weekday - firstDayOfWeek + 7) % 7; val start = first.plusDays(-lead)

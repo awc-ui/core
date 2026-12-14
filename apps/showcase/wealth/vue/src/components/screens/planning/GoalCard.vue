@@ -1,6 +1,6 @@
 <!--
-  One objective, as a card. Read-only: selection is the panel's `md-select` —
-  the card's content holds a focusable chip, and `md-card`'s manual is explicit
+  One objective, as a card. Read-only: selection is the panel's `awc-select` —
+  the card's content holds a focusable chip, and `awc-card`'s manual is explicit
   that such a card drops `role="button"` and its tabindex, leaving mouse-only
   activation. Either the card is the control or its children are.
 
@@ -35,13 +35,13 @@ const t = useT();
 </script>
 
 <template>
-  <md-card
+  <awc-card
     :variant="selected ? 'filled' : 'outlined'"
     :data-selected="selected ? '' : undefined"
     full-width
     full-height
   >
-    <!-- `--in-card`: the md-card around this already draws the surface, so the
+    <!-- `--in-card`: the awc-card around this already draws the surface, so the
          body must not draw a second one — see the note in app.css. -->
     <div class="goal-row goal-row--in-card">
       <div class="row row--between">
@@ -107,5 +107,5 @@ const t = useT();
         }}</bdi>
       </p>
     </div>
-  </md-card>
+  </awc-card>
 </template>

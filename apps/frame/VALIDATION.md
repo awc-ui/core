@@ -29,7 +29,7 @@ The app uses demo media and browser storage. The checks above do not constitute 
 
 ## Frameworks and docs showcase
 
-- Added the AWC `md-select` / `md-select-option` framework selector to the app bar. Its label remains readable, and phone search uses AWC’s icon trigger and full-screen layout.
+- Added the AWC `awc-select` / `awc-select-option` framework selector to the app bar. Its label remains readable, and phone search uses AWC’s icon trigger and full-screen layout.
 - Browser-verified HTML → React → Vue → Angular → Svelte → HTML switching. Watch routes and an encoded search query retain the correct framework mount path.
 - Played the same demo video in React, Vue, Angular, and Svelte. Checked seeking, mute, playback speed, and saved-video state carrying from React to the other hosts. No warning/error console entries appeared in those inspected flows.
 - At 390 px, the header fits without horizontal overflow. Full-screen search opens, displays suggestions, submits “design” to two results, and preserves the query when switching frameworks.
@@ -43,6 +43,6 @@ The framework versions share route rendering and media/storage behavior. Their s
 
 - All 23 tests pass, including cached/pending/failed image loading, late-event cleanup, duplicate async actions, overlapping progress, failed actions, media loading/error transitions, and duplicate play requests.
 - All five framework builds include the startup skeleton markup and use the same image and action lifecycle helpers.
-- `md-skeleton` brings the authored AWC component inventory to 30 types. Action buttons use the public `loading` prop and `loader` slot with `md-progress-indicator`.
+- `awc-skeleton` brings the authored AWC component inventory to 30 types. Action buttons use the public `loading` prop and `loader` slot with `awc-progress-indicator`.
 - Browser-verified pending cover skeletons, inline button spinners, and the linear action indicator using controlled work with the production helpers and actual AWC components. Completing or rejecting work restores the button and clears busy/progress state; failed covers show their fallback.
 - In the actual app, HTML video playback reaches readyState 4 and clears the player skeleton. Copying a link closes the dialog and clears progress. Angular imports the existing 1.1 MB test MP4, opens its watch route, and restores its controls. No warning/error console messages appeared in these app flows.

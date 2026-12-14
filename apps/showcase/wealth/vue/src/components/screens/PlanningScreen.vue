@@ -18,8 +18,8 @@
   produced the fixture's own `projectedAmount`. Every number this screen shows
   comes back out of that call. Nothing is added, subtracted, divided or
   compared against a threshold in this file: where a ratio is wanted, the
-  component is given `value` and `max` and works it out itself (`md-meter`,
-  `md-progress-indicator`), which is exactly what those two props are for.
+  component is given `value` and `max` and works it out itself (`awc-meter`,
+  `awc-progress-indicator`), which is exactly what those two props are for.
 
   WHY THE SCENARIO CARRIES A SYNTHETIC ID. `goalProjection` memoises on
   `goal.id`, so a modified goal reusing its own id would be served the
@@ -42,12 +42,12 @@
   ──────────────────────────────────────────────────────────────────────────
   COMPONENT DECISIONS (the React source carries the full post-mortems)
 
-  `md-meter` vs `md-progress-indicator`: a meter is a STATE ("how full"), a
+  `awc-meter` vs `awc-progress-indicator`: a meter is a STATE ("how full"), a
   progress indicator is an ACTIVITY ("how far along"). Funding is a meter,
   every time; the review of the household's open proposals is the determinate
   progress bar, one indicator per activity.
 
-  `md-loading-indicator` is wired to the recompute, not to a timer. The React
+  `awc-loading-indicator` is wired to the recompute, not to a timer. The React
   source defers the whole scenario with `useDeferredValue`; Vue has no
   deferred-render primitive, so the same contract is kept with a scheduled
   hand-off — `wanted` is what the sliders say, `shown` is what the chart and
@@ -58,15 +58,15 @@
   rather than the chart alone keeps the figures and the plot showing one
   consistent state instead of two.
 
-  `md-color-picker` is `variant="inline"` inside an accordion panel rather than
-  a popover: the panel surface is an `md-card`, which clips, and a popover
+  `awc-color-picker` is `variant="inline"` inside an accordion panel rather than
+  a popover: the panel surface is an `awc-card`, which clips, and a popover
   anchored inside one is asking to be sliced in half. It earns its place
   because the kit has no goal-type palette — the category's colour in the chart
   legend is genuinely the reader's to assign. `presets` are read from the live
   theme tokens, so the house colours follow the dock's accent preset.
 
   The goal cards are NOT `interactive` — see GoalCard.vue. Selection is an
-  `md-select` naming the objective: one labelled control instead of twelve
+  `awc-select` naming the objective: one labelled control instead of twelve
   identically-named ones.
 -->
 <script setup lang="ts">
@@ -109,7 +109,7 @@ import './planning.css';
 
 /* --------------------------------------------------------------- constants */
 
-/** `md-select`'s empty value means "nothing chosen", so the "all" row needs one of its own. */
+/** `awc-select`'s empty value means "nothing chosen", so the "all" row needs one of its own. */
 const ALL = 'all';
 
 /** The `sortBy` values `GoalFilter` documents, with the dictionary key for each. */
@@ -121,7 +121,7 @@ const SORT_OPTIONS: { value: NonNullable<GoalFilter['sortBy']>; labelKey: string
 ];
 
 /**
- * The theme roles offered as colour presets, in the order `md-color-picker`
+ * The theme roles offered as colour presets, in the order `awc-color-picker`
  * shows them. Role NAMES, not colours — they are resolved from the live token
  * sheet at render time, so the swatches follow the dock's accent preset and
  * dark mode instead of freezing a hex into this file.
@@ -470,12 +470,12 @@ watch(compact, (isCompact) => {
     :crumbs="crumbs"
   >
     <template #aside>
-      <md-chip
+      <awc-chip
         variant="assist"
         appearance="outlined"
         icon="event"
         :label="t('wealth.app.reportingDate', { date: t.formatDate(REPORTING_DATE, 'medium') })"
-      ></md-chip>
+      ></awc-chip>
     </template>
 
     <template #actions>
@@ -538,33 +538,33 @@ watch(compact, (isCompact) => {
           :value="householdId"
           @change="householdId = $event"
         >
-          <md-select-option :value="ALL">{{ t('wealth.common.all') }}</md-select-option>
-          <md-select-option
+          <awc-select-option :value="ALL">{{ t('wealth.common.all') }}</awc-select-option>
+          <awc-select-option
             v-for="household in households"
             :key="household.id"
             :value="household.id"
-            >{{ household.name }}</md-select-option
+            >{{ household.name }}</awc-select-option
           >
         </SelectField>
 
         <SelectField :label="t('wealth.table.type')" :value="type" @change="type = $event">
-          <md-select-option :value="ALL">{{ t('wealth.common.all') }}</md-select-option>
-          <md-select-option v-for="value in typeOptions" :key="value" :value="value">{{
+          <awc-select-option :value="ALL">{{ t('wealth.common.all') }}</awc-select-option>
+          <awc-select-option v-for="value in typeOptions" :key="value" :value="value">{{
             t(`wealth.goalType.${value}`)
-          }}</md-select-option>
+          }}</awc-select-option>
         </SelectField>
 
         <SelectField :label="t('wealth.table.status')" :value="status" @change="status = $event">
-          <md-select-option :value="ALL">{{ t('wealth.common.all') }}</md-select-option>
-          <md-select-option v-for="value in statusOptions" :key="value" :value="value">{{
+          <awc-select-option :value="ALL">{{ t('wealth.common.all') }}</awc-select-option>
+          <awc-select-option v-for="value in statusOptions" :key="value" :value="value">{{
             t(`wealth.goalStatus.${value}`)
-          }}</md-select-option>
+          }}</awc-select-option>
         </SelectField>
 
         <SelectField :label="t('wealth.action.sortBy')" :value="sortBy" @change="onSortBy">
-          <md-select-option v-for="option in SORT_OPTIONS" :key="option.value" :value="option.value">{{
+          <awc-select-option v-for="option in SORT_OPTIONS" :key="option.value" :value="option.value">{{
             t(option.labelKey)
-          }}</md-select-option>
+          }}</awc-select-option>
         </SelectField>
       </div>
 
@@ -600,10 +600,10 @@ watch(compact, (isCompact) => {
                  select and the buttons beside it jumped left and back again
                  — a spinner that moves the controls it is reporting on. -->
             <span class="plan-busy" :aria-hidden="!recomputing">
-              <md-loading-indicator
+              <awc-loading-indicator
                 v-if="recomputing"
                 :label="t('wealth.panel.projection')"
-              ></md-loading-indicator>
+              ></awc-loading-indicator>
             </span>
             <SelectField
               :label="t('wealth.table.goal')"
@@ -611,9 +611,9 @@ watch(compact, (isCompact) => {
               :full-width="false"
               @change="chosenId = $event"
             >
-              <md-select-option v-for="goal in filtered" :key="goal.id" :value="goal.id">{{
+              <awc-select-option v-for="goal in filtered" :key="goal.id" :value="goal.id">{{
                 `${t(goal.typeKey)} · ${goal.householdName}`
-              }}</md-select-option>
+              }}</awc-select-option>
             </SelectField>
             <ActionButton
               v-if="compact"
@@ -629,7 +629,7 @@ watch(compact, (isCompact) => {
 
         <div class="stack">
           <Chart
-            tag="md-area-chart"
+            tag="awc-area-chart"
             :label="`${t(selected.typeKey)} · ${selected.householdName}`"
             :series="series"
             :x-axis="chartXAxis"
@@ -673,7 +673,7 @@ watch(compact, (isCompact) => {
             fixture's own projection, not this scenario's, and borrowing the
             baseline's colour would claim a verdict nothing computed.
           -->
-          <md-meter
+          <awc-meter
             :value="scenarioProjected"
             min="0"
             :max="selected.targetAmount"
@@ -689,7 +689,7 @@ watch(compact, (isCompact) => {
                 maximumFractionDigits: 1,
               })
             "
-          ></md-meter>
+          ></awc-meter>
 
           <WhatIfControls
             v-if="!compact"
@@ -708,8 +708,8 @@ watch(compact, (isCompact) => {
 
       <div class="stack">
         <Panel>
-          <md-accordion variant="outlined" heading-level="3" default-expanded="0">
-            <md-accordion-item
+          <awc-accordion variant="outlined" heading-level="3" default-expanded="0">
+            <awc-accordion-item
               :headline="
                 t('wealth.goal.assumedGrowth', {
                   value: t.formatPercent(selected.assumedAnnualGrowth, {
@@ -753,11 +753,11 @@ watch(compact, (isCompact) => {
               <p class="muted">
                 {{ t('wealth.common.since', { date: t.formatDate(selected.createdDate, 'medium') }) }}
               </p>
-            </md-accordion-item>
+            </awc-accordion-item>
 
             <MandateAssumptions :household-id="selected.householdId" />
 
-            <md-accordion-item :headline="t(selected.typeKey)" icon="palette">
+            <awc-accordion-item :headline="t(selected.typeKey)" icon="palette">
               <!--
                 The category's colour in the chart legend.
 
@@ -770,7 +770,7 @@ watch(compact, (isCompact) => {
                 value. (`show-inputs="false"` hides the RGB sliders, not the
                 hex field.)
               -->
-              <md-color-picker
+              <awc-color-picker
                 v-awc="{ on: pickerListeners }"
                 class="plan-picker"
                 variant="inline"
@@ -779,9 +779,9 @@ watch(compact, (isCompact) => {
                 :value="pickerValue"
                 :presets="presets.join(',')"
                 :aria-label="t(selected.typeKey)"
-              ></md-color-picker>
-            </md-accordion-item>
-          </md-accordion>
+              ></awc-color-picker>
+            </awc-accordion-item>
+          </awc-accordion>
         </Panel>
 
         <Panel :title="t('wealth.panel.review')" :subtitle="selected.householdName">
@@ -813,7 +813,7 @@ watch(compact, (isCompact) => {
       `false` instead of stranding a pre-upgrade attribute — the same trap
       `flag()` exists for, solved from the property side.
     -->
-    <md-bottom-sheet
+    <awc-bottom-sheet
       v-if="compact && selected"
       v-awc="{ props: { open: sheetOpen }, on: sheetListeners }"
       variant="standard"
@@ -835,6 +835,6 @@ watch(compact, (isCompact) => {
           @reset="resetScenario"
         />
       </div>
-    </md-bottom-sheet>
+    </awc-bottom-sheet>
   </Screen>
 </template>

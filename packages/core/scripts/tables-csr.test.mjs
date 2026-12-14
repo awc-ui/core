@@ -5,22 +5,22 @@ import { createCsrTestEnvironment, painted, until } from './lib/csr-test-environ
 // Property assignments match framework custom-element bindings. Keeping
 // `column` absent from markup catches attribute-only parent coordination.
 const environment = createCsrTestEnvironment();
-await environment.define(['md-table', 'md-table-head', 'md-table-row', 'md-table-cell', 'md-table-sort-label']);
+await environment.define(['awc-table', 'awc-table-head', 'awc-table-row', 'awc-table-cell', 'awc-table-sort-label']);
 after(() => environment.close());
 
 async function mountTable(t, sorted = {}) {
-  const table = document.createElement('md-table');
+  const table = document.createElement('awc-table');
   table.label = 'Instances';
   table.motion = 'none';
   Object.assign(table, sorted);
-  const head = document.createElement('md-table-head');
-  const row = document.createElement('md-table-row');
+  const head = document.createElement('awc-table-head');
+  const row = document.createElement('awc-table-row');
   const labels = {};
   const cells = {};
   for (const column of ['name', 'cpu']) {
-    const cell = document.createElement('md-table-cell');
+    const cell = document.createElement('awc-table-cell');
     cell.head = true;
-    const label = document.createElement('md-table-sort-label');
+    const label = document.createElement('awc-table-sort-label');
     label.column = column;
     label.textContent = column === 'cpu' ? 'CPU' : 'Name';
     cells[column] = cell;

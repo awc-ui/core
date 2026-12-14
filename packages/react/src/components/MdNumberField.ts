@@ -10,19 +10,19 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdNumberFieldChangeDetail, MdNumberFieldCustomEvent } from "@awc-ui/core";
+import type { AwcNumberFieldCustomEvent, MdNumberFieldChangeDetail } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdNumberField as MdNumberFieldElement, defineCustomElement as defineMdNumberField } from "@awc-ui/core/dist/components/md-number-field.js";
+import { AwcNumberField as AwcNumberFieldElement, defineCustomElement as defineAwcNumberField } from "@awc-ui/core/dist/components/awc-number-field.js";
 
 export type MdNumberFieldEvents = {
-    onMdInput: EventName<MdNumberFieldCustomEvent<MdNumberFieldChangeDetail>>,
-    onMdChange: EventName<MdNumberFieldCustomEvent<MdNumberFieldChangeDetail>>,
-    onMdValidityChange: EventName<MdNumberFieldCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdInput: EventName<AwcNumberFieldCustomEvent<MdNumberFieldChangeDetail>>,
+    onMdChange: EventName<AwcNumberFieldCustomEvent<MdNumberFieldChangeDetail>>,
+    onMdValidityChange: EventName<AwcNumberFieldCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdNumberField: StencilReactComponent<MdNumberFieldElement, MdNumberFieldEvents, Components.MdNumberField> = /*@__PURE__*/ createComponent<MdNumberFieldElement, MdNumberFieldEvents, Components.MdNumberField>({
-    tagName: 'md-number-field',
-    elementClass: MdNumberFieldElement,
+export const MdNumberField: StencilReactComponent<AwcNumberFieldElement, MdNumberFieldEvents, Components.AwcNumberField> = /*@__PURE__*/ createComponent<AwcNumberFieldElement, MdNumberFieldEvents, Components.AwcNumberField>({
+    tagName: 'awc-number-field',
+    elementClass: AwcNumberFieldElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -30,5 +30,5 @@ export const MdNumberField: StencilReactComponent<MdNumberFieldElement, MdNumber
         onMdChange: 'mdChange',
         onMdValidityChange: 'mdValidityChange'
     } as MdNumberFieldEvents,
-    defineCustomElement: defineMdNumberField
+    defineCustomElement: defineAwcNumberField
 });

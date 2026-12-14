@@ -82,8 +82,8 @@ const load = async (url, wait = 2500) => {
 
 /*
  * READING AND DRIVING THE DOCK — see the credit-risk vue twin for the long
- * form: the pickers are `md-select`s, the reachable rows are `md-menu-item`s in
- * md-select's own shadow root (id `<trigger>-opt-<value>`), and state writes
+ * form: the pickers are `awc-select`s, the reachable rows are `awc-menu-item`s in
+ * awc-select's own shadow root (id `<trigger>-opt-<value>`), and state writes
  * hang off `mdChange`, which only a real row click produces.
  */
 
@@ -94,7 +94,7 @@ const readDockPicker = (page, id) =>
     if (!select?.shadowRoot) return null;
     return {
       value: select.value,
-      options: [...select.shadowRoot.querySelectorAll('[role="listbox"] md-menu-item')].map(
+      options: [...select.shadowRoot.querySelectorAll('[role="listbox"] awc-menu-item')].map(
         (row) => ({
           value: row.id.slice(row.id.indexOf('-opt-') + '-opt-'.length),
           label: row.shadowRoot?.querySelector('[part="headline"]')?.textContent?.trim() ?? '',
@@ -117,7 +117,7 @@ const pickInDock = async (page, id, value) => {
     const root = document.querySelector('awc-showcase-dock')?.shadowRoot;
     if (!root) return false;
     if (root.getElementById('awc-dock-panel')?.hidden) {
-      root.querySelector('md-icon-button.toggle')?.click();
+      root.querySelector('awc-icon-button.toggle')?.click();
     }
     return true;
   });
@@ -132,7 +132,7 @@ const pickInDock = async (page, id, value) => {
   }, id);
   if (!opened) return false;
 
-  // A closed md-menu stays in the DOM but `inert`, and Stencil clears that on
+  // A closed awc-menu stays in the DOM but `inert`, and Stencil clears that on
   // its own schedule — so wait for the menu to actually be open rather than for
   // a fixed number of milliseconds.
   await page
@@ -141,7 +141,7 @@ const pickInDock = async (page, id, value) => {
         document
           .querySelector('awc-showcase-dock')
           ?.shadowRoot?.getElementById(pickerId)
-          ?.shadowRoot?.querySelector('md-menu')?.inert === false,
+          ?.shadowRoot?.querySelector('awc-menu')?.inert === false,
       { timeout: 5000 },
       id,
     )
@@ -150,7 +150,7 @@ const pickInDock = async (page, id, value) => {
   return page.evaluate(
     (pickerId, wanted) => {
       const select = document.querySelector('awc-showcase-dock')?.shadowRoot?.getElementById(pickerId);
-      const row = [...(select?.shadowRoot?.querySelectorAll('md-menu-item') ?? [])].find((item) =>
+      const row = [...(select?.shadowRoot?.querySelectorAll('awc-menu-item') ?? [])].find((item) =>
         item.id.endsWith('-opt-' + wanted),
       );
       if (!row) return false;
@@ -251,7 +251,7 @@ const readStamp = (page) =>
 
 /* ------------------------------------------------ the components are upgraded */
 {
-  console.log('\n[runtime] md-* elements upgraded from public/awc-runtime');
+  console.log('\n[runtime] awc-* elements upgraded from public/awc-runtime');
   const runtimeRequests = [];
   const page = await browser.newPage();
   page.on('request', (r) => {
@@ -262,7 +262,7 @@ const readStamp = (page) =>
   await new Promise((r) => setTimeout(r, 2500));
   const probe = await page.evaluate(() => {
     const elements = [
-      ...document.querySelectorAll('md-app-bar, md-chip, md-navigation-rail, md-navigation-rail-tab, md-fab'),
+      ...document.querySelectorAll('awc-app-bar, awc-chip, awc-navigation-rail, awc-navigation-rail-tab, awc-fab'),
     ];
     return {
       total: elements.length,
@@ -273,7 +273,7 @@ const readStamp = (page) =>
       preload: document.querySelector('link[rel="modulepreload"]')?.getAttribute('href') ?? '(none)',
     };
   });
-  ok('every sampled md-* element has a shadow root', probe.total > 0 && probe.upgraded === probe.total, `${probe.upgraded}/${probe.total}`);
+  ok('every sampled awc-* element has a shadow root', probe.total > 0 && probe.upgraded === probe.total, `${probe.upgraded}/${probe.total}`);
   ok(
     'the runtime was fetched from the mounted public directory',
     runtimeRequests.some((url) => url.endsWith(`${basePath}/awc-runtime/md3/md3.esm.js`)),
@@ -301,7 +301,7 @@ const readStamp = (page) =>
     ];
     const PRESENCE = ['clickable', 'numeric', 'head', 'striped', 'frozen-header'];
     return [...document.querySelectorAll('*')]
-      .filter((el) => el.tagName.toLowerCase().startsWith('md-'))
+      .filter((el) => Boolean(customElements.get(el.localName)?.[Symbol.for('@awc-ui/core:definition-version:v1')])) // Core elements, not local awc-* hosts
       .map((el) => {
         const tag = el.tagName.toLowerCase();
         const bits = [
@@ -323,7 +323,7 @@ const readStamp = (page) =>
   // The rail tabs are the cheapest witness: five of them, each with an `icon`
   // and a `label` this build binds dynamically.
   const withIcon = first.filter((entry) => entry.includes('icon=')).length;
-  ok('md-* elements carry their bound attributes', withIcon > 0, `${withIcon} of ${first.length} carry icon=`);
+  ok('awc-* elements carry their bound attributes', withIcon > 0, `${withIcon} of ${first.length} carry icon=`);
 }
 
 /* ------------------------------------------------------ Vue has no complaints */
@@ -364,7 +364,7 @@ const readStamp = (page) =>
   await page.evaluate(STAMP);
 
   /*
-   * The rail tabs are `md-navigation-rail-tab[href]` — real anchors inside a
+   * The rail tabs are `awc-navigation-rail-tab[href]` — real anchors inside a
    * shadow root. Clicking one is the case that used to be a full page load,
    * and the reason `Rail.vue` vetoes the native click via `composedPath()`.
    *
@@ -379,13 +379,13 @@ const readStamp = (page) =>
    */
   await page.waitForFunction(
     () => {
-      const tab = document.querySelector('md-navigation-rail-tab[value="friends"]');
+      const tab = document.querySelector('awc-navigation-rail-tab[value="friends"]');
       return Boolean(tab?.shadowRoot?.querySelector('a, button'));
     },
     { timeout: 20000 },
   );
   await page.evaluate(() => {
-    const tab = document.querySelector('md-navigation-rail-tab[value="friends"]');
+    const tab = document.querySelector('awc-navigation-rail-tab[value="friends"]');
     tab.shadowRoot.querySelector('a, button').click();
   });
   await new Promise((r) => setTimeout(r, 1500));
@@ -399,7 +399,7 @@ const readStamp = (page) =>
    * the URL are plain DOM and are asserted exactly.
    */
   let where = await page.evaluate(() => {
-    const rail = document.querySelector('md-navigation-rail');
+    const rail = document.querySelector('awc-navigation-rail');
     return {
       path: location.pathname,
       heading: document.querySelector('.screen-head h1')?.textContent ?? '(none)',
@@ -412,7 +412,7 @@ const readStamp = (page) =>
   ok('the friends screen is on screen', where.heading.length > 0 && where.path.endsWith(route.friends()), where.heading);
   ok('the rail indicator follows the URL', where.activeIndex === 1, `active-index=${where.activeIndex}`);
 
-  // The breadcrumb trail — `md-breadcrumb-item[href]` with one intercepted
+  // The breadcrumb trail — `awc-breadcrumb-item[href]` with one intercepted
   // `mdSelect` on the strip. A post deep link renders a two-crumb trail, and
   // the first crumb routes back to the feed (`crumbsFor` in the kit decides
   // that: a post's parent is the feed, a person's is friends).
@@ -420,11 +420,11 @@ const readStamp = (page) =>
   await new Promise((r) => setTimeout(r, 2000));
   await page.evaluate(STAMP);
   await page.waitForFunction(
-    () => Boolean(document.querySelector('md-breadcrumb-item')?.shadowRoot?.querySelector('a')),
+    () => Boolean(document.querySelector('awc-breadcrumb-item')?.shadowRoot?.querySelector('a')),
     { timeout: 20000 },
   );
   await page.evaluate(() => {
-    document.querySelector('md-breadcrumb-item').shadowRoot.querySelector('a').click();
+    document.querySelector('awc-breadcrumb-item').shadowRoot.querySelector('a').click();
   });
   await new Promise((r) => setTimeout(r, 1500));
   probe = await readStamp(page);
@@ -439,7 +439,7 @@ const readStamp = (page) =>
   await page.goBack();
   await new Promise((r) => setTimeout(r, 1500));
   probe = await readStamp(page);
-  where = await page.evaluate(() => ({ path: location.pathname, crumbs: document.querySelectorAll('md-breadcrumb-item').length }));
+  where = await page.evaluate(() => ({ path: location.pathname, crumbs: document.querySelectorAll('awc-breadcrumb-item').length }));
   ok('the back button restores the previous screen', /\/p\/pst-04\/$/.test(where.path), where.path);
   ok('and it did not reload either', probe.stamp === 'alive' && probe.navigations === 1, `${probe.stamp}, ${probe.navigations} navigation(s)`);
   ok('and the trail is back', where.crumbs > 1, `${where.crumbs} crumb(s)`);
@@ -463,7 +463,7 @@ const readStamp = (page) =>
 
   await page.evaluate(STAMP);
   // Arabic, through the dock's own picker, which is what a reader clicks.
-  // `#awc-dock-locale` by id, not "the first md-select in the shadow root" —
+  // `#awc-dock-locale` by id, not "the first awc-select in the shadow root" —
   // the framework switcher is the first one, and picking it navigates to
   // another build instead of changing the language.
   const drove = await pickInDock(page, 'awc-dock-locale', 'ar');
@@ -488,11 +488,11 @@ const readStamp = (page) =>
   console.log('\n[state] the dock query survives an in-app navigation');
   const page = await load(`${BASE}/?lang=ro&theme=dark`);
   await page.waitForFunction(
-    () => Boolean(document.querySelector('md-navigation-rail-tab[value="groups"]')?.shadowRoot?.querySelector('a, button')),
+    () => Boolean(document.querySelector('awc-navigation-rail-tab[value="groups"]')?.shadowRoot?.querySelector('a, button')),
     { timeout: 20000 },
   );
   await page.evaluate(() => {
-    document.querySelector('md-navigation-rail-tab[value="groups"]').shadowRoot.querySelector('a, button').click();
+    document.querySelector('awc-navigation-rail-tab[value="groups"]').shadowRoot.querySelector('a, button').click();
   });
   await new Promise((r) => setTimeout(r, 1200));
   const probe = await page.evaluate(() => ({ url: location.pathname + location.search, lang: document.documentElement.lang }));

@@ -16,7 +16,7 @@
  * glob is eager because getStaticPaths has to enumerate every component before
  * the build emits routes.
  *
- * Slug is the tag minus its `md-` prefix (md-table-cell -> table-cell), which
+ * Slug is the tag minus its `md-` prefix (awc-table-cell -> table-cell), which
  * is the same mapping the docs pages and generate-docs.mjs already use.
  */
 
@@ -29,10 +29,10 @@ const readmes = import.meta.glob("../../../../../../packages/core/src/components
   eager: true,
 }) as Record<string, string>;
 
-/** `.../components/md-table-cell/readme.md` -> `table-cell` */
+/** `.../components/awc-table-cell/readme.md` -> `table-cell` */
 function slugFromPath(path: string): string {
   const dir = path.split("/").slice(-2, -1)[0] ?? "";
-  return dir.replace(/^md-/, "");
+  return dir.replace(/^awc-/, "");
 }
 
 export const getStaticPaths: GetStaticPaths = () =>

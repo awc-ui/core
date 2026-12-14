@@ -58,7 +58,7 @@ export function GroupScreen({ slug }: { slug: string }) {
                 {t('community.count.members').toLocaleLowerCase(t.locale)}
               </span>
               {action ? (
-                <md-button
+                <awc-button
                   variant={action.variant}
                   icon={action.icon}
                   onClick={() => {
@@ -78,7 +78,7 @@ export function GroupScreen({ slug }: { slug: string }) {
                   }}
                 >
                   {t(action.labelKey)}
-                </md-button>
+                </awc-button>
               ) : null}
             </div>
             <p>{t(group.descriptionKey)}</p>

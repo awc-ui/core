@@ -12,7 +12,7 @@ import { createComponent as C } from "@stencil/react-output-target/runtime";
 import { encodeSsrAttributes } from "@awc-ui/core/ssr/attributes";
 
 // Keep resolved descriptor children intact through recursive SSR serialization.
-const chartDescriptorTags = new Set(['md-chart-series', 'md-pie-slice', 'md-sparkline-point']);
+const chartDescriptorTags = new Set(['awc-chart-series', 'awc-pie-slice', 'awc-sparkline-point']);
 
 var U = {
   animationIterationCount: 1,

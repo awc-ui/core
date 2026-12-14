@@ -268,7 +268,7 @@ public sealed partial class BuildValidationTests
         directory =>
         {
             Directory.CreateDirectory(Path.Combine(directory, "dist", "components"));
-            File.WriteAllText(Path.Combine(directory, "dist", "components", "md-text-field.js"), "export {};\n");
+            File.WriteAllText(Path.Combine(directory, "dist", "components", "awc-text-field.js"), "export {};\n");
         },
         directory => [$"AwcCorePackageDir={directory}"],
         directory => [Path.Combine(directory, "package.json"), "pnpm install"]);
@@ -290,7 +290,7 @@ public sealed partial class BuildValidationTests
         {
             File.WriteAllText(Path.Combine(directory, "package.json"), "{\"name\":\"@awc-ui/core\",\"exports\":{\"version\":\"1.1.0\"}}");
             Directory.CreateDirectory(Path.Combine(directory, "dist", "components"));
-            File.WriteAllText(Path.Combine(directory, "dist", "components", "md-text-field.js"), "export {};\n");
+            File.WriteAllText(Path.Combine(directory, "dist", "components", "awc-text-field.js"), "export {};\n");
         },
         directory => [$"AwcCorePackageDir={directory}"],
         directory => [Path.Combine(directory, "package.json"), "\"version\"", "pnpm install"]);
@@ -301,7 +301,7 @@ public sealed partial class BuildValidationTests
         {
             File.WriteAllText(Path.Combine(directory, "package.json"), "{\"name\":\"@awc-ui/core\",\"version\":\"1.2.0-RC.1\"}");
             Directory.CreateDirectory(Path.Combine(directory, "dist", "components"));
-            File.WriteAllText(Path.Combine(directory, "dist", "components", "md-text-field.js"), "export {};\n");
+            File.WriteAllText(Path.Combine(directory, "dist", "components", "awc-text-field.js"), "export {};\n");
         },
         directory => [$"AwcCorePackageDir={directory}", "Version=1.2.0-rc.1"],
         _ => ["'1.2.0-rc.1'", "'1.2.0-RC.1'"]);
@@ -359,7 +359,7 @@ public sealed partial class BuildValidationTests
     {
         File.WriteAllText(Path.Combine(directory, "package.json"), $"{{\"name\":\"@awc-ui/core\",\"version\":\"{Version}\"}}");
         Directory.CreateDirectory(Path.Combine(directory, "dist", "components"));
-        File.WriteAllText(Path.Combine(directory, "dist", "components", "md-text-field.js"), "export {};\n");
+        File.WriteAllText(Path.Combine(directory, "dist", "components", "awc-text-field.js"), "export {};\n");
         Directory.CreateDirectory(Path.Combine(directory, "dist", "md3"));
         foreach (var file in md3) File.WriteAllText(Path.Combine(directory, "dist", "md3", file), ":root{}\n");
     }

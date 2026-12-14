@@ -14,7 +14,7 @@ type OtpEl = HTMLElement & {
   clear: () => Promise<void>;
 };
 
-const getOtp = async (canvasElement: HTMLElement, selector = 'md-otp-field'): Promise<OtpEl> => {
+const getOtp = async (canvasElement: HTMLElement, selector = 'awc-otp-field'): Promise<OtpEl> => {
   const el = canvasElement.querySelector(selector) as OtpEl;
   await waitFor(() => expect(el.classList.contains('hydrated')).toBe(true));
   return el;
@@ -46,7 +46,7 @@ const SUBTLE =
 
 const meta: Meta = {
   title: 'Text Inputs/OTP Field',
-  component: 'md-otp-field',
+  component: 'awc-otp-field',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -96,7 +96,7 @@ type Story = StoryObj;
 /* ─── Playground ──────────────────────────────────────────── */
 export const Playground: Story = {
   render: (args) => html`
-    <md-otp-field
+    <awc-otp-field
       length=${args.length}
       validation-type=${args.validationType}
       transform=${args.transform}
@@ -111,12 +111,12 @@ export const Playground: Story = {
       supporting-text=${args.supportingText || ''}
       label=${args.label}
       density=${args.density}
-    ></md-otp-field>
+    ></awc-otp-field>
   `,
   parameters: {
     docs: {
       source: {
-        code: '<md-otp-field label="One-time code" supporting-text="Enter the 6-digit code"></md-otp-field>',
+        code: '<awc-otp-field label="One-time code" supporting-text="Enter the 6-digit code"></awc-otp-field>',
       },
     },
   },
@@ -172,11 +172,11 @@ export const Lengths: Story = {
   render: () => html`
     <div style="${SECTION}">
       <p style="${HEADING}">4-digit PIN</p>
-      <md-otp-field length="4" label="4-digit PIN"></md-otp-field>
+      <awc-otp-field length="4" label="4-digit PIN"></awc-otp-field>
       <p style="${HEADING} margin-top: 24px;">6-digit code (default)</p>
-      <md-otp-field label="6-digit code"></md-otp-field>
+      <awc-otp-field label="6-digit code"></awc-otp-field>
       <p style="${HEADING} margin-top: 24px;">8-character code</p>
-      <md-otp-field length="8" label="8-character code"></md-otp-field>
+      <awc-otp-field length="8" label="8-character code"></awc-otp-field>
     </div>
   `,
 };
@@ -186,11 +186,11 @@ export const Grouped: Story = {
   render: () => html`
     <div style="${SECTION}">
       <p style="${HEADING}">group-size="3" — default dot separator</p>
-      <md-otp-field group-size="3" label="Grouped code"></md-otp-field>
+      <awc-otp-field group-size="3" label="Grouped code"></awc-otp-field>
       <p style="${HEADING} margin-top: 24px;">Custom slotted separator (first gap)</p>
-      <md-otp-field length="6" group-size="3" label="Grouped code with dash">
+      <awc-otp-field length="6" group-size="3" label="Grouped code with dash">
         <span slot="separator" style="font: 500 18px/1 Roboto, sans-serif;">–</span>
-      </md-otp-field>
+      </awc-otp-field>
       <p style="${SUBTLE}">
         Slotted separator content fills the first gap; additional gaps repeat the
         built-in dot. Style <code>::part(separator)</code> for uniform custom gaps.
@@ -200,11 +200,11 @@ export const Grouped: Story = {
   parameters: {
     docs: {
       source: {
-        code: `<md-otp-field group-size="3" label="Grouped code"></md-otp-field>
+        code: `<awc-otp-field group-size="3" label="Grouped code"></awc-otp-field>
 
-<md-otp-field group-size="3" label="Grouped code with dash">
+<awc-otp-field group-size="3" label="Grouped code with dash">
   <span slot="separator">–</span>
-</md-otp-field>`,
+</awc-otp-field>`,
       },
     },
   },
@@ -214,13 +214,13 @@ export const Grouped: Story = {
 export const Masked: Story = {
   render: () => html`
     <div style="${SECTION}">
-      <md-otp-field
+      <awc-otp-field
         length="4"
         mask
         label="PIN"
         supporting-text="Your PIN stays hidden on shared screens"
         value="1234"
-      ></md-otp-field>
+      ></awc-otp-field>
     </div>
   `,
 };
@@ -229,13 +229,13 @@ export const Masked: Story = {
 export const Alphanumeric: Story = {
   render: () => html`
     <div style="${SECTION}">
-      <md-otp-field
+      <awc-otp-field
         length="8"
         validation-type="alphanumeric"
         transform="uppercase"
         label="Recovery code"
         supporting-text="Letters are stored uppercase automatically"
-      ></md-otp-field>
+      ></awc-otp-field>
     </div>
   `,
   /** transform="uppercase" recovers lowercase entry. */
@@ -264,12 +264,12 @@ export const AutoSubmitForm: Story = {
         if (status) status.textContent = 'Submitted ✓';
       }}
     >
-      <md-otp-field
+      <awc-otp-field
         name="code"
         auto-submit
         label="One-time code"
         supporting-text="The form submits the moment the code is complete"
-      ></md-otp-field>
+      ></awc-otp-field>
       <p data-status role="status" style="${SUBTLE} margin: 0;">Waiting for a complete code…</p>
     </form>
   `,
@@ -277,7 +277,7 @@ export const AutoSubmitForm: Story = {
     docs: {
       source: {
         code: `<form id="verify">
-  <md-otp-field name="code" auto-submit label="One-time code"></md-otp-field>
+  <awc-otp-field name="code" auto-submit label="One-time code"></awc-otp-field>
 </form>
 \x3Cscript>
   document.getElementById('verify').addEventListener('submit', (e) => {
@@ -313,24 +313,24 @@ export const States: Story = {
     <div style="${SECTION} ${ROW}">
       <div>
         <p style="${HEADING}">Enabled</p>
-        <md-otp-field label="Enabled code" supporting-text="Check your phone"></md-otp-field>
+        <awc-otp-field label="Enabled code" supporting-text="Check your phone"></awc-otp-field>
       </div>
       <div>
         <p style="${HEADING}">Error</p>
-        <md-otp-field
+        <awc-otp-field
           label="Wrong code"
           value="492617"
           error
           error-text="That code is incorrect — try again"
-        ></md-otp-field>
+        ></awc-otp-field>
       </div>
       <div>
         <p style="${HEADING}">Disabled</p>
-        <md-otp-field label="Disabled code" value="12" disabled></md-otp-field>
+        <awc-otp-field label="Disabled code" value="12" disabled></awc-otp-field>
       </div>
       <div>
         <p style="${HEADING}">Read-only</p>
-        <md-otp-field label="Read-only code" value="492617" readonly></md-otp-field>
+        <awc-otp-field label="Read-only code" value="492617" readonly></awc-otp-field>
       </div>
     </div>
   `,
@@ -343,7 +343,7 @@ export const Density: Story = {
       ${[0, -1, -2, -3, -4].map(
         (d) => html`
           <p style="${HEADING} margin-top: ${d === 0 ? '0' : '20px'};">density="${d}"</p>
-          <md-otp-field density=${d} value="4926" length="4" label="Code at density ${d}"></md-otp-field>
+          <awc-otp-field density=${d} value="4926" length="4" label="Code at density ${d}"></awc-otp-field>
         `,
       )}
     </div>
@@ -355,12 +355,12 @@ export const RTL: Story = {
   render: () => html`
     <div dir="rtl" lang="ar" style="${SECTION}">
       <p style="${HEADING}">رمز التحقق لمرة واحدة</p>
-      <md-otp-field
+      <awc-otp-field
         label="رمز التحقق لمرة واحدة"
         supporting-text="أدخل الرمز المكوَّن من 6 أرقام"
         cell-label-template="الحرف {index} من {length}"
         value="123"
-      ></md-otp-field>
+      ></awc-otp-field>
       <p style="${SUBTLE}">
         The supporting line follows the RTL document direction, but the cell row
         itself stays LTR — codes read left-to-right in RTL locales too.
@@ -374,13 +374,13 @@ export const Localization: Story = {
   render: (_args, { globals }) => html`
     <div style="${SECTION} max-inline-size: 420px;">
       <p style="${HEADING}">${t(globals.locale, 'otpField.heading')}</p>
-      <md-otp-field
+      <awc-otp-field
         label=${t(globals.locale, 'otpField.label')}
         supporting-text=${t(globals.locale, 'otpField.supporting')}
         cell-label-template=${t(globals.locale, 'otpField.cellLabel')}
         value-missing-label=${t(globals.locale, 'otpField.incomplete')}
         required
-      ></md-otp-field>
+      ></awc-otp-field>
     </div>
   `,
   parameters: {
@@ -407,11 +407,11 @@ export const Accessibility: Story = {
         supporting line via <code>aria-describedby</code> (same shadow scope — the
         IDREF resolves).
       </p>
-      <md-otp-field
+      <awc-otp-field
         label="One-time code"
         supporting-text="Enter the 6-digit code we sent to your phone"
         required
-      ></md-otp-field>
+      ></awc-otp-field>
     </div>
   `,
   /** Read-only ARIA assertions — no state is mutated. */
@@ -436,19 +436,19 @@ export const CustomCSS: Story = {
     <div style="${SECTION} ${ROW}">
       <div>
         <p style="${HEADING}">Tertiary focus, pill cells</p>
-        <md-otp-field
+        <awc-otp-field
           label="Themed code"
           value="49"
           style="--md-otp-field-focus-color: var(--md-sys-color-tertiary, #7D5260); --md-otp-field-cell-shape: 999px;"
-        ></md-otp-field>
+        ></awc-otp-field>
       </div>
       <div>
         <p style="${HEADING}">Compact custom metrics</p>
-        <md-otp-field
+        <awc-otp-field
           label="Compact code"
           value="49"
           style="--md-otp-field-cell-width: 36px; --md-otp-field-cell-height: 44px; --md-otp-field-cell-gap: 4px; --md-otp-field-font-size: 18px;"
-        ></md-otp-field>
+        ></awc-otp-field>
       </div>
     </div>
   `,
@@ -471,13 +471,13 @@ export const CSSParts: Story = {
       }
     </style>
     <div style="${SECTION}">
-      <md-otp-field
+      <awc-otp-field
         class="otp-parts-demo"
         group-size="3"
         label="Part-styled code"
         supporting-text="Filled cells via ::part(cell)"
         value="492"
-      ></md-otp-field>
+      ></awc-otp-field>
     </div>
   `,
 };
@@ -496,13 +496,13 @@ export const DarkTheme: Story = {
   ],
   render: () => html`
     <div style="${ROW}">
-      <md-otp-field label="Dark code" value="492"></md-otp-field>
-      <md-otp-field
+      <awc-otp-field label="Dark code" value="492"></awc-otp-field>
+      <awc-otp-field
         label="Dark error"
         value="492617"
         error
         error-text="That code is incorrect — try again"
-      ></md-otp-field>
+      ></awc-otp-field>
     </div>
   `,
 };

@@ -9,11 +9,11 @@ export function normalizeButtonGroupSelection(value) {
 }
 export function buttonGroupSelectionOptions(value, tag) {
   if (value === undefined) return {};
-  if (tag !== undefined && tag !== 'md-button-group') throw Object.assign(new Error('Child selection applies to md-button-group only.'), { code: 'INVALID_BUTTON_GROUP_SELECTION' });
+  if (tag !== undefined && tag !== 'awc-button-group') throw Object.assign(new Error('Child selection applies to awc-button-group only.'), { code: 'INVALID_BUTTON_GROUP_SELECTION' });
   return { buttonGroupSelection: normalizeButtonGroupSelection(value) };
 }
 export function updateButtonGroupSelection(state, value) {
-  if (state.selected?.tag !== 'md-button-group' || value === undefined) return false;
+  if (state.selected?.tag !== 'awc-button-group' || value === undefined) return false;
   const next = normalizeButtonGroupSelection(value);
   if (next.length !== state.buttonGroupChildren?.length) return false;
   if (next.every((selected, index) => selected === state.buttonGroupSelection?.[index])) return false;
@@ -21,8 +21,8 @@ export function updateButtonGroupSelection(state, value) {
   return true;
 }
 export function applyButtonGroupSelection(target, selection) {
-  if (target?.localName !== 'md-button-group' || selection === undefined) return;
-  const next = normalizeButtonGroupSelection(selection), children = [...target.querySelectorAll('md-button,md-icon-button')];
+  if (target?.localName !== 'awc-button-group' || selection === undefined) return;
+  const next = normalizeButtonGroupSelection(selection), children = [...target.querySelectorAll('awc-button,awc-icon-button')];
   if (next.length !== children.length) return;
   children.forEach((child, index) => { child.selected = next[index]; });
 }

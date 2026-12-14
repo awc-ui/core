@@ -1,9 +1,9 @@
 {
-  "tag": "md-table-expand-toggle",
+  "tag": "awc-table-expand-toggle",
   "title": "Table Expand Toggle",
   "slug": "table-expand-toggle",
   "category": "Data Display",
-  "subComponentOf": "md-table",
+  "subComponentOf": "awc-table",
   "storyId": null,
   "props": [
     {
@@ -34,9 +34,9 @@
     }
   ],
   "dependencies": [
-    "md-table-row",
-    "md-table-cell",
-    "md-icon-button"
+    "awc-table-row",
+    "awc-table-cell",
+    "awc-icon-button"
   ],
   "dataTypes": [],
   "callableProps": [],

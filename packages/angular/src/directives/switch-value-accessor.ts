@@ -4,11 +4,11 @@ import { NG_VALUE_ACCESSOR } from '@angular/forms';
 import { ValueAccessor } from './ssr-value-accessor';
 
 /**
- * ControlValueAccessor for `md-switch`.
+ * ControlValueAccessor for `awc-switch`.
  *
- * Hand-written rather than generated because md-switch stores its state in
+ * Hand-written rather than generated because awc-switch stores its state in
  * `selected`, not `checked`. The Stencil Angular output target merges every
- * config that shares a `type`, so listing md-switch alongside md-checkbox under
+ * config that shares a `type`, so listing awc-switch alongside awc-checkbox under
  * `boolean` produced ONE directive whose writeValue hardcoded `.checked` while
  * its host binding read `.selected` — silently breaking both controls in
  * opposite directions.
@@ -17,7 +17,7 @@ import { ValueAccessor } from './ssr-value-accessor';
  */
 @Directive({
   /* tslint:disable-next-line:directive-selector */
-  selector: 'md-switch',
+  selector: 'awc-switch',
   host: {
     '(mdChange)': 'handleChangeEvent($event.target.selected)',
   },

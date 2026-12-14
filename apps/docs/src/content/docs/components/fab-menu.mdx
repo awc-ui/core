@@ -13,10 +13,10 @@ import apiData from "../../../data/components/fab-menu.json";
 import itemApiData from "../../../data/components/fab-menu-item.json";
 
 **A FAB that fans out into 2–6 related actions.** Anchors to an existing
-[`md-fab`](/components/fab/) by `id`, morphs that FAB's icon to `close` while
+[`awc-fab`](/components/fab/) by `id`, morphs that FAB's icon to `close` while
 open, and manages the popup's ARIA wiring, roving focus and dismissal.
 
-{/* The FAB is deliberately part of the demo html: md-fab-menu renders no
+{/* The FAB is deliberately part of the demo html: awc-fab-menu renders no
     trigger of its own, so a preview without the anchor shows nothing at all.
     Left closed on purpose — an open-on-mount popup floats over the page.
     The centring div is docs-only scaffolding, hence htmlForCode: the menu
@@ -25,27 +25,27 @@ open, and manages the popup's ARIA wiring, roving focus and dismissal.
     part in the centring and pushed the FAB off-centre. */}
 <ComponentDemo
   html={`<div style="inline-size:100%;min-block-size:220px;display:grid;place-items:end center;padding-block-end:16px;">
-  <md-fab id="docs-fab-create" icon="add" aria-label="Create"></md-fab>
+  <awc-fab id="docs-fab-create" icon="add" aria-label="Create"></awc-fab>
 </div>
-<md-fab-menu anchor="docs-fab-create" placement="up" variant="primary" menu-label="Create">
-  <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-  <md-fab-menu-item icon="table_chart" label="Spreadsheet"></md-fab-menu-item>
-  <md-fab-menu-item icon="slideshow" label="Presentation"></md-fab-menu-item>
-</md-fab-menu>`}
-  htmlForCode={`<md-fab id="create-fab" icon="add" aria-label="Create"></md-fab>
+<awc-fab-menu anchor="docs-fab-create" placement="up" variant="primary" menu-label="Create">
+  <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+  <awc-fab-menu-item icon="table_chart" label="Spreadsheet"></awc-fab-menu-item>
+  <awc-fab-menu-item icon="slideshow" label="Presentation"></awc-fab-menu-item>
+</awc-fab-menu>`}
+  htmlForCode={`<awc-fab id="create-fab" icon="add" aria-label="Create"></awc-fab>
 
-<md-fab-menu anchor="create-fab" placement="up" variant="primary" menu-label="Create">
-  <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-  <md-fab-menu-item icon="table_chart" label="Spreadsheet"></md-fab-menu-item>
-  <md-fab-menu-item icon="slideshow" label="Presentation"></md-fab-menu-item>
-</md-fab-menu>`}
+<awc-fab-menu anchor="create-fab" placement="up" variant="primary" menu-label="Create">
+  <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+  <awc-fab-menu-item icon="table_chart" label="Spreadsheet"></awc-fab-menu-item>
+  <awc-fab-menu-item icon="slideshow" label="Presentation"></awc-fab-menu-item>
+</awc-fab-menu>`}
   label="Live preview"
   storyId="actions-fab-menu--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-fab-menu" example="" />
+<ComponentSetup tag="awc-fab-menu" example="" />
 
 ## When to use
 
@@ -58,11 +58,11 @@ open, and manages the popup's ARIA wiring, roving focus and dismissal.
 
 | Situation | Use instead |
 |---|---|
-| Exactly one primary action | [`md-fab`](/components/fab/) alone |
-| More than ~6 actions | [`md-menu`](/components/menu/), or a dedicated screen |
-| Overflow / secondary / destructive actions | [`md-menu`](/components/menu/) from an icon button |
-| A screen that already has a toolbar or navigation rail | [`md-menu`](/components/menu/) — M3 says don't pair them |
-| Options that select a value rather than trigger an action | [`md-select`](/components/select/) |
+| Exactly one primary action | [`awc-fab`](/components/fab/) alone |
+| More than ~6 actions | [`awc-menu`](/components/menu/), or a dedicated screen |
+| Overflow / secondary / destructive actions | [`awc-menu`](/components/menu/) from an icon button |
+| A screen that already has a toolbar or navigation rail | [`awc-menu`](/components/menu/) — M3 says don't pair them |
+| Options that select a value rather than trigger an action | [`awc-select`](/components/select/) |
 
 ## Structure
 
@@ -70,13 +70,13 @@ The FAB is **your** element, referenced by `id`. The menu renders no trigger of
 its own.
 
 ```html
-<md-fab id="create-fab" icon="add" aria-label="Create"></md-fab>
+<awc-fab id="create-fab" icon="add" aria-label="Create"></awc-fab>
 
-<md-fab-menu anchor="create-fab" placement="up" variant="primary">
-  <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-  <md-fab-menu-item icon="table_chart" label="Spreadsheet"></md-fab-menu-item>
-  <md-fab-menu-item icon="slideshow"   label="Presentation"></md-fab-menu-item>
-</md-fab-menu>
+<awc-fab-menu anchor="create-fab" placement="up" variant="primary">
+  <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+  <awc-fab-menu-item icon="table_chart" label="Spreadsheet"></awc-fab-menu-item>
+  <awc-fab-menu-item icon="slideshow"   label="Presentation"></awc-fab-menu-item>
+</awc-fab-menu>
 ```
 
 That is the whole contract: two elements joined by one `id`. The menu can sit
@@ -85,13 +85,13 @@ against its own parent:
 
 <ComponentDemo
   html={`<div style="inline-size:100%;min-block-size:200px;display:grid;place-items:end center;padding-block-end:16px;">
-  <md-fab id="fm-struct" icon="add" aria-label="Create"></md-fab>
+  <awc-fab id="fm-struct" icon="add" aria-label="Create"></awc-fab>
 </div>
-<md-fab-menu anchor="fm-struct" placement="up" variant="primary" menu-label="Create">
-  <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-  <md-fab-menu-item icon="table_chart" label="Spreadsheet"></md-fab-menu-item>
-  <md-fab-menu-item icon="slideshow" label="Presentation"></md-fab-menu-item>
-</md-fab-menu>`}
+<awc-fab-menu anchor="fm-struct" placement="up" variant="primary" menu-label="Create">
+  <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+  <awc-fab-menu-item icon="table_chart" label="Spreadsheet"></awc-fab-menu-item>
+  <awc-fab-menu-item icon="slideshow" label="Presentation"></awc-fab-menu-item>
+</awc-fab-menu>`}
   label="The two elements above, wired by id — press the FAB"
 />
 
@@ -115,24 +115,24 @@ with a document-unique id — an id inside another shadow root will not be found
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;">placement="up"</div>
     <div style="inline-size:100%;min-block-size:200px;display:grid;place-items:end center;padding-block-end:16px;">
-      <md-fab id="fm-up" icon="add" aria-label="Create"></md-fab>
+      <awc-fab id="fm-up" icon="add" aria-label="Create"></awc-fab>
     </div>
-    <md-fab-menu anchor="fm-up" variant="primary" menu-label="Create">
-      <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-      <md-fab-menu-item icon="table_chart" label="Spreadsheet"></md-fab-menu-item>
-      <md-fab-menu-item icon="slideshow" label="Presentation"></md-fab-menu-item>
-    </md-fab-menu>
+    <awc-fab-menu anchor="fm-up" variant="primary" menu-label="Create">
+      <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="table_chart" label="Spreadsheet"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="slideshow" label="Presentation"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;">placement="down"</div>
     <div style="inline-size:100%;min-block-size:200px;display:grid;place-items:start center;padding-block-start:16px;">
-      <md-fab id="fm-down" icon="add" aria-label="Create"></md-fab>
+      <awc-fab id="fm-down" icon="add" aria-label="Create"></awc-fab>
     </div>
-    <md-fab-menu anchor="fm-down" placement="down" menu-label="Create">
-      <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-      <md-fab-menu-item icon="table_chart" label="Spreadsheet"></md-fab-menu-item>
-      <md-fab-menu-item icon="slideshow" label="Presentation"></md-fab-menu-item>
-    </md-fab-menu>
+    <awc-fab-menu anchor="fm-down" placement="down" menu-label="Create">
+      <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="table_chart" label="Spreadsheet"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="slideshow" label="Presentation"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
 </div>`}
   label="placement — up and down"
@@ -145,27 +145,27 @@ cluster reads as one object rather than a FAB with unrelated chips:
   html={`<div style="inline-size:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;">primary</div>
-    <div style="min-block-size:180px;display:grid;place-items:end center;"><md-fab id="fm-v1" icon="add" aria-label="Primary"></md-fab></div>
-    <md-fab-menu anchor="fm-v1" variant="primary" menu-label="Create">
-      <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-      <md-fab-menu-item icon="image" label="Image"></md-fab-menu-item>
-    </md-fab-menu>
+    <div style="min-block-size:180px;display:grid;place-items:end center;"><awc-fab id="fm-v1" icon="add" aria-label="Primary"></awc-fab></div>
+    <awc-fab-menu anchor="fm-v1" variant="primary" menu-label="Create">
+      <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="image" label="Image"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;">secondary</div>
-    <div style="min-block-size:180px;display:grid;place-items:end center;"><md-fab id="fm-v2" variant="secondary-container" icon="add" aria-label="Secondary"></md-fab></div>
-    <md-fab-menu anchor="fm-v2" variant="secondary" menu-label="Create">
-      <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-      <md-fab-menu-item icon="image" label="Image"></md-fab-menu-item>
-    </md-fab-menu>
+    <div style="min-block-size:180px;display:grid;place-items:end center;"><awc-fab id="fm-v2" variant="secondary-container" icon="add" aria-label="Secondary"></awc-fab></div>
+    <awc-fab-menu anchor="fm-v2" variant="secondary" menu-label="Create">
+      <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="image" label="Image"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;">tertiary</div>
-    <div style="min-block-size:180px;display:grid;place-items:end center;"><md-fab id="fm-v3" variant="tertiary-container" icon="add" aria-label="Tertiary"></md-fab></div>
-    <md-fab-menu anchor="fm-v3" variant="tertiary" menu-label="Create">
-      <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-      <md-fab-menu-item icon="image" label="Image"></md-fab-menu-item>
-    </md-fab-menu>
+    <div style="min-block-size:180px;display:grid;place-items:end center;"><awc-fab id="fm-v3" variant="tertiary-container" icon="add" aria-label="Tertiary"></awc-fab></div>
+    <awc-fab-menu anchor="fm-v3" variant="tertiary" menu-label="Create">
+      <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="image" label="Image"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
 </div>`}
   label="variant — primary, secondary, tertiary"
@@ -190,19 +190,19 @@ is open — the component saves and restores it around the morph.
   html={`<div style="inline-size:100%;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;">variant="primary"</div>
-    <div style="min-block-size:190px;display:grid;place-items:end center;"><md-fab id="fm-morph-a" variant="surface" icon="edit" aria-label="Compose"></md-fab></div>
-    <md-fab-menu anchor="fm-morph-a" variant="primary" menu-label="Compose">
-      <md-fab-menu-item icon="mail" label="Email"></md-fab-menu-item>
-      <md-fab-menu-item icon="chat" label="Message"></md-fab-menu-item>
-    </md-fab-menu>
+    <div style="min-block-size:190px;display:grid;place-items:end center;"><awc-fab id="fm-morph-a" variant="surface" icon="edit" aria-label="Compose"></awc-fab></div>
+    <awc-fab-menu anchor="fm-morph-a" variant="primary" menu-label="Compose">
+      <awc-fab-menu-item icon="mail" label="Email"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="chat" label="Message"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;">variant="tertiary"</div>
-    <div style="min-block-size:190px;display:grid;place-items:end center;"><md-fab id="fm-morph-b" variant="surface" icon="edit" aria-label="Compose"></md-fab></div>
-    <md-fab-menu anchor="fm-morph-b" variant="tertiary" menu-label="Compose">
-      <md-fab-menu-item icon="mail" label="Email"></md-fab-menu-item>
-      <md-fab-menu-item icon="chat" label="Message"></md-fab-menu-item>
-    </md-fab-menu>
+    <div style="min-block-size:190px;display:grid;place-items:end center;"><awc-fab id="fm-morph-b" variant="surface" icon="edit" aria-label="Compose"></awc-fab></div>
+    <awc-fab-menu anchor="fm-morph-b" variant="tertiary" menu-label="Compose">
+      <awc-fab-menu-item icon="mail" label="Email"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="chat" label="Message"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
 </div>`}
   label="Open either — the surface FAB takes the menu's colour and its edit icon becomes close"
@@ -211,30 +211,30 @@ is open — the component saves and restores it around the morph.
 ## How many items
 
 M3 puts the ceiling at **six**. Past that the fan becomes a list that happens to
-animate, and a [`md-menu`](/components/menu/) or a dedicated screen serves the
+animate, and a [`awc-menu`](/components/menu/) or a dedicated screen serves the
 user better:
 
 <ComponentDemo
   html={`<div style="inline-size:100%;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;">2 items — comfortable</div>
-    <div style="min-block-size:220px;display:grid;place-items:end center;"><md-fab id="fm-two" icon="add" aria-label="Two"></md-fab></div>
-    <md-fab-menu anchor="fm-two" menu-label="Create">
-      <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-      <md-fab-menu-item icon="image" label="Image"></md-fab-menu-item>
-    </md-fab-menu>
+    <div style="min-block-size:220px;display:grid;place-items:end center;"><awc-fab id="fm-two" icon="add" aria-label="Two"></awc-fab></div>
+    <awc-fab-menu anchor="fm-two" menu-label="Create">
+      <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="image" label="Image"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;">6 items — the ceiling</div>
-    <div style="min-block-size:220px;display:grid;place-items:end center;"><md-fab id="fm-six" icon="add" aria-label="Six"></md-fab></div>
-    <md-fab-menu anchor="fm-six" menu-label="Create">
-      <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-      <md-fab-menu-item icon="table_chart" label="Spreadsheet"></md-fab-menu-item>
-      <md-fab-menu-item icon="slideshow" label="Presentation"></md-fab-menu-item>
-      <md-fab-menu-item icon="image" label="Image"></md-fab-menu-item>
-      <md-fab-menu-item icon="folder" label="Folder"></md-fab-menu-item>
-      <md-fab-menu-item icon="link" label="Link"></md-fab-menu-item>
-    </md-fab-menu>
+    <div style="min-block-size:220px;display:grid;place-items:end center;"><awc-fab id="fm-six" icon="add" aria-label="Six"></awc-fab></div>
+    <awc-fab-menu anchor="fm-six" menu-label="Create">
+      <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="table_chart" label="Spreadsheet"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="slideshow" label="Presentation"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="image" label="Image"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="folder" label="Folder"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="link" label="Link"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
 </div>`}
   label="Two items against the six-item ceiling"
@@ -244,31 +244,31 @@ user better:
 
 | Event | Cancelable | Detail | Fires | From |
 |---|---|---|---|---|
-| `mdOpen` | no | `void` | Menu opened | `md-fab-menu` |
-| `mdClose` | no | `void` | Menu closed | `md-fab-menu` |
-| `mdClick` | no | `void` | An item was pressed | [`md-fab-menu-item`](#the-item--md-fab-menu-item) |
+| `mdOpen` | no | `void` | Menu opened | `awc-fab-menu` |
+| `mdClose` | no | `void` | Menu closed | `awc-fab-menu` |
+| `mdClick` | no | `void` | An item was pressed | [`awc-fab-menu-item`](#the-item--md-fab-menu-item) |
 
 **Methods** — `show()`, `close()`.
 
 `mdClick` comes from the item, not the menu, but it bubbles and is composed, so
-one listener on `md-fab-menu` hears every item. Its `detail` is `null` — there
+one listener on `awc-fab-menu` hears every item. Its `detail` is `null` — there
 is no `e.detail.value` to read. **Identify the pressed item from `e.target`**,
-which is the `md-fab-menu-item` even though you attached the listener to the
+which is the `awc-fab-menu-item` even though you attached the listener to the
 menu; `e.currentTarget` is the menu, the element you attached to. Attach per
 item instead — as the framework snippets below do — and the handler already
 knows which action it is, which is handier when each is a different function.
 
 :::note[The menu closes itself on an item press]
-`md-fab-menu-item` only emits `mdClick`. The **menu** listens for it and calls
+`awc-fab-menu-item` only emits `mdClick`. The **menu** listens for it and calls
 `close()` plus restores focus to the anchor — so you do not close it yourself,
 and calling `close()` in your handler is a redundant no-op.
 :::
 
 :::caution[Listen on the menu, not on a shared ancestor]
-`md-fab` emits its **own** bubbling, composed `mdClick` (`detail` is the
+`awc-fab` emits its **own** bubbling, composed `mdClick` (`detail` is the
 `MouseEvent`) when the anchor is pressed. A listener on a wrapper around both
 elements therefore hears the FAB's press as well as the items'. Bind to the
-`md-fab-menu` itself and only the items' `mdClick` reaches you.
+`awc-fab-menu` itself and only the items' `mdClick` reaches you.
 :::
 
 All three events reach a listener on the menu. Press the FAB and then an item to
@@ -276,12 +276,12 @@ watch the full open → click → close sequence, including the `null` detail:
 
 <ComponentDemo
   html={`<div style="inline-size:100%;min-block-size:210px;display:grid;place-items:end center;padding-block-end:16px;">
-  <md-fab id="fm-ev" icon="add" aria-label="Create"></md-fab>
+  <awc-fab id="fm-ev" icon="add" aria-label="Create"></awc-fab>
 </div>
-<md-fab-menu id="fm-ev-menu" anchor="fm-ev" placement="up" menu-label="Create">
-  <md-fab-menu-item icon="edit" label="New note"></md-fab-menu-item>
-  <md-fab-menu-item icon="photo" label="Upload photo"></md-fab-menu-item>
-</md-fab-menu>
+<awc-fab-menu id="fm-ev-menu" anchor="fm-ev" placement="up" menu-label="Create">
+  <awc-fab-menu-item icon="edit" label="New note"></awc-fab-menu-item>
+  <awc-fab-menu-item icon="photo" label="Upload photo"></awc-fab-menu-item>
+</awc-fab-menu>
 <output id="fm-ev-log" style="display:block; margin-block-start:16px; min-block-size:4.4em; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Press the FAB, then pick an action.</output>`}
   script={`
     var log = root.querySelector('#fm-ev-log');
@@ -294,7 +294,7 @@ watch the full open → click → close sequence, including the `null` detail:
     }
 
     // All three listeners go on the MENU, not on the wrapper: the anchor
-    // md-fab emits its own bubbling mdClick, so a wrapper listener would log
+    // awc-fab emits its own bubbling mdClick, so a wrapper listener would log
     // the FAB press too. mdClick from the items bubbles up to the menu.
     var menu = root.querySelector('#fm-ev-menu');
 
@@ -305,12 +305,12 @@ watch the full open → click → close sequence, including the `null` detail:
     });
   `}
   label="Open, click an item, and read the event log"
-  htmlCode={`<md-fab id="fab" icon="add" aria-label="Create"></md-fab>
+  htmlCode={`<awc-fab id="fab" icon="add" aria-label="Create"></awc-fab>
 
-<md-fab-menu id="menu" anchor="fab" placement="up" menu-label="Create">
-  <md-fab-menu-item icon="edit" label="New note"></md-fab-menu-item>
-  <md-fab-menu-item icon="photo" label="Upload photo"></md-fab-menu-item>
-</md-fab-menu>
+<awc-fab-menu id="menu" anchor="fab" placement="up" menu-label="Create">
+  <awc-fab-menu-item icon="edit" label="New note"></awc-fab-menu-item>
+  <awc-fab-menu-item icon="photo" label="Upload photo"></awc-fab-menu-item>
+</awc-fab-menu>
 
 <script type="module">
   const menu = document.getElementById('menu');
@@ -349,18 +349,18 @@ export function CreateMenu() {
 @Component({
   selector: 'app-create-menu',
   template: \`
-    <md-fab id="fab" icon="add" aria-label="Create"></md-fab>
+    <awc-fab id="fab" icon="add" aria-label="Create"></awc-fab>
 
-    <md-fab-menu
+    <awc-fab-menu
       anchor="fab"
       placement="up"
       menu-label="Create"
       (mdOpen)="onOpen()"
       (mdClose)="onClose()"
     >
-      <md-fab-menu-item icon="edit" label="New note" (mdClick)="create('New note')"></md-fab-menu-item>
-      <md-fab-menu-item icon="photo" label="Upload photo" (mdClick)="create('Upload photo')"></md-fab-menu-item>
-    </md-fab-menu>
+      <awc-fab-menu-item icon="edit" label="New note" (mdClick)="create('New note')"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="photo" label="Upload photo" (mdClick)="create('Upload photo')"></awc-fab-menu-item>
+    </awc-fab-menu>
   \`,
 })
 export class CreateMenuComponent {
@@ -379,18 +379,18 @@ function create(what: string) { /* ... */ }
 </script>
 
 <template>
-  <md-fab id="fab" icon="add" aria-label="Create" />
+  <awc-fab id="fab" icon="add" aria-label="Create" />
 
-  <md-fab-menu
+  <awc-fab-menu
     anchor="fab"
     placement="up"
     menu-label="Create"
     @mdOpen="onOpen"
     @mdClose="onClose"
   >
-    <md-fab-menu-item icon="edit" label="New note" @mdClick="create('New note')" />
-    <md-fab-menu-item icon="photo" label="Upload photo" @mdClick="create('Upload photo')" />
-  </md-fab-menu>
+    <awc-fab-menu-item icon="edit" label="New note" @mdClick="create('New note')" />
+    <awc-fab-menu-item icon="photo" label="Upload photo" @mdClick="create('Upload photo')" />
+  </awc-fab-menu>
 </template>`}
   svelte={`<script lang="ts">
   function onOpen() { console.log('opened'); }
@@ -400,18 +400,18 @@ function create(what: string) { /* ... */ }
   function create(what: string) { /* ... */ }
 </script>
 
-<md-fab id="fab" icon="add" aria-label="Create" />
+<awc-fab id="fab" icon="add" aria-label="Create" />
 
-<md-fab-menu
+<awc-fab-menu
   anchor="fab"
   placement="up"
   menu-label="Create"
   on:mdOpen={onOpen}
   on:mdClose={onClose}
 >
-  <md-fab-menu-item icon="edit" label="New note" on:mdClick={() => create('New note')} />
-  <md-fab-menu-item icon="photo" label="Upload photo" on:mdClick={() => create('Upload photo')} />
-</md-fab-menu>`}
+  <awc-fab-menu-item icon="edit" label="New note" on:mdClick={() => create('New note')} />
+  <awc-fab-menu-item icon="photo" label="Upload photo" on:mdClick={() => create('Upload photo')} />
+</awc-fab-menu>`}
 />
 
 ## API Reference
@@ -419,8 +419,8 @@ function create(what: string) { /* ... */ }
 <ApiTable {...apiData} />
 
 :::note[`mdClick` is the item's event, not the menu's]
-`md-fab-menu` declares only `mdOpen` and `mdClose`. `mdClick` belongs to
-[`md-fab-menu-item`](#the-item--md-fab-menu-item) and reaches the menu only
+`awc-fab-menu` declares only `mdOpen` and `mdClose`. `mdClick` belongs to
+[`awc-fab-menu-item`](#the-item--md-fab-menu-item) and reaches the menu only
 because it bubbles and is composed — which is also how the menu knows to close
 itself.
 :::
@@ -446,19 +446,19 @@ English **`"Actions"`**. A translated app must set it — nothing else names the
 `role="menu"` container.
 
 ```html
-<md-fab-menu anchor="fab" menu-label="Actions de création"></md-fab-menu>
+<awc-fab-menu anchor="fab" menu-label="Actions de création"></awc-fab-menu>
 ```
 :::
 
 <ComponentDemo
   html={`<div style="inline-size:100%;min-block-size:220px;display:grid;place-items:end center;padding-block-end:16px;">
-  <md-fab id="fm-kbd" icon="add" aria-label="Create"></md-fab>
+  <awc-fab id="fm-kbd" icon="add" aria-label="Create"></awc-fab>
 </div>
-<md-fab-menu anchor="fm-kbd" menu-label="Create something">
-  <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-  <md-fab-menu-item icon="table_chart" label="Spreadsheet"></md-fab-menu-item>
-  <md-fab-menu-item icon="slideshow" label="Presentation"></md-fab-menu-item>
-</md-fab-menu>`}
+<awc-fab-menu anchor="fm-kbd" menu-label="Create something">
+  <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+  <awc-fab-menu-item icon="table_chart" label="Spreadsheet"></awc-fab-menu-item>
+  <awc-fab-menu-item icon="slideshow" label="Presentation"></awc-fab-menu-item>
+</awc-fab-menu>`}
   label="Open it, then drive it from the keyboard"
 />
 
@@ -478,8 +478,8 @@ re-authoring between directions. See [RTL](/behaviour/rtl/).
 
 ```html
 <div dir="rtl">
-  <md-fab id="fab" icon="add" aria-label="إنشاء"></md-fab>
-  <md-fab-menu anchor="fab" menu-label="إنشاء"></md-fab-menu>
+  <awc-fab id="fab" icon="add" aria-label="إنشاء"></awc-fab>
+  <awc-fab-menu anchor="fab" menu-label="إنشاء"></awc-fab-menu>
 </div>
 ```
 
@@ -490,21 +490,21 @@ markup and props are identical:
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="min-block-size:170px;display:grid;align-items:end;justify-items:end;padding:0 16px 16px;">
-    <md-fab id="fm-ltr" icon="add" aria-label="Create"></md-fab>
-    <md-fab-menu anchor="fm-ltr" menu-label="Create">
-      <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-      <md-fab-menu-item icon="table_chart" label="Spreadsheet"></md-fab-menu-item>
-      <md-fab-menu-item icon="image" label="Image"></md-fab-menu-item>
-    </md-fab-menu>
+    <awc-fab id="fm-ltr" icon="add" aria-label="Create"></awc-fab>
+    <awc-fab-menu anchor="fm-ltr" menu-label="Create">
+      <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="table_chart" label="Spreadsheet"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="image" label="Image"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="min-block-size:170px;display:grid;align-items:end;justify-items:end;padding:0 16px 16px;">
-    <md-fab id="fm-rtl" icon="add" aria-label="إنشاء"></md-fab>
-    <md-fab-menu anchor="fm-rtl" menu-label="إنشاء">
-      <md-fab-menu-item icon="description" label="مستند"></md-fab-menu-item>
-      <md-fab-menu-item icon="table_chart" label="جدول"></md-fab-menu-item>
-      <md-fab-menu-item icon="image" label="صورة"></md-fab-menu-item>
-    </md-fab-menu>
+    <awc-fab id="fm-rtl" icon="add" aria-label="إنشاء"></awc-fab>
+    <awc-fab-menu anchor="fm-rtl" menu-label="إنشاء">
+      <awc-fab-menu-item icon="description" label="مستند"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="table_chart" label="جدول"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="image" label="صورة"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -522,19 +522,19 @@ stays welded to the right edge of an RTL screen:
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
   <div dir="rtl" style="min-block-size:170px;display:grid;align-items:end;justify-items:end;padding:0 16px 16px;border-radius:12px;background:color-mix(in srgb, currentColor 4%, transparent);">
-    <md-fab id="fm-ok" icon="add" aria-label="إنشاء"></md-fab>
-    <md-fab-menu anchor="fm-ok" menu-label="إنشاء">
-      <md-fab-menu-item icon="description" label="مستند"></md-fab-menu-item>
-      <md-fab-menu-item icon="image" label="صورة"></md-fab-menu-item>
-    </md-fab-menu>
+    <awc-fab id="fm-ok" icon="add" aria-label="إنشاء"></awc-fab>
+    <awc-fab-menu anchor="fm-ok" menu-label="إنشاء">
+      <awc-fab-menu-item icon="description" label="مستند"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="image" label="صورة"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
   <div dir="rtl" style="min-block-size:170px;display:grid;align-items:end;justify-items:right;padding:0 16px 16px;border-radius:12px;background:color-mix(in srgb, currentColor 4%, transparent);">
-    <md-fab id="fm-bad" icon="add" aria-label="إنشاء"></md-fab>
-    <md-fab-menu anchor="fm-bad" menu-label="إنشاء">
-      <md-fab-menu-item icon="description" label="مستند"></md-fab-menu-item>
-      <md-fab-menu-item icon="image" label="صورة"></md-fab-menu-item>
-    </md-fab-menu>
+    <awc-fab id="fm-bad" icon="add" aria-label="إنشاء"></awc-fab>
+    <awc-fab-menu anchor="fm-bad" menu-label="إنشاء">
+      <awc-fab-menu-item icon="description" label="مستند"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="image" label="صورة"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
 </div>`}
   label="justify-items: end follows dir; justify-items: right does not"
@@ -545,7 +545,7 @@ stays welded to the right edge of an RTL screen:
 `density` on the menu cascades to its items — set it there, not on each item.
 **It does not reach the anchor FAB**: the anchor is resolved by `id`, is not a
 descendant of the menu, and the component writes only shape, icon and colour to
-it. Set `density` on your `md-fab` as well when you want the whole cluster on
+it. Set `density` on your `awc-fab` as well when you want the whole cluster on
 one rung — which is exactly what each pair below does. Open any of these to
 compare the item heights:
 
@@ -554,57 +554,57 @@ compare the item heights:
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;text-align:center;">0</div>
     <div style="min-block-size:170px;display:grid;place-items:end center;">
-      <md-fab id="fm-d0" density="0" icon="add" aria-label="Create at density 0"></md-fab>
+      <awc-fab id="fm-d0" density="0" icon="add" aria-label="Create at density 0"></awc-fab>
     </div>
-    <md-fab-menu anchor="fm-d0" density="0" menu-label="Create">
-      <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-      <md-fab-menu-item icon="table_chart" label="Spreadsheet"></md-fab-menu-item>
-      <md-fab-menu-item icon="image" label="Image"></md-fab-menu-item>
-    </md-fab-menu>
+    <awc-fab-menu anchor="fm-d0" density="0" menu-label="Create">
+      <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="table_chart" label="Spreadsheet"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="image" label="Image"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;text-align:center;">-1</div>
     <div style="min-block-size:170px;display:grid;place-items:end center;">
-      <md-fab id="fm-d1" density="-1" icon="add" aria-label="Create at density -1"></md-fab>
+      <awc-fab id="fm-d1" density="-1" icon="add" aria-label="Create at density -1"></awc-fab>
     </div>
-    <md-fab-menu anchor="fm-d1" density="-1" menu-label="Create">
-      <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-      <md-fab-menu-item icon="table_chart" label="Spreadsheet"></md-fab-menu-item>
-      <md-fab-menu-item icon="image" label="Image"></md-fab-menu-item>
-    </md-fab-menu>
+    <awc-fab-menu anchor="fm-d1" density="-1" menu-label="Create">
+      <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="table_chart" label="Spreadsheet"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="image" label="Image"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;text-align:center;">-2</div>
     <div style="min-block-size:170px;display:grid;place-items:end center;">
-      <md-fab id="fm-d2" density="-2" icon="add" aria-label="Create at density -2"></md-fab>
+      <awc-fab id="fm-d2" density="-2" icon="add" aria-label="Create at density -2"></awc-fab>
     </div>
-    <md-fab-menu anchor="fm-d2" density="-2" menu-label="Create">
-      <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-      <md-fab-menu-item icon="table_chart" label="Spreadsheet"></md-fab-menu-item>
-      <md-fab-menu-item icon="image" label="Image"></md-fab-menu-item>
-    </md-fab-menu>
+    <awc-fab-menu anchor="fm-d2" density="-2" menu-label="Create">
+      <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="table_chart" label="Spreadsheet"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="image" label="Image"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;text-align:center;">-3</div>
     <div style="min-block-size:170px;display:grid;place-items:end center;">
-      <md-fab id="fm-d3" density="-3" icon="add" aria-label="Create at density -3"></md-fab>
+      <awc-fab id="fm-d3" density="-3" icon="add" aria-label="Create at density -3"></awc-fab>
     </div>
-    <md-fab-menu anchor="fm-d3" density="-3" menu-label="Create">
-      <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-      <md-fab-menu-item icon="table_chart" label="Spreadsheet"></md-fab-menu-item>
-      <md-fab-menu-item icon="image" label="Image"></md-fab-menu-item>
-    </md-fab-menu>
+    <awc-fab-menu anchor="fm-d3" density="-3" menu-label="Create">
+      <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="table_chart" label="Spreadsheet"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="image" label="Image"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;text-align:center;">-4</div>
     <div style="min-block-size:170px;display:grid;place-items:end center;">
-      <md-fab id="fm-d4" density="-4" icon="add" aria-label="Create at density -4"></md-fab>
+      <awc-fab id="fm-d4" density="-4" icon="add" aria-label="Create at density -4"></awc-fab>
     </div>
-    <md-fab-menu anchor="fm-d4" density="-4" menu-label="Create">
-      <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-      <md-fab-menu-item icon="table_chart" label="Spreadsheet"></md-fab-menu-item>
-      <md-fab-menu-item icon="image" label="Image"></md-fab-menu-item>
-    </md-fab-menu>
+    <awc-fab-menu anchor="fm-d4" density="-4" menu-label="Create">
+      <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="table_chart" label="Spreadsheet"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="image" label="Image"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
 </div>`}
   label="Density 0 through -4 — open one to see the items taper"
@@ -624,12 +624,12 @@ inherited `data-density` ancestor and `dir="rtl"` on the same element:
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-3" style="min-block-size:190px;display:grid;align-items:end;justify-items:end;padding:0 16px 16px;">
-  <md-fab id="fm-dd" icon="add" aria-label="إنشاء"></md-fab>
-  <md-fab-menu anchor="fm-dd" menu-label="إنشاء">
-    <md-fab-menu-item icon="description" label="مستند"></md-fab-menu-item>
-    <md-fab-menu-item icon="table_chart" label="جدول"></md-fab-menu-item>
-    <md-fab-menu-item icon="image" label="صورة"></md-fab-menu-item>
-  </md-fab-menu>
+  <awc-fab id="fm-dd" icon="add" aria-label="إنشاء"></awc-fab>
+  <awc-fab-menu anchor="fm-dd" menu-label="إنشاء">
+    <awc-fab-menu-item icon="description" label="مستند"></awc-fab-menu-item>
+    <awc-fab-menu-item icon="table_chart" label="جدول"></awc-fab-menu-item>
+    <awc-fab-menu-item icon="image" label="صورة"></awc-fab-menu-item>
+  </awc-fab-menu>
 </div>`}
   label="dir=rtl with an inherited data-density=-3"
 />
@@ -644,7 +644,7 @@ are inherited from any ancestor.
 
 ## Theming
 
-All three are set once on `md-fab-menu`. The first two inherit down into every
+All three are set once on `awc-fab-menu`. The first two inherit down into every
 item; the third is the menu's own flex `gap` and never reaches an item:
 
 | Custom property | Purpose | Read by | Default |
@@ -657,62 +657,62 @@ item; the third is the menu's own flex `gap` and never reaches an item:
   html={`<div style="inline-size:100%;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;">custom colours</div>
-    <div style="min-block-size:190px;display:grid;place-items:end center;"><md-fab id="fm-theme1" variant="surface" icon="add" aria-label="Themed"></md-fab></div>
-    <md-fab-menu anchor="fm-theme1" menu-label="Create" style="--md-fab-menu-item-container-color: var(--md-sys-color-error); --md-fab-menu-item-label-color: var(--md-sys-color-on-error);">
-      <md-fab-menu-item icon="delete" label="Delete"></md-fab-menu-item>
-      <md-fab-menu-item icon="report" label="Report"></md-fab-menu-item>
-    </md-fab-menu>
+    <div style="min-block-size:190px;display:grid;place-items:end center;"><awc-fab id="fm-theme1" variant="surface" icon="add" aria-label="Themed"></awc-fab></div>
+    <awc-fab-menu anchor="fm-theme1" menu-label="Create" style="--md-fab-menu-item-container-color: var(--md-sys-color-error); --md-fab-menu-item-label-color: var(--md-sys-color-on-error);">
+      <awc-fab-menu-item icon="delete" label="Delete"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="report" label="Report"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;">wider gap</div>
-    <div style="min-block-size:190px;display:grid;place-items:end center;"><md-fab id="fm-theme2" icon="add" aria-label="Spaced"></md-fab></div>
-    <md-fab-menu anchor="fm-theme2" menu-label="Create" style="--md-fab-menu-item-gap: 16px;">
-      <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-      <md-fab-menu-item icon="image" label="Image"></md-fab-menu-item>
-    </md-fab-menu>
+    <div style="min-block-size:190px;display:grid;place-items:end center;"><awc-fab id="fm-theme2" icon="add" aria-label="Spaced"></awc-fab></div>
+    <awc-fab-menu anchor="fm-theme2" menu-label="Create" style="--md-fab-menu-item-gap: 16px;">
+      <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="image" label="Image"></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
 </div>`}
   label="Themed instances"
 />
 
 **CSS parts** reach inside the item's shadow root for things custom properties
-do not cover. `md-fab-menu` itself exposes none — the parts live on
-`md-fab-menu-item`: `state-layer`, `icon` and `label`.
+do not cover. `awc-fab-menu` itself exposes none — the parts live on
+`awc-fab-menu-item`: `state-layer`, `icon` and `label`.
 
 <ComponentDemo
   html={`<style>
-  .fm-shout md-fab-menu-item::part(label) { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
-  .fm-shout md-fab-menu-item::part(icon)  { transform: scale(1.25); }
+  .fm-shout awc-fab-menu-item::part(label) { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+  .fm-shout awc-fab-menu-item::part(icon)  { transform: scale(1.25); }
 </style>
 <div style="inline-size:100%;min-block-size:200px;display:grid;place-items:end center;padding-block-end:16px;">
-  <md-fab id="fm-part" variant="tertiary-container" icon="add" aria-label="Create"></md-fab>
+  <awc-fab id="fm-part" variant="tertiary-container" icon="add" aria-label="Create"></awc-fab>
 </div>
-<md-fab-menu class="fm-shout" anchor="fm-part" variant="tertiary" menu-label="Create">
-  <md-fab-menu-item icon="description" label="Document"></md-fab-menu-item>
-  <md-fab-menu-item icon="image" label="Image"></md-fab-menu-item>
-</md-fab-menu>`}
+<awc-fab-menu class="fm-shout" anchor="fm-part" variant="tertiary" menu-label="Create">
+  <awc-fab-menu-item icon="description" label="Document"></awc-fab-menu-item>
+  <awc-fab-menu-item icon="image" label="Image"></awc-fab-menu-item>
+</awc-fab-menu>`}
   label="::part(label) and ::part(icon) on the items"
 />
 
 ```css
-md-fab-menu-item::part(label) {
+awc-fab-menu-item::part(label) {
   letter-spacing: 0.4px;
 }
 ```
 
 
-## The item — `md-fab-menu-item`
+## The item — `awc-fab-menu-item`
 
-`md-fab-menu-item` has no page of its own: it is only ever valid as a direct
-child of `md-fab-menu`, which owns opening, roving focus and dismissal.
+`awc-fab-menu-item` has no page of its own: it is only ever valid as a direct
+child of `awc-fab-menu`, which owns opening, roving focus and dismissal.
 Standalone it renders a row that nothing manages — no keyboard model, no ARIA
 menu context, no dismissal.
 
-- **The menu closes itself.** The item emits `mdClick`; `md-fab-menu` listens
+- **The menu closes itself.** The item emits `mdClick`; `awc-fab-menu` listens
   for it, calls `close()` and restores focus to the anchor. Your handler runs
   the action, not the dismissal.
 - **`mdClick` has no `detail`** (it is `null`). Read the pressed item off
-  `e.target`, which is the `md-fab-menu-item` even when the listener sits on the
+  `e.target`, which is the `awc-fab-menu-item` even when the listener sits on the
   menu — `e.currentTarget` is whatever you attached to.
 - `rovingFocusVisible` is set **by the parent** during arrow-key navigation so
   the focus ring appears on the roved item even when DOM focus hasn't moved.
@@ -735,24 +735,24 @@ when you need an SVG or emoji:
   html={`<div style="inline-size:100%;display:grid;grid-template-columns:1fr 1fr;gap:24px;">
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;">states</div>
-    <div style="min-block-size:200px;display:grid;place-items:end center;"><md-fab id="fm-states" icon="add" aria-label="States"></md-fab></div>
-    <md-fab-menu anchor="fm-states" menu-label="Create">
-      <md-fab-menu-item icon="edit" label="Edit"></md-fab-menu-item>
-      <md-fab-menu-item icon="share" label="Share (disabled)" disabled></md-fab-menu-item>
-      <md-fab-menu-item icon="delete" label="Delete (soft-disabled)" soft-disabled></md-fab-menu-item>
-    </md-fab-menu>
+    <div style="min-block-size:200px;display:grid;place-items:end center;"><awc-fab id="fm-states" icon="add" aria-label="States"></awc-fab></div>
+    <awc-fab-menu anchor="fm-states" menu-label="Create">
+      <awc-fab-menu-item icon="edit" label="Edit"></awc-fab-menu-item>
+      <awc-fab-menu-item icon="share" label="Share (disabled)" disabled></awc-fab-menu-item>
+      <awc-fab-menu-item icon="delete" label="Delete (soft-disabled)" soft-disabled></awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
   <div>
     <div style="opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;margin-block-end:8px;">slotted glyphs</div>
-    <div style="min-block-size:200px;display:grid;place-items:end center;"><md-fab id="fm-slot" variant="tertiary-container" icon="add" aria-label="Slotted"></md-fab></div>
-    <md-fab-menu anchor="fm-slot" variant="tertiary" menu-label="Create">
-      <md-fab-menu-item label="Star">
+    <div style="min-block-size:200px;display:grid;place-items:end center;"><awc-fab id="fm-slot" variant="tertiary-container" icon="add" aria-label="Slotted"></awc-fab></div>
+    <awc-fab-menu anchor="fm-slot" variant="tertiary" menu-label="Create">
+      <awc-fab-menu-item label="Star">
         <svg slot="icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-      </md-fab-menu-item>
-      <md-fab-menu-item label="Rocket">
+      </awc-fab-menu-item>
+      <awc-fab-menu-item label="Rocket">
         <span slot="icon" aria-hidden="true">🚀</span>
-      </md-fab-menu-item>
-    </md-fab-menu>
+      </awc-fab-menu-item>
+    </awc-fab-menu>
   </div>
 </div>`}
   label="Disabled, soft-disabled, and slotted icons"
@@ -775,24 +775,24 @@ the item's own, for when one branch needs to differ from the rest:
 
 <ComponentDemo
   html={`<div style="inline-size:100%;min-block-size:200px;display:grid;place-items:end center;padding-block-end:16px;">
-  <md-fab id="fm-item-theme" icon="add" aria-label="Create"></md-fab>
+  <awc-fab id="fm-item-theme" icon="add" aria-label="Create"></awc-fab>
 </div>
-<md-fab-menu anchor="fm-item-theme" menu-label="Create">
-  <md-fab-menu-item icon="description" label="Default"></md-fab-menu-item>
-  <md-fab-menu-item icon="warning" label="Squared off" style="--md-fab-menu-item-container-shape: 8px;"></md-fab-menu-item>
-  <md-fab-menu-item icon="bolt" label="Bigger, tinted icon" style="--md-fab-menu-item-icon-size: 28px; --md-fab-menu-item-icon-color: var(--md-sys-color-error);"></md-fab-menu-item>
-</md-fab-menu>`}
+<awc-fab-menu anchor="fm-item-theme" menu-label="Create">
+  <awc-fab-menu-item icon="description" label="Default"></awc-fab-menu-item>
+  <awc-fab-menu-item icon="warning" label="Squared off" style="--md-fab-menu-item-container-shape: 8px;"></awc-fab-menu-item>
+  <awc-fab-menu-item icon="bolt" label="Bigger, tinted icon" style="--md-fab-menu-item-icon-size: 28px; --md-fab-menu-item-icon-color: var(--md-sys-color-error);"></awc-fab-menu-item>
+</awc-fab-menu>`}
   label="Per-item shape, icon size and icon colour"
 />
 
 ## Related
 
-[`md-fab`](/components/fab/) ·
-[`md-menu`](/components/menu/) ·
-[`md-button`](/components/button/) ·
-[`md-icon-button`](/components/icon-button/) ·
-[`md-select`](/components/select/)
+[`awc-fab`](/components/fab/) ·
+[`awc-menu`](/components/menu/) ·
+[`awc-button`](/components/button/) ·
+[`awc-icon-button`](/components/icon-button/) ·
+[`awc-select`](/components/select/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-fab-menu" />
+<LLMContext tag="awc-fab-menu" />

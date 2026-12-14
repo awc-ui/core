@@ -40,7 +40,7 @@ import {
           <img [src]="preview" [alt]="studio.t('Export preview')" />
         </div>
         <div class="studio-export__settings">
-          <md-select
+          <awc-select
             [noResultsText]="studio.t('No results')"
             [noOptionsText]="studio.t('No options')"
             [clearLabel]="studio.t('Clear selection')"
@@ -53,12 +53,12 @@ import {
             (mdChange)="format = $any($event).detail; message = ''"
           >
             @for (option of formats; track option.value) {
-              <md-select-option
+              <awc-select-option
                 [value]="option.value"
                 [label]="studio.t(option.label)"
               />
             }
-          </md-select>
+          </awc-select>
           @if (format !== "json") {
             <pictor-select
               [label]="studio.t('Resolution')"
@@ -67,7 +67,7 @@ import {
               (changed)="scale = $event"
             /><label class="studio-toggle"
               ><span>{{ studio.t("Add white background") }}</span
-              ><md-switch
+              ><awc-switch
                 [selected]="background"
                 [attr.aria-label]="studio.t('Add white background')"
                 (mdChange)="background = $any($event).detail.selected"
@@ -90,10 +90,10 @@ import {
         </div>
       </div>
       <div actions>
-        <md-button variant="text" (click)="closed.emit()">{{
+        <awc-button variant="text" (click)="closed.emit()">{{
           studio.t("Back to canvas")
-        }}</md-button
-        ><md-button
+        }}</awc-button
+        ><awc-button
           variant="filled"
           icon="download"
           data-download
@@ -103,7 +103,7 @@ import {
             busy
               ? studio.t("Preparing…")
               : studio.t("Download {format}", { format: format.toUpperCase() })
-          }}</md-button
+          }}</awc-button
         >
       </div></pictor-dialog
     >
@@ -269,7 +269,7 @@ export class EditorComponent implements OnChanges, OnDestroy {
           (target) =>
             target instanceof HTMLElement &&
             (target.matches(
-              'input,textarea,select,[contenteditable="true"],md-text-field,md-number-field,md-select,md-color-picker,md-slider',
+              'input,textarea,select,[contenteditable="true"],awc-text-field,awc-number-field,awc-select,awc-color-picker,awc-slider',
             ) ||
               target.isContentEditable),
         )
@@ -328,7 +328,7 @@ export class EditorComponent implements OnChanges, OnDestroy {
       key.startsWith("arrow") &&
       this.doc.selection.length &&
       !(event.target as HTMLElement).closest(
-        'button,md-icon-button,md-toolbar,[role="treeitem"]',
+        'button,awc-icon-button,awc-toolbar,[role="treeitem"]',
       )
     ) {
       event.preventDefault();

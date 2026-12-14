@@ -10,23 +10,23 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdAvatarCustomEvent } from "@awc-ui/core";
+import type { AwcAvatarCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdAvatar as MdAvatarElement, defineCustomElement as defineMdAvatar } from "@awc-ui/core/dist/components/md-avatar.js";
+import { AwcAvatar as AwcAvatarElement, defineCustomElement as defineAwcAvatar } from "@awc-ui/core/dist/components/awc-avatar.js";
 
 export type MdAvatarEvents = {
-    onMdLoad: EventName<MdAvatarCustomEvent<{ src: string }>>,
-    onMdError: EventName<MdAvatarCustomEvent<{ src: string }>>
+    onMdLoad: EventName<AwcAvatarCustomEvent<{ src: string }>>,
+    onMdError: EventName<AwcAvatarCustomEvent<{ src: string }>>
 };
 
-export const MdAvatar: StencilReactComponent<MdAvatarElement, MdAvatarEvents, Components.MdAvatar> = /*@__PURE__*/ createComponent<MdAvatarElement, MdAvatarEvents, Components.MdAvatar>({
-    tagName: 'md-avatar',
-    elementClass: MdAvatarElement,
+export const MdAvatar: StencilReactComponent<AwcAvatarElement, MdAvatarEvents, Components.AwcAvatar> = /*@__PURE__*/ createComponent<AwcAvatarElement, MdAvatarEvents, Components.AwcAvatar>({
+    tagName: 'awc-avatar',
+    elementClass: AwcAvatarElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
         onMdLoad: 'mdLoad',
         onMdError: 'mdError'
     } as MdAvatarEvents,
-    defineCustomElement: defineMdAvatar
+    defineCustomElement: defineAwcAvatar
 });

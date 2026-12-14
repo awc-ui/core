@@ -69,7 +69,7 @@ contract decision (D01–D05) where applicable.
   **IN PROGRESS** — the host now references its visible label through
   `aria-labelledby`, with the wrapping `<label>` kept for click activation; a
   renderer test checks the attribute. A first attempt (passing a `label`
-  property, which `md-checkbox` does not have) removed the visible text and was
+  property, which `awc-checkbox` does not have) removed the visible text and was
   corrected on 2026-11-26. The browser named-role assertion is open work.
 - **P1.S9** (F01) — Pre-upgrade native edit capture characterization. Exit:
   failing test reproduces input loss when a required Core entry is held, and a

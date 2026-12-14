@@ -72,7 +72,7 @@ function post() {
       </span>
     </div>
 
-    <md-text-field
+    <awc-text-field
       v-awc="{ on: bodyListeners }"
       variant="outlined"
       :label="t('community.panel.compose')"
@@ -86,7 +86,7 @@ function post() {
       <!-- Four audiences as filter chips rather than a select: each needs a
            sentence of explanation, and a select hides the explanations behind
            the one that happens to be chosen. -->
-      <md-chip
+      <awc-chip
         v-for="option in AUDIENCES"
         :key="option.value"
         variant="filter"
@@ -97,7 +97,7 @@ function post() {
         @click="audience = option.value"
       />
       <span class="composer__spacer" />
-      <md-button
+      <awc-button
         variant="text"
         @click="
           () => {
@@ -107,15 +107,15 @@ function post() {
         "
       >
         {{ t('community.action.cancel') }}
-      </md-button>
-      <md-button
+      </awc-button>
+      <awc-button
         variant="filled"
         icon="send"
         :soft-disabled="body.trim() === '' || undefined"
         @click="post"
       >
         {{ t('community.action.post') }}
-      </md-button>
+      </awc-button>
     </div>
   </div>
 </template>

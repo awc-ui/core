@@ -18,7 +18,7 @@ public sealed partial class MdMenuItem : IMenuRegistration, IDisposable
     [Parameter] public bool CancelClick { get; set; }
 
     string IMenuRegistration.Instance => _registration.Instance;
-    string IMenuRegistration.Tag => "md-menu-item";
+    string IMenuRegistration.Tag => "awc-menu-item";
     IReadOnlyList<IMenuRegistration> IMenuRegistration.Children => [];
 
     /// <inheritdoc />

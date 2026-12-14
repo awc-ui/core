@@ -18,17 +18,17 @@ picks a deterministic colour from the name so the same person keeps the same
 tile everywhere.
 
 <ComponentDemo
-  html={`<md-avatar src="https://i.pravatar.cc/80?img=11" alt="Ada Lovelace" name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-<md-avatar name="Grace Hopper" label="Grace Hopper"></md-avatar>
-<md-avatar initials="AC" name="Acme Corp" shape="rounded" label="Acme Corp"></md-avatar>
-<md-avatar label="Unknown user"></md-avatar>`}
+  html={`<awc-avatar src="https://i.pravatar.cc/80?img=11" alt="Ada Lovelace" name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+<awc-avatar name="Grace Hopper" label="Grace Hopper"></awc-avatar>
+<awc-avatar initials="AC" name="Acme Corp" shape="rounded" label="Acme Corp"></awc-avatar>
+<awc-avatar label="Unknown user"></awc-avatar>`}
   label="Live preview"
   storyId="data-display-avatar--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-avatar" example="" />
+<ComponentSetup tag="awc-avatar" example="" />
 
 ## When to use
 
@@ -46,11 +46,11 @@ component's behaviour rather than from `m3.material.io`.
 | Situation | Use instead |
 |---|---|
 | A decorative or content image | Plain `<img>` |
-| An icon-only action | [`md-icon-button`](/components/icon-button/) |
-| A removable person token | [`md-chip`](/components/chip/) with `variant="input"` |
-| Presence state on its own | [`md-status-dot`](/components/status-dot/) |
-| A count marker | [`md-badge`](/components/badge/) |
-| A logo in an app bar | Plain `<img>` in the [`md-app-bar`](/components/app-bar/) slot |
+| An icon-only action | [`awc-icon-button`](/components/icon-button/) |
+| A removable person token | [`awc-chip`](/components/chip/) with `variant="input"` |
+| Presence state on its own | [`awc-status-dot`](/components/status-dot/) |
+| A count marker | [`awc-badge`](/components/badge/) |
+| A logo in an app bar | Plain `<img>` in the [`awc-app-bar`](/components/app-bar/) slot |
 
 ## The fallback chain
 
@@ -70,28 +70,28 @@ fights the component.
 :::
 
 <ComponentDemo
-  html={`<md-avatar src="https://i.pravatar.cc/80?img=11" alt="Loads" name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-<md-avatar src="https://broken.invalid/nope.png" name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-<md-avatar src="https://broken.invalid/nope.png" initials="JD" label="John Doe"></md-avatar>
-<md-avatar src="https://broken.invalid/nope.png" label="Unknown user"></md-avatar>`}
+  html={`<awc-avatar src="https://i.pravatar.cc/80?img=11" alt="Loads" name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+<awc-avatar src="https://broken.invalid/nope.png" name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+<awc-avatar src="https://broken.invalid/nope.png" initials="JD" label="John Doe"></awc-avatar>
+<awc-avatar src="https://broken.invalid/nope.png" label="Unknown user"></awc-avatar>`}
   label="Photo → derived initials → explicit initials → icon"
 />
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 20px; align-items: center;">
-  <md-avatar src="https://i.pravatar.cc/80?img=11" alt="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-  <md-avatar src="https://i.pravatar.cc/80?img=32" alt="" name="Grace Hopper" label="Grace Hopper"></md-avatar>
-  <md-avatar src="https://i.pravatar.cc/80?img=15" alt="" name="Alan Turing" shape="rounded" label="Alan Turing"></md-avatar>
+  <awc-avatar src="https://i.pravatar.cc/80?img=11" alt="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+  <awc-avatar src="https://i.pravatar.cc/80?img=32" alt="" name="Grace Hopper" label="Grace Hopper"></awc-avatar>
+  <awc-avatar src="https://i.pravatar.cc/80?img=15" alt="" name="Alan Turing" shape="rounded" label="Alan Turing"></awc-avatar>
 </div>`}
   label="Photo avatars"
 />
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 20px; align-items: center;">
-  <md-avatar name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-  <md-avatar name="Grace Brewster Murray Hopper" label="Grace Hopper"></md-avatar>
-  <md-avatar initials="AT" label="Alan Turing"></md-avatar>
-  <md-avatar initials="+5" color-from-name="false" label="Five more"></md-avatar>
+  <awc-avatar name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+  <awc-avatar name="Grace Brewster Murray Hopper" label="Grace Hopper"></awc-avatar>
+  <awc-avatar initials="AT" label="Alan Turing"></awc-avatar>
+  <awc-avatar initials="+5" color-from-name="false" label="Five more"></awc-avatar>
 </div>`}
   label="Derived initials, explicit initials, and a counter"
 />
@@ -113,12 +113,12 @@ same thing.
 | `4rem`, `clamp(28px, 4vw, 72px)` | Any CSS length |
 
 <ComponentDemo
-  html={`<md-avatar size="small" name="Ada Lovelace" label="Small"></md-avatar>
-<md-avatar size="medium" name="Ada Lovelace" label="Medium"></md-avatar>
-<md-avatar size="large" name="Ada Lovelace" label="Large"></md-avatar>
-<md-avatar size="72" name="Ada Lovelace" label="72px"></md-avatar>
-<md-avatar size="4rem" name="Ada Lovelace" label="4rem"></md-avatar>
-<md-avatar size="clamp(28px, 4vw, 72px)" name="Ada Lovelace" label="Fluid"></md-avatar>`}
+  html={`<awc-avatar size="small" name="Ada Lovelace" label="Small"></awc-avatar>
+<awc-avatar size="medium" name="Ada Lovelace" label="Medium"></awc-avatar>
+<awc-avatar size="large" name="Ada Lovelace" label="Large"></awc-avatar>
+<awc-avatar size="72" name="Ada Lovelace" label="72px"></awc-avatar>
+<awc-avatar size="4rem" name="Ada Lovelace" label="4rem"></awc-avatar>
+<awc-avatar size="clamp(28px, 4vw, 72px)" name="Ada Lovelace" label="Fluid"></awc-avatar>`}
   label="Presets and arbitrary lengths"
   storyId="data-display-avatar--sizes"
 />
@@ -129,12 +129,12 @@ same thing.
 entity type.
 
 <ComponentDemo
-  html={`<md-avatar shape="circle" src="https://i.pravatar.cc/80?img=11" alt="Circle" name="Ada Lovelace"></md-avatar>
-<md-avatar shape="rounded" src="https://i.pravatar.cc/80?img=11" alt="Rounded" name="Ada Lovelace"></md-avatar>
-<md-avatar shape="square" src="https://i.pravatar.cc/80?img=11" alt="Square" name="Ada Lovelace"></md-avatar>
-<md-avatar shape="circle" name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-<md-avatar shape="rounded" name="Acme Corp" label="Acme Corp"></md-avatar>
-<md-avatar shape="square" name="Meridian Industries" label="Meridian Industries"></md-avatar>`}
+  html={`<awc-avatar shape="circle" src="https://i.pravatar.cc/80?img=11" alt="Circle" name="Ada Lovelace"></awc-avatar>
+<awc-avatar shape="rounded" src="https://i.pravatar.cc/80?img=11" alt="Rounded" name="Ada Lovelace"></awc-avatar>
+<awc-avatar shape="square" src="https://i.pravatar.cc/80?img=11" alt="Square" name="Ada Lovelace"></awc-avatar>
+<awc-avatar shape="circle" name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+<awc-avatar shape="rounded" name="Acme Corp" label="Acme Corp"></awc-avatar>
+<awc-avatar shape="square" name="Meridian Industries" label="Meridian Industries"></awc-avatar>`}
   label="Circle, rounded and square"
 />
 
@@ -148,14 +148,14 @@ uniform look — never randomise it per render, because the determinism *is* the
 feature.
 
 <ComponentDemo
-  html={`<md-avatar name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-<md-avatar name="Grace Hopper" label="Grace Hopper"></md-avatar>
-<md-avatar name="Alan Turing" label="Alan Turing"></md-avatar>
-<md-avatar name="Katherine Johnson" label="Katherine Johnson"></md-avatar>
-<md-avatar name="Linus Torvalds" label="Linus Torvalds"></md-avatar>
-<md-avatar name="Barbara Liskov" label="Barbara Liskov"></md-avatar>
-<md-avatar name="Donald Knuth" label="Donald Knuth"></md-avatar>
-<md-avatar name="Ada Lovelace" color-from-name="false" label="Uniform"></md-avatar>`}
+  html={`<awc-avatar name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+<awc-avatar name="Grace Hopper" label="Grace Hopper"></awc-avatar>
+<awc-avatar name="Alan Turing" label="Alan Turing"></awc-avatar>
+<awc-avatar name="Katherine Johnson" label="Katherine Johnson"></awc-avatar>
+<awc-avatar name="Linus Torvalds" label="Linus Torvalds"></awc-avatar>
+<awc-avatar name="Barbara Liskov" label="Barbara Liskov"></awc-avatar>
+<awc-avatar name="Donald Knuth" label="Donald Knuth"></awc-avatar>
+<awc-avatar name="Ada Lovelace" color-from-name="false" label="Uniform"></awc-avatar>`}
   label="Seven palette slots, then the same name with color-from-name off"
   storyId="data-display-avatar--tonal-palette"
 />
@@ -178,13 +178,13 @@ with `color-from-name="false"`, as the demos below do.
 :::
 
 <ComponentDemo
-  html={`<md-avatar label="Starred" color-from-name="false" style="--md-avatar-container-color: var(--md-sys-color-tertiary-container); --md-avatar-label-color: var(--md-sys-color-on-tertiary-container);">
+  html={`<awc-avatar label="Starred" color-from-name="false" style="--md-avatar-container-color: var(--md-sys-color-tertiary-container); --md-avatar-label-color: var(--md-sys-color-on-tertiary-container);">
   <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-</md-avatar>
-<md-avatar label="Team emoji" color-from-name="false" style="--md-avatar-container-color: var(--md-sys-color-secondary-container);">🚀</md-avatar>
-<md-avatar shape="rounded" label="Custom mark" color-from-name="false" style="--md-avatar-container-color: var(--md-sys-color-primary); --md-avatar-label-color: var(--md-sys-color-on-primary);">
+</awc-avatar>
+<awc-avatar label="Team emoji" color-from-name="false" style="--md-avatar-container-color: var(--md-sys-color-secondary-container);">🚀</awc-avatar>
+<awc-avatar shape="rounded" label="Custom mark" color-from-name="false" style="--md-avatar-container-color: var(--md-sys-color-primary); --md-avatar-label-color: var(--md-sys-color-on-primary);">
   <span style="font-weight: 700; font-size: 14px;">AW</span>
-</md-avatar>`}
+</awc-avatar>`}
   label="Slotted SVG, emoji and custom text"
 />
 
@@ -196,17 +196,17 @@ opaque, so the front avatar fully covers the one behind — the classic
 
 <ComponentDemo
   html={`<div style="display: inline-flex; align-items: center;">
-  <md-avatar name="Ada Lovelace" label="Ada Lovelace" style="margin-inline-end: -12px; z-index: 4;"></md-avatar>
-  <md-avatar name="Linus Torvalds" label="Linus Torvalds" style="margin-inline-end: -12px; z-index: 3;"></md-avatar>
-  <md-avatar name="Grace Hopper" label="Grace Hopper" style="margin-inline-end: -12px; z-index: 2;"></md-avatar>
-  <md-avatar initials="+5" color-from-name="false" label="5 more members" style="z-index: 1;"></md-avatar>
+  <awc-avatar name="Ada Lovelace" label="Ada Lovelace" style="margin-inline-end: -12px; z-index: 4;"></awc-avatar>
+  <awc-avatar name="Linus Torvalds" label="Linus Torvalds" style="margin-inline-end: -12px; z-index: 3;"></awc-avatar>
+  <awc-avatar name="Grace Hopper" label="Grace Hopper" style="margin-inline-end: -12px; z-index: 2;"></awc-avatar>
+  <awc-avatar initials="+5" color-from-name="false" label="5 more members" style="z-index: 1;"></awc-avatar>
 </div>
 
 <div style="display: inline-flex; align-items: center;">
-  <md-avatar name="Ada Lovelace" label="Ada Lovelace" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 4;"></md-avatar>
-  <md-avatar name="Linus Torvalds" label="Linus Torvalds" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 3;"></md-avatar>
-  <md-avatar name="Grace Hopper" label="Grace Hopper" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 2;"></md-avatar>
-  <md-avatar initials="+5" color-from-name="false" label="5 more members" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; z-index: 1;"></md-avatar>
+  <awc-avatar name="Ada Lovelace" label="Ada Lovelace" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 4;"></awc-avatar>
+  <awc-avatar name="Linus Torvalds" label="Linus Torvalds" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 3;"></awc-avatar>
+  <awc-avatar name="Grace Hopper" label="Grace Hopper" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 2;"></awc-avatar>
+  <awc-avatar initials="+5" color-from-name="false" label="5 more members" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; z-index: 1;"></awc-avatar>
 </div>`}
   label="Stacked group, and the outlined variant for busy backgrounds"
   storyId="data-display-avatar--avatar-group"
@@ -217,18 +217,18 @@ opaque, so the front avatar fully covers the one behind — the classic
   <div>
     <p style="margin: 0 0 8px; font: 500 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">Outlined — a surface-coloured ring separates each tile</p>
     <div style="display: inline-flex; align-items: center; padding: 8px; border-radius: 12px; background: linear-gradient(135deg, var(--md-sys-color-primary-container), var(--md-sys-color-tertiary-container));">
-      <md-avatar name="Ada Lovelace" label="Ada Lovelace" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 4;"></md-avatar>
-      <md-avatar name="Linus Torvalds" label="Linus Torvalds" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 3;"></md-avatar>
-      <md-avatar name="Grace Hopper" label="Grace Hopper" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 2;"></md-avatar>
-      <md-avatar initials="+5" color-from-name="false" label="Five more" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; z-index: 1;"></md-avatar>
+      <awc-avatar name="Ada Lovelace" label="Ada Lovelace" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 4;"></awc-avatar>
+      <awc-avatar name="Linus Torvalds" label="Linus Torvalds" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 3;"></awc-avatar>
+      <awc-avatar name="Grace Hopper" label="Grace Hopper" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 2;"></awc-avatar>
+      <awc-avatar initials="+5" color-from-name="false" label="Five more" style="--md-avatar-outline-color: var(--md-sys-color-surface); --md-avatar-outline-width: 2px; z-index: 1;"></awc-avatar>
     </div>
   </div>
   <div>
     <p style="margin: 0 0 8px; font: 500 12px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">Blended — the ring picks up the surface behind the group</p>
     <div style="display: inline-flex; align-items: center; padding: 8px; border-radius: 12px; background: var(--md-sys-color-surface-container-highest);">
-      <md-avatar name="Ada Lovelace" label="Ada Lovelace" style="--md-avatar-outline-color: var(--md-sys-color-surface-container-highest); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 3;"></md-avatar>
-      <md-avatar name="Linus Torvalds" label="Linus Torvalds" style="--md-avatar-outline-color: var(--md-sys-color-surface-container-highest); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 2;"></md-avatar>
-      <md-avatar name="Grace Hopper" label="Grace Hopper" style="--md-avatar-outline-color: var(--md-sys-color-surface-container-highest); --md-avatar-outline-width: 2px; z-index: 1;"></md-avatar>
+      <awc-avatar name="Ada Lovelace" label="Ada Lovelace" style="--md-avatar-outline-color: var(--md-sys-color-surface-container-highest); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 3;"></awc-avatar>
+      <awc-avatar name="Linus Torvalds" label="Linus Torvalds" style="--md-avatar-outline-color: var(--md-sys-color-surface-container-highest); --md-avatar-outline-width: 2px; margin-inline-end: -8px; z-index: 2;"></awc-avatar>
+      <awc-avatar name="Grace Hopper" label="Grace Hopper" style="--md-avatar-outline-color: var(--md-sys-color-surface-container-highest); --md-avatar-outline-width: 2px; z-index: 1;"></awc-avatar>
     </div>
   </div>
 </div>`}
@@ -256,7 +256,7 @@ borrows a person's colour.
   const team = document.getElementById('team');
 
   visible.forEach((m, i) => {
-    const a = document.createElement('md-avatar');
+    const a = document.createElement('awc-avatar');
     if (m.photo) a.src = m.photo;
     a.name = m.name;
     a.label = m.name;
@@ -266,7 +266,7 @@ borrows a person's colour.
   });
 
   if (remaining > 0) {
-    const more = document.createElement('md-avatar');
+    const more = document.createElement('awc-avatar');
     more.initials = '+' + remaining;
     more.colorFromName = false;
     more.label = remaining + ' more members';
@@ -312,20 +312,20 @@ interface Member { name: string; photo?: string; }
   selector: 'app-avatar-group',
   template: \`
     <div style="display: inline-flex; align-items: center;">
-      <md-avatar
+      <awc-avatar
         *ngFor="let m of visible; let i = index"
         [src]="m.photo || ''"
         [name]="m.name"
         [label]="m.name"
         [style.margin-inline-end]="'-12px'"
         [style.z-index]="visible.length - i + 1"
-      ></md-avatar>
-      <md-avatar
+      ></awc-avatar>
+      <awc-avatar
         *ngIf="remaining > 0"
         [initials]="'+' + remaining"
         [colorFromName]="false"
         [label]="remaining + ' more members'"
-      ></md-avatar>
+      ></awc-avatar>
     </div>
   \`,
 })
@@ -348,7 +348,7 @@ const remaining = computed(() => props.members.length - visible.value.length);
 
 <template>
   <div style="display: inline-flex; align-items: center;">
-    <md-avatar
+    <awc-avatar
       v-for="(m, i) in visible"
       :key="m.name"
       :src="m.photo || ''"
@@ -356,7 +356,7 @@ const remaining = computed(() => props.members.length - visible.value.length);
       :label="m.name"
       :style="{ marginInlineEnd: '-12px', zIndex: visible.length - i + 1 }"
     />
-    <md-avatar
+    <awc-avatar
       v-if="remaining > 0"
       :initials="'+' + remaining"
       color-from-name="false"
@@ -376,7 +376,7 @@ const remaining = computed(() => props.members.length - visible.value.length);
 
 <div style="display: inline-flex; align-items: center;">
   {#each visible as m, i (m.name)}
-    <md-avatar
+    <awc-avatar
       src={m.photo || ''}
       name={m.name}
       label={m.name}
@@ -384,7 +384,7 @@ const remaining = computed(() => props.members.length - visible.value.length);
     />
   {/each}
   {#if remaining > 0}
-    <md-avatar
+    <awc-avatar
       initials={'+' + remaining}
       color-from-name="false"
       label={remaining + ' more members'}
@@ -400,33 +400,33 @@ The avatar does **not** position a dot for you. Wrap both in a
 
 <ComponentDemo
   html={`<span style="position: relative; display: inline-block;">
-  <md-avatar name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-  <md-status-dot state="online" label="Online"></md-status-dot>
+  <awc-avatar name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+  <awc-status-dot state="online" label="Online"></awc-status-dot>
 </span>
 <span style="position: relative; display: inline-block;">
-  <md-avatar name="Grace Hopper" label="Grace Hopper"></md-avatar>
-  <md-status-dot state="away" label="Away"></md-status-dot>
+  <awc-avatar name="Grace Hopper" label="Grace Hopper"></awc-avatar>
+  <awc-status-dot state="away" label="Away"></awc-status-dot>
 </span>
 <span style="position: relative; display: inline-block;">
-  <md-avatar name="Alan Turing" label="Alan Turing"></md-avatar>
-  <md-status-dot state="offline" label="Offline"></md-status-dot>
+  <awc-avatar name="Alan Turing" label="Alan Turing"></awc-avatar>
+  <awc-status-dot state="offline" label="Offline"></awc-status-dot>
 </span>`}
-  label="Presence via md-status-dot"
+  label="Presence via awc-status-dot"
 />
 
 ## In a list
 
-[`md-list-item`](/components/list/#the-row--md-list-item) reuses this component for its leading
+[`awc-list-item`](/components/list/#the-row--md-list-item) reuses this component for its leading
 slot and runs the same fallback chain via `leading-avatar`,
 `leading-avatar-name` and `leading-avatar-label`.
 
 <ComponentDemo
-  html={`<md-list label="Team" style="inline-size: 100%; max-inline-size: 420px;">
-  <md-list-item type="button" headline="Ada Lovelace" supporting-text="ada@example.com" leading-avatar="https://i.pravatar.cc/80?img=47" leading-avatar-alt="Ada Lovelace"></md-list-item>
-  <md-list-item type="button" headline="Grace Hopper" supporting-text="grace@example.com" leading-avatar-name="Grace Hopper"></md-list-item>
-  <md-list-item type="button" headline="Alan Turing" supporting-text="alan@example.com" leading-avatar-name="Alan Turing"></md-list-item>
-</md-list>`}
-  label="Avatars inside md-list-item"
+  html={`<awc-list label="Team" style="inline-size: 100%; max-inline-size: 420px;">
+  <awc-list-item type="button" headline="Ada Lovelace" supporting-text="ada@example.com" leading-avatar="https://i.pravatar.cc/80?img=47" leading-avatar-alt="Ada Lovelace"></awc-list-item>
+  <awc-list-item type="button" headline="Grace Hopper" supporting-text="grace@example.com" leading-avatar-name="Grace Hopper"></awc-list-item>
+  <awc-list-item type="button" headline="Alan Turing" supporting-text="alan@example.com" leading-avatar-name="Alan Turing"></awc-list-item>
+</awc-list>`}
+  label="Avatars inside awc-list-item"
 />
 
 When the person's name is already the adjacent text, the avatar is decorative.
@@ -465,9 +465,9 @@ the initials appear a tick later. Report the failure; don't try to repair it.
 <ComponentDemo
   html={`<div style="display: grid; gap: 16px;">
   <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
-    <md-avatar data-who="ada" data-base="https://i.pravatar.cc/80?img=11" src="https://i.pravatar.cc/80?img=11" alt="Ada Lovelace" name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-    <md-avatar data-who="grace" data-base="https://broken.invalid/nope.png" src="https://broken.invalid/nope.png" name="Grace Hopper" label="Grace Hopper"></md-avatar>
-    <md-button variant="outlined" data-reload>Reload both</md-button>
+    <awc-avatar data-who="ada" data-base="https://i.pravatar.cc/80?img=11" src="https://i.pravatar.cc/80?img=11" alt="Ada Lovelace" name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+    <awc-avatar data-who="grace" data-base="https://broken.invalid/nope.png" src="https://broken.invalid/nope.png" name="Grace Hopper" label="Grace Hopper"></awc-avatar>
+    <awc-button variant="outlined" data-reload>Reload both</awc-button>
   </div>
   <output data-ev-log style="display: block; min-block-size: 5.5rem; white-space: pre; overflow-x: auto; border-radius: 8px; padding: 12px 14px; background: var(--md-sys-color-surface-container-low); color: var(--md-sys-color-on-surface-variant); font: 400 12px/1.6 ui-monospace, SFMono-Regular, monospace;">Waiting for image events…</output>
 </div>`}
@@ -490,15 +490,15 @@ root.addEventListener('mdError', function (e) {
 
 root.querySelector('[data-reload]').addEventListener('click', function () {
   var stamp = String(Date.now());
-  root.querySelectorAll('md-avatar[data-base]').forEach(function (a) {
+  root.querySelectorAll('awc-avatar[data-base]').forEach(function (a) {
     var base = a.getAttribute('data-base');
     a.src = base + (base.indexOf('?') > -1 ? '&' : '?') + 'v=' + stamp;
   });
 });`}
   label="mdLoad and mdError — one listener on the container"
   htmlCode={`<div id="roster">
-  <md-avatar src="/u/ada.jpg" name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-  <md-avatar src="/u/grace.jpg" name="Grace Hopper" label="Grace Hopper"></md-avatar>
+  <awc-avatar src="/u/ada.jpg" name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+  <awc-avatar src="/u/grace.jpg" name="Grace Hopper" label="Grace Hopper"></awc-avatar>
 </div>
 
 <script type="module">
@@ -550,14 +550,14 @@ interface Member { name: string; photo: string; }
   selector: 'app-roster',
   template: \`
     <div>
-      <md-avatar
+      <awc-avatar
         *ngFor="let m of members"
         [src]="m.photo"
         [name]="m.name"
         [label]="m.name"
         (mdLoad)="onLoad($event)"
         (mdError)="onError($event)"
-      ></md-avatar>
+      ></awc-avatar>
     </div>
   \`,
 })
@@ -590,7 +590,7 @@ function onError(e: CustomEvent<{ src: string }>) {
 
 <template>
   <div>
-    <md-avatar
+    <awc-avatar
       v-for="m in members"
       :key="m.name"
       :src="m.photo"
@@ -618,7 +618,7 @@ function onError(e: CustomEvent<{ src: string }>) {
 
 <div>
   {#each members as m (m.name)}
-    <md-avatar
+    <awc-avatar
       src={m.photo}
       name={m.name}
       label={m.name}
@@ -662,25 +662,25 @@ is silent by construction.
   html={`<div style="display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center;">
   <span style="inline-size: 6rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">label</span>
   <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-    <md-avatar name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
+    <awc-avatar name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
     <span style="font: 400 13px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">role="img", announced as "Ada Lovelace"</span>
   </div>
 
   <span style="inline-size: 6rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">alt</span>
   <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-    <md-avatar src="https://i.pravatar.cc/80?img=32" alt="Grace Hopper"></md-avatar>
+    <awc-avatar src="https://i.pravatar.cc/80?img=32" alt="Grace Hopper"></awc-avatar>
     <span style="font: 400 13px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">no label — alt becomes the accessible name</span>
   </div>
 
   <span style="inline-size: 6rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">name</span>
   <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-    <md-avatar name="Alan Turing"></md-avatar>
+    <awc-avatar name="Alan Turing"></awc-avatar>
     <span style="font: 400 13px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">no label or alt — name becomes the accessible name</span>
   </div>
 
   <span style="inline-size: 6rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">none</span>
   <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
-    <md-avatar initials="BL"></md-avatar>
+    <awc-avatar initials="BL"></awc-avatar>
     <span style="font: 400 13px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">Barbara Liskov — role="presentation", the avatar stays silent</span>
   </div>
 </div>`}
@@ -697,7 +697,7 @@ already says who it is.
 ## RTL, density & i18n
 
 **RTL** — the avatar itself is symmetric and needs nothing. What moves is
-everything attached to it: an [`md-status-dot`](/components/status-dot/)
+everything attached to it: an [`awc-status-dot`](/components/status-dot/)
 anchors with `inset-inline-end` / `inset-block-end`, and a group stacked with
 `margin-inline-end` lays itself out from the right. Write both with logical
 properties and the same markup works in both directions. See
@@ -705,8 +705,8 @@ properties and the same markup works in both directions. See
 
 ```html
 <span style="position: relative; display: inline-flex;">
-  <md-avatar name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-  <md-status-dot state="online" label="Online"></md-status-dot>
+  <awc-avatar name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+  <awc-status-dot state="online" label="Online"></awc-status-dot>
 </span>
 ```
 
@@ -715,26 +715,26 @@ properties and the same markup works in both directions. See
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">ltr</span>
   <div dir="ltr" style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
     <span style="position: relative; display: inline-flex;">
-      <md-avatar name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-      <md-status-dot state="online" label="Online"></md-status-dot>
+      <awc-avatar name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+      <awc-status-dot state="online" label="Online"></awc-status-dot>
     </span>
     <div style="display: inline-flex; align-items: center;">
-      <md-avatar name="Ada Lovelace" label="Ada Lovelace" style="margin-inline-end: -12px; z-index: 3;"></md-avatar>
-      <md-avatar name="Alan Turing" label="Alan Turing" style="margin-inline-end: -12px; z-index: 2;"></md-avatar>
-      <md-avatar name="Grace Hopper" label="Grace Hopper" style="z-index: 1;"></md-avatar>
+      <awc-avatar name="Ada Lovelace" label="Ada Lovelace" style="margin-inline-end: -12px; z-index: 3;"></awc-avatar>
+      <awc-avatar name="Alan Turing" label="Alan Turing" style="margin-inline-end: -12px; z-index: 2;"></awc-avatar>
+      <awc-avatar name="Grace Hopper" label="Grace Hopper" style="z-index: 1;"></awc-avatar>
     </div>
   </div>
 
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">rtl</span>
   <div dir="rtl" style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
     <span style="position: relative; display: inline-flex;">
-      <md-avatar name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-      <md-status-dot state="online" label="Online"></md-status-dot>
+      <awc-avatar name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+      <awc-status-dot state="online" label="Online"></awc-status-dot>
     </span>
     <div style="display: inline-flex; align-items: center;">
-      <md-avatar name="Ada Lovelace" label="Ada Lovelace" style="margin-inline-end: -12px; z-index: 3;"></md-avatar>
-      <md-avatar name="Alan Turing" label="Alan Turing" style="margin-inline-end: -12px; z-index: 2;"></md-avatar>
-      <md-avatar name="Grace Hopper" label="Grace Hopper" style="z-index: 1;"></md-avatar>
+      <awc-avatar name="Ada Lovelace" label="Ada Lovelace" style="margin-inline-end: -12px; z-index: 3;"></awc-avatar>
+      <awc-avatar name="Alan Turing" label="Alan Turing" style="margin-inline-end: -12px; z-index: 2;"></awc-avatar>
+      <awc-avatar name="Grace Hopper" label="Grace Hopper" style="z-index: 1;"></awc-avatar>
     </div>
   </div>
 </div>`}
@@ -753,8 +753,8 @@ both rows below are under `dir="rtl"`.
   <span style="inline-size: 4.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">correct</span>
   <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
     <span style="position: relative; display: inline-flex;">
-      <md-avatar name="آدا لوفلايس" label="آدا لوفلايس"></md-avatar>
-      <md-status-dot state="online" label="متصل"></md-status-dot>
+      <awc-avatar name="آدا لوفلايس" label="آدا لوفلايس"></awc-avatar>
+      <awc-status-dot state="online" label="متصل"></awc-status-dot>
     </span>
     <span style="font: 400 13px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">logical insets — the pip follows the text direction</span>
   </div>
@@ -762,8 +762,8 @@ both rows below are under `dir="rtl"`.
   <span style="inline-size: 4.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">wrong</span>
   <div style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap;">
     <span style="position: relative; display: inline-flex;">
-      <md-avatar name="آلان تورنغ" label="آلان تورنغ"></md-avatar>
-      <md-status-dot state="busy" label="مشغول" style="inset-inline-end: auto; right: -2px;"></md-status-dot>
+      <awc-avatar name="آلان تورنغ" label="آلان تورنغ"></awc-avatar>
+      <awc-status-dot state="busy" label="مشغول" style="inset-inline-end: auto; right: -2px;"></awc-status-dot>
     </span>
     <span style="font: 400 13px system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">a physical right: pinned to the wrong corner</span>
   </div>
@@ -777,44 +777,44 @@ both rows below are under `dir="rtl"`.
   html={`<div style="display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center;">
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">default</span>
   <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
-    <md-avatar size="small" name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-    <md-avatar name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-    <md-avatar size="large" name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
+    <awc-avatar size="small" name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+    <awc-avatar name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+    <awc-avatar size="large" name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
   </div>
 
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">-1</span>
   <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
-    <md-avatar size="small" name="Ada Lovelace" label="Ada Lovelace" density="-1"></md-avatar>
-    <md-avatar name="Ada Lovelace" label="Ada Lovelace" density="-1"></md-avatar>
-    <md-avatar size="large" name="Ada Lovelace" label="Ada Lovelace" density="-1"></md-avatar>
+    <awc-avatar size="small" name="Ada Lovelace" label="Ada Lovelace" density="-1"></awc-avatar>
+    <awc-avatar name="Ada Lovelace" label="Ada Lovelace" density="-1"></awc-avatar>
+    <awc-avatar size="large" name="Ada Lovelace" label="Ada Lovelace" density="-1"></awc-avatar>
   </div>
 
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">-2</span>
   <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
-    <md-avatar size="small" name="Ada Lovelace" label="Ada Lovelace" density="-2"></md-avatar>
-    <md-avatar name="Ada Lovelace" label="Ada Lovelace" density="-2"></md-avatar>
-    <md-avatar size="large" name="Ada Lovelace" label="Ada Lovelace" density="-2"></md-avatar>
+    <awc-avatar size="small" name="Ada Lovelace" label="Ada Lovelace" density="-2"></awc-avatar>
+    <awc-avatar name="Ada Lovelace" label="Ada Lovelace" density="-2"></awc-avatar>
+    <awc-avatar size="large" name="Ada Lovelace" label="Ada Lovelace" density="-2"></awc-avatar>
   </div>
 
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">-3</span>
   <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
-    <md-avatar size="small" name="Ada Lovelace" label="Ada Lovelace" density="-3"></md-avatar>
-    <md-avatar name="Ada Lovelace" label="Ada Lovelace" density="-3"></md-avatar>
-    <md-avatar size="large" name="Ada Lovelace" label="Ada Lovelace" density="-3"></md-avatar>
+    <awc-avatar size="small" name="Ada Lovelace" label="Ada Lovelace" density="-3"></awc-avatar>
+    <awc-avatar name="Ada Lovelace" label="Ada Lovelace" density="-3"></awc-avatar>
+    <awc-avatar size="large" name="Ada Lovelace" label="Ada Lovelace" density="-3"></awc-avatar>
   </div>
 
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">-4</span>
   <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
-    <md-avatar size="small" name="Ada Lovelace" label="Ada Lovelace" density="-4"></md-avatar>
-    <md-avatar name="Ada Lovelace" label="Ada Lovelace" density="-4"></md-avatar>
-    <md-avatar size="large" name="Ada Lovelace" label="Ada Lovelace" density="-4"></md-avatar>
+    <awc-avatar size="small" name="Ada Lovelace" label="Ada Lovelace" density="-4"></awc-avatar>
+    <awc-avatar name="Ada Lovelace" label="Ada Lovelace" density="-4"></awc-avatar>
+    <awc-avatar size="large" name="Ada Lovelace" label="Ada Lovelace" density="-4"></awc-avatar>
   </div>
 
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">48px</span>
   <div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap;">
-    <md-avatar size="48px" name="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-    <md-avatar size="48px" name="Ada Lovelace" label="Ada Lovelace" density="-2"></md-avatar>
-    <md-avatar size="48px" name="Ada Lovelace" label="Ada Lovelace" density="-4"></md-avatar>
+    <awc-avatar size="48px" name="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+    <awc-avatar size="48px" name="Ada Lovelace" label="Ada Lovelace" density="-2"></awc-avatar>
+    <awc-avatar size="48px" name="Ada Lovelace" label="Ada Lovelace" density="-4"></awc-avatar>
   </div>
 </div>`}
   label="Default through -4 across all three presets — and an explicit size that ignores them"
@@ -833,16 +833,16 @@ area belongs to the row, not the avatar.
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2" style="display: flex; gap: 24px; align-items: center; flex-wrap: wrap; padding: 12px; border-radius: 12px; background: var(--md-sys-color-surface-container-low);">
   <span style="position: relative; display: inline-flex;">
-    <md-avatar name="آدا لوفلايس" label="آدا لوفلايس"></md-avatar>
-    <md-status-dot state="online" label="متصل"></md-status-dot>
+    <awc-avatar name="آدا لوفلايس" label="آدا لوفلايس"></awc-avatar>
+    <awc-status-dot state="online" label="متصل"></awc-status-dot>
   </span>
   <div style="display: inline-flex; align-items: center;">
-    <md-avatar name="آدا لوفلايس" label="آدا لوفلايس" style="margin-inline-end: -10px; z-index: 3;"></md-avatar>
-    <md-avatar name="آلان تورنغ" label="آلان تورنغ" style="margin-inline-end: -10px; z-index: 2;"></md-avatar>
-    <md-avatar name="غريس هوبر" label="غريس هوبر" style="z-index: 1;"></md-avatar>
+    <awc-avatar name="آدا لوفلايس" label="آدا لوفلايس" style="margin-inline-end: -10px; z-index: 3;"></awc-avatar>
+    <awc-avatar name="آلان تورنغ" label="آلان تورنغ" style="margin-inline-end: -10px; z-index: 2;"></awc-avatar>
+    <awc-avatar name="غريس هوبر" label="غريس هوبر" style="z-index: 1;"></awc-avatar>
   </div>
-  <md-avatar name="آدا لوفلايس" label="آدا لوفلايس" density="-4"></md-avatar>
-  <md-avatar name="آدا لوفلايس" label="آدا لوفلايس" size="40px"></md-avatar>
+  <awc-avatar name="آدا لوفلايس" label="آدا لوفلايس" density="-4"></awc-avatar>
+  <awc-avatar name="آدا لوفلايس" label="آدا لوفلايس" size="40px"></awc-avatar>
 </div>`}
   label="dir=rtl under data-density=-2 — then a local -4 rung, then an explicit 40px size"
 />
@@ -881,9 +881,9 @@ Translate `label` and `alt`.
 | `--md-avatar-palette-1-container` … `-7-container` (and `-label`) | Name-derived palette | Tonal set |
 
 <ComponentDemo
-  html={`<md-avatar name="Ada Lovelace" label="Ringed" style="--md-avatar-outline-color: var(--md-sys-color-primary); --md-avatar-outline-width: 3px;"></md-avatar>
-<md-avatar name="Ada Lovelace" label="Branded" color-from-name="false" style="--md-avatar-container-color: var(--md-sys-color-primary); --md-avatar-label-color: var(--md-sys-color-on-primary);"></md-avatar>
-<md-avatar name="Ada Lovelace" label="Squared" shape="rounded" style="--md-avatar-container-shape: 6px; --md-avatar-size: 56px;"></md-avatar>`}
+  html={`<awc-avatar name="Ada Lovelace" label="Ringed" style="--md-avatar-outline-color: var(--md-sys-color-primary); --md-avatar-outline-width: 3px;"></awc-avatar>
+<awc-avatar name="Ada Lovelace" label="Branded" color-from-name="false" style="--md-avatar-container-color: var(--md-sys-color-primary); --md-avatar-label-color: var(--md-sys-color-on-primary);"></awc-avatar>
+<awc-avatar name="Ada Lovelace" label="Squared" shape="rounded" style="--md-avatar-container-shape: 6px; --md-avatar-size: 56px;"></awc-avatar>`}
   label="Themed instances — note color-from-name=false on the branded tile"
 />
 
@@ -902,27 +902,27 @@ The name-derived palette is tuned per theme, so check any override in both.
 
 <ComponentDemo
   html={`<style>
-  .avatar-parts-demo md-avatar::part(initials) {
+  .avatar-parts-demo awc-avatar::part(initials) {
     font-variant-numeric: tabular-nums;
     letter-spacing: .06em;
   }
-  .avatar-parts-demo md-avatar::part(image) {
+  .avatar-parts-demo awc-avatar::part(image) {
     filter: grayscale(1) contrast(1.05);
   }
-  .avatar-parts-demo md-avatar::part(icon) {
+  .avatar-parts-demo awc-avatar::part(icon) {
     opacity: .55;
   }
 </style>
 <div class="avatar-parts-demo" style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap;">
-  <md-avatar initials="18" name="Eighteen" label="18 open items"></md-avatar>
-  <md-avatar src="https://i.pravatar.cc/80?img=11" alt="Ada Lovelace" label="Ada Lovelace"></md-avatar>
-  <md-avatar label="Unknown user"></md-avatar>
+  <awc-avatar initials="18" name="Eighteen" label="18 open items"></awc-avatar>
+  <awc-avatar src="https://i.pravatar.cc/80?img=11" alt="Ada Lovelace" label="Ada Lovelace"></awc-avatar>
+  <awc-avatar label="Unknown user"></awc-avatar>
 </div>`}
   label="CSS parts — initials, image and icon restyled from the light DOM"
 />
 
 ```css
-md-avatar::part(initials) {
+awc-avatar::part(initials) {
   font-variant-numeric: tabular-nums;
 }
 ```
@@ -930,13 +930,13 @@ md-avatar::part(initials) {
 
 ## Related
 
-[`md-status-dot`](/components/status-dot/) ·
-[`md-badge`](/components/badge/) ·
-[`md-chip`](/components/chip/) ·
-[`md-list-item`](/components/list/#the-row--md-list-item) ·
-[`md-organization-chart`](/components/organization-chart/) ·
-[`md-app-bar`](/components/app-bar/)
+[`awc-status-dot`](/components/status-dot/) ·
+[`awc-badge`](/components/badge/) ·
+[`awc-chip`](/components/chip/) ·
+[`awc-list-item`](/components/list/#the-row--md-list-item) ·
+[`awc-organization-chart`](/components/organization-chart/) ·
+[`awc-app-bar`](/components/app-bar/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-avatar" />
+<LLMContext tag="awc-avatar" />

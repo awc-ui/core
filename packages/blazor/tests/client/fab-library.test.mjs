@@ -7,14 +7,14 @@ import { loadModules } from "./support/bundle.mjs";
 const { createFabLibrary, metadata } = await loadModules([
   "./client/src/action-library.ts", "./client/src/generated/metadata.ts",
 ]);
-const tag = "md-fab";
+const tag = "awc-fab";
 const control = "a".repeat(32);
 const first = "b".repeat(32);
 const second = "c".repeat(32);
 const connected = JSON.stringify({ type: "connected", stateVersion: 1, environment: "Production", verbosity: "none" });
 
 test("FAB admits every command after attachment and resets null extended to Core's default", async t => {
-  const { window } = new JSDOM('<awc-shell data-awc-kind="md-fab" data-awc-id="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"><md-fab></md-fab></awc-shell>', {
+  const { window } = new JSDOM('<awc-shell data-awc-kind="awc-fab" data-awc-id="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"><awc-fab></awc-fab></awc-shell>', {
     url: "https://example.test/",
   });
   t.after(() => window.close());

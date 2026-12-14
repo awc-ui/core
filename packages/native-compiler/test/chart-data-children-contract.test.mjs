@@ -8,20 +8,20 @@ import {analyzeSource} from '../src/analyze.mjs';
 const read=file=>readFile(join(repositoryRoot,file),'utf8');
 const json=async file=>JSON.parse(await read(file));
 const expected={
- 'md-pie-slice':['label','value','color','selected','radius','sliceId','sliceHidden','childSlices'].sort(),
- 'md-sparkline-point':['value','label'].sort(),
+ 'awc-pie-slice':['label','value','color','selected','radius','sliceId','sliceHidden','childSlices'].sort(),
+ 'awc-sparkline-point':['value','label'].sort(),
 };
 test('pie descriptor maps every existing datum field and point descriptor keeps gap/label defaults',async()=>{
- const source=await read('packages/core/src/components/md-pie-chart/md-pie-chart.types.ts');
+ const source=await read('packages/core/src/components/awc-pie-chart/awc-pie-chart.types.ts');
  const file=ts.createSourceFile('types.ts',source,ts.ScriptTarget.Latest,true);
  const type=file.statements.find(node=>ts.isInterfaceDeclaration(node)&&node.name.text==='MdPieDatum');
  const aliases={id:'sliceId',hidden:'sliceHidden',children:'childSlices'};
- assert.deepEqual(type.members.map(member=>aliases[member.name.getText(file)]??member.name.getText(file)).sort(),expected['md-pie-slice']);
+ assert.deepEqual(type.members.map(member=>aliases[member.name.getText(file)]??member.name.getText(file)).sort(),expected['awc-pie-slice']);
  for(const [tag,names] of Object.entries(expected)){
   const path=`packages/core/src/components/${tag}/${tag}.tsx`;const component=analyzeSource(await read(path),path);
   assert.deepEqual(component.properties.map(p=>p.name).sort(),names);
   const defaults=Object.fromEntries(component.properties.filter(p=>Object.hasOwn(p,'defaultValue')).map(p=>[p.name,p.defaultValue]));
-  assert.deepEqual(defaults,tag==='md-pie-slice'?{label:'',value:0}:{value:null});
+  assert.deepEqual(defaults,tag==='awc-pie-slice'?{label:'',value:0}:{value:null});
   assert.deepEqual(component.events,[]);assert.deepEqual(component.methods,[]);
  }
 });
@@ -30,12 +30,12 @@ test('CEM docs catalogs IR and both native policies agree on each new descriptor
  for(const[tag,names]of Object.entries(expected)){
   const declaration=manifest.modules.flatMap(m=>m.declarations??[]).find(d=>d.tagName===tag);
   assert.deepEqual(declaration.members.filter(m=>m.kind==='field'&&m.privacy==='public').map(m=>m.name).sort(),names);
-  const docs=await json(`apps/docs/src/data/components/${tag.replace(/^md-/,'')}.json`);assert.deepEqual(docs.props.map(p=>p.name).sort(),names);
+  const docs=await json(`apps/docs/src/data/components/${tag.replace(/^awc-/,'')}.json`);assert.deepEqual(docs.props.map(p=>p.name).sort(),names);
   const component=catalog.components.find(c=>c.tag===tag);assert.deepEqual(component.properties.map(p=>p.name).sort(),names);
   for(const platform of ['ios','android']){assert.deepEqual([...component.support[platform].properties].sort(),names);assert.deepEqual(component.support[platform].unsupportedProperties,[]);}
   assert.deepEqual((await json(`packages/native-compiler/generated/ir/${tag}.json`)).properties,component.properties);
  }
- for(const tag of ['md-pie-chart','md-sparkline','md-pie-slice']){
+ for(const tag of ['awc-pie-chart','awc-sparkline','awc-pie-slice']){
   const component=catalog.components.find(c=>c.tag===tag);assert.ok(component.slots.some(s=>s.name===''),tag);
   for(const platform of ['ios','android'])assert.ok(component.support[platform].slots.includes(''),`${platform} ${tag}`);
  }

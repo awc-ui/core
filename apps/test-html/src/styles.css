@@ -18,7 +18,7 @@
   grid-auto-rows: 40px;
   align-items: stretch;
 }
-.button-samples > md-button {
+.button-samples > awc-button {
   inline-size: 100%;
 }
 .app .icon-samples {
@@ -42,13 +42,13 @@
   min-block-size: 76px;
 }
 
-.choice-samples md-checkbox,
-.choice-samples md-radio {
+.choice-samples awc-checkbox,
+.choice-samples awc-radio {
   flex: none;
   inline-size: 48px;
   block-size: 48px;
 }
-.choice-samples md-switch {
+.choice-samples awc-switch {
   flex: none;
   inline-size: 52px;
   block-size: 48px;

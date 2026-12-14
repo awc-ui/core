@@ -65,7 +65,7 @@ import kotlin.math.roundToInt
 
 // ── Hooks ──────────────────────────────────────────────────────────────────────────────────────────────────────────
 
-/** The 17 public md-text-field hooks (`--md-text-field-*`); lengths are dp (= CSS px), colours `#RRGGBB[AA]`. */
+/** The 17 public awc-text-field hooks (`--md-text-field-*`); lengths are dp (= CSS px), colours `#RRGGBB[AA]`. */
 @Immutable data class AWCTextFieldAppearance(
     val activeIndicatorColor:String?=null,val containerColor:String?=null,val containerShape:Double?=null,val cursor:String?=null,
     val errorColor:String?=null,val filledPill:Double?=null,val focusBorderWidth:Double?=null,val focusInset:Double?=null,
@@ -97,10 +97,10 @@ internal val LocalAWCTextFieldAppearance=staticCompositionLocalOf { AWCTextField
 @Composable fun AWCTextFieldAppearanceScope(appearance:AWCTextFieldAppearance,content:@Composable ()->Unit)=
     CompositionLocalProvider(LocalAWCTextFieldAppearance provides LocalAWCTextFieldAppearance.current.merge(appearance.normalized()),content=content)
 /**
- * Typed counterparts of md-text-field's `::part()` rules (container, label, input, supporting-text, counter). Part values come
+ * Typed counterparts of awc-text-field's `::part()` rules (container, label, input, supporting-text, counter). Part values come
  * from the outer tree, so they win over the hooks and every internal hover, focus, error and disabled rule, as `::part()`
  * declarations do. Colours are `#RRGGBB[AA]`. The chips part takes the chips box's background and gap (the chips themselves are
- * md-chip children: use their chip appearance); `chipsGap` (dp, default 4) spaces chips and, with `chips-wrap`, their rows.
+ * awc-chip children: use their chip appearance); `chipsGap` (dp, default 4) spaces chips and, with `chips-wrap`, their rows.
  */
 @Immutable data class AWCTextFieldPartAppearance(
     val containerColor:String?=null,val labelColor:String?=null,val inputColor:String?=null,val caretColor:String?=null,
@@ -299,7 +299,7 @@ internal class SearchEmitter {
     fun cancel() { debounce?.cancel();throttle?.cancel();debounce=null;throttle=null;pending=false }
 }
 
-// ── Style (md-text-field.css, rule by rule) ────────────────────────────────────────────────────────────────────────
+// ── Style (awc-text-field.css, rule by rule) ────────────────────────────────────────────────────────────────────────
 
 internal data class TextFieldStates(val focused:Boolean=false,val hover:Boolean=false,val floating:Boolean=false,val hasLeading:Boolean=false,
     val hasError:Boolean=false,val disabled:Boolean=false)
@@ -446,8 +446,8 @@ private const val ROBOTO_EM=(1900.0+500.0)/2048.0
 // ── Renderer ───────────────────────────────────────────────────────────────────────────────────────────────────────
 
 /**
- * Hooks a composite built on the text field uses (md-number-field, md-otp-field, md-search): the source composes an
- * md-text-field and listens to its input, keydown, focus and blur events inside its own shadow root.
+ * Hooks a composite built on the text field uses (awc-number-field, awc-otp-field, awc-search): the source composes an
+ * awc-text-field and listens to its input, keydown, focus and blur events inside its own shadow root.
  */
 internal class AWCFieldHooks(
     /** A user edit before any event (previous text, new text): false keeps the previous text and fires nothing. */
@@ -463,12 +463,12 @@ internal class AWCFieldHooks(
     /** The inner field's events stay inside the composite (they never reach app listeners). */
     val event:((String,AWCValue)->Unit)?=null,
     /** Backspace / Delete / ArrowLeft / ArrowRight reach [key] before the text system (unhandled keys keep their own editing):
-     *  md-autocomplete / md-multi-select remove the last chip on Backspace in an empty input. */
+     *  awc-autocomplete / awc-multi-select remove the last chip on Backspace in an empty input. */
     val editingKeys:Boolean=false,
     /** Space and printable characters typed into a read-only input reach [key] (the character, " " for Space): Chrome still
-     *  dispatches keydown in a readonly input (md-select / md-multi-select open on Space). */
+     *  dispatches keydown in a readonly input (awc-select / awc-multi-select open on Space). */
     val readOnlyKeys:Boolean=false,
-    /** role="combobox": the expand / collapse accessibility actions (aria-expanded toggled by the composite; md-autocomplete). */
+    /** role="combobox": the expand / collapse accessibility actions (aria-expanded toggled by the composite; awc-autocomplete). */
     val expand:((Boolean)->Unit)?=null,
 )
 
@@ -497,7 +497,7 @@ internal fun NativeTextField(p:Props,onEvent:EventSink,controlEvent:EventSink,sl
     val context=androidx.compose.ui.platform.LocalContext.current
     fun emit(name:String,detail:AWCValue) {
         if(hooks!=null) { hooks.event?.invoke(name,detail);return }
-        dispatchNativeAction(AWCActionEvent(name,"md-text-field",(detail as? Map<*,*>)?.entries?.associate { it.key.toString() to it.value } ?: emptyMap(),cancelable=false,targetID=target?.id ?: targetID,rawDetail=detail),
+        dispatchNativeAction(AWCActionEvent(name,"awc-text-field",(detail as? Map<*,*>)?.entries?.associate { it.key.toString() to it.value } ?: emptyMap(),cancelable=false,targetID=target?.id ?: targetID,rawDetail=detail),
             actions,target?.listeners?.invoke().orEmpty())
         emitControl(name,detail)
     }
@@ -551,7 +551,7 @@ internal fun NativeTextField(p:Props,onEvent:EventSink,controlEvent:EventSink,sl
     // app declares and requests RECORD_AUDIO; without it the recognizer reports an error and listening ends.
     fun toggleSpeech() {
         rt.speech?.let { it.stopListening();return }
-        if(!android.speech.SpeechRecognizer.isRecognitionAvailable(context)) { android.util.Log.w("AWC","md-text-field: speech recognition is not available on this device.");return }
+        if(!android.speech.SpeechRecognizer.isRecognitionAvailable(context)) { android.util.Log.w("AWC","awc-text-field: speech recognition is not available on this device.");return }
         val rec=android.speech.SpeechRecognizer.createSpeechRecognizer(context)
         val base=value;var final="";val sep=if(base.isNotEmpty() && !base.endsWith(" ")) " " else ""
         fun write(v:String) { setValue(v);rt.field.value=TextFieldValue(v,TextRange(v.length)) }
@@ -562,7 +562,7 @@ internal fun NativeTextField(p:Props,onEvent:EventSink,controlEvent:EventSink,sl
             override fun onPartialResults(b:android.os.Bundle?) { val t=b?.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull() ?: return
                 if(rt.speech!==rec) return;write(base+sep+final+t);emit("mdInput",value);emit("mdSpeechResult",mapOf("transcript" to final+t,"listening" to true)) }
             override fun onResults(b:android.os.Bundle?) { final+=b?.getStringArrayList(android.speech.SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull() ?: "";end() }
-            override fun onError(error:Int) { if(error!=android.speech.SpeechRecognizer.ERROR_CLIENT) android.util.Log.w("AWC","md-text-field: speech recognition error $error");end() }
+            override fun onError(error:Int) { if(error!=android.speech.SpeechRecognizer.ERROR_CLIENT) android.util.Log.w("AWC","awc-text-field: speech recognition error $error");end() }
             override fun onReadyForSpeech(p:android.os.Bundle?) {}
             override fun onBeginningOfSpeech() {}
             override fun onRmsChanged(v:Float) {}
@@ -714,7 +714,7 @@ internal fun NativeTextField(p:Props,onEvent:EventSink,controlEvent:EventSink,sl
                                 .onPreviewKeyEvent { e-> if(e.type!=KeyEventType.KeyDown) false else when(e.key) { Key.Escape -> command("Escape"); Key.Enter,Key.NumPadEnter -> if(multi) false else command("Enter")
                                     Key.DirectionUp,Key.DirectionDown,Key.MoveHome,Key.MoveEnd -> if(hooks?.key==null || e.isCtrlPressed || e.isMetaPressed || rt.field.value.composition!=null) false
                                         else command((if(e.isShiftPressed) "Shift+" else "")+(if(e.isAltPressed) "Alt+" else "")+when(e.key) { Key.DirectionUp->"ArrowUp";Key.DirectionDown->"ArrowDown";Key.MoveHome->"Home";else->"End" })
-                                    // Tab / Shift+Tab reach a composite's key hook (md-autocomplete commits / closes on Tab), as on SwiftUI.
+                                    // Tab / Shift+Tab reach a composite's key hook (awc-autocomplete commits / closes on Tab), as on SwiftUI.
                                     Key.Tab -> if(hooks?.key==null || rt.field.value.composition!=null) false else command(if(e.isShiftPressed) "Shift+Tab" else "Tab")
                                     Key.Backspace,Key.Delete,Key.DirectionLeft,Key.DirectionRight -> if(hooks?.editingKeys!=true || e.isCtrlPressed || e.isMetaPressed || rt.field.value.composition!=null) false
                                         else command(when(e.key) { Key.Backspace->"Backspace";Key.Delete->"Delete";Key.DirectionLeft->"ArrowLeft";else->"ArrowRight" })
@@ -824,7 +824,7 @@ internal val LocalAWCTextFieldInspector=staticCompositionLocalOf<((Map<String,Ma
 /** A measured part (collector bounds) plus its values for AWCTextFieldInspectionScope. */
 @Composable internal fun Modifier.fieldPart(inspection:AWCInspectionContext?,part:String,values:MutableMap<String,Map<String,Any?>>,v:Map<String,Any?>,allowZeroSize:Boolean=false):Modifier {
     values[part]=v
-    return inspectAWCNode(inspection,part,if(part.isEmpty()) "md-text-field" else part,allowZeroSize=allowZeroSize)
+    return inspectAWCNode(inspection,part,if(part.isEmpty()) "awc-text-field" else part,allowZeroSize=allowZeroSize)
 }
 
 /** `.md-text-field__chips`: inline-flex, `gap` (4, or `::part(chips)`): one clipped line filling the row, or with `chips-wrap` rows `gap` apart. */
@@ -832,7 +832,7 @@ internal val LocalAWCTextFieldInspector=staticCompositionLocalOf<((Map<String,Ma
     val g=gap.dp.roundToPx()
     // One clipped line filling the row (flex 1 1 auto), or chips-wrap rows at the row's width (the row puts the input beside or below).
     val maxW=if(!cons.hasBoundedWidth) Int.MAX_VALUE else cons.maxWidth
-    // A child wider than the box (a composite's own wrapping chip container, md-multi-select) lays out at the box's width.
+    // A child wider than the box (a composite's own wrapping chip container, awc-multi-select) lays out at the box's width.
     val ps=ms.map { if(wrap && maxW<Int.MAX_VALUE && it.maxIntrinsicWidth(Constraints.Infinity)>maxW) it.measure(Constraints(maxWidth=maxW)) else it.measure(Constraints()) }
     var x=0;var y=0;var rowH=0;var w=0;val pos=ArrayList<IntArray>()
     for(p in ps) { if(wrap && x>0 && x+g+p.width>maxW) { y+=rowH+g;x=0;rowH=0 }
@@ -846,7 +846,7 @@ internal val LocalAWCTextFieldInspector=staticCompositionLocalOf<((Map<String,Ma
  * chips on one line the chips box fills the row (flex 1 1 auto) and the input takes none of it (flex 0 1 0), as the source's single-line
  * chips own the row. With `chips-wrap` it is a wrapping flex row (gap 4, row-gap 6): the chips box at its max-content width (the whole
  * line once wider, its chips wrapping inside) and the input (flex 1 0 40px) beside it when 40 dp fit, otherwise on the next line at
- * the full width; the field grows with its chips (md-multi-select's inline wrap). One layout throughout, so chips arriving or leaving
+ * the full width; the field grows with its chips (awc-multi-select's inline wrap). One layout throughout, so chips arriving or leaving
  * never recreate the input.
  */
 @Composable private fun FieldInputRow(wrap:Boolean,hasChips:Boolean,top:Boolean,chips:@Composable ()->Unit,modifier:Modifier,input:@Composable ()->Unit)=

@@ -8,10 +8,10 @@
  *    the React default (collapsed) rather than fighting it: the rail's labels
  *    cost 140px of the width a twelve-column holdings table wants.
  *
- * 2. THE FAB. `md-fab` has no `href` prop and its `mdClick` has no veto hook,
+ * 2. THE FAB. `awc-fab` has no `href` prop and its `mdClick` has no veto hook,
  *    so the build stamps the target on `data-fab-href` and this listens and
  *    navigates — a full page load, which is this build's routing. With
- *    JavaScript off the FAB is inert, which is honest: it is an md-* element
+ *    JavaScript off the FAB is inert, which is honest: it is an awc-* element
  *    and renders nothing without the runtime anyway.
  *
  * Both are idempotent via `data-bound`, the house rule for every enhancement
@@ -29,7 +29,7 @@ export function enhanceShell(root = document) {
     });
   }
 
-  const fab = root.querySelector('md-fab[data-fab-href]');
+  const fab = root.querySelector('awc-fab[data-fab-href]');
   if (fab && !fab.hasAttribute('data-bound')) {
     fab.setAttribute('data-bound', '');
     fab.addEventListener('mdClick', () => {

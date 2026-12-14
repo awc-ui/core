@@ -4,10 +4,10 @@ import type { LibraryOptions } from "./library";
 import type { ReconcileKind } from "./reconcile";
 
 const charts = {
-  "md-area-chart": { shape: "category", activation: "mdAxisClick" },
-  "md-bar-chart": { shape: "category", activation: "mdBarClick" },
-  "md-line-chart": { shape: "line", activation: "mdAxisClick" },
-  "md-pie-chart": { shape: "pie", activation: "mdSliceClick" },
+  "awc-area-chart": { shape: "category", activation: "mdAxisClick" },
+  "awc-bar-chart": { shape: "category", activation: "mdBarClick" },
+  "awc-line-chart": { shape: "line", activation: "mdAxisClick" },
+  "awc-pie-chart": { shape: "pie", activation: "mdSliceClick" },
 } as const;
 
 export function createDataChartLibrary(options: LibraryOptions, kind: ReconcileKind) {

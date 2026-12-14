@@ -2,7 +2,7 @@
 #nullable enable
 namespace Awc.Blazor.Components;
 
-/// <summary><c>md-organization-chart</c> — Material Design 3 Expressive organization chart.</summary>
+/// <summary><c>awc-organization-chart</c> — Material Design 3 Expressive organization chart.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// <para>The following Core members remain deferred:</para>
@@ -66,7 +66,7 @@ public sealed partial class MdOrganizationChart : global::Awc.Blazor.Components.
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-organization-chart";
+    internal override string InteractiveOnlyTag => "awc-organization-chart";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -101,7 +101,7 @@ public sealed partial class MdOrganizationChart : global::Awc.Blazor.Components.
     };
 }
 
-/// <summary>The values Core accepts for the property <c>orientation</c> of <c>md-organization-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>orientation</c> of <c>awc-organization-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -114,7 +114,7 @@ public enum MdOrganizationChartOrientation
     Vertical,
 }
 
-/// <summary>The values Core accepts for the property <c>selectionMode</c> of <c>md-organization-chart</c>.</summary>
+/// <summary>The values Core accepts for the property <c>selectionMode</c> of <c>awc-organization-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -130,7 +130,7 @@ public enum MdOrganizationChartSelectionMode
     Single,
 }
 
-/// <summary>The detail of the Core event <c>mdNodeToggle</c> of <c>md-organization-chart</c>.</summary>
+/// <summary>The detail of the Core event <c>mdNodeToggle</c> of <c>awc-organization-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -143,7 +143,7 @@ public sealed class MdOrganizationChartNodeToggleEventArgs : global::System.Even
     public required bool Expanded { get; init; }
 }
 
-/// <summary>The detail of the Core event <c>mdSelectionChange</c> of <c>md-organization-chart</c>.</summary>
+/// <summary>The detail of the Core event <c>mdSelectionChange</c> of <c>awc-organization-chart</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

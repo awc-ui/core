@@ -98,16 +98,16 @@ function emit(type, value, at, state) {
 
 /** Return a C# expression for an updated non-chart public DTO, null otherwise. */
 export function blazorTypedComplexValue(tag, parameter, input) {
-  const target = tag === 'md-select' || tag === 'md-autocomplete' ? parameter === 'Options' ? 'options' : null
-    : tag === 'md-organization-chart' ? parameter === 'Nodes' ? 'nodes' : null
-    : tag === 'md-breadcrumbs' ? parameter === 'Items' ? 'breadcrumbs' : null
-    : tag === 'md-table' || tag === 'md-table-container' ? parameter === 'Data' ? 'table-data' : parameter === 'Table' ? 'table-settings' : null
+  const target = tag === 'awc-select' || tag === 'awc-autocomplete' ? parameter === 'Options' ? 'options' : null
+    : tag === 'awc-organization-chart' ? parameter === 'Nodes' ? 'nodes' : null
+    : tag === 'awc-breadcrumbs' ? parameter === 'Items' ? 'breadcrumbs' : null
+    : tag === 'awc-table' || tag === 'awc-table-container' ? parameter === 'Data' ? 'table-data' : parameter === 'Table' ? 'table-settings' : null
     : null;
   if (!target) return null;
   let value = input;
   try {
     if (target === 'options' || target === 'nodes' || target === 'breadcrumbs') value = parseCollection(value, `${tag}.${parameter}`);
-    const type = target === 'options' ? `${tag === 'md-select' ? 'IReadOnlyList<MdSelectOptionData<string>>?' : 'IReadOnlyList<MdSelectOptionData<string>>'}`
+    const type = target === 'options' ? `${tag === 'awc-select' ? 'IReadOnlyList<MdSelectOptionData<string>>?' : 'IReadOnlyList<MdSelectOptionData<string>>'}`
       : target === 'nodes' ? 'IReadOnlyList<MdOrganizationChartNode>'
       : target === 'breadcrumbs' ? 'IReadOnlyList<MdBreadcrumbItemData>?'
       : target === 'table-data' ? 'MdTableData?' : 'MdTableSettings';

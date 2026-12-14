@@ -70,7 +70,7 @@ function sources(dir) {
  * resulting message has never once pointed at the comment that caused it.
  *
  * Comments outside a template (`/** … *\/` on a function) are unaffected and
- * are where prose about `md-chip` belongs; the scan only looks between
+ * are where prose about `awc-chip` belongs; the scan only looks between
  * `<!--` and `-->`.
  */
 function checkSource(path) {

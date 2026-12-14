@@ -92,7 +92,7 @@ test('real worker negotiates Core and renders independent typed controls over st
   assert.equal(second.id, 4);
   assert.equal(second.outcome, 'host');
   assert.doesNotMatch(second.html, /First|Ada/);
-  const host = /<md-text-field[^>]*>/.exec(second.html)?.[0];
+  const host = /<awc-text-field[^>]*>/.exec(second.html)?.[0];
   assert.match(host, /required="true"/);
   assert.match(host, /variant="outlined"/);
   assert.doesNotMatch(host, /\bdisabled\b/);
@@ -113,7 +113,7 @@ test('real worker negotiates Core and renders independent typed controls over st
     const result = await renderCheckbox(id, stateProps);
     assert.equal(result.outcome, 'host');
     const [checkboxHost, label] = parseFragment(result.html).childNodes.filter(node => node.tagName);
-    assert.equal(checkboxHost.tagName, 'md-checkbox');
+    assert.equal(checkboxHost.tagName, 'awc-checkbox');
     assert.equal(attr(checkboxHost, 'data-awc-browser-pending'), '');
     assert.equal(attr(checkboxHost, 'role'), undefined);
     assert.equal(attr(checkboxHost, 'tabindex'), undefined);
@@ -164,13 +164,13 @@ test('real worker negotiates Core and renders independent typed controls over st
   const selection = await renderSelect(10, select);
   assert.equal(selection.outcome, 'host');
   const [selectHost] = parseFragment(selection.html).childNodes.filter(node => node.tagName);
-  assert.equal(selectHost.tagName, 'md-select');
+  assert.equal(selectHost.tagName, 'awc-select');
   assert.equal(attr(selectHost, 'value'), option.value);
   for (const name of ['options', 'children', 'aria-haspopup']) assert.equal(attr(selectHost, name), undefined);
   assert.equal(attr(selectHost, 'data-awc-browser-pending'), '');
   const selectShadow = selectHost.childNodes.find(node => node.tagName === 'template');
   assert.equal(attr(selectShadow, 'shadowrootmode'), 'open');
-  const trigger = selectShadow.content.childNodes.find(node => node.tagName === 'md-text-field');
+  const trigger = selectShadow.content.childNodes.find(node => node.tagName === 'awc-text-field');
   const triggerShadow = trigger.childNodes.find(node => node.tagName === 'template');
   function findInput(node) {
     if (node.tagName === 'input') return node;
@@ -183,7 +183,7 @@ test('real worker negotiates Core and renders independent typed controls over st
   const selectReadout = selectHost.childNodes.find(node => node.tagName === 'span');
   assert.equal(attr(selectReadout, 'data-awc-placeholder-density'), '-2');
   assert.equal(selectReadout.childNodes.find(node => node.tagName === 'span' && attr(node, 'data-awc-placeholder-value') === '').childNodes[0].value, option.label);
-  const options = selectHost.childNodes.filter(node => node.tagName === 'md-select-option');
+  const options = selectHost.childNodes.filter(node => node.tagName === 'awc-select-option');
   assert.deepEqual(options.map(node => attr(node, 'data-awc-child-key')), [option.key, 'other']);
   assert.deepEqual(options.map(node => attr(node, 'value')), [option.value, 'a']);
   assert.equal(attr(options[0], 'icon-color'), 'primary');
@@ -200,7 +200,7 @@ test('real worker negotiates Core and renders independent typed controls over st
   }));
   const maximal = await renderSelect(11, { ...select, children: smallOptions });
   assert.equal(maximal.outcome, 'host');
-  assert.equal(maximal.html.match(/<md-select-option\b/g).length, 100);
+  assert.equal(maximal.html.match(/<awc-select-option\b/g).length, 100);
   const invalidSelects = [
     { ...select, options: [] },
     { ...select, open: true },
@@ -228,7 +228,7 @@ test('real worker negotiates Core and renders independent typed controls over st
   const buttonReply = await next();
   assert.equal(buttonReply.outcome, 'host');
   const [buttonHost] = parseFragment(buttonReply.html).childNodes.filter(node => node.tagName);
-  assert.equal(buttonHost.tagName, 'md-button');
+  assert.equal(buttonHost.tagName, 'awc-button');
   assert.equal(attr(buttonHost, 'data-awc-browser-pending'), '');
   assert.equal(attr(buttonHost, 'role'), undefined);
   assert.equal(attr(buttonHost, 'tabindex'), undefined);
@@ -240,7 +240,7 @@ test('real worker negotiates Core and renders independent typed controls over st
   }));
   assert.deepEqual(await next(), { type: 'result', id: 16, outcome: 'malformed' });
 
-  const catalog = { kind: 'catalog', props: { tag: 'md-card', snapshot: {
+  const catalog = { kind: 'catalog', props: { tag: 'awc-card', snapshot: {
     presentation: { properties: { variant: 'outlined' }, slots: { '': 'Catalog <content>' } },
     value: null, children: [],
   } } };
@@ -254,7 +254,7 @@ test('real worker negotiates Core and renders independent typed controls over st
   assert.deepEqual(await next(), { type: 'result', id: 18, outcome: 'malformed' });
 
   for (const [key, name, memberName] of [['radio', 'receipt', 'receipt'], ['one', 'choice', '']]) {
-    const radio = { kind: 'catalog', props: { tag: 'md-radio', snapshot: {
+    const radio = { kind: 'catalog', props: { tag: 'awc-radio', snapshot: {
       presentation: { name, selected: key }, value: null,
       children: [{ key, data: { instance: 'a'.repeat(32), name: memberName, value: '', density: 0,
         required: false, disabled: false, softDisabled: false, valueMissingLabel: '', attributes: {} } }],
@@ -263,7 +263,7 @@ test('real worker negotiates Core and renders independent typed controls over st
     const reply = await next();
     assert.equal(reply.outcome, 'host');
     assert.match(reply.html, /<template shadowrootmode="open"/);
-    const host = parseFragment(reply.html).childNodes.find(node => node.tagName === 'md-radio');
+    const host = parseFragment(reply.html).childNodes.find(node => node.tagName === 'awc-radio');
     assert.equal(attr(host, 'name'), name);
     assert.equal(attr(host, 'data-awc-child-key'), key);
     assert.equal(attr(host, 'aria-checked'), 'true');

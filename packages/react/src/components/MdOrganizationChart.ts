@@ -10,23 +10,23 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdOrganizationChartCustomEvent, OrgChartSelectionChangeDetail, OrgChartToggleDetail } from "@awc-ui/core";
+import type { AwcOrganizationChartCustomEvent, OrgChartSelectionChangeDetail, OrgChartToggleDetail } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdOrganizationChart as MdOrganizationChartElement, defineCustomElement as defineMdOrganizationChart } from "@awc-ui/core/dist/components/md-organization-chart.js";
+import { AwcOrganizationChart as AwcOrganizationChartElement, defineCustomElement as defineAwcOrganizationChart } from "@awc-ui/core/dist/components/awc-organization-chart.js";
 
 export type MdOrganizationChartEvents = {
-    onMdSelectionChange: EventName<MdOrganizationChartCustomEvent<OrgChartSelectionChangeDetail>>,
-    onMdNodeToggle: EventName<MdOrganizationChartCustomEvent<OrgChartToggleDetail>>
+    onMdSelectionChange: EventName<AwcOrganizationChartCustomEvent<OrgChartSelectionChangeDetail>>,
+    onMdNodeToggle: EventName<AwcOrganizationChartCustomEvent<OrgChartToggleDetail>>
 };
 
-export const MdOrganizationChart: StencilReactComponent<MdOrganizationChartElement, MdOrganizationChartEvents, Components.MdOrganizationChart> = /*@__PURE__*/ createComponent<MdOrganizationChartElement, MdOrganizationChartEvents, Components.MdOrganizationChart>({
-    tagName: 'md-organization-chart',
-    elementClass: MdOrganizationChartElement,
+export const MdOrganizationChart: StencilReactComponent<AwcOrganizationChartElement, MdOrganizationChartEvents, Components.AwcOrganizationChart> = /*@__PURE__*/ createComponent<AwcOrganizationChartElement, MdOrganizationChartEvents, Components.AwcOrganizationChart>({
+    tagName: 'awc-organization-chart',
+    elementClass: AwcOrganizationChartElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
         onMdSelectionChange: 'mdSelectionChange',
         onMdNodeToggle: 'mdNodeToggle'
     } as MdOrganizationChartEvents,
-    defineCustomElement: defineMdOrganizationChart
+    defineCustomElement: defineAwcOrganizationChart
 });

@@ -52,7 +52,7 @@ navigation; here every document simply contains the whole frame, with
 `active-index` baked in from the route and every destination a real localized
 `href` — a nav click is a page load, so nothing intercepts anything. The two
 behaviours a static document cannot carry (the rail's expand toggle, the FAB —
-`md-fab` has no `href` prop) are progressive enhancements in
+`awc-fab` has no `href` prop) are progressive enhancements in
 `src/client/shell.mjs`.
 
 **JavaScript only adds behaviour.** The client bundle carries the dock, the

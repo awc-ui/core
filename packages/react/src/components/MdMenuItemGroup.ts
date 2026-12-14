@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdMenuItemGroup as MdMenuItemGroupElement, defineCustomElement as defineMdMenuItemGroup } from "@awc-ui/core/dist/components/md-menu-item-group.js";
+import { AwcMenuItemGroup as AwcMenuItemGroupElement, defineCustomElement as defineAwcMenuItemGroup } from "@awc-ui/core/dist/components/awc-menu-item-group.js";
 
 export type MdMenuItemGroupEvents = NonNullable<unknown>;
 
-export const MdMenuItemGroup: StencilReactComponent<MdMenuItemGroupElement, MdMenuItemGroupEvents, Components.MdMenuItemGroup> = /*@__PURE__*/ createComponent<MdMenuItemGroupElement, MdMenuItemGroupEvents, Components.MdMenuItemGroup>({
-    tagName: 'md-menu-item-group',
-    elementClass: MdMenuItemGroupElement,
+export const MdMenuItemGroup: StencilReactComponent<AwcMenuItemGroupElement, MdMenuItemGroupEvents, Components.AwcMenuItemGroup> = /*@__PURE__*/ createComponent<AwcMenuItemGroupElement, MdMenuItemGroupEvents, Components.AwcMenuItemGroup>({
+    tagName: 'awc-menu-item-group',
+    elementClass: AwcMenuItemGroupElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdMenuItemGroupEvents,
-    defineCustomElement: defineMdMenuItemGroup
+    defineCustomElement: defineAwcMenuItemGroup
 });

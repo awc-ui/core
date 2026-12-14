@@ -26,17 +26,17 @@ function checkSchema(value, validate, label) {
 
 function retainedSsrHosts(identity) {
   return Array.isArray(identity) && identity.length === 4 &&
-    ['md-button', 'md-checkbox', 'md-select', 'md-text-field'].every(tag =>
+    ['awc-button', 'awc-checkbox', 'awc-select', 'awc-text-field'].every(tag =>
       identity.some(host => host?.tag === tag && host.captured === true && host.same === true));
 }
 
 function retainedAcrossFullNavigation(fullNavigation, renderers) {
   if (!Array.isArray(fullNavigation) || fullNavigation.length !== 2) return false;
-  const tags = ['md-button', 'md-checkbox', 'md-select', 'md-text-field'];
+  const tags = ['awc-button', 'awc-checkbox', 'awc-select', 'awc-text-field'];
   return fullNavigation.every((leg, visit) => leg?.newDocument === true && renderers.includes(leg.runtime) &&
     Array.isArray(leg.retained) && leg.retained.length === tags.length + visit &&
     leg.retained.every(host => host?.same === true && host.shadowRetained === true) &&
-    tags.every(tag => leg.retained.filter(host => host.tag === tag).length === (tag === 'md-checkbox' ? 1 + visit : 1)));
+    tags.every(tag => leg.retained.filter(host => host.tag === tag).length === (tag === 'awc-checkbox' ? 1 + visit : 1)));
 }
 
 function localizedBinding(phase, culture) {
@@ -177,7 +177,7 @@ export function joinConsumerReports(matrix, reports, ciRun, ssrReports = new Map
               (browserCsp || phase.autoVisit === row.autoVisit)) &&
             (phaseName !== 'culture' || localizedBinding(phase, row.culture)) &&
             (!browserCsp || phase.csp?.violations?.length === 0 &&
-              ['md-text-field', 'md-checkbox', 'md-select', 'md-button'].every(tag =>
+              ['awc-text-field', 'awc-checkbox', 'awc-select', 'awc-button'].every(tag =>
                 phase.csp.controlStyles?.[tag]?.constructable > 0 && phase.csp.controlStyles[tag].inline === 0)))
           .map(phase => ({ phase, passed: report.status === 'passed' && phase.status === 'passed' })));
 

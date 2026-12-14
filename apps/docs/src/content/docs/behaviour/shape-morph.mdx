@@ -23,13 +23,13 @@ still presses, still ripples, still shows its state layer.
 <ComponentDemo
   html={`<div style="display:flex;gap:12px;align-items:center;margin-block-end:16px;">
   <span style="width:5rem;opacity:.7;font-size:.8rem;">on</span>
-  <md-button variant="filled">Press and hold</md-button>
-  <md-button variant="tonal" toggle>Toggle</md-button>
+  <awc-button variant="filled">Press and hold</awc-button>
+  <awc-button variant="tonal" toggle>Toggle</awc-button>
 </div>
 <div data-shape-morph="off" style="display:flex;gap:12px;align-items:center;">
   <span style="width:5rem;opacity:.7;font-size:.8rem;">off</span>
-  <md-button variant="filled">Press and hold</md-button>
-  <md-button variant="tonal" toggle>Toggle</md-button>
+  <awc-button variant="filled">Press and hold</awc-button>
+  <awc-button variant="tonal" toggle>Toggle</awc-button>
 </div>`}
   label="Shape morph on vs off — press and hold, then try the toggles"
 />
@@ -43,10 +43,10 @@ reversible at any level.
 ```html
 <html data-shape-morph="off">
   <section data-shape-morph="on">
-    <md-button variant="filled">Morphs</md-button>
+    <awc-button variant="filled">Morphs</awc-button>
   </section>
 
-  <md-button variant="filled" shape-morph="on">Also morphs</md-button>
+  <awc-button variant="filled" shape-morph="on">Also morphs</awc-button>
 </html>
 ```
 
@@ -76,8 +76,8 @@ it avoids `:host-context()`, which Firefox does not implement.
 Only **7** components have shape-morph behaviour; the attribute is a no-op
 everywhere else:
 
-`md-button` · `md-icon-button` · `md-fab` · `md-fab-menu` ·
-`md-segmented-button` · `md-split-button` · `md-card`
+`awc-button` · `awc-icon-button` · `awc-fab` · `awc-fab-menu` ·
+`awc-segmented-button` · `awc-split-button` · `awc-card`
 
 Two distinct triggers:
 

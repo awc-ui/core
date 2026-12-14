@@ -17,18 +17,18 @@ four-colour cycle.
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 360px; display: flex; flex-direction: column; gap: 24px;">
-  <md-progress-indicator value="60" label="Uploading"></md-progress-indicator>
-  <md-progress-indicator indeterminate label="Loading"></md-progress-indicator>
+  <awc-progress-indicator value="60" label="Uploading"></awc-progress-indicator>
+  <awc-progress-indicator indeterminate label="Loading"></awc-progress-indicator>
 </div>
-<md-progress-indicator variant="circular" value="60" label="Uploading"></md-progress-indicator>
-<md-progress-indicator variant="circular" indeterminate label="Loading"></md-progress-indicator>`}
+<awc-progress-indicator variant="circular" value="60" label="Uploading"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" indeterminate label="Loading"></awc-progress-indicator>`}
   label="Live preview"
   storyId="communication-progress-indicator--playground"
 />
 
 ## Install
 
-<ComponentSetup tag="md-progress-indicator" example="" />
+<ComponentSetup tag="awc-progress-indicator" example="" />
 
 ## When to use
 
@@ -43,12 +43,12 @@ four-colour cycle.
 
 | Situation | Use instead |
 |---|---|
-| Loading structured content whose shape you know | [`md-skeleton`](/components/skeleton/) |
-| A page-level refresh / brand loading moment | [`md-loading-indicator`](/components/loading-indicator/) |
-| A button working after a click | [`md-button`](/components/button/) with `loading` |
+| Loading structured content whose shape you know | [`awc-skeleton`](/components/skeleton/) |
+| A page-level refresh / brand loading moment | [`awc-loading-indicator`](/components/loading-indicator/) |
+| A button working after a click | [`awc-button`](/components/button/) with `loading` |
 | Per-item progress inside a group | Nothing — M3: show the group total instead |
-| A rating or score | [`md-rating`](/components/rating/) |
-| A value the user sets | [`md-slider`](/components/slider/) |
+| A rating or score | [`awc-rating`](/components/rating/) |
+| A value the user sets | [`awc-slider`](/components/slider/) |
 
 ## Variants
 
@@ -62,11 +62,11 @@ container's inline size; `circular` is a fixed-size ring.
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 360px; display: flex; flex-direction: column; gap: 20px;">
-  <md-progress-indicator value="60" label="Linear determinate"></md-progress-indicator>
-  <md-progress-indicator indeterminate label="Linear indeterminate"></md-progress-indicator>
+  <awc-progress-indicator value="60" label="Linear determinate"></awc-progress-indicator>
+  <awc-progress-indicator indeterminate label="Linear indeterminate"></awc-progress-indicator>
 </div>
-<md-progress-indicator variant="circular" value="60" label="Circular determinate"></md-progress-indicator>
-<md-progress-indicator variant="circular" indeterminate label="Circular indeterminate"></md-progress-indicator>`}
+<awc-progress-indicator variant="circular" value="60" label="Circular determinate"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" indeterminate label="Circular indeterminate"></awc-progress-indicator>`}
   label="Linear and circular, determinate and indeterminate"
   storyId="communication-progress-indicator--all-variants"
 />
@@ -84,22 +84,22 @@ rounding drift.
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 360px; display: flex; flex-direction: column; gap: 20px;">
-  <md-progress-indicator value="0" label="0 percent"></md-progress-indicator>
-  <md-progress-indicator value="25" label="25 percent"></md-progress-indicator>
-  <md-progress-indicator value="50" label="50 percent"></md-progress-indicator>
-  <md-progress-indicator value="75" label="75 percent"></md-progress-indicator>
-  <md-progress-indicator value="100" label="100 percent"></md-progress-indicator>
+  <awc-progress-indicator value="0" label="0 percent"></awc-progress-indicator>
+  <awc-progress-indicator value="25" label="25 percent"></awc-progress-indicator>
+  <awc-progress-indicator value="50" label="50 percent"></awc-progress-indicator>
+  <awc-progress-indicator value="75" label="75 percent"></awc-progress-indicator>
+  <awc-progress-indicator value="100" label="100 percent"></awc-progress-indicator>
 </div>`}
   label="Linear determinate — 0 / 25 / 50 / 75 / 100"
   storyId="communication-progress-indicator--linear-determinate"
 />
 
 <ComponentDemo
-  html={`<md-progress-indicator variant="circular" value="0" label="0 percent"></md-progress-indicator>
-<md-progress-indicator variant="circular" value="25" label="25 percent"></md-progress-indicator>
-<md-progress-indicator variant="circular" value="50" label="50 percent"></md-progress-indicator>
-<md-progress-indicator variant="circular" value="75" label="75 percent"></md-progress-indicator>
-<md-progress-indicator variant="circular" value="100" label="100 percent"></md-progress-indicator>`}
+  html={`<awc-progress-indicator variant="circular" value="0" label="0 percent"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" value="25" label="25 percent"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" value="50" label="50 percent"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" value="75" label="75 percent"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" value="100" label="100 percent"></awc-progress-indicator>`}
   label="Circular determinate — 0 / 25 / 50 / 75 / 100"
   storyId="communication-progress-indicator--circular-determinate"
 />
@@ -119,9 +119,9 @@ clear `indeterminate` first, then set `max` and `value`.
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 360px;">
-  <md-progress-indicator indeterminate label="Loading"></md-progress-indicator>
+  <awc-progress-indicator indeterminate label="Loading"></awc-progress-indicator>
 </div>
-<md-progress-indicator variant="circular" indeterminate label="Loading"></md-progress-indicator>`}
+<awc-progress-indicator variant="circular" indeterminate label="Loading"></awc-progress-indicator>`}
   label="Indeterminate — linear and circular"
   storyId="communication-progress-indicator--linear-indeterminate"
 />
@@ -134,20 +134,20 @@ circular indicator scale it with `size` (a good rule of thumb is
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 360px; display: flex; flex-direction: column; gap: 20px;">
-  <md-progress-indicator value="60" thickness="2" label="thickness 2"></md-progress-indicator>
-  <md-progress-indicator value="60" thickness="4" label="thickness 4"></md-progress-indicator>
-  <md-progress-indicator value="60" thickness="8" label="thickness 8"></md-progress-indicator>
-  <md-progress-indicator value="60" thickness="12" label="thickness 12"></md-progress-indicator>
+  <awc-progress-indicator value="60" thickness="2" label="thickness 2"></awc-progress-indicator>
+  <awc-progress-indicator value="60" thickness="4" label="thickness 4"></awc-progress-indicator>
+  <awc-progress-indicator value="60" thickness="8" label="thickness 8"></awc-progress-indicator>
+  <awc-progress-indicator value="60" thickness="12" label="thickness 12"></awc-progress-indicator>
 </div>`}
   label="Linear thickness — 2 / 4 (default) / 8 / 12"
   storyId="communication-progress-indicator--thickness"
 />
 
 <ComponentDemo
-  html={`<md-progress-indicator variant="circular" value="60" size="48" thickness="2" label="thickness 2"></md-progress-indicator>
-<md-progress-indicator variant="circular" value="60" size="48" thickness="4" label="thickness 4"></md-progress-indicator>
-<md-progress-indicator variant="circular" value="60" size="48" thickness="6" label="thickness 6"></md-progress-indicator>
-<md-progress-indicator variant="circular" value="60" size="48" thickness="8" label="thickness 8"></md-progress-indicator>`}
+  html={`<awc-progress-indicator variant="circular" value="60" size="48" thickness="2" label="thickness 2"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" value="60" size="48" thickness="4" label="thickness 4"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" value="60" size="48" thickness="6" label="thickness 6"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" value="60" size="48" thickness="8" label="thickness 8"></awc-progress-indicator>`}
   label="Circular thickness at size 48"
 />
 
@@ -163,12 +163,12 @@ default" (40px flat, 48px wavy). To hide an indicator, use CSS.
 :::
 
 <ComponentDemo
-  html={`<md-progress-indicator variant="circular" value="60" size="24" thickness="2" label="24px"></md-progress-indicator>
-<md-progress-indicator variant="circular" value="60" size="32" thickness="3" label="32px"></md-progress-indicator>
-<md-progress-indicator variant="circular" value="60" size="40" thickness="4" label="40px"></md-progress-indicator>
-<md-progress-indicator variant="circular" value="60" size="48" thickness="4" label="48px"></md-progress-indicator>
-<md-progress-indicator variant="circular" value="60" size="64" thickness="6" label="64px"></md-progress-indicator>
-<md-progress-indicator variant="circular" value="60" size="96" thickness="10" label="96px"></md-progress-indicator>`}
+  html={`<awc-progress-indicator variant="circular" value="60" size="24" thickness="2" label="24px"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" value="60" size="32" thickness="3" label="32px"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" value="60" size="40" thickness="4" label="40px"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" value="60" size="48" thickness="4" label="48px"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" value="60" size="64" thickness="6" label="64px"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" value="60" size="96" thickness="10" label="96px"></awc-progress-indicator>`}
   label="Circular sizes — 24 / 32 / 40 / 48 / 64 / 96 dp"
   storyId="communication-progress-indicator--circular-sizes"
 />
@@ -181,11 +181,11 @@ slot.
 
 <ComponentDemo
   html={`<div style="position: relative; display: inline-flex; align-items: center; justify-content: center;">
-  <md-progress-indicator variant="circular" value="72" size="64" label="Uploading"></md-progress-indicator>
+  <awc-progress-indicator variant="circular" value="72" size="64" label="Uploading"></awc-progress-indicator>
   <span class="material-symbols-outlined" aria-hidden="true" style="position: absolute; font-size: 24px; color: var(--md-sys-color-primary);">cloud_upload</span>
 </div>
 <div style="position: relative; display: inline-flex; align-items: center; justify-content: center;">
-  <md-progress-indicator variant="circular" value="40" size="64" label="40 percent"></md-progress-indicator>
+  <awc-progress-indicator variant="circular" value="40" size="64" label="40 percent"></awc-progress-indicator>
   <span aria-hidden="true" style="position: absolute; font: 500 14px system-ui, sans-serif; color: var(--md-sys-color-on-surface);">40%</span>
 </div>`}
   label="An icon in the ring"
@@ -209,35 +209,35 @@ line.
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 360px; display: flex; flex-direction: column; gap: 24px;">
-  <md-progress-indicator wave value="60" label="Wave default"></md-progress-indicator>
-  <md-progress-indicator wave value="60" thickness="8" label="Wave thick"></md-progress-indicator>
-  <md-progress-indicator wave value="0" label="Wave at zero"></md-progress-indicator>
-  <md-progress-indicator wave value="6" label="Wave near zero"></md-progress-indicator>
-  <md-progress-indicator wave value="100" label="Wave at 100 percent"></md-progress-indicator>
-  <md-progress-indicator wave indeterminate label="Wave indeterminate"></md-progress-indicator>
-  <md-progress-indicator wave value="50" wave-amplitude="5" wave-length="60" wave-speed="120" label="Wave custom"></md-progress-indicator>
+  <awc-progress-indicator wave value="60" label="Wave default"></awc-progress-indicator>
+  <awc-progress-indicator wave value="60" thickness="8" label="Wave thick"></awc-progress-indicator>
+  <awc-progress-indicator wave value="0" label="Wave at zero"></awc-progress-indicator>
+  <awc-progress-indicator wave value="6" label="Wave near zero"></awc-progress-indicator>
+  <awc-progress-indicator wave value="100" label="Wave at 100 percent"></awc-progress-indicator>
+  <awc-progress-indicator wave indeterminate label="Wave indeterminate"></awc-progress-indicator>
+  <awc-progress-indicator wave value="50" wave-amplitude="5" wave-length="60" wave-speed="120" label="Wave custom"></awc-progress-indicator>
 </div>`}
   label="Wavy linear — default, thick, at 0%, near 0%, at 100%, indeterminate, custom"
   storyId="communication-progress-indicator--wavy-linear"
 />
 
 <ComponentDemo
-  html={`<md-progress-indicator variant="circular" wave value="25" label="25 percent"></md-progress-indicator>
-<md-progress-indicator variant="circular" wave value="50" label="50 percent"></md-progress-indicator>
-<md-progress-indicator variant="circular" wave value="75" label="75 percent"></md-progress-indicator>
-<md-progress-indicator variant="circular" wave value="50" size="72" thickness="6" label="72px"></md-progress-indicator>
-<md-progress-indicator variant="circular" wave indeterminate label="Loading"></md-progress-indicator>`}
+  html={`<awc-progress-indicator variant="circular" wave value="25" label="25 percent"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" wave value="50" label="50 percent"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" wave value="75" label="75 percent"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" wave value="50" size="72" thickness="6" label="72px"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" wave indeterminate label="Loading"></awc-progress-indicator>`}
   label="Wavy circular — determinate, larger, indeterminate"
   storyId="communication-progress-indicator--wavy-circular"
 />
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 360px; display: flex; flex-direction: column; gap: 20px;">
-  <md-progress-indicator value="60" thickness="8" label="Flat"></md-progress-indicator>
-  <md-progress-indicator wave value="60" thickness="8" label="Wavy"></md-progress-indicator>
+  <awc-progress-indicator value="60" thickness="8" label="Flat"></awc-progress-indicator>
+  <awc-progress-indicator wave value="60" thickness="8" label="Wavy"></awc-progress-indicator>
 </div>
-<md-progress-indicator variant="circular" value="60" label="Flat"></md-progress-indicator>
-<md-progress-indicator variant="circular" wave value="60" label="Wavy"></md-progress-indicator>`}
+<awc-progress-indicator variant="circular" value="60" label="Flat"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" wave value="60" label="Wavy"></awc-progress-indicator>`}
   label="Wavy vs flat, same value"
   storyId="communication-progress-indicator--wavy-vs-flat"
 />
@@ -256,8 +256,8 @@ without the attribute.
 :::
 
 <ComponentDemo
-  html={`<md-progress-indicator variant="circular" indeterminate label="Default"></md-progress-indicator>
-<md-progress-indicator variant="circular" indeterminate four-color label="Four colour"></md-progress-indicator>`}
+  html={`<awc-progress-indicator variant="circular" indeterminate label="Default"></awc-progress-indicator>
+<awc-progress-indicator variant="circular" indeterminate four-color label="Four colour"></awc-progress-indicator>`}
   label="Four-colour cycle — the one combination it applies to"
   storyId="communication-progress-indicator--four-color"
 />
@@ -283,14 +283,14 @@ Watch the third indicator below against the other three.
 <ComponentDemo
   html={`<div data-completion style="display: flex; flex-direction: column; gap: 24px; inline-size: 100%; max-inline-size: 420px;">
   <div data-stage style="display: flex; flex-direction: column; gap: 20px;">
-    <md-progress-indicator value="0" thickness="10" label="Linear flat"></md-progress-indicator>
-    <md-progress-indicator value="0" thickness="10" wave label="Linear wave"></md-progress-indicator>
+    <awc-progress-indicator value="0" thickness="10" label="Linear flat"></awc-progress-indicator>
+    <awc-progress-indicator value="0" thickness="10" wave label="Linear wave"></awc-progress-indicator>
     <div style="display: flex; gap: 32px; align-items: center;">
-      <md-progress-indicator variant="circular" value="0" label="Circular flat"></md-progress-indicator>
-      <md-progress-indicator variant="circular" value="0" wave label="Circular wave"></md-progress-indicator>
+      <awc-progress-indicator variant="circular" value="0" label="Circular flat"></awc-progress-indicator>
+      <awc-progress-indicator variant="circular" value="0" wave label="Circular wave"></awc-progress-indicator>
     </div>
   </div>
-  <md-button variant="filled" data-completion-run>Fill and complete</md-button>
+  <awc-button variant="filled" data-completion-run>Fill and complete</awc-button>
 </div>`}
   script={`
     var stage = root.querySelector('[data-stage]');
@@ -304,7 +304,7 @@ Watch the third indicator below against the other three.
       clearInterval(timer);
       // 'complete' never resets itself, so each run starts from fresh nodes.
       stage.innerHTML = tpl;
-      var bars = [].slice.call(stage.querySelectorAll('md-progress-indicator'));
+      var bars = [].slice.call(stage.querySelectorAll('awc-progress-indicator'));
       var v = 0;
       timer = setInterval(function () {
         v = Math.min(100, v + 2);
@@ -318,11 +318,11 @@ Watch the third indicator below against the other three.
 
     runBtn.addEventListener('click', run);
   `}
-  htmlForCode={`<md-progress-indicator value="100" thickness="10" label="Linear flat" complete></md-progress-indicator>
-<md-progress-indicator value="100" thickness="10" wave label="Linear wave" complete></md-progress-indicator>
+  htmlForCode={`<awc-progress-indicator value="100" thickness="10" label="Linear flat" complete></awc-progress-indicator>
+<awc-progress-indicator value="100" thickness="10" wave label="Linear wave" complete></awc-progress-indicator>
 
-<md-progress-indicator variant="circular" value="100" label="Circular flat" complete></md-progress-indicator>
-<md-progress-indicator variant="circular" value="100" wave label="Circular wave" complete></md-progress-indicator>`}
+<awc-progress-indicator variant="circular" value="100" label="Circular flat" complete></awc-progress-indicator>
+<awc-progress-indicator variant="circular" value="100" wave label="Circular wave" complete></awc-progress-indicator>`}
   label="Fill, then close"
   storyId="communication-progress-indicator--completion-animation"
 />
@@ -333,7 +333,7 @@ has fired is a no-op — replaying means new element nodes, which is exactly wha
 the Storybook story's Reset does.
 
 ```html
-<md-progress-indicator id="up" value="0" max="100" label="Uploading"></md-progress-indicator>
+<awc-progress-indicator id="up" value="0" max="100" label="Uploading"></awc-progress-indicator>
 
 <script type="module">
   const up = document.getElementById('up');
@@ -357,9 +357,9 @@ safe to remove the element or swap in a result.
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 20px; inline-size: 100%; max-inline-size: 420px;">
   <div data-ev-stage>
-    <md-progress-indicator value="0" max="12" label="Importing 12 files"></md-progress-indicator>
+    <awc-progress-indicator value="0" max="12" label="Importing 12 files"></awc-progress-indicator>
   </div>
-  <md-button variant="filled" data-ev-run>Run the import</md-button>
+  <awc-button variant="filled" data-ev-run>Run the import</awc-button>
   <output data-ev-log style="display: block; min-block-size: 5.5rem; padding: 12px 14px; border-radius: 12px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); font-family: ui-monospace, monospace; font-size: 0.8125rem; line-height: 1.5; white-space: pre-line;">Press "Run the import".</output>
 </div>`}
   script={`
@@ -382,7 +382,7 @@ safe to remove the element or swap in a result.
       clearInterval(timer);
       lines = [];
       stage.innerHTML = tpl;
-      var bar = stage.querySelector('md-progress-indicator');
+      var bar = stage.querySelector('awc-progress-indicator');
       bar.addEventListener('mdComplete', function () {
         print('mdComplete -> safe to remove the indicator now');
       });
@@ -403,7 +403,7 @@ safe to remove the element or swap in a result.
     runBtn.addEventListener('click', run);
   `}
   label="mdComplete fires after the closing animation, not at value = max"
-  htmlCode={`<md-progress-indicator id="job" value="0" max="12" label="Importing 12 files"></md-progress-indicator>
+  htmlCode={`<awc-progress-indicator id="job" value="0" max="12" label="Importing 12 files"></awc-progress-indicator>
 
 <script type="module">
   const job = document.getElementById('job');
@@ -439,13 +439,13 @@ import { showResult } from './result';
 @Component({
   selector: 'app-import-progress',
   template: \`
-    <md-progress-indicator
+    <awc-progress-indicator
       [attr.value]="done"
       [attr.max]="total"
       [attr.label]="'Importing ' + total + ' files'"
       [attr.complete]="done >= total ? '' : null"
       (mdComplete)="onComplete()"
-    ></md-progress-indicator>
+    ></awc-progress-indicator>
   \`,
 })
 export class ImportProgressComponent {
@@ -465,7 +465,7 @@ function onComplete() {
 </script>
 
 <template>
-  <md-progress-indicator
+  <awc-progress-indicator
     :value="props.done"
     :max="props.total"
     :label="'Importing ' + props.total + ' files'"
@@ -482,7 +482,7 @@ function onComplete() {
   }
 </script>
 
-<md-progress-indicator
+<awc-progress-indicator
   value={done}
   max={total}
   label={'Importing ' + total + ' files'}
@@ -520,17 +520,17 @@ progressing.
   html={`<div style="display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center; inline-size: 100%; max-inline-size: 460px;">
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">named</span>
   <div style="display: flex; align-items: center; gap: 12px;">
-    <md-progress-indicator style="flex: 1 1 auto;" value="42" max="100" label="Uploading invoice.pdf"></md-progress-indicator>
+    <awc-progress-indicator style="flex: 1 1 auto;" value="42" max="100" label="Uploading invoice.pdf"></awc-progress-indicator>
     <span aria-hidden="true" style="font: 500 0.8125rem system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">42%</span>
   </div>
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">unknown</span>
   <div style="display: flex; align-items: center; gap: 12px;">
-    <md-progress-indicator style="flex: 1 1 auto;" indeterminate label="Checking for updates"></md-progress-indicator>
+    <awc-progress-indicator style="flex: 1 1 auto;" indeterminate label="Checking for updates"></awc-progress-indicator>
     <span aria-hidden="true" style="font: 500 0.8125rem system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">—</span>
   </div>
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">unnamed</span>
   <div style="display: flex; align-items: center; gap: 12px;">
-    <md-progress-indicator style="flex: 1 1 auto;" value="42" max="100"></md-progress-indicator>
+    <awc-progress-indicator style="flex: 1 1 auto;" value="42" max="100"></awc-progress-indicator>
     <span aria-hidden="true" style="font: 500 0.8125rem system-ui, sans-serif; color: var(--md-sys-color-on-surface-variant);">42%</span>
   </div>
 </div>`}
@@ -551,7 +551,7 @@ ways. See [RTL](/behaviour/rtl/).
 
 ```html
 <div dir="rtl">
-  <md-progress-indicator value="60" label="Uploading"></md-progress-indicator>
+  <awc-progress-indicator value="60" label="Uploading"></awc-progress-indicator>
 </div>
 ```
 
@@ -559,15 +559,15 @@ ways. See [RTL](/behaviour/rtl/).
   html={`<div style="display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center; inline-size: 100%; max-inline-size: 460px;">
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">ltr</span>
   <div dir="ltr" style="display: flex; flex-direction: column; gap: 14px;">
-    <md-progress-indicator value="60" label="60 percent, ltr"></md-progress-indicator>
-    <md-progress-indicator wave value="60" label="60 percent wavy, ltr"></md-progress-indicator>
-    <md-progress-indicator indeterminate label="Loading, ltr"></md-progress-indicator>
+    <awc-progress-indicator value="60" label="60 percent, ltr"></awc-progress-indicator>
+    <awc-progress-indicator wave value="60" label="60 percent wavy, ltr"></awc-progress-indicator>
+    <awc-progress-indicator indeterminate label="Loading, ltr"></awc-progress-indicator>
   </div>
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">rtl</span>
   <div dir="rtl" style="display: flex; flex-direction: column; gap: 14px;">
-    <md-progress-indicator value="60" label="60 percent, rtl"></md-progress-indicator>
-    <md-progress-indicator wave value="60" label="60 percent wavy, rtl"></md-progress-indicator>
-    <md-progress-indicator indeterminate label="Loading, rtl"></md-progress-indicator>
+    <awc-progress-indicator value="60" label="60 percent, rtl"></awc-progress-indicator>
+    <awc-progress-indicator wave value="60" label="60 percent wavy, rtl"></awc-progress-indicator>
+    <awc-progress-indicator indeterminate label="Loading, rtl"></awc-progress-indicator>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -591,12 +591,12 @@ differ only in that one declaration.
   html={`<div dir="rtl" style="display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center; inline-size: 100%; max-inline-size: 460px;">
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">right</span>
   <div style="position: relative;">
-    <md-progress-indicator value="60" thickness="10" label="60 percent, marker pinned right"></md-progress-indicator>
+    <awc-progress-indicator value="60" thickness="10" label="60 percent, marker pinned right"></awc-progress-indicator>
     <span aria-hidden="true" style="position: absolute; top: 50%; right: 0; transform: translateY(-50%); inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--md-sys-color-error);"></span>
   </div>
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">logical</span>
   <div style="position: relative;">
-    <md-progress-indicator value="60" thickness="10" label="60 percent, marker on the trailing edge"></md-progress-indicator>
+    <awc-progress-indicator value="60" thickness="10" label="60 percent, marker on the trailing edge"></awc-progress-indicator>
     <span aria-hidden="true" style="position: absolute; top: 50%; inset-inline-end: 0; transform: translateY(-50%); inline-size: 10px; block-size: 10px; border-radius: 50%; background: var(--md-sys-color-primary);"></span>
   </div>
 </div>`}
@@ -613,38 +613,38 @@ track↔fill gap by the same rung, so the whole bar stays in proportion.
   html={`<p style="margin: 0 0 8px; font: 500 12px/1.2 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--md-sys-color-on-surface-variant);">Linear</p>
 <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-block-end: 24px;">
 <div style="display: flex; flex-direction: column; gap: 12px; inline-size: 100%; max-inline-size: 360px;">
-  <md-progress-indicator value="60" density="0" label="60 percent, rung 0"></md-progress-indicator>
-  <md-progress-indicator value="60" density="-1" label="60 percent, rung -1"></md-progress-indicator>
-  <md-progress-indicator value="60" density="-2" label="60 percent, rung -2"></md-progress-indicator>
-  <md-progress-indicator value="60" density="-3" label="60 percent, rung -3"></md-progress-indicator>
-  <md-progress-indicator value="60" density="-4" label="60 percent, rung -4"></md-progress-indicator>
+  <awc-progress-indicator value="60" density="0" label="60 percent, rung 0"></awc-progress-indicator>
+  <awc-progress-indicator value="60" density="-1" label="60 percent, rung -1"></awc-progress-indicator>
+  <awc-progress-indicator value="60" density="-2" label="60 percent, rung -2"></awc-progress-indicator>
+  <awc-progress-indicator value="60" density="-3" label="60 percent, rung -3"></awc-progress-indicator>
+  <awc-progress-indicator value="60" density="-4" label="60 percent, rung -4"></awc-progress-indicator>
 </div>
 </div>
 <p style="margin: 0 0 8px; font: 500 12px/1.2 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--md-sys-color-on-surface-variant);">Linear, wave</p>
 <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-block-end: 24px;">
 <div style="display: flex; flex-direction: column; gap: 12px; inline-size: 100%; max-inline-size: 360px;">
-  <md-progress-indicator value="60" wave density="0" label="60 percent, rung 0"></md-progress-indicator>
-  <md-progress-indicator value="60" wave density="-1" label="60 percent, rung -1"></md-progress-indicator>
-  <md-progress-indicator value="60" wave density="-2" label="60 percent, rung -2"></md-progress-indicator>
-  <md-progress-indicator value="60" wave density="-3" label="60 percent, rung -3"></md-progress-indicator>
-  <md-progress-indicator value="60" wave density="-4" label="60 percent, rung -4"></md-progress-indicator>
+  <awc-progress-indicator value="60" wave density="0" label="60 percent, rung 0"></awc-progress-indicator>
+  <awc-progress-indicator value="60" wave density="-1" label="60 percent, rung -1"></awc-progress-indicator>
+  <awc-progress-indicator value="60" wave density="-2" label="60 percent, rung -2"></awc-progress-indicator>
+  <awc-progress-indicator value="60" wave density="-3" label="60 percent, rung -3"></awc-progress-indicator>
+  <awc-progress-indicator value="60" wave density="-4" label="60 percent, rung -4"></awc-progress-indicator>
 </div>
 </div>
 <p style="margin: 0 0 8px; font: 500 12px/1.2 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--md-sys-color-on-surface-variant);">Circular</p>
 <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-block-end: 24px;">
-  <md-progress-indicator variant="circular" value="60" density="0" label="60 percent, rung 0"></md-progress-indicator>
-  <md-progress-indicator variant="circular" value="60" density="-1" label="60 percent, rung -1"></md-progress-indicator>
-  <md-progress-indicator variant="circular" value="60" density="-2" label="60 percent, rung -2"></md-progress-indicator>
-  <md-progress-indicator variant="circular" value="60" density="-3" label="60 percent, rung -3"></md-progress-indicator>
-  <md-progress-indicator variant="circular" value="60" density="-4" label="60 percent, rung -4"></md-progress-indicator>
+  <awc-progress-indicator variant="circular" value="60" density="0" label="60 percent, rung 0"></awc-progress-indicator>
+  <awc-progress-indicator variant="circular" value="60" density="-1" label="60 percent, rung -1"></awc-progress-indicator>
+  <awc-progress-indicator variant="circular" value="60" density="-2" label="60 percent, rung -2"></awc-progress-indicator>
+  <awc-progress-indicator variant="circular" value="60" density="-3" label="60 percent, rung -3"></awc-progress-indicator>
+  <awc-progress-indicator variant="circular" value="60" density="-4" label="60 percent, rung -4"></awc-progress-indicator>
 </div>
 <p style="margin: 0 0 8px; font: 500 12px/1.2 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--md-sys-color-on-surface-variant);">Circular, wave</p>
 <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-block-end: 24px;">
-  <md-progress-indicator variant="circular" value="60" wave density="0" label="60 percent, rung 0"></md-progress-indicator>
-  <md-progress-indicator variant="circular" value="60" wave density="-1" label="60 percent, rung -1"></md-progress-indicator>
-  <md-progress-indicator variant="circular" value="60" wave density="-2" label="60 percent, rung -2"></md-progress-indicator>
-  <md-progress-indicator variant="circular" value="60" wave density="-3" label="60 percent, rung -3"></md-progress-indicator>
-  <md-progress-indicator variant="circular" value="60" wave density="-4" label="60 percent, rung -4"></md-progress-indicator>
+  <awc-progress-indicator variant="circular" value="60" wave density="0" label="60 percent, rung 0"></awc-progress-indicator>
+  <awc-progress-indicator variant="circular" value="60" wave density="-1" label="60 percent, rung -1"></awc-progress-indicator>
+  <awc-progress-indicator variant="circular" value="60" wave density="-2" label="60 percent, rung -2"></awc-progress-indicator>
+  <awc-progress-indicator variant="circular" value="60" wave density="-3" label="60 percent, rung -3"></awc-progress-indicator>
+  <awc-progress-indicator variant="circular" value="60" wave density="-4" label="60 percent, rung -4"></awc-progress-indicator>
 </div>`}
   label="Density 0 through -4 — track, ring, stop dot and gap all taper"
 />
@@ -667,18 +667,18 @@ extra wiring, and a local rung still wins over the inherited one.
   html={`<div dir="rtl" data-density="-2" style="display: grid; grid-template-columns: auto 1fr; gap: 14px 16px; align-items: center; inline-size: 100%; max-inline-size: 460px;">
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">inherit</span>
   <div style="display: flex; flex-direction: column; gap: 14px;">
-    <md-progress-indicator value="60" label="60 percent, inherited rung -2"></md-progress-indicator>
-    <md-progress-indicator wave value="60" label="60 percent wavy, inherited rung -2"></md-progress-indicator>
+    <awc-progress-indicator value="60" label="60 percent, inherited rung -2"></awc-progress-indicator>
+    <awc-progress-indicator wave value="60" label="60 percent wavy, inherited rung -2"></awc-progress-indicator>
   </div>
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">-4</span>
   <div style="display: flex; flex-direction: column; gap: 14px;">
-    <md-progress-indicator value="60" density="-4" label="60 percent, local rung -4"></md-progress-indicator>
-    <md-progress-indicator wave value="60" density="-4" label="60 percent wavy, local rung -4"></md-progress-indicator>
+    <awc-progress-indicator value="60" density="-4" label="60 percent, local rung -4"></awc-progress-indicator>
+    <awc-progress-indicator wave value="60" density="-4" label="60 percent wavy, local rung -4"></awc-progress-indicator>
   </div>
   <span style="inline-size: 3.5rem; opacity: .65; font-size: .75rem; font-family: ui-monospace, monospace;">opt out</span>
   <div style="display: flex; flex-direction: column; gap: 14px;">
-    <md-progress-indicator value="60" thickness="6" label="60 percent, thickness pinned at 6"></md-progress-indicator>
-    <md-progress-indicator wave value="60" thickness="6" label="60 percent wavy, thickness pinned at 6"></md-progress-indicator>
+    <awc-progress-indicator value="60" thickness="6" label="60 percent, thickness pinned at 6"></awc-progress-indicator>
+    <awc-progress-indicator wave value="60" thickness="6" label="60 percent wavy, thickness pinned at 6"></awc-progress-indicator>
   </div>
 </div>`}
   label="dir=rtl with data-density=-2 — inherited rung, a local rung, and one pinned thickness"
@@ -715,10 +715,10 @@ is why the rung demos above leave both unset and why the "opt out" row sets
 
 <ComponentDemo
   html={`<div style="inline-size: 100%; max-inline-size: 360px; display: flex; flex-direction: column; gap: 20px;">
-  <md-progress-indicator value="60" thickness="10" label="Error themed" style="--md-progress-indicator-active-indicator-color: var(--md-sys-color-error); --md-progress-indicator-track-color: var(--md-sys-color-error-container); --md-progress-indicator-stop-indicator-color: var(--md-sys-color-error);"></md-progress-indicator>
-  <md-progress-indicator value="60" thickness="10" label="Squared off" style="--md-progress-indicator-track-shape: 2px; --md-progress-indicator-active-indicator-shape: 2px;"></md-progress-indicator>
+  <awc-progress-indicator value="60" thickness="10" label="Error themed" style="--md-progress-indicator-active-indicator-color: var(--md-sys-color-error); --md-progress-indicator-track-color: var(--md-sys-color-error-container); --md-progress-indicator-stop-indicator-color: var(--md-sys-color-error);"></awc-progress-indicator>
+  <awc-progress-indicator value="60" thickness="10" label="Squared off" style="--md-progress-indicator-track-shape: 2px; --md-progress-indicator-active-indicator-shape: 2px;"></awc-progress-indicator>
 </div>
-<md-progress-indicator variant="circular" indeterminate four-color label="Custom four colour" style="--md-progress-indicator-four-color-1: #6750A4; --md-progress-indicator-four-color-2: #7D5260; --md-progress-indicator-four-color-3: #386A20; --md-progress-indicator-four-color-4: #B3261E;"></md-progress-indicator>`}
+<awc-progress-indicator variant="circular" indeterminate four-color label="Custom four colour" style="--md-progress-indicator-four-color-1: #6750A4; --md-progress-indicator-four-color-2: #7D5260; --md-progress-indicator-four-color-3: #386A20; --md-progress-indicator-four-color-4: #B3261E;"></awc-progress-indicator>`}
   label="Themed instances"
   storyId="communication-progress-indicator--custom-css"
 />
@@ -748,9 +748,9 @@ exactly that reason.
   }
 </style>
 <div style="inline-size: 100%; max-inline-size: 360px; display: flex; flex-direction: column; gap: 20px;">
-  <md-progress-indicator value="60" label="Default"></md-progress-indicator>
-  <md-progress-indicator value="60" class="brand-progress" label="Brand"></md-progress-indicator>
-  <md-progress-indicator value="60" class="success-progress" label="Success"></md-progress-indicator>
+  <awc-progress-indicator value="60" label="Default"></awc-progress-indicator>
+  <awc-progress-indicator value="60" class="brand-progress" label="Brand"></awc-progress-indicator>
+  <awc-progress-indicator value="60" class="success-progress" label="Success"></awc-progress-indicator>
 </div>`}
   label="One class per palette"
   storyId="communication-progress-indicator--custom-css"
@@ -779,16 +779,16 @@ gradient fill, a faded track, a differently *shaped* stop dot:
   }
 </style>
 <div style="inline-size: 100%; max-inline-size: 360px; display: flex; flex-direction: column; gap: 20px;">
-  <md-progress-indicator value="60" thickness="10" class="gradient-indicator" label="Gradient active indicator"></md-progress-indicator>
-  <md-progress-indicator value="40" thickness="10" class="faded-track" label="Faded track"></md-progress-indicator>
-  <md-progress-indicator value="50" thickness="10" class="error-stop" label="Squared stop indicator"></md-progress-indicator>
+  <awc-progress-indicator value="60" thickness="10" class="gradient-indicator" label="Gradient active indicator"></awc-progress-indicator>
+  <awc-progress-indicator value="40" thickness="10" class="faded-track" label="Faded track"></awc-progress-indicator>
+  <awc-progress-indicator value="50" thickness="10" class="error-stop" label="Squared stop indicator"></awc-progress-indicator>
 </div>`}
   label="::part() overrides"
   storyId="communication-progress-indicator--css-parts"
 />
 
 ```css
-md-progress-indicator::part(stop-indicator) {
+awc-progress-indicator::part(stop-indicator) {
   display: none;
 }
 ```
@@ -796,12 +796,12 @@ md-progress-indicator::part(stop-indicator) {
 
 ## Related
 
-[`md-loading-indicator`](/components/loading-indicator/) ·
-[`md-skeleton`](/components/skeleton/) ·
-[`md-button`](/components/button/) ·
-[`md-slider`](/components/slider/) ·
-[`md-rating`](/components/rating/)
+[`awc-loading-indicator`](/components/loading-indicator/) ·
+[`awc-skeleton`](/components/skeleton/) ·
+[`awc-button`](/components/button/) ·
+[`awc-slider`](/components/slider/) ·
+[`awc-rating`](/components/rating/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-progress-indicator" />
+<LLMContext tag="awc-progress-indicator" />

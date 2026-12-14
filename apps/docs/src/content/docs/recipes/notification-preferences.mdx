@@ -8,14 +8,14 @@ tableOfContents:
 import ComponentDemo from "../../../components/ComponentDemo.astro";
 
 **The settings page every product ends up needing.** Three notification
-categories ([`md-accordion`](/components/accordion/)) each hold an
-email/push/SMS matrix of [`md-switch`](/components/switch/) controls with
-fieldset-style labeling, a [`md-multi-select`](/components/multi-select/)
-picks the weekly digest topics, two [`md-time-picker`](/components/time-picker/)s
+categories ([`awc-accordion`](/components/accordion/)) each hold an
+email/push/SMS matrix of [`awc-switch`](/components/switch/) controls with
+fieldset-style labeling, a [`awc-multi-select`](/components/multi-select/)
+picks the weekly digest topics, two [`awc-time-picker`](/components/time-picker/)s
 bound a quiet-hours window (overnight ranges supported), and a mute-all switch
 pauses everything at once — flagged by a warning
-[`md-chip`](/components/chip/) and confirmed on save by a
-[`md-snackbar`](/components/snackbar/).
+[`awc-chip`](/components/chip/) and confirmed on save by a
+[`awc-snackbar`](/components/snackbar/).
 
 <ComponentDemo
   label="Live preview — toggle channels, try Mute all, then Save preferences"
@@ -30,136 +30,136 @@ pauses everything at once — flagged by a warning
       <span id="np-mute-label" style="font: var(--md-sys-typescale-title-small); color: var(--md-sys-color-on-surface);">Mute all notifications</span>
       <span style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Pauses email, push and SMS until you turn it back on</span>
     </div>
-    <md-chip data-mute-chip color="warning" appearance="filled" label="Notifications paused" style="display: none;"></md-chip>
-    <md-switch data-mute aria-labelledby="np-mute-label" icons></md-switch>
+    <awc-chip data-mute-chip color="warning" appearance="filled" label="Notifications paused" style="display: none;"></awc-chip>
+    <awc-switch data-mute aria-labelledby="np-mute-label" icons></awc-switch>
   </div>
 
-  <md-accordion heading-level="3" default-expanded="0">
-    <md-accordion-item headline="Product" supporting-text="3 of 6 channels on" icon="rocket_launch">
+  <awc-accordion heading-level="3" default-expanded="0">
+    <awc-accordion-item headline="Product" supporting-text="3 of 6 channels on" icon="rocket_launch">
       <div role="group" aria-label="Product notification channels" style="display: grid; grid-template-columns: 1fr 64px 64px 64px; align-items: center;">
         <span></span>
         <span id="np-p-em" style="justify-self: center; font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">Email</span>
         <span id="np-p-pu" style="justify-self: center; font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">Push</span>
         <span id="np-p-sm" style="justify-self: center; font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">SMS</span>
         <span id="np-p-feat" style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);">Feature announcements</span>
-        <md-switch data-channel selected aria-labelledby="np-p-feat np-p-em" style="justify-self: center;"></md-switch>
-        <md-switch data-channel selected aria-labelledby="np-p-feat np-p-pu" style="justify-self: center;"></md-switch>
-        <md-switch data-channel aria-labelledby="np-p-feat np-p-sm" style="justify-self: center;"></md-switch>
+        <awc-switch data-channel selected aria-labelledby="np-p-feat np-p-em" style="justify-self: center;"></awc-switch>
+        <awc-switch data-channel selected aria-labelledby="np-p-feat np-p-pu" style="justify-self: center;"></awc-switch>
+        <awc-switch data-channel aria-labelledby="np-p-feat np-p-sm" style="justify-self: center;"></awc-switch>
         <span id="np-p-tips" style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);">Tips and tutorials</span>
-        <md-switch data-channel selected aria-labelledby="np-p-tips np-p-em" style="justify-self: center;"></md-switch>
-        <md-switch data-channel aria-labelledby="np-p-tips np-p-pu" style="justify-self: center;"></md-switch>
-        <md-switch data-channel aria-labelledby="np-p-tips np-p-sm" style="justify-self: center;"></md-switch>
+        <awc-switch data-channel selected aria-labelledby="np-p-tips np-p-em" style="justify-self: center;"></awc-switch>
+        <awc-switch data-channel aria-labelledby="np-p-tips np-p-pu" style="justify-self: center;"></awc-switch>
+        <awc-switch data-channel aria-labelledby="np-p-tips np-p-sm" style="justify-self: center;"></awc-switch>
       </div>
-    </md-accordion-item>
-    <md-accordion-item headline="Billing" supporting-text="4 of 6 channels on" icon="receipt_long">
+    </awc-accordion-item>
+    <awc-accordion-item headline="Billing" supporting-text="4 of 6 channels on" icon="receipt_long">
       <div role="group" aria-label="Billing notification channels" style="display: grid; grid-template-columns: 1fr 64px 64px 64px; align-items: center;">
         <span></span>
         <span id="np-b-em" style="justify-self: center; font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">Email</span>
         <span id="np-b-pu" style="justify-self: center; font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">Push</span>
         <span id="np-b-sm" style="justify-self: center; font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">SMS</span>
         <span id="np-b-inv" style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);">Invoices and receipts</span>
-        <md-switch data-channel selected aria-labelledby="np-b-inv np-b-em" style="justify-self: center;"></md-switch>
-        <md-switch data-channel aria-labelledby="np-b-inv np-b-pu" style="justify-self: center;"></md-switch>
-        <md-switch data-channel aria-labelledby="np-b-inv np-b-sm" style="justify-self: center;"></md-switch>
+        <awc-switch data-channel selected aria-labelledby="np-b-inv np-b-em" style="justify-self: center;"></awc-switch>
+        <awc-switch data-channel aria-labelledby="np-b-inv np-b-pu" style="justify-self: center;"></awc-switch>
+        <awc-switch data-channel aria-labelledby="np-b-inv np-b-sm" style="justify-self: center;"></awc-switch>
         <span id="np-b-fail" style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);">Payment failures</span>
-        <md-switch data-channel selected aria-labelledby="np-b-fail np-b-em" style="justify-self: center;"></md-switch>
-        <md-switch data-channel selected aria-labelledby="np-b-fail np-b-pu" style="justify-self: center;"></md-switch>
-        <md-switch data-channel selected aria-labelledby="np-b-fail np-b-sm" style="justify-self: center;"></md-switch>
+        <awc-switch data-channel selected aria-labelledby="np-b-fail np-b-em" style="justify-self: center;"></awc-switch>
+        <awc-switch data-channel selected aria-labelledby="np-b-fail np-b-pu" style="justify-self: center;"></awc-switch>
+        <awc-switch data-channel selected aria-labelledby="np-b-fail np-b-sm" style="justify-self: center;"></awc-switch>
       </div>
-    </md-accordion-item>
-    <md-accordion-item headline="Security" supporting-text="4 of 6 channels on" icon="security">
+    </awc-accordion-item>
+    <awc-accordion-item headline="Security" supporting-text="4 of 6 channels on" icon="security">
       <div role="group" aria-label="Security notification channels" style="display: grid; grid-template-columns: 1fr 64px 64px 64px; align-items: center;">
         <span></span>
         <span id="np-s-em" style="justify-self: center; font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">Email</span>
         <span id="np-s-pu" style="justify-self: center; font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">Push</span>
         <span id="np-s-sm" style="justify-self: center; font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">SMS</span>
         <span id="np-s-sign" style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);">New sign-ins</span>
-        <md-switch data-channel selected aria-labelledby="np-s-sign np-s-em" style="justify-self: center;"></md-switch>
-        <md-switch data-channel selected aria-labelledby="np-s-sign np-s-pu" style="justify-self: center;"></md-switch>
-        <md-switch data-channel aria-labelledby="np-s-sign np-s-sm" style="justify-self: center;"></md-switch>
+        <awc-switch data-channel selected aria-labelledby="np-s-sign np-s-em" style="justify-self: center;"></awc-switch>
+        <awc-switch data-channel selected aria-labelledby="np-s-sign np-s-pu" style="justify-self: center;"></awc-switch>
+        <awc-switch data-channel aria-labelledby="np-s-sign np-s-sm" style="justify-self: center;"></awc-switch>
         <span id="np-s-pass" style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);">Password changes <span style="font: var(--md-sys-typescale-label-small); color: var(--md-sys-color-on-surface-variant);">(email always on)</span></span>
-        <md-switch data-channel data-locked selected disabled aria-labelledby="np-s-pass np-s-em" style="justify-self: center;"></md-switch>
-        <md-switch data-channel selected aria-labelledby="np-s-pass np-s-pu" style="justify-self: center;"></md-switch>
-        <md-switch data-channel aria-labelledby="np-s-pass np-s-sm" style="justify-self: center;"></md-switch>
+        <awc-switch data-channel data-locked selected disabled aria-labelledby="np-s-pass np-s-em" style="justify-self: center;"></awc-switch>
+        <awc-switch data-channel selected aria-labelledby="np-s-pass np-s-pu" style="justify-self: center;"></awc-switch>
+        <awc-switch data-channel aria-labelledby="np-s-pass np-s-sm" style="justify-self: center;"></awc-switch>
       </div>
-    </md-accordion-item>
-  </md-accordion>
+    </awc-accordion-item>
+  </awc-accordion>
 
-  <md-multi-select
+  <awc-multi-select
     data-topics
     label="Weekly digest topics"
     supporting-text="Bundled into one summary email every Monday at 09:00"
     clearable
   >
-    <md-select-option value="releases" selected>Release notes</md-select-option>
-    <md-select-option value="roadmap">Roadmap updates</md-select-option>
-    <md-select-option value="community">Community highlights</md-select-option>
-    <md-select-option value="advisories" selected>Security advisories</md-select-option>
-    <md-select-option value="pricing">Pricing changes</md-select-option>
-  </md-multi-select>
+    <awc-select-option value="releases" selected>Release notes</awc-select-option>
+    <awc-select-option value="roadmap">Roadmap updates</awc-select-option>
+    <awc-select-option value="community">Community highlights</awc-select-option>
+    <awc-select-option value="advisories" selected>Security advisories</awc-select-option>
+    <awc-select-option value="pricing">Pricing changes</awc-select-option>
+  </awc-multi-select>
 
   <div style="display: grid; gap: 8px;">
     <span style="font: var(--md-sys-typescale-title-small); color: var(--md-sys-color-on-surface);">Quiet hours</span>
     <span style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Push and SMS are held overnight and delivered after the window ends.</span>
     <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-      <md-time-picker data-quiet-start label="Start" name="quiet_start" format="24h" value="22:00" minute-step="15" style="--md-time-picker-trigger-min-width: 200px;"></md-time-picker>
-      <md-time-picker data-quiet-end label="End" name="quiet_end" format="24h" value="07:00" minute-step="15" style="--md-time-picker-trigger-min-width: 200px;"></md-time-picker>
+      <awc-time-picker data-quiet-start label="Start" name="quiet_start" format="24h" value="22:00" minute-step="15" style="--md-time-picker-trigger-min-width: 200px;"></awc-time-picker>
+      <awc-time-picker data-quiet-end label="End" name="quiet_end" format="24h" value="07:00" minute-step="15" style="--md-time-picker-trigger-min-width: 200px;"></awc-time-picker>
     </div>
   </div>
 
   <div style="display: flex; justify-content: flex-end;">
-    <md-button data-save variant="filled">Save preferences</md-button>
+    <awc-button data-save variant="filled">Save preferences</awc-button>
   </div>
 </div>
-<md-snackbar data-saved-bar closeable></md-snackbar>`}
+<awc-snackbar data-saved-bar closeable></awc-snackbar>`}
   htmlForCode={`<div style="display: flex; align-items: center; gap: 12px;">
   <span id="mute-label">Mute all notifications</span>
-  <md-chip color="warning" appearance="filled" label="Notifications paused" hidden></md-chip>
-  <md-switch aria-labelledby="mute-label" icons></md-switch>
+  <awc-chip color="warning" appearance="filled" label="Notifications paused" hidden></awc-chip>
+  <awc-switch aria-labelledby="mute-label" icons></awc-switch>
 </div>
 
-<md-accordion heading-level="3" default-expanded="0">
-  <md-accordion-item headline="Product" supporting-text="3 of 6 channels on" icon="rocket_launch">
+<awc-accordion heading-level="3" default-expanded="0">
+  <awc-accordion-item headline="Product" supporting-text="3 of 6 channels on" icon="rocket_launch">
     <div role="group" aria-label="Product notification channels">
       <!-- one grid row per notification type; every switch is named by
            its row label AND its column header -->
       <span id="p-em">Email</span> <span id="p-pu">Push</span> <span id="p-sm">SMS</span>
       <span id="p-feat">Feature announcements</span>
-      <md-switch selected aria-labelledby="p-feat p-em"></md-switch>
-      <md-switch selected aria-labelledby="p-feat p-pu"></md-switch>
-      <md-switch aria-labelledby="p-feat p-sm"></md-switch>
+      <awc-switch selected aria-labelledby="p-feat p-em"></awc-switch>
+      <awc-switch selected aria-labelledby="p-feat p-pu"></awc-switch>
+      <awc-switch aria-labelledby="p-feat p-sm"></awc-switch>
     </div>
-  </md-accordion-item>
+  </awc-accordion-item>
   <!-- Billing and Security items follow the same shape -->
-</md-accordion>
+</awc-accordion>
 
-<md-multi-select label="Weekly digest topics" clearable
+<awc-multi-select label="Weekly digest topics" clearable
   supporting-text="Bundled into one summary email every Monday at 09:00">
-  <md-select-option value="releases" selected>Release notes</md-select-option>
-  <md-select-option value="advisories" selected>Security advisories</md-select-option>
-  <md-select-option value="roadmap">Roadmap updates</md-select-option>
-</md-multi-select>
+  <awc-select-option value="releases" selected>Release notes</awc-select-option>
+  <awc-select-option value="advisories" selected>Security advisories</awc-select-option>
+  <awc-select-option value="roadmap">Roadmap updates</awc-select-option>
+</awc-multi-select>
 
-<md-time-picker label="Start" name="quiet_start" format="24h" value="22:00" minute-step="15"></md-time-picker>
-<md-time-picker label="End" name="quiet_end" format="24h" value="07:00" minute-step="15"></md-time-picker>
+<awc-time-picker label="Start" name="quiet_start" format="24h" value="22:00" minute-step="15"></awc-time-picker>
+<awc-time-picker label="End" name="quiet_end" format="24h" value="07:00" minute-step="15"></awc-time-picker>
 
-<md-button variant="filled">Save preferences</md-button>
-<md-snackbar closeable></md-snackbar>`}
+<awc-button variant="filled">Save preferences</awc-button>
+<awc-snackbar closeable></awc-snackbar>`}
   script={`
     const mute = root.querySelector('[data-mute]');
     const muteChip = root.querySelector('[data-mute-chip]');
-    const accordion = root.querySelector('md-accordion');
-    const items = Array.from(root.querySelectorAll('md-accordion-item'));
-    const channels = Array.from(root.querySelectorAll('md-switch[data-channel]'));
+    const accordion = root.querySelector('awc-accordion');
+    const items = Array.from(root.querySelectorAll('awc-accordion-item'));
+    const channels = Array.from(root.querySelectorAll('awc-switch[data-channel]'));
     const saveBtn = root.querySelector('[data-save]');
     const bar = root.querySelector('[data-saved-bar]');
 
     // Keep each category's supporting text in sync with its matrix.
-    // md-switch's mdChange bubbles and is composed, so one listener on the
+    // awc-switch's mdChange bubbles and is composed, so one listener on the
     // accordion hears every switch inside it.
     function refreshCounts() {
       items.forEach((item) => {
-        const sws = Array.from(item.querySelectorAll('md-switch[data-channel]'));
+        const sws = Array.from(item.querySelectorAll('awc-switch[data-channel]'));
         const on = sws.filter((s) => s.selected).length;
         item.supportingText = on + ' of ' + sws.length + ' channels on';
       });
@@ -219,7 +219,7 @@ export function NotificationPreferences() {
   const [topics, setTopics] = useState(['releases', 'advisories']);
   const [quiet, setQuiet] = useState({ start: '22:00', end: '07:00' });
   const [message, setMessage] = useState('');
-  const bar = useRef<HTMLMdSnackbarElement>(null);
+  const bar = useRef<HTMLAwcSnackbarElement>(null);
 
   const setCell = (ci: number, ri: number, k: number, on: boolean) =>
     setCategories((cats) => cats.map((cat, i) => i !== ci ? cat : {
@@ -309,35 +309,35 @@ const cell = (ch: string, on: boolean, locked = false): Cell => ({ ch, on, locke
     '<div style="display: grid; gap: 20px; max-width: 640px;">',
     '  <div style="display: flex; align-items: center; gap: 12px;">',
     '    <span id="mute-label" style="flex: 1;">Mute all notifications</span>',
-    '    @if (muted) { <md-chip color="warning" appearance="filled" label="Notifications paused"></md-chip> }',
-    '    <md-switch icons aria-labelledby="mute-label" [(ngModel)]="muted"></md-switch>',
+    '    @if (muted) { <awc-chip color="warning" appearance="filled" label="Notifications paused"></awc-chip> }',
+    '    <awc-switch icons aria-labelledby="mute-label" [(ngModel)]="muted"></awc-switch>',
     '  </div>',
-    '  <md-accordion [headingLevel]="3" [defaultExpanded]="0">',
+    '  <awc-accordion [headingLevel]="3" [defaultExpanded]="0">',
     '    @for (cat of categories; track cat.name) {',
-    '      <md-accordion-item [headline]="cat.name" [icon]="cat.icon" [supportingText]="countOn(cat)">',
+    '      <awc-accordion-item [headline]="cat.name" [icon]="cat.icon" [supportingText]="countOn(cat)">',
     '        @for (row of cat.rows; track row.label) {',
     '          <div style="display: grid; grid-template-columns: 1fr 64px 64px 64px; align-items: center;">',
     '            <span>{{ row.label }}</span>',
     '            @for (c of row.cells; track c.ch) {',
-    '              <md-switch [(ngModel)]="c.on" [disabled]="muted || c.locked" aria-label="{{ row.label }} {{ c.ch }}"></md-switch>',
+    '              <awc-switch [(ngModel)]="c.on" [disabled]="muted || c.locked" aria-label="{{ row.label }} {{ c.ch }}"></awc-switch>',
     '            }',
     '          </div>',
     '        }',
-    '      </md-accordion-item>',
+    '      </awc-accordion-item>',
     '    }',
-    '  </md-accordion>',
-    '  <md-multi-select label="Weekly digest topics" clearable [(ngModel)]="topics">',
-    '    <md-select-option value="releases">Release notes</md-select-option>',
-    '    <md-select-option value="advisories">Security advisories</md-select-option>',
-    '    <md-select-option value="roadmap">Roadmap updates</md-select-option>',
-    '  </md-multi-select>',
+    '  </awc-accordion>',
+    '  <awc-multi-select label="Weekly digest topics" clearable [(ngModel)]="topics">',
+    '    <awc-select-option value="releases">Release notes</awc-select-option>',
+    '    <awc-select-option value="advisories">Security advisories</awc-select-option>',
+    '    <awc-select-option value="roadmap">Roadmap updates</awc-select-option>',
+    '  </awc-multi-select>',
     '  <div style="display: flex; gap: 12px;">',
-    '    <md-time-picker label="Start" format="24h" minute-step="15" [(ngModel)]="quietStart"></md-time-picker>',
-    '    <md-time-picker label="End" format="24h" minute-step="15" [(ngModel)]="quietEnd"></md-time-picker>',
+    '    <awc-time-picker label="Start" format="24h" minute-step="15" [(ngModel)]="quietStart"></awc-time-picker>',
+    '    <awc-time-picker label="End" format="24h" minute-step="15" [(ngModel)]="quietEnd"></awc-time-picker>',
     '  </div>',
-    '  <md-button variant="filled" (mdClick)="save()">Save preferences</md-button>',
+    '  <awc-button variant="filled" (mdClick)="save()">Save preferences</awc-button>',
     '</div>',
-    '<md-snackbar #bar closeable></md-snackbar>',
+    '<awc-snackbar #bar closeable></awc-snackbar>',
   ].join('\\n'),
 })
 export class NotificationPreferencesComponent {
@@ -356,7 +356,7 @@ export class NotificationPreferencesComponent {
   quietStart = '22:00';
   quietEnd = '07:00';
 
-  @ViewChild('bar') bar!: ElementRef<HTMLMdSnackbarElement>;
+  @ViewChild('bar') bar!: ElementRef<HTMLAwcSnackbarElement>;
 
   countOn(cat: Category): string {
     const cells = cat.rows.flatMap((r) => r.cells);
@@ -408,7 +408,7 @@ const countOn = (cat: Category) => {
 
 function save() {
   const active = categories.flatMap((c) => c.rows).flatMap((r) => r.cells).filter((c) => c.on).length;
-  const el = bar.value?.$el as HTMLMdSnackbarElement;
+  const el = bar.value?.$el as HTMLAwcSnackbarElement;
   if (!el) return;
   el.message = muted.value
     ? 'Preferences saved — all notifications paused'
@@ -459,7 +459,7 @@ function save() {
   <MdSnackbar ref="bar" closeable />
 </template>`}
   svelte={`<script>
-  // Register the md-* elements once in your client entry:
+  // Register the awc-* elements once in your client entry:
   //   import { defineCustomElements } from '@awc-ui/svelte';
   //   defineCustomElements(window);
   // (SvelteKit: run it behind an if (browser) guard — registration is client-only.)
@@ -505,64 +505,64 @@ function save() {
   <div style="display: flex; align-items: center; gap: 12px;">
     <span id="mute-label" style="flex: 1;">Mute all notifications</span>
     {#if muted}
-      <md-chip color="warning" appearance="filled" label="Notifications paused"></md-chip>
+      <awc-chip color="warning" appearance="filled" label="Notifications paused"></awc-chip>
     {/if}
-    <md-switch icons aria-labelledby="mute-label" selected={muted}
-      on:mdChange={(e) => (muted = e.detail.selected)}></md-switch>
+    <awc-switch icons aria-labelledby="mute-label" selected={muted}
+      on:mdChange={(e) => (muted = e.detail.selected)}></awc-switch>
   </div>
 
-  <md-accordion heading-level="3" default-expanded="0">
+  <awc-accordion heading-level="3" default-expanded="0">
     {#each categories as cat (cat.name)}
-      <md-accordion-item headline={cat.name} icon={cat.icon} supporting-text={countOn(cat)}>
+      <awc-accordion-item headline={cat.name} icon={cat.icon} supporting-text={countOn(cat)}>
         {#each cat.rows as row (row.label)}
           <div style="display: grid; grid-template-columns: 1fr 64px 64px 64px; align-items: center;">
             <span>{row.label}</span>
             {#each row.cells as c (c.ch)}
-              <md-switch selected={c.on} disabled={muted || c.locked}
+              <awc-switch selected={c.on} disabled={muted || c.locked}
                 aria-label={row.label + ' ' + c.ch}
-                on:mdChange={(e) => toggleCell(c, e)}></md-switch>
+                on:mdChange={(e) => toggleCell(c, e)}></awc-switch>
             {/each}
           </div>
         {/each}
-      </md-accordion-item>
+      </awc-accordion-item>
     {/each}
-  </md-accordion>
+  </awc-accordion>
 
-  <md-multi-select label="Weekly digest topics" clearable
+  <awc-multi-select label="Weekly digest topics" clearable
     supporting-text="Bundled into one summary email every Monday at 09:00"
     on:mdChange={(e) => (topics = e.detail)}>
-    <md-select-option value="releases" selected>Release notes</md-select-option>
-    <md-select-option value="advisories" selected>Security advisories</md-select-option>
-    <md-select-option value="roadmap">Roadmap updates</md-select-option>
-  </md-multi-select>
+    <awc-select-option value="releases" selected>Release notes</awc-select-option>
+    <awc-select-option value="advisories" selected>Security advisories</awc-select-option>
+    <awc-select-option value="roadmap">Roadmap updates</awc-select-option>
+  </awc-multi-select>
 
   <div style="display: flex; gap: 12px;">
-    <md-time-picker label="Start" format="24h" minute-step="15" value={quietStart}
-      on:mdChange={(e) => (quietStart = e.detail.value)}></md-time-picker>
-    <md-time-picker label="End" format="24h" minute-step="15" value={quietEnd}
-      on:mdChange={(e) => (quietEnd = e.detail.value)}></md-time-picker>
+    <awc-time-picker label="Start" format="24h" minute-step="15" value={quietStart}
+      on:mdChange={(e) => (quietStart = e.detail.value)}></awc-time-picker>
+    <awc-time-picker label="End" format="24h" minute-step="15" value={quietEnd}
+      on:mdChange={(e) => (quietEnd = e.detail.value)}></awc-time-picker>
   </div>
 
-  <md-button variant="filled" on:mdClick={save}>Save preferences</md-button>
+  <awc-button variant="filled" on:mdClick={save}>Save preferences</awc-button>
 </div>
-<md-snackbar bind:this={bar} closeable></md-snackbar>`}
+<awc-snackbar bind:this={bar} closeable></awc-snackbar>`}
 />
 
 ## How it's built
 
 | Component | Role in this screen |
 |---|---|
-| [`md-accordion`](/components/accordion/) + `md-accordion-item` | One section per category. `heading-level="3"` slots real `<h3>` headings into the page outline; `default-expanded="0"` opens Product on load; each item's `supporting-text` is a live "n of 6 channels on" summary, visible even while collapsed. |
-| [`md-switch`](/components/switch/) | The channel matrix. Each switch is named via `aria-labelledby` pointing at *both* its row label and its column header — the fieldset/legend pattern for a grid of toggles. The mute-all switch uses `icons` so its state reads by shape, not just color. |
-| [`md-multi-select`](/components/multi-select/) | Digest topics as removable chips. Options carrying `selected` are adopted at load, so the initial selection lives in markup, not script. |
-| [`md-time-picker`](/components/time-picker/) | The quiet-hours window. `format="24h"` with `minute-step="15"` matches how delivery windows are actually scheduled; 22:00 → 07:00 is a legal overnight range. |
-| [`md-chip`](/components/chip/) | The `color="warning"` chip flags the muted state at the top of the screen — a theme role name that resolves to `--md-sys-color-warning-*` tokens. |
-| [`md-snackbar`](/components/snackbar/) | Save confirmation with a channel count. Low-priority by design: it auto-hides after 4 s and never blocks the screen. |
-| [`md-button`](/components/button/) | The save action, listening on `mdClick`. |
+| [`awc-accordion`](/components/accordion/) + `awc-accordion-item` | One section per category. `heading-level="3"` slots real `<h3>` headings into the page outline; `default-expanded="0"` opens Product on load; each item's `supporting-text` is a live "n of 6 channels on" summary, visible even while collapsed. |
+| [`awc-switch`](/components/switch/) | The channel matrix. Each switch is named via `aria-labelledby` pointing at *both* its row label and its column header — the fieldset/legend pattern for a grid of toggles. The mute-all switch uses `icons` so its state reads by shape, not just color. |
+| [`awc-multi-select`](/components/multi-select/) | Digest topics as removable chips. Options carrying `selected` are adopted at load, so the initial selection lives in markup, not script. |
+| [`awc-time-picker`](/components/time-picker/) | The quiet-hours window. `format="24h"` with `minute-step="15"` matches how delivery windows are actually scheduled; 22:00 → 07:00 is a legal overnight range. |
+| [`awc-chip`](/components/chip/) | The `color="warning"` chip flags the muted state at the top of the screen — a theme role name that resolves to `--md-sys-color-warning-*` tokens. |
+| [`awc-snackbar`](/components/snackbar/) | Save confirmation with a channel count. Low-priority by design: it auto-hides after 4 s and never blocks the screen. |
+| [`awc-button`](/components/button/) | The save action, listening on `mdClick`. |
 
 ## The details that make it production-grade
 
-- **Switch groups need fieldset-style labeling.** `md-switch` has no default
+- **Switch groups need fieldset-style labeling.** `awc-switch` has no default
   slot, so a bare switch has no accessible name. Here each matrix lives in a
   `role="group"` with an `aria-label`, and every switch's `aria-labelledby`
   chains its row label and column header — a screen reader announces
@@ -576,7 +576,7 @@ function save() {
   ships `selected disabled`: it renders as on, announces `aria-disabled`, and
   leaves the tab order, while the mute-all sweep explicitly skips it so
   unmuting never re-enables a channel the policy locked.
-- **The quiet-hours window can cross midnight.** `md-time-picker` treats a
+- **The quiet-hours window can cross midnight.** `awc-time-picker` treats a
   reversed `min`/`max` as an overnight range (like native
   `<input type="time">`), and `value` is always a canonical 24-hour `HH:MM` —
   what you submit is what you stored, regardless of display format.
@@ -603,7 +603,7 @@ function save() {
 
 - Recipe: [Two-factor verification](/recipes/two-factor-verification/) — the
   security settings these notifications guard.
-- Component manuals: [`md-switch`](/components/switch/) — the controlled-mode
-  event split; [`md-accordion`](/components/accordion/) — heading levels,
+- Component manuals: [`awc-switch`](/components/switch/) — the controlled-mode
+  event split; [`awc-accordion`](/components/accordion/) — heading levels,
   region roles and the full keyboard map.
 

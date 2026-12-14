@@ -59,7 +59,7 @@ const focusId = ref<string>(props.members[0]?.id ?? props.household.id);
 /**
  * Initials for a DECORATIVE avatar.
  *
- * `md-avatar` derives initials from `name` itself — but setting `name` also
+ * `awc-avatar` derives initials from `name` itself — but setting `name` also
  * gives the avatar `role="img"` and an `aria-label`, and the row it sits in
  * already announces that same name as its headline. Passing `initials` and
  * leaving `name` / `label` / `alt` empty is the documented way to make the
@@ -149,7 +149,7 @@ const listListeners = {
   <EmptyState v-if="members.length === 0" :message="t('wealth.empty.clients')" />
   <div v-else class="stack">
     <div class="grid-wide">
-      <md-organization-chart
+      <awc-organization-chart
         v-awc="{ props: chartProps, on: chartListeners }"
         class="table-host"
         selection-mode="single"
@@ -163,12 +163,12 @@ const listListeners = {
              required to translate — so they are localised in ro and ar today,
              which the component's English defaults would not be (§9.2). -->
         <div slot="empty">{{ t('wealth.empty.clients') }}</div>
-      </md-organization-chart>
+      </awc-organization-chart>
 
       <HouseholdNodeDetail :id="focusId" :household="household" />
     </div>
 
-    <md-divider></md-divider>
+    <awc-divider></awc-divider>
 
     <div class="row row--between">
       <h3 class="panel__title">{{ t('wealth.panel.members') }}</h3>
@@ -206,12 +206,12 @@ const listListeners = {
       `selection-mode` — the checkbox IS the selection here, and a listbox
       mode would put a second, competing selected state on the row itself.
     -->
-    <md-list
+    <awc-list
       v-awc="{ on: listListeners }"
       :label="t('wealth.panel.members')"
       interaction-mode="multi-action"
     >
-      <md-list-item
+      <awc-list-item
         v-for="client in members"
         :key="client.id"
         :headline="client.name"
@@ -224,13 +224,13 @@ const listListeners = {
         <!--
           THE KYC STATE IS IN THE SUPPORTING TEXT above, not in a trailing chip,
           and that is a layout decision made by looking at the rendered row.
-          `md-list-item` lays its trailing slot out as a column, so a chip pair
+          `awc-list-item` lays its trailing slot out as a column, so a chip pair
           plus the two controls became three stacked lines and a 140px row. The
           trailing edge is for CONTROLS (§7.2 pairs the row with a checkbox, a
           switch or an icon button); the facts belong in the row's own text,
           where they also stay readable at density -4.
 
-          The avatar + corner dot pattern is from `md-status-dot`'s manual:
+          The avatar + corner dot pattern is from `awc-status-dot`'s manual:
           the dot positions itself absolutely, so it needs a positioned
           ancestor, and `.badge-anchor` is the one this app already has.
           Both are decorative — the headline carries the name and the
@@ -238,8 +238,8 @@ const listListeners = {
           colour repeats it rather than being its only carrier.
         -->
         <span slot="leading" class="badge-anchor">
-          <md-avatar :initials="initialsOf(client.name)" size="small"></md-avatar>
-          <md-status-dot shape="circle" :state="kycDot[client.kycStatus]" size="small"></md-status-dot>
+          <awc-avatar :initials="initialsOf(client.name)" size="small"></awc-avatar>
+          <awc-status-dot shape="circle" :state="kycDot[client.kycStatus]" size="small"></awc-status-dot>
         </span>
 
         <!-- ONE trailing element holding two controls, not two trailing
@@ -248,21 +248,21 @@ const listListeners = {
              `.row` they sit side by side and each keeps its own tab stop,
              because both are still light-DOM elements. -->
         <span slot="trailing" class="row">
-          <md-icon-button
+          <awc-icon-button
             :data-id="client.id"
             icon="mail"
             :aria-label="`${t('wealth.action.contact')} — ${client.name}`"
-          ></md-icon-button>
-          <!-- `md-checkbox` renders no slot at all, so a label cannot be
+          ></awc-icon-button>
+          <!-- `awc-checkbox` renders no slot at all, so a label cannot be
                slotted into it — `aria-label` is the only accessible name a
                checkbox inside a row can have. -->
-          <md-checkbox
+          <awc-checkbox
             :data-id="client.id"
             :checked="selected.includes(client.id)"
             :aria-label="client.name"
-          ></md-checkbox>
+          ></awc-checkbox>
         </span>
-      </md-list-item>
-    </md-list>
+      </awc-list-item>
+    </awc-list>
   </div>
 </template>

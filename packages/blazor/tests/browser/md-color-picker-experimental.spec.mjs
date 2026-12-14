@@ -5,7 +5,7 @@ import { delayServerTransport } from './transport-latency.mjs';
 const initial = '#126A7080';
 const open = async page => {
   await page.goto('/md-color-picker-experimental');
-  const host = page.locator('md-color-picker');
+  const host = page.locator('awc-color-picker');
   await expect(host.locator('[part="preview"]')).toHaveAttribute('aria-label', new RegExp(initial));
   await expect(host.locator('[part="field-hex"] input')).toBeEditable();
   return host;
@@ -87,17 +87,17 @@ scenario('Experimental MdColorPicker lets reset retire a real drag and flushes t
 
 scenario('Experimental MdColorPicker recovers from a failed Core module', engines, async ({ browser }) => {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
-  const entry = /\/core\/components\/md-color-picker(?:[.][^/.]+)?[.]js$/;
+  const entry = /\/core\/components\/awc-color-picker(?:[.][^/.]+)?[.]js$/;
   try {
     await page.route(entry, route => route.fulfill({ status: 404, contentType: 'text/javascript', body: '' }));
     await page.goto('/md-color-picker-experimental', { waitUntil: 'domcontentloaded' });
-    const wrapper = page.locator('awc-shell[data-awc-kind="md-color-picker"]');
+    const wrapper = page.locator('awc-shell[data-awc-kind="awc-color-picker"]');
     const failure = wrapper.locator('[data-awc-startup-failure]');
     await expect(failure).toBeVisible({ timeout: 30_000 });
     await page.unroute(entry);
     await failure.getByRole('button', { name: 'Retry' }).click();
     await expect(failure).toHaveCount(0);
     await expect(wrapper).toHaveAttribute('data-awc-ready', /\battached\b/, { timeout: 30_000 });
-    await expect(wrapper.locator('md-color-picker')).toHaveJSProperty('value', "#126A7080");
+    await expect(wrapper.locator('awc-color-picker')).toHaveJSProperty('value', "#126A7080");
   } finally { await page.close(); }
 });

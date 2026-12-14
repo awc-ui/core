@@ -10,7 +10,7 @@ const latest = 'Latest accepted name';
 async function openLab(page, query = '') {
   await page.goto(route + query, { waitUntil: 'commit' });
   await expect(page.getByTestId('interactive')).toHaveAttribute('data-interactive', 'true');
-  await expect(page.locator(form).locator('awc-shell[data-awc-kind="md-text-field"]').first()).toHaveAttribute('data-awc-ready', /\battached\b/);
+  await expect(page.locator(form).locator('awc-shell[data-awc-kind="awc-text-field"]').first()).toHaveAttribute('data-awc-ready', /\battached\b/);
   return page.getByRole('textbox', { name: 'Name', exact: true });
 }
 
@@ -174,11 +174,11 @@ scenario('FR-19 a pre-attachment draft is adopted before the pending form replay
       await expect(page.getByTestId('interactive')).toHaveAttribute('data-interactive', 'false');
       await page.evaluate(async () => {
         const { library } = JSON.parse(document.querySelector('meta[name="awc-compat"]').content);
-        const asset = new URL(`_content/Awc.Blazor/v/${library}/core/components/md-text-field.js`, document.baseURI);
+        const asset = new URL(`_content/Awc.Blazor/v/${library}/core/components/awc-text-field.js`, document.baseURI);
         const { defineCustomElement } = await import(asset.href);
-        if (!customElements.get('md-text-field')) defineCustomElement();
+        if (!customElements.get('awc-text-field')) defineCustomElement();
       });
-      const field = page.locator(form).locator('awc-shell[data-awc-kind="md-text-field"]');
+      const field = page.locator(form).locator('awc-shell[data-awc-kind="awc-text-field"]');
       await expect(field).toHaveAttribute('data-awc-ready', /\bcapture-ready\b/);
       await field.locator('input').fill(latest);
       await expect.poll(() => page.evaluate(() => typeof window.awcStartBlazor)).toBe('function');
@@ -237,7 +237,7 @@ scenario('NFR-1 unloading a held form abandons its submit', engines, async ({ br
 scenario('FR-19 replay preserves an enhanced POST and its FormName and submitter', engines, async ({ browser }) => {
   await realConnection(browser, async page => {
     await page.goto('/submit-flush-post', { waitUntil: 'commit' });
-    await expect(page.locator('awc-shell[data-awc-kind="md-text-field"]')).toHaveAttribute('data-awc-ready', /\battached\b/);
+    await expect(page.locator('awc-shell[data-awc-kind="awc-text-field"]')).toHaveAttribute('data-awc-ready', /\battached\b/);
     await page.evaluate(() => { window.awcSameDocument = true; });
     await page.getByRole('textbox', { name: 'Posted name' }).fill(latest);
     const posts = [];
@@ -267,7 +267,7 @@ scenario('FR-19 removing an enrolled field replaces a hold with a retry outcome'
     await expect(page.getByTestId('managed-pending')).toHaveText('true');
 
     // Remove the enrolled control from the form while keeping its Blazor component alive.
-    const host = secondShell.locator('md-text-field');
+    const host = secondShell.locator('awc-text-field');
     await host.evaluate(element => element.setAttribute('form', 'no-such-form'));
     const retry = page.locator('[data-awc-submit-retry]');
     await expect(retry).toHaveText('Retry');

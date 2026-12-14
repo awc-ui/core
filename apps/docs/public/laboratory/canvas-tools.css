@@ -2,7 +2,7 @@
 .preview-panel > .studio-card { isolation: isolate; }
 .preview-panel > .studio-card::part(outline) { z-index: 2; }
 /* Lift the isolated card while a toolbar tooltip crosses the adjacent panel. */
-.preview-panel > .studio-card:has(.canvas-toggles md-tooltip[open]) { z-index: 1; }
+.preview-panel > .studio-card:has(.canvas-toggles awc-tooltip[open]) { z-index: 1; }
 .preview-toolbar {
   height: auto;
   min-height: 64px;
@@ -26,14 +26,14 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.preview-toolbar .canvas-toggles md-icon-button,
+.preview-toolbar .canvas-toggles awc-icon-button,
 .preview-toolbar .canvas-toggles .canvas-storybook-link {
   width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
   color: var(--on-surface); border-radius: 999px; text-decoration: none; flex: none;
 }
 .preview-toolbar .canvas-toggles .canvas-storybook-link:hover { background: color-mix(in srgb, var(--on-surface) 8%, transparent); }
 .preview-toolbar .canvas-toggles .canvas-storybook-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.preview-toolbar .canvas-toggles md-icon-button {
+.preview-toolbar .canvas-toggles awc-icon-button {
   --md-icon-button-container-width: 36px;
   --md-icon-button-container-height: 36px;
   --md-icon-button-icon-size: 20px;
@@ -128,7 +128,7 @@
 .canvas-resize-handle:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .preview-stage[data-resizing=true] { user-select: none; }
 .preview-stage[data-resizing=true] #component-frame { pointer-events: none; }
-.canvas-toggles{align-items:center;gap:2px}.canvas-toggles md-tooltip{display:inline-flex}
+.canvas-toggles{align-items:center;gap:2px}.canvas-toggles awc-tooltip{display:inline-flex}
 #canvas-direction::part(label){font-family:ui-monospace,monospace}
 #canvas-help{margin:0;padding:9px 18px;color:var(--muted);background:var(--panel);border-bottom:1px solid var(--border);font-size:11px;line-height:1.5}
 #canvas-help[hidden],#canvas-expanded-label[hidden]{display:none}
@@ -170,7 +170,7 @@ html[data-grid=true] .component-canvas{background-image:linear-gradient(color-mi
   .preview-toolbar .canvas-toolbar { width: 100%; gap: 6px; justify-content: space-between; }
   .preview-toolbar .viewport-controls { gap: 6px; }
   .preview-toolbar .canvas-dimensions { font-size: 10px; }
-  .preview-toolbar .canvas-toggles md-icon-button {
+  .preview-toolbar .canvas-toggles awc-icon-button {
     --md-icon-button-container-width: 32px;
     --md-icon-button-container-height: 32px;
   }

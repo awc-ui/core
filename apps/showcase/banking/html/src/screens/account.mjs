@@ -124,13 +124,13 @@ export function accountScreen(t, locale, id) {
 
             ${cards.length === 0
               ? html`<div class="empty"><p>${t('banking.empty.cards')}</p></div>`
-              : html`<md-list${attrs({
+              : html`<awc-list${attrs({
                   label: t('banking.panel.cards'),
                   'interaction-mode': 'navigation',
                   'list-style': 'segmented',
                 })}>
                   ${cards.map(
-                    (card) => html`<md-list-item${attrs({
+                    (card) => html`<awc-list-item${attrs({
                       type: 'link',
                       href: localeHref(locale, route.cards()),
                       headline: card.label,
@@ -139,9 +139,9 @@ export function accountScreen(t, locale, id) {
                       'leading-icon': 'credit_card',
                     })}>
                       <span slot="trailing">${cardStateChip(t, card.state)}</span>
-                    </md-list-item>`,
+                    </awc-list-item>`,
                   )}
-                </md-list>`}`,
+                </awc-list>`}`,
         })}
       </div>
 
@@ -157,13 +157,13 @@ export function accountScreen(t, locale, id) {
                     <span>${dateText(t, day.date, 'long')}</span>
                     ${flow(t, day.netEur)}
                   </div>
-                  <md-list${attrs({
+                  <awc-list${attrs({
                     label: t.formatDate(day.date, 'long'),
                     'interaction-mode': 'multi-action',
                     'list-style': 'segmented',
                   })}>
                     ${day.rows.map((txn) => statementRow(t, txn, { showDate: false }))}
-                  </md-list>
+                  </awc-list>
                 </div>`,
               ),
       })}`,

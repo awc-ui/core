@@ -3,7 +3,7 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// **One action row inside a <c>md-fab-menu</c>.** An icon, a label, and a pill
+/// **One action row inside a <c>awc-fab-menu</c>.** An icon, a label, and a pill
 /// container. The parent menu owns opening, roving focus, and dismissal.
 /// </summary>
 /// <remarks>

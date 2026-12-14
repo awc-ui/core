@@ -2,7 +2,7 @@
 #nullable enable
 namespace Awc.Blazor.Components;
 
-/// <summary><c>md-switch</c> — Material Design 3 switch (on/off toggle).</summary>
+/// <summary><c>awc-switch</c> — Material Design 3 switch (on/off toggle).</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// <para>The following Core members remain deferred:</para>
@@ -59,7 +59,7 @@ public sealed partial class MdSwitch : global::Awc.Blazor.Components.MdInputBase
 
     /// <summary>
     /// <para>Localized constraint-validation message shown when <c>required</c> is unmet.</para>
-    /// <para>A prop rather than a hardcoded string, matching md-time-picker's
+    /// <para>A prop rather than a hardcoded string, matching awc-time-picker's
     /// <c>value-missing-label</c>: components stay i18n-engine-agnostic and the
     /// consumer localizes through its own dictionary. Native inputs get their
     /// message from the browser's locale for free; a form-associated custom
@@ -72,7 +72,7 @@ public sealed partial class MdSwitch : global::Awc.Blazor.Components.MdInputBase
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-switch";
+    internal override string InteractiveOnlyTag => "awc-switch";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json, bool error, string errorText)
     {

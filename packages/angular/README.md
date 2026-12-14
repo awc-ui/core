@@ -32,8 +32,8 @@ import { MdButton, MdTextField, TextValueAccessor } from '@awc-ui/angular';
   standalone: true,
   imports: [FormsModule, MdButton, MdTextField, TextValueAccessor],
   template: `
-    <md-text-field label="Email" type="email" [(ngModel)]="email"></md-text-field>
-    <md-button variant="filled">Continue</md-button>
+    <awc-text-field label="Email" type="email" [(ngModel)]="email"></awc-text-field>
+    <awc-button variant="filled">Continue</awc-button>
   `,
 })
 export class AppComponent {
@@ -59,14 +59,14 @@ proxy registry. Register the Core elements used by the template and add
 import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TextValueAccessor } from '@awc-ui/angular/forms';
-import '@awc-ui/core/components/md-text-field';
+import '@awc-ui/core/components/awc-text-field';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [FormsModule, TextValueAccessor],
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: `<md-text-field label="Email" [(ngModel)]="email"></md-text-field>`,
+  template: `<awc-text-field label="Email" [(ngModel)]="email"></awc-text-field>`,
 })
 export class AppComponent {
   email = '';
@@ -83,8 +83,8 @@ Radio controls bind the selected option's `value`, preserving each radio's
 identity. Import both `MdRadio` and `RadioValueAccessor` for individual imports:
 
 ```html
-<md-radio name="plan" value="basic" [(ngModel)]="plan">Basic</md-radio>
-<md-radio name="plan" value="pro" [(ngModel)]="plan">Pro</md-radio>
+<awc-radio name="plan" value="basic" [(ngModel)]="plan">Basic</awc-radio>
+<awc-radio name="plan" value="pro" [(ngModel)]="plan">Pro</awc-radio>
 ```
 
 Initialize `plan` to `'basic'` or `'pro'`; resetting the form to `null` clears the

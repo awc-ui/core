@@ -139,7 +139,7 @@ export function AnalyticsScreen() {
         subtitle={t('banking.common.thisMonth')}
         actions={
           totals.budgetOverCount > 0 ? (
-            <md-chip
+            <awc-chip
               variant="assist"
               appearance="outlined"
               color="error"
@@ -151,7 +151,7 @@ export function AnalyticsScreen() {
       >
         <div className="grid-2">
           {budgets.map((budget) => (
-            <md-card key={budget.category} variant="outlined" full-width class="surface-card">
+            <awc-card key={budget.category} variant="outlined" full-width class="surface-card">
               <div className="budget-row">
                 <div className="budget-row__head">
                   <CategoryChip category={budget.category} />
@@ -181,7 +181,7 @@ export function AnalyticsScreen() {
                   }
                 />
               </div>
-            </md-card>
+            </awc-card>
           ))}
         </div>
 
@@ -199,13 +199,13 @@ export function AnalyticsScreen() {
         {merchants.length === 0 ? (
           <EmptyState message={t('banking.empty.transactions')} />
         ) : (
-          <md-list
+          <awc-list
             label={t('banking.panel.byMerchant')}
             interaction-mode="multi-action"
             list-style="segmented"
           >
             {merchants.map((merchant) => (
-              <md-list-item
+              <awc-list-item
                 key={merchant.merchantId}
                 headline={merchant.name}
                 overline={t(merchant.categoryKey)}
@@ -213,14 +213,14 @@ export function AnalyticsScreen() {
                 lines="3"
               >
                 <span slot="leading">
-                  <md-avatar initials={merchant.initials} size="small" />
+                  <awc-avatar initials={merchant.initials} size="small" />
                 </span>
                 <span slot="trailing">
                   <Money value={merchant.amountEur} />
                 </span>
-              </md-list-item>
+              </awc-list-item>
             ))}
-          </md-list>
+          </awc-list>
         )}
       </Panel>
     </Screen>

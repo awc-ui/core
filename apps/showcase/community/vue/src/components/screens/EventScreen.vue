@@ -105,7 +105,7 @@ function answer(choice: (typeof RSVP_CHOICES)[number]) {
 
           <p v-if="past" class="muted">{{ t('community.hint.eventOver') }}</p>
           <div v-else class="row">
-            <md-button
+            <awc-button
               v-for="choice in RSVP_CHOICES"
               :key="choice"
               :variant="rsvp === choice ? 'filled' : 'outlined'"
@@ -115,7 +115,7 @@ function answer(choice: (typeof RSVP_CHOICES)[number]) {
               @click="answer(choice)"
             >
               {{ t(`community.rsvp.${choice}`) }}
-            </md-button>
+            </awc-button>
           </div>
 
           <p>{{ t(summary.event.descriptionKey) }}</p>

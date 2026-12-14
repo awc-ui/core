@@ -1,7 +1,7 @@
 /**
  * The overview's sector bars are doors.
  *
- * `md-bar-chart` reports `mdBarClick` with the index of the bar. The hrefs were
+ * `awc-bar-chart` reports `mdBarClick` with the index of the bar. The hrefs were
  * written into `data-drill` in plot order, already carrying this page's locale
  * segment, so nothing here has to re-derive either the bar order or the
  * language — it looks the target up and navigates.

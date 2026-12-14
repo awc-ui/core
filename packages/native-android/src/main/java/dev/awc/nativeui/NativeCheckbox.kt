@@ -46,7 +46,7 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * The fourteen public md-checkbox hooks (`--md-checkbox-*`). Lengths are dp; the container shape is a
+ * The fourteen public awc-checkbox hooks (`--md-checkbox-*`). Lengths are dp; the container shape is a
  * corner shape; colours are `#RRGGBB`/`#RRGGBBAA`. The touch target hook is the density base (each
  * rung trims 4 dp, floored at 32); unset fields keep the density-scaled defaults.
  */
@@ -94,7 +94,7 @@ internal val LocalAWCCheckboxInspector=staticCompositionLocalOf<((AWCCheckboxIns
 @Composable fun AWCCheckboxInspectionScope(onCheckbox:(AWCCheckboxInspection)->Unit,content:@Composable ()->Unit)=
     CompositionLocalProvider(LocalAWCCheckboxInspector provides onCheckbox,content=content)
 
-/** md-checkbox render/class logic (md-checkbox.tsx). */
+/** awc-checkbox render/class logic (awc-checkbox.tsx). */
 internal data class CheckboxModel(val checked:Boolean,val indeterminate:Boolean,val disabled:Boolean,val softDisabled:Boolean,val error:Boolean,
                                   val errorText:String,val supportingText:String,val hidden:Boolean,val decorative:Boolean,val validationMessage:String="") {
     val selected get()=checked || indeterminate
@@ -155,7 +155,7 @@ internal class NativeCheckboxState {
     val scale=AWCCSSValueTrack(1.0,accordionLerp);val layer=AWCCSSValueTrack(0.0,accordionLerp)
     val fill=AWCCSSValueTrack(Color.Transparent,accordionColorLerp);val outline=AWCCSSValueTrack(Color.Transparent,accordionColorLerp)
     var glyphStart:Double?=null;var lastSelected=false;var primed=false;var armed=false
-    /** md-ripple in the state-layer-sized ripple layer: one wave at a time (a new press finishes the previous one). */
+    /** awc-ripple in the state-layer-sized ripple layer: one wave at a time (a new press finishes the previous one). */
     val waves=mutableStateListOf<AccordionRippleWave>()
     private fun t(key:String,fallback:Double)=if(reduced) 0.0 else cardDuration(tokens,"--md-sys-motion-duration-$key",fallback)
     private fun e(key:String,fallback:List<Double>)=accordionCubicBezierCurve(tokens["--md-sys-motion-easing-$key"]) ?: fallback
@@ -195,7 +195,7 @@ class AWCCheckboxInspection internal constructor(private val s:NativeCheckboxSta
 private val CheckboxGlyphFamily by lazy { FontFamily(Font(R.font.awc_material_symbols,FontWeight(600),variationSettings=FontVariation.Settings(
     FontVariation.Setting("FILL",1f),FontVariation.weight(600),FontVariation.Setting("opsz",24f),FontVariation.grade(0)))) }
 
-/** md-checkbox: target, state layer, container with the check/remove glyph and the supporting line, with native pointer, focus and Space. */
+/** awc-checkbox: target, state layer, container with the check/remove glyph and the supporting line, with native pointer, focus and Space. */
 @Composable
 internal fun NativeCheckbox(p:Props,onEvent:EventSink,controlEvent:EventSink,slot:Slot?) {
     var checked by awcState(listOf(p["checked"],p["_awcFormReset"])) { p.bool("checked") }
@@ -237,7 +237,7 @@ internal fun NativeCheckbox(p:Props,onEvent:EventSink,controlEvent:EventSink,slo
         val next=if(indeterminate) true else !checked
         indeterminate=false;checked=next
         val detail=mapOf("checked" to next,"indeterminate" to false)
-        dispatchNativeAction(AWCActionEvent("mdChange","md-checkbox",detail,cancelable=false,targetID=target?.id ?: targetID),actions,target?.listeners?.invoke().orEmpty())
+        dispatchNativeAction(AWCActionEvent("mdChange","awc-checkbox",detail,cancelable=false,targetID=target?.id ?: targetID),actions,target?.listeners?.invoke().orEmpty())
         emitControl("mdChange",detail)
     }
     val toggleLatest=rememberUpdatedState { toggle() }
@@ -291,7 +291,7 @@ internal fun NativeCheckbox(p:Props,onEvent:EventSink,controlEvent:EventSink,slo
                             if(pressed && (!inside || e.type==PointerEventType.Exit)) pressed=false   // pointerleave
                         }
                         PointerEventType.Press -> { held=true;if(ch.type==PointerType.Mouse) hover=inside;if(!m.disabledClass) pressed=true
-                            // md-ripple: a press on the circular ripple layer starts a wave at the press point.
+                            // awc-ripple: a press on the circular ripple layer starts a wave at the press point.
                             val sl=style.stateLayer;val lx=pos.x/dens-(touch-sl)/2;val ly=pos.y/dens-(touch-sl)/2
                             if(!m.disabledClass && kotlin.math.hypot(lx-sl/2,ly-sl/2)<=sl/2) state.startWave(Offset(lx.toFloat(),ly.toFloat()),sl,false)
                             if(!m.decorative) { pointerFocus=true;runCatching { focusRequester.requestFocus() } };ch.consume() }

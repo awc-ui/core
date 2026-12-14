@@ -11,7 +11,7 @@ import { isChartColor, safeChartColor } from './color-value';
  * Tokens are resolved per-host (so each chart reacts to its own
  * CSS variables / theme) and handed to the in-house engine's
  * EngineTheme, which the Canvas renderer draws from.
- * That lets the same `<md-line-chart>` use different colours
+ * That lets the same `<awc-line-chart>` use different colours
  * inside a `[data-theme="dark"]` subtree vs. the default scope
  * without any consumer wiring.
  *

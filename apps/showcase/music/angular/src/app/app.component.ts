@@ -30,7 +30,7 @@ import { SnackbarHostComponent } from './components/snackbar-host.component';
   styles: ':host { display: contents; }',
   template: `
     <div class="shell">
-      <awc-app-bar />
+      <awc-showcase-app-bar />
 
       <div class="shell__body">
         <awc-rail />

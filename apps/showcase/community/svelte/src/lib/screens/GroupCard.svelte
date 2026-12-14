@@ -63,9 +63,9 @@
         : ''}
     </p>
     {#if action}
-      <md-button variant={action.variant} size="sm" icon={action.icon} on:mdClick={press}>
+      <awc-button variant={action.variant} size="sm" icon={action.icon} on:mdClick={press}>
         {$t(action.labelKey)}
-      </md-button>
+      </awc-button>
     {/if}
   </div>
 </Panel>

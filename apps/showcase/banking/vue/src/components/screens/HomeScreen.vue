@@ -72,22 +72,22 @@ const budgetStatus =
 <template>
   <Screen :title="t('banking.screen.home.title')" :subtitle="t('banking.screen.home.subtitle')">
     <template #aside>
-      <md-button
+      <awc-button
         variant="tonal"
         size="sm"
         icon="currency_exchange"
         :href="withBase(route.exchange())"
       >
         {{ t('banking.action.exchange') }}
-      </md-button>
-      <md-button
+      </awc-button>
+      <awc-button
         variant="text"
         size="sm"
         icon="receipt_long"
         :href="withBase(route.transactions())"
       >
         {{ t('banking.action.statement') }}
-      </md-button>
+      </awc-button>
     </template>
 
     <section class="kpi-grid">
@@ -118,12 +118,12 @@ const budgetStatus =
       >
         <template #actions><Count :value="totals.accountCount" /></template>
 
-        <md-list
+        <awc-list
           :label="t('banking.panel.accounts')"
           interaction-mode="navigation"
           list-style="segmented"
         >
-          <md-list-item
+          <awc-list-item
             v-for="{ account, transactionCount } in summaries"
             :key="account.id"
             type="link"
@@ -142,8 +142,8 @@ const budgetStatus =
                 <Money :value="account.balanceEur" compact />
               </span>
             </span>
-          </md-list-item>
-        </md-list>
+          </awc-list-item>
+        </awc-list>
 
         <!-- The vault's progress, under the list it belongs to rather than as
              a sixth row — it is the same account, shown a second way. -->
@@ -170,7 +170,7 @@ const budgetStatus =
         "
       >
         <template #actions
-          ><md-button-group
+          ><awc-button-group
             variant="connected"
             selection-mode="single-select"
             required
@@ -178,22 +178,22 @@ const budgetStatus =
             size="sm"
             @mdSelectionChange="changeWindow"
           >
-            <md-button
+            <awc-button
               v-for="value in BALANCE_WINDOWS"
               :key="value"
               :value="String(value)"
               :selected="window === value"
               :aria-pressed="window === value"
-              >{{ t.formatNumber(value) }} {{ copy.months }}</md-button
+              >{{ t.formatNumber(value) }} {{ copy.months }}</awc-button
             >
-          </md-button-group></template
+          </awc-button-group></template
         >
         <div class="overview-window" aria-live="polite">
           <span class="muted">{{ copy.change }}</span
           ><strong><Signed :value="history.change" /></strong>
         </div>
         <Chart
-          tag="md-area-chart"
+          tag="awc-area-chart"
           class="chart-md"
           :series="[
             {
@@ -217,9 +217,9 @@ const budgetStatus =
     <div class="grid-2">
       <Panel :title="t('banking.panel.spending')" :subtitle="t('banking.common.thisMonth')">
         <template #actions>
-          <md-button variant="text" size="sm" :href="withBase(route.analytics())">
+          <awc-button variant="text" size="sm" :href="withBase(route.analytics())">
             {{ t('banking.action.viewAll') }}
-          </md-button>
+          </awc-button>
         </template>
 
         <dl class="dl">
@@ -254,12 +254,12 @@ const budgetStatus =
 
       <Panel :title="t('banking.panel.upcoming')" :subtitle="t('banking.kpi.subscriptions')">
         <template #actions><Count :value="totals.activeSubscriptionCount" /></template>
-        <md-list
+        <awc-list
           :label="t('banking.panel.upcoming')"
           interaction-mode="multi-action"
           list-style="segmented"
         >
-          <md-list-item
+          <awc-list-item
             v-for="charge in charges"
             :key="charge.subscriptionId"
             :headline="charge.name"
@@ -267,45 +267,45 @@ const budgetStatus =
             lines="2"
           >
             <span slot="leading">
-              <md-avatar :initials="charge.initials" size="small"></md-avatar>
+              <awc-avatar :initials="charge.initials" size="small"></awc-avatar>
             </span>
             <span slot="trailing" class="account-row__figures">
               <Money :value="charge.amountEur" />
               <span class="muted"><DateText :value="charge.nextChargeDate" /></span>
             </span>
-          </md-list-item>
-        </md-list>
+          </awc-list-item>
+        </awc-list>
       </Panel>
     </div>
 
     <div class="grid-2">
       <Panel :title="t('banking.panel.recent')">
         <template #actions>
-          <md-button variant="text" size="sm" :href="withBase(route.transactions())">
+          <awc-button variant="text" size="sm" :href="withBase(route.transactions())">
             {{ t('banking.action.viewAll') }}
-          </md-button>
+          </awc-button>
         </template>
-        <md-list
+        <awc-list
           :label="t('banking.panel.recent')"
           interaction-mode="multi-action"
           list-style="segmented"
         >
           <StatementRow v-for="txn in recent" :key="txn.id" :txn="txn" />
-        </md-list>
+        </awc-list>
       </Panel>
 
       <Panel :title="t('banking.panel.cards')">
         <template #actions>
-          <md-button variant="text" size="sm" :href="withBase(route.cards())">
+          <awc-button variant="text" size="sm" :href="withBase(route.cards())">
             {{ t('banking.action.viewAll') }}
-          </md-button>
+          </awc-button>
         </template>
-        <md-list
+        <awc-list
           :label="t('banking.panel.cards')"
           interaction-mode="navigation"
           list-style="segmented"
         >
-          <md-list-item
+          <awc-list-item
             v-for="card in cards"
             :key="card.id"
             type="link"
@@ -321,8 +321,8 @@ const budgetStatus =
             <span slot="trailing">
               <StateChip :label-key="card.stateKey" :color="cardStateColor[card.state]" />
             </span>
-          </md-list-item>
-        </md-list>
+          </awc-list-item>
+        </awc-list>
       </Panel>
     </div>
   </Screen>

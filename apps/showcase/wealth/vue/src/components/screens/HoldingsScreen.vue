@@ -7,7 +7,7 @@
   resulting rows down. The filter bar reports intent, the tables page and render
   — neither of them decides which rows exist.
 
-  TWO VIEWS OF ONE BOOK, so `md-tabs` is legitimate here and only here: holdings
+  TWO VIEWS OF ONE BOOK, so `awc-tabs` is legitimate here and only here: holdings
   and the instrument universe are sibling views of the same data, not
   destinations (§7.3). The rail and the bar own destinations, and the shell owns
   those.
@@ -82,7 +82,7 @@ const filters = ref<HoldingsFilterState>(NO_FILTERS);
 const positionSort = ref<SortState<PositionSortKey>>(POSITION_SORT);
 const instrumentSort = ref<SortState<InstrumentSortKey>>(INSTRUMENT_SORT);
 const tab = ref(0);
-// md-tab-panels does not lazily render, so the second table would mount with
+// awc-tab-panels does not lazily render, so the second table would mount with
 // the screen. It is built on first activation instead, which is what the
 // manual asks for and what keeps forty sparklines off the first paint.
 const universeSeen = ref(false);
@@ -368,8 +368,8 @@ const currencyHint = currencyOptions.map((exposure) => exposure.currency).join('
     </section>
 
     <!--
-      The filter bar is NOT wrapped in a card. `md-search`'s docked panel and
-      both `md-menu`s are popups, and a card is the surface most likely to clip
+      The filter bar is NOT wrapped in a card. `awc-search`'s docked panel and
+      both `awc-menu`s are popups, and a card is the surface most likely to clip
       one — the same `overflow: hidden` that slices a badge in half.
     -->
     <HoldingsFilters
@@ -389,25 +389,25 @@ const currencyHint = currencyOptions.map((exposure) => exposure.currency).join('
     />
 
     <!--
-      Two views of one book. `md-tabs` renders no content of its own;
-      `md-tab-panels` finds the strip, follows `mdTabChange` and wires the
+      Two views of one book. `awc-tabs` renders no content of its own;
+      `awc-tab-panels` finds the strip, follows `mdTabChange` and wires the
       tab↔panel ARIA both ways, so the listener here is for the side effect
       only. `sizing="active"` because the two tables differ in height by
       hundreds of pixels and a region sized to the taller one would leave the
       shorter view sitting in a hole.
     -->
-    <md-tabs
+    <awc-tabs
       v-awc="{ on: tabsListeners }"
       :aria-label="t('wealth.screen.holdings.title')"
       :active-tab-index="tab"
       tab-width="auto"
     >
-      <md-tab :label="t('wealth.panel.holdings')"></md-tab>
-      <md-tab :label="t('wealth.panel.universe')"></md-tab>
-    </md-tabs>
+      <awc-tab :label="t('wealth.panel.holdings')"></awc-tab>
+      <awc-tab :label="t('wealth.panel.universe')"></awc-tab>
+    </awc-tabs>
 
-    <md-tab-panels sizing="active">
-      <md-tab-panel>
+    <awc-tab-panels sizing="active">
+      <awc-tab-panel>
         <!-- The query itself, so the rows can mark what it matched. The
              screen owns the search; the tables only show where it landed. -->
         <PositionsTable
@@ -417,13 +417,13 @@ const currencyHint = currencyOptions.map((exposure) => exposure.currency).join('
           :default-sort="POSITION_SORT"
           @sort="positionSort = $event"
         />
-      </md-tab-panel>
-      <md-tab-panel>
+      </awc-tab-panel>
+      <awc-tab-panel>
         <!--
           A SKELETON, NOT NOTHING, WHILE THE TABLE IS STILL UNMOUNTED.
 
-          `md-tab-panels sizing="active"` takes its height from whichever panel
-          is active. `md-tabs` flips that on click, from its own state, in the
+          `awc-tab-panels sizing="active"` takes its height from whichever panel
+          is active. `awc-tabs` flips that on click, from its own state, in the
           same frame — but this table only mounts on the NEXT patch, because
           `universeSeen` is set by the event handler. For exactly one frame the
           active panel would be empty, the container would measure 0 and the
@@ -441,8 +441,8 @@ const currencyHint = currencyOptions.map((exposure) => exposure.currency).join('
           @sort="instrumentSort = $event"
         />
         <TableSkeleton v-else :rows="19" />
-      </md-tab-panel>
-    </md-tab-panels>
+      </awc-tab-panel>
+    </awc-tab-panels>
 
     <!-- Everything below reads the FILTERED rows, so the breakdowns answer
          questions about what is on screen rather than about the whole book. -->
@@ -497,7 +497,7 @@ const currencyHint = currencyOptions.map((exposure) => exposure.currency).join('
     -->
     <Panel :title="t('wealth.panel.concentration')" :subtitle="t('wealth.table.bookWeight')">
       <div class="grid-2">
-        <md-card
+        <awc-card
           v-for="holding in concentrated"
           :key="holding.instrumentId"
           variant="outlined"
@@ -533,7 +533,7 @@ const currencyHint = currencyOptions.map((exposure) => exposure.currency).join('
             :max="concentrated[0]?.weight || 1"
             :thickness="6"
           />
-        </md-card>
+        </awc-card>
       </div>
     </Panel>
   </Screen>

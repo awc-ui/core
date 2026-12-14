@@ -15,7 +15,7 @@ function installProbe() {
   const allHosts = root => {
     const found = [];
     for (const element of root.querySelectorAll('*')) {
-      if (element.localName.startsWith('md-')) found.push(element);
+      if (element.localName.startsWith('awc-')) found.push(element);
       if (element.shadowRoot) found.push(...allHosts(element.shadowRoot));
     }
     return found;
@@ -27,7 +27,7 @@ function installProbe() {
       return !element.classList.contains('hydrated') && getComputedStyle(element).visibility === 'visible' &&
         box.width > 0 && box.height > 0 && box.right > 0 && box.left < innerWidth && box.bottom > 0 && box.top < innerHeight;
     }).map(element => element.id || element.localName);
-    const landmarks = [...document.querySelectorAll('md-app-bar, main, md-card, md-table-container, md-switch, md-line-chart')]
+    const landmarks = [...document.querySelectorAll('awc-app-bar, main, awc-card, awc-table-container, awc-switch, awc-line-chart')]
       .map((element, index) => ({ key: `${element.localName}:${index}`, ...rect(element), visibility: getComputedStyle(element).visibility }));
     return { time: performance.now(), definedHosts: hosts.filter(host => !!customElements.get(host.localName)).length, visibleUnhydrated, landmarks, replaced: probe.ssr.filter(item => !item.host.isConnected || item.host.shadowRoot !== item.root || !item.node.isConnected).map(item => item.key) };
   };
@@ -38,7 +38,7 @@ function installProbe() {
   };
   function tick() {
     if (probe.stopped) return;
-    if (document.querySelector('md-table-container') && document.querySelectorAll('md-card').length >= 3 &&
+    if (document.querySelector('awc-table-container') && document.querySelectorAll('awc-card').length >= 3 &&
       performance.getEntriesByName('first-contentful-paint', 'paint').length) {
       probe.frames.push(probe.snapshot());
     }
@@ -86,11 +86,11 @@ export async function inspectStarterFirstPaint(browser, url, { framework, artifa
       await noJs.setJavaScriptEnabled(false);
       await noJs.goto(url, { waitUntil: 'networkidle0' });
       const state = await noJs.evaluate(() => {
-        const cards = [...document.querySelectorAll('md-card')];
+        const cards = [...document.querySelectorAll('awc-card')];
         return {
           revenue: document.body.textContent.includes('Revenue'),
           visibleCards: cards.filter(card => card.shadowRoot && card.classList.contains('hydrated') && getComputedStyle(card).visibility === 'visible' && card.getBoundingClientRect().height > 0).length,
-          defined: !!customElements.get('md-card'),
+          defined: !!customElements.get('awc-card'),
           shadowRoots: [...document.querySelectorAll('*')].filter(host => host.shadowRoot).length,
         };
       });
@@ -136,10 +136,10 @@ export async function inspectStarterFirstPaint(browser, url, { framework, artifa
       await navigation;
       await page.waitForFunction(() => {
         const visit = root => [...root.querySelectorAll('*')].every(element => {
-          if (element.localName.startsWith('md-') && (!customElements.get(element.localName) || !element.shadowRoot || !element.classList.contains('hydrated'))) return false;
+          if (element.localName.startsWith('awc-') && (!customElements.get(element.localName) || !element.shadowRoot || !element.classList.contains('hydrated'))) return false;
           return !element.shadowRoot || (element.shadowRoot.querySelectorAll('[c-id]').length === 0 && visit(element.shadowRoot));
         });
-        const chart = document.querySelector('md-line-chart');
+        const chart = document.querySelector('awc-line-chart');
         return visit(document) && chart?.series?.[0]?.data?.length === 8 && !!chart.shadowRoot?.querySelector('canvas');
       }, { timeout: 30_000 });
       await page.evaluate(() => document.fonts.ready);

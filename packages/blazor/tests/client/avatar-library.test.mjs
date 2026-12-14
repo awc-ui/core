@@ -7,10 +7,10 @@ import { loadModules } from "./support/bundle.mjs";
 const { createAvatarLibrary, metadata } = await loadModules([
   "./client/src/action-library.ts", "./client/src/generated/metadata.ts",
 ]);
-const tag = "md-avatar";
+const tag = "awc-avatar";
 
 test("Avatar delivers first-snapshot and subsequent image notifications to the owning control in order", async t => {
-  const { window } = new JSDOM("<awc-shell><md-avatar></md-avatar></awc-shell>".repeat(2));
+  const { window } = new JSDOM("<awc-shell><awc-avatar></awc-avatar></awc-shell>".repeat(2));
   t.after(() => window.close());
   function emit(origin, name, src) {
     origin.dispatchEvent(new window.CustomEvent(name, { detail: { src }, bubbles: true, composed: true }));
@@ -105,7 +105,7 @@ test("Avatar delivers first-snapshot and subsequent image notifications to the o
 });
 
 test("Avatar delivers an active image result while its replacement snapshot is pending handoff", async t => {
-  const { window } = new JSDOM("<awc-shell><md-avatar></md-avatar></awc-shell>", { pretendToBeVisual: true });
+  const { window } = new JSDOM("<awc-shell><awc-avatar></awc-avatar></awc-shell>", { pretendToBeVisual: true });
   t.after(() => window.close());
   window.customElements.define(tag, class extends window.HTMLElement {});
   const host = window.document.querySelector(tag);

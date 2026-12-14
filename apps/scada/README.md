@@ -41,7 +41,7 @@ To preview updated source, run the build again and refresh. The server serves th
 
 ## Component coverage
 
-The app-wide component audit is recorded in [COMPONENT-AUDIT.md](COMPONENT-AUDIT.md). Status markers use `md-status-dot inline size="small"`, and native AWC components own list rows, table toolbars and empty states, badges, disclosure surfaces, and account-verification progress.
+The app-wide component audit is recorded in [COMPONENT-AUDIT.md](COMPONENT-AUDIT.md). Status markers use `awc-status-dot inline size="small"`, and native AWC components own list rows, table toolbars and empty states, badges, disclosure surfaces, and account-verification progress.
 
 ## Authentication demo
 
@@ -97,8 +97,8 @@ English and Arabic are available under **Make it yours → Language**. Selecting
 
 ## Loading and action feedback
 
-Route changes and equipment inspection use `md-skeleton` in the existing card/grid layout. The asset route uses the native table's skeleton loading mode. Signal and range changes use `md-line-chart.loading`; the chart is temporarily inert while its data changes, with an external localized status. Routine telemetry ticks and immediate filters/preferences remain uninterrupted.
+Route changes and equipment inspection use `awc-skeleton` in the existing card/grid layout. The asset route uses the native table's skeleton loading mode. Signal and range changes use `awc-line-chart.loading`; the chart is temporarily inert while its data changes, with an external localized status. Routine telemetry ticks and immediate filters/preferences remain uninterrupted.
 
-Authentication, MFA/recovery, CSV preparation, alarm acknowledgment/reset, and sign-out use `md-button.loading` and its built-in AWC loading indicator. The native loader retains foreground contrast, density, and reduced-motion behavior. One shared runner prevents duplicate work, snapshots inputs before disabling fields, restores controls in `finally`, and cancels stale actions after navigation or dismissal. MFA and recovery share a verification lock. Errors preserve entered fields.
+Authentication, MFA/recovery, CSV preparation, alarm acknowledgment/reset, and sign-out use `awc-button.loading` and its built-in AWC loading indicator. The native loader retains foreground contrast, density, and reduced-motion behavior. One shared runner prevents duplicate work, snapshots inputs before disabling fields, restores controls in `finally`, and cancels stale actions after navigation or dismissal. MFA and recovery share a verification lock. Errors preserve entered fields.
 
 Because this is a local simulation, these flows include a brief 450 ms demo loading phase. Indicators remain indeterminate; exports report only that the browser download has started. English and Arabic status labels are announced outside busy regions. No network service or device operation is implied.

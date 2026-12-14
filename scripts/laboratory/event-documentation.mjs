@@ -3,7 +3,7 @@ import path from 'node:path';
 import ts from './typescript.mjs';
 
 const cache = new Map();
-const tagPattern = /^md-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const tagPattern = /^awc-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const inside = (root, file) => file.startsWith(root + path.sep);
 const propertyName = node => node && (ts.isIdentifier(node) || ts.isStringLiteralLike(node) || ts.isNumericLiteral(node)) ? node.text : undefined;
 const description = node => (node.jsDoc || []).map(doc => ts.getTextOfJSDocComment(doc.comment) || '').filter(Boolean).join('\n\n').trim();

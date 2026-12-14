@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// md-color-picker's methods for a mounted picker (`show()` / `close()`, the source's popover methods).
+/// awc-color-picker's methods for a mounted picker (`show()` / `close()`, the source's popover methods).
 ///
 /// Attach with `.awcColorPickerController(controller)` (every picker below) or `.awcColorPickerController(controller, for: id)`
 /// (the picker whose node has that id). As in the source, both act on a popover picker only and `show()` does nothing while
@@ -33,7 +33,7 @@ private struct AWCColorPickerControllerModifier: ViewModifier {
     func body(content: Content) -> some View { var c = inherited; c[id] = controller; return content.environment(\.awcColorPickerControllers, c) }
 }
 public extension View {
-    /// Binds `controller` to the md-color-picker with node id `id`, or to every picker below when `id` is nil.
+    /// Binds `controller` to the awc-color-picker with node id `id`, or to every picker below when `id` is nil.
     func awcColorPickerController(_ controller: AWCColorPickerController, for id: String? = nil) -> some View {
         modifier(AWCColorPickerControllerModifier(id: id ?? "", controller: controller))
     }

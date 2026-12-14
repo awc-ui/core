@@ -86,7 +86,7 @@ const NITRO_PRESET = process.env.NITRO_PRESET || 'node-server';
  *   the kit's `basePath` does not carry one, so it is appended here rather than
  *   the path being written out a second time.
  * - `ssr: true`, which now means what it says.
- * - The `md-*` / `awc-*` custom-element compiler option: without it Vue warns
+ * - The `awc-*` / `awc-*` custom-element compiler option: without it Vue warns
  *   on every tag at compile time and tries to resolve them as components at
  *   runtime, on the server as well as in the browser.
  *
@@ -123,13 +123,13 @@ export default defineNuxtConfig({
   },
 
   /**
-   * `md-*` and `awc-*` are custom elements, not Vue components. Without this
+   * `awc-*` and `awc-*` are custom elements, not Vue components. Without this
    * Vue warns on every single one at compile time and tries to resolve them as
    * components at runtime.
    */
   vue: {
     compilerOptions: {
-      isCustomElement: (tag: string) => tag.startsWith('md-') || tag.startsWith('awc-'),
+      isCustomElement: (tag: string) => tag.startsWith('awc-'),
     },
   },
 

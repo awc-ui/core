@@ -28,7 +28,7 @@ ${recipe.html}
   import '@awc-ui/core/define';
 
   const root = document.querySelector('#recipe');
-  const components = [...root.querySelectorAll('*')].filter(el => el.localName.startsWith('md-'));
+  const components = [...root.querySelectorAll('*')].filter(el => el.localName.startsWith('awc-'));
   await Promise.all(components.map(el => customElements.whenDefined(el.localName)));
 
   ${recipe.setup.toString()}
@@ -45,10 +45,10 @@ function exampleCard(item, href) {
     ? `<img src="/laboratory/thumbnails/${escape(item.id)}.jpg" loading="lazy" decoding="async" alt="" width="1152" height="720">`
     : ['light', 'dark'].map(mode => `<img data-recipe-theme="${mode}" src="/laboratory/thumbnails/${escape(item.id)}-${mode}.png" loading="lazy" decoding="async" alt="" width="840" height="525">`).join('');
   return `<a class="example-card" ${destination} aria-label="${escape(item.title)}${app ? ' (opens in a new tab)' : ''}">
-    <md-card full-width variant="outlined">
+    <awc-card full-width variant="outlined">
       <div class="example-image">${preview}</div>
       <div class="example-caption"><h2>${escape(item.title)}</h2>${icon(app ? 'open_in_new' : 'arrow_forward')}</div>
-    </md-card>
+    </awc-card>
   </a>`;
 }
 
@@ -57,29 +57,29 @@ export function renderExamples({ workspace, guides, guideId, href, navigate, pai
   const index = Math.max(0, collections.findIndex(item => guideId === item.id || guideId.startsWith(item.prefix)));
   const selected = collections[index];
   const recipe = selected.id === 'recipes' && selected.items.find(item => item.id === guideId);
-  const tabs = collections.map(({ id, title, icon, items }, i) => `<md-navigation-rail-tab
+  const tabs = collections.map(({ id, title, icon, items }, i) => `<awc-navigation-rail-tab
     value="${id}" label="${title}" title="${title}" data-count="${items.length}" icon="${icon}" density="-2"
     data-laboratory-route="examples" data-guide-route="${id}" href="${escape(href(id))}"${i === index ? ' active' : ''}>
-  </md-navigation-rail-tab>`).join('');
+  </awc-navigation-rail-tab>`).join('');
   workspace.setAttribute('aria-labelledby', 'laboratory-guide-title');
   workspace.innerHTML = `<div class="shell handbook example-browser">
     <aside class="sidebar handbook-sidebar" aria-label="Showcase navigation">
       <div class="sidebar-heading"><span>SHOWCASE</span></div>
-      <md-text-field id="laboratory-guide-search" variant="outlined" density="-3" placeholder="Search showcase…" aria-label="Search recipes and apps" clearable="internal"></md-text-field>
+      <awc-text-field id="laboratory-guide-search" variant="outlined" density="-3" placeholder="Search showcase…" aria-label="Search recipes and apps" clearable="internal"></awc-text-field>
       <div id="laboratory-guide-index">
-        <md-navigation-rail id="laboratory-topic-navigation" label="Showcase" variant="expanded" density="-2" active-index="${index}">${tabs}</md-navigation-rail>
+        <awc-navigation-rail id="laboratory-topic-navigation" label="Showcase" variant="expanded" density="-2" active-index="${index}">${tabs}</awc-navigation-rail>
       </div>
     </aside>
     <article id="laboratory-guide-reader" class="handbook-reader" aria-labelledby="laboratory-guide-title">
-      <div class="handbook-topic-picker"><md-select label="Collection" density="-2" value="${selected.id}">
-        ${collections.map(({id,title,items}) => `<md-select-option value="${id}">${title} (${items.length})</md-select-option>`).join('')}
-      </md-select></div>
+      <div class="handbook-topic-picker"><awc-select label="Collection" density="-2" value="${selected.id}">
+        ${collections.map(({id,title,items}) => `<awc-select-option value="${id}">${title} (${items.length})</awc-select-option>`).join('')}
+      </awc-select></div>
       <div id="example-results" hidden></div>
       <div id="handbook-body"></div>
       <p id="laboratory-guide-notice" class="handbook-notice" role="status" aria-live="polite"></p>
     </article>
   </div>`;
-  workspace.querySelector('.handbook-topic-picker md-select').addEventListener('mdChange', event => {
+  workspace.querySelector('.handbook-topic-picker awc-select').addEventListener('mdChange', event => {
     if (collections.some(item => item.id === event.detail)) navigate('examples', event.detail);
   });
   const reader = workspace.querySelector('#handbook-body');
@@ -147,18 +147,18 @@ async function renderRecipe(reader, item, href, paintCode, codeBlock) {
   const frameUrl = `/laboratory/recipe-frame.html?recipe=${encodeURIComponent(slug)}`;
   reader.innerHTML = `<a class="example-back" href="${escape(href('recipes'))}" data-laboratory-route="examples" data-guide-route="recipes">${icon('arrow_back')}All recipes</a>
     <header class="handbook-heading"><div><h1 tabindex="-1" id="laboratory-guide-title">${escape(item.title)}</h1><p>${escape(item.summary)}</p></div></header>
-    <md-card class="recipe-live" full-width variant="outlined">
+    <awc-card class="recipe-live" full-width variant="outlined">
       <div class="handbook-demo-bar"><span>${icon('visibility')}Live preview</span>
-        <div><md-icon-button data-recipe-reset icon="restart_alt" aria-label="Reset recipe" title="Reset recipe"></md-icon-button>
+        <div><awc-icon-button data-recipe-reset icon="restart_alt" aria-label="Reset recipe" title="Reset recipe"></awc-icon-button>
           <a target="_blank" rel="noopener noreferrer" href="${frameUrl}" aria-label="Open preview in a new tab" title="Open preview in a new tab">${icon('open_in_new')}</a></div>
       </div>
       <iframe title="${escape(item.title)} interactive example" src="${frameUrl}"></iframe>
-    </md-card>
+    </awc-card>
     <section class="recipe-source">
       <h2>Implementation</h2>
-      <md-tabs variant="secondary" tab-width="auto" aria-label="Recipe technology" active-tab-index="0">
-        ${technologies.map(([lang, title]) => `<md-tab inline-icon label="${title}">${usageBrandIcon(lang)}</md-tab>`).join('')}
-      </md-tabs>
+      <awc-tabs variant="secondary" tab-width="auto" aria-label="Recipe technology" active-tab-index="0">
+        ${technologies.map(([lang, title]) => `<awc-tab inline-icon label="${title}">${usageBrandIcon(lang)}</awc-tab>`).join('')}
+      </awc-tabs>
       <div data-recipe-source role="tabpanel"></div>
     </section>`;
   const frame = reader.querySelector('iframe');
@@ -185,7 +185,7 @@ async function renderRecipe(reader, item, href, paintCode, codeBlock) {
     source.innerHTML = codeBlock({ filename, language }, language);
     paintCode(source.querySelector('pre'), recipeSource(recipe, language), language);
   }
-  reader.querySelector('md-tabs').addEventListener('mdTabChange', event => {
+  reader.querySelector('awc-tabs').addEventListener('mdTabChange', event => {
     if (technologies[event.detail.index]) show(event.detail.index);
   });
   show(0);

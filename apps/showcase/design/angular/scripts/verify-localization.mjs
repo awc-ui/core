@@ -160,19 +160,19 @@ try {
       const lens = createLens();
       try {
         lens.entries = [
-          { tag: "md-button", count: 1, markup: "<md-button></md-button>" },
-          { tag: "md-slider", count: 1, markup: "<md-slider></md-slider>" },
+          { tag: "awc-button", count: 1, markup: "<awc-button></awc-button>" },
+          { tag: "awc-slider", count: 1, markup: "<awc-slider></awc-slider>" },
         ];
         lens.query = "زر";
         assert.equal(
           lens.filtered[0]?.tag,
-          "md-button",
+          "awc-button",
           "Lens accepts a localized component type",
         );
         lens.query = "slider";
         assert.equal(
           lens.filtered[0]?.tag,
-          "md-slider",
+          "awc-slider",
           "Lens still accepts source/API terminology",
         );
       } finally {

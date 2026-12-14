@@ -1,5 +1,5 @@
 // Separate descriptor controls; retained previews use the compatible data/labels API.
-export const CHART_DATA_TAGS = Object.freeze(['md-pie-chart', 'md-sparkline']);
+export const CHART_DATA_TAGS = Object.freeze(['awc-pie-chart', 'awc-sparkline']);
 export const PIE_SLICE_FIELDS = Object.freeze([
   { name: 'label', key: 'label', kind: 'text', required: true },
   { name: 'value', key: 'value', kind: 'number', required: true },
@@ -109,22 +109,22 @@ export function changeSparklinePoints(props, action, index, kinds) {
 }
 function actions(kind, path, index, count) {
   const label = `${kind} ${pathText(path)}`, key = pathKey(path);
-  return `<div class="chart-series-actions">${[['up','↑'],['down','↓'],['remove','Remove']].map(([action,text]) => `<md-button variant="text" size="xs" data-chart-data-action="${action}" data-chart-data-path="${key}" aria-label="${action === 'remove' ? 'Remove' : 'Move'} ${label.toLowerCase()}${action === 'remove' ? '' : ` ${action}`}" ${action === 'up' && index === 0 || action === 'down' && index === count - 1 ? 'disabled' : ''}>${text}</md-button>`).join('')}</div>`;
+  return `<div class="chart-series-actions">${[['up','↑'],['down','↓'],['remove','Remove']].map(([action,text]) => `<awc-button variant="text" size="xs" data-chart-data-action="${action}" data-chart-data-path="${key}" aria-label="${action === 'remove' ? 'Remove' : 'Move'} ${label.toLowerCase()}${action === 'remove' ? '' : ` ${action}`}" ${action === 'up' && index === 0 || action === 'down' && index === count - 1 ? 'disabled' : ''}>${text}</awc-button>`).join('')}</div>`;
 }
 function fieldControl(spec, value, path, kind) {
   const id = `prop-chart-data-${pathKey(path)}-${spec.name}`;
   const label = `${kind} ${pathText(path)} ${spec.name}`;
   const attrs = `id="${id}" data-chart-data-field="${spec.name}" data-chart-data-path="${pathKey(path)}" aria-label="${escape(label)}" aria-describedby="${id}-error"`;
   let control;
-  if (spec.kind === 'boolean') control = `<md-select ${attrs} variant="outlined" density="-3" value="${escape(value === undefined || value === null ? '' : String(value))}"><md-select-option value="">Default</md-select-option><md-select-option value="true">On</md-select-option><md-select-option value="false">Off</md-select-option></md-select>`;
-  else control = `<md-text-field ${attrs} variant="outlined" density="-3" type="${spec.kind === 'number' ? 'number' : 'text'}" value="${escape(value)}" placeholder="${kind === 'Point' && spec.name === 'value' ? 'Gap (null)' : 'Default'}"></md-text-field>`;
-  return `<div class="chart-series-field"><div class="prop-heading"><label class="prop-label" for="${id}"><code>${spec.name}</code></label>${!spec.required && spec.kind === 'text' ? `<md-button variant="text" size="xs" data-chart-data-unset="${spec.name}" data-chart-data-path="${pathKey(path)}" aria-label="Unset ${escape(label)}">Unset</md-button>` : ''}</div>${control}<span class="prop-error" role="status" id="${id}-error" hidden></span></div>`;
+  if (spec.kind === 'boolean') control = `<awc-select ${attrs} variant="outlined" density="-3" value="${escape(value === undefined || value === null ? '' : String(value))}"><awc-select-option value="">Default</awc-select-option><awc-select-option value="true">On</awc-select-option><awc-select-option value="false">Off</awc-select-option></awc-select>`;
+  else control = `<awc-text-field ${attrs} variant="outlined" density="-3" type="${spec.kind === 'number' ? 'number' : 'text'}" value="${escape(value)}" placeholder="${kind === 'Point' && spec.name === 'value' ? 'Gap (null)' : 'Default'}"></awc-text-field>`;
+  return `<div class="chart-series-field"><div class="prop-heading"><label class="prop-label" for="${id}"><code>${spec.name}</code></label>${!spec.required && spec.kind === 'text' ? `<awc-button variant="text" size="xs" data-chart-data-unset="${spec.name}" data-chart-data-path="${pathKey(path)}" aria-label="Unset ${escape(label)}">Unset</awc-button>` : ''}</div>${control}<span class="prop-error" role="status" id="${id}-error" hidden></span></div>`;
 }
 function pieCards(data, path = []) {
   const list = Array.isArray(data) ? data : [];
   return list.map((item, index) => {
     const at = [...path, index], label = `Slice ${pathText(at)}`;
-    return `<section class="chart-series-card" aria-label="${label}"><header><h4>${label}</h4>${actions('Slice', at, index, list.length)}</header>${record(item) ? PIE_SLICE_FIELDS.slice(0,3).map(spec => fieldControl(spec,item[spec.key],at,'Slice')).join('') + `<details data-chart-data-details="fields-${pathKey(at)}"><summary>More slice properties</summary>${PIE_SLICE_FIELDS.slice(3).map(spec=>fieldControl(spec,item[spec.key],at,'Slice')).join('')}</details><details data-chart-data-details="children-${pathKey(at)}"><summary>childSlices · ${Array.isArray(item.children) ? item.children.length : 0}</summary><p class="prop-note">Nested slices divide this slice into another ring.</p>${pieCards(item.children,at)}<md-button variant="tonal" size="xs" data-chart-data-action="add" data-chart-data-path="${pathKey(at)}" aria-label="Add child slice to ${label.toLowerCase()}">Add child slice</md-button></details>` : '<p class="prop-note">This entry is not a slice object. Remove it to add a new slice.</p>'}</section>`;
+    return `<section class="chart-series-card" aria-label="${label}"><header><h4>${label}</h4>${actions('Slice', at, index, list.length)}</header>${record(item) ? PIE_SLICE_FIELDS.slice(0,3).map(spec => fieldControl(spec,item[spec.key],at,'Slice')).join('') + `<details data-chart-data-details="fields-${pathKey(at)}"><summary>More slice properties</summary>${PIE_SLICE_FIELDS.slice(3).map(spec=>fieldControl(spec,item[spec.key],at,'Slice')).join('')}</details><details data-chart-data-details="children-${pathKey(at)}"><summary>childSlices · ${Array.isArray(item.children) ? item.children.length : 0}</summary><p class="prop-note">Nested slices divide this slice into another ring.</p>${pieCards(item.children,at)}<awc-button variant="tonal" size="xs" data-chart-data-action="add" data-chart-data-path="${pathKey(at)}" aria-label="Add child slice to ${label.toLowerCase()}">Add child slice</awc-button></details>` : '<p class="prop-note">This entry is not a slice object. Remove it to add a new slice.</p>'}</section>`;
   }).join('');
 }
 function pointCards(props) {
@@ -133,19 +133,19 @@ function pointCards(props) {
     const label = props.labels?.[index];
     const kind = rememberLabelKinds(props).get(index) ?? labelKind(label);
     const id = `prop-chart-data-${index}-labelKind`;
-    return `<section class="chart-series-card" aria-label="Point ${index+1}"><header><h4>Point ${index+1}</h4>${actions('Point',[index],index,list.length)}</header>${fieldControl({name:'value',kind:'number',required:true},value,[index],'Point')}<p class="prop-note">Leave value blank for a gap (null). Zero is a plotted value.</p><div class="chart-series-field"><label class="prop-label" for="${id}"><code>label</code></label><md-select id="${id}" variant="outlined" density="-3" data-chart-data-field="labelKind" data-chart-data-path="${index}" aria-label="Point ${index+1} label type" value="${kind}"><md-select-option value="default">Default (index)</md-select-option><md-select-option value="text">Text</md-select-option><md-select-option value="number">Number</md-select-option>${kind === 'preserved' ? '<md-select-option value="preserved" disabled>Preserved value</md-select-option>' : ''}</md-select><span class="prop-error" role="status" id="${id}-error" hidden></span></div>${['text','number'].includes(kind) ? fieldControl({name:'label',kind,required:true},label,[index],'Point') : ''}</section>`;
+    return `<section class="chart-series-card" aria-label="Point ${index+1}"><header><h4>Point ${index+1}</h4>${actions('Point',[index],index,list.length)}</header>${fieldControl({name:'value',kind:'number',required:true},value,[index],'Point')}<p class="prop-note">Leave value blank for a gap (null). Zero is a plotted value.</p><div class="chart-series-field"><label class="prop-label" for="${id}"><code>label</code></label><awc-select id="${id}" variant="outlined" density="-3" data-chart-data-field="labelKind" data-chart-data-path="${index}" aria-label="Point ${index+1} label type" value="${kind}"><awc-select-option value="default">Default (index)</awc-select-option><awc-select-option value="text">Text</awc-select-option><awc-select-option value="number">Number</awc-select-option>${kind === 'preserved' ? '<awc-select-option value="preserved" disabled>Preserved value</awc-select-option>' : ''}</awc-select><span class="prop-error" role="status" id="${id}-error" hidden></span></div>${['text','number'].includes(kind) ? fieldControl({name:'label',kind,required:true},label,[index],'Point') : ''}</section>`;
   }).join('');
 }
 export function renderChartDataEditor(tag, props) {
   if (!CHART_DATA_TAGS.includes(tag)) return '';
-  const pie = tag === 'md-pie-chart', name = pie ? 'Slices' : 'Points';
+  const pie = tag === 'awc-pie-chart', name = pie ? 'Slices' : 'Points';
   const data = Array.isArray(props.data) ? props.data : [];
-  return `<section class="prop-control chart-data-editor" data-search="data labels value label color selected radius sliceid id slicehidden hidden childslices children slices points gaps" aria-label="Chart ${name.toLowerCase()}"><div class="chart-series-toolbar"><strong>${name}<span class="chart-series-count">${data.length}</span></strong><md-button variant="tonal" size="xs" data-chart-data-action="add" data-chart-data-path="" aria-label="Add ${pie ? 'slice' : 'point'}">Add ${pie ? 'slice' : 'point'}</md-button></div><p class="prop-note">Configure each ${pie ? 'slice' : 'point'} separately. Changes update the chart and usage code.</p>${pie ? pieCards(data) : pointCards(props)}${!data.length ? `<p class="prop-note chart-series-empty">No ${name.toLowerCase()} yet.</p>` : ''}${!pie && Array.isArray(props.labels) && props.labels.length > data.length ? '<p class="prop-note">Additional labels beyond the current points are preserved in the labels property.</p>' : ''}</section>`;
+  return `<section class="prop-control chart-data-editor" data-search="data labels value label color selected radius sliceid id slicehidden hidden childslices children slices points gaps" aria-label="Chart ${name.toLowerCase()}"><div class="chart-series-toolbar"><strong>${name}<span class="chart-series-count">${data.length}</span></strong><awc-button variant="tonal" size="xs" data-chart-data-action="add" data-chart-data-path="" aria-label="Add ${pie ? 'slice' : 'point'}">Add ${pie ? 'slice' : 'point'}</awc-button></div><p class="prop-note">Configure each ${pie ? 'slice' : 'point'} separately. Changes update the chart and usage code.</p>${pie ? pieCards(data) : pointCards(props)}${!data.length ? `<p class="prop-note chart-series-empty">No ${name.toLowerCase()} yet.</p>` : ''}${!pie && Array.isArray(props.labels) && props.labels.length > data.length ? '<p class="prop-note">Additional labels beyond the current points are preserved in the labels property.</p>' : ''}</section>`;
 }
 export function bindChartDataEditor(root, {tag,getProps,onChange,onStructureChange,searchInput}) {
   if (!CHART_DATA_TAGS.includes(tag)) return () => {};
-  const pie = tag === 'md-pie-chart';
-  root.querySelectorAll('[data-chart-data-field]').forEach(input => input.addEventListener(input.tagName === 'MD-SELECT' ? 'mdChange' : 'mdInput', event => {
+  const pie = tag === 'awc-pie-chart';
+  root.querySelectorAll('[data-chart-data-field]').forEach(input => input.addEventListener(input.tagName === 'AWC-SELECT' ? 'mdChange' : 'mdInput', event => {
     if (event.target !== input) return;
     const error = root.querySelector(`#${input.id}-error`);
     try {

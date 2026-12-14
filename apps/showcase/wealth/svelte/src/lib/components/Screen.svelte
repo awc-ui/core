@@ -8,7 +8,7 @@
 
   SLOTS: the default slot is the screen body; `aside` puts chips, dots or
   counts beside the heading; `actions` renders screen-level actions inside an
-  `md-toolbar` (one tab stop, arrow-key movement — emphasise at most one
+  `awc-toolbar` (one tab stop, arrow-key movement — emphasise at most one
   control, the FAB in the rail is already the screen's loudest); `skeleton` is
   the measured placeholder shown while the screen settles — omit it and the
   screen gets `<ScreenSkeleton>`, which is only right for pages with nothing
@@ -22,7 +22,7 @@
   locale, by construction rather than by arithmetic). The skeleton is
   absolutely positioned over it in `.screen-stage__placeholder`. The children
   render ONCE, never as a second copy: element ids in this app are literals
-  (`md-menu` resolves `anchor` with `getElementById`), so two mounted copies
+  (`awc-menu` resolves `anchor` with `getElementById`), so two mounted copies
   would double every id.
 -->
 <script lang="ts" context="module">
@@ -140,10 +140,10 @@
          are. `vibrant` puts the pill on primary-container and applies the MD3
          expressive toolbar-only token map to the icon buttons inside it —
          scoped to slotted children, so it touches nothing else. This is the
-         app's ONLY `md-toolbar`; every screen's actions pass through here. -->
-    <md-toolbar variant="floating" color="vibrant" aria-label={$t('wealth.nav.toolbar')}>
+         app's ONLY `awc-toolbar`; every screen's actions pass through here. -->
+    <awc-toolbar variant="floating" color="vibrant" aria-label={$t('wealth.nav.toolbar')}>
       <slot name="actions" />
-    </md-toolbar>
+    </awc-toolbar>
   </div>
 {/if}
 

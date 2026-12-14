@@ -17,7 +17,7 @@
 //   * Parent toggled →
 //       all children set to parent.checked, indeterminate cleared
 //
-// We assign children programmatically. Per md-checkbox docs the component
+// We assign children programmatically. Per awc-checkbox docs the component
 // only emits `mdChange` on user interaction, NOT on programmatic property
 // writes — so this two-way wiring can't loop infinitely.
 
@@ -38,11 +38,11 @@ const { label = "Live Preview" } = Astro.props;
   <div class="component-demo__preview hierarchical-demo" data-checkbox-tree>
     <div class="hierarchical-demo__group">
       <label class="hierarchical-demo__row hierarchical-demo__row--parent">
-        <md-checkbox
+        <awc-checkbox
           data-tree-parent
           indeterminate
           aria-controls="opt-fruits opt-veggies opt-dairy"
-        ></md-checkbox>
+        ></awc-checkbox>
         <span class="hierarchical-demo__parent-label">Select all groceries</span>
       </label>
 
@@ -52,15 +52,15 @@ const { label = "Live Preview" } = Astro.props;
         aria-label="Grocery categories"
       >
         <label class="hierarchical-demo__row">
-          <md-checkbox id="opt-fruits" data-tree-child checked></md-checkbox>
+          <awc-checkbox id="opt-fruits" data-tree-child checked></awc-checkbox>
           <span>Fruits</span>
         </label>
         <label class="hierarchical-demo__row">
-          <md-checkbox id="opt-veggies" data-tree-child></md-checkbox>
+          <awc-checkbox id="opt-veggies" data-tree-child></awc-checkbox>
           <span>Vegetables</span>
         </label>
         <label class="hierarchical-demo__row">
-          <md-checkbox id="opt-dairy" data-tree-child checked></md-checkbox>
+          <awc-checkbox id="opt-dairy" data-tree-child checked></awc-checkbox>
           <span>Dairy</span>
         </label>
       </div>
@@ -109,13 +109,13 @@ const { label = "Live Preview" } = Astro.props;
         });
       };
 
-      // Child → parent. md-checkbox only emits mdChange on real user
+      // Child → parent. awc-checkbox only emits mdChange on real user
       // interaction, so this listener is safe to keep always-on.
       children.forEach((child) => {
         child.addEventListener("mdChange", () => syncParent());
       });
 
-      // Parent → children. After md-checkbox's own click logic flips
+      // Parent → children. After awc-checkbox's own click logic flips
       // .checked / .indeterminate, mirror the new checked state onto
       // every child. (Clicking an indeterminate parent toggles it to
       // checked → children all check.)

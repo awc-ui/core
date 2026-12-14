@@ -6,7 +6,7 @@ import { loadModules } from "./support/bundle.mjs";
 
 const { createLibrary, CIRCUIT_CONNECTION_EVENT, installCircuitReconnection } = await loadModules(["./client/src/library.ts", "./client/src/reconnection.ts"]);
 
-const tag = "md-text-field";
+const tag = "awc-text-field";
 const id = "a".repeat(32);
 const oldConnection = "b".repeat(32);
 const newConnection = "c".repeat(32);
@@ -283,7 +283,7 @@ test("removal after reconciliation aborts the readout handoff without revealing 
   const scope = document.defaultView;
   host.setAttribute("data-awc-browser-pending", "");
   const readout = document.createElement("span");
-  readout.setAttribute("data-awc-browser-placeholder", "md-text-field");
+  readout.setAttribute("data-awc-browser-placeholder", "awc-text-field");
   host.append(readout);
   let callback;
   const cancelled = [];

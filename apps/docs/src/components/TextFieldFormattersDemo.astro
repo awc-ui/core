@@ -2,7 +2,7 @@
 // TextFieldFormattersDemo.astro
 //
 // Live showcase of `formatter` + `parser` + `format-on` patterns for
-// `md-text-field`. Formatters and parsers are JS-only — they cannot
+// `awc-text-field`. Formatters and parsers are JS-only — they cannot
 // be expressed as HTML attributes — so the wiring lives in a
 // module-level script at the bottom of this file. Astro emits that
 // as a real ES module that runs after the custom elements have been
@@ -22,7 +22,7 @@ import ComponentDemo from "./ComponentDemo.astro";
 // Markup for the live preview pane. `id`s are referenced by the
 // wiring script below.
 const demoHtml = `<div style="display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(220px, 1fr)); max-width: 720px;">
-  <md-text-field
+  <awc-text-field
     id="tf-fmt-card"
     variant="outlined"
     label="Credit card"
@@ -34,9 +34,9 @@ const demoHtml = `<div style="display: grid; gap: 16px; grid-template-columns: r
     autocomplete="cc-number"
   >
     <span slot="leading-icon" class="material-symbols-outlined">credit_card</span>
-  </md-text-field>
+  </awc-text-field>
 
-  <md-text-field
+  <awc-text-field
     id="tf-fmt-phone"
     variant="filled"
     label="US phone"
@@ -48,9 +48,9 @@ const demoHtml = `<div style="display: grid; gap: 16px; grid-template-columns: r
     autocomplete="tel-national"
   >
     <span slot="leading-icon" class="material-symbols-outlined">call</span>
-  </md-text-field>
+  </awc-text-field>
 
-  <md-text-field
+  <awc-text-field
     id="tf-fmt-date"
     variant="outlined"
     label="Date (MM/DD/YYYY)"
@@ -61,9 +61,9 @@ const demoHtml = `<div style="display: grid; gap: 16px; grid-template-columns: r
     inputmode="numeric"
   >
     <span slot="leading-icon" class="material-symbols-outlined">event</span>
-  </md-text-field>
+  </awc-text-field>
 
-  <md-text-field
+  <awc-text-field
     id="tf-fmt-iban"
     variant="filled"
     label="IBAN"
@@ -73,9 +73,9 @@ const demoHtml = `<div style="display: grid; gap: 16px; grid-template-columns: r
     autocomplete="off"
   >
     <span slot="leading-icon" class="material-symbols-outlined">account_balance</span>
-  </md-text-field>
+  </awc-text-field>
 
-  <md-text-field
+  <awc-text-field
     id="tf-fmt-currency"
     variant="outlined"
     label="Amount"
@@ -85,9 +85,9 @@ const demoHtml = `<div style="display: grid; gap: 16px; grid-template-columns: r
     format-on="blur"
     inputmode="decimal"
     supporting-text="Type 1234567.89 then Tab away"
-  ></md-text-field>
+  ></awc-text-field>
 
-  <md-text-field
+  <awc-text-field
     id="tf-fmt-hex"
     variant="filled"
     label="Hex colour"
@@ -97,7 +97,7 @@ const demoHtml = `<div style="display: grid; gap: 16px; grid-template-columns: r
     supporting-text='Type "abc123" then Tab away'
   >
     <span slot="leading-icon" class="material-symbols-outlined">palette</span>
-  </md-text-field>
+  </awc-text-field>
 </div>`;
 
 // Idiomatic copy-paste markup — same six fields without the demo-only
@@ -110,12 +110,12 @@ const demoHtml = `<div style="display: grid; gap: 16px; grid-template-columns: r
 // otherwise try to parse the escaped template-literal `\`…\`` /
 // `\${…}` syntax inside this string as real JavaScript).
 const codeHtml = `<!-- Six formatter recipes — each demonstrates a different format-on / restrict pairing -->
-<md-text-field id="card"      variant="outlined" label="Credit card"      restrict="numeric"      max-length="16" format-on="input" inputmode="numeric" autocomplete="cc-number"></md-text-field>
-<md-text-field id="phone"     variant="filled"   label="US phone"         restrict="numeric"      max-length="10" format-on="input" inputmode="tel"     autocomplete="tel-national"></md-text-field>
-<md-text-field id="date"      variant="outlined" label="Date (MM/DD/YYYY)" restrict="numeric"     max-length="8"  format-on="input" inputmode="numeric"></md-text-field>
-<md-text-field id="iban"      variant="filled"   label="IBAN"             restrict="alphanumeric" format-on="input"></md-text-field>
-<md-text-field id="amount"    variant="outlined" label="Amount" prefix-text="$" suffix-text="USD" restrict="decimal" format-on="blur" inputmode="decimal"></md-text-field>
-<md-text-field id="hex"       variant="filled"   label="Hex colour"       max-length="6"  format-on="blur"></md-text-field>
+<awc-text-field id="card"      variant="outlined" label="Credit card"      restrict="numeric"      max-length="16" format-on="input" inputmode="numeric" autocomplete="cc-number"></awc-text-field>
+<awc-text-field id="phone"     variant="filled"   label="US phone"         restrict="numeric"      max-length="10" format-on="input" inputmode="tel"     autocomplete="tel-national"></awc-text-field>
+<awc-text-field id="date"      variant="outlined" label="Date (MM/DD/YYYY)" restrict="numeric"     max-length="8"  format-on="input" inputmode="numeric"></awc-text-field>
+<awc-text-field id="iban"      variant="filled"   label="IBAN"             restrict="alphanumeric" format-on="input"></awc-text-field>
+<awc-text-field id="amount"    variant="outlined" label="Amount" prefix-text="$" suffix-text="USD" restrict="decimal" format-on="blur" inputmode="decimal"></awc-text-field>
+<awc-text-field id="hex"       variant="filled"   label="Hex colour"       max-length="6"  format-on="blur"></awc-text-field>
 
 \x3Cscript type="module">
   import '@awc-ui/core/define';

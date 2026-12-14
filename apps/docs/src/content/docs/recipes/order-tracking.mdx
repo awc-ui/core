@@ -8,12 +8,12 @@ tableOfContents:
 import ComponentDemo from "../../../components/ComponentDemo.astro";
 
 **Where's my package, answered on one screen.** A vertical
-[`md-stepper`](/components/stepper/) plays the shipment timeline — completed
+[`awc-stepper`](/components/stepper/) plays the shipment timeline — completed
 scans above, the current leg expanded, future stages greyed out and
-unreachable. The header pairs an [`md-chip`](/components/chip/) state token
-with a pulsing [`md-status-dot`](/components/status-dot/) for the live carrier
-feed, an [`md-meter`](/components/meter/) reads out kilometres covered on the
-route, and an [`md-side-sheet`](/components/side-sheet/) keeps contact options
+unreachable. The header pairs an [`awc-chip`](/components/chip/) state token
+with a pulsing [`awc-status-dot`](/components/status-dot/) for the live carrier
+feed, an [`awc-meter`](/components/meter/) reads out kilometres covered on the
+route, and an [`awc-side-sheet`](/components/side-sheet/) keeps contact options
 one tap away without leaving the page.
 
 <ComponentDemo
@@ -25,14 +25,14 @@ one tap away without leaving the page.
       <span style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">AWB 3805 5521 0021 &middot; Curier Express</span>
     </div>
     <div style="display: flex; align-items: center; gap: 16px;">
-      <md-chip data-state-chip label="In transit" color="info" appearance="filled"></md-chip>
+      <awc-chip data-state-chip label="In transit" color="info" appearance="filled"></awc-chip>
       <span style="display: inline-flex; align-items: center; gap: 10px;">
-        <md-status-dot data-feed-dot state="online" live label="Carrier feed live" inline></md-status-dot>
+        <awc-status-dot data-feed-dot state="online" live label="Carrier feed live" inline></awc-status-dot>
         <span data-feed-text style="font: var(--md-sys-typescale-label-medium); color: var(--md-sys-color-on-surface-variant);">Live feed</span>
       </span>
     </div>
   </div>
-  <md-meter
+  <awc-meter
     data-route-meter
     label="Route progress — Bucharest to Cluj-Napoca"
     max="449"
@@ -40,104 +40,104 @@ one tap away without leaving the page.
     value-text="302 km of 449 km"
     show-label
     show-value
-  ></md-meter>
-  <md-stepper data-timeline orientation="vertical" nav="false" auto-complete="false" active="2" label="Shipment timeline">
-    <md-step label="Order placed" description="Mon 18 Aug, 09:14" completed editable>
+  ></awc-meter>
+  <awc-stepper data-timeline orientation="vertical" nav="false" auto-complete="false" active="2" label="Shipment timeline">
+    <awc-step label="Order placed" description="Mon 18 Aug, 09:14" completed editable>
       <p style="margin: 0; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">
         Payment of 249,90 lei confirmed. Two items reserved at the Bucharest warehouse.
       </p>
-    </md-step>
-    <md-step label="Packed" description="Mon 18 Aug, 16:40" completed editable>
+    </awc-step>
+    <awc-step label="Packed" description="Mon 18 Aug, 16:40" completed editable>
       <p style="margin: 0; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">
         Sealed in one parcel (1.8 kg) and handed to Curier Express at gate D3.
       </p>
-    </md-step>
-    <md-step label="In transit" description="Last scan: Sibiu hub, 07:52">
+    </awc-step>
+    <awc-step label="In transit" description="Last scan: Sibiu hub, 07:52">
       <p style="margin: 0; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">
         Departed the Sibiu sorting hub on line-haul RO-114. Next scan expected
         at the Cluj-Napoca depot around 13:30.
       </p>
-    </md-step>
-    <md-step label="Out for delivery" description="Estimated Wed 20 Aug">
+    </awc-step>
+    <awc-step label="Out for delivery" description="Estimated Wed 20 Aug">
       <p style="margin: 0; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">
         Courier Andrei V. is on the route — your stop is number 8 of 22.
       </p>
-    </md-step>
-    <md-step label="Delivered" description="Signature required">
+    </awc-step>
+    <awc-step label="Delivered" description="Signature required">
       <p style="margin: 0; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">
         Parcel handed over at the door. A signed proof of delivery is attached
         to this order.
       </p>
-    </md-step>
-  </md-stepper>
+    </awc-step>
+  </awc-stepper>
   <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-    <md-button data-advance variant="tonal">Simulate carrier scan</md-button>
-    <md-button data-contact variant="outlined">Contact support</md-button>
+    <awc-button data-advance variant="tonal">Simulate carrier scan</awc-button>
+    <awc-button data-contact variant="outlined">Contact support</awc-button>
   </div>
 </div>
-<md-side-sheet data-support-sheet variant="modal" headline="Delivery support" detached top-divider bottom-divider>
+<awc-side-sheet data-support-sheet variant="modal" headline="Delivery support" detached top-divider bottom-divider>
   <p style="margin: 0 0 8px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface-variant);">
     Order #48213 &middot; AWB 3805 5521 0021
   </p>
-  <md-list>
-    <md-list-item type="link" href="tel:+40723118402" leading-icon="call"
-      headline="Call the courier" supporting-text="Andrei V. — +40 723 118 402"></md-list-item>
-    <md-list-item type="link" href="mailto:support@curierexpress.ro" leading-icon="mail"
-      headline="Email support" supporting-text="Replies within one business day"></md-list-item>
-    <md-list-item type="button" leading-icon="report"
-      headline="Report a problem" supporting-text="Damaged, delayed, or missing parcel"></md-list-item>
-  </md-list>
-  <md-button slot="actions" data-sheet-done variant="text">Done</md-button>
-</md-side-sheet>`}
+  <awc-list>
+    <awc-list-item type="link" href="tel:+40723118402" leading-icon="call"
+      headline="Call the courier" supporting-text="Andrei V. — +40 723 118 402"></awc-list-item>
+    <awc-list-item type="link" href="mailto:support@curierexpress.ro" leading-icon="mail"
+      headline="Email support" supporting-text="Replies within one business day"></awc-list-item>
+    <awc-list-item type="button" leading-icon="report"
+      headline="Report a problem" supporting-text="Damaged, delayed, or missing parcel"></awc-list-item>
+  </awc-list>
+  <awc-button slot="actions" data-sheet-done variant="text">Done</awc-button>
+</awc-side-sheet>`}
   htmlForCode={`<div class="order-status">
   <header>
     <h2>Order #48213</h2>
-    <md-chip label="In transit" color="info" appearance="filled"></md-chip>
+    <awc-chip label="In transit" color="info" appearance="filled"></awc-chip>
     <span style="position: relative; display: inline-flex;">
-      <md-status-dot state="online" live label="Carrier feed live"></md-status-dot>
+      <awc-status-dot state="online" live label="Carrier feed live"></awc-status-dot>
     </span>
   </header>
 
-  <md-meter label="Route progress — Bucharest to Cluj-Napoca"
+  <awc-meter label="Route progress — Bucharest to Cluj-Napoca"
     max="449" value="302" value-text="302 km of 449 km"
-    show-label show-value></md-meter>
+    show-label show-value></awc-meter>
 
-  <md-stepper orientation="vertical" nav="false" auto-complete="false"
+  <awc-stepper orientation="vertical" nav="false" auto-complete="false"
     active="2" label="Shipment timeline">
-    <md-step label="Order placed" description="Mon 18 Aug, 09:14" completed editable>
+    <awc-step label="Order placed" description="Mon 18 Aug, 09:14" completed editable>
       Payment confirmed. Two items reserved at the Bucharest warehouse.
-    </md-step>
-    <md-step label="Packed" description="Mon 18 Aug, 16:40" completed editable>
+    </awc-step>
+    <awc-step label="Packed" description="Mon 18 Aug, 16:40" completed editable>
       Sealed in one parcel and handed to Curier Express.
-    </md-step>
-    <md-step label="In transit" description="Last scan: Sibiu hub, 07:52">
+    </awc-step>
+    <awc-step label="In transit" description="Last scan: Sibiu hub, 07:52">
       Departed the Sibiu sorting hub on line-haul RO-114.
-    </md-step>
-    <md-step label="Out for delivery" description="Estimated Wed 20 Aug"></md-step>
-    <md-step label="Delivered" description="Signature required"></md-step>
-  </md-stepper>
+    </awc-step>
+    <awc-step label="Out for delivery" description="Estimated Wed 20 Aug"></awc-step>
+    <awc-step label="Delivered" description="Signature required"></awc-step>
+  </awc-stepper>
 
-  <md-button variant="outlined">Contact support</md-button>
+  <awc-button variant="outlined">Contact support</awc-button>
 </div>
 
-<md-side-sheet variant="modal" headline="Delivery support" detached top-divider bottom-divider>
-  <md-list>
-    <md-list-item type="link" href="tel:+40723118402" leading-icon="call"
-      headline="Call the courier" supporting-text="Andrei V. — +40 723 118 402"></md-list-item>
-    <md-list-item type="link" href="mailto:support@curierexpress.ro" leading-icon="mail"
-      headline="Email support" supporting-text="Replies within one business day"></md-list-item>
-    <md-list-item type="button" leading-icon="report"
-      headline="Report a problem" supporting-text="Damaged, delayed, or missing parcel"></md-list-item>
-  </md-list>
-  <md-button slot="actions" variant="text">Done</md-button>
-</md-side-sheet>`}
+<awc-side-sheet variant="modal" headline="Delivery support" detached top-divider bottom-divider>
+  <awc-list>
+    <awc-list-item type="link" href="tel:+40723118402" leading-icon="call"
+      headline="Call the courier" supporting-text="Andrei V. — +40 723 118 402"></awc-list-item>
+    <awc-list-item type="link" href="mailto:support@curierexpress.ro" leading-icon="mail"
+      headline="Email support" supporting-text="Replies within one business day"></awc-list-item>
+    <awc-list-item type="button" leading-icon="report"
+      headline="Report a problem" supporting-text="Damaged, delayed, or missing parcel"></awc-list-item>
+  </awc-list>
+  <awc-button slot="actions" variant="text">Done</awc-button>
+</awc-side-sheet>`}
   script={`
     const chip = root.querySelector('[data-state-chip]');
     const dot = root.querySelector('[data-feed-dot]');
     const feedText = root.querySelector('[data-feed-text]');
     const meter = root.querySelector('[data-route-meter]');
     const timeline = root.querySelector('[data-timeline]');
-    const steps = timeline.querySelectorAll('md-step');
+    const steps = timeline.querySelectorAll('awc-step');
     const advance = root.querySelector('[data-advance]');
     const contact = root.querySelector('[data-contact]');
     const sheet = root.querySelector('[data-support-sheet]');
@@ -177,7 +177,7 @@ one tap away without leaving the page.
     // Slotted side-sheet controls are never auto-wired — open and close it here.
     contact.addEventListener('mdClick', () => sheet.show());
     done.addEventListener('mdClick', () => sheet.close());
-    root.querySelector('md-list-item[type="button"]').addEventListener('mdClick', () => sheet.close());
+    root.querySelector('awc-list-item[type="button"]').addEventListener('mdClick', () => sheet.close());
   `}
   react={`import { useState } from 'react';
 import {
@@ -267,7 +267,7 @@ export default function OrderTracking() {
     </div>
   );
 }`}
-  angular={`// order-tracking.component.ts — standalone; the md-* tags are used directly
+  angular={`// order-tracking.component.ts — standalone; the awc-* tags are used directly
 // (elements registered once in main.ts:  import '@awc-ui/core/define';)
 import { Component, CUSTOM_ELEMENTS_SCHEMA, computed, signal } from '@angular/core';
 
@@ -294,7 +294,7 @@ const SCANS = [
 @Component({
   selector: 'app-order-tracking',
   standalone: true,
-  // Without this the compiler rejects the property bindings on md-* tags.
+  // Without this the compiler rejects the property bindings on awc-* tags.
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   templateUrl: './order-tracking.component.html',
 })
@@ -314,50 +314,50 @@ export class OrderTrackingComponent {
 <div class="order-status">
   <header>
     <h2>Order #48213</h2>
-    <md-chip [label]="current().chip" [color]="current().color" appearance="filled"></md-chip>
+    <awc-chip [label]="current().chip" [color]="current().color" appearance="filled"></awc-chip>
     <span style="position: relative; display: inline-flex;">
-      <md-status-dot [state]="delivered() ? 'neutral' : 'online'" [live]="!delivered()"
-                     [label]="delivered() ? 'Carrier feed closed' : 'Carrier feed live'"></md-status-dot>
+      <awc-status-dot [state]="delivered() ? 'neutral' : 'online'" [live]="!delivered()"
+                     [label]="delivered() ? 'Carrier feed closed' : 'Carrier feed live'"></awc-status-dot>
     </span>
     <span>{{ delivered() ? 'Feed closed' : 'Live feed' }}</span>
   </header>
 
-  <md-meter label="Route progress — Bucharest to Cluj-Napoca" max="449"
+  <awc-meter label="Route progress — Bucharest to Cluj-Napoca" max="449"
             [value]="current().km" [valueText]="current().km + ' km of 449 km'"
-            [color]="delivered() ? 'success' : 'primary'" show-label show-value></md-meter>
+            [color]="delivered() ? 'success' : 'primary'" show-label show-value></awc-meter>
 
-  <md-stepper orientation="vertical" nav="false" auto-complete="false"
+  <awc-stepper orientation="vertical" nav="false" auto-complete="false"
               [active]="active()" label="Shipment timeline">
     @for (s of stages; track s.label; let i = $index) {
-      <md-step [label]="s.label" [description]="s.description"
+      <awc-step [label]="s.label" [description]="s.description"
                [completed]="i < active() || (delivered() && i === active())"
                [editable]="i < active()">
         <p>{{ s.detail }}</p>
-      </md-step>
+      </awc-step>
     }
-  </md-stepper>
+  </awc-stepper>
 
   <div class="actions">
-    <md-button variant="tonal" [disabled]="delivered()" (mdClick)="advance()">
+    <awc-button variant="tonal" [disabled]="delivered()" (mdClick)="advance()">
       {{ delivered() ? 'Shipment delivered' : 'Simulate carrier scan' }}
-    </md-button>
-    <md-button variant="outlined" (mdClick)="supportOpen.set(true)">Contact support</md-button>
+    </awc-button>
+    <awc-button variant="outlined" (mdClick)="supportOpen.set(true)">Contact support</awc-button>
   </div>
 </div>
 
-<md-side-sheet variant="modal" headline="Delivery support" detached top-divider bottom-divider
+<awc-side-sheet variant="modal" headline="Delivery support" detached top-divider bottom-divider
                [open]="supportOpen()" (mdClose)="supportOpen.set(false)">
   <p>Order #48213 · AWB 3805 5521 0021</p>
-  <md-list>
-    <md-list-item type="link" href="tel:+40723118402" leading-icon="call"
-      headline="Call the courier" supporting-text="Andrei V. — +40 723 118 402"></md-list-item>
-    <md-list-item type="link" href="mailto:support@curierexpress.ro" leading-icon="mail"
-      headline="Email support" supporting-text="Replies within one business day"></md-list-item>
-    <md-list-item type="button" leading-icon="report" headline="Report a problem"
-      supporting-text="Damaged, delayed, or missing parcel" (mdClick)="supportOpen.set(false)"></md-list-item>
-  </md-list>
-  <md-button slot="actions" variant="text" (mdClick)="supportOpen.set(false)">Done</md-button>
-</md-side-sheet>`}
+  <awc-list>
+    <awc-list-item type="link" href="tel:+40723118402" leading-icon="call"
+      headline="Call the courier" supporting-text="Andrei V. — +40 723 118 402"></awc-list-item>
+    <awc-list-item type="link" href="mailto:support@curierexpress.ro" leading-icon="mail"
+      headline="Email support" supporting-text="Replies within one business day"></awc-list-item>
+    <awc-list-item type="button" leading-icon="report" headline="Report a problem"
+      supporting-text="Damaged, delayed, or missing parcel" (mdClick)="supportOpen.set(false)"></awc-list-item>
+  </awc-list>
+  <awc-button slot="actions" variant="text" (mdClick)="supportOpen.set(false)">Done</awc-button>
+</awc-side-sheet>`}
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
@@ -443,7 +443,7 @@ function advance() { if (!delivered.value) scan.value += 1; }
   </div>
 </template>`}
   svelte={`<script>
-  // Register the md-* elements once on the client. In SvelteKit, guard it:
+  // Register the awc-* elements once on the client. In SvelteKit, guard it:
   //   if (browser) defineCustomElements(window);
   import { defineCustomElements } from '@awc-ui/svelte';
   defineCustomElements(window);
@@ -481,61 +481,61 @@ function advance() { if (!delivered.value) scan.value += 1; }
 <div class="order-status">
   <header>
     <h2>Order #48213</h2>
-    <md-chip label={current.chip} color={current.color} appearance="filled"></md-chip>
+    <awc-chip label={current.chip} color={current.color} appearance="filled"></awc-chip>
     <span style="position: relative; display: inline-flex;">
-      <md-status-dot state={delivered ? 'neutral' : 'online'} live={!delivered}
-                     label={delivered ? 'Carrier feed closed' : 'Carrier feed live'}></md-status-dot>
+      <awc-status-dot state={delivered ? 'neutral' : 'online'} live={!delivered}
+                     label={delivered ? 'Carrier feed closed' : 'Carrier feed live'}></awc-status-dot>
     </span>
     <span>{delivered ? 'Feed closed' : 'Live feed'}</span>
   </header>
 
-  <md-meter label="Route progress — Bucharest to Cluj-Napoca" max="449"
+  <awc-meter label="Route progress — Bucharest to Cluj-Napoca" max="449"
             value={current.km} value-text={current.km + ' km of 449 km'}
-            color={delivered ? 'success' : 'primary'} show-label show-value></md-meter>
+            color={delivered ? 'success' : 'primary'} show-label show-value></awc-meter>
 
-  <md-stepper orientation="vertical" nav="false" auto-complete="false"
+  <awc-stepper orientation="vertical" nav="false" auto-complete="false"
               active={active} label="Shipment timeline">
     {#each STAGES as s, i (s.label)}
-      <md-step label={s.label} description={s.description}
+      <awc-step label={s.label} description={s.description}
                completed={i < active || (delivered && i === active)} editable={i < active}>
         <p>{s.detail}</p>
-      </md-step>
+      </awc-step>
     {/each}
-  </md-stepper>
+  </awc-stepper>
 
   <div class="actions">
-    <md-button variant="tonal" disabled={delivered} on:mdClick={advance}>
+    <awc-button variant="tonal" disabled={delivered} on:mdClick={advance}>
       {delivered ? 'Shipment delivered' : 'Simulate carrier scan'}
-    </md-button>
-    <md-button variant="outlined" on:mdClick={() => (supportOpen = true)}>Contact support</md-button>
+    </awc-button>
+    <awc-button variant="outlined" on:mdClick={() => (supportOpen = true)}>Contact support</awc-button>
   </div>
 </div>
 
-<md-side-sheet variant="modal" headline="Delivery support" detached top-divider bottom-divider
+<awc-side-sheet variant="modal" headline="Delivery support" detached top-divider bottom-divider
                open={supportOpen} on:mdClose={() => (supportOpen = false)}>
   <p>Order #48213 · AWB 3805 5521 0021</p>
-  <md-list>
-    <md-list-item type="link" href="tel:+40723118402" leading-icon="call"
-      headline="Call the courier" supporting-text="Andrei V. — +40 723 118 402"></md-list-item>
-    <md-list-item type="link" href="mailto:support@curierexpress.ro" leading-icon="mail"
-      headline="Email support" supporting-text="Replies within one business day"></md-list-item>
-    <md-list-item type="button" leading-icon="report" headline="Report a problem"
-      supporting-text="Damaged, delayed, or missing parcel" on:mdClick={() => (supportOpen = false)}></md-list-item>
-  </md-list>
-  <md-button slot="actions" variant="text" on:mdClick={() => (supportOpen = false)}>Done</md-button>
-</md-side-sheet>`}
+  <awc-list>
+    <awc-list-item type="link" href="tel:+40723118402" leading-icon="call"
+      headline="Call the courier" supporting-text="Andrei V. — +40 723 118 402"></awc-list-item>
+    <awc-list-item type="link" href="mailto:support@curierexpress.ro" leading-icon="mail"
+      headline="Email support" supporting-text="Replies within one business day"></awc-list-item>
+    <awc-list-item type="button" leading-icon="report" headline="Report a problem"
+      supporting-text="Damaged, delayed, or missing parcel" on:mdClick={() => (supportOpen = false)}></awc-list-item>
+  </awc-list>
+  <awc-button slot="actions" variant="text" on:mdClick={() => (supportOpen = false)}>Done</awc-button>
+</awc-side-sheet>`}
 />
 
 ## How it's built
 
 | Component | Role in this screen |
 |---|---|
-| [`md-stepper`](/components/stepper/) | The timeline. `orientation="vertical"` gives each stage an inline expanding panel; `nav="false"` removes Back / Continue because a shipment is not user-driven; `auto-complete="false"` hands `completed` to the carrier feed instead of to clicks. |
-| [`md-step`](/components/stepper/) | One scan event each — `label` for the stage, `description` for the timestamp, panel content for the detail. Past stages are `completed editable` so revisiting them never rewrites downstream state. |
-| [`md-chip`](/components/chip/) | The headline state token. `color` takes theme role names, so the same chip walks `info` → `tertiary` → `success` as the parcel moves. |
-| [`md-status-dot`](/components/status-dot/) | The carrier-feed pip. `label` + `live` make it a `role="status"` live region, so "Carrier feed closed" is announced when tracking ends. |
-| [`md-meter`](/components/meter/) | Route progress as a state, not an activity. `max="449"` with `value-text="302 km of 449 km"` shows kilometres while `aria-valuetext` says exactly the same string. |
-| [`md-side-sheet`](/components/side-sheet/) | Contact options in a `variant="modal"` overlay — scrim, focus trap, and Escape handling included, with an [`md-list`](/components/list/) of call / email / report rows. |
+| [`awc-stepper`](/components/stepper/) | The timeline. `orientation="vertical"` gives each stage an inline expanding panel; `nav="false"` removes Back / Continue because a shipment is not user-driven; `auto-complete="false"` hands `completed` to the carrier feed instead of to clicks. |
+| [`awc-step`](/components/stepper/) | One scan event each — `label` for the stage, `description` for the timestamp, panel content for the detail. Past stages are `completed editable` so revisiting them never rewrites downstream state. |
+| [`awc-chip`](/components/chip/) | The headline state token. `color` takes theme role names, so the same chip walks `info` → `tertiary` → `success` as the parcel moves. |
+| [`awc-status-dot`](/components/status-dot/) | The carrier-feed pip. `label` + `live` make it a `role="status"` live region, so "Carrier feed closed" is announced when tracking ends. |
+| [`awc-meter`](/components/meter/) | Route progress as a state, not an activity. `max="449"` with `value-text="302 km of 449 km"` shows kilometres while `aria-valuetext` says exactly the same string. |
+| [`awc-side-sheet`](/components/side-sheet/) | Contact options in a `variant="modal"` overlay — scrim, focus trap, and Escape handling included, with an [`awc-list`](/components/list/) of call / email / report rows. |
 
 ## The details that make it production-grade
 
@@ -569,7 +569,7 @@ function advance() { if (!delivered.value) scan.value += 1; }
   stepper announces it assertively and the glyph switches to the error mark.
 - **Denser timeline for order history:** set `density="-2"` on the stepper to
   compact indicators and connectors when the page lists several shipments.
-- **Mobile:** replace the side sheet with an `md-bottom-sheet` below ~600px —
+- **Mobile:** replace the side sheet with an `awc-bottom-sheet` below ~600px —
   side sheets are a large-screen surface by design.
 
 ## Related
@@ -578,7 +578,7 @@ function advance() { if (!delivered.value) scan.value += 1; }
   driving an interactive flow instead of a read-only timeline.
 - Recipe: [Server fleet status](/recipes/server-fleet-status/) — status dots
   and meters reporting health at fleet scale.
-- Component manuals: [`md-stepper`](/components/stepper/),
-  [`md-side-sheet`](/components/side-sheet/), [`md-meter`](/components/meter/),
-  [`md-status-dot`](/components/status-dot/) — full APIs, a11y contracts, and
+- Component manuals: [`awc-stepper`](/components/stepper/),
+  [`awc-side-sheet`](/components/side-sheet/), [`awc-meter`](/components/meter/),
+  [`awc-status-dot`](/components/status-dot/) — full APIs, a11y contracts, and
   anti-pattern lists.

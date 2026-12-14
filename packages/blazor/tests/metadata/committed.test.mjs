@@ -21,20 +21,20 @@ const components = new Map(metadata.components.map((component) => [component.tag
 
 // Stencil's JsonDocs excludes members tagged @internal, so the metadata does
 // too. These are the only manifest members the metadata may lack.
-const groupValue = '@internal: the value md-button-group reports for this button in its selection';
+const groupValue = '@internal: the value awc-button-group reports for this button in its selection';
 const internal = [
-  { tag: 'md-button', kind: 'prop', name: 'connectedLeft', reason: '@internal: set by md-button-group when the left side joins a neighbor' },
-  { tag: 'md-button', kind: 'prop', name: 'connectedRight', reason: '@internal: set by md-button-group when the right side joins a neighbor' },
-  { tag: 'md-button', kind: 'prop', name: 'groupTabindex', reason: '@internal: roving-tabindex override set by md-button-group' },
-  { tag: 'md-button', kind: 'prop', name: 'value', reason: groupValue },
-  { tag: 'md-color-picker', kind: 'prop', name: 'awcManagedValue', reason: '@internal: property-only authoritative managed picker handoff' },
-  { tag: 'md-icon-button', kind: 'prop', name: 'connectedLeft', reason: '@internal: set by md-button-group when the left side joins a neighbor' },
-  { tag: 'md-icon-button', kind: 'prop', name: 'connectedRight', reason: '@internal: set by md-button-group when the right side joins a neighbor' },
-  { tag: 'md-icon-button', kind: 'prop', name: 'groupTabindex', reason: '@internal: roving-tabindex override set by md-button-group' },
-  { tag: 'md-icon-button', kind: 'prop', name: 'value', reason: groupValue },
-  { tag: 'md-segmented-button', kind: 'prop', name: 'groupTabindex', reason: '@internal: roving-tabindex override set by md-segmented-button-set' },
-  { tag: 'md-table-body', kind: 'prop', name: 'presentational', reason: '@internal: stamped by the parent md-table in frozen-header mode' },
-  { tag: 'md-table-foot', kind: 'prop', name: 'presentational', reason: '@internal: stamped by the parent md-table in frozen-header mode' },
+  { tag: 'awc-button', kind: 'prop', name: 'connectedLeft', reason: '@internal: set by awc-button-group when the left side joins a neighbor' },
+  { tag: 'awc-button', kind: 'prop', name: 'connectedRight', reason: '@internal: set by awc-button-group when the right side joins a neighbor' },
+  { tag: 'awc-button', kind: 'prop', name: 'groupTabindex', reason: '@internal: roving-tabindex override set by awc-button-group' },
+  { tag: 'awc-button', kind: 'prop', name: 'value', reason: groupValue },
+  { tag: 'awc-color-picker', kind: 'prop', name: 'awcManagedValue', reason: '@internal: property-only authoritative managed picker handoff' },
+  { tag: 'awc-icon-button', kind: 'prop', name: 'connectedLeft', reason: '@internal: set by awc-button-group when the left side joins a neighbor' },
+  { tag: 'awc-icon-button', kind: 'prop', name: 'connectedRight', reason: '@internal: set by awc-button-group when the right side joins a neighbor' },
+  { tag: 'awc-icon-button', kind: 'prop', name: 'groupTabindex', reason: '@internal: roving-tabindex override set by awc-button-group' },
+  { tag: 'awc-icon-button', kind: 'prop', name: 'value', reason: groupValue },
+  { tag: 'awc-segmented-button', kind: 'prop', name: 'groupTabindex', reason: '@internal: roving-tabindex override set by awc-segmented-button-set' },
+  { tag: 'awc-table-body', kind: 'prop', name: 'presentational', reason: '@internal: stamped by the parent awc-table in frozen-header mode' },
+  { tag: 'awc-table-foot', kind: 'prop', name: 'presentational', reason: '@internal: stamped by the parent awc-table in frozen-header mode' },
 ];
 const internalKey = (entry) => `${entry.tag} ${entry.kind} ${entry.name}`;
 
@@ -90,9 +90,9 @@ test('every manifest prop, event, method, and slot is present, except the @inter
   assert.deepEqual(absent.sort(), internal.map(internalKey).sort());
   // Stencil discovers the reserved readout slot from Core's JSX. The public
   // manifest excludes it, and the Blazor generator must keep it internal.
-  const reservedSlotHosts = ['md-button', 'md-checkbox', 'md-select', 'md-text-field'];
+  const reservedSlotHosts = ['awc-button', 'awc-checkbox', 'awc-select', 'awc-text-field'];
   assert.deepEqual(normalizedOnly.sort(), [
-    'md-breadcrumbs slot awc-breadcrumbs-trailing',
+    'awc-breadcrumbs slot awc-breadcrumbs-trailing',
     ...reservedSlotHosts.map(tag => tag + ' slot awc-browser-placeholder'),
   ]);
   for (const tag of reservedSlotHosts) {
@@ -131,7 +131,7 @@ test('events, methods, and props carry the fields the generator reads', () => {
       assert.equal(prop.nullable, prop.optional || prop.values.some((value) => value.type === 'null' || value.type === 'undefined'), `${component.tag}.${prop.name}.nullable`);
     }
   }
-  const stepUp = components.get('md-number-field').methods.find((method) => method.name === 'stepUp');
+  const stepUp = components.get('awc-number-field').methods.find((method) => method.name === 'stepUp');
   assert.deepEqual(stepUp.parameters.map((parameter) => [parameter.name, parameter.type, parameter.optional]), [['times', 'number', true]]);
   for (const component of metadata.components) {
     for (const member of [...component.props, ...component.events, ...component.methods]) {

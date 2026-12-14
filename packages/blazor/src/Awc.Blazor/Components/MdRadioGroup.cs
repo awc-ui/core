@@ -119,7 +119,7 @@ public sealed class MdRadioGroup : ComponentBase, IAsyncDisposable
     {
         var members = _collector.DeclaredChildren;
         _ = RadioPreviewSession.ProjectChildren(members); // Validate the whole group's keys before rendering any member.
-        var requests = members.Select(member => CatalogPrerender.Create("md-radio",
+        var requests = members.Select(member => CatalogPrerender.Create("awc-radio",
             RadioPreviewSession.Presentation(Name, Value), children: RadioPreviewSession.ProjectChildren([member]))).ToArray();
         if (_prerenderRequests is not null && _prerenderRequests.SequenceEqual(requests)) return _pendingPrerender;
         _prerenderRequests = requests;

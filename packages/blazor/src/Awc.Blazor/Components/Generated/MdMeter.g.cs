@@ -3,7 +3,7 @@
 namespace Awc.Blazor.Components;
 
 /// <summary>
-/// md-meter — a read-only graphical display of a numeric value within a known
+/// awc-meter — a read-only graphical display of a numeric value within a known
 /// range (storage used, quota, password strength, battery level).
 /// </summary>
 /// <remarks>
@@ -19,7 +19,7 @@ public sealed partial class MdMeter : global::Awc.Blazor.Components.MdComponentB
     /// is accepted, not just the listed ones — the meter resolves <c>&lt;name&gt;</c> to the
     /// <c>--md-sys-color-&lt;name&gt;</c> / <c>-&lt;name&gt;-container</c> pair at runtime, so
     /// <c>color="brand"</c> works as soon as a theme ships those tokens.</para>
-    /// <para>The default (<c>primary</c>) keeps md-progress-indicator's neutral look:
+    /// <para>The default (<c>primary</c>) keeps awc-progress-indicator's neutral look:
     /// primary fill on a secondary-container track. Every other role paints
     /// <c>&lt;role&gt;</c> fill on a <c>&lt;role&gt;-container</c> track.</para>
     /// </summary>
@@ -64,7 +64,7 @@ public sealed partial class MdMeter : global::Awc.Blazor.Components.MdComponentB
 
     /// <summary>
     /// Ring diameter in dp — circular only, ignored by the bar. Clamped to
-    /// 24…240 like md-progress-indicator, and tapered by density through the
+    /// 24…240 like awc-progress-indicator, and tapered by density through the
     /// <c>--md-meter-size</c> hook.
     /// </summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public double Size { get; set; } = 48;
@@ -147,7 +147,7 @@ public sealed partial class MdMeter : global::Awc.Blazor.Components.MdComponentB
     };
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-meter</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-meter</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

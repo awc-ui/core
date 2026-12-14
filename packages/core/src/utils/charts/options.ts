@@ -3,7 +3,7 @@
  * ===========================================================
  * What remains of the old ECharts option module after the charts
  * moved to the in-house engine: two small, pure helpers still used
- * across every md-* chart. The engine's own layout/scale/geometry
+ * across every awc-* chart. The engine's own layout/scale/geometry
  * live under `./engine`.
  * ===========================================================
  */

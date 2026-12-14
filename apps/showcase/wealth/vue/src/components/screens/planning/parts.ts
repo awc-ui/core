@@ -14,7 +14,7 @@ import { goalProjection } from '@awc-ui/showcase-kit/wealth';
 export type ProjectionPoint = ReturnType<typeof goalProjection>[number];
 
 /**
- * NEVER WRITE `false` INTO A BOOLEAN ATTRIBUTE ON AN `md-*` ELEMENT. Omit it.
+ * NEVER WRITE `false` INTO A BOOLEAN ATTRIBUTE ON AN `awc-*` ELEMENT. Omit it.
  *
  * The React source's `planning-parts.tsx` records the hour this cost: several of
  * these elements are `formAssociated: true`, and HTML says a form-associated
@@ -38,9 +38,9 @@ export const flag = (on: boolean | undefined): '' | undefined => (on ? '' : unde
  * The 900px breakpoint the shell already swaps the rail and the bar at.
  *
  * The adjust controls are rendered in exactly ONE mounted place — inline in the
- * projection panel above it, inside an `md-bottom-sheet` below it. Rendering
+ * projection panel above it, inside an `awc-bottom-sheet` below it. Rendering
  * both and hiding one with CSS would put two identically-labelled sliders in
- * the document, and `md-bottom-sheet` never unmounts its content, so the copy
+ * the document, and `awc-bottom-sheet` never unmounts its content, so the copy
  * in the sheet would be permanent.
  */
 export function useCompact(): Ref<boolean> {
@@ -58,7 +58,7 @@ export function useCompact(): Ref<boolean> {
 /**
  * Resolve MD3 colour roles to the hex strings the current theme defines.
  *
- * `md-color-picker` needs concrete colours for `value` and `presets` — a
+ * `awc-color-picker` needs concrete colours for `value` and `presets` — a
  * `var(--md-sys-color-primary)` reference is not something it can parse. Rather
  * than inline a palette (which the house rules forbid and which would ignore
  * the accent preset entirely), the values are read back off the token sheet,

@@ -5,10 +5,10 @@ import org.junit.Test
 
 class PropertyContractTest {
     @Test fun genericPropertiesMatchGeneratedDefaultsWithExplicitOverrides() {
-        val properties = awcProperties("md-progress-indicator", mapOf("value" to 50))
+        val properties = awcProperties("awc-progress-indicator", mapOf("value" to 50))
         assertEquals(100f, properties.num("max"), 0f)
         assertEquals(50f, properties.num("value"), 0f)
-        assertEquals(200f, awcProperties("md-progress-indicator", mapOf("max" to 200)).num("max"), 0f)
+        assertEquals(200f, awcProperties("awc-progress-indicator", mapOf("max" to 200)).num("max"), 0f)
     }
 
     @Test fun propertyReadersRespectFalseAndZero() {

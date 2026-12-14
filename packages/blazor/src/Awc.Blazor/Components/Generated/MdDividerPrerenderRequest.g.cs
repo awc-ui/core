@@ -2,14 +2,14 @@
 #nullable enable
 namespace Awc.Blazor.Prerendering;
 
-/// <summary>The prerender request of <c>MdDivider</c> (<c>md-divider</c>): its values when its prerender pass calls the port.</summary>
+/// <summary>The prerender request of <c>MdDivider</c> (<c>awc-divider</c>): its values when its prerender pass calls the port.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
 public sealed record MdDividerPrerenderRequest : global::Awc.Blazor.Prerendering.AwcPrerenderRequest
 {
-    /// <summary>The Core tag, <c>md-divider</c>.</summary>
-    public override string Tag => "md-divider";
+    /// <summary>The Core tag, <c>awc-divider</c>.</summary>
+    public override string Tag => "awc-divider";
 
     /// <summary>The <see cref="global::Awc.Blazor.Components.MdDivider.Inset"/> parameter.</summary>
     public bool Inset { get; init; }

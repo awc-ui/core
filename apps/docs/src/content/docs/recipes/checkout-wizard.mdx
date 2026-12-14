@@ -1,6 +1,6 @@
 ---
 title: Checkout wizard
-description: "A three-step commerce flow on md-stepper: shipping address, payment method with a live order summary, and a review step — with async validation gating every forward move."
+description: "A three-step commerce flow on awc-stepper: shipping address, payment method with a live order summary, and a review step — with async validation gating every forward move."
 tableOfContents:
   maxHeadingLevel: 2
 ---
@@ -8,7 +8,7 @@ tableOfContents:
 import ComponentDemo from "../../../components/ComponentDemo.astro";
 
 **A checkout that cannot be skipped ahead of.** Three steps on a linear
-[`md-stepper`](/components/stepper/) — Shipping, Payment, Review. Every
+[`awc-stepper`](/components/stepper/) — Shipping, Payment, Review. Every
 forward move is vetoed in `mdBeforeChange`, the current step's fields are
 checked through the constraint-validation API (`required` on each field does
 the real work), and the transition is committed by assigning `active` only
@@ -16,89 +16,89 @@ when everything passes. Failures land on the step header (`error` +
 `error-text`) *and* inline on the offending field. The order summary recomputes
 as quantities change, the Review step is rendered from the entered values, and
 placing the order puts the stepper's Finish button into a `loading` state
-before an `md-snackbar` confirms.
+before an `awc-snackbar` confirms.
 
 <ComponentDemo
   label="Live preview — leave a field empty and press Continue to see the gate"
   html={`<div style="max-width: 680px; margin-inline: auto;">
-  <md-stepper label="Checkout progress" finish-label="Place order">
-    <md-step label="Shipping" description="Address and destination" editable
+  <awc-stepper label="Checkout progress" finish-label="Place order">
+    <awc-step label="Shipping" description="Address and destination" editable
              error-text="Complete the highlighted fields">
       <div style="display: grid; gap: 16px; padding: 12px 20px 4px;">
-        <md-text-field data-ship data-ship-name label="Full name" name="name" required
+        <awc-text-field data-ship data-ship-name label="Full name" name="name" required
           variant="outlined" autocomplete="name"
-          error-text="Enter the recipient's name" reserve-supporting-space></md-text-field>
-        <md-text-field data-ship data-ship-street label="Street address" name="street" required
+          error-text="Enter the recipient's name" reserve-supporting-space></awc-text-field>
+        <awc-text-field data-ship data-ship-street label="Street address" name="street" required
           variant="outlined" autocomplete="street-address"
-          error-text="Enter a street and house number" reserve-supporting-space></md-text-field>
+          error-text="Enter a street and house number" reserve-supporting-space></awc-text-field>
         <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px;">
-          <md-text-field data-ship data-ship-city label="City" name="city" required
+          <awc-text-field data-ship data-ship-city label="City" name="city" required
             variant="outlined" autocomplete="address-level2"
-            error-text="Enter a city" reserve-supporting-space></md-text-field>
-          <md-text-field data-ship data-ship-zip label="Postal code" name="postal" required
+            error-text="Enter a city" reserve-supporting-space></awc-text-field>
+          <awc-text-field data-ship data-ship-zip label="Postal code" name="postal" required
             variant="outlined" autocomplete="postal-code"
-            error-text="Enter a postal code" reserve-supporting-space></md-text-field>
+            error-text="Enter a postal code" reserve-supporting-space></awc-text-field>
         </div>
-        <md-select data-ship data-ship-country label="Country" name="country" required
+        <awc-select data-ship data-ship-country label="Country" name="country" required
           variant="outlined" supporting-text="We currently ship within the EU"
           error-text="Select a destination country" reserve-supporting-space
           value-missing-label="Select a destination country.">
-          <md-select-option value="ro">Romania</md-select-option>
-          <md-select-option value="de">Germany</md-select-option>
-          <md-select-option value="fr">France</md-select-option>
-          <md-select-option value="nl">Netherlands</md-select-option>
-          <md-select-option value="es">Spain</md-select-option>
-        </md-select>
+          <awc-select-option value="ro">Romania</awc-select-option>
+          <awc-select-option value="de">Germany</awc-select-option>
+          <awc-select-option value="fr">France</awc-select-option>
+          <awc-select-option value="nl">Netherlands</awc-select-option>
+          <awc-select-option value="es">Spain</awc-select-option>
+        </awc-select>
       </div>
-    </md-step>
-    <md-step label="Payment" description="Method and order" editable
+    </awc-step>
+    <awc-step label="Payment" description="Method and order" editable
              error-text="Accept the terms of sale to continue">
       <div style="display: grid; gap: 20px; padding: 12px 20px 4px;">
         <div role="radiogroup" aria-labelledby="co-pay-label" style="display: grid; gap: 4px;">
           <span id="co-pay-label" style="font: var(--md-sys-typescale-title-small); color: var(--md-sys-color-on-surface);">Payment method</span>
           <label style="display: flex; align-items: center; gap: 10px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface); cursor: pointer;">
-            <md-radio name="pay-method" value="card" checked></md-radio> Credit or debit card
+            <awc-radio name="pay-method" value="card" checked></awc-radio> Credit or debit card
           </label>
           <label style="display: flex; align-items: center; gap: 10px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface); cursor: pointer;">
-            <md-radio name="pay-method" value="bank"></md-radio> Bank transfer
+            <awc-radio name="pay-method" value="bank"></awc-radio> Bank transfer
           </label>
           <label style="display: flex; align-items: center; gap: 10px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface); cursor: pointer;">
-            <md-radio name="pay-method" value="cod"></md-radio> Cash on delivery
+            <awc-radio name="pay-method" value="cod"></awc-radio> Cash on delivery
           </label>
         </div>
-        <md-card variant="outlined" style="padding: 16px; gap: 12px;">
+        <awc-card variant="outlined" style="padding: 16px; gap: 12px;">
           <span style="font: var(--md-sys-typescale-title-small); color: var(--md-sys-color-on-surface);">Order summary</span>
           <div style="display: flex; align-items: center; gap: 12px;">
             <div style="flex: 1; display: grid; gap: 2px;">
               <span style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);">Aria desk lamp</span>
               <span style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">€49.00 each</span>
             </div>
-            <md-number-field data-qty data-price="49" data-item="Aria desk lamp"
+            <awc-number-field data-qty data-price="49" data-item="Aria desk lamp"
               label="Qty" value="1" min="1" max="10" step="1"
-              variant="outlined" density="-2" style="width: 140px;"></md-number-field>
+              variant="outlined" density="-2" style="width: 140px;"></awc-number-field>
           </div>
           <div style="display: flex; align-items: center; gap: 12px;">
             <div style="flex: 1; display: grid; gap: 2px;">
               <span style="font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);">Oak monitor stand</span>
               <span style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">€89.00 each</span>
             </div>
-            <md-number-field data-qty data-price="89" data-item="Oak monitor stand"
+            <awc-number-field data-qty data-price="89" data-item="Oak monitor stand"
               label="Qty" value="1" min="1" max="10" step="1"
-              variant="outlined" density="-2" style="width: 140px;"></md-number-field>
+              variant="outlined" density="-2" style="width: 140px;"></awc-number-field>
           </div>
           <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--md-sys-color-outline-variant); padding-top: 12px;">
             <span style="font: var(--md-sys-typescale-title-small); color: var(--md-sys-color-on-surface);">Total</span>
             <span data-total style="font: var(--md-sys-typescale-title-small); color: var(--md-sys-color-on-surface);">€138.00</span>
           </div>
-        </md-card>
+        </awc-card>
         <label style="display: flex; align-items: flex-start; gap: 10px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface); cursor: pointer;">
-          <md-checkbox data-terms name="terms" required
-            value-missing-label="Please accept the terms of sale."></md-checkbox>
+          <awc-checkbox data-terms name="terms" required
+            value-missing-label="Please accept the terms of sale."></awc-checkbox>
           <span style="padding-block-start: 10px;">I agree to the terms of sale and the 30-day return policy</span>
         </label>
       </div>
-    </md-step>
-    <md-step label="Review">
+    </awc-step>
+    <awc-step label="Review">
       <div style="display: grid; gap: 16px; padding: 12px 20px 4px;">
         <span style="font: var(--md-sys-typescale-title-medium); color: var(--md-sys-color-on-surface);">Review your order</span>
         <div style="display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; font: var(--md-sys-typescale-body-medium); color: var(--md-sys-color-on-surface);">
@@ -113,55 +113,55 @@ before an `md-snackbar` confirms.
         </div>
         <span style="font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Press Place order to confirm. You can still go back and edit any step.</span>
       </div>
-    </md-step>
-  </md-stepper>
-  <md-snackbar message="Order OD-58412 placed — a confirmation email is on its way"></md-snackbar>
+    </awc-step>
+  </awc-stepper>
+  <awc-snackbar message="Order OD-58412 placed — a confirmation email is on its way"></awc-snackbar>
 </div>`}
-  htmlForCode={`<md-stepper label="Checkout progress" finish-label="Place order">
-  <md-step label="Shipping" description="Address and destination" editable
+  htmlForCode={`<awc-stepper label="Checkout progress" finish-label="Place order">
+  <awc-step label="Shipping" description="Address and destination" editable
            error-text="Complete the highlighted fields">
-    <md-text-field label="Full name" name="name" required variant="outlined"
-      error-text="Enter the recipient's name" reserve-supporting-space></md-text-field>
-    <md-select label="Country" name="country" required variant="outlined"
+    <awc-text-field label="Full name" name="name" required variant="outlined"
+      error-text="Enter the recipient's name" reserve-supporting-space></awc-text-field>
+    <awc-select label="Country" name="country" required variant="outlined"
       value-missing-label="Select a destination country.">
-      <md-select-option value="ro">Romania</md-select-option>
-      <md-select-option value="de">Germany</md-select-option>
-    </md-select>
-  </md-step>
-  <md-step label="Payment" description="Method and order" editable
+      <awc-select-option value="ro">Romania</awc-select-option>
+      <awc-select-option value="de">Germany</awc-select-option>
+    </awc-select>
+  </awc-step>
+  <awc-step label="Payment" description="Method and order" editable
            error-text="Accept the terms of sale to continue">
-    <label><md-radio name="pay-method" value="card" checked></md-radio> Credit or debit card</label>
-    <label><md-radio name="pay-method" value="bank"></md-radio> Bank transfer</label>
-    <md-card variant="outlined">
-      <md-number-field label="Qty" value="1" min="1" max="10" step="1"
-        variant="outlined" density="-2"></md-number-field>
-    </md-card>
+    <label><awc-radio name="pay-method" value="card" checked></awc-radio> Credit or debit card</label>
+    <label><awc-radio name="pay-method" value="bank"></awc-radio> Bank transfer</label>
+    <awc-card variant="outlined">
+      <awc-number-field label="Qty" value="1" min="1" max="10" step="1"
+        variant="outlined" density="-2"></awc-number-field>
+    </awc-card>
     <label>
-      <md-checkbox name="terms" required
-        error-text="You must accept the terms to place an order"></md-checkbox>
+      <awc-checkbox name="terms" required
+        error-text="You must accept the terms to place an order"></awc-checkbox>
       I agree to the terms of sale
     </label>
-  </md-step>
-  <md-step label="Review">Summary rendered from the entered values.</md-step>
-</md-stepper>
-<md-snackbar message="Order OD-58412 placed — a confirmation email is on its way"></md-snackbar>`}
+  </awc-step>
+  <awc-step label="Review">Summary rendered from the entered values.</awc-step>
+</awc-stepper>
+<awc-snackbar message="Order OD-58412 placed — a confirmation email is on its way"></awc-snackbar>`}
   script={`
-    const wiz = root.querySelector('md-stepper');
-    const steps = wiz.querySelectorAll('md-step');
+    const wiz = root.querySelector('awc-stepper');
+    const steps = wiz.querySelectorAll('awc-step');
     const shipFields = Array.prototype.slice.call(root.querySelectorAll('[data-ship]'));
     const country = root.querySelector('[data-ship-country]');
     const terms = root.querySelector('[data-terms]');
-    const radios = Array.prototype.slice.call(root.querySelectorAll('md-radio[name="pay-method"]'));
+    const radios = Array.prototype.slice.call(root.querySelectorAll('awc-radio[name="pay-method"]'));
     const qtyFields = Array.prototype.slice.call(root.querySelectorAll('[data-qty]'));
     const totalEl = root.querySelector('[data-total]');
-    const snack = root.querySelector('md-snackbar');
+    const snack = root.querySelector('awc-snackbar');
     const PAY_LABELS = { card: 'Credit or debit card', bank: 'Bank transfer', cod: 'Cash on delivery' };
 
     const money = (n) => '\\u20AC' + n.toFixed(2);
     const currentTotal = () => qtyFields.reduce(
       (sum, f) => sum + (f.value || 0) * Number(f.dataset.price), 0);
 
-    // Live order total: md-number-field emits mdInput on every value move.
+    // Live order total: awc-number-field emits mdInput on every value move.
     qtyFields.forEach((f) => f.addEventListener('mdInput', () => {
       totalEl.textContent = money(currentTotal());
     }));
@@ -181,7 +181,7 @@ before an `md-snackbar` confirms.
 
     function fillReview() {
       const val = (sel) => root.querySelector(sel).value;
-      const opt = country.querySelector('md-select-option[value="' + country.value + '"]');
+      const opt = country.querySelector('awc-select-option[value="' + country.value + '"]');
       root.querySelector('[data-review-address]').textContent =
         val('[data-ship-name]') + ', ' + val('[data-ship-street]') + ', ' +
         val('[data-ship-zip]') + ' ' + val('[data-ship-city]') + ', ' +
@@ -388,59 +388,59 @@ import {
   // Inline and concatenated to stay single-file here — a real app would use templateUrl.
   template:
     '<div style="max-width: 680px; margin-inline: auto;">' +
-    '<md-stepper label="Checkout progress" finish-label="Place order" [active]="active"' +
+    '<awc-stepper label="Checkout progress" finish-label="Place order" [active]="active"' +
     ' [loading]="loading" (mdBeforeChange)="gate($event)" (mdComplete)="placeOrder()">' +
-    '<md-step label="Shipping" description="Address and destination" [editable]="true"' +
+    '<awc-step label="Shipping" description="Address and destination" [editable]="true"' +
     ' [error]="stepErrors[0]" error-text="Complete the highlighted fields">' +
     '<div style="display: grid; gap: 16px; padding: 12px 20px 4px;">' +
     '@for (f of shipFields; track f.key) {' +
-    '<md-text-field variant="outlined" [required]="true" [reserveSupportingSpace]="true"' +
+    '<awc-text-field variant="outlined" [required]="true" [reserveSupportingSpace]="true"' +
     ' [label]="f.label" [errorText]="f.errorText" [name]="f.key"' +
     ' [(ngModel)]="ship[f.key]" [error]="shipErrors[f.key]"' +
-    ' (mdInput)="settleShip(f.key, $event.detail)"></md-text-field>' +
+    ' (mdInput)="settleShip(f.key, $event.detail)"></awc-text-field>' +
     '}' +
-    '<md-select label="Country" variant="outlined" [required]="true"' +
+    '<awc-select label="Country" variant="outlined" [required]="true"' +
     ' [reserveSupportingSpace]="true" error-text="Select a destination country"' +
     ' [(ngModel)]="ship.country" [error]="shipErrors.country"' +
     ' (mdChange)="shipErrors.country = false">' +
     '@for (c of countries; track c.code) {' +
-    '<md-select-option [value]="c.code">{{ c.name }}</md-select-option>' +
+    '<awc-select-option [value]="c.code">{{ c.name }}</awc-select-option>' +
     '}' +
-    '</md-select>' +
+    '</awc-select>' +
     '</div>' +
-    '</md-step>' +
-    '<md-step label="Payment" description="Method and order" [editable]="true"' +
+    '</awc-step>' +
+    '<awc-step label="Payment" description="Method and order" [editable]="true"' +
     ' [error]="stepErrors[1]" error-text="Accept the terms of sale to continue">' +
     '<div style="display: grid; gap: 20px; padding: 12px 20px 4px;">' +
     '<div role="radiogroup" aria-label="Payment method" style="display: grid; gap: 4px;">' +
     '@for (m of payMethods; track m.value) {' +
     '<label style="display: flex; align-items: center; gap: 10px;">' +
-    '<md-radio name="pay-method" [value]="m.value" [checked]="payMethod === m.value"' +
-    ' (mdChange)="payMethod = m.value"></md-radio> {{ m.label }}</label>' +
+    '<awc-radio name="pay-method" [value]="m.value" [checked]="payMethod === m.value"' +
+    ' (mdChange)="payMethod = m.value"></awc-radio> {{ m.label }}</label>' +
     '}' +
     '</div>' +
-    '<md-card variant="outlined" style="padding: 16px; gap: 12px;">' +
+    '<awc-card variant="outlined" style="padding: 16px; gap: 12px;">' +
     '@for (item of items; track item.name) {' +
     '<div style="display: flex; align-items: center; gap: 12px;">' +
     '<span style="flex: 1;">{{ item.name }} — {{ money(item.price) }} each</span>' +
-    '<md-number-field label="Qty" variant="outlined" [density]="-2" style="width: 140px;"' +
+    '<awc-number-field label="Qty" variant="outlined" [density]="-2" style="width: 140px;"' +
     ' [min]="1" [max]="10" [step]="1" [value]="item.qty"' +
-    ' (mdInput)="item.qty = $event.detail.value || 0"></md-number-field>' +
+    ' (mdInput)="item.qty = $event.detail.value || 0"></awc-number-field>' +
     '</div>' +
     '}' +
     '<div style="display: flex; justify-content: space-between;">' +
     '<strong>Total</strong><strong>{{ money(total) }}</strong>' +
     '</div>' +
-    '</md-card>' +
+    '</awc-card>' +
     '<label style="display: flex; align-items: flex-start; gap: 10px;">' +
-    '<md-checkbox [required]="true" [(ngModel)]="terms" [error]="termsError"' +
+    '<awc-checkbox [required]="true" [(ngModel)]="terms" [error]="termsError"' +
     ' error-text="You must accept the terms to place an order"' +
-    ' (mdChange)="settleTerms($event.detail.checked)"></md-checkbox>' +
+    ' (mdChange)="settleTerms($event.detail.checked)"></awc-checkbox>' +
     '<span>I agree to the terms of sale and the 30-day return policy</span>' +
     '</label>' +
     '</div>' +
-    '</md-step>' +
-    '<md-step label="Review">' +
+    '</awc-step>' +
+    '<awc-step label="Review">' +
     '<div style="display: grid; gap: 8px; padding: 12px 20px 4px;">' +
     '<strong>Review your order</strong>' +
     '<span>Deliver to: {{ ship.name }}, {{ ship.street }}, {{ ship.postal }}' +
@@ -449,10 +449,10 @@ import {
     '<span>Items: {{ itemsSummary() }}</span>' +
     '<strong>Total: {{ money(total) }}</strong>' +
     '</div>' +
-    '</md-step>' +
-    '</md-stepper>' +
-    '<md-snackbar #snack' +
-    ' message="Order OD-58412 placed — a confirmation email is on its way"></md-snackbar>' +
+    '</awc-step>' +
+    '</awc-stepper>' +
+    '<awc-snackbar #snack' +
+    ' message="Order OD-58412 placed — a confirmation email is on its way"></awc-snackbar>' +
     '</div>',
 })
 export class CheckoutWizardComponent {
@@ -661,7 +661,7 @@ function placeOrder() {
   </div>
 </template>`}
   svelte={`<script>
-  // Svelte uses the raw md-* elements — register them once on the client.
+  // Svelte uses the raw awc-* elements — register them once on the client.
   // (SvelteKit: import { browser } from '$app/environment' and guard with it.)
   import { defineCustomElements } from '@awc-ui/svelte';
   if (typeof window !== 'undefined') defineCustomElements(window);
@@ -736,59 +736,59 @@ function placeOrder() {
 </script>
 
 <div style="max-width: 680px; margin-inline: auto;">
-  <md-stepper label="Checkout progress" finish-label="Place order" {active} {loading}
+  <awc-stepper label="Checkout progress" finish-label="Place order" {active} {loading}
     on:mdBeforeChange={gate} on:mdComplete={placeOrder}>
-    <md-step label="Shipping" description="Address and destination" editable
+    <awc-step label="Shipping" description="Address and destination" editable
       error={stepErrors[0]} error-text="Complete the highlighted fields">
       <div style="display: grid; gap: 16px; padding: 12px 20px 4px;">
         {#each shipFields as f (f.key)}
-          <md-text-field variant="outlined" required reserve-supporting-space
+          <awc-text-field variant="outlined" required reserve-supporting-space
             label={f.label} error-text={f.errorText} value={ship[f.key]} error={shipErrors[f.key]}
-            on:mdInput={(e) => setShipField(f.key, e.detail)}></md-text-field>
+            on:mdInput={(e) => setShipField(f.key, e.detail)}></awc-text-field>
         {/each}
-        <md-select label="Country" variant="outlined" required reserve-supporting-space
+        <awc-select label="Country" variant="outlined" required reserve-supporting-space
           error-text="Select a destination country" value={ship.country} error={shipErrors.country}
           on:mdChange={(e) => setShipField('country', e.detail)}>
           {#each countries as c (c.code)}
-            <md-select-option value={c.code}>{c.name}</md-select-option>
+            <awc-select-option value={c.code}>{c.name}</awc-select-option>
           {/each}
-        </md-select>
+        </awc-select>
       </div>
-    </md-step>
-    <md-step label="Payment" description="Method and order" editable
+    </awc-step>
+    <awc-step label="Payment" description="Method and order" editable
       error={stepErrors[1]} error-text="Accept the terms of sale to continue">
       <div style="display: grid; gap: 20px; padding: 12px 20px 4px;">
         <div role="radiogroup" aria-label="Payment method" style="display: grid; gap: 4px;">
           {#each payMethods as m (m.value)}
             <label style="display: flex; align-items: center; gap: 10px;">
-              <md-radio name="pay-method" value={m.value} checked={payMethod === m.value}
-                on:mdChange={() => (payMethod = m.value)}></md-radio>
+              <awc-radio name="pay-method" value={m.value} checked={payMethod === m.value}
+                on:mdChange={() => (payMethod = m.value)}></awc-radio>
               {m.label}
             </label>
           {/each}
         </div>
-        <md-card variant="outlined" style="padding: 16px; gap: 12px;">
+        <awc-card variant="outlined" style="padding: 16px; gap: 12px;">
           {#each items as item, i (item.name)}
             <div style="display: flex; align-items: center; gap: 12px;">
               <span style="flex: 1;">{item.name} — {money(item.price)} each</span>
-              <md-number-field label="Qty" variant="outlined" density="-2" style="width: 140px;"
+              <awc-number-field label="Qty" variant="outlined" density="-2" style="width: 140px;"
                 min="1" max="10" step="1" value={item.qty}
-                on:mdInput={(e) => (items[i].qty = e.detail.value || 0)}></md-number-field>
+                on:mdInput={(e) => (items[i].qty = e.detail.value || 0)}></awc-number-field>
             </div>
           {/each}
           <div style="display: flex; justify-content: space-between;">
             <strong>Total</strong><strong>{money(total)}</strong>
           </div>
-        </md-card>
+        </awc-card>
         <label style="display: flex; align-items: flex-start; gap: 10px;">
-          <md-checkbox required checked={terms} error={termsError}
+          <awc-checkbox required checked={terms} error={termsError}
             error-text="You must accept the terms to place an order"
-            on:mdChange={(e) => { terms = e.detail.checked; if (terms) termsError = false; }}></md-checkbox>
+            on:mdChange={(e) => { terms = e.detail.checked; if (terms) termsError = false; }}></awc-checkbox>
           <span>I agree to the terms of sale and the 30-day return policy</span>
         </label>
       </div>
-    </md-step>
-    <md-step label="Review">
+    </awc-step>
+    <awc-step label="Review">
       <div style="display: grid; gap: 8px; padding: 12px 20px 4px;">
         <strong>Review your order</strong>
         <span>Deliver to: {ship.name}, {ship.street}, {ship.postal} {ship.city}, {countryName(ship.country)}</span>
@@ -796,10 +796,10 @@ function placeOrder() {
         <span>Items: {items.map((i) => (i.qty || 0) + ' × ' + i.name).join(', ')}</span>
         <strong>Total: {money(total)}</strong>
       </div>
-    </md-step>
-  </md-stepper>
-  <md-snackbar message="Order OD-58412 placed — a confirmation email is on its way"
-    open={placed} on:mdClose={() => (placed = false)}></md-snackbar>
+    </awc-step>
+  </awc-stepper>
+  <awc-snackbar message="Order OD-58412 placed — a confirmation email is on its way"
+    open={placed} on:mdClose={() => (placed = false)}></awc-snackbar>
 </div>`}
 />
 
@@ -807,15 +807,15 @@ function placeOrder() {
 
 | Component | Role in this screen |
 |---|---|
-| [`md-stepper`](/components/stepper/) | Owns the flow: `mode="linear"` (the default) keeps future step headers unreachable, `mdBeforeChange` is the validation gate, `finish-label="Place order"` renames the last Continue, and `loading` locks the nav during the fake submit. |
-| [`md-step`](/components/stepper/) | One panel per step, rendered full-width under the horizontal row. `editable` lets a completed step be revisited without wiping downstream progress; `error` + `error-text` announce a failed gate right on the header. |
-| [`md-text-field`](/components/text-field/) | Address fields. `required` feeds the constraint-validation API; `error-text` swaps in for the supporting line and `reserve-supporting-space` keeps the panel from jumping when it does. |
-| [`md-select`](/components/select/) | Country picker. Form-associated with a real `required` state and a localizable `value-missing-label`. |
-| [`md-radio`](/components/radio/) | Payment method. Radios sharing `name="pay-method"` form one exclusive group with a roving tabstop, and one option is pre-checked as M3 expects. |
-| [`md-number-field`](/components/number-field/) | Quantities in the order summary — typed or stepped, clamped to `min`/`max` on every path, emitting `mdInput` so the total recomputes live. |
-| [`md-card`](/components/card/) | The outlined order-summary container inside the Payment step. |
-| [`md-checkbox`](/components/checkbox/) | Terms of sale. `required` plus its own `error-text` line, so a failed check is explained next to the box, not in a transient balloon. |
-| [`md-snackbar`](/components/snackbar/) | The low-priority "order placed" confirmation after Finish. |
+| [`awc-stepper`](/components/stepper/) | Owns the flow: `mode="linear"` (the default) keeps future step headers unreachable, `mdBeforeChange` is the validation gate, `finish-label="Place order"` renames the last Continue, and `loading` locks the nav during the fake submit. |
+| [`awc-step`](/components/stepper/) | One panel per step, rendered full-width under the horizontal row. `editable` lets a completed step be revisited without wiping downstream progress; `error` + `error-text` announce a failed gate right on the header. |
+| [`awc-text-field`](/components/text-field/) | Address fields. `required` feeds the constraint-validation API; `error-text` swaps in for the supporting line and `reserve-supporting-space` keeps the panel from jumping when it does. |
+| [`awc-select`](/components/select/) | Country picker. Form-associated with a real `required` state and a localizable `value-missing-label`. |
+| [`awc-radio`](/components/radio/) | Payment method. Radios sharing `name="pay-method"` form one exclusive group with a roving tabstop, and one option is pre-checked as M3 expects. |
+| [`awc-number-field`](/components/number-field/) | Quantities in the order summary — typed or stepped, clamped to `min`/`max` on every path, emitting `mdInput` so the total recomputes live. |
+| [`awc-card`](/components/card/) | The outlined order-summary container inside the Payment step. |
+| [`awc-checkbox`](/components/checkbox/) | Terms of sale. `required` plus its own `error-text` line, so a failed check is explained next to the box, not in a transient balloon. |
+| [`awc-snackbar`](/components/snackbar/) | The low-priority "order placed" confirmation after Finish. |
 
 ## The details that make it production-grade
 
@@ -836,7 +836,7 @@ function placeOrder() {
 - **No double submit.** `mdComplete` sets `loading` on the stepper, which puts
   Finish into a spinner state and disables Back until the (simulated) server
   call resolves.
-- **Quantities are bounded on every input path.** `md-number-field` clamps
+- **Quantities are bounded on every input path.** `awc-number-field` clamps
   arrow keys, stepper buttons and wheel to `min="1"`/`max="10"`, and a typed
   out-of-range value is clamped at commit — the total can never go negative.
 
@@ -853,7 +853,7 @@ function placeOrder() {
 - **Real server submit:** keep `loading` on while you `await fetch(...)` in the
   `mdComplete` handler, and use `setCustomValidity()` on a field when the
   server rejects a value (an unavailable postal code, a declined card).
-- **Payment confirmation step:** insert an `md-otp-field` step between Payment
+- **Payment confirmation step:** insert an `awc-otp-field` step between Payment
   and Review for 3-D Secure style verification — see the two-factor recipe.
 
 ## A wizard inside a dialog: one footer
@@ -865,24 +865,24 @@ progress display; every forward move then uses the same form validation path.
 The `next()` and `prev()` methods still move the stepper programmatically.
 
 ```html
-<md-dialog id="order-dialog" fullscreen headline="Complete your order" divider>
+<awc-dialog id="order-dialog" fullscreen headline="Complete your order" divider>
   <form id="order-form" novalidate>
-    <md-stepper id="order-steps" nav="false" readonly label="Order progress">
-      <md-step label="Address">
-        <md-text-field id="order-address" name="address" label="Street address"
-          required autocomplete="street-address"></md-text-field>
-      </md-step>
-      <md-step label="Contact">
-        <md-text-field id="order-email" name="email" type="email" label="Email"
-          required autocomplete="email"></md-text-field>
-      </md-step>
-      <md-step label="Review"><p id="order-review"></p></md-step>
-    </md-stepper>
+    <awc-stepper id="order-steps" nav="false" readonly label="Order progress">
+      <awc-step label="Address">
+        <awc-text-field id="order-address" name="address" label="Street address"
+          required autocomplete="street-address"></awc-text-field>
+      </awc-step>
+      <awc-step label="Contact">
+        <awc-text-field id="order-email" name="email" type="email" label="Email"
+          required autocomplete="email"></awc-text-field>
+      </awc-step>
+      <awc-step label="Review"><p id="order-review"></p></awc-step>
+    </awc-stepper>
     <p id="order-feedback" role="status" aria-atomic="true"></p>
   </form>
-  <md-button id="order-back" slot="actions" type="button" variant="text" hidden>Back</md-button>
-  <md-button id="order-next" slot="actions" type="submit" form="order-form">Continue</md-button>
-</md-dialog>
+  <awc-button id="order-back" slot="actions" type="button" variant="text" hidden>Back</awc-button>
+  <awc-button id="order-next" slot="actions" type="submit" form="order-form">Continue</awc-button>
+</awc-dialog>
 ```
 
 The `form` attribute associates the footer button with the body form. Enter in
@@ -967,6 +967,6 @@ retries and expose the final order status. For editable step headers instead of
 
 - Recipe: [Two-factor verification](/recipes/two-factor-verification/) — the
   OTP step you would slot in for payment confirmation.
-- Component manuals: [`md-stepper`](/components/stepper/) — the full
-  navigation contract, and [`md-number-field`](/components/number-field/) —
+- Component manuals: [`awc-stepper`](/components/stepper/) — the full
+  navigation contract, and [`awc-number-field`](/components/number-field/) —
   typed vs stepped value semantics.

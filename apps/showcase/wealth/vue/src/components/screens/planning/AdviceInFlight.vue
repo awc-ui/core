@@ -5,7 +5,7 @@
   its total, handed to the component rather than pre-divided into a percentage,
   which is what `value` / `max` are for. A multi-step job with a measurable
   position is the progress indicator's canonical case (an ACTIVITY); funding is
-  a STATE and stays an `md-meter` — see the screen's header.
+  a STATE and stays an `awc-meter` — see the screen's header.
 -->
 <script setup lang="ts">
 import { computed } from 'vue';
@@ -43,12 +43,12 @@ const stepLabel = (proposal: Proposal) => {
         <span class="strong">{{ t(proposal.typeKey) }}</span>
         <bdi class="muted">{{ position(proposal) }}</bdi>
       </div>
-      <md-progress-indicator
+      <awc-progress-indicator
         variant="linear"
         :value="proposal.completedStepCount"
         :max="proposal.stepCount"
         :label="position(proposal)"
-      ></md-progress-indicator>
+      ></awc-progress-indicator>
       <div class="row row--between">
         <span class="muted">{{ stepLabel(proposal) }}</span>
         <span class="muted">

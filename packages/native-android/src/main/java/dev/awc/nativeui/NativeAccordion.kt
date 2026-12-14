@@ -35,7 +35,7 @@ import kotlin.math.roundToInt
     fun focusHeader() { item?.focusHeader() }
 }
 internal val LocalAWCAccordionItemController=staticCompositionLocalOf<AWCAccordionItemController?> { null }
-/** Attach a controller to the md-accordion-item composed directly inside [content]. */
+/** Attach a controller to the awc-accordion-item composed directly inside [content]. */
 @Composable fun AWCAccordionItemControllerScope(controller:AWCAccordionItemController,content:@Composable ()->Unit) {
     CompositionLocalProvider(LocalAWCAccordionItemController provides controller,content=content)
 }
@@ -163,7 +163,7 @@ internal class NativeAccordionOwner(val state:NativeAccordionState) {
         ?: composed.filter { it.isDirectChildOf(this)!=false }
     /** The owner listener runs during the bubble phase at the parent's scope. */
     fun receive(event:AWCActionEvent) {
-        if(event.tag!="md-accordion-item") return
+        if(event.tag!="awc-accordion-item") return
         val item=targets[event.targetID]?.state ?: return
         val d=event.detail
         fun index()=(d["index"] as? Number ?: d["from"] as? Number)?.toInt() ?: -1
@@ -228,7 +228,7 @@ internal fun accordionDispatch(name:String,tag:String,detail:AWCValue,targetID:S
     @Suppress("UNUSED_VARIABLE") val revision=owner.revision
     SideEffect {
         owner.inspection=inspection
-        state.emit={ name,detail->accordionDispatch(name,"md-accordion",detail,generatedTarget,actions,target) { n,v->latestEmit.value(n,v) } }
+        state.emit={ name,detail->accordionDispatch(name,"awc-accordion",detail,generatedTarget,actions,target) { n,v->latestEmit.value(n,v) } }
         state.update(configuration)
         val direct=owner.direct()
         if(!owner.connected) {

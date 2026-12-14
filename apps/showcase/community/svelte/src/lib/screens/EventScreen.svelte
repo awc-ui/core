@@ -99,7 +99,7 @@
           {:else}
             <div class="row">
               {#each RSVP_CHOICES as choice (choice)}
-                <md-button
+                <awc-button
                   variant={rsvp === choice ? 'filled' : 'outlined'}
                   icon={rsvpIcon[choice]}
                   data-rsvp={choice}
@@ -107,7 +107,7 @@
                   on:mdClick={() => answer(choice)}
                 >
                   {$t(`community.rsvp.${choice}`)}
-                </md-button>
+                </awc-button>
               {/each}
             </div>
           {/if}

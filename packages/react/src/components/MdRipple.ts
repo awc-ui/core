@@ -11,15 +11,15 @@ import type { EventName, StencilReactComponent } from '@stencil/react-output-tar
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdRipple as MdRippleElement, defineCustomElement as defineMdRipple } from "@awc-ui/core/dist/components/md-ripple.js";
+import { AwcRipple as AwcRippleElement, defineCustomElement as defineAwcRipple } from "@awc-ui/core/dist/components/awc-ripple.js";
 
 export type MdRippleEvents = NonNullable<unknown>;
 
-export const MdRipple: StencilReactComponent<MdRippleElement, MdRippleEvents, Components.MdRipple> = /*@__PURE__*/ createComponent<MdRippleElement, MdRippleEvents, Components.MdRipple>({
-    tagName: 'md-ripple',
-    elementClass: MdRippleElement,
+export const MdRipple: StencilReactComponent<AwcRippleElement, MdRippleEvents, Components.AwcRipple> = /*@__PURE__*/ createComponent<AwcRippleElement, MdRippleEvents, Components.AwcRipple>({
+    tagName: 'awc-ripple',
+    elementClass: AwcRippleElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {} as MdRippleEvents,
-    defineCustomElement: defineMdRipple
+    defineCustomElement: defineAwcRipple
 });

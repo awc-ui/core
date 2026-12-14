@@ -1,13 +1,13 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 import { DATE_PICKER_UPDATE_PROPERTIES, validDatePickerUpdate, DATE_PICKER_ITEM_METHODS, DATE_PICKER_VALIDITY_METHODS } from './date-picker-appearance.js';
 
-// md-color-picker and md-time-picker: the source hooks as native appearance fields, the retained property updates and the
+// awc-color-picker and awc-time-picker: the source hooks as native appearance fields, the retained property updates and the
 // methods. Field order follows the native initializers (AWCColorPickerAppearance takes labelled arguments in order).
 const plain = value => value !== null && typeof value === 'object' && !Array.isArray(value) && [Object.prototype, null].includes(Object.getPrototypeOf(value));
 const quote = (text, platform) => JSON.stringify(text).replace(platform === 'kotlin' ? /\$/g : /(?!)/g, '\\$');
 const utf8 = value => new TextEncoder().encode(value).length;
 
-// ---- md-color-picker: eleven typed hooks (lengths in px, #RRGGBB / #RRGGBBAA colours, the popover's box-shadow as CSS text) ----
+// ---- awc-color-picker: eleven typed hooks (lengths in px, #RRGGBB / #RRGGBBAA colours, the popover's box-shadow as CSS text) ----
 const cp = (name, label, suffix, kind) => appearanceField('color-picker', name, label, suffix, kind);
 const CP_ELEVATION = cp('popoverElevation', 'Popover elevation', 'popover-elevation', 'shadow');
 export const COLOR_PICKER_APPEARANCE_FIELDS = Object.freeze([
@@ -54,7 +54,7 @@ export const colorPickerAppearance = Object.freeze({
     : cpBase.nativeValue(name, value, platform),
 });
 
-// ---- md-time-picker: the 81 hooks its stylesheet consumes, kept as CSS text (AWCTimePickerAppearance is a hook map) ----
+// ---- awc-time-picker: the 81 hooks its stylesheet consumes, kept as CSS text (AWCTimePickerAppearance is a hook map) ----
 const TP_KINDS = {
   color: ['action-cancel-bg', 'action-color', 'action-confirm-bg', 'action-primary-color', 'dial-bg', 'dial-hand-color', 'dial-number-active-color',
     'dial-number-color', 'dialog-color', 'dialog-on-color', 'headline-color', 'input-active-bg', 'input-active-color', 'input-active-outline-color',
@@ -149,14 +149,14 @@ export const TIME_PICKER_UPDATE_PROPERTIES = Object.freeze(['variant', 'format',
 const TP_RULES = { variant: enumOf(['dial', 'input']), format: enumOf(['12h', '24h']), required: bool, error: bool, reserveSupportingSpace: bool, disabled: bool, open: bool,
   hideTrigger: bool, responsive: bool, periodLayout: enumOf(['vertical', 'horizontal']), orientation: enumOf(['auto', 'vertical', 'horizontal']), density,
   minuteStep: value => typeof value === 'number' && Number.isFinite(value) };
-export const PICKER_UPDATE_PROPERTIES = Object.freeze({ 'md-color-picker': COLOR_PICKER_UPDATE_PROPERTIES, 'md-time-picker': TIME_PICKER_UPDATE_PROPERTIES, 'md-date-picker': DATE_PICKER_UPDATE_PROPERTIES });
-export const PICKER_UPDATE_LABELS = Object.freeze({ 'md-color-picker': 'Color Picker', 'md-time-picker': 'Time Picker', 'md-date-picker': 'Date Picker' });
+export const PICKER_UPDATE_PROPERTIES = Object.freeze({ 'awc-color-picker': COLOR_PICKER_UPDATE_PROPERTIES, 'awc-time-picker': TIME_PICKER_UPDATE_PROPERTIES, 'awc-date-picker': DATE_PICKER_UPDATE_PROPERTIES });
+export const PICKER_UPDATE_LABELS = Object.freeze({ 'awc-color-picker': 'Color Picker', 'awc-time-picker': 'Time Picker', 'awc-date-picker': 'Date Picker' });
 export function validPickerUpdate(tag, key, value) {
-  if (tag === 'md-date-picker') return validDatePickerUpdate(key, value);
-  const rule = (tag === 'md-color-picker' ? CP_RULES : TP_RULES)[key];
+  if (tag === 'awc-date-picker') return validDatePickerUpdate(key, value);
+  const rule = (tag === 'awc-color-picker' ? CP_RULES : TP_RULES)[key];
   return rule ? rule(value) : text(value);
 }
 
 // ---- methods: synchronous calls on the mounted picker (AWCColorPickerController / AWCTimePickerController) ----
-export const PICKER_ITEM_METHODS = Object.freeze({ 'md-color-picker': ['show', 'close'], 'md-time-picker': ['show', 'hide'], 'md-date-picker': DATE_PICKER_ITEM_METHODS });
-export const PICKER_VALIDITY_METHODS = Object.freeze({ 'md-time-picker': ['checkValidity', 'reportValidity', 'getValidity'], 'md-date-picker': DATE_PICKER_VALIDITY_METHODS });
+export const PICKER_ITEM_METHODS = Object.freeze({ 'awc-color-picker': ['show', 'close'], 'awc-time-picker': ['show', 'hide'], 'awc-date-picker': DATE_PICKER_ITEM_METHODS });
+export const PICKER_VALIDITY_METHODS = Object.freeze({ 'awc-time-picker': ['checkValidity', 'reportValidity', 'getValidity'], 'awc-date-picker': DATE_PICKER_VALIDITY_METHODS });

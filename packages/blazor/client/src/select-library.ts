@@ -27,7 +27,7 @@ export function createSelectLibrary(options: LibraryOptions, kind: ReconcileKind
       const preview = "data-awc-browser-pending";
       const applyOptions = createSelectOptions(host, () =>
         sink.report(diagnostics.prerenderedOptionsReplaced, [kind.tag]));
-      const field = () => host.shadowRoot?.querySelector<HTMLElement>("md-text-field");
+      const field = () => host.shadowRoot?.querySelector<HTMLElement>("awc-text-field");
       let labels: ReadonlyMap<string, string> = new Map();
       let desired = "";
       return {
@@ -42,7 +42,7 @@ export function createSelectLibrary(options: LibraryOptions, kind: ReconcileKind
         },
         mountReadout(snapshot, properties, value) {
           const label = snapshot.children?.find(child => child.data.value === value)?.data.label;
-          mountFieldReadout(host, properties, typeof label === "string" ? label.trim() : "", "md-select");
+          mountFieldReadout(host, properties, typeof label === "string" ? label.trim() : "", "awc-select");
         },
         waitForPresentation(snapshot, signal, superseded) {
           if (!host.hasAttribute(preview)) return;
@@ -55,7 +55,7 @@ export function createSelectLibrary(options: LibraryOptions, kind: ReconcileKind
         },
         waitForInteraction(signal, detached) {
           if (!hasHostReadiness(host, "presentation-ready")) return;
-          const root = () => host.shadowRoot?.querySelector('md-text-field[part~="field"]')?.shadowRoot;
+          const root = () => host.shadowRoot?.querySelector('awc-text-field[part~="field"]')?.shadowRoot;
           return waitForReadoutHandoff(options.scope, signal, readAssetFailureMs(host.ownerDocument),
             () => detached() || (host.getAttribute("aria-haspopup") === "listbox" &&
               root()?.querySelector<HTMLInputElement | HTMLTextAreaElement>("input,textarea")?.disabled === host.disabled),

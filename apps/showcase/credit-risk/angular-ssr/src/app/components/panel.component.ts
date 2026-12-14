@@ -3,7 +3,7 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA, Input } from '@angular/core';
 /**
  * A titled surface. Everything on every screen lives in one of these.
  *
- * `CUSTOM_ELEMENTS_SCHEMA` on every component that touches an `md-*` tag: it is
+ * `CUSTOM_ELEMENTS_SCHEMA` on every component that touches an `awc-*` tag: it is
  * what stops Angular treating an unknown element as a missing component and
  * erroring at compile time.
  */
@@ -13,7 +13,7 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA, Input } from '@angular/core';
   styles: ':host { display: contents; }',
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   template: `
-    <md-card [attr.variant]="variant" class="panel" full-width>
+    <awc-card [attr.variant]="variant" class="panel" full-width>
       <div class="panel__inner">
         @if (title) {
           <div class="panel__head">
@@ -28,7 +28,7 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA, Input } from '@angular/core';
         }
         <ng-content />
       </div>
-    </md-card>
+    </awc-card>
   `,
 })
 export class PanelComponent {

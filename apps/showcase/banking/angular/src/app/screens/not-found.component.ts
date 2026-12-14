@@ -23,7 +23,7 @@ import { EmptyStateComponent } from '../components/empty-state.component';
       [title]="t('banking.screen.notFound.title')"
       [subtitle]="t('banking.screen.notFound.body')"
     >
-      <md-button
+      <awc-button
         aside
         variant="tonal"
         size="sm"
@@ -31,7 +31,7 @@ import { EmptyStateComponent } from '../components/empty-state.component';
         [attr.href]="withBase(route.home())"
       >
         {{ t('banking.nav.home') }}
-      </md-button>
+      </awc-button>
       <awc-empty-state [message]="t('banking.screen.notFound.body')" />
     </awc-screen>
   `,

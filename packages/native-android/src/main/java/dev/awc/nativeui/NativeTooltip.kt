@@ -31,7 +31,7 @@ private val TooltipFont=FontFamily(Font(R.font.awc_roboto_regular,FontWeight.Nor
     // Without an AWCTooltipScope there is no viewport layer for the bubble: like the SwiftUI renderer, the trigger content
     // still renders inline and the tooltip never shows (instead of failing composition in a generic AWCComponent tree).
     val registry=LocalNativeTooltipRegistry.current ?: run {
-        LaunchedEffect(Unit) { android.util.Log.w("AWCTooltip","md-tooltip needs AWCTooltipScope covering the viewport; showing only its trigger.") }
+        LaunchedEffect(Unit) { android.util.Log.w("AWCTooltip","awc-tooltip needs AWCTooltipScope covering the viewport; showing only its trigger.") }
         if(p.bool("hidden")) return
         val slots=LocalAWCSlots.current
         CompositionLocalProvider(LocalAWCSlots provides null,LocalAWCInspection provides null) {
@@ -60,7 +60,7 @@ private val TooltipFont=FontFamily(Font(R.font.awc_roboto_regular,FontWeight.Nor
         state.emit={name,detail->
             // Non-bubbling source events still reach capture listeners in the
             // same native tree. The dispatcher stops at the nearest boundary.
-            dispatchNativeAction(AWCActionEvent(name,"md-tooltip",emptyMap(),cancelable=true,bubbles=false,
+            dispatchNativeAction(AWCActionEvent(name,"awc-tooltip",emptyMap(),cancelable=true,bubbles=false,
                 crossesBoundaries=false,targetID=target?.id ?: targetID,rawDetail=null),action,target?.listeners?.invoke().orEmpty())
             latestEmit.value(name,detail)
         }
@@ -90,7 +90,7 @@ private val TooltipFont=FontFamily(Font(R.font.awc_roboto_regular,FontWeight.Nor
     var focusedBefore by remember { mutableStateOf(false) }
     var hadAnchor by remember { mutableStateOf(false) }
     val anchorModifier=Modifier.onGloballyPositioned { entry.coordinates=it;registry.refresh() }
-        .inspectAWCNode(inspection,"","md-tooltip",AWCInspectionMetrics(display="Compose anchor"))
+        .inspectAWCNode(inspection,"","awc-tooltip",AWCInspectionMetrics(display="Compose anchor"))
         .focusRequester(focus).onFocusChanged { f->
             val wasFocused=focusedBefore
             focusedBefore=f.hasFocus

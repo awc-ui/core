@@ -1,12 +1,12 @@
 // Nitro server plugin: after Nuxt renders the page, run the AWC UI hydrate module
 // over the body HTML to inject Declarative Shadow DOM (+ shadow styles) for every
-// <md-*> element.
+// <awc-*> element.
 import { renderToString } from '@awc-ui/core/hydrate';
 
 export default defineNitroPlugin((nitroApp) => {
   nitroApp.hooks.hook('render:html', async (html) => {
     const body = html.body.join('');
-    if (!body.includes('<md-')) return;
+    if (!body.includes('<awc-')) return;
     const { html: hydrated } = await renderToString(body, {
       fullDocument: false,
       serializeShadowRoot: 'declarative-shadow-dom',

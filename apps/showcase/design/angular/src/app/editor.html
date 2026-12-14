@@ -21,17 +21,17 @@
     tabindex="-1"
   >
     <div class="editor__toolbar">
-      <md-toolbar
+      <awc-toolbar
         class="toolbar studio-toolbar"
         variant="floating"
         [attr.aria-label]="studio.t('Canvas editing tools')"
         [density]="-2"
         ><div class="toolbar__group">
-          <md-icon-button
+          <awc-icon-button
             icon="left_panel_open"
             [attr.aria-label]="studio.t('Toggle layers panel')"
             (click)="showLeft=!showLeft"
-          /><md-icon-button
+          /><awc-icon-button
             icon="add_circle"
             [attr.aria-label]="studio.t('Insert assets and live components')"
             (click)="insert()"
@@ -42,7 +42,7 @@
           role="group"
           [attr.aria-label]="studio.t('Drawing tools')"
         >
-          @for(item of tools;track item.tool){<md-icon-button
+          @for(item of tools;track item.tool){<awc-icon-button
             [icon]="item.icon"
             [attr.aria-label]="studio.t('{tool} ({key})', {tool: studio.t(item.label), key: item.key})"
             [title]="studio.t('{tool} · {key}', {tool: studio.t(item.label), key: item.key})"
@@ -53,13 +53,13 @@
           />}
         </div>
         <div class="toolbar__group">
-          <md-icon-button
+          <awc-icon-button
             icon="undo"
             [attr.aria-label]="studio.t('Undo (⌘Z)')"
             data-undo
             [disabled]="!canUndo(doc.history)"
             (click)="doc.undo()"
-          /><md-icon-button
+          /><awc-icon-button
             icon="redo"
             [attr.aria-label]="studio.t('Redo (⌘⇧Z)')"
             data-redo
@@ -69,13 +69,13 @@
         </div>
         <span class="toolbar__spacer"></span>
         <div class="toolbar__group toolbar__view">
-          <md-icon-button
+          <awc-icon-button
             icon="grid_4x4"
             [attr.aria-label]="studio.t('Toggle grid')"
             [attr.aria-pressed]="doc.showGrid"
             data-grid-toggle
             (click)="doc.toggleGrid()"
-          /><md-icon-button
+          /><awc-icon-button
             icon="zoom_out"
             [attr.aria-label]="studio.t('Zoom out')"
             data-zoom-out
@@ -88,7 +88,7 @@
             (click)="studio.emit('pictor:fit')"
           >
             {{zoomPercent(doc.zoomIndex)}}% <span>⌄</span></button
-          ><md-icon-button
+          ><awc-icon-button
             icon="zoom_in"
             [attr.aria-label]="studio.t('Zoom in')"
             data-zoom-in
@@ -97,23 +97,23 @@
           />
         </div>
         <div class="toolbar__group">
-          <md-icon-button
+          <awc-icon-button
             icon="right_panel_open"
             [attr.aria-label]="studio.t('Toggle inspector')"
             (click)="showRight=!showRight"
-          /><md-icon-button
+          /><awc-icon-button
             icon="play_arrow"
             [attr.aria-label]="studio.t('Present design')"
             data-present
             (click)="presentOpen=true"
-          /><md-button
+          /><awc-button
             variant="filled"
             icon="download"
             data-export
             (click)="exportOpen=true"
-            >{{ studio.t('Export') }}</md-button
+            >{{ studio.t('Export') }}</awc-button
           >
-        </div></md-toolbar
+        </div></awc-toolbar
       >
       <div class="studio-tool-hint" role="status">
         <strong>{{studio.t(help[doc.tool][0])}}</strong
@@ -176,19 +176,19 @@
       </div>
       <pictor-canvas [presentation]="true" />
     </div>
-    <md-button
+    <awc-button
       actions
       variant="filled"
       icon="close"
       data-close-present
       (click)="presentOpen=false"
-      >{{ studio.t('Back to studio') }}</md-button
+      >{{ studio.t('Back to studio') }}</awc-button
     ></pictor-dialog
   >}</pictor-screen
 >}@else{<pictor-screen
   [title]="studio.t('This canvas isn\'t here')"
   [subtitle]="studio.t('Return to your workspace and choose another design.')"
-  ><md-button variant="filled" (click)="studio.go('/')"
-    >{{ studio.t('Back to projects') }}</md-button
+  ><awc-button variant="filled" (click)="studio.go('/')"
+    >{{ studio.t('Back to projects') }}</awc-button
   ></pictor-screen
 >}

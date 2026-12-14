@@ -243,7 +243,7 @@ public struct AWCFabMenuScope<Content:View>:View {
                         if entry.session.controller.isPresented,let anchor=registry.frames[entry.session.anchor] {
                             // Source host while open: position fixed, inset 0 (the scope viewport).
                             Color.clear.frame(width:geometry.size.width,height:geometry.size.height).allowsHitTesting(false).accessibilityHidden(true)
-                                .awcInspect(nodeID:entry.id,part:"overlay",name:"md-fab-menu overlay"){_ in ["display":"SwiftUI overlay","direction":.string(entry.rtl ? "rtl":"ltr")]}
+                                .awcInspect(nodeID:entry.id,part:"overlay",name:"awc-fab-menu overlay"){_ in ["display":"SwiftUI overlay","direction":.string(entry.rtl ? "rtl":"ltr")]}
                             entry.content
                                 .environment(\.awcFabMenuRegistry,registry)
                                 .environment(\.awcFabMenuSession,entry.session)

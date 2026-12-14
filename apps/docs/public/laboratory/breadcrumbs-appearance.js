@@ -1,6 +1,6 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// md-breadcrumbs / md-breadcrumb-item typed hooks: the four trail hooks (--md-breadcrumbs-*) and the eight crumb hooks
+// awc-breadcrumbs / awc-breadcrumb-item typed hooks: the four trail hooks (--md-breadcrumbs-*) and the eight crumb hooks
 // (--md-breadcrumb-item-*), which a trail passes down to its crumbs. Field order follows the native initializer
 // (Swift requires labelled arguments in order). Lengths in px (points on SwiftUI, dp on Android); the stagger in ms;
 // itemPadding is the CSS padding shorthand (one to four px values).

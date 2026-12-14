@@ -9,7 +9,7 @@
   their own arrays disagree the first time one of them forgets the id
   tie-break; two ports that call the same selector cannot.
 
-  `md-table` SORTS NOTHING BY ITSELF. `sort-by` / `sort-order` are display
+  `awc-table` SORTS NOTHING BY ITSELF. `sort-by` / `sort-order` are display
   state and `mdSortChange` is a request — the manual is explicit, and the
   three-state cycle (asc → desc → off) reports `order: 'none'` with an empty
   column, which is what the reset branch below is for.
@@ -91,7 +91,7 @@ const tableListeners = {
 };
 
 // Delegated to the row rather than attached per chip: `mdSelect` bubbles and is
-// composed, and the retargeted `event.target` is the `md-chip` host carrying
+// composed, and the retargeted `event.target` is the `awc-chip` host carrying
 // the `data-class` key.
 const facetListeners = {
   mdSelect(event: Event) {
@@ -150,7 +150,7 @@ const columns = computed<{ key: PositionSortKey | null; label: string; numeric?:
 <template>
   <div class="stack">
     <div v-awc="{ on: facetListeners }" class="row">
-      <md-chip
+      <awc-chip
         v-for="facet in facets"
         :key="facet.assetClass"
         :data-class="facet.assetClass"
@@ -158,18 +158,18 @@ const columns = computed<{ key: PositionSortKey | null; label: string; numeric?:
         appearance="outlined"
         :label="t(facet.assetClassKey)"
         :selected="assetClass === facet.assetClass"
-      ></md-chip>
+      ></awc-chip>
       <span class="muted">
         {{ t('wealth.common.showing', { shown: rows.length, total: all.length }) }}
       </span>
     </div>
 
     <EmptyState v-if="rows.length === 0" :message="t('wealth.empty.holdings')" hint />
-    <md-table-container v-else variant="outlined" class="table-host">
+    <awc-table-container v-else variant="outlined" class="table-host">
       <!-- The height ratchet is measured once and never recomputed, so it
            strands dead space under the rows when the dock changes density.
            Nothing here pages, so there is no jump for it to prevent. -->
-      <md-table
+      <awc-table
         v-awc="{ on: tableListeners }"
         :label="t('wealth.panel.holdings')"
         :column-template="layout.columns"
@@ -179,82 +179,82 @@ const columns = computed<{ key: PositionSortKey | null; label: string; numeric?:
         :sort-by="sort.column"
         :sort-order="sort.order"
       >
-        <md-table-head>
-          <!-- No `active` / `order` on the labels: md-table declares the sort
+        <awc-table-head>
+          <!-- No `active` / `order` on the labels: awc-table declares the sort
                above and pushes both down into every label on sync, so a
                value written here could only ever disagree with it. -->
-          <md-table-row rowgroup="head">
-            <md-table-cell
+          <awc-table-row rowgroup="head">
+            <awc-table-cell
               v-for="column in columns"
               :key="column.label"
               head
               scope="col"
               :numeric="column.numeric || undefined"
             >
-              <md-table-sort-label
+              <awc-table-sort-label
                 v-if="column.key"
                 :column="column.key"
                 :default-order="NUMERIC_KEYS.includes(column.key) ? 'desc' : 'asc'"
                 :icon-position="column.numeric ? 'start' : 'end'"
               >
                 {{ column.label }}
-              </md-table-sort-label>
+              </awc-table-sort-label>
               <template v-else>{{ column.label }}</template>
-            </md-table-cell>
-          </md-table-row>
-        </md-table-head>
+            </awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
 
-        <md-table-body>
-          <md-table-row v-for="position in rows" :key="position.id" :value="position.id">
-            <md-table-cell>
+        <awc-table-body>
+          <awc-table-row v-for="position in rows" :key="position.id" :value="position.id">
+            <awc-table-cell>
               <span class="strong">{{ position.ticker }}</span>
-            </md-table-cell>
-            <md-table-cell>{{ position.instrumentName }}</md-table-cell>
-            <md-table-cell>
+            </awc-table-cell>
+            <awc-table-cell>{{ position.instrumentName }}</awc-table-cell>
+            <awc-table-cell>
               <AssetClassChip :asset-class="position.assetClass" />
-            </md-table-cell>
-            <md-table-cell>{{ position.currency }}</md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell>{{ position.currency }}</awc-table-cell>
+            <awc-table-cell numeric>
               <Num :value="position.quantity" />
-            </md-table-cell>
+            </awc-table-cell>
             <!-- The LOCAL price, in the instrument's own currency — the
                  EUR twin is the market-value column beside it. -->
-            <md-table-cell numeric>
+            <awc-table-cell numeric>
               <Money :value="position.price" :currency="position.currency" :digits="2" />
-            </md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>
               <Money :value="position.marketValueEur" compact />
-            </md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>
               <Signed :value="position.unrealisedPl" compact />
-            </md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>
               <Signed :value="position.unrealisedPlPct" kind="percent" />
-            </md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>
               <Percent :value="position.weight" :digits="1" />
-            </md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>
               <Signed :value="position.dayChangePct" kind="percent" />
-            </md-table-cell>
-          </md-table-row>
-        </md-table-body>
+            </awc-table-cell>
+          </awc-table-row>
+        </awc-table-body>
 
-        <md-table-foot v-if="totals">
-          <md-table-row rowgroup="foot">
-            <md-table-cell head scope="row" colspan="6">{{ t('wealth.common.total') }}</md-table-cell>
-            <md-table-cell numeric>
+        <awc-table-foot v-if="totals">
+          <awc-table-row rowgroup="foot">
+            <awc-table-cell head scope="row" colspan="6">{{ t('wealth.common.total') }}</awc-table-cell>
+            <awc-table-cell numeric>
               <Money :value="totals.marketValue" compact />
-            </md-table-cell>
-            <md-table-cell numeric>
+            </awc-table-cell>
+            <awc-table-cell numeric>
               <Signed :value="totals.unrealisedPl" compact />
-            </md-table-cell>
-            <md-table-cell></md-table-cell>
-            <md-table-cell></md-table-cell>
-            <md-table-cell></md-table-cell>
-          </md-table-row>
-        </md-table-foot>
-      </md-table>
-    </md-table-container>
+            </awc-table-cell>
+            <awc-table-cell></awc-table-cell>
+            <awc-table-cell></awc-table-cell>
+            <awc-table-cell></awc-table-cell>
+          </awc-table-row>
+        </awc-table-foot>
+      </awc-table>
+    </awc-table-container>
   </div>
 </template>

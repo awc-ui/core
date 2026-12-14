@@ -125,7 +125,7 @@ async function click(page, selector, index = 0) {
   const nested = await page.evaluate(() => {
     const inAnchor = (selector) =>
       [...document.querySelectorAll(selector)].filter((el) => el.closest('a') !== null).length;
-    return { anchors: inAnchor('a a'), controls: inAnchor('md-button, md-icon-button, md-slider, button') };
+    return { anchors: inAnchor('a a'), controls: inAnchor('awc-button, awc-icon-button, awc-slider, button') };
   });
   ok('no anchor is nested inside another', nested.anchors === 0, `${nested.anchors} nested`);
   ok('no control sits inside a link', nested.controls === 0, `${nested.controls} inside anchors`);
@@ -622,7 +622,7 @@ async function click(page, selector, index = 0) {
   const before = await page.evaluate(() => document.querySelectorAll('.strip[data-silent]').length);
 
   /*
-   * THE RAIL IS `md-navigation-rail-tab`, NOT an anchor — it takes an `href`
+   * THE RAIL IS `awc-navigation-rail-tab`, NOT an anchor — it takes an `href`
    * prop and navigates itself, so `a[href]` matches nothing here.
    *
    * AND IT IS FOUND BY PROPERTY, NOT BY ATTRIBUTE SELECTOR. Once the component
@@ -633,7 +633,7 @@ async function click(page, selector, index = 0) {
    */
   const goTo = async (suffix) => {
     await page.evaluate((end) => {
-      const tab = [...document.querySelectorAll('md-navigation-rail-tab, md-navigation-tab')].find(
+      const tab = [...document.querySelectorAll('awc-navigation-rail-tab, awc-navigation-tab')].find(
         (el) => String(el.href ?? el.getAttribute('href') ?? '').endsWith(end),
       );
       if (!tab) throw new Error(`no destination ending ${end}`);
@@ -692,7 +692,7 @@ async function click(page, selector, index = 0) {
     empty: !!document.querySelector('.empty'),
     heading: document.querySelector('.screen-head h1')?.textContent?.trim(),
     rows: document.querySelectorAll('.track-row').length,
-    back: !!document.querySelector('.screen-body md-button'),
+    back: !!document.querySelector('.screen-body awc-button'),
     /* The bar is in the frame, so even a 404 keeps playing. */
     transport: !!document.querySelector('.transport'),
   }));

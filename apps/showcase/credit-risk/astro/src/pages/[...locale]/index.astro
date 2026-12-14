@@ -31,24 +31,24 @@ const totals = getPortfolioTotals();
     subtitle={t('screen.overview.subtitle', { date: t.formatDate(REPORTING_DATE, 'long') })}
   >
     <Fragment slot="aside">
-      <md-chip
+      <awc-chip
         variant="assist"
         appearance="outlined"
         icon="account_balance"
         label={t('common.of', { count: totals.counterpartyCount, total: totals.facilityCount })}
-        title={`${t('kpi.counterparties')} / ${t('kpi.facilities')}`}></md-chip>
-      {/* The badge is a SIBLING of the button, not slotted into it. md-badge
+        title={`${t('kpi.counterparties')} / ${t('kpi.facilities')}`}></awc-chip>
+      {/* The badge is a SIBLING of the button, not slotted into it. awc-badge
           anchors absolutely and translates itself past its host's corner;
-          md-button sets `overflow: hidden` with no accommodation for that, so
-          a slotted badge is sliced in half. (md-icon-button has a `--has-badge`
-          hook that switches overflow to visible; md-button has none — reported
+          awc-button sets `overflow: hidden` with no accommodation for that, so
+          a slotted badge is sliced in half. (awc-icon-button has a `--has-badge`
+          hook that switches overflow to visible; awc-button has none — reported
           upstream.) The trailing-icon slot would also force it into the 18px
           icon box.
 
           With the badge outside, the button no longer contains the count, so it
           needs an explicit accessible name that does. */}
       <span class="badge-anchor">
-        <md-button
+        <awc-button
           variant="tonal"
           size="sm"
           icon="warning"
@@ -56,8 +56,8 @@ const totals = getPortfolioTotals();
           aria-label={`${t('kpi.watchlist')}, ${totals.watchlistCount}`}
         >
           {t('kpi.watchlist')}
-        </md-button>
-        <md-badge value={String(totals.watchlistCount)}></md-badge>
+        </awc-button>
+        <awc-badge value={String(totals.watchlistCount)}></awc-badge>
       </span>
     </Fragment>
 

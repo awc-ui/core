@@ -20,10 +20,10 @@ test('released catalog builds preserve published documentation and validate thei
     await writeFile(target, content);
   };
   const pkg = { name: '@awc-ui/core', version: '1.0.0-beta.14' };
-  const api = { customElement: true, tagName: 'md-button', summary: 'Released button', members: [] };
+  const api = { customElement: true, tagName: 'awc-button', summary: 'Released button', members: [] };
   await write(core, 'package.json', JSON.stringify(pkg));
   await write(core, 'custom-elements.json', JSON.stringify({ modules: [{ declarations: [api] }] }));
-  await write(core, 'src/components/md-button/readme.md', 'Published component manual');
+  await write(core, 'src/components/awc-button/readme.md', 'Published component manual');
   await write(core, 'main-llm.md', 'Published build director');
   await write(core, 'LICENSE', 'Published license');
   await write(repository, 'packages/core/package.json', JSON.stringify(pkg));
@@ -61,7 +61,7 @@ test('released catalog builds preserve published documentation and validate thei
   });
   await t.test('rejects missing refs and missing released manuals', async () => {
     await assert.rejects(buildCatalog({ repository, output, env: { ...env, AWC_MCP_GUIDES_REF: 'not-a-release' } }));
-    await rm(join(core, 'src/components/md-button/readme.md'));
+    await rm(join(core, 'src/components/awc-button/readme.md'));
     await assert.rejects(buildCatalog({ repository, output, env }), /ENOENT/);
   });
 });

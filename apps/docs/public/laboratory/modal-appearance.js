@@ -1,6 +1,6 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// The md-dialog (10), md-bottom-sheet (16) and md-side-sheet (9) source hooks. Field order follows the native
+// The awc-dialog (10), awc-bottom-sheet (16) and awc-side-sheet (9) source hooks. Field order follows the native
 // initializers (Swift requires labelled arguments in declaration order).
 const dialog = (name, label, suffix, kind) => appearanceField('dialog', name, label, suffix, kind);
 export const DIALOG_APPEARANCE_FIELDS = Object.freeze([

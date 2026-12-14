@@ -16,7 +16,7 @@ const checkmarkOf = (chip: ChipEl) => chip.shadowRoot!.querySelector('[part="che
 
 const meta: Meta = {
   title: 'Selection/Chip',
-  component: 'md-chip',
+  component: 'awc-chip',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -86,7 +86,7 @@ type Story = StoryObj;
 
 export const Playground: Story = {
   render: (args) => html`
-    <md-chip
+    <awc-chip
       variant=${args.variant}
       appearance=${args.appearance}
       color=${args.color || nothing}
@@ -95,17 +95,17 @@ export const Playground: Story = {
       ?selected=${args.selected}
       ?disabled=${args.disabled}
       content-align=${args.contentAlign}
-    >${args.label}</md-chip>
+    >${args.label}</awc-chip>
   `,
 };
 
 export const AllVariants: Story = {
   render: () => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-      <md-chip variant="assist" icon="event">Assist</md-chip>
-      <md-chip variant="filter">Filter</md-chip>
-      <md-chip variant="input">Input</md-chip>
-      <md-chip variant="suggestion">Suggestion</md-chip>
+      <awc-chip variant="assist" icon="event">Assist</awc-chip>
+      <awc-chip variant="filter">Filter</awc-chip>
+      <awc-chip variant="input">Input</awc-chip>
+      <awc-chip variant="suggestion">Suggestion</awc-chip>
     </div>
   `,
 };
@@ -134,9 +134,9 @@ export const AppearanceAndColor: Story = {
         </th>
         ${colors.map(
           (c) => html`<td style="padding: 6px 8px;">
-            <md-chip variant="assist" appearance=${appearance} color=${c || nothing} icon="event">
+            <awc-chip variant="assist" appearance=${appearance} color=${c || nothing} icon="event">
               ${c || 'neutral'}
-            </md-chip>
+            </awc-chip>
           </td>`,
         )}
       </tr>
@@ -152,17 +152,17 @@ export const AppearanceAndColor: Story = {
 export const AssistChips: Story = {
   render: (_args, { globals }) => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-      <md-chip variant="assist">Plain Assist</md-chip>
-      <md-chip variant="assist" icon="event">With Icon</md-chip>
-      <md-chip variant="assist" icon="directions">${t(globals.locale, 'chip.directions')}</md-chip>
-      <md-chip variant="assist" elevated icon="star">Elevated</md-chip>
-      <md-chip variant="assist" disabled icon="event">Disabled</md-chip>
+      <awc-chip variant="assist">Plain Assist</awc-chip>
+      <awc-chip variant="assist" icon="event">With Icon</awc-chip>
+      <awc-chip variant="assist" icon="directions">${t(globals.locale, 'chip.directions')}</awc-chip>
+      <awc-chip variant="assist" elevated icon="star">Elevated</awc-chip>
+      <awc-chip variant="assist" disabled icon="event">Disabled</awc-chip>
     </div>
   `,
   /** Assist chips are NOT selectable: click/Enter emit mdClick only, never
    *  mdSelect, and the host exposes no aria-pressed toggle state. */
   play: async ({ canvasElement, step }) => {
-    const chips = await hydratedChips(canvasElement, 'md-chip[variant="assist"]');
+    const chips = await hydratedChips(canvasElement, 'awc-chip[variant="assist"]');
     const plain = chips.find((c) => !c.hasAttribute('disabled'))!;
 
     await step('Click emits mdClick and does NOT toggle selection (isSelectable=false)', async () => {
@@ -212,19 +212,19 @@ export const FilterChips: Story = {
   render: (_args, { globals }) => html`
     <p style="margin: 0 0 12px; font-size: 14px; color: var(--md-sys-color-on-surface-variant);">Click to toggle selection:</p>
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-      <md-chip variant="filter">${t(globals.locale, 'chip.all')}</md-chip>
-      <md-chip variant="filter" selected>Selected</md-chip>
-      <md-chip variant="filter" icon="restaurant">${t(globals.locale, 'chip.restaurants')}</md-chip>
-      <md-chip variant="filter" elevated>Elevated</md-chip>
-      <md-chip variant="filter" elevated selected>Elevated Selected</md-chip>
-      <md-chip variant="filter" disabled>Disabled</md-chip>
-      <md-chip variant="filter" disabled selected>Disabled Selected</md-chip>
+      <awc-chip variant="filter">${t(globals.locale, 'chip.all')}</awc-chip>
+      <awc-chip variant="filter" selected>Selected</awc-chip>
+      <awc-chip variant="filter" icon="restaurant">${t(globals.locale, 'chip.restaurants')}</awc-chip>
+      <awc-chip variant="filter" elevated>Elevated</awc-chip>
+      <awc-chip variant="filter" elevated selected>Elevated Selected</awc-chip>
+      <awc-chip variant="filter" disabled>Disabled</awc-chip>
+      <awc-chip variant="filter" disabled selected>Disabled Selected</awc-chip>
     </div>
   `,
   /** Toggle semantics: click flips selection, reflects aria-pressed, renders the
    *  checkmark, and emits mdSelect with the new state — disabled chips do neither. */
   play: async ({ canvasElement, step }) => {
-    const chips = await hydratedChips(canvasElement, 'md-chip[variant="filter"]');
+    const chips = await hydratedChips(canvasElement, 'awc-chip[variant="filter"]');
     const target = chips.find((c) => !c.hasAttribute('selected') && !c.hasAttribute('disabled'))!;
 
     await step('Click selects: aria-pressed flips, checkmark renders, mdSelect{selected:true} fires', async () => {
@@ -303,14 +303,14 @@ export const InputChips: Story = {
   render: () => html`
     <p style="margin: 0 0 12px; font-size: 14px; color: var(--md-sys-color-on-surface-variant);">Click the X to remove, or click the chip body to toggle:</p>
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="input-chips">
-      <md-chip variant="input" icon="person">Jane Doe</md-chip>
-      <md-chip variant="input" icon="person" selected>John Smith</md-chip>
-      <md-chip variant="input">plain@email.com</md-chip>
-      <md-chip variant="input" disabled icon="person">Disabled</md-chip>
+      <awc-chip variant="input" icon="person">Jane Doe</awc-chip>
+      <awc-chip variant="input" icon="person" selected>John Smith</awc-chip>
+      <awc-chip variant="input">plain@email.com</awc-chip>
+      <awc-chip variant="input" disabled icon="person">Disabled</awc-chip>
     </div>
   `,
   play: async ({ canvasElement }) => {
-    canvasElement.querySelectorAll('md-chip[variant="input"]').forEach((chip) => {
+    canvasElement.querySelectorAll('awc-chip[variant="input"]').forEach((chip) => {
       chip.addEventListener('mdRemove', () => {
         chip.remove();
       });
@@ -321,16 +321,16 @@ export const InputChips: Story = {
 export const SuggestionChips: Story = {
   render: (_args, { globals }) => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-      <md-chip variant="suggestion">${t(globals.locale, 'chip.priceLowToHigh')}</md-chip>
-      <md-chip variant="suggestion">${t(globals.locale, 'chip.priceHighToLow')}</md-chip>
-      <md-chip variant="suggestion" elevated>Elevated</md-chip>
-      <md-chip variant="suggestion" disabled>Disabled</md-chip>
+      <awc-chip variant="suggestion">${t(globals.locale, 'chip.priceLowToHigh')}</awc-chip>
+      <awc-chip variant="suggestion">${t(globals.locale, 'chip.priceHighToLow')}</awc-chip>
+      <awc-chip variant="suggestion" elevated>Elevated</awc-chip>
+      <awc-chip variant="suggestion" disabled>Disabled</awc-chip>
     </div>
   `,
   /** Suggestion chips are non-selectable, non-removable: the host is a plain
    *  `button` that emits mdClick (never mdSelect) and exposes no aria-pressed. */
   play: async ({ canvasElement, step }) => {
-    const chips = await hydratedChips(canvasElement, 'md-chip[variant="suggestion"]');
+    const chips = await hydratedChips(canvasElement, 'awc-chip[variant="suggestion"]');
     const plain = chips.find((c) => !c.hasAttribute('disabled') && !c.hasAttribute('elevated'))!;
     const disabled = chips.find((c) => c.hasAttribute('disabled'))!;
 
@@ -374,11 +374,11 @@ export const SuggestionChips: Story = {
 export const States: Story = {
   render: () => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-      <md-chip variant="filter">Enabled</md-chip>
-      <md-chip variant="filter" selected>Selected</md-chip>
-      <md-chip variant="filter" disabled>Disabled</md-chip>
-      <md-chip variant="filter" disabled selected>Disabled Selected</md-chip>
-      <md-chip variant="filter" soft-disabled>Soft-disabled</md-chip>
+      <awc-chip variant="filter">Enabled</awc-chip>
+      <awc-chip variant="filter" selected>Selected</awc-chip>
+      <awc-chip variant="filter" disabled>Disabled</awc-chip>
+      <awc-chip variant="filter" disabled selected>Disabled Selected</awc-chip>
+      <awc-chip variant="filter" soft-disabled>Soft-disabled</awc-chip>
     </div>
   `,
 };
@@ -386,10 +386,10 @@ export const States: Story = {
 export const WithIcons: Story = {
   render: (_args, { globals }) => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-      <md-chip icon="search">${t(globals.locale, 'search')}</md-chip>
-      <md-chip icon="add">${t(globals.locale, 'chip.add')}</md-chip>
-      <md-chip variant="filter" icon="check_circle" selected>${t(globals.locale, 'chip.verified')}</md-chip>
-      <md-chip variant="input" icon="person">${t(globals.locale, 'chip.contact')}</md-chip>
+      <awc-chip icon="search">${t(globals.locale, 'search')}</awc-chip>
+      <awc-chip icon="add">${t(globals.locale, 'chip.add')}</awc-chip>
+      <awc-chip variant="filter" icon="check_circle" selected>${t(globals.locale, 'chip.verified')}</awc-chip>
+      <awc-chip variant="input" icon="person">${t(globals.locale, 'chip.contact')}</awc-chip>
     </div>
   `,
 };
@@ -397,19 +397,19 @@ export const WithIcons: Story = {
 export const SlottedIcons: Story = {
   render: () => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-      <md-chip>
+      <awc-chip>
         <svg slot="leading-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
           <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
         </svg>
         SVG Icon
-      </md-chip>
-      <md-chip>
+      </awc-chip>
+      <awc-chip>
         <span slot="leading-icon">🚀</span>
         Emoji Icon
-      </md-chip>
-      <md-chip variant="filter" icon="check">
+      </awc-chip>
+      <awc-chip variant="filter" icon="check">
         Prop Icon
-      </md-chip>
+      </awc-chip>
     </div>
   `,
 };
@@ -417,10 +417,10 @@ export const SlottedIcons: Story = {
 export const Elevated: Story = {
   render: () => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-      <md-chip elevated icon="event">Assist Elevated</md-chip>
-      <md-chip variant="filter" elevated>Filter Elevated</md-chip>
-      <md-chip variant="filter" elevated selected>Filter Elevated Selected</md-chip>
-      <md-chip variant="suggestion" elevated>Suggestion Elevated</md-chip>
+      <awc-chip elevated icon="event">Assist Elevated</awc-chip>
+      <awc-chip variant="filter" elevated>Filter Elevated</awc-chip>
+      <awc-chip variant="filter" elevated selected>Filter Elevated Selected</awc-chip>
+      <awc-chip variant="suggestion" elevated>Suggestion Elevated</awc-chip>
     </div>
   `,
 };
@@ -441,12 +441,12 @@ export const ContentAlignment: Story = {
   parameters: { layout: 'padded' },
   render: () => html`
     <div style="display: grid; grid-template-columns: repeat(3, 240px); gap: 12px;">
-      <md-chip appearance="filled" color="primary" content-align="start">start</md-chip>
-      <md-chip appearance="filled" color="primary">center (default)</md-chip>
-      <md-chip appearance="filled" color="primary" content-align="end">end</md-chip>
-      <md-chip icon="event" content-align="start">start, with icon</md-chip>
-      <md-chip icon="event">center, with icon</md-chip>
-      <md-chip icon="event" content-align="end">end, with icon</md-chip>
+      <awc-chip appearance="filled" color="primary" content-align="start">start</awc-chip>
+      <awc-chip appearance="filled" color="primary">center (default)</awc-chip>
+      <awc-chip appearance="filled" color="primary" content-align="end">end</awc-chip>
+      <awc-chip icon="event" content-align="start">start, with icon</awc-chip>
+      <awc-chip icon="event">center, with icon</awc-chip>
+      <awc-chip icon="event" content-align="end">end, with icon</awc-chip>
     </div>
   `,
 };
@@ -454,10 +454,10 @@ export const ContentAlignment: Story = {
 export const RTL: Story = {
   render: () => html`
     <div dir="rtl" style="display: flex; gap: 8px; flex-wrap: wrap;">
-      <md-chip variant="assist" icon="event">مساعدة</md-chip>
-      <md-chip variant="filter" selected>فلتر</md-chip>
-      <md-chip variant="input" icon="person">إدخال</md-chip>
-      <md-chip variant="suggestion">اقتراح</md-chip>
+      <awc-chip variant="assist" icon="event">مساعدة</awc-chip>
+      <awc-chip variant="filter" selected>فلتر</awc-chip>
+      <awc-chip variant="input" icon="person">إدخال</awc-chip>
+      <awc-chip variant="suggestion">اقتراح</awc-chip>
     </div>
   `,
 };
@@ -465,12 +465,12 @@ export const RTL: Story = {
 export const DarkTheme: Story = {
   render: () => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-      <md-chip variant="assist" icon="event">Assist</md-chip>
-      <md-chip variant="filter">Filter</md-chip>
-      <md-chip variant="filter" selected>Selected</md-chip>
-      <md-chip variant="input" icon="person">Input</md-chip>
-      <md-chip variant="suggestion">Suggestion</md-chip>
-      <md-chip elevated>Elevated</md-chip>
+      <awc-chip variant="assist" icon="event">Assist</awc-chip>
+      <awc-chip variant="filter">Filter</awc-chip>
+      <awc-chip variant="filter" selected>Selected</awc-chip>
+      <awc-chip variant="input" icon="person">Input</awc-chip>
+      <awc-chip variant="suggestion">Suggestion</awc-chip>
+      <awc-chip elevated>Elevated</awc-chip>
     </div>
   `,
   decorators: [
@@ -490,10 +490,10 @@ export const CustomCSS: Story = {
       .rounded-chip { --md-chip-container-shape: 9999px; }
     </style>
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-      <md-chip class="brand-chip" icon="star">Brand</md-chip>
-      <md-chip class="danger-chip" icon="warning">Danger</md-chip>
-      <md-chip class="rounded-chip">Full Round</md-chip>
-      <md-chip style="--md-chip-container-color: #c1440e; --md-chip-label-color: white;">Inline</md-chip>
+      <awc-chip class="brand-chip" icon="star">Brand</awc-chip>
+      <awc-chip class="danger-chip" icon="warning">Danger</awc-chip>
+      <awc-chip class="rounded-chip">Full Round</awc-chip>
+      <awc-chip style="--md-chip-container-color: #c1440e; --md-chip-label-color: white;">Inline</awc-chip>
     </div>
   `,
 };
@@ -506,9 +506,9 @@ export const CSSParts: Story = {
       .tinted-state::part(state-layer) { background-color: var(--md-sys-color-tertiary); }
     </style>
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-      <md-chip class="uppercase-label">Uppercase</md-chip>
-      <md-chip class="dashed-outline">Dashed</md-chip>
-      <md-chip class="tinted-state">Tinted State</md-chip>
+      <awc-chip class="uppercase-label">Uppercase</awc-chip>
+      <awc-chip class="dashed-outline">Dashed</awc-chip>
+      <awc-chip class="tinted-state">Tinted State</awc-chip>
     </div>
   `,
 };
@@ -571,14 +571,14 @@ export const Responsiveness: Story = {
               <div class="chip-resp-vp__label">${vp.label}</div>
               <div class="chip-resp-vp" style="inline-size: ${vp.width}; max-inline-size: 100%;">
                 <div class="chip-resp-row">
-                  <md-chip variant="filter" selected>${t(globals.locale, 'chip.all')}</md-chip>
-                  <md-chip variant="filter">${t(globals.locale, 'chip.documents')}</md-chip>
-                  <md-chip variant="filter">${t(globals.locale, 'chip.images')}</md-chip>
-                  <md-chip variant="filter">${t(globals.locale, 'chip.videos')}</md-chip>
-                  <md-chip variant="filter">${t(globals.locale, 'chip.audio')}</md-chip>
-                  <md-chip variant="filter">${t(globals.locale, 'chip.archives')}</md-chip>
-                  <md-chip variant="filter">${t(globals.locale, 'chip.spreadsheets')}</md-chip>
-                  <md-chip variant="filter">${t(globals.locale, 'chip.presentations')}</md-chip>
+                  <awc-chip variant="filter" selected>${t(globals.locale, 'chip.all')}</awc-chip>
+                  <awc-chip variant="filter">${t(globals.locale, 'chip.documents')}</awc-chip>
+                  <awc-chip variant="filter">${t(globals.locale, 'chip.images')}</awc-chip>
+                  <awc-chip variant="filter">${t(globals.locale, 'chip.videos')}</awc-chip>
+                  <awc-chip variant="filter">${t(globals.locale, 'chip.audio')}</awc-chip>
+                  <awc-chip variant="filter">${t(globals.locale, 'chip.archives')}</awc-chip>
+                  <awc-chip variant="filter">${t(globals.locale, 'chip.spreadsheets')}</awc-chip>
+                  <awc-chip variant="filter">${t(globals.locale, 'chip.presentations')}</awc-chip>
                 </div>
               </div>
             </div>
@@ -593,11 +593,11 @@ export const Responsiveness: Story = {
         </p>
         <div class="chip-resp-vp" style="inline-size: 320px; max-inline-size: 100%;">
           <div class="chip-resp-row">
-            <md-chip variant="assist" icon="event">${t(globals.locale, 'chip.addToCalendar')}</md-chip>
-            <md-chip variant="input" icon="person" trailing-icon="close">jane@example.com</md-chip>
-            <md-chip variant="suggestion">Material Design</md-chip>
-            <md-chip variant="suggestion">Web components</md-chip>
-            <md-chip variant="filter" icon="tune">${t(globals.locale, 'chip.filters')}</md-chip>
+            <awc-chip variant="assist" icon="event">${t(globals.locale, 'chip.addToCalendar')}</awc-chip>
+            <awc-chip variant="input" icon="person" trailing-icon="close">jane@example.com</awc-chip>
+            <awc-chip variant="suggestion">Material Design</awc-chip>
+            <awc-chip variant="suggestion">Web components</awc-chip>
+            <awc-chip variant="filter" icon="tune">${t(globals.locale, 'chip.filters')}</awc-chip>
           </div>
         </div>
       </section>
@@ -609,13 +609,13 @@ export const Responsiveness: Story = {
         </p>
         <div class="chip-resp-vp chip-resp-live">
           <div class="chip-resp-row">
-            <md-chip variant="filter" selected>${t(globals.locale, 'chip.all')}</md-chip>
-            <md-chip variant="filter">${t(globals.locale, 'chip.documents')}</md-chip>
-            <md-chip variant="filter">${t(globals.locale, 'chip.images')}</md-chip>
-            <md-chip variant="filter">${t(globals.locale, 'chip.videos')}</md-chip>
-            <md-chip variant="filter">${t(globals.locale, 'chip.audio')}</md-chip>
-            <md-chip variant="filter">${t(globals.locale, 'chip.archives')}</md-chip>
-            <md-chip variant="assist" icon="add">${t(globals.locale, 'chip.newTag')}</md-chip>
+            <awc-chip variant="filter" selected>${t(globals.locale, 'chip.all')}</awc-chip>
+            <awc-chip variant="filter">${t(globals.locale, 'chip.documents')}</awc-chip>
+            <awc-chip variant="filter">${t(globals.locale, 'chip.images')}</awc-chip>
+            <awc-chip variant="filter">${t(globals.locale, 'chip.videos')}</awc-chip>
+            <awc-chip variant="filter">${t(globals.locale, 'chip.audio')}</awc-chip>
+            <awc-chip variant="filter">${t(globals.locale, 'chip.archives')}</awc-chip>
+            <awc-chip variant="assist" icon="add">${t(globals.locale, 'chip.newTag')}</awc-chip>
           </div>
         </div>
       </section>
@@ -631,16 +631,16 @@ export const Responsiveness: Story = {
 export const RemovalInteractions: Story = {
   render: () => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="removal-chips">
-      <md-chip variant="input" icon="person" id="rm-delete">Delete key</md-chip>
-      <md-chip variant="input" icon="person" id="rm-backspace">Backspace key</md-chip>
-      <md-chip variant="input" id="rm-click">Click the X</md-chip>
-      <md-chip variant="input" id="rm-enter">Enter on X</md-chip>
-      <md-chip variant="input" id="rm-space">Space on X</md-chip>
-      <md-chip variant="filter" removable id="rm-keep">Keep mounted</md-chip>
+      <awc-chip variant="input" icon="person" id="rm-delete">Delete key</awc-chip>
+      <awc-chip variant="input" icon="person" id="rm-backspace">Backspace key</awc-chip>
+      <awc-chip variant="input" id="rm-click">Click the X</awc-chip>
+      <awc-chip variant="input" id="rm-enter">Enter on X</awc-chip>
+      <awc-chip variant="input" id="rm-space">Space on X</awc-chip>
+      <awc-chip variant="filter" removable id="rm-keep">Keep mounted</awc-chip>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
-    const chips = await hydratedChips(canvasElement, '#removal-chips md-chip');
+    const chips = await hydratedChips(canvasElement, '#removal-chips awc-chip');
     const byId = (id: string) => chips.find((c) => c.id === id)!;
     const removeBtnOf = (chip: ChipEl) => chip.shadowRoot!.querySelector('[part="remove"]') as HTMLButtonElement | null;
 
@@ -720,12 +720,12 @@ export const RemovalInteractions: Story = {
 export const SlotChangeReactions: Story = {
   render: () => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="slotchange-chips">
-      <md-chip variant="assist" id="slot-lead">Leading later</md-chip>
-      <md-chip variant="assist" id="slot-trail">Trailing later</md-chip>
+      <awc-chip variant="assist" id="slot-lead">Leading later</awc-chip>
+      <awc-chip variant="assist" id="slot-trail">Trailing later</awc-chip>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
-    const [lead, trail] = await hydratedChips(canvasElement, '#slotchange-chips md-chip');
+    const [lead, trail] = await hydratedChips(canvasElement, '#slotchange-chips awc-chip');
 
     await step('Slotting a leading icon after load → hasSlottedLeadingIcon → with-leading-icon class', async () => {
       expect(lead.classList.contains('md-chip--with-leading-icon')).toBe(false); // nothing slotted yet
@@ -751,7 +751,7 @@ export const SlotChangeReactions: Story = {
 
 // ──────────────────────────────────────────────────────────────
 // Non-selectable removable token (coverage) — a `selectable="false"` removable
-// chip is md-multi-select's display token: isInteractiveHost=false, so the HOST
+// chip is awc-multi-select's display token: isInteractiveHost=false, so the HOST
 // is a labelled `group` (NOT a focusable button), NO `part="primary"` control is
 // rendered, and a body-click emits mdClick WITHOUT toggling selection — only the
 // ✕ acts. Exercises the isInteractiveHost / renderPrimary false branches.
@@ -759,12 +759,12 @@ export const SlotChangeReactions: Story = {
 export const NonSelectableToken: Story = {
   render: () => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="token-chips">
-      <md-chip variant="filter" removable selectable="false" id="tok-body">Body token</md-chip>
-      <md-chip variant="filter" removable selectable="false" id="tok-remove">Remove token</md-chip>
+      <awc-chip variant="filter" removable selectable="false" id="tok-body">Body token</awc-chip>
+      <awc-chip variant="filter" removable selectable="false" id="tok-remove">Remove token</awc-chip>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
-    const chips = await hydratedChips(canvasElement, '#token-chips md-chip');
+    const chips = await hydratedChips(canvasElement, '#token-chips awc-chip');
     const byId = (id: string) => chips.find((c) => c.id === id)!;
 
     await step('Host of a selectable="false" removable token is a labelled group, not a button', async () => {
@@ -812,11 +812,11 @@ export const NonSelectableToken: Story = {
 export const RemovableOptOut: Story = {
   render: () => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="optout-chips">
-      <md-chip variant="input" removable="false" trailing-icon="expand_more" id="optout">Read-only tag</md-chip>
+      <awc-chip variant="input" removable="false" trailing-icon="expand_more" id="optout">Read-only tag</awc-chip>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
-    const [chip] = await hydratedChips(canvasElement, '#optout-chips md-chip');
+    const [chip] = await hydratedChips(canvasElement, '#optout-chips awc-chip');
 
     await step('removable="false" input chip renders NO ✕ but shows the trailing-icon span', async () => {
       expect(chip.shadowRoot!.querySelector('[part="remove"]')).toBeNull(); // isRemovable=false → no remove button
@@ -847,12 +847,12 @@ export const RemovableOptOut: Story = {
 export const SoftDisabledInteractions: Story = {
   render: () => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="softdis-chips">
-      <md-chip variant="filter" soft-disabled id="soft">Soft-disabled</md-chip>
-      <md-chip variant="filter" disabled id="hard">Hard-disabled</md-chip>
+      <awc-chip variant="filter" soft-disabled id="soft">Soft-disabled</awc-chip>
+      <awc-chip variant="filter" disabled id="hard">Hard-disabled</awc-chip>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
-    const chips = await hydratedChips(canvasElement, '#softdis-chips md-chip');
+    const chips = await hydratedChips(canvasElement, '#softdis-chips awc-chip');
     const soft = chips.find((c) => c.id === 'soft')!;
     const hard = chips.find((c) => c.id === 'hard')!;
 
@@ -888,11 +888,11 @@ export const SoftDisabledInteractions: Story = {
 export const DisabledRemoveGuard: Story = {
   render: () => html`
     <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;" id="disrm-chips">
-      <md-chip variant="input" removable disabled icon="person" id="disrm">Disabled removable</md-chip>
+      <awc-chip variant="input" removable disabled icon="person" id="disrm">Disabled removable</awc-chip>
     </div>
   `,
   play: async ({ canvasElement, step }) => {
-    const [chip] = await hydratedChips(canvasElement, '#disrm-chips md-chip');
+    const [chip] = await hydratedChips(canvasElement, '#disrm-chips awc-chip');
     const btn = chip.shadowRoot!.querySelector('[part="remove"]') as HTMLButtonElement;
 
     await step('A hard-disabled removable chip still renders the ✕, disabled and out of the tab order', async () => {

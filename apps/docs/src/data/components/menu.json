@@ -1,5 +1,5 @@
 {
-  "tag": "md-menu",
+  "tag": "awc-menu",
   "title": "Menu",
   "slug": "menu",
   "category": "Navigation",
@@ -234,7 +234,7 @@
     }
   ],
   "dependencies": [
-    "md-menu-item"
+    "awc-menu-item"
   ],
   "dataTypes": [],
   "callableProps": [],

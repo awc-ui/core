@@ -15,18 +15,18 @@ const { outputFiles: [routing] } = await build({
     contents: `
       import { createAriaRouting, isRoutedAriaAttribute } from './client/src/aria-routing.ts';
       import { setAriaReferences } from '@awc-ui/core/aria-references';
-      const hosts = Array.from(document.querySelectorAll('md-text-field,md-select,md-checkbox,md-button'));
+      const hosts = Array.from(document.querySelectorAll('awc-text-field,awc-select,awc-checkbox,awc-button'));
       const bindings = hosts.map(host => createAriaRouting(host, MutationObserver, setAriaReferences));
       const attributes = new Map([
         ['aria-labelledby', 'owned-name'],
         ['aria-describedby', 'help late future-help'],
         ['aria-errormessage', 'error'],
       ]);
-      const target = host => host.localName === 'md-text-field'
+      const target = host => host.localName === 'awc-text-field'
         ? host.shadowRoot.querySelector('[part="input"]')
-        : host.localName === 'md-select'
+        : host.localName === 'awc-select'
           ? host.shadowRoot.querySelector('[part="field"]').shadowRoot.querySelector('[part="input"]')
-          : host.localName === 'md-button' ? host.shadowRoot.querySelector('[part="anchor"]') ?? host : host;
+          : host.localName === 'awc-button' ? host.shadowRoot.querySelector('[part="anchor"]') ?? host : host;
       function apply() {
         for (const [index, host] of hosts.entries()) {
           // Model the handoff from a checked presentation to the host reconciler
@@ -69,26 +69,26 @@ const html = `<!doctype html><meta charset="utf-8">
   <span id="error">Consumer error</span>
   <section>
     <label for="field">Field label</label>
-    <md-text-field id="field" label="Core field" required error supporting-text="Field help" data-awc-browser-pending>
-      <span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-text-field" aria-busy="true">
+    <awc-text-field id="field" label="Core field" required error supporting-text="Field help" data-awc-browser-pending>
+      <span slot="awc-browser-placeholder" data-awc-browser-placeholder="awc-text-field" aria-busy="true">
         <span data-awc-placeholder-label>Core field</span>
       </span>
-    </md-text-field>
-    <md-select id="select" label="Core select" required error supporting-text="Select help" data-awc-browser-pending>
-      <span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-select" aria-busy="true">
+    </awc-text-field>
+    <awc-select id="select" label="Core select" required error supporting-text="Select help" data-awc-browser-pending>
+      <span slot="awc-browser-placeholder" data-awc-browser-placeholder="awc-select" aria-busy="true">
         <span data-awc-placeholder-label>Core select</span>
       </span>
-      <md-select-option value="option" label="First option"></md-select-option>
-    </md-select>
+      <awc-select-option value="option" label="First option"></awc-select-option>
+    </awc-select>
     <label id="check-label" for="check">Default checkbox label</label>
-    <md-checkbox id="check" indeterminate required error supporting-text="Checkbox help" data-awc-browser-pending>
-      <span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-checkbox" aria-busy="true">
+    <awc-checkbox id="check" indeterminate required error supporting-text="Checkbox help" data-awc-browser-pending>
+      <span slot="awc-browser-placeholder" data-awc-browser-placeholder="awc-checkbox" aria-busy="true">
         <span data-awc-placeholder-mark="mixed" role="img" aria-label="Mixed"></span>
       </span>
-    </md-checkbox>
-    <md-button id="button" data-awc-browser-pending>
-      <span>Core button</span><span slot="awc-browser-placeholder" data-awc-browser-placeholder="md-button" aria-busy="true">Core button</span>
-    </md-button>
+    </awc-checkbox>
+    <awc-button id="button" data-awc-browser-pending>
+      <span>Core button</span><span slot="awc-browser-placeholder" data-awc-browser-placeholder="awc-button" aria-busy="true">Core button</span>
+    </awc-button>
   </section>
 </main>`;
 

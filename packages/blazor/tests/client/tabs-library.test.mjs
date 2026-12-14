@@ -7,7 +7,7 @@ import { loadModules } from './support/bundle.mjs';
 const { createTabsLibrary, metadata } = await loadModules([
   './client/src/tabs-library.ts', './client/src/generated/metadata.ts',
 ]);
-const tag = 'md-tabs';
+const tag = 'awc-tabs';
 const id = 'a'.repeat(32);
 const connectionId = 'b'.repeat(32);
 const member = (key, disabled = false) => ({ key, data: {
@@ -20,10 +20,10 @@ async function until(window, predicate) {
 }
 
 test('Tabs adopts keyed nodes, waits for selection coordinates, and separates structural and user changes', async t => {
-  const { window } = new JSDOM('<awc-shell><md-tabs><md-tab data-awc-child-key="one"></md-tab></md-tabs><div data-awc-tab-panels><div data-awc-child-key="one">One</div></div></awc-shell>',
+  const { window } = new JSDOM('<awc-shell><awc-tabs><awc-tab data-awc-child-key="one"></awc-tab></awc-tabs><div data-awc-tab-panels><div data-awc-child-key="one">One</div></div></awc-shell>',
     { url: 'https://example.test/', pretendToBeVisual: true });
   const { document } = window;
-  window.customElements.define('md-tab', class extends window.HTMLElement {
+  window.customElements.define('awc-tab', class extends window.HTMLElement {
     connectedCallback() { this.setAttribute('role', 'tab'); }
   });
   window.customElements.define(tag, class extends window.HTMLElement {
@@ -92,17 +92,17 @@ test('Tabs adopts keyed nodes, waits for selection coordinates, and separates st
 });
 
 for (const initial of [0, 1]) test(`native panels repair adopted tab stops before readiness (selected ${initial})`, async t => {
-  const { window } = new JSDOM(`<awc-shell><md-tabs data-awc-motion-ready></md-tabs><md-tab-panels data-awc-tab-panels data-awc-motion-ready></md-tab-panels></awc-shell>`,
+  const { window } = new JSDOM(`<awc-shell><awc-tabs data-awc-motion-ready></awc-tabs><awc-tab-panels data-awc-tab-panels data-awc-motion-ready></awc-tab-panels></awc-shell>`,
     { url: 'https://example.test/', pretendToBeVisual: true });
-  const host = window.document.querySelector('md-tabs'), root = host.nextElementSibling;
-  window.customElements.define('md-tab', class extends window.HTMLElement {
+  const host = window.document.querySelector('awc-tabs'), root = host.nextElementSibling;
+  window.customElements.define('awc-tab', class extends window.HTMLElement {
     static get observedAttributes() { return ['controls']; }
     attributeChangedCallback() { this.setAttribute('aria-controls', this.getAttribute('controls')); }
   });
   for (const [index, key] of ['one', 'two'].entries()) {
-    const tab = window.document.createElement('md-tab');
+    const tab = window.document.createElement('awc-tab');
     tab.setAttribute('data-awc-child-key', key); tab.setAttribute('role', 'tab'); host.append(tab);
-    const panel = window.document.createElement('md-tab-panel');
+    const panel = window.document.createElement('awc-tab-panel');
     panel.setAttribute('data-awc-child-key', key); panel.setAttribute('role', 'tabpanel');
     panel.setAttribute('data-awc-motion-ready', ''); panel.tabIndex = 0;
     if (index === initial) panel.setAttribute('active', ''); else panel.setAttribute('inert', '');

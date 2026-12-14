@@ -1,0 +1,347 @@
+{
+  "tag": "awc-button-group",
+  "className": "MdButtonGroup",
+  "properties": [
+    {
+      "name": "variant",
+      "type": "'standard' | 'connected'",
+      "default": "'standard'",
+      "defaultValue": "standard",
+      "options": [
+        "standard",
+        "connected"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "variant",
+      "optional": false,
+      "description": "Standard groups add padding between buttons; connected groups fuse them together"
+    },
+    {
+      "name": "size",
+      "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+      "default": "'sm'",
+      "defaultValue": "sm",
+      "options": [
+        "xs",
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "size",
+      "optional": false,
+      "description": "Button size — controls gap (standard) and inner corner radii (connected)"
+    },
+    {
+      "name": "shape",
+      "type": "'round' | 'square'",
+      "default": "'round'",
+      "defaultValue": "round",
+      "options": [
+        "round",
+        "square"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "shape",
+      "optional": false,
+      "description": "Default shape applied to all child buttons"
+    },
+    {
+      "name": "selectionMode",
+      "type": "'single-select' | 'multi-select'",
+      "default": "'single-select'",
+      "defaultValue": "single-select",
+      "options": [
+        "single-select",
+        "multi-select"
+      ],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "selection-mode",
+      "optional": false,
+      "description": "Selection mode"
+    },
+    {
+      "name": "required",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "required",
+      "optional": false,
+      "description": "When true, at least one button must remain selected"
+    },
+    {
+      "name": "fullWidth",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "full-width",
+      "optional": false,
+      "description": "When `true` the group stretches to 100% of its container's inline-size\nand its children share that space equally (`flex: 1 1 0`). Combine with\nthe `--md-button-group-width` / `--md-button-group-max-width` CSS custom\nproperties for fine-grained control over the final size."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [],
+  "events": [
+    {
+      "name": "mdSelectionChange",
+      "detail": "MdButtonGroupChangeDetail",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [],
+  "slots": [
+    {
+      "name": ""
+    }
+  ],
+  "cssParts": [],
+  "cssProperties": [
+    {
+      "name": "--md-button-group-gap",
+      "description": "Override default gap"
+    },
+    {
+      "name": "--md-button-group-width",
+      "description": "Explicit inline-size (defaults to auto)"
+    },
+    {
+      "name": "--md-button-group-min-width",
+      "description": "Minimum inline-size"
+    },
+    {
+      "name": "--md-button-group-max-width",
+      "description": "Maximum inline-size"
+    },
+    {
+      "name": "--md-button-group-height",
+      "description": "Explicit block-size (defaults to auto)"
+    },
+    {
+      "name": "--md-button-group-min-height",
+      "description": "Minimum block-size"
+    },
+    {
+      "name": "--md-button-group-max-height",
+      "description": "Maximum block-size"
+    },
+    {
+      "name": "--md-button-group-_unset"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-button-group': true,\n          [`md-button-group--${this.variant}`]: true,\n          [`md-button-group--${this.size}`]: true,\n          [`md-button-group--${this.shape}`]: true,\n          'md-button-group--full-width': this.fullWidth,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "group"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "slot",
+        "attributes": [],
+        "children": []
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_OBSERVER",
+      "severity": "warning",
+      "message": "DOM mutation observation has no direct native counterpart.",
+      "line": 164
+    },
+    {
+      "code": "CSS_RUNTIME",
+      "severity": "warning",
+      "message": "Computed CSS must become native theme/layout values.",
+      "line": 256
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 58
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-button-group/awc-button-group.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "57f5ba2f35b3e082adeca6511d192872f256cf8c547de0a3c8640bebf4c3be14"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Button Group",
+  "category": "Actions",
+  "parent": null,
+  "description": "A set of related buttons that behave as one control. Wraps awc-button / awc-icon-button children, forces them into toggle mode, and manages selection, roving tabindex, arrow-key navigation, and — in connected mode — the fused container shape.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-button-group.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-button-group/awc-button-group.tsx",
+    "css": "packages/core/src/components/awc-button-group/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "variant",
+        "size",
+        "shape",
+        "selectionMode",
+        "required",
+        "fullWidth",
+        "density"
+      ],
+      "events": [
+        "mdSelectionChange"
+      ],
+      "methods": [],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native group layout implements standard/connected source gap and density ladders, source child size/shape/toggle injection, mixed button/icon children, logical connected corners and minimum floors, nowrap overflow, explicit dimensions and min/max precedence. Full-width divides content-box flex basis then adds each child padding/border; text children stretch vertically while icon definite heights remain fixed. Seven public layout hooks map to inherited AWCButtonGroupAppearance points.",
+        "Child actions run before independent raw group reconciliation. Single/multi selection, required restoration, duplicate/empty values and previous-event value diffs preserve source ordering. Canceling a child mdClick blocks child actions but does not block the separate raw group click; soft-disabled/loading pointer clicks can still reconcile the group. Hard-disabled controls do not. Group notification cancellation cannot undo already committed child state.",
+        "mdSelectionChange carries values, added and removed only. Native activation metadata preserves the initiating pointer/keyboard/accessibility identity; DOM originalEvent objects are not fabricated. There are no source methods or CSS parts. Native named children replace the structural default slot.",
+        "Source-ordered roving focus supports RTL Left/Right, Home/End, selected/recent-focus fallback and hard-disabled skipping. Nested groups forward focus/key/raw-selection actions through their parent chain. Native accessibility exposes a containing group and each real child button selected/disabled state; DOM ARIA strings are not executed.",
+        "Standard neighbor motion uses the source per-side size ladder, 150ms peak and 400ms completion, while connected corners override child radius hooks. Required selected children suppress motion. Listener eligibility follows the initial source variant, including connected-to-standard no-motion behavior. Reduce Motion suppresses animation.",
+        "Live/Snapshot hosts accept buttonGroupAppearanceDefaults/buttonGroupAppearance and buttonGroupSelection in authored descendant order. Live captured frames return exact ordered child booleans independently of value strings, retaining duplicate/empty identities. Group pointer down/up/move/cancel and normal native keyboard input are supported.",
+        "Checked-in source-contract and actual SwiftUI geometry/event/focus/pointer/motion fixtures plus live JSON protocol verification cover this component. Only macOS SwiftUI/AppKit was compiled and executed here; iOS SDK/device/VoiceOver validation remains unavailable. See audits/awc-button-group.md."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [],
+      "appearance": {
+        "api": "AWCButtonGroupAppearance / View.awcButtonGroupAppearance",
+        "fields": [
+          "gap",
+          "width",
+          "minWidth",
+          "maxWidth",
+          "height",
+          "minHeight",
+          "maxHeight"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "density",
+        "fullWidth",
+        "required",
+        "selectionMode",
+        "shape",
+        "size",
+        "variant"
+      ],
+      "events": [
+        "mdSelectionChange"
+      ],
+      "methods": [],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Native nowrap layout with source density gaps, connected mixed-button corners, content-box flex sizing, seven typed layout hooks, standard neighbor press motion, ordered selection snapshots and roving focus. Raw click reconciliation runs after child behavior even when child action was canceled or soft-disabled/loading; required can reselect the clicked child. The group emits once per raw click, including unchanged deltas. Nested and wrapped descendants participate in every ancestor group, with shared selected state, inner-to-outer raw-click reconciliation and authored-tree focus order. DOM originalEvent is replaced by actual child activation metadata, not fabricated."
+      ],
+      "verification": "not-device-verified",
+      "appearance": {
+        "api": "AWCButtonGroupAppearance / AWCButtonGroupAppearanceScope",
+        "fields": [
+          "gap",
+          "width",
+          "minWidth",
+          "maxWidth",
+          "height",
+          "minHeight",
+          "maxHeight"
+        ]
+      },
+      "nativeEquivalents": {
+        "DOM_OBSERVER": {
+          "status": "implemented",
+          "api": "Composable default slot",
+          "description": "Native button and icon-button children register in measured composition order and retain state across keyed reordering.",
+          "limitations": [
+            "DOM MutationObserver and CSS selectors are replaced by composition and layout lifecycle."
+          ]
+        },
+        "CSS_RUNTIME": {
+          "status": "implemented",
+          "api": "AWCButtonGroupAppearanceScope / native density and layout values",
+          "description": "Typed native appearance, density and child layout metrics provide the gap, geometry and neighbor-press motion inputs that the Web component reads from computed CSS.",
+          "limitations": [
+            "Arbitrary CSS rules are not evaluated by the native renderer."
+          ]
+        },
+        "CANCELABLE_EVENT": {
+          "status": "implemented",
+          "api": "AWCActionScope / AWCActionEvent",
+          "description": "mdSelectionChange is dispatched through native action scopes after selection is reconciled, with values, added and removed arrays and actual child activation metadata. Cancellation does not reverse the already committed selection, matching the Web event order.",
+          "limitations": [
+            "Native scope propagation replaces DOM bubbling and composed paths; a browser originalEvent object is not fabricated."
+          ]
+        }
+      }
+    }
+  }
+}

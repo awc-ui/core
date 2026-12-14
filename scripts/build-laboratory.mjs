@@ -53,7 +53,7 @@ for (const file of ['catalog.json', 'tokens.json']) {
   await emitJSON('repo/' + name, await json(join(nativeRoot, name)));
 }
 for (const [i, tag] of manifestTags.entries()) {
-  const path = `apps/docs/src/data/components/${tag.slice(3)}.json`;
+  const path = `apps/docs/src/data/components/${tag.slice(4)}.json`;
   const docs = await enrichEventDocumentation(root, tag, await json(join(root, path)));
   await emitJSON('repo/' + path, { ...docs, storyId: STORYBOOK_STORY_BY_TAG[tag] });
   await emitJSON(`data/coverage/${tag}.json`, coverage[i]);

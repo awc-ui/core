@@ -17,14 +17,14 @@ multiple selection, optional free-text values, custom filtering, async loading,
 and virtualization for large option sets.
 
 <ComponentDemo
-  html={`<md-autocomplete label="City" placeholder="Start typing…" style="inline-size: 280px;">
-  <md-select-option value="par">Paris</md-select-option>
-  <md-select-option value="ber">Berlin</md-select-option>
-  <md-select-option value="mad">Madrid</md-select-option>
-  <md-select-option value="rom">Rome</md-select-option>
-  <md-select-option value="lis">Lisbon</md-select-option>
-  <md-select-option value="ath">Athens</md-select-option>
-</md-autocomplete>`}
+  html={`<awc-autocomplete label="City" placeholder="Start typing…" style="inline-size: 280px;">
+  <awc-select-option value="par">Paris</awc-select-option>
+  <awc-select-option value="ber">Berlin</awc-select-option>
+  <awc-select-option value="mad">Madrid</awc-select-option>
+  <awc-select-option value="rom">Rome</awc-select-option>
+  <awc-select-option value="lis">Lisbon</awc-select-option>
+  <awc-select-option value="ath">Athens</awc-select-option>
+</awc-autocomplete>`}
   label="Live preview — type a letter to filter"
   storyId="text-inputs-autocomplete--playground"
 />
@@ -38,7 +38,7 @@ component's own behaviour.
 
 ## Install
 
-<ComponentSetup tag="md-autocomplete" example="" />
+<ComponentSetup tag="awc-autocomplete" example="" />
 
 ## When to use
 
@@ -52,18 +52,18 @@ component's own behaviour.
 
 | Situation | Use instead |
 |---|---|
-| A short, closed list | [`md-select`](/components/select/) |
-| Several values from a **known** closed list | [`md-multi-select`](/components/multi-select/) |
-| App-wide search with a results surface | [`md-search`](/components/search/) |
-| Plain text with no suggestions | [`md-text-field`](/components/text-field/) |
-| 2–5 exclusive options | [`md-segmented-button`](/components/segmented-button/) / [`md-radio`](/components/radio/) |
-| Assigning a subset from a pool | [`md-transfer-list`](/components/transfer-list/) |
+| A short, closed list | [`awc-select`](/components/select/) |
+| Several values from a **known** closed list | [`awc-multi-select`](/components/multi-select/) |
+| App-wide search with a results surface | [`awc-search`](/components/search/) |
+| Plain text with no suggestions | [`awc-text-field`](/components/text-field/) |
+| 2–5 exclusive options | [`awc-segmented-button`](/components/segmented-button/) / [`awc-radio`](/components/radio/) |
+| Assigning a subset from a pool | [`awc-transfer-list`](/components/transfer-list/) |
 
 ## Supplying options
 
 Three sources, and **slotted options win**:
 
-1. Slotted [`md-select-option`](/components/select-option/) children — best for
+1. Slotted [`awc-select-option`](/components/select-option/) children — best for
    a static list you can write in markup.
 2. The `options` **property** — an array of
    `{ value, label, supportingText?, icon?, iconColor?, disabled? }`, for data
@@ -72,7 +72,7 @@ Three sources, and **slotted options win**:
    that has its data up front and no reason to reach for a script.
 
 <ComponentDemo
-  html={`<md-autocomplete
+  html={`<awc-autocomplete
   label="City"
   placeholder="Search cities…"
   style="inline-size: 300px;"
@@ -82,7 +82,7 @@ Three sources, and **slotted options win**:
     {"value":"kyo","label":"Kyoto","supportingText":"Japan"},
     {"value":"qro","label":"Querétaro","supportingText":"Mexico"}
   ]'
-></md-autocomplete>`}
+></awc-autocomplete>`}
   react={`import { MdAutocomplete } from '@awc-ui/react';
 
 const CITIES = [
@@ -102,7 +102,7 @@ export function CityPicker() {
 @Component({
   selector: 'app-city-picker',
   template: \`
-    <md-autocomplete label="City" placeholder="Search cities…" [options]="cities"></md-autocomplete>
+    <awc-autocomplete label="City" placeholder="Search cities…" [options]="cities"></awc-autocomplete>
   \`,
 })
 export class CityPickerComponent {
@@ -125,7 +125,7 @@ const cities = [
 </script>
 
 <template>
-  <md-autocomplete label="City" placeholder="Search cities…" :options="cities" />
+  <awc-autocomplete label="City" placeholder="Search cities…" :options="cities" />
 </template>`}
   svelte={`<script lang="ts">
   import '@awc-ui/core/define';
@@ -138,7 +138,7 @@ const cities = [
   ];
 </script>
 
-<md-autocomplete label="City" placeholder="Search cities…" options={cities}></md-autocomplete>`}
+<awc-autocomplete label="City" placeholder="Search cities…" options={cities}></awc-autocomplete>`}
   label="options as a JSON attribute — no script needed"
 />
 
@@ -152,13 +152,13 @@ empty list with a console warning rather than throwing.
 :::
 
 <ComponentDemo
-  html={`<md-autocomplete label="Assignee" placeholder="Search people…" style="inline-size: 300px;">
-  <md-select-option value="ada" icon="person" supporting-text="Engineering">Ada Lovelace</md-select-option>
-  <md-select-option value="grace" icon="person" supporting-text="Engineering">Grace Hopper</md-select-option>
-  <md-select-option value="alan" icon="person" supporting-text="Research">Alan Turing</md-select-option>
-  <md-select-option value="katherine" icon="person" supporting-text="Research">Katherine Johnson</md-select-option>
-  <md-select-option value="linus" icon="person" disabled supporting-text="On leave">Linus Torvalds</md-select-option>
-</md-autocomplete>`}
+  html={`<awc-autocomplete label="Assignee" placeholder="Search people…" style="inline-size: 300px;">
+  <awc-select-option value="ada" icon="person" supporting-text="Engineering">Ada Lovelace</awc-select-option>
+  <awc-select-option value="grace" icon="person" supporting-text="Engineering">Grace Hopper</awc-select-option>
+  <awc-select-option value="alan" icon="person" supporting-text="Research">Alan Turing</awc-select-option>
+  <awc-select-option value="katherine" icon="person" supporting-text="Research">Katherine Johnson</awc-select-option>
+  <awc-select-option value="linus" icon="person" disabled supporting-text="On leave">Linus Torvalds</awc-select-option>
+</awc-autocomplete>`}
   label="Slotted options with icons, supporting text and a disabled row"
   storyId="text-inputs-autocomplete--with-descriptions"
 />
@@ -178,19 +178,19 @@ text. Reading `mdInput` as a selection fires on every keystroke.
 ## Variants
 
 `filled` is the default — the opposite of
-[`md-select`](/components/select/), whose default is `outlined`.
+[`awc-select`](/components/select/), whose default is `outlined`.
 
 <ComponentDemo
-  html={`<md-autocomplete variant="filled" label="Filled" style="inline-size: 240px;">
-  <md-select-option value="a">Alpha</md-select-option>
-  <md-select-option value="b">Bravo</md-select-option>
-  <md-select-option value="c">Charlie</md-select-option>
-</md-autocomplete>
-<md-autocomplete variant="outlined" label="Outlined" style="inline-size: 240px;">
-  <md-select-option value="a">Alpha</md-select-option>
-  <md-select-option value="b">Bravo</md-select-option>
-  <md-select-option value="c">Charlie</md-select-option>
-</md-autocomplete>`}
+  html={`<awc-autocomplete variant="filled" label="Filled" style="inline-size: 240px;">
+  <awc-select-option value="a">Alpha</awc-select-option>
+  <awc-select-option value="b">Bravo</awc-select-option>
+  <awc-select-option value="c">Charlie</awc-select-option>
+</awc-autocomplete>
+<awc-autocomplete variant="outlined" label="Outlined" style="inline-size: 240px;">
+  <awc-select-option value="a">Alpha</awc-select-option>
+  <awc-select-option value="b">Bravo</awc-select-option>
+  <awc-select-option value="c">Charlie</awc-select-option>
+</awc-autocomplete>`}
   label="Filled and outlined"
   storyId="text-inputs-autocomplete--single-select"
 />
@@ -205,25 +205,25 @@ and it also makes the popup persistent — no outside-click dismissal, only
 Escape, the trigger or a pick closes it.
 
 <ComponentDemo
-  html={`<md-autocomplete multiple label="Tags" placeholder="Add tags…" style="inline-size: 320px;">
-  <md-select-option value="design">Design</md-select-option>
-  <md-select-option value="eng">Engineering</md-select-option>
-  <md-select-option value="docs">Documentation</md-select-option>
-  <md-select-option value="a11y">Accessibility</md-select-option>
-  <md-select-option value="perf">Performance</md-select-option>
-</md-autocomplete>
-<md-autocomplete multiple chip-position="inline" label="Inline chips" placeholder="Add tags…" style="inline-size: 320px;">
-  <md-select-option value="design">Design</md-select-option>
-  <md-select-option value="eng">Engineering</md-select-option>
-  <md-select-option value="docs">Documentation</md-select-option>
-</md-autocomplete>`}
+  html={`<awc-autocomplete multiple label="Tags" placeholder="Add tags…" style="inline-size: 320px;">
+  <awc-select-option value="design">Design</awc-select-option>
+  <awc-select-option value="eng">Engineering</awc-select-option>
+  <awc-select-option value="docs">Documentation</awc-select-option>
+  <awc-select-option value="a11y">Accessibility</awc-select-option>
+  <awc-select-option value="perf">Performance</awc-select-option>
+</awc-autocomplete>
+<awc-autocomplete multiple chip-position="inline" label="Inline chips" placeholder="Add tags…" style="inline-size: 320px;">
+  <awc-select-option value="design">Design</awc-select-option>
+  <awc-select-option value="eng">Engineering</awc-select-option>
+  <awc-select-option value="docs">Documentation</awc-select-option>
+</awc-autocomplete>`}
   label="Chips below the field, and inline in it"
   storyId="text-inputs-autocomplete--inline-chips"
 />
 
 :::caution[`max-selected="0"` means unlimited]
 It is not "nothing selectable". To block selection entirely use `disabled`.
-Same trap as [`md-multi-select`](/components/multi-select/).
+Same trap as [`awc-multi-select`](/components/multi-select/).
 :::
 
 `chip-position="left"` / `"right"` are **physical**, not logical — re-check them
@@ -235,22 +235,22 @@ in RTL.
 accepts anything — **validating it is yours**.
 
 <ComponentDemo
-  html={`<md-autocomplete free-solo label="Tag" placeholder="Pick one or invent one" style="inline-size: 300px;">
-  <md-select-option value="bug">bug</md-select-option>
-  <md-select-option value="feature">feature</md-select-option>
-  <md-select-option value="chore">chore</md-select-option>
-</md-autocomplete>`}
+  html={`<awc-autocomplete free-solo label="Tag" placeholder="Pick one or invent one" style="inline-size: 300px;">
+  <awc-select-option value="bug">bug</awc-select-option>
+  <awc-select-option value="feature">feature</awc-select-option>
+  <awc-select-option value="chore">chore</awc-select-option>
+</awc-autocomplete>`}
   label="Free-solo — commit text that isn't in the list"
   storyId="text-inputs-autocomplete--free-solo"
 />
 
 <ComponentDemo
   html={`<div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
-  <md-autocomplete data-fs free-solo label="Tag" placeholder="Type a tag…" style="inline-size: 300px;">
-    <md-select-option value="feat">feat</md-select-option>
-    <md-select-option value="fix">fix</md-select-option>
-    <md-select-option value="chore">chore</md-select-option>
-  </md-autocomplete>
+  <awc-autocomplete data-fs free-solo label="Tag" placeholder="Type a tag…" style="inline-size: 300px;">
+    <awc-select-option value="feat">feat</awc-select-option>
+    <awc-select-option value="fix">fix</awc-select-option>
+    <awc-select-option value="chore">chore</awc-select-option>
+  </awc-autocomplete>
   <output data-fs-out style="font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; opacity:.85;">Commit a value — anything outside the list is flagged.</output>
 </div>`}
   script={`
@@ -266,11 +266,11 @@ accepts anything — **validating it is yours**.
       ? 'mdChange → ' + JSON.stringify(e.detail) + ' · valid'
       : 'mdChange → ' + JSON.stringify(e.detail) + ' · setCustomValidity("Unknown tag")';
   });`}
-  htmlForCode={`<md-autocomplete id="tag" free-solo label="Tag">
-  <md-select-option value="feat">feat</md-select-option>
-  <md-select-option value="fix">fix</md-select-option>
-  <md-select-option value="chore">chore</md-select-option>
-</md-autocomplete>
+  htmlForCode={`<awc-autocomplete id="tag" free-solo label="Tag">
+  <awc-select-option value="feat">feat</awc-select-option>
+  <awc-select-option value="fix">fix</awc-select-option>
+  <awc-select-option value="chore">chore</awc-select-option>
+</awc-autocomplete>
 
 <script type="module">
   const el = document.getElementById('tag');
@@ -306,11 +306,11 @@ export function TagField() {
 @Component({
   selector: 'app-tag-field',
   template: \`
-    <md-autocomplete free-solo label="Tag" (mdChange)="validate($event)">
-      <md-select-option value="feat">feat</md-select-option>
-      <md-select-option value="fix">fix</md-select-option>
-      <md-select-option value="chore">chore</md-select-option>
-    </md-autocomplete>
+    <awc-autocomplete free-solo label="Tag" (mdChange)="validate($event)">
+      <awc-select-option value="feat">feat</awc-select-option>
+      <awc-select-option value="fix">fix</awc-select-option>
+      <awc-select-option value="chore">chore</awc-select-option>
+    </awc-autocomplete>
   \`,
 })
 export class TagFieldComponent {
@@ -333,11 +333,11 @@ function validate(event: CustomEvent<string>) {
 </script>
 
 <template>
-  <md-autocomplete free-solo label="Tag" @mdChange="validate">
-    <md-select-option value="feat">feat</md-select-option>
-    <md-select-option value="fix">fix</md-select-option>
-    <md-select-option value="chore">chore</md-select-option>
-  </md-autocomplete>
+  <awc-autocomplete free-solo label="Tag" @mdChange="validate">
+    <awc-select-option value="feat">feat</awc-select-option>
+    <awc-select-option value="fix">fix</awc-select-option>
+    <awc-select-option value="chore">chore</awc-select-option>
+  </awc-autocomplete>
 </template>`}
   svelte={`<script lang="ts">
   import '@awc-ui/core/define';
@@ -350,11 +350,11 @@ function validate(event: CustomEvent<string>) {
   };
 </script>
 
-<md-autocomplete free-solo label="Tag" on:mdChange={validate}>
-  <md-select-option value="feat">feat</md-select-option>
-  <md-select-option value="fix">fix</md-select-option>
-  <md-select-option value="chore">chore</md-select-option>
-</md-autocomplete>`}
+<awc-autocomplete free-solo label="Tag" on:mdChange={validate}>
+  <awc-select-option value="feat">feat</awc-select-option>
+  <awc-select-option value="fix">fix</awc-select-option>
+  <awc-select-option value="chore">chore</awc-select-option>
+</awc-autocomplete>`}
   label="Type “wip” and commit it — free text is accepted, then flagged as invalid"
   storyId="text-inputs-autocomplete--free-solo"
 />
@@ -375,43 +375,43 @@ Three distinct messages, and they are not interchangeable:
 | `no-results-text` | There are options, but nothing matched the query |
 
 <ComponentDemo
-  html={`<md-autocomplete loading loading-text="Fetching cities…" label="Loading" placeholder="Click to open" style="inline-size: 260px;"></md-autocomplete>
-<md-autocomplete no-options-text="No cities configured" label="No options" placeholder="Click to open" style="inline-size: 260px;"></md-autocomplete>
-<md-autocomplete no-results-text="No city matches that" label="No results" placeholder="Type zzz" style="inline-size: 260px;">
-  <md-select-option value="par">Paris</md-select-option>
-  <md-select-option value="ber">Berlin</md-select-option>
-</md-autocomplete>`}
+  html={`<awc-autocomplete loading loading-text="Fetching cities…" label="Loading" placeholder="Click to open" style="inline-size: 260px;"></awc-autocomplete>
+<awc-autocomplete no-options-text="No cities configured" label="No options" placeholder="Click to open" style="inline-size: 260px;"></awc-autocomplete>
+<awc-autocomplete no-results-text="No city matches that" label="No results" placeholder="Type zzz" style="inline-size: 260px;">
+  <awc-select-option value="par">Paris</awc-select-option>
+  <awc-select-option value="ber">Berlin</awc-select-option>
+</awc-autocomplete>`}
   label="Loading, empty option set, and no match — click each field to open its menu"
   storyId="text-inputs-autocomplete--loading"
 />
 
 Slot your own into `loader` when the default spinner isn't the right affordance
-— a circular [`md-progress-indicator`](/components/progress-indicator/), a
+— a circular [`awc-progress-indicator`](/components/progress-indicator/), a
 branded mark, a skeleton. Everything else about the loading state is unchanged.
 
 <ComponentDemo
-  html={`<md-autocomplete loading loading-text="Fetching…" label="Default loader" style="inline-size: 260px;"></md-autocomplete>
+  html={`<awc-autocomplete loading loading-text="Fetching…" label="Default loader" style="inline-size: 260px;"></awc-autocomplete>
 
-<md-autocomplete loading loading-text="Fetching…" label="Slotted loader" style="inline-size: 260px;">
-  <md-progress-indicator slot="loader" variant="circular" indeterminate size="24" label="Loading"></md-progress-indicator>
-</md-autocomplete>`}
-  label="The built-in md-loading-indicator, and an md-progress-indicator slotted over it"
+<awc-autocomplete loading loading-text="Fetching…" label="Slotted loader" style="inline-size: 260px;">
+  <awc-progress-indicator slot="loader" variant="circular" indeterminate size="24" label="Loading"></awc-progress-indicator>
+</awc-autocomplete>`}
+  label="The built-in awc-loading-indicator, and an awc-progress-indicator slotted over it"
   storyId="text-inputs-autocomplete--loading"
 />
 
 ## States
 
 <ComponentDemo
-  html={`<md-autocomplete label="Enabled" style="inline-size: 240px;">
-  <md-select-option value="a">Alpha</md-select-option>
-  <md-select-option value="b">Bravo</md-select-option>
-</md-autocomplete>
-<md-autocomplete label="Disabled" disabled style="inline-size: 240px;"></md-autocomplete>
-<md-autocomplete label="Soft-disabled" soft-disabled style="inline-size: 240px;"></md-autocomplete>
-<md-autocomplete label="Error" error error-text="Pick a city" required style="inline-size: 240px;"></md-autocomplete>
-<md-autocomplete label="Supporting text" supporting-text="Start typing to filter" reserve-supporting-space style="inline-size: 240px;">
-  <md-select-option value="a">Alpha</md-select-option>
-</md-autocomplete>`}
+  html={`<awc-autocomplete label="Enabled" style="inline-size: 240px;">
+  <awc-select-option value="a">Alpha</awc-select-option>
+  <awc-select-option value="b">Bravo</awc-select-option>
+</awc-autocomplete>
+<awc-autocomplete label="Disabled" disabled style="inline-size: 240px;"></awc-autocomplete>
+<awc-autocomplete label="Soft-disabled" soft-disabled style="inline-size: 240px;"></awc-autocomplete>
+<awc-autocomplete label="Error" error error-text="Pick a city" required style="inline-size: 240px;"></awc-autocomplete>
+<awc-autocomplete label="Supporting text" supporting-text="Start typing to filter" reserve-supporting-space style="inline-size: 240px;">
+  <awc-select-option value="a">Alpha</awc-select-option>
+</awc-autocomplete>`}
   label="Disabled, soft-disabled, error and supporting text"
   storyId="text-inputs-autocomplete--states"
 />
@@ -426,7 +426,7 @@ when an error appears. Show supporting text **or** error text — never both.
 
 <ComponentDemo
   html={`<div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
-  <md-autocomplete data-filt label="Country (prefix match)" placeholder="Type “ge”…" style="inline-size: 300px;"></md-autocomplete>
+  <awc-autocomplete data-filt label="Country (prefix match)" placeholder="Type “ge”…" style="inline-size: 300px;"></awc-autocomplete>
   <output data-filt-out style="font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; opacity:.85;">substring would match “Algeria” on “ge” — this prefix filterer does not.</output>
 </div>`}
   script={`
@@ -447,7 +447,7 @@ when an error appears. Show supporting text **or** error text — never both.
       JSON.stringify(matches.map(function (o) { return o.label; }));
     return matches;
   };`}
-  htmlForCode={`<md-autocomplete id="country" label="Country"></md-autocomplete>
+  htmlForCode={`<awc-autocomplete id="country" label="Country"></awc-autocomplete>
 
 <script type="module">
   const el = document.getElementById('country');
@@ -477,17 +477,17 @@ never exists in JS. Filtering and scrolling then run against the packed store.
 <ComponentDemo
   html={`<div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
   <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-    <md-button data-load="100000" variant="filled">100k</md-button>
-    <md-button data-load="1000000" variant="outlined">1M</md-button>
-    <md-button data-load="10000000" variant="outlined">10M</md-button>
+    <awc-button data-load="100000" variant="filled">100k</awc-button>
+    <awc-button data-load="1000000" variant="outlined">1M</awc-button>
+    <awc-button data-load="10000000" variant="outlined">10M</awc-button>
   </div>
-  <md-autocomplete data-virt label="Option" virtualize="always" row-height="48" style="inline-size: 300px;"></md-autocomplete>
+  <awc-autocomplete data-virt label="Option" virtualize="always" row-height="48" style="inline-size: 300px;"></awc-autocomplete>
   <p data-virt-status style="font:500 12px/16px Roboto,system-ui,sans-serif; color:var(--md-sys-color-on-surface-variant); margin:0; min-block-size:16px;"></p>
 </div>`}
   script={`
   var el = root.querySelector('[data-virt]');
   var status = root.querySelector('[data-virt-status]');
-  var buttons = [].slice.call(root.querySelectorAll('md-button[data-load]'));
+  var buttons = [].slice.call(root.querySelectorAll('awc-button[data-load]'));
   var ticker;
 
   function load(count, btn) {
@@ -529,12 +529,12 @@ never exists in JS. Filtering and scrolling then run against the packed store.
   });
 
   load(100000, buttons[0]);`}
-  htmlForCode={`<md-autocomplete
+  htmlForCode={`<awc-autocomplete
   id="options"
   label="Option"
   virtualize="always"
   row-height="48"
-></md-autocomplete>
+></awc-autocomplete>
 
 <script type="module">
   const el = document.getElementById('options');
@@ -569,7 +569,7 @@ different shadow root** will never see it. `mdOpen` / `mdClose` are composed.
 
 <ComponentDemo
   html={`<div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
-  <md-autocomplete data-async label="City" name="city" required placeholder="Type at least 2 letters…" style="inline-size: 300px;"></md-autocomplete>
+  <awc-autocomplete data-async label="City" name="city" required placeholder="Type at least 2 letters…" style="inline-size: 300px;"></awc-autocomplete>
   <output data-async-out style="font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; opacity:.85;">mdInput carries the TYPED TEXT — each keystroke debounces a search.</output>
 </div>`}
   script={`
@@ -603,7 +603,7 @@ different shadow root** will never see it. `mdOpen` / `mdClose` are composed.
   });`}
   label="Type “lo” — mdInput debounces, loading shows, then the options arrive"
   storyId="text-inputs-autocomplete--virtualized-load-options"
-  htmlForCode={`<md-autocomplete id="city" label="City" name="city" required></md-autocomplete>
+  htmlForCode={`<awc-autocomplete id="city" label="City" name="city" required></awc-autocomplete>
 
 <script type="module">
   const el = document.getElementById('city');
@@ -651,7 +651,7 @@ export function CityField() {
 @Component({
   selector: 'app-city-field',
   template: \`
-    <md-autocomplete
+    <awc-autocomplete
       label="City"
       name="city"
       required
@@ -659,7 +659,7 @@ export function CityField() {
       [options]="options"
       (mdInput)="onInput($event)"
       (mdChange)="onChange($event)"
-    ></md-autocomplete>
+    ></awc-autocomplete>
   \`,
 })
 export class CityFieldComponent {
@@ -690,7 +690,7 @@ async function onInput(e: CustomEvent<string>) {
 </script>
 
 <template>
-  <md-autocomplete
+  <awc-autocomplete
     label="City"
     name="city"
     required
@@ -712,7 +712,7 @@ async function onInput(e: CustomEvent<string>) {
   }
 </script>
 
-<md-autocomplete
+<awc-autocomplete
   label="City"
   name="city"
   required
@@ -733,18 +733,18 @@ The component is **form-associated** via `ElementInternals`, so `name` and
 
 <ComponentDemo
   html={`<form data-ac-form style="display:flex; flex-direction:column; gap:16px; align-items:flex-start;">
-  <md-autocomplete data-ac-city name="city" label="City" required
+  <awc-autocomplete data-ac-city name="city" label="City" required
                    value-missing-label="Pick a city"
                    supporting-text="Required — submit empty to see it block"
                    style="inline-size: 300px;">
-    <md-select-option value="lon">London</md-select-option>
-    <md-select-option value="par">Paris</md-select-option>
-    <md-select-option value="ber">Berlin</md-select-option>
-  </md-autocomplete>
+    <awc-select-option value="lon">London</awc-select-option>
+    <awc-select-option value="par">Paris</awc-select-option>
+    <awc-select-option value="ber">Berlin</awc-select-option>
+  </awc-autocomplete>
   <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-    <md-button variant="filled" type="submit">Save</md-button>
-    <md-button variant="text" type="reset">Reset</md-button>
-    <md-button data-ac-check variant="outlined">checkValidity()</md-button>
+    <awc-button variant="filled" type="submit">Save</awc-button>
+    <awc-button variant="text" type="reset">Reset</awc-button>
+    <awc-button data-ac-check variant="outlined">checkValidity()</awc-button>
   </div>
   <output data-ac-out style="font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; opacity:.85; min-block-size:2.6em; white-space:pre-wrap;"></output>
 </form>`}
@@ -770,19 +770,19 @@ The component is **form-associated** via `ElementInternals`, so `name` and
     });
   });`}
   htmlForCode={`<form id="signup">
-  <md-autocomplete
+  <awc-autocomplete
     id="city"
     name="city"
     label="City"
     required
     value-missing-label="Pick a city"
   >
-    <md-select-option value="lon">London</md-select-option>
-    <md-select-option value="par">Paris</md-select-option>
-  </md-autocomplete>
+    <awc-select-option value="lon">London</awc-select-option>
+    <awc-select-option value="par">Paris</awc-select-option>
+  </awc-autocomplete>
 
-  <md-button variant="filled" type="submit">Save</md-button>
-  <md-button variant="text" type="reset">Reset</md-button>
+  <awc-button variant="filled" type="submit">Save</awc-button>
+  <awc-button variant="text" type="reset">Reset</awc-button>
 </form>
 
 <script type="module">
@@ -818,17 +818,17 @@ The component is **form-associated** via `ElementInternals`, so `name` and
 - `reserve-supporting-space` avoids layout jump when errors appear.
 
 :::note[How the combobox crosses the shadow boundary]
-The textbox lives inside [`md-text-field`](/components/text-field/)'s shadow
+The textbox lives inside [`awc-text-field`](/components/text-field/)'s shadow
 root; the listbox lives in this component's. That breaks the wiring in two
 separate ways: an `aria-controls` **IDREF between the two can never resolve**,
-and an ARIA attribute written on the `<md-text-field>` host lands on the host,
+and an ARIA attribute written on the `<awc-text-field>` host lands on the host,
 not on the `<input>` a screen reader is actually sitting on.
 
 So each half is solved differently:
 
 - **role, `aria-expanded`, `aria-autocomplete`** are handed over as props —
   `input-role="combobox"`, `input-expanded`, `input-aria-autocomplete` — and
-  md-text-field renders them onto the real input. The two state props are
+  awc-text-field renders them onto the real input. The two state props are
   emitted only alongside the role, where they are allowed attributes.
 - **the listbox reference** uses **ARIA element reflection**
   (`input.ariaControlsElements = [listbox]`), which takes an element rather than
@@ -858,16 +858,16 @@ direction. See [RTL](/behaviour/rtl/).
 
 **Density** — `density="-1…-4"` compacts the field, the chips and the
 suggestion rows. Chips bottom out at a **24px floor** (a tap-target guard in
-[`md-chip`](/components/chip/)), so they stop shrinking around `-2` while the
+[`awc-chip`](/components/chip/)), so they stop shrinking around `-2` while the
 field and rows keep going. See [Density](/behaviour/density/).
 
 <ComponentDemo
   html={`<div data-dens style="display:flex; flex-direction:column; gap:24px; max-inline-size: 420px;">
-  <md-autocomplete data-d0 multiple label="Density 0 (default)" placeholder="Add tags…"></md-autocomplete>
-  <md-autocomplete data-d1 multiple density="-1" label="Density -1" placeholder="Add tags…"></md-autocomplete>
-  <md-autocomplete data-d2 multiple density="-2" label="Density -2" placeholder="Add tags…"></md-autocomplete>
-  <md-autocomplete data-d3 multiple density="-3" label="Density -3" placeholder="Add tags…"></md-autocomplete>
-  <md-autocomplete data-d4 multiple density="-4" label="Density -4" placeholder="Add tags…"></md-autocomplete>
+  <awc-autocomplete data-d0 multiple label="Density 0 (default)" placeholder="Add tags…"></awc-autocomplete>
+  <awc-autocomplete data-d1 multiple density="-1" label="Density -1" placeholder="Add tags…"></awc-autocomplete>
+  <awc-autocomplete data-d2 multiple density="-2" label="Density -2" placeholder="Add tags…"></awc-autocomplete>
+  <awc-autocomplete data-d3 multiple density="-3" label="Density -3" placeholder="Add tags…"></awc-autocomplete>
+  <awc-autocomplete data-d4 multiple density="-4" label="Density -4" placeholder="Add tags…"></awc-autocomplete>
 </div>`}
   script={`
   var opts = [
@@ -881,11 +881,11 @@ field and rows keep going. See [Density](/behaviour/density/).
     el.options = opts;
     el.value = ['design', 'eng'];
   });`}
-  htmlForCode={`<md-autocomplete multiple label="Tags"></md-autocomplete>
-<md-autocomplete multiple density="-1" label="Tags"></md-autocomplete>
-<md-autocomplete multiple density="-2" label="Tags"></md-autocomplete>
-<md-autocomplete multiple density="-3" label="Tags"></md-autocomplete>
-<md-autocomplete multiple density="-4" label="Tags"></md-autocomplete>
+  htmlForCode={`<awc-autocomplete multiple label="Tags"></awc-autocomplete>
+<awc-autocomplete multiple density="-1" label="Tags"></awc-autocomplete>
+<awc-autocomplete multiple density="-2" label="Tags"></awc-autocomplete>
+<awc-autocomplete multiple density="-3" label="Tags"></awc-autocomplete>
+<awc-autocomplete multiple density="-4" label="Tags"></awc-autocomplete>
 
 <script type="module">
   const tags = [
@@ -897,7 +897,7 @@ field and rows keep going. See [Density](/behaviour/density/).
 
   // options also takes a JSON attribute; value has no attribute form, so it is
   // assigned here. Every framework below binds both directly instead.
-  for (const el of document.querySelectorAll('md-autocomplete')) {
+  for (const el of document.querySelectorAll('awc-autocomplete')) {
     el.options = tags;
     el.value = ['design', 'eng'];
   }
@@ -935,14 +935,14 @@ export function DensityScale() {
 @Component({
   selector: 'app-density-scale',
   template: \`
-    <md-autocomplete
+    <awc-autocomplete
       *ngFor="let density of densities"
       multiple
       [density]="density"
       label="Tags"
       [options]="tags"
       [value]="selected"
-    ></md-autocomplete>
+    ></awc-autocomplete>
   \`,
 })
 export class DensityScaleComponent {
@@ -969,7 +969,7 @@ const tags = [
 </script>
 
 <template>
-  <md-autocomplete
+  <awc-autocomplete
     v-for="density in densities"
     :key="density"
     multiple
@@ -993,13 +993,13 @@ const tags = [
 </script>
 
 {#each densities as density}
-  <md-autocomplete
+  <awc-autocomplete
     multiple
     {density}
     label="Tags"
     options={tags}
     value={selected}
-  ></md-autocomplete>
+  ></awc-autocomplete>
 {/each}`}
   label="Every rung, 0 through -4 — the field and the suggestion rows taper; chips stop at their 24px floor"
   storyId="text-inputs-autocomplete--playground"
@@ -1022,14 +1022,14 @@ English.
 | `--md-autocomplete-loading-color` / `--md-autocomplete-spinner-size` | Loading state | `primary` |
 
 <ComponentDemo
-  html={`<md-autocomplete
+  html={`<awc-autocomplete
   label="Themed"
   variant="outlined"
   style="--md-autocomplete-width: 300px; --md-autocomplete-caret-color: var(--md-sys-color-primary); --md-autocomplete-chip-radius: 4px;">
-  <md-select-option value="a">Alpha</md-select-option>
-  <md-select-option value="b">Bravo</md-select-option>
-  <md-select-option value="c">Charlie</md-select-option>
-</md-autocomplete>`}
+  <awc-select-option value="a">Alpha</awc-select-option>
+  <awc-select-option value="b">Bravo</awc-select-option>
+  <awc-select-option value="c">Charlie</awc-select-option>
+</awc-autocomplete>`}
   label="Themed instance"
   storyId="text-inputs-autocomplete--custom-css"
 />
@@ -1038,11 +1038,11 @@ Every default resolves through an `md-sys-color` role, so an autocomplete that
 sets no custom properties follows the theme on its own:
 
 <ComponentDemo
-  html={`<md-autocomplete label="Untouched defaults" style="min-inline-size: 280px;">
-  <md-select-option value="lon">London</md-select-option>
-  <md-select-option value="par">Paris</md-select-option>
-  <md-select-option value="ber">Berlin</md-select-option>
-</md-autocomplete>`}
+  html={`<awc-autocomplete label="Untouched defaults" style="min-inline-size: 280px;">
+  <awc-select-option value="lon">London</awc-select-option>
+  <awc-select-option value="par">Paris</awc-select-option>
+  <awc-select-option value="ber">Berlin</awc-select-option>
+</awc-autocomplete>`}
   label="Untouched defaults — follows the page theme"
   storyId="text-inputs-autocomplete--dark-theme"
 />
@@ -1066,24 +1066,24 @@ sets no custom properties follows the theme on its own:
   .parts-ac::part(caret) { color: var(--md-sys-color-primary); }
   .parts-ac::part(chip) { border-radius: 4px; }
 </style>
-<md-autocomplete class="parts-ac" multiple label="Styled parts" style="min-inline-size: 280px;">
-  <md-select-option value="lon">London</md-select-option>
-  <md-select-option value="par">Paris</md-select-option>
-</md-autocomplete>`}
+<awc-autocomplete class="parts-ac" multiple label="Styled parts" style="min-inline-size: 280px;">
+  <awc-select-option value="lon">London</awc-select-option>
+  <awc-select-option value="par">Paris</awc-select-option>
+</awc-autocomplete>`}
   label="caret, and chip once you pick a value"
 />
 
 
 ## Related
 
-[`md-select`](/components/select/) ·
-[`md-multi-select`](/components/multi-select/) ·
-[`md-search`](/components/search/) ·
-[`md-text-field`](/components/text-field/) ·
-[`md-chip`](/components/chip/) ·
-[`md-menu`](/components/menu/) ·
-[`md-transfer-list`](/components/transfer-list/)
+[`awc-select`](/components/select/) ·
+[`awc-multi-select`](/components/multi-select/) ·
+[`awc-search`](/components/search/) ·
+[`awc-text-field`](/components/text-field/) ·
+[`awc-chip`](/components/chip/) ·
+[`awc-menu`](/components/menu/) ·
+[`awc-transfer-list`](/components/transfer-list/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-autocomplete" />
+<LLMContext tag="awc-autocomplete" />

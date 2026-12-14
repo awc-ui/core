@@ -31,11 +31,11 @@ public sealed class MdSliderTests : BunitContext
         var field = Render<MdSlider<double>>(p => p.Add(x => x.Value, 42.125).Add(x => x.Step, 0.125));
 
         Assert.Null(typeof(MdSlider<double>).GetCustomAttribute<ExperimentalAttribute>());
-        Assert.Equal("md-slider", Assert.IsType<AwcCatalogPrerenderRequest>(Assert.Single(port.Requests)).Tag);
+        Assert.Equal("awc-slider", Assert.IsType<AwcCatalogPrerenderRequest>(Assert.Single(port.Requests)).Tag);
         field.WaitForAssertion(() => Assert.Equal(new AwcUiStrings().Slow, field.Find("[data-awc-catalog-status][role=status]").TextContent));
         var shell = field.Find("awc-shell");
-        Assert.NotNull(shell.QuerySelector("md-slider[data-awc-catalog-pending]"));
-        Assert.Equal("md-slider", shell.GetAttribute("data-awc-kind"));
+        Assert.NotNull(shell.QuerySelector("awc-slider[data-awc-catalog-pending]"));
+        Assert.Equal("awc-slider", shell.GetAttribute("data-awc-kind"));
         Assert.False(shell.HasAttribute("data-awc-attach"));
         Assert.DoesNotContain("42.125", field.Markup);
     }
@@ -74,7 +74,7 @@ public sealed class MdSliderTests : BunitContext
             }));
 
         field.WaitForAssertion(() => Assert.Single(Sent(peer).OfType<ValueMessage>()));
-        Assert.Equal("md-slider", field.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-slider", field.Find("awc-shell").GetAttribute("data-awc-kind"));
         Assert.Equal(JsonValueKind.Null, Sent(peer).OfType<ValueMessage>().Single().Value.ValueKind);
         var presentation = Assert.Single(Sent(peer).OfType<SnapshotMessage>()).Presentation;
         var props = presentation.GetProperty("properties");

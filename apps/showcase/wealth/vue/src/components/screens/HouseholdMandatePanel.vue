@@ -1,18 +1,18 @@
 <!--
   The mandate: its terms as facts, its clauses as an accordion.
 
-  `md-accordion` and not a second tab strip — these are independent sections a
+  `awc-accordion` and not a second tab strip — these are independent sections a
   reader opens on demand, which is §5.5's "progressive disclosure of sections",
   where tabs are peer views of one thing. `exclusive` is off, because comparing
   the fee clause against the rebalancing clause means having both open, and
   `heading-level="3"` puts the clause headers under the panel's own `h2`
-  (`md-accordion-item` renders a REAL `<h3>`, not an ARIA role).
+  (`awc-accordion-item` renders a REAL `<h3>`, not an ARIA role).
 
-  THE RATING IS A CONTROL, NOT A READOUT. `md-rating` is §5.3's "subjective
+  THE RATING IS A CONTROL, NOT A READOUT. `awc-rating` is §5.3's "subjective
   score", and the score an advisor records at a review is exactly that — it is
   not in the fixture, because it is a judgement made here rather than a fact
   about the book. It gates the review action through `soft-disabled` plus an
-  `md-tooltip` (§9.2: keep a contextually-unavailable control focusable and say
+  `awc-tooltip` (§9.2: keep a contextually-unavailable control focusable and say
   what is missing, rather than dropping it out of the tab order in silence).
 -->
 <script setup lang="ts">
@@ -67,7 +67,7 @@ const ratingProps = computed(() => ({
     t.value('wealth.common.of', { count: t.value.formatNumber(value), total: 5 }),
 }));
 
-// `md-rating`'s `mdChange` carries the value itself, not an object.
+// `awc-rating`'s `mdChange` carries the value itself, not an object.
 const ratingListeners = {
   mdChange(event: Event) {
     emit('score', (event as CustomEvent<number>).detail);
@@ -98,8 +98,8 @@ const ratingListeners = {
       </Fact>
     </dl>
 
-    <md-accordion variant="outlined" heading-level="3" default-expanded="0">
-      <md-accordion-item :headline="t('wealth.table.strategy')" icon="pie_chart">
+    <awc-accordion variant="outlined" heading-level="3" default-expanded="0">
+      <awc-accordion-item :headline="t('wealth.table.strategy')" icon="pie_chart">
         <div class="stack">
           <!--
             THREE LABELLED FACTS, not a bare row of chips.
@@ -136,9 +136,9 @@ const ratingListeners = {
             </Fact>
           </dl>
         </div>
-      </md-accordion-item>
+      </awc-accordion-item>
 
-      <md-accordion-item :headline="t('wealth.table.fee')" icon="receipt_long">
+      <awc-accordion-item :headline="t('wealth.table.fee')" icon="receipt_long">
         <dl class="dl">
           <Fact :label="t('wealth.table.fee')">
             {{ t('wealth.unit.bps', { value: t.formatNumber(portfolio.feeBps) }) }}
@@ -156,9 +156,9 @@ const ratingListeners = {
             <Signed :value="portfolio.unrealisedPlPct" kind="percent" />
           </Fact>
         </dl>
-      </md-accordion-item>
+      </awc-accordion-item>
 
-      <md-accordion-item :headline="t('wealth.panel.rebalance')" icon="balance">
+      <awc-accordion-item :headline="t('wealth.panel.rebalance')" icon="balance">
         <dl class="dl">
           <Fact :label="t('wealth.table.lastRebalance')">
             <DateText :value="portfolio.lastRebalanceDate" />
@@ -173,9 +173,9 @@ const ratingListeners = {
             <Num :value="breachCount" />
           </Fact>
         </dl>
-      </md-accordion-item>
+      </awc-accordion-item>
 
-      <md-accordion-item :headline="t('wealth.table.riskProfile')" icon="shield">
+      <awc-accordion-item :headline="t('wealth.table.riskProfile')" icon="shield">
         <div class="stack">
           <dl class="dl">
             <Fact :label="t('wealth.kpi.maxDrawdown')">
@@ -194,7 +194,7 @@ const ratingListeners = {
             <!-- The event listener and the function prop on one element,
                  through the one directive — the React source needed two refs
                  merged in a callback ref for the same pair. -->
-            <md-rating
+            <awc-rating
               v-awc="{ props: ratingProps, on: ratingListeners }"
               :value="score"
               max="5"
@@ -202,7 +202,7 @@ const ratingListeners = {
               size="sm"
               show-value-label
               :rating-label="t('wealth.table.riskTolerance')"
-            ></md-rating>
+            ></awc-rating>
           </div>
 
           <div class="row">
@@ -210,7 +210,7 @@ const ratingListeners = {
                  recorded the button is live, and an explanation of why it is
                  off would be a lie. A tooltip is a DESCRIPTION and never a
                  name — the button's own label is its name. -->
-            <md-tooltip :text="t('wealth.table.riskTolerance')" :disabled="score > 0 || undefined">
+            <awc-tooltip :text="t('wealth.table.riskTolerance')" :disabled="score > 0 || undefined">
               <ActionButton
                 icon="task_alt"
                 variant="tonal"
@@ -219,11 +219,11 @@ const ratingListeners = {
               >
                 {{ t('wealth.action.review') }}
               </ActionButton>
-            </md-tooltip>
+            </awc-tooltip>
             <span v-if="reviewed" class="muted">{{ t('wealth.activity.review-completed') }}</span>
           </div>
         </div>
-      </md-accordion-item>
-    </md-accordion>
+      </awc-accordion-item>
+    </awc-accordion>
   </div>
 </template>

@@ -1,7 +1,7 @@
-diff --git a/packages/core/src/components/md-navigation-rail/md-navigation-rail.css b/packages/core/src/components/md-navigation-rail/md-navigation-rail.css
+diff --git a/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.css b/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.css
 index 3f4ff43..99d2193 100644
---- a/packages/core/src/components/md-navigation-rail/md-navigation-rail.css
-+++ b/packages/core/src/components/md-navigation-rail/md-navigation-rail.css
+--- a/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.css
++++ b/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.css
 @@ -494,6 +494,8 @@
  
  /* ---------- Footer (bottom group) ---------- */
@@ -102,11 +102,11 @@ index 3f4ff43..99d2193 100644
  /* A section header groups a column; a bar has no room for it. */
  :host(.md-navigation-rail--horizontal) ::slotted([data-section-header]) {
    display: none;
-diff --git a/packages/core/src/components/md-navigation-rail/md-navigation-rail.e2e.ts b/packages/core/src/components/md-navigation-rail/md-navigation-rail.e2e.ts
+diff --git a/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.e2e.ts b/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.e2e.ts
 index a336b6c..fdf4625 100644
---- a/packages/core/src/components/md-navigation-rail/md-navigation-rail.e2e.ts
-+++ b/packages/core/src/components/md-navigation-rail/md-navigation-rail.e2e.ts
-@@ -95,4 +95,115 @@ describe('md-navigation-rail e2e', () => {
+--- a/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.e2e.ts
++++ b/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.e2e.ts
+@@ -95,4 +95,115 @@ describe('awc-navigation-rail e2e', () => {
      await page.waitForChanges();
      expect(rail.getAttribute('variant')).toBe('standard');
    });
@@ -114,16 +114,16 @@ index a336b6c..fdf4625 100644
 +  describe('account footer motion', () => {
 +    const footerFixture = (direction = 'ltr', custom = false, modal = false) => `
 +      <div dir="${direction}" style="position:relative;display:flex;height:560px;width:760px">
-+        <md-navigation-rail id="rail" variant="standard" ${modal ? 'modal' : ''}
++        <awc-navigation-rail id="rail" variant="standard" ${modal ? 'modal' : ''}
 +          style="--md-sys-motion-duration-short4:200ms;--md-navigation-rail-padding-block:24px;
 +          ${custom ? '--md-navigation-rail-container-width:96px;--md-navigation-rail-expanded-width:260px;--md-navigation-rail-padding-inline:10px;--md-navigation-rail-footer-leading-size:40px' : ''}">
-+          <md-navigation-rail-tab icon="home" label="Overview"></md-navigation-rail-tab>
-+          <md-avatar id="account-avatar" slot="footer-leading" initials="DO" name="Demo operator" size="${custom ? 40 : 32}"></md-avatar>
++          <awc-navigation-rail-tab icon="home" label="Overview"></awc-navigation-rail-tab>
++          <awc-avatar id="account-avatar" slot="footer-leading" initials="DO" name="Demo operator" size="${custom ? 40 : 32}"></awc-avatar>
 +          <div id="account-copy" slot="footer-content" style="font:14px/20px Arial,sans-serif">
 +            <button id="account-action" style="display:block;padding:0;border:0;background:none;font:inherit">Demo operator</button>
 +            <div>Demo workspace</div>
 +          </div>
-+        </md-navigation-rail>
++        </awc-navigation-rail>
 +      </div>`;
 +
 +    it.each([
@@ -222,11 +222,11 @@ index a336b6c..fdf4625 100644
 +    });
 +  });
  });
-diff --git a/packages/core/src/components/md-navigation-rail/md-navigation-rail.spec.ts b/packages/core/src/components/md-navigation-rail/md-navigation-rail.spec.ts
+diff --git a/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.spec.ts b/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.spec.ts
 index cd55615..724bb3e 100644
---- a/packages/core/src/components/md-navigation-rail/md-navigation-rail.spec.ts
-+++ b/packages/core/src/components/md-navigation-rail/md-navigation-rail.spec.ts
-@@ -641,6 +641,42 @@ describe('md-navigation-rail', () => {
+--- a/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.spec.ts
++++ b/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.spec.ts
+@@ -641,6 +641,42 @@ describe('awc-navigation-rail', () => {
        expect(destinations(page)?.hasAttribute('role')).toBe(false);
      });
    });
@@ -234,7 +234,7 @@ index cd55615..724bb3e 100644
 +    const account = `<span slot="footer-leading">DO</span><div slot="footer-content"><b>Demo operator</b><div>Demo workspace</div></div>`;
 +
 +    it('reserves the profile on the first render and keeps it mounted across variants', async () => {
-+      const page = await create(`<md-navigation-rail>${account}</md-navigation-rail>`);
++      const page = await create(`<awc-navigation-rail>${account}</awc-navigation-rail>`);
 +      const profile = page.root?.shadowRoot?.querySelector('[part="footer-profile"]');
 +      const content = page.root?.shadowRoot?.querySelector('[part="footer-content"]');
 +      expect(page.root).toHaveClass('md-navigation-rail--with-footer');
@@ -252,14 +252,14 @@ index cd55615..724bb3e 100644
 +    });
 +
 +    it('keeps horizontal account content available without requiring expansion', async () => {
-+      const page = await create(`<md-navigation-rail orientation="horizontal">${account}</md-navigation-rail>`);
++      const page = await create(`<awc-navigation-rail orientation="horizontal">${account}</awc-navigation-rail>`);
 +      const content = page.root?.shadowRoot?.querySelector('[part="footer-content"]');
 +      expect(content?.hasAttribute('aria-hidden')).toBe(false);
 +      expect(content?.hasAttribute('inert')).toBe(false);
 +    });
 +
 +    it('preserves the utility footer slot and hides the unused profile', async () => {
-+      const page = await create('<md-navigation-rail><button slot="footer">Account</button></md-navigation-rail>');
++      const page = await create('<awc-navigation-rail><button slot="footer">Account</button></awc-navigation-rail>');
 +      expect(page.root?.shadowRoot?.querySelector('[part="footer"]')?.hasAttribute('hidden')).toBe(false);
 +      expect(page.root?.shadowRoot?.querySelector('[part="footer-profile"]')?.hasAttribute('hidden')).toBe(true);
 +      expect(page.root?.shadowRoot?.querySelector('slot[name="footer"]')).toBeTruthy();
@@ -269,10 +269,10 @@ index cd55615..724bb3e 100644
    // ─── Horizontal orientation ──────────────────────────────
    describe('orientation', () => {
      const destinations = (page: { root?: Element | null }) =>
-diff --git a/packages/core/src/components/md-navigation-rail/md-navigation-rail.tsx b/packages/core/src/components/md-navigation-rail/md-navigation-rail.tsx
+diff --git a/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.tsx b/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.tsx
 index 1e0b419..1b57703 100644
---- a/packages/core/src/components/md-navigation-rail/md-navigation-rail.tsx
-+++ b/packages/core/src/components/md-navigation-rail/md-navigation-rail.tsx
+--- a/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.tsx
++++ b/packages/core/src/components/awc-navigation-rail/awc-navigation-rail.tsx
 @@ -125,6 +125,8 @@ export class MdNavigationRail {
    @State() private hasHeader = false;
    @State() private hasFab = false;
@@ -343,13 +343,13 @@ index 1e0b419..1b57703 100644
              <slot name="footer" onSlotchange={this.handleFooterSlotChange} />
            </div>
          </div>
-diff --git a/packages/core/src/components/md-navigation-rail/readme.md b/packages/core/src/components/md-navigation-rail/readme.md
+diff --git a/packages/core/src/components/awc-navigation-rail/readme.md b/packages/core/src/components/awc-navigation-rail/readme.md
 index 8b5fa96..901d7a0 100644
---- a/packages/core/src/components/md-navigation-rail/readme.md
-+++ b/packages/core/src/components/md-navigation-rail/readme.md
+--- a/packages/core/src/components/awc-navigation-rail/readme.md
++++ b/packages/core/src/components/awc-navigation-rail/readme.md
 @@ -57,7 +57,8 @@ application bar.
  | Too many destinations for the width | `max-visible="N"` (+ `overflow-label`, `overflow-icon`) |
- | A destination that opens a dropdown | `md-menu` in the tab's `submenu` slot |
+ | A destination that opens a dropdown | `awc-menu` in the tab's `submenu` slot |
  | Brand at the leading edge | `slot="logo"` (+ `slot="logo-expanded"`) |
 -| Signed-in user at the trailing edge | `slot="footer"` |
 +| Account avatar with expanding name and role | `slot="footer-leading"` + `slot="footer-content"` |
@@ -360,7 +360,7 @@ index 8b5fa96..901d7a0 100644
 @@ -104,11 +105,12 @@ application bar.
  **Methods** — `expand()`, `collapse()`, `toggle()`, `focusTab(index)`.
  
- **Slots** — the default slot (destinations: `md-navigation-rail-tab`
+ **Slots** — the default slot (destinations: `awc-navigation-rail-tab`
 -children), `logo`, `logo-expanded`, `header`, `fab`, `footer`.
 +children), `logo`, `logo-expanded`, `header`, `fab`, `footer-leading`,
 +`footer-content`, `footer`.
@@ -373,7 +373,7 @@ index 8b5fa96..901d7a0 100644
  ### Behavioral contract worth knowing
  
 @@ -125,6 +127,12 @@ children), `logo`, `logo-expanded`, `header`, `fab`, `footer`.
- - A `md-fab` in the `fab` slot is **morphed by the rail**: it sets the FAB's
+ - A `awc-fab` in the `fab` slot is **morphed by the rail**: it sets the FAB's
    `extended` property from the rail's expanded state. Don't pin `extended`
    yourself.
 +- `footer-leading` and `footer-content` form a persistent account row. The
@@ -386,21 +386,21 @@ index 8b5fa96..901d7a0 100644
    `mdExpand` / `mdCollapse` — so setting `variant` directly emits them too.
  - **`expandable` is ignored while `orientation="horizontal"`** — a bar has
 @@ -234,6 +242,37 @@ house rules.
- </md-navigation-rail>
+ </awc-navigation-rail>
  ```
  
 +```html
 +<!-- Account identity: the rail owns alignment and the expanding text. -->
-+<md-navigation-rail expandable full-height active-index="0" label="Main navigation">
-+  <md-navigation-rail-tab icon="dashboard" label="Overview" value="overview"></md-navigation-rail-tab>
-+  <md-navigation-rail-tab icon="dns" label="Assets" value="assets"></md-navigation-rail-tab>
++<awc-navigation-rail expandable full-height active-index="0" label="Main navigation">
++  <awc-navigation-rail-tab icon="dashboard" label="Overview" value="overview"></awc-navigation-rail-tab>
++  <awc-navigation-rail-tab icon="dns" label="Assets" value="assets"></awc-navigation-rail-tab>
 +
-+  <md-avatar slot="footer-leading" name="Ada Lovelace" initials="AL" size="32"></md-avatar>
++  <awc-avatar slot="footer-leading" name="Ada Lovelace" initials="AL" size="32"></awc-avatar>
 +  <div slot="footer-content" class="account-summary">
 +    <strong>Ada Lovelace</strong>
 +    <span>Plant operator</span>
 +  </div>
-+</md-navigation-rail>
++</awc-navigation-rail>
 +
 +<style>
 +  .account-summary > * {
@@ -422,7 +422,7 @@ index 8b5fa96..901d7a0 100644
 +
  ```html
  <!-- Application bar: brand leads, destinations take the middle, account trails -->
- <md-navigation-rail orientation="horizontal" label="Main navigation" active-index="0">
+ <awc-navigation-rail orientation="horizontal" label="Main navigation" active-index="0">
 @@ -319,9 +358,13 @@ house rules.
  - A decorative logo should have empty `alt`; a meaningful one needs real text.
  - The overflow trigger is a `button` with `aria-haspopup="menu"` and a

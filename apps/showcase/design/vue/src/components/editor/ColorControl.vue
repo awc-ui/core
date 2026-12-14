@@ -10,7 +10,7 @@ const props = defineProps<{
 const change = (event: CustomEvent) => props.onValue(event.detail.value);
 </script>
 <template>
-  <md-color-picker
+  <awc-color-picker
     :locale="t.locale"
     v-awc="{ props: { value, showHex: true }, on: { mdChange: change } }"
     variant="popup"

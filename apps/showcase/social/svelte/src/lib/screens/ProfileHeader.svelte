@@ -72,13 +72,13 @@
     <div class="row">
       <span class="muted">{$t('social.panel.topics')}</span>
       {#each summary.topTopics as topic (topic.id)}
-        <md-chip
+        <awc-chip
           variant="assist"
           appearance="outlined"
           color="secondary"
           icon={topic.icon}
           label={$t(topic.labelKey)}
-        ></md-chip>
+        ></awc-chip>
       {/each}
     </div>
   {/if}

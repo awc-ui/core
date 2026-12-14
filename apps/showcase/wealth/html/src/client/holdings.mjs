@@ -5,8 +5,8 @@
  *
  * WHAT THIS FILE IS ALLOWED TO DO, AND WHAT IT IS NOT.
  *
- * `md-table` sorts nothing and pages nothing, `md-search` narrows nothing and
- * `md-multi-select` filters no rows — every one of them is display state plus a
+ * `awc-table` sorts nothing and pages nothing, `awc-search` narrows nothing and
+ * `awc-multi-select` filters no rows — every one of them is display state plus a
  * REQUEST, and the host answers it. The React build answers by re-reading
  * `getPositions()` / `getInstruments()`; this build answers from the rows the
  * server already wrote, by RE-ORDERING and DETACHING them. That is the same
@@ -34,7 +34,7 @@
  *
  * NO ENGLISH. Every string this file puts on screen was translated at build time
  * and travels on the element it belongs to: the count templates on the toolbars,
- * the search labels on `md-search`, the chip-row labels on the row itself, the
+ * the search labels on `awc-search`, the chip-row labels on the row itself, the
  * asset-class and region names on the option and menu rows already in the
  * document, the CSV headers on the tables.
  */
@@ -79,17 +79,17 @@ function haystack(row) {
 /**
  * One table: its rows, its sort, its page.
  *
- * The first page is live in `md-table-body` and the rest wait in
+ * The first page is live in `awc-table-body` and the rest wait in
  * `<template data-rows>`; the two are merged ONCE here, in the order the server
  * rendered, and from then on the same nodes are moved in and out of the body.
  * Cloning on every render would re-upgrade a sparkline per row per page turn and
  * throw away any expanded detail the reader had opened.
  */
 function bindTable(container) {
-  const table = container.querySelector('md-table[data-holdings-table]');
-  const body = table?.querySelector('md-table-body');
-  const toolbar = container.querySelector('md-table-toolbar');
-  const pagination = container.querySelector('md-table-pagination');
+  const table = container.querySelector('awc-table[data-holdings-table]');
+  const body = table?.querySelector('awc-table-body');
+  const toolbar = container.querySelector('awc-table-toolbar');
+  const pagination = container.querySelector('awc-table-pagination');
   const template = container.querySelector('template[data-rows]');
   if (!table || !body) return null;
 
@@ -107,7 +107,7 @@ function bindTable(container) {
   const state = {
     sort: { ...defaultSort },
     page: 0,
-    rowsPerPage: Number(table.closest('md-table-container')?.querySelector('md-table-pagination')?.getAttribute('rows-per-page')) || 25,
+    rowsPerPage: Number(table.closest('awc-table-container')?.querySelector('awc-table-pagination')?.getAttribute('rows-per-page')) || 25,
     /** The rows the current filters keep, in the current sort's order. */
     matching: all,
   };
@@ -183,7 +183,7 @@ function bindTable(container) {
     // sentinels are plausible (-1, 0, the total). Anything that is not a usable
     // page size means the whole set.
     state.rowsPerPage = !next || next < 1 || next > total ? total : next;
-    // No `page = 0` here: md-table-pagination has already reset the page and
+    // No `page = 0` here: awc-table-pagination has already reset the page and
     // emitted mdPageChange, which the handler above consumes. Resetting again is
     // the component's documented anti-pattern.
     api.render();
@@ -216,10 +216,10 @@ export function enhanceHoldings(root = document) {
   const bar = root.querySelector('[data-holdings-filters]');
   if (!bar || bar.hasAttribute('data-bound')) return;
 
-  const containers = [...root.querySelectorAll('md-table-container:has(md-table[data-holdings-table])')];
+  const containers = [...root.querySelectorAll('awc-table-container:has(awc-table[data-holdings-table])')];
   const tables = {};
   for (const container of containers) {
-    const table = container.querySelector('md-table[data-holdings-table]');
+    const table = container.querySelector('awc-table[data-holdings-table]');
     const bound = bindTable(container);
     if (bound) tables[table.dataset.holdingsTable] = bound;
   }
@@ -244,7 +244,7 @@ export function enhanceHoldings(root = document) {
    * listeners live on the nodes, not on their being attached.
    */
   const universe = containers.find(
-    (c) => c.querySelector('md-table[data-holdings-table]')?.dataset.holdingsTable === 'instruments',
+    (c) => c.querySelector('awc-table[data-holdings-table]')?.dataset.holdingsTable === 'instruments',
   );
   const universeHome = universe?.parentElement;
   let universeParked = false;
@@ -268,10 +268,10 @@ export function enhanceHoldings(root = document) {
   const suggestionSpares = bar.querySelector('template[data-suggestions]');
   const classes = bar.querySelector('[data-holdings-classes]');
   const instrumentField = bar.querySelector('[data-holdings-instrument]');
-  const split = bar.querySelector('md-split-button');
-  const more = bar.querySelector('md-icon-button[id]');
-  const exportMenu = bar.querySelector(`md-menu[anchor="${split?.id}"]`);
-  const moreMenu = bar.querySelector(`md-menu[anchor="${more?.id}"]`);
+  const split = bar.querySelector('awc-split-button');
+  const more = bar.querySelector('awc-icon-button[id]');
+  const exportMenu = bar.querySelector(`awc-menu[anchor="${split?.id}"]`);
+  const moreMenu = bar.querySelector(`awc-menu[anchor="${more?.id}"]`);
   const chipRow = bar.querySelector('[data-holdings-chips]');
 
   /** Every suggestion the page shipped, keyed by the position it belongs to. */
@@ -348,17 +348,17 @@ export function enhanceHoldings(root = document) {
    */
   function labelFor(kind, value) {
     if (kind === 'class') {
-      return classes?.querySelector(`md-select-option[value="${value}"]`)?.getAttribute('label') ?? value;
+      return classes?.querySelector(`awc-select-option[value="${value}"]`)?.getAttribute('label') ?? value;
     }
     if (kind === 'region') {
       return (
-        moreMenu?.querySelector(`md-menu-item[data-action="region"][data-value="${value}"]`)
+        moreMenu?.querySelector(`awc-menu-item[data-action="region"][data-value="${value}"]`)
           ?.getAttribute('headline') ?? value
       );
     }
     if (kind === 'instrument') {
       return (
-        instrumentField?.querySelector(`md-select-option[value="${value}"]`)?.dataset.ticker ?? value
+        instrumentField?.querySelector(`awc-select-option[value="${value}"]`)?.dataset.ticker ?? value
       );
     }
     return value;
@@ -387,7 +387,7 @@ export function enhanceHoldings(root = document) {
       // `variant="input"` with `selectable="false"`: a token whose only action is
       // its ✕. The chip's own accessible name for that button is generated as
       // "Remove {label}", so the row needs no extra wiring.
-      const el = document.createElement('md-chip');
+      const el = document.createElement('awc-chip');
       el.dataset.filter = chip.id;
       el.setAttribute('variant', 'input');
       el.setAttribute('appearance', 'outlined');
@@ -398,7 +398,7 @@ export function enhanceHoldings(root = document) {
     }
 
     if (chips.length) {
-      const clear = document.createElement('md-button');
+      const clear = document.createElement('awc-button');
       clear.setAttribute('variant', 'text');
       clear.setAttribute('size', 'xs');
       clear.setAttribute('icon', 'filter_alt_off');
@@ -454,7 +454,7 @@ export function enhanceHoldings(root = document) {
     renderSuggestions(sorted(positions, tables.positions.state.sort));
     renderChips();
 
-    const clear = moreMenu?.querySelector('md-menu-item[data-action="clear"]');
+    const clear = moreMenu?.querySelector('awc-menu-item[data-action="clear"]');
     if (clear) {
       if (isFiltered()) clear.removeAttribute('disabled');
       else clear.setAttribute('disabled', '');
@@ -484,17 +484,17 @@ export function enhanceHoldings(root = document) {
     changed();
   });
 
-  // The rows are `md-list-item type="button"`, so each one emits `mdClick` and it
+  // The rows are `awc-list-item type="button"`, so each one emits `mdClick` and it
   // bubbles: one delegated listener on the list covers every result.
   results?.addEventListener('mdClick', (event) => {
-    const row = event.target?.closest?.('md-list-item');
+    const row = event.target?.closest?.('awc-list-item');
     const instrumentId = row?.dataset.instrument;
     if (!instrumentId) return;
     filters.instrumentId = instrumentId;
     if (instrumentField) {
       instrumentField.value = instrumentId;
       instrumentField.inputValue =
-        instrumentField.querySelector(`md-select-option[value="${instrumentId}"]`)?.getAttribute('label') ?? '';
+        instrumentField.querySelector(`awc-select-option[value="${instrumentId}"]`)?.getAttribute('label') ?? '';
     }
     changed();
     void search?.close?.();
@@ -522,7 +522,7 @@ export function enhanceHoldings(root = document) {
    */
   chipRow?.addEventListener('mdRemove', (event) => {
     event.preventDefault();
-    const id = event.target?.closest?.('md-chip')?.dataset.filter;
+    const id = event.target?.closest?.('awc-chip')?.dataset.filter;
     if (!id) return;
     if (id === 'search') {
       filters.search = '';
@@ -552,15 +552,15 @@ export function enhanceHoldings(root = document) {
    * here that can emit one.
    */
   chipRow?.addEventListener('mdClick', (event) => {
-    if (!event.target?.closest?.('md-button')) return;
+    if (!event.target?.closest?.('awc-button')) return;
     clearAll();
   });
 
   /** Push a radio group in the overflow menu back to one value. The component
-   *  owns exclusivity within its own `md-menu-item-group`, so writing the winner
+   *  owns exclusivity within its own `awc-menu-item-group`, so writing the winner
    *  is enough — the sibling clears itself. */
   function selectRadio(action, value) {
-    const rows = moreMenu?.querySelectorAll(`md-menu-item[data-action="${action}"]`) ?? [];
+    const rows = moreMenu?.querySelectorAll(`awc-menu-item[data-action="${action}"]`) ?? [];
     for (const row of rows) {
       if ((row.dataset.value ?? '') === value) row.setAttribute('selected', '');
       else row.removeAttribute('selected');
@@ -607,7 +607,7 @@ export function enhanceHoldings(root = document) {
   });
 
   exportMenu?.addEventListener('mdClick', (event) => {
-    const target = event.target?.closest?.('md-menu-item')?.dataset.export;
+    const target = event.target?.closest?.('awc-menu-item')?.dataset.export;
     if (target) exportCsv(target);
   });
 
@@ -619,12 +619,12 @@ export function enhanceHoldings(root = document) {
    * One delegated listener for the whole overflow tree.
    *
    * `mdClick` bubbles out of the nested submenus too, so the rows carry `data-*`
-   * rather than being told apart by position. A click on the `md-sub-menu-item`
+   * rather than being told apart by position. A click on the `awc-sub-menu-item`
    * row itself also lands here and carries no `data-action`, which is exactly
    * right: opening a branch is a hover / ArrowRight gesture, not a command.
    */
   moreMenu?.addEventListener('mdClick', (event) => {
-    const row = event.target?.closest?.('md-menu-item');
+    const row = event.target?.closest?.('awc-menu-item');
     const action = row?.dataset.action;
     const value = row?.dataset.value ?? '';
     if (action === 'region') {
@@ -655,7 +655,7 @@ export function enhanceHoldings(root = document) {
     if (!column) return;
     const table = active();
     const label = root.querySelector(
-      `md-table[data-holdings-table="${tab === 0 ? 'positions' : 'instruments'}"] md-table-sort-label[column="${column}"]`,
+      `awc-table[data-holdings-table="${tab === 0 ? 'positions' : 'instruments'}"] awc-table-sort-label[column="${column}"]`,
     );
     const fallback = label?.getAttribute('default-order') === 'desc' ? 'desc' : 'asc';
     const current = table.state.sort;
@@ -672,7 +672,7 @@ export function enhanceHoldings(root = document) {
    *  however the sort was asked for. */
   function markSort(which, sort) {
     if (which !== (tab === 0 ? 'positions' : 'instruments')) return;
-    const rows = moreMenu?.querySelectorAll('md-menu-item[data-action="sort"]') ?? [];
+    const rows = moreMenu?.querySelectorAll('awc-menu-item[data-action="sort"]') ?? [];
     for (const row of rows) {
       if (row.dataset.value === sort.column) row.setAttribute('selected', '');
       else row.removeAttribute('selected');
@@ -687,7 +687,7 @@ export function enhanceHoldings(root = document) {
   /* ------------------------------------------------------------------ tab */
 
   /*
-   * `md-tab-panels` switches the panels itself; this listener is for the side
+   * `awc-tab-panels` switches the panels itself; this listener is for the side
    * effects only — which table the sort group mirrors, and what the split
    * button's default half exports. The universe's sort group waits in a
    * template, so the swap is a clone-and-replace rather than a rebuild.
@@ -701,7 +701,7 @@ export function enhanceHoldings(root = document) {
       universeParked = false;
     }
     const wanted = tab === 0 ? 'positions' : 'instruments';
-    const live = moreMenu?.querySelector('md-menu-item-group[data-sort-group]');
+    const live = moreMenu?.querySelector('awc-menu-item-group[data-sort-group]');
     if (!live || live.dataset.sortGroup === wanted) return;
 
     const spare = moreMenu?.querySelector(`template[data-sort-group="${wanted}"]`);
@@ -743,7 +743,7 @@ export function enhanceHoldings(root = document) {
     } else {
       const which = target === 'instruments' ? 'instruments' : 'holdings';
       source = root.querySelector(
-        `md-table[data-holdings-table="${which === 'holdings' ? 'positions' : 'instruments'}"]`,
+        `awc-table[data-holdings-table="${which === 'holdings' ? 'positions' : 'instruments'}"]`,
       );
       const table = which === 'holdings' ? tables.positions : tables.instruments;
       /*

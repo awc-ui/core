@@ -37,7 +37,7 @@ and small.
 | Family | Use it for | In the library |
 |---|---|---|
 | **Display** | One statement per screen — a hero number, a landing headline | Not used by any component |
-| **Headline** | Section headings inside a page | `md-dialog` headline, `md-app-bar` large title |
+| **Headline** | Section headings inside a page | `awc-dialog` headline, `awc-app-bar` large title |
 | **Title** | The name of a surface or a row | Card titles, list headlines, app-bar titles |
 | **Body** | Running text, descriptions, supporting text | Supporting text, list supporting lines, tooltips |
 | **Label** | Text *inside* a control | Buttons, tabs, chips, badges, counters |
@@ -89,9 +89,9 @@ Override the tokens once, above everything else, and the whole library follows:
   --md-sys-typescale-label-large-font-family: Georgia, serif;
   --md-sys-typescale-body-medium-font-family: Georgia, serif;
   display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-  <md-button variant="filled">Serif button</md-button>
-  <md-button variant="outlined">Outlined</md-button>
-  <md-chip variant="assist" label="And a chip"></md-chip>
+  <awc-button variant="filled">Serif button</awc-button>
+  <awc-button variant="outlined">Outlined</awc-button>
+  <awc-chip variant="assist" label="And a chip"></awc-chip>
 </div>`}
   label="Two token overrides on a wrapper — the components retype themselves"
 />

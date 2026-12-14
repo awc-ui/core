@@ -36,13 +36,13 @@ function sectionNav(t, locale, here) {
 
   return html`<nav class="shell__nav"${attrs({ 'aria-label': t('nav.label') })}>
     ${sections.map(
-      (section) => html`<md-button${attrs({
+      (section) => html`<awc-button${attrs({
         variant: isCurrent(section.path) ? 'tonal' : 'text',
         size: 'sm',
         icon: section.icon,
         href: localeHref(locale, section.path),
         'aria-current': isCurrent(section.path) ? 'page' : undefined,
-      })}>${section.label}</md-button>`,
+      })}>${section.label}</awc-button>`,
     )}
   </nav>`;
 }
@@ -85,18 +85,18 @@ export function screen(t, { locale, here, title, subtitle, crumbs = [], aside, c
          52px on each navigation. Its height is reserved in .shell__trail -->
     <div class="shell__trail">
       ${crumbs.length > 1
-        ? html`<md-breadcrumbs${attrs({
+        ? html`<awc-breadcrumbs${attrs({
             label: t('nav.breadcrumb'),
             'max-items': '4',
             'items-before-collapse': '1',
             'items-after-collapse': '2',
           })}>
             ${crumbs.map(
-              (crumb) => html`<md-breadcrumb-item${attrs({
+              (crumb) => html`<awc-breadcrumb-item${attrs({
                 href: crumb.href ? localeHref(locale, crumb.href) : undefined,
-              })}>${crumb.label}</md-breadcrumb-item>`,
+              })}>${crumb.label}</awc-breadcrumb-item>`,
             )}
-          </md-breadcrumbs>`
+          </awc-breadcrumbs>`
         : null}
     </div>
 
@@ -123,7 +123,7 @@ export function screen(t, { locale, here, title, subtitle, crumbs = [], aside, c
  * child of the screen's flex column.
  */
 export function panel({ title, subtitle, actions, variant = 'outlined', children, attributes = {} }) {
-  return html`<md-card${attrs({ variant, class: 'panel', 'full-width': true, ...attributes })}>
+  return html`<awc-card${attrs({ variant, class: 'panel', 'full-width': true, ...attributes })}>
     <div class="panel__inner">
       ${title
         ? html`<div class="panel__head">
@@ -136,7 +136,7 @@ export function panel({ title, subtitle, actions, variant = 'outlined', children
         : null}
       ${children}
     </div>
-  </md-card>`;
+  </awc-card>`;
 }
 
 /**

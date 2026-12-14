@@ -1,0 +1,385 @@
+{
+  "tag": "awc-table-row",
+  "className": "MdTableRow",
+  "properties": [
+    {
+      "name": "rowgroup",
+      "type": "'head' | 'body' | 'foot'",
+      "default": "'body'",
+      "defaultValue": "body",
+      "options": [
+        "head",
+        "body",
+        "foot"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "rowgroup",
+      "optional": false,
+      "description": "Which rowgroup this row belongs to. Stamped automatically by the parent\n`<awc-table>` (head / body / foot) — set it manually only when using rows\noutside a table."
+    },
+    {
+      "name": "selected",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "selected",
+      "optional": false,
+      "description": "Selected (highlighted) state. Reflected."
+    },
+    {
+      "name": "disabled",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "disabled",
+      "optional": false,
+      "description": "Disabled — row receives no hover/click handlers."
+    },
+    {
+      "name": "selectable",
+      "type": "boolean",
+      "default": "true",
+      "defaultValue": true,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "selectable",
+      "optional": false,
+      "description": "Whether this row counts as selectable (used by `<awc-table>` selection coordination)."
+    },
+    {
+      "name": "clickable",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "clickable",
+      "optional": false,
+      "description": "When true, treat the entire row as a button (Enter/Space activates `mdRowClick`)."
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "value",
+      "optional": false,
+      "description": "Identifier attached to selection / click events. Defaults to row index."
+    },
+    {
+      "name": "expandable",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "expandable",
+      "optional": false,
+      "description": "Render an \"expandable details\" zone toggleable via `toggle()`."
+    },
+    {
+      "name": "expanded",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "expanded",
+      "optional": false,
+      "description": "Whether the expandable zone is open."
+    },
+    {
+      "name": "highlight",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "highlight",
+      "optional": false,
+      "description": "Highlights the row using primary-container (e.g. for the focused row)."
+    }
+  ],
+  "state": [
+    {
+      "name": "_hasExpandedSlot",
+      "type": "inferred",
+      "initializer": "false"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdRowClick",
+      "detail": "{ value: string; row: HTMLElement }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdRowSelectionChange",
+      "detail": "{ selected: boolean; value: string }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdRowExpandedChange",
+      "detail": "{ expanded: boolean }",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [
+    {
+      "name": "toggle",
+      "parameters": [],
+      "returnType": "Promise<void>"
+    }
+  ],
+  "slots": [
+    {
+      "name": ""
+    },
+    {
+      "name": "expanded"
+    }
+  ],
+  "cssParts": [
+    {
+      "name": "expanded"
+    }
+  ],
+  "cssProperties": [
+    {
+      "name": "--md-table-row-hover-color"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-table-row': true,\n          [`md-table-row--${this.rowgroup}`]: true,\n          'md-table-row--selected': this.selected,\n          'md-table-row--disabled': this.disabled,\n          'md-table-row--clickable': this.clickable,\n          'md-table-row--highlight': this.highlight,\n          'md-table-row--expandable': this.expandable,\n          'md-table-row--expanded': this.expanded,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "row"
+      },
+      {
+        "name": "aria-disabled",
+        "value": "this.disabled ? 'true' : null"
+      },
+      {
+        "name": "aria-expanded",
+        "value": "this.expandable ? (this.expanded ? 'true' : 'false') : null"
+      },
+      {
+        "name": "tabindex",
+        "value": "this.clickable && !this.disabled ? '0' : null"
+      },
+      {
+        "name": "onClick",
+        "value": "this.handleClick"
+      },
+      {
+        "name": "onKeyDown",
+        "value": "this.handleKeyDown"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "slot",
+        "attributes": [
+          {
+            "name": "onSlotchange",
+            "value": "() =>\n            // Cells slot into the ROW's shadow — cell additions/removals (e.g.\n            // a checkbox column appearing when selection turns on) are\n            // invisible to awc-table without this relay (same non-composed\n            // slotchange rule as the rowgroups).\n            this.el.dispatchEvent(new CustomEvent('mdRowgroupSlotChange', { bubbles: true }))"
+          }
+        ],
+        "children": []
+      },
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "expression",
+        "source": "this.expandable && (\n          <div\n            class={{\n              'md-table-row__expanded': true,\n              'md-table-row__expanded--open': this.expanded,\n            }}\n            part=\"expanded\"\n            // A row may only own cells/headers — expose the detail panel as a\n            // full-width CELL (role=region here was an axe-confirmed content\n            // model violation once the panel opened).\n            role=\"cell\"\n            aria-colspan={String(\n              Array.from(this.el.children).filter((c) => c.tagName === 'AWC-TABLE-CELL').length || 1,\n            )}\n            aria-hidden={!this.expanded ? 'true' : null}\n            // inert while collapsed: the height animation only clips the\n            // panel visually — without inert, focusable content inside stays\n            // tab-reachable while invisible.\n            inert={!this.expanded}\n          >\n            <div class=\"md-table-row__expanded-sizer\">\n              <div class=\"md-table-row__expanded-inner\">\n                <slot name=\"expanded\" />\n              </div>\n            </div>\n          </div>\n        )"
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 90
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 90
+    },
+    {
+      "code": "SLOT_INTROSPECTION",
+      "severity": "warning",
+      "message": "assignedElements depends on browser semantics and requires a native adapter.",
+      "line": 92
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 35
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-table-row/awc-table-row.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "5c628ed5b61d53faa95311435d94cd13f60c1571c221670fe316e04a77f261bb"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "Table Row",
+  "category": "Data Display",
+  "parent": "awc-table",
+  "description": "One row of a awc-table. A real grid box that spans the table's tracks and lays its awc-table-cell children onto them with grid-template-columns: subgrid, so hover, stripes, dividers, selection tint, sticky rows and focus rings all paint on the row itself.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-table-row.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-table-row/awc-table-row.tsx",
+    "css": "packages/core/src/components/awc-table-row/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "rowgroup",
+        "selected",
+        "disabled",
+        "selectable",
+        "clickable",
+        "value",
+        "expandable",
+        "expanded",
+        "highlight"
+      ],
+      "events": [
+        "mdRowClick",
+        "mdRowSelectionChange",
+        "mdRowExpandedChange"
+      ],
+      "methods": [
+        "toggle"
+      ],
+      "slots": [
+        "",
+        "expanded"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native awc-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Selection (checkbox cell), clickable rows, expansion with the expanded slot, highlight, disabled, and the three events.",
+        "toggle() through AWCTableController.toggleRow(rowID). Hooks through AWCTableRowAppearance.",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion).",
+        "Typed part appearances for the family's ::part() targets (AWCTablePart with the shared AWCPartStyle; .awcTablePartAppearance / AWCTablePartAppearanceScope) for every element of the tag or one node ID; part rules win over the hooks and state rules."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "expanded"
+      ],
+      "appearance": {
+        "api": ".awcTableRowAppearance(AWCTableRowAppearance)",
+        "fields": [
+          "hoverColor"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "rowgroup",
+        "selected",
+        "disabled",
+        "selectable",
+        "clickable",
+        "value",
+        "expandable",
+        "expanded",
+        "highlight"
+      ],
+      "events": [
+        "mdRowClick",
+        "mdRowSelectionChange",
+        "mdRowExpandedChange"
+      ],
+      "methods": [
+        "toggle"
+      ],
+      "slots": [
+        "",
+        "expanded"
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated native awc-table family (one table model: grid tracks, column template, row groups, sticky / frozen header, pinning, selection, expansion, FLIP motion). Selection (checkbox cell), clickable rows, expansion with the expanded slot, highlight, disabled, and the three events.",
+        "toggle() through AWCTableController.toggleRow(rowID). Hooks through AWCTableRowAppearance.",
+        "macOS SwiftUI, the iOS simulator and the Android emulator are verified against Mac Chrome 153: 118 paint cases (geometry, colours, density, RTL, dark, forced colours, hooks), 19 interaction runs frame by frame (hover, selection, expansion, sorting with the consumer, pagination, keyboard and Tab order, frozen-body and container scrolling, loading / empty, pinning / visibility, toolbar auto-bind, reduced motion).",
+        "Typed part appearances for the family's ::part() targets (AWCTablePart with the shared AWCPartStyle; .awcTablePartAppearance / AWCTablePartAppearanceScope) for every element of the tag or one node ID; part rules win over the hooks and state rules."
+      ],
+      "verification": "not-device-verified",
+      "visualParts": [
+        "expanded"
+      ],
+      "appearance": {
+        "api": "AWCTableRowAppearanceScope(AWCTableRowAppearance)",
+        "fields": [
+          "hoverColor"
+        ]
+      }
+    }
+  }
+}

@@ -62,10 +62,10 @@ const req = createRequire(repo + "/apps/showcase/design/svelte/package.json"),
       this.resolveReady(this);
     }
   }
-  customElements.define('md-dialog',LazyDialog);
+  customElements.define('awc-dialog',LazyDialog);
   const nativeFocus=HTMLElement.prototype.focus;
   HTMLElement.prototype.focus=function(options){
-    const owner=this.closest('md-dialog');
+    const owner=this.closest('awc-dialog');
     if(owner&&!owner.ready)return;
     nativeFocus.call(this,options);
   };
@@ -146,7 +146,7 @@ const req = createRequire(repo + "/apps/showcase/design/svelte/package.json"),
     target.dispatchEvent(new CustomEvent(name, { bubbles: true, detail }));
     await settle();
   };
-  const group = document.querySelector(".pictor-filterbar md-button-group");
+  const group = document.querySelector(".pictor-filterbar awc-button-group");
   assert(group);
   assert.equal(group.selectionMode, "single-select");
   assert.equal(group.required, true);
@@ -266,7 +266,7 @@ const req = createRequire(repo + "/apps/showcase/design/svelte/package.json"),
     ]);
   await settle();
   assert.equal(
-    document.querySelector("md-color-picker").getAttribute("locale"),
+    document.querySelector("awc-color-picker").getAttribute("locale"),
     "ar",
   );
   const help = document.querySelector(".studio-tool-help");
@@ -278,41 +278,41 @@ const req = createRequire(repo + "/apps/showcase/design/svelte/package.json"),
         .includes(pictorText("ar", "Select and move")),
   );
   assert.equal(
-    document.querySelector("md-number-field").getAttribute("locale"),
+    document.querySelector("awc-number-field").getAttribute("locale"),
     "ar-u-nu-arab",
   );
   assert.equal(
     document
-      .querySelector("md-number-field")
+      .querySelector("awc-number-field")
       .getAttribute("value-missing-label"),
     pictorText("ar", "Please enter a number."),
   );
   window.dispatchEvent(new CustomEvent("pictor:insert"));
   await settle();
   await md(
-    document.querySelector("[data-insert-panel] md-text-field"),
+    document.querySelector("[data-insert-panel] awc-text-field"),
     "mdInput",
     "button",
   );
   assert(document.querySelector('[data-insert-component="awc:button"]'));
   await md(
-    document.querySelector("[data-insert-panel] md-text-field"),
+    document.querySelector("[data-insert-panel] awc-text-field"),
     "mdInput",
     "زر",
   );
   assert(document.querySelector('[data-insert-component="awc:button"]'));
-  if (!customElements.get("md-button"))
-    customElements.define("md-button", class extends HTMLElement {});
+  if (!customElements.get("awc-button"))
+    customElements.define("awc-button", class extends HTMLElement {});
   window.dispatchEvent(new CustomEvent("pictor:components"));
   await settle();
   await md(
-    document.querySelector("[data-component-lens] md-text-field"),
+    document.querySelector("[data-component-lens] awc-text-field"),
     "mdInput",
     "زر",
   );
   assert(
     [...document.querySelectorAll(".component-lens__list code")].some(
-      (node) => node.textContent === "md-button",
+      (node) => node.textContent === "awc-button",
     ),
   );
   console.log(

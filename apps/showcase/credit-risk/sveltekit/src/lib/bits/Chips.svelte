@@ -4,7 +4,7 @@
   The React build has a `bits.tsx` full of one-line components because a React
   component is a function call and costs nothing to declare. A Svelte component
   is a separate file with its own script block, and four of them that each
-  render a single `<md-chip>` with a different colour lookup would be more
+  render a single `<awc-chip>` with a different colour lookup would be more
   ceremony than the thing they wrap. So this is one component with a `kind`.
 
   Every kind resolves BOTH halves of a domain value through the kit: the colour
@@ -62,4 +62,4 @@
   $: title = kind === 'rating' ? $t(`ratingBand.${band}`) : undefined;
 </script>
 
-<md-chip variant="assist" {appearance} {color} {label} {title}></md-chip>
+<awc-chip variant="assist" {appearance} {color} {label} {title}></awc-chip>

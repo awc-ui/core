@@ -6,8 +6,8 @@ import { chromium, expect, firefox, webkit } from '@playwright/test';
 const [url, artifacts, pidFile, pauseFile] = process.argv.slice(2);
 assert.ok(url && artifacts && pidFile && pauseFile, 'Pass the consumer URL and private test worker paths.');
 const results = {};
-const attached = 'awc-shell[data-awc-ready~="attached"] > md-text-field input';
-const placeholder = 'data-awc-browser-placeholder="md-text-field"';
+const attached = 'awc-shell[data-awc-ready~="attached"] > awc-text-field input';
+const placeholder = 'data-awc-browser-placeholder="awc-text-field"';
 const framework = /\/_framework\/blazor\.web(?:\.[^/]+)?\.js$/;
 
 async function activateDuringOutage(browser) {
@@ -19,7 +19,7 @@ async function activateDuringOutage(browser) {
     await startup.promise;
     await route.continue();
   });
-  const control = page.locator(`awc-shell > md-text-field > [${placeholder}]`);
+  const control = page.locator(`awc-shell > awc-text-field > [${placeholder}]`);
   try {
     assert.equal((await page.goto(url, { waitUntil: 'commit' })).status(), 200);
     await expect(control).toBeVisible({ timeout: 20_000 });

@@ -27,7 +27,7 @@ import {
  * overview screen and to nothing else: a household screen shows ONE household,
  * so there is no second caller to generalise for.
  *
- * THE TABLE SORTS NOTHING. `md-table`'s `sort-by` / `sort-order` are display
+ * THE TABLE SORTS NOTHING. `awc-table`'s `sort-by` / `sort-order` are display
  * state and `mdSortChange` is a REQUEST — the handler pushes it into component
  * state and the rows are re-read through `getHouseholds()`, whose filter takes
  * the same six sort keys the header offers. The comparator therefore lives in
@@ -36,7 +36,7 @@ import {
  * filters: `search` and `segment` go into the selector, never into a
  * `.filter()` over its result.
  *
- * COMPOSITION. `md-table-container` WRAPS `md-table` (§7.1) and carries the
+ * COMPOSITION. `awc-table-container` WRAPS `awc-table` (§7.1) and carries the
  * toolbar in its `top` slot, outside the scroll region, so the filters stay put
  * while the rows scroll. There is no pagination: eight households fit, and a
  * pagination bar reading "1–8 of 8" tells the reader nothing.
@@ -46,7 +46,7 @@ import {
  * you can copy, and it does not put a second activation target around the
  * cells.
  *
- * THE SEARCH FIELD IS UNCONTROLLED — no value binding, ever. `md-text-field`
+ * THE SEARCH FIELD IS UNCONTROLLED — no value binding, ever. `awc-text-field`
  * owns its value, and writing it back each change-detection pass would
  * reformat under the caret. `mdInput` rather than `mdChange`: the field
  * commits on blur, and a filter that only applies when you leave it feels
@@ -85,18 +85,18 @@ const NUMERIC_KEYS: HouseholdSortKey[] = ['totalAum', 'ytdReturn', 'unrealisedPl
   ],
   template: `
     <div class="table-host">
-      <md-table-container variant="outlined">
-        <md-table-toolbar
+      <awc-table-container variant="outlined">
+        <awc-table-toolbar
           slot="top"
           [attr.headline]="t('wealth.panel.book')"
           [attr.supporting-text]="t('wealth.common.showing', { shown: rows.length, total: total })"
-        ></md-table-toolbar>
+        ></awc-table-toolbar>
 
         <!--
           THE FILTERS ARE A SECOND top CHILD, not the toolbar's actions slot,
           and that was measured rather than guessed (see the React source).
 
-          md-table-toolbar lays its band out as one non-wrapping row whose
+          awc-table-toolbar lays its band out as one non-wrapping row whose
           actions container is flex: 0 0 auto — sized for the icon buttons its
           manual shows. Two form fields are ~440px of intrinsic width, so at
           420px the band overflowed and the fields were drawn straight over the
@@ -112,7 +112,7 @@ const NUMERIC_KEYS: HouseholdSortKey[] = ['totalAum', 'ytdReturn', 'unrealisedPl
           class="row row--end"
           style="padding-inline: var(--md-sys-spacing-inset-xl, 24px); padding-block-end: var(--md-sys-spacing-inset-md, 12px)"
         >
-          <md-text-field
+          <awc-text-field
             variant="outlined"
             type="search"
             clearable="internal"
@@ -120,8 +120,8 @@ const NUMERIC_KEYS: HouseholdSortKey[] = ['totalAum', 'ytdReturn', 'unrealisedPl
             density="-2"
             style="flex: 1 1 200px; max-inline-size: 300px"
             (mdInput)="onSearch($event)"
-          ></md-text-field>
-          <md-select
+          ></awc-text-field>
+          <awc-select
             variant="outlined"
             clearable
             full-width
@@ -133,12 +133,12 @@ const NUMERIC_KEYS: HouseholdSortKey[] = ['totalAum', 'ytdReturn', 'unrealisedPl
             (mdChange)="onSegment($event)"
           >
             @for (value of segments; track value) {
-              <md-select-option [attr.value]="value">{{ t('wealth.segment.' + value) }}</md-select-option>
+              <awc-select-option [attr.value]="value">{{ t('wealth.segment.' + value) }}</awc-select-option>
             }
-          </md-select>
+          </awc-select>
         </div>
 
-        <md-table
+        <awc-table
           [attr.label]="t('wealth.panel.book')"
           [attr.column-template]="layout.columns"
           [attr.min-width]="layout.minWidth"
@@ -150,38 +150,38 @@ const NUMERIC_KEYS: HouseholdSortKey[] = ['totalAum', 'ytdReturn', 'unrealisedPl
           [attr.row-count]="rows.length"
           (mdSortChange)="onSort($event)"
         >
-          <md-table-head>
-            <!-- No active / order on the labels: md-table declares the sort
+          <awc-table-head>
+            <!-- No active / order on the labels: awc-table declares the sort
                  above and pushes both down into every label itself, so anything
                  written here could only ever disagree with it. -->
-            <md-table-row rowgroup="head">
+            <awc-table-row rowgroup="head">
               @for (column of columns; track column.label) {
-                <md-table-cell head scope="col" [attr.numeric]="column.numeric ? '' : null">
+                <awc-table-cell head scope="col" [attr.numeric]="column.numeric ? '' : null">
                   @if (column.key; as key) {
-                    <md-table-sort-label
+                    <awc-table-sort-label
                       [attr.column]="key"
                       [attr.default-order]="defaultOrder(key)"
                       [attr.icon-position]="column.numeric ? 'start' : 'end'"
-                    >{{ column.label }}</md-table-sort-label>
+                    >{{ column.label }}</awc-table-sort-label>
                   } @else {
                     {{ column.label }}
                   }
-                </md-table-cell>
+                </awc-table-cell>
               }
-            </md-table-row>
-          </md-table-head>
+            </awc-table-row>
+          </awc-table-head>
 
-          <md-table-body>
+          <awc-table-body>
             @for (household of rows; track household.id) {
-              <md-table-row [attr.value]="household.id">
-                <md-table-cell>
+              <awc-table-row [attr.value]="household.id">
+                <awc-table-cell>
                   <span awcNameCell>
-                    <md-status-dot
+                    <awc-status-dot
                       awcDot
                       kind="kyc"
                       [value]="household.kycStatus"
                       ngProjectAs="[dot]"
-                    ></md-status-dot>
+                    ></awc-status-dot>
                     <!-- The name is the only searched field this table shows —
                          getHouseholds also matches on id, which no column
                          renders, so marking anything else would claim a hit on
@@ -190,34 +190,34 @@ const NUMERIC_KEYS: HouseholdSortKey[] = ['totalAum', 'ytdReturn', 'unrealisedPl
                       <awc-highlight [text]="household.name" [query]="search" />
                     </a>
                   </span>
-                </md-table-cell>
-                <md-table-cell>
-                  <md-chip awcChip kind="segment" [value]="household.segment"></md-chip>
-                </md-table-cell>
-                <md-table-cell>
-                  <md-chip awcChip kind="mandate" [value]="household.mandate"></md-chip>
-                </md-table-cell>
-                <md-table-cell>
-                  <md-chip awcChip kind="strategy" [value]="household.strategy"></md-chip>
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell>
+                  <awc-chip awcChip kind="segment" [value]="household.segment"></awc-chip>
+                </awc-table-cell>
+                <awc-table-cell>
+                  <awc-chip awcChip kind="mandate" [value]="household.mandate"></awc-chip>
+                </awc-table-cell>
+                <awc-table-cell>
+                  <awc-chip awcChip kind="strategy" [value]="household.strategy"></awc-chip>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <span awcMoney [value]="household.totalAum" [compact]="true"></span>
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <bdi awcSigned [value]="household.ytdReturn" kind="percent"></bdi>
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <bdi awcSigned [value]="household.unrealisedPl" [compact]="true"></bdi>
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <span awcNum [value]="household.memberCount"></span>
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <time awcDate [value]="household.nextReviewDate"></time>
-                </md-table-cell>
-              </md-table-row>
+                </awc-table-cell>
+              </awc-table-row>
             }
-          </md-table-body>
+          </awc-table-body>
 
           <!--
             The empty state stays INSIDE the container rather than replacing it.
@@ -237,8 +237,8 @@ const NUMERIC_KEYS: HouseholdSortKey[] = ['totalAum', 'ytdReturn', 'unrealisedPl
               />
             </div>
           }
-        </md-table>
-      </md-table-container>
+        </awc-table>
+      </awc-table-container>
     </div>
   `,
 })

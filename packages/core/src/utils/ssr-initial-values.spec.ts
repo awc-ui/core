@@ -1,11 +1,11 @@
 import { Build } from '@stencil/core';
 import { newSpecPage } from '@stencil/core/testing';
-import { MdAutocomplete } from '../components/md-autocomplete/md-autocomplete';
-import { MdMultiSelect } from '../components/md-multi-select/md-multi-select';
+import { MdAutocomplete } from '../components/awc-autocomplete/awc-autocomplete';
+import { MdMultiSelect } from '../components/awc-multi-select/awc-multi-select';
 
 const variants = [
-  ['md-multi-select', MdMultiSelect, ''],
-  ['md-autocomplete', MdAutocomplete, 'multiple'],
+  ['awc-multi-select', MdMultiSelect, ''],
+  ['awc-autocomplete', MdAutocomplete, 'multiple'],
 ] as const;
 const values = ['missing', 'disabled', 'available'];
 const attr = 'data-awc-initial-values';

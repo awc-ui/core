@@ -5,10 +5,10 @@ import dev.awc.nativeui.awcList
 import dev.awc.nativeui.awcMap
 import kotlin.math.abs
 
-// md-bar-chart `buildSpec` and the bar engine's render pass (measured legend via the legend layer,
+// awc-bar-chart `buildSpec` and the bar engine's render pass (measured legend via the legend layer,
 // value-tick widths measured in the chart font, RTL mirror).
 
-/** md-bar-chart `parseRatio`: a number (>1 means percent) or a "30%" / "0.3" string. */
+/** awc-bar-chart `parseRatio`: a number (>1 means percent) or a "30%" / "0.3" string. */
 fun chartParseRatio(v: AWCValue, fallback: Double): Double {
     if (v is Number) { val d = v.toDouble(); return if (d.isFinite()) (if (d > 1) d / 100 else d) else fallback }
     val s = chartJsString(v)
@@ -52,7 +52,7 @@ fun chartBuildBarSpec(input: ChartCartesianInput, t: ChartTheme): ChartBarSpec {
     return ChartBarSpec(
         series = series, title = label.ifEmpty { null }, subtitle = subtitle.ifEmpty { null }, titleAlign = pr.str("titleAlign", "start"),
         categories = cut(xAxis?.get("data")?.let { awcList(it).mapNotNull { v -> chartAxisValue(v) } } ?: emptyList()),
-        // md-bar-chart passes defaultValueFormatter without the component locale.
+        // awc-bar-chart passes defaultValueFormatter without the component locale.
         categoryFormatter = { v -> xf?.invoke(v) ?: chartDefaultValueFormatter(v, "") },
         categoryLabelRotation = xAxis?.chartNum("labelRotation"), categoryLabelsMirrored = xAxis?.chartBool("mirrorLabels"),
         valueAxis2 = yAxis2?.let { a -> ChartValueAxis2(a.chartNum("min"), a.chartNum("max"), a.chartStr("label"), input.formatters.yAxesFormatters[1], a.chartBool("hidden")) },

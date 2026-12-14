@@ -101,7 +101,7 @@ export function localize(root, language = activeLanguage()) {
       }
       attributes.set(node, saved);
       if (
-        ["md-dialog", "md-color-picker", "md-line-chart", "md-meter"].includes(
+        ["awc-dialog", "awc-color-picker", "awc-line-chart", "awc-meter"].includes(
           node.localName,
         )
       )
@@ -114,10 +114,10 @@ export function localize(root, language = activeLanguage()) {
 }
 function localizeComponent(node, language) {
   const ar = language === "ar";
-  if (node.localName === "md-side-sheet") {
+  if (node.localName === "awc-side-sheet") {
     let close = node.querySelector('[slot="close"]');
     if (!close) {
-      close = node.ownerDocument.createElement("md-icon-button");
+      close = node.ownerDocument.createElement("awc-icon-button");
       close.setAttribute("slot", "close");
       close.setAttribute("icon", "close");
       close.addEventListener("mdClick", () => node.close());
@@ -126,19 +126,19 @@ function localizeComponent(node, language) {
     close.setAttribute("aria-label", ar ? "إغلاق" : "Close");
   }
   const props = {
-    "md-checkbox": {
+    "awc-checkbox": {
       "value-missing-label": ar
         ? "حدّد مربع الاختيار هذا للمتابعة."
         : "Please check this box if you want to proceed.",
     },
-    "md-snackbar": { "dismiss-label": ar ? "إغلاق" : "Close" },
-    "md-line-chart": {
+    "awc-snackbar": { "dismiss-label": ar ? "إغلاق" : "Close" },
+    "awc-line-chart": {
       "label-empty": ar ? "لا توجد بيانات للعرض" : "No data to display",
       "loading-label": ar ? "جارٍ تحميل المخطط…" : "Loading chart…",
       "label-zoom-start": ar ? "بداية نطاق العرض" : "Start of visible range",
       "label-zoom-end": ar ? "نهاية نطاق العرض" : "End of visible range",
     },
-    "md-table-pagination": {
+    "awc-table-pagination": {
       "label-rows-per-page": ar ? "صفوف لكل صفحة" : "Rows per page",
       "label-displayed-rows": ar
         ? "%from%–%to% من %count%"
@@ -149,7 +149,7 @@ function localizeComponent(node, language) {
       "label-last-page": ar ? "الصفحة الأخيرة" : "Last page",
       "label-all": ar ? "الكل" : "All",
     },
-    "md-select": {
+    "awc-select": {
       "search-placeholder": ar ? "بحث…" : "Search…",
       "filter-label": ar ? "تصفية الخيارات" : "Filter options",
       "no-results-text": ar ? "لا توجد نتائج" : "No results",
@@ -161,7 +161,7 @@ function localizeComponent(node, language) {
         ? "يرجى اختيار عنصر."
         : "Please select an item.",
     },
-    "md-otp-field": {
+    "awc-otp-field": {
       "cell-label-template": ar
         ? "الخانة {index} من {length}"
         : "Character {index} of {length}",
@@ -169,7 +169,7 @@ function localizeComponent(node, language) {
         ? "أدخل رمز التحقق كاملاً."
         : "Enter the complete verification code.",
     },
-    "md-stepper": {
+    "awc-stepper": {
       "step-word": ar ? "الخطوة" : "Step",
       "of-word": ar ? "من" : "of",
       "completed-word": ar ? "مكتملة" : "completed",

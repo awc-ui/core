@@ -40,7 +40,7 @@ defineProps<{ label: string }>();
     <KpiSkeleton :spark="false" foot="16px" />
   </section>
 
-  <!-- The builder. One block rather than four step outlines: `md-stepper`
+  <!-- The builder. One block rather than four step outlines: `awc-stepper`
        shows one step at a time and the panel is a single 516px surface. -->
   <PanelSkeleton height="522px" />
 

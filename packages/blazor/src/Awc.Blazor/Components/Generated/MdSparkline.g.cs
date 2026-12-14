@@ -33,7 +33,7 @@ public sealed partial class MdSparkline : global::Awc.Blazor.Components.MdCompon
     /// <summary>Curve type — only meaningful for line / area variants.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdSparklineCurve Curve { get; set; } = global::Awc.Blazor.Components.MdSparklineCurve.Smooth;
 
-    /// <summary>Numeric fallback when no direct default-slot md-sparkline-point children exist. Pass <c>null</c> for gaps.</summary>
+    /// <summary>Numeric fallback when no direct default-slot awc-sparkline-point children exist. Pass <c>null</c> for gaps.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::System.Collections.Generic.IReadOnlyList<double?> Data { get; set; } = [];
 
     /// <summary>Disable all animation.</summary>
@@ -48,7 +48,7 @@ public sealed partial class MdSparkline : global::Awc.Blazor.Components.MdCompon
     /// <summary>Visual variant.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Awc.Blazor.Components.MdSparklineVariant Variant { get; set; } = global::Awc.Blazor.Components.MdSparklineVariant.Line;
 
-    /// <summary>Raised for the Core event <c>mdSparkClick</c> of <c>md-sparkline</c>.</summary>
+    /// <summary>Raised for the Core event <c>mdSparkClick</c> of <c>awc-sparkline</c>.</summary>
     [global::Microsoft.AspNetCore.Components.Parameter] public global::Microsoft.AspNetCore.Components.EventCallback<global::Awc.Blazor.Components.MdSparklineSparkClickEventArgs> OnMdSparkClick { get; set; }
 
     private static readonly string[] ImmutableParameterNames = [];
@@ -67,7 +67,7 @@ public sealed partial class MdSparkline : global::Awc.Blazor.Components.MdCompon
     public global::System.Threading.Tasks.Task ResizeAsync(global::System.Threading.CancellationToken cancellationToken = default) =>
         CallVoidMethodAsync("resize", NoMethodArgs, cancellationToken);
 
-    internal override string InteractiveOnlyTag => "md-sparkline";
+    internal override string InteractiveOnlyTag => "awc-sparkline";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -116,7 +116,7 @@ public sealed partial class MdSparkline : global::Awc.Blazor.Components.MdCompon
     };
 }
 
-/// <summary>The values Core accepts for the property <c>curve</c> of <c>md-sparkline</c>.</summary>
+/// <summary>The values Core accepts for the property <c>curve</c> of <c>awc-sparkline</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -141,7 +141,7 @@ public enum MdSparklineCurve
     StepMiddle,
 }
 
-/// <summary>The values Core accepts for the property <c>showMarks</c> of <c>md-sparkline</c>.</summary>
+/// <summary>The values Core accepts for the property <c>showMarks</c> of <c>awc-sparkline</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -160,7 +160,7 @@ public enum MdSparklineShowMarks
     None,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-sparkline</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-sparkline</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -176,7 +176,7 @@ public enum MdSparklineVariant
     Line,
 }
 
-/// <summary>The detail of the Core event <c>mdSparkClick</c> of <c>md-sparkline</c>.</summary>
+/// <summary>The detail of the Core event <c>mdSparkClick</c> of <c>awc-sparkline</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

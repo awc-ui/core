@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// md-icon-button.css geometry; density changes the box but not its shape tokens.
+/// awc-icon-button.css geometry; density changes the box but not its shape tokens.
 struct AWCNativeIconButtonMetrics {
     let width: CGFloat
     let height: CGFloat
@@ -84,12 +84,12 @@ struct AWCNativeIconButtonSlots {
         defaultChildren = node.children(inSlot: "")
         selectedChildren = node.children(inSlot: "selected")
         func meaningful(_ children: [AWCNode]) -> Bool {
-            children.contains { $0.tag != "md-badge" && ($0.tag != "#text" || !($0.properties["text"]?.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) }
+            children.contains { $0.tag != "awc-badge" && ($0.tag != "#text" || !($0.properties["text"]?.string ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty) }
         }
         let selectedIcon = properties["selectedIcon"]?.string ?? ""
         selectedLayer = properties["toggle"]?.bool == true && properties["selected"]?.bool == true && (!selectedIcon.isEmpty || meaningful(selectedChildren))
         fallback = selectedLayer ? (meaningful(selectedChildren) ? "" : selectedIcon) : (meaningful(defaultChildren) ? "" : properties["icon"]?.string ?? "")
-        hasBadge = defaultChildren.contains { $0.tag == "md-badge" }
+        hasBadge = defaultChildren.contains { $0.tag == "awc-badge" }
     }
 }
 
@@ -185,7 +185,7 @@ private struct AWCNativeIconButtonSurface: View {
                 .overlay {
                     corners.shape.fill(appearance.stateLayerColor.map { Color(awcHex: $0) } ?? color(palette.icon)).opacity(alpha)
                         .animation(motion, value: corners).animation(reduceMotion ? nil : .easeOut(duration: 0.1), value: alpha)
-                        .awcInspect(nodeID: style.nodeID, part: "state-layer", name: "md-icon-button ::part(state-layer)")
+                        .awcInspect(nodeID: style.nodeID, part: "state-layer", name: "awc-icon-button ::part(state-layer)")
                         .padding(m.outlineWidth)
                 }
                 .overlay {
@@ -205,7 +205,7 @@ private struct AWCNativeIconButtonSurface: View {
             .onHover { hovered = $0 }
             .onChange(of: configuration.awcPressed(touchPress)) { _, down in if down { groupContext?.press(style.nodeID); if groupContext != nil { style.pointerPressed() } } }
             .onChange(of: configuration.awcPressed(touchPress) && enabled) { _, down in if down { style.pointerPressed() } }
-            .awcInspect(nodeID: style.nodeID, name: "md-icon-button") { _ in
+            .awcInspect(nodeID: style.nodeID, name: "awc-icon-button") { _ in
                 ["padding": [0, 0, 0, 0], "margin": [0, 0, 0, 0], "border": .array(Array(repeating: .number(Double(m.outlineWidth)), count: 4)),
                  "display": "SwiftUI Button", "direction": .string(direction == .rightToLeft ? "rtl" : "ltr")]
             }
@@ -228,7 +228,7 @@ extension AWCNativeView {
                 properties: nativeActionProperties, hasBadge: slots.hasBadge, focused: focused, nativePressed: pressed, activation: activation, pointerPressed: pointerPressed)
         }, policy: AWCButtonAccessibilityPolicy(properties: accessibilityProperties), id: node.id, accessibleLabel: accessibleLabel,
             action: { source in _ = activateNativeIconButton(activation: .init(kind: .nativeControl, source: source)) }, direction: s("dir"),
-            // aria-expanded (md-navigation-rail's toggle): the native expanded state of a disclosure button.
+            // aria-expanded (awc-navigation-rail's toggle): the native expanded state of a disclosure button.
             popup: (local["aria-expanded"]?.string ?? local["ariaExpanded"]?.string).map { AWCNativePopupRelationship(kind: nil, expanded: $0 == "true", target: nil, focusActionLabel: "") }) {
                 nativeIconButtonSlot(slots, size: metrics.iconSize)
         }
@@ -238,11 +238,11 @@ extension AWCNativeView {
     @ViewBuilder private func nativeIconButtonSlot(_ slots: AWCNativeIconButtonSlots, size: CGFloat) -> some View {
         let part = slots.selectedLayer ? "selected-icon" : "icon"
         HStack(spacing: 0) {
-            ForEach(slots.visibleChildren.filter { $0.tag != "md-badge" }) { item in
+            ForEach(slots.visibleChildren.filter { $0.tag != "awc-badge" }) { item in
                 if item.tag == "#text" {
                     let text = item.properties["text"]?.string ?? ""
                     if !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { Text(text).font(AWCNativeFonts.label(size: size, weight: 400)).fixedSize() }
-                } else if item.tag == "md-avatar" { child(item).fixedSize().awcInspect(nodeID: node.id, part: "\(part).slot.\(item.id)", parentPart: part, name: "md-avatar") }
+                } else if item.tag == "awc-avatar" { child(item).fixedSize().awcInspect(nodeID: node.id, part: "\(part).slot.\(item.id)", parentPart: part, name: "awc-avatar") }
                 else {
                     Group {
                         if item.tag == "#slot-text" { Text(item.properties["text"]?.string ?? "").font(AWCNativeFonts.label(size: size, weight: 400)).fixedSize() }
@@ -255,14 +255,14 @@ extension AWCNativeView {
             if !slots.fallback.isEmpty { AWCMaterialSymbol(slots.fallback, size: size) }
         }.fixedSize().frame(width: size, height: size).opacity(size == 0 ? 0 : 1)
             .awcBadgeOverlay {
-                ForEach(slots.visibleChildren.filter { $0.tag == "md-badge" }) { badge in
+                ForEach(slots.visibleChildren.filter { $0.tag == "awc-badge" }) { badge in
                     child(badge)
                         .environment(\.layoutDirection, s("dir") == "rtl" ? .rightToLeft : s("dir") == "ltr" ? .leftToRight : layoutDirection)
                         .environment(\.awcBadgeInspectionTarget, .init(nodeID: node.id,
                             part: "\(part).badge.\(badge.id)", parentPart: part))
                 }
             }
-            .awcInspect(nodeID: node.id, part: part, name: "md-icon-button ::part(\(part))")
+            .awcInspect(nodeID: node.id, part: part, name: "awc-icon-button ::part(\(part))")
     }
     @discardableResult func activateNativeIconButton(activation: AWCActivationMetadata = .init(kind: .nativeControl)) -> AWCButtonActionResult {
         var current = node; current.properties = nativeActionProperties

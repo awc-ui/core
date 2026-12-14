@@ -2,8 +2,8 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const path = '/md-meter-experimental';
-const entry = url => /\/core\/components\/md-meter(?:\.[^/.]+)?\.js$/.test(url.pathname);
-const shellSelector = 'awc-shell[data-awc-kind="md-meter"]';
+const entry = url => /\/core\/components\/awc-meter(?:\.[^/.]+)?\.js$/.test(url.pathname);
+const shellSelector = 'awc-shell[data-awc-kind="awc-meter"]';
 const part = name => `[part="${name}"]`;
 const press = (page, name) => page.getByRole('button', { name, exact: true }).click();
 
@@ -188,7 +188,7 @@ scenario('Experimental MdMeter recovers after the Core module fails to load', en
 
 function observeFirstMeterFrame(variant) {
   const sample = () => {
-    const host = document.querySelector('md-meter');
+    const host = document.querySelector('awc-meter');
     const track = host?.shadowRoot?.querySelector('[part="track"]');
     const trackWidth = track?.getBoundingClientRect().width;
     if (!trackWidth || getComputedStyle(track).visibility !== 'visible') {

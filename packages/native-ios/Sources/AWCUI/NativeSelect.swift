@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// md-select: an md-text-field trigger (read-only, `appear-focused` while open) and an md-menu listbox of radio option
+/// awc-select: an awc-text-field trigger (read-only, `appear-focused` while open) and an awc-menu listbox of radio option
 /// rows, composed from the library's own renderers as the source composes its primitives. The menu presents in the
 /// nearest `AWCMenuScope` (anchored below the field); outside a scope it renders in flow.
 struct AWCNativeSelect: View {
@@ -61,7 +61,7 @@ struct AWCNativeSelect: View {
         }
         .frame(minWidth: a.minWidth.map { CGFloat($0) }, maxWidth: a.width.map { CGFloat($0) } ?? .infinity, alignment: .leading)
         .frame(width: a.width.map { CGFloat(max($0, a.minWidth ?? 0)) })
-        .awcInspect(nodeID: node.id, name: "md-select") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-select") { _ in
             ["value": .string(value), "open": .bool(open), "displayText": .string(display), "focused": .bool(rt.focused), "valid": .bool(validity.valid), "validationMessage": .string(validationMessage)]
         }
         .onAppear { connect() }
@@ -94,7 +94,7 @@ struct AWCNativeSelect: View {
         p["reserveSupportingSpace"] = .bool(b("reserveSupportingSpace")); p["supportingText"] = .string(s("supportingText"))
         if let d = local["density"]?.number { p["density"] = .number(d) }
         p["appearFocused"] = .bool(open)
-        let inner = AWCNode(id: node.id, tag: "md-text-field", properties: p)
+        let inner = AWCNode(id: node.id, tag: "awc-text-field", properties: p)
         var hooks = AWCFieldHooks()
         hooks.controller = field
         hooks.key = { key, composing in fieldKey(key, composing) }
@@ -135,13 +135,13 @@ struct AWCNativeSelect: View {
         let size = appearance.spinnerSize ?? 22
         return Group {
             if let slot = node.children(inSlot: "loader").first { child(slot, { _ in }) }
-            else { child(AWCNode(id: node.id + "::loader", tag: "md-loading-indicator", properties: ["label": .string(s("loadingText", "Loading…"))]), { _ in }) }
+            else { child(AWCNode(id: node.id + "::loader", tag: "awc-loading-indicator", properties: ["label": .string(s("loadingText", "Loading…"))]), { _ in }) }
         }
         .awcLoadingIndicatorAppearance(.init(size: size, shapeSize: size))
     }
     private var clearButton: some View {
         let color = appearance.clearColor ?? appearance.caretColor ?? tint
-        let n = AWCNode(id: node.id + "::clear", tag: "md-icon-button", properties: ["size": "xs", "icon": .string(s("clearIcon", "close")), "aria-label": .string(s("clearLabel", "Clear selection")),
+        let n = AWCNode(id: node.id + "::clear", tag: "awc-icon-button", properties: ["size": "xs", "icon": .string(s("clearIcon", "close")), "aria-label": .string(s("clearLabel", "Clear selection")),
                                                                                      "shapeMorph": false, "groupTabindex": -1, "toggle": false])
         return child(n, { e in if e.name == "mdClick" { clearValue() } })
             .awcIconButtonAppearance(.init(iconColor: color, stateLayerColor: color, iconSize: 18, width: 24, height: 24))
@@ -171,7 +171,7 @@ struct AWCNativeSelect: View {
                                          "selected": .bool(o.value == value), "headline": .string(o.label), "supportingText": .string(o.supportingText)]
             p["optionValue"] = .string(o.value)
             let icon = o.icon.isEmpty ? [] : [AWCNode(id: "\(node.id)::opt\(i)::icon", tag: "#symbol", properties: ["name": .string(o.icon), "color": .string(awcFieldColor(o.iconColor) ?? iconColor)], slot: "leading-icon")]
-            return AWCNode(id: "\(node.id)::opt\(i)", tag: "md-menu-item", properties: p, children: icon)
+            return AWCNode(id: "\(node.id)::opt\(i)", tag: "awc-menu-item", properties: p, children: icon)
         }
     }
     private var menu: some View {
@@ -184,7 +184,7 @@ struct AWCNativeSelect: View {
         // (emptyText, headerRows, …) is not read as a host close (AWCNativeMenu.sync: `open` absent = false). Outside a scope the
         // menu renders in flow and follows the host's `open`.
         p["open"] = .bool(registry.map { $0.controllers[menuID]?.isOpen ?? false } ?? open)
-        let menuNode = AWCNode(id: menuID, tag: "md-menu", properties: p, children: rows)
+        let menuNode = AWCNode(id: menuID, tag: "awc-menu", properties: p, children: rows)
         let byID = Dictionary(listOptions.enumerated().map { ("\(node.id)::opt\($0.offset)", $0.element.value) }, uniquingKeysWith: { a, _ in a })
         return AWCNativeView(node: menuNode) { e in
             switch e.name {
@@ -198,7 +198,7 @@ struct AWCNativeSelect: View {
     }
     @ViewBuilder private var header: some View {
         if b("loading") {
-            child(AWCNode(id: node.id + "::progress", tag: "md-progress-indicator", properties: ["variant": "linear", "indeterminate": true, "wave": true, "label": .string(s("loadingText", "Loading…"))]), { _ in })
+            child(AWCNode(id: node.id + "::progress", tag: "awc-progress-indicator", properties: ["variant": "linear", "indeterminate": true, "wave": true, "label": .string(s("loadingText", "Loading…"))]), { _ in })
                 .frame(maxWidth: .infinity)
                 .awcInspect(nodeID: node.id, part: "loading-progress", name: "loading-progress")
                 .padding(.vertical, insetLG).padding(.horizontal, insetLG)
@@ -248,7 +248,7 @@ struct AWCNativeSelect: View {
         _ = field.setFocus()
         #endif
     }
-    /// iOS: the UIKit responder follows after the md-menu open motion (6-6 031/032, KNOWN-CAUSES row 28: a cold
+    /// iOS: the UIKit responder follows after the awc-menu open motion (6-6 031/032, KNOWN-CAUSES row 28: a cold
     /// becomeFirstResponder inside the 150 ms open left the surface without frames). Reduce Motion: next main turn.
     /// Skipped when the first responder changed meanwhile (another field, or the close already focused the field).
     private func releaseFocus() {
@@ -296,7 +296,7 @@ struct AWCNativeSelect: View {
         guard !disabled, !value.isEmpty else { return }
         set("value", ""); emit("mdChange", .string("")); _ = field.setFocus()
     }
-    /// md-select `handleKeyDown` for keys in the trigger (keys inside the menu belong to the menu).
+    /// awc-select `handleKeyDown` for keys in the trigger (keys inside the menu belong to the menu).
     private func fieldKey(_ key: String, _ composing: Bool) -> Bool {
         guard !disabled, !composing else { return false }
         if !open && ["ArrowDown", "Enter", " "].contains(key) { rt.openedByKey = true; set("open", true); syncMenu(true); return true }
@@ -369,7 +369,7 @@ struct AWCSelectSearchField: View {
     }
 }
 
-/// Space in the focused read-only trigger: md-select's host keydown listener opens the listbox (the read-only input's text
+/// Space in the focused read-only trigger: awc-select's host keydown listener opens the listbox (the read-only input's text
 /// system never reports the key to the field's hooks on macOS).
 #if canImport(AppKit)
 struct AWCSelectSpaceKey: NSViewRepresentable {

@@ -2,7 +2,7 @@ import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 import { PROPERTY_TYPE, validPropertyValue } from './chart-appearance.js';
 import { parseCornerShape, cornerShapeNativeValue } from './corner-shape.js';
 
-// md-navigation-rail / md-navigation-rail-tab in the Laboratory: the rail's nineteen hooks (--md-navigation-rail-*, the
+// awc-navigation-rail / awc-navigation-rail-tab in the Laboratory: the rail's nineteen hooks (--md-navigation-rail-*, the
 // stylesheet and CEM) and the destination's eighteen
 // (--md-navigation-rail-tab-*), which descendant destinations inherit; retained updates of every source property; the
 // methods (expand / collapse / toggle / focusTab on the rail, clearSubmenuSelection on a destination) through
@@ -68,11 +68,11 @@ export const NAVIGATION_RAIL_TAB_PROPERTY_TYPES = Object.freeze({
 });
 export const NAVIGATION_RAIL_UPDATE_PROPERTIES = Object.freeze(Object.keys(NAVIGATION_RAIL_PROPERTY_TYPES));
 export const NAVIGATION_RAIL_TAB_UPDATE_PROPERTIES = Object.freeze(Object.keys(NAVIGATION_RAIL_TAB_PROPERTY_TYPES));
-export const RAIL_TAGS = Object.freeze(['md-navigation-rail', 'md-navigation-rail-tab']);
-export const validRailUpdate = (tag, key, value) => validPropertyValue((tag === 'md-navigation-rail' ? NAVIGATION_RAIL_PROPERTY_TYPES : NAVIGATION_RAIL_TAB_PROPERTY_TYPES)[key], value);
+export const RAIL_TAGS = Object.freeze(['awc-navigation-rail', 'awc-navigation-rail-tab']);
+export const validRailUpdate = (tag, key, value) => validPropertyValue((tag === 'awc-navigation-rail' ? NAVIGATION_RAIL_PROPERTY_TYPES : NAVIGATION_RAIL_TAB_PROPERTY_TYPES)[key], value);
 
 // ---- methods (AWCNavigationRailController): no results (the Web methods resolve void) ----
-export const RAIL_METHODS = Object.freeze({ 'md-navigation-rail': ['expand', 'collapse', 'toggle', 'focusTab'], 'md-navigation-rail-tab': ['clearSubmenuSelection'] });
+export const RAIL_METHODS = Object.freeze({ 'awc-navigation-rail': ['expand', 'collapse', 'toggle', 'focusTab'], 'awc-navigation-rail-tab': ['clearSubmenuSelection'] });
 export const nativeRailMethod = (tag, method) => Boolean(RAIL_METHODS[tag]?.includes(method));
 export function railMethodArguments(method, args) {
   const fail = message => { throw Object.assign(new Error(message), { code: 'INVALID_METHOD' }); };
@@ -81,7 +81,7 @@ export function railMethodArguments(method, args) {
   return [];
 }
 
-// ---- typed native part appearances (the shared md-list / md-accordion vocabulary) ----
+// ---- typed native part appearances (the shared awc-list / awc-accordion vocabulary) ----
 export const NAVIGATION_RAIL_PARTS = Object.freeze(['scrim', 'container', 'logo', 'logo-contracted', 'logo-expanded', 'toggle', 'header', 'fab', 'destinations', 'overflow',
   'overflow-trigger', 'footer', 'footer-profile', 'footer-leading', 'footer-content']);
 export const NAVIGATION_RAIL_TAB_PARTS = Object.freeze(['indicator', 'label', 'icon-wrapper', 'icon', 'state-layer', 'caret', 'anchor']);
@@ -108,7 +108,7 @@ const tabPartValues = {
   caret: { color: '#C62828' }, anchor: { color: '#1B5E20' },
 };
 const ORDER = ['color', 'backgroundColor', 'borderColor', 'borderWidth', 'cornerShape', 'padding', 'margin', 'width', 'height', 'minHeight', 'opacity', 'gap', 'fontSize', 'lineHeight', 'fontWeight', 'letterSpacing'];
-export const railPartValuesFor = (tag, name) => (tag === 'md-navigation-rail' ? railPartValues : tabPartValues)[name] ?? { backgroundColor: '#F3EDF7' };
+export const railPartValuesFor = (tag, name) => (tag === 'awc-navigation-rail' ? railPartValues : tabPartValues)[name] ?? { backgroundColor: '#F3EDF7' };
 export function railPartFields(tag, name, platform, literal) {
   const values = railPartValuesFor(tag, name), sep = platform === 'swift' ? ': ' : ' = ';
   const num = v => platform === 'android' ? (Number.isInteger(v) ? `${v}.0` : String(v)) : String(v);

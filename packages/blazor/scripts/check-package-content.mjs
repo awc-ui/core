@@ -431,7 +431,7 @@ export function assemblyFindings(packageName, entry, assembly, friends = allowed
   return findings;
 }
 
-const requiredCoreEntries = ['md-button', 'md-checkbox', 'md-select', 'md-select-option', 'md-text-field'];
+const requiredCoreEntries = ['awc-button', 'awc-checkbox', 'awc-select', 'awc-select-option', 'awc-text-field'];
 const coreDefinitionKey = '@awc-ui/core:definition-version:v1';
 
 function isMember(node, owner, member) {
@@ -485,8 +485,8 @@ function coreDefinitionFindings(file, version, entries) {
   const findings = [];
   const required = allowsArchivedComponentSet(version)
     ? requiredCoreEntries
-    : [...requiredCoreEntries, 'md-fab', 'md-icon-button', 'md-split-button', 'md-button-group',
-      'md-segmented-button-set', 'md-segmented-button', 'md-chip', 'md-avatar', 'md-badge', 'md-divider', 'md-loading-indicator', 'md-meter', 'md-progress-indicator', 'md-ripple', 'md-skeleton', 'md-status-dot', 'md-autocomplete', 'md-search', 'md-otp-field', 'md-rating', 'md-number-field', 'md-slider', 'md-switch', 'md-multi-select', 'md-date-picker', 'md-radio', 'md-time-picker', 'md-color-picker', 'md-transfer-list', 'md-card', 'md-toolbar', 'md-app-bar', 'md-accordion', 'md-accordion-item', 'md-list', 'md-list-item', 'md-tabs', 'md-tab', 'md-stepper', 'md-breadcrumbs', 'md-breadcrumb-item', 'md-navigation-bar', 'md-navigation-tab', 'md-navigation-rail', 'md-navigation-rail-tab', 'md-menu', 'md-menu-item', 'md-menu-item-group', 'md-sub-menu-item', 'md-fab-menu', 'md-fab-menu-item', 'md-snackbar', 'md-sparkline', 'md-tooltip', 'md-step', 'md-table', 'md-table-head', 'md-table-body', 'md-table-foot', 'md-table-row', 'md-table-cell', 'md-table-container', 'md-table-sort-label', 'md-table-expand-toggle', 'md-table-pagination', 'md-table-toolbar', 'md-dialog', 'md-bottom-sheet', 'md-side-sheet', 'md-area-chart', 'md-bar-chart', 'md-line-chart', 'md-pie-chart', 'md-tab-panel', 'md-tab-panels', 'md-organization-chart'];
+    : [...requiredCoreEntries, 'awc-fab', 'awc-icon-button', 'awc-split-button', 'awc-button-group',
+      'awc-segmented-button-set', 'awc-segmented-button', 'awc-chip', 'awc-avatar', 'awc-badge', 'awc-divider', 'awc-loading-indicator', 'awc-meter', 'awc-progress-indicator', 'awc-ripple', 'awc-skeleton', 'awc-status-dot', 'awc-autocomplete', 'awc-search', 'awc-otp-field', 'awc-rating', 'awc-number-field', 'awc-slider', 'awc-switch', 'awc-multi-select', 'awc-date-picker', 'awc-radio', 'awc-time-picker', 'awc-color-picker', 'awc-transfer-list', 'awc-card', 'awc-toolbar', 'awc-app-bar', 'awc-accordion', 'awc-accordion-item', 'awc-list', 'awc-list-item', 'awc-tabs', 'awc-tab', 'awc-stepper', 'awc-breadcrumbs', 'awc-breadcrumb-item', 'awc-navigation-bar', 'awc-navigation-tab', 'awc-navigation-rail', 'awc-navigation-rail-tab', 'awc-menu', 'awc-menu-item', 'awc-menu-item-group', 'awc-sub-menu-item', 'awc-fab-menu', 'awc-fab-menu-item', 'awc-snackbar', 'awc-sparkline', 'awc-tooltip', 'awc-step', 'awc-table', 'awc-table-head', 'awc-table-body', 'awc-table-foot', 'awc-table-row', 'awc-table-cell', 'awc-table-container', 'awc-table-sort-label', 'awc-table-expand-toggle', 'awc-table-pagination', 'awc-table-toolbar', 'awc-dialog', 'awc-bottom-sheet', 'awc-side-sheet', 'awc-area-chart', 'awc-bar-chart', 'awc-line-chart', 'awc-pie-chart', 'awc-tab-panel', 'awc-tab-panels', 'awc-organization-chart'];
   for (const tag of required) {
     if (!chunks.has(`${directory}${tag}.js`)) {
       findings.push(`package ${file}: Core component entry ${tag}.js is missing; ${coreFix} and pack again`);
@@ -500,7 +500,7 @@ function coreDefinitionFindings(file, version, entries) {
     }
   }
   for (const entry of chunks.keys()) {
-    if (!/^md-[\w-]+\.js$/.test(entry.slice(directory.length))) continue;
+    if (!/^awc-[\w-]+\.js$/.test(entry.slice(directory.length))) continue;
     const visited = new Set();
     const pending = [entry];
     const versions = new Set();

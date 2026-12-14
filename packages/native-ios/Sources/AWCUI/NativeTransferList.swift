@@ -1,8 +1,8 @@
 import SwiftUI
 
-// md-transfer-list SwiftUI renderer: two columns (header with the select-all md-checkbox, title and count pill; the
-// md-text-field search; the listbox of option rows with a decorative md-checkbox, label and description, or the empty
-// state) around the four md-icon-button movers; the ≤ 640 px stacked layout with rotated movers; RTL mirrored movers;
+// awc-transfer-list SwiftUI renderer: two columns (header with the select-all awc-checkbox, title and count pill; the
+// awc-text-field search; the listbox of option rows with a decorative awc-checkbox, label and description, or the empty
+// state) around the four awc-icon-button movers; the ≤ 640 px stacked layout with rotated movers; RTL mirrored movers;
 // density; the twenty hooks; row hover/checked/focus layers (100 ms); the source's check and move rules and events.
 
 private struct AWCTransferListViewportKey: EnvironmentKey { static let defaultValue: CGFloat? = nil }
@@ -97,7 +97,7 @@ public extension EnvironmentValues {
     var awcTransferListInspector: ((AWCTransferListProbe) -> Void)? { get { self[AWCTransferListInspectorKey.self] } set { self[AWCTransferListInspectorKey.self] = newValue } }
 }
 
-/// Native counterparts of md-transfer-list's methods (`moveSelectedRight`, `moveSelectedLeft`): the movers' moves with their
+/// Native counterparts of awc-transfer-list's methods (`moveSelectedRight`, `moveSelectedLeft`): the movers' moves with their
 /// events; nothing when disabled or when no visible, enabled item is checked. A controller addresses one list (by node id).
 public final class AWCTransferListController {
     var mover: ((Bool) -> Void)?
@@ -117,7 +117,7 @@ private struct AWCTransferListControllerModifier: ViewModifier {
     func body(content: Content) -> some View { var c = inherited; c[id] = controller; return content.environment(\.awcTransferListControllers, c) }
 }
 public extension View {
-    /// Attach a controller to the md-transfer-list with node id `id` rendered inside this view.
+    /// Attach a controller to the awc-transfer-list with node id `id` rendered inside this view.
     func awcTransferListController(_ controller: AWCTransferListController, for id: String) -> some View { modifier(AWCTransferListControllerModifier(id: id, controller: controller)) }
 }
 
@@ -324,7 +324,7 @@ struct AWCNativeTransferList: View {
             var text = AttributedString(s("emptyText", "No items")); text.accessibilitySpeechAnnouncementPriority = .low
             AccessibilityNotification.Announcement(text).post()
         }
-        .awcInspect(nodeID: nodeID, name: "md-transfer-list")
+        .awcInspect(nodeID: nodeID, name: "awc-transfer-list")
     }
 
     // MARK: column
@@ -351,7 +351,7 @@ struct AWCNativeTransferList: View {
         let ink = color(appearance.headerTextColor, "on-surface", "#1C1B1F")
         HStack(alignment: .center, spacing: m.gapMd) {
             if b("showSelectAll", true) {
-                renderChild(AWCNode(id: nodeID + "-all-" + (target ? "t" : "s"), tag: "md-checkbox", properties: [
+                renderChild(AWCNode(id: nodeID + "-all-" + (target ? "t" : "s"), tag: "awc-checkbox", properties: [
                     "checked": .bool(st.all), "indeterminate": .bool(st.some), "disabled": .bool(disabled || st.total == 0), "density": .number(density),
                     "aria-label": .string(s("selectAllLabel", "Select all {title}").replacingOccurrences(of: "{title}", with: title))]), { event in
                     guard event.name == "mdChange" else { return }
@@ -383,7 +383,7 @@ struct AWCNativeTransferList: View {
     @ViewBuilder private func search(_ target: Bool) -> some View {
         let m = self.m, query = target ? state.targetQuery : state.sourceQuery, icon = s("searchIcon", "search")
         let children: [AWCNode] = icon.isEmpty ? [] : [AWCNode.symbol(icon, slot: "leading-icon")]
-        renderChild(AWCNode(id: nodeID + "-search-" + (target ? "t" : "s"), tag: "md-text-field", properties: [
+        renderChild(AWCNode(id: nodeID + "-search-" + (target ? "t" : "s"), tag: "awc-text-field", properties: [
             "variant": "outlined", "density": .number(density), "label": .string(target ? s("targetSearchPlaceholder", "Search chosen") : s("sourceSearchPlaceholder", "Search choices")),
             "value": .string(query), "clearable": "internal", "disabled": .bool(disabled)], children: children), { event in
             guard event.name == "mdInput" else { return }
@@ -444,7 +444,7 @@ struct AWCNativeTransferList: View {
         // `::part(item) { background-color }` replaces the state layers (the outer tree's declaration wins over the hover / checked / focus rules).
         let bg = parts.item.backgroundColor.map(AWCTransferListPartStyle.premultiplied) ?? background(id, tint: tint, layer: layer), corner = parts.item.shape ?? 8
         HStack(spacing: m.itemGap) {
-            renderChild(AWCNode(id: nodeID + "-check-" + id, tag: "md-checkbox", properties: ["checked": .bool(isChecked), "disabled": .bool(off), "density": .number(density), "inert": true, "aria-hidden": "true"]), nil)
+            renderChild(AWCNode(id: nodeID + "-check-" + id, tag: "awc-checkbox", properties: ["checked": .bool(isChecked), "disabled": .bool(off), "density": .number(density), "inert": true, "aria-hidden": "true"]), nil)
                 .allowsHitTesting(false).accessibilityHidden(true).awcNativeInert(true)   // `inert`: no focus, presses go to the row
             VStack(alignment: .leading, spacing: 0) {
                 Text(item.label).font(AWCNativeFonts.label(size: m.labelSize, regular: true)).foregroundStyle(color(nil, "on-surface", "#1C1B1F"))
@@ -457,7 +457,7 @@ struct AWCNativeTransferList: View {
         }
         .padding(.top, m.itemPad.top).padding(.bottom, m.itemPad.bottom).padding(.leading, rtl ? m.itemPad.right : m.itemPad.left).padding(.trailing, rtl ? m.itemPad.left : m.itemPad.right)
         .awcInspect(nodeID: nodeID, part: "item-" + id, name: "item") { _ in ["checked": .bool(isChecked), "layer": .number(layer)] }
-        // The row's state layer, then its md-ripple wave, both under the (positioned) md-checkbox and the labels, as in the source.
+        // The row's state layer, then its awc-ripple wave, both under the (positioned) awc-checkbox and the labels, as in the source.
         .background {
             ZStack {
                 RoundedRectangle(cornerRadius: corner).fill(Color(.sRGB, red: bg[0] / max(bg[3], 1e-9), green: bg[1] / max(bg[3], 1e-9), blue: bg[2] / max(bg[3], 1e-9), opacity: bg[3]))
@@ -508,7 +508,7 @@ struct AWCNativeTransferList: View {
         layout {
             // Keyed by slot, as the source's unkeyed buttons re-render in place (focus stays on the slot when the set changes).
             ForEach(Array(shown.enumerated()), id: \.offset) { _, mover in
-                renderChild(AWCNode(id: nodeID + "-move-" + mover.0, tag: "md-icon-button", properties: [
+                renderChild(AWCNode(id: nodeID + "-move-" + mover.0, tag: "awc-icon-button", properties: [
                     "variant": .string(mover.3), "icon": .string(mover.1), "disabled": .bool(mover.4), "aria-label": .string(mover.2), "density": .number(density),
                     "_retainFocus": true]), { event in
                     guard event.name == "mdClick" else { return }
@@ -630,7 +630,7 @@ private extension String {
 }
 
 extension AWCNativeView {
-    /// Production dispatch of md-transfer-list (AWCNativeView): the dedicated renderer above.
+    /// Production dispatch of awc-transfer-list (AWCNativeView): the dedicated renderer above.
     @ViewBuilder var nativeTransferList: some View {
         AWCNativeTransferList(nodeID: node.id, properties: local, theme: theme,
                               density: AWCNativeDensity.resolve(local["density"]?.number, inherited: inheritedDensity),

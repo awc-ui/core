@@ -4,10 +4,10 @@ import { engines, scenario } from './scenario.mjs';
 // Real private Core SSR plus a failed published component entry. A failed
 // catalog asset must not erase the first display or block the Blazor app.
 for (const fixture of [
-  { path: '/catalog-prerender/md-badge-experimental', tag: 'md-badge', text: '98',
+  { path: '/catalog-prerender/md-badge-experimental', tag: 'awc-badge', text: '98',
     pendingPolicy: 'readable',
     action: 'Inbox, 98 unread', model: 'inbox-activations', result: '1' },
-  { path: '/catalog-prerender/md-chip-experimental', tag: 'md-chip', text: 'Archived',
+  { path: '/catalog-prerender/md-chip-experimental', tag: 'awc-chip', text: 'Archived',
     pendingPolicy: 'inert',
     action: 'Reverse recipients', model: 'recipients', result: 'Grace, Ada' },
 ]) {
@@ -43,7 +43,7 @@ for (const fixture of [
       await expect(shell.getByRole('alert')).toHaveCount(0);
       await expect(host).not.toHaveAttribute('inert');
       await expect(host.getByText(fixture.text, { exact: true })).toBeVisible();
-      if (fixture.tag === 'md-badge') {
+      if (fixture.tag === 'awc-badge') {
         await page.getByRole('button', { name: 'Add unread', exact: true }).click();
         await expect(host.getByText('99', { exact: true })).toBeVisible();
       } else {

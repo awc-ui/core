@@ -6,8 +6,8 @@ import kotlin.math.max
 import kotlin.math.min
 
 /**
- * md-slider's exported shadow parts (`md-slider::part(<name>)`), typed as [AWCAccordionPartAppearance] (as md-list /
- * md-accordion) and applied with the source's CSS semantics per part — see `AWCSliderPart` in SliderRatingParts.swift:
+ * awc-slider's exported shadow parts (`awc-slider::part(<name>)`), typed as [AWCAccordionPartAppearance] (as awc-list /
+ * awc-accordion) and applied with the source's CSS semantics per part — see `AWCSliderPart` in SliderRatingParts.swift:
  * track (corner shape), track-active / track-inactive (background, corner shape, block size from the track's start edge),
  * thumb-knob (background, size around the thumb centre), value-indicator (background, colour, font, padding, corner shape),
  * inset (colour), surface (opacity); state-layer is hidden by the source in every state.
@@ -73,9 +73,9 @@ object SliderParts {
 }
 
 /**
- * md-rating's exported shadow parts, applied through the values they override (see `AWCRatingPart` in
+ * awc-rating's exported shadow parts, applied through the values they override (see `AWCRatingPart` in
  * SliderRatingParts.swift): items (gap), item (width / height = the item box; the glyph keeps the item size), icon-filled / icon-empty (colour), state-layer
- * (background colour), value-label (colour, font size / weight / line height, letter spacing), ripple (md-ripple's surface).
+ * (background colour), value-label (colour, font size / weight / line height, letter spacing), ripple (awc-ripple's surface).
  */
 enum class AWCRatingPart(val source: String) {
     Items("items"), Item("item"), IconFilled("icon-filled"), IconEmpty("icon-empty"), StateLayer("state-layer"), Ripple("ripple"), ValueLabel("value-label");

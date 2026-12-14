@@ -63,7 +63,7 @@ export function enhanceExchange(root = document) {
   const note = noteTemplate?.content.firstElementChild?.cloneNode(true);
 
   const historyPanel = root.querySelector('[data-history-panel]');
-  const historyChart = historyPanel?.querySelector('md-line-chart');
+  const historyChart = historyPanel?.querySelector('awc-line-chart');
   const historySub = historyPanel?.querySelector('.panel__sub');
   const historyChange = historyPanel?.querySelector('.panel__head bdi');
 
@@ -78,10 +78,10 @@ export function enhanceExchange(root = document) {
    */
   const optionPool = (select, template) => {
     const pool = new Map();
-    for (const option of select.querySelectorAll('md-select-option')) {
+    for (const option of select.querySelectorAll('awc-select-option')) {
       pool.set(option.getAttribute('value'), option);
     }
-    for (const option of template?.content.querySelectorAll('md-select-option') ?? []) {
+    for (const option of template?.content.querySelectorAll('awc-select-option') ?? []) {
       pool.set(option.getAttribute('value'), option);
     }
     return pool;
@@ -222,7 +222,7 @@ export function enhanceExchange(root = document) {
   /* Both events: `mdInput` for typing and `mdChange` for a commit (blur, the
      steppers, the wheel). Listening to only one leaves either the live quote or
      the steppers dead. The detail is `{ value, formattedValue, reason }` and
-     `value` is ALREADY A NUMBER — md-number-field parses it, and `null` is
+     `value` is ALREADY A NUMBER — awc-number-field parses it, and `null` is
      empty, which is not the same as the 0 a reader can type. */
   amountField.addEventListener('mdInput', (event) => {
     state.amount = event.detail?.value ?? null;

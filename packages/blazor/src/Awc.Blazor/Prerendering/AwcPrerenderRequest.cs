@@ -19,7 +19,7 @@ public abstract record AwcPrerenderRequest
     {
     }
 
-    /// <summary>The Core element's tag, for example <c>md-text-field</c>.</summary>
+    /// <summary>The Core element's tag, for example <c>awc-text-field</c>.</summary>
     public abstract string Tag { get; }
 
     /// <summary>
@@ -59,7 +59,7 @@ public abstract record AwcPrerenderRequest
     }
 
     /// <summary>Names the type and the tag only, never a member value (NFR-6).</summary>
-    /// <returns>For example <c>MdTextFieldPrerenderRequest { Tag = md-text-field }</c>.</returns>
+    /// <returns>For example <c>MdTextFieldPrerenderRequest { Tag = awc-text-field }</c>.</returns>
     public sealed override string ToString() => $"{GetType().Name} {{ Tag = {Tag} }}";
 }
 
@@ -94,6 +94,6 @@ public sealed record AwcPrerenderChild(string Key, AwcPrerenderRequest Data)
     }
 
     /// <summary>Names the type and the child's request only, never the key (NFR-6).</summary>
-    /// <returns>For example <c>AwcPrerenderChild { Data = MdTabPrerenderRequest { Tag = md-tab } }</c>.</returns>
+    /// <returns>For example <c>AwcPrerenderChild { Data = MdTabPrerenderRequest { Tag = awc-tab } }</c>.</returns>
     public override string ToString() => $"{nameof(AwcPrerenderChild)} {{ Data = {Data} }}";
 }

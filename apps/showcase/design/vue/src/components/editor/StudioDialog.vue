@@ -17,7 +17,7 @@ const close = (event: CustomEvent) => {
 };
 </script>
 <template>
-  <md-dialog
+  <awc-dialog
     :locale="t.locale"
     v-if="open"
     class="studio-dialog"
@@ -30,5 +30,5 @@ const close = (event: CustomEvent) => {
     ><div class="studio-dialog__content"><slot /></div>
     <div v-if="$slots.actions" slot="actions" class="studio-dialog__actions">
       <slot name="actions" /></div
-  ></md-dialog>
+  ></awc-dialog>
 </template>

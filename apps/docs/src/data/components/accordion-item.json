@@ -1,9 +1,9 @@
 {
-  "tag": "md-accordion-item",
+  "tag": "awc-accordion-item",
   "title": "Accordion Item",
   "slug": "accordion-item",
   "category": "Containment",
-  "subComponentOf": "md-accordion",
+  "subComponentOf": "awc-accordion",
   "storyId": null,
   "props": [
     {
@@ -290,8 +290,8 @@
     }
   ],
   "dependencies": [
-    "md-accordion",
-    "md-ripple"
+    "awc-accordion",
+    "awc-ripple"
   ],
   "dataTypes": [],
   "callableProps": [],

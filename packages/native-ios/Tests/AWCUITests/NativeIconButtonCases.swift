@@ -36,8 +36,8 @@ enum NativeIconButtonCases {
             let disabled = AWCNativeIconButtonPalette(variant: variant, toggle: toggle, selected: selected, disabled: true)
             check(disabled.icon == "on-surface" && disabled.allowsCustomContainer == ["standard","outlined"].contains(variant) && !disabled.allowsCustomOutline, "\(variant) disabled cascade ignores custom ink/outline and only filled/tonal custom background")
         } } }
-        var node = AWCNode(id: "icon", tag: "md-icon-button", properties: ["icon":"favorite", "selectedIcon":"close", "toggle":true])
-        node.children = [.text(" \n "), .init(id:"badge", tag:"md-badge", properties:["value":"5"])]
+        var node = AWCNode(id: "icon", tag: "awc-icon-button", properties: ["icon":"favorite", "selectedIcon":"close", "toggle":true])
+        node.children = [.text(" \n "), .init(id:"badge", tag:"awc-badge", properties:["value":"5"])]
         var slots = AWCNativeIconButtonSlots(node: node, properties: node.properties)
         check(slots.fallback == "favorite" && slots.hasBadge && !slots.selectedLayer, "Whitespace and badge do not suppress the glyph")
         node.children.append(.symbol("add")); slots = .init(node: node, properties: node.properties)
@@ -59,7 +59,7 @@ enum NativeIconButtonCases {
         check(explicitEmpty.children(inSlot: "").first?.tag == "#slot-text", "Preview text creates the same meaningful wrapper as Web span")
         var trace: [String] = [], events: [AWCEvent] = [], routedTarget = ""
         let router = AWCURLRouter { request in trace.append("navigate"); routedTarget = request.target; return true }
-        node = AWCNode(id:"action", tag:"md-icon-button", properties:["href":"https://example.com", "target":"details", "toggle":true, "selected":false, "value":"ignored"])
+        node = AWCNode(id:"action", tag:"awc-icon-button", properties:["href":"https://example.com", "target":"details", "toggle":true, "selected":false, "value":"ignored"])
         let source = AWCActivationMetadata(kind: .nativeControl, source: .keyboard)
         let result = AWCIconButtonAction.perform(node: node, router: router, targetListeners: [.init { context in trace.append("event"); context.preventDefault() }], activation: source, observe: { events.append($0) }, commitSelected: { trace.append("selected:\($0)") })
         check(result == .navigated && routedTarget == "details" && trace == ["navigate", "selected:true", "event"], "Navigation then toggle then event; cancel cannot undo committed actions")

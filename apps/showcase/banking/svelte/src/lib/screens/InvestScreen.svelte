@@ -95,7 +95,7 @@
     <Panel title={$t('banking.panel.performance')} subtitle={$t('banking.hint.portfolioSeries')}>
       {#if curve.length > 0}
         <Chart
-          tag="md-area-chart"
+          tag="awc-area-chart"
           class="chart-md"
           series={[{ id: 'value', label: $t('banking.kpi.portfolio'), data: curve.map((p) => p.valueEur) }]}
           xAxis={{ data: curve.map((p) => $t.formatDate(p.date, 'short')), scale: 'category' }}
@@ -109,7 +109,7 @@
 
     <Panel title={$t('banking.panel.allocation')}>
       <Chart
-        tag="md-pie-chart"
+        tag="awc-pie-chart"
         class="chart-md"
         data={ring.map((slice) => ({ id: slice.id, label: slice.labelKey, value: slice.value }))}
         valueFormatter={(v) => $t.formatCurrency(v ?? 0, { notation: 'compact' })}
@@ -128,18 +128,18 @@
 
   <Panel title={$t('banking.panel.tradeTicket')}>
     <div class="stack form-stack">
-      <md-select label={$t('banking.table.name')} value={instrumentId} on:mdChange={onPick}>
+      <awc-select label={$t('banking.table.name')} value={instrumentId} on:mdChange={onPick}>
         {#each holdings as h (h.instrument.id)}
-          <md-select-option
+          <awc-select-option
             value={h.instrument.id}
             label={`${h.instrument.ticker} — ${h.instrument.name}`}
-          ></md-select-option>
+          ></awc-select-option>
         {/each}
-      </md-select>
+      </awc-select>
 
       <!-- No `format-options`: a quantity is a bare count of units, and a
            crypto holding is fractional to four places. -->
-      <md-number-field
+      <awc-number-field
         label={$t('banking.table.quantity')}
         value={quantity}
         min={0}
@@ -149,7 +149,7 @@
         locale={$state.locale}
         on:mdInput={onQuantityInput}
         on:mdChange={onQuantityChange}
-      ></md-number-field>
+      ></awc-number-field>
 
       {#if estimate}
         <div class="stack">
@@ -169,24 +169,24 @@
       {/if}
 
       <div class="row">
-        <md-tooltip text={reason ?? ''} disabled={reason === null || undefined}>
-          <md-button
+        <awc-tooltip text={reason ?? ''} disabled={reason === null || undefined}>
+          <awc-button
             variant="filled"
             icon="trending_up"
             soft-disabled={reason !== null || placed || undefined}
             on:click={() => (placed = true)}
           >
             {$t('banking.action.buy')}
-          </md-button>
-        </md-tooltip>
-        <md-button
+          </awc-button>
+        </awc-tooltip>
+        <awc-button
           variant="tonal"
           icon="trending_down"
           soft-disabled={reason !== null || placed || undefined}
           on:click={() => (placed = true)}
         >
           {$t('banking.action.sell')}
-        </md-button>
+        </awc-button>
         {#if placed}<span class="muted">{$t('banking.msg.tradePlaced')}</span>{/if}
       </div>
     </div>
@@ -203,9 +203,9 @@
         grid sideways on a 390px screen is not reading a portfolio — and value,
         P/L and weight are exactly the columns that end up off-screen.
       -->
-      <md-list label={$t('banking.panel.holdings')} interaction-mode="navigation" list-style="segmented">
+      <awc-list label={$t('banking.panel.holdings')} interaction-mode="navigation" list-style="segmented">
         {#each holdings as h (h.instrument.id)}
-          <md-list-item
+          <awc-list-item
             type="link"
             href={withBase(route.instrument(h.instrument.id))}
             headline={h.instrument.name}
@@ -213,61 +213,61 @@
             supporting-text={`${$t(h.instrument.kindKey)} · ${$t.formatPercent(h.allocation, { maximumFractionDigits: 1 })}`}
             lines="3"
           >
-            <span slot="leading"><md-avatar initials={h.instrument.initials} size="small"></md-avatar></span>
+            <span slot="leading"><awc-avatar initials={h.instrument.initials} size="small"></awc-avatar></span>
             <span slot="trailing" class="account-row__figures">
               <Money value={h.marketValueEur} />
               <Signed value={h.unrealisedPlPct} kind="percent" />
             </span>
-          </md-list-item>
+          </awc-list-item>
         {/each}
-      </md-list>
+      </awc-list>
     {:else}
-      <md-table-container variant="outlined" class="table-host">
-        <md-table
+      <awc-table-container variant="outlined" class="table-host">
+        <awc-table
           label={$t('banking.panel.holdings')}
           column-template={layout.columns}
           min-width={layout.minWidth}
           keep-height="false"
           striped
         >
-          <md-table-head>
-            <md-table-row rowgroup="head">
-              <md-table-cell head scope="col">{$t('banking.table.ticker')}</md-table-cell>
-              <md-table-cell head scope="col">{$t('banking.table.name')}</md-table-cell>
-              <md-table-cell head scope="col">{$t('banking.table.kind')}</md-table-cell>
-              <md-table-cell head scope="col" numeric>{$t('banking.table.quantity')}</md-table-cell>
-              <md-table-cell head scope="col" numeric>{$t('banking.table.price')}</md-table-cell>
-              <md-table-cell head scope="col" numeric>{$t('banking.table.value')}</md-table-cell>
-              <md-table-cell head scope="col" numeric>{$t('banking.table.pl')}</md-table-cell>
-              <md-table-cell head scope="col" numeric>{$t('banking.table.plPct')}</md-table-cell>
-              <md-table-cell head scope="col" numeric>{$t('banking.table.allocation')}</md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body>
+          <awc-table-head>
+            <awc-table-row rowgroup="head">
+              <awc-table-cell head scope="col">{$t('banking.table.ticker')}</awc-table-cell>
+              <awc-table-cell head scope="col">{$t('banking.table.name')}</awc-table-cell>
+              <awc-table-cell head scope="col">{$t('banking.table.kind')}</awc-table-cell>
+              <awc-table-cell head scope="col" numeric>{$t('banking.table.quantity')}</awc-table-cell>
+              <awc-table-cell head scope="col" numeric>{$t('banking.table.price')}</awc-table-cell>
+              <awc-table-cell head scope="col" numeric>{$t('banking.table.value')}</awc-table-cell>
+              <awc-table-cell head scope="col" numeric>{$t('banking.table.pl')}</awc-table-cell>
+              <awc-table-cell head scope="col" numeric>{$t('banking.table.plPct')}</awc-table-cell>
+              <awc-table-cell head scope="col" numeric>{$t('banking.table.allocation')}</awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body>
             {#each holdings as h (h.instrument.id)}
-              <md-table-row value={h.instrument.id}>
-                <md-table-cell>
+              <awc-table-row value={h.instrument.id}>
+                <awc-table-cell>
                   <Drill href={route.instrument(h.instrument.id)}>
                     <span class="strong">{h.instrument.ticker}</span>
                   </Drill>
-                </md-table-cell>
-                <md-table-cell>{h.instrument.name}</md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>{h.instrument.name}</awc-table-cell>
+                <awc-table-cell>
                   <StateChip labelKey={h.instrument.kindKey} color={instrumentKindColor[h.instrument.kind]} />
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   <Num value={h.quantity} digits={h.instrument.kind === 'crypto' ? 4 : 2} />
-                </md-table-cell>
-                <md-table-cell numeric><Money value={h.instrument.priceEur} /></md-table-cell>
-                <md-table-cell numeric><Money value={h.marketValueEur} compact /></md-table-cell>
-                <md-table-cell numeric><Signed value={h.unrealisedPlEur} compact /></md-table-cell>
-                <md-table-cell numeric><Signed value={h.unrealisedPlPct} kind="percent" /></md-table-cell>
-                <md-table-cell numeric><Percent value={h.allocation} digits={1} /></md-table-cell>
-              </md-table-row>
+                </awc-table-cell>
+                <awc-table-cell numeric><Money value={h.instrument.priceEur} /></awc-table-cell>
+                <awc-table-cell numeric><Money value={h.marketValueEur} compact /></awc-table-cell>
+                <awc-table-cell numeric><Signed value={h.unrealisedPlEur} compact /></awc-table-cell>
+                <awc-table-cell numeric><Signed value={h.unrealisedPlPct} kind="percent" /></awc-table-cell>
+                <awc-table-cell numeric><Percent value={h.allocation} digits={1} /></awc-table-cell>
+              </awc-table-row>
             {/each}
-          </md-table-body>
-        </md-table>
-      </md-table-container>
+          </awc-table-body>
+        </awc-table>
+      </awc-table-container>
     {/if}
   </Panel>
 
@@ -277,9 +277,9 @@
       {#if watchlist.length === 0}
         <EmptyState message={$t('banking.empty.watchlist')} />
       {:else}
-        <md-list label={$t('banking.panel.watchlist')} interaction-mode="navigation" list-style="segmented">
+        <awc-list label={$t('banking.panel.watchlist')} interaction-mode="navigation" list-style="segmented">
           {#each watchlist as instrument (instrument.id)}
-            <md-list-item
+            <awc-list-item
               type="link"
               href={withBase(route.instrument(instrument.id))}
               headline={instrument.name}
@@ -287,14 +287,14 @@
               supporting-text={$t(instrument.kindKey)}
               lines="3"
             >
-              <span slot="leading"><md-avatar initials={instrument.initials} size="small"></md-avatar></span>
+              <span slot="leading"><awc-avatar initials={instrument.initials} size="small"></awc-avatar></span>
               <span slot="trailing" class="account-row__figures">
                 <Money value={instrument.priceEur} />
                 <Signed value={instrument.dayChangePct} kind="percent" />
               </span>
-            </md-list-item>
+            </awc-list-item>
           {/each}
-        </md-list>
+        </awc-list>
       {/if}
     </Panel>
 
@@ -303,9 +303,9 @@
       {#if trades.length === 0}
         <EmptyState message={$t('banking.empty.trades')} />
       {:else}
-        <md-list label={$t('banking.panel.tradeHistory')} interaction-mode="multi-action" list-style="segmented">
+        <awc-list label={$t('banking.panel.tradeHistory')} interaction-mode="multi-action" list-style="segmented">
           {#each trades as trade (trade.id)}
-            <md-list-item
+            <awc-list-item
               headline={trade.instrumentId}
               overline={$t.formatDate(trade.date, 'medium')}
               supporting-text={`${$t(trade.sideKey)} · ${$t(trade.statusKey)}`}
@@ -316,9 +316,9 @@
                 <StateChip labelKey={trade.statusKey} color={tradeStatusColor[trade.status]} />
                 <Money value={trade.amountEur} />
               </span>
-            </md-list-item>
+            </awc-list-item>
           {/each}
-        </md-list>
+        </awc-list>
       {/if}
     </Panel>
   </div>

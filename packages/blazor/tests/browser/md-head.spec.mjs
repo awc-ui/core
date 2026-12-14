@@ -34,7 +34,7 @@ scenario('MdHead: tokens, stylesheets, and versioned relative URLs without JavaS
     assert.equal(response?.status(), 200);
     const origin = new URL(page.url()).origin;
 
-    const field = page.locator('md-text-field').first();
+    const field = page.locator('awc-text-field').first();
     await field.waitFor({ state: 'attached' });
     const color = await field.evaluate((element) => getComputedStyle(element).getPropertyValue('--md-sys-color-primary'));
     assert.equal(color.trim().toLowerCase(), primary.toLowerCase(), 'the field does not see Core\'s primary color token');

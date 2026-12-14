@@ -193,7 +193,7 @@ export const textFieldDraftRecoveryFeature: OwnershipFeature = {
     }
 
     capture.observe(remember);
-    for (const host of document.querySelectorAll<HTMLElement>("awc-shell[data-awc-draft-key] > md-text-field")) {
+    for (const host of document.querySelectorAll<HTMLElement>("awc-shell[data-awc-draft-key] > awc-text-field")) {
       remember(host, capture.read(host));
     }
   },
@@ -205,7 +205,7 @@ export function persistStartupDrafts(scope: DraftStorageScope, document: Documen
   if (!capture) return;
   const pending = pendingRecovery(scope);
   const candidates = new Map(pending);
-  for (const host of document.querySelectorAll<HTMLElement>("awc-shell[data-awc-draft-key] > md-text-field")) {
+  for (const host of document.querySelectorAll<HTMLElement>("awc-shell[data-awc-draft-key] > awc-text-field")) {
     if (candidates.has(host)) continue;
     const candidate = readCandidate(host, capture.read(host));
     if (candidate) candidates.set(host, candidate);

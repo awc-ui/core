@@ -60,12 +60,12 @@ import { ShowcaseComponent } from '../lib/screen.base';
           {{ membersWord }}{{ weeklyText }}
         </p>
         @if (action) {
-          <md-button
+          <awc-button
             [attr.variant]="action.variant"
             size="sm"
             [attr.icon]="action.icon"
             (mdClick)="press()"
-            >{{ t(action.labelKey) }}</md-button
+            >{{ t(action.labelKey) }}</awc-button
           >
         }
       </div>
@@ -171,7 +171,7 @@ export class GroupCardComponent extends ShowcaseComponent {
         </div>
       </awc-panel>
 
-      <awc-snackbar [message]="message" [onClose]="close"></awc-snackbar>
+      <awc-showcase-snackbar [message]="message" [onClose]="close"></awc-showcase-snackbar>
     </awc-screen>
   `,
 })

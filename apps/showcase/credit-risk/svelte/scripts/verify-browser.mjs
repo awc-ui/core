@@ -31,6 +31,7 @@
  * not that a dev server papered over it.
  */
 import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer';
@@ -89,19 +90,19 @@ const load = async (url, wait = 2500) => {
  * READING AND DRIVING THE DOCK, which is no longer built from native controls.
  *
  * The bar is made of `@awc-ui/core` components now, so its framework and
- * language pickers are `md-select`s, not `HTMLSelectElement`s. Two things that
+ * language pickers are `awc-select`s, not `HTMLSelectElement`s. Two things that
  * used to be one-liners here are not:
  *
- *   - There is no `.options`. The `<md-select-option>` elements the dock writes
+ *   - There is no `.options`. The `<awc-select-option>` elements the dock writes
  *     are data carriers with `display: none`; the rows a reader can actually
- *     reach are `md-menu-item`s that md-select renders in its OWN shadow root,
+ *     reach are `awc-menu-item`s that awc-select renders in its OWN shadow root,
  *     one per option, with the id `<trigger>-opt-<value>` and the visible text
  *     in `part="headline"`. Reading those is what keeps "every build is
  *     selectable" an assertion about something selectable — the same reason the
  *     old check read the rendered `<option>`s rather than the `frameworks`
  *     attribute.
  *   - Assigning `.value` and firing a native `change` does nothing at all. The
- *     dock hangs its state write off `mdChange`, which md-select emits only from
+ *     dock hangs its state write off `mdChange`, which awc-select emits only from
  *     its own `selectValue()` — so the picker has to be driven by opening the
  *     menu and clicking a row, which is also what a reader does.
  */
@@ -113,7 +114,7 @@ const readDockPicker = (page, id) =>
     if (!select?.shadowRoot) return null;
     return {
       value: select.value,
-      options: [...select.shadowRoot.querySelectorAll('[role="listbox"] md-menu-item')].map(
+      options: [...select.shadowRoot.querySelectorAll('[role="listbox"] awc-menu-item')].map(
         (row) => ({
           value: row.id.slice(row.id.indexOf('-opt-') + '-opt-'.length),
           label: row.shadowRoot?.querySelector('[part="headline"]')?.textContent?.trim() ?? '',
@@ -134,14 +135,14 @@ const readDockPicker = (page, id) =>
  */
 const pickInDock = async (page, id, value) => {
   // Collapsed on a first visit. The panel keeps its controls in the DOM while
-  // hidden, so this asks the disclosure — an md-icon-button now, not the
+  // hidden, so this asks the disclosure — an awc-icon-button now, not the
   // `querySelector('button')` that used to find it — rather than inferring from
   // a missing element, and it drives a control a reader could have clicked.
   const present = await page.evaluate(() => {
     const root = document.querySelector('awc-showcase-dock')?.shadowRoot;
     if (!root) return false;
     if (root.getElementById('awc-dock-panel')?.hidden) {
-      root.querySelector('md-icon-button.toggle')?.click();
+      root.querySelector('awc-icon-button.toggle')?.click();
     }
     return true;
   });
@@ -156,7 +157,7 @@ const pickInDock = async (page, id, value) => {
   }, id);
   if (!opened) return false;
 
-  // A closed md-menu stays in the DOM but `inert`, and Stencil clears that on
+  // A closed awc-menu stays in the DOM but `inert`, and Stencil clears that on
   // its own schedule — so wait for the menu to actually be open rather than for
   // a fixed number of milliseconds.
   await page
@@ -165,7 +166,7 @@ const pickInDock = async (page, id, value) => {
         document
           .querySelector('awc-showcase-dock')
           ?.shadowRoot?.getElementById(pickerId)
-          ?.shadowRoot?.querySelector('md-menu')?.inert === false,
+          ?.shadowRoot?.querySelector('awc-menu')?.inert === false,
       { timeout: 5000 },
       id,
     )
@@ -174,7 +175,7 @@ const pickInDock = async (page, id, value) => {
   return page.evaluate(
     (pickerId, wanted) => {
       const select = document.querySelector('awc-showcase-dock')?.shadowRoot?.getElementById(pickerId);
-      const row = [...(select?.shadowRoot?.querySelectorAll('md-menu-item') ?? [])].find((item) =>
+      const row = [...(select?.shadowRoot?.querySelectorAll('awc-menu-item') ?? [])].find((item) =>
         item.id.endsWith('-opt-' + wanted),
       );
       if (!row) return false;
@@ -206,7 +207,7 @@ const readStamp = (page) =>
 /* ------------------------------------- the response carries no rendered page */
 /*
  * The claim, stated as the SvelteKit twin's negative. There, the response
- * already contains `.shell`, every `md-*` element and a `<template shadowrootmode>`
+ * already contains `.shell`, every `awc-*` element and a `<template shadowrootmode>`
  * inside each one, plus a per-request timestamp. Here the response is a shell:
  * an empty mount point, the same bytes at every route.
  *
@@ -220,7 +221,11 @@ const readStamp = (page) =>
   const deep = await (await fetch(`${BASE}${route.facility('fac-001')}`)).text();
 
   ok('no shell markup in the response', !home.includes('class="shell"'), `${home.length} bytes`);
-  ok('no md-* element in the response', !/<md-[a-z-]+/.test(home), 'none');
+  // Exact Core tags only: the app's own <awc-showcase-*> hosts share the prefix.
+  const coreTags = new Set(createRequire(import.meta.url)('@awc-ui/core/customElements').modules
+    .flatMap((module) => module.declarations ?? []).map((declaration) => declaration.tagName).filter(Boolean));
+  const coreInResponse = [...home.matchAll(/<([a-z][a-z0-9]*-[a-z0-9-]*)/g)].map((match) => match[1]).filter((tag) => coreTags.has(tag));
+  ok('no Core element in the response', coreTags.size > 0 && coreInResponse.length === 0, coreInResponse.join(', ') || 'none');
   ok(
     'no declarative shadow DOM in the response',
     !home.includes('shadowrootmode'),
@@ -329,7 +334,7 @@ const readStamp = (page) =>
 
   const probe = await page.evaluate(() => ({
     shell: Boolean(document.querySelector('.shell')),
-    nav: document.querySelectorAll('.shell__nav md-button').length,
+    nav: document.querySelectorAll('.shell__nav awc-button').length,
     heading: document.querySelector('.screen-head h1')?.textContent ?? '(none)',
     // The overview owns `/`; if the lookup guard were missing this would either
     // throw or fall through to a screen that is not the empty state.
@@ -343,16 +348,16 @@ const readStamp = (page) =>
 /* ------------------------------------------------ the components are upgraded */
 /*
  * The runtime is loaded from `public/awc-runtime/` by a classic inline script
- * that the bundler never sees. If that URL is wrong, every `md-*` element is an
+ * that the bundler never sees. If that URL is wrong, every `awc-*` element is an
  * unknown tag: still in the DOM, still in the parity fingerprint, rendering at
  * zero height with no shadow root. Checking for shadow roots is what tells the
  * two apart.
  */
 {
-  console.log('\n[runtime] md-* elements upgraded from public/awc-runtime');
+  console.log('\n[runtime] awc-* elements upgraded from public/awc-runtime');
   const page = await load(`${BASE}/`);
   const probe = await page.evaluate(() => {
-    const elements = [...document.querySelectorAll('md-card, md-chip, md-button, md-bar-chart')];
+    const elements = [...document.querySelectorAll('awc-card, awc-chip, awc-button, awc-bar-chart')];
     return {
       total: elements.length,
       upgraded: elements.filter((el) => el.shadowRoot).length,
@@ -361,7 +366,7 @@ const readStamp = (page) =>
         .find((src) => src.includes('awc-runtime')) ?? '(none)',
     };
   });
-  ok('every sampled md-* element has a shadow root', probe.total > 0 && probe.upgraded === probe.total, `${probe.upgraded}/${probe.total}`);
+  ok('every sampled awc-* element has a shadow root', probe.total > 0 && probe.upgraded === probe.total, `${probe.upgraded}/${probe.total}`);
   ok('the runtime came from the mounted public directory', probe.runtimeSrc.includes(`${basePath}/awc-runtime/md3/md3.esm.js`), probe.runtimeSrc);
   await page.close();
 }
@@ -372,19 +377,19 @@ const readStamp = (page) =>
   const page = await load(`${BASE}/`);
   await page.evaluate(STAMP);
 
-  // The section nav is `md-button[href]` — a real anchor inside a shadow root.
+  // The section nav is `awc-button[href]` — a real anchor inside a shadow root.
   // Clicking it is the case that used to be a full page load, and the reason
   // `Shell.svelte` vetoes `mdClick`.
   //
   // The button is found by PROPERTY first, attribute second, for the reason
-  // spelled out below the click: once the runtime has defined `md-button`,
+  // spelled out below the click: once the runtime has defined `awc-button`,
   // Svelte writes `href` to the element rather than to the markup, and the
   // attribute is gone. Matching on the attribute alone found the button only
   // when nothing had re-rendered the nav yet — so this threw `undefined` or
   // passed depending on whether the dock had published its state first.
   await page.evaluate((href) => {
     const nav = document.querySelector('.shell__nav');
-    const button = [...nav.querySelectorAll('md-button')].find(
+    const button = [...nav.querySelectorAll('awc-button')].find(
       (b) => (b.href ?? b.getAttribute('href')) === href,
     );
     if (!button) throw new Error(`no nav button for ${href}`);
@@ -398,11 +403,11 @@ const readStamp = (page) =>
    *
    * Svelte sets data on an upgraded custom element through its property when one
    * exists (`set_custom_element_data` in svelte/internal), so `variant` is an
-   * attribute only until the runtime defines `md-button` — after the first
+   * attribute only until the runtime defines `awc-button` — after the first
    * update it lives on the element and the attribute is gone. An
    * attribute-only assertion reports a nav that is marked correctly, and
    * visibly, as `(none marked)`. The SvelteKit twin's check carries the same
-   * note about `md-table-row`'s `value`.
+   * note about `awc-table-row`'s `value`.
    *
    * `aria-current` is asserted alongside it, and it is the one that matters:
    * `variant` is what the section LOOKS like, `aria-current="page"` is what a
@@ -411,7 +416,7 @@ const readStamp = (page) =>
    * together also catch the case where only one of them is updated.
    */
   let where = await page.evaluate(() => {
-    const buttons = [...document.querySelectorAll('.shell__nav md-button')];
+    const buttons = [...document.querySelectorAll('.shell__nav awc-button')];
     return {
       path: location.pathname,
       heading: document.querySelector('.screen-head h1')?.textContent ?? '(none)',
@@ -438,7 +443,7 @@ const readStamp = (page) =>
   await page.evaluate(() => document.querySelector('a.drill').click());
   await new Promise((r) => setTimeout(r, 1500));
   probe = await readStamp(page);
-  where = await page.evaluate(() => ({ path: location.pathname, crumbs: document.querySelectorAll('md-breadcrumb-item').length }));
+  where = await page.evaluate(() => ({ path: location.pathname, crumbs: document.querySelectorAll('awc-breadcrumb-item').length }));
   ok('a drill anchor routes without a reload', probe.stamp === 'alive' && probe.navigations === 1, `${probe.stamp}, ${probe.navigations} navigation(s)`);
   ok('it drilled into a counterparty', /\/counterparties\/cp-\d+\/$/.test(where.path), where.path);
   ok('and the trail appeared', where.crumbs > 1, `${where.crumbs} crumb(s)`);
@@ -475,7 +480,7 @@ const readStamp = (page) =>
 
   await page.evaluate(STAMP);
   // Arabic, through the dock's own picker, which is what a reader clicks.
-  // `#awc-dock-locale` by id, not "the first md-select in the shadow root" —
+  // `#awc-dock-locale` by id, not "the first awc-select in the shadow root" —
   // the framework switcher is the first one, and picking it navigates to
   // another build instead of changing the language.
   const drove = await pickInDock(page, 'awc-dock-locale', 'ar');
@@ -540,7 +545,7 @@ const readStamp = (page) =>
     probe.frameworks ?? '(none)',
   );
   // The attribute is only plumbing; what a reader can actually reach is the
-  // list of rows md-select rendered from it. A dock that receives the list and
+  // list of rows awc-select rendered from it. A dock that receives the list and
   // fails to render it passes the check above and is still broken — and so does
   // one whose picker never upgraded, which is the new way to be broken.
   const values = picker?.options.map((o) => o.value).join(',') ?? '(no picker)';
@@ -553,7 +558,7 @@ const readStamp = (page) =>
   // A framework id with no entry in the dock's label map falls back to its own
   // id with the first letter capitalised, so `angular-ssr` would appear in the
   // menu as "Angular-ssr". No real display name contains a hyphen. A blank one
-  // counts too: the row's text is rendered by md-select from the option's
+  // counts too: the row's text is rendered by awc-select from the option's
   // label, so "no text at all" is now a way for the name to go missing.
   const unnamed =
     picker?.options

@@ -1,9 +1,9 @@
 <!--
   Every position in the book — the first of the holdings screen's two tables.
 
-  WHAT THE TABLE DOES AND WHAT THIS FILE DOES. `md-table` sorts nothing and
+  WHAT THE TABLE DOES AND WHAT THIS FILE DOES. `awc-table` sorts nothing and
   pages nothing: `sort-by` / `sort-order` are display state, `mdSortChange` is
-  a REQUEST, and `md-table-pagination` reports intent. So the sort request goes
+  a REQUEST, and `awc-table-pagination` reports intent. So the sort request goes
   up through the `sort` emit into the screen's state and the rows are re-read
   through the kit's selector, whose filter takes the very same sort keys the
   headers offer — the ordering is done by the module that owns the data, never
@@ -99,18 +99,18 @@ const pagerListeners = {
 </script>
 
 <template>
-  <md-table-container variant="outlined" max-height="70vh" class="table-host">
+  <awc-table-container variant="outlined" max-height="70vh" class="table-host">
     <!--
       The toolbar goes in the container's `top` slot and the pagination in its
       `bottom` slot — outside the scroll region, so both stay put while the
       rows move (§7.1). The filters live above the whole tab strip: they drive
       both tables, and one copy is what keeps the two menus' anchor ids unique.
     -->
-    <md-table-toolbar
+    <awc-table-toolbar
       slot="top"
       :headline="t('wealth.panel.holdings')"
       :supporting-text="t('wealth.common.showing', { shown: pageRows.length, total: rows.length })"
-    ></md-table-toolbar>
+    ></awc-table-toolbar>
 
     <!--
       `keep-height="false"`: the height ratchet is measured once and never
@@ -118,12 +118,12 @@ const pagerListeners = {
       height as dead space. Pagination already holds the row count steady here.
       `row-offset` / `row-count`: without these, assistive tech announces
       "row 1 of 25" on every page instead of the row's place in the filtered
-      book; `row-count` takes the BODY total, md-table adds the head rows
+      book; `row-count` takes the BODY total, awc-table adds the head rows
       itself. The empty state belongs INSIDE the table, not instead of it: the
       toolbar, the headers and the pagination readout all stay on screen, so
       the reader can see which filters emptied it.
     -->
-    <md-table
+    <awc-table
       ref="tableEl"
       v-awc="{ on: tableListeners }"
       :label="t('wealth.panel.holdings')"
@@ -144,14 +144,14 @@ const pagerListeners = {
 
       <HoldingsTableHead :columns="columns" />
 
-      <md-table-body>
-        <md-table-row
+      <awc-table-body>
+        <awc-table-row
           v-for="{ position, household } in entries"
           :key="position.id"
           :value="position.id"
           expandable
         >
-          <md-table-cell>
+          <awc-table-cell>
             <span class="with-dot">
               <!--
                 In the ticker cell, not in a cell of its own: the kit owns the
@@ -159,46 +159,46 @@ const pagerListeners = {
                 names the row, because twenty toggles all called "Expand row"
                 tell a screen-reader user nothing.
               -->
-              <md-table-expand-toggle
+              <awc-table-expand-toggle
                 :button-label="`${t('wealth.table.instrument')} ${position.ticker}`"
-              ></md-table-expand-toggle>
+              ></awc-table-expand-toggle>
               <span class="strong">
                 <Highlight :text="position.ticker" :query="query" />
               </span>
             </span>
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             <Highlight :text="position.instrumentName" :query="query" />
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             <Drill v-if="household" :to="route.household(household.id)">{{ household.name }}</Drill>
             <template v-else>{{ t('wealth.common.na') }}</template>
-          </md-table-cell>
-          <md-table-cell>
+          </awc-table-cell>
+          <awc-table-cell>
             <AssetClassChip :asset-class="position.assetClass" />
-          </md-table-cell>
-          <md-table-cell>{{ position.currency }}</md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell>{{ position.currency }}</awc-table-cell>
+          <awc-table-cell numeric>
             <Num :value="position.quantity" />
-          </md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell numeric>
             <Money :value="position.price" :currency="position.currency" :digits="2" />
-          </md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell numeric>
             <Money :value="position.marketValueEur" />
-          </md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell numeric>
             <Signed :value="position.unrealisedPl" />
-          </md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell numeric>
             <Signed :value="position.unrealisedPlPct" kind="percent" />
-          </md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell numeric>
             <Percent :value="position.weight" :digits="1" />
-          </md-table-cell>
-          <md-table-cell numeric>
+          </awc-table-cell>
+          <awc-table-cell numeric>
             <Signed :value="position.dayChangePct" kind="percent" />
-          </md-table-cell>
+          </awc-table-cell>
 
           <!-- The detail belongs to the row, in its `expanded` slot: it
                follows its row in the reading order and goes inert with it,
@@ -206,11 +206,11 @@ const pagerListeners = {
           <div slot="expanded">
             <PositionDetail :position="position" />
           </div>
-        </md-table-row>
-      </md-table-body>
-    </md-table>
+        </awc-table-row>
+      </awc-table-body>
+    </awc-table>
 
-    <md-table-pagination
+    <awc-table-pagination
       v-awc="{ on: pagerListeners }"
       slot="bottom"
       :count="rows.length"
@@ -219,6 +219,6 @@ const pagerListeners = {
       rows-per-page-options="10,25,50,all"
       show-first-last
       v-bind="paginationLabels(t)"
-    ></md-table-pagination>
-  </md-table-container>
+    ></awc-table-pagination>
+  </awc-table-container>
 </template>

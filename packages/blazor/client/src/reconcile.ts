@@ -133,9 +133,9 @@ function isReserved(list: readonly string[], name: string): boolean {
   return false;
 }
 
-/** The component name of a tag, as diagnostics carry it: md-text-field is MdTextField. */
+/** The component name of a tag, as diagnostics carry it: awc-text-field is MdTextField. */
 function componentName(tag: string): string {
-  return tag.split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
+  return tag.replace(/^awc-/, "md-").split("-").map((part) => part.charAt(0).toUpperCase() + part.slice(1)).join("");
 }
 
 function sameValue(current: unknown, value: WireValue): boolean {

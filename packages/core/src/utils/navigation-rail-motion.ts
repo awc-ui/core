@@ -41,7 +41,7 @@ export function getRailTransitionTiming(
   destination: HTMLElement,
   fallback: RailTransitionTiming,
 ): RailTransitionTiming {
-  const rail = destination.closest('md-navigation-rail') as HTMLElement | null;
+  const rail = destination.closest('awc-navigation-rail') as HTMLElement | null;
   if (!rail) return fallback;
   const surface = rail.hasAttribute('modal')
     ? rail.shadowRoot?.querySelector<HTMLElement>('[part="container"]') ?? rail

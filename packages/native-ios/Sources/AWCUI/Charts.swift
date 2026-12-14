@@ -11,8 +11,8 @@ struct AWCPlotSeries: Identifiable {
 extension AWCNativeView {
     var chartColors: [Color] { [theme.primary, theme.tertiary, .teal, .orange, .pink, .blue] }
     var plotSeries: [AWCPlotSeries] {
-        if node.tag == "md-sparkline" { return [AWCPlotSeries(id: 0, name: "", color: s("color").hasPrefix("#") ? Color(awcHex: s("color")) : theme.primary, values: a("data").map(pointValue), source: p("data"))] }
-        if node.tag == "md-pie-chart" { return a("data").enumerated().map { index, item in AWCPlotSeries(id: index, name: item["name"].string.isEmpty ? item["label"].string : item["name"].string, color: item["color"].string.hasPrefix("#") ? Color(awcHex: item["color"].string) : chartColors[index % chartColors.count], values: [item["value"].number], source: item) } }
+        if node.tag == "awc-sparkline" { return [AWCPlotSeries(id: 0, name: "", color: s("color").hasPrefix("#") ? Color(awcHex: s("color")) : theme.primary, values: a("data").map(pointValue), source: p("data"))] }
+        if node.tag == "awc-pie-chart" { return a("data").enumerated().map { index, item in AWCPlotSeries(id: index, name: item["name"].string.isEmpty ? item["label"].string : item["name"].string, color: item["color"].string.hasPrefix("#") ? Color(awcHex: item["color"].string) : chartColors[index % chartColors.count], values: [item["value"].number], source: item) } }
         return a("series").enumerated().map { index, item in
             AWCPlotSeries(id: index, name: item["name"].string.isEmpty ? item["label"].string : item["name"].string, color: item["color"].string.hasPrefix("#") ? Color(awcHex: item["color"].string) : chartColors[index % chartColors.count], values: item["data"].array.map(pointValue), source: item)
         }
@@ -28,19 +28,19 @@ extension AWCNativeView {
             else {
                 GeometryReader { geometry in
                     Canvas { context, size in
-                        if node.tag == "md-pie-chart" { drawPie(context: &context, size: size) }
+                        if node.tag == "awc-pie-chart" { drawPie(context: &context, size: size) }
                         else { drawCartesian(context: &context, size: size) }
                     }.contentShape(Rectangle()).gesture(SpatialTapGesture().onEnded { gesture in chartTap(gesture.location, size: geometry.size) })
-                }.frame(height: numericDimension(s("heightProp")) ?? (node.tag == "md-sparkline" ? 64 : 220))
+                }.frame(height: numericDimension(s("heightProp")) ?? (node.tag == "awc-sparkline" ? 64 : 220))
                 if let selection = local["_chartSelection"] { Text(selection.string).font(.caption).foregroundStyle(.secondary) }
             }
-            if s("legend", "bottom") != "none" && node.tag != "md-sparkline" {
+            if s("legend", "bottom") != "none" && node.tag != "awc-sparkline" {
                 ScrollView(.horizontal) {
                     HStack(spacing: 14) { ForEach(plotSeries) { series in
                         Button {
                             let key = String(series.id)
                             if selectedIDs.contains(key) { selectedIDs.remove(key) } else { selectedIDs.insert(key) }
-                            emit("mdLegendClick", node.tag == "md-pie-chart" ? ["dataIndex": .number(Double(series.id)), "selected": .bool(!selectedIDs.contains(key))] : ["seriesIndex": .number(Double(series.id)), "seriesId": series.source["id"], "selected": .bool(!selectedIDs.contains(key))])
+                            emit("mdLegendClick", node.tag == "awc-pie-chart" ? ["dataIndex": .number(Double(series.id)), "selected": .bool(!selectedIDs.contains(key))] : ["seriesIndex": .number(Double(series.id)), "seriesId": series.source["id"], "selected": .bool(!selectedIDs.contains(key))])
                         } label: { HStack(spacing: 5) { Circle().fill(series.color).frame(width: 8, height: 8); Text(series.name.isEmpty ? "Series \(series.id + 1)" : series.name).font(.caption) }.opacity(selectedIDs.contains(String(series.id)) ? 0.4 : 1) }.buttonStyle(.plain)
                     } }
                 }
@@ -52,13 +52,13 @@ extension AWCNativeView {
     var visibleSeries: [AWCPlotSeries] { plotSeries.filter { !selectedIDs.contains(String($0.id)) } }
     func chartBounds() -> (Double, Double) {
         let values = visibleSeries.flatMap(\.values).compactMap { $0 }
-        let minimum = node.tag == "md-sparkline" ? n("min", values.min() ?? 0) : min(0, values.min() ?? 0)
-        let maximum = node.tag == "md-sparkline" ? n("max", values.max() ?? 1) : max(0, values.max() ?? 1)
+        let minimum = node.tag == "awc-sparkline" ? n("min", values.min() ?? 0) : min(0, values.min() ?? 0)
+        let maximum = node.tag == "awc-sparkline" ? n("max", values.max() ?? 1) : max(0, values.max() ?? 1)
         return (minimum, max(minimum + 0.001, maximum))
     }
     func drawCartesian(context: inout GraphicsContext, size: CGSize) {
         let series = visibleSeries
-        let spark = node.tag == "md-sparkline"
+        let spark = node.tag == "awc-sparkline"
         let inset: CGFloat = spark ? 3 : 24
         let width = max(1, size.width - inset * 2), height = max(1, size.height - inset * 2)
         let bounds = chartBounds()
@@ -74,7 +74,7 @@ extension AWCNativeView {
         }
         for (seriesIndex, item) in series.enumerated() {
             let count = item.values.count
-            let bar = node.tag == "md-bar-chart" || spark && s("variant") == "bar"
+            let bar = node.tag == "awc-bar-chart" || spark && s("variant") == "bar"
             if bar {
                 let groupWidth = width / CGFloat(max(1, count))
                 let barWidth = min(CGFloat(n("barWidth", 1000)), groupWidth * 0.78 / CGFloat(max(1, series.count)))
@@ -97,7 +97,7 @@ extension AWCNativeView {
                     if first == nil { first = location }; last = location
                     if b("showMarks") || s("showMarks") == "all" { context.fill(Path(ellipseIn: CGRect(x: location.x - 3, y: location.y - 3, width: 6, height: 6)), with: .color(item.color)) }
                 }
-                let area = node.tag == "md-area-chart" || b("area") || spark && s("variant") == "area"
+                let area = node.tag == "awc-area-chart" || b("area") || spark && s("variant") == "area"
                 if area, let first, let last {
                     var fill = path; fill.addLine(to: CGPoint(x: last.x, y: inset + height)); fill.addLine(to: CGPoint(x: first.x, y: inset + height)); fill.closeSubpath()
                     context.fill(fill, with: .color(item.color.opacity(n("fillOpacity", 0.2))))
@@ -134,7 +134,7 @@ extension AWCNativeView {
     }
     func chartTap(_ location: CGPoint, size: CGSize) {
         let series = visibleSeries; guard !series.isEmpty else { return }
-        if node.tag == "md-pie-chart" {
+        if node.tag == "awc-pie-chart" {
             let total = series.reduce(0.0) { $0 + max(0, $1.values.first.flatMap { $0 } ?? 0) }; guard total > 0 else { return }
             let start = n("startAngle", -90), sweep = n("endAngle", start + 360) - start
             var angle = (atan2(Double(location.y - size.height / 2), Double(location.x - size.width / 2)) * 180 / .pi - start) * (sweep < 0 ? -1 : 1)
@@ -149,7 +149,7 @@ extension AWCNativeView {
             let index = min(item.values.count - 1, max(0, Int((location.x / max(1, size.width) * CGFloat(item.values.count - 1)).rounded())))
             let value = item.values[index].map(AWCValue.number) ?? .null
             let detail: AWCValue = ["seriesIndex": .number(Double(item.id)), "seriesId": item.source["id"], "dataIndex": .number(Double(index)), "value": value, "series": item.source]
-            emit(node.tag == "md-sparkline" ? "mdSparkClick" : node.tag == "md-bar-chart" ? "mdBarClick" : node.tag == "md-area-chart" ? "mdAreaClick" : "mdMarkerClick", detail)
+            emit(node.tag == "awc-sparkline" ? "mdSparkClick" : node.tag == "awc-bar-chart" ? "mdBarClick" : node.tag == "awc-area-chart" ? "mdAreaClick" : "mdMarkerClick", detail)
             set("_chartSelection", .string("\(item.name.isEmpty ? "Point" : item.name) \(index + 1): \(value.string)"))
         }
     }

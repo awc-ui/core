@@ -4,7 +4,8 @@ export const STYLE_GROUPS = ['Surface', 'Text', 'Icons & indicators', 'Layout', 
 /** Describe public CSS hooks without manufacturing native equivalents. */
 export function styleField(tag, member, index = 0) {
   const name = member.name;
-  const short = name.startsWith(`--${tag}-`) ? name.slice(tag.length + 3) : name.replace(/^--md-/, '');
+  const hookPrefix = `--md-${tag.replace(/^awc-/, '')}-`; // CSS hooks keep the --md-* spelling
+  const short = name.startsWith(hookPrefix) ? name.slice(hookPrefix.length) : name.replace(/^--md-/, '');
   const group = /duration|easing|animation|transition/.test(short) ? 'Motion'
     : /hover|focus|pressed|disabled|selected|error|active|checked/.test(short) ? 'Interaction states'
     : /font|letter-spacing|line-height|label|headline|supporting|text|input-color|on-color/.test(short) ? 'Text'

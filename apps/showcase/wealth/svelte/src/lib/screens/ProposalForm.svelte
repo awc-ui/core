@@ -1,18 +1,18 @@
 <!--
-  The proposal builder — `md-stepper` driving a four-step advice document.
+  The proposal builder — `awc-stepper` driving a four-step advice document.
 
   THE COMPOSITION RULE THIS FILE EXISTS TO OBEY (§7.3). A dialog opened from
-  inside a dialog is always wrong, so a multi-step flow is `md-stepper` inside
-  ONE `md-dialog` — at most. Here it is inside NONE, and that is forced by the
-  flow rather than by taste: step 1 opens `md-date-picker` and
-  `md-time-picker`, and each of those IS its own modal (§7.2: "the picker is
+  inside a dialog is always wrong, so a multi-step flow is `awc-stepper` inside
+  ONE `awc-dialog` — at most. Here it is inside NONE, and that is forced by the
+  flow rather than by taste: step 1 opens `awc-date-picker` and
+  `awc-time-picker`, and each of those IS its own modal (§7.2: "the picker is
   its own dialog — don't nest it in another one"). Put the stepper in a dialog
   and every meeting date the advisor picks becomes a dialog inside a dialog. So
-  the stepper lives on the page, and the single `md-dialog` on this screen is
+  the stepper lives on the page, and the single `awc-dialog` on this screen is
   the submit confirmation — opened from the page, with nothing above it.
 
   WHY EVERY CONTROL IS UNCONTROLLED. These components own their value and
-  treat a property write as a commit: `md-number-field`'s readme says a
+  treat a property write as a commit: `awc-number-field`'s readme says a
   programmatic write "reformats the display". Feeding state back into `value`
   on every keystroke therefore rewrites the box while the user is inside it.
   So a field is authored with an INITIAL value that only moves when the thing
@@ -22,7 +22,7 @@
   to derivations of `householdId` alone, so within one household Svelte never
   rewrites them — the remount is the only delivery route for a new default.)
 
-  VALIDATION IS REAL, and enforced where `md-stepper`'s readme says to enforce
+  VALIDATION IS REAL, and enforced where `awc-stepper`'s readme says to enforce
   it. `mdBeforeChange` is cancelable: an invalid step vetoes the forward move,
   paints itself `error` with `error-text`, and turns on the inline error of
   every field that failed. Finish is the one exception — it is gated
@@ -34,7 +34,7 @@
   does not: that split existed so `md*` listener HOOKS stayed unconditional,
   and Svelte's `on:` directives bind per element on that element's mount, so a
   conditionally-rendered control gets its listener the moment it appears.
-  `md-step` stays a DIRECT child of `md-stepper` either way — the only thing
+  `awc-step` stays a DIRECT child of `awc-stepper` either way — the only thing
   the stepper cares about (§7.1).
 
   ARITHMETIC. Rule zero says arithmetic belongs in the kit. What survives here
@@ -285,7 +285,7 @@
   /*
    * The proposed set, pruned to what is still eligible.
    *
-   * `md-transfer-list` never moves a `disabled` item in EITHER direction, so
+   * `awc-transfer-list` never moves a `disabled` item in EITHER direction, so
    * an instrument that becomes ineligible after it was added would be stranded
    * in the proposal with no way to take it out. Deriving the value instead of
    * storing it means the pruned ones are simply re-partitioned back to the
@@ -323,7 +323,7 @@
   );
 
   /*
-   * `items` and `value` are JS properties on `md-transfer-list` (`value` has
+   * `items` and `value` are JS properties on `awc-transfer-list` (`value` has
    * no attribute at all), assigned by hand and KEYED on a disabled-signature
    * string plus the value list — the same deps the React build's
    * `useTransferList` used — so a recompute that changed nothing the list
@@ -514,7 +514,7 @@
     confirmOpen = false;
   }
 
-  // A slotted action never closes the dialog by itself — md-dialog's readme is
+  // A slotted action never closes the dialog by itself — awc-dialog's readme is
   // explicit, and M3 says a dismissive action is never disabled, so Cancel
   // stays live during the submit and abandons it.
   function onSend() {
@@ -599,7 +599,7 @@
   /**
    * `mdChange` DELEGATED to the radiogroup wrapper. The radios' `mdChange`
    * bubbles and is composed, and a composed event retargets to the shadow
-   * HOST — so `event.target` is always the `md-radio` itself.
+   * HOST — so `event.target` is always the `awc-radio` itself.
    */
   function onTypeChange(event: Event) {
     const detail = (event as CustomEvent<{ checked: boolean; value: string }>).detail;
@@ -650,7 +650,7 @@
   /* ------------------------------------------------------------ rendering */
 
   /**
-   * `md-rating`'s `getLabel` is a FUNCTION prop — no attribute form, so it is
+   * `awc-rating`'s `getLabel` is a FUNCTION prop — no attribute form, so it is
    * assigned to the instance through the `objectProps` action. It drives both
    * `aria-valuetext` and the visible value label, which makes it the single
    * most useful i18n hook the component has. Rebuilt when `$t` changes, so a
@@ -681,20 +681,20 @@
   {#if submitted}
     <div class="stack">
       <div class="row">
-        <md-chip
+        <awc-chip
           variant="assist"
           appearance="filled"
           color="success"
           icon="check"
           label={$t('wealth.proposal.builder.done')}
-        ></md-chip>
+        ></awc-chip>
         <span class="strong">{title}</span>
       </div>
       <p class="muted">{$t('wealth.proposal.builder.doneHint')}</p>
       <div class="row row--end">
-        <md-button variant="tonal" icon="note_add" on:mdClick={() => onRestart()}>
+        <awc-button variant="tonal" icon="note_add" on:mdClick={() => onRestart()}>
           {$t('wealth.proposal.builder.restart')}
-        </md-button>
+        </awc-button>
       </div>
     </div>
   {:else}
@@ -707,7 +707,7 @@
       M3 disables a confirming action until the choice is made, and the
       OTP field beneath it says what is missing.
     -->
-    <md-stepper
+    <awc-stepper
       {active}
       mode="linear"
       next-disabled={(active === LAST_STEP && !formValid) || undefined}
@@ -718,7 +718,7 @@
       on:mdComplete={onComplete}
     >
       <!-- ============================================= step 1 — client -->
-      <md-step
+      <awc-step
         label={$t('wealth.proposal.step.client')}
         description={$t('wealth.proposal.step.clientHint')}
         editable
@@ -730,7 +730,7 @@
             <!-- No `value` attribute at all: the field owns its text, and
                  writing state back into it on every keystroke would reformat
                  under the caret. -->
-            <md-text-field
+            <awc-text-field
               variant="outlined"
               name="proposalTitle"
               label={$t('wealth.proposal.field.title')}
@@ -741,9 +741,9 @@
               max-length={80}
               required
               on:mdInput={onTitleInput}
-            ></md-text-field>
+            ></awc-text-field>
 
-            <md-select
+            <awc-select
               variant="outlined"
               name="householdId"
               label={$t('wealth.proposal.field.household')}
@@ -758,13 +758,13 @@
               on:mdChange={onHouseholdChange}
             >
               {#each households as option (option.id)}
-                <md-select-option
+                <awc-select-option
                   value={option.id}
                   label={option.name}
                   supporting-text={$t(option.segmentKey)}
-                ></md-select-option>
+                ></awc-select-option>
               {/each}
-            </md-select>
+            </awc-select>
           </div>
 
           <div class="grid-2">
@@ -772,7 +772,7 @@
                  signer both move, and a remount is what lets the new default
                  reach the element as an initial value rather than as a write. -->
             {#key householdId}
-              <md-select
+              <awc-select
                 variant="outlined"
                 name="clientId"
                 label={$t('wealth.proposal.field.client')}
@@ -788,15 +788,15 @@
                 on:mdChange={onClientChange}
               >
                 {#each clients as member (member.id)}
-                  <md-select-option
+                  <awc-select-option
                     value={member.id}
                     label={member.name}
                     supporting-text={$t(member.roleKey)}
-                  ></md-select-option>
+                  ></awc-select-option>
                 {/each}
-              </md-select>
+              </awc-select>
 
-              <md-select
+              <awc-select
                 variant="outlined"
                 name="goalId"
                 label={$t('wealth.proposal.field.objective')}
@@ -810,21 +810,21 @@
                 on:mdChange={onGoalChange}
               >
                 {#each goals as goal (goal.id)}
-                  <md-select-option
+                  <awc-select-option
                     value={goal.id}
                     label={$t(goal.typeKey)}
                     supporting-text={$t('wealth.goal.monthsRemaining', {
                       count: goal.monthsRemaining,
                     })}
-                  ></md-select-option>
+                  ></awc-select-option>
                 {/each}
-              </md-select>
+              </awc-select>
             {/key}
           </div>
 
           <!--
             Five mutually exclusive options, all visible — §5.3 puts that on
-            `md-radio`, not on a select. `md-radio` has no slot, so each one is
+            `awc-radio`, not on a select. `awc-radio` has no slot, so each one is
             wrapped in a native `<label>` (which names it and enlarges the hit
             target), and the GROUP's name comes from a wrapper, because the
             component cannot supply it. One delegated listener is enough: the
@@ -842,13 +842,13 @@
             <div class="row">
               {#each PROPOSAL_TYPES as option (option)}
                 <label class="row" style="cursor: pointer">
-                  <md-radio
+                  <awc-radio
                     name="proposalType"
                     value={option}
                     checked={option === type || undefined}
                     required
                     value-missing-label={$t('wealth.proposal.error.step1')}
-                  ></md-radio>
+                  ></awc-radio>
                   <span>{$t(`wealth.proposalType.${option}`)}</span>
                 </label>
               {/each}
@@ -859,7 +859,7 @@
                own modal, which is exactly why the stepper is not inside one. -->
           <div class="grid-2">
             {#key householdId}
-              <md-date-picker
+              <awc-date-picker
                 name="reviewDate"
                 label={$t('wealth.proposal.field.reviewDate')}
                 value={reviewDate}
@@ -874,14 +874,14 @@
                 required
                 {...datePickerLabels($t)}
                 on:mdChange={onDateChange}
-              ></md-date-picker>
+              ></awc-date-picker>
             {/key}
 
             <!-- Its own `error` / `error-text` / `reserve-supporting-space`,
                  the same three the date picker beside it uses, so the message
                  arrives in a line that was already reserved and nothing under
                  the pair ever moves. -->
-            <md-time-picker
+            <awc-time-picker
               name="reviewTime"
               label={$t('wealth.proposal.field.reviewTime')}
               value={reviewTime}
@@ -897,13 +897,13 @@
               required
               {...timePickerLabels($t)}
               on:mdChange={onTimeChange}
-            ></md-time-picker>
+            ></awc-time-picker>
           </div>
         </div>
-      </md-step>
+      </awc-step>
 
       <!-- =============================================== step 2 — risk -->
-      <md-step
+      <awc-step
         label={$t('wealth.proposal.step.risk')}
         description={$t('wealth.proposal.step.riskHint')}
         editable
@@ -918,7 +918,7 @@
           however uneven the contents are.
         -->
         <div class="grid-2">
-          <md-card variant="outlined" full-width class="surface-card step-card">
+          <awc-card variant="outlined" full-width class="surface-card step-card">
             <div class="stack form-stack">
               <div class="stack">
                 <p class="field-label">{$t('wealth.proposal.field.horizon')}</p>
@@ -927,7 +927,7 @@
                      and not a conversion. A single-thumb slider is named by
                      `aria-label`, and `value-text` is what stops a screen
                      reader announcing a bare number. -->
-                <md-slider
+                <awc-slider
                   name="horizonMonths"
                   aria-label={$t('wealth.proposal.field.horizon')}
                   min={HORIZON_MIN}
@@ -938,7 +938,7 @@
                   value-indicator
                   value-text={$t('wealth.unit.months', { value: horizon })}
                   on:mdInput={onHorizonInput}
-                ></md-slider>
+                ></awc-slider>
                 <!-- The hint, or the error, never both — the error REPLACES
                      the hint in the line the hint was already holding. -->
                 {#if fieldError(STEP_RISK, 'horizon')}
@@ -954,7 +954,7 @@
 
               <!--
                 Several of a few, all visible — checkboxes, not a multi-select
-                (§5.3). `md-checkbox` has no slot either, so each is wrapped in
+                (§5.3). `awc-checkbox` has no slot either, so each is wrapped in
                 a `<label>`. One delegated `mdChange` on the group is enough
                 because the event bubbles and is composed, and a composed event
                 retargets to the checkbox host, so `event.target` is the
@@ -964,11 +964,11 @@
                 <p class="field-label">{$t('wealth.proposal.field.constraints')}</p>
                 {#each INSTRUMENT_TYPES as instrumentType (instrumentType)}
                   <label class="row" style="cursor: pointer">
-                    <md-checkbox
+                    <awc-checkbox
                       name="excludedTypes"
                       value={instrumentType}
                       checked={excluded.includes(instrumentType) || undefined}
-                    ></md-checkbox>
+                    ></awc-checkbox>
                     <span>{$t(`wealth.instrumentType.${instrumentType}`)}</span>
                   </label>
                 {/each}
@@ -979,15 +979,15 @@
                 {/if}
               </div>
             </div>
-          </md-card>
+          </awc-card>
 
-          <md-card variant="outlined" full-width class="surface-card step-card">
+          <awc-card variant="outlined" full-width class="surface-card step-card">
             <div class="stack form-stack">
               <div class="stack">
                 <p class="field-label">{$t('wealth.proposal.field.conviction')}</p>
                 <!-- A subjective score on a small scale — §5.3 sends that to
-                     `md-rating` and away from a slider. -->
-                <md-rating
+                     `awc-rating` and away from a slider. -->
+                <awc-rating
                   name="conviction"
                   max={CONVICTION_MAX}
                   precision={1}
@@ -996,7 +996,7 @@
                   rating-label={$t('wealth.proposal.field.conviction')}
                   use:objectProps={ratingProps}
                   on:mdChange={onConvictionChange}
-                ></md-rating>
+                ></awc-rating>
                 {#if fieldError(STEP_RISK, 'conviction')}
                   <p class="field-error" role="alert">{fieldError(STEP_RISK, 'conviction')}</p>
                 {:else}
@@ -1010,12 +1010,12 @@
                      checkbox (§5.3). It re-screens the universe the moment it
                      flips, which is what "immediate" has to mean here. -->
                 <label class="row" style="cursor: pointer">
-                  <md-switch
+                  <awc-switch
                     name="esgScreening"
                     icons
                     selected={esg || undefined}
                     on:mdChange={onEsgChange}
-                  ></md-switch>
+                  ></awc-switch>
                   <span>{$t('wealth.proposal.field.esgHint')}</span>
                 </label>
 
@@ -1031,12 +1031,12 @@
                 </dl>
               </div>
             </div>
-          </md-card>
+          </awc-card>
         </div>
-      </md-step>
+      </awc-step>
 
       <!-- ========================================= step 3 — allocation -->
-      <md-step
+      <awc-step
         label={$t('wealth.proposal.step.allocation')}
         description={$t('wealth.proposal.step.allocationHint')}
         editable
@@ -1051,7 +1051,7 @@
           it in.
         -->
         <div class="stack form-stack">
-          <md-card variant="outlined" full-width class="surface-card step-card">
+          <awc-card variant="outlined" full-width class="surface-card step-card">
             <div class="stack">
               <p class="field-label">{$t('wealth.proposal.alloc.title')}</p>
               <p class="muted">{$t('wealth.proposal.alloc.hint')}</p>
@@ -1066,12 +1066,12 @@
                     <div class="stack weight-field">
                       <Chips kind="assetClass" value={cls} />
                       <!-- A number with steppers and locale formatting — §5.2
-                           rules out `md-text-field type="number"` here.
+                           rules out `awc-text-field type="number"` here.
                            `style: percent` keeps the VALUE a fraction, which is
                            the fixture's convention for every ratio, so 0.35 in
                            state renders as 35% on screen with no multiplication
                            anywhere. -->
-                      <md-number-field
+                      <awc-number-field
                         variant="outlined"
                         name={`weight-${cls}`}
                         label={$t('wealth.proposal.field.weight')}
@@ -1087,7 +1087,7 @@
                         increment-label={$t('wealth.proposal.field.weight')}
                         decrement-label={$t('wealth.proposal.field.weight')}
                         on:mdInput={(event) => onWeightInput(cls, event)}
-                      ></md-number-field>
+                      ></awc-number-field>
                       <p class="muted">
                         {$t('wealth.table.actual')} <Percent value={actual} digits={1} />
                         {' · '}
@@ -1099,13 +1099,13 @@
                 </div>
               {/key}
             </div>
-          </md-card>
+          </awc-card>
 
-          <md-card variant="outlined" full-width class="surface-card step-card">
+          <awc-card variant="outlined" full-width class="surface-card step-card">
             <div class="stack">
               <!--
-                A read-only value inside a known range — `md-meter`, not
-                `md-progress-indicator`: nothing here is loading (§5.5). The
+                A read-only value inside a known range — `awc-meter`, not
+                `awc-progress-indicator`: nothing here is loading (§5.5). The
                 colour comes from the kit's `driftColor`, which is literally
                 the right map: the distance from a balanced book IS a drift,
                 and it uses the same 2% / 5% bands the fixture classifies an
@@ -1134,19 +1134,19 @@
                 </Fact>
               </dl>
             </div>
-          </md-card>
+          </awc-card>
 
           <div class="stack">
             <p class="field-label">{$t('wealth.proposal.instruments.title')}</p>
             <!--
               Assigning a subset out of a bounded pool with both sides
-              visible — §5.3's row for `md-transfer-list`. `items` and `value`
+              visible — §5.3's row for `awc-transfer-list`. `items` and `value`
               are JS properties (`value` has no attribute at all), assigned in
               `applyTransfer` above. The four mover glyphs are left at their
               defaults because the stylesheet mirrors them under `dir="rtl"`
               and passing pre-mirrored names would flip them twice.
             -->
-            <md-transfer-list
+            <awc-transfer-list
               bind:this={transferEl}
               source-title={$t('wealth.proposal.transfer.source')}
               target-title={$t('wealth.proposal.transfer.target')}
@@ -1163,7 +1163,7 @@
               full-width
               style="--md-transfer-list-height: 360px"
               on:mdChange={onTransferChange}
-            ></md-transfer-list>
+            ></awc-transfer-list>
             {#if fieldError(STEP_ALLOCATION, 'instruments')}
               <p class="field-error" role="alert">{fieldError(STEP_ALLOCATION, 'instruments')}</p>
             {:else}
@@ -1171,10 +1171,10 @@
             {/if}
           </div>
         </div>
-      </md-step>
+      </awc-step>
 
       <!-- =============================================== step 4 — sign -->
-      <md-step
+      <awc-step
         label={$t('wealth.proposal.step.sign')}
         description={$t('wealth.proposal.step.signHint')}
         error={stepErrors[STEP_SIGN] || undefined}
@@ -1184,7 +1184,7 @@
              on the left, what it holds on the right. The code stays at the
              foot of the summary card — it belongs to the thing it signs. -->
         <div class="grid-wide">
-          <md-card variant="outlined" full-width class="surface-card step-card">
+          <awc-card variant="outlined" full-width class="surface-card step-card">
             <div class="stack">
               <p class="field-label">{$t('wealth.proposal.summary.title')}</p>
               <p class="muted">{$t('wealth.proposal.summary.hint')}</p>
@@ -1236,13 +1236,13 @@
                 <div class="row">
                   <span class="muted">{$t('wealth.proposal.summary.excluded')}</span>
                   {#each excluded as entry (entry)}
-                    <md-chip
+                    <awc-chip
                       variant="assist"
                       appearance="outlined"
                       color="warning"
                       icon="block"
                       label={$t(`wealth.instrumentType.${entry}`)}
-                    ></md-chip>
+                    ></awc-chip>
                   {/each}
                 </div>
               {/if}
@@ -1252,7 +1252,7 @@
                    that signs it). -->
               <div class="sign-block">
                 <!--
-                  A one-time code goes in `md-otp-field`, never a row of text
+                  A one-time code goes in `awc-otp-field`, never a row of text
                   fields (§5.2). `incomplete-label` is what makes a half-typed
                   code invalid rather than merely empty.
 
@@ -1266,7 +1266,7 @@
                   shouts. What actually enforces the rule is `next-disabled`
                   on the stepper, which is where a confirming action belongs.
                 -->
-                <md-otp-field
+                <awc-otp-field
                   name="confirmationCode"
                   length={CODE_LENGTH}
                   validation-type="numeric"
@@ -1280,12 +1280,12 @@
                   reserve-supporting-space
                   required
                   on:mdInput={onCodeInput}
-                ></md-otp-field>
+                ></awc-otp-field>
               </div>
             </div>
-          </md-card>
+          </awc-card>
 
-          <md-card variant="outlined" full-width class="surface-card step-card">
+          <awc-card variant="outlined" full-width class="surface-card step-card">
             <div class="stack">
               <div class="row row--between">
                 <p class="field-label">{$t('wealth.proposal.summary.instruments')}</p>
@@ -1294,9 +1294,9 @@
               <!-- A vertical set of records, not a table (§5.5). `lines`
                    matches what is actually passed — a headline and one
                    supporting line. -->
-              <md-list aria-label={$t('wealth.proposal.summary.instruments')}>
+              <awc-list aria-label={$t('wealth.proposal.summary.instruments')}>
                 {#each proposedInstruments.slice(0, SUMMARY_LIST_LIMIT) as instrument (instrument.id)}
-                  <md-list-item
+                  <awc-list-item
                     lines={2}
                     headline={instrument.name}
                     supporting-text={$t('wealth.proposal.instruments.meta', {
@@ -1304,9 +1304,9 @@
                       assetClass: $t(instrument.assetClassKey),
                       currency: instrument.currency,
                     })}
-                  ></md-list-item>
+                  ></awc-list-item>
                 {/each}
-              </md-list>
+              </awc-list>
               {#if proposedInstruments.length > SUMMARY_LIST_LIMIT}
                 <p class="muted">
                   {$t('wealth.common.more', {
@@ -1315,10 +1315,10 @@
                 </p>
               {/if}
             </div>
-          </md-card>
+          </awc-card>
         </div>
-      </md-step>
-    </md-stepper>
+      </awc-step>
+    </awc-stepper>
   {/if}
 </Panel>
 
@@ -1334,7 +1334,7 @@
   omits a `false` boolean, so an absent attribute could never turn it off
   during the submit.
 -->
-<md-dialog
+<awc-dialog
   open={confirmOpen || undefined}
   headline={$t('wealth.proposal.confirm.headline')}
   icon="fact_check"
@@ -1359,32 +1359,32 @@
        its own above it: the fact grid ends on a chip and the wave started
        immediately under it, reading as part of the last row. -->
   {#if submitting}
-    <md-progress-indicator
+    <awc-progress-indicator
       class="submit-progress"
       variant="linear"
       value={progress}
       max={100}
       wave
       label={$t('wealth.proposal.submitting')}
-    ></md-progress-indicator>
+    ></awc-progress-indicator>
   {/if}
 
   <!-- M3 puts the dismissive action on the LEADING side and the component
        does not reorder them. Neither slotted button closes the dialog on
        its own — that wiring is in the handlers above. -->
-  <md-button slot="actions" variant="text" on:mdClick={abandon}>
+  <awc-button slot="actions" variant="text" on:mdClick={abandon}>
     {$t('wealth.action.cancel')}
-  </md-button>
-  <md-button slot="actions" variant="filled" loading={submitting || undefined} on:mdClick={onSend}>
+  </awc-button>
+  <awc-button slot="actions" variant="filled" loading={submitting || undefined} on:mdClick={onSend}>
     {$t('wealth.proposal.confirm.submit')}
-  </md-button>
-</md-dialog>
+  </awc-button>
+</awc-dialog>
 
 <!-- Brief confirmation of something that already happened, with a single
      reversing action — the snackbar's whole remit (§5.5). Centred on the
      bottom edge like every other toast in the app, and lifted clear of the
      dock and the navigation bar by `.wealth-snackbar`. -->
-<md-snackbar
+<awc-snackbar
   bind:this={snackbarEl}
   class="wealth-snackbar"
   message={$t('wealth.proposal.submitted')}
@@ -1394,4 +1394,4 @@
   dismiss-label={$t('wealth.action.close')}
   on:mdAction={onSnackbarAction}
   on:mdClose={onSnackbarClose}
-></md-snackbar>
+></awc-snackbar>

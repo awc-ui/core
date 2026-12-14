@@ -26,7 +26,7 @@ export function searchComponents(catalog, { query = '', limit = 20, offset = 0 }
     const manual = component.manual.toLowerCase();
     let score = 0;
     for (const term of terms) {
-      if (tag === term || tag === `md-${term}`) score += 100;
+      if (tag === term || tag === `awc-${term}`) score += 100;
       else if (tag.includes(term)) score += 25;
       else if (summary.includes(term)) score += 10;
       else if (manual.includes(term)) score += 1;

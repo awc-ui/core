@@ -15,7 +15,7 @@ import UIKit
     @ObservationIgnored var handles:[String:AWCButtonFocusHandle]=[:]
     @ObservationIgnored var order:[String]=[]
     /// Escape on a control inside the target's scope that the control itself does not handle (Chrome: keydown bubbles
-    /// to the popup host, e.g. md-color-picker closing its popover from the focused trigger).
+    /// to the popup host, e.g. awc-color-picker closing its popover from the focused trigger).
     @ObservationIgnored var escape:(()->Bool)?
     #if canImport(AppKit)
     @ObservationIgnored weak var view:NSView?

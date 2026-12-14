@@ -68,8 +68,8 @@ import {
  * produced the fixture's own `projectedAmount`. Every number this screen shows
  * comes back out of that call. Nothing is added, subtracted, divided or
  * compared against a threshold in this file: where a ratio is wanted, the
- * component is given `value` and `max` and works it out itself (`md-meter`,
- * `md-progress-indicator`), which is exactly what those two props are for.
+ * component is given `value` and `max` and works it out itself (`awc-meter`,
+ * `awc-progress-indicator`), which is exactly what those two props are for.
  *
  * WHY THE SCENARIO CARRIES A SYNTHETIC ID. `goalProjection` memoises on
  * `goal.id`, so a modified goal reusing its own id would be served the
@@ -95,7 +95,7 @@ import {
  *
  * In the React reference the sliders update at pointer speed while the
  * projection, the chart and the readout follow as a DEFERRED value, and
- * `md-loading-indicator` is on exactly while the deferred value has not caught
+ * `awc-loading-indicator` is on exactly while the deferred value has not caught
  * up. Angular has no deferred-render primitive, so the same split is made by
  * hand: the LIVE inputs (`contribution`, `horizonIndex`) drive the sliders and
  * their head-row readouts synchronously, while everything measured — the
@@ -110,27 +110,27 @@ import {
  * ────────────────────────────────────────────────────────────────────────────
  * COMPONENT DECISIONS (all carried over from the React reference)
  *
- * `md-meter` vs `md-progress-indicator` is the load-bearing one: a meter is a
+ * `awc-meter` vs `awc-progress-indicator` is the load-bearing one: a meter is a
  * STATE ("how full"), a progress indicator is an ACTIVITY ("how far along").
  * So funding is a meter, every time; the review of the household's open
  * proposals — `completedStepCount` of `stepCount`, a multi-step job with a
  * measurable position — is the determinate progress indicator's canonical
  * case, one indicator per activity.
  *
- * `md-color-picker` is `variant="inline"` inside an accordion panel rather
- * than a popover: the panel surface is an `md-card`, which clips, and a
+ * `awc-color-picker` is `variant="inline"` inside an accordion panel rather
+ * than a popover: the panel surface is an `awc-card`, which clips, and a
  * popover anchored inside one is asking to be sliced in half the way
- * `md-badge` was. It earns its place because the kit has no goal-type palette
+ * `awc-badge` was. It earns its place because the kit has no goal-type palette
  * — `status.ts` gives asset classes one and objectives none — so the
  * category's colour in the chart legend is genuinely the reader's to assign.
  * `presets` are read from the live theme tokens, so the house colours are one
  * tap away and follow the dock's accent preset.
  *
- * The goal cards are NOT `interactive`. `md-card`'s manual is explicit: a card
+ * The goal cards are NOT `interactive`. `awc-card`'s manual is explicit: a card
  * whose content holds a focusable control (these hold chips) drops
  * `role="button"` and its tabindex, leaving mouse-only activation and no
  * keyboard path. Either the card is the control or its children are — so
- * selection is an `md-select` naming the objective, which is one labelled
+ * selection is an `awc-select` naming the objective, which is one labelled
  * control instead of twelve identically-named ones.
  *
  * PROPERTY BINDINGS AND STABLE REFERENCES. The React chart wrappers diff their
@@ -144,7 +144,7 @@ import {
 
 /* --------------------------------------------------------------- constants */
 
-/** `md-select`'s empty value means "nothing chosen", so the "all" row needs one of its own. */
+/** `awc-select`'s empty value means "nothing chosen", so the "all" row needs one of its own. */
 const ALL = 'all';
 
 /**
@@ -167,7 +167,7 @@ const SORT_OPTIONS: { value: NonNullable<GoalFilter['sortBy']>; labelKey: string
 ];
 
 /**
- * The theme roles offered as colour presets, in the order `md-color-picker`
+ * The theme roles offered as colour presets, in the order `awc-color-picker`
  * shows them. Role NAMES, not colours — they are resolved from the live token
  * sheet at render time, so the swatches follow the dock's accent preset and
  * dark mode instead of freezing a hex into this file.
@@ -250,7 +250,7 @@ function lastMemo<V>(): (key: string, build: () => V) => V {
         <span class="plan-control__value"><ng-content /></span>
       </div>
       <div class="plan-control__rail">
-        <md-slider
+        <awc-slider
           controlled
           size="sm"
           [attr.aria-label]="label"
@@ -262,7 +262,7 @@ function lastMemo<V>(): (key: string, build: () => V) => V {
           [attr.value-text]="valueText"
           (mdInput)="onSlide($event)"
           (mdChange)="onSlide($event)"
-        ></md-slider>
+        ></awc-slider>
       </div>
     </div>
   `,
@@ -288,9 +288,9 @@ export class SliderControlComponent {
 /* ---------------------------------------------------------------- goal card */
 
 /**
- * One objective, as a card. Read-only: selection is the panel's `md-select`.
+ * One objective, as a card. Read-only: selection is the panel's `awc-select`.
  *
- * An ATTRIBUTE selector on `md-card` itself, so this component IS the card the
+ * An ATTRIBUTE selector on `awc-card` itself, so this component IS the card the
  * `.grid-3` lays out — no wrapper element between the grid and the surface,
  * exactly the DOM the React build renders.
  *
@@ -306,7 +306,7 @@ export class SliderControlComponent {
  * only when it is on.
  */
 @Component({
-  selector: 'md-card[awcGoalCard]',
+  selector: 'awc-card[awcGoalCard]',
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   host: {
@@ -325,18 +325,18 @@ export class SliderControlComponent {
     MoneyComponent,
   ],
   template: `
-    <!-- --in-card: the md-card around this already draws the surface, so the
+    <!-- --in-card: the awc-card around this already draws the surface, so the
          body must not draw a second one — see the note in app.css. -->
     <div class="goal-row goal-row--in-card">
       <div class="row row--between">
         <span class="with-dot">
-          <md-status-dot awcDot kind="goal" [value]="goal.status"></md-status-dot>
+          <awc-status-dot awcDot kind="goal" [value]="goal.status"></awc-status-dot>
           @if (swatch) {
             <span class="plan-swatch" [style.background]="swatch"></span>
           }
           <span class="strong">{{ t(goal.typeKey) }}</span>
         </span>
-        <md-chip awcChip kind="priority" [value]="goal.priority"></md-chip>
+        <awc-chip awcChip kind="priority" [value]="goal.priority"></awc-chip>
       </div>
 
       <!-- A proper noun, or the objective belongs to the household itself. -->
@@ -369,7 +369,7 @@ export class SliderControlComponent {
             })
           })
         }}</bdi>
-        <md-chip awcChip kind="goal" [value]="goal.status"></md-chip>
+        <awc-chip awcChip kind="goal" [value]="goal.status"></awc-chip>
       </div>
 
       <dl class="dl">
@@ -434,12 +434,12 @@ export class GoalCardComponent extends ShowcaseComponent {
               <span class="strong">{{ t(proposal.typeKey) }}</span>
               <bdi class="muted">{{ position(proposal) }}</bdi>
             </div>
-            <md-progress-indicator
+            <awc-progress-indicator
               variant="linear"
               [attr.value]="proposal.completedStepCount"
               [attr.max]="proposal.stepCount"
               [attr.label]="position(proposal)"
-            ></md-progress-indicator>
+            ></awc-progress-indicator>
             <div class="row row--between">
               <span class="muted">{{ stepName(proposal) }}</span>
               <span class="muted">
@@ -477,13 +477,13 @@ export class AdviceInFlightComponent extends ShowcaseComponent {
 
 /**
  * The mandate the growth assumption comes from. A standalone accordion item —
- * an ATTRIBUTE selector on `md-accordion-item` itself, so the accordion sees a
+ * an ATTRIBUTE selector on `awc-accordion-item` itself, so the accordion sees a
  * direct item child rather than a wrapper it cannot manage. The React
  * reference returns `null` for an unknown household; here the SCREEN guards
  * with the same kit lookup, because a host element cannot remove itself.
  */
 @Component({
-  selector: 'md-accordion-item[awcMandateAssumptions]',
+  selector: 'awc-accordion-item[awcMandateAssumptions]',
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
   host: {
@@ -494,9 +494,9 @@ export class AdviceInFlightComponent extends ShowcaseComponent {
   template: `
     @if (household; as household) {
       <div class="row">
-        <md-chip awcChip kind="riskProfile" [value]="household.riskProfile"></md-chip>
-        <md-chip awcChip kind="strategy" [value]="household.strategy"></md-chip>
-        <md-chip awcChip kind="mandate" [value]="household.mandate"></md-chip>
+        <awc-chip awcChip kind="riskProfile" [value]="household.riskProfile"></awc-chip>
+        <awc-chip awcChip kind="strategy" [value]="household.strategy"></awc-chip>
+        <awc-chip awcChip kind="mandate" [value]="household.mandate"></awc-chip>
       </div>
       <dl class="dl">
         <div awcFact [label]="t('wealth.table.benchmark')">
@@ -558,8 +558,8 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
     <!--
       THE WHAT-IF CONTROLS ARE DECLARED ONCE and instantiated in exactly ONE
       place — inline in the projection panel above the 900px breakpoint, inside
-      an md-bottom-sheet below it. Rendering both and hiding one with CSS would
-      put two identically-labelled sliders in the document, and md-bottom-sheet
+      an awc-bottom-sheet below it. Rendering both and hiding one with CSS would
+      put two identically-labelled sliders in the document, and awc-bottom-sheet
       never unmounts its content, so the copy in the sheet would be permanent.
       The ng-template lives at the template root so both outlets can reach it.
     -->
@@ -603,13 +603,13 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
               locale, so borrowing it is the least-wrong option until
               wealth.action.reset exists. Flagged in the handover.
             -->
-            <md-button
+            <awc-button
               variant="text"
               size="sm"
               icon="restart_alt"
               [attr.disabled]="adjusted ? null : ''"
               (mdClick)="resetScenario()"
-            >{{ t('action.reset') }}</md-button>
+            >{{ t('action.reset') }}</awc-button>
           </div>
         </div>
       }
@@ -627,7 +627,7 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
       [hasActions]="true"
       [customSkeleton]="true"
     >
-      <md-chip
+      <awc-chip
         aside
         variant="assist"
         appearance="outlined"
@@ -635,16 +635,16 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
         [attr.label]="
           t('wealth.app.reportingDate', { date: t.formatDate(reportingDate, 'medium') })
         "
-      ></md-chip>
+      ></awc-chip>
 
-      <md-button
+      <awc-button
         actions
         variant="text"
         size="sm"
         icon="filter_list_off"
         [attr.disabled]="filtering ? null : ''"
         (mdClick)="clearFilters()"
-      >{{ t('wealth.action.clearFilters') }}</md-button>
+      >{{ t('wealth.action.clearFilters') }}</awc-button>
 
       <section class="kpi-grid">
         <awc-kpi-tile [label]="t('wealth.table.targetAmount')" [hasFoot]="true">
@@ -653,7 +653,7 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
           </ng-container>
           <ng-container ngProjectAs="[hint]">{{ t('wealth.kpi.goals') }}</ng-container>
           <ng-container ngProjectAs="[trailing]">
-            <md-chip awcCount [value]="summary.count"></md-chip>
+            <awc-chip awcCount [value]="summary.count"></awc-chip>
           </ng-container>
         </awc-kpi-tile>
 
@@ -672,11 +672,11 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
           }}</ng-container>
           <ng-container ngProjectAs="[hint]">{{ t('wealth.kpi.goalsAtRisk') }}</ng-container>
           <ng-container ngProjectAs="[trailing]">
-            <md-chip
+            <awc-chip
               awcCount
               [value]="summary.atRisk + summary.behind"
               [color]="summary.atRisk + summary.behind > 0 ? 'warning' : 'primary'"
-            ></md-chip>
+            ></awc-chip>
           </ng-container>
         </awc-kpi-tile>
 
@@ -698,50 +698,50 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
         [subtitle]="t('wealth.common.showing', { shown: summary.count, total: total })"
       >
         <div class="plan-filters">
-          <md-select
+          <awc-select
             variant="outlined"
             full-width
             [attr.label]="t('wealth.table.household')"
             [attr.value]="householdId"
             (mdChange)="onHousehold($event)"
           >
-            <md-select-option [attr.value]="all">{{ t('wealth.common.all') }}</md-select-option>
+            <awc-select-option [attr.value]="all">{{ t('wealth.common.all') }}</awc-select-option>
             @for (household of households; track household.id) {
-              <md-select-option [attr.value]="household.id">{{ household.name }}</md-select-option>
+              <awc-select-option [attr.value]="household.id">{{ household.name }}</awc-select-option>
             }
-          </md-select>
+          </awc-select>
 
-          <md-select
+          <awc-select
             variant="outlined"
             full-width
             [attr.label]="t('wealth.table.type')"
             [attr.value]="type"
             (mdChange)="onType($event)"
           >
-            <md-select-option [attr.value]="all">{{ t('wealth.common.all') }}</md-select-option>
+            <awc-select-option [attr.value]="all">{{ t('wealth.common.all') }}</awc-select-option>
             @for (value of options.types; track value) {
-              <md-select-option [attr.value]="value">{{
+              <awc-select-option [attr.value]="value">{{
                 t('wealth.goalType.' + value)
-              }}</md-select-option>
+              }}</awc-select-option>
             }
-          </md-select>
+          </awc-select>
 
-          <md-select
+          <awc-select
             variant="outlined"
             full-width
             [attr.label]="t('wealth.table.status')"
             [attr.value]="status"
             (mdChange)="onStatus($event)"
           >
-            <md-select-option [attr.value]="all">{{ t('wealth.common.all') }}</md-select-option>
+            <awc-select-option [attr.value]="all">{{ t('wealth.common.all') }}</awc-select-option>
             @for (value of options.statuses; track value) {
-              <md-select-option [attr.value]="value">{{
+              <awc-select-option [attr.value]="value">{{
                 t('wealth.goalStatus.' + value)
-              }}</md-select-option>
+              }}</awc-select-option>
             }
-          </md-select>
+          </awc-select>
 
-          <md-select
+          <awc-select
             variant="outlined"
             full-width
             [attr.label]="t('wealth.action.sortBy')"
@@ -749,11 +749,11 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
             (mdChange)="onSort($event)"
           >
             @for (option of sortOptions; track option.value) {
-              <md-select-option [attr.value]="option.value">{{
+              <awc-select-option [attr.value]="option.value">{{
                 t(option.labelKey)
-              }}</md-select-option>
+              }}</awc-select-option>
             }
-          </md-select>
+          </awc-select>
         </div>
 
         @if (filtered.length === 0) {
@@ -761,12 +761,12 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
         } @else {
           <div class="grid-3 plan-goals">
             @for (goal of filtered; track goal.id) {
-              <md-card
+              <awc-card
                 awcGoalCard
                 [goal]="goal"
                 [selected]="selected?.id === goal.id"
                 [swatch]="categoryColors[goal.type]"
-              ></md-card>
+              ></awc-card>
             }
           </div>
         }
@@ -783,27 +783,27 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
                    — a spinner that moves the controls it is reporting on. -->
               <span class="plan-busy" [attr.aria-hidden]="!recomputing">
                 @if (recomputing) {
-                  <md-loading-indicator
+                  <awc-loading-indicator
                     [attr.label]="t('wealth.panel.projection')"
-                  ></md-loading-indicator>
+                  ></awc-loading-indicator>
                 }
               </span>
-              <md-select
+              <awc-select
                 variant="outlined"
                 [attr.label]="t('wealth.table.goal')"
                 [attr.value]="goal.id"
                 (mdChange)="onGoalPick($event)"
               >
                 @for (option of filtered; track option.id) {
-                  <md-select-option [attr.value]="option.id">{{
+                  <awc-select-option [attr.value]="option.id">{{
                     t(option.typeKey) + ' · ' + option.householdName
-                  }}</md-select-option>
+                  }}</awc-select-option>
                 }
-              </md-select>
+              </awc-select>
               @if (compact()) {
-                <md-button variant="tonal" size="sm" icon="tune" (mdClick)="sheetOpen = true">{{
+                <awc-button variant="tonal" size="sm" icon="tune" (mdClick)="sheetOpen = true">{{
                   t('wealth.panel.projection')
-                }}</md-button>
+                }}</awc-button>
               }
             </div>
 
@@ -815,7 +815,7 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
                    animation per move is noise, not motion design. The value
                    axis starts at zero because area encodes magnitude. -->
               <awc-chart
-                tag="md-area-chart"
+                tag="awc-area-chart"
                 [label]="t(goal.typeKey) + ' · ' + goal.householdName"
                 [series]="series"
                 [xAxis]="xAxis"
@@ -856,7 +856,7 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
                 fixture's own projection, not this scenario's, and borrowing
                 the baseline's colour would claim a verdict nothing computed.
               -->
-              <md-meter
+              <awc-meter
                 [attr.value]="scenarioProjected"
                 min="0"
                 [attr.max]="goal.targetAmount"
@@ -872,7 +872,7 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
                     maximumFractionDigits: 1
                   })
                 "
-              ></md-meter>
+              ></awc-meter>
 
               @if (!compact()) {
                 <ng-container [ngTemplateOutlet]="controlsTpl" />
@@ -882,8 +882,8 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
 
           <div class="stack">
             <awc-panel>
-              <md-accordion variant="outlined" heading-level="3" default-expanded="0">
-                <md-accordion-item [attr.headline]="assumedGrowthText" icon="functions">
+              <awc-accordion variant="outlined" heading-level="3" default-expanded="0">
+                <awc-accordion-item [attr.headline]="assumedGrowthText" icon="functions">
                   <dl class="dl">
                     <div awcFact [label]="t('wealth.table.current')">
                       <span awcMoney [value]="goal.currentAmount"></span>
@@ -917,16 +917,16 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
                   <p class="muted">{{
                     t('wealth.common.since', { date: t.formatDate(goal.createdDate, 'medium') })
                   }}</p>
-                </md-accordion-item>
+                </awc-accordion-item>
 
                 @if (mandateHousehold) {
-                  <md-accordion-item
+                  <awc-accordion-item
                     awcMandateAssumptions
                     [householdId]="goal.householdId"
-                  ></md-accordion-item>
+                  ></awc-accordion-item>
                 }
 
-                <md-accordion-item [attr.headline]="t(goal.typeKey)" icon="palette">
+                <awc-accordion-item [attr.headline]="t(goal.typeKey)" icon="palette">
                   <!--
                     The category's colour in the chart legend.
 
@@ -940,7 +940,7 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
                     the picker's manual is explicit that the first fires per
                     pointer move and only the second is a decision.
                   -->
-                  <md-color-picker
+                  <awc-color-picker
                     class="plan-picker"
                     variant="inline"
                     format="hex"
@@ -950,9 +950,9 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
                     [attr.aria-label]="t(goal.typeKey)"
                     (mdInput)="onPickerInput($event)"
                     (mdChange)="onPickerChange($event)"
-                  ></md-color-picker>
-                </md-accordion-item>
-              </md-accordion>
+                  ></awc-color-picker>
+                </awc-accordion-item>
+              </awc-accordion>
             </awc-panel>
 
             <awc-panel [title]="t('wealth.panel.review')" [subtitle]="goal.householdName">
@@ -982,7 +982,7 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
           Escape — and all four emit mdClose, which is what the handler below
           listens to.
         -->
-        <md-bottom-sheet
+        <awc-bottom-sheet
           [attr.open]="sheetOpen ? '' : null"
           variant="standard"
           closeable
@@ -994,7 +994,7 @@ export class MandateAssumptionsComponent extends ShowcaseComponent {
           <div class="plan-sheet-body">
             <ng-container [ngTemplateOutlet]="controlsTpl" />
           </div>
-        </md-bottom-sheet>
+        </awc-bottom-sheet>
       }
 
       <!--
@@ -1357,7 +1357,7 @@ export class PlanningScreen extends ShowcaseComponent implements OnInit, OnDestr
 
   /**
    * The MD3 colour roles resolved to the hex strings the current theme
-   * defines. `md-color-picker` needs concrete colours for `value` and
+   * defines. `awc-color-picker` needs concrete colours for `value` and
    * `presets` — a `var(--md-sys-color-primary)` reference is not something it
    * can parse — so the values are read back off the token sheet, which is the
    * one place they are defined. Keyed on theme|seed: both rewrite these custom

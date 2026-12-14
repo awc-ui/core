@@ -83,9 +83,9 @@ function press() {
               <Count :value="summary.group.memberCount" compact />
               {{ t('community.count.members').toLocaleLowerCase(t.locale) }}
             </span>
-            <md-button v-if="action" :variant="action.variant" :icon="action.icon" @click="press">
+            <awc-button v-if="action" :variant="action.variant" :icon="action.icon" @click="press">
               {{ t(action.labelKey) }}
-            </md-button>
+            </awc-button>
           </div>
           <p>{{ t(summary.group.descriptionKey) }}</p>
           <p v-if="summary.group.joinedAt" class="person-row__meta">

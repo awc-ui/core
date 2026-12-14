@@ -82,7 +82,7 @@
     sectorId = '';
     // The custom elements own their own visual state, so the reset has to be
     // pushed back into them; Svelte does not re-render an attribute it never set.
-    severitySet?.querySelectorAll('md-segmented-button').forEach((segment) => {
+    severitySet?.querySelectorAll('awc-segmented-button').forEach((segment) => {
       (segment as unknown as { selected: boolean }).selected = false;
     });
     if (sectorSelect) (sectorSelect as unknown as { value: string }).value = '';
@@ -97,29 +97,29 @@
   })}
 >
   <svelte:fragment slot="aside">
-    <md-chip
+    <awc-chip
       variant="assist"
       appearance="filled"
       color="error"
       icon="crisis_alert"
       label={$t('common.showing', { shown: rows.length, total: signals.length })}
-    ></md-chip>
+    ></awc-chip>
   </svelte:fragment>
 
   <Panel title={$t('action.filter')} subtitle={$t('table.severity')}>
     <div class="row">
-      <md-segmented-button-set
+      <awc-segmented-button-set
         bind:this={severitySet}
         multiselect
         aria-label={$t('table.severity')}
         on:mdChange={onSeverityChange}
       >
         {#each SEVERITIES as severity (severity)}
-          <md-segmented-button value={severity} label={$t(`severity.${severity}`)}></md-segmented-button>
+          <awc-segmented-button value={severity} label={$t(`severity.${severity}`)}></awc-segmented-button>
         {/each}
-      </md-segmented-button-set>
+      </awc-segmented-button-set>
 
-      <md-select
+      <awc-select
         bind:this={sectorSelect}
         label={$t('table.sector')}
         placeholder={$t('common.all')}
@@ -128,15 +128,15 @@
         on:mdChange={onSectorChange}
       >
         {#each sectors as sector (sector.id)}
-          <md-select-option value={sector.id} label={$t(sector.nameKey)}>
+          <awc-select-option value={sector.id} label={$t(sector.nameKey)}>
             {$t(sector.nameKey)}
-          </md-select-option>
+          </awc-select-option>
         {/each}
-      </md-select>
+      </awc-select>
 
-      <md-button variant="text" size="sm" icon="filter_alt_off" on:click={clearFilters}>
+      <awc-button variant="text" size="sm" icon="filter_alt_off" on:click={clearFilters}>
         {$t('action.clearFilters')}
-      </md-button>
+      </awc-button>
     </div>
   </Panel>
 
@@ -144,27 +144,27 @@
     {#if rows.length === 0}
       <EmptyState message={$t('empty.signals')} hint />
     {:else}
-      <md-table-container variant="outlined" max-height="60vh">
-        <md-table
+      <awc-table-container variant="outlined" max-height="60vh">
+        <awc-table
           label={$t('screen.watchlist.title')}
           column-template={TABLES.watchlist.columns}
           min-width={TABLES.watchlist.minWidth}
           frozen-header
           striped
         >
-          <md-table-head>
-            <md-table-row rowgroup="head">
+          <awc-table-head>
+            <awc-table-row rowgroup="head">
               {#each head as cell (cell.label)}
-                <md-table-cell head scope="col" numeric={cell.numeric || undefined}>
+                <awc-table-cell head scope="col" numeric={cell.numeric || undefined}>
                   {cell.label}
-                </md-table-cell>
+                </awc-table-cell>
               {/each}
-            </md-table-row>
-          </md-table-head>
-          <md-table-body>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body>
             {#each rows as signal (signal.id)}
-              <md-table-row value={signal.id}>
-                <md-table-cell>
+              <awc-table-row value={signal.id}>
+                <awc-table-cell>
                   <!-- The severity marker leads the row, beside the obligor's
                        name — the same shape the counterparty table uses for its
                        watchlist dot, so a reader scanning the first column sees
@@ -175,11 +175,11 @@
                       {signal.counterpartyName}
                     </Drill>
                   </span>
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <Drill href={route.sector(signal.sectorId)}>{$t(`sector.${signal.sectorId}`)}</Drill>
-                </md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>
                   <!-- The signal row carries the grade but not the band, so the
                        band comes from the rating scale rather than from a second
                        set of thresholds invented here. -->
@@ -188,26 +188,26 @@
                     value={signal.ratingLabel}
                     band={getRatingGrade(signal.grade)?.band ?? 'speculative'}
                   />
-                </md-table-cell>
-                <md-table-cell>{$t(signal.typeKey)}</md-table-cell>
-                <md-table-cell>
+                </awc-table-cell>
+                <awc-table-cell>{$t(signal.typeKey)}</awc-table-cell>
+                <awc-table-cell>
                   <SeverityChip severity={signal.severity} />
-                </md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell numeric>
                   {$t.formatCurrency(signal.ead, { notation: 'compact' })}
-                </md-table-cell>
-                <md-table-cell>{$t.formatDate(signal.openedDate, 'medium')}</md-table-cell>
-                <md-table-cell numeric>
+                </awc-table-cell>
+                <awc-table-cell>{$t.formatDate(signal.openedDate, 'medium')}</awc-table-cell>
+                <awc-table-cell numeric>
                   <span title={$t('signal.openFor', { days: signal.daysOpen })}>
                     {$t.formatNumber(signal.daysOpen)}
                   </span>
-                </md-table-cell>
-                <md-table-cell>{signal.owner}</md-table-cell>
-              </md-table-row>
+                </awc-table-cell>
+                <awc-table-cell>{signal.owner}</awc-table-cell>
+              </awc-table-row>
             {/each}
-          </md-table-body>
-        </md-table>
-      </md-table-container>
+          </awc-table-body>
+        </awc-table>
+      </awc-table-container>
     {/if}
   </Panel>
 </Shell>

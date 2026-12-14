@@ -10,19 +10,19 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdColorPickerCustomEvent } from "@awc-ui/core";
+import type { AwcColorPickerCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdColorPicker as MdColorPickerElement, defineCustomElement as defineMdColorPicker } from "@awc-ui/core/dist/components/md-color-picker.js";
+import { AwcColorPicker as AwcColorPickerElement, defineCustomElement as defineAwcColorPicker } from "@awc-ui/core/dist/components/awc-color-picker.js";
 
 export type MdColorPickerEvents = {
-    onMdInput: EventName<MdColorPickerCustomEvent<{ value: string }>>,
-    onMdChange: EventName<MdColorPickerCustomEvent<{ value: string }>>,
-    onMdOpenChange: EventName<MdColorPickerCustomEvent<{ open: boolean }>>
+    onMdInput: EventName<AwcColorPickerCustomEvent<{ value: string }>>,
+    onMdChange: EventName<AwcColorPickerCustomEvent<{ value: string }>>,
+    onMdOpenChange: EventName<AwcColorPickerCustomEvent<{ open: boolean }>>
 };
 
-export const MdColorPicker: StencilReactComponent<MdColorPickerElement, MdColorPickerEvents, Components.MdColorPicker> = /*@__PURE__*/ createComponent<MdColorPickerElement, MdColorPickerEvents, Components.MdColorPicker>({
-    tagName: 'md-color-picker',
-    elementClass: MdColorPickerElement,
+export const MdColorPicker: StencilReactComponent<AwcColorPickerElement, MdColorPickerEvents, Components.AwcColorPicker> = /*@__PURE__*/ createComponent<AwcColorPickerElement, MdColorPickerEvents, Components.AwcColorPicker>({
+    tagName: 'awc-color-picker',
+    elementClass: AwcColorPickerElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -30,5 +30,5 @@ export const MdColorPicker: StencilReactComponent<MdColorPickerElement, MdColorP
         onMdChange: 'mdChange',
         onMdOpenChange: 'mdOpenChange'
     } as MdColorPickerEvents,
-    defineCustomElement: defineMdColorPicker
+    defineCustomElement: defineAwcColorPicker
 });

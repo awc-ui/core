@@ -18,10 +18,10 @@ import { useT as usePictorT } from '@/lib/showcase';
  * WHY THE NAVIGATION IS SHAPED THIS WAY — the three rules from §7 of
  * `main-llm.md` that this file exists to obey:
  *
- *   - Destinations are `md-navigation-rail` / `md-navigation-bar`, never
- *     `md-tabs`. `md-tabs` switches sibling views of the SAME data; a screen
+ *   - Destinations are `awc-navigation-rail` / `awc-navigation-bar`, never
+ *     `awc-tabs`. `awc-tabs` switches sibling views of the SAME data; a screen
  *     agent that wants a tabbed panel inside one screen may use it there.
- *   - The rail's primary action is an `md-fab` in `slot="fab"`, which is the
+ *   - The rail's primary action is an `awc-fab` in `slot="fab"`, which is the
  *     only slot it belongs in. The rail morphs its `extended` state, so this
  *     file never sets it.
  *   - Exactly ONE navigation surface is present at a time. The rail and the bar
@@ -122,7 +122,7 @@ function AppBar() {
   useCustomEvent<CustomEvent>(ref, 'mdLeadingClick', () => toggleRail());
 
   return (
-    <md-app-bar
+    <awc-app-bar
       ref={ref}
       class="shell__appbar"
       variant="small"
@@ -148,20 +148,20 @@ function AppBar() {
         <button className="pictor-command-trigger" type="button" onClick={() => window.dispatchEvent(new CustomEvent('pictor:commands'))} aria-label={p("Open command palette")}>
           <span>{p("Quick actions")}</span><kbd>⌘ K</kbd>
         </button>
-        <md-button variant="text" icon="widgets" onClick={() => window.dispatchEvent(new CustomEvent('pictor:components'))}>{p("Components")}</md-button>
+        <awc-button variant="text" icon="widgets" onClick={() => window.dispatchEvent(new CustomEvent('pictor:components'))}>{p("Components")}</awc-button>
       </div>
       {/* `src` is the viewer's generated portrait; `name` supplies the initials
           for the moment before it decodes. Presentational — the avatar is not a
           control and opens nothing; the Profile destination is how you get
           there. */}
-      <md-avatar
+      <awc-avatar
         slot="trailing"
         src={viewer.art.src}
         name={viewer.displayName}
         label={t('design.app.viewer', { name: viewer.displayName })}
         size="small"
       />
-    </md-app-bar>
+    </awc-app-bar>
   );
 }
 
@@ -199,7 +199,7 @@ function Rail() {
       .composedPath()
       .find(
         (node): node is HTMLElement =>
-          node instanceof HTMLElement && node.tagName === 'MD-NAVIGATION-RAIL-TAB',
+          node instanceof HTMLElement && node.tagName === 'AWC-NAVIGATION-RAIL-TAB',
       );
     const value = tab?.getAttribute('value');
     const destination = DESTINATIONS.find((d) => d.value === value);
@@ -209,7 +209,7 @@ function Rail() {
   });
 
   return (
-    <md-navigation-rail
+    <awc-navigation-rail
       ref={ref}
       class="shell__rail"
       label={t('design.nav.label')}
@@ -222,13 +222,13 @@ function Rail() {
         above the destinations. The rail drives its `extended` state from its own
         expansion, so `extended` is never set here.
 
-        `mdClick` on md-fab is dispatched cancelable but the component never
+        `mdClick` on awc-fab is dispatched cancelable but the component never
         reads `defaultPrevented` — there is no veto hook — so this listens and
         routes rather than pretending to intercept.
       */}
 
       {DESTINATIONS.map((destination) => (
-        <md-navigation-rail-tab
+        <awc-navigation-rail-tab
           key={destination.value}
           icon={destination.icon}
           label={t(destination.labelKey)}
@@ -242,7 +242,7 @@ function Rail() {
              ignore the one place a badge might later matter. */
         />
       ))}
-    </md-navigation-rail>
+    </awc-navigation-rail>
   );
 }
 
@@ -257,7 +257,7 @@ function Rail() {
  * therefore either duplicate a control that is already on screen, or point at a
  * screen that does not exist.
  *
- * `md-navigation-rail` renders nothing for an empty `slot="fab"`, so leaving it
+ * `awc-navigation-rail` renders nothing for an empty `slot="fab"`, so leaving it
  * out costs no layout.
  */
 
@@ -266,12 +266,12 @@ function Rail() {
 /**
  * The same five destinations, docked at the bottom, below 900px.
  *
- * FIVE IS THE CEILING. `md-navigation-bar` is specified for 3–5 and its manual
+ * FIVE IS THE CEILING. `awc-navigation-bar` is specified for 3–5 and its manual
  * says so twice; the kit's `DESTINATIONS` is sized for that, which is why the
  * post and person drills are not destinations.
  *
  * The click is vetoed in the CAPTURE phase, and that is not a style choice:
- * `md-navigation-tab` reads `event.defaultPrevented` before it acts, and with
+ * `awc-navigation-tab` reads `event.defaultPrevented` before it acts, and with
  * `href` set it navigates by `window.location.assign()` — a full page load of a
  * single-page application. A bubbling listener would run after that has already
  * been decided. The manual names this exact hook for SPA routing.
@@ -294,7 +294,7 @@ function Bar() {
         .composedPath()
         .find(
           (node): node is HTMLElement =>
-            node instanceof HTMLElement && node.tagName === 'MD-NAVIGATION-TAB',
+            node instanceof HTMLElement && node.tagName === 'AWC-NAVIGATION-TAB',
         );
       const value = tab?.dataset.value;
       const destination = DESTINATIONS.find((d) => d.value === value);
@@ -306,7 +306,7 @@ function Bar() {
   );
 
   return (
-    <md-navigation-bar
+    <awc-navigation-bar
       ref={ref}
       class="shell__bar"
       aria-label={t('design.nav.label')}
@@ -314,7 +314,7 @@ function Bar() {
       label-behavior="always"
     >
       {DESTINATIONS.map((destination) => (
-        <md-navigation-tab
+        <awc-navigation-tab
           key={destination.value}
           // `value` is not a prop on this component (the rail tab has one, this
           // one reports an index), so the routing key rides on a data attribute
@@ -332,7 +332,7 @@ function Bar() {
              ignore the one place a badge might later matter. */
         />
       ))}
-    </md-navigation-bar>
+    </awc-navigation-bar>
   );
 }
 
@@ -372,7 +372,7 @@ function Breadcrumbs({ crumbs }: { crumbs: CrumbSpec[] }) {
   );
 
   return (
-    <md-breadcrumbs
+    <awc-breadcrumbs
       ref={ref}
       label={t('design.nav.breadcrumb')}
       max-items="4"
@@ -380,10 +380,10 @@ function Breadcrumbs({ crumbs }: { crumbs: CrumbSpec[] }) {
       items-after-collapse="2"
     >
       {crumbs.map((crumb, index) => (
-        <md-breadcrumb-item
+        <awc-breadcrumb-item
           key={`${crumb.labelKey ?? crumb.label}-${index}`}
           /* The last crumb is the page you are already on, so it is never a
-             link — md-breadcrumbs promotes it to `current` and gives it
+             link — awc-breadcrumbs promotes it to `current` and gives it
              `aria-current="page"` itself. */
           href={crumb.href && index < crumbs.length - 1 ? withBase(crumb.href) : undefined}
         >
@@ -391,9 +391,9 @@ function Breadcrumbs({ crumbs }: { crumbs: CrumbSpec[] }) {
               returns exactly one of the two and never a pre-translated
               string. */}
           {crumb.labelKey ? t(crumb.labelKey) : crumb.label}
-        </md-breadcrumb-item>
+        </awc-breadcrumb-item>
       ))}
-    </md-breadcrumbs>
+    </awc-breadcrumbs>
   );
 }
 
@@ -503,12 +503,12 @@ export interface ScreenProps {
   /** Chips, dots or counts that belong beside the heading. */
   aside?: ReactNode;
   /**
-   * Screen-level actions, rendered inside an `md-toolbar`.
+   * Screen-level actions, rendered inside an `awc-toolbar`.
    *
    * A toolbar is ONE tab stop with arrow-key movement between the controls, so
    * put related actions here rather than scattering loose buttons across the
-   * heading. `md-icon-button` and `md-button` join the roving group; a
-   * `md-text-field` or `md-select` keeps its own tab stop. Emphasise at most
+   * heading. `awc-icon-button` and `awc-button` join the roving group; a
+   * `awc-text-field` or `awc-select` keeps its own tab stop. Emphasise at most
    * one of them — the FAB in the rail is already the screen's loudest control.
    */
   actions?: ReactNode;
@@ -567,11 +567,11 @@ export function Screen({
               surface-container and applies the MD3 expressive toolbar-only
               token map to the icon buttons inside it — which is scoped to
               slotted children, so it does not touch icon buttons elsewhere on
-              the screen. This is the app's ONLY `md-toolbar`; every screen's
+              the screen. This is the app's ONLY `awc-toolbar`; every screen's
               actions pass through here, so one attribute is every toolbar. */}
-          <md-toolbar variant="floating" color="vibrant" aria-label={t('design.nav.toolbar')}>
+          <awc-toolbar variant="floating" color="vibrant" aria-label={t('design.nav.toolbar')}>
             {actions}
-          </md-toolbar>
+          </awc-toolbar>
         </div>
       ) : null}
 
@@ -583,9 +583,9 @@ export function Screen({
 
         Two problems had to die here, and the second one killed three attempts.
 
-        FIRST: `md-*` components hydrate from lazily-loaded chunks, so a subtree
+        FIRST: `awc-*` components hydrate from lazily-loaded chunks, so a subtree
         mounted at the moment a placeholder is removed is revealed still
-        un-upgraded and contributing no size — `md-tab-panels` measured 0 for two
+        un-upgraded and contributing no size — `awc-tab-panels` measured 0 for two
         frames and everything below the tab bar rode 906px up the page. That is
         why the children go into the tree from the FIRST render and their chunks
         load during the placeholder's window.
@@ -610,7 +610,7 @@ export function Screen({
         the placeholder is the thing announcing.
 
         Rendered ONCE, never as a second copy: element ids in this app are
-        literals (`md-menu` resolves `anchor` with `getElementById`), so two
+        literals (`awc-menu` resolves `anchor` with `getElementById`), so two
         mounted copies would give two `#social-explore-sort` triggers and the
         menus would anchor to whichever came first.
       */}
@@ -634,7 +634,7 @@ export function Screen({
  *
  * `App` returns a different component per route, so everything it renders is
  * unmounted and rebuilt on every click. When the app bar and the rail lived
- * inside `<Screen>`, that meant a BRAND NEW `md-navigation-rail` on each
+ * inside `<Screen>`, that meant a BRAND NEW `awc-navigation-rail` on each
  * navigation — and a new element has nothing to animate FROM, so the active
  * indicator jumped to its destination instead of sliding, and the rail's
  * expand/collapse width transition never ran either. It was also why the rail
@@ -686,11 +686,11 @@ export function Panel({
    * React 18 maps `className` to the `class` attribute for HOST elements only.
    * On a custom element it passes the prop through under the name it was given,
    * so `className="panel"` emits a literal `className="panel"` attribute and
-   * the `.panel` rule never matches. Every `md-*` element in this app that
+   * the `.panel` rule never matches. Every `awc-*` element in this app that
    * needs a class uses `class`.
    */
   return (
-    <md-card variant={variant} class="panel" full-width>
+    <awc-card variant={variant} class="panel" full-width>
       <div className="panel__inner">
         {title ? (
           <div className="panel__head">
@@ -711,7 +711,7 @@ export function Panel({
         ) : null}
         {children}
       </div>
-    </md-card>
+    </awc-card>
   );
 }
 

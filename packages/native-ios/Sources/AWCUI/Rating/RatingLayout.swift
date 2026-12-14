@@ -1,6 +1,6 @@
 import Foundation
 
-// md-rating.css as a geometry + colour model (lockstep with RatingLayout.kt): the host row (items + value label),
+// awc-rating.css as a geometry + colour model (lockstep with RatingLayout.kt): the host row (items + value label),
 // each item box with its glyph layers (empty / filled with the inline-start clip / state layer / press ripple),
 // the hover pop, the focus ring and the value label, resolved the way Chrome lays them out.
 

@@ -10,17 +10,17 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdIconButtonCustomEvent } from "@awc-ui/core";
+import type { AwcIconButtonCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdIconButton as MdIconButtonElement, defineCustomElement as defineMdIconButton } from "@awc-ui/core/dist/components/md-icon-button.js";
+import { AwcIconButton as AwcIconButtonElement, defineCustomElement as defineAwcIconButton } from "@awc-ui/core/dist/components/awc-icon-button.js";
 
-export type MdIconButtonEvents = { onMdClick: EventName<MdIconButtonCustomEvent<{ selected: boolean }>> };
+export type MdIconButtonEvents = { onMdClick: EventName<AwcIconButtonCustomEvent<{ selected: boolean }>> };
 
-export const MdIconButton: StencilReactComponent<MdIconButtonElement, MdIconButtonEvents, Components.MdIconButton> = /*@__PURE__*/ createComponent<MdIconButtonElement, MdIconButtonEvents, Components.MdIconButton>({
-    tagName: 'md-icon-button',
-    elementClass: MdIconButtonElement,
+export const MdIconButton: StencilReactComponent<AwcIconButtonElement, MdIconButtonEvents, Components.AwcIconButton> = /*@__PURE__*/ createComponent<AwcIconButtonElement, MdIconButtonEvents, Components.AwcIconButton>({
+    tagName: 'awc-icon-button',
+    elementClass: AwcIconButtonElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: { onMdClick: 'mdClick' } as MdIconButtonEvents,
-    defineCustomElement: defineMdIconButton
+    defineCustomElement: defineAwcIconButton
 });

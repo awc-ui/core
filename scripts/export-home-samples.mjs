@@ -13,7 +13,7 @@ const { recipePropertyValues, usageSnippet, snippetLanguages } = await lab('usag
 const { blazorUsageSnippet, blazorUsageExample } = await lab('blazor-api-examples.js');
 const { components } = JSON.parse(await readFile(join(root, 'packages/native-compiler/generated/catalog.json'), 'utf8'));
 const docs = new URL('../apps/docs/src/data/', import.meta.url);
-const tags = (await readdir(new URL('components/', docs))).filter(name => name.endsWith('.json')).map(name => 'md-' + name.slice(0, -5));
+const tags = (await readdir(new URL('components/', docs))).filter(name => name.endsWith('.json')).map(name => 'awc-' + name.slice(0, -5));
 assert.deepEqual(components.map(c => c.tag).sort(), tags.sort(), 'Refresh documentation and native catalog from the same component release.');
 
 // Published component MDX pages are the source of truth for the homepage set.
@@ -42,7 +42,7 @@ assert.ok(catalogMain.every(component => component.parent === null),
 
 function razor(component, props, options) {
   // Ripple is a Core behavior built into MdButton. It has no standalone .NET wrapper.
-  if (component.tag === 'md-ripple') return `@using Awc.Blazor.Components
+  if (component.tag === 'awc-ripple') return `@using Awc.Blazor.Components
 
 @* MdButton includes the Material ripple on press. *@
 <MdButton Variant="MdButtonVariant.Tonal" Text="Tap to see the ripple" />`;
@@ -57,8 +57,8 @@ function razor(component, props, options) {
 const samples = catalogMain.map(component => {
   const { tag, name, category, parent } = component;
   // Use the compact composed table with its real header, body and footer.
-  const recipe = recipeFor(tag === 'md-table' ? 'md-table-container' : tag);
-  if (tag === 'md-snackbar') recipe.props.open = false;
+  const recipe = recipeFor(tag === 'awc-table' ? 'awc-table-container' : tag);
+  if (tag === 'awc-snackbar') recipe.props.open = false;
   const { html, mode, text } = recipe;
   assert.ok(html.includes('<' + tag), tag);
   assert.doesNotMatch(html, /<script|javascript:|on\w+\s*=\s*['"](?:function|\()/i);
@@ -70,7 +70,7 @@ const samples = catalogMain.map(component => {
   code.blazor = razor(component, props, opts);
   assert.equal(Object.keys(code).length, 8);
   assert.ok(Object.values(code).every(s => s.trim()), tag);
-  const icon = COMPONENT_ICONS[tag === 'md-segmented-button-set' ? 'md-segmented-button' : tag];
+  const icon = COMPONENT_ICONS[tag === 'awc-segmented-button-set' ? 'awc-segmented-button' : tag];
   assert.ok(icon, `Missing Laboratory icon for ${tag}`);
   return { tag, name, icon, category, parent, html, props, mode, code };
 });

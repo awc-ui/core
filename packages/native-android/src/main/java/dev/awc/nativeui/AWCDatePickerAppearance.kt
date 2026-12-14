@@ -2,7 +2,7 @@ package dev.awc.nativeui
 
 import androidx.compose.runtime.*
 
-// md-date-picker hooks (the source's `--md-date-picker-*` custom properties), the pinned "today", the controller and the
+// awc-date-picker hooks (the source's `--md-date-picker-*` custom properties), the pinned "today", the controller and the
 // resolved geometry: a port of AWCUI's DatePickerAppearance.swift.
 
 /** Hook suffix (`"container-color"`) or full name (`"--md-date-picker-container-color"`) → CSS value. */
@@ -56,7 +56,7 @@ internal val LocalAWCDatePickerController = compositionLocalOf<AWCDatePickerCont
 @Composable fun AWCDatePickerControllerScope(controller: AWCDatePickerController, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalAWCDatePickerController provides controller, content = content)
 
-/** Native counterpart of md-date-picker's methods. */
+/** Native counterpart of awc-date-picker's methods. */
 class AWCDatePickerController {
     internal var runtime: AWCDatePickerRuntime? = null
     /** `isDateDisabled`: days it returns true for are disabled (the source's per-cell predicate). */
@@ -80,7 +80,7 @@ class AWCDatePickerController {
     /** A non-empty message makes the picker invalid (`customError`) until it is cleared with "". */
     fun setCustomValidity(message: String) { runtime?.let { it.customValidity = message; it.revalidate() } }
 }
-/** md-date-picker's constraint validity, as the source's `getValidity()` record (`flags` holds the failing reasons only). */
+/** awc-date-picker's constraint validity, as the source's `getValidity()` record (`flags` holds the failing reasons only). */
 data class AWCDatePickerValidity(val valid: Boolean = true, val validationMessage: String = "", val valueMissing: Boolean = false, val customError: Boolean = false) {
     val value: Map<String, Any?> get() = mapOf("valid" to valid, "validationMessage" to validationMessage,
         "flags" to buildMap<String, Any?> { if (valueMissing) put("valueMissing", true); if (customError) put("customError", true) })

@@ -20,9 +20,9 @@ locale-aware percentage by default, or units/currency/plain numbers via
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 20px; inline-size: 100%; max-inline-size: 360px;">
-  <md-meter value="65" label="Storage used" show-label show-value></md-meter>
-  <md-meter value="82" color="warning" label="Quota used" show-label show-value></md-meter>
-  <md-meter value="3" max="10" color="success" label="Seats taken" value-text="3 of 10 seats" show-label show-value></md-meter>
+  <awc-meter value="65" label="Storage used" show-label show-value></awc-meter>
+  <awc-meter value="82" color="warning" label="Quota used" show-label show-value></awc-meter>
+  <awc-meter value="3" max="10" color="success" label="Seats taken" value-text="3 of 10 seats" show-label show-value></awc-meter>
 </div>`}
   label="Live preview"
   storyId="communication-meter--playground"
@@ -31,8 +31,8 @@ locale-aware percentage by default, or units/currency/plain numbers via
 :::note[Read-only by design]
 A meter is a *reading*, not a control: no events, no methods, no slots, nothing
 focusable. If the user should change the value, you want
-[`md-slider`](/components/slider/); if you are visualising an *activity*, you
-want [`md-progress-indicator`](/components/progress-indicator/).
+[`awc-slider`](/components/slider/); if you are visualising an *activity*, you
+want [`awc-progress-indicator`](/components/progress-indicator/).
 :::
 
 :::note[Not a Material Design 3 component]
@@ -44,7 +44,7 @@ progress-indicator geometry, so the visuals follow M3 while the semantics follow
 
 ## Install
 
-<ComponentSetup tag="md-meter" example="" />
+<ComponentSetup tag="awc-meter" example="" />
 
 ## When to use
 
@@ -57,16 +57,16 @@ progress-indicator geometry, so the visuals follow M3 while the semantics follow
 
 | Situation | Use instead |
 |---|---|
-| How far along an **activity** is (upload, install, load) | [`md-progress-indicator`](/components/progress-indicator/) |
-| An unknown-length wait | [`md-loading-indicator`](/components/loading-indicator/) |
-| The user should **change** the value | [`md-slider`](/components/slider/) |
-| A score the user assigns | [`md-rating`](/components/rating/) |
-| A tiny binary/status signal | [`md-status-dot`](/components/status-dot/) or [`md-badge`](/components/badge/) |
+| How far along an **activity** is (upload, install, load) | [`awc-progress-indicator`](/components/progress-indicator/) |
+| An unknown-length wait | [`awc-loading-indicator`](/components/loading-indicator/) |
+| The user should **change** the value | [`awc-slider`](/components/slider/) |
+| A score the user assigns | [`awc-rating`](/components/rating/) |
+| A tiny binary/status signal | [`awc-status-dot`](/components/status-dot/) or [`awc-badge`](/components/badge/) |
 
 :::tip[Meter vs progress indicator]
 The load-bearing distinction: a meter shows a **state** ("how full"), a
 progress indicator shows an **activity** ("how far along"). That is why
-`md-meter` deliberately has no indeterminate mode, no M3-Expressive 4px gap, no
+`awc-meter` deliberately has no indeterminate mode, no M3-Expressive 4px gap, no
 stop dot and no completion animation — it is a plain track + fill that sits
 still.
 :::
@@ -79,11 +79,11 @@ still.
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 20px; inline-size: 100%; max-inline-size: 360px;">
-  <md-meter value="0" label="Empty" show-label show-value></md-meter>
-  <md-meter value="50" label="Half" show-label show-value></md-meter>
-  <md-meter value="100" label="Full" show-label show-value></md-meter>
-  <md-meter value="150" label="Clamped from 150" show-label show-value></md-meter>
-  <md-meter min="100" max="200" value="150" label="Range 100–200" show-label show-value></md-meter>
+  <awc-meter value="0" label="Empty" show-label show-value></awc-meter>
+  <awc-meter value="50" label="Half" show-label show-value></awc-meter>
+  <awc-meter value="100" label="Full" show-label show-value></awc-meter>
+  <awc-meter value="150" label="Clamped from 150" show-label show-value></awc-meter>
+  <awc-meter min="100" max="200" value="150" label="Range 100–200" show-label show-value></awc-meter>
 </div>`}
   label="Clamping and custom ranges"
   storyId="communication-meter--playground"
@@ -101,10 +101,10 @@ label start-aligned, formatted value end-aligned. The visible value span is
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 20px; inline-size: 100%; max-inline-size: 360px;">
-  <md-meter value="40" label="Bare track (label is ARIA-only)"></md-meter>
-  <md-meter value="40" label="Label only" show-label></md-meter>
-  <md-meter value="40" label="Value only" show-value></md-meter>
-  <md-meter value="40" label="Label and value" show-label show-value></md-meter>
+  <awc-meter value="40" label="Bare track (label is ARIA-only)"></awc-meter>
+  <awc-meter value="40" label="Label only" show-label></awc-meter>
+  <awc-meter value="40" label="Value only" show-value></awc-meter>
+  <awc-meter value="40" label="Label and value" show-label show-value></awc-meter>
 </div>`}
   label="Header combinations"
   storyId="communication-meter--with-label-and-value"
@@ -126,18 +126,18 @@ the runtime's default.
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 20px; inline-size: 100%; max-inline-size: 360px;">
-  <md-meter value="24" label="Default percent" show-label show-value></md-meter>
-  <md-meter id="meter-gb" value="256" max="512" label="Gigabytes" show-label show-value></md-meter>
-  <md-meter id="meter-eur" value="750" max="1000" locale="de-DE" label="Budget spent" show-label show-value></md-meter>
-  <md-meter value="3" max="10" value-text="3 of 10 seats" label="Custom text" show-label show-value></md-meter>
+  <awc-meter value="24" label="Default percent" show-label show-value></awc-meter>
+  <awc-meter id="meter-gb" value="256" max="512" label="Gigabytes" show-label show-value></awc-meter>
+  <awc-meter id="meter-eur" value="750" max="1000" locale="de-DE" label="Budget spent" show-label show-value></awc-meter>
+  <awc-meter value="3" max="10" value-text="3 of 10 seats" label="Custom text" show-label show-value></awc-meter>
 </div>`}
   script={`
   var gb = root.querySelector('#meter-gb');
   var eur = root.querySelector('#meter-eur');
   gb.formatOptions = { style: 'unit', unit: 'gigabyte' };
   eur.formatOptions = { style: 'currency', currency: 'EUR' };`}
-  htmlForCode={`<md-meter id="meter-gb" value="256" max="512" label="Gigabytes" show-label show-value></md-meter>
-<md-meter id="meter-eur" value="750" max="1000" locale="de-DE" label="Budget spent" show-label show-value></md-meter>
+  htmlForCode={`<awc-meter id="meter-gb" value="256" max="512" label="Gigabytes" show-label show-value></awc-meter>
+<awc-meter id="meter-eur" value="750" max="1000" locale="de-DE" label="Budget spent" show-label show-value></awc-meter>
 
 \x3Cscript type="module">
   const gb = document.getElementById('meter-gb');
@@ -148,21 +148,21 @@ the runtime's default.
   angular={`import { Component } from '@angular/core';
 
 // Bind the CAMELCASE name. [format-options]="…" would set a
-// "format-options" property that md-meter never reads, and the
+// "format-options" property that awc-meter never reads, and the
 // meter would silently fall back to the default percent output.
 @Component({
   selector: 'app-formatted-meters',
   template: \`
-    <md-meter
+    <awc-meter
       [formatOptions]="gbFormat"
       value="256"
       max="512"
       label="Gigabytes"
       show-label
       show-value
-    ></md-meter>
+    ></awc-meter>
 
-    <md-meter
+    <awc-meter
       [formatOptions]="eurFormat"
       locale="de-DE"
       value="750"
@@ -170,7 +170,7 @@ the runtime's default.
       label="Budget spent"
       show-label
       show-value
-    ></md-meter>
+    ></awc-meter>
   \`,
 })
 export class FormattedMetersComponent {
@@ -187,7 +187,7 @@ const eurFormat: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR'
 <template>
   <!-- :formatOptions, not :format-options — Vue only sets a binding as a DOM
        property when the name exists on the element. -->
-  <md-meter
+  <awc-meter
     :formatOptions="gbFormat"
     value="256"
     max="512"
@@ -196,7 +196,7 @@ const eurFormat: Intl.NumberFormatOptions = { style: 'currency', currency: 'EUR'
     show-value
   />
 
-  <md-meter
+  <awc-meter
     :formatOptions="eurFormat"
     locale="de-DE"
     value="750"
@@ -235,13 +235,13 @@ fill on a secondary-container track.
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 20px; inline-size: 100%; max-inline-size: 360px;">
-  <md-meter value="65" color="primary" label="primary" show-label show-value></md-meter>
-  <md-meter value="65" color="secondary" label="secondary" show-label show-value></md-meter>
-  <md-meter value="65" color="tertiary" label="tertiary" show-label show-value></md-meter>
-  <md-meter value="65" color="success" label="success" show-label show-value></md-meter>
-  <md-meter value="65" color="warning" label="warning" show-label show-value></md-meter>
-  <md-meter value="65" color="error" label="error" show-label show-value></md-meter>
-  <md-meter value="65" color="info" label="info" show-label show-value></md-meter>
+  <awc-meter value="65" color="primary" label="primary" show-label show-value></awc-meter>
+  <awc-meter value="65" color="secondary" label="secondary" show-label show-value></awc-meter>
+  <awc-meter value="65" color="tertiary" label="tertiary" show-label show-value></awc-meter>
+  <awc-meter value="65" color="success" label="success" show-label show-value></awc-meter>
+  <awc-meter value="65" color="warning" label="warning" show-label show-value></awc-meter>
+  <awc-meter value="65" color="error" label="error" show-label show-value></awc-meter>
+  <awc-meter value="65" color="info" label="info" show-label show-value></awc-meter>
 </div>`}
   label="Color roles, including the semantic status roles"
   storyId="communication-meter--colors"
@@ -256,9 +256,9 @@ The canonical quota recipe switches the role as thresholds are crossed:
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 20px; inline-size: 100%; max-inline-size: 360px;">
-  <md-meter value="45" color="success" label="Storage used" value-text="45 GB of 100 GB" show-label show-value></md-meter>
-  <md-meter value="82" color="warning" label="Storage used" value-text="82 GB of 100 GB" show-label show-value></md-meter>
-  <md-meter value="96" color="error" label="Storage used" value-text="96 GB of 100 GB" show-label show-value></md-meter>
+  <awc-meter value="45" color="success" label="Storage used" value-text="45 GB of 100 GB" show-label show-value></awc-meter>
+  <awc-meter value="82" color="warning" label="Storage used" value-text="82 GB of 100 GB" show-label show-value></awc-meter>
+  <awc-meter value="96" color="error" label="Storage used" value-text="96 GB of 100 GB" show-label show-value></awc-meter>
 </div>`}
   label="Threshold-driven status colors"
   storyId="communication-meter--storage-quota"
@@ -271,10 +271,10 @@ The canonical quota recipe switches the role as thresholds are crossed:
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 20px; inline-size: 100%; max-inline-size: 360px;">
-  <md-meter value="65" thickness="2" label="2px"></md-meter>
-  <md-meter value="65" label="4px (default)"></md-meter>
-  <md-meter value="65" thickness="8" label="8px"></md-meter>
-  <md-meter value="65" thickness="12" label="12px"></md-meter>
+  <awc-meter value="65" thickness="2" label="2px"></awc-meter>
+  <awc-meter value="65" label="4px (default)"></awc-meter>
+  <awc-meter value="65" thickness="8" label="8px"></awc-meter>
+  <awc-meter value="65" thickness="12" label="12px"></awc-meter>
 </div>`}
   label="Track thickness"
   storyId="communication-meter--thickness"
@@ -290,10 +290,10 @@ contract — behaves exactly as it does on the bar.
 
 <ComponentDemo
   html={`<div style="display: flex; align-items: flex-start; gap: 32px; flex-wrap: wrap;">
-  <md-meter variant="circular" value="72" show-value></md-meter>
-  <md-meter variant="circular" value="72" size="72" thickness="6" show-value show-label label="Storage"></md-meter>
-  <md-meter variant="circular" value="41" size="96" thickness="8" color="tertiary" show-value show-label label="Quota used"></md-meter>
-  <md-meter variant="circular" value="92" size="96" thickness="8" color="error" show-value show-label label="Almost full"></md-meter>
+  <awc-meter variant="circular" value="72" show-value></awc-meter>
+  <awc-meter variant="circular" value="72" size="72" thickness="6" show-value show-label label="Storage"></awc-meter>
+  <awc-meter variant="circular" value="41" size="96" thickness="8" color="tertiary" show-value show-label label="Quota used"></awc-meter>
+  <awc-meter variant="circular" value="92" size="96" thickness="8" color="error" show-value show-label label="Almost full"></awc-meter>
 </div>`}
   label="Ring sizes, thickness and colour roles"
   storyId="communication-meter--circular"
@@ -306,7 +306,7 @@ a clock face). Only the caption text direction flips; see
 
 ## Events
 
-`md-meter` emits **no events** — it is a pure read-only display, so there is
+`awc-meter` emits **no events** — it is a pure read-only display, so there is
 nothing to listen to and nothing to cancel.
 
 | Event | Cancelable | Detail | Fires |
@@ -320,17 +320,17 @@ and `color` change:
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 20px; inline-size: 100%; max-inline-size: 360px;">
-  <md-meter id="quota-demo" value="45" max="100" color="success" label="Storage used" value-text="45 GB of 100 GB" show-label show-value></md-meter>
+  <awc-meter id="quota-demo" value="45" max="100" color="success" label="Storage used" value-text="45 GB of 100 GB" show-label show-value></awc-meter>
   <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-    <md-button variant="outlined" data-gb="45">45 GB</md-button>
-    <md-button variant="outlined" data-gb="82">82 GB</md-button>
-    <md-button variant="outlined" data-gb="96">96 GB</md-button>
+    <awc-button variant="outlined" data-gb="45">45 GB</awc-button>
+    <awc-button variant="outlined" data-gb="82">82 GB</awc-button>
+    <awc-button variant="outlined" data-gb="96">96 GB</awc-button>
   </div>
 </div>`}
   script={`
   var meter = root.querySelector('#quota-demo');
 
-  // md-button's mdClick bubbles and is composed, so one delegated listener on
+  // awc-button's mdClick bubbles and is composed, so one delegated listener on
   // the demo root catches all three thresholds.
   root.addEventListener('mdClick', function (e) {
     var gb = Number(e.target.getAttribute('data-gb'));
@@ -341,7 +341,7 @@ and `color` change:
   });`}
   label="Driving the reading from state — value, value-text and color"
   storyId="communication-meter--storage-quota"
-  htmlCode={`<md-meter id="quota" max="100" label="Storage used" show-label show-value></md-meter>
+  htmlCode={`<awc-meter id="quota" max="100" label="Storage used" show-label show-value></awc-meter>
 
 \x3Cscript type="module">
   const quota = document.getElementById('quota');
@@ -378,7 +378,7 @@ export function QuotaMeter({ usedGb, totalGb }: { usedGb: number; totalGb: numbe
 @Component({
   selector: 'app-quota-meter',
   template: \`
-    <md-meter
+    <awc-meter
       [value]="usedGb"
       [max]="totalGb"
       [color]="color"
@@ -386,7 +386,7 @@ export function QuotaMeter({ usedGb, totalGb }: { usedGb: number; totalGb: numbe
       [valueText]="usedGb + ' GB of ' + totalGb + ' GB'"
       show-label
       show-value
-    ></md-meter>
+    ></awc-meter>
   \`,
 })
 export class QuotaMeterComponent {
@@ -408,7 +408,7 @@ const color = computed(() => {
 </script>
 
 <template>
-  <md-meter
+  <awc-meter
     :value="usedGb"
     :max="totalGb"
     :color="color"
@@ -425,7 +425,7 @@ const color = computed(() => {
   $: color = ratio >= 0.95 ? 'error' : ratio >= 0.8 ? 'warning' : 'success';
 </script>
 
-<md-meter
+<awc-meter
   value={usedGb}
   max={totalGb}
   {color}
@@ -461,9 +461,9 @@ move into the shadow root. Tab through them and nothing takes focus.
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 20px; inline-size: 100%; max-inline-size: 360px;">
-  <md-meter value="65" label="Storage used" show-label show-value></md-meter>
-  <md-meter value="3" max="10" label="Seats taken" value-text="3 of 10 seats" show-label show-value></md-meter>
-  <md-meter variant="circular" value="65" size="72" label="Storage used" show-value show-label></md-meter>
+  <awc-meter value="65" label="Storage used" show-label show-value></awc-meter>
+  <awc-meter value="3" max="10" label="Seats taken" value-text="3 of 10 seats" show-label show-value></awc-meter>
+  <awc-meter variant="circular" value="65" size="72" label="Storage used" show-value show-label></awc-meter>
 </div>`}
   label="The same ARIA contract on the bar and the ring"
   storyId="communication-meter--accessibility"
@@ -482,7 +482,7 @@ right, value to the left. See [RTL](/behaviour/rtl/) and the
 
 ```html
 <div dir="rtl">
-  <md-meter value="65" label="التخزين المستخدم" locale="ar" show-label show-value></md-meter>
+  <awc-meter value="65" label="التخزين المستخدم" locale="ar" show-label show-value></awc-meter>
 </div>
 ```
 
@@ -493,11 +493,11 @@ rows — only `dir` (and the already-localized `label`/`locale`) changes:
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="max-inline-size:360px;">
-    <md-meter value="65" label="Storage used" show-label show-value></md-meter>
+    <awc-meter value="65" label="Storage used" show-label show-value></awc-meter>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="max-inline-size:360px;">
-    <md-meter value="65" label="التخزين المستخدم" locale="ar" show-label show-value></md-meter>
+    <awc-meter value="65" label="التخزين المستخدم" locale="ar" show-label show-value></awc-meter>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -514,13 +514,13 @@ text direction — never add your own `scaleX(-1)`.
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr" style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;">
-    <md-meter variant="circular" value="65" size="72" label="Storage" show-value show-label></md-meter>
-    <md-meter variant="circular" value="92" size="72" color="error" label="Almost full" show-value show-label></md-meter>
+    <awc-meter variant="circular" value="65" size="72" label="Storage" show-value show-label></awc-meter>
+    <awc-meter variant="circular" value="92" size="72" color="error" label="Almost full" show-value show-label></awc-meter>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl" style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;">
-    <md-meter variant="circular" value="65" size="72" label="التخزين" locale="ar" show-value show-label></md-meter>
-    <md-meter variant="circular" value="92" size="72" color="error" label="ممتلئ تقريبا" locale="ar" show-value show-label></md-meter>
+    <awc-meter variant="circular" value="65" size="72" label="التخزين" locale="ar" show-value show-label></awc-meter>
+    <awc-meter variant="circular" value="92" size="72" color="error" label="ممتلئ تقريبا" locale="ar" show-value show-label></awc-meter>
   </div>
 </div>`}
   label="The arc starts at twelve o'clock in both directions — only the text flips"
@@ -535,18 +535,18 @@ inherited global `data-density`; `density="0"` is the default and means
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 24px; inline-size: 100%; max-inline-size: 360px;">
-  <md-meter value="65" density="0" label="Density 0 — default" show-label show-value></md-meter>
-  <md-meter value="65" density="-1" label="Density -1" show-label show-value></md-meter>
-  <md-meter value="65" density="-2" label="Density -2" show-label show-value></md-meter>
-  <md-meter value="65" density="-3" label="Density -3" show-label show-value></md-meter>
-  <md-meter value="65" density="-4" label="Density -4 — 2px floor" show-label show-value></md-meter>
+  <awc-meter value="65" density="0" label="Density 0 — default" show-label show-value></awc-meter>
+  <awc-meter value="65" density="-1" label="Density -1" show-label show-value></awc-meter>
+  <awc-meter value="65" density="-2" label="Density -2" show-label show-value></awc-meter>
+  <awc-meter value="65" density="-3" label="Density -3" show-label show-value></awc-meter>
+  <awc-meter value="65" density="-4" label="Density -4 — 2px floor" show-label show-value></awc-meter>
 </div>
 <div style="display: flex; align-items: flex-start; gap: 28px; flex-wrap: wrap; margin-block-start: 32px;">
-  <md-meter variant="circular" value="65" size="72" thickness="6" density="0" label="0" show-value show-label></md-meter>
-  <md-meter variant="circular" value="65" size="72" thickness="6" density="-1" label="-1" show-value show-label></md-meter>
-  <md-meter variant="circular" value="65" size="72" thickness="6" density="-2" label="-2" show-value show-label></md-meter>
-  <md-meter variant="circular" value="65" size="72" thickness="6" density="-3" label="-3" show-value show-label></md-meter>
-  <md-meter variant="circular" value="65" size="72" thickness="6" density="-4" label="-4" show-value show-label></md-meter>
+  <awc-meter variant="circular" value="65" size="72" thickness="6" density="0" label="0" show-value show-label></awc-meter>
+  <awc-meter variant="circular" value="65" size="72" thickness="6" density="-1" label="-1" show-value show-label></awc-meter>
+  <awc-meter variant="circular" value="65" size="72" thickness="6" density="-2" label="-2" show-value show-label></awc-meter>
+  <awc-meter variant="circular" value="65" size="72" thickness="6" density="-3" label="-3" show-value show-label></awc-meter>
+  <awc-meter variant="circular" value="65" size="72" thickness="6" density="-4" label="-4" show-value show-label></awc-meter>
 </div>`}
   label="Density 0 through -4 — the bar's track and the ring's diameter both taper"
   storyId="communication-meter--density"
@@ -570,17 +570,17 @@ way — back *out* of an inherited rung — needs the custom property rather tha
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2" style="display:flex;flex-direction:column;gap:20px;max-inline-size:360px;">
-  <md-meter value="45" color="success" label="التخزين المستخدم" locale="ar" show-label show-value></md-meter>
-  <md-meter value="82" color="warning" label="الحصة المستخدمة" locale="ar" show-label show-value></md-meter>
-  <md-meter value="96" color="error" density="-4" label="كثافة -4 محليا" locale="ar" show-label show-value></md-meter>
-  <md-meter value="30" label="إعادة الضبط إلى الرقم صفر" locale="ar" style="--md-sys-density-scale: 0;" show-label show-value></md-meter>
+  <awc-meter value="45" color="success" label="التخزين المستخدم" locale="ar" show-label show-value></awc-meter>
+  <awc-meter value="82" color="warning" label="الحصة المستخدمة" locale="ar" show-label show-value></awc-meter>
+  <awc-meter value="96" color="error" density="-4" label="كثافة -4 محليا" locale="ar" show-label show-value></awc-meter>
+  <awc-meter value="30" label="إعادة الضبط إلى الرقم صفر" locale="ar" style="--md-sys-density-scale: 0;" show-label show-value></awc-meter>
 </div>`}
   label="dir=rtl with data-density=-2: one meter pinned locally to -4, one reset to the default rung with --md-sys-density-scale"
 />
 
 :::caution[`density="0"` means "inherit", not "reset"]
 There is deliberately **no** `[density="0"]` rule in the token layer or in
-`md-meter.css` — `density` is a reflected prop, so `density="0"` is written onto
+`awc-meter.css` — `density` is a reflected prop, so `density="0"` is written onto
 virtually every element, and a rule for it would pin rung 0 everywhere and break
 global inheritance outright. Only `-1…-4` declare
 `--md-sys-density-scale` on the host. A meter inside `data-density="-2"`
@@ -615,10 +615,10 @@ separators, percent signs, units and currencies all follow the locale. See the
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 20px; inline-size: 100%; max-inline-size: 360px;">
-  <md-meter value="65" label="Brand colours" style="--md-meter-indicator-color: #6200ee; --md-meter-track-color: #e0d4f5;"></md-meter>
-  <md-meter value="65" label="Square corners" style="--md-meter-track-shape: 2px;"></md-meter>
-  <md-meter value="65" label="Tall track" style="--md-meter-height: 12px;"></md-meter>
-  <md-meter variant="circular" value="65" label="Bigger ring" show-value style="--md-meter-size: 96px;"></md-meter>
+  <awc-meter value="65" label="Brand colours" style="--md-meter-indicator-color: #6200ee; --md-meter-track-color: #e0d4f5;"></awc-meter>
+  <awc-meter value="65" label="Square corners" style="--md-meter-track-shape: 2px;"></awc-meter>
+  <awc-meter value="65" label="Tall track" style="--md-meter-height: 12px;"></awc-meter>
+  <awc-meter variant="circular" value="65" label="Bigger ring" show-value style="--md-meter-size: 96px;"></awc-meter>
 </div>`}
   label="Custom-property overrides"
   storyId="communication-meter--custom-css"
@@ -643,9 +643,9 @@ gradients, opacity, filters:
   }
 </style>
 <div style="display: flex; flex-direction: column; gap: 20px; inline-size: 100%; max-inline-size: 360px;">
-  <md-meter class="meter-gradient" value="65" label="Gradient indicator" show-label show-value></md-meter>
-  <md-meter class="meter-subtle" value="40" label="Faded track" show-label show-value></md-meter>
-  <md-meter class="meter-strong meter-boxed" value="65" label="Styled label and value" show-label show-value></md-meter>
+  <awc-meter class="meter-gradient" value="65" label="Gradient indicator" show-label show-value></awc-meter>
+  <awc-meter class="meter-subtle" value="40" label="Faded track" show-label show-value></awc-meter>
+  <awc-meter class="meter-strong meter-boxed" value="65" label="Styled label and value" show-label show-value></awc-meter>
 </div>`}
   label="::part() reaching into the shadow root"
   storyId="communication-meter--css-parts"
@@ -658,13 +658,13 @@ is the counterpart to the stories above.
 
 ## Related
 
-[`md-progress-indicator`](/components/progress-indicator/) ·
-[`md-loading-indicator`](/components/loading-indicator/) ·
-[`md-slider`](/components/slider/) ·
-[`md-rating`](/components/rating/) ·
-[`md-status-dot`](/components/status-dot/) ·
-[`md-badge`](/components/badge/)
+[`awc-progress-indicator`](/components/progress-indicator/) ·
+[`awc-loading-indicator`](/components/loading-indicator/) ·
+[`awc-slider`](/components/slider/) ·
+[`awc-rating`](/components/rating/) ·
+[`awc-status-dot`](/components/status-dot/) ·
+[`awc-badge`](/components/badge/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-meter" />
+<LLMContext tag="awc-meter" />

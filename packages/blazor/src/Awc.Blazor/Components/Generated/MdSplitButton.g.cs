@@ -165,7 +165,7 @@ public sealed partial class MdSplitButton : global::Awc.Blazor.Components.MdComp
     };
 }
 
-/// <summary>The values Core accepts for the property <c>haspopup</c> of <c>md-split-button</c>.</summary>
+/// <summary>The values Core accepts for the property <c>haspopup</c> of <c>awc-split-button</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -193,7 +193,7 @@ public enum MdSplitButtonHaspopup
     True,
 }
 
-/// <summary>The values Core accepts for the property <c>size</c> of <c>md-split-button</c>.</summary>
+/// <summary>The values Core accepts for the property <c>size</c> of <c>awc-split-button</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -215,7 +215,7 @@ public enum MdSplitButtonSize
     Xs,
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-split-button</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-split-button</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -234,7 +234,7 @@ public enum MdSplitButtonVariant
     Tonal,
 }
 
-/// <summary>The detail of the Core event <c>mdLeadingClick</c> of <c>md-split-button</c>.</summary>
+/// <summary>The detail of the Core event <c>mdLeadingClick</c> of <c>awc-split-button</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -242,7 +242,7 @@ public sealed class MdSplitButtonLeadingClickEventArgs : global::System.EventArg
 {
 }
 
-/// <summary>The detail of the Core event <c>mdTrailingClick</c> of <c>md-split-button</c>.</summary>
+/// <summary>The detail of the Core event <c>mdTrailingClick</c> of <c>awc-split-button</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

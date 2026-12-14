@@ -8,9 +8,11 @@ import { createReconciler, type Reconciler } from "../../../packages/blazor/clie
 import { setHostReadiness } from "../../../packages/blazor/client/src/readiness";
 import { metadata } from "./Generated/metadata";
 
-const tag = "md-tabs";
-const childTag = "md-tab";
-const kind = { tag, ...metadata[tag] };
+const tag = "awc-tabs";
+const childTag = "awc-tab";
+// The lab transports the index in TakeSnapshot().presentation and handles
+// mdTabChange itself. The production binding uses a separate value channel.
+const kind = { tag, ...metadata[tag], properties: { ...metadata[tag].properties, activeTabIndex: "consumer" as const } };
 
 interface TabsHost extends HTMLElement { activeTabIndex: number }
 interface Connection {

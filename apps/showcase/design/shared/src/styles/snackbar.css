@@ -9,7 +9,7 @@
    content is centred, so the only thing left for a HOST to decide is how far
    off the bottom edge the surface lands.
 
-   WHY THERE IS ANYTHING TO DECIDE. `md-snackbar`'s host is a fixed,
+   WHY THERE IS ANYTHING TO DECIDE. `awc-snackbar`'s host is a fixed,
    full-viewport overlay with `inset: 0`; the surface is laid out inside the
    host's own padding, so the host's block-end padding — not the surface — is
    what lifts the toast. Its z-index (2000) is above both the showcase dock's
@@ -25,7 +25,7 @@
    the bar at; the two must agree or the toast clears a bar that is not there.
 
    A class rather than the component's default: the dock is this showcase's
-   furniture, not something `md-snackbar` should know about. Document-origin
+   furniture, not something `awc-snackbar` should know about. Document-origin
    rules beat a shadow tree's `:host`, so this simply wins over the component's
    24px padding without `!important`. Only the block-end edge is set, which
    leaves the component's own inline padding — and the 16px it drops to below

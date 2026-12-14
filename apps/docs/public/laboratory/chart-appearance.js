@@ -1,6 +1,6 @@
 import { appearanceField, appearanceProfile } from './accordion-appearance.js';
 
-// md-line-chart, md-area-chart, md-bar-chart, md-pie-chart and md-sparkline in the Laboratory: their typed hooks (field
+// awc-line-chart, awc-area-chart, awc-bar-chart, awc-pie-chart and awc-sparkline in the Laboratory: their typed hooks (field
 // order follows the native initializer AWCChartAppearance), the retained property updates (every source property except
 // the formatter / renderer closures) and the methods with results. The hook-profile helpers (extra kinds: ratio, signed
 // length, number, font shorthand) and the property-type validator are exported for other components' modules.
@@ -85,8 +85,8 @@ function profile(fields, code, label) {
 }
 
 // ---- charts ----------------------------------------------------------------------------------------------------------
-export const CHART_TAGS = Object.freeze(['md-line-chart', 'md-area-chart', 'md-bar-chart', 'md-pie-chart', 'md-sparkline']);
-const chartPrefix = tag => tag.slice(3);   // line-chart, …, sparkline
+export const CHART_TAGS = Object.freeze(['awc-line-chart', 'awc-area-chart', 'awc-bar-chart', 'awc-pie-chart', 'awc-sparkline']);
+const chartPrefix = tag => tag.slice(4);   // awc-line-chart -> line-chart, …, sparkline
 const CHART_FIELD_SPECS = [
   ['blockSize', 'Block size', 'block-size', 'length'], ['minBlockSize', 'Minimum block size', 'min-block-size', 'length'],
   ['aspectRatio', 'Aspect ratio', 'aspect-ratio', 'ratio'], ['background', 'Background', 'background', 'color'], ['padding', 'Padding', 'padding', 'length'],
@@ -99,9 +99,9 @@ const CHART_FIELD_SPECS = [
   ['inlineSize', 'Inline size', 'inline-size', 'length'], ['minInlineSize', 'Minimum inline size', 'min-inline-size', 'length'],
 ];
 const CHART_FIELD_NAMES = {
-  'md-line-chart': CHART_FIELD_SPECS.slice(0, 16).map(s => s[0]), 'md-area-chart': CHART_FIELD_SPECS.slice(0, 16).map(s => s[0]),
-  'md-bar-chart': CHART_FIELD_SPECS.slice(0, 16).map(s => s[0]), 'md-pie-chart': [...CHART_FIELD_SPECS.slice(0, 11).map(s => s[0]), 'centerColor'],
-  'md-sparkline': ['blockSize', 'inlineSize', 'minInlineSize'],
+  'awc-line-chart': CHART_FIELD_SPECS.slice(0, 16).map(s => s[0]), 'awc-area-chart': CHART_FIELD_SPECS.slice(0, 16).map(s => s[0]),
+  'awc-bar-chart': CHART_FIELD_SPECS.slice(0, 16).map(s => s[0]), 'awc-pie-chart': [...CHART_FIELD_SPECS.slice(0, 11).map(s => s[0]), 'centerColor'],
+  'awc-sparkline': ['blockSize', 'inlineSize', 'minInlineSize'],
 };
 const chartFields = tag => Object.freeze(CHART_FIELD_SPECS.filter(([name]) => CHART_FIELD_NAMES[tag].includes(name))
   .map(([name, label, suffix, kind]) => {
@@ -110,13 +110,13 @@ const chartFields = tag => Object.freeze(CHART_FIELD_SPECS.filter(([name]) => CH
       : name === 'aspectRatio' ? 'Clear heightProp and Block size to let the aspect ratio determine height. Minimum block size may still limit the height.' : '';
     return precedence ? Object.freeze({ ...field, hint: `${field.hint} ${precedence}` }) : field;
   }));
-const CHART_LABELS = { 'md-line-chart': 'Line Chart', 'md-area-chart': 'Area Chart', 'md-bar-chart': 'Bar Chart', 'md-pie-chart': 'Pie Chart', 'md-sparkline': 'Sparkline' };
-export const CHART_APPEARANCE_KEYS = Object.freeze({ 'md-line-chart': 'lineChartAppearance', 'md-area-chart': 'areaChartAppearance', 'md-bar-chart': 'barChartAppearance', 'md-pie-chart': 'pieChartAppearance', 'md-sparkline': 'sparklineAppearance' });
+const CHART_LABELS = { 'awc-line-chart': 'Line Chart', 'awc-area-chart': 'Area Chart', 'awc-bar-chart': 'Bar Chart', 'awc-pie-chart': 'Pie Chart', 'awc-sparkline': 'Sparkline' };
+export const CHART_APPEARANCE_KEYS = Object.freeze({ 'awc-line-chart': 'lineChartAppearance', 'awc-area-chart': 'areaChartAppearance', 'awc-bar-chart': 'barChartAppearance', 'awc-pie-chart': 'pieChartAppearance', 'awc-sparkline': 'sparklineAppearance' });
 export const CHART_APPEARANCES = Object.freeze(Object.fromEntries(CHART_TAGS.map(tag => [tag, profile(chartFields(tag), 'INVALID_CHART_APPEARANCE', CHART_LABELS[tag])])));
-export const CHART_APPEARANCE_GROUPS = Object.freeze(Object.fromEntries(CHART_TAGS.map(tag => [tag, tag === 'md-sparkline'
+export const CHART_APPEARANCE_GROUPS = Object.freeze(Object.fromEntries(CHART_TAGS.map(tag => [tag, tag === 'awc-sparkline'
   ? [['Size', ['blockSize', 'inlineSize', 'minInlineSize']]]
   : [['Container', ['blockSize', 'minBlockSize', 'aspectRatio', 'background', 'padding', 'shape']], ['Empty state', ['emptyColor', 'emptyBackground', 'emptyFont', 'emptyFontSize', 'emptyIconSize']],
-     tag === 'md-pie-chart' ? ['Center slot', ['centerColor']] : ['Zoom', ['zoomSize', 'zoomTrackColor', 'zoomWindowColor', 'zoomHandleColor', 'zoomBandColor']]]])));
+     tag === 'awc-pie-chart' ? ['Center slot', ['centerColor']] : ['Zoom', ['zoomSize', 'zoomTrackColor', 'zoomWindowColor', 'zoomHandleColor', 'zoomBandColor']]]])));
 
 // ---- retained property updates --------------------------------------------------------------------------------------
 // Source property types (IR). `json`: chart data / axes / labels objects and arrays (plain JSON, at most 256 KiB).
@@ -134,19 +134,19 @@ const ZOOM = E(['none', 'inside', 'slider', 'both']);
 const S = 'string', N = 'number', B = 'boolean', J = 'json', SN = 'stringOrNumber', OS = 'optionalString';
 const CHART_COMMON = { label: S, subtitle: OS, titleAlign: ALIGN, legend: LEGEND, tooltip: TOOLTIP, locale: S, heightProp: S, noAnimation: B, animation: ANIMATION, animationDuration: N, density: DENSITY };
 export const CHART_PROPERTY_TYPES = Object.freeze({
-  'md-line-chart': { ...CHART_COMMON, markLines: J, series: J, xAxis: J, yAxis: J, yAxes: J, curve: CURVE, stack: STACK, connectNulls: B, showMarks: B, lineWidth: N, markSize: N,
+  'awc-line-chart': { ...CHART_COMMON, markLines: J, series: J, xAxis: J, yAxis: J, yAxes: J, curve: CURVE, stack: STACK, connectNulls: B, showMarks: B, lineWidth: N, markSize: N,
     area: B, showLine: B, grid: GRID, axisTicks: B, inverted: B, showLabels: B, seriesLabels: B, zoom: ZOOM, labelEmpty: S, labelPlot: S, labelPoint: S, labelZoomStart: S,
     labelZoomEnd: S, summary: S, tableLabels: J, loading: B, loadingLabel: S },
-  'md-area-chart': { ...CHART_COMMON, series: J, xAxis: J, yAxis: J, curve: CURVE, stack: STACK, connectNulls: B, showMarks: B, lineWidth: N, markSize: N, zoom: ZOOM,
+  'awc-area-chart': { ...CHART_COMMON, series: J, xAxis: J, yAxis: J, curve: CURVE, stack: STACK, connectNulls: B, showMarks: B, lineWidth: N, markSize: N, zoom: ZOOM,
     fillOpacity: N, showLine: B, grid: GRID, inverted: B, seriesLabels: B, summary: S, tableLabels: J, labelEmpty: S, loading: B, loadingLabel: S, labelZoomStart: S,
     labelZoomEnd: S, axisTicks: B, showLabels: B, labelPlot: S, labelPoint: S },
-  'md-bar-chart': { ...CHART_COMMON, series: J, xAxis: J, yAxis: J, yAxis2: J, layout: E(['vertical', 'horizontal']), stack: STACK, categoryGap: SN, barGap: SN, barWidth: N,
+  'awc-bar-chart': { ...CHART_COMMON, series: J, xAxis: J, yAxis: J, yAxis2: J, layout: E(['vertical', 'horizontal']), stack: STACK, categoryGap: SN, barGap: SN, barWidth: N,
     cornerRadius: N, zoom: ZOOM, showLabels: B, showTotals: B, chevron: B, polar: B, polarHole: N, polarSweep: N, axisTicks: B, clickable: B, labelZoomStart: S,
     labelZoomEnd: S, labelPlot: S, labelPoint: S, loading: B, loadingLabel: S },
-  'md-pie-chart': { ...CHART_COMMON, data: J, innerRadius: SN, outerRadius: SN, startAngle: N, endAngle: N, paddingAngle: N, cornerRadius: N, showLabels: B,
+  'awc-pie-chart': { ...CHART_COMMON, data: J, innerRadius: SN, outerRadius: SN, startAngle: N, endAngle: N, paddingAngle: N, cornerRadius: N, showLabels: B,
     labelMode: E(['value', 'name', 'both']), monochrome: S, gradient: B, highlight: E(['slice', 'series', 'none']), summary: S, tableLabels: J, labelEmpty: S, loading: B,
     loadingLabel: S, labelPlot: S, labelPoint: S, ringWidths: J },
-  'md-sparkline': { data: J, labels: J, variant: E(['line', 'bar', 'area']), color: S, curve: CURVE, showTooltip: B, showMarks: E(['none', 'extremes', 'edges', 'all']),
+  'awc-sparkline': { data: J, labels: J, variant: E(['line', 'bar', 'area']), color: S, curve: CURVE, showTooltip: B, showMarks: E(['none', 'extremes', 'edges', 'all']),
     referenceAreas: J, heightProp: S, noAnimation: B, cornerRadius: N, min: N, max: N, lineWidth: N, markSize: N, barWidth: N },
 });
 /** Retained updates: every source property except the formatter / renderer closures (native API only). */
@@ -179,9 +179,9 @@ export const PROPERTY_TYPE = Object.freeze({ string: S, number: N, boolean: B, j
 
 // ---- methods with results -------------------------------------------------------------------------------------------
 export const CHART_METHODS = Object.freeze({
-  'md-line-chart': ['refreshTheme', 'resize', 'replay', 'toDataURL', 'setZoom', 'resetZoom'], 'md-area-chart': ['refreshTheme', 'resize', 'replay', 'toDataURL', 'setZoom', 'resetZoom'],
-  'md-bar-chart': ['refreshTheme', 'resize', 'replay', 'drill', 'toDataURL', 'setZoom', 'resetZoom'], 'md-pie-chart': ['refreshTheme', 'resize', 'replay', 'drill', 'toDataURL'],
-  'md-sparkline': ['refreshTheme', 'resize'],
+  'awc-line-chart': ['refreshTheme', 'resize', 'replay', 'toDataURL', 'setZoom', 'resetZoom'], 'awc-area-chart': ['refreshTheme', 'resize', 'replay', 'toDataURL', 'setZoom', 'resetZoom'],
+  'awc-bar-chart': ['refreshTheme', 'resize', 'replay', 'drill', 'toDataURL', 'setZoom', 'resetZoom'], 'awc-pie-chart': ['refreshTheme', 'resize', 'replay', 'drill', 'toDataURL'],
+  'awc-sparkline': ['refreshTheme', 'resize'],
 });
 export const nativeChartMethod = (tag, method) => Boolean(CHART_METHODS[tag]?.includes(method));
 /** Wire arguments: setZoom(startIndex, endIndex) — two finite numbers; drill(index, direction?) — an integer from 0 and down/up. */
@@ -206,5 +206,5 @@ export { profile as hookProfile, extraField as hookExtraField, EXTRA as HOOK_EXT
 
 /** The charts' typed part targets (::part names; AWCChartPart natively, gate-7 r5 R5-06). */
 export const CARTESIAN_CHART_PARTS = Object.freeze(["header", "canvas", "empty", "loading", "footer", "zoom", "zoom-slider", "zoom-pan", "zoom-band", "zoom-track", "zoom-window", "zoom-handle"]);
-export const CHART_PARTS = Object.freeze({ 'md-line-chart': CARTESIAN_CHART_PARTS, 'md-area-chart': CARTESIAN_CHART_PARTS, 'md-bar-chart': CARTESIAN_CHART_PARTS,
-  'md-pie-chart': Object.freeze(["header", "canvas", "center", "empty", "loading", "footer"]), 'md-sparkline': Object.freeze(['canvas']) });
+export const CHART_PARTS = Object.freeze({ 'awc-line-chart': CARTESIAN_CHART_PARTS, 'awc-area-chart': CARTESIAN_CHART_PARTS, 'awc-bar-chart': CARTESIAN_CHART_PARTS,
+  'awc-pie-chart': Object.freeze(["header", "canvas", "center", "empty", "loading", "footer"]), 'awc-sparkline': Object.freeze(['canvas']) });

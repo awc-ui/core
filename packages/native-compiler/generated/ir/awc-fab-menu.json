@@ -1,0 +1,482 @@
+{
+  "tag": "awc-fab-menu",
+  "className": "MdFabMenu",
+  "properties": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": true,
+      "reflect": true,
+      "attribute": "open",
+      "optional": false,
+      "description": "Whether the menu is open."
+    },
+    {
+      "name": "anchor",
+      "type": "string",
+      "default": "''",
+      "defaultValue": "",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "anchor",
+      "optional": false,
+      "description": "ID of the anchor FAB element to position relative to."
+    },
+    {
+      "name": "variant",
+      "type": "'primary' | 'secondary' | 'tertiary'",
+      "default": "'primary'",
+      "defaultValue": "primary",
+      "options": [
+        "primary",
+        "secondary",
+        "tertiary"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "variant",
+      "optional": false,
+      "description": "Color set for the menu.\nControls the FAB's open-state color (vibrant) and item container color (softer)."
+    },
+    {
+      "name": "placement",
+      "type": "'up' | 'down' | 'auto'",
+      "default": "'up'",
+      "defaultValue": "up",
+      "options": [
+        "up",
+        "down",
+        "auto"
+      ],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "placement",
+      "optional": false,
+      "description": "Direction items fan out from the FAB.\n- 'up': items stack above the FAB (default, standard bottom-right placement)\n- 'down': items stack below the FAB\n- 'auto': detect based on available viewport space"
+    },
+    {
+      "name": "quick",
+      "type": "boolean",
+      "default": "false",
+      "defaultValue": false,
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "quick",
+      "optional": false,
+      "description": "Skip open/close animation."
+    },
+    {
+      "name": "menuLabel",
+      "type": "string",
+      "default": "'Actions'",
+      "defaultValue": "Actions",
+      "options": [],
+      "mutable": false,
+      "reflect": false,
+      "attribute": "menu-label",
+      "optional": false,
+      "description": "Accessible name for the popup itself (the `role=\"menu\"` container).\n\nA prop rather than a hardcoded string, matching how every other\nuser-facing string in the library is localised: components stay\ni18n-engine-agnostic and the consumer resolves the text from its own\ndictionary. The default is English, so a translated app must set it."
+    },
+    {
+      "name": "density",
+      "type": "0 | -1 | -2 | -3 | -4",
+      "default": "0",
+      "defaultValue": 0,
+      "options": [],
+      "mutable": false,
+      "reflect": true,
+      "attribute": "density",
+      "optional": false,
+      "description": "Local density rung. Drives the same `--md-sys-density-scale` signal that a\nglobal `data-density` ancestor sets, so a local value simply overrides the\ninherited one. 0 = default, -4 = ultra-compact."
+    }
+  ],
+  "state": [
+    {
+      "name": "closing",
+      "type": "inferred",
+      "initializer": "false"
+    },
+    {
+      "name": "effectivePlacement",
+      "type": "'up' | 'down'",
+      "initializer": "'up'"
+    }
+  ],
+  "events": [
+    {
+      "name": "mdOpen",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    },
+    {
+      "name": "mdClose",
+      "detail": "void",
+      "cancelable": true,
+      "bubbles": true,
+      "composed": true
+    }
+  ],
+  "methods": [
+    {
+      "name": "show",
+      "parameters": [],
+      "returnType": "inferred"
+    },
+    {
+      "name": "whenClosed",
+      "parameters": [],
+      "returnType": "Promise<void>"
+    },
+    {
+      "name": "close",
+      "parameters": [],
+      "returnType": "inferred"
+    }
+  ],
+  "slots": [
+    {
+      "name": ""
+    }
+  ],
+  "cssParts": [],
+  "cssProperties": [
+    {
+      "name": "--md-fab-menu-item-container-color",
+      "description": "Item background (cascades to children)"
+    },
+    {
+      "name": "--md-fab-menu-item-label-color",
+      "description": "Item label + icon color (cascades)"
+    },
+    {
+      "name": "--md-fab-menu-item-gap",
+      "description": "Gap between items (default 4px)"
+    }
+  ],
+  "render": {
+    "kind": "element",
+    "tag": "Host",
+    "attributes": [
+      {
+        "name": "class",
+        "value": "{\n          'md-fab-menu': true,\n          'md-fab-menu--open': this.open,\n          'md-fab-menu--closing': this.closing,\n          [`md-fab-menu--${this.variant}`]: true,\n          [`md-fab-menu--${this.effectivePlacement}`]: true,\n        }"
+      },
+      {
+        "name": "role",
+        "value": "menu"
+      },
+      {
+        "name": "id",
+        "value": "this.menuId"
+      },
+      {
+        "name": "aria-label",
+        "value": "this.menuLabel"
+      },
+      {
+        "name": "aria-orientation",
+        "value": "vertical"
+      },
+      {
+        "name": "aria-hidden",
+        "value": "(!this.open && !this.closing) ? 'true' : 'false'"
+      },
+      {
+        "name": "onKeyDown",
+        "value": "this.handleKeyDown"
+      }
+    ],
+    "children": [
+      {
+        "kind": "text",
+        "value": ""
+      },
+      {
+        "kind": "element",
+        "tag": "div",
+        "attributes": [
+          {
+            "name": "class",
+            "value": "md-fab-menu__container"
+          }
+        ],
+        "children": [
+          {
+            "kind": "text",
+            "value": ""
+          },
+          {
+            "kind": "element",
+            "tag": "div",
+            "attributes": [
+              {
+                "name": "class",
+                "value": "md-fab-menu__items"
+              }
+            ],
+            "children": [
+              {
+                "kind": "text",
+                "value": ""
+              },
+              {
+                "kind": "element",
+                "tag": "slot",
+                "attributes": [],
+                "children": []
+              },
+              {
+                "kind": "text",
+                "value": ""
+              }
+            ]
+          },
+          {
+            "kind": "text",
+            "value": ""
+          }
+        ]
+      },
+      {
+        "kind": "text",
+        "value": ""
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "code": "DOM_OBSERVER",
+      "severity": "warning",
+      "message": "DOM mutation observation has no direct native counterpart.",
+      "line": 94
+    },
+    {
+      "code": "DOM_GLOBAL",
+      "severity": "warning",
+      "message": "Document access requires a native adapter.",
+      "line": 352
+    },
+    {
+      "code": "DOM_LAYOUT",
+      "severity": "warning",
+      "message": "getBoundingClientRect depends on browser semantics and requires a native adapter.",
+      "line": 507
+    },
+    {
+      "code": "DOM_QUERY",
+      "severity": "warning",
+      "message": "querySelector depends on browser semantics and requires a native adapter.",
+      "line": 515
+    },
+    {
+      "code": "SHADOW_DOM",
+      "severity": "warning",
+      "message": "shadowRoot depends on browser semantics and requires a native adapter.",
+      "line": 515
+    },
+    {
+      "code": "CSS_RUNTIME",
+      "severity": "warning",
+      "message": "Computed CSS must become native theme/layout values.",
+      "line": 519
+    },
+    {
+      "code": "ANIMATION_FRAME",
+      "severity": "warning",
+      "message": "Animation timing requires a native lifecycle adapter.",
+      "line": 606
+    },
+    {
+      "code": "DOM_MUTATION",
+      "severity": "warning",
+      "message": "classList depends on browser semantics and requires a native adapter.",
+      "line": 804
+    },
+    {
+      "code": "CANCELABLE_EVENT",
+      "severity": "warning",
+      "message": "DOM cancellation, bubbling and composed paths are not implied by a native callback.",
+      "line": 26
+    }
+  ],
+  "source": {
+    "file": "packages/core/src/components/awc-fab-menu/awc-fab-menu.tsx",
+    "styleUrl": null,
+    "shadow": true,
+    "formAssociated": false,
+    "sha256": "92c05a74e1f62be91ee1b8d0244dd467ef35e2b3a9a2499fe97c2af0f06727a6"
+  },
+  "styles": [],
+  "schemaVersion": 1,
+  "lowering": {
+    "strategy": "explicit-native-adapter",
+    "arbitraryTypeScriptTranslated": false,
+    "arbitraryCSSTranslated": false
+  },
+  "name": "FAB Menu",
+  "category": "Actions",
+  "parent": null,
+  "description": "A FAB that fans out into 2–6 related actions. Anchors to an existing awc-fab by id, morphs that FAB's icon to close while open, and manages the popup's ARIA wiring, roving focus, and dismissal.",
+  "swiftPath": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+  "kotlinPath": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+  "irPath": "packages/native-compiler/generated/ir/awc-fab-menu.json",
+  "sources": {
+    "stencil": "packages/core/src/components/awc-fab-menu/awc-fab-menu.tsx",
+    "css": "packages/core/src/components/awc-fab-menu/null",
+    "swift": "packages/native-ios/Sources/AWCUI/Generated/Components.swift",
+    "kotlin": "packages/native-android/src/main/java/dev/awc/nativeui/generated/Components.kt",
+    "swiftImplementation": "packages/native-ios/Sources/AWCUI/AWCNativeView.swift",
+    "kotlinImplementation": "packages/native-android/src/main/java/dev/awc/nativeui/AWCComponent.kt"
+  },
+  "support": {
+    "ios": {
+      "status": "adapter-implemented",
+      "properties": [
+        "open",
+        "anchor",
+        "variant",
+        "placement",
+        "quick",
+        "menuLabel",
+        "density"
+      ],
+      "events": [
+        "mdOpen",
+        "mdClose"
+      ],
+      "methods": [
+        "show",
+        "whenClosed",
+        "close"
+      ],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Dedicated anchored menu uses public AWCFabMenuScope with separate authored native anchor and menu nodes. Actual native frames drive up/down/auto positioning, RTL alignment and moving-anchor tracking; no synthetic anchor, scrim or fabricated item list is added by the renderer. The preview composes a real extended FAB with three authored items in a 360 by 480 point context.",
+        "Retain AWCFabMenuController and attach View.awcFabMenuController. Async show waits for actual native initialization, close begins the 180 ms closing phase, and whenClosed waits for the closed render. Reopen cancels closing without losing the current cycle waiter; detach resolves lifecycle waits. Initial open mounts silently. Live method IDs use bounded retention, idempotent acceptance, explicit terminal queries and completion independent of visual streaming.",
+        "Anchor pointer/Enter/Space capture suppresses its own action before opening. Fresh pointer opening keeps anchor focus; keyboard or already-focused pointer opening enters the first item. Native roving focus includes disabled items while blocking their activation. Arrow, Home/End, Tab/Shift-Tab, Escape and printable typeahead use actual native focus. Outside clicks include the containing native window outside the authored scope.",
+        "Three typed appearance fields cascade into actual item renderers; native density inheritance preserves source missing/zero behavior and local negative overrides. Anchor FAB reuses its public temporary icon controller, preserves extended label geometry, and applies ellipse, source icon rotation/scale/fade and vibrant colors. Scoped authored appearance is restored after close rather than destroying immutable values to reproduce Web inline-style cleanup.",
+        "Focused controller, actual AppKit/SwiftUI layout/pixel/interaction and live-host protocol fixtures are wired into existing native runners. macOS validation is recorded in audits/awc-fab-menu.md. This environment has no iOS SDK/device runtime; UIKit and VoiceOver execution is not claimed."
+      ],
+      "verification": "not-device-verified",
+      "appearance": {
+        "api": "AWCFabMenuAppearance / View.awcFabMenuAppearance",
+        "fields": [
+          "itemContainerColor",
+          "itemLabelColor",
+          "itemGap"
+        ]
+      }
+    },
+    "android": {
+      "status": "adapter-implemented",
+      "properties": [
+        "anchor",
+        "density",
+        "menuLabel",
+        "open",
+        "placement",
+        "quick",
+        "variant"
+      ],
+      "events": [
+        "mdClose",
+        "mdOpen"
+      ],
+      "methods": [
+        "show",
+        "close",
+        "whenClosed"
+      ],
+      "slots": [
+        ""
+      ],
+      "unsupportedProperties": [],
+      "unsupportedEvents": [],
+      "unsupportedMethods": [],
+      "unsupportedSlots": [],
+      "notes": [
+        "Native nonmodal FAB menu uses AWCFabMenuScope with separately authored ID anchors, actual native bounds, a retained item tree and scoped controller show/close/whenClosed lifecycle. Source input ordering, roving focus, typeahead and typed appearance are implemented; runtime acceptance is recorded separately in audits/awc-fab-menu.md. AWCSlotText or AWCSearchableLabelScope supplies actual searchable names for arbitrary native label content. Native scoped appearance restores authored FAB colors on close rather than deleting immutable authored appearance as Web inline-style cleanup does."
+      ],
+      "verification": "not-device-verified",
+      "appearance": {
+        "api": "AWCFabMenuAppearance / AWCFabMenuAppearanceScope",
+        "fields": [
+          "itemContainerColor",
+          "itemLabelColor",
+          "itemGap"
+        ]
+      },
+      "nativeEquivalents": {
+        "DOM_GLOBAL": {
+          "status": "implemented",
+          "api": "AWCFabMenuScope / authored id and anchor properties",
+          "description": "A scoped native registry resolves authored anchor identity, pointer modality, focus and nonmodal outside activation.",
+          "limitations": [
+            "The scope is the native viewport; global document lookup is not exposed."
+          ]
+        },
+        "DOM_LAYOUT": {
+          "status": "implemented",
+          "api": "Compose LayoutCoordinates",
+          "description": "Actual transformed anchor bounds are tracked while open and drive logical-edge positioning and auto placement.",
+          "limitations": [
+            "Native dp replaces browser CSS pixels."
+          ]
+        },
+        "DOM_QUERY": {
+          "status": "implemented",
+          "api": "Native authored layout-tree traversal / AWCSlotText / AWCSearchableLabelScope",
+          "description": "Registered item descendants retain authored order for roving focus and typeahead. Explicit native text registration replaces DOM textContent.",
+          "limitations": [
+            "An arbitrary Compose content lambda cannot be introspected for text; use the supplied native searchable-label equivalent."
+          ]
+        },
+        "SHADOW_DOM": {
+          "status": "implemented",
+          "api": "Composable default slot and nonmodal overlay layer",
+          "description": "The retained native layer separates menu flow layout from authored items and anchor.",
+          "limitations": [
+            "No DOM shadow root is created."
+          ]
+        },
+        "CSS_RUNTIME": {
+          "status": "implemented",
+          "api": "AWCFabMenuAppearanceScope / native layout direction and density",
+          "description": "Typed appearance and applied native geometry replace runtime computed CSS values.",
+          "limitations": [
+            "Arbitrary CSS selectors are not evaluated."
+          ]
+        },
+        "ANIMATION_FRAME": {
+          "status": "implemented",
+          "api": "AWCFabMenuController / Compose frame clock",
+          "description": "Initial paint readiness, cancelable pending opens, delayed close commit and retained cycle completion follow native frame lifecycle.",
+          "limitations": [
+            "Native frame scheduling replaces requestAnimationFrame."
+          ]
+        },
+        "CANCELABLE_EVENT": {
+          "status": "implemented",
+          "api": "AWCActionScope / AWCActionEvent",
+          "description": "Void lifecycle callbacks and synchronous scoped capture/target/bubble events preserve committed-state ordering.",
+          "limitations": [
+            "DOM event objects are not fabricated."
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,12 +1,12 @@
 <pictor-screen
   [title]="studio.t('The possibility library')"
   [subtitle]="studio.t('Good ideas deserve great ingredients. Add any asset directly to your canvas.')"
-  ><md-button
+  ><awc-button
     aside
     variant="tonal"
     icon="arrow_outward"
     (click)="studio.go(route.editor())"
-    >{{ studio.t('Back to studio') }}</md-button
+    >{{ studio.t('Back to studio') }}</awc-button
   >
   <section class="pictor-section">
     <div class="pictor-section__head">
@@ -19,15 +19,15 @@
       >
     </div>
     <div class="pictor-live-library">
-      @for(item of components;track item.id){<md-card variant="outlined"
+      @for(item of components;track item.id){<awc-card variant="outlined"
         ><span class="material-symbols-outlined" aria-hidden="true"
           >{{item.icon}}</span
         >
         <h3>{{studio.t(item.name)}}</h3>
         <p>{{studio.t(item.description)}}</p>
-        <md-button variant="tonal" icon="add" (click)="component(item)"
-          >{{ studio.t('Add to canvas') }}</md-button
-        ></md-card
+        <awc-button variant="tonal" icon="add" (click)="component(item)"
+          >{{ studio.t('Add to canvas') }}</awc-button
+        ></awc-card
       >}
     </div>
   </section>
@@ -53,7 +53,7 @@
       />
     </div>
     <div class="pictor-library-grid">
-      @for(item of assets.slice(0,limit);track item.id){<md-card
+      @for(item of assets.slice(0,limit);track item.id){<awc-card
         variant="outlined"
         class="pictor-library-card"
         ><a
@@ -89,11 +89,11 @@
               ><strong>{{item.name}}</strong></a
             ><span>{{t(item.kindKey)}}</span>
           </div>
-          <md-icon-button
+          <awc-icon-button
             icon="add_circle"
             [attr.aria-label]="studio.t('Add {name} to canvas', {name:item.name})"
             (click)="asset(item)"
-          /></div></md-card
+          /></div></awc-card
       >}
     </div>
     @if(!assets.length){
@@ -106,8 +106,8 @@
     </div>
     }@else if(assets.length>limit){
     <div class="pictor-library-more">
-      <md-button variant="outlined" icon="expand_more" (click)="limit=limit+24"
-        >{{ studio.t('Explore more assets') }}</md-button
+      <awc-button variant="outlined" icon="expand_more" (click)="limit=limit+24"
+        >{{ studio.t('Explore more assets') }}</awc-button
       >
     </div>
     }

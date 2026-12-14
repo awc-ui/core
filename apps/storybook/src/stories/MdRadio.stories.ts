@@ -17,7 +17,7 @@ type RadioEl = HTMLElement & {
 
 const getRadios = async (canvasElement: HTMLElement, name: string): Promise<RadioEl[]> => {
   const radios = Array.from(
-    canvasElement.querySelectorAll(`md-radio[name="${name}"]`),
+    canvasElement.querySelectorAll(`awc-radio[name="${name}"]`),
   ) as RadioEl[];
   await waitFor(() =>
     expect(radios.length > 0 && radios.every((r) => r.classList.contains('hydrated'))).toBe(true),
@@ -36,7 +36,7 @@ const key = (target: Element, k: string) =>
 
 const meta: Meta = {
   title: 'Selection/Radio',
-  component: 'md-radio',
+  component: 'awc-radio',
   tags: ['autodocs'],
   parameters: {
     docs: {
@@ -69,12 +69,12 @@ type Story = StoryObj;
 export const Playground: Story = {
   render: (args, { globals }) => html`
     <div style="display: flex; align-items: center; gap: 8px;">
-      <md-radio
+      <awc-radio
         ?checked=${args.checked}
         ?disabled=${args.disabled}
         value=${args.value}
         aria-label="${t(globals.locale, 'radio.labelText')}"
-      ></md-radio>
+      ></awc-radio>
       <span style="font-family: Roboto, sans-serif; font-size: 16px; color: var(--md-sys-color-on-surface, #1C1B1F);">
         ${t(globals.locale, 'radio.labelText')}
       </span>
@@ -83,7 +83,7 @@ export const Playground: Story = {
   /** Standalone radio (no group `name`): stays tabbable, selects on click, and the
    *  group-management paths short-circuit (uncheckOthers early-returns without a name). */
   play: async ({ canvasElement, step }) => {
-    const radio = canvasElement.querySelector('md-radio') as RadioEl;
+    const radio = canvasElement.querySelector('awc-radio') as RadioEl;
     await waitFor(() => expect(radio.classList.contains('hydrated')).toBe(true));
 
     await step('A standalone radio (no group name) stays in the tab order', async () => {
@@ -140,16 +140,16 @@ export const Group: Story = {
   render: (_args, { globals }) => html`
     <div role="radiogroup" aria-label="${t(globals.locale, 'radio.favoriteFruit')}" style="display: flex; flex-direction: column; gap: 4px;">
       <label style="display: flex; align-items: center; gap: 8px; font-family: Roboto, sans-serif; cursor: pointer;">
-        <md-radio name="fruit" value="apple" aria-label="${t(globals.locale, 'radio.apple')}" checked></md-radio> ${t(globals.locale, 'radio.apple')}
+        <awc-radio name="fruit" value="apple" aria-label="${t(globals.locale, 'radio.apple')}" checked></awc-radio> ${t(globals.locale, 'radio.apple')}
       </label>
       <label style="display: flex; align-items: center; gap: 8px; font-family: Roboto, sans-serif; cursor: pointer;">
-        <md-radio name="fruit" value="banana" aria-label="${t(globals.locale, 'radio.banana')}"></md-radio> ${t(globals.locale, 'radio.banana')}
+        <awc-radio name="fruit" value="banana" aria-label="${t(globals.locale, 'radio.banana')}"></awc-radio> ${t(globals.locale, 'radio.banana')}
       </label>
       <label style="display: flex; align-items: center; gap: 8px; font-family: Roboto, sans-serif; cursor: pointer;">
-        <md-radio name="fruit" value="cherry" aria-label="${t(globals.locale, 'radio.cherry')}"></md-radio> ${t(globals.locale, 'radio.cherry')}
+        <awc-radio name="fruit" value="cherry" aria-label="${t(globals.locale, 'radio.cherry')}"></awc-radio> ${t(globals.locale, 'radio.cherry')}
       </label>
       <label style="display: flex; align-items: center; gap: 8px; font-family: Roboto, sans-serif; cursor: pointer;">
-        <md-radio name="fruit" value="dragonfruit" aria-label="${t(globals.locale, 'radio.dragonfruit')}"></md-radio> ${t(globals.locale, 'radio.dragonfruit')}
+        <awc-radio name="fruit" value="dragonfruit" aria-label="${t(globals.locale, 'radio.dragonfruit')}"></awc-radio> ${t(globals.locale, 'radio.dragonfruit')}
       </label>
     </div>
   `,
@@ -252,21 +252,21 @@ export const States: Story = {
     <div style="display: flex; flex-direction: column; gap: 16px;">
       <div style="display: flex; align-items: center; gap: 16px; font-family: Roboto, sans-serif;">
         <span style="width: 120px; color: var(--md-sys-color-on-surface-variant);">Unchecked</span>
-        <md-radio name="s1" value="a" aria-label="Unchecked"></md-radio>
+        <awc-radio name="s1" value="a" aria-label="Unchecked"></awc-radio>
       </div>
       <div style="display: flex; align-items: center; gap: 16px; font-family: Roboto, sans-serif;">
         <span style="width: 120px; color: var(--md-sys-color-on-surface-variant);">Checked</span>
-        <md-radio name="s2" value="a" aria-label="Checked" checked></md-radio>
+        <awc-radio name="s2" value="a" aria-label="Checked" checked></awc-radio>
       </div>
       <div style="display: flex; align-items: center; gap: 16px; font-family: Roboto, sans-serif;">
         <span style="width: 120px; color: var(--md-sys-color-on-surface-variant);">Disabled</span>
-        <md-radio name="s3" value="a" aria-label="Disabled" disabled></md-radio>
-        <md-radio name="s4" value="a" aria-label="Disabled, selected" disabled checked></md-radio>
+        <awc-radio name="s3" value="a" aria-label="Disabled" disabled></awc-radio>
+        <awc-radio name="s4" value="a" aria-label="Disabled, selected" disabled checked></awc-radio>
       </div>
       <div style="display: flex; align-items: center; gap: 16px; font-family: Roboto, sans-serif;">
         <span style="width: 120px; color: var(--md-sys-color-on-surface-variant);">Soft-disabled</span>
-        <md-radio name="s5" value="a" aria-label="Soft-disabled" soft-disabled></md-radio>
-        <md-radio name="s6" value="a" aria-label="Soft-disabled, selected" soft-disabled checked></md-radio>
+        <awc-radio name="s5" value="a" aria-label="Soft-disabled" soft-disabled></awc-radio>
+        <awc-radio name="s6" value="a" aria-label="Soft-disabled, selected" soft-disabled checked></awc-radio>
       </div>
     </div>
   `,
@@ -345,21 +345,21 @@ export const WithLabels: Story = {
   render: (_args, { globals }) => html`
     <div role="radiogroup" aria-label="${t(globals.locale, 'radio.shippingMethod')}" style="display: flex; flex-direction: column; gap: 4px;">
       <label style="display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-radius: 12px; cursor: pointer; font-family: Roboto, sans-serif;">
-        <md-radio name="ship" value="standard" aria-label="${t(globals.locale, 'radio.standard')}" checked></md-radio>
+        <awc-radio name="ship" value="standard" aria-label="${t(globals.locale, 'radio.standard')}" checked></awc-radio>
         <div>
           <div style="font-size: 16px; color: var(--md-sys-color-on-surface, #1C1B1F);">${t(globals.locale, 'radio.standard')}</div>
           <div style="font-size: 14px; color: var(--md-sys-color-on-surface-variant, #49454F);">${t(globals.locale, 'radio.standardDesc')}</div>
         </div>
       </label>
       <label style="display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-radius: 12px; cursor: pointer; font-family: Roboto, sans-serif;">
-        <md-radio name="ship" value="express" aria-label="${t(globals.locale, 'radio.express')}"></md-radio>
+        <awc-radio name="ship" value="express" aria-label="${t(globals.locale, 'radio.express')}"></awc-radio>
         <div>
           <div style="font-size: 16px; color: var(--md-sys-color-on-surface, #1C1B1F);">${t(globals.locale, 'radio.express')}</div>
           <div style="font-size: 14px; color: var(--md-sys-color-on-surface-variant, #49454F);">${t(globals.locale, 'radio.expressDesc')}</div>
         </div>
       </label>
       <label style="display: flex; align-items: center; gap: 12px; padding: 8px 16px; border-radius: 12px; cursor: pointer; font-family: Roboto, sans-serif;">
-        <md-radio name="ship" value="overnight" aria-label="${t(globals.locale, 'radio.overnight')}"></md-radio>
+        <awc-radio name="ship" value="overnight" aria-label="${t(globals.locale, 'radio.overnight')}"></awc-radio>
         <div>
           <div style="font-size: 16px; color: var(--md-sys-color-on-surface, #1C1B1F);">${t(globals.locale, 'radio.overnight')}</div>
           <div style="font-size: 14px; color: var(--md-sys-color-on-surface-variant, #49454F);">${t(globals.locale, 'radio.overnightDesc')}</div>
@@ -373,16 +373,16 @@ export const HorizontalGroup: Story = {
   render: (_args, { globals }) => html`
     <div role="radiogroup" aria-label="${t(globals.locale, 'radio.size')}" style="display: flex; gap: 4px; align-items: center;">
       <label style="display: flex; align-items: center; gap: 4px; font-family: Roboto, sans-serif; cursor: pointer;">
-        <md-radio name="size" value="sm" aria-label="S"></md-radio> S
+        <awc-radio name="size" value="sm" aria-label="S"></awc-radio> S
       </label>
       <label style="display: flex; align-items: center; gap: 4px; font-family: Roboto, sans-serif; cursor: pointer;">
-        <md-radio name="size" value="md" aria-label="M" checked></md-radio> M
+        <awc-radio name="size" value="md" aria-label="M" checked></awc-radio> M
       </label>
       <label style="display: flex; align-items: center; gap: 4px; font-family: Roboto, sans-serif; cursor: pointer;">
-        <md-radio name="size" value="lg" aria-label="L"></md-radio> L
+        <awc-radio name="size" value="lg" aria-label="L"></awc-radio> L
       </label>
       <label style="display: flex; align-items: center; gap: 4px; font-family: Roboto, sans-serif; cursor: pointer;">
-        <md-radio name="size" value="xl" aria-label="XL"></md-radio> XL
+        <awc-radio name="size" value="xl" aria-label="XL"></awc-radio> XL
       </label>
     </div>
   `,
@@ -426,13 +426,13 @@ export const RTL: Story = {
   render: () => html`
     <div dir="rtl" role="radiogroup" aria-label="خيار" style="display: flex; flex-direction: column; gap: 4px;">
       <label style="display: flex; align-items: center; gap: 8px; font-family: Roboto, sans-serif; cursor: pointer;">
-        <md-radio name="rtl" value="a" aria-label="الخيار الأول" checked></md-radio> الخيار الأول
+        <awc-radio name="rtl" value="a" aria-label="الخيار الأول" checked></awc-radio> الخيار الأول
       </label>
       <label style="display: flex; align-items: center; gap: 8px; font-family: Roboto, sans-serif; cursor: pointer;">
-        <md-radio name="rtl" value="b" aria-label="الخيار الثاني"></md-radio> الخيار الثاني
+        <awc-radio name="rtl" value="b" aria-label="الخيار الثاني"></awc-radio> الخيار الثاني
       </label>
       <label style="display: flex; align-items: center; gap: 8px; font-family: Roboto, sans-serif; cursor: pointer;">
-        <md-radio name="rtl" value="c" aria-label="الخيار الثالث"></md-radio> الخيار الثالث
+        <awc-radio name="rtl" value="c" aria-label="الخيار الثالث"></awc-radio> الخيار الثالث
       </label>
     </div>
   `,
@@ -448,13 +448,13 @@ export const Localization: Story = {
         <p style="font: 500 11px/16px Roboto, sans-serif; text-transform: uppercase; letter-spacing: .5px; color: var(--md-sys-color-on-surface-variant, #49454F); margin: 0 0 10px;">English (LTR)</p>
         <div role="radiogroup" aria-label="Delivery speed" style="display: flex; flex-direction: column; gap: 4px;">
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-en" value="standard" aria-label="Standard delivery" checked></md-radio> Standard delivery
+            <awc-radio name="loc-en" value="standard" aria-label="Standard delivery" checked></awc-radio> Standard delivery
           </label>
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-en" value="express" aria-label="Express delivery"></md-radio> Express delivery
+            <awc-radio name="loc-en" value="express" aria-label="Express delivery"></awc-radio> Express delivery
           </label>
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-en" value="overnight" aria-label="Overnight delivery"></md-radio> Overnight delivery
+            <awc-radio name="loc-en" value="overnight" aria-label="Overnight delivery"></awc-radio> Overnight delivery
           </label>
         </div>
       </div>
@@ -464,13 +464,13 @@ export const Localization: Story = {
         <p style="font: 500 11px/16px Roboto, sans-serif; text-transform: uppercase; letter-spacing: .5px; color: var(--md-sys-color-on-surface-variant, #49454F); margin: 0 0 10px;">French (LTR)</p>
         <div role="radiogroup" aria-label="Mode de livraison" style="display: flex; flex-direction: column; gap: 4px;">
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-fr" value="standard" aria-label="Livraison standard" checked></md-radio> Livraison standard
+            <awc-radio name="loc-fr" value="standard" aria-label="Livraison standard" checked></awc-radio> Livraison standard
           </label>
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-fr" value="express" aria-label="Livraison express"></md-radio> Livraison express
+            <awc-radio name="loc-fr" value="express" aria-label="Livraison express"></awc-radio> Livraison express
           </label>
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-fr" value="nuit" aria-label="Livraison de nuit"></md-radio> Livraison de nuit
+            <awc-radio name="loc-fr" value="nuit" aria-label="Livraison de nuit"></awc-radio> Livraison de nuit
           </label>
         </div>
       </div>
@@ -480,13 +480,13 @@ export const Localization: Story = {
         <p style="font: 500 11px/16px Roboto, sans-serif; text-transform: uppercase; letter-spacing: .5px; color: var(--md-sys-color-on-surface-variant, #49454F); margin: 0 0 10px;">German (LTR)</p>
         <div role="radiogroup" aria-label="Lieferoption" style="display: flex; flex-direction: column; gap: 4px;">
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-de" value="standard" aria-label="Standardlieferung" checked></md-radio> Standardlieferung
+            <awc-radio name="loc-de" value="standard" aria-label="Standardlieferung" checked></awc-radio> Standardlieferung
           </label>
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-de" value="express" aria-label="Expresslieferung"></md-radio> Expresslieferung
+            <awc-radio name="loc-de" value="express" aria-label="Expresslieferung"></awc-radio> Expresslieferung
           </label>
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-de" value="nacht" aria-label="Nachtlieferung"></md-radio> Nachtlieferung
+            <awc-radio name="loc-de" value="nacht" aria-label="Nachtlieferung"></awc-radio> Nachtlieferung
           </label>
         </div>
       </div>
@@ -496,13 +496,13 @@ export const Localization: Story = {
         <p style="font: 500 11px/16px Roboto, sans-serif; text-transform: uppercase; letter-spacing: .5px; color: var(--md-sys-color-on-surface-variant, #49454F); margin: 0 0 10px;">Japanese (LTR)</p>
         <div role="radiogroup" aria-label="配送方法" style="display: flex; flex-direction: column; gap: 4px;">
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-ja" value="standard" aria-label="通常配送" checked></md-radio> 通常配送
+            <awc-radio name="loc-ja" value="standard" aria-label="通常配送" checked></awc-radio> 通常配送
           </label>
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-ja" value="express" aria-label="速達配送"></md-radio> 速達配送
+            <awc-radio name="loc-ja" value="express" aria-label="速達配送"></awc-radio> 速達配送
           </label>
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-ja" value="overnight" aria-label="翌日配送"></md-radio> 翌日配送
+            <awc-radio name="loc-ja" value="overnight" aria-label="翌日配送"></awc-radio> 翌日配送
           </label>
         </div>
       </div>
@@ -512,13 +512,13 @@ export const Localization: Story = {
         <p style="font: 500 11px/16px Roboto, sans-serif; text-transform: uppercase; letter-spacing: .5px; color: var(--md-sys-color-on-surface-variant, #49454F); margin: 0 0 10px;">Arabic (RTL)</p>
         <div role="radiogroup" aria-label="طريقة التوصيل" style="display: flex; flex-direction: column; gap: 4px;">
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-ar" value="standard" aria-label="توصيل عادي" checked></md-radio> توصيل عادي
+            <awc-radio name="loc-ar" value="standard" aria-label="توصيل عادي" checked></awc-radio> توصيل عادي
           </label>
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-ar" value="express" aria-label="توصيل سريع"></md-radio> توصيل سريع
+            <awc-radio name="loc-ar" value="express" aria-label="توصيل سريع"></awc-radio> توصيل سريع
           </label>
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-ar" value="overnight" aria-label="توصيل ليلي"></md-radio> توصيل ليلي
+            <awc-radio name="loc-ar" value="overnight" aria-label="توصيل ليلي"></awc-radio> توصيل ليلي
           </label>
         </div>
       </div>
@@ -528,13 +528,13 @@ export const Localization: Story = {
         <p style="font: 500 11px/16px Roboto, sans-serif; text-transform: uppercase; letter-spacing: .5px; color: var(--md-sys-color-on-surface-variant, #49454F); margin: 0 0 10px;">Hebrew (RTL)</p>
         <div role="radiogroup" aria-label="אפשרות משלוח" style="display: flex; flex-direction: column; gap: 4px;">
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-he" value="standard" aria-label="משלוח רגיל" checked></md-radio> משלוח רגיל
+            <awc-radio name="loc-he" value="standard" aria-label="משלוח רגיל" checked></awc-radio> משלוח רגיל
           </label>
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-he" value="express" aria-label="משלוח מהיר"></md-radio> משלוח מהיר
+            <awc-radio name="loc-he" value="express" aria-label="משלוח מהיר"></awc-radio> משלוח מהיר
           </label>
           <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; color: var(--md-sys-color-on-surface, #1C1B1F);">
-            <md-radio name="loc-he" value="overnight" aria-label="משלוח לילי"></md-radio> משלוח לילי
+            <awc-radio name="loc-he" value="overnight" aria-label="משלוח לילי"></awc-radio> משלוח לילי
           </label>
         </div>
       </div>
@@ -547,13 +547,13 @@ export const DarkTheme: Story = {
   render: () => html`
     <div role="radiogroup" aria-label="Theme test" style="display: flex; flex-direction: column; gap: 4px;">
       <label style="display: flex; align-items: center; gap: 8px; font-family: Roboto, sans-serif; cursor: pointer; color: var(--md-sys-color-on-surface);">
-        <md-radio name="dark" value="a" aria-label="Option A" checked></md-radio> Option A
+        <awc-radio name="dark" value="a" aria-label="Option A" checked></awc-radio> Option A
       </label>
       <label style="display: flex; align-items: center; gap: 8px; font-family: Roboto, sans-serif; cursor: pointer; color: var(--md-sys-color-on-surface);">
-        <md-radio name="dark" value="b" aria-label="Option B"></md-radio> Option B
+        <awc-radio name="dark" value="b" aria-label="Option B"></awc-radio> Option B
       </label>
       <label style="display: flex; align-items: center; gap: 8px; font-family: Roboto, sans-serif; cursor: pointer; color: var(--md-sys-color-on-surface);">
-        <md-radio name="dark" value="c" aria-label="Disabled" disabled></md-radio> Disabled
+        <awc-radio name="dark" value="c" aria-label="Disabled" disabled></awc-radio> Disabled
       </label>
     </div>
   `,
@@ -587,23 +587,23 @@ export const CustomCSS: Story = {
     <div style="display: flex; flex-direction: column; gap: 16px;">
       <div style="display: flex; align-items: center; gap: 16px; font-family: Roboto, sans-serif;">
         <span style="width: 80px;">Default</span>
-        <md-radio name="c1" value="a" aria-label="Default option A" checked></md-radio>
-        <md-radio name="c1" value="b" aria-label="Default option B"></md-radio>
+        <awc-radio name="c1" value="a" aria-label="Default option A" checked></awc-radio>
+        <awc-radio name="c1" value="b" aria-label="Default option B"></awc-radio>
       </div>
       <div style="display: flex; align-items: center; gap: 16px; font-family: Roboto, sans-serif;">
         <span style="width: 80px;">Error</span>
-        <md-radio name="c2" value="a" aria-label="Error option A" checked class="error-radio"></md-radio>
-        <md-radio name="c2" value="b" aria-label="Error option B" class="error-radio"></md-radio>
+        <awc-radio name="c2" value="a" aria-label="Error option A" checked class="error-radio"></awc-radio>
+        <awc-radio name="c2" value="b" aria-label="Error option B" class="error-radio"></awc-radio>
       </div>
       <div style="display: flex; align-items: center; gap: 16px; font-family: Roboto, sans-serif;">
         <span style="width: 80px;">Brand</span>
-        <md-radio name="c3" value="a" aria-label="Brand option A" checked class="brand-radio"></md-radio>
-        <md-radio name="c3" value="b" aria-label="Brand option B" class="brand-radio"></md-radio>
+        <awc-radio name="c3" value="a" aria-label="Brand option A" checked class="brand-radio"></awc-radio>
+        <awc-radio name="c3" value="b" aria-label="Brand option B" class="brand-radio"></awc-radio>
       </div>
       <div style="display: flex; align-items: center; gap: 16px; font-family: Roboto, sans-serif;">
         <span style="width: 80px;">Large</span>
-        <md-radio name="c4" value="a" aria-label="Large option A" checked class="large-radio"></md-radio>
-        <md-radio name="c4" value="b" aria-label="Large option B" class="large-radio"></md-radio>
+        <awc-radio name="c4" value="a" aria-label="Large option A" checked class="large-radio"></awc-radio>
+        <awc-radio name="c4" value="b" aria-label="Large option B" class="large-radio"></awc-radio>
       </div>
     </div>
   `,
@@ -623,9 +623,9 @@ export const CSSParts: Story = {
       }
     </style>
     <div style="display: flex; gap: 16px; align-items: center;">
-      <md-radio name="p1" value="a" aria-label="Thick border example" checked class="thick-border"></md-radio>
-      <md-radio name="p2" value="a" aria-label="Big dot example" checked class="big-dot"></md-radio>
-      <md-radio name="p3" value="a" aria-label="Custom focus example" class="custom-focus"></md-radio>
+      <awc-radio name="p1" value="a" aria-label="Thick border example" checked class="thick-border"></awc-radio>
+      <awc-radio name="p2" value="a" aria-label="Big dot example" checked class="big-dot"></awc-radio>
+      <awc-radio name="p3" value="a" aria-label="Custom focus example" class="custom-focus"></awc-radio>
     </div>
   `,
 };
@@ -633,32 +633,32 @@ export const CSSParts: Story = {
 export const InListContext: Story = {
   parameters: { layout: 'padded' },
   render: (_args, { globals }) => html`
-    <md-list id="radio-list" style="inline-size: 360px;" label="${t(globals.locale, 'radio.connections')}">
-      <md-list-item headline="Wi-Fi" supporting-text="${t(globals.locale, 'radio.wifiDesc')}">
-        <md-radio slot="trailing" name="list" value="a" aria-label="Wi-Fi" checked></md-radio>
-      </md-list-item>
-      <md-list-item headline="Bluetooth" supporting-text="${t(globals.locale, 'radio.bluetoothDesc')}">
-        <md-radio slot="trailing" name="list" value="b" aria-label="Bluetooth"></md-radio>
-      </md-list-item>
-      <md-list-item headline="${t(globals.locale, 'radio.mobileData')}" supporting-text="${t(globals.locale, 'radio.mobileDataDesc')}">
-        <md-radio slot="trailing" name="list" value="c" aria-label="${t(globals.locale, 'radio.mobileData')}"></md-radio>
-      </md-list-item>
-    </md-list>
+    <awc-list id="radio-list" style="inline-size: 360px;" label="${t(globals.locale, 'radio.connections')}">
+      <awc-list-item headline="Wi-Fi" supporting-text="${t(globals.locale, 'radio.wifiDesc')}">
+        <awc-radio slot="trailing" name="list" value="a" aria-label="Wi-Fi" checked></awc-radio>
+      </awc-list-item>
+      <awc-list-item headline="Bluetooth" supporting-text="${t(globals.locale, 'radio.bluetoothDesc')}">
+        <awc-radio slot="trailing" name="list" value="b" aria-label="Bluetooth"></awc-radio>
+      </awc-list-item>
+      <awc-list-item headline="${t(globals.locale, 'radio.mobileData')}" supporting-text="${t(globals.locale, 'radio.mobileDataDesc')}">
+        <awc-radio slot="trailing" name="list" value="c" aria-label="${t(globals.locale, 'radio.mobileData')}"></awc-radio>
+      </awc-list-item>
+    </awc-list>
     <script>
       {
         const list = document.getElementById('radio-list');
         // Selecting a row checks its radio (and unchecks the others).
         list.addEventListener('mdSelect', (e) => {
-          const items = list.querySelectorAll('md-list-item');
+          const items = list.querySelectorAll('awc-list-item');
           items.forEach((item) => {
-            const radio = item.querySelector('md-radio');
+            const radio = item.querySelector('awc-radio');
             if (radio) radio.checked = item === e.detail.item;
           });
         });
         // Clicking the radio itself selects its row.
-        list.querySelectorAll('md-radio').forEach((radio) => {
+        list.querySelectorAll('awc-radio').forEach((radio) => {
           radio.addEventListener('mdChange', () => {
-            radio.closest('md-list-item')?.click();
+            radio.closest('awc-list-item')?.click();
           });
         });
       }
@@ -671,13 +671,13 @@ export const ProgrammaticControl: Story = {
     <div style="font-family: Roboto, sans-serif;">
       <div role="radiogroup" aria-label="Programmatic demo" style="display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px;">
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <md-radio name="prog" value="first" id="prog-first" aria-label="First" checked></md-radio> First
+          <awc-radio name="prog" value="first" id="prog-first" aria-label="First" checked></awc-radio> First
         </label>
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <md-radio name="prog" value="second" id="prog-second" aria-label="Second"></md-radio> Second
+          <awc-radio name="prog" value="second" id="prog-second" aria-label="Second"></awc-radio> Second
         </label>
         <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
-          <md-radio name="prog" value="third" id="prog-third" aria-label="Third"></md-radio> Third
+          <awc-radio name="prog" value="third" id="prog-third" aria-label="Third"></awc-radio> Third
         </label>
       </div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -795,10 +795,10 @@ export const Required: Story = {
   render: () => html`
     <div role="radiogroup" aria-label="Required choice" aria-required="true" style="display: flex; flex-direction: column; gap: 4px;">
       <label style="display: flex; align-items: center; gap: 8px; font-family: Roboto, sans-serif; cursor: pointer;">
-        <md-radio name="req" value="yes" required aria-label="Yes"></md-radio> Yes
+        <awc-radio name="req" value="yes" required aria-label="Yes"></awc-radio> Yes
       </label>
       <label style="display: flex; align-items: center; gap: 8px; font-family: Roboto, sans-serif; cursor: pointer;">
-        <md-radio name="req" value="no" required aria-label="No"></md-radio> No
+        <awc-radio name="req" value="no" required aria-label="No"></awc-radio> No
       </label>
     </div>
   `,
@@ -859,10 +859,10 @@ export const OptionalValue: Story = {
   render: () => html`
     <div role="radiogroup" aria-label="Optional value" style="display: flex; flex-direction: column; gap: 4px;">
       <label style="display: flex; align-items: center; gap: 8px; font-family: Roboto, sans-serif; cursor: pointer;">
-        <md-radio name="ov" value="first" aria-label="First" checked></md-radio> First
+        <awc-radio name="ov" value="first" aria-label="First" checked></awc-radio> First
       </label>
       <label style="display: flex; align-items: center; gap: 8px; font-family: Roboto, sans-serif; cursor: pointer;">
-        <md-radio name="ov" aria-label="No value assigned"></md-radio> No value
+        <awc-radio name="ov" aria-label="No value assigned"></awc-radio> No value
       </label>
     </div>
   `,

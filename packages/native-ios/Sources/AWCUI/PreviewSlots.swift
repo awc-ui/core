@@ -6,18 +6,18 @@ import Foundation
 public enum AWCPreviewSlots {
     // NativeSupport.json slots intersected with Studio's editableTextSlot policy.
     private static let textSlots: [String: Set<String>] = [
-        "md-button": ["", "leading-icon", "trailing-icon", "loader"], "md-icon-button": ["", "selected"], "md-fab": ["icon"], "md-fab-menu-item": ["","icon"], "md-badge": ["icon"], "md-segmented-button": ["","icon"],
-        "md-split-button": [""], "md-chip": [""], "md-select-option": [""], "md-card": [""],
-        "md-accordion-item": ["", "headline"],
-        "md-list-item": ["", "overline", "headline", "supporting-text", "trailing-supporting-text", "expanded-content"],
-        "md-app-bar": ["headline", "subtitle"], "md-tab-panel": [""],
-        "md-breadcrumb-item": [""], "md-step": [""],
-        "md-dialog": ["", "headline"], "md-bottom-sheet": ["", "headline"], "md-side-sheet": ["", "headline"],
-        "md-snackbar": ["", "action", "close"], "md-tooltip": ["subhead", "content"],
-        "md-table": ["empty"], "md-table-row": ["expanded"], "md-table-cell": [""], "md-table-sort-label": [""],
-        "md-organization-chart": ["empty"],
-        "md-line-chart": ["header", "empty", "footer"], "md-area-chart": ["header", "empty", "footer"],
-        "md-bar-chart": ["header", "empty", "footer"], "md-pie-chart": ["header", "empty", "footer"]
+        "awc-button": ["", "leading-icon", "trailing-icon", "loader"], "awc-icon-button": ["", "selected"], "awc-fab": ["icon"], "awc-fab-menu-item": ["","icon"], "awc-badge": ["icon"], "awc-segmented-button": ["","icon"],
+        "awc-split-button": [""], "awc-chip": [""], "awc-select-option": [""], "awc-card": [""],
+        "awc-accordion-item": ["", "headline"],
+        "awc-list-item": ["", "overline", "headline", "supporting-text", "trailing-supporting-text", "expanded-content"],
+        "awc-app-bar": ["headline", "subtitle"], "awc-tab-panel": [""],
+        "awc-breadcrumb-item": [""], "awc-step": [""],
+        "awc-dialog": ["", "headline"], "awc-bottom-sheet": ["", "headline"], "awc-side-sheet": ["", "headline"],
+        "awc-snackbar": ["", "action", "close"], "awc-tooltip": ["subhead", "content"],
+        "awc-table": ["empty"], "awc-table-row": ["expanded"], "awc-table-cell": [""], "awc-table-sort-label": [""],
+        "awc-organization-chart": ["empty"],
+        "awc-line-chart": ["header", "empty", "footer"], "awc-area-chart": ["header", "empty", "footer"],
+        "awc-bar-chart": ["header", "empty", "footer"], "awc-pie-chart": ["header", "empty", "footer"]
     ]
     private struct InvalidSlots: LocalizedError {
         let message: String
@@ -57,18 +57,18 @@ public enum AWCPreviewSlots {
         var node = original
         for (name, value) in slots.sorted(by: { $0.key < $1.key }) where textSlots[node.tag]?.contains(name) == true {
             if case .object = value {
-                guard ["md-button", "md-icon-button", "md-fab","md-fab-menu-item","md-badge","md-segmented-button"].contains(node.tag), !(["md-button","md-fab-menu-item","md-segmented-button"].contains(node.tag) && name.isEmpty) else { continue }
+                guard ["awc-button", "awc-icon-button", "awc-fab","awc-fab-menu-item","awc-badge","awc-segmented-button"].contains(node.tag), !(["awc-button","awc-fab-menu-item","awc-segmented-button"].contains(node.tag) && name.isEmpty) else { continue }
             }
             node.children.removeAll { ($0.slot ?? "") == name }
             var child: AWCNode
-            if case .string(let text) = value { child = ["md-icon-button","md-fab","md-badge"].contains(node.tag) || (["md-fab-menu-item","md-segmented-button"].contains(node.tag) && name=="icon") ? .slotText(text, slot: name.isEmpty ? nil : name) : .text(text, slot: name.isEmpty ? nil : name) }
+            if case .string(let text) = value { child = ["awc-icon-button","awc-fab","awc-badge"].contains(node.tag) || (["awc-fab-menu-item","awc-segmented-button"].contains(node.tag) && name=="icon") ? .slotText(text, slot: name.isEmpty ? nil : name) : .text(text, slot: name.isEmpty ? nil : name) }
             else if value["kind"] == "symbol" { child = .symbol(value["value"].string, slot: name) }
-            else { child = AWCNode(tag: "md-progress-indicator", properties: ["variant": "circular", "indeterminate": true, "size": 24], slot: name) }
+            else { child = AWCNode(tag: "awc-progress-indicator", properties: ["variant": "circular", "indeterminate": true, "size": 24], slot: name) }
             child.id = "\(node.id)-preview-slot-\(name)"
             node.children.append(child)
             // Only the property for this prose region yields to edited default text.
             // Region titles (dialog, sheet, accordion, step) remain unchanged.
-            let maskingProperty = ["md-chip": "label", "md-fab-menu-item": "label", "md-segmented-button": "label", "md-select-option": "label", "md-list-item": "headline", "md-snackbar": "message"]
+            let maskingProperty = ["awc-chip": "label", "awc-fab-menu-item": "label", "awc-segmented-button": "label", "awc-select-option": "label", "awc-list-item": "headline", "awc-snackbar": "message"]
             if name.isEmpty, let property = maskingProperty[node.tag] { node.properties[property] = "" }
         }
         return node

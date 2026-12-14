@@ -134,7 +134,7 @@ function doRedo() {
             <div class="project-card__text">
               <h2 class="release-head__title">{{ project.title }}</h2>
               <div class="row">
-                <md-chip
+                <awc-chip
                   variant="assist"
                   appearance="outlined"
                   :color="projectStateTone[project.state]"
@@ -151,7 +151,7 @@ function doRedo() {
           <div class="studio-head__tools">
             <!-- Undo NAMES what it will reverse. "Undo" alone makes a reader
                  press it to find out. -->
-            <md-button
+            <awc-button
               class="studio__undo"
               variant="text"
               icon="undo"
@@ -159,8 +159,8 @@ function doRedo() {
               :soft-disabled="!undoable || undefined"
               :aria-label="pendingUndo ? `${t('music.action.undo')}: ${t(pendingUndo.labelKey)}` : t('music.action.undo')"
               @click="doUndo()"
-            >{{ t('music.action.undo') }}</md-button>
-            <md-button
+            >{{ t('music.action.undo') }}</awc-button>
+            <awc-button
               class="studio__redo"
               variant="text"
               icon="redo"
@@ -168,8 +168,8 @@ function doRedo() {
               :soft-disabled="!redoable || undefined"
               :aria-label="pendingRedo ? `${t('music.action.redo')}: ${t(pendingRedo.labelKey)}` : t('music.action.redo')"
               @click="doRedo()"
-            >{{ t('music.action.redo') }}</md-button>
-            <md-icon-button
+            >{{ t('music.action.redo') }}</awc-button>
+            <awc-icon-button
               class="studio__zoom-out"
               icon="zoom_out"
               size="sm"
@@ -177,7 +177,7 @@ function doRedo() {
               :aria-label="t('music.action.zoomOut')"
               @click="zoom = ZOOMS[Math.max(0, ZOOMS.indexOf(zoom) - 1)]"
             />
-            <md-icon-button
+            <awc-icon-button
               class="studio__zoom-in"
               icon="zoom_in"
               size="sm"
@@ -194,35 +194,35 @@ function doRedo() {
           <span class="row">
             <Count :value="clips.length" />
             <template v-if="selectedClip">
-              <md-icon-button
+              <awc-icon-button
                 class="studio__nudge-back"
                 icon="chevron_left"
                 size="sm"
                 :aria-label="`${t('music.edit.clipMove')}: ${t(selectedClip.labelKey)}`"
                 @click="nudge(selectedClip, -1)"
               />
-              <md-icon-button
+              <awc-icon-button
                 class="studio__nudge-forward"
                 icon="chevron_right"
                 size="sm"
                 :aria-label="`${t('music.edit.clipMove')}: ${t(selectedClip.labelKey)}`"
                 @click="nudge(selectedClip, 1)"
               />
-              <md-icon-button
+              <awc-icon-button
                 class="studio__shrink"
                 icon="compress"
                 size="sm"
                 :aria-label="`${t('music.edit.clipResize')}: ${t(selectedClip.labelKey)}`"
                 @click="stretch(selectedClip, -1)"
               />
-              <md-icon-button
+              <awc-icon-button
                 class="studio__grow"
                 icon="expand"
                 size="sm"
                 :aria-label="`${t('music.edit.clipResize')}: ${t(selectedClip.labelKey)}`"
                 @click="stretch(selectedClip, 1)"
               />
-              <md-icon-button
+              <awc-icon-button
                 class="studio__delete"
                 icon="delete"
                 size="sm"

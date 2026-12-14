@@ -75,13 +75,13 @@ const ZOOMS = ['sm', 'md', 'lg'] as const;
               <div class="project-card__text">
                 <h2 class="release-head__title">{{ open.title }}</h2>
                 <div class="row">
-                  <md-chip
+                  <awc-chip
                     variant="assist"
                     appearance="outlined"
                     [attr.color]="stateTone(open)"
                     [attr.icon]="stateIcon(open)"
                     [attr.label]="t(open.stateKey)"
-                  ></md-chip>
+                  ></awc-chip>
                   <span class="person-row__meta">{{ open.bpm }} {{ t('music.label.bpm') }}</span>
                   <span class="person-row__meta">{{ open.bars }} {{ t('music.label.bars') }}</span>
                   <span class="person-row__meta">{{ updatedPrefix }}<awc-date-text [at]="open.updatedAt" /></span>
@@ -92,7 +92,7 @@ const ZOOMS = ['sm', 'md', 'lg'] as const;
             <div class="studio-head__tools">
               <!-- Undo NAMES what it will reverse. "Undo" alone makes a reader
                    press it to find out. -->
-              <md-button
+              <awc-button
                 class="studio__undo"
                 variant="text"
                 icon="undo"
@@ -100,8 +100,8 @@ const ZOOMS = ['sm', 'md', 'lg'] as const;
                 [attr.soft-disabled]="undoable ? null : ''"
                 [attr.aria-label]="undoLabel"
                 (click)="doUndo()"
-              >{{ t('music.action.undo') }}</md-button>
-              <md-button
+              >{{ t('music.action.undo') }}</awc-button>
+              <awc-button
                 class="studio__redo"
                 variant="text"
                 icon="redo"
@@ -109,23 +109,23 @@ const ZOOMS = ['sm', 'md', 'lg'] as const;
                 [attr.soft-disabled]="redoable ? null : ''"
                 [attr.aria-label]="redoLabel"
                 (click)="doRedo()"
-              >{{ t('music.action.redo') }}</md-button>
-              <md-icon-button
+              >{{ t('music.action.redo') }}</awc-button>
+              <awc-icon-button
                 class="studio__zoom-out"
                 icon="zoom_out"
                 size="sm"
                 [attr.soft-disabled]="zoom() === 'sm' ? '' : null"
                 [attr.aria-label]="t('music.action.zoomOut')"
                 (click)="zoomOut()"
-              ></md-icon-button>
-              <md-icon-button
+              ></awc-icon-button>
+              <awc-icon-button
                 class="studio__zoom-in"
                 icon="zoom_in"
                 size="sm"
                 [attr.soft-disabled]="zoom() === 'lg' ? '' : null"
                 [attr.aria-label]="t('music.action.zoomIn')"
                 (click)="zoomIn()"
-              ></md-icon-button>
+              ></awc-icon-button>
             </div>
           </div>
         </awc-panel>
@@ -134,16 +134,16 @@ const ZOOMS = ['sm', 'md', 'lg'] as const;
           <span class="row" actions>
             <awc-count [value]="clips.length" />
             <ng-container *ngIf="selectedClip as clip">
-              <md-icon-button class="studio__nudge-back" icon="chevron_left" size="sm"
-                [attr.aria-label]="moveLabel(clip)" (click)="nudge(clip, -1)"></md-icon-button>
-              <md-icon-button class="studio__nudge-forward" icon="chevron_right" size="sm"
-                [attr.aria-label]="moveLabel(clip)" (click)="nudge(clip, 1)"></md-icon-button>
-              <md-icon-button class="studio__shrink" icon="compress" size="sm"
-                [attr.aria-label]="resizeLabel(clip)" (click)="stretch(clip, -1)"></md-icon-button>
-              <md-icon-button class="studio__grow" icon="expand" size="sm"
-                [attr.aria-label]="resizeLabel(clip)" (click)="stretch(clip, 1)"></md-icon-button>
-              <md-icon-button class="studio__delete" icon="delete" size="sm" color="error"
-                [attr.aria-label]="removeLabel(clip)" (click)="drop(clip)"></md-icon-button>
+              <awc-icon-button class="studio__nudge-back" icon="chevron_left" size="sm"
+                [attr.aria-label]="moveLabel(clip)" (click)="nudge(clip, -1)"></awc-icon-button>
+              <awc-icon-button class="studio__nudge-forward" icon="chevron_right" size="sm"
+                [attr.aria-label]="moveLabel(clip)" (click)="nudge(clip, 1)"></awc-icon-button>
+              <awc-icon-button class="studio__shrink" icon="compress" size="sm"
+                [attr.aria-label]="resizeLabel(clip)" (click)="stretch(clip, -1)"></awc-icon-button>
+              <awc-icon-button class="studio__grow" icon="expand" size="sm"
+                [attr.aria-label]="resizeLabel(clip)" (click)="stretch(clip, 1)"></awc-icon-button>
+              <awc-icon-button class="studio__delete" icon="delete" size="sm" color="error"
+                [attr.aria-label]="removeLabel(clip)" (click)="drop(clip)"></awc-icon-button>
             </ng-container>
           </span>
 

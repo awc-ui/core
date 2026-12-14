@@ -1,7 +1,7 @@
 import { appearanceField } from './accordion-appearance.js';
 import { hookProfile, PROPERTY_TYPE, validPropertyValue } from './chart-appearance.js';
 
-// md-toolbar in the Laboratory: its eleven typed hooks (--md-toolbar-*; field order follows the native initializer
+// awc-toolbar in the Laboratory: its eleven typed hooks (--md-toolbar-*; field order follows the native initializer
 // AWCToolbarAppearance), the retained property updates and setFocus(). Lengths are px (points on SwiftUI, dp on Android);
 // the container shape is one corner radius (9999 = full); the overflow hooks are the source's opt-in keywords.
 const invalid = (code, message) => Object.assign(new Error(message), { code });
@@ -55,7 +55,7 @@ export const TOOLBAR_APPEARANCE_GROUPS = Object.freeze([
   ['Overflow', ['overflowX', 'overflowY', 'flexWrap', 'scrollbarWidth']],
 ]);
 
-// Retained updates: every md-toolbar property (the source watches all of them and re-syncs its roving group).
+// Retained updates: every awc-toolbar property (the source watches all of them and re-syncs its roving group).
 const { string: S, boolean: B, enumOf: E, density: DENSITY } = PROPERTY_TYPE;
 export const TOOLBAR_PROPERTY_TYPES = Object.freeze({
   variant: E(['docked', 'floating']), color: E(['standard', 'vibrant']), layout: E(['horizontal', 'vertical']),
@@ -66,4 +66,4 @@ export const TOOLBAR_UPDATE_PROPERTIES = Object.freeze(Object.keys(TOOLBAR_PROPE
 export const validToolbarUpdate = (key, value) => validPropertyValue(TOOLBAR_PROPERTY_TYPES[key], value);
 // setFocus(): no arguments; the result is whether a member took focus (the Web method resolves void, so the studio shows
 // it as completed either way).
-export const nativeToolbarMethod = (tag, method) => tag === 'md-toolbar' && method === 'setFocus';
+export const nativeToolbarMethod = (tag, method) => tag === 'awc-toolbar' && method === 'setFocus';

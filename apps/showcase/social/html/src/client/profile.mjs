@@ -2,7 +2,7 @@
  * The profile's three tabs.
  *
  * ALL THREE GRIDS ARE IN THE DOCUMENT and two are hidden, so switching is one
- * attribute per panel. `md-tabs` reports the new tab's `value` on
+ * attribute per panel. `awc-tabs` reports the new tab's `value` on
  * `mdTabChange`, and the panels are matched by `data-tab-panel` rather than by
  * position — a fourth tab inserted in the middle would otherwise silently show
  * the wrong grid.

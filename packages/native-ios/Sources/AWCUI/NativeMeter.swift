@@ -100,7 +100,7 @@ struct AWCNativeMeter:View {
     private struct MotionRequest:Equatable{let fraction:Double,reduced:Bool,duration:Double,opacityDuration:Double}
     private func text(_ model:AWCNativeMeterText,part:String,color:String,wrap:Bool=false,center:Bool=false)->some View{
         AWCNativeMeterTextView(model:model,color:paint(color),wrap:wrap,center:center,ellipsize:part=="label" && !wrap)
-            .awcInspect(nodeID:nodeID,part:part,name:"md-meter ::part(\(part))"){_ in ["typography":model.inspection,"padding":[0,0,0,0],"direction":.string(direction == .rightToLeft ? "rtl":"ltr")]}
+            .awcInspect(nodeID:nodeID,part:part,name:"awc-meter ::part(\(part))"){_ in ["typography":model.inspection,"padding":[0,0,0,0],"direction":.string(direction == .rightToLeft ? "rtl":"ltr")]}
     }
     private func linear(_ m:AWCNativeMeterMetrics,fraction:Double)->some View{
         AWCMeterColumnLayout(circular:false,gap:m.gap,caption:false,size:m.size){
@@ -113,9 +113,9 @@ struct AWCNativeMeter:View {
                     AWCNativeCornerShape(corners:m.trackShape).fill(increasedContrast ? Color.gray:paint(m.trackColor))
                     AWCNativeCornerShape(corners:m.trackShape).fill(increasedContrast ? Color.primary:paint(m.indicatorColor))
                         .frame(width:geometry.size.width*fraction)
-                        .awcInspect(nodeID:nodeID,part:"indicator",name:"md-meter ::part(indicator)")
+                        .awcInspect(nodeID:nodeID,part:"indicator",name:"awc-meter ::part(indicator)")
                 }.clipShape(AWCNativeCornerShape(corners:m.trackShape))
-            }.frame(height:m.height).awcInspect(nodeID:nodeID,part:"track",name:"md-meter ::part(track)")
+            }.frame(height:m.height).awcInspect(nodeID:nodeID,part:"track",name:"awc-meter ::part(track)")
         }
     }
     private func ring(_ m:AWCNativeMeterMetrics,fraction:Double,opacity:Double)->some View{
@@ -123,10 +123,10 @@ struct AWCNativeMeter:View {
             ZStack{if m.size>0{
                 Circle().stroke(increasedContrast ? Color.gray:paint(m.trackColor),lineWidth:m.stroke)
                     .frame(width:2*m.radius,height:2*m.radius)
-                    .awcInspect(nodeID:nodeID,part:"track",name:"md-meter ::part(track) path")
+                    .awcInspect(nodeID:nodeID,part:"track",name:"awc-meter ::part(track) path")
                 AWCMeterArc(fraction:fraction).stroke(increasedContrast ? Color.primary:paint(m.indicatorColor),style:.init(lineWidth:m.stroke,lineCap:.round))
                     .frame(width:2*m.radius,height:2*m.radius)
-                    .awcInspect(nodeID:nodeID,part:"indicator",name:"md-meter ::part(indicator) path")
+                    .awcInspect(nodeID:nodeID,part:"indicator",name:"awc-meter ::part(indicator) path")
                     .opacity(opacity)
             }}.frame(width:m.size,height:m.size).clipped()
                 // SwiftUI mirrors custom Shape paths in RTL. The source SVG
@@ -136,10 +136,10 @@ struct AWCNativeMeter:View {
             if m.showValue{
                 AWCNativeMeterTextView(model:m.centerText,color:paint(m.valueColor),wrap:true,center:true,centerOverflow:true)
                     .frame(width:max(0,m.size*0.64)).frame(width:m.size,height:m.size)
-                    .awcInspect(nodeID:nodeID,part:"value",name:"md-meter ::part(value)"){_ in ["typography":m.centerText.inspection,"padding":.array(Array(repeating:.number(m.size*0.18),count:4))]}
+                    .awcInspect(nodeID:nodeID,part:"value",name:"awc-meter ::part(value)"){_ in ["typography":m.centerText.inspection,"padding":.array(Array(repeating:.number(m.size*0.18),count:4))]}
             }
         }.frame(width:m.size,height:m.size)
-            .awcInspect(nodeID:nodeID,part:"circular",name:"md-meter ::part(circular)")
+            .awcInspect(nodeID:nodeID,part:"circular",name:"awc-meter ::part(circular)")
     }
     private func circular(_ m:AWCNativeMeterMetrics,fraction:Double,opacity:Double)->some View{
         AWCMeterColumnLayout(circular:true,gap:m.gap,caption:m.showLabel,size:m.size){
@@ -164,7 +164,7 @@ struct AWCNativeMeter:View {
             .accessibilityHidden(true)
             .background{AWCNativeMeterBridge(id:nodeID,label:m.label,reading:m.reading,text:m.text).accessibilityHidden(false)}
             .accessibilityElement(children:.contain)
-            .awcInspect(nodeID:nodeID,name:"md-meter"){_ in ["display":"SwiftUI read-only meter","direction":.string(direction == .rightToLeft ? "rtl":"ltr"),"padding":[0,0,0,0],"border":[0,0,0,0]]}
+            .awcInspect(nodeID:nodeID,name:"awc-meter"){_ in ["display":"SwiftUI read-only meter","direction":.string(direction == .rightToLeft ? "rtl":"ltr"),"padding":[0,0,0,0],"border":[0,0,0,0]]}
     }
     @ViewBuilder var body:some View{if properties["hidden"]?.bool != true{meter(metrics)}else{Color.clear.frame(width:0,height:0).awcInspectionAbsent().accessibilityHidden(true)}}
 }

@@ -54,7 +54,7 @@ import { ArtComponent } from './bits.component';
 
       <div class="transport__controls">
         <div class="transport__buttons">
-          <md-icon-button
+          <awc-icon-button
             class="transport__button transport__shuffle"
             icon="shuffle"
             size="sm"
@@ -63,31 +63,31 @@ import { ArtComponent } from './bits.component';
             [attr.aria-pressed]="transport().shuffle"
             [attr.aria-label]="t('music.action.shuffle')"
             (click)="player.toggleShuffle()"
-          ></md-icon-button>
-          <md-icon-button
+          ></awc-icon-button>
+          <awc-icon-button
             class="transport__button transport__previous"
             icon="skip_previous"
             [attr.aria-label]="t('music.action.previous')"
             (click)="player.previous()"
-          ></md-icon-button>
+          ></awc-icon-button>
           <!-- THE GLYPH IS THE ACTION, NOT THE STATE: a transport that is
                playing shows PAUSE, because pressing it pauses. Icon and label
                come from the same two maps in the kit. -->
-          <md-icon-button
+          <awc-icon-button
             class="transport__button transport__play"
             [attr.icon]="playIcon"
             variant="filled"
             [attr.aria-label]="t(playLabel)"
             [attr.data-playing]="playing ? '' : null"
             (click)="player.toggle()"
-          ></md-icon-button>
-          <md-icon-button
+          ></awc-icon-button>
+          <awc-icon-button
             class="transport__button transport__next"
             icon="skip_next"
             [attr.aria-label]="t('music.action.next')"
             (click)="player.next()"
-          ></md-icon-button>
-          <md-icon-button
+          ></awc-icon-button>
+          <awc-icon-button
             class="transport__button transport__repeat"
             [attr.icon]="repeatGlyph"
             size="sm"
@@ -95,12 +95,12 @@ import { ArtComponent } from './bits.component';
             [attr.data-repeat]="transport().repeat"
             [attr.aria-label]="t(repeatLabel)"
             (click)="player.cycleRepeat()"
-          ></md-icon-button>
+          ></awc-icon-button>
         </div>
 
         <div class="transport__scrub">
           <span class="transport__time transport__elapsed">{{ elapsed }}</span>
-          <md-slider
+          <awc-slider
             class="transport__slider"
             [attr.min]="0"
             [attr.max]="max"
@@ -108,23 +108,23 @@ import { ArtComponent } from './bits.component';
             [attr.value]="transport().positionSec"
             [attr.aria-label]="t('music.action.seek')"
             (mdInput)="player.seek(sliderValue($event), duration)"
-          ></md-slider>
+          ></awc-slider>
           <span class="transport__time transport__duration">{{ total }}</span>
         </div>
       </div>
 
       <div class="transport__side">
-        <md-icon-button
+        <awc-icon-button
           class="transport__mute"
           [attr.icon]="muteGlyph"
           size="sm"
           [attr.aria-pressed]="transport().muted"
           [attr.aria-label]="t(transport().muted ? 'music.action.unmute' : 'music.action.mute')"
           (click)="player.toggleMute()"
-        ></md-icon-button>
+        ></awc-icon-button>
         <!-- The fader shows where it IS, not what you can hear: muting must not
              slide it to zero, or un-muting cannot put it back. -->
-        <md-slider
+        <awc-slider
           class="transport__volume"
           [attr.min]="0"
           [attr.max]="100"
@@ -132,7 +132,7 @@ import { ArtComponent } from './bits.component';
           [attr.value]="volumePercent"
           [attr.aria-label]="t('music.action.volume')"
           (mdInput)="player.setVolume(sliderValue($event) / 100)"
-        ></md-slider>
+        ></awc-slider>
       </div>
     </div>
   `,
@@ -165,8 +165,8 @@ export class TransportComponent {
   t = (key: string) => this.showcase.t(key);
 
   /*
-   * `md-slider`'s `mdInput` detail is `{ value }`, AN OBJECT — while
-   * `md-text-field`'s detail IS the bare string. Assuming one shape for both
+   * `awc-slider`'s `mdInput` detail is `{ value }`, AN OBJECT — while
+   * `awc-text-field`'s detail IS the bare string. Assuming one shape for both
    * yields `Number({value: 42})` → NaN, which fails silently because the clamps
    * in `derive.ts` turn NaN back into the value already there.
    */

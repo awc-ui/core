@@ -277,7 +277,7 @@ struct AWCNativeBadgeView: View {
             if !m.icon.isEmpty {
                 AWCMaterialSymbol(m.icon, size: m.iconSize).foregroundStyle(iconColor)
                     .frame(width: m.iconSize, height: m.iconSize).accessibilityHidden(true)
-                    .awcInspect(nodeID: node.id, part: "icon", name: "md-badge ::part(icon)")
+                    .awcInspect(nodeID: node.id, part: "icon", name: "awc-badge ::part(icon)")
             }
             if !m.display.isEmpty {
                 AWCNativeBadgeLabelLayout(text: AWCNativeBadgeValue.visualText(m.display), size: m.fontSize,
@@ -285,7 +285,7 @@ struct AWCNativeBadgeView: View {
                     Text(AWCNativeBadgeValue.visualText(m.display)).font(AWCNativeFonts.label(size: m.fontSize, weight: weight)).tracking(tracking)
                         .fixedSize().foregroundStyle(labelColor)
                 }
-                .awcInspect(nodeID: node.id, part: "label", name: "md-badge ::part(label)")
+                .awcInspect(nodeID: node.id, part: "label", name: "awc-badge ::part(label)")
             }
         }
         .background(container, in: RoundedRectangle(cornerRadius: appearance.cornerRadius ?? 9999, style: .circular))
@@ -298,9 +298,9 @@ struct AWCNativeBadgeView: View {
                 AccessibilityNotification.Announcement(announcement).post()
             }
         }
-        .awcInspect(nodeID: node.id, name: "md-badge", metrics: inspectionMetrics)
+        .awcInspect(nodeID: node.id, name: "awc-badge", metrics: inspectionMetrics)
         .awcInspect(nodeID: inspectionTarget?.nodeID ?? "", part: inspectionTarget?.part,
-                    parentPart: inspectionTarget?.parentPart, name: "md-badge", metrics: inspectionMetrics)
+                    parentPart: inspectionTarget?.parentPart, name: "awc-badge", metrics: inspectionMetrics)
     }
 }
 

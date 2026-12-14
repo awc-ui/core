@@ -7,11 +7,11 @@ const searchSettings: Readonly<Record<string, unknown>> = {
 };
 // Fixed settings of the reviewed adapters; the remaining names come from metadata.
 const extras: Readonly<Record<string, readonly string[]>> = {
-  "md-autocomplete": ["options", "multiple", "virtualize", "inputValue"],
-  "md-organization-chart": ["nodes"],
-  "md-slider": ["awcManagedValue"],
-  "md-search": Object.keys(searchSettings),
-  "md-multi-select": ["virtualize"],
+  "awc-autocomplete": ["options", "multiple", "virtualize", "inputValue"],
+  "awc-organization-chart": ["nodes"],
+  "awc-slider": ["awcManagedValue"],
+  "awc-search": Object.keys(searchSettings),
+  "awc-multi-select": ["virtualize"],
 };
 function validate(value: unknown, depth = 0, budget = { nodes: 0 }): void {
   if (depth > 32 || ++budget.nodes > 8192) throw new TypeError("Catalog startup properties exceed their bound");
@@ -43,15 +43,15 @@ export function prepareCatalogProperties(root: Element): void {
     if (!kind || Object.keys(properties).some(name => !Object.hasOwn(kind.properties, name) && !extras[node.localName]?.includes(name))) {
       throw new TypeError("Unknown catalog startup property");
     }
-    if (node.localName === "md-search" && Object.entries(properties).some(([name, value]) =>
+    if (node.localName === "awc-search" && Object.entries(properties).some(([name, value]) =>
       Object.hasOwn(searchSettings, name) && value !== searchSettings[name])) {
       throw new TypeError("Invalid fixed search startup setting");
     }
-    if (node.localName === "md-multi-select" && Object.hasOwn(properties, "virtualize") &&
+    if (node.localName === "awc-multi-select" && Object.hasOwn(properties, "virtualize") &&
         (properties as Record<string, unknown>).virtualize !== "never") {
       throw new TypeError("Invalid fixed multi-select startup setting");
     }
-    if (node.localName === "md-slider" && Object.hasOwn(properties, "awcManagedValue")) {
+    if (node.localName === "awc-slider" && Object.hasOwn(properties, "awcManagedValue")) {
       const managed = (properties as Record<string, unknown>).awcManagedValue as Record<string, unknown> | null;
       if (!managed || typeof managed !== "object" || Array.isArray(managed) ||
           Object.keys(managed).length !== 2 || managed.preservePointer !== false ||

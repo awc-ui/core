@@ -49,7 +49,7 @@ route the locale (`/astro/ro/`).
 
 With JavaScript disabled the page is blank. That is the claim, and
 `scripts/verify-browser.mjs` asserts it first, before anything else: the raw
-response contains no `.shell`, no `md-*` element, no `shadowrootmode`, an empty
+response contains no `.shell`, no `awc-*` element, no `shadowrootmode`, an empty
 `<div id="root">`, and `<meta name="awc-render-mode" content="spa">` with **no**
 `awc-rendered-at` — because there is no moment of rendering to record. The same
 bytes come back for `/` and for `/facilities/fac-001/`, and the same bytes come
@@ -102,7 +102,7 @@ prefixed path too, because two of its three callers hand it one — the
 `mdClick` / `mdSelect` detail carries a real anchor's `href`.
 
 Two things a router library would not have supplied anyway: the section nav and
-the breadcrumb trail are `md-button[href]` and `md-breadcrumb-item[href]` —
+the breadcrumb trail are `awc-button[href]` and `awc-breadcrumb-item[href]` —
 custom elements containing real anchors — so they are routed by vetoing their
 `mdClick` / `mdSelect` events, not by a `<Link>` component.
 
@@ -143,14 +143,14 @@ should go through the bundler.
 fallback, so "the deep link works" means the files are really on disk — and
 drives the assertions above in a real browser: the response is an empty shell
 and identical at every route, every route resolves on a cold load, an unknown id
-lands in the app's own empty state, the `md-*` elements have shadow roots (so the
+lands in the app's own empty state, the `awc-*` elements have shadow roots (so the
 runtime loaded from the right URL), the section nav and the drill anchors and the
 back button all route without tearing down the document, the dock switches locale
 in place without touching the path, the state query survives a hop, and the dock
 renders exactly once with every framework id the kit lists.
 
 At the repo root, `pnpm verify:showcase-parity` compares the builds against each
-other on visible text, an ordered `md-*` fingerprint, the element census, live
+other on visible text, an ordered `awc-*` fingerprint, the element census, live
 table rows, document height and block gaps.
 
 ## Layout
@@ -168,7 +168,7 @@ src/lib/elements.ts            the objectProps action for props with no attribut
 src/lib/components/            Shell, Dock, Drill, tables, chart wrappers
 src/lib/bits/                  KPI tiles, meters, chips, dots
 src/lib/screens/               the six screens, plus the not-found screen
-src/types/                     md-* element typings and Vite's ambient types
+src/types/                     awc-* element typings and Vite's ambient types
 scripts/sync-runtime.mjs       copy Stencil's lazy build into public/awc-runtime/
 scripts/fan-out-routes.mjs     one index.html per route, after vite build
 scripts/serve-dist.mjs         serve dist/ at the real mount path

@@ -47,7 +47,7 @@
   <!-- NOT AN ANCHOR — nothing here navigates off the app, so a live href would
        put a real outbound request behind a fictional article; and a non-anchor
        can sit inside the post's own link target without nesting anchors. -->
-  <md-tooltip text={$t('community.hint.linkNotReal')}>
+  <awc-tooltip text={$t('community.hint.linkNotReal')}>
     <div class="link-card">
       <Media media={item.post.link.image} className="link-card__image" />
       <div class="link-card__text">
@@ -56,7 +56,7 @@
         <p class="link-card__about">{$t(item.post.link.descriptionKey)}</p>
       </div>
     </div>
-  </md-tooltip>
+  </awc-tooltip>
 {:else if inner}
   <!-- The inner post is rendered whole but NEVER its actions or comments: those
        belong to the original, and pressing them here would react to a post the

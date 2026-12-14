@@ -2,7 +2,7 @@
  * The counterparty and facility tables.
  *
  * PAGED, exactly like the React build — same ten rows, same
- * `md-table-pagination`, same `row-offset` / `row-count`. The six builds are
+ * `awc-table-pagination`, same `row-offset` / `row-count`. The six builds are
  * meant to be one application, so a screen that renders twenty-four rows here
  * and ten there is a difference in the APP, not in the framework, and it is the
  * one kind of difference this showcase must not have.
@@ -66,7 +66,7 @@ export function counterpartyTable(t, { locale, sectorId, showSector = true }) {
 
   if (rows.length === 0) return emptyState(t, t('empty.counterparties'), { hint: true });
 
-  const row = (cp) => html`<md-table-row${attrs({
+  const row = (cp) => html`<awc-table-row${attrs({
     value: cp.id,
     'data-sort-legalname': cp.legalName,
     'data-sort-grade': cp.grade,
@@ -76,34 +76,34 @@ export function counterpartyTable(t, { locale, sectorId, showSector = true }) {
     'data-sort-rwa': cp.rwa,
     'data-sort-utilisation': cp.utilisation,
   })}>
-    <md-table-cell>
+    <awc-table-cell>
       <span class="row" style="gap: var(--md-sys-spacing-gap-xs, 4px)">
         ${watchDot(t, cp.watchlist)}
         ${drill(locale, route.counterparty(cp.id), cp.legalName)}
       </span>
-    </md-table-cell>
+    </awc-table-cell>
     ${showSector
-      ? html`<md-table-cell>${drill(locale, route.sector(cp.sectorId), t(`sector.${cp.sectorId}`))}</md-table-cell>`
+      ? html`<awc-table-cell>${drill(locale, route.sector(cp.sectorId), t(`sector.${cp.sectorId}`))}</awc-table-cell>`
       : null}
-    <md-table-cell>${t(`country.${cp.country}`)}</md-table-cell>
-    <md-table-cell>${ratingChip(t, cp.ratingLabel, cp.ratingBand, cp.grade)}</md-table-cell>
-    <md-table-cell numeric>${t.formatPercent(cp.pd, { maximumFractionDigits: 2 })}</md-table-cell>
-    <md-table-cell numeric>${t.formatPercent(cp.lgd, { maximumFractionDigits: 0 })}</md-table-cell>
-    <md-table-cell numeric>${t.formatCurrency(cp.ead, { notation: 'compact' })}</md-table-cell>
-    <md-table-cell numeric>${t.formatCurrency(cp.expectedLoss, { notation: 'compact' })}</md-table-cell>
-    <md-table-cell numeric>${t.formatCurrency(cp.rwa, { notation: 'compact' })}</md-table-cell>
-    <md-table-cell numeric>
+    <awc-table-cell>${t(`country.${cp.country}`)}</awc-table-cell>
+    <awc-table-cell>${ratingChip(t, cp.ratingLabel, cp.ratingBand, cp.grade)}</awc-table-cell>
+    <awc-table-cell numeric>${t.formatPercent(cp.pd, { maximumFractionDigits: 2 })}</awc-table-cell>
+    <awc-table-cell numeric>${t.formatPercent(cp.lgd, { maximumFractionDigits: 0 })}</awc-table-cell>
+    <awc-table-cell numeric>${t.formatCurrency(cp.ead, { notation: 'compact' })}</awc-table-cell>
+    <awc-table-cell numeric>${t.formatCurrency(cp.expectedLoss, { notation: 'compact' })}</awc-table-cell>
+    <awc-table-cell numeric>${t.formatCurrency(cp.rwa, { notation: 'compact' })}</awc-table-cell>
+    <awc-table-cell numeric>
       <span style="color: var(--md-sys-color-${utilisationColor(cp.utilisation)})">${t.formatPercent(cp.utilisation, { maximumFractionDigits: 0 })}</span>
-    </md-table-cell>
-  </md-table-row>`;
+    </awc-table-cell>
+  </awc-table-row>`;
 
-  return html`<md-table-container variant="outlined">
-    <md-table${attrs({
+  return html`<awc-table-container variant="outlined">
+    <awc-table${attrs({
       'data-paged': true,
       label: t('screen.counterparties.title'),
       'column-template': layout.columns,
       'min-width': layout.minWidth,
-      // md-table ratchets its height by default (keep-height) so paging cannot
+      // awc-table ratchets its height by default (keep-height) so paging cannot
       // make the page jump. That baseline is measured once and never
       // recomputed, so a density change strands the taller height and leaves
       // dead space below the rows — 176px at rung -4. Pagination already holds
@@ -115,31 +115,31 @@ export function counterpartyTable(t, { locale, sectorId, showSector = true }) {
       'sort-order': 'desc',
       // Without these, assistive tech announces "row 1 of 10" on every page
       // instead of the row's position in the whole book. row-count takes the
-      // BODY total; md-table adds the head and foot rows itself.
+      // BODY total; awc-table adds the head and foot rows itself.
       'row-offset': 0,
       'row-count': rows.length,
     })}>
-      <md-table-head>
-        <!-- The sort labels carry no active / order: md-table already declares
+      <awc-table-head>
+        <!-- The sort labels carry no active / order: awc-table already declares
              sort-by / sort-order above and pushes both down into every label on
              sync, so anything written here could only ever disagree with it. -->
-        <md-table-row rowgroup="head">
+        <awc-table-row rowgroup="head">
           ${columns.map(
-            (column) => html`<md-table-cell head scope="col"${attrs({ numeric: column.numeric || undefined })}>
+            (column) => html`<awc-table-cell head scope="col"${attrs({ numeric: column.numeric || undefined })}>
               ${column.key
-                ? html`<md-table-sort-label${attrs({
+                ? html`<awc-table-sort-label${attrs({
                     column: column.key,
                     'default-order': NUMERIC_KEYS.includes(column.key) ? 'desc' : 'asc',
                     'icon-position': column.numeric ? 'start' : 'end',
-                  })}>${column.label}</md-table-sort-label>`
+                  })}>${column.label}</awc-table-sort-label>`
                 : column.label}
-            </md-table-cell>`,
+            </awc-table-cell>`,
           )}
-        </md-table-row>
-      </md-table-head>
-      <md-table-body>${rows.slice(0, PAGE_SIZE).map(row)}</md-table-body>
-    </md-table>
-    <md-table-pagination${attrs({
+        </awc-table-row>
+      </awc-table-head>
+      <awc-table-body>${rows.slice(0, PAGE_SIZE).map(row)}</awc-table-body>
+    </awc-table>
+    <awc-table-pagination${attrs({
       slot: 'bottom',
       count: rows.length,
       page: 0,
@@ -153,8 +153,8 @@ export function counterpartyTable(t, { locale, sectorId, showSector = true }) {
       'label-next-page': t('table.nextPage'),
       'label-last-page': t('table.lastPage'),
       'label-all': t('table.all'),
-    })}></md-table-pagination>
-  </md-table-container>
+    })}></awc-table-pagination>
+  </awc-table-container>
   <!-- The whole book, parked where the document tree cannot see it. A template's
        content is inert: it is not rendered, not matched by querySelectorAll, and
        carries no upgraded custom elements — so this page holds exactly the ten
@@ -179,41 +179,41 @@ export function facilityTable(t, { locale, counterpartyId }) {
     { label: t('table.status') },
   ];
 
-  return html`<md-table-container variant="outlined">
-    <md-table${attrs({
+  return html`<awc-table-container variant="outlined">
+    <awc-table${attrs({
       label: t('screen.facilities.title'),
       'column-template': TABLES.facilities.columns,
       'min-width': TABLES.facilities.minWidth,
       'keep-height': 'false',
       striped: true,
     })}>
-      <md-table-head>
-        <md-table-row rowgroup="head">
+      <awc-table-head>
+        <awc-table-row rowgroup="head">
           ${head.map(
-            (cell) => html`<md-table-cell head scope="col"${attrs({ numeric: cell.numeric || undefined })}>${cell.label}</md-table-cell>`,
+            (cell) => html`<awc-table-cell head scope="col"${attrs({ numeric: cell.numeric || undefined })}>${cell.label}</awc-table-cell>`,
           )}
-        </md-table-row>
-      </md-table-head>
-      <md-table-body>
+        </awc-table-row>
+      </awc-table-head>
+      <awc-table-body>
         ${rows.map(
-          (facility) => html`<md-table-row${attrs({ value: facility.id })}>
-            <md-table-cell>${drill(locale, route.facility(facility.id), facility.id)}</md-table-cell>
-            <md-table-cell>${t(facility.typeKey)}</md-table-cell>
-            <md-table-cell>${facility.currency}</md-table-cell>
-            <md-table-cell numeric>
+          (facility) => html`<awc-table-row${attrs({ value: facility.id })}>
+            <awc-table-cell>${drill(locale, route.facility(facility.id), facility.id)}</awc-table-cell>
+            <awc-table-cell>${t(facility.typeKey)}</awc-table-cell>
+            <awc-table-cell>${facility.currency}</awc-table-cell>
+            <awc-table-cell numeric>
               <span class="num">${t.formatCurrency(facility.commitment, { currency: facility.currency, notation: 'compact' })}</span>
               ${facility.currency === 'EUR'
                 ? null
                 : html`<br /><span class="muted num" style="font: var(--md-sys-typescale-label-small-font)">${t.formatCurrency(facility.commitmentEur, { notation: 'compact' })}</span>`}
-            </md-table-cell>
-            <md-table-cell numeric>${t.formatCurrency(facility.ead, { notation: 'compact' })}</md-table-cell>
-            <md-table-cell numeric>${t.formatPercent(facility.utilisation, { maximumFractionDigits: 0 })}</md-table-cell>
-            <md-table-cell numeric>${t('unit.bps', { value: t.formatNumber(facility.marginBps) })}</md-table-cell>
-            <md-table-cell>${t.formatDate(facility.maturityDate, 'medium')}</md-table-cell>
-            <md-table-cell>${facilityStatusChip(t, facility.status)}</md-table-cell>
-          </md-table-row>`,
+            </awc-table-cell>
+            <awc-table-cell numeric>${t.formatCurrency(facility.ead, { notation: 'compact' })}</awc-table-cell>
+            <awc-table-cell numeric>${t.formatPercent(facility.utilisation, { maximumFractionDigits: 0 })}</awc-table-cell>
+            <awc-table-cell numeric>${t('unit.bps', { value: t.formatNumber(facility.marginBps) })}</awc-table-cell>
+            <awc-table-cell>${t.formatDate(facility.maturityDate, 'medium')}</awc-table-cell>
+            <awc-table-cell>${facilityStatusChip(t, facility.status)}</awc-table-cell>
+          </awc-table-row>`,
         )}
-      </md-table-body>
-    </md-table>
-  </md-table-container>`;
+      </awc-table-body>
+    </awc-table>
+  </awc-table-container>`;
 }

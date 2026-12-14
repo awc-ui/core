@@ -56,13 +56,13 @@ async function navigate(url, shells) {
 
 async function wrappedCycle() {
   await navigate(chartUrl, 4);
-  const plot = page.locator('md-line-chart [part=canvas]');
+  const plot = page.locator('awc-line-chart [part=canvas]');
   await plot.press('Home');
   await plot.press('Enter');
   await expect(page.getByTestId('chart-events')).toHaveText('line:0');
   const toggle = page.getByRole('button', { name: 'Toggle line chart', exact: true });
   await toggle.click();
-  await expect(page.locator('md-line-chart')).toHaveCount(0);
+  await expect(page.locator('awc-line-chart')).toHaveCount(0);
   await toggle.click();
   await expect(plot.locator('canvas')).toBeVisible();
   await navigate(catalogUrl, 0);
@@ -70,7 +70,7 @@ async function wrappedCycle() {
 
 async function nativeCycle() {
   await page.evaluate(async () => {
-    const chart = document.createElement('md-bar-chart');
+    const chart = document.createElement('awc-bar-chart');
     chart.noAnimation = true;
     chart.series = [{ label: 'Value', data: Array.from({ length: 201 }, (_, index) => index) }];
     let timeout;

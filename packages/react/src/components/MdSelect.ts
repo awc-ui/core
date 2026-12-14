@@ -10,20 +10,20 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdSelectCustomEvent } from "@awc-ui/core";
+import type { AwcSelectCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdSelect as MdSelectElement, defineCustomElement as defineMdSelect } from "@awc-ui/core/dist/components/md-select.js";
+import { AwcSelect as AwcSelectElement, defineCustomElement as defineAwcSelect } from "@awc-ui/core/dist/components/awc-select.js";
 
 export type MdSelectEvents = {
-    onMdChange: EventName<MdSelectCustomEvent<string>>,
-    onMdOpen: EventName<MdSelectCustomEvent<void>>,
-    onMdClose: EventName<MdSelectCustomEvent<void>>,
-    onMdValidityChange: EventName<MdSelectCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
+    onMdChange: EventName<AwcSelectCustomEvent<string>>,
+    onMdOpen: EventName<AwcSelectCustomEvent<void>>,
+    onMdClose: EventName<AwcSelectCustomEvent<void>>,
+    onMdValidityChange: EventName<AwcSelectCustomEvent<{ valid: boolean; validationMessage: string; flags: Record<string, boolean>; }>>
 };
 
-export const MdSelect: StencilReactComponent<MdSelectElement, MdSelectEvents, Components.MdSelect> = /*@__PURE__*/ createComponent<MdSelectElement, MdSelectEvents, Components.MdSelect>({
-    tagName: 'md-select',
-    elementClass: MdSelectElement,
+export const MdSelect: StencilReactComponent<AwcSelectElement, MdSelectEvents, Components.AwcSelect> = /*@__PURE__*/ createComponent<AwcSelectElement, MdSelectEvents, Components.AwcSelect>({
+    tagName: 'awc-select',
+    elementClass: AwcSelectElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -32,5 +32,5 @@ export const MdSelect: StencilReactComponent<MdSelectElement, MdSelectEvents, Co
         onMdClose: 'mdClose',
         onMdValidityChange: 'mdValidityChange'
     } as MdSelectEvents,
-    defineCustomElement: defineMdSelect
+    defineCustomElement: defineAwcSelect
 });

@@ -15,20 +15,20 @@ type StepperEl = HTMLElement & {
 };
 type StepEl = HTMLElement & { active: boolean; completed: boolean };
 const getStepper = async (root: HTMLElement): Promise<StepperEl> => {
-  const stepper = root.querySelector('md-stepper') as StepperEl;
+  const stepper = root.querySelector('awc-stepper') as StepperEl;
   await waitFor(() => expect(stepper.classList.contains('hydrated')).toBe(true));
   // Steps hydrate as separate elements; their shadow header is the click target
   // and a click before hydration is a silent no-op — wait for every step too.
   await waitFor(() => {
-    const steps = Array.from(stepper.querySelectorAll('md-step'));
+    const steps = Array.from(stepper.querySelectorAll('awc-step'));
     expect(steps.length).toBeGreaterThan(0);
     expect(steps.every((s) => s.classList.contains('hydrated'))).toBe(true);
   });
   return stepper;
 };
 const stepsOf = (stepper: StepperEl) =>
-  Array.from(stepper.querySelectorAll('md-step')) as StepEl[];
-/** The clickable step header (`part="inner"`, `role="button"`) lives in md-step's shadow. */
+  Array.from(stepper.querySelectorAll('awc-step')) as StepEl[];
+/** The clickable step header (`part="inner"`, `role="button"`) lives in awc-step's shadow. */
 const innerOf = (step: StepEl) =>
   step.shadowRoot!.querySelector('.md-step__inner') as HTMLElement;
 /** Text of the swapped `content`-slot panel — i.e. the currently visible step. */
@@ -37,14 +37,14 @@ const panelText = (stepper: StepperEl) =>
 
 const meta: Meta = {
   title: 'Navigation/Stepper',
-  component: 'md-stepper',
+  component: 'awc-stepper',
   tags: ['autodocs'],
   parameters: {
     docs: {
       source: { language: 'html' },
       description: {
         component:
-          'Material Design 3 **stepper**. A `md-stepper` orchestrates slotted `md-step` ' +
+          'Material Design 3 **stepper**. A `awc-stepper` orchestrates slotted `awc-step` ' +
           'children: it owns the active index + navigation and pushes layout / i18n down. ' +
           'It is *controlled* — it owns `active`; with `auto-complete` (default on) advancing ' +
           'also marks the step you leave as completed, so the progress line + checks "just work".<br><br>' +
@@ -123,7 +123,7 @@ const CHECKOUT_PANELS = (loc?: string) => [
 export const Playground: Story = {
   render: (args, { globals }) => html`
     <div style="width: 760px; max-width: 100%;">
-      <md-stepper
+      <awc-stepper
         orientation=${args.orientation}
         indicator=${args.indicator}
         mode=${args.mode}
@@ -137,16 +137,16 @@ export const Playground: Story = {
         @mdStepChange=${(e: Event) => syncPanel(e, CHECKOUT_PANELS(globals.locale))}
         @mdComplete=${(e: Event) => markComplete(e, t(globals.locale, 'stepper.statusAllComplete'))}
       >
-        <md-step label=${t(globals.locale, 'stepper.cart')}><p style=${panel}>${t(globals.locale, 'stepper.playgroundCartBody')}</p></md-step>
-        <md-step label=${t(globals.locale, 'stepper.shipping')} description=${t(globals.locale, 'stepper.descAddressMethod')}><p style=${panel}>${t(globals.locale, 'stepper.playgroundShippingBody')}</p></md-step>
-        <md-step label=${t(globals.locale, 'stepper.payment')}><p style=${panel}>${t(globals.locale, 'stepper.playgroundPaymentBody')}</p></md-step>
-        <md-step label=${t(globals.locale, 'stepper.review')}><p style=${panel}>${t(globals.locale, 'stepper.playgroundReviewBody')}</p></md-step>
+        <awc-step label=${t(globals.locale, 'stepper.cart')}><p style=${panel}>${t(globals.locale, 'stepper.playgroundCartBody')}</p></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.shipping')} description=${t(globals.locale, 'stepper.descAddressMethod')}><p style=${panel}>${t(globals.locale, 'stepper.playgroundShippingBody')}</p></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.payment')}><p style=${panel}>${t(globals.locale, 'stepper.playgroundPaymentBody')}</p></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.review')}><p style=${panel}>${t(globals.locale, 'stepper.playgroundReviewBody')}</p></awc-step>
         ${args.orientation === 'horizontal'
           ? html`<div slot="content" style=${panelCard}>
               ${unsafeHTML(CHECKOUT_PANELS(globals.locale)[Math.max(0, Math.min(CHECKOUT_PANELS(globals.locale).length - 1, Number(args.active) || 0))])}
             </div>`
           : null}
-      </md-stepper>
+      </awc-stepper>
       <p class="flow-status" style=${statusStyle}></p>
     </div>
   `,
@@ -171,47 +171,47 @@ export const Horizontal: Story = {
     <div style="display: grid; gap: 40px; width: 760px; max-width: 100%;">
       <div>
         <div style=${labelStyle}>Numbered — the content slot swaps on mdStepChange; Back / Continue are built in</div>
-        <md-stepper
+        <awc-stepper
           active="0"
           @mdStepChange=${(e: Event) => syncPanel(e, CHECKOUT_PANELS(globals.locale))}
           @mdComplete=${(e: Event) => markComplete(e, t(globals.locale, 'stepper.statusOrderPlacedFired'))}
         >
-          <md-step label=${t(globals.locale, 'stepper.cart')}></md-step>
-          <md-step label=${t(globals.locale, 'stepper.shipping')} description=${t(globals.locale, 'stepper.descAddressMethod')}></md-step>
-          <md-step label=${t(globals.locale, 'stepper.payment')}></md-step>
-          <md-step label=${t(globals.locale, 'stepper.review')}></md-step>
+          <awc-step label=${t(globals.locale, 'stepper.cart')}></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.shipping')} description=${t(globals.locale, 'stepper.descAddressMethod')}></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.payment')}></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.review')}></awc-step>
           <div slot="content" style=${panelCard}>${unsafeHTML(CHECKOUT_PANELS(globals.locale)[0])}</div>
-        </md-stepper>
+        </awc-stepper>
         <p class="flow-status" style=${statusStyle}></p>
       </div>
       <div>
         <div style=${labelStyle}>Dot indicator — the active dot grows into a bigger dot</div>
-        <md-stepper
+        <awc-stepper
           indicator="dot"
           active="0"
           @mdStepChange=${(e: Event) => syncPanel(e, ONBOARDING_PANELS(globals.locale))}
           @mdComplete=${(e: Event) => markComplete(e, t(globals.locale, 'stepper.statusOnboardingFinished'))}
         >
-          <md-step label=${t(globals.locale, 'stepper.welcome')}></md-step>
-          <md-step label=${t(globals.locale, 'stepper.profile')}></md-step>
-          <md-step label=${t(globals.locale, 'stepper.preferences')}></md-step>
-          <md-step label=${t(globals.locale, 'stepper.done')}></md-step>
+          <awc-step label=${t(globals.locale, 'stepper.welcome')}></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.profile')}></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.preferences')}></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.done')}></awc-step>
           <div slot="content" style=${panelCard}>${unsafeHTML(ONBOARDING_PANELS(globals.locale)[0])}</div>
-        </md-stepper>
+        </awc-stepper>
         <p class="flow-status" style=${statusStyle}></p>
       </div>
       <div>
         <div style=${labelStyle}>Custom indicator icons</div>
-        <md-stepper
+        <awc-stepper
           active="0"
           @mdStepChange=${(e: Event) => syncPanel(e, DEPLOY_PANELS(globals.locale))}
           @mdComplete=${(e: Event) => markComplete(e, t(globals.locale, 'stepper.statusDeployed'))}
         >
-          <md-step label=${t(globals.locale, 'stepper.connect')} icon="cable"></md-step>
-          <md-step label=${t(globals.locale, 'stepper.configure')} icon="tune"></md-step>
-          <md-step label=${t(globals.locale, 'stepper.deploy')} icon="rocket_launch"></md-step>
+          <awc-step label=${t(globals.locale, 'stepper.connect')} icon="cable"></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.configure')} icon="tune"></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.deploy')} icon="rocket_launch"></awc-step>
           <div slot="content" style=${panelCard}>${unsafeHTML(DEPLOY_PANELS(globals.locale)[0])}</div>
-        </md-stepper>
+        </awc-stepper>
         <p class="flow-status" style=${statusStyle}></p>
       </div>
     </div>
@@ -224,24 +224,24 @@ export const VerticalWizard: Story = {
   render: (_args, { globals }) => html`
     <div style="width: 520px; max-width: 100%;">
       <div style=${labelStyle}>Self-driving wizard — panels spring open/closed; the built-in Back / Continue navigate and auto-complete</div>
-      <md-stepper
+      <awc-stepper
         orientation="vertical"
         active="0"
         @mdComplete=${(e: Event) => markComplete(e, t(globals.locale, 'stepper.statusAccountCreated'))}
       >
-        <md-step label=${t(globals.locale, 'stepper.account')} description=${t(globals.locale, 'stepper.descYourDetails')}>
+        <awc-step label=${t(globals.locale, 'stepper.account')} description=${t(globals.locale, 'stepper.descYourDetails')}>
           <p style=${panel}>${t(globals.locale, 'stepper.verticalAccountBody')}</p>
-        </md-step>
-        <md-step label=${t(globals.locale, 'stepper.shipping')} description=${t(globals.locale, 'stepper.descWhereToDeliver')}>
+        </awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.shipping')} description=${t(globals.locale, 'stepper.descWhereToDeliver')}>
           <p style=${panel}>${t(globals.locale, 'stepper.verticalShippingBody')}</p>
-        </md-step>
-        <md-step label=${t(globals.locale, 'stepper.payment')}>
+        </awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.payment')}>
           <p style=${panel}>${t(globals.locale, 'stepper.verticalPaymentBody')}</p>
-        </md-step>
-        <md-step label=${t(globals.locale, 'stepper.review')}>
+        </awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.review')}>
           <p style=${panel}>${t(globals.locale, 'stepper.verticalReviewBody')}</p>
-        </md-step>
-      </md-stepper>
+        </awc-step>
+      </awc-stepper>
       <p class="flow-status" style=${statusStyle}></p>
     </div>
   `,
@@ -251,7 +251,7 @@ export const VerticalWizard: Story = {
     const stepper = await getStepper(canvasElement);
     const steps = stepsOf(stepper);
     const actionsOf = (s: StepEl) =>
-      Array.from(s.shadowRoot!.querySelectorAll('.md-step__actions md-button')) as HTMLElement[];
+      Array.from(s.shadowRoot!.querySelectorAll('.md-step__actions awc-button')) as HTMLElement[];
 
     await step("A step's built-in Continue advances via mdStepNext and moves focus", async () => {
       expect(stepper.active).toBe(0);
@@ -310,45 +310,45 @@ export const StatesShowcase: Story = {
     <div style="display: grid; gap: 40px; width: 760px; max-width: 100%;">
       <div>
         <div style=${labelStyle}>Optional step (skippable, captioned)</div>
-        <md-stepper
+        <awc-stepper
           active="1"
           @mdStepChange=${(e: Event) => syncPanel(e, OPTIONAL_PANELS(globals.locale))}
           @mdComplete=${(e: Event) => markComplete(e, t(globals.locale, 'stepper.statusAllComplete'))}
         >
-          <md-step label=${t(globals.locale, 'stepper.account')} completed></md-step>
-          <md-step label=${t(globals.locale, 'stepper.addons')} optional></md-step>
-          <md-step label=${t(globals.locale, 'stepper.payment')}></md-step>
+          <awc-step label=${t(globals.locale, 'stepper.account')} completed></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.addons')} optional></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.payment')}></awc-step>
           <div slot="content" style=${panelCard}>${unsafeHTML(OPTIONAL_PANELS(globals.locale)[1])}</div>
-        </md-stepper>
+        </awc-stepper>
         <p class="flow-status" style=${statusStyle}></p>
       </div>
       <div>
         <div style=${labelStyle}>Editable completed steps (pencil — click to revisit; downstream completion survives)</div>
-        <md-stepper
+        <awc-stepper
           mode="linear"
           active="2"
           @mdStepChange=${(e: Event) => syncPanel(e, EDITABLE_PANELS(globals.locale))}
           @mdComplete=${(e: Event) => markComplete(e, t(globals.locale, 'stepper.statusAllComplete'))}
         >
-          <md-step label=${t(globals.locale, 'stepper.account')} completed editable></md-step>
-          <md-step label=${t(globals.locale, 'stepper.shipping')} completed editable></md-step>
-          <md-step label=${t(globals.locale, 'stepper.payment')}></md-step>
+          <awc-step label=${t(globals.locale, 'stepper.account')} completed editable></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.shipping')} completed editable></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.payment')}></awc-step>
           <div slot="content" style=${panelCard}>${unsafeHTML(EDITABLE_PANELS(globals.locale)[2])}</div>
-        </md-stepper>
+        </awc-stepper>
         <p class="flow-status" style=${statusStyle}></p>
       </div>
       <div>
         <div style=${labelStyle}>Error with helper text</div>
-        <md-stepper
+        <awc-stepper
           active="2"
           @mdStepChange=${(e: Event) => syncPanel(e, ERROR_PANELS(globals.locale))}
           @mdComplete=${(e: Event) => markComplete(e, t(globals.locale, 'stepper.statusAllComplete'))}
         >
-          <md-step label=${t(globals.locale, 'stepper.account')} completed></md-step>
-          <md-step label=${t(globals.locale, 'stepper.shipping')} completed></md-step>
-          <md-step label=${t(globals.locale, 'stepper.payment')} error error-text=${t(globals.locale, 'stepper.cardDeclined')}></md-step>
+          <awc-step label=${t(globals.locale, 'stepper.account')} completed></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.shipping')} completed></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.payment')} error error-text=${t(globals.locale, 'stepper.cardDeclined')}></awc-step>
           <div slot="content" style=${panelCard}>${unsafeHTML(ERROR_PANELS(globals.locale)[2])}</div>
-        </md-stepper>
+        </awc-stepper>
         <p class="flow-status" style=${statusStyle}></p>
       </div>
     </div>
@@ -413,25 +413,25 @@ export const ReadonlyTrail: Story = {
   render: (_args, { globals }) => html`
     <div style="width: 760px; max-width: 100%;">
       <div style=${labelStyle}>Nothing here is clickable — hover a step and see</div>
-      <md-stepper readonly nav="false" active="1" auto-complete="false">
-        <md-step
+      <awc-stepper readonly nav="false" active="1" auto-complete="false">
+        <awc-step
           label=${t(globals.locale, 'stepper.personal')}
           description=${t(globals.locale, 'stepper.statusComplete')}
           completed
-        ></md-step>
-        <md-step
+        ></awc-step>
+        <awc-step
           label=${t(globals.locale, 'stepper.address')}
           description=${t(globals.locale, 'stepper.statusInProgress')}
-        ></md-step>
-        <md-step
+        ></awc-step>
+        <awc-step
           label=${t(globals.locale, 'stepper.review')}
           description=${t(globals.locale, 'stepper.statusNotStarted')}
-        ></md-step>
-        <md-step
+        ></awc-step>
+        <awc-step
           label=${t(globals.locale, 'stepper.pay')}
           description=${t(globals.locale, 'stepper.statusNotStarted')}
-        ></md-step>
-      </md-stepper>
+        ></awc-step>
+      </awc-stepper>
     </div>
   `,
 };
@@ -441,18 +441,18 @@ export const NonLinear: Story = {
   render: (_args, { globals }) => html`
     <div style="width: 760px; max-width: 100%;">
       <div style=${labelStyle}>Click any step to jump (no order enforcement) — the panel follows</div>
-      <md-stepper
+      <awc-stepper
         mode="non-linear"
         active="2"
         @mdStepChange=${(e: Event) => syncPanel(e, SURVEY_PANELS(globals.locale))}
         @mdComplete=${(e: Event) => markComplete(e, t(globals.locale, 'stepper.statusSurveySubmitted'))}
       >
-        <md-step label=${t(globals.locale, 'stepper.personal')} completed></md-step>
-        <md-step label=${t(globals.locale, 'stepper.address')} completed></md-step>
-        <md-step label=${t(globals.locale, 'stepper.review')}></md-step>
-        <md-step label=${t(globals.locale, 'stepper.pay')}></md-step>
+        <awc-step label=${t(globals.locale, 'stepper.personal')} completed></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.address')} completed></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.review')}></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.pay')}></awc-step>
         <div slot="content" style=${panelCard}>${unsafeHTML(SURVEY_PANELS(globals.locale)[2])}</div>
-      </md-stepper>
+      </awc-stepper>
       <p class="flow-status" style=${statusStyle}></p>
     </div>
   `,
@@ -504,7 +504,7 @@ export const NonLinear: Story = {
     await step('Footer Back button walks back and rescues focus on the first step', async () => {
       const nav = stepper.shadowRoot!.querySelector('.md-stepper__nav') as HTMLElement;
       expect(nav).toBeTruthy(); // horizontal footer nav bar rendered
-      const backBtn = Array.from(nav.querySelectorAll('md-button'))[0] as HTMLElement;
+      const backBtn = Array.from(nav.querySelectorAll('awc-button'))[0] as HTMLElement;
 
       expect(stepper.active).toBe(3);
       backBtn.click();
@@ -522,7 +522,7 @@ export const NonLinear: Story = {
 
     await step('Footer Continue button advances via next()', async () => {
       const nav = stepper.shadowRoot!.querySelector('.md-stepper__nav') as HTMLElement;
-      const nextBtn = Array.from(nav.querySelectorAll('md-button'))[1] as HTMLElement;
+      const nextBtn = Array.from(nav.querySelectorAll('awc-button'))[1] as HTMLElement;
       let detail: { index: number; previous: number } | undefined;
       stepper.addEventListener('mdStepChange', (e) => { detail = (e as CustomEvent).detail; }, { once: true });
 
@@ -560,23 +560,23 @@ export const ImperativeControls: Story = {
   render: (_args, { globals }) => html`
     <div style="display: grid; gap: 16px; width: 760px; max-width: 100%;">
       <div style=${labelStyle}>nav="false" — you own navigation: next() / prev() / reset() + your own buttons</div>
-      <md-stepper
+      <awc-stepper
         id="ctrl-stepper"
         active="0"
         nav="false"
         @mdStepChange=${(e: Event) => syncPanel(e, CHECKOUT_PANELS(globals.locale))}
         @mdComplete=${(e: Event) => markComplete(e, t(globals.locale, 'stepper.statusImperativeComplete'))}
       >
-        <md-step label=${t(globals.locale, 'stepper.cart')}></md-step>
-        <md-step label=${t(globals.locale, 'stepper.shipping')}></md-step>
-        <md-step label=${t(globals.locale, 'stepper.payment')}></md-step>
-        <md-step label=${t(globals.locale, 'stepper.review')}></md-step>
+        <awc-step label=${t(globals.locale, 'stepper.cart')}></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.shipping')}></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.payment')}></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.review')}></awc-step>
         <div slot="content" style=${panelCard}>${unsafeHTML(CHECKOUT_PANELS(globals.locale)[0])}</div>
-      </md-stepper>
+      </awc-stepper>
       <div style="display: flex; gap: 8px;">
-        <md-button variant="text" size="sm" @click=${() => (document.getElementById('ctrl-stepper') as any)?.prev()}>${t(globals.locale, 'back')}</md-button>
-        <md-button variant="filled" size="sm" @click=${() => (document.getElementById('ctrl-stepper') as any)?.next()}>${t(globals.locale, 'stepper.continue')}</md-button>
-        <md-button variant="outlined" size="sm" @click=${() => (document.getElementById('ctrl-stepper') as any)?.reset()}>${t(globals.locale, 'stepper.reset')}</md-button>
+        <awc-button variant="text" size="sm" @click=${() => (document.getElementById('ctrl-stepper') as any)?.prev()}>${t(globals.locale, 'back')}</awc-button>
+        <awc-button variant="filled" size="sm" @click=${() => (document.getElementById('ctrl-stepper') as any)?.next()}>${t(globals.locale, 'stepper.continue')}</awc-button>
+        <awc-button variant="outlined" size="sm" @click=${() => (document.getElementById('ctrl-stepper') as any)?.reset()}>${t(globals.locale, 'stepper.reset')}</awc-button>
       </div>
       <p class="flow-status" style=${statusStyle}></p>
       <p style=${panel}>next() auto-completes the step it leaves; reset() clears everything.</p>
@@ -791,7 +791,7 @@ export const Localization: Story = {
     <div style="display: grid; gap: 40px; width: 760px; max-width: 100%;">
       <div>
         <div style=${labelStyle}>German — localized announcements, captions and nav buttons (Zurück / Weiter / Fertig)</div>
-        <md-stepper
+        <awc-stepper
           active="1"
           label="Bestellvorgang"
           step-word="Schritt" of-word="von" completed-word="abgeschlossen" current-word="aktuell"
@@ -800,16 +800,16 @@ export const Localization: Story = {
           @mdStepChange=${(e: Event) => syncPanel(e, GERMAN_PANELS)}
           @mdComplete=${(e: Event) => markComplete(e, '✓ Bestellung abgeschlossen')}
         >
-          <md-step label="Konto" completed></md-step>
-          <md-step label="Versand" optional></md-step>
-          <md-step label="Zahlung"></md-step>
+          <awc-step label="Konto" completed></awc-step>
+          <awc-step label="Versand" optional></awc-step>
+          <awc-step label="Zahlung"></awc-step>
           <div slot="content" style=${panelCard}>${unsafeHTML(GERMAN_PANELS[1])}</div>
-        </md-stepper>
+        </awc-stepper>
         <p class="flow-status" style=${statusStyle}></p>
       </div>
       <div dir="rtl">
         <div style=${labelStyle}>Arabic (RTL) — mirrored layout, connector fill and nav</div>
-        <md-stepper
+        <awc-stepper
           active="1"
           label="الدفع"
           step-word="خطوة" of-word="من" current-word="الحالية"
@@ -817,11 +817,11 @@ export const Localization: Story = {
           @mdStepChange=${(e: Event) => syncPanel(e, ARABIC_PANELS)}
           @mdComplete=${(e: Event) => markComplete(e, '✓ اكتمل الطلب')}
         >
-          <md-step label="الحساب" completed></md-step>
-          <md-step label="الشحن"></md-step>
-          <md-step label="الدفع"></md-step>
+          <awc-step label="الحساب" completed></awc-step>
+          <awc-step label="الشحن"></awc-step>
+          <awc-step label="الدفع"></awc-step>
           <div slot="content" style=${panelCard}>${unsafeHTML(ARABIC_PANELS[1])}</div>
-        </md-stepper>
+        </awc-stepper>
         <p class="flow-status" style=${statusStyle}></p>
       </div>
     </div>
@@ -835,17 +835,17 @@ export const CompactResponsive: Story = {
   render: (_args, { globals }) => html`
     <div style=${labelStyle}>Drag the right edge — labels collapse below ~600px (descriptions hide; names stay in aria-label)</div>
     <div style="resize: horizontal; overflow: auto; inline-size: 360px; min-inline-size: 280px; max-inline-size: 100%; padding: 16px; border: 1px dashed var(--md-sys-color-outline, #79747E); border-radius: 12px;">
-      <md-stepper
+      <awc-stepper
         active="0"
         @mdStepChange=${(e: Event) => syncPanel(e, CHECKOUT_PANELS(globals.locale))}
         @mdComplete=${(e: Event) => markComplete(e, t(globals.locale, 'stepper.statusAllComplete'))}
       >
-        <md-step label=${t(globals.locale, 'stepper.accountDetails')}></md-step>
-        <md-step label=${t(globals.locale, 'stepper.shippingAddress')} description=${t(globals.locale, 'stepper.descAddressMethod')}></md-step>
-        <md-step label=${t(globals.locale, 'stepper.paymentMethod')}></md-step>
-        <md-step label=${t(globals.locale, 'stepper.reviewConfirm')}></md-step>
+        <awc-step label=${t(globals.locale, 'stepper.accountDetails')}></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.shippingAddress')} description=${t(globals.locale, 'stepper.descAddressMethod')}></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.paymentMethod')}></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.reviewConfirm')}></awc-step>
         <div slot="content" style=${panelCard}>${unsafeHTML(CHECKOUT_PANELS(globals.locale)[0])}</div>
-      </md-stepper>
+      </awc-stepper>
       <p class="flow-status" style=${statusStyle}></p>
     </div>
   `,
@@ -860,17 +860,17 @@ export const DarkTheme: Story = {
   ],
   render: (_args, { globals }) => html`
     <div style="width: 700px; max-width: 100%;">
-      <md-stepper
+      <awc-stepper
         active="1"
         @mdStepChange=${(e: Event) => syncPanel(e, CHECKOUT_PANELS(globals.locale))}
         @mdComplete=${(e: Event) => markComplete(e, t(globals.locale, 'stepper.statusAllComplete'))}
       >
-        <md-step label=${t(globals.locale, 'stepper.cart')} completed></md-step>
-        <md-step label=${t(globals.locale, 'stepper.shipping')} description=${t(globals.locale, 'stepper.descAddressMethod')}></md-step>
-        <md-step label=${t(globals.locale, 'stepper.payment')}></md-step>
-        <md-step label=${t(globals.locale, 'stepper.review')}></md-step>
+        <awc-step label=${t(globals.locale, 'stepper.cart')} completed></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.shipping')} description=${t(globals.locale, 'stepper.descAddressMethod')}></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.payment')}></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.review')}></awc-step>
         <div slot="content" style="${panelCard} background: var(--md-sys-color-surface-container, #211F26); color: var(--md-sys-color-on-surface, #E6E0E9);">${unsafeHTML(CHECKOUT_PANELS(globals.locale)[1])}</div>
-      </md-stepper>
+      </awc-stepper>
       <p class="flow-status" style=${statusStyle}></p>
     </div>
   `,
@@ -896,18 +896,18 @@ export const CustomCSS: Story = {
       }
     </style>
     <div style="width: 760px; max-width: 100%;">
-      <md-stepper
+      <awc-stepper
         class="brand"
         active="2"
         @mdStepChange=${(e: Event) => syncPanel(e, BRAND_PANELS)}
         @mdComplete=${(e: Event) => markComplete(e, '✓ Theme applied')}
       >
-        <md-step label="Discover" completed></md-step>
-        <md-step label="Configure" completed></md-step>
-        <md-step label="Apply"></md-step>
-        <md-step label="Done"></md-step>
+        <awc-step label="Discover" completed></awc-step>
+        <awc-step label="Configure" completed></awc-step>
+        <awc-step label="Apply"></awc-step>
+        <awc-step label="Done"></awc-step>
         <div slot="content" style=${panelCard}>${unsafeHTML(BRAND_PANELS[2])}</div>
-      </md-stepper>
+      </awc-stepper>
       <p class="flow-status" style=${statusStyle}></p>
     </div>
   `,
@@ -962,7 +962,7 @@ export const ValidationAndAsync: Story = {
   render: (_args, { globals }) => html`
     <div data-va style="width: 640px; max-width: 100%;">
       <div style=${labelStyle}>Continue is disabled until the field is filled; leaving "Address" and pressing Finish run async (spinner)</div>
-      <md-stepper
+      <awc-stepper
         id="va-stepper"
         active="0"
         next-disabled
@@ -983,16 +983,16 @@ export const ValidationAndAsync: Story = {
           window.setTimeout(() => { sp.loading = false; if (status) status.textContent = t(globals.locale, 'stepper.statusOrderPlaced'); }, 900);
         }}
       >
-        <md-step label=${t(globals.locale, 'stepper.email')}></md-step>
-        <md-step label=${t(globals.locale, 'stepper.address')}></md-step>
-        <md-step label=${t(globals.locale, 'stepper.review')}></md-step>
+        <awc-step label=${t(globals.locale, 'stepper.email')}></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.address')}></awc-step>
+        <awc-step label=${t(globals.locale, 'stepper.review')}></awc-step>
         <div slot="content" style=${panelCard}></div>
-      </md-stepper>
+      </awc-stepper>
       <p class="flow-status" style=${statusStyle}></p>
     </div>
   `,
   play: async ({ canvasElement }) => {
-    const stepper = canvasElement.querySelector('md-stepper') as VaStepper | null;
+    const stepper = canvasElement.querySelector('awc-stepper') as VaStepper | null;
     if (stepper) vaRender(stepper, stepper.active ?? 0);
   },
 };
@@ -1015,35 +1015,35 @@ export const Mobile: Story = {
     <div style="display: grid; gap: 32px; width: 360px; max-width: 100%;">
       <div>
         <div style=${labelStyle}>Dots progress</div>
-        <md-stepper
+        <awc-stepper
           variant="mobile"
           indicator="dot"
           active="0"
           @mdStepChange=${(e: Event) => syncPanel(e, ONBOARDING_PANELS(globals.locale))}
           @mdComplete=${(e: Event) => markComplete(e, t(globals.locale, 'stepper.statusOnboardingFinished'))}
         >
-          <md-step label=${t(globals.locale, 'stepper.welcome')}></md-step>
-          <md-step label=${t(globals.locale, 'stepper.profile')}></md-step>
-          <md-step label=${t(globals.locale, 'stepper.preferences')}></md-step>
-          <md-step label=${t(globals.locale, 'stepper.done')}></md-step>
+          <awc-step label=${t(globals.locale, 'stepper.welcome')}></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.profile')}></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.preferences')}></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.done')}></awc-step>
           <div slot="content" style=${panelCard}>${unsafeHTML(ONBOARDING_PANELS(globals.locale)[0])}</div>
-        </md-stepper>
+        </awc-stepper>
         <p class="flow-status" style=${statusStyle}></p>
       </div>
       <div>
         <div style=${labelStyle}>Numbered progress ("Step N of M")</div>
-        <md-stepper
+        <awc-stepper
           variant="mobile"
           active="0"
           @mdStepChange=${(e: Event) => syncPanel(e, CHECKOUT_PANELS(globals.locale))}
           @mdComplete=${(e: Event) => markComplete(e, t(globals.locale, 'stepper.statusOrderPlaced'))}
         >
-          <md-step label=${t(globals.locale, 'stepper.cart')}></md-step>
-          <md-step label=${t(globals.locale, 'stepper.shipping')}></md-step>
-          <md-step label=${t(globals.locale, 'stepper.payment')}></md-step>
-          <md-step label=${t(globals.locale, 'stepper.review')}></md-step>
+          <awc-step label=${t(globals.locale, 'stepper.cart')}></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.shipping')}></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.payment')}></awc-step>
+          <awc-step label=${t(globals.locale, 'stepper.review')}></awc-step>
           <div slot="content" style=${panelCard}>${unsafeHTML(CHECKOUT_PANELS(globals.locale)[0])}</div>
-        </md-stepper>
+        </awc-stepper>
         <p class="flow-status" style=${statusStyle}></p>
       </div>
     </div>
@@ -1062,7 +1062,7 @@ export const Mobile: Story = {
       expect(dots.length).toBe(steps.length); // one dot per step
       expect(dots[0].classList.contains('is-active')).toBe(true);
 
-      const nextBtn = Array.from(bar.querySelectorAll('md-button'))[1] as HTMLElement;
+      const nextBtn = Array.from(bar.querySelectorAll('awc-button'))[1] as HTMLElement;
       nextBtn.click(); // Continue → next()
 
       await waitFor(() => expect(stepper.active).toBe(1));
@@ -1075,7 +1075,7 @@ export const Mobile: Story = {
 
     await step('Mobile Back steps back and returns the active dot to the first step', async () => {
       const bar = stepper.shadowRoot!.querySelector('.md-stepper__mobile') as HTMLElement;
-      const backBtn = Array.from(bar.querySelectorAll('md-button'))[0] as HTMLElement;
+      const backBtn = Array.from(bar.querySelectorAll('awc-button'))[0] as HTMLElement;
 
       backBtn.click(); // Back → handleFooterBack → prev()
 
@@ -1088,10 +1088,10 @@ export const Mobile: Story = {
     });
 
     await step('Numbered mobile bar shows a "Step N of M" caption that tracks the active step', async () => {
-      const numbered = Array.from(canvasElement.querySelectorAll('md-stepper'))[1] as StepperEl;
+      const numbered = Array.from(canvasElement.querySelectorAll('awc-stepper'))[1] as StepperEl;
       await waitFor(() => expect(numbered.classList.contains('hydrated')).toBe(true));
       await waitFor(() => {
-        const ss = Array.from(numbered.querySelectorAll('md-step'));
+        const ss = Array.from(numbered.querySelectorAll('awc-step'));
         expect(ss.length).toBeGreaterThan(0);
         expect(ss.every((s) => s.classList.contains('hydrated'))).toBe(true);
       });
@@ -1101,7 +1101,7 @@ export const Mobile: Story = {
       expect(caption).toBeTruthy(); // numbered indicator → caption, not progress dots
       expect(caption.textContent).toContain('Step 1 of 4');
 
-      const nextBtn = Array.from(bar.querySelectorAll('md-button'))[1] as HTMLElement;
+      const nextBtn = Array.from(bar.querySelectorAll('awc-button'))[1] as HTMLElement;
       nextBtn.click(); // Continue → next()
 
       await waitFor(() => expect(numbered.active).toBe(1));
@@ -1116,7 +1116,7 @@ export const Mobile: Story = {
     // captures the clean render (both at step 0, no dots done, "Step 1 of 4",
     // Cart panel) — not the post-play state (numbered bar advanced to step 2).
     await step('Reset both bars to the resting first-render state for a clean visual baseline', async () => {
-      const numbered = Array.from(canvasElement.querySelectorAll('md-stepper'))[1] as StepperEl;
+      const numbered = Array.from(canvasElement.querySelectorAll('awc-stepper'))[1] as StepperEl;
       stepper.active = 0; // dot bar back to the first step (no-op if already there)
       numbered.active = 0; // numbered bar back → mdStepChange re-syncs panel + caption
       await waitFor(() => {
@@ -1152,20 +1152,20 @@ export const LazyContent: Story = {
   render: () => html`
     <div style="width: 520px; max-width: 100%;">
       <div style=${labelStyle}>Only the active step's panel is in the DOM</div>
-      <md-stepper orientation="vertical" active="0" lazy @mdComplete=${(e: Event) => markComplete(e, '✓ Done')}>
-        <md-step label="Account" description="Your details">
+      <awc-stepper orientation="vertical" active="0" lazy @mdComplete=${(e: Event) => markComplete(e, '✓ Done')}>
+        <awc-step label="Account" description="Your details">
           <p style=${panel}>A heavy form would mount only when this step is active.</p>
-        </md-step>
-        <md-step label="Shipping" description="Where to deliver">
+        </awc-step>
+        <awc-step label="Shipping" description="Where to deliver">
           <p style=${panel}>Navigate down — the previous panel is removed from the DOM entirely.</p>
-        </md-step>
-        <md-step label="Payment">
+        </awc-step>
+        <awc-step label="Payment">
           <p style=${panel}>Each panel enters with a fade; there is no collapse (it is unmounted).</p>
-        </md-step>
-        <md-step label="Review">
+        </awc-step>
+        <awc-step label="Review">
           <p style=${panel}>Press Finish to complete.</p>
-        </md-step>
-      </md-stepper>
+        </awc-step>
+      </awc-stepper>
       <p class="flow-status" style=${statusStyle}></p>
     </div>
   `,

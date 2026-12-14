@@ -7,9 +7,9 @@ import AppKit
 
 // MARK: - Hooks
 
-/// md-tab's nine public hooks (`--md-tab-*`). Colours are `#RRGGBB(AA)`; the indicator height is in points; the glide
+/// awc-tab's nine public hooks (`--md-tab-*`). Colours are `#RRGGBB(AA)`; the indicator height is in points; the glide
 /// duration (the indicator transform transition, 400 ms by default) in milliseconds. `--md-tab-glide-x` / `-scale` are
-/// not hooks: md-tabs writes them inline for every glide. Unset hooks keep the source defaults; nearer values win.
+/// not hooks: awc-tabs writes them inline for every glide. Unset hooks keep the source defaults; nearer values win.
 public struct AWCTabAppearance: Equatable, Sendable {
     public let containerColor: String?, activeLabelColor: String?, inactiveLabelColor: String?, activeIconColor: String?
     public let inactiveIconColor: String?, activeIndicatorColor: String?, activeIndicatorHeight: Double?, dividerColor: String?, glideDuration: Double?
@@ -39,9 +39,9 @@ public struct AWCTabAppearance: Equatable, Sendable {
     }
 }
 
-/// md-tabs' two hooks (`--md-tabs-container-color`, `--md-tabs-divider-color`) plus the nine md-tab hooks set on the
+/// awc-tabs' two hooks (`--md-tabs-container-color`, `--md-tabs-divider-color`) plus the nine awc-tab hooks set on the
 /// tablist, which every tab inherits (as the custom properties inherit through the tabs' shadow roots). The flat
-/// initializer names the inherited tab hooks as the Laboratory does (tabContainerColor, tabDividerColor for the md-tab
+/// initializer names the inherited tab hooks as the Laboratory does (tabContainerColor, tabDividerColor for the awc-tab
 /// container and divider hooks).
 public struct AWCTabsAppearance: Equatable, Sendable {
     public let containerColor: String?, dividerColor: String?
@@ -57,8 +57,8 @@ public struct AWCTabsAppearance: Equatable, Sendable {
                                         activeIconColor: activeIconColor, inactiveIconColor: inactiveIconColor, activeIndicatorColor: activeIndicatorColor,
                                         activeIndicatorHeight: activeIndicatorHeight, dividerColor: tabDividerColor, glideDuration: glideDuration))
     }
-    /// Laboratory names: containerColor, dividerColor (md-tabs) and tabContainerColor, activeLabelColor, inactiveLabelColor,
-    /// activeIconColor, inactiveIconColor, activeIndicatorColor, activeIndicatorHeight, tabDividerColor, glideDuration (md-tab, inherited).
+    /// Laboratory names: containerColor, dividerColor (awc-tabs) and tabContainerColor, activeLabelColor, inactiveLabelColor,
+    /// activeIconColor, inactiveIconColor, activeIndicatorColor, activeIndicatorHeight, tabDividerColor, glideDuration (awc-tab, inherited).
     public init(values: [String: AWCValue]) {
         func s(_ k: String) -> String? { values[k]?.string }
         self.init(containerColor: s("containerColor"), dividerColor: s("dividerColor"), tabContainerColor: s("tabContainerColor"),
@@ -69,7 +69,7 @@ public struct AWCTabsAppearance: Equatable, Sendable {
     public func merging(_ o: Self) -> Self { .init(containerColor: o.containerColor ?? containerColor, dividerColor: o.dividerColor ?? dividerColor, tab: tab.merging(o.tab)) }
 }
 
-/// `::part()` styling of md-tab: state-layer (background-color, opacity), icon / label (color), indicator / divider
+/// `::part()` styling of awc-tab: state-layer (background-color, opacity), icon / label (color), indicator / divider
 /// (background-color). Part rules come from the outer tree, so they win over the hooks and every internal state rule (a fixed
 /// state-layer opacity shows in every state, as in Chrome). `content` — the wrapper of icon, label and badge — takes a box
 /// (`AWCPartBox`: background, border, radius, padding with the layout shift; gate-7 R6-17).
@@ -95,7 +95,7 @@ public struct AWCTabPartAppearance: Equatable, Sendable {
               content: AWCPartBox.merge(content, o.content))
     }
 }
-/// `::part(container)` of md-tabs: the scrolling strip's background-color (painted over the host background).
+/// `::part(container)` of awc-tabs: the scrolling strip's background-color (painted over the host background).
 public struct AWCTabsPartAppearance: Equatable, Sendable {
     public let containerColor: String?
     public init(containerColor: String? = nil) { self.containerColor = containerColor.flatMap { $0.isEmpty ? nil : $0 } }
@@ -125,13 +125,13 @@ private struct AWCTabsPartAppearanceModifier: ViewModifier {
     func body(content: Content) -> some View { content.environment(\.awcTabsPartAppearance, inherited.merging(value)) }
 }
 public extension View {
-    /// Applies md-tab `::part()` styling to descendant tabs, or to the tab with `id`.
+    /// Applies awc-tab `::part()` styling to descendant tabs, or to the tab with `id`.
     func awcTabPartAppearance(_ value: AWCTabPartAppearance, for id: String? = nil) -> some View { modifier(AWCTabPartAppearanceModifier(value: value, id: id)) }
-    /// Applies md-tabs `::part(container)` styling to descendant tab strips.
+    /// Applies awc-tabs `::part(container)` styling to descendant tab strips.
     func awcTabsPartAppearance(_ value: AWCTabsPartAppearance) -> some View { modifier(AWCTabsPartAppearanceModifier(value: value)) }
 }
 
-/// md-tabs' public method. `selectTab(index)` ignores an out-of-range index, then activates and emits like a click.
+/// awc-tabs' public method. `selectTab(index)` ignores an out-of-range index, then activates and emits like a click.
 @MainActor @Observable public final class AWCTabsController {
     @ObservationIgnored var select: ((Int) -> Void)?
     nonisolated public init() {}
@@ -151,7 +151,7 @@ public extension EnvironmentValues {
     var awcTabsReducedMotion: Bool? { get { self[AWCTabsReducedMotionKey.self] } set { self[AWCTabsReducedMotionKey.self] = newValue } }
 }
 extension EnvironmentValues {
-    /// The nearest preceding md-tabs sibling of an md-tab-panels node (set by the parent renderer).
+    /// The nearest preceding awc-tabs sibling of an awc-tab-panels node (set by the parent renderer).
     var awcPrecedingTabsID: String? { get { self[AWCPrecedingTabsKey.self] } set { self[AWCPrecedingTabsKey.self] = newValue } }
 }
 private struct AWCTabsAppearanceModifier: ViewModifier {
@@ -237,7 +237,7 @@ extension AWCNativeFonts {
 
 // MARK: - Model and geometry
 
-/// The density-derived lengths of md-tab (every value derives from --md-sys-density-scale by calc).
+/// The density-derived lengths of awc-tab (every value derives from --md-sys-density-scale by calc).
 struct AWCTabMetrics {
     let d: Double
     var minWidth: Double { max(48, 90 + 8 * d) }
@@ -248,7 +248,7 @@ struct AWCTabMetrics {
     func height(stackedPrimary: Bool) -> Double { (stackedPrimary ? 64 : 48) + 4 * d }
 }
 
-/// One md-tab as the strip sees it (derived anatomy: stacked, inline, label-only, icon-only).
+/// One awc-tab as the strip sees it (derived anatomy: stacked, inline, label-only, icon-only).
 struct AWCTabSpec {
     let node: AWCNode
     var id: String { node.id }
@@ -285,7 +285,7 @@ struct AWCTabGeometry {
 struct AWCTabsLayoutInput {
     let specs: [AWCTabSpec], primary: Bool, mode: String, fixed: Double?, viewport: Double, rtl: Bool
     let inheritedDensity: Double, indicatorHeight: Double?, slotWidths: [String: Double]
-    /// md-tab `::part(content)` boxes by tab id (gate-7 R6-17).
+    /// awc-tab `::part(content)` boxes by tab id (gate-7 R6-17).
     var contentBoxes: [String: AWCPartBox] = [:]
 }
 
@@ -408,7 +408,7 @@ enum AWCTabsLayout {
     }
 }
 
-// MARK: - Selection model (the md-tabs reducer)
+// MARK: - Selection model (the awc-tabs reducer)
 
 enum AWCTabsSelection {
     /// NaN / floats / garbage never wipe the tablist: Math.round(Number(index)), non-finite → 0.
@@ -461,7 +461,7 @@ enum AWCTabsSelection {
     @ObservationIgnored var placed: [String: AWCTabGeometry] = [:]
     @ObservationIgnored var animating = false
     init(node: AWCNode) {
-        let tabs = node.children.filter { $0.tag == "md-tab" }, disabled = tabs.map { $0.properties["disabled"]?.bool == true }
+        let tabs = node.children.filter { $0.tag == "awc-tab" }, disabled = tabs.map { $0.properties["disabled"]?.bool == true }
         lastProperty = node.properties["activeTabIndex"]
         let requested = AWCTabsSelection.sanitize(lastProperty)
         index = AWCTabsSelection.first(disabled) == nil ? requested : AWCTabsSelection.clamp(requested, disabled)
@@ -536,7 +536,7 @@ struct AWCTabState {
     let active: Bool, disabled: Bool, hover: Bool, pressed: Bool, focused: Bool, focusVisible: Bool, tabStop: Bool
 }
 
-/// md-tabs: the tablist. Selection (clamp, skip disabled, append-and-select, identity across mutations, emit only on
+/// awc-tabs: the tablist. Selection (clamp, skip disabled, append-and-select, identity across mutations, emit only on
 /// user activation / selectTab / reconciliation), roving tab stop, arrows in visual order with Home/End and automatic
 /// activation, the strip (equal / auto / length widths, scroll with nearest-edge reveal and edge fades), the full or
 /// per-tab divider, the indicator glide (FLIP from the outgoing indicator, 400 ms emphasized-decelerate after one
@@ -576,7 +576,7 @@ struct AWCNativeTabs: View {
     var rtl: Bool { direction == .rightToLeft }
     var primary: Bool { (properties["variant"]?.string ?? "primary") != "secondary" }
     var full: Bool { properties["divider"]?.string != "auto" }
-    var specs: [AWCTabSpec] { node.children.filter { $0.tag == "md-tab" }.map(AWCTabSpec.init) }
+    var specs: [AWCTabSpec] { node.children.filter { $0.tag == "awc-tab" }.map(AWCTabSpec.init) }
     var label: String { [properties["ariaLabelProp"]?.string, properties["aria-label"]?.string, properties["ariaLabel"]?.string].compactMap { $0 }.first { !$0.isEmpty } ?? "tabs" }
     var widthMode: (mode: String, fixed: Double?) {
         let raw = (properties["tabWidth"]?.string ?? "equal").trimmingCharacters(in: .whitespaces)
@@ -592,7 +592,7 @@ struct AWCNativeTabs: View {
     // MARK: Selection
 
     func disabled(_ specs: [AWCTabSpec]) -> [Bool] { specs.map(\.disabled) }
-    /// md-tabs is the only tab-stop writer: exactly one tab is focusable — the active one, or the first enabled tab.
+    /// awc-tabs is the only tab-stop writer: exactly one tab is focusable — the active one, or the first enabled tab.
     func holder(_ specs: [AWCTabSpec]) -> String? {
         let d = disabled(specs)
         guard !specs.isEmpty else { return nil }
@@ -623,7 +623,7 @@ struct AWCNativeTabs: View {
         let previous = runtime.index
         runtime.index = index; setIndexProperty(index)
         apply(index, specs)
-        emit("mdTabChange", node.id, "md-tabs", .object(["index": .number(Double(index)), "previousIndex": .number(Double(previous))]))
+        emit("mdTabChange", node.id, "awc-tabs", .object(["index": .number(Double(index)), "previousIndex": .number(Double(previous))]))
     }
     /// A write to activeTabIndex: silent, clamped, skips disabled tabs, remembers an index past the end.
     func programmatic(_ raw: AWCValue?, _ specs: [AWCTabSpec]) {
@@ -648,7 +648,7 @@ struct AWCNativeTabs: View {
         // append-and-select requests while every current tab is disabled.
         guard AWCTabsSelection.first(d) != nil else {
             runtime.activeID = nil; publish(specs)
-            if previousElement != nil { emit("mdTabChange", node.id, "md-tabs", .object(["index": .number(-1), "previousIndex": .number(Double(previous))])) }
+            if previousElement != nil { emit("mdTabChange", node.id, "awc-tabs", .object(["index": .number(-1), "previousIndex": .number(Double(previous))])) }
             return
         }
         if let p = runtime.pending {
@@ -660,12 +660,12 @@ struct AWCNativeTabs: View {
         runtime.index = index; if previous != index { setIndexProperty(index) }
         apply(index, specs, scroll: false)
         if (previousElement != nil || announceAvailability) && runtime.activeID != previousElement {
-            emit("mdTabChange", node.id, "md-tabs", .object(["index": .number(Double(index)), "previousIndex": .number(Double(previousElement == nil ? -1 : previous))]))
+            emit("mdTabChange", node.id, "awc-tabs", .object(["index": .number(Double(index)), "previousIndex": .number(Double(previousElement == nil ? -1 : previous))]))
         }
     }
     func click(_ index: Int, _ specs: [AWCTabSpec]) {
         guard specs.indices.contains(index), !specs[index].disabled else { return }
-        emit("mdTabClick", specs[index].id, "md-tab", .null)
+        emit("mdTabClick", specs[index].id, "awc-tab", .null)
         if !standalone { activate(index, specs) }
     }
     /// Arrows follow the visual direction (RTL: ArrowRight goes to lower indexes), wrap and skip disabled tabs; Home/End
@@ -838,7 +838,7 @@ extension AWCNativeTabs {
         .clipped()
         .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { viewport = $0 }
         .modifier(AWCTabsListAccessibility(id: node.id, label: label, enabled: !standalone))
-        .awcInspect(nodeID: node.id, name: "md-tabs") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-tabs") { _ in
             ["activeTabIndex": .number(Double(runtime.index)), "activeID": runtime.activeID.map { .string($0) } ?? .null, "count": .number(Double(specs.count)),
              "scrollLeft": .number(rtl ? -(runtime.scrollMax - runtime.scrollX(AWCTabsClock.now())) : runtime.scrollX(AWCTabsClock.now())), "scrollWidth": .number(layout.content), "clientWidth": .number(w),
              "clipLeft": .bool(clip.left), "clipRight": .bool(clip.right), "label": .string(label), "variant": .string(primary ? "primary" : "secondary"),
@@ -877,12 +877,12 @@ extension AWCNativeTabs {
         let host = awcTabsColor(color)
         let size = CGSize(width: g.width, height: g.height)
         ZStack(alignment: .topLeading) {
-            // The surface takes the pointer (its parts let hits through), so the md-ripple wave starts under any point of the tab.
+            // The surface takes the pointer (its parts let hits through), so the awc-ripple wave starts under any point of the tab.
             Rectangle().fill(palette.container).contentShape(Rectangle())
                 .modifier(AWCRippleSurface(disabled: s.disabled, hidden: false, cornerRadius: 0, contentColor: host, controller: runtime.ripple(s.id), local: nil, inspectNodeID: s.id + "-ripple"))
             let layerFill = partStyle(s.id).stateLayerColor.map { Color(awcHex: $0) } ?? host
             Rectangle().fill(layerFill).opacity(layer).allowsHitTesting(false)
-                // (the md-ripple wave reports as node "<tab>-ripple")
+                // (the awc-ripple wave reports as node "<tab>-ripple")
                 .awcInspect(nodeID: s.id, part: "state-layer", name: "state-layer") { _ in ["opacity": .number(layer), "color": awcTabsRGBA(awcTabsComponents(layerFill))] }
             parts(s, g, metrics, palette, m, host: host, icon: awcTabsColor(iconColor), at: t).allowsHitTesting(false)
             if st.focusVisible { Rectangle().strokeBorder(palette.focusRing, lineWidth: 3).allowsHitTesting(false) }
@@ -911,7 +911,7 @@ extension AWCNativeTabs {
                 activate: { keyActivate(i) }, routeKey: { k, _, _ in key(k, from: s.id) },
                 controls: { [tabsID = node.id, controls = s.p["controls"]?.string ?? ""] in AWCTabPanelLinks.element(controls: controls, tabs: tabsID, index: i) }))
         }
-        .awcInspect(nodeID: s.id, name: "md-tab") { _ in
+        .awcInspect(nodeID: s.id, name: "awc-tab") { _ in
             let ind = m.indicator.value(t)
             return ["active": .bool(st.active), "disabled": .bool(s.disabled), "tabStop": .bool(st.tabStop), "focused": .bool(st.focused),
                     "focusVisible": .bool(st.focusVisible), "hover": .bool(st.hover), "pressed": .bool(st.pressed), "color": awcTabsRGBA(color),
@@ -994,8 +994,8 @@ struct AWCTabsListAccessibility: ViewModifier {
 
 // MARK: - Panels
 
-/// md-tab-panels: follows the md-tabs named by `for` (or the nearest preceding md-tabs sibling) through the shared
-/// interaction store, which md-tabs updates on every path (user, selectTab, activeTabIndex writes, reconciliation).
+/// awc-tab-panels: follows the awc-tabs named by `for` (or the nearest preceding awc-tabs sibling) through the shared
+/// interaction store, which awc-tabs updates on every path (user, selectTab, activeTabIndex writes, reconciliation).
 /// `stable` stacks every panel in one cell (the region keeps the largest box; inactive panels keep their layout but are
 /// not painted, hit or exposed); `active` lays out the active panel only.
 struct AWCNativeTabPanels: View {
@@ -1006,7 +1006,7 @@ struct AWCNativeTabPanels: View {
     @Environment(\.awcPrecedingTabsID) private var precedingTabsID
     var tabsID: String? { let f = properties["for"]?.string ?? ""; return f.isEmpty ? precedingTabsID : f }
     var body: some View {
-        let panels = node.children.filter { $0.tag == "md-tab-panel" }, id = tabsID
+        let panels = node.children.filter { $0.tag == "awc-tab-panel" }, id = tabsID
         let index = id.flatMap { store.tabIndices[$0] } ?? 0
         let labels = id.flatMap { store.tabLabels[$0] } ?? []
         let activeOnly = properties["sizing"]?.string == "active"
@@ -1019,7 +1019,7 @@ struct AWCNativeTabPanels: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .topLeading)
-        .awcInspect(nodeID: node.id, name: "md-tab-panels") { _ in
+        .awcInspect(nodeID: node.id, name: "awc-tab-panels") { _ in
             ["index": .number(Double(index)), "for": .string(id ?? ""), "sizing": .string(activeOnly ? "active" : "stable"), "count": .number(Double(panels.count))]
         }
     }
@@ -1029,7 +1029,7 @@ extension AWCNativeView {
     func emitTabs(_ name: String, _ id: String, _ tag: String, _ detail: AWCValue) {
         onEvent(AWCEventDispatcher.dispatch(AWCEvent(name: name, tag: tag, nodeID: id, detail: detail), through: eventDispatcher, cancelable: true, targetListeners: eventTargetListeners).observedEvent)
     }
-    /// md-tabs: the dedicated tablist renderer (its md-tab children are managed by it).
+    /// awc-tabs: the dedicated tablist renderer (its awc-tab children are managed by it).
     @ViewBuilder var nativeTabs: some View {
         let properties = node.properties.merging(local) { _, l in l }
         AWCNativeTabs(node: node, properties: properties, theme: theme, inheritedDensity: inheritedDensity, store: interactionStore,
@@ -1039,7 +1039,7 @@ extension AWCNativeView {
     @ViewBuilder var nativeTab: some View {
         let properties = node.properties.merging(local) { _, l in l }
         let tab = AWCNode(id: node.id, tag: node.tag, properties: properties, children: node.children)
-        let list = AWCNode(id: node.id + "\u{0}tablist", tag: "md-tabs", properties: ["variant": properties["variant"] ?? .string("primary"), "_standalone": .bool(true),
+        let list = AWCNode(id: node.id + "\u{0}tablist", tag: "awc-tabs", properties: ["variant": properties["variant"] ?? .string("primary"), "_standalone": .bool(true),
                                                                                       "divider": .string("auto"), "tabWidth": .string("auto")], children: [tab])
         AWCNativeTabs(node: list, properties: list.properties, theme: theme, inheritedDensity: inheritedDensity, store: interactionStore,
                       emit: { emitTabs($0, $1, $2, $3) }, setIndexProperty: { _ in }, renderChild: { child($0) })
@@ -1047,7 +1047,7 @@ extension AWCNativeView {
     @ViewBuilder var nativeTabPanels: some View {
         AWCNativeTabPanels(node: node, properties: node.properties.merging(local) { _, l in l }, store: interactionStore, renderChild: { child($0, properties: $1) })
     }
-    /// md-tab-panel: role tabpanel named by its tab; an inactive panel keeps its box but is not painted, hit or exposed.
+    /// awc-tab-panel: role tabpanel named by its tab; an inactive panel keeps its box but is not painted, hit or exposed.
     @ViewBuilder var nativeTabPanel: some View {
         // The region passes `active` / the tab name down as node properties on every render (`local` is the first render's copy).
         let active = node.properties["active"]?.bool ?? false, name = node.properties["_panelLabel"]?.string ?? ""
@@ -1056,7 +1056,7 @@ extension AWCNativeView {
     }
 }
 
-/// md-tab-panel's surface: the active panel is a sequential focus stop (source `tabindex` 0 / inactive -1) with the source
+/// awc-tab-panel's surface: the active panel is a sequential focus stop (source `tabindex` 0 / inactive -1) with the source
 /// `:host(:focus-visible)` ring (3 px primary outline, 2 px offset, 4 px radius); keyboard focus shows it, pointer focus does not
 /// reach a panel (gate-7 R6-08). The SwiftUI group around it is the panel's accessibility element (named by its tab); the
 /// surface registers itself so the tab can link to that element (R6-09).
@@ -1085,13 +1085,13 @@ struct AWCNativeTabPanelSurface<Content: View>: View {
             .accessibilityElement(children: .contain)
             .accessibilityLabel(name)
             .accessibilityHidden(!active)
-            .awcInspect(nodeID: nodeID, name: "md-tab-panel") { _ in ["active": .bool(active), "label": .string(name), "tabStop": .bool(active),
+            .awcInspect(nodeID: nodeID, name: "awc-tab-panel") { _ in ["active": .bool(active), "label": .string(name), "tabStop": .bool(active),
                                                                          "focused": .bool(focus.isFocused), "focusVisible": .bool(visible)] }
     }
 }
 
-/// md-tab ↔ md-tab-panel accessibility relation (Web aria-controls, set by the source or by md-tab-panels' auto-wiring): a panel
-/// registers its focus surface by node id and by (md-tabs id, index); a tab links to the element around that surface, the
+/// awc-tab ↔ awc-tab-panel accessibility relation (Web aria-controls, set by the source or by awc-tab-panels' auto-wiring): a panel
+/// registers its focus surface by node id and by (awc-tabs id, index); a tab links to the element around that surface, the
 /// panel's SwiftUI group (macOS AXLinkedUIElements). UIKit and Compose have no element relation (exception record R6-09).
 enum AWCTabPanelLinks {
     final class Box { weak var view: AnyObject?; let name: String; init(_ view: AnyObject, _ name: String) { self.view = view; self.name = name } }

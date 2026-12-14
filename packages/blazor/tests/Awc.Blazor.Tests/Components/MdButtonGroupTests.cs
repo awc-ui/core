@@ -67,7 +67,7 @@ public sealed class MdButtonGroupTests : BunitContext
             .AddUnmatched("aria-label", "Sort choices")
             .AddUnmatched("aria-labelledby", "sort-title")
             .AddUnmatched("aria-describedby", "sort-tip"));
-        Assert.Equal("md-button-group", group.Find("awc-shell").GetAttribute("data-awc-kind"));
+        Assert.Equal("awc-button-group", group.Find("awc-shell").GetAttribute("data-awc-kind"));
 
         group.WaitForAssertion(() => Assert.Single(Snapshots(peer)));
         var initial = Assert.Single(Snapshots(peer));

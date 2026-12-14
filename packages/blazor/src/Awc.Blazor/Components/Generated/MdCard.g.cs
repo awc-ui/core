@@ -54,7 +54,7 @@ public sealed partial class MdCard : global::Awc.Blazor.Components.MdComponentBa
     /// <para>When the card's own content has no focusable controls the host exposes
     /// <c>role="button"</c> + <c>tabindex</c> and is keyboard-activatable. If the content
     /// *does* include its own focusable controls (buttons, links, form fields,
-    /// interactive <c>md-*</c> components) the host does not claim <c>role="button"</c> —
+    /// interactive <c>awc-*</c> components) the host does not claim <c>role="button"</c> —
     /// that would be a <c>nested-interactive</c> a11y violation — and instead stays a
     /// plain container that is still mouse-clickable (emits <c>mdClick</c>) while the
     /// inner controls remain the keyboard tab stops.</para>
@@ -80,7 +80,7 @@ public sealed partial class MdCard : global::Awc.Blazor.Components.MdComponentBa
 
     internal override global::System.Collections.Generic.IReadOnlyList<string> ImmutableParameters => ImmutableParameterNames;
 
-    internal override string InteractiveOnlyTag => "md-card";
+    internal override string InteractiveOnlyTag => "awc-card";
 
     private void WritePresentationProperties(global::System.Text.Json.Utf8JsonWriter json)
     {
@@ -112,7 +112,7 @@ public sealed partial class MdCard : global::Awc.Blazor.Components.MdComponentBa
     };
 }
 
-/// <summary>The values Core accepts for the property <c>variant</c> of <c>md-card</c>.</summary>
+/// <summary>The values Core accepts for the property <c>variant</c> of <c>awc-card</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>
@@ -128,7 +128,7 @@ public enum MdCardVariant
     Outlined,
 }
 
-/// <summary>The detail of the Core event <c>mdClick</c> of <c>md-card</c>.</summary>
+/// <summary>The detail of the Core event <c>mdClick</c> of <c>awc-card</c>.</summary>
 /// <remarks>
 /// <para>Supported in Interactive Server with prerendering enabled or disabled, using the currently implemented typed members. Full Core prerendering requires the matching Awc.Blazor.Ssr provider. Other hosting modes remain outside this component's supported profile.</para>
 /// </remarks>

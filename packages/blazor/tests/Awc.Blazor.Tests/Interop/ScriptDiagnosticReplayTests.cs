@@ -20,13 +20,13 @@ public sealed class ScriptDiagnosticReplayTests
         var diagnostics = new RecordingDiagnostics();
         var replay = new ScriptDiagnosticReplay(diagnostics);
 
-        Assert.True(replay.TryReplay(new DiagnosticMessage("AWC2002", ["edit", "md-text-field", "40000", "31744"]), out var member));
+        Assert.True(replay.TryReplay(new DiagnosticMessage("AWC2002", ["edit", "awc-text-field", "40000", "31744"]), out var member));
         Assert.Null(member);
         Assert.True(replay.TryReplay(new DiagnosticMessage("AWC2001", ["1.0.0", "1.1.0-rc.1+build.5"]), out _));
 
         Assert.Equal(2, diagnostics.Reports.Count);
         Assert.Same(TooLarge, diagnostics.Reports[0].Descriptor);
-        Assert.Equal(["edit", "md-text-field", 40000, 31744], diagnostics.Reports[0].Args);
+        Assert.Equal(["edit", "awc-text-field", 40000, 31744], diagnostics.Reports[0].Args);
         Assert.IsType<int>(diagnostics.Reports[0].Args[2]);
         Assert.Same(VersionMismatch, diagnostics.Reports[1].Descriptor);
         Assert.Equal(["1.0.0", "1.1.0-rc.1+build.5"], diagnostics.Reports[1].Args);
@@ -86,12 +86,12 @@ public sealed class ScriptDiagnosticReplayTests
         var replay = new ScriptDiagnosticReplay(diagnostics);
         for (var index = 0; index < 32; index++)
         {
-            Assert.True(replay.TryReplay(new DiagnosticMessage("AWC2002", ["edit", "md-text-field", "1", "2"], DiagnosticScope.Page), out _));
+            Assert.True(replay.TryReplay(new DiagnosticMessage("AWC2002", ["edit", "awc-text-field", "1", "2"], DiagnosticScope.Page), out _));
         }
 
-        Assert.False(replay.TryReplay(new DiagnosticMessage("AWC2002", ["edit", "md-text-field", "1", "2"], DiagnosticScope.Page), out var member));
+        Assert.False(replay.TryReplay(new DiagnosticMessage("AWC2002", ["edit", "awc-text-field", "1", "2"], DiagnosticScope.Page), out var member));
         Assert.Equal("diagnostic", member);
-        Assert.True(replay.TryReplay(new DiagnosticMessage("AWC2002", ["edit", "md-text-field", "1", "2"]), out _), "the page did not use up the control's budget");
+        Assert.True(replay.TryReplay(new DiagnosticMessage("AWC2002", ["edit", "awc-text-field", "1", "2"]), out _), "the page did not use up the control's budget");
         Assert.Equal(33, diagnostics.Reports.Count);
     }
 
@@ -103,13 +103,13 @@ public sealed class ScriptDiagnosticReplayTests
         for (var index = 0; index < 32; index++)
         {
             Assert.False(replay.TryReplay(new DiagnosticMessage("AWC2999", []), out _));
-            Assert.True(replay.TryReplay(new DiagnosticMessage("AWC2002", ["edit", "md-text-field", "1", "2"]), out _), $"replay {index + 1}");
+            Assert.True(replay.TryReplay(new DiagnosticMessage("AWC2002", ["edit", "awc-text-field", "1", "2"]), out _), $"replay {index + 1}");
         }
 
-        Assert.False(replay.TryReplay(new DiagnosticMessage("AWC2002", ["edit", "md-text-field", "1", "2"]), out var member));
+        Assert.False(replay.TryReplay(new DiagnosticMessage("AWC2002", ["edit", "awc-text-field", "1", "2"]), out var member));
         Assert.Equal("diagnostic", member);
         Assert.Equal(32, diagnostics.Reports.Count);
-        Assert.True(new ScriptDiagnosticReplay(diagnostics).TryReplay(new DiagnosticMessage("AWC2002", ["edit", "md-text-field", "1", "2"]), out _), "a new handler has its own count");
+        Assert.True(new ScriptDiagnosticReplay(diagnostics).TryReplay(new DiagnosticMessage("AWC2002", ["edit", "awc-text-field", "1", "2"]), out _), "a new handler has its own count");
     }
 
     [Fact]

@@ -43,9 +43,9 @@ export function ActivityScreen() {
       aside={unread > 0 ? <Count value={unread} /> : undefined}
       actions={
         unread > 0 ? (
-          <md-button variant="text" size="sm" icon="done_all" onClick={() => setAllRead(true)}>
+          <awc-button variant="text" size="sm" icon="done_all" onClick={() => setAllRead(true)}>
             {t('social.action.markAllRead')}
-          </md-button>
+          </awc-button>
         ) : undefined
       }
       skeleton={<PanelSkeleton height="560px" lines={10} />}
@@ -59,16 +59,16 @@ export function ActivityScreen() {
             title={t(group.labelKey)}
             actions={<Count value={group.rows.length} />}
           >
-            <md-list
+            <awc-list
               label={t(group.labelKey)}
               interaction-mode="multi-action"
               list-style="segmented"
             >
               {group.rows.map(({ activity, actor, post }) => (
-                <md-list-item
+                <awc-list-item
                   key={activity.id}
                   /* The unread mark is a data attribute driving a rule in
-                     app.css, not a colour prop: `md-list-item` has no "unread"
+                     app.css, not a colour prop: `awc-list-item` has no "unread"
                      state, and a bolder row is a better carrier than a tint
                      that a reader has to compare against its neighbours. */
                   data-unread={!activity.read && !allRead ? '' : undefined}
@@ -90,9 +90,9 @@ export function ActivityScreen() {
                       </Link>
                     ) : null}
                   </span>
-                </md-list-item>
+                </awc-list-item>
               ))}
-            </md-list>
+            </awc-list>
           </Panel>
         ))
       )}

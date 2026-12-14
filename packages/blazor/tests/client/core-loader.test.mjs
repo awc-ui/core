@@ -9,7 +9,7 @@ const { acquireInertGuard, loadCoreDefinition, releaseCoreRegistrationGuard, rea
   "./client/src/inert-guard.ts",
 ]);
 const compatibility = { library: "1.2.0", core: "1.2.0", protocol: readFixture("catalog.json").protocol };
-const tag = "md-text-field";
+const tag = "awc-text-field";
 
 function page(t) {
   const { window } = new JSDOM('<meta name="awc-config">', { url: "https://example.test/app/page" });
@@ -68,7 +68,7 @@ test("initializer and demand share one direct-module request and reuse a registe
   assert.equal(first, second);
   await Promise.all([first, second]);
   await loadCoreDefinition(window, compatibility, tag, () => assert.fail("already defined"), store);
-  assert.deepEqual(urls, ["https://example.test/app/_content/Awc.Blazor/v/1.2.0/core/components/md-text-field.js"]);
+  assert.deepEqual(urls, ["https://example.test/app/_content/Awc.Blazor/v/1.2.0/core/components/awc-text-field.js"]);
 });
 
 test("a failed Core import stays cached and reports once per module URL", async (t) => {
@@ -128,7 +128,7 @@ test("attributes no version to inherited, mutable or getter-based constructor ma
 
 test("an unmarked dependency registered during a bundled import is not a startup preload", async (t) => {
   const window = page(t);
-  const dependency = "md-button";
+  const dependency = "awc-button";
   const store = { report: () => assert.fail("no external definition to report") };
   await loadCoreDefinition(window, compatibility, tag, async () => {
     window.customElements.define(dependency, class extends window.HTMLElement {});

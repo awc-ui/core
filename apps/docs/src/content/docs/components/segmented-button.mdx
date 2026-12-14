@@ -13,34 +13,34 @@ import setApi from "../../../data/components/segmented-button-set.json";
 import segmentApi from "../../../data/components/segmented-button.json";
 
 **A choice between 2–5 exclusive options, all visible at once.** Two elements
-work as one control: `<md-segmented-button-set>` owns the selection and stamps
-each child with its position, and `<md-segmented-button>` renders one segment —
+work as one control: `<awc-segmented-button-set>` owns the selection and stamps
+each child with its position, and `<awc-segmented-button>` renders one segment —
 value, optional icon, label, and the selected checkmark.
 
 <ComponentDemo
-  html={`<md-segmented-button-set aria-label="Calendar view">
-  <md-segmented-button value="day" label="Day" selected></md-segmented-button>
-  <md-segmented-button value="week" label="Week"></md-segmented-button>
-  <md-segmented-button value="month" label="Month"></md-segmented-button>
-</md-segmented-button-set>`}
+  html={`<awc-segmented-button-set aria-label="Calendar view">
+  <awc-segmented-button value="day" label="Day" selected></awc-segmented-button>
+  <awc-segmented-button value="week" label="Week"></awc-segmented-button>
+  <awc-segmented-button value="month" label="Month"></awc-segmented-button>
+</awc-segmented-button-set>`}
   label="Live preview"
   storyId="actions-segmented-button--single-select"
 />
 
 ## Install
 
-<ComponentSetup tag="md-segmented-button-set" example="" />
+<ComponentSetup tag="awc-segmented-button-set" example="" />
 
 :::note[One component, two tags]
 The two tags register separately, so the single-component import above only
 covers the set. With per-component imports you need both:
 
 ```js
-import '@awc-ui/core/components/md-segmented-button-set';
-import '@awc-ui/core/components/md-segmented-button';
+import '@awc-ui/core/components/awc-segmented-button-set';
+import '@awc-ui/core/components/awc-segmented-button';
 ```
 
-A lone `md-segmented-button` outside a set still renders — it keeps the default
+A lone `awc-segmented-button` outside a set still renders — it keeps the default
 `segmentIndex = 0` / `segmentTotal = 1`, so it is both first and last and draws
 as a correctly rounded pill. What it does **not** get is behaviour: nothing
 listens for its `mdSegmentClick`, so clicking it changes nothing. Always author
@@ -58,13 +58,13 @@ the pair; that is why both tags are documented on this one page.
 
 | Situation | Use instead |
 |---|---|
-| More than five choices | [`md-chip`](/components/chip/) set, [`md-select`](/components/select/), or [`md-menu`](/components/menu/) |
-| Navigating between destinations or panels | [`md-tabs`](/components/tabs/) / [`md-navigation-bar`](/components/navigation-bar/) |
-| Running actions rather than choosing a state | [`md-button-group`](/components/button-group/) |
-| A form field that must submit | [`md-radio`](/components/radio/) / [`md-checkbox`](/components/checkbox/) |
-| One default action plus variants | [`md-split-button`](/components/split-button/) |
-| Choosing from a long or dynamic list | [`md-select`](/components/select/) |
-| Free-form multi-select of many tags | [`md-multi-select`](/components/multi-select/), [`md-chip`](/components/chip/) |
+| More than five choices | [`awc-chip`](/components/chip/) set, [`awc-select`](/components/select/), or [`awc-menu`](/components/menu/) |
+| Navigating between destinations or panels | [`awc-tabs`](/components/tabs/) / [`awc-navigation-bar`](/components/navigation-bar/) |
+| Running actions rather than choosing a state | [`awc-button-group`](/components/button-group/) |
+| A form field that must submit | [`awc-radio`](/components/radio/) / [`awc-checkbox`](/components/checkbox/) |
+| One default action plus variants | [`awc-split-button`](/components/split-button/) |
+| Choosing from a long or dynamic list | [`awc-select`](/components/select/) |
+| Free-form multi-select of many tags | [`awc-multi-select`](/components/multi-select/), [`awc-chip`](/components/chip/) |
 
 ## Composition
 
@@ -72,7 +72,7 @@ The set is an `inline-grid` with `grid-auto-flow: column` and
 `grid-auto-columns: 1fr`, so segments must be **direct, real children**: they are
 the grid items, and that is what gives every segment the same width no matter how
 long its label is. A `<div>` wrapper for layout still gets discovered — the set
-stamps its children with `querySelectorAll('md-segmented-button')`, a descendant
+stamps its children with `querySelectorAll('awc-segmented-button')`, a descendant
 query — but the wrapper becomes the single grid item and the equal columns are
 lost.
 
@@ -90,19 +90,19 @@ equal; the bottom row's collapse to each label's intrinsic width:
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
-  <md-segmented-button-set aria-label="Direct children">
-    <md-segmented-button value="d" label="Day" selected></md-segmented-button>
-    <md-segmented-button value="w" label="Week"></md-segmented-button>
-    <md-segmented-button value="y" label="Last 12 months"></md-segmented-button>
-  </md-segmented-button-set>
+  <awc-segmented-button-set aria-label="Direct children">
+    <awc-segmented-button value="d" label="Day" selected></awc-segmented-button>
+    <awc-segmented-button value="w" label="Week"></awc-segmented-button>
+    <awc-segmented-button value="y" label="Last 12 months"></awc-segmented-button>
+  </awc-segmented-button-set>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
-  <md-segmented-button-set aria-label="Wrapped children">
+  <awc-segmented-button-set aria-label="Wrapped children">
     <div style="display:flex;">
-      <md-segmented-button value="d" label="Day" selected></md-segmented-button>
-      <md-segmented-button value="w" label="Week"></md-segmented-button>
-      <md-segmented-button value="y" label="Last 12 months"></md-segmented-button>
+      <awc-segmented-button value="d" label="Day" selected></awc-segmented-button>
+      <awc-segmented-button value="w" label="Week"></awc-segmented-button>
+      <awc-segmented-button value="y" label="Last 12 months"></awc-segmented-button>
     </div>
-  </md-segmented-button-set>
+  </awc-segmented-button-set>
 </div>`}
   label="Direct children vs a div wrapper — the wrapper loses the equal columns"
 />
@@ -118,24 +118,24 @@ checkmark behaviour. Setting those by hand produces a broken container.
 Default mode. `role="radiogroup"`, one selection at a time.
 
 <ComponentDemo
-  html={`<md-segmented-button-set aria-label="Time range">
-  <md-segmented-button value="d" label="Day" selected></md-segmented-button>
-  <md-segmented-button value="w" label="Week"></md-segmented-button>
-  <md-segmented-button value="m" label="Month"></md-segmented-button>
-</md-segmented-button-set>
+  html={`<awc-segmented-button-set aria-label="Time range">
+  <awc-segmented-button value="d" label="Day" selected></awc-segmented-button>
+  <awc-segmented-button value="w" label="Week"></awc-segmented-button>
+  <awc-segmented-button value="m" label="Month"></awc-segmented-button>
+</awc-segmented-button-set>
 
-<md-segmented-button-set aria-label="Answer">
-  <md-segmented-button value="yes" label="Yes" selected></md-segmented-button>
-  <md-segmented-button value="no" label="No"></md-segmented-button>
-</md-segmented-button-set>
+<awc-segmented-button-set aria-label="Answer">
+  <awc-segmented-button value="yes" label="Yes" selected></awc-segmented-button>
+  <awc-segmented-button value="no" label="No"></awc-segmented-button>
+</awc-segmented-button-set>
 
-<md-segmented-button-set aria-label="Rating filter">
-  <md-segmented-button value="1" label="All" selected></md-segmented-button>
-  <md-segmented-button value="2" label="Recent"></md-segmented-button>
-  <md-segmented-button value="3" label="Top"></md-segmented-button>
-  <md-segmented-button value="4" label="Mine"></md-segmented-button>
-  <md-segmented-button value="5" label="Draft"></md-segmented-button>
-</md-segmented-button-set>`}
+<awc-segmented-button-set aria-label="Rating filter">
+  <awc-segmented-button value="1" label="All" selected></awc-segmented-button>
+  <awc-segmented-button value="2" label="Recent"></awc-segmented-button>
+  <awc-segmented-button value="3" label="Top"></awc-segmented-button>
+  <awc-segmented-button value="4" label="Mine"></awc-segmented-button>
+  <awc-segmented-button value="5" label="Draft"></awc-segmented-button>
+</awc-segmented-button-set>`}
   label="Two, three and five segments — M3's full range"
 />
 
@@ -153,11 +153,11 @@ selection — read `detail[0]` defensively there.
 selections at once.
 
 <ComponentDemo
-  html={`<md-segmented-button-set multiselect aria-label="Filters">
-  <md-segmented-button value="unread" label="Unread" icon="mark_email_unread" selected></md-segmented-button>
-  <md-segmented-button value="starred" label="Starred" icon="star"></md-segmented-button>
-  <md-segmented-button value="mine" label="Mine" icon="person" selected></md-segmented-button>
-</md-segmented-button-set>`}
+  html={`<awc-segmented-button-set multiselect aria-label="Filters">
+  <awc-segmented-button value="unread" label="Unread" icon="mark_email_unread" selected></awc-segmented-button>
+  <awc-segmented-button value="starred" label="Starred" icon="star"></awc-segmented-button>
+  <awc-segmented-button value="mine" label="Mine" icon="person" selected></awc-segmented-button>
+</awc-segmented-button-set>`}
   label="Multi-select filters"
 />
 
@@ -168,23 +168,23 @@ an icon-only segment with text segments. An icon-only segment carries no
 accessible name of its own, so give it an `aria-label`.
 
 <ComponentDemo
-  html={`<md-segmented-button-set aria-label="Layout">
-  <md-segmented-button value="list" icon="view_list" label="List" selected></md-segmented-button>
-  <md-segmented-button value="grid" icon="grid_view" label="Grid"></md-segmented-button>
-</md-segmented-button-set>
+  html={`<awc-segmented-button-set aria-label="Layout">
+  <awc-segmented-button value="list" icon="view_list" label="List" selected></awc-segmented-button>
+  <awc-segmented-button value="grid" icon="grid_view" label="Grid"></awc-segmented-button>
+</awc-segmented-button-set>
 
-<md-segmented-button-set aria-label="Alignment">
-  <md-segmented-button value="l" icon="format_align_left" aria-label="Align left" selected></md-segmented-button>
-  <md-segmented-button value="c" icon="format_align_center" aria-label="Align center"></md-segmented-button>
-  <md-segmented-button value="r" icon="format_align_right" aria-label="Align right"></md-segmented-button>
-</md-segmented-button-set>
+<awc-segmented-button-set aria-label="Alignment">
+  <awc-segmented-button value="l" icon="format_align_left" aria-label="Align left" selected></awc-segmented-button>
+  <awc-segmented-button value="c" icon="format_align_center" aria-label="Align center"></awc-segmented-button>
+  <awc-segmented-button value="r" icon="format_align_right" aria-label="Align right"></awc-segmented-button>
+</awc-segmented-button-set>
 
-<md-segmented-button-set aria-label="Favourites">
-  <md-segmented-button value="all" label="All" selected></md-segmented-button>
-  <md-segmented-button value="star" label="Starred">
+<awc-segmented-button-set aria-label="Favourites">
+  <awc-segmented-button value="all" label="All" selected></awc-segmented-button>
+  <awc-segmented-button value="star" label="Starred">
     <svg slot="icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-  </md-segmented-button>
-</md-segmented-button-set>`}
+  </awc-segmented-button>
+</awc-segmented-button-set>`}
   label="Icon + label, icon-only, and a custom glyph via the icon slot"
 />
 
@@ -202,15 +202,15 @@ selection **non-visually** — `no-checkmark` removes the cue and leaves colour
 alone, which is a real accessibility regression in multiselect.
 
 <ComponentDemo
-  html={`<md-segmented-button-set aria-label="With checkmark">
-  <md-segmented-button value="a" label="Selected" selected></md-segmented-button>
-  <md-segmented-button value="b" label="Unselected"></md-segmented-button>
-</md-segmented-button-set>
+  html={`<awc-segmented-button-set aria-label="With checkmark">
+  <awc-segmented-button value="a" label="Selected" selected></awc-segmented-button>
+  <awc-segmented-button value="b" label="Unselected"></awc-segmented-button>
+</awc-segmented-button-set>
 
-<md-segmented-button-set aria-label="Without checkmark">
-  <md-segmented-button value="a" label="Selected" selected no-checkmark></md-segmented-button>
-  <md-segmented-button value="b" label="Unselected" no-checkmark></md-segmented-button>
-</md-segmented-button-set>`}
+<awc-segmented-button-set aria-label="Without checkmark">
+  <awc-segmented-button value="a" label="Selected" selected no-checkmark></awc-segmented-button>
+  <awc-segmented-button value="b" label="Unselected" no-checkmark></awc-segmented-button>
+</awc-segmented-button-set>`}
   label="Checkmark vs no-checkmark"
 />
 
@@ -220,11 +220,11 @@ alone, which is a real accessibility regression in multiselect.
 unavailable choice is still discoverable.
 
 <ComponentDemo
-  html={`<md-segmented-button-set aria-label="States">
-  <md-segmented-button value="a" label="Enabled" selected></md-segmented-button>
-  <md-segmented-button value="b" label="Disabled" disabled></md-segmented-button>
-  <md-segmented-button value="c" label="Soft-disabled" soft-disabled></md-segmented-button>
-</md-segmented-button-set>`}
+  html={`<awc-segmented-button-set aria-label="States">
+  <awc-segmented-button value="a" label="Enabled" selected></awc-segmented-button>
+  <awc-segmented-button value="b" label="Disabled" disabled></awc-segmented-button>
+  <awc-segmented-button value="c" label="Soft-disabled" soft-disabled></awc-segmented-button>
+</awc-segmented-button-set>`}
   label="States — try tabbing through them"
 />
 
@@ -262,17 +262,17 @@ segment, which single-select can never do:
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">single</span>
-  <md-segmented-button-set id="sb-ev-single" aria-label="Calendar view">
-    <md-segmented-button value="day" label="Day" selected></md-segmented-button>
-    <md-segmented-button value="week" label="Week"></md-segmented-button>
-    <md-segmented-button value="month" label="Month"></md-segmented-button>
-  </md-segmented-button-set>
+  <awc-segmented-button-set id="sb-ev-single" aria-label="Calendar view">
+    <awc-segmented-button value="day" label="Day" selected></awc-segmented-button>
+    <awc-segmented-button value="week" label="Week"></awc-segmented-button>
+    <awc-segmented-button value="month" label="Month"></awc-segmented-button>
+  </awc-segmented-button-set>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">multi</span>
-  <md-segmented-button-set id="sb-ev-multi" multiselect aria-label="Filters">
-    <md-segmented-button value="unread" label="Unread" icon="mark_email_unread" selected></md-segmented-button>
-    <md-segmented-button value="starred" label="Starred" icon="star"></md-segmented-button>
-    <md-segmented-button value="mine" label="Mine" icon="person"></md-segmented-button>
-  </md-segmented-button-set>
+  <awc-segmented-button-set id="sb-ev-multi" multiselect aria-label="Filters">
+    <awc-segmented-button value="unread" label="Unread" icon="mark_email_unread" selected></awc-segmented-button>
+    <awc-segmented-button value="starred" label="Starred" icon="star"></awc-segmented-button>
+    <awc-segmented-button value="mine" label="Mine" icon="person"></awc-segmented-button>
+  </awc-segmented-button-set>
 </div>
 <output id="sb-ev-log" style="display:block; margin-block-start:16px; min-block-size:3.2em; white-space:pre-line; font: var(--md-sys-typescale-body-small); color: var(--md-sys-color-on-surface-variant);">Pick a segment. Deselect every filter in the multi row to see an empty array.</output>`}
   script={`
@@ -295,11 +295,11 @@ segment, which single-select can never do:
     });
   `}
   label="One delegated listener on two sets — watch the detail array"
-  htmlCode={`<md-segmented-button-set id="view" aria-label="Calendar view">
-  <md-segmented-button value="day" label="Day" selected></md-segmented-button>
-  <md-segmented-button value="week" label="Week"></md-segmented-button>
-  <md-segmented-button value="month" label="Month"></md-segmented-button>
-</md-segmented-button-set>
+  htmlCode={`<awc-segmented-button-set id="view" aria-label="Calendar view">
+  <awc-segmented-button value="day" label="Day" selected></awc-segmented-button>
+  <awc-segmented-button value="week" label="Week"></awc-segmented-button>
+  <awc-segmented-button value="month" label="Month"></awc-segmented-button>
+</awc-segmented-button-set>
 
 <script type="module">
   document.getElementById('view').addEventListener('mdChange', (e) => {
@@ -333,11 +333,11 @@ export function CalendarView() {
 @Component({
   selector: 'app-calendar-view',
   template: \`
-    <md-segmented-button-set aria-label="Calendar view" (mdChange)="onChange($event)">
-      <md-segmented-button value="day" label="Day" selected></md-segmented-button>
-      <md-segmented-button value="week" label="Week"></md-segmented-button>
-      <md-segmented-button value="month" label="Month"></md-segmented-button>
-    </md-segmented-button-set>
+    <awc-segmented-button-set aria-label="Calendar view" (mdChange)="onChange($event)">
+      <awc-segmented-button value="day" label="Day" selected></awc-segmented-button>
+      <awc-segmented-button value="week" label="Week"></awc-segmented-button>
+      <awc-segmented-button value="month" label="Month"></awc-segmented-button>
+    </awc-segmented-button-set>
   \`,
 })
 export class CalendarViewComponent {
@@ -359,11 +359,11 @@ function onChange(e: CustomEvent) {
 </script>
 
 <template>
-  <md-segmented-button-set aria-label="Calendar view" @mdChange="onChange">
-    <md-segmented-button value="day" label="Day" selected />
-    <md-segmented-button value="week" label="Week" />
-    <md-segmented-button value="month" label="Month" />
-  </md-segmented-button-set>
+  <awc-segmented-button-set aria-label="Calendar view" @mdChange="onChange">
+    <awc-segmented-button value="day" label="Day" selected />
+    <awc-segmented-button value="week" label="Week" />
+    <awc-segmented-button value="month" label="Month" />
+  </awc-segmented-button-set>
 </template>`}
   svelte={`<script lang="ts">
   let view = 'day';
@@ -374,16 +374,16 @@ function onChange(e: CustomEvent) {
   }
 </script>
 
-<md-segmented-button-set aria-label="Calendar view" on:mdChange={onChange}>
-  <md-segmented-button value="day" label="Day" selected></md-segmented-button>
-  <md-segmented-button value="week" label="Week"></md-segmented-button>
-  <md-segmented-button value="month" label="Month"></md-segmented-button>
-</md-segmented-button-set>`}
+<awc-segmented-button-set aria-label="Calendar view" on:mdChange={onChange}>
+  <awc-segmented-button value="day" label="Day" selected></awc-segmented-button>
+  <awc-segmented-button value="week" label="Week"></awc-segmented-button>
+  <awc-segmented-button value="month" label="Month"></awc-segmented-button>
+</awc-segmented-button-set>`}
 />
 
 ## API Reference
 
-The set element — `<md-segmented-button-set>`.
+The set element — `<awc-segmented-button-set>`.
 
 <ApiTable {...setApi} />
 
@@ -401,12 +401,12 @@ The set element — `<md-segmented-button-set>`.
   radiogroup pattern. <kbd>Enter</kbd> and <kbd>Space</kbd> activate.
 
 <ComponentDemo
-  html={`<md-segmented-button-set aria-label="Transport">
-  <md-segmented-button value="car" icon="directions_car" label="Car" selected></md-segmented-button>
-  <md-segmented-button value="bus" icon="directions_bus" label="Bus"></md-segmented-button>
-  <md-segmented-button value="rail" icon="train" label="Rail" disabled></md-segmented-button>
-  <md-segmented-button value="bike" icon="pedal_bike" label="Bike"></md-segmented-button>
-</md-segmented-button-set>`}
+  html={`<awc-segmented-button-set aria-label="Transport">
+  <awc-segmented-button value="car" icon="directions_car" label="Car" selected></awc-segmented-button>
+  <awc-segmented-button value="bus" icon="directions_bus" label="Bus"></awc-segmented-button>
+  <awc-segmented-button value="rail" icon="train" label="Rail" disabled></awc-segmented-button>
+  <awc-segmented-button value="bike" icon="pedal_bike" label="Bike"></awc-segmented-button>
+</awc-segmented-button-set>`}
   label="Tab in, then arrow — focus wraps and skips the disabled segment"
 />
 
@@ -420,10 +420,10 @@ glyph has to be swapped by you. See [RTL](/behaviour/rtl/).
 
 ```html
 <div dir="rtl">
-  <md-segmented-button-set aria-label="العرض">
-    <md-segmented-button value="day" label="يوم" selected></md-segmented-button>
-    <md-segmented-button value="week" label="أسبوع"></md-segmented-button>
-  </md-segmented-button-set>
+  <awc-segmented-button-set aria-label="العرض">
+    <awc-segmented-button value="day" label="يوم" selected></awc-segmented-button>
+    <awc-segmented-button value="week" label="أسبوع"></awc-segmented-button>
+  </awc-segmented-button-set>
 </div>
 ```
 
@@ -434,19 +434,19 @@ the selected end cap moves to the other end on its own:
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
   <div dir="ltr">
-    <md-segmented-button-set aria-label="View">
-      <md-segmented-button value="day" icon="today" label="Day" selected></md-segmented-button>
-      <md-segmented-button value="week" icon="date_range" label="Week"></md-segmented-button>
-      <md-segmented-button value="month" icon="calendar_month" label="Month"></md-segmented-button>
-    </md-segmented-button-set>
+    <awc-segmented-button-set aria-label="View">
+      <awc-segmented-button value="day" icon="today" label="Day" selected></awc-segmented-button>
+      <awc-segmented-button value="week" icon="date_range" label="Week"></awc-segmented-button>
+      <awc-segmented-button value="month" icon="calendar_month" label="Month"></awc-segmented-button>
+    </awc-segmented-button-set>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
   <div dir="rtl">
-    <md-segmented-button-set aria-label="العرض">
-      <md-segmented-button value="day" icon="today" label="يوم" selected></md-segmented-button>
-      <md-segmented-button value="week" icon="date_range" label="أسبوع"></md-segmented-button>
-      <md-segmented-button value="month" icon="calendar_month" label="شهر"></md-segmented-button>
-    </md-segmented-button-set>
+    <awc-segmented-button-set aria-label="العرض">
+      <awc-segmented-button value="day" icon="today" label="يوم" selected></awc-segmented-button>
+      <awc-segmented-button value="week" icon="date_range" label="أسبوع"></awc-segmented-button>
+      <awc-segmented-button value="month" icon="calendar_month" label="شهر"></awc-segmented-button>
+    </awc-segmented-button-set>
   </div>
 </div>`}
   label="Same markup, dir=ltr vs dir=rtl"
@@ -463,19 +463,19 @@ LTR way under `dir="rtl"`, so pick the mirrored Material Symbol yourself
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
   <div dir="rtl">
-    <md-segmented-button-set aria-label="التنقل الصحيح">
-      <md-segmented-button value="prev" icon="chevron_right" label="السابق" selected></md-segmented-button>
-      <md-segmented-button value="next" icon="chevron_left" label="التالي"></md-segmented-button>
-      <md-segmented-button value="star" icon="star" label="مميز"></md-segmented-button>
-    </md-segmented-button-set>
+    <awc-segmented-button-set aria-label="التنقل الصحيح">
+      <awc-segmented-button value="prev" icon="chevron_right" label="السابق" selected></awc-segmented-button>
+      <awc-segmented-button value="next" icon="chevron_left" label="التالي"></awc-segmented-button>
+      <awc-segmented-button value="star" icon="star" label="مميز"></awc-segmented-button>
+    </awc-segmented-button-set>
   </div>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
   <div dir="rtl">
-    <md-segmented-button-set aria-label="التنقل الخاطئ">
-      <md-segmented-button value="prev" icon="chevron_left" label="السابق" selected></md-segmented-button>
-      <md-segmented-button value="next" icon="chevron_right" label="التالي"></md-segmented-button>
-      <md-segmented-button value="star" icon="star" label="مميز"></md-segmented-button>
-    </md-segmented-button-set>
+    <awc-segmented-button-set aria-label="التنقل الخاطئ">
+      <awc-segmented-button value="prev" icon="chevron_left" label="السابق" selected></awc-segmented-button>
+      <awc-segmented-button value="next" icon="chevron_right" label="التالي"></awc-segmented-button>
+      <awc-segmented-button value="star" icon="star" label="مميز"></awc-segmented-button>
+    </awc-segmented-button-set>
   </div>
 </div>`}
   label="Directional glyphs under RTL — swapped vs left as-authored"
@@ -497,30 +497,30 @@ The rungs map to concrete heights:
 <ComponentDemo
   html={`<div style="inline-size:100%;display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <md-segmented-button-set density="0" aria-label="Density 0">
-    <md-segmented-button value="l" icon="view_list" label="List" selected></md-segmented-button>
-    <md-segmented-button value="g" icon="grid_view" label="Grid"></md-segmented-button>
-  </md-segmented-button-set>
+  <awc-segmented-button-set density="0" aria-label="Density 0">
+    <awc-segmented-button value="l" icon="view_list" label="List" selected></awc-segmented-button>
+    <awc-segmented-button value="g" icon="grid_view" label="Grid"></awc-segmented-button>
+  </awc-segmented-button-set>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <md-segmented-button-set density="-1" aria-label="Density -1">
-    <md-segmented-button value="l" icon="view_list" label="List" selected></md-segmented-button>
-    <md-segmented-button value="g" icon="grid_view" label="Grid"></md-segmented-button>
-  </md-segmented-button-set>
+  <awc-segmented-button-set density="-1" aria-label="Density -1">
+    <awc-segmented-button value="l" icon="view_list" label="List" selected></awc-segmented-button>
+    <awc-segmented-button value="g" icon="grid_view" label="Grid"></awc-segmented-button>
+  </awc-segmented-button-set>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <md-segmented-button-set density="-2" aria-label="Density -2">
-    <md-segmented-button value="l" icon="view_list" label="List" selected></md-segmented-button>
-    <md-segmented-button value="g" icon="grid_view" label="Grid"></md-segmented-button>
-  </md-segmented-button-set>
+  <awc-segmented-button-set density="-2" aria-label="Density -2">
+    <awc-segmented-button value="l" icon="view_list" label="List" selected></awc-segmented-button>
+    <awc-segmented-button value="g" icon="grid_view" label="Grid"></awc-segmented-button>
+  </awc-segmented-button-set>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <md-segmented-button-set density="-3" aria-label="Density -3">
-    <md-segmented-button value="l" icon="view_list" label="List" selected></md-segmented-button>
-    <md-segmented-button value="g" icon="grid_view" label="Grid"></md-segmented-button>
-  </md-segmented-button-set>
+  <awc-segmented-button-set density="-3" aria-label="Density -3">
+    <awc-segmented-button value="l" icon="view_list" label="List" selected></awc-segmented-button>
+    <awc-segmented-button value="g" icon="grid_view" label="Grid"></awc-segmented-button>
+  </awc-segmented-button-set>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <md-segmented-button-set density="-4" aria-label="Density -4">
-    <md-segmented-button value="l" icon="view_list" label="List" selected></md-segmented-button>
-    <md-segmented-button value="g" icon="grid_view" label="Grid"></md-segmented-button>
-  </md-segmented-button-set>
+  <awc-segmented-button-set density="-4" aria-label="Density -4">
+    <awc-segmented-button value="l" icon="view_list" label="List" selected></awc-segmented-button>
+    <awc-segmented-button value="g" icon="grid_view" label="Grid"></awc-segmented-button>
+  </awc-segmented-button-set>
 </div>`}
   label="Density 0 through -4 — height, gap, label and glyph all taper"
 />
@@ -540,11 +540,11 @@ prop does:
 
 <ComponentDemo
   html={`<div dir="rtl" data-density="-2">
-  <md-segmented-button-set aria-label="المرشحات" multiselect>
-    <md-segmented-button value="unread" icon="mark_email_unread" label="غير مقروء" selected></md-segmented-button>
-    <md-segmented-button value="starred" icon="star" label="مميز"></md-segmented-button>
-    <md-segmented-button value="mine" icon="person" label="لي" selected></md-segmented-button>
-  </md-segmented-button-set>
+  <awc-segmented-button-set aria-label="المرشحات" multiselect>
+    <awc-segmented-button value="unread" icon="mark_email_unread" label="غير مقروء" selected></awc-segmented-button>
+    <awc-segmented-button value="starred" icon="star" label="مميز"></awc-segmented-button>
+    <awc-segmented-button value="mine" icon="person" label="لي" selected></awc-segmented-button>
+  </awc-segmented-button-set>
 </div>`}
   label="dir=rtl with data-density=-2 on the ancestor"
 />
@@ -561,7 +561,7 @@ per locale.
 ## Theming
 
 The set exposes no custom properties of its own — theme the **children**. Apply
-the properties on `md-segmented-button`, or on `md-segmented-button-set` to
+the properties on `awc-segmented-button`, or on `awc-segmented-button-set` to
 cascade to every segment.
 
 | Custom property | Purpose | Default |
@@ -575,20 +575,20 @@ cascade to every segment.
 | `--md-segmented-button-icon-size` | Glyph size | 18px, tapering with density |
 
 <ComponentDemo
-  html={`<md-segmented-button-set aria-label="Themed" style="--md-segmented-button-selected-container-color: var(--md-sys-color-tertiary-container); --md-segmented-button-selected-label-color: var(--md-sys-color-on-tertiary-container); --md-segmented-button-outline-color: var(--md-sys-color-tertiary);">
-  <md-segmented-button value="a" label="Tertiary" selected></md-segmented-button>
-  <md-segmented-button value="b" label="Tinted"></md-segmented-button>
-</md-segmented-button-set>
+  html={`<awc-segmented-button-set aria-label="Themed" style="--md-segmented-button-selected-container-color: var(--md-sys-color-tertiary-container); --md-segmented-button-selected-label-color: var(--md-sys-color-on-tertiary-container); --md-segmented-button-outline-color: var(--md-sys-color-tertiary);">
+  <awc-segmented-button value="a" label="Tertiary" selected></awc-segmented-button>
+  <awc-segmented-button value="b" label="Tinted"></awc-segmented-button>
+</awc-segmented-button-set>
 
-<md-segmented-button-set aria-label="Squared" style="--md-segmented-button-container-shape: 6px;">
-  <md-segmented-button value="a" label="Squared" selected></md-segmented-button>
-  <md-segmented-button value="b" label="Off"></md-segmented-button>
-</md-segmented-button-set>`}
+<awc-segmented-button-set aria-label="Squared" style="--md-segmented-button-container-shape: 6px;">
+  <awc-segmented-button value="a" label="Squared" selected></awc-segmented-button>
+  <awc-segmented-button value="b" label="Off"></awc-segmented-button>
+</awc-segmented-button-set>`}
   label="Themed sets"
 />
 
 **CSS parts** reach inside the segment's shadow root for what custom properties
-do not cover. Every part lives on `md-segmented-button`, never on the set:
+do not cover. Every part lives on `awc-segmented-button`, never on the set:
 
 <ComponentDemo
   html={`<style>
@@ -600,15 +600,15 @@ do not cover. Every part lives on `md-segmented-button`, never on the set:
     --md-segmented-button-container-shape: 8px;
   }
 </style>
-<md-segmented-button-set aria-label="Uppercase labels">
-  <md-segmented-button class="caps-seg" value="l" label="List" selected></md-segmented-button>
-  <md-segmented-button class="caps-seg" value="g" label="Grid"></md-segmented-button>
-</md-segmented-button-set>
+<awc-segmented-button-set aria-label="Uppercase labels">
+  <awc-segmented-button class="caps-seg" value="l" label="List" selected></awc-segmented-button>
+  <awc-segmented-button class="caps-seg" value="g" label="Grid"></awc-segmented-button>
+</awc-segmented-button-set>
 
-<md-segmented-button-set class="brand-set" aria-label="Brand colours">
-  <md-segmented-button value="a" icon="check_circle" label="Live" selected></md-segmented-button>
-  <md-segmented-button value="b" icon="pending" label="Draft"></md-segmented-button>
-</md-segmented-button-set>`}
+<awc-segmented-button-set class="brand-set" aria-label="Brand colours">
+  <awc-segmented-button value="a" icon="check_circle" label="Live" selected></awc-segmented-button>
+  <awc-segmented-button value="b" icon="pending" label="Draft"></awc-segmented-button>
+</awc-segmented-button-set>`}
   label="::part(label) overrides and a custom-property brand set"
 />
 
@@ -625,12 +625,12 @@ rule on `::part(icon)` stops applying the moment the segment is selected — sty
 both if you want the treatment to survive selection.
 
 ```css
-md-segmented-button::part(label) {
+awc-segmented-button::part(label) {
   letter-spacing: 0.4px;
 }
 
-md-segmented-button::part(icon),
-md-segmented-button::part(checkmark) {
+awc-segmented-button::part(icon),
+awc-segmented-button::part(checkmark) {
   font-size: 20px;
 }
 ```
@@ -643,9 +643,9 @@ header and are as public as the other two.
 :::
 
 
-## The segment — `md-segmented-button`
+## The segment — `awc-segmented-button`
 
-Each segment is an `md-segmented-button`. It has its own props and parts,
+Each segment is an `awc-segmented-button`. It has its own props and parts,
 documented here rather than on a separate page: outside a set it is only half a
 component, and inside one the parent writes four of its props itself.
 
@@ -662,16 +662,16 @@ Never set them yourself.
 
 ## Related
 
-[`md-button-group`](/components/button-group/) ·
-[`md-tabs`](/components/tabs/) ·
-[`md-chip`](/components/chip/) ·
-[`md-radio`](/components/radio/) ·
-[`md-select`](/components/select/) ·
-[`md-split-button`](/components/split-button/) ·
-[`md-ripple`](/components/ripple/)
+[`awc-button-group`](/components/button-group/) ·
+[`awc-tabs`](/components/tabs/) ·
+[`awc-chip`](/components/chip/) ·
+[`awc-radio`](/components/radio/) ·
+[`awc-select`](/components/select/) ·
+[`awc-split-button`](/components/split-button/) ·
+[`awc-ripple`](/components/ripple/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-segmented-button-set" />
+<LLMContext tag="awc-segmented-button-set" />
 
-<LLMContext tag="md-segmented-button" />
+<LLMContext tag="awc-segmented-button" />

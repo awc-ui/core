@@ -53,31 +53,31 @@ const save=()=>{ui.set('toast',getDocument().save()?"Saved to this browser. Your
 
 function AppBar(){
   const t=getTranslator(),viewer=getViewer(),doc=getDocument(),compact=matchMedia('(max-width:899px)').matches;
-  const bar=<md-app-bar class="shell__appbar" variant="small" subtitle={t('design.app.title')} leading-icon={compact?undefined:'menu'} leading-icon-label={compact?undefined:p("Open navigation")}>
+  const bar=<awc-app-bar class="shell__appbar" variant="small" subtitle={t('design.app.title')} leading-icon={compact?undefined:'menu'} leading-icon-label={compact?undefined:p("Open navigation")}>
     <span slot="headline" class="shell__brand">{t('design.app.brand')}</span>
-    <div slot="trailing" class="pictor-studio-actions"><span class="pictor-save-state" data-state={doc.saveStatus}><span class="pictor-save-dot"/>{doc.saveStatus==='saved'?p("Saved locally"):doc.saveStatus==='unavailable'?p("Storage unavailable"):p("Saving…")}</span><button class="pictor-command-trigger" aria-label={p("Open command palette")} onClick={openCommands}><span>{p("Quick actions")}</span><kbd>⌘ K</kbd></button><md-button variant="text" icon="widgets" onClick={openComponentLens}>{p("Components")}</md-button></div>
-    <md-avatar slot="trailing" src={viewer.art.src} name={viewer.displayName} label={p('Signed in as {name}', {name: viewer.displayName})} size="small"/>
-  </md-app-bar>;
+    <div slot="trailing" class="pictor-studio-actions"><span class="pictor-save-state" data-state={doc.saveStatus}><span class="pictor-save-dot"/>{doc.saveStatus==='saved'?p("Saved locally"):doc.saveStatus==='unavailable'?p("Storage unavailable"):p("Saving…")}</span><button class="pictor-command-trigger" aria-label={p("Open command palette")} onClick={openCommands}><span>{p("Quick actions")}</span><kbd>⌘ K</kbd></button><awc-button variant="text" icon="widgets" onClick={openComponentLens}>{p("Components")}</awc-button></div>
+    <awc-avatar slot="trailing" src={viewer.art.src} name={viewer.displayName} label={p('Signed in as {name}', {name: viewer.displayName})} size="small"/>
+  </awc-app-bar>;
   bar.addEventListener('mdLeadingClick',()=>{expanded=!expanded;requestRender();});
   return bar;
 }
 function navigation(compact:boolean){
   const t=getTranslator(),index=destinationIndex(path);
   const nav=compact
-    ?<md-navigation-bar class="shell__bar" aria-label={t('design.nav.label')} active-index={index} label-behavior="always">{DESTINATIONS.map(d=><md-navigation-tab data-value={d.value} icon={d.icon} active-icon={d.activeIcon} label={t(d.labelKey)} href={withBase(d.path)}/>)}</md-navigation-bar>
-    :<md-navigation-rail class="shell__rail" label={t('design.nav.label')} variant={expanded?'expanded':'standard'} active-index={index} label-visibility="all">{DESTINATIONS.map(d=><md-navigation-rail-tab data-value={d.value} value={d.value} icon={d.icon} label={t(d.labelKey)} href={withBase(d.path)}/>)}</md-navigation-rail>;
+    ?<awc-navigation-bar class="shell__bar" aria-label={t('design.nav.label')} active-index={index} label-behavior="always">{DESTINATIONS.map(d=><awc-navigation-tab data-value={d.value} icon={d.icon} active-icon={d.activeIcon} label={t(d.labelKey)} href={withBase(d.path)}/>)}</awc-navigation-bar>
+    :<awc-navigation-rail class="shell__rail" label={t('design.nav.label')} variant={expanded?'expanded':'standard'} active-index={index} label-visibility="all">{DESTINATIONS.map(d=><awc-navigation-rail-tab data-value={d.value} value={d.value} icon={d.icon} label={t(d.labelKey)} href={withBase(d.path)}/>)}</awc-navigation-rail>;
   nav.addEventListener('click',(e:MouseEvent)=>{
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-    const tab=e.composedPath().find(node=>node instanceof HTMLElement&&node.matches('md-navigation-tab,md-navigation-rail-tab')) as HTMLElement|undefined;
+    const tab=e.composedPath().find(node=>node instanceof HTMLElement&&node.matches('awc-navigation-tab,awc-navigation-rail-tab')) as HTMLElement|undefined;
     const target=DESTINATIONS.find(d=>d.value===tab?.dataset.value);if(target){e.preventDefault();navigate(target.path);}
   },true);
   return nav;
 }
 function openCommands(){previousFocus=document.activeElement as HTMLElement;ui.set('commands:open',true);ui.set('commands:query','');ui.set('commands:active',0);requestRender();setTimeout(()=>document.querySelector<HTMLInputElement>('.pictor-command-search input')?.focus(),80);}
-function closeCommands(){ui.set('commands:open',false);requestRender();setTimeout(()=>{if(!document.querySelector('md-dialog[open]')){const target=previousFocus?.isConnected?previousFocus:document.querySelector<HTMLElement>('.pictor-command-trigger');target?.focus();}},80);}
+function closeCommands(){ui.set('commands:open',false);requestRender();setTimeout(()=>{if(!document.querySelector('awc-dialog[open]')){const target=previousFocus?.isConnected?previousFocus:document.querySelector<HTMLElement>('.pictor-command-trigger');target?.focus();}},80);}
 function Toast(){
   const message=ui.get('toast');if(!message)return null;
-  const snackbar=<md-snackbar open message={p(message)} duration={4500}/>;
+  const snackbar=<awc-snackbar open message={p(message)} duration={4500}/>;
   snackbar.addEventListener('mdClose',(event:Event)=>{if(event.target===snackbar){ui.delete('toast');requestRender();}});
   return snackbar;
 }
@@ -99,7 +99,7 @@ function Commands(){
   ].filter(item=>pictorSearchText(item.label+' '+item.detail+' '+item.keywords).includes(pictorSearchText(query))).slice(0,12);
   const selected=Math.min(active,Math.max(0,commands.length-1));
   const choose=(index:number)=>{const item=commands[index];if(item){closeCommands();item.run();}};
-  // Arrow navigation updates this mounted native list. Replacing md-dialog on
+  // Arrow navigation updates this mounted native list. Replacing awc-dialog on
   // every key discards its scroll position before Stencil has laid out the new
   // shadow tree, even while the replacement input regains focus.
   const activate=(index:number)=>{
@@ -112,13 +112,13 @@ function Commands(){
     list?.querySelectorAll<HTMLElement>('[role="option"]').forEach((item,i)=>item.setAttribute('aria-selected',String(i===next)));
     scrollCommandIntoView(list,next);
   };
-  const dialog:HTMLElement=<md-dialog locale={getTranslator().locale} class="pictor-command-dialog" open headline={p("Go anywhere. Make something.")} icon="search">
+  const dialog:HTMLElement=<awc-dialog locale={getTranslator().locale} class="pictor-command-dialog" open headline={p("Go anywhere. Make something.")} icon="search">
     <div class="pictor-command-search"><input value={query} aria-label={p("Search commands, projects, files and assets")} placeholder={p("Search commands, files, projects…")} role="combobox" aria-expanded="true" aria-controls="pictor-command-results" aria-autocomplete="list" aria-activedescendant={commands.length?'pictor-command-'+selected:undefined}
       onInput={(e:Event)=>{setQuery((e.target as HTMLInputElement).value);setActive(0);}}
       onKeyDown={(e:KeyboardEvent)=>{if(e.key==='ArrowDown'){e.preventDefault();activate(Number(ui.get('commands:active')??0)+1);}if(e.key==='ArrowUp'){e.preventDefault();activate(Number(ui.get('commands:active')??0)-1);}if(e.key==='Enter'){e.preventDefault();choose(Number(ui.get('commands:active')??0));}if(e.key==='Escape'){e.preventDefault();closeCommands();}}}/></div>
     <div class="pictor-command-results" id="pictor-command-results" role="listbox" aria-label={p("Commands and destinations")}>{commands.map((item,index)=><button id={'pictor-command-'+index} role="option" tabIndex={-1} aria-selected={index===selected} class="pictor-command-item" onClick={()=>choose(index)}><span class="pictor-command-icon" aria-hidden="true">{item.icon}</span><span><strong>{item.label}</strong><small>{item.detail}</small></span><span class="pictor-command-enter">↵</span></button>)}{!commands.length?<p class="pictor-command-empty">{p("No matches. Try “canvas”, “export”, or a project name.")}</p>:null}</div>
     <div slot="actions" class="pictor-command-hints"><span><kbd>↑</kbd> <kbd>↓</kbd>  {p("to navigate")}</span><span><kbd>Enter</kbd>  {p("to open")}</span><span><kbd>Esc</kbd>  {p("to close")}</span></div>
-  </md-dialog>;
+  </awc-dialog>;
   // Query, locale or document changes can still rebuild the dialog. Wait for
   // its own first render and layout before restoring the current active row.
   const ready=(dialog as HTMLElement & {componentOnReady?:()=>Promise<unknown>}).componentOnReady?.();
@@ -136,7 +136,7 @@ function focusBookmark(){
 }
 function restoreFocus(bookmark:ReturnType<typeof focusBookmark>){
   if(!bookmark)return;
-  requestAnimationFrame(()=>{let target:any=document.querySelector(bookmark.selector);for(let depth=0;target?.shadowRoot&&depth<6;depth++)target=target.shadowRoot.querySelector('input,textarea,md-text-field')??target;target?.focus?.({preventScroll:true});try{target?.setSelectionRange?.(bookmark.start,bookmark.end);}catch{}});
+  requestAnimationFrame(()=>{let target:any=document.querySelector(bookmark.selector);for(let depth=0;target?.shadowRoot&&depth<6;depth++)target=target.shadowRoot.querySelector('input,textarea,awc-text-field')??target;target?.focus?.({preventScroll:true});try{target?.setSelectionRange?.(bookmark.start,bookmark.end);}catch{}});
 }
 function render(){
   if(rendering)return;rendering=true;const bookmark=focusBookmark();
@@ -155,7 +155,7 @@ function render(){
     replace(overlays,<><ExportDialog open={exportOpen} onClose={()=>{exportOpen=false;requestRender();}}/><Commands/><ComponentLens/>{<Toast/>}</>);
     if(presentOpen&&!preview){
       const host=<div/>;
-      replace(presentation,<StudioDialog open onClose={closePresent} title={p("Your idea, center stage")} fullscreen actions={<md-button variant="filled" icon="close" data-close-present onClick={closePresent}>{p("Back to studio")}</md-button>}><div class="studio-presentation"><div class="studio-presentation__intro"><span class="pictor-eyebrow">{p("THE FINISHED PICTURE")}</span><p>{p("Live AWC controls are interactive here. Try a button, field or switch.")}</p></div>{host}</div></StudioDialog>);
+      replace(presentation,<StudioDialog open onClose={closePresent} title={p("Your idea, center stage")} fullscreen actions={<awc-button variant="filled" icon="close" data-close-present onClick={closePresent}>{p("Back to studio")}</awc-button>}><div class="studio-presentation"><div class="studio-presentation__intro"><span class="pictor-eyebrow">{p("THE FINISHED PICTURE")}</span><p>{p("Live AWC controls are interactive here. Try a button, field or switch.")}</p></div>{host}</div></StudioDialog>);
       preview=mountCanvas(host,true);
     }
   }finally{rendering=false;restoreFocus(bookmark);}

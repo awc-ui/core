@@ -23,17 +23,17 @@ const whenHydrated = async <T extends Element>(el: T): Promise<T> => {
   return el;
 };
 const getTable = (canvasElement: HTMLElement) =>
-  whenHydrated(canvasElement.querySelector('md-table') as HTMLElement);
+  whenHydrated(canvasElement.querySelector('awc-table') as HTMLElement);
 const bodyRows = (root: ParentNode) =>
-  Array.from(root.querySelectorAll('md-table-body md-table-row')) as HTMLElement[];
+  Array.from(root.querySelectorAll('awc-table-body awc-table-row')) as HTMLElement[];
 const visibleRows = (root: ParentNode) =>
   bodyRows(root).filter((r) => r.style.display !== 'none');
 const firstCellText = (row: Element | null | undefined) =>
-  (row?.querySelector('md-table-cell')?.textContent || '').trim();
+  (row?.querySelector('awc-table-cell')?.textContent || '').trim();
 
 const meta: Meta = {
   title: 'Data Display/Table',
-  component: 'md-table',
+  component: 'awc-table',
   tags: ['autodocs'],
   parameters: {
     // Full-width (block) root, not the global 'centered' — a centered root is
@@ -44,8 +44,8 @@ const meta: Meta = {
       description: {
         component: `
 A **Material Design 3 Expressive** data-table system. Composable atoms
-('md-table-container', 'md-table', 'md-table-head/body/foot', 'md-table-row',
-'md-table-cell', 'md-table-sort-label', 'md-table-pagination', 'md-table-toolbar')
+('awc-table-container', 'awc-table', 'awc-table-head/body/foot', 'awc-table-row',
+'awc-table-cell', 'awc-table-sort-label', 'awc-table-pagination', 'awc-table-toolbar')
 that snap together to cover everything from a tiny dense table to an
 ag-grid-class data grid.
 
@@ -54,7 +54,7 @@ ag-grid-class data grid.
 * CSS Grid layout (single \`grid-template-columns\` controls all rows)
 * Sticky headers + sticky columns out of the box
 * Density: \`compact | standard | comfortable\`
-* Built-in **sort** coordination (\`md-table-sort-label\` -> \`md-table\`)
+* Built-in **sort** coordination (\`awc-table-sort-label\` -> \`awc-table\`)
 * Built-in **selection** coordination (single / multiple)
 * MD3 **expressive motion** on sort, selection, expand, toolbar, pagination
 * **Horizontal scroll** when the content is wider than the container (never squishes columns)
@@ -117,11 +117,11 @@ const fmtMoney = (n: number) =>
 const sortRowsByCell = (bodyId: string, cellIdx: number, order: string) => {
   const body = document.getElementById(bodyId);
   if (!body) return;
-  const rows = Array.from(body.querySelectorAll('md-table-row')) as HTMLElement[];
+  const rows = Array.from(body.querySelectorAll('awc-table-row')) as HTMLElement[];
   rows.sort((a, b) => {
     if (order === 'none') return Number(a.dataset.idx) - Number(b.dataset.idx);
-    const av = (a.querySelectorAll('md-table-cell')[cellIdx]?.textContent || '').trim();
-    const bv = (b.querySelectorAll('md-table-cell')[cellIdx]?.textContent || '').trim();
+    const av = (a.querySelectorAll('awc-table-cell')[cellIdx]?.textContent || '').trim();
+    const bv = (b.querySelectorAll('awc-table-cell')[cellIdx]?.textContent || '').trim();
     return order === 'desc' ? bv.localeCompare(av) : av.localeCompare(bv);
   });
   rows.forEach((r) => body.appendChild(r));
@@ -135,8 +135,8 @@ const labelStyle =
 // =====================================================================
 export const Playground: Story = {
   render: (args, { globals }) => html`
-    <md-table-container variant="elevated" elevation=${args.elevation} max-height="480px">
-      <md-table
+    <awc-table-container variant="elevated" elevation=${args.elevation} max-height="480px">
+      <awc-table
         frozen-header
         scrollbar=${args.scrollbar}
         pin-mode=${args.pinMode}
@@ -150,40 +150,40 @@ export const Playground: Story = {
           ? 'auto 1.5fr 1fr 1fr auto auto'
           : '1.5fr 1fr 1fr auto auto'}
       >
-        <md-table-head>
-          <md-table-row>
+        <awc-table-head>
+          <awc-table-row>
             ${args.selection !== 'none'
-              ? html`<md-table-cell head padding="checkbox">
-                  <md-checkbox aria-label="Select all"></md-checkbox>
-                </md-table-cell>`
+              ? html`<awc-table-cell head padding="checkbox">
+                  <awc-checkbox aria-label="Select all"></awc-checkbox>
+                </awc-table-cell>`
               : ''}
-            <md-table-cell head scope="col">${t(globals.locale, 'table.name')}</md-table-cell>
-            <md-table-cell head scope="col">${t(globals.locale, 'table.role')}</md-table-cell>
-            <md-table-cell head scope="col">${t(globals.locale, 'table.team')}</md-table-cell>
-            <md-table-cell head scope="col" numeric>${t(globals.locale, 'table.salary')}</md-table-cell>
-            <md-table-cell head scope="col">${t(globals.locale, 'table.joined')}</md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body>
+            <awc-table-cell head scope="col">${t(globals.locale, 'table.name')}</awc-table-cell>
+            <awc-table-cell head scope="col">${t(globals.locale, 'table.role')}</awc-table-cell>
+            <awc-table-cell head scope="col">${t(globals.locale, 'table.team')}</awc-table-cell>
+            <awc-table-cell head scope="col" numeric>${t(globals.locale, 'table.salary')}</awc-table-cell>
+            <awc-table-cell head scope="col">${t(globals.locale, 'table.joined')}</awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body>
           ${PEOPLE.map(
             (p) => html`
-              <md-table-row value=${p.id}>
+              <awc-table-row value=${p.id}>
                 ${args.selection !== 'none'
-                  ? html`<md-table-cell padding="checkbox">
-                      <md-checkbox aria-label=${`Select ${p.name}`}></md-checkbox>
-                    </md-table-cell>`
+                  ? html`<awc-table-cell padding="checkbox">
+                      <awc-checkbox aria-label=${`Select ${p.name}`}></awc-checkbox>
+                    </awc-table-cell>`
                   : ''}
-                <md-table-cell>${p.name}</md-table-cell>
-                <md-table-cell>${p.role}</md-table-cell>
-                <md-table-cell>${p.team}</md-table-cell>
-                <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-                <md-table-cell>${p.joined}</md-table-cell>
-              </md-table-row>
+                <awc-table-cell>${p.name}</awc-table-cell>
+                <awc-table-cell>${p.role}</awc-table-cell>
+                <awc-table-cell>${p.team}</awc-table-cell>
+                <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+                <awc-table-cell>${p.joined}</awc-table-cell>
+              </awc-table-row>
             `,
           )}
-        </md-table-body>
-      </md-table>
-    </md-table-container>
+        </awc-table-body>
+      </awc-table>
+    </awc-table-container>
   `,
 };
 
@@ -192,34 +192,34 @@ export const Playground: Story = {
 // =====================================================================
 export const Basic: Story = {
   render: (_args, { globals }) => html`
-    <md-table-container>
-      <md-table caption="${t(globals.locale, 'table.commonCurrencies')}" column-template="auto 1fr auto">
-        <md-table-head>
-          <md-table-row>
-            <md-table-cell head scope="col">${t(globals.locale, 'table.code')}</md-table-cell>
-            <md-table-cell head scope="col">${t(globals.locale, 'table.name')}</md-table-cell>
-            <md-table-cell head scope="col" numeric>${t(globals.locale, 'table.rate')}</md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body>
-          <md-table-row>
-            <md-table-cell head scope="row">USD</md-table-cell>
-            <md-table-cell>US Dollar</md-table-cell>
-            <md-table-cell numeric>1.000</md-table-cell>
-          </md-table-row>
-          <md-table-row>
-            <md-table-cell head scope="row">EUR</md-table-cell>
-            <md-table-cell>Euro</md-table-cell>
-            <md-table-cell numeric>0.918</md-table-cell>
-          </md-table-row>
-          <md-table-row>
-            <md-table-cell head scope="row">JPY</md-table-cell>
-            <md-table-cell>Japanese Yen</md-table-cell>
-            <md-table-cell numeric>156.42</md-table-cell>
-          </md-table-row>
-        </md-table-body>
-      </md-table>
-    </md-table-container>
+    <awc-table-container>
+      <awc-table caption="${t(globals.locale, 'table.commonCurrencies')}" column-template="auto 1fr auto">
+        <awc-table-head>
+          <awc-table-row>
+            <awc-table-cell head scope="col">${t(globals.locale, 'table.code')}</awc-table-cell>
+            <awc-table-cell head scope="col">${t(globals.locale, 'table.name')}</awc-table-cell>
+            <awc-table-cell head scope="col" numeric>${t(globals.locale, 'table.rate')}</awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body>
+          <awc-table-row>
+            <awc-table-cell head scope="row">USD</awc-table-cell>
+            <awc-table-cell>US Dollar</awc-table-cell>
+            <awc-table-cell numeric>1.000</awc-table-cell>
+          </awc-table-row>
+          <awc-table-row>
+            <awc-table-cell head scope="row">EUR</awc-table-cell>
+            <awc-table-cell>Euro</awc-table-cell>
+            <awc-table-cell numeric>0.918</awc-table-cell>
+          </awc-table-row>
+          <awc-table-row>
+            <awc-table-cell head scope="row">JPY</awc-table-cell>
+            <awc-table-cell>Japanese Yen</awc-table-cell>
+            <awc-table-cell numeric>156.42</awc-table-cell>
+          </awc-table-row>
+        </awc-table-body>
+      </awc-table>
+    </awc-table-container>
   `,
 };
 
@@ -231,7 +231,7 @@ export const Sortable: Story = {
     docs: {
       description: {
         story:
-          'Use `<md-table-sort-label>` inside any header cell. The parent `<md-table>` listens to `mdSortRequest` and updates `sort-by` / `sort-order` automatically. Subscribe to `mdSortChange` to apply the sort to your data.',
+          'Use `<awc-table-sort-label>` inside any header cell. The parent `<awc-table>` listens to `mdSortRequest` and updates `sort-by` / `sort-order` automatically. Subscribe to `mdSortChange` to apply the sort to your data.',
       },
     },
   },
@@ -242,7 +242,7 @@ export const Sortable: Story = {
     const applySort = (column: string, order: string) => {
       const body = document.getElementById('sortable-body');
       if (!body) return;
-      const rows = Array.from(body.querySelectorAll('md-table-row')) as HTMLElement[];
+      const rows = Array.from(body.querySelectorAll('awc-table-row')) as HTMLElement[];
       const col = COLS.indexOf(column);
       const numeric = column === 'salary';
       rows.sort((a, b) => {
@@ -259,43 +259,43 @@ export const Sortable: Story = {
       rows.forEach((r) => body.appendChild(r));
     };
     return html`
-      <md-table-container>
-        <md-table
+      <awc-table-container>
+        <awc-table
           label="Employees"
           column-template="1.5fr 1fr 1fr auto"
           @mdSortChange=${(e: CustomEvent<{ column: string; order: string }>) =>
             applySort(e.detail.column, e.detail.order)}
         >
-          <md-table-head>
-            <md-table-row>
-              <md-table-cell head>
-                <md-table-sort-label column="name">${t(globals.locale, 'table.name')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head>
-                <md-table-sort-label column="role">${t(globals.locale, 'table.role')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head>
-                <md-table-sort-label column="team">${t(globals.locale, 'table.team')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head numeric>
-                <md-table-sort-label column="salary">${t(globals.locale, 'table.salary')}</md-table-sort-label>
-              </md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body id="sortable-body">
+          <awc-table-head>
+            <awc-table-row>
+              <awc-table-cell head>
+                <awc-table-sort-label column="name">${t(globals.locale, 'table.name')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head>
+                <awc-table-sort-label column="role">${t(globals.locale, 'table.role')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head>
+                <awc-table-sort-label column="team">${t(globals.locale, 'table.team')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head numeric>
+                <awc-table-sort-label column="salary">${t(globals.locale, 'table.salary')}</awc-table-sort-label>
+              </awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body id="sortable-body">
             ${PEOPLE.slice(0, 6).map(
               (p, i) => html`
-                <md-table-row data-idx=${i}>
-                  <md-table-cell>${p.name}</md-table-cell>
-                  <md-table-cell>${p.role}</md-table-cell>
-                  <md-table-cell>${p.team}</md-table-cell>
-                  <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-                </md-table-row>
+                <awc-table-row data-idx=${i}>
+                  <awc-table-cell>${p.name}</awc-table-cell>
+                  <awc-table-cell>${p.role}</awc-table-cell>
+                  <awc-table-cell>${p.team}</awc-table-cell>
+                  <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+                </awc-table-row>
               `,
             )}
-          </md-table-body>
-        </md-table>
-      </md-table-container>
+          </awc-table-body>
+        </awc-table>
+      </awc-table-container>
     `;
   },
   /** Clicking a sort header cycles asc → desc, reorders the rows, and stamps
@@ -303,10 +303,10 @@ export const Sortable: Story = {
   play: async ({ canvasElement, step }) => {
     const table = await getTable(canvasElement);
     const teamLabel = await whenHydrated(
-      table.querySelector('md-table-sort-label[column="team"]') as HTMLElement,
+      table.querySelector('awc-table-sort-label[column="team"]') as HTMLElement,
     );
-    const teamCell = teamLabel.closest('md-table-cell') as HTMLElement;
-    const firstName = () => firstCellText(table.querySelector('#sortable-body md-table-row'));
+    const teamCell = teamLabel.closest('awc-table-cell') as HTMLElement;
+    const firstName = () => firstCellText(table.querySelector('#sortable-body awc-table-row'));
 
     await step('Sortable column starts unsorted (aria-sort="none")', async () => {
       await waitFor(() => expect(teamCell.getAttribute('aria-sort')).toBe('none'));
@@ -351,7 +351,7 @@ export const Sortable: Story = {
 
     await step('setSort() drives the sort programmatically (name asc)', async () => {
       const nameLabel = await whenHydrated(
-        table.querySelector('md-table-sort-label[column="name"]') as HTMLElement,
+        table.querySelector('awc-table-sort-label[column="name"]') as HTMLElement,
       );
       let detail: { column: string; order: string } | undefined;
       table.addEventListener(
@@ -385,72 +385,72 @@ export const Selectable: Story = {
     docs: {
       description: {
         story:
-          'Set `selection="multiple"` and listen to `mdSelectionChange` on `<md-table>`. The toolbar can use `auto-bind` to follow the selection automatically and switch to "selection mode" UI.',
+          'Set `selection="multiple"` and listen to `mdSelectionChange` on `<awc-table>`. The toolbar can use `auto-bind` to follow the selection automatically and switch to "selection mode" UI.',
       },
     },
   },
   render: (_args, { globals }) => html`
-    <md-table-container>
-      <md-table-toolbar
+    <awc-table-container>
+      <awc-table-toolbar
         slot="top"
         headline="${t(globals.locale, 'table.employees')}"
         supporting-text="${t(globals.locale, 'table.manageTeam')}"
         auto-bind
       >
-        <md-icon-button slot="actions" icon="filter_list" aria-label="Filter"></md-icon-button>
-        <md-icon-button slot="actions" icon="more_vert" aria-label="More"></md-icon-button>
+        <awc-icon-button slot="actions" icon="filter_list" aria-label="Filter"></awc-icon-button>
+        <awc-icon-button slot="actions" icon="more_vert" aria-label="More"></awc-icon-button>
 
-        <md-icon-button slot="selection-actions" icon="delete" aria-label="Delete"></md-icon-button>
-        <md-icon-button slot="selection-actions" icon="archive" aria-label="Archive"></md-icon-button>
-      </md-table-toolbar>
+        <awc-icon-button slot="selection-actions" icon="delete" aria-label="Delete"></awc-icon-button>
+        <awc-icon-button slot="selection-actions" icon="archive" aria-label="Archive"></awc-icon-button>
+      </awc-table-toolbar>
 
-      <md-table
+      <awc-table
         selection="multiple"
         label="Employees"
         column-template="auto 1.5fr 1fr 1fr auto"
       >
-        <md-table-head>
-          <md-table-row>
-            <md-table-cell head padding="checkbox">
-              <md-checkbox
+        <awc-table-head>
+          <awc-table-row>
+            <awc-table-cell head padding="checkbox">
+              <awc-checkbox
                 id="select-all"
                 aria-label="Select all"
                 @mdChange=${(e: CustomEvent) => {
-                  const tbl = (e.target as HTMLElement).closest('md-table-container')?.querySelector('md-table') as any;
+                  const tbl = (e.target as HTMLElement).closest('awc-table-container')?.querySelector('awc-table') as any;
                   void tbl?.toggleSelectAll();
                 }}
-              ></md-checkbox>
-            </md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.name')}</md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.role')}</md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.team')}</md-table-cell>
-            <md-table-cell head numeric>${t(globals.locale, 'table.salary')}</md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body>
+              ></awc-checkbox>
+            </awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.name')}</awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.role')}</awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.team')}</awc-table-cell>
+            <awc-table-cell head numeric>${t(globals.locale, 'table.salary')}</awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body>
           ${PEOPLE.slice(0, 6).map(
             (p) => html`
-              <md-table-row value=${p.id}>
-                <md-table-cell padding="checkbox">
-                  <md-checkbox
+              <awc-table-row value=${p.id}>
+                <awc-table-cell padding="checkbox">
+                  <awc-checkbox
                     aria-label=${`Select ${p.name}`}
                     @mdChange=${(e: CustomEvent) => {
                       const checked = (e.detail as { checked: boolean }).checked;
-                      const row = (e.target as HTMLElement).closest('md-table-row') as any;
+                      const row = (e.target as HTMLElement).closest('awc-table-row') as any;
                       if (row) row.selected = checked;
                     }}
-                  ></md-checkbox>
-                </md-table-cell>
-                <md-table-cell>${p.name}</md-table-cell>
-                <md-table-cell>${p.role}</md-table-cell>
-                <md-table-cell>${p.team}</md-table-cell>
-                <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-              </md-table-row>
+                  ></awc-checkbox>
+                </awc-table-cell>
+                <awc-table-cell>${p.name}</awc-table-cell>
+                <awc-table-cell>${p.role}</awc-table-cell>
+                <awc-table-cell>${p.team}</awc-table-cell>
+                <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+              </awc-table-row>
             `,
           )}
-        </md-table-body>
-      </md-table>
-    </md-table-container>
+        </awc-table-body>
+      </awc-table>
+    </awc-table-container>
   `,
   /** A row checkbox selects its row and the table tallies it; the header box
    *  drives select-all — every assertion reads the emitted mdSelectionChange
@@ -459,10 +459,10 @@ export const Selectable: Story = {
     const table = await getTable(canvasElement);
     const rows = bodyRows(table);
     const headCb = await whenHydrated(
-      table.querySelector('md-table-head md-checkbox') as HTMLElement,
+      table.querySelector('awc-table-head awc-checkbox') as HTMLElement,
     );
     const numSelected = () =>
-      table.querySelectorAll('md-table-body md-table-row[aria-selected="true"]').length;
+      table.querySelectorAll('awc-table-body awc-table-row[aria-selected="true"]').length;
 
     await step('Selection is on, nothing selected yet', async () => {
       await waitFor(() =>
@@ -475,7 +475,7 @@ export const Selectable: Story = {
     await step('Checking a row selects it → count 1, header box goes mixed', async () => {
       const targetRow = rows[2]; // Grace Hopper
       rowValue = targetRow.getAttribute('value') || '';
-      const cb = await whenHydrated(targetRow.querySelector('md-checkbox') as HTMLElement);
+      const cb = await whenHydrated(targetRow.querySelector('awc-checkbox') as HTMLElement);
       let detail: MdSelectionDetail | undefined;
       table.addEventListener(
         'mdSelectionChange',
@@ -557,7 +557,7 @@ export const Selectable: Story = {
 
     await step('In single mode selecting another row deselects the previous one', async () => {
       const targetRow = rows[4];
-      const cb = await whenHydrated(targetRow.querySelector('md-checkbox') as HTMLElement);
+      const cb = await whenHydrated(targetRow.querySelector('awc-checkbox') as HTMLElement);
       let detail: MdSelectionDetail | undefined;
       table.addEventListener(
         'mdSelectionChange',
@@ -591,7 +591,7 @@ export const Pagination: Story = {
 
     // Paginate by showing only the current page's rows (never rebuild them).
     const renderPage = () => {
-      const rows = Array.from(document.querySelectorAll('#pag-body md-table-row')) as HTMLElement[];
+      const rows = Array.from(document.querySelectorAll('#pag-body awc-table-row')) as HTMLElement[];
       const start = page * rowsPerPage;
       const end = start + rowsPerPage;
       rows.forEach((r, i) => {
@@ -612,37 +612,37 @@ export const Pagination: Story = {
            can ever flash — macOS auto-hides overlay bars, which otherwise
            reads as "a scrollbar appears then disappears" whenever the page
            grows past the viewport. -->
-      <md-table-container max-height="265px">
-        <md-table
+      <awc-table-container max-height="265px">
+        <awc-table
           id="pag-table"
           frozen-header
           label="Employees"
           row-count="10"
           column-template="1.5fr 1fr 1fr auto"
         >
-          <md-table-head>
-            <md-table-row>
-              <md-table-cell head>${t(globals.locale, 'table.name')}</md-table-cell>
-              <md-table-cell head>${t(globals.locale, 'table.role')}</md-table-cell>
-              <md-table-cell head>${t(globals.locale, 'table.team')}</md-table-cell>
-              <md-table-cell head numeric>${t(globals.locale, 'table.salary')}</md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body id="pag-body">
+          <awc-table-head>
+            <awc-table-row>
+              <awc-table-cell head>${t(globals.locale, 'table.name')}</awc-table-cell>
+              <awc-table-cell head>${t(globals.locale, 'table.role')}</awc-table-cell>
+              <awc-table-cell head>${t(globals.locale, 'table.team')}</awc-table-cell>
+              <awc-table-cell head numeric>${t(globals.locale, 'table.salary')}</awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body id="pag-body">
             ${PEOPLE.map(
               (p) => html`
-                <md-table-row>
-                  <md-table-cell>${p.name}</md-table-cell>
-                  <md-table-cell>${p.role}</md-table-cell>
-                  <md-table-cell>${p.team}</md-table-cell>
-                  <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-                </md-table-row>
+                <awc-table-row>
+                  <awc-table-cell>${p.name}</awc-table-cell>
+                  <awc-table-cell>${p.role}</awc-table-cell>
+                  <awc-table-cell>${p.team}</awc-table-cell>
+                  <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+                </awc-table-row>
               `,
             )}
-          </md-table-body>
-        </md-table>
+          </awc-table-body>
+        </awc-table>
 
-        <md-table-pagination
+        <awc-table-pagination
           slot="bottom"
           count=${PEOPLE.length}
           rows-per-page="5"
@@ -657,8 +657,8 @@ export const Pagination: Story = {
             page = 0;
             renderPage();
           }}
-        ></md-table-pagination>
-      </md-table-container>
+        ></awc-table-pagination>
+      </awc-table-container>
     `;
   },
   /** The Next control turns the page: the visible row slice, the range label,
@@ -666,7 +666,7 @@ export const Pagination: Story = {
   play: async ({ canvasElement, step }) => {
     const table = await getTable(canvasElement);
     const pag = await whenHydrated(
-      canvasElement.querySelector('md-table-pagination') as HTMLElement,
+      canvasElement.querySelector('awc-table-pagination') as HTMLElement,
     );
     const label = () => (pag.shadowRoot!.querySelector('[part="display"]')?.textContent || '').trim();
     const firstVisibleName = () => firstCellText(visibleRows(table)[0]);
@@ -714,56 +714,56 @@ export const Pagination: Story = {
 export const DensityCompact: Story = {
   name: 'Density: compact',
   render: (_args, { globals }) => html`
-    <md-table-container>
-      <md-table label="Compact" density="compact" column-template="1fr 1fr 1fr">
-        <md-table-head>
-          <md-table-row>
-            <md-table-cell head>${t(globals.locale, 'table.sym')}</md-table-cell>
-            <md-table-cell head numeric>${t(globals.locale, 'table.bid')}</md-table-cell>
-            <md-table-cell head numeric>${t(globals.locale, 'table.ask')}</md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body>
+    <awc-table-container>
+      <awc-table label="Compact" density="compact" column-template="1fr 1fr 1fr">
+        <awc-table-head>
+          <awc-table-row>
+            <awc-table-cell head>${t(globals.locale, 'table.sym')}</awc-table-cell>
+            <awc-table-cell head numeric>${t(globals.locale, 'table.bid')}</awc-table-cell>
+            <awc-table-cell head numeric>${t(globals.locale, 'table.ask')}</awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body>
           ${['BTC', 'ETH', 'SOL', 'ADA', 'MATIC', 'DOT', 'XRP', 'LINK'].map(
             (s) => html`
-              <md-table-row>
-                <md-table-cell>${s}</md-table-cell>
-                <md-table-cell numeric>${(Math.random() * 1000).toFixed(2)}</md-table-cell>
-                <md-table-cell numeric>${(Math.random() * 1000).toFixed(2)}</md-table-cell>
-              </md-table-row>
+              <awc-table-row>
+                <awc-table-cell>${s}</awc-table-cell>
+                <awc-table-cell numeric>${(Math.random() * 1000).toFixed(2)}</awc-table-cell>
+                <awc-table-cell numeric>${(Math.random() * 1000).toFixed(2)}</awc-table-cell>
+              </awc-table-row>
             `,
           )}
-        </md-table-body>
-      </md-table>
-    </md-table-container>
+        </awc-table-body>
+      </awc-table>
+    </awc-table-container>
   `,
 };
 
 export const DensityComfortable: Story = {
   name: 'Density: comfortable',
   render: (_args, { globals }) => html`
-    <md-table-container>
-      <md-table label="Comfortable" density="comfortable" column-template="1.5fr 1fr 1fr">
-        <md-table-head>
-          <md-table-row>
-            <md-table-cell head>${t(globals.locale, 'table.name')}</md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.role')}</md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.team')}</md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body>
+    <awc-table-container>
+      <awc-table label="Comfortable" density="comfortable" column-template="1.5fr 1fr 1fr">
+        <awc-table-head>
+          <awc-table-row>
+            <awc-table-cell head>${t(globals.locale, 'table.name')}</awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.role')}</awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.team')}</awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body>
           ${PEOPLE.slice(0, 4).map(
             (p) => html`
-              <md-table-row>
-                <md-table-cell>${p.name}</md-table-cell>
-                <md-table-cell>${p.role}</md-table-cell>
-                <md-table-cell>${p.team}</md-table-cell>
-              </md-table-row>
+              <awc-table-row>
+                <awc-table-cell>${p.name}</awc-table-cell>
+                <awc-table-cell>${p.role}</awc-table-cell>
+                <awc-table-cell>${p.team}</awc-table-cell>
+              </awc-table-row>
             `,
           )}
-        </md-table-body>
-      </md-table>
-    </md-table-container>
+        </awc-table-body>
+      </awc-table>
+    </awc-table-container>
   `,
 };
 
@@ -786,12 +786,12 @@ export const ExpressiveMotion: Story = {
     const applySort = (column: string, order: string) => {
       const body = document.getElementById('em-body');
       if (!body) return;
-      const rows = Array.from(body.querySelectorAll('md-table-row')) as HTMLElement[];
+      const rows = Array.from(body.querySelectorAll('awc-table-row')) as HTMLElement[];
       rows.sort((a, b) => {
         if (order === 'none' || !column) return Number(a.dataset.idx) - Number(b.dataset.idx);
         const idx = EM_COL_IDX[column];
-        const av = (a.querySelectorAll('md-table-cell')[idx]?.textContent || '').trim();
-        const bv = (b.querySelectorAll('md-table-cell')[idx]?.textContent || '').trim();
+        const av = (a.querySelectorAll('awc-table-cell')[idx]?.textContent || '').trim();
+        const bv = (b.querySelectorAll('awc-table-cell')[idx]?.textContent || '').trim();
         const cmp =
           column === 'salary'
             ? parseFloat(av.replace(/[^0-9.-]/g, '')) - parseFloat(bv.replace(/[^0-9.-]/g, ''))
@@ -801,71 +801,71 @@ export const ExpressiveMotion: Story = {
       rows.forEach((r) => body.appendChild(r));
     };
     return html`
-    <md-table-container>
-      <md-table-toolbar slot="top" headline="${t(globals.locale, 'table.motionDemo')}" auto-bind>
-        <md-icon-button slot="actions" icon="info" aria-label="Info"></md-icon-button>
-        <md-icon-button slot="selection-actions" icon="delete" aria-label="Delete"></md-icon-button>
-      </md-table-toolbar>
+    <awc-table-container>
+      <awc-table-toolbar slot="top" headline="${t(globals.locale, 'table.motionDemo')}" auto-bind>
+        <awc-icon-button slot="actions" icon="info" aria-label="Info"></awc-icon-button>
+        <awc-icon-button slot="selection-actions" icon="delete" aria-label="Delete"></awc-icon-button>
+      </awc-table-toolbar>
 
-      <md-table
+      <awc-table
         selection="multiple"
         column-template="auto 1.5fr 1fr 1fr auto"
         @mdSortChange=${(e: CustomEvent<{ column: string; order: string }>) =>
           applySort(e.detail.column, e.detail.order)}
       >
-        <md-table-head>
-          <md-table-row>
-            <md-table-cell head padding="checkbox">
-              <md-checkbox
+        <awc-table-head>
+          <awc-table-row>
+            <awc-table-cell head padding="checkbox">
+              <awc-checkbox
                 aria-label="Select all"
                 @mdChange=${(e: CustomEvent) => {
-                  const t = (e.target as HTMLElement).closest('md-table-container')?.querySelector('md-table') as any;
+                  const t = (e.target as HTMLElement).closest('awc-table-container')?.querySelector('awc-table') as any;
                   void t?.toggleSelectAll();
                 }}
-              ></md-checkbox>
-            </md-table-cell>
-            <md-table-cell head>
-              <md-table-sort-label column="name">${t(globals.locale, 'table.name')}</md-table-sort-label>
-            </md-table-cell>
-            <md-table-cell head>
-              <md-table-sort-label column="team">${t(globals.locale, 'table.team')}</md-table-sort-label>
-            </md-table-cell>
-            <md-table-cell head numeric>
-              <md-table-sort-label column="salary">${t(globals.locale, 'table.salary')}</md-table-sort-label>
-            </md-table-cell>
-            <md-table-cell head><span style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;">Row details</span></md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body id="em-body">
+              ></awc-checkbox>
+            </awc-table-cell>
+            <awc-table-cell head>
+              <awc-table-sort-label column="name">${t(globals.locale, 'table.name')}</awc-table-sort-label>
+            </awc-table-cell>
+            <awc-table-cell head>
+              <awc-table-sort-label column="team">${t(globals.locale, 'table.team')}</awc-table-sort-label>
+            </awc-table-cell>
+            <awc-table-cell head numeric>
+              <awc-table-sort-label column="salary">${t(globals.locale, 'table.salary')}</awc-table-sort-label>
+            </awc-table-cell>
+            <awc-table-cell head><span style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;">Row details</span></awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body id="em-body">
           ${PEOPLE.slice(0, 5).map(
             (p, i) => html`
-              <md-table-row expandable value=${p.id} data-idx=${i}>
-                <md-table-cell padding="checkbox">
-                  <md-checkbox
+              <awc-table-row expandable value=${p.id} data-idx=${i}>
+                <awc-table-cell padding="checkbox">
+                  <awc-checkbox
                     aria-label=${`Select ${p.name}`}
                     @mdChange=${(e: CustomEvent) => {
                       const checked = (e.detail as { checked: boolean }).checked;
-                      const row = (e.target as HTMLElement).closest('md-table-row') as any;
+                      const row = (e.target as HTMLElement).closest('awc-table-row') as any;
                       if (row) row.selected = checked;
                     }}
-                  ></md-checkbox>
-                </md-table-cell>
-                <md-table-cell>${p.name}</md-table-cell>
-                <md-table-cell>${p.team}</md-table-cell>
-                <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-                <md-table-cell align="center">
-                  <md-table-expand-toggle button-label="Expand details for ${p.name}"></md-table-expand-toggle>
-                </md-table-cell>
+                  ></awc-checkbox>
+                </awc-table-cell>
+                <awc-table-cell>${p.name}</awc-table-cell>
+                <awc-table-cell>${p.team}</awc-table-cell>
+                <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+                <awc-table-cell align="center">
+                  <awc-table-expand-toggle button-label="Expand details for ${p.name}"></awc-table-expand-toggle>
+                </awc-table-cell>
                 <div slot="expanded">
                   <strong>${p.name}</strong> joined on ${p.joined} as ${p.role} in the
                   <em>${p.team}</em> team.
                 </div>
-              </md-table-row>
+              </awc-table-row>
             `,
           )}
-        </md-table-body>
-      </md-table>
-    </md-table-container>
+        </awc-table-body>
+      </awc-table>
+    </awc-table-container>
   `;
   },
 };
@@ -885,30 +885,30 @@ export const HorizontalScroll: Story = {
   render: (_args, { globals }) => html`
     <div style="width: 760px; max-width: 100%; min-width: 240px; resize: horizontal; overflow: hidden;
                 border: 1px dashed var(--md-sys-color-outline-variant); padding: 8px;">
-      <md-table-container variant="outlined">
-        <md-table label="Wide" min-width="560px" column-template="1.5fr 1fr 1fr auto">
-          <md-table-head>
-            <md-table-row>
-              <md-table-cell head>${t(globals.locale, 'table.name')}</md-table-cell>
-              <md-table-cell head>${t(globals.locale, 'table.role')}</md-table-cell>
-              <md-table-cell head>${t(globals.locale, 'table.team')}</md-table-cell>
-              <md-table-cell head numeric>${t(globals.locale, 'table.salary')}</md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body>
+      <awc-table-container variant="outlined">
+        <awc-table label="Wide" min-width="560px" column-template="1.5fr 1fr 1fr auto">
+          <awc-table-head>
+            <awc-table-row>
+              <awc-table-cell head>${t(globals.locale, 'table.name')}</awc-table-cell>
+              <awc-table-cell head>${t(globals.locale, 'table.role')}</awc-table-cell>
+              <awc-table-cell head>${t(globals.locale, 'table.team')}</awc-table-cell>
+              <awc-table-cell head numeric>${t(globals.locale, 'table.salary')}</awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body>
             ${PEOPLE.slice(0, 5).map(
               (p) => html`
-                <md-table-row>
-                  <md-table-cell>${p.name}</md-table-cell>
-                  <md-table-cell>${p.role}</md-table-cell>
-                  <md-table-cell>${p.team}</md-table-cell>
-                  <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-                </md-table-row>
+                <awc-table-row>
+                  <awc-table-cell>${p.name}</awc-table-cell>
+                  <awc-table-cell>${p.role}</awc-table-cell>
+                  <awc-table-cell>${p.team}</awc-table-cell>
+                  <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+                </awc-table-row>
               `,
             )}
-          </md-table-body>
-        </md-table>
-      </md-table-container>
+          </awc-table-body>
+        </awc-table>
+      </awc-table-container>
       <p style="font-size: 12px; color: var(--md-sys-color-on-surface-variant, #49454F); margin-top: 8px;">
         ↔ Drag the corner below 560px — the table keeps its width and scrolls horizontally.
       </p>
@@ -953,33 +953,33 @@ export const ScrollbarModes: Story = {
             >
               <code>scrollbar="${mode}"</code> — ${blurb}
             </p>
-            <md-table-container max-height="212px">
-              <md-table
+            <awc-table-container max-height="212px">
+              <awc-table
                 frozen-header
                 scrollbar=${mode}
                 label="Employees (${mode} scrollbar)"
                 column-template="1.5fr 1fr auto"
               >
-                <md-table-head>
-                  <md-table-row>
-                    <md-table-cell head>${t(globals.locale, 'table.name')}</md-table-cell>
-                    <md-table-cell head>${t(globals.locale, 'table.team')}</md-table-cell>
-                    <md-table-cell head numeric>${t(globals.locale, 'table.salary')}</md-table-cell>
-                  </md-table-row>
-                </md-table-head>
-                <md-table-body>
+                <awc-table-head>
+                  <awc-table-row>
+                    <awc-table-cell head>${t(globals.locale, 'table.name')}</awc-table-cell>
+                    <awc-table-cell head>${t(globals.locale, 'table.team')}</awc-table-cell>
+                    <awc-table-cell head numeric>${t(globals.locale, 'table.salary')}</awc-table-cell>
+                  </awc-table-row>
+                </awc-table-head>
+                <awc-table-body>
                   ${PEOPLE.map(
                     (p) => html`
-                      <md-table-row>
-                        <md-table-cell>${p.name}</md-table-cell>
-                        <md-table-cell>${p.team}</md-table-cell>
-                        <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-                      </md-table-row>
+                      <awc-table-row>
+                        <awc-table-cell>${p.name}</awc-table-cell>
+                        <awc-table-cell>${p.team}</awc-table-cell>
+                        <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+                      </awc-table-row>
                     `,
                   )}
-                </md-table-body>
-              </md-table>
-            </md-table-container>
+                </awc-table-body>
+              </awc-table>
+            </awc-table-container>
           </div>
         `,
       )}
@@ -989,30 +989,30 @@ export const ScrollbarModes: Story = {
 
 export const StickyHeader: Story = {
   render: (_args, { globals }) => html`
-    <md-table-container max-height="320px" style="inline-size: 720px; max-inline-size: 100%;">
-      <md-table frozen-header label="Many rows" column-template="1.5fr 1fr 1fr auto">
-        <md-table-head>
-          <md-table-row>
-            <md-table-cell head>${t(globals.locale, 'table.name')}</md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.role')}</md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.team')}</md-table-cell>
-            <md-table-cell head numeric>${t(globals.locale, 'table.salary')}</md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body>
+    <awc-table-container max-height="320px" style="inline-size: 720px; max-inline-size: 100%;">
+      <awc-table frozen-header label="Many rows" column-template="1.5fr 1fr 1fr auto">
+        <awc-table-head>
+          <awc-table-row>
+            <awc-table-cell head>${t(globals.locale, 'table.name')}</awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.role')}</awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.team')}</awc-table-cell>
+            <awc-table-cell head numeric>${t(globals.locale, 'table.salary')}</awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body>
           ${[...PEOPLE, ...PEOPLE, ...PEOPLE].map(
             (p, i) => html`
-              <md-table-row>
-                <md-table-cell>${i + 1}. ${p.name}</md-table-cell>
-                <md-table-cell>${p.role}</md-table-cell>
-                <md-table-cell>${p.team}</md-table-cell>
-                <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-              </md-table-row>
+              <awc-table-row>
+                <awc-table-cell>${i + 1}. ${p.name}</awc-table-cell>
+                <awc-table-cell>${p.role}</awc-table-cell>
+                <awc-table-cell>${p.team}</awc-table-cell>
+                <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+              </awc-table-row>
             `,
           )}
-        </md-table-body>
-      </md-table>
-    </md-table-container>
+        </awc-table-body>
+      </awc-table>
+    </awc-table-container>
   `,
 };
 
@@ -1024,53 +1024,53 @@ export const StickyColumn: Story = {
     docs: {
       description: {
         story:
-          'Use `sticky="start"` (or `sticky="end"`) on `<md-table-cell>` to pin columns. With SEVERAL pinned on one side, `pin-mode` picks the scroll behavior: `stack` (default) lets later pinned columns slide OVER earlier ones — a deck-of-cards effect with one visible; `static` gives each a cumulative inset so ALL stay visible side-by-side (spreadsheet-style). Toggle live below.',
+          'Use `sticky="start"` (or `sticky="end"`) on `<awc-table-cell>` to pin columns. With SEVERAL pinned on one side, `pin-mode` picks the scroll behavior: `stack` (default) lets later pinned columns slide OVER earlier ones — a deck-of-cards effect with one visible; `static` gives each a cumulative inset so ALL stay visible side-by-side (spreadsheet-style). Toggle live below.',
       },
     },
   },
   render: (_args, { globals }) => html`
     <div role="group" aria-label="Pin mode" style="display: flex; gap: 8px; margin-bottom: 12px;">
       ${(['stack', 'static'] as const).map(
-        (m) => html`<md-button
+        (m) => html`<awc-button
           variant="tonal"
           @click=${() => document.getElementById('stickycol-table')?.setAttribute('pin-mode', m)}
-          >pin-mode="${m}"</md-button
+          >pin-mode="${m}"</awc-button
         >`,
       )}
     </div>
-    <md-table-container max-height="360px" style="inline-size: 600px; max-inline-size: 100%;">
-      <md-table id="stickycol-table" frozen-header column-template="170px 150px 200px 200px 200px 200px">
-        <md-table-head>
-          <md-table-row>
-            <md-table-cell head sticky="start">${t(globals.locale, 'table.name')}</md-table-cell>
-            <md-table-cell head sticky="start">${t(globals.locale, 'table.team')}</md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.role')}</md-table-cell>
-            <md-table-cell head numeric>${t(globals.locale, 'table.salary')}</md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.joined')}</md-table-cell>
-            <md-table-cell head sticky="end">${t(globals.locale, 'table.actions')}</md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body>
+    <awc-table-container max-height="360px" style="inline-size: 600px; max-inline-size: 100%;">
+      <awc-table id="stickycol-table" frozen-header column-template="170px 150px 200px 200px 200px 200px">
+        <awc-table-head>
+          <awc-table-row>
+            <awc-table-cell head sticky="start">${t(globals.locale, 'table.name')}</awc-table-cell>
+            <awc-table-cell head sticky="start">${t(globals.locale, 'table.team')}</awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.role')}</awc-table-cell>
+            <awc-table-cell head numeric>${t(globals.locale, 'table.salary')}</awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.joined')}</awc-table-cell>
+            <awc-table-cell head sticky="end">${t(globals.locale, 'table.actions')}</awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body>
           ${PEOPLE.map(
             (p) => html`
-              <md-table-row>
+              <awc-table-row>
                 <!-- Row header (WAI two-headers pattern): the sticky Name
                      cell identifies its row for AT in both directions. -->
-                <md-table-cell head scope="row" sticky="start">${p.name}</md-table-cell>
-                <md-table-cell sticky="start">${p.team}</md-table-cell>
-                <md-table-cell>${p.role}</md-table-cell>
-                <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-                <md-table-cell>${p.joined}</md-table-cell>
-                <md-table-cell sticky="end">
-                  <md-icon-button icon="edit" size="xs" aria-label="Edit"></md-icon-button>
-                  <md-icon-button icon="delete" size="xs" aria-label="Delete"></md-icon-button>
-                </md-table-cell>
-              </md-table-row>
+                <awc-table-cell head scope="row" sticky="start">${p.name}</awc-table-cell>
+                <awc-table-cell sticky="start">${p.team}</awc-table-cell>
+                <awc-table-cell>${p.role}</awc-table-cell>
+                <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+                <awc-table-cell>${p.joined}</awc-table-cell>
+                <awc-table-cell sticky="end">
+                  <awc-icon-button icon="edit" size="xs" aria-label="Edit"></awc-icon-button>
+                  <awc-icon-button icon="delete" size="xs" aria-label="Delete"></awc-icon-button>
+                </awc-table-cell>
+              </awc-table-row>
             `,
           )}
-        </md-table-body>
-      </md-table>
-    </md-table-container>
+        </awc-table-body>
+      </awc-table>
+    </awc-table-container>
   `,
   /** `pin-mode="static"` stamps cumulative sticky offsets on the pinned columns,
    *  and the frozen body is keyboard-scrollable (ArrowRight / Ctrl+End/Home) —
@@ -1078,12 +1078,12 @@ export const StickyColumn: Story = {
   play: async ({ canvasElement, step }) => {
     const table = await getTable(canvasElement);
     const staticBtn = await whenHydrated(
-      (Array.from(canvasElement.querySelectorAll('md-button')) as HTMLElement[]).find((b) =>
+      (Array.from(canvasElement.querySelectorAll('awc-button')) as HTMLElement[]).find((b) =>
         (b.textContent || '').includes('static'),
       ) as HTMLElement,
     );
     // Team is the 2nd sticky="start" body cell (Name is the 1st).
-    const teamCell = () => bodyRows(table)[0].querySelectorAll('md-table-cell')[1] as HTMLElement;
+    const teamCell = () => bodyRows(table)[0].querySelectorAll('awc-table-cell')[1] as HTMLElement;
 
     await step('pin-mode="static" stamps a cumulative sticky offset', async () => {
       // In the default stack mode the cumulative-offset var is never set.
@@ -1135,28 +1135,28 @@ export const Loading: Story = {
     const body = (mode: string) => html`
       <div style="flex: 1 1 340px;">
         <div style=${labelStyle}>loading-mode="${mode}"</div>
-        <md-table-container>
-          <md-table loading loading-mode=${mode} column-template="1.5fr 1fr auto">
-            <md-table-head>
-              <md-table-row>
-                <md-table-cell head>${t(globals.locale, 'table.name')}</md-table-cell>
-                <md-table-cell head>${t(globals.locale, 'table.role')}</md-table-cell>
-                <md-table-cell head numeric>${t(globals.locale, 'table.salary')}</md-table-cell>
-              </md-table-row>
-            </md-table-head>
-            <md-table-body>
+        <awc-table-container>
+          <awc-table loading loading-mode=${mode} column-template="1.5fr 1fr auto">
+            <awc-table-head>
+              <awc-table-row>
+                <awc-table-cell head>${t(globals.locale, 'table.name')}</awc-table-cell>
+                <awc-table-cell head>${t(globals.locale, 'table.role')}</awc-table-cell>
+                <awc-table-cell head numeric>${t(globals.locale, 'table.salary')}</awc-table-cell>
+              </awc-table-row>
+            </awc-table-head>
+            <awc-table-body>
               ${PEOPLE.slice(0, 4).map(
                 (p) => html`
-                  <md-table-row>
-                    <md-table-cell>${p.name}</md-table-cell>
-                    <md-table-cell>${p.role}</md-table-cell>
-                    <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-                  </md-table-row>
+                  <awc-table-row>
+                    <awc-table-cell>${p.name}</awc-table-cell>
+                    <awc-table-cell>${p.role}</awc-table-cell>
+                    <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+                  </awc-table-row>
                 `,
               )}
-            </md-table-body>
-          </md-table>
-        </md-table-container>
+            </awc-table-body>
+          </awc-table>
+        </awc-table-container>
       </div>
     `;
     return html`<div style="display: flex; gap: 32px; flex-wrap: wrap;">${body('overlay')}${body('skeleton')}</div>`;
@@ -1199,7 +1199,7 @@ export const ServerPagination: Story = {
       if (!tbl || !body) return;
       // No rows yet → skeleton (nothing to keep on screen); already populated →
       // indeterminate overlay over the current rows while the next page loads.
-      const hasRows = body.querySelector('md-table-row') != null;
+      const hasRows = body.querySelector('awc-table-row') != null;
       tbl.loadingMode = hasRows ? 'overlay' : 'skeleton';
       tbl.loading = true;
       clearTimeout(timer);
@@ -1228,11 +1228,11 @@ export const ServerPagination: Story = {
         body.innerHTML = slice
           .map(
             (r) =>
-              `<md-table-row><md-table-cell>${r.name}</md-table-cell><md-table-cell>${r.role}</md-table-cell><md-table-cell>${r.team}</md-table-cell><md-table-cell numeric>${fmtMoney(r.salary)}</md-table-cell></md-table-row>`,
+              `<awc-table-row><awc-table-cell>${r.name}</awc-table-cell><awc-table-cell>${r.role}</awc-table-cell><awc-table-cell>${r.team}</awc-table-cell><awc-table-cell numeric>${fmtMoney(r.salary)}</awc-table-cell></awc-table-row>`,
           )
           .join('');
         const waitHydrated = (tries = 0) => {
-          const first = body.querySelector('md-table-row');
+          const first = body.querySelector('awc-table-row');
           if ((first && first.getBoundingClientRect().height > 1) || tries > 30) play();
           else requestAnimationFrame(() => waitHydrated(tries + 1));
         };
@@ -1243,9 +1243,9 @@ export const ServerPagination: Story = {
     requestAnimationFrame(fetchPage); // initial "fetch" (skeleton — no data yet)
     return html`
       <div style="max-width: 820px;">
-        <md-table-container>
-          <md-table-toolbar slot="top" headline="${t(globals.locale, 'table.employees')}" supporting-text="${t(globals.locale, 'table.serverPaginated')}"></md-table-toolbar>
-          <md-table
+        <awc-table-container>
+          <awc-table-toolbar slot="top" headline="${t(globals.locale, 'table.employees')}" supporting-text="${t(globals.locale, 'table.serverPaginated')}"></awc-table-toolbar>
+          <awc-table
             id="srv-table"
             label="Employees"
             loading
@@ -1256,22 +1256,22 @@ export const ServerPagination: Story = {
               sortBy = e.detail.column;
               sortOrder = e.detail.order;
               page = 0; // server sort resets to the first page
-              const pag = document.querySelector('md-table-pagination') as (HTMLElement & { page: number }) | null;
+              const pag = document.querySelector('awc-table-pagination') as (HTMLElement & { page: number }) | null;
               if (pag) pag.page = 0;
               fetchPage();
             }}
           >
-            <md-table-head>
-              <md-table-row>
-                <md-table-cell head><md-table-sort-label column="name">${t(globals.locale, 'table.name')}</md-table-sort-label></md-table-cell>
-                <md-table-cell head><md-table-sort-label column="role">${t(globals.locale, 'table.role')}</md-table-sort-label></md-table-cell>
-                <md-table-cell head><md-table-sort-label column="team">${t(globals.locale, 'table.team')}</md-table-sort-label></md-table-cell>
-                <md-table-cell head numeric><md-table-sort-label column="salary">${t(globals.locale, 'table.salary')}</md-table-sort-label></md-table-cell>
-              </md-table-row>
-            </md-table-head>
-            <md-table-body id="srv-body"></md-table-body>
-          </md-table>
-          <md-table-pagination
+            <awc-table-head>
+              <awc-table-row>
+                <awc-table-cell head><awc-table-sort-label column="name">${t(globals.locale, 'table.name')}</awc-table-sort-label></awc-table-cell>
+                <awc-table-cell head><awc-table-sort-label column="role">${t(globals.locale, 'table.role')}</awc-table-sort-label></awc-table-cell>
+                <awc-table-cell head><awc-table-sort-label column="team">${t(globals.locale, 'table.team')}</awc-table-sort-label></awc-table-cell>
+                <awc-table-cell head numeric><awc-table-sort-label column="salary">${t(globals.locale, 'table.salary')}</awc-table-sort-label></awc-table-cell>
+              </awc-table-row>
+            </awc-table-head>
+            <awc-table-body id="srv-body"></awc-table-body>
+          </awc-table>
+          <awc-table-pagination
             slot="bottom"
             count=${TOTAL}
             rows-per-page="5"
@@ -1286,8 +1286,8 @@ export const ServerPagination: Story = {
               page = 0;
               fetchPage();
             }}
-          ></md-table-pagination>
-        </md-table-container>
+          ></awc-table-pagination>
+        </awc-table-container>
       </div>
     `;
   },
@@ -1304,13 +1304,13 @@ export const Empty: Story = {
   },
   render: (_args, { globals }) => {
     const head = html`
-      <md-table-head>
-        <md-table-row>
-          <md-table-cell head>${t(globals.locale, 'table.name')}</md-table-cell>
-          <md-table-cell head>${t(globals.locale, 'table.role')}</md-table-cell>
-          <md-table-cell head numeric>${t(globals.locale, 'table.salary')}</md-table-cell>
-        </md-table-row>
-      </md-table-head>
+      <awc-table-head>
+        <awc-table-row>
+          <awc-table-cell head>${t(globals.locale, 'table.name')}</awc-table-cell>
+          <awc-table-cell head>${t(globals.locale, 'table.role')}</awc-table-cell>
+          <awc-table-cell head numeric>${t(globals.locale, 'table.salary')}</awc-table-cell>
+        </awc-table-row>
+      </awc-table-head>
     `;
     const icon = (name: string, size = 48) => html`
       <span class="material-symbols-outlined" style="font-size: ${size}px; color: var(--md-sys-color-on-surface-variant);">${name}</span>
@@ -1319,57 +1319,57 @@ export const Empty: Story = {
       <div style="display: grid; gap: 32px; max-width: 900px;">
         <div>
           <div style=${labelStyle}>No results — with action (tall container, centered both axes)</div>
-          <md-table-container style="min-block-size: 340px;">
-            <md-table empty column-template="1fr 1fr auto">
+          <awc-table-container style="min-block-size: 340px;">
+            <awc-table empty column-template="1fr 1fr auto">
               ${head}
               <div slot="empty" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
                 ${icon('search_off')}
                 <p style="margin: 0; font: 500 16px Roboto, sans-serif;">${t(globals.locale, 'table.noEmployeesMatch')}</p>
                 <p style="margin: 0; color: var(--md-sys-color-on-surface-variant);">${t(globals.locale, 'table.tryAdjusting')}</p>
-                <md-button variant="filled">${t(globals.locale, 'table.clearFilters')}</md-button>
+                <awc-button variant="filled">${t(globals.locale, 'table.clearFilters')}</awc-button>
               </div>
-            </md-table>
-          </md-table-container>
+            </awc-table>
+          </awc-table-container>
         </div>
 
         <div>
           <div style=${labelStyle}>First-run empty — primary call to action</div>
-          <md-table-container style="min-block-size: 320px;">
-            <md-table empty column-template="1fr 1fr auto">
+          <awc-table-container style="min-block-size: 320px;">
+            <awc-table empty column-template="1fr 1fr auto">
               ${head}
               <div slot="empty" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
                 ${icon('group_add', 56)}
                 <p style="margin: 0; font: 500 16px Roboto, sans-serif;">${t(globals.locale, 'table.noEmployeesYet')}</p>
                 <p style="margin: 0; color: var(--md-sys-color-on-surface-variant);">${t(globals.locale, 'table.addFirstMember')}</p>
-                <md-button variant="filled">${t(globals.locale, 'table.addEmployee')}</md-button>
+                <awc-button variant="filled">${t(globals.locale, 'table.addEmployee')}</awc-button>
               </div>
-            </md-table>
-          </md-table-container>
+            </awc-table>
+          </awc-table-container>
         </div>
 
         <div>
           <div style=${labelStyle}>Error state — retry (tonal action)</div>
-          <md-table-container style="min-block-size: 300px;">
-            <md-table empty column-template="1fr 1fr auto">
+          <awc-table-container style="min-block-size: 300px;">
+            <awc-table empty column-template="1fr 1fr auto">
               ${head}
               <div slot="empty" style="display: flex; flex-direction: column; align-items: center; gap: 12px;">
                 ${icon('cloud_off')}
                 <p style="margin: 0; font: 500 16px Roboto, sans-serif;">${t(globals.locale, 'table.couldntLoad')}</p>
                 <p style="margin: 0; color: var(--md-sys-color-on-surface-variant);">${t(globals.locale, 'table.checkConnection')}</p>
-                <md-button variant="tonal">${t(globals.locale, 'table.retry')}</md-button>
+                <awc-button variant="tonal">${t(globals.locale, 'table.retry')}</awc-button>
               </div>
-            </md-table>
-          </md-table-container>
+            </awc-table>
+          </awc-table-container>
         </div>
 
         <div>
           <div style=${labelStyle}>Minimal — default text only (via empty-text style)</div>
-          <md-table-container style="min-block-size: 240px;">
-            <md-table empty column-template="1fr 1fr auto">
+          <awc-table-container style="min-block-size: 240px;">
+            <awc-table empty column-template="1fr 1fr auto">
               ${head}
               <div slot="empty" style="color: var(--md-sys-color-on-surface-variant);">${t(globals.locale, 'table.nothingToSee')}</div>
-            </md-table>
-          </md-table-container>
+            </awc-table>
+          </awc-table-container>
         </div>
       </div>
     `;
@@ -1396,40 +1396,40 @@ export const ExpandableRows: Story = {
     <div class="exp-toolbar">
       <span>${t(globals.locale, 'table.density')}</span>
       <!-- Compact toggle: flips the table's density prop. Row heights + cell
-           padding animate to the compact scale (see md-table density). -->
-      <md-chip
+           padding animate to the compact scale (see awc-table density). -->
+      <awc-chip
         variant="filter"
         @mdSelect=${(e: CustomEvent<{ selected: boolean }>) => {
           const t = document.getElementById('exp-table') as (HTMLElement & { density: string }) | null;
           if (t) t.density = e.detail.selected ? 'compact' : 'standard';
         }}
-        >${t(globals.locale, 'table.compact')}</md-chip
+        >${t(globals.locale, 'table.compact')}</awc-chip
       >
     </div>
-    <md-table-container>
-      <md-table id="exp-table" keep-height="false" column-template="auto 1.5fr 1fr 1fr auto">
-        <md-table-head>
-          <md-table-row>
-            <md-table-cell head padding="checkbox"><span style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;">Row details</span></md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.name')}</md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.role')}</md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.team')}</md-table-cell>
-            <md-table-cell head numeric>${t(globals.locale, 'table.salary')}</md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body>
+    <awc-table-container>
+      <awc-table id="exp-table" keep-height="false" column-template="auto 1.5fr 1fr 1fr auto">
+        <awc-table-head>
+          <awc-table-row>
+            <awc-table-cell head padding="checkbox"><span style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;">Row details</span></awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.name')}</awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.role')}</awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.team')}</awc-table-cell>
+            <awc-table-cell head numeric>${t(globals.locale, 'table.salary')}</awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body>
           ${PEOPLE.slice(0, 5).map(
             (p) => html`
-              <md-table-row expandable>
-                <md-table-cell padding="checkbox">
+              <awc-table-row expandable>
+                <awc-table-cell padding="checkbox">
                   <!-- The core expand caret: one standard size (xs), rotation,
                        toggle + aria-expanded wiring all built in. -->
-                  <md-table-expand-toggle button-label="Expand details for ${p.name}"></md-table-expand-toggle>
-                </md-table-cell>
-                <md-table-cell>${p.name}</md-table-cell>
-                <md-table-cell>${p.role}</md-table-cell>
-                <md-table-cell>${p.team}</md-table-cell>
-                <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
+                  <awc-table-expand-toggle button-label="Expand details for ${p.name}"></awc-table-expand-toggle>
+                </awc-table-cell>
+                <awc-table-cell>${p.name}</awc-table-cell>
+                <awc-table-cell>${p.role}</awc-table-cell>
+                <awc-table-cell>${p.team}</awc-table-cell>
+                <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
                 <div slot="expanded" style="display: grid; gap: 8px; grid-template-columns: 1fr 1fr;">
                   <div><strong>${t(globals.locale, 'table.joinedColon')}</strong> ${p.joined}</div>
                   <div><strong>${t(globals.locale, 'table.employeeIdColon')}</strong> ${p.id}</div>
@@ -1437,12 +1437,12 @@ export const ExpandableRows: Story = {
                     <strong>${t(globals.locale, 'table.bioColon')}</strong> ${p.name} is a ${p.role.toLowerCase()} working in the ${p.team} team.
                   </div>
                 </div>
-              </md-table-row>
+              </awc-table-row>
             `,
           )}
-        </md-table-body>
-      </md-table>
-    </md-table-container>
+        </awc-table-body>
+      </awc-table>
+    </awc-table-container>
   `,
   /** The caret toggles the row's detail zone: aria-expanded, the panel's
    *  hidden/inert state, and the mdRowExpandedChange payload all flip together. */
@@ -1450,9 +1450,9 @@ export const ExpandableRows: Story = {
     const table = await getTable(canvasElement);
     const firstRow = bodyRows(table)[0]; // Ada Lovelace — expandable
     const toggle = await whenHydrated(
-      firstRow.querySelector('md-table-expand-toggle') as HTMLElement,
+      firstRow.querySelector('awc-table-expand-toggle') as HTMLElement,
     );
-    const toggleBtn = () => toggle.shadowRoot!.querySelector('md-icon-button') as HTMLElement;
+    const toggleBtn = () => toggle.shadowRoot!.querySelector('awc-icon-button') as HTMLElement;
     const panel = () => firstRow.shadowRoot!.querySelector('[part="expanded"]') as HTMLElement;
 
     await step('Row starts collapsed — detail panel hidden + inert', async () => {
@@ -1510,45 +1510,45 @@ export const EditableCells: Story = {
   render: (_args, { globals }) => html`
     <style>
       /* Let the cell content wrapper fill the cell so full-width controls
-         (md-text-field is width:100%) actually stretch across it. */
-      .editable md-table-cell::part(content) {
+         (awc-text-field is width:100%) actually stretch across it. */
+      .editable awc-table-cell::part(content) {
         inline-size: 100%;
       }
     </style>
-    <md-table-container class="editable">
-      <md-table column-template="1fr 1fr 1fr">
-        <md-table-head>
-          <md-table-row>
-            <md-table-cell head>${t(globals.locale, 'table.field')}</md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.value')}</md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.notes')}</md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body>
-          <md-table-row>
-            <md-table-cell>${t(globals.locale, 'table.name')}</md-table-cell>
-            <md-table-cell><md-text-field variant="outlined" value="Ada Lovelace" aria-label="Name value"></md-text-field></md-table-cell>
-            <md-table-cell><md-text-field variant="outlined" value="VIP" aria-label="Name notes"></md-text-field></md-table-cell>
-          </md-table-row>
-          <md-table-row>
-            <md-table-cell>${t(globals.locale, 'table.role')}</md-table-cell>
-            <md-table-cell>
-              <md-select variant="outlined" value="lead" aria-label="Role value">
-                <md-select-option value="ic">${t(globals.locale, 'table.individualContributor')}</md-select-option>
-                <md-select-option value="lead">${t(globals.locale, 'table.lead')}</md-select-option>
-                <md-select-option value="manager">${t(globals.locale, 'table.manager')}</md-select-option>
-              </md-select>
-            </md-table-cell>
-            <md-table-cell><md-text-field variant="outlined" value="" aria-label="Role notes"></md-text-field></md-table-cell>
-          </md-table-row>
-          <md-table-row>
-            <md-table-cell>${t(globals.locale, 'table.active')}</md-table-cell>
-            <md-table-cell><md-switch checked aria-label="Active"></md-switch></md-table-cell>
-            <md-table-cell><md-text-field variant="outlined" value="" aria-label="Active notes"></md-text-field></md-table-cell>
-          </md-table-row>
-        </md-table-body>
-      </md-table>
-    </md-table-container>
+    <awc-table-container class="editable">
+      <awc-table column-template="1fr 1fr 1fr">
+        <awc-table-head>
+          <awc-table-row>
+            <awc-table-cell head>${t(globals.locale, 'table.field')}</awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.value')}</awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.notes')}</awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body>
+          <awc-table-row>
+            <awc-table-cell>${t(globals.locale, 'table.name')}</awc-table-cell>
+            <awc-table-cell><awc-text-field variant="outlined" value="Ada Lovelace" aria-label="Name value"></awc-text-field></awc-table-cell>
+            <awc-table-cell><awc-text-field variant="outlined" value="VIP" aria-label="Name notes"></awc-text-field></awc-table-cell>
+          </awc-table-row>
+          <awc-table-row>
+            <awc-table-cell>${t(globals.locale, 'table.role')}</awc-table-cell>
+            <awc-table-cell>
+              <awc-select variant="outlined" value="lead" aria-label="Role value">
+                <awc-select-option value="ic">${t(globals.locale, 'table.individualContributor')}</awc-select-option>
+                <awc-select-option value="lead">${t(globals.locale, 'table.lead')}</awc-select-option>
+                <awc-select-option value="manager">${t(globals.locale, 'table.manager')}</awc-select-option>
+              </awc-select>
+            </awc-table-cell>
+            <awc-table-cell><awc-text-field variant="outlined" value="" aria-label="Role notes"></awc-text-field></awc-table-cell>
+          </awc-table-row>
+          <awc-table-row>
+            <awc-table-cell>${t(globals.locale, 'table.active')}</awc-table-cell>
+            <awc-table-cell><awc-switch checked aria-label="Active"></awc-switch></awc-table-cell>
+            <awc-table-cell><awc-text-field variant="outlined" value="" aria-label="Active notes"></awc-text-field></awc-table-cell>
+          </awc-table-row>
+        </awc-table-body>
+      </awc-table>
+    </awc-table-container>
   `,
   /** Cells just host normal inputs. Editing the Name field commits a new value
    *  (the field's own value transitions and it emits mdInput/mdChange), and the
@@ -1557,7 +1557,7 @@ export const EditableCells: Story = {
     const table = await getTable(canvasElement);
     const rows = bodyRows(table);
     const nameField = (await whenHydrated(
-      rows[0].querySelector('md-text-field') as HTMLElement,
+      rows[0].querySelector('awc-text-field') as HTMLElement,
     )) as HTMLElement & { value: string };
     const input = () =>
       nameField.shadowRoot!.querySelector('[part="input"]') as HTMLInputElement;
@@ -1585,7 +1585,7 @@ export const EditableCells: Story = {
     });
 
     await step('The Active switch cell toggles + emits its own mdChange (guard: live-state read)', async () => {
-      const sw = await whenHydrated(rows[2].querySelector('md-switch') as HTMLElement);
+      const sw = await whenHydrated(rows[2].querySelector('awc-switch') as HTMLElement);
       const before = sw.getAttribute('aria-checked'); // whatever it currently renders
       let detail: { selected: boolean } | undefined;
       sw.addEventListener('mdChange', (e) => (detail = (e as CustomEvent).detail), { once: true });
@@ -1604,34 +1604,34 @@ export const FooterTotals: Story = {
   render: (_args, { globals }) => {
     const total = PEOPLE.reduce((sum, p) => sum + p.salary, 0);
     return html`
-      <md-table-container>
-        <md-table column-template="1.5fr 1fr auto">
-          <md-table-head>
-            <md-table-row>
-              <md-table-cell head>${t(globals.locale, 'table.name')}</md-table-cell>
-              <md-table-cell head>${t(globals.locale, 'table.team')}</md-table-cell>
-              <md-table-cell head numeric>${t(globals.locale, 'table.salary')}</md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body>
+      <awc-table-container>
+        <awc-table column-template="1.5fr 1fr auto">
+          <awc-table-head>
+            <awc-table-row>
+              <awc-table-cell head>${t(globals.locale, 'table.name')}</awc-table-cell>
+              <awc-table-cell head>${t(globals.locale, 'table.team')}</awc-table-cell>
+              <awc-table-cell head numeric>${t(globals.locale, 'table.salary')}</awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body>
             ${PEOPLE.slice(0, 5).map(
               (p) => html`
-                <md-table-row>
-                  <md-table-cell>${p.name}</md-table-cell>
-                  <md-table-cell>${p.team}</md-table-cell>
-                  <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-                </md-table-row>
+                <awc-table-row>
+                  <awc-table-cell>${p.name}</awc-table-cell>
+                  <awc-table-cell>${p.team}</awc-table-cell>
+                  <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+                </awc-table-row>
               `,
             )}
-          </md-table-body>
-          <md-table-foot>
-            <md-table-row>
-              <md-table-cell head scope="row" colspan="2">${t(globals.locale, 'table.total')}</md-table-cell>
-              <md-table-cell numeric><strong>${fmtMoney(total)}</strong></md-table-cell>
-            </md-table-row>
-          </md-table-foot>
-        </md-table>
-      </md-table-container>
+          </awc-table-body>
+          <awc-table-foot>
+            <awc-table-row>
+              <awc-table-cell head scope="row" colspan="2">${t(globals.locale, 'table.total')}</awc-table-cell>
+              <awc-table-cell numeric><strong>${fmtMoney(total)}</strong></awc-table-cell>
+            </awc-table-row>
+          </awc-table-foot>
+        </awc-table>
+      </awc-table-container>
     `;
   },
 };
@@ -1644,7 +1644,7 @@ export const SpanningTable: Story = {
     docs: {
       description: {
         story:
-          'Grouped column headers and an invoice-style totals footer using `colspan` on `md-table-cell` (the MUI "spanning table" pattern). Cross-row `rowspan` is not supported (rows are independent subgrids), but `colspan` covers grouped headers and footer totals.',
+          'Grouped column headers and an invoice-style totals footer using `colspan` on `awc-table-cell` (the MUI "spanning table" pattern). Cross-row `rowspan` is not supported (rows are independent subgrids), but `colspan` covers grouped headers and footer totals.',
       },
     },
   },
@@ -1669,62 +1669,62 @@ export const SpanningTable: Story = {
         }
         /* Body↔footer boundary: a FULL-WIDTH line under the last line item —
            all cells of the first footer (Subtotal) row, incl. the Desc column. */
-        .inv-foot md-table-row:first-child md-table-cell {
+        .inv-foot awc-table-row:first-child awc-table-cell {
           border-block-start: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
         }
         /* Within the totals block: separators are interrupted over the empty
            Desc column (non-first cells only) for the remaining footer rows. */
-        .inv-foot md-table-row:not(:first-child) md-table-cell:not(:first-child) {
+        .inv-foot awc-table-row:not(:first-child) awc-table-cell:not(:first-child) {
           border-block-start: 1px solid var(--md-sys-color-outline-variant, #cac4d0);
         }
       </style>
       <div style="max-width: 760px;">
-        <md-table-container variant="elevated">
-          <md-table label="Invoice" column-template="2fr 1fr 1fr 1fr">
-            <md-table-head>
-              <md-table-row>
-                <md-table-cell head colspan="3" scope="colgroup" align="center">${t(globals.locale, 'table.details')}</md-table-cell>
-                <md-table-cell head numeric>${t(globals.locale, 'table.price')}</md-table-cell>
-              </md-table-row>
-              <md-table-row>
-                <md-table-cell head scope="col">${t(globals.locale, 'table.desc')}</md-table-cell>
-                <md-table-cell head scope="col" numeric>${t(globals.locale, 'table.qty')}</md-table-cell>
-                <md-table-cell head scope="col" numeric>${t(globals.locale, 'table.unit')}</md-table-cell>
-                <md-table-cell head scope="col" numeric>${t(globals.locale, 'table.sum')}</md-table-cell>
-              </md-table-row>
-            </md-table-head>
-            <md-table-body>
+        <awc-table-container variant="elevated">
+          <awc-table label="Invoice" column-template="2fr 1fr 1fr 1fr">
+            <awc-table-head>
+              <awc-table-row>
+                <awc-table-cell head colspan="3" scope="colgroup" align="center">${t(globals.locale, 'table.details')}</awc-table-cell>
+                <awc-table-cell head numeric>${t(globals.locale, 'table.price')}</awc-table-cell>
+              </awc-table-row>
+              <awc-table-row>
+                <awc-table-cell head scope="col">${t(globals.locale, 'table.desc')}</awc-table-cell>
+                <awc-table-cell head scope="col" numeric>${t(globals.locale, 'table.qty')}</awc-table-cell>
+                <awc-table-cell head scope="col" numeric>${t(globals.locale, 'table.unit')}</awc-table-cell>
+                <awc-table-cell head scope="col" numeric>${t(globals.locale, 'table.sum')}</awc-table-cell>
+              </awc-table-row>
+            </awc-table-head>
+            <awc-table-body>
               ${items.map(
                 (i) => html`
-                  <md-table-row>
-                    <md-table-cell>${i.desc}</md-table-cell>
-                    <md-table-cell numeric>${i.qty}</md-table-cell>
-                    <md-table-cell numeric>${ccy(i.unit)}</md-table-cell>
-                    <md-table-cell numeric>${ccy(sum(i))}</md-table-cell>
-                  </md-table-row>
+                  <awc-table-row>
+                    <awc-table-cell>${i.desc}</awc-table-cell>
+                    <awc-table-cell numeric>${i.qty}</awc-table-cell>
+                    <awc-table-cell numeric>${ccy(i.unit)}</awc-table-cell>
+                    <awc-table-cell numeric>${ccy(sum(i))}</awc-table-cell>
+                  </awc-table-row>
                 `,
               )}
-            </md-table-body>
-            <md-table-foot class="inv-foot">
-              <md-table-row>
-                <md-table-cell></md-table-cell>
-                <md-table-cell head scope="row" colspan="2">${t(globals.locale, 'table.subtotal')}</md-table-cell>
-                <md-table-cell numeric>${ccy(subtotal)}</md-table-cell>
-              </md-table-row>
-              <md-table-row>
-                <md-table-cell></md-table-cell>
-                <md-table-cell head scope="row">${t(globals.locale, 'table.tax')}</md-table-cell>
-                <md-table-cell numeric>7 %</md-table-cell>
-                <md-table-cell numeric>${ccy(tax)}</md-table-cell>
-              </md-table-row>
-              <md-table-row>
-                <md-table-cell></md-table-cell>
-                <md-table-cell head scope="row" colspan="2">${t(globals.locale, 'table.total')}</md-table-cell>
-                <md-table-cell numeric>${ccy(subtotal + tax)}</md-table-cell>
-              </md-table-row>
-            </md-table-foot>
-          </md-table>
-        </md-table-container>
+            </awc-table-body>
+            <awc-table-foot class="inv-foot">
+              <awc-table-row>
+                <awc-table-cell></awc-table-cell>
+                <awc-table-cell head scope="row" colspan="2">${t(globals.locale, 'table.subtotal')}</awc-table-cell>
+                <awc-table-cell numeric>${ccy(subtotal)}</awc-table-cell>
+              </awc-table-row>
+              <awc-table-row>
+                <awc-table-cell></awc-table-cell>
+                <awc-table-cell head scope="row">${t(globals.locale, 'table.tax')}</awc-table-cell>
+                <awc-table-cell numeric>7 %</awc-table-cell>
+                <awc-table-cell numeric>${ccy(tax)}</awc-table-cell>
+              </awc-table-row>
+              <awc-table-row>
+                <awc-table-cell></awc-table-cell>
+                <awc-table-cell head scope="row" colspan="2">${t(globals.locale, 'table.total')}</awc-table-cell>
+                <awc-table-cell numeric>${ccy(subtotal + tax)}</awc-table-cell>
+              </awc-table-row>
+            </awc-table-foot>
+          </awc-table>
+        </awc-table-container>
       </div>
     `;
   },
@@ -1739,7 +1739,7 @@ export const ColumnGrouping: Story = {
     docs: {
       description: {
         story:
-          'MUI-style column groups: a second header row of `md-table-cell head colspan="…"` cells spans its child columns (the MUI "column groups" pattern). Group cells are ordinary header cells, so grouping composes with sorting, the frozen header (scroll the body — BOTH header tiers stay pinned) and column templates. Rows are independent subgrids, so `rowspan` across the two tiers is not supported — leave an empty group cell over ungrouped columns instead.',
+          'MUI-style column groups: a second header row of `awc-table-cell head colspan="…"` cells spans its child columns (the MUI "column groups" pattern). Group cells are ordinary header cells, so grouping composes with sorting, the frozen header (scroll the body — BOTH header tiers stay pinned) and column templates. Rows are independent subgrids, so `rowspan` across the two tiers is not supported — leave an empty group cell over ungrouped columns instead.',
       },
     },
   },
@@ -1757,11 +1757,11 @@ export const ColumnGrouping: Story = {
       const body = document.getElementById('cg-body');
       const col = CG_COLS[column];
       if (!body || !col) return;
-      const rows = Array.from(body.querySelectorAll('md-table-row')) as HTMLElement[];
+      const rows = Array.from(body.querySelectorAll('awc-table-row')) as HTMLElement[];
       rows.sort((a, b) => {
         if (order === 'none') return Number(a.dataset.idx) - Number(b.dataset.idx);
-        const av = (a.querySelectorAll('md-table-cell')[col.idx]?.textContent || '').trim();
-        const bv = (b.querySelectorAll('md-table-cell')[col.idx]?.textContent || '').trim();
+        const av = (a.querySelectorAll('awc-table-cell')[col.idx]?.textContent || '').trim();
+        const bv = (b.querySelectorAll('awc-table-cell')[col.idx]?.textContent || '').trim();
         const cmp = col.numeric
           ? parseFloat(av.replace(/[^0-9.-]/g, '')) - parseFloat(bv.replace(/[^0-9.-]/g, ''))
           : av.localeCompare(bv);
@@ -1786,8 +1786,8 @@ export const ColumnGrouping: Story = {
           --md-table-cell-min-height: 36px;
         }
       </style>
-      <md-table-container max-height="340px" style="inline-size: 860px; max-inline-size: 100%;">
-        <md-table
+      <awc-table-container max-height="340px" style="inline-size: 860px; max-inline-size: 100%;">
+        <awc-table
           frozen-header
           label="Employees, grouped columns"
           summary="Columns are grouped under Profile (Role, Team) and Employment (Salary, Joined); Name is ungrouped."
@@ -1795,51 +1795,51 @@ export const ColumnGrouping: Story = {
           @mdSortChange=${(e: CustomEvent<{ column: string; order: string }>) =>
             applySort(e.detail.column, e.detail.order)}
         >
-          <md-table-head>
+          <awc-table-head>
             <!-- Tier 1 — the GROUPS. Plain header cells with colspan. -->
-            <md-table-row>
+            <awc-table-row>
               <!-- WAI two-tier pattern: the spacer over the ungrouped Name
                    column is a plain DATA cell (an empty columnheader would be
                    announced namelessly); group headers span via colspan, which
                    the cell also exposes as aria-colspan. -->
-              <md-table-cell class="cg-blank"></md-table-cell>
-              <md-table-cell head scope="colgroup" colspan="2" align="center" class="cg-group">${t(globals.locale, 'table.profile')}</md-table-cell>
-              <md-table-cell head scope="colgroup" colspan="2" align="center" class="cg-group">${t(globals.locale, 'table.employment')}</md-table-cell>
-            </md-table-row>
+              <awc-table-cell class="cg-blank"></awc-table-cell>
+              <awc-table-cell head scope="colgroup" colspan="2" align="center" class="cg-group">${t(globals.locale, 'table.profile')}</awc-table-cell>
+              <awc-table-cell head scope="colgroup" colspan="2" align="center" class="cg-group">${t(globals.locale, 'table.employment')}</awc-table-cell>
+            </awc-table-row>
             <!-- Tier 2 — the LEAF columns (sortable as usual). -->
-            <md-table-row>
-              <md-table-cell head>
-                <md-table-sort-label column="name">${t(globals.locale, 'table.name')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head>
-                <md-table-sort-label column="role">${t(globals.locale, 'table.role')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head>
-                <md-table-sort-label column="team">${t(globals.locale, 'table.team')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head numeric>
-                <md-table-sort-label column="salary">${t(globals.locale, 'table.salary')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head>
-                <md-table-sort-label column="joined">${t(globals.locale, 'table.joined')}</md-table-sort-label>
-              </md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body id="cg-body">
+            <awc-table-row>
+              <awc-table-cell head>
+                <awc-table-sort-label column="name">${t(globals.locale, 'table.name')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head>
+                <awc-table-sort-label column="role">${t(globals.locale, 'table.role')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head>
+                <awc-table-sort-label column="team">${t(globals.locale, 'table.team')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head numeric>
+                <awc-table-sort-label column="salary">${t(globals.locale, 'table.salary')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head>
+                <awc-table-sort-label column="joined">${t(globals.locale, 'table.joined')}</awc-table-sort-label>
+              </awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body id="cg-body">
             ${PEOPLE.map(
               (p, i) => html`
-                <md-table-row data-idx=${i}>
-                  <md-table-cell>${p.name}</md-table-cell>
-                  <md-table-cell>${p.role}</md-table-cell>
-                  <md-table-cell>${p.team}</md-table-cell>
-                  <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-                  <md-table-cell>${p.joined}</md-table-cell>
-                </md-table-row>
+                <awc-table-row data-idx=${i}>
+                  <awc-table-cell>${p.name}</awc-table-cell>
+                  <awc-table-cell>${p.role}</awc-table-cell>
+                  <awc-table-cell>${p.team}</awc-table-cell>
+                  <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+                  <awc-table-cell>${p.joined}</awc-table-cell>
+                </awc-table-row>
               `,
             )}
-          </md-table-body>
-        </md-table>
-      </md-table-container>
+          </awc-table-body>
+        </awc-table>
+      </awc-table-container>
     `;
   },
 };
@@ -1849,8 +1849,8 @@ export const ColumnGrouping: Story = {
 // =====================================================================
 export const ClickableRows: Story = {
   render: (_args, { globals }) => html`
-    <md-table-container>
-      <md-table
+    <awc-table-container>
+      <awc-table
         column-template="1.5fr 1fr 1fr"
         @mdRowClick=${(e: CustomEvent) => {
           const { value } = e.detail as { value: string };
@@ -1858,26 +1858,26 @@ export const ClickableRows: Story = {
           alert('Row clicked: ' + value);
         }}
       >
-        <md-table-head>
-          <md-table-row>
-            <md-table-cell head>${t(globals.locale, 'table.name')}</md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.role')}</md-table-cell>
-            <md-table-cell head>${t(globals.locale, 'table.team')}</md-table-cell>
-          </md-table-row>
-        </md-table-head>
-        <md-table-body>
+        <awc-table-head>
+          <awc-table-row>
+            <awc-table-cell head>${t(globals.locale, 'table.name')}</awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.role')}</awc-table-cell>
+            <awc-table-cell head>${t(globals.locale, 'table.team')}</awc-table-cell>
+          </awc-table-row>
+        </awc-table-head>
+        <awc-table-body>
           ${PEOPLE.slice(0, 5).map(
             (p) => html`
-              <md-table-row clickable value=${p.id}>
-                <md-table-cell>${p.name}</md-table-cell>
-                <md-table-cell>${p.role}</md-table-cell>
-                <md-table-cell>${p.team}</md-table-cell>
-              </md-table-row>
+              <awc-table-row clickable value=${p.id}>
+                <awc-table-cell>${p.name}</awc-table-cell>
+                <awc-table-cell>${p.role}</awc-table-cell>
+                <awc-table-cell>${p.team}</awc-table-cell>
+              </awc-table-row>
             `,
           )}
-        </md-table-body>
-      </md-table>
-    </md-table-container>
+        </awc-table-body>
+      </awc-table>
+    </awc-table-container>
   `,
   /** Rows are `clickable`: activating one emits mdRowClick carrying that row's
    *  own value + element, while the non-clickable header row stays inert. */
@@ -1911,7 +1911,7 @@ export const ClickableRows: Story = {
       const targetRow = await whenHydrated(rows[2]); // Grace Hopper, value "3"
       firstValue = targetRow.getAttribute('value') || '';
       const read = grabRowClick();
-      (targetRow.querySelector('md-table-cell') as HTMLElement).click();
+      (targetRow.querySelector('awc-table-cell') as HTMLElement).click();
       await waitFor(() => expect(read()?.value).toBe(firstValue)); // the row emitted its own id
       expect(read()?.row).toBe(targetRow); // and a handle to its own element
       expect(bodyRows(table).indexOf(read()!.row)).toBe(2); // which ties the id to its index
@@ -1920,19 +1920,19 @@ export const ClickableRows: Story = {
     await step('Payload tracks the clicked row; the header row is inert (guard)', async () => {
       const otherRow = await whenHydrated(rows[0]); // Ada Lovelace, value "1"
       const read = grabRowClick();
-      (otherRow.querySelector('md-table-cell') as HTMLElement).click();
+      (otherRow.querySelector('awc-table-cell') as HTMLElement).click();
       await waitFor(() => expect(read()?.value).toBe(otherRow.getAttribute('value')));
       expect(read()?.value).not.toBe(firstValue); // a live per-row payload, not a constant
 
       // The header row is not `clickable`, so clicking it emits nothing.
-      const headRow = table.querySelector('md-table-head md-table-row') as HTMLElement;
+      const headRow = table.querySelector('awc-table-head awc-table-row') as HTMLElement;
       let fired = false;
       const onHead = (e: Event) => {
         fired = true;
         e.stopPropagation();
       };
       table.addEventListener('mdRowClick', onHead, { capture: true, once: true });
-      (headRow.querySelector('md-table-cell') as HTMLElement).click();
+      (headRow.querySelector('awc-table-cell') as HTMLElement).click();
       expect(fired).toBe(false);
       table.removeEventListener('mdRowClick', onHead, { capture: true });
     });
@@ -1951,7 +1951,7 @@ export const FullCustomization: Story = {
     docs: {
       description: {
         story:
-          'A maximalist "blueprint" re-skin exercising EVERY customization surface: **public CSS custom properties** (header/stripe/hover/selection surfaces, divider color, row heights, pin color+size, pagination colors, container outline/shape, expand-toggle rotation), **::part() styling** (`caption`, `header-grid`, `vscrollbar-thumb`, `hscrollbar-thumb`, `pin`, sort-label `icon`/`label`, row `expanded`, pagination `display`/`nav`/buttons, container `top`/`bottom`), and **light-DOM cell CSS** (cells are slotted, so plain selectors style them: dashed column rules, first-column accent, mono numerics, icon chips), and **custom affordance icons** — `pin-icon` on the table (cast to pinned headers), `icon` on `md-table-sort-label` and `md-table-expand-toggle`.',
+          'A maximalist "blueprint" re-skin exercising EVERY customization surface: **public CSS custom properties** (header/stripe/hover/selection surfaces, divider color, row heights, pin color+size, pagination colors, container outline/shape, expand-toggle rotation), **::part() styling** (`caption`, `header-grid`, `vscrollbar-thumb`, `hscrollbar-thumb`, `pin`, sort-label `icon`/`label`, row `expanded`, pagination `display`/`nav`/buttons, container `top`/`bottom`), and **light-DOM cell CSS** (cells are slotted, so plain selectors style them: dashed column rules, first-column accent, mono numerics, icon chips), and **custom affordance icons** — `pin-icon` on the table (cast to pinned headers), `icon` on `awc-table-sort-label` and `awc-table-expand-toggle`.',
       },
     },
   },
@@ -1992,74 +1992,74 @@ export const FullCustomization: Story = {
         font-family: 'SF Mono', ui-monospace, Menlo, monospace;
       }
       /* ── ::part() styling ───────────────────────────────────────── */
-      .bp-scope md-table::part(caption) {
+      .bp-scope awc-table::part(caption) {
         color: #ffab40;
         letter-spacing: 0.2em;
         text-transform: uppercase;
         font-size: 11px;
         border-block-end: 1px dashed rgba(255, 171, 64, 0.5);
       }
-      .bp-scope md-table::part(header-grid) {
+      .bp-scope awc-table::part(header-grid) {
         background-image:
           linear-gradient(rgba(127, 212, 255, 0.07) 1px, transparent 1px),
           linear-gradient(90deg, rgba(127, 212, 255, 0.07) 1px, transparent 1px);
         background-size: 12px 12px;
       }
-      .bp-scope md-table::part(vscrollbar-thumb),
-      .bp-scope md-table::part(hscrollbar-thumb) {
+      .bp-scope awc-table::part(vscrollbar-thumb),
+      .bp-scope awc-table::part(hscrollbar-thumb) {
         background: #7fd4ff;
         border-radius: 0; /* square blueprint handles */
         box-shadow: 0 0 0 1px #0d1b2a;
       }
-      .bp-scope md-table-cell::part(pin) {
+      .bp-scope awc-table-cell::part(pin) {
         filter: drop-shadow(0 0 3px rgba(255, 171, 64, 0.8));
       }
-      .bp-scope md-table-sort-label::part(label) {
+      .bp-scope awc-table-sort-label::part(label) {
         text-decoration: underline dotted rgba(127, 212, 255, 0.6);
         text-underline-offset: 4px;
       }
-      .bp-scope md-table-sort-label::part(icon) {
+      .bp-scope awc-table-sort-label::part(icon) {
         color: #ffab40;
       }
-      .bp-scope md-table-row::part(expanded) {
+      .bp-scope awc-table-row::part(expanded) {
         background: rgba(127, 212, 255, 0.06);
         border-block-start: 1px dashed rgba(127, 212, 255, 0.4);
       }
-      .bp-scope md-table-pagination::part(display) {
+      .bp-scope awc-table-pagination::part(display) {
         color: #ffab40;
         letter-spacing: 0.08em;
       }
-      .bp-scope md-table-pagination::part(nav) {
+      .bp-scope awc-table-pagination::part(nav) {
         gap: 0;
         border: 1px dashed rgba(127, 212, 255, 0.4);
         border-radius: 4px;
       }
-      .bp-scope md-table-pagination::part(prev-button),
-      .bp-scope md-table-pagination::part(next-button),
-      .bp-scope md-table-pagination::part(first-button),
-      .bp-scope md-table-pagination::part(last-button) {
+      .bp-scope awc-table-pagination::part(prev-button),
+      .bp-scope awc-table-pagination::part(next-button),
+      .bp-scope awc-table-pagination::part(first-button),
+      .bp-scope awc-table-pagination::part(last-button) {
         --md-icon-button-icon-color: #7fd4ff;
       }
-      .bp-scope md-table-container::part(bottom) {
+      .bp-scope awc-table-container::part(bottom) {
         border-block-start: 2px solid #7fd4ff;
       }
-      .bp-scope md-table-container {
+      .bp-scope awc-table-container {
         background: #102437;
         color: #cfe9f7;
       }
       /* ── Light-DOM cell CSS (cells are slotted — style them directly) ── */
-      .bp-scope md-table-body md-table-cell {
+      .bp-scope awc-table-body awc-table-cell {
         border-inline-end: 1px dashed rgba(127, 212, 255, 0.18);
         color: #cfe9f7;
       }
-      .bp-scope md-table-body md-table-cell:last-of-type {
+      .bp-scope awc-table-body awc-table-cell:last-of-type {
         border-inline-end: none;
       }
-      .bp-scope md-table-body md-table-cell[sticky='start'] {
+      .bp-scope awc-table-body awc-table-cell[sticky='start'] {
         border-inline-start: 3px solid #ffab40;
         font-weight: 700;
       }
-      .bp-scope md-table-cell[numeric] {
+      .bp-scope awc-table-cell[numeric] {
         font-variant-numeric: tabular-nums;
         color: #7fd4ff;
       }
@@ -2079,8 +2079,8 @@ export const FullCustomization: Story = {
       }
     </style>
     <div class="bp-scope" style="max-inline-size: 760px;">
-      <md-table-container variant="outlined" max-height="285px">
-        <md-table
+      <awc-table-container variant="outlined" max-height="285px">
+        <awc-table
           frozen-header
           pin-icon="anchor"
           caption="${t(globals.locale, 'table.blueprintCaption')}"
@@ -2091,29 +2091,29 @@ export const FullCustomization: Story = {
           sort-by="name"
           sort-order="asc"
         >
-          <md-table-head>
-            <md-table-row>
-              <md-table-cell head padding="checkbox">
-                <md-checkbox
+          <awc-table-head>
+            <awc-table-row>
+              <awc-table-cell head padding="checkbox">
+                <awc-checkbox
                   aria-label="Select all"
                   @mdChange=${(e: CustomEvent) => {
-                    const tbl = (e.target as HTMLElement).closest('md-table-container')?.querySelector('md-table') as HTMLMdTableElement | null;
+                    const tbl = (e.target as HTMLElement).closest('awc-table-container')?.querySelector('awc-table') as HTMLAwcTableElement | null;
                     void tbl?.toggleSelectAll();
                   }}
-                ></md-checkbox>
-              </md-table-cell>
-              <md-table-cell head padding="checkbox"><span style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);">Row details</span></md-table-cell>
-              <md-table-cell head sticky="start">
-                <md-table-sort-label column="name" icon="north">${t(globals.locale, 'table.machine')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head>${t(globals.locale, 'table.class')}</md-table-cell>
-              <md-table-cell head numeric>
-                <md-table-sort-label column="mass" icon="north">${t(globals.locale, 'table.massT')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head>${t(globals.locale, 'table.status')}</md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body>
+                ></awc-checkbox>
+              </awc-table-cell>
+              <awc-table-cell head padding="checkbox"><span style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);">Row details</span></awc-table-cell>
+              <awc-table-cell head sticky="start">
+                <awc-table-sort-label column="name" icon="north">${t(globals.locale, 'table.machine')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head>${t(globals.locale, 'table.class')}</awc-table-cell>
+              <awc-table-cell head numeric>
+                <awc-table-sort-label column="mass" icon="north">${t(globals.locale, 'table.massT')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head>${t(globals.locale, 'table.status')}</awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body>
             ${[
               { n: 'Difference Engine', c: 'Mechanical', m: '4.20', s: 'settings', ok: 'calibrated' },
               { n: 'Analytical Engine', c: 'Mechanical', m: '13.60', s: 'precision_manufacturing', ok: 'drafted' },
@@ -2123,45 +2123,45 @@ export const FullCustomization: Story = {
               { n: 'Colossus', c: 'Vacuum tube', m: '5.00', s: 'visibility', ok: 'classified' },
             ].map(
               (r) => html`
-                <md-table-row expandable>
-                  <md-table-cell padding="checkbox">
-                    <md-checkbox
+                <awc-table-row expandable>
+                  <awc-table-cell padding="checkbox">
+                    <awc-checkbox
                       aria-label="Select ${r.n}"
                       @mdChange=${(e: CustomEvent) => {
-                        const row = (e.target as HTMLElement).closest('md-table-row') as (HTMLElement & { selected: boolean }) | null;
+                        const row = (e.target as HTMLElement).closest('awc-table-row') as (HTMLElement & { selected: boolean }) | null;
                         if (row) row.selected = (e.detail as { checked: boolean }).checked;
                       }}
-                    ></md-checkbox>
-                  </md-table-cell>
-                  <md-table-cell padding="checkbox">
-                    <md-table-expand-toggle
+                    ></awc-checkbox>
+                  </awc-table-cell>
+                  <awc-table-cell padding="checkbox">
+                    <awc-table-expand-toggle
                       icon="expand_circle_right"
                       button-label="Expand details for ${r.n}"
-                    ></md-table-expand-toggle>
-                  </md-table-cell>
-                  <md-table-cell sticky="start">${r.n}</md-table-cell>
-                  <md-table-cell>${r.c}</md-table-cell>
-                  <md-table-cell numeric>${r.m}</md-table-cell>
-                  <md-table-cell>
+                    ></awc-table-expand-toggle>
+                  </awc-table-cell>
+                  <awc-table-cell sticky="start">${r.n}</awc-table-cell>
+                  <awc-table-cell>${r.c}</awc-table-cell>
+                  <awc-table-cell numeric>${r.m}</awc-table-cell>
+                  <awc-table-cell>
                     <span class="bp-chip"><span class="material-symbols-outlined" aria-hidden="true">${r.s}</span>${r.ok}</span>
-                  </md-table-cell>
+                  </awc-table-cell>
                   <div slot="expanded">
                     Schematic ref: <strong>BP-${r.n.replace(/\s/g, '').slice(0, 6).toUpperCase()}</strong> —
                     tolerances within 0.02mm; last inspection passed.
                   </div>
-                </md-table-row>
+                </awc-table-row>
               `,
             )}
-          </md-table-body>
-        </md-table>
-        <md-table-pagination
+          </awc-table-body>
+        </awc-table>
+        <awc-table-pagination
           slot="bottom"
           count="6"
           rows-per-page="6"
           rows-per-page-options="6"
           label-displayed-rows="units %from%–%to% / %count%"
-        ></md-table-pagination>
-      </md-table-container>
+        ></awc-table-pagination>
+      </awc-table-container>
     </div>
   `,
 };
@@ -2177,72 +2177,72 @@ export const CustomCSS: Story = {
         --md-table-row-selected-bg: rgba(31, 111, 235, 0.2);
         --md-table-divider-color: rgba(31, 111, 235, 0.2);
       }
-      .brand md-table-sort-label {
+      .brand awc-table-sort-label {
         --md-table-sort-label-active-color: #ffffff;
         /* Full-opacity white — the 0.85 alpha composited to #dde9fc on the
            #1f6feb header (3.78:1); opaque white reaches 4.63:1. */
         --md-table-sort-label-color: #ffffff;
       }
-      .brand md-table::part(grid) {
+      .brand awc-table::part(grid) {
         font-family: 'IBM Plex Mono', monospace;
       }
       .pill {
         --md-table-container-shape: 999px;
       }
-      .stripey md-table-cell:not(.md-table-cell--head) {
+      .stripey awc-table-cell:not(.md-table-cell--head) {
         --md-table-cell-padding-block: 18px;
       }
     </style>
 
     <div style="display: flex; flex-direction: column; gap: 24px;">
-      <md-table-container class="brand">
-        <md-table-toolbar slot="top" headline="${t(globals.locale, 'table.brand')}"></md-table-toolbar>
-        <md-table
+      <awc-table-container class="brand">
+        <awc-table-toolbar slot="top" headline="${t(globals.locale, 'table.brand')}"></awc-table-toolbar>
+        <awc-table
           column-template="1.5fr 1fr auto"
           @mdSortChange=${(e: CustomEvent<{ column: string; order: string }>) =>
             sortRowsByCell('brand-body', 0, e.detail.order)}
         >
-          <md-table-head>
-            <md-table-row>
-              <md-table-cell head><md-table-sort-label column="n">${t(globals.locale, 'table.name')}</md-table-sort-label></md-table-cell>
-              <md-table-cell head>${t(globals.locale, 'table.role')}</md-table-cell>
-              <md-table-cell head numeric>${t(globals.locale, 'table.salary')}</md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body id="brand-body">
+          <awc-table-head>
+            <awc-table-row>
+              <awc-table-cell head><awc-table-sort-label column="n">${t(globals.locale, 'table.name')}</awc-table-sort-label></awc-table-cell>
+              <awc-table-cell head>${t(globals.locale, 'table.role')}</awc-table-cell>
+              <awc-table-cell head numeric>${t(globals.locale, 'table.salary')}</awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body id="brand-body">
             ${PEOPLE.slice(0, 3).map(
               (p, i) => html`
-                <md-table-row data-idx=${i}>
-                  <md-table-cell>${p.name}</md-table-cell>
-                  <md-table-cell>${p.role}</md-table-cell>
-                  <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-                </md-table-row>
+                <awc-table-row data-idx=${i}>
+                  <awc-table-cell>${p.name}</awc-table-cell>
+                  <awc-table-cell>${p.role}</awc-table-cell>
+                  <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+                </awc-table-row>
               `,
             )}
-          </md-table-body>
-        </md-table>
-      </md-table-container>
+          </awc-table-body>
+        </awc-table>
+      </awc-table-container>
 
-      <md-table-container class="pill" variant="outlined">
-        <md-table column-template="1fr 1fr">
-          <md-table-head>
-            <md-table-row>
-              <md-table-cell head>${t(globals.locale, 'table.symbol')}</md-table-cell>
-              <md-table-cell head numeric>${t(globals.locale, 'table.price')}</md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body>
-            <md-table-row>
-              <md-table-cell>BTC</md-table-cell>
-              <md-table-cell numeric>$58,432</md-table-cell>
-            </md-table-row>
-            <md-table-row>
-              <md-table-cell>ETH</md-table-cell>
-              <md-table-cell numeric>$3,212</md-table-cell>
-            </md-table-row>
-          </md-table-body>
-        </md-table>
-      </md-table-container>
+      <awc-table-container class="pill" variant="outlined">
+        <awc-table column-template="1fr 1fr">
+          <awc-table-head>
+            <awc-table-row>
+              <awc-table-cell head>${t(globals.locale, 'table.symbol')}</awc-table-cell>
+              <awc-table-cell head numeric>${t(globals.locale, 'table.price')}</awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body>
+            <awc-table-row>
+              <awc-table-cell>BTC</awc-table-cell>
+              <awc-table-cell numeric>$58,432</awc-table-cell>
+            </awc-table-row>
+            <awc-table-row>
+              <awc-table-cell>ETH</awc-table-cell>
+              <awc-table-cell numeric>$3,212</awc-table-cell>
+            </awc-table-row>
+          </awc-table-body>
+        </awc-table>
+      </awc-table-container>
     </div>
   `,
 };
@@ -2259,7 +2259,7 @@ export const Localization: Story = {
     docs: {
       description: {
         story:
-          'Everything user-facing is localizable: column headers and cell content are slotted (your strings), numbers/dates format via `Intl`, and the chrome exposes label props — `md-table-pagination` (`label-rows-per-page`, `label-first/previous/next/last-page`, `label-all`, and the `label-displayed-rows` template with `%from%/%to%/%count%` tokens), `md-table` (`label`, `caption`, `summary`), and `md-table-expand-toggle` (`button-label`). Pair with `dir="rtl"` (see the RTL story) for bidi.',
+          'Everything user-facing is localizable: column headers and cell content are slotted (your strings), numbers/dates format via `Intl`, and the chrome exposes label props — `awc-table-pagination` (`label-rows-per-page`, `label-first/previous/next/last-page`, `label-all`, and the `label-displayed-rows` template with `%from%/%to%/%count%` tokens), `awc-table` (`label`, `caption`, `summary`), and `awc-table-expand-toggle` (`button-label`). Pair with `dir="rtl"` (see the RTL story) for bidi.',
       },
     },
   },
@@ -2322,18 +2322,18 @@ export const Localization: Story = {
       if (!table || !pag) return;
       table.setAttribute('caption', L.caption);
       Object.entries(L.pag).forEach(([attr, v]) => pag.setAttribute(attr, v));
-      document.querySelectorAll('#l10n-head-row md-table-cell').forEach((c, i) => {
+      document.querySelectorAll('#l10n-head-row awc-table-cell').forEach((c, i) => {
         c.textContent = L.headers[i];
       });
       const money = new Intl.NumberFormat(L.tag, { style: 'currency', currency: CCY[key], maximumFractionDigits: 0 });
       const date = new Intl.DateTimeFormat(L.tag, { dateStyle: 'medium' });
-      document.querySelectorAll('#l10n-body md-table-row').forEach((row, i) => {
+      document.querySelectorAll('#l10n-body awc-table-row').forEach((row, i) => {
         const p = PEOPLE[i];
-        const cells = row.querySelectorAll('md-table-cell');
+        const cells = row.querySelectorAll('awc-table-cell');
         cells[2].textContent = money.format(p.salary);
         cells[3].textContent = date.format(new Date(p.joined));
       });
-      document.querySelectorAll('.l10n-switch md-chip').forEach((ch) => {
+      document.querySelectorAll('.l10n-switch awc-chip').forEach((ch) => {
         (ch as HTMLElement & { selected: boolean }).selected = ch.getAttribute('data-loc') === key;
       });
     };
@@ -2342,36 +2342,36 @@ export const Localization: Story = {
     return html`
       <div class="l10n-switch" role="group" aria-label="Locale" style="display: flex; gap: 8px; margin-bottom: 16px;">
         ${Object.keys(LOCALES).map(
-          (key) => html`<md-chip variant="filter" data-loc=${key} @mdSelect=${() => applyLocale(key)}>
+          (key) => html`<awc-chip variant="filter" data-loc=${key} @mdSelect=${() => applyLocale(key)}>
             ${key === 'en' ? 'English' : key === 'de' ? 'Deutsch' : '日本語'}
-          </md-chip>`,
+          </awc-chip>`,
         )}
       </div>
-      <md-table-container max-height="265px" style="max-inline-size: 720px;">
-        <md-table id="l10n-table" frozen-header caption="Employees" row-count="10" column-template="1.5fr 1fr auto auto">
-          <md-table-head>
-            <md-table-row id="l10n-head-row">
-              <md-table-cell head>Name</md-table-cell>
-              <md-table-cell head>Role</md-table-cell>
-              <md-table-cell head numeric>Salary</md-table-cell>
-              <md-table-cell head>Joined</md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body id="l10n-body">
+      <awc-table-container max-height="265px" style="max-inline-size: 720px;">
+        <awc-table id="l10n-table" frozen-header caption="Employees" row-count="10" column-template="1.5fr 1fr auto auto">
+          <awc-table-head>
+            <awc-table-row id="l10n-head-row">
+              <awc-table-cell head>Name</awc-table-cell>
+              <awc-table-cell head>Role</awc-table-cell>
+              <awc-table-cell head numeric>Salary</awc-table-cell>
+              <awc-table-cell head>Joined</awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body id="l10n-body">
             ${PEOPLE.map(
               (p) => html`
-                <md-table-row>
-                  <md-table-cell head scope="row">${p.name}</md-table-cell>
-                  <md-table-cell>${p.role}</md-table-cell>
-                  <md-table-cell numeric>${p.salary}</md-table-cell>
-                  <md-table-cell>${p.joined}</md-table-cell>
-                </md-table-row>
+                <awc-table-row>
+                  <awc-table-cell head scope="row">${p.name}</awc-table-cell>
+                  <awc-table-cell>${p.role}</awc-table-cell>
+                  <awc-table-cell numeric>${p.salary}</awc-table-cell>
+                  <awc-table-cell>${p.joined}</awc-table-cell>
+                </awc-table-row>
               `,
             )}
-          </md-table-body>
-        </md-table>
-        <md-table-pagination id="l10n-pag" slot="bottom" count="10" rows-per-page="5" rows-per-page-options="5,10"></md-table-pagination>
-      </md-table-container>
+          </awc-table-body>
+        </awc-table>
+        <awc-table-pagination id="l10n-pag" slot="bottom" count="10" rows-per-page="5" rows-per-page-options="5,10"></awc-table-pagination>
+      </awc-table-container>
     `;
   },
 };
@@ -2397,41 +2397,41 @@ export const Responsive: Story = {
     };
     return html`
       <div role="group" aria-label="Viewport presets" style="display: flex; gap: 8px; margin-bottom: 12px;">
-        <md-button variant="tonal" @click=${() => setW('360px')}>${t(globals.locale, 'table.phone')} 360</md-button>
-        <md-button variant="tonal" @click=${() => setW('768px')}>${t(globals.locale, 'table.tablet')} 768</md-button>
-        <md-button variant="tonal" @click=${() => setW('100%')}>${t(globals.locale, 'table.desktop')}</md-button>
+        <awc-button variant="tonal" @click=${() => setW('360px')}>${t(globals.locale, 'table.phone')} 360</awc-button>
+        <awc-button variant="tonal" @click=${() => setW('768px')}>${t(globals.locale, 'table.tablet')} 768</awc-button>
+        <awc-button variant="tonal" @click=${() => setW('100%')}>${t(globals.locale, 'table.desktop')}</awc-button>
       </div>
       <!-- resize: horizontal makes the wrapper draggable at its right edge -->
       <div
         id="resp-box"
         style="resize: horizontal; overflow: hidden; inline-size: 100%; max-inline-size: 100%; min-inline-size: 300px; padding-block-end: 4px;"
       >
-        <md-table-container max-height="320px">
-          <md-table frozen-header label="Employees" min-width="860px" column-template="180px 1fr 1fr auto auto">
-            <md-table-head>
-              <md-table-row>
-                <md-table-cell head sticky="start">${t(globals.locale, 'table.name')}</md-table-cell>
-                <md-table-cell head>${t(globals.locale, 'table.role')}</md-table-cell>
-                <md-table-cell head>${t(globals.locale, 'table.team')}</md-table-cell>
-                <md-table-cell head numeric>${t(globals.locale, 'table.salary')}</md-table-cell>
-                <md-table-cell head>${t(globals.locale, 'table.joined')}</md-table-cell>
-              </md-table-row>
-            </md-table-head>
-            <md-table-body>
+        <awc-table-container max-height="320px">
+          <awc-table frozen-header label="Employees" min-width="860px" column-template="180px 1fr 1fr auto auto">
+            <awc-table-head>
+              <awc-table-row>
+                <awc-table-cell head sticky="start">${t(globals.locale, 'table.name')}</awc-table-cell>
+                <awc-table-cell head>${t(globals.locale, 'table.role')}</awc-table-cell>
+                <awc-table-cell head>${t(globals.locale, 'table.team')}</awc-table-cell>
+                <awc-table-cell head numeric>${t(globals.locale, 'table.salary')}</awc-table-cell>
+                <awc-table-cell head>${t(globals.locale, 'table.joined')}</awc-table-cell>
+              </awc-table-row>
+            </awc-table-head>
+            <awc-table-body>
               ${PEOPLE.map(
                 (p) => html`
-                  <md-table-row>
-                    <md-table-cell head scope="row" sticky="start">${p.name}</md-table-cell>
-                    <md-table-cell>${p.role}</md-table-cell>
-                    <md-table-cell>${p.team}</md-table-cell>
-                    <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-                    <md-table-cell>${p.joined}</md-table-cell>
-                  </md-table-row>
+                  <awc-table-row>
+                    <awc-table-cell head scope="row" sticky="start">${p.name}</awc-table-cell>
+                    <awc-table-cell>${p.role}</awc-table-cell>
+                    <awc-table-cell>${p.team}</awc-table-cell>
+                    <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+                    <awc-table-cell>${p.joined}</awc-table-cell>
+                  </awc-table-row>
                 `,
               )}
-            </md-table-body>
-          </md-table>
-        </md-table-container>
+            </awc-table-body>
+          </awc-table>
+        </awc-table-container>
       </div>
     `;
   },
@@ -2451,36 +2451,36 @@ export const RTL: Story = {
     let page = 0;
     let rowsPerPage = 3;
     const renderPage = () => {
-      const rows = Array.from(document.querySelectorAll('#rtl-body md-table-row')) as HTMLElement[];
+      const rows = Array.from(document.querySelectorAll('#rtl-body awc-table-row')) as HTMLElement[];
       const start = page * rowsPerPage;
       rows.forEach((r, i) => (r.style.display = i >= start && i < start + rowsPerPage ? '' : 'none'));
     };
     requestAnimationFrame(renderPage);
     return html`
       <div dir="rtl">
-        <md-table-container>
-          <md-table-toolbar slot="top" headline="مستخدمون"></md-table-toolbar>
-          <md-table column-template="1.5fr 1fr auto">
-            <md-table-head>
-              <md-table-row>
-                <md-table-cell head>الاسم</md-table-cell>
-                <md-table-cell head>الدور</md-table-cell>
-                <md-table-cell head numeric>الراتب</md-table-cell>
-              </md-table-row>
-            </md-table-head>
-            <md-table-body id="rtl-body">
+        <awc-table-container>
+          <awc-table-toolbar slot="top" headline="مستخدمون"></awc-table-toolbar>
+          <awc-table column-template="1.5fr 1fr auto">
+            <awc-table-head>
+              <awc-table-row>
+                <awc-table-cell head>الاسم</awc-table-cell>
+                <awc-table-cell head>الدور</awc-table-cell>
+                <awc-table-cell head numeric>الراتب</awc-table-cell>
+              </awc-table-row>
+            </awc-table-head>
+            <awc-table-body id="rtl-body">
               ${AR.map(
                 (p) => html`
-                  <md-table-row>
-                    <md-table-cell>${p.name}</md-table-cell>
-                    <md-table-cell>${p.role}</md-table-cell>
-                    <md-table-cell numeric>${p.salary}</md-table-cell>
-                  </md-table-row>
+                  <awc-table-row>
+                    <awc-table-cell>${p.name}</awc-table-cell>
+                    <awc-table-cell>${p.role}</awc-table-cell>
+                    <awc-table-cell numeric>${p.salary}</awc-table-cell>
+                  </awc-table-row>
                 `,
               )}
-            </md-table-body>
-          </md-table>
-          <md-table-pagination
+            </awc-table-body>
+          </awc-table>
+          <awc-table-pagination
             slot="bottom"
             count=${AR.length}
             rows-per-page="3"
@@ -2502,8 +2502,8 @@ export const RTL: Story = {
               page = 0;
               renderPage();
             }}
-          ></md-table-pagination>
-        </md-table-container>
+          ></awc-table-pagination>
+        </awc-table-container>
       </div>
     `;
   },
@@ -2517,62 +2517,62 @@ export const Vibrant: Story = {
     docs: {
       description: {
         story:
-          'Set `vibrant` on `md-table-container` for a primary-tinted surface with a coloured header, primary hover and tertiary selection — cascaded to the table via CSS custom properties.',
+          'Set `vibrant` on `awc-table-container` for a primary-tinted surface with a coloured header, primary hover and tertiary selection — cascaded to the table via CSS custom properties.',
       },
     },
   },
   render: (_args, { globals }) => html`
     <div style="max-width: 860px;">
-      <md-table-container vibrant variant="elevated">
-        <md-table-toolbar slot="top" headline="${t(globals.locale, 'table.employees')}" supporting-text="${t(globals.locale, 'table.vibrantTonality')}"></md-table-toolbar>
-        <md-table
+      <awc-table-container vibrant variant="elevated">
+        <awc-table-toolbar slot="top" headline="${t(globals.locale, 'table.employees')}" supporting-text="${t(globals.locale, 'table.vibrantTonality')}"></awc-table-toolbar>
+        <awc-table
           striped
           selection="multiple"
           column-template="auto 1.5fr 1fr 1fr auto"
           @mdSortChange=${(e: CustomEvent<{ column: string; order: string }>) =>
             sortRowsByCell('vibrant-body', 1, e.detail.order)}
         >
-          <md-table-head>
-            <md-table-row>
-              <md-table-cell head padding="checkbox">
-                <md-checkbox
+          <awc-table-head>
+            <awc-table-row>
+              <awc-table-cell head padding="checkbox">
+                <awc-checkbox
                   aria-label="Select all"
                   @mdChange=${(e: CustomEvent) => {
-                    const t = (e.target as HTMLElement).closest('md-table-container')?.querySelector('md-table') as any;
+                    const t = (e.target as HTMLElement).closest('awc-table-container')?.querySelector('awc-table') as any;
                     void t?.toggleSelectAll();
                   }}
-                ></md-checkbox>
-              </md-table-cell>
-              <md-table-cell head><md-table-sort-label column="name">${t(globals.locale, 'table.name')}</md-table-sort-label></md-table-cell>
-              <md-table-cell head>${t(globals.locale, 'table.role')}</md-table-cell>
-              <md-table-cell head>${t(globals.locale, 'table.team')}</md-table-cell>
-              <md-table-cell head numeric>${t(globals.locale, 'table.salary')}</md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body id="vibrant-body">
+                ></awc-checkbox>
+              </awc-table-cell>
+              <awc-table-cell head><awc-table-sort-label column="name">${t(globals.locale, 'table.name')}</awc-table-sort-label></awc-table-cell>
+              <awc-table-cell head>${t(globals.locale, 'table.role')}</awc-table-cell>
+              <awc-table-cell head>${t(globals.locale, 'table.team')}</awc-table-cell>
+              <awc-table-cell head numeric>${t(globals.locale, 'table.salary')}</awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body id="vibrant-body">
             ${PEOPLE.slice(0, 6).map(
               (p, i) => html`
-                <md-table-row value=${p.id} data-idx=${i}>
-                  <md-table-cell padding="checkbox">
-                    <md-checkbox
+                <awc-table-row value=${p.id} data-idx=${i}>
+                  <awc-table-cell padding="checkbox">
+                    <awc-checkbox
                       aria-label=${`Select ${p.name}`}
                       @mdChange=${(e: CustomEvent) => {
                         const checked = (e.detail as { checked: boolean }).checked;
-                        const row = (e.target as HTMLElement).closest('md-table-row') as any;
+                        const row = (e.target as HTMLElement).closest('awc-table-row') as any;
                         if (row) row.selected = checked;
                       }}
-                    ></md-checkbox>
-                  </md-table-cell>
-                  <md-table-cell>${p.name}</md-table-cell>
-                  <md-table-cell>${p.role}</md-table-cell>
-                  <md-table-cell>${p.team}</md-table-cell>
-                  <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-                </md-table-row>
+                    ></awc-checkbox>
+                  </awc-table-cell>
+                  <awc-table-cell>${p.name}</awc-table-cell>
+                  <awc-table-cell>${p.role}</awc-table-cell>
+                  <awc-table-cell>${p.team}</awc-table-cell>
+                  <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+                </awc-table-row>
               `,
             )}
-          </md-table-body>
-        </md-table>
-      </md-table-container>
+          </awc-table-body>
+        </awc-table>
+      </awc-table-container>
     </div>
   `,
 };
@@ -2583,37 +2583,37 @@ export const Vibrant: Story = {
 export const DarkTheme: Story = {
   render: (_args, { globals }) => html`
     <div data-theme="dark" style="background: var(--md-sys-color-surface, #1c1b1f); padding: 24px; border-radius: 16px;">
-      <md-table-container variant="elevated">
-        <md-table-toolbar slot="top" headline="${t(globals.locale, 'table.darkMode')}"></md-table-toolbar>
-        <md-table
+      <awc-table-container variant="elevated">
+        <awc-table-toolbar slot="top" headline="${t(globals.locale, 'table.darkMode')}"></awc-table-toolbar>
+        <awc-table
           column-template="1.5fr 1fr 1fr auto"
           @mdSortChange=${(e: CustomEvent<{ column: string; order: string }>) =>
             sortRowsByCell('dark-body', 0, e.detail.order)}
         >
-          <md-table-head>
-            <md-table-row>
-              <md-table-cell head>
-                <md-table-sort-label column="name">${t(globals.locale, 'table.name')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head>${t(globals.locale, 'table.role')}</md-table-cell>
-              <md-table-cell head>${t(globals.locale, 'table.team')}</md-table-cell>
-              <md-table-cell head numeric>${t(globals.locale, 'table.salary')}</md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body id="dark-body">
+          <awc-table-head>
+            <awc-table-row>
+              <awc-table-cell head>
+                <awc-table-sort-label column="name">${t(globals.locale, 'table.name')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head>${t(globals.locale, 'table.role')}</awc-table-cell>
+              <awc-table-cell head>${t(globals.locale, 'table.team')}</awc-table-cell>
+              <awc-table-cell head numeric>${t(globals.locale, 'table.salary')}</awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body id="dark-body">
             ${PEOPLE.slice(0, 4).map(
               (p, i) => html`
-                <md-table-row data-idx=${i}>
-                  <md-table-cell>${p.name}</md-table-cell>
-                  <md-table-cell>${p.role}</md-table-cell>
-                  <md-table-cell>${p.team}</md-table-cell>
-                  <md-table-cell numeric>${fmtMoney(p.salary)}</md-table-cell>
-                </md-table-row>
+                <awc-table-row data-idx=${i}>
+                  <awc-table-cell>${p.name}</awc-table-cell>
+                  <awc-table-cell>${p.role}</awc-table-cell>
+                  <awc-table-cell>${p.team}</awc-table-cell>
+                  <awc-table-cell numeric>${fmtMoney(p.salary)}</awc-table-cell>
+                </awc-table-row>
               `,
             )}
-          </md-table-body>
-        </md-table>
-      </md-table-container>
+          </awc-table-body>
+        </awc-table>
+      </awc-table-container>
     </div>
   `,
 };
@@ -2697,7 +2697,7 @@ export const FullDataGrid: Story = {
     // Re-render the Name + Role cells with the search substring highlighted
     // (rebuilt from the row's source data so repeated searches don't nest marks).
     const highlightMatches = (needle: string) => {
-      document.querySelectorAll('#fdg-body md-table-row').forEach((row) => {
+      document.querySelectorAll('#fdg-body awc-table-row').forEach((row) => {
         const p = PEOPLE[Number((row as HTMLElement).dataset.idx)];
         if (!p) return;
         const nameCell = row.querySelector('[data-col="name"]');
@@ -2710,7 +2710,7 @@ export const FullDataGrid: Story = {
     const applySort = (column: string, order: string) => {
       const body = document.getElementById('fdg-body');
       if (!body) return;
-      const rows = Array.from(body.querySelectorAll('md-table-row')) as HTMLElement[];
+      const rows = Array.from(body.querySelectorAll('awc-table-row')) as HTMLElement[];
       const numeric = column === 'salary' || column === 'projects' || column === 'rating';
       rows.sort((a, b) => {
         if (order === 'none' || !column) return Number(a.dataset.idx) - Number(b.dataset.idx);
@@ -2721,7 +2721,7 @@ export const FullDataGrid: Story = {
           : av.localeCompare(bv);
         return order === 'desc' ? -cmp : cmp;
       });
-      // Plain mutation — md-table's built-in motion (motion="expressive")
+      // Plain mutation — awc-table's built-in motion (motion="expressive")
       // brackets the sort event and FLIP-animates this reorder itself; a
       // manual flipRows wrap here would double-animate.
       rows.forEach((r) => body.appendChild(r));
@@ -2729,7 +2729,7 @@ export const FullDataGrid: Story = {
     };
 
     const renderView = () => {
-      const all = Array.from(document.querySelectorAll('#fdg-body md-table-row')) as HTMLElement[];
+      const all = Array.from(document.querySelectorAll('#fdg-body awc-table-row')) as HTMLElement[];
       const needle = query.trim().toLowerCase();
       const matched = all.filter((r) => {
         // Free-text search scans Name + Role.
@@ -2771,7 +2771,7 @@ export const FullDataGrid: Story = {
     // Animated variant of renderView for DISCRETE FILTER changes (team facet,
     // joined-date) — no table event brackets those, so the story drives the
     // core flipRows export directly. Sort + page changes are animated by
-    // md-table's built-in motion; rapid/continuous inputs (search typing,
+    // awc-table's built-in motion; rapid/continuous inputs (search typing,
     // salary slider drag) call renderView() directly so they stay instant.
     const flipRender = () => {
       const body = document.getElementById('fdg-body');
@@ -2818,15 +2818,15 @@ export const FullDataGrid: Story = {
         salaryRange = [SALARY_MIN, SALARY_MAX];
         joinedFrom = '';
         joinedTo = '';
-        bar.querySelectorAll('md-chip').forEach((c) => ((c as HTMLElement & { selected: boolean }).selected = false));
-        const tf = bar.querySelector('md-text-field') as (HTMLElement & { value: string }) | null;
+        bar.querySelectorAll('awc-chip').forEach((c) => ((c as HTMLElement & { selected: boolean }).selected = false));
+        const tf = bar.querySelector('awc-text-field') as (HTMLElement & { value: string }) | null;
         if (tf) tf.value = '';
-        const slider = bar.querySelector('md-slider') as (HTMLElement & { valueStart: number; valueEnd: number }) | null;
+        const slider = bar.querySelector('awc-slider') as (HTMLElement & { valueStart: number; valueEnd: number }) | null;
         if (slider) {
           slider.valueStart = SALARY_MIN;
           slider.valueEnd = SALARY_MAX;
         }
-        bar.querySelectorAll('md-date-picker').forEach((d) => ((d as HTMLElement & { value: string }).value = ''));
+        bar.querySelectorAll('awc-date-picker').forEach((d) => ((d as HTMLElement & { value: string }).value = ''));
         const lbl = document.getElementById('fdg-salary-label');
         if (lbl) lbl.textContent = `${t(globals.locale, 'table.salary')}: ${fmtK(SALARY_MIN)} – ${fmtK(SALARY_MAX)}`;
         page = 0;
@@ -2834,7 +2834,7 @@ export const FullDataGrid: Story = {
       } else {
         bar.style.display = '';
         try {
-          (bar.querySelector('md-text-field') as HTMLElement | null)?.focus();
+          (bar.querySelector('awc-text-field') as HTMLElement | null)?.focus();
         } catch {
           /* focus is best-effort */
         }
@@ -2899,7 +2899,7 @@ export const FullDataGrid: Story = {
     // Pin a column to a side (toggles off if it's already pinned there). The
     // WHOLE mechanic — cell reorder, sticky attrs, template permutation and the
     // content-driven header floors (pin icon / sort arrow never clip) — is
-    // md-table's own pinColumn(); the story only maps its column keys to
+    // awc-table's own pinColumn(); the story only maps its column keys to
     // original indices and keeps the menu checkmarks in sync.
     const ORDER_KEYS = ['_select', ...FIX_COLS.map((c) => c.key)];
     // Toolbar > Columns: toggle visibility through the core API (same
@@ -2910,7 +2910,7 @@ export const FullDataGrid: Story = {
       if (!table) return;
       const item = document.querySelector(`[data-colvis="${key}"]`) as (HTMLElement & { selected: boolean }) | null;
       if (!item) return;
-      // md-menu-item auto-toggles `selected` BEFORE emitting mdClick — the
+      // awc-menu-item auto-toggles `selected` BEFORE emitting mdClick — the
       // fresh value already IS the desired visibility.
       const wantVisible = item.selected;
       void (table as HTMLElement & { setColumnVisibility: (c: number, v: boolean) => Promise<boolean> })
@@ -2951,7 +2951,7 @@ export const FullDataGrid: Story = {
         }
         /* Search takes half the row; the two date pickers split the other half
            (so each is a quarter). */
-        .fdg-searchrow md-text-field {
+        .fdg-searchrow awc-text-field {
           flex: 1 1 0;
           min-inline-size: 0;
         }
@@ -2961,7 +2961,7 @@ export const FullDataGrid: Story = {
           flex: 1 1 0;
           min-inline-size: 0;
         }
-        .fdg-dates md-date-picker {
+        .fdg-dates awc-date-picker {
           flex: 1 1 0;
           min-inline-size: 0;
         }
@@ -2980,7 +2980,7 @@ export const FullDataGrid: Story = {
           flex-direction: column;
           gap: 4px;
         }
-        .fdg-salary md-slider {
+        .fdg-salary awc-slider {
           inline-size: 100%;
         }
         .fdg-field-label {
@@ -2995,19 +2995,19 @@ export const FullDataGrid: Story = {
           padding: 0 1px;
         }
       </style>
-      <md-table-container max-height="520px" style="inline-size: 980px; max-inline-size: 100%;">
-        <md-table-toolbar id="fdg-toolbar" slot="top" headline="${t(globals.locale, 'table.employees')}" supporting-text="${PEOPLE.length} ${t(globals.locale, 'table.people')}" auto-bind>
-          <md-icon-button slot="actions" icon="filter_list" aria-label="Filter" @mdClick=${toggleFilterBar}></md-icon-button>
-          <md-icon-button slot="actions" icon="download" aria-label="Export" @mdClick=${exportCsv}></md-icon-button>
-          <md-icon-button id="fdg-more" slot="actions" icon="more_vert" aria-label="More" @mdClick=${toggleMenu}></md-icon-button>
-          <md-icon-button slot="selection-actions" icon="delete" aria-label="Delete"></md-icon-button>
-          <md-icon-button slot="selection-actions" icon="archive" aria-label="Archive"></md-icon-button>
-          <md-icon-button slot="selection-actions" icon="forward_to_inbox" aria-label="Email"></md-icon-button>
-        </md-table-toolbar>
+      <awc-table-container max-height="520px" style="inline-size: 980px; max-inline-size: 100%;">
+        <awc-table-toolbar id="fdg-toolbar" slot="top" headline="${t(globals.locale, 'table.employees')}" supporting-text="${PEOPLE.length} ${t(globals.locale, 'table.people')}" auto-bind>
+          <awc-icon-button slot="actions" icon="filter_list" aria-label="Filter" @mdClick=${toggleFilterBar}></awc-icon-button>
+          <awc-icon-button slot="actions" icon="download" aria-label="Export" @mdClick=${exportCsv}></awc-icon-button>
+          <awc-icon-button id="fdg-more" slot="actions" icon="more_vert" aria-label="More" @mdClick=${toggleMenu}></awc-icon-button>
+          <awc-icon-button slot="selection-actions" icon="delete" aria-label="Delete"></awc-icon-button>
+          <awc-icon-button slot="selection-actions" icon="archive" aria-label="Archive"></awc-icon-button>
+          <awc-icon-button slot="selection-actions" icon="forward_to_inbox" aria-label="Email"></awc-icon-button>
+        </awc-table-toolbar>
 
         <div slot="top" id="fdg-filterbar" class="fdg-filterbar" style="display: none;">
           <div class="fdg-searchrow">
-            <md-text-field
+            <awc-text-field
               variant="outlined"
               clearable="internal"
               placeholder="${t(globals.locale, 'table.searchNameRole')}"
@@ -3017,38 +3017,38 @@ export const FullDataGrid: Story = {
               @mdClear=${() => setQuery('')}
             >
               <span slot="leading-icon" class="material-symbols-outlined">search</span>
-            </md-text-field>
+            </awc-text-field>
             <div class="fdg-dates">
-              <md-date-picker
+              <awc-date-picker
                 variant="modal-input"
                 clearable
                 label="${t(globals.locale, 'table.joinedFrom')}"
                 min="2022-01-01"
                 max="2024-12-31"
                 @mdChange=${(e: CustomEvent<{ value: string }>) => setJoined('from', e.detail.value)}
-              ></md-date-picker>
-              <md-date-picker
+              ></awc-date-picker>
+              <awc-date-picker
                 variant="modal-input"
                 clearable
                 label="${t(globals.locale, 'table.joinedTo')}"
                 min="2022-01-01"
                 max="2024-12-31"
                 @mdChange=${(e: CustomEvent<{ value: string }>) => setJoined('to', e.detail.value)}
-              ></md-date-picker>
+              ></awc-date-picker>
             </div>
           </div>
           <div class="fdg-chips" role="group" aria-label="Filter by team">
             ${TEAMS.map(
               (t) => html`
-                <md-chip variant="filter" @mdSelect=${(e: CustomEvent<{ selected: boolean }>) => toggleTeam(t, e.detail.selected)}
-                  >${t}</md-chip
+                <awc-chip variant="filter" @mdSelect=${(e: CustomEvent<{ selected: boolean }>) => toggleTeam(t, e.detail.selected)}
+                  >${t}</awc-chip
                 >
               `,
             )}
           </div>
           <div class="fdg-salary">
             <span id="fdg-salary-label" class="fdg-field-label">${t(globals.locale, 'table.salary')}: ${fmtK(SALARY_MIN)} – ${fmtK(SALARY_MAX)}</span>
-            <md-slider
+            <awc-slider
               range
               min=${SALARY_MIN}
               max=${SALARY_MAX}
@@ -3060,11 +3060,11 @@ export const FullDataGrid: Story = {
                 setSalaryRange(e.detail.valueStart ?? SALARY_MIN, e.detail.valueEnd ?? SALARY_MAX)}
               @mdChange=${(e: CustomEvent<{ valueStart?: number; valueEnd?: number }>) =>
                 setSalaryRange(e.detail.valueStart ?? SALARY_MIN, e.detail.valueEnd ?? SALARY_MAX)}
-            ></md-slider>
+            ></awc-slider>
           </div>
         </div>
 
-        <md-table
+        <awc-table
           id="fdg-table"
           label="Employees"
           frozen-header
@@ -3074,89 +3074,89 @@ export const FullDataGrid: Story = {
           @mdSortChange=${(e: CustomEvent<{ column: string; order: string }>) =>
             applySort(e.detail.column, e.detail.order)}
         >
-          <md-table-head>
-            <md-table-row>
-              <md-table-cell head padding="checkbox" sticky="start" data-col="_select">
-                <md-checkbox
+          <awc-table-head>
+            <awc-table-row>
+              <awc-table-cell head padding="checkbox" sticky="start" data-col="_select">
+                <awc-checkbox
                   aria-label="Select all"
                   @mdChange=${(e: CustomEvent) => {
-                    const t = (e.target as HTMLElement).closest('md-table-container')?.querySelector('md-table') as any;
+                    const t = (e.target as HTMLElement).closest('awc-table-container')?.querySelector('awc-table') as any;
                     void t?.toggleSelectAll();
                   }}
-                ></md-checkbox>
-              </md-table-cell>
-              <md-table-cell head data-col="name">
-                <md-table-sort-label column="name">${t(globals.locale, 'table.name')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head data-col="role">
-                <md-table-sort-label column="role">${t(globals.locale, 'table.role')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head data-col="team">
-                <md-table-sort-label column="team">${t(globals.locale, 'table.team')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head data-col="availability">
-                <md-table-sort-label column="availability">${t(globals.locale, 'table.availability')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head numeric data-col="salary">
-                <md-table-sort-label column="salary">${t(globals.locale, 'table.salary')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head data-col="joined">
-                <md-table-sort-label column="joined">${t(globals.locale, 'table.joined')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head data-col="location">
-                <md-table-sort-label column="location">${t(globals.locale, 'table.location')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head data-col="level">
-                <md-table-sort-label column="level">${t(globals.locale, 'table.level')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head numeric data-col="projects">
-                <md-table-sort-label column="projects">${t(globals.locale, 'table.projects')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head data-col="manager">
-                <md-table-sort-label column="manager">${t(globals.locale, 'table.manager')}</md-table-sort-label>
-              </md-table-cell>
-              <md-table-cell head numeric data-col="rating">
-                <md-table-sort-label column="rating">${t(globals.locale, 'table.rating')}</md-table-sort-label>
-              </md-table-cell>
-            </md-table-row>
-          </md-table-head>
-          <md-table-body id="fdg-body">
+                ></awc-checkbox>
+              </awc-table-cell>
+              <awc-table-cell head data-col="name">
+                <awc-table-sort-label column="name">${t(globals.locale, 'table.name')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head data-col="role">
+                <awc-table-sort-label column="role">${t(globals.locale, 'table.role')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head data-col="team">
+                <awc-table-sort-label column="team">${t(globals.locale, 'table.team')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head data-col="availability">
+                <awc-table-sort-label column="availability">${t(globals.locale, 'table.availability')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head numeric data-col="salary">
+                <awc-table-sort-label column="salary">${t(globals.locale, 'table.salary')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head data-col="joined">
+                <awc-table-sort-label column="joined">${t(globals.locale, 'table.joined')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head data-col="location">
+                <awc-table-sort-label column="location">${t(globals.locale, 'table.location')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head data-col="level">
+                <awc-table-sort-label column="level">${t(globals.locale, 'table.level')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head numeric data-col="projects">
+                <awc-table-sort-label column="projects">${t(globals.locale, 'table.projects')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head data-col="manager">
+                <awc-table-sort-label column="manager">${t(globals.locale, 'table.manager')}</awc-table-sort-label>
+              </awc-table-cell>
+              <awc-table-cell head numeric data-col="rating">
+                <awc-table-sort-label column="rating">${t(globals.locale, 'table.rating')}</awc-table-sort-label>
+              </awc-table-cell>
+            </awc-table-row>
+          </awc-table-head>
+          <awc-table-body id="fdg-body">
             ${PEOPLE.map(
               (p, i) => html`
-                <md-table-row value=${p.id} data-idx=${i}>
-                  <md-table-cell padding="checkbox" sticky="start" data-col="_select">
-                    <md-checkbox
+                <awc-table-row value=${p.id} data-idx=${i}>
+                  <awc-table-cell padding="checkbox" sticky="start" data-col="_select">
+                    <awc-checkbox
                       aria-label=${`Select ${p.name}`}
                       @mdChange=${(e: CustomEvent) => {
                         const checked = (e.detail as { checked: boolean }).checked;
-                        const row = (e.target as HTMLElement).closest('md-table-row') as any;
+                        const row = (e.target as HTMLElement).closest('awc-table-row') as any;
                         if (row) row.selected = checked;
                       }}
-                    ></md-checkbox>
-                  </md-table-cell>
-                  <md-table-cell data-col="name"><strong>${p.name}</strong></md-table-cell>
-                  <md-table-cell data-col="role">${p.role}</md-table-cell>
-                  <md-table-cell data-col="team">${p.team}</md-table-cell>
-                  <md-table-cell data-col="availability">${AVAIL[i % AVAIL.length]}</md-table-cell>
-                  <md-table-cell numeric data-col="salary">${fmtMoney(p.salary)}</md-table-cell>
-                  <md-table-cell data-col="joined">${p.joined}</md-table-cell>
-                  <md-table-cell data-col="location">${p.location}</md-table-cell>
-                  <md-table-cell data-col="level">${p.level}</md-table-cell>
-                  <md-table-cell numeric data-col="projects">${p.projects}</md-table-cell>
-                  <md-table-cell data-col="manager">${p.manager}</md-table-cell>
-                  <md-table-cell numeric data-col="rating">${p.rating.toFixed(1)}</md-table-cell>
-                </md-table-row>
+                    ></awc-checkbox>
+                  </awc-table-cell>
+                  <awc-table-cell data-col="name"><strong>${p.name}</strong></awc-table-cell>
+                  <awc-table-cell data-col="role">${p.role}</awc-table-cell>
+                  <awc-table-cell data-col="team">${p.team}</awc-table-cell>
+                  <awc-table-cell data-col="availability">${AVAIL[i % AVAIL.length]}</awc-table-cell>
+                  <awc-table-cell numeric data-col="salary">${fmtMoney(p.salary)}</awc-table-cell>
+                  <awc-table-cell data-col="joined">${p.joined}</awc-table-cell>
+                  <awc-table-cell data-col="location">${p.location}</awc-table-cell>
+                  <awc-table-cell data-col="level">${p.level}</awc-table-cell>
+                  <awc-table-cell numeric data-col="projects">${p.projects}</awc-table-cell>
+                  <awc-table-cell data-col="manager">${p.manager}</awc-table-cell>
+                  <awc-table-cell numeric data-col="rating">${p.rating.toFixed(1)}</awc-table-cell>
+                </awc-table-row>
               `,
             )}
-          </md-table-body>
+          </awc-table-body>
           <div slot="empty" style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
             <span class="material-symbols-outlined" style="font-size: 44px; color: var(--md-sys-color-on-surface-variant);">search_off</span>
             <p style="margin: 0; font: 500 16px Roboto, sans-serif;">${t(globals.locale, 'table.noEmployeesFound')}</p>
             <p style="margin: 0; color: var(--md-sys-color-on-surface-variant);">${t(globals.locale, 'table.noDataMatches')}</p>
           </div>
-        </md-table>
+        </awc-table>
 
-        <md-table-pagination
+        <awc-table-pagination
           id="fdg-pag"
           slot="bottom"
           count=${PEOPLE.length}
@@ -3165,7 +3165,7 @@ export const FullDataGrid: Story = {
           show-first-last
           label-displayed-rows="${t(globals.locale, 'table.fdgDisplayedRows')}"
           @mdPageChange=${(e: CustomEvent<{ page: number }>) => {
-            // Plain re-slice: md-table-container hears this event in the
+            // Plain re-slice: awc-table-container hears this event in the
             // capture phase and arms the table's built-in FLIP motion.
             page = e.detail.page;
             renderView();
@@ -3175,73 +3175,73 @@ export const FullDataGrid: Story = {
             page = 0;
             renderView();
           }}
-        ></md-table-pagination>
-      </md-table-container>
+        ></awc-table-pagination>
+      </awc-table-container>
 
       <!-- Overflow menu (3-dots). Placed outside the container so the container's
            overflow:hidden can't clip it. -->
-      <md-menu id="fdg-menu" anchor="fdg-more" placement="bottom-end">
-        <md-menu-item headline="${t(globals.locale, 'table.exportCsv')}" @mdClick=${exportCsv}>
+      <awc-menu id="fdg-menu" anchor="fdg-more" placement="bottom-end">
+        <awc-menu-item headline="${t(globals.locale, 'table.exportCsv')}" @mdClick=${exportCsv}>
           <span slot="leading-icon" class="material-symbols-outlined">download</span>
-        </md-menu-item>
-        <md-menu-item headline="${t(globals.locale, 'table.selectAll')}" @mdClick=${() => void getTable()?.selectAll()}>
+        </awc-menu-item>
+        <awc-menu-item headline="${t(globals.locale, 'table.selectAll')}" @mdClick=${() => void getTable()?.selectAll()}>
           <span slot="leading-icon" class="material-symbols-outlined">select_all</span>
-        </md-menu-item>
-        <md-menu-item id="fdg-pinmode" keep-open headline="${t(globals.locale, 'table.unstackPinned')}" @mdClick=${togglePinMode}>
+        </awc-menu-item>
+        <awc-menu-item id="fdg-pinmode" keep-open headline="${t(globals.locale, 'table.unstackPinned')}" @mdClick=${togglePinMode}>
           <span slot="leading-icon" class="material-symbols-outlined">view_week</span>
-        </md-menu-item>
-        <md-sub-menu-item headline="${t(globals.locale, 'table.columns')}">
+        </awc-menu-item>
+        <awc-sub-menu-item headline="${t(globals.locale, 'table.columns')}">
           <span slot="leading-icon" class="material-symbols-outlined">visibility</span>
-          <md-menu slot="submenu" max-height="280">
+          <awc-menu slot="submenu" max-height="280">
             ${FIX_COLS.map(
-              (c) => html`<md-menu-item
+              (c) => html`<awc-menu-item
                 type="checkbox"
                 keep-open
                 selected
                 data-colvis=${c.key}
                 headline=${c.label}
                 @mdClick=${() => toggleColumnVisibility(c.key)}
-              ></md-menu-item>`,
+              ></awc-menu-item>`,
             )}
-          </md-menu>
-        </md-sub-menu-item>
-        <md-sub-menu-item headline="${t(globals.locale, 'table.fixColumn')}" divider>
+          </awc-menu>
+        </awc-sub-menu-item>
+        <awc-sub-menu-item headline="${t(globals.locale, 'table.fixColumn')}" divider>
           <span slot="leading-icon" class="material-symbols-outlined">push_pin</span>
-          <md-menu slot="submenu">
-            <md-sub-menu-item headline="${t(globals.locale, 'table.left')}">
+          <awc-menu slot="submenu">
+            <awc-sub-menu-item headline="${t(globals.locale, 'table.left')}">
               <span slot="leading-icon" class="material-symbols-outlined">align_horizontal_left</span>
               <!-- Long column list: cap the flyout so it scrolls instead of
-                   running off-screen. md-menu's max-height caps the height and
+                   running off-screen. awc-menu's max-height caps the height and
                    scrolls the overflowing items. -->
-              <md-menu slot="submenu" max-height="280">
+              <awc-menu slot="submenu" max-height="280">
                 ${FIX_COLS.map(
-                  (c) => html`<md-menu-item
+                  (c) => html`<awc-menu-item
                     type="checkbox"
                     keep-open
                     data-fix=${`left:${c.key}`}
                     headline=${c.label}
                     @mdClick=${() => pinColumn(c.key, 'start')}
-                  ></md-menu-item>`,
+                  ></awc-menu-item>`,
                 )}
-              </md-menu>
-            </md-sub-menu-item>
-            <md-sub-menu-item headline="${t(globals.locale, 'table.right')}">
+              </awc-menu>
+            </awc-sub-menu-item>
+            <awc-sub-menu-item headline="${t(globals.locale, 'table.right')}">
               <span slot="leading-icon" class="material-symbols-outlined">align_horizontal_right</span>
-              <md-menu slot="submenu" max-height="280">
+              <awc-menu slot="submenu" max-height="280">
                 ${FIX_COLS.map(
-                  (c) => html`<md-menu-item
+                  (c) => html`<awc-menu-item
                     type="checkbox"
                     keep-open
                     data-fix=${`right:${c.key}`}
                     headline=${c.label}
                     @mdClick=${() => pinColumn(c.key, 'end')}
-                  ></md-menu-item>`,
+                  ></awc-menu-item>`,
                 )}
-              </md-menu>
-            </md-sub-menu-item>
-          </md-menu>
-        </md-sub-menu-item>
-        <md-menu-item
+              </awc-menu>
+            </awc-sub-menu-item>
+          </awc-menu>
+        </awc-sub-menu-item>
+        <awc-menu-item
           headline="${t(globals.locale, 'table.compactDensity')}"
           type="checkbox"
           keep-open
@@ -3251,8 +3251,8 @@ export const FullDataGrid: Story = {
             t.density = t.density === 'compact' ? 'standard' : 'compact';
             (e.currentTarget as any).selected = t.density === 'compact';
           }}
-        ></md-menu-item>
-      </md-menu>
+        ></awc-menu-item>
+      </awc-menu>
     `;
   },
 };

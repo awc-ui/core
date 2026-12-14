@@ -34,7 +34,7 @@
 </script>
 
 {#if action}
-  <md-button
+  <awc-button
     variant={action.variant}
     {size}
     icon={action.icon ?? undefined}
@@ -42,5 +42,5 @@
     on:mdClick={() => dispatch('act', next)}
   >
     {$t(action.labelKey)}
-  </md-button>
+  </awc-button>
 {/if}

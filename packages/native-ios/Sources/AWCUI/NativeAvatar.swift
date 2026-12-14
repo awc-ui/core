@@ -6,7 +6,7 @@ import AppKit
 import UIKit
 #endif
 
-// MARK: Source logic (md-avatar.tsx)
+// MARK: Source logic (awc-avatar.tsx)
 
 /// Identity resolution shared by the renderer and tests: fallback chain, initials,
 /// tonal palette bucket and accessible label, exactly as the source computes them.
@@ -268,10 +268,10 @@ struct AWCNativeAvatar: View {
                 default: slotView(iconSize: iconSize, part: part, ink: ink)
                 }
             }.environment(\.layoutDirection, direction)
-            // A slotted md-badge sizes itself (the source excludes it from the icon box) and is
+            // A slotted awc-badge sizes itself (the source excludes it from the icon box) and is
             // absolutely positioned against the host (top: 0; right: 0, its own offsets), inside
             // the host's overflow clip: the shared badge anchor keeps that physical corner in RTL.
-            let badges = slotItems.filter { $0.tag == "md-badge" }
+            let badges = slotItems.filter { $0.tag == "awc-badge" }
             if mode == "slot" && !badges.isEmpty {
                 Color.clear.frame(width: size, height: size)
                     .awcBadgeOverlay { ForEach(badges) { child($0) } }
@@ -286,7 +286,7 @@ struct AWCNativeAvatar: View {
         // 3x screen (s7-8-01, probe [20, 0.25] native 233 vs Chrome 255). Drawn once, the edge is anti-aliased once.
         .overlay { if outline > 0 { shape.strokeBorder(forced.map { Color(awcHex: $0.buttonText) } ?? a.outlineColor.map { Color(awcHex: $0) } ?? .clear, lineWidth: outline) } }
         .environment(\.layoutDirection, .leftToRight)
-        .awcInspect(nodeID: nodeID, name: "md-avatar") { _ in
+        .awcInspect(nodeID: nodeID, name: "awc-avatar") { _ in
             let c = container.resolve(in: EnvironmentValues()), l = ink.resolve(in: EnvironmentValues())
             return ["mode": .string(mode), "palette": .number(Double(palette)), "role": .string(a11y == nil ? "presentation" : "img"), "label": a11y.map { .string($0) } ?? .null,
                     "size": .number(sizeValue), "outline": .number(outline), "initials": mode == "initials" ? .string(initials) : .null,
@@ -359,7 +359,7 @@ struct AWCNativeAvatar: View {
     }
 
     @ViewBuilder private func slotView(iconSize: Double, part: AWCAvatarPartAppearance, ink: Color) -> some View {
-        let box = CGFloat(iconSize), items = slotItems.filter { $0.tag != "md-badge" }
+        let box = CGFloat(iconSize), items = slotItems.filter { $0.tag != "awc-badge" }
         if items.isEmpty && slotItems.isEmpty {
             let glyph = CGFloat(part.iconFontSize.map { Self.resolve($0, em: iconSize) } ?? iconSize)
             Text("person").font(AWCNativeFonts.symbol(size: glyph)).foregroundStyle(forced == nil ? part.iconColor.map { Color(awcHex: $0) } ?? ink : ink)

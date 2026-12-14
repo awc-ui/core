@@ -37,12 +37,12 @@ export function albumScreen(t, locale, slug) {
               <span class="person-row__meta">${clock(albumDuration(album))}</span>
             </div>
             <div class="row">
-              <md-button${attrs({
+              <awc-button${attrs({
                 class: 'release-head__play',
                 variant: 'filled',
                 icon: 'play_arrow',
                 'data-play': tracks[0]?.id,
-              })}>${t('music.action.playAll')}</md-button>
+              })}>${t('music.action.playAll')}</awc-button>
             </div>
           </div>
         </div>`,

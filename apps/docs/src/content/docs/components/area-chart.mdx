@@ -14,7 +14,7 @@ import apiData from "../../../data/components/area-chart.json";
 
 **A trend with cumulative volume.** A line chart with the region under the
 curve filled — **stacked by default**, so composition over time is the natural
-reading. Same family surface as [`md-line-chart`](/components/line-chart/); the
+reading. Same family surface as [`awc-line-chart`](/components/line-chart/); the
 one meaningful difference is that `stack` defaults to `normal` here.
 
 :::note[Not a Material Design 3 component]
@@ -24,7 +24,7 @@ the dependency tree suggests. The guidance below is house rules.
 :::
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Live preview"
   storyId="charts-area-chart--playground"
   attrs={{ label: 'Traffic sources', stack: 'normal' }}
@@ -40,7 +40,7 @@ the dependency tree suggests. The guidance below is house rules.
 
 ## Install
 
-<ComponentSetup tag="md-area-chart" example="" />
+<ComponentSetup tag="awc-area-chart" example="" />
 
 ## When to use
 
@@ -59,19 +59,19 @@ the dependency tree suggests. The guidance below is house rules.
 
 | Situation | Use instead |
 |---|---|
-| Comparing the shape of several independent series | [`md-line-chart`](/components/line-chart/) |
-| Discrete categories | [`md-bar-chart`](/components/bar-chart/) |
-| Parts of a single, non-time whole | [`md-pie-chart`](/components/pie-chart/) |
-| An inline micro-trend | [`md-sparkline`](/components/sparkline/) |
-| Exact values users must read | [`md-table`](/components/table/) |
-| Series that cross each other frequently | [`md-line-chart`](/components/line-chart/) — fills would obscure |
-| A share-of-total series that can go negative | [`md-line-chart`](/components/line-chart/) — `stack="percentage"` pins the y axis to 0–100 |
+| Comparing the shape of several independent series | [`awc-line-chart`](/components/line-chart/) |
+| Discrete categories | [`awc-bar-chart`](/components/bar-chart/) |
+| Parts of a single, non-time whole | [`awc-pie-chart`](/components/pie-chart/) |
+| An inline micro-trend | [`awc-sparkline`](/components/sparkline/) |
+| Exact values users must read | [`awc-table`](/components/table/) |
+| Series that cross each other frequently | [`awc-line-chart`](/components/line-chart/) — fills would obscure |
+| A share-of-total series that can go negative | [`awc-line-chart`](/components/line-chart/) — `stack="percentage"` pins the y axis to 0–100 |
 
 ## Stack modes
 
 :::caution[The default is `normal`, not `none`]
 This is the one prop where the area chart deliberately differs from
-[`md-line-chart`](/components/line-chart/). Setting `stack="none"` gives
+[`awc-line-chart`](/components/line-chart/). Setting `stack="none"` gives
 overlapping translucent fills, which get muddy fast.
 :::
 
@@ -92,7 +92,7 @@ magnitudes are never summed into one misleading total. The exception is
 ### Overlapping (un-stacked)
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="stack=none with a lower fill opacity"
   attrs={{ stack: 'none', 'fill-opacity': 0.35 }}
   fixture={{
@@ -107,7 +107,7 @@ magnitudes are never summed into one misleading total. The exception is
 ### Percentage
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Share-of-total"
   attrs={{ stack: 'percentage' }}
   fixture={{
@@ -123,7 +123,7 @@ magnitudes are never summed into one misleading total. The exception is
 ### Streamgraph (silhouette)
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Streamgraph"
   attrs={{ stack: 'silhouette', curve: 'smooth', legend: 'none' }}
   fixture={{
@@ -147,7 +147,7 @@ on a floating baseline has no meaningful top edge to trace.
 as a trend; `linear` is honest about where the measurements actually are.
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="curve=smooth vs curve=linear"
   storyId="charts-area-chart--area-spline"
   attrs={{ label: 'Smooth', stack: 'none', curve: 'smooth' }}
@@ -158,7 +158,7 @@ as a trend; `linear` is honest about where the measurements actually are.
 />
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="The same data with curve=linear"
   attrs={{ label: 'Linear', stack: 'none', curve: 'linear' }}
   fixture={{
@@ -180,7 +180,7 @@ its last point, so the name follows the end of the band instead of sitting in a
 legend the reader has to look back at.
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="show-labels — values on the plot"
   storyId="charts-area-chart--data-labels"
   attrs={{ label: 'Rainfall (mm)', stack: 'none', curve: 'smooth', 'show-labels': true }}
@@ -194,7 +194,7 @@ legend the reader has to look back at.
 />
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="series-labels — the name follows the band"
   storyId="charts-area-chart--area-race"
   attrs={{ label: 'Market share', stack: 'normal', curve: 'linear', 'series-labels': true }}
@@ -215,7 +215,7 @@ role: it follows the theme and stays legible in dark mode, where a hardcoded
 hex will not.
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Role names — primary, secondary, tertiary"
   attrs={{ label: 'Themed roles', stack: 'none' }}
   fixture={{
@@ -229,7 +229,7 @@ hex will not.
 />
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Explicit CSS colours — rgb, rgba and named"
   storyId="charts-area-chart--color-formats"
   attrs={{ label: 'Explicit colours', stack: 'none' }}
@@ -250,7 +250,7 @@ stretch so the small values stay readable instead of flattening against the
 baseline.
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="yAxis.breaks = 'auto'"
   storyId="charts-area-chart--axis-breaks"
   attrs={{ label: 'Monthly active users', stack: 'none', curve: 'smooth' }}
@@ -289,7 +289,7 @@ reads *low – high* and the screen-reader table gives both edges in one cell. A
 `null` row — or a null edge — is a gap that breaks the band.
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Daily minimum to maximum"
   attrs={{ curve: 'linear', legend: 'none' }}
   fixture={{
@@ -316,7 +316,7 @@ Give the two different colour roles. Sharing one leaves the legend showing two
 identical swatches, and the line has to fight the band for contrast.
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Daily spread with the mean drawn over it"
   storyId="charts-area-chart--range-with-line"
   attrs={{ curve: 'linear', legend: 'bottom', 'fill-opacity': 0.45 }}
@@ -366,7 +366,7 @@ An `xAxis` band shades the forecast half, labelling where measurement stops and
 projection starts.
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Forecast with 1σ / 2σ / 3σ confidence bands"
   storyId="charts-area-chart--fan-chart"
   attrs={{ label: 'Predicted net income', curve: 'linear', legend: 'none', grid: 'horizontal', 'fill-opacity': 1, 'title-align': 'center' }}
@@ -423,7 +423,7 @@ Stacking still applies along the value axis, so a percentage-stacked inverted
 chart reads as a composition profile: at any height, what is this made of?
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Composition by height"
   attrs={{ inverted: true, stack: 'percentage', curve: 'smooth', legend: 'bottom' }}
   fixture={{
@@ -446,7 +446,7 @@ for a dropped sensor reading, wrong for a period a series genuinely did not
 exist, where bridging invents data.
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Gaps left open vs bridged"
   attrs={{ stack: 'none', 'show-marks': true, 'fill-opacity': 0.3 }}
   fixture={{
@@ -480,7 +480,7 @@ negative.
 :::
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Net flow crossing zero"
   storyId="charts-area-chart--negative-values"
   attrs={{ label: 'Net cash flow', stack: 'none', curve: 'linear', 'show-marks': true, 'fill-opacity': 0.35, legend: 'bottom' }}
@@ -509,10 +509,10 @@ frame, and the chart redraws. Press play:
 <ComponentDemo
   html={`<div style="inline-size:100%;display:flex;flex-direction:column;gap:12px;">
   <div style="display:flex;align-items:center;gap:16px;">
-    <md-icon-button id="race-play" variant="filled" icon="play_arrow" aria-label="Play or pause"></md-icon-button>
-    <md-slider id="race-slider" min="2000" max="2024" step="0.1" value="2024" style="flex:1;" aria-label="Progress"></md-slider>
+    <awc-icon-button id="race-play" variant="filled" icon="play_arrow" aria-label="Play or pause"></awc-icon-button>
+    <awc-slider id="race-slider" min="2000" max="2024" step="0.1" value="2024" style="flex:1;" aria-label="Progress"></awc-slider>
   </div>
-  <md-area-chart id="race-chart" label="Energy mix" stack="normal" curve="linear" style="inline-size:100%;block-size:280px;"></md-area-chart>
+  <awc-area-chart id="race-chart" label="Energy mix" stack="normal" curve="linear" style="inline-size:100%;block-size:280px;"></awc-area-chart>
 </div>
 <script type="module">
   const YEARS  = [2000, 2004, 2008, 2012, 2016, 2020, 2024];
@@ -613,7 +613,7 @@ Zoom is a **view**. The window slices what the engine draws and leaves your
 — every event still reports **absolute** indices into the data you supplied.
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Drag the plot, or use the slider"
   attrs={{ zoom: 'both', stack: 'normal', label: 'Sessions' }}
   fixture={{
@@ -641,7 +641,7 @@ is no data. An empty `series` shows `label-empty` instead. The two never stack:
 slotted content (`slot="loader"`, `slot="empty"`) when text is not enough.
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="loading — the overlay, held on so you can see it"
   attrs={{ label: 'Traffic sources', loading: true, 'loading-label': 'Loading traffic…' }}
   fixture={{
@@ -655,7 +655,7 @@ spinner. The demo above keeps `loading` on permanently; in practice you clear it
 when the fetch resolves:
 
 ```ts
-const chart = document.querySelector('md-area-chart');
+const chart = document.querySelector('awc-area-chart');
 
 chart.loading = true;
 const rows = await fetch('/api/traffic').then((r) => r.json());
@@ -676,12 +676,12 @@ own layout — slot your own into `loader`; it replaces the default entirely.
 both are given.)
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Slotted linear loader"
   attrs={{ label: 'Traffic sources', loading: true }}
   fixture={{ series: [], xAxis: { data: [] }, yAxis: { label: 'Sessions' } }}
   innerHtml={`<div slot="loader" style="inline-size: min(320px, 70%); display: grid; gap: 12px; justify-items: center;">
-  <md-progress-indicator variant="linear" indeterminate label="Loading traffic" style="inline-size: 100%;"></md-progress-indicator>
+  <awc-progress-indicator variant="linear" indeterminate label="Loading traffic" style="inline-size: 100%;"></awc-progress-indicator>
   <span>Loading traffic…</span>
 </div>`}
 />
@@ -692,15 +692,15 @@ work moves left to right. Both are indeterminate here — use a determinate
 `value` only when you genuinely know the progress.
 
 <ChartDemo
-  tag="md-area-chart"
-  label="A circular md-progress-indicator slotted over the default loader"
+  tag="awc-area-chart"
+  label="A circular awc-progress-indicator slotted over the default loader"
   attrs={{ label: 'Traffic', loading: true, 'loading-label': 'Fetching traffic…' }}
   fixture={{ series: [], xAxis: { data: [] } }}
-  innerHtml={`<md-progress-indicator slot="loader" variant="circular" indeterminate size="40" label="Loading"></md-progress-indicator>`}
+  innerHtml={`<awc-progress-indicator slot="loader" variant="circular" indeterminate size="40" label="Loading"></awc-progress-indicator>`}
 />
 
 :::caution[Use the indicator components, not your own spinner]
-`md-progress-indicator` (linear or circular) and `md-loading-indicator` already
+`awc-progress-indicator` (linear or circular) and `awc-loading-indicator` already
 carry the MD3 motion tokens, the reduced-motion fallback and the right ARIA. A
 hand-rolled spinner in a `loader` slot gets none of that.
 :::
@@ -712,7 +712,7 @@ An empty `series` array shows `label-empty` in the middle of the plot. Slot
 action.
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Empty state"
   attrs={{ 'label-empty': 'No traffic recorded yet' }}
   fixture={{ series: [] }}
@@ -754,7 +754,7 @@ tell you — yesterday's total isn't at today's x — so the renderer closes ove
 its own data, which is the normal way to pull in context the chart doesn't have.
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="tooltipRenderer — totals and per-series share"
   storyId="charts-area-chart--stacked-inverted"
   attrs={{ label: 'Traffic sources', stack: 'normal', tooltip: 'axis', legend: 'bottom' }}
@@ -890,7 +890,7 @@ runtime, so it isn't in the parts table below — the table lists only parts
 declared in the component's own markup.)
 
 ```css
-md-area-chart::part(tooltip) {
+awc-area-chart::part(tooltip) {
   background: none;
   box-shadow: none;
 }
@@ -1003,7 +1003,7 @@ click the plot background for `mdAxisClick`, toggle a legend chip for
 console to watch the payloads described above arrive.
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Click a band, the plot background or a legend chip — every payload is logged"
   storyId="charts-area-chart--playground"
   attrs={{ label: 'Storage by type', stack: 'normal', zoom: 'slider', legend: 'bottom' }}
@@ -1068,7 +1068,7 @@ export function StorageChart() {
   // [prop] on a custom element is a PROPERTY binding, so the arrays arrive as
   // objects rather than stringified attributes — no ViewChild needed.
   template: \`
-    <md-area-chart
+    <awc-area-chart
       label="Storage by type"
       stack="normal"
       zoom="slider"
@@ -1080,7 +1080,7 @@ export function StorageChart() {
       (mdAxisClick)="onAxis($event)"
       (mdLegendClick)="onLegend($event)"
       (mdZoom)="onZoom($event)"
-    ></md-area-chart>
+    ></awc-area-chart>
   \`,
 })
 export class StorageChartComponent {
@@ -1117,7 +1117,7 @@ function onZoom(e: CustomEvent) {
 
 <template>
   <!-- :prop on a custom element is a property binding, so no ref is needed. -->
-  <md-area-chart
+  <awc-area-chart
     label="Storage by type"
     stack="normal"
     zoom="slider"
@@ -1144,7 +1144,7 @@ function onZoom(e: CustomEvent) {
 \x3C/script>
 
 <!-- Svelte assigns object values as properties on an upgraded custom element. -->
-<md-area-chart
+<awc-area-chart
   label="Storage by type"
   stack="normal"
   zoom="slider"
@@ -1183,11 +1183,11 @@ component's contract.
   don't rely on hue alone. With `stack="percentage"`, state that values are
   shares.
 - Honour `prefers-reduced-motion` with `no-animation` (or `animation="none"`).
-- Zoom controls are [`md-slider`](/components/slider/)s and need
+- Zoom controls are [`awc-slider`](/components/slider/)s and need
   `label-zoom-start` / `label-zoom-end` translated.
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Tab to the plot, then walk it with the arrow keys — Home and End jump to the ends"
   attrs={{
     label: 'Weekly sessions',
@@ -1214,15 +1214,15 @@ legend and zoom slider follow. Arrow keys follow the reading direction, so
 identical in both directions — only pixels move. See [RTL](/behaviour/rtl/).
 
 ```html
-<md-area-chart dir="rtl" label="مصادر الزيارات"></md-area-chart>
+<awc-area-chart dir="rtl" label="مصادر الزيارات"></awc-area-chart>
 ```
 
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;inline-size:100%;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">ltr</span>
-  <md-area-chart id="ac-dir-ltr" dir="ltr" label="Traffic sources" stack="normal" legend="bottom" height="200px"></md-area-chart>
+  <awc-area-chart id="ac-dir-ltr" dir="ltr" label="Traffic sources" stack="normal" legend="bottom" height="200px"></awc-area-chart>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl</span>
-  <md-area-chart id="ac-dir-rtl" dir="rtl" label="Traffic sources" stack="normal" legend="bottom" height="200px"></md-area-chart>
+  <awc-area-chart id="ac-dir-rtl" dir="rtl" label="Traffic sources" stack="normal" legend="bottom" height="200px"></awc-area-chart>
 </div>
 <script type="module">
   const xAxis = { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] };
@@ -1235,7 +1235,7 @@ identical in both directions — only pixels move. See [RTL](/behaviour/rtl/).
   }
 </script>`}
   label="Same markup, dir=ltr vs dir=rtl"
-  htmlForCode={`<md-area-chart id="traffic" dir="rtl" label="Traffic sources" stack="normal" legend="bottom"></md-area-chart>
+  htmlForCode={`<awc-area-chart id="traffic" dir="rtl" label="Traffic sources" stack="normal" legend="bottom"></awc-area-chart>
 
 <script type="module">
   const chart = document.getElementById('traffic');
@@ -1259,9 +1259,9 @@ so time now reads backwards.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;inline-size:100%;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">correct</span>
-  <md-area-chart id="ac-mirror-ok" dir="rtl" label="Traffic sources" stack="normal" legend="none" height="200px"></md-area-chart>
+  <awc-area-chart id="ac-mirror-ok" dir="rtl" label="Traffic sources" stack="normal" legend="none" height="200px"></awc-area-chart>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">wrong</span>
-  <md-area-chart id="ac-mirror-bad" dir="rtl" label="Traffic sources" stack="normal" legend="none" height="200px"></md-area-chart>
+  <awc-area-chart id="ac-mirror-bad" dir="rtl" label="Traffic sources" stack="normal" legend="none" height="200px"></awc-area-chart>
 </div>
 <script type="module">
   const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'];
@@ -1280,7 +1280,7 @@ so time now reads backwards.
   });
 </script>`}
   label="Reading-order data vs hand-reversed data, both under dir=rtl"
-  htmlForCode={`<md-area-chart id="traffic-rtl" dir="rtl" label="Traffic sources" stack="normal"></md-area-chart>
+  htmlForCode={`<awc-area-chart id="traffic-rtl" dir="rtl" label="Traffic sources" stack="normal"></awc-area-chart>
 
 <script type="module">
   const chart = document.getElementById('traffic-rtl');
@@ -1301,15 +1301,15 @@ sets the same signal for every chart beneath it; a local `density` wins over it.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;inline-size:100%;">
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">0</span>
-  <md-area-chart id="ac-den-0" density="0" label="Sessions" stack="normal" legend="none" height="170px"></md-area-chart>
+  <awc-area-chart id="ac-den-0" density="0" label="Sessions" stack="normal" legend="none" height="170px"></awc-area-chart>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-1</span>
-  <md-area-chart id="ac-den-1" density="-1" label="Sessions" stack="normal" legend="none" height="170px"></md-area-chart>
+  <awc-area-chart id="ac-den-1" density="-1" label="Sessions" stack="normal" legend="none" height="170px"></awc-area-chart>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-2</span>
-  <md-area-chart id="ac-den-2" density="-2" label="Sessions" stack="normal" legend="none" height="170px"></md-area-chart>
+  <awc-area-chart id="ac-den-2" density="-2" label="Sessions" stack="normal" legend="none" height="170px"></awc-area-chart>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-3</span>
-  <md-area-chart id="ac-den-3" density="-3" label="Sessions" stack="normal" legend="none" height="170px"></md-area-chart>
+  <awc-area-chart id="ac-den-3" density="-3" label="Sessions" stack="normal" legend="none" height="170px"></awc-area-chart>
   <span style="inline-size:3.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">-4</span>
-  <md-area-chart id="ac-den-4" density="-4" label="Sessions" stack="normal" legend="none" height="170px"></md-area-chart>
+  <awc-area-chart id="ac-den-4" density="-4" label="Sessions" stack="normal" legend="none" height="170px"></awc-area-chart>
 </div>
 <script type="module">
   const xAxis = { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] };
@@ -1322,7 +1322,7 @@ sets the same signal for every chart beneath it; a local `density` wins over it.
   }
 </script>`}
   label="Density 0 through -4 — padding, corner radius and axis type all taper"
-  htmlForCode={`<md-area-chart id="sessions" density="-2" label="Sessions" stack="normal"></md-area-chart>
+  htmlForCode={`<awc-area-chart id="sessions" density="-2" label="Sessions" stack="normal"></awc-area-chart>
 
 <script type="module">
   const chart = document.getElementById('sessions');
@@ -1337,7 +1337,7 @@ sets the same signal for every chart beneath it; a local `density` wins over it.
 
 :::caution[Density reaches the zoom slider too]
 `--md-sys-density-scale` inherits, so a chart at `-4` also tightens the
-[`md-slider`](/components/slider/) under its plot — its thumb hit area bottoms
+[`awc-slider`](/components/slider/) under its plot — its thumb hit area bottoms
 out at its own floor rather than staying at the full target. Don't reach for a
 lower rung just to fit a chart into a box: set `--md-area-chart-aspect-ratio` or
 the `height` attribute instead. See
@@ -1352,9 +1352,9 @@ at, density decides how much room the surface takes around the plot.
 <ComponentDemo
   html={`<div style="display:grid;grid-template-columns:auto 1fr;gap:14px 16px;align-items:center;inline-size:100%;">
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl · 0</span>
-  <md-area-chart id="ac-rd-0" dir="rtl" density="0" label="Sessions" stack="normal" legend="none" height="180px"></md-area-chart>
+  <awc-area-chart id="ac-rd-0" dir="rtl" density="0" label="Sessions" stack="normal" legend="none" height="180px"></awc-area-chart>
   <span style="inline-size:4.5rem;opacity:.65;font-size:.75rem;font-family:ui-monospace,monospace;">rtl · -3</span>
-  <md-area-chart id="ac-rd-3" dir="rtl" density="-3" label="Sessions" stack="normal" legend="none" height="180px"></md-area-chart>
+  <awc-area-chart id="ac-rd-3" dir="rtl" density="-3" label="Sessions" stack="normal" legend="none" height="180px"></awc-area-chart>
 </div>
 <script type="module">
   const xAxis = { data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] };
@@ -1367,7 +1367,7 @@ at, density decides how much room the surface takes around the plot.
   }
 </script>`}
   label="dir=rtl at density 0 and -3"
-  htmlForCode={`<md-area-chart id="sessions-rtl" dir="rtl" density="-3" label="Sessions" stack="normal"></md-area-chart>
+  htmlForCode={`<awc-area-chart id="sessions-rtl" dir="rtl" density="-3" label="Sessions" stack="normal"></awc-area-chart>
 
 <script type="module">
   const chart = document.getElementById('sessions-rtl');
@@ -1423,7 +1423,7 @@ translating; they interpolate the values.
 </div>
 
 ```css
-md-area-chart.dashboard {
+awc-area-chart.dashboard {
   --md-area-chart-background: var(--md-sys-color-surface-container);
   --md-area-chart-padding: 16px;
   --md-area-chart-shape: 16px;
@@ -1441,7 +1441,7 @@ dashboard retints at once.
 | `--md-chart-grid-color` | The gridlines across the plot | `--md-sys-color-outline-variant` at 50% (an override is used verbatim) |
 
 <ChartDemo
-  tag="md-area-chart"
+  tag="awc-area-chart"
   label="Themed instance — surface, radius and a tinted axis and grid"
   wrapperStyle="--md-chart-axis-color: #7c6fd6; --md-chart-grid-color: rgba(124, 111, 214, 0.22);"
   style="--md-area-chart-background: var(--md-sys-color-surface-container); --md-area-chart-padding: 20px; --md-area-chart-shape: 20px;"
@@ -1476,7 +1476,7 @@ slider: `zoom-track`, `zoom-window`, `zoom-handle`.
   .ac-parted::part(zoom-handle) { background: #4b3fa8; }
   .ac-parted::part(zoom-pan)    { background: rgba(75, 63, 168, .18); border-radius: 999px; }
 </style>
-<md-area-chart id="ac-parts" class="ac-parted" label="Sessions" stack="normal" zoom="slider" height="260px"></md-area-chart>
+<awc-area-chart id="ac-parts" class="ac-parted" label="Sessions" stack="normal" zoom="slider" height="260px"></awc-area-chart>
 <script type="module">
   Object.assign(document.getElementById('ac-parts'), {
     xAxis: { data: ['T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'T8', 'T9', 'T10', 'T11', 'T12'] },
@@ -1487,7 +1487,7 @@ slider: `zoom-track`, `zoom-window`, `zoom-handle`.
   });
 </script>`}
   label="::part() overrides — drag the zoom slider to see all four parts"
-  htmlForCode={`<md-area-chart id="sessions-parts" class="parted" label="Sessions" stack="normal" zoom="slider"></md-area-chart>
+  htmlForCode={`<awc-area-chart id="sessions-parts" class="parted" label="Sessions" stack="normal" zoom="slider"></awc-area-chart>
 
 <script type="module">
   const chart = document.getElementById('sessions-parts');
@@ -1504,21 +1504,21 @@ The stylesheet that markup pairs with — `::part()` reaches into the shadow roo
 from ordinary CSS, so it works identically in every framework above:
 
 ```css
-md-area-chart.parted::part(canvas)      { outline: 1px dashed rgba(124, 111, 214, 0.55); outline-offset: 4px; }
-md-area-chart.parted::part(zoom-window) { background: #7c6fd6; }
-md-area-chart.parted::part(zoom-handle) { background: #4b3fa8; }
-md-area-chart.parted::part(zoom-pan)    { background: rgba(75, 63, 168, 0.18); border-radius: 999px; }
+awc-area-chart.parted::part(canvas)      { outline: 1px dashed rgba(124, 111, 214, 0.55); outline-offset: 4px; }
+awc-area-chart.parted::part(zoom-window) { background: #7c6fd6; }
+awc-area-chart.parted::part(zoom-handle) { background: #4b3fa8; }
+awc-area-chart.parted::part(zoom-pan)    { background: rgba(75, 63, 168, 0.18); border-radius: 999px; }
 ```
 
 
 ## Related
 
-[`md-line-chart`](/components/line-chart/) ·
-[`md-bar-chart`](/components/bar-chart/) ·
-[`md-pie-chart`](/components/pie-chart/) ·
-[`md-sparkline`](/components/sparkline/) ·
-[`md-slider`](/components/slider/)
+[`awc-line-chart`](/components/line-chart/) ·
+[`awc-bar-chart`](/components/bar-chart/) ·
+[`awc-pie-chart`](/components/pie-chart/) ·
+[`awc-sparkline`](/components/sparkline/) ·
+[`awc-slider`](/components/slider/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-area-chart" />
+<LLMContext tag="awc-area-chart" />

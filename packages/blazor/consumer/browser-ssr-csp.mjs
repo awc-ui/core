@@ -8,7 +8,7 @@ assert.ok(['Server', 'WebAssembly', 'Auto'].includes(mode));
 assert.ok(['relaxed-styles', 'external-styles'].includes(profile));
 const relaxed = profile === 'relaxed-styles';
 const framework = url => /\/_framework\/blazor\.web(?:\.[^/.]+)?\.js$/.test(url.pathname);
-const selectors = ['md-text-field', 'md-checkbox', 'md-select', 'md-button'];
+const selectors = ['awc-text-field', 'awc-checkbox', 'awc-select', 'awc-button'];
 
 async function documentState(page) {
   return page.evaluate(tags => Object.fromEntries(tags.map(tag => {
@@ -58,10 +58,10 @@ async function checkFirstPaint(browser, scriptsDisabled) {
       if (relaxed) assert.ok(shadow.width > 0, `SSR control is hidden: ${tag}`);
     }
     if (relaxed) {
-      await expect(page.locator('awc-shell > md-text-field input')).toHaveValue('Initial');
+      await expect(page.locator('awc-shell > awc-text-field input')).toHaveValue('Initial');
       await expect(page.getByRole('group', { name: 'Send updates' }).getByRole('img', { name: 'Mixed' })).toBeVisible();
-      await expect(page.locator('[data-awc-browser-placeholder="md-select"]')).toContainText('Southern region');
-      await expect(page.locator('[data-awc-browser-placeholder="md-button"]')).toHaveText('Continue order');
+      await expect(page.locator('[data-awc-browser-placeholder="awc-select"]')).toContainText('Southern region');
+      await expect(page.locator('[data-awc-browser-placeholder="awc-button"]')).toHaveText('Continue order');
       await expect(page.getByRole('button', { name: 'Continue order' })).toHaveCount(0);
     }
     if (scriptsDisabled) return { state };
@@ -107,9 +107,9 @@ async function checkActivation(browser, visit) {
     await expect(page.locator('#bound-value')).toHaveText('Under the SSR CSP');
     await page.getByRole('checkbox', { name: 'Send updates' }).press('Space');
     await expect(page.locator('#bound-updates')).toHaveText('checked | ordinary');
-    const select = page.locator('awc-shell > md-select');
-    await select.locator('md-text-field[part="field"] input').press('ArrowDown');
-    await select.locator('md-menu-item').filter({ hasText: 'Northern region' }).click();
+    const select = page.locator('awc-shell > awc-select');
+    await select.locator('awc-text-field[part="field"] input').press('ArrowDown');
+    await select.locator('awc-menu-item').filter({ hasText: 'Northern region' }).click();
     await expect(page.locator('#bound-region')).toHaveText('north');
     await page.getByRole('button', { name: 'Continue order' }).click();
     await expect(page.locator('#continue-count')).toHaveText('1');

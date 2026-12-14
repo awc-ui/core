@@ -18,8 +18,8 @@ loads so nothing jumps when it arrives.
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 16px; align-items: flex-start; width: 100%;">
-  <md-skeleton variant="circular" width="40px" height="40px" announce="false"></md-skeleton>
-  <md-skeleton variant="text" lines="3" full-width announce="false"></md-skeleton>
+  <awc-skeleton variant="circular" width="40px" height="40px" announce="false"></awc-skeleton>
+  <awc-skeleton variant="text" lines="3" full-width announce="false"></awc-skeleton>
 </div>`}
   label="Live preview"
   storyId="communication-skeleton--playground"
@@ -42,7 +42,7 @@ twenty live regions all announcing "Loading". Wrap the region in **one**
 
 ## Install
 
-<ComponentSetup tag="md-skeleton" example="" />
+<ComponentSetup tag="awc-skeleton" example="" />
 
 ## When to use
 
@@ -55,17 +55,17 @@ twenty live regions all announcing "Loading". Wrap the region in **one**
 
 | Situation | Use instead |
 |---|---|
-| Unknown or unstructured content shape | [`md-loading-indicator`](/components/loading-indicator/) |
-| A determinate operation with known progress | [`md-progress-indicator`](/components/progress-indicator/) |
+| Unknown or unstructured content shape | [`awc-loading-indicator`](/components/loading-indicator/) |
+| A determinate operation with known progress | [`awc-progress-indicator`](/components/progress-indicator/) |
 | A very short load (under 300ms) | Nothing — a flashing skeleton is worse than the wait |
-| A button working after a click | [`md-button`](/components/button/) with `loading` |
+| A button working after a click | [`awc-button`](/components/button/) with `loading` |
 | Data that failed to load | An error state — never a permanent skeleton |
-| A background task not blocking the view | [`md-progress-indicator`](/components/progress-indicator/) (linear) |
+| A background task not blocking the view | [`awc-progress-indicator`](/components/progress-indicator/) (linear) |
 
 :::caution[Only when the shape is known]
 A skeleton is a promise about what is about to appear. If you cannot predict the
 layout, that promise is false — use
-[`md-loading-indicator`](/components/loading-indicator/) instead.
+[`awc-loading-indicator`](/components/loading-indicator/) instead.
 :::
 
 ## Variants
@@ -79,10 +79,10 @@ layout, that promise is false — use
 
 <ComponentDemo
   html={`<div style="display: flex; gap: 16px; align-items: center; width: 100%;">
-  <md-skeleton variant="text" width="180px" announce="false"></md-skeleton>
-  <md-skeleton variant="rectangular" width="120px" height="72px" announce="false"></md-skeleton>
-  <md-skeleton variant="rounded" width="120px" height="72px" announce="false"></md-skeleton>
-  <md-skeleton variant="circular" width="48px" height="48px" announce="false"></md-skeleton>
+  <awc-skeleton variant="text" width="180px" announce="false"></awc-skeleton>
+  <awc-skeleton variant="rectangular" width="120px" height="72px" announce="false"></awc-skeleton>
+  <awc-skeleton variant="rounded" width="120px" height="72px" announce="false"></awc-skeleton>
+  <awc-skeleton variant="circular" width="48px" height="48px" announce="false"></awc-skeleton>
 </div>`}
   label="All four variants"
   storyId="communication-skeleton--all-variants"
@@ -99,7 +99,7 @@ The other three variants always render a single shape; `lines` on
 :::
 
 <ComponentDemo
-  html={`<md-skeleton variant="text" lines="4" full-width announce="false"></md-skeleton>`}
+  html={`<awc-skeleton variant="text" lines="4" full-width announce="false"></awc-skeleton>`}
   label="Four text lines, last one tapered"
 />
 
@@ -112,9 +112,9 @@ container-filling shortcuts — `full-width` wins over a fixed `width` and over
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
-  <md-skeleton variant="rounded" full-width height="140px" announce="false"></md-skeleton>
-  <md-skeleton variant="text" width="60ch" announce="false"></md-skeleton>
-  <md-skeleton variant="text" width="40%" announce="false"></md-skeleton>
+  <awc-skeleton variant="rounded" full-width height="140px" announce="false"></awc-skeleton>
+  <awc-skeleton variant="text" width="60ch" announce="false"></awc-skeleton>
+  <awc-skeleton variant="text" width="40%" announce="false"></awc-skeleton>
 </div>`}
   label="full-width, a ch width, and a percentage"
 />
@@ -125,13 +125,13 @@ either box below and the shapes reflow rather than staying at their mount size:
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 24px; max-inline-size: 640px;">
   <div style="resize: both; overflow: auto; inline-size: 320px; block-size: 200px; min-inline-size: 160px; min-block-size: 96px; padding: 12px; border: 1px dashed var(--md-sys-color-outline); border-radius: 12px;">
-    <md-skeleton variant="rounded" animation="wave" full-width full-height announce="false"></md-skeleton>
+    <awc-skeleton variant="rounded" animation="wave" full-width full-height announce="false"></awc-skeleton>
   </div>
   <div style="resize: both; overflow: auto; inline-size: 480px; block-size: 140px; min-inline-size: 240px; min-block-size: 72px; padding: 12px; border: 1px dashed var(--md-sys-color-outline); border-radius: 12px;">
     <div style="display: flex; gap: 12px; block-size: 100%;">
-      <md-skeleton variant="circular" full-height announce="false"></md-skeleton>
-      <md-skeleton variant="rounded" full-width full-height style="flex: 1;" announce="false"></md-skeleton>
-      <md-skeleton variant="rounded" full-height width="80px" announce="false"></md-skeleton>
+      <awc-skeleton variant="circular" full-height announce="false"></awc-skeleton>
+      <awc-skeleton variant="rounded" full-width full-height style="flex: 1;" announce="false"></awc-skeleton>
+      <awc-skeleton variant="rounded" full-height width="80px" announce="false"></awc-skeleton>
     </div>
   </div>
 </div>`}
@@ -152,9 +152,9 @@ it grows as a circle rather than stretching into an ellipse.
 
 <ComponentDemo
   html={`<div style="display: flex; flex-direction: column; gap: 12px; width: 100%;">
-  <md-skeleton variant="rounded" full-width height="48px" animation="pulse" announce="false"></md-skeleton>
-  <md-skeleton variant="rounded" full-width height="48px" animation="wave" announce="false"></md-skeleton>
-  <md-skeleton variant="rounded" full-width height="48px" animation="none" announce="false"></md-skeleton>
+  <awc-skeleton variant="rounded" full-width height="48px" animation="pulse" announce="false"></awc-skeleton>
+  <awc-skeleton variant="rounded" full-width height="48px" animation="wave" announce="false"></awc-skeleton>
+  <awc-skeleton variant="rounded" full-width height="48px" animation="none" announce="false"></awc-skeleton>
 </div>`}
   label="pulse, wave, none"
   storyId="communication-skeleton--animations"
@@ -182,9 +182,9 @@ motion, the first two shapes are already static and the note under them says so.
   }
 </style>
 <div style="display: flex; flex-direction: column; gap: 12px; inline-size: 100%;">
-  <md-skeleton variant="rounded" full-width height="40px" animation="pulse" announce="false"></md-skeleton>
-  <md-skeleton variant="rounded" full-width height="40px" animation="wave" announce="false"></md-skeleton>
-  <md-skeleton variant="rounded" full-width height="40px" animation="none" announce="false"></md-skeleton>
+  <awc-skeleton variant="rounded" full-width height="40px" animation="pulse" announce="false"></awc-skeleton>
+  <awc-skeleton variant="rounded" full-width height="40px" animation="wave" announce="false"></awc-skeleton>
+  <awc-skeleton variant="rounded" full-width height="40px" animation="none" announce="false"></awc-skeleton>
   <p class="rm-state">
     <span class="rm-full">Your system allows motion — pulse and wave are animating; only the third is static.</span>
     <span class="rm-reduced">Your system requests reduced motion — all three are static, including pulse and wave.</span>
@@ -207,12 +207,12 @@ skeleton inside it.
 <TechnologyTabs
   html={`<div role="status" aria-label="Loading contacts">
   <div class="row">
-    <md-skeleton variant="circular" width="40px" height="40px" announce="false"></md-skeleton>
-    <md-skeleton variant="text" full-width announce="false"></md-skeleton>
+    <awc-skeleton variant="circular" width="40px" height="40px" announce="false"></awc-skeleton>
+    <awc-skeleton variant="text" full-width announce="false"></awc-skeleton>
   </div>
   <div class="row">
-    <md-skeleton variant="circular" width="40px" height="40px" announce="false"></md-skeleton>
-    <md-skeleton variant="text" full-width announce="false"></md-skeleton>
+    <awc-skeleton variant="circular" width="40px" height="40px" announce="false"></awc-skeleton>
+    <awc-skeleton variant="text" full-width announce="false"></awc-skeleton>
   </div>
 </div>`}
   react={`import { MdSkeleton } from '@awc-ui/react';
@@ -234,8 +234,8 @@ export function ContactsLoading({ rows = 3 }: { rows?: number }) {
   template: \`
     <div role="status" aria-label="Loading contacts">
       <div class="row" *ngFor="let row of rows">
-        <md-skeleton variant="circular" width="40px" height="40px" announce="false"></md-skeleton>
-        <md-skeleton variant="text" full-width announce="false"></md-skeleton>
+        <awc-skeleton variant="circular" width="40px" height="40px" announce="false"></awc-skeleton>
+        <awc-skeleton variant="text" full-width announce="false"></awc-skeleton>
       </div>
     </div>
   \`,
@@ -246,16 +246,16 @@ export class ContactsLoadingComponent {
   vue={`<template>
   <div role="status" aria-label="Loading contacts">
     <div class="row" v-for="i in 3" :key="i">
-      <md-skeleton variant="circular" width="40px" height="40px" announce="false" />
-      <md-skeleton variant="text" full-width announce="false" />
+      <awc-skeleton variant="circular" width="40px" height="40px" announce="false" />
+      <awc-skeleton variant="text" full-width announce="false" />
     </div>
   </div>
 </template>`}
   svelte={`<div role="status" aria-label="Loading contacts">
   {#each Array(3) as _, i}
     <div class="row">
-      <md-skeleton variant="circular" width="40px" height="40px" announce="false" />
-      <md-skeleton variant="text" full-width announce="false" />
+      <awc-skeleton variant="circular" width="40px" height="40px" announce="false" />
+      <awc-skeleton variant="text" full-width announce="false" />
     </div>
   {/each}
 </div>`}
@@ -264,17 +264,17 @@ export class ContactsLoadingComponent {
 <ComponentDemo
   html={`<div role="status" aria-label="Loading contacts" style="display: grid; gap: 16px; inline-size: 100%; max-inline-size: 420px;">
   <div style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; background: var(--md-sys-color-surface-container-low); border-radius: 16px;">
-    <md-skeleton variant="circular" width="40px" height="40px" announce="false"></md-skeleton>
+    <awc-skeleton variant="circular" width="40px" height="40px" announce="false"></awc-skeleton>
     <div style="flex: 1;">
-      <md-skeleton width="50%" style="margin-block-end: 8px;" announce="false"></md-skeleton>
-      <md-skeleton lines="2" announce="false"></md-skeleton>
+      <awc-skeleton width="50%" style="margin-block-end: 8px;" announce="false"></awc-skeleton>
+      <awc-skeleton lines="2" announce="false"></awc-skeleton>
     </div>
   </div>
   <div style="display: flex; gap: 12px; align-items: flex-start; padding: 16px; background: var(--md-sys-color-surface-container-low); border-radius: 16px;">
-    <md-skeleton variant="circular" width="40px" height="40px" announce="false"></md-skeleton>
+    <awc-skeleton variant="circular" width="40px" height="40px" announce="false"></awc-skeleton>
     <div style="flex: 1;">
-      <md-skeleton width="50%" style="margin-block-end: 8px;" announce="false"></md-skeleton>
-      <md-skeleton lines="2" announce="false"></md-skeleton>
+      <awc-skeleton width="50%" style="margin-block-end: 8px;" announce="false"></awc-skeleton>
+      <awc-skeleton lines="2" announce="false"></awc-skeleton>
     </div>
   </div>
 </div>`}
@@ -315,9 +315,9 @@ real card arrives.
 
 <ComponentDemo
   html={`<div role="status" aria-label="Loading article" style="inline-size: 100%; max-inline-size: 320px; display: flex; flex-direction: column; gap: 12px;">
-  <md-skeleton variant="rounded" full-width height="160px" announce="false"></md-skeleton>
-  <md-skeleton variant="text" width="70%" announce="false"></md-skeleton>
-  <md-skeleton variant="text" lines="3" full-width announce="false"></md-skeleton>
+  <awc-skeleton variant="rounded" full-width height="160px" announce="false"></awc-skeleton>
+  <awc-skeleton variant="text" width="70%" announce="false"></awc-skeleton>
+  <awc-skeleton variant="text" lines="3" full-width announce="false"></awc-skeleton>
 </div>`}
   label="Card skeleton"
   storyId="communication-skeleton--loading-card"
@@ -363,28 +363,28 @@ to prevent. See [Density](/behaviour/density/).
   html={`<p style="margin: 0 0 8px; font: 500 12px/1.2 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--md-sys-color-on-surface-variant);">Text (3 lines)</p>
 <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-block-end: 24px;">
 <div style="display: flex; gap: 20px; align-items: flex-start; inline-size: 100%; flex-wrap: wrap;">
-  <div style="flex: 1 1 140px; min-inline-size: 130px;"><md-skeleton variant="text" lines="3" density="0" full-width announce="false"></md-skeleton></div>
-  <div style="flex: 1 1 140px; min-inline-size: 130px;"><md-skeleton variant="text" lines="3" density="-1" full-width announce="false"></md-skeleton></div>
-  <div style="flex: 1 1 140px; min-inline-size: 130px;"><md-skeleton variant="text" lines="3" density="-2" full-width announce="false"></md-skeleton></div>
-  <div style="flex: 1 1 140px; min-inline-size: 130px;"><md-skeleton variant="text" lines="3" density="-3" full-width announce="false"></md-skeleton></div>
-  <div style="flex: 1 1 140px; min-inline-size: 130px;"><md-skeleton variant="text" lines="3" density="-4" full-width announce="false"></md-skeleton></div>
+  <div style="flex: 1 1 140px; min-inline-size: 130px;"><awc-skeleton variant="text" lines="3" density="0" full-width announce="false"></awc-skeleton></div>
+  <div style="flex: 1 1 140px; min-inline-size: 130px;"><awc-skeleton variant="text" lines="3" density="-1" full-width announce="false"></awc-skeleton></div>
+  <div style="flex: 1 1 140px; min-inline-size: 130px;"><awc-skeleton variant="text" lines="3" density="-2" full-width announce="false"></awc-skeleton></div>
+  <div style="flex: 1 1 140px; min-inline-size: 130px;"><awc-skeleton variant="text" lines="3" density="-3" full-width announce="false"></awc-skeleton></div>
+  <div style="flex: 1 1 140px; min-inline-size: 130px;"><awc-skeleton variant="text" lines="3" density="-4" full-width announce="false"></awc-skeleton></div>
 </div>
 </div>
 <p style="margin: 0 0 8px; font: 500 12px/1.2 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--md-sys-color-on-surface-variant);">Rounded</p>
 <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-block-end: 24px;">
-  <md-skeleton variant="rounded" width="88px" height="56px" density="0" announce="false"></md-skeleton>
-  <md-skeleton variant="rounded" width="88px" height="56px" density="-1" announce="false"></md-skeleton>
-  <md-skeleton variant="rounded" width="88px" height="56px" density="-2" announce="false"></md-skeleton>
-  <md-skeleton variant="rounded" width="88px" height="56px" density="-3" announce="false"></md-skeleton>
-  <md-skeleton variant="rounded" width="88px" height="56px" density="-4" announce="false"></md-skeleton>
+  <awc-skeleton variant="rounded" width="88px" height="56px" density="0" announce="false"></awc-skeleton>
+  <awc-skeleton variant="rounded" width="88px" height="56px" density="-1" announce="false"></awc-skeleton>
+  <awc-skeleton variant="rounded" width="88px" height="56px" density="-2" announce="false"></awc-skeleton>
+  <awc-skeleton variant="rounded" width="88px" height="56px" density="-3" announce="false"></awc-skeleton>
+  <awc-skeleton variant="rounded" width="88px" height="56px" density="-4" announce="false"></awc-skeleton>
 </div>
 <p style="margin: 0 0 8px; font: 500 12px/1.2 system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--md-sys-color-on-surface-variant);">Circular</p>
 <div style="display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-block-end: 24px;">
-  <md-skeleton variant="circular" density="0" announce="false"></md-skeleton>
-  <md-skeleton variant="circular" density="-1" announce="false"></md-skeleton>
-  <md-skeleton variant="circular" density="-2" announce="false"></md-skeleton>
-  <md-skeleton variant="circular" density="-3" announce="false"></md-skeleton>
-  <md-skeleton variant="circular" density="-4" announce="false"></md-skeleton>
+  <awc-skeleton variant="circular" density="0" announce="false"></awc-skeleton>
+  <awc-skeleton variant="circular" density="-1" announce="false"></awc-skeleton>
+  <awc-skeleton variant="circular" density="-2" announce="false"></awc-skeleton>
+  <awc-skeleton variant="circular" density="-3" announce="false"></awc-skeleton>
+  <awc-skeleton variant="circular" density="-4" announce="false"></awc-skeleton>
 </div>`}
   label="Density rungs, by variant"
 />
@@ -409,14 +409,14 @@ on the wrapping live region too.
 **CSS part** — `shape`.
 
 <ComponentDemo
-  html={`<md-skeleton
+  html={`<awc-skeleton
   variant="rounded"
   full-width
   height="64px"
   animation="wave"
   announce="false"
   style="--md-skeleton-color: var(--md-sys-color-secondary-container); --md-skeleton-wave-duration: 2.4s;"
-></md-skeleton>`}
+></awc-skeleton>`}
   label="Themed skeleton"
   storyId="communication-skeleton--custom-css"
 />
@@ -429,12 +429,12 @@ is the counterpart to this one.
 
 ## Related
 
-[`md-loading-indicator`](/components/loading-indicator/) ·
-[`md-progress-indicator`](/components/progress-indicator/) ·
-[`md-card`](/components/card/) ·
-[`md-list`](/components/list/) ·
-[`md-avatar`](/components/avatar/)
+[`awc-loading-indicator`](/components/loading-indicator/) ·
+[`awc-progress-indicator`](/components/progress-indicator/) ·
+[`awc-card`](/components/card/) ·
+[`awc-list`](/components/list/) ·
+[`awc-avatar`](/components/avatar/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-skeleton" />
+<LLMContext tag="awc-skeleton" />

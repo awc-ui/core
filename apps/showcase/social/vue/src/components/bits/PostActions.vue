@@ -24,30 +24,30 @@ const saveListeners = { mdClick: () => emit('save') };
 
 <template>
   <div class="post-actions">
-    <md-icon-button
+    <awc-icon-button
       v-awc="{ on: likeListeners }"
       class="post-actions__like"
       :icon="props.liked ? 'favorite' : 'favorite_border'"
       :color="props.liked ? 'error' : undefined"
       :data-on="props.liked ? '' : undefined"
       :aria-label="t(props.liked ? 'social.action.unlike' : 'social.action.like')"
-    ></md-icon-button>
-    <md-icon-button
+    ></awc-icon-button>
+    <awc-icon-button
       v-awc="{ on: commentListeners }"
       icon="mode_comment"
       :aria-label="t('social.action.comment')"
-    ></md-icon-button>
-    <md-icon-button
+    ></awc-icon-button>
+    <awc-icon-button
       v-awc="{ on: shareListeners }"
       icon="send"
       :aria-label="t('social.action.share')"
-    ></md-icon-button>
+    ></awc-icon-button>
     <span class="post-actions__spacer"></span>
-    <md-icon-button
+    <awc-icon-button
       v-awc="{ on: saveListeners }"
       :icon="props.saved ? 'bookmark' : 'bookmark_border'"
       :data-on="props.saved ? '' : undefined"
       :aria-label="t(props.saved ? 'social.action.unsave' : 'social.action.save')"
-    ></md-icon-button>
+    ></awc-icon-button>
   </div>
 </template>

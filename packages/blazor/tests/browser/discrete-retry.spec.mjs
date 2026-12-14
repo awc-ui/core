@@ -15,25 +15,25 @@ for (const [profile, mode, renderer, warm = false] of [
         try {
           const page = await context.newPage();
           if (warm) {
-            await page.goto(`/md-${kind}/wasm/prerender-on`);
+            await page.goto(`/awc-${kind}/wasm/prerender-on`);
             await expect(page.getByTestId('runtime')).toHaveText('WebAssembly', { timeout: 120_000 });
           }
           const channel = await observeControlChannel(page, 0);
-          await page.goto(`/md-${kind}/${mode}/prerender-on`);
+          await page.goto(`/awc-${kind}/${mode}/prerender-on`);
           await expect(page.getByTestId('runtime')).toHaveText(renderer, { timeout: 120_000 });
           const shell = kind === 'checkbox' ? page.locator('form awc-shell').first() : page.getByTestId('ordered-select').locator('awc-shell');
           await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/);
           const draft = kind === 'checkbox' ? 1 : 'High';
           await page.evaluate(({ draft, failure }) => window.__awcLatency.editFailures.set(draft, failure), { draft, failure });
           if (kind === 'checkbox') {
-            await shell.locator('md-checkbox').press('Space');
+            await shell.locator('awc-checkbox').press('Space');
             await expect(page.getByTestId('accepted')).toHaveText(failure === 'before' ? 'False' : 'True');
-            await expect(shell.locator('md-checkbox')).toHaveAttribute('aria-checked', 'true');
+            await expect(shell.locator('awc-checkbox')).toHaveAttribute('aria-checked', 'true');
           } else {
-            const select = shell.locator('md-select');
+            const select = shell.locator('awc-select');
             const trigger = select.locator('input').first();
             await trigger.press('ArrowDown');
-            await select.locator('md-menu-item').filter({ hasText: 'Eastern region' }).click();
+            await select.locator('awc-menu-item').filter({ hasText: 'Eastern region' }).click();
             await expect(page.getByTestId('ordered-model')).toHaveText(failure === 'before' ? 'Normal' : 'High');
             await expect(trigger).toHaveValue('Eastern region');
           }
@@ -70,14 +70,14 @@ scenario('FR-24 MdSelect stays active when a pre-reset edit rejects late', engin
   try {
     const page = await context.newPage();
     const channel = await observeControlChannel(page, 0);
-    await page.goto('/md-select/server/prerender-on');
+    await page.goto('/awc-select/server/prerender-on');
     const shell = page.getByTestId('ordered-select').locator('awc-shell');
-    const select = shell.locator('md-select');
+    const select = shell.locator('awc-select');
     const trigger = select.locator('input').first();
     const model = page.getByTestId('ordered-model');
     const chooseEast = async () => {
       await trigger.press('ArrowDown');
-      await select.locator('md-menu-item').filter({ hasText: 'Eastern region' }).click();
+      await select.locator('awc-menu-item').filter({ hasText: 'Eastern region' }).click();
     };
     await expect(shell).toHaveAttribute('data-awc-ready', /\battached\b/);
     await page.evaluate(() => window.__awcLatency.holds.set('High', null));

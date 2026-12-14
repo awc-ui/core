@@ -45,10 +45,10 @@
             </div>
             <Peaks peaks={track.peaks} />
             <div class="row">
-              <md-button class="track__play" variant="filled" icon={playing ? 'pause' : 'play_arrow'}
+              <awc-button class="track__play" variant="filled" icon={playing ? 'pause' : 'play_arrow'}
                 on:click={() => (current ? toggle() : track && play(track))}
-              >{$t(playing ? 'music.action.pause' : 'music.action.play')}</md-button>
-              <md-button
+              >{$t(playing ? 'music.action.pause' : 'music.action.play')}</awc-button>
+              <awc-button
                 class="track__like"
                 variant={liked ? 'tonal' : 'outlined'}
                 icon={liked ? 'favorite' : 'favorite_border'}
@@ -58,13 +58,13 @@
                   if (track) toggleLike(track);
                   say(was ? 'music.msg.unliked' : 'music.msg.liked', { name: track?.title ?? '' });
                 }}
-              >{$t(liked ? 'music.action.unlike' : 'music.action.like')}</md-button>
-              <md-button class="track__queue" variant="text" icon="queue_music"
+              >{$t(liked ? 'music.action.unlike' : 'music.action.like')}</awc-button>
+              <awc-button class="track__queue" variant="text" icon="queue_music"
                 on:click={() => {
                   if (track) enqueue(track);
                   say('music.msg.queued', { name: track?.title ?? '' });
                 }}
-              >{$t('music.action.addToQueue')}</md-button>
+              >{$t('music.action.addToQueue')}</awc-button>
             </div>
           </div>
         </div>

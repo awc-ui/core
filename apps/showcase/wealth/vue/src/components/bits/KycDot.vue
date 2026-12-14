@@ -1,7 +1,7 @@
 <!--
   Every dot in this directory carries a `label`.
 
-  `md-status-dot`'s colour is the only thing it renders, so an unlabelled one
+  `awc-status-dot`'s colour is the only thing it renders, so an unlabelled one
   leaves colour as the sole carrier of meaning — which is exactly the failure
   the `label` prop exists to prevent. The only case for dropping it is a dot
   sitting immediately beside a chip that already says the same word, where
@@ -17,10 +17,10 @@ const t = useT();
 </script>
 
 <template>
-  <md-status-dot
+  <awc-status-dot
     inline
     :state="kycDot[status]"
     size="small"
     :label="t(`wealth.kycStatus.${status}`)"
-  ></md-status-dot>
+  ></awc-status-dot>
 </template>

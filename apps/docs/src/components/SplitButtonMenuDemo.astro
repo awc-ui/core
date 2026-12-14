@@ -19,46 +19,46 @@
 
 import ComponentDemo from "./ComponentDemo.astro";
 
-const demoHtml = `<md-split-button id="save-split" label="Save" icon="save" variant="filled"></md-split-button>
-<md-menu anchor="save-split" placement="bottom-end" variant="vibrant" id="save-split-menu">
-  <md-menu-item headline="Save" trailing-text="⌘S">
+const demoHtml = `<awc-split-button id="save-split" label="Save" icon="save" variant="filled"></awc-split-button>
+<awc-menu anchor="save-split" placement="bottom-end" variant="vibrant" id="save-split-menu">
+  <awc-menu-item headline="Save" trailing-text="⌘S">
     <span slot="leading-icon" class="material-symbols-outlined">save</span>
-  </md-menu-item>
-  <md-menu-item headline="Save as…" trailing-text="⌘⇧S">
+  </awc-menu-item>
+  <awc-menu-item headline="Save as…" trailing-text="⌘⇧S">
     <span slot="leading-icon" class="material-symbols-outlined">save_as</span>
-  </md-menu-item>
-  <md-menu-item headline="Save a copy">
+  </awc-menu-item>
+  <awc-menu-item headline="Save a copy">
     <span slot="leading-icon" class="material-symbols-outlined">file_copy</span>
-  </md-menu-item>
-  <md-menu-item headline="Save and close" divider>
+  </awc-menu-item>
+  <awc-menu-item headline="Save and close" divider>
     <span slot="leading-icon" class="material-symbols-outlined">exit_to_app</span>
-  </md-menu-item>
-  <md-menu-item headline="Discard changes">
+  </awc-menu-item>
+  <awc-menu-item headline="Discard changes">
     <span slot="leading-icon" class="material-symbols-outlined">delete</span>
-  </md-menu-item>
-</md-menu>`;
+  </awc-menu-item>
+</awc-menu>`;
 
 // Idiomatic markup for the per-technology code tabs — same demo
 // but with the wiring script alongside, the way a real app would
 // implement it (no demo-specific selectors).
-const codeHtml = `<md-split-button id="save-split" label="Save" icon="save" variant="filled"></md-split-button>
-<md-menu anchor="save-split" placement="bottom-end" variant="vibrant" id="save-split-menu">
-  <md-menu-item headline="Save" trailing-text="⌘S">
+const codeHtml = `<awc-split-button id="save-split" label="Save" icon="save" variant="filled"></awc-split-button>
+<awc-menu anchor="save-split" placement="bottom-end" variant="vibrant" id="save-split-menu">
+  <awc-menu-item headline="Save" trailing-text="⌘S">
     <span slot="leading-icon" class="material-symbols-outlined">save</span>
-  </md-menu-item>
-  <md-menu-item headline="Save as…" trailing-text="⌘⇧S">
+  </awc-menu-item>
+  <awc-menu-item headline="Save as…" trailing-text="⌘⇧S">
     <span slot="leading-icon" class="material-symbols-outlined">save_as</span>
-  </md-menu-item>
-  <md-menu-item headline="Save a copy">
+  </awc-menu-item>
+  <awc-menu-item headline="Save a copy">
     <span slot="leading-icon" class="material-symbols-outlined">file_copy</span>
-  </md-menu-item>
-  <md-menu-item headline="Save and close" divider>
+  </awc-menu-item>
+  <awc-menu-item headline="Save and close" divider>
     <span slot="leading-icon" class="material-symbols-outlined">exit_to_app</span>
-  </md-menu-item>
-  <md-menu-item headline="Discard changes">
+  </awc-menu-item>
+  <awc-menu-item headline="Discard changes">
     <span slot="leading-icon" class="material-symbols-outlined">delete</span>
-  </md-menu-item>
-</md-menu>
+  </awc-menu-item>
+</awc-menu>
 
 <script>
   const split = document.getElementById('save-split');

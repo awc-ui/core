@@ -4,7 +4,7 @@ const $ = selector => document.querySelector(selector);
 const clamp = (value, minimum, maximum) => Math.min(maximum, Math.max(minimum, value));
 const finiteSize = value => Number.isFinite(value) && value > 0;
 // Leave room for the date field, a six-week calendar and confirmation actions.
-const defaultPreviewHeight = tag => tag === 'md-date-picker' ? 640 : 310;
+const defaultPreviewHeight = tag => tag === 'awc-date-picker' ? 640 : 310;
 const resizeLimits = () => ({ minWidth: 1, maxWidth: Infinity, minHeight: 1, maxHeight: Infinity });
 
 /** Centered edges move half as far as the size, until the canvas overflows. */
@@ -33,14 +33,14 @@ export function canvasViewportFit({ availableWidth, viewportWidth = 'fit', viewp
 export function webPreviewAutoHeight({ tag, contentHeight = 0 } = {}) {
   // Rail content follows the viewport; feeding its measured height back into
   // the canvas would add preview padding again on every resize observation.
-  if (tag === 'md-navigation-rail' || tag === 'md-navigation-rail-tab') return 310;
+  if (tag === 'awc-navigation-rail' || tag === 'awc-navigation-rail-tab') return 310;
   return Math.max(defaultPreviewHeight(tag), Math.min(560, Math.ceil(contentHeight) + 64));
 }
 
 /** Placement belongs to the preview context, not its temporary open state. */
 export function previewContentAlignment(tag) {
-  if (['md-search', 'md-date-picker', 'md-select', 'md-multi-select', 'md-autocomplete', 'md-menu'].includes(tag)) return 'top';
-  if (tag === 'md-fab-menu' || tag === 'md-fab-menu-item') return 'bottom';
+  if (['awc-search', 'awc-date-picker', 'awc-select', 'awc-multi-select', 'awc-autocomplete', 'awc-menu'].includes(tag)) return 'top';
+  if (tag === 'awc-fab-menu' || tag === 'awc-fab-menu-item') return 'bottom';
   return 'center';
 }
 
@@ -236,7 +236,7 @@ export function createCanvasTools({ getState, onLayoutChange, createInspector = 
     const shell = $('.canvas-viewport-shell'), scene = $('.canvas-viewport-scale'), content = $('#preview-content');
     if (drag && (drag.selection !== state.selected || drag.frame !== frame)) clearDrag(false, false);
     syncHandles(frame ? shell : null);
-    stage.dataset.fullCalendar = String(state.selected?.tag === 'md-date-picker' && !finiteSize(layout.height) && !layout.expanded);
+    stage.dataset.fullCalendar = String(state.selected?.tag === 'awc-date-picker' && !finiteSize(layout.height) && !layout.expanded);
     stage.dataset.grid = String(grid);
     stage.dataset.bounds = String(bounds);
     const width = layout.width === 'fit' ? '100%' : `${layout.width}px`;
@@ -274,7 +274,7 @@ export function createCanvasTools({ getState, onLayoutChange, createInspector = 
       const button = $(selector);
       button.selected = selected;
       button.setAttribute('aria-label', label);
-      const tooltip = button.closest?.('md-tooltip');
+      const tooltip = button.closest?.('awc-tooltip');
       if (tooltip) tooltip.text = description;
     }
     const notes = [];

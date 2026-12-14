@@ -2,9 +2,9 @@ import { expect } from '@playwright/test';
 import { engines, scenario } from './scenario.mjs';
 
 const path = '/md-app-bar-experimental';
-const entry = /\/core\/components\/md-app-bar(?:\.[^/.]+)?\.js$/;
+const entry = /\/core\/components\/awc-app-bar(?:\.[^/.]+)?\.js$/;
 const shell = (page, variant) => page.getByTestId(`${variant}-bar`).locator('awc-shell');
-const bar = (page, variant) => shell(page, variant).locator('md-app-bar');
+const bar = (page, variant) => shell(page, variant).locator('awc-app-bar');
 const button = (page, name) => page.getByRole('button', { name, exact: true });
 
 async function open(page) {
@@ -14,7 +14,7 @@ async function open(page) {
 }
 
 async function expectAttached(page) {
-  await expect(page.locator('awc-shell[data-awc-kind="md-app-bar"][data-awc-ready~="attached"]'))
+  await expect(page.locator('awc-shell[data-awc-kind="awc-app-bar"][data-awc-ready~="attached"]'))
     .toHaveCount(3, { timeout: 20_000 });
 }
 
@@ -34,7 +34,7 @@ scenario('Experimental MdAppBar first displays the correct titles and responsive
         window.firstAppBars = {};
         const sample = () => {
           for (const key of ['small', 'medium', 'large']) {
-            const host = document.querySelector(`[data-testid="${key}-bar"] md-app-bar`);
+            const host = document.querySelector(`[data-testid="${key}-bar"] awc-app-bar`);
             if (!host || window.firstAppBars[key] || getComputedStyle(host).visibility !== 'visible') continue;
             const rect = host.getBoundingClientRect();
             if (!rect.height) continue;
@@ -53,7 +53,7 @@ scenario('Experimental MdAppBar first displays the correct titles and responsive
       expect(await page.evaluate(() => window.firstAppBars)).toEqual({});
       const sizes = {};
       for (const variant of ['small', 'medium', 'large']) {
-        sizes[variant] = await shell(page, variant).locator('md-app-bar').evaluate(host =>
+        sizes[variant] = await shell(page, variant).locator('awc-app-bar').evaluate(host =>
           host.getBoundingClientRect().height);
       }
 
@@ -159,7 +159,7 @@ scenario('Experimental MdAppBar keeps text-only bars ready while the icon font i
 scenario('Experimental MdAppBar uses its bundled icon dependency without a separate entry request', engines, async ({ browser }) => {
   const page = await browser.newPage({ reducedMotion: 'reduce' });
   try {
-    await page.route(/\/core\/components\/md-icon-button(?:\.[^/.]+)?\.js$/, route => route.abort());
+    await page.route(/\/core\/components\/awc-icon-button(?:\.[^/.]+)?\.js$/, route => route.abort());
     await open(page);
     await expectAttached(page);
     await button(page, 'Toggle calendar navigation').click();

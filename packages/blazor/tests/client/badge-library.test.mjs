@@ -7,12 +7,12 @@ import { loadModules } from "./support/bundle.mjs";
 const { createBadgeLibrary, metadata } = await loadModules([
   "./client/src/action-library.ts", "./client/src/generated/metadata.ts",
 ]);
-const tag = "md-badge";
+const tag = "awc-badge";
 const control = "a".repeat(32);
 const connection = "b".repeat(32);
 
 test("Badge applies versioned property snapshots and protects Core semantics without forwarding events", async t => {
-  const { window } = new JSDOM('<awc-shell><md-badge role="status" aria-label="7"></md-badge></awc-shell>');
+  const { window } = new JSDOM('<awc-shell><awc-badge role="status" aria-label="7"></awc-badge></awc-shell>');
   t.after(() => window.close());
   window.customElements.define(tag, class extends window.HTMLElement {});
   const host = window.document.querySelector(tag);

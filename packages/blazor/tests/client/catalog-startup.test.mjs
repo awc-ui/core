@@ -10,7 +10,7 @@ const { installOwnership, catalogStartupFeature, readCatalogDraft, restoreCatalo
   "./client/src/select-options.ts",
 ]);
 const id = "a".repeat(32), channel = "b".repeat(32);
-function fixture(t, tag = "md-search", inert = "awc-catalog") {
+function fixture(t, tag = "awc-search", inert = "awc-catalog") {
   const { window } = new JSDOM(`<awc-shell data-awc-id="${id}" data-awc-kind="${tag}" data-awc-mode="shell"><${tag} data-awc-catalog-pending inert="${inert}"></${tag}></awc-shell>`,
     { url: "https://example.test/", pretendToBeVisual: true });
   t.after(() => window.close());
@@ -24,17 +24,17 @@ function fixture(t, tag = "md-search", inert = "awc-catalog") {
   } });
   const root = host.attachShadow({ mode: "open" });
   let field = host;
-  if (["md-number-field", "md-date-picker", "md-autocomplete"].includes(tag)) {
-    field = window.document.createElement("md-text-field");
+  if (["awc-number-field", "awc-date-picker", "awc-autocomplete"].includes(tag)) {
+    field = window.document.createElement("awc-text-field");
     field.setAttribute("part", "field");
     root.append(field);
     field.attachShadow({ mode: "open" });
   }
   const inputs = [];
-  for (let index = 0; index < (tag === "md-otp-field" ? 4 : 1); index++) {
+  for (let index = 0; index < (tag === "awc-otp-field" ? 4 : 1); index++) {
     const input = window.document.createElement("input");
-    input.setAttribute("part", tag === "md-otp-field" ? "cell" : "input");
-    input.defaultValue = tag === "md-otp-field" ? "" : "Initial";
+    input.setAttribute("part", tag === "awc-otp-field" ? "cell" : "input");
+    input.defaultValue = tag === "awc-otp-field" ? "" : "Initial";
     field.shadowRoot.append(input);
     inputs.push(input);
   }
@@ -42,13 +42,13 @@ function fixture(t, tag = "md-search", inert = "awc-catalog") {
   return { window, shell, host, field, inputs, boot };
 }
 
-for (const tag of ["md-search", "md-autocomplete", "md-number-field", "md-date-picker", "md-otp-field"]) {
+for (const tag of ["awc-search", "awc-autocomplete", "awc-number-field", "awc-date-picker", "awc-otp-field"]) {
   test(`${tag}: captures dirty native SSR text before Core and restores the same editor after upgrade`, async t => {
     const f = fixture(t, tag);
-    const draft = tag === "md-otp-field" ? "1234" : "Draft";
-    f.inputs.forEach((input, index) => { input.value = tag === "md-otp-field" ? draft[index] : draft; });
+    const draft = tag === "awc-otp-field" ? "1234" : "Draft";
+    f.inputs.forEach((input, index) => { input.value = tag === "awc-otp-field" ? draft[index] : draft; });
     f.inputs[0].focus();
-    f.inputs[0].setSelectionRange(1, tag === "md-otp-field" ? 1 : 3, "backward");
+    f.inputs[0].setSelectionRange(1, tag === "awc-otp-field" ? 1 : 3, "backward");
     f.boot();
     assert.equal(f.host.hasAttribute("inert"), false, "capture installs before startup-owned inertness releases");
     assert.equal(readCatalogDraft(f.window, f.host).text, draft);
@@ -56,8 +56,8 @@ for (const tag of ["md-search", "md-autocomplete", "md-number-field", "md-date-p
     // Simulate Core's initial baseline synchronization, while its parent endpoint is delayed.
     f.inputs.forEach(input => { input.value = input.defaultValue; });
     f.field.value = "Initial";
-    if (["md-number-field", "md-date-picker"].includes(tag)) f.field.addEventListener("mdInput", event => {
-      f.host.setAttribute(tag === "md-number-field" ? "data-awc-number-draft" : "data-awc-date-draft", "");
+    if (["awc-number-field", "awc-date-picker"].includes(tag)) f.field.addEventListener("mdInput", event => {
+      f.host.setAttribute(tag === "awc-number-field" ? "data-awc-number-draft" : "data-awc-date-draft", "");
       assert.equal(event.detail, draft);
     });
     f.host.setAttribute("data-awc-motion-ready", "");
@@ -71,7 +71,7 @@ for (const tag of ["md-search", "md-autocomplete", "md-number-field", "md-date-p
 }
 
 test("commands are guarded through Core-first upgrade and release only after listener attachment", t => {
-  const f = fixture(t, "md-button");
+  const f = fixture(t, "awc-button");
   const button = f.window.document.createElement("button");
   f.host.shadowRoot.append(button);
   let commands = 0;
@@ -82,7 +82,7 @@ test("commands are guarded through Core-first upgrade and release only after lis
   assert.equal(commands, 0);
   assert.equal(f.host.hasAttribute("inert"), true);
   assert.ok(f.shell.querySelector('[data-awc-catalog-status][role="status"]').textContent);
-  const owned = store.claimShell(id, "md-button", () => {});
+  const owned = store.claimShell(id, "awc-button", () => {});
   owned.markAttached();
   assert.equal(f.host.hasAttribute("inert"), false);
   assert.equal(f.host.hasAttribute("data-awc-catalog-pending"), false);
@@ -94,7 +94,7 @@ test("commands are guarded through Core-first upgrade and release only after lis
 });
 
 test("consumer-authored inertness survives editor startup and attachment", t => {
-  const f = fixture(t, "md-search", "");
+  const f = fixture(t, "awc-search", "");
   f.boot();
   assert.equal(f.host.getAttribute("inert"), "");
   completeCatalogStartup(f.window, f.host);
@@ -113,7 +113,7 @@ for (const revision of [0, 1]) test(`first snapshot revision ${revision} arbitra
     scope: f.window,
     ownership: { claim() { return { host: f.host, markAttached() { attached = true; completeCatalogStartup(f.window, f.host); }, release() {} }; } },
     core: { async applyFirstSnapshot(_host, signal, apply) { await core; signal.throwIfAborted(); apply(); } },
-  }, { tag: "md-search", properties: {}, falsy: {}, reserved: { classes: [], attributes: [], declarations: [] } }, {
+  }, { tag: "awc-search", properties: {}, falsy: {}, reserved: { classes: [], attributes: [], declarations: [] } }, {
     name: "MdSearch", holdUntilRendered: true, tracksComposition: true, formAssociated: false,
     routes: [{ name: "mdInput", class: "value", readValue: event => event.detail }],
     create(host) { return {
@@ -141,8 +141,8 @@ for (const revision of [0, 1]) test(`first snapshot revision ${revision} arbitra
 });
 
 test("catalog select adoption retains Core-mutated selected options and nested state", t => {
-  const f = fixture(t, "md-multi-select");
-  f.host.innerHTML = '<md-select-option data-awc-child-key="one" value="1" label="One" selected="true"></md-select-option><span slot="supporting-text">Help</span>';
+  const f = fixture(t, "awc-multi-select");
+  f.host.innerHTML = '<awc-select-option data-awc-child-key="one" value="1" label="One" selected="true"></awc-select-option><span slot="supporting-text">Help</span>';
   const option = f.host.firstElementChild, slot = f.host.lastElementChild;
   const shadow = option.attachShadow({ mode: "open" });
   shadow.innerHTML = '<button>One</button>';
@@ -170,7 +170,7 @@ test("pending editors permit composition completion while blocking submit/step c
 
 test("early and Library bundles share the restoration guard without recapturing synthetic Core input", async t => {
   const other = await loadModules(["./client/src/catalog-startup.ts"]);
-  const f = fixture(t, "md-number-field");
+  const f = fixture(t, "awc-number-field");
   f.inputs[0].value = "12.";
   f.boot();
   const draft = readCatalogDraft(f.window, f.host);
@@ -183,7 +183,7 @@ test("early and Library bundles share the restoration guard without recapturing 
 
 
 test("a number/date commit before attachment is retained as a value, while later text supersedes it", t => {
-  for (const [tag, value] of [["md-number-field", 12], ["md-date-picker", "2026-12-04"]]) {
+  for (const [tag, value] of [["awc-number-field", 12], ["awc-date-picker", "2026-12-04"]]) {
     const f = fixture(t, tag);
     f.inputs[0].value = String(value);
     f.boot();
@@ -221,7 +221,7 @@ test("first snapshot leaves an active native composition untouched and admits it
   const library = createStringControlLibrary({ scope: f.window,
     ownership: { claim() { return { host: f.host, markAttached() { attached = true; completeCatalogStartup(f.window, f.host); }, release() {} }; } },
     core: { async applyFirstSnapshot(_host, _signal, apply) { apply(); } },
-  }, { tag: "md-search", properties: {}, falsy: {}, reserved: { classes: [], attributes: [], declarations: [] } }, {
+  }, { tag: "awc-search", properties: {}, falsy: {}, reserved: { classes: [], attributes: [], declarations: [] } }, {
     name: "MdSearch", formAssociated: false, holdUntilRendered: true, tracksComposition: true,
     routes: [{ name: "mdInput", class: "value", readValue: event => event.detail }],
     create() { return { applyOptions() {}, writeValue(value) { f.host.value = value; }, draftValue: draft => draft.text, waitForPresentation() {} }; },
@@ -245,7 +245,7 @@ test("first snapshot leaves an active native composition untouched and admits it
 
 
 test("catalog protects a trusted composition from intermediate Core blur/rehome notifications", t => {
-  const f = fixture(t, "md-number-field");
+  const f = fixture(t, "awc-number-field");
   const input = f.inputs[0];
   const captured = new Map(), add = f.window.document.addEventListener.bind(f.window.document);
   f.window.document.addEventListener = (name, listener, options) => {
@@ -276,7 +276,7 @@ test("catalog protects a trusted composition from intermediate Core blur/rehome 
 
 
 test("catalog restores a captured range while rehomed/unfocused without taking focus", t => {
-  const f = fixture(t, "md-number-field");
+  const f = fixture(t, "awc-number-field");
   f.inputs[0].value = "7,"; f.inputs[0].setSelectionRange(1, 2, "backward"); f.boot();
   const draft = readCatalogDraft(f.window, f.host);
   f.inputs[0].value = "";
@@ -286,7 +286,7 @@ test("catalog restores a captured range while rehomed/unfocused without taking f
 });
 
 test("clean catalog seeding cannot turn transient Core hydration writes into a user draft", async t => {
-  const f = fixture(t, "md-autocomplete");
+  const f = fixture(t, "awc-autocomplete");
   const input = f.inputs[0];
   const listeners = [], add = f.window.document.addEventListener.bind(f.window.document);
   f.window.document.addEventListener = (name, listener, options) => {
@@ -311,10 +311,10 @@ test("clean catalog seeding cannot turn transient Core hydration writes into a u
 });
 
 test("catalog seeds a pre-capture deletion and retries initial seeding until editors exist", async t => {
-  const deleted = fixture(t, "md-autocomplete");
+  const deleted = fixture(t, "awc-autocomplete");
   deleted.inputs[0].value = ""; deleted.boot();
   assert.equal(readCatalogDraft(deleted.window, deleted.host).text, "");
-  const streamed = fixture(t, "md-autocomplete");
+  const streamed = fixture(t, "awc-autocomplete");
   const input = streamed.inputs[0]; input.remove(); streamed.boot();
   assert.equal(readCatalogDraft(streamed.window, streamed.host), undefined);
   input.value = "Typed before capture"; streamed.field.shadowRoot.append(input);
@@ -323,11 +323,11 @@ test("catalog seeds a pre-capture deletion and retries initial seeding until edi
 });
 
 for (const claimed of [false, true]) test(`pending catalog transfer restores focus before async attachment (lease claimed: ${claimed})`, t => {
-  const f = fixture(t, "md-number-field");
+  const f = fixture(t, "awc-number-field");
   const input = f.inputs[0]; input.value = "7,";
   input.focus(); input.setSelectionRange(1, 2, "backward");
   const store = f.boot();
-  const lease = claimed ? store.claimShell(id, "md-number-field", () => {}) : undefined;
+  const lease = claimed ? store.claimShell(id, "awc-number-field", () => {}) : undefined;
   // Core blur normalization can collapse the ownership bookmark before detach;
   // the accepted native draft still carries the original composition range.
   input.setSelectionRange(2, 2);
@@ -347,7 +347,7 @@ for (const claimed of [false, true]) test(`pending catalog transfer restores foc
 });
 
 test("pending catalog transfer does not steal focus chosen after removal", t => {
-  const f = fixture(t, "md-number-field");
+  const f = fixture(t, "awc-number-field");
   const input = f.inputs[0]; input.value = "7,"; f.boot(); input.focus();
   const elsewhere = f.window.document.createElement("input"); f.window.document.body.append(elsewhere);
   const replacement = f.shell.cloneNode(false);
@@ -359,12 +359,12 @@ test("pending catalog transfer does not steal focus chosen after removal", t => 
 
 
 test("pending command guard follows the retained host into its interactive shell", async t => {
-  const f = fixture(t, "md-button");
+  const f = fixture(t, "awc-button");
   f.boot();
   const notice = f.shell.querySelector('[data-awc-catalog-status]');
   const next = f.window.document.createElement('awc-shell');
   next.setAttribute('data-awc-id', 'c'.repeat(32));
-  next.setAttribute('data-awc-kind', 'md-button');
+  next.setAttribute('data-awc-kind', 'awc-button');
   next.setAttribute('data-awc-mode', 'shell');
   // Blazor replaces the shell while ownership retains its Core subtree.
   f.shell.replaceWith(next);
@@ -384,18 +384,18 @@ test("pending command guard follows the retained host into its interactive shell
   assert.equal(f.host.hasAttribute('inert'), false);
 });
 
-for (const tag of ['md-date-picker', 'md-autocomplete']) test(`${tag}: pending buttons allow Tab but reject activation`, t => {
+for (const tag of ['awc-date-picker', 'awc-autocomplete']) test(`${tag}: pending buttons allow Tab but reject activation`, t => {
   const f = fixture(t, tag), button = f.window.document.createElement('button');f.host.shadowRoot.append(button);f.boot();
   for (const [key, shiftKey, blocked] of [['Tab', false, false], ['Tab', true, false], ['Enter', false, true], [' ', false, true], ['ArrowDown', false, true]]) {
     const event = new f.window.KeyboardEvent('keydown', { key, shiftKey, bubbles: true, composed: true, cancelable: true });button.dispatchEvent(event);assert.equal(event.defaultPrevented, blocked, `${key}/${shiftKey}`);
   }
 });
 for (const existing of [false, true]) test(`catalog status uses configured Slow exactly, existing=${existing}`, t => {
-  const f = fixture(t, 'md-autocomplete'), meta = f.window.document.createElement('meta');meta.name = 'awc-strings';meta.content = JSON.stringify({ slow: 'Chargement en cours' });f.window.document.head.append(meta);
+  const f = fixture(t, 'awc-autocomplete'), meta = f.window.document.createElement('meta');meta.name = 'awc-strings';meta.content = JSON.stringify({ slow: 'Chargement en cours' });f.window.document.head.append(meta);
   if (existing) {const notice = f.window.document.createElement('span');notice.setAttribute('data-awc-catalog-status', '');notice.textContent = 'Old server text';f.shell.append(notice);}
   f.boot();assert.equal(f.shell.querySelector('[data-awc-catalog-status]').textContent, 'Chargement en cours');
 });
-for (const tag of ['md-meter', 'md-bar-chart', 'md-organization-chart', 'md-table']) for (const authored of [false, true]) test(`${tag}: readable pending/failure preserves authored inert=${authored}`, async t => {
+for (const tag of ['awc-meter', 'awc-bar-chart', 'awc-organization-chart', 'awc-table']) for (const authored of [false, true]) test(`${tag}: readable pending/failure preserves authored inert=${authored}`, async t => {
   const { showStartupFailure } = await loadModules(['./client/src/startup-failure.ts']);const f = fixture(t, tag, '');f.host.setAttribute('data-awc-catalog-readable', '');if (!authored) f.host.removeAttribute('inert');
   const button = f.window.document.createElement('button');f.host.shadowRoot.append(button);let commands = 0;button.addEventListener('click', () => commands++);
   f.boot();assert.equal(f.host.hasAttribute('inert'), authored);button.click();assert.equal(commands, 0);
@@ -403,11 +403,11 @@ for (const tag of ['md-meter', 'md-bar-chart', 'md-organization-chart', 'md-tabl
   f.host.classList.add('still-readable');await setImmediate();assert.equal(f.shell.querySelector('[data-awc-catalog-status]'), null);button.click();assert.equal(commands, 0);
 });
 for (const prior of [false, true]) test(`property failure retires status; Retry persists only eligible other drafts, prior=${prior}`, async t => {
-  const { textFieldDraftFeature } = await loadModules(['./client/src/draft-capture.ts']);const f = fixture(t, 'md-search');f.window.console.error = () => {};
+  const { textFieldDraftFeature } = await loadModules(['./client/src/draft-capture.ts']);const f = fixture(t, 'awc-search');f.window.console.error = () => {};
   if (f.window.document.readyState === 'loading') await new Promise(resolve => f.window.document.addEventListener('DOMContentLoaded', resolve, { once: true }));textFieldDraftFeature.install({ window: f.window });
   for (const [index, type, autocomplete] of [[0, 'text', ''], [1, 'password', ''], [2, 'text', 'one-time-code'], [3, 'text', 'cc-number'], [4, 'text', 'off']]) {
-    const shell = f.window.document.createElement('awc-shell');shell.setAttribute('data-awc-kind', 'md-text-field');shell.setAttribute('data-awc-id', String(index));shell.setAttribute('data-awc-draft-key', 'a'.repeat(64));shell.setAttribute('data-awc-draft-claim', index.toString(16).padStart(16, '0') + '.0');
-    const host = f.window.document.createElement('md-text-field'), input = f.window.document.createElement('input');input.setAttribute('part', 'input');input.type = type;input.autocomplete = autocomplete;input.defaultValue = 'Initial';host.attachShadow({ mode: 'open' }).append(input);shell.append(host);f.window.document.body.append(shell);input.value = index ? 'Sensitive' : 'Keep this';host.dispatchEvent(new f.window.CustomEvent('mdInput', { detail: input.value, bubbles: true, composed: true }));
+    const shell = f.window.document.createElement('awc-shell');shell.setAttribute('data-awc-kind', 'awc-text-field');shell.setAttribute('data-awc-id', String(index));shell.setAttribute('data-awc-draft-key', 'a'.repeat(64));shell.setAttribute('data-awc-draft-claim', index.toString(16).padStart(16, '0') + '.0');
+    const host = f.window.document.createElement('awc-text-field'), input = f.window.document.createElement('input');input.setAttribute('part', 'input');input.type = type;input.autocomplete = autocomplete;input.defaultValue = 'Initial';host.attachShadow({ mode: 'open' }).append(input);shell.append(host);f.window.document.body.append(shell);input.value = index ? 'Sensitive' : 'Keep this';host.dispatchEvent(new f.window.CustomEvent('mdInput', { detail: input.value, bubbles: true, composed: true }));
   }
   f.inputs[0].value = 'Native draft';if (prior) f.boot();f.host.setAttribute('data-awc-catalog-props', '{"unsupported":true}');if (!prior) f.boot();else assert.equal(prepareCatalogStartup(f.window, f.host), false);
   assert.equal(f.shell.querySelector('[data-awc-catalog-status]'), null);assert.equal(f.shell.hasAttribute('aria-busy'), false);assert.equal(f.inputs[0].value, 'Native draft');assert.equal(readCatalogDraft(f.window, f.host), undefined);
@@ -415,7 +415,7 @@ for (const prior of [false, true]) test(`property failure retires status; Retry 
   let reloads = 0;f.window.history.go = delta => {assert.equal(delta, 0);reloads++;assert.deepEqual(JSON.parse(f.window.sessionStorage.getItem('awc.blazor.drafts.v1')).map(item => item.text), ['Keep this']);};f.shell.querySelector('[data-awc-startup-failure] button').click();assert.equal(reloads, 1);
 });
 test('OTP composing cell retains multi-character content/range until composition ends', t => {
-  const f = fixture(t, 'md-otp-field'), captured = new Map(), add = f.window.document.addEventListener.bind(f.window.document);
+  const f = fixture(t, 'awc-otp-field'), captured = new Map(), add = f.window.document.addEventListener.bind(f.window.document);
   f.window.document.addEventListener = (name, listener, options) => {if ((name.startsWith('composition') || name === 'input') && !captured.has(name)) captured.set(name, listener);add(name, listener, options);};f.boot();const input = f.inputs[1];f.inputs[0].value = '9';input.focus();
   // Unit-test the recorder's trusted boundary; separate CDP evidence uses real events.
   const native = (type, data) => captured.get(type)({ type, data, isTrusted: true, composedPath: () => [input] });native('compositionstart', '');input.value = '12';input.setSelectionRange(0, 2, 'forward');native('input', '12');
@@ -425,7 +425,7 @@ test('OTP composing cell retains multi-character content/range until composition
 
 for (const authoredInert of [false, true]) test(`readable attachment failure blocks only activation until cleared, authored inert=${authoredInert}`, async t => {
   const { showStartupFailure, clearStartupFailure } = await loadModules(['./client/src/startup-failure.ts']);
-  const f = fixture(t, 'md-organization-chart');
+  const f = fixture(t, 'awc-organization-chart');
   f.host.setAttribute('data-awc-catalog-readable', '');
   if (authoredInert) f.host.setAttribute('inert', '');
   const button = f.window.document.createElement('button');

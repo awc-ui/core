@@ -10,21 +10,21 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdBarChartCustomEvent, MdChartClickDetail, MdChartHoverDetail, MdChartSeriesData } from "@awc-ui/core";
+import type { AwcBarChartCustomEvent, MdChartClickDetail, MdChartHoverDetail, MdChartSeriesData } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdBarChart as MdBarChartElement, defineCustomElement as defineMdBarChart } from "@awc-ui/core/dist/components/md-bar-chart.js";
+import { AwcBarChart as AwcBarChartElement, defineCustomElement as defineAwcBarChart } from "@awc-ui/core/dist/components/awc-bar-chart.js";
 
 export type MdBarChartEvents = {
-    onMdBarClick: EventName<MdBarChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
-    onMdLegendClick: EventName<MdBarChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>,
-    onMdHover: EventName<MdBarChartCustomEvent<MdChartHoverDetail>>,
-    onMdReady: EventName<MdBarChartCustomEvent<void>>,
-    onMdZoom: EventName<MdBarChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>>
+    onMdBarClick: EventName<AwcBarChartCustomEvent<MdChartClickDetail<MdChartSeriesData>>>,
+    onMdLegendClick: EventName<AwcBarChartCustomEvent<{ seriesIndex: number; seriesId?: string; selected: boolean }>>,
+    onMdHover: EventName<AwcBarChartCustomEvent<MdChartHoverDetail>>,
+    onMdReady: EventName<AwcBarChartCustomEvent<void>>,
+    onMdZoom: EventName<AwcBarChartCustomEvent<{ startIndex: number; endIndex: number; reset: boolean }>>
 };
 
-export const MdBarChart: StencilReactComponent<MdBarChartElement, MdBarChartEvents, Components.MdBarChart> = /*@__PURE__*/ createComponent<MdBarChartElement, MdBarChartEvents, Components.MdBarChart>({
-    tagName: 'md-bar-chart',
-    elementClass: MdBarChartElement,
+export const MdBarChart: StencilReactComponent<AwcBarChartElement, MdBarChartEvents, Components.AwcBarChart> = /*@__PURE__*/ createComponent<AwcBarChartElement, MdBarChartEvents, Components.AwcBarChart>({
+    tagName: 'awc-bar-chart',
+    elementClass: AwcBarChartElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -34,5 +34,5 @@ export const MdBarChart: StencilReactComponent<MdBarChartElement, MdBarChartEven
         onMdReady: 'mdReady',
         onMdZoom: 'mdZoom'
     } as MdBarChartEvents,
-    defineCustomElement: defineMdBarChart
+    defineCustomElement: defineAwcBarChart
 });

@@ -1,7 +1,7 @@
 /*
  * Shared chart types
  * ===========================================================
- * Every md-* chart component shares this vocabulary so authors
+ * Every awc-* chart component shares this vocabulary so authors
  * can move data between charts (e.g. swap line for area, or
  * embed a sparkline inside a card that hosts a bar chart)
  * without rewriting their data adapters.
@@ -282,7 +282,7 @@ export interface MdChartSeries {
    *
    * This is what a bar chart whose bars are entities rather than samples
    * needs: a race, a ranking, a single series where each bar is its own
-   * country. It is read by `md-bar-chart`; line and area charts tint by
+   * country. It is read by `awc-bar-chart`; line and area charts tint by
    * series, not by point.
    */
   pointColors?: Record<number, MdChartColorRole | string>;
@@ -294,13 +294,13 @@ export interface MdChartSeries {
    * Weights are relative: a category with weight `2` takes twice the axis a
    * category with weight `1` does, and one left out takes `1`. A category band
    * is shared by every series, so the first series to supply these sets the
-   * widths for the whole axis. Read by `md-bar-chart`.
+   * widths for the whole axis. Read by `awc-bar-chart`.
    */
   pointWidths?: Record<number, number>;
   /**
    * Draw this series centred ON the category band at {@link widthRatio} of it,
    * in front of the series that share the band, instead of taking a slot beside
-   * them — "fixed placement" columns. Read by `md-bar-chart`.
+   * them — "fixed placement" columns. Read by `awc-bar-chart`.
    */
   overlay?: boolean;
   /**
@@ -475,7 +475,7 @@ export interface MdChartAxis {
    * long to sit upright without colliding. Upright labels that don't fit their
    * own band are truncated with an ellipsis instead.
    *
-   * Read by `md-bar-chart` for the category axis of a vertical chart.
+   * Read by `awc-bar-chart` for the category axis of a vertical chart.
    */
   labelRotation?: number;
   /**
@@ -484,7 +484,7 @@ export interface MdChartAxis {
    * both directions, so a name printed on one side only sits a long way from
    * half the data it names.
    *
-   * Read by `md-bar-chart` for the category axis of a horizontal chart.
+   * Read by `awc-bar-chart` for the category axis of a horizontal chart.
    */
   mirrorLabels?: boolean;
   /** Stroke style for this axis' own line and tick marks. Default `'solid'`. */

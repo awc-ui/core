@@ -10,19 +10,19 @@
 import type { EventName, StencilReactComponent } from '@stencil/react-output-target/runtime';
 import { createComponent } from '@stencil/react-output-target/runtime';
 import React from 'react';
-import type { MdSnackbarCustomEvent } from "@awc-ui/core";
+import type { AwcSnackbarCustomEvent } from "@awc-ui/core";
 import type { Components } from "@awc-ui/core/dist/components";
-import { MdSnackbar as MdSnackbarElement, defineCustomElement as defineMdSnackbar } from "@awc-ui/core/dist/components/md-snackbar.js";
+import { AwcSnackbar as AwcSnackbarElement, defineCustomElement as defineAwcSnackbar } from "@awc-ui/core/dist/components/awc-snackbar.js";
 
 export type MdSnackbarEvents = {
-    onMdOpen: EventName<MdSnackbarCustomEvent<void>>,
-    onMdClose: EventName<MdSnackbarCustomEvent<{ reason: 'auto' | 'action' | 'close' }>>,
-    onMdAction: EventName<MdSnackbarCustomEvent<void>>
+    onMdOpen: EventName<AwcSnackbarCustomEvent<void>>,
+    onMdClose: EventName<AwcSnackbarCustomEvent<{ reason: 'auto' | 'action' | 'close' }>>,
+    onMdAction: EventName<AwcSnackbarCustomEvent<void>>
 };
 
-export const MdSnackbar: StencilReactComponent<MdSnackbarElement, MdSnackbarEvents, Components.MdSnackbar> = /*@__PURE__*/ createComponent<MdSnackbarElement, MdSnackbarEvents, Components.MdSnackbar>({
-    tagName: 'md-snackbar',
-    elementClass: MdSnackbarElement,
+export const MdSnackbar: StencilReactComponent<AwcSnackbarElement, MdSnackbarEvents, Components.AwcSnackbar> = /*@__PURE__*/ createComponent<AwcSnackbarElement, MdSnackbarEvents, Components.AwcSnackbar>({
+    tagName: 'awc-snackbar',
+    elementClass: AwcSnackbarElement,
     // @ts-ignore - ignore potential React type mismatches between the Stencil Output Target and your project.
     react: React,
     events: {
@@ -30,5 +30,5 @@ export const MdSnackbar: StencilReactComponent<MdSnackbarElement, MdSnackbarEven
         onMdClose: 'mdClose',
         onMdAction: 'mdAction'
     } as MdSnackbarEvents,
-    defineCustomElement: defineMdSnackbar
+    defineCustomElement: defineAwcSnackbar
 });

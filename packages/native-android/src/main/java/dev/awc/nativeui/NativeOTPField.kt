@@ -49,11 +49,11 @@ import kotlinx.coroutines.launch
 import kotlin.math.max
 import kotlin.math.roundToInt
 
-// md-otp-field: one BasicTextField per character, the source's single sanitizing pipeline (strip whitespace → transform →
+// awc-otp-field: one BasicTextField per character, the source's single sanitizing pipeline (strip whitespace → transform →
 // validation-type filter → clamp) for typing, paste, autofill and programmatic writes, the contiguous value model, per-cell
 // Tab stops, completion / auto-submit and form validity.
 
-/** The seven md-otp-field hooks (`--md-otp-field-*`, dp; colours #RRGGBB or #RRGGBBAA). */
+/** The seven awc-otp-field hooks (`--md-otp-field-*`, dp; colours #RRGGBB or #RRGGBBAA). */
 @Immutable data class AWCOTPFieldAppearance(val cellGap:Double?=null,val cellHeight:Double?=null,val cellShape:Double?=null,val cellWidth:Double?=null,
                                             val focusColor:String?=null,val fontSize:Double?=null,val outlineColor:String?=null) {
     private fun l(v:Double?)=v?.takeIf { it.isFinite() && it>=0 }
@@ -68,7 +68,7 @@ import kotlin.math.roundToInt
     }
 }
 internal val LocalAWCOTPFieldAppearance=staticCompositionLocalOf { AWCOTPFieldAppearance() }
-/** Typed counterparts of md-otp-field's `::part()` rules (cells, cell, separator, supporting-text). Part values come from the outer
+/** Typed counterparts of awc-otp-field's `::part()` rules (cells, cell, separator, supporting-text). Part values come from the outer
  *  tree, so they win over the hooks and every internal rule (focus, error, hover, read-only, disabled). Colours #RRGGBB(AA), lengths dp. */
 @Immutable data class AWCOTPFieldPartAppearance(
     /** `::part(cell)`: border-color, border-width, background-color, color, caret-color. */
@@ -220,7 +220,7 @@ internal fun NativeOTPField(p:Props,onEvent:EventSink,controlEvent:EventSink,slo
     val reduced=LocalAWCFieldReducedMotion.current ?: !android.animation.ValueAnimator.areAnimatorsEnabled()
     val focusManager=androidx.compose.ui.platform.LocalFocusManager.current
     fun emit(name:String,detail:AWCValue) {
-        dispatchNativeAction(AWCActionEvent(name,"md-otp-field",(detail as? Map<*,*>)?.entries?.associate { it.key.toString() to it.value } ?: emptyMap(),cancelable=false,targetID=target?.id ?: targetID,rawDetail=detail),
+        dispatchNativeAction(AWCActionEvent(name,"awc-otp-field",(detail as? Map<*,*>)?.entries?.associate { it.key.toString() to it.value } ?: emptyMap(),cancelable=false,targetID=target?.id ?: targetID,rawDetail=detail),
             actions,target?.listeners?.invoke().orEmpty())
         emitControl(name,detail)
     }
@@ -252,7 +252,7 @@ internal fun NativeOTPField(p:Props,onEvent:EventSink,controlEvent:EventSink,slo
     LaunchedEffect(formField?.error) { if(formField?.error!=null) rt.revealed=true }
     LaunchedEffect(disabled) { if(disabled) rt.revealed=false }
 
-    // Tokens and density-tapered metrics (md-otp-field.css §1).
+    // Tokens and density-tapered metrics (awc-otp-field.css §1).
     fun color(name:String,fallback:String)=switchColorHex(tokens["--md-sys-color-$name"]) ?: fallback
     fun length(name:String)=tokens[name]?.replace("px","")?.trim()?.toDoubleOrNull()
     val cellW=appearance.cellWidth ?: max(32.0,48+scale*4);val cellH=appearance.cellHeight ?: max(40.0,56+scale*4)
@@ -288,7 +288,7 @@ internal fun NativeOTPField(p:Props,onEvent:EventSink,controlEvent:EventSink,slo
     tracks.forEachIndexed { i,t-> t.set(border(i).first,now,if(rt.focusedIndex==i) 0.0 else duration,curve) }
     val anyRunning=tracks.any { it.running(now) }
     // Undispatched from the composition that set a target: the first tick is the next frame and the transition starts at the
-    // composing frame (Chrome starts it at the style change's frame), as in md-text-field.
+    // composing frame (Chrome starts it at the style change's frame), as in awc-text-field.
     val frameMs=1000.0/(androidx.compose.ui.platform.LocalView.current.display?.refreshRate?.takeIf { it>0f } ?: 60f)
     val tickScope=rememberCoroutineScope();val ticker=remember { arrayOfNulls<kotlinx.coroutines.Job>(1) }
     // Ticked inside the frame callback, so this frame's recomposition already reads the new frame time.
@@ -378,7 +378,7 @@ internal fun NativeOTPField(p:Props,onEvent:EventSink,controlEvent:EventSink,slo
     }
 
     SideEffect { inspector?.invoke(buildMap {
-        put("md-otp-field",mapOf("value" to rt.value,"focused" to (rt.focusedIndex!=null),"focusedIndex" to rt.focusedIndex,"validationMessage" to validationMessage,"valid" to validity.valid,"error" to hasError))
+        put("awc-otp-field",mapOf("value" to rt.value,"focused" to (rt.focusedIndex!=null),"focusedIndex" to rt.focusedIndex,"validationMessage" to validationMessage,"valid" to validity.valid,"error" to hasError))
         for(i in 0 until count) put("cell-$i",mapOf("border" to tracks[i].hex(t),"borderWidth" to border(i).second,"accessibilityLabel" to otpCellLabel(m.cellLabelTemplate,i,count),"text" to chars[i],"color" to textColor,"background" to (parts.cellBackgroundColor ?: ""),"focused" to (rt.focusedIndex==i),"secure" to m.mask,"fontSize" to fontSize))
         put("supporting-text",mapOf("text" to supportText,"color" to (parts.supportingTextColor ?: (if(disabled) disabledContent else if(hasError) errorColor else supportColor)),"role" to (if(hasError && supportText.isNotEmpty()) "alert" else "")))
     }) }
@@ -443,7 +443,7 @@ internal fun NativeOTPField(p:Props,onEvent:EventSink,controlEvent:EventSink,slo
         }
     }
     CompositionLocalProvider(LocalClipboardManager provides clipboardManager,LocalClipboard provides clipboard) {
-        Column(Modifier.width(IntrinsicSize.Max).inspectAWCNode(inspection,"md-otp-field","md-otp-field")) {
+        Column(Modifier.width(IntrinsicSize.Max).inspectAWCNode(inspection,"awc-otp-field","awc-otp-field")) {
             ltrRow()
             if(supportText.isNotEmpty() || m.reserveSupportingSpace) {
                 // The support row's line is the host's 16px strut (line-height normal: 19); the 12px text sits on its baseline.
@@ -467,5 +467,5 @@ internal fun NativeOTPField(p:Props,onEvent:EventSink,controlEvent:EventSink,slo
     }
 }
 
-/** The accessibility label of cell [i] (md-otp-field `cellLabelTemplate`: {index} is 1-based, {length} the cell count). */
+/** The accessibility label of cell [i] (awc-otp-field `cellLabelTemplate`: {index} is 1-based, {length} the cell count). */
 internal fun otpCellLabel(template:String,i:Int,count:Int):String=template.replace("{index}","${i+1}").replace("{length}","$count")

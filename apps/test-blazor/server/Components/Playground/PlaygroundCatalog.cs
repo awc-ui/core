@@ -13,71 +13,71 @@ public static class PlaygroundCatalog
         ?? typeof(MdButton).Assembly.GetName().Version!.ToString();
 
     public static IReadOnlyList<PlaygroundUnsupported> Unsupported { get; } = [
-        new("md-ripple", "Internal Core effect; not a public Razor component."),
-        new("md-chart-series", "Newer native catalog declaration; this Blazor version uses typed chart series data."),
-        new("md-pie-slice", "Newer native catalog declaration; this Blazor version uses MdPieDatum data."),
-        new("md-sparkline-point", "Newer native catalog declaration; this Blazor version uses a numeric data sequence.")
+        new("awc-ripple", "Internal Core effect; not a public Razor component."),
+        new("awc-chart-series", "Newer native catalog declaration; this Blazor version uses typed chart series data."),
+        new("awc-pie-slice", "Newer native catalog declaration; this Blazor version uses MdPieDatum data."),
+        new("awc-sparkline-point", "Newer native catalog declaration; this Blazor version uses a numeric data sequence.")
     ];
 
     public static IReadOnlyList<PlaygroundEntry> Components { get; } = Build();
     public static PlaygroundEntry? Find(string tag) => Components.FirstOrDefault(entry => entry.Tag == tag);
     public static string Family(string tag) => tag switch
     {
-        "md-text-field" => "Inputs",
-        "md-checkbox" => "Inputs",
-        "md-switch" => "Inputs",
-        "md-select" or "md-select-option" => "Inputs",
-        "md-multi-select" => "Inputs",
-        "md-autocomplete" => "Inputs",
-        "md-search" => "Inputs",
-        "md-number-field" => "Inputs",
-        "md-slider" => "Inputs",
-        "md-rating" => "Inputs",
-        "md-radio" => "Inputs",
-        "md-otp-field" => "Inputs",
-        "md-date-picker" => "Inputs",
-        "md-time-picker" => "Inputs",
-        "md-color-picker" => "Inputs",
-        "md-transfer-list" => "Inputs",
-        "md-button" => "Actions",
-        "md-icon-button" => "Actions",
-        "md-fab" => "Actions",
-        "md-split-button" => "Actions",
-        "md-chip" => "Actions",
-        "md-card" => "Actions",
-        "md-app-bar" => "Actions",
-        "md-button-group" => "Actions",
-        "md-toolbar" => "Actions",
-        "md-menu" or "md-menu-item" or "md-menu-item-group" or "md-sub-menu-item" => "Actions",
-        "md-fab-menu" or "md-fab-menu-item" => "Actions",
-        "md-dialog" => "Overlays",
-        "md-bottom-sheet" => "Overlays",
-        "md-side-sheet" => "Overlays",
-        "md-snackbar" => "Overlays",
-        "md-tooltip" => "Overlays",
-        "md-segmented-button-set" or "md-segmented-button" => "Navigation",
-        "md-tabs" or "md-tab" or "md-tab-panels" or "md-tab-panel" => "Navigation",
-        "md-navigation-bar" or "md-navigation-tab" => "Navigation",
-        "md-navigation-rail" or "md-navigation-rail-tab" => "Navigation",
-        "md-breadcrumbs" or "md-breadcrumb-item" => "Navigation",
-        "md-stepper" or "md-step" => "Navigation",
-        "md-accordion" or "md-accordion-item" => "Content",
-        "md-list" or "md-list-item" => "Content",
-        "md-avatar" => "Content",
-        "md-badge" => "Content",
-        "md-divider" => "Content",
-        "md-meter" => "Content",
-        "md-status-dot" => "Content",
-        "md-skeleton" => "Content",
-        "md-progress-indicator" => "Content",
-        "md-loading-indicator" => "Content",
-        "md-sparkline" => "Data",
-        "md-area-chart" => "Data",
-        "md-bar-chart" => "Data",
-        "md-line-chart" => "Data",
-        "md-pie-chart" => "Data",
-        "md-organization-chart" => "Data",
-        "md-table" or "md-table-container" or "md-table-head" or "md-table-body" or "md-table-foot" or "md-table-row" or "md-table-cell" or "md-table-toolbar" or "md-table-sort-label" or "md-table-expand-toggle" or "md-table-pagination" => "Table",
+        "awc-text-field" => "Inputs",
+        "awc-checkbox" => "Inputs",
+        "awc-switch" => "Inputs",
+        "awc-select" or "awc-select-option" => "Inputs",
+        "awc-multi-select" => "Inputs",
+        "awc-autocomplete" => "Inputs",
+        "awc-search" => "Inputs",
+        "awc-number-field" => "Inputs",
+        "awc-slider" => "Inputs",
+        "awc-rating" => "Inputs",
+        "awc-radio" => "Inputs",
+        "awc-otp-field" => "Inputs",
+        "awc-date-picker" => "Inputs",
+        "awc-time-picker" => "Inputs",
+        "awc-color-picker" => "Inputs",
+        "awc-transfer-list" => "Inputs",
+        "awc-button" => "Actions",
+        "awc-icon-button" => "Actions",
+        "awc-fab" => "Actions",
+        "awc-split-button" => "Actions",
+        "awc-chip" => "Actions",
+        "awc-card" => "Actions",
+        "awc-app-bar" => "Actions",
+        "awc-button-group" => "Actions",
+        "awc-toolbar" => "Actions",
+        "awc-menu" or "awc-menu-item" or "awc-menu-item-group" or "awc-sub-menu-item" => "Actions",
+        "awc-fab-menu" or "awc-fab-menu-item" => "Actions",
+        "awc-dialog" => "Overlays",
+        "awc-bottom-sheet" => "Overlays",
+        "awc-side-sheet" => "Overlays",
+        "awc-snackbar" => "Overlays",
+        "awc-tooltip" => "Overlays",
+        "awc-segmented-button-set" or "awc-segmented-button" => "Navigation",
+        "awc-tabs" or "awc-tab" or "awc-tab-panels" or "awc-tab-panel" => "Navigation",
+        "awc-navigation-bar" or "awc-navigation-tab" => "Navigation",
+        "awc-navigation-rail" or "awc-navigation-rail-tab" => "Navigation",
+        "awc-breadcrumbs" or "awc-breadcrumb-item" => "Navigation",
+        "awc-stepper" or "awc-step" => "Navigation",
+        "awc-accordion" or "awc-accordion-item" => "Content",
+        "awc-list" or "awc-list-item" => "Content",
+        "awc-avatar" => "Content",
+        "awc-badge" => "Content",
+        "awc-divider" => "Content",
+        "awc-meter" => "Content",
+        "awc-status-dot" => "Content",
+        "awc-skeleton" => "Content",
+        "awc-progress-indicator" => "Content",
+        "awc-loading-indicator" => "Content",
+        "awc-sparkline" => "Data",
+        "awc-area-chart" => "Data",
+        "awc-bar-chart" => "Data",
+        "awc-line-chart" => "Data",
+        "awc-pie-chart" => "Data",
+        "awc-organization-chart" => "Data",
+        "awc-table" or "awc-table-container" or "awc-table-head" or "awc-table-body" or "awc-table-foot" or "awc-table-row" or "awc-table-cell" or "awc-table-toolbar" or "awc-table-sort-label" or "awc-table-expand-toggle" or "awc-table-pagination" => "Table",
         _ => ""
     };
 
@@ -96,7 +96,7 @@ public static class PlaygroundCatalog
                 private string _name = "Aurora";
             }
             """;
-        entries.Add(new("md-text-field", "/playground/md-text-field", "Text Field", snippet0, "component"));
+        entries.Add(new("awc-text-field", "/playground/awc-text-field", "Text Field", snippet0, "component"));
         const string snippet1 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -109,7 +109,7 @@ public static class PlaygroundCatalog
                 private bool _checked = true;
             }
             """;
-        entries.Add(new("md-checkbox", "/playground/md-checkbox", "Checkbox", snippet1, "component"));
+        entries.Add(new("awc-checkbox", "/playground/awc-checkbox", "Checkbox", snippet1, "component"));
         const string snippet2 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -122,7 +122,7 @@ public static class PlaygroundCatalog
                 private bool _enabled = true;
             }
             """;
-        entries.Add(new("md-switch", "/playground/md-switch", "Switch", snippet2, "component"));
+        entries.Add(new("awc-switch", "/playground/awc-switch", "Switch", snippet2, "component"));
         const string snippet3 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -138,8 +138,8 @@ public static class PlaygroundCatalog
                 private string _region = "west";
             }
             """;
-        entries.Add(new("md-select", "/playground/md-select", "Select", snippet3, "component"));
-        entries.Add(new("md-select-option", "/playground/md-select-option", "Select Option", snippet3, "contextual"));
+        entries.Add(new("awc-select", "/playground/awc-select", "Select", snippet3, "component"));
+        entries.Add(new("awc-select-option", "/playground/awc-select-option", "Select Option", snippet3, "contextual"));
         const string snippet4 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -155,7 +155,7 @@ public static class PlaygroundCatalog
                 private string[] _skills = ["design"];
             }
             """;
-        entries.Add(new("md-multi-select", "/playground/md-multi-select", "Multi Select", snippet4, "component"));
+        entries.Add(new("awc-multi-select", "/playground/awc-multi-select", "Multi Select", snippet4, "component"));
         const string snippet5 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -169,7 +169,7 @@ public static class PlaygroundCatalog
                 private readonly MdSelectOptionData<string>[] _cities = [new("bos") { Label = "Boston" }, new("sea") { Label = "Seattle" }];
             }
             """;
-        entries.Add(new("md-autocomplete", "/playground/md-autocomplete", "Autocomplete", snippet5, "component"));
+        entries.Add(new("awc-autocomplete", "/playground/awc-autocomplete", "Autocomplete", snippet5, "component"));
         const string snippet6 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -182,7 +182,7 @@ public static class PlaygroundCatalog
                 private string _query = "";
             }
             """;
-        entries.Add(new("md-search", "/playground/md-search", "Search", snippet6, "component"));
+        entries.Add(new("awc-search", "/playground/awc-search", "Search", snippet6, "component"));
         const string snippet7 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -195,7 +195,7 @@ public static class PlaygroundCatalog
                 private double? _weight = 1.5;
             }
             """;
-        entries.Add(new("md-number-field", "/playground/md-number-field", "Number Field", snippet7, "component"));
+        entries.Add(new("awc-number-field", "/playground/awc-number-field", "Number Field", snippet7, "component"));
         const string snippet8 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -208,7 +208,7 @@ public static class PlaygroundCatalog
                 private double _volume = 35;
             }
             """;
-        entries.Add(new("md-slider", "/playground/md-slider", "Slider", snippet8, "component"));
+        entries.Add(new("awc-slider", "/playground/awc-slider", "Slider", snippet8, "component"));
         const string snippet9 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -221,7 +221,7 @@ public static class PlaygroundCatalog
                 private double _rating = 3;
             }
             """;
-        entries.Add(new("md-rating", "/playground/md-rating", "Rating", snippet9, "component"));
+        entries.Add(new("awc-rating", "/playground/awc-rating", "Rating", snippet9, "component"));
         const string snippet10 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -238,7 +238,7 @@ public static class PlaygroundCatalog
                 private string? _delivery = "standard";
             }
             """;
-        entries.Add(new("md-radio", "/playground/md-radio", "Radio", snippet10, "component"));
+        entries.Add(new("awc-radio", "/playground/awc-radio", "Radio", snippet10, "component"));
         const string snippet11 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -251,7 +251,7 @@ public static class PlaygroundCatalog
                 private string _otp = "";
             }
             """;
-        entries.Add(new("md-otp-field", "/playground/md-otp-field", "Otp Field", snippet11, "component"));
+        entries.Add(new("awc-otp-field", "/playground/awc-otp-field", "Otp Field", snippet11, "component"));
         const string snippet12 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -264,7 +264,7 @@ public static class PlaygroundCatalog
                 private string _date = "2026-12-04";
             }
             """;
-        entries.Add(new("md-date-picker", "/playground/md-date-picker", "Date Picker", snippet12, "component"));
+        entries.Add(new("awc-date-picker", "/playground/awc-date-picker", "Date Picker", snippet12, "component"));
         const string snippet13 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -277,7 +277,7 @@ public static class PlaygroundCatalog
                 private string _time = "09:30";
             }
             """;
-        entries.Add(new("md-time-picker", "/playground/md-time-picker", "Time Picker", snippet13, "component"));
+        entries.Add(new("awc-time-picker", "/playground/awc-time-picker", "Time Picker", snippet13, "component"));
         const string snippet14 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -290,7 +290,7 @@ public static class PlaygroundCatalog
                 private string _color = "#6750A4";
             }
             """;
-        entries.Add(new("md-color-picker", "/playground/md-color-picker", "Color Picker", snippet14, "component"));
+        entries.Add(new("awc-color-picker", "/playground/awc-color-picker", "Color Picker", snippet14, "component"));
         const string snippet15 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -304,7 +304,7 @@ public static class PlaygroundCatalog
                 private readonly MdTransferListItem[] _people = [new("ada", "Ada"), new("grace", "Grace"), new("alan", "Alan")];
             }
             """;
-        entries.Add(new("md-transfer-list", "/playground/md-transfer-list", "Transfer List", snippet15, "component"));
+        entries.Add(new("awc-transfer-list", "/playground/awc-transfer-list", "Transfer List", snippet15, "component"));
         const string snippet16 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -318,7 +318,7 @@ public static class PlaygroundCatalog
                 private void Record() => _actions++;
             }
             """;
-        entries.Add(new("md-button", "/playground/md-button", "Button", snippet16, "component"));
+        entries.Add(new("awc-button", "/playground/awc-button", "Button", snippet16, "component"));
         const string snippet17 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -332,7 +332,7 @@ public static class PlaygroundCatalog
                 private void Record() => _actions++;
             }
             """;
-        entries.Add(new("md-icon-button", "/playground/md-icon-button", "Icon Button", snippet17, "component"));
+        entries.Add(new("awc-icon-button", "/playground/awc-icon-button", "Icon Button", snippet17, "component"));
         const string snippet18 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -346,7 +346,7 @@ public static class PlaygroundCatalog
                 private void Record() => _actions++;
             }
             """;
-        entries.Add(new("md-fab", "/playground/md-fab", "Fab", snippet18, "component"));
+        entries.Add(new("awc-fab", "/playground/awc-fab", "Fab", snippet18, "component"));
         const string snippet19 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -360,7 +360,7 @@ public static class PlaygroundCatalog
                 private void Record() => _actions++;
             }
             """;
-        entries.Add(new("md-split-button", "/playground/md-split-button", "Split Button", snippet19, "component"));
+        entries.Add(new("awc-split-button", "/playground/awc-split-button", "Split Button", snippet19, "component"));
         const string snippet20 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -374,7 +374,7 @@ public static class PlaygroundCatalog
                 private void Record() => _actions++;
             }
             """;
-        entries.Add(new("md-chip", "/playground/md-chip", "Chip", snippet20, "component"));
+        entries.Add(new("awc-chip", "/playground/awc-chip", "Chip", snippet20, "component"));
         const string snippet21 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -388,7 +388,7 @@ public static class PlaygroundCatalog
                 private void Record() => _actions++;
             }
             """;
-        entries.Add(new("md-card", "/playground/md-card", "Card", snippet21, "component"));
+        entries.Add(new("awc-card", "/playground/awc-card", "Card", snippet21, "component"));
         const string snippet22 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -402,7 +402,7 @@ public static class PlaygroundCatalog
                 private void Record() => _actions++;
             }
             """;
-        entries.Add(new("md-app-bar", "/playground/md-app-bar", "App Bar", snippet22, "component"));
+        entries.Add(new("awc-app-bar", "/playground/awc-app-bar", "App Bar", snippet22, "component"));
         const string snippet23 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -417,7 +417,7 @@ public static class PlaygroundCatalog
                 private readonly MdButtonGroupItem[] _actionsList = [new("day", "Day"), new("week", "Week"), new("month", "Month")];
             }
             """;
-        entries.Add(new("md-button-group", "/playground/md-button-group", "Button Group", snippet23, "component"));
+        entries.Add(new("awc-button-group", "/playground/awc-button-group", "Button Group", snippet23, "component"));
         const string snippet24 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -432,7 +432,7 @@ public static class PlaygroundCatalog
                 private readonly MdButtonGroupItem[] _tools = [new("undo", "Undo") { Icon = "undo" }, new("redo", "Redo") { Icon = "redo" }];
             }
             """;
-        entries.Add(new("md-toolbar", "/playground/md-toolbar", "Toolbar", snippet24, "component"));
+        entries.Add(new("awc-toolbar", "/playground/awc-toolbar", "Toolbar", snippet24, "component"));
         const string snippet25 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -454,10 +454,10 @@ public static class PlaygroundCatalog
                 private void Record() => _actions++;
             }
             """;
-        entries.Add(new("md-menu", "/playground/md-menu", "Menu", snippet25, "component"));
-        entries.Add(new("md-menu-item", "/playground/md-menu-item", "Menu Item", snippet25, "contextual"));
-        entries.Add(new("md-menu-item-group", "/playground/md-menu-item-group", "Menu Item Group", snippet25, "contextual"));
-        entries.Add(new("md-sub-menu-item", "/playground/md-sub-menu-item", "Sub Menu Item", snippet25, "contextual"));
+        entries.Add(new("awc-menu", "/playground/awc-menu", "Menu", snippet25, "component"));
+        entries.Add(new("awc-menu-item", "/playground/awc-menu-item", "Menu Item", snippet25, "contextual"));
+        entries.Add(new("awc-menu-item-group", "/playground/awc-menu-item-group", "Menu Item Group", snippet25, "contextual"));
+        entries.Add(new("awc-sub-menu-item", "/playground/awc-sub-menu-item", "Sub Menu Item", snippet25, "contextual"));
         const string snippet26 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -477,8 +477,8 @@ public static class PlaygroundCatalog
                 private void Record() => _actions++;
             }
             """;
-        entries.Add(new("md-fab-menu", "/playground/md-fab-menu", "Fab Menu", snippet26, "component"));
-        entries.Add(new("md-fab-menu-item", "/playground/md-fab-menu-item", "Fab Menu Item", snippet26, "contextual"));
+        entries.Add(new("awc-fab-menu", "/playground/awc-fab-menu", "Fab Menu", snippet26, "component"));
+        entries.Add(new("awc-fab-menu-item", "/playground/awc-fab-menu-item", "Fab Menu Item", snippet26, "contextual"));
         const string snippet27 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -495,7 +495,7 @@ public static class PlaygroundCatalog
                 private void Confirm() { _confirmed++; _open = false; }
             }
             """;
-        entries.Add(new("md-dialog", "/playground/md-dialog", "Dialog", snippet27, "component"));
+        entries.Add(new("awc-dialog", "/playground/awc-dialog", "Dialog", snippet27, "component"));
         const string snippet28 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -512,7 +512,7 @@ public static class PlaygroundCatalog
                 private void Confirm() { _confirmed++; _open = false; }
             }
             """;
-        entries.Add(new("md-bottom-sheet", "/playground/md-bottom-sheet", "Bottom Sheet", snippet28, "component"));
+        entries.Add(new("awc-bottom-sheet", "/playground/awc-bottom-sheet", "Bottom Sheet", snippet28, "component"));
         const string snippet29 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -529,7 +529,7 @@ public static class PlaygroundCatalog
                 private void Confirm() { _confirmed++; _open = false; }
             }
             """;
-        entries.Add(new("md-side-sheet", "/playground/md-side-sheet", "Side Sheet", snippet29, "component"));
+        entries.Add(new("awc-side-sheet", "/playground/awc-side-sheet", "Side Sheet", snippet29, "component"));
         const string snippet30 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -547,7 +547,7 @@ public static class PlaygroundCatalog
                 private async Task Undo() { Record(); await _notice!.HideAsync(MdSnackbarCloseReason.Action); }
             }
             """;
-        entries.Add(new("md-snackbar", "/playground/md-snackbar", "Snackbar", snippet30, "component"));
+        entries.Add(new("awc-snackbar", "/playground/awc-snackbar", "Snackbar", snippet30, "component"));
         const string snippet31 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -556,7 +556,7 @@ public static class PlaygroundCatalog
             <MdButton id="preview-tooltip-anchor" Text="Hover or focus me" />
             <MdTooltip AnchorId="preview-tooltip-anchor" Text="Save this project" />
             """;
-        entries.Add(new("md-tooltip", "/playground/md-tooltip", "Tooltip", snippet31, "component"));
+        entries.Add(new("awc-tooltip", "/playground/awc-tooltip", "Tooltip", snippet31, "component"));
         const string snippet32 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -572,8 +572,8 @@ public static class PlaygroundCatalog
                 private string[] _views = ["list"];
             }
             """;
-        entries.Add(new("md-segmented-button-set", "/playground/md-segmented-button-set", "Segmented Button Set", snippet32, "component"));
-        entries.Add(new("md-segmented-button", "/playground/md-segmented-button", "Segmented Button", snippet32, "contextual"));
+        entries.Add(new("awc-segmented-button-set", "/playground/awc-segmented-button-set", "Segmented Button Set", snippet32, "component"));
+        entries.Add(new("awc-segmented-button", "/playground/awc-segmented-button", "Segmented Button", snippet32, "contextual"));
         const string snippet33 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -597,10 +597,10 @@ public static class PlaygroundCatalog
                 private int _tab;
             }
             """;
-        entries.Add(new("md-tabs", "/playground/md-tabs", "Tabs", snippet33, "component"));
-        entries.Add(new("md-tab", "/playground/md-tab", "Tab", snippet33, "contextual"));
-        entries.Add(new("md-tab-panels", "/playground/md-tab-panels", "Tab Panels", snippet33, "contextual"));
-        entries.Add(new("md-tab-panel", "/playground/md-tab-panel", "Tab Panel", snippet33, "contextual"));
+        entries.Add(new("awc-tabs", "/playground/awc-tabs", "Tabs", snippet33, "component"));
+        entries.Add(new("awc-tab", "/playground/awc-tab", "Tab", snippet33, "contextual"));
+        entries.Add(new("awc-tab-panels", "/playground/awc-tab-panels", "Tab Panels", snippet33, "contextual"));
+        entries.Add(new("awc-tab-panel", "/playground/awc-tab-panel", "Tab Panel", snippet33, "contextual"));
         const string snippet34 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -616,8 +616,8 @@ public static class PlaygroundCatalog
                 private int _destination;
             }
             """;
-        entries.Add(new("md-navigation-bar", "/playground/md-navigation-bar", "Navigation Bar", snippet34, "component"));
-        entries.Add(new("md-navigation-tab", "/playground/md-navigation-tab", "Navigation Tab", snippet34, "contextual"));
+        entries.Add(new("awc-navigation-bar", "/playground/awc-navigation-bar", "Navigation Bar", snippet34, "component"));
+        entries.Add(new("awc-navigation-tab", "/playground/awc-navigation-tab", "Navigation Tab", snippet34, "contextual"));
         const string snippet35 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -633,8 +633,8 @@ public static class PlaygroundCatalog
                 private string _rail = "home";
             }
             """;
-        entries.Add(new("md-navigation-rail", "/playground/md-navigation-rail", "Navigation Rail", snippet35, "component"));
-        entries.Add(new("md-navigation-rail-tab", "/playground/md-navigation-rail-tab", "Navigation Rail Tab", snippet35, "contextual"));
+        entries.Add(new("awc-navigation-rail", "/playground/awc-navigation-rail", "Navigation Rail", snippet35, "component"));
+        entries.Add(new("awc-navigation-rail-tab", "/playground/awc-navigation-rail-tab", "Navigation Rail Tab", snippet35, "contextual"));
         const string snippet36 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -652,8 +652,8 @@ public static class PlaygroundCatalog
                 private void Record() => _actions++;
             }
             """;
-        entries.Add(new("md-breadcrumbs", "/playground/md-breadcrumbs", "Breadcrumbs", snippet36, "component"));
-        entries.Add(new("md-breadcrumb-item", "/playground/md-breadcrumb-item", "Breadcrumb Item", snippet36, "contextual"));
+        entries.Add(new("awc-breadcrumbs", "/playground/awc-breadcrumbs", "Breadcrumbs", snippet36, "component"));
+        entries.Add(new("awc-breadcrumb-item", "/playground/awc-breadcrumb-item", "Breadcrumb Item", snippet36, "contextual"));
         const string snippet37 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -669,8 +669,8 @@ public static class PlaygroundCatalog
                 private string _step = "details";
             }
             """;
-        entries.Add(new("md-stepper", "/playground/md-stepper", "Stepper", snippet37, "component"));
-        entries.Add(new("md-step", "/playground/md-step", "Step", snippet37, "contextual"));
+        entries.Add(new("awc-stepper", "/playground/awc-stepper", "Stepper", snippet37, "component"));
+        entries.Add(new("awc-step", "/playground/awc-step", "Step", snippet37, "contextual"));
         const string snippet38 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -686,8 +686,8 @@ public static class PlaygroundCatalog
                 private string[] _expanded = ["details"];
             }
             """;
-        entries.Add(new("md-accordion", "/playground/md-accordion", "Accordion", snippet38, "component"));
-        entries.Add(new("md-accordion-item", "/playground/md-accordion-item", "Accordion Item", snippet38, "contextual"));
+        entries.Add(new("awc-accordion", "/playground/awc-accordion", "Accordion", snippet38, "component"));
+        entries.Add(new("awc-accordion-item", "/playground/awc-accordion-item", "Accordion Item", snippet38, "contextual"));
         const string snippet39 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -704,8 +704,8 @@ public static class PlaygroundCatalog
                 private void Record() => _actions++;
             }
             """;
-        entries.Add(new("md-list", "/playground/md-list", "List", snippet39, "component"));
-        entries.Add(new("md-list-item", "/playground/md-list-item", "List Item", snippet39, "contextual"));
+        entries.Add(new("awc-list", "/playground/awc-list", "List", snippet39, "component"));
+        entries.Add(new("awc-list-item", "/playground/awc-list-item", "List Item", snippet39, "contextual"));
         const string snippet40 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -713,7 +713,7 @@ public static class PlaygroundCatalog
 
             <MdAvatar Name="Ada Lovelace" />
             """;
-        entries.Add(new("md-avatar", "/playground/md-avatar", "Avatar", snippet40, "component"));
+        entries.Add(new("awc-avatar", "/playground/awc-avatar", "Avatar", snippet40, "component"));
         const string snippet41 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -730,7 +730,7 @@ public static class PlaygroundCatalog
                 private void Record() => _actions++;
             }
             """;
-        entries.Add(new("md-badge", "/playground/md-badge", "Badge", snippet41, "component"));
+        entries.Add(new("awc-badge", "/playground/awc-badge", "Badge", snippet41, "component"));
         const string snippet42 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -740,7 +740,7 @@ public static class PlaygroundCatalog
             <MdDivider />
             <p>Team activity</p>
             """;
-        entries.Add(new("md-divider", "/playground/md-divider", "Divider", snippet42, "component"));
+        entries.Add(new("awc-divider", "/playground/awc-divider", "Divider", snippet42, "component"));
         const string snippet43 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -748,7 +748,7 @@ public static class PlaygroundCatalog
 
             <MdMeter Label="Project capacity" Value="65" Max="100" ShowValue="true" />
             """;
-        entries.Add(new("md-meter", "/playground/md-meter", "Meter", snippet43, "component"));
+        entries.Add(new("awc-meter", "/playground/awc-meter", "Meter", snippet43, "component"));
         const string snippet44 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -756,7 +756,7 @@ public static class PlaygroundCatalog
 
             <MdStatusDot Inline="true" State="MdStatusDotState.Online" Label="Service online" />
             """;
-        entries.Add(new("md-status-dot", "/playground/md-status-dot", "Status Dot", snippet44, "component"));
+        entries.Add(new("awc-status-dot", "/playground/awc-status-dot", "Status Dot", snippet44, "component"));
         const string snippet45 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -764,7 +764,7 @@ public static class PlaygroundCatalog
 
             <MdSkeleton Width="240px" Lines="3" Label="Loading project" />
             """;
-        entries.Add(new("md-skeleton", "/playground/md-skeleton", "Skeleton", snippet45, "component"));
+        entries.Add(new("awc-skeleton", "/playground/awc-skeleton", "Skeleton", snippet45, "component"));
         const string snippet46 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -772,7 +772,7 @@ public static class PlaygroundCatalog
 
             <MdProgressIndicator Label="Upload progress" Value="65" Max="100" />
             """;
-        entries.Add(new("md-progress-indicator", "/playground/md-progress-indicator", "Progress Indicator", snippet46, "component"));
+        entries.Add(new("awc-progress-indicator", "/playground/awc-progress-indicator", "Progress Indicator", snippet46, "component"));
         const string snippet47 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -780,7 +780,7 @@ public static class PlaygroundCatalog
 
             <MdLoadingIndicator Label="Loading projects" />
             """;
-        entries.Add(new("md-loading-indicator", "/playground/md-loading-indicator", "Loading Indicator", snippet47, "component"));
+        entries.Add(new("awc-loading-indicator", "/playground/awc-loading-indicator", "Loading Indicator", snippet47, "component"));
         const string snippet48 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -795,7 +795,7 @@ public static class PlaygroundCatalog
                 private readonly double?[] _spark = [2, 5, 3, 8, 6, 10];
             }
             """;
-        entries.Add(new("md-sparkline", "/playground/md-sparkline", "Sparkline", snippet48, "component"));
+        entries.Add(new("awc-sparkline", "/playground/awc-sparkline", "Sparkline", snippet48, "component"));
         const string snippet49 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -807,7 +807,7 @@ public static class PlaygroundCatalog
                 private readonly MdChartSeries[] _series = [new([2, 5, 3, 8]) { Label = "Projects" }];
             }
             """;
-        entries.Add(new("md-area-chart", "/playground/md-area-chart", "Area Chart", snippet49, "component"));
+        entries.Add(new("awc-area-chart", "/playground/awc-area-chart", "Area Chart", snippet49, "component"));
         const string snippet50 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -822,7 +822,7 @@ public static class PlaygroundCatalog
                 private readonly MdChartSeries[] _series = [new([2, 5, 3, 8]) { Label = "Projects" }];
             }
             """;
-        entries.Add(new("md-bar-chart", "/playground/md-bar-chart", "Bar Chart", snippet50, "component"));
+        entries.Add(new("awc-bar-chart", "/playground/awc-bar-chart", "Bar Chart", snippet50, "component"));
         const string snippet51 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -834,7 +834,7 @@ public static class PlaygroundCatalog
                 private readonly MdLineChartSeries[] _line = [new([new(1, 2), new(2, 5), new(3, 3), new(4, 8)]) { Label = "Projects" }];
             }
             """;
-        entries.Add(new("md-line-chart", "/playground/md-line-chart", "Line Chart", snippet51, "component"));
+        entries.Add(new("awc-line-chart", "/playground/awc-line-chart", "Line Chart", snippet51, "component"));
         const string snippet52 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -849,7 +849,7 @@ public static class PlaygroundCatalog
                 private readonly MdPieDatum[] _pie = [new("Design", 6), new("Code", 4)];
             }
             """;
-        entries.Add(new("md-pie-chart", "/playground/md-pie-chart", "Pie Chart", snippet52, "component"));
+        entries.Add(new("awc-pie-chart", "/playground/awc-pie-chart", "Pie Chart", snippet52, "component"));
         const string snippet53 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -863,7 +863,7 @@ public static class PlaygroundCatalog
                 private readonly MdOrganizationChartNode[] _team = [new("ada", "Ada") { Children = [new("grace", "Grace"), new("alan", "Alan")] }];
             }
             """;
-        entries.Add(new("md-organization-chart", "/playground/md-organization-chart", "Organization Chart", snippet53, "component"));
+        entries.Add(new("awc-organization-chart", "/playground/awc-organization-chart", "Organization Chart", snippet53, "component"));
         const string snippet54 = """
             @using Awc.Blazor.Components
             @using Microsoft.AspNetCore.Components.Web
@@ -905,17 +905,17 @@ public static class PlaygroundCatalog
                 }).Skip(_page.Page * _page.RowsPerPage).Take(_page.RowsPerPage);
             }
             """;
-        entries.Add(new("md-table", "/playground/md-table", "Table", snippet54, "component"));
-        entries.Add(new("md-table-container", "/playground/md-table-container", "Table Container", snippet54, "component"));
-        entries.Add(new("md-table-head", "/playground/md-table-head", "Table Head", snippet54, "contextual"));
-        entries.Add(new("md-table-body", "/playground/md-table-body", "Table Body", snippet54, "contextual"));
-        entries.Add(new("md-table-foot", "/playground/md-table-foot", "Table Foot", snippet54, "contextual"));
-        entries.Add(new("md-table-row", "/playground/md-table-row", "Table Row", snippet54, "contextual"));
-        entries.Add(new("md-table-cell", "/playground/md-table-cell", "Table Cell", snippet54, "contextual"));
-        entries.Add(new("md-table-toolbar", "/playground/md-table-toolbar", "Table Toolbar", snippet54, "contextual"));
-        entries.Add(new("md-table-sort-label", "/playground/md-table-sort-label", "Table Sort Label", snippet54, "contextual"));
-        entries.Add(new("md-table-expand-toggle", "/playground/md-table-expand-toggle", "Table Expand Toggle", snippet54, "contextual"));
-        entries.Add(new("md-table-pagination", "/playground/md-table-pagination", "Table Pagination", snippet54, "contextual"));
+        entries.Add(new("awc-table", "/playground/awc-table", "Table", snippet54, "component"));
+        entries.Add(new("awc-table-container", "/playground/awc-table-container", "Table Container", snippet54, "component"));
+        entries.Add(new("awc-table-head", "/playground/awc-table-head", "Table Head", snippet54, "contextual"));
+        entries.Add(new("awc-table-body", "/playground/awc-table-body", "Table Body", snippet54, "contextual"));
+        entries.Add(new("awc-table-foot", "/playground/awc-table-foot", "Table Foot", snippet54, "contextual"));
+        entries.Add(new("awc-table-row", "/playground/awc-table-row", "Table Row", snippet54, "contextual"));
+        entries.Add(new("awc-table-cell", "/playground/awc-table-cell", "Table Cell", snippet54, "contextual"));
+        entries.Add(new("awc-table-toolbar", "/playground/awc-table-toolbar", "Table Toolbar", snippet54, "contextual"));
+        entries.Add(new("awc-table-sort-label", "/playground/awc-table-sort-label", "Table Sort Label", snippet54, "contextual"));
+        entries.Add(new("awc-table-expand-toggle", "/playground/awc-table-expand-toggle", "Table Expand Toggle", snippet54, "contextual"));
+        entries.Add(new("awc-table-pagination", "/playground/awc-table-pagination", "Table Pagination", snippet54, "contextual"));
         return entries.OrderBy(entry => entry.Tag, StringComparer.Ordinal).ToArray();
     }
 }

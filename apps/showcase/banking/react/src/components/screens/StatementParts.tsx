@@ -53,7 +53,7 @@ export function TransactionRow({
   if (txn.status !== 'completed') meta.push(t(txn.statusKey));
 
   return (
-    <md-list-item
+    <awc-list-item
       headline={txn.counterparty}
       overline={showDate ? t.formatDate(txn.date, 'medium') : undefined}
       supporting-text={meta.join(' · ')}
@@ -67,7 +67,7 @@ export function TransactionRow({
     >
       <span slot="trailing" className="account-row__figures">
         {/*
-          NO STATUS DOT ON THE AMOUNT. `md-status-dot` anchors absolutely to a
+          NO STATUS DOT ON THE AMOUNT. `awc-status-dot` anchors absolutely to a
           positioned parent's bottom-end corner — right for an avatar rim, and
           on a currency figure it lands across the last two digits. `data-status`
           on the row drives the treatment from `app.css` instead: a pending
@@ -85,7 +85,7 @@ export function TransactionRow({
           </span>
         )}
       </span>
-    </md-list-item>
+    </awc-list-item>
   );
 }
 

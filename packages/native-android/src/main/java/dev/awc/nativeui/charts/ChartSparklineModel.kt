@@ -3,9 +3,9 @@ package dev.awc.nativeui.charts
 import dev.awc.nativeui.awcList
 import dev.awc.nativeui.awcMap
 
-// md-sparkline: the compact line/area spec (LineChartEngine) or the compact bar spec (BarChartEngine).
+// awc-sparkline: the compact line/area spec (LineChartEngine) or the compact bar spec (BarChartEngine).
 
-/** md-sparkline `bandFill`: a reference band's fill at `alpha` whatever colour syntax it came in. */
+/** awc-sparkline `bandFill`: a reference band's fill at `alpha` whatever colour syntax it came in. */
 fun chartSparkBandFill(color: String, alpha: Double, explicit: Boolean): String {
     val c = chartParseColor(color)
     fun ch(v: Double) = jsRound(v * 255).toInt()
@@ -17,7 +17,7 @@ class ChartSparkInput(val props: ChartProps, val tokens: Map<String, String>, va
 
 private fun sparkData(pr: ChartProps): List<ChartCell> = awcList(pr.obj("data")).map { if (it is Number) ChartCell.Num(it.toDouble()) else ChartCell.Null }
 
-/** md-sparkline `markIndices`. */
+/** awc-sparkline `markIndices`. */
 fun chartSparkMarkIndices(data: List<ChartCell>, showMarks: String): List<Int> {
     val nums = data.mapIndexedNotNull { i, d -> (d as? ChartCell.Num)?.let { i to it.v } }
     if (nums.isEmpty() || showMarks == "none") return emptyList()
@@ -75,7 +75,7 @@ fun chartRenderSparkScene(input: ChartSparkInput, t: ChartTheme, width: Double, 
     else chartRenderScene(chartBuildSparkLineSpec(input, color), theme, width, height, rtl, measure)
 }
 
-/** md-sparkline's aria-label: latest value and range (plus any labelled reference windows). */
+/** awc-sparkline's aria-label: latest value and range (plus any labelled reference windows). */
 fun chartSparkSummary(props: ChartProps, formatters: ChartFormatters): String {
     val finite = awcList(props.obj("data")).mapNotNull { (it as? Number)?.toDouble() }
     fun fmt(v: Double?): String = formatters.valueFormatter?.invoke(v) ?: (v?.let { ChartIntl.number(it, "") } ?: "—")

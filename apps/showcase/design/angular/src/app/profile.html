@@ -2,12 +2,12 @@
   [title]="studio.t('Your creative space')"
   [subtitle]="studio.t('The things you\'re making, and the possibilities ahead.')"
 >
-  <md-button
+  <awc-button
     aside
     variant="tonal"
     icon="arrow_outward"
     (click)="studio.go(route.editor())"
-    >{{ studio.t('Open the studio') }}</md-button
+    >{{ studio.t('Open the studio') }}</awc-button
   >
   <div class="pictor-profile" data-profile>
     <section
@@ -15,7 +15,7 @@
       [attr.aria-label]="studio.t('Your profile')"
     >
       <div class="pictor-profile-identity__person">
-        <md-avatar
+        <awc-avatar
           [src]="viewer.art.src"
           [name]="viewer.displayName"
           [label]="t(viewer.art.altKey)"
@@ -63,7 +63,7 @@
       </div>
       }
     </section>
-    @if(current){<md-card class="pictor-profile-resume" variant="outlined"
+    @if(current){<awc-card class="pictor-profile-resume" variant="outlined"
       ><a
         class="pictor-profile-resume__preview"
         [routerLink]="route.editor()"
@@ -94,13 +94,13 @@
             studio.t.formatNumber(doc.history.index)}) }}</span
           >
         </div>
-        <md-button
+        <awc-button
           variant="filled"
           icon="arrow_forward"
           (click)="studio.go(route.editor())"
-          >{{ studio.t('Continue designing') }}</md-button
+          >{{ studio.t('Continue designing') }}</awc-button
         >
-      </div></md-card
+      </div></awc-card
     >}
     <div class="pictor-profile-workspace">
       <section class="pictor-profile-files">
@@ -139,7 +139,7 @@
                 }}</span
               >
             </div>
-            <md-chip [label]="t(file.stateKey)" /><span
+            <awc-chip [label]="t(file.stateKey)" /><span
               class="material-symbols-outlined pictor-profile-file__arrow"
               aria-hidden="true"
               >arrow_outward</span
@@ -155,14 +155,14 @@
           <p>
             {{ studio.t('Try another name or return to your recent files.') }}
           </p>
-          <md-button variant="text" (click)="query='';view='recent'"
-            >{{ studio.t('Show recent files') }}</md-button
+          <awc-button variant="text" (click)="query='';view='recent'"
+            >{{ studio.t('Show recent files') }}</awc-button
           >
         </div>
         }
       </section>
       <aside class="pictor-profile-sidebar">
-        <md-card class="pictor-profile-activity" variant="outlined"
+        <awc-card class="pictor-profile-activity" variant="outlined"
           ><div class="pictor-profile-section-head">
             <h2>{{ studio.t('A little progress') }}</h2>
             <span class="material-symbols-outlined" aria-hidden="true"
@@ -192,13 +192,13 @@
               >draw</span
             >
             <p>{{ studio.t('Every good idea starts with a first move.') }}</p>
-            <md-button variant="text" (click)="studio.go(route.editor())"
-              >{{ studio.t('Make your first edit') }}</md-button
+            <awc-button variant="text" (click)="studio.go(route.editor())"
+              >{{ studio.t('Make your first edit') }}</awc-button
             >
           </div>
-          }</md-card
+          }</awc-card
         >
-        <md-card class="pictor-profile-saved" variant="filled"
+        <awc-card class="pictor-profile-saved" variant="filled"
           ><span class="material-symbols-outlined" aria-hidden="true"
             >{{doc.saveStatus==='unavailable'?'cloud_off':'check_circle'}}</span
           >
@@ -208,13 +208,13 @@
             unavailable. Export a copy to keep your work.'):studio.t('Your
             canvas and undo history save in this browser as you work.')}}
           </p>
-          <md-button
+          <awc-button
             variant="text"
             [icon]="doc.saveStatus==='unavailable'?'download':'save'"
             (click)="save()"
             >{{doc.saveStatus==='unavailable'?studio.t('Export a
-            copy'):studio.t('Save workspace')}}</md-button
-          ></md-card
+            copy'):studio.t('Save workspace')}}</awc-button
+          ></awc-card
         >
         <a class="pictor-profile-library-link" [routerLink]="route.assets()"
           ><span class="material-symbols-outlined" aria-hidden="true"

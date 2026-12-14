@@ -12,13 +12,13 @@ import ApiTable from "../../../components/ApiTable.astro";
 import LLMContext from "../../../components/LLMContext.astro";
 import apiData from "../../../data/components/number-field.json";
 
-**A number, typed or stepped.** An [`md-text-field`](/components/text-field/)
+**A number, typed or stepped.** An [`awc-text-field`](/components/text-field/)
 with locale-aware `Intl.NumberFormat` display (currency, percent, units,
 grouping), arrow-key / stepper-button / wheel stepping, and native form
 participation with the **raw numeric value**.
 
 <ComponentDemo
-  html={`<md-number-field label="Quantity" min="0" max="99" value="5" style="inline-size: 260px;"></md-number-field>`}
+  html={`<awc-number-field label="Quantity" min="0" max="99" value="5" style="inline-size: 260px;"></awc-number-field>`}
   label="Live preview — type, use the steppers, or press ↑/↓"
   storyId="text-inputs-number-field--playground"
 />
@@ -32,7 +32,7 @@ contract.
 
 ## Install
 
-<ComponentSetup tag="md-number-field" example="" />
+<ComponentSetup tag="awc-number-field" example="" />
 
 ## When to use
 
@@ -45,17 +45,17 @@ contract.
 
 | Situation | Use instead |
 |---|---|
-| Picking from a small numeric range visually | [`md-slider`](/components/slider/) |
-| A 1–5 style score | [`md-rating`](/components/rating/) |
-| Free text that merely *contains* digits (phone, ZIP) | [`md-text-field`](/components/text-field/) with `restrict` |
-| Dates / times | [`md-date-picker`](/components/date-picker/) / [`md-time-picker`](/components/time-picker/) |
-| A read-only numeric readout | [`md-meter`](/components/meter/) or plain text |
+| Picking from a small numeric range visually | [`awc-slider`](/components/slider/) |
+| A 1–5 style score | [`awc-rating`](/components/rating/) |
+| Free text that merely *contains* digits (phone, ZIP) | [`awc-text-field`](/components/text-field/) with `restrict` |
+| Dates / times | [`awc-date-picker`](/components/date-picker/) / [`awc-time-picker`](/components/time-picker/) |
+| A read-only numeric readout | [`awc-meter`](/components/meter/) or plain text |
 
 ## Variants
 
 <ComponentDemo
-  html={`<md-number-field variant="filled" label="Filled" value="12" style="inline-size: 220px;"></md-number-field>
-<md-number-field variant="outlined" label="Outlined" value="12" style="inline-size: 220px;"></md-number-field>`}
+  html={`<awc-number-field variant="filled" label="Filled" value="12" style="inline-size: 220px;"></awc-number-field>
+<awc-number-field variant="outlined" label="Outlined" value="12" style="inline-size: 220px;"></awc-number-field>`}
   label="Filled and outlined"
 />
 
@@ -68,9 +68,9 @@ auto-disable at `min`/`max`, and they are **pointer-only** (`tabindex="-1"`)
 — the input itself is the keyboard surface.
 
 <ComponentDemo
-  html={`<md-number-field steppers="inline" label="Inline (default)" value="3" style="inline-size: 260px;"></md-number-field>
-<md-number-field steppers="split" label="Split" value="3" style="inline-size: 280px;"></md-number-field>
-<md-number-field steppers="none" label="None (keyboard only)" value="3" style="inline-size: 260px;"></md-number-field>`}
+  html={`<awc-number-field steppers="inline" label="Inline (default)" value="3" style="inline-size: 260px;"></awc-number-field>
+<awc-number-field steppers="split" label="Split" value="3" style="inline-size: 280px;"></awc-number-field>
+<awc-number-field steppers="none" label="None (keyboard only)" value="3" style="inline-size: 260px;"></awc-number-field>`}
   label="Stepper placements"
 />
 
@@ -87,10 +87,10 @@ runtime locale). Parsing accepts the locale's group/decimal separators, signs,
 symbols, and native numerals (e.g. Arabic-Indic digits under `ar-SA`).
 
 <ComponentDemo
-  html={`<md-number-field label="Preis (EUR)" locale="de-DE" step="0.5" value="1234.5"
+  html={`<awc-number-field label="Preis (EUR)" locale="de-DE" step="0.5" value="1234.5"
   format-options='{"style":"currency","currency":"EUR"}'
-  style="inline-size: 260px;"></md-number-field>
-<md-number-field id="nf-pct" label="Discount" step="0.01" min="0" max="1" value="0.5" style="inline-size: 260px;"></md-number-field>
+  style="inline-size: 260px;"></awc-number-field>
+<awc-number-field id="nf-pct" label="Discount" step="0.01" min="0" max="1" value="0.5" style="inline-size: 260px;"></awc-number-field>
 \x3Cscript type="module">
   // The same options as a property — both forms are supported.
   document.getElementById('nf-pct').formatOptions = { style: 'percent' };
@@ -138,8 +138,8 @@ defined.
 report `reason: 'none'`.
 
 <ComponentDemo
-  html={`<md-number-field label="0–10" min="0" max="10" value="10" supporting-text="Increment disables at max" style="inline-size: 260px;"></md-number-field>
-<md-number-field label="Snap to 25s" step="25" snap-on-step value="30" supporting-text="ArrowUp from 30 lands on 50" style="inline-size: 260px;"></md-number-field>`}
+  html={`<awc-number-field label="0–10" min="0" max="10" value="10" supporting-text="Increment disables at max" style="inline-size: 260px;"></awc-number-field>
+<awc-number-field label="Snap to 25s" step="25" snap-on-step value="30" supporting-text="ArrowUp from 30 lands on 50" style="inline-size: 260px;"></awc-number-field>`}
   label="Bounds and snapping"
 />
 
@@ -153,11 +153,11 @@ pointer lock, whose behaviour is unreliable in Safari. Wheel stepping via
 ## States
 
 <ComponentDemo
-  html={`<md-number-field label="Enabled" value="5" style="inline-size: 220px;"></md-number-field>
-<md-number-field label="Disabled" disabled value="5" style="inline-size: 220px;"></md-number-field>
-<md-number-field label="Read-only" readonly value="5" style="inline-size: 220px;"></md-number-field>
-<md-number-field label="Error" required error error-text="Please enter a quantity" style="inline-size: 220px;"></md-number-field>
-<md-number-field label="Supported" supporting-text="Between 0 and 10" reserve-supporting-space min="0" max="10" style="inline-size: 220px;"></md-number-field>`}
+  html={`<awc-number-field label="Enabled" value="5" style="inline-size: 220px;"></awc-number-field>
+<awc-number-field label="Disabled" disabled value="5" style="inline-size: 220px;"></awc-number-field>
+<awc-number-field label="Read-only" readonly value="5" style="inline-size: 220px;"></awc-number-field>
+<awc-number-field label="Error" required error error-text="Please enter a quantity" style="inline-size: 220px;"></awc-number-field>
+<awc-number-field label="Supported" supporting-text="Between 0 and 10" reserve-supporting-space min="0" max="10" style="inline-size: 220px;"></awc-number-field>`}
   label="Enabled, disabled, read-only, error and supporting text"
 />
 
@@ -195,8 +195,8 @@ different shadow root** will never see it. `mdInput` / `mdChange` are composed.
 
 <ComponentDemo
   html={`<div style="display:flex; flex-direction:column; gap:10px; align-items:flex-start;">
-  <md-number-field data-ev-nf label="Quantity" name="qty" min="0" max="99" required
-                   value="5" style="inline-size: 260px;"></md-number-field>
+  <awc-number-field data-ev-nf label="Quantity" name="qty" min="0" max="99" required
+                   value="5" style="inline-size: 260px;"></awc-number-field>
   <div style="font:500 12px/1.6 Roboto,system-ui,sans-serif; color:var(--md-sys-color-on-surface-variant);">
     Event log — oldest first, so each interaction reads top-down: <code>mdInput</code> as the value moves, then <code>mdChange</code> once it settles.
   </div>
@@ -230,7 +230,7 @@ different shadow root** will never see it. `mdInput` / `mdChange` are composed.
   log.textContent = 'Type, step with the buttons, or clear the field.';`}
   label="Every event, live — watch reason change between typing, stepping and blur"
   storyId="text-inputs-number-field--playground"
-  htmlForCode={`<md-number-field id="qty" name="qty" label="Quantity" min="0" max="99" required></md-number-field>
+  htmlForCode={`<awc-number-field id="qty" name="qty" label="Quantity" min="0" max="99" required></awc-number-field>
 
 \x3Cscript type="module">
   const el = document.getElementById('qty');
@@ -257,21 +257,21 @@ export function QuantityField() {
 @Component({
   selector: 'app-quantity-field',
   template: \`
-    <md-number-field
+    <awc-number-field
       label="Quantity"
       name="qty"
       [min]="0"
       [max]="99"
       required
       (mdChange)="onChange($event)"
-    ></md-number-field>
+    ></awc-number-field>
   \`,
 })
 export class QuantityFieldComponent {
   onChange(e: CustomEvent<{ value: number | null }>) { save(e.detail.value); }
 }`}
   vue={`<template>
-  <md-number-field
+  <awc-number-field
     label="Quantity"
     name="qty"
     :min="0"
@@ -280,7 +280,7 @@ export class QuantityFieldComponent {
     @mdChange="(e) => save(e.detail.value)"
   />
 </template>`}
-  svelte={`<md-number-field
+  svelte={`<awc-number-field
   label="Quantity"
   name="qty"
   min="0"
@@ -312,13 +312,13 @@ A form reset restores the `value` captured at load, clears any
 
 <ComponentDemo
   html={`<form data-nf-form style="display:flex; flex-direction:column; gap:16px; align-items:flex-start;">
-  <md-number-field data-nf-qty name="qty" label="Quantity" required min="1" max="99"
+  <awc-number-field data-nf-qty name="qty" label="Quantity" required min="1" max="99"
                    value-missing-label="Enter a quantity"
-                   supporting-text="1–99, required" style="inline-size: 260px;"></md-number-field>
+                   supporting-text="1–99, required" style="inline-size: 260px;"></awc-number-field>
   <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
-    <md-button variant="filled" type="submit">Order</md-button>
-    <md-button variant="text" type="reset">Reset</md-button>
-    <md-button data-nf-check variant="outlined">getValidity()</md-button>
+    <awc-button variant="filled" type="submit">Order</awc-button>
+    <awc-button variant="text" type="reset">Reset</awc-button>
+    <awc-button data-nf-check variant="outlined">getValidity()</awc-button>
   </div>
   <output data-nf-out style="font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace; opacity:.85; min-block-size:2.6em; white-space:pre-wrap;"></output>
 </form>`}
@@ -345,7 +345,7 @@ A form reset restores the `value` captured at load, clears any
     });
   });`}
   htmlForCode={`<form id="order">
-  <md-number-field
+  <awc-number-field
     id="qty"
     name="qty"
     label="Quantity"
@@ -353,10 +353,10 @@ A form reset restores the `value` captured at load, clears any
     min="1"
     max="99"
     value-missing-label="Enter a quantity"
-  ></md-number-field>
+  ></awc-number-field>
 
-  <md-button variant="filled" type="submit">Order</md-button>
-  <md-button variant="text" type="reset">Reset</md-button>
+  <awc-button variant="filled" type="submit">Order</awc-button>
+  <awc-button variant="text" type="reset">Reset</awc-button>
 </form>
 
 <script type="module">
@@ -411,15 +411,15 @@ characters are stripped rather than rejected. See [RTL](/behaviour/rtl/).
 
 <ComponentDemo
   html={`<div style="display:flex; flex-direction:column; gap:20px;">
-  <md-number-field steppers="split" label="LTR" value="12" style="inline-size: 280px;"></md-number-field>
+  <awc-number-field steppers="split" label="LTR" value="12" style="inline-size: 280px;"></awc-number-field>
   <div dir="rtl">
-    <md-number-field steppers="split" label="RTL" value="12" style="inline-size: 280px;"></md-number-field>
+    <awc-number-field steppers="split" label="RTL" value="12" style="inline-size: 280px;"></awc-number-field>
   </div>
 </div>`}
-  htmlForCode={`<md-number-field steppers="split" label="Quantity" value="12"></md-number-field>
+  htmlForCode={`<awc-number-field steppers="split" label="Quantity" value="12"></awc-number-field>
 
 <div dir="rtl">
-  <md-number-field steppers="split" label="الكمية" value="12"></md-number-field>
+  <awc-number-field steppers="split" label="الكمية" value="12"></awc-number-field>
 </div>`}
   label="The split steppers follow the inline direction — decrement moves to the right under dir=rtl"
   storyId="text-inputs-number-field--rtl"
@@ -430,17 +430,17 @@ See [Density](/behaviour/density/).
 
 <ComponentDemo
   html={`<div style="display:flex; flex-direction:column; gap:20px; max-inline-size: 320px;">
-  <md-number-field label="Density 0 (default)" value="12"></md-number-field>
-  <md-number-field density="-1" label="Density -1" value="12"></md-number-field>
-  <md-number-field density="-2" label="Density -2" value="12"></md-number-field>
-  <md-number-field density="-3" label="Density -3" value="12"></md-number-field>
-  <md-number-field density="-4" label="Density -4" value="12"></md-number-field>
+  <awc-number-field label="Density 0 (default)" value="12"></awc-number-field>
+  <awc-number-field density="-1" label="Density -1" value="12"></awc-number-field>
+  <awc-number-field density="-2" label="Density -2" value="12"></awc-number-field>
+  <awc-number-field density="-3" label="Density -3" value="12"></awc-number-field>
+  <awc-number-field density="-4" label="Density -4" value="12"></awc-number-field>
 </div>`}
-  htmlForCode={`<md-number-field label="Quantity" value="12"></md-number-field>
-<md-number-field density="-1" label="Quantity" value="12"></md-number-field>
-<md-number-field density="-2" label="Quantity" value="12"></md-number-field>
-<md-number-field density="-3" label="Quantity" value="12"></md-number-field>
-<md-number-field density="-4" label="Quantity" value="12"></md-number-field>`}
+  htmlForCode={`<awc-number-field label="Quantity" value="12"></awc-number-field>
+<awc-number-field density="-1" label="Quantity" value="12"></awc-number-field>
+<awc-number-field density="-2" label="Quantity" value="12"></awc-number-field>
+<awc-number-field density="-3" label="Quantity" value="12"></awc-number-field>
+<awc-number-field density="-4" label="Quantity" value="12"></awc-number-field>`}
   label="Every rung, 0 through -4 — the field and its steppers taper together"
   storyId="text-inputs-number-field--density"
 />
@@ -452,30 +452,30 @@ native numerals (e.g. `ar-SA`) format *and parse* them.
 
 <ComponentDemo
   html={`<div style="display:flex; flex-direction:column; gap:20px; max-inline-size: 320px;">
-  <md-number-field label="en-US" locale="en-US" value="1234.5"
-    format-options='{"style":"currency","currency":"USD"}'></md-number-field>
-  <md-number-field label="de-DE" locale="de-DE" value="1234.5"
-    format-options='{"style":"currency","currency":"EUR"}'></md-number-field>
-  <md-number-field label="ar-SA (native numerals)" locale="ar-SA" value="1234.5"
-    increment-label="زيادة" decrement-label="إنقاص"></md-number-field>
+  <awc-number-field label="en-US" locale="en-US" value="1234.5"
+    format-options='{"style":"currency","currency":"USD"}'></awc-number-field>
+  <awc-number-field label="de-DE" locale="de-DE" value="1234.5"
+    format-options='{"style":"currency","currency":"EUR"}'></awc-number-field>
+  <awc-number-field label="ar-SA (native numerals)" locale="ar-SA" value="1234.5"
+    increment-label="زيادة" decrement-label="إنقاص"></awc-number-field>
 </div>`}
   htmlForCode={`<!-- locale + format-options are Intl configuration… -->
-<md-number-field
+<awc-number-field
   label="Preis"
   locale="de-DE"
   value="1234.5"
   format-options='{"style":"currency","currency":"EUR"}'
-></md-number-field>
+></awc-number-field>
 
 <!-- …the label props are the part you actually translate -->
-<md-number-field
+<awc-number-field
   label="الكمية"
   locale="ar-SA"
   value="1234.5"
   increment-label="زيادة"
   decrement-label="إنقاص"
   value-missing-label="الرجاء إدخال قيمة"
-></md-number-field>`}
+></awc-number-field>`}
   label="One value, three locales — and the labels a translator owns"
   storyId="text-inputs-number-field--localization"
 />
@@ -491,34 +491,34 @@ native numerals (e.g. `ar-SA`) format *and parse* them.
 | `--md-text-field-*` | All inner-field hooks pass through | — |
 
 <ComponentDemo
-  html={`<md-number-field
+  html={`<awc-number-field
   label="Themed"
   variant="outlined"
   value="7"
-  style="inline-size: 260px; --md-number-field-stepper-color: var(--md-sys-color-primary); --md-number-field-stepper-icon-size: 24px;"></md-number-field>`}
+  style="inline-size: 260px; --md-number-field-stepper-color: var(--md-sys-color-primary); --md-number-field-stepper-icon-size: 24px;"></awc-number-field>`}
   label="Themed instance"
 />
 
-**CSS parts** — `field` (the inner `md-text-field`), `increment`, `decrement`.
+**CSS parts** — `field` (the inner `awc-text-field`), `increment`, `decrement`.
 
 <ComponentDemo
   html={`<style>
   .parts-nf::part(increment) { --md-icon-button-icon-color: var(--md-sys-color-primary); }
   .parts-nf::part(decrement) { --md-icon-button-icon-color: var(--md-sys-color-error); }
 </style>
-<md-number-field class="parts-nf" steppers="split" label="Styled steppers" value="7" style="inline-size: 280px;"></md-number-field>`}
+<awc-number-field class="parts-nf" steppers="split" label="Styled steppers" value="7" style="inline-size: 280px;"></awc-number-field>`}
   label="increment and decrement, tinted through the inner icon button's own hook"
 />
 
 
 ## Related
 
-[`md-text-field`](/components/text-field/) ·
-[`md-slider`](/components/slider/) ·
-[`md-rating`](/components/rating/) ·
-[`md-select`](/components/select/) ·
-[`md-meter`](/components/meter/)
+[`awc-text-field`](/components/text-field/) ·
+[`awc-slider`](/components/slider/) ·
+[`awc-rating`](/components/rating/) ·
+[`awc-select`](/components/select/) ·
+[`awc-meter`](/components/meter/)
 
 ## AI / LLM Context
 
-<LLMContext tag="md-number-field" />
+<LLMContext tag="awc-number-field" />

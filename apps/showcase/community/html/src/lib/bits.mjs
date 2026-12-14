@@ -77,19 +77,19 @@ export function timeText(t, at) {
 
 /**
  * `className` IS PARITY-SAFE and it is here for one reason: the client has to
- * be able to find this chip again. The census compares `md-*` elements by tag
+ * be able to find this chip again. The census compares `awc-*` elements by tag
  * and by a hand-picked list of value attributes; `class` is on neither, so a
  * hook the four SPA builds have no need of costs nothing here.
  */
 export function stateChip(t, { labelKey, color, icon, appearance = 'outlined', className }) {
-  return html`<md-chip${attrs({
+  return html`<awc-chip${attrs({
     class: className,
     variant: 'assist',
     appearance,
     color,
     icon,
     label: t(labelKey),
-  })}></md-chip>`;
+  })}></awc-chip>`;
 }
 
 export const privacyChip = (t, group) =>
@@ -143,23 +143,23 @@ export function rsvpChip(t, rsvp) {
 /* ----------------------------------------------------------------- people */
 
 export function avatar(t, person, { size = 'small' } = {}) {
-  return html`<md-avatar${attrs({
+  return html`<awc-avatar${attrs({
     src: person.avatar,
     name: person.displayName,
     initials: person.initials,
     size,
     label: person.displayName,
     alt: t('community.alt.arcs'),
-  })}></md-avatar>`;
+  })}></awc-avatar>`;
 }
 
 export function verified(t, person) {
   if (!person.verified) return null;
-  return html`<md-tooltip${attrs({ text: t('community.verified') })}><span${attrs({
+  return html`<awc-tooltip${attrs({ text: t('community.verified') })}><span${attrs({
     class: 'verified material-symbols-outlined',
     role: 'img',
     'aria-label': t('community.verified'),
-  })}>verified</span></md-tooltip>`;
+  })}>verified</span></awc-tooltip>`;
 }
 
 /**
@@ -235,7 +235,7 @@ export function friendButton(t, person, { state, size = 'sm' } = {}) {
     };
   }
 
-  return html`<md-button${attrs({
+  return html`<awc-button${attrs({
     class: 'friend-button',
     variant: action.variant,
     size,
@@ -243,7 +243,7 @@ export function friendButton(t, person, { state, size = 'sm' } = {}) {
     'data-person': person.id,
     'data-state': state,
     'data-cycle': JSON.stringify(cycle),
-  })}>${t(action.labelKey)}</md-button>`;
+  })}>${t(action.labelKey)}</awc-button>`;
 }
 
 /* ------------------------------------------------------------------ media */
@@ -263,11 +263,11 @@ export function media(t, item, { className, eager = false } = {}) {
 /* --------------------------------------------------------------- audience */
 
 export function audienceMark(t, audience, labelKey) {
-  return html`<md-tooltip${attrs({ text: t(labelKey) })}><span${attrs({
+  return html`<awc-tooltip${attrs({ text: t(labelKey) })}><span${attrs({
     class: 'material-symbols-outlined',
     role: 'img',
     'aria-label': t(labelKey),
-  })}>${audienceIcon[audience]}</span></md-tooltip>`;
+  })}>${audienceIcon[audience]}</span></awc-tooltip>`;
 }
 
 /* -------------------------------------------------------------- reactions */
@@ -329,7 +329,7 @@ export function reactionSummaryRow(t, { summary, commentCount, shareCount, shipp
 export function reactButton(t, { mine }) {
   const current = mine ?? 'like';
   return html`<span class="react">
-    <md-button${attrs({
+    <awc-button${attrs({
       class: 'react__main',
       variant: 'text',
       icon: reactionIcon[current],
@@ -340,7 +340,7 @@ export function reactButton(t, { mine }) {
       'data-none-label': t('community.reaction.none'),
       'data-none-icon': reactionIcon.like,
       'data-none-text': t('community.reaction.like'),
-    })}>${t(`community.reaction.${current}`)}</md-button>
+    })}>${t(`community.reaction.${current}`)}</awc-button>
 
     <span class="react__picker"${attrs({ role: 'group', 'aria-label': t('community.reaction.pick') })}>
       ${REACTIONS.map(
@@ -361,11 +361,11 @@ export function reactButton(t, { mine }) {
     <!-- The touch path. pointer: coarse hides the hover affordance, so this is
          the only way in on a phone — a real button with a name rather than a
          long-press nobody can discover. -->
-    <md-icon-button${attrs({
+    <awc-icon-button${attrs({
       class: 'react__toggle',
       icon: 'add_reaction',
       'aria-label': t('community.reaction.pick'),
       'aria-expanded': 'false',
-    })}></md-icon-button>
+    })}></awc-icon-button>
   </span>`;
 }

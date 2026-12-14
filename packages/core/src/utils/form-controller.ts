@@ -158,11 +158,11 @@ export class FormController<V extends FormValues = FormValues> {
     for (const el of this.fields()) {
       const name = el.name!;
       const tag = el.tagName.toLowerCase();
-      if (tag === 'md-switch') {
+      if (tag === 'awc-switch') {
         out[name] = !!el.selected;
-      } else if (tag === 'md-checkbox') {
+      } else if (tag === 'awc-checkbox') {
         out[name] = !!el.checked;
-      } else if (tag === 'md-radio') {
+      } else if (tag === 'awc-radio') {
         // A radio group reports the CHECKED member's value, matching FormData.
         if (el.checked) out[name] = el.value;
         else if (!(name in out)) out[name] = null;
@@ -218,8 +218,8 @@ export class FormController<V extends FormValues = FormValues> {
   /**
    * Push a message onto the control's inline error slot.
    *
-   * Capability-checked rather than tag-listed: md-checkbox / md-radio /
-   * md-switch have no `error` prop, and assigning one would silently create an
+   * Capability-checked rather than tag-listed: awc-checkbox / awc-radio /
+   * awc-switch have no `error` prop, and assigning one would silently create an
    * expando that renders nothing.
    */
   private display(name: string, message: string) {

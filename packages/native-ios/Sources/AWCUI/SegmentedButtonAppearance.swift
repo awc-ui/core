@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// The seven public md-segmented-button style hooks, in logical points.
+/// The seven public awc-segmented-button style hooks, in logical points.
 public struct AWCSegmentedButtonAppearance: Equatable, Sendable {
     public let containerColor: String?
     public let selectedContainerColor: String?

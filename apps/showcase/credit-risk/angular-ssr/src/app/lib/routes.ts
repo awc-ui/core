@@ -23,7 +23,7 @@
  * Use `appPath(route.sector(id))` with `routerLink`: Angular prefixes the base
  * href itself, and passing an already-prefixed path would double the segment.
  * Use `withBase()` for raw `href` attributes on custom elements
- * (`md-breadcrumb-item`, `md-button`), where nothing prefixes anything for us.
+ * (`awc-breadcrumb-item`, `awc-button`), where nothing prefixes anything for us.
  *
  * `FRAMEWORKS` is re-exported straight from the kit and never restated. It was
  * briefly spelled out here, while this build's id was newer than the kit knew

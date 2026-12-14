@@ -70,7 +70,7 @@ const net = computed(() => (summary.value?.inThisMonth ?? 0) - (summary.value?.o
   >
     <template #aside>
       <StateChip :label-key="account.kindKey" color="info" />
-      <md-chip variant="assist" appearance="outlined" color="secondary" :label="account.currency"></md-chip>
+      <awc-chip variant="assist" appearance="outlined" color="secondary" :label="account.currency"></awc-chip>
     </template>
 
     <div class="grid-2">
@@ -133,8 +133,8 @@ const net = computed(() => (summary.value?.inThisMonth ?? 0) - (summary.value?.o
         </dl>
 
         <EmptyState v-if="cards.length === 0" :message="t('banking.empty.cards')" />
-        <md-list v-else :label="t('banking.panel.cards')" interaction-mode="navigation" list-style="segmented">
-          <md-list-item
+        <awc-list v-else :label="t('banking.panel.cards')" interaction-mode="navigation" list-style="segmented">
+          <awc-list-item
             v-for="card in cards"
             :key="card.id"
             type="link"
@@ -147,8 +147,8 @@ const net = computed(() => (summary.value?.inThisMonth ?? 0) - (summary.value?.o
             <span slot="trailing">
               <StateChip :label-key="card.stateKey" :color="cardStateColor[card.state]" />
             </span>
-          </md-list-item>
-        </md-list>
+          </awc-list-item>
+        </awc-list>
       </Panel>
     </div>
 
@@ -160,13 +160,13 @@ const net = computed(() => (summary.value?.inThisMonth ?? 0) - (summary.value?.o
           <span><DateText :value="day.date" format="long" /></span>
           <Flow :value="day.netEur" />
         </div>
-        <md-list
+        <awc-list
           :label="t.formatDate(day.date, 'long')"
           interaction-mode="multi-action"
           list-style="segmented"
         >
           <StatementRow v-for="txn in day.rows" :key="txn.id" :txn="txn" :show-date="false" />
-        </md-list>
+        </awc-list>
       </div>
     </Panel>
   </Screen>
