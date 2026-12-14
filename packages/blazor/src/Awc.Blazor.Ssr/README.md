@@ -95,7 +95,7 @@ Replace `YourApp.dll` with the published application's entry assembly.
 
 ```dockerfile
 FROM node:22.22.0-bookworm-slim AS node
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.15-noble
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.16-noble
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 WORKDIR /app
 COPY publish/ ./
