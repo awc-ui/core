@@ -12180,13 +12180,16 @@
       ],
       "declarations": [
         "--_value-pct",
+        "--_value-fraction",
         "--_center-pct",
         "--_active-start-pct",
         "--_active-width-pct",
         "--_centered-start-gap",
         "--_centered-end-gap",
         "--_start-pct",
-        "--_end-pct"
+        "--_end-pct",
+        "--_start-fraction",
+        "--_end-fraction"
       ]
     }
   },
