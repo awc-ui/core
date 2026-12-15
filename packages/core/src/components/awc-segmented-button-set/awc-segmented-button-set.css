@@ -19,9 +19,10 @@
   isolation: isolate;
 }
 
-/* Keep the overlap in the set and independent of the disabled state. */
+/* Each adjacent pair shares a 1px outline. Preserve the overlap when the
+   page resets margins on the slotted elements. */
 ::slotted(awc-segmented-button:not(.md-segmented-button--first)) {
-  margin-inline-start: -1px;
+  margin-inline-start: -1px !important;
 }
 
 /* Opaque segment backgrounds must not paint over an enabled neighbor's divider. */

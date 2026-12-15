@@ -465,15 +465,13 @@ export class MdSlider {
     const val = this.displayValue;
     const vs = this.displayStart;
     const ve = this.displayEnd;
-    const p = (v: number) => `${this.pct(v)}%`;
-
-    this.el.style.setProperty('--_value-pct', p(val));
-
     const mid = (this.min + this.max) / 2;
     const c = this.pct(mid);
     const vp = this.pct(val);
     const lo = Math.min(c, vp);
     const hi = Math.max(c, vp);
+    this.el.style.setProperty('--_value-pct', `${vp}%`);
+    this.el.style.setProperty('--_value-fraction', String(vp / 100));
     this.el.style.setProperty('--_center-pct', `${c}%`);
     this.el.style.setProperty('--_active-start-pct', `${lo}%`);
     this.el.style.setProperty('--_active-width-pct', `${hi - lo}%`);
@@ -483,8 +481,12 @@ export class MdSlider {
     this.el.style.setProperty('--_centered-end-gap', thumbBelow ? 'var(--_center-gap)' : 'var(--_track-thumb-gap)');
 
     if (this.range) {
-      this.el.style.setProperty('--_start-pct', p(vs));
-      this.el.style.setProperty('--_end-pct', p(ve));
+      const start = this.pct(vs);
+      const end = this.pct(ve);
+      this.el.style.setProperty('--_start-pct', `${start}%`);
+      this.el.style.setProperty('--_end-pct', `${end}%`);
+      this.el.style.setProperty('--_start-fraction', String(start / 100));
+      this.el.style.setProperty('--_end-fraction', String(end / 100));
     }
   }
 
