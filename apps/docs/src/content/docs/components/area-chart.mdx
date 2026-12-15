@@ -1030,7 +1030,7 @@ console to watch the payloads described above arrive.
     el.addEventListener('mdLegendClick', (e) => console.log('mdLegendClick', e.detail), { signal });
     el.addEventListener('mdZoom', (e) => console.log('mdZoom', e.detail.startIndex, e.detail.endIndex, e.detail.reset), { signal });
   `}
-  react={`import { MdAreaChart } from '@awc-ui/react';
+  react={`import { AwcAreaChart } from '@awc-ui/react';
 
 // Hoisted out of the component: a new array identity on every render would
 // re-run the chart's series watcher and restart its entrance animation.
@@ -1046,7 +1046,7 @@ export function StorageChart() {
   // Data goes in as PROPS — the React wrapper sets object values as element
   // properties for you, so no ref and no useEffect.
   return (
-    <MdAreaChart
+    <AwcAreaChart
       label="Storage by type"
       stack="normal"
       zoom="slider"

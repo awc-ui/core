@@ -7,34 +7,34 @@ remove it.
 
 ```tsx
 import { useRef, useState } from 'react';
-import { MdButton, MdDialog, useOverlay } from '@awc-ui/react';
+import { AwcButton, AwcDialog, useOverlay } from '@awc-ui/react';
 
 function CreateDialog({ onClosed }: { onClosed: () => void }) {
   const dialog = useRef<HTMLAwcDialogElement>(null);
   const overlay = useOverlay(dialog, { onClosed });
 
   return (
-    <MdDialog ref={dialog} headline="Create project" {...overlay}>
+    <AwcDialog ref={dialog} headline="Create project" {...overlay}>
       {/* Form contents use the regular Core field components. */}
-      <MdButton slot="actions" variant="text"
+      <AwcButton slot="actions" variant="text"
         onMdClick={() => { void dialog.current?.close(); }}>
         Cancel
-      </MdButton>
-    </MdDialog>
+      </AwcButton>
+    </AwcDialog>
   );
 }
 
 export function Projects() {
   const [creating, setCreating] = useState(false);
   return <>
-    <MdButton onMdClick={() => setCreating(true)}>Create project</MdButton>
+    <AwcButton onMdClick={() => setCreating(true)}>Create project</AwcButton>
     {creating && <CreateDialog onClosed={() => setCreating(false)} />}
   </>;
 }
 ```
 
 `useOverlay(ref, options)` returns `{ onMdClose }`. Spread it onto the same
-`MdDialog`, `MdSideSheet` or `MdMenu` that receives the ref. These components
+`AwcDialog`, `AwcSideSheet` or `AwcMenu` that receives the ref. These components
 must come from the matching Core release with `show()`, `close()` and
 `whenClosed()` methods.
 

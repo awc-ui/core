@@ -123,7 +123,7 @@ Every component includes RTL tests:
 ```ts
 it('renders correctly in RTL context', async () => {
   const page = await newSpecPage({
-    components: [MdButton],
+    components: [AwcButton],
     html: `<div dir="rtl"><awc-button icon="arrow_forward">التالي</awc-button></div>`,
   });
   expect(page.root).toBeTruthy();
@@ -138,9 +138,9 @@ it('renders correctly in RTL context', async () => {
 function RTLApp() {
   return (
     <div dir="rtl">
-      <MdButton variant="filled" icon="add">
+      <AwcButton variant="filled" icon="add">
         إضافة عنصر
-      </MdButton>
+      </AwcButton>
     </div>
   );
 }

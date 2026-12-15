@@ -412,7 +412,7 @@ travelled:
     strip.insertBefore(e.target, to > from ? tiles[to].nextSibling : tiles[to]);
   });
 </script>`}
-  react={`import { MdCard } from '@awc-ui/react';
+  react={`import { AwcCard } from '@awc-ui/react';
 import type { MdCardDragDetail } from '@awc-ui/core';
 import { useState } from 'react';
 
@@ -436,9 +436,9 @@ export function ReorderableTiles() {
   return (
     <div style={{ display: 'flex', gap: 12 }}>
       {tiles.map((label, i) => (
-        <MdCard key={label} variant="elevated" dragEnabled onMdDragEnd={move(i)}>
+        <AwcCard key={label} variant="elevated" dragEnabled onMdDragEnd={move(i)}>
           {label}
-        </MdCard>
+        </AwcCard>
       ))}
     </div>
   );
@@ -609,11 +609,11 @@ right-hand tile and click the left-hand card:
     location.assign('/reports/weekly');
   });
 </script>`}
-  react={`import { MdCard } from '@awc-ui/react';
+  react={`import { AwcCard } from '@awc-ui/react';
 
 export function ReportCard({ onOpen }: { onOpen: () => void }) {
   return (
-    <MdCard
+    <AwcCard
       variant="elevated"
       interactive
       aria-label="Open weekly report"
@@ -624,7 +624,7 @@ export function ReportCard({ onOpen }: { onOpen: () => void }) {
     >
       <h3>Weekly report</h3>
       <p>Generated 2 hours ago.</p>
-    </MdCard>
+    </AwcCard>
   );
 }`}
   angular={`import { Component } from '@angular/core';

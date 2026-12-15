@@ -273,7 +273,7 @@ borrows a person's colour.
     team.append(more);
   }
 </script>`}
-  react={`import { MdAvatar } from '@awc-ui/react';
+  react={`import { AwcAvatar } from '@awc-ui/react';
 
 const MAX = 3;
 
@@ -286,7 +286,7 @@ export function AvatarGroup({ members }: { members: Member[] }) {
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center' }}>
       {visible.map((m, i) => (
-        <MdAvatar
+        <AwcAvatar
           key={m.name}
           src={m.photo ?? ''}
           name={m.name}
@@ -295,7 +295,7 @@ export function AvatarGroup({ members }: { members: Member[] }) {
         />
       ))}
       {remaining > 0 && (
-        <MdAvatar
+        <AwcAvatar
           initials={'+' + remaining}
           colorFromName={false}
           label={remaining + ' more members'}
@@ -513,7 +513,7 @@ root.querySelector('[data-reload]').addEventListener('click', function () {
     console.warn('avatar missing', e.detail.src);
   });
 </script>`}
-  react={`import { MdAvatar } from '@awc-ui/react';
+  react={`import { AwcAvatar } from '@awc-ui/react';
 
 type Member = { name: string; photo: string };
 
@@ -530,7 +530,7 @@ export function Roster({ members }: { members: Member[] }) {
   return (
     <div>
       {members.map((m) => (
-        <MdAvatar
+        <AwcAvatar
           key={m.name}
           src={m.photo}
           name={m.name}

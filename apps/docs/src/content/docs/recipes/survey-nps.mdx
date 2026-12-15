@@ -225,8 +225,8 @@ progress bar's closing animation before the thank-you
   `}
   react={`import { useState } from 'react';
 import {
-  MdButton, MdCard, MdCheckbox, MdMultiSelect, MdProgressIndicator,
-  MdRadio, MdRating, MdSelectOption, MdSlider, MdStep, MdStepper,
+  AwcButton, AwcCard, AwcCheckbox, AwcMultiSelect, AwcProgressIndicator,
+  AwcRadio, AwcRating, AwcSelectOption, AwcSlider, AwcStep, AwcStepper,
 } from '@awc-ui/react';
 
 const SCORES = Array.from({ length: 11 }, (_, i) => i);
@@ -272,78 +272,78 @@ export default function ProductSurvey() {
           <span>Quarterly product survey</span>
           <span>{done ? 'All 4 questions answered' : 'Question ' + (active + 1) + ' of 4'}</span>
         </div>
-        <MdProgressIndicator value={done ? 4 : active} max={4} complete={done} label="Survey progress" />
+        <AwcProgressIndicator value={done ? 4 : active} max={4} complete={done} label="Survey progress" />
       </div>
 
       {!done && (
-        <MdStepper
+        <AwcStepper
           label="Survey questions"
           finishLabel="Submit survey"
           nextDisabled={nextDisabled}
           onMdStepChange={(e) => setActive(e.detail.index)}
           onMdComplete={() => setDone(true)}
         >
-          <MdStep label="Satisfaction" description="Overall experience">
+          <AwcStep label="Satisfaction" description="Overall experience">
             <p>How satisfied are you with Meridian CRM overall?</p>
-            <MdRating size="lg" ratingLabel="Overall satisfaction"
+            <AwcRating size="lg" ratingLabel="Overall satisfaction"
               getLabel={(v) => v + ' out of 5 stars'}
               onMdChange={(e) => setRating(e.detail)} />
-          </MdStep>
-          <MdStep label="Recommend" description="0-10 scale">
+          </AwcStep>
+          <AwcStep label="Recommend" description="0-10 scale">
             <p>How likely are you to recommend Meridian CRM to a colleague?</p>
             <div role="group" aria-label="Likelihood to recommend, 0 to 10"
               style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {SCORES.map((score) => (
-                <MdButton key={score} variant="outlined" size="xs" toggle
+                <AwcButton key={score} variant="outlined" size="xs" toggle
                   value={String(score)} selected={nps === score}
                   onMdClick={(e) => onNpsClick(e, score)}>
                   {score}
-                </MdButton>
+                </AwcButton>
               ))}
             </div>
-          </MdStep>
-          <MdStep label="Usage" description="How you work">
+          </AwcStep>
+          <AwcStep label="Usage" description="How you work">
             <div role="radiogroup" aria-label="Usage frequency">
               {FREQUENCIES.map((f) => (
                 <label key={f.value} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <MdRadio name="survey-frequency" value={f.value}
+                  <AwcRadio name="survey-frequency" value={f.value}
                     checked={frequency === f.value}
                     onMdChange={() => setFrequency(f.value)} />
                   {f.label}
                 </label>
               ))}
             </div>
-            <MdMultiSelect label="Features you use regularly"
+            <AwcMultiSelect label="Features you use regularly"
               supportingText="Optional — pick any that apply"
               value={features} onMdChange={(e) => setFeatures(e.detail)}>
-              <MdSelectOption value="pipelines">Pipelines</MdSelectOption>
-              <MdSelectOption value="email-sync">Email sync</MdSelectOption>
-              <MdSelectOption value="reports">Reports</MdSelectOption>
-            </MdMultiSelect>
-          </MdStep>
-          <MdStep label="Wrap-up" description="Almost done">
+              <AwcSelectOption value="pipelines">Pipelines</AwcSelectOption>
+              <AwcSelectOption value="email-sync">Email sync</AwcSelectOption>
+              <AwcSelectOption value="reports">Reports</AwcSelectOption>
+            </AwcMultiSelect>
+          </AwcStep>
+          <AwcStep label="Wrap-up" description="Almost done">
             <p>How likely are you to renew your subscription next quarter?</p>
-            <MdSlider min={0} max={100} step={10} stops valueIndicator
+            <AwcSlider min={0} max={100} step={10} stops valueIndicator
               value={renew} valueText={renew + ' percent'}
               sliderAriaLabel="Likelihood to renew"
               onMdInput={(e) => setRenew(e.detail.value)} />
             <label style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <MdCheckbox checked={contact}
+              <AwcCheckbox checked={contact}
                 onMdChange={(e) => setContact(e.detail.checked)} />
               You can contact me about this feedback
             </label>
-          </MdStep>
-        </MdStepper>
+          </AwcStep>
+        </AwcStepper>
       )}
 
       {done && (
-        <MdCard variant="filled" style={{ padding: 24, display: 'grid', gap: 8 }}>
+        <AwcCard variant="filled" style={{ padding: 24, display: 'grid', gap: 8 }}>
           <span>Thanks — your feedback is in.</span>
           <span>
             {'You rated Meridian ' + rating + '/5 and gave it an NPS of ' + nps +
               ' (' + band + ').' + (contact ? ' We will follow up by email.' : '')}
           </span>
-        </MdCard>
+        </AwcCard>
       )}
     </div>
   );
@@ -351,8 +351,8 @@ export default function ProductSurvey() {
   angular={`import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
-  MdButton, MdCard, MdCheckbox, MdMultiSelect, MdProgressIndicator, MdRadio,
-  MdRating, MdSelectOption, MdSlider, MdStep, MdStepper,
+  AwcButton, AwcCard, AwcCheckbox, AwcMultiSelect, AwcProgressIndicator, AwcRadio,
+  AwcRating, AwcSelectOption, AwcSlider, AwcStep, AwcStepper,
   BooleanValueAccessor, NumericValueAccessor, SelectValueAccessor,
 } from '@awc-ui/angular';
 
@@ -360,8 +360,8 @@ import {
   selector: 'app-product-survey',
   standalone: true,
   imports: [
-    FormsModule, MdButton, MdCard, MdCheckbox, MdMultiSelect, MdProgressIndicator,
-    MdRadio, MdRating, MdSelectOption, MdSlider, MdStep, MdStepper,
+    FormsModule, AwcButton, AwcCard, AwcCheckbox, AwcMultiSelect, AwcProgressIndicator,
+    AwcRadio, AwcRating, AwcSelectOption, AwcSlider, AwcStep, AwcStepper,
     BooleanValueAccessor, NumericValueAccessor, SelectValueAccessor,
   ],
   // Written as a concatenated string only to keep this snippet paste-safe;
@@ -482,8 +482,8 @@ export class ProductSurveyComponent {
   vue={`<script setup lang="ts">
 import { ref, computed } from 'vue';
 import {
-  MdButton, MdCard, MdCheckbox, MdMultiSelect, MdProgressIndicator,
-  MdRadio, MdRating, MdSelectOption, MdSlider, MdStep, MdStepper,
+  AwcButton, AwcCard, AwcCheckbox, AwcMultiSelect, AwcProgressIndicator,
+  AwcRadio, AwcRating, AwcSelectOption, AwcSlider, AwcStep, AwcStepper,
 } from '@awc-ui/vue';
 
 const scores = Array.from({ length: 11 }, (_, i) => i);
@@ -540,57 +540,57 @@ function onNpsClick(e: CustomEvent, score: number) {
       <span>Quarterly product survey</span>
       <span>{{ caption }}</span>
     </header>
-    <MdProgressIndicator :value="done ? 4 : active" :max="4" :complete="done" label="Survey progress" />
+    <AwcProgressIndicator :value="done ? 4 : active" :max="4" :complete="done" label="Survey progress" />
 
-    <MdStepper v-if="!done" label="Survey questions" finishLabel="Submit survey"
+    <AwcStepper v-if="!done" label="Survey questions" finishLabel="Submit survey"
       :nextDisabled="nextDisabled"
       @mdStepChange="active = $event.detail.index" @mdComplete="done = true">
-      <MdStep label="Satisfaction" description="Overall experience">
+      <AwcStep label="Satisfaction" description="Overall experience">
         <p>How satisfied are you with Meridian CRM overall?</p>
-        <MdRating size="lg" ratingLabel="Overall satisfaction" :getLabel="labelFor"
+        <AwcRating size="lg" ratingLabel="Overall satisfaction" :getLabel="labelFor"
           @mdChange="rating = $event.detail" />
-      </MdStep>
-      <MdStep label="Recommend" description="0-10 scale">
+      </AwcStep>
+      <AwcStep label="Recommend" description="0-10 scale">
         <p>How likely are you to recommend Meridian CRM to a colleague?</p>
         <div role="group" aria-label="Likelihood to recommend, 0 to 10">
-          <MdButton v-for="score in scores" :key="score" variant="outlined" size="xs" toggle
+          <AwcButton v-for="score in scores" :key="score" variant="outlined" size="xs" toggle
             :value="String(score)" :selected="nps === score" @mdClick="onNpsClick($event, score)">
             {{ score }}
-          </MdButton>
+          </AwcButton>
         </div>
-      </MdStep>
-      <MdStep label="Usage" description="How you work">
+      </AwcStep>
+      <AwcStep label="Usage" description="How you work">
         <div role="radiogroup" aria-label="Usage frequency">
           <label v-for="f in frequencies" :key="f.value">
-            <MdRadio name="survey-frequency" :value="f.value" :checked="frequency === f.value"
+            <AwcRadio name="survey-frequency" :value="f.value" :checked="frequency === f.value"
               @mdChange="frequency = f.value" />
             {{ f.label }}
           </label>
         </div>
-        <MdMultiSelect label="Features you use regularly"
+        <AwcMultiSelect label="Features you use regularly"
           supportingText="Optional — pick any that apply"
           :value="features" @mdChange="features = $event.detail">
-          <MdSelectOption value="pipelines">Pipelines</MdSelectOption>
-          <MdSelectOption value="email-sync">Email sync</MdSelectOption>
-          <MdSelectOption value="reports">Reports</MdSelectOption>
-        </MdMultiSelect>
-      </MdStep>
-      <MdStep label="Wrap-up" description="Almost done">
+          <AwcSelectOption value="pipelines">Pipelines</AwcSelectOption>
+          <AwcSelectOption value="email-sync">Email sync</AwcSelectOption>
+          <AwcSelectOption value="reports">Reports</AwcSelectOption>
+        </AwcMultiSelect>
+      </AwcStep>
+      <AwcStep label="Wrap-up" description="Almost done">
         <p>How likely are you to renew your subscription next quarter?</p>
-        <MdSlider :min="0" :max="100" :step="10" stops valueIndicator :value="renew"
+        <AwcSlider :min="0" :max="100" :step="10" stops valueIndicator :value="renew"
           :valueText="renew + ' percent'" sliderAriaLabel="Likelihood to renew"
           @mdInput="renew = $event.detail.value" />
         <label>
-          <MdCheckbox :checked="contact" @mdChange="contact = $event.detail.checked" />
+          <AwcCheckbox :checked="contact" @mdChange="contact = $event.detail.checked" />
           You can contact me about this feedback
         </label>
-      </MdStep>
-    </MdStepper>
+      </AwcStep>
+    </AwcStepper>
 
-    <MdCard v-else variant="filled">
+    <AwcCard v-else variant="filled">
       <span>Thanks — your feedback is in.</span>
       <span>{{ summary }}</span>
-    </MdCard>
+    </AwcCard>
   </div>
 </template>`}
   svelte={`<script>

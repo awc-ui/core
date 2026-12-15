@@ -275,9 +275,9 @@ the 600px compact breakpoint.
   `}
   react={`import { useMemo, useRef, useState } from 'react';
 import {
-  MdAppBar, MdAvatar, MdBreadcrumbItem, MdBreadcrumbs, MdIconButton,
-  MdList, MdListItem, MdMenu, MdMenuItem, MdNavigationBar,
-  MdNavigationRail, MdNavigationRailTab, MdNavigationTab, MdSearch,
+  AwcAppBar, AwcAvatar, AwcBreadcrumbItem, AwcBreadcrumbs, AwcIconButton,
+  AwcList, AwcListItem, AwcMenu, AwcMenuItem, AwcNavigationBar,
+  AwcNavigationRail, AwcNavigationRailTab, AwcNavigationTab, AwcSearch,
 } from '@awc-ui/react';
 
 const DESTINATIONS = [
@@ -325,77 +325,77 @@ export default function AppShell() {
 
   return (
     <div className="shell">
-      <MdAppBar variant="search" leadingIcon="menu" leadingIconLabel="Toggle navigation"
+      <AwcAppBar variant="search" leadingIcon="menu" leadingIconLabel="Toggle navigation"
         scrolled={scrolled} onMdLeadingClick={() => railRef.current.toggle()}>
-        <MdSearch slot="search" layout="docked" trigger="bar" fullWidth debounce={200}
+        <AwcSearch slot="search" layout="docked" trigger="bar" fullWidth debounce={200}
           placeholder="Search projects, files, and people"
           noResultsLabel="No matches in this workspace"
           onMdSearch={(e) => setQuery(e.detail.value)}>
-          <MdList slot="results" label="Search results">
+          <AwcList slot="results" label="Search results">
             {results.map((s) => (
-              <MdListItem key={s.headline} type="button" headline={s.headline}
+              <AwcListItem key={s.headline} type="button" headline={s.headline}
                 supportingText={s.supportingText} />
             ))}
-          </MdList>
-        </MdSearch>
-        <MdIconButton slot="trailing" id="account" aria-haspopup="menu"
+          </AwcList>
+        </AwcSearch>
+        <AwcIconButton slot="trailing" id="account" aria-haspopup="menu"
           aria-label="Account: Priya Raman" onMdClick={() => menuRef.current.show()}>
-          <MdAvatar initials="PR" />
-        </MdIconButton>
-      </MdAppBar>
+          <AwcAvatar initials="PR" />
+        </AwcIconButton>
+      </AwcAppBar>
 
-      <MdMenu ref={menuRef} anchor="account" placement="bottom-end">
-        <MdMenuItem headline="Profile" />
-        <MdMenuItem headline="Workspace settings" divider />
-        <MdMenuItem headline="Sign out" />
-      </MdMenu>
+      <AwcMenu ref={menuRef} anchor="account" placement="bottom-end">
+        <AwcMenuItem headline="Profile" />
+        <AwcMenuItem headline="Workspace settings" divider />
+        <AwcMenuItem headline="Sign out" />
+      </AwcMenu>
 
       <div style={{ display: 'flex', height: 400 }}>
         {/* Desktop destinations; hide below the 600px breakpoint in production */}
-        <MdNavigationRail ref={railRef} label="Main navigation" activeIndex={activeIndex}
+        <AwcNavigationRail ref={railRef} label="Main navigation" activeIndex={activeIndex}
           onMdTabChange={(e) => navigate(e.detail.index)}>
           {DESTINATIONS.map((d) => (
-            <MdNavigationRailTab key={d.value} icon={d.icon} label={d.label}
+            <AwcNavigationRailTab key={d.value} icon={d.icon} label={d.label}
               value={d.value} badge={d.badge} badgeValue={d.badgeValue} />
           ))}
-        </MdNavigationRail>
+        </AwcNavigationRail>
 
         <main ref={contentRef} style={{ flex: 1, overflowY: 'auto' }}
           onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 0)}>
-          <MdBreadcrumbs label="Breadcrumb">
+          <AwcBreadcrumbs label="Breadcrumb">
             {section.value === 'home' ? (
-              <MdBreadcrumbItem icon="home">Home</MdBreadcrumbItem>
+              <AwcBreadcrumbItem icon="home">Home</AwcBreadcrumbItem>
             ) : (
               <>
-                <MdBreadcrumbItem href="/" icon="home" onMdSelect={stay}>Home</MdBreadcrumbItem>
+                <AwcBreadcrumbItem href="/" icon="home" onMdSelect={stay}>Home</AwcBreadcrumbItem>
                 {section.value === 'projects' && (
-                  <MdBreadcrumbItem href="/projects" onMdSelect={stay}>Projects</MdBreadcrumbItem>
+                  <AwcBreadcrumbItem href="/projects" onMdSelect={stay}>Projects</AwcBreadcrumbItem>
                 )}
-                <MdBreadcrumbItem>{heading}</MdBreadcrumbItem>
+                <AwcBreadcrumbItem>{heading}</AwcBreadcrumbItem>
               </>
             )}
-          </MdBreadcrumbs>
+          </AwcBreadcrumbs>
           <h1>{heading}</h1>
           <p>{PANE_TEXT[section.value]}</p>
         </main>
       </div>
 
       {/* Compact windows swap the rail for this bottom bar via a media query */}
-      <MdNavigationBar aria-label="Main navigation" activeIndex={activeIndex}
+      <AwcNavigationBar aria-label="Main navigation" activeIndex={activeIndex}
         onMdChange={(e) => navigate(e.detail.index)}>
         {DESTINATIONS.map((d) => (
-          <MdNavigationTab key={d.value} icon={d.icon} label={d.label}
+          <AwcNavigationTab key={d.value} icon={d.icon} label={d.label}
             badge={d.badge} badgeValue={d.badgeValue} />
         ))}
-      </MdNavigationBar>
+      </AwcNavigationBar>
     </div>
   );
 }`}
   angular={`import { Component } from '@angular/core';
 import {
-  MdAppBar, MdAvatar, MdBreadcrumbItem, MdBreadcrumbs, MdIconButton,
-  MdList, MdListItem, MdMenu, MdMenuItem, MdNavigationBar,
-  MdNavigationRail, MdNavigationRailTab, MdNavigationTab, MdSearch,
+  AwcAppBar, AwcAvatar, AwcBreadcrumbItem, AwcBreadcrumbs, AwcIconButton,
+  AwcList, AwcListItem, AwcMenu, AwcMenuItem, AwcNavigationBar,
+  AwcNavigationRail, AwcNavigationRailTab, AwcNavigationTab, AwcSearch,
 } from '@awc-ui/angular';
 
 interface Destination {
@@ -410,9 +410,9 @@ interface Destination {
   selector: 'app-shell',
   standalone: true,
   imports: [
-    MdAppBar, MdAvatar, MdBreadcrumbItem, MdBreadcrumbs, MdIconButton,
-    MdList, MdListItem, MdMenu, MdMenuItem, MdNavigationBar,
-    MdNavigationRail, MdNavigationRailTab, MdNavigationTab, MdSearch,
+    AwcAppBar, AwcAvatar, AwcBreadcrumbItem, AwcBreadcrumbs, AwcIconButton,
+    AwcList, AwcListItem, AwcMenu, AwcMenuItem, AwcNavigationBar,
+    AwcNavigationRail, AwcNavigationRailTab, AwcNavigationTab, AwcSearch,
   ],
   // The proxies bind camelCase inputs and re-emit the component events, so the
   // template stays declarative; #rail / #accountMenu expose toggle() / show().
@@ -520,9 +520,9 @@ export class AppShellComponent {
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
-  MdAppBar, MdAvatar, MdBreadcrumbItem, MdBreadcrumbs, MdIconButton,
-  MdList, MdListItem, MdMenu, MdMenuItem, MdNavigationBar,
-  MdNavigationRail, MdNavigationRailTab, MdNavigationTab, MdSearch,
+  AwcAppBar, AwcAvatar, AwcBreadcrumbItem, AwcBreadcrumbs, AwcIconButton,
+  AwcList, AwcListItem, AwcMenu, AwcMenuItem, AwcNavigationBar,
+  AwcNavigationRail, AwcNavigationRailTab, AwcNavigationTab, AwcSearch,
 } from '@awc-ui/vue';
 
 const destinations = [
@@ -569,56 +569,56 @@ function navigate(index: number) {
 </script>
 
 <template>
-  <MdAppBar variant="search" leading-icon="menu" leading-icon-label="Toggle navigation"
+  <AwcAppBar variant="search" leading-icon="menu" leading-icon-label="Toggle navigation"
     :scrolled="scrolled" @md-leading-click="rail.$el.toggle()">
-    <MdSearch slot="search" layout="docked" trigger="bar" full-width :debounce="200"
+    <AwcSearch slot="search" layout="docked" trigger="bar" full-width :debounce="200"
       placeholder="Search projects, files, and people"
       no-results-label="No matches in this workspace"
       @md-search="query = $event.detail.value">
-      <MdList slot="results" label="Search results">
-        <MdListItem v-for="s in results" :key="s.headline" type="button"
+      <AwcList slot="results" label="Search results">
+        <AwcListItem v-for="s in results" :key="s.headline" type="button"
           :headline="s.headline" :supporting-text="s.supportingText" />
-      </MdList>
-    </MdSearch>
-    <MdIconButton slot="trailing" id="account" aria-haspopup="menu"
+      </AwcList>
+    </AwcSearch>
+    <AwcIconButton slot="trailing" id="account" aria-haspopup="menu"
       aria-label="Account: Priya Raman" @md-click="accountMenu.$el.show()">
-      <MdAvatar initials="PR" />
-    </MdIconButton>
-  </MdAppBar>
+      <AwcAvatar initials="PR" />
+    </AwcIconButton>
+  </AwcAppBar>
 
-  <MdMenu ref="accountMenu" anchor="account" placement="bottom-end">
-    <MdMenuItem headline="Profile" />
-    <MdMenuItem headline="Workspace settings" divider />
-    <MdMenuItem headline="Sign out" />
-  </MdMenu>
+  <AwcMenu ref="accountMenu" anchor="account" placement="bottom-end">
+    <AwcMenuItem headline="Profile" />
+    <AwcMenuItem headline="Workspace settings" divider />
+    <AwcMenuItem headline="Sign out" />
+  </AwcMenu>
 
   <!-- Desktop destinations; hide below the 600px breakpoint in production -->
-  <MdNavigationRail ref="rail" label="Main navigation"
+  <AwcNavigationRail ref="rail" label="Main navigation"
     :active-index="activeIndex" @md-tab-change="navigate($event.detail.index)">
-    <MdNavigationRailTab v-for="d in destinations" :key="d.value" :icon="d.icon"
+    <AwcNavigationRailTab v-for="d in destinations" :key="d.value" :icon="d.icon"
       :label="d.label" :value="d.value" :badge="d.badge" :badge-value="d.badgeValue" />
-  </MdNavigationRail>
+  </AwcNavigationRail>
 
   <main ref="content" @scroll.passive="scrolled = (content?.scrollTop ?? 0) > 0">
-    <MdBreadcrumbs label="Breadcrumb">
-      <MdBreadcrumbItem v-if="section.value === 'home'" icon="home">Home</MdBreadcrumbItem>
+    <AwcBreadcrumbs label="Breadcrumb">
+      <AwcBreadcrumbItem v-if="section.value === 'home'" icon="home">Home</AwcBreadcrumbItem>
       <template v-else>
-        <MdBreadcrumbItem href="/" icon="home" @md-select="$event.preventDefault()">Home</MdBreadcrumbItem>
-        <MdBreadcrumbItem v-if="section.value === 'projects'" href="/projects"
-          @md-select="$event.preventDefault()">Projects</MdBreadcrumbItem>
-        <MdBreadcrumbItem>{{ heading }}</MdBreadcrumbItem>
+        <AwcBreadcrumbItem href="/" icon="home" @md-select="$event.preventDefault()">Home</AwcBreadcrumbItem>
+        <AwcBreadcrumbItem v-if="section.value === 'projects'" href="/projects"
+          @md-select="$event.preventDefault()">Projects</AwcBreadcrumbItem>
+        <AwcBreadcrumbItem>{{ heading }}</AwcBreadcrumbItem>
       </template>
-    </MdBreadcrumbs>
+    </AwcBreadcrumbs>
     <h1>{{ heading }}</h1>
     <p>{{ paneText[section.value] }}</p>
   </main>
 
   <!-- Compact windows swap the rail for this bottom bar via a media query -->
-  <MdNavigationBar aria-label="Main navigation"
+  <AwcNavigationBar aria-label="Main navigation"
     :active-index="activeIndex" @md-change="navigate($event.detail.index)">
-    <MdNavigationTab v-for="d in destinations" :key="d.value" :icon="d.icon"
+    <AwcNavigationTab v-for="d in destinations" :key="d.value" :icon="d.icon"
       :label="d.label" :badge="d.badge" :badge-value="d.badgeValue" />
-  </MdNavigationBar>
+  </AwcNavigationBar>
 </template>`}
   svelte={`<script>
   // The svelte package registers the raw awc-* elements — client-only.
@@ -812,8 +812,8 @@ function reflectLocation(pathname) {
 }
 ```
 
-In React, the equivalent is `manualActivation` on `MdNavigationBar` and
-`onMdTabClick` on each `MdNavigationTab`. Keep the `activeIndex` prop derived from
+In React, the equivalent is `manualActivation` on `AwcNavigationBar` and
+`onMdTabClick` on each `AwcNavigationTab`. Keep the `activeIndex` prop derived from
 the confirmed route. See the [navigation bar manual](/components/navigation-bar/)
 for selection and event details.
 

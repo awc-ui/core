@@ -447,7 +447,7 @@ event and does nothing else.
 
   addEventListener('scroll', () => { bar.scrolled = window.scrollY > 0; }, { passive: true });
 </script>`}
-  react={`import { MdAppBar } from '@awc-ui/react';
+  react={`import { AwcAppBar } from '@awc-ui/react';
 import { useEffect, useState } from 'react';
 
 export function Header() {
@@ -460,7 +460,7 @@ export function Header() {
   }, []);
 
   return (
-    <MdAppBar
+    <AwcAppBar
       variant="search"
       headline="Inbox"
       leadingIcon="menu"

@@ -1,11 +1,11 @@
 ---
 title: Migrating to awc-* tags
-description: Core's custom elements are now awc-* instead of md-*. Every tag, selector and tag-based import changes at once, with no aliases.
+description: Migrate Core tags, selectors, and tag-based imports from md-* to awc-* in AWC UI 2.0.
 sidebar:
   order: 5
 ---
 
-Every public Core element is renamed from `md-*` to `awc-*` with the same
+In AWC UI 2.0, Core renamed every public element from `md-*` to `awc-*` with the same
 suffix: `<md-button>` is now `<awc-button>`. This is a **breaking change with
 no compatibility layer**. Core registers no `md-*` aliases, ships no opt-in
 flag and no deprecation period. Markup, CSS selectors, DOM queries and
@@ -32,11 +32,11 @@ with other Material libraries. An element such as Material Web's
   are the new tags.
 - **Stencil scoped classes.** `sc-md-*` is now `sc-awc-*`.
 
-## What does not change
+## What stays the same in 2.0
 
-- **Wrapper component names.** React, Angular, Vue and Blazor keep `MdButton`,
-  `MdTextField` and the rest. The Angular selector they render is the new tag
-  (`<awc-button>`).
+- **Wrapper component names.** The 2.0 tag migration kept names such as
+  `MdButton` and `MdTextField` in React, Angular, Vue and Blazor. The Angular
+  selector became the new tag (`<awc-button>`).
 - **Events.** `mdInput`, `mdChange`, `mdClick`, … and their kebab-case listener
   spellings such as Vue's `@md-select` keep their names.
 - **CSS custom properties and tokens.** `--md-sys-*` and component hooks such as
@@ -99,11 +99,26 @@ Omit the file extension for the `components/` and `components-csr/` package
 exports. If you use the longer `dist/` paths, keep the extension, as in
 `@awc-ui/core/dist/components/awc-button.js`.
 
-Wrapper imports are unchanged:
+### Framework component imports in 2.1
+
+Update the framework package and `@awc-ui/core` together. React, Vue and
+Angular now export `Awc*` components. The 2.0 names remain aliases of the
+same components. They do not register legacy HTML tags.
 
 ```tsx
-import { MdButton } from '@awc-ui/react'; // renders <awc-button>
+import { AwcButton } from '@awc-ui/react';
+
+export function SendButton() {
+  return <AwcButton variant="filled">Send</AwcButton>;
+}
 ```
+
+- For React SSR, import `AwcButton` from `@awc-ui/react/server`. The client
+  also supports `@awc-ui/react/components/AwcButton` for direct imports.
+- In Vue, import `AwcButton` from `@awc-ui/vue` and use `<AwcButton>` in the template.
+- In Angular, add `AwcButton` from `@awc-ui/angular` to the component's
+  `imports` and use `<awc-button>` in the template.
+- Svelte uses `<awc-button>`. Blazor keeps its .NET component names.
 
 ### Framework compiler options
 

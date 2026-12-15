@@ -486,7 +486,7 @@ acc.addEventListener('mdReorder', function (e) {
   });
 </script>`}
   react={`import { useState } from 'react';
-import { MdAccordion, MdAccordionItem } from '@awc-ui/react';
+import { AwcAccordion, AwcAccordionItem } from '@awc-ui/react';
 
 export function Faq() {
   const [log, setLog] = useState<string[]>([]);
@@ -494,7 +494,7 @@ export function Faq() {
 
   return (
     <>
-      <MdAccordion
+      <AwcAccordion
         exclusive
         reorderable
         onMdToggle={(e) =>
@@ -504,16 +504,16 @@ export function Faq() {
           push('mdReorder ' + e.detail.from + ' -> ' + e.detail.to + ' [' + e.detail.order.join(',') + ']')
         }
       >
-        <MdAccordionItem headline="How do refunds work?" icon="receipt_long">
+        <AwcAccordionItem headline="How do refunds work?" icon="receipt_long">
           Refunds land back on the original card within five working days.
-        </MdAccordionItem>
-        <MdAccordionItem headline="Can I change my plan?" icon="tune">
+        </AwcAccordionItem>
+        <AwcAccordionItem headline="Can I change my plan?" icon="tune">
           Switch at any time — the change applies on the next billing date.
-        </MdAccordionItem>
-        <MdAccordionItem headline="Where do you ship?" icon="public">
+        </AwcAccordionItem>
+        <AwcAccordionItem headline="Where do you ship?" icon="public">
           Thirty-two countries, tracked as standard.
-        </MdAccordionItem>
-      </MdAccordion>
+        </AwcAccordionItem>
+      </AwcAccordion>
 
       <pre>
         {log.map((line) => (

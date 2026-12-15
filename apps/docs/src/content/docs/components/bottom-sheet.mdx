@@ -177,7 +177,7 @@ separate.
   <awc-button slot="actions" variant="filled">Add task</awc-button>
 </awc-bottom-sheet>`}
   react={`import { useRef } from 'react';
-import { MdBottomSheet, MdButton, MdList, MdListItem, MdTextField } from '@awc-ui/react';
+import { AwcBottomSheet, AwcButton, AwcList, AwcListItem, AwcTextField } from '@awc-ui/react';
 
 export function Demo() {
   const bsAnatomyRef = useRef(null);
@@ -185,26 +185,26 @@ export function Demo() {
 
   return (
     <>
-      <MdButton id="bs-anatomy-btn" variant="filled" onClick={() => bsAnatomyRef.current?.show()}>Full anatomy</MdButton>
-      <MdButton id="bs-nohandle-btn" variant="tonal" onClick={() => bsNohandleRef.current?.show()}>No drag handle</MdButton>
+      <AwcButton id="bs-anatomy-btn" variant="filled" onClick={() => bsAnatomyRef.current?.show()}>Full anatomy</AwcButton>
+      <AwcButton id="bs-nohandle-btn" variant="tonal" onClick={() => bsNohandleRef.current?.show()}>No drag handle</AwcButton>
 
-      <MdBottomSheet id="bs-anatomy" ref={bsAnatomyRef} headline="Filters" topDivider bottomDivider closeable>
+      <AwcBottomSheet id="bs-anatomy" ref={bsAnatomyRef} headline="Filters" topDivider bottomDivider closeable>
         <span slot="headline">Filters <span style={{ fontSize: '0.6em', verticalAlign: 'middle', color: 'var(--md-sys-color-primary)' }}>3 active</span></span>
-        <MdList>
-          <MdListItem headline="Unread only"></MdListItem>
-          <MdListItem headline="Has attachment"></MdListItem>
-          <MdListItem headline="Starred"></MdListItem>
-        </MdList>
-        <MdButton slot="actions" variant="text">Reset</MdButton>
-        <MdButton slot="actions" variant="filled">Apply</MdButton>
-      </MdBottomSheet>
+        <AwcList>
+          <AwcListItem headline="Unread only"></AwcListItem>
+          <AwcListItem headline="Has attachment"></AwcListItem>
+          <AwcListItem headline="Starred"></AwcListItem>
+        </AwcList>
+        <AwcButton slot="actions" variant="text">Reset</AwcButton>
+        <AwcButton slot="actions" variant="filled">Apply</AwcButton>
+      </AwcBottomSheet>
 
       {/* showDragHandle is a boolean prop: pass {false}, not the string "false". */}
-      <MdBottomSheet id="bs-nohandle" ref={bsNohandleRef} headline="New task" showDragHandle={false} closeable>
-        <MdTextField variant="outlined" label="Title" required></MdTextField>
-        <MdButton slot="actions" variant="text">Cancel</MdButton>
-        <MdButton slot="actions" variant="filled">Add task</MdButton>
-      </MdBottomSheet>
+      <AwcBottomSheet id="bs-nohandle" ref={bsNohandleRef} headline="New task" showDragHandle={false} closeable>
+        <AwcTextField variant="outlined" label="Title" required></AwcTextField>
+        <AwcButton slot="actions" variant="text">Cancel</AwcButton>
+        <AwcButton slot="actions" variant="filled">Add task</AwcButton>
+      </AwcBottomSheet>
     </>
   );
 }`}
@@ -323,7 +323,7 @@ and are **logical** — they mirror in RTL. `scrim-dismissible` defaults to
   <awc-button slot="actions" variant="filled">Discard</awc-button>
 </awc-bottom-sheet>`}
   react={`import { useRef } from 'react';
-import { MdBottomSheet, MdButton } from '@awc-ui/react';
+import { AwcBottomSheet, AwcButton } from '@awc-ui/react';
 
 export function Demo() {
   const bsCenteredRef = useRef(null);
@@ -331,20 +331,20 @@ export function Demo() {
 
   return (
     <>
-      <MdButton id="bs-centered-btn" variant="filled" onClick={() => bsCenteredRef.current?.show()}>Centred</MdButton>
-      <MdButton id="bs-persistent-btn" variant="tonal" onClick={() => bsPersistentRef.current?.show()}>Non-dismissible scrim</MdButton>
+      <AwcButton id="bs-centered-btn" variant="filled" onClick={() => bsCenteredRef.current?.show()}>Centred</AwcButton>
+      <AwcButton id="bs-persistent-btn" variant="tonal" onClick={() => bsPersistentRef.current?.show()}>Non-dismissible scrim</AwcButton>
 
-      <MdBottomSheet id="bs-centered" ref={bsCenteredRef} headline="Choose a plan" headlineAlign="center" contentAlign="center" closeable>
+      <AwcBottomSheet id="bs-centered" ref={bsCenteredRef} headline="Choose a plan" headlineAlign="center" contentAlign="center" closeable>
         <p>Both the headline and the body are centred.</p>
-        <MdButton slot="actions" variant="filled">Continue</MdButton>
-      </MdBottomSheet>
+        <AwcButton slot="actions" variant="filled">Continue</AwcButton>
+      </AwcBottomSheet>
 
       {/* scrimDismissible is a boolean prop: pass {false}, not the string "false". */}
-      <MdBottomSheet id="bs-persistent" ref={bsPersistentRef} headline="Discard changes?" scrimDismissible={false}>
+      <AwcBottomSheet id="bs-persistent" ref={bsPersistentRef} headline="Discard changes?" scrimDismissible={false}>
         <p>The scrim is inert here. Escape still dismisses, and still fires mdCancel.</p>
-        <MdButton slot="actions" variant="text">Keep editing</MdButton>
-        <MdButton slot="actions" variant="filled">Discard</MdButton>
-      </MdBottomSheet>
+        <AwcButton slot="actions" variant="text">Keep editing</AwcButton>
+        <AwcButton slot="actions" variant="filled">Discard</AwcButton>
+      </AwcBottomSheet>
     </>
   );
 }`}
@@ -391,20 +391,20 @@ exit is the action button.
   <awc-button slot="actions" variant="filled">I understand</awc-button>
 </awc-bottom-sheet>`}
   react={`import { useRef } from 'react';
-import { MdBottomSheet, MdButton } from '@awc-ui/react';
+import { AwcBottomSheet, AwcButton } from '@awc-ui/react';
 
 export function Demo() {
   const bsRequiredRef = useRef(null);
 
   return (
     <>
-      <MdButton id="bs-required-btn" variant="filled" onClick={() => bsRequiredRef.current?.show()}>Required action</MdButton>
+      <AwcButton id="bs-required-btn" variant="filled" onClick={() => bsRequiredRef.current?.show()}>Required action</AwcButton>
 
       {/* scrimDismissible is a boolean prop: pass {false}, not the string "false". */}
-      <MdBottomSheet id="bs-required" ref={bsRequiredRef} headline="Accept the terms" scrimDismissible={false}>
+      <AwcBottomSheet id="bs-required" ref={bsRequiredRef} headline="Accept the terms" scrimDismissible={false}>
         <p>The only way out is the action below.</p>
-        <MdButton slot="actions" variant="filled" onClick={() => bsRequiredRef.current?.close()}>I understand</MdButton>
-      </MdBottomSheet>
+        <AwcButton slot="actions" variant="filled" onClick={() => bsRequiredRef.current?.close()}>I understand</AwcButton>
+      </AwcBottomSheet>
     </>
   );
 }`}
@@ -725,7 +725,7 @@ sheet.addEventListener('mdClose', function () {
   sheet.addEventListener('mdCancel', () => console.log('dismissed'));   // scrim / Esc / drag / glyph
   sheet.addEventListener('mdClose', () => btn.focus({ preventScroll: true })); // any close
 </script>`}
-  react={`import { MdBottomSheet, MdButton, MdList, MdListItem } from '@awc-ui/react';
+  react={`import { AwcBottomSheet, AwcButton, AwcList, AwcListItem } from '@awc-ui/react';
 import { useRef } from 'react';
 
 export function ShareSheet() {
@@ -734,11 +734,11 @@ export function ShareSheet() {
 
   return (
     <>
-      <MdButton ref={btn} variant="filled" icon="share" onClick={() => sheet.current?.show()}>
+      <AwcButton ref={btn} variant="filled" icon="share" onClick={() => sheet.current?.show()}>
         Share
-      </MdButton>
+      </AwcButton>
 
-      <MdBottomSheet
+      <AwcBottomSheet
         ref={sheet}
         headline="Share to"
         closeable
@@ -746,14 +746,14 @@ export function ShareSheet() {
         onMdCancel={() => console.log('dismissed')}
         onMdClose={() => btn.current?.focus({ preventScroll: true })}
       >
-        <MdList>
-          <MdListItem headline="Copy link" leadingIcon="link" />
-          <MdListItem headline="Email" leadingIcon="email" />
-        </MdList>
-        <MdButton slot="actions" variant="filled" onClick={() => sheet.current?.close()}>
+        <AwcList>
+          <AwcListItem headline="Copy link" leadingIcon="link" />
+          <AwcListItem headline="Email" leadingIcon="email" />
+        </AwcList>
+        <AwcButton slot="actions" variant="filled" onClick={() => sheet.current?.close()}>
           Done
-        </MdButton>
-      </MdBottomSheet>
+        </AwcButton>
+      </AwcBottomSheet>
     </>
   );
 }`}

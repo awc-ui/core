@@ -308,24 +308,24 @@ segment, which single-select can never do:
     setCalendarView(view);
   });
 </script>`}
-  react={`import { MdSegmentedButtonSet, MdSegmentedButton } from '@awc-ui/react';
+  react={`import { AwcSegmentedButtonSet, AwcSegmentedButton } from '@awc-ui/react';
 import { useState } from 'react';
 
 export function CalendarView() {
   const [view, setView] = useState('day');
 
   return (
-    <MdSegmentedButtonSet
+    <AwcSegmentedButtonSet
       aria-label="Calendar view"
       onMdChange={(e) => {
         const [next] = e.detail;
         if (next) setView(next);
       }}
     >
-      <MdSegmentedButton value="day" label="Day" selected={view === 'day'} />
-      <MdSegmentedButton value="week" label="Week" selected={view === 'week'} />
-      <MdSegmentedButton value="month" label="Month" selected={view === 'month'} />
-    </MdSegmentedButtonSet>
+      <AwcSegmentedButton value="day" label="Day" selected={view === 'day'} />
+      <AwcSegmentedButton value="week" label="Week" selected={view === 'week'} />
+      <AwcSegmentedButton value="month" label="Month" selected={view === 'month'} />
+    </AwcSegmentedButtonSet>
   );
 }`}
   angular={`import { Component } from '@angular/core';

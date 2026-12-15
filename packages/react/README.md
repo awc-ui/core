@@ -1,6 +1,6 @@
 # React Web Components and Next.js SSR — @awc-ui/react
 
-In 2.0, `MdButton` renders `<awc-button>`. Keep React component names and update DOM selectors to `awc-*`. See the [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/).
+Use `AwcButton` in JSX and `<awc-button>` in DOM selectors. The client and server entries use the same component names. See the [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/).
 
 Typed React 18+ components for [AWC UI](https://www.npmjs.com/package/@awc-ui/core) — accessible Material Design 3 Web Components with a dedicated Next.js and React SSR entry.
 
@@ -15,10 +15,10 @@ Requires React 18+.
 ## Usage
 
 ```tsx
-import { MdButton } from "@awc-ui/react";
+import { AwcButton } from "@awc-ui/react";
 
 export function Demo() {
-  return <MdButton variant="filled">Click me</MdButton>;
+  return <AwcButton variant="filled">Click me</AwcButton>;
 }
 ```
 
@@ -34,7 +34,13 @@ StrictMode replay and cancellation before the first open completes.
 For styled markup on first paint (Next.js App Router and other SSR setups), import the same components from the server entry — they render each component's Declarative Shadow DOM on the server and hydrate on the client:
 
 ```tsx
-import { MdButton } from "@awc-ui/react/server";
+import { AwcButton } from "@awc-ui/react/server";
+```
+
+For a direct client import, use the component name in the path too.
+
+```tsx
+import { AwcButton, type AwcButtonEvents } from "@awc-ui/react/components/AwcButton";
 ```
 
 ## Smaller bundles

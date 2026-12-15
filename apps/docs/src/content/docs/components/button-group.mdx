@@ -315,19 +315,19 @@ child's `mdClick`, which fires before the group reconciles.
     applyStyles(values);          // full snapshot after the change
   });
 </script>`}
-  react={`import { MdButtonGroup, MdButton } from '@awc-ui/react';
+  react={`import { AwcButtonGroup, AwcButton } from '@awc-ui/react';
 
 export function TextStyleGroup({ onStyles }) {
   return (
-    <MdButtonGroup
+    <AwcButtonGroup
       selectionMode="multi-select"
       aria-label="Text style"
       onMdSelectionChange={(e) => onStyles(e.detail.values)}
     >
-      <MdButton variant="tonal" value="bold" icon="format_bold">Bold</MdButton>
-      <MdButton variant="tonal" value="italic" icon="format_italic" selected>Italic</MdButton>
-      <MdButton variant="tonal" value="underline" icon="format_underlined">Underline</MdButton>
-    </MdButtonGroup>
+      <AwcButton variant="tonal" value="bold" icon="format_bold">Bold</AwcButton>
+      <AwcButton variant="tonal" value="italic" icon="format_italic" selected>Italic</AwcButton>
+      <AwcButton variant="tonal" value="underline" icon="format_underlined">Underline</AwcButton>
+    </AwcButtonGroup>
   );
 }`}
   angular={`import { Component } from '@angular/core';
@@ -521,20 +521,20 @@ reads the group's own selection.
     applyAlignment(values[0]);
   });
 </script>`}
-  react={`import { MdButtonGroup, MdIconButton } from '@awc-ui/react';
+  react={`import { AwcButtonGroup, AwcIconButton } from '@awc-ui/react';
 
 export function AlignmentGroup({ onChange }) {
   return (
-    <MdButtonGroup
+    <AwcButtonGroup
       variant="connected"
       required
       aria-label="Text alignment"
       onMdSelectionChange={(e) => onChange(e.detail.values[0])}
     >
-      <MdIconButton value="left" icon="format_align_left" aria-label="Align left" selected />
-      <MdIconButton value="center" icon="format_align_center" aria-label="Align center" />
-      <MdIconButton value="right" icon="format_align_right" aria-label="Align right" />
-    </MdButtonGroup>
+      <AwcIconButton value="left" icon="format_align_left" aria-label="Align left" selected />
+      <AwcIconButton value="center" icon="format_align_center" aria-label="Align center" />
+      <AwcIconButton value="right" icon="format_align_right" aria-label="Align right" />
+    </AwcButtonGroup>
   );
 }`}
   angular={`import { Component } from '@angular/core';

@@ -1,11 +1,11 @@
 'use client';
 
 // Dark mode: data-theme="dark" on <html> swaps the token palette.
-import { MdSwitch } from '@awc-ui/react';
+import { AwcSwitch } from '@awc-ui/react';
 
 export function ThemeSwitch() {
   return (
-    <MdSwitch
+    <AwcSwitch
       slot="trailing"
       aria-label="Dark mode"
       // Reserve the default switch box while this client component loads.

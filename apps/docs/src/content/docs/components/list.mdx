@@ -547,14 +547,14 @@ Click a row, arrow-key between rows, and move one with a drag handle or with
     console.log(e.detail.from, e.detail.to, e.detail.order);
   });
 </script>`}
-  react={`import { MdList, MdListItem } from '@awc-ui/react';
+  react={`import { AwcList, AwcListItem } from '@awc-ui/react';
 import { useRef } from 'react';
 
 export function FileList() {
   const listRef = useRef<HTMLAwcListElement>(null);
 
   return (
-    <MdList
+    <AwcList
       ref={listRef}
       label="Files"
       selectionMode="multi-select"
@@ -567,10 +567,10 @@ export function FileList() {
       onMdActivate={(e) => console.log('active row', e.detail.index)}
       onMdReorder={(e) => console.log(e.detail.from, e.detail.to, e.detail.order)}
     >
-      <MdListItem type="button" headline="report.pdf" />
-      <MdListItem type="button" headline="budget.xlsx" />
-      <MdListItem type="button" headline="notes.txt" />
-    </MdList>
+      <AwcListItem type="button" headline="report.pdf" />
+      <AwcListItem type="button" headline="budget.xlsx" />
+      <AwcListItem type="button" headline="notes.txt" />
+    </AwcList>
   );
 }`}
   angular={`import { Component, ElementRef, ViewChild } from '@angular/core';
@@ -700,7 +700,7 @@ the old position, so a single `map` re-sorts the data:
     save(files);
   });
 </script>`}
-  react={`import { MdList, MdListItem } from '@awc-ui/react';
+  react={`import { AwcList, AwcListItem } from '@awc-ui/react';
 import { useRef, useState } from 'react';
 
 export function FileList() {
@@ -708,7 +708,7 @@ export function FileList() {
   const [files, setFiles] = useState(['report.pdf', 'budget.xlsx']);
 
   return (
-    <MdList
+    <AwcList
       ref={listRef}
       label="Files"
       selectionMode="multi-select"
@@ -723,9 +723,9 @@ export function FileList() {
       }}
     >
       {files.map((name) => (
-        <MdListItem key={name} type="button" headline={name} />
+        <AwcListItem key={name} type="button" headline={name} />
       ))}
-    </MdList>
+    </AwcList>
   );
 }`}
   angular={`import { Component, ElementRef, ViewChild } from '@angular/core';

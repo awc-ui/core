@@ -327,8 +327,8 @@ plain surface for tables that sit alongside other content.
 </awc-table-container>`}
   react={`import { useRef } from 'react';
 import {
-  MdCheckbox, MdIconButton, MdTable, MdTableBody, MdTableCell, MdTableContainer,
-  MdTableHead, MdTableRow, MdTableToolbar,
+  AwcCheckbox, AwcIconButton, AwcTable, AwcTableBody, AwcTableCell, AwcTableContainer,
+  AwcTableHead, AwcTableRow, AwcTableToolbar,
 } from '@awc-ui/react';
 
 const STAFF = [
@@ -346,43 +346,43 @@ export function VibrantEmployees() {
   return (
     // \`vibrant\` belongs on the CONTAINER — it tints the header band, the
     // stripes and the selection colour in one go.
-    <MdTableContainer variant="elevated" vibrant>
-      <MdTableToolbar slot="top" headline="Employees" supportingText="Vibrant tonality" autoBind>
-        <MdIconButton slot="actions" icon="filter_list" aria-label="Filter" />
-        <MdIconButton slot="selection-actions" icon="delete" aria-label="Delete" />
-      </MdTableToolbar>
+    <AwcTableContainer variant="elevated" vibrant>
+      <AwcTableToolbar slot="top" headline="Employees" supportingText="Vibrant tonality" autoBind>
+        <AwcIconButton slot="actions" icon="filter_list" aria-label="Filter" />
+        <AwcIconButton slot="selection-actions" icon="delete" aria-label="Delete" />
+      </AwcTableToolbar>
 
-      <MdTable
+      <AwcTable
         ref={tableRef}
         selection="multiple"
         striped
         columnTemplate="auto 1.5fr 1.2fr 1fr 1fr"
         label="Vibrant employees"
       >
-        <MdTableHead>
-          <MdTableRow rowgroup="head">
-            <MdTableCell head padding="checkbox">
-              <MdCheckbox aria-label="Select all rows" onMdChange={() => tableRef.current?.toggleSelectAll()} />
-            </MdTableCell>
-            <MdTableCell head scope="col">Name</MdTableCell>
-            <MdTableCell head scope="col">Role</MdTableCell>
-            <MdTableCell head scope="col">Team</MdTableCell>
-            <MdTableCell head scope="col" numeric>Salary</MdTableCell>
-          </MdTableRow>
-        </MdTableHead>
-        <MdTableBody>
+        <AwcTableHead>
+          <AwcTableRow rowgroup="head">
+            <AwcTableCell head padding="checkbox">
+              <AwcCheckbox aria-label="Select all rows" onMdChange={() => tableRef.current?.toggleSelectAll()} />
+            </AwcTableCell>
+            <AwcTableCell head scope="col">Name</AwcTableCell>
+            <AwcTableCell head scope="col">Role</AwcTableCell>
+            <AwcTableCell head scope="col">Team</AwcTableCell>
+            <AwcTableCell head scope="col" numeric>Salary</AwcTableCell>
+          </AwcTableRow>
+        </AwcTableHead>
+        <AwcTableBody>
           {STAFF.map((p) => (
-            <MdTableRow key={p.id} value={p.id}>
-              <MdTableCell padding="checkbox"><MdCheckbox aria-label={\`Select \${p.name}\`} /></MdTableCell>
-              <MdTableCell head scope="row">{p.name}</MdTableCell>
-              <MdTableCell>{p.role}</MdTableCell>
-              <MdTableCell>{p.team}</MdTableCell>
-              <MdTableCell numeric>{money(p.salary)}</MdTableCell>
-            </MdTableRow>
+            <AwcTableRow key={p.id} value={p.id}>
+              <AwcTableCell padding="checkbox"><AwcCheckbox aria-label={\`Select \${p.name}\`} /></AwcTableCell>
+              <AwcTableCell head scope="row">{p.name}</AwcTableCell>
+              <AwcTableCell>{p.role}</AwcTableCell>
+              <AwcTableCell>{p.team}</AwcTableCell>
+              <AwcTableCell numeric>{money(p.salary)}</AwcTableCell>
+            </AwcTableRow>
           ))}
-        </MdTableBody>
-      </MdTable>
-    </MdTableContainer>
+        </AwcTableBody>
+      </AwcTable>
+    </AwcTableContainer>
   );
 }`}
   angular={`// vibrant-employees.component.ts
@@ -812,8 +812,8 @@ Pinned headers carry a pin marker of their own — suppress it per cell with
   stat.addEventListener('mdSelect', function () { setMode('static'); });`}
   react={`import { useEffect, useRef, useState } from 'react';
 import {
-  MdChip, MdIconButton, MdTable, MdTableBody, MdTableCell, MdTableContainer,
-  MdTableHead, MdTableRow,
+  AwcChip, AwcIconButton, AwcTable, AwcTableBody, AwcTableCell, AwcTableContainer,
+  AwcTableHead, AwcTableRow,
 } from '@awc-ui/react';
 
 const PEOPLE = [
@@ -847,18 +847,18 @@ export function PinnedColumns() {
   return (
     <>
       <div style={{ display: 'flex', gap: 8 }}>
-        <MdChip variant="filter" selected={mode === 'stack'} onMdSelect={() => setMode('stack')}>
+        <AwcChip variant="filter" selected={mode === 'stack'} onMdSelect={() => setMode('stack')}>
           pin-mode="stack"
-        </MdChip>
-        <MdChip variant="filter" selected={mode === 'static'} onMdSelect={() => setMode('static')}>
+        </AwcChip>
+        <AwcChip variant="filter" selected={mode === 'static'} onMdSelect={() => setMode('static')}>
           pin-mode="static"
-        </MdChip>
+        </AwcChip>
       </div>
 
-      <MdTableContainer variant="outlined">
+      <AwcTableContainer variant="outlined">
         {/* pinColumn needs an explicit column-template (no repeat()) and one
             cell per column in every row. */}
-        <MdTable
+        <AwcTable
           ref={tableRef}
           pinMode={mode}
           columnTemplate="180px 160px 200px 160px 140px 120px"
@@ -866,32 +866,32 @@ export function PinnedColumns() {
           label="Pinned columns"
           onMdPinChange={(e) => console.log('pin:', e.detail)}
         >
-          <MdTableHead>
-            <MdTableRow rowgroup="head">
+          <AwcTableHead>
+            <AwcTableRow rowgroup="head">
               {['Name', 'Team', 'Role', 'Location'].map((h) => (
-                <MdTableCell key={h} head scope="col">{h}</MdTableCell>
+                <AwcTableCell key={h} head scope="col">{h}</AwcTableCell>
               ))}
-              <MdTableCell head scope="col" numeric>Salary</MdTableCell>
-              <MdTableCell head scope="col">Actions</MdTableCell>
-            </MdTableRow>
-          </MdTableHead>
-          <MdTableBody>
+              <AwcTableCell head scope="col" numeric>Salary</AwcTableCell>
+              <AwcTableCell head scope="col">Actions</AwcTableCell>
+            </AwcTableRow>
+          </AwcTableHead>
+          <AwcTableBody>
             {PEOPLE.map((p) => (
-              <MdTableRow key={p.name}>
-                <MdTableCell>{p.name}</MdTableCell>
-                <MdTableCell>{p.team}</MdTableCell>
-                <MdTableCell>{p.role}</MdTableCell>
-                <MdTableCell>{p.location}</MdTableCell>
-                <MdTableCell numeric>{money(p.salary)}</MdTableCell>
-                <MdTableCell>
-                  <MdIconButton icon="edit" aria-label={\`Edit \${p.name}\`} density={-2} />
-                  <MdIconButton icon="delete" aria-label={\`Delete \${p.name}\`} density={-2} />
-                </MdTableCell>
-              </MdTableRow>
+              <AwcTableRow key={p.name}>
+                <AwcTableCell>{p.name}</AwcTableCell>
+                <AwcTableCell>{p.team}</AwcTableCell>
+                <AwcTableCell>{p.role}</AwcTableCell>
+                <AwcTableCell>{p.location}</AwcTableCell>
+                <AwcTableCell numeric>{money(p.salary)}</AwcTableCell>
+                <AwcTableCell>
+                  <AwcIconButton icon="edit" aria-label={\`Edit \${p.name}\`} density={-2} />
+                  <AwcIconButton icon="delete" aria-label={\`Delete \${p.name}\`} density={-2} />
+                </AwcTableCell>
+              </AwcTableRow>
             ))}
-          </MdTableBody>
-        </MdTable>
-      </MdTableContainer>
+          </AwcTableBody>
+        </AwcTable>
+      </AwcTableContainer>
     </>
   );
 }`}
@@ -1203,7 +1203,7 @@ table.addEventListener('mdSortChange', (e) => {
   });`}
   react={`import { useMemo, useState } from 'react';
 import {
-  MdTable, MdTableBody, MdTableCell, MdTableContainer, MdTableHead, MdTableRow, MdTableSortLabel,
+  AwcTable, AwcTableBody, AwcTableCell, AwcTableContainer, AwcTableHead, AwcTableRow, AwcTableSortLabel,
 } from '@awc-ui/react';
 
 const INVOICES = [
@@ -1229,32 +1229,32 @@ export function SortableInvoices() {
   }, [sort]);
 
   return (
-    <MdTableContainer variant="outlined">
+    <AwcTableContainer variant="outlined">
       {/* awc-table tracks which column is active and which way it points; the
           event just tells you what to sort by. */}
-      <MdTable
+      <AwcTable
         columnTemplate="2fr 1fr 1fr"
         label="Sortable invoices"
         onMdSortChange={(e) => setSort(e.detail)}
       >
-        <MdTableHead>
-          <MdTableRow rowgroup="head">
-            <MdTableCell head scope="col"><MdTableSortLabel column="client">Client</MdTableSortLabel></MdTableCell>
-            <MdTableCell head scope="col" numeric><MdTableSortLabel column="amount">Amount</MdTableSortLabel></MdTableCell>
-            <MdTableCell head scope="col"><MdTableSortLabel column="status">Status</MdTableSortLabel></MdTableCell>
-          </MdTableRow>
-        </MdTableHead>
-        <MdTableBody>
+        <AwcTableHead>
+          <AwcTableRow rowgroup="head">
+            <AwcTableCell head scope="col"><AwcTableSortLabel column="client">Client</AwcTableSortLabel></AwcTableCell>
+            <AwcTableCell head scope="col" numeric><AwcTableSortLabel column="amount">Amount</AwcTableSortLabel></AwcTableCell>
+            <AwcTableCell head scope="col"><AwcTableSortLabel column="status">Status</AwcTableSortLabel></AwcTableCell>
+          </AwcTableRow>
+        </AwcTableHead>
+        <AwcTableBody>
           {rows.map((row) => (
-            <MdTableRow key={row.id} value={row.id}>
-              <MdTableCell head scope="row">{row.client}</MdTableCell>
-              <MdTableCell numeric>{money(row.amount)}</MdTableCell>
-              <MdTableCell>{row.status}</MdTableCell>
-            </MdTableRow>
+            <AwcTableRow key={row.id} value={row.id}>
+              <AwcTableCell head scope="row">{row.client}</AwcTableCell>
+              <AwcTableCell numeric>{money(row.amount)}</AwcTableCell>
+              <AwcTableCell>{row.status}</AwcTableCell>
+            </AwcTableRow>
           ))}
-        </MdTableBody>
-      </MdTable>
-    </MdTableContainer>
+        </AwcTableBody>
+      </AwcTable>
+    </AwcTableContainer>
   );
 }`}
   angular={`// sortable-invoices.component.ts
@@ -1526,8 +1526,8 @@ change.
 </script>`}
   react={`import { useRef, useState } from 'react';
 import {
-  MdCheckbox, MdIconButton, MdTable, MdTableBody, MdTableCell, MdTableContainer,
-  MdTableHead, MdTableRow, MdTableToolbar,
+  AwcCheckbox, AwcIconButton, AwcTable, AwcTableBody, AwcTableCell, AwcTableContainer,
+  AwcTableHead, AwcTableRow, AwcTableToolbar,
 } from '@awc-ui/react';
 
 const INVOICES = [
@@ -1543,48 +1543,48 @@ export function SelectableInvoices() {
   const [selected, setSelected] = useState([]);
 
   return (
-    <MdTableContainer variant="outlined">
+    <AwcTableContainer variant="outlined">
       {/* autoBind makes the toolbar switch to selection mode on its own. */}
-      <MdTableToolbar slot="top" headline="Invoices" supportingText="Select rows to act on them" autoBind>
-        <MdIconButton slot="actions" icon="filter_list" aria-label="Filter" />
-        <MdIconButton slot="selection-actions" icon="delete" aria-label="Delete" />
-        <MdIconButton slot="selection-actions" icon="archive" aria-label="Archive" />
-      </MdTableToolbar>
+      <AwcTableToolbar slot="top" headline="Invoices" supportingText="Select rows to act on them" autoBind>
+        <AwcIconButton slot="actions" icon="filter_list" aria-label="Filter" />
+        <AwcIconButton slot="selection-actions" icon="delete" aria-label="Delete" />
+        <AwcIconButton slot="selection-actions" icon="archive" aria-label="Archive" />
+      </AwcTableToolbar>
 
-      <MdTable
+      <AwcTable
         ref={tableRef}
         columnTemplate="auto 2fr 1fr 1fr"
         label="Selectable invoices"
         selection="multiple"
         onMdSelectionChange={(e) => setSelected(e.detail.values)}
       >
-        <MdTableHead>
-          <MdTableRow rowgroup="head">
-            <MdTableCell head padding="checkbox">
+        <AwcTableHead>
+          <AwcTableRow rowgroup="head">
+            <AwcTableCell head padding="checkbox">
               {/* OPTIONAL: the table already handles a slotted head checkbox
                   as the select-all box. This explicit handler is kept only to show
                   the imperative route; the handling is declarative, so the two
                   converge instead of cancelling. Delete it and select-all still
                   works. */}
-              <MdCheckbox aria-label="Select all rows" onMdChange={() => tableRef.current?.toggleSelectAll()} />
-            </MdTableCell>
-            <MdTableCell head scope="col">Client</MdTableCell>
-            <MdTableCell head scope="col" numeric>Amount</MdTableCell>
-            <MdTableCell head scope="col">Status</MdTableCell>
-          </MdTableRow>
-        </MdTableHead>
-        <MdTableBody>
+              <AwcCheckbox aria-label="Select all rows" onMdChange={() => tableRef.current?.toggleSelectAll()} />
+            </AwcTableCell>
+            <AwcTableCell head scope="col">Client</AwcTableCell>
+            <AwcTableCell head scope="col" numeric>Amount</AwcTableCell>
+            <AwcTableCell head scope="col">Status</AwcTableCell>
+          </AwcTableRow>
+        </AwcTableHead>
+        <AwcTableBody>
           {INVOICES.map((row) => (
-            <MdTableRow key={row.id} value={row.id}>
-              <MdTableCell padding="checkbox"><MdCheckbox aria-label={\`Select \${row.client}\`} /></MdTableCell>
-              <MdTableCell head scope="row">{row.client}</MdTableCell>
-              <MdTableCell numeric>{money(row.amount)}</MdTableCell>
-              <MdTableCell>{row.status}</MdTableCell>
-            </MdTableRow>
+            <AwcTableRow key={row.id} value={row.id}>
+              <AwcTableCell padding="checkbox"><AwcCheckbox aria-label={\`Select \${row.client}\`} /></AwcTableCell>
+              <AwcTableCell head scope="row">{row.client}</AwcTableCell>
+              <AwcTableCell numeric>{money(row.amount)}</AwcTableCell>
+              <AwcTableCell>{row.status}</AwcTableCell>
+            </AwcTableRow>
           ))}
-        </MdTableBody>
-      </MdTable>
-    </MdTableContainer>
+        </AwcTableBody>
+      </AwcTable>
+    </AwcTableContainer>
   );
 }`}
   angular={`// selectable-invoices.component.ts
@@ -1853,7 +1853,7 @@ const selected = ref([]);
   });
 </script>`}
   react={`import { useState } from 'react';
-import { MdTable, MdTableBody, MdTableCell, MdTableContainer, MdTableHead, MdTableRow } from '@awc-ui/react';
+import { AwcTable, AwcTableBody, AwcTableCell, AwcTableContainer, AwcTableHead, AwcTableRow } from '@awc-ui/react';
 
 const INVOICES = [
   { id: 'Acme Corp', client: 'Acme Corp', amount: 1200, status: 'Paid' },
@@ -1868,33 +1868,33 @@ export function ClickableInvoices() {
 
   return (
     <>
-      <MdTableContainer variant="outlined">
-        <MdTable columnTemplate="2fr 1fr 1fr" label="Clickable invoices">
-          <MdTableHead>
-            <MdTableRow rowgroup="head">
-              <MdTableCell head scope="col">Client</MdTableCell>
-              <MdTableCell head scope="col" numeric>Amount</MdTableCell>
-              <MdTableCell head scope="col">Status</MdTableCell>
-            </MdTableRow>
-          </MdTableHead>
-          <MdTableBody>
+      <AwcTableContainer variant="outlined">
+        <AwcTable columnTemplate="2fr 1fr 1fr" label="Clickable invoices">
+          <AwcTableHead>
+            <AwcTableRow rowgroup="head">
+              <AwcTableCell head scope="col">Client</AwcTableCell>
+              <AwcTableCell head scope="col" numeric>Amount</AwcTableCell>
+              <AwcTableCell head scope="col">Status</AwcTableCell>
+            </AwcTableRow>
+          </AwcTableHead>
+          <AwcTableBody>
             {INVOICES.map((row) => (
               // \`clickable\` adds role="button", the pointer cursor, a ripple and
               // Enter/Space activation — one handler serves mouse and keyboard.
-              <MdTableRow
+              <AwcTableRow
                 key={row.id}
                 value={row.id}
                 clickable
                 onMdRowClick={(e) => setMessage(\`Opened invoice for \${e.detail.value}.\`)}
               >
-                <MdTableCell head scope="row">{row.client}</MdTableCell>
-                <MdTableCell numeric>{money(row.amount)}</MdTableCell>
-                <MdTableCell>{row.status}</MdTableCell>
-              </MdTableRow>
+                <AwcTableCell head scope="row">{row.client}</AwcTableCell>
+                <AwcTableCell numeric>{money(row.amount)}</AwcTableCell>
+                <AwcTableCell>{row.status}</AwcTableCell>
+              </AwcTableRow>
             ))}
-          </MdTableBody>
-        </MdTable>
-      </MdTableContainer>
+          </AwcTableBody>
+        </AwcTable>
+      </AwcTableContainer>
       <p role="status">{message}</p>
     </>
   );
@@ -2559,8 +2559,8 @@ makes [server-side pagination](/storybook/?path=/story/data-display-table--serve
   renderPage();`}
   react={`import { useMemo, useState } from 'react';
 import {
-  MdTable, MdTableBody, MdTableCell, MdTableContainer, MdTableHead,
-  MdTablePagination, MdTableRow,
+  AwcTable, AwcTableBody, AwcTableCell, AwcTableContainer, AwcTableHead,
+  AwcTablePagination, AwcTableRow,
 } from '@awc-ui/react';
 
 const INVOICES = [
@@ -2588,35 +2588,35 @@ export function PagedInvoices() {
   );
 
   return (
-    <MdTableContainer variant="outlined" maxHeight="318px">
+    <AwcTableContainer variant="outlined" maxHeight="318px">
       {/* rowCount + rowOffset let the table stamp aria-rowindex against the
           full set, so AT announces "row 7 of 10" rather than "row 2 of 5". */}
-      <MdTable
+      <AwcTable
         frozenHeader
         rowCount={INVOICES.length}
         rowOffset={page * perPage}
         columnTemplate="2fr 1fr 1fr"
         label="Paged invoices"
       >
-        <MdTableHead>
-          <MdTableRow rowgroup="head">
-            <MdTableCell head scope="col">Client</MdTableCell>
-            <MdTableCell head scope="col" numeric>Amount</MdTableCell>
-            <MdTableCell head scope="col">Status</MdTableCell>
-          </MdTableRow>
-        </MdTableHead>
-        <MdTableBody>
+        <AwcTableHead>
+          <AwcTableRow rowgroup="head">
+            <AwcTableCell head scope="col">Client</AwcTableCell>
+            <AwcTableCell head scope="col" numeric>Amount</AwcTableCell>
+            <AwcTableCell head scope="col">Status</AwcTableCell>
+          </AwcTableRow>
+        </AwcTableHead>
+        <AwcTableBody>
           {pageRows.map((row) => (
-            <MdTableRow key={row.id} value={row.id}>
-              <MdTableCell head scope="row">{row.client}</MdTableCell>
-              <MdTableCell numeric>{money(row.amount)}</MdTableCell>
-              <MdTableCell>{row.status}</MdTableCell>
-            </MdTableRow>
+            <AwcTableRow key={row.id} value={row.id}>
+              <AwcTableCell head scope="row">{row.client}</AwcTableCell>
+              <AwcTableCell numeric>{money(row.amount)}</AwcTableCell>
+              <AwcTableCell>{row.status}</AwcTableCell>
+            </AwcTableRow>
           ))}
-        </MdTableBody>
-      </MdTable>
+        </AwcTableBody>
+      </AwcTable>
 
-      <MdTablePagination
+      <AwcTablePagination
         slot="bottom"
         count={INVOICES.length}
         page={page}
@@ -2624,7 +2624,7 @@ export function PagedInvoices() {
         onMdPageChange={(e) => setPage(e.detail.page)}
         onMdRowsPerPageChange={(e) => { setPerPage(e.detail.rowsPerPage); setPage(0); }}
       />
-    </MdTableContainer>
+    </AwcTableContainer>
   );
 }`}
   angular={`// paged-invoices.component.ts
@@ -2898,8 +2898,8 @@ while the next page is fetched:
   fetchPage();`}
   react={`import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  MdTable, MdTableBody, MdTableCell, MdTableContainer, MdTableHead,
-  MdTablePagination, MdTableRow, MdTableSortLabel,
+  AwcTable, AwcTableBody, AwcTableCell, AwcTableContainer, AwcTableHead,
+  AwcTablePagination, AwcTableRow, AwcTableSortLabel,
 } from '@awc-ui/react';
 
 const DATA = Array.from({ length: 47 }, (_, i) => ({
@@ -2946,8 +2946,8 @@ export function ServerPagedEmployees() {
   useEffect(() => { load(); }, [load]);
 
   return (
-    <MdTableContainer variant="outlined" maxHeight="318px">
-      <MdTable
+    <AwcTableContainer variant="outlined" maxHeight="318px">
+      <AwcTable
         frozenHeader
         rowCount={total}
         rowOffset={page * perPage}
@@ -2960,25 +2960,25 @@ export function ServerPagedEmployees() {
         loadingRows={perPage}
         onMdSortChange={(e) => { setSort(e.detail); setPage(0); }}
       >
-        <MdTableHead>
-          <MdTableRow rowgroup="head">
-            <MdTableCell head scope="col"><MdTableSortLabel column="name">Name</MdTableSortLabel></MdTableCell>
-            <MdTableCell head scope="col">Role</MdTableCell>
-            <MdTableCell head scope="col" numeric><MdTableSortLabel column="salary">Salary</MdTableSortLabel></MdTableCell>
-          </MdTableRow>
-        </MdTableHead>
-        <MdTableBody>
+        <AwcTableHead>
+          <AwcTableRow rowgroup="head">
+            <AwcTableCell head scope="col"><AwcTableSortLabel column="name">Name</AwcTableSortLabel></AwcTableCell>
+            <AwcTableCell head scope="col">Role</AwcTableCell>
+            <AwcTableCell head scope="col" numeric><AwcTableSortLabel column="salary">Salary</AwcTableSortLabel></AwcTableCell>
+          </AwcTableRow>
+        </AwcTableHead>
+        <AwcTableBody>
           {rows.map((row) => (
-            <MdTableRow key={row.name}>
-              <MdTableCell head scope="row">{row.name}</MdTableCell>
-              <MdTableCell>{row.role}</MdTableCell>
-              <MdTableCell numeric>{money(row.salary)}</MdTableCell>
-            </MdTableRow>
+            <AwcTableRow key={row.name}>
+              <AwcTableCell head scope="row">{row.name}</AwcTableCell>
+              <AwcTableCell>{row.role}</AwcTableCell>
+              <AwcTableCell numeric>{money(row.salary)}</AwcTableCell>
+            </AwcTableRow>
           ))}
-        </MdTableBody>
-      </MdTable>
+        </AwcTableBody>
+      </AwcTable>
 
-      <MdTablePagination
+      <AwcTablePagination
         slot="bottom"
         count={total}
         page={page}
@@ -2986,7 +2986,7 @@ export function ServerPagedEmployees() {
         onMdPageChange={(e) => setPage(e.detail.page)}
         onMdRowsPerPageChange={(e) => { setPerPage(e.detail.rowsPerPage); setPage(0); }}
       />
-    </MdTableContainer>
+    </AwcTableContainer>
   );
 }`}
   angular={`// server-paged-employees.component.ts
@@ -3356,8 +3356,8 @@ events documented in each section.
   render();`}
   react={`import { useMemo, useRef, useState } from 'react';
 import {
-  MdCheckbox, MdIconButton, MdTable, MdTableBody, MdTableCell, MdTableContainer,
-  MdTableHead, MdTablePagination, MdTableRow, MdTableSortLabel, MdTableToolbar, MdTextField,
+  AwcCheckbox, AwcIconButton, AwcTable, AwcTableBody, AwcTableCell, AwcTableContainer,
+  AwcTableHead, AwcTablePagination, AwcTableRow, AwcTableSortLabel, AwcTableToolbar, AwcTextField,
 } from '@awc-ui/react';
 
 const PEOPLE = [
@@ -3401,21 +3401,21 @@ export function EmployeeGrid() {
   const pageRows = sorted.slice(page * perPage, (page + 1) * perPage);
 
   return (
-    <MdTableContainer variant="outlined" maxHeight="420px">
-      <MdTableToolbar slot="top" headline="Employees" supportingText={\`\${PEOPLE.length} people\`} autoBind>
-        <MdIconButton
+    <AwcTableContainer variant="outlined" maxHeight="420px">
+      <AwcTableToolbar slot="top" headline="Employees" supportingText={\`\${PEOPLE.length} people\`} autoBind>
+        <AwcIconButton
           slot="actions"
           icon="filter_list"
           aria-label="Filter employees"
           onClick={() => setShowFilter((v) => !v)}
         />
-        <MdIconButton slot="selection-actions" icon="delete" aria-label="Delete selected" />
-        <MdIconButton slot="selection-actions" icon="archive" aria-label="Archive selected" />
-      </MdTableToolbar>
+        <AwcIconButton slot="selection-actions" icon="delete" aria-label="Delete selected" />
+        <AwcIconButton slot="selection-actions" icon="archive" aria-label="Archive selected" />
+      </AwcTableToolbar>
 
       {showFilter && (
         <div style={{ padding: '8px 16px 12px' }}>
-          <MdTextField
+          <AwcTextField
             variant="outlined"
             label="Filter"
             density={-2}
@@ -3424,11 +3424,11 @@ export function EmployeeGrid() {
             onMdInput={(e) => { setQuery(e.detail); setPage(0); }}
           >
             <span slot="leading-icon" className="material-symbols-outlined">search</span>
-          </MdTextField>
+          </AwcTextField>
         </div>
       )}
 
-      <MdTable
+      <AwcTable
         ref={tableRef}
         frozenHeader
         selection="multiple"
@@ -3439,32 +3439,32 @@ export function EmployeeGrid() {
         empty={sorted.length === 0}
         onMdSortChange={(e) => { setSort(e.detail); setPage(0); }}
       >
-        <MdTableHead>
-          <MdTableRow rowgroup="head">
-            <MdTableCell head padding="checkbox">
-              <MdCheckbox aria-label="Select all rows" onMdChange={() => tableRef.current?.toggleSelectAll()} />
-            </MdTableCell>
-            <MdTableCell head scope="col"><MdTableSortLabel column="name">Name</MdTableSortLabel></MdTableCell>
-            <MdTableCell head scope="col"><MdTableSortLabel column="role">Role</MdTableSortLabel></MdTableCell>
-            <MdTableCell head scope="col"><MdTableSortLabel column="team">Team</MdTableSortLabel></MdTableCell>
-            <MdTableCell head scope="col" numeric><MdTableSortLabel column="salary">Salary</MdTableSortLabel></MdTableCell>
-          </MdTableRow>
-        </MdTableHead>
-        <MdTableBody>
+        <AwcTableHead>
+          <AwcTableRow rowgroup="head">
+            <AwcTableCell head padding="checkbox">
+              <AwcCheckbox aria-label="Select all rows" onMdChange={() => tableRef.current?.toggleSelectAll()} />
+            </AwcTableCell>
+            <AwcTableCell head scope="col"><AwcTableSortLabel column="name">Name</AwcTableSortLabel></AwcTableCell>
+            <AwcTableCell head scope="col"><AwcTableSortLabel column="role">Role</AwcTableSortLabel></AwcTableCell>
+            <AwcTableCell head scope="col"><AwcTableSortLabel column="team">Team</AwcTableSortLabel></AwcTableCell>
+            <AwcTableCell head scope="col" numeric><AwcTableSortLabel column="salary">Salary</AwcTableSortLabel></AwcTableCell>
+          </AwcTableRow>
+        </AwcTableHead>
+        <AwcTableBody>
           {pageRows.map((p) => (
-            <MdTableRow key={p.id} value={p.id}>
-              <MdTableCell padding="checkbox"><MdCheckbox aria-label={\`Select \${p.name}\`} /></MdTableCell>
-              <MdTableCell head scope="row">{p.name}</MdTableCell>
-              <MdTableCell>{p.role}</MdTableCell>
-              <MdTableCell>{p.team}</MdTableCell>
-              <MdTableCell numeric>{money(p.salary)}</MdTableCell>
-            </MdTableRow>
+            <AwcTableRow key={p.id} value={p.id}>
+              <AwcTableCell padding="checkbox"><AwcCheckbox aria-label={\`Select \${p.name}\`} /></AwcTableCell>
+              <AwcTableCell head scope="row">{p.name}</AwcTableCell>
+              <AwcTableCell>{p.role}</AwcTableCell>
+              <AwcTableCell>{p.team}</AwcTableCell>
+              <AwcTableCell numeric>{money(p.salary)}</AwcTableCell>
+            </AwcTableRow>
           ))}
-        </MdTableBody>
+        </AwcTableBody>
         <div slot="empty" style={{ padding: 32, textAlign: 'center' }}>No employees match that filter.</div>
-      </MdTable>
+      </AwcTable>
 
-      <MdTablePagination
+      <AwcTablePagination
         slot="bottom"
         count={sorted.length}
         page={page}
@@ -3472,7 +3472,7 @@ export function EmployeeGrid() {
         onMdPageChange={(e) => setPage(e.detail.page)}
         onMdRowsPerPageChange={(e) => { setPerPage(e.detail.rowsPerPage); setPage(0); }}
       />
-    </MdTableContainer>
+    </AwcTableContainer>
   );
 }`}
   angular={`// employee-grid.component.ts
@@ -3936,8 +3936,8 @@ will actually wire — `mdSortChange` and `mdSelectionChange` — arrive:
 </script>`}
   react={`import { useMemo, useRef, useState } from 'react';
 import {
-  MdCheckbox, MdTable, MdTableBody, MdTableCell, MdTableContainer,
-  MdTableHead, MdTableRow, MdTableSortLabel,
+  AwcCheckbox, AwcTable, AwcTableBody, AwcTableCell, AwcTableContainer,
+  AwcTableHead, AwcTableRow, AwcTableSortLabel,
 } from '@awc-ui/react';
 
 const INVOICES = [
@@ -3968,8 +3968,8 @@ export function InvoiceEvents() {
 
   return (
     <>
-      <MdTableContainer variant="outlined">
-        <MdTable
+      <AwcTableContainer variant="outlined">
+        <AwcTable
           ref={tableRef}
           columnTemplate="auto 2fr 1fr"
           selection="multiple"
@@ -3983,26 +3983,26 @@ export function InvoiceEvents() {
             push(\`mdSelectionChange   count=\${e.detail.count}/\${e.detail.total}   values=[\${e.detail.values.join(', ')}]\`)
           }
         >
-          <MdTableHead>
-            <MdTableRow rowgroup="head">
-              <MdTableCell head padding="checkbox">
-                <MdCheckbox aria-label="Select all rows" onMdChange={() => tableRef.current?.toggleSelectAll()} />
-              </MdTableCell>
-              <MdTableCell head scope="col"><MdTableSortLabel column="client">Client</MdTableSortLabel></MdTableCell>
-              <MdTableCell head scope="col" numeric><MdTableSortLabel column="amount">Amount</MdTableSortLabel></MdTableCell>
-            </MdTableRow>
-          </MdTableHead>
-          <MdTableBody>
+          <AwcTableHead>
+            <AwcTableRow rowgroup="head">
+              <AwcTableCell head padding="checkbox">
+                <AwcCheckbox aria-label="Select all rows" onMdChange={() => tableRef.current?.toggleSelectAll()} />
+              </AwcTableCell>
+              <AwcTableCell head scope="col"><AwcTableSortLabel column="client">Client</AwcTableSortLabel></AwcTableCell>
+              <AwcTableCell head scope="col" numeric><AwcTableSortLabel column="amount">Amount</AwcTableSortLabel></AwcTableCell>
+            </AwcTableRow>
+          </AwcTableHead>
+          <AwcTableBody>
             {rows.map((row) => (
-              <MdTableRow key={row.id} value={row.id}>
-                <MdTableCell padding="checkbox"><MdCheckbox aria-label={\`Select \${row.client}\`} /></MdTableCell>
-                <MdTableCell head scope="row">{row.client}</MdTableCell>
-                <MdTableCell numeric>{money(row.amount)}</MdTableCell>
-              </MdTableRow>
+              <AwcTableRow key={row.id} value={row.id}>
+                <AwcTableCell padding="checkbox"><AwcCheckbox aria-label={\`Select \${row.client}\`} /></AwcTableCell>
+                <AwcTableCell head scope="row">{row.client}</AwcTableCell>
+                <AwcTableCell numeric>{money(row.amount)}</AwcTableCell>
+              </AwcTableRow>
             ))}
-          </MdTableBody>
-        </MdTable>
-      </MdTableContainer>
+          </AwcTableBody>
+        </AwcTable>
+      </AwcTableContainer>
       <pre role="status">{log.join('\\n')}</pre>
     </>
   );
@@ -4547,7 +4547,7 @@ The [localization story](/storybook/?path=/story/data-display-table--localizatio
   renderPage();`}
   react={`import { useState } from 'react';
 import {
-  MdTable, MdTableBody, MdTableCell, MdTableContainer, MdTableHead, MdTablePagination, MdTableRow,
+  AwcTable, AwcTableBody, AwcTableCell, AwcTableContainer, AwcTableHead, AwcTablePagination, AwcTableRow,
 } from '@awc-ui/react';
 
 const LOCALE = 'de-DE';
@@ -4574,28 +4574,28 @@ export function LocalizedInvoices() {
   const pageRows = INVOICES.slice(page * perPage, (page + 1) * perPage);
 
   return (
-    <MdTableContainer variant="outlined">
-      <MdTable columnTemplate="2fr 1fr 1fr" label={T.headline} rowCount={INVOICES.length} rowOffset={page * perPage}>
-        <MdTableHead>
-          <MdTableRow rowgroup="head">
-            <MdTableCell head scope="col">{T.client}</MdTableCell>
-            <MdTableCell head scope="col" numeric>{T.amount}</MdTableCell>
-            <MdTableCell head scope="col">{T.status}</MdTableCell>
-          </MdTableRow>
-        </MdTableHead>
-        <MdTableBody>
+    <AwcTableContainer variant="outlined">
+      <AwcTable columnTemplate="2fr 1fr 1fr" label={T.headline} rowCount={INVOICES.length} rowOffset={page * perPage}>
+        <AwcTableHead>
+          <AwcTableRow rowgroup="head">
+            <AwcTableCell head scope="col">{T.client}</AwcTableCell>
+            <AwcTableCell head scope="col" numeric>{T.amount}</AwcTableCell>
+            <AwcTableCell head scope="col">{T.status}</AwcTableCell>
+          </AwcTableRow>
+        </AwcTableHead>
+        <AwcTableBody>
           {pageRows.map((row) => (
-            <MdTableRow key={row.id} value={row.id}>
-              <MdTableCell head scope="row">{row.client}</MdTableCell>
+            <AwcTableRow key={row.id} value={row.id}>
+              <AwcTableCell head scope="row">{row.client}</AwcTableCell>
               {/* Intl formats the number; the component never assumes a locale. */}
-              <MdTableCell numeric>{money(row.amount)}</MdTableCell>
-              <MdTableCell>{row.status}</MdTableCell>
-            </MdTableRow>
+              <AwcTableCell numeric>{money(row.amount)}</AwcTableCell>
+              <AwcTableCell>{row.status}</AwcTableCell>
+            </AwcTableRow>
           ))}
-        </MdTableBody>
-      </MdTable>
+        </AwcTableBody>
+      </AwcTable>
 
-      <MdTablePagination
+      <AwcTablePagination
         slot="bottom"
         count={INVOICES.length}
         page={page}
@@ -4605,7 +4605,7 @@ export function LocalizedInvoices() {
         onMdPageChange={(e) => setPage(e.detail.page)}
         onMdRowsPerPageChange={(e) => { setPerPage(e.detail.rowsPerPage); setPage(0); }}
       />
-    </MdTableContainer>
+    </AwcTableContainer>
   );
 }`}
   angular={`// localized-invoices.component.ts

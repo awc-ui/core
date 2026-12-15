@@ -18,7 +18,7 @@ export interface UseOverlayOptions {
 
 /**
  * Open a conditionally mounted Core overlay and retain it through its exit.
- * Spread the returned event handler onto MdDialog, MdSideSheet, or MdMenu.
+ * Spread the returned event handler onto AwcDialog, AwcSideSheet, or AwcMenu.
  * Persistent anchor-managed FAB menus should manage their own open lifecycle.
  */
 export function useOverlay<T extends AwcOverlayElement>(ref: RefObject<T | null>, options: UseOverlayOptions = {}) {

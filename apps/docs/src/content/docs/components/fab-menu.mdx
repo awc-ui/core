@@ -324,23 +324,23 @@ watch the full open → click → close sequence, including the `null` detail:
     create(e.target.label);
   });
 </script>`}
-  react={`import { MdFab, MdFabMenu, MdFabMenuItem } from '@awc-ui/react';
+  react={`import { AwcFab, AwcFabMenu, AwcFabMenuItem } from '@awc-ui/react';
 
 export function CreateMenu() {
   // The menu closes itself after an item press — no ref, no close() call.
   return (
     <>
-      <MdFab id="fab" icon="add" aria-label="Create" />
-      <MdFabMenu
+      <AwcFab id="fab" icon="add" aria-label="Create" />
+      <AwcFabMenu
         anchor="fab"
         placement="up"
         menuLabel="Create"
         onMdOpen={() => console.log('opened')}
         onMdClose={() => console.log('closed')}
       >
-        <MdFabMenuItem icon="edit" label="New note" onMdClick={() => create('New note')} />
-        <MdFabMenuItem icon="photo" label="Upload photo" onMdClick={() => create('Upload photo')} />
-      </MdFabMenu>
+        <AwcFabMenuItem icon="edit" label="New note" onMdClick={() => create('New note')} />
+        <AwcFabMenuItem icon="photo" label="Upload photo" onMdClick={() => create('Upload photo')} />
+      </AwcFabMenu>
     </>
   );
 }`}

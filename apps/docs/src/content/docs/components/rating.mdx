@@ -213,7 +213,7 @@ Reading it back out is plain `FormData` — there is no wrapper API to learn:
     console.log(Object.fromEntries(data));   // { satisfaction: '4' }
   });
 </script>`}
-  react={`import { MdRating, MdButton } from '@awc-ui/react';
+  react={`import { AwcRating, AwcButton } from '@awc-ui/react';
 
 export function FeedbackForm() {
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -224,10 +224,10 @@ export function FeedbackForm() {
 
   return (
     <form onSubmit={onSubmit}>
-      <MdRating name="satisfaction" value={4} showValueLabel ratingLabel="Satisfaction" />
+      <AwcRating name="satisfaction" value={4} showValueLabel ratingLabel="Satisfaction" />
 
-      <MdButton variant="filled" type="submit">Send feedback</MdButton>
-      <MdButton variant="text" type="reset">Reset</MdButton>
+      <AwcButton variant="filled" type="submit">Send feedback</AwcButton>
+      <AwcButton variant="text" type="reset">Reset</AwcButton>
     </form>
   );
 }`}
@@ -254,7 +254,7 @@ export class FeedbackFormComponent {
   }
 }`}
   vue={`<script setup lang="ts">
-import { MdRating, MdButton } from '@awc-ui/vue';
+import { AwcRating, AwcButton } from '@awc-ui/vue';
 
 function onSubmit(e: Event) {
   e.preventDefault();
@@ -265,10 +265,10 @@ function onSubmit(e: Event) {
 
 <template>
   <form @submit="onSubmit">
-    <MdRating name="satisfaction" :value="4" :showValueLabel="true" ratingLabel="Satisfaction" />
+    <AwcRating name="satisfaction" :value="4" :showValueLabel="true" ratingLabel="Satisfaction" />
 
-    <MdButton variant="filled" type="submit">Send feedback</MdButton>
-    <MdButton variant="text" type="reset">Reset</MdButton>
+    <AwcButton variant="filled" type="submit">Send feedback</AwcButton>
+    <AwcButton variant="text" type="reset">Reset</AwcButton>
   </form>
 </template>`}
   svelte={`<script lang="ts">
@@ -317,18 +317,18 @@ it in JS.
   // Function prop — no get-label attribute exists, so set it in JS.
   rating.getLabel = (v) => v + ' out of ' + rating.max + ' stars';
 </script>`}
-  react={`import { MdRating } from '@awc-ui/react';
+  react={`import { AwcRating } from '@awc-ui/react';
 
 // Plain function — the wrapper assigns it as a property, so it goes through
 // like any other prop. No ref, no effect.
 const labelFor = (v: number) => v + ' out of 5 stars';
 
 export function ProductRating() {
-  return <MdRating getLabel={labelFor} value={3} ratingLabel="Rate this product" />;
+  return <AwcRating getLabel={labelFor} value={3} ratingLabel="Rate this product" />;
 }`}
   angular={`import { Component } from '@angular/core';
 // Requires AwcUiModule from '@awc-ui/angular' in the owning NgModule — its
-// MdRating proxy declares getLabel as an input, so it binds like any other.
+// AwcRating proxy declares getLabel as an input, so it binds like any other.
 
 @Component({
   selector: 'app-product-rating',
@@ -340,13 +340,13 @@ export class ProductRatingComponent {
   labelFor = (v: number) => v + ' out of 5 stars';
 }`}
   vue={`<script setup lang="ts">
-import { MdRating } from '@awc-ui/vue';
+import { AwcRating } from '@awc-ui/vue';
 
 const labelFor = (v: number) => v + ' out of 5 stars';
 </script>
 
 <template>
-  <MdRating :getLabel="labelFor" :value="3" ratingLabel="Rate this product" />
+  <AwcRating :getLabel="labelFor" :value="3" ratingLabel="Rate this product" />
 </template>`}
   svelte={`<script lang="ts">
   const labelFor = (v: number) => v + ' out of 5 stars';
@@ -422,7 +422,7 @@ ancestor catches every rating. Sweep the pointer across the stars, then click:
   r.addEventListener('mdChange', (e) => submitScore(e.detail));
   r.addEventListener('mdHover', (e) => preview(e.detail));   // null on leave
 </script>`}
-  react={`import { MdRating } from '@awc-ui/react';
+  react={`import { AwcRating } from '@awc-ui/react';
 
 const labelFor = (v: number) => v + ' out of 5 stars';
 
@@ -430,7 +430,7 @@ export function ProductRating() {
   // getLabel is a FUNCTION prop; the wrapper assigns it as a property, so it
   // goes through as a prop like any other. No ref, no effect.
   return (
-    <MdRating
+    <AwcRating
       getLabel={labelFor}
       precision={0.5}
       showValueLabel
@@ -443,7 +443,7 @@ export function ProductRating() {
 }`}
   angular={`import { Component } from '@angular/core';
 // Requires AwcUiModule from '@awc-ui/angular' in the owning NgModule — its
-// MdRating proxy declares getLabel as an input, so it binds like any other.
+// AwcRating proxy declares getLabel as an input, so it binds like any other.
 
 @Component({
   selector: 'app-product-rating',
@@ -466,7 +466,7 @@ export class ProductRatingComponent {
   onHover(e: CustomEvent<number | null>) { preview(e.detail); }
 }`}
   vue={`<script setup lang="ts">
-import { MdRating } from '@awc-ui/vue';
+import { AwcRating } from '@awc-ui/vue';
 
 const labelFor = (v: number) => v + ' out of 5 stars';
 
@@ -475,7 +475,7 @@ function onHover(e: CustomEvent<number | null>) { preview(e.detail); }
 </script>
 
 <template>
-  <MdRating
+  <AwcRating
     :getLabel="labelFor"
     :precision="0.5"
     :showValueLabel="true"

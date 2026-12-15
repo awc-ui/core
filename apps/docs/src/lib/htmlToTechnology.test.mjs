@@ -31,7 +31,8 @@ test('script extraction follows HTML closing-tag syntax and quoted attributes', 
     );
     assert.ok(react.includes("console.log('setup');"), react);
     assert.ok(react.includes('useEffect(() => {'), react);
-    assert.ok(react.includes('<MdButton>Launch</MdButton>'), react);
+    assert.ok(react.includes("import { AwcButton } from '@awc-ui/react';"), react);
+    assert.ok(react.includes('<AwcButton>Launch</AwcButton>'), react);
     const markup = react.slice(react.indexOf('return ('));
     assert.ok(!markup.includes('console.log'), markup);
     assert.ok(!markup.toLowerCase().includes('<script'), markup);

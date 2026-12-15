@@ -474,18 +474,18 @@ itself four seconds later:
   tip.open = true;
   setTimeout(() => { tip.open = false; }, 4000);
 </script>`}
-  react={`import { MdTooltip, MdButton } from '@awc-ui/react';
+  react={`import { AwcTooltip, AwcButton } from '@awc-ui/react';
 
 export function ExportButton({ open }: { open: boolean }) {
   return (
-    <MdTooltip
+    <AwcTooltip
       variant="rich"
       subhead="Scheduled exports"
       text="Pick a cadence and we will mail this report to your team."
       open={open}
     >
-      <MdButton variant="outlined">Export</MdButton>
-    </MdTooltip>
+      <AwcButton variant="outlined">Export</AwcButton>
+    </AwcTooltip>
   );
 }`}
   angular={`import { Component, Input } from '@angular/core';
@@ -553,7 +553,7 @@ the same way in every stack:
     setTimeout(() => tip.hide(), 4000);
   }
 </script>`}
-  react={`import { MdTooltip, MdButton } from '@awc-ui/react';
+  react={`import { AwcTooltip, AwcButton } from '@awc-ui/react';
 import { useState, useEffect } from 'react';
 
 export function ExportButton() {
@@ -567,14 +567,14 @@ export function ExportButton() {
   }, []);
 
   return (
-    <MdTooltip
+    <AwcTooltip
       variant="rich"
       subhead="Scheduled exports"
       text="Pick a cadence and we will mail this report to your team."
       open={open}
     >
-      <MdButton variant="outlined">Export</MdButton>
-    </MdTooltip>
+      <AwcButton variant="outlined">Export</AwcButton>
+    </AwcTooltip>
   );
 }`}
   angular={`import { Component, OnInit } from '@angular/core';
@@ -722,17 +722,17 @@ delegated listener on the wrapper is wired too, and never fires:
   tip.addEventListener('mdOpen', () => analytics.track('tooltip_shown'));
   tip.addEventListener('mdClose', () => analytics.track('tooltip_hidden'));
 </script>`}
-  react={`import { MdTooltip, MdIconButton } from '@awc-ui/react';
+  react={`import { AwcTooltip, AwcIconButton } from '@awc-ui/react';
 
 export function DownloadButton() {
   return (
-    <MdTooltip
+    <AwcTooltip
       text="Download report"
       onMdOpen={() => analytics.track('tooltip_shown')}
       onMdClose={() => analytics.track('tooltip_hidden')}
     >
-      <MdIconButton icon="download" aria-label="Download report" />
-    </MdTooltip>
+      <AwcIconButton icon="download" aria-label="Download report" />
+    </AwcTooltip>
   );
 }`}
   angular={`import { Component } from '@angular/core';

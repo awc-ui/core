@@ -681,21 +681,21 @@ direction on its own when it would leave the viewport:
     });
   </script>`}
     react={`import { useRef } from 'react';
-  import { MdIconButton, MdMenu, MdMenuItem } from '@awc-ui/react';
+  import { AwcIconButton, AwcMenu, AwcMenuItem } from '@awc-ui/react';
 
   export function OverflowMenu() {
     const menu = useRef<HTMLAwcMenuElement>(null);
 
     return (
       <>
-        <MdIconButton
+        <AwcIconButton
           id="more"
           icon="more_vert"
           aria-label="More actions"
           onMdClick={() => menu.current?.show()}
         />
 
-        <MdMenu
+        <AwcMenu
           ref={menu}
           anchor="more"
           placement="bottom-end"
@@ -704,9 +704,9 @@ direction on its own when it would leave the viewport:
             trackOpen();
           }}
         >
-          <MdMenuItem headline="Rename" />
-          <MdMenuItem headline="Delete" />
-        </MdMenu>
+          <AwcMenuItem headline="Rename" />
+          <AwcMenuItem headline="Delete" />
+        </AwcMenu>
       </>
     );
   }`}

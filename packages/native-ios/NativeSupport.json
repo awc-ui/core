@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "renderer": "SwiftUI + Canvas; no WebView",
   "verification": {
-    "swiftLibrary": "AWCUI 2.0.0 targets iOS 17 and macOS 14 or later.",
+    "swiftLibrary": "AWCUI 2.1.0 targets iOS 17 and macOS 14 or later.",
     "playground": "The macOS SwiftUI snapshot renderer compiled and linked against this package. The renderer is separate from the library.",
     "behaviorParity": "partial: see per-component unsupported properties, events, methods and slots",
     "offscreenSnapshots": "All 84 components rendered in light and dark mode on macOS. These 168 snapshot checks cover visible output. They do not verify iOS device rendering or interactions."

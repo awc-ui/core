@@ -277,9 +277,9 @@ committed only when the snackbar closes without it.
   `}
   react={`import { useMemo, useRef, useState } from 'react';
 import {
-  MdAvatar, MdButton, MdList, MdListItem, MdMenu, MdMenuItem,
-  MdNavigationRail, MdNavigationRailTab, MdSearch, MdSideSheet,
-  MdSnackbar, MdSplitButton, MdStatusDot,
+  AwcAvatar, AwcButton, AwcList, AwcListItem, AwcMenu, AwcMenuItem,
+  AwcNavigationRail, AwcNavigationRailTab, AwcSearch, AwcSideSheet,
+  AwcSnackbar, AwcSplitButton, AwcStatusDot,
 } from '@awc-ui/react';
 
 const FOLDERS = [
@@ -335,73 +335,73 @@ export default function InboxShell() {
 
   return (
     <div style={{ position: 'relative', display: 'flex', blockSize: 540 }}>
-      <MdNavigationRail label="Mailboxes" activeIndex={FOLDERS.findIndex((f) => f.value === folder)}
+      <AwcNavigationRail label="Mailboxes" activeIndex={FOLDERS.findIndex((f) => f.value === folder)}
         onMdTabChange={(e) => { setFolder(e.detail.value); if (e.detail.value !== 'inbox') setOpenId(null); }}>
         {FOLDERS.map((f) => (
-          <MdNavigationRailTab key={f.value} icon={f.icon} label={f.label} value={f.value}
+          <AwcNavigationRailTab key={f.value} icon={f.icon} label={f.label} value={f.value}
             badgeValue={f.value === 'inbox' ? (unread ? String(unread) : '')
               : f.value === 'drafts' ? String(drafts) : ''} />
         ))}
-      </MdNavigationRail>
+      </AwcNavigationRail>
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-        <MdSearch ref={searchRef} layout="docked" trigger="bar" fullWidth debounce={200}
+        <AwcSearch ref={searchRef} layout="docked" trigger="bar" fullWidth debounce={200}
           placeholder="Search mail" inputAriaLabel="Search mail"
           onMdSearch={(e) => setQuery(e.detail.value)} onMdClose={() => setQuery('')}>
-          <MdList slot="results" label="Search results">
+          <AwcList slot="results" label="Search results">
             {hits.map((m) => (
-              <MdListItem key={m.id} type="button" leadingIcon="mail" headline={m.subject}
+              <AwcListItem key={m.id} type="button" leadingIcon="mail" headline={m.subject}
                 supportingText={m.sender}
                 onMdClick={() => { searchRef.current.close(); openMessage(m.id); }} />
             ))}
-          </MdList>
-        </MdSearch>
+          </AwcList>
+        </AwcSearch>
 
         {folder === 'inbox' ? (
-          <MdList selectionMode="single-select" label="Inbox conversations"
+          <AwcList selectionMode="single-select" label="Inbox conversations"
             style={{ flex: 1, overflowY: 'auto' }}
             onMdSelect={(e) => openMessage(visible[e.detail.index].id)}>
             {visible.map((m) => (
-              <MdListItem key={m.id} leadingAvatarName={m.sender} headline={m.sender}
+              <AwcListItem key={m.id} leadingAvatarName={m.sender} headline={m.sender}
                 supportingText={m.subject} lines={2} selected={m.id === openId}>
                 <span slot="trailing" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                   {m.clock}
                   {m.unread && (
-                    <MdStatusDot inline label="Unread"
+                    <AwcStatusDot inline label="Unread"
                       style={{ '--md-status-dot-color': 'var(--md-sys-color-primary)' }} />
                   )}
                 </span>
-              </MdListItem>
+              </AwcListItem>
             ))}
-          </MdList>
+          </AwcList>
         ) : (
           <p style={{ margin: 'auto' }}>{FOLDERS.find((f) => f.value === folder).label} is empty in this demo.</p>
         )}
       </div>
 
-      <MdSideSheet variant="standard" side="end" topDivider bottomDivider
+      <AwcSideSheet variant="standard" side="end" topDivider bottomDivider
         open={openMsg !== null} headline={openMsg ? openMsg.subject : ''}>
         {openMsg && (
           <div style={{ display: 'grid', gap: 12 }}>
-            <MdAvatar name={openMsg.sender} />
+            <AwcAvatar name={openMsg.sender} />
             <span>{openMsg.sender} · {openMsg.time}</span>
             <p style={{ margin: 0 }}>{openMsg.body}</p>
           </div>
         )}
-        <MdSplitButton slot="actions" id="reply-split" icon="reply" label="Reply"
+        <AwcSplitButton slot="actions" id="reply-split" icon="reply" label="Reply"
           menuLabel="More reply options" controls="reply-menu" trailingChecked={menuOpen}
           onMdLeadingClick={() => draftToast('Reply')}
           onMdTrailingClick={(e) => setMenuOpen(e.detail.checked)} />
-        <MdButton slot="actions" variant="text" onMdClick={archive}>Archive</MdButton>
-      </MdSideSheet>
+        <AwcButton slot="actions" variant="text" onMdClick={archive}>Archive</AwcButton>
+      </AwcSideSheet>
 
-      <MdMenu id="reply-menu" anchor="reply-split" placement="top-end"
+      <AwcMenu id="reply-menu" anchor="reply-split" placement="top-end"
         open={menuOpen} onMdClose={() => setMenuOpen(false)}>
-        <MdMenuItem headline="Reply all" onMdClick={() => draftToast('Reply all')} />
-        <MdMenuItem headline="Forward" onMdClick={() => draftToast('Forward')} />
-      </MdMenu>
+        <AwcMenuItem headline="Reply all" onMdClick={() => draftToast('Reply all')} />
+        <AwcMenuItem headline="Forward" onMdClick={() => draftToast('Forward')} />
+      </AwcMenu>
 
-      <MdSnackbar ref={barRef} message={toast.message} action={toast.action}
+      <AwcSnackbar ref={barRef} message={toast.message} action={toast.action}
         onMdAction={() => barRef.current.hide('action')}
         onMdClose={(e) => settle(e.detail.reason)} />
     </div>
@@ -409,9 +409,9 @@ export default function InboxShell() {
 }`}
   angular={`import { Component, ViewChild } from '@angular/core';
 import {
-  MdAvatar, MdButton, MdList, MdListItem, MdMenu, MdMenuItem,
-  MdNavigationRail, MdNavigationRailTab, MdSearch, MdSideSheet,
-  MdSnackbar, MdSplitButton, MdStatusDot,
+  AwcAvatar, AwcButton, AwcList, AwcListItem, AwcMenu, AwcMenuItem,
+  AwcNavigationRail, AwcNavigationRailTab, AwcSearch, AwcSideSheet,
+  AwcSnackbar, AwcSplitButton, AwcStatusDot,
 } from '@awc-ui/angular';
 
 interface Message {
@@ -423,9 +423,9 @@ interface Message {
   selector: 'inbox-shell',
   standalone: true,
   imports: [
-    MdAvatar, MdButton, MdList, MdListItem, MdMenu, MdMenuItem,
-    MdNavigationRail, MdNavigationRailTab, MdSearch, MdSideSheet,
-    MdSnackbar, MdSplitButton, MdStatusDot,
+    AwcAvatar, AwcButton, AwcList, AwcListItem, AwcMenu, AwcMenuItem,
+    AwcNavigationRail, AwcNavigationRailTab, AwcSearch, AwcSideSheet,
+    AwcSnackbar, AwcSplitButton, AwcStatusDot,
   ],
   // The proxies bind camelCase inputs and re-emit the component events;
   // #search and #bar expose close() / show() / hide() for the imperative moments.
@@ -484,8 +484,8 @@ interface Message {
     '</div>',
 })
 export class InboxShellComponent {
-  @ViewChild('search') search!: MdSearch;
-  @ViewChild('bar') bar!: MdSnackbar;
+  @ViewChild('search') search!: AwcSearch;
+  @ViewChild('bar') bar!: AwcSnackbar;
 
   folders = [
     { value: 'inbox', icon: 'inbox', label: 'Inbox' },
@@ -548,9 +548,9 @@ export class InboxShellComponent {
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
-  MdAvatar, MdButton, MdList, MdListItem, MdMenu, MdMenuItem,
-  MdNavigationRail, MdNavigationRailTab, MdSearch, MdSideSheet,
-  MdSnackbar, MdSplitButton, MdStatusDot,
+  AwcAvatar, AwcButton, AwcList, AwcListItem, AwcMenu, AwcMenuItem,
+  AwcNavigationRail, AwcNavigationRailTab, AwcSearch, AwcSideSheet,
+  AwcSnackbar, AwcSplitButton, AwcStatusDot,
 } from '@awc-ui/vue';
 
 const folders = [
@@ -605,56 +605,56 @@ function draftToast(kind: string) { drafts.value += 1; showToast(kind + ' draft 
 
 <template>
   <div style="position: relative; display: flex; block-size: clamp(540px, 78vh, 820px);">
-    <MdNavigationRail label="Mailboxes" :active-index="folderIndex"
+    <AwcNavigationRail label="Mailboxes" :active-index="folderIndex"
       @md-tab-change="setFolder($event.detail.value)">
-      <MdNavigationRailTab v-for="f in folders" :key="f.value" :icon="f.icon"
+      <AwcNavigationRailTab v-for="f in folders" :key="f.value" :icon="f.icon"
         :label="f.label" :value="f.value" :badge-value="badgeFor(f.value)" />
-    </MdNavigationRail>
+    </AwcNavigationRail>
 
     <div style="flex: 1; display: flex; flex-direction: column;">
-      <MdSearch ref="search" layout="docked" trigger="bar" full-width :debounce="200"
+      <AwcSearch ref="search" layout="docked" trigger="bar" full-width :debounce="200"
         placeholder="Search mail" input-aria-label="Search mail"
         @md-search="query = $event.detail.value" @md-close="query = ''">
-        <MdList slot="results" label="Search results">
-          <MdListItem v-for="m in hits" :key="m.id" type="button" leading-icon="mail"
+        <AwcList slot="results" label="Search results">
+          <AwcListItem v-for="m in hits" :key="m.id" type="button" leading-icon="mail"
             :headline="m.subject" :supporting-text="m.sender" @md-click="pickHit(m.id)" />
-        </MdList>
-      </MdSearch>
+        </AwcList>
+      </AwcSearch>
 
-      <MdList v-if="folder === 'inbox'" selection-mode="single-select" label="Inbox conversations"
+      <AwcList v-if="folder === 'inbox'" selection-mode="single-select" label="Inbox conversations"
         style="flex: 1; overflow-y: auto;" @md-select="openMessage(visible[$event.detail.index].id)">
-        <MdListItem v-for="m in visible" :key="m.id" :leading-avatar-name="m.sender"
+        <AwcListItem v-for="m in visible" :key="m.id" :leading-avatar-name="m.sender"
           :headline="m.sender" :supporting-text="m.subject" lines="2" :selected="m.id === openId">
           <span slot="trailing" style="display: flex; align-items: center; gap: 8px;">
             {{ m.clock }}
-            <MdStatusDot v-if="m.unread" inline label="Unread"
+            <AwcStatusDot v-if="m.unread" inline label="Unread"
               style="--md-status-dot-color: var(--md-sys-color-primary);" />
           </span>
-        </MdListItem>
-      </MdList>
+        </AwcListItem>
+      </AwcList>
       <p v-else style="margin: auto;">{{ folders[folderIndex].label }} is empty in this demo.</p>
     </div>
 
-    <MdSideSheet variant="standard" side="end" top-divider bottom-divider
+    <AwcSideSheet variant="standard" side="end" top-divider bottom-divider
       :open="openMsg !== null" :headline="openMsg ? openMsg.subject : ''">
       <div v-if="openMsg" style="display: grid; gap: 12px;">
-        <MdAvatar :name="openMsg.sender" />
+        <AwcAvatar :name="openMsg.sender" />
         <span>{{ openMsg.sender }} · {{ openMsg.time }}</span>
         <p style="margin: 0;">{{ openMsg.body }}</p>
       </div>
-      <MdSplitButton slot="actions" id="reply-split" icon="reply" label="Reply"
+      <AwcSplitButton slot="actions" id="reply-split" icon="reply" label="Reply"
         menu-label="More reply options" controls="reply-menu" :trailing-checked="menuOpen"
         @md-leading-click="draftToast('Reply')" @md-trailing-click="menuOpen = $event.detail.checked" />
-      <MdButton slot="actions" variant="text" @md-click="archive">Archive</MdButton>
-    </MdSideSheet>
+      <AwcButton slot="actions" variant="text" @md-click="archive">Archive</AwcButton>
+    </AwcSideSheet>
 
-    <MdMenu id="reply-menu" anchor="reply-split" placement="top-end"
+    <AwcMenu id="reply-menu" anchor="reply-split" placement="top-end"
       :open="menuOpen" @md-close="menuOpen = false">
-      <MdMenuItem headline="Reply all" @md-click="draftToast('Reply all')" />
-      <MdMenuItem headline="Forward" @md-click="draftToast('Forward')" />
-    </MdMenu>
+      <AwcMenuItem headline="Reply all" @md-click="draftToast('Reply all')" />
+      <AwcMenuItem headline="Forward" @md-click="draftToast('Forward')" />
+    </AwcMenu>
 
-    <MdSnackbar ref="bar" :message="toast.message" :action="toast.action"
+    <AwcSnackbar ref="bar" :message="toast.message" :action="toast.action"
       @md-action="bar.$el.hide('action')" @md-close="settle($event.detail.reason)" />
   </div>
 </template>`}

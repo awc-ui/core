@@ -21,15 +21,19 @@
 Angular, Vue, Svelte, or plain HTML, with SSR for Next.js, Nuxt, SvelteKit,
 Astro, and Angular.
 
-## Upgrading to 2.0
+## Web Component tags and framework imports
 
 The 56 components and their nested elements use 84 `awc-*` tags. For example,
 use `<awc-button>` in markup, `document.querySelector('awc-button')` in scripts,
 and `@awc-ui/core/components/awc-button` for direct imports. Update them in
 the same deployment. Core 2.0 registers no legacy aliases.
 
-The [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/) lists every tag. Keep event names such as `mdChange`,
-CSS tokens such as `--md-sys-color-primary` and the existing framework wrapper names.
+Starting with 2.1, import `AwcButton` from `@awc-ui/react`, `@awc-ui/react/server`,
+`@awc-ui/angular` or `@awc-ui/vue`. React and Vue use `<AwcButton>`. Angular
+templates and Svelte use `<awc-button>`. Event names such as `mdChange` and
+CSS tokens such as `--md-sys-color-primary` stay the same.
+
+The [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/) lists every tag and shows how to update imports.
 
 ## For AI assistants
 

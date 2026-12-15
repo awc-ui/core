@@ -487,7 +487,7 @@ value into `FormData` across the shadow boundary — no hidden `<input>` needed.
     console.log(Object.fromEntries(data));   // { country: 'fr' }
   });
 </script>`}
-  react={`import { MdSelect, MdSelectOption, MdButton } from '@awc-ui/react';
+  react={`import { AwcSelect, AwcSelectOption, AwcButton } from '@awc-ui/react';
 
 export function BillingForm() {
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -498,12 +498,12 @@ export function BillingForm() {
 
   return (
     <form onSubmit={onSubmit}>
-      <MdSelect label="Country" name="country" required>
-        <MdSelectOption value="fr">France</MdSelectOption>
-        <MdSelectOption value="de">Germany</MdSelectOption>
-      </MdSelect>
+      <AwcSelect label="Country" name="country" required>
+        <AwcSelectOption value="fr">France</AwcSelectOption>
+        <AwcSelectOption value="de">Germany</AwcSelectOption>
+      </AwcSelect>
 
-      <MdButton variant="filled" type="submit">Save</MdButton>
+      <AwcButton variant="filled" type="submit">Save</AwcButton>
     </form>
   );
 }`}
@@ -623,21 +623,21 @@ this component.
     console.log(e.detail.valid, e.detail.validationMessage);
   });
 </script>`}
-  react={`import { MdSelect, MdSelectOption } from '@awc-ui/react';
+  react={`import { AwcSelect, AwcSelectOption } from '@awc-ui/react';
 
 export function PrioritySelect() {
   return (
-    <MdSelect
+    <AwcSelect
       label="Priority"
       value="med"
       required
       onMdChange={(e) => save(e.detail)}
       onMdValidityChange={(e) => console.log(e.detail.valid)}
     >
-      <MdSelectOption value="low">Low</MdSelectOption>
-      <MdSelectOption value="med">Medium</MdSelectOption>
-      <MdSelectOption value="high">High</MdSelectOption>
-    </MdSelect>
+      <AwcSelectOption value="low">Low</AwcSelectOption>
+      <AwcSelectOption value="med">Medium</AwcSelectOption>
+      <AwcSelectOption value="high">High</AwcSelectOption>
+    </AwcSelect>
   );
 }`}
   angular={`import { Component } from '@angular/core';

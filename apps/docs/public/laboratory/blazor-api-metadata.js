@@ -1,9 +1,9 @@
-// Offline Razor documentation snapshot from the reviewed Blazor 2.0.0 release.
+// Offline Razor documentation snapshot from the reviewed Blazor 2.1.0 release.
 // Sources: apps/test-blazor/server/Components/Playground/PlaygroundCatalog.cs and
 // packages/blazor/src/Awc.Blazor/Components (generated and handwritten declarations).
 // Refresh: python3 scripts/build-blazor-docs.py --source /path/to/reviewed-release/core
 // Catalog SHA-256: 743dba29f9eacea6a590cb3f5fbab0ddf9ce40a380df1ac22d93965f332896f7
-export const blazorDocumentationVersion = "2.0.0";
+export const blazorDocumentationVersion = "2.1.0";
 export const blazorComponents = {
   "awc-text-field": {
     "name": "MdTextField",

@@ -103,7 +103,7 @@ import { defineCustomElement as defineAwcTransferList } from '@awc-ui/core/dist/
   inputs: ['bringToFront', 'defaultExpanded', 'density', 'elevation', 'exclusive', 'floating', 'headingLevel', 'initialX', 'initialY', 'keepOneExpanded', 'region', 'regionThreshold', 'reorderable', 'transition', 'value', 'variant'],
   standalone: true
 })
-export class MdAccordion {
+export class AwcAccordion {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -116,7 +116,7 @@ export class MdAccordion {
 
 import type { MdAccordionDragDetail as IAwcAccordionMdAccordionDragDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdAccordion extends Components.AwcAccordion {
+export declare interface AwcAccordion extends Components.AwcAccordion {
   /**
    * Emitted when an item expands or collapses. Detail carries the
 full set of expanded indices.
@@ -157,7 +157,7 @@ index 0 to index 2 yields `order: [1, 2, 0]`.
   inputs: ['collapsible', 'contentMaxHeight', 'density', 'disabled', 'expanded', 'headingLevel', 'headline', 'icon', 'regionRole', 'supportingText', 'value'],
   standalone: true
 })
-export class MdAccordionItem {
+export class AwcAccordionItem {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -168,7 +168,7 @@ export class MdAccordionItem {
 }
 
 
-export declare interface MdAccordionItem extends Components.AwcAccordionItem {
+export declare interface AwcAccordionItem extends Components.AwcAccordionItem {
   /**
    * Emitted whenever the item toggles. The parent `awc-accordion` uses
 this to coordinate exclusive mode.
@@ -200,7 +200,7 @@ through the shadow.
   inputs: ['density', 'headline', 'leadingIcon', 'leadingIconLabel', 'scrolled', 'searchAriaLabel', 'searchDisabled', 'searchPlaceholder', 'searchValue', 'subtitle', 'titleAlignment', 'variant'],
   standalone: true
 })
-export class MdAppBar {
+export class AwcAppBar {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -211,7 +211,7 @@ export class MdAppBar {
 }
 
 
-export declare interface MdAppBar extends Components.AwcAppBar {
+export declare interface AwcAppBar extends Components.AwcAppBar {
   /**
    * Emitted when the prop-based leading icon button is activated.
    */
@@ -243,7 +243,7 @@ the full-screen search view per the MD3 spec.
   inputs: ['animation', 'animationDuration', 'axisTicks', 'connectNulls', 'curve', 'density', 'fillOpacity', 'grid', 'heightProp', 'inverted', 'label', 'labelEmpty', 'labelPlot', 'labelPoint', 'labelZoomEnd', 'labelZoomStart', 'legend', 'lineWidth', 'loading', 'loadingLabel', 'locale', 'markSize', 'noAnimation', 'series', 'seriesLabels', 'showLabels', 'showLine', 'showMarks', 'stack', 'subtitle', 'summary', 'tableLabels', 'titleAlign', 'tooltip', 'tooltipRenderer', 'valueFormatter', 'xAxis', 'yAxis', 'zoom'],
   standalone: true
 })
-export class MdAreaChart {
+export class AwcAreaChart {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -259,7 +259,7 @@ import type { MdChartSeriesData as IAwcAreaChartMdChartSeriesData } from '@awc-u
 import type { MdChartAxisClickDetail as IAwcAreaChartMdChartAxisClickDetail } from '@awc-ui/core/dist/components';
 import type { MdChartHoverDetail as IAwcAreaChartMdChartHoverDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdAreaChart extends Components.AwcAreaChart {
+export declare interface AwcAreaChart extends Components.AwcAreaChart {
 
   mdMarkerClick: EventEmitter<CustomEvent<IAwcAreaChartMdChartClickDetail<IAwcAreaChartMdChartSeriesData>>>;
   /**
@@ -304,7 +304,7 @@ mark, line or area): the nearest x plus every visible series' value there.
   inputs: ['chipPosition', 'clearIcon', 'clearOnBlur', 'clearable', 'density', 'disableCloseOnSelect', 'disabled', 'dropdownIcon', 'error', 'errorText', 'filterMode', 'filterer', 'freeSolo', 'inputValue', 'label', 'limitResults', 'loading', 'loadingText', 'matchTriggerWidth', 'maxHeight', 'maxSelected', 'multiple', 'name', 'noOptionsText', 'noResultsText', 'open', 'options', 'placeholder', 'placement', 'required', 'reserveSupportingSpace', 'rowHeight', 'softDisabled', 'statusTemplate', 'supportingText', 'value', 'valueMissingLabel', 'variant', 'virtualize'],
   standalone: true
 })
-export class MdAutocomplete {
+export class AwcAutocomplete {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -315,7 +315,7 @@ export class MdAutocomplete {
 }
 
 
-export declare interface MdAutocomplete extends Components.AwcAutocomplete {
+export declare interface AwcAutocomplete extends Components.AwcAutocomplete {
   /**
    * Fires whenever the committed selection changes.
    */
@@ -363,7 +363,7 @@ it uncomposed means each component reports only for itself, while
   inputs: ['alt', 'colorFromName', 'crossorigin', 'density', 'initials', 'label', 'loading', 'name', 'shape', 'size', 'src'],
   standalone: true
 })
-export class MdAvatar {
+export class AwcAvatar {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -374,7 +374,7 @@ export class MdAvatar {
 }
 
 
-export declare interface MdAvatar extends Components.AwcAvatar {
+export declare interface AwcAvatar extends Components.AwcAvatar {
   /**
    * Image successfully loaded.
    */
@@ -398,7 +398,7 @@ export declare interface MdAvatar extends Components.AwcAvatar {
   inputs: ['density', 'icon', 'max', 'shape', 'value', 'variant'],
   standalone: true
 })
-export class MdBadge {
+export class AwcBadge {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -408,7 +408,7 @@ export class MdBadge {
 }
 
 
-export declare interface MdBadge extends Components.AwcBadge {}
+export declare interface AwcBadge extends Components.AwcBadge {}
 
 
 @ProxyCmp({
@@ -425,7 +425,7 @@ export declare interface MdBadge extends Components.AwcBadge {}
   inputs: ['animation', 'animationDuration', 'axisTicks', 'barGap', 'barWidth', 'categoryGap', 'chevron', 'clickable', 'cornerRadius', 'density', 'heightProp', 'label', 'labelPlot', 'labelPoint', 'labelZoomEnd', 'labelZoomStart', 'layout', 'legend', 'loading', 'loadingLabel', 'locale', 'noAnimation', 'polar', 'polarHole', 'polarSweep', 'series', 'showLabels', 'showTotals', 'stack', 'subtitle', 'titleAlign', 'tooltip', 'tooltipRenderer', 'valueFormatter', 'xAxis', 'yAxis', 'yAxis2', 'zoom'],
   standalone: true
 })
-export class MdBarChart {
+export class AwcBarChart {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -440,7 +440,7 @@ import type { MdChartClickDetail as IAwcBarChartMdChartClickDetail } from '@awc-
 import type { MdChartSeriesData as IAwcBarChartMdChartSeriesData } from '@awc-ui/core/dist/components';
 import type { MdChartHoverDetail as IAwcBarChartMdChartHoverDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdBarChart extends Components.AwcBarChart {
+export declare interface AwcBarChart extends Components.AwcBarChart {
 
   mdBarClick: EventEmitter<CustomEvent<IAwcBarChartMdChartClickDetail<IAwcBarChartMdChartSeriesData>>>;
 
@@ -470,7 +470,7 @@ export declare interface MdBarChart extends Components.AwcBarChart {
   inputs: ['bottomDivider', 'closeable', 'contentAlign', 'density', 'headline', 'headlineAlign', 'open', 'scrimDismissible', 'scrollShadow', 'sheetAriaLabel', 'showDragHandle', 'topDivider', 'variant'],
   standalone: true
 })
-export class MdBottomSheet {
+export class AwcBottomSheet {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -481,7 +481,7 @@ export class MdBottomSheet {
 }
 
 
-export declare interface MdBottomSheet extends Components.AwcBottomSheet {
+export declare interface AwcBottomSheet extends Components.AwcBottomSheet {
   /**
    * Emits when the sheet opens
    */
@@ -509,7 +509,7 @@ export declare interface MdBottomSheet extends Components.AwcBottomSheet {
   inputs: ['collapsed', 'current', 'density', 'disabled', 'href', 'icon', 'itemIndex', 'itemTotal', 'rel', 'target'],
   standalone: true
 })
-export class MdBreadcrumbItem {
+export class AwcBreadcrumbItem {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -522,7 +522,7 @@ export class MdBreadcrumbItem {
 
 import type { MdBreadcrumbSelectDetail as IAwcBreadcrumbItemMdBreadcrumbSelectDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdBreadcrumbItem extends Components.AwcBreadcrumbItem {
+export declare interface AwcBreadcrumbItem extends Components.AwcBreadcrumbItem {
   /**
    * Fires when the user activates a navigable crumb — i.e. when an item with
 a non-empty `href` (and not marked `current` / `disabled`) is clicked or
@@ -563,7 +563,7 @@ document.querySelector('awc-breadcrumbs')!
   inputs: ['density', 'expandLabel', 'itemsAfterCollapse', 'itemsBeforeCollapse', 'label', 'maxItems', 'separator'],
   standalone: true
 })
-export class MdBreadcrumbs {
+export class AwcBreadcrumbs {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -576,7 +576,7 @@ export class MdBreadcrumbs {
 
 import type { MdBreadcrumbsExpandDetail as IAwcBreadcrumbsMdBreadcrumbsExpandDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdBreadcrumbs extends Components.AwcBreadcrumbs {
+export declare interface AwcBreadcrumbs extends Components.AwcBreadcrumbs {
   /**
    * Fires when the user reveals the full breadcrumb trail by activating
 the overflow ("…") toggle, or when consumers programmatically call
@@ -603,7 +603,7 @@ case) receive it.
   inputs: ['density', 'disabled', 'fullWidth', 'href', 'icon', 'loading', 'mirrorIcon', 'ripple', 'roleOverride', 'selected', 'shape', 'shapeMorph', 'size', 'softDisabled', 'suppressExpandIconFlip', 'target', 'toggle', 'trailingIcon', 'type', 'variant'],
   standalone: true
 })
-export class MdButton {
+export class AwcButton {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -617,7 +617,7 @@ export class MdButton {
 import type { MdButtonClickDetail as IAwcButtonMdButtonClickDetail } from '@awc-ui/core/dist/components';
 import type { MdButtonChangeDetail as IAwcButtonMdButtonChangeDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdButton extends Components.AwcButton {
+export declare interface AwcButton extends Components.AwcButton {
   /**
    * Fires every time the user activates the button (mouse click, touch,
 or `Enter`/`Space` while focused). The event is **cancelable** and
@@ -663,7 +663,7 @@ Bubbles and is composed.
   inputs: ['density', 'fullWidth', 'required', 'selectionMode', 'shape', 'size', 'variant'],
   standalone: true
 })
-export class MdButtonGroup {
+export class AwcButtonGroup {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -676,7 +676,7 @@ export class MdButtonGroup {
 
 import type { MdButtonGroupChangeDetail as IAwcButtonGroupMdButtonGroupChangeDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdButtonGroup extends Components.AwcButtonGroup {
+export declare interface AwcButtonGroup extends Components.AwcButtonGroup {
   /**
    * Fires for each admitted child activation, including when a required
 selection is kept. The detail object describes both the new selection
@@ -712,7 +712,7 @@ group.addEventListener('mdSelectionChange', (e: CustomEvent<MdButtonGroupChangeD
   inputs: ['density', 'disabled', 'dragEnabled', 'fullHeight', 'fullWidth', 'interactive', 'ripple', 'softDisabled', 'variant'],
   standalone: true
 })
-export class MdCard {
+export class AwcCard {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -725,7 +725,7 @@ export class MdCard {
 
 import type { MdCardDragDetail as IAwcCardMdCardDragDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdCard extends Components.AwcCard {
+export declare interface AwcCard extends Components.AwcCard {
   /**
    * Emits when an interactive card is clicked or activated via keyboard
    */
@@ -757,7 +757,7 @@ export declare interface MdCard extends Components.AwcCard {
   inputs: ['color', 'connectNulls', 'curve', 'dash', 'dashAfter', 'data', 'fill', 'hollow', 'label', 'lineWidth', 'markSize', 'overlay', 'pointColors', 'pointSymbols', 'pointWidths', 'range', 'seriesHidden', 'seriesId', 'showMarks', 'stack', 'stroke', 'symbol', 'widthRatio', 'yAxisIndex'],
   standalone: true
 })
-export class MdChartSeries {
+export class AwcChartSeries {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -767,7 +767,7 @@ export class MdChartSeries {
 }
 
 
-export declare interface MdChartSeries extends Components.AwcChartSeries {}
+export declare interface AwcChartSeries extends Components.AwcChartSeries {}
 
 
 @ProxyCmp({
@@ -783,7 +783,7 @@ export declare interface MdChartSeries extends Components.AwcChartSeries {}
   inputs: ['checked', 'density', 'disabled', 'error', 'errorText', 'indeterminate', 'name', 'required', 'softDisabled', 'supportingText', 'value', 'valueMissingLabel'],
   standalone: true
 })
-export class MdCheckbox {
+export class AwcCheckbox {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -794,7 +794,7 @@ export class MdCheckbox {
 }
 
 
-export declare interface MdCheckbox extends Components.AwcCheckbox {
+export declare interface AwcCheckbox extends Components.AwcCheckbox {
   /**
    * Emits when checked or indeterminate state changes
    */
@@ -826,7 +826,7 @@ it uncomposed means each component reports only for itself, while
   inputs: ['appearance', 'color', 'contentAlign', 'density', 'disabled', 'elevated', 'icon', 'label', 'removable', 'selectable', 'selected', 'softDisabled', 'trailingIcon', 'variant'],
   standalone: true
 })
-export class MdChip {
+export class AwcChip {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -837,7 +837,7 @@ export class MdChip {
 }
 
 
-export declare interface MdChip extends Components.AwcChip {
+export declare interface AwcChip extends Components.AwcChip {
   /**
    * Emits when the chip is clicked or activated via keyboard
    */
@@ -873,7 +873,7 @@ list and will re-render with the chip gone).
   inputs: ['alpha', 'ariaLabelProp', 'density', 'disabled', 'dismissOnOutsideClick', 'format', 'locale', 'open', 'presets', 'showHex', 'showInputs', 'value', 'variant'],
   standalone: true
 })
-export class MdColorPicker {
+export class AwcColorPicker {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -884,7 +884,7 @@ export class MdColorPicker {
 }
 
 
-export declare interface MdColorPicker extends Components.AwcColorPicker {
+export declare interface AwcColorPicker extends Components.AwcColorPicker {
   /**
    * Emitted on every change while the user drags / types.
    */
@@ -915,7 +915,7 @@ Enter, or click a preset).
   inputs: ['calendarIcon', 'cancelLabel', 'chooseMonthAndYearLabel', 'chooseMonthLabel', 'chooseMonthYearLabel', 'chooseYearLabel', 'clearLabel', 'clearable', 'closeCalendarLabel', 'commitOnSelect', 'dateSeparator', 'density', 'disabled', 'enterDatesLabel', 'error', 'errorText', 'fieldVariant', 'firstDayOfWeek', 'headline', 'invalidDateLabel', 'isDateDisabled', 'label', 'locale', 'max', 'min', 'name', 'nextMonthLabel', 'nextYearLabel', 'okLabel', 'open', 'openCalendarLabel', 'outsideClickDismissible', 'placeholder', 'previousMonthLabel', 'previousYearLabel', 'required', 'reserveSupportingSpace', 'scrimDismissible', 'selectDateLabel', 'supportingText', 'toggleCalendarLabel', 'toggleTextLabel', 'value', 'valueMissingLabel', 'variant', 'yearGridLabel'],
   standalone: true
 })
-export class MdDatePicker {
+export class AwcDatePicker {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -933,7 +933,7 @@ import type { MdDatePickerMenuOpenDetail as IAwcDatePickerMdDatePickerMenuOpenDe
 import type { MdDatePickerMenuSelectDetail as IAwcDatePickerMdDatePickerMenuSelectDetail } from '@awc-ui/core/dist/components';
 import type { MdDatePickerModeChangeDetail as IAwcDatePickerMdDatePickerModeChangeDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdDatePicker extends Components.AwcDatePicker {
+export declare interface AwcDatePicker extends Components.AwcDatePicker {
   /**
    * Emitted when the user commits a selection.
    */
@@ -1002,7 +1002,7 @@ it uncomposed means each component reports only for itself, while
   inputs: ['cancelLabel', 'closeLabel', 'density', 'divider', 'fullscreen', 'headerDivider', 'headline', 'icon', 'locale', 'okLabel', 'open', 'scrimDismissible'],
   standalone: true
 })
-export class MdDialog {
+export class AwcDialog {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1013,7 +1013,7 @@ export class MdDialog {
 }
 
 
-export declare interface MdDialog extends Components.AwcDialog {
+export declare interface AwcDialog extends Components.AwcDialog {
   /**
    * Emits when the dialog opens
    */
@@ -1041,7 +1041,7 @@ export declare interface MdDialog extends Components.AwcDialog {
   inputs: ['inset', 'insetEnd', 'insetStart', 'vertical'],
   standalone: true
 })
-export class MdDivider {
+export class AwcDivider {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1051,7 +1051,7 @@ export class MdDivider {
 }
 
 
-export declare interface MdDivider extends Components.AwcDivider {}
+export declare interface AwcDivider extends Components.AwcDivider {}
 
 
 @ProxyCmp({
@@ -1067,7 +1067,7 @@ export declare interface MdDivider extends Components.AwcDivider {}
   inputs: ['density', 'disabled', 'extended', 'icon', 'label', 'lowered', 'ripple', 'size', 'softDisabled', 'variant'],
   standalone: true
 })
-export class MdFab {
+export class AwcFab {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1078,7 +1078,7 @@ export class MdFab {
 }
 
 
-export declare interface MdFab extends Components.AwcFab {
+export declare interface AwcFab extends Components.AwcFab {
   /**
    * Fires when the user activates the FAB (mouse click, touch, or
 `Enter`/`Space` while focused). Not emitted when `disabled` or
@@ -1109,7 +1109,7 @@ document.querySelector('awc-fab')!.addEventListener('mdClick', (e) => {
   inputs: ['anchor', 'density', 'menuLabel', 'open', 'placement', 'quick', 'variant'],
   standalone: true
 })
-export class MdFabMenu {
+export class AwcFabMenu {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1120,7 +1120,7 @@ export class MdFabMenu {
 }
 
 
-export declare interface MdFabMenu extends Components.AwcFabMenu {
+export declare interface AwcFabMenu extends Components.AwcFabMenu {
   /**
    * Fires when the menu opens.
    */
@@ -1144,7 +1144,7 @@ export declare interface MdFabMenu extends Components.AwcFabMenu {
   inputs: ['density', 'disabled', 'icon', 'label', 'rovingFocusVisible', 'softDisabled'],
   standalone: true
 })
-export class MdFabMenuItem {
+export class AwcFabMenuItem {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1155,7 +1155,7 @@ export class MdFabMenuItem {
 }
 
 
-export declare interface MdFabMenuItem extends Components.AwcFabMenuItem {
+export declare interface AwcFabMenuItem extends Components.AwcFabMenuItem {
   /**
    * Fires when the item is activated.
    */
@@ -1175,7 +1175,7 @@ export declare interface MdFabMenuItem extends Components.AwcFabMenuItem {
   inputs: ['buttonWidth', 'density', 'disabled', 'href', 'icon', 'ripple', 'selected', 'selectedIcon', 'shape', 'shapeMorph', 'size', 'softDisabled', 'target', 'toggle', 'variant'],
   standalone: true
 })
-export class MdIconButton {
+export class AwcIconButton {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1186,7 +1186,7 @@ export class MdIconButton {
 }
 
 
-export declare interface MdIconButton extends Components.AwcIconButton {
+export declare interface AwcIconButton extends Components.AwcIconButton {
   /**
    * Fires on pointer or keyboard activation. Detail includes toggle `selected` state.
    */
@@ -1208,7 +1208,7 @@ export declare interface MdIconButton extends Components.AwcIconButton {
   inputs: ['animation', 'animationDuration', 'area', 'axisTicks', 'connectNulls', 'curve', 'density', 'grid', 'heightProp', 'inverted', 'label', 'labelEmpty', 'labelPlot', 'labelPoint', 'labelZoomEnd', 'labelZoomStart', 'legend', 'lineWidth', 'loading', 'loadingLabel', 'locale', 'markLines', 'markSize', 'noAnimation', 'series', 'seriesLabels', 'showLabels', 'showLine', 'showMarks', 'stack', 'subtitle', 'summary', 'tableLabels', 'titleAlign', 'tooltip', 'tooltipRenderer', 'valueFormatter', 'xAxis', 'yAxes', 'yAxis', 'zoom'],
   standalone: true
 })
-export class MdLineChart {
+export class AwcLineChart {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1224,7 +1224,7 @@ import type { MdChartXYSeries as IAwcLineChartMdChartXYSeries } from '@awc-ui/co
 import type { MdChartAxisClickDetail as IAwcLineChartMdChartAxisClickDetail } from '@awc-ui/core/dist/components';
 import type { MdChartHoverDetail as IAwcLineChartMdChartHoverDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdLineChart extends Components.AwcLineChart {
+export declare interface AwcLineChart extends Components.AwcLineChart {
   /**
    * Fires on marker click. `dataIndex` addresses the clicked series' own
 `data` array (its point index, for series that carry their own x).
@@ -1280,7 +1280,7 @@ value there.
   inputs: ['density', 'interactionMode', 'label', 'labelledby', 'listStyle', 'reorderable', 'roleOverride', 'selectionMode'],
   standalone: true
 })
-export class MdList {
+export class AwcList {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1293,7 +1293,7 @@ export class MdList {
 
 import type { MdListSelectDetail as IAwcListMdListSelectDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdList extends Components.AwcList {
+export declare interface AwcList extends Components.AwcList {
   /**
    * Emitted when selection changes via user input (click / Enter / Space).
    */
@@ -1328,7 +1328,7 @@ export declare interface MdList extends Components.AwcList {
   inputs: ['containerRole', 'density', 'disabled', 'expandable', 'expanded', 'headline', 'href', 'interactionMode', 'leadingAvatar', 'leadingAvatarAlt', 'leadingAvatarLabel', 'leadingAvatarName', 'leadingIcon', 'leadingImage', 'leadingImageAlt', 'lines', 'overline', 'reorderable', 'rovingFocusVisible', 'selected', 'selectionMode', 'softDisabled', 'supportingText', 'tabbable', 'target', 'trailingIcon', 'trailingSupportingText', 'type'],
   standalone: true
 })
-export class MdListItem {
+export class AwcListItem {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1341,7 +1341,7 @@ export class MdListItem {
 
 import type { MdListItemExpandDetail as IAwcListItemMdListItemExpandDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdListItem extends Components.AwcListItem {
+export declare interface AwcListItem extends Components.AwcListItem {
   /**
    * Fired when an interactive row is activated (click, Enter, or Space).
    */
@@ -1385,7 +1385,7 @@ shadow boundary up to the list.
   inputs: ['density', 'label', 'variant'],
   standalone: true
 })
-export class MdLoadingIndicator {
+export class AwcLoadingIndicator {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1395,7 +1395,7 @@ export class MdLoadingIndicator {
 }
 
 
-export declare interface MdLoadingIndicator extends Components.AwcLoadingIndicator {}
+export declare interface AwcLoadingIndicator extends Components.AwcLoadingIndicator {}
 
 
 @ProxyCmp({
@@ -1411,7 +1411,7 @@ export declare interface MdLoadingIndicator extends Components.AwcLoadingIndicat
   inputs: ['anchor', 'autoFocus', 'density', 'emptyText', 'layout', 'listLabel', 'listbox', 'matchAnchorWidth', 'maxHeight', 'open', 'persistent', 'placement', 'quick', 'responsive', 'useGap', 'variant'],
   standalone: true
 })
-export class MdMenu {
+export class AwcMenu {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1422,7 +1422,7 @@ export class MdMenu {
 }
 
 
-export declare interface MdMenu extends Components.AwcMenu {
+export declare interface AwcMenu extends Components.AwcMenu {
   /**
    * Fires when the menu opens. Scoped to the menu element: `bubbles: false`
 stops it climbing the light-DOM tree, and `composed: false` stops it
@@ -1454,7 +1454,7 @@ element itself, which still fires regardless.
   inputs: ['badge', 'checkPosition', 'density', 'disabled', 'divider', 'gap', 'headline', 'indeterminate', 'keepOpen', 'presentation', 'roleOverride', 'selected', 'supportingText', 'trailingText', 'type'],
   standalone: true
 })
-export class MdMenuItem {
+export class AwcMenuItem {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1465,7 +1465,7 @@ export class MdMenuItem {
 }
 
 
-export declare interface MdMenuItem extends Components.AwcMenuItem {
+export declare interface AwcMenuItem extends Components.AwcMenuItem {
   /**
    * Fires when the item is activated.
    */
@@ -1485,7 +1485,7 @@ export declare interface MdMenuItem extends Components.AwcMenuItem {
   inputs: ['density', 'label'],
   standalone: true
 })
-export class MdMenuItemGroup {
+export class AwcMenuItemGroup {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1495,7 +1495,7 @@ export class MdMenuItemGroup {
 }
 
 
-export declare interface MdMenuItemGroup extends Components.AwcMenuItemGroup {}
+export declare interface AwcMenuItemGroup extends Components.AwcMenuItemGroup {}
 
 
 @ProxyCmp({
@@ -1511,7 +1511,7 @@ export declare interface MdMenuItemGroup extends Components.AwcMenuItemGroup {}
   inputs: ['color', 'density', 'formatOptions', 'label', 'locale', 'max', 'min', 'showLabel', 'showValue', 'size', 'thickness', 'value', 'valueText', 'variant'],
   standalone: true
 })
-export class MdMeter {
+export class AwcMeter {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1521,7 +1521,7 @@ export class MdMeter {
 }
 
 
-export declare interface MdMeter extends Components.AwcMeter {}
+export declare interface AwcMeter extends Components.AwcMeter {}
 
 
 @ProxyCmp({
@@ -1538,7 +1538,7 @@ export declare interface MdMeter extends Components.AwcMeter {}
   inputs: ['chipOverflow', 'chipPosition', 'clearIcon', 'clearLabel', 'clearable', 'countFormatter', 'density', 'disabled', 'displayMode', 'dropdownIcon', 'error', 'errorText', 'filterLabel', 'filterMode', 'filterable', 'label', 'loading', 'loadingText', 'matchTriggerWidth', 'maxHeight', 'maxSelected', 'name', 'noOptionsText', 'noResultsText', 'open', 'options', 'placeholder', 'placement', 'required', 'reserveSupportingSpace', 'rowHeight', 'searchPlaceholder', 'searchingLabel', 'selectAllLabel', 'showSelectAll', 'softDisabled', 'supportingText', 'trigger', 'triggerIcon', 'triggerLabel', 'value', 'valueMissingLabel', 'variant', 'virtualize'],
   standalone: true
 })
-export class MdMultiSelect {
+export class AwcMultiSelect {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1549,7 +1549,7 @@ export class MdMultiSelect {
 }
 
 
-export declare interface MdMultiSelect extends Components.AwcMultiSelect {
+export declare interface AwcMultiSelect extends Components.AwcMultiSelect {
   /**
    * Emits the full selected-value array whenever the selection changes.
    */
@@ -1598,7 +1598,7 @@ it uncomposed means each component reports only for itself, while
   inputs: ['activeIndex', 'density', 'labelBehavior', 'manualActivation'],
   standalone: true
 })
-export class MdNavigationBar {
+export class AwcNavigationBar {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1609,7 +1609,7 @@ export class MdNavigationBar {
 }
 
 
-export declare interface MdNavigationBar extends Components.AwcNavigationBar {
+export declare interface AwcNavigationBar extends Components.AwcNavigationBar {
   /**
    * Emitted when the selected destination changes (user click,
 keyboard activation, or programmatic `activeIndex` / `select()` update).
@@ -1633,7 +1633,7 @@ can short-circuit no-op reselects.
   inputs: ['activeIndex', 'alignment', 'density', 'disableFocusManagement', 'expandable', 'fullHeight', 'label', 'labelVisibility', 'maxVisible', 'modal', 'orientation', 'overflowIcon', 'overflowLabel', 'toggleLabel', 'variant'],
   standalone: true
 })
-export class MdNavigationRail {
+export class AwcNavigationRail {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1644,7 +1644,7 @@ export class MdNavigationRail {
 }
 
 
-export declare interface MdNavigationRail extends Components.AwcNavigationRail {
+export declare interface AwcNavigationRail extends Components.AwcNavigationRail {
   /**
    * Emitted when the user selects a destination.
    */
@@ -1673,7 +1673,7 @@ export declare interface MdNavigationRail extends Components.AwcNavigationRail {
   inputs: ['active', 'badge', 'badgeValue', 'density', 'disabled', 'expanded', 'href', 'icon', 'label', 'labelVisibility', 'target', 'value'],
   standalone: true
 })
-export class MdNavigationRailTab {
+export class AwcNavigationRailTab {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1684,7 +1684,7 @@ export class MdNavigationRailTab {
 }
 
 
-export declare interface MdNavigationRailTab extends Components.AwcNavigationRailTab {
+export declare interface AwcNavigationRailTab extends Components.AwcNavigationRailTab {
   /**
    * Fired when the user activates the destination (click / Enter / Space).
    */
@@ -1712,7 +1712,7 @@ lifts its stacking context so the fixed-position menu is not trapped).
   inputs: ['active', 'activeIcon', 'badge', 'badgeMax', 'badgeValue', 'density', 'disabled', 'href', 'icon', 'label', 'labelBehavior', 'softDisabled', 'target'],
   standalone: true
 })
-export class MdNavigationTab {
+export class AwcNavigationTab {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1723,7 +1723,7 @@ export class MdNavigationTab {
 }
 
 
-export declare interface MdNavigationTab extends Components.AwcNavigationTab {
+export declare interface AwcNavigationTab extends Components.AwcNavigationTab {
   /**
    * Fired when the tab is activated by an ordinary click, Enter or Space
 while enabled. Modified link clicks keep native browser behavior. The parent `awc-navigation-bar` listens for this to drive
@@ -1749,7 +1749,7 @@ selection; external code may also listen to detect per-tab activation
   inputs: ['allowOutOfRange', 'allowWheelScrub', 'decrementLabel', 'density', 'disabled', 'error', 'errorText', 'formatOptions', 'incrementLabel', 'label', 'largeStep', 'locale', 'max', 'min', 'name', 'placeholder', 'readOnly', 'required', 'reserveSupportingSpace', 'smallStep', 'snapOnStep', 'step', 'steppers', 'supportingText', 'value', 'valueMissingLabel', 'variant'],
   standalone: true
 })
-export class MdNumberField {
+export class AwcNumberField {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1762,7 +1762,7 @@ export class MdNumberField {
 
 import type { MdNumberFieldChangeDetail as IAwcNumberFieldMdNumberFieldChangeDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdNumberField extends Components.AwcNumberField {
+export declare interface AwcNumberField extends Components.AwcNumberField {
   /**
    * Fires on every value change (typing included).
    */
@@ -1796,7 +1796,7 @@ lets a `<form>` or app root hear every control.
   inputs: ['collapseLabel', 'collapsible', 'density', 'expandLabel', 'label', 'nodes', 'orientation', 'selectedIds', 'selectionMode'],
   standalone: true
 })
-export class MdOrganizationChart {
+export class AwcOrganizationChart {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1810,7 +1810,7 @@ export class MdOrganizationChart {
 import type { OrgChartSelectionChangeDetail as IAwcOrganizationChartOrgChartSelectionChangeDetail } from '@awc-ui/core/dist/components';
 import type { OrgChartToggleDetail as IAwcOrganizationChartOrgChartToggleDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdOrganizationChart extends Components.AwcOrganizationChart {
+export declare interface AwcOrganizationChart extends Components.AwcOrganizationChart {
   /**
    * Fired when the selection changes.
    */
@@ -1836,7 +1836,7 @@ export declare interface MdOrganizationChart extends Components.AwcOrganizationC
   inputs: ['autoSubmit', 'cellLabelTemplate', 'density', 'disabled', 'error', 'errorText', 'groupSize', 'incompleteLabel', 'inputMode', 'label', 'length', 'mask', 'name', 'readOnly', 'required', 'reserveSupportingSpace', 'supportingText', 'transform', 'validationType', 'value', 'valueMissingLabel'],
   standalone: true
 })
-export class MdOtpField {
+export class AwcOtpField {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1851,7 +1851,7 @@ import type { MdOtpFieldCompleteDetail as IAwcOtpFieldMdOtpFieldCompleteDetail }
 import type { MdOtpFieldInvalidDetail as IAwcOtpFieldMdOtpFieldInvalidDetail } from '@awc-ui/core/dist/components';
 import type { MdOtpFieldValidityDetail as IAwcOtpFieldMdOtpFieldValidityDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdOtpField extends Components.AwcOtpField {
+export declare interface AwcOtpField extends Components.AwcOtpField {
   /**
    * Fires on every value change from user input (typing, clearing, paste, autofill).
    */
@@ -1892,7 +1892,7 @@ reaches `<form>`-level listeners in the same DOM tree.
   inputs: ['animation', 'animationDuration', 'cornerRadius', 'data', 'density', 'endAngle', 'gradient', 'heightProp', 'highlight', 'innerRadius', 'label', 'labelEmpty', 'labelMode', 'labelPlot', 'labelPoint', 'legend', 'loading', 'loadingLabel', 'locale', 'monochrome', 'noAnimation', 'outerRadius', 'paddingAngle', 'ringWidths', 'showLabels', 'startAngle', 'subtitle', 'summary', 'tableLabels', 'titleAlign', 'tooltip', 'tooltipRenderer', 'valueFormatter'],
   standalone: true
 })
-export class MdPieChart {
+export class AwcPieChart {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1906,7 +1906,7 @@ export class MdPieChart {
 import type { MdChartClickDetail as IAwcPieChartMdChartClickDetail } from '@awc-ui/core/dist/components';
 import type { MdPieDatum as IAwcPieChartMdPieDatum } from '@awc-ui/core/dist/components';
 
-export declare interface MdPieChart extends Components.AwcPieChart {
+export declare interface AwcPieChart extends Components.AwcPieChart {
 
   mdSliceClick: EventEmitter<CustomEvent<IAwcPieChartMdChartClickDetail<IAwcPieChartMdPieDatum>>>;
 
@@ -1928,7 +1928,7 @@ export declare interface MdPieChart extends Components.AwcPieChart {
   inputs: ['childSlices', 'color', 'label', 'radius', 'selected', 'sliceHidden', 'sliceId', 'value'],
   standalone: true
 })
-export class MdPieSlice {
+export class AwcPieSlice {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1938,7 +1938,7 @@ export class MdPieSlice {
 }
 
 
-export declare interface MdPieSlice extends Components.AwcPieSlice {}
+export declare interface AwcPieSlice extends Components.AwcPieSlice {}
 
 
 @ProxyCmp({
@@ -1953,7 +1953,7 @@ export declare interface MdPieSlice extends Components.AwcPieSlice {}
   inputs: ['complete', 'density', 'fourColor', 'indeterminate', 'label', 'max', 'size', 'thickness', 'value', 'variant', 'wave', 'waveAmplitude', 'waveLength', 'waveSpeed'],
   standalone: true
 })
-export class MdProgressIndicator {
+export class AwcProgressIndicator {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1964,7 +1964,7 @@ export class MdProgressIndicator {
 }
 
 
-export declare interface MdProgressIndicator extends Components.AwcProgressIndicator {
+export declare interface AwcProgressIndicator extends Components.AwcProgressIndicator {
   /**
    * Fired when the completion animation finishes (and the indicator has hidden
 itself, or — for flat circular — settled on its empty track ring).
@@ -1986,7 +1986,7 @@ itself, or — for flat circular — settled on its empty track ring).
   inputs: ['checked', 'density', 'disabled', 'name', 'required', 'softDisabled', 'value', 'valueMissingLabel'],
   standalone: true
 })
-export class MdRadio {
+export class AwcRadio {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -1997,7 +1997,7 @@ export class MdRadio {
 }
 
 
-export declare interface MdRadio extends Components.AwcRadio {
+export declare interface AwcRadio extends Components.AwcRadio {
   /**
    * Emits when the checked state changes via user interaction
    */
@@ -2039,7 +2039,7 @@ it uncomposed means each component reports only for itself, while
   inputs: ['defaultValue', 'density', 'disabled', 'emptyIcon', 'getLabel', 'hover', 'icon', 'max', 'name', 'outlineEmpty', 'precision', 'ratingLabel', 'readonly', 'showValueLabel', 'size', 'softDisabled', 'value'],
   standalone: true
 })
-export class MdRating {
+export class AwcRating {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2050,7 +2050,7 @@ export class MdRating {
 }
 
 
-export declare interface MdRating extends Components.AwcRating {
+export declare interface AwcRating extends Components.AwcRating {
   /**
    * Fires while the user is hovering (or `null` when the cursor leaves).
    */
@@ -2075,7 +2075,7 @@ export declare interface MdRating extends Components.AwcRating {
   inputs: ['disabled'],
   standalone: true
 })
-export class MdRipple {
+export class AwcRipple {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2085,7 +2085,7 @@ export class MdRipple {
 }
 
 
-export declare interface MdRipple extends Components.AwcRipple {}
+export declare interface AwcRipple extends Components.AwcRipple {}
 
 
 @ProxyCmp({
@@ -2102,7 +2102,7 @@ export declare interface MdRipple extends Components.AwcRipple {}
   inputs: ['announceResults', 'debounce', 'density', 'disabled', 'dismissOnOutsideClick', 'elevation', 'escapeCloses', 'fullWidth', 'initialFocus', 'inputAriaLabel', 'layout', 'leadingIcon', 'loading', 'loadingLabel', 'maxBlockSize', 'noResultsLabel', 'open', 'openLeadingIcon', 'placeholder', 'resultsLabel', 'scrollShadow', 'showClearButton', 'throttle', 'trigger', 'triggerElement', 'triggerFor', 'triggerIcon', 'value', 'variant', 'voiceSearch'],
   standalone: true
 })
-export class MdSearch {
+export class AwcSearch {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2116,7 +2116,7 @@ export class MdSearch {
 import type { MdSearchLeadingIconClickDetail as IAwcSearchMdSearchLeadingIconClickDetail } from '@awc-ui/core/dist/components';
 import type { MdSearchTrailingIconClickDetail as IAwcSearchMdSearchTrailingIconClickDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdSearch extends Components.AwcSearch {
+export declare interface AwcSearch extends Components.AwcSearch {
   /**
    * Fires on every input change (immediate, every keystroke).
    */
@@ -2187,7 +2187,7 @@ is actually present and was the click target.
   inputs: ['density', 'disabled', 'icon', 'label', 'noCheckmark', 'ripple', 'segmentDensity', 'segmentIndex', 'segmentMultiselect', 'segmentTotal', 'selected', 'softDisabled', 'value'],
   standalone: true
 })
-export class MdSegmentedButton {
+export class AwcSegmentedButton {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2198,7 +2198,7 @@ export class MdSegmentedButton {
 }
 
 
-export declare interface MdSegmentedButton extends Components.AwcSegmentedButton {
+export declare interface AwcSegmentedButton extends Components.AwcSegmentedButton {
   /**
    * Internal event — caught by the set
    */
@@ -2218,7 +2218,7 @@ export declare interface MdSegmentedButton extends Components.AwcSegmentedButton
   inputs: ['density', 'multiselect', 'value'],
   standalone: true
 })
-export class MdSegmentedButtonSet {
+export class AwcSegmentedButtonSet {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2229,7 +2229,7 @@ export class MdSegmentedButtonSet {
 }
 
 
-export declare interface MdSegmentedButtonSet extends Components.AwcSegmentedButtonSet {
+export declare interface AwcSegmentedButtonSet extends Components.AwcSegmentedButtonSet {
   /**
    * Reports the selection after each segment activation.
    */
@@ -2251,7 +2251,7 @@ export declare interface MdSegmentedButtonSet extends Components.AwcSegmentedBut
   inputs: ['clearIcon', 'clearLabel', 'clearable', 'density', 'disabled', 'dropdownIcon', 'error', 'errorText', 'filterLabel', 'filterMode', 'filterable', 'fullWidth', 'label', 'loading', 'loadingText', 'matchTriggerWidth', 'maxHeight', 'name', 'noOptionsText', 'noResultsText', 'open', 'options', 'placeholder', 'placement', 'required', 'reserveSupportingSpace', 'rowHeight', 'searchPlaceholder', 'searchingLabel', 'supportingText', 'value', 'valueMissingLabel', 'variant', 'virtualize'],
   standalone: true
 })
-export class MdSelect {
+export class AwcSelect {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2262,7 +2262,7 @@ export class MdSelect {
 }
 
 
-export declare interface MdSelect extends Components.AwcSelect {
+export declare interface AwcSelect extends Components.AwcSelect {
   /**
    * Emits the newly selected value whenever the selection changes.
    */
@@ -2302,7 +2302,7 @@ it uncomposed means each component reports only for itself, while
   inputs: ['disabled', 'icon', 'iconColor', 'label', 'selected', 'supportingText', 'value'],
   standalone: true
 })
-export class MdSelectOption {
+export class AwcSelectOption {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2313,7 +2313,7 @@ export class MdSelectOption {
 }
 
 
-export declare interface MdSelectOption extends Components.AwcSelectOption {
+export declare interface AwcSelectOption extends Components.AwcSelectOption {
   /**
    * Fired when the option mounts, unmounts, or its data changes so the
 parent picker can re-read its option set.
@@ -2336,7 +2336,7 @@ parent picker can re-read its option set.
   inputs: ['bottomDivider', 'closeable', 'density', 'detached', 'headline', 'open', 'scrimDismissible', 'sheetAriaLabel', 'showBack', 'side', 'topDivider', 'variant'],
   standalone: true
 })
-export class MdSideSheet {
+export class AwcSideSheet {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2347,7 +2347,7 @@ export class MdSideSheet {
 }
 
 
-export declare interface MdSideSheet extends Components.AwcSideSheet {
+export declare interface AwcSideSheet extends Components.AwcSideSheet {
   /**
    * Emits when the sheet opens
    */
@@ -2380,7 +2380,7 @@ export declare interface MdSideSheet extends Components.AwcSideSheet {
   inputs: ['animation', 'announce', 'ariaLabelProp', 'density', 'fullHeight', 'fullWidth', 'height', 'lines', 'variant', 'width'],
   standalone: true
 })
-export class MdSkeleton {
+export class AwcSkeleton {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2390,7 +2390,7 @@ export class MdSkeleton {
 }
 
 
-export declare interface MdSkeleton extends Components.AwcSkeleton {}
+export declare interface AwcSkeleton extends Components.AwcSkeleton {}
 
 
 @ProxyCmp({
@@ -2406,7 +2406,7 @@ export declare interface MdSkeleton extends Components.AwcSkeleton {}
   inputs: ['ariaLabelEnd', 'ariaLabelStart', 'awcManagedValue', 'controlled', 'density', 'disabled', 'fullHeight', 'icon', 'insetIcon', 'labeled', 'max', 'min', 'name', 'nameEnd', 'nameStart', 'orientation', 'range', 'size', 'sliderAriaLabel', 'step', 'stops', 'value', 'valueEnd', 'valueEndText', 'valueIndicator', 'valueStart', 'valueStartText', 'valueText', 'variant'],
   standalone: true
 })
-export class MdSlider {
+export class AwcSlider {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2421,7 +2421,7 @@ import type { MdSliderValueDetail as IAwcSliderMdSliderValueDetail } from '@awc-
 import type { MdSliderThumbDetail as IAwcSliderMdSliderThumbDetail } from '@awc-ui/core/dist/components';
 import type { MdSliderDragDetail as IAwcSliderMdSliderDragDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdSlider extends Components.AwcSlider {
+export declare interface AwcSlider extends Components.AwcSlider {
   /**
    * Fires continuously while the user drags or presses arrow keys.
    */
@@ -2462,7 +2462,7 @@ export declare interface MdSlider extends Components.AwcSlider {
   inputs: ['action', 'autoHide', 'autoHideDuration', 'closeable', 'density', 'dismissLabel', 'message', 'open', 'politeness', 'position', 'stacked'],
   standalone: true
 })
-export class MdSnackbar {
+export class AwcSnackbar {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2473,7 +2473,7 @@ export class MdSnackbar {
 }
 
 
-export declare interface MdSnackbar extends Components.AwcSnackbar {
+export declare interface AwcSnackbar extends Components.AwcSnackbar {
   /**
    * Emits when the snackbar becomes visible
    */
@@ -2503,7 +2503,7 @@ export declare interface MdSnackbar extends Components.AwcSnackbar {
   inputs: ['barWidth', 'color', 'cornerRadius', 'curve', 'data', 'heightProp', 'labels', 'lineWidth', 'markSize', 'max', 'min', 'noAnimation', 'referenceAreas', 'showMarks', 'showTooltip', 'valueFormatter', 'variant'],
   standalone: true
 })
-export class MdSparkline {
+export class AwcSparkline {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2514,7 +2514,7 @@ export class MdSparkline {
 }
 
 
-export declare interface MdSparkline extends Components.AwcSparkline {
+export declare interface AwcSparkline extends Components.AwcSparkline {
 
   mdSparkClick: EventEmitter<CustomEvent<{ dataIndex: number; value: number | null }>>;
 
@@ -2534,7 +2534,7 @@ export declare interface MdSparkline extends Components.AwcSparkline {
   inputs: ['label', 'value'],
   standalone: true
 })
-export class MdSparklinePoint {
+export class AwcSparklinePoint {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2544,7 +2544,7 @@ export class MdSparklinePoint {
 }
 
 
-export declare interface MdSparklinePoint extends Components.AwcSparklinePoint {}
+export declare interface AwcSparklinePoint extends Components.AwcSparklinePoint {}
 
 
 @ProxyCmp({
@@ -2559,7 +2559,7 @@ export declare interface MdSparklinePoint extends Components.AwcSparklinePoint {
   inputs: ['controls', 'density', 'disabled', 'fullWidth', 'haspopup', 'icon', 'label', 'menuLabel', 'ripple', 'size', 'softDisabled', 'trailingChecked', 'trailingIcon', 'variant'],
   standalone: true
 })
-export class MdSplitButton {
+export class AwcSplitButton {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2570,7 +2570,7 @@ export class MdSplitButton {
 }
 
 
-export declare interface MdSplitButton extends Components.AwcSplitButton {
+export declare interface AwcSplitButton extends Components.AwcSplitButton {
   /**
    * Fired when the leading button is activated
    */
@@ -2594,7 +2594,7 @@ export declare interface MdSplitButton extends Components.AwcSplitButton {
   inputs: ['density', 'inline', 'label', 'live', 'shape', 'size', 'state'],
   standalone: true
 })
-export class MdStatusDot {
+export class AwcStatusDot {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2604,7 +2604,7 @@ export class MdStatusDot {
 }
 
 
-export declare interface MdStatusDot extends Components.AwcStatusDot {}
+export declare interface AwcStatusDot extends Components.AwcStatusDot {}
 
 
 @ProxyCmp({
@@ -2619,7 +2619,7 @@ export declare interface MdStatusDot extends Components.AwcStatusDot {}
   inputs: ['accessibleName', 'active', 'completed', 'completedIcon', 'density', 'description', 'disabled', 'editable', 'error', 'errorIcon', 'errorText', 'hideActions', 'icon', 'label', 'optional', 'value'],
   standalone: true
 })
-export class MdStep {
+export class AwcStep {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2630,7 +2630,7 @@ export class MdStep {
 }
 
 
-export declare interface MdStep extends Components.AwcStep {
+export declare interface AwcStep extends Components.AwcStep {
   /**
    * Bubbled to the parent stepper, which decides whether the move is allowed.
 Internal coordination event — consumed (and stopped) by `awc-stepper`.
@@ -2660,7 +2660,7 @@ Internal coordination event — consumed (and stopped) by `awc-stepper`.
   inputs: ['active', 'activeKey', 'autoComplete', 'backLabel', 'completedWord', 'currentWord', 'density', 'errorWord', 'finishLabel', 'indicator', 'label', 'lazy', 'loading', 'mode', 'nav', 'nextDisabled', 'nextLabel', 'ofWord', 'optionalWord', 'orientation', 'readonly', 'stepWord', 'variant'],
   standalone: true
 })
-export class MdStepper {
+export class AwcStepper {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2671,7 +2671,7 @@ export class MdStepper {
 }
 
 
-export declare interface MdStepper extends Components.AwcStepper {
+export declare interface AwcStepper extends Components.AwcStepper {
   /**
    * Fires BEFORE a user-driven step change commits (step click, built-in nav, or
 `next()`/`prev()`/`goTo()`). Cancelable: call `event.preventDefault()` to
@@ -2705,7 +2705,7 @@ yourself to commit authoritatively (e.g. after async validation).
   inputs: ['badge', 'closeDelay', 'density', 'disabled', 'divider', 'gap', 'headline', 'openDelay', 'supportingText'],
   standalone: true
 })
-export class MdSubMenuItem {
+export class AwcSubMenuItem {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2716,7 +2716,7 @@ export class MdSubMenuItem {
 }
 
 
-export declare interface MdSubMenuItem extends Components.AwcSubMenuItem {
+export declare interface AwcSubMenuItem extends Components.AwcSubMenuItem {
   /**
    * Fires when the item row itself is clicked (not the submenu).
    */
@@ -2737,7 +2737,7 @@ export declare interface MdSubMenuItem extends Components.AwcSubMenuItem {
   inputs: ['density', 'disabled', 'icons', 'name', 'required', 'selected', 'selectedIcon', 'showOnlySelectedIcon', 'softDisabled', 'unselectedIcon', 'value', 'valueMissingLabel'],
   standalone: true
 })
-export class MdSwitch {
+export class AwcSwitch {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2748,7 +2748,7 @@ export class MdSwitch {
 }
 
 
-export declare interface MdSwitch extends Components.AwcSwitch {
+export declare interface AwcSwitch extends Components.AwcSwitch {
   /**
    * Fires **before** the state changes. Call `event.preventDefault()` to
 block the internal toggle and manage state externally (controlled mode).
@@ -2800,7 +2800,7 @@ it uncomposed means each component reports only for itself, while
   inputs: ['active', 'badge', 'controls', 'density', 'disabled', 'icon', 'inlineIcon', 'label', 'variant'],
   standalone: true
 })
-export class MdTab {
+export class AwcTab {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2811,7 +2811,7 @@ export class MdTab {
 }
 
 
-export declare interface MdTab extends Components.AwcTab {
+export declare interface AwcTab extends Components.AwcTab {
   /**
    * Emits when the tab is activated by click or keyboard
    */
@@ -2831,7 +2831,7 @@ export declare interface MdTab extends Components.AwcTab {
   inputs: ['active'],
   standalone: true
 })
-export class MdTabPanel {
+export class AwcTabPanel {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2841,7 +2841,7 @@ export class MdTabPanel {
 }
 
 
-export declare interface MdTabPanel extends Components.AwcTabPanel {}
+export declare interface AwcTabPanel extends Components.AwcTabPanel {}
 
 
 @ProxyCmp({
@@ -2856,7 +2856,7 @@ export declare interface MdTabPanel extends Components.AwcTabPanel {}
   inputs: ['for', 'sizing'],
   standalone: true
 })
-export class MdTabPanels {
+export class AwcTabPanels {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2866,7 +2866,7 @@ export class MdTabPanels {
 }
 
 
-export declare interface MdTabPanels extends Components.AwcTabPanels {}
+export declare interface AwcTabPanels extends Components.AwcTabPanels {}
 
 
 @ProxyCmp({
@@ -2882,7 +2882,7 @@ export declare interface MdTabPanels extends Components.AwcTabPanels {}
   inputs: ['caption', 'columnTemplate', 'columns', 'density', 'empty', 'frozenHeader', 'hoverable', 'keepHeight', 'label', 'loading', 'loadingMode', 'loadingRows', 'minWidth', 'motion', 'noDividers', 'pinIcon', 'pinMode', 'rowCount', 'rowOffset', 'scrollbar', 'selection', 'sortBy', 'sortOrder', 'stickyFooter', 'stickyHeader', 'striped', 'summary'],
   standalone: true
 })
-export class MdTable {
+export class AwcTable {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2896,7 +2896,7 @@ export class MdTable {
 import type { MdTableSortState as IAwcTableMdTableSortState } from '@awc-ui/core/dist/components';
 import type { MdTableSelectionState as IAwcTableMdTableSelectionState } from '@awc-ui/core/dist/components';
 
-export declare interface MdTable extends Components.AwcTable {
+export declare interface AwcTable extends Components.AwcTable {
   /**
    * Emitted when sort changes (after a `awc-table-sort-label` is clicked).
    */
@@ -2931,7 +2931,7 @@ export declare interface MdTable extends Components.AwcTable {
   inputs: [],
   standalone: true
 })
-export class MdTableBody {
+export class AwcTableBody {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2941,7 +2941,7 @@ export class MdTableBody {
 }
 
 
-export declare interface MdTableBody extends Components.AwcTableBody {}
+export declare interface AwcTableBody extends Components.AwcTableBody {}
 
 
 @ProxyCmp({
@@ -2957,7 +2957,7 @@ export declare interface MdTableBody extends Components.AwcTableBody {}
   inputs: ['align', 'colSpan', 'density', 'ellipsis', 'head', 'noPinIndicator', 'numeric', 'padding', 'pinIcon', 'rowSpan', 'scope', 'sticky', 'variant'],
   standalone: true
 })
-export class MdTableCell {
+export class AwcTableCell {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2967,7 +2967,7 @@ export class MdTableCell {
 }
 
 
-export declare interface MdTableCell extends Components.AwcTableCell {}
+export declare interface AwcTableCell extends Components.AwcTableCell {}
 
 
 @ProxyCmp({
@@ -2982,7 +2982,7 @@ export declare interface MdTableCell extends Components.AwcTableCell {}
   inputs: ['elevation', 'maxHeight', 'minHeight', 'shape', 'variant', 'vibrant'],
   standalone: true
 })
-export class MdTableContainer {
+export class AwcTableContainer {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -2992,7 +2992,7 @@ export class MdTableContainer {
 }
 
 
-export declare interface MdTableContainer extends Components.AwcTableContainer {}
+export declare interface AwcTableContainer extends Components.AwcTableContainer {}
 
 
 @ProxyCmp({
@@ -3007,7 +3007,7 @@ export declare interface MdTableContainer extends Components.AwcTableContainer {
   inputs: ['buttonLabel', 'icon'],
   standalone: true
 })
-export class MdTableExpandToggle {
+export class AwcTableExpandToggle {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -3017,7 +3017,7 @@ export class MdTableExpandToggle {
 }
 
 
-export declare interface MdTableExpandToggle extends Components.AwcTableExpandToggle {}
+export declare interface AwcTableExpandToggle extends Components.AwcTableExpandToggle {}
 
 
 @ProxyCmp({
@@ -3031,7 +3031,7 @@ export declare interface MdTableExpandToggle extends Components.AwcTableExpandTo
   inputs: [],
   standalone: true
 })
-export class MdTableFoot {
+export class AwcTableFoot {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -3041,7 +3041,7 @@ export class MdTableFoot {
 }
 
 
-export declare interface MdTableFoot extends Components.AwcTableFoot {}
+export declare interface AwcTableFoot extends Components.AwcTableFoot {}
 
 
 @ProxyCmp({
@@ -3055,7 +3055,7 @@ export declare interface MdTableFoot extends Components.AwcTableFoot {}
   inputs: [],
   standalone: true
 })
-export class MdTableHead {
+export class AwcTableHead {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -3065,7 +3065,7 @@ export class MdTableHead {
 }
 
 
-export declare interface MdTableHead extends Components.AwcTableHead {}
+export declare interface AwcTableHead extends Components.AwcTableHead {}
 
 
 @ProxyCmp({
@@ -3081,7 +3081,7 @@ export declare interface MdTableHead extends Components.AwcTableHead {}
   inputs: ['compact', 'count', 'density', 'disabled', 'labelAll', 'labelDisplayedRows', 'labelFirstPage', 'labelLastPage', 'labelNextPage', 'labelPreviousPage', 'labelRowsPerPage', 'page', 'rowsPerPage', 'rowsPerPageOptions', 'showFirstLast'],
   standalone: true
 })
-export class MdTablePagination {
+export class AwcTablePagination {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -3092,7 +3092,7 @@ export class MdTablePagination {
 }
 
 
-export declare interface MdTablePagination extends Components.AwcTablePagination {
+export declare interface AwcTablePagination extends Components.AwcTablePagination {
   /**
    * Fired when the user changes the page.
    */
@@ -3117,7 +3117,7 @@ export declare interface MdTablePagination extends Components.AwcTablePagination
   inputs: ['clickable', 'disabled', 'expandable', 'expanded', 'highlight', 'rowgroup', 'selectable', 'selected', 'value'],
   standalone: true
 })
-export class MdTableRow {
+export class AwcTableRow {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -3128,7 +3128,7 @@ export class MdTableRow {
 }
 
 
-export declare interface MdTableRow extends Components.AwcTableRow {
+export declare interface AwcTableRow extends Components.AwcTableRow {
   /**
    * Fired when the user clicks (or Enter/Space-activates) the row.
    */
@@ -3157,7 +3157,7 @@ selection coordination).
   inputs: ['active', 'column', 'defaultOrder', 'density', 'disabled', 'icon', 'iconPosition', 'inactiveIcon', 'order', 'sortedAscendingLabel', 'sortedDescendingLabel'],
   standalone: true
 })
-export class MdTableSortLabel {
+export class AwcTableSortLabel {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -3168,7 +3168,7 @@ export class MdTableSortLabel {
 }
 
 
-export declare interface MdTableSortLabel extends Components.AwcTableSortLabel {
+export declare interface AwcTableSortLabel extends Components.AwcTableSortLabel {
   /**
    * Fired when the user requests to sort by this column.
    */
@@ -3188,7 +3188,7 @@ export declare interface MdTableSortLabel extends Components.AwcTableSortLabel {
   inputs: ['autoBind', 'compact', 'density', 'headline', 'labelSelected', 'numSelected', 'supportingText'],
   standalone: true
 })
-export class MdTableToolbar {
+export class AwcTableToolbar {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -3198,7 +3198,7 @@ export class MdTableToolbar {
 }
 
 
-export declare interface MdTableToolbar extends Components.AwcTableToolbar {}
+export declare interface AwcTableToolbar extends Components.AwcTableToolbar {}
 
 
 @ProxyCmp({
@@ -3215,7 +3215,7 @@ export declare interface MdTableToolbar extends Components.AwcTableToolbar {}
   inputs: ['activeTabIndex', 'ariaLabelProp', 'divider', 'tabWidth', 'variant', 'width'],
   standalone: true
 })
-export class MdTabs {
+export class AwcTabs {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -3226,7 +3226,7 @@ export class MdTabs {
 }
 
 
-export declare interface MdTabs extends Components.AwcTabs {
+export declare interface AwcTabs extends Components.AwcTabs {
   /**
    * Emits when the active tab changes
    */
@@ -3248,7 +3248,7 @@ export declare interface MdTabs extends Components.AwcTabs {
   inputs: ['appearFocused', 'autoCapitalize', 'autocomplete', 'chipsWrap', 'clearable', 'debounce', 'density', 'disabled', 'enterKeyHint', 'error', 'errorText', 'focusBorderWidth', 'formatOn', 'formatter', 'hidePasswordLabel', 'inputAriaAutocomplete', 'inputExpanded', 'inputMode', 'inputRole', 'label', 'max', 'maxLength', 'min', 'minLength', 'multiline', 'name', 'parser', 'passwordToggle', 'pattern', 'placeholder', 'prefixText', 'readOnly', 'required', 'reserveSupportingSpace', 'restrict', 'rows', 'showPasswordLabel', 'speechLang', 'speechToText', 'spellcheck', 'step', 'suffixText', 'supportingText', 'throttle', 'type', 'value', 'variant'],
   standalone: true
 })
-export class MdTextField {
+export class AwcTextField {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -3259,7 +3259,7 @@ export class MdTextField {
 }
 
 
-export declare interface MdTextField extends Components.AwcTextField {
+export declare interface AwcTextField extends Components.AwcTextField {
 
   mdInput: EventEmitter<CustomEvent<string>>;
 
@@ -3303,7 +3303,7 @@ it uncomposed means each component reports only for itself, while
   inputs: ['amLabel', 'awcManagedValue', 'cancelLabel', 'density', 'disabled', 'error', 'errorText', 'format', 'headline', 'headlineDialLabel', 'headlineInputLabel', 'hideTrigger', 'hourLabel', 'label', 'max', 'min', 'minuteLabel', 'minuteStep', 'name', 'okLabel', 'open', 'orientation', 'periodLabel', 'periodLayout', 'pmLabel', 'rangeOutsideLabel', 'rangeOverflowLabel', 'rangeUnderflowLabel', 'required', 'reserveSupportingSpace', 'responsive', 'supportingText', 'toggleDialLabel', 'toggleInputLabel', 'value', 'valueMissingLabel', 'variant'],
   standalone: true
 })
-export class MdTimePicker {
+export class AwcTimePicker {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -3317,7 +3317,7 @@ export class MdTimePicker {
 import type { MdTimePickerChangeDetail as IAwcTimePickerMdTimePickerChangeDetail } from '@awc-ui/core/dist/components';
 import type { MdTimePickerModeChangeDetail as IAwcTimePickerMdTimePickerModeChangeDetail } from '@awc-ui/core/dist/components';
 
-export declare interface MdTimePicker extends Components.AwcTimePicker {
+export declare interface AwcTimePicker extends Components.AwcTimePicker {
   /**
    * Emitted when the user confirms the chosen time (OK button, or
 Enter inside the HH/MM fields while the buffers are valid).
@@ -3391,7 +3391,7 @@ it uncomposed means each component reports only for itself, while
   inputs: ['alignment', 'ariaLabelProp', 'ariaLabelledby', 'color', 'containerSemantics', 'density', 'layout', 'variant'],
   standalone: true
 })
-export class MdToolbar {
+export class AwcToolbar {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -3401,7 +3401,7 @@ export class MdToolbar {
 }
 
 
-export declare interface MdToolbar extends Components.AwcToolbar {}
+export declare interface AwcToolbar extends Components.AwcToolbar {}
 
 
 @ProxyCmp({
@@ -3417,7 +3417,7 @@ export declare interface MdToolbar extends Components.AwcToolbar {}
   inputs: ['anchor', 'autoPosition', 'crossOffset', 'density', 'disabled', 'hideDelay', 'offset', 'open', 'position', 'showDelay', 'subhead', 'text', 'variant'],
   standalone: true
 })
-export class MdTooltip {
+export class AwcTooltip {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -3428,7 +3428,7 @@ export class MdTooltip {
 }
 
 
-export declare interface MdTooltip extends Components.AwcTooltip {
+export declare interface AwcTooltip extends Components.AwcTooltip {
   /**
    * Emits when the tooltip becomes visible. `bubbles:false` + `composed:false` keep it
 from crossing the shadow boundary and retargeting onto an embedding host (the repo's
@@ -3456,7 +3456,7 @@ documented composed-event-leak class — see awc-date-picker's swallow guards).
   inputs: ['countTemplate', 'density', 'disabled', 'emptyIcon', 'emptyText', 'items', 'moveAllLeftIcon', 'moveAllLeftLabel', 'moveAllRightIcon', 'moveAllRightLabel', 'moveLeftIcon', 'moveLeftLabel', 'moveRightIcon', 'moveRightLabel', 'searchIcon', 'searchable', 'showSelectAll', 'singleStepOnly', 'sourceSearchPlaceholder', 'sourceTitle', 'targetSearchPlaceholder', 'targetTitle', 'value'],
   standalone: true
 })
-export class MdTransferList {
+export class AwcTransferList {
   protected el: HTMLElement;
   constructor(c: ChangeDetectorRef, r: ElementRef, protected z: NgZone) {
     c.detach();
@@ -3467,7 +3467,7 @@ export class MdTransferList {
 }
 
 
-export declare interface MdTransferList extends Components.AwcTransferList {
+export declare interface AwcTransferList extends Components.AwcTransferList {
   /**
    * Fires on every change to the target value.
    */

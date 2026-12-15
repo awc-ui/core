@@ -527,7 +527,7 @@ every payload lands in the log:
     console.log(e.detail.node.id, e.detail.expanded);
   });
 </script>`}
-  react={`import { MdOrganizationChart } from '@awc-ui/react';
+  react={`import { AwcOrganizationChart } from '@awc-ui/react';
 
 const PEOPLE = [{
   id: 'ceo', name: 'Ada Lovelace', title: 'CEO',
@@ -542,7 +542,7 @@ export function OrgChart() {
   // nodes is forwarded as a PROPERTY by the wrapper — pass the array as a prop
   // and it re-forwards whenever it changes. No ref, no effect.
   return (
-    <MdOrganizationChart
+    <AwcOrganizationChart
       nodes={PEOPLE}
       selectionMode="single"
       label="Reporting structure"
@@ -550,7 +550,7 @@ export function OrgChart() {
       onMdNodeToggle={(e) => console.log(e.detail.node.id, e.detail.expanded)}
     >
       <div slot="empty">No people yet.</div>
-    </MdOrganizationChart>
+    </AwcOrganizationChart>
   );
 }`}
   angular={`import { Component } from '@angular/core';

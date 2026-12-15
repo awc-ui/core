@@ -398,11 +398,11 @@ registration instructions before using these controls.
 mappings for React 18 and later. Use the wrappers for a consistent API:
 
 ```jsx
-import { MdTextField, MdButton } from '@awc-ui/react';
+import { AwcTextField, AwcButton } from '@awc-ui/react';
 
 <form onSubmit={onSubmit}>
-  <MdTextField name="email" label="Email" required />
-  <MdButton type="submit" variant="filled">Send</MdButton>
+  <AwcTextField name="email" label="Email" required />
+  <AwcButton type="submit" variant="filled">Send</AwcButton>
 </form>
 ```
 
@@ -446,12 +446,12 @@ Typed wrappers support `v-model` and normal component events:
 ```vue
 <script setup lang="ts">
 import { ref } from 'vue';
-import { MdSelect } from '@awc-ui/vue';
+import { AwcSelect } from '@awc-ui/vue';
 const country = ref('');
 </script>
 
 <template>
-  <MdSelect v-model="country" />
+  <AwcSelect v-model="country" />
 </template>
 ```
 

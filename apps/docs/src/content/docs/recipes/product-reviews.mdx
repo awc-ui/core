@@ -185,8 +185,8 @@ it that way.
   `}
   react={`import { useMemo, useState } from 'react';
 import {
-  MdAvatar, MdButton, MdChip, MdList, MdListItem, MdMeter, MdRating,
-  MdSegmentedButton, MdSegmentedButtonSet, MdTextField,
+  AwcAvatar, AwcButton, AwcChip, AwcList, AwcListItem, AwcMeter, AwcRating,
+  AwcSegmentedButton, AwcSegmentedButtonSet, AwcTextField,
 } from '@awc-ui/react';
 
 const DISTRIBUTION = [
@@ -234,12 +234,12 @@ export default function ProductReviews() {
       <div style={{ display: 'flex', gap: 32, flexWrap: 'wrap', alignItems: 'center' }}>
         <div style={{ display: 'grid', gap: 4, justifyItems: 'center' }}>
           <span style={{ font: 'var(--md-sys-typescale-display-medium)' }}>4.4</span>
-          <MdRating value={4.5} precision={0.5} readonly ratingLabel="Average rating 4.4 out of 5" />
+          <AwcRating value={4.5} precision={0.5} readonly ratingLabel="Average rating 4.4 out of 5" />
           <span>128 reviews</span>
         </div>
         <div style={{ flex: 1, minWidth: 260, display: 'grid', gap: 6 }}>
           {DISTRIBUTION.map((bar) => (
-            <MdMeter key={bar.label} label={bar.label} value={bar.count} max={128}
+            <AwcMeter key={bar.label} label={bar.label} value={bar.count} max={128}
               valueText={bar.count + ' reviews'} showLabel showValue thickness={6} />
           ))}
         </div>
@@ -247,41 +247,41 @@ export default function ProductReviews() {
       <form onSubmit={submit} style={{ display: 'grid', gap: 12 }}>
         <span>Write a review</span>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-          <MdRating name="score" size="lg" ratingLabel="Rate this product" value={score}
+          <AwcRating name="score" size="lg" ratingLabel="Rate this product" value={score}
             getLabel={(v) => v + ' out of 5 stars'}
             onMdChange={(e) => setScore(e.detail)} />
           {needsRating && (
             <span style={{ color: 'var(--md-sys-color-error)' }}>Choose a star rating first.</span>
           )}
         </div>
-        <MdTextField label="Your review" multiline="auto-grow" rows={3} maxLength={500}
+        <AwcTextField label="Your review" multiline="auto-grow" rows={3} maxLength={500}
           supportingText="What worked, what didn't — be specific." variant="outlined"
           value={body} onMdInput={(e) => setBody(e.detail)} />
-        <MdButton type="submit" variant="filled" style={{ justifySelf: 'start' }}>Post review</MdButton>
+        <AwcButton type="submit" variant="filled" style={{ justifySelf: 'start' }}>Post review</AwcButton>
       </form>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
         <span>128 reviews</span>
-        <MdSegmentedButtonSet aria-label="Sort reviews" onMdChange={(e) => setSortBy(e.detail[0] ?? 'recent')}>
-          <MdSegmentedButton value="recent" label="Most recent" selected={sortBy === 'recent'} />
-          <MdSegmentedButton value="helpful" label="Most helpful" selected={sortBy === 'helpful'} />
-        </MdSegmentedButtonSet>
+        <AwcSegmentedButtonSet aria-label="Sort reviews" onMdChange={(e) => setSortBy(e.detail[0] ?? 'recent')}>
+          <AwcSegmentedButton value="recent" label="Most recent" selected={sortBy === 'recent'} />
+          <AwcSegmentedButton value="helpful" label="Most helpful" selected={sortBy === 'helpful'} />
+        </AwcSegmentedButtonSet>
       </div>
-      <MdList label="Customer reviews">
+      <AwcList label="Customer reviews">
         {sorted.map((r) => (
-          <MdListItem key={r.name + r.date} supportingText={r.body} trailingSupportingText={r.dateLabel}>
-            <MdAvatar slot="leading" initials={r.initials} />
+          <AwcListItem key={r.name + r.date} supportingText={r.body} trailingSupportingText={r.dateLabel}>
+            <AwcAvatar slot="leading" initials={r.initials} />
             <span slot="headline" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               {r.name}
               {r.verified && (
-                <MdChip variant="assist" appearance="outlined" color="success" icon="verified"
+                <AwcChip variant="assist" appearance="outlined" color="success" icon="verified"
                   label="Verified purchase" density={-2} />
               )}
             </span>
-            <MdRating slot="overline" readonly size="xs" value={r.rating}
+            <AwcRating slot="overline" readonly size="xs" value={r.rating}
               ratingLabel={'Rated ' + r.rating + ' out of 5'} />
-          </MdListItem>
+          </AwcListItem>
         ))}
-      </MdList>
+      </AwcList>
     </div>
   );
 }
@@ -289,8 +289,8 @@ export default function ProductReviews() {
   angular={`import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
-  MdAvatar, MdButton, MdChip, MdList, MdListItem, MdMeter, MdRating,
-  MdSegmentedButton, MdSegmentedButtonSet, MdTextField,
+  AwcAvatar, AwcButton, AwcChip, AwcList, AwcListItem, AwcMeter, AwcRating,
+  AwcSegmentedButton, AwcSegmentedButtonSet, AwcTextField,
   NumericValueAccessor, TextValueAccessor,
 } from '@awc-ui/angular';
 
@@ -299,8 +299,8 @@ import {
   standalone: true,
   imports: [
     FormsModule, NumericValueAccessor, TextValueAccessor,
-    MdAvatar, MdButton, MdChip, MdList, MdListItem, MdMeter, MdRating,
-    MdSegmentedButton, MdSegmentedButtonSet, MdTextField,
+    AwcAvatar, AwcButton, AwcChip, AwcList, AwcListItem, AwcMeter, AwcRating,
+    AwcSegmentedButton, AwcSegmentedButtonSet, AwcTextField,
   ],
   template:
     '<div class="reviews">' +
@@ -398,8 +398,8 @@ export class ProductReviewsComponent {
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
-  MdAvatar, MdButton, MdChip, MdList, MdListItem, MdMeter, MdRating,
-  MdSegmentedButton, MdSegmentedButtonSet, MdTextField,
+  AwcAvatar, AwcButton, AwcChip, AwcList, AwcListItem, AwcMeter, AwcRating,
+  AwcSegmentedButton, AwcSegmentedButtonSet, AwcTextField,
 } from '@awc-ui/vue';
 
 const distribution = [
@@ -447,45 +447,45 @@ function submit() {
     <div class="aggregate">
       <div class="score">
         <span class="num">4.4</span>
-        <MdRating :value="4.5" :precision="0.5" readonly rating-label="Average rating 4.4 out of 5" />
+        <AwcRating :value="4.5" :precision="0.5" readonly rating-label="Average rating 4.4 out of 5" />
         <span>128 reviews</span>
       </div>
       <div class="bars">
-        <MdMeter v-for="bar in distribution" :key="bar.label" :label="bar.label" :value="bar.count"
+        <AwcMeter v-for="bar in distribution" :key="bar.label" :label="bar.label" :value="bar.count"
           :max="128" :value-text="bar.count + ' reviews'" show-label show-value :thickness="6" />
       </div>
     </div>
     <form class="write" @submit.prevent="submit">
       <span>Write a review</span>
       <div class="stars">
-        <MdRating name="score" size="lg" rating-label="Rate this product" :value="score"
+        <AwcRating name="score" size="lg" rating-label="Rate this product" :value="score"
           :get-label="labelFor" @md-change="score = $event.detail" />
         <span v-if="needsRating" class="hint">Choose a star rating first.</span>
       </div>
-      <MdTextField label="Your review" multiline="auto-grow" :rows="3" :max-length="500"
+      <AwcTextField label="Your review" multiline="auto-grow" :rows="3" :max-length="500"
         supporting-text="What worked, what didn't — be specific." variant="outlined"
         :value="body" @md-input="body = $event.detail" />
-      <MdButton type="submit" variant="filled" class="post">Post review</MdButton>
+      <AwcButton type="submit" variant="filled" class="post">Post review</AwcButton>
     </form>
     <div class="sort">
       <span>128 reviews</span>
-      <MdSegmentedButtonSet aria-label="Sort reviews" @md-change="onSort">
-        <MdSegmentedButton value="recent" label="Most recent" :selected="sortBy === 'recent'" />
-        <MdSegmentedButton value="helpful" label="Most helpful" :selected="sortBy === 'helpful'" />
-      </MdSegmentedButtonSet>
+      <AwcSegmentedButtonSet aria-label="Sort reviews" @md-change="onSort">
+        <AwcSegmentedButton value="recent" label="Most recent" :selected="sortBy === 'recent'" />
+        <AwcSegmentedButton value="helpful" label="Most helpful" :selected="sortBy === 'helpful'" />
+      </AwcSegmentedButtonSet>
     </div>
-    <MdList label="Customer reviews">
-      <MdListItem v-for="r in sorted" :key="r.name + r.date"
+    <AwcList label="Customer reviews">
+      <AwcListItem v-for="r in sorted" :key="r.name + r.date"
         :supporting-text="r.body" :trailing-supporting-text="r.dateLabel">
-        <MdAvatar slot="leading" :initials="r.initials" />
+        <AwcAvatar slot="leading" :initials="r.initials" />
         <span slot="headline" class="who">
           {{ r.name }}
-          <MdChip v-if="r.verified" variant="assist" appearance="outlined" color="success"
+          <AwcChip v-if="r.verified" variant="assist" appearance="outlined" color="success"
             icon="verified" label="Verified purchase" :density="-2" />
         </span>
-        <MdRating slot="overline" readonly size="xs" :value="r.rating" :rating-label="ratedLabel(r.rating)" />
-      </MdListItem>
-    </MdList>
+        <AwcRating slot="overline" readonly size="xs" :value="r.rating" :rating-label="ratedLabel(r.rating)" />
+      </AwcListItem>
+    </AwcList>
   </div>
 </template>
 

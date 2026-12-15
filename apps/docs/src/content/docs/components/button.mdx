@@ -374,14 +374,14 @@ For SPA routing, cancel `mdClick` and route yourself:
     }
   });
 </script>`}
-  react={`import { MdButton } from '@awc-ui/react';
+  react={`import { AwcButton } from '@awc-ui/react';
 import { useNavigate } from 'react-router-dom';
 
 export function NavButton() {
   const navigate = useNavigate();
 
   return (
-    <MdButton
+    <AwcButton
       variant="text"
       href="/settings"
       onMdClick={(e) => {
@@ -393,7 +393,7 @@ export function NavButton() {
       }}
     >
       Settings
-    </MdButton>
+    </AwcButton>
   );
 }`}
   angular={`import { Component } from '@angular/core';
@@ -492,7 +492,7 @@ fires and native constraint validation runs.
     console.log(Object.fromEntries(data));   // { email: '…' }
   });
 </script>`}
-  react={`import { MdButton, MdTextField } from '@awc-ui/react';
+  react={`import { AwcButton, AwcTextField } from '@awc-ui/react';
 
 export function ProfileForm() {
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -503,10 +503,10 @@ export function ProfileForm() {
 
   return (
     <form onSubmit={onSubmit}>
-      <MdTextField label="Email" type="email" name="email" required />
+      <AwcTextField label="Email" type="email" name="email" required />
 
-      <MdButton variant="filled" type="submit">Save</MdButton>
-      <MdButton variant="text" type="reset">Reset</MdButton>
+      <AwcButton variant="filled" type="submit">Save</AwcButton>
+      <AwcButton variant="text" type="reset">Reset</AwcButton>
     </form>
   );
 }`}
@@ -659,11 +659,11 @@ ancestor catches every button.
     console.log(e.detail.value, e.detail.selected);
   });
 </script>`}
-  react={`import { MdButton } from '@awc-ui/react';
+  react={`import { AwcButton } from '@awc-ui/react';
 
 export function FavoriteButton() {
   return (
-    <MdButton
+    <AwcButton
       variant="filled"
       toggle
       value="fav"
@@ -673,7 +673,7 @@ export function FavoriteButton() {
       onMdChange={(e) => console.log(e.detail.value, e.detail.selected)}
     >
       Favorite
-    </MdButton>
+    </AwcButton>
   );
 }`}
   angular={`import { Component } from '@angular/core';

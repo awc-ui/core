@@ -76,8 +76,8 @@ export function provideAwcUi(): Provider {
  *
  * @example
  * // Standalone component imports:
- * import { MdButton } from '@awc-ui/angular';
- * @Component({ standalone: true, imports: [MdButton], ... })
+ * import { AwcButton } from '@awc-ui/angular';
+ * @Component({ standalone: true, imports: [AwcButton], ... })
  *
  * // Convenience module:
  * import { AwcUiModule } from '@awc-ui/angular';

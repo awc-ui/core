@@ -1,6 +1,6 @@
 # AWCUI.Blazor changelog
 
-## 2.0.0 — release candidate
+## 2.1.0 — release candidate
 
 The Core elements rendered by Blazor now use the `awc-*` prefix. Upgrade
 `AWCUI.Blazor` and `AWCUI.Blazor.Ssr` together. Update direct HTML, DOM

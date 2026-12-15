@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { MdAvatar, MdButton, MdCheckbox, MdMultiSelect, MdTextField } from '../dist/server.js';
+import { AwcAvatar, AwcButton, AwcCheckbox, AwcMultiSelect, AwcTextField } from '../dist/server.js';
 
 const requireCore = createRequire(new URL('../../core/package.json', import.meta.url));
 const requireBrowser = createRequire(new URL('../../../apps/test-html/package.json', import.meta.url));
@@ -21,8 +21,8 @@ const props = {
   multi: { id: 'multi', name: 'choices', options: [{ value: 'apple', label: 'Apple' }], value: ['apple'] },
 };
 const markup = (await Promise.all([
-  MdTextField(props.field), MdAvatar(props.avatar), MdButton(props.button), MdCheckbox(props.checkbox),
-  MdTextField(props.disabledField), MdCheckbox(props.disabledCheckbox), MdMultiSelect(props.multi),
+  AwcTextField(props.field), AwcAvatar(props.avatar), AwcButton(props.button), AwcCheckbox(props.checkbox),
+  AwcTextField(props.disabledField), AwcCheckbox(props.disabledCheckbox), AwcMultiSelect(props.multi),
 ])).map(renderToStaticMarkup).join('');
 
 for (const [version, packagePath] of [
@@ -34,7 +34,7 @@ for (const [version, packagePath] of [
       stdin: { contents: `
         import React from 'react';
         import { hydrateRoot } from 'react-dom/client';
-        import { MdAvatar, MdButton, MdCheckbox, MdMultiSelect, MdTextField } from './src/server.ts';
+        import { AwcAvatar, AwcButton, AwcCheckbox, AwcMultiSelect, AwcTextField } from './src/server.ts';
         const initial = ${JSON.stringify(props)};
         window.events = []; window.recoveries = []; window.refCalls = [];
         function App() {
@@ -48,18 +48,18 @@ for (const [version, packagePath] of [
           }, []);
           const buttonRef = React.useCallback(node => window.refCalls.push(node ? 'set-' + revision : 'clear-' + revision), [revision]);
           return React.createElement(React.Fragment, null,
-            React.createElement(MdTextField, {...initial.field, key:'f'+mount, value: revision ? 'updated "value"' : initial.field.value}),
-            React.createElement(MdAvatar, {...initial.avatar, key:'a'+mount}),
-            React.createElement(MdButton, {...initial.button, key:'b'+mount, ref:buttonRef, onMdClick:event => {
+            React.createElement(AwcTextField, {...initial.field, key:'f'+mount, value: revision ? 'updated "value"' : initial.field.value}),
+            React.createElement(AwcAvatar, {...initial.avatar, key:'a'+mount}),
+            React.createElement(AwcButton, {...initial.button, key:'b'+mount, ref:buttonRef, onMdClick:event => {
               event.preventDefault();
               window.events.push({kind:'click', revision, cancelable:event.cancelable, prevented:event.defaultPrevented});
             }}),
-            React.createElement(MdCheckbox, {...initial.checkbox, key:'c'+mount, checked,
+            React.createElement(AwcCheckbox, {...initial.checkbox, key:'c'+mount, checked,
               onMdChange:event => { window.events.push({kind:'change', checked:event.detail.checked}); setChecked(event.detail.checked); }
             }),
-            React.createElement(MdTextField, initial.disabledField),
-            React.createElement(MdCheckbox, initial.disabledCheckbox),
-            React.createElement(MdMultiSelect, initial.multi),
+            React.createElement(AwcTextField, initial.disabledField),
+            React.createElement(AwcCheckbox, initial.disabledCheckbox),
+            React.createElement(AwcMultiSelect, initial.multi),
           );
         }
         window.claimReact = () => hydrateRoot(document.querySelector('#root'), React.createElement(React.StrictMode,null,React.createElement(App)), {

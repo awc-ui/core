@@ -181,8 +181,8 @@ one tap away without leaving the page.
   `}
   react={`import { useState } from 'react';
 import {
-  MdButton, MdChip, MdList, MdListItem, MdMeter, MdSideSheet,
-  MdStatusDot, MdStep, MdStepper,
+  AwcButton, AwcChip, AwcList, AwcListItem, AwcMeter, AwcSideSheet,
+  AwcStatusDot, AwcStep, AwcStepper,
 } from '@awc-ui/react';
 
 const STAGES = [
@@ -219,51 +219,51 @@ export default function OrderTracking() {
       <header style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
         <h2 style={{ margin: 0 }}>Order #48213</h2>
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
-          <MdChip label={current.chip} color={current.color} appearance="filled" />
+          <AwcChip label={current.chip} color={current.color} appearance="filled" />
           <span style={{ position: 'relative', display: 'inline-flex' }}>
-            <MdStatusDot state={delivered ? 'neutral' : 'online'} live={!delivered}
+            <AwcStatusDot state={delivered ? 'neutral' : 'online'} live={!delivered}
                          label={delivered ? 'Carrier feed closed' : 'Carrier feed live'} />
           </span>
           <span>{delivered ? 'Feed closed' : 'Live feed'}</span>
         </div>
       </header>
 
-      <MdMeter label="Route progress — Bucharest to Cluj-Napoca" max={449}
+      <AwcMeter label="Route progress — Bucharest to Cluj-Napoca" max={449}
                value={current.km} valueText={current.km + ' km of 449 km'}
                color={delivered ? 'success' : 'primary'} showLabel showValue />
 
-      <MdStepper orientation="vertical" nav={false} autoComplete={false}
+      <AwcStepper orientation="vertical" nav={false} autoComplete={false}
                  active={active} label="Shipment timeline">
         {STAGES.map((s, i) => (
-          <MdStep key={s.label} label={s.label} description={s.description}
+          <AwcStep key={s.label} label={s.label} description={s.description}
                   completed={i < active || (delivered && i === active)}
                   editable={i < active}>
             <p style={{ margin: 0 }}>{s.detail}</p>
-          </MdStep>
+          </AwcStep>
         ))}
-      </MdStepper>
+      </AwcStepper>
 
       <div style={{ display: 'flex', gap: 12 }}>
-        <MdButton variant="tonal" disabled={delivered} onMdClick={() => setScan(scan + 1)}>
+        <AwcButton variant="tonal" disabled={delivered} onMdClick={() => setScan(scan + 1)}>
           {delivered ? 'Shipment delivered' : 'Simulate carrier scan'}
-        </MdButton>
-        <MdButton variant="outlined" onMdClick={() => setSupportOpen(true)}>Contact support</MdButton>
+        </AwcButton>
+        <AwcButton variant="outlined" onMdClick={() => setSupportOpen(true)}>Contact support</AwcButton>
       </div>
 
-      <MdSideSheet variant="modal" headline="Delivery support" detached topDivider bottomDivider
+      <AwcSideSheet variant="modal" headline="Delivery support" detached topDivider bottomDivider
                    open={supportOpen} onMdClose={() => setSupportOpen(false)}>
         <p>Order #48213 · AWB 3805 5521 0021</p>
-        <MdList>
-          <MdListItem type="link" href="tel:+40723118402" leadingIcon="call"
+        <AwcList>
+          <AwcListItem type="link" href="tel:+40723118402" leadingIcon="call"
                       headline="Call the courier" supportingText="Andrei V. — +40 723 118 402" />
-          <MdListItem type="link" href="mailto:support@curierexpress.ro" leadingIcon="mail"
+          <AwcListItem type="link" href="mailto:support@curierexpress.ro" leadingIcon="mail"
                       headline="Email support" supportingText="Replies within one business day" />
-          <MdListItem type="button" leadingIcon="report" headline="Report a problem"
+          <AwcListItem type="button" leadingIcon="report" headline="Report a problem"
                       supportingText="Damaged, delayed, or missing parcel"
                       onMdClick={() => setSupportOpen(false)} />
-        </MdList>
-        <MdButton slot="actions" variant="text" onMdClick={() => setSupportOpen(false)}>Done</MdButton>
-      </MdSideSheet>
+        </AwcList>
+        <AwcButton slot="actions" variant="text" onMdClick={() => setSupportOpen(false)}>Done</AwcButton>
+      </AwcSideSheet>
     </div>
   );
 }`}
@@ -361,8 +361,8 @@ export class OrderTrackingComponent {
   vue={`<script setup lang="ts">
 import { computed, ref } from 'vue';
 import {
-  MdButton, MdChip, MdList, MdListItem, MdMeter, MdSideSheet,
-  MdStatusDot, MdStep, MdStepper,
+  AwcButton, AwcChip, AwcList, AwcListItem, AwcMeter, AwcSideSheet,
+  AwcStatusDot, AwcStep, AwcStepper,
 } from '@awc-ui/vue';
 
 const STAGES = [
@@ -399,47 +399,47 @@ function advance() { if (!delivered.value) scan.value += 1; }
   <div class="order-status">
     <header>
       <h2>Order #48213</h2>
-      <MdChip :label="current.chip" :color="current.color" appearance="filled" />
+      <AwcChip :label="current.chip" :color="current.color" appearance="filled" />
       <span style="position: relative; display: inline-flex;">
-        <MdStatusDot :state="delivered ? 'neutral' : 'online'" :live="!delivered"
+        <AwcStatusDot :state="delivered ? 'neutral' : 'online'" :live="!delivered"
                      :label="delivered ? 'Carrier feed closed' : 'Carrier feed live'" />
       </span>
       <span>{{ delivered ? 'Feed closed' : 'Live feed' }}</span>
     </header>
 
-    <MdMeter label="Route progress — Bucharest to Cluj-Napoca" :max="449"
+    <AwcMeter label="Route progress — Bucharest to Cluj-Napoca" :max="449"
              :value="current.km" :valueText="current.km + ' km of 449 km'"
              :color="delivered ? 'success' : 'primary'" :showLabel="true" :showValue="true" />
 
-    <MdStepper orientation="vertical" :nav="false" :autoComplete="false"
+    <AwcStepper orientation="vertical" :nav="false" :autoComplete="false"
                :active="active" label="Shipment timeline">
-      <MdStep v-for="(s, i) in STAGES" :key="s.label" :label="s.label" :description="s.description"
+      <AwcStep v-for="(s, i) in STAGES" :key="s.label" :label="s.label" :description="s.description"
               :completed="i < active || (delivered && i === active)" :editable="i < active">
         <p>{{ s.detail }}</p>
-      </MdStep>
-    </MdStepper>
+      </AwcStep>
+    </AwcStepper>
 
     <div class="actions">
-      <MdButton variant="tonal" :disabled="delivered" @md-click="advance">
+      <AwcButton variant="tonal" :disabled="delivered" @md-click="advance">
         {{ delivered ? 'Shipment delivered' : 'Simulate carrier scan' }}
-      </MdButton>
-      <MdButton variant="outlined" @md-click="supportOpen = true">Contact support</MdButton>
+      </AwcButton>
+      <AwcButton variant="outlined" @md-click="supportOpen = true">Contact support</AwcButton>
     </div>
 
-    <MdSideSheet variant="modal" headline="Delivery support" :detached="true"
+    <AwcSideSheet variant="modal" headline="Delivery support" :detached="true"
                  :topDivider="true" :bottomDivider="true"
                  :open="supportOpen" @md-close="supportOpen = false">
       <p>Order #48213 · AWB 3805 5521 0021</p>
-      <MdList>
-        <MdListItem type="link" href="tel:+40723118402" leadingIcon="call"
+      <AwcList>
+        <AwcListItem type="link" href="tel:+40723118402" leadingIcon="call"
                     headline="Call the courier" supportingText="Andrei V. — +40 723 118 402" />
-        <MdListItem type="link" href="mailto:support@curierexpress.ro" leadingIcon="mail"
+        <AwcListItem type="link" href="mailto:support@curierexpress.ro" leadingIcon="mail"
                     headline="Email support" supportingText="Replies within one business day" />
-        <MdListItem type="button" leadingIcon="report" headline="Report a problem"
+        <AwcListItem type="button" leadingIcon="report" headline="Report a problem"
                     supportingText="Damaged, delayed, or missing parcel" @md-click="supportOpen = false" />
-      </MdList>
-      <MdButton slot="actions" variant="text" @md-click="supportOpen = false">Done</MdButton>
-    </MdSideSheet>
+      </AwcList>
+      <AwcButton slot="actions" variant="text" @md-click="supportOpen = false">Done</AwcButton>
+    </AwcSideSheet>
   </div>
 </template>`}
   svelte={`<script>

@@ -28,7 +28,7 @@ for (const entry of ['components', 'components-csr']) {
 
 test('React named imports retain only the selected wrapper component', async () => {
   const result = await build({
-    stdin: { contents: `export { MdButton } from '${join(root, 'packages/react/dist/index.js')}';`, resolveDir: root },
+    stdin: { contents: `export { AwcButton } from '${join(root, 'packages/react/dist/index.js')}';`, resolveDir: root },
     alias: { '@awc-ui/core': core },
     bundle: true, write: false, format: 'esm', platform: 'browser', minify: true, metafile: true,
     external: ['react', 'react-dom', 'react/jsx-runtime'], logLevel: 'silent',

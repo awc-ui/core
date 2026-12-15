@@ -205,13 +205,13 @@ actually set the value.
   });
 </script>`}
   react={`import { useState } from 'react';
-import { MdSlider } from '@awc-ui/react';
+import { AwcSlider } from '@awc-ui/react';
 
 export function CappedZoom() {
   const [value, setValue] = useState(40);
 
   return (
-    <MdSlider
+    <AwcSlider
       controlled
       labeled
       aria-label="Zoom"
@@ -344,7 +344,7 @@ input, no `mdChange` plumbing of your own.
     console.log(data.get('volume'), data.getAll('price'));   // "60", ["20", "80"]
   });
 </script>`}
-  react={`import { MdSlider, MdButton } from '@awc-ui/react';
+  react={`import { AwcSlider, AwcButton } from '@awc-ui/react';
 
 export function PreferencesForm() {
   function onSubmit(e) {
@@ -355,8 +355,8 @@ export function PreferencesForm() {
 
   return (
     <form onSubmit={onSubmit}>
-      <MdSlider name="volume" value={60} labeled aria-label="Volume" />
-      <MdSlider
+      <AwcSlider name="volume" value={60} labeled aria-label="Volume" />
+      <AwcSlider
         name="price"
         range
         valueStart={20}
@@ -365,8 +365,8 @@ export function PreferencesForm() {
         ariaLabelStart="Minimum price"
         ariaLabelEnd="Maximum price"
       />
-      <MdButton type="submit" variant="filled">Submit</MdButton>
-      <MdButton type="reset" variant="outlined">Reset</MdButton>
+      <AwcButton type="submit" variant="filled">Submit</AwcButton>
+      <AwcButton type="reset" variant="outlined">Reset</AwcButton>
     </form>
   );
 }`}
@@ -536,11 +536,11 @@ both correct, and take the moved thumb from `mdDragStart` / `mdFocus`
   s.addEventListener('mdChange', (e) => save(e.detail.value));      // committed
   s.addEventListener('mdDragEnd', (e) => console.log('drag done', e.detail.thumb));
 </script>`}
-  react={`import { MdSlider } from '@awc-ui/react';
+  react={`import { AwcSlider } from '@awc-ui/react';
 
 export function VolumeSlider() {
   return (
-    <MdSlider
+    <AwcSlider
       aria-label="Volume"
       value={60}
       valueIndicator

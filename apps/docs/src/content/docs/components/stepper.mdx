@@ -244,7 +244,7 @@ the reason on the step. Back is never gated:
   syncNav();
 </script>`}
   react={`import { useRef, useState } from 'react';
-import { MdButton, MdStep, MdStepper } from '@awc-ui/react';
+import { AwcButton, AwcStep, AwcStepper } from '@awc-ui/react';
 
 export function Checkout() {
   const wiz = useRef(null);
@@ -297,23 +297,23 @@ export function Checkout() {
   }
 
   return (
-    <MdStepper
+    <AwcStepper
       ref={wiz}
       label="Checkout"
       onMdBeforeChange={onBeforeChange}
       onMdStepChange={onStepChange}
     >
-      <MdStep ref={(el) => (steps.current[0] = el)} label="Cart" />
-      <MdStep ref={(el) => (steps.current[1] = el)} label="Shipping" />
-      <MdStep ref={(el) => (steps.current[2] = el)} label="Payment" />
-      <MdStep ref={(el) => (steps.current[3] = el)} label="Review" />
+      <AwcStep ref={(el) => (steps.current[0] = el)} label="Cart" />
+      <AwcStep ref={(el) => (steps.current[1] = el)} label="Shipping" />
+      <AwcStep ref={(el) => (steps.current[2] = el)} label="Payment" />
+      <AwcStep ref={(el) => (steps.current[3] = el)} label="Review" />
       <div slot="content">
         <span>{msg}</span>
         {showFix && (
-          <MdButton variant="tonal" size="sm" onMdClick={onFix}>Use a valid card</MdButton>
+          <AwcButton variant="tonal" size="sm" onMdClick={onFix}>Use a valid card</AwcButton>
         )}
       </div>
-    </MdStepper>
+    </AwcStepper>
   );
 }`}
   angular={`import { Component, ElementRef, QueryList, ViewChild, ViewChildren } from '@angular/core';
@@ -588,7 +588,7 @@ invisible to screen-reader users.
   });
 </script>`}
   react={`import { useRef } from 'react';
-import { MdStep, MdStepper } from '@awc-ui/react';
+import { AwcStep, AwcStepper } from '@awc-ui/react';
 
 export function Checkout({ save }) {
   const wiz = useRef(null);
@@ -604,13 +604,13 @@ export function Checkout({ save }) {
   }
 
   return (
-    <MdStepper ref={wiz} label="Checkout" onMdBeforeChange={onBeforeChange}>
-      <MdStep label="Cart" />
-      <MdStep label="Shipping" />
-      <MdStep label="Payment" />
-      <MdStep label="Review" />
+    <AwcStepper ref={wiz} label="Checkout" onMdBeforeChange={onBeforeChange}>
+      <AwcStep label="Cart" />
+      <AwcStep label="Shipping" />
+      <AwcStep label="Payment" />
+      <AwcStep label="Review" />
       <div slot="content">…</div>
-    </MdStepper>
+    </AwcStepper>
   );
 }`}
   angular={`import { Component, ElementRef, ViewChild } from '@angular/core';
@@ -755,7 +755,7 @@ is yours to confirm:
   });
 </script>`}
   react={`import { useRef } from 'react';
-import { MdStep, MdStepper } from '@awc-ui/react';
+import { AwcStep, AwcStepper } from '@awc-ui/react';
 
 export function Checkout({ saveToServer }) {
   const steps = useRef([]);
@@ -766,11 +766,11 @@ export function Checkout({ saveToServer }) {
   }
 
   return (
-    <MdStepper label="Checkout" autoComplete={false} onMdStepChange={onStepChange}>
-      <MdStep ref={(el) => (steps.current[0] = el)} label="Cart" />
-      <MdStep ref={(el) => (steps.current[1] = el)} label="Payment" />
-      <MdStep ref={(el) => (steps.current[2] = el)} label="Review" />
-    </MdStepper>
+    <AwcStepper label="Checkout" autoComplete={false} onMdStepChange={onStepChange}>
+      <AwcStep ref={(el) => (steps.current[0] = el)} label="Cart" />
+      <AwcStep ref={(el) => (steps.current[1] = el)} label="Payment" />
+      <AwcStep ref={(el) => (steps.current[2] = el)} label="Review" />
+    </AwcStepper>
   );
 }`}
   angular={`import { Component, ElementRef, QueryList, ViewChildren } from '@angular/core';
@@ -1125,22 +1125,22 @@ stepper's methods:
   document.getElementById('next').addEventListener('mdClick', () => w.next());
 </script>`}
   react={`import { useRef } from 'react';
-import { MdButton, MdStep, MdStepper } from '@awc-ui/react';
+import { AwcButton, AwcStep, AwcStepper } from '@awc-ui/react';
 
 export function Checkout() {
   const wiz = useRef(null);
 
   return (
     <>
-      <MdStepper ref={wiz} nav={false} label="Checkout">
-        <MdStep label="Cart" />
-        <MdStep label="Payment" />
-        <MdStep label="Review" />
+      <AwcStepper ref={wiz} nav={false} label="Checkout">
+        <AwcStep label="Cart" />
+        <AwcStep label="Payment" />
+        <AwcStep label="Review" />
         <div slot="content">…</div>
-      </MdStepper>
+      </AwcStepper>
 
-      <MdButton onMdClick={() => wiz.current?.prev()}>Back</MdButton>
-      <MdButton variant="filled" onMdClick={() => wiz.current?.next()}>Continue</MdButton>
+      <AwcButton onMdClick={() => wiz.current?.prev()}>Back</AwcButton>
+      <AwcButton variant="filled" onMdClick={() => wiz.current?.next()}>Continue</AwcButton>
     </>
   );
 }`}
@@ -1226,7 +1226,7 @@ wizards with heavy per-step forms.
   });
 </script>`}
   react={`import { useState } from 'react';
-import { MdStep, MdStepper } from '@awc-ui/react';
+import { AwcStep, AwcStepper } from '@awc-ui/react';
 
 export function Deploy() {
   const [active, setActive] = useState(0);
@@ -1234,16 +1234,16 @@ export function Deploy() {
   // Rendering the panel only when it is active tears the child down for real —
   // lazy alone leaves slotted elements connected in the light DOM.
   return (
-    <MdStepper
+    <AwcStepper
       orientation="vertical"
       label="Deploy"
       active={active}
       onMdStepChange={(e) => setActive(e.detail.index)}
     >
-      <MdStep label="Connect repo">{active === 0 && <RepoPicker />}</MdStep>
-      <MdStep label="Configure build">{active === 1 && <BuildForm />}</MdStep>
-      <MdStep label="Deploy">{active === 2 && <DeployPanel />}</MdStep>
-    </MdStepper>
+      <AwcStep label="Connect repo">{active === 0 && <RepoPicker />}</AwcStep>
+      <AwcStep label="Configure build">{active === 1 && <BuildForm />}</AwcStep>
+      <AwcStep label="Deploy">{active === 2 && <DeployPanel />}</AwcStep>
+    </AwcStepper>
   );
 }`}
   angular={`import { Component } from '@angular/core';
@@ -1402,13 +1402,13 @@ order may need the wording adjusted to fit.
   wiz.addEventListener('mdComplete', () => submitOrder());
 </script>`}
   react={`import { useState } from 'react';
-import { MdStep, MdStepper } from '@awc-ui/react';
+import { AwcStep, AwcStepper } from '@awc-ui/react';
 
 export function Checkout({ panels, validateStep, submitOrder }) {
   const [step, setStep] = useState(0);
 
   return (
-    <MdStepper
+    <AwcStepper
       label="Checkout progress"
       onMdBeforeChange={(e) => {
         const { index, previous } = e.detail;                // cancelable
@@ -1417,11 +1417,11 @@ export function Checkout({ panels, validateStep, submitOrder }) {
       onMdStepChange={(e) => setStep(e.detail.index)}        // after the move
       onMdComplete={() => submitOrder()}                     // last step finished
     >
-      <MdStep label="Account" />
-      <MdStep label="Payment" />
-      <MdStep label="Review" />
+      <AwcStep label="Account" />
+      <AwcStep label="Payment" />
+      <AwcStep label="Review" />
       <div slot="content">{panels[step]}</div>
-    </MdStepper>
+    </AwcStepper>
   );
 }`}
   angular={`import { Component } from '@angular/core';

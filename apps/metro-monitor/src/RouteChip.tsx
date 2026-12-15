@@ -1,5 +1,5 @@
 import { t } from "./i18n.mjs";
-import { MdChip } from "@awc-ui/react";
+import { AwcChip } from "@awc-ui/react";
 import { lines } from "./model.mjs";
 import "./route-chips.css";
 
@@ -17,7 +17,7 @@ export function RouteChip({
   });
 
   return (
-    <MdChip
+    <AwcChip
       className={`route-chip ${line}`}
       variant="assist"
       appearance="filled"

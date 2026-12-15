@@ -2,11 +2,11 @@
 
 // Objects/arrays have no attribute form — the React wrapper sets xAxis/series/
 // yAxis as JS properties on the custom element, so this must be a client component.
-import { MdLineChart } from '@awc-ui/react';
+import { AwcLineChart } from '@awc-ui/react';
 
 export function SessionsChart() {
   return (
-    <MdLineChart
+    <AwcLineChart
       label="Sessions"
       subtitle="Last 8 weeks"
       curve="monotone"

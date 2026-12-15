@@ -187,8 +187,8 @@ pauses everything at once — flagged by a warning
     });
   `}
   react={`import {
-  MdAccordion, MdAccordionItem, MdButton, MdChip, MdMultiSelect,
-  MdSelectOption, MdSnackbar, MdSwitch, MdTimePicker,
+  AwcAccordion, AwcAccordionItem, AwcButton, AwcChip, AwcMultiSelect,
+  AwcSelectOption, AwcSnackbar, AwcSwitch, AwcTimePicker,
 } from '@awc-ui/react';
 import { useRef, useState } from 'react';
 
@@ -242,53 +242,53 @@ export function NotificationPreferences() {
     <div style={{ display: 'grid', gap: 20, maxWidth: 640 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <span id="mute-label" style={{ flex: 1 }}>Mute all notifications</span>
-        {muted && <MdChip color="warning" appearance="filled" label="Notifications paused" />}
-        <MdSwitch icons aria-labelledby="mute-label" selected={muted}
+        {muted && <AwcChip color="warning" appearance="filled" label="Notifications paused" />}
+        <AwcSwitch icons aria-labelledby="mute-label" selected={muted}
           onMdChange={(e) => setMuted(e.detail.selected)} />
       </div>
 
-      <MdAccordion headingLevel={3} defaultExpanded={0}>
+      <AwcAccordion headingLevel={3} defaultExpanded={0}>
         {categories.map((cat, ci) => (
-          <MdAccordionItem key={cat.name} headline={cat.name} icon={cat.icon} supportingText={countOn(cat)}>
+          <AwcAccordionItem key={cat.name} headline={cat.name} icon={cat.icon} supportingText={countOn(cat)}>
             {cat.rows.map((row, ri) => (
               <div key={row.label} style={{ display: 'grid', gridTemplateColumns: '1fr 64px 64px 64px', alignItems: 'center' }}>
                 <span>{row.label}</span>
                 {row.cells.map((c, k) => (
-                  <MdSwitch key={c.ch} selected={c.on} disabled={muted || c.locked}
+                  <AwcSwitch key={c.ch} selected={c.on} disabled={muted || c.locked}
                     aria-label={row.label + ' ' + c.ch}
                     onMdChange={(e) => setCell(ci, ri, k, e.detail.selected)} />
                 ))}
               </div>
             ))}
-          </MdAccordionItem>
+          </AwcAccordionItem>
         ))}
-      </MdAccordion>
+      </AwcAccordion>
 
-      <MdMultiSelect label="Weekly digest topics" clearable value={topics}
+      <AwcMultiSelect label="Weekly digest topics" clearable value={topics}
         supportingText="Bundled into one summary email every Monday at 09:00"
         onMdChange={(e) => setTopics(e.detail)}>
-        <MdSelectOption value="releases">Release notes</MdSelectOption>
-        <MdSelectOption value="advisories">Security advisories</MdSelectOption>
-        <MdSelectOption value="roadmap">Roadmap updates</MdSelectOption>
-      </MdMultiSelect>
+        <AwcSelectOption value="releases">Release notes</AwcSelectOption>
+        <AwcSelectOption value="advisories">Security advisories</AwcSelectOption>
+        <AwcSelectOption value="roadmap">Roadmap updates</AwcSelectOption>
+      </AwcMultiSelect>
 
       <div style={{ display: 'flex', gap: 12 }}>
-        <MdTimePicker label="Start" format="24h" minuteStep={15} value={quiet.start}
+        <AwcTimePicker label="Start" format="24h" minuteStep={15} value={quiet.start}
           onMdChange={(e) => setQuiet((q) => ({ ...q, start: e.detail.value }))} />
-        <MdTimePicker label="End" format="24h" minuteStep={15} value={quiet.end}
+        <AwcTimePicker label="End" format="24h" minuteStep={15} value={quiet.end}
           onMdChange={(e) => setQuiet((q) => ({ ...q, end: e.detail.value }))} />
       </div>
 
-      <MdButton variant="filled" onMdClick={save}>Save preferences</MdButton>
-      <MdSnackbar ref={bar} message={message} closeable />
+      <AwcButton variant="filled" onMdClick={save}>Save preferences</AwcButton>
+      <AwcSnackbar ref={bar} message={message} closeable />
     </div>
   );
 }`}
   angular={`import { Component, ElementRef, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
-  MdAccordion, MdAccordionItem, MdButton, MdChip, MdMultiSelect,
-  MdSelectOption, MdSnackbar, MdSwitch, MdTimePicker,
+  AwcAccordion, AwcAccordionItem, AwcButton, AwcChip, AwcMultiSelect,
+  AwcSelectOption, AwcSnackbar, AwcSwitch, AwcTimePicker,
   SelectValueAccessor, SwitchValueAccessor,
 } from '@awc-ui/angular';
 
@@ -301,8 +301,8 @@ const cell = (ch: string, on: boolean, locked = false): Cell => ({ ch, on, locke
   selector: 'app-notification-preferences',
   standalone: true,
   imports: [
-    FormsModule, MdAccordion, MdAccordionItem, MdButton, MdChip, MdMultiSelect,
-    MdSelectOption, MdSnackbar, MdSwitch, MdTimePicker,
+    FormsModule, AwcAccordion, AwcAccordionItem, AwcButton, AwcChip, AwcMultiSelect,
+    AwcSelectOption, AwcSnackbar, AwcSwitch, AwcTimePicker,
     SelectValueAccessor, SwitchValueAccessor,
   ],
   template: [
@@ -374,8 +374,8 @@ export class NotificationPreferencesComponent {
 }`}
   vue={`<script setup lang="ts">
 import {
-  MdAccordion, MdAccordionItem, MdButton, MdChip, MdMultiSelect,
-  MdSelectOption, MdSnackbar, MdSwitch, MdTimePicker,
+  AwcAccordion, AwcAccordionItem, AwcButton, AwcChip, AwcMultiSelect,
+  AwcSelectOption, AwcSnackbar, AwcSwitch, AwcTimePicker,
 } from '@awc-ui/vue';
 import { reactive, ref } from 'vue';
 
@@ -421,42 +421,42 @@ function save() {
   <div style="display: grid; gap: 20px; max-width: 640px;">
     <div style="display: flex; align-items: center; gap: 12px;">
       <span id="mute-label" style="flex: 1;">Mute all notifications</span>
-      <MdChip v-if="muted" color="warning" appearance="filled" label="Notifications paused" />
-      <MdSwitch icons aria-labelledby="mute-label" :selected="muted"
+      <AwcChip v-if="muted" color="warning" appearance="filled" label="Notifications paused" />
+      <AwcSwitch icons aria-labelledby="mute-label" :selected="muted"
         @md-change="muted = $event.detail.selected" />
     </div>
 
-    <MdAccordion :heading-level="3" :default-expanded="0">
-      <MdAccordionItem v-for="cat in categories" :key="cat.name"
+    <AwcAccordion :heading-level="3" :default-expanded="0">
+      <AwcAccordionItem v-for="cat in categories" :key="cat.name"
         :headline="cat.name" :icon="cat.icon" :supporting-text="countOn(cat)">
         <div v-for="row in cat.rows" :key="row.label"
           style="display: grid; grid-template-columns: 1fr 64px 64px 64px; align-items: center;">
           <span>{{ row.label }}</span>
-          <MdSwitch v-for="c in row.cells" :key="c.ch" :selected="c.on"
+          <AwcSwitch v-for="c in row.cells" :key="c.ch" :selected="c.on"
             :disabled="muted || c.locked" :aria-label="row.label + ' ' + c.ch"
             @md-change="c.on = $event.detail.selected" />
         </div>
-      </MdAccordionItem>
-    </MdAccordion>
+      </AwcAccordionItem>
+    </AwcAccordion>
 
-    <MdMultiSelect label="Weekly digest topics" clearable :value="topics"
+    <AwcMultiSelect label="Weekly digest topics" clearable :value="topics"
       supporting-text="Bundled into one summary email every Monday at 09:00"
       @md-change="topics = $event.detail">
-      <MdSelectOption value="releases">Release notes</MdSelectOption>
-      <MdSelectOption value="advisories">Security advisories</MdSelectOption>
-      <MdSelectOption value="roadmap">Roadmap updates</MdSelectOption>
-    </MdMultiSelect>
+      <AwcSelectOption value="releases">Release notes</AwcSelectOption>
+      <AwcSelectOption value="advisories">Security advisories</AwcSelectOption>
+      <AwcSelectOption value="roadmap">Roadmap updates</AwcSelectOption>
+    </AwcMultiSelect>
 
     <div style="display: flex; gap: 12px;">
-      <MdTimePicker label="Start" format="24h" :minute-step="15" :value="quietStart"
+      <AwcTimePicker label="Start" format="24h" :minute-step="15" :value="quietStart"
         @md-change="quietStart = $event.detail.value" />
-      <MdTimePicker label="End" format="24h" :minute-step="15" :value="quietEnd"
+      <AwcTimePicker label="End" format="24h" :minute-step="15" :value="quietEnd"
         @md-change="quietEnd = $event.detail.value" />
     </div>
 
-    <MdButton variant="filled" @md-click="save">Save preferences</MdButton>
+    <AwcButton variant="filled" @md-click="save">Save preferences</AwcButton>
   </div>
-  <MdSnackbar ref="bar" closeable />
+  <AwcSnackbar ref="bar" closeable />
 </template>`}
   svelte={`<script>
   // Register the awc-* elements once in your client entry:

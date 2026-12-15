@@ -490,7 +490,7 @@ the selection, and a summary written back into the page on `mdClose`.
   panel.addEventListener('mdClose', () => trigger.focus({ preventScroll: true }));
 \x3C/script>`}
   react={`import { useState } from 'react';
-import { MdSideSheet, MdButton, MdCheckbox } from '@awc-ui/react';
+import { AwcSideSheet, AwcButton, AwcCheckbox } from '@awc-ui/react';
 
 const FILTERS = ['In stock', 'On sale'];
 
@@ -504,12 +504,12 @@ export function FilterPanel() {
 
   return (
     <>
-      <MdButton variant="filled" icon="filter_list" onMdClick={() => setOpen(true)}>
+      <AwcButton variant="filled" icon="filter_list" onMdClick={() => setOpen(true)}>
         Filter results
-      </MdButton>
+      </AwcButton>
       <span>{applied.length ? applied.join(', ') : 'No filters applied.'}</span>
 
-      <MdSideSheet
+      <AwcSideSheet
         variant="modal"
         side="end"
         headline="Filter results"
@@ -520,22 +520,22 @@ export function FilterPanel() {
       >
         {FILTERS.map((name) => (
           <label key={name}>
-            <MdCheckbox checked={draft.includes(name)} onMdChange={() => toggle(name)} />
+            <AwcCheckbox checked={draft.includes(name)} onMdChange={() => toggle(name)} />
             {name}
           </label>
         ))}
 
-        <MdButton slot="actions" variant="text" onMdClick={() => setDraft([])}>
+        <AwcButton slot="actions" variant="text" onMdClick={() => setDraft([])}>
           Reset
-        </MdButton>
-        <MdButton
+        </AwcButton>
+        <AwcButton
           slot="actions"
           variant="filled"
           onMdClick={() => { setApplied(draft); setOpen(false); }}
         >
           Apply
-        </MdButton>
-      </MdSideSheet>
+        </AwcButton>
+      </AwcSideSheet>
     </>
   );
 }`}
@@ -765,7 +765,7 @@ call. Treat them as the same event and you will handle every dismissal twice.
   panel.addEventListener('mdClose', () => trigger.focus({ preventScroll: true }));
 \x3C/script>`}
   react={`import { useState } from 'react';
-import { MdSideSheet, MdButton } from '@awc-ui/react';
+import { AwcSideSheet, AwcButton } from '@awc-ui/react';
 
 export function FiltersPanel() {
   const [open, setOpen] = useState(false);
@@ -774,9 +774,9 @@ export function FiltersPanel() {
 
   return (
     <>
-      <MdButton variant="filled" onMdClick={() => setOpen(true)}>Open the panel</MdButton>
+      <AwcButton variant="filled" onMdClick={() => setOpen(true)}>Open the panel</AwcButton>
 
-      <MdSideSheet
+      <AwcSideSheet
         variant="modal"
         open={open}
         headline={headline}
@@ -935,7 +935,7 @@ yours to do. Here is that step, per technology.
   panel.addEventListener('mdClose', () => trigger.focus({ preventScroll: true }));
 \x3C/script>`}
   react={`import { useState } from 'react';
-import { MdSideSheet, MdButton } from '@awc-ui/react';
+import { AwcSideSheet, AwcButton } from '@awc-ui/react';
 
 const VIEWS = {
   root: { headline: 'Filters', back: false },
@@ -948,11 +948,11 @@ export function NestedFilters() {
 
   return (
     <>
-      <MdButton variant="filled" onMdClick={() => { setView('root'); setOpen(true); }}>
+      <AwcButton variant="filled" onMdClick={() => { setView('root'); setOpen(true); }}>
         Filters
-      </MdButton>
+      </AwcButton>
 
-      <MdSideSheet
+      <AwcSideSheet
         variant="modal"
         open={open}
         headline={VIEWS[view].headline}
@@ -965,7 +965,7 @@ export function NestedFilters() {
         ) : (
           <p>Acme · Globex · Initech</p>
         )}
-      </MdSideSheet>
+      </AwcSideSheet>
     </>
   );
 }`}

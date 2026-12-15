@@ -109,7 +109,7 @@ in a real `<form>` — `required` blocks submission until the code is complete.
     dialog.querySelector('[data-dialog-close]').addEventListener('click', () => { dialog.open = false; });
   `}
   react={`import { useEffect, useState } from 'react';
-import { MdButton, MdDialog, MdLoadingIndicator, MdOtpField } from '@awc-ui/react';
+import { AwcButton, AwcDialog, AwcLoadingIndicator, AwcOtpField } from '@awc-ui/react';
 
 export default function TwoFactorVerification() {
   const [code, setCode] = useState('');
@@ -155,7 +155,7 @@ export default function TwoFactorVerification() {
           <span style={{ font: 'var(--md-sys-typescale-headline-small)' }}>Check your phone</span>
           <span style={{ font: 'var(--md-sys-typescale-body-medium)', color: 'var(--md-sys-color-on-surface-variant)' }}>We sent a code to +40 ••• ••• •12</span>
         </div>
-        <MdOtpField
+        <AwcOtpField
           name="code"
           length={6}
           required
@@ -169,37 +169,37 @@ export default function TwoFactorVerification() {
           readOnly={verified}
           onMdInput={(e) => setCode(e.detail)}
         />
-        <MdButton type="submit" variant="filled" fullWidth>
+        <AwcButton type="submit" variant="filled" fullWidth>
           {verified ? 'Verified ✓' : 'Verify'}
-        </MdButton>
-        {verifying && <MdLoadingIndicator aria-label="Verifying code" style={{ justifySelf: 'center' }} />}
+        </AwcButton>
+        {verifying && <AwcLoadingIndicator aria-label="Verifying code" style={{ justifySelf: 'center' }} />}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
-          <MdButton variant="text" disabled={secondsLeft > 0} onMdClick={resend}>
+          <AwcButton variant="text" disabled={secondsLeft > 0} onMdClick={resend}>
             {secondsLeft > 0 ? 'Resend code (' + secondsLeft + ')' : 'Resend code'}
-          </MdButton>
-          <MdButton variant="text" onMdClick={() => setBackupOpen(true)}>Use a backup code</MdButton>
+          </AwcButton>
+          <AwcButton variant="text" onMdClick={() => setBackupOpen(true)}>Use a backup code</AwcButton>
         </div>
       </form>
 
-      <MdDialog open={backupOpen} headline="Use a backup code" onMdClose={() => setBackupOpen(false)}>
+      <AwcDialog open={backupOpen} headline="Use a backup code" onMdClose={() => setBackupOpen(false)}>
         <p style={{ margin: '0 0 12px', font: 'var(--md-sys-typescale-body-medium)' }}>
           Enter one of the ten single-use recovery codes you saved when enabling
           two-factor authentication.
         </p>
-        <MdOtpField length={8} validationType="alphanumeric" transform="uppercase" groupSize={4} label="Backup code" supportingText="Format: XXXX-XXXX" />
-        <MdButton slot="action" variant="text" onMdClick={() => setBackupOpen(false)}>Cancel</MdButton>
-        <MdButton slot="action" variant="filled">Verify backup code</MdButton>
-      </MdDialog>
+        <AwcOtpField length={8} validationType="alphanumeric" transform="uppercase" groupSize={4} label="Backup code" supportingText="Format: XXXX-XXXX" />
+        <AwcButton slot="action" variant="text" onMdClick={() => setBackupOpen(false)}>Cancel</AwcButton>
+        <AwcButton slot="action" variant="filled">Verify backup code</AwcButton>
+      </AwcDialog>
     </>
   );
 }`}
   angular={`import { Component, OnDestroy, OnInit } from '@angular/core';
-import { MdButton, MdDialog, MdLoadingIndicator, MdOtpField } from '@awc-ui/angular';
+import { AwcButton, AwcDialog, AwcLoadingIndicator, AwcOtpField } from '@awc-ui/angular';
 
 @Component({
   selector: 'app-two-factor-verification',
   standalone: true,
-  imports: [MdOtpField, MdButton, MdLoadingIndicator, MdDialog],
+  imports: [AwcOtpField, AwcButton, AwcLoadingIndicator, AwcDialog],
   template:
     '<form class="tfa" (submit)="onSubmit($event)">' +
     '  <div class="tfa-head">' +
@@ -287,7 +287,7 @@ export class TwoFactorVerificationComponent implements OnInit, OnDestroy {
 }`}
   vue={`<script setup lang="ts">
 import { ref } from 'vue';
-import { MdButton, MdDialog, MdLoadingIndicator, MdOtpField } from '@awc-ui/vue';
+import { AwcButton, AwcDialog, AwcLoadingIndicator, AwcOtpField } from '@awc-ui/vue';
 
 const code = ref('');
 const verifying = ref(false);
@@ -338,7 +338,7 @@ function resend() {
       <span class="tfa-title">Check your phone</span>
       <span class="tfa-sub">We sent a code to +40 ••• ••• •12</span>
     </div>
-    <MdOtpField
+    <AwcOtpField
       name="code"
       :length="6"
       :required="true"
@@ -352,22 +352,22 @@ function resend() {
       :readOnly="verified"
       @mdInput="code = $event.detail"
     />
-    <MdButton type="submit" variant="filled" :fullWidth="true">{{ verified ? 'Verified ✓' : 'Verify' }}</MdButton>
-    <MdLoadingIndicator v-if="verifying" class="tfa-spinner" aria-label="Verifying code" />
+    <AwcButton type="submit" variant="filled" :fullWidth="true">{{ verified ? 'Verified ✓' : 'Verify' }}</AwcButton>
+    <AwcLoadingIndicator v-if="verifying" class="tfa-spinner" aria-label="Verifying code" />
     <div class="tfa-row">
-      <MdButton variant="text" :disabled="secondsLeft > 0" @mdClick="resend">
+      <AwcButton variant="text" :disabled="secondsLeft > 0" @mdClick="resend">
         {{ secondsLeft > 0 ? 'Resend code (' + secondsLeft + ')' : 'Resend code' }}
-      </MdButton>
-      <MdButton variant="text" @mdClick="backupOpen = true">Use a backup code</MdButton>
+      </AwcButton>
+      <AwcButton variant="text" @mdClick="backupOpen = true">Use a backup code</AwcButton>
     </div>
   </form>
 
-  <MdDialog :open="backupOpen" headline="Use a backup code" @mdClose="backupOpen = false">
+  <AwcDialog :open="backupOpen" headline="Use a backup code" @mdClose="backupOpen = false">
     <p>Enter one of the ten single-use recovery codes you saved when enabling two-factor authentication.</p>
-    <MdOtpField :length="8" validationType="alphanumeric" transform="uppercase" :groupSize="4" label="Backup code" supportingText="Format: XXXX-XXXX" />
-    <MdButton slot="action" variant="text" @mdClick="backupOpen = false">Cancel</MdButton>
-    <MdButton slot="action" variant="filled">Verify backup code</MdButton>
-  </MdDialog>
+    <AwcOtpField :length="8" validationType="alphanumeric" transform="uppercase" :groupSize="4" label="Backup code" supportingText="Format: XXXX-XXXX" />
+    <AwcButton slot="action" variant="text" @mdClick="backupOpen = false">Cancel</AwcButton>
+    <AwcButton slot="action" variant="filled">Verify backup code</AwcButton>
+  </AwcDialog>
 </template>
 
 <style scoped>

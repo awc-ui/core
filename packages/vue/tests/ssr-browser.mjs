@@ -43,15 +43,15 @@ try {
       }));
     } }],
   });
-  const { MdTabs, MdTab, MdCheckbox, MdMultiSelect, MdTextField } = await import(pathToFileURL(serverWrappers));
+  const { AwcTabs, AwcTab, AwcCheckbox, AwcMultiSelect, AwcTextField } = await import(pathToFileURL(serverWrappers));
   const html = await renderVue(createSSRApp({ render: () => h('main', [
-    h(MdTabs, { activeTabIndex: 1 }, () => [h(MdTab, { label: 'Overview' }), h(MdTab, { label: 'Activity' })]),
+    h(AwcTabs, { activeTabIndex: 1 }, () => [h(AwcTab, { label: 'Overview' }), h(AwcTab, { label: 'Activity' })]),
     h('form', { id: 'form' }, [
-      h(MdCheckbox, { ...checkbox, modelValue: true }),
-      h(MdTextField, enabled),
-      h(MdTextField, disabled),
+      h(AwcCheckbox, { ...checkbox, modelValue: true }),
+      h(AwcTextField, enabled),
+      h(AwcTextField, disabled),
     ]),
-    h(MdMultiSelect, { id: 'multi', options, modelValue: values }),
+    h(AwcMultiSelect, { id: 'multi', options, modelValue: values }),
   ]) }));
   const rendered = await hydrate(html, { fullDocument: false, serializeShadowRoot: 'declarative-shadow-dom' });
   assert.deepEqual(rendered.diagnostics.filter(item => item.level === 'error'), []);
@@ -67,18 +67,18 @@ try {
       const disabled = ${JSON.stringify(disabled)};
       const checkbox = ${JSON.stringify(checkbox)};
       export async function mountWrappers() {
-        const { MdTabs, MdTab, MdCheckbox, MdMultiSelect, MdTextField } = await import('./packages/vue/lib/components.ts');
+        const { AwcTabs, AwcTab, AwcCheckbox, AwcMultiSelect, AwcTextField } = await import('./packages/vue/lib/components.ts');
         const checked = ref(true);
         const choices = ref(${JSON.stringify(values)});
         window.checkboxModel = checked;
         createSSRApp({ render: () => h('main', [
-          h(MdTabs, { activeTabIndex: 1 }, () => [h(MdTab, { label: 'Overview' }), h(MdTab, { label: 'Activity' })]),
+          h(AwcTabs, { activeTabIndex: 1 }, () => [h(AwcTab, { label: 'Overview' }), h(AwcTab, { label: 'Activity' })]),
           h('form', { id: 'form' }, [
-            h(MdCheckbox, { ...checkbox, modelValue: checked.value, 'onUpdate:modelValue': value => checked.value = value }),
-            h(MdTextField, enabled),
-            h(MdTextField, disabled),
+            h(AwcCheckbox, { ...checkbox, modelValue: checked.value, 'onUpdate:modelValue': value => checked.value = value }),
+            h(AwcTextField, enabled),
+            h(AwcTextField, disabled),
           ]),
-          h(MdMultiSelect, { id: 'multi', options: ${JSON.stringify(options)}, modelValue: choices.value }),
+          h(AwcMultiSelect, { id: 'multi', options: ${JSON.stringify(options)}, modelValue: choices.value }),
         ]) }).mount('#app');
       }
       export function mountRawElements() {

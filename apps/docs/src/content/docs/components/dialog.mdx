@@ -371,7 +371,7 @@ close it four different ways; the log records what fired.
   dialog.addEventListener('mdCancel', () => console.log('dismissed'));
   dialog.addEventListener('mdClose', () => console.log('closed'));
 </script>`}
-  react={`import { MdButton, MdDialog } from '@awc-ui/react';
+  react={`import { AwcButton, AwcDialog } from '@awc-ui/react';
 import { useState } from 'react';
 
 export function DiscardDialog() {
@@ -379,9 +379,9 @@ export function DiscardDialog() {
 
   return (
     <>
-      <MdButton variant="filled" onMdClick={() => setOpen(true)}>Open the dialog</MdButton>
+      <AwcButton variant="filled" onMdClick={() => setOpen(true)}>Open the dialog</AwcButton>
 
-      <MdDialog
+      <AwcDialog
         open={open}
         headline="Discard draft?"
         icon="delete"
@@ -390,9 +390,9 @@ export function DiscardDialog() {
         onMdClose={() => setOpen(false)}
       >
         <p>Your changes will be lost.</p>
-        <MdButton slot="actions" variant="text" onMdClick={() => setOpen(false)}>Cancel</MdButton>
-        <MdButton slot="actions" variant="filled" onMdClick={() => setOpen(false)}>Discard</MdButton>
-      </MdDialog>
+        <AwcButton slot="actions" variant="text" onMdClick={() => setOpen(false)}>Cancel</AwcButton>
+        <AwcButton slot="actions" variant="filled" onMdClick={() => setOpen(false)}>Discard</AwcButton>
+      </AwcDialog>
     </>
   );
 }`}
@@ -491,7 +491,7 @@ That same wiring inside a real destructive confirmation — click-away turned of
   dlg.addEventListener('mdCancel', () => console.log('dismissed'));
   dlg.addEventListener('mdClose', () => restoreFocusToTrigger());
 </script>`}
-  react={`import { MdButton, MdDialog } from '@awc-ui/react';
+  react={`import { AwcButton, AwcDialog } from '@awc-ui/react';
 import { useState } from 'react';
 
 export function DiscardConfirm({ onDiscard }: { onDiscard: () => void }) {
@@ -499,9 +499,9 @@ export function DiscardConfirm({ onDiscard }: { onDiscard: () => void }) {
 
   return (
     <>
-      <MdButton variant="filled" onClick={() => setOpen(true)}>Discard draft</MdButton>
+      <AwcButton variant="filled" onClick={() => setOpen(true)}>Discard draft</AwcButton>
 
-      <MdDialog
+      <AwcDialog
         open={open}
         headline="Discard draft?"
         icon="delete"
@@ -510,11 +510,11 @@ export function DiscardConfirm({ onDiscard }: { onDiscard: () => void }) {
         onMdClose={() => setOpen(false)}
       >
         <p>Your changes will be lost.</p>
-        <MdButton slot="actions" variant="text" onClick={() => setOpen(false)}>Cancel</MdButton>
-        <MdButton slot="actions" variant="filled" onClick={() => { onDiscard(); setOpen(false); }}>
+        <AwcButton slot="actions" variant="text" onClick={() => setOpen(false)}>Cancel</AwcButton>
+        <AwcButton slot="actions" variant="filled" onClick={() => { onDiscard(); setOpen(false); }}>
           Discard
-        </MdButton>
-      </MdDialog>
+        </AwcButton>
+      </AwcDialog>
     </>
   );
 }`}

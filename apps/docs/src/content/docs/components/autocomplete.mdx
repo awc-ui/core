@@ -83,7 +83,7 @@ Three sources, and **slotted options win**:
     {"value":"qro","label":"Querétaro","supportingText":"Mexico"}
   ]'
 ></awc-autocomplete>`}
-  react={`import { MdAutocomplete } from '@awc-ui/react';
+  react={`import { AwcAutocomplete } from '@awc-ui/react';
 
 const CITIES = [
   { value: 'lis', label: 'Lisbon', supportingText: 'Portugal' },
@@ -95,7 +95,7 @@ const CITIES = [
 export function CityPicker() {
   // The wrapper forwards \`options\` as a property, so pass the array itself —
   // the JSON-string form is only needed where you can write attributes alone.
-  return <MdAutocomplete label="City" placeholder="Search cities…" options={CITIES} />;
+  return <AwcAutocomplete label="City" placeholder="Search cities…" options={CITIES} />;
 }`}
   angular={`import { Component } from '@angular/core';
 
@@ -280,14 +280,14 @@ accepts anything — **validating it is yours**.
     el.setCustomValidity(known.has(e.detail) ? '' : 'Unknown tag');
   });
 </script>`}
-  react={`import { MdAutocomplete, MdSelectOption } from '@awc-ui/react';
+  react={`import { AwcAutocomplete, AwcSelectOption } from '@awc-ui/react';
 
 const KNOWN = new Set(['feat', 'fix', 'chore']);
 
 export function TagField() {
   // The event carries the element, so the handler is a prop — no ref, no effect.
   return (
-    <MdAutocomplete
+    <AwcAutocomplete
       freeSolo
       label="Tag"
       onMdChange={(e) => {
@@ -295,10 +295,10 @@ export function TagField() {
         el.setCustomValidity(KNOWN.has(e.detail) ? '' : 'Unknown tag');
       }}
     >
-      <MdSelectOption value="feat">feat</MdSelectOption>
-      <MdSelectOption value="fix">fix</MdSelectOption>
-      <MdSelectOption value="chore">chore</MdSelectOption>
-    </MdAutocomplete>
+      <AwcSelectOption value="feat">feat</AwcSelectOption>
+      <AwcSelectOption value="fix">fix</AwcSelectOption>
+      <AwcSelectOption value="chore">chore</AwcSelectOption>
+    </AwcAutocomplete>
   );
 }`}
   angular={`import { Component } from '@angular/core';
@@ -621,7 +621,7 @@ different shadow root** will never see it. `mdOpen` / `mdClose` are composed.
 
   el.addEventListener('mdChange', (e) => save(e.detail));   // committed selection
 </script>`}
-  react={`import { MdAutocomplete } from '@awc-ui/react';
+  react={`import { AwcAutocomplete } from '@awc-ui/react';
 import { useState } from 'react';
 
 export function CityField() {
@@ -631,7 +631,7 @@ export function CityField() {
   // The wrapper forwards options as a PROPERTY, so the array is just a prop —
   // no ref, no effect. It re-forwards on every state change.
   return (
-    <MdAutocomplete
+    <AwcAutocomplete
       label="City"
       name="city"
       required
@@ -902,7 +902,7 @@ field and rows keep going. See [Density](/behaviour/density/).
     el.value = ['design', 'eng'];
   }
 </script>`}
-  react={`import { MdAutocomplete } from '@awc-ui/react';
+  react={`import { AwcAutocomplete } from '@awc-ui/react';
 
 const TAGS = [
   { value: 'design', label: 'Design' },
@@ -918,7 +918,7 @@ export function DensityScale() {
   return (
     <>
       {[0, -1, -2, -3, -4].map((density) => (
-        <MdAutocomplete
+        <AwcAutocomplete
           key={density}
           multiple
           density={density}

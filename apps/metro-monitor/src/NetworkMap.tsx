@@ -1,10 +1,10 @@
 import { t, formatNumber as fmt, countLabel } from "./i18n.mjs";
 import { useEffect, useId, useRef, useState } from "react";
 import {
-  MdButton,
-  MdChip,
-  MdSegmentedButton,
-  MdSegmentedButtonSet,
+  AwcButton,
+  AwcChip,
+  AwcSegmentedButton,
+  AwcSegmentedButtonSet,
 } from "@awc-ui/react";
 import { stations, statusLabels } from "./model.mjs";
 import {
@@ -123,7 +123,7 @@ export function NetworkMap({
             </small>
           </div>
           <div className="network-playback-actions">
-            <MdButton
+            <AwcButton
               variant="tonal"
               size="xs"
               icon={playing ? "pause" : "play_arrow"}
@@ -132,8 +132,8 @@ export function NetworkMap({
               onMdClick={() => setPlaying((value) => !value)}
             >
               {playing ? t("Pause") : t("Play")}
-            </MdButton>
-            <MdSegmentedButtonSet
+            </AwcButton>
+            <AwcSegmentedButtonSet
               density={-2}
               aria-label={t("Simulation speed")}
               onMdChange={(event) => {
@@ -142,7 +142,7 @@ export function NetworkMap({
               }}
             >
               {[1, 2, 4].map((value) => (
-                <MdSegmentedButton
+                <AwcSegmentedButton
                   key={value}
                   value={String(value)}
                   label={`${fmt(value)}×`}
@@ -153,7 +153,7 @@ export function NetworkMap({
                   noCheckmark
                 />
               ))}
-            </MdSegmentedButtonSet>
+            </AwcSegmentedButtonSet>
           </div>
         </div>
       )}
@@ -323,7 +323,7 @@ export function NetworkMap({
           aria-label={t("Inspect a simulated train")}
         >
           {trains.map((train) => (
-            <MdChip
+            <AwcChip
               key={train.id}
               variant="assist"
               label={train.id}

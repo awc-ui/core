@@ -34,12 +34,14 @@ Use **React**, **Angular**, **Vue**, **Svelte**, or **plain HTML** with optional
 
 Try the interactive web preview in the [Laboratory](https://awc-ui.dev/laboratory/) and copy code for your platform.
 
-## Web component tags in 2.0
+## Web component tags and framework imports
 
 All 84 custom elements use `awc-*`, including `<awc-button>` and `<awc-text-field>`.
-When upgrading, update HTML, selectors and imports together. The [migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/)
-lists every tag and shows how to update an application. Event names such as
-`mdChange` and CSS tokens such as `--md-sys-color-primary` stay the same.
+Starting in 2.1, React, Angular, and Vue export components as `AwcButton`, `AwcTextField`, and other
+`Awc*` names. When upgrading, update HTML, selectors and imports together. The
+[migration guide](https://awc-ui.dev/guides/migrating-to-awc-prefix/) lists every tag
+and shows how to update an application. Event names such as `mdChange` and CSS
+tokens such as `--md-sys-color-primary` stay the same.
 
 ## Packages
 
@@ -67,7 +69,7 @@ In Xcode, choose **File → Add Package Dependencies**, enter `https://github.co
 For a Swift package, add this entry to the dependencies in `Package.swift`.
 
 ```swift
-.package(url: "https://github.com/awc-ui/swiftui.git", exact: "2.0.0")
+.package(url: "https://github.com/awc-ui/swiftui.git", exact: "2.1.0")
 ```
 
 [Link the target and render your first SwiftUI button](packages/native-ios/README.md#add-the-package-in-packageswift)
@@ -81,7 +83,7 @@ Enable Compose and include `google()` and `mavenCentral()` in the repositories i
 
 ```kotlin
 dependencies {
-    implementation("dev.awc-ui:compose:2.0.0")
+    implementation("dev.awc-ui:compose:2.1.0")
 }
 ```
 
@@ -93,7 +95,7 @@ dependencies {
 <summary><strong>Blazor · NuGet</strong></summary>
 
 ```sh
-dotnet add package AWCUI.Blazor --version 2.0.0
+dotnet add package AWCUI.Blazor --version 2.1.0
 ```
 
 1. Register `builder.Services.AddAwcBlazor();` in `Program.cs`.

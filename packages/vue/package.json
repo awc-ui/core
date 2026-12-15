@@ -1,7 +1,7 @@
 {
   "name": "@awc-ui/vue",
-  "version": "2.0.0",
-  "description": "Typed Vue 3 wrappers for awc-* Web Components with automatic registration and Nuxt SSR",
+  "version": "2.1.0",
+  "description": "Typed Vue 3 components such as AwcButton for awc-* elements with automatic registration and Nuxt SSR",
   "keywords": [
     "vue",
     "vue3",

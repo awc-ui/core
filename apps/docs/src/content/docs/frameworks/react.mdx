@@ -19,15 +19,15 @@ npm install @awc-ui/react @awc-ui/core
 For a client-rendered React application, import the typed wrapper:
 
 ```tsx
-import { MdButton, MdTextField } from "@awc-ui/react";
+import { AwcButton, AwcTextField } from "@awc-ui/react";
 
 export function ProjectForm() {
   return (
     <form>
-      <MdTextField label="Project name" required />
-      <MdButton variant="filled" type="submit">
+      <AwcTextField label="Project name" required />
+      <AwcButton variant="filled" type="submit">
         Create project
-      </MdButton>
+      </AwcButton>
     </form>
   );
 }
@@ -40,13 +40,13 @@ Shadow DOM on the server, so component styles are present in the first HTML
 response and the custom elements hydrate on the client.
 
 ```tsx
-import { MdButton, MdCard } from "@awc-ui/react/server";
+import { AwcButton, AwcCard } from "@awc-ui/react/server";
 
 export default function Page() {
   return (
-    <MdCard variant="elevated">
-      <MdButton variant="filled">Server rendered</MdButton>
-    </MdCard>
+    <AwcCard variant="elevated">
+      <AwcButton variant="filled">Server rendered</AwcButton>
+    </AwcCard>
   );
 }
 ```

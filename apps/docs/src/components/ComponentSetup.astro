@@ -14,8 +14,8 @@ interface Props {
 
 const { tag, example } = Astro.props;
 
-// "awc-button"        -> "MdButton"
-// "awc-icon-button"   -> "MdIconButton"
+// "awc-button"        -> "AwcButton"
+// "awc-icon-button"   -> "AwcIconButton"
 const className = tag
   .split('-')
   .map((part) => part.charAt(0).toUpperCase() + part.slice(1))

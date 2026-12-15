@@ -218,7 +218,7 @@ under its `name`, with no wrapper API of its own:
     console.log(data.get('notifications'), data.get('terms'));
   });
 </script>`}
-  react={`import { MdSwitch, MdButton } from '@awc-ui/react';
+  react={`import { AwcSwitch, AwcButton } from '@awc-ui/react';
 
 export function SettingsForm() {
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -231,18 +231,18 @@ export function SettingsForm() {
   return (
     <form onSubmit={onSubmit}>
       <label>
-        <MdSwitch name="notifications" value="on" selected />
+        <AwcSwitch name="notifications" value="on" selected />
         Email notifications
       </label>
       <label>
-        <MdSwitch
+        <AwcSwitch
           name="terms"
           required
           valueMissingLabel="Please turn this on if you want to proceed."
         />
         Accept the terms
       </label>
-      <MdButton variant="filled" type="submit">Save</MdButton>
+      <AwcButton variant="filled" type="submit">Save</AwcButton>
     </form>
   );
 }`}
@@ -394,14 +394,14 @@ cancels `mdInput`, waits for a (simulated, 600 ms) save, and only then assigns
     if (await save(wanted)) sw.selected = wanted;
   });
 </script>`}
-  react={`import { MdSwitch } from '@awc-ui/react';
+  react={`import { AwcSwitch } from '@awc-ui/react';
 import { useState } from 'react';
 
 export function SyncSwitch() {
   const [on, setOn] = useState(false);
 
   return (
-    <MdSwitch
+    <AwcSwitch
       selected={on}
       aria-label="Cloud sync"
       onMdInput={async (e) => {
@@ -572,11 +572,11 @@ validity never moves:
     console.log(e.detail.valid, e.detail.validationMessage);
   });
 </script>`}
-  react={`import { MdSwitch } from '@awc-ui/react';
+  react={`import { AwcSwitch } from '@awc-ui/react';
 
 export function NotificationsSwitch() {
   return (
-    <MdSwitch
+    <AwcSwitch
       icons
       aria-label="Notifications"
       onMdInput={(e) => console.log('about to become', e.detail.selected)}

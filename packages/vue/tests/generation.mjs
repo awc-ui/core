@@ -33,6 +33,7 @@ try {
     await target.generator(config, { fs }, context);
     const generated = files.get('../vue/lib/components.ts');
     assert.match(generated, /from '\.\/runtime\.js'/, 'actual upstream writes must use the hand-owned runtime');
+    assert.match(generated, /export const AwcTextField\b/);
     assert.doesNotMatch(generated, /vue-component-lib\/utils/);
     assert.match(generated, /'value', 'mdInput'/, 'model metadata survives generation');
     assert.match(generated, /'awc-text-field', \{"value":"value"\}, defineAwcTextField/);

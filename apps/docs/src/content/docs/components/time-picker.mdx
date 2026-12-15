@@ -256,14 +256,14 @@ never see it.
     console.log(e.detail.valid, e.detail.validationMessage);
   });
 </script>`}
-  react={`import { MdTimePicker } from '@awc-ui/react';
+  react={`import { AwcTimePicker } from '@awc-ui/react';
 import { useState } from 'react';
 
 export function StartTime() {
   const [value, setValue] = useState('09:00');
 
   return (
-    <MdTimePicker
+    <AwcTimePicker
       label="Start time"
       name="start"
       format="24h"

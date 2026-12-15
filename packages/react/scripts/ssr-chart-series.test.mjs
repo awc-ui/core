@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 import { Writable } from 'node:stream';
 import React from 'react';
 import { renderToStaticMarkup, renderToPipeableStream } from 'react-dom/server';
-import { MdAreaChart, MdBarChart, MdChartSeries, MdLineChart } from '../dist/server.js';
+import { AwcAreaChart, AwcBarChart, AwcChartSeries, AwcLineChart } from '../dist/server.js';
 import { renderToString } from '../../core/hydrate/index.mjs';
 
 const requireCore = createRequire(new URL('../../core/package.json', import.meta.url));
@@ -32,7 +32,7 @@ async function stream(tree) {
 
 test('all 24 descriptor fields survive React SSR, including structured values, false, zero and escaped strings', async () => {
   assert.equal(Object.keys(values).length, 24);
-  const html = renderToStaticMarkup(await MdChartSeries(values));
+  const html = renderToStaticMarkup(await AwcChartSeries(values));
   const document = new JSDOM(html).window.document;
   const descriptor = document.querySelector('awc-chart-series');
   for (const [key, value] of Object.entries(values)) {
@@ -42,12 +42,12 @@ test('all 24 descriptor fields survive React SSR, including structured values, f
   assert.equal(document.querySelector('safe'), null);
 });
 
-for (const [tag, Component] of [['awc-line-chart', MdLineChart], ['awc-area-chart', MdAreaChart], ['awc-bar-chart', MdBarChart]]) {
+for (const [tag, Component] of [['awc-line-chart', AwcLineChart], ['awc-area-chart', AwcAreaChart], ['awc-bar-chart', AwcBarChart]]) {
   test(`${tag} renders populated nested React descriptors into its initial accessible table`, async () => {
     const document = await stream(React.createElement(Component, {
       label: 'Chart title', series: [{ label: 'Legacy fallback', data: [99] }],
-    }, React.createElement(MdChartSeries, { label: 'Actual series', data: [11, null, 33], seriesHidden: false }),
-    React.createElement(MdChartSeries, { slot: 'header', label: 'Ignored header', data: [55] })));
+    }, React.createElement(AwcChartSeries, { label: 'Actual series', data: [11, null, 33], seriesHidden: false }),
+    React.createElement(AwcChartSeries, { slot: 'header', label: 'Ignored header', data: [55] })));
     const chart = document.querySelector(tag);
     const shadow = chart.querySelector('template').content;
     const table = shadow.querySelector('table');

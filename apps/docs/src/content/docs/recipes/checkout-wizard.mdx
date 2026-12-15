@@ -226,8 +226,8 @@ before an `awc-snackbar` confirms.
   `}
   react={`import { useMemo, useState } from 'react';
 import {
-  MdCard, MdCheckbox, MdNumberField, MdRadio, MdSelect, MdSelectOption,
-  MdSnackbar, MdStep, MdStepper, MdTextField,
+  AwcCard, AwcCheckbox, AwcNumberField, AwcRadio, AwcSelect, AwcSelectOption,
+  AwcSnackbar, AwcStep, AwcStepper, AwcTextField,
 } from '@awc-ui/react';
 
 const COUNTRIES = [
@@ -300,42 +300,42 @@ export default function CheckoutWizard() {
 
   return (
     <div style={{ maxWidth: 680, marginInline: 'auto' }}>
-      <MdStepper label="Checkout progress" finishLabel="Place order" active={active}
+      <AwcStepper label="Checkout progress" finishLabel="Place order" active={active}
         loading={loading} onMdBeforeChange={onBeforeChange} onMdComplete={placeOrder}>
-        <MdStep label="Shipping" description="Address and destination" editable
+        <AwcStep label="Shipping" description="Address and destination" editable
           error={stepErrors[0]} errorText="Complete the highlighted fields">
           <div style={{ display: 'grid', gap: 16, paddingBlock: 12 }}>
             {SHIP_FIELDS.map((f) => (
-              <MdTextField key={f.key} label={f.label} required variant="outlined"
+              <AwcTextField key={f.key} label={f.label} required variant="outlined"
                 errorText={f.errorText} reserveSupportingSpace
                 value={ship[f.key]} error={!!shipErrors[f.key]}
                 onMdInput={(e) => setShipField(f.key, e.detail)} />
             ))}
-            <MdSelect label="Country" required variant="outlined" reserveSupportingSpace
+            <AwcSelect label="Country" required variant="outlined" reserveSupportingSpace
               errorText="Select a destination country" value={ship.country}
               error={!!shipErrors.country} onMdChange={(e) => setShipField('country', e.detail)}>
               {COUNTRIES.map((c) => (
-                <MdSelectOption key={c.code} value={c.code}>{c.name}</MdSelectOption>
+                <AwcSelectOption key={c.code} value={c.code}>{c.name}</AwcSelectOption>
               ))}
-            </MdSelect>
+            </AwcSelect>
           </div>
-        </MdStep>
-        <MdStep label="Payment" description="Method and order" editable
+        </AwcStep>
+        <AwcStep label="Payment" description="Method and order" editable
           error={stepErrors[1]} errorText="Accept the terms of sale to continue">
           <div style={{ display: 'grid', gap: 20, paddingBlock: 12 }}>
             <div role="radiogroup" aria-label="Payment method" style={{ display: 'grid', gap: 4 }}>
               {PAY_METHODS.map((m) => (
                 <label key={m.value} style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                  <MdRadio name="pay-method" value={m.value} checked={payMethod === m.value}
+                  <AwcRadio name="pay-method" value={m.value} checked={payMethod === m.value}
                     onMdChange={(e) => setPayMethod(e.detail.value)} /> {m.label}
                 </label>
               ))}
             </div>
-            <MdCard variant="outlined" style={{ padding: 16, gap: 12 }}>
+            <AwcCard variant="outlined" style={{ padding: 16, gap: 12 }}>
               {items.map((item, i) => (
                 <div key={item.name} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                   <span style={{ flex: 1 }}>{item.name} — {money(item.price)} each</span>
-                  <MdNumberField label="Qty" value={item.qty} min={1} max={10} step={1}
+                  <AwcNumberField label="Qty" value={item.qty} min={1} max={10} step={1}
                     variant="outlined" density={-2} style={{ width: 140 }}
                     onMdInput={(e) => setItems((list) => list.map((it, j) =>
                       (j === i ? { ...it, qty: e.detail.value || 0 } : it)))} />
@@ -344,16 +344,16 @@ export default function CheckoutWizard() {
               <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                 <strong>Total</strong><strong>{money(total)}</strong>
               </div>
-            </MdCard>
+            </AwcCard>
             <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-              <MdCheckbox required checked={terms} error={termsError}
+              <AwcCheckbox required checked={terms} error={termsError}
                 errorText="You must accept the terms to place an order"
                 onMdChange={(e) => { setTerms(e.detail.checked); if (e.detail.checked) setTermsError(false); }} />
               <span>I agree to the terms of sale and the 30-day return policy</span>
             </label>
           </div>
-        </MdStep>
-        <MdStep label="Review">
+        </AwcStep>
+        <AwcStep label="Review">
           <div style={{ display: 'grid', gap: 8, paddingBlock: 12 }}>
             <strong>Review your order</strong>
             <span>Deliver to: {ship.name}, {ship.street}, {ship.postal} {ship.city},
@@ -362,9 +362,9 @@ export default function CheckoutWizard() {
             <span>Items: {items.map((i) => (i.qty || 0) + ' × ' + i.name).join(', ')}</span>
             <strong>Total: {money(total)}</strong>
           </div>
-        </MdStep>
-      </MdStepper>
-      <MdSnackbar message="Order OD-58412 placed — a confirmation email is on its way"
+        </AwcStep>
+      </AwcStepper>
+      <AwcSnackbar message="Order OD-58412 placed — a confirmation email is on its way"
         open={placed} onMdClose={() => setPlaced(false)} />
     </div>
   );
@@ -372,8 +372,8 @@ export default function CheckoutWizard() {
   angular={`import { Component, ViewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import {
-  BooleanValueAccessor, MdCard, MdCheckbox, MdNumberField, MdRadio, MdSelect,
-  MdSelectOption, MdSnackbar, MdStep, MdStepper, MdTextField,
+  BooleanValueAccessor, AwcCard, AwcCheckbox, AwcNumberField, AwcRadio, AwcSelect,
+  AwcSelectOption, AwcSnackbar, AwcStep, AwcStepper, AwcTextField,
   SelectValueAccessor, TextValueAccessor,
 } from '@awc-ui/angular';
 
@@ -381,8 +381,8 @@ import {
   selector: 'app-checkout-wizard',
   standalone: true,
   imports: [
-    FormsModule, MdCard, MdCheckbox, MdNumberField, MdRadio, MdSelect, MdSelectOption,
-    MdSnackbar, MdStep, MdStepper, MdTextField,
+    FormsModule, AwcCard, AwcCheckbox, AwcNumberField, AwcRadio, AwcSelect, AwcSelectOption,
+    AwcSnackbar, AwcStep, AwcStepper, AwcTextField,
     TextValueAccessor, SelectValueAccessor, BooleanValueAccessor,
   ],
   // Inline and concatenated to stay single-file here — a real app would use templateUrl.
@@ -456,7 +456,7 @@ import {
     '</div>',
 })
 export class CheckoutWizardComponent {
-  @ViewChild('snack') snack!: MdSnackbar;
+  @ViewChild('snack') snack!: AwcSnackbar;
 
   shipFields = [
     { key: 'name', label: 'Full name', errorText: "Enter the recipient's name" },
@@ -520,8 +520,8 @@ export class CheckoutWizardComponent {
   vue={`<script setup lang="ts">
 import { computed, reactive, ref } from 'vue';
 import {
-  MdCard, MdCheckbox, MdNumberField, MdRadio, MdSelect, MdSelectOption,
-  MdSnackbar, MdStep, MdStepper, MdTextField,
+  AwcCard, AwcCheckbox, AwcNumberField, AwcRadio, AwcSelect, AwcSelectOption,
+  AwcSnackbar, AwcStep, AwcStepper, AwcTextField,
 } from '@awc-ui/vue';
 
 const shipFields = [
@@ -600,53 +600,53 @@ function placeOrder() {
 
 <template>
   <div style="max-width: 680px; margin-inline: auto;">
-    <MdStepper label="Checkout progress" finish-label="Place order" :active="active"
+    <AwcStepper label="Checkout progress" finish-label="Place order" :active="active"
       :loading="loading" @md-before-change="gate" @md-complete="placeOrder">
-      <MdStep label="Shipping" description="Address and destination" :editable="true"
+      <AwcStep label="Shipping" description="Address and destination" :editable="true"
         :error="stepErrors[0]" error-text="Complete the highlighted fields">
         <div style="display: grid; gap: 16px; padding: 12px 20px 4px;">
-          <MdTextField v-for="f in shipFields" :key="f.key" variant="outlined" :required="true"
+          <AwcTextField v-for="f in shipFields" :key="f.key" variant="outlined" :required="true"
             :reserve-supporting-space="true" :label="f.label" :error-text="f.errorText"
             :value="ship[f.key]" :error="shipErrors[f.key]"
             @md-input="setShipField(f.key, $event.detail)" />
-          <MdSelect label="Country" variant="outlined" :required="true" :reserve-supporting-space="true"
+          <AwcSelect label="Country" variant="outlined" :required="true" :reserve-supporting-space="true"
             error-text="Select a destination country" :value="ship.country" :error="shipErrors.country"
             @md-change="setShipField('country', $event.detail)">
-            <MdSelectOption v-for="c in countries" :key="c.code" :value="c.code">{{ c.name }}</MdSelectOption>
-          </MdSelect>
+            <AwcSelectOption v-for="c in countries" :key="c.code" :value="c.code">{{ c.name }}</AwcSelectOption>
+          </AwcSelect>
         </div>
-      </MdStep>
-      <MdStep label="Payment" description="Method and order" :editable="true"
+      </AwcStep>
+      <AwcStep label="Payment" description="Method and order" :editable="true"
         :error="stepErrors[1]" error-text="Accept the terms of sale to continue">
         <div style="display: grid; gap: 20px; padding: 12px 20px 4px;">
           <div role="radiogroup" aria-label="Payment method" style="display: grid; gap: 4px;">
             <label v-for="m in payMethods" :key="m.value"
               style="display: flex; align-items: center; gap: 10px;">
-              <MdRadio name="pay-method" :value="m.value" :checked="payMethod === m.value"
+              <AwcRadio name="pay-method" :value="m.value" :checked="payMethod === m.value"
                 @md-change="payMethod = m.value" /> {{ m.label }}
             </label>
           </div>
-          <MdCard variant="outlined" style="padding: 16px; gap: 12px;">
+          <AwcCard variant="outlined" style="padding: 16px; gap: 12px;">
             <div v-for="item in items" :key="item.name"
               style="display: flex; align-items: center; gap: 12px;">
               <span style="flex: 1;">{{ item.name }} — {{ money(item.price) }} each</span>
-              <MdNumberField label="Qty" variant="outlined" :density="-2" style="width: 140px;"
+              <AwcNumberField label="Qty" variant="outlined" :density="-2" style="width: 140px;"
                 :min="1" :max="10" :step="1" :value="item.qty"
                 @md-input="item.qty = $event.detail.value || 0" />
             </div>
             <div style="display: flex; justify-content: space-between;">
               <strong>Total</strong><strong>{{ money(total) }}</strong>
             </div>
-          </MdCard>
+          </AwcCard>
           <label style="display: flex; align-items: flex-start; gap: 10px;">
-            <MdCheckbox :required="true" :checked="terms" :error="termsError"
+            <AwcCheckbox :required="true" :checked="terms" :error="termsError"
               error-text="You must accept the terms to place an order"
               @md-change="onTerms($event.detail.checked)" />
             <span>I agree to the terms of sale and the 30-day return policy</span>
           </label>
         </div>
-      </MdStep>
-      <MdStep label="Review">
+      </AwcStep>
+      <AwcStep label="Review">
         <div style="display: grid; gap: 8px; padding: 12px 20px 4px;">
           <strong>Review your order</strong>
           <span>Deliver to: {{ ship.name }}, {{ ship.street }}, {{ ship.postal }} {{ ship.city }}, {{ countryName }}</span>
@@ -654,9 +654,9 @@ function placeOrder() {
           <span>Items: {{ itemsSummary }}</span>
           <strong>Total: {{ money(total) }}</strong>
         </div>
-      </MdStep>
-    </MdStepper>
-    <MdSnackbar message="Order OD-58412 placed — a confirmation email is on its way"
+      </AwcStep>
+    </AwcStepper>
+    <AwcSnackbar message="Order OD-58412 placed — a confirmation email is on its way"
       :open="placed" @md-close="placed = false" />
   </div>
 </template>`}

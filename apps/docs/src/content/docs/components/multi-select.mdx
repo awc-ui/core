@@ -462,7 +462,7 @@ needed. `required` participates in constraint validation, with
   });
 </script>`}
   react={`import { useState } from 'react';
-import { MdMultiSelect, MdSelectOption, MdButton } from '@awc-ui/react';
+import { AwcMultiSelect, AwcSelectOption, AwcButton } from '@awc-ui/react';
 
 export function TeamsForm() {
   // value is an array PROPERTY, forwarded by the wrapper — pass it as a prop.
@@ -470,18 +470,18 @@ export function TeamsForm() {
 
   return (
     <form onSubmit={(e) => { e.preventDefault(); }}>
-      <MdMultiSelect
+      <AwcMultiSelect
         value={teams}
         label="Teams"
         name="teams"
         required
         onMdChange={(e) => setTeams(e.detail)}
       >
-        <MdSelectOption value="eng">Engineering</MdSelectOption>
-        <MdSelectOption value="des">Design</MdSelectOption>
-      </MdMultiSelect>
+        <AwcSelectOption value="eng">Engineering</AwcSelectOption>
+        <AwcSelectOption value="des">Design</AwcSelectOption>
+      </AwcMultiSelect>
 
-      <MdButton variant="filled" type="submit">Save</MdButton>
+      <AwcButton variant="filled" type="submit">Save</AwcButton>
     </form>
   );
 }`}
