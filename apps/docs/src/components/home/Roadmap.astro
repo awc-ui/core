@@ -7,7 +7,6 @@ const active = [
 ] as const;
 const next = [
   { title: 'Carousel', icon: 'view_carousel', paid: false },
-  { title: 'API prefix migration', icon: 'code', paid: false },
   { title: 'Charts-Pro', icon: 'insert_chart', paid: true },
   { title: 'Chat-Pro', icon: 'chat', paid: true },
   { title: 'Uploader-Pro', icon: 'upload', paid: true },
@@ -40,7 +39,7 @@ const next = [
         <h3>Next</h3>
         <ul>
           {next.map(({title, icon, paid}) =>
-            <li><Icon name={icon}/><span>{title}{icon === 'code' && <small>awc-* → awc-*</small>}</span>
+            <li><Icon name={icon}/><span>{title}</span>
               <awc-badge class:list={['tier', { free: !paid }]} value={paid ? 'Paid' : 'Free'}></awc-badge>
             </li>
           )}

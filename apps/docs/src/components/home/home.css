@@ -255,7 +255,6 @@ html[data-theme=light] .awc-home .source span { color: var(--shiki-light); }
   & .upcoming li { padding: 12px 0; border-top: 1px solid var(--line); }
   & .upcoming .home-symbol { color: var(--muted); }
   & .upcoming .tier { margin-left: auto; }
-  & .upcoming small { font: 12px var(--mono); color: var(--muted); padding-left: 12px; display: inline-block; }
   & .awc-waitlist__coming-soon { max-width: 46ch; font-size: 15px; line-height: 1.65; color: var(--muted); }
   & .footer-links { display: grid; align-items: start; gap: 32px; grid-template-columns: 2fr 1fr 1fr 1fr; padding-block: 60px; }
   & .footer-links div { display: grid; gap: 12px; }
@@ -291,7 +290,6 @@ html[data-theme=light] .awc-home .source span { color: var(--shiki-light); }
     & .install { background: none; padding: 0 3px; border: 0; height: 32px; }
     & .app-descr, & .resources awc-card { padding: 17px; }
     & .milestones { grid-template-columns: 1fr 1fr; }
-    & .upcoming small { display: block; padding: 3px 0 0; }
     & .resources { gap: 14px; }
     & .resources { padding-top: 14px; }
     & .bench { grid-template-columns: minmax(0, 1fr); }
