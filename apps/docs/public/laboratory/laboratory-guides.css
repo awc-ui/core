@@ -186,7 +186,6 @@
   #laboratory-roadmap .roadmap-content awc-divider { margin-block: 12px 18px; }
 }
 #laboratory-roadmap awc-divider { margin-block: 18px 26px; }
-#laboratory-roadmap small { display: block; margin-top: 3px; color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
   .roadmap-signal::after { animation: roadmap-pulse 2.4s ease-out infinite; }
   #laboratory-roadmap li:nth-child(2) .roadmap-signal::after { animation-delay: -.8s; }
