@@ -1722,7 +1722,7 @@ export const metadata = {
     reserved: {
       classes: ["hydrated", "md-slider", "md-slider--*", "sc-awc-*"],
       attributes: ["label-end", "label-start", "controlled", "density", "disabled", "full-height", "icon", "inset-icon", "labeled", "max", "min", "name", "name-end", "name-start", "orientation", "range", "size", "aria-label", "step", "stops", "value", "value-end", "value-end-text", "value-indicator", "value-start", "value-start-text", "value-text", "variant", "aria-orientation", "s-id", "c-id", "slot", "data-awc-*", "on*"],
-      declarations: ["--_value-pct", "--_center-pct", "--_active-start-pct", "--_active-width-pct", "--_centered-start-gap", "--_centered-end-gap", "--_start-pct", "--_end-pct"],
+      declarations: ["--_value-pct", "--_value-fraction", "--_center-pct", "--_active-start-pct", "--_active-width-pct", "--_centered-start-gap", "--_centered-end-gap", "--_start-pct", "--_end-pct", "--_start-fraction", "--_end-fraction"],
     },
   },
   "awc-snackbar": {
